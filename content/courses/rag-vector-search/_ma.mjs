@@ -1930,7 +1930,10 @@ def read(said: str) -> Answer:
     # ⟦an extra field does no harm; a missing one is a KeyError|||thừa một trường thì vô hại; thiếu trường thì là KeyError⟧
     claims = [Claim(c["text"], c["source"], c["quote"]) for c in data["claims"]]
     fine = all(
-        type(c.source) is int and c.text and type(c.quote) is str for c in claims
+        type(c.source) is int
+        and type(c.text) is type(c.quote) is str
+        and c.text.strip()
+        for c in claims
     )
     if not fine or type(data.get("missing")) is not str:
         raise ValueError("a field has the wrong type")
@@ -1974,10 +1977,11 @@ def page(answer: Answer, sources: Sequence[Source]) -> str:
         s = sources[number - 1]
         quotes = [c.quote for c in answer.claims if c.source == number]
         lines += [
-            f'<details id="nguon-{n}">',
+            # ⟦the id sits inside: a tap on [1] then opens the block by itself|||id nằm ở bên trong: bấm [1] là khối tự mở ra⟧
+            "<details>",
             f"<summary>[{n}] {escape(s.source)}, {escape(s.title)}, "
             f"từ {s.valid_from:%d/%m/%Y}</summary>",
-            f"<blockquote>{mark(s.text, quotes[0])}</blockquote>",
+            f'<blockquote id="nguon-{n}">{mark(s.text, quotes[0])}</blockquote>',
             "</details>",
         ]
     return "\\n".join(lines)
@@ -2004,6 +2008,14 @@ def numbers(text: str) -> set[str]:
     return {x.replace(".", "").lstrip("0") or "0" for x in found}
 
 
+def strange_numbers(
+    text: str, question: str, sources: Sequence[Source]
+) -> set[str]:
+    """⟦numbers that stand neither in the question nor in any passage shown|||những số không có trong câu hỏi lẫn trong các đoạn đã đưa⟧"""
+    shown = " ".join(f"{s.source} {s.valid_from} {s.text}" for s in sources)
+    return numbers(text) - numbers(f"{question} {shown}")
+
+
 def problems(claim: Claim, question: str, sources: Sequence[Source]) -> list[str]:
     """⟦empty: nothing found that speaks against this sentence|||rỗng: không tìm thấy gì chống lại câu này⟧"""
     if not 1 <= claim.source <= len(sources):
@@ -2012,9 +2024,7 @@ def problems(claim: Claim, question: str, sources: Sequence[Source]) -> list[str
     quote = plain(claim.quote).strip(" .;,|")
     if len(quote) < 8 or quote not in plain(sources[claim.source - 1].text):
         result.append("the quote does not stand there")
-    # ⟦a number may come from the question or from any passage that was shown|||con số được phép đến từ câu hỏi hoặc từ bất cứ đoạn nào đã đưa ra⟧
-    shown = " ".join(f"{s.source} {s.valid_from} {s.text}" for s in sources)
-    if strange := numbers(claim.text) - numbers(f"{question} {shown}"):
+    if strange := strange_numbers(claim.text, question, sources):
         result.append(f"number from nowhere: {', '.join(sorted(strange))}")
     return result
 `;
@@ -2029,7 +2039,7 @@ from datetime import date
 import psycopg
 
 from answer import Answer, answer
-from check import problems
+from check import problems, strange_numbers
 from judge import judge
 from retrieve import Order, Retriever
 from sources import Source, labels
@@ -2037,6 +2047,7 @@ from sources import Source, labels
 log = logging.getLogger(__name__)
 type Write = Callable[[str, Sequence[Source]], Answer]
 NOTHING = Answer((), "Không có trong tài liệu, anh chị hỏi phòng nhân sự giúp em.")
+REST = "Phần còn lại em chưa tìm thấy, anh chị hỏi phòng nhân sự giúp em."
 BROKEN = Answer((), "Trợ lý đang trục trặc, anh chị thử lại sau ít phút.")
 
 
@@ -2069,11 +2080,13 @@ class Assistant:
         dropped = len(said.claims) - len(good)
         if dropped:
             log.warning("%d of %d sentences dropped", dropped, len(said.claims))
+        # ⟦"missing" has no quote; at least it must not bring numbers of its own|||"missing" không có câu trích; ít nhất nó không được tự mang số tới⟧
+        missing = said.missing
+        if strange_numbers(missing, question, sources):
+            missing = REST if good else NOTHING.missing
         if not good:
-            return Reply(
-                Answer((), said.missing or NOTHING.missing), sources, dropped
-            )
-        return Reply(Answer(good, said.missing), sources, dropped)
+            missing = missing or NOTHING.missing
+        return Reply(Answer(good, missing), sources, dropped)
 `;
 export default {
   'data.py': { bai: '0.3', ma: DATA },

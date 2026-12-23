@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Khoá RAG Chương 7 — trợ lý hỏng hẳn mà bảng đo trông như từ chối hoàn hảo (RAGCH72412)
+- **Triệu chứng:** đổi một chữ trong lời hỏi làm cả 57 câu ghi sẵn không khớp, mà bảng của `all_questions.py` vẫn in "not there: 0 answered, 7 nothing said". Trường `missing` hiện thẳng cho người dùng dù chứa con số bịa. `"text": 5` lọt qua `read` rồi làm trợ lý chết bằng `TypeError` ngoài mọi lưới đỡ. Bấm `[1]` không mở nguồn. Bài 7.1 nói không ai kiểm được câu về nghỉ ốm, trong khi luật có ghi và mô hình nói sai một nửa.
+- **Nguyên nhân:** `content/courses/rag-vector-search/s07-bang-chung.mjs`, `_ma.mjs` (READ, PAGE, ASSISTANT): bảng gộp "trục trặc" vào "không có"; phép kiểm chỉ chạy trên claims; kiểm kiểu thiếu trường text; `id` đặt trên chính `<details>` nên trình duyệt chỉ cuộn tới.
+- **Cách sửa:** cột `broken` riêng và dừng khi quá 3%; `strange_numbers` áp cho cả `missing`; `read` kiểm đủ kiểu và chữ trống; `id` chuyển vào trong `<details>` (thử thật trên Chromium 149); sửa câu về Điều 45 Luật Bảo hiểm xã hội 2024 và ô kể về phần CV của web. 11 test thành 20.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** con số đẹp lên thì hỏi trước hết thứ đang đo có còn chạy không; mọi đường chữ của mô hình ra màn hình đều phải qua kiểm, kể cả trường phụ.
+
 ### 24/12/2026 — Khoá RAG Chương 6 — tệp câu trả lời ghi sẵn để lộ 57 câu của phần khoá, và giám khảo trả lời bậy bị hiểu là "không có" (RAGCH62412)
 - **Triệu chứng:** `data/answers.json` trong gói tải về chứa nguyên văn 57 câu hỏi khoá; thêm ba câu khoá nằm làm ví dụ trong bài 0.2 và 2.3. `judge()` nhận "12", "[]", "2026" thì trả danh sách trống như khi mô hình nói "0". Nhật ký ghi 80 ký tự đầu câu trả lời của mô hình, có thể chứa chuyện riêng của người hỏi. Bài 6.1 và 6.5 kết luận khác bảng số ngay phía trên.
 - **Nguyên nhân:** `content/courses/rag-vector-search/_du-lieu/ghi_cau.py` luôn ghi kèm câu hỏi; `_ma.mjs` (JUDGE, RETRIEVE) lọc số ngoài danh sách rồi quên hỏi "còn lại gì không", và ghi cả lời báo lỗi vào nhật ký.

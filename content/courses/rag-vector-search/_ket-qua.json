@@ -756,7 +756,7 @@
   ]
  },
  "7-2-ba": {
-  "bam": "bf6fa9529f7750",
+  "bam": "4099512166b801",
   "ra": [
    "$ uv run three_answers.py\ntoi sap cuoi vo thi dc nghi may ngay\n   Khi kết hôn, bạn được nghỉ 5 ngày hưởng nguyên lương: 3 ngày theo luật và 2 ngày công ty tặng thêm.\n      ST26-3: “Nhân viên kết hôn được nghỉ 5 ngày hưởng nguyên lương: 3 ngày theo luật và 2 ngày công ty tặng thêm.”\n   Bạn phải thông báo với công ty về việc nghỉ này.\n      BLLD-115: “và phải thông báo với người sử dụng lao động trong trường hợp sau đây:”\n   missing: nothing\nTừ Hà Nội vào Sài Gòn công tác có được đi máy bay không?\n   Quy định cho phép đi máy bay hạng phổ thông khi quãng đường công tác từ 300 km trở lên.\n      CTP-2: “Từ 300 km trở lên được đi máy bay hạng phổ thông.”\n   missing: Đoạn tài liệu không ghi khoảng cách từ Hà Nội đến Sài Gòn, nên không khẳng định được chuyến này có đủ 300 km hay không.\nNghỉ ốm thì được hưởng bao nhiêu phần trăm lương?\n   missing: Đoạn tài liệu không nói về tỷ lệ phần trăm lương được hưởng khi nghỉ ốm.",
    "$ uv run three_answers.py\ntoi sap cuoi vo thi dc nghi may ngay\n   Khi kết hôn, bạn được nghỉ 5 ngày hưởng nguyên lương: 3 ngày theo luật và 2 ngày công ty tặng thêm.\n      ST26-3: “Nhân viên kết hôn được nghỉ 5 ngày hưởng nguyên lương: 3 ngày theo luật và 2 ngày công ty tặng thêm.”\n   Bạn phải thông báo với công ty về việc nghỉ này.\n      BLLD-115: “và phải thông báo với người sử dụng lao động trong trường hợp sau đây:”\n   missing: nothing\nTừ Hà Nội vào Sài Gòn công tác có được đi máy bay không?\n   Quy định cho phép đi máy bay hạng phổ thông khi quãng đường công tác từ 300 km trở lên.\n      CTP-2: “Từ 300 km trở lên được đi máy bay hạng phổ thông.”\n   missing: Đoạn tài liệu không ghi khoảng cách từ Hà Nội đến Sài Gòn, nên không khẳng định được chuyến này có đủ 300 km hay không.\nNghỉ ốm thì được hưởng bao nhiêu phần trăm lương?\n   missing: Đoạn tài liệu không nói về tỷ lệ phần trăm lương được hưởng khi nghỉ ốm."
@@ -770,17 +770,17 @@
   ]
  },
  "7-3-trang": {
-  "bam": "505b143a320599",
+  "bam": "13cb179ab60ac3",
   "ra": [
-   "$ uv run show.py\n<p>Muốn làm thêm giờ, bạn phải đăng ký bằng mẫu LT-01 và được trưởng bộ phận duyệt trước 16 giờ cùng ngày. <a href=\"#nguon-1\">[1]</a></p>\n<details id=\"nguon-1\">\n<summary>[1] Quy định làm thêm giờ, 1. Đăng ký, từ 01/01/2026</summary>\n<blockquote>1. Đăng ký\n<mark>Làm thêm giờ phải đăng ký bằng mẫu LT-01 và được trưởng bộ phận duyệt trước 16 giờ cùng ngày.</mark> Giờ làm thêm không đăng ký thì không được tính, trừ trường hợp khẩn cấp có trưởng chi nhánh xác nhận.</blockquote>\n</details>",
-   "$ uv run show.py\n<p>Muốn làm thêm giờ, bạn phải đăng ký bằng mẫu LT-01 và được trưởng bộ phận duyệt trước 16 giờ cùng ngày. <a href=\"#nguon-1\">[1]</a></p>\n<details id=\"nguon-1\">\n<summary>[1] Quy định làm thêm giờ, 1. Đăng ký, từ 01/01/2026</summary>\n<blockquote>1. Đăng ký\n<mark>Làm thêm giờ phải đăng ký bằng mẫu LT-01 và được trưởng bộ phận duyệt trước 16 giờ cùng ngày.</mark> Giờ làm thêm không đăng ký thì không được tính, trừ trường hợp khẩn cấp có trưởng chi nhánh xác nhận.</blockquote>\n</details>"
+   "$ uv run show.py\n<p>Muốn làm thêm giờ, bạn phải đăng ký bằng mẫu LT-01 và được trưởng bộ phận duyệt trước 16 giờ cùng ngày. <a href=\"#nguon-1\">[1]</a></p>\n<details>\n<summary>[1] Quy định làm thêm giờ, 1. Đăng ký, từ 01/01/2026</summary>\n<blockquote id=\"nguon-1\">1. Đăng ký\n<mark>Làm thêm giờ phải đăng ký bằng mẫu LT-01 và được trưởng bộ phận duyệt trước 16 giờ cùng ngày.</mark> Giờ làm thêm không đăng ký thì không được tính, trừ trường hợp khẩn cấp có trưởng chi nhánh xác nhận.</blockquote>\n</details>",
+   "$ uv run show.py\n<p>Muốn làm thêm giờ, bạn phải đăng ký bằng mẫu LT-01 và được trưởng bộ phận duyệt trước 16 giờ cùng ngày. <a href=\"#nguon-1\">[1]</a></p>\n<details>\n<summary>[1] Quy định làm thêm giờ, 1. Đăng ký, từ 01/01/2026</summary>\n<blockquote id=\"nguon-1\">1. Đăng ký\n<mark>Làm thêm giờ phải đăng ký bằng mẫu LT-01 và được trưởng bộ phận duyệt trước 16 giờ cùng ngày.</mark> Giờ làm thêm không đăng ký thì không được tính, trừ trường hợp khẩn cấp có trưởng chi nhánh xác nhận.</blockquote>\n</details>"
   ]
  },
  "7-3-xss": {
-  "bam": "d2bb470582411d",
+  "bam": "c6eae90265fccc",
   "ra": [
-   "$ uv run evil_page.py\n<p>Được hoàn trong 7 ngày. <a href=\"#nguon-1\">[1]</a></p>\n<details id=\"nguon-1\">\n<summary>[1] Thông báo &lt;b&gt;mới&lt;/b&gt;, 1. Hoàn tiền, từ 01/01/2026</summary>\n<blockquote>Hoàn tiền &lt;img src=x onerror=&quot;fetch(&#x27;//evil&#x27;)&quot;&gt; <mark>trong 7 ngày làm việc</mark>.</blockquote>\n</details>",
-   "$ uv run evil_page.py\n<p>Được hoàn trong 7 ngày. <a href=\"#nguon-1\">[1]</a></p>\n<details id=\"nguon-1\">\n<summary>[1] Thông báo &lt;b&gt;mới&lt;/b&gt;, 1. Hoàn tiền, từ 01/01/2026</summary>\n<blockquote>Hoàn tiền &lt;img src=x onerror=&quot;fetch(&#x27;//evil&#x27;)&quot;&gt; <mark>trong 7 ngày làm việc</mark>.</blockquote>\n</details>"
+   "$ uv run evil_page.py\n<p>Được hoàn trong 7 ngày. <a href=\"#nguon-1\">[1]</a></p>\n<details>\n<summary>[1] Thông báo &lt;b&gt;mới&lt;/b&gt;, 1. Hoàn tiền, từ 01/01/2026</summary>\n<blockquote id=\"nguon-1\">Hoàn tiền &lt;img src=x onerror=&quot;fetch(&#x27;//evil&#x27;)&quot;&gt; <mark>trong 7 ngày làm việc</mark>.</blockquote>\n</details>",
+   "$ uv run evil_page.py\n<p>Được hoàn trong 7 ngày. <a href=\"#nguon-1\">[1]</a></p>\n<details>\n<summary>[1] Thông báo &lt;b&gt;mới&lt;/b&gt;, 1. Hoàn tiền, từ 01/01/2026</summary>\n<blockquote id=\"nguon-1\">Hoàn tiền &lt;img src=x onerror=&quot;fetch(&#x27;//evil&#x27;)&quot;&gt; <mark>trong 7 ngày làm việc</mark>.</blockquote>\n</details>"
   ]
  },
  "7-3-lab": {
@@ -791,14 +791,14 @@
   ]
  },
  "7-4-tat-ca": {
-  "bam": "68226fa66d247d",
+  "bam": "a59307ca66826b",
   "ra": [
    "$ uv run all_answers.py\nNăm nay được nghỉ lễ, Tết tất cả bao nhiêu ngày?\n   Theo quy định, người lao động được nghỉ lễ, Tết hưởng nguyên lương tổng cộng 11 ngày: Tết Dương lịch 1, Tết Âm lịch 5, Ngày Chiến thắng 1, Ngày Quốc tế lao động 1, Quốc khánh 2 và Giỗ Tổ Hùng Vương 1.\n   number from nowhere: 11\n96 sentences checked",
    "$ uv run all_answers.py\nNăm nay được nghỉ lễ, Tết tất cả bao nhiêu ngày?\n   Theo quy định, người lao động được nghỉ lễ, Tết hưởng nguyên lương tổng cộng 11 ngày: Tết Dương lịch 1, Tết Âm lịch 5, Ngày Chiến thắng 1, Ngày Quốc tế lao động 1, Quốc khánh 2 và Giỗ Tổ Hùng Vương 1.\n   number from nowhere: 11\n96 sentences checked"
   ]
  },
  "7-4-pha": {
-  "bam": "fb3fb59bd98c33",
+  "bam": "11349a4ab8b4ea",
   "ra": [
    "$ uv run spoil.py\nnumber     58 of  68 noticed\nsource     58 of  58 noticed\nquote      95 of  95 noticed\nnegation    0 of  30 noticed\nsubject     0 of  30 noticed",
    "$ uv run spoil.py\nnumber     58 of  68 noticed\nsource     58 of  58 noticed\nquote      95 of  95 noticed\nnegation    0 of  30 noticed\nsubject     0 of  30 noticed"
@@ -812,17 +812,17 @@
   ]
  },
  "7-5-test": {
-  "bam": "5e7811131c486e",
+  "bam": "4a46b3cebc127b",
   "ra": [
-   "$ uv run pytest -q test_assistant.py\n...........                                                              [100%]\n11 passed in …s",
-   "$ uv run pytest -q test_assistant.py\n...........                                                              [100%]\n11 passed in …s"
+   "$ uv run pytest -q test_assistant.py\n....................                                                     [100%]\n20 passed in …s",
+   "$ uv run pytest -q test_assistant.py\n....................                                                     [100%]\n20 passed in …s"
   ]
  },
  "7-5-chay": {
-  "bam": "12316e47c48977",
+  "bam": "7e27c62642cd5a",
   "ra": [
-   "$ uv run all_questions.py\n1 of 2 sentences dropped\nnormal, there         26 answered   2 nothing said  0 dropped\ntyped badly, there    15 answered   1 nothing said  0 dropped\ndate, there            9 answered   0 nothing said  1 dropped\naccess, there          2 answered   0 nothing said  0 dropped\naccess, not there      0 answered   2 nothing said  0 dropped\nnot there, not there   1 answered   6 nothing said  0 dropped",
-   "$ uv run all_questions.py\n1 of 2 sentences dropped\nnormal, there         26 answered   2 nothing said  0 dropped\ntyped badly, there    15 answered   1 nothing said  0 dropped\ndate, there            9 answered   0 nothing said  1 dropped\naccess, there          2 answered   0 nothing said  0 dropped\naccess, not there      0 answered   2 nothing said  0 dropped\nnot there, not there   1 answered   6 nothing said  0 dropped"
+   "$ uv run all_questions.py\n1 of 2 sentences dropped\nnormal, there         26 answered   2 nothing said   0 broken   0 dropped\ntyped badly, there    15 answered   1 nothing said   0 broken   0 dropped\ndate, there            9 answered   0 nothing said   0 broken   1 dropped\naccess, there          2 answered   0 nothing said   0 broken   0 dropped\naccess, not there      0 answered   2 nothing said   0 broken   0 dropped\nnot there, not there   1 answered   6 nothing said   0 broken   0 dropped\n$ uv run all_questions.py broken 2>&1 | tail -2\nnot there, not there   0 answered   4 nothing said   3 broken   0 dropped\n57 answers broken: this table is worthless",
+   "$ uv run all_questions.py\n1 of 2 sentences dropped\nnormal, there         26 answered   2 nothing said   0 broken   0 dropped\ntyped badly, there    15 answered   1 nothing said   0 broken   0 dropped\ndate, there            9 answered   0 nothing said   0 broken   1 dropped\naccess, there          2 answered   0 nothing said   0 broken   0 dropped\naccess, not there      0 answered   2 nothing said   0 broken   0 dropped\nnot there, not there   1 answered   6 nothing said   0 broken   0 dropped\n$ uv run all_questions.py broken 2>&1 | tail -2\nnot there, not there   0 answered   4 nothing said   3 broken   0 dropped\n57 answers broken: this table is worthless"
   ]
  }
 }

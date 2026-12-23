@@ -16,7 +16,7 @@
  *   Quiz 2
  */
 import { walk, walkHead, bi, books } from './_slides.mjs';
-import { bangMoc1, checklistMoi } from './deCuongMoi.mjs';
+import { bangMoc1, checklistMoi, dinhChinh } from './deCuongMoi.mjs';
 
 const R = 'g-req';
 const T = 't-srs';
@@ -2123,6 +2123,7 @@ const LCK = {
   content: [
     bi(`<span class="eyebrow">Chapter 2 · Iteration 1 submission</span>
 <h2>Iteration 1 submission checklist (15% of the course grade)</h2>
+${dinhChinh.en([['0:42 · 0:56', 'SWP391 does not have a milestone in week 3 for requirements and design, and a team that works that way loses the 70% for LOC.', 'that is true only when your class follows the lecturer\'s slides. The syllabus of 04/09/2026 does grade requirements and design in week 3, with no LOC. Use checklist B below.']])}
 <p class="lead"><strong>Ask your class teacher first which plan your class follows</strong>, because the first 15% is graded in two different ways. This page has a checklist for each.</p>
 ${bangMoc1.en}
 <h2>Checklist A — by the lecturer's slides</h2>
@@ -2168,6 +2169,7 @@ ${bangMoc1.en}
 ${checklistMoi.en}`,
     `<span class="eyebrow">Chương 2 · Nộp Iteration 1</span>
 <h2>Checklist nộp Iteration 1 (15% điểm môn)</h2>
+${dinhChinh.vi([['0:42 · 0:56', 'SWP391 không có mốc tuần ba nộp yêu cầu và thiết kế, làm như vậy là mất bảy mươi phần trăm điểm LOC.', 'điều đó chỉ đúng khi lớp bạn theo slide giảng viên. Đề cương ngày 04/09/2026 chấm yêu cầu và thiết kế đúng ở tuần 3, và không tính LOC. Khi đó dùng checklist B bên dưới.']])}
 <p class="lead"><strong>Việc đầu tiên: hỏi giảng viên lớp bạn theo bản nào</strong>, vì 15% đầu tiên đang có hai cách chấm khác nhau. Trang này có checklist cho cả hai.</p>
 ${bangMoc1.vi}
 <h2>Checklist A — theo slide giảng viên</h2>

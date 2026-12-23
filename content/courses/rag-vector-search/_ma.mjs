@@ -1313,7 +1313,10 @@ def everything(folder: Path = Path("data/handbook")) -> Readers:
 
 
 def prepare(db: psycopg.Connection) -> Cache:
-    db.execute(Path("tables.sql").read_text("utf-8").encode())
+    # ⟦words.sql comes in Lesson 5.2; only this program changes tables|||words.sql tới Bài 5.2 mới có; chỉ chương trình này được đổi bảng⟧
+    for file in (Path("tables.sql"), Path("words.sql")):
+        if file.exists():
+            db.execute(file.read_text("utf-8").encode())
     Path("index").mkdir(exist_ok=True)
     return Cache("index/cache.db", RECIPE, model().passages)
 
@@ -1389,7 +1392,6 @@ const FULLTEXT = `
 
 import re
 from datetime import date
-from pathlib import Path
 
 import psycopg
 from psycopg.rows import namedtuple_row
@@ -1418,10 +1420,6 @@ def by_words(
     return (
         db.cursor(row_factory=namedtuple_row).execute(BY_WORDS, values).fetchall()
     )
-
-
-def prepare_words(db: psycopg.Connection) -> None:
-    db.execute(Path("words.sql").read_text("utf-8").encode())
 `;
 const FUSE = `
 """⟦Several lists of results become one: only the places count, not the scores.|||Nhiều danh sách kết quả thành một: chỉ tính hạng, không tính điểm.⟧"""
@@ -1495,10 +1493,11 @@ def hybrid(
     k: int = 5,
     deep: int = 50,
     flat: int = 60,
+    use_words: bool = True,
 ) -> list:
     values = {
         "q": q,
-        "w": any_word(text),
+        "w": any_word(text) if use_words else "",
         "articles": articles(text),
         "day": day,
         "role": role,
@@ -1569,9 +1568,13 @@ class Restorer:
         words = [
             SHORT.get(word, word) for word in re.findall(r"[\\w-]+", text.lower())
         ]
+        words = " ".join(words).split()
+        # ⟦too many strange syllables: another language, not a lazy thumb|||quá nhiều tiếng lạ: đây là ngôn ngữ khác, không phải gõ lười⟧
+        if sum(bare(word) in self.readings for word in words) < 0.6 * len(words):
+            return text
         # ⟦for each reading of the last word: the cheapest way to it|||với mỗi cách đọc của từ cuối: đường rẻ nhất tới nó⟧
         ways: dict[str, tuple[float, list[str]]] = {"<start>": (0.0, [])}
-        for word in " ".join(words).split():
+        for word in words:
             ways = {
                 reading: min(
                     (cost + self.cost(last, reading), [*way, reading])
@@ -1589,9 +1592,8 @@ from datetime import date
 import psycopg
 
 from cutting import model
-from fulltext import prepare_words
 from hybrid import hybrid
-from restore import Restorer
+from restore import Restorer, has_accent
 
 # ⟦a word that stands only in a secret file must not come back in a question|||từ chỉ có trong tài liệu kín thì không được hiện ra trong câu hỏi⟧
 OPEN = """
@@ -1602,14 +1604,14 @@ WHERE p.access = 'moi-nguoi'
 
 class Search:
     def __init__(self, db: psycopg.Connection) -> None:
-        prepare_words(db)
         self.db = db
         self.restore = Restorer(text for (text,) in db.execute(OPEN))
 
     def find(self, text: str, day: date, role: str, k: int = 5) -> list:
         text = self.restore(text)
         q = model().questions([text])[0]
-        return hybrid(self.db, text, q, day, role, k)
+        # ⟦still no accent: a code or another language, and there words mislead|||vẫn không có dấu: một mã hoặc tiếng nước khác, và khi đó từ chỉ làm lạc⟧
+        return hybrid(self.db, text, q, day, role, k, use_words=has_accent(text))
 `;
 const NEAREST_PY = `
 """⟦The best pieces for one question, on one day, for one person.|||Các mẩu tốt nhất cho một câu hỏi, vào một ngày, cho một người.⟧"""

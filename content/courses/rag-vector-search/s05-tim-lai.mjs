@@ -100,19 +100,18 @@ const B2 = bai({
     p('`to_tsvector` turns a text into a sorted list of words with their positions. `to_tsquery` turns a question into words joined with `&` (and) or `|` (or). `@@` asks whether they fit together. `ts_rank` gives a score. A GIN index finds the pieces that contain a word without reading the others. (In detail: [PostgreSQL 13.3](/courses/postgresql/learn?lessonSlug=postgresql-13-3-full-text-search).)', '`to_tsvector` biến đoạn chữ thành danh sách từ đã sắp xếp kèm vị trí. `to_tsquery` biến câu hỏi thành các từ nối bằng `&` (và) hoặc `|` (hoặc). `@@` hỏi hai bên có khớp nhau không. `ts_rank` cho điểm. Index GIN tìm ra các mẩu có chứa một từ mà không phải đọc những mẩu khác. (Nói kỹ ở: [PostgreSQL 13.3](/courses/postgresql/learn?lessonSlug=postgresql-13-3-full-text-search).)'),
     p('For Vietnamese take the configuration `simple`: every syllable is a word, only written small. `english` would cut off endings and throw away words like “an”, which in Vietnamese means something. A real Vietnamese configuration does not come with PostgreSQL.', 'Với tiếng Việt thì dùng cấu hình `simple`: mỗi tiếng là một từ, chỉ đổi về chữ thường. `english` sẽ cắt đuôi từ và vứt những từ như “an”, mà trong tiếng Việt từ đó có nghĩa. PostgreSQL không có sẵn cấu hình riêng cho tiếng Việt.'),
     ma('sql', MA['words.sql'].ma, 'words.sql'),
-    p('`GENERATED ALWAYS` means: the database fills this column itself, whenever `text` changes. Nobody can forget it, and `sync.py` stays as it is.', '`GENERATED ALWAYS` nghĩa là: cơ sở dữ liệu tự điền cột này mỗi khi `text` đổi. Không ai quên được, và `sync.py` giữ nguyên.'),
+    p('`GENERATED ALWAYS` means: the database fills this column itself, whenever `text` changes. Nobody can forget it. Save the file beside `tables.sql` and run `uv run sync.py` once: `prepare` in Lesson 4.3 runs both files. The search itself changes no table; so it can work with a user who may only read, as Lesson 4.1 advises.', '`GENERATED ALWAYS` nghĩa là: cơ sở dữ liệu tự điền cột này mỗi khi `text` đổi. Không ai quên được. Lưu tệp này cạnh `tables.sql` rồi chạy `uv run sync.py` một lần: `prepare` ở Bài 4.3 chạy cả hai tệp. Bản thân việc tìm không đổi bảng nào; nhờ vậy nó chạy được với người dùng chỉ có quyền đọc, như Bài 4.1 khuyên.'),
+    p('(If you use Prisma: `npx prisma db pull` once more. Otherwise the next generated migration wants to drop the column `words` and its index, the trap of Lesson 4.1.)', '(Nếu bạn dùng Prisma: chạy `npx prisma db pull` thêm lần nữa. Không thì migration sinh ra kế tiếp sẽ đòi xoá cột `words` và index của nó, đúng cái bẫy ở Bài 4.1.)'),
     h('2. Three ways to ask', '2. Ba cách hỏi'),
     ma('python', MA['fulltext.py'].ma, 'fulltext.py'),
     chay({ id: '5-2-cach', pg: true, truoc: ['uv run sync.py'], co: TU, tep: { 'three_ways.py': `
 from psycopg.rows import namedtuple_row
 
 from db import connect
-from fulltext import BY_WORDS, any_word, prepare_words
+from fulltext import BY_WORDS, any_word
 from score import HEAD, rate
 
 with connect() as db:
-    prepare_words(db)
-
     def variant(call: str, rank: str, words):
         query = BY_WORDS.replace("to_tsquery", call).replace(", 1) AS score", rank)
 
@@ -138,11 +137,10 @@ with connect() as db:
 from psycopg.rows import namedtuple_row
 
 from db import connect
-from fulltext import BY_WORDS, any_word, by_words, prepare_words
+from fulltext import BY_WORDS, any_word, by_words
 from score import HEAD, rate
 
 with connect() as db:
-    prepare_words(db)
     db.execute("CREATE EXTENSION IF NOT EXISTS unaccent")
     query = BY_WORDS.replace("c.words", "to_tsvector('simple', unaccent(c.text))")
     query = query.replace("%(w)s", "unaccent(%(w)s)")
@@ -210,7 +208,7 @@ for query in ("nghỉ", "nghỉ & con", "thẻ | con & hôn", "cưới | muộn"
 const B3 = bai({
   so: '5.3', slug: 'rag-5-3-ket-hop-diem', ten: ['Combining scores: reciprocal rank fusion', 'Kết hợp điểm số: reciprocal rank fusion'],
   h2: ['Two judges, and only their rankings count', 'Hai giám khảo, và chỉ tính thứ hạng'],
-  moTa: 'Vì sao không cộng điểm cosine với điểm ts_rank được: hai thang đo khác nhau; reciprocal rank fusion trong mười dòng; hằng số 60 để làm gì; đo thật: ghép hai cách không thêm được câu nào vào năm hạng đầu trên bộ câu của ta, nhưng đẩy đoạn đúng lên hạng nhất; khi nào ghép đáng công.',
+  moTa: 'Vì sao không cộng điểm cosine với điểm ts_rank được: hai thang đo khác nhau; reciprocal rank fusion trong mười dòng; hằng số 60 để làm gì; đo thật: ghép hai cách không thêm được câu nào vào năm hạng đầu trên bộ câu của ta, còn mất một câu, đổi lại đoạn đúng lên hạng nhất nhiều hơn; khi nào ghép đáng công.',
   lead: ['One judge gives between 0.78 and 0.92, the other between 0.001 and 0.1. If you add the two, the second might as well stay at home. Skating and gymnastics had this problem long ago, and solved it: take the ranks.', 'Một giám khảo cho điểm từ 0,78 tới 0,92, người kia từ 0,001 tới 0,1. Cộng hai điểm lại thì người thứ hai ở nhà cũng thế. Trượt băng và thể dục dụng cụ gặp chuyện này từ lâu, và đã giải xong: lấy thứ hạng.'],
   khoi: [
     h('1. The formula', '1. Công thức'),
@@ -224,14 +222,12 @@ const B3 = bai({
 from compare import verdict
 from cutting import model
 from db import connect
-from fulltext import by_words, prepare_words
+from fulltext import by_words
 from fuse import fuse
 from nearest import nearest
 from score import HEAD, rate
 
 with connect() as db:
-    prepare_words(db)
-
     def both(text, day, role, k=50):
         q = model().questions([text])[0]
         lists = nearest(db, q, day, role, k), by_words(db, text, day, role, k)
@@ -260,11 +256,11 @@ with connect() as db:
               f"{verdict(new, old, k=1)}")
 ` }, lenh: 'uv run joined.py' }),
     p(`**Scores added** is nearly the line of the vectors again. The words have a voice of 0.03, the vectors one of 0.85; what they say is not heard.`, `**Scores added** (cộng điểm) gần như chép lại dòng của vector. Tiếng nói của từ chỉ có 0,03, của vector là 0,85; từ nói gì cũng không ai nghe.`),
-    p(`**Places joined** hears both, and still finds no more normal questions than each of them alone: at least one of the two finds 25, and 25 is what each finds by itself. They fail on the **same** questions. What improves is the order: the right rule stands first 19 times instead of 16. Three to nothing, by chance in 25% of all cases, so: pleasant, not proven.`, `**Places joined** (ghép theo hạng) nghe cả hai, mà vẫn không tìm thêm được câu thường nào: ít nhất một bên tìm được thì là 25, và một mình mỗi bên cũng đã được 25. Hai bên hỏng ở **đúng những câu như nhau**. Cái tốt lên là thứ tự: quy định đúng đứng đầu 19 lần thay vì 16. Ba không, tình cờ cũng ra như vậy trong 25% trường hợp, nên: đáng mừng, chưa chứng minh được.`),
+    p(`**Places joined** hears both, and among the best five it **loses** a question: 24, where each of them alone has 25. At least one of the two finds 25, so they fail on the same questions and joining had nothing to add. What is won is the order: the right rule stands first 19 times instead of 16. Neither the loss nor the win is proven.`, `**Places joined** (ghép theo hạng) nghe cả hai, và ở năm hạng đầu lại **mất** một câu: 24, trong khi một mình mỗi bên được 25. Ít nhất một bên tìm được cũng chỉ là 25, tức hai bên hỏng ở đúng những câu như nhau, nên ghép vốn không có gì để thêm. Cái được là thứ tự: quy định đúng đứng đầu 19 lần thay vì 16. Cả cái mất lẫn cái được đều chưa chứng minh được.`),
     h('3. When it is worth it', '3. Khi nào thì đáng'),
     ul(['Your collection is full of **names and codes** that no model knows: product numbers, customers, internal projects.', 'Kho của bạn đầy **tên và mã** mà không mô hình nào biết: số sản phẩm, khách hàng, dự án nội bộ.'],
       ['The two lists find **different** questions. Count, as the program does above: how many does at least one of them find? If that is no more than one alone, joining cannot do much.', 'Hai danh sách tìm được những câu **khác nhau**. Hãy đếm như chương trình ở trên: có bao nhiêu câu mà ít nhất một bên tìm được? Nếu không hơn một mình một bên thì ghép lại cũng không làm được gì nhiều.'],
-      ['It costs little (a few milliseconds and one column), so we keep it. But it is not what repairs our two holes.', 'Nó rẻ (vài mili giây và một cột), nên ta giữ. Nhưng nó không phải thứ bịt được hai lỗ hổng của ta.']),
+      ['It costs little (a few milliseconds and one column), and in 5.5 you will see questions that only one of the two finds. So we keep it, although it has cost us one question here. But it is not what repairs our two holes.', 'Nó rẻ (vài mili giây và một cột), và ở 5.5 bạn sẽ gặp những câu chỉ một trong hai bên tìm ra. Vì vậy ta giữ, dù ở đây nó làm mất một câu. Nhưng nó không phải thứ bịt được hai lỗ hổng của ta.']),
     bay(['turning the knobs until it fits', 'vặn núm tới khi vừa ý'], 'Weights 0.7 and 0.3, 60 or 10, 20 or 100 results deep: with 28 questions one of these settings will always be “best”, by one question. We tried nine combinations; all of them lay within one question of each other. Take the usual values, and spend your time on the questions that **fail**.', 'Trọng số 0,7 với 0,3, số 60 hay 10, lấy sâu 20 hay 100 kết quả: với 28 câu hỏi thì kiểu gì cũng có một thiết lập “tốt nhất”, hơn được một câu. Chúng tôi thử chín kiểu; tất cả chỉ hơn kém nhau một câu. Cứ lấy giá trị thông dụng, và dành thời gian cho những câu **hỏng**.'),
     kexau('Fusion rewards what stands in several lists. If one day you add a third list, “most clicked”, then ten colleagues who click on the same rule every morning have a judge of their own.\nDefence: every list needs an owner and a reason, and a list that people can influence from outside gets less weight or none.', 'Cách ghép này thưởng cho thứ có mặt ở nhiều danh sách. Nếu một ngày bạn thêm danh sách thứ ba, “được bấm nhiều nhất”, thì mười đồng nghiệp sáng nào cũng bấm vào cùng một quy định là có riêng một giám khảo.\nCách phòng: danh sách nào cũng phải có người chịu trách nhiệm và lý do, và danh sách mà người ngoài tác động được thì cho ít trọng số, hoặc không cho.'),
   ],
@@ -326,14 +322,11 @@ from datetime import date
 
 from cutting import model
 from db import connect
-from fulltext import prepare_words
 from hybrid import hybrid
 from nearest import nearest
 from score import HEAD, rate
 
 with connect() as db:
-    prepare_words(db)
-
     def find(text, day, role):
         return hybrid(db, text, model().questions([text])[0], day, role)
 
@@ -346,7 +339,8 @@ with connect() as db:
         print(text, *(f"{row.id} {row.score:.3f}" for row in rows[:3]), sep="   ")
 ` }, lenh: 'uv run all_in_one.py' }),
     p(`The numbers go from 4 to 10 of 10, by six lines of SQL and one regular expression. The other columns are those of Lesson 5.3.`, `Câu có số từ 4 lên 10 trên 10, nhờ sáu dòng SQL và một biểu thức chính quy. Các cột khác vẫn là của Bài 5.3.`),
-    p(`Look at the last line, too. Article 999 does not exist, so nobody stands at that address, and the search offers the usual similar things. But the score gives it away: 0.031 instead of 1.029. The assistant of Chapter 7 can say “there is no Article 999” instead of explaining another one with great confidence.`, `Nhìn cả dòng cuối nữa. Điều 999 không có thật, nên không ai ở địa chỉ đó, và việc tìm đưa ra mấy thứ na ná như thường lệ. Nhưng điểm số thì lộ: 0,031 thay vì 1,029. Trợ lý ở Chương 7 có thể nói “không có Điều 999”, thay vì giảng một điều khác với vẻ rất chắc chắn.`),
+    p(`Look at the last line, too. Article 999 does not exist, so nobody stands at that address, and the search offers the usual similar things. But something is missing: whoever stands at a named address has a score above 1, and here nobody has. A question that **names** an article, and no result above 1: then the assistant of Chapter 7 can say “there is no Article 999” instead of explaining another one with great confidence. (The small score alone says nothing. Every question that names no article gets about 0.03.)`, `Nhìn cả dòng cuối nữa. Điều 999 không có thật, nên không ai ở địa chỉ đó, và việc tìm đưa ra mấy thứ na ná như thường lệ. Nhưng có một thứ vắng mặt: ai ở đúng địa chỉ được nêu thì điểm trên 1, mà ở đây không ai có. Câu hỏi **có nêu** số điều, mà không kết quả nào trên 1: khi đó trợ lý ở Chương 7 có thể nói “không có Điều 999”, thay vì giảng một điều khác với vẻ rất chắc chắn. (Riêng điểm nhỏ thì không nói lên gì. Câu nào không nêu số điều cũng chỉ được chừng 0,03.)`),
+    p('What it cannot do: it does not know **which** law is meant. “Article 6 of Law 52/2026” and “Article 12 of my rental contract” both lead to the labour code. If your collection holds several laws, the name of the law belongs to the address as well.', 'Điều nó chưa làm được: nó không biết đang nói tới luật **nào**. “Điều 6 Luật 52/2026” hay “Điều 12 hợp đồng thuê nhà” đều dẫn tới Bộ luật Lao động. Kho của bạn có nhiều luật thì tên luật cũng phải là một phần của địa chỉ.'),
     h('3. How long does it take?', '3. Mất bao lâu?'),
     chay({ id: '5-4-gio', pg: true, motLan: true, truoc: ['uv run sync.py'], co: [...TU, 'hybrid.py'], tep: { 'how_long.py': `
 import time
@@ -355,13 +349,11 @@ from statistics import median
 
 from cutting import model
 from db import connect
-from fulltext import prepare_words
 from hybrid import hybrid
 
 text = "Tôi sắp cưới vợ thì được nghỉ mấy ngày?"
 steps = {"vector of the question": [], "the query": []}
 with connect() as db:
-    prepare_words(db)
     for _ in range(30):
         start = time.perf_counter()
         q = model().questions([text])[0]
@@ -374,11 +366,11 @@ for name, times in steps.items():
 ` }, lenh: 'uv run how_long.py' }),
     p('With 359 pieces PostgreSQL reads everything and needs neither the GIN index nor any other. An index begins to help when the sieve leaves tens of thousands of pieces. Then also check `deep`: 50 of each list is a habit, not a law.', 'Với 359 mẩu, PostgreSQL đọc hết, chưa cần index GIN hay index nào khác. Index bắt đầu có ích khi qua sàng vẫn còn hàng chục nghìn mẩu. Khi đó cũng xem lại `deep`: lấy 50 ở mỗi danh sách là thói quen, không phải luật.'),
     bay(['one giant query that nobody dares to touch', 'một truy vấn khổng lồ không ai dám đụng'], 'This query has forty lines and five steps. It stays readable because every step has a name and can be run alone: `… SELECT * FROM words`. If a sixth and a seventh source are added, go back to several queries in one transaction and join in Python. A query that nobody understands will one day be “repaired” by leaving out the sieve.', 'Truy vấn này có bốn mươi dòng và năm bước. Nó còn đọc được vì bước nào cũng có tên và chạy riêng được: `… SELECT * FROM words`. Nếu thêm nguồn thứ sáu, thứ bảy thì hãy quay lại nhiều truy vấn trong một giao dịch rồi ghép bằng Python. Truy vấn mà không ai hiểu thì sẽ có ngày được “sửa” bằng cách bỏ cái sàng đi.'),
-    kexau('The address goes past the ranking: whoever names a rule gets it. So the sieve must stand **before** it. Imagine it the other way round: “Show me KL26-1”, and the disciplinary file appears, because looking up by number “is no search”. Many leaks of real systems are exactly this: the list is protected, the direct link is not.\nIn our query `address` reads from `allowed`, and the last `JOIN` asks `allowed` once more. A test for this belongs to the lab.', 'Tra theo địa chỉ thì đi vòng qua việc xếp hạng: ai nêu tên quy định là được đưa cho xem. Vì vậy cái sàng phải đứng **trước** nó. Hãy tưởng tượng ngược lại: “Cho xem KL26-1”, và sổ kỷ luật hiện ra, vì tra theo số “đâu phải là tìm”. Nhiều vụ rò rỉ thật chính là thế này: danh sách thì được bảo vệ, còn đường dẫn trực tiếp thì không.\nTrong truy vấn của ta, `address` đọc từ `allowed`, và phép `JOIN` cuối hỏi `allowed` thêm lần nữa. Test cho chuyện này nằm trong lab.'),
+    kexau('The address goes past the ranking: whoever names a rule gets it. So the sieve must stand **before** it. Imagine it the other way round: “Show me KL26-1”, and the disciplinary file appears, because looking up by number “is no search”. Many leaks of real systems are exactly this: the list is protected, the direct link is not.\nIn our query `address` reads from `allowed`, and the last `JOIN` asks `allowed` once more. The lab tests this with Article 61, which has an old and a new version.', 'Tra theo địa chỉ thì đi vòng qua việc xếp hạng: ai nêu tên quy định là được đưa cho xem. Vì vậy cái sàng phải đứng **trước** nó. Hãy tưởng tượng ngược lại: “Cho xem KL26-1”, và sổ kỷ luật hiện ra, vì tra theo số “đâu phải là tìm”. Nhiều vụ rò rỉ thật chính là thế này: danh sách thì được bảo vệ, còn đường dẫn trực tiếp thì không.\nTrong truy vấn của ta, `address` đọc từ `allowed`, và phép `JOIN` cuối hỏi `allowed` thêm lần nữa. Lab thử điều này bằng Điều 61, điều có cả bản cũ lẫn bản mới.'),
   ],
   lab: { phut: 40, viec: [
     ['The regular expression in `articles` knows only one way of writing. People write `điều 97`, `Đ.97`, `điều 97, 98`, `điều 97 đến 99`, `dieu 97`. Write `numbers(text)`: the sorted list of all article numbers that are meant. A range counts only if it is not longer than 10; otherwise only its two ends.', 'Biểu thức chính quy trong `articles` chỉ biết một cách viết. Người ta viết `điều 97`, `Đ.97`, `điều 97, 98`, `điều 97 đến 99`, `dieu 97`. Viết `numbers(text)`: danh sách đã sắp xếp mọi số điều được nhắc tới. Khoảng chỉ tính khi không dài quá 10; dài hơn thì chỉ lấy hai đầu.'],
-    ['Numbers that belong to something else do not count: `3 ngày`, `khoản 2 Điều 97` (only 97), `50.000`. The labour code has 220 articles; larger numbers are left out.', 'Con số thuộc về thứ khác thì không tính: `3 ngày`, `khoản 2 Điều 97` (chỉ 97), `50.000`. Bộ luật có 220 điều; số lớn hơn thì bỏ.'],
+    ['Numbers that belong to something else do not count: `3 ngày`, `khoản 2 Điều 97` (only 97), `50.000`. The labour code has 220 articles; larger numbers are left out. When it works, use it in `hybrid.py` instead of the regular expression there.', 'Con số thuộc về thứ khác thì không tính: `3 ngày`, `khoản 2 Điều 97` (chỉ 97), `50.000`. Bộ luật có 220 điều; số lớn hơn thì bỏ. Chạy được rồi thì đưa nó vào `hybrid.py` thay cho biểu thức chính quy ở đó.'],
   ], dat: ['the function gives the output below.', 'hàm ra đúng kết quả bên dưới.'],
   giai: [chay({ id: '5-4-lab', tep: { 'article_numbers.py': `
 import re
@@ -418,7 +410,7 @@ for text in ("Điều 97 quy định gì?", "điều 97, 98 và 100", "dieu 97 d
 const B5 = bai({
   so: '5.5', slug: 'rag-5-5-lab', ten: ['Lab: a search that understands “toi sap cuoi vo”', 'Lab: cách tìm hiểu được “toi sap cuoi vo”'],
   h2: ['Giving the accents back', 'Trả dấu lại cho chữ'],
-  moTa: 'Lab lớn của chương: tự viết bộ thêm dấu cho tiếng Việt trong vài chục dòng, học từ chính kho tài liệu: mỗi tiếng không dấu có những ứng viên nào, từ nào hay đi sau từ nào, tìm đường rẻ nhất (Viterbi); chỉ dùng cho câu không có dấu nào; từ 1 lên 14 trên 16 câu.',
+  moTa: 'Lab lớn của chương: tự viết bộ thêm dấu cho tiếng Việt trong vài chục dòng, học từ chính kho tài liệu: mỗi tiếng không dấu có những ứng viên nào, từ nào hay đi sau từ nào, tìm đường rẻ nhất (Viterbi); chỉ dùng cho câu không có dấu nào; nhận ra câu tiếng Anh để khỏi sửa nhầm; từ 1 lên 14 trên 16 câu (phần tập).',
   lead: ['Since Lesson 0.4 one column of our tables has stood at zero or one of 16. It belongs to the people who type on the telephone, with one thumb, in the warehouse. Now it is their turn.', 'Từ Bài 0.4 tới giờ, trong các bảng của ta luôn có một cột đứng ở 0 hoặc 1 trên 16. Cột đó là của những người gõ trên điện thoại, bằng một ngón cái, đứng trong kho. Giờ tới lượt họ.'],
   khoi: [
     h('1. The idea', '1. Ý tưởng'),
@@ -450,7 +442,7 @@ const B5 = bai({
       ['A syllable that the collection does not know stays as it is.', 'Tiếng nào trong kho không có thì giữ nguyên.'],
       ['Short forms of chat language come from a small table: `dc`, `ko`, `cty`.', 'Chữ viết tắt kiểu nhắn tin thì tra một bảng nhỏ: `dc`, `ko`, `cty`.']),
     h('3. Only when it is needed', '3. Chỉ khi cần'),
-    p('If the question has a single accent, somebody has typed with accents, and then “cho” means “cho” and not “chó”. So the program touches only questions without **any** accent. Compare the other columns with the hybrid search of Lesson 5.4: they must not change by a single hit. This is your test.', 'Câu hỏi mà có dù chỉ một dấu thì tức là người đó gõ có dấu, và khi đó “cho” là “cho”, không phải “chó”. Vì vậy chương trình chỉ đụng tới câu **không có dấu nào**. So với tìm lai của Bài 5.4, các cột khác không được xê dịch dù một câu; đó chính là phép thử của bạn.'),
+    p('If the question has a single accent, somebody has typed with accents, and then “cho” means “cho” and not “chó”. So the program touches only questions without **any** accent. And one more case: an English question has no accents either! Recognise it first, otherwise the restorer turns `the` into `thể`. If fewer than 60% of the syllables occur in the collection, leave the question alone. Compare the other columns with the hybrid search of Lesson 5.4: they must not change by a single hit. This is your test.', 'Câu hỏi mà có dù chỉ một dấu thì tức là người đó gõ có dấu, và khi đó “cho” là “cho”, không phải “chó”. Vì vậy chương trình chỉ đụng tới câu **không có dấu nào**. Và còn một ca nữa: câu tiếng Anh cũng không có dấu nào! Phải nhận ra nó trước, không thì bộ thêm dấu biến `the` thành `thể`. Nếu chưa tới 60% số tiếng có mặt trong kho thì để yên câu đó. So với tìm lai của Bài 5.4, các cột khác không được xê dịch dù một câu; đó chính là phép thử của bạn.'),
     h('4. How to mark your work', '4. Tự chấm điểm'),
     bang([['Points', 'Điểm'], ['For', 'Cho việc']],
       ['3', ['`Restorer` gives the output below', '`Restorer` ra đúng kết quả bên dưới']],
@@ -459,10 +451,10 @@ const B5 = bai({
       ['2', ['naming a secret rule does not open it (test)', 'nêu tên quy định kín cũng không mở được nó (có test)']]),
   ],
   lab: { phut: 150, viec: [
-    ['Write `restore.py` with `bare(text)` (small letters, no accents, `đ` becomes `d`), `has_accent(text)` and the class `Restorer(texts)`: it counts in the constructor, and `restorer(question)` gives back the question with accents, or unchanged if it has one already.', 'Viết `restore.py` gồm `bare(text)` (chữ thường, bỏ dấu, `đ` thành `d`), `has_accent(text)` và lớp `Restorer(texts)`: đếm trong hàm khởi tạo, và `restorer(câu hỏi)` trả về câu có dấu, hoặc giữ nguyên nếu câu đã có dấu.'],
-    ['Write `find.py`: restore, calculate the vector of the **restored** question, ask `hybrid`. This is the search of Sao Mai from now on.', 'Viết `find.py`: thêm dấu, tính vector của câu **đã có dấu**, gọi `hybrid`. Từ giờ đây là cách tìm của Sao Mai.'],
+    ['Write `restore.py` with `bare(text)` (small letters, no accents, `đ` becomes `d`), `has_accent(text)` and the class `Restorer(texts)`: it counts in the constructor, and `restorer(question)` gives back the question with accents, or unchanged if it has one already or if it is another language.', 'Viết `restore.py` gồm `bare(text)` (chữ thường, bỏ dấu, `đ` thành `d`), `has_accent(text)` và lớp `Restorer(texts)`: đếm trong hàm khởi tạo, và `restorer(câu hỏi)` trả về câu có dấu, hoặc giữ nguyên nếu câu đã có dấu hay là tiếng nước khác.'],
+    ['Write `find.py`: restore, calculate the vector of the **restored** question, ask `hybrid`; if there is still no accent, let only the vectors speak (`use_words=False`). This is the search of Sao Mai from now on.', 'Viết `find.py`: thêm dấu, tính vector của câu **đã có dấu**, gọi `hybrid`; nếu vẫn không có dấu nào thì chỉ để vector lên tiếng (`use_words=False`). Từ giờ đây là cách tìm của Sao Mai.'],
     ['Rate it, and compare with the vectors alone: wins, losses, chance.', 'Chấm điểm, và so với chỉ dùng vector: thắng, thua, tình cờ.'],
-    ['Write `test_find.py`: a question with accents is not touched; two articles named, both found; Article 61 in the version of the day; `KL26-1` and “sổ kỷ luật” stay closed for a driver, whatever he writes.', 'Viết `test_find.py`: câu có dấu không bị đụng tới; nêu hai điều thì tìm thấy cả hai; Điều 61 ra đúng bản của ngày hỏi; `KL26-1` và “sổ kỷ luật” vẫn đóng với tài xế, dù anh ta gõ gì.'],
+    ['Write `test_find.py`: a question with accents is not touched; two badly typed questions find their rule; two articles named, both found; Article 61 in the version of the day; `KL26-1` and “sổ kỷ luật” stay closed for a driver, whatever he writes; and no word that stands only in a secret file is known to the restorer.', 'Viết `test_find.py`: câu có dấu không bị đụng tới; hai câu gõ ẩu tìm ra đúng quy định; nêu hai điều thì tìm thấy cả hai; Điều 61 ra đúng bản của ngày hỏi; `KL26-1` và “sổ kỷ luật” vẫn đóng với tài xế, dù anh ta gõ gì; và bộ thêm dấu không biết từ nào chỉ có trong tài liệu kín.'],
   ], dat: ['you have at least 8 of the 10 points in the table above.', 'bạn được ít nhất 8 trên 10 điểm trong bảng phía trên.'],
   giai: [
     ma('python', MA['restore.py'].ma, 'restore.py'),
@@ -471,9 +463,9 @@ const B5 = bai({
 from data import passages, questions
 from restore import Restorer, bare, has_accent
 
-restore = Restorer(p.full for p in passages())
+restore = Restorer(p.full for p in passages() if p.access == "moi-nguoi")
 print(bare("Đi ĐƯỜNG Nghỉ"), has_accent("di dau"), has_accent("đi"))
-for text in ("Cho tôi nghi phep", "LT-01", "zzz nghi phep"):
+for text in ("Cho tôi nghi phep", "LT-01", "zzz nghi phep", "What about leave?"):
     print(text, "->", restore(text))
 for q in questions("typed badly")[:8]:
     print(f"{q.text}\\n   {restore(q.text)}")
@@ -512,7 +504,28 @@ SECRET = {"KL26-1", "KL26-2", "BL26-1", "BL26-2"}
 @pytest.fixture(scope="module")
 def search():
     with connect() as db:
+        # ⟦a search may only read: from here on PostgreSQL refuses everything else|||tìm thì chỉ được đọc: từ đây PostgreSQL từ chối mọi việc khác⟧
+        db.execute("SET default_transaction_read_only = on")
         yield Search(db)
+
+
+@pytest.mark.parametrize("text, right", [
+    ("chay dem sau 10h dc cong them bn phan tram", "LTG-2"),  # ⟦only by words|||chỉ nhờ từ⟧
+    ("1 nam co bao nhieu ngay phep", "ST26-2"),  # ⟦only by meaning|||chỉ nhờ nghĩa⟧
+])
+def test_typed_with_one_thumb(search, text, right):
+    assert right in {row.id for row in search.find(text, DAY, "nhan-vien")}
+
+
+def test_another_language_is_left_alone(search):
+    text = "How many days off do I get when I marry?"
+    assert search.restore(text) == text
+    assert search.find(text, DAY, "nhan-vien")[0].id == "ST26-3"
+
+
+def test_the_restorer_knows_no_secret_word(search):
+    # ⟦the given name of a driver, who stands only in the disciplinary file|||tên một tài xế, chỉ có trong sổ kỷ luật⟧
+    assert "khải" not in search.restore.one and "ngày" in search.restore.one
 
 
 def test_a_question_with_accents_is_not_touched(search):
@@ -548,9 +561,51 @@ def test_nothing_secret_whatever_somebody_writes(search, text):
 def test_strange_input_is_no_error(search, text):
     search.find(text, DAY, "nhan-vien")
 ` }, lenh: 'uv run pytest -q test_find.py' }),
-    p(`**From 1 to 14 of 16**, and against Lesson 5.4 no other column has moved. Thirteen to nothing is no longer chance.`, `**Từ 1 lên 14 trên 16**, và so với Bài 5.4 không cột nào khác nhúc nhích. Mười ba không thì không còn là tình cờ nữa.`),
+    p(`**From 1 to 14 of 16** on the practice questions, and against Lesson 5.4 no other column has moved. Against the vectors alone we lose one normal question and win thirteen badly typed ones and six with numbers. We accept this trade, and we write it down.`, `**Từ 1 lên 14 trên 16** ở phần tập, và so với Bài 5.4 không cột nào khác nhúc nhích. So với chỉ dùng vector thì mất một câu thường, được mười ba câu gõ ẩu và sáu câu có số. Ta nhận cuộc đổi đó, và ghi nó ra.`),
     p(`Now read the repaired questions once more. \`tối sáp cưới vô\`, \`bảo nhiều\`: half of it is nonsense! In the whole collection “bao nhiêu” and “tôi” do not occur once, but “bảo” stands in 82 pieces; people ask with other words than rules are written in. The search does not care: “cưới” and “được nghỉ” are right, and that is enough. Two things follow from this. **Never show** the repaired question to anybody as if he had written it. And in Chapter 7 the language model gets the **original** question; it reads Vietnamese without accents better than our little counter does. Once you have real questions with accents in your log, count them as well, and the nonsense will become less.`, `Giờ đọc lại các câu đã sửa một lần nữa. \`tối sáp cưới vô\`, \`bảo nhiều\`: một nửa là vô nghĩa! Cả kho không có lấy một chữ “bao nhiêu” hay “tôi”, còn chữ “bảo” có ở 82 mẩu; người ta hỏi bằng những từ khác với từ trong quy định. Việc tìm không bận tâm: “cưới” và “được nghỉ” đúng, vậy là đủ. Từ đó suy ra hai điều. **Đừng bao giờ cho ai xem** câu đã sửa như thể chính họ viết. Và ở Chương 7, mô hình ngôn ngữ nhận câu hỏi **gốc**; nó đọc tiếng Việt không dấu giỏi hơn bộ đếm tí hon của ta. Khi nhật ký của bạn có câu hỏi thật gõ đủ dấu thì đếm thêm cả chúng, phần vô nghĩa sẽ bớt đi.`),
-    p(`And a warning about our own number. The table \`SHORT\` and the mixture 80 to 20 were written by somebody who had seen these 16 questions. So 14 of 16 is the most beautiful number that this program will ever show. What it is worth with questions that nobody has looked at, the locked file will tell in Lab 6.5.`, `Và một lời cảnh báo về chính con số của chúng tôi. Bảng \`SHORT\` và tỉ lệ pha 80 với 20 do người đã xem 16 câu này viết ra. Vậy 14 trên 16 là con số đẹp nhất mà chương trình này còn dịp khoe. Với những câu chưa ai nhìn tới thì nó đáng giá bao nhiêu, phần khoá sẽ trả lời ở Lab 6.5.`),
+    p(`And a warning about our own number. The table \`SHORT\`, the mixture 80 to 20 and the limit of 60% were written by somebody who had seen these 16 questions. So 14 of 16 is the most beautiful number that this program will ever show.`, `Và một lời cảnh báo về chính con số của chúng tôi. Bảng \`SHORT\`, tỉ lệ pha 80 với 20 và mức 60% do người đã xem 16 câu này viết ra. Vậy 14 trên 16 là con số đẹp nhất mà chương trình này còn dịp khoe.`),
+    p(`A fairer test is at hand. Take the questions that **have** accents, the program was not written for them, remove every accent, and search:`, `Có một phép thử công bằng hơn ngay trong tay. Lấy các câu **có** dấu, chương trình không được viết theo chúng, bỏ sạch dấu, rồi tìm:`),
+    chay({ id: '5-5-bo-dau', pg: true, truoc: ['uv run sync.py'], co: [...TU, 'hybrid.py', 'restore.py', 'find.py'], tep: { 'fairer.py': `
+from datetime import date
+
+from cutting import model
+from db import connect
+from find import Search
+from nearest import nearest
+from restore import bare
+from score import HEAD, rate
+
+# ⟦written by us for this lesson|||chúng tôi tự viết cho bài này⟧
+ENGLISH = {
+    "What is the maternity leave?": "BLLD-139",
+    "Can I be fired while I am pregnant?": "BLLD-137 BLLD-37",
+    "How many days off do I get when I marry?": "ST26-3 BLLD-115",
+    "How much is overtime paid at night?": "LTG-2 BLLD-98",
+    "I lost my access card, what now?": "ST26-8",
+    "Do I have to give notice before I quit?": "ST26-7 BLLD-35",
+    "How many days of annual leave do I have?": "ST26-2 BLLD-113",
+    "Can I work from home?": "ST26-6",
+    "When do I have to hand in the cash on delivery money?": "COD-1",
+    "What is the salary during probation?": "ST26-4 BLLD-26",
+}
+
+with connect() as db:
+    search = Search(db)
+
+    def vectors(text, *who, k=5):
+        return nearest(db, model().questions([text])[0], *who, k)
+
+    print(HEAD)
+    rate("as typed", search.find)
+    rate("no accents, vectors", lambda text, *who: vectors(bare(text), *who))
+    rate("no accents, Sao Mai", lambda text, *who: search.find(bare(text), *who))
+    for name, find in (("vectors", vectors), ("Sao Mai", search.find)):
+        hits = [bool({row.id for row in find(text, date(2026, 12, 23), "nhan-vien")}
+                     & set(right.split())) for text, right in ENGLISH.items()]
+        print(f"English, {name}: {sum(hits)} of {len(hits)}")
+` }, lenh: 'uv run fairer.py' }),
+    p(`Without accents the vectors find one normal question of 28. Sao Mai finds 24, exactly as many as when somebody types properly. This number is worth more than the 14, because nothing in the program was fitted to these questions. Its limit: only the accents are missing here, everything is spelled correctly. Real thumbs write \`dc\` and \`xai\` as well. What questions say that nobody has looked at, the locked file will tell in Lab 6.5.`, `Không có dấu, vector tìm được một câu thường trên 28. Sao Mai tìm được 24, đúng bằng khi gõ tử tế. Con số này đáng giá hơn con số 14, vì không có gì trong chương trình được chỉnh theo các câu này. Giới hạn của nó: ở đây chỉ thiếu dấu, còn chính tả thì đúng. Ngón tay ngoài đời còn gõ cả \`dc\` với \`xai\`. Với những câu chưa ai nhìn tới thì ra sao, phần khoá sẽ trả lời ở Lab 6.5.`),
+    p(`The two lines with English have a story. Our first version knew only “no accents: repair it”, and a reviewer asked: “What is the maternity leave?” It became \`what is thể maternity leave\`, and the words \`do\`, \`a\` and \`for\` matched somewhere at random. Of the ten questions here that version found three; the vectors alone find six. Now they are left alone and only the vectors speak. Whoever builds something for one group should ask **who else** looks the same to the program.`, `Hai dòng tiếng Anh có một câu chuyện. Bản đầu của chúng tôi chỉ biết “không dấu thì sửa”, và người soát hỏi: “What is the maternity leave?” Nó thành \`what is thể maternity leave\`, còn các từ \`do\`, \`a\`, \`for\` thì khớp bừa đâu đó. Trong mười câu ở đây, bản đó tìm được ba; riêng vector tìm được sáu. Giờ các câu này được để yên và chỉ vector lên tiếng. Ai làm một thứ cho một nhóm người thì nên hỏi: **còn ai nữa** trông y hệt như vậy trong mắt chương trình?`),
     p(`(These tests look into the **real** tables, on purpose: they only read, and the question is whether the real disciplinary file stays shut. Tests that write or delete belong into the room of Lesson 3.6.)`, `(Các test này cố ý nhìn vào bảng **thật**: chúng chỉ đọc, và điều cần biết là sổ kỷ luật thật có đóng không. Test nào ghi hay xoá thì phải vào căn phòng của Bài 3.6.)`),
     p(`One more detail in \`find.py\`: the restorer learns only from what **everybody** may read. Otherwise a name from the disciplinary file could suddenly appear, with all its accents, in the repaired question of a driver.`, `Thêm một chi tiết trong \`find.py\`: bộ thêm dấu chỉ học từ những gì **ai cũng** được đọc. Không thì một cái tên trong sổ kỷ luật có thể bỗng hiện ra, đủ dấu, trong câu đã sửa của một tài xế.`)] },
   tu: [['bigram', 'Two neighbouring words; how often they occur together.', 'Hai từ đứng cạnh nhau; chúng đi cùng nhau bao nhiêu lần.', 'cặp từ'], ['Viterbi', 'Keep only the cheapest way to every point.', 'Ở mỗi điểm chỉ giữ đường rẻ nhất tới đó.'], ['smoothing', 'Giving unseen things a small chance.', 'Cho những thứ chưa từng thấy một cơ hội nhỏ.', 'làm mượt']],

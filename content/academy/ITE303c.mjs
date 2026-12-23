@@ -36,8 +36,8 @@ const taiLieu = doc('ite303c-0-0-tai-lieu', '📚 Course materials & references|
 </ul>
 <h3>🇻🇳 Vietnam legal texts</h3>
 <ul>
-<li>Luật An ninh mạng 2018 · Luật An toàn thông tin mạng 2015</li>
-<li>Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân · Luật Sở hữu trí tuệ</li>
+<li>Law on Cybersecurity 2018 (Luật An ninh mạng) · Law on Cyberinformation Security 2015 (Luật An toàn thông tin mạng)</li>
+<li>Decree 13/2023 on personal data protection · Law on Intellectual Property (Luật Sở hữu trí tuệ)</li>
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>
 <ol>
@@ -496,7 +496,7 @@ const c8 = doc('ite303c-8-1-professional-responsibility', '8.1 — Professional 
 6. Reflect         - what would prevent this next time?
 </code></pre>
 <h3>The Vietnam legal context</h3>
-<p>Key laws frame IT work in Vietnam: <strong>Luật An toàn thông tin mạng (2015)</strong>, <strong>Luật An ninh mạng (2018)</strong>, <strong>Nghị định 13/2023</strong> on personal data, and the <strong>Luật Sở hữu trí tuệ</strong>. Ethics and law overlap but are not identical — aim to satisfy both.</p>
+<p>Key laws frame IT work in Vietnam: <strong>Law on Cyberinformation Security (2015)</strong>, <strong>Law on Cybersecurity (2018)</strong>, <strong>Decree 13/2023</strong> on personal data, and the <strong>Law on Intellectual Property</strong>. Ethics and law overlap but are not identical — aim to satisfy both.</p>
 <div class="callout"><span class="badge">Document your reasoning</span> The best protection — professionally and legally — is a clear, dated record of the facts you saw, the options you weighed and why you chose as you did.</div>`,
     `<span class="eyebrow">ITE303c · Chương 8 · Bài 8.1</span>
 <h2>Trách nhiệm nghề nghiệp, tố giác &amp; bối cảnh pháp lý Việt Nam</h2>

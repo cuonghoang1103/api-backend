@@ -129,6 +129,8 @@ const KHOA = [
   ['nestjs', 'nestjs', 'E0234E', 'NestJS', 'Structured Node.js Backends'],
   // khoá riêng ADMIN_ONLY (không có trong API công khai — bắt được nhờ `kiem-anh-web.mjs --noi-dung`); logo tự vẽ scripts/icons/level-up.svg.
   ['nang-cap-ban-than', 'level-up', 'FBBF24', 'Level Up Yourself', 'Discipline · Confidence · Clear Speech'],
+  // 23/12/2026 — khoá Forward Deployed Engineer; logo tự vẽ (scripts/icons/field-engineer.svg), không dùng logo hãng.
+  ['forward-deployed-engineer', 'field-engineer', '34D399', 'Forward Deployed', 'Discovery · Scope · Data · Agents · Evals'],
 ];
 
 const esc = (s) => String(s)

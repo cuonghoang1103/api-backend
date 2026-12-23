@@ -1,0 +1,92 @@
+/**
+ * Khoá Forward Deployed Engineer: mọi con số trong bài phải do dữ liệu tính ra.
+ *   node --test scripts/fde-so-lieu.test.mjs
+ *  1. Sinh lại dữ liệu khách từ hạt giống, chạy lại mọi mã trong bài, tính lại mọi con số ⇒ phải y hệt _ma.mjs, _so.mjs và tệp zip đang phát.
+ *  2. Bài chỉ được viết con số của Cò Trắng bằng {{tên}}. Con số gõ tay phải có trong DUOC_PHEP kèm lý do, không thì ĐỎ.
+ *  3. Mã đơn CT… nhắc trong bài phải có thật trong CSDL (trừ mã thứ ba của ví dụ dò mã). Link sang bài khác phải mở được.
+ */
+import assert from 'node:assert/strict';
+import { execFileSync, spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { describe, it } from 'node:test';
+import { pathToFileURL } from 'node:url';
+
+const K = path.resolve('content/courses/forward-deployed-engineer');
+const khoa = (await import(pathToFileURL(`${K}.mjs`).href)).default;
+const { SO } = await import(pathToFileURL(`${K}/_so.mjs`).href);
+const coPython = spawnSync('python3', ['-c', 'import sys; sys.exit(sys.version_info < (3, 9))']).status === 0;
+
+/** Con số gõ tay được phép, theo tệp. Mỗi nhóm một lý do. */
+const CHUNG = [
+  [/\b(?:150|40 (?:parcels|đơn)|25 (?:parcels|đơn)|30 (?:million|triệu)|500[.,]000|500 nghìn)\b/g, 'lời anh Dũng, chị Vy trong phỏng vấn'],
+  [/\b(?:Mon|Tue|Wed|Thu|Fri|Thứ (?:Hai|Ba|Tư|Năm|Sáu))[^0-9]{0,12}\d{1,2}:\d\d(?:–\d{1,2}:\d\d)?|\b\d{1,2}:\d\d(?:–\d{1,2}:\d\d)?/g, 'giờ hẹn, giờ trong ngày'],
+  [/\b\d{1,2}(?:–\d{1,2})?\/\d{1,2}(?:\/\d{4})?|\b\d{1,2}(?:[–-]\d{1,2})? (?:November|December|January|February|March|July|October|Nov|Dec|Oct)(?: \d{4})?|\btháng \d{1,2}(?:\/\d{4})?|\b20[12]\d\b/g, 'ngày tháng'],
+  [/\b\d{1,3}(?:[–-]\d{1,3})? ?(?:minutes?|phút|hours?|giờ|tiếng|days?|ngày|weeks?|tuần|years?|năm|min|s|seconds?|giây|characters|chữ|words|USD|token)/g, 'thời lượng làm bài, thời gian biểu, giá giả định ghi rõ trong câu'],
+  [/\b(?:lesson|bài|Lesson|Bài|Chapters?|Chương|Section|Mục|Lab|app|Ch\.|Python|Rule|Quy tắc|tệp|file|phần|part|version|bản) \d+(?:\.\d+)?(?:[,–]\s?\d+)*|\b\d\.\d(?= (?:the|bản|hôm|where|FDE|vẽ|đo|dữ|cách|ngồi|draw|meas|is|ques|sit|có|chọn|tiêu|những|luật|a |phân))/g, 'số bài, số chương, phiên bản'],
+];
+const RIENG = {
+  's00/bat-dau-1.mjs': 'thị trường, có link nguồn', 's00/doc-tin.mjs': 'tin tuyển, có link nguồn, và ví dụ của Minh', 's00/tu-cham.mjs': 'thang tự chấm và nhân vật Minh, bịa có ghi rõ',
+  's00/mot-tuan.mjs': 'tin nhắn minh hoạ, bài ghi rõ là đặt ra', 's00/ban-do.mjs': 'thang năng lực của khoá', 's00/bat-dau-2.mjs': 'quy mô công ty và nhịp học', 's00/vai-tro.mjs': 'tình huống chung', 's00/quiz.mjs': 'thị trường, có ở bài 0.8',
+};
+const TUNG_SO = {
+  's00/gap-khach.mjs': { 10: 'LIMIT 10', '1.1': 'cỡ tệp zip', '1,1': 'cỡ tệp zip', 3.9: 'phiên bản Python', 40: 'số phiếu bấm giờ trong bảng tệp' },
+  's01/truoc-khi-gap.mjs': { 35: 'lịch khảo sát', 30: 'phòng khám trong bài tập', 15: 'phòng khám', 60: 'phòng khám', 50: 'cỡ mẫu tự chọn', 24: 'thời hạn báo lộ dữ liệu' },
+  's01/phong-van.mjs': { 50: '', 10: 'số câu hỏi trong bài đóng vai' },
+  's01/ngoi-canh.mjs': { 24: 'ngày bấm giờ', 84: '+84' },
+  's01/do-hien-tai.mjs': { 24: 'giờ trong ngày', 50: 'cỡ mẫu tự gán nhãn', 1440: 'phút trong ngày', 1: '', 32: 'bốn người × 8 giờ' },
+  's01/du-lieu-that.mjs': { 100: '100%', 7: 'Quận 7' },
+  's01/lab.mjs': { 1.5: 'thang điểm', 50: 'cỡ mẫu', 42: 'ngưỡng tham khảo', 46: 'ngưỡng tham khảo', 1.96: 'hệ số 95%', 0: '', 20: 'cỡ mẫu nên gọi', 10: 'thang điểm', 7: 'Quận 7' },
+  's01/quiz.mjs': { 13: 'số câu', 50: 'cỡ mẫu', 100: 'lời hứa trong đề', 32: 'bốn người × 8 giờ', 200: 'phương án sai', 60: '' },
+  's01/ve-quy-trinh.mjs': { 30: '17 giờ 30' },
+  's02/phan-ra.mjs': { 1: '', 20: 'cỡ thử', 50: 'cỡ mẫu' }, 's02/chon-cong-cu.mjs': { 50: 'cỡ mẫu', 300: 'số dòng luật, ví dụ', 500: 'luật đền bù' },
+  's02/dang-tien.mjs': { '0,009': 'phép tính giả định', '0,0045': 'phép tính giả định', 20000: 'phí giả định', 0.7: 'giả định', 0.3: 'giả định', 15: 'máy rửa chén; giá giả định', 40: 'lời anh Dũng', 26: 'ngày làm một tháng', 20: 'giả định', 11: 'ngày trước Tết', 3: '', 300: 'token giả định', 0.009: 'phép tính giả định', 0.0045: 'phép tính giả định' },
+  's02/tieu-chi.mjs': { 20: 'mục tiêu xấu, ví dụ', 15: 'mục tiêu, cộng từ 5 + 5 + 5', 10: 'mục tiêu hụt, để so', 70: 'mục tiêu', 100: 'cỡ mẫu tuần', 40: 'ngưỡng dừng', 1: '' },
+  's02/ban-pham-vi.mjs': { 0.5: 'giá giả định', 0.3: 'giá giả định', 15: 'mục tiêu', 100: 'cỡ mẫu tuần', 70: 'mục tiêu', 40: 'ngưỡng dừng', 20: 'câu mẫu; dự phòng', 36: 'giá giả định, bảng tách giá', 30: 'giá giả định', 25: 'ngày công giả định', 12: 'mỗi chặng', 3.2: 'mỗi tháng', 11: 'ngày trước Tết' },
+  's02/noi-kho.mjs': { 99: 'lời hứa trong tình huống', 45: '' }, 's02/lab.mjs': 'phòng khám, đặt ra và ghi rõ trong bài',
+  's02/quiz.mjs': { 14: 'số câu', 20000: 'phí giả định', 50: 'cỡ mẫu', 100: 'cỡ mẫu tuần', 300: 'phương án sai', 15: 'mục tiêu', 11: 'phòng khám', 20: 'phòng khám; giả định', 40: 'lời anh Dũng', 45: '' },
+};
+/** Chữ của bài sau khi bỏ mã, token, thuộc tính, chú thích. */
+const chuGoc = (s) => s.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/^import .*$/gm, ' ').replace(/\{\{[a-z0-9_]+\}\}/g, ' ').replace(/https?:\/\/[^\s'"`)]+/g, ' ').replace(/(?:fde|dm5|agl|pay|api|rx|nodejs|postgresql|llm|tst|dk|ga|deploy|obs|sec|tak)-[\w-]+/g, ' ')
+  .replace(/CODE\[[^\]]*\]|OUT\[[^\]]*\]/g, ' ').replace(/<code>[\s\S]*?<\/code>/g, ' ').replace(/slug: [^\n]*|chuong: \d+|so: '[^']*'|en\), \d+|\), \d+, `|'\), \d+,/g, ' ').replace(/Q\('fde\d+q\d+'/g, ' ').replace(/\], \d,/g, ' ');
+
+describe('khoá FDE: con số đi theo dữ liệu', () => {
+  it('sinh lại dữ liệu, mã và con số ra y hệt bản đang phát', { skip: coPython ? false : 'máy không có Python 3.9+' }, () => {
+    const T = fs.mkdtempSync(path.join(os.tmpdir(), 'fde-')); const D = `${T}/khach-co-trang`; const env = { ...process.env, FDE_RA: T, PYTHONIOENCODING: 'utf-8' };
+    execFileSync('python3', [`${K}/_khach/tao_du_lieu.py`, D], { env }); fs.copyFileSync(`${K}/_khach/phat/hoi.py`, `${D}/hoi.py`);
+    execFileSync('python3', [`${K}/_khach/so_lieu.py`, D], { env }); execFileSync('python3', [`${K}/_khach/sinh_ma.py`, D], { env });
+    for (const f of ['_so.mjs', '_ma.mjs']) assert.equal(fs.readFileSync(`${T}/${f}`, 'utf8'), fs.readFileSync(`${K}/${f}`, 'utf8'), `${f} cũ: chạy bash _khach/lam-lai.sh <thư mục tạm>`);
+    execFileSync('python3', ['-c', 'import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])', 'frontend/public/tai-lieu/fde-co-trang-v1.zip', `${T}/zip`]);
+    // tệp .db không so từng byte: SQLite khác phiên bản ghi khác nhau. Bản .sql chứa đủ cùng dữ liệu.
+    for (const f of ['cotrang-postgres.sql', 'quan-sat-linh.csv', 'dap-an-nhan-50-phieu.csv']) assert.equal(fs.readFileSync(`${T}/zip/khach-co-trang/${f}`, 'utf8'), fs.readFileSync(`${D}/${f}`, 'utf8'), `zip cũ: ${f}`);
+    for (const f of fs.readdirSync(`${K}/_khach/phat/phong-van`)) assert.equal(fs.readFileSync(`${T}/zip/khach-co-trang/phong-van/${f}`, 'utf8'), fs.readFileSync(`${K}/_khach/phat/phong-van/${f}`, 'utf8'), `zip cũ: ${f}`);
+    fs.rmSync(T, { recursive: true, force: true });
+  });
+
+  it('không gõ tay con số của Cò Trắng', () => {
+    const loi = [];
+    for (const d of fs.readdirSync(K).filter((x) => /^s\d\d$/.test(x))) for (const f of fs.readdirSync(`${K}/${d}`)) {
+      const ten = `${d}/${f}`; if (typeof RIENG[ten] === 'string' || typeof TUNG_SO[ten] === 'string') continue;
+      let s = chuGoc(fs.readFileSync(`${K}/${ten}`, 'utf8')); for (const [re] of CHUNG) s = s.replace(re, ' ');
+      for (const m of s.matchAll(/(?<![\w.,+#])\d+(?:[.,]\d+)*(?![\w])/g)) {
+        const x = m[0].replace(/[.,]$/, ''); const so = x.replace(/[.,](?=\d{3}(?!\d))/g, '');
+        if (Number(so) <= 8 || x in (TUNG_SO[ten] ?? {}) || so in (TUNG_SO[ten] ?? {}) || String(Number(so.replace(',', '.'))) in (TUNG_SO[ten] ?? {})) continue;
+        loi.push(`${ten}: ${x} … ${s.slice(Math.max(0, m.index - 45), m.index + 30).replace(/\s+/g, ' ')}`);
+      }
+    }
+    assert.deepEqual(loi, [], `con số lạ, viết {{tên}} hoặc thêm lý do vào TUNG_SO:\n${loi.join('\n')}`);
+  });
+
+  it('mã đơn trong bài có thật, link sang bài khác mở được', async () => {
+    const sql = fs.existsSync('frontend/public/tai-lieu/fde-co-trang-v1.zip'); assert.ok(sql);
+    const that = new Set(Object.entries(SO).filter(([k]) => /^(don_vy|don_mau|do_[123])$/.test(k)).map(([, v]) => v)); const cache = new Map(); const loi = [];
+    const bai = async (k) => { if (!cache.has(k)) { const f = path.resolve(`content/courses/${k}.mjs`); cache.set(k, fs.existsSync(f) ? new Set((await import(pathToFileURL(f).href)).default.sections.flatMap((x) => x.lessons.map((l) => l.slug))) : null); } return cache.get(k); };
+    for (const s of khoa.sections) for (const l of s.lessons) {
+      const van = l.content.replace(/<pre[\s\S]*?<\/pre>/g, ' '); for (const [m] of van.matchAll(/CT1\d{5}/g)) if (!that.has(m)) loi.push(`${l.slug}: mã ${m} gõ tay`);
+      for (const [, k, b] of l.content.matchAll(/href="\/courses\/([a-z0-9-]+)(?:\/learn\?lessonSlug=([a-z0-9-]+))?"/g)) { const ds = await bai(k); if (!ds) loi.push(`${l.slug}: không có khoá ${k}`); else if (b && !ds.has(b)) loi.push(`${l.slug}: ${k} không có bài ${b}`); }
+      assert.ok(!/\{\{/.test(l.content + l.title + l.description), `${l.slug}: còn {{…}} chưa thay`);
+    }
+    assert.deepEqual(loi, []);
+  });
+});

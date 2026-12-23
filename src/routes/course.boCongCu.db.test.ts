@@ -88,7 +88,7 @@ describe('Bài Bộ công cụ không tính vào tiến độ', { skip: !RUN }, 
       const l = Object.fromEntries((c as any).sections[0].lessons.map((x: any) => [x.title, x.id])) as Record<string, number>;
       const tich = async (id: number) => (await goi(`/api/v1/courses/${c.id}/progress`, { lessonId: id, isCompleted: true })).body.data;
       assert.equal((await tich(l.bai!)).isCourseComplete, false);
-      assert.equal((await tich(bai.a!)).isCourseComplete, false, 'bài của khoá khác không được cộng cho đủ số'); assert.equal(Number((await dong(c.id)).progressPercent), 50);
+      assert.equal((await goi(`/api/v1/courses/${c.id}/progress`, { lessonId: bai.a, isCompleted: true })).status, 404, 'bài của khoá khác'); assert.equal(Number((await dong(c.id)).progressPercent), 50);
       const r = await tich(l.quiz!); assert.equal(r.isCourseComplete, true); assert.equal(r.certificateNumber, undefined, 'quiz chưa đạt thì chưa có tờ');
       const e = await dong(c.id); assert.equal(Number(e.progressPercent), 100); assert.equal(e.status, 'COMPLETED');
       const n = await goi(`/api/v1/courses/lessons/${l.quiz}/quiz/submit`, { answers: Object.fromEntries(quizData.questions.map((q) => [q.id, [1]])) });

@@ -4095,27 +4095,27 @@ export function pipelineProblems(doc) {
 <p>📌 Read more from official sources:</p>
 <a class="link-card" href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
-  <span class="lc-body"><span class="lc-title">Bicep overview (Microsoft Learn)</span><span class="lc-sub">Tài liệu gốc về Bicep: khai báo, what-if và cách nó khác ARM JSON.</span></span>
+  <span class="lc-body"><span class="lc-title">Bicep overview (Microsoft Learn)</span><span class="lc-sub">The original Bicep documentation: declarations, what-if, and how it differs from ARM JSON.</span></span>
 </a>
 <a class="link-card" href="https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs" target="_blank" rel="noopener">
   <span class="lc-ico">📚</span>
-  <span class="lc-body"><span class="lc-title">Terraform provider azurerm</span><span class="lc-sub">Tra tên tài nguyên và tham số (<code>allow_nested_items_to_be_public</code>, backend azurerm…) trước khi viết luật.</span></span>
+  <span class="lc-body"><span class="lc-title">Terraform provider azurerm</span><span class="lc-sub">Look up resource names and arguments (<code>allow_nested_items_to_be_public</code>, the azurerm backend…) before writing a rule.</span></span>
 </a>
 <a class="link-card" href="https://learn.microsoft.com/en-us/azure/devops/pipelines/" target="_blank" rel="noopener">
   <span class="lc-ico">🔧</span>
-  <span class="lc-body"><span class="lc-title">Azure Pipelines (Microsoft Learn)</span><span class="lc-sub">Stage, deployment job, environment, Approval: đọc để biết cổng nào máy không thay được.</span></span>
+  <span class="lc-body"><span class="lc-title">Azure Pipelines (Microsoft Learn)</span><span class="lc-sub">Stages, deployment jobs, environments, Approval: read it to know which gates a machine cannot replace.</span></span>
 </a>
 <a class="link-card" href="https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/" target="_blank" rel="noopener">
   <span class="lc-ico">🔥</span>
-  <span class="lc-body"><span class="lc-title">GitLab.com — báo cáo sau sự cố 31/01/2017</span><span class="lc-sub">Bài học "sao lưu chỉ có giá trị khi đã diễn tập phục hồi", dùng cho phần dựng lại.</span></span>
+  <span class="lc-body"><span class="lc-title">GitLab.com — postmortem of the 31/01/2017 outage</span><span class="lc-sub">The lesson "a backup only has value once a restore has been rehearsed", used in the rebuild part.</span></span>
 </a>
 <a class="link-card" href="https://msrc.microsoft.com/blog/2024/01/microsoft-actions-following-attack-by-nation-state-actor-midnight-blizzard/" target="_blank" rel="noopener">
   <span class="lc-ico">🛡️</span>
-  <span class="lc-body"><span class="lc-title">MSRC — Midnight Blizzard (01/2024)</span><span class="lc-sub">Bản gốc của Microsoft về chìa khoá và tài khoản cũ không ai nhớ.</span></span>
+  <span class="lc-body"><span class="lc-title">MSRC — Midnight Blizzard (01/2024)</span><span class="lc-sub">Microsoft's own report on old keys and accounts nobody remembers.</span></span>
 </a>
 <a class="link-card" href="https://msrc.microsoft.com/blog/2023/07/microsoft-mitigates-china-based-threat-actor-storm-0558-targeting-of-customer-email/" target="_blank" rel="noopener">
   <span class="lc-ico">🔑</span>
-  <span class="lc-body"><span class="lc-title">MSRC — Storm-0558 (07/2023)</span><span class="lc-sub">Bản gốc của Microsoft về khoá ký token bị lấy.</span></span>
+  <span class="lc-body"><span class="lc-title">MSRC — Storm-0558 (07/2023)</span><span class="lc-sub">Microsoft's own report on the stolen token-signing key.</span></span>
 </a>
 <p>Next lesson: <a href="/courses/azure-devops/learn?lessonSlug=azd-10-5-quiz">10.5 — Chapter 10 quiz</a>. The course named above is the base for learning Terraform in depth at <a href="/courses/infrastructure-as-code">Infrastructure as Code</a> (in preparation) and the <a href="/roadmap/devops">DevOps</a> roadmap.</p>
 </div>

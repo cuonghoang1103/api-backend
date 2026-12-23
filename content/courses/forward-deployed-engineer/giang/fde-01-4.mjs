@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/fde-01-4.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('fde-01-4', 'Draw the process', 'Vẽ quy trình', [
+  [1, 'Draw the process', 'Vẽ quy trình',
+    '<p>A page of text is read once and forgotten. A picture on the table makes people say "no, before that I…". That sentence is why you draw.</p>',
+    '<p>Một trang chữ đọc xong là quên. Một hình đặt trên bàn thì có người nói "không, trước đó tụi chị còn…". Bạn vẽ hình chính là để nghe được câu đó.</p>'],
+  [2, 'Six symbols are enough', 'Sáu ký hiệu là đủ',
+    '<p>You do not need a drawing program. One changed word is one changed line in Git, so everybody can see what was corrected and when.</p>',
+    '<p>Không cần phần mềm vẽ. Đổi một chữ là đổi một dòng trong Git, nên ai cũng thấy được đã sửa gì và sửa khi nào.</p>'],
+  [3, 'One ticket at Co Trang, today', 'Một phiếu ở Cò Trắng, hôm nay',
+    '<p>Follow the hard path with your finger: no code, no scan. That customer waits for three searches and two phone calls. Then follow the upper row: code given, scan present, no call.</p>',
+    '<p>Lấy ngón tay đi theo nhánh khó: không có mã, không có lượt quét. Khách đó phải chờ ba lần tìm và hai cuộc gọi. Rồi đi theo hàng trên: có mã, có lượt quét, không phải gọi.</p>'],
+  [4, 'How to draw it', 'Vẽ thế nào',
+    '<p>Do not begin with the general process, because nobody works in general. One real ticket is always true, and the branches grow out of it.</p>',
+    '<p>Đừng bắt đầu từ quy trình chung, vì không ai làm việc một cách chung chung. Một phiếu thật thì luôn đúng, và các nhánh mọc ra từ đó.</p>'],
+  [5, 'When several people are involved', 'Khi có nhiều người tham gia',
+    '<p>A sequence diagram shows who talks to whom, from top to bottom in time. One question, two answers. Two things are missing: a scan, and a place where Linh and Phuc can see that they have the same customer. No language model supplies either of them.</p>',
+    '<p>Sơ đồ tuần tự cho thấy ai nói với ai, theo thời gian từ trên xuống. Một câu hỏi, hai câu trả lời. Ở đây thiếu hai thứ: một lượt quét, và một chỗ để Linh với Phúc thấy mình đang có cùng một khách. Không mô hình ngôn ngữ nào cho bạn hai thứ đó.</p>'],
+  [6, 'Trap: drawing how it should be', 'Bẫy: vẽ quy trình đáng lẽ phải có',
+    '<p>Two words you will hear: as-is, how it runs today, and to-be, how it should run after your change. Mixing them in one picture is the most common mistake.</p>',
+    '<p>Hai chữ bạn sẽ gặp: as-is là hôm nay đang chạy thế nào, to-be là sau khi thay đổi thì chạy thế nào. Trộn cả hai vào một hình là lỗi hay gặp nhất.</p>'],
+  [7, 'Look at it like a thief', 'Nhìn nó bằng mắt kẻ trộm',
+    '<p>The process map also shows where data leaks. An agent who answers everybody with an order code is polite, and that politeness is the hole.</p>',
+    '<p>Hình quy trình cũng cho thấy dữ liệu rò ở đâu. Nhân viên trả lời bất kỳ ai có mã đơn là lịch sự, và chính sự lịch sự đó là lỗ hổng.</p>'],
+  [8, 'Practice: the "cash on delivery" ticket', 'Thực hành: phiếu "tiền thu hộ"',
+    '<p>Draw it on paper first. Mermaid comes second; if you start with the syntax, you will think about brackets instead of Tam.</p>',
+    '<p>Vẽ ra giấy trước. Mermaid để sau; bắt đầu bằng cú pháp thì bạn sẽ nghĩ tới dấu ngoặc thay vì nghĩ tới chị Tâm.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>The picture shows where to look. Lesson 1.5 puts numbers on it, from the customer’s own data.</p>',
+    '<p>Hình cho biết phải nhìn vào đâu. Bài 1.5 đặt con số lên đó, lấy từ chính dữ liệu của khách.</p>'],
+]);

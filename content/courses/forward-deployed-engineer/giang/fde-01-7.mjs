@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/fde-01-7.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('fde-01-7', 'Lab 1: a discovery report for Co Trang', 'Lab 1: báo cáo khảo sát cho Cò Trắng', [
+  [1, 'Lab 1: a discovery report for Co Trang', 'Lab 1: báo cáo khảo sát cho Cò Trắng',
+    '<p>Two to three hours. The result is one page, and a labelled sample that you will need again in Chapters 5 and 7. Everything you need was made in lessons 1.1 to 1.6.</p>',
+    '<p>Hai tới ba giờ. Kết quả là một trang, và một mẫu có nhãn để dùng lại ở Chương 5 và 7. Mọi thứ cần dùng bạn đã làm ra ở bài 1.1 tới 1.6.</p>'],
+  [2, 'Four jobs, four files', 'Bốn việc, bốn tệp',
+    '<p>Do them in this order. The report is only as good as the three files under it, and Dung may ask for any of them.</p>',
+    '<p>Làm đúng thứ tự này. Báo cáo chỉ tốt bằng ba tệp nằm dưới nó, và anh Dũng có thể hỏi tới bất cứ tệp nào.</p>'],
+  [3, 'Job 1: three contradictions, and what settles them', 'Việc 1: ba chỗ mâu thuẫn, và cách phân xử',
+    '<p>Look for your own three first, then compare. "Not settled yet" is an honest answer; it becomes a line in the report under "what we do not know".</p>',
+    '<p>Tự tìm ba chỗ của mình trước, rồi mới so. "Chưa phân xử" là một câu trả lời trung thực; nó thành một dòng trong báo cáo, ở phần "điều chưa biết".</p>'],
+  [4, 'Job 2: label 50 tickets', 'Việc 2: gán nhãn 50 phiếu',
+    '<p>Twenty to thirty minutes of reading what customers really write. Agreement with the answer file on 42 to 46 tickets is good; two careful people never agree completely.</p>',
+    '<p>Hai ba mươi phút đọc đúng những gì khách thật sự viết. Khớp với đáp án chừng 42 tới 46 phiếu là tốt; hai người cẩn thận cũng không bao giờ giống nhau hoàn toàn.</p>'],
+  [5, 'How sure is a sample of 50?', 'Mẫu 50 phiếu chắc tới đâu?',
+    '<p>Chance alone can move a sample of 50 by about 14 points to either side. That is wide, and it still excludes nine out of ten. You do not need a precise number to correct a wrong one.</p>',
+    '<p>Chỉ riêng may rủi đã có thể xê dịch mẫu 50 chừng 14 điểm mỗi phía. Khoảng đó rộng, mà vẫn loại được con số chín phần mười. Không cần con số thật chính xác để sửa một con số sai.</p>'],
+  [6, 'Job 4: one page, five parts, in this order', 'Việc 4: một trang, năm phần, đúng thứ tự',
+    '<p>Dung reads the first three sentences standing up. If the surprise is on line one, he sits down and reads the rest.</p>',
+    '<p>Anh Dũng đọc ba câu đầu trong lúc đang đứng. Nếu điều bất ngờ nằm ở dòng một, anh sẽ ngồi xuống và đọc phần còn lại.</p>'],
+  [7, 'A sample: found, and first steps', 'Báo cáo mẫu: tìm ra gì, làm gì trước',
+    '<p>Compare this with yours only after you have written your own. Notice the order: the first three steps need no language model, and the customer had asked for nothing else.</p>',
+    '<p>Viết xong của mình rồi hãy so. Để ý thứ tự: ba bước đầu không cần mô hình ngôn ngữ nào, trong khi khách chỉ hỏi mua đúng thứ đó.</p>'],
+  [8, 'Points: ten, pass from seven', 'Thang điểm: mười, đạt từ bảy',
+    '<p>Give yourself the points before you open the sample. Below seven, repair the weakest line and count again.</p>',
+    '<p>Tự chấm trước khi mở báo cáo mẫu. Dưới bảy thì sửa dòng yếu nhất rồi chấm lại.</p>'],
+  [9, 'For your portfolio', 'Cho hồ sơ của bạn',
+    '<p>You turned a wish for a chatbot into five numbers and one surprising cause. Take the quiz, and then Chapter 2 decides what is worth building.</p>',
+    '<p>Bạn đã biến ước muốn có chatbot thành năm con số và một nguyên nhân bất ngờ. Làm bài kiểm tra, rồi Chương 2 quyết định thứ gì đáng dựng.</p>'],
+]);

@@ -34,10 +34,11 @@ export const lamPy = ({ so, chuong }, noiDung) => lamHai(MD, { so, chuong: CH[ch
   const n = en ? 0 : 1;
   const K = {
     nguon: (id, tep) => { const { v } = lay(id), o = v.viec[n]; const ten = tep ?? Object.keys(o.tep ?? {})[0]; return { ten, src: o.src ?? o.tep[ten] }; },
-    ma: (id, { tep, dong, hl, sm, nhan = true } = {}) => { const { ten, src } = K.nguon(id, tep); return `<div style="display:flex;flex-direction:column;gap:16px;min-width:0">${nhan && ten ? tepNhan(ten) : ''}${G.sql(cat(src, dong), { lang: LANG[(ten ?? 'x.py').split('.').pop()] ?? 'plaintext', sm, hl })}</div>`; },
+    ma: (id, { tep, dong, hl, sm, nhan = true } = {}) => { const { ten, src } = K.nguon(id, tep); return `<div style="display:flex;flex-direction:column;gap:16px;min-width:0">${nhan && ten ? tepNhan(ten) : ''}${G.sql(cat(src, dong).replace(/\n{3,}/g, '\n\n'), { lang: LANG[(ten ?? 'x.py').split('.').pop()] ?? 'plaintext', sm, hl })}</div>`; },
+    tho: (src, ten) => `<div style="display:flex;flex-direction:column;gap:16px">${tepNhan(ten)}${G.sql(src, { lang: 'plaintext' })}</div>`,
     out: (id, { dong, hl, sm = true, title = 'terminal — Python 3.15.3', wrap = 98 } = {}) => G.tc(cat(lay(id).ra[n], dong), { title, sm, hl, wrap }),
     chay: (id, o = {}) => { const a = K.ma(id, { tep: o.tep, dong: o.dong, hl: o.hl, sm: o.sm ?? !o.doc }), b = K.out(id, { dong: o.dongOut, hl: o.hlOut, wrap: o.wrap ?? (o.doc ? 98 : 52) }); return o.doc ? a + b : two(a, b); },
-    vet: (id, { hl = [], fs: co = 19 } = {}) => { const b = JSON.parse(lay(id).ra[n]).buoc; return bg([t('Step', 'Bước'), t('Line just run', 'Dòng vừa chạy'), t('Names now', 'Các tên lúc này')], b.map((x, i) => [i + 1, `<code>${G.esc(x.ma)}</code>`, Object.entries(x.bien).map(([k, v]) => `<code>${G.esc(k)} → ${G.esc(v)}</code>`).join('<br>')]), { hl, fs: co }); },
+    vet: (id, { hl = [], fs: co = 19, dong } = {}) => { const ca = JSON.parse(lay(id).ra[n]).buoc, b = dong ? ca.slice(dong[0] - 1, dong[1]) : ca; return bg([t('Step', 'Bước'), t('Line just run', 'Dòng vừa chạy'), t('Names now', 'Các tên lúc này')], b.map((x, i) => [i + 1, `<code>${G.esc(x.ma)}</code>`, Object.entries(x.bien).map(([k, v]) => `<code>${G.esc(k)} → ${G.esc(v)}</code>`).join('<br>')]), { hl, fs: co }); },
   };
   return noiDung(t, en, K);
 });

@@ -3,6 +3,7 @@
  *     node content/courses/python/_kiem.mjs --py <python3.13+> [--link]
  * 1. gạch chéo ngược đơn trong template literal (JS nuốt mất) — đọc bằng cây cú pháp, không đoán theo dòng
  * 2. cặp [EN, VI]: bản EN còn chữ Việt, bản VI giống hệt bản EN, số khối mã hai bản lệch nhau
+ *    Khối slide chèn trước bài (giang/) được tách ra và so riêng: slide EN với slide VI, bài EN với bài VI
  * 3. gạch ngang dài trong câu chữ · dấu ⟦ hay ||| còn sót · ký tự * dùng để in nghiêng
  * 4. quiz: đáp án đúng là câu dài nhất, vị trí đáp án, lời giải gọi tên phương án bằng chữ cái
  * 5. khối mã (_kiem.py): cú pháp dùng trước khi dạy, tên tệp che thư viện chuẩn, dòng quá 84 ký tự, lệnh thiếu bản Windows
@@ -13,6 +14,8 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { GIANG } from './giang/index.mjs';
+import { tachPhan } from '../_chung/slide-hai-tieng.mjs';
 const ts = createRequire(import.meta.url)('typescript');
 const thu = new URL('./', import.meta.url);
 const loi = []; const bao = (...x) => loi.push(x.join(' · '));
@@ -37,18 +40,19 @@ const chu = (h) => h.replace(/<pre>[\s\S]*?<\/pre>|<div class="(?:out|diagram)">
 for (const s of khoa.sections) for (const l of s.lessons) {
   if (/This lesson is being written/.test(l.content)) continue; soan++;
   if (/^py-0-[89]-/.test(l.slug)) continue;
-  const [en, vi] = l.content.split('<div class="ml-vi">');
-  for (const d of chu(en).split('\n')) { const sach = d.replace(/“[^”]*”|"[^"]*"/g, ''); if (VI.test(sach)) bao(l.slug, 'EN còn chữ Việt', d.trim().slice(0, 90)); }
-  for (const the of ['<pre>', 'class="out"', '<li>', '<tr>', '<h3>', 'class="diagram"', 'class="kv"']) { const a = en.split(the).length, b = vi.split(the).length; if (a !== b) bao(l.slug, 'EN/VI lệch', the, a - 1, b - 1); }
+  for (const { ten, en, vi } of tachPhan(l.content, GIANG[l.slug])) { const cho = ten === 'slide' ? `${l.slug} (slide)` : l.slug;
+  for (const d of chu(en).split('\n')) { const sach = d.replace(/“[^”]*”|"[^"]*"/g, ''); if (VI.test(sach)) bao(cho, 'EN còn chữ Việt', d.trim().slice(0, 90)); }
+  for (const the of ['<pre>', 'class="out"', '<li>', '<tr>', '<h3>', 'class="diagram"', 'class="kv"']) { const a = en.split(the).length, b = vi.split(the).length; if (a !== b) bao(cho, 'EN/VI lệch', the, a - 1, b - 1); }
   for (const [n, h] of [['EN', en], ['VI', vi]]) {
     const t = chu(h).replace(/^\s*\d+\.\d+ —.*$/gm, '').replace(/(Trap|Bẫy) —/g, '');
-    if (/[—–]/.test(t)) bao(l.slug, n, 'gạch ngang dài', t.match(/.{0,40}[—–].{0,30}/)[0]);
-    if (/⟦|⟧|\|\|\|/.test(h)) bao(l.slug, n, 'còn dấu hai thứ tiếng');
-    if (/\*\*/.test(t)) bao(l.slug, n, 'dấu ** còn sót', t.match(/.{0,30}\*\*.{0,30}/)[0]);
-    if (/(^|[\s(])\*[^*\s][^*\n]*\*/.test(t)) bao(l.slug, n, 'dấu * in nghiêng', t.match(/(^|[\s(])\*[^*\s][^*\n]*\*/)[0]);
+    if (/[—–]/.test(t)) bao(cho, n, 'gạch ngang dài', t.match(/.{0,40}[—–].{0,30}/)[0]);
+    if (/⟦|⟧|\|\|\|/.test(h)) bao(cho, n, 'còn dấu hai thứ tiếng');
+    if (/\*\*/.test(t)) bao(cho, n, 'dấu ** còn sót', t.match(/.{0,30}\*\*.{0,30}/)[0]);
+    if (/(^|[\s(])\*[^*\s][^*\n]*\*/.test(t)) bao(cho, n, 'dấu * in nghiêng', t.match(/(^|[\s(])\*[^*\s][^*\n]*\*/)[0]);
   }
   const doan = (h) => [...h.matchAll(/<(p|li|td)>([\s\S]*?)<\/\1>/g)].map((m) => m[2]);
-  const A = doan(en), B = doan(vi); A.forEach((x, i) => { const t = chu(x); if (x === B[i] && t.replace(/[`\s]/g, '').length > 25) bao(l.slug, 'VI giống hệt EN', t.trim().slice(0, 80)); });
+  const A = doan(en), B = doan(vi); A.forEach((x, i) => { const t = chu(x); if (x === B[i] && t.replace(/[`\s]/g, '').length > 25) bao(cho, 'VI giống hệt EN', t.trim().slice(0, 80)); });
+  }
   for (const m of l.content.matchAll(/href="([^"]+)"/g)) links.set(m[1], l.slug);
   for (const q of l.quiz?.questions ?? []) {
     cau++; vt[q.correctIndex]++; const [L, M] = [0, 1].map((n) => q.options.map((o) => (o.split('|||')[n] ?? o.split('|||')[0]).length));
@@ -78,7 +82,7 @@ for (const b of BAI) {
 // khối nạp một tệp bị ẩn ⇒ bài phải nói cho người học biết tệp đó (cả hai thứ tiếng), không thì gõ theo là ModuleNotFoundError
 for (const x of KHOI.filter((k) => !k.id.includes('codelab'))) {
   const bai = khoa.sections.flatMap((s) => s.lessons).find((l) => l.slug.startsWith(`py-${x.id.split('-').slice(0, 2).join('-')}-`));
-  for (const t of (x.an ?? []).filter((t) => t.endsWith('.py') && !t.endsWith('__init__.py'))) for (const [i, h] of bai.content.split('<div class="ml-vi">').entries()) if (!h.includes(`<code>${t}</code>`)) bao(x.id, `dùng tệp ẩn ${t} mà bản ${i ? 'VI' : 'EN'} không nhắc`);
+  for (const t of (x.an ?? []).filter((t) => t.endsWith('.py') && !t.endsWith('__init__.py'))) for (const [i, h] of ['en', 'vi'].map((x) => tachPhan(bai.content, GIANG[bai.slug]).at(-1)[x]).entries()) if (!h.includes(`<code>${t}</code>`)) bao(x.id, `dùng tệp ẩn ${t} mà bản ${i ? 'VI' : 'EN'} không nhắc`);
 }
 console.log(`${KHOI.length} khối chạy · ${soan} bài đã soạn · ${cau} câu quiz · đúng là câu dài nhất ${dai} (${Math.round((100 * dai) / cau)}%) · vị trí ${vt} · ${links.size} liên kết`);
 if (process.argv.includes('--link')) for (const [u, bai] of links) {

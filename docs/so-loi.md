@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 23/12/2026 — Bộ kiểm khoá Python — 63 lỗi giả sau khi gắn slide vào đầu bài (KIEMSLIDE2312)
+- **Triệu chứng:** gộp slide xong, `node content/courses/python/_kiem.mjs` báo 63 lỗi: EN/VI lệch số `<pre>`, `<li>`, `<tr>`, `<h3>`, và gạch ngang dài trong tiêu đề slide.
+- **Nguyên nhân:** bài giờ là slide EN, slide VI, bài EN, bài VI. Bộ kiểm chẻ một lần ở khối `ml-vi` đầu tiên nên đem slide EN so với cả ba phần còn lại. Phần slide lên nhánh mà chỉ chạy `kiem-slide`, không chạy bộ kiểm của khoá.
+- **Cách sửa:** `tachPhan()` trong `content/courses/_chung/slide-hai-tieng.mjs` tách khối slide rồi so từng phần, cả hai khoá Python và FDE cùng dùng; tiêu đề khối slide dùng dấu chấm giữa thay gạch dài.
+- **Ảnh hưởng:** chỉ bộ kiểm và chữ tiêu đề khối slide; nội dung bài không lệch.
+- **Bài học:** đổi hình dạng nội dung bài thì chạy mọi bộ kiểm đọc nội dung đó, và sửa phép so cho đúng hình mới chứ đừng nới nó.
+
 ### 23/12/2026 — Web (Bảng học) — tám khoá mới nằm ở nhóm "chưa xếp" (BANGHOC2312)
 - **Triệu chứng:** /bang-hoc gom Kubernetes CKA, Azure DevOps, Jenkins & GitLab CI, AWS DevOps Pro… vào "Khoá mới chưa xếp".
 - **Nguyên nhân:** `src/config/bangHoc.test.ts` bắt đúng lỗi này nhưng không nằm trong `npm test`, nên không ai thấy nó đỏ.

@@ -400,15 +400,15 @@ export default {
         `<p class="y-chinh">🎯 Seven numbers that justify the whole rest of the chapter. A single job does: <strong>read one record from file = 15 µs · execute 100 instructions = 1 µs · write one record to file = 15 µs · TOTAL = 31 µs</strong>. Therefore <strong>percent CPU utilization = 1/31 = 0.032 = 3.2 %</strong>.</p>
 <table>
 <tr><th>Step</th><th>Time</th><th>Who is busy</th><th>Share of the 31 µs</th></tr>
-<tr><td>Read one record from file</td><td>15 µs</td><td>Disk / I/O module</td><td>48,4 %</td></tr>
-<tr><td>Execute 100 instructions</td><td>1 µs</td><td><strong>Processor</strong></td><td><strong>3,2 %</strong></td></tr>
-<tr><td>Write one record to file</td><td>15 µs</td><td>Disk / I/O module</td><td>48,4 %</td></tr>
+<tr><td>Read one record from file</td><td>15 µs</td><td>Disk / I/O module</td><td>48.4 %</td></tr>
+<tr><td>Execute 100 instructions</td><td>1 µs</td><td><strong>Processor</strong></td><td><strong>3.2 %</strong></td></tr>
+<tr><td>Write one record to file</td><td>15 µs</td><td>Disk / I/O module</td><td>48.4 %</td></tr>
 <tr><td><strong>TOTAL</strong></td><td><strong>31 µs</strong></td><td>—</td><td>100 %</td></tr>
 </table>
-<p class="dap-an">✅ Đáp án: 15 + 1 + 15 = 31 µs. CPU utilization = 1/31 = 0,032258… → <strong>3,2 %</strong> (verified with python3, matches the slide exactly). Said another way: the processor is <strong>idle 96,8 % of the time</strong>, and 100 instructions in 1 µs means this machine runs at 100 MIPS.</p>
+<p class="dap-an">✅ Đáp án: 15 + 1 + 15 = 31 µs. CPU utilization = 1/31 = 0.032258… → <strong>3.2 %</strong> (verified with python3, matches the slide exactly). Said another way: the processor is <strong>idle 96.8 % of the time</strong>, and 100 instructions in 1 µs means this machine runs at 100 MIPS.</p>
 <ul>
 <li><strong>The point is not the arithmetic, it is the shape.</strong> Nothing here is badly written or badly engineered. A perfectly ordinary I/O-bound job — read, compute a little, write — leaves the most expensive component in the building unused for 30 of every 31 microseconds.</li>
-<li><strong>Now connect it to Amdahl's law from Ch.2.</strong> The processor is the part of the work with fraction <em>f</em> = 1/31. Speed it up by factor <em>k</em> and the total speedup is 1/((1−f) + f/k). Verified: <strong>k = 2 → 1,0164× · k = 10 → 1,0299× · k = 100 → 1,0330× · k = ∞ → 1,0333×</strong>. <strong>An infinitely fast processor makes this job 3,3 % faster.</strong> Buying a faster CPU is the wrong purchase.</li>
+<li><strong>Now connect it to Amdahl's law from Ch.2.</strong> The processor is the part of the work with fraction <em>f</em> = 1/31. Speed it up by factor <em>k</em> and the total speedup is 1/((1−f) + f/k). Verified: <strong>k = 2 → 1.0164× · k = 10 → 1.0299× · k = 100 → 1.0330× · k = ∞ → 1.0333×</strong>. <strong>An infinitely fast processor makes this job 3.3 % faster.</strong> Buying a faster CPU is the wrong purchase.</li>
 <li><strong>So what IS the right move?</strong> Not to make the 1 µs shorter, but to <em>fill the 30 µs</em> with somebody else's work. That is multiprogramming, and it is the subject of the next four slides. Amdahl says "stop optimising the small part"; multiprogramming says "then use the idle part".</li>
 <li><strong>Why 15 µs for a disk record is realistic and still is.</strong> Even an NVMe SSD needs tens of microseconds; a spinning disk needs milliseconds. Processors got thousands of times faster than storage, so this ratio has got <em>worse</em> since the figure was drawn, not better.</li>
 </ul>
@@ -438,21 +438,21 @@ export default {
 <li><strong>The formula the figure implies, and which the exam loves.</strong> Suppose each process spends a fraction <strong>p</strong> of its time waiting for I/O. With <em>n</em> independent processes in memory, all of them are waiting at the same time with probability p<sup>n</sup>, so <strong>CPU utilization ≈ 1 − p<sup>n</sup></strong>.</li>
 </ul>
 <table>
-<tr><th>n (processes)</th><th>p = 0,2 (compute-bound)</th><th>p = 0,5 (mixed)</th><th>p = 0,8 (I/O-bound)</th></tr>
-<tr><td>1</td><td>80,0 %</td><td>50,0 %</td><td>20,0 %</td></tr>
-<tr><td>2</td><td>96,0 %</td><td>75,0 %</td><td>36,0 %</td></tr>
-<tr><td>3</td><td>99,2 %</td><td>87,5 %</td><td>48,8 %</td></tr>
-<tr><td>4</td><td>99,8 %</td><td>93,8 %</td><td>59,0 %</td></tr>
-<tr><td>5</td><td>100,0 %</td><td>96,9 %</td><td>67,2 %</td></tr>
-<tr><td>6</td><td>100,0 %</td><td>98,4 %</td><td>73,8 %</td></tr>
-<tr><td>7</td><td>100,0 %</td><td>99,2 %</td><td>79,0 %</td></tr>
-<tr><td>8</td><td>100,0 %</td><td>99,6 %</td><td>83,2 %</td></tr>
-<tr><td>9</td><td>100,0 %</td><td>99,8 %</td><td>86,6 %</td></tr>
-<tr><td>10</td><td>100,0 %</td><td>99,9 %</td><td>89,3 %</td></tr>
+<tr><th>n (processes)</th><th>p = 0.2 (compute-bound)</th><th>p = 0.5 (mixed)</th><th>p = 0.8 (I/O-bound)</th></tr>
+<tr><td>1</td><td>80.0 %</td><td>50.0 %</td><td>20.0 %</td></tr>
+<tr><td>2</td><td>96.0 %</td><td>75.0 %</td><td>36.0 %</td></tr>
+<tr><td>3</td><td>99.2 %</td><td>87.5 %</td><td>48.8 %</td></tr>
+<tr><td>4</td><td>99.8 %</td><td>93.8 %</td><td>59.0 %</td></tr>
+<tr><td>5</td><td>100.0 %</td><td>96.9 %</td><td>67.2 %</td></tr>
+<tr><td>6</td><td>100.0 %</td><td>98.4 %</td><td>73.8 %</td></tr>
+<tr><td>7</td><td>100.0 %</td><td>99.2 %</td><td>79.0 %</td></tr>
+<tr><td>8</td><td>100.0 %</td><td>99.6 %</td><td>83.2 %</td></tr>
+<tr><td>9</td><td>100.0 %</td><td>99.8 %</td><td>86.6 %</td></tr>
+<tr><td>10</td><td>100.0 %</td><td>99.9 %</td><td>89.3 %</td></tr>
 </table>
-<p class="dap-an">✅ Đáp án — processes needed to reach 90 % CPU utilization: <strong>p = 0,2 → n = 2 (96,0 %) · p = 0,5 → n = 4 (93,8 %) · p = 0,8 → n = 11 (91,4 %) · p = 0,9 → n = 22 (90,2 %)</strong>. All verified with python3. <strong>The more a workload waits on I/O, the more processes you must keep in memory to keep the CPU busy</strong> — and the requirement grows very fast, which is why the degree of multiprogramming is a memory problem (slide 21) before it is a CPU problem.</p>
+<p class="dap-an">✅ Đáp án — processes needed to reach 90 % CPU utilization: <strong>p = 0.2 → n = 2 (96.0 %) · p = 0.5 → n = 4 (93.8 %) · p = 0.8 → n = 11 (91.4 %) · p = 0.9 → n = 22 (90.2 %)</strong>. All verified with python3. <strong>The more a workload waits on I/O, the more processes you must keep in memory to keep the CPU busy</strong> — and the requirement grows very fast, which is why the degree of multiprogramming is a memory problem (slide 21) before it is a CPU problem.</p>
 <ul>
-<li><strong>Feed the figure from slide 12 into this formula.</strong> There p = 30/31 = 0,968. Then n = 10 → 27,96 % · n = 20 → 48,1 % · n = 50 → 80,6 % · n = 100 → 96,2 %. To saturate that processor you need about a hundred concurrent jobs — which is exactly why real servers run hundreds of threads.</li>
+<li><strong>Feed the figure from slide 12 into this formula.</strong> There p = 30/31 = 0.968. Then n = 10 → 27.96 % · n = 20 → 48.1 % · n = 50 → 80.6 % · n = 100 → 96.2 %. To saturate that processor you need about a hundred concurrent jobs — which is exactly why real servers run hundreds of threads.</li>
 <li><strong>Connect back to Amdahl (Ch.2) one more time.</strong> Amdahl bounds what you gain by making a <em>part</em> faster. This formula bounds what you gain by adding <em>more work</em>. Both are curves with a ceiling and both punish the same mistake: pouring effort into the resource that is not the bottleneck.</li>
 </ul>
 <p class="pitfall">⚠️ 1 − p<sup>n</sup> assumes the processes wait <strong>independently</strong> and that memory is free. Neither is true: real processes queue on the same disk, and every extra process costs RAM. So treat the table as an <em>upper bound</em> — a real curve bends over earlier, and past some n you get thrashing (slide 32 of the deck).</p>`,
@@ -533,18 +533,18 @@ export default {
 <p class="nhan">Now derive every cell — with the two assumptions stated on slide 14: total memory = 256 M, total processor demand = 6 minutes.</p>
 <table>
 <tr><th>Cell</th><th>Uniprogramming (elapsed 5+15+10 = 30 min)</th><th>Multiprogramming (elapsed = max = 15 min)</th></tr>
-<tr><td>Processor</td><td>6 min busy ÷ 30 = <strong>20,0 %</strong></td><td>6 min busy ÷ 15 = <strong>40,0 %</strong></td></tr>
-<tr><td>Memory (time-weighted)</td><td>(5×50 + 15×100 + 10×80) = 2550 M·min ÷ (30×256) = <strong>33,2 %</strong></td><td>0–5 min: 230 M · 5–10: 180 M · 10–15: 100 M → (5×230 + 5×180 + 5×100) = 2550 ÷ (15×256) = <strong>66,4 %</strong></td></tr>
-<tr><td>Disk (JOB3 only)</td><td>10 ÷ 30 = <strong>33,3 %</strong></td><td>10 ÷ 15 = <strong>66,7 %</strong></td></tr>
-<tr><td>Printer (JOB3 only)</td><td>10 ÷ 30 = <strong>33,3 %</strong></td><td>10 ÷ 15 = <strong>66,7 %</strong></td></tr>
+<tr><td>Processor</td><td>6 min busy ÷ 30 = <strong>20.0 %</strong></td><td>6 min busy ÷ 15 = <strong>40.0 %</strong></td></tr>
+<tr><td>Memory (time-weighted)</td><td>(5×50 + 15×100 + 10×80) = 2550 M·min ÷ (30×256) = <strong>33.2 %</strong></td><td>0–5 min: 230 M · 5–10: 180 M · 10–15: 100 M → (5×230 + 5×180 + 5×100) = 2550 ÷ (15×256) = <strong>66.4 %</strong></td></tr>
+<tr><td>Disk (JOB3 only)</td><td>10 ÷ 30 = <strong>33.3 %</strong></td><td>10 ÷ 15 = <strong>66.7 %</strong></td></tr>
+<tr><td>Printer (JOB3 only)</td><td>10 ÷ 30 = <strong>33.3 %</strong></td><td>10 ÷ 15 = <strong>66.7 %</strong></td></tr>
 <tr><td>Terminal (JOB2 only) — <em>not in the table, but in Fig 9.6</em></td><td>15 ÷ 30 = <strong>50 %</strong></td><td>15 ÷ 15 = <strong>100 %</strong></td></tr>
-<tr><td>Throughput</td><td>3 jobs ÷ 0,5 h = <strong>6 jobs/hr</strong></td><td>3 jobs ÷ 0,25 h = <strong>12 jobs/hr</strong></td></tr>
-<tr><td>Mean response time</td><td>finish at 5, 20, 30 → (5+20+30)/3 = <strong>18,3 min</strong></td><td>finish at 5, 15, 10 → (5+15+10)/3 = <strong>10,0 min</strong></td></tr>
+<tr><td>Throughput</td><td>3 jobs ÷ 0.5 h = <strong>6 jobs/hr</strong></td><td>3 jobs ÷ 0.25 h = <strong>12 jobs/hr</strong></td></tr>
+<tr><td>Mean response time</td><td>finish at 5, 20, 30 → (5+20+30)/3 = <strong>18.3 min</strong></td><td>finish at 5, 15, 10 → (5+15+10)/3 = <strong>10.0 min</strong></td></tr>
 </table>
-<p class="dap-an">✅ Đáp án — all figures verified with python3 and they reproduce the slide exactly (33,2 → 33; 66,4 → 67; 18,3 → 18). <strong>The elegant part: the memory·time product is 2550 M·min in BOTH columns.</strong> Multiprogramming did not reduce the work by one byte-minute — it squeezed the identical total demand into half the wall-clock time, which is why every utilisation figure doubles and elapsed time halves. That single observation explains six of the seven rows at once.</p>
+<p class="dap-an">✅ Đáp án — all figures verified with python3 and they reproduce the slide exactly (33.2 → 33; 66.4 → 67; 18.3 → 18). <strong>The elegant part: the memory·time product is 2550 M·min in BOTH columns.</strong> Multiprogramming did not reduce the work by one byte-minute — it squeezed the identical total demand into half the wall-clock time, which is why every utilisation figure doubles and elapsed time halves. That single observation explains six of the seven rows at once.</p>
 <ul>
-<li><strong>Mean response time is the only row that is not a clean factor of two, and the only one that can go the wrong way.</strong> It fell from 18,3 to 10,0 here because the short job (JOB1, 5 min) no longer waits behind anyone. But note JOB2 got <em>worse</em>: it finished at minute 15 under both schemes, while JOB3 finished at 30 before and 10 now. Averages hide who won and who lost.</li>
-<li><strong>Cross-check against Amdahl (Ch.2).</strong> If instead of multiprogramming you had bought a processor of infinite speed, elapsed time would fall from 30 to 24 minutes (the 24 minutes of I/O wait remain) — a speedup of only <strong>1,25×</strong>. Multiprogramming gave <strong>2,00×</strong> for the price of some software. Verified with python3.</li>
+<li><strong>Mean response time is the only row that is not a clean factor of two, and the only one that can go the wrong way.</strong> It fell from 18.3 to 10.0 here because the short job (JOB1, 5 min) no longer waits behind anyone. But note JOB2 got <em>worse</em>: it finished at minute 15 under both schemes, while JOB3 finished at 30 before and 10 now. Averages hide who won and who lost.</li>
+<li><strong>Cross-check against Amdahl (Ch.2).</strong> If instead of multiprogramming you had bought a processor of infinite speed, elapsed time would fall from 30 to 24 minutes (the 24 minutes of I/O wait remain) — a speedup of only <strong>1.25×</strong>. Multiprogramming gave <strong>2.00×</strong> for the price of some software. Verified with python3.</li>
 <li><strong>Why memory use only reaches 67 % and not more.</strong> 230 of 256 M are occupied at the start, but JOB1 leaves at minute 5 and JOB3 at minute 10, so the average across the 15 minutes is lower. Real systems fix this by admitting a fourth job the moment JOB1 exits — that decision is <em>long-term scheduling</em>, slide 20.</li>
 <li><strong>What would break this answer.</strong> If two jobs both needed the printer, they could not overlap. If memory were 128 M, all three would not fit and the elapsed time would not be 15. Always check device conflicts and the memory sum <em>before</em> assuming full overlap.</li>
 </ul>

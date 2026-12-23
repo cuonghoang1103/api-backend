@@ -50,20 +50,20 @@ export default {
 <h3>Measurement 1 — the price of a round trip</h3>
 <p>PING is the cheapest command Redis has. It does no work at all. Two thousand of them, one after another, on localhost — the friendliest network that exists:</p>
 <div class="out">[1] 2000 PING tuần tự: 408,8ms → 0,204ms/lệnh → 4.893 lệnh/giây</div>
-<p>Read that again: <strong>4.893 operations per second against a database that advertises hundreds of thousands</strong>. Nothing is wrong with Redis. The 0,204ms is the socket: write the request, let the kernel schedule it, let Redis wake up, read, reply, wake your process back up. The actual PING is a rounding error inside that number.</p>
-<p>Now do real work — 10.000 SET commands, each awaited:</p>
+<p>Read that again: <strong>4,893 operations per second against a database that advertises hundreds of thousands</strong>. Nothing is wrong with Redis. The 0.204ms is the socket: write the request, let the kernel schedule it, let Redis wake up, read, reply, wake your process back up. The actual PING is a rounding error inside that number.</p>
+<p>Now do real work — 10,000 SET commands, each awaited:</p>
 <div class="out">[2a] 10.000 SET tuần tự (await từng lệnh): 1965,3ms → 5.088 lệnh/giây</div>
-<p>Writing 10.000 keys costs the <em>same</em> as pinging 10.000 times. The work is free; the waiting is everything.</p>
+<p>Writing 10,000 keys costs the <em>same</em> as pinging 10,000 times. The work is free; the waiting is everything.</p>
 
 <h3>Measurement 2 — pipelining, the single most important optimisation</h3>
-<p>A pipeline sends many commands without waiting for each reply, then reads all replies at once. Same 10.000 SETs, four ways:</p>
+<p>A pipeline sends many commands without waiting for each reply, then reads all replies at once. Same 10,000 SETs, four ways:</p>
 <div class="out">[2a] 10.000 SET tuần tự (await từng lệnh):            1965,3ms →   5.088 lệnh/giây
 [2b] 10.000 SET trong 1 pipeline:                       31,1ms → 321.960 lệnh/giây
 [2c] 10.000 SET trong 1 MULTI/EXEC:                     32,6ms → 306.914 lệnh/giây
 [2d] 10.000 SET Promise.all + enableAutoPipelining:     35,9ms → 278.617 lệnh/giây
 [2e] 10.000 SET Promise.all KHÔNG auto-pipelining:      65,8ms → 151.897 lệnh/giây</div>
 <p><strong>63× faster for the same work.</strong> Not a micro-optimisation — a different order of magnitude, available by changing three lines.</p>
-<p>Line [2e] is the subtle one. <code>Promise.all</code> alone already helps a lot (5.088 → 151.897) because the commands leave your process without blocking on each other. But ioredis with <code>enableAutoPipelining: true</code> goes further: it batches everything queued within the same event-loop tick into one write to the socket. That is the flag you want on by default.</p>
+<p>Line [2e] is the subtle one. <code>Promise.all</code> alone already helps a lot (5,088 → 151,897) because the commands leave your process without blocking on each other. But ioredis with <code>enableAutoPipelining: true</code> goes further: it batches everything queued within the same event-loop tick into one write to the socket. That is the flag you want on by default.</p>
 
 <h3>Is a bigger batch always better?</h3>
 <div class="out">[3] lô     1 lệnh/pipeline:  1960,1ms  (  5.102 lệnh/giây)
@@ -71,7 +71,7 @@ export default {
 [3] lô   100 lệnh/pipeline:    39,9ms  (250.595 lệnh/giây)
 [3] lô  1000 lệnh/pipeline:    20,2ms  (495.899 lệnh/giây)
 [3] lô 10000 lệnh/pipeline:    18,7ms  (534.799 lệnh/giây)</div>
-<p>The curve flattens hard after ~100. Going from 1 to 100 buys 49×; going from 1.000 to 10.000 buys 8%. Since Redis is single-threaded, a giant pipeline is one long command batch that <em>blocks every other client</em> while it runs. <strong>Batch in chunks of 100–1.000, not "all of it".</strong></p>
+<p>The curve flattens hard after ~100. Going from 1 to 100 buys 49×; going from 1,000 to 10,000 buys 8%. Since Redis is single-threaded, a giant pipeline is one long command batch that <em>blocks every other client</em> while it runs. <strong>Batch in chunks of 100–1,000, not "all of it".</strong></p>
 
 <h3>MGET: pipelining that is built into the command</h3>
 <div class="out">[4] 1000 GET tuần tự 200,2ms  vs  1 MGET 1000 khoá 1,6ms → nhanh hơn 127,3×</div>
@@ -87,7 +87,7 @@ export default {
 
 <h3>Choosing a client</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">ioredis 5.11.1</span><span class="v">9 packages, 1,4 MB. Promise-native, <code>enableAutoPipelining</code>, first-class Cluster and Sentinel support, Lua helpers via <code>defineCommand</code></span></div>
+  <div class="kv"><span class="k">ioredis 5.11.1</span><span class="v">9 packages, 1.4 MB. Promise-native, <code>enableAutoPipelining</code>, first-class Cluster and Sentinel support, Lua helpers via <code>defineCommand</code></span></div>
   <div class="kv"><span class="k">node-redis 6.1.0</span><span class="v">7 packages but <strong>14 MB</strong> — <code>@redis/client</code> alone is 10 MB because it ships full typings for every command plus the Search/JSON/Bloom/TimeSeries modules. Official client, RESP3 by default</span></div>
 </div>
 <p>Both are fine. This chapter uses ioredis for the measurements because auto-pipelining makes the pipeline lesson demonstrable in one flag; the production code shown at the end of each lesson uses node-redis, because that is what this site actually runs.</p>
@@ -114,7 +114,7 @@ export function getRedis() {
 <p>Three decisions in that snippet are worth defending. <strong>One client per process</strong>, not one per request — a TCP connection is expensive to open and Redis is happy to multiplex thousands of commands over one socket. <strong>A bounded retry</strong>, because an unbounded one turns a Redis blip into a pile of hung HTTP requests. And <strong>an error listener</strong>, because in Node an <code>EventEmitter</code> that emits <code>error</code> with nobody listening crashes the process — chapter 3.4 measured exactly that.</p>
 
 <div class="pitfall">
-<p><strong>The mistake that makes Redis slower than Postgres.</strong> A route that does <code>for (const id of ids) await redis.get(&#96;user:\${id}&#96;)</code> for 200 ids pays 200 round trips = ~41ms, while a single Postgres query with <code>WHERE id = ANY($1)</code> returns the same rows in ~2ms. People then conclude "Redis is slow here" and remove it. The problem was never Redis — it was the loop. <code>MGET</code> makes the same fetch 1,6ms.</p>
+<p><strong>The mistake that makes Redis slower than Postgres.</strong> A route that does <code>for (const id of ids) await redis.get(&#96;user:\${id}&#96;)</code> for 200 ids pays 200 round trips = ~41ms, while a single Postgres query with <code>WHERE id = ANY($1)</code> returns the same rows in ~2ms. People then conclude "Redis is slow here" and remove it. The problem was never Redis — it was the loop. <code>MGET</code> makes the same fetch 1.6ms.</p>
 </div>
 
 <div class="note-ct">
@@ -297,7 +297,7 @@ export function getRedis() {
 <div class="ml-en">
 <span class="eyebrow">Chapter 12 · Lesson 12.2</span>
 <h2>Cache-aside: the pattern and its four betrayals</h2>
-<p class="lead">Every measurement in this lesson runs against a real PostgreSQL database with <strong>500.000 notes and 5.000 users</strong> on the local instance from chapter 7. The expensive query is a leaderboard — <code>GROUP BY</code> over every row, ordered by total views. It is the shape of query that every product eventually grows, and the shape that caching exists for.</p>
+<p class="lead">Every measurement in this lesson runs against a real PostgreSQL database with <strong>500,000 notes and 5,000 users</strong> on the local instance from chapter 7. The expensive query is a leaderboard — <code>GROUP BY</code> over every row, ordered by total views. It is the shape of query that every product eventually grows, and the shape that caching exists for.</p>
 
 <h3>The pattern, in four lines</h3>
 <pre><code class="language-javascript">async function getLeaderboard() {
@@ -313,17 +313,17 @@ export function getRedis() {
 <div class="out">[1] Postgres bảng xếp hạng (GROUP BY 500k dòng): 48,04ms  | trang chủ 20 dòng mới nhất: 0,46ms
     payload JSON: 1231 byte
 [2] Redis GET + JSON.parse: 0,40ms → nhanh hơn Postgres 120,0×</div>
-<p>120× on the leaderboard. Note the second number on line [1] though: the "20 newest notes" query — the one that actually renders the homepage — already runs in <strong>0,46ms</strong> because chapter 7.5 put an index on <code>created_at</code>. Caching that would buy 0,06ms and cost you an invalidation bug. <strong>Cache the aggregate, not the indexed lookup.</strong></p>
-<p>And where does the 0,40ms go?</p>
+<p>120× on the leaderboard. Note the second number on line [1] though: the "20 newest notes" query — the one that actually renders the homepage — already runs in <strong>0.46ms</strong> because chapter 7.5 put an index on <code>created_at</code>. Caching that would buy 0.06ms and cost you an invalidation bug. <strong>Cache the aggregate, not the indexed lookup.</strong></p>
+<p>And where does the 0.40ms go?</p>
 <div class="out">[3] GET thô 0,26ms | JSON.parse 0,01ms | JSON.stringify 0,00ms</div>
 <p>Two thirds of it is the round trip from lesson 12.1. JSON is free at this size.</p>
 
 <h3>Betrayal 1 — the big payload, where cache LOSES</h3>
-<p>Same experiment, but caching 5.000 notes including their body text:</p>
+<p>Same experiment, but caching 5,000 notes including their body text:</p>
 <div class="out">[4] payload 1192KB: GET 4,45ms + JSON.parse 1,93ms = 6,39ms
     cùng dữ liệu lấy thẳng Postgres: 5,38ms → cache THUA 0,8×</div>
-<p>Read that carefully, because it contradicts the reason most people install Redis. Caching a 1,2 MB result made the endpoint <strong>18% slower</strong> than just asking PostgreSQL. Postgres is not slow at streaming rows; it is slow at <em>aggregating</em> them. Once the payload is large enough that transfer and <code>JSON.parse</code> dominate, the cache is just a second network hop with extra steps.</p>
-<p>The rule this measurement gives you: <strong>cache things that are expensive to COMPUTE, not things that are merely large.</strong> A 1 KB leaderboard that takes 48ms to build is a perfect cache entry. A 1,2 MB list that takes 5ms to fetch is not.</p>
+<p>Read that carefully, because it contradicts the reason most people install Redis. Caching a 1.2 MB result made the endpoint <strong>18% slower</strong> than just asking PostgreSQL. Postgres is not slow at streaming rows; it is slow at <em>aggregating</em> them. Once the payload is large enough that transfer and <code>JSON.parse</code> dominate, the cache is just a second network hop with extra steps.</p>
+<p>The rule this measurement gives you: <strong>cache things that are expensive to COMPUTE, not things that are merely large.</strong> A 1 KB leaderboard that takes 48ms to build is a perfect cache entry. A 1.2 MB list that takes 5ms to fetch is not.</p>
 
 <h3>Betrayal 2 — the hit rate is not linear</h3>
 <p>300 requests, varying what fraction hit the cache:</p>
@@ -332,7 +332,7 @@ export function getRedis() {
 [7] tỉ lệ trúng  90%: 300 request mất  1557,79ms →  5,19ms/request
 [7] tỉ lệ trúng  99%: 300 request mất   128,89ms →  0,43ms/request
 [7] tỉ lệ trúng 100%: 300 request mất    60,50ms →  0,20ms/request</div>
-<p>A 90% hit rate sounds excellent and delivers <strong>5,19ms</strong> — twelve times worse than 99%. The arithmetic is unforgiving: at 90%, one request in ten still pays the full 48ms, and that one dominates the average. This is why "we added caching and it's still slow" is such a common report, and why the number to alert on is <em>misses per second</em>, not hit percentage.</p>
+<p>A 90% hit rate sounds excellent and delivers <strong>5.19ms</strong> — twelve times worse than 99%. The arithmetic is unforgiving: at 90%, one request in ten still pays the full 48ms, and that one dominates the average. This is why "we added caching and it's still slow" is such a common report, and why the number to alert on is <em>misses per second</em>, not hit percentage.</p>
 
 <h3>Betrayal 3 — TTL, and the SET that silently removes it</h3>
 <div class="out">[5] sau    0ms: GET="xin chào" TTL=3
@@ -381,7 +381,7 @@ if (got) {
 } else {
   // lost the race: wait briefly, then re-read the cache
 }</code></pre>
-<p>It costs more (99,1ms vs 65,3ms) because the losers poll for the winner to finish. Lesson 12.4 shows why the naive <code>del</code> above is <em>wrong</em> and what to write instead.</p>
+<p>It costs more (99.1ms vs 65.3ms) because the losers poll for the winner to finish. Lesson 12.4 shows why the naive <code>del</code> above is <em>wrong</em> and what to write instead.</p>
 
 <h4>Fix C — jitter, so keys do not die together</h4>
 <div class="out">[5] 50 khoá TTL cố định 60s → tất cả hết hạn trong khoảng 60–60s (cùng một giây)
@@ -402,7 +402,7 @@ if (got) {
 </div>
 
 <div class="note-ct">
-<p><strong>How cuongthai.com does it.</strong> Production Redis right now holds <strong>26 keys in 1,23 MB</strong> with <code>maxmemory 256M</code> and <code>keyspace_hits:165 / keyspace_misses:20</code> — an 89,2% hit rate. Almost nothing on this site is a cached query; the keys are all rate-limit and quota counters (<code>rl:general:&lt;ip&gt;</code>, <code>quota:&lt;userId&gt;:month:2026-07</code>). That is a deliberate and slightly uncomfortable admission: the site's expensive reads were made fast by <em>indexes</em> in chapter 7, and an index that turns 28ms into 0,129ms is a better fix than a cache, because it has no invalidation story at all. Redis earns its place here for the things a database genuinely cannot do — counters shared across processes, which is lesson 12.4.</p>
+<p><strong>How cuongthai.com does it.</strong> Production Redis right now holds <strong>26 keys in 1.23 MB</strong> with <code>maxmemory 256M</code> and <code>keyspace_hits:165 / keyspace_misses:20</code> — an 89.2% hit rate. Almost nothing on this site is a cached query; the keys are all rate-limit and quota counters (<code>rl:general:&lt;ip&gt;</code>, <code>quota:&lt;userId&gt;:month:2026-07</code>). That is a deliberate and slightly uncomfortable admission: the site's expensive reads were made fast by <em>indexes</em> in chapter 7, and an index that turns 28ms into 0.129ms is a better fix than a cache, because it has no invalidation story at all. Redis earns its place here for the things a database genuinely cannot do — counters shared across processes, which is lesson 12.4.</p>
 </div>
 
 <div class="link-card codelab">
@@ -622,16 +622,16 @@ if (got) {
 <h2>Picking the right structure is worth 254× the RAM</h2>
 <p class="lead">Redis is not a key-value store with strings in it. It is a small library of data structures that happen to live on a server, and the difference between knowing three of them and knowing eight is measured in gigabytes of RAM you did not have to buy. Every number below is <code>used_memory</code> read from <code>INFO</code> before and after loading exactly the same information.</p>
 
-<h3>The same 100.000 sessions, three ways</h3>
+<h3>The same 100,000 sessions, three ways</h3>
 <div class="out">--- Lưu 100000 phiên đăng nhập {userId, role, ip} bằng 3 kiểu khác nhau ---
 [1] String: 100k khoá, giá trị là JSON           11,66MB  (100000 khoá, 283,41ms)
 [2] Hash: 100k khoá, mỗi khoá 3 trường           10,94MB  (100000 khoá, 436,71ms)
 [3] Hash gom lô: 1000 khoá × 100 trường JSON      5,93MB  (  1000 khoá, 320,26ms)
     → gom lô tiết kiệm 49% so với String, NHƯNG mất khả năng đặt TTL cho từng phiên</div>
-<p>Two lessons hide in there. First, a hash with three fields is <em>not</em> meaningfully cheaper than a JSON string — the win people expect from "use hashes" is not where they think it is. Second, the real saving comes from having <strong>fewer keys</strong>: 100.000 top-level keys cost roughly 5,7 MB in key overhead alone, before any of your data. Every Redis key carries a dictionary entry, an expiry slot and an object header.</p>
-<p>And the warning in that last line is the whole trade. Bucketing gives you half the RAM back and takes away <code>EXPIRE</code>, because TTL lives on keys, never on hash fields. A session store needs per-session expiry, so for sessions you pay the 11,66 MB. For something like "the last 100 events per user", bucketing is free money.</p>
+<p>Two lessons hide in there. First, a hash with three fields is <em>not</em> meaningfully cheaper than a JSON string — the win people expect from "use hashes" is not where they think it is. Second, the real saving comes from having <strong>fewer keys</strong>: 100,000 top-level keys cost roughly 5.7 MB in key overhead alone, before any of your data. Every Redis key carries a dictionary entry, an expiry slot and an object header.</p>
+<p>And the warning in that last line is the whole trade. Bucketing gives you half the RAM back and takes away <code>EXPIRE</code>, because TTL lives on keys, never on hash fields. A session store needs per-session expiry, so for sessions you pay the 11.66 MB. For something like "the last 100 events per user", bucketing is free money.</p>
 
-<h3>The encoding cliff: one extra field, 3,6× the RAM</h3>
+<h3>The encoding cliff: one extra field, 3.6× the RAM</h3>
 <p>Redis stores small collections in a compact flat layout called a <em>listpack</em> and switches to a real hash table above a configured threshold. The switch is not gradual:</p>
 <div class="out">hash  128 trường: mã hoá=listpack  RAM=  2608 byte → 20,4 byte/trường
 hash  512 trường: mã hoá=listpack  RAM= 10288 byte → 20,1 byte/trường
@@ -639,7 +639,7 @@ hash  513 trường: mã hoá=hashtable RAM= 37024 byte → 72,2 byte/trường
 hash 1000 trường: mã hoá=hashtable RAM= 64296 byte → 64,3 byte/trường
 1000 trường chẻ thành 8 hash × 125 trường: RAM=20864 byte
 hash-max-listpack-entries = 512</div>
-<p>Adding the <strong>513th field multiplied memory by 3,6</strong>. Nothing about your data changed; you crossed <code>hash-max-listpack-entries</code>. And look at the last line: the same 1.000 fields split into eight hashes of 125 cost 20.864 bytes instead of 64.296 — <strong>3,1× less</strong>, purely by staying under the threshold.</p>
+<p>Adding the <strong>513th field multiplied memory by 3.6</strong>. Nothing about your data changed; you crossed <code>hash-max-listpack-entries</code>. And look at the last line: the same 1,000 fields split into eight hashes of 125 cost 20,864 bytes instead of 64,296 — <strong>3.1× less</strong>, purely by staying under the threshold.</p>
 <p>Sets have the same behaviour, with a third encoding:</p>
 <div class="out">20 số nguyên : intset   96 byte
 + 1 chuỗi    : listpack 104 byte</div>
@@ -652,17 +652,17 @@ hash-max-listpack-entries = 512</div>
 [5] HyperLogLog: PFADD 100k id                    0,04MB  (     1 khoá, 30,65ms)
     Set đếm CHÍNH XÁC 100000 | HLL ước lượng 100165 (lệch 0,17%)
     HLL nhỏ hơn Set 95× — đổi độ chính xác lấy RAM</div>
-<p><strong>Hundreds of times smaller, 0,17% wrong.</strong> A HyperLogLog is a fixed 12 KB no matter how many items you add — one million or one billion, still 12 KB. The trade is absolute: you can ask <em>how many</em> (<code>PFCOUNT</code>) and you can merge two of them (<code>PFMERGE</code>, which is how "unique visitors this week" works), but you can <strong>never</strong> ask whether a specific user is in it. If you need <code>SISMEMBER</code>, you need a Set. <em>(Measured again with exact accounting — INFO used_memory before and after, Redis 7.4.9 — the Set took 3,68 MB and the HyperLogLog 14,5 KB: about 254× smaller. The run above printed 95× because its 0,04 MB includes measurement overhead; a dense HyperLogLog is ~12 KB of registers plus a small header. Whichever ruler you use, the gap is hundreds of times.)</em></p>
+<p><strong>Hundreds of times smaller, 0.17% wrong.</strong> A HyperLogLog is a fixed 12 KB no matter how many items you add — one million or one billion, still 12 KB. The trade is absolute: you can ask <em>how many</em> (<code>PFCOUNT</code>) and you can merge two of them (<code>PFMERGE</code>, which is how "unique visitors this week" works), but you can <strong>never</strong> ask whether a specific user is in it. If you need <code>SISMEMBER</code>, you need a Set. <em>(Measured again with exact accounting — INFO used_memory before and after, Redis 7.4.9 — the Set took 3.68 MB and the HyperLogLog 14.5 KB: about 254× smaller. The run above printed 95× because its 0.04 MB includes measurement overhead; a dense HyperLogLog is ~12 KB of registers plus a small header. Whichever ruler you use, the gap is hundreds of times.)</em></p>
 
 <h3>Membership over a dense id space: bitmaps</h3>
 <div class="out">[6] Bitmap: SETBIT cho 1.000.000 user             0,15MB  (     1 khoá, 800,00ms)
     BITCOUNT = 333334 user hoạt động, tốn đúng 152,3KB</div>
-<p>"Which of our million users were active today?" — <strong>152 KB</strong>, exact, with membership testable via <code>GETBIT</code>. One bit per user, indexed by numeric id. This is the structure behind every retention chart: one bitmap per day, then <code>BITOP AND</code> across seven of them gives weekly retention with no query at all. It only works when ids are dense integers — a bitmap for user id 8.000.000 allocates a megabyte even if that is your only user.</p>
+<p>"Which of our million users were active today?" — <strong>152 KB</strong>, exact, with membership testable via <code>GETBIT</code>. One bit per user, indexed by numeric id. This is the structure behind every retention chart: one bitmap per day, then <code>BITOP AND</code> across seven of them gives weekly retention with no query at all. It only works when ids are dense integers — a bitmap for user id 8,000,000 allocates a megabyte even if that is your only user.</p>
 
 <h3>Leaderboards: sorted sets</h3>
 <div class="out">[7] ZSet 100000 người: lấy TOP 10 0,77ms | hỏi thứ hạng 1 người 0,32ms (hạng 94725)
     top1 = user-99729 (9972 điểm) — Redis giữ sẵn thứ tự, không cần ORDER BY</div>
-<p>Compare that with lesson 12.2, where the same leaderboard from PostgreSQL cost <strong>48,04ms</strong> and could only be produced in full. A sorted set answers <em>"what rank am I?"</em> in 0,32ms — a question SQL answers with a window function over every row. When ranking is a product feature rather than a report, keep the sorted set as the source of truth and let Postgres hold the history.</p>
+<p>Compare that with lesson 12.2, where the same leaderboard from PostgreSQL cost <strong>48.04ms</strong> and could only be produced in full. A sorted set answers <em>"what rank am I?"</em> in 0.32ms — a question SQL answers with a window function over every row. When ranking is a product feature rather than a report, keep the sorted set as the source of truth and let Postgres hold the history.</p>
 
 <h3>The full menu, and when each one is the answer</h3>
 <div class="kv-grid">
@@ -683,10 +683,10 @@ hash-max-listpack-entries = 512</div>
 'lb:notes:views:2026-07'       // bảng xếp hạng theo tháng
 'rl:general:14.191.170.161'    // bộ đếm giới hạn tần suất theo IP
 'quota:42:month:2026-07'       // hạn mức theo tháng — hết tháng là khoá tự chết</code></pre>
-<p>Two rules make this pay off. Put the <strong>time bucket inside the key</strong> when the data is periodic — <code>quota:42:month:2026-07</code> needs no reset job, because next month is simply a different key. And keep prefixes short but never cryptic: with 100.000 keys, the prefix is stored 100.000 times, but a key nobody can decode during an incident costs far more than the bytes.</p>
+<p>Two rules make this pay off. Put the <strong>time bucket inside the key</strong> when the data is periodic — <code>quota:42:month:2026-07</code> needs no reset job, because next month is simply a different key. And keep prefixes short but never cryptic: with 100,000 keys, the prefix is stored 100,000 times, but a key nobody can decode during an incident costs far more than the bytes.</p>
 
 <div class="pitfall">
-<p><strong>The number that will surprise you at 3am.</strong> An empty Redis holding 1.000.000 tiny keys uses <strong>93,4 MB</strong> (measured in lesson 12.6). That is roughly 93 bytes of overhead per key before your values. Teams size Redis by adding up their value sizes, deploy, and hit <code>maxmemory</code> at a third of the expected key count. Size by <em>key count</em> first, value size second.</p>
+<p><strong>The number that will surprise you at 3am.</strong> An empty Redis holding 1,000,000 tiny keys uses <strong>93.4 MB</strong> (measured in lesson 12.6). That is roughly 93 bytes of overhead per key before your values. Teams size Redis by adding up their value sizes, deploy, and hit <code>maxmemory</code> at a third of the expected key count. Size by <em>key count</em> first, value size second.</p>
 </div>
 
 <div class="note-ct">
@@ -916,7 +916,7 @@ return {0, n}</code></pre>
 <p>Exactly right at the boundary. The price is RAM, and it is not small:</p>
 <div class="out">   RAM: cửa sổ trượt giữ 1001 phần tử = 89072 byte cho MỘT người dùng
         cửa sổ cố định 1 khoá = 56 byte | token bucket 1 hash = 96 byte</div>
-<p><strong>89 KB per user versus 56 bytes.</strong> A sliding window stores one entry per request in the window, so a limit of 1.000 means 1.000 entries. With 10.000 active users that is 890 MB — more than most Redis instances have. Sliding windows are correct and they do not scale to large limits. Use them where the limit is small and correctness matters (login: 5 per 15 minutes), not for general API throttling.</p>
+<p><strong>89 KB per user versus 56 bytes.</strong> A sliding window stores one entry per request in the window, so a limit of 1,000 means 1,000 entries. With 10,000 active users that is 890 MB — more than most Redis instances have. Sliding windows are correct and they do not scale to large limits. Use them where the limit is small and correctness matters (login: 5 per 15 minutes), not for general API throttling.</p>
 
 <h3>Algorithm 3 — token bucket, when you want to allow bursts</h3>
 <div class="out">--- Token bucket 5 token, nạp 5 token/giây ---
@@ -976,7 +976,7 @@ const release = (key, token) =&gt; redis.eval(LUA_UNLOCK, 1, key, token);</code>
 </div>
 
 <div class="note-ct">
-<p><strong>How cuongthai.com does it.</strong> Two layers, and they are deliberately different. The HTTP rate limiter uses <code>express-rate-limit</code> with <code>rate-limit-redis</code>, a fixed window of 2.000 requests per 15 minutes per IP, keyed on the <em>last</em> entry of <code>X-Forwarded-For</code> so the header cannot be spoofed. It is wrapped in a <code>failOpen</code> helper: if Redis is unreachable the middleware logs a warning and lets the request through, because a rate-limit outage must never become a site outage. That limit used to be 500 and was raised on 2026-07-07 after a single legitimate user with several tabs open exhausted it and locked their own IP out of the entire API — which looked exactly like a backend crash. The quota service is separate and uses <code>MULTI</code> with three <code>INCR</code> + <code>EXPIRE</code> pairs (65s, 90.000s, 35 days) for per-minute, per-day and per-month AI usage — atomic, and immune to the TTL bug at the top of this lesson.</p>
+<p><strong>How cuongthai.com does it.</strong> Two layers, and they are deliberately different. The HTTP rate limiter uses <code>express-rate-limit</code> with <code>rate-limit-redis</code>, a fixed window of 2,000 requests per 15 minutes per IP, keyed on the <em>last</em> entry of <code>X-Forwarded-For</code> so the header cannot be spoofed. It is wrapped in a <code>failOpen</code> helper: if Redis is unreachable the middleware logs a warning and lets the request through, because a rate-limit outage must never become a site outage. That limit used to be 500 and was raised on 2026-07-07 after a single legitimate user with several tabs open exhausted it and locked their own IP out of the entire API — which looked exactly like a backend crash. The quota service is separate and uses <code>MULTI</code> with three <code>INCR</code> + <code>EXPIRE</code> pairs (65s, 90,000s, 35 days) for per-minute, per-day and per-month AI usage — atomic, and immune to the TTL bug at the top of this lesson.</p>
 </div>
 
 <div class="link-card codelab">
@@ -1280,7 +1280,7 @@ XTRIM MAXLEN ~1000 : XLEN=40000 RAM=1.13MB (0,88ms) ← xấp xỉ, chỉ bỏ t
 XTRIM MAXLEN 1000  : XLEN=1000  RAM=0.03MB (1,40ms) ← chính xác
 XTRIM ~1000 LIMIT 0: XLEN=1000  RAM=0.03MB (1,18ms) ← xấp xỉ không giới hạn số nút quét
 stream-node-max-entries = 100</div>
-<p>Look at line two, because it surprised me. <code>MAXLEN ~1000</code> — the form every tutorial recommends — left <strong>40.000 entries</strong> and freed almost nothing. The <code>~</code> means "approximately", and by default Redis also caps how many nodes it will scan in one call, so it stops early. Either use the exact form, or pass <code>LIMIT 0</code> to let the approximate trim run to completion. Trimming is not optional: an untrimmed stream grows forever, and unlike a cache key it has no TTL to save you.</p>
+<p>Look at line two, because it surprised me. <code>MAXLEN ~1000</code> — the form every tutorial recommends — left <strong>40,000 entries</strong> and freed almost nothing. The <code>~</code> means "approximately", and by default Redis also caps how many nodes it will scan in one call, so it stops early. Either use the exact form, or pass <code>LIMIT 0</code> to let the approximate trim run to completion. Trimming is not optional: an untrimmed stream grows forever, and unlike a cache key it has no TTL to save you.</p>
 <p>Prefer <code>MAXLEN</code> when you care about memory and <code>MINID</code> when you care about time (<code>XTRIM log MINID &lt;id from 7 days ago&gt;</code>). You can also trim on write — <code>XADD jobs MAXLEN ~ 10000 * ...</code> — which is the option that never gets forgotten in a cron job.</p>
 
 <h3>Three ways to move a message, measured</h3>
@@ -1302,7 +1302,7 @@ stream-node-max-entries = 100</div>
 </div>
 
 <div class="note-ct">
-<p><strong>How cuongthai.com does it.</strong> The Socket.IO Redis adapter measured in chapter 11 is Pub/Sub: process B publishes a room broadcast, process A's subscriber receives it and delivers to its local sockets — the 5,02ms cross-process delivery from that chapter. It is the right tool precisely because a dropped broadcast is harmless: the client treats the socket as a signal and re-fetches over REST, which is the rule lesson 11.3 arrived at after watching a reconnect lose all five buffered messages.</p>
+<p><strong>How cuongthai.com does it.</strong> The Socket.IO Redis adapter measured in chapter 11 is Pub/Sub: process B publishes a room broadcast, process A's subscriber receives it and delivers to its local sockets — the 5.02ms cross-process delivery from that chapter. It is the right tool precisely because a dropped broadcast is harmless: the client treats the socket as a signal and re-fetches over REST, which is the rule lesson 11.3 arrived at after watching a reconnect lose all five buffered messages.</p>
 </div>
 
 <div class="link-card codelab">
@@ -1511,7 +1511,7 @@ stream-node-max-entries = 100</div>
 --- 3. SCAN thay cho KEYS ---
    SCAN duyệt 1000000 khoá qua 1000 vòng, tổng 857,41ms (CHẬM hơn KEYS về tổng thời gian)
    nhưng PING của client khác: trung vị 0,66ms, TỆ NHẤT 6,87ms ✓</div>
-<p>The honest framing matters here: <strong>SCAN is 2,5× slower overall</strong>. If you only measured the command, you would choose KEYS. But the number that decides is the other one — a PING that normally takes 0,46ms took <strong>126,96ms</strong>. Every API request touching Redis in that window paid that. One admin script with a <code>KEYS *</code> in it produces a site-wide latency spike that looks like a network problem.</p>
+<p>The honest framing matters here: <strong>SCAN is 2.5× slower overall</strong>. If you only measured the command, you would choose KEYS. But the number that decides is the other one — a PING that normally takes 0.46ms took <strong>126.96ms</strong>. Every API request touching Redis in that window paid that. One admin script with a <code>KEYS *</code> in it produces a site-wide latency spike that looks like a network problem.</p>
 <p><code>SCAN</code> returns a cursor and a batch, so Redis serves other clients between rounds. It comes with one property people trip on: it guarantees every key present for the whole scan is returned <em>at least once</em>, and keys may repeat. De-duplicate if that matters.</p>
 <p>The same warning applies to the family: <code>HGETALL</code> on a huge hash, <code>LRANGE 0 -1</code> on a huge list, <code>SMEMBERS</code> on a huge set. Their scanning cousins are <code>HSCAN</code>, <code>SSCAN</code>, <code>ZSCAN</code>.</p>
 
@@ -1532,7 +1532,7 @@ stream-node-max-entries = 100</div>
 <div class="out">--- 5. Đổi sang allkeys-lru ---
    ghi 50000 khoá mới: KHÔNG lỗi ✓
    DBSIZE 1001873 → 889257 | evicted_keys = 162616 (Redis tự vứt khoá cũ)</div>
-<p>With <code>allkeys-lru</code>, Redis throws away least-recently-used keys to make room — 162.616 of them — and never returns an error. That is what you want <em>if Redis is a cache</em>, and it carries an obligation: your application must survive any key disappearing at any moment. Which, if you followed lesson 12.2, it already does.</p>
+<p>With <code>allkeys-lru</code>, Redis throws away least-recently-used keys to make room — 162,616 of them — and never returns an error. That is what you want <em>if Redis is a cache</em>, and it carries an obligation: your application must survive any key disappearing at any moment. Which, if you followed lesson 12.2, it already does.</p>
 
 <div class="out">--- 6. volatile-lru: khoá không TTL thì không bị vứt ---
    toàn bộ khoá KHÔNG có TTL, ghi thêm → OOM command not allowed when used memory &gt; 'maxmemory'.
@@ -1560,8 +1560,8 @@ stream-node-max-entries = 100</div>
    keyspace_hits=7775 misses=1208 → tỉ lệ trúng 86,6%
    used_memory=16,5MB | mem_fragmentation_ratio=4,41
    ops/giây=394413 | tổng lệnh đã chạy=4386155</div>
-<p><code>SLOWLOG GET 10</code> is the first thing to run when Redis "gets slow", and it caught the <code>KEYS</code> at 21.980 microseconds without any instrumentation on your side. Set <code>slowlog-log-slower-than</code> to 10000 (10ms) in production — anything above that on an in-memory database is a bug, not a load problem.</p>
-<p><code>mem_fragmentation_ratio</code> is <code>used_memory_rss / used_memory</code>. Around 1,0–1,5 is healthy. The 4,41 above is an artefact of the test just having freed a million keys — the allocator holds the pages rather than returning them to the OS. Sustained high fragmentation on a real workload means Redis's RSS is much larger than its data, which matters when the container has a memory limit.</p>
+<p><code>SLOWLOG GET 10</code> is the first thing to run when Redis "gets slow", and it caught the <code>KEYS</code> at 21,980 microseconds without any instrumentation on your side. Set <code>slowlog-log-slower-than</code> to 10000 (10ms) in production — anything above that on an in-memory database is a bug, not a load problem.</p>
+<p><code>mem_fragmentation_ratio</code> is <code>used_memory_rss / used_memory</code>. Around 1.0–1.5 is healthy. The 4.41 above is an artefact of the test just having freed a million keys — the allocator holds the pages rather than returning them to the OS. Sustained high fragmentation on a real workload means Redis's RSS is much larger than its data, which matters when the container has a memory limit.</p>
 <p>And the pair that actually tells you whether caching is working: <code>keyspace_hits</code> and <code>keyspace_misses</code>. Lesson 12.2 showed why you should alert on <em>misses per second</em> rather than the ratio.</p>
 
 <div class="pitfall">
@@ -1569,7 +1569,7 @@ stream-node-max-entries = 100</div>
 </div>
 
 <div class="note-ct">
-<p><strong>How cuongthai.com does it.</strong> Production Redis is 7.4.9 in Docker with <code>maxmemory 256M</code> and <code>maxmemory-policy allkeys-lru</code> — configured as a cache, correctly, so a runaway key can never make writes fail. Current state: <code>used_memory 1,23M</code> against that 256M ceiling, <code>evicted_keys:0</code>, <code>expired_keys:21</code>, <code>connected_clients:4</code>, and a hit rate of 89,2%. Zero evictions with 0,5% of the ceiling used means the limit exists purely as a blast radius, not as a working constraint — which is exactly how you want a cache sized: generous enough that eviction is an emergency brake, not a daily event.</p>
+<p><strong>How cuongthai.com does it.</strong> Production Redis is 7.4.9 in Docker with <code>maxmemory 256M</code> and <code>maxmemory-policy allkeys-lru</code> — configured as a cache, correctly, so a runaway key can never make writes fail. Current state: <code>used_memory 1,23M</code> against that 256M ceiling, <code>evicted_keys:0</code>, <code>expired_keys:21</code>, <code>connected_clients:4</code>, and a hit rate of 89.2%. Zero evictions with 0.5% of the ceiling used means the limit exists purely as a blast radius, not as a working constraint — which is exactly how you want a cache sized: generous enough that eviction is an emergency brake, not a daily event.</p>
 </div>
 
 <div class="link-card codelab">
@@ -1749,7 +1749,7 @@ stream-node-max-entries = 100</div>
 <div class="ml-en">
 <span class="eyebrow">Chapter 12 · Quiz</span>
 <h2>Check what stuck</h2>
-<p class="lead">Every question below is settled by a measurement in lessons 12.1 to 12.6 — the 63× that pipelining bought, the 1,2 MB payload where caching LOST, the 500 requests that all passed a limit of 100, the 513th hash field that tripled memory. Redis is the chapter where the intuitive answer and the measured answer disagree most often, so prefer the output block.</p>
+<p class="lead">Every question below is settled by a measurement in lessons 12.1 to 12.6 — the 63× that pipelining bought, the 1.2 MB payload where caching LOST, the 500 requests that all passed a limit of 100, the 513th hash field that tripled memory. Redis is the chapter where the intuitive answer and the measured answer disagree most often, so prefer the output block.</p>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 12 · Kiểm tra</span>

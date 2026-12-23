@@ -595,7 +595,7 @@ src</div>
 <h3>🔗 Connected lessons</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-17-1-anh-docker" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 17.1 — The image: 440MB down to 58,8MB</span><span class="lc-sub">A Dockerfile for a real API, taking the image from 440 MB to 58.8 MB.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 17.1 — The image: 440MB down to 58.8MB</span><span class="lc-sub">A Dockerfile for a real API, taking the image from 440 MB to 58.8 MB.</span></span>
   <span class="lc-cta">OPEN LESSON →</span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-4-2-semver-lockfile" target="_blank" rel="noopener">
@@ -2929,7 +2929,7 @@ ${slide('dk-04', 24, '5 công thức dựng thật: ảnh cuối nhẹ hơn stag
 <h3>🔗 Connected lessons</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-17-1-anh-docker" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 17.1 — The image: 440MB down to 58,8MB</span><span class="lc-sub">Recipe one applied to a real API: 440 MB down to 58.8 MB.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 17.1 — The image: 440MB down to 58.8MB</span><span class="lc-sub">Recipe one applied to a real API: 440 MB down to 58.8 MB.</span></span>
   <span class="lc-cta">OPEN LESSON →</span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/nextjs/learn?lessonSlug=nextjs-20-3-docker" target="_blank" rel="noopener">

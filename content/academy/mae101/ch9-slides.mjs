@@ -329,7 +329,7 @@ export default {
 <li><strong>Distance</strong> — d(u, v) = ‖u − v‖. Subtract componentwise first, then take the norm of the result.</li>
 <li><strong>Worked numbers in R³</strong> — with u = (1, 2, 2) and v = (2, −1, 2): u·v = 1(2) + 2(−1) + 2(2) = 2 − 2 + 4 = <strong>4</strong>; ‖u‖ = √(1 + 4 + 4) = <strong>3</strong>; ‖v‖ = √(4 + 1 + 4) = <strong>3</strong>.</li>
 <li><strong>Distance for the same pair</strong> — u − v = (1−2, 2−(−1), 2−2) = (−1, 3, 0), so d(u, v) = √(1 + 9 + 0) = √10 ≈ <strong>3,162</strong>.</li>
-<li><strong>Angle</strong> — cos θ = (u·v)/(‖u‖·‖v‖) = 4/(3·3) = 4/9 ≈ 0,4444, giving θ ≈ <strong>63,6°</strong>. The formula works in any dimension, even where "angle" cannot be drawn.</li>
+<li><strong>Angle</strong> — cos θ = (u·v)/(‖u‖·‖v‖) = 4/(3·3) = 4/9 ≈ 0.4444, giving θ ≈ <strong>63.6°</strong>. The formula works in any dimension, even where "angle" cannot be drawn.</li>
 <li><strong>Orthogonality</strong> — u and v are <strong>orthogonal</strong> exactly when u·v = 0, which is cos θ = 0, i.e. θ = 90°. Example: (1, 2, 2)·(2, 1, −2) = 2 + 2 − 4 = <strong>0</strong>, so those two are perpendicular.</li>
 <li><strong>Algebraic rules</strong> — u·v = v·u, u·(v + w) = u·v + u·w, (cu)·v = c(u·v), and u·u = ‖u‖² ≥ 0. A clean example in R⁴: ‖(1, 2, 2, 4)‖ = √(1 + 4 + 4 + 16) = √25 = <strong>5</strong>.</li>
 </ul>

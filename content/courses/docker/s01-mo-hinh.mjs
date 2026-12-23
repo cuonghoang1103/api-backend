@@ -1092,7 +1092,7 @@ DB_PASS=bimat123</div>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-17-2-cache-tang" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 17.2 — Layer cache: the line order that makes builds 5,6× slower</span><span class="lc-sub">On a real project, layer order makes a build 5.6× slower.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 17.2 — Layer cache: the line order that makes builds 5.6× slower</span><span class="lc-sub">On a real project, layer order makes a build 5.6× slower.</span></span>
   <span class="lc-cta">OPEN LESSON →</span>
 </a>
 </div>

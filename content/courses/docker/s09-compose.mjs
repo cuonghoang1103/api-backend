@@ -525,7 +525,7 @@ it will be ignored, please remove it to avoid potential confusion</div>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-17-5-deploy-khong-gian-doan" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 17.5 — Zero downtime: 1,5% lost, or 0%</span><span class="lc-sub">A real Node API in compose: swapping the container without losing a request.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 17.5 — Zero downtime: 1.5% lost, or 0%</span><span class="lc-sub">A real Node API in compose: swapping the container without losing a request.</span></span>
   <span class="lc-cta">OPEN LESSON →</span>
 </a>
 </div>

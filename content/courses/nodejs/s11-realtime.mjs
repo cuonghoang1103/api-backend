@@ -75,14 +75,14 @@ sec-websocket-accept: Upm+pYUvMCSMenoyLWVjZht5jas=</div>
 <div class="out">B) WEBSOCKET — bắt tay 1 lần rồi đẩy 20 tin THẬT xuống:
    client → server: 591 byte | server → client: 1.491 byte | tổng 2.082 byte
    payload gốc mỗi tin: 66 byte</div>
-<p>Twenty deliveries for 2.082 bytes, handshake included — a WebSocket frame carrying 66 bytes of JSON costs about 68–72 bytes on the wire, because the frame header is 2–6 bytes and there are no headers, no cookies, no URL. Compare like for like: polling spent 15.980 bytes to deliver <em>zero</em> messages; the socket spent 2.082 to deliver twenty.</p>
+<p>Twenty deliveries for 2,082 bytes, handshake included — a WebSocket frame carrying 66 bytes of JSON costs about 68–72 bytes on the wire, because the frame header is 2–6 bytes and there are no headers, no cookies, no URL. Compare like for like: polling spent 15,980 bytes to deliver <em>zero</em> messages; the socket spent 2,082 to deliver twenty.</p>
 
 <h3>Measurement 3 — multiply by your user count</h3>
 <p>The per-request numbers look small until you put a real audience behind them. Ten thousand people with the tab open, polling every 3 seconds, for one hour:</p>
 <div class="out">C) Quy đổi 1 GIỜ, 10.000 người dùng đang mở tab:
    polling 3 giây/lần: 8,93 GB, 12.000.000 request
    websocket rỗi     : chỉ bắt tay + ping/pong định kỳ, 0 request/giây</div>
-<p>Twelve million requests an hour, 8,93GB of traffic, to transmit nothing. Each of those requests also runs your auth middleware, hits the database for the session, and occupies an event-loop tick. This is the number that turns "realtime is complicated" into "polling is unaffordable" — and note it gets <em>worse</em> as you shorten the interval, which is exactly what people do when they want it to feel faster.</p>
+<p>Twelve million requests an hour, 8.93GB of traffic, to transmit nothing. Each of those requests also runs your auth middleware, hits the database for the session, and occupies an event-loop tick. This is the number that turns "realtime is complicated" into "polling is unaffordable" — and note it gets <em>worse</em> as you shorten the interval, which is exactly what people do when they want it to feel faster.</p>
 
 <div class="callout">
 <p>Polling is not always wrong. If an event happens once an hour and a minute of latency is fine, a one-minute poll is 60 requests an hour per user and needs no new infrastructure. The trap is using a 2-second poll to imitate realtime — that is where you pay socket-level cost for polling-level latency.</p>
@@ -293,7 +293,7 @@ server.listen(<span class="tok-num">3001</span>);</code></pre>
 <div class="ml-en">
 <span class="eyebrow">Chapter 11 · Lesson 11.2</span>
 <h2>ws or Socket.IO: what convenience costs</h2>
-<p class="lead">Raw WebSocket gives you a pipe. Everything a real product needs on top of that pipe — reconnecting after a tunnel, knowing which sockets belong to which conversation, a fallback for the user behind a hostile proxy, waiting for an acknowledgement — you either write yourself or you adopt. Socket.IO is the common answer, and it is not free. This lesson measures the difference at 1.000 and 5.000 connections and then builds the abstraction that matters most: rooms.</p>
+<p class="lead">Raw WebSocket gives you a pipe. Everything a real product needs on top of that pipe — reconnecting after a tunnel, knowing which sockets belong to which conversation, a fallback for the user behind a hostile proxy, waiting for an acknowledgement — you either write yourself or you adopt. Socket.IO is the common answer, and it is not free. This lesson measures the difference at 1,000 and 5,000 connections and then builds the abstraction that matters most: rooms.</p>
 
 <h3>What Socket.IO is, precisely</h3>
 <p>It is a protocol <em>on top of</em> WebSocket, not a wrapper around it. That distinction is why a Socket.IO client cannot talk to a raw <code>ws</code> server, and vice versa. What you get for that incompatibility:</p>
@@ -312,14 +312,14 @@ ws (raw)             69,9MB    82,2MB (+12,3)  121,1MB (+51,2)
 socket.io              70,3MB   106,6MB (+36,3)  179,9MB (+109,6)
 
 thời gian mở 5.000 kết nối:  ws 1.107ms  |  socket.io 1.769ms</div>
-<p>Roughly <strong>10KB per connection for ws and 22KB for Socket.IO</strong>. Both are small — 5.000 concurrent users cost 51MB or 110MB, which any VPS can hold. Put that next to chapter 10's numbers for perspective: four people uploading 120MB videos into memory cost 729MB, seven times what 5.000 idle sockets cost. Connections are cheap; what flows through them is not.</p>
+<p>Roughly <strong>10KB per connection for ws and 22KB for Socket.IO</strong>. Both are small — 5,000 concurrent users cost 51MB or 110MB, which any VPS can hold. Put that next to chapter 10's numbers for perspective: four people uploading 120MB videos into memory cost 729MB, seven times what 5,000 idle sockets cost. Connections are cheap; what flows through them is not.</p>
 
 <h3>Measurement 2 — broadcasting to everyone</h3>
 <p>One message to every connected client, timed from the server's <code>emit()</code> call to the last client's receipt:</p>
 <div class="out">1.000 client:  ws emit 17,0ms   → tin đầu 4,9ms, tin cuối 25,3ms
 5.000 client:  ws emit 37,6ms   → tin đầu 4,0ms, tin cuối 55,1ms
 5.000 client:  io emit 49,9ms   → tin đầu 3,1ms, tin cuối 91,7ms</div>
-<p>Read the gap between "first" and "last". A broadcast is a loop: the server writes to socket 1, then socket 2, and the five-thousandth client waits for 4.999 writes ahead of it. <code>emit()</code> returning in 37ms does not mean delivery took 37ms — it means the <em>event loop was blocked for 37ms</em> doing the fan-out, which is 37ms during which no HTTP request is served either. This is the realtime version of chapter 2's lesson, and it is why the shape of your rooms is a performance decision.</p>
+<p>Read the gap between "first" and "last". A broadcast is a loop: the server writes to socket 1, then socket 2, and the five-thousandth client waits for 4,999 writes ahead of it. <code>emit()</code> returning in 37ms does not mean delivery took 37ms — it means the <em>event loop was blocked for 37ms</em> doing the fan-out, which is 37ms during which no HTTP request is served either. This is the realtime version of chapter 2's lesson, and it is why the shape of your rooms is a performance decision.</p>
 
 <h3>Rooms: the addressing model</h3>
 <p>A room is nothing more than a named set of sockets. Joining is a hash-set insert; emitting to a room iterates only that set. The design question is what you name them:</p>
@@ -360,7 +360,7 @@ socket.on(<span class="tok-str">'thread:join'</span>, (id, ack) =&gt; {
 </div>
 
 <div class="note-ct">
-<p><strong>How cuongthai.com does it.</strong> Socket.IO, with the room scheme above — <code>user:&lt;id&gt;</code>, <code>admin:&lt;id&gt;</code>, <code>thread:&lt;id&gt;</code>, <code>post:&lt;id&gt;</code> — and two decisions worth stealing. First, <strong>thread rooms are auto-joined at connect</strong>: on every connection the server queries the user's threads once and joins all of them. That was a bugfix, not a design flourish; the comment in <code>messaging.socket.ts</code> records the symptom — a user sitting on <code>/messages</code> who had not clicked into a conversation received nothing, so the unread badge froze until they refreshed. Second, <strong><code>post:reacted</code> used to be a global <code>io.emit</code></strong>: every like on any post woke up every connected socket on the site. It now goes only to <code>post:&lt;id&gt;</code>, which the feed subscribes to for the posts currently in view (capped at 500 ids per <code>post:subscribe</code> call — note: per CALL, not per socket. The counter resets on every call, so a client that simply calls again keeps joining: a copy of this handler, measured, let one socket sit in 100.000 rooms for +58,6MB of server RAM. A real per-socket cap counts what the socket holds: <code>if (socket.rooms.size &gt; 500) break;</code>). The measurement above explains why that mattered: a global emit is an O(all sockets) loop on the event loop for every single click of a like button. Presence went the same way — instead of broadcasting "user X is online" to everybody, the server computes an <em>audience</em> (friends ∪ chat peers) and emits only to those user rooms, because the old version was an O(N²) storm every time a deploy made everyone reconnect at once.</p>
+<p><strong>How cuongthai.com does it.</strong> Socket.IO, with the room scheme above — <code>user:&lt;id&gt;</code>, <code>admin:&lt;id&gt;</code>, <code>thread:&lt;id&gt;</code>, <code>post:&lt;id&gt;</code> — and two decisions worth stealing. First, <strong>thread rooms are auto-joined at connect</strong>: on every connection the server queries the user's threads once and joins all of them. That was a bugfix, not a design flourish; the comment in <code>messaging.socket.ts</code> records the symptom — a user sitting on <code>/messages</code> who had not clicked into a conversation received nothing, so the unread badge froze until they refreshed. Second, <strong><code>post:reacted</code> used to be a global <code>io.emit</code></strong>: every like on any post woke up every connected socket on the site. It now goes only to <code>post:&lt;id&gt;</code>, which the feed subscribes to for the posts currently in view (capped at 500 ids per <code>post:subscribe</code> call — note: per CALL, not per socket. The counter resets on every call, so a client that simply calls again keeps joining: a copy of this handler, measured, let one socket sit in 100,000 rooms for +58.6MB of server RAM. A real per-socket cap counts what the socket holds: <code>if (socket.rooms.size &gt; 500) break;</code>). The measurement above explains why that mattered: a global emit is an O(all sockets) loop on the event loop for every single click of a like button. Presence went the same way — instead of broadcasting "user X is online" to everybody, the server computes an <em>audience</em> (friends ∪ chat peers) and emits only to those user rooms, because the old version was an O(N²) storm every time a deploy made everyone reconnect at once.</p>
 </div>
 
 <div class="pitfall">
@@ -590,7 +590,7 @@ socket.on(<span class="tok-str">'join:safe'</span>, (threadId) =&gt; {
 <h3>Measurement 3 — the connection that is dead and does not know it</h3>
 <p>A closed tab sends a TCP FIN and the server sees <code>disconnect</code> instantly. A phone that walks into a lift sends nothing at all. To measure the second case honestly you have to simulate a black hole — a TCP proxy that stops forwarding without closing anything. With <code>pingInterval: 1000, pingTimeout: 2000</code>:</p>
 <div class="out">máy chủ phát hiện chết sau 3010ms (disconnect: ping timeout)</div>
-<p>That is <code>pingInterval + pingTimeout</code> — the worst case: the server sends a ping on the interval, then waits the timeout for a pong. (Re-measured: if the lift starts right after a pong, 3.003ms; if it also swallows the pong already on its way, only <code>pingTimeout</code>: 2.000ms. Socket.IO defaults, worst case: 45.003ms; this site's 25.000 + 60.000: 85.003ms.) Socket.IO's defaults are <strong>25.000ms + 20.000ms = up to 45 seconds</strong> before a vanished client is noticed. Until then it counts as online, sits in every room, and receives messages into the void.</p>
+<p>That is <code>pingInterval + pingTimeout</code> — the worst case: the server sends a ping on the interval, then waits the timeout for a pong. (Re-measured: if the lift starts right after a pong, 3,003ms; if it also swallows the pong already on its way, only <code>pingTimeout</code>: 2,000ms. Socket.IO defaults, worst case: 45,003ms; this site's 25,000 + 60,000: 85,003ms.) Socket.IO's defaults are <strong>25,000ms + 20,000ms = up to 45 seconds</strong> before a vanished client is noticed. Until then it counts as online, sits in every room, and receives messages into the void.</p>
 
 <h3>Measurement 4 — what reconnecting does and does not restore</h3>
 <div class="out">kết nối, socket id: JBrWhg
@@ -799,7 +799,7 @@ tự kết nối lại sau 1.053ms | id MỚI: eUE1ya (cũ: JBrWhg)
   B /count: {"localConns":0,"socketsInRoomClusterWide":0}
   phát từ TIẾN TRÌNH B (:4311) → {"emitMs":0.42,"local":0}
   ❌ client (ở A) KHÔNG nhận được gì</div>
-<p>Look at process B: <code>emit</code> returned in 0,42ms and reported success. Rooms are an <strong>in-memory map inside one process</strong>, so B's room is genuinely empty — it fanned out to nobody, correctly and instantly. Nothing to log, nothing to alert on. Symptom in production: "messages arrive sometimes", which people blame on the network for weeks.</p>
+<p>Look at process B: <code>emit</code> returned in 0.42ms and reported success. Rooms are an <strong>in-memory map inside one process</strong>, so B's room is genuinely empty — it fanned out to nobody, correctly and instantly. Nothing to log, nothing to alert on. Symptom in production: "messages arrive sometimes", which people blame on the network for weeks.</p>
 
 <h3>Measurement 2 — the adapter</h3>
 <p>Same test, with <code>@socket.io/redis-adapter</code> attached on both processes. The adapter publishes every broadcast to a Redis channel and each process replays it to its own local sockets:</p>
@@ -812,7 +812,7 @@ io.adapter(createAdapter(pub, sub));</code></pre>
   B /count: {"localConns":0,"socketsInRoomClusterWide":1}   ← B giờ THẤY socket ở A
   phát từ TIẾN TRÌNH B (:4313) → {"emitMs":1.13,"local":0}
   ✅ client (ở A) NHẬN ĐƯỢC sau 5,02ms</div>
-<p>Cross-process delivery in 5,02ms, and <code>fetchSockets()</code> on B now reports the socket living on A — the adapter makes room membership a cluster-wide question. The cost is one Redis round trip per broadcast and two extra Redis connections per process.</p>
+<p>Cross-process delivery in 5.02ms, and <code>fetchSockets()</code> on B now reports the socket living on A — the adapter makes room membership a cluster-wide question. The cost is one Redis round trip per broadcast and two extra Redis connections per process.</p>
 
 <h3>Measurement 3 — sticky sessions, and why "websocket-only" is a real choice</h3>
 <p>Two processes behind a round-robin load balancer that sends each new TCP connection to the other process — no session affinity. Same client, two transport settings:</p>

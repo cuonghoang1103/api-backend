@@ -78,7 +78,7 @@ dark   muted       surface #303031    3,95  FAIL       PASS
 </div>
 
 <div class="callout warn">
-<p><strong>All three failures are the same token.</strong> <code>--text-muted</code> fails on the light card (3,33), fails on the light surface (2,97), and fails on the dark surface (3,95). It passes in exactly one of its four placements. And the worst case, 2,97 on the light surface, is below even the 3,0 threshold that large text is allowed — so there is no font size at which that pairing conforms.</p>
+<p><strong>All three failures are the same token.</strong> <code>--text-muted</code> fails on the light card (3.33), fails on the light surface (2.97), and fails on the dark surface (3.95). It passes in exactly one of its four placements. And the worst case, 2.97 on the light surface, is below even the 3.0 threshold that large text is allowed — so there is no font size at which that pairing conforms.</p>
 </div>
 
 <h3>Confirming it in a browser, not just in Python</h3>
@@ -117,11 +117,11 @@ primary sm      rgb(228, 230, 235)  on rgb(48, 48, 49)     14px  ratio=10,56 PAS
 </div>
 
 <div class="callout warn">
-<p><strong>The large-text exemption does not apply here.</strong> WCAG relaxes the threshold from 4,5 to 3,0 for text at 24px, or 18,66px when bold. The two sizes this token is actually paired with are <strong>12px and 14px</strong> — 1.170 of the 1.169+ measured co-occurrences. Every one of those is normal text by the standard&#39;s own definition, so 4,5 is the number that applies.</p>
+<p><strong>The large-text exemption does not apply here.</strong> WCAG relaxes the threshold from 4.5 to 3.0 for text at 24px, or 18.66px when bold. The two sizes this token is actually paired with are <strong>12px and 14px</strong> — 1,170 of the 1,169+ measured co-occurrences. Every one of those is normal text by the standard&#39;s own definition, so 4.5 is the number that applies.</p>
 </div>
 
 <h3>What value would pass</h3>
-<p>Rather than guess a replacement, search the neutral greys for the closest one that clears 4,5 against each real background:</p>
+<p>Rather than guess a replacement, search the neutral greys for the closest one that clears 4.5 against each real background:</p>
 
 <pre><code class="language-python">for v in range(256):
     h = '#%02x%02x%02x' % (v, v, v)
@@ -136,9 +136,9 @@ current #8a8d91:  on #f0f2f5 = 2,97      on #303031 = 3,95
 </div>
 
 <div class="lz-flow">
-<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">light theme: <code>#8a8d91</code> → <code>#6e6e6e</code></span><span class="lz-d">Chosen against the <em>surface</em>, not the card, because surface is the harder background — the same value then scores 5,4 on white. One value covers both placements.</span></div>
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">light theme: <code>#8a8d91</code> → <code>#6e6e6e</code></span><span class="lz-d">Chosen against the <em>surface</em>, not the card, because surface is the harder background — the same value then scores 5.4 on white. One value covers both placements.</span></div>
 <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">dark theme: <code>#8a8d91</code> → <code>#979797</code></span><span class="lz-d">The token stops being theme-independent, which is the actual defect. Its lightness has to move in opposite directions for the two backgrounds; one hex cannot do both.</span></div>
-<div class="lz-step"><span class="lz-k">✓</span><span class="lz-t">2.537 call sites, zero touched</span><span class="lz-d">This is Chapter 6&#39;s mechanism collecting its dividend: because every one of those uses reads <code>var(--text-muted)</code>, two lines in <code>globals.css</code> fix all of them, and no <code>.tsx</code> file changes.</span></div>
+<div class="lz-step"><span class="lz-k">✓</span><span class="lz-t">2,537 call sites, zero touched</span><span class="lz-d">This is Chapter 6&#39;s mechanism collecting its dividend: because every one of those uses reads <code>var(--text-muted)</code>, two lines in <code>globals.css</code> fix all of them, and no <code>.tsx</code> file changes.</span></div>
 </div>
 
 <div class="pitfall">
@@ -146,14 +146,14 @@ current #8a8d91:  on #f0f2f5 = 2,97      on #303031 = 3,95
 </div>
 
 <div class="callout">
-<p><strong>One sentence.</strong> Of twelve real text-on-background combinations in this palette, nine pass AA and the three that fail are all <code>--text-muted</code> — the only text token holding the same hex in both themes — which is used 2.537 times, 1.169 of them at 12px or 14px, and is fixed by changing two lines rather than 2.537 call sites.</p>
+<p><strong>One sentence.</strong> Of twelve real text-on-background combinations in this palette, nine pass AA and the three that fail are all <code>--text-muted</code> — the only text token holding the same hex in both themes — which is used 2,537 times, 1,169 of them at 12px or 14px, and is fixed by changing two lines rather than 2,537 call sites.</p>
 </div>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WCAG 2.2 — Contrast (Minimum), 1.4.3</span><span class="lc-sub">w3.org/WAI/WCAG22/Understanding/contrast-minimum — the 4,5 and 3,0 thresholds, the definition of &quot;large&quot; text, and exactly which text is exempt.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WCAG — relative luminance</span><span class="lc-sub">w3.org/WAI/GL/wiki/Relative_luminance — the formula implemented above, including why the 0,03928 branch exists.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WCAG 2.2 — Contrast (Minimum), 1.4.3</span><span class="lc-sub">w3.org/WAI/WCAG22/Understanding/contrast-minimum — the 4.5 and 3.0 thresholds, the definition of &quot;large&quot; text, and exactly which text is exempt.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WCAG — relative luminance</span><span class="lc-sub">w3.org/WAI/GL/wiki/Relative_luminance — the formula implemented above, including why the 0.03928 branch exists.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — color contrast</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/Accessibility/Understanding_WCAG/Perceivable/Color_contrast — the practical version, with the failure modes.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 6 — variables as the theme mechanism</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — why the two-line fix reaches 2.537 call sites, and what it costs when only half of it ships.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 6 — variables as the theme mechanism</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — why the two-line fix reaches 2,537 call sites, and what it costs when only half of it ships.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Bài 9.1</span>
@@ -315,8 +315,8 @@ hien tai #8a8d91:  tren #f0f2f5 = 2,97      tren #303031 = 3,95
 <span class="lz-nbody">The text inside them uses <code>text-text-primary</code>, which Chapter 6 established maps to <code>var(--text-primary)</code> — a value that <em>changes with the theme</em>. Also perfectly reasonable, and in fact the rule the rest of the codebase is supposed to follow.</span>
 </div>
 <div class="lz-stage lz-badge">
-<span class="lz-node"><span class="lz-ntitle">the combination</span><span class="lz-nsub">1,16 in the light theme</span></span>
-<span class="lz-nbody">Under the light theme <code>--text-primary</code> resolves to <code>#050505</code>. Near-black text on a <code>#18191a</code> surface. Measured on <code>/repos</code> before the fix: <strong>rgb(5,5,5) on rgb(24,25,26), ratio 1,16</strong>, against an AA minimum of 4,5.</span>
+<span class="lz-node"><span class="lz-ntitle">the combination</span><span class="lz-nsub">1.16 in the light theme</span></span>
+<span class="lz-nbody">Under the light theme <code>--text-primary</code> resolves to <code>#050505</code>. Near-black text on a <code>#18191a</code> surface. Measured on <code>/repos</code> before the fix: <strong>rgb(5,5,5) on rgb(24,25,26), ratio 1.16</strong>, against an AA minimum of 4.5.</span>
 </div>
 </div>
 
@@ -372,7 +372,7 @@ hex duoc chan nhung khong con dung nua : 0
 </div>
 
 <div class="callout ok">
-<p><strong>The guard is still complete.</strong> Zero gaps and zero stale entries, sixteen days after it was written. The one guarded hex that is not below 1,5 is <code>#1c2f52</code> at 1,53 — just over the line, and harmless to include. This is what a maintained snapshot looks like, and it is worth stating plainly: <em>the audit went looking for a hole and did not find one.</em></p>
+<p><strong>The guard is still complete.</strong> Zero gaps and zero stale entries, sixteen days after it was written. The one guarded hex that is not below 1.5 is <code>#1c2f52</code> at 1.53 — just over the line, and harmless to include. This is what a maintained snapshot looks like, and it is worth stating plainly: <em>the audit went looking for a hole and did not find one.</em></p>
 </div>
 
 <h3>Where it can still leak</h3>
@@ -391,12 +391,12 @@ hex duoc chan nhung khong con dung nua : 0
 </div>
 
 <div class="callout">
-<p><strong>One sentence.</strong> A dark background from one file plus a theme-aware text token from another produced a 1,16 contrast ratio across 142 files, and the fix was not to edit those files but to re-declare the theme variables on the dark surfaces themselves — a self-enforcing rule that today still covers all 51 arbitrary dark hexes with zero gaps, leaking only where a variant prefix creates a class name the guard selector cannot match.</p>
+<p><strong>One sentence.</strong> A dark background from one file plus a theme-aware text token from another produced a 1.16 contrast ratio across 142 files, and the fix was not to edit those files but to re-declare the theme variables on the dark surfaces themselves — a self-enforcing rule that today still covers all 51 arbitrary dark hexes with zero gaps, leaking only where a variant prefix creates a class name the guard selector cannot match.</p>
 </div>
 
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — using CSS custom properties</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties — the inheritance behaviour that makes re-declaring on a container reach every descendant.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WCAG 2.2 — 1.4.3 Contrast (Minimum)</span><span class="lc-sub">w3.org/WAI/WCAG22/Understanding/contrast-minimum — the 4,5 threshold that 1,16 misses by a factor of nearly four.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WCAG 2.2 — 1.4.3 Contrast (Minimum)</span><span class="lc-sub">w3.org/WAI/WCAG22/Understanding/contrast-minimum — the 4.5 threshold that 1.16 misses by a factor of nearly four.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">globals.css, the comment above <code>.dark-surface</code></span><span class="lc-sub">The primary source for this lesson: the incident, the measurement, the two candidate fixes and why the second was chosen — written at the time, in the file it fixes.</span></span></div>
 <div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 5 — extending the config</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — the naming argument whose absence produced a 51-entry hand-maintained list.</span></span></div>
 </div>
@@ -1152,9 +1152,9 @@ grep -c 'framer-motion' src/**/*.tsx     : 34   (34 file dung, khong ai kiem tra
 <h2>What Chapter 9 measured</h2>
 <p class="lead">Eight questions, twelve minutes. Every number here comes straight from THIS repo — not from the documentation, and not from a sample project.</p>
 <div class="lz-stack">
-<div class="lz-layer"><span class="lz-lname">9.1 — the failure that fits in one token</span><span class="lz-lnote">of 12 real text-on-background pairs, 3 fail AA. All three are <code>--text-muted</code> — the ONLY text token holding the same hex in both themes. 2.537 uses, fixed by changing 2 lines</span></div>
-<div class="lz-layer"><span class="lz-lname">9.2 — the 1,16 incident</span><span class="lz-lnote">near-black text on a fixed dark surface, 142 files / 622 uses. The fix re-declares the theme variables on the dark surfaces themselves — self-enforcing, blast radius zero</span></div>
-<div class="lz-layer"><span class="lz-lname">9.3 — the wider hunt</span><span class="lz-lnote">326 static class tokens (0,28%) resolve to nothing. 90% concentrate in three buckets: dead alpha (81), a token that never existed (76), missing plugin (13)</span></div>
+<div class="lz-layer"><span class="lz-lname">9.1 — the failure that fits in one token</span><span class="lz-lnote">of 12 real text-on-background pairs, 3 fail AA. All three are <code>--text-muted</code> — the ONLY text token holding the same hex in both themes. 2,537 uses, fixed by changing 2 lines</span></div>
+<div class="lz-layer"><span class="lz-lname">9.2 — the 1.16 incident</span><span class="lz-lnote">near-black text on a fixed dark surface, 142 files / 622 uses. The fix re-declares the theme variables on the dark surfaces themselves — self-enforcing, blast radius zero</span></div>
+<div class="lz-layer"><span class="lz-lname">9.3 — the wider hunt</span><span class="lz-lnote">326 static class tokens (0.28%) resolve to nothing. 90% concentrate in three buckets: dead alpha (81), a token that never existed (76), missing plugin (13)</span></div>
 <div class="lz-layer"><span class="lz-lname">9.4 — focus rings</span><span class="lz-lnote">526 outline-none uses, 86% replace the ring. 72 do not, and 58 of those are input/textarea/select — the places keyboard users need it</span></div>
 <div class="lz-layer"><span class="lz-lname">9.5 — motion, corrected</span><span class="lz-lnote">7 ambient animations all guarded, in 9 <code>@media (prefers-reduced-motion: reduce)</code> blocks. My element-level grep reported NO GUARDS — false alarm, and worth keeping in the record</span></div>
 </div>

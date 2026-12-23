@@ -323,13 +323,13 @@ new Worker('email', async (job) =&gt; {
       priority     = 0
    kiểu của bull:t2:wait = list (danh sách chờ), id trong đó: ["1"]</div>
 <p>That is the entire magic trick. A job is a <strong>Redis hash</strong> holding your data plus bookkeeping, and its id sits in a <strong>list</strong> called <code>wait</code>. The worker does a blocking pop from that list, moves the id to <code>active</code>, takes a lock, runs your function, and moves it to <code>completed</code> or <code>failed</code>. Every step is one of the operations from chapter 12. There is no daemon, no broker process — <em>BullMQ is a library, not a server</em>, and the queue lives entirely in Redis.</p>
-<p>Which means the entire chapter-12 rulebook applies. In particular: <strong>never point BullMQ at a Redis configured with <code>allkeys-lru</code></strong>. Lesson 12.6 measured 162.616 keys evicted under memory pressure; if some of those are your jobs, the jobs are simply gone, and nothing will tell you. BullMQ needs a Redis with <code>maxmemory-policy noeviction</code> — the one setting that lesson called dangerous for a cache is the required setting for a queue. Measured for the video of this lesson: 20,000 jobs added to a 3 MB Redis set to <code>allkeys-lru</code> — BullMQ prints <code>IMPORTANT! Eviction policy is allkeys-lru. It should be "noeviction"</code>, <code>add()</code> never throws, and 18,118 of the 20,000 jobs can never run; even the id counter <code>bull:&lt;queue&gt;:id</code> was evicted, so ids restarted at 1 and new jobs overwrote old ones. This site's own Redis (<code>docker-compose.yml</code>) is a cache with <code>allkeys-lru</code> — a queue would need a second instance.</p>
+<p>Which means the entire chapter-12 rulebook applies. In particular: <strong>never point BullMQ at a Redis configured with <code>allkeys-lru</code></strong>. Lesson 12.6 measured 162,616 keys evicted under memory pressure; if some of those are your jobs, the jobs are simply gone, and nothing will tell you. BullMQ needs a Redis with <code>maxmemory-policy noeviction</code> — the one setting that lesson called dangerous for a cache is the required setting for a queue. Measured for the video of this lesson: 20,000 jobs added to a 3 MB Redis set to <code>allkeys-lru</code> — BullMQ prints <code>IMPORTANT! Eviction policy is allkeys-lru. It should be "noeviction"</code>, <code>add()</code> never throws, and 18,118 of the 20,000 jobs can never run; even the id counter <code>bull:&lt;queue&gt;:id</code> was evicted, so ids restarted at 1 and new jobs overwrote old ones. This site's own Redis (<code>docker-compose.yml</code>) is a cache with <code>allkeys-lru</code> — a queue would need a second instance.</p>
 
 <h3>Cost per job</h3>
 <div class="out">   add() từng cái  : 1000 job trong 286,6ms → 3.489 job/giây
    addBulk()       : 5000 job trong 134,2ms → 37.249 job/giây (nhanh hơn 11×)
    10.000 job đang chờ = 2,39MB → ~250 byte/job</div>
-<p>3.489 jobs/second from a single <code>add()</code> loop is the round-trip cost of lesson 12.1 showing up again, and <code>addBulk()</code> is the pipeline fix — <strong>11× faster</strong>. Any time you fan out ("email all 50.000 subscribers"), use <code>addBulk</code> in chunks.</p>
+<p>3,489 jobs/second from a single <code>add()</code> loop is the round-trip cost of lesson 12.1 showing up again, and <code>addBulk()</code> is the pipeline fix — <strong>11× faster</strong>. Any time you fan out ("email all 50,000 subscribers"), use <code>addBulk</code> in chunks.</p>
 <p>250 bytes per waiting job is the number to size with. A million-job backlog is 250 MB of Redis, which is more than the 256 MB ceiling on this site's production instance. Backlogs are not free storage.</p>
 
 <h3>Concurrency, and the measurement that decides your architecture</h3>
@@ -368,7 +368,7 @@ await emailQueue.add('password-reset', { userId: 42, token });</code></pre>
 </div>
 
 <div class="note-ct">
-<p><strong>How cuongthai.com does it.</strong> The site does <em>not</em> run BullMQ, and the reason is written in <code>src/services/embedQueue.service.ts</code>: one Node process, no horizontal scaling yet, and BullMQ brings a real dependency weight (the file says "50MB") — a fresh <code>npm i bullmq ioredis</code> measured here (BullMQ 6.7.2, November 2026) is <strong>19 packages and 16 MB</strong>, of which <code>luxon</code> alone is 4,5 MB (it is there for cron parsing). Instead there is a plain in-memory array with a <code>_processing</code> flag: effectively <code>concurrency: 1</code>. Reading this lesson against that file is the exercise: the in-process queue gets the latency win from 13.1 for free, and gives up every single thing measured above — no second worker, no restart survival, no <code>addBulk</code>, no priority.</p>
+<p><strong>How cuongthai.com does it.</strong> The site does <em>not</em> run BullMQ, and the reason is written in <code>src/services/embedQueue.service.ts</code>: one Node process, no horizontal scaling yet, and BullMQ brings a real dependency weight (the file says "50MB") — a fresh <code>npm i bullmq ioredis</code> measured here (BullMQ 6.7.2, November 2026) is <strong>19 packages and 16 MB</strong>, of which <code>luxon</code> alone is 4.5 MB (it is there for cron parsing). Instead there is a plain in-memory array with a <code>_processing</code> flag: effectively <code>concurrency: 1</code>. Reading this lesson against that file is the exercise: the in-process queue gets the latency win from 13.1 for free, and gives up every single thing measured above — no second worker, no restart survival, no <code>addBulk</code>, no priority.</p>
 </div>
 
 <div class="link-card codelab">
@@ -937,7 +937,7 @@ new Worker('cron', async () =&gt; {
     opts: { jobId: &#96;digest-\${u.id}-\${today}&#96;, attempts: 3 },
   })));
 });</code></pre>
-<p>The fan-out version gets everything from this chapter for free: each user's digest retries independently, a failure affects one person instead of fifty thousand, progress is visible as a shrinking queue, and <code>addBulk</code> makes the enqueue itself 11× cheaper (lesson 13.2). The monolithic version has none of that and fails 40.000 users deep with no record of where it stopped.</p>
+<p>The fan-out version gets everything from this chapter for free: each user's digest retries independently, a failure affects one person instead of fifty thousand, progress is visible as a shrinking queue, and <code>addBulk</code> makes the enqueue itself 11× cheaper (lesson 13.2). The monolithic version has none of that and fails 40,000 users deep with no record of where it stopped.</p>
 
 <div class="pitfall">
 <p><strong>Cron patterns run in a timezone, and servers run in UTC.</strong> <code>'0 3 * * *'</code> without a <code>tz</code> fires at 3am UTC, which is 10am in Vietnam — a "nightly cleanup" running in the middle of the working day. Always pass <code>tz</code> explicitly, and remember that a job scheduled for 2:30am will fire twice or zero times in countries with daylight saving. Also: if your process is down when a scheduled time passes, that occurrence is simply skipped. A scheduler is not a guarantee that something ran, only that something was <em>asked</em> to run.</p>
@@ -1132,7 +1132,7 @@ new Worker('cron', async () =&gt; {
 <div class="ml-en">
 <span class="eyebrow">Chapter 13 · Lesson 13.5</span>
 <h2>When the worker dies: stalled jobs, deploys and cleanup</h2>
-<p class="lead">Everything so far assumed the worker keeps running. It does not. It gets deployed over, OOM-killed, rescheduled by the orchestrator, or crashes on a bug in job 4.000 of 10.000. This lesson kills a worker on purpose, mid-job, and measures what survives.</p>
+<p class="lead">Everything so far assumed the worker keeps running. It does not. It gets deployed over, OOM-killed, rescheduled by the orchestrator, or crashes on a bug in job 4,000 of 10,000. This lesson kills a worker on purpose, mid-job, and measures what survives.</p>
 
 <h3>Measurement 1 — SIGKILL in the middle of a job</h3>
 <div class="out">--- SIGKILL worker giữa lúc job đang chạy ---
@@ -1189,7 +1189,7 @@ process.on('SIGINT', shutdown);    // Ctrl+C khi chạy máy cục bộ</code></
 <h3>Cleanup, or Redis fills up with your history</h3>
 <div class="out">   3000 job xong, KHÔNG dọn: giữ lại 3000 bản ghi, RAM +3,94MB
    3000 job xong, removeOnComplete:100: giữ lại 100 bản ghi, RAM +0,49MB</div>
-<p>Completed jobs are kept by default, forever. Three thousand trivial jobs cost 3,94 MB; at production volume that is how a queue quietly consumes the 256 MB from lesson 12.6 and starts refusing writes with <code>OOM command not allowed</code>. Set retention on every queue:</p>
+<p>Completed jobs are kept by default, forever. Three thousand trivial jobs cost 3.94 MB; at production volume that is how a queue quietly consumes the 256 MB from lesson 12.6 and starts refusing writes with <code>OOM command not allowed</code>. Set retention on every queue:</p>
 <pre><code class="language-javascript">const emailQueue = new Queue('email', {
   connection,
   defaultJobOptions: {

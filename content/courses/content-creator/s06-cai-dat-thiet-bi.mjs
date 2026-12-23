@@ -441,9 +441,9 @@ ${slide('cr-06', 13, 'Bảng dung lượng GB/giờ')}
 
 <h3>What that means for modes you will actually use</h3>
 <div class="kv-grid">
-<div class="kv"><span class="k">Pocket 3, any mode (ceiling)</span><span class="v">≈0,97 GB/phút · ≈58,5 GB/giờ — DJI's published maximum bitrate. Real footage is usually well below this; it is a safe worst-case for planning card space, not a typical number.</span></div>
-<div class="kv"><span class="k">iPhone HEVC 4K·30 (estimate)</span><span class="v">≈0,17 GB/phút · ≈10 GB/giờ — Apple does not publish a fixed bitrate for HEVC recording (it is scene-adaptive); this is a widely cross-checked community estimate, not an Apple number. Measure your own footage with ffprobe to confirm.</span></div>
-<div class="kv"><span class="k">iPhone HEVC 4K·60 (estimate)</span><span class="v">≈0,40 GB/phút · ≈24 GB/giờ — same caveat as above.</span></div>
+<div class="kv"><span class="k">Pocket 3, any mode (ceiling)</span><span class="v">≈0.97 GB/phút · ≈58.5 GB/giờ — DJI's published maximum bitrate. Real footage is usually well below this; it is a safe worst-case for planning card space, not a typical number.</span></div>
+<div class="kv"><span class="k">iPhone HEVC 4K·30 (estimate)</span><span class="v">≈0.17 GB/phút · ≈10 GB/giờ — Apple does not publish a fixed bitrate for HEVC recording (it is scene-adaptive); this is a widely cross-checked community estimate, not an Apple number. Measure your own footage with ffprobe to confirm.</span></div>
+<div class="kv"><span class="k">iPhone HEVC 4K·60 (estimate)</span><span class="v">≈0.40 GB/phút · ≈24 GB/giờ — same caveat as above.</span></div>
 <div class="kv"><span class="k">iPhone ProRes</span><span class="v">Apple states ProRes files run "up to 30 times larger" than the same shot in HEVC — at 4K·30 that could mean several GB per minute. Only shoot it when you will actually grade (see Lesson 6.2).</span></div>
 </div>
 
@@ -478,7 +478,7 @@ ${slide('cr-06', 15, 'Checklist thực hành cuối chương')}
 <h3>📌 Summary</h3>
 <ul>
 <li>GB/minute = Mbps × 60 ÷ 8 ÷ 1000 — use ffprobe on your own footage instead of trusting a spec sheet alone.</li>
-<li>Pocket 3's published bitrate ceiling is ≈0,97 GB/phút; iPhone HEVC 4K modes run roughly 0,17–0,40 GB/phút (estimates).</li>
+<li>Pocket 3's published bitrate ceiling is ≈0.97 GB/phút; iPhone HEVC 4K modes run roughly 0.17–0.40 GB/phút (estimates).</li>
 <li>Cards need a U3/V30 rating, not just capacity — DJI's recommended list is the safe default.</li>
 <li>Run two cards in rotation; format inside the camera; never fill to 100%.</li>
 <li>Pocket 3 stops recording if it overheats — plan breaks during demanding 4K120/ProRes sessions in hot weather.</li>

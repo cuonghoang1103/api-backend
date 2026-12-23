@@ -52,7 +52,7 @@ export default {
 <p>Both contain the same facts. Only the second can answer <em>"show me every request slower than 1000ms, grouped by URL, for the last hour"</em> without writing a regex that breaks the first time somebody puts a space in a title. That is the whole argument for structured logging, and lesson 15.3 measures exactly how much that difference is worth.</p>
 
 <h3>The performance claim, measured</h3>
-<p>"Structured logging is slower" is repeated everywhere and almost never measured. Here is 100.000 lines written by five different methods, same machine, output redirected to a real file on disk:</p>
+<p>"Structured logging is slower" is repeated everywhere and almost never measured. Here is 100,000 lines written by five different methods, same machine, output redirected to a real file on disk:</p>
 
 <div class="out">console.log(chuỗi thô)        408,0ms   245.102 dòng/giây   RSS 53→64MB
 console.log(JSON.stringify)   392,2ms   254.992 dòng/giây   RSS 53→64MB
@@ -60,12 +60,12 @@ pino → stdout                 188,4ms   530.809 dòng/giây   RSS 53→106MB
 pino → file (async, đệm)      190,3ms   525.407 dòng/giây   RSS 53→105MB
 pino → file (sync)            407,8ms   245.202 dòng/giây   RSS 53→64MB</div>
 
-<p>Structured logging is not slower. <strong>pino writing JSON is 2,1× faster than <code>console.log</code> writing a shorter plain string</strong> — and it wrote <em>more</em> bytes doing it (17,8MB versus 10,9MB for the same 100.000 events). The speed comes from two design choices you can copy: pino serialises with a pre-compiled function per logger shape instead of a generic <code>JSON.stringify</code>, and it writes into a buffer that is flushed on a separate tick instead of issuing one <code>write(2)</code> syscall per line.</p>
+<p>Structured logging is not slower. <strong>pino writing JSON is 2.1× faster than <code>console.log</code> writing a shorter plain string</strong> — and it wrote <em>more</em> bytes doing it (17.8MB versus 10.9MB for the same 100,000 events). The speed comes from two design choices you can copy: pino serialises with a pre-compiled function per logger shape instead of a generic <code>JSON.stringify</code>, and it writes into a buffer that is flushed on a separate tick instead of issuing one <code>write(2)</code> syscall per line.</p>
 
 <p>Look at the last row before concluding the library is magic. <strong>The same pino, configured with <code>sync: true</code>, drops straight back to console.log speed.</strong> The library was never the variable. The variable was buffering.</p>
 
 <h3>Why a synchronous write hurts more than the number suggests</h3>
-<p>Throughput hides the part that actually damages a server. Node's <code>process.stdout</code> is <strong>synchronous when it points at a file or a TTY</strong> — the write blocks the event loop until the kernel accepts the bytes. Measure it with a heartbeat: a <code>setInterval</code> every 20ms, recording its worst lateness while a burst of 100.000 lines is written:</p>
+<p>Throughput hides the part that actually damages a server. Node's <code>process.stdout</code> is <strong>synchronous when it points at a file or a TTY</strong> — the write blocks the event loop until the kernel accepts the bytes. Measure it with a heartbeat: a <code>setInterval</code> every 20ms, recording its worst lateness while a burst of 100,000 lines is written:</p>
 
 <div class="out">console.log   ghi 100.000 dòng trong 367ms   nhịp tim trễ TỐI ĐA 349ms
 pino (đệm)    ghi 100.000 dòng trong 155ms   nhịp tim trễ TỐI ĐA 135ms</div>
@@ -87,8 +87,8 @@ pino-http mặc định     10.313    4ms    7ms   41ms  486 B/dòng  23,96MB
 pino-http (sync)        9.410    4ms    8ms   52ms  486 B/dòng  21,86MB</div>
 
 <p>Three readings, in order of how often they are got wrong.</p>
-<p><strong>One.</strong> Logging is not free. Even the cheapest option costs 10,6% of throughput. Anyone who tells you a log line is "basically nothing" has not measured one.</p>
-<p><strong>Two.</strong> <strong>The structured logger beat the plain string</strong> — 13.170 against 12.121 — while writing 1,8× more bytes per line. Same conclusion as the microbenchmark, now with an HTTP server attached.</p>
+<p><strong>One.</strong> Logging is not free. Even the cheapest option costs 10.6% of throughput. Anyone who tells you a log line is "basically nothing" has not measured one.</p>
+<p><strong>Two.</strong> <strong>The structured logger beat the plain string</strong> — 13,170 against 12,121 — while writing 1.8× more bytes per line. Same conclusion as the microbenchmark, now with an HTTP server attached.</p>
 <p><strong>Three, and this is the real lesson:</strong> the slow row is not "pino", it is <strong>pino-http with default settings</strong>, which writes 486 bytes per request instead of 96. The 30% throughput loss is buying you five times the disk for information nobody reads. The library did not make you slow. The default config did.</p>
 
 <h3>What those 486 bytes actually contain</h3>
@@ -153,7 +153,7 @@ HEADER: {"authorization":"[ĐÃ CHE]","cookie":"[ĐÃ CHE]"}
 <div class="out">pino level=warn, call log.debug() 100.000 lần   9,2ms   10.884.650 lần/giây
 console.log có canh cấp độ bằng if            0,9ms  114.209.618 lần/giây</div>
 
-<p>pino's suppressed call costs roughly 92 nanoseconds — it still builds the argument object before discovering the level is off. The hand-rolled guard costs 9 nanoseconds because the object is never built. Both are irrelevant next to a 500.000-per-second write. The practical rule: <strong>put <code>logger.debug</code> anywhere you want; put <code>logger.info</code> where you would be willing to pay for it in production</strong>, because that is exactly what you will do.</p>
+<p>pino's suppressed call costs roughly 92 nanoseconds — it still builds the argument object before discovering the level is off. The hand-rolled guard costs 9 nanoseconds because the object is never built. Both are irrelevant next to a 500,000-per-second write. The practical rule: <strong>put <code>logger.debug</code> anywhere you want; put <code>logger.info</code> where you would be willing to pay for it in production</strong>, because that is exactly what you will do.</p>
 
 <div class="pitfall">
 <p><strong>A real trap:</strong> the expensive part of a suppressed log is not the logger, it is the argument. <code>logger.debug({ rows: await countEverything() }, 'x')</code> runs the query at every level, forever, including in production where the line is never written. If building the payload costs anything, guard it: <code>if (logger.isLevelEnabled('debug'))</code>.</p>
@@ -548,9 +548,9 @@ bộ đếm pid+seq                         30,8ms   32.426.736/giây   p3e-lflr
 
 * đo trên 200.000 và 500.000 vòng rồi quy đổi</div>
 
-<p>Two surprises worth carrying away. <strong>The counter is 4,8× faster than <code>randomUUID</code></strong> — if you want the absolute cheapest id and your process is the only one generating them, <code>pid + sequence</code> is unbeatable and still unique across restarts. And <strong>disabling the entropy cache makes <code>randomUUID</code> 7,6× slower</strong>: by default Node pre-generates a block of randomness and slices ids out of it, which is why the cached path outruns <code>randomBytes</code> by a factor of eight.</p>
+<p>Two surprises worth carrying away. <strong>The counter is 4.8× faster than <code>randomUUID</code></strong> — if you want the absolute cheapest id and your process is the only one generating them, <code>pid + sequence</code> is unbeatable and still unique across restarts. And <strong>disabling the entropy cache makes <code>randomUUID</code> 7.6× slower</strong>: by default Node pre-generates a block of randomness and slices ids out of it, which is why the cached path outruns <code>randomBytes</code> by a factor of eight.</p>
 
-<p>At 13.000 requests per second, <code>randomUUID</code> costs 0,15% of one core. This is not a decision worth agonising over — but it is worth knowing that the "obviously cheap" option was the slow one and the "obviously slow" option was fast.</p>
+<p>At 13,000 requests per second, <code>randomUUID</code> costs 0.15% of one core. This is not a decision worth agonising over — but it is worth knowing that the "obviously cheap" option was the slow one and the "obviously slow" option was fast.</p>
 
 <h3>Honouring the id you were given</h3>
 <p>The id must not be generated fresh at every hop, or a request that crosses three services gets three ids and the whole exercise fails. The rule is: <strong>accept an inbound <code>X-Request-ID</code> if there is one, generate only if there is not</strong>, and always echo it back:</p>
@@ -844,7 +844,7 @@ RateLimit-Policy: 2000;w=900</div>
 <p class="lead">Logging feels free because the cost arrives in a different month than the decision. You add a field in April; in September the log bill has doubled and nobody can point at which change did it. This lesson puts numbers on both halves — what a line costs to store, and what it costs to search — so the trade-off is visible while you are still making it.</p>
 
 <h3>The daily bill, by log shape</h3>
-<p>Four log formats, 200.000 realistic lines each (varied URLs, statuses, durations, user agents, IPs — not the same line repeated, which would compress unrealistically well). The last column extrapolates to a modest 1000 requests per second:</p>
+<p>Four log formats, 200,000 realistic lines each (varied URLs, statuses, durations, user agents, IPs — not the same line repeated, which would compress unrealistically well). The last column extrapolates to a modest 1000 requests per second:</p>
 
 <div class="out">kiểu dòng             200k dòng   B/dòng    gzip   tỉ lệ nén   1000 req/giây → mỗi ngày
 chuỗi thô               23,8MB     125B    1,1MB    21,4×      10,0GB  (nén 0,47GB)
@@ -853,16 +853,16 @@ JSON đủ ngữ cảnh        58,2MB     305B    6,4MB     9,2×      24,6GB  (
 pino-http mặc định     122,3MB     641B    9,2MB    13,3×      51,6GB  (nén 3,87GB)</div>
 
 <p>Three things to take from that table.</p>
-<p><strong>The default costs 5,1× the minimum.</strong> Going from a hand-written 125-byte line to <code>pino-http</code> out of the box is the difference between 10GB and 51,6GB per day — at a typical managed-log price of roughly one dollar per gigabyte ingested, that is a five-thousand-dollar-a-month difference for information nobody reads.</p>
+<p><strong>The default costs 5.1× the minimum.</strong> Going from a hand-written 125-byte line to <code>pino-http</code> out of the box is the difference between 10GB and 51.6GB per day — at a typical managed-log price of roughly one dollar per gigabyte ingested, that is a five-thousand-dollar-a-month difference for information nobody reads.</p>
 <p><strong>Structure costs about 30%.</strong> The honest comparison is line 1 against line 2: same facts, 125 bytes as text against 165 as JSON. That 32% is the real price of machine-readability, and the rest of this lesson is about what it buys.</p>
-<p><strong>Compression is enormous and it is the reason you can afford any of this.</strong> 9× to 21×, because log lines are extremely repetitive by nature — the same keys, the same URLs, the same status codes, over and over. Note the inversion: the <em>richer</em> JSON compresses <em>better</em> in ratio terms (13,3× for pino-http) because more of each line is boilerplate. Never store logs uncompressed, and never estimate cost from the uncompressed size.</p>
+<p><strong>Compression is enormous and it is the reason you can afford any of this.</strong> 9× to 21×, because log lines are extremely repetitive by nature — the same keys, the same URLs, the same status codes, over and over. Note the inversion: the <em>richer</em> JSON compresses <em>better</em> in ratio terms (13.3× for pino-http) because more of each line is boilerplate. Never store logs uncompressed, and never estimate cost from the uncompressed size.</p>
 
 <div class="callout warn">
-<p><strong>Retention is the multiplier nobody budgets for.</strong> 24,6GB per day is not the number on the invoice. Ninety days of retention makes it 2,2TB, and if your aggregator replicates three ways it is 6,6TB. Retention is a slider that multiplies everything — and unlike sampling, it is one you can change after the fact, on old data, without touching any code.</p>
+<p><strong>Retention is the multiplier nobody budgets for.</strong> 24.6GB per day is not the number on the invoice. Ninety days of retention makes it 2.2TB, and if your aggregator replicates three ways it is 6.6TB. Retention is a slider that multiplies everything — and unlike sampling, it is one you can change after the fact, on old data, without touching any code.</p>
 </div>
 
 <h3>The other half: what does it cost to read?</h3>
-<p>One million lines, 229MB of JSON logs, containing exactly one interesting request — a 500 that took 8241ms, buried at line 777.778. Every search below was run against that file:</p>
+<p>One million lines, 229MB of JSON logs, containing exactly one interesting request — a 500 that took 8241ms, buried at line 777,778. Every search below was run against that file:</p>
 
 <div class="out">=== tìm 1 request theo requestId ===
 grep chuỗi thô                       2,20s   1 dòng khớp
@@ -877,7 +877,7 @@ grep -F '"status":500' | jq          2,40s   1 dòng khớp
 grep -F '"status":500'               2,35s   1 dòng khớp
 jq 'select(.status == 500)'          3,69s   1 dòng khớp</div>
 
-<p>Two practical facts. <strong><code>grep</code> is roughly 1,6× faster than <code>jq</code></strong>, because it never parses anything — it scans bytes. And <strong>the fastest correct answer is the combination</strong>: <code>grep</code> to cut the file down to candidates, then <code>jq</code> to apply the condition that needs real types. 2,40s versus 3,70s, and the pattern scales — on a ten-gigabyte file that ratio is the difference between waiting and giving up.</p>
+<p>Two practical facts. <strong><code>grep</code> is roughly 1.6× faster than <code>jq</code></strong>, because it never parses anything — it scans bytes. And <strong>the fastest correct answer is the combination</strong>: <code>grep</code> to cut the file down to candidates, then <code>jq</code> to apply the condition that needs real types. 2.40s versus 3.70s, and the pattern scales — on a ten-gigabyte file that ratio is the difference between waiting and giving up.</p>
 
 <p>Now look at the middle block again, because it contains the argument for this whole chapter. <strong>The query "every request slower than 1000ms" cannot be expressed against a plain-text log at all.</strong> <code>durationMs</code> is a number; <code>grep</code> compares bytes. You would have to write a regex that matches "a number greater than 1000" — which means enumerating digit-count cases — and it would silently break the first time a duration is formatted differently. With JSON it is nine characters: <code>.durationMs&gt;1000</code>. That is the 32% buying itself back.</p>
 
@@ -897,7 +897,7 @@ jq 'select(.status == 500)'          3,69s   1 dòng khớp</div>
 11,4 giây cho 1.000.000 dòng</div>
 
 <div class="danger">
-<p><strong>Stare at row two.</strong> <code>/api/v1/feed</code> has a p95 of 113,9ms — identical to every other route, comfortably inside any SLO you would write — and a <strong>max of 8241ms</strong>. One user waited eight and a half seconds and <em>the p95 does not know</em>. It cannot: one bad request in 250.000 is the 99,9996th percentile. <strong>Percentiles are designed to hide outliers; that is what makes them stable, and that is what makes them blind.</strong> Alert on percentiles, investigate with max, and never conclude "everything is fine" from a healthy p95 alone.</p>
+<p><strong>Stare at row two.</strong> <code>/api/v1/feed</code> has a p95 of 113.9ms — identical to every other route, comfortably inside any SLO you would write — and a <strong>max of 8241ms</strong>. One user waited eight and a half seconds and <em>the p95 does not know</em>. It cannot: one bad request in 250,000 is the 99.9996th percentile. <strong>Percentiles are designed to hide outliers; that is what makes them stable, and that is what makes them blind.</strong> Alert on percentiles, investigate with max, and never conclude "everything is fine" from a healthy p95 alone.</p>
 </div>
 
 <h3>Sampling: keeping the signal, dropping the bill</h3>
@@ -936,7 +936,7 @@ request chậm  giữ 1/1 (100%)</div>
 <p>The rule that keeps this from rotting: <strong>an <code>error</code> that nobody acts on trains everyone to ignore <code>error</code></strong>. A log level is a promise about who will read it. Downgrade anything that fires routinely — a 401 on an expired token is not an error, it is Tuesday — or within a month your error channel is noise and a real outage scrolls past unnoticed.</p>
 
 <h3>Rotation: the outage that logging causes</h3>
-<p>At 24,6GB a day, a 100GB disk fills in four days. When it fills, PostgreSQL stops accepting writes, Docker cannot start containers, and the log that would have told you why cannot be written. <strong>This is the single most common way logging takes down a service</strong>, and this project has lived it — the VPS once filled its disk and killed Postgres with it.</p>
+<p>At 24.6GB a day, a 100GB disk fills in four days. When it fills, PostgreSQL stops accepting writes, Docker cannot start containers, and the log that would have told you why cannot be written. <strong>This is the single most common way logging takes down a service</strong>, and this project has lived it — the VPS once filled its disk and killed Postgres with it.</p>
 
 <pre><code class="language-typescript"># /etc/docker/daemon.json — trần cứng cho MỌI container
 {
@@ -1247,7 +1247,7 @@ route mẫu (/notes/:id)                127 chuỗi         1 chuỗi           
 URL thô (/notes/1, /notes/2, …)      4.313 chuỗi       300 chuỗi         391.460B
 thêm nhãn user_id                      426 chuỗi       300 chuỗi          34.501B</div>
 
-<p>Three hundred requests turned 9,7KB of metrics into 391KB — <strong>40× — and the traffic did not increase at all</strong>. Only the number of distinct label values did. The histogram is the amplifier: every new label value creates twelve bucket series plus a sum and a count, so one careless id multiplies by fourteen.</p>
+<p>Three hundred requests turned 9.7KB of metrics into 391KB — <strong>40× — and the traffic did not increase at all</strong>. Only the number of distinct label values did. The histogram is the amplifier: every new label value creates twelve bucket series plus a sum and a count, so one careless id multiplies by fourteen.</p>
 
 <h3>How bad does it get?</h3>
 <p>Three hundred is nothing. A real site has users. Same counter and histogram, labelled by user id, at three scales:</p>
@@ -1258,7 +1258,7 @@ thêm nhãn user_id                      426 chuỗi       300 chuỗi          
 100.000            178 → 939MB       74,52MB       1.381ms       1.400.000</div>
 
 <div class="danger">
-<p><strong>Read the bottom row as an incident report.</strong> The process is holding <strong>939MB</strong> of metrics — on a 6GB VPS that is one sixth of the machine, and it never shrinks, because Prometheus series are never garbage-collected while the process lives. Prometheus scrapes every 15 seconds; each scrape takes <strong>1,4 seconds of blocked event loop</strong> and transfers <strong>74,5MB</strong>. That is 4,9MB/s of scrape traffic and roughly 9% of your CPU spent describing yourself instead of serving anyone. Then the scrape times out, Prometheus marks the target down, and you get paged for an outage that your monitoring caused.</p>
+<p><strong>Read the bottom row as an incident report.</strong> The process is holding <strong>939MB</strong> of metrics — on a 6GB VPS that is one sixth of the machine, and it never shrinks, because Prometheus series are never garbage-collected while the process lives. Prometheus scrapes every 15 seconds; each scrape takes <strong>1.4 seconds of blocked event loop</strong> and transfers <strong>74.5MB</strong>. That is 4.9MB/s of scrape traffic and roughly 9% of your CPU spent describing yourself instead of serving anyone. Then the scrape times out, Prometheus marks the target down, and you get paged for an outage that your monitoring caused.</p>
 </div>
 
 <p>The rule that prevents all of it, stated so it is hard to get wrong: <strong>a label value must come from a set you could write down on paper.</strong> Method, route template, status code, environment, region — all writable. User id, request id, email, note id, session id, raw URL, SQL string, error message — all unbounded, all forbidden.</p>
@@ -1584,9 +1584,9 @@ GET                                   60,19ms
         └─ pg.query:SELECT obsdemo      0,57ms
         └─ pg.query:SELECT obsdemo      0,73ms</div>
 
-<p>Twelve <code>pg.query</code> spans under one request. Nobody wrote a line of code to detect that; the shape of the tree <em>is</em> the diagnosis. This is chapter 7's N+1 problem, and note how differently it presents here: no individual query is slow — the worst is 2,53ms — so a "slow query log" with a 100ms threshold would report absolutely nothing. The problem is the <em>count</em>, and count is a shape you see in a tree and cannot see in a list.</p>
+<p>Twelve <code>pg.query</code> spans under one request. Nobody wrote a line of code to detect that; the shape of the tree <em>is</em> the diagnosis. This is chapter 7's N+1 problem, and note how differently it presents here: no individual query is slow — the worst is 2.53ms — so a "slow query log" with a 100ms threshold would report absolutely nothing. The problem is the <em>count</em>, and count is a shape you see in a tree and cannot see in a list.</p>
 
-<p>The second thing the tree gives away is the 27,31ms <code>pg-pool.connect</code> at the top, containing a DNS lookup and a TCP handshake. That is chapter 7's cold-pool tax, visible as a distinct block instead of being smeared across the total. On the next request it disappears — and you can prove it, rather than assuming it.</p>
+<p>The second thing the tree gives away is the 27.31ms <code>pg-pool.connect</code> at the top, containing a DNS lookup and a TCP handshake. That is chapter 7's cold-pool tax, visible as a distinct block instead of being smeared across the total. On the next request it disappears — and you can prove it, rather than assuming it.</p>
 
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-n">1</span><span class="lz-t">A metric alerts</span><span class="lz-d">/feed's p95 rose from 120ms to 900ms at 14:05</span></div>
@@ -1626,7 +1626,7 @@ GET                        trace_id=613716f833b32270… span_id=7792d5906ade2a2b
 không OpenTelemetry  7.017    2ms    5ms   80ms   126MB
 có OpenTelemetry     4.235    4ms    9ms   77ms   188MB</div>
 
-<p><strong>A 39,6% throughput loss, p50 doubled, and 62MB of extra resident memory.</strong> Plus the install: <code>node_modules</code> went from 17MB to 89MB — <strong>+72MB across 80 <code>@opentelemetry/*</code> packages</strong>, in a project whose entire declared dependency list is eight entries. That is a real cost in Docker image size, cold-start time and supply-chain surface (chapter 4).</p>
+<p><strong>A 39.6% throughput loss, p50 doubled, and 62MB of extra resident memory.</strong> Plus the install: <code>node_modules</code> went from 17MB to 89MB — <strong>+72MB across 80 <code>@opentelemetry/*</code> packages</strong>, in a project whose entire declared dependency list is eight entries. That is a real cost in Docker image size, cold-start time and supply-chain surface (chapter 4).</p>
 
 <p>The obvious mitigation is sampling: only record a fraction of traces. Measure whether it works.</p>
 
@@ -1637,7 +1637,7 @@ sampler = 0,1        4.960    3ms    7ms     11.264        187MB
 sampler = 0,01       4.916    3ms    7ms      1.024        187MB</div>
 
 <div class="danger">
-<p><strong>Read those two columns against each other.</strong> Sampling cut exported spans by <strong>111× (113.664 → 1.024)</strong> and improved throughput by <strong>3,6%</strong>. Memory did not drop at all. <strong>Sampling saves your bandwidth and your monitoring bill. It does not save your CPU.</strong> The reason is structural: the instrumentation still patches every library call, still creates and propagates context on every request, still checks the sampler. Only the recording and exporting are skipped, and those were never the expensive part.</p>
+<p><strong>Read those two columns against each other.</strong> Sampling cut exported spans by <strong>111× (113,664 → 1,024)</strong> and improved throughput by <strong>3.6%</strong>. Memory did not drop at all. <strong>Sampling saves your bandwidth and your monitoring bill. It does not save your CPU.</strong> The reason is structural: the instrumentation still patches every library call, still creates and propagates context on every request, still checks the sampler. Only the recording and exporting are skipped, and those were never the expensive part.</p>
 </div>
 
 <p>So sampling is the right lever for cost and the wrong lever for latency. If tracing overhead is hurting your p95, the answers are: instrument fewer libraries (disable <code>fs</code>, disable <code>dns</code>, keep <code>http</code> and your database), or run tracing on a subset of your fleet, or accept the 40% because knowing where the time goes is worth more than 40% of one machine. That last option is more often correct than people expect.</p>
@@ -1673,7 +1673,7 @@ span.end();</code></pre>
 </div>
 
 <div class="note-ct">
-<p><strong>How cuongthai.com does it.</strong> There is no OpenTelemetry here either — but Sentry's performance monitoring is a partial substitute: it records transactions with a span tree for a sampled fraction of requests. It covers the HTTP and database layers, but its route tag is set before routing (lesson 15.4 found it falls back to the raw URL), so grouping by that tag inherits the cardinality problem until the template is read after routing. What it does not give is the vendor-neutral <code>trace_id</code> in log lines, so the log-to-trace jump described above still requires a human matching timestamps. Given the 39,6% measured overhead, the pragmatic path for a single-container deployment is: keep Sentry, add <code>prom-client</code> first, and reach for full OpenTelemetry when a second service appears — because that is the point at which "where did the time go" stops being answerable any other way.</p>
+<p><strong>How cuongthai.com does it.</strong> There is no OpenTelemetry here either — but Sentry's performance monitoring is a partial substitute: it records transactions with a span tree for a sampled fraction of requests. It covers the HTTP and database layers, but its route tag is set before routing (lesson 15.4 found it falls back to the raw URL), so grouping by that tag inherits the cardinality problem until the template is read after routing. What it does not give is the vendor-neutral <code>trace_id</code> in log lines, so the log-to-trace jump described above still requires a human matching timestamps. Given the 39.6% measured overhead, the pragmatic path for a single-container deployment is: keep Sentry, add <code>prom-client</code> first, and reach for full OpenTelemetry when a second service appears — because that is the point at which "where did the time go" stops being answerable any other way.</p>
 </div>
 
 <div class="link-card codelab">
@@ -1974,7 +1974,7 @@ app.get('/health/ready', async (req, res) =&gt; {
 </div>
 
 <div class="pitfall">
-<p><strong>A real trap:</strong> a readiness check that queries the database on <em>every</em> call is itself load. At a ten-second interval across six containers behind three probes, that is a query every 0,55 seconds, forever, for information that changes rarely. Cache the result — for longer than the gap between two probes of the same container (about 3,3 seconds here), or the cache never hits: 10 seconds turns 1,8 queries per second into 0,6. A readiness check that contributes to the overload it is meant to detect is a very expensive kind of irony.</p>
+<p><strong>A real trap:</strong> a readiness check that queries the database on <em>every</em> call is itself load. At a ten-second interval across six containers behind three probes, that is a query every 0.55 seconds, forever, for information that changes rarely. Cache the result — for longer than the gap between two probes of the same container (about 3.3 seconds here), or the cache never hits: 10 seconds turns 1.8 queries per second into 0.6. A readiness check that contributes to the overload it is meant to detect is a very expensive kind of irony.</p>
 </div>
 
 <h3>Alerts: the number that matters is how many you ignore</h3>
@@ -1989,7 +1989,7 @@ app.get('/health/ready', async (req, res) =&gt; {
 <p>Four rules that do most of the work:</p>
 <p><strong>Alert on symptoms, not causes.</strong> "5xx rate above 2% for 5 minutes" is a symptom — it fires for every cause, including the ones you have not imagined. "CPU above 90%" is a cause, and a bad alert: high CPU with healthy latency is a machine doing its job, and low CPU with 100% errors is an outage your alert missed.</p>
 <p><strong>Require duration.</strong> "for 5 minutes" removes the entire class of alerts caused by a single scrape landing during a deploy. Nearly every noisy alert becomes reasonable by adding a <code>for</code> clause.</p>
-<p><strong>Use a ratio, not a count.</strong> "50 errors per minute" is catastrophic at 100 requests/minute and invisible at 100.000. Rates survive growth; counts need re-tuning every quarter and never get it.</p>
+<p><strong>Use a ratio, not a count.</strong> "50 errors per minute" is catastrophic at 100 requests/minute and invisible at 100,000. Rates survive growth; counts need re-tuning every quarter and never get it.</p>
 <p><strong>Every alert needs a runbook link.</strong> At 3am the responder is not you and is not thinking clearly. An alert that says what to check first, and how to confirm it is over, is worth three alerts that just say something is wrong.</p>
 
 <div class="callout">
@@ -2230,7 +2230,7 @@ app.get('/health/ready', async (req, res) =&gt; {
 <div class="ml-en">
 <span class="eyebrow">Chapter 15 · Quiz</span>
 <h2>Check what stuck</h2>
-<p class="lead">Every question below is settled by a measurement in lessons 15.1 to 15.6 — the structured logger that beat the plain string while writing more bytes, the default configuration that wrote every user's session token into a log file, the label that turned 127 time series into 1.400.000, the sampler that cut exported spans 111× and throughput by nothing, and the health check that never answered at all. Observability is the topic where the intuitive answer is most often the expensive one, so prefer the output block over the feeling.</p>
+<p class="lead">Every question below is settled by a measurement in lessons 15.1 to 15.6 — the structured logger that beat the plain string while writing more bytes, the default configuration that wrote every user's session token into a log file, the label that turned 127 time series into 1,400,000, the sampler that cut exported spans 111× and throughput by nothing, and the health check that never answered at all. Observability is the topic where the intuitive answer is most often the expensive one, so prefer the output block over the feeling.</p>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 15 · Kiểm tra</span>

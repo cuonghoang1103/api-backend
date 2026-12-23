@@ -66,8 +66,8 @@ export default {
 <li><strong>Right endpoints</strong> — Rₙ = Σ f(x_i)Δx: the height is taken at the right edge instead.</li>
 <li><strong>Midpoints</strong> — Mₙ = Σ f(midpoint)Δx, usually the most accurate of the three for the same n.</li>
 <li><strong>Worked example</strong> — area under f(x) = x² on [0, 1] with n = 4, so Δx = 1/4 and the cut points are 0, 1/4, 1/2, 3/4, 1.</li>
-<li><strong>Right sum</strong> — R₄ = (1/4)[(1/4)² + (1/2)² + (3/4)² + 1²] = (1/4)(1/16 + 4/16 + 9/16 + 16/16) = (1/4)(30/16) = <strong>15/32 ≈ 0,469</strong>.</li>
-<li><strong>Left sum</strong> — L₄ = (1/4)[0 + 1/16 + 4/16 + 9/16] = (1/4)(14/16) = <strong>7/32 ≈ 0,219</strong>. The true area 1/3 ≈ 0,333 sits between them.</li>
+<li><strong>Right sum</strong> — R₄ = (1/4)[(1/4)² + (1/2)² + (3/4)² + 1²] = (1/4)(1/16 + 4/16 + 9/16 + 16/16) = (1/4)(30/16) = <strong>15/32 ≈ 0.469</strong>.</li>
+<li><strong>Left sum</strong> — L₄ = (1/4)[0 + 1/16 + 4/16 + 9/16] = (1/4)(14/16) = <strong>7/32 ≈ 0.219</strong>. The true area 1/3 ≈ 0.333 sits between them.</li>
 <li><strong>The limit</strong> — as n → ∞, Lₙ, Rₙ and Mₙ all squeeze onto the same number A. Bigger n ⇒ better approximation.</li>
 </ul>
 <p class="meo">💡 If f is increasing on [a, b], then Lₙ ≤ A ≤ Rₙ automatically; if f is decreasing the inequality flips. That gives you a free sanity bracket for any numeric answer.</p>
@@ -193,8 +193,8 @@ export default {
 <li><strong>Why "any" antiderivative works</strong> — two antiderivatives differ by a constant C, and (F(b) + C) − (F(a) + C) = F(b) − F(a). The C cancels, which is why definite integrals carry no + C.</li>
 <li><strong>Worked example, step 1</strong> — evaluate ∫₁³ x² dx. An antiderivative of x² is F(x) = x³/3 (check: F′ = 3x²/3 = x² ✓).</li>
 <li><strong>Step 2</strong> — F(3) − F(1) = 27/3 − 1/3 = 9 − 1/3.</li>
-<li><strong>Step 3 — answer</strong> — 9 − 1/3 = 27/3 − 1/3 = <strong>26/3 ≈ 8,67</strong>.</li>
-<li><strong>Sanity check</strong> — x² on [1, 3] is between 1 and 9, so by the comparison rule the integral lies between 1·2 = 2 and 9·2 = 18. 8,67 fits comfortably.</li>
+<li><strong>Step 3 — answer</strong> — 9 − 1/3 = 27/3 − 1/3 = <strong>26/3 ≈ 8.67</strong>.</li>
+<li><strong>Sanity check</strong> — x² on [1, 3] is between 1 and 9, so by the comparison rule the integral lies between 1·2 = 2 and 9·2 = 18. 8.67 fits comfortably.</li>
 <li><strong>The whole algorithm</strong> — find F, evaluate at the top, evaluate at the bottom, subtract. Three lines replace an infinite limit of sums; that is why FTC2 is the most-used theorem in the course.</li>
 </ul>
 <p class="meo">💡 Write the bracket notation [F(x)]ₐᵇ before you substitute anything. It keeps b and a in the right order and stops the sign error that eats so many marks.</p>
@@ -248,7 +248,7 @@ export default {
 <li><strong>Displacement</strong> — ∫₀³ (t² − 4) dt = [t³/3 − 4t]₀³ = (9 − 12) − 0 = <strong>−3 m</strong>: the particle ends 3 m behind where it started.</li>
 <li><strong>Distance, piece 1</strong> — on [0, 2] speed is 4 − t²: ∫₀² (4 − t²) dt = [4t − t³/3]₀² = 8 − 8/3 = 16/3.</li>
 <li><strong>Distance, piece 2</strong> — on [2, 3]: ∫₂³ (t² − 4) dt = [t³/3 − 4t]₂³ = (9 − 12) − (8/3 − 8) = −3 + 16/3 = 7/3.</li>
-<li><strong>Total distance</strong> — 16/3 + 7/3 = <strong>23/3 ≈ 7,67 m</strong>, much larger than the 3 m of net displacement.</li>
+<li><strong>Total distance</strong> — 16/3 + 7/3 = <strong>23/3 ≈ 7.67 m</strong>, much larger than the 3 m of net displacement.</li>
 <li><strong>Other readings</strong> — ∫ C′(x) dx = total cost change from marginal cost; ∫ I(t) dt = charge from current; ∫ r(t) dt = volume from flow rate. Same theorem, different units.</li>
 </ul>
 <p class="meo">💡 Units are the fastest check: (m/s)·(s) = m, (A)·(s) = C. If the units of integrand × dx do not match the units of the answer you expected, you set up the wrong integral.</p>
@@ -303,7 +303,7 @@ export default {
 <li><strong>Worked example</strong> — ∫₀¹ 2x(x² + 1)⁵ dx with u = x² + 1, du = 2x dx (the same substitution as slide 11).</li>
 <li><strong>Step 1 — new limits</strong> — x = 0 ⇒ u = 0² + 1 = 1, and x = 1 ⇒ u = 1² + 1 = 2. The limits become 1 and 2, not 0 and 1.</li>
 <li><strong>Step 2</strong> — the integral is now ∫₁² u⁵ du = [u⁶/6]₁².</li>
-<li><strong>Step 3</strong> — 2⁶/6 − 1⁶/6 = 64/6 − 1/6 = <strong>63/6 = 21/2 = 10,5</strong>.</li>
+<li><strong>Step 3</strong> — 2⁶/6 − 1⁶/6 = 64/6 − 1/6 = <strong>63/6 = 21/2 = 10.5</strong>.</li>
 <li><strong>Cross-check the other way</strong> — back-substituting instead gives [(x² + 1)⁶/6]₀¹ = 64/6 − 1/6 = 63/6. Same answer, more writing.</li>
 <li><strong>Which method to pick</strong> — changing the limits is shorter and avoids the messy back-substitution; keeping x is safer if you already wrote the antiderivative in x.</li>
 <li><strong>Symmetry bonus</strong> — over a symmetric interval [−a, a]: if f is even then ∫₋ₐᵃ f = 2∫₀ᵃ f; if f is odd then ∫₋ₐᵃ f = 0. Checking parity first can end the problem in one line.</li>
@@ -358,10 +358,10 @@ export default {
 <li><strong>Why it is needed</strong> — functions like e^(−x²), (sin x)/x and √(1 + x³) have no elementary antiderivative at all. Tabulated experimental data has no formula either.</li>
 <li><strong>Trapezoid rule</strong> — Tₙ = (Δx/2)[f₀ + 2f₁ + 2f₂ + … + 2f_(n−1) + fₙ]. Coefficients are 1, 2, 2, …, 2, 1: only the two ends are single.</li>
 <li><strong>Simpson's rule</strong> — Sₙ = (Δx/3)[f₀ + 4f₁ + 2f₂ + 4f₃ + … + 4f_(n−1) + fₙ], with alternating 4 and 2, and <strong>n must be even</strong>. It fits parabolas through triples of points instead of straight lines.</li>
-<li><strong>Worked example</strong> — approximate ∫₁² (1/x) dx with n = 4, so Δx = 0,25 and the nodes are 1; 1,25; 1,5; 1,75; 2 with f = 1; 0,8; 0,666667; 0,571429; 0,5.</li>
-<li><strong>Trapezoid</strong> — T₄ = (0,25/2)[1 + 2(0,8) + 2(0,666667) + 2(0,571429) + 0,5] = 0,125 × 5,576190 = <strong>0,697024</strong>.</li>
-<li><strong>Simpson</strong> — S₄ = (0,25/3)[1 + 4(0,8) + 2(0,666667) + 4(0,571429) + 0,5] = 0,083333 × 8,319048 = <strong>0,693254</strong>.</li>
-<li><strong>Compare to the truth</strong> — the exact value is ln 2 = 0,693147. Simpson is off by 0,0001, the trapezoid by 0,0039: about 36 times better for the same five data points.</li>
+<li><strong>Worked example</strong> — approximate ∫₁² (1/x) dx with n = 4, so Δx = 0.25 and the nodes are 1; 1.25; 1.5; 1.75; 2 with f = 1; 0.8; 0.666667; 0.571429; 0.5.</li>
+<li><strong>Trapezoid</strong> — T₄ = (0.25/2)[1 + 2(0.8) + 2(0.666667) + 2(0.571429) + 0.5] = 0.125 × 5.576190 = <strong>0.697024</strong>.</li>
+<li><strong>Simpson</strong> — S₄ = (0.25/3)[1 + 4(0.8) + 2(0.666667) + 4(0.571429) + 0.5] = 0.083333 × 8.319048 = <strong>0.693254</strong>.</li>
+<li><strong>Compare to the truth</strong> — the exact value is ln 2 = 0.693147. Simpson is off by 0.0001, the trapezoid by 0.0039: about 36 times better for the same five data points.</li>
 <li><strong>Error behaviour</strong> — trapezoid error shrinks like 1/n², Simpson like 1/n⁴. Doubling n divides the trapezoid error by 4 and Simpson's by 16.</li>
 </ul>
 <p class="meo">💡 Check the coefficient pattern before you multiply: trapezoid 1-2-2-…-2-1 divided by 2, Simpson 1-4-2-4-…-4-1 divided by 3. The coefficients must sum to 2n (trapezoid) and 3n (Simpson).</p>
@@ -442,7 +442,7 @@ export default {
 <li><strong>Area ⇒ Riemann sum ⇒ definite integral</strong> — cut [a, b] into n strips of width Δx = (b − a)/n, sum f(x_i*)Δx, let n → ∞. For x² on [0, 1] the sums L₄ = 7/32 and R₄ = 15/32 bracket the exact value 1/3. The integral is <em>signed</em> area, which is why ∫₀^(2π) sin x dx = 0 while the geometric area is 4.</li>
 <li><strong>FTC links derivative and integral</strong> — FTC1: d/dx ∫ₐˣ f(t) dt = f(x), with a chain-rule factor when the upper limit moves (sin(x²)·2x). FTC2: ∫ₐᵇ f = F(b) − F(a), so ∫₁³ x² dx = 9 − 1/3 = 26/3. Read backwards it is the Net Change Theorem: ∫ v dt = displacement (−3 m), ∫ |v| dt = distance (23/3 m).</li>
 <li><strong>Composite ⇒ substitution; product of two different types ⇒ by parts</strong> — u = x² + 1 turns ∫ 2x(x² + 1)⁵ dx into (x² + 1)⁶/6 + C; on a definite integral change the limits too (1 → 2) and get 63/6. LIATE picks u for ∫ u dv = uv − ∫ v du, giving ∫ x eˣ dx = x eˣ − eˣ + C and ∫ ln x dx = x ln x − x + C.</li>
-<li><strong>No closed form ⇒ trapezoid or Simpson</strong> — Tₙ uses coefficients 1-2-…-2-1 over 2, Sₙ uses 1-4-2-…-4-1 over 3 with n even. For ∫₁²(1/x)dx with n = 4: T₄ = 0,697024, S₄ = 0,693254, exact ln 2 = 0,693147.</li>
+<li><strong>No closed form ⇒ trapezoid or Simpson</strong> — Tₙ uses coefficients 1-2-…-2-1 over 2, Sₙ uses 1-4-2-…-4-1 over 3 with n even. For ∫₁²(1/x)dx with n = 4: T₄ = 0.697024, S₄ = 0.693254, exact ln 2 = 0.693147.</li>
 <li><strong>Infinite limit or unbounded function ⇒ improper, take a limit</strong> — ∫₁^∞ x⁻² dx = 1 converges (p &gt; 1) while ∫₁^∞ x⁻¹ dx diverges; ∫₀¹ x^(−1/2) dx = 2 converges (p &lt; 1) while ∫₀¹ x⁻¹ dx diverges. Split at any interior blow-up before applying FTC2.</li>
 </ol>
 <p class="meo">💡 One workflow for any integral: check for improperness first → try the basic table → look for an inside function whose derivative is present (substitution) → look for a product of two types (parts) → if nothing works, go numerical.</p>

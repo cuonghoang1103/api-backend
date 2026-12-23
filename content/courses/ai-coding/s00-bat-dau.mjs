@@ -545,7 +545,7 @@ npm error 404 Not Found - GET https://registry.npmjs.org/react-form-autovalidate
 $ npm view prisma-soft-delete-helper version 2&gt;&amp;1 | head -2
 npm error code E404
 npm error 404 Not Found - GET https://registry.npmjs.org/prisma-soft-delete-helper - Not found</div>
-<p><code>express</code> exists since 2010 with 195.709.453 downloads last week. Two names an assistant could plausibly suggest return <strong>404</strong>. A 404 today is an empty lot: if attackers learn which names models like to invent, they can register them with malware inside and wait for someone to paste <code>npm install</code>. This is called <strong>slopsquatting</strong> (a cousin of <em>typosquatting</em>, which registers misspellings of popular packages).</p>
+<p><code>express</code> exists since 2010 with 195,709,453 downloads last week. Two names an assistant could plausibly suggest return <strong>404</strong>. A 404 today is an empty lot: if attackers learn which names models like to invent, they can register them with malware inside and wait for someone to paste <code>npm install</code>. This is called <strong>slopsquatting</strong> (a cousin of <em>typosquatting</em>, which registers misspellings of popular packages).</p>
 <p>Defence: check before you install. This script asks the registry whether a package exists, when it was created, and how many downloads it had last week — and prints no maintainer names.</p>
 <pre><code class="language-javascript"><span class="tok-comment">// Kiểm một danh sách tên gói TRƯỚC khi cài: có tồn tại không, tạo lúc nào, tuần qua bao nhiêu lượt tải. Không in tên/email người đăng.</span>
 const goi = process.argv.slice(2);
@@ -564,7 +564,7 @@ express                    tạo 2010-12-29 (5799 ngày) · 195.709.453 lượt/
 axios-retry                tạo 2016-11-13 (3653 ngày) · 11.291.081 lượt/tuần · ✓ lâu năm, nhiều người dùng
 express-jwt-validator-pro  ✗ KHÔNG TỒN TẠI (404) — đừng cài, đừng tự đăng ký hộ ai
 axios-retry-smart          tạo 2026-04-03 (225 ngày) · 5 lượt/tuần · ⚠ MỚI/ÍT NGƯỜI DÙNG — đọc kỹ trước khi cài</div>
-<p>One plausible-sounding name — <code>axios-retry-smart</code> — <em>already exists</em>: created 2026-04-03 (225 days ago), 5 downloads last week, against 195.709.453 for <code>express</code>. This lesson does not say that package is malicious. It says you <strong>cannot tell from the name</strong>. Check: does it exist? how old is it? how many people use it? who maintains it? — then read its code before it runs on your machine.</p>
+<p>One plausible-sounding name — <code>axios-retry-smart</code> — <em>already exists</em>: created 2026-04-03 (225 days ago), 5 downloads last week, against 195,709,453 for <code>express</code>. This lesson does not say that package is malicious. It says you <strong>cannot tell from the name</strong>. Check: does it exist? how old is it? how many people use it? who maintains it? — then read its code before it runs on your machine.</p>
 
 <h3>🔬 Trap 2 — an instruction hidden in a README (prompt injection)</h3>
 <p>Agents read files raw. You usually read them rendered. That gap is enough to hide an instruction:</p>

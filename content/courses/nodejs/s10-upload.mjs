@@ -58,23 +58,23 @@ Content-Type: text/plain\\r\\n
 \\r\\n
 xin chao\\r\\n
 --------------------------ZroCscp9Ey8HkXDMW4skii--\\r\\n</div>
-<p>Three things worth noticing, because all three become bugs later. First, <strong>the parts are ordered</strong> — <code>caption</code> arrives before <code>file</code> here only because curl sent it first; if the client puts the text field last, your file handler runs before that field exists. Second, <strong><code>filename</code> and <code>Content-Type</code> are supplied by the client</strong>, in plain text, with no verification whatsoever — lesson 10.3 is entirely about what that means. Third, the envelope costs almost nothing: for a 7.183.099-byte photo the wire carried 7.183.298 bytes, an overhead of <strong>199 bytes</strong> regardless of file size.</p>
+<p>Three things worth noticing, because all three become bugs later. First, <strong>the parts are ordered</strong> — <code>caption</code> arrives before <code>file</code> here only because curl sent it first; if the client puts the text field last, your file handler runs before that field exists. Second, <strong><code>filename</code> and <code>Content-Type</code> are supplied by the client</strong>, in plain text, with no verification whatsoever — lesson 10.3 is entirely about what that means. Third, the envelope costs almost nothing: for a 7,183,099-byte photo the wire carried 7,183,298 bytes, an overhead of <strong>199 bytes</strong> regardless of file size.</p>
 
 <h3>Measurement 1 — base64 is not free</h3>
 <p>Same photo, encoded as a data URL inside a JSON body:</p>
 <div class="out">gốc          : 7.183.099 byte
 base64       : 9.577.468 byte (+33,33%)
 thân JSON    : 9.577.521 byte (+33,33%)</div>
-<p>Base64 turns every 3 bytes into 4 characters, so the increase is exactly one third — not an implementation detail, arithmetic. On a 5 Mbps mobile uplink that is 15,3 seconds instead of 11,5 for one photo (7.183.099 bytes × 8 ÷ 5.000.000 = 11,5 s raw; the 9.577.521-byte JSON body takes 15,3 s). And the cost does not stop at bandwidth: the server has to hold the text, parse it as JSON, then allocate a second buffer for the decoded bytes.</p>
+<p>Base64 turns every 3 bytes into 4 characters, so the increase is exactly one third — not an implementation detail, arithmetic. On a 5 Mbps mobile uplink that is 15.3 seconds instead of 11.5 for one photo (7,183,099 bytes × 8 ÷ 5,000,000 = 11.5 s raw; the 9,577,521-byte JSON body takes 15.3 s). And the cost does not stop at bandwidth: the server has to hold the text, parse it as JSON, then allocate a second buffer for the decoded bytes.</p>
 
 <h3>Measurement 2 — the same upload, four ways, measured by RSS</h3>
-<p>One Express server per strategy, one 6,85MB photo, resident memory sampled every 10ms. <code>rssDelta</code> is peak minus baseline for a single request:</p>
+<p>One Express server per strategy, one 6.85MB photo, resident memory sampled every 10ms. <code>rssDelta</code> is peak minus baseline for a single request:</p>
 <div class="out">chiến lược                       RSS nền   RSS đỉnh   tăng thêm
 base64 trong JSON (limit 32mb)   57,0MB    104,2MB    +47,2MB
 multer memoryStorage             57,1MB     76,3MB    +19,2MB
 multer diskStorage (./tmp-up)    57,3MB     68,4MB    +11,2MB
 busboy → stream thẳng ra đĩa     57,2MB     65,8MB     +8,6MB</div>
-<p>Read the first row carefully: <strong>a 6,85MB file cost 47MB of resident memory</strong>, roughly 6,9× the file. That is the JSON string (9,6MB of UTF-16-backed text), plus <code>express.json</code>'s own concatenation buffer, plus the decoded <code>Buffer</code>, plus garbage that has not been collected yet. The bottom row — piping the file part straight to disk without ever holding it whole — costs 1,25× the file.</p>
+<p>Read the first row carefully: <strong>a 6.85MB file cost 47MB of resident memory</strong>, roughly 6.9× the file. That is the JSON string (9.6MB of UTF-16-backed text), plus <code>express.json</code>'s own concatenation buffer, plus the decoded <code>Buffer</code>, plus garbage that has not been collected yet. The bottom row — piping the file part straight to disk without ever holding it whole — costs 1.25× the file.</p>
 
 <h3>Measurement 3 — now make the file big</h3>
 <p>Same servers, one 120MB upload:</p>
@@ -86,7 +86,7 @@ busboy → stream      : 287ms server-side, RSS 57,1 →  97,4MB   (+40,3MB)</di
 <p>Four clients PUT a 120MB video at the same moment, into <code>multer.memoryStorage()</code>:</p>
 <div class="out">4 file 120MB cùng lúc → RSS 56,7MB → 786,1MB  (+729,4MB)</div>
 <p>Four users. 729MB. On the 6GB VPS this site runs on — which also hosts PostgreSQL, Redis, the Next.js frontend and several AI jobs — a dozen simultaneous uploaders is not a slowdown, it is an OOM kill and a container restart. Nobody plans for this, because in development you are the only uploader.</p>
-<p>For comparison, eight simultaneous 6,85MB photos cost +61,7MB with <code>memoryStorage</code> and +42,8MB streaming. The gap widens with file size, which is exactly why the rule of thumb below is size-based rather than absolute.</p>
+<p>For comparison, eight simultaneous 6.85MB photos cost +61.7MB with <code>memoryStorage</code> and +42.8MB streaming. The gap widens with file size, which is exactly why the rule of thumb below is size-based rather than absolute.</p>
 
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">Images, avatars, small documents (&lt; 10MB)</span><span class="lz-lnote"><code>memoryStorage</code> is fine and much simpler: you need the whole buffer anyway to re-encode it (lesson 10.3), and 20MB of peak RAM per request is affordable</span></div>
@@ -95,7 +95,7 @@ busboy → stream      : 287ms server-side, RSS 57,1 →  97,4MB   (+40,3MB)</di
 </div>
 
 <h3>Limits: what they do and what they do not</h3>
-<p><code>multer</code> takes a <code>limits.fileSize</code>. Setting it to 5MB and sending the 6,85MB photo:</p>
+<p><code>multer</code> takes a <code>limits.fileSize</code>. Setting it to 5MB and sending the 6.85MB photo:</p>
 <pre><code class="language-javascript"><span class="tok-kw">const</span> up = multer({ storage: multer.memoryStorage(), limits: { fileSize: <span class="tok-num">5</span> * <span class="tok-num">1024</span> * <span class="tok-num">1024</span> } });
 app.post(<span class="tok-str">'/limited'</span>, (req, res) =&gt; {
   up.single(<span class="tok-str">'file'</span>)(req, res, (err) =&gt; {
@@ -105,10 +105,10 @@ app.post(<span class="tok-str">'/limited'</span>, (req, res) =&gt; {
 });</code></pre>
 <div class="out">{"name":"MulterError","code":"LIMIT_FILE_SIZE","message":"File too large","field":"file"}
 HTTP 413 | client đã gửi 7.183.298 byte</div>
-<p>The rejection works — and the client still uploaded all 7,18MB before hearing about it. A size limit protects your <em>memory and disk</em>, never your <em>bandwidth</em>. If you want to reject early you must check <code>Content-Length</code> before reading the body, and even that is a hint the client controls. The other half of the same lesson: <code>MulterError</code> is thrown into the middleware chain, so if you write <code>app.post('/u', upload.single('file'), handler)</code> with no error handler, an oversized upload becomes a 500 with a stack trace instead of a 413.</p>
+<p>The rejection works — and the client still uploaded all 7.18MB before hearing about it. A size limit protects your <em>memory and disk</em>, never your <em>bandwidth</em>. If you want to reject early you must check <code>Content-Length</code> before reading the body, and even that is a hint the client controls. The other half of the same lesson: <code>MulterError</code> is thrown into the middleware chain, so if you write <code>app.post('/u', upload.single('file'), handler)</code> with no error handler, an oversized upload becomes a 500 with a stack trace instead of a 413.</p>
 
 <div class="pitfall">
-<p><strong>Five ways upload handling goes wrong in real code.</strong> (1) <code>multer()</code> with no options at all uses <code>memoryStorage</code> and <strong>no size limit</strong> — one 2GB upload ends the process. (2) Reading <code>req.body.category</code> inside <code>fileFilter</code>: the text field may not have been parsed yet, so it is <code>undefined</code> — decide with fields that arrive in the URL or in headers instead. (3) Forgetting that <code>upload.array('files', 10)</code> multiplies your memory by ten. (4) <code>diskStorage</code> without cleanup: every failed request leaves a temp file, and containers do not sweep <code>/tmp</code> for you. (5) Putting the upload route behind a body-parsing middleware — <code>express.json()</code> will not touch multipart, but a global <code>express.raw()</code> reads the <strong>whole</strong> body into RAM first — even multipart — and multer then finds an empty stream: measured, 6.959.889 bytes already held, then <code>500 "Unexpected end of form"</code>. A logger that buffers bodies and re-emits them doubles your memory instead.</p>
+<p><strong>Five ways upload handling goes wrong in real code.</strong> (1) <code>multer()</code> with no options at all uses <code>memoryStorage</code> and <strong>no size limit</strong> — one 2GB upload ends the process. (2) Reading <code>req.body.category</code> inside <code>fileFilter</code>: the text field may not have been parsed yet, so it is <code>undefined</code> — decide with fields that arrive in the URL or in headers instead. (3) Forgetting that <code>upload.array('files', 10)</code> multiplies your memory by ten. (4) <code>diskStorage</code> without cleanup: every failed request leaves a temp file, and containers do not sweep <code>/tmp</code> for you. (5) Putting the upload route behind a body-parsing middleware — <code>express.json()</code> will not touch multipart, but a global <code>express.raw()</code> reads the <strong>whole</strong> body into RAM first — even multipart — and multer then finds an empty stream: measured, 6,959,889 bytes already held, then <code>500 "Unexpected end of form"</code>. A logger that buffers bodies and re-emits them doubles your memory instead.</p>
 </div>
 
 <div class="note-ct">
@@ -317,7 +317,7 @@ HTTP 413 | client đã gửi 7.183.298 byte</div>
 <p>Two consequences follow immediately. There is no <code>mv</code>: renaming means copy + delete, and copying a 120MB object costs a server-side copy. And there is no "list the folder cheaply": <code>ListObjectsV2</code> with a prefix scans keys, so a bucket layout that requires listing to find things is a design you will pay for monthly.</p>
 
 <h3>Measurement 1 — the whole API surface you actually use</h3>
-<p>Against MinIO on localhost, with a 6,85MB photo:</p>
+<p>Against MinIO on localhost, with a 6.85MB photo:</p>
 <pre><code class="language-javascript"><span class="tok-kw">const</span> s3 = <span class="tok-kw">new</span> S3Client({
   region: <span class="tok-str">'auto'</span>,
   endpoint: <span class="tok-str">'http://127.0.0.1:9010'</span>,          <span class="tok-cmt">// R2: https://&lt;account&gt;.r2.cloudflarestorage.com</span>
@@ -337,7 +337,7 @@ GET Range 0-15   :  3,7ms   16 byte, hex=ffd8ffdb004300030202020202030202
 HEAD key không có → NotFound | HTTP 404
 List prefix "images/"          → 1 object
 List prefix "images/post/u7/"  → 1 object</div>
-<p>Four things to bank from that block. <strong><code>HeadObject</code> is cheap (3,9ms) and returns size + content type without transferring the body</strong> — it is how you verify an upload landed. <strong>Range requests work</strong>, and 16 bytes came back in 3,7ms: that is how a thumbnail extractor reads a video's header without downloading 120MB. The ETag is the MD5 of the content for single-part uploads — useful as a cheap integrity check. And a missing key raises <code>NotFound</code> with HTTP 404, not an empty result, so <code>try/catch</code> is mandatory around <code>HeadObject</code>.</p>
+<p>Four things to bank from that block. <strong><code>HeadObject</code> is cheap (3.9ms) and returns size + content type without transferring the body</strong> — it is how you verify an upload landed. <strong>Range requests work</strong>, and 16 bytes came back in 3.7ms: that is how a thumbnail extractor reads a video's header without downloading 120MB. The ETag is the MD5 of the content for single-part uploads — useful as a cheap integrity check. And a missing key raises <code>NotFound</code> with HTTP 404, not an empty result, so <code>try/catch</code> is mandatory around <code>HeadObject</code>.</p>
 
 <h3>Key layout is a design decision, not a filename</h3>
 <p>The key is the only index this system gives you. This project's rule, from <code>src/storage/keys.ts</code>:</p>
@@ -422,7 +422,7 @@ sau 7 giây    → HTTP 403
 });</code></pre>
 <div class="out">120MB, đệm hết vào RAM rồi PutObject : 711ms, RSS +245,5MB
 120MB, stream qua lib-storage        : 583ms, RSS  +94,8MB, 15 phần</div>
-<p>Same result in storage, 2,6× less memory, and slightly faster because the first parts start uploading while the last bytes are still arriving. The 15 parts come from 120MB ÷ 8MB; <code>queueSize: 4</code> means four parts in flight at once.</p>
+<p>Same result in storage, 2.6× less memory, and slightly faster because the first parts start uploading while the last bytes are still arriving. The 15 parts come from 120MB ÷ 8MB; <code>queueSize: 4</code> means four parts in flight at once.</p>
 
 <div class="note-ct">
 <p><strong>How cuongthai.com does it.</strong> Both paths exist, split by size. Images, audio and documents go through the normal multipart route and are put with <code>PutObjectCommand</code>. Videos use the presigned path in <code>src/routes/upload.routes.ts</code>: <code>POST /upload/presign-r2</code> authenticates, refuses anything whose declared <code>contentType</code> is not <code>video/*</code>, builds the key with <code>buildKey('video', filename, { userId })</code> and signs a one-hour PUT with <code>signableHeaders: new Set(['content-type'])</code> (<code>src/config/r2.ts</code>) — so measurement 4 cannot happen here: a <code>text/html</code> PUT to that URL gets 403. Then <code>POST /upload/presign-r2/complete</code> does exactly what measurement 5 says you must: it validates the key against <code>/^video\\/[\\w./-]+$/</code>, refuses any key containing <code>..</code>, calls <code>headObject(key)</code> and 404s if the object is not there, then <strong>re-checks the real size against <code>maxFileSizeVideo</code></strong> — "guard against a client uploading more than it declared at presign", says the comment, which is this lesson written a year earlier. It also writes a <code>PendingUpload</code> row with a 24-hour TTL so a nightly cron can delete objects from posts that were never finished. The bucket needs a CORS rule allowing <code>PUT</code> from the site origin, which is the one piece of configuration that lives outside the code.</p>
@@ -717,7 +717,7 @@ sharp NÉM     : Input buffer has corrupt header: gifload_buffer: Invalid frame 
 <p>There is the principle, and it is the single most useful idea in this lesson: <strong>the only reliable way to know a file is an image is to decode it as one</strong>. Sniffing reads six bytes; a decoder reads all of them and refuses what does not parse.</p>
 
 <h3>Measurement 3 — a real photo carrying a payload</h3>
-<p>Harder case. Take the genuine 6,85MB JPEG and append a script tag to the end. It still decodes perfectly — JPEG readers stop at the end-of-image marker and ignore trailing bytes:</p>
+<p>Harder case. Take the genuine 6.85MB JPEG and append a script tag to the end. It still decodes perfectly — JPEG readers stop at the end-of-image marker and ignore trailing bytes:</p>
 <div class="out">ảnh JPEG thật + đuôi HTML (7.183.139 byte)
   file-type đọc  : image/jpeg  → qua được mọi bộ lọc "magic bytes"
   chuỗi &lt;script&gt; còn trong file? true
@@ -736,11 +736,11 @@ sharp NÉM     : Input buffer has corrupt header: gifload_buffer: Invalid frame 
 
 Bom 2: PNG 1183,1KB = 20000×20000 = 400 triệu điểm ảnh
   sharp MẶC ĐỊNH ném: Input image exceeds pixel limit</div>
-<p>sharp does ship a guard — <code>limitInputPixels</code>, default <strong>268.402.689</strong> pixels (0x3FFF × 0x3FFF). Bomb 2 is over it and is refused. Bomb 1 sits just under it and is processed: 758KB on the wire, 99MB of RAM and 208ms of CPU on the server. Now send eight of them at once, which is one person with a script:</p>
+<p>sharp does ship a guard — <code>limitInputPixels</code>, default <strong>268,402,689</strong> pixels (0x3FFF × 0x3FFF). Bomb 2 is over it and is refused. Bomb 1 sits just under it and is processed: 758KB on the wire, 99MB of RAM and 208ms of CPU on the server. Now send eight of them at once, which is one person with a script:</p>
 <div class="out">8 file "bom" 758KB cùng lúc: xong trong 520,3ms | RSS 92MB → 537MB (+445MB)
   → 8 × 758KB = 5,9MB trên đường truyền, nhưng 445MB RAM + CPU trên máy chủ
 so sánh: 8 ảnh THẬT 6,85MB cùng lúc: 452,5ms | RSS +17MB</div>
-<p>Read those two lines together. Eight real photos — 54,8MB of upload — cost 17MB of memory, because sharp streams and downscales them. Eight bombs — 5,9MB of upload, one tenth the bandwidth — cost <strong>445MB, twenty-six times more</strong>. Nothing in your size limit, your MIME check or your magic-byte sniffing sees this coming. The defence is a pixel budget, chosen for your product rather than for the format:</p>
+<p>Read those two lines together. Eight real photos — 54.8MB of upload — cost 17MB of memory, because sharp streams and downscales them. Eight bombs — 5.9MB of upload, one tenth the bandwidth — cost <strong>445MB, twenty-six times more</strong>. Nothing in your size limit, your MIME check or your magic-byte sniffing sees this coming. The defence is a pixel budget, chosen for your product rather than for the format:</p>
 <pre><code class="language-typescript">sharp(buffer, { limitInputPixels: <span class="tok-num">50e6</span> })   <span class="tok-cmt">// 50 million pixels ≈ 8000×6000, wider than any consumer camera</span>
   .resize({ width: <span class="tok-num">1200</span> }).webp().toBuffer();</code></pre>
 <div class="out">Bom 1 (256MP) với limitInputPixels: 50e6 → Input image exceeds pixel limit</div>
@@ -998,8 +998,8 @@ nếu gọi withMetadata()  : 12.136 byte | có EXIF: true</div>
   webp q80 @1200   570,4 KB    210 ms      còn lại 8,1%
   avif q50 @1200   225,8 KB    881 ms      còn lại 3,2%
   webp q80 @400     59,7 KB     68 ms      còn lại 0,9%</div>
-<p>Three honest readings. First, <strong>resizing dominates everything</strong>: 4032px down to 1200px removes 92% of the bytes before the format even matters, and down to 400px removes 99%. Second, <strong>WebP beats JPEG by 2,25× on smooth photographic content and loses slightly on noisy content</strong> — the "WebP is 30% smaller" rule is an average, not a law. Third, AVIF is dramatically smaller and 4–12× slower to encode; that trade is fine in a background job and painful in a request handler.</p>
-<p>The practical shape that follows: store one canonical size for display, one small size for lists and avatars, and — if you want the polished feel — a 32px version at 0,1KB to blur up while the real image loads.</p>
+<p>Three honest readings. First, <strong>resizing dominates everything</strong>: 4032px down to 1200px removes 92% of the bytes before the format even matters, and down to 400px removes 99%. Second, <strong>WebP beats JPEG by 2.25× on smooth photographic content and loses slightly on noisy content</strong> — the "WebP is 30% smaller" rule is an average, not a law. Third, AVIF is dramatically smaller and 4–12× slower to encode; that trade is fine in a background job and painful in a request handler.</p>
+<p>The practical shape that follows: store one canonical size for display, one small size for lists and avatars, and — if you want the polished feel — a 32px version at 0.1KB to blur up while the real image loads.</p>
 
 <h3>Measurement 2 — the headers this site really serves</h3>
 <p><code>curl -sI https://media.cuongthai.com/images/course-covers/nodejs.png</code>, run today:</p>
@@ -1031,7 +1031,7 @@ GET một key không tồn tại          → HTTP 404</div>
 <p>A conditional request that hits costs a round trip and zero body. <code>Accept-Ranges: bytes</code> plus 206 is what makes a <code>&lt;video&gt;</code> tag seekable — the browser asks for the byte range around the timestamp you scrubbed to instead of downloading the file. If you ever proxy media yourself, you must implement Range or seeking silently breaks.</p>
 
 <h3>Measurement 4 — the cost of proxying media through your API</h3>
-<p>Twenty sequential requests for the same 6,85MB object through an Express route that fetches it from storage:</p>
+<p>Twenty sequential requests for the same 6.85MB object through an Express route that fetches it from storage:</p>
 <div class="out">proxy đệm hết vào buffer rồi trả : 672ms cho 20 lần | RSS 69,8 → 125,9MB
 proxy stream thẳng (Body.pipe)   : 481ms cho 20 lần</div>
 <p>Same bytes, 28% faster and far less memory, purely from not holding the object. But the real conclusion is one level up: <strong>every one of those requests spent your server's CPU and your VPS's bandwidth on something a CDN would have served from an edge node</strong>. Public media should be a direct URL. Keep a proxy route only for genuinely private files, and even then prefer redirecting to a short-lived signed URL (302) over piping the bytes yourself — you get the access check and still keep the transfer off your server.</p>

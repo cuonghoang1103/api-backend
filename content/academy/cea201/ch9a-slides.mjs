@@ -1025,7 +1025,7 @@ export default {
 <tr><td><strong>11</strong></td><td>d</td><td>d</td><td>d</td><td>d</td></tr>
 <tr><td><strong>10</strong></td><td></td><td></td><td>d</td><td>d</td></tr>
 </table>
-<p>Groups: rows 01+11 in columns 00,01 → <strong>BC'</strong> · rows 01+11 in column 10 → <strong>BD'</strong> · the 1 at (00,11) with the d at (10,11) via the top-bottom wrap → <strong>B'CD</strong>. Answer: <strong>X = BD' + BC' + B'CD</strong>.</p>
+<p>Groups: rows 01+11 in columns 00.01 → <strong>BC'</strong> · rows 01+11 in column 10 → <strong>BD'</strong> · the 1 at (00,11) with the d at (10,11) via the top-bottom wrap → <strong>B'CD</strong>. Answer: <strong>X = BD' + BC' + B'CD</strong>.</p>
 <p class="nhan">(c) Output Y. Y = 1 for inputs 1, 2, 5, 6:</p>
 <table>
 <tr><th>AB \\ CD</th><th>00</th><th>01</th><th>11</th><th>10</th></tr>

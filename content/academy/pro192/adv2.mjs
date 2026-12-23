@@ -2344,7 +2344,7 @@ Choose: 0<br>
 5|1002|2026-10-15T09:00|TRANSFER_IN|300000|800000|from 1001: gift<br>
 6|1001|2026-10-15T09:00|WITHDRAW|-50000|850000|atm<br>
 7|1003|2026-10-15T09:00|OPEN|0|0|Open account</div>
-<p>Check the output against the bug list: the transfer of -300000 is refused, 5.000.000 is "not enough money", transferring to yourself is refused, a wrong password is reported, "abc" is asked again, Logout returns to the main menu, and nothing ever crashes. After the "restart" Binh still has his 800.000 VND and the next account is 1003, because the data came back from <code>data\\accounts.txt</code>. The files contain password <em>hashes</em>, never the passwords.</p>`,
+<p>Check the output against the bug list: the transfer of -300000 is refused, 5,000,000 is "not enough money", transferring to yourself is refused, a wrong password is reported, "abc" is asked again, Logout returns to the main menu, and nothing ever crashes. After the "restart" Binh still has his 800,000 VND and the next account is 1003, because the data came back from <code>data\\accounts.txt</code>. The files contain password <em>hashes</em>, never the passwords.</p>`,
     `<h2>Bước 6 — lưu ra file, nạp lúc khởi động (lỗi 12) — và cả chương trình, chạy qua pipe</h2>
 <pre class="trich"><code class="language-java">class FileBankRepository extends MemoryBankRepository {         // cùng hành vi + mọi thay đổi được ghi ra hai file văn bản
     private final File accountFile;
@@ -2606,7 +2606,7 @@ private void depositButtonActionPerformed(java.awt.event.ActionEvent evt) {
 }</code></pre>`),
     bi(`<h2>Extension exercises (with solutions run for real)</h2>
 <h3>🧪 Exercise 1 — a daily withdrawal limit (~30 min)</h3>
-<p>No account may send out more than 5.000.000 VND per calendar day (withdrawals + outgoing transfers). Do not edit <code>BankService</code>: extend it. Prove that the limit resets the next day.</p>
+<p>No account may send out more than 5,000,000 VND per calendar day (withdrawals + outgoing transfers). Do not edit <code>BankService</code>: extend it. Prove that the limit resets the next day.</p>
 <details><summary>Solution — override + a clock the test can move</summary>
 <pre class="trich"><code class="language-java">class TestClock extends Clock {                                  // a clock a test can move forward
     private Instant now;
@@ -2673,7 +2673,7 @@ private void depositButtonActionPerformed(java.awt.event.ActionEvent evt) {
 }</code></pre>
 </details>
 <h3>🧪 Exercise 3 — month-end interest in whole VND (~20 min)</h3>
-<p>Pay 5 per mille to every account holding at least 1.000.000 VND, rounding down to the đồng, and log it.</p>
+<p>Pay 5 per mille to every account holding at least 1,000,000 VND, rounding down to the đồng, and log it.</p>
 <details><summary>Solution — integer arithmetic, one log entry per account</summary>
 <pre class="trich"><code class="language-java">class FullBankService extends LimitedBankService {
     FullBankService(BankRepository repo, Clock clock) { super(repo, clock); }

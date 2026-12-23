@@ -28,7 +28,7 @@ export default {
 
 <div class="ml-en">
 <span class="eyebrow">Chapter 16 · Lesson 16.1</span>
-<h2>Profile first: 285 to 3.550 req/s on one route</h2>
+<h2>Profile first: 285 to 3,550 req/s on one route</h2>
 <p class="lead">Every developer has an instinct about what is slow in their code. That instinct is wrong often enough that acting on it is a bad habit — you spend a day rewriting the part you suspected, ship it, and the graph does not move. This chapter is built on the opposite discipline: measure, find the actual hot path, fix that, measure again. This lesson does one full lap of that loop on a route that starts at 285 requests per second.</p>
 
 <h3>The patient</h3>
@@ -76,17 +76,17 @@ app.get('/notes', (req, res) =&gt; {
     1.5%       97ms  writev                           :0
     0.5%       31ms  RegExp: [^a-z0-9]+               :0</div>
 
-<p>Read the bottom line first: <strong>the regex everyone suspects is 0,5% of the CPU.</strong> Rewriting it perfectly would have bought half a percent. The real costs are elsewhere:</p>
+<p>Read the bottom line first: <strong>the regex everyone suspects is 0.5% of the CPU.</strong> Rewriting it perfectly would have bought half a percent. The real costs are elsewhere:</p>
 
 <div class="kv-grid">
-  <div class="kv"><span>stringify — 16,9%</span><b>Express serialising a 365KB response. This cost scales DIRECTLY with payload size</b></div>
-  <div class="kv"><span>renderNote — 15,9%</span><b>Building 500 fresh objects on EVERY request for data that never changes</b></div>
-  <div class="kv"><span>crypto hash — 14,5%</span><b>Four lines summed: update 7.4 + 3.7, Hash 2.8, digest 2.8. One line of code written "to defeat caching"</b></div>
-  <div class="kv"><span>garbage collector — 3,7%</span><b>A consequence, not a cause: 500 objects of garbage per request means somebody has to collect them</b></div>
+  <div class="kv"><span>stringify — 16.9%</span><b>Express serialising a 365KB response. This cost scales DIRECTLY with payload size</b></div>
+  <div class="kv"><span>renderNote — 15.9%</span><b>Building 500 fresh objects on EVERY request for data that never changes</b></div>
+  <div class="kv"><span>crypto hash — 14.5%</span><b>Four lines summed: update 7.4 + 3.7, Hash 2.8, digest 2.8. One line of code written "to defeat caching"</b></div>
+  <div class="kv"><span>garbage collector — 3.7%</span><b>A consequence, not a cause: 500 objects of garbage per request means somebody has to collect them</b></div>
 </div>
 
 <div class="callout">
-<p><strong>What "(idle)" at 22,4% means.</strong> It is the profiler recording that the CPU had nothing to do — waiting on the network, on the client, on I/O. A healthy I/O-bound service shows a <em>lot</em> of idle. Idle at 22% under full load means this route is CPU-bound: the machine is genuinely busy computing, which is exactly the condition where optimising code (rather than adding machines) pays off.</p>
+<p><strong>What "(idle)" at 22.4% means.</strong> It is the profiler recording that the CPU had nothing to do — waiting on the network, on the client, on I/O. A healthy I/O-bound service shows a <em>lot</em> of idle. Idle at 22% under full load means this route is CPU-bound: the machine is genuinely busy computing, which is exactly the condition where optimising code (rather than adding machines) pays off.</p>
 </div>
 
 <h3>Four fixes, measured one at a time</h3>
@@ -98,18 +98,18 @@ app.get('/notes', (req, res) =&gt; {
 3. tuần tự hoá SẴN for chuỗi                1.270   14ms    29ms   365.593 B
 4. chỉ trả các trường client thật sự cần      3.550    5ms    10ms    86.683 B</div>
 
-<p><strong>11,6× faster. Zero libraries changed, zero infrastructure added.</strong> Each step is worth understanding separately, because each represents a different general principle.</p>
+<p><strong>11.6× faster. Zero libraries changed, zero infrastructure added.</strong> Each step is worth understanding separately, because each represents a different general principle.</p>
 
-<p><strong>Step 2 — precompute (2,2×).</strong> <code>NOTES</code> is static, so <code>renderNote</code> produces the identical result forever. Running it once at startup and reusing the array removes <code>renderNote</code> and <code>crypto</code> — about 30% of the profile — outright:</p>
+<p><strong>Step 2 — precompute (2.2×).</strong> <code>NOTES</code> is static, so <code>renderNote</code> produces the identical result forever. Running it once at startup and reusing the array removes <code>renderNote</code> and <code>crypto</code> — about 30% of the profile — outright:</p>
 <pre><code class="language-javascript">const PRECOMPUTED = NOTES.map(renderNote);           // một lần, lúc khởi động
 app.get('/notes', (req, res) =&gt; res.json({ items: PRECOMPUTED }));</code></pre>
 
-<p><strong>Step 3 — pre-serialise (1,9× more).</strong> If the object never changes, neither does its JSON. <code>res.json()</code> calls <code>JSON.stringify</code> on every request; do it once instead:</p>
+<p><strong>Step 3 — pre-serialise (1.9× more).</strong> If the object never changes, neither does its JSON. <code>res.json()</code> calls <code>JSON.stringify</code> on every request; do it once instead:</p>
 <pre><code class="language-javascript">const BODY = JSON.stringify({ items: PRECOMPUTED });
 app.get('/notes', (req, res) =&gt; { res.type('json'); res.send(BODY); });</code></pre>
-<p>That removed the 16,9% <code>stringify</code> line and nearly doubled throughput — a bigger win than the first fix, from a change that touches two lines.</p>
+<p>That removed the 16.9% <code>stringify</code> line and nearly doubled throughput — a bigger win than the first fix, from a change that touches two lines.</p>
 
-<p><strong>Step 4 — send less (2,8× more).</strong> The response was 365KB, most of it a <code>body</code> field and a <code>etag</code> hash that the list view never displays. Sending only what the client renders drops it to 86KB:</p>
+<p><strong>Step 4 — send less (2.8× more).</strong> The response was 365KB, most of it a <code>body</code> field and a <code>etag</code> hash that the list view never displays. Sending only what the client renders drops it to 86KB:</p>
 
 <div class="out">365.593 B → 86.683 B   (nhỏ hơn 4,2 lần)
 1.270 req/giây → 3.550 req/giây</div>
@@ -139,7 +139,7 @@ app.get('/notes', (req, res) =&gt; { res.type('json'); res.send(BODY); });</code
 </div>
 
 <div class="note-ct">
-<p><strong>How cuongthai.com does it.</strong> The pattern in step 2 is already in production here, under a different name: chapter 12's Redis cache is precomputation with a TTL instead of a startup constant. The measured 120× gap between a <code>GROUP BY</code> over 500.000 rows (48,04ms) and a Redis <code>GET</code> (0,40ms) is the same trade this lesson makes — do the work once, serve the result many times. Step 4 is the one this codebase has <em>not</em> systematically applied: several list endpoints still return full row objects where the front end renders four fields, which is where an easy 3× is sitting unclaimed.</p>
+<p><strong>How cuongthai.com does it.</strong> The pattern in step 2 is already in production here, under a different name: chapter 12's Redis cache is precomputation with a TTL instead of a startup constant. The measured 120× gap between a <code>GROUP BY</code> over 500,000 rows (48.04ms) and a Redis <code>GET</code> (0.40ms) is the same trade this lesson makes — do the work once, serve the result many times. Step 4 is the one this codebase has <em>not</em> systematically applied: several list endpoints still return full row objects where the front end renders four fields, which is where an easy 3× is sitting unclaimed.</p>
 </div>
 
 <div class="link-card codelab">
@@ -337,11 +337,11 @@ app.get('/notes', (req, res) =&gt; { res.type('json'); res.send(BODY); });</code
 
 <div class="ml-en">
 <span class="eyebrow">Chapter 16 · Lesson 16.2</span>
-<h2>Where the time really goes: 97,8% in one line</h2>
+<h2>Where the time really goes: 97.8% in one line</h2>
 <p class="lead">The previous lesson optimised a route with no database. Real routes have one, and that changes the arithmetic completely — so completely that most JavaScript-level optimisation becomes irrelevant. This lesson measures the breakdown of a realistic endpoint, and then measures <em>inside</em> the piece that turns out to matter, where the answer is genuinely surprising.</p>
 
 <h3>Timing the parts</h3>
-<p>An ordinary route: query 100 notes, map them into a response shape, serialise. Three <code>process.hrtime.bigint()</code> readings, accumulated across 11.743 requests under load:</p>
+<p>An ordinary route: query 100 notes, map them into a response shape, serialise. Three <code>process.hrtime.bigint()</code> readings, accumulated across 11,743 requests under load:</p>
 
 <div class="out">TẢI: 1.954 req/giây, p50 9ms, p97.5 16ms
 
@@ -352,7 +352,7 @@ PHÂN RÃ trung bình mỗi request (11.743 request):
   TỔNG đo được       5,288ms</div>
 
 <div class="danger">
-<p><strong>97,8% against 2,2%.</strong> Every JavaScript optimisation available — a faster serialiser, a leaner map, avoiding a spread — is competing for a share of 0,114ms out of 5,288ms. Make the JavaScript <em>infinitely</em> fast, meaning zero, and this route goes from 1.954 to about 1.996 requests per second. That is the entire ceiling of code-level tuning here: <strong>2%</strong>. Anyone optimising this route by rewriting the mapping function is working on the wrong 2%.</p>
+<p><strong>97.8% against 2.2%.</strong> Every JavaScript optimisation available — a faster serialiser, a leaner map, avoiding a spread — is competing for a share of 0.114ms out of 5,288ms. Make the JavaScript <em>infinitely</em> fast, meaning zero, and this route goes from 1,954 to about 1,996 requests per second. That is the entire ceiling of code-level tuning here: <strong>2%</strong>. Anyone optimising this route by rewriting the mapping function is working on the wrong 2%.</p>
 </div>
 
 <h3>The obvious fix, and its measured result</h3>
@@ -366,7 +366,7 @@ SELECT id, author_id, title, left(body,100) AS body, created_at FROM notes ORDER
 <div class="out">TRƯỚC: 1.954 req/giây   DB 5,174ms
 SAU:   1.980 req/giây   DB 5,107ms</div>
 
-<p>A 1,3% improvement. The obvious fix did essentially nothing, which means the model of the problem was wrong. Time to look inside that 5,1ms.</p>
+<p>A 1.3% improvement. The obvious fix did essentially nothing, which means the model of the problem was wrong. Time to look inside that 5.1ms.</p>
 
 <h3>What PostgreSQL says it costs</h3>
 <pre><code class="language-sql">EXPLAIN (ANALYZE, BUFFERS)
@@ -379,7 +379,7 @@ SELECT id, author_id, title, body, created_at FROM notes ORDER BY id DESC LIMIT 
         Buffers: shared hit=6</div>
 
 <div class="danger">
-<p><strong>0,030 milliseconds.</strong> The database engine does the work in thirty microseconds, reading six pages, all of them already in memory. The application measured 5.107 microseconds for the same query — <strong>170× more</strong>. So 99,4% of what the application calls "database time" is <em>not the database</em>. Where is it?</p>
+<p><strong>0.030 milliseconds.</strong> The database engine does the work in thirty microseconds, reading six pages, all of them already in memory. The application measured 5,107 microseconds for the same query — <strong>170× more</strong>. So 99.4% of what the application calls "database time" is <em>not the database</em>. Where is it?</p>
 </div>
 
 <h3>Splitting the wait from the work</h3>
@@ -394,11 +394,11 @@ SELECT id, author_id, title, body, created_at FROM notes ORDER BY id DESC LIMIT 
 
 <p>Three things fall out of that table, and together they are one of the most useful models in backend engineering.</p>
 
-<p><strong>One: with a pool of 1, 96% of "database time" is queueing.</strong> 16,125ms waiting for a connection, 0,741ms actually querying. The database was never busy. Twenty requests were standing in line for one door.</p>
+<p><strong>One: with a pool of 1, 96% of "database time" is queueing.</strong> 16,125ms waiting for a connection, 0.741ms actually querying. The database was never busy. Twenty requests were standing in line for one door.</p>
 
-<p><strong>Two: the queue does not disappear, it moves.</strong> As the pool grows, the wait collapses (16,1 → 0,07ms) but the query time <em>rises</em> (0,74 → 3,66ms). The total barely changes. You did not remove the contention; you relocated it from your process into PostgreSQL, which now has fifty sessions competing for the same CPUs and buffers.</p>
+<p><strong>Two: the queue does not disappear, it moves.</strong> As the pool grows, the wait collapses (16.1 → 0.07ms) but the query time <em>rises</em> (0.74 → 3.66ms). The total barely changes. You did not remove the contention; you relocated it from your process into PostgreSQL, which now has fifty sessions competing for the same CPUs and buffers.</p>
 
-<p><strong>Three: more connections eventually makes things worse.</strong> Throughput peaks at 2.935 with ten and falls to 2.747 with fifty. Past the point where the database saturates, each extra connection adds scheduling overhead and takes away from every other connection.</p>
+<p><strong>Three: more connections eventually makes things worse.</strong> Throughput peaks at 2,935 with ten and falls to 2,747 with fifty. Past the point where the database saturates, each extra connection adds scheduling overhead and takes away from every other connection.</p>
 
 <div class="callout">
 <p><strong>The law behind the table.</strong> Little's Law: <em>concurrency = throughput × latency</em>. With a fixed service capacity, adding parallel requests cannot increase throughput — it only increases how many are waiting, and therefore latency. This is why "just raise <code>max</code>" is not a fix, and why the right pool size is roughly the number of queries your database can genuinely run at once — usually a small multiple of its CPU count, not a number picked to look generous.</p>
@@ -428,7 +428,7 @@ SELECT id, author_id, title, body, created_at FROM notes ORDER BY id DESC LIMIT 
 </div>
 
 <div class="note-ct">
-<p><strong>How cuongthai.com does it.</strong> The production numbers from chapter 7 are the same shape: a fresh connection per query cost 8,03ms against 0,38ms for a reused one — <strong>21×</strong> — and twenty queries of 100ms each took 2160ms with a pool of 1 versus 132ms with a pool of 20. That project also hit the other end of the curve: twelve Prisma clients × pool 10 = 120 connections against a <code>max_connections</code> of 100, producing <code>53300 sorry, too many clients already</code>. Both failure modes, on the same system, six months apart. The lesson from this chapter is that they are the <em>same</em> failure — a queue in the wrong place — and only measuring both halves tells you which one you have.</p>
+<p><strong>How cuongthai.com does it.</strong> The production numbers from chapter 7 are the same shape: a fresh connection per query cost 8.03ms against 0.38ms for a reused one — <strong>21×</strong> — and twenty queries of 100ms each took 2160ms with a pool of 1 versus 132ms with a pool of 20. That project also hit the other end of the curve: twelve Prisma clients × pool 10 = 120 connections against a <code>max_connections</code> of 100, producing <code>53300 sorry, too many clients already</code>. Both failure modes, on the same system, six months apart. The lesson from this chapter is that they are the <em>same</em> failure — a queue in the wrong place — and only measuring both halves tells you which one you have.</p>
 </div>
 
 <div class="link-card codelab">
@@ -627,11 +627,11 @@ GIẢI NÉN gzip      87.683 B                  0,08ms/lần   12.739 lần/giâ
 GIẢI NÉN brotli    87.683 B                  0,08ms/lần   13.052 lần/giây</div>
 
 <div class="danger">
-<p><strong>Data shape matters here — measured again for the video (08/11/2026).</strong> On <em>repetitive</em> JSON (75KB, every excerpt identical) the result above reproduces: quality 11 took 131,34ms, 984× longer than quality 4, for a file 8% larger. On <em>varied</em> JSON (145KB, 500 different notes) quality 11 produced a file 30% <em>smaller</em> (21.734 vs 31.269 bytes) — but still took 147,79ms, 148× longer, and a live server fell from 3.560 to 24 req/s. Either way it never belongs on a per-request path.</p>
-<p><strong>Look at the last compression row.</strong> Brotli at maximum quality took <strong>151,99ms</strong> — 490× longer than quality 4 — and produced a file that is <strong>13% larger</strong> (1.918 against 1.691 bytes). Not a smaller improvement: an actual regression, at 490× the cost. At quality 11 brotli switches to a much larger window and a far more aggressive search, and on small repetitive data that search settles on a worse partition than the cheap heuristic finds. "Higher is better" is not a property of compression settings; it is an assumption, and here it is false in both dimensions at once.</p>
+<p><strong>Data shape matters here — measured again for the video (08/11/2026).</strong> On <em>repetitive</em> JSON (75KB, every excerpt identical) the result above reproduces: quality 11 took 131.34ms, 984× longer than quality 4, for a file 8% larger. On <em>varied</em> JSON (145KB, 500 different notes) quality 11 produced a file 30% <em>smaller</em> (21,734 vs 31,269 bytes) — but still took 147.79ms, 148× longer, and a live server fell from 3,560 to 24 req/s. Either way it never belongs on a per-request path.</p>
+<p><strong>Look at the last compression row.</strong> Brotli at maximum quality took <strong>151.99ms</strong> — 490× longer than quality 4 — and produced a file that is <strong>13% larger</strong> (1,918 against 1,691 bytes). Not a smaller improvement: an actual regression, at 490× the cost. At quality 11 brotli switches to a much larger window and a far more aggressive search, and on small repetitive data that search settles on a worse partition than the cheap heuristic finds. "Higher is better" is not a property of compression settings; it is an assumption, and here it is false in both dimensions at once.</p>
 </div>
 
-<p>Two more things in that table deserve attention. <strong>gzip level 9 is both slower and slightly larger than level 1</strong> for this data — 0,45ms against 0,14ms, 4.310 bytes against 4.298. And <strong>decompression is free and identical for both algorithms</strong>: 0,08ms either way. That asymmetry is why the client side of this decision does not matter and the server side does.</p>
+<p>Two more things in that table deserve attention. <strong>gzip level 9 is both slower and slightly larger than level 1</strong> for this data — 0.45ms against 0.14ms, 4,310 bytes against 4,298. And <strong>decompression is free and identical for both algorithms</strong>: 0.08ms either way. That asymmetry is why the client side of this decision does not matter and the server side does.</p>
 
 <h3>What it does to a live server</h3>
 <p>Raw benchmarks understate the cost, because a server compresses while doing everything else. Same route, same 87KB body, <code>autocannon -c 20 -d 5</code>:</p>
@@ -644,7 +644,7 @@ brotli q4       br                1.776   10ms    17ms       1.691 B     br
 brotli q11      br                   22  873ms   943ms       1.918 B     br</div>
 
 <p><strong>gzip costs 18% of throughput and removes 95% of the bytes.</strong> That is an excellent trade on any real network — 87KB at a typical Vietnamese mobile connection is several hundred milliseconds of transfer, and 4KB is one packet round-trip.</p>
-<p><strong>Brotli costs 46% and removes 98%.</strong> Whether the extra 2,6KB saved is worth 894 requests per second depends entirely on who your users are. For a mobile-heavy audience on slow connections, yes. For an internal API on a gigabit LAN, no.</p>
+<p><strong>Brotli costs 46% and removes 98%.</strong> Whether the extra 2.6KB saved is worth 894 requests per second depends entirely on who your users are. For a mobile-heavy audience on slow connections, yes. For an internal API on a gigabit LAN, no.</p>
 <p><strong>Brotli at maximum destroys the server: 22 requests per second, p50 of 873ms.</strong> The compression is now the entire application. This is not a hypothetical mistake; <code>BROTLI_PARAM_QUALITY: 11</code> is what you get by copying a static-asset build config into a dynamic API.</p>
 
 <div class="lz-flow">
@@ -680,7 +680,7 @@ Agent keepAlive:true                       69ms   0,14ms/lần    7.252/giây
 
 globalAgent.keepAlive mặc định = true</div>
 
-<p><strong>9,4× from reusing the connection.</strong> Every new connection costs a TCP handshake — and over TLS, a certificate exchange on top, which on a real network is 100–300ms rather than the 1,29ms measured here on loopback. For a backend that calls a payment gateway or an AI API on every request, this is usually the single largest available win and it is one line of configuration.</p>
+<p><strong>9.4× from reusing the connection.</strong> Every new connection costs a TCP handshake — and over TLS, a certificate exchange on top, which on a real network is 100–300ms rather than the 1.29ms measured here on loopback. For a backend that calls a payment gateway or an AI API on every request, this is usually the single largest available win and it is one line of configuration.</p>
 
 <p>The good news is that <strong>Node 22 already does the right thing</strong>: <code>globalAgent.keepAlive</code> is <code>true</code> by default, and <code>fetch()</code> pools connections. The mistake is now the opposite of what it used to be — it is code that explicitly sets <code>agent: false</code>, or an old HTTP library carrying a pre-Node-19 default, quietly paying the 9× penalty on every outbound call.</p>
 
@@ -695,7 +695,7 @@ keepAlive maxSockets:2 (quá chật)          46ms   10.814/giây</div>
 </div>
 
 <div class="note-ct">
-<p><strong>How cuongthai.com does it.</strong> Honestly: compression happens <strong>in Node</strong>, not at nginx. <code>src/index.ts</code> mounts the <code>compression</code> middleware with <code>level: 6</code>; the library (1.8.1) answers browsers with brotli at its default quality 4 and gzip-only clients with gzip level 6. nginx does have <code>gzip on</code>, but it passes through any response that already carries <code>Content-Encoding</code>, so it never touches API JSON. Measured with a public GET of <code>/api/v1/courses?size=12</code> on 08/11/2026: 1.608.415 bytes uncompressed, 205.753 with gzip, 183.673 with brotli (<code>content-encoding: br</code>, <code>server: nginx</code>). Brotli 4 is a reasonable setting; gzip level 6 is the expensive one on varied JSON (−69,5% throughput in the video's live test, against −28,5% for level 1). The bigger lesson is the 1,6MB payload itself — compression hides a size problem rather than fixing it. The media subdomain adds the other half of this lesson: R2 objects are served with <code>cache-control: public, max-age=31536000, immutable</code> behind a Cloudflare cache rule, verified by GET as <code>cf-cache-status: HIT</code> with an <code>age</code> of several hours. A cached response is compression taken to its limit — zero bytes from origin, zero CPU, zero database. The general rule this chapter keeps arriving at from different directions: <strong>the fastest work is the work that does not happen.</strong></p>
+<p><strong>How cuongthai.com does it.</strong> Honestly: compression happens <strong>in Node</strong>, not at nginx. <code>src/index.ts</code> mounts the <code>compression</code> middleware with <code>level: 6</code>; the library (1.8.1) answers browsers with brotli at its default quality 4 and gzip-only clients with gzip level 6. nginx does have <code>gzip on</code>, but it passes through any response that already carries <code>Content-Encoding</code>, so it never touches API JSON. Measured with a public GET of <code>/api/v1/courses?size=12</code> on 08/11/2026: 1,608,415 bytes uncompressed, 205,753 with gzip, 183,673 with brotli (<code>content-encoding: br</code>, <code>server: nginx</code>). Brotli 4 is a reasonable setting; gzip level 6 is the expensive one on varied JSON (−69.5% throughput in the video's live test, against −28.5% for level 1). The bigger lesson is the 1.6MB payload itself — compression hides a size problem rather than fixing it. The media subdomain adds the other half of this lesson: R2 objects are served with <code>cache-control: public, max-age=31536000, immutable</code> behind a Cloudflare cache rule, verified by GET as <code>cf-cache-status: HIT</code> with an <code>age</code> of several hours. A cached response is compression taken to its limit — zero bytes from origin, zero CPU, zero database. The general rule this chapter keeps arriving at from different directions: <strong>the fastest work is the work that does not happen.</strong></p>
 </div>
 
 <div class="link-card codelab">
@@ -868,8 +868,8 @@ keepAlive maxSockets:2 (quá chật)          46ms   10.814/giây</div>
 
 <div class="ml-en">
 <span class="eyebrow">Chapter 16 · Lesson 16.4</span>
-<h2>Scaling out: 3,4× for CPU work, 1,06× for I/O</h2>
-<p class="lead">Node runs your JavaScript on one thread. On a ten-core machine that sounds like using 10% of what you paid for, and the standard fix is <code>cluster</code>: fork one process per core, let them share a port. Whether that helps turns out to depend entirely on what your route does — by a factor that this lesson measures at 3,4× in one case and 1,06× in the other.</p>
+<h2>Scaling out: 3.4× for CPU work, 1.06× for I/O</h2>
+<p class="lead">Node runs your JavaScript on one thread. On a ten-core machine that sounds like using 10% of what you paid for, and the standard fix is <code>cluster</code>: fork one process per core, let them share a port. Whether that helps turns out to depend entirely on what your route does — by a factor that this lesson measures at 3.4× in one case and 1.06× in the other.</p>
 
 <h3>Two routes, five configurations</h3>
 <p>The same application, forked into 1, 2, 4, 8 and 10 workers, serving two endpoints. <code>/cpu</code> hashes a string twenty times — real computation, like password verification or image processing. <code>/io</code> awaits 30ms — like a database query. Both hit with 50 concurrent connections:</p>
@@ -888,13 +888,13 @@ keepAlive maxSockets:2 (quá chật)          46ms   10.814/giây</div>
 /io     10        1.325   35ms    56ms       10</div>
 
 <div class="danger">
-<p><strong>Two completely different stories from the same change.</strong> The CPU route goes 8.708 → 29.542, a <strong>3,4× gain</strong>. The I/O route goes 1.253 → 1.325, a <strong>5,7% gain</strong> — indistinguishable from noise. Forking ten processes did nothing at all for the route that spends its time waiting, because <em>waiting was never the thing competing for a core.</em> One event loop can hold thousands of pending awaits; it does not need help doing nothing.</p>
+<p><strong>Two completely different stories from the same change.</strong> The CPU route goes 8,708 → 29,542, a <strong>3.4× gain</strong>. The I/O route goes 1,253 → 1,325, a <strong>5.7% gain</strong> — indistinguishable from noise. Forking ten processes did nothing at all for the route that spends its time waiting, because <em>waiting was never the thing competing for a core.</em> One event loop can hold thousands of pending awaits; it does not need help doing nothing.</p>
 </div>
 
 <p>The <code>different pid numbers</code> column is there to prove the workers really are being used — 40 sample requests hit 10 distinct processes. The load was distributed correctly. It just did not matter.</p>
 
 <h3>The second surprise: more workers made it worse</h3>
-<p>On a ten-core machine, CPU throughput peaks at <strong>four</strong> workers and then declines: 29.542 → 27.189 → 25.112. Three reasons, all of which apply to your production machine too:</p>
+<p>On a ten-core machine, CPU throughput peaks at <strong>four</strong> workers and then declines: 29,542 → 27,189 → 25,112. Three reasons, all of which apply to your production machine too:</p>
 
 <div class="kv-grid">
   <div class="kv"><span>The client burns CPU too</span><b>autocannon runs on the SAME box and needs several cores. In production that role is played by nginx, the log collector, the monitoring agent</b></div>
@@ -940,7 +940,7 @@ keepAlive maxSockets:2 (quá chật)          46ms   10.814/giây</div>
 <p>For a containerised deployment the third option is almost always right: <strong>one process per container, scale by running more containers.</strong> It keeps the container as the unit of everything — restart, health check, rollout, resource limit — instead of hiding a process manager inside one.</p>
 
 <div class="note-ct">
-<p><strong>How cuongthai.com does it.</strong> Production runs a <strong>single</strong> backend process in a single container. Given the measurements above that is the correct choice, and the reason is visible in this course's own numbers: this is an I/O-bound application. Chapter 16.2 measured 97,8% of request time inside a database call, and the <code>/io</code> row above says forking gains 5,7% on exactly that shape of work. What forking <em>would</em> break is already documented here — <code>cron.service.ts</code> holds forty (counted 08/11/2026) <code>cron.schedule()</code> calls guarded only by an in-process flag, and <code>embedQueue.service.ts</code> is an in-memory array queue with a <code>_processing</code> flag. Both are correct today and both break the day a second process appears. That is the real cost of clustering this app, and it is why the honest scaling path here is chapter 12's cache and chapter 13's queue, not more workers.</p>
+<p><strong>How cuongthai.com does it.</strong> Production runs a <strong>single</strong> backend process in a single container. Given the measurements above that is the correct choice, and the reason is visible in this course's own numbers: this is an I/O-bound application. Chapter 16.2 measured 97.8% of request time inside a database call, and the <code>/io</code> row above says forking gains 5.7% on exactly that shape of work. What forking <em>would</em> break is already documented here — <code>cron.service.ts</code> holds forty (counted 08/11/2026) <code>cron.schedule()</code> calls guarded only by an in-process flag, and <code>embedQueue.service.ts</code> is an in-memory array queue with a <code>_processing</code> flag. Both are correct today and both break the day a second process appears. That is the real cost of clustering this app, and it is why the honest scaling path here is chapter 12's cache and chapter 13's queue, not more workers.</p>
 </div>
 
 <div class="link-card codelab">
@@ -1110,7 +1110,7 @@ keepAlive maxSockets:2 (quá chật)          46ms   10.814/giây</div>
 <p class="lead">A memory leak in Node does not announce itself. The service runs fine for a day, gets slower on the second as garbage collection works harder, and dies on the third with an out-of-memory kill — at which point it restarts, looks healthy, and starts the same countdown again. This lesson reproduces three real leaks with measurements, and shows the difference between "leaking" and "the heap is simply large", which is where most false diagnoses come from.</p>
 
 <h3>Three leaks and a control</h3>
-<p>The same Express app in four modes, each hammered with 20.000 then 50.000 then 100.000 requests, RSS sampled after each round:</p>
+<p>The same Express app in four modes, each hammered with 20,000 then 50,000 then 100,000 requests, RSS sampled after each round:</p>
 
 <div class="out">chế độ      RSS đầu   sau 20k   sau 50k   sau 100k   phần tử    heap limit
 none        56,6MB    122,5MB   123,3MB    123,4MB        0       4.144MB
@@ -1118,7 +1118,7 @@ leak        57,0MB    162,2MB   232,4MB    351,5MB  100.000       4.144MB
 lru         56,6MB    124,9MB   126,0MB    125,7MB    1.000       4.144MB
 listener    56,8MB    130,2MB   142,6MB    173,1MB  170.000       4.144MB</div>
 
-<p>Read the control row first, because it teaches the most common misdiagnosis. The healthy app went from 56,6MB to <strong>122,5MB and then stopped</strong> — 123,3, then 123,4. That first doubling is not a leak. It is V8 growing its heap to a comfortable working size, allocating JIT code, filling internal caches. <strong>Memory that rises and then plateaus is normal; memory that rises linearly with traffic is a leak.</strong> One data point cannot tell them apart, which is why "RSS is 120MB, is that bad?" is an unanswerable question and "RSS rose 90MB over 100.000 requests and has not stopped" is a diagnosis.</p>
+<p>Read the control row first, because it teaches the most common misdiagnosis. The healthy app went from 56.6MB to <strong>122.5MB and then stopped</strong> — 123.3, then 123.4. That first doubling is not a leak. It is V8 growing its heap to a comfortable working size, allocating JIT code, filling internal caches. <strong>Memory that rises and then plateaus is normal; memory that rises linearly with traffic is a leak.</strong> One data point cannot tell them apart, which is why "RSS is 120MB, is that bad?" is an unanswerable question and "RSS rose 90MB over 100,000 requests and has not stopped" is a diagnosis.</p>
 
 <h3>Leak 1: the cache with no ceiling</h3>
 <pre><code class="language-javascript">const cache = new Map();
@@ -1129,7 +1129,7 @@ app.get('/notes/:id', (req, res) =&gt; {
   res.json({ n: cache.size });
 });</code></pre>
 
-<p>Six lines, obviously beneficial, and completely unbounded. The key comes from the URL, so the number of entries is the number of distinct ids anyone ever requests — which for a public API is unlimited. RSS climbed 57 → 162 → 232 → <strong>351,5MB</strong> and was still climbing at a steady 2,4KB per new id. Given the heap limit of 4.144MB, this process dies after roughly 1,7 million distinct ids. On a low-traffic site that is months away, which is exactly why it reaches production.</p>
+<p>Six lines, obviously beneficial, and completely unbounded. The key comes from the URL, so the number of entries is the number of distinct ids anyone ever requests — which for a public API is unlimited. RSS climbed 57 → 162 → 232 → <strong>351.5MB</strong> and was still climbing at a steady 2.4KB per new id. Given the heap limit of 4,144MB, this process dies after roughly 1.7 million distinct ids. On a low-traffic site that is months away, which is exactly why it reaches production.</p>
 
 <p>The fix is one condition — and it is genuinely free:</p>
 
@@ -1139,7 +1139,7 @@ cache.set(key, value);</code></pre>
 <div class="out">leak: 351,5MB, 100.000 phần tử, vẫn đang tăng
 lru:  125,7MB,   1.000 phần tử, PHẲNG — không phân biệt được với app không cache</div>
 
-<p><code>Map</code> in JavaScript preserves insertion order, so <code>keys().next().value</code> is the oldest <em>inserted</em> entry — strictly a bounded FIFO, not an LRU, because a hit does not move the entry (a true LRU adds <code>cache.delete(k); cache.set(k, v)</code> on every hit). It kept the entire benefit of caching at 2,3MB of memory instead of 295MB and unbounded.</p>
+<p><code>Map</code> in JavaScript preserves insertion order, so <code>keys().next().value</code> is the oldest <em>inserted</em> entry — strictly a bounded FIFO, not an LRU, because a hit does not move the entry (a true LRU adds <code>cache.delete(k); cache.set(k, v)</code> on every hit). It kept the entire benefit of caching at 2.3MB of memory instead of 295MB and unbounded.</p>
 
 <div class="callout">
 <p><strong>The bounded-cache rule.</strong> Every in-memory cache needs a limit on entries, a TTL, or both — decided when you write it, not when it breaks. If a natural limit is hard to name, that is a signal the data belongs in Redis (chapter 12), where eviction is somebody else's job and <code>allkeys-lru</code> already handles it.</p>
@@ -1151,7 +1151,7 @@ lru:  125,7MB,   1.000 phần tử, PHẲNG — không phân biệt được v�
   res.json({ ok: true });
 });</code></pre>
 
-<p>170.000 requests, 170.000 listeners, RSS at 173,1MB and rising. This shape is rarer as literal code and extremely common in disguise: a subscription to a Redis client, an <code>AbortSignal</code> listener, a socket handler registered per request on a long-lived emitter. The object holding the listener never dies, so every closure it holds stays reachable forever — including everything that closure captured, which is often the entire request.</p>
+<p>170,000 requests, 170,000 listeners, RSS at 173.1MB and rising. This shape is rarer as literal code and extremely common in disguise: a subscription to a Redis client, an <code>AbortSignal</code> listener, a socket handler registered per request on a long-lived emitter. The object holding the listener never dies, so every closure it holds stays reachable forever — including everything that closure captured, which is often the entire request.</p>
 
 <p><strong>Node warned about this, loudly, on the eleventh request:</strong></p>
 
@@ -1187,18 +1187,18 @@ app.get('/__heap', (req, res) =&gt; {
 
 <h3>Heap limits and the OOM kill</h3>
 <div class="kv-grid">
-  <div class="kv"><span>The default heap ceiling</span><b>4,144MB on this machine. Node 22 also reads the CONTAINER limit: measured in node:22-alpine, --memory=512m gives a 259MB heap and --memory=2g gives 1.048MB — about half</b></div>
+  <div class="kv"><span>The default heap ceiling</span><b>4,144MB on this machine. Node 22 also reads the CONTAINER limit: measured in node:22-alpine, --memory=512m gives a 259MB heap and --memory=2g gives 1,048MB — about half</b></div>
   <div class="kv"><span>--max-old-space-size=512</span><b>Hitting the ceiling → Node crashes with FATAL ERROR: … JavaScript heap out of memory (exit 134; it is not a catchable exception). YOU KNOW why</b></div>
   <div class="kv"><span>Memory OUTSIDE the heap fills the container</span><b>Buffers, native modules, or a heap flag set above the container limit → the kernel kills it with SIGKILL, exit 137, and NO log at all (measured: 128m container, RSS 161MB, heapUsed 4MB, exit 137)</b></div>
   <div class="kv"><span>The rule</span><b>Set the heap to ≈75% of the container limit. Leave room for Buffers, sockets and stacks — they live OUTSIDE the heap</b></div>
 </div>
 
 <div class="pitfall">
-<p><strong>A real trap:</strong> <code>Buffer</code> lives outside the V8 heap. A process that uploads files can sit at 200MB of heap and 1,5GB of RSS, and <code>--max-old-space-size</code> will never trigger — the container limit will, with exit 137 and no stack trace. This project has met exit 137 twice: once from parallel Docker builds and once from a runaway process. When RSS is high but heap is not, stop looking at JavaScript objects and start looking at buffers, streams and native modules.</p>
+<p><strong>A real trap:</strong> <code>Buffer</code> lives outside the V8 heap. A process that uploads files can sit at 200MB of heap and 1.5GB of RSS, and <code>--max-old-space-size</code> will never trigger — the container limit will, with exit 137 and no stack trace. This project has met exit 137 twice: once from parallel Docker builds and once from a runaway process. When RSS is high but heap is not, stop looking at JavaScript objects and start looking at buffers, streams and native modules.</p>
 </div>
 
 <div class="note-ct">
-<p><strong>How cuongthai.com does it.</strong> Chapter 10 measured the buffer version of this exact problem on this codebase: four concurrent 120MB uploads took RSS from 56,7MB to <strong>786,1MB</strong>, and a 758KB PNG containing a 16000×16000 image cost 99MB of RSS to decode — eight of them, 445MB, from 5,9MB of network traffic. Neither would have shown up in a heap snapshot. Both were fixed the way this lesson prescribes: a bound (<code>MAX_INPUT_PIXELS</code>, a queue of at most four concurrent decodes) decided in advance rather than discovered during an outage. The unbounded-cache pattern is the same failure with a friendlier face.</p>
+<p><strong>How cuongthai.com does it.</strong> Chapter 10 measured the buffer version of this exact problem on this codebase: four concurrent 120MB uploads took RSS from 56.7MB to <strong>786.1MB</strong>, and a 758KB PNG containing a 16000×16000 image cost 99MB of RSS to decode — eight of them, 445MB, from 5.9MB of network traffic. Neither would have shown up in a heap snapshot. Both were fixed the way this lesson prescribes: a bound (<code>MAX_INPUT_PIXELS</code>, a queue of at most four concurrent decodes) decided in advance rather than discovered during an outage. The unbounded-cache pattern is the same failure with a friendlier face.</p>
 </div>
 
 <div class="link-card codelab">
@@ -1387,7 +1387,7 @@ app.get('/__heap', (req, res) =&gt; {
 
 <div class="ml-en">
 <span class="eyebrow">Chapter 16 · Lesson 16.6</span>
-<h2>Optimisations that are not: the 1,39× that bought 0,3%</h2>
+<h2>Optimisations that are not: the 1.39× that bought 0.3%</h2>
 <p class="lead">Five lessons of measurement produce a useful by-product: a list of things that sound like optimisations and are not. Every item below is something a competent developer might spend a day on, and every one is refuted by a number already in this chapter. The point is not that these techniques are worthless — it is that a speed-up in isolation means nothing until you know what fraction of the total it touches.</p>
 
 <h3>Exhibit A: the faster serialiser</h3>
@@ -1402,14 +1402,14 @@ chuỗi tính SẴN (không làm gì)     0,000ms/lần   85.080.750/giây
 JSON.stringify 1 object nhỏ       2.862.251/giây   218 B
 fast-json-stringify 1 object nhỏ  2.968.513/giây   218 B</div>
 
-<p><strong>1,39× on a large payload, and nothing at all on a small one</strong> (2,86M against 2,97M per second is noise). Re-measured for the video (08/11/2026) the answer depended on the data: 1,35× on the 21KB responses of the 16.2 route, but <strong>0,96× — slower</strong> on 340KB of varied notes, and 1,85× on one small object. Swapped into the real 16.2 route it was 2,2% of the handler, a ceiling of 0,6%; the measured +3,5% req/s was noise (the five rounds overlapped). Now put that against lesson 16.2's breakdown, where <code>JSON.stringify</code> was 0,8% of request time:</p>
+<p><strong>1.39× on a large payload, and nothing at all on a small one</strong> (2.86M against 2.97M per second is noise). Re-measured for the video (08/11/2026) the answer depended on the data: 1.35× on the 21KB responses of the 16.2 route, but <strong>0.96× — slower</strong> on 340KB of varied notes, and 1.85× on one small object. Swapped into the real 16.2 route it was 2.2% of the handler, a ceiling of 0.6%; the measured +3.5% req/s was noise (the five rounds overlapped). Now put that against lesson 16.2's breakdown, where <code>JSON.stringify</code> was 0.8% of request time:</p>
 
 <div class="out">JSON.stringify hiện tại:  0,043ms  = 0,8% thời gian mỗi request
 nhanh hơn 1,39 lần:       0,031ms  → tiết kiệm 0,012ms
 tổng mỗi request:         5,288ms  → cải thiện 0,23%</div>
 
 <div class="danger">
-<p><strong>A day of work, a schema to maintain forever, a new dependency, for 0,23%.</strong> And row three of that table shows what was available instead: pre-serialising made the same work <strong>22.000× faster</strong> by not doing it. The library optimises the step; the architecture removes it. When those two options are both on the table, the second one wins by a margin that makes the first irrelevant.</p>
+<p><strong>A day of work, a schema to maintain forever, a new dependency, for 0.23%.</strong> And row three of that table shows what was available instead: pre-serialising made the same work <strong>22,000× faster</strong> by not doing it. The library optimises the step; the architecture removes it. When those two options are both on the table, the second one wins by a margin that makes the first irrelevant.</p>
 </div>
 
 <h3>The rest of the list, each with its number</h3>
@@ -1423,7 +1423,7 @@ tổng mỗi request:         5,288ms  → cải thiện 0,23%</div>
   <div class="kv"><span>Swapping <code>let</code> for <code>const</code>, avoiding <code>forEach</code></span><b>Appears in no profile anywhere in this chapter. V8 already handles that</b></div>
 </div>
 
-<p>Two of those deserve a second look because they are worse than neutral. Raising gzip and brotli quality <em>costs</em> throughput and <em>produces larger files</em> — a change that is negative in both dimensions while feeling like tuning. And clustering an I/O-bound app buys 5,7% while introducing four separate classes of correctness bug. <strong>An optimisation that adds a bug is not a slow win; it is a loss.</strong></p>
+<p>Two of those deserve a second look because they are worse than neutral. Raising gzip and brotli quality <em>costs</em> throughput and <em>produces larger files</em> — a change that is negative in both dimensions while feeling like tuning. And clustering an I/O-bound app buys 5.7% while introducing four separate classes of correctness bug. <strong>An optimisation that adds a bug is not a slow win; it is a loss.</strong></p>
 
 <h3>Where the wins actually came from</h3>
 <p>Set the failures against the successes measured in this same chapter, ordered by size:</p>
@@ -1458,15 +1458,15 @@ viết lại regex                                   1,005× LÀM NHANH HƠN</di
 </div>
 
 <div class="callout">
-<p><strong>When micro-optimisation <em>is</em> right.</strong> Three cases. Inside a loop that runs millions of times — chapter 12 measured a pipeline beating sequential Redis commands by 63× for exactly this reason. In a hot path the profile actually named, like the 16,9% <code>stringify</code> line in lesson 16.1. And in a library other people's hot paths run through, where your 1,39× is multiplied by every caller. Outside those three, it is a hobby.</p>
+<p><strong>When micro-optimisation <em>is</em> right.</strong> Three cases. Inside a loop that runs millions of times — chapter 12 measured a pipeline beating sequential Redis commands by 63× for exactly this reason. In a hot path the profile actually named, like the 16.9% <code>stringify</code> line in lesson 16.1. And in a library other people's hot paths run through, where your 1.39× is multiplied by every caller. Outside those three, it is a hobby.</p>
 </div>
 
 <h3>Knowing when to stop</h3>
 <p>Optimisation has no natural end, so it needs an artificial one. Define it before starting: a target p95 for the routes users actually wait on, tied to a real requirement. "p95 under 300ms for the feed" is a goal you can finish. "Make it faster" is one you cannot.</p>
-<p>The other stopping rule is economic. A day of engineering time costs more than a month of the extra VPS that would have absorbed the same load — unless the optimisation removes a scaling <em>limit</em> rather than a scaling cost. Chapter 12's 120× cache and chapter 7's 222× index changed what the system is capable of. A 1,39× serialiser changes an invoice.</p>
+<p>The other stopping rule is economic. A day of engineering time costs more than a month of the extra VPS that would have absorbed the same load — unless the optimisation removes a scaling <em>limit</em> rather than a scaling cost. Chapter 12's 120× cache and chapter 7's 222× index changed what the system is capable of. A 1.39× serialiser changes an invoice.</p>
 
 <div class="note-ct">
-<p><strong>How cuongthai.com does it.</strong> Every performance change in this project's history falls in the top two categories, and none in the last. Redis caching (120×), indexes on filtered columns (222×), cursor pagination instead of <code>OFFSET</code> (181×), collapsing N+1 into <code>include</code> (5,6×), streaming uploads instead of buffering (6× less RAM), Cloudflare caching the media domain (origin bytes → zero). Not one of them was a faster library or a cleverer loop. The site is written in ordinary, readable JavaScript and is fast because of what it <em>does not do</em> — which is the conclusion this whole chapter has been walking toward from six different directions.</p>
+<p><strong>How cuongthai.com does it.</strong> Every performance change in this project's history falls in the top two categories, and none in the last. Redis caching (120×), indexes on filtered columns (222×), cursor pagination instead of <code>OFFSET</code> (181×), collapsing N+1 into <code>include</code> (5.6×), streaming uploads instead of buffering (6× less RAM), Cloudflare caching the media domain (origin bytes → zero). Not one of them was a faster library or a cleverer loop. The site is written in ordinary, readable JavaScript and is fast because of what it <em>does not do</em> — which is the conclusion this whole chapter has been walking toward from six different directions.</p>
 </div>
 
 <div class="link-card codelab">
@@ -1638,7 +1638,7 @@ viết lại regex                                   1,005× LÀM NHANH HƠN</di
 <div class="ml-en">
 <span class="eyebrow">Chapter 16 · Quiz</span>
 <h2>Check what stuck</h2>
-<p class="lead">Every question below is settled by a measurement in lessons 16.1 to 16.6 — the regex everyone suspected that turned out to be 0,5% of the CPU, the database query that took 0,030ms inside PostgreSQL and 5,107ms inside the application, the compression setting that was 490× slower for a larger file, the ten worker processes that bought 5,7%, and the famous fast library that improved a real endpoint by 0,23%. Performance is the topic where confident intuition is most reliably expensive, so read the numbers before answering.</p>
+<p class="lead">Every question below is settled by a measurement in lessons 16.1 to 16.6 — the regex everyone suspected that turned out to be 0.5% of the CPU, the database query that took 0.030ms inside PostgreSQL and 5,107ms inside the application, the compression setting that was 490× slower for a larger file, the ten worker processes that bought 5.7%, and the famous fast library that improved a real endpoint by 0.23%. Performance is the topic where confident intuition is most reliably expensive, so read the numbers before answering.</p>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 16 · Kiểm tra</span>

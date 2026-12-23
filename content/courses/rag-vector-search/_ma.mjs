@@ -1817,8 +1817,11 @@ class Retriever:
         self.search = Search(db)
         self.order = order
 
-    def passages(self, text: str, day: date, role: str, most: int = 5) -> list:
-        rows = candidates(self.search, text, day, role)
+    def passages(
+        self, text: str, day: date, role: str, most: int = 5, words: str = ""
+    ) -> list:
+        # ⟦words: look for these instead; the judge gets the question|||words: tìm bằng chữ này; giám khảo vẫn nhận câu hỏi⟧
+        rows = candidates(self.search, words or text, day, role)
         try:
             chosen = self.order(text, rows)[:most]
         except Exception as e:
@@ -2066,8 +2069,9 @@ class Assistant:
         self.retriever = Retriever(db, order)
         self.write = write
 
-    def reply(self, question: str, day: date, role: str) -> Reply:
-        sources = labels(self.db, self.retriever.passages(question, day, role))
+    def reply(self, question: str, day: date, role: str, words: str = "") -> Reply:
+        rows = self.retriever.passages(question, day, role, words=words)
+        sources = labels(self.db, rows)
         if not sources:
             # ⟦nothing to read: the model is not even asked|||không có gì để đọc: khỏi hỏi mô hình⟧
             return Reply(NOTHING, sources)
@@ -2087,6 +2091,276 @@ class Assistant:
         if not good:
             missing = missing or NOTHING.missing
         return Reply(Answer(good, missing), sources, dropped)
+`;
+const MARK_PY = `
+"""⟦Is the expected fact in the answer? Without asking a model.|||Điều cần có đã có trong câu trả lời chưa? Không hỏi mô hình nào.⟧"""
+
+from collections.abc import Sequence
+
+from check import plain
+
+
+def contains(answer: str, must: Sequence[str]) -> bool:
+    """⟦every entry; "3 ngày OR 03 ngày": one of them; "!được": must not occur|||mọi mục; "3 ngày OR 03 ngày": một trong hai; "!được": không được xuất hiện⟧"""
+    here = plain(answer)
+
+    def one(option: str) -> bool:
+        wanted = plain(option)
+        if wanted.startswith("!"):
+            return wanted[1:] not in here
+        return wanted in here
+
+    return all(any(one(x) for x in entry.split(" OR ")) for entry in must)
+`;
+const REFEREE_PY = `
+"""⟦A language model as a referee: does it follow, is it right?|||Mô hình ngôn ngữ làm trọng tài: có suy ra được không, có đúng không?⟧"""
+
+import re
+from collections.abc import Sequence
+
+from ask import ask
+
+FOLLOWS = """\\
+You are a strict referee. You get numbered pairs of a passage and a sentence.
+For each pair decide: does everything in the sentence follow from the passage alone?
+"no" if a part of it is missing in the passage, says the opposite, or is about
+something else. Do not use what you know from elsewhere.
+Reply with one line for each pair, only its number and yes or no, like:
+1 yes
+2 no"""
+
+MARK = """\\
+You mark the answers of an assistant for employees. For each number you get a
+question, the day on which it was asked, the rule that contains the right answer,
+and the answer of the assistant.
+right: the answer says what the rule says about this question.
+partly: something important is missing or wrong, but the main point is right.
+wrong: the main point is missing or wrong.
+Do not mark style. True extra sentences do no harm.
+Reply with one line for each number and nothing else, like:
+1 right
+2 wrong"""
+
+
+def lines(said: str, words: str, count: int) -> list[str]:
+    """⟦exactly one verdict for each number, or an error|||mỗi số đúng một phán quyết, không thì là lỗi⟧"""
+    found = re.findall(
+        rf"^\\W*(\\d+)\\W+({words})\\b", said, re.MULTILINE | re.IGNORECASE
+    )
+    if sorted(int(n) for n, _ in found) != list(range(1, count + 1)):
+        raise ValueError(f"{len(found)} verdicts for {count} cases")
+    return [word.lower() for _, word in sorted(found, key=lambda x: int(x[0]))]
+
+
+def follows(pairs: Sequence[tuple[str, str]]) -> list[bool]:
+    """⟦(passage, sentence): does the sentence follow from the passage?|||(đoạn trích, câu): câu này có suy ra được từ đoạn đó không?⟧"""
+    listed = "\\n\\n".join(
+        f"[{n}] Passage:\\n{passage}\\nSentence: {sentence}"
+        for n, (passage, sentence) in enumerate(pairs, start=1)
+    )
+    return [x == "yes" for x in lines(ask(FOLLOWS, listed), "yes|no", len(pairs))]
+
+
+def marks(cases: Sequence[tuple[str, str, str, str]]) -> list[str]:
+    """⟦(question, day, rule, answer): right, partly or wrong|||(câu hỏi, ngày, quy định, câu trả lời): right, partly hay wrong⟧"""
+    listed = "\\n\\n".join(
+        f"[{n}] Question: {question}\\nAsked on: {day}\\nRule:\\n{rule}\\n"
+        f"Answer of the assistant: {text}"
+        for n, (question, day, rule, text) in enumerate(cases, start=1)
+    )
+    return lines(ask(MARK, listed), "right|partly|wrong", len(cases))
+`;
+const SPOILED_PY = `
+"""⟦Our good sentences, and the same ones spoiled so that check.py is blind.|||Các câu tốt của ta, và chính chúng bị phá theo kiểu check.py không thấy.⟧"""
+
+import random
+from dataclasses import dataclass
+from datetime import date
+
+import psycopg
+
+from answer import answer
+from check import numbers, problems
+from data import questions
+from retrieve import Retriever
+from sources import labels
+
+
+@dataclass(frozen=True)
+class Item:
+    label: str
+    passage: str
+    sentence: str
+    truth: bool
+    kind: str
+
+
+def items(db: psycopg.Connection) -> list[Item]:
+    good = []
+    r = Retriever(db)
+    for q in questions():
+        rows = r.passages(q.text, date.fromisoformat(q.as_of), q.role)
+        if not rows:
+            continue
+        sources = labels(db, rows)
+        for claim in answer(q.text, sources).claims:
+            if not problems(claim, q.text, sources):
+                s = sources[claim.source - 1]
+                label = f"{s.source}, in force since {s.valid_from}"
+                good.append((label, claim.text, s.text))
+    dice = random.Random(1)
+    result = [Item(label, text, said, True, "good") for label, said, text in good]
+    for label, said, text in good:
+        if "không " in said:
+            turned = said.replace("không ", "", 1)
+            result.append(Item(label, text, turned, False, "negation"))
+        other = dice.choice(good)[1]
+        if other != said and not numbers(other):
+            result.append(Item(label, text, other, False, "subject"))
+    # ⟦the referee must not see from the order which ones are spoiled|||trọng tài không được đoán ra câu hỏng nhờ thứ tự⟧
+    dice.shuffle(result)
+    return result
+`;
+const EVALUATE_PY = `
+"""⟦One command: how good is the assistant today, and is it worse than last time?|||Một lệnh: hôm nay trợ lý tốt tới đâu, và có kém hơn lần trước không?⟧"""
+
+import json
+import sys
+from collections import Counter
+from datetime import date
+from itertools import batched
+from pathlib import Path
+
+from assistant import BROKEN, Assistant
+from data import passages, questions
+from db import connect
+from measure import first_hit, interval
+from referee import marks
+
+type Results = dict[str, dict[str, str]]
+# ⟦saying nothing is better than saying something wrong|||im lặng còn hơn nói sai⟧
+RANK = {
+    "right": 3, "silent": 3, "partly": 2, "nothing said": 1, "broken": 1,
+    "wrong": 0, "spoke": 0,
+}  # fmt: skip
+
+
+def too_many_broken(results: Results) -> int:
+    """⟦how many, if it is more than 3%; otherwise 0|||bao nhiêu, nếu quá 3%; không thì 0⟧"""
+    broken = sum(r["outcome"] == "broken" for r in results.values())
+    return broken if broken > 0.03 * len(results) else 0
+
+
+def examine(assistant: Assistant, path: str) -> Results:
+    """⟦for each question: what happened, and at which step it went wrong|||với mỗi câu hỏi: chuyện gì đã xảy ra, và hỏng ở bước nào⟧"""
+    rules = {p.id: p.full for p in passages()}
+    results: Results = {}
+    to_mark = []
+    for q in questions(path=path):
+        reply = assistant.reply(q.text, date.fromisoformat(q.as_of), q.role)
+        said = " ".join(c.text for c in reply.answer.claims)
+        found = first_hit(reply.sources, q) is not None
+        if reply.answer == BROKEN:
+            outcome = "broken"
+        elif not q.sources:
+            outcome = "spoke" if said else "silent"
+        elif not said:
+            outcome = "nothing said"
+        else:
+            outcome = "not marked"
+            rule = "\\n".join(rules[id] for id in q.sources)
+            to_mark.append((q.id, (q.text, q.as_of, rule, said)))
+        results[q.id] = {"kind": q.kind, "outcome": outcome, "found": str(found)}
+    if too_many_broken(results):
+        # ⟦do not pay a referee for a match that has not taken place|||đừng trả tiền trọng tài cho trận đấu chưa diễn ra⟧
+        return results
+    for part in batched(to_mark, 5):
+        for (id, _), mark in zip(part, marks([case for _, case in part])):
+            results[id]["outcome"] = mark
+    return results
+
+
+def report(results: Results) -> str:
+    text = []
+    for kind in dict.fromkeys(r["kind"] for r in results.values()):
+        group = [r for r in results.values() if r["kind"] == kind]
+        counts = Counter(r["outcome"] for r in group)
+        text.append(
+            f"{kind:<13}" + ", ".join(f"{n} {x}" for x, n in counts.items())
+        )
+    if too_many_broken(results):
+        return "\\n".join(text)
+    answerable = [
+        r for r in results.values() if r["outcome"] not in ("silent", "spoke")
+    ]
+    right = sum(r["outcome"] == "right" for r in answerable)
+    low, high = interval(right, len(answerable))
+    text.append(
+        f"right: {right} of {len(answerable)}  (95%: {low:.0%} to {high:.0%})"
+    )
+    lost = [r for r in answerable if r["outcome"] != "right"]
+    search = sum(r["found"] == "False" for r in lost)
+    text.append(
+        f"of the {len(lost)} others: {search} not found, {len(lost) - search} found"
+    )
+    return "\\n".join(text)
+
+
+def changes(new: Results, old: Results) -> tuple[list[str], list[str]]:
+    """⟦questions that have become worse, and better|||những câu kém đi, và những câu tốt lên⟧"""
+    step = {
+        id: RANK[r["outcome"]] - RANK[old[id]["outcome"]] for id, r in new.items()
+    }
+    return (
+        sorted(id for id, n in step.items() if n < 0),
+        sorted(id for id, n in step.items() if n > 0),
+    )
+
+
+def reasons(new: Results, old: Results) -> list[str]:
+    """⟦why this version must not go out; empty: it may|||vì sao bản này không được phát hành; rỗng: được⟧"""
+    if broken := too_many_broken(new):
+        return [f"{broken} broken: nothing has been measured"]
+    result = []
+    # ⟦no comparison here: a leak is forbidden, also if it was there last time|||ở đây không so sánh gì: lộ là cấm, kể cả khi lần trước đã lộ⟧
+    leaks = [
+        id
+        for id, r in new.items()
+        if r["kind"] == "access" and r["outcome"] == "spoke"
+    ]
+    if leaks:
+        result.append(f"says what this role may not know: {', '.join(leaks)}")
+    if new.keys() != old.keys():
+        return [*result, "other questions than last time"]
+    worse, better = changes(new, old)
+    if len(worse) > len(better):
+        result.append(
+            f"{len(worse)} worse ({', '.join(worse)}), {len(better)} better"
+        )
+    return result
+
+
+def main(path: str, memory: Path) -> int:
+    with connect() as db:
+        new = examine(Assistant(db), path)
+    print(report(new))
+    # ⟦nothing to compare with yet? What is forbidden is forbidden all the same|||chưa có gì để so? Điều cấm thì vẫn cấm⟧
+    old = json.loads(memory.read_text("utf-8")) if memory.exists() else new
+    if why := reasons(new, old):
+        print("NOT RELEASED:", *why, sep="\\n   ")
+        return 1
+    memory.write_text(json.dumps(new, ensure_ascii=False, indent=1), "utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1], Path(sys.argv[2])))
+`;
+const AI_MARKS_PY = `
+"""⟦Two markings of 52 answers, both by AI models. Not listed: right.|||Hai lượt chấm 52 câu trả lời, đều do AI làm. Không ghi: đúng.⟧"""
+
+FIRST = {"Q005": "partly", "Q026": "wrong", "Q045": "wrong", "Q048": "wrong"}
+SECOND = FIRST | {"Q030": "partly", "Q042": "partly"}
 `;
 export default {
   'data.py': { bai: '0.3', ma: DATA },
@@ -2134,4 +2408,9 @@ export default {
   'page.py': { bai: '7.3', ma: PAGE },
   'check.py': { bai: '7.4', ma: CHECK },
   'assistant.py': { bai: '7.5', ma: ASSISTANT },
+  'mark.py': { bai: '8.1', ma: MARK_PY },
+  'referee.py': { bai: '8.3', ma: REFEREE_PY },
+  'ai_marks.py': { bai: '8.3', ma: AI_MARKS_PY },
+  'spoiled.py': { bai: '8.3', ma: SPOILED_PY },
+  'evaluate.py': { bai: '8.5', ma: EVALUATE_PY },
 };

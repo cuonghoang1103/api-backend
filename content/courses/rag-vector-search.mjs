@@ -1,5 +1,5 @@
 /**
- * RAG, Embeddings & Vector Search — khoá học CuongThai (Courses, GENERAL). Đang soạn thật từ 23/12/2026 (xong Mục 0, Chương 1 tới 7). KHUNG dựng 25/09/2026 (công khai ngay theo cách
+ * RAG, Embeddings & Vector Search — khoá học CuongThai (Courses, GENERAL). Đang soạn thật từ 23/12/2026 (xong Mục 0, Chương 1 tới 8). KHUNG dựng 25/09/2026 (công khai ngay theo cách
  * làm của 11 khoá khung trước — status PUBLISHED, bài chưa soạn hiện "Đang soạn"), chi tiết soạn sau. Nằm trong lộ trình
  * ở ~/Documents/LO-TRINH-HOC.md. Nối tiếp khoá LLM Apps; dùng PostgreSQL + pgvector, đúng hạ tầng site đang chạy
  * (xem reference_pgvector_tren_prod trong bộ nhớ). Xem _chung/khung.mjs.
@@ -98,6 +98,8 @@ export default {
       ['metric-retrieval', 'Retrieval metrics: recall@k, precision@k', 'Chỉ số cho khâu tìm kiếm: recall@k, precision@k', 'Đoạn đúng có nằm trong top-k kết quả không · precision@k đo tỉ lệ kết quả liên quan trong top-k · Đo riêng khâu retrieval trước khi đổ lỗi cho LLM'],
       ['llm-as-judge', 'Answer quality: LLM-as-judge', 'Chất lượng câu trả lời: dùng LLM làm giám khảo', 'Một model khác (hoặc cùng model, prompt khác) chấm câu trả lời theo tiêu chí · Tiêu chí cụ thể: đúng, đủ, có trích nguồn, không bịa · Giới hạn của LLM-as-judge — không thay thế hoàn toàn con người'],
       ['vong-lap-cai-tien', 'Closing the loop: fixing chunking/retrieval from eval results', 'Khép vòng lặp: sửa chunking/retrieval dựa trên kết quả đánh giá', 'Câu sai do retrieval không tìm ra đoạn đúng, hay do LLM diễn giải sai · Sửa đúng chỗ dựa trên chẩn đoán, không sửa mò · Chạy lại eval sau mỗi thay đổi để biết có thật sự tốt hơn'],
+      ['lab', 'Lab: one command that says yes or no', 'Lab: một lệnh trả lời được hay không được', 'Cả bộ câu hỏi, chấm, chẩn đoán, so với lần trước · Mã thoát 1 khi kém đi'],
+      ['quiz', 'Chapter 8 quiz', 'Kiểm tra Chương 8', '10 câu có giải thích'],
     ]],
     ['Chapter 9 — Scaling and maintenance', 'Chương 9 — Mở rộng và bảo trì', 'Giữ kho vector đúng và nhanh khi dữ liệu tiếp tục thay đổi.', [
       ['incremental-index', 'Incremental indexing on document changes', 'Đánh index tăng dần khi tài liệu thay đổi', 'Chỉ nhúng lại phần thay đổi, không chạy lại toàn bộ pipeline · Hàng đợi tác vụ nền cho việc nạp dữ liệu (nối khoá Background Jobs) · Đánh dấu tài liệu đang được index để tránh truy vấn dữ liệu nửa vời'],

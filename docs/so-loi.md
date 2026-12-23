@@ -144,6 +144,20 @@
 - **Ảnh hưởng:** hai bộ slide Python trên nhánh; số slide và thứ tự ở v2 không đổi nên trang đang trỏ v2 không vỡ.
 - **Bài học:** soát slide phải đọc cả mã trong tiêu đề. Trước khi đẩy R2, tra `scripts/so-slide.json` xem đường đó đã có chưa; có rồi thì tăng phiên bản.
 
+### 24/12/2026 — Khoá RAG — bài viết để người đọc hiểu là có người thật kiểm, trong khi đều do AI làm (RAGAICHAM2412)
+- **Triệu chứng:** Bài 8.3 ghi "điểm do chúng tôi tự chấm", "vì đã tự đọc"; các bài 0.4, 2.5, 3.6, 4.3, 5.5, 6.5, 7.5, 8.1 kể "người thứ hai", "người soát"; bản đọc trước trong gói tải về ghi "so bằng mắt". Cả hai lượt chấm và mọi lượt soát đều do mô hình AI làm, chưa có người nào đọc 52 câu trả lời.
+- **Nguyên nhân:** `content/courses/rag-vector-search/s00…s08`, `_du-lieu/DOC-TRUOC.md`: mô hình soạn bài viết ngôi "chúng tôi" như một nhóm người.
+- **Cách sửa:** Bài 0.4 có khung nói rõ ai soạn, ai soát, và chưa có người kiểm từng câu; mọi chỗ "người soát" ghi rõ là mô hình AI thứ hai; 8.3 nói cả hai lượt chấm do AI, kappa 0,79 chỉ là nhất quán, và thêm bài tập tự chấm 20 câu rồi so (`mark_yourself.py`, `compare.py`); gói tải về dựng lại.
+- **Ảnh hưởng:** Mục 0 tới Chương 7 có thể đã lên theo các lượt gộp trước với cách viết cũ.
+- **Bài học:** con số "hai bên khớp nhau" phải kèm hai bên là ai; hai mô hình cùng họ khớp nhau không thay được một người đọc.
+
+### 24/12/2026 — Khoá RAG Chương 8 — lệnh đánh giá nhận bất cứ thứ gì ở lần chạy đầu, và đề thi của trọng tài có một câu ra sai (RAGCH82412)
+- **Triệu chứng:** Lab 8.5: chưa có tệp mốc thì trợ lý chết hẳn hoặc lộ bảng lương vẫn ra mã thoát 0 và thành mốc, từ đó không bao giờ bị báo; "từ im lặng sang nói sai" không bị coi là kém đi. Bài 8.4 viết "không lỗi nào do mô hình" trong khi câu mẹ vợ là mô hình đọc sai. Bài 8.3: một trong 60 câu "đã phá" vẫn đúng, trọng tài bị tính oan một lần sót.
+- **Nguyên nhân:** `content/courses/rag-vector-search/_ma.mjs` (EVALUATE): `reasons` chỉ được gọi khi có mốc, `changes` chỉ chia tốt hoặc không tốt; bảng chẩn đoán dùng đúng cái thước đã bỏ sót câu mẹ vợ; `spoiled.py` bốc câu khác mà không so câu đó có vốn thuộc đoạn trích không.
+- **Cách sửa:** hai điều cấm (hỏng quá 3%, lộ ở câu `access`) kiểm cả lần đầu; xếp hạng đúng, một phần, im lặng, sai; test kiểm ngày, vai và quy định tới đúng chỗ. 10 test thành 18, phá 24 kiểu đều đỏ. Bài 8.3 ghi 56 trên 59 và kể lại câu ra sai, thêm lượt chấm thứ hai (khớp 50 trên 52, kappa 0,79); Bài 8.4 đổi tiêu đề và thêm đoạn về giới hạn của bảng.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh. Các con số của trợ lý không đổi.
+- **Bài học:** điều cấm tuyệt đối thì không được phụ thuộc vào việc có gì để so; kết luận "không lỗi nào do X" phải đếm trên điểm chấm tay, không đếm trên thước đang nghi ngờ.
+
 ### 24/12/2026 — Khoá RAG Chương 7 — trợ lý hỏng hẳn mà bảng đo trông như từ chối hoàn hảo (RAGCH72412)
 - **Triệu chứng:** đổi một chữ trong lời hỏi làm cả 57 câu ghi sẵn không khớp, mà bảng của `all_questions.py` vẫn in "not there: 0 answered, 7 nothing said". Trường `missing` hiện thẳng cho người dùng dù chứa con số bịa. `"text": 5` lọt qua `read` rồi làm trợ lý chết bằng `TypeError` ngoài mọi lưới đỡ. Bấm `[1]` không mở nguồn. Bài 7.1 nói không ai kiểm được câu về nghỉ ốm, trong khi luật có ghi và mô hình nói sai một nửa.
 - **Nguyên nhân:** `content/courses/rag-vector-search/s07-bang-chung.mjs`, `_ma.mjs` (READ, PAGE, ASSISTANT): bảng gộp "trục trặc" vào "không có"; phép kiểm chỉ chạy trên claims; kiểm kiểu thiếu trường text; `id` đặt trên chính `<details>` nên trình duyệt chỉ cuộn tới.

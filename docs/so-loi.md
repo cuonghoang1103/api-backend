@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 23/12/2026 — Cấu hình — test ảnh đề đỏ ở máy không có `.env` (FRONTENDURL2312)
+- **Triệu chứng:** "đường ảnh có chữ ký và là đường tuyệt đối" báo `Cannot read properties of undefined (reading 'replace')`, chỉ ở máy hoặc CI thiếu biến môi trường.
+- **Nguyên nhân:** `src/config/env.ts`: thiếu một biến bắt buộc là zod bỏ cả kết quả, bản phát triển dùng env thô nên `FRONTEND_URL` mất luôn giá trị mặc định.
+- **Cách sửa:** `frontendUrl` tự lùi về `http://localhost:3000`.
+- **Ảnh hưởng:** chỉ máy phát triển và CI; web thật có đủ biến, thiếu thì từ chối khởi động.
+- **Bài học:** giá trị mặc định trong zod chỉ có tác dụng khi cả khối kiểm qua.
+
 ### 23/12/2026 — CI — test đo thời gian đỏ trên máy GitHub dù mã đúng (CIDONHANH2312)
 - **Triệu chứng:** lượt mười ba đỏ ở "2 MB chuỗi xấu: xong nhanh", 677 ms so với trần 600 ms; trên Mac test này xanh.
 - **Nguyên nhân:** trần đặt theo Mac, máy của GitHub chậm hơn vài lần. `nhanh()` trong `src/utils/doNhanh.testkit.ts` không phân biệt hai nơi.

@@ -41,6 +41,13 @@ export const DEV_LABS: Record<string, LabDef> = {
     presets: ['alias', 'rebind', 'function', 'copy'],
     load: () => import('./PyRefSim'),
   },
+  git: {
+    en: 'Branch, merge, rebase', vi: 'Nhánh, merge, rebase', chapterEn: 'Git', chapterVi: 'Git',
+    descEn: 'Watch the names move while the commits stay. Merge ties two lines together, rebase copies commits. Every hash comes from a real repository.',
+    descVi: 'Xem những cái tên di chuyển còn commit thì đứng yên. Merge nối hai đường lại, rebase chép lại commit. Mã băm nào cũng lấy từ một kho thật.',
+    presets: ['branch', 'ff', 'merge', 'rebase', 'shared'],
+    load: () => import('./GitSim'),
+  },
   agent: {
     en: 'The agent loop, with a person in it', vi: 'Vòng lặp agent, có người duyệt', chapterEn: 'AI', chapterVi: 'AI',
     descEn: 'A model asks for tools, your program decides what may run, and you approve the refund. Includes an order hidden in the data and a loop that never stops.',

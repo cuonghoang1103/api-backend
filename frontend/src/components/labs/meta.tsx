@@ -8,7 +8,7 @@ import {
   Network, Route, ScanSearch, ShieldAlert, Shuffle, Timer, Type, Workflow, Zap,
   ArrowDownUp, KeyRound, Container, Layers3, RadioTower, Table2, AlarmClock, Hourglass,
   ChartGantt, Disc3, Split, TrendingUp, Grid3x3, Flame, Waypoints, MonitorSmartphone,
-  Package, Router, Plug, ChartNoAxesGantt, ListOrdered, TableProperties, FolderTree, MousePointerClick, PlugZap, RefreshCw, Spline, SquareTerminal, Bot, FileSearch,
+  Package, Router, Plug, ChartNoAxesGantt, ListOrdered, TableProperties, FolderTree, MousePointerClick, PlugZap, RefreshCw, Spline, SquareTerminal, Bot, FileSearch, GitMerge,
 } from 'lucide-react';
 import type { L } from './tour/types';
 import type { LabNs } from './selector';
@@ -22,7 +22,7 @@ export const SIM_ICON: Record<LabNs, Record<string, ComponentType<{ className?: 
     'gantt-exam': ChartGantt, 'disk-arm': Disc3, 'addr-split': Split, amdahl: TrendingUp, cacheline: Grid3x3, flamegraph: Flame, 'coordinated-omission': Waypoints, osmap: MonitorSmartphone,
   },
   'net-lab': { encap: Package, arp: Router, socket: Plug, waterfall: ChartNoAxesGantt },
-  'dev-lab': { js: ListOrdered, react: MousePointerClick, effect: PlugZap, redux: RefreshCw, pyref: Spline, enter: SquareTerminal, agent: Bot, rag: FileSearch, join: TableProperties, scan: FolderTree, container: Container },
+  'dev-lab': { js: ListOrdered, react: MousePointerClick, effect: PlugZap, redux: RefreshCw, pyref: Spline, enter: SquareTerminal, agent: Bot, rag: FileSearch, git: GitMerge, join: TableProperties, scan: FolderTree, container: Container },
 };
 export const FALLBACK_ICON = ScanSearch;
 export const NET_ICON = Network;
@@ -74,6 +74,7 @@ export const SIM_HINT: Record<LabNs, Record<string, L>> = {
     effect: ['Four things happen to one chat room. Guess how many times it connects, then press Step and watch the Dependencies box.', 'Bốn việc xảy ra với một phòng chat. Đoán xem nó kết nối mấy lần, rồi bấm Bước và nhìn ô Dependency.'],
     redux: ['One action travels around the loop at the top. Guess which component renders again, then press Step. The file that is running opens by itself.', 'Một action đi hết vòng ở phía trên. Đoán component nào render lại, rồi bấm Bước. Tệp nào đang chạy thì tự mở ra.'],
     pyref: ['Names on the left, objects on the right. Predict what is printed, then press Step and watch where the arrows go.', 'Tên bên trái, đối tượng bên phải. Đoán chương trình in ra gì, rồi bấm Bước và nhìn mũi tên trỏ đi đâu.'],
+    git: ['Read the picture from the bottom up. The labels are names, and only names move.', 'Đọc hình từ dưới lên. Các nhãn là những cái tên, và chỉ có tên mới di chuyển.'],
     rag: ['Watch the scores. Only the pieces with a blue frame reach the model.', 'Nhìn các con số điểm. Chỉ mảnh có viền xanh mới tới được model.'],
     agent: ['Watch the list of messages grow. When the model asks for a refund, the loop waits for you.', 'Nhìn danh sách tin dài ra. Khi model xin hoàn tiền, vòng lặp chờ bạn quyết.'],
     enter: ['Pick a command, make a guess, then press Step. The box with the blue frame is the one working right now.', 'Chọn một lệnh, đoán thử, rồi bấm Bước. Ô có viền xanh là ô đang làm việc.'],

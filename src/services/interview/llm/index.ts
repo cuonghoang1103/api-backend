@@ -16,6 +16,7 @@
  * The whole module DEGRADES to STATIC when no key / forced / circuit open — so
  * the product works with the AI turned off (see isAiAvailable()).
  */
+import { batDauLuot, datCho, QuaNhieuLuot, uocToken } from '../../llm/giuCho.js';
 import { prisma } from '../../../config/database.js';
 import { logger } from '../../../utils/logger.js';
 import { budgetMessage, checkBudget } from '../../llm/budget.js';
@@ -771,8 +772,20 @@ export async function ghiSoLlm(d: Parameters<typeof logLlmCall>[0]): Promise<voi
 /**
  * Run one LLM completion with retry/backoff + circuit breaker + cost logging.
  * Throws on terminal failure — the caller degrades to STATIC.
+ *
+ * Lớp ngoài: mỗi người chạy tối đa vài lượt cùng lúc và giữ chỗ hạn mức trong lúc chạy (`llm/giuCho.ts`). Việc nền và CT Work (có luật
+ * chống spam riêng, cả nhóm dùng chung một người trả) chỉ giữ chỗ, không xếp hàng.
  */
-export async function llmComplete(opts: {
+export async function llmComplete(opts: LlmCompleteOpts): Promise<LLMResult> {
+  if (opts.userId == null) return chayLlm(opts);
+  const purpose = opts.purpose ?? purposeFor(opts.step, opts.feature);
+  const tra = await batDauLuot(opts.userId, uocToken(opts.system, opts.messages, opts.maxTokens), {
+    gioiHan: !isBackgroundFeature(opts.feature) && uuTienCua(purpose) !== 'nen' && !purpose.startsWith('work_'),
+  }).catch((e: unknown) => { throw e instanceof QuaNhieuLuot ? new LLMError(e.message, false, 429, 'AI_QUA_NHIEU_LUOT') : e; });
+  try { return await chayLlm(opts); } finally { tra(); }
+}
+
+export interface LlmCompleteOpts {
   step: LLMStep;
   system: string;
   messages: LLMMessage[];
@@ -812,7 +825,9 @@ export async function llmComplete(opts: {
    * (nơi gọi vẫn phải tự kiểm JSON). Cổng không nhận tham số này ⇒ 400 ⇒ nơi gọi tự gửi lại không kèm.
    */
   dinhDangJson?: Record<string, unknown>;
-}): Promise<LLMResult> {
+}
+
+async function chayLlm(opts: LlmCompleteOpts): Promise<LLMResult> {
   const maxRetries = opts.maxRetries ?? (Number(process.env.LLM_MAX_RETRIES) || 3);
   let lastErr: unknown;
 
@@ -1070,14 +1085,20 @@ export async function checkTokenQuota(userId: number): Promise<boolean> {
     if (await isProEffective(userId).catch(() => false)) cap = DEFAULT_DAILY_TOKEN_CAP_PRO;
   }
 
-  const start = new Date();
-  start.setHours(0, 0, 0, 0);
-  const agg = await prisma.interviewLLMCallLog.aggregate({
-    where: { userId, createdAt: { gte: start }, success: true },
-    _sum: { inputTokens: true, outputTokens: true },
-  });
-  const used = (agg._sum.inputTokens ?? 0) + (agg._sum.outputTokens ?? 0);
-  return used < cap;
+  // Đặt chỗ TRƯỚC khi đọc sổ: lượt gửi song song thấy nhau dù chưa lượt nào kịp ghi sổ (llm/giuCho.ts).
+  const cho = datCho(userId);
+  try {
+    const start = new Date();
+    start.setHours(0, 0, 0, 0);
+    const agg = await prisma.interviewLLMCallLog.aggregate({
+      where: { userId, createdAt: { gte: start }, success: true },
+      _sum: { inputTokens: true, outputTokens: true },
+    });
+    const used = (agg._sum.inputTokens ?? 0) + (agg._sum.outputTokens ?? 0);
+    if (used + cho.truoc < cap) return true;
+    cho.huy();
+    return false;
+  } catch (e) { cho.huy(); throw e; }
 }
 
 /** Admin cost dashboard data: spend + token totals + per-model breakdown. */

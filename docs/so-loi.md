@@ -4687,3 +4687,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** trúng câu mẫu thì gửi AI câu của máy chủ; `src/utils/cauHoiAi.ts › docCauHoi` bỏ ký tự ẩn ngay ở route của gia sư, phòng thi, Code Lab, và "Câu hỏi thường gặp" lưu đúng chuỗi đã gửi AI.
 - **Ảnh hưởng:** emoji ghép có thể tách thành các emoji rời trong câu hỏi.
 - **Bài học:** so sánh trên bản đã chuẩn hoá thì cũng phải dùng bản đã chuẩn hoá.
+
+## 23/12/2026 — Gửi nhiều câu hỏi AI cùng lúc vượt hạn mức ngày; lịch sử client gửi không có trần (HANMUCSONGSONG2312)
+- **Triệu chứng:** còn ít token mà gửi song song thì mọi lượt đều chạy; lịch sử dài hoặc có khối ảnh đi nguyên vào prompt. Tư vấn Academy và gia sư Remix gọi hàm kiểm hạn mức nhưng bỏ qua kết quả.
+- **Nguyên nhân:** `checkTokenQuota` so với sổ chỉ ghi khi trả lời xong; các route nhận `history`, `quizContext` thô.
+- **Cách sửa:** `src/services/llm/giuCho.ts`: `checkTokenQuota` đặt chỗ trước khi đọc sổ, `llmComplete` giữ và trả chỗ, mỗi người tối đa 3 lượt cùng lúc, thêm thì xếp hàng 20 lượt trong 90 giây. Việc nền và CT Work chỉ giữ chỗ, không xếp hàng; chat đi nhóm riêng; AI Code không đi qua. `docLichSu`, `docQuizGui` lọc vai và cắt trần; route phòng thi, Code Lab nhận thân tối đa 1 MB.
+- **Ảnh hưởng:** mọi tính năng AI dùng `llmComplete`. Sổ chỗ nằm trong bộ nhớ tiến trình, chạy nhiều bản backend thì trần nới theo số bản.
+- **Bài học:** kiểm rồi mới dùng là hai bước; giữa hai bước phải giữ chỗ.

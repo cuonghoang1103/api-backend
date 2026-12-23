@@ -28,6 +28,7 @@ import { AppError } from '../middleware/errorHandler.js';
 import { llmComplete, checkTokenQuota, isAiAvailable, aiOffReason, circuitReopensInMs } from './interview/llm/index.js';
 import { isProEffective } from './pro.service.js';
 import { logger } from '../utils/logger.js';
+import { batDauLuot, uocToken } from './llm/giuCho.js';
 import { postAiAnswerComment, findCachedAiAnswer, khoaDungLai } from './examComment.service.js';
 
 const MAX_QUESTION = 1500;
@@ -493,7 +494,8 @@ async function callTutor(
       isDeadline: e instanceof DeadlineError,
     });
     /* Chỉ ném khi cổng chính hãng ĐÃ nhả chữ rồi mới gãy; còn lại trả null. */
-    const ch = await goiTutorChinhHang(system, messages, userId, congAnthropicVe, onToken);
+    const nha = await batDauLuot(userId, uocToken(system, messages, 6000)).catch((e: unknown) => { throw new AppError((e as Error).message, 429, 'AI_QUA_NHIEU_LUOT'); });
+    const ch = await goiTutorChinhHang(system, messages, userId, congAnthropicVe, onToken).finally(nha);
     if (ch) return ch;
     return call('chat_max', 180_000, onToken);
   }

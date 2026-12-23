@@ -7,7 +7,7 @@
  *           review a finished attempt.
  * Admin:    full CRUD of exams + questions (answer keys live only here).
  */
-import { docCauHoi } from '../utils/cauHoiAi.js';
+import { docCauHoi, docLichSu } from '../utils/cauHoiAi.js';
 import { Router, Response } from 'express';
 import multer from 'multer';
 import { authenticate, optionalAuth, requireAdmin } from '../middleware/auth.js';
@@ -294,7 +294,7 @@ router.post('/attempts/:attemptId/ai/ask', authenticate, async (req, res: Respon
       questionId: Number(req.body?.questionId),
       mode: docTutorMode(req.body?.mode),
       question: docCauHoi(req.body?.question),
-      history: Array.isArray(req.body?.history) ? req.body.history : [],
+      history: docLichSu(req.body?.history),
       provider: (req.body?.provider === 'opus' || req.body?.provider === 'sol') ? (req.body.provider as TutorProvider) : undefined, congAnthropicVe: req.body?.congAnthropicVe,
     });
     res.json({ success: true, data: out });
@@ -323,7 +323,7 @@ router.post('/attempts/:attemptId/ai/ask-stream', authenticate, async (req, res)
         questionId: Number(req.body?.questionId),
         mode: docTutorMode(req.body?.mode),
         question: docCauHoi(req.body?.question),
-        history: Array.isArray(req.body?.history) ? req.body.history : [],
+        history: docLichSu(req.body?.history),
         provider: (req.body?.provider === 'opus' || req.body?.provider === 'sol') ? (req.body.provider as TutorProvider) : undefined, congAnthropicVe: req.body?.congAnthropicVe,
       },
       (delta) => send({ type: 'delta', text: delta }),
@@ -351,7 +351,7 @@ router.post('/practice/questions/:questionId(\\d+)/ai/ask', authenticate, async 
       questionId: Number(req.params.questionId),
       mode: docTutorMode(req.body?.mode),
       question: docCauHoi(req.body?.question),
-      history: Array.isArray(req.body?.history) ? req.body.history : [],
+      history: docLichSu(req.body?.history),
       provider: (req.body?.provider === 'opus' || req.body?.provider === 'sol') ? (req.body.provider as TutorProvider) : undefined, congAnthropicVe: req.body?.congAnthropicVe,
     });
     res.json({ success: true, data: out });
@@ -377,7 +377,7 @@ router.post('/practice/questions/:questionId(\\d+)/ai/ask-stream', authenticate,
         questionId: Number(req.params.questionId),
         mode: docTutorMode(req.body?.mode),
         question: docCauHoi(req.body?.question),
-        history: Array.isArray(req.body?.history) ? req.body.history : [],
+        history: docLichSu(req.body?.history),
         provider: (req.body?.provider === 'opus' || req.body?.provider === 'sol') ? (req.body.provider as TutorProvider) : undefined, congAnthropicVe: req.body?.congAnthropicVe,
       },
       (delta) => send({ type: 'delta', text: delta }),

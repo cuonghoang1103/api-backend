@@ -30,7 +30,7 @@
  *  - POST /admin/ai/exercises/commit    — persist reviewed exercises
  *  - POST /bulk-import                  — import an array of exercises
  */
-import { docCauHoi } from '../utils/cauHoiAi.js';
+import { docCauHoi, docLichSu } from '../utils/cauHoiAi.js';
 import { luuLuotHoiCodeLab, mucLuuFaq } from '../services/courseTutor.luu.js';
 import { Router, type Request, type Response } from 'express';
 import multer from 'multer';
@@ -328,7 +328,7 @@ router.post('/exercises/:id(\\d+)/ai/ask', authenticate, async (req, res: Respon
     const out = await explainService.askFollowUp(Number(req.params.id), {
       userId: req.user!.userId,
       question: docCauHoi(req.body?.question),
-      history: Array.isArray(req.body?.history) ? req.body.history : [],
+      history: docLichSu(req.body?.history),
     });
     res.json({ success: true, data: out });
     /* Lưu SAU khi đã trả lời: ghi DB không được nằm giữa người dùng và câu
@@ -337,7 +337,7 @@ router.post('/exercises/:id(\\d+)/ai/ask', authenticate, async (req, res: Respon
     await luuLuotHoiCodeLab(
       Number(req.params.id), req.user!.userId,
       docCauHoi(req.body?.question),
-      { answer: out.answer, mucLuu: mucLuuFaq({ history: Array.isArray(req.body?.history) ? req.body.history : [] }) },
+      { answer: out.answer, mucLuu: mucLuuFaq({ history: docLichSu(req.body?.history) }) },
     );
   } catch (e) { next(e); }
 });
@@ -735,7 +735,7 @@ router.post('/modules/:id(\\d+)/lesson/ask', authenticate, async (req, res: Resp
       userId: req.user!.userId,
       question: docCauHoi(req.body?.question),
       muc: req.body?.muc ? String(req.body.muc) : undefined,
-      history: Array.isArray(req.body?.history) ? req.body.history : undefined,
+      history: docLichSu(req.body?.history),
     }) });
   } catch (e) { next(e); }
 });

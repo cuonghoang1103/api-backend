@@ -160,7 +160,7 @@ export async function kemCap(userId: number, yc: YeuCauKem): Promise<KetQuaKem> 
   if (yc.cauHoi && yc.cauHoi.length > TRAN_CAU_HOI) {
     throw new BadRequestError(`Câu hỏi tối đa ${TRAN_CAU_HOI} ký tự`);
   }
-  await checkTokenQuota(userId);
+  if (!(await checkTokenQuota(userId))) throw new BadRequestError('Bạn đã dùng hết hạn mức AI hôm nay.');
 
   const phan = [moTaBai(yc.bai, 'BÀI CỦA NGƯỜI DÙNG')];
   if (yc.banMau) phan.push(moTaBai(yc.banMau, 'BẢN MẪU MUỐN GIỐNG'));

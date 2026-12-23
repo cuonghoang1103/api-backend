@@ -30,6 +30,7 @@ import { docDoKy, docTenKho, layKhoMa } from '../services/chatKhoMa.js';
 import { chayTacVu, kiemDauVao, tinhLanToi, TOI_DA_MOI_NGUOI } from '../services/chatTacVu.js';
 import { optionalAuth, authenticate, requireAdmin, extractToken } from '../middleware/auth.js';
 import { quotaMiddleware } from '../services/quota.service.js';
+import { batDauLuot, TOKEN_TAM } from '../services/llm/giuCho.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { logger } from '../utils/logger.js';
 import type { ApiResponse } from '../types/index.js';
@@ -573,7 +574,10 @@ router.post('/chat', optionalAuth, quotaMiddleware(), async (req: any, res: Resp
     catch (e) { logger.warn('Không lưu được phần trả lời dở', { lyDo, sessionId, error: e instanceof Error ? e.message : String(e) }); }
   };
 
+  let nhaLuot = (): void => {};
   try {
+    // Mỗi người vài cuộc chat chảy cùng lúc; nhóm riêng vì chat gọi thêm lượt AI phụ bên trong (llm/giuCho.ts).
+    if (req.userId) nhaLuot = await batDauLuot(req.userId, TOKEN_TAM, { nhom: 'chat', choMs: 20_000 });
     // async generator: yields each text chunk from Gemini stream
     for await (const part of aiService.streamChat(chatContext, modelMeta)) {
       /*
@@ -714,6 +718,8 @@ router.post('/chat', optionalAuth, quotaMiddleware(), async (req: any, res: Resp
       );
       res.end();
     }
+  } finally {
+    nhaLuot();
   }
 });
 

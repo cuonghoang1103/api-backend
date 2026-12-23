@@ -802,13 +802,13 @@ export default {
               "text": "買いたい|||買いたい"
             },
             {
-              "text": "ほしい|||ほしい"
+              "text": "ほしたい|||ほしたい"
             }
           ],
           "correctIndexes": [
-            3
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The pattern &quot;N が ほしい&quot; directly expresses wanting an object/thing itself (&quot;I want that car&quot;), matching the が particle used here. 飲みたい (want to drink) and 食べたい (want to eat) are semantically unrelated to a car. 買いたい (want to buy) is also grammatically possible with が in -tai constructions and gives a plausible meaning (&quot;I want to buy that car&quot;) — this is the main distractor, so confidence is lowered slightly; ほしい is chosen as the best-fit answer because the question appears designed to test the ほしい (want a thing) pattern versus the -tai (want to do) pattern shown in the other three options.</p></div><div class=\"ml-vi\"><p>Mẫu &quot;N が ほしい&quot; diễn tả trực tiếp mong muốn có được vật/đồ vật (&quot;Tôi muốn chiếc xe đó&quot;), khớp với trợ từ が trong câu. 飲みたい (muốn uống) và 食べたい (muốn ăn) không liên quan về nghĩa với xe hơi. 買いたい (muốn mua) cũng có thể đúng ngữ pháp với が trong cấu trúc -tai và cho nghĩa hợp lý (&quot;Tôi muốn mua chiếc xe đó&quot;) — đây là đáp án gây nhiễu chính nên độ tin cậy hạ nhẹ; chọn ほしい vì câu hỏi có vẻ nhằm kiểm tra mẫu ほしい (muốn có vật) đối lập với mẫu -tai (muốn làm gì) ở ba đáp án còn lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>\"I want to buy that car\": 買いたい. You cannot drink (飲みたい) or eat (食べたい) a car. ほしたい is not a correct form: ほしい (want a thing) is an い-adjective by itself, so it does not take たい.</p></div><div class=\"ml-vi\"><p>\"Tôi muốn mua chiếc xe đó\": 買いたい. Xe thì không uống (飲みたい) hay ăn (食べたい) được. ほしたい không phải dạng đúng: ほしい (muốn có) tự nó đã là tính từ đuôi い nên không ghép với たい.</p></div>"
         },
         {
           "kind": "MCQ",

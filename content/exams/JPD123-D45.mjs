@@ -807,11 +807,11 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.25,
-          "prompt": "<div class=\"ml-en\"><p>Choose the correct kanji for the hiragana in (*).<br/>おんがくを (*ききます) 。<br/>(Source note: options C and D both display identically as 開きます in the source image — likely a duplication/typo in the original exam. This does not affect the correct answer.)</p></div><div class=\"ml-vi\"><p>Chọn cách viết đúng của chữ Hiragana đặt trong dấu (*)<br/>おんがくを (*ききます) 。<br/>(Ghi chú nguồn: đáp án C và D trong ảnh gốc đều hiển thị giống hệt nhau là 開きます — có thể là lỗi trùng lặp/đánh máy của đề gốc. Điều này không ảnh hưởng đến đáp án đúng.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Choose the correct kanji for the hiragana in (*).<br/>おんがくを (*ききます) 。</p></div><div class=\"ml-vi\"><p>Chọn cách viết đúng của chữ Hiragana đặt trong dấu (*)<br/>おんがくを (*ききます) 。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D45/q34.png",
           "options": [
             {
-              "text": "聞きます|||聞きます"
+              "text": "間きます|||間きます"
             },
             {
               "text": "門きます|||門きます"
@@ -820,13 +820,13 @@ export default {
               "text": "開きます|||開きます"
             },
             {
-              "text": "開きます|||開きます"
+              "text": "聞きます|||聞きます"
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>&#39;Listen to music&#39; — ききます (&#39;to listen&#39;) is written 聞きます. 門 (&#39;gate&#39;) and 開 (&#39;to open&#39;) are different kanji that don&#39;t mean &#39;to listen&#39;.</p></div><div class=\"ml-vi\"><p>&#39;Nghe nhạc&#39; — ききます (nghe) được viết là 聞きます. 門 (cổng) và 開 (mở) là các chữ Hán khác, không mang nghĩa &#39;nghe&#39;.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>ききます (to listen) is written 聞きます. 聞 has 耳 (ear) inside the gate 門, so it means to listen. The other three only look similar: 間 (between, a space of time), 門 (gate) and 開 (to open).</p></div><div class=\"ml-vi\"><p>ききます (nghe) viết là 聞きます. Chữ 聞 có 耳 (cái tai) nằm trong cổng 門 nên mang nghĩa \"nghe\". Ba chữ kia chỉ nhìn giống: 間 (khoảng, ở giữa), 門 (cổng) và 開 (mở).</p></div>"
         },
         {
           "kind": "MCQ",

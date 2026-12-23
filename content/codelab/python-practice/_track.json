@@ -254,6 +254,42 @@
       "name": "7.5 Lab: repair an old script",
       "level": "INTERMEDIATE",
       "description": "Luyện: Lab: repair the pay script without breaking it"
+    },
+    {
+      "slug": "py-8-1-requests-httpx",
+      "name": "8.1 One call, checked",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Orders of a city, checked"
+    },
+    {
+      "slug": "py-8-2-loi-http",
+      "name": "8.2 Decorators and retries",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: What a decorator does, and when · The decorator retry"
+    },
+    {
+      "slug": "py-8-3-xac-thuc-api",
+      "name": "8.3 Tokens that expire",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: A token that expires at night"
+    },
+    {
+      "slug": "py-8-4-httpx-async",
+      "name": "8.4 At the same time",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Eight orders in one second"
+    },
+    {
+      "slug": "py-8-5-phan-trang-han-muc",
+      "name": "8.5 Pages and pace",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: All pages, once each, or an error · Five calls in any ten seconds"
+    },
+    {
+      "slug": "py-8-6-lab",
+      "name": "8.6 Lab: the shaky partner",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Lab: sixty shipments from a shaky partner"
     }
   ]
 }

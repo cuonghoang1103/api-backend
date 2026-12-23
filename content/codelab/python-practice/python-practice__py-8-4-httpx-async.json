@@ -1,0 +1,162 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-8-4-httpx-async",
+  "lesson": {
+    "course": "python",
+    "slug": "py-8-4-httpx-async"
+  },
+  "exercises": [
+    {
+      "title": "Eight orders in one second",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "asyncio.gather",
+        "return_exceptions"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Each call of the false partner takes one second. <code>virtual.py</code> starts coroutines with a clock that runs at full speed: a second costs no time, but it is counted exactly. So the machine can measure whether your calls really overlap.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>async def load_all(partner, codes)</code> calls <code>await partner.get(code)</code> for all codes <strong>at the same time</strong> and returns <code>(orders, failed)</code>: a dict code → amount in the order of <code>codes</code>, and the sorted codes that ended with an <code>httpx.HTTPError</code>.</li>\n  <li>One failed order does not disturb the others. Any other error (a bug) is raised.</li>\n  <li>A code that is asked for twice is fetched once.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mỗi lời gọi tới đối tác giả tốn một giây. <code>virtual.py</code> chạy coroutine bằng một chiếc đồng hồ quay hết tốc lực: một giây không tốn thời gian thật, nhưng được đếm chính xác. Nhờ vậy máy đo được các lời gọi của bạn có thật sự chồng lên nhau không.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>async def load_all(partner, codes)</code> gọi <code>await partner.get(code)</code> cho mọi mã <strong>cùng lúc</strong> và trả về <code>(orders, failed)</code>: dict mã → số tiền theo thứ tự của <code>codes</code>, và các mã kết thúc bằng <code>httpx.HTTPError</code>, đã sắp.</li>\n  <li>Một đơn hỏng không làm phiền các đơn khác. Lỗi loại khác (lỗi lập trình) thì ném ra.</li>\n  <li>Mã được hỏi hai lần thì chỉ lấy một lần.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "from fake import Partner\nfrom virtual import run, seconds\np = Partner()\n(run(load_all(p, [\"SM-2\", \"SM-1\"])), seconds())",
+          "output": "(({'SM-2': 2000, 'SM-1': 1000}, []), 1.0)"
+        },
+        {
+          "input": "from fake import Partner\nfrom virtual import run, seconds\np = Partner()\nlist(run(load_all(p, [\"SM-7\", \"SM-2\", \"SM-5\"]))[0])",
+          "output": "['SM-7', 'SM-2', 'SM-5']"
+        },
+        {
+          "input": "from fake import Partner\nfrom virtual import run, seconds\np = Partner()\n(run(load_all(p, [\"X\", \"SM-3\", \"A\"])), seconds())",
+          "output": "(({'SM-3': 3000}, ['A', 'X']), 1.0)"
+        }
+      ],
+      "hintsJson": [
+        "<code>await asyncio.gather(*(partner.get(code) for code in codes), return_exceptions=True)</code>",
+        "Errors now stand in the list like results: separate them with <code>isinstance</code>.|||Giờ lỗi nằm trong list như kết quả: tách chúng bằng <code>isinstance</code>.",
+        "<code>dict.fromkeys(codes)</code> removes duplicates and keeps the order.|||<code>dict.fromkeys(codes)</code> bỏ trùng mà giữ thứ tự."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "async def load_all(partner, codes):\n    orders = {}\n    for code in codes:\n        answer = await partner.get(code)\n        orders[code] = answer[\"amount\"]\n    return orders, []\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import asyncio\n\nimport httpx\n\n\nasync def load_all(partner, codes):\n    codes = list(dict.fromkeys(codes))\n    results = await asyncio.gather(*(partner.get(code) for code in codes),\n                                   return_exceptions=True)\n    orders, failed = {}, []\n    for code, result in zip(codes, results, strict=True):\n        if isinstance(result, httpx.HTTPError):\n            failed.append(code)\n        elif isinstance(result, BaseException):\n            raise result\n        else:\n            orders[code] = result[\"amount\"]\n    return orders, sorted(failed)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><code>gather</code> starts all of them and waits for the slowest. The time no longer depends on the number of calls, but the load on the partner does; the brake for this comes in Chapter 9.</p>",
+      "solutionExplanationHtmlVi": "<p><code>gather</code> khởi động tất cả rồi chờ cái chậm nhất. Thời gian không còn phụ thuộc số lời gọi, nhưng sức ép lên đối tác thì có; cái phanh cho chuyện đó nằm ở Chương 9.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "goi": [
+          "httpx"
+        ],
+        "tepDe": {
+          "fake.py": "import asyncio\n\nimport httpx\n\nAMOUNTS = {f\"SM-{n}\": n * 1000 for n in range(1, 10)}\n\n\nclass Partner:\n    \"\"\"get() needs one (virtual) second; it counts how many calls run at once\"\"\"\n\n    def __init__(self):\n        self.running = self.most = self.calls = 0\n\n    async def get(self, code):\n        self.calls += 1\n        self.running += 1\n        self.most = max(self.most, self.running)\n        try:\n            await asyncio.sleep(1)\n            if code == \"BUG\":\n                raise TypeError(\"a mistake of your own\")\n            if code not in AMOUNTS:\n                raise httpx.HTTPError(f\"no order {code}\")\n            return {\"code\": code, \"amount\": AMOUNTS[code]}\n        finally:\n            self.running -= 1\n",
+          "virtual.py": "\"\"\"asyncio with a virtual clock: sleeping costs no real time, and every run gives\nthe same result. run(coro) starts a coroutine, seconds() tells how long the last one took.\"\"\"\nimport asyncio\n\n_last = 0.0\n\n\nclass _Selector:\n    \"\"\"instead of waiting, move the clock forward\"\"\"\n\n    def __init__(self, loop):\n        self.loop = loop\n\n    def select(self, timeout=None):\n        if timeout is None:\n            raise RuntimeError(\"nothing left to do, and the coroutine is still waiting\")\n        self.loop.now += max(0, timeout)\n        return []\n\n\nclass _Loop(asyncio.BaseEventLoop):\n    def __init__(self):\n        super().__init__()\n        self.now = 0.0\n        self._selector = _Selector(self)\n        self._clock_resolution = 1e-9\n\n    def time(self):\n        return self.now\n\n    def _process_events(self, events):\n        pass\n\n    def _write_to_self(self):\n        pass\n\n\ndef run(coro):\n    global _last\n    loop, outer = _Loop(), asyncio._get_running_loop()\n    asyncio._set_running_loop(None)            # the browser has a loop of its own\n    try:\n        return loop.run_until_complete(coro)\n    finally:\n        left = [task for task in asyncio.all_tasks(loop)]\n        for task in left:\n            task.cancel()\n        if left:\n            loop.run_until_complete(asyncio.gather(*left, return_exceptions=True))\n        _last = loop.now\n        loop.close()\n        asyncio._set_running_loop(outer)\n\n\ndef seconds():\n    return round(_last, 3)\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "(run(load_all(p, [\"SM-2\", \"SM-1\"])), seconds())",
+            "goi": "(run(load_all(p, [\"SM-2\", \"SM-1\"])), seconds())",
+            "truoc": "from fake import Partner\nfrom virtual import run, seconds\np = Partner()",
+            "mongDoi": "(({'SM-2': 2000, 'SM-1': 1000}, []), 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the order of codes",
+              "vi": "đúng thứ tự của codes"
+            },
+            "goi": "list(run(load_all(p, [\"SM-7\", \"SM-2\", \"SM-5\"]))[0])",
+            "truoc": "from fake import Partner\nfrom virtual import run, seconds\np = Partner()",
+            "mongDoi": "['SM-7', 'SM-2', 'SM-5']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two fail, one does not",
+              "vi": "hai đơn hỏng, một đơn không"
+            },
+            "goi": "(run(load_all(p, [\"X\", \"SM-3\", \"A\"])), seconds())",
+            "truoc": "from fake import Partner\nfrom virtual import run, seconds\np = Partner()",
+            "mongDoi": "(({'SM-3': 3000}, ['A', 'X']), 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a bug is not hidden",
+              "vi": "không giấu lỗi lập trình"
+            },
+            "goi": "run(load_all(p, [\"SM-1\", \"BUG\"]))",
+            "truoc": "from fake import Partner\nfrom virtual import run, seconds\np = Partner()",
+            "nem": "TypeError"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "eight at the same time",
+              "vi": "tám cái cùng lúc"
+            },
+            "goi": "(len(run(load_all(p, [f\"SM-{n}\" for n in range(1, 9)]))[0]), p.most, seconds())",
+            "truoc": "from fake import Partner\nfrom virtual import run, seconds\np = Partner()",
+            "mongDoi": "(8, 8, 1.0)",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "asked twice, fetched once",
+              "vi": "hỏi hai lần, lấy một lần"
+            },
+            "goi": "(run(load_all(p, [\"SM-1\", \"SM-1\", \"SM-2\"])), p.calls)",
+            "truoc": "from fake import Partner\nfrom virtual import run, seconds\np = Partner()",
+            "an": true,
+            "mongDoi": "(({'SM-1': 1000, 'SM-2': 2000}, []), 2)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing to do",
+              "vi": "không có việc gì"
+            },
+            "goi": "(run(load_all(p, [])), seconds())",
+            "truoc": "from fake import Partner\nfrom virtual import run, seconds\np = Partner()",
+            "mongDoi": "(({}, []), 0.0)",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>await</code> inside a <code>for</code>: eight seconds instead of one.|||<code>await</code> trong vòng <code>for</code>: tám giây thay vì một."
+        },
+        {
+          "loi": "Treating every exception as “failed”: your own bug looks like a missing order.|||Coi mọi ngoại lệ là “hỏng”: lỗi của chính bạn trông như thiếu đơn."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

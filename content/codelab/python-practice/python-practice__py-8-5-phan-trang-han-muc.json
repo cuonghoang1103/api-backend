@@ -1,0 +1,271 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-8-5-phan-trang-han-muc",
+  "lesson": {
+    "course": "python",
+    "slug": "py-8-5-phan-trang-han-muc"
+  },
+  "exercises": [
+    {
+      "title": "All pages, once each, or an error",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "generator",
+        "pagination",
+        "completeness"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Write the generator that hides the pages. It must end in one of two ways: everything was delivered, or an error says why not.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>read_all(get, limit=1000)</code>: <code>get(cursor)</code> returns <code>{\"items\": […], \"next\": …, \"total\": …}</code>. The first cursor is <code>None</code>; <code>next</code> is <code>None</code> on the last page.</li>\n  <li>Each item is yielded once, recognised by its <code>code</code>. A page is only fetched when somebody needs it.</li>\n  <li>After the last page: if the number of different items is not <code>total</code>, a <code>ValueError</code> such as <code>4 of 5 items</code>.</li>\n  <li>A cursor that comes for the second time, or more than <code>limit</code> pages: <code>RuntimeError</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hãy viết generator giấu chuyện các trang đi. Nó chỉ được kết thúc theo một trong hai cách: đã đưa ra đủ mọi thứ, hoặc một lỗi nói vì sao không.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>read_all(get, limit=1000)</code>: <code>get(cursor)</code> trả về <code>{\"items\": […], \"next\": …, \"total\": …}</code>. Con trỏ đầu tiên là <code>None</code>; ở trang cuối <code>next</code> là <code>None</code>.</li>\n  <li>Mỗi phần tử được yield một lần, nhận ra nhau bằng <code>code</code>. Trang nào có người cần thì mới lấy.</li>\n  <li>Sau trang cuối: nếu số phần tử khác nhau không bằng <code>total</code> thì <code>ValueError</code> kiểu <code>4 of 5 items</code>.</li>\n  <li>Con trỏ xuất hiện lần thứ hai, hoặc quá <code>limit</code> trang: <code>RuntimeError</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "from fake import book\nget, asked = book((\"A\", \"B\"), (\"B\", \"C\"), (\"D\",))\n([i[\"code\"] for i in read_all(get)], asked)",
+          "output": "(['A', 'B', 'C', 'D'], [None, 1, 2])"
+        },
+        {
+          "input": "from fake import book\nget, asked = book((\"A\", \"B\"), (\"C\", \"D\"), total=5)\nlist(read_all(get))",
+          "output": "ValueError"
+        },
+        {
+          "input": "from fake import book\nget, asked = book((\"A\", \"B\"), (\"C\",))\nit = read_all(get)\n([next(it)[\"code\"], next(it)[\"code\"]], asked)",
+          "output": "(['A', 'B'], [None])"
+        }
+      ],
+      "hintsJson": [
+        "A cursor may be 0 or an empty text: ask <code>is None</code>.|||Con trỏ có thể là 0 hoặc chuỗi rỗng: hãy hỏi <code>is None</code>.",
+        "<code>for _ in range(limit)</code> with <code>return</code> inside, and <code>raise</code> behind the loop.|||<code>for _ in range(limit)</code> có <code>return</code> bên trong, và <code>raise</code> sau vòng lặp."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def read_all(get, limit=1000):\n    page = get(None)\n    while page[\"next\"]:\n        yield from page[\"items\"]\n        page = get(page[\"next\"])\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def read_all(get, limit=1000):\n    seen, cursors, cursor = set(), set(), None\n    for _ in range(limit):\n        page = get(cursor)\n        for item in page[\"items\"]:\n            if item[\"code\"] not in seen:\n                seen.add(item[\"code\"])\n                yield item\n        cursor = page[\"next\"]\n        if cursor is None:\n            if len(seen) != page[\"total\"]:\n                raise ValueError(f\"{len(seen)} of {page['total']} items\")\n            return\n        if cursor in cursors:\n            raise RuntimeError(f\"cursor {cursor} came twice\")\n        cursors.add(cursor)\n    raise RuntimeError(f\"more than {limit} pages\")\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Three protections in twenty lines: against duplicates, against endless partners, against gaps. Because it is a generator, the user can stop early and saves the remaining calls.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai mươi dòng mà có ba lớp bảo vệ: chống trùng, chống đối tác chạy vô tận, chống thiếu. Vì là generator nên người dùng dừng sớm được và khỏi tốn các lời gọi còn lại.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "tepDe": {
+          "fake.py": "def book(*pages, total=None):\n    \"\"\"pages: tuples of codes. Returns get(cursor) and the list of the cursors asked for.\"\"\"\n    asked = []\n    total = total or len({code for page in pages for code in page})\n\n    def get(cursor):\n        asked.append(cursor)\n        number = cursor or 0\n        last = number + 1 == len(pages)\n        items = [{\"code\": code} for code in pages[number]]\n        return {\"items\": items, \"next\": None if last else number + 1, \"total\": total}\n\n    return get, asked\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "([i[\"code\"] for i in read_all(get)], asked)",
+            "goi": "([i[\"code\"] for i in read_all(get)], asked)",
+            "truoc": "from fake import book\nget, asked = book((\"A\", \"B\"), (\"B\", \"C\"), (\"D\",))",
+            "mongDoi": "(['A', 'B', 'C', 'D'], [None, 1, 2])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one is missing",
+              "vi": "thiếu một"
+            },
+            "goi": "list(read_all(get))",
+            "truoc": "from fake import book\nget, asked = book((\"A\", \"B\"), (\"C\", \"D\"), total=5)",
+            "nem": "ValueError",
+            "chua": "^4 of 5 items$"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "only as many pages as needed",
+              "vi": "cần bao nhiêu trang thì lấy bấy nhiêu"
+            },
+            "goi": "([next(it)[\"code\"], next(it)[\"code\"]], asked)",
+            "truoc": "from fake import book\nget, asked = book((\"A\", \"B\"), (\"C\",))\nit = read_all(get)",
+            "mongDoi": "(['A', 'B'], [None])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "round in circles",
+              "vi": "đi vòng tròn"
+            },
+            "goi": "list(read_all(lambda cursor: {\"items\": [], \"next\": 7, \"total\": 9}))",
+            "nem": "RuntimeError"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "too many pages",
+              "vi": "quá nhiều trang"
+            },
+            "goi": "list(read_all(get, limit=2))",
+            "truoc": "from fake import book\nget, asked = book((\"A\",), (\"B\",), (\"C\",))",
+            "nem": "RuntimeError",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "exactly the limit",
+              "vi": "vừa đúng chặn trên"
+            },
+            "goi": "([i[\"code\"] for i in read_all(get, limit=3)], asked)",
+            "truoc": "from fake import book\nget, asked = book((\"A\",), (\"B\",), (\"C\",))",
+            "an": true,
+            "mongDoi": "(['A', 'B', 'C'], [None, 1, 2])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an empty list",
+              "vi": "danh sách rỗng"
+            },
+            "goi": "list(read_all(lambda cursor: {\"items\": [], \"next\": None, \"total\": 0}))",
+            "mongDoi": "[]",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Forgetting the items of the last page.|||Quên các phần tử của trang cuối."
+        },
+        {
+          "loi": "Collecting everything in a list first: the first item comes only after 400 calls.|||Gom hết vào list trước: sau 400 lời gọi mới có phần tử đầu tiên."
+        },
+        {
+          "loi": "Being silent when something is missing.|||Im lặng khi thiếu."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Five calls in any ten seconds",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 25,
+      "points": 30,
+      "concepts": [
+        "rate limit",
+        "sliding window",
+        "injected clock"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>“60 calls per minute” does not have to mean one call per second: a small burst is allowed, as long as no window of a minute contains more than 60. Write the class that uses the limit fully and never breaks it.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>Pace(calls, seconds, clock, sleep)</code>: in every window of <code>seconds</code> at most <code>calls</code> calls. <code>clock()</code> gives the time, <code>sleep(s)</code> waits.</li>\n  <li><code>wait()</code> is called before each call. It returns at once if there is room, otherwise it sleeps exactly until the oldest call leaves the window.</li>\n  <li>Never <code>sleep</code> with 0 or a negative number.</li>\n</ul>",
+      "problemHtmlVi": "<p>“60 lời gọi mỗi phút” không nhất thiết là mỗi giây một lời gọi: được dồn một chút, miễn là không có khoảng một phút nào chứa quá 60. Hãy viết lớp dùng hết hạn mức mà không bao giờ vượt.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>Pace(calls, seconds, clock, sleep)</code>: trong mọi khoảng dài <code>seconds</code> có nhiều nhất <code>calls</code> lời gọi. <code>clock()</code> cho thời gian, <code>sleep(s)</code> để chờ.</li>\n  <li><code>wait()</code> được gọi trước mỗi lời gọi. Còn chỗ thì trả về ngay, không thì ngủ đúng tới lúc lời gọi cũ nhất ra khỏi khoảng.</li>\n  <li>Không bao giờ <code>sleep</code> với 0 hoặc số âm.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Pace(3, 10, …), 7 × wait()",
+          "output": "0 0 0 10 10 10 20",
+          "explanation": "Seconds at which the seven calls may start.|||Các giây mà bảy lời gọi được phép bắt đầu."
+        }
+      ],
+      "hintsJson": [
+        "Remember the times of the last calls and throw away what is older than the window.|||Nhớ thời điểm các lời gọi gần đây và vứt những cái đã cũ hơn khoảng đang xét.",
+        "If the list is full: the oldest one leaves at <code>times[0] + seconds</code>.|||Nếu list đã đầy: cái cũ nhất ra khỏi khoảng lúc <code>times[0] + seconds</code>.",
+        "After sleeping ask the clock again.|||Ngủ xong hãy hỏi đồng hồ lại."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "class Pace:\n    def __init__(self, calls, seconds, clock, sleep):\n        self.pause = seconds / calls\n        self.sleep = sleep\n\n    def wait(self):\n        self.sleep(self.pause)\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "class Pace:\n    def __init__(self, calls, seconds, clock, sleep):\n        self.calls, self.seconds = calls, seconds\n        self.clock, self.sleep = clock, sleep\n        self.times = []\n\n    def wait(self):\n        now = self.clock()\n        self.times = [t for t in self.times if t + self.seconds > now]\n        if len(self.times) >= self.calls:\n            self.sleep(self.times[0] + self.seconds - now)\n            now = self.clock()\n            self.times = [t for t in self.times if t + self.seconds > now]\n        self.times.append(now)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>This is a sliding window. Because clock and sleep come from outside, the test looks at twenty minutes in a millisecond.</p>",
+      "solutionExplanationHtmlVi": "<p>Đây là cửa sổ trượt. Vì đồng hồ và việc ngủ được đưa từ ngoài vào nên phép thử xem hết hai mươi phút trong một mili giây.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "tepDe": {
+          "fake.py": "class Clock:\n    \"\"\"a clock that you move yourself; sleep() moves it and writes the pause down\"\"\"\n\n    def __init__(self):\n        self.now, self.pauses = 100.0, []\n\n    def __call__(self):\n        return self.now\n\n    def sleep(self, seconds):\n        assert seconds > 0, f\"sleep({seconds})\"\n        self.pauses.append(round(seconds, 3))\n        self.now += seconds\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "(times, c.pauses)",
+            "goi": "(times, c.pauses)",
+            "truoc": "from fake import Clock\nc = Clock()\np = Pace(3, 10, c, c.sleep)\ntimes = []\nfor _ in range(7):\n    p.wait()\n    times.append(c() - 100)",
+            "mongDoi": "([0.0, 0.0, 0.0, 10.0, 10.0, 10.0, 20.0], [10.0, 10.0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "calls with work in between",
+              "vi": "giữa các lời gọi có làm việc khác"
+            },
+            "goi": "(times, c.pauses)",
+            "truoc": "from fake import Clock\nc = Clock()\np = Pace(2, 10, c, c.sleep)\ntimes = []\nfor work in (4, 3, 1, 20, 0, 0):\n    p.wait()\n    times.append(c() - 100)\n    c.now += work",
+            "mongDoi": "([0.0, 4.0, 10.0, 14.0, 34.0, 34.0], [3.0, 3.0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no window contains too many",
+              "vi": "không khoảng nào chứa quá nhiều"
+            },
+            "goi": "worst",
+            "truoc": "from fake import Clock\nc = Clock()\np = Pace(5, 10, c, c.sleep)\ntimes = []\nfor n in range(60):\n    p.wait()\n    times.append(c())\n    c.now += (n * 7 % 5) * 0.5\nworst = max(sum(t <= x < t + 10 for x in times) for t in times)",
+            "mongDoi": "5",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a slow program never waits",
+              "vi": "chương trình chậm thì không bao giờ phải chờ"
+            },
+            "goi": "c.pauses",
+            "truoc": "from fake import Clock\nc = Clock()\np = Pace(1, 10, c, c.sleep)\nfor _ in range(5):\n    p.wait()\n    c.now += 10",
+            "mongDoi": "[]",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting per fixed minute: 60 calls at 11:59:59 and 60 at 12:00:00 are 120 in one second.|||Đếm theo từng phút cố định: 60 lời gọi lúc 11:59:59 và 60 lời gọi lúc 12:00:00 là 120 trong một giây."
+        },
+        {
+          "loi": "Writing down the time before the sleep instead of after it.|||Ghi thời điểm trước lúc ngủ thay vì sau khi ngủ."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

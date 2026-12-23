@@ -15,6 +15,7 @@
  * The folder is depth 2 under content/academy, so the deploy seed loop
  * (content/academy/*.mjs) never mistakes these modules for course specs.
  */
+import { altCuaChuThich, dongChuThich } from '../../courses/_chung/chu-thich-slide.mjs';
 export const CDN_ROOT = 'https://media.cuongthai.com/images/academy/SWT301';
 export const CDN = `${CDN_ROOT}/v1`;
 
@@ -72,8 +73,8 @@ export function slide(deck, n, title, en, vi) {
   const d = DECKS[deck];
   if (!d) throw new Error(`unknown deck ${deck}`);
   if (n < 1 || n > d.total) throw new Error(`${deck} has ${d.total} slides, got ${n}`);
-  return `<div class="anh-slide"><img src="${img(deck, n)}" alt="${attr(`${d.code} slide ${n}: ${title}`)}" loading="lazy" width="${d.w}" height="${d.h}" />` +
-    `<p class="chu-thich">📑 <strong>${d.code}</strong> · slide ${n}/${d.total} — ${title}</p></div>\n` +
+  return `<div class="anh-slide"><img src="${img(deck, n)}" alt="${attr(`${d.code} slide ${n}: ${altCuaChuThich(title, `${deck} ${n}`)}`)}" loading="lazy" width="${d.w}" height="${d.h}" />` +
+    `${dongChuThich(`📑 <strong>${d.code}</strong> · slide ${n}/${d.total} — `, title, `${deck} ${n}`)}</div>\n` +
     `<div class="ml-en giang">${en}</div>\n<div class="ml-vi giang">${vi}</div>`;
 }
 
@@ -112,3 +113,8 @@ export function books(refs) {
 
 /** Wrap paired blocks: bi(en, vi). */
 export const bi = (en, vi) => `<div class="ml-en">${en}</div>\n<div class="ml-vi">${vi}</div>`;
+/** Nhãn viết "English · tiếng Việt" đứng ngoài hai khối ngôn ngữ: người đọc EN chỉ thấy phần tiếng Anh, người đọc VI thấy đủ như trước. */
+export const nhanHaiThu = (nhan) => {
+  const m = /^(.+?) · ([^·]*[ạ-ỹăâđêôơưàáèéìíòóùúýãõĩũ][^]*)$/i.exec(nhan);
+  return m ? `<span class="ml-en">${m[1]}</span><span class="ml-vi">${nhan}</span>` : nhan;
+};

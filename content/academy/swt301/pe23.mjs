@@ -9,17 +9,18 @@
  * from the spec (kept: template sample "int fare … Line 3", Q2 "minimum 7 TCs"). Everything is run for real (JDK 21):
  * Q1 javac/java · Q2 Maven + JUnit 5.12.2 + JaCoCo 0.8.13 + exhaustive search · Q3 reference implementation (5/5 example rows).
  */
-import { bi } from './_slides.mjs';
+import { dongChuThich } from '../../courses/_chung/chu-thich-slide.mjs';
+import { bi, nhanHaiThu } from './_slides.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const numbered = (lines) => '<pre><code>' + lines.map((l, i) => String(i + 1).padStart(2, ' ') + '  ' + esc(l)).join('\n') + '</code></pre>';
 const code = (lines) => '<pre><code>' + esc(lines.join('\n')) + '</code></pre>';
 const tbl = (head, rows) => `<div class="table-wrap"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>` +
   rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('') + '</tbody></table></div>';
-const sheet = (label, html) => `<div class="callout ok"><strong>📝 ${label}</strong></div>\n${html}`;
+const sheet = (label, html) => `<div class="callout ok"><strong>📝 ${nhanHaiThu(label)}</strong></div>\n${html}`;
 const IMG = 'https://media.cuongthai.com/images/exam-questions/SWT301/PE23';
 const anh = (q, h, en, vi) => `<div class="anh-slide"><img src="${IMG}/${q}.png" alt="SWT301 PE23 (SU26 Paper 1) — paper, ${en}" loading="lazy" width="1600" height="${h}" />` +
-  `<p class="chu-thich">📄 <strong>PE23 · SU26 Paper 1</strong> — ${en} · ${vi}</p></div>`;
+  `${dongChuThich('📄 <strong>PE23 · SU26 Paper 1</strong> — ', [en, `${en} · ${vi}`], q)}</div>`;
 const LINK = (slug, t) => `<a href="/courses/software-testing/learn?lessonSlug=${slug}">${t}</a>`;
 
 /* Mốc từng phần trong video ghép (mo-ta-chuong.txt của bản -tron). */

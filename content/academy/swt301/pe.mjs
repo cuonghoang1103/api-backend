@@ -13,9 +13,10 @@
  * Every program output, coverage count, V(G) and boundary value below was produced by running the code
  * (JDK 21 + JUnit 4.13.2) or a script — see the "real output" blocks.
  */
-import { DECKS, img, bi, books, registerDeck } from './_slides.mjs';
+import { DECKS, img, bi, books, registerDeck, nhanHaiThu } from './_slides.mjs';
 import PE24 from './pe24.mjs';
 import PE23 from './pe23.mjs';
+import { altCuaChuThich, dongChuThich } from '../../courses/_chung/chu-thich-slide.mjs';
 
 registerDeck('pe1', { code: 'PE paper 1', en: 'SWT301_SU24_PE1 — Fibonacci · income tax · BMI', vi: 'Đề SWT301_SU24_PE1 — Fibonacci · thuế TNCN · BMI', total: 4, w: 1280, h: 1650 });
 registerDeck('pe2', { code: 'PE paper 2', en: 'SWT301 FALL24 final PE — FileProcessor · OrderCalculator · shopping use case', vi: 'Đề PE cuối kỳ FALL24 — FileProcessor · OrderCalculator · use case mua hàng', total: 6, w: 1280, h: 1650 });
@@ -34,14 +35,14 @@ const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&/g, '&amp;').rep
 function page(deck, n, title, en, vi) {
   const d = DECKS[deck];
   if (n < 1 || n > d.total) throw new Error(`${deck} has ${d.total} pages, got ${n}`);
-  return `<div class="anh-slide"><img src="${img(deck, n)}" alt="${attr(`${d.code} page ${n}: ${title}`)}" loading="lazy" width="${d.w}" height="${d.h}" />` +
-    `<p class="chu-thich">📄 <strong>${d.code}</strong> · page ${n}/${d.total} — ${title}</p></div>\n` +
+  return `<div class="anh-slide"><img src="${img(deck, n)}" alt="${attr(`${d.code} page ${n}: ${altCuaChuThich(title, `${deck} ${n}`)}`)}" loading="lazy" width="${d.w}" height="${d.h}" />` +
+    `${dongChuThich(`📄 <strong>${d.code}</strong> · page ${n}/${d.total} — `, title, `${deck} ${n}`)}</div>\n` +
     `<div class="ml-en giang">${en}</div>\n<div class="ml-vi giang">${vi}</div>`;
 }
 const pages = (deck, rows) => rows.map((r) => page(deck, ...r)).join('\n');
 
 /** Shared (language-neutral) block: what you would actually type into the template — always English. */
-const sheet = (label, html) => `<div class="callout ok"><strong>📝 ${label}</strong></div>\n${html}`;
+const sheet = (label, html) => `<div class="callout ok"><strong>📝 ${nhanHaiThu(label)}</strong></div>\n${html}`;
 const tbl = (head, rows) => `<div class="table-wrap"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>` +
   rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('') + '</tbody></table></div>';
 
@@ -635,7 +636,7 @@ const L1 = {
 <li><strong>Chỗ cần nhìn</strong> — vòng lặp cùng chuỗi if / else-if / else-if / else.</li>
 <li><strong>Vì sao</strong> — đó chính là nguồn để dựng đồ thị luồng điều khiển và V(G) bên dưới.</li>
 </ul>`],
-      [3, 'Question 3 — screen "Tạo mới quyết định kiểm tra"',
+      [3, ['Question 3 — screen "Tạo mới quyết định kiểm tra" (New inspection decision)', 'Question 3 — screen "Tạo mới quyết định kiểm tra"'],
         `<p class="y-chinh">🎯 The original screen of Question 3 — every field on it maps to a condition row in table 3.1.</p>
 <p class="nhan">What is on the screen</p>
 <ul>

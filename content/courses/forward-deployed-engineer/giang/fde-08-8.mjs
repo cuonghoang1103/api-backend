@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/fde-08-8.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('fde-08-8', 'An incident', 'Sự cố', [
+  [1, 'An incident', 'Sự cố',
+    '<p>25 January. Tomorrow is your last day. You open the page, and Hanh is right: it is empty, quiet and beautiful.</p>',
+    '<p>25/1. Mai là ngày cuối của bạn. Bạn mở trang ra. Chị Hạnh nói đúng: nó trống trơn, yên ả và đẹp.</p>'],
+  [2, 'Minute 0 to 5: close the valve', 'Phút 0 tới 5: khoá van',
+    '<p>⏸ Stop: write your own first three steps, with times, before you look at the table.</p>',
+    '<p>⏸ Dừng lại: tự viết ba việc đầu tiên của bạn, kèm giờ, rồi hãy nhìn bảng.</p>'],
+  [3, 'Three messages, four parts each', 'Ba tin nhắn, tin nào cũng bốn phần',
+    '<p>The last part is the most important one.</p>',
+    '<p>Phần cuối quan trọng nhất.</p>'],
+  [4, 'Only now: what has changed?', 'Giờ mới tới: cái gì đã đổi?',
+    '<p>One question solves most incidents: what has changed since it last worked? Ask the new machine with hoi_may.py, as you asked the old one. One line says: 02:58, offset +0000.</p>',
+    '<p>Câu hỏi giải được phần lớn sự cố: từ lần cuối nó còn chạy tới giờ, cái gì đã đổi? Hỏi cái máy mới bằng hoi_may.py. Một dòng ghi: 02:58, lệch giờ gốc +0000.</p>'],
+  [5, 'Do not believe it, build it again', 'Đừng tin, hãy dựng lại',
+    '<p>The same page, the same tickets, only the time zone of the new machine. 9:40: the page says 2:40 and shows 0 of 11 tickets. 15:30: it shows 5 of 43, and all five carry wrong facts, without any line of error.</p>',
+    '<p>Đúng trang đó, đúng các phiếu ngày 24/11, chỉ đổi múi giờ thành của máy mới. Giờ bạn mới thấy buổi sáng còn may.</p>'],
+  [6, 'The repair goes through the gate, too', 'Cách chữa cũng phải đi qua cửa',
+    '<p>After the repair: 11 of 11, 43 of 43, no wrong facts. An incident is the moment when everybody wants to skip the steps, and the moment when the second mistake happens.</p>',
+    '<p>Sau khi chữa: 11 trên 11, 43 trên 43, không phiếu nào sai. Sự cố là lúc ai cũng muốn bỏ qua các bước, và cũng là lúc lỗi thứ hai xảy ra.</p>'],
+  [7, 'One page without a guilty person', 'Một trang không có thủ phạm',
+    '<p>The hours 8-17 looked reasonable in lesson 8.6, to us, too. And the line about the clock was in Khoa’s print since 7 January. Nobody compared it. That is not carelessness, that is a missing step.</p>',
+    '<p>Lịch 8 tới 17 ở bài 8.6 trông hợp lý, cả với bọn mình. Còn dòng về đồng hồ đã nằm trong tờ in của anh Khoa từ 7/1. Không ai so. Đó không phải là cẩu thả, đó là một bước còn thiếu.</p>'],
+  [8, 'Trap, and practice at 7:10', 'Bẫy, và bài tập lúc 7:10',
+    '<p>One good answer begins with 7:11: switch off the program, before the next messages go out at 8:00.</p>',
+    '<p>Một đáp án tốt bắt đầu bằng 7:11: tắt chương trình, trước lượt gửi 8:00.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next: Lab 8.</p>',
+    '<p>Bài tiếp: Lab 8.</p>'],
+]);

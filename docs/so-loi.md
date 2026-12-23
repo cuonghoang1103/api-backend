@@ -4540,3 +4540,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `soMu()` ghi 2⁵³, x₁ khi toàn số, còn lại ghi `^` và `_` (2^(32−p), e^x, x_i); dùng cả ở `cauHoi.ts`. `gon()` chừa các ký hiệu trên ra. Thêm một phép thử. Bản soát thêm: chữ dính ngay sau chỉ số thì chèn "·" hoặc dấu cách (`noiMu()`: z_α·σ, log_b a, ∫_a^b e^x dx), bỏ trần 24 ký tự, chỉ số "th" như V_th không còn bị coi là "1st".
 - **Ảnh hưởng:** 996 lượt rút của các môn toán, xác suất, vật lý, mạng hiện sai công thức; so 93.640 lượt trước và sau, không mất chữ nào, hai bài thêm được một mục. Cần chạy lại bước đổ bảng xem trước.
 - **Bài học:** đưa HTML về chữ thường thì thẻ nào mang nghĩa phải đổi sang ký hiệu tương đương, không bỏ đi.
+
+## 23/12/2026 — Quiz FER202 hỏi Vite và React 17 trong khi đề thi hỏi Create React App và event pooling (QUIZFER2312)
+- **Triệu chứng:** 5 câu ở quiz chương 1 và phần tổng hợp chỉ hỏi Vite; câu SyntheticEvent chỉ dạy "đã bỏ pooling"; 34 câu nâng cao trộn vào quiz mà không có nhãn.
+- **Nguyên nhân:** câu soạn theo React hiện hành, chưa đối chiếu slide của trường và 11 đề FE cũ (Create React App ở 6 đề, event pooling ở 6 đề).
+- **Cách sửa:** `content/academy/fer202/quizFe1.mjs`, `quizFe2.mjs`, `FER202.mjs`: đổi 5 câu sang Create React App, ghi nhãn "Nâng cao, ngoài đề FER202" cho 34 câu, thêm dòng "Đề thi hỏi theo slide" ở bốn bài.
+- **Ảnh hưởng:** cần seed lại FER202. Quiz chương 12, A1, A2, A3 vẫn cần câu nâng cao mới đủ 80% cho chứng nhận.
+- **Bài học:** quiz của môn đại học thì đối chiếu slide và đề cũ trước, bản mới của công nghệ ghi thành chú thích.

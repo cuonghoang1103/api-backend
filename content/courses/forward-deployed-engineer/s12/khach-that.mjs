@@ -37,19 +37,24 @@ Between    ______________________ (shop)   and   ______________________ (student
 
 1 Which data     order list of October, columns: date, goods, quantity
                  NOT: names, telephone numbers, addresses, prices paid, photos of people
-2 What for       to find out how many orders are written twice, and to build one small tool
+2 Whose          customers of the shop. This list contains no names.
+3 What for       to find out how many orders are written twice, and to build one small tool
                  for that. For nothing else.
-3 Where          on one encrypted laptop. Not in a cloud, not in a chat, not on GitHub.
-4 How long       until __/__/____ (four weeks). Then deleted, also in the backup and the
+4 Why we may     the shop looks at its own orders. If in doubt, we ask before the file is
+                 handed over.
+5 Where          on one encrypted laptop. Not in a cloud, not in a chat, not on GitHub.
+                 Only I see it. My teacher sees results without names.
+6 How long       until __/__/____ (four weeks). Then deleted, also in the backup and the
                  bin. I send you a message on that day: "deleted".
-5 Who sees it    only me. My teacher sees results without names.
-6 Stopping       You can stop at any time, without a reason. Then I delete within two days,
+7 A customer     wants to see, correct or delete something: they ask you, you tell me,
+  of yours       I do it within two days.
+8 Stopping       You can stop at any time, without a reason. Then I delete within two days,
                  and the tool stays with you if you want it.
-7 If something   I tell you on the same day.
-  goes wrong
+9 If something   I tell you on the same day and keep the traces. You decide who else is
+  goes wrong     told, and I help you with it.
 
 Separate decisions. Empty means NO.
-[ ] I may send text without names to an AI service: ____________________ (which one)
+[ ] I may send text without names to an AI service: ____________ servers in: ____________
 [ ] I may tell others about the project, without the name of the shop
 [ ] I may mention the name of the shop
 
@@ -59,23 +64,33 @@ Giữa       ______________________ (cửa hàng)   và   ______________________
 
 1 Dữ liệu nào    danh sách đơn tháng Mười, các cột: ngày, món, số lượng
                  KHÔNG lấy: tên, số điện thoại, địa chỉ, số tiền, hình có mặt người
-2 Để làm gì      đếm xem bao nhiêu đơn bị ghi hai lần, và làm một công cụ nhỏ cho việc đó.
+2 Của ai         khách mua của cửa hàng. Bản này không ghi tên ai.
+3 Để làm gì      đếm xem bao nhiêu đơn bị ghi hai lần, và làm một công cụ nhỏ cho việc đó.
                  Không dùng cho việc nào khác.
-3 Để ở đâu       trên một laptop có mã hoá. Không lên cloud, không gửi qua chat, không GitHub.
-4 Giữ bao lâu    tới ngày __/__/____ (bốn tuần). Rồi xoá, xoá cả bản sao lưu và thùng rác.
+4 Vì sao được    cửa hàng xem lại đơn của chính mình. Chưa chắc thì hỏi trước khi đưa tệp.
+  dùng
+5 Để ở đâu       trên một laptop có mã hoá. Không lên cloud, không gửi qua chat, không GitHub.
+                 Chỉ em được xem. Thầy cô của em chỉ thấy kết quả không có tên.
+6 Giữ bao lâu    tới ngày __/__/____ (bốn tuần). Rồi xoá, xoá cả bản sao lưu và thùng rác.
                  Hôm đó em nhắn cô: "đã xoá".
-5 Ai được xem    chỉ em. Thầy cô của em chỉ thấy kết quả không có tên.
-6 Quyền dừng     Cô dừng lúc nào cũng được, không cần lý do. Em xoá trong hai ngày,
+7 Khách của cô   muốn xem, sửa hay xoá: họ hỏi cô, cô nhắn em, em làm trong hai ngày.
+8 Quyền dừng     Cô dừng lúc nào cũng được, không cần lý do. Em xoá trong hai ngày,
                  còn công cụ thì cô giữ nếu muốn.
-7 Có chuyện      em báo cô ngay trong ngày.
+9 Có chuyện      em báo cô ngay trong ngày và giữ lại dấu vết. Cô quyết báo tiếp cho ai,
+                 em làm cùng cô.
 
 Quyết riêng từng dòng. Để trống nghĩa là KHÔNG.
-[ ] Em được gửi chữ đã bỏ tên tới một dịch vụ AI: ____________________ (dịch vụ nào)
+[ ] Em được gửi chữ đã bỏ tên tới dịch vụ AI: ____________ máy chủ ở nước: ____________
 [ ] Em được kể về dự án này, không nêu tên cửa hàng
 [ ] Em được nêu tên cửa hàng
 
 Ngày, chữ ký       ______________________        ______________________`))}
-<p>${t('Read it aloud together. If Ms Hang asks "and what does encrypted mean?", you have to be able to answer. Change every line until it is true for your case, above all number 1: take only what you need for the one number.', 'Hãy đọc to cùng nhau. Cô Hằng hỏi "mã hoá là sao em?" thì bạn phải trả lời được. Sửa từng dòng cho tới khi đúng với trường hợp của bạn, nhất là dòng 1: chỉ lấy đúng thứ cần cho một con số.')}</p>
+<p>${t('Read it aloud together. If Ms Hang asks "and what does encrypted mean?", you have to be able to answer. Change every line until it is true for your case, above all number 1: take only what you need for the one number. And if an AI service has its servers abroad, the question about transfers from lesson 11.3 is on the table as well.', 'Hãy đọc to cùng nhau. Cô Hằng hỏi "mã hoá là sao em?" thì bạn phải trả lời được. Sửa từng dòng cho tới khi đúng với trường hợp của bạn, nhất là dòng 1: chỉ lấy đúng thứ cần cho một con số. Còn nếu dịch vụ AI có máy chủ ở nước ngoài thì câu hỏi về chuyển dữ liệu ở bài 11.3 cũng nằm trên bàn.')}</p>
+<p>${t('A check for yourself: where on this page are the seven points of lesson 11.3? Point at each one before you open.', 'Tự kiểm: bảy điểm của bài 11.3 nằm ở đâu trong tờ này? Chỉ ra từng điểm rồi hãy mở.')}</p>
+${da(t('Seven points, nine lines', 'Bảy điểm, chín dòng'), `<ol>
+${[['purpose: line 3', 'mục đích: dòng 3'], ['whose data, which kinds: lines 2 and 1', 'dữ liệu của ai, loại nào: dòng 2 và 1'], ['how long, deletion: line 6', 'giữ bao lâu, xoá ra sao: dòng 6'], ['legal basis: line 4. This is the weakest one, so ask when in doubt', 'cơ sở pháp lý: dòng 4. Đây là dòng yếu nhất, nên chưa chắc thì hỏi'], ['who protects the data: line 5', 'ai bảo vệ dữ liệu: dòng 5'], ['rights of the people: line 7', 'quyền của những người trong dữ liệu: dòng 7'], ['when something goes wrong: line 9', 'khi có chuyện: dòng 9']].map(([a, b]) => `<li>${t(a, b)}</li>`).join('\n')}
+</ol>
+<p>${t('Line 8 is not one of the seven. It is there because a shop owner has to be able to say no.', 'Dòng 8 không nằm trong bảy điểm. Nó có mặt vì chủ tiệm phải được quyền nói không.')}</p>`)}
 
 <h3>${t('Four rules for the data', 'Bốn luật cho dữ liệu')}</h3>
 <ol>
@@ -86,15 +101,15 @@ Ngày, chữ ký       ______________________        ______________________`))}
 </ol>
 
 <h3>${t('Taking the names out', 'Bỏ tên ra')}</h3>
-<p>${t('An invented example. Save as <code>khach-mau.csv</code>. Where are the names? Count before you read on.', 'Một ví dụ đặt ra. Lưu thành <code>khach-mau.csv</code>. Tên người nằm ở những đâu? Đếm trước khi đọc tiếp.')}</p>
+<p>${t('An invented example, a motorbike workshop. Save as <code>khach-mau.csv</code>. Where are the names? Count before you read on.', 'Một ví dụ đặt ra, tiệm sửa xe. Lưu thành <code>khach-mau.csv</code>. Tên người nằm ở những đâu? Đếm trước khi đọc tiếp.')}</p>
 ${ma('text', CODE['khach-mau.csv'])}
-<p>${t('Two columns, that is clear. And the notes: a name, a second telephone number, an address, an email. Save as <code>bo_ten.py</code>:', 'Hai cột thì rõ rồi. Còn trong ghi chú: một cái tên, một số điện thoại thứ hai, một địa chỉ, một email. Lưu thành <code>bo_ten.py</code>:')}</p>
+<p>${t('Two columns, that is clear. And the notes: three names, a second telephone number, an address, an email. Save as <code>bo_ten.py</code>:', 'Hai cột thì rõ rồi. Còn trong ghi chú: ba cái tên, một số điện thoại thứ hai, một địa chỉ, một email. Lưu thành <code>bo_ten.py</code>:')}</p>
 ${da('<code>bo_ten.py</code>', py(CODE['bo_ten.py']))}
 ${bash('python3 bo_ten.py khach-mau.csv sach.csv --thay ten,dien_thoai --chu ghi_chu --giu ngay --bo ma\npython3 bo_ten.py khach-mau.csv sach.csv --thay ten,dien_thoai --chu ghi_chu --giu ngay,dich_vu --bo ma')}
 ${ra(OUT['12_ten_dung'] + '\n\n' + OUT['12_ten'] + '\n\n' + OUT['12_ten_sach'])}
-${en ? '<p class="ghi-chu">First call: STOP, nobody has said what happens to the column dich_vu (service). Options: --thay replace by a number · --chu free text, clean it · --giu keep · --bo drop. Second call: 5 lines written, column ma dropped, 2 lines have to be read by a person: "Ms … is afraid of needles, call 30 minutes before" and "child of Ms Lan from the school, house 12 … Lợi". Then the clean file.</p>' : ''}
-<p>${t('Good: a forgotten column stops everything, the same person keeps the same number (line 1 and 3, although the telephone is written differently), and the table of names is never saved. Not good: <strong>"child of Ms Lan from the school, house 12"</strong> is still there. No program knows who Lan is. A neighbour does.', 'Được: quên khai một cột thì dừng hẳn, cùng một người thì cùng một số (dòng 1 và 3, dù số điện thoại viết khác nhau), và bảng tên không được lưu lại ở đâu. Chưa được: <strong>"con chị Lan bên trường, nhà 12"</strong> vẫn còn đó. Không chương trình nào biết chị Lan là ai. Hàng xóm thì biết.')}</p>
-<p>${t('So the rule is: <strong>drop free text completely, unless you need it.</strong> If you need it, read every line yourself. And even then the file is not anonymous. "Cleaning on 1 December, afraid of needles" is enough for somebody who sat in the waiting room. Treat it as personal data until the end.', 'Vì vậy luật là: <strong>bỏ hẳn cột chữ tự do, trừ khi thật sự cần.</strong> Cần thì tự đọc từng dòng. Và kể cả vậy, tệp vẫn chưa phải là ẩn danh. "Cạo vôi ngày 1/12, sợ kim" là đủ cho người ngồi cạnh ở phòng chờ nhận ra. Cứ coi nó là dữ liệu cá nhân tới ngày cuối.')}</p>
+${en ? '<p class="ghi-chu">First call: STOP, nobody has said what happens to the column dich_vu (service). Options: --thay replace by a number · --chu free text, clean it · --giu keep · --bo drop. Second call: 5 lines written, column ma dropped. For every column that is kept it shows the values, because names can hide there, too. 5 lines still contain free text, read every one: "Ms … needs it urgently, call 30 minutes before" · "moved from Monday, other number [number]" · "give the motorbike to Hùng at the back gate" · "child of Ms Lan from the school, house 12 … Lợi" · "wants an invoice, send to [email]". Then the clean file.</p>' : ''}
+<p>${t('Good: a forgotten column stops everything, a column that is kept shows its values, the same person keeps the same number (line 1 and 3, although the telephone is written differently), and the table of names is never saved. Not good: <strong>Hùng at the back gate</strong> and <strong>"child of Ms Lan from the school, house 12"</strong> are still there. No program knows that Hùng is a person. A neighbour does. That is why this one never says "clean". It shows every line in which there is still text, and you read all of them.', 'Được: quên khai một cột thì dừng hẳn, cột nào giữ nguyên thì cho xem trong đó có gì, cùng một người thì cùng một số (dòng 1 và 3, dù số điện thoại viết khác nhau), và bảng tên không được lưu lại ở đâu. Chưa được: <strong>Hùng ở cổng sau</strong> và <strong>"con chị Lan bên trường, nhà 12"</strong> vẫn còn đó. Không chương trình nào biết Hùng là một con người. Hàng xóm thì biết. Vì vậy chương trình này không bao giờ nói "sạch rồi". Nó đưa ra mọi dòng còn chữ, và bạn đọc hết.')}</p>
+<p>${t('So the rule is: <strong>drop free text completely, unless you need it.</strong> And even after reading, the file is not anonymous. "Oil change on 1 December, urgent" is enough for somebody who stood in the queue. Treat it as personal data until the end.', 'Vì vậy luật là: <strong>bỏ hẳn cột chữ tự do, trừ khi thật sự cần.</strong> Và kể cả khi đã đọc hết, tệp vẫn chưa phải là ẩn danh. "Thay nhớt ngày 1/12, cần gấp" là đủ cho người đứng chờ cạnh đó nhận ra. Cứ coi nó là dữ liệu cá nhân tới ngày cuối.')}</p>
 
 <h3>${t('Four weeks', 'Bốn tuần')}</h3>
 ${bang([t('Week', 'Tuần'), t('You do', 'Bạn làm'), t('On paper at the end', 'Cuối tuần có trên giấy'), t('Stop if', 'Dừng nếu')], [

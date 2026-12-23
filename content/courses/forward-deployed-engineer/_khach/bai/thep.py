@@ -14,7 +14,10 @@ def kg(chu):
 def thieu(ds):
     """Kho thiếu bao nhiêu phần trăm so với bàn cắt."""
     a, b = sum(x['cat'] for x in ds), sum(x['kho'] for x in ds)
-    return 100 * (a - b) / a
+    return 100 * (a - b) / a if a else 0                   # tuần cân B đem đi chỉnh thì không có phiếu nào
+
+def giua(ds):
+    return f'{median(ds):4.0f}' if ds else '   -'
 
 if __name__ == '__main__':
     cat, kho = doc('can-cat.csv'), doc('can-kho.csv')
@@ -38,4 +41,4 @@ if __name__ == '__main__':
     print('\nmỗi lô lệch bao nhiêu kg, lô đứng giữa')
     for can in 'AB':
         nhe, nang = [[x['cat'] - x['kho'] for x in lo if x['can'] == can and (x['cat'] < 620) == n] for n in (True, False)]
-        print(f'cân {can}:  lô nhẹ {median(nhe):4.0f} kg   lô nặng {median(nang):4.0f} kg')
+        print(f'cân {can}:  lô nhẹ {giua(nhe)} kg   lô nặng {giua(nang)} kg')

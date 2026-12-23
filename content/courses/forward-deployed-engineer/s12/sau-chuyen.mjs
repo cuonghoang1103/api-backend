@@ -94,7 +94,7 @@ ${bay(t('Trap — a failure that is a compliment.', 'Bẫy — thất bại mà 
 ${cauAnh([
     ['The number was green, but one depot was on fire.', 'Con số thì xanh, mà một kho đang cháy.', 'Story 4 in one sentence', 'Chuyện 4 trong một câu'],
     ['That was my mistake. The program trusted the clock.', 'Đó là lỗi của em. Chương trình cứ tin cái đồng hồ.', 'Story 5', 'Chuyện 5'],
-    ['I cannot separate the two effects. I would test them one by one today.', 'Em không tách được hai tác dụng đó. Giờ làm lại em sẽ thử từng cái một.', '"So what helped?"', '"Vậy cái gì có tác dụng?"'],
+    ['I can\'t tell which one helped. Next time I would test them one by one.', 'Em không biết chắc cái nào có tác dụng. Lần sau em sẽ thử từng cái một.', '"So what helped?"', '"Vậy cái gì có tác dụng?"'],
     ['I did not measure that.', 'Cái đó em chưa đo.', 'Always allowed', 'Lúc nào cũng được nói'],
   ], en)}
 ${tap(en, t('three levels deep', 'ba tầng câu hỏi'), 45, `<ol>

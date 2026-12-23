@@ -18,10 +18,10 @@ def doc():
         return set(f.read().split())
 
 def la(cau, khach=''):
-    """Từ chưa gặp, ký tự lạ (chữ đậm, chữ rộng, chữ nước khác), và hai chữ dính nhau qua dấu chấm như một địa chỉ web."""
+    """Từ chưa gặp, ký tự lạ (chữ đậm, chữ rộng, chữ nước khác), và hai chữ dính nhau qua dấu chấm hay dấu gạch như một địa chỉ web."""
     chu = cau.lower()
     ky_tu = set(re.findall(r'[^\sa-zà-ỹđ0-9.,:;!?()"\'/-]', chu))
-    dia_chi = set(re.findall(r'[^\W\d_]+[./:@][^\W\d_]+', chu))
+    dia_chi = set(re.findall(r'[^\W\d_]+[./:@_-]+[^\W\d_]+', chu))
     return sorted(tu(cau, khach) - doc()) + sorted(ky_tu | dia_chi)
 
 def cau_that(ngay):

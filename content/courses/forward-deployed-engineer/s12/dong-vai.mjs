@@ -17,7 +17,7 @@ ${cl('info', `<p>${t(`Thinking aloud while coding, taking hints: ${cs('interview
 
 <h3>${t('Scene 1: Dung is angry', 'Cảnh 1: anh Dũng đang giận')}</h3>
 <p>${t('Four sentences, in this order: <strong>safe now</strong> · <strong>what I know</strong> · <strong>what I do not know</strong> · <strong>when you hear from me again</strong>. And before that, one breath.', 'Bốn câu, đúng thứ tự: <strong>giờ đã an toàn chưa</strong> · <strong>em biết gì</strong> · <strong>em chưa biết gì</strong> · <strong>bao giờ em báo lại</strong>. Và trước đó, một hơi thở.')}</p>
-${chu(t(`Dung:  Your machine has written nonsense to my biggest customer!
+${chu(t(`Dung:  Your machine sent nonsense to my biggest customer!
 You:   That is bad, and I understand that you are angry. (breath)
        The drafts are switched off since ten minutes ago, your people write by hand.
        I know of one message, ticket 6069. It said "delivered", it was not.
@@ -46,7 +46,7 @@ Bạn:   Cái đó anh quyết, và hôm nay không phải ngày để quyết. 
 <p>${t('Some interviewers play the opposite. Arms crossed, answers of one word. The mistake here is to fill the silence with talking. Three things that open a door:', 'Có người phỏng vấn đóng vai ngược lại. Khoanh tay, trả lời một chữ. Lỗi ở đây là nói cho đầy khoảng im lặng. Ba điều mở được cửa:')}</p>
 ${bang([t('You notice', 'Bạn thấy'), t('You say', 'Bạn nói'), t('Why it works', 'Vì sao có tác dụng')], [
     [t('"Hm." "We will see."', '"Ừ." "Để xem."'), t('"What went wrong the last time somebody installed something here?"', '"Lần trước có người cài thứ gì đó ở đây, trục trặc chỗ nào hả anh?"'), t('He has a story. Everybody in IT has one', 'Anh ấy có một câu chuyện. Dân IT ai cũng có')],
-    [t('He looks at the screen, not at you', 'Anh nhìn màn hình, không nhìn bạn'), t('"What would you have to be able to switch off?"', '"Anh cần tự tắt được những gì ạ?"'), t('Gives control back to him', 'Trả quyền kiểm soát lại cho anh')],
+    [t('He looks at the screen, not at you', 'Anh nhìn màn hình, không nhìn bạn'), t('"What do you need to be able to turn off?"', '"Anh cần tự tắt được những gì ạ?"'), t('Gives control back to him', 'Trả quyền kiểm soát lại cho anh')],
     [t('Silence', 'Im lặng'), t('Wait. Count to five in your head', 'Đợi. Đếm thầm tới năm'), t('He was perhaps thinking', 'Có khi anh đang nghĩ')],
   ])}
 
@@ -57,23 +57,29 @@ ${ra(OUT['12_phi_1'])}
 <p>${t('Good: names, a comment where the rule is not obvious, two tests. Then: "Oh, and big shops get ten percent off. By the way, yesterday there was a parcel with a negative fee, how is that possible?" Two things at once, and the second one is the important one.', 'Ổn: có tên rõ, có chú thích ở chỗ quy định không hiển nhiên, có hai phép thử. Rồi: "À, shop lớn được giảm mười phần trăm. Mà hôm qua có đơn phí bị âm, sao lại vậy em?" Hai chuyện một lúc, và chuyện thứ hai mới là chuyện quan trọng.')}</p>
 ${chu(t(`You:   Two things. The negative fee first, it is costing you money. In my function a fee
        can only be negative if ... let me see. The base is positive, the extra is at
-       least 0. So not in here. Unless a discount above 100 percent comes in, or the
-       weight in your system is wrong. Can I see the parcel?
-You:   For the discount I have one question: does it belong to the parcel or to the shop?
+       least 0. So not in here. Unless a discount above 100 percent comes in later,
+       and I will stop that. A wrong weight would give a wrong fee here, but not a
+       negative one. Can I see the parcel?
+You:   Two questions about the rule. Two and a half kilos: half a kilo more, or a full one?
+Dung:  Half a kilo. We are fair.
+You:   And the discount: does it belong to the parcel or to the shop?
 Dung:  To the shop.
 You:   Then it comes from outside, and the function gets a percentage. My two old tests
        must still pass, I run them first.`, `Bạn:   Có hai chuyện ạ. Em xem phí âm trước, vì nó đang làm anh mất tiền. Trong hàm của em
        phí chỉ âm được khi ... để em xem. Giá gốc là số dương, phần thêm nhỏ nhất là 0.
-       Vậy không phải ở đây. Trừ khi có mức giảm hơn 100 phần trăm, hoặc cân nặng trong
-       hệ thống bị sai. Em xem đơn đó được không ạ?
-Bạn:   Còn chuyện giảm giá, em hỏi một câu: giảm theo đơn hay theo shop ạ?
+       Vậy không phải ở đây. Trừ khi sau này có mức giảm hơn 100 phần trăm, em sẽ chặn
+       luôn. Cân nặng sai thì hàm này ra phí sai, nhưng không âm. Em xem đơn đó được
+       không ạ?
+Bạn:   Còn quy định thì em hỏi hai câu. Hai ký rưỡi thì tính nửa ký hay tròn một ký ạ?
+Dũng:  Nửa ký thôi. Bên anh tính đúng.
+Bạn:   Còn giảm giá: giảm theo đơn hay theo shop ạ?
 Dũng:  Theo shop.
 Bạn:   Vậy nó đến từ bên ngoài, hàm chỉ nhận một tỷ lệ. Hai phép thử cũ vẫn phải đạt,
        em chạy chúng trước.`))}
 ${da(t('The function after the change', 'Hàm sau khi đổi'), `${py(CODE['phi_2.py'])}
 ${ra(OUT['12_phi_2'])}
-${en ? '<p class="ghi-chu">"Not calculated: weight -1 kg, check the parcel" · "Not calculated: no price for this region yet".</p>' : ''}
-<p>${t('A weight of -1 no longer gives a silent fee, it asks for the parcel to be checked. And a region without a price does not crash with a riddle. Both were not asked for. Say it: "I have added two checks, because you spoke of a strange parcel."', 'Cân nặng -1 giờ không ra một mức phí âm thầm nữa, mà báo xem lại đơn. Còn vùng chưa có giá thì không sập với một câu khó hiểu. Cả hai đều không ai yêu cầu. Hãy nói ra: "Em thêm hai phép kiểm, vì anh vừa nhắc tới một đơn lạ."')}</p>`)}
+${en ? '<p class="ghi-chu">"Not calculated: weight -1 kg, check the parcel" · "Not calculated: no price for this region yet" · "Not calculated: discount of 150 percent, check the customer table".</p>' : ''}
+<p>${t('A weight of -1 no longer quietly costs 20,000, it asks for the parcel to be checked. A region without a price does not crash with a riddle. And a discount of 150 percent, the only way to a negative fee in here, is stopped. Nobody has asked for these three. Say it: "I have added three checks, because you spoke of a strange parcel."', 'Cân nặng -1 giờ không lặng lẽ ra 20.000 nữa, mà báo xem lại đơn. Vùng chưa có giá thì không sập với một câu khó hiểu. Còn mức giảm 150 phần trăm, con đường duy nhất dẫn tới phí âm trong hàm này, thì bị chặn. Cả ba đều không ai yêu cầu. Hãy nói ra: "Em thêm ba phép kiểm, vì anh vừa nhắc tới một đơn lạ."')}</p>`)}
 <p>${t('Typing in silence for ten minutes is worse than a wrong line. If you need quiet, ask for it: "Give me two minutes to write this, then I explain."', 'Gõ im lặng mười phút thì tệ hơn viết sai một dòng. Cần yên tĩnh thì xin: "Cho em hai phút viết phần này, rồi em giải thích."')}</p>
 
 <h3>${t('Scene 4: you do not know', 'Cảnh 4: bạn không biết')}</h3>

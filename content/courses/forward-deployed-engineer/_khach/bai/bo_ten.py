@@ -21,10 +21,10 @@ def bo_ten(ds, viec):
         for c in viec['chu']:
             chu = r[c]
             for tu in {t for x in ds for d in viec['thay'] for t in x[d].split() if t[:1].isalpha() and len(t) > 1}:
-                chu = re.sub(rf'\b{re.escape(tu)}\b', '…', chu)                    # chữ nào có trong một cái tên thì che
+                chu = re.sub(rf'\b{re.escape(tu)}\b', '…', chu, flags=re.I)       # chữ nào có trong một cái tên thì che, HOA hay hoa cũng vậy
             chu = re.sub(r'\S+@\S+', '[email]', re.sub(r'\+?\d[\d .]{7,}\d', '[số]', chu))
             moi[c] = chu
-            if re.search(r'\d|\b(anh|chị|em|cô|chú|bác|con|nhà|trường) ', chu):
+            if chu.strip():                                # máy không biết chữ nào là tên người, nên không đoán
                 xem.append((len(ra) + 1, c, chu))
         ra.append(moi)
     return ra, xem
@@ -38,6 +38,9 @@ if __name__ == '__main__':
     with open(sys.argv[2], 'w', newline='', encoding='utf-8-sig') as f:
         w = csv.DictWriter(f, list(ra[0])); w.writeheader(); w.writerows(ra)
     print(f'{len(ra)} dòng vào {sys.argv[2]}, không còn cột: {", ".join(viec["bo"]) or "không bỏ cột nào"}')
-    print(f'{len(xem)} dòng phải đọc bằng mắt, máy không chắc:')
+    for c in viec['giu']:                                  # cột giữ nguyên cũng có thể giấu tên: cho xem có những gì
+        gia = sorted({r[c] for r in ra})
+        print(f'cột {c} giữ nguyên, {len(gia)} giá trị: {" · ".join(gia[:6])}{" …" if len(gia) > 6 else ""}')
+    print(f'{len(xem)} dòng còn chữ tự do, đọc hết bằng mắt:')
     for n, c, chu in xem:
         print(f'  dòng {n}, {c}: {chu}')

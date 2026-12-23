@@ -14191,7 +14191,7 @@
           {
            "v": "",
            "t": "-1 kg",
-           "nghia": "Không ra một mức phí âm thầm nữa, mà báo người xem lại."
+           "nghia": "Không lặng lẽ ra 20.000 nữa, mà báo người xem lại."
           }
          ]
         }
@@ -14268,7 +14268,7 @@
           {
            "v": "",
            "t": "-1 kg",
-           "nghia": "No silent fee any more, it asks somebody to look."
+           "nghia": "It no longer quietly costs 20,000, it asks somebody to look."
           }
          ]
         }
@@ -14497,7 +14497,7 @@
        "muc": [
         {
          "ten": "Máy che được",
-         "mau": "ten-2,dien_thoai-2,2026-12-01,trám răng,\"dời từ thứ Hai, số khác [số]\"",
+         "mau": "ten-2,dien_thoai-2,2026-12-01,vá lốp,\"dời từ thứ Hai, số khác [số]\"",
          "truong": [
           {
            "v": "",
@@ -14574,7 +14574,7 @@
        "muc": [
         {
          "ten": "The program can",
-         "mau": "name-2,phone-2,2026-12-01,filling,\"moved from Monday, other number [number]\"",
+         "mau": "name-2,phone-2,2026-12-01,flat tyre,\"moved from Monday, other number [number]\"",
          "truong": [
           {
            "v": "",
@@ -14599,7 +14599,7 @@
      ]
     },
     "dichTu": {
-     "name-2,phone-2,2026-12-01,filling,\"moved from Monday, other number [number]\"": "ten-2,dien_thoai-2,2026-12-01,trám răng,\"dời từ thứ Hai, số khác [số]\"",
+     "name-2,phone-2,2026-12-01,flat tyre,\"moved from Monday, other number [number]\"": "ten-2,dien_thoai-2,2026-12-01,vá lốp,\"dời từ thứ Hai, số khác [số]\"",
      "child of Ms Lan from the school": "con chị Lan bên trường"
     },
     "cauHoi3": [

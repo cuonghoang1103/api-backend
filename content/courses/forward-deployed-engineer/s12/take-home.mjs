@@ -55,20 +55,21 @@ ${en ? '<p class="ghi-chu">Block 1, how much the warehouse is short: adding both
 ${cl('warn', `<p>${t('<strong>What these files do not show.</strong> They do not prove that nobody has ever taken anything. Steel that was never weighed is in neither file. They show: in these three weeks, for {{t_lo}} lots, the whole difference is explained by scale B. More you must not claim, less neither.', '<strong>Hai tệp này không cho thấy điều gì.</strong> Chúng không chứng minh là chưa từng có ai lấy gì. Thép chưa cân thì không nằm trong tệp nào cả. Chúng cho thấy: trong ba tuần này, với {{t_lo}} lô, toàn bộ phần lệch đến từ cân B. Không được nói quá điều đó, cũng đừng nói ít hơn.')}</p>`)}
 
 <h3>${t('Third hour: the small thing that runs', 'Giờ thứ ba: thứ nhỏ mà chạy')}</h3>
-<p>${t('He asked for an alarm against the night shift. You do not build it, and you say so. What you build is what he needs: one command that he can start every Friday, and that prints the table above. If on some Friday scale B stands at zero and a shift is short all the same, <em>then</em> he has a reason to ask.', 'Anh ấy xin cái báo động ca đêm. Bạn không dựng, và nói rõ là không. Thứ bạn dựng là thứ anh cần: một lệnh, thứ Sáu nào cũng chạy được, in ra cái bảng ở trên. Nếu có thứ Sáu nào cân B đã về không mà một ca vẫn thiếu, <em>lúc đó</em> anh mới có lý do để hỏi.')}</p>
+<p>${t('He asked for an alarm against the night shift. You do not build it, and you say so. What you build is what he needs: one command that he can start every Friday, and that prints the table above. A Friday without scale B, because it is away for adjusting, prints 0 and a dash. If on some Friday scale B stands at zero and a shift is short all the same, <em>then</em> he has a reason to ask.', 'Anh ấy xin cái báo động ca đêm. Bạn không dựng, và nói rõ là không. Thứ bạn dựng là thứ anh cần: một lệnh, thứ Sáu nào cũng chạy được, in ra cái bảng ở trên. Tuần nào cân B đem đi chỉnh thì cột đó in 0 và dấu gạch. Nếu có thứ Sáu nào cân B đã về không mà một ca vẫn thiếu, <em>lúc đó</em> anh mới có lý do để hỏi.')}</p>
 
 <h3>${t('Fourth hour: the README', 'Giờ thứ tư: README')}</h3>
 ${ma('markdown', t(`# Dai Phong: why the warehouse is short
 
-**Please do not talk to the night shift yet.** For all weighed lots nothing is missing.
-Scale B shows {{t_lech_b}} kg too much, by day and by night.
+**Please do not talk to the night shift yet.** The two lists show no
+missing steel: most likely scale B shows {{t_lech_b}} kg too much, by day and by night. Ten
+minutes on Monday will tell.
 
-What to do on Monday, ten minutes:
+What to do on Monday:
 1. Put nothing on scale B. What does it show?
 2. Weigh one lot on A, then on B.
 3. If B shows more: have it adjusted, or weigh the pallet alone and subtract it.
 
-How I know: on scale A the warehouse is short by 0%. On scale B by about 2%, in both
+Why I think so: on scale A the warehouse is short by 0%. On scale B by about 2%, in both
 shifts. The night shift uses scale B more often, so it looked guilty.
 
 Every Friday: \`python3 thep.py\` in the folder with the two files. Each column of the
@@ -81,15 +82,15 @@ Left out: a web page, automatic emails. Time: 4 hours.
 AI: helped with a first version of the function that reads the numbers. I compared every
 result with the two files by hand.`, `# Đại Phong: vì sao kho bị thiếu
 
-**Anh khoan nói gì với ca đêm.** Những lô đã cân thì không mất. Cân B báo thừa {{t_lech_b}} kg, cả
-ban ngày lẫn ban đêm.
+**Anh khoan nói gì với ca đêm.** Theo hai sổ thì chưa thấy mất lô nào: nhiều khả
+năng cân B báo thừa {{t_lech_b}} kg, cả ban ngày lẫn ban đêm. Mười phút thứ Hai sẽ cho biết chắc.
 
-Thứ Hai anh làm giúp em, mười phút:
+Thứ Hai anh làm giúp em:
 1. Để trống cân B. Nó báo bao nhiêu?
 2. Cân một lô trên cân A, rồi trên cân B.
 3. Nếu B báo nhiều hơn: gọi người chỉnh, hoặc cân riêng tấm pallet rồi trừ ra.
 
-Vì sao em biết: lô nào cân bằng cân A thì kho thiếu 0%. Cân bằng cân B thì thiếu chừng
+Vì sao em nghĩ vậy: lô nào cân bằng cân A thì kho thiếu 0%. Cân bằng cân B thì thiếu chừng
 2%, ca nào cũng vậy. Ca đêm dùng cân B nhiều hơn, nên trông như có lỗi.
 
 Thứ Sáu hằng tuần: chạy \`python3 thep.py\` trong thư mục có hai tệp. Cột nào ở bảng thứ
@@ -125,7 +126,7 @@ ${bay(t('Trap — twelve hours instead of four.', 'Bẫy — bốn giờ mà là
     'You add a web page, a login and a chart, and write "4 hours". In the talk they ask for a small change, and it takes you twenty minutes to find the place. If you took six, write six. If it is a week of real work for a real customer of theirs, unpaid: ask whom it is for. You may decline.',
     'Bạn thêm trang web, thêm đăng nhập, thêm biểu đồ, rồi ghi "4 giờ". Tới buổi nói chuyện, họ xin sửa một chỗ nhỏ, và bạn mất hai mươi phút mới tìm ra chỗ đó. Làm sáu giờ thì ghi sáu. Còn nếu đề là cả tuần việc thật cho một khách thật của họ, không trả tiền: hãy hỏi làm cho ai. Bạn được phép từ chối.'))}
 ${cauAnh([
-    ['The number is real, but the reason is a different one.', 'Con số là thật, nhưng lý do thì khác.', 'The customer has blamed somebody', 'Khi khách đã đổ lỗi cho ai đó'],
+    ['The number is real. The reason is different.', 'Con số là thật, nhưng lý do thì khác.', 'The customer has blamed somebody', 'Khi khách đã đổ lỗi cho ai đó'],
     ['I did not build the alarm. It would have rung for the wrong people.', 'Em không làm cái báo động. Nó sẽ réo nhầm người.', 'Explaining what you left out', 'Khi giải thích điều mình không làm'],
     ['I am sure about the scale. I am not sure about the pallet.', 'Em chắc về cái cân. Em chưa chắc về tấm pallet.', '"How sure are you?"', '"Em chắc bao nhiêu?"'],
   ], en)}

@@ -42,7 +42,7 @@ def che(s):
     n = len(g2)
     return re.sub(r'⟦H(\d+)⟧', lambda m: f'⟦{n + int(m[1])}⟧', c), g2 + giu
 
-SO_CACH = re.compile(r'(?<![\d.,])(?<!\d )\d{1,3}(?: \d{3}){1,2}(?! ?\d|[.,]\d)')  # không ăn dãy mã "200 201 204 …"
+SO_CACH = re.compile(r'(?<![\w.,])(?<!\d )\d{1,3}(?: \d{3}){1,2}(?! ?\d|[.,]\d)')  # không ăn dãy mã "200 201 204 …"
 def so_phay(s, vi):
     """Nguồn viết "10 000" ⇒ "10,000". Chỉ đổi con số có đúng dạng đó trong câu gốc."""
     for x in sorted(set(SO_CACH.findall(vi)), key=len, reverse=True): s = s.replace(x, x.replace(' ', ','))
@@ -53,6 +53,9 @@ TU_SO_0 = re.compile(r'\bfrom 0(?=[ ,.;:)](?!to \d))')
 
 def soat(vi, en):
     vi = so_phay(vi, vi)
+    if 'from scratch' in en: vi = re.sub(r'(?<=số )0(?![\d.,]\d)', '', vi)  # "từ số 0" ⇒ "from scratch"
+    ten = [w for w in set(re.findall(r'(?<=[\wà-ỹ,(] )[A-ZĐÀ-Ỹ][a-zà-ỹ]+', vi)) if D.VIET.search(w)]  # tên người giữa câu ("của Bình") được giữ nguyên
+    en = re.sub(r'\b(?:%s)\b' % '|'.join(ten), 'Name', en) if ten else en
     loi = [x for x in D.soat(vi, en, [], []) if not x.startswith(('gạch đầu', 'dòng đánh', 'độ dài'))]
     if '|||' in en: loi.append('có dấu |||')
     if vi.count(';') > 2 and vi.count(';') != en.count(';'): loi.append(f"dấu ; {vi.count(';')} → {en.count(';')}")

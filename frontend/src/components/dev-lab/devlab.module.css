@@ -224,6 +224,18 @@
 .w .rgGui { border-left: 3px solid var(--ol-accent); padding-left: 8px; }
 .w .rgCau { border: 1px solid var(--ol-border); border-radius: 7px; padding: 7px 10px; } .w .rgSai { border-color: var(--ol-bad); background: var(--ol-bad-bg); } .w .rgDung { border-color: var(--ol-ok); background: var(--ol-ok-bg); }
 
+/* git */
+.w .gtLuoi { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: 10px; align-items: stretch; }
+.w .gtLenh ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; } .w .gtLenh li { border: 1px solid var(--ol-border); border-radius: 7px; padding: 7px 10px; font: 13px/1.5 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; color: var(--ol-muted); overflow-wrap: anywhere; }
+.w .gtLenh li.gtXong { color: var(--ol-text); } .w .gtLenh li.gtChay { color: var(--ol-text); border-color: var(--ol-accent); background: var(--ol-accent-bg); } .w .gtLenh li > span { color: var(--ol-accent); margin-right: 7px; } .w .gtLenh li small { display: block; color: var(--ol-muted); font-size: 12px; margin-top: 2px; } .w .gtLenh li small.gtLoi { color: var(--ol-bad); }
+.w .gtCay { position: relative; } .w .gtCay svg { position: absolute; left: 0; top: 0; width: 90px; height: 100%; overflow: visible; }
+.w .gtCay path { fill: none; stroke: var(--ol-muted); stroke-width: 2; } .w .gtCay path.gtMo { stroke: var(--ol-border); stroke-dasharray: 4 4; }
+.w .gtCay circle { fill: var(--ol-panel); stroke: var(--ol-muted); stroke-width: 2; } .w .gtCay circle.gtBat { fill: var(--ol-accent); stroke: var(--ol-accent); } .w .gtCay circle.gtMo { stroke-dasharray: 3 3; stroke: var(--ol-border); }
+.w .gtHang { position: absolute; left: 94px; right: 0; height: 46px; display: grid; align-content: center; border-radius: 7px; padding: 0 8px; } .w .gtHang.gtBat { background: var(--ol-accent-bg); }
+.w .gtHang > div { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; font-size: 13px; color: var(--ol-text); min-width: 0; } .w .gtHang code { background: none; border: 0; padding: 0; color: var(--ol-muted); font-size: 12px; }
+.w .gtHang > span { font-size: 12.5px; color: var(--ol-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .w .gtHang.gtMo { opacity: .75; } .w .gtHang.gtMo > span, .w .gtHang.gtMo b { text-decoration: line-through; }
+.w .gtTen { font: 600 11.5px/1.5 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; border: 1px solid var(--ol-ok); color: var(--ol-ok); background: var(--ol-ok-bg); border-radius: 5px; padding: 0 6px; white-space: nowrap; } .w .gtXa { border-color: var(--ol-warn); color: var(--ol-warn); background: var(--ol-warn-bg); } .w .gtDay { border-color: var(--ol-accent); color: var(--ol-accent); background: var(--ol-bg); }
+
 @media (max-width: 760px) {
   .w .phim { display: none; }
   .w .hang > span:first-child { display: grid; width: 100%; gap: 5px; }
@@ -243,6 +255,7 @@
   .w .vong6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .w .vong6 > div:nth-child(3) { border-right: 0; } .w .vong6 > div:nth-child(-n+3) { border-bottom: 1px solid var(--ol-border); } .w .rxMa { min-height: 0; }
   .w .vong4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .w .vong4 > div:nth-child(2) { border-right: 0; } .w .vong4 > div:nth-child(-n+2) { border-bottom: 1px solid var(--ol-border); }
   .w .rgChinh { display: grid; } .w .jsLuoi > .rgKho { order: -1; } .w .rgTra { min-height: 0; } .w .rgKho li { grid-template-columns: minmax(0, 1fr) 46px 32px; padding: 4px 8px; }
+  .w .gtLuoi { grid-template-columns: minmax(0, 1fr); } .w .gtLuoi > .gtO { order: -1; } .w .gtHang { left: 78px; padding: 0 4px; } .w .gtHang > div { gap: 4px; } .w .gtTen { font-size: 11px; padding: 0 4px; }
   .w .chiHep { display: inline-flex; gap: 6px; min-height: 0; } .w .chiHep .the { padding: 5px 10px; border-color: var(--ol-warn); }
   .w .ktShell { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; } .w .ktShell > .ktTu { grid-column: 1 / -1; } .w .ktXin { min-height: 0; } .w .ktMan { min-height: 0; }
   .w .hangDoi, .w .efO, .w .efCon { min-height: 0; }

@@ -8,6 +8,7 @@
  *      một email; nó vẫn vào hộp thư và bảng thống kê).
  * Admin trả lời ⇒ người gửi thấy ở /gop-y (mục "Góp ý của bạn") + nhận một thông báo chuông.
  */
+import { laEmail } from '../utils/chuTuyenTinh.js';
 import { prisma } from '../config/database.js';
 import { CO_VAI_QUAN_TRI } from '../utils/vaiTroQuanTri.js';
 import { config } from '../config/env.js';
@@ -106,7 +107,7 @@ export async function taoGopY(g: GopYMoi, userId: number | null): Promise<{ id: 
     throw new AppError('Hãy viết vài dòng để mình hiểu góp ý của bạn (ít nhất 5 ký tự)', 400, 'GOP_Y_NOI_DUNG');
   }
   const emailLienHe = catChu(g.emailLienHe, 200);
-  if (emailLienHe && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailLienHe)) {
+  if (emailLienHe && !laEmail(emailLienHe)) {
     throw new AppError('Email liên hệ không hợp lệ', 400, 'GOP_Y_EMAIL');
   }
   const ban: GopYMoi = {

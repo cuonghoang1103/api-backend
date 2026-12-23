@@ -27,6 +27,7 @@ import { xlsxTable } from './exchange.service.js';
 import { createIssue } from './issueChange.js';
 import { can, isClientScoped, loadProjectAccess, requireProject, type ProjectAccess } from './permissions.js';
 import { projectMembers } from './projects.service.js';
+import { chuNgan, laEmail } from '../../utils/chuTuyenTinh.js';
 import {
   describeAnswers, FORM_ACCESS, FORM_IP_MAX, FORM_IP_WINDOW_MS, formClosedReason, looksLikeBot, normalizeFields, normalizeMapping, parseFields,
   renderTitle, summarize, validateAnswers, type AnswerValue, type FileAnswer, type FormField, type FormMapping,
@@ -385,7 +386,8 @@ async function submitCore(f: PublicFormRow, body: SubmitBody, who: { userId: num
   }
   if (v.errors.length) throw new AppError('Some answers are missing or invalid', 400, 'WORK_FORM_INVALID', { errors: v.errors });
   if (!Object.keys(v.values).length) throw new AppError('Answer at least one question', 400, 'WORK_FORM_INVALID', { errors: [] });
-  const email = f.collectEmail && typeof body.email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email.trim()) ? body.email.trim().toLowerCase().slice(0, 200) : null;
+  const thu = chuNgan(body.email, 1000).trim();
+  const email = f.collectEmail && laEmail(thu) ? thu.toLowerCase().slice(0, 200) : null;
   if (f.collectEmail && !who.userId && !email) throw new AppError('Please enter a valid email', 400, 'WORK_FORM_INVALID', { errors: [{ id: '__email', code: 'REQUIRED' }] });
   const name = typeof body.name === 'string' && body.name.trim() ? body.name.trim().slice(0, 120) : null;
 

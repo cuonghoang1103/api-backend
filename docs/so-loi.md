@@ -4603,3 +4603,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** chỉ xét 2.000 ký tự đầu, bỏ dấu ở cuối bằng vòng lặp; test đo thời gian với chuỗi 300.000 ký tự.
 - **Ảnh hưởng:** mọi lượt hỏi gia sư bài học; chưa thấy sự cố thật.
 - **Bài học:** chữ do client gửi phải bị cắt trần TRƯỚC regex đầu tiên. Regex dạng `[x]+$` trên chữ dài là bẫy.
+
+## 23/12/2026 — Regex chạy chậm trên chữ rất dài làm đứng cả web (REGEXTREO2312)
+- **Triệu chứng:** một yêu cầu có chữ rất dài giữ tiến trình Node bận từ vài giây tới nhiều phút, mọi người dùng khác phải chờ.
+- **Nguyên nhân:** nhiều regex kiểm email, bỏ thẻ HTML, cắt khoảng trắng cuối tốn thời gian theo bình phương hoặc lập phương độ dài, và chạy trước bước kiểm độ dài.
+- **Cách sửa:** `src/utils/chuTuyenTinh.ts` (kiểm email, bỏ ký tự cuối, bỏ thẻ, bỏ khối script) chạy tuyến tính, kèm trần độ dài trước khi dò. Kết quả so với bản cũ trên mẫu thật và chuỗi ngẫu nhiên. `/ai/chat/sync` có trần 10.000 ký tự và hạn mức như `/chat`.
+- **Ảnh hưởng:** chưa thấy sự cố thật. Đợt đầu: form công khai và thư tới kênh nhận của CT Work.
+- **Bài học:** chữ client gửi phải cắt trần trước regex đầu tiên; không đặt hai phép lặp cạnh nhau cùng nhận một ký tự.

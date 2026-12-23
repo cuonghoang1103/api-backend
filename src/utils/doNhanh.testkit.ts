@@ -1,0 +1,16 @@
+/** Đồ dùng cho test chống regex chạy chậm: đo thời gian, và sinh chuỗi ngắn để so kết quả cũ với mới. */
+import assert from 'node:assert/strict';
+
+/** `fn` phải xong dưới `ms`. Đo tối đa ba lần, lấy lần nhanh nhất: máy đang bận không được làm test đỏ. */
+export function nhanh(ten: string, fn: () => unknown, ms = 200): void {
+  let min = Infinity;
+  for (let i = 0; i < 3 && min >= ms; i++) { const t = performance.now(); try { fn(); } catch { /* báo lỗi sớm cũng là nhanh */ } min = Math.min(min, performance.now() - t); }
+  assert.ok(min < ms, `${ten}: ${min.toFixed(0)} ms (trần ${ms} ms)`);
+}
+
+/** `so` chuỗi ghép ngẫu nhiên từ `bang`, dài 0–`dai` mảnh. Hạt giống cố định nên lần nào chạy cũng như nhau. */
+export function* ngauNhien(bang: string | string[], so: number, dai = 9): Generator<string> {
+  const b = typeof bang === 'string' ? [...bang] : bang; let x = 2_463_534_242;
+  const r = (n: number) => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return (x >>> 0) % n; };
+  for (let i = 0; i < so; i++) yield Array.from({ length: r(dai + 1) }, () => b[r(b.length)]).join('');
+}

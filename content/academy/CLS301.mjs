@@ -44,8 +44,8 @@ const taiLieu = doc('cls301-0-0-tai-lieu', '📚 Course materials & references||
 <ol>
 <li><strong>Nghe ý chính (gist)</strong> — first pass: who is speaking, what is the topic, is the tone for/against.</li>
 <li><strong>Nghe chi tiết (detail)</strong> — second pass: catch the connectives (但是/所以/除了…以外) that carry the structure.</li>
-<li><strong>Nói lại tóm tắt (retell)</strong> — say the passage back in your own words, out loud.</li>
-<li><strong>Ứng dụng (apply)</strong> — reuse the same pattern in your own opinion, interview answer, or short speech.</li>
+<li><strong>Retell (Nói lại tóm tắt)</strong> — say the passage back in your own words, out loud.</li>
+<li><strong>Apply (Ứng dụng)</strong> — reuse the same pattern in your own opinion, interview answer, or short speech.</li>
 </ol></div>`,
     `<span class="eyebrow">CLS301 · Tài liệu</span>
 <h2>Kỹ năng Nghe - Nói tiếng Trung 3 — tài liệu &amp; lộ trình</h2>

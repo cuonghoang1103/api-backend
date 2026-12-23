@@ -9,11 +9,18 @@ Khuôn tệp nguồn:
   # Nhãn chặng | tên ngắn (≤ 28 ký tự)
   ## Tiêu đề bước | English title | hoc|thuc-hanh|kiem-tra|du-an | phút | (tuychon)
   vi: vì sao cần · y: ý chính ;; … · loi: lỗi hay gặp ;; … · lam: việc làm ngay · dat: đạt khi · hoi: câu tự kiểm ;; …
+  --chi <slug>: chỉ dựng một lộ trình, chèn vào tệp seed đang có, không đụng lộ trình khác.
+  Có `@gio_tuan 10` ⇒ thêm dòng thời lượng: phút tổng (học + làm), `ngan: phút | phần cần học` cho "đường ngắn" (thiếu ⇒ bước nằm ngoài đường ngắn).
+  soan: khoá trên web còn là khung ;; … (chỉ ghi chữ, không link) · nop: sản phẩm nộp · xong: xong chặng tự làm được gì ;; …
+  {BANG_CHANG} và {DUONG_NGAN} trong `vi:` được thay bằng bảng tính từ số phút.
+  Bản tiếng Anh: _nguon/_en/<slug>.txt cùng khuôn, cùng thứ tự bước (`# nhãn | tên ngắn`, `## tên`) ⇒ _en/<slug>.json + _en/_bai-doc/<slug>.json.
   hoc: ref ref … · nguon: Tên => url ;; … · duoc: học xong làm được gì · truoc: tiêu đề bước ;; … · du: biết khi nào là đủ (bước cuối chặng)
 ref: `khoá:4.3` (số bài) · `khoá:đuôi-slug` · `cl:track` · `cl:track/bài` · `sim:id` · `trang:/đường-dẫn=Tên` · `khoa:slug=Tên`
 Bài không có, còn khung hoặc quá mỏng ⇒ DỪNG, không ghi link chết. Tiêu đề bước là khoá giữ dấu "đã xong": đổi tiêu đề là mất dấu."""
 import collections, json, os, re, sys
 
+CHI = sys.argv[sys.argv.index('--chi') + 1] if '--chi' in sys.argv else None
+if CHI: i = sys.argv.index('--chi'); del sys.argv[i:i + 2]
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 web = {}
 for x in open(sys.argv[2], encoding='utf-8'):
@@ -35,7 +42,7 @@ dme=dme201c-digital-marketing-and-e-commerce exe1=experiential-entrepreneurship-
 lei=lei201-law-and-ethics-in-business-and-investment ite=ite304-law-and-ethics-in-digital-technology dpy=dpy391-data-security-and-privacy
 psf=psf201-personal-finance ssn=ssn302-negotiation smg=smg301-sales-management mda=mda301-marketing-data-analytics mmg=mmg301-marketing-management
 epl=epl201-ethics-privacy-legal-issues-in-imc ede=ede201c-uiux-design-for-e-commerce prf=programming-fundamentals pro=object-oriented-programming
-csd=data-structures-and-algorithms dbi=introduction-to-databases mad=discrete-mathematics solo=solo-product seo=seo-analytics'''.split())
+csd=data-structures-and-algorithms dbi=introduction-to-databases mad=discrete-mathematics solo=solo-product seo=seo-analytics py=python rag=rag-vector-search agt=ai-agents fa=fastapi pdl=privacy-data-law vjw=java-web-application-development asa=ai-study-assistant'''.split())
 so = collections.defaultdict(dict)
 for r, b in bai.items():
     m = re.match(r'^([A-ZĐ]{0,2}\.?\d+B?\.\d+)\b', b['vi'])
@@ -77,6 +84,41 @@ def ref(x):
     if b['academy']: o['academy'] = True; o['ma'] = (web.get(r) or b).get('ma')
     return o
 
+def gio(p, en=False):
+    if p < 60: return f'{p} minutes' if en else f'{p} phút'
+    h = f'{p / 60:.1f}'.removesuffix('.0'); return f'{h} hour' + ('' if h == '1' else 's') if en else h.replace('.', ',') + ' giờ'
+def tuan(p, g, en=False):
+    w = f'{p / 60 / g:.1f}'.removesuffix('.0'); return (f'{w} week' + ('' if w == '1' else 's')) if en else w.replace('.', ',') + ' tuần'
+CHU = {'vi': dict(vi='Vì sao cần', y='Ý chính', loi='Lỗi hay gặp', lam='Làm ngay', dat='Đạt khi', hoi='Tự kiểm tra', nop='Sản phẩm nộp', xong='Xong chặng này bạn tự làm được', du='Biết khi nào là đủ', tl='Thời lượng', dn='Đường ngắn', soan='Đang soạn trên web'),
+       'en': dict(vi='Why it matters', y='Key points', loi='Common mistakes', lam='Do it now', dat='Done when', hoi='Check yourself', nop='What you hand in', xong='After this stage you can', du='When it is enough', tl='Time', dn='Short route', soan='Still being written on this site')}
+def than(b, g, nn):
+    """Bài đọc của bước ở lộ trình có @gio_tuan (hai thứ tiếng cùng khuôn)."""
+    c, en = CHU[nn], nn == 'en'
+    ng = b.get('ngan', ''); np, _, nt = ng.partition('|')
+    md = [f"**{c['tl']}:** " + ((f"about {gio(b['phut'], en)} including practice" + (f", or {tuan(b['phut'], g, en)} at {g} hours a week" if b['phut'] >= 30 * g else '')) if en else (f"khoảng {gio(b['phut'])} kể cả thực hành" + (f", tức {tuan(b['phut'], g)} nếu học {g} giờ mỗi tuần" if b['phut'] >= 30 * g else ''))) + '. '
+          + f"**{c['dn']}:** " + ((f"{gio(int(np), en)}. {nt.strip()}" if ng else ('skip it for now and come back after you apply.' if en else 'bỏ qua lúc này, quay lại sau khi đã nộp đơn.')))]
+    if b.get('vi'): md.append(f"**{c['vi']}:** {b['vi']}")
+    for k in ('y', 'loi'):
+        if b.get(k): md.append(f'### {c[k]}\n\n' + '\n'.join('- ' + x for x in tach(b[k])))
+    md.append(f"### {c['lam']}\n\n{b['lam']}\n\n**{c['dat']}:** {b['dat']}")
+    if b.get('nop'): md.append(f"### {c['nop']}\n\n" + '\n'.join('- ' + x for x in tach(b['nop'])))
+    if b.get('xong'): md.append(f"### {c['xong']}\n\n" + '\n'.join('- ' + x for x in tach(b['xong'])))
+    md.append(f"### {c['hoi']}\n\n" + '\n'.join(f'{i}. {x}' for i, x in enumerate(tach(b['hoi']), 1)))
+    if b.get('luuy'): md.append(f"> {b['luuy']}")
+    if b.get('soan'): md.append(f"> **{c['soan']}:** " + ', '.join(tach(b['soan'])) + ('. Until those lessons are ready, use the lessons and sources listed with this step.' if en else '. Trong lúc chờ, học bằng các bài và nguồn gắn kèm bước này.'))
+    if b.get('du'): md.append(f"### {c['du']}\n\n{b['du']}")
+    return '\n\n'.join(md)
+def bang(rm, g, nn):
+    en = nn == 'en'; ph = lambda ds: sum(b['phut'] for b in ds if not b['tuy']); ng = lambda ds: sum(int(b['ngan'].partition('|')[0]) for b in ds if b.get('ngan'))
+    dong = [('| Stage | Full | Short |' if en else '| Chặng | Đủ | Ngắn |'), '|---|---|---|']; nop = []
+    tat = [b for c in rm['stages'] for b in c['b']]
+    for c in rm['stages']: dong.append(f"| {c['label']} | {gio(ph(c['b']), en)} | {gio(ng(c['b']), en)} |"); nop.append(f"- **{c['label']}**: {tach(c['b'][-1]['nop'])[0]}")
+    dong.append(f"| {'Total' if en else 'Tổng'} | {gio(ph(tat), en)}, {tuan(ph(tat), g, en)} | {gio(ng(tat), en)}, {tuan(ng(tat), g, en)} |")
+    dong += ['', 'What you hand in at each stage:' if en else 'Sản phẩm nộp của từng chặng:', ''] + nop
+    ds = []
+    for c in rm['stages']: ds += [f"- **{c['label']}**: {gio(ng(c['b']), en)}"] + [f"  - {b['t']}: {gio(int(b['ngan'].partition('|')[0]), en)}" for b in c['b'] if b.get('ngan')]
+    return '\n'.join(dong), '\n'.join(ds)
+
 tach = lambda s: [x.strip() for x in (s or '').split(';;') if x.strip()]
 khoa = lambda c, t: f'{c.strip()} › {t.strip()}'
 lots, mo_rong, tong_url = [], {}, []
@@ -84,7 +126,7 @@ D = os.path.join(R, 'content/roadmap/_nguon')
 # mo-rong/<slug>.txt: BỔ SUNG bước cho lộ trình kỹ thuật có sẵn (chặng trùng nhãn ⇒ nối thêm, nhãn mới ⇒ chặng mới); bài cũ giữ nguyên
 for f in sorted(os.listdir(D)) + sorted('mo-rong/' + x for x in os.listdir(os.path.join(D, 'mo-rong'))):
     them = f.startswith('mo-rong/')
-    if not f.endswith('.txt'): continue
+    if not f.endswith('.txt') or (CHI and f != CHI + '.txt'): continue
     rm, chang, b = {'stages': []}, None, None
     for ln in open(os.path.join(D, f), encoding='utf-8').read().split('\n'):
         if ln.startswith('//') or not ln.strip(): continue
@@ -95,8 +137,34 @@ for f in sorted(os.listdir(D)) + sorted('mo-rong/' + x for x in os.listdir(os.pa
             p = [x.strip() for x in ln[2:].split('|')]; chang = {'label': p[0], 'ngan': p[1], 'b': []}; rm['stages'].append(chang)
         else:
             k, _, v = ln.partition(':')
-            if k not in ('vi', 'y', 'loi', 'lam', 'dat', 'hoi', 'hoc', 'nguon', 'duoc', 'truoc', 'du', 'luuy'): raise SystemExit(f'{f}: dòng lạ: {ln[:80]}')
+            if k not in ('vi', 'y', 'loi', 'lam', 'dat', 'hoi', 'hoc', 'nguon', 'duoc', 'truoc', 'du', 'luuy', 'ngan', 'soan', 'nop', 'xong'): raise SystemExit(f'{f}: dòng lạ: {ln[:80]}')
             b[k] = v.strip()
+    g = int(rm['gio_tuan']) if rm.get('gio_tuan') else 0
+    if g:
+        eng, cs, bs = {'stages': []}, None, None; fe = os.path.join(D, '_en', f)
+        for ln in open(fe, encoding='utf-8').read().split('\n'):
+            if ln.startswith('//') or not ln.strip(): continue
+            if ln.startswith('@'): k, _, v = ln[1:].partition(' '); eng[k] = v.strip()
+            elif ln.startswith('## '): bs = {'t': ln[3:].strip()}; cs['b'].append(bs)
+            elif ln.startswith('# '): p = [x.strip() for x in ln[2:].split('|')]; cs = {'label': p[0], 'ngan': p[1], 'b': []}; eng['stages'].append(cs)
+            else: k, _, v = ln.partition(':'); bs[k] = v.strip()
+        if [len(c['b']) for c in eng['stages']] != [len(c['b']) for c in rm['stages']]: raise SystemExit(f"{f}: bản EN lệch số bước {[len(c['b']) for c in eng['stages']]} / {[len(c['b']) for c in rm['stages']]}")
+        enJ, enBai = {'_': {'ten': eng['title'], 'moTa': eng['mota']}, '_chang': {}}, {}
+        for cv, ce in zip(rm['stages'], eng['stages']):
+            enJ['_chang'][cv['label']] = {'ten': ce['label'], 'tenNgan': ce['ngan']}
+            if len(ce['ngan']) > 28: loi.append(f"{f} EN: tên ngắn dài quá: {ce['ngan']}")
+            for x, y in zip(cv['b'], ce['b']):
+                y.update(phut=x['phut'], tuy=x['tuy'])
+                for k in ('vi', 'y', 'loi', 'lam', 'dat', 'hoi', 'duoc', 'du', 'luuy', 'ngan', 'soan', 'nop', 'xong'):
+                    if bool(x.get(k)) != bool(y.get(k)): loi.append(f"{f} EN › {y['t']}: lệch trường {k}")
+                    elif k in ('y', 'loi', 'hoi', 'nop', 'xong') and len(tach(x.get(k))) != len(tach(y.get(k))): loi.append(f"{f} EN › {y['t']}: {k} {len(tach(x.get(k)))} ý / {len(tach(y.get(k)))} ý")
+                if x.get('ngan') and not re.match(r'^\d+ \|', y.get('ngan', '')): y['ngan'] = x['ngan'].partition('|')[0] + '| ' + y.get('ngan', '')
+        for r0, nn in ((rm, 'vi'), (eng, 'en')):
+            b1, b2 = bang(r0, g, nn)
+            for c in r0['stages']:
+                for b in c['b']: b['lam'] = b['lam'].replace('{BANG_CHANG}', '\n\n' + b1 + '\n\n').replace('{DUONG_NGAN}', '\n\n' + b2 + '\n\n'); b['lam'] = re.sub(r' *\n\n *(?=\S)', '\n\n', b['lam']).strip()
+        for cv, ce in zip(rm['stages'], eng['stages']):
+            for x, y in zip(cv['b'], ce['b']): enJ[khoa(cv['label'], x['t'])] = {'ten': y['t'], 'moTa': y['duoc']}; enBai[khoa(cv['label'], x['t'])] = than(y, g, 'en')
     noi, viTri = {'_chang': {c['label']: {'tenNgan': c['ngan']} for c in rm['stages']}}, {}
     seed = {'slug': rm['slug']} if them else {**{k: rm[k] for k in ('slug', 'title', 'type', 'icon', 'color')}, 'description': rm['mota']}
     seed['stages'] = []
@@ -117,7 +185,7 @@ for f in sorted(os.listdir(D)) + sorted('mo-rong/' + x for x in os.listdir(os.pa
             if b.get('luuy'): md.append(f"> {b['luuy']}")
             if b.get('du'): md.append(f"### Biết khi nào là đủ\n\n{b['du']}")
             if not ls: md.append('*Khoá trên web: chưa có bài riêng cho bước này. Học bằng nguồn ngoài bên dưới và việc làm ngay ở trên.*')
-            nd = {'body': '\n\n'.join(md)}
+            nd = {'body': than(b, g, 'vi') if g else '\n\n'.join(md)}
             if ls: nd['lessons'] = ls
             truoc = []
             for t in tach(b.get('truoc')):
@@ -142,8 +210,16 @@ for f in sorted(os.listdir(D)) + sorted('mo-rong/' + x for x in os.listdir(os.pa
     if not loi and them:
         P = os.path.join(R, f"content/roadmap/{seed['slug']}.json"); cu = json.load(open(P, encoding='utf-8'))
         noi = {**cu, **noi, '_chang': {**cu.get('_chang', {}), **noi['_chang']}}
+    if not loi and g:
+        json.dump(enJ, open(os.path.join(R, f"content/roadmap/_en/{seed['slug']}.json"), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        os.makedirs(os.path.join(R, 'content/roadmap/_en/_bai-doc'), exist_ok=True)
+        json.dump(enBai, open(os.path.join(R, f"content/roadmap/_en/_bai-doc/{seed['slug']}.json"), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     if not loi: json.dump(noi, open(os.path.join(R, f"content/roadmap/{seed['slug']}.json"), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 if loi: print('\n'.join('✗ ' + x for x in loi)); sys.exit(1)
+if CHI:
+    cu = open(os.path.join(R, 'src/services/roadmap.seed.dinh-huong.ts'), encoding='utf-8').read(); a, b = cu.index('DINH_HUONG: SeedRoadmap[] = ') + 27, cu.index(';\n\n/** Bước bổ sung')
+    c, d = cu.index("SeedRoadmap['stages']> = ") + 25, cu.rindex(';')
+    ds = json.loads(cu[a:b]); lots = [lots[0] if x['slug'] == CHI else x for x in ds] + ([] if any(x['slug'] == CHI for x in ds) else lots); mo_rong = json.loads(cu[c:d])
 ts = '/** SINH TỰ ĐỘNG bằng scripts/roadmap-dung-dinh-huong.py từ content/roadmap/_nguon/*.txt — đừng sửa tay. */\nimport type { SeedRoadmap } from \'./roadmap.seed.js\';\n\nexport const DINH_HUONG: SeedRoadmap[] = ' + json.dumps(lots, ensure_ascii=False, indent=1) + ';\n'
 ts += '\n/** Bước bổ sung cho lộ trình kỹ thuật có sẵn — nguồn: _nguon/mo-rong/<slug>.txt. */\nexport const MO_RONG_CHANG: Record<string, SeedRoadmap[\'stages\']> = ' + json.dumps(mo_rong, ensure_ascii=False, indent=1) + ';\n'
 open(os.path.join(R, 'src/services/roadmap.seed.dinh-huong.ts'), 'w', encoding='utf-8').write(ts)

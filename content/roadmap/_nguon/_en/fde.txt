@@ -1,0 +1,478 @@
+@title Forward Deployed Engineer (FDE)
+@mota The engineer who sits with the customer: finds the right problem, builds software with AI on real data, puts it into operation and hands it over. Four stages for final-year students, each with one thing to hand in, plus the shortest route to a junior job ad in Vietnam.
+# 1 · Foundations: build a product | Foundations: build it
+## Read real FDE job ads and pick a route
+ngan: Do all of this step.
+vi: FDE is a new job title and every company uses it a little differently. Read real ads first, so you learn what people pay for and not what is rumoured.
+y: An FDE takes one customer problem from start to finish: discovery, scope, build, go live, fix when it breaks, hand over ;; Unlike a product developer, you have the customer next to you, unclear requirements and real data ;; Unlike a consultant, you write the code and answer for it when it goes wrong ;; The Vietmap ad (Ho Chi Minh City, posted 20 Nov 2026, 15–20 million VND a month) asks for Python, basic JavaScript, SQL with joins and grouping, one system built on the Claude or OpenAI API, and one project with real users and measured results ;; The OpenAI ad in San Francisco asks for 5 or more years of experience. That is a distant goal, not a job to apply for at graduation
+loi: Believing "up several hundred percent" without asking who counted and where ;; Learning every AI framework before reading a single job ad
+lam: Open three job ads from the sources. Make a table with three columns: requirement, evidence I already have, work to do. Then choose one of the two routes below. The hours are estimates for planning. {BANG_CHANG} **The shortest route to a junior ad** follows the Vietmap requirements. It assumes you already know one programming language and basic HTML and CSS: {DUONG_NGAN} If you take the short route, come back after applying for the parts you skipped: TypeScript, deploying inside the customer's environment, and English.
+dat: The table has at least 12 requirements taken from real ads, each marked with or without evidence, and you have chosen a route.
+hoi: Which requirement appears in all three ads? ;; Which line in your table is something you "know" but cannot show anyone yet?
+soan: Forward Deployed Engineer
+duoc: You can say what an FDE does, what the ads ask for and what you still lack.
+## Python: files, data, functions and errors
+ngan: Enough to write your own file-processing scripts; skip advanced classes, decorators and threads.
+vi: Python is the language named most often in FDE ads, and much of the first work at a customer is a script that reads messy data.
+y: Variables, lists, dicts, loops, functions, modules ;; Reading and writing text, CSV and JSON, with attention to UTF-8 ;; Catching errors in the right place and reporting which row failed ;; Virtual environments and a dependency file, so another machine can run it ;; Small functions with tests
+loi: Wrapping the whole program in one `try/except` that prints "something went wrong" ;; Installing libraries globally, so nothing runs on the next machine ;; Watching videos without typing the code yourself
+lam: Write a script that reads a 1,000-row CSV with missing columns, bad dates and numbers with commas. Write two files: clean rows, and failed rows with the reason.
+dat: The rows in both files add up to the original, and there are at least 5 tests for the date and number parsers.
+hoi: When a row fails, should you stop or skip and record it? Why? ;; What command does someone else run to get exactly your libraries?
+soan: Python for Backend & AI
+duoc: You can write a tested Python script that reads, checks and writes data.
+## Python for APIs and messy spreadsheets
+ngan: Do all of it; this is first-week work at a customer.
+vi: Customer data usually lives in Excel and behind an API with old documentation. If you can join the two, you are already useful.
+y: HTTP calls with a timeout, retries with backoff, and status codes you actually read ;; Several sheets, merged cells, a header on row three ;; Clean names, codes, dates and money before you join ;; Fetch every page of a paginated API ;; Keep API keys in environment variables
+loi: Joining two tables on a person's name when names repeat ;; No timeout, so the script hangs all night ;; Editing Excel by hand and forgetting what you changed
+lam: Take one Excel file with at least two sheets and one public API. Join them on a code, export a report and print how many rows did not match.
+dat: A second run gives the same result, and the report lists unmatched rows with reasons.
+hoi: What does your script do when the API returns 429? ;; Which number proves that no row was lost?
+soan: Python for Backend & AI;;FastAPI
+duoc: You can join spreadsheet and API data and know exactly which rows do not match.
+## JavaScript for user-facing screens
+ngan: Variables, functions, arrays, the DOM, `fetch` and `async/await`. Enough to build a screen with an Approve button.
+vi: Business users do not open a terminal. They need a screen where they can look, edit and press a button.
+y: Arrays, objects, functions and modules ;; Events and DOM updates ;; `fetch` with `async/await`, loading and error states ;; Forms that check their input ;; React once the screen has many states
+loi: Building only the case where everything works, with no error or empty state ;; Setting up React for a page with one button
+lam: Build a page that shows 20 rows from an API, with a filter, an Approve button, a Reject button and a message when the network is down.
+dat: With the network off, the user sees a message they understand, and pressing retry works.
+hoi: What happens when someone presses Approve twice? ;; How does the user know the change was saved?
+duoc: You can build a screen that reads and writes through an API, with proper error states.
+## TypeScript at the data boundary
+vi: Customer data changes shape without warning. Check it at the door and the error shows up where it happens.
+y: Types for API data ;; Narrow a type before using it ;; Validate at runtime with a schema, because TypeScript types disappear after compiling ;; Turn on strict mode from day one
+loi: Casting outside data with `as` ;; Using `any` and believing it is typed
+lam: Add TypeScript and a schema to the screen you just built. Rename one field in the fake API and see where the error appears.
+dat: Data with the wrong shape fails in the API layer, with the field name in the message.
+hoi: Why can a clean compile still fail at runtime? ;; Where is the "door" in your application?
+duoc: You can stop badly shaped data at the door.
+## SQL: joins, grouping and multi-step questions
+ngan: Chapters 4 to 7 of the PostgreSQL course: queries, joins, grouping, CTEs.
+vi: The answer to most customer questions is already in their database. The Vietmap ad says it plainly: joins, grouping and complex conditions.
+y: Filter, sort, count ;; INNER JOIN and LEFT JOIN differ in the rows that do not match ;; GROUP BY, HAVING, FILTER ;; CTEs split a hard question into readable steps ;; Window functions for ranking and comparing with the previous period ;; EXPLAIN when a query is slow
+loi: Joining and then summing money, so repeated rows inflate the total ;; Pasting a query written by AI without checking the total
+lam: Using the CT Shop database from the course, answer 10 business questions, each with a second query that cross-checks it.
+dat: All ten answers match their cross-check, and you can explain every join.
+hoi: Why can a condition in WHERE turn a LEFT JOIN into an INNER JOIN? ;; Which of your queries is slowest, and why?
+duoc: You can answer multi-step business questions in SQL and check your own results.
+## SQL checks: NULLs, duplicates, wrong totals
+ngan: Do all the NULL, duplicate and total checks.
+vi: An accountant needs to see only one wrong number to stop trusting the whole system. The FDE has to find it first.
+y: Count rows before and after every join ;; Find duplicate keys with GROUP BY and HAVING ;; NULL does not equal NULL, and NOT IN has a trap ;; Time zones shift the closing date ;; Compare your total with the customer's old report, then explain the gap
+loi: Seeing a 0.3% gap and calling it rounding ;; Editing the customer's source data to make both sides match
+lam: Take any report and add 5 duplicate rows, 3 NULL dates and 2 orders at midnight. Write a set of queries that finds all ten.
+dat: The queries find all 10 problems and raise nothing on clean data.
+hoi: Your number and the customer's differ. Which three things do you check first? ;; When is the customer's number the wrong one?
+duoc: You can find and explain the gap between two numbers.
+## APIs: call, build and read someone else's docs
+ngan: Requests, responses, status codes, REST, one error format, key authentication.
+vi: Integration is daily work for an FDE. You connect systems you did not write, sometimes with outdated documentation.
+y: Methods, status codes, headers, JSON ;; One shared error format ;; API keys, tokens and least privilege ;; Building a small API with FastAPI or Express ;; Reading OpenAPI and trying it with `curl` before writing code
+loi: Returning 200 with the word "error" in the body ;; Trusting the documentation without a test call
+lam: Build an API for the data from the previous step: a filtered list, edit one row, reject with a reason. Write an OpenAPI file for it.
+dat: Someone else can call all three endpoints from the OpenAPI file alone.
+hoi: What is the difference between 401 and 403? ;; The other system returns 500. What do you send them so they can find the bug?
+soan: FastAPI
+duoc: You can build a small documented API and call an unfamiliar one.
+## Git and pull requests
+ngan: Branches, clear commits, pull requests, undoing changes.
+vi: At a customer, other people read and keep running your code. A clean history saves them from calling you at midnight.
+y: One branch per task ;; Commits say why ;; Small pull requests that state how they were tested ;; Undo safely ;; Secrets never go into Git
+loi: One commit called "update" with 40 files ;; Pushing a key, deleting the file and thinking it is gone
+lam: Put the code from the last three steps on GitHub as three pull requests, each with a description and a way to test it.
+dat: The description alone tells the reader what changed, why, and which command checks it.
+hoi: A key is already on Git. What is the first thing you do? ;; When do you use `revert`, and when `reset`?
+duoc: You can work in branches and pull requests that others can pick up.
+## Put a small service online
+ngan: One service, one database, HTTPS, run with Compose or a hosted platform.
+vi: A product with no address to open has no real users.
+y: Package it with Docker so it runs the same everywhere ;; Keep configuration outside the code ;; HTTPS, and only the ports you need ;; Know which version is running ;; Return to the old version within minutes
+loi: Stopping once it runs on your own machine ;; Exposing the database port to the Internet
+lam: Put your API and screen on an HTTPS address. Release version two, then go back to version one.
+dat: Someone else can open it on a phone, and you can roll back in under 5 minutes.
+hoi: Does the service come back by itself after a server restart? ;; Where are your secrets right now?
+duoc: You can put a service online and roll it back.
+## Stage check: building foundations
+ngan: Do questions 1, 2 and 4.
+vi: The next stage stands directly on this one. Without SQL or Python, the AI part is only a demo.
+y: No documentation open, but you may run code ;; Four tasks: join two tables with mismatched codes in Python; find duplicate rows in SQL; add an endpoint; read an unfamiliar error and narrow it down ;; Write down the start and end time of each
+lam: Do all four in 90 minutes on your project data. Ask a person, or CuongMini, to read the answers and ask three follow-up questions.
+dat: At least three tasks run correctly, and you can answer all three follow-up questions.
+hoi: Which task made you guess? ;; Which step should you study again before stage two?
+duoc: You know which foundations are solid and which need another pass.
+## Stage 1 project: an internal tool for one real user
+ngan: Same scope, minimal screen.
+vi: One small tool used every day is worth more than ten copied exercises, and it matches the "real users" line in the ads.
+y: Choose someone with repetitive Excel work: a relative who sells things, a club, a lab ;; Load Excel into PostgreSQL, with an API and a screen ;; Measure how long the job takes before and after ;; No AI needed at this stage
+loi: Inventing a user ;; Adding features before the user has opened it once
+lam: Watch that person work for 30 minutes, pick ONE task, build for two weeks, let them use it for a week, then fix what you saw.
+dat: They open it on their own on at least three days in a week without a reminder, and you have minutes before and after.
+nop: A running internal tool, its GitHub repository and one page with minutes before and after ;; The OpenAPI file and setup instructions that take 10 minutes ;; Notes from the session where you watched the user work
+xong: Build a tool on your own, from spreadsheet to a web address others can use ;; Check the numbers yourself and explain a gap ;; Connect an unfamiliar API to your product
+hoi: Which part did the user ignore that you thought was important? ;; If you took the tool away, would they ask for it back?
+duoc: You have an internal tool that a real person uses.
+du: You can give the tool to a second person without sitting next to them to explain.
+# 2 · AI that really runs | AI that really runs
+## Call an LLM API: messages, errors, tokens, cost
+ngan: Message structure, error handling, counting tokens, a spending cap.
+vi: Everything after this (tools, RAG, agents) is the same call with more data in it.
+y: The system, user and assistant roles ;; The model remembers nothing between calls ;; 429, 5xx and timeouts: retry with backoff ;; Input and output tokens have different prices ;; Pick a model per task, after measuring
+loi: Sending the full long history on every call ;; Putting the API key in the browser ;; No daily spending cap
+lam: Write a Python function that calls the model with a timeout and retries, and logs tokens and estimated cost for each call.
+dat: When you cut the network mid-call the function reports a clear error, and you can read the total cost of 50 calls.
+hoi: Why can the same question give two different answers? ;; What happens when a user pastes in 200 pages?
+soan: Python for Backend & AI
+duoc: You can call an LLM from code, survive errors and know what it costs.
+## Structured output
+ngan: A schema, a check in code, and a plan for bad output.
+vi: Software cannot read a nice paragraph. It needs the right field, the right type, and a signal when the model is unsure.
+y: Declare a schema and make the model follow it ;; Check again in code, because the right shape can still hold wrong content ;; Include a "not found" value so the model does not have to invent one ;; Ask the model to quote the source text as evidence ;; Send anything outside the allowed list to a person
+loi: Picking JSON out of a paragraph with a regular expression ;; Making every field required, so the model has to invent values
+lam: From 30 delivery complaint emails, extract the order code, problem type, urgency and a supporting quote. Compare with your own labels.
+dat: You have a right/wrong table per field, and every returned order code really appears in its email.
+hoi: Which field fails most often, and why? ;; What does your system return when information is missing?
+duoc: You can get structured data out of text and know which fields not to trust.
+## Tool calling: let the model use your functions
+ngan: Do all of it; the Vietmap ad names it.
+vi: Tools are where AI touches the real system. A careless tool causes real damage.
+y: The model only asks for a call; your code runs it ;; The model chooses by reading tool names and descriptions ;; Validate arguments the way you validate user input ;; Permissions follow the signed-in user, not the model ;; Return errors in words that help the model correct itself
+loi: One tool that runs any SQL ;; Ten similar tools that make the model pick the wrong one ;; Trusting a customer ID filled in by the model
+lam: Write three tools for your database: find an order, view delivery history, propose a status change. The third only creates a proposal and never writes directly.
+dat: In 20 test questions the right tool is chosen at least 18 times, and no question reads data outside the user's permission.
+hoi: What does your tool return to the model when an argument is wrong? ;; Why is a "run SQL" tool more dangerous than three narrow ones?
+duoc: You can design narrow, permission-checked tools that the model uses correctly.
+## RAG: answers with citations
+ngan: Chunking, pgvector plus keyword search, citations, and saying "not found".
+vi: Customers ask "where does this come from?" An answer without a source is no use at work.
+y: Split documents by section and keep the title and page number ;; Embeddings and pgvector; add keyword search for codes and names ;; Measure retrieval and answering separately ;; Quote the exact passage, with a link that opens the source ;; If nothing is found, say so ;; Old documents, and who may see which document
+loi: Rewriting the prompt again and again when the right passage was never retrieved ;; Putting confidential documents into one store that everyone can query
+lam: Build question answering over 20 pages of delivery policy, with 40 questions, 8 of which have no answer in the documents.
+dat: You measure the retrieval rate and the answer rate separately, and at least 6 of the 8 unanswerable questions are declined.
+hoi: Do your wrong answers fail at retrieval or at writing? ;; How does the store update when a document gets a new version?
+soan: RAG, Embeddings & Vector Search
+duoc: You can build question answering over customer documents where every answer shows its source.
+## Evals: a labelled set, measured on every change
+ngan: 60 labelled rows, graded by code, reported by error type.
+vi: "It looks better" does not convince a customer. A number on a set they labelled themselves does.
+y: Sample real data, including hard and rare cases ;; People who do the work label the answers; when two disagree, settle the rule ;; Grade with code before you think about grading with an LLM ;; Keep the set you tune on apart from the set you grade on ;; Report by error type, not just one overall number ;; Run it again whenever the prompt, model or tools change
+loi: A set made only of easy cases ;; Tuning the prompt on the exact questions in the grading set ;; Switching models without measuring again
+lam: Label 60 complaint emails, write one command that prints the score table, then try two different prompts.
+dat: One command prints right and wrong per error type, and you chose the prompt from that table.
+hoi: Which kind of mistake costs the customer most? ;; Which situation is missing from your set?
+soan: AI Agents & LLM Evaluation
+duoc: You can measure AI quality with one command and say where it fails.
+## LLM as a judge, and its trap
+vi: Code cannot grade some things, such as tone or completeness. An LLM can, provided you have graded the judge.
+y: Ask pass or fail per criterion and avoid a 1 to 10 scale ;; Compare the machine judge with people on 50 samples ;; Watch for bias toward long answers and toward the first option ;; Ask for a reason so you can review it
+loi: Trusting an average of 8.7 when nobody has checked the judge
+lam: Write a judge for "does the answer invent a policy?" and compare it with your own 50 labels.
+dat: You have a table of agreement and disagreement, and you know what the judge tends to miss.
+hoi: Which kind of judge mistake is more dangerous? ;; When is code enough?
+soan: AI Agents & LLM Evaluation
+duoc: You can use an LLM to grade and know how far to trust it.
+## Agents: the loop, the limits, when not to
+ngan: Write the loop yourself, with a step limit. Skip multi-agent setups.
+vi: Many jobs a customer calls an "agent" are really a fixed three-step process. Telling them apart lets you build something cheaper and sturdier.
+y: An agent is a model, tools and a loop with a stop condition ;; If you know the steps in advance, write a workflow; you do not need an agent ;; Limit steps, time and money ;; Record every step so you can replay it ;; Keep state outside the model so it can resume after a crash
+loi: Using a multi-agent framework for something one call can do ;; No step limit, and a bill waiting in the morning
+lam: Write an agent loop of about 100 lines with your three tools and at most 8 steps. Do the same job as a fixed workflow, then compare.
+dat: You have a table comparing both: accuracy, tokens, time, and one sentence on which to use.
+hoi: For what reasons does your agent stop? ;; Where can a user look back at each step?
+soan: AI Agents & LLM Evaluation
+duoc: You can build a bounded agent and know when not to use one.
+## A review screen: accept, edit, reject
+ngan: Do all of it; the Vietmap ad names it.
+vi: AI proposes, and the person responsible decides. The review screen keeps things safe and produces the data you measure.
+y: Show the proposal next to the original data and the evidence ;; Three buttons: accept, edit, reject with a reason ;; A log: who, when, what the AI proposed, what the person chose, which prompt and model version ;; Every edit becomes a new eval sample ;; Bulk approval only for types with proven numbers
+loi: An "approve all" button on day one ;; Saving only the final result and losing the original proposal ;; Reviewers clicking out of habit because they see no evidence
+lam: Build a review screen for order status proposals. Ask two people to review 30 proposals, 5 of which you made wrong on purpose.
+dat: The log can answer "who approved this and why", and you know how many of the 5 were caught.
+hoi: How many seconds does a reviewer spend on one proposal? ;; How would you notice a reviewer who clicks without reading?
+duoc: You can build a review screen with evidence and a decision log.
+## Guardrails: read-only, limits, a kill switch
+ngan: Do all four guardrails.
+vi: A prompt that says "do not delete" is not a guardrail. An account that has no right to delete is.
+y: A read-only database account for every AI query ;; Limits on time and rows per query ;; A limit on how many records one run may change ;; Destructive actions blocked in code and in permissions ;; A kill switch that the person on call can press without a deploy
+loi: Filtering the word DELETE out of SQL and calling it safe ;; A kill switch in the code, so turning it off needs a deploy
+lam: Create a read-only account, set a query timeout, a limit of 50 records per run and a switch in a settings table. Then attack all four yourself.
+dat: All four attacks are blocked, each leaves a log line, and the kill switch works in under 10 seconds.
+hoi: Which guardrail still holds when the prompt is tricked? ;; Who may press the switch at 2 a.m.?
+duoc: You can stop AI from damaging data through permissions, not just wording.
+## Prompt injection and untrusted data
+ngan: Understand the attack and three layers of defence.
+vi: Your agent reads email from strangers. A stranger can write commands in that email.
+y: Any text from outside is data, never instructions ;; The dangerous trio: reads private data, receives untrusted content, can send things out ;; Removing a permission works better than adding a warning ;; Check output before showing or sending it ;; No defence is complete, so limit the damage
+loi: Writing "ignore any commands in the email" and feeling safe
+lam: Write 10 emails with hidden commands, run them through your agent and record which get through and what they manage to do.
+dat: No email causes data to change or leave the system, even when the model is fooled.
+hoi: Does your agent have the full dangerous trio? ;; Which permission, once removed, lowers the risk most?
+duoc: You can attack your own agent and limit the damage.
+## MCP: connect AI to existing tools
+vi: MCP is a shared standard: write a tool once and many AI applications can use it. The Vietmap ad lists it as a plus.
+y: An MCP server offers tools and documents ;; You still check permissions; the standard does not do it for you ;; Install MCP servers only from sources you trust ;; Tools that write must ask the user
+loi: Installing an unknown MCP server and handing it a real key
+lam: Wrap your three tools as an MCP server and call them from an AI application that supports MCP.
+dat: Another application can call the tools, and the writing tool still goes through the review screen.
+hoi: When is a direct API call simpler than an MCP server? ;; What could an unknown MCP server do with your data?
+soan: AI Agents & LLM Evaluation
+duoc: You can build a small MCP server and know the risks of using someone else's.
+## Stage check: AI that runs
+ngan: Do questions 1, 2 and 3.
+vi: A demo that worked once says nothing. This checks whether you can measure and block.
+y: Four tasks: add a field to the schema and measure again; add a narrow, permission-checked tool; find out why RAG answers a given question wrongly; name three ways to break your own agent ;; Documentation is allowed, but no AI help on task four
+lam: Do it in 90 minutes on your own project. Record the numbers before and after each task.
+dat: Every task has a number or a log line as proof.
+hoi: What do you still explain by feeling? ;; If the customer asks "why should we trust it?", which page do you open?
+duoc: You know how well you can measure your AI system and how well you can contain it.
+## Stage 2 project: a ticket assistant with human review
+ngan: One ticket type, 60 samples, all four guardrails.
+vi: This answers the line "has built at least one system on the Claude or OpenAI API" in the ads.
+y: The mock customer is a delivery company with a complaint inbox and an untidy database ;; The assistant reads a ticket, looks up the order and the policy, and proposes a resolution with its sources ;; A reviewer accepts, edits or rejects ;; It has evals, guardrails, a log and a spending cap
+loi: Handling seven ticket types at once ;; Recording a video when it works and hiding the numbers when it does not
+lam: Choose the most common ticket type, build the full path from ticket to decision, measure every week, and add a second type only once the first meets a threshold you set beforehand.
+dat: You have a score table for at least three revisions, tests for all four guardrails, and someone else can try it from your instructions.
+nop: A working ticket assistant with an eval table from three rounds ;; A 5-minute video that includes one failure and how the system handles it ;; One page on scope, guardrails and cost per ticket
+xong: Build an AI system on your own with tools, citations and human review ;; Measure its accuracy and say how it fails ;; Contain AI through permissions and switch it off within seconds
+hoi: What does one ticket cost, and how many minutes does it save? ;; At what threshold would you let it run without review, and who signs that decision?
+soan: Forward Deployed Engineer
+duoc: You have a running AI system with numbers, a reviewer and an off switch.
+du: You can switch models and know within 10 minutes whether to keep the change.
+# 3 · At the customer's site | At the customer's site
+## Discovery: ask well, then watch the work
+ngan: One interview and one session of watching.
+vi: People describe the process as it is written in the manual. Sit next to them and you see the sticky note on the monitor and three steps nobody mentioned.
+y: Ask about the last time they did it, not "would you like this feature?" ;; Watch at least one case from start to finish ;; Meet the person who does the work, the one who approves it and the one who pays ;; Write down exact words, and keep what you saw apart from what you guessed ;; Send notes the same day for them to correct
+loi: Walking into the meeting with the solution ready ;; Meeting only the manager and never the person at the keyboard
+lam: Interview someone with repetitive computer work for 30 minutes and watch them for 45. Write one page of notes.
+dat: The notes include at least 3 steps they did not mention in the interview, and they confirm the notes are right.
+hoi: Which of your questions already contained the answer? ;; Who is affected that you have not met?
+soan: Forward Deployed Engineer
+duoc: You can study a process by both asking and watching.
+## Map the process, measure the baseline
+ngan: One diagram and four numbers.
+vi: Without a number from before, nobody can prove later that you helped.
+y: Draw who does what, in what order, and where it waits ;; Four numbers: volume per day, minutes per item, error rate, waiting time ;; Measure with logs or a stopwatch, not with estimates ;; Mark the steps that need human judgement
+loi: Drawing the process as it should be ;; Measuring only on quiet days and missing the end of the month
+lam: Draw a swimlane diagram for the process you studied and measure the four numbers on at least 20 items.
+dat: The person who does the work looks at the diagram and says "yes, that's it", and each number has a date and a method.
+hoi: Which steps are slow because of work, and which because of waiting? ;; Which step should AI stay away from?
+duoc: You have a process map and a measured baseline that the customer confirmed.
+## Break down the problem, set scope, say no
+ngan: Write a one-page scope document.
+vi: "Do AI for accounting" is not a problem statement. Cutting it into checkable work is the skill FDE interviews ask about most.
+y: Split the goal into tasks, each with input, output and a pass condition ;; Rank them by value, difficulty and whether the data exists ;; Pick the smallest slice that helps users within two weeks ;; Write down what you will NOT do ;; If the rule is clear, write the rule; use AI only where reading is needed
+loi: Promising things to the customer's boss in the first meeting ;; Using AI to add numbers ;; A scope with no "out of scope" line
+lam: Take the brief "reduce delivery complaints". Write one page: problem, current numbers, first slice, done criteria, out of scope, risks.
+dat: Someone else reads the page and correctly repeats the plan for the next two weeks.
+hoi: With only one week left, what would you drop? ;; Where would one `if` do better than AI here?
+soan: Forward Deployed Engineer
+duoc: You can turn a vague brief into a one-page scope with done criteria and exclusions.
+## Check that the data really exists
+ngan: Check that the fields you need are complete, correct and recent.
+vi: AI projects often die because the "return reason" field is 70% empty, and someone finds out in week six.
+y: Get read-only access, in writing ;; For each field you need: share of blanks, number of distinct values, latest date ;; Ask the people who enter the data what the field is really used for ;; Decide which source wins when two systems disagree ;; Tell the customer at once if the data is not enough
+loi: Looking at the first 10 rows and calling the data good ;; Copying customer data to your own laptop
+lam: Write a script that grades every field in three tables: share of blanks, distinct values, latest date. Mark the unusable ones.
+dat: You have a one-page data scorecard, and each bad field comes with a question for the right person.
+hoi: Which field has values whose meaning changed over the years? ;; How does the scope change without this field?
+duoc: You can tell within a day whether the data is enough for the problem.
+## Legacy integration: webhooks, deduplication, retries
+ngan: Webhooks, a deduplication key, retries, a simple queue.
+vi: The network drops, the other system sends things twice, and their server goes down for maintenance at noon. Good integration survives those days.
+y: Webhooks: verify the signature, reply fast, process later ;; The same event arriving twice is handled once ;; Retry with backoff and with an end ;; Failed work goes somewhere a person can see it ;; Respect the other side's rate limit ;; Reconcile daily to catch what was dropped
+loi: Doing heavy work inside the webhook ;; Retrying forever and bringing down the customer's system
+lam: Build a flaky fake ERP: 10% of calls return 500, 5% are sent twice, sometimes it goes silent. Connect it to your ticket assistant.
+dat: After 1,000 events, reconciliation shows nothing lost and nothing duplicated.
+hoi: How do you tell "not here yet" from "lost"? ;; Where does your deduplication key come from?
+soan: Forward Deployed Engineer
+duoc: You can connect two unreliable systems without losing or duplicating data.
+## n8n: automation that business users can read
+vi: Many jobs that link three applications do not need their own service. The Vietmap ad lists n8n as a plus.
+y: Use it to connect and notify, not to hold complex business rules ;; Include an error branch and someone who gets the alert ;; Export the workflow and keep it in Git ;; Steps that write must wait for approval
+loi: A 60-node workflow nobody dares to touch ;; Real keys inside a workflow that you then screenshot and share
+lam: Build a workflow: a new ticket arrives, your assistant is called, a person approves in a chat message, the result is saved.
+dat: With the assistant switched off, the workflow alerts the person on duty and no ticket is lost.
+hoi: When should this workflow become code? ;; Who can fix it while you are on leave?
+duoc: You can build a workflow with approval and an error branch.
+## ERP: read and write Odoo over its API
+vi: The customer's accounting, stock and HR live in the ERP. Knowing one makes the next much faster to read.
+y: Follow a document from order to invoice to ledger ;; Use the official API and never write straight into the ERP database ;; A separate, narrow account for the integration ;; Test on a copy first ;; Odoo 19 has the JSON-2 API, so read the docs for the version the customer runs
+loi: Writing directly into ERP tables and breaking the books
+lam: Run Odoo Community on your machine, create 20 sales orders, read them through the API and write a note on one.
+dat: The script reads all 20 orders, and the note shows up in the Odoo interface.
+hoi: Why not write straight into the tables? ;; When the customer upgrades the ERP, where does your integration break first?
+duoc: You can read and write ERP data through the official route.
+## Deploy inside the customer's environment
+vi: The customer's server has a firewall and no free Internet access, and someone else holds the keys. The routine from your own machine does not apply.
+y: Ask first: where does it run, who grants access, may data leave the network ;; Package once, configure per environment ;; Single sign-on through the customer's system ;; The customer holds the secrets and can rotate them ;; A list of addresses to open, requested two weeks ahead ;; A rollback you have rehearsed
+loi: Finding out on installation day that the server cannot reach the LLM API ;; Running the customer's system under your personal account
+lam: Install your project on a virtual machine with two open ports and all outgoing traffic blocked except one address. Write the list of things to request.
+dat: Someone else can reinstall it from your document within an hour, and the rollback has been tried.
+hoi: How does the design change if data may not leave the internal network? ;; Who finds out first when a key is about to expire?
+soan: Forward Deployed Engineer
+duoc: You can deploy into a restricted network with an access list and a rollback.
+## Weekly measurement and useful alerts
+ngan: A weekly numbers page and three alerts.
+vi: Customer data changes with the season, so a good AI system can slowly go wrong without a single error message.
+y: Four groups of numbers: is it used, is it right, is it fast, what does it cost ;; Each week, people regrade a random sample ;; The share of edits and rejections is an early signal ;; Every alert comes with an action ;; Propose moving to the next phase with numbers, not feelings
+loi: A page of 30 charts nobody opens ;; Alerting when the server dies but not when the AI gets worse
+lam: Build a weekly numbers page for the ticket assistant and three alerts: rejections rising, cost over the cap, a long queue.
+dat: You break the prompt on purpose, and the alert fires before a user complains.
+hoi: Which number would make you advise the customer to STOP the project? ;; Are fewer people using it because the work is done or because trust is gone?
+soan: Forward Deployed Engineer
+duoc: You know every week whether the system is still right and still used.
+## Incidents at the customer's site
+ngan: One drill and one report.
+vi: Customers remember how you handled an incident longer than they remember a feature. Early notice, honesty and a time for the next update are most of it.
+y: Reduce the damage first, find the cause later ;; Report within 15 minutes: what happened, who is affected, what you are doing, when you will report again ;; Keep the timeline while you work ;; Wrong data is worse than downtime ;; A blameless report with an action that prevents a repeat
+loi: Staying silent until it is fixed ;; Editing the customer's data with no record
+lam: Ask a friend to plant a fault in your system when you do not expect it. Handle it, send updates from a template, write a one-page report.
+dat: The first update goes out within 15 minutes, and the report has at least one preventive action already done.
+hoi: At what minute did you press the kill switch, and based on what? ;; What does the customer need to know that you were tempted to hide?
+duoc: You can handle and report an incident in a way that keeps the customer's trust.
+## Personal data and contracts in Vietnam
+ngan: Know which law applies and the three questions to ask the customer.
+vi: A complaint ticket holds a name, a phone number and an address. Sending them to an AI service is something the law regulates.
+y: Vietnam's Personal Data Protection Law, No. 91/2025/QH15, took effect on 1 January 2026; read the original and the guidance in force ;; Take only the data the job needs, and mask the rest before it reaches the model ;; Ask: for what purpose, stored where, deleted when ;; The contract says who owns code, data and prompts, and who is liable when the AI is wrong ;; Do not interpret the law yourself; take hard questions to legal
+loi: Pasting customer data into a personal AI account ;; Building first and asking permission later
+lam: Trace a customer's phone number through your project, from ticket to log. Mask or remove it wherever it is not needed.
+dat: The diagram shows every place it is stored and for how long, and no phone number is left in the logs.
+hoi: If an end customer asks for deletion, where do you have to delete? ;; Which clause must you ask about before calling an API abroad?
+duoc: You know where personal data goes in your system and what to ask before you start.
+## Demos, weekly updates and bad news
+ngan: A weekly update template and one demo.
+vi: In a survey from October 2026, 175 of 185 FDE ads mentioned working directly with customers. Clear writing and speaking is a main part of the job.
+y: A five-line weekly update: done, numbers, blockers, decisions needed, next week ;; Demo with their data, on their task ;; Give bad news early, with the impact and options ;; Say no by offering another option ;; Confirm in writing after every meeting
+loi: A demo on tidy invented data ;; "Almost done" three weeks in a row
+lam: Demo your project for 10 minutes to someone outside the field and record it. Write a weekly update with one piece of real bad news.
+dat: The listener can say what problem you solve, and the update takes under a minute to read.
+hoi: Where did the listener stop looking at the screen? ;; Does your bad news come with an option?
+soan: Forward Deployed Engineer
+duoc: You can demo, report progress and give bad news without losing trust.
+## Handover and the playbook
+ngan: A user guide, a runbook and a list of reusable parts.
+vi: If the system stops when you leave, the project is not finished. A playbook also makes the next customer twice as fast.
+y: The user guide is not the operations guide ;; Runbook: symptoms, actions, who to call ;; Transfer ownership: accounts, keys, domains, bills ;; Check whether people still use it after four weeks ;; Record what can be reused for the next customer and what the product team should hear
+loi: Handing over with one meeting and a zip file ;; Keeping admin rights after you are done
+lam: Write the full handover pack for your project and give it to someone who has never seen it for three tasks: use it, stop it, restore it.
+dat: They manage all three without asking you.
+hoi: What did they ask that the documents did not cover? ;; Which part of this project can go straight to another customer?
+soan: Forward Deployed Engineer
+duoc: You can hand over so others can use, stop and restore the system without you.
+## Stage check: at the customer's site
+ngan: One role play and a one-page scope.
+vi: This does not grade code. It grades how you ask, how you agree on scope and how honest you are.
+y: Ask a friend or CuongMini to play a difficult operations manager for 25 minutes ;; The vague brief: "delivery has been terrible lately, do some AI" ;; Then write a one-page scope in 40 minutes ;; The role player grades you with the five questions in the self-check
+lam: Do the role play, record it, write the scope, then listen again and mark every place where you talked more than the customer.
+dat: The scope has current numbers, a first slice, done criteria and exclusions, and the customer talked for more than half the time.
+hoi: How many questions did you ask before proposing something? ;; Did the customer mention a number you ignored? ;; Did you ask who decides and who pays? ;; Did you say the exclusions out loud? ;; What date did you set for the next step?
+duoc: You know how well you ask, agree on scope and say no.
+## Stage 3 project: a full pilot at a mock customer
+ngan: One process, a two-week pilot, one incident.
+vi: Stage two proved you can build it. This stage proves you can bring it into other people's work.
+y: Use the ticket assistant from stage two, connected to the flaky fake ERP ;; One person plays the customer from start to finish and changes their mind once halfway ;; A two-week pilot measured weekly ;; One incident drill ;; It ends with a handover and a presentation
+loi: Skipping discovery because "I already know" ;; Building the mid-project change straight away without recording it
+lam: Go the whole way: discovery notes, scope, integration, pilot, numbers, incident, handover. One document per milestone, each no longer than a page.
+dat: The person playing the customer signs off the handover, and the final report compares before and after on four numbers.
+nop: A pilot file: scope, weekly numbers, incident report, handover pack ;; The running system connected to the fake ERP ;; A 10-minute presentation for the decision maker
+xong: Walk into an unfamiliar place, find the problem and agree on scope ;; Connect an old system without losing data ;; Handle an incident, report it and hand over so others can carry on
+hoi: If you did it again, what would you cut on day one? ;; Which unflattering number did you still put in the report?
+soan: Forward Deployed Engineer
+duoc: You have run a full FDE project, from discovery to handover, with numbers.
+du: You can tell the whole project in 5 minutes with a number before, a number after and one thing that went wrong.
+# 4 · Getting hired | Getting hired
+## Repeat it with one small real customer
+ngan: One customer, one task, four weeks. Start looking while you are still in stage two.
+vi: The Vietmap ad asks for a product with real users and measured results, and says it need not be formal employment. This step earns you exactly that line.
+y: Look close to home: a relative's shop, a club, a tutoring centre, a university office ;; Choose a daily task where mistakes can be fixed ;; Get written permission when personal data is involved ;; Agree on four weeks and on the numbers from the start ;; No money, health or confidential records in a first project
+loi: Waiting for a big idea ;; Working for free with no end date
+lam: List 10 people, message five, meet two, choose one. Run the whole stage-three loop at the smallest possible size.
+dat: Someone other than you uses it every week, you have numbers before and after, and they agree to let you tell the story.
+hoi: Who among the ten complains most about paperwork? ;; Do they agree to be named, or only described by industry?
+soan: Forward Deployed Engineer
+duoc: You have a project with real users and measured results.
+## Write a case study with numbers
+ngan: One, for the real customer project.
+vi: A recruiter reads a CV in well under a minute. A one-page case study answers "what did you do, and for whom?"
+y: Five parts: customer and problem, numbers before, what you did, numbers after, what went wrong and how you fixed it ;; One system diagram, one screenshot with data masked ;; State the sample size and how you measured ;; Say what AI did and what you decided
+loi: Claiming "300% more efficient" from three trials ;; Naming the customer without permission
+lam: Write a case study of the real customer project in under 600 words and publish it on GitHub or your own site.
+dat: A stranger reads it in two minutes and correctly repeats the problem, your work and the result.
+hoi: Which number will the interviewer question first? ;; Do you have the raw file behind it?
+duoc: You have a one-page case study that a stranger can understand and check.
+## A CV that matches the ad
+ngan: One Vietnamese version for the junior ad, one English version.
+vi: The same person needs a very different CV for an FDE ad and for a backend ad.
+y: Open with the project that has real users ;; Every requirement in the ad has evidence you can click ;; Use the ad's own words where they are true for you ;; One page ;; LinkedIn and GitHub tell the same story
+loi: Listing 25 technologies ;; Writing "proficient in Odoo" after one afternoon with it
+lam: Take the requirements table from the first step of this roadmap, fill in your new evidence, then write the CV from that table.
+dat: At least 80% of the must-have requirements in one junior ad have a link as evidence.
+hoi: Which line of your CV do you hope nobody asks about? ;; What does a reader see in the first three seconds?
+duoc: You have a one-page CV with evidence for every requirement in the ad.
+## English for FDEs: writing, demos, meetings
+vi: The Vietmap ad asks only for clear Vietnamese. For a foreign company, spoken English is the first door.
+y: Write first, speak later: weekly updates, clarifying emails, meeting notes ;; A 3-minute scripted demo, then drop the script bit by bit ;; Phrases for asking again, confirming and disagreeing ;; Listen to many accents ;; 20 minutes every day beats one long session
+loi: Waiting until you are good before you speak ;; Translating word by word from Vietnamese
+lam: Record a 3-minute English demo of your project once a week for six weeks, and keep all six recordings.
+dat: The sixth is fluent without notes, and a listener writes down your three main points correctly.
+hoi: Which phrase do you keep ready to buy thinking time? ;; Which word do you keep mispronouncing?
+duoc: You can demo and discuss your own project in English.
+## Decomposition case: answer a vague prompt
+ngan: Four prompts, 45 minutes each.
+vi: FDE interviewers often give a vague prompt and watch what you ask before you draw. It is exactly what you will do every day.
+y: Ask about the goal, the users, current numbers and constraints ;; Split the problem, pick the first slice, say why ;; What data is needed, and does it exist ;; Where to use AI and where not to ;; How to measure success, and what happens on failure ;; Sum up in one minute
+loi: Drawing an architecture in minute two ;; Not stating your assumptions
+lam: Work through four prompts: invoice reconciliation, delivery routing, CV screening, after-hours customer replies. Record yourself and grade against the six points above.
+dat: By the fourth prompt you cover all six points in 45 minutes.
+hoi: Did your first question change the solution? ;; For which prompt should you advise against AI?
+soan: Forward Deployed Engineer
+duoc: You can answer an open prompt with questions, a scope and a way to measure.
+## Take-homes and live coding
+ngan: Two small take-homes, ten timed SQL and Python exercises.
+vi: An FDE test is usually a bad data file and a vague request, rarely a hard algorithm.
+y: Read the brief, ask questions, write assumptions in the README ;; It runs with one command ;; Tests cover the parts most likely to fail ;; Say where you used AI and how you checked it ;; Live coding: think aloud, run early, check edge cases
+loi: Adding five features nobody asked for ;; Ten silent minutes during live coding
+lam: Do a 4-hour task: from a complaints CSV to a classification API with evals. Then practise ten SQL and Python exercises at 25 minutes each.
+dat: Someone else runs your take-home with one command, and you solve at least 7 of the 10 timed exercises.
+hoi: Does your README say what you did not do? ;; How would you defend a line of code that AI wrote?
+duoc: You can submit a tidy take-home that runs and that you can defend.
+## STAR stories about customers and incidents
+ngan: Four stories, 90 seconds each.
+vi: They will ask about a customer who changed their mind, a time you were wrong, a time you said no. Stage three gave you true stories to tell.
+y: Situation, your task, action, result with a number ;; Say "I did", not "our team" ;; Include one real failure ;; End with one lesson
+loi: A story with no result ;; Blaming the customer
+lam: Write and record four stories: changed requirements, an incident, saying no, working with a difficult person. 90 seconds each.
+dat: A listener can repeat what you decided and how it turned out.
+hoi: Which story lacks a number? ;; If they ask "why not do it differently?", what do you say?
+duoc: You have four true, short stories with numbers.
+## Apply: FDE and its neighbours
+ngan: List 20 companies, send 10 applications.
+vi: Few ads in Vietnam say "FDE" and accept beginners. Many jobs have another title and the same work, and getting into one teaches you the trade.
+y: Search for all of these: AI engineer, automation engineer, solution engineer, implementation engineer, deployment engineer ;; Read the job description, not only the title ;; A short letter: one line about them, one project, one number ;; Track the date you applied and when to follow up ;; An internship with a team that builds internal AI counts too
+loi: Applying only to ads that say FDE ;; Sending one CV to 50 companies
+lam: Make a table of 20 companies, score each against your evidence table, and apply to the 10 best matches, each with its own letter.
+dat: Ten applications sent, each with a follow-up date, and you know what each company wants that you lack.
+hoi: Which requirement keeps coming up that you do not have? ;; After 10 applications and no call, do you fix the CV, the projects or the list?
+duoc: You can send 10 well-chosen applications and know what you still lack.
+## Stage check: a mock FDE interview
+ngan: One session with all three parts, 90 minutes.
+vi: Your first attempt should be with someone you know, not with the company you want most.
+y: Three parts: a decomposition case for 40 minutes, project questions for 25, behavioural for 15 ;; The interviewer holds a real job ad ;; Grade four things: asking well, technical skill, clarity, honesty with numbers
+lam: Ask someone who already works, or CuongMini, to run all three parts. Record it, and grade yourself before you hear their grade.
+dat: The interviewer rates all four at least "good", and you have three things to fix this week.
+hoi: Which answer ran too long? ;; Where should you have said "I don't know yet" instead of talking around it?
+duoc: You know which part of an FDE interview is your weakest.
+## Stage 4 project: an FDE portfolio you can send
+ngan: Collect what you already have; do not start a new project.
+vi: One link that holds all the evidence lets a recruiter trust you within five minutes.
+y: One page: who you are, two case studies, three working links, how to reach you ;; The main project opens on a phone ;; A 3-minute video, with English subtitles for foreign companies ;; Ask people in the field to read and correct it
+loi: A dead link on interview day ;; Five unfinished projects instead of one complete one
+lam: Build the portfolio page, have two people in the field read it, fix what they point out, then send it with your ten applications.
+dat: Both readers can say which job suits you, and every link works from another network.
+nop: An FDE portfolio page: CV, two case studies, a working product, a 3-minute video ;; Ten applications sent and tracked ;; Four recorded STAR stories
+xong: Prove each requirement in an ad with a link ;; Answer a vague prompt in 45 minutes ;; Find and work with a small customer without being assigned one
+hoi: If the recruiter clicks only one link, which will it be? ;; What will you do for the next three months if you have no job yet?
+duoc: You have an FDE portfolio ready to send, with evidence that opens.
+du: You are invited to an interview, and you talk about what you have done and not about what you plan to learn.

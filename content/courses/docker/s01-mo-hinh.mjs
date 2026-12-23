@@ -10,6 +10,7 @@
  * Docker Engine 29.6 (Fedora 44, amd64, kho ảnh containerd) và Docker Desktop 4.91 / Engine 29.8 (Mac M1).
  */
 import { gallery, slide } from './_slides.mjs';
+import { labEmbed } from '../../_labs.mjs';
 
 const REF = '?ref=%2Fcourses%2Fdocker%2Flearn&reflabel=Docker';
 
@@ -1174,6 +1175,9 @@ web
 curl exit 28</div>
 <p><code>000</code> and curl's exit code 28 mean "timed out": the connection was accepted by the host, but the frozen nginx never replied. A paused container looks exactly like a hung one — worth knowing before you debug one for an hour.</p>
 
+<p>Drive one container through its whole life. Press Step to follow the ready-made commands, or press any command button and see what it does to the state, PID 1, the writable layer and the volume. Try rm while it is running, then rm -f.</p>
+${labEmbed('dev-lab', 'container', 'lifecycle', 'en', 'press a command, watch the container')}
+
 <h3>stop is a negotiation; kill is not</h3>
 ${slide('dk-01', 17, 'docker stop: SIGTERM → wait → SIGKILL (measured)')}
 <pre><code class="language-bash">docker run -d --name w nginx:1.27-alpine
@@ -1446,6 +1450,9 @@ web
 000
 curl thoát 28</div>
 <p><code>000</code> và mã thoát 28 của curl nghĩa là "hết giờ chờ": máy chủ đã nhận kết nối, nhưng nginx bị đóng băng nên không bao giờ trả lời. Một container đang pause trông y hệt một container bị treo — nên biết điều này trước khi ngồi gỡ lỗi nó cả tiếng.</p>
+
+<p>Đưa một container đi trọn vòng đời. Bấm Bước để theo các lệnh có sẵn, hoặc bấm nút lệnh bất kỳ rồi xem nó làm gì với trạng thái, PID 1, lớp ghi và volume. Thử rm lúc container đang chạy, rồi thử rm -f.</p>
+${labEmbed('dev-lab', 'container', 'lifecycle', 'vi', 'bấm một lệnh, xem container đổi')}
 
 <h3>stop là một cuộc thương lượng; kill thì không</h3>
 ${slide('dk-01', 17, 'docker stop: SIGTERM → chờ → SIGKILL (đo thật)')}

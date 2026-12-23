@@ -192,6 +192,7 @@ const TUYEN_KHAC: readonly TuyenWeb[] = [
   { mau: '/cpu-lab', nap: () => import('@/app/cpu-lab/page') },
   { mau: '/os-lab', nap: () => import('@/app/os-lab/page') },
   { mau: '/net-lab', nap: () => import('@/app/net-lab/page') },
+  { mau: '/dev-lab', nap: () => import('@/app/dev-lab/page') },
   { mau: '/code-lab', nap: () => import('@/app/code-lab/page') },
   { mau: '/code-lab/search', nap: () => import('@/app/code-lab/search/page') },
   { mau: '/code-lab/phong-lab', nap: () => import('@/app/code-lab/phong-lab/page') },
@@ -470,8 +471,8 @@ export const GOC_WEB: readonly string[] = [
   '/tu-dien-lenh', '/bo-cong-cu',
   /* Khám phá cùng CuongMini (30/11/2026). */
   '/kham-pha',
-  /* Phòng lab mô phỏng (01/11/2026): `/cpu-lab` (+ `/cpu-lab/3d`), `/os-lab`, `/net-lab`. */
-  '/cpu-lab', '/os-lab', '/net-lab',
+  /* Phòng lab mô phỏng (01/11/2026): `/cpu-lab` (+ `/cpu-lab/3d`), `/os-lab`, `/net-lab`, `/dev-lab`. */
+  '/cpu-lab', '/os-lab', '/net-lab', '/dev-lab',
   /* Phòng thi mô phỏng (22/11/2026) — cây con web bên trong màn native `/exam`. */
   '/exam/mo-phong',
   /* Học viện + Courses — cả cây là trang web từ 08/11/2026 (trước đó `/academy`, `/courses` là màn native). */

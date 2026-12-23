@@ -10,6 +10,7 @@ import G051 from './giang/pg-05-1.mjs';
 import G052 from './giang/pg-05-2.mjs';
 import G053 from './giang/pg-05-3.mjs';
 import G054 from './giang/pg-05-4.mjs';
+import { labEmbed } from '../../_labs.mjs';
 
 const REF = '?ref=%2Fcourses%2Fpostgresql%2Flearn&reflabel=PostgreSQL';
 
@@ -165,6 +166,9 @@ ORDER BY u.id, n.id;</code></pre>
 (5 rows)</div>
 <p>Ngoc's row survived with an empty (NULL) title — the INNER JOIN would have dropped her. That empty cell is the signal "this left row had no match on the right". This is how you build "all users, with their note count (even if zero)" style reports.</p>
 
+<p>Watch one pair of rows at a time. This is a smaller example with three customers and four orders: Chi has no order, and order 104 has no customer. Step through LEFT JOIN, then switch to INNER JOIN and see which row disappears. “Duplicate keys” shows why a SUM after a join can come out too large.</p>
+${labEmbed('dev-lab', 'join', 'left', 'en', 'LEFT JOIN, one pair of rows per step')}
+
 <h3>The anti-join: find rows with NO match</h3>
 <p>Combine a LEFT JOIN with <code>WHERE &lt;right&gt;.id IS NULL</code> and you get a hugely useful pattern: <strong>only the unmatched rows</strong>. "Which users have written no notes?"</p>
 <pre><code class="language-sql">SELECT u.name
@@ -244,6 +248,9 @@ ORDER BY u.id, n.id;</code></pre>
  Ngoc  |
 (5 rows)</div>
 <p>Dòng của Ngoc sống sót với title trống (NULL) — INNER JOIN sẽ rớt cô ấy. Ô trống đó là tín hiệu "dòng trái này không có cặp khớp bên phải". Đây là cách bạn dựng các báo cáo kiểu "mọi user, kèm số note của họ (kể cả bằng không)".</p>
+
+<p>Xem từng cặp dòng một. Đây là một ví dụ nhỏ hơn với ba khách và bốn đơn: Chi không có đơn nào, còn đơn 104 không có khách. Chạy từng bước LEFT JOIN, rồi chuyển sang INNER JOIN để thấy dòng nào biến mất. Thẻ “Khoá trùng” cho thấy vì sao SUM sau khi JOIN có thể ra số quá lớn.</p>
+${labEmbed('dev-lab', 'join', 'left', 'vi', 'LEFT JOIN, mỗi bước một cặp dòng')}
 
 <h3>Anti-join: tìm các dòng KHÔNG khớp</h3>
 <p>Kết hợp một LEFT JOIN với <code>WHERE &lt;phải&gt;.id IS NULL</code> là bạn có một mẫu cực hữu ích: <strong>chỉ các dòng không khớp</strong>. "User nào chưa viết note nào?"</p>

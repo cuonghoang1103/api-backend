@@ -1,0 +1,37 @@
+/**
+ * Danh mục mô phỏng của phòng lab lập trình (/dev-lab, 23/12/2026): JavaScript, SQL, Docker… Bài học nhúng bằng
+ * <div class="dev-lab dev-lab-sim-<tên> dev-lab-p-<preset>"> (dựng bằng content/_labs.mjs — hai danh sách PHẢI khớp nhau;
+ * labs/registry.test.ts kiểm). Lõi trạng thái ở engine/, mỗi lõi có test so với output thật (Node, PostgreSQL) hoặc số đo trong bài.
+ */
+import type { LabDef } from '../labs/registry';
+
+export const DEV_LABS: Record<string, LabDef> = {
+  js: {
+    en: 'JavaScript, one line at a time', vi: 'JavaScript chạy từng dòng', chapterEn: 'JavaScript', chapterVi: 'JavaScript',
+    descEn: 'The running line, the call stack and the console side by side; then setTimeout, promises and await move through the task and microtask queues. Predict the output first, then run it.',
+    descVi: 'Dòng đang chạy, call stack và console nằm cạnh nhau; rồi setTimeout, promise và await đi qua hàng task và hàng microtask. Đoán trước dòng in ra rồi mới chạy.',
+    presets: ['callstack', 'loop', 'chain', 'async'],
+    load: () => import('./JsSim'),
+  },
+  join: {
+    en: 'JOIN and GROUP BY, row by row', vi: 'JOIN và GROUP BY, từng dòng một', chapterEn: 'SQL', chapterVi: 'SQL',
+    descEn: 'Compare one pair of rows at a time: matches, rows without a match, NULL keys, rows multiplied by duplicate keys, then the groups filling up.',
+    descVi: 'So từng cặp dòng một: dòng khớp, dòng không khớp, khoá NULL, dòng bị nhân lên khi khoá trùng, rồi các nhóm được gom dần.',
+    presets: ['inner', 'left', 'fanout', 'group'],
+    load: () => import('./JoinSim'),
+  },
+  scan: {
+    en: 'Seq Scan or Index Scan?', vi: 'Seq Scan hay Index Scan?', chapterEn: 'SQL', chapterVi: 'SQL',
+    descEn: 'Read a table page by page or walk down a B-tree, count the pages, then compare with real EXPLAIN ANALYZE output on one million rows.',
+    descVi: 'Đọc bảng từng trang hoặc đi xuống cây B-tree, đếm số trang, rồi so với EXPLAIN ANALYZE thật trên bảng một triệu dòng.',
+    presets: ['seq', 'limit', 'index', 'wide'],
+    load: () => import('./ScanSim'),
+  },
+  container: {
+    en: 'The life of a container', vi: 'Vòng đời một container', chapterEn: 'Docker', chapterVi: 'Docker',
+    descEn: 'create, run, start, stop, kill, restart, pause, rm: press a command and watch the state, PID 1, exit code, writable layer and volume.',
+    descVi: 'create, run, start, stop, kill, restart, pause, rm: bấm một lệnh rồi xem trạng thái, PID 1, mã thoát, lớp ghi và volume đổi theo.',
+    presets: ['lifecycle', 'exit', 'stop', 'volume'],
+    load: () => import('./ContainerSim'),
+  },
+};

@@ -29,7 +29,7 @@ export interface GalleryCopy {
   numbered?: boolean;
 }
 
-const OTHER: Record<LabNs, [string, string]> = { 'os-lab': ['Operating systems lab', 'Phòng lab hệ điều hành'], 'cpu-lab': ['Computer from zero lab', 'Phòng lab máy tính từ số 0'], 'net-lab': ['Network lab', 'Phòng lab mạng'] };
+const OTHER: Record<LabNs, [string, string]> = { 'os-lab': ['Operating systems lab', 'Phòng lab hệ điều hành'], 'cpu-lab': ['Computer from zero lab', 'Phòng lab máy tính từ số 0'], 'net-lab': ['Network lab', 'Phòng lab mạng'], 'dev-lab': ['Programming lab', 'Phòng lab lập trình'] };
 const cx = (...a: Array<string | false | null | undefined>) => a.filter(Boolean).join(' ');
 
 /** Thứ bấm được ngay ở phần mở đầu /cpu-lab: một byte bằng 8 bóng LED. */
@@ -90,6 +90,21 @@ function HeroCores({ lang }: { lang: Lang }) {
         <i>{t('ready queue', 'hàng sẵn sàng')}</i>
         {[4, 5, 6, 7].map((k) => { const p = (k + tick * 3) % PROCS.length; return <span key={k} style={{ borderColor: COL[p], color: COL[p] }}>{PROCS[p]}</span>; })}
       </div>
+    </div>
+  );
+}
+
+/** Câu đoán nhanh ở phần mở đầu /dev-lab: bốn dòng mã, in ra theo thứ tự nào. */
+function HeroDoan({ lang }: { lang: Lang }) {
+  const [chon, setChon] = useState<string | null>(null); const t = (en: string, vi: string) => (lang === 'vi' ? vi : en);
+  return (
+    <div className={g.heroToy}>
+      <div className={g.heroToyLabel}>{t('Quick guess: what does this print?', 'Đoán nhanh: đoạn này in ra gì?')}</div>
+      <pre style={{ margin: '8px 0 12px', font: "13px/1.7 'JetBrains Mono', Menlo, Consolas, monospace", overflowX: 'auto' }}>{"console.log('A');\nsetTimeout(() => console.log('B'), 0);\nPromise.resolve().then(() => console.log('C'));\nconsole.log('D');"}</pre>
+      <div className={g.seg} role="group" aria-label={t('Answers', 'Các đáp án')}>
+        {['A B C D', 'A D C B', 'A D B C'].map((x) => <button key={x} type="button" aria-pressed={chon === x} className={cx(chon === x && g.segOn)} onClick={() => setChon(x)}>{x}</button>)}
+      </div>
+      <p aria-live="polite" style={{ margin: '10px 0 0', fontSize: 13.5, lineHeight: 1.5, minHeight: 40 }}>{chon === null ? '' : chon === 'A D C B' ? t('Right. The script runs to its last line, then the promise callback, then the timer.', 'Đúng. Script chạy tới dòng cuối, rồi tới callback của promise, sau cùng là timer.') : t('Not quite. Run the first simulation below and watch the two queues.', 'Chưa đúng. Hãy chạy mô phỏng đầu tiên bên dưới và xem hai hàng đợi.')}</p>
     </div>
   );
 }
@@ -222,7 +237,7 @@ export default function LabGallery({ ns, copy }: { ns: LabNs; copy: GalleryCopy 
           </div>
         </div>
         <div className={g.heroSide}>
-          {ns === 'cpu-lab' ? <HeroByte lang={lang} /> : ns === 'net-lab' ? <HeroHops lang={lang} /> : <HeroCores lang={lang} />}
+          {ns === 'dev-lab' ? <HeroDoan lang={lang} /> : ns === 'cpu-lab' ? <HeroByte lang={lang} /> : ns === 'net-lab' ? <HeroHops lang={lang} /> : <HeroCores lang={lang} />}
           <div className={g.heroNote}><ChipGuide size={30} /><span>{t('Every simulation has a step-by-step guide. Sound is optional — toggle it anywhere.', 'Mô phỏng nào cũng có hướng dẫn từng bước. Âm thanh bật tắt được ở mọi nơi.')}</span><SoundTogglePlain lang={lang} /></div>
         </div>
       </section>

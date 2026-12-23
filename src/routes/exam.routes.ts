@@ -120,7 +120,7 @@ router.get('/practice/by-section/:sectionId(\\d+)/summary', async (req, res: Res
   try {
     const sectionId = Number(req.params.sectionId);
     const qs = await prisma.examQuestion.findMany({
-      where: { sectionId },
+      where: { sectionId, exam: { isPublished: true } },
       select: { kind: true, prompt: true },
     });
     const mcq = new Set<string>();
@@ -150,7 +150,7 @@ router.get('/practice/by-section/:sectionId/practical', authenticate, async (req
     const limit = Math.min(Math.max(Number(req.query.limit) || 20, 1), 50);
 
     const qs = await prisma.examQuestion.findMany({
-      where: { sectionId, kind: { not: 'MCQ' } },
+      where: { sectionId, kind: { not: 'MCQ' }, exam: { isPublished: true } },
       select: {
         id: true, kind: true, points: true, prompt: true, imageUrl: true,
         language: true, starterCode: true, sampleSolution: true, expectedOutput: true,
@@ -192,7 +192,7 @@ router.get('/practice/by-section/:sectionId', authenticate, async (req, res: Res
     const limit = Math.min(Math.max(Number(req.query.limit) || 0, 0), 200); // 0 = tất cả
 
     const qs = await prisma.examQuestion.findMany({
-      where: { sectionId, kind: 'MCQ' },
+      where: { sectionId, kind: 'MCQ', exam: { isPublished: true } },
       select: {
         id: true, points: true, prompt: true, imageUrl: true,
         options: true, correctIndexes: true, explanation: true,

@@ -18,7 +18,8 @@
  * lời CuongMini vào đây, đánh dấu isAi=true — xem postAiAnswerComment(),
  * gọi từ examTutor.service.ts sau mỗi lượt AI trả lời thành công.
  */
-import { createHash } from 'node:crypto';
+import { createHash, createHmac } from 'node:crypto';
+import { config } from '../config/env.js';
 import { prisma } from '../config/database.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { khoaBinhLuan } from './exam/khoaBinhLuan.js';
@@ -157,7 +158,9 @@ const MODE_LABEL: Record<string, string> = {
 };
 
 export function buildAskedLabel(mode: string, question: string | undefined): string {
-  return mode === 'free_qa' ? (question || '').trim() : (MODE_LABEL[mode] || mode);
+  if (mode !== 'free_qa') return MODE_LABEL[mode] || mode;
+  // Một dòng, không ký hiệu Markdown: câu hỏi không được tự vẽ ra một "CuongMini trả lời" thứ hai trong bình luận của bot.
+  return (question || '').replace(/\s+/g, ' ').replace(/[*_`[\]<>#~|\\]/g, '\\$&').trim();
 }
 
 const AI_COMMENT_RE = /^\*\*Hỏi:\*\* ([\s\S]*?)\n\n\*\*CuongMini trả lời:\*\*\n([\s\S]*)$/;
@@ -174,21 +177,27 @@ export function khoaDungLai(
   o: { mode: string; question?: string; noi: 'chua-nop' | 'luyen'; lang?: string },
 ): string {
   const cau = o.mode === 'free_qa' ? (o.question || '').normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase() : '';
-  return createHash('sha256').update(JSON.stringify([
-    1, q.examId, q.prompt, q.options ?? null, q.correctIndexes ?? null, q.explanation ?? null, q.sampleSolution ?? null, q.rubric ?? null,
+  return kyKhoa(JSON.stringify([
+    2, q.examId, q.prompt, q.options ?? null, q.correctIndexes ?? null, q.explanation ?? null, q.sampleSolution ?? null, q.rubric ?? null,
     o.mode, cau, o.noi, o.lang ?? 'vi',
-  ])).digest('hex').slice(0, 24);
+  ]));
 }
+
+/** Khoá ký bằng bí mật của máy chủ: đề, đáp án, lời giải ai cũng xem được, nên băm trần là người ngoài tự tính được.
+ *  Production bắt buộc có JWT_SECRET (env.ts); chỉ test chạy không .env mới rơi về chuỗi rỗng. */
+const kyKhoa = (chu: string) => createHmac('sha256', createHmac('sha256', config.jwtSecret ?? '').update('binh-luan-cuongmini').digest()).update(chu).digest('hex').slice(0, 24);
 
 /* Khoá nằm ở dòng cuối bình luận của bot (không có cột riêng, khỏi migration); `boKhoa` gỡ nó trước khi trả ra ngoài. Bình luận đăng trước
    23/12/2026 không có khoá nên không được phát lại nữa: có thể chúng sinh ra từ một lượt hỏi kèm lịch sử tự chế. */
 const dongKhoa = (khoa: string) => `\n\n[//]: # (cuongmini ${khoa})`;
 const RE_KHOA = /\n\n\[\/\/\]: # \(cuongmini [0-9a-f]{24}\)$/;
+/** Dòng khoá do AI chép ra hoặc người dùng gõ: xoá ở mọi vị trí. */
+const boDongKhoaLa = (s: string) => s.replace(/\[\/\/\][ \t]*:[^\n]*cuongmini[^\n]*/gi, '');
 export const boKhoa = (content: string): string => content.replace(RE_KHOA, '');
 
 /** Soạn nội dung bình luận của bot. Bài dài bị cắt thì không gắn khoá: đọc tạm được, phát lại như câu trả lời đủ thì không. */
 export function noiDungBinhLuan(mode: string, question: string | undefined, answer: string, khoa?: string): string {
-  const day = `**Hỏi:** ${buildAskedLabel(mode, question)}\n\n**CuongMini trả lời:**\n${answer.trim()}`;
+  const day = `**Hỏi:** ${buildAskedLabel(mode, question)}\n\n**CuongMini trả lời:**\n${boDongKhoaLa(answer).trim()}`;
   return day.length + 64 > MAX_AI_CONTENT ? day.slice(0, MAX_AI_CONTENT) : day + (khoa ? dongKhoa(khoa) : '');
 }
 

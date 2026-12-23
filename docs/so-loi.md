@@ -4694,3 +4694,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `src/services/llm/giuCho.ts`: `checkTokenQuota` đặt chỗ trước khi đọc sổ, `llmComplete` giữ và trả chỗ, mỗi người tối đa 3 lượt cùng lúc, thêm thì xếp hàng 20 lượt trong 90 giây. Việc nền và CT Work chỉ giữ chỗ, không xếp hàng; chat đi nhóm riêng; AI Code không đi qua. `docLichSu`, `docQuizGui` lọc vai và cắt trần; route phòng thi, Code Lab nhận thân tối đa 1 MB.
 - **Ảnh hưởng:** mọi tính năng AI dùng `llmComplete`. Sổ chỗ nằm trong bộ nhớ tiến trình, chạy nhiều bản backend thì trần nới theo số bản.
 - **Bài học:** kiểm rồi mới dùng là hai bước; giữa hai bước phải giữ chỗ.
+
+## 23/12/2026 — Câu trả lời dùng chung bị cụt, cũ hoặc giả được; đề nháp lọt vào luyện chương (GIASUSOAT2312)
+- **Triệu chứng:** câu bị cắt giữa chừng vẫn phát cho người sau; thay video mà "Tóm tắt video" vẫn là bản cũ; câu hỏi gõ tay có thể làm bình luận của CuongMini trông như có một lời giải khác; luyện chương trả cả câu của đề chưa công bố.
+- **Nguyên nhân:** không xét `biCat` khi lưu, và hai hàm đọc luồng không biết luồng đóng thiếu dấu kết thúc; vân tay của khoá thiếu phụ đề và video; khoá bình luận là băm trần của dữ liệu công khai; các truy vấn luyện chương không lọc `isPublished`.
+- **Cách sửa:** thêm `LLMResult.thieuKet`; khoá phòng video gồm phụ đề, mục lục, địa chỉ video; khoá bình luận dùng HMAC từ JWT_SECRET, câu hỏi gộp một dòng và thoát Markdown, xoá dòng khoá lạ; lọc đề đã công bố. Quiz chưa nộp thì slide bỏ khối đáp án và không nạp phụ đề.
+- **Ảnh hưởng:** đổi JWT_SECRET là các câu có sẵn ở phòng thi hết dùng lại, không mất bình luận.
+- **Bài học:** vân tay của khoá phải gồm mọi thứ prompt đọc vào.

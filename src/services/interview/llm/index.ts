@@ -79,6 +79,11 @@ export interface LLMResult {
    */
   biCat?: boolean;
   /**
+   * Luồng đóng êm mà KHÔNG có dấu kết thúc (`finish_reason` / `stop_reason` / `message_stop` / `[DONE]`): nhiều khả năng cổng đứt giữa câu. Chữ đã nhận vẫn
+   * dùng được cho người đang hỏi, nhưng đừng lưu cho người khác. Không ném lỗi, vì có cổng không gửi dấu này.
+   */
+  thieuKet?: boolean;
+  /**
    * Tool gốc của cổng mà model gọi trong lượt này (22/10/2026 — trợ lý CT Work xin ĐỌC dữ liệu bằng tool thay vì JSON
    * nhét trong chữ). Chỉ có khi nơi gọi truyền `tools`. Lượt có tool call thì `text` có thể rỗng — không phải lỗi.
    */
@@ -358,6 +363,7 @@ async function readOpenAiStream(
   let inputTokens = 0;
   let outputTokens = 0;
   let biCat = false;
+  let daKet = false;
   /** Tool call gom theo `index` (tên đến ở mẩu đầu, tham số đến từng mẩu). */
   const tools = new Map<number, { name: string; args: string }>();
 
@@ -373,6 +379,7 @@ async function readOpenAiStream(
       for (const line of frame.split('\n')) {
         if (!line.startsWith('data:')) continue;
         const payload = line.slice(5).trim();
+        if (payload === '[DONE]') daKet = true;
         if (!payload || payload === '[DONE]') continue;
         let evt: {
           choices?: Array<{ delta?: { content?: string; tool_calls?: Array<{ index?: number; function?: { name?: string; arguments?: string } }> }; finish_reason?: string }>;
@@ -396,7 +403,7 @@ async function readOpenAiStream(
         }
         // Mẩu CUỐI mang `finish_reason`. 'length' = model bị cắt vì chạm trần,
         // không phải nó nói xong — đọc ở đây mới phân biệt được hai thứ đó.
-        if (evt.choices?.[0]?.finish_reason) biCat = laCat(evt.choices[0].finish_reason);
+        if (evt.choices?.[0]?.finish_reason) { daKet = true; biCat = laCat(evt.choices[0].finish_reason); }
         if (evt.usage) {
           inputTokens = evt.usage.prompt_tokens ?? inputTokens;
           outputTokens = evt.usage.completion_tokens ?? outputTokens;
@@ -407,7 +414,7 @@ async function readOpenAiStream(
 
   const toolCalls = [...tools.entries()].sort((a, b) => a[0] - b[0]).filter(([, t]) => t.name).map(([, t]) => docThamSoTool(t.name, t.args));
   if (!text.trim() && !toolCalls.length) throw new LLMError('openai_compat stream produced no text', true);
-  return { text, inputTokens, outputTokens, model, biCat, ...(toolCalls.length ? { toolCalls } : {}) };
+  return { text, inputTokens, outputTokens, model, biCat, ...(daKet ? {} : { thieuKet: true }), ...(toolCalls.length ? { toolCalls } : {}) };
 }
 
 
@@ -437,6 +444,7 @@ async function readStream(
   let inputTokens = 0;
   let outputTokens = 0;
   let biCat = false;
+  let daKet = false;
   /** Khối tool_use theo `index` của content block: tên ở `content_block_start`, tham số ở `input_json_delta`. */
   const tools = new Map<number, { name: string; args: string }>();
 
@@ -455,6 +463,7 @@ async function readStream(
       for (const line of frame.split('\n')) {
         if (!line.startsWith('data:')) continue;
         const payload = line.slice(5).trim();
+        if (payload === '[DONE]') daKet = true;
         if (!payload || payload === '[DONE]') continue;
         let evt: {
           type?: string;
@@ -486,7 +495,9 @@ async function readStream(
           inputTokens = (u.input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0);
         } else if (evt.type === 'message_delta') {
           outputTokens = evt.usage?.output_tokens ?? outputTokens;
-          if (evt.delta?.stop_reason) biCat = laCat(evt.delta.stop_reason);
+          if (evt.delta?.stop_reason) { daKet = true; biCat = laCat(evt.delta.stop_reason); }
+        } else if (evt.type === 'message_stop') {
+          daKet = true;
         }
       }
     }
@@ -494,7 +505,7 @@ async function readStream(
 
   const toolCalls = [...tools.entries()].sort((a, b) => a[0] - b[0]).filter(([, t]) => t.name).map(([, t]) => docThamSoTool(t.name, t.args));
   if (!text.trim() && !toolCalls.length) throw new LLMError('anthropic stream produced no text', true);
-  return { text, inputTokens, outputTokens, model, biCat, ...(toolCalls.length ? { toolCalls } : {}) };
+  return { text, inputTokens, outputTokens, model, biCat, ...(daKet ? {} : { thieuKet: true }), ...(toolCalls.length ? { toolCalls } : {}) };
 }
 
 /**

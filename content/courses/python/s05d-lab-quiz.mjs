@@ -27,6 +27,12 @@ excel(inbox / "hanoi.xlsx", [
     ["SM-103", date(2026, 12, 2), "see mail"],
     ["Total", None, "=SUM(C4:C6)"],
 ])
+excel(inbox / "hue.XLSX", [                     # ⟦typed with US settings|||gõ trên máy để vùng kiểu Mỹ⟧
+    ["Code", "Day", "Amount"],
+    ["SM-401", date(2026, 12, 6), 135],
+    ["SM-402", date(2026, 7, 12), "1.200.000"],
+    [None, date(2026, 12, 8), 90_000],
+])
 (inbox / "danang.csv").write_text(
     "code;day;amount\\nSM-201;03/12/2026;1.250.000\\nSM-202;4/12/2026;12.5\\n\\n"
     "SM-203;31/11/2026;20.000\\n", encoding="utf-8-sig")
@@ -36,6 +42,8 @@ excel(inbox / "hanoi.xlsx", [
 members = "name,phone\\nLan,0912\\n"
 (inbox / "south" / "cantho.csv").write_text(members, encoding="utf-8")
 (inbox / "south" / "broken.xlsx").write_text("this is not Excel", encoding="utf-8")
+old = "code;day;amount;note\\nSM-501;07/12/2026;80.000;đơn quà\\n"
+(inbox / "south" / "old_office.csv").write_bytes(old.encode("cp1258"))
 (inbox / "notes.txt").write_text("hello", encoding="utf-8")
 print(len(list(inbox.rglob("*.*"))), "files")
 `;
@@ -56,16 +64,21 @@ def as_text(cell):
         return ""
     if isinstance(cell, datetime):
         return cell.date().isoformat()
+    if isinstance(cell, float):        # ⟦12.345 must not become 12,345 dong|||12.345 không được thành 12.345 đồng⟧
+        return str(int(cell)) if cell.is_integer() else f"{cell:f}"
     return str(cell).strip()
 
 
 def read_rows(path):
     """⟦all rows of a file as lists of texts|||mọi dòng của tệp, dạng list các chuỗi⟧"""
-    if path.suffix == ".csv":
-        with path.open(encoding="utf-8-sig", newline="") as f:
-            first = f.readline()
-            f.seek(0)
-            return list(csv.reader(f, delimiter=max(",;\\t", key=first.count)))
+    if path.suffix.lower() == ".csv":
+        try:
+            with path.open(encoding="utf-8-sig", newline="") as f:
+                first = f.readline()
+                f.seek(0)
+                return list(csv.reader(f, delimiter=max(",;\\t", key=first.count)))
+        except UnicodeDecodeError as e:
+            raise FileError("not UTF-8, ask how it was saved") from e
     try:
         sheet = load_workbook(path, data_only=True).worksheets[0]
     except BadZipFile as e:
@@ -118,7 +131,7 @@ def check(cell, month, seen):
         return None, "day"
     if (day.year, day.month) != month:
         return None, "other month"
-    if amount is None:
+    if amount is None or amount < 1000:    # ⟦135 was perhaps 135.000|||135 có thể từng là 135.000⟧
         return None, "amount"
     if code in seen:
         return None, f"duplicate of {seen[code]}"
@@ -138,9 +151,12 @@ log = logging.getLogger("merge")
 
 def merge(inbox, month):
     good, bad, seen = [], [], {}
-    paths = [p for p in inbox.rglob("*") if p.suffix in (".csv", ".xlsx")]
-    for path in sorted(paths):
+    for path in sorted(p for p in inbox.rglob("*") if p.is_file()):
         name = path.relative_to(inbox).as_posix()
+        kind = path.suffix.lower()
+        if kind not in (".csv", ".xlsx") or path.name.startswith("~$"):
+            log.info("%s: ignored", name)
+            continue
         try:
             rows = read_rows(path)
             header = find_header(rows)
@@ -204,22 +220,22 @@ const B9 = bai({
   so: '5.9', slug: 'py-5-9-lab', ten: ['Lab: merge twelve branch files into one trustworthy table', 'Lab: gộp mười hai tệp chi nhánh thành một bảng tin được'],
   h2: ['Every month end somebody copies twelve files into one; today it is your program', 'Cuối tháng nào cũng có người chép mười hai tệp vào một; hôm nay là chương trình của bạn'],
   moTa: 'Lab chương 5: đọc cả thư mục CSV và Excel lộn xộn, tìm tiêu đề, làm sạch, loại dòng hỏng kèm lý do, tệp hỏng không làm dừng cả lượt, ghi kết quả trọn vẹn, chạy lại ra cùng kết quả.',
-  lead: ['This is the most frequent automation in real offices, and the first job that customers give to a new engineer. It uses everything of the chapter. Time: 2 hours. The program below makes a folder with five files that stand for the twelve: each of them has a disease that you will meet again.', 'Đây là việc tự động hoá hay gặp nhất ở văn phòng thật, và là việc đầu tiên khách hàng giao cho kỹ sư mới. Nó dùng tới mọi thứ trong chương. Thời gian: 2 giờ. Chương trình bên dưới tạo một thư mục có năm tệp đại diện cho mười hai tệp: mỗi tệp mang một căn bệnh mà bạn sẽ còn gặp lại.'],
+  lead: ['This is the most frequent automation in real offices, and the first job that customers give to a new engineer. It uses everything of the chapter. Time: 2 hours. The program below makes a folder with seven tables that stand for the twelve: each of them has a disease that you will meet again.', 'Đây là việc tự động hoá hay gặp nhất ở văn phòng thật, và là việc đầu tiên khách hàng giao cho kỹ sư mới. Nó dùng tới mọi thứ trong chương. Thời gian: 2 giờ. Chương trình bên dưới tạo một thư mục có bảy bảng đại diện cho mười hai tệp: mỗi tệp mang một căn bệnh mà bạn sẽ còn gặp lại.'],
   khoi: [
     h('The inbox', 'Thư mục nhận tệp'),
     ma('python', TAO, 'make_inbox.py'),
     h('The task', 'Đề bài'),
-    ol(['Read every `.csv` and `.xlsx` below `inbox`, in alphabetical order. Find the header by the names of the columns; the branches do not agree on one name.', 'Đọc mọi tệp `.csv` và `.xlsx` trong `inbox` theo thứ tự chữ cái. Tìm dòng tiêu đề theo tên cột; các chi nhánh mỗi nơi đặt một kiểu.'],
-      ['A row is good when the code looks like `SM-101`, the day is a real day of December 2026, the amount is clear (Lesson 1.4), and the code was not seen before, also not in another file.', 'Một dòng là tốt khi mã có dạng `SM-101`, ngày là ngày có thật trong tháng 12/2026, số tiền rõ ràng (Bài 1.4), và mã chưa gặp trước đó, kể cả ở tệp khác.'],
+    ol(['Read every `.csv` and `.xlsx` below `inbox`, in alphabetical order; the ending may be written in capital letters. Other files get a log line “ignored”. Find the header by the names of the columns; the branches do not agree on one name.', 'Đọc mọi tệp `.csv` và `.xlsx` trong `inbox` theo thứ tự chữ cái; đuôi tệp có thể viết hoa. Tệp khác thì ghi một dòng log “ignored”. Tìm dòng tiêu đề theo tên cột; các chi nhánh mỗi nơi đặt một kiểu.'],
+      ['A row is good when the code looks like `SM-101`, the day is a real day of December 2026, the amount is clear (Lesson 1.4) and at least 1,000 dong (Lesson 5.8), and the code was not seen before, also not in another file.', 'Một dòng là tốt khi mã có dạng `SM-101`, ngày là ngày có thật trong tháng 12/2026, số tiền rõ ràng (Bài 1.4) và từ 1.000 đồng trở lên (Bài 5.8), và mã chưa gặp trước đó, kể cả ở tệp khác.'],
       ['Empty rows and total rows (no day and no order code) are only counted.', 'Dòng trống và dòng tổng (không có ngày, không có mã đơn) thì chỉ đếm.'],
       ['Write `orders.csv` with `file, code, day, amount` and `rejected.csv` with `file, row, reason, original`. The row number is the one that people see in Excel.', 'Ghi `orders.csv` gồm `file, code, day, amount` và `rejected.csv` gồm `file, row, reason, original`. Số dòng là số mà người ta thấy trong Excel.'],
-      ['A file that cannot be read, or that has no such header, gets one line in `rejected.csv`; all others are still processed.', 'Tệp không đọc được, hoặc không có tiêu đề như vậy, thì có một dòng trong `rejected.csv`; các tệp khác vẫn được xử lý.'],
+      ['A file that cannot be read (not Excel, not UTF-8), or that has no such header, gets one line in `rejected.csv`; all others are still processed.', 'Tệp không đọc được (không phải Excel, không phải UTF-8), hoặc không có tiêu đề như vậy, thì có một dòng trong `rejected.csv`; các tệp khác vẫn được xử lý.'],
       ['One log line per file, a check with `assert` that no row got lost, results written with a `.part` file. A second run gives exactly the same two files.', 'Mỗi tệp một dòng log, một phép kiểm `assert` rằng không mất dòng nào, kết quả ghi qua tệp `.part`. Chạy lần hai cho ra đúng hai tệp y hệt.']),
-    ul(['A broken `.xlsx` raises `BadZipFile` (from the module `zipfile`), because an Excel file is a zip archive inside.', 'Tệp `.xlsx` hỏng ném `BadZipFile` (trong module `zipfile`), vì bên trong tệp Excel là một kho nén zip.'], ['Rows of a file may be shorter than the header. Fill them up with empty cells before you take one.', 'Dòng trong tệp có thể ngắn hơn dòng tiêu đề. Hãy thêm ô trống vào trước khi lấy ô.']),
+    ul(['A broken `.xlsx` raises `BadZipFile` (from the module `zipfile`), because an Excel file is a zip archive inside. While somebody has `hanoi.xlsx` open, Excel puts a small file `~$hanoi.xlsx` next to it; ignore names that begin with `~$`.', 'Tệp `.xlsx` hỏng ném `BadZipFile` (trong module `zipfile`), vì bên trong tệp Excel là một kho nén zip. Khi có người đang mở `hanoi.xlsx`, Excel đặt cạnh đó một tệp nhỏ `~$hanoi.xlsx`; hãy bỏ qua tên bắt đầu bằng `~$`.'], ['Rows of a file may be shorter than the header. Fill them up with empty cells before you take one.', 'Dòng trong tệp có thể ngắn hơn dòng tiêu đề. Hãy thêm ô trống vào trước khi lấy ô.']),
     o('Suggested order: 1. print the rows of every file, 2. find the headers, 3. check one row, 4. the loop with the three piles, 5. writing. Keep the parts in separate files as in the solution: reading, cleaning, merging.', 'Thứ tự gợi ý: 1. in các dòng của từng tệp, 2. tìm tiêu đề, 3. kiểm một dòng, 4. vòng lặp với ba chồng, 5. ghi ra. Tách thành các tệp riêng như trong lời giải: đọc, làm sạch, gộp.'),
     phaiRa(LAB),
     h('Rubric', 'Thang điểm'),
-    bang([['Question', 'Câu hỏi'], ['Points', 'Điểm']], [['The four good orders and the sum are right', 'Đúng bốn đơn tốt và đúng tổng'], '3'], [['Every rejected row has file, row number, reason and original text', 'Dòng bị loại nào cũng có tên tệp, số dòng, lý do và nguyên văn'], '3'], [['The two useless files do not stop the others', 'Hai tệp hỏng không làm dừng các tệp khác'], '1'], [['The counting is checked, results are written through a `.part` file', 'Có kiểm phép đếm, kết quả ghi qua tệp `.part`'], '1'], [['A second run gives the same files', 'Chạy lần hai cho ra cùng hai tệp'], '1'], [['Reading, cleaning and merging can be changed separately', 'Đọc, làm sạch và gộp sửa riêng từng phần được'], '1']),
+    bang([['Question', 'Câu hỏi'], ['Points', 'Điểm']], [['The four good orders and the sum are right', 'Đúng bốn đơn tốt và đúng tổng'], '3'], [['Every rejected row has file, row number, reason and original text', 'Dòng bị loại nào cũng có tên tệp, số dòng, lý do và nguyên văn'], '3'], [['The three useless files do not stop the others', 'Ba tệp hỏng không làm dừng các tệp khác'], '1'], [['The counting is checked, results are written through a `.part` file', 'Có kiểm phép đếm, kết quả ghi qua tệp `.part`'], '1'], [['A second run gives the same files', 'Chạy lần hai cho ra cùng hai tệp'], '1'], [['Reading, cleaning and merging can be changed separately', 'Đọc, làm sạch và gộp sửa riêng từng phần được'], '1']),
     giai(LAB, p('Why does the duplicate `SM-101` win in Hanoi and lose in the south? Because the files are read in alphabetical order, and that is a decision, not an accident: without `sorted` it could be the other way round tomorrow. Whether “the first one wins” is right, only the office can say. That question belongs into your first conversation with the customer.', 'Vì sao mã trùng `SM-101` được nhận ở Hà Nội mà bị loại ở miền Nam? Vì tệp được đọc theo thứ tự chữ cái, và đó là một quyết định chứ không phải tình cờ: không có `sorted` thì ngày mai có thể ngược lại. Còn “cái đầu tiên được nhận” có đúng không thì chỉ văn phòng mới trả lời được. Câu hỏi đó phải có trong buổi nói chuyện đầu tiên với khách.')),
     h('If you have time left', 'Nếu còn thời gian'),
     ul(['Write `orders.xlsx` with formats instead of the CSV (Lesson 5.7).', 'Ghi `orders.xlsx` có định dạng thay cho CSV (Bài 5.7).'], ['Move finished files into a folder `done`, and only when both results are written.', 'Chuyển các tệp đã xong vào thư mục `done`, và chỉ chuyển khi cả hai kết quả đã ghi xong.'], ['Send yourself real files: ask somebody in an office for two old, harmless tables and run your program on them.', 'Thử với tệp thật: xin ai đó làm văn phòng hai bảng cũ, không có thông tin nhạy cảm, rồi cho chương trình của bạn chạy.']),

@@ -980,7 +980,7 @@
   ]
  },
  "5-7-chung": {
-  "bam": "f308476893016e",
+  "bam": "4398787126d555",
   "ra": [
    "$ python3 make.py\n$ python3 tables.py\n[{'code': '007', 'amount': '135000'}]\n[{'code': '007', 'amount': '135000', 'day': '2026-12-23'}]",
    "$ python3 make.py\n$ python3 tables.py\n[{'code': '007', 'amount': '135000'}]\n[{'code': '007', 'amount': '135000', 'day': '2026-12-23'}]"
@@ -994,7 +994,7 @@
   ]
  },
  "5-7-lab": {
-  "bam": "f24afd0a817fb6",
+  "bam": "a2e700e6821444",
   "ra": [
    "$ python3 make_data.py\n$ python3 merge.py\ntotal: 200,000\n['branch', 'code', 'customer', 'amount'] s\n['dn', '003', '=1+1', 20000] s\n['hn', '007', 'Hoa', 135000] s\n['hn', '010', 'An', 45000] s",
    "$ python3 make_data.py\n$ python3 merge.py\ntotal: 200,000\n['branch', 'code', 'customer', 'amount'] s\n['dn', '003', '=1+1', 20000] s\n['hn', '007', 'Hoa', 135000] s\n['hn', '010', 'An', 45000] s"
@@ -1021,6 +1021,13 @@
    "$ python3 dates.py\n03/12/2026 -> 2026-12-03\n4/12/26 -> 2026-12-04\n46360 -> 2026-12-04\n2026-12-05 -> 2026-12-05\n03/04/2026 and 25/04/2026 -> day first\n03/04/2026 and 04/28/2026 -> month first\n03/04/2026 and 05/06/2026 -> unclear, ask"
   ]
  },
+ "5-8-excel-doi": {
+  "bam": "53294ba6b94835",
+  "ra": [
+   "$ python3 changed.py\ndays: 3 dates, 1 of another kind\nrow 1: 135 dong, was it typed with a point?\nrow 3: 12.345 dong, was it typed with a point?",
+   "$ python3 changed.py\ndays: 3 dates, 1 of another kind\nrow 1: 135 dong, was it typed with a point?\nrow 3: 12.345 dong, was it typed with a point?"
+  ]
+ },
  "5-8-cau-truc": {
   "bam": "603bfe579a9b3b",
   "ra": [
@@ -1029,17 +1036,17 @@
   ]
  },
  "5-8-dem": {
-  "bam": "a74ebf6958f571",
+  "bam": "94e89422fe2694",
   "ra": [
-   "$ python3 piles.py\n5 rows: 2 good, 1 bad, {'empty': 1, 'total row': 1}\nbad: [(2, 'amount', 'SM-002', 'see mail')]\nour total: 180000 | total in the file: 180000 | equal: True",
-   "$ python3 piles.py\n5 rows: 2 good, 1 bad, {'empty': 1, 'total row': 1}\nbad: [(2, 'amount', 'SM-002', 'see mail')]\nour total: 180000 | total in the file: 180000 | equal: True"
+   "$ python3 piles.py\n6 rows: 2 good, 2 bad, {'empty': 1, 'total': 1}\nbad: [(2, 'amount', 'SM-002', 'see mail'), (4, 'code', '', '20000')]\nour total: 180000 | in the file: 200000 | missing: 20000",
+   "$ python3 piles.py\n6 rows: 2 good, 2 bad, {'empty': 1, 'total': 1}\nbad: [(2, 'amount', 'SM-002', 'see mail'), (4, 'code', '', '20000')]\nour total: 180000 | in the file: 200000 | missing: 20000"
   ]
  },
  "5-8-lab": {
-  "bam": "0fba954720dfd0",
+  "bam": "d926a76fa41f7a",
   "ra": [
-   "$ python3 sheet.py\nHN 1 SM-001 2026-12-03 135000\nHN 1 SM-002 2026-12-04 1250000\nHN 1 SM-003 2026-12-04 45000\n[(7, 'amount', 'SM-004'), (8, 'duplicate', 'SM-001'), (9, 'day', 'SM-5')] skipped: 2\ntotal: 1430000",
-   "$ python3 sheet.py\nHN 1 SM-001 2026-12-03 135000\nHN 1 SM-002 2026-12-04 1250000\nHN 1 SM-003 2026-12-04 45000\n[(7, 'amount', 'SM-004'), (8, 'duplicate', 'SM-001'), (9, 'day', 'SM-5')] skipped: 2\ntotal: 1430000"
+   "$ python3 sheet.py\nHN 1 SM-001 2026-12-03 135000\nHN 1 SM-002 2026-12-04 1250000\nHN 1 SM-003 2026-12-04 45000\n[(7, 'amount', 'SM-004'), (8, 'duplicate', 'SM-001'), (9, 'day', 'SM-5'), (10, 'code', ''), (11, 'amount', 'SM-006')] skipped: 2\ntotal: 1430000",
+   "$ python3 sheet.py\nHN 1 SM-001 2026-12-03 135000\nHN 1 SM-002 2026-12-04 1250000\nHN 1 SM-003 2026-12-04 45000\n[(7, 'amount', 'SM-004'), (8, 'duplicate', 'SM-001'), (9, 'day', 'SM-5'), (10, 'code', ''), (11, 'amount', 'SM-006')] skipped: 2\ntotal: 1430000"
   ]
  },
  "5-4-env": {
@@ -1148,10 +1155,10 @@
   ]
  },
  "5-9-lab": {
-  "bam": "1cdc397849565f",
+  "bam": "f20309ae3c262e",
   "ra": [
-   "$ python3 make_inbox.py\n6 files\n$ python3 merge.py\nINFO danang.csv: 3 rows, 1 skipped\nINFO hanoi.xlsx: 3 rows, 1 skipped\nERROR south/broken.xlsx: not an Excel file\nERROR south/cantho.csv: no header with code, day, amount\nINFO south/hcm.csv: 3 rows, 0 skipped\n4 good, 7 rejected, sum 2,430,000\n$ python3 show.py\n--- orders.csv\nfile,code,day,amount\ndanang.csv,SM-201,2026-12-03,1250000\nhanoi.xlsx,SM-101,2026-12-01,135000\nhanoi.xlsx,SM-102,2026-12-02,45000\nsouth/hcm.csv,SM-301,2026-12-05,1000000\n--- rejected.csv\nfile,row,reason,original\ndanang.csv,3,amount,SM-202 | 4/12/2026 | 12.5\ndanang.csv,5,day,SM-203 | 31/11/2026 | 20.000\nhanoi.xlsx,6,amount,SM-103 | 2026-12-02 | see mail\nsouth/broken.xlsx,,not an Excel file,\nsouth/cantho.csv,,\"no header with code, day, amount\",\nsouth/hcm.csv,3,duplicate of hanoi.xlsx,SM-101 | 2026-12-05 | 5000\nsouth/hcm.csv,4,other month,SM-302 | 2026-11-30 | 7000",
-   "$ python3 make_inbox.py\n6 files\n$ python3 merge.py\nINFO danang.csv: 3 rows, 1 skipped\nINFO hanoi.xlsx: 3 rows, 1 skipped\nERROR south/broken.xlsx: not an Excel file\nERROR south/cantho.csv: no header with code, day, amount\nINFO south/hcm.csv: 3 rows, 0 skipped\n4 good, 7 rejected, sum 2,430,000\n$ python3 show.py\n--- orders.csv\nfile,code,day,amount\ndanang.csv,SM-201,2026-12-03,1250000\nhanoi.xlsx,SM-101,2026-12-01,135000\nhanoi.xlsx,SM-102,2026-12-02,45000\nsouth/hcm.csv,SM-301,2026-12-05,1000000\n--- rejected.csv\nfile,row,reason,original\ndanang.csv,3,amount,SM-202 | 4/12/2026 | 12.5\ndanang.csv,5,day,SM-203 | 31/11/2026 | 20.000\nhanoi.xlsx,6,amount,SM-103 | 2026-12-02 | see mail\nsouth/broken.xlsx,,not an Excel file,\nsouth/cantho.csv,,\"no header with code, day, amount\",\nsouth/hcm.csv,3,duplicate of hanoi.xlsx,SM-101 | 2026-12-05 | 5000\nsouth/hcm.csv,4,other month,SM-302 | 2026-11-30 | 7000"
+   "$ python3 make_inbox.py\n8 files\n$ python3 merge.py\nINFO danang.csv: 3 rows, 1 skipped\nINFO hanoi.xlsx: 3 rows, 1 skipped\nINFO hue.XLSX: 3 rows, 0 skipped\nINFO notes.txt: ignored\nERROR south/broken.xlsx: not an Excel file\nERROR south/cantho.csv: no header with code, day, amount\nINFO south/hcm.csv: 3 rows, 0 skipped\nERROR south/old_office.csv: not UTF-8, ask how it was saved\n4 good, 11 rejected, sum 2,430,000\n$ python3 show.py\n--- orders.csv\nfile,code,day,amount\ndanang.csv,SM-201,2026-12-03,1250000\nhanoi.xlsx,SM-101,2026-12-01,135000\nhanoi.xlsx,SM-102,2026-12-02,45000\nsouth/hcm.csv,SM-301,2026-12-05,1000000\n--- rejected.csv\nfile,row,reason,original\ndanang.csv,3,amount,SM-202 | 4/12/2026 | 12.5\ndanang.csv,5,day,SM-203 | 31/11/2026 | 20.000\nhanoi.xlsx,6,amount,SM-103 | 2026-12-02 | see mail\nhue.XLSX,2,amount,SM-401 | 2026-12-06 | 135\nhue.XLSX,3,other month,SM-402 | 2026-07-12 | 1.200.000\nhue.XLSX,4,code,2026-12-08 | 90000\nsouth/broken.xlsx,,not an Excel file,\nsouth/cantho.csv,,\"no header with code, day, amount\",\nsouth/hcm.csv,3,duplicate of hanoi.xlsx,SM-101 | 2026-12-05 | 5000\nsouth/hcm.csv,4,other month,SM-302 | 2026-11-30 | 7000\nsouth/old_office.csv,,\"not UTF-8, ask how it was saved\",",
+   "$ python3 make_inbox.py\n8 files\n$ python3 merge.py\nINFO danang.csv: 3 rows, 1 skipped\nINFO hanoi.xlsx: 3 rows, 1 skipped\nINFO hue.XLSX: 3 rows, 0 skipped\nINFO notes.txt: ignored\nERROR south/broken.xlsx: not an Excel file\nERROR south/cantho.csv: no header with code, day, amount\nINFO south/hcm.csv: 3 rows, 0 skipped\nERROR south/old_office.csv: not UTF-8, ask how it was saved\n4 good, 11 rejected, sum 2,430,000\n$ python3 show.py\n--- orders.csv\nfile,code,day,amount\ndanang.csv,SM-201,2026-12-03,1250000\nhanoi.xlsx,SM-101,2026-12-01,135000\nhanoi.xlsx,SM-102,2026-12-02,45000\nsouth/hcm.csv,SM-301,2026-12-05,1000000\n--- rejected.csv\nfile,row,reason,original\ndanang.csv,3,amount,SM-202 | 4/12/2026 | 12.5\ndanang.csv,5,day,SM-203 | 31/11/2026 | 20.000\nhanoi.xlsx,6,amount,SM-103 | 2026-12-02 | see mail\nhue.XLSX,2,amount,SM-401 | 2026-12-06 | 135\nhue.XLSX,3,other month,SM-402 | 2026-07-12 | 1.200.000\nhue.XLSX,4,code,2026-12-08 | 90000\nsouth/broken.xlsx,,not an Excel file,\nsouth/cantho.csv,,\"no header with code, day, amount\",\nsouth/hcm.csv,3,duplicate of hanoi.xlsx,SM-101 | 2026-12-05 | 5000\nsouth/hcm.csv,4,other month,SM-302 | 2026-11-30 | 7000\nsouth/old_office.csv,,\"not UTF-8, ask how it was saved\","
   ]
  }
 }

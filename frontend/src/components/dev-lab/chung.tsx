@@ -23,14 +23,16 @@ export const PhimTat = ({ lang }: { lang: Lang }) => (
 
 const TU_JS = /('(?:[^'\\]|\\.)*')|\b(function|return|const|let|async|await)\b/g;
 const TU_SQL = /('(?:[^'\\]|\\.)*')|\b(SELECT|FROM|LEFT JOIN|INNER JOIN|JOIN|ON|WHERE|GROUP BY|ORDER BY|LIMIT|CREATE INDEX)\b/g;
-export function toMau(dong: string, loai: 'js' | 'sql'): ReactNode[] {
+const TU_PY = /('(?:[^'\\]|\\.)*')|\b(def|return|import|from|for|in|is|not|if|else|print|None|True|False)\b/g;
+const TU = { js: TU_JS, sql: TU_SQL, py: TU_PY };
+export function toMau(dong: string, loai: keyof typeof TU): ReactNode[] {
   const ra: ReactNode[] = []; let cuoi = 0;
-  for (const m of Array.from(dong.matchAll(loai === 'js' ? TU_JS : TU_SQL))) {
+  for (const m of Array.from(dong.matchAll(TU[loai]))) {
     if (m.index! > cuoi) ra.push(dong.slice(cuoi, m.index)); ra.push(<span key={m.index} className={m[1] ? d.chuoi : d.tuKhoa}>{m[0]}</span>); cuoi = m.index! + m[0].length;
   }
   ra.push(dong.slice(cuoi)); return ra;
 }
-export function Ma({ src, loai, ln, tour }: { src: string; loai: 'js' | 'sql'; ln?: number | null; tour?: string }) {
+export function Ma({ src, loai, ln, tour }: { src: string; loai: keyof typeof TU; ln?: number | null; tour?: string }) {
   return (
     <pre className={d.ma} data-tour={tour} tabIndex={0}>
       {src.split('\n').map((x, i) => <div key={i} className={cx(d.dong, ln === i + 1 && d.dongBat)} aria-current={ln === i + 1 ? 'step' : undefined}><span aria-hidden>{i + 1}</span><span>{toMau(x, loai)}</span></div>)}

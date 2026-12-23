@@ -34,6 +34,13 @@ export const DEV_LABS: Record<string, LabDef> = {
     presets: ['loop', 'selector', 'thunk'],
     load: () => import('./ReduxSim'),
   },
+  pyref: {
+    en: 'Python: names point at objects', vi: 'Python: tên trỏ tới đối tượng', chapterEn: 'Python', chapterVi: 'Python',
+    descEn: 'See the memory after each line: two names for one list, b = b + [3] against b += [3], a list passed to a function, copy against deepcopy.',
+    descVi: 'Xem bộ nhớ sau từng dòng: hai tên cho một list, b = b + [3] khác b += [3], đưa list vào hàm, copy khác deepcopy.',
+    presets: ['alias', 'rebind', 'function', 'copy'],
+    load: () => import('./PyRefSim'),
+  },
   join: {
     en: 'JOIN and GROUP BY, row by row', vi: 'JOIN và GROUP BY, từng dòng một', chapterEn: 'SQL', chapterVi: 'SQL',
     descEn: 'Compare one pair of rows at a time: matches, rows without a match, NULL keys, rows multiplied by duplicate keys, then the groups filling up.',

@@ -1,5 +1,5 @@
 /** Chương 3 — Cấu trúc dữ liệu và comprehension: list, tuple, dict, set, comprehension, iterator, generator, lab, kiểm tra. */
-import { bai, quiz, h, p, ul, ol, bang, js, bay, kexau, o, dong, tang, hinh, ma, chay, repl, vet, giai, phaiRa } from './_chung.mjs';
+import { bai, quiz, h, p, ul, ol, bang, js, bay, kexau, o, dong, tang, hinh, ma, chay, repl, vet, moPhong, giai, phaiRa } from './_chung.mjs';
 
 const B1 = bai({
   so: '3.1', slug: 'py-3-1-list-tuple', ten: ['Lists and tuples', 'List và tuple'],
@@ -50,6 +50,8 @@ backup.append(["HP", 1])
 backup[0][1] = 99
 `),
     p('The new entry appears only in the copy. But the change to 99 is visible in both: `week[:]` copies the outer list only, the inner lists are shared. If you need independent data, put `import copy` at the top of the file and use `copy.deepcopy(week)`, or build new inner lists with a comprehension.', 'Phần tử thêm vào chỉ có ở bản chép. Nhưng việc sửa thành 99 thì thấy ở cả hai: `week[:]` chỉ chép list ngoài, các list bên trong vẫn dùng chung. Cần dữ liệu độc lập thì thêm `import copy` ở đầu tệp rồi dùng `copy.deepcopy(week)`, hoặc tạo list trong mới bằng comprehension.'),
+    p('Here the inner lists are drawn as arrows, with `copy()` and `deepcopy()` side by side.', 'Ở đây các list bên trong được vẽ bằng mũi tên, `copy()` và `deepcopy()` đặt cạnh nhau.'),
+    moPhong('pyref', 'copy', ['copy against deepcopy', 'copy và deepcopy']),
     chay({ id: '3-1-luoi', tep: { 'grid.py': `
 bad = [[0] * 3] * 2
 bad[0][0] = 1

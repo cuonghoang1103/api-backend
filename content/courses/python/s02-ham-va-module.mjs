@@ -1,5 +1,5 @@
 /** Chương 2 — Hàm, module và package: tham số, phạm vi, import, cấu trúc dự án, lab, kiểm tra. */
-import { bai, quiz, h, p, ul, ol, bang, js, bay, kexau, o, dong, tang, hinh, ma, chay, repl, vet, giai, phaiRa } from './_chung.mjs';
+import { bai, quiz, h, p, ul, ol, bang, js, bay, kexau, o, dong, tang, hinh, ma, chay, repl, vet, moPhong, giai, phaiRa } from './_chung.mjs';
 import { DOC_TIEN, LY_DO, TO_GHI } from './_mau.mjs';
 
 const B1 = bai({
@@ -66,6 +66,8 @@ print(new_order("DN", **options))
 ` }, lenh: 'python3 stats.py' }),
     p('`return a, b, c` returns one tuple, and the caller takes it apart. In a definition the star **collects**, in a call it **spreads**. One star is for positions, two are for names. Frameworks use `**kwargs` a lot; in your own functions write the real names whenever you know them, because `**kwargs` swallows spelling mistakes.', '`return a, b, c` trả về một tuple, nơi gọi tháo nó ra. Trong định nghĩa, dấu sao **gom lại**; trong lời gọi, dấu sao **rải ra**. Một sao cho vị trí, hai sao cho tên. Framework dùng `**kwargs` rất nhiều; còn trong hàm của mình, biết tên thật thì viết tên thật, vì `**kwargs` nuốt luôn lỗi gõ sai.'),
     js(['`function f(a, b = 1) {}`', '`def f(a, b=1):`', ''], ['`f({ express: true })`', '`f(express=True)`', ['No options object needed.', 'Không cần object tuỳ chọn.']], ['`(...args) => {}`', '`def f(*args):`', ''], ['`return { low, high }`', '`return low, high`', ['For more than three values, return a dict or a dataclass (4.3).', 'Hơn ba giá trị thì trả về dict hoặc dataclass (4.3).']], ['`const f = (x) => x * 2`', '`f = lambda x: x * 2`', ['A lambda holds one expression only. For anything with a name use `def`.', 'lambda chỉ chứa một biểu thức. Cái gì có tên thì dùng `def`.']], ['hoisting', ['none', 'không có'], ['The `def` line must have run before the call.', 'Dòng `def` phải chạy trước lời gọi.']]),
+    p('What exactly does a function receive? Not a copy, but a second name for the same object. So changing the object is visible outside, and giving the parameter a new value is not. Guess the last line before you step through.', 'Vậy hàm nhận được đúng cái gì? Không phải bản chép, mà là một cái tên thứ hai cho cùng đối tượng. Vì thế sửa đối tượng thì bên ngoài thấy, còn gán giá trị mới cho tham số thì không. Hãy đoán dòng cuối trước khi bấm từng bước.'),
+    moPhong('pyref', 'function', ['a list goes into a function', 'một list đi vào hàm']),
     h('4. Functions are values', '4. Hàm cũng là giá trị'),
     chay({ id: '2-1-gia-tri', tep: { 'pick.py': `
 orders = [("SM-3", 80), ("SM-1", 35), ("SM-2", 35)]

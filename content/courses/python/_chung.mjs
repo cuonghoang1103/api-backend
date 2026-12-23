@@ -11,6 +11,7 @@
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import { labEmbed } from '../../_labs.mjs';
 import { GIANG } from './giang/index.mjs';
 
 const TEP = new URL('./_ket-qua.json', import.meta.url);
@@ -45,6 +46,8 @@ export const bay = (ten, en, vi) => k((n) => `<div class="pitfall co-tieu-de"><p
 export const kexau = (en, vi) => k((n) => `<h3>${n ? '🔐 Góc kẻ xấu, và cách phòng' : '🔐 The attacker’s view, and the defence'}</h3>\n<div class="callout warn">${(n ? vi : en).split('\n').map((x) => `<p>${md(x)}</p>`).join('')}</div>`);
 export const o = (en, vi, loai = '') => k((n) => `<div class="callout${loai ? ` ${loai}` : ''}">${(n ? vi : en).split('\n').map((x) => `<p>${md(x)}</p>`).join('')}</div>`);
 /** sơ đồ bước: [[nhãn, tiêu đề, mô tả]…], mỗi phần tử là chuỗi hoặc cặp */
+/** Mô phỏng bấm từng bước ở /dev-lab. */
+export const moPhong = (sim, preset, ten) => k((n) => labEmbed('dev-lab', sim, preset, n ? 'vi' : 'en', L(ten, n)));
 export const dong = (...b) => k((n) => `<div class="lz-flow">\n${b.map(([a, t, d]) => `  <div class="lz-step"><div class="lz-k">${md(L(a, n))}</div><div class="lz-t">${md(L(t, n))}</div><div class="lz-d">${md(L(d, n))}</div></div>`).join('\n')}\n</div>`);
 export const tang = (...b) => k((n) => `<div class="lz-stack">\n${b.map(([t, d]) => `  <div class="lz-layer"><span class="lz-lname">${md(L(t, n))}</span><span class="lz-lnote">${md(L(d, n))}</span></div>`).join('\n')}\n</div>`);
 export const KHOI_MA = [];

@@ -5178,3 +5178,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** chỉ trả client khi đã sẵn sàng, chờ tối đa 1,5 giây, sau đó 5 giây báo hỏng ngay.
 - **Ảnh hưởng:** nếu Redis chết thì mọi câu hỏi ở khung chat sẽ treo tới khi nó sống lại.
 - **Bài học:** đường "hỏng thì cho qua" phải có test với dịch vụ thật sự tắt.
+
+## 24/12/2026 — Gia sư trong bài chỉ biết bài đang mở, hỏi sang bài khác là trả lời đoán (GIASUKHOA2412)
+- **Triệu chứng:** mở bài 8.1 hỏi "chương nào dạy axios", "bài 5.2 khác gì bài này" thì CuongMini không có gì để dựa vào; hỏi "có khoá Docker không" thì trả lời là chưa có dù web có khoá Docker.
+- **Nguyên nhân:** `src/services/courseTutor.service.ts` chỉ đưa nội dung của đúng một bài. Bản đầu của phần tìm bài lại chỉ tra khoá khác khi trong khoá không bài nào khớp, mà bài 0.4 có nhắc Docker một câu nên không tra. Kèm theo: bỏ dấu thì "đi" thành "di", bị hiểu là "dependency injection" (`search/khoaTheoChuDe.ts`).
+- **Cách sửa:** `courseTutor.caKhoa.ts` + `courseTutor.khoChiMuc.ts`: mục lục cả khoá, tìm đoạn ở bài khác bằng BM25 trong RAM, model chỉ viết ký hiệu còn máy chủ dựng link; hỏi về khoá thì luôn tra cả web; "DI" chỉ nhận khi viết hoa.
+- **Ảnh hưởng:** mọi khoá, từ khi có gia sư tới 24/12/2026.
+- **Bài học:** đoạn trích từ bài khác là đường lộ đáp án mới: bài chữa quiz, chữa đề và đoạn chép lại câu quiz phải xét quyền ở máy chủ trước khi đưa cho model, không dặn model tự giữ.

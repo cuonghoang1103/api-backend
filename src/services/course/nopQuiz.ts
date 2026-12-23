@@ -81,6 +81,19 @@ export async function duocXemDapAn(userId: number | null | undefined, bai: { id:
   }
 }
 
+/**
+ * Trong các bài quiz cho sẵn, người này đã nộp lượt mới nhất (đúng đề hiện tại) ở những bài nào. Cùng luật với `duocXemDapAn`, một truy vấn cho cả
+ * khoá; phần admin / giảng viên do nơi gọi xét. Lỗi đọc ⇒ coi như chưa nộp bài nào.
+ */
+export async function quizDaNop(userId: number, ds: ReadonlyArray<{ id: number; deHash: string }>): Promise<Set<number>> {
+  if (!ds.length) return new Set();
+  try {
+    const l = await prisma.lessonQuizAttempt.findMany({ where: { userId, lessonId: { in: ds.map((x) => x.id) } }, orderBy: [{ lessonId: 'asc' }, { id: 'desc' }], distinct: ['lessonId'], select: { lessonId: true, submittedAt: true, deHash: true } });
+    const hash = new Map(ds.map((x) => [x.id, x.deHash]));
+    return new Set(l.filter((x) => x.submittedAt && x.deHash === hash.get(x.lessonId)).map((x) => x.lessonId));
+  } catch (e) { logger.warn('nopQuiz: không tra được các lượt làm quiz ⇒ coi như chưa nộp', { error: (e as Error).message }); return new Set(); }
+}
+
 /** Như trên khi chỉ có mã bài. Bài không phải QUIZ ⇒ true (không có đáp án nào để giấu). */
 export async function duocXemDapAnTheoBai(userId: number | null | undefined, lessonId: number): Promise<boolean> {
   try {

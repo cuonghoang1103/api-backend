@@ -64,3 +64,10 @@ test('người được miễn không xếp hàng, chỉ hỏi khi hết làn; �
 test('huỷ chỗ tạm không xoá chỗ mà một lượt khác đã nhận để chạy', async () => {
   const b = datCho(10); const nha = await batDauLuot(10, 700); b.huy(); assert.equal(dangGiu(10), 700); nha(); assert.equal(dangGiu(10), 0);
 });
+
+test('đóng trang trong lúc hỏi quyền miễn xếp hàng thì dừng; báo "đang chờ" bị lỗi không làm mất lượt', async () => {
+  const chay = await Promise.all(Array.from({ length: CHAY_CUNG_LUC }, () => batDauLuot(11, 1)));
+  const c = new AbortController(); const mien = async () => { c.abort(); return true; };
+  await assert.rejects(batDauLuot(11, 1, { signal: c.signal, mien }), DaHuyLuot); assert.equal(dangGiu(11), CHAY_CUNG_LUC);
+  const cho = batDauLuot(11, 1, { khiCho: () => { throw new Error('mất kết nối'); } }); await nghi(); chay.forEach((n) => n()); (await cho)(); assert.equal(dangGiu(11), 0);
+});

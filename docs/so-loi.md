@@ -4506,6 +4506,13 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Ảnh hưởng:** nội dung 4 khoá; vài video đã dựng còn nói theo bản cũ (danh sách trong báo cáo soát).
 - **Bài học:** bài lab phải chạy lại trong thư mục trống chỉ với những gì bài đưa ra; khoá jenkins-gitlab-ci và kubernetes còn dòng `npm install js-yaml` chưa ghim.
 
+## 23/12/2026 — Trang học bản EN còn nhiều khối tiếng Việt; mã trong bảng bị bẻ giữa chữ, mã trong câu mờ ở nền sáng (HOCEN2312)
+- **Triệu chứng:** người dùng EN thấy sổ tay 3 dòng, câu tự kiểm, quiz chương, mục lục video, tài liệu và câu hỏi theo slide bằng tiếng Việt; ô bảng hẹp hiện "CONFIRME / D"; mã trong câu văn gần như không đọc được ở giao diện sáng.
+- **Nguyên nhân:** các khối đó viết cứng tiếng Việt; `word-break: break-word` áp cả cho mã trong bảng; `.rich-content code` chỉ có một màu chữ dành cho nền tối.
+- **Cách sửa:** `frontend/src/lib/noi.ts` chọn chữ theo ngôn ngữ trang cho các khối của trang học; câu do nút gửi vẫn là tiếng Việt vì máy chủ nhận theo từng chữ, chỉ phần hiện ra được dịch (`cauHienThi.ts`). Bảng cuộn ngang, mã chỉ xuống dòng ở khoảng trắng. Thêm màu mã cho nền sáng.
+- **Ảnh hưởng:** mọi bài học. Nội dung bài do giảng viên viết không đổi.
+- **Bài học:** quét chữ tiếng Việt trên toàn bộ tệp trang học nạp vào, không chỉ tệp của trang.
+
 ## 23/12/2026 — Sơ đồ trong bài nền đen cứng, chữ chìm và tên bị cắt đuôi ở giao diện sáng (SODOSANG2312)
 - **Triệu chứng:** bài SWP391 3.11 nền sáng, cửa sổ hẹp: sơ đồ nền đen, nhãn xám trên xám, tên trạng thái mất chữ cuối ("PENDING_APPROVA").
 - **Nguyên nhân:** `mermaidRuntime.ts`, `MermaidDiagram.tsx`, `ExamRichContent.tsx` luôn đặt chủ đề tối; nhãn là HTML nên CSS của bài đổi màu và cỡ chữ sau khi mermaid đã đo khung; hình bị ép theo bề ngang màn hẹp.

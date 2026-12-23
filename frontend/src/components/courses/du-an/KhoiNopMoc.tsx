@@ -60,7 +60,7 @@ export default function KhoiNopMoc({
       });
       onData(r.data.data);
       if (laXong) { toast.success(t.daNopXong); onXong?.(); } else toast.success(t.daLuu);
-    } catch (e) { toast.error(loiCua(e, 'Chưa nộp được mốc.')); } finally { setGui(null); }
+    } catch (e) { toast.error(loiCua(e, locale === 'en' ? 'Could not submit the milestone.' : 'Chưa nộp được mốc.')); } finally { setGui(null); }
   };
 
   const trangThai = cua?.trangThai ?? null;

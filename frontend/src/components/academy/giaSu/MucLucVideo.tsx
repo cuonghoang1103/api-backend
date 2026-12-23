@@ -25,6 +25,7 @@ import {
   CAU_TOM_TAT_VIDEO, KHOA_TOM_TAT_VIDEO, cauTrongDoan, chiSoDangXem, denCua, doanCuaPhan, doanQuanhGiay,
 } from '@/lib/mucLucVideo';
 import { moGiaSuBai, useGiaSuBaiStore } from '@/store/giaSuBaiStore';
+import { useNoi } from '@/lib/noi';
 import './giaSu.css';
 
 type Track = 'VI' | 'EN' | 'YT';
@@ -87,6 +88,7 @@ export default function MucLucVideo({ lessonId, track, layGiay, tua }: {
     return () => window.clearInterval(h);
   }, [parts]);
 
+  const noi = useNoi();
   const [mo, datMo] = useState(true);
   const [moLoi, datMoLoi] = useState<number | null>(null);
   useEffect(() => { datMoLoi(null); }, [khoa]);
@@ -106,29 +108,29 @@ export default function MucLucVideo({ lessonId, track, layGiay, tua }: {
 
   const hoiDoanDangXem = () => {
     const g = layGiayRef.current() ?? 0;
-    moGiaSuBai(lessonId, { loai: 'doan', doan: { ...doanQuanhGiay(g, thoiLuong), ten: `Quanh ${moc(g)}` } });
+    moGiaSuBai(lessonId, { loai: 'doan', doan: { ...doanQuanhGiay(g, thoiLuong), ten: `${noi('Quanh', 'Around')} ${moc(g)}` } });
   };
 
   return (
-    <section className="gsb mt-3 overflow-hidden rounded-2xl" aria-label="Mục lục video"
+    <section className="gsb mt-3 overflow-hidden rounded-2xl" aria-label={noi('Mục lục video', 'Video chapters')}
       style={{ border: '1px solid var(--border-color)', background: 'var(--bg-card)' }}>
       <div className="flex flex-wrap items-center gap-2 px-3 py-2.5" style={{ borderBottom: mo && parts.length ? '1px solid var(--gsb-vien)' : undefined }}>
         <button type="button" onClick={() => datMo((v) => !v)} aria-expanded={mo}
           className="inline-flex min-w-0 items-center gap-2 text-left text-sm font-semibold" style={{ color: 'var(--gsb-chu)' }}>
           <ListVideo size={16} style={{ color: 'var(--gsb-nhan)' }} />
-          {parts.length ? <>Mục lục video <span className="gsb-huy-hieu">{parts.length} phần</span></> : 'Hỏi AI về video'}
+          {parts.length ? <>{noi('Mục lục video', 'Video chapters')} <span className="gsb-huy-hieu">{parts.length} {noi('phần', parts.length === 1 ? 'part' : 'parts')}</span></> : noi('Hỏi AI về video', 'Ask AI about the video')}
           {parts.length > 0 && <ChevronDown size={15} className={mo ? 'rotate-180 transition-transform' : 'transition-transform'} />}
         </button>
         <div className="gsb-goi-y ml-auto">
-          <button type="button" onClick={hoiDoanDangXem} title="Ghim ±30 giây quanh chỗ đang xem rồi hỏi CuongMini (Shift+A)">
-            <Target size={13} /> Hỏi đoạn đang xem
+          <button type="button" onClick={hoiDoanDangXem} title={noi('Ghim ±30 giây quanh chỗ đang xem rồi hỏi CuongMini (Shift+A)', 'Pin ±30 seconds around where you are and ask CuongMini (Shift+A)')}>
+            <Target size={13} /> {noi('Hỏi đoạn đang xem', 'Ask about this moment')}
           </button>
-          <button type="button" title="CuongMini tóm tắt video theo từng phần, có mốc bấm để tua"
+          <button type="button" title={noi('CuongMini tóm tắt video theo từng phần, có mốc bấm để tua', 'CuongMini summarises the video part by part, with timestamps you can click')}
             onClick={() => {
               useGiaSuBaiStore.getState().datCauCho({ lessonId, cau: CAU_TOM_TAT_VIDEO, cacheKey: KHOA_TOM_TAT_VIDEO });
               moGiaSuBai(lessonId);
             }}>
-            <Sparkles size={13} /> Tóm tắt video
+            <Sparkles size={13} /> {noi('Tóm tắt video', 'Summarise video')}
           </button>
         </div>
       </div>
@@ -143,7 +145,7 @@ export default function MucLucVideo({ lessonId, track, layGiay, tua }: {
               <li key={`${p.t}-${i}`} data-i={i}
                 style={{ background: dang ? 'var(--gsb-nhan-nhat)' : undefined, borderLeft: `3px solid ${dang ? 'var(--gsb-nhan)' : 'transparent'}` }}>
                 <div className="flex items-center gap-2 px-3 py-1.5">
-                  <button type="button" onClick={() => tua(p.t)} title={`Tua tới ${moc(p.t)}`}
+                  <button type="button" onClick={() => tua(p.t)} title={`${noi('Tua tới', 'Jump to')} ${moc(p.t)}`}
                     className="shrink-0 rounded-md px-1.5 py-0.5 text-xs font-semibold tabular-nums"
                     style={{ color: 'var(--gsb-nhan)', background: 'var(--gsb-nhan-nhat)' }}>
                     {moc(p.t)}
@@ -153,16 +155,16 @@ export default function MucLucVideo({ lessonId, track, layGiay, tua }: {
                     {p.ten}
                   </button>
                   <span className="hidden shrink-0 text-[11px] tabular-nums sm:inline" style={{ color: 'var(--gsb-chu-3)' }}>
-                    {Math.max(1, Math.round((denCua(parts, i, thoiLuong) - p.t) / 60))}{"\u00a0"}phút
+                    {Math.max(1, Math.round((denCua(parts, i, thoiLuong) - p.t) / 60))}{"\u00a0"}{noi('phút', 'min')}
                   </span>
                   <button type="button" onClick={() => datMoLoi(moLoiGiang ? null : i)} className="gsb-nut-tron" style={{ height: 26, minWidth: 26 }}
-                    aria-expanded={moLoiGiang} title="Xem lời giảng của phần này">
+                    aria-expanded={moLoiGiang} title={noi('Xem lời giảng của phần này', 'Read the transcript of this part')}>
                     <ChevronDown size={14} className={moLoiGiang ? 'rotate-180 transition-transform' : 'transition-transform'} />
                   </button>
                   <button type="button" onClick={() => moGiaSuBai(lessonId, { loai: 'doan', doan, theoMucLuc: true })}
                     className="gsb-nut-tron" style={{ height: 26, color: 'var(--gsb-nhan)', borderColor: 'var(--gsb-nhan-vien)' }}
-                    title={`Hỏi CuongMini về phần “${p.ten}”`}>
-                    <MessageCircleQuestion size={13} /> <span className="hidden sm:inline">Hỏi phần này</span>
+                    title={noi(`Hỏi CuongMini về phần “${p.ten}”`, `Ask CuongMini about “${p.ten}”`)}>
+                    <MessageCircleQuestion size={13} /> <span className="hidden sm:inline">{noi('Hỏi phần này', 'Ask about this')}</span>
                   </button>
                 </div>
                 {moLoiGiang && (

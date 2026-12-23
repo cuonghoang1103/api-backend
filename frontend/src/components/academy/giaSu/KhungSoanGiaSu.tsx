@@ -15,6 +15,7 @@ import { HOI_NHANH_DOAN, khoaCacheDoan } from '@/lib/mucLucVideo';
 import { cauHoiSlide, khoaCacheSlide } from '@/components/academy/docSlide';
 import type { TuyChonHoi } from '@/components/academy/useGiaSuBai';
 import { ChipNguCanh } from './TinNhanGiaSu';
+import { nhanDoanTiengAnh } from './cauHienThi';
 import { CHU_GIA_SU, useChuGiaSu, type ChuGiaSu } from './chuGiaSu';
 import './giaSu.css';
 
@@ -23,7 +24,7 @@ export function hoiNhanhCho(nc: NguCanhHoi, chu: ChuGiaSu = CHU_GIA_SU.vi): { nh
   if (nc.loai === 'doan') {
     const d = nc.doan;
     return HOI_NHANH_DOAN.map((k) => ({
-      nhan: k.nhan,
+      nhan: chu === CHU_GIA_SU.en ? nhanDoanTiengAnh(k.kieu) : k.nhan,
       cau: k.cau(d),
       opts: { nguCanh: nc, cauDaCoNguCanh: true, ...(nc.theoMucLuc ? { cacheKey: khoaCacheDoan(k.kieu, d) } : {}) },
     }));

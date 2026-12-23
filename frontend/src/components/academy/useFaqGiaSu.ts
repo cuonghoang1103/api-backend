@@ -18,6 +18,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import { api } from '@/lib/api';
+import { useNoi } from '@/lib/noi';
 
 export interface MucFaq {
   id: number;
@@ -32,6 +33,7 @@ export interface MucFaq {
 }
 
 export function useFaqGiaSu(duong: string, khoaDoiBai: number | string) {
+  const noi = useNoi();
   const [mo, datMo] = useState(false);
   const [ds, datDs] = useState<MucFaq[] | null>(null);
   const [dangTai, datDangTai] = useState(false);
@@ -79,24 +81,24 @@ export function useFaqGiaSu(duong: string, khoaDoiBai: number | string) {
       datDs([...cu, ...them.filter((x) => !daCo.has(x.id))]);
       datConNua(!!r.data?.data?.conNua);
     } catch {
-      toast.error('Không tải thêm được.');
+      toast.error(noi('Không tải thêm được.', 'Could not load more.'));
     } finally {
       datDangTai(false);
     }
-  }, [duong, ds, dangTai]);
+  }, [duong, ds, dangTai, noi]);
 
   // Đổi bài thì đóng và VỨT danh sách cũ — giữ lại là hiện câu hỏi của bài khác.
   useEffect(() => { datMo(false); datDs(null); datMoMuc(null); datConNua(false); }, [khoaDoiBai]);
 
   const xoa = useCallback(async (id: number) => {
-    if (!window.confirm('Xoá câu hỏi này khỏi mục Câu hỏi thường gặp?')) return;
+    if (!window.confirm(noi('Xoá câu hỏi này khỏi mục Câu hỏi thường gặp?', 'Remove this question from the FAQ?'))) return;
     try {
       await api.delete(`${duong}/${id}`);
       datDs((cu) => (cu ?? []).filter((x) => x.id !== id));
     } catch {
-      toast.error('Xoá không được.');
+      toast.error(noi('Xoá không được.', 'Could not remove it.'));
     }
-  }, [duong]);
+  }, [duong, noi]);
 
   const batMo = useCallback(() => {
     datMo((m) => {

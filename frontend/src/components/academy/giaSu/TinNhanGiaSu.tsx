@@ -17,7 +17,8 @@ import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 import type { LuotGiaSu, NguCanhHoi } from '@/store/giaSuBaiStore';
 import { giayTuURL, themLienKet } from '@/lib/mocThoiGian';
 import { nhanDoan } from '@/lib/mucLucVideo';
-import { useChuGiaSu } from './chuGiaSu';
+import { cauHienThi } from './cauHienThi';
+import { useChuGiaSu, useNgonNguGiaSu } from './chuGiaSu';
 import DangSoanCau from './DangSoanCau';
 import './giaSu.css';
 
@@ -80,6 +81,7 @@ export default function TinNhanGiaSu({
 }) {
   const iCuoi = turns.length - 1;
   const c = useChuGiaSu();
+  const ngon = useNgonNguGiaSu();
 
   /* Bấm mốc ⇒ tua. Chặn ở vùng bao (một trình nghe cho cả danh sách) vì `ChatMarkdown` tự vẽ thẻ <a>. */
   const bam = (e: MouseEvent<HTMLDivElement>) => {
@@ -105,7 +107,7 @@ export default function TinNhanGiaSu({
                   ))}
                 </div>
               )}
-              {t.nguCanh ? boDuoiNguCanh(t.content) : t.content}
+              {cauHienThi(t.nguCanh ? boDuoiNguCanh(t.content) : t.content, ngon)}
             </div>
           </div>
         ) : (

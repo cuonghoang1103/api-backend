@@ -453,6 +453,20 @@ export const NHAN_LOAI: Record<LoaiTaiLieu, string> = {
   'khoa-hoc': 'Khoá học', 'cong-cu': 'Công cụ', 'tai-ve': 'Tệp đi kèm', 'tham-khao': 'Tham khảo',
 };
 
+/** Chữ do bộ đọc tự đặt (không phải chữ giảng viên viết) ⇒ bản tiếng Anh. Chữ khác trả nguyên. */
+const CHU_TU_DAT: Record<string, string> = {
+  'Phòng thi': 'Exam Room', 'OS Lab — phòng lab hệ điều hành trực quan': 'OS Lab: visual operating-system lab', 'Từ điển lệnh': 'Command dictionary',
+  'Bài tập chạy thật, có lời giải — luyện song song với bài giảng': 'Runnable exercises with solutions, to practise alongside the lessons',
+  'Tệp đi kèm khoá — xem ở mục Tệp tải về': 'Attached to the course: see Downloads', 'Bản miễn phí': 'Free edition', 'Tài liệu đi kèm': 'Companion materials',
+  'Công cụ': 'Tools', 'Hướng dẫn cài công cụ & template': 'Tool setup guides and templates', 'Tệp đi kèm': 'Attached files', 'Tài liệu': 'Materials',
+};
+export const chuTaiLieu = (s: string, en: boolean): string => (en && Object.hasOwn(CHU_TU_DAT, s) ? CHU_TU_DAT[s] : s);
+
+export const NHAN_LOAI_EN: Record<LoaiTaiLieu, string> = {
+  'chinh-thuc': 'Official', 'thuc-hanh': 'Practice', video: 'Video', sach: 'Book', chuan: 'Standard / spec',
+  'khoa-hoc': 'Course', 'cong-cu': 'Tool', 'tai-ve': 'Attached file', 'tham-khao': 'Reference',
+};
+
 /** Link tìm kiếm cho mục không có URL (sách, giáo trình) — để mọi mục đều bấm được. */
 export const linkTimKiem = (ten: string) => `https://www.google.com/search?q=${encodeURIComponent(ten)}`;
 

@@ -50,6 +50,13 @@
 
 
 
+### 23/12/2026 — Trang nhạc — nhạc nền tải sẵn lẫn vào thư viện của chủ máy (NHACNEN2312)
+- **Triệu chứng:** 56 bài giấy phép mở (mưa, giông, Chopin) nằm giữa "Tất cả bài hát", vào cả số bài, phát ngẫu nhiên, lịch sử và danh sách hay nghe.
+- **Nguyên nhân:** script nhập ghi chúng với `category = NORMAL` như bài thường; không truy vấn nào nhìn `ma_nguon`.
+- **Cách sửa:** `getTracks` loại bài có `maNguon`, chỉ trả khi gọi `?category=KHONG_GIAN`; bảng Nhạc của Không gian mở sẵn mục "Nhạc nền" có tên giấy phép và link gốc. Không xoá, không sửa dữ liệu.
+- **Ảnh hưởng:** chỉ trang nhạc và robot bật nhạc ngẫu nhiên; bài đã nằm trong playlist hay mục Đã thích của ai thì vẫn ở đó.
+- **Bài học:** nhập dữ liệu hàng loạt vào bảng dùng chung thì phải hỏi "danh sách nào sẽ thấy chúng" trước khi chạy.
+
 ### 23/12/2026 — Chủ đề mùa — admin bật mà web không đổi gì suốt hai tuần (MUAUIV22312)
 - **Triệu chứng:** trang quản trị báo đã lưu "tự động, áp cho mọi người", `<html>` có `data-mua="dong"` nhưng không có tuyết ở trang nào.
 - **Nguyên nhân:** khi làm giao diện mới (06/12), `ChuDeMuaHost.tsx` thêm `|| uiV2` nên trả null ở mọi trang mới, và `ui-v2.css` giấu canvas cũ. Không có test nào nối "admin bật" với "có hiệu ứng trên trang".

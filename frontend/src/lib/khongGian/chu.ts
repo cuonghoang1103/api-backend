@@ -5,7 +5,7 @@ import type { HaiTiengChu } from './lopTieng';
 import type { Tiet } from './kho';
 
 const VI = {
-  tenTrang: 'Không gian', nhacThuong: 'Nhạc thường', remix: 'Remix', cacMuc: 'Các mục nhạc',
+  tenTrang: 'Không gian', nhacNen: 'Nhạc nền', trangGoc: 'Trang gốc', nhacThuong: 'Nhạc thường', remix: 'Remix', cacMuc: 'Các mục nhạc',
   bangCanh: 'Cảnh', bangNen: 'Tiếng nền', bangNhac: 'Nhạc', bangViec: 'Việc', bangPod: 'Podcast', viecHomNay: 'Việc hôm nay', toanMan: 'Toàn màn hình', dong: 'Đóng', bangChinh: 'Bảng chỉnh',
   canhDong: 'Cảnh động', gioTroi: 'Giờ ngoài trời', theoGioThat: 'Theo giờ thật của máy', thoiTiet: 'Thời tiết', tuDoi: 'Tự đổi cảnh', khong: 'Không', phutN: (n: number) => (n === 60 ? '1 giờ' : `${n} phút`),
   buoi: (m: number): string => (m < 300 ? 'Khuya rồi' : m < 660 ? 'Chào buổi sáng' : m < 840 ? 'Trưa rồi' : m < 1080 ? 'Chào buổi chiều' : 'Tối rồi'), chao: 'Ngồi xuống đây một lát.', vaoTieng: 'Vào và bật tiếng', vaoIm: 'Vào im lặng',
@@ -23,7 +23,7 @@ const VI = {
   den: { nha: 'Đốt lò sưởi', san: 'Đèn phố', phong: 'Đèn bàn', tau: 'Đèn toa', ho: 'Đèn', bien: 'Đèn' } as Record<MaCanh, string>,
 };
 const EN: typeof VI = {
-  tenTrang: 'Space', nhacThuong: 'Music', remix: 'Remix', cacMuc: 'Music sections',
+  tenTrang: 'Space', nhacNen: 'Ambient', trangGoc: 'Source', nhacThuong: 'Music', remix: 'Remix', cacMuc: 'Music sections',
   bangCanh: 'Scene', bangNen: 'Sounds', bangNhac: 'Music', bangViec: 'Tasks', bangPod: 'Podcast', viecHomNay: 'Today’s tasks', toanMan: 'Full screen', dong: 'Close', bangChinh: 'Panels',
   canhDong: 'Living scene', gioTroi: 'Time outside', theoGioThat: 'Follow my device’s clock', thoiTiet: 'Weather', tuDoi: 'Change scene automatically', khong: 'Never', phutN: (n) => (n === 60 ? '1 hour' : `${n} minutes`),
   buoi: (m) => (m < 300 ? 'It’s late' : m < 660 ? 'Good morning' : m < 840 ? 'It’s midday' : m < 1080 ? 'Good afternoon' : 'Good evening'), chao: 'Sit down for a while.', vaoTieng: 'Enter with sound', vaoIm: 'Enter quietly',

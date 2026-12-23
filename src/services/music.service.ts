@@ -357,6 +357,17 @@ export function normalizeCategory(value: unknown): 'NORMAL' | 'REMIX' {
   return String(value ?? '').toUpperCase() === 'REMIX' ? 'REMIX' : 'NORMAL';
 }
 
+/**
+ * Bài giấy phép mở (có `maNguon`: tiếng mưa, piano cổ điển…) là nhạc nền của Không gian (23/12/2026): không nằm trong thư viện,
+ * "Tất cả bài", số bài đếm được, lịch sử hay gợi ý. Chỉ `?category=KHONG_GIAN` lấy ra. Bài người dùng tự thích thì vẫn ở mục Đã thích.
+ */
+export const THU_VIEN_THUONG = { maNguon: null } as const;
+export const NHAC_KHONG_GIAN = { maNguon: { not: null }, category: 'NORMAL' } as const;
+const locThuVien = (category: unknown) =>
+  String(category ?? '').toUpperCase() === 'KHONG_GIAN'
+    ? NHAC_KHONG_GIAN
+    : { category: normalizeCategory(category), ...(normalizeCategory(category) === 'NORMAL' && THU_VIEN_THUONG) };
+
 // ─── Music Service Class ────────────────────────────────────
 
 export class MusicService {
@@ -376,11 +387,9 @@ export class MusicService {
     // Content bucket separation. Default to NORMAL so the regular music
     // library (and the "Tất cả" listing) never shows REMIX tracks. The
     // /music/remix deck passes category=REMIX to get only remixes.
-    const category = normalizeCategory(params.category);
-
     const where = {
       active: true,
-      category,
+      ...locThuVien(params.category),
       ...(params.keyword && {
         OR: [
           { title: { contains: params.keyword, mode: 'insensitive' as const } },

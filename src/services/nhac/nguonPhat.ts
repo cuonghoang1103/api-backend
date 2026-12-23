@@ -72,6 +72,8 @@ export function cheMotBai(bai: Record<string, unknown>, t: DongNghe | undefined,
   ra.audioUrl = cach === 'tep' ? linkPhat(t.id, ve) : ma ? `https://www.youtube.com/watch?v=${ma}` : n?.loai === 'ngoai' ? n.url : null;
   ra.lufs = t.lufs; ra.dinhDb = t.dinhDb;
   ra.giayPhep = t.giayPhep; ra.linkGiayPhep = t.linkGiayPhep; ra.linkNguon = t.linkNguon; ra.tamTrang = t.tamTrang;
+  // Trình phát và trang nhạc cần biết bài này thuộc Không gian để không trộn nó vào thư viện.
+  if (t.maNguon && ra.category === 'NORMAL') ra.category = 'KHONG_GIAN';
   if (nguoi.laChu) { ra.coQuyenPhat = t.coQuyenPhat; ra.nguonQuyen = t.nguonQuyen; ra.hocBai = t.hocBai; }
   else for (const k of ['nguonQuyen', 'nguoiThemId', 'maNguon']) delete ra[k];
   return ra;

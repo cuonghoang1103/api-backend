@@ -172,7 +172,7 @@ export function useTracks(params?: {
   page?: number;
   size?: number;
   keyword?: string;
-  category?: 'NORMAL' | 'REMIX';
+  category?: 'NORMAL' | 'REMIX' | 'KHONG_GIAN';
   /**
    * Nạp HẾT các trang (08/12/2026). Máy chủ chặn `size` ≤ 100 nên thư viện quá 100 bài
    * thì trang /music lặng lẽ chỉ thấy 100 bài mới nhất. Dừng ở 20 trang (2.000 bài).

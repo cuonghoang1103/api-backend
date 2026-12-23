@@ -15,10 +15,8 @@ ${cl('warn', `<p>${t('Break only copies. Everything in this lab happens in the f
 <p>${t('Pack version 1.0. Read the sixteen characters aloud to somebody, or into a voice message. Put exactly four things into the empty folder: the zip, <code>cai_dat.py</code>, <code>van_hanh.py</code> and the runbook. Switch the network off. Now install, with the characters from the voice message, not from the screen.', 'Đóng gói bản 1.0. Đọc mười sáu chữ đó cho một người nghe, hoặc ghi vào tin nhắn thoại. Đặt đúng bốn thứ vào thư mục trống: tệp zip, <code>cai_dat.py</code>, <code>van_hanh.py</code> và sổ tay. Tắt mạng. Giờ thì cài, dùng mười sáu chữ nghe từ tin nhắn thoại, không nhìn màn hình.')}</p>
 <p>${t('The database of the customer is not in your package, that is right. Give the practice server one, cut at 10:36, and prepare the day:', 'CSDL của khách không nằm trong gói, và như vậy là đúng. Hãy đưa cho máy tập một bản, cắt ở 10:36, rồi chuẩn bị dữ liệu trong ngày:')}</p>
 ${bash(`python3 cat_csdl.py "2026-11-24 10:36:00" tro-ly/du-lieu/cotrang.db
-cd tro-ly/du-lieu
-python3 ../chay/1.0/chuong-trinh/lam_sach.py
-python3 ../chay/1.0/chuong-trinh/soan_ngay.py 2026-11-24
-cd ..
+cd tro-ly
+python3 van_hanh.py nap
 python3 van_hanh.py bat
 python3 van_hanh.py trang-thai`)}
 <p>${t('Time 1: from the empty folder to "Đã bật bản 1.0".', 'Bấm giờ 1: từ thư mục trống tới lúc thấy "Đã bật bản 1.0".')}</p>
@@ -27,11 +25,12 @@ python3 van_hanh.py trang-thai`)}
 <p>${t('Before each one: back up, write down what you expect to see, start the watch. Repair with the runbook only. If the page does not help, repair the page.', 'Trước mỗi lần: sao lưu, ghi ra bạn đoán sẽ thấy gì, bấm giờ. Chỉ chữa bằng sổ tay. Trang giấy không giúp được thì sửa trang giấy.')}</p>
 <p><strong>${t('A. The power is gone.', 'A. Mất điện.')}</strong> ${t('Kill the page without warning, then bring it back:', 'Giết trang không báo trước, rồi dựng lại:')}</p>
 ${bash('kill -9 $(cat trang.pid)')}
+<p>${t('Then run <code>thu_mat_dien.py</code> of lesson 8.7 and write one sentence: why was "copied without an error" not enough?', 'Rồi chạy <code>thu_mat_dien.py</code> của bài 8.7 và viết một câu: vì sao "chép không lỗi" vẫn chưa đủ?')}</p>
 <p><strong>${t('B. The database is damaged.', 'B. CSDL bị hỏng.')}</strong> ${t('Switch the page off, answer nothing else, overwrite 6,000 bytes, switch it on:', 'Tắt trang, đừng làm gì khác, ghi đè 6.000 byte, rồi bật lại:')}</p>
 ${bash(`python3 van_hanh.py tat
 python3 -c "f = open('du-lieu/duyet.db', 'r+b'); f.seek(100); f.write(b'x' * 6000); f.close()"
 python3 van_hanh.py bat`)}
-<p><strong>${t('C. The new version is bad.', 'C. Bản mới bị tệ.')}</strong> ${t('Build your own version 1.1 with the changes of lesson 8.4, install it with a change request, and do not create <code>bac.json</code>. Linh sees no drafts any more, and the program says nothing about it. Go back to 1.0. Then do it again, properly.', 'Tự dựng bản 1.1 với các chỗ sửa ở bài 8.4, cài nó kèm phiếu thay đổi, và cố ý không tạo <code>bac.json</code>. Linh không còn thấy câu nháp nào, và chương trình không nói gì về chuyện đó. Lùi về 1.0. Rồi làm lại lần nữa cho đúng.')}</p>
+<p><strong>${t('C. The new version is bad.', 'C. Bản mới bị tệ.')}</strong> ${t('Build your own version 1.1 with the changes of lesson 8.4, install it with a change request, and do not create <code>bac.json</code>. Linh sees no drafts any more, and the program says nothing about it. Go back to 1.0, and type <code>lui</code> a second time, as people do. Then do it again, properly.', 'Tự dựng bản 1.1 với các chỗ sửa ở bài 8.4, cài nó kèm phiếu thay đổi, và cố ý không tạo <code>bac.json</code>. Linh không còn thấy câu nháp nào, và chương trình không nói gì về chuyện đó. Lùi về 1.0, và gõ <code>lui</code> thêm lần nữa, như người ta vẫn hay làm. Rồi làm lại cho đúng.')}</p>
 <p>${t('Times 2 to 4: from "it is broken" to "Linh can answer a ticket".', 'Bấm giờ 2 tới 4: từ lúc "hỏng rồi" tới lúc "Linh trả lời được một phiếu".')}</p>
 
 <h3>${t('Task 3: the Monday (40 minutes)', 'Việc 3: ngày thứ Hai đó (40 phút)')}</h3>

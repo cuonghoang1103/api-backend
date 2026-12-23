@@ -10301,7 +10301,7 @@
      "cau": [
       {
        "cau": "Dược sĩ đọc tờ đơn trong hai phút, không khám lại từ đầu",
-       "mau": "Cách lùi được viết trước khi tiến."
+       "mau": "Cách lùi được thử trước khi tiến, thử cùng với dữ liệu."
       }
      ]
     },
@@ -10378,7 +10378,7 @@
      "cau": [
       {
        "cau": "A pharmacist reads the slip in two minutes and does not examine you again",
-       "mau": "Going back is written before going forward."
+       "mau": "Going back is tried before going forward, with the data."
       }
      ]
     },

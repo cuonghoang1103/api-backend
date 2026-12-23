@@ -15,7 +15,7 @@ for f in sorted(os.listdir(f'{GOC}/bai')):
     p = f'{GOC}/bai/{f}'; CODE[f] = open(p, encoding='utf-8').read().rstrip()
     if f.endswith(('.py', '.csv', '.html', '.js')): shutil.copy(p, K)
 CAN_MAY = {'do_api.py', 'gui_ngay_tho.py', 'gui_an_toan.py', 'hoi_su_kien.py', 'hang_doi.py', 'odoo_jira.py', 'dong_bo.py'}
-KHONG_CHAY = {'chi-doc.sql', 'ke_toan.py', 'mo_hinh.py', 'kho_duyet.py', 'trang_duyet.py', 'vi_sao.py', 'bo_mau.py', 'bo_nhap.py', 'soan_nhap_2.py', 'thong_ke.py',
+KHONG_CHAY = {'chi-doc.sql', 'thu_lui.py', 'ke_toan.py', 'mo_hinh.py', 'kho_duyet.py', 'trang_duyet.py', 'vi_sao.py', 'bo_mau.py', 'bo_nhap.py', 'soan_nhap_2.py', 'thong_ke.py',
               'hoi_may.py', 'dong_goi.py', 'cai_dat.py', 'van_hanh.py', 'cat_csdl.py', 'soan_ngay.py', 'phieu_doi.py', 'thu_so_tay.py', 'thu_nhat_ky.py', 'dong_ho.py', 'su_co.py'}      # Chương 8: sinh_8.py chạy
 MCP = [{'jsonrpc': '2.0', 'id': 1, 'method': 'initialize', 'params': {'protocolVersion': '2025-06-18', 'capabilities': {}, 'clientInfo': {'name': 'thu', 'version': '1'}}}, {'jsonrpc': '2.0', 'method': 'notifications/initialized'},
        {'jsonrpc': '2.0', 'id': 2, 'method': 'tools/list'}, {'jsonrpc': '2.0', 'id': 3, 'method': 'tools/call', 'params': {'name': 'tra_don', 'arguments': {'ma': 'CT120750', 'luc': '2026-11-24 13:41:08'}}}]

@@ -39,7 +39,7 @@ export default {
   ] }),
 'fde-8-4-cicd-qua-nguoi-duyet': bai({
   cauHoi: s('Thay đổi có hai dòng. Mọi phép thử đều xanh. Câu hỏi nào làm lộ ra một lỗi đã nằm đó từ mấy tuần trước?', 'The change has two lines. All tests are green. Which question uncovers a mistake that has been there for weeks?'),
-  noiLienTuong: lt(['Dược sĩ đọc tờ đơn trong hai phút, không khám lại từ đầu', 'Cách lùi được viết trước khi tiến.', 'A pharmacist reads the slip in two minutes and does not examine you again', 'Going back is written before going forward.']),
+  noiLienTuong: lt(['Dược sĩ đọc tờ đơn trong hai phút, không khám lại từ đầu', 'Cách lùi được thử trước khi tiến, thử cùng với dữ liệu.', 'A pharmacist reads the slip in two minutes and does not examine you again', 'Going back is tried before going forward, with the data.']),
   moXe: { nhan: s('Kết quả chạy thật', 'Real output'), tieuDe: s('Nhật ký kể sai', 'The log tells a wrong story'), gioiThieu: s('Trợ lý đang tắt, Phúc tự viết câu trả lời.', 'The assistant is off, Phuc writes his own answer.'), khoi: [mx(
     [s('Sự thật', 'The truth'), s('Phúc thấy câu nháp:        False', 'Phuc sees a draft:        False'), [['False', s('Không ai cho anh xem gì cả.', 'Nobody showed him anything.')]]],
     [s('Nhật ký', 'The log'), s('nhật ký nói Phúc thấy nó:  True', 'the log says he saw it:   True'), [['True', s('Báo cáo thứ Sáu sẽ đếm đây là một câu nháp bị sửa.', 'The Friday report will count this as a draft that was changed.')]]])] },

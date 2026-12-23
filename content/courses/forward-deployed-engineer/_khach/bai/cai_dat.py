@@ -31,16 +31,22 @@ def cai(tep, *ma):
             raise SystemExit(f'Bản {ban} đã có. Bản đã giao thì không đổi nữa: sửa gì cũng phải mang số mới.')
         shutil.rmtree(dich + '.tam', ignore_errors=True)
         z.extractall(dich + '.tam')
-    os.replace(dich + '.tam', dich)
-    moi = 0
-    for thu_muc, _, ds in os.walk(f'{dich}/mac-dinh'):
+    moi, hoi = 0, []
+    for thu_muc, _, ds in os.walk(f'{dich}.tam/mac-dinh'):
         for t in ds:
-            sang = f'{GOC}/du-lieu/' + os.path.relpath(f'{thu_muc}/{t}', f'{dich}/mac-dinh')
+            ten = os.path.relpath(f'{thu_muc}/{t}', f'{dich}.tam/mac-dinh')
+            sang, cu = f'{GOC}/du-lieu/{ten}', f"{GOC}/chay/{doc('DANG_DUNG')}/mac-dinh/{ten}"
             if not os.path.exists(sang):                      # sổ tay của chị Hạnh có thể đã sửa: không bao giờ ghi đè
                 os.makedirs(os.path.dirname(sang), exist_ok=True)
-                shutil.copy(f'{thu_muc}/{t}', sang)
+                shutil.copy(f'{thu_muc}/{t}', sang + '.tam')
+                os.replace(sang + '.tam', sang)
                 moi += 1
+            elif bam(sang) != bam(f'{thu_muc}/{t}') and not (os.path.exists(cu) and bam(cu) == bam(f'{thu_muc}/{t}')):
+                hoi.append(ten)
+    os.replace(dich + '.tam', dich)                           # bước cuối cùng: mất điện trước dòng này thì coi như chưa cài, gõ lại là được
     print(f'Đã cài bản {ban}, thêm {moi} tệp vào du-lieu/. Chưa dùng: gõ "dung {ban}" khi sẵn sàng.')
+    if hoi:
+        print(f'Bản mặc định mới của {", ".join(sorted(hoi))} KHÁC bản đang dùng, và chưa được chép. Hỏi chị Hạnh muốn giữ bản nào.')
 
 def dung(ban):
     if not os.path.isdir(f'{GOC}/chay/{ban}'):
@@ -51,9 +57,14 @@ def dung(ban):
     print(f'Đang dùng bản {ban}. Tắt rồi bật lại để có hiệu lực.')
 
 def lui():
-    if not doc('TRUOC_DO'):
+    tot = doc('TRUOC_DO')                                     # không ghi đè tệp này: người đang hoảng hay gõ hai lần
+    if not tot:
         raise SystemExit('Chưa có bản nào trước đó.')
-    dung(doc('TRUOC_DO'))
+    if doc('DANG_DUNG') == tot:
+        print(f'Đang dùng bản {tot} rồi, đó chính là bản trước. Không lùi tiếp.')
+        return
+    ghi('DANG_DUNG', tot)
+    print(f'Đang dùng bản {tot}. Tắt rồi bật lại để có hiệu lực.')
 
 def kiem_lai():
     ban = doc('DANG_DUNG')

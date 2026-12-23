@@ -373,7 +373,7 @@ export const SO = {
  "v_sai": 5,
  "v_dong_phut": 317,
  "v_tep": 34,
- "v_kb": 522,
+ "v_kb": 524,
  "v_khoa_hong": 9,
  "v_sdt_sot": 4443,
  "v_tuoi": 54,

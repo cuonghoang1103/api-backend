@@ -7,7 +7,7 @@ SUA = {
         ("cau=cau, nhap=p['nhap'], su_that=st", "cau=cau, nhap=nhap, su_that=st"),
     ]},
     '1.2': {f: [(dau, 'import dong_ho                                             # phải là dòng import đầu tiên\n' + dau)] for f, dau in (
-        ('trang_duyet.py', 'import json, os, sys, time\n'), ('soan_ngay.py', 'import json, sqlite3, sys\n'), ('giam_sat.py', 'import json, os, sqlite3, sys, tempfile, time\n'), ('don_dem.py', 'import glob, os, re, time\n'))},
+        ('trang_duyet.py', 'import json, os, sys, time\n'), ('soan_ngay.py', 'import json, os, sqlite3, sys\n'), ('giam_sat.py', 'import json, os, sqlite3, sys, tempfile, time\n'), ('don_dem.py', 'import glob, os, re, sys, time\n'))},
 }
 
 def sua(thu_muc, ban):

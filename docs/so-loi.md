@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Khoá FDE Chương 8 — máy báo "Đã khôi phục", "Đã bật" trong khi CSDL hỏng (FDEBAO2312)
+- **Triệu chứng:** mất điện giữa lúc ghi rồi khôi phục thì máy báo xong mà `database disk image is malformed`; đổi tên cột rồi lùi bản thì in "Đã bật" mà danh sách phiếu chết; `lui` hai lần quay lại bản hỏng; cài dở vì mất điện thì báo "đã có"; dùng thật mà đồng hồ đứng ở 24/11.
+- **Nguyên nhân:** `van_hanh.py › khoi_phuc` để lại `duyet.db-journal`, SQLite áp nó lên bản vừa chép; `bat` chỉ hỏi trang chủ; `phieu_doi.py` in cứng "dữ liệu không bị đụng tới"; `cai_dat.py` đổi tên thư mục trước khi chép xong và `lui` ghi đè `TRUOC_DO`; không chỗ nào đặt `GIO_DAU=bay-gio`.
+- **Cách sửa:** dời `-journal/-wal/-shm` rồi kiểm lại đúng tệp sắp dùng; `bat` đọc `/api/hang`; `thu_lui.py` chạy thật cũ → mới → cũ, hỏng thì không cho giao; đổi tên thư mục ở bước cuối; tệp `GIO_DAU` dùng chung cho mọi lệnh; thêm việc tự chạy `nap`, `don-dem`.
+- **Ảnh hưởng:** phần mềm mẫu của khoá, chưa lên web; người soát dựng lại được cả năm.
+- **Bài học:** câu báo thành công phải đứng sau phép kiểm "người dùng làm việc lại được chưa", không phải sau "lệnh chép không lỗi"; lùi chương trình không lùi được dữ liệu.
+
 ### 23/12/2026 — Khoá FDE Chương 6 — nhật ký ghi câu nháp mà không ai thấy; trang chạy sai khi máy chủ để giờ UTC (FDEGIO2312)
 - **Triệu chứng:** trợ lý đang tắt mà nhật ký vẫn ghi `nhap`, báo cáo đếm thành "câu nháp bị sửa"; đặt `TZ=UTC` thì danh sách phiếu trống, buổi chiều 5 phiếu hiện "còn ở kho" dù đã giao, không dòng lỗi nào.
 - **Nguyên nhân:** `kho_duyet.py › gui()` lấy `nhap` từ bảng phiếu thay vì từ lần mở; CSDL ghi giờ Việt Nam không kèm múi giờ, còn mã dùng giờ của máy.

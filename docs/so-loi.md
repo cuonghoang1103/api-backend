@@ -5,6 +5,27 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Khoá học — khoá nào cũng chiếu cùng một video cài công cụ (VIDEOCONGCU2412)
+- **Triệu chứng:** vào khoá mạng hay DDoS, bài "Bộ công cụ" mở đầu bằng video lấy PostgreSQL làm ví dụ. Mọi khoá đều như vậy, người học tưởng phải cài PostgreSQL.
+- **Nguyên nhân:** `scripts/lib/bo-cong-cu.mjs › dungBai()` gắn video chung `tool-0-1` làm video chính cho mọi khoá, không hỏi khoá cần cài gì. Phần "Một việc, hai cách" hiện video nhóm chỉ vì khoá có dính một công cụ trong nhóm, kể cả công cụ để tới sau.
+- **Cách sửa:** mỗi video khai `day` (những công cụ được cài thật trong video). Video chính là bản riêng của khoá, hoặc video nhóm dạy đúng và đủ thứ khoá bắt buộc cài ngay; không có thì bài chỉ có phần chữ và nói rõ video đang làm. Video chung dời về trang `/bo-cong-cu#vi-sao`. Bộ seed gỡ video cũ (`ganVideoBoCongCu`), vì trước giờ seed không bao giờ xoá video.
+- **Ảnh hưởng:** 144 khoá có bài này từ 23/12. Soát lệnh thật trong bài còn thấy khoá RAG khai nhầm Node.js, trong khi 40 bài chạy bằng uv; đã sửa.
+- **Bài học:** nội dung dùng chung phải khai nó dành cho ai, và có test chặn khi đặt sang chỗ khác. Danh sách công cụ của khoá phải so với lệnh trong bài, không viết theo trí nhớ.
+
+### 24/12/2026 — Video — thư mục hạ tầng bị dọn, giọng trên Colab hỏng 11 giờ mà không ai hay (COLABBO2412)
+- **Triệu chứng:** hàng giọng có 11 tập được giao cho máy Colab từ tối 23/12 mà không tập nào xong; nhật ký chỉ có dòng "cài HỎNG", máy vẫn thuê và vẫn dựng hình.
+- **Nguyên nhân:** `/mnt/kioxia/colab-bo` (gói mã + model giọng gửi lên mỗi máy mới) bị xoá lúc 15:02 trong đợt dọn ổ. `dieu-colab.sh` cài hỏng vẫn giao việc, nên khoá tập nằm ở đó và làn máy nhà cũng không nhận được.
+- **Cách sửa:** dựng lại gói, cài bù lên máy đang chạy (`cai-bu.sh`), thêm bước tự dựng lại khi thiếu gói, và đặt tệp `KHONG-XOA.txt` trong các thư mục hạ tầng trên ổ kioxia.
+- **Ảnh hưởng:** bốn khoá sắp đủ video trễ một buổi. Không mất dữ liệu.
+- **Bài học:** bước chuẩn bị hỏng thì không được nhận việc. Thư mục nào máy cần thì phải tự nói ra là đừng xoá, và phải tự dựng lại được.
+
+### 24/12/2026 — Video — làn dựng trên Colab thiếu ảnh mượn của tập khác (ANHMUON2412)
+- **Triệu chứng:** bốn tập FER202 dựng trên Colab dừng với "ẢNH KHÔNG NẠP ĐƯỢC", trong khi máy nhà dựng được.
+- **Nguyên nhân:** `render-colab.sh` chỉ gửi `public/bai/<id>` của chính tập đó; tập mượn ảnh của tập khác qua mã dùng chung (`import '../fer-10-1/chung10'`) thì ảnh 404.
+- **Cách sửa:** `anh-muon.py` đi theo các import để tìm thư mục được mượn, rồi gửi kèm. Chốt chặn `chotAnh.ts` là thứ đã làm lỗi này lộ ra, thay vì ra một video có ô trắng.
+- **Ảnh hưởng:** chậm chừng 30 phút, không video hỏng nào lọt ra.
+- **Bài học:** phụ thuộc giữa các tập phải tính từ mã, đừng trông vào tên thư mục.
+
 ### 24/12/2026 — Khoá học — mọi bài giáo trình khai địa chỉ chính là /courses (CANONICALGT2412)
 - **Triệu chứng:** thẻ canonical của `/courses/<khoá>/giao-trinh/<bài>` trỏ về `https://cuongthai.com/courses`, tức tự nhận là bản sao của trang danh sách.
 - **Nguyên nhân:** `app/courses/layout.tsx` khai canonical cho riêng trang danh sách nhưng layout truyền xuống mọi trang con; trang bài không khai lại. Trang cũng `noindex` cả khi backend lỗi tạm.

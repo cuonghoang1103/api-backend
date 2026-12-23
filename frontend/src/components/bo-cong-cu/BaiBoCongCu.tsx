@@ -41,6 +41,8 @@ export function NoiDungBoCongCu({ d, n, tenKhoa }: { d: BoCongCuKhoa; n: NgonNgu
     <div className={s.goc}>
       <p className={s.dan}>{c.dan}</p>
       <p className={s.dan}>{c.dan0}</p>
+      {!d.videoKhoa && <p className={s.nho} style={{ marginTop: '0.75rem', maxWidth: '65ch' }}>{c.chuaVideo}</p>}
+      {d.videoChung.video && <p className={s.nho} style={{ marginTop: '0.35rem' }}><Link href="/bo-cong-cu#vi-sao">{c.videoVi}</Link></p>}
       {ngay.length > 0 && (
         <>
           <div className={s.thanhMay}>

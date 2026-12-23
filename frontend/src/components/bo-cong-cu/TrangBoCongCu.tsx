@@ -51,8 +51,9 @@ export default function TrangBoCongCu({ duLieu = null, ngonNgu }: { duLieu?: Ton
               return cua.length ? <section key={g.id} className={s.muc} id={g.id}><h2>{g[n]}</h2><ul className={s.ds}>{cua.map((x) => <HangCongCu key={x.id} c={x} h={h} n={n} noi="trang" />)}</ul></section> : null;
             })}
             <MayKhac ds={khong} h={h} n={n} />
-            <section className={s.muc}>
+            <section className={s.muc} id="vi-sao" style={{ scrollMarginTop: '6rem' }}>
               <h2>{c.viSao}</h2>
+              {d.videoChung.video && <video className={s.phim} src={d.videoChung.video.url} poster={d.videoChung.video.poster} controls playsInline preload="none" aria-label={d.videoChung.ten[n]} />}
               <dl className={s.soSanh}>{c.viSaoY.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
             </section>
             {nhomVideo.length > 0 && <section className={s.muc}><h2>{c.hai}</h2><HaiCach key={nghe} nhom={nhomVideo} n={n} /><p className={s.nho} style={{ marginTop: '1rem', maxWidth: '65ch' }}>{c.docDau}</p></section>}

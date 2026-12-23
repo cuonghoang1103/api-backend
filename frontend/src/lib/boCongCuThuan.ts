@@ -25,6 +25,7 @@ export interface NhomVideo {
 export interface BoCongCuKhoa {
   khoa: string; ngayKiem: string; baiCaiDat: BaiTomTat | null; congCu: CongCuCuaKhoa[];
   oTruong: Array<{ truong: HaiNgu; oDay: HaiNgu }>; khongCai: Array<HaiNgu & { link?: string }>;
+  /** Video chính của khoá này (đang phát ở đầu bài). null = chưa làm: bài chỉ có phần chữ. */ videoKhoa?: (VideoTep & { id: string }) | null;
   videoChung: { id: string; ten: HaiNgu; video: VideoTep | null }; nhom: NhomVideo[];
 }
 export interface TongBoCongCu {

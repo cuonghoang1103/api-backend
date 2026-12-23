@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { before, describe, it } from 'node:test';
 import { pathToFileURL } from 'node:url';
-import { chenBoCongCu, LOAI_BO_CONG_CU, slugBai, slugKhoa } from './lib/bo-cong-cu.mjs';
+import { chenBoCongCu, LOAI_BO_CONG_CU, slugBai, slugKhoa, videoChinh } from './lib/bo-cong-cu.mjs';
 import { ganMuc0Flm } from './lib/academy-muc0-flm.mjs';
 
 const GOC = 'content/bo-cong-cu'; const doc = (f) => JSON.parse(fs.readFileSync(path.join(GOC, f), 'utf8'));
@@ -49,8 +49,31 @@ describe('dữ liệu Bộ công cụ', () => {
   it('id công cụ và id video ở mọi chỗ đều có thật', () => {
     for (const n of nv.nhom) for (const c of n.congCu) assert.ok(id.has(c), `${n.id}: ${c}`);
     for (const n of nghe) for (const c of n.congCu) assert.ok(id.has(c), `${n.id}: ${c}`);
-    for (const k of Object.keys(video)) assert.ok(k === nv.chung.id || idVideo.has(k), `video.json: ${k}`);
+    for (const k of Object.keys(video)) assert.ok(k === nv.chung.id || idVideo.has(k) || (k.startsWith('khoa/') && khoa.some(([s]) => `khoa/${s}` === k)), `video.json: ${k}`);
+    for (const [k, v] of Object.entries(video)) if (k !== nv.chung.id) { assert.ok(v.day?.length, `video.json: ${k} không khai "day" (video dạy cài gì)`); for (const c of v.day) assert.ok(id.has(c), `video.json ${k}: ${c}`); }
     for (const v of Object.values(video)) assert.match(v.url, /^https:\/\/media\.cuongthai\.com\//);
+  });
+});
+
+describe('video chính của bài: đúng công cụ của CHÍNH khoá đó', () => {
+  const ngayCua = (cfg) => new Set(cfg.congCu.filter((c) => c.muc === 'ngay').map((c) => c.id));
+  it('không khoá nào chiếu video chung; video đang chiếu chỉ dạy cài thứ khoá cần ngay', () => {
+    let co = 0;
+    for (const [slug, cfg] of khoa) {
+      const v = videoChinh(cfg); if (!v) continue; co++;
+      assert.notEqual(v.url, video[nv.chung.id].url, `${slug}: đang chiếu video chung`);
+      const ngay = ngayCua(cfg); for (const c of v.day) assert.ok(ngay.has(c), `${slug}: video ${v.id} dạy cài ${c}, khoá này không cần`);
+      for (const c of cfg.congCu) if (c.muc === 'ngay' && !c.tuyChon) assert.ok(v.day.includes(c.id), `${slug}: video ${v.id} thiếu ${c.id}`);
+    }
+    assert.ok(co > 0, 'không khoá nào có video');
+  });
+  it('khoá mạng và DDoS không bao giờ nhận video cài PostgreSQL', () => {
+    const pg = { 'tool-1-1': { url: 'https://media.cuongthai.com/x.mp4', day: ['postgresql', 'dbeaver'] }, [nv.chung.id]: video[nv.chung.id] };
+    for (const s of ['networking-for-developers', 'ddos-protection', 'computer-networking']) { const cfg = khoa.find(([k]) => k === s)[1]; assert.equal(videoChinh({ ...cfg, nhomVideo: ['tool-1-1', nv.chung.id] }, pg), null, s); }
+  });
+  it('video ghép riêng của khoá luôn được ưu tiên', () => {
+    const cfg = khoa.find(([k]) => k === 'typescript')[1]; const u = 'https://media.cuongthai.com/rieng.mp4';
+    assert.equal(videoChinh(cfg, { ...video, 'khoa/typescript': { url: u, day: ['nodejs', 'vscode'] } }).url, u);
   });
 });
 

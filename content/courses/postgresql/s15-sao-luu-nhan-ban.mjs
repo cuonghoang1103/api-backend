@@ -46,7 +46,7 @@ real 0.655s
 3.9M	dir</div>
 <p>Same data (the 49 MB <code>ctshop</code> database of the slides: 300,000 orders), and the custom format is roughly <strong>4× smaller</strong> because it compresses — while plain was the fastest to write, precisely because it does not compress. Size is the least of custom's advantages:</p>
 <div class="lz-stack">
-<div class="lz-layer"><span class="lz-lname"><code>plain</code> (mặc định)</span><span class="lz-lnote">A text file of <code>CREATE</code> and <code>COPY</code> statements. Readable, diffable, and restored with <code>psql</code>. All or nothing — you cannot restore one table without editing the file.</span></div>
+<div class="lz-layer"><span class="lz-lname"><code>plain</code> (default)</span><span class="lz-lnote">A text file of <code>CREATE</code> and <code>COPY</code> statements. Readable, diffable, and restored with <code>psql</code>. All or nothing — you cannot restore one table without editing the file.</span></div>
 <div class="lz-layer"><span class="lz-lname"><code>custom</code> (<code>-Fc</code>)</span><span class="lz-lnote">Compressed, and it carries a <strong>table of contents</strong>. <code>pg_restore</code> can list what is inside, restore a single table, restore data without indexes, or reorder. <strong>The default you should use.</strong></span></div>
 <div class="lz-layer"><span class="lz-lname"><code>directory</code> (<code>-Fd</code>)</span><span class="lz-lnote">One file per table in a directory. The only format that supports <code>-j</code> parallel dump, so it is what you want for a large database. Restores in parallel too.</span></div>
 </div>

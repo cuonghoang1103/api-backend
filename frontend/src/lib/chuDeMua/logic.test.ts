@@ -53,7 +53,8 @@ describe('màn tập trung / màn tắt', () => {
   });
   it('Notes không bao giờ mang mùa; màn yên vẫn mang màu', () => {
     assert.deepEqual(trangThaiDom('xuan', '/notes/abc'), { mua: null, yen: false });
-    assert.deepEqual(trangThaiDom('dong', '/exam'), { mua: 'dong', yen: true });
+    assert.deepEqual(trangThaiDom('dong', '/exam'), { mua: 'dong', yen: false });
+    for (const p of ['/exam/MAE101', '/exam/12', '/exam/phong/347', '/exam/attempt/9']) assert.deepEqual(trangThaiDom('dong', p), { mua: 'dong', yen: true }, p);
     assert.deepEqual(trangThaiDom('ha', '/feed'), { mua: 'ha', yen: false });
     assert.deepEqual(trangThaiDom('macDinh', '/feed'), { mua: null, yen: false });
   });

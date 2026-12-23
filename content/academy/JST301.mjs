@@ -15,14 +15,14 @@ const c1 = doc('jst301-1-1-overview-criteria', '1.1 — Translation overview & t
   'Dịch là gì; biên dịch vs phiên dịch; ba tiêu chí tín (信) - đạt (達) - nhã (雅); ví dụ ba bản dịch cho cùng một câu.',
   [[
     `<span class="eyebrow">JST301 · Chapter 1 · Lesson 1.1</span>
-<h2>Translation overview &amp; the tín-đạt-nhã criteria</h2>
+<h2>Translation overview &amp; the three criteria: faithfulness, fluency, elegance (tín-đạt-nhã)</h2>
 <p class="lead">Translation (<strong>翻訳, honyaku</strong>) turns a source-language text into a target-language text while keeping its meaning, tone and effect. Japanese→Vietnamese translation is never word-for-word substitution — it is <strong>reconstructing meaning</strong> across two very different grammars.</p>
-<h3>Biên dịch (translation) vs phiên dịch (interpretation)</h3>
+<h3>Written translation (biên dịch) vs interpreting (phiên dịch)</h3>
 <ul>
-<li><strong>Biên dịch — 翻訳 (honyaku)</strong> — written text; there is time to revise and polish.</li>
-<li><strong>Phiên dịch — 通訳 (tsūyaku)</strong> — spoken, real time; no chance to redo it.</li>
+<li><strong>Written translation (biên dịch) — 翻訳 (honyaku)</strong> — written text; there is time to revise and polish.</li>
+<li><strong>Interpreting (phiên dịch) — 通訳 (tsūyaku)</strong> — spoken, real time; no chance to redo it.</li>
 </ul>
-<h3>The three classical criteria: tín (信) - đạt (達) - nhã (雅)</h3>
+<h3>The three classical criteria: faithfulness (信, tín) - fluency (達, đạt) - elegance (雅, nhã)</h3>
 <p>Coined by the scholar Nghiêm Phục (厳復, Yan Fu), still the working standard for Japanese-Vietnamese translators:</p>
 <ul>
 <li><strong>Tín (信, faithfulness)</strong> — accurate to the source meaning; nothing added, nothing dropped.</li>
@@ -44,7 +44,7 @@ Draft 2 (tín + đạt):
 Draft 3 (tín + đạt + nhã, văn phong trang trọng hơn):
   "Mỗi sáng, ông Tanaka đều dậy sớm và dùng cà phê trước khi đến công ty."
 </code></pre>
-<div class="callout"><span class="badge">Nguyên tắc xuyên suốt môn</span> Không có bản dịch "đúng duy nhất" — chỉ có bản dịch phù hợp hơn với văn cảnh, đối tượng đọc và mục đích. JST301 luyện bạn chọn phương án phù hợp nhất trong từng tình huống.</div>`,
+<div class="callout"><span class="badge">The principle that runs through the course</span> There is no single "correct" translation — only one that fits the context, the reader and the purpose better. JST301 trains you to pick the best-fitting option in each situation.</div>`,
     `<span class="eyebrow">JST301 · Chương 1 · Bài 1.1</span>
 <h2>Tổng quan dịch thuật &amp; tiêu chí tín-đạt-nhã</h2>
 <p class="lead">Dịch thuật (<strong>翻訳, honyaku</strong>) là chuyển một văn bản từ ngôn ngữ nguồn sang ngôn ngữ đích mà vẫn giữ được nghĩa, giọng điệu và hiệu quả. Dịch Nhật-Việt không phải là thay từng từ — đó là <strong>dựng lại nghĩa</strong> giữa hai hệ ngữ pháp rất khác nhau.</p>
@@ -115,7 +115,7 @@ Reordered for Vietnamese (relative clause moves AFTER the noun):
 Romaji:      (Watashi wa) ashita, Nihon e ikimasu.
 Translation: "Ngày mai, tôi sẽ đi Nhật Bản." (chủ ngữ "tôi" được bổ sung từ ngữ cảnh)
 </code></pre>
-<div class="callout"><span class="badge">Quy trình dịch câu Nhật</span> (1) Xác định trợ từ để biết ai làm gì với ai; (2) tìm động từ cuối câu để biết hành động chính; (3) suy ra thành phần bị lược từ ngữ cảnh; (4) sắp lại theo trật tự SVO của tiếng Việt.</div>`,
+<div class="callout"><span class="badge">The process for translating a Japanese sentence</span> (1) Use the particles to see who does what to whom; (2) find the verb at the end of the sentence for the main action; (3) infer the omitted parts from context; (4) rearrange everything into the SVO order of Vietnamese.</div>`,
     `<span class="eyebrow">JST301 · Chương 2 · Bài 2.1</span>
 <h2>Khác biệt cấu trúc Nhật-Việt &amp; điều chỉnh trật tự (SOV → SVO)</h2>
 <h3>Hai bộ khung câu rất khác nhau</h3>
@@ -184,7 +184,7 @@ const c3 = doc('jst301-3-1-kango-hanviet', '3.1 — Sino-Japanese vocabulary (�
   âm Hán-Việt: "đại trượng phu" -&gt; nghĩa hoàn toàn KHÁC nghĩa dùng thực tế
   nghĩa thực tế: "không sao", "ổn", "được đấy" (an toàn/ổn thỏa)
 </code></pre>
-<div class="callout"><span class="badge">Principle</span> Âm Hán-Việt là điểm khởi đầu tốt để đoán nghĩa, KHÔNG phải quy tắc dịch chắc chắn — luôn kiểm tra nghĩa thực dùng và tự nhiên hoá bằng từ thuần Việt khi cần.</div>`,
+<div class="callout"><span class="badge">Principle</span> A Sino-Vietnamese reading is a good starting point for guessing the meaning, NOT a reliable translation rule — always check the meaning in actual use, and switch to a native Vietnamese word when that sounds more natural.</div>`,
     `<span class="eyebrow">JST301 · Chương 3 · Bài 3.1</span>
 <h2>Dịch từ Hán-Nhật (漢語) &amp; tương ứng Hán-Việt</h2>
 <p class="lead">Cả tiếng Nhật lẫn tiếng Việt đều vay mượn rất nhiều từ vựng từ chữ Hán (漢字). Nhiều từ Hán-Nhật (<strong>漢語, kango</strong>) ánh xạ gần như trực tiếp sang âm Hán-Việt tương ứng — một lối tắt hữu ích, nhưng cũng là cái bẫy.</p>
@@ -253,7 +253,7 @@ Teineigo (lịch sự thông thường):
   Kore o mite kudasai.
   -&gt; "Xin anh/chị xem cái này giúp tôi."
 </code></pre>
-<div class="callout"><span class="badge">Chiến lược dịch kính ngữ</span> Đừng cố tìm một "động từ kính ngữ" tương ứng trong tiếng Việt — nó không tồn tại. Hãy chuyển sắc thái tôn kính/khiêm nhường vào: (1) đại từ xưng hô phù hợp vai vế, (2) các từ đệm như "ạ / xin phép / kính mong", (3) mức độ trang trọng của từ vựng.</div>`,
+<div class="callout"><span class="badge">A strategy for translating honorifics</span> Do not hunt for a matching "honorific verb" in Vietnamese — it does not exist. Move the respectful or humble tone into: (1) forms of address that fit the relationship, (2) softening words such as "ạ / xin phép / kính mong", (3) how formal the vocabulary is.</div>`,
     `<span class="eyebrow">JST301 · Chương 4 · Bài 4.1</span>
 <h2>Dịch câu &amp; xử lý kính ngữ (敬語) khi dịch</h2>
 <h3>Ba tầng kính ngữ tiếng Nhật</h3>
@@ -318,7 +318,7 @@ Translation:
   "Thứ Hai tuần sau, từ 9 giờ sẽ tiến hành kiểm tra cắt điện toàn bộ tòa nhà.
    Kính mong Quý khách/anh chị hợp tác."
 </code></pre>
-<div class="callout"><span class="badge">Principle</span> Văn bản đời sống/công sở ưu tiên TÍN + ĐẠT (đúng thông tin, đọc tự nhiên theo văn phong hành chính Việt) hơn là dịch sát câu chữ từng công thức xã giao.</div>`,
+<div class="callout"><span class="badge">Principle</span> Everyday and office texts put FAITHFULNESS + FLUENCY first (correct information that reads naturally in Vietnamese administrative style), ahead of a literal rendering of every polite formula.</div>`,
     `<span class="eyebrow">JST301 · Chương 5 · Bài 5.1</span>
 <h2>Dịch văn bản đời sống, thông tin &amp; công sở</h2>
 <h3>Câu mở đầu email công việc là công thức, không phải câu cần dịch sát nghĩa</h3>
@@ -378,7 +378,7 @@ Translation: "Chính phủ đã công bố dự thảo ngân sách năm tài kh�
 輸出入 (ゆしゅつにゅう, yushutsunyū)   -&gt; xuất nhập khẩu
 株式会社 (かぶしきがいしゃ)            -&gt; công ty cổ phần
 </code></pre>
-<div class="callout"><span class="badge">Principle</span> Với báo chí/kinh tế: (1) dựng lại ngữ pháp bị nén trong tiêu đề, (2) cân nhắc chủ động hoá câu bị động cho tự nhiên, (3) dùng đúng thuật ngữ chuyên ngành đã chuẩn hoá, không tự sáng tạo.</div>`,
+<div class="callout"><span class="badge">Principle</span> For news and business: (1) rebuild the compressed grammar of headlines, (2) consider turning passive sentences into active ones so they sound natural, (3) use the standard terms of the field, never invent your own.</div>`,
     `<span class="eyebrow">JST301 · Chương 6 · Bài 6.1</span>
 <h2>Dịch văn bản báo chí, kinh tế &amp; thương mại</h2>
 <h3>Tiêu đề báo nén ngữ pháp thành chuỗi danh từ</h3>
@@ -441,7 +441,7 @@ Ghi chép gợi ý:  日→VN 投資 ↑20% (so cùng kỳ)
 
 Tái hiện (VI): "Năm nay, đầu tư từ Nhật Bản vào Việt Nam đã tăng 20% so với năm trước."
 </code></pre>
-<div class="callout"><span class="badge">Cân bằng nghe và ghi</span> Ghi chép chỉ là điểm tựa cho trí nhớ — nếu cắm đầu ghi từng chữ, bạn sẽ NGHE SÓT ý. Ưu tiên hiểu đúng ý chính, ghi tối thiểu, và tin vào trí nhớ ngắn hạn để lấp phần còn lại.</div>`,
+<div class="callout"><span class="badge">Balance listening and note-taking</span> Notes only support your memory — if you bury your head in writing every word, you will MISS ideas. Put understanding the main point first, write the minimum, and trust short-term memory to fill in the rest.</div>`,
     `<span class="eyebrow">JST301 · Chương 7 · Bài 7.1</span>
 <h2>Nhập môn phiên dịch: dịch đuổi (逐次通訳) &amp; ghi chép</h2>
 <h3>Dịch đuổi là gì?</h3>
@@ -499,11 +499,11 @@ Nghĩa bóng: quen biết rộng, có nhiều mối quan hệ
 </code></pre>
 <h3>Five common beginner mistakes (recap of Chapters 1-7)</h3>
 <ul>
-<li><strong>Dịch đen thành ngữ/quán ngữ</strong> — giữ nguyên nghĩa từng chữ khiến câu vô nghĩa (xem ví dụ 猫の手 ở trên).</li>
-<li><strong>Cố chia "động từ kính ngữ" trong tiếng Việt</strong> — thay vào đó phải dùng xưng hô + từ đệm trang trọng (Chương 4).</li>
-<li><strong>Giữ nguyên trật tự SOV khi dịch mệnh đề quan hệ</strong> — quên đảo mệnh đề ra sau danh từ (Chương 2).</li>
-<li><strong>Dịch cứng âm Hán-Việt</strong> cho những từ mà tiếng Việt hiện đại đã dùng từ khác tự nhiên hơn (Chương 3).</li>
-<li><strong>Dịch nguyên câu bị động kiểu Nhật</strong> trong văn bản báo chí thay vì chủ động hoá cho tự nhiên (Chương 6).</li>
+<li><strong>Translating idioms and set phrases literally</strong> — keeping every word's literal meaning makes the sentence nonsense (see the 猫の手 example above).</li>
+<li><strong>Trying to conjugate an "honorific verb" in Vietnamese</strong> — use forms of address plus formal softening words instead (Chapter 4).</li>
+<li><strong>Keeping the SOV order when translating relative clauses</strong> — forgetting to move the clause after the noun (Chapter 2).</li>
+<li><strong>Forcing the Sino-Vietnamese reading</strong> on words for which modern Vietnamese already uses a more natural one (Chapter 3).</li>
+<li><strong>Copying the Japanese passive as it is</strong> in news writing instead of turning it into a natural active sentence (Chapter 6).</li>
 </ul>
 <h3>Practice passage</h3>
 <pre><code>Source (JA): 田中さんが担当している新しいプロジェクトは、来月からベトナムのハノイで
@@ -514,7 +514,7 @@ Suggested translation:
    Hà Nội, Việt Nam. Nghe nói bên đó đang thiếu người, bận đến mức chân
    tay không đủ dùng."
 </code></pre>
-<div class="callout"><span class="badge">Tổng kết môn</span> Một bản dịch tốt luôn đi qua ba bước: hiểu đúng cấu trúc &amp; nghĩa gốc (tín) → dựng lại câu tự nhiên theo tiếng Việt (đạt, đảo trật tự, xử lý kính ngữ/thành ngữ) → tinh chỉnh văn phong đúng ngữ cảnh (nhã).</div>`,
+<div class="callout"><span class="badge">Course wrap-up</span> A good translation always goes through three steps: understand the original structure &amp; meaning correctly (faithfulness, tín) → rebuild a sentence that is natural in Vietnamese (fluency, đạt: change the order, handle honorifics and idioms) → polish the style to fit the context (elegance, nhã).</div>`,
     `<span class="eyebrow">JST301 · Chương 8 · Bài 8.1</span>
 <h2>Ôn tập: thực hành dịch đoạn, thành ngữ (慣用句) &amp; lỗi dịch thường gặp</h2>
 <h3>Thành ngữ (慣用句) — dịch theo NGHĨA BÓNG, không dịch đen từng chữ</h3>

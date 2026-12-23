@@ -5,8 +5,7 @@
  */
 import type { Mua } from '@/lib/chuDeMua/logic';
 
-export interface The { x: number; y: number; w: number; bo: number; hien: number }
-export interface Khung { w: number; h: number; dpr: number; t: number; mua: Mua; toi: boolean; rong: number; mat: number; the: The[]; phaoHoa: boolean }
+export interface Khung { w: number; h: number; dpr: number; t: number; mua: Mua; toi: boolean; rong: number; mat: number; phaoHoa: boolean; /** 0..1: tuyết dày dần khi treo tab */ dayThem?: number }
 
 /** Số hạt mỗi lớp [xa, vừa, gần]. `giam` = hệ điều hành bật giảm chuyển động. */
 export function soHat(w: number, giam: boolean): [number, number, number] {
@@ -71,15 +70,18 @@ function hat(c: CanvasRenderingContext2D, im: Anh, x: number, y: number, co: num
   c.drawImage(im, -co / 2, -co / 2, co, co); c.setTransform(k);
 }
 
+/** Xoá khung rồi vẽ hạt rơi. */
 export function veKhung(c: CanvasRenderingContext2D, k: Khung, so: [number, number, number]) {
   const { w, h, t, toi, mua, rong } = k;
   c.setTransform(k.dpr, 0, 0, k.dpr, 0, 0); c.clearRect(0, 0, w, h);
   const gio = Math.sin(t * 0.11) * 0.6 + Math.sin(t * 0.037 + 2) * 0.4; // gió đổi chậm
   const len = mua === 'ha' ? -1 : 1; // đốm nắng bay lên
-  let i = 0;
-  so.forEach((n, lop) => {
-    const toc = [22, 40, 68][lop] * (mua === 'ha' ? 0.35 : mua === 'dong' ? 1 : 0.8), day = [0.5, 0.26, 0.14][lop];
-    for (let j = 0; j < n; j++, i++) {
+  const them = k.dayThem ?? 0;
+  so.forEach((n0, lop) => {
+    const n = Math.round(n0 * (1 + them * 1.3));
+    const toc = [22, 40, 68][lop] * (mua === 'ha' ? 0.35 : mua === 'dong' ? 1 : 0.8), day = [0.5, 0.26, 0.14][lop] + (0.95 - [0.5, 0.26, 0.14][lop]) * them;
+    for (let j = 0; j < n; j++) {
+      const i = lop * 1000 + j; // thêm hạt không làm hạt cũ nhảy chỗ
       const a = ngau(i, 1), b = ngau(i, 2), d = ngau(i, 3), e = ngau(i, 4);
       const v = toc * (0.75 + d * 0.5), cao = h + 80;
       const y0 = ((b * cao + t * v) % cao) - 40, y = len > 0 ? y0 : h - y0;
@@ -97,25 +99,8 @@ export function veKhung(c: CanvasRenderingContext2D, k: Khung, so: [number, numb
       else hat(c, bui(toi), x, y, 6 + lop * 5 + d * 6, 0, mo * (0.45 + 0.4 * Math.sin(t * (0.8 + d) + e * TAU)));
     }
   });
-  if (mua === 'dong') for (const o of k.the) dong(c, o, toi);
   if (k.phaoHoa) phao(c, k);
   c.globalAlpha = 1;
-}
-
-/** Tuyết đọng trên mép một thẻ: gò mềm, dày dần theo `hien` 0→1. */
-function dong(c: CanvasRenderingContext2D, o: The, toi: boolean) {
-  if (o.hien < 0.02) return;
-  const cao = 7 * o.hien, x0 = o.x + o.bo * 0.55, x1 = o.x + o.w - o.bo * 0.55, n = Math.max(6, Math.round((x1 - x0) / 26));
-  c.globalAlpha = Math.min(1, o.hien * 1.6) * (toi ? 0.92 : 1); c.beginPath(); c.moveTo(x0, o.y + 1.5);
-  let xt = x0, yt = o.y + 0.5;
-  for (let i = 1; i <= n; i++) {
-    const x = x0 + ((x1 - x0) * i) / n, mep = Math.min(i, n - i) / 2.2, y = o.y + 0.5 - cao * Math.min(1, mep) * (0.35 + 0.65 * ngau(Math.round(o.x) + i, 7));
-    c.quadraticCurveTo(xt, yt, (xt + x) / 2, (yt + y) / 2); xt = x; yt = y;
-  }
-  c.quadraticCurveTo(xt, yt, x1, o.y + 1.5); c.closePath();
-  const g = c.createLinearGradient(0, o.y - cao, 0, o.y + 2); g.addColorStop(0, '#ffffff'); g.addColorStop(1, toi ? '#bcd3f5' : '#cfe0fb'); c.fillStyle = g;
-  if (!toi) { c.shadowColor = 'rgba(70,105,170,0.45)'; c.shadowBlur = 3; c.shadowOffsetY = 1; }
-  c.fill(); c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0;
 }
 
 /** Pháo hoa nhỏ ở hai góc trên, mỗi bông 2 giây, cách nhau. */

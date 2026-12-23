@@ -1,8 +1,10 @@
 /** Đồ dùng cho test chống regex chạy chậm: đo thời gian, và sinh chuỗi ngắn để so kết quả cũ với mới. */
 import assert from 'node:assert/strict';
 
-/** `fn` phải xong dưới `ms`. Đo tối đa ba lần, lấy số nhỏ nhất giữa đồng hồ và thời gian CPU: máy đang bận không được làm test đỏ. */
+/** `fn` phải xong dưới `ms`. Đo tối đa ba lần, lấy số nhỏ nhất giữa đồng hồ và thời gian CPU: máy đang bận không được làm test đỏ.
+ * Máy của GitHub chậm hơn Mac vài lần nên trần nhân ba khi có `CI`: mã chạy tuyến tính vẫn lọt, mã bùng nổ theo cấp số vẫn đỏ. */
 export function nhanh(ten: string, fn: () => unknown, ms = 200): void {
+  if (process.env.CI) ms *= 3;
   let min = Infinity;
   for (let i = 0; i < 3 && min >= ms; i++) {
     const t = performance.now(); const c = process.cpuUsage(); try { fn(); } catch { /* báo lỗi sớm cũng là nhanh */ }

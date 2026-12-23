@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 23/12/2026 — CI — test đo thời gian đỏ trên máy GitHub dù mã đúng (CIDONHANH2312)
+- **Triệu chứng:** lượt mười ba đỏ ở "2 MB chuỗi xấu: xong nhanh", 677 ms so với trần 600 ms; trên Mac test này xanh.
+- **Nguyên nhân:** trần đặt theo Mac, máy của GitHub chậm hơn vài lần. `nhanh()` trong `src/utils/doNhanh.testkit.ts` không phân biệt hai nơi.
+- **Cách sửa:** có biến `CI` thì trần nhân ba.
+- **Ảnh hưởng:** chỉ dấu đỏ trên GitHub, web không bị gì.
+- **Bài học:** test thời gian phải bắt được kiểu tăng của thuật toán, không phải tốc độ của một cái máy; đẩy xong phải mở kết quả CI ra xem.
+
 ### 23/12/2026 — Web (khoá học) — lời dẫn vẫn ghi "Mỗi kỳ năm khoá" sau khi xếp thêm khoá (KYNAMKHOA2312)
 - **Triệu chứng:** trang /courses ghi mỗi kỳ năm khoá, trong khi nhiều kỳ đã có sáu hoặc bảy khoá.
 - **Nguyên nhân:** số khoá viết cứng trong `chuong-trinh/chu.ts` và mô tả ở `courses/layout.tsx`; đợt xếp kỳ chỉ đổi dữ liệu.

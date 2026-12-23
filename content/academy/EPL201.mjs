@@ -27,9 +27,9 @@ const taiLieu = doc('epl201-0-0-tai-lieu', '📚 Course materials & references||
 </ul>
 <h3>🇻🇳 Vietnamese law</h3>
 <ul>
-<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Luật Quảng cáo 2012 &amp; Nghị định 38/2021 (xử phạt)</a></li>
-<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Nghị định 13/2023/NĐ-CP — bảo vệ dữ liệu cá nhân</a></li>
-<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Luật An ninh mạng 2018; Luật Sở hữu trí tuệ (sửa đổi 2022)</a></li>
+<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Law on Advertising 2012 (Law on Advertising) &amp; Decree 38/2021 (penalties)</a></li>
+<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Decree 13/2023/NĐ-CP — personal data protection</a></li>
+<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Law on Cybersecurity 2018 (Luật An ninh mạng); Law on Intellectual Property (Luật Sở hữu trí tuệ, amended 2022)</a></li>
 </ul>
 <h3>🎓 Professional ethics</h3>
 <ul>
@@ -40,7 +40,7 @@ const taiLieu = doc('epl201-0-0-tai-lieu', '📚 Course materials & references||
 <ol>
 <li><strong>Frame it</strong> — learn the ethical lenses (utilitarian, deontology, virtue) and how they clash.</li>
 <li><strong>Know the rules</strong> — truthful advertising, privacy/consent, IP, vulnerable audiences, disclosure.</li>
-<li><strong>Apply the law</strong> — map a campaign to FTC/ICC + Luật Quảng cáo + Nghị định 13/2023.</li>
+<li><strong>Apply the law</strong> — map a campaign to FTC/ICC + the Law on Advertising + Decree 13/2023.</li>
 <li><strong>Job-ready</strong> — audit real ads &amp; data flows; write a compliance checklist for a live campaign.</li>
 </ol></div>`,
     `<span class="eyebrow">EPL201 · Tài liệu</span>
@@ -80,7 +80,7 @@ const intro = doc('epl201-0-1-overview', 'Course overview: ethics, privacy & law
 <p class="lead">Integrated Marketing Communication (IMC) coordinates advertising, PR, digital, social and promotion into one voice. This course asks the harder question: <strong>not can we say it, but should we — and is it legal?</strong> You'll learn to weigh an idea against ethics, privacy rights and the law before it ships.</p>
 <h3>Three layers of constraint</h3>
 <ul>
-<li><strong>Hard law</strong> — statutes and decrees you must obey (Luật Quảng cáo, GDPR, Nghị định 13/2023). Breaking them = fines, bans, liability.</li>
+<li><strong>Hard law</strong> — statutes and decrees you must obey (Law on Advertising, GDPR, Decree 13/2023). Breaking them = fines, bans, liability.</li>
 <li><strong>Self-regulation</strong> — industry codes (ICC, FTC guides, AAF/PRSA). Not statutes, but enforced by regulators and platforms.</li>
 <li><strong>Ethics</strong> — what is right even when it is legal. Reputation and trust live here.</li>
 </ul>
@@ -148,7 +148,7 @@ const c2 = doc('epl201-2-1-truthful-advertising', '2.1 — Truthful vs misleadin
 <p class="lead">The core rule everywhere: an ad must not <strong>deceive or mislead</strong> a reasonable consumer — by a false statement OR by a true statement that creates a false impression (omission, fine print, misleading image).</p>
 <h3>Key concepts</h3>
 <ul>
-<li><strong>Misleading claim</strong> — likely to deceive and material to the buying decision. Illegal under FTC rules and Luật Quảng cáo (Điều 8).</li>
+<li><strong>Misleading claim</strong> — likely to deceive and material to the buying decision. Illegal under FTC rules and Law on Advertising (Article 8).</li>
 <li><strong>Puffery</strong> — subjective, obvious exaggeration no one takes literally ("the best coffee in the world"). Generally allowed because it makes no measurable claim.</li>
 <li><strong>Substantiation</strong> — any <em>objective</em> claim ("clinically proven", "lasts 2× longer") must have evidence <em>before</em> it runs. No proof = deceptive.</li>
 <li><strong>Comparative advertising</strong> — naming a competitor is allowed if the comparison is truthful, verifiable and not denigrating.</li>
@@ -196,7 +196,7 @@ const c3 = doc('epl201-3-1-privacy-data', '3.1 — Privacy & personal data|||3.1
 <li><strong>Purpose limitation &amp; data minimisation</strong> — collect only what you need, for the stated purpose.</li>
 <li><strong>Data-subject rights</strong> — access, rectification, erasure ("right to be forgotten"), objection.</li>
 </ul>
-<h3>Vietnam — Nghị định 13/2023</h3>
+<h3>Vietnam — Decree 13/2023</h3>
 <p>In force from 1 July 2023, it defines <strong>personal data</strong> and stricter <strong>sensitive personal data</strong>, requires <strong>consent</strong> for processing, gives data subjects rights (access, delete, withdraw consent), and mandates an <strong>impact assessment dossier (hồ sơ đánh giá tác động)</strong> for processing and cross-border transfers.</p>
 <h3>Cookies &amp; tracking</h3>
 <p>Cookies, pixels and device IDs are personal data when they identify a person. Non-essential tracking needs prior consent — hence the cookie banner (which must let users refuse as easily as accept).</p>
@@ -271,7 +271,7 @@ const c5 = doc('epl201-5-1-sensitive-vulnerable', '5.1 — Sensitive content & v
 <ul>
 <li>Children cannot tell persuasion from information — codes ban ads that exploit their inexperience or create "pester power".</li>
 <li>In the US, <strong>COPPA</strong> forbids collecting data from under-13s without verifiable parental consent.</li>
-<li>Vietnam's <strong>Luật Trẻ em 2016</strong> and advertising rules restrict content that harms children's development.</li>
+<li>Vietnam's <strong>Law on Children 2016 (Luật Trẻ em)</strong> and advertising rules restrict content that harms children's development.</li>
 </ul>
 <h3>Restricted products</h3>
 <ul>
@@ -321,7 +321,7 @@ const c6 = doc('epl201-6-1-influencer-disclosure', '6.1 — Influencers & disclo
 <h3>Native ads &amp; advertorials</h3>
 <p><strong>Native advertising</strong> mimics editorial content. It must be labelled ("Sponsored", "Paid partnership") so readers are not misled into treating an ad as independent journalism.</p>
 <h3>Vietnam</h3>
-<p>Under Luật Quảng cáo and Nghị định 38/2021, advertising must be <strong>identifiable as advertising</strong> and must not mislead; from 2021 Vietnam has tightened rules on influencers/KOLs promoting products (especially unverified health and food claims).</p>
+<p>Under the Law on Advertising (Law on Advertising) and Decree 38/2021, advertising must be <strong>identifiable as advertising</strong> and must not mislead; from 2021 Vietnam has tightened rules on influencers/KOLs promoting products (especially unverified health and food claims).</p>
 <div class="callout"><span class="badge">Real case</span> The 2017 <strong>Fyre Festival</strong> collapse: paid influencer posts (undisclosed) made a non-existent luxury event look real. The FTC later reminded influencers that #ad-style disclosure is mandatory, and reached settlements over hidden sponsorships.</div>`,
     `<span class="eyebrow">EPL201 · Chương 6 · Bài 6.1</span>
 <h2>Influencer &amp; minh bạch tài trợ</h2>
@@ -353,13 +353,13 @@ const c7 = doc('epl201-7-1-vn-international-ad-law', '7.1 — Vietnamese & inter
 <p class="lead">Every campaign lives inside a legal frame. Know the Vietnamese statutes and how they line up with the international self-regulatory system.</p>
 <h3>Vietnam — the core statutes</h3>
 <ul>
-<li><strong>Luật Quảng cáo 2012</strong> — the master law: Điều 8 lists prohibited acts (false, misleading, denigrating competitors); Điều 7 lists <strong>products banned from advertising</strong> (tobacco, alcohol ≥15°, banned goods, prescription drugs, breast-milk substitutes for under-24-months, and more).</li>
-<li><strong>Nghị định 38/2021/NĐ-CP</strong> — administrative penalties for advertising violations (fines, forced removal, correction).</li>
-<li><strong>Luật An ninh mạng 2018</strong> — governs online content, data localisation and takedown of unlawful information; relevant to any digital campaign served in Vietnam.</li>
+<li><strong>Law on Advertising 2012 (Law on Advertising)</strong> — the master law: Article 8 lists prohibited acts (false, misleading, denigrating competitors); Article 7 lists <strong>products banned from advertising</strong> (tobacco, alcohol ≥15°, banned goods, prescription drugs, breast-milk substitutes for under-24-months, and more).</li>
+<li><strong>Decree 38/2021/NĐ-CP</strong> — administrative penalties for advertising violations (fines, forced removal, correction).</li>
+<li><strong>Law on Cybersecurity 2018 (Luật An ninh mạng)</strong> — governs online content, data localisation and takedown of unlawful information; relevant to any digital campaign served in Vietnam.</li>
 </ul>
 <h3>International self-regulation</h3>
 <p>The <strong>ICC Code</strong> is the global baseline most national bodies (and platforms) build on; the US <strong>FTC</strong> enforces truth-in-advertising and endorsement rules; the EU adds GDPR and unfair-commercial-practices directives. A cross-border campaign must clear the strictest rule that applies.</p>
-<div class="callout"><span class="badge">Practice</span> Before launch, run a two-column check: (1) is the product/claim allowed to be advertised here at all? (2) does the creative meet FTC/ICC + Luật Quảng cáo Điều 8? A "no" in either column stops the campaign.</div>`,
+<div class="callout"><span class="badge">Practice</span> Before launch, run a two-column check: (1) is the product/claim allowed to be advertised here at all? (2) does the creative meet FTC/ICC + Law on Advertising Article 8? A "no" in either column stops the campaign.</div>`,
     `<span class="eyebrow">EPL201 · Chương 7 · Bài 7.1</span>
 <h2>Luật quảng cáo Việt Nam &amp; quốc tế</h2>
 <p class="lead">Mọi chiến dịch đều sống trong một khung pháp lý. Hãy nắm các luật Việt Nam và cách chúng khớp với hệ thống tự quản quốc tế.</p>

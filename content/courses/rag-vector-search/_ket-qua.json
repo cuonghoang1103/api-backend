@@ -558,5 +558,96 @@
    "$ uv run break_sync.py\nignore the lock       1 red: test_two_at_once\nnever unlock          1 red: test_two_at_once\nbroken = deleted      2 red: test_a_broken_file_stops_nobody_and_deletes_nothing\nno upper limit        2 red: test_an_empty_folder_does_not_empty_the_collection\none limit for all     2 red: test_an_empty_folder_does_not_empty_the_collection\nempty file is fine    1 red: test_a_file_that_is_only_a_head_is_broken\nempty folder is fine  1 red: test_no_drive_no_sync\ntwo owners            1 red: test_one_id_from_two_places_stops_everything\nbroken owns nothing   1 red: test_one_id_from_two_places_stops_everything\nno transaction        1 red: test_readers_never_see_half_a_rule\nnever delete a rule   1 red: test_deleted_means_deleted\nkeep old pieces       5 red: test_there_and_back_again\nlabels do not count   1 red: test_only_a_label_changes\nknown is good enough  6 red: test_there_and_back_again\none error stops all   3 red: test_a_broken_file_stops_nobody_and_deletes_nothing",
    "$ uv run break_sync.py\nignore the lock       1 red: test_two_at_once\nnever unlock          1 red: test_two_at_once\nbroken = deleted      2 red: test_a_broken_file_stops_nobody_and_deletes_nothing\nno upper limit        2 red: test_an_empty_folder_does_not_empty_the_collection\none limit for all     2 red: test_an_empty_folder_does_not_empty_the_collection\nempty file is fine    1 red: test_a_file_that_is_only_a_head_is_broken\nempty folder is fine  1 red: test_no_drive_no_sync\ntwo owners            1 red: test_one_id_from_two_places_stops_everything\nbroken owns nothing   1 red: test_one_id_from_two_places_stops_everything\nno transaction        1 red: test_readers_never_see_half_a_rule\nnever delete a rule   1 red: test_deleted_means_deleted\nkeep old pieces       5 red: test_there_and_back_again\nlabels do not count   1 red: test_only_a_label_changes\nknown is good enough  6 red: test_there_and_back_again\none error stops all   3 red: test_a_broken_file_stops_nobody_and_deletes_nothing"
   ]
+ },
+ "5-1-vector": {
+  "bam": "f5825c1743462e",
+  "ra": [
+   "$ uv run only_vectors.py\n                          normal    badly     date      numbers\nvectors                   25/28      1/16      8/9       4/10\n   1  Mẫu LT-01 dùng để làm gì?\n   1  NP-02 là mẫu gì?\n   1  CT-03 nộp cho ai?\n   1  Khi nào thì gọi 1080?\n   -  Điều 113 nói về chuyện gì?\n   -  Điều 97 quy định gì?\n   -  Điều 46 nói gì?\n   -  Nội dung Điều 169 là gì?\n   -  Điều 62 là điều gì?\n   -  Cho xem Điều 20",
+   "$ uv run only_vectors.py\n                          normal    badly     date      numbers\nvectors                   25/28      1/16      8/9       4/10\n   1  Mẫu LT-01 dùng để làm gì?\n   1  NP-02 là mẫu gì?\n   1  CT-03 nộp cho ai?\n   1  Khi nào thì gọi 1080?\n   -  Điều 113 nói về chuyện gì?\n   -  Điều 97 quy định gì?\n   -  Điều 46 nói gì?\n   -  Nội dung Điều 169 là gì?\n   -  Điều 62 là điều gì?\n   -  Cho xem Điều 20"
+  ]
+ },
+ "5-1-lab": {
+  "bam": "1323ceb6d3f154",
+  "ra": [
+   "$ python3 signs.py\n['article'] Điều 97 quy định gì?\n['article', 'bare'] dieu 97 noi gi the\n['code'] Mẫu LT-01 dùng để làm gì?\n['bare'] phep nam ko xai het\n['number'] Nghỉ 3 ngày thì ai duyệt?\n['code'] LT-01?\n[] Đi muộn\n['article', 'number'] Theo điều 98, làm thêm 2 giờ được bao nhiêu?\n{'article': 3, 'bare': 2, 'code': 2, 'number': 2}",
+   "$ python3 signs.py\n['article'] Điều 97 quy định gì?\n['article', 'bare'] dieu 97 noi gi the\n['code'] Mẫu LT-01 dùng để làm gì?\n['bare'] phep nam ko xai het\n['number'] Nghỉ 3 ngày thì ai duyệt?\n['code'] LT-01?\n[] Đi muộn\n['article', 'number'] Theo điều 98, làm thêm 2 giờ được bao nhiêu?\n{'article': 3, 'bare': 2, 'code': 2, 'number': 2}"
+  ]
+ },
+ "5-2-cach": {
+  "bam": "c98d044188625d",
+  "ra": [
+   "$ uv run three_ways.py\n                          normal    badly     date      numbers\nall words must occur       0/28      0/16      0/9       0/10\nany word                  17/28      0/16      6/9       4/10\nany word, by length       25/28      0/16      8/9       6/10",
+   "$ uv run three_ways.py\n                          normal    badly     date      numbers\nall words must occur       0/28      0/16      0/9       0/10\nany word                  17/28      0/16      6/9       4/10\nany word, by length       25/28      0/16      8/9       6/10"
+  ]
+ },
+ "5-2-khong-dau": {
+  "bam": "df90a38fc85ebc",
+  "ra": [
+   "$ uv run no_accents.py\n                          normal    badly     date      numbers\nwith accents              25/28      0/16      8/9       6/10\nwithout, on both sides    21/28     10/16      8/9       3/10",
+   "$ uv run no_accents.py\n                          normal    badly     date      numbers\nwith accents              25/28      0/16      8/9       6/10\nwithout, on both sides    21/28     10/16      8/9       3/10"
+  ]
+ },
+ "5-2-lab": {
+  "bam": "cf5cbe00611b15",
+  "ra": [
+   "$ python3 my_gin.py\n{'5': [2], 'có': [5], 'lương': [6], 'nghỉ': [1, 4], 'ngày': [3]}\n[0, 1] [2]\nnghỉ -> [0, 1]\nnghỉ & con -> [1]\nthẻ | con & hôn -> [1, 2]\ncưới | muộn -> [3]\ncưới & có -> []",
+   "$ python3 my_gin.py\n{'5': [2], 'có': [5], 'lương': [6], 'nghỉ': [1, 4], 'ngày': [3]}\n[0, 1] [2]\nnghỉ -> [0, 1]\nnghỉ & con -> [1]\nthẻ | con & hôn -> [1, 2]\ncưới | muộn -> [3]\ncưới & có -> []"
+  ]
+ },
+ "5-3-ghep": {
+  "bam": "0f4de4811a284a",
+  "ra": [
+   "$ uv run joined.py\n                          normal    badly     date      numbers\nvectors                   25/28      1/16      8/9       4/10\nwords                     25/28      0/16      8/9       6/10\nscores added              24/28      1/16      8/9       4/10\nplaces joined (RRF)       24/28      0/16      8/9       6/10\nnormal: found by at least one of the two: 25\nnormal: right one first 16 -> 19, wins 3, loses 0, by chance in 25.0%: not proven\nnumbers: found by at least one of the two: 6\nnumbers: right one first 4 -> 5, wins 1, loses 0, by chance in 100.0%: not proven",
+   "$ uv run joined.py\n                          normal    badly     date      numbers\nvectors                   25/28      1/16      8/9       4/10\nwords                     25/28      0/16      8/9       6/10\nscores added              24/28      1/16      8/9       4/10\nplaces joined (RRF)       24/28      0/16      8/9       6/10\nnormal: found by at least one of the two: 25\nnormal: right one first 16 -> 19, wins 3, loses 0, by chance in 25.0%: not proven\nnumbers: found by at least one of the two: 6\nnumbers: right one first 4 -> 5, wins 1, loses 0, by chance in 100.0%: not proven"
+  ]
+ },
+ "5-3-lab": {
+  "bam": "30d646db258a1e",
+  "ra": [
+   "$ python3 fuse_named.py\n[('B', 0.032), ('A', 0.0315), ('E', 0.0164), ('C', 0.0161)]\n('A', 0.0179) ('A', 1.1667)\n[('A', 0.0164), ('B', 0.0164)] []\nmeaning 3, words 2 | words 5 | ",
+   "$ python3 fuse_named.py\n[('B', 0.032), ('A', 0.0315), ('E', 0.0164), ('C', 0.0161)]\n('A', 0.0179) ('A', 1.1667)\n[('A', 0.0164), ('B', 0.0164)] []\nmeaning 3, words 2 | words 5 | "
+  ]
+ },
+ "5-4-lai": {
+  "bam": "3d72d10aedee70",
+  "ra": [
+   "$ uv run all_in_one.py\n                          normal    badly     date      numbers\nvectors                   25/28      1/16      8/9       4/10\none query for all         24/28      0/16      8/9      10/10\nĐiều 97 và Điều 98 khác nhau thế nào?   BLLD-97 1.029   BLLD-98 1.027   BLLD-179 0.030\nĐiều 999 nói gì?   BLLD-219 0.031   BLLD-117 0.029   BLLD-219 0.029",
+   "$ uv run all_in_one.py\n                          normal    badly     date      numbers\nvectors                   25/28      1/16      8/9       4/10\none query for all         24/28      0/16      8/9      10/10\nĐiều 97 và Điều 98 khác nhau thế nào?   BLLD-97 1.029   BLLD-98 1.027   BLLD-179 0.030\nĐiều 999 nói gì?   BLLD-219 0.031   BLLD-117 0.029   BLLD-219 0.029"
+  ]
+ },
+ "5-4-gio": {
+  "bam": "b988706ba17148",
+  "ra": [
+   "$ uv run how_long.py\nvector of the question    3.9 ms\nthe query                 9.9 ms",
+   "$ uv run how_long.py\nvector of the question    3.9 ms\nthe query                 9.9 ms"
+  ]
+ },
+ "5-4-lab": {
+  "bam": "126e60d361d7b5",
+  "ra": [
+   "$ python3 article_numbers.py\n[97] Điều 97 quy định gì?\n[97, 98, 100] điều 97, 98 và 100\n[97, 98, 99] dieu 97 den 99\n[35, 36] Đ.35 với Đ. 36\n[97] khoản 2 Điều 97\n[1, 200] Điều 1 đến Điều 200\n[] Điều 999\n[] nghỉ 3 ngày, phạt 50.000\n[113] Theo điều 113, 14 ngày phép",
+   "$ python3 article_numbers.py\n[97] Điều 97 quy định gì?\n[97, 98, 100] điều 97, 98 và 100\n[97, 98, 99] dieu 97 den 99\n[35, 36] Đ.35 với Đ. 36\n[97] khoản 2 Điều 97\n[1, 200] Điều 1 đến Điều 200\n[] Điều 999\n[] nghỉ 3 ngày, phạt 50.000\n[113] Theo điều 113, 14 ngày phép"
+  ]
+ },
+ "5-5-dau": {
+  "bam": "a57dacabd218aa",
+  "ra": [
+   "$ uv run try_restore.py\ndi duong nghi False True\nCho tôi nghi phep -> Cho tôi nghi phep\nLT-01 -> lt-01\nzzz nghi phep -> zzz nghỉ phép\ntoi sap cuoi vo thi dc nghi may ngay\n   tối sáp cưới vô thì được nghỉ máy ngày\nme vo mat dc nghi may hom\n   mẹ vô mất được nghỉ máy hôm\n1 nam co bao nhieu ngay phep\n   1 năm có bảo nhiều ngày phép\nphep nam ko xai het co mat luon ko\n   phép năm không xai hết có mặt luon không\nchay dem sau 10h dc cong them bn phan tram\n   chạy đêm sau 10h được cộng thêm bảo nhiêu phần tram\ndang ky tang ca o dau\n   đăng ký tăng cá ở đâu\nluong thu viec van phong dc bao nhieu %\n   lương thử việc văn phòng được bảo nhiều\nmuon nghi viec phai bao truoc may ngay\n   muộn nghỉ việc phải báo trước máy ngày",
+   "$ uv run try_restore.py\ndi duong nghi False True\nCho tôi nghi phep -> Cho tôi nghi phep\nLT-01 -> lt-01\nzzz nghi phep -> zzz nghỉ phép\ntoi sap cuoi vo thi dc nghi may ngay\n   tối sáp cưới vô thì được nghỉ máy ngày\nme vo mat dc nghi may hom\n   mẹ vô mất được nghỉ máy hôm\n1 nam co bao nhieu ngay phep\n   1 năm có bảo nhiều ngày phép\nphep nam ko xai het co mat luon ko\n   phép năm không xai hết có mặt luon không\nchay dem sau 10h dc cong them bn phan tram\n   chạy đêm sau 10h được cộng thêm bảo nhiêu phần tram\ndang ky tang ca o dau\n   đăng ký tăng cá ở đâu\nluong thu viec van phong dc bao nhieu %\n   lương thử việc văn phòng được bảo nhiều\nmuon nghi viec phai bao truoc may ngay\n   muộn nghỉ việc phải báo trước máy ngày"
+  ]
+ },
+ "5-5-do": {
+  "bam": "d982052d37a7fc",
+  "ra": [
+   "$ uv run better.py\n                          normal    badly     date      numbers\nvectors                   25/28      1/16      8/9       4/10\nthe search of Sao Mai     24/28     14/16      8/9      10/10\nnormal      wins 0, loses 1, by chance in 100.0%: not proven\ntyped badly wins 13, loses 0, by chance in 0.0%: better\ndate        wins 0, loses 0, by chance in 100.0%: not proven\nnumbers     wins 6, loses 0, by chance in 3.1%: better",
+   "$ uv run better.py\n                          normal    badly     date      numbers\nvectors                   25/28      1/16      8/9       4/10\nthe search of Sao Mai     24/28     14/16      8/9      10/10\nnormal      wins 0, loses 1, by chance in 100.0%: not proven\ntyped badly wins 13, loses 0, by chance in 0.0%: better\ndate        wins 0, loses 0, by chance in 100.0%: not proven\nnumbers     wins 6, loses 0, by chance in 3.1%: better"
+  ]
+ },
+ "5-5-test": {
+  "bam": "1cb60ee4a67e02",
+  "ra": [
+   "$ uv run pytest -q test_find.py\n................                                                         [100%]\n16 passed in …s",
+   "$ uv run pytest -q test_find.py\n................                                                         [100%]\n16 passed in …s"
+  ]
  }
 }

@@ -1328,6 +1328,289 @@ if __name__ == "__main__":
         print(f"PROBLEM {origin}: {reason}")
     raise SystemExit(1 if problems else 0)
 `;
+const SCORE = `
+"""⟦One line of numbers for one way of searching, kind by kind.|||Một dòng số cho mỗi cách tìm, theo từng loại câu.⟧"""
+
+from collections.abc import Callable
+from dataclasses import replace
+from datetime import date
+
+from data import Question, questions
+from measure import first_hit
+
+# ⟦questions with numbers and codes, written for this chapter|||câu hỏi có số và mã, viết riêng cho chương này⟧
+NUMBERS = {
+    "Mẫu LT-01 dùng để làm gì?": "LTG-1",
+    "NP-02 là mẫu gì?": "QT-NP-1",
+    "CT-03 nộp cho ai?": "CTP-3",
+    "Khi nào thì gọi 1080?": "ATX-3 COD-4",
+    "Điều 113 nói về chuyện gì?": "BLLD-113",
+    "Điều 97 quy định gì?": "BLLD-97",
+    "Điều 46 nói gì?": "BLLD-46",
+    "Nội dung Điều 169 là gì?": "BLLD-169",
+    "Điều 62 là điều gì?": "BLLD-62",
+    "Cho xem Điều 20": "BLLD-20",
+}
+KINDS = ("normal", "typed badly", "date", "numbers")
+HEAD = f"{'':<26}{'normal':<10}{'badly':<10}{'date':<10}numbers"
+type Find = Callable[[str, date, str], list]
+
+
+def asked(kind: str) -> list[Question]:
+    if kind != "numbers":
+        return questions(kind)
+    form = questions("normal")[0]
+    return [
+        replace(form, text=text, sources=tuple(ids.split()))
+        for text, ids in NUMBERS.items()
+    ]
+
+
+def rate(name: str, find: Find) -> dict[str, list[int | None]]:
+    """⟦find gives the best five; the result: the place of the right one, or None|||find trả về năm đoạn tốt nhất; kết quả: hạng của đoạn đúng, hoặc None⟧"""
+    result = {
+        kind: [
+            first_hit(find(q.text, date.fromisoformat(q.as_of), q.role), q)
+            for q in asked(kind)
+        ]
+        for kind in KINDS
+    }
+    cells = [f"{len(r) - r.count(None):>2}/{len(r):<7}" for r in result.values()]
+    print(f"{name:<26}{''.join(cells)}".rstrip())
+    return result
+`;
+const WORDS_SQL = `
+ALTER TABLE pieces ADD COLUMN IF NOT EXISTS words tsvector
+    GENERATED ALWAYS AS (to_tsvector('simple', text)) STORED;
+CREATE INDEX IF NOT EXISTS pieces_words ON pieces USING gin (words);
+`;
+const FULLTEXT = `
+"""⟦Search by words, inside PostgreSQL.|||Tìm theo từ, ngay trong PostgreSQL.⟧"""
+
+import re
+from datetime import date
+from pathlib import Path
+
+import psycopg
+from psycopg.rows import namedtuple_row
+
+from nearest import SIEVE
+
+BY_WORDS = f"""
+SELECT p.id, c.part, p.title, c.text,
+       ts_rank(c.words, to_tsquery('simple', %(w)s), 1) AS score
+FROM pieces c JOIN passages p ON p.id = c.passage_id
+WHERE {SIEVE} AND c.words @@ to_tsquery('simple', %(w)s)
+ORDER BY score DESC, p.id, c.part
+LIMIT %(k)s
+"""
+
+
+def any_word(text: str) -> str:
+    """⟦'nghỉ cưới' -> 'nghỉ | cưới': one of the words is enough|||'nghỉ cưới' -> 'nghỉ | cưới': có một từ là được⟧"""
+    return " | ".join(dict.fromkeys(re.findall(r"\\w+", text.lower())))
+
+
+def by_words(
+    db: psycopg.Connection, text: str, day: date, role: str, k: int = 5
+) -> list:
+    values = {"w": any_word(text), "day": day, "role": role, "k": k}
+    return (
+        db.cursor(row_factory=namedtuple_row).execute(BY_WORDS, values).fetchall()
+    )
+
+
+def prepare_words(db: psycopg.Connection) -> None:
+    db.execute(Path("words.sql").read_text("utf-8").encode())
+`;
+const FUSE = `
+"""⟦Several lists of results become one: only the places count, not the scores.|||Nhiều danh sách kết quả thành một: chỉ tính hạng, không tính điểm.⟧"""
+
+from collections import defaultdict
+from collections.abc import Hashable, Iterable
+
+
+def fuse[T: Hashable](*lists: Iterable[T], k: int = 60) -> list[T]:
+    points: defaultdict[T, float] = defaultdict(float)
+    for found in lists:
+        for place, item in enumerate(found, start=1):
+            points[item] += 1 / (k + place)
+    # ⟦sorted is stable: on a tie the one that was met first stays in front|||sorted giữ thứ tự: hoà nhau thì ai gặp trước đứng trước⟧
+    return sorted(points, key=lambda item: -points[item])
+`;
+const HYBRID = `
+"""⟦Meaning, words and article numbers in one query.|||Nghĩa, từ và số điều luật trong một truy vấn.⟧"""
+
+import re
+from datetime import date
+
+import numpy as np
+import psycopg
+from psycopg.rows import namedtuple_row
+
+from fulltext import any_word
+from nearest import SIEVE
+
+HYBRID = f"""
+WITH allowed AS MATERIALIZED (
+    SELECT p.id, c.part, p.title, c.text, c.words, c.embedding
+    FROM pieces c JOIN passages p ON p.id = c.passage_id
+    WHERE {SIEVE}
+), meaning AS (
+    SELECT id, part,
+           row_number() OVER (ORDER BY embedding <=> %(q)s, id, part) AS place
+    FROM allowed ORDER BY place LIMIT %(deep)s
+), words AS (
+    SELECT id, part, row_number() OVER (
+        ORDER BY ts_rank(words, to_tsquery('simple', %(w)s), 1) DESC, id, part
+    ) AS place
+    FROM allowed WHERE words @@ to_tsquery('simple', %(w)s)
+    ORDER BY place LIMIT %(deep)s
+), address AS (
+    SELECT id, part, 0 AS place FROM allowed
+    WHERE title ~* ('^điều (' || %(articles)s || ')\\\\.')
+), points AS (
+    SELECT id, part, sum(1.0 / (%(flat)s + place)) + sum((place = 0)::int) AS score
+    FROM (TABLE meaning UNION ALL TABLE words UNION ALL TABLE address)
+    GROUP BY id, part
+)
+SELECT id, part, title, text, score
+FROM points JOIN allowed USING (id, part)
+ORDER BY score DESC, id, part
+LIMIT %(k)s
+"""
+
+
+def articles(text: str) -> str:
+    """⟦'Điều 97 và điều 98' -> '97|98'; none named: a pattern that fits nothing|||'Điều 97 và điều 98' -> '97|98'; không nêu điều nào: một mẫu không khớp gì⟧"""
+    return "|".join(re.findall(r"điều\\s+(\\d{1,3})\\b", text.lower())) or "none"
+
+
+def hybrid(
+    db: psycopg.Connection,
+    text: str,
+    q: np.ndarray,
+    day: date,
+    role: str,
+    k: int = 5,
+    deep: int = 50,
+    flat: int = 60,
+) -> list:
+    values = {
+        "q": q,
+        "w": any_word(text),
+        "articles": articles(text),
+        "day": day,
+        "role": role,
+        "k": k,
+        "deep": deep,
+        "flat": flat,
+    }
+    return db.cursor(row_factory=namedtuple_row).execute(HYBRID, values).fetchall()
+`;
+const RESTORE = `
+"""⟦Puts the accents back: 'toi sap cuoi vo' -> 'tôi sắp cưới vợ'.|||Trả dấu lại: 'toi sap cuoi vo' -> 'tôi sắp cưới vợ'.⟧"""
+
+import re
+import unicodedata
+from collections import Counter, defaultdict
+from collections.abc import Iterable
+from itertools import pairwise
+from math import log
+
+SHORT = {
+    "bn": "bao nhiêu",
+    "cty": "công ty",
+    "dc": "được",
+    "hk": "không",
+    "k": "không",
+    "ko": "không",
+    "ntn": "như thế nào",
+    "nv": "nhân viên",
+    "trc": "trước",
+    "vs": "với",
+}
+
+
+def bare(text: str) -> str:
+    """⟦small letters, no accents|||chữ thường, không dấu⟧"""
+    letters = unicodedata.normalize("NFD", text.lower())
+    return "".join(c for c in letters if not unicodedata.combining(c)).replace(
+        "đ", "d"
+    )
+
+
+def has_accent(text: str) -> bool:
+    return bare(text) != text.lower()
+
+
+class Restorer:
+    def __init__(self, texts: Iterable[str]) -> None:
+        self.one: Counter[str] = Counter()
+        self.two: Counter[tuple[str, str]] = Counter()
+        for text in texts:
+            for sentence in re.split(r"[^\\w\\s]|\\n", text.lower()):
+                words = ["<start>", *re.findall(r"\\w+", sentence)]
+                self.one.update(words)
+                self.two.update(pairwise(words))
+        self.total = self.one.total()
+        self.readings: defaultdict[str, list[str]] = defaultdict(list)
+        for word in self.one:
+            self.readings[bare(word)].append(word)
+
+    def cost(self, before: str, word: str) -> float:
+        together = self.two[before, word] / (self.one[before] + 1)
+        alone = (self.one[word] + 0.1) / self.total
+        return -log(0.8 * together + 0.2 * alone)
+
+    def __call__(self, text: str) -> str:
+        if has_accent(text):
+            return text
+        words = [
+            SHORT.get(word, word) for word in re.findall(r"[\\w-]+", text.lower())
+        ]
+        # ⟦for each reading of the last word: the cheapest way to it|||với mỗi cách đọc của từ cuối: đường rẻ nhất tới nó⟧
+        ways: dict[str, tuple[float, list[str]]] = {"<start>": (0.0, [])}
+        for word in " ".join(words).split():
+            ways = {
+                reading: min(
+                    (cost + self.cost(last, reading), [*way, reading])
+                    for last, (cost, way) in ways.items()
+                )
+                for reading in self.readings.get(word, [word])
+            }
+        return " ".join(min(ways.values())[1])
+`;
+const FIND = `
+"""⟦The search of Sao Mai: accents, meaning, words, article numbers.|||Cách tìm của Sao Mai: dấu, nghĩa, từ, số điều luật.⟧"""
+
+from datetime import date
+
+import psycopg
+
+from cutting import model
+from fulltext import prepare_words
+from hybrid import hybrid
+from restore import Restorer
+
+# ⟦a word that stands only in a secret file must not come back in a question|||từ chỉ có trong tài liệu kín thì không được hiện ra trong câu hỏi⟧
+OPEN = """
+SELECT c.text FROM pieces c JOIN passages p ON p.id = c.passage_id
+WHERE p.access = 'moi-nguoi'
+"""
+
+
+class Search:
+    def __init__(self, db: psycopg.Connection) -> None:
+        prepare_words(db)
+        self.db = db
+        self.restore = Restorer(text for (text,) in db.execute(OPEN))
+
+    def find(self, text: str, day: date, role: str, k: int = 5) -> list:
+        text = self.restore(text)
+        q = model().questions([text])[0]
+        return hybrid(self.db, text, q, day, role, k)
+`;
 const NEAREST_PY = `
 """⟦The best pieces for one question, on one day, for one person.|||Các mẩu tốt nhất cho một câu hỏi, vào một ngày, cho một người.⟧"""
 
@@ -1411,4 +1694,11 @@ export default {
   'tables.sql': { bai: '4.1', ma: TABLES },
   'sync.py': { bai: '4.3', ma: SYNC },
   'nearest.py': { bai: '4.4', ma: NEAREST_PY },
+  'score.py': { bai: '5.1', ma: SCORE },
+  'words.sql': { bai: '5.2', ma: WORDS_SQL },
+  'fulltext.py': { bai: '5.2', ma: FULLTEXT },
+  'fuse.py': { bai: '5.3', ma: FUSE },
+  'hybrid.py': { bai: '5.4', ma: HYBRID },
+  'restore.py': { bai: '5.5', ma: RESTORE },
+  'find.py': { bai: '5.5', ma: FIND },
 };

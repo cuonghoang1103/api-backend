@@ -26,11 +26,12 @@ import s09 from './nestjs/s09-viec-nen.mjs';
 import s10 from './nestjs/s10-realtime.mjs';
 import s11 from './nestjs/s11-production.mjs';
 import s12 from './nestjs/s12-du-an.mjs';
+import { veKhoa } from './_chung/hai-thu-tieng.mjs';
 
 /** Bài ĐÃ SOẠN (nestjs/sNN-*.mjs, cùng slug) thay bài khung; bài chưa soạn giữ khung. Tiêu đề chương giữ nguyên từ khung. */
 const DA_SOAN = [s00, s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12];
 
-export default {
+export default veKhoa({
   category: { slug: 'backend', name: 'Backend', icon: 'Server', sortOrder: 1 },
   course: {
     slug: 'nestjs',
@@ -169,4 +170,4 @@ export default {
       ['tong-ket', 'Final quiz and checklist', 'Kiểm tra tổng kết và checklist', '20 câu trộn cả khoá · Checklist trước khi đẩy một API Nest lên production'],
     ]],
   ]).map((sec, i) => (DA_SOAN[i] ? ghep(sec, DA_SOAN[i]) : sec)),
-};
+});

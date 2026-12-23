@@ -9,7 +9,7 @@ import { nguon, lienKet, ve } from '../_chung.mjs';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-7-5-throttler-helmet', title: 'NestJS 7.5 — Throttler theo email', sub: 'The login counter that section 2 decides to "fail closed" when Redis is down.|||Bộ đếm đăng nhập mà mục 2 quyết định "đóng" khi Redis hỏng.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-7-5-throttler-helmet', title: 'NestJS 7.5 — Throttler by email|||NestJS 7.5 — Throttler theo email', sub: 'The login counter that section 2 decides to "fail closed" when Redis is down.|||Bộ đếm đăng nhập mà mục 2 quyết định "đóng" khi Redis hỏng.', cta: 'Open lesson →|||Mở bài →' }),
   lienKet({ khoa: 'nestjs', bai: 'nst-11-2-health', title: 'NestJS 11.2 — Liveness, readiness', sub: 'The open question at the end of section 2: should readiness ask Redis?|||Câu hỏi mở cuối mục 2: readiness có nên hỏi Redis?', cta: 'Open lesson →|||Mở bài →' }),
   lienKet({ khoa: 'nestjs', bai: 'nst-12-7-phong-van', title: 'NestJS 12.7 — NestJS interview questions (with model answers)|||NestJS 12.7 — Câu hỏi phỏng vấn', sub: 'After the defense comes the interview: the same material.|||Sau buổi bảo vệ là buổi phỏng vấn — cùng chất liệu.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');

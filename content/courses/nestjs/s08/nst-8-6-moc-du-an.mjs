@@ -48,7 +48,7 @@ export default {
 
 <h3>What changes</h3>
 <table>
-<tr><th>Area</th><th>Mốc 7</th><th>Mốc 8</th></tr>
+<tr><th>Area</th><th>Milestone 7</th><th>Milestone 8</th></tr>
 <tr><td>App setup in tests</td><td><code>createNestApplication()</code> without main.ts settings</td><td><code>taoApp()</code> + <code>cauHinhApp()</code> shared with main.ts (8.3)</td></tr>
 <tr><td>Global guards</td><td><code>APP_GUARD useClass</code></td><td><code>useExisting</code> — replaceable in tests (8.2)</td></tr>
 <tr><td>Test database</td><td>one DB, files run serially, 8.71 s</td><td>one DB per worker (TEMPLATE), parallel (8.3)</td></tr>
@@ -60,7 +60,7 @@ export default {
 <h3>1. Tests from the brief and the contract</h3>
 <p>Two sentences to test. From the DTO (<code>@Length(0, 300)</code> on <code>note</code>, shown in <code>/docs</code>): "a note of up to 300 characters is accepted". From the brief: "the person who booked may <strong>cancel before the start time</strong>". Boundary values for the first (0, 200, 300, 301), both sides of the start for the second:</p>
 <pre><code class="language-ts">${esc(MA_DACTA)}</code></pre>
-<p>Run against the mốc 7 code:</p>
+<p>Run against the milestone 7 code:</p>
 <div class="out">${esc(OUT_DO)}</div>
 
 <h3>2. Bug 1 — the contract says 300, the column says 200</h3>

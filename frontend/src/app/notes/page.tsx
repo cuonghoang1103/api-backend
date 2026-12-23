@@ -7,6 +7,7 @@
 // on mobile. Calm, low-distraction design — no animated bg.
 
 import { useCallback, useEffect, useState, useRef } from 'react';
+import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 import dynamic from 'next/dynamic';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, NotebookPen, Loader2, Search, Paperclip, X, GraduationCap, FileDown, Sun, Moon, FileText, XCircle, ChevronRight, History, MessageCircle, Link2, Share2, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
@@ -1420,7 +1421,7 @@ function NotesPageInner() {
           title={dn('Hỏi về ghi chú của bạn')}
           className="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full bg-violet-600 px-4 py-3 text-sm font-medium text-white shadow-xl hover:bg-violet-500"
         >
-          <Sparkles size={16} />
+          <CuongMiniRobot size={24} tinh />
           {dn('Hỏi ghi chú')}
         </button>
       )}

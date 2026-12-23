@@ -9,7 +9,7 @@ export type Tro = 'tuyet' | 'truot' | 'cacao' | 'hung'
 export const DS_TRO: readonly Tro[] = ['tuyet', 'truot', 'cacao', 'hung'];
 /** Thứ thoáng qua trong một bước: rơi vào tay, hoặc văng ra. */
 export type Vat = 'bong' | 'vun' | 'canhHoa' | 'la' | 'keo' | 'liXi' | 'hatDe' | 'vunLa' | 'vunHoa' | 'vunXu' | 'vunKeo';
-export interface Buoc { dang: 'dapTuyet' | 'truot' | 'ngoi' | 'hungTuyet'; khung: number; ms: number; x: number; /** px, âm = nhấc lên */ y?: number; /** độ */ nghieng?: number; lat?: boolean; /** ms trượt tới x */ truot?: number; /** vật đang làm tới đâu (0..5), bỏ trống = tan đi */ muc?: number; vat?: Vat }
+export interface Buoc { dang: 'dapTuyet' | 'truot' | 'ngoi' | 'hungTuyet' | 'cam'; khung: number; ms: number; x: number; /** px, âm = nhấc lên */ y?: number; /** độ */ nghieng?: number; lat?: boolean; /** ms trượt tới x */ truot?: number; /** vật đang làm tới đâu (0..5), bỏ trống = tan đi */ muc?: number; vat?: Vat }
 const d = (khung: number, ms: number, muc: number | undefined, vat?: Vat): Buoc => ({ dang: 'dapTuyet', khung, ms, x: 42, muc, vat });
 const t = (khung: number, ms: number, x: number, nghieng: number, lat = false, vat?: Vat): Buoc => ({ dang: 'truot', khung, ms, x, nghieng, lat, truot: Math.min(ms, 900), vat });
 const h = (khung: number, ms: number, x: number, them: Partial<Buoc> = {}): Buoc => ({ dang: 'hungTuyet', khung, ms, x, ...them });
@@ -27,7 +27,7 @@ export const BUOC: Record<Tro, readonly Buoc[]> = {
   hatDe: nhat('hatDe'), xinKeo: nhat('keo'),
   // rượt theo con bướm hết bên này sang bên kia, bướm đậu lên đầu
   buom: [h(0, 1300, 4, { muc: 0 }), t(0, 900, 30, 6), t(0, 900, 52, 6), h(0, 1100, 52, { muc: 1 }), t(0, 900, 28, -6, true), t(0, 900, 6, -6, true), h(0, 1000, 28, { muc: 0, truot: 800 }), { ...d(0, 1700, 2), x: 28 }, { ...d(3, 1900, 2), x: 28 }, { ...d(0, 700, undefined), x: 28 }].map((b, i) => ({ ...b, muc: b.muc ?? (i === 9 ? undefined : i < 3 ? 1 : 0) })),
-  dieu: [h(0, 1500, 2, { muc: 1 }), h(0, 1300, 6, { muc: 1, nghieng: -3, truot: 900 }), h(0, 1300, 0, { muc: 1, nghieng: 3, truot: 900 }), { ...d(3, 1200, 1), x: 2 }, h(0, 1500, 6, { muc: 1, nghieng: -3, truot: 900 }), h(0, 1500, 2, { muc: 1, truot: 900 })],
+  dieu: [[2, 0], [7, -4], [0, 4], [4, 0], [8, -5], [2, 0]].map(([x, g]) => ({ dang: 'cam' as const, khung: 0, ms: 1400, x, nghieng: g, truot: 1000, muc: 1 })),
   liXi: [h(0, 2200, 42, { vat: 'liXi' }), { ...d(1, 700, 1) }, { ...d(0, 600, 1) }, { ...d(3, 900, 2, 'vunXu') }, d(0, 500, 3), d(3, 1600, 3), d(0, 1500, 3), d(0, 700, undefined)],
   // đầu lân trùm lên robot: lắc trái, lắc phải, nhún, chớp mắt
   muaLan: [[14, 0, -7], [30, -5, 6], [46, 0, 7], [30, -5, -6], [14, 0, -7], [28, 0, 0], [28, -7, 0], [28, 0, 0], [28, -7, 0], [28, 0, 0]].map(([x, y, g], i) => ({ dang: 'truot' as const, khung: i % 2, ms: i < 5 ? 640 : 380, x, y, nghieng: g, truot: i < 5 ? 520 : 240, muc: i % 5 === 4 ? 1 : 0 })),

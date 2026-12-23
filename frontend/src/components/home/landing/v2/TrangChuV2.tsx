@@ -43,6 +43,7 @@ import type { DuLieuTrangChu } from './duLieuTrangChu';
 import { useDuLieuTrangChu, useHocTiep, type MucHocTiep } from './useDuLieuTrangChu';
 import ManNoiBat from './ManNoiBat';
 import { VIDEO_HAU_TRUONG } from '@/components/video/hauTruong';
+import ChoTrangChu from '@/components/cuongmini/ChoTrangChu';
 import LangPixelV2 from './LangPixelV2';
 import SaoDem from './SaoDem';
 import hu from './hieuUngDong.module.css';
@@ -353,7 +354,7 @@ function Hero({
             )}
           </div>
 
-          <p className="mt-4 min-h-[1.375rem] text-ct-sm text-ct-text-3">
+          <p className="mt-4 min-h-[1.375rem] pr-20 text-ct-sm text-ct-text-3 sm:pr-28">
             {daDangNhap ? (
               hocTiep ? (
                 <span className="line-clamp-1">
@@ -369,6 +370,8 @@ function Hero({
               </>
             )}
           </p>
+          {/* CuongMini đứng ở khoảng trống bên phải hai nút (24/12/2026), không nổi đè lên nội dung */}
+          <ChoTrangChu en={nn === 'en'} />
         </div>
 
         <ManNoiBat c={c} />

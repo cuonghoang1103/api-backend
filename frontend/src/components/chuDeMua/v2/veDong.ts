@@ -67,3 +67,11 @@ export function veSongVat(c: C, b: BoTuyet, nha: Thanh, v: VatLieu, o: { toi: bo
   for (const [i, k] of b.manh.entries()) { if (k.nha !== nha) continue; c.globalAlpha = Math.min(1, (k.doi - k.tuoi) * 3); dat(c, layHinh(v.hinh, Math.floor(k.s * 900) + i, v.co), k.x, k.y, v.co * 0.8, k.tuoi * 9 + k.s * 20, 0.4 + 0.6 * Math.abs(Math.cos(k.tuoi * 8 + k.s * 9))); bao(k.x, k.y, v.co); } c.globalAlpha = 1;
   return x1 > x0 ? [x0 - 2, y0 - 2, x1 + 2, y1 + 2] : null;
 }
+/** Thứ CuongMini ném: một quả (bó lá, bó hoa, bí ngô) và chùm văng ra lúc trúng góc màn. */
+export function anhNem(v: VatLieu): { qua: HTMLCanvasElement; vo: HTMLCanvasElement } {
+  const tam = (w: number, le: string, ve: (c: C) => void) => { const cv = document.createElement('canvas'); cv.width = cv.height = w * 2; cv.style.cssText = `display:block;width:${w}px;height:${w}px;margin:${le}`; const c = cv.getContext('2d')!; c.scale(2, 2); ve(c); return cv; };
+  return {
+    qua: tam(20, '-3px', (c) => qua(c, 10, 10, 7.6, 5, 0.6, v, false)),
+    vo: tam(80, '0', (c) => { for (let i = 0; i < 16; i++) { const a = i * 2.4, d = 6 + 27 * Math.sqrt(ngau(i, 91)); dat(c, layHinh(v.hinh, i, v.co), 40 + Math.cos(a) * d, 40 + Math.sin(a) * d, 13 - d * 0.1, ngau(i, 92) * TAU, 0.7 + 0.3 * ngau(i, 93)); } }),
+  };
+}

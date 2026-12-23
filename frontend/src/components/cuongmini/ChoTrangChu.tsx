@@ -1,0 +1,34 @@
+'use client';
+
+/**
+ * Chỗ đứng của CuongMini ở trang chủ: khoảng trống sẵn có cạnh hai nút của phần đầu, nằm trong bố cục nên không nổi đè lên chữ hay thẻ nào.
+ * Cuộn qua phần đầu thì nút nhỏ ở góc (FloatingAIAssistant) thay chỗ. Lần đầu ghé có một câu chào, vài giây tự ẩn, không lặp lại.
+ */
+import { useEffect, useRef, useState } from 'react';
+import { usePreferencesStore } from '@/store/preferencesStore';
+import { CuongMiniRobot } from './CuongMiniRobot';
+import { useNutNoiStore } from './nutNoiStore';
+
+const KHOA = 'cm.daChao';
+export default function ChoTrangChu({ en }: { en: boolean }) {
+  const bat = usePreferencesStore((s) => s.hienTroLy) !== false; const ref = useRef<HTMLButtonElement>(null); const datChoTrang = useNutNoiStore((s) => s.datChoTrang); const mo = useNutNoiStore((s) => s.mo); const ban = useNutNoiStore((s) => s.ban);
+  const [re, datRe] = useState(false); const [chao, datChao] = useState(false);
+  useEffect(() => {
+    const el = ref.current; if (!bat || !el) return undefined; const io = new IntersectionObserver(([x]) => datChoTrang(x.isIntersecting), { rootMargin: '-64px 0px 0px 0px', threshold: 0.35 }); io.observe(el);
+    return () => { io.disconnect(); datChoTrang(false); };
+  }, [bat, datChoTrang]);
+  useEffect(() => {
+    if (!bat) return undefined; try { if (localStorage.getItem(KHOA)) return undefined; } catch { return undefined; }
+    const a = window.setTimeout(() => { datChao(true); try { localStorage.setItem(KHOA, '1'); } catch { /* chế độ riêng tư */ } }, 1800); const b = window.setTimeout(() => datChao(false), 9000); return () => { window.clearTimeout(a); window.clearTimeout(b); };
+  }, [bat]);
+  if (!bat) return null;
+  const ten = en ? 'Ask CuongMini' : 'Hỏi CuongMini';
+  return (
+    <div className="cm-cho">
+      <span className="cm-cho-chao" data-hien={chao || undefined} role="status">{chao && (en ? 'I am CuongMini. Ask me anything.' : 'Mình là CuongMini, hỏi mình gì cũng được.')}</span>
+      <button ref={ref} type="button" className="cmr-fab cm-cho-nut" onClick={() => { datChao(false); mo(); }} onMouseEnter={() => datRe(true)} onMouseLeave={() => datRe(false)} aria-label={ten} title={ten}>
+        <CuongMiniRobot size={84} mood={chao ? 'vay' : 'thuong'} hover={re && !ban} tinh={ban} />
+      </button>
+    </div>
+  );
+}

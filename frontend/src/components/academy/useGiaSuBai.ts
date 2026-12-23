@@ -23,6 +23,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { dien, laCamOn } from '@/components/cuongmini/giacQuan';
 import { toast } from 'react-hot-toast';
 import { api } from '@/lib/api';
 import { khoaGiaSu, useGiaSuBaiStore, type LuotGiaSu, type NguCanhHoi } from '@/store/giaSuBaiStore';
@@ -299,6 +300,7 @@ export function useGiaSuBai({ lessonId, quizContext, autoAsk, phongVideo, phuDeG
     const q = (text || '').trim()
       || (showUserSom && anhDan.length ? 'Giải thích giúp mình chỗ trong ảnh này (liên hệ với nội dung bài đang học).' : '');
     if (!q || asking) return;
+    if (q.length < 120 && laCamOn(q)) dien('ngai');
     datBiChan(null);
     const english = !!opts?.english;
     const showUser = opts?.showUser !== false;

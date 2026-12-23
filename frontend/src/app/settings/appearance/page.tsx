@@ -11,6 +11,8 @@
  */
 
 import { Monitor, Moon, Sun, Languages, Sparkles, Check, Bot, Crown } from 'lucide-react';
+import { anCuongMini, hienCuongMini } from '@/components/cuongmini/anHien';
+import { useNutNoiStore } from '@/components/cuongmini/nutNoiStore';
 import { useTheme } from '@/context/ThemeContext';
 import { useLocaleContext } from '@/context/LocaleContext';
 import { usePreferencesStore } from '@/store/preferencesStore';
@@ -85,7 +87,7 @@ export default function AppearanceSettingsPage() {
   const setReduceMotion = usePreferencesStore((s) => s.setReduceMotion);
   // `!== false` — người dùng cũ chưa có khoá này, mặc định là BẬT.
   const hienTroLy = usePreferencesStore((s) => s.hienTroLy) !== false;
-  const setHienTroLy = usePreferencesStore((s) => s.setHienTroLy);
+  const tieng = useNutNoiStore((s) => s.tieng);
   const syncStatus = usePreferencesStore((s) => s.syncStatus);
 
   return (
@@ -156,11 +158,12 @@ export default function AppearanceSettingsPage() {
           control={
             <Toggle
               checked={hienTroLy}
-              onChange={setHienTroLy}
+              onChange={(v) => { if (v) hienCuongMini(); else anCuongMini(locale === 'en'); }}
               label="Hiện trợ lý ở góc màn hình"
             />
           }
         />
+        {tieng && <SettingsRow label="Tiếng tuyết rơi" description="Tiếng gió và chuông rất khẽ khi đang ở chủ đề mùa đông. Tự tắt khi có video hoặc nhạc." control={<Toggle checked={tieng.bat} onChange={tieng.doi} label="Tiếng tuyết rơi" />} />}
       </SettingsCard>
 
       {mucToi && (

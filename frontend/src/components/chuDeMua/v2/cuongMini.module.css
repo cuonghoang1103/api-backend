@@ -30,11 +30,5 @@
 /* Vùng bấm chỉ ôm robot */
 .nut { position: absolute; left: 26px; bottom: 0; width: 58px; height: 54px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; border-radius: 14px; }
 .nut:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
-.phu { position: absolute; right: 100%; bottom: 4px; display: flex; gap: 4px; margin-right: 2px; opacity: 0; transition: opacity 0.15s; }
-.goc:hover .phu, .goc:focus-within .phu { opacity: 1; } .goc:hover .phu button, .goc:focus-within .phu button { pointer-events: auto; }
-.phu button { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; cursor: pointer; color: var(--text-secondary); background: var(--bg-card); border: 1px solid var(--border-color); }
-.phu button:hover, .phu button[aria-pressed='true'] { color: var(--accent-color); border-color: var(--accent-color); }
-.phu button:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
-@media (hover: none) { .phu button { width: 36px; height: 36px; } }
 @media (prefers-reduced-motion: reduce) { .robot { transition: none; } .hoi i, .bong, .vun, .roiCham { animation: none; opacity: 0; } .vay, .lieng { animation: none; } }
 @media print { .goc { display: none; } }

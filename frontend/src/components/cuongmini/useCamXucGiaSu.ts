@@ -8,15 +8,14 @@
  *   chữ đang chảy về    → trả lời (cười, viết vào vở)
  *   vừa trả lời xong    → vui (gật đầu rồi vẫy, 2,2 s)
  *   hỏi hỏng            → bối rối (nghiêng đầu, dấu hỏi trên ngực, 4 s)
- *   3 phút không ai hỏi → ngủ gà
+ *   lâu không ai hỏi    → ngáp rồi ngủ: do giacQuan.ts lo cho mọi con trên trang
  *   hết lượt trong ngày → buồn (`hetLuot`), cho tới khi đổi model hoặc hỏi lại được
  *
  * Hẹn giờ nằm Ở ĐÂY, cảm xúc tạm (vui/bối rối/vẫy) tự hết hạn — cha không phải nhớ dọn.
  */
 import { useEffect, useRef, useState } from 'react';
+import { dungRobot } from './giacQuan';
 import type { CamXucCuongMini } from './CuongMiniRobot';
-
-const NGU_SAU_MS = 3 * 60_000;
 
 export function useCamXucGiaSu({ dangHoi, coChu, soLoi, chao = true, hetLuot = false }: {
   /** Đang chờ / đang nhận câu trả lời. */
@@ -31,7 +30,6 @@ export function useCamXucGiaSu({ dangHoi, coChu, soLoi, chao = true, hetLuot = f
   hetLuot?: boolean;
 }): CamXucCuongMini {
   const [tam, datTam] = useState<CamXucCuongMini | null>(chao ? 'vay' : null);
-  const [ngu, datNgu] = useState(false);
   const henTam = useRef<number | undefined>(undefined);
 
   const choTam = (m: CamXucCuongMini, ms: number) => {
@@ -57,16 +55,11 @@ export function useCamXucGiaSu({ dangHoi, coChu, soLoi, chao = true, hetLuot = f
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dangHoi, soLoi]);
 
-  // Ngủ gà sau 3 phút yên lặng; hỏi lại là tỉnh.
-  useEffect(() => {
-    datNgu(false);
-    if (dangHoi) return undefined;
-    const h = window.setTimeout(() => datNgu(true), NGU_SAU_MS);
-    return () => window.clearTimeout(h);
-  }, [dangHoi, soLoi]);
+  // Hỏi hoặc vừa nhận câu trả lời là đang dùng tới robot ⇒ tính lại giờ ngủ.
+  useEffect(() => { dungRobot(); }, [dangHoi, soLoi]);
 
   if (dangHoi) return coChu ? 'noi' : 'nghi';
   if (hetLuot) return 'buon';
   if (tam) return tam;
-  return ngu ? 'ngu' : 'thuong';
+  return 'thuong';
 }

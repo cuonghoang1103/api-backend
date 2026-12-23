@@ -33,6 +33,7 @@
 // `--accent-color`, `--exam-ok/bad`.
 
 import { thoatDauNhoHon } from '@/lib/dauNhoHon';
+import { dien } from '@/components/cuongmini/giacQuan';
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import {
   FileQuestion, Loader2, Shuffle, ListChecks, X, CheckCircle2, XCircle, RotateCcw, Languages,
@@ -526,6 +527,9 @@ export function ChapterQuiz({ sectionId, sectionTitle, count, courseCode, varian
   })), [qs, L, trangThai]);
 
   const soDung = dsCau.filter((c) => c.trangThai === 'dung').length;
+  /* Làm đúng thì CuongMini cổ vũ. Chỉ khi số câu đúng vừa tăng, không phải lúc mở lại bộ câu. */
+  const dungTruoc = useRef(0);
+  useEffect(() => { if (soDung > dungTruoc.current) dien('coVu'); dungTruoc.current = soDung; }, [soDung]);
   const soSai = dsCau.filter((c) => c.trangThai === 'sai').length;
   const soDaLam = soDung + soSai;
   const tong = qs?.length ?? 0;

@@ -12,6 +12,13 @@
 - **Ảnh hưởng:** 174 câu ở 23 môn; bản đang chạy vẫn còn cho tới khi nạp lại đề.
 - **Bài học:** ảnh thiếu chữ thì tìm câu đó ở đề khác trước (nhiều câu có 2 tới 5 bản). Không tìm được thì ghi là thiếu, không điền cho tròn.
 
+### 23/12/2026 — Slide khoá Python, FDE, Linux — tên lỗi, kiểu và lệnh bị viết HOA trong tiêu đề hộp (HOPHOA2312)
+- **Triệu chứng:** slide ghi `TYPEERROR`, `INT`, `-EXEC DU -H {}`, `CAT SECRET.CONF`. Python và Linux phân biệt hoa thường nên người học chép theo là sai.
+- **Nguyên nhân:** khuôn `_ts-chung.mjs` có `text-transform: uppercase` cho tiêu đề hộp `.o .h`; tiêu đề có mã cũng bị viết hoa.
+- **Cách sửa:** `_fde-chung.mjs` (khuôn của ba khoá) bỏ viết hoa; dựng lại `py-00-2`, `py-01-1`. Lượt đẩy đầu dùng nhầm đường v2 vốn đã có, nên phần ảnh khác cỡ ở v2 bị ghi đè; đã đẩy lại sang v3 và trỏ `VER` tới v3.
+- **Ảnh hưởng:** hai bộ slide Python trên nhánh; số slide và thứ tự ở v2 không đổi nên trang đang trỏ v2 không vỡ.
+- **Bài học:** soát slide phải đọc cả mã trong tiêu đề. Trước khi đẩy R2, tra `scripts/so-slide.json` xem đường đó đã có chưa; có rồi thì tăng phiên bản.
+
 ### 23/12/2026 — Bộ kiểm khoá Python — 63 lỗi giả sau khi gắn slide vào đầu bài (KIEMSLIDE2312)
 - **Triệu chứng:** gộp slide xong, `node content/courses/python/_kiem.mjs` báo 63 lỗi: EN/VI lệch số `<pre>`, `<li>`, `<tr>`, `<h3>`, và gạch ngang dài trong tiêu đề slide.
 - **Nguyên nhân:** bài giờ là slide EN, slide VI, bài EN, bài VI. Bộ kiểm chẻ một lần ở khối `ml-vi` đầu tiên nên đem slide EN so với cả ba phần còn lại. Phần slide lên nhánh mà chỉ chạy `kiem-slide`, không chạy bộ kiểm của khoá.

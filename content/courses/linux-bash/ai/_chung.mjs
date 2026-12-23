@@ -8,6 +8,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { labEmbed } from '../../../_labs.mjs';
+import { GIANG } from '../giang/index.mjs';
 import { VIEC } from './_viec.mjs';
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -40,5 +41,5 @@ export const tomTat = (t, ds) => `<h3>📌 ${t('Summary', 'Tóm tắt')}</h3>\n<
 
 export function bai({ so, slug, type = 'LESSON', ten, moTa, mat, L, ...them }) {
   const khoi = (en) => { const t = (a, v) => (en ? a : v); return `<div class="ml-${en ? 'en' : 'vi'}">\n<span class="eyebrow">${mat ? t(...mat) : t(`Chapter 18 · Lesson ${so}`, `Chương 18 · Bài ${so}`)}</span>\n${L(t, en).trim()}\n</div>`; };
-  return { title: `${so} — ${ten[0]}|||${so} — ${ten[1]}`, slug, type, isFreePreview: true, description: moTa, content: `\n${khoi(true)}\n\n${khoi(false)}\n`, ...them };
+  return { title: `${so} — ${ten[0]}|||${so} — ${ten[1]}`, slug, type, isFreePreview: true, description: moTa, content: `${GIANG[slug] ?? ''}\n${khoi(true)}\n\n${khoi(false)}\n`, ...them };
 }

@@ -6,6 +6,7 @@
  * 25 (Redux Thunk). Grounded slide-by-slide in Slot16,17. Spliced into
  * Chapter 12 before its quiz; existing 12.1 / 12.2 lessons untouched.
  */
+import { labEmbed } from '../../_labs.mjs';
 import { walk, walkHead, bi, books } from './_slides.mjs';
 
 const REF = '?ref=%2Fcourses%2Ffront-end-web-development-with-react%2Flearn&reflabel=FER202';
@@ -167,6 +168,8 @@ const EX25 = {
   <span class="hljs-attr">middleware</span>: <span class="hljs-function">(<span class="hljs-params">getDefault</span>) =&gt;</span> <span class="hljs-title function_">getDefault</span>().<span class="hljs-title function_">concat</span>(logger),
 });</code></pre>
 <div class="out"><b>Result:</b> dispatching <code>fetchPosts()</code> runs the async flow (loading → success/error); the logger prints every action and the resulting state — Redux DevTools shows the same "time-travel" history.</div>
+<p>The same flow step by step: one click, one thunk, two plain actions.</p>
+${labEmbed('dev-lab', 'redux', 'thunk', 'en', 'what the thunk middleware does with a function')}
 <div class="pitfall"><b>Trap:</b> a thunk is an action <em>creator that returns a function</em> — dispatch it as <code>dispatch(fetchPosts())</code>, not <code>dispatch(fetchPosts)</code>. Thunk middleware must be enabled (Redux Toolkit enables it by default).</div>
 <div class="di-toi"><a class="link-card codelab" href="${CODELAB}" target="_blank" rel="noopener"><span class="lc-ico">⌨️</span><span class="lc-body"><span class="lc-title">Write a thunk</span><span class="lc-sub">async + logger — Code Lab.</span></span><span class="lc-cta">PRACTICE →</span></a></div>`,
     `<span class="eyebrow">Chương 12 · Exercise 25 · Slot 16–17 slide 34</span>
@@ -197,6 +200,8 @@ const EX25 = {
   <span class="hljs-attr">middleware</span>: <span class="hljs-function">(<span class="hljs-params">getDefault</span>) =&gt;</span> <span class="hljs-title function_">getDefault</span>().<span class="hljs-title function_">concat</span>(logger),
 });</code></pre>
 <div class="out"><b>Kết quả:</b> dispatch <code>fetchPosts()</code> chạy luồng async (loading → success/error); logger in mọi action và state kết quả — Redux DevTools cho thấy lịch sử "time-travel" tương tự.</div>
+<p>Cùng luồng đó theo từng bước: một lần bấm, một thunk, hai action thường.</p>
+${labEmbed('dev-lab', 'redux', 'thunk', 'vi', 'middleware thunk làm gì với một hàm')}
 <div class="pitfall"><b>Bẫy:</b> thunk là một action creator <em>trả về một hàm</em> — dispatch bằng <code>dispatch(fetchPosts())</code>, không phải <code>dispatch(fetchPosts)</code>. Middleware thunk phải được bật (Redux Toolkit bật mặc định).</div>
 <div class="di-toi"><a class="link-card codelab" href="${CODELAB}" target="_blank" rel="noopener"><span class="lc-ico">⌨️</span><span class="lc-body"><span class="lc-title">Viết một thunk</span><span class="lc-sub">async + logger — Code Lab.</span></span><span class="lc-cta">LUYỆN TẬP →</span></a></div>`,
   ),

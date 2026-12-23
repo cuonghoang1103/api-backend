@@ -90,6 +90,7 @@ export const DEV_SIMS = {
   js: ['callstack', 'loop', 'chain', 'async'],
   react: ['snapshot', 'updater', 'mixed', 'timer'],
   effect: ['deps', 'empty', 'none', 'leak', 'strict'],
+  redux: ['loop', 'selector', 'thunk'],
   join: ['inner', 'left', 'fanout', 'group'],
   scan: ['seq', 'limit', 'index', 'wide'],
   container: ['lifecycle', 'exit', 'stop', 'volume'],

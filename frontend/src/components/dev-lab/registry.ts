@@ -27,6 +27,13 @@ export const DEV_LABS: Record<string, LabDef> = {
     presets: ['deps', 'empty', 'none', 'leak', 'strict'],
     load: () => import('./EffectSim'),
   },
+  redux: {
+    en: 'Redux Toolkit: one full loop', vi: 'Redux Toolkit: đi một vòng', chapterEn: 'React', chapterVi: 'React',
+    descEn: 'Follow an action from the click to the reducer, the store and back. See which component renders again, what a careless selector costs, and how a thunk loads data.',
+    descVi: 'Theo một action từ lần bấm tới reducer, store rồi quay về. Thấy component nào render lại, một selector viết ẩu tốn gì, và thunk tải dữ liệu ra sao.',
+    presets: ['loop', 'selector', 'thunk'],
+    load: () => import('./ReduxSim'),
+  },
   join: {
     en: 'JOIN and GROUP BY, row by row', vi: 'JOIN và GROUP BY, từng dòng một', chapterEn: 'SQL', chapterVi: 'SQL',
     descEn: 'Compare one pair of rows at a time: matches, rows without a match, NULL keys, rows multiplied by duplicate keys, then the groups filling up.',

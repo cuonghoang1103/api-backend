@@ -63,5 +63,7 @@ export default {
     'azd-11-4-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/11-chung-chi-phong-van-ho-so/11-04-lab-soat-ho-so-resource-group-83e6807d.mp4' }, defaultVideoTrack: 'VI'},
     'azd-7-3-canh-bao': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/07-giam-sat-va-van-hanh/07-03-canh-bao-action-group-runbook-d0fda1de.mp4' }, defaultVideoTrack: 'VI'},
     'azd-2-3-managed-identity': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/02-danh-tinh-va-phan-quyen/02-03-managed-identity-3c2ca03a.mp4' }, defaultVideoTrack: 'VI' },
+    'azd-4-3-app-service': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/04-compute-va-chay-ung-dung/04-03-app-service-5bf91d3e.mp4' }, defaultVideoTrack: 'VI' },
+    'azd-12-2-pipeline': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/12-du-an-cuoi-khoa/12-02-pipeline-7aa4f419.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

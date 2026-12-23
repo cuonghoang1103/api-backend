@@ -1,0 +1,184 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-5-4-env-config",
+  "lesson": {
+    "course": "python",
+    "slug": "py-5-4-env-config"
+  },
+  "exercises": [
+    {
+      "title": "Read a .env file and check the settings",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        ".env",
+        "dataclass",
+        "validation"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Write what <code>python-dotenv</code> does, small and strict, and put the check behind it. Nobody should find out at midnight that a key is missing.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>read_env(text)</code> returns a dict of <code>NAME=value</code> lines. Empty lines and lines beginning with <code>#</code> are ignored, <code>export </code> in front is allowed, spaces around name and value do not matter, one pair of equal quotes around the value is removed. The value may contain <code>=</code> and <code>#</code>.</li>\n  <li>A line without <code>=</code> or without a name is a <code>ConfigError</code> with its number: <code>line 2: expected NAME=value</code>.</li>\n  <li><code>settings(file_values, env)</code>: the real environment <code>env</code> wins over the file. <code>API_KEY</code> is required, <code>RETRIES</code> is a whole number 0 to 10 (default 3), <code>DRY_RUN</code> is <code>yes</code> or <code>no</code> in any case (default <code>no</code>), anything else is an error.</li>\n  <li><strong>All</strong> problems come in one <code>ConfigError</code>. The result is a frozen dataclass <code>Settings</code> with <code>api_key</code>, <code>retries</code>, <code>dry_run</code>, and its <code>repr</code> does not contain the key.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hãy viết thứ mà <code>python-dotenv</code> làm, nhỏ gọn và khắt khe, rồi đặt phép kiểm ngay sau nó. Đừng để ai phát hiện thiếu khoá vào lúc nửa đêm.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>read_env(text)</code> trả về dict từ các dòng <code>NAME=value</code>. Bỏ qua dòng trống và dòng bắt đầu bằng <code>#</code>, cho phép có <code>export </code> phía trước, dấu cách quanh tên và giá trị không quan trọng, bỏ đi một cặp dấu nháy giống nhau quanh giá trị. Giá trị được chứa <code>=</code> và <code>#</code>.</li>\n  <li>Dòng không có <code>=</code> hoặc không có tên là <code>ConfigError</code> kèm số dòng: <code>line 2: expected NAME=value</code>.</li>\n  <li><code>settings(file_values, env)</code>: biến môi trường thật <code>env</code> thắng tệp. <code>API_KEY</code> bắt buộc, <code>RETRIES</code> là số nguyên 0 tới 10 (mặc định 3), <code>DRY_RUN</code> là <code>yes</code> hoặc <code>no</code>, không phân biệt hoa thường (mặc định <code>no</code>), giá trị khác là lỗi.</li>\n  <li><strong>Mọi</strong> vấn đề nằm trong một <code>ConfigError</code>. Kết quả là dataclass đóng băng <code>Settings</code> có <code>api_key</code>, <code>retries</code>, <code>dry_run</code>, và <code>repr</code> của nó không chứa khoá.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "read_env(\"# my keys\\nAPI_KEY=abc\\n\\nexport CITY = \\\"Hà Nội\\\"\\n\")",
+          "output": "{'API_KEY': 'abc', 'CITY': 'Hà Nội'}"
+        },
+        {
+          "input": "s = settings({\"API_KEY\": \"file\", \"RETRIES\": \"5\"}, {\"API_KEY\": \"real\"})\n(s.api_key, s.retries, s.dry_run)",
+          "output": "('real', 5, False)"
+        },
+        {
+          "input": "settings({\"RETRIES\": \"many\", \"DRY_RUN\": \"maybe\"}, {})",
+          "output": "ConfigError"
+        }
+      ],
+      "hintsJson": [
+        "<code>line.partition(\"=\")</code> cuts at the first equals sign only.|||<code>line.partition(\"=\")</code> chỉ cắt ở dấu bằng đầu tiên.",
+        "<code>{**file_values, **env}</code>: the right side wins.|||<code>{**file_values, **env}</code>: vế phải thắng.",
+        "Collect the problems in a list and raise once at the end.|||Gom các vấn đề vào list rồi ném một lần ở cuối."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "class ConfigError(Exception):\n    pass\n\n\ndef read_env(text):\n    return dict(line.split(\"=\") for line in text.splitlines())\n\n\ndef settings(file_values, env):\n    return {**env, **file_values}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from dataclasses import dataclass, field\n\n\nclass ConfigError(Exception):\n    pass\n\n\ndef read_env(text):\n    values = {}\n    for number, line in enumerate(text.splitlines(), start=1):\n        line = line.strip()\n        if not line or line.startswith(\"#\"):\n            continue\n        name, equals, value = line.removeprefix(\"export \").partition(\"=\")\n        if not equals or not name.strip():\n            raise ConfigError(f\"line {number}: expected NAME=value\")\n        value = value.strip()\n        if len(value) >= 2 and value[0] == value[-1] and value[0] in \"\\\"'\":\n            value = value[1:-1]\n        values[name.strip()] = value\n    return values\n\n\n@dataclass(frozen=True)\nclass Settings:\n    api_key: str = field(repr=False)\n    retries: int\n    dry_run: bool\n\n\ndef settings(file_values, env):\n    values = {**file_values, **env}            # the real environment wins\n    problems = []\n    if not values.get(\"API_KEY\"):\n        problems.append(\"API_KEY is missing\")\n    retries = values.get(\"RETRIES\", \"3\")\n    if not (retries.isdecimal() and int(retries) <= 10):\n        problems.append(f\"RETRIES must be 0 to 10, got {retries!r}\")\n    dry_run = values.get(\"DRY_RUN\", \"no\").lower()\n    if dry_run not in (\"yes\", \"no\"):\n        problems.append(f\"DRY_RUN must be yes or no, got {dry_run!r}\")\n    if problems:\n        raise ConfigError(\"; \".join(problems))\n    return Settings(values[\"API_KEY\"], int(retries), dry_run == \"yes\")\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Reading and checking are separate: <code>read_env</code> knows the notation, <code>settings</code> knows the meaning. Both take plain values, so no test has to touch the real environment.</p>",
+      "solutionExplanationHtmlVi": "<p>Đọc và kiểm tách riêng: <code>read_env</code> biết cách viết, <code>settings</code> biết ý nghĩa. Cả hai nhận giá trị thường, nên không phép thử nào phải đụng vào môi trường thật.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "read_env(\"# my keys\\nAPI_KEY=abc\\n\\nexport CITY = \\\"Hà Nội\\\"\\n\")",
+            "goi": "read_env(\"# my keys\\nAPI_KEY=abc\\n\\nexport CITY = \\\"Hà Nội\\\"\\n\")",
+            "mongDoi": "{'API_KEY': 'abc', 'CITY': 'Hà Nội'}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": "(s.api_key, s.retries, s.dry_run)",
+            "goi": "(s.api_key, s.retries, s.dry_run)",
+            "truoc": "s = settings({\"API_KEY\": \"file\", \"RETRIES\": \"5\"}, {\"API_KEY\": \"real\"})",
+            "mongDoi": "('real', 5, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "all problems together",
+              "vi": "mọi vấn đề cùng lúc"
+            },
+            "goi": "settings({\"RETRIES\": \"many\", \"DRY_RUN\": \"maybe\"}, {})",
+            "nem": "ConfigError",
+            "chua": "(?s)(?=.*API_KEY)(?=.*RETRIES)(?=.*DRY_RUN)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a line that is none",
+              "vi": "dòng không ra dòng"
+            },
+            "goi": "read_env(\"A=1\\njust text\")",
+            "nem": "ConfigError",
+            "chua": "line 2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "equals sign, hash and quotes inside the value",
+              "vi": "dấu bằng, dấu thăng và dấu nháy trong giá trị"
+            },
+            "goi": "read_env(\"URL=https://x.example/?a=1#top\\nEMPTY=\\nQ=\\\"it's\\\"\\nHALF=\\\"open\")",
+            "an": true,
+            "mongDoi": "{'URL': 'https://x.example/?a=1#top', 'EMPTY': '', 'Q': \"it's\", 'HALF': '\"open'}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the key is not shown",
+              "vi": "không lộ khoá"
+            },
+            "goi": "\"topsecret\" in repr(settings({}, {\"API_KEY\": \"topsecret\"}))",
+            "mongDoi": "False",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "borders and capital letters",
+              "vi": "ranh giới và chữ hoa"
+            },
+            "goi": "[settings({\"API_KEY\": \"k\", \"RETRIES\": r, \"DRY_RUN\": d}, {}).dry_run for r, d in ((\"0\", \"YES\"), (\"10\", \"No\"))]",
+            "an": true,
+            "mongDoi": "[True, False]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one too many",
+              "vi": "quá một"
+            },
+            "goi": "settings({\"API_KEY\": \"k\", \"RETRIES\": \"11\"}, {})",
+            "nem": "ConfigError",
+            "chua": "RETRIES",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no name",
+              "vi": "không có tên"
+            },
+            "goi": "read_env(\"=x\")",
+            "nem": "ConfigError",
+            "chua": "line 1",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an empty key is a missing key",
+              "vi": "khoá rỗng là thiếu khoá"
+            },
+            "goi": "settings({\"API_KEY\": \"k\"}, {\"API_KEY\": \"\"})",
+            "nem": "ConfigError",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>line.split(\"=\")</code>: addresses with <code>?a=1</code> break the program.|||<code>line.split(\"=\")</code>: địa chỉ có <code>?a=1</code> làm chương trình hỏng."
+        },
+        {
+          "loi": "<code>bool(\"no\")</code> is <code>True</code>.|||<code>bool(\"no\")</code> là <code>True</code>."
+        },
+        {
+          "loi": "<code>value.strip(\"\\\"'\")</code> also removes a single quote that belongs to the value.|||<code>value.strip(\"\\\"'\")</code> xoá luôn cả dấu nháy lẻ thuộc về giá trị."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

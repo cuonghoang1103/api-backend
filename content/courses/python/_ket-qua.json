@@ -1160,5 +1160,229 @@
    "$ python3 make_inbox.py\n8 files\n$ python3 merge.py\nINFO danang.csv: 3 rows, 1 skipped\nINFO hanoi.xlsx: 3 rows, 1 skipped\nINFO hue.XLSX: 3 rows, 0 skipped\nINFO notes.txt: ignored\nERROR south/broken.xlsx: not an Excel file\nERROR south/cantho.csv: no header with code, day, amount\nINFO south/hcm.csv: 3 rows, 0 skipped\nERROR south/old_office.csv: not UTF-8, ask how it was saved\n4 good, 11 rejected, sum 2,430,000\n$ python3 show.py\n--- orders.csv\nfile,code,day,amount\ndanang.csv,SM-201,2026-12-03,1250000\nhanoi.xlsx,SM-101,2026-12-01,135000\nhanoi.xlsx,SM-102,2026-12-02,45000\nsouth/hcm.csv,SM-301,2026-12-05,1000000\n--- rejected.csv\nfile,row,reason,original\ndanang.csv,3,amount,SM-202 | 4/12/2026 | 12.5\ndanang.csv,5,day,SM-203 | 31/11/2026 | 20.000\nhanoi.xlsx,6,amount,SM-103 | 2026-12-02 | see mail\nhue.XLSX,2,amount,SM-401 | 2026-12-06 | 135\nhue.XLSX,3,other month,SM-402 | 2026-07-12 | 1.200.000\nhue.XLSX,4,code,2026-12-08 | 90000\nsouth/broken.xlsx,,not an Excel file,\nsouth/cantho.csv,,\"no header with code, day, amount\",\nsouth/hcm.csv,3,duplicate of hanoi.xlsx,SM-101 | 2026-12-05 | 5000\nsouth/hcm.csv,4,other month,SM-302 | 2026-11-30 | 7000\nsouth/old_office.csv,,\"not UTF-8, ask how it was saved\",",
    "$ python3 make_inbox.py\n8 files\n$ python3 merge.py\nINFO danang.csv: 3 rows, 1 skipped\nINFO hanoi.xlsx: 3 rows, 1 skipped\nINFO hue.XLSX: 3 rows, 0 skipped\nINFO notes.txt: ignored\nERROR south/broken.xlsx: not an Excel file\nERROR south/cantho.csv: no header with code, day, amount\nINFO south/hcm.csv: 3 rows, 0 skipped\nERROR south/old_office.csv: not UTF-8, ask how it was saved\n4 good, 11 rejected, sum 2,430,000\n$ python3 show.py\n--- orders.csv\nfile,code,day,amount\ndanang.csv,SM-201,2026-12-03,1250000\nhanoi.xlsx,SM-101,2026-12-01,135000\nhanoi.xlsx,SM-102,2026-12-02,45000\nsouth/hcm.csv,SM-301,2026-12-05,1000000\n--- rejected.csv\nfile,row,reason,original\ndanang.csv,3,amount,SM-202 | 4/12/2026 | 12.5\ndanang.csv,5,day,SM-203 | 31/11/2026 | 20.000\nhanoi.xlsx,6,amount,SM-103 | 2026-12-02 | see mail\nhue.XLSX,2,amount,SM-401 | 2026-12-06 | 135\nhue.XLSX,3,other month,SM-402 | 2026-07-12 | 1.200.000\nhue.XLSX,4,code,2026-12-08 | 90000\nsouth/broken.xlsx,,not an Excel file,\nsouth/cantho.csv,,\"no header with code, day, amount\",\nsouth/hcm.csv,3,duplicate of hanoi.xlsx,SM-101 | 2026-12-05 | 5000\nsouth/hcm.csv,4,other month,SM-302 | 2026-11-30 | 7000\nsouth/old_office.csv,,\"not UTF-8, ask how it was saved\","
   ]
+ },
+ "6-1-init": {
+  "bam": "5e3a25bf7ffab9",
+  "ra": [
+   "$ uv init --package prices\nInitialized project `prices` at `/home/an/hoc-python/prices`\n$ cd prices\n$ uv add httpx\nUsing CPython 3.15.3\nCreating virtual environment at: .venv\nResolved 7 packages in … ms\n   Building prices @ file:///home/an/hoc-python/prices\n      Built prices @ file:///home/an/hoc-python/prices\nPrepared 1 package in … ms\nInstalled 7 packages in … ms\n + anyio==4.16.0\n + certifi==2026.11.20\n + h11==0.16.0\n + httpcore==1.0.9\n + httpx==0.29.0\n + idna==3.22\n + prices==0.1.0 (from file:///home/an/hoc-python/prices)\n$ uv add --dev ruff\n…\nInstalled 2 packages in … ms\n ~ prices==0.1.0 (from file:///home/an/hoc-python/prices)\n + ruff==0.17.8\n$ uv run python -c \"import httpx; print(httpx.__version__)\"\n0.29.0\n$ cat pyproject.toml\n[project]\nname = \"prices\"\nversion = \"0.1.0\"\ndescription = \"Add your description here\"\nreadme = \"README.md\"\nrequires-python = \">=3.15\"\ndependencies = [\n    \"httpx>=0.29.0\",\n]\n\n[project.scripts]\nprices = \"prices:main\"\n\n[build-system]\nrequires = [\"uv_build>=0.14.0,<0.15.0\"]\nbuild-backend = \"uv_build\"\n\n[dependency-groups]\ndev = [\n    \"ruff>=0.17.8\",\n]",
+   "$ uv init --package prices\nInitialized project `prices` at `/home/an/hoc-python/prices`\n$ cd prices\n$ uv add httpx\nUsing CPython 3.15.3\nCreating virtual environment at: .venv\nResolved 7 packages in … ms\n   Building prices @ file:///home/an/hoc-python/prices\n      Built prices @ file:///home/an/hoc-python/prices\nPrepared 1 package in … ms\nInstalled 7 packages in … ms\n + anyio==4.16.0\n + certifi==2026.11.20\n + h11==0.16.0\n + httpcore==1.0.9\n + httpx==0.29.0\n + idna==3.22\n + prices==0.1.0 (from file:///home/an/hoc-python/prices)\n$ uv add --dev ruff\n…\nInstalled 2 packages in … ms\n ~ prices==0.1.0 (from file:///home/an/hoc-python/prices)\n + ruff==0.17.8\n$ uv run python -c \"import httpx; print(httpx.__version__)\"\n0.29.0\n$ cat pyproject.toml\n[project]\nname = \"prices\"\nversion = \"0.1.0\"\ndescription = \"Add your description here\"\nreadme = \"README.md\"\nrequires-python = \">=3.15\"\ndependencies = [\n    \"httpx>=0.29.0\",\n]\n\n[project.scripts]\nprices = \"prices:main\"\n\n[build-system]\nrequires = [\"uv_build>=0.14.0,<0.15.0\"]\nbuild-backend = \"uv_build\"\n\n[dependency-groups]\ndev = [\n    \"ruff>=0.17.8\",\n]"
+  ]
+ },
+ "6-1-script": {
+  "bam": "980938a70290c1",
+  "ra": [
+   "$ uv run count_sheets.py\nInstalled 2 packages in … ms\ndemo.xlsx ['Sheet', 'December']",
+   "$ uv run count_sheets.py\ndemo.xlsx ['Sheet', 'December']"
+  ]
+ },
+ "6-1-lab": {
+  "bam": "d35f949590bc47",
+  "ra": [
+   "$ uv run convert.py orders.csv\n…\norders.xlsx 3 rows, 007 Huế\n$ ls -A\nconvert.py\norders.csv\norders.xlsx",
+   "$ uv run convert.py orders.csv\n…\norders.xlsx 3 rows, 007 Huế\n$ ls -A\nconvert.py\norders.csv\norders.xlsx"
+  ]
+ },
+ "6-2-cu-phap": {
+  "bam": "224f2b1ff35dc8",
+  "ra": [
+   "$ python3 fees.py\n32500 {'HN': 12}\n{'weight_kg': <class 'float'>, 'zone': <class 'str'>, 'return': <class 'int'>}\n{'HN': 1.5}",
+   "$ python3 fees.py\n32500 {'HN': 12}\n{'weight_kg': <class 'float'>, 'zone': <class 'str'>, 'return': <class 'int'>}\n{'HN': 1.5}"
+  ]
+ },
+ "6-2-none": {
+  "bam": "b68da5484ae4ce",
+  "ra": [
+   "$ pyright find.py\n/home/an/hoc-python/find.py\n  /home/an/hoc-python/find.py:7:23 - error: Operator \"+\" not supported for \"None\" (reportOptionalOperand)\n1 error, 0 warnings, 0 informations\n$ python3 find.py\nSM-1: 5,000 SM-2: unknown",
+   "$ pyright find.py\n/home/an/hoc-python/find.py\n  /home/an/hoc-python/find.py:7:23 - error: Operator \"+\" not supported for \"None\" (reportOptionalOperand)\n1 error, 0 warnings, 0 informations\n$ python3 find.py\nSM-1: 5,000 SM-2: unknown"
+  ]
+ },
+ "6-2-rong": {
+  "bam": "2110a130beb188",
+  "ra": [
+   "$ pyright wide.py\n/home/an/hoc-python/wide.py\n  /home/an/hoc-python/wide.py:19:47 - error: Type \"list[Row | dict[str, str | int]]\" is not assignable to declared type \"list[Row]\"\n    Type \"Literal['lost']\" is not assignable to type \"State\"\n      \"Literal['lost']\" is not assignable to type \"Literal['ok']\"\n      \"Literal['lost']\" is not assignable to type \"Literal['late']\"\n      \"Literal['lost']\" is not assignable to type \"Literal['cancelled']\" (reportAssignmentType)\n  /home/an/hoc-python/wide.py:22:44 - error: Could not access item in TypedDict\n    \"amont\" is not a defined key in \"Row\" (reportGeneralTypeIssues)\n2 errors, 0 warnings, 0 informations",
+   "$ pyright wide.py\n/home/an/hoc-python/wide.py\n  /home/an/hoc-python/wide.py:19:47 - error: Type \"list[Row | dict[str, str | int]]\" is not assignable to declared type \"list[Row]\"\n    Type \"Literal['lost']\" is not assignable to type \"State\"\n      \"Literal['lost']\" is not assignable to type \"Literal['ok']\"\n      \"Literal['lost']\" is not assignable to type \"Literal['late']\"\n      \"Literal['lost']\" is not assignable to type \"Literal['cancelled']\" (reportAssignmentType)\n  /home/an/hoc-python/wide.py:22:44 - error: Could not access item in TypedDict\n    \"amont\" is not a defined key in \"Row\" (reportGeneralTypeIssues)\n2 errors, 0 warnings, 0 informations"
+  ]
+ },
+ "6-2-tong-quat": {
+  "bam": "ba7bce1f28c1f1",
+  "ra": [
+   "$ pyright generic.py\n/home/an/hoc-python/generic.py\n  /home/an/hoc-python/generic.py:13:13 - information: Type of \"by_length\" is \"dict[int, list[str]]\"\n0 errors, 0 warnings, 1 information",
+   "$ pyright generic.py\n/home/an/hoc-python/generic.py\n  /home/an/hoc-python/generic.py:13:13 - information: Type of \"by_length\" is \"dict[int, list[str]]\"\n0 errors, 0 warnings, 1 information"
+  ]
+ },
+ "6-2-lab": {
+  "bam": "d1f2fc80793f73",
+  "ra": [
+   "$ pyright weights.py\n/home/an/hoc-python/weights.py\n  /home/an/hoc-python/weights.py:19:10 - error: Argument of type \"Literal['lb']\" cannot be assigned to parameter \"unit\" of type \"Literal['kg', 'g']\" in function \"to_kg\"\n    Type \"Literal['lb']\" is not assignable to type \"Literal['kg', 'g']\"\n      \"Literal['lb']\" is not assignable to type \"Literal['kg']\"\n      \"Literal['lb']\" is not assignable to type \"Literal['g']\" (reportArgumentType)\n  /home/an/hoc-python/weights.py:20:1 - error: Operator \"+\" not supported for \"None\" (reportOptionalOperand)\n  /home/an/hoc-python/weights.py:20:1 - warning: Expression value is unused (reportUnusedExpression)\n2 errors, 1 warning, 0 informations",
+   "$ pyright weights.py\n/home/an/hoc-python/weights.py\n  /home/an/hoc-python/weights.py:19:10 - error: Argument of type \"Literal['lb']\" cannot be assigned to parameter \"unit\" of type \"Literal['kg', 'g']\" in function \"to_kg\"\n    Type \"Literal['lb']\" is not assignable to type \"Literal['kg', 'g']\"\n      \"Literal['lb']\" is not assignable to type \"Literal['kg']\"\n      \"Literal['lb']\" is not assignable to type \"Literal['g']\" (reportArgumentType)\n  /home/an/hoc-python/weights.py:20:1 - error: Operator \"+\" not supported for \"None\" (reportOptionalOperand)\n  /home/an/hoc-python/weights.py:20:1 - warning: Expression value is unused (reportUnusedExpression)\n2 errors, 1 warning, 0 informations"
+  ]
+ },
+ "6-3-ruff": {
+  "bam": "2df892a7125c73",
+  "ra": [
+   "$ ruff check --output-format concise bad.py\nbad.py:1:1: E401 [*] Multiple imports on one line\nbad.py:1:1: I001 [*] Import block is un-sorted or un-formatted\nbad.py:1:8: F401 [*] `json` imported but unused\nbad.py:1:14: F401 [*] `os` imported but unused\nbad.py:4:21: B006 Do not use mutable data structures for parameter defaults\nbad.py:7:5: E722 Do not use bare `except`\nbad.py:9:5: F841 Local variable `now` is assigned to but never used\nbad.py:9:11: DTZ005 `datetime.datetime.now()` called without a `tz` argument\nFound 8 errors.\n[*] 4 fixable with `--fix` (2 unsafe fixes available with `--fix --unsafe-fixes`).",
+   "$ ruff check --output-format concise bad.py\nbad.py:1:1: E401 [*] Multiple imports on one line\nbad.py:1:1: I001 [*] Import block is un-sorted or un-formatted\nbad.py:1:8: F401 [*] `json` imported but unused\nbad.py:1:14: F401 [*] `os` imported but unused\nbad.py:4:21: B006 Do not use mutable data structures for parameter defaults\nbad.py:7:5: E722 Do not use bare `except`\nbad.py:9:5: F841 Local variable `now` is assigned to but never used\nbad.py:9:11: DTZ005 `datetime.datetime.now()` called without a `tz` argument\nFound 8 errors.\n[*] 4 fixable with `--fix` (2 unsafe fixes available with `--fix --unsafe-fixes`)."
+  ]
+ },
+ "6-3-format": {
+  "bam": "a40d3dfc472e1d",
+  "ra": [
+   "$ ruff format --diff ugly.py\n--- ugly.py\n+++ ugly.py\n@@ -1,3 +1,3 @@\n-def fee(weight,zone = 'inner'):\n-    prices={'inner':15000,'outer':25000}\n-    return prices [zone]+max(0,weight-2)*5000\n+def fee(weight, zone=\"inner\"):\n+    prices = {\"inner\": 15000, \"outer\": 25000}\n+    return prices[zone] + max(0, weight - 2) * 5000\n\n1 file would be reformatted\n$ ruff format ugly.py\n1 file reformatted\n$ ruff format --check ugly.py\n1 file already formatted",
+   "$ ruff format --diff ugly.py\n--- ugly.py\n+++ ugly.py\n@@ -1,3 +1,3 @@\n-def fee(weight,zone = 'inner'):\n-    prices={'inner':15000,'outer':25000}\n-    return prices [zone]+max(0,weight-2)*5000\n+def fee(weight, zone=\"inner\"):\n+    prices = {\"inner\": 15000, \"outer\": 25000}\n+    return prices[zone] + max(0, weight - 2) * 5000\n\n1 file would be reformatted\n$ ruff format ugly.py\n1 file reformatted\n$ ruff format --check ugly.py\n1 file already formatted"
+  ]
+ },
+ "6-3-strict": {
+  "bam": "2f67bdb38c0c8c",
+  "ra": [
+   "$ pyright src/report.py\n/home/an/hoc-python/src/report.py\n  /home/an/hoc-python/src/report.py:4:11 - error: Type of parameter \"text\" is unknown (reportUnknownParameterType)\n  /home/an/hoc-python/src/report.py:4:11 - error: Type annotation is missing for parameter \"text\" (reportMissingParameterType)\n  /home/an/hoc-python/src/report.py:5:23 - error: Argument type is unknown\n    Argument corresponds to parameter \"s\" in function \"loads\" (reportUnknownArgumentType)\n3 errors, 0 warnings, 0 informations\n$ pyright src/report2.py\n0 errors, 0 warnings, 0 informations",
+   "$ pyright src/report.py\n/home/an/hoc-python/src/report.py\n  /home/an/hoc-python/src/report.py:4:11 - error: Type of parameter \"text\" is unknown (reportUnknownParameterType)\n  /home/an/hoc-python/src/report.py:4:11 - error: Type annotation is missing for parameter \"text\" (reportMissingParameterType)\n  /home/an/hoc-python/src/report.py:5:23 - error: Argument type is unknown\n    Argument corresponds to parameter \"s\" in function \"loads\" (reportUnknownArgumentType)\n3 errors, 0 warnings, 0 informations\n$ pyright src/report2.py\n0 errors, 0 warnings, 0 informations"
+  ]
+ },
+ "6-3-bo-qua": {
+  "bam": "7fdc31cca2cd39",
+  "ra": [
+   "$ ruff check legacy.py\nAll checks passed!\n$ pyright legacy.py\n0 errors, 0 warnings, 0 informations",
+   "$ ruff check legacy.py\nAll checks passed!\n$ pyright legacy.py\n0 errors, 0 warnings, 0 informations"
+  ]
+ },
+ "6-3-lab": {
+  "bam": "bb83aae8ed5340",
+  "ra": [
+   "$ ruff check src\nAll checks passed!\n$ ruff format --check src\n1 file already formatted\n$ pyright\n0 errors, 0 warnings, 0 informations\n$ python3 src/good.py\nTrue []",
+   "$ ruff check src\nAll checks passed!\n$ ruff format --check src\n1 file already formatted\n$ pyright\n0 errors, 0 warnings, 0 informations\n$ python3 src/good.py\nTrue []"
+  ]
+ },
+ "6-4-huong": {
+  "bam": "6d1938155cd395",
+  "ra": [
+   "$ python3 cli.py\n{'SM-1': 25000, 'SM-2': 10000}",
+   "$ python3 cli.py\n{'SM-1': 25000, 'SM-2': 10000}"
+  ]
+ },
+ "6-4-tai-nguyen": {
+  "bam": "bf48037bbce3aa",
+  "ra": [
+   "$ uv sync -q\n$ mkdir elsewhere\n$ cd elsewhere\n$ uv run saomai\nby path   : [Errno 2] No such file or directory: 'src/saomai/templates/letter.txt'\nby package: Dear Hoa, your order SM-7 has arrived.",
+   "$ uv sync -q\n$ mkdir elsewhere\n$ cd elsewhere\n$ uv run saomai\nby path   : [Errno 2] No such file or directory: 'src/saomai/templates/letter.txt'\nby package: Dear Hoa, your order SM-7 has arrived."
+  ]
+ },
+ "6-4-cau-hinh": {
+  "bam": "d0cd133a1fcc25",
+  "ra": [
+   "$ python3 settings.py\n{'limit': '5', 'branch': 'DN'}",
+   "$ python3 settings.py\n{'limit': '5', 'branch': 'DN'}"
+  ]
+ },
+ "6-4-phien-ban": {
+  "bam": "c35c7a5f391795",
+  "ra": [
+   "$ python3 show_version.py\nopenpyxl 3.1.5",
+   "$ python3 show_version.py\nopenpyxl 3.1.5"
+  ]
+ },
+ "6-4-lab": {
+  "bam": "a44153099bc0be",
+  "ra": [
+   "$ uv sync -q\n$ mkdir other\n$ cd other\n$ uv run saomai\nOrder SM-2 is 90 minutes late.\nOrder SM-3 is 200 minutes late.\n$ SAOMAI_LIMIT=100 uv run saomai\nOrder SM-3 is 200 minutes late.",
+   "$ uv sync -q\n$ mkdir other\n$ cd other\n$ uv run saomai\nOrder SM-2 is 90 minutes late.\nOrder SM-3 is 200 minutes late.\n$ SAOMAI_LIMIT=100 uv run saomai\nOrder SM-3 is 200 minutes late."
+  ]
+ },
+ "6-5-argparse": {
+  "bam": "2db49cdef79153",
+  "ra": [
+   "$ python3 fees.py 3.5 --zone outer -n 2 --express\n105000 Namespace(weight=3.5, zone='outer', count=2, express=True)\n$ python3 fees.py --help\nusage: fees.py [-h] [--zone {inner,outer}] [-n N] [--express] weight\n\nDelivery fee of one parcel.\n\npositional arguments:\n  weight                weight in kg\n\noptions:\n  -h, --help            show this help message and exit\n  --zone {inner,outer}\n  -n, --count N         number of parcels (default: 1)\n  --express             deliver today\n$ python3 fees.py heavy; echo \"exit code $?\"\nusage: fees.py [-h] [--zone {inner,outer}] [-n N] [--express] weight\nfees.py: error: argument weight: invalid float value: 'heavy'\nexit code 2",
+   "$ python3 fees.py 3.5 --zone outer -n 2 --express\n105000 Namespace(weight=3.5, zone='outer', count=2, express=True)\n$ python3 fees.py --help\nusage: fees.py [-h] [--zone {inner,outer}] [-n N] [--express] weight\n\nDelivery fee of one parcel.\n\npositional arguments:\n  weight                weight in kg\n\noptions:\n  -h, --help            show this help message and exit\n  --zone {inner,outer}\n  -n, --count N         number of parcels (default: 1)\n  --express             deliver today\n$ python3 fees.py heavy; echo \"exit code $?\"\nusage: fees.py [-h] [--zone {inner,outer}] [-n N] [--express] weight\nfees.py: error: argument weight: invalid float value: 'heavy'\nexit code 2"
+  ]
+ },
+ "6-5-lenh-con": {
+  "bam": "30900651dd2318",
+  "ra": [
+   "$ python3 saomai.py total day.csv --city HN\n180000\n$ python3 saomai.py check day.csv; echo \"exit code $?\"\nday.csv:3: no amount\nexit code 1\n$ python3 saomai.py total none.csv; echo \"exit code $?\"\nsaomai: none.csv: no such file\nexit code 3\n$ python3 saomai.py --help\nusage: saomai [-h] COMMAND ...\n\npositional arguments:\n  COMMAND\n    check     list the bad rows\n    total     add up the amounts\n\noptions:\n  -h, --help  show this help message and exit",
+   "$ python3 saomai.py total day.csv --city HN\n180000\n$ python3 saomai.py check day.csv; echo \"exit code $?\"\nday.csv:3: no amount\nexit code 1\n$ python3 saomai.py total none.csv; echo \"exit code $?\"\nsaomai: none.csv: no such file\nexit code 3\n$ python3 saomai.py --help\nusage: saomai [-h] COMMAND ...\n\npositional arguments:\n  COMMAND\n    check     list the bad rows\n    total     add up the amounts\n\noptions:\n  -h, --help  show this help message and exit"
+  ]
+ },
+ "6-5-stdin": {
+  "bam": "c09472b53e4bd5",
+  "ra": [
+   "$ python3 count.py day.csv\n4 lines\n$ cat day.csv | python3 count.py -\n4 lines",
+   "$ python3 count.py day.csv\n4 lines\n$ cat day.csv | python3 count.py -\n4 lines"
+  ]
+ },
+ "6-5-typer": {
+  "bam": "d26df24ff53c40",
+  "ra": [
+   "$ python3 fees_typer.py fee 3.5 --zone outer -n 2 --express\n105000\n$ python3 fees_typer.py fee 1 --count 0; echo \"exit code $?\"\nUsage: fees_typer.py fee [OPTIONS] {weight}\nTry 'fees_typer.py fee --help' for help.\n╭─ Error ──────────────────────────────────────────────────────────────────────╮\n│ Invalid value for '--count' / '-n': Input should be greater than or equal to │\n│ 1                                                                            │\n╰──────────────────────────────────────────────────────────────────────────────╯\nexit code 2\n$ python3 fees_typer.py --help\n                                                                                \n Usage: fees_typer.py [OPTIONS] COMMAND [ARGS]...                               \n                                                                                \n╭─ Options ────────────────────────────────────────────────────────────────────╮\n│ --help        <bool>  Show this message and exit.                            │\n╰──────────────────────────────────────────────────────────────────────────────╯\n╭─ Commands ───────────────────────────────────────────────────────────────────╮\n│ fee    Delivery fee of one parcel.                                           │\n│ zones  List the zones.                                                       │\n╰──────────────────────────────────────────────────────────────────────────────╯",
+   "$ python3 fees_typer.py fee 3.5 --zone outer -n 2 --express\n105000\n$ python3 fees_typer.py fee 1 --count 0; echo \"exit code $?\"\nUsage: fees_typer.py fee [OPTIONS] {weight}\nTry 'fees_typer.py fee --help' for help.\n╭─ Error ──────────────────────────────────────────────────────────────────────╮\n│ Invalid value for '--count' / '-n': Input should be greater than or equal to │\n│ 1                                                                            │\n╰──────────────────────────────────────────────────────────────────────────────╯\nexit code 2\n$ python3 fees_typer.py --help\n                                                                                \n Usage: fees_typer.py [OPTIONS] COMMAND [ARGS]...                               \n                                                                                \n╭─ Options ────────────────────────────────────────────────────────────────────╮\n│ --help        <bool>  Show this message and exit.                            │\n╰──────────────────────────────────────────────────────────────────────────────╯\n╭─ Commands ───────────────────────────────────────────────────────────────────╮\n│ fee    Delivery fee of one parcel.                                           │\n│ zones  List the zones.                                                       │\n╰──────────────────────────────────────────────────────────────────────────────╯"
+  ]
+ },
+ "6-5-lab": {
+  "bam": "72eaceaa733e7a",
+  "ra": [
+   "$ python3 parcels.py stats parcels.txt; echo \"exit code $?\"\nline 2: no weight in 'SM-2;heavy'\n3 parcels, 25.5 kg\nexit code 1\n$ cat parcels.txt | python3 parcels.py heavy --over 5 - 2>/dev/null\nSM-1\nSM-4\n$ python3 parcels.py stats no.txt; echo \"exit code $?\"\nparcels: no.txt: no such file\nexit code 3",
+   "$ python3 parcels.py stats parcels.txt; echo \"exit code $?\"\nline 2: no weight in 'SM-2;heavy'\n3 parcels, 25.5 kg\nexit code 1\n$ cat parcels.txt | python3 parcels.py heavy --over 5 - 2>/dev/null\nSM-1\nSM-4\n$ python3 parcels.py stats no.txt; echo \"exit code $?\"\nparcels: no.txt: no such file\nexit code 3"
+  ]
+ },
+ "6-6-build": {
+  "bam": "57a9417d4a9968",
+  "ra": [
+   "$ uv build\nBuilding source distribution...\nBuilding wheel from source distribution...\nSuccessfully built dist/saomai_fees-1.0.0.tar.gz\nSuccessfully built dist/saomai_fees-1.0.0-py3-none-any.whl\n$ python3 -m zipfile -l dist/saomai_fees-1.0.0-py3-none-any.whl\nFile Name                                             Modified             Size\nsaomai_fees/                                   1980-01-01 00:00:00            0\nsaomai_fees/__init__.py                        1980-01-01 00:00:00          522\nsaomai_fees/fees.csv                           1980-01-01 00:00:00           18\nsaomai_fees-1.0.0.dist-info/                   1980-01-01 00:00:00            0\nsaomai_fees-1.0.0.dist-info/WHEEL              1980-01-01 00:00:00           80\nsaomai_fees-1.0.0.dist-info/entry_points.txt   1980-01-01 00:00:00           50\nsaomai_fees-1.0.0.dist-info/METADATA           1980-01-01 00:00:00          121\nsaomai_fees-1.0.0.dist-info/RECORD             1980-01-01 00:00:00          470",
+   "$ uv build\nBuilding source distribution...\nBuilding wheel from source distribution...\nSuccessfully built dist/saomai_fees-1.0.0.tar.gz\nSuccessfully built dist/saomai_fees-1.0.0-py3-none-any.whl\n$ python3 -m zipfile -l dist/saomai_fees-1.0.0-py3-none-any.whl\nFile Name                                             Modified             Size\nsaomai_fees/                                   1980-01-01 00:00:00            0\nsaomai_fees/__init__.py                        1980-01-01 00:00:00          522\nsaomai_fees/fees.csv                           1980-01-01 00:00:00           18\nsaomai_fees-1.0.0.dist-info/                   1980-01-01 00:00:00            0\nsaomai_fees-1.0.0.dist-info/WHEEL              1980-01-01 00:00:00           80\nsaomai_fees-1.0.0.dist-info/entry_points.txt   1980-01-01 00:00:00           50\nsaomai_fees-1.0.0.dist-info/METADATA           1980-01-01 00:00:00          121\nsaomai_fees-1.0.0.dist-info/RECORD             1980-01-01 00:00:00          470"
+  ]
+ },
+ "6-6-sach": {
+  "bam": "37cb301f6caf09",
+  "ra": [
+   "$ uv build --wheel -q\n$ mkdir customer\n$ cp dist/*.whl customer\n$ cd customer\n$ uvx --from ./saomai_fees-1.0.0-py3-none-any.whl saomai-fees HN dn\n…\nHN 15000\ndn 25000\n$ uvx --from ./saomai_fees-1.0.0-py3-none-any.whl saomai-fees --version\nsaomai-fees 1.0.0",
+   "$ uv build --wheel -q\n$ mkdir customer\n$ cp dist/*.whl customer\n$ cd customer\n$ uvx --from ./saomai_fees-1.0.0-py3-none-any.whl saomai-fees HN dn\n…\nHN 15000\ndn 25000\n$ uvx --from ./saomai_fees-1.0.0-py3-none-any.whl saomai-fees --version\nsaomai-fees 1.0.0"
+  ]
+ },
+ "6-6-version": {
+  "bam": "4480900b44b43e",
+  "ra": [
+   "$ uv version\nsaomai-fees 1.0.0\n$ uv version --bump patch --frozen\nsaomai-fees 1.0.0 => 1.0.1\n$ uv version --bump minor --frozen\nsaomai-fees 1.0.1 => 1.1.0",
+   "$ uv version\nsaomai-fees 1.0.0\n$ uv version --bump patch --frozen\nsaomai-fees 1.0.0 => 1.0.1\n$ uv version --bump minor --frozen\nsaomai-fees 1.0.1 => 1.1.0"
+  ]
+ },
+ "6-6-lab": {
+  "bam": "76fc2ebe1ae86d",
+  "ra": [
+   "$ uv build --wheel -q\n$ python3 -m zipfile -l dist/saomai-0.4.0-py3-none-any.whl\nFile Name                                             Modified             Size\nsaomai/                                        1980-01-01 00:00:00            0\nsaomai/__init__.py                             1980-01-01 00:00:00           33\nsaomai/cli.py                                  1980-01-01 00:00:00          334\nsaomai/templates/                              1980-01-01 00:00:00            0\nsaomai/templates/late.txt                      1980-01-01 00:00:00           40\nsaomai-0.4.0.dist-info/                        1980-01-01 00:00:00            0\nsaomai-0.4.0.dist-info/WHEEL                   1980-01-01 00:00:00           80\nsaomai-0.4.0.dist-info/entry_points.txt        1980-01-01 00:00:00           44\nsaomai-0.4.0.dist-info/METADATA                1980-01-01 00:00:00          108\nsaomai-0.4.0.dist-info/RECORD                  1980-01-01 00:00:00          518\n$ uvx --from ./dist/saomai-0.4.0-py3-none-any.whl saomai\n…\nOrder SM-2 is 90 minutes late.\nOrder SM-3 is 200 minutes late.\n$ mv src/saomai/templates/late.txt src/saomai/templates/late2.txt\n$ uv build --wheel -q\n$ uvx --refresh --from ./dist/saomai-0.4.0-py3-none-any.whl saomai\n…\nFileNotFoundError: [Errno 2] No such file or directory: '.venv/lib/python3.15/site-packages/saomai/templates/late.txt'",
+   "$ uv build --wheel -q\n$ python3 -m zipfile -l dist/saomai-0.4.0-py3-none-any.whl\nFile Name                                             Modified             Size\nsaomai/                                        1980-01-01 00:00:00            0\nsaomai/__init__.py                             1980-01-01 00:00:00           33\nsaomai/cli.py                                  1980-01-01 00:00:00          334\nsaomai/templates/                              1980-01-01 00:00:00            0\nsaomai/templates/late.txt                      1980-01-01 00:00:00           40\nsaomai-0.4.0.dist-info/                        1980-01-01 00:00:00            0\nsaomai-0.4.0.dist-info/WHEEL                   1980-01-01 00:00:00           80\nsaomai-0.4.0.dist-info/entry_points.txt        1980-01-01 00:00:00           44\nsaomai-0.4.0.dist-info/METADATA                1980-01-01 00:00:00          108\nsaomai-0.4.0.dist-info/RECORD                  1980-01-01 00:00:00          518\n$ uvx --from ./dist/saomai-0.4.0-py3-none-any.whl saomai\n…\nOrder SM-2 is 90 minutes late.\nOrder SM-3 is 200 minutes late.\n$ mv src/saomai/templates/late.txt src/saomai/templates/late2.txt\n$ uv build --wheel -q\n$ uvx --refresh --from ./dist/saomai-0.4.0-py3-none-any.whl saomai\n…\nFileNotFoundError: [Errno 2] No such file or directory: '.venv/lib/python3.15/site-packages/saomai/templates/late.txt'"
+  ]
+ },
+ "6-7-bam": {
+  "bam": "3f8748e0ce2422",
+  "ra": [
+   "$ uv lock -q\n$ python3 tamper.py\n$ uv sync --locked --no-cache\n…\nerror: Failed to download `idna==3.22`\n  cause: Hash mismatch for `idna==3.22`\n\n         Expected:\n           sha256:00000000332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4\n\n         Computed:\n           sha256:31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4\n\nhint: `idna` (v3.22) was included because `shop` (v0.1.0) depends on `idna`",
+   "$ uv lock -q\n$ python3 tamper.py\n$ uv sync --locked --no-cache\n…\nerror: Failed to download `idna==3.22`\n  cause: Hash mismatch for `idna==3.22`\n\n         Expected:\n           sha256:00000000332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4\n\n         Computed:\n           sha256:31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4\n\nhint: `idna` (v3.22) was included because `shop` (v0.1.0) depends on `idna`"
+  ]
+ },
+ "6-7-setup": {
+  "bam": "972004d964670a",
+  "ra": [
+   "$ uv venv -q\n$ uv pip install -q ./harmless\n$ cat /tmp/i-was-here.txt; echo; rm /tmp/i-was-here.txt\nyour files were open to me\n$ uv pip install --no-build --reinstall ./harmless\nerror: Building source distributions is disabled",
+   "$ uv venv -q\n$ uv pip install -q ./harmless\n$ cat /tmp/i-was-here.txt; echo; rm /tmp/i-was-here.txt\nyour files were open to me\n$ uv pip install --no-build --reinstall ./harmless\nerror: Building source distributions is disabled"
+  ]
+ },
+ "6-7-audit": {
+  "bam": "b7c290dfc22ddc",
+  "ra": [
+   "$ uv lock -q\n$ uv audit --preview-features audit-command 2>&1 | head -9\nUsing CPython 3.15.3\nResolved 3 packages in … ms\nFound 6 known vulnerabilities and no adverse project statuses in 2 packages\n\nVulnerabilities:\n\njinja2 2.10 has 6 known vulnerabilities:\n\n- PYSEC-2026-1474: Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter",
+   "$ uv lock -q\n$ uv audit --preview-features audit-command 2>&1 | head -9\nUsing CPython 3.15.3\nResolved 3 packages in … ms\nFound 6 known vulnerabilities and no adverse project statuses in 2 packages\n\nVulnerabilities:\n\njinja2 2.10 has 6 known vulnerabilities:\n\n- PYSEC-2026-1474: Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter"
+  ]
+ },
+ "6-7-lab": {
+  "bam": "8f110febb21f5c",
+  "ra": [
+   "$ python3 check_lock.py small.lock; echo \"exit code $?\"\nidna 3.22 ok\noldthing 0.1 BUILDS NO HASH\nexit code 1",
+   "$ python3 check_lock.py small.lock; echo \"exit code $?\"\nidna 3.22 ok\noldthing 0.1 BUILDS NO HASH\nexit code 1"
+  ]
+ },
+ "6-8-lab": {
+  "bam": "1c825d544953ea",
+  "ra": [
+   "$ uv sync -q\n$ uv run ruff check\nAll checks passed!\n$ uv run ruff format --check\n4 files already formatted\n$ uv run pyright\n0 errors, 0 warnings, 0 informations\n$ uv build --wheel -q\n$ mkdir colleague\n$ cp dist/*.whl day.csv colleague\n$ cd colleague\n$ uv venv -q\n$ uv pip install -q *.whl\n$ .venv/bin/dayreport total day.csv\nĐà Nẵng         20,000\nHà Nội         180,000\nTotal          200,000\n$ .venv/bin/dayreport total day.csv --city dn\nĐà Nẵng         20,000\nTotal           20,000\n$ .venv/bin/dayreport check day.csv; echo \"exit code $?\"\nday.csv:3: amount 'see mail'\nexit code 1\n$ .venv/bin/dayreport total no.csv; echo \"exit code $?\"\ndayreport: no.csv: no such file\nexit code 3\n$ .venv/bin/dayreport --version\n1.0.0",
+   "$ uv sync -q\n$ uv run ruff check\nAll checks passed!\n$ uv run ruff format --check\n4 files already formatted\n$ uv run pyright\n0 errors, 0 warnings, 0 informations\n$ uv build --wheel -q\n$ mkdir colleague\n$ cp dist/*.whl day.csv colleague\n$ cd colleague\n$ uv venv -q\n$ uv pip install -q *.whl\n$ .venv/bin/dayreport total day.csv\nĐà Nẵng         20,000\nHà Nội         180,000\nTotal          200,000\n$ .venv/bin/dayreport total day.csv --city dn\nĐà Nẵng         20,000\nTotal           20,000\n$ .venv/bin/dayreport check day.csv; echo \"exit code $?\"\nday.csv:3: amount 'see mail'\nexit code 1\n$ .venv/bin/dayreport total no.csv; echo \"exit code $?\"\ndayreport: no.csv: no such file\nexit code 3\n$ .venv/bin/dayreport --version\n1.0.0"
+  ]
  }
 }

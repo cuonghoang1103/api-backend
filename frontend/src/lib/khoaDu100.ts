@@ -96,7 +96,7 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'tailwind-css': { mau: 'do', ngay: '23/12/2026', ghiChu: '55/55 bài giảng có video giọng mới' },
   'huong-dan-ct-work': { mau: 'do', ngay: '24/12/2026', ghiChu: '12/12 bài có video giọng mới' },
   'linux-bash': { mau: 'do', ngay: '24/12/2026', ghiChu: '96/96 bài giảng có video giọng mới' },
-  'prn212-basis-cross-platform-application-programming-with-net': { mau: 'do', ngay: '24/12/2026', ghiChu: 'PRN212 · 22/22 bài giảng có video giọng mới' },
+  'prn212-basis-cross-platform-application-programming-with-net': { mau: 'do', ngay: '24/12/2026', ghiChu: '22/22 bài giảng có video giọng mới' },
   'tieng-anh-ky-thuat-di-lam': { mau: 'do', ngay: '23/12/2026', ghiChu: '38/38 bài giảng có video giọng mới' },
 });
 

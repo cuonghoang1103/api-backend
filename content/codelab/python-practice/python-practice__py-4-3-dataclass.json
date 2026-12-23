@@ -1,0 +1,320 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-4-3-dataclass",
+  "lesson": {
+    "course": "python",
+    "slug": "py-4-3-dataclass"
+  },
+  "exercises": [
+    {
+      "title": "What a dataclass gives you, and what not",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 7,
+      "points": 10,
+      "concepts": [
+        "dataclass",
+        "frozen",
+        "replace"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Two records: <code>P</code> can be changed, <code>F</code> is frozen.</p>\n<pre><code class=\"language-python\">from dataclasses import dataclass, replace\n\n\n@dataclass\nclass P:\n    name: str\n    kg: float = 1.0\n\n\n@dataclass(frozen=True)\nclass F:\n    code: str\n    tags: list\n\n\np = P(\"tea\")\nf = F(\"SM-1\", [])</code></pre>\n<p>Type exactly what the Python prompt shows for each line. If the line fails, type only the name of the error, for example <code>ValueError</code>. The lines run one after the other in the same session.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Fill all 7 cells in the panel on the right, first in your head, then press Submit.</li>\n  <li>Texts carry their quotes, as in the real prompt: <code>'ab'</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hai loại bản ghi: <code>P</code> sửa được, <code>F</code> thì bị đóng băng.</p>\n<pre><code class=\"language-python\">from dataclasses import dataclass, replace\n\n\n@dataclass\nclass P:\n    name: str\n    kg: float = 1.0\n\n\n@dataclass(frozen=True)\nclass F:\n    code: str\n    tags: list\n\n\np = P(\"tea\")\nf = F(\"SM-1\", [])</code></pre>\n<p>Gõ đúng thứ mà dấu nhắc Python hiện ra cho từng dòng. Dòng nào lỗi thì chỉ gõ tên lỗi, ví dụ <code>ValueError</code>. Các dòng chạy lần lượt trong cùng một phiên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Điền đủ 7 ô ở khung bên phải, nghĩ trong đầu trước rồi mới bấm Nộp.</li>\n  <li>Chuỗi có kèm dấu nháy như dấu nhắc thật: <code>'ab'</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1",
+          "output": "2",
+          "explanation": "The prompt shows the value of the expression.|||Dấu nhắc hiện giá trị của biểu thức."
+        }
+      ],
+      "hintsJson": [
+        "The form is <code>ClassName(field=value, …)</code>.|||Dạng hiện ra là <code>TênLớp(trường=giá_trị, …)</code>.",
+        "The error of a frozen dataclass ends in <code>InstanceError</code>.|||Lỗi của dataclass đóng băng kết thúc bằng <code>InstanceError</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# What a dataclass gives you, and what not\n\nAnswer in the panel on the right.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# What a dataclass gives you, and what not: answers\n\n1. p  ->  P(name='tea', kg=1.0)\n2. P(\"tea\") == p, P(\"tea\") is p  ->  (True, False)\n3. P(\"tea\", \"heavy\").kg  ->  'heavy'\n4. f.tags.append(\"new\") or f.tags  ->  ['new']\n5. replace(f, code=\"SM-2\").code, f.code  ->  ('SM-2', 'SM-1')\n6. setattr(f, \"code\", \"X\")  ->  FrozenInstanceError\n7. P()  ->  TypeError\n\n(Python ran every line; the explanations are below.)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<ol><li><code>p</code> → <code>P(name='tea', kg=1.0)</code>: The readable form is written for you.</li><li><code>P(\"tea\") == p, P(\"tea\") is p</code> → <code>(True, False)</code>: Equal in content, two objects.</li><li><code>P(\"tea\", \"heavy\").kg</code> → <code>'heavy'</code>: Nobody checks the type at run time.</li><li><code>f.tags.append(\"new\") or f.tags</code> → <code>['new']</code>: <code>frozen</code> does not reach inside the list; <code>append</code> gives None, so the right side is shown.</li><li><code>replace(f, code=\"SM-2\").code, f.code</code> → <code>('SM-2', 'SM-1')</code>: A changed copy; the old one stays.</li><li><code>setattr(f, \"code\", \"X\")</code> → <code>FrozenInstanceError</code>: This is <code>f.code = \"X\"</code> as a call. The full name of the error is asked.</li><li><code>P()</code> → <code>TypeError</code>: <code>name</code> has no default.</li></ol>",
+      "solutionExplanationHtmlVi": "<ol><li><code>p</code> → <code>P(name='tea', kg=1.0)</code>: Dạng đọc được đã có sẵn.</li><li><code>P(\"tea\") == p, P(\"tea\") is p</code> → <code>(True, False)</code>: Bằng nhau về nội dung, nhưng là hai đối tượng.</li><li><code>P(\"tea\", \"heavy\").kg</code> → <code>'heavy'</code>: Lúc chạy không ai kiểm kiểu.</li><li><code>f.tags.append(\"new\") or f.tags</code> → <code>['new']</code>: <code>frozen</code> không với tới bên trong list; <code>append</code> trả None nên hiện vế phải.</li><li><code>replace(f, code=\"SM-2\").code, f.code</code> → <code>('SM-2', 'SM-1')</code>: Một bản chép đã đổi; bản cũ giữ nguyên.</li><li><code>setattr(f, \"code\", \"X\")</code> → <code>FrozenInstanceError</code>: Đây là <code>f.code = \"X\"</code> viết thành lời gọi. Hãy gõ tên đầy đủ của lỗi.</li><li><code>P()</code> → <code>TypeError</code>: <code>name</code> không có mặc định.</li></ol>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<pre><code class=\"language-python\">from dataclasses import dataclass, replace\n\n\n@dataclass\nclass P:\n    name: str\n    kg: float = 1.0\n\n\n@dataclass(frozen=True)\nclass F:\n    code: str\n    tags: list\n\n\np = P(\"tea\")\nf = F(\"SM-1\", [])</code></pre>",
+            "cot": [
+              {
+                "ma": "g",
+                "ten": ">>>"
+              },
+              {
+                "ma": "r",
+                "ten": "Python",
+                "phanBietHoa": true
+              }
+            ],
+            "hang": [
+              {
+                "ma": "d1",
+                "o": {
+                  "g": "p"
+                }
+              },
+              {
+                "ma": "d2",
+                "o": {
+                  "g": "P(\"tea\") == p, P(\"tea\") is p"
+                }
+              },
+              {
+                "ma": "d3",
+                "o": {
+                  "g": "P(\"tea\", \"heavy\").kg"
+                }
+              },
+              {
+                "ma": "d4",
+                "o": {
+                  "g": "f.tags.append(\"new\") or f.tags"
+                }
+              },
+              {
+                "ma": "d5",
+                "o": {
+                  "g": "replace(f, code=\"SM-2\").code, f.code"
+                }
+              },
+              {
+                "ma": "d6",
+                "o": {
+                  "g": "setattr(f, \"code\", \"X\")"
+                }
+              },
+              {
+                "ma": "d7",
+                "o": {
+                  "g": "P()"
+                }
+              }
+            ],
+            "dapAn": {
+              "d1.r": [
+                "P(name='tea', kg=1.0)",
+                "P(name=\"tea\", kg=1.0)",
+                "P(name='tea',kg=1.0)",
+                "P(name=\"tea\",kg=1.0)"
+              ],
+              "d2.r": [
+                "(True, False)",
+                "(True,False)"
+              ],
+              "d3.r": [
+                "'heavy'",
+                "\"heavy\""
+              ],
+              "d4.r": [
+                "['new']",
+                "[\"new\"]"
+              ],
+              "d5.r": [
+                "('SM-2', 'SM-1')",
+                "(\"SM-2\", \"SM-1\")",
+                "('SM-2','SM-1')",
+                "(\"SM-2\",\"SM-1\")"
+              ],
+              "d6.r": [
+                "FrozenInstanceError"
+              ],
+              "d7.r": [
+                "TypeError"
+              ]
+            },
+            "giaiThich": "<div><ol><li><code>p</code> → <code>P(name='tea', kg=1.0)</code>: The readable form is written for you.</li><li><code>P(\"tea\") == p, P(\"tea\") is p</code> → <code>(True, False)</code>: Equal in content, two objects.</li><li><code>P(\"tea\", \"heavy\").kg</code> → <code>'heavy'</code>: Nobody checks the type at run time.</li><li><code>f.tags.append(\"new\") or f.tags</code> → <code>['new']</code>: <code>frozen</code> does not reach inside the list; <code>append</code> gives None, so the right side is shown.</li><li><code>replace(f, code=\"SM-2\").code, f.code</code> → <code>('SM-2', 'SM-1')</code>: A changed copy; the old one stays.</li><li><code>setattr(f, \"code\", \"X\")</code> → <code>FrozenInstanceError</code>: This is <code>f.code = \"X\"</code> as a call. The full name of the error is asked.</li><li><code>P()</code> → <code>TypeError</code>: <code>name</code> has no default.</li></ol><p><i>VI</i></p><ol><li><code>p</code> → <code>P(name='tea', kg=1.0)</code>: Dạng đọc được đã có sẵn.</li><li><code>P(\"tea\") == p, P(\"tea\") is p</code> → <code>(True, False)</code>: Bằng nhau về nội dung, nhưng là hai đối tượng.</li><li><code>P(\"tea\", \"heavy\").kg</code> → <code>'heavy'</code>: Lúc chạy không ai kiểm kiểu.</li><li><code>f.tags.append(\"new\") or f.tags</code> → <code>['new']</code>: <code>frozen</code> không với tới bên trong list; <code>append</code> trả None nên hiện vế phải.</li><li><code>replace(f, code=\"SM-2\").code, f.code</code> → <code>('SM-2', 'SM-1')</code>: Một bản chép đã đổi; bản cũ giữ nguyên.</li><li><code>setattr(f, \"code\", \"X\")</code> → <code>FrozenInstanceError</code>: Đây là <code>f.code = \"X\"</code> viết thành lời gọi. Hãy gõ tên đầy đủ của lỗi.</li><li><code>P()</code> → <code>TypeError</code>: <code>name</code> không có mặc định.</li></ol></div>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Expecting a TypeError for <code>\"heavy\"</code>.|||Chờ TypeError cho <code>\"heavy\"</code>."
+        },
+        {
+          "loi": "Thinking that <code>frozen</code> also protects the list.|||Tưởng <code>frozen</code> bảo vệ luôn cả list."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A period from day to day",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "dataclass",
+        "__post_init__",
+        "date"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Holidays, rentals, reports: all of them have a first and a last day. Written once and correctly, this small record saves many bugs.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>Period(start, end)</code> is a frozen dataclass with two dates. The last day belongs to the period. An end before the start is a <code>ValueError</code>.</li>\n  <li>The property <code>days</code>: number of days; one single day counts as 1.</li>\n  <li><code>overlaps(other)</code>: <code>True</code> if they share at least one day.</li>\n  <li><code>shifted(days)</code>: a new period, moved by so many days, also backwards.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ngày nghỉ, thuê xe, kỳ báo cáo: cái nào cũng có ngày đầu và ngày cuối. Viết đúng một lần, bản ghi nhỏ này tránh được rất nhiều lỗi.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>Period(start, end)</code> là dataclass đóng băng gồm hai ngày. Ngày cuối thuộc về khoảng. Ngày cuối trước ngày đầu là <code>ValueError</code>.</li>\n  <li>Property <code>days</code>: số ngày; chỉ một ngày thì tính là 1.</li>\n  <li><code>overlaps(other)</code>: <code>True</code> nếu hai khoảng có chung ít nhất một ngày.</li>\n  <li><code>shifted(days)</code>: khoảng mới, dời đi bấy nhiêu ngày, có thể dời lùi.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Period(date(2026, 12, 23), date(2026, 12, 31)).days",
+          "output": "9"
+        },
+        {
+          "input": "a = Period(date(2026, 1, 1), date(2026, 1, 10))\nb = Period(date(2026, 1, 5), date(2026, 1, 20))\nc = Period(date(2026, 2, 1), date(2026, 2, 2))\n[a.overlaps(b), a.overlaps(c)]",
+          "output": "[True, False]"
+        },
+        {
+          "input": "Period(date(2026, 1, 2), date(2026, 1, 1))",
+          "output": "ValueError"
+        }
+      ],
+      "hintsJson": [
+        "Checks belong into <code>__post_init__</code>.|||Phép kiểm đặt trong <code>__post_init__</code>.",
+        "Two periods do <strong>not</strong> overlap if one ends before the other begins. Turn this sentence round.|||Hai khoảng <strong>không</strong> chồng nhau khi cái này kết thúc trước khi cái kia bắt đầu. Hãy lật ngược câu đó.",
+        "<code>date + timedelta(days=3)</code> gives a new date.|||<code>date + timedelta(days=3)</code> cho ngày mới."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from dataclasses import dataclass\nfrom datetime import date\n\n\n@dataclass\nclass Period:\n    start: date\n    end: date\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from dataclasses import dataclass\nfrom datetime import date, timedelta\n\n\n@dataclass(frozen=True)\nclass Period:\n    start: date\n    end: date                      # the last day belongs to the period\n\n    def __post_init__(self):\n        if self.end < self.start:\n            raise ValueError(f\"{self.end} is before {self.start}\")\n\n    @property\n    def days(self):\n        return (self.end - self.start).days + 1\n\n    def overlaps(self, other):\n        return self.start <= other.end and other.start <= self.end\n\n    def shifted(self, days):\n        step = timedelta(days=days)\n        return Period(self.start + step, self.end + step)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The two comparisons in <code>overlaps</code> are the shortest correct test, and they are the same in SQL. <code>frozen</code> makes the period usable as a dict key and safe to hand around.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai phép so trong <code>overlaps</code> là cách kiểm đúng ngắn nhất, và viết trong SQL cũng y như vậy. <code>frozen</code> làm cho khoảng ngày dùng làm khoá dict được và yên tâm khi truyền qua lại.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "Period(date(2026, 12, 23), date(2026, 12, 31)).days",
+            "goi": "Period(date(2026, 12, 23), date(2026, 12, 31)).days",
+            "mongDoi": "9"
+          },
+          {
+            "kiem": "goi",
+            "moTa": "[a.overlaps(b), a.overlaps(c)]",
+            "goi": "[a.overlaps(b), a.overlaps(c)]",
+            "truoc": "a = Period(date(2026, 1, 1), date(2026, 1, 10))\nb = Period(date(2026, 1, 5), date(2026, 1, 20))\nc = Period(date(2026, 2, 1), date(2026, 2, 2))",
+            "mongDoi": "[True, False]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the end before the start",
+              "vi": "ngày cuối trước ngày đầu"
+            },
+            "goi": "Period(date(2026, 1, 2), date(2026, 1, 1))",
+            "nem": "ValueError"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one day; touching on the last day; neighbours",
+              "vi": "một ngày; chạm nhau ở ngày cuối; nằm sát nhau"
+            },
+            "goi": "[Period(d, d).days, a.overlaps(Period(d, d)), Period(d, d).overlaps(a), a.overlaps(e), e.overlaps(a)]",
+            "truoc": "d = date(2026, 1, 10)\na = Period(date(2026, 1, 1), d)\ne = Period(date(2026, 1, 11), date(2026, 1, 12))",
+            "an": true,
+            "mongDoi": "[1, True, True, False, False]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one inside the other",
+              "vi": "khoảng này nằm trong khoảng kia"
+            },
+            "goi": "[big.overlaps(small), small.overlaps(big)]",
+            "truoc": "big = Period(date(2026, 1, 1), date(2026, 1, 31))\nsmall = Period(date(2026, 1, 5), date(2026, 1, 6))",
+            "an": true,
+            "mongDoi": "[True, True]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "moved over the end of the year",
+              "vi": "dời qua năm mới"
+            },
+            "goi": "(q.start.isoformat(), q.end.isoformat(), p.start.isoformat())",
+            "truoc": "p = Period(date(2026, 12, 30), date(2026, 12, 31))\nq = p.shifted(3)",
+            "an": true,
+            "mongDoi": "('2027-01-02', '2027-01-03', '2026-12-30')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "backwards",
+              "vi": "dời lùi"
+            },
+            "goi": "p.shifted(-1).end.isoformat()",
+            "truoc": "p = Period(date(2028, 3, 1), date(2028, 3, 1))",
+            "an": true,
+            "mongDoi": "'2028-02-29'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cannot be changed",
+              "vi": "không sửa được"
+            },
+            "goi": "setattr(Period(date(2026, 1, 1), date(2026, 1, 1)), \"start\", None)",
+            "nem": "AttributeError",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Forgetting the <code>+ 1</code>: from the 1st to the 3rd are three days.|||Quên <code>+ 1</code>: từ ngày 1 tới ngày 3 là ba ngày."
+        },
+        {
+          "loi": "Testing only whether the start of the other one lies inside: a period that encloses the other is then missed.|||Chỉ kiểm ngày đầu của khoảng kia có nằm trong không: sẽ sót khoảng bao trùm."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-4-4-dunder",
+  "lesson": {
+    "course": "python",
+    "slug": "py-4-4-dunder"
+  },
+  "exercises": [
+    {
+      "title": "Is 1.10 newer than 1.9?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "__lt__",
+        "__eq__",
+        "__hash__",
+        "__repr__"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>As texts, <code>\"1.10\"</code> is smaller than <code>\"1.9\"</code>, and an updater that compares texts installs the old version. Give version numbers the behaviour that people expect.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>Version(\"1.10\")</code> works with <code>&lt;</code>, <code>==</code>, <code>sorted</code> and <code>max</code>; the parts are compared as numbers.</li>\n  <li>Zeros at the end do not matter: <code>Version(\"1.0\") == Version(\"1\")</code>. Equal versions are one entry in a set.</li>\n  <li>The prompt shows <code>Version('1.10')</code>, with the text as it was written.</li>\n  <li>Compared with something else, <code>==</code> is <code>False</code> and <code>&lt;</code> is a <code>TypeError</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>So như chuỗi thì <code>\"1.10\"</code> nhỏ hơn <code>\"1.9\"</code>, và trình cập nhật so chuỗi sẽ cài nhầm bản cũ. Hãy cho số phiên bản cách cư xử mà mọi người mong đợi.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>Version(\"1.10\")</code> dùng được với <code>&lt;</code>, <code>==</code>, <code>sorted</code> và <code>max</code>; các phần so như con số.</li>\n  <li>Số 0 ở cuối không quan trọng: <code>Version(\"1.0\") == Version(\"1\")</code>. Hai phiên bản bằng nhau chỉ là một phần tử trong set.</li>\n  <li>Dấu nhắc hiện <code>Version('1.10')</code>, đúng như lúc viết vào.</li>\n  <li>So với thứ khác thì <code>==</code> là <code>False</code> còn <code>&lt;</code> là <code>TypeError</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "[Version(\"1.9\") < Version(\"1.10\"), Version(\"2.0\") < Version(\"1.10\")]",
+          "output": "[True, False]"
+        },
+        {
+          "input": "str(sorted([Version(\"1.10\"), Version(\"1.9.3\"), Version(\"1.2\")]))",
+          "output": "\"[Version('1.2'), Version('1.9.3'), Version('1.10')]\""
+        },
+        {
+          "input": "[Version(\"1.0\") == Version(\"1\"), Version(\"1.0.1\") == Version(\"1\"), len({Version(\"1.0\"), Version(\"1\"), Version(\"1.0.0\")})]",
+          "output": "[True, False, 1]"
+        }
+      ],
+      "hintsJson": [
+        "Turn the text into a tuple of numbers; tuples compare part by part.|||Biến chuỗi thành tuple các số; tuple so từng phần một.",
+        "Whoever defines <code>__eq__</code> must also define <code>__hash__</code>, with the same data.|||Đã viết <code>__eq__</code> thì phải viết cả <code>__hash__</code>, dùng đúng dữ liệu đó.",
+        "<code>return NotImplemented</code> lets Python raise the TypeError.|||<code>return NotImplemented</code> để Python tự ném TypeError."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "class Version:\n    def __init__(self, text):\n        self.text = text\n\n    def __eq__(self, other):\n        return self.text == other.text\n\n    def __lt__(self, other):\n        return self.text < other.text\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "class Version:\n    def __init__(self, text):\n        self.parts = tuple(int(p) for p in text.split(\".\"))\n\n    def __repr__(self):\n        return f\"Version({'.'.join(str(p) for p in self.parts)!r})\"\n\n    def _key(self):\n        \"\"\"1.0 and 1 are the same version, so zeros at the end do not count\"\"\"\n        parts = list(self.parts)\n        while parts and parts[-1] == 0:\n            parts.pop()\n        return tuple(parts)\n\n    def __eq__(self, other):\n        return isinstance(other, Version) and self._key() == other._key()\n\n    def __hash__(self):\n        return hash(self._key())         # equal objects, equal hashes\n\n    def __lt__(self, other):\n        if not isinstance(other, Version):\n            return NotImplemented\n        return self._key() < other._key()\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>One helper, <code>_key</code>, decides what “the same version” means, and all three methods use it. That is why they can never contradict each other. In real projects take <code>packaging.version</code>, which also knows <code>1.0rc1</code>.</p>",
+      "solutionExplanationHtmlVi": "<p>Một hàm phụ <code>_key</code> quyết định thế nào là “cùng phiên bản”, và cả ba phương thức đều dùng nó. Nhờ vậy chúng không bao giờ mâu thuẫn nhau. Dự án thật thì dùng <code>packaging.version</code>, thứ hiểu cả <code>1.0rc1</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "[Version(\"1.9\") < Version(\"1.10\"), Version(\"2.0\") < Version(\"1.10\")]",
+            "goi": "[Version(\"1.9\") < Version(\"1.10\"), Version(\"2.0\") < Version(\"1.10\")]",
+            "mongDoi": "[True, False]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": "str(sorted([Version(\"1.10\"), Version(\"1.9.3\"), Version(\"1.2\")]))",
+            "goi": "str(sorted([Version(\"1.10\"), Version(\"1.9.3\"), Version(\"1.2\")]))",
+            "mongDoi": "\"[Version('1.2'), Version('1.9.3'), Version('1.10')]\""
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "zeros at the end",
+              "vi": "số 0 ở cuối"
+            },
+            "goi": "[Version(\"1.0\") == Version(\"1\"), Version(\"1.0.1\") == Version(\"1\"), len({Version(\"1.0\"), Version(\"1\"), Version(\"1.0.0\")})]",
+            "mongDoi": "[True, False, 1]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "other types",
+              "vi": "kiểu khác"
+            },
+            "goi": "[Version(\"1\") == \"1\", Version(\"1\") == None, Version(\"1\") != Version(\"2\")]",
+            "an": true,
+            "mongDoi": "[False, False, True]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no order with numbers",
+              "vi": "không so thứ tự với số"
+            },
+            "goi": "Version(\"1\") < 2",
+            "nem": "TypeError",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "equal is not smaller",
+              "vi": "bằng thì không nhỏ hơn"
+            },
+            "goi": "[Version(\"1.0\") < Version(\"1\"), Version(\"1\") < Version(\"1.0.1\"), Version(\"0\") == Version(\"0.0\")]",
+            "an": true,
+            "mongDoi": "[False, True, True]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the text stays as written",
+              "vi": "chữ giữ nguyên như lúc viết"
+            },
+            "goi": "repr(max(Version(\"1.10.0\"), Version(\"1.9\")))",
+            "an": true,
+            "mongDoi": "\"Version('1.10.0')\""
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>hash(self.parts)</code>: <code>1.0</code> and <code>1</code> are then equal, but land twice in a set.|||<code>hash(self.parts)</code>: <code>1.0</code> và <code>1</code> bằng nhau mà vẫn nằm hai lần trong set."
+        },
+        {
+          "loi": "<code>other.parts</code> without a check: <code>Version(\"1\") == \"1\"</code> becomes an AttributeError.|||<code>other.parts</code> mà không kiểm: <code>Version(\"1\") == \"1\"</code> thành AttributeError."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A wallet for several currencies",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "__getitem__",
+        "__contains__",
+        "__len__",
+        "__add__"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Fill the sockets of the language, so that a wallet feels like a built-in type: <code>w[\"USD\"]</code>, <code>\"USD\" in w</code>, <code>for currency in w</code>, <code>a + b</code>, <code>if w:</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>Wallet()</code> is empty, <code>Wallet({\"VND\": 1000})</code> starts with amounts. Amounts of 0 are no entries.</li>\n  <li><code>w[\"EUR\"]</code> is 0 for a currency that is not there; <code>in</code> tells the truth.</li>\n  <li><code>len(w)</code>: number of currencies. A loop delivers the currencies in alphabetical order. An empty wallet is false.</li>\n  <li><code>a + b</code> gives a new wallet; a currency whose sum is 0 disappears. Adding anything else is a <code>TypeError</code>.</li>\n  <li><code>a</code> and <code>b</code> never change, and neither does the dict that was passed.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hãy điền vào các ổ cắm của ngôn ngữ, để cái ví dùng như kiểu có sẵn: <code>w[\"USD\"]</code>, <code>\"USD\" in w</code>, <code>for currency in w</code>, <code>a + b</code>, <code>if w:</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>Wallet()</code> là ví rỗng, <code>Wallet({\"VND\": 1000})</code> bắt đầu với số tiền có sẵn. Số tiền 0 thì không tính là một mục.</li>\n  <li><code>w[\"EUR\"]</code> cho 0 khi không có loại tiền đó; còn <code>in</code> thì trả lời đúng.</li>\n  <li><code>len(w)</code>: số loại tiền. Vòng lặp đưa ra các loại tiền theo thứ tự chữ cái. Ví rỗng là false.</li>\n  <li><code>a + b</code> cho ví mới; loại tiền có tổng bằng 0 thì biến mất. Cộng với thứ khác là <code>TypeError</code>.</li>\n  <li><code>a</code> và <code>b</code> không bao giờ bị sửa, cái dict đưa vào cũng vậy.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "w = Wallet({\"VND\": 1000, \"USD\": 5})\n(w[\"VND\"], w[\"EUR\"], \"VND\" in w, \"EUR\" in w, len(w))",
+          "output": "(1000, 0, True, False, 2)"
+        },
+        {
+          "input": "c = Wallet({\"VND\": 1000}) + Wallet({\"VND\": 500, \"USD\": 5})\n(c[\"VND\"], c[\"USD\"], list(c))",
+          "output": "(1500, 5, ['USD', 'VND'])"
+        },
+        {
+          "input": "[bool(Wallet()), bool(Wallet({\"USD\": 0})), bool(Wallet({\"USD\": 1}))]",
+          "output": "[False, False, True]"
+        }
+      ],
+      "hintsJson": [
+        "The socket behind <code>w[\"VND\"]</code> is <code>__getitem__</code>, behind <code>in</code> it is <code>__contains__</code>.|||Ổ cắm đứng sau <code>w[\"VND\"]</code> là <code>__getitem__</code>, sau <code>in</code> là <code>__contains__</code>.",
+        "<code>if w:</code> uses <code>__len__</code>: a length of 0 is false.|||<code>if w:</code> dùng <code>__len__</code>: độ dài 0 là false.",
+        "Copy the amounts in <code>__init__</code>; <code>Wallet(total)</code> then also drops the zeros of a sum.|||Hãy chép số tiền trong <code>__init__</code>; khi đó <code>Wallet(total)</code> cũng tự bỏ các số 0 của tổng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "class Wallet:\n    def __init__(self, amounts={}):\n        self.amounts = amounts\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "class Wallet:\n    \"\"\"amounts per currency: {'VND': 1000, 'USD': 5}\"\"\"\n\n    def __init__(self, amounts=None):\n        self._amounts = {}\n        for currency, amount in (amounts or {}).items():\n            if amount:                       # an amount of 0 is no entry\n                self._amounts[currency] = amount\n\n    def __getitem__(self, currency):\n        return self._amounts.get(currency, 0)\n\n    def __contains__(self, currency):\n        return currency in self._amounts\n\n    def __len__(self):\n        return len(self._amounts)\n\n    def __iter__(self):\n        return iter(sorted(self._amounts))\n\n    def __add__(self, other):\n        if not isinstance(other, Wallet):\n            return NotImplemented\n        total = dict(self._amounts)\n        for currency in other:\n            total[currency] = total.get(currency, 0) + other[currency]\n        return Wallet(total)\n\n    def __repr__(self):\n        return f\"Wallet({self._amounts!r})\"\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Users of the class write normal Python and need no manual. All rules (no zeros, copies, sorted order) are written down in one place each.</p>",
+      "solutionExplanationHtmlVi": "<p>Người dùng class viết Python bình thường, không cần đọc hướng dẫn. Mỗi luật (bỏ số 0, chép riêng, đúng thứ tự) chỉ ghi ở đúng một chỗ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "(w[\"VND\"], w[\"EUR\"], \"VND\" in w, \"EUR\" in w, len(w))",
+            "goi": "(w[\"VND\"], w[\"EUR\"], \"VND\" in w, \"EUR\" in w, len(w))",
+            "truoc": "w = Wallet({\"VND\": 1000, \"USD\": 5})",
+            "mongDoi": "(1000, 0, True, False, 2)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": "(c[\"VND\"], c[\"USD\"], list(c))",
+            "goi": "(c[\"VND\"], c[\"USD\"], list(c))",
+            "truoc": "c = Wallet({\"VND\": 1000}) + Wallet({\"VND\": 500, \"USD\": 5})",
+            "mongDoi": "(1500, 5, ['USD', 'VND'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "empty is false",
+              "vi": "rỗng là false"
+            },
+            "goi": "[bool(Wallet()), bool(Wallet({\"USD\": 0})), bool(Wallet({\"USD\": 1}))]",
+            "mongDoi": "[False, False, True]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a sum of 0 disappears",
+              "vi": "tổng bằng 0 thì biến mất"
+            },
+            "goi": "(\"USD\" in c, len(c), list(c))",
+            "truoc": "c = Wallet({\"USD\": 5, \"VND\": 1}) + Wallet({\"USD\": -5})",
+            "an": true,
+            "mongDoi": "(False, 1, ['VND'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing old changes",
+              "vi": "cái cũ không đổi gì"
+            },
+            "goi": "(list(a), a[\"VND\"], list(b))",
+            "truoc": "d = {\"VND\": 1}\na, b = Wallet(d), Wallet({\"USD\": 2})\na + b\nd[\"VND\"] = 99",
+            "an": true,
+            "mongDoi": "(['VND'], 1, ['USD'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "adding a number",
+              "vi": "cộng với số"
+            },
+            "goi": "Wallet({\"USD\": 1}) + 5",
+            "nem": "TypeError",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two empty wallets are independent",
+              "vi": "hai ví rỗng độc lập"
+            },
+            "goi": "(len(x), len(y))",
+            "truoc": "x = Wallet() + Wallet({\"USD\": 1})\ny = Wallet()",
+            "an": true,
+            "mongDoi": "(1, 0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Keeping the dict that was passed: later changes outside then change the wallet.|||Giữ luôn dict được đưa vào: sau này bên ngoài sửa là ví đổi theo."
+        },
+        {
+          "loi": "Without <code>__contains__</code>, <code>in</code> walks through <code>__iter__</code>; that works, but slower.|||Thiếu <code>__contains__</code> thì <code>in</code> đi qua <code>__iter__</code>; vẫn chạy nhưng chậm hơn."
+        },
+        {
+          "loi": "Adding inside <code>self</code>: <code>a + b</code> must not change <code>a</code>.|||Cộng ngay vào <code>self</code>: <code>a + b</code> không được sửa <code>a</code>."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

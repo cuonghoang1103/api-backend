@@ -110,6 +110,42 @@
       "name": "3.5 Lab: bank statement against invoices",
       "level": "BEGINNER",
       "description": "Luyện: Bank statement against invoices"
+    },
+    {
+      "slug": "py-4-1-class-co-ban",
+      "name": "4.1 Classes, properties, class methods",
+      "level": "BEGINNER",
+      "description": "Luyện: Whose value is it: the class or the object? · A shelf that cannot lie · Working time: three ways to create one object"
+    },
+    {
+      "slug": "py-4-2-ke-thua",
+      "name": "4.2 Inheritance and composition",
+      "level": "BEGINNER",
+      "description": "Luyện: Errors with a family name · Price sources that plug together"
+    },
+    {
+      "slug": "py-4-3-dataclass",
+      "name": "4.3 Dataclasses",
+      "level": "BEGINNER",
+      "description": "Luyện: What a dataclass gives you, and what not · A period from day to day"
+    },
+    {
+      "slug": "py-4-4-dunder",
+      "name": "4.4 Dunder methods",
+      "level": "BEGINNER",
+      "description": "Luyện: Is 1.10 newer than 1.9? · A wallet for several currencies"
+    },
+    {
+      "slug": "py-4-5-pydantic",
+      "name": "4.5 Pydantic at the entrance",
+      "level": "BEGINNER",
+      "description": "Luyện: A price list from a stranger · Check what the AI answered, and ask again"
+    },
+    {
+      "slug": "py-4-6-lab",
+      "name": "4.6 Lab: refunds need two pairs of eyes",
+      "level": "BEGINNER",
+      "description": "Luyện: Refunds need two pairs of eyes"
     }
   ]
 }

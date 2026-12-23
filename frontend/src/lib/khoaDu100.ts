@@ -18,6 +18,7 @@
  * 23/12/2026 lên XANH 13 khoá (đếm trên web thật: video giọng mới đủ, mọi chương nội dung có quiz và Code Lab, có đề thi). Cùng ngày thêm object-oriented-programming, testing, api-design (bổ sung Code Lab và đề thi, soát độc lập hai lượt).
  * Lượt mười bốn: thêm kubernetes-admin-cka, MMA301, WDP301, trả lại SWP391 (bài 3.11 đã có video).
  * Lượt mười bốn: GỠ aws-devops-pro (58/60 bài) và cloud-aws (25/98 bài): đủ video nhưng chữ + slide trong bài còn là đề cương; viết xong thì gắn lại.
+ * Lượt mười sáu: GỠ linux-bash (thêm Chương 18, bốn bài chưa có video), có video thì gắn lại.
  * Lượt mười hai: GỠ software-development-project (bài 3.11 sơ đồ trạng thái mới soạn, chưa video), có video thì gắn lại.
  * GỠ prn212 (bài 8.1 EF Core chưa video). Chưa gắn: discrete-mathematics (còn 29 bài), multiplatform-mobile-app-development (3), web-development-project (2).
  */
@@ -66,7 +67,6 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'internet-of-things': { mau: 'do', ngay: '23/12/2026', ghiChu: '37/37 bài giảng có video giọng mới' },
   'interview-prep': { mau: 'do', ngay: '23/12/2026', ghiChu: '55/55 bài giảng có video giọng mới' },
   'java-web-application-development': { mau: 'do', ngay: '23/12/2026', ghiChu: '104/104 bài giảng có video giọng mới' },
-  'linux-bash': { mau: 'do', ngay: '23/12/2026', ghiChu: '91/91 bài giảng có video giọng mới' },
   'kubernetes-admin-cka': { mau: 'do', ngay: '23/12/2026', ghiChu: '54/54 bài giảng có video giọng mới' },
   'multiplatform-mobile-app-development': { mau: 'do', ngay: '23/12/2026', ghiChu: '32/32 bài giảng có video giọng mới' },
   'software-development-project': { mau: 'do', ngay: '23/12/2026', ghiChu: '67/67 bài giảng có video giọng mới' },

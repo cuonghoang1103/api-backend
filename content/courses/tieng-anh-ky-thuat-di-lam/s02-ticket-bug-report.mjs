@@ -21,7 +21,7 @@ Title: Export function
 
 Description: Do function export loan history. Should be beautiful and fast.
 Deadline: ASAP
-`, 'Ticket thật kiểu hay gặp ở nhóm sinh viên (đã đổi tên dự án) — trước khi sửa.');
+`, 'A real ticket of the kind often seen in student teams (project renamed) — before the fix.|||Ticket thật kiểu hay gặp ở nhóm sinh viên (đã đổi tên dự án) — trước khi sửa.');
 
 const MAU_TICKET_TOT = mau(`
 Title: Add CSV export to the loan history page
@@ -52,7 +52,7 @@ Out of scope
 Notes
   Columns: Loan ID, Equipment, Member, Borrowed at, Due at, Returned at (ISO 8601, UTC+7).
   Design: Figma frame "Loan history / export" (link).
-`, 'Cùng ticket đó, viết lại — mẫu dựng cho bài, dự án LabFlow hư cấu.');
+`, 'The same ticket, rewritten — a sample made for this lesson, the LabFlow project is fictional.|||Cùng ticket đó, viết lại — mẫu dựng cho bài, dự án LabFlow hư cấu.');
 
 const L21 = (en) => `
 <div class="${en ? 'ml-en' : 'ml-vi'}">
@@ -216,7 +216,7 @@ Title: API loan error!!!
 Hi team, API loan is bị lỗi 500, it's totally broken, I tried many times
 but still not work. Please fix ASAP. Thanks
 [photo of the monitor taken with a phone]
-`, 'Bản thật hay gặp (đã đổi tên) — trước khi sửa.');
+`, 'A real and very common version (renamed) — before the fix.|||Bản thật hay gặp (đã đổi tên) — trước khi sửa.');
 
 const MAU_CURL_500 = mau(String.raw`
 $ curl -s 'http://localhost:41812/api/loans/1'
@@ -231,7 +231,7 @@ Keep-Alive: timeout=5
 Transfer-Encoding: chunked
 
 {"error":"Cannot read properties of undefined (reading 'id')","stack":"TypeError: Cannot read properties of undefined (reading 'id')\n    at Server.<anonymous> (file:///app/labflow-mini.mjs:49:40)\n    at Server.emit (node:events:519:28)\n    at parserOnIncoming (node:_http_server:1186:12)\n    at HTTPParser.parserOnHeadersComplete (node:_http_common:125:17)"}
-`, 'Output THẬT — chạy 24/11/2026 trên labflow-mini (mã nguồn ở bài 2.4), Node 22.23.5 trong container node:22-alpine, curl 8.18.0.');
+`, 'REAL output — run on 24/11/2026 on labflow-mini (source code in lesson 2.4), Node 22.23.5 in a node:22-alpine container, curl 8.18.0.|||Output THẬT — chạy 24/11/2026 trên labflow-mini (mã nguồn ở bài 2.4), Node 22.23.5 trong container node:22-alpine, curl 8.18.0.');
 
 const MAU_BUG_TOT = mau(String.raw`
 Title: GET /api/loans/{id} returns 500 and a stack trace when the loan does not exist
@@ -263,7 +263,7 @@ Severity / Priority
 Notes
   Server log: TypeError at labflow-mini.mjs:49:40 — "loan" is undefined when no
   loan matches. The global error handler also returns err.stack to the client.
-`, 'Cùng lỗi đó, viết lại — mọi dòng đều lấy từ output thật phía trên.');
+`, 'The same bug, rewritten — every line comes from the real output above.|||Cùng lỗi đó, viết lại — mọi dòng đều lấy từ output thật phía trên.');
 
 const L22 = (en) => `
 <div class="${en ? 'ml-en' : 'ml-vi'}">
@@ -429,7 +429,7 @@ Mon 23 Nov, 15:10  Minh (dev)
 Tue 24 Nov, 10:05  Lan (QA)
   Verified on staging (build 1.4.3): pages 1–3 are correct. Closing.
   Status: Done · Resolution: Fixed
-`, 'Một luồng bình luận kiểu thật trên Jira — dự án LabFlow hư cấu, giờ ICT = UTC+7.');
+`, 'A realistic Jira comment thread — the LabFlow project is fictional, times are ICT = UTC+7.|||Một luồng bình luận kiểu thật trên Jira — dự án LabFlow hư cấu, giờ ICT = UTC+7.');
 
 const L23 = (en) => `
 <div class="${en ? 'ml-en' : 'ml-vi'}">
@@ -635,7 +635,7 @@ const server = http.createServer(async (req, res) => {
 
 const PORT = Number(process.env.PORT) || 41812;
 server.listen(PORT, () => console.log('labflow-mini listening on http://localhost:' + PORT));
-`, 'labflow-mini.mjs — chép nguyên vào một thư mục trống. Không cần cài gói nào.');
+`, 'labflow-mini.mjs — copy it as it is into an empty folder. No package to install.|||labflow-mini.mjs — chép nguyên vào một thư mục trống. Không cần cài gói nào.');
 
 const LAB_VI = mau(`
 #1 (Hà, tester, nhắn nhóm 09:12)
@@ -653,7 +653,7 @@ const LAB_VI = mau(`
 
 #5 (cô Lan, 11:00)
    Máy Logic Analyzer đang để "hết" mà vẫn có người đặt mượn được, tạo phiếu luôn.
-`, 'Năm báo lỗi tiếng Việt kiểu nhắn nhóm (tên người hư cấu).');
+`, 'Five bug reports in Vietnamese, the way people type in a group chat (the names are fictional).|||Năm báo lỗi tiếng Việt kiểu nhắn nhóm (tên người hư cấu).');
 
 const OUT_LAB = mau(`
 $ curl -s 'http://localhost:41812/api/equipment?search=Oscilloscope'
@@ -685,7 +685,7 @@ $ curl -s 'http://localhost:41812/api/equipment?search=Logic'
 
 $ curl -s -X POST http://localhost:41812/api/loans -H 'Content-Type: application/json' -d '{"equipmentId":3,"member":"Le Thi Hoa","days":2}'
 {"id":15,"equipmentId":3,"member":"Le Thi Hoa","days":2}
-`, 'Output THẬT trên máy chủ vừa khởi động (24/11/2026). Thứ tự lệnh quyết định id phiếu (13, 14, 15).');
+`, 'REAL output on a freshly started server (24/11/2026). The order of the commands decides the booking ids (13, 14, 15).|||Output THẬT trên máy chủ vừa khởi động (24/11/2026). Thứ tự lệnh quyết định id phiếu (13, 14, 15).');
 
 const DAP_AN_LAB = mau(`
 #3  Title: Loan form: Vietnamese names with diacritics are rejected as "more than 20 characters" even when shorter

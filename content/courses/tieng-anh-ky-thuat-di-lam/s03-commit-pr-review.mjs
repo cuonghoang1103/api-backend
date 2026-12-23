@@ -25,7 +25,7 @@ $ git log --oneline
 ea46d0c sửa lỗi phân trang
 cff2621 wip
 5399fd3 Fixed bug and add export and refactor some code.
-`, 'Output THẬT của một repo dựng lại đúng kiểu lịch sử đồ án sinh viên hay gặp — đọc xong không biết đã đổi gì.');
+`, 'REAL output of a repository rebuilt with the kind of history student projects often have — you read it and still do not know what changed.|||Output THẬT của một repo dựng lại đúng kiểu lịch sử đồ án sinh viên hay gặp — đọc xong không biết đã đổi gì.');
 
 const MAU_HOOK = mau(String.raw`
 #!/bin/sh
@@ -72,7 +72,7 @@ if [ -n "$long" ]; then
 fi
 [ "$fail" -eq 0 ] || { echo "commit-msg: commit rejected. Message was:"; printf '  | %s\n' "$subject"; exit 1; }
 exit 0
-`, 'commit-msg — hook tự viết cho bài này (sh, chạy trên Linux/macOS/Git Bash). Chép vào .git/hooks/commit-msg và chmod +x.');
+`, 'commit-msg — a hook written for this lesson (sh, runs on Linux/macOS/Git Bash). Copy it to .git/hooks/commit-msg and chmod +x.|||commit-msg — hook tự viết cho bài này (sh, chạy trên Linux/macOS/Git Bash). Chép vào .git/hooks/commit-msg và chmod +x.');
 
 const MAU_HOOK_CHAY = mau(`
 $ git commit --amend -m 'fix bug'
@@ -94,7 +94,7 @@ commit-msg: subject is 95 characters; keep it under 72 (50 is ideal)
 commit-msg: use the imperative mood: 'fixed' -> e.g. 'add', 'fix' (If applied, this commit will ...)
 commit-msg: commit rejected. Message was:
   | fix(loans): fixed the pagination of the loan list so that page 2 no longer shows the same items
-`, 'Output THẬT: ba lần hook chặn commit (git 2.55.0, 24/11/2026).');
+`, 'REAL output: the hook blocks three commits (git 2.55.0, 24/11/2026).|||Output THẬT: ba lần hook chặn commit (git 2.55.0, 24/11/2026).');
 
 const MAU_COMMIT_TOT = mau(`
 $ git commit --amend -F - <<'MSG'
@@ -115,7 +115,7 @@ $ git log --oneline main..HEAD
 81a2ea6 docs: add a README with the run command
 74c5f1a fix(loans): allow a loan period of exactly 7 days
 7e4216c fix(loans): return the requested page in GET /api/loans
-`, 'Output THẬT — hook im lặng nghĩa là cho qua.');
+`, 'REAL output — a silent hook means the commit goes through.|||Output THẬT — hook im lặng nghĩa là cho qua.');
 
 const MAU_BREAKING = mau(`
 $ git commit --allow-empty -F - <<'MSG'
@@ -127,7 +127,7 @@ BREAKING CHANGE: POST /api/loans now expects "periodDays" instead of
 Refs: LAB-250
 MSG
 [fix/LAB-231-pagination ed5f2c7] feat(api)!: rename the days field to periodDays
-`, 'Output THẬT — commit rỗng chỉ để minh hoạ thông điệp (--allow-empty).');
+`, 'REAL output — an empty commit, only to show the message (--allow-empty).|||Output THẬT — commit rỗng chỉ để minh hoạ thông điệp (--allow-empty).');
 
 const L31 = (en) => `
 <div class="${en ? 'ml-en' : 'ml-vi'}">
@@ -294,7 +294,7 @@ Title: fix
 
 Description:
   fix bug as discussed, pls review
-`, 'Mô tả PR kiểu hay gặp — người review phải tự đoán mọi thứ.');
+`, 'A common kind of PR description — the reviewer has to guess everything.|||Mô tả PR kiểu hay gặp — người review phải tự đoán mọi thứ.');
 
 const MAU_PR_TOT = mau(`
 Title: fix(loans): return the requested page in GET /api/loans
@@ -325,7 +325,7 @@ Closes LAB-231
   (slice() counts negative indexes from the end). Out of scope here;
   I created LAB-238 to return 400 for page < 1 or size < 1.
 - No change to the response format, so the frontend needs no update.
-`, 'Mô tả PR viết lại — mọi số trong bảng và trong "Risks" là output thật của API (24/11/2026).');
+`, 'The PR description rewritten — every number in the table and in "Risks" is real API output (24/11/2026).|||Mô tả PR viết lại — mọi số trong bảng và trong "Risks" là output thật của API (24/11/2026).');
 
 const MAU_STAT = mau(`
 $ git show --stat --format='%h %s' HEAD
@@ -340,7 +340,7 @@ $ curl -s 'http://localhost:41812/api/loans?page=-1&size=5' | jq -c '{page, size
 {"page":-1,"size":5,"start":-10,"ids":[3,4,5,6,7]}
 $ curl -s 'http://localhost:41812/api/loans?page=3&size=5' | jq -c '{page, size, start, ids: [.items[].id]}'
 {"page":3,"size":5,"start":10,"ids":[11,12]}
-`, 'Output THẬT dùng để viết mô tả PR: phạm vi thay đổi + thử biên trước khi gửi review.');
+`, 'REAL output used to write the PR description: the scope of the change + edge tests before asking for a review.|||Output THẬT dùng để viết mô tả PR: phạm vi thay đổi + thử biên trước khi gửi review.');
 
 const L32 = (en) => `
 <div class="${en ? 'ml-en' : 'ml-vi'}">
@@ -481,7 +481,7 @@ $ git diff main...HEAD~1 -- labflow-mini.mjs
 -      if (!(b.days >= 1 && b.days < 7))
 +      if (!(b.days >= 1 && b.days <= 7))
          return send(res, 400, { error: 'Loan period must be between 1 and 7 days.' });
-`, 'Diff THẬT (đã bỏ 4 dòng đầu diff --git/index) — hai bản sửa của nhánh ở bài 3.1.');
+`, 'REAL diff (the first 4 lines of diff --git/index removed) — the two fixes of the branch in lesson 3.1.|||Diff THẬT (đã bỏ 4 dòng đầu diff --git/index) — hai bản sửa của nhánh ở bài 3.1.');
 
 const MAU_REVIEW = mau(`
 Review on "fix(loans): return the requested page …" — Lan · Approve with comments
@@ -501,7 +501,7 @@ line 43  nitpick: "start" in the response looks like debug output. Is it used by
 line 57  suggestion: the message says "between 1 and 7 days", so a test with
          exactly 7 would protect this fix. Something like:
          assert.equal(res.status, 201)   // days = 7
-`, 'Một lượt review kiểu thật trên diff phía trên (nhãn theo Conventional Comments). Hành vi size=0 là output thật: {"page":2,"size":0,"start":0,"ids":[]}.');
+`, 'A realistic review of the diff above (labels follow Conventional Comments). The size=0 behaviour is real output: {"page":2,"size":0,"start":0,"ids":[]}.|||Một lượt review kiểu thật trên diff phía trên (nhãn theo Conventional Comments). Hành vi size=0 là output thật: {"page":2,"size":0,"start":0,"ids":[]}.');
 
 const MAU_TRA_LOI = mau(`
 Reply to the issue:     Good catch — added the comment in 5b1e0d2. LAB-238 is in this sprint.
@@ -510,7 +510,7 @@ Reply to the nitpick:   It is not used by the frontend. I'd prefer to keep this 
                         created LAB-239 to remove it. OK with you?
 Reply to the suggestion: Done in 5b1e0d2: added tests for 6, 7 and 8 days.
 Final:                  PTAL — all comments addressed. Thanks for the quick review!
-`, 'Trả lời từng góp ý — ngắn, có mã commit, không tự ái.');
+`, 'Answering each comment — short, with a commit hash, without taking it personally.|||Trả lời từng góp ý — ngắn, có mã commit, không tự ái.');
 
 const L33 = (en) => `
 <div class="${en ? 'ml-en' : 'ml-vi'}">
@@ -644,7 +644,7 @@ git add . && git commit -m "feat(loans): add the labflow-mini loan API"
 cp ../commit-msg .git/hooks/commit-msg   # the hook from lesson 3.1
 chmod +x .git/hooks/commit-msg
 PORT=41813 node labflow-mini.mjs         # second terminal; any free port works
-`, 'Chuẩn bị (Git Bash trên Windows cũng chạy được). Lượt mẫu dùng cổng 41813 để không đụng máy chủ Chương 2.');
+`, 'Preparation (Git Bash on Windows works too). The sample run uses port 41813 so that it does not clash with the Chapter 2 server.|||Chuẩn bị (Git Bash trên Windows cũng chạy được). Lượt mẫu dùng cổng 41813 để không đụng máy chủ Chương 2.');
 
 const LAB_REVIEW = mau(`
 Review by Lan (QA lead) on your PR — Request changes
@@ -657,7 +657,7 @@ line 34  issue: a search with spaces around the word still returns nothing:
 
 line 34  question: lab managers will add Vietnamese names such as "Máy hiện sóng".
          Should "may hien song" find it? Not sure if that is in scope.
-`, 'Ba góp ý bạn nhận được (dựng cho lab; output trong góp ý thứ hai là output thật trước khi sửa).');
+`, 'The three review comments you receive (made for this lab; the output in the second one is real output from before the fix).|||Ba góp ý bạn nhận được (dựng cho lab; output trong góp ý thứ hai là output thật trước khi sửa).');
 
 const LAB_MAU_1 = mau(`
 $ git switch -c fix/LAB-232-search-case
@@ -668,7 +668,7 @@ $ curl -s 'http://localhost:41813/api/equipment?search=oscilloscope'
 $ curl -s 'http://localhost:41813/api/equipment?search=%20oscilloscope%20'
 {"count":0,"items":[]}
 $ git commit -aq -m 'fix(equipment): make the search case-insensitive' -m 'Members type names in lowercase ("oscilloscope") and got no results.' -m 'Refs: LAB-232'
-`, 'Lượt mẫu — output THẬT. Hook im lặng = message đạt. Dòng thứ hai: thử biên trước khi mở PR đã lộ chuyện dấu cách.');
+`, 'Sample run — REAL output. A silent hook = the message passes. Second line: testing the edges before opening the PR already exposed the space problem.|||Lượt mẫu — output THẬT. Hook im lặng = message đạt. Dòng thứ hai: thử biên trước khi mở PR đã lộ chuyện dấu cách.');
 
 const LAB_MAU_PR = mau(`
 Title: fix(equipment): make the search case-insensitive
@@ -736,7 +736,7 @@ Refs: LAB-232
 
  labflow-mini.mjs | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
-`, 'Lượt mẫu — output THẬT (git 2.55.0; bỏ 4 dòng đầu của git diff). GIT_SEQUENCE_EDITOR=true để rebase tương tác chạy không cần mở trình soạn; ở máy bạn có thể bỏ và lưu luôn danh sách.');
+`, 'Sample run — REAL output (git 2.55.0; the first 4 lines of git diff removed). GIT_SEQUENCE_EDITOR=true lets the interactive rebase run without opening an editor; on your machine you can leave it out and just save the list.|||Lượt mẫu — output THẬT (git 2.55.0; bỏ 4 dòng đầu của git diff). GIT_SEQUENCE_EDITOR=true để rebase tương tác chạy không cần mở trình soạn; ở máy bạn có thể bỏ và lưu luôn danh sách.');
 
 const LAB_MAU_TRA_LOI = mau(`
 nit (q → query):     Renamed, thanks.

@@ -18,6 +18,7 @@ import s05 from './tieng-anh-ky-thuat-di-lam/s05-qa-list-spec.mjs';
 import s06 from './tieng-anh-ky-thuat-di-lam/s06-noi-standup-demo-hop.mjs';
 import s07 from './tieng-anh-ky-thuat-di-lam/s07-tu-vung-phat-am.mjs';
 import s08 from './tieng-anh-ky-thuat-di-lam/s08-bai-test-capstone.mjs';
+import { veKhoa } from './_chung/hai-thu-tieng.mjs';
 
 /* Ghép chương đã soạn vào khung THEO SLUG: bài đã soạn thay bài khung, bài chưa soạn giữ nguyên "Đang soạn"; title chương giữ của khung. */
 function ghep(khungChuong, that) {
@@ -39,7 +40,7 @@ function ghepChuong(sections) {
   return sections;
 }
 
-export default {
+export default veKhoa({
   category: { slug: 'career', name: 'Nghề nghiệp', icon: 'Briefcase', sortOrder: 7 },
   course: {
     slug: 'tieng-anh-ky-thuat-di-lam',
@@ -122,4 +123,4 @@ export default {
       ['phong-van-ojt', 'The English interview for an OJT place at FPT Software: technical answers, a full mock interview, questions to ask', 'Phỏng vấn tiếng Anh xin OJT ở FPT Software: trả lời câu kỹ thuật, một buổi phỏng vấn thử trọn vẹn, câu nên hỏi lại', 'Khuôn D-E-T cho câu kỹ thuật · Tám câu hay gặp có bằng chứng chạy thật · Buổi phỏng vấn thử trọn vẹn · Góc bảo mật phỏng vấn giả'],
     ]],
   ])),
-};
+});

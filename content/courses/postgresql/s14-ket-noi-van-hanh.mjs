@@ -399,7 +399,7 @@ cuongthai.com:  12 × 10 = 120   >   max_connections = 100   ❌</div>
 
 <h3>VACUUM vs VACUUM FULL, again</h3>
 <div class="lz-stack">
-<div class="lz-layer"><span class="lz-lname"><code>VACUUM</code></span><span class="lz-lnote">Marks dead space reusable by the same table. Does <strong>not</strong> shrink the file (Chapter 11 measured this: 13 MB before, 13 MB after). Does not block reads or writes. This is what autovacuum runs.</span></div>
+<div class="lz-layer"><span class="lz-lname"><code>VACUUM</code></span><span class="lz-lnote">Marks dead space reusable by the same table. Usually does <strong>not</strong> shrink the file (Chapter 11 measured this: 13 MB before, 13 MB after); only empty pages at the very end can be cut off. Does not block reads or writes. This is what autovacuum runs.</span></div>
 <div class="lz-layer"><span class="lz-lname"><code>VACUUM FULL</code></span><span class="lz-lnote">Rewrites the table, returning space to the OS. Takes <code>ACCESS EXCLUSIVE</code> — blocks everything, including <code>SELECT</code> — and needs room for a second copy. Never routine.</span></div>
 <div class="lz-layer"><span class="lz-lname"><code>pg_repack</code></span><span class="lz-lnote">An extension that achieves what <code>VACUUM FULL</code> does without the long exclusive lock. On a busy production table this is the tool you want.</span></div>
 <div class="lz-layer"><span class="lz-lname"><code>ANALYZE</code></span><span class="lz-lnote">A different job that autovacuum also does: refreshing the planner statistics from Chapter 10. Bad plans right after a bulk load are usually missing <code>ANALYZE</code>, not missing indexes.</span></div>
@@ -486,7 +486,7 @@ cuongthai.com:  12 × 10 = 120   >   max_connections = 100   ❌</div>
 
 <h3>VACUUM và VACUUM FULL, một lần nữa</h3>
 <div class="lz-stack">
-<div class="lz-layer"><span class="lz-lname"><code>VACUUM</code></span><span class="lz-lnote">Đánh dấu chỗ chết là dùng lại được BỞI CHÍNH bảng đó. <strong>KHÔNG</strong> co nhỏ file (Chương 11 đã đo: trước 13 MB, sau vẫn 13 MB). Không chặn đọc hay ghi. Đây là thứ autovacuum chạy.</span></div>
+<div class="lz-layer"><span class="lz-lname"><code>VACUUM</code></span><span class="lz-lnote">Đánh dấu chỗ chết là dùng lại được BỞI CHÍNH bảng đó. Thường <strong>KHÔNG</strong> co nhỏ file (Chương 11 đã đo: trước 13 MB, sau vẫn 13 MB); chỉ cắt được những trang trống hẳn ở cuối file. Không chặn đọc hay ghi. Đây là thứ autovacuum chạy.</span></div>
 <div class="lz-layer"><span class="lz-lname"><code>VACUUM FULL</code></span><span class="lz-lnote">Viết lại cả bảng, trả chỗ về cho hệ điều hành. Lấy khoá <code>ACCESS EXCLUSIVE</code> — chặn MỌI thứ, kể cả <code>SELECT</code> — và cần chỗ trống cho một bản sao thứ hai. Không bao giờ là việc thường ngày.</span></div>
 <div class="lz-layer"><span class="lz-lname"><code>pg_repack</code></span><span class="lz-lnote">Một phần mở rộng đạt được điều <code>VACUUM FULL</code> làm mà KHÔNG cần cái khoá độc quyền dài. Trên một bảng production bận rộn thì đây mới là công cụ bạn muốn.</span></div>
 <div class="lz-layer"><span class="lz-lname"><code>ANALYZE</code></span><span class="lz-lnote">Một việc KHÁC mà autovacuum cũng làm: làm mới thống kê cho bộ lập kế hoạch ở Chương 10. Plan tồi ngay sau một đợt nạp dữ liệu lớn thường là do THIẾU <code>ANALYZE</code>, chứ không phải thiếu chỉ mục.</span></div>
@@ -533,7 +533,7 @@ cuongthai.com:  12 × 10 = 120   >   max_connections = 100   ❌</div>
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-lname"><code>active</code></span><span class="lz-lnote">Running a query right now. If several are active and slow, look at <code>wait_event</code> — a row of <code>Lock</code> waits means contention (Chapter 11), <code>IO</code> means disk.</span></div>
 <div class="lz-layer"><span class="lz-lname"><code>idle</code></span><span class="lz-lnote">Connected, doing nothing, holding no transaction. Harmless — this is what a healthy pool looks like at rest.</span></div>
-<div class="lz-layer"><span class="lz-lname"><code>idle in transaction</code></span><span class="lz-lnote">The dangerous one. An open transaction doing nothing: holding locks, pinning a snapshot, blocking vacuum everywhere (11.1, 14.3). Any of these older than a few minutes is a bug.</span></div>
+<div class="lz-layer"><span class="lz-lname"><code>idle in transaction</code></span><span class="lz-lnote">The dangerous one. An open transaction doing nothing: holding locks, and blocking vacuum everywhere once it has written or keeps a snapshot (11.1, 14.3). Any of these older than a few minutes is a bug.</span></div>
 <div class="lz-layer"><span class="lz-lname"><code>idle in transaction (aborted)</code></span><span class="lz-lnote">Same, plus the transaction has already errored — the state from lesson 11.1 where every further command is refused. The application is not handling an error somewhere.</span></div>
 </div>
 <p>Two things you can do from here: <code>pg_cancel_backend(pid)</code> cancels the running query and is safe; <code>pg_terminate_backend(pid)</code> kills the whole connection and is the blunter tool. Use cancel first.</p>
@@ -615,7 +615,7 @@ shared_preload_libraries = <span class="tok-string">'pg_stat_statements'</span>
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-lname"><code>active</code></span><span class="lz-lnote">Đang chạy một truy vấn ngay lúc này. Nếu nhiều cái cùng active và cùng chậm, hãy nhìn <code>wait_event</code> — một dãy chờ <code>Lock</code> nghĩa là tranh chấp (Chương 11), <code>IO</code> nghĩa là đĩa.</span></div>
 <div class="lz-layer"><span class="lz-lname"><code>idle</code></span><span class="lz-lnote">Đang kết nối, không làm gì, không giữ giao dịch nào. Vô hại — một pool khoẻ mạnh lúc rảnh trông đúng như vậy.</span></div>
-<div class="lz-layer"><span class="lz-lname"><code>idle in transaction</code></span><span class="lz-lnote">Cái NGUY HIỂM. Một giao dịch đang mở mà không làm gì: đang giữ khoá, đang ghim ảnh chụp, đang chặn vacuum ở khắp nơi (11.1, 14.3). Bất kỳ cái nào già hơn vài phút đều là một con bug.</span></div>
+<div class="lz-layer"><span class="lz-lname"><code>idle in transaction</code></span><span class="lz-lnote">Cái NGUY HIỂM. Một giao dịch đang mở mà không làm gì: đang giữ khoá, và chặn cả vacuum ở khắp nơi nếu nó đã ghi hay còn giữ ảnh chụp (11.1, 14.3). Bất kỳ cái nào già hơn vài phút đều là một con bug.</span></div>
 <div class="lz-layer"><span class="lz-lname"><code>idle in transaction (aborted)</code></span><span class="lz-lnote">Y như trên, cộng thêm việc giao dịch ĐÃ lỗi — đúng cái trạng thái ở bài 11.1 nơi mọi lệnh tiếp theo đều bị từ chối. Ứng dụng đang không xử lý một lỗi ở đâu đó.</span></div>
 </div>
 <p>Hai việc bạn làm được từ đây: <code>pg_cancel_backend(pid)</code> huỷ truy vấn đang chạy và AN TOÀN; <code>pg_terminate_backend(pid)</code> giết cả kết nối và là công cụ thô bạo hơn. Hãy dùng cancel trước.</p>

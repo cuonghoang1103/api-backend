@@ -38,7 +38,7 @@ redis-cli MEMORY USAGE a; redis-cli MEMORY USAGE b</code></pre>
 (integer) 56
 (integer) 64</div>
 <div class="lz-stack">
-  <div class="lz-layer"><span class="lz-lname">int</span><span class="lz-lnote">A value that parses as a 64-bit integer is stored as one — no string at all. Values 0–9999 are <em>shared objects</em>: a million keys all holding <code>42</code> point at the same allocation, which is why <code>OBJECT REFCOUNT</code> returns 2147483647 for them.</span></div>
+  <div class="lz-layer"><span class="lz-lname">int</span><span class="lz-lnote">A value that parses as a 64-bit integer is stored as one — no string at all. Values 0–9999 are <em>shared objects</em>: a million keys all holding <code>42</code> point at the same allocation, which is why <code>OBJECT REFCOUNT</code> returns 2147483647 for them (Redis 7.4; from 8.2 on, <code>SET</code> gives each key its own value and the count is 1).</span></div>
   <div class="lz-layer"><span class="lz-lname">embstr · up to 44 bytes</span><span class="lz-lnote">The <code>robj</code> header and the string data are allocated together in one 64-byte block. One allocation, one cache line, and it cannot be modified in place.</span></div>
   <div class="lz-layer"><span class="lz-lname">raw · over 44 bytes</span><span class="lz-lnote">Two allocations: the object and a separate SDS buffer. Modifiable in place, which is what makes <code>APPEND</code> and <code>SETRANGE</code> cheap on large strings.</span></div>
   <div class="lz-layer"><span class="lz-lname">The conversion is one-way</span><span class="lz-lnote">Any modification promotes <code>embstr</code> to <code>raw</code> and it never converts back — note the 11-byte string above is <code>raw</code> after a single <code>APPEND</code>. Redis does not spend time downgrading.</span></div>
@@ -170,7 +170,7 @@ redis-cli MEMORY USAGE a; redis-cli MEMORY USAGE b</code></pre>
 (integer) 56
 (integer) 64</div>
 <div class="lz-stack">
-  <div class="lz-layer"><span class="lz-lname">int</span><span class="lz-lnote">Một giá trị phân tích được thành số nguyên 64 bit thì được lưu ĐÚNG NHƯ VẬY — không có chuỗi nào cả. Các giá trị 0–9999 là <em>ĐỐI TƯỢNG DÙNG CHUNG</em>: một triệu khoá cùng giữ số <code>42</code> đều trỏ vào cùng một vùng cấp phát, và đó là lý do <code>OBJECT REFCOUNT</code> trả về 2147483647 cho chúng.</span></div>
+  <div class="lz-layer"><span class="lz-lname">int</span><span class="lz-lnote">Một giá trị phân tích được thành số nguyên 64 bit thì được lưu ĐÚNG NHƯ VẬY — không có chuỗi nào cả. Các giá trị 0–9999 là <em>ĐỐI TƯỢNG DÙNG CHUNG</em>: một triệu khoá cùng giữ số <code>42</code> đều trỏ vào cùng một vùng cấp phát, và đó là lý do <code>OBJECT REFCOUNT</code> trả về 2147483647 cho chúng (Redis 7.4; từ 8.2, <code>SET</code> cho mỗi khoá một giá trị riêng và con số này là 1).</span></div>
   <div class="lz-layer"><span class="lz-lname">embstr · tới 44 byte</span><span class="lz-lnote">Phần đầu <code>robj</code> và dữ liệu chuỗi được cấp phát CÙNG NHAU trong một khối 64 byte. Một lần cấp phát, một dòng cache, và nó không sửa được tại chỗ.</span></div>
   <div class="lz-layer"><span class="lz-lname">raw · trên 44 byte</span><span class="lz-lnote">Hai lần cấp phát: đối tượng và một bộ đệm SDS riêng. Sửa được tại chỗ, và đó là thứ khiến <code>APPEND</code> với <code>SETRANGE</code> rẻ trên chuỗi lớn.</span></div>
   <div class="lz-layer"><span class="lz-lname">Chuyển đổi là MỘT CHIỀU</span><span class="lz-lnote">Mọi phép sửa đổi đều nâng <code>embstr</code> lên <code>raw</code> và nó không bao giờ quay lại — để ý cái chuỗi 11 byte ở trên đã thành <code>raw</code> chỉ sau một lệnh <code>APPEND</code>. Redis không bỏ thời gian để hạ cấp.</span></div>
@@ -1579,7 +1579,7 @@ if (!allowed) return res.status(429).set('Retry-After', String(retryAfter)).json
         timeLimitSeconds: 720,
         questions: [
           {
-            question: 'You `SET k 42`. What does `OBJECT ENCODING k` report, and why does it matter?|||Bạn chạy `SET k 42`. `OBJECT ENCODING k` báo gì, và vì sao chuyện đó quan trọng?',
+            question: 'On Redis 7.4 you `SET k 42`. What does `OBJECT ENCODING k` report, and why does it matter?|||Trên Redis 7.4, bạn chạy `SET k 42`. `OBJECT ENCODING k` báo gì, và vì sao chuyện đó quan trọng?',
             options: [
               '`embstr`: short values up to 44 bytes embed into the object header|||`embstr`: chuỗi tới 44 byte được nhúng cùng phần đầu của đối tượng',
               '`raw`: a separate SDS buffer lets later edits modify the key in place|||`raw`: bộ đệm SDS riêng giúp lần sửa sau ghi đè trực tiếp tại chỗ',
@@ -1587,7 +1587,7 @@ if (!allowed) return res.status(429).set('Retry-After', String(retryAfter)).json
               '`string`: Redis uses a single string layout without numeric parsing|||`string`: Redis dùng một kiểu mã hoá chuỗi và bỏ qua phân tích số',
             ],
             correctIndex: 2,
-            explanation: 'Redis parses integer strings like 42 into a 64-bit `int` encoding with no string buffer, and values 0 to 9999 are shared objects so a million keys holding 42 point to one allocation. `embstr` applies to non-integer strings up to 44 bytes, not parsed integers. `raw` is used for strings over 44 bytes or after mutations like `APPEND`, not a plain `SET` of 42. `string` is the data type returned by `TYPE`, whereas `OBJECT ENCODING` reports the internal encoding.|||Redis phân tích chuỗi số như 42 thành mã hoá `int` 64 bit không cần bộ đệm chuỗi, và các giá trị 0 đến 9999 là đối tượng dùng chung nên một triệu khoá giữ 42 đều trỏ vào một vùng cấp phát. `embstr` chỉ áp dụng cho chuỗi không phải số nguyên tới 44 byte. `raw` dành cho chuỗi trên 44 byte hoặc sau phép sửa như `APPEND`, không phải lệnh `SET` số 42. `string` là kiểu dữ liệu do `TYPE` trả về, còn `OBJECT ENCODING` báo cách mã hoá bên trong.',
+            explanation: 'Redis parses integer strings like 42 into a 64-bit `int` encoding with no string buffer, and values 0 to 9999 are shared objects so a million keys holding 42 point to one allocation. `embstr` applies to non-integer strings up to 44 bytes, not parsed integers. `raw` is used for strings over 44 bytes or after mutations like `APPEND`, not a plain `SET` of 42. `string` is the data type returned by `TYPE`, whereas `OBJECT ENCODING` reports the internal encoding. Redis 8.2 still reports `int`, but each key now stores its own value, so `OBJECT REFCOUNT` shows 1.|||Redis phân tích chuỗi số như 42 thành mã hoá `int` 64 bit không cần bộ đệm chuỗi, và các giá trị 0 đến 9999 là đối tượng dùng chung nên một triệu khoá giữ 42 đều trỏ vào một vùng cấp phát. `embstr` chỉ áp dụng cho chuỗi không phải số nguyên tới 44 byte. `raw` dành cho chuỗi trên 44 byte hoặc sau phép sửa như `APPEND`, không phải lệnh `SET` số 42. `string` là kiểu dữ liệu do `TYPE` trả về, còn `OBJECT ENCODING` báo cách mã hoá bên trong. Redis 8.2 vẫn báo `int`, nhưng mỗi khoá tự lưu giá trị của mình, nên `OBJECT REFCOUNT` ra 1.',
             points: 1,
           },
           {

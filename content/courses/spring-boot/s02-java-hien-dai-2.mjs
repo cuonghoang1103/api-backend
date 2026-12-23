@@ -1491,7 +1491,7 @@ static final Map<Long, byte[]> REPORT_CACHE = new LinkedHashMap<>(16, 0.75f, tru
         return size() > 100;                                                       // at most 100 × 100 KB = 10 MB
     }
 };`)}
-<p>2 — Real run: 350m and 600m die with <code>OutOfMemoryError</code> while the cache is being built (<code>Hiccup.java:19</code>); 700m runs (worst delay 6,8 ms). G1 divides the heap into regions of 1 MB at these sizes. An object of at least half a region is <strong>humongous</strong>: it gets its own contiguous regions. A <code>byte[1024 * 1024]</code> is 1 MB plus a 16-byte header, so each one occupies <em>two</em> regions — 300 "MB" of cache needs ≈ 600 MB of heap, plus head-room for the garbage. Lessons: large arrays cost more than their size under G1 (log tag <code>gc+humongous</code>), and a heap barely larger than the live data is the most common self-inflicted GC problem.</p>
+<p>2 — Real run: 350m and 600m die with <code>OutOfMemoryError</code> while the cache is being built (<code>Hiccup.java:19</code>); 700m runs (worst delay 6,8 ms). G1 divides the heap into regions of 1 MB at these sizes. An object of more than half a region is <strong>humongous</strong>: it gets its own contiguous regions. A <code>byte[1024 * 1024]</code> is 1 MB plus a 16-byte header, so each one occupies <em>two</em> regions — 300 "MB" of cache needs ≈ 600 MB of heap, plus head-room for the garbage. Lessons: large arrays cost more than their size under G1 (log tag <code>gc+humongous</code>), and a heap barely larger than the live data is the most common self-inflicted GC problem.</p>
 <p>3 — Default: ¼ of 1 GB ≈ 256 MB; with <code>MaxRAMPercentage=75</code> ≈ 768 MB.</p>`)}
 
 <h3>🗂 Key terms</h3>
@@ -1624,7 +1624,7 @@ static final Map<Long, byte[]> REPORT_CACHE = new LinkedHashMap<>(16, 0.75f, tru
         return size() > 100;                                                       // tối đa 100 × 100 KB = 10 MB
     }
 };`)}
-<p>2 — Chạy thật: 350m và 600m chết vì <code>OutOfMemoryError</code> ngay lúc dựng cache (<code>Hiccup.java:19</code>); 700m chạy được (trễ tệ nhất 6,8 ms). Ở các cỡ này G1 chia heap thành vùng 1 MB. Đối tượng lớn từ nửa vùng trở lên là <strong>humongous</strong>: nó được cấp các vùng liền nhau riêng. Một <code>byte[1024 * 1024]</code> là 1 MB cộng 16 byte đầu đối tượng, nên mỗi mảng chiếm <em>hai</em> vùng — cache 300 "MB" cần ≈ 600 MB heap, cộng thêm khoảng trống cho rác. Bài học: dưới G1 mảng lớn tốn hơn kích thước của nó (thẻ log <code>gc+humongous</code>), và heap chỉ nhỉnh hơn dữ liệu sống là lỗi GC tự gây ra phổ biến nhất.</p>
+<p>2 — Chạy thật: 350m và 600m chết vì <code>OutOfMemoryError</code> ngay lúc dựng cache (<code>Hiccup.java:19</code>); 700m chạy được (trễ tệ nhất 6,8 ms). Ở các cỡ này G1 chia heap thành vùng 1 MB. Đối tượng lớn hơn nửa vùng là <strong>humongous</strong>: nó được cấp các vùng liền nhau riêng. Một <code>byte[1024 * 1024]</code> là 1 MB cộng 16 byte đầu đối tượng, nên mỗi mảng chiếm <em>hai</em> vùng — cache 300 "MB" cần ≈ 600 MB heap, cộng thêm khoảng trống cho rác. Bài học: dưới G1 mảng lớn tốn hơn kích thước của nó (thẻ log <code>gc+humongous</code>), và heap chỉ nhỉnh hơn dữ liệu sống là lỗi GC tự gây ra phổ biến nhất.</p>
 <p>3 — Mặc định: ¼ của 1 GB ≈ 256 MB; với <code>MaxRAMPercentage=75</code> ≈ 768 MB.</p>`)}
 
 <h3>🗂 Thuật ngữ</h3>

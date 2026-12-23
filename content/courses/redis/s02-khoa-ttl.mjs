@@ -1249,7 +1249,7 @@ listpack
 (integer) 41
 (integer) 312</div>
 <div class="kv-grid">
-  <div class="kv"><span class="k"><code>OBJECT REFCOUNT</code> = 2147483647</span><span class="v">A shared integer. Redis preallocates the integers 0–9999 and reuses them, so <code>SET counter 42</code> stores a pointer to the shared object 42 rather than allocating anything. That maximum refcount means "shared, never freed".</span></div>
+  <div class="kv"><span class="k"><code>OBJECT REFCOUNT</code> = 2147483647</span><span class="v">A shared integer. Redis preallocates the integers 0–9999 and reuses them, so <code>SET counter 42</code> stores a pointer to the shared object 42 rather than allocating anything. That maximum refcount means "shared, never freed". (This is Redis 7.4, which the course installs. Redis 8.2 stores the value per key and prints 1.)</span></div>
   <div class="kv"><span class="k"><code>OBJECT IDLETIME</code></span><span class="v">Seconds since last access. Only meaningful with an LRU policy; with LFU you get <code>OBJECT FREQ</code> instead, a logarithmic access counter (Chapter 9).</span></div>
   <div class="kv"><span class="k"><code>MEMORY USAGE key SAMPLES 0</code></span><span class="v">Exact rather than sampled. On a collection with a million elements the default sampling is an estimate; <code>SAMPLES 0</code> walks everything and is correspondingly slow.</span></div>
   <div class="kv"><span class="k"><code>RANDOMKEY</code></span><span class="v">O(1) and genuinely useful for sampling a keyspace you know nothing about — run it twenty times and you learn the shape of the data without <code>SCAN</code>.</span></div>
@@ -1387,7 +1387,7 @@ listpack
 (integer) 41
 (integer) 312</div>
 <div class="kv-grid">
-  <div class="kv"><span class="k"><code>OBJECT REFCOUNT</code> = 2147483647</span><span class="v">Một số nguyên DÙNG CHUNG. Redis cấp phát sẵn các số nguyên 0–9999 rồi dùng lại, nên <code>SET counter 42</code> lưu một con trỏ tới đối tượng chung số 42 chứ không cấp phát gì. Con số refcount tối đa đó nghĩa là "dùng chung, không bao giờ giải phóng".</span></div>
+  <div class="kv"><span class="k"><code>OBJECT REFCOUNT</code> = 2147483647</span><span class="v">Một số nguyên DÙNG CHUNG. Redis cấp phát sẵn các số nguyên 0–9999 rồi dùng lại, nên <code>SET counter 42</code> lưu một con trỏ tới đối tượng chung số 42 chứ không cấp phát gì. Con số refcount tối đa đó nghĩa là "dùng chung, không bao giờ giải phóng". (Đây là Redis 7.4, bản khoá cài. Redis 8.2 lưu riêng cho từng khoá và in ra 1.)</span></div>
   <div class="kv"><span class="k"><code>OBJECT IDLETIME</code></span><span class="v">Số giây kể từ lần truy cập gần nhất. Chỉ có nghĩa với chính sách LRU; với LFU thì bạn nhận <code>OBJECT FREQ</code> thay thế, một bộ đếm truy cập theo thang lô-ga-rit (Chương 9).</span></div>
   <div class="kv"><span class="k"><code>MEMORY USAGE key SAMPLES 0</code></span><span class="v">Chính xác thay vì lấy mẫu. Trên một tập hợp một triệu phần tử thì việc lấy mẫu mặc định chỉ là ước lượng; <code>SAMPLES 0</code> đi hết mọi thứ và chậm tương ứng.</span></div>
   <div class="kv"><span class="k"><code>RANDOMKEY</code></span><span class="v">O(1) và thật sự hữu ích để lấy mẫu một không gian khoá mà bạn chưa biết gì — chạy nó hai mươi lần là bạn nắm được hình dạng dữ liệu mà không cần <code>SCAN</code>.</span></div>

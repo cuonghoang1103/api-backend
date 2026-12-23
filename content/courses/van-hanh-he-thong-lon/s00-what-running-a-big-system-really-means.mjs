@@ -4197,7 +4197,7 @@ services:
 <h3>🗂 Thuật ngữ trong bài</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">Streaming Replication (Nhân bản luồng liên tục)</span><span class="v">Cơ chế PostgreSQL truyền liên tục bản ghi WAL từ máy chính (đọc/ghi) sang bản sao (chỉ đọc) qua TCP.</span></div>
-  <div class="kv"><span class="k">WAL — Write-Ahead Log (Nhật ký ghi trước)</span><span class="v">Nhật ký giao dịch ghi tuần tự trước khi cập nhật trang dữ liệu, làm nền cho phục hồi sau sập, nhân bản và PITR.</span></div>
+  <div class="kv"><span class="k">WAL — Write-Ahead Log (Nhật ký ghi trước)</span><span class="v">Nhật ký giao dịch ghi tuần tự, xuống đĩa trước khi trang dữ liệu được ghi xuống, làm nền cho phục hồi sau sập, nhân bản và PITR.</span></div>
   <div class="kv"><span class="k">Cache-Aside (Bộ đệm đọc cạnh CSDL)</span><span class="v">Mẫu đệm mà ứng dụng hỏi Redis trước, trượt thì đọc CSDL rồi ghi ngược vào Redis kèm thời hạn sống (TTL).</span></div>
   <div class="kv"><span class="k">Atomic Reservation (Giữ chỗ nguyên tử)</span><span class="v">Gói kiểm tra tồn kho, trừ chỗ và đẩy hàng đợi trong một script Lua chạy không bị chen ngang trên Redis để chống đặt quá chỗ.</span></div>
   <div class="kv"><span class="k"><code>node:cluster</code> (Cụm nhiều tiến trình Node)</span><span class="v">Mô-đun có sẵn của Node.js sinh nhiều tiến trình worker dùng chung một cổng TCP để khai thác nhiều nhân CPU.</span></div>

@@ -2,6 +2,7 @@
 import { Prisma } from '@prisma/client';
 import { prisma } from '../../config/database.js';
 import { LOAI_BAI_KHONG_TINH } from '../course/baiKhongTinh.js';
+import { GHI_DANH_CON_HIEU_LUC } from '../course/quyenNoiDung.js';
 import { tenHienThi } from './chu.js';
 import { cuaNguoi, maTrongCv, raNgoai } from './dichVu.js';
 import { danhSach } from './ngoai.js';
@@ -27,7 +28,7 @@ export async function tongQuan(userId: number) {
       JOIN course_sections s ON s.course_id = c.id
       JOIN lessons l ON l.section_id = s.id AND l.is_published AND l.lesson_type <> ${LOAI_BAI_KHONG_TINH}
       LEFT JOIN lesson_progress lp ON lp.lesson_id = l.id AND lp.enrollment_id = e.id
-      WHERE e.user_id = ${userId} AND NOT EXISTS (SELECT 1 FROM certificates t WHERE t.user_id = e.user_id AND t.course_id = e.course_id)
+      WHERE e.user_id = ${userId} AND e.status IN (${Prisma.join(GHI_DANH_CON_HIEU_LUC)}) AND NOT EXISTS (SELECT 1 FROM certificates t WHERE t.user_id = e.user_id AND t.course_id = e.course_id)
       GROUP BY c.id, e.last_accessed_at ORDER BY (COUNT(l.id) FILTER (WHERE lp.is_completed))::float / COUNT(l.id) DESC, e.last_accessed_at DESC NULLS LAST, c.id`,
     maTrongCv(userId), danhSach(userId),
   ]);

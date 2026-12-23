@@ -1,7 +1,8 @@
 /**
  * Khoá Forward Deployed Engineer: mọi con số trong bài phải do dữ liệu tính ra.
- *   node --test scripts/fde-so-lieu.test.mjs
- *  1. Sinh lại dữ liệu khách từ hạt giống, chạy lại mọi mã trong bài, tính lại mọi con số ⇒ phải y hệt _ma.mjs, _so.mjs và tệp zip đang phát.
+ *   node --test scripts/fde-so-lieu.test.mjs          bản nhanh, nằm trong npm test: so dấu vân tay, con số gõ tay, link (chừng một giây)
+ *   npm run test:fde                                  bản đầy đủ: chạy thật mọi chương trình (chừng nửa phút)
+ *  1. Bản đầy đủ: sinh lại dữ liệu khách từ hạt giống, chạy lại mọi mã trong bài, tính lại mọi con số ⇒ phải y hệt _ma.mjs, _so.mjs và tệp zip đang phát.
  *  2. Bài chỉ được viết con số của Cò Trắng bằng {{tên}}. Con số gõ tay phải có trong DUOC_PHEP kèm lý do, không thì ĐỎ.
  *  3. Mã đơn CT… nhắc trong bài phải có thật trong CSDL (trừ mã thứ ba của ví dụ dò mã). Link sang bài khác phải mở được.
  */
@@ -12,6 +13,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { describe, it } from 'node:test';
 import { pathToFileURL } from 'node:url';
+import { DAU, dau } from './fde-dau-van-tay.mjs';
 
 const K = path.resolve('content/courses/forward-deployed-engineer');
 const khoa = (await import(pathToFileURL(`${K}.mjs`).href)).default;
@@ -66,7 +68,11 @@ const chuGoc = (s) => s.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/^import .*$/g
   .replace(/CODE\[[^\]]*\]|OUT\[[^\]]*\]/g, ' ').replace(/<code>[\s\S]*?<\/code>/g, ' ').replace(/slug: [^\n]*|chuong: \d+|so: '[^']*'|en\), \d+|\), \d+, `|'\), \d+,/g, ' ').replace(/Q\('fde\d+q\d+'/g, ' ').replace(/\], \d,/g, ' ');
 
 describe('khoá FDE: con số đi theo dữ liệu', () => {
-  it('sinh lại dữ liệu, mã và con số ra y hệt bản đang phát', { skip: coPython ? false : 'máy không có Python 3.9+' }, () => {
+  it('mã, dữ liệu, con số và tệp zip khớp lần chạy thật gần nhất', () => {
+    assert.deepEqual(dau(), JSON.parse(fs.readFileSync(DAU, 'utf8')), 'có tệp trong _khach/, _ma.mjs, _so.mjs hoặc zip đã đổi: chạy bash _khach/lam-lai.sh <thư mục tạm>');
+  });
+
+  it('sinh lại dữ liệu, mã và con số ra y hệt bản đang phát', { skip: !process.env.FDE_DAY_DU ? 'bản đầy đủ: npm run test:fde' : coPython ? false : 'máy không có Python 3.9+' }, () => {
     const T = fs.mkdtempSync(path.join(os.tmpdir(), 'fde-')); const D = `${T}/khach-co-trang`; const env = { ...process.env, FDE_RA: T, PYTHONIOENCODING: 'utf-8' };
     execFileSync('python3', [`${K}/_khach/tao_du_lieu.py`, D], { env }); fs.copyFileSync(`${K}/_khach/phat/hoi.py`, `${D}/hoi.py`);
     // Chương 4 nói chuyện với một phần mềm giả có hạn chờ 0,4 giây: máy quá tải có thể trễ thật, nên cho làm lại tối đa 3 lần.

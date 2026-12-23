@@ -5,9 +5,11 @@
  */
 import b1 from './ai/b1.mjs';
 import b2 from './ai/b2.mjs';
+import b3 from './ai/b3.mjs';
+import b4 from './ai/b4.mjs';
 
 export default {
   title: 'Chapter 18 — Reading and controlling the commands an AI runs|||Chương 18 — Đọc và kiểm soát lệnh AI chạy',
   description: 'Terminal, shell, kernel là ai và làm gì; AI chạm vào máy bạn bằng cách nào; mổ một lệnh dài thành mảnh; năm câu hỏi trước khi cho chạy; lab mười lệnh AI đề nghị, trong đó bốn lệnh có vấn đề.',
-  lessons: [b1, b2],
+  lessons: [b1, b2, b3, b4],
 };

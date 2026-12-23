@@ -7,7 +7,7 @@
 import { docLoiModel, type LoiModel } from './cuongmini/loiModel';
 
 export interface LuotSauCau { model: string; con: number | null; gioiHan: number | null }
-export interface KetQuaSse { answer: string; cached: boolean; english: boolean; /** Lượt còn lại của model vừa dùng (cuongmini/luotModel.ts). */ luot?: LuotSauCau }
+export interface KetQuaSse { answer: string; cached: boolean; english: boolean; /** Lượt còn lại của model vừa dùng (cuongmini/luotModel.ts). */ luot?: LuotSauCau; /** Model đã chọn hỏng, 3.11 trả lời thay và không trừ lượt. */ lui?: boolean }
 /** Không chạy được model đã chọn: hết lượt, cần đăng nhập, cần xác thực email. Màn hình hỏi người dùng rồi mới gửi lại. */
 export class LoiChonModel extends Error { constructor(readonly loi: LoiModel) { super(loi.message || loi.code); } }
 
@@ -35,12 +35,12 @@ export async function docSseGiaSu(
     const khung = dem.split('\n\n'); dem = khung.pop() || '';
     for (const k of khung) for (const dong of k.split('\n')) {
       if (!dong.startsWith('data:')) continue;
-      let e: { type?: string; text?: string; answer?: string; error?: string; code?: string; cached?: boolean; english?: boolean; dang?: boolean; luot?: LuotSauCau };
+      let e: { type?: string; text?: string; answer?: string; error?: string; code?: string; cached?: boolean; english?: boolean; dang?: boolean; luot?: LuotSauCau; fellBack?: boolean };
       try { e = JSON.parse(dong.slice(5).trim()); } catch { continue; }
       if (e.type === 'cho') o.onCho?.(e.dang !== false);
       else if (e.type === 'delta' && e.text) { acc += e.text; o.onChu(acc); }
       // Bản chuẩn cuối thay hẳn phần đã gõ: luồng có thử lại thì phần đã gõ có thể bị lặp.
-      else if (e.type === 'done') return { answer: e.answer ?? acc, cached: !!e.cached, english: !!e.english, ...(e.luot ? { luot: e.luot } : {}) };
+      else if (e.type === 'done') return { answer: e.answer ?? acc, cached: !!e.cached, english: !!e.english, ...(e.luot ? { luot: e.luot } : {}), ...(e.fellBack ? { lui: true } : {}) };
       else if (e.type === 'error') throw new LoiGiaSu(e.error || 'AI lỗi', e.code);
     }
   }

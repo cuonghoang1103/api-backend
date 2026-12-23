@@ -104,6 +104,8 @@ function thanNguCanh(nc?: NguCanhHoi | null): Record<string, unknown> {
   return { slide: { bo: nc.slide.bo, so: nc.slide.so, ...(nc.slide.ten ? { ten: nc.slide.ten } : {}) } };
 }
 
+const baoLui = (ngon: string) => toast(ngon === 'en' ? 'The model you chose is not responding. CuongMini 3.11 answered, and this question was not counted.' : 'Model bạn chọn đang không phản hồi. CuongMini 3.11 đã trả lời, câu này không bị trừ lượt.', { duration: 6000 });
+
 export function useGiaSuBai({ lessonId, quizContext, autoAsk, phongVideo, phuDeGiay, videoTrack, nhanCauCho }: {
   lessonId: number;
   /**
@@ -285,7 +287,7 @@ export function useGiaSuBai({ lessonId, quizContext, autoAsk, phongVideo, phuDeG
     // Bản cuối thay hẳn phần đã gõ (né lặp nếu stream có retry). cached ⇒ nhãn.
     const kq = await docSseGiaSu(res, { onChu: (acc) => patch(aIdx, { content: acc, cho: false }), onCho: (cho) => patch(aIdx, { cho }) });
     patch(aIdx, { content: kq.answer, streaming: false, cho: false, cached: kq.cached, ...(kq.english ? { english: true } : {}) });
-    useKhoLuotModel.getState().capNhat(kq.luot);
+    useKhoLuotModel.getState().capNhat(kq.luot); if (kq.lui) baoLui(ngonNguWeb);
   }, [lessonId, inQuiz, quizContext, patch, thanVideo, thanModel, ngonNguWeb]);
 
   /** Hỏi một câu. `showUser:false` + `english:true` là lúc bấm "Bản tiếng Anh". */
@@ -349,7 +351,7 @@ export function useGiaSuBai({ lessonId, quizContext, autoAsk, phongVideo, phuDeG
       if (laQuaNhieuCau(loi)) { goLuot(); datSoLoi((n) => n + 1); toast.error(cauQuaNhieu(loi, ngonNguWeb)); return; }
       // SSE hỏng/không hỗ trợ → POST thường, không để gia sư chết.
       try {
-        const r = await api.post<{ success: boolean; data: { answer: string; cached?: boolean; english?: boolean; luot?: LuotSauCau } }>(
+        const r = await api.post<{ success: boolean; data: { answer: string; cached?: boolean; english?: boolean; luot?: LuotSauCau; fellBack?: boolean } }>(
           `/courses/lessons/${lessonId}/ai/ask`,
           /* Đường lùi PHẢI mang theo y hệt cờ phòng video. Thiếu nó thì lúc SSE
              hỏng gia sư vẫn trả lời, nhưng trả lời MÙ phụ đề — không mốc thời
@@ -362,7 +364,7 @@ export function useGiaSuBai({ lessonId, quizContext, autoAsk, phongVideo, phuDeG
             ...thanModel(opts?.model) },
           { timeout: 240_000 });
         patch(aIdx, { content: r.data.data.answer, streaming: false, cached: !!r.data.data.cached, ...(r.data.data.english ? { english: true } : {}) });
-        useKhoLuotModel.getState().capNhat(r.data.data.luot);
+        useKhoLuotModel.getState().capNhat(r.data.data.luot); if (r.data.data.fellBack) baoLui(ngonNguWeb);
       } catch (e: unknown) {
         const lm = docLoiModel((e as { response?: { data?: unknown } })?.response?.data); if (lm) { chan(lm); return; }
         const status = (e as { response?: { status?: number } })?.response?.status;

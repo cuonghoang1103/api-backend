@@ -14,12 +14,12 @@ import { layDuLieuTrangChu } from '@/components/home/landing/v2/layDuLieuTrangCh
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: 'Cuong Hoang — Software Engineer · cuongthai.com',
+  title: 'CuongThai — Cuong Hoang, Software Engineer',
   description:
     'Trang cá nhân của Cuong Hoang: ghi chép mình tự soạn, Code Lab để luyện tay, và những sản phẩm mình đang dựng — CT Work, CT Language.',
   alternates: { canonical: 'https://cuongthai.com/' }, // UX-D: trang chủ tự canonical
   openGraph: {
-    title: 'Cuong Hoang — Software Engineer · cuongthai.com',
+    title: 'CuongThai — Cuong Hoang, Software Engineer',
     description:
       'Trang cá nhân của Cuong Hoang: ghi chép mình tự soạn, Code Lab để luyện tay, và những sản phẩm mình đang dựng — CT Work, CT Language.',
     type: 'website',

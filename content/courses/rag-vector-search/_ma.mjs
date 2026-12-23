@@ -1,0 +1,542 @@
+/** Tệp mã dùng lại qua nhiều bài: { tên: { bai: bài đầu tiên hiện nó, ma } }. Sửa ở đây thì mọi khối dùng nó phải chạy lại. */
+const DATA = `
+"""⟦Reads the collection and the questions.|||Đọc kho tài liệu và bộ câu hỏi.⟧"""
+
+import csv
+import json
+from dataclasses import dataclass
+from pathlib import Path
+
+
+@dataclass(frozen=True)
+class Passage:
+    id: str
+    source: str
+    title: str
+    text: str
+    valid_from: str
+    valid_to: str
+    access: str
+    binding: bool
+
+    @property
+    def full(self) -> str:
+        return f"{self.title}\\n{self.text}"
+
+
+@dataclass(frozen=True)
+class Question:
+    id: str
+    base: int
+    kind: str
+    as_of: str
+    role: str
+    sources: tuple[str, ...]
+    must_contain: tuple[str, ...]
+    # ⟦for each source the words that give the answer, copied exactly|||với mỗi nguồn: những chữ chứa câu trả lời, chép nguyên văn⟧
+    evidence: tuple[tuple[str, ...], ...]
+    text: str
+
+
+def passages(path: str = "data/passages.jsonl") -> list[Passage]:
+    with Path(path).open(encoding="utf-8") as f:
+        return [Passage(**json.loads(line)) for line in f]
+
+
+def questions(*kinds: str, path: str = "data/questions.csv") -> list[Question]:
+    """⟦all of these kinds; without a kind: all|||mọi câu thuộc các loại này; không ghi loại: tất cả⟧"""
+    with Path(path).open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f, delimiter=";"))
+    return [
+        Question(
+            row["id"],
+            int(row["base"]),
+            row["kind"],
+            row["as_of"],
+            row["role"],
+            tuple(row["sources"].split()),
+            tuple(x for x in row["must_contain"].split("|") if x),
+            tuple(
+                tuple(x.split(" && ")) for x in row["evidence"].split(" || ") if x
+            ),
+            row["question"],
+        )
+        for row in rows
+        if not kinds or row["kind"] in kinds
+    ]
+`;
+const KEYWORD = `
+"""⟦Search by words: BM25, the formula behind most search engines.|||Tìm theo từ: BM25, công thức đứng sau phần lớn máy tìm kiếm.⟧"""
+
+import math
+import re
+from collections import Counter
+
+
+def words(text: str) -> list[str]:
+    return re.findall(r"\\w+", text.lower())
+
+
+class Keyword:
+    def __init__(self, texts: list[str]) -> None:
+        self.docs = [Counter(words(text)) for text in texts]
+        self.sizes = [doc.total() for doc in self.docs]
+        self.average = sum(self.sizes) / len(texts)
+        seen_in = Counter(word for doc in self.docs for word in doc)
+        n = len(texts)
+        # ⟦a word that stands everywhere says nothing, a rare one says a lot|||từ có ở mọi nơi thì chẳng nói gì, từ hiếm thì nói nhiều⟧
+        self.weight = {
+            w: math.log(1 + (n - k + 0.5) / (k + 0.5)) for w, k in seen_in.items()
+        }
+
+    def scores(self, question: str) -> list[float]:
+        result = []
+        for doc, size in zip(self.docs, self.sizes, strict=True):
+            # ⟦the tenth time a word counts less than the first; long texts pay|||lần thứ mười một từ xuất hiện đáng giá ít hơn lần đầu; bài dài bị trừ⟧
+            brake = 1.2 * (0.25 + 0.75 * size / self.average)
+            result.append(
+                sum(
+                    self.weight[w] * doc[w] * 2.2 / (doc[w] + brake)
+                    for w in words(question)
+                    if w in doc
+                )
+            )
+        return result
+`;
+const MEASURE = `
+"""⟦How good is a search? Count, and say how sure the count is.|||Tìm kiếm tốt tới đâu? Đếm, và nói con số đó chắc tới mức nào.⟧"""
+
+import math
+from collections.abc import Sequence
+
+from data import Passage, Question
+
+
+def order(scores: Sequence[float]) -> list[int]:
+    """⟦places of the passages, the best first|||vị trí các đoạn, tốt nhất đứng đầu⟧"""
+    return sorted(range(len(scores)), key=lambda i: -scores[i])
+
+
+def first_hit(found: Sequence[Passage], question: Question) -> int | None:
+    """⟦1 = the first result is a right source; None = none is|||1 = kết quả đầu là nguồn đúng; None = không có nguồn đúng nào⟧"""
+    for place, passage in enumerate(found, start=1):
+        if passage.id in question.sources:
+            return place
+    return None
+
+
+def interval(hits: int, n: int) -> tuple[float, float]:
+    """⟦Wilson interval: between these two the true share lies, in 95 of 100 cases|||khoảng Wilson: tỉ lệ thật nằm giữa hai số này, 95 trên 100 lần⟧"""
+    z, p = 1.96, hits / n
+    middle = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return middle - half, middle + half
+
+
+def report(name: str, places: Sequence[int | None], k: int = 5) -> None:
+    n = len(places)
+    top = sum(place == 1 for place in places)
+    hits = sum(place is not None and place <= k for place in places)
+    low, high = interval(hits, n)
+    print(
+        f"{name:<26} first {top:>2}/{n}   in the top {k}: {hits:>2}/{n}"
+        f" = {hits / n:.0%}  (95%: {low:.0%} to {high:.0%})"
+    )
+`;
+const EMBED = `
+"""⟦Texts become vectors, with a small model that runs on your computer.|||Chữ thành vector, bằng một mô hình nhỏ chạy ngay trên máy bạn.⟧"""
+
+from collections.abc import Sequence
+
+import numpy as np
+import onnxruntime as ort
+from tokenizers import Tokenizer
+
+# ⟦tokens that the model can read at once|||số token mô hình đọc được một lần⟧
+LIMIT = 512
+
+
+class Embedder:
+    def __init__(
+        self,
+        folder: str = "model/e5-small",
+        question_prefix: str = "query: ",
+        passage_prefix: str = "passage: ",
+        limit: int = LIMIT,
+    ) -> None:
+        self.tokenizer = Tokenizer.from_file(f"{folder}/tokenizer.json").compile()
+        options = ort.SessionOptions()
+        # ⟦leave some of the computer to the other programs|||chừa phần còn lại của máy cho chương trình khác⟧
+        options.intra_op_num_threads = 4
+        self.model = ort.InferenceSession(
+            f"{folder}/model.onnx", options, providers=["CPUExecutionProvider"]
+        )
+        self.inputs = {x.name for x in self.model.get_inputs()}
+        self.question_prefix = question_prefix
+        self.passage_prefix = passage_prefix
+        self.limit = limit
+
+    def questions(self, texts: Sequence[str]) -> np.ndarray:
+        return self.encode([self.question_prefix + text for text in texts])
+
+    def passages(self, texts: Sequence[str]) -> np.ndarray:
+        return self.encode([self.passage_prefix + text for text in texts])
+
+    def encode(self, texts: Sequence[str]) -> np.ndarray:
+        # ⟦one after the other: Lesson 1.2 shows why not in batches|||từng đoạn một: Bài 1.2 cho thấy vì sao không gom lô⟧
+        return np.vstack([self._one(text) for text in texts])
+
+    def tokens(self, text: str) -> list[int]:
+        """⟦the numbers of the word pieces, at most as many as the model can read|||số hiệu của các mảnh chữ, nhiều nhất bằng mức mô hình đọc được⟧"""
+        ids = self.tokenizer.encode(text).ids
+        if len(ids) > self.limit:
+            # ⟦too long: cut, but keep the end mark|||dài quá: cắt, nhưng giữ dấu kết thúc⟧
+            ids = ids[: self.limit - 1] + ids[-1:]
+        return ids
+
+    def _one(self, text: str) -> np.ndarray:
+        ids = self.tokens(text)
+        row = np.array([ids], dtype=np.int64)
+        feed = {
+            "input_ids": row,
+            "attention_mask": np.ones_like(row),
+            "token_type_ids": np.zeros_like(row),
+        }
+        used = {name: x for name, x in feed.items() if name in self.inputs}
+        pieces = np.asarray(self.model.run(None, used)[0])[0]
+        # ⟦one vector per word piece; their average is the vector of the text|||mỗi mảnh từ một vector; trung bình của chúng là vector của cả đoạn⟧
+        average = pieces.mean(axis=0)
+        return average / np.linalg.norm(average)
+`;
+const ASK = `
+"""⟦One door to the language model: recorded answers, or a real one.|||Một cửa tới mô hình ngôn ngữ: câu trả lời ghi sẵn, hoặc gọi thật.⟧"""
+
+import hashlib
+import json
+import os
+from pathlib import Path
+
+import httpx
+
+MODEL = os.environ.get("LLM_MODEL", "claude-haiku-5-5")
+
+
+class NotRecorded(Exception):
+    pass
+
+
+def key(system: str, user: str, model: str) -> str:
+    text = f"{model}\\n---\\n{system}\\n---\\n{user}"
+    return hashlib.sha256(text.encode()).hexdigest()[:16]
+
+
+def recorded(system: str, user: str, model: str) -> str:
+    answers = json.loads(Path("data/answers.json").read_text(encoding="utf-8"))
+    try:
+        return answers[key(system, user, model)]["text"]
+    except KeyError:
+        raise NotRecorded(
+            "no recorded answer: you have changed the prompt or the passages. "
+            "Undo the change, or set LLM_URL and LLM_KEY to ask a real model."
+        ) from None
+
+
+def ask(system: str, user: str, model: str = MODEL) -> str:
+    if "LLM_URL" not in os.environ:
+        return recorded(system, user, model)
+    # ⟦the form that most providers and local servers understand|||dạng mà phần lớn nhà cung cấp và máy chủ cục bộ đều hiểu⟧
+    answer = httpx.post(
+        os.environ["LLM_URL"],
+        headers={"Authorization": f"Bearer {os.environ['LLM_KEY']}"},
+        json={
+            "model": model,
+            "messages": [
+                {"role": "system", "content": system},
+                {"role": "user", "content": user},
+            ],
+        },
+        timeout=60,
+    )
+    answer.raise_for_status()
+    return answer.json()["choices"][0]["message"]["content"]
+`;
+const GET_MODEL = `
+"""⟦Fetches the model from its authors, once, and checks every byte.|||Tải mô hình từ chính tác giả, một lần, và kiểm từng byte.⟧"""
+
+import hashlib
+import sys
+from pathlib import Path
+
+import httpx
+
+HUB = "https://huggingface.co"
+# ⟦folder: (author/model, version, licence, files with their hashes)|||thư mục: (tác giả/mô hình, phiên bản, giấy phép, tệp kèm mã băm)⟧
+MODELS = {
+    "e5-small": (
+        "intfloat/multilingual-e5-small",
+        "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "MIT",
+        {
+            "onnx/model_qint8_avx512_vnni.onnx": "dd476dd0c2514e9b9be83aeb3853fac0"
+            "763e0bdf4a71645407587d77c48a2d88",
+            "onnx/tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f7"
+            "0fdacdc25bbbd68038369d14ebdf4c39",
+        },
+    ),
+    # ⟦the next two are only for the comparison in Lesson 1.1|||hai mô hình sau chỉ để so ở Bài 1.1⟧
+    "minilm": (
+        "sentence-transformers/all-MiniLM-L6-v2",
+        "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "Apache 2.0",
+        {
+            "onnx/model_qint8_arm64.onnx": "4278337fd0ff3c68bfb6291042cad8ab"
+            "363e1d9fbc43dcb499fe91c871902474",
+            "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611"
+            "b2561a3a27eeab05e5aa30f411572037",
+        },
+    ),
+    "paraphrase": (
+        "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+        "Apache 2.0",
+        {
+            "onnx/model_qint8_arm64.onnx": "783fea82d71a58179b830a4dbd2d5844"
+            "7e640609e98eedf9ffa12622d375a672",
+            "tokenizer.json": "2c3387be76557bd40970cec13153b3bb"
+            "f80407865484b209e655e5e4729076b8",
+        },
+    ),
+}
+
+
+def fetch(url: str, target: Path) -> None:
+    part = target.with_name(target.name + ".part")
+    with httpx.stream("GET", url, follow_redirects=True, timeout=60) as answer:
+        answer.raise_for_status()
+        with part.open("wb") as f:
+            for block in answer.iter_bytes(1 << 20):
+                f.write(block)
+    part.replace(target)
+
+
+def main(names: list[str]) -> int:
+    for name in names or ["e5-small"]:
+        author, version, licence, files = MODELS[name]
+        print(f"{name}: {author}, licence {licence}")
+        folder = Path("model") / name
+        folder.mkdir(parents=True, exist_ok=True)
+        for remote, wanted in files.items():
+            target = folder / f"{'model' if '.onnx' in remote else 'tokenizer'}"
+            target = target.with_suffix(Path(remote).suffix)
+            if not target.exists():
+                fetch(f"{HUB}/{author}/resolve/{version}/{remote}", target)
+            with target.open("rb") as f:
+                good = hashlib.file_digest(f, "sha256").hexdigest() == wanted
+            size = target.stat().st_size / 1e6
+            print(f"  {target.name:<15}{size:6.1f} MB  {'ok' if good else 'WRONG'}")
+            if not good:
+                return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
+`;
+const INDEX = `
+"""⟦All passages as vectors: calculated once, kept in a file.|||Mọi đoạn thành vector: tính một lần, giữ trong một tệp.⟧"""
+
+import hashlib
+import time
+from pathlib import Path
+
+import numpy as np
+
+from data import passages
+
+FILE = Path("index/passages.npz")
+
+
+def fingerprint() -> str:
+    """⟦changes as soon as one letter of one passage changes|||đổi ngay khi một chữ của một đoạn đổi⟧"""
+    texts = "\\0".join(p.full for p in passages())
+    return hashlib.sha256(texts.encode()).hexdigest()
+
+
+def build() -> None:
+    # ⟦only needed here: loading the model takes a moment|||chỉ cần ở đây: nạp mô hình mất một lúc⟧
+    from embed import Embedder
+
+    start = time.perf_counter()
+    vectors = Embedder().passages([p.full for p in passages()])
+    FILE.parent.mkdir(exist_ok=True)
+    np.savez(FILE, vectors=vectors, made_from=fingerprint())
+    seconds = time.perf_counter() - start
+    print(
+        f"{len(vectors)} passages, {vectors.nbytes / 1024:.0f} KB, {seconds:.0f} s"
+    )
+
+
+def load() -> np.ndarray:
+    with np.load(FILE) as file:
+        if str(file["made_from"]) != fingerprint():
+            raise SystemExit("the collection has changed: uv run index.py")
+        return file["vectors"]
+
+
+if __name__ == "__main__":
+    build()
+`;
+const COMPARE = `
+"""⟦Two ways on the same questions: who wins, and could it be chance? (Lab 0.4)|||Hai cách trên cùng bộ câu: ai thắng, và có phải tình cờ? (Lab 0.4)⟧"""
+
+import math
+
+type Places = list[int | None]
+
+
+def compare(a: Places, b: Places, k: int = 5) -> tuple[int, int]:
+    def hit(place: int | None) -> bool:
+        return place is not None and place <= k
+
+    pairs = list(zip(a, b, strict=True))
+    return (
+        sum(hit(x) and not hit(y) for x, y in pairs),
+        sum(hit(y) and not hit(x) for x, y in pairs),
+    )
+
+
+def chance(wins: int, losses: int) -> float:
+    n = wins + losses
+    tail = sum(math.comb(n, k) for k in range(max(wins, losses), n + 1))
+    return min(1.0, 2 * tail / 2**n)
+
+
+def verdict(new: Places, old: Places, k: int = 5) -> str:
+    wins, losses = compare(new, old, k)
+    p = chance(wins, losses)
+    word = "not proven" if p >= 0.05 else ("better" if wins > losses else "worse")
+    return f"wins {wins}, loses {losses}, by chance in {p:.1%}: {word}"
+`;
+const EXPERIMENT = `
+"""⟦One line for each experiment: search all questions of a kind, give the places.|||Mỗi thí nghiệm một dòng: tìm cho mọi câu của một loại, trả về các hạng.⟧"""
+
+from collections.abc import Callable, Sequence
+
+from data import Passage, Question, passages, questions
+from measure import first_hit, order
+
+type Search = Callable[[str], Sequence[float]]
+
+
+def places(
+    search: Search, asked: list[Question], collection: list[Passage] | None = None
+) -> list[int | None]:
+    collection = collection or passages()
+    result = []
+    for question in asked:
+        ranked = [collection[i] for i in order(search(question.text))]
+        result.append(first_hit(ranked, question))
+    return result
+
+
+def both_kinds(search: Search) -> dict[str, list[int | None]]:
+    return {
+        kind: places(search, questions(kind)) for kind in ("normal", "typed badly")
+    }
+`;
+const CACHE = `
+"""⟦Each text is calculated once, until something it depends on changes.|||Mỗi đoạn chữ chỉ tính một lần, tới khi có thứ gì nó phụ thuộc thay đổi.⟧"""
+
+import hashlib
+import sqlite3
+from collections.abc import Callable, Sequence
+
+import numpy as np
+
+type Calculate = Callable[[Sequence[str]], np.ndarray]
+
+
+class Cache:
+    def __init__(self, file: str, recipe: str, calculate: Calculate) -> None:
+        """⟦recipe: model with version, prefix, limit; all except the text|||recipe: mô hình, phiên bản, tiền tố, giới hạn; mọi thứ trừ chữ⟧"""
+        self.db = sqlite3.connect(file)
+        self.db.execute(
+            "CREATE TABLE IF NOT EXISTS vectors (key TEXT PRIMARY KEY, vector BLOB)"
+        )
+        self.recipe = recipe
+        self.calculate = calculate
+        self.calculated = 0
+
+    def key(self, text: str) -> str:
+        return hashlib.sha256(f"{self.recipe}\\0{text}".encode()).hexdigest()
+
+    def get(self, texts: Sequence[str]) -> np.ndarray:
+        keys = [self.key(text) for text in texts]
+        known = {}
+        for key in set(keys):
+            query = "SELECT vector FROM vectors WHERE key = ?"
+            if row := self.db.execute(query, (key,)).fetchone():
+                known[key] = np.frombuffer(row[0], dtype=np.float32)
+        missing = {k: t for k, t in zip(keys, texts, strict=True) if k not in known}
+        self.calculated = len(missing)
+        if missing:
+            new = self.calculate(list(missing.values())).astype(np.float32)
+            known.update(zip(missing, new, strict=True))
+            with self.db:
+                self.db.executemany(
+                    "INSERT OR IGNORE INTO vectors VALUES (?, ?)",
+                    [(key, known[key].tobytes()) for key in missing],
+                )
+        return np.vstack([known[key] for key in keys])
+`;
+const RUNS = `
+"""⟦The place of every question, kept so that later experiments can be compared.|||Hạng của từng câu hỏi, giữ lại để các thí nghiệm sau còn so.⟧"""
+
+import json
+from pathlib import Path
+
+type Result = dict[str, list[int | None]]
+
+
+def save(name: str, result: Result) -> None:
+    Path("runs").mkdir(exist_ok=True)
+    Path(f"runs/{name}.json").write_text(json.dumps(result), encoding="utf-8")
+
+
+def load(name: str) -> Result:
+    return json.loads(Path(f"runs/{name}.json").read_text(encoding="utf-8"))
+`;
+export const PROJECT = `
+[project]
+name = "hoi-sao-mai"
+version = "0.1.0"
+description = "Questions about work, answered from our own documents"
+requires-python = ">=3.13,<3.15"
+dependencies = [
+    "httpx>=0.28,<0.30",
+    "numpy>=2.3",
+    "onnxruntime>=1.24,<1.33",
+    "pypdf>=7.4,<8",
+    "tokenizers>=1.0,<2",
+]
+
+[dependency-groups]
+dev = ["pytest>=9.0", "ruff>=0.17"]
+
+[tool.uv]
+package = false
+exclude-newer = "7 days"
+`;
+export default {
+  'data.py': { bai: '0.3', ma: DATA },
+  'get_model.py': { bai: '0.3', ma: GET_MODEL },
+  'embed.py': { bai: '0.3', ma: EMBED },
+  'index.py': { bai: '0.3', ma: INDEX },
+  'ask.py': { bai: '0.2', ma: ASK },
+  'keyword_search.py': { bai: '0.4', ma: KEYWORD },
+  'measure.py': { bai: '0.4', ma: MEASURE },
+  'compare.py': { bai: '0.4', ma: COMPARE },
+  'experiment.py': { bai: '1.1', ma: EXPERIMENT },
+  'vector_cache.py': { bai: '1.4', ma: CACHE },
+  'runs.py': { bai: '1.5', ma: RUNS },
+};

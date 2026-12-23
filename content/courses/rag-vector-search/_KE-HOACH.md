@@ -1,0 +1,34 @@
+# Khoá RAG: kế hoạch và cách làm
+
+Kế hoạch đầy đủ, bảng ranh giới với khoá khác và lý do chọn dữ liệu: `~/Documents/Skydive/KHOA-RAG-ke-hoach.md` (duyệt 23/12/2026). Tệp này giữ phần cần khi mở mã.
+
+## Luật
+
+- Không có output viết tay. Khối `chay` chạy thật trong thư mục dự án `hoi-sao-mai`, kết quả ở `_ket-qua.json`. Con số trong câu chữ lấy bằng `lay(id, /mẫu/)` khi có thể.
+- Chạy lại: `RAG_BO=<thư mục có data/ model/ index/ pyproject.toml> node content/courses/rag-vector-search/_chay.mjs --py <python 3.14> [--xem]`, có `uv` trong PATH. Môi trường đã dùng: Python 3.14.11, onnxruntime 1.32.0, tokenizers 1.0.0.
+- Kiểm: `node content/courses/rag-vector-search/_kiem.mjs --py <python> --link`, `node scripts/course-content-check.mjs content/courses/rag-vector-search.mjs`.
+- Mã dùng lại qua nhiều bài nằm ở `_ma.mjs`; khối ghi `co: ['embed.py']` thì bài tự nhắc tệp đó ở bài nào.
+- Dữ liệu: nguồn ở `_du-lieu/` (`luat/`, `noi-quy/`, `cau-hoi.txt`). `tao_kho.py` và `tao_cau_hoi.py` dựng ra; `dong-goi.sh` đóng thành `frontend/public/tai-lieu/rag-hoi-sao-mai-v1.zip`. Đổi dữ liệu là phải: dựng lại, `python index.py`, chạy lại mọi khối, đóng gói lại, và nếu đã lên web thì tăng số bản của tệp zip.
+- Câu trả lời của mô hình là câu THẬT, ghi bằng `_du-lieu/ghi_cau.py` qua `claude -p` (gói của máy, không khoá trả tiền), mặc định Haiku 5.5. Trần 640 lượt cho cả khoá, mỗi đợt tối đa 150. Đã dùng: xem số khoá trong `_du-lieu/answers.json`.
+
+## Bộ câu hỏi
+
+82 câu gốc, 132 dòng: 64 để tập (`questions.csv`), 68 để khoá (`locked.csv`). Mỗi phần có 28 câu thường, 16 cách gõ ẩu của các câu đó, 4 câu theo quyền, 7 câu không có trong kho; theo ngày: 9 và 13.
+- Mỗi câu có **ngày hỏi**; đáp án về luật đúng vào ngày đó. Mỗi câu có đáp án kèm **bằng chứng**: chữ nguyên văn mà chỉ đoạn đúng mới có (`tao_cau_hoi.py` kiểm). Nhờ bằng chứng mà Chương 2 chấm được mọi cách cắt đoạn.
+- Chia theo CÂU GỐC. Câu gần giống nhau phải chung số gốc: chương trình dừng nếu hai câu ở hai phần giống nhau từ 0,8 (so chữ, bỏ dấu).
+- 14 trên 59 câu khoá có nguồn cần một đoạn mà phần tập cũng cần (câu khác, cùng quy định). Chấp nhận, và bài 0.4 nói ra.
+- Phần khoá chỉ đo ba lần (sau Chương 2, sau Chương 6, cuối khoá) và chỉ in con số. Khi soạn cũng không chỉnh gì theo nó.
+- 23/12/2026, trước khi có luật này, người soạn đã chạy thử một lần trên cả hai phần khi chọn dữ liệu và thấy các câu hỏng của phần khoá. Từ đó phần khoá chỉ đổi để sửa lỗi người soát chỉ ra (ngày, đáp án, cặp trùng) và thêm câu theo ngày; không chỉnh cách tìm theo nó.
+- Báo cáo theo từng loại câu, kèm số câu và khoảng Wilson; so hai cách bằng thắng thua trên cùng câu và phép thử dấu. Dưới 5% mới nói "tốt hơn".
+
+## Tiến độ
+
+| Phần | Trạng thái |
+|---|---|
+| Dữ liệu, bộ câu hỏi, Mục 0 | xong 23/12/2026, đã sửa theo lượt soát thứ nhất |
+| Chương 1, 2 | đang soạn |
+| Chương 3 tới 12, Code Lab, đề cuối khoá | chưa |
+
+## Chưa kiểm
+
+Windows, máy 8 GB, laptop Intel cũ chỉ có AVX2 (mô hình 8 bit có thể cho số cuối khác). Chữ luật: đã đối chiếu, xem `_du-lieu/DOC-TRUOC.md`. Luật ban hành sau 23/12/2026 thì chưa có: mỗi lần nâng bản zip phải xem lại.

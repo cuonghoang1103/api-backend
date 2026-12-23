@@ -943,5 +943,103 @@
    "$ python3 collect.py\n[{'city': 'Hà Nội', 'file': 'hn.jsonl'}, {'city': 'HCM', 'file': 'hcm.jsonl'}]\nhn.jsonl line 2: Expecting value\nhn.jsonl line 4: not an object\nTrue",
    "$ python3 collect.py\n[{'city': 'Hà Nội', 'file': 'hn.jsonl'}, {'city': 'HCM', 'file': 'hcm.jsonl'}]\nhn.jsonl line 2: Expecting value\nhn.jsonl line 4: not an object\nTrue"
   ]
+ },
+ "5-7-split": {
+  "bam": "7eca01b5b849c1",
+  "ra": [
+   "$ python3 naive.py\nsplit : ['007', '\"Hoa', ' Lê Thị\"', '\"call first', ' then ring\"', '135000']\ncsv   : ['code', 'customer', 'note', 'amount']\ncsv   : ['007', 'Hoa, Lê Thị', 'call first, then ring', '135000']\ncsv   : ['008', 'An', 'two\\nfloors up', '45000']",
+   "$ python3 naive.py\nsplit : ['007', '\"Hoa', ' Lê Thị\"', '\"call first', ' then ring\"', '135000']\ncsv   : ['code', 'customer', 'note', 'amount']\ncsv   : ['007', 'Hoa, Lê Thị', 'call first, then ring', '135000']\ncsv   : ['008', 'An', 'two\\nfloors up', '45000']"
+  ]
+ },
+ "5-7-dict": {
+  "bam": "7786940f2ac7d2",
+  "ra": [
+   "$ python3 read.py\nwrong: ['\\ufeffcode;customer;amount']\n{'code': '007', 'customer': 'Hoa', 'amount': '135000'}\n{'code': '008', 'customer': 'An', 'amount': '45000'}",
+   "$ python3 read.py\nwrong: ['\\ufeffcode;customer;amount']\n{'code': '007', 'customer': 'Hoa', 'amount': '135000'}\n{'code': '008', 'customer': 'An', 'amount': '45000'}"
+  ]
+ },
+ "5-7-ghi": {
+  "bam": "85c5c46bfb7efe",
+  "ra": [
+   "$ python3 write.py\ncode,customer,amount\n007,\"Hoa, Lê Thị\",135000\n008,An,45000",
+   "$ python3 write.py\ncode,customer,amount\n007,\"Hoa, Lê Thị\",135000\n008,An,45000"
+  ]
+ },
+ "5-7-doc": {
+  "bam": "1ac141c504939f",
+  "ra": [
+   "$ python3 make.py\n$ python3 read_xlsx.py\n['Dec', 'Nov']\n('Code', 'Customer', 'Day', 'Amount')\n('007', 'Hoa', datetime.datetime(2026, 12, 23, 0, 0), 135000)\n(8, 'An', datetime.datetime(2026, 12, 24, 0, 0), 45000)\n(None, None, 'Total', None)\nsize: 4 x 4 | A2: 007",
+   "$ python3 make.py\n$ python3 read_xlsx.py\n['Dec', 'Nov']\n('Code', 'Customer', 'Day', 'Amount')\n('007', 'Hoa', datetime.datetime(2026, 12, 23, 0, 0), 135000)\n(8, 'An', datetime.datetime(2026, 12, 24, 0, 0), 45000)\n(None, None, 'Total', None)\nsize: 4 x 4 | A2: 007"
+  ]
+ },
+ "5-7-ghi-xlsx": {
+  "bam": "b86926714ba82a",
+  "ra": [
+   "$ python3 report.py\n007 135000 #,##0 =SUM(C2:C3)",
+   "$ python3 report.py\n007 135000 #,##0 =SUM(C2:C3)"
+  ]
+ },
+ "5-7-chung": {
+  "bam": "f308476893016e",
+  "ra": [
+   "$ python3 make.py\n$ python3 tables.py\n[{'code': '007', 'amount': '135000'}]\n[{'code': '007', 'amount': '135000', 'day': '2026-12-23'}]",
+   "$ python3 make.py\n$ python3 tables.py\n[{'code': '007', 'amount': '135000'}]\n[{'code': '007', 'amount': '135000', 'day': '2026-12-23'}]"
+  ]
+ },
+ "5-7-chen": {
+  "bam": "6c3beb63163e3e",
+  "ra": [
+   "$ python3 inject.py\nwritten directly: f\nas text         : s\n'=HYPERLINK( | Lan",
+   "$ python3 inject.py\nwritten directly: f\nas text         : s\n'=HYPERLINK( | Lan"
+  ]
+ },
+ "5-7-lab": {
+  "bam": "f24afd0a817fb6",
+  "ra": [
+   "$ python3 make_data.py\n$ python3 merge.py\ntotal: 200,000\n['branch', 'code', 'customer', 'amount'] s\n['dn', '003', '=1+1', 20000] s\n['hn', '007', 'Hoa', 135000] s\n['hn', '010', 'An', 45000] s",
+   "$ python3 make_data.py\n$ python3 merge.py\ntotal: 200,000\n['branch', 'code', 'customer', 'amount'] s\n['dn', '003', '=1+1', 20000] s\n['hn', '007', 'Hoa', 135000] s\n['hn', '010', 'An', 45000] s"
+  ]
+ },
+ "5-8-ky-tu": {
+  "bam": "9c2a8066601ced",
+  "ra": [
+   "$ python3 letters.py\nFalse 'SM-001\\xa0' -> 'SM-001'\nFalse 'SM-\\u200b002' -> 'SM-002'\nFalse '  Hue\\u0302\\u0301 \\n' -> 'Huế'",
+   "$ python3 letters.py\nFalse 'SM-001\\xa0' -> 'SM-001'\nFalse 'SM-\\u200b002' -> 'SM-002'\nFalse '  Hue\\u0302\\u0301 \\n' -> 'Huế'"
+  ]
+ },
+ "5-8-so": {
+  "bam": "a13759149e0109",
+  "ra": [
+   "$ python3 numbers_vn.py\n 1.234,5 vi: 1234.5\n 1.234,5 en: refused\n 1,234.5 vi: refused\n 1,234.5 en: 1234.5\n   1.234 vi: 1234.0\n   1.234 en: 1.234\n    12,5 vi: 12.5\n    12,5 en: refused",
+   "$ python3 numbers_vn.py\n 1.234,5 vi: 1234.5\n 1.234,5 en: refused\n 1,234.5 vi: refused\n 1,234.5 en: 1234.5\n   1.234 vi: 1234.0\n   1.234 en: 1.234\n    12,5 vi: 12.5\n    12,5 en: refused"
+  ]
+ },
+ "5-8-ngay": {
+  "bam": "9063b321685a0b",
+  "ra": [
+   "$ python3 dates.py\n03/12/2026 -> 2026-12-03\n4/12/26 -> 2026-12-04\n46360 -> 2026-12-04\n2026-12-05 -> 2026-12-05\n03/04/2026 and 25/04/2026 -> day first\n03/04/2026 and 04/28/2026 -> month first\n03/04/2026 and 05/06/2026 -> unclear, ask",
+   "$ python3 dates.py\n03/12/2026 -> 2026-12-03\n4/12/26 -> 2026-12-04\n46360 -> 2026-12-04\n2026-12-05 -> 2026-12-05\n03/04/2026 and 25/04/2026 -> day first\n03/04/2026 and 04/28/2026 -> month first\n03/04/2026 and 05/06/2026 -> unclear, ask"
+  ]
+ },
+ "5-8-cau-truc": {
+  "bam": "603bfe579a9b3b",
+  "ra": [
+   "$ python3 structure.py\nheader in row 3 {'branch': 0, 'code': 1, 'day': 2, 'amount': 3}\nHN 1 | SM-001 | 135.000\nHN 1 | SM-002 | 1,250,000\nTotal |  | 1.385.000",
+   "$ python3 structure.py\nheader in row 3 {'branch': 0, 'code': 1, 'day': 2, 'amount': 3}\nHN 1 | SM-001 | 135.000\nHN 1 | SM-002 | 1,250,000\nTotal |  | 1.385.000"
+  ]
+ },
+ "5-8-dem": {
+  "bam": "a74ebf6958f571",
+  "ra": [
+   "$ python3 piles.py\n5 rows: 2 good, 1 bad, {'empty': 1, 'total row': 1}\nbad: [(2, 'amount', 'SM-002', 'see mail')]\nour total: 180000 | total in the file: 180000 | equal: True",
+   "$ python3 piles.py\n5 rows: 2 good, 1 bad, {'empty': 1, 'total row': 1}\nbad: [(2, 'amount', 'SM-002', 'see mail')]\nour total: 180000 | total in the file: 180000 | equal: True"
+  ]
+ },
+ "5-8-lab": {
+  "bam": "0fba954720dfd0",
+  "ra": [
+   "$ python3 sheet.py\nHN 1 SM-001 2026-12-03 135000\nHN 1 SM-002 2026-12-04 1250000\nHN 1 SM-003 2026-12-04 45000\n[(7, 'amount', 'SM-004'), (8, 'duplicate', 'SM-001'), (9, 'day', 'SM-5')] skipped: 2\ntotal: 1430000",
+   "$ python3 sheet.py\nHN 1 SM-001 2026-12-03 135000\nHN 1 SM-002 2026-12-04 1250000\nHN 1 SM-003 2026-12-04 45000\n[(7, 'amount', 'SM-004'), (8, 'duplicate', 'SM-001'), (9, 'day', 'SM-5')] skipped: 2\ntotal: 1430000"
+  ]
  }
 }

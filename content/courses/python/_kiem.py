@@ -8,8 +8,8 @@ NUT = {"JoinedStr": "0.2", "Call": "0.2", "If": "0.2", "FunctionDef": "0.3", "Fo
        "NamedExpr": "9.9", "AsyncFunctionDef": "9.1", "Await": "9.1"}
 GOI = {"enumerate": "1.4", "zip": "1.4", "reversed": "1.4", "any": "1.4", "all": "1.4", "max": "1.4", "min": "1.4", "isinstance": "1.1", "round": "1.1", "open": "2.4", "iter": "3.4", "next": "3.3",
        "setattr": "4.3", "getattr": "9.9", "map": "9.9", "filter": "9.9", "super": "4.2", "setdefault": "3.2", "sorted": "0.3", "eval": "0.3", "deepcopy": "3.1", "splitlines": "1.5"}
-NAP = {"re": "5.6", "collections": "2.3", "itertools": "3.4", "dataclasses": "4.3", "pydantic": "4.5", "typing": "4.4", "abc": "4.2", "functools": "9.9", "asyncio": "9.1", "argparse": "6.5",
-       "json": "5.3", "csv": "2.3", "logging": "5.5", "pathlib": "5.3", "os": "5.2", "tempfile": "5.2", "contextlib": "5.2", "httpx": "8.1", "pytest": "7.1", "openpyxl": "5.7", "numpy": "10.1", "pandas": "10.2", "sqlite3": "10.5"}
+NAP = {"re": "5.6", "collections": "2.3", "itertools": "3.4", "dataclasses": "4.3", "pydantic": "4.5", "typing": "4.4", "abc": "4.2", "functools": "9.9", "asyncio": "9.1", "argparse": "6.5", "openpyxl": "5.7",
+       "json": "5.3", "csv": "2.3", "logging": "5.5", "pathlib": "5.3", "os": "5.2", "tempfile": "5.2", "contextlib": "5.2", "httpx": "8.1", "pytest": "7.1", "numpy": "10.1", "pandas": "10.2", "sqlite3": "10.5"}
 # (id khối, thứ) được phép, kèm lý do
 CHO = {("0-1-phien-ban", "Call"): "mới chỉ chạy tệp có sẵn để xem phiên bản", ("0-1-venv", "Call"): "như trên",
        ("0-3-khac", "eval"): "có ô giải thích ngay dưới", ("2-1-sai", "eval"): "như 0.3"}

@@ -18,7 +18,7 @@ const thu = new URL('./', import.meta.url);
 const loi = []; const bao = (...x) => loi.push(x.join(' · '));
 const VI = /[ăâđêôơưàáạảãèéẹẻẽìíịỉĩòóọỏõùúụủũỳýỵỷỹấầẩẫậắằẳẵặếềểễệốồổỗộớờởỡợứừửữự]/i;
 
-for (const f of fs.readdirSync(thu).filter((x) => /^s\d\d-.*\.mjs$/.test(x))) {
+for (const f of fs.readdirSync(thu).filter((x) => /^s\d\d.*\.mjs$/.test(x))) {
   const src = fs.readFileSync(new URL(f, thu), 'utf8');
   const cay = ts.createSourceFile(f, src, ts.ScriptTarget.Latest, true);
   const dong = (n) => `${f}:${cay.getLineAndCharacterOfPosition(n.getStart()).line + 1}`;

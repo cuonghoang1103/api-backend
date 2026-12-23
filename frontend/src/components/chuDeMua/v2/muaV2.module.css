@@ -4,10 +4,6 @@
 /* Tuyết rơi: canvas trôi bằng transform, bước 20 lần/giây */
 .roi canvas { position: absolute; top: 0; will-change: transform; }
 
-/* Dây đèn dưới thanh trên: một dải nền đứng yên và ba dải sáng nháy lệch pha, đều là ảnh vẽ sẵn (dayDen.ts) */
-.dayDen { position: absolute; left: 0; right: 0; bottom: -7px; height: 28px; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
-.den { position: absolute; left: 0; right: 0; top: 0; display: block; background-repeat: repeat-x; background-position: 50% 0; }
-/* Ba dải sáng nháy bằng lib/chuDeMua/nhayDeu.ts */
 
 /* Hoạt ảnh đặt trên khối HTML bọc ngoài, KHÔNG đặt trên <svg>: Chrome không đưa hoạt ảnh của <svg> lên luồng hợp thành, và chỉ một
    hoạt ảnh như vậy là cả trang phải dựng khung liên tục, kéo mọi hoạt ảnh khác theo (đo 24/12/2026: 1,5% → 15,6% luồng chính). */

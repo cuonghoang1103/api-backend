@@ -1,5 +1,5 @@
 /**
- * Nháy đều cho dây đèn và sao: MỘT hẹn giờ 1,2 giây đổi độ sáng của mọi dải cùng lúc.
+ * Nháy đều cho sao sau tiêu đề trang chủ: MỘT hẹn giờ 1,2 giây đổi độ sáng của mọi dải cùng lúc.
  * Trước đó mỗi dải một hoạt ảnh CSS `steps(1)`: Chrome tính lại kiểu 15 lần một giây cho chúng dù mắt chỉ thấy đổi vài lần (đo 24/12/2026: tốn 0,5% luồng chính).
  * Dừng khi tab ẩn. Người dùng đặt giảm chuyển động thì nơi gọi không gọi.
  */

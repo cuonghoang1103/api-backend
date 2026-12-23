@@ -5,6 +5,20 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — CuongMini — mặt lúc nghỉ "đáng sợ": mắt tròn sáng, miệng cười suốt (MATNGHI2412)
+- **Triệu chứng:** chủ web xem trên web thật, chê con robot đứng yên nhìn chằm chằm và cười trông đáng sợ; bản trước dễ thương hơn.
+- **Nguyên nhân:** `hinhRobot.tsx › Mat` đổi sang mắt chấm tròn có đốm sáng, miệng cười vẽ rõ, màu xanh sáng trên nền tối; mặt đó hiện suốt mà gần như không cử động.
+- **Cách sửa:** mắt nửa vầng mí mềm, màu dịu, lúc nghỉ không có miệng; đứng yên thì chớp, liếc, cúi nhìn, nhắm mắt thở (`dieuKhienRobot.ts › chonMat`). Đổi kiểu mắt bằng một chữ ở `MAT_DANG_DUNG`.
+- **Ảnh hưởng:** mọi trang có robot, trong lượt 19.
+- **Bài học:** mặt hiện 95% thời gian là mặt lúc nghỉ, phải cho chủ web xem đúng mặt đó ở đúng cỡ trước, không chỉ xem bảng biểu cảm.
+
+### 24/12/2026 — Mùa đông — dây đèn ở thanh menu che chữ, bỏ hẳn (BODEN2412)
+- **Triệu chứng:** đèn chồng lên đáy các mục menu và nút, rối mắt; gắn chặt vào thanh rồi vẫn che chữ.
+- **Nguyên nhân:** thanh menu cao 64 px đã kín chữ và nút, không có chỗ trống nào cho đồ trang trí.
+- **Cách sửa:** gỡ `DayDen`, `dayDen.ts`, CSS và phần vẽ đèn ở giao diện cũ (`veMua.ts`). Còn vạch màu 2 px ở mép dưới thanh.
+- **Ảnh hưởng:** mọi trang ở chủ đề Noel.
+- **Bài học:** không treo đồ trang trí lên thanh điều hướng.
+
 ### 24/12/2026 — CuongMini — con ở góc màn hình trông như đứng hình, chỉ mở khung chat mới sống (ROBOTNGOAI2412)
 - **Triệu chứng:** chủ web để trang yên vẫn thấy robot "mắt to mãi, rất xấu", không ngủ, không làm gì.
 - **Nguyên nhân:** việc lúc rảnh cách nhau 18 tới 40 giây, trò tuyết 50 tới 90 giây, mỗi thứ một lịch riêng; bản vẽ lại hôm trước bỏ mất giấc ngủ; máy bật giảm chuyển động thì đứng hẳn. Kiểm trên web thật: 85 giây chỉ có 4 việc ngắn trên hình cao 46 px.

@@ -9,6 +9,7 @@
  * glyph cho chữ Việt, nên chữ có dấu ra ô vuông mà KHÔNG có lỗi nào. Dự án đã
  * nhúng sẵn Noto Sans (bản OFL, có dấu) cho CV Builder; dùng lại đúng font đó.
  */
+import { khoiThe, RE_THE } from '../utils/chuTuyenTinh.js';
 import { Buffer } from 'node:buffer';
 
 export type Khoi =
@@ -23,7 +24,7 @@ export type Khoi =
 function chuThuan(html: string): string {
   return html
     .replace(/<br\s*\/?>/gi, '\n')
-    .replace(/<[^>]+>/g, '')
+    .replace(RE_THE, '')
     .replace(/&nbsp;/g, ' ')
     .replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<')
@@ -43,20 +44,19 @@ function chuThuan(html: string): string {
  */
 export function bocKhoi(html: string): Khoi[] {
   const ra: Khoi[] = [];
-  const re = /<(h[1-3]|p|ul|ol|blockquote|pre)\b[^>]*>([\s\S]*?)<\/\1>|<hr\s*\/?>/gi;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(html)) !== null) {
-    const the = (m[1] ?? 'hr').toLowerCase();
-    const trong = m[2] ?? '';
-    if (the === 'hr') { ra.push({ loai: 'ngan-cach' }); continue; }
+  const vach = [...html.matchAll(/<hr\s{0,20}\/?>/gi)].map((m) => m.index); let v = 0;
+  const themVach = (toi: number) => { while (v < vach.length && vach[v] < toi) { ra.push({ loai: 'ngan-cach' }); v++; } };
+  for (const m of khoiThe(html, ['h1', 'h2', 'h3', 'p', 'ul', 'ol', 'blockquote', 'pre'])) {
+    themVach(m.dau); while (v < vach.length && vach[v] < m.cuoi) v++; // vạch nằm trong một khối thì không tính riêng
+    const the = m.ten; const trong = m.trong;
     if (the === 'h1' || the === 'h2' || the === 'h3') {
       const chu = chuThuan(trong);
       if (chu) ra.push({ loai: 'tieu-de', muc: Number(the[1]) as 1 | 2 | 3, chu });
       continue;
     }
     if (the === 'ul' || the === 'ol') {
-      const muc = [...trong.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)]
-        .map((x) => chuThuan(x[1] ?? ''))
+      const muc = [...khoiThe(trong, ['li'])]
+        .map((x) => chuThuan(x.trong))
         .filter(Boolean);
       if (muc.length) ra.push({ loai: 'gach-dau-dong', cac: muc, danhSo: the === 'ol' });
       continue;
@@ -71,19 +71,20 @@ export function bocKhoi(html: string): Khoi[] {
        * `chuThuan` gộp khoảng trắng nên không dùng được ở đây. Mất thụt lề là
        * mất luôn nghĩa của đoạn mã. */
       const chu = trong
-        .replace(/<\/?code[^>]*>/gi, '')
-        .replace(/<[^>]+>/g, '')
+        .replace(/<\/?code[^<>]*>/gi, '')
+        .replace(RE_THE, '')
         .replace(/&nbsp;/g, ' ')
         .replace(/&amp;/g, '&')
         .replace(/&lt;/g, '<')
         .replace(/&gt;/g, '>')
-        .replace(/^\n+|\n+$/g, '');
+        .replace(/^\n+/, '').replace(/(?<!\n)\n+$/, '');
       if (chu) ra.push({ loai: 'ma', chu });
       continue;
     }
     const chu = chuThuan(trong);
     if (chu) ra.push({ loai: 'doan', chu });
   }
+  themVach(Infinity);
   return ra;
 }
 
@@ -215,6 +216,6 @@ export function tenFileAnToan(tieuDe: string, duoi: string): string {
     .replace(/^[.-]+/, '')
     .replace(/-{2,}/g, '-')
     .slice(0, 80)
-    .replace(/-+$/, '') || 'ghi-chu';
+    .replace(/(?<!-)-+$/, '') || 'ghi-chu';
   return `${sach}.${duoi}`;
 }

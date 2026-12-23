@@ -24,12 +24,17 @@ export { reservedIn } from './reserved';
 
 export interface SqlMeta { dialect?: Dialect; layout?: Record<string, [number, number]>; direction?: 'LR' | 'TB' }
 
-const META_RE = /\n?[ \t]*--[ \t]*ctw:meta[ \t]+(\{[^\n]*\})[ \t]*\s*$/;
+const META_RE = /^--[ \t]*ctw:meta[ \t]+(\{[^\n]*\})\s*$/;
 
 /** Tách dòng `-- ctw:meta {…}` ở cuối nguồn. */
 export function splitMeta(source: string): { sql: string; meta: SqlMeta } {
   const s = String(source ?? '');
-  const m = META_RE.exec(s);
+  // Tìm dấu cuối cùng rồi mới dò: tệp SQL dài tới 200.000 ký tự.
+  const dau = s.lastIndexOf('ctw:meta');
+  let tu = dau < 0 ? -1 : s.lastIndexOf('--', dau);
+  const m = tu < 0 ? null : META_RE.exec(s.slice(tu));
+  while (tu > 0 && (s[tu - 1] === ' ' || s[tu - 1] === '\t')) tu--;
+  if (s[tu - 1] === '\n') tu--;
   if (!m) return { sql: s, meta: {} };
   try {
     const raw = JSON.parse(m[1]) as Record<string, unknown>;
@@ -43,7 +48,8 @@ export function splitMeta(source: string): { sql: string; meta: SqlMeta } {
       }
       if (Object.keys(out).length) meta.layout = out;
     }
-    return { sql: s.slice(0, m.index).replace(/\s+$/, '\n'), meta };
+    const dauSql = s.slice(0, tu); const gon = dauSql.trimEnd();
+    return { sql: gon.length === dauSql.length ? gon : `${gon}\n`, meta };
   } catch {
     return { sql: s, meta: {} };
   }
@@ -51,7 +57,7 @@ export function splitMeta(source: string): { sql: string; meta: SqlMeta } {
 
 /** Ghép SQL + meta (bỏ dòng meta nếu rỗng). */
 export function joinMeta(sql: string, meta: SqlMeta): string {
-  const body = splitMeta(sql).sql.replace(/\s+$/, '');
+  const body = splitMeta(sql).sql.trimEnd();
   const clean: SqlMeta = {};
   if (meta.dialect) clean.dialect = meta.dialect;
   if (meta.direction) clean.direction = meta.direction;

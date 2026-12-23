@@ -400,18 +400,18 @@ export function lamSachTraLoiGiau(s: string): { than: string; goiY: string[] } {
     for (const d of m[1].split('\n')) {
       // Chip là chữ trơn: bỏ cú pháp (`…`, **…**, {漢字|かな} ⇒ 漢字).
       const g = d.replace(/^\s*(?:[-*•]|\d+[.)])\s*/, '').replace(/^["“]|["”]$/g, '').replace(/\*\*|`|==/g, '')
-        .replace(/\{([^|}]+)\|[^}]+\}/g, '$1').trim();
+        .replace(/\{([^{|}]+)\|[^{}]+\}/g, '$1').trim();
       if (g.length >= 2 && g.length <= 60 && !goiY.includes(g)) goiY.push(g);
       if (goiY.length >= 3) break;
     }
   }
   t = t
     .replace(/^[ \t]*```[^\n]*$/gm, '')
-    .replace(/<\/?[a-z][^>\n]*>/gi, '')
+    .replace(/<\/?[a-z][^<>\n]*>/gi, '')
     .replace(/^#[ \t]+/gm, '## ')
     .replace(/^#{4,6}[ \t]+/gm, '### ')
     .replace(/^([ \t]*)[*•][ \t]+/gm, '$1- ')
-    .replace(/[ \t]+$/gm, '')
+    .replace(/(?<![ \t])[ \t]+$/gm, '')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
   if (t.length > TRA_LOI_TOI_DA) t = `${t.slice(0, TRA_LOI_TOI_DA).replace(/\n[^\n]*$/, '')}\n\n…`;

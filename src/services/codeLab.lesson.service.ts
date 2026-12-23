@@ -241,12 +241,12 @@ function plainText(html: string): string {
   return html
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/(p|li|h[1-6]|tr|pre)>/gi, '\n')
-    .replace(/<[^>]+>/g, ' ')
+    .replace(/<[^<>]+>/g, ' ')
     .replace(RE_THUC_THE, motThucThe)
     .replace(/[ \t]+/g, ' ')
     // Thẻ đóng biến thành dấu cách, nên `<strong>JavaBean</strong>.` ra
     // "JavaBean ." — dán lại cho câu đọc như câu, vì đây là chữ model đọc.
-    .replace(/ +([.,;:!?)\]])/g, '$1')
+    .replace(/(?<! ) +([.,;:!?)\]])/g, '$1')
     .replace(/([([]) +/g, '$1')
     .replace(/\n{3,}/g, '\n\n')
     .trim();

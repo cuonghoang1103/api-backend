@@ -40,7 +40,7 @@ const decodeXml = (s: string) => s
 
 function attrs(tag: string): Record<string, string> {
   const out: Record<string, string> = {};
-  for (const m of tag.matchAll(/([\w:.-]+)\s*=\s*("([^"]*)"|'([^']*)')/g)) out[m[1]] = decodeXml(m[3] ?? m[4] ?? '');
+  for (const m of tag.matchAll(/(?<![\w:.-])([\w:.-]+)\s*=\s*("([^"]*)"|'([^']*)')/g)) out[m[1]] = decodeXml(m[3] ?? m[4] ?? '');
   return out;
 }
 
@@ -60,7 +60,7 @@ function inflate(payload: string): string | null {
 /** Nhãn draw.io thường là HTML ⇒ chữ thuần nhiều dòng. */
 export function cleanLabel(v: string | undefined): string {
   if (!v) return '';
-  let t = v.replace(/<br\s*\/?>|<\/p\s*>|<\/div\s*>/gi, '\n').replace(/<[^>]+>/g, '');
+  let t = v.replace(/<br\s*\/?>|<\/p\s*>|<\/div\s*>/gi, '\n').replace(/<[^<>]+>/g, '');
   t = decodeXml(t).replace(/\u00a0/g, ' ');
   return t.split('\n').map((l) => l.replace(/[ \t]+/g, ' ').trim()).filter(Boolean).join('\n').trim();
 }
@@ -138,7 +138,7 @@ export function loadMxfile(input: Buffer | string): string {
 export function parseDrawio(input: Buffer | string): IrPage[] {
   const xml = loadMxfile(input);
   const pages: Array<{ name: string; model: string }> = [];
-  const diagRe = /<diagram\b([^>]*)>([\s\S]*?)<\/diagram>/g;
+  const diagRe = /<diagram\b([^<>]*)>([\s\S]*?)<\/diagram>/g;
   let any = false;
   for (const m of xml.matchAll(diagRe)) {
     any = true;
@@ -160,7 +160,7 @@ export function parseDrawio(input: Buffer | string): IrPage[] {
 function parseModel(name: string, model: string): IrPage {
   const cells: Array<{ id: string; a: Record<string, string>; value: string; geom: Record<string, string>; relative: boolean; offset: [number, number] }> = [];
   // <object …><mxCell …>…</mxCell></object>  hoặc  <mxCell …/> / <mxCell …>…</mxCell>
-  const re = /<(object|UserObject)\b([^>]*)>([\s\S]*?)<\/\1>|<mxCell\b([^>]*?)(?:\/>|>([\s\S]*?)<\/mxCell>)/g;
+  const re = /<(object|UserObject)\b([^<>]*)>([\s\S]*?)<\/\1>|<mxCell\b([^<>]*?)(?:\/>|>([\s\S]*?)<\/mxCell>)/g;
   for (const m of model.matchAll(re)) {
     if (cells.length > MAX_CELLS) throw new ImportError(`Too many shapes on page "${name}" (max ${MAX_CELLS})`);
     let a: Record<string, string>;
@@ -184,7 +184,7 @@ function parseModel(name: string, model: string): IrPage {
     if (!id) continue;
     const g = /<mxGeometry\b([^>]*?)(?:\/>|>([\s\S]*?)<\/mxGeometry>)/.exec(inner);
     const geom = g ? attrs(g[1]) : {};
-    const off = g?.[2] ? /<mxPoint\b([^>]*as="offset"[^>]*)\/?>/.exec(g[2]) : null;
+    const off = g?.[2] ? /<mxPoint\b([^<>]*as="offset"[^<>]*)\/?>/.exec(g[2]) : null;
     const oa = off ? attrs(off[1]) : {};
     cells.push({ id, a, value, geom, relative: geom.relative === '1', offset: [Number(oa.x ?? 0), Number(oa.y ?? 0)] });
   }
@@ -353,10 +353,23 @@ export function excalidrawToIr(json: string | unknown): IrPage {
 
 // ─── Mermaid / Markdown ──────────────────────────────────────────
 
+/** Các khối ```mermaid … ``` trong một tệp Markdown. */
+function khoiMermaid(src: string): string[] {
+  const ra: string[] = [];
+  const mo = /(?<!`)`{3,}[^\S\n]*mermaid[^\n]{0,200}\n/gi;
+  for (let m = mo.exec(src); m; m = mo.exec(src)) {
+    const dong = src.indexOf('```', mo.lastIndex);
+    if (dong < 0) break;
+    ra.push(src.slice(mo.lastIndex, dong).trim());
+    mo.lastIndex = dong + 3;
+  }
+  return ra;
+}
+
 /** .mmd ⇒ nguyên văn; .md ⇒ khối ```mermaid đầu tiên (hoặc mọi khối, chọn theo `index`). */
 export function extractMermaid(text: string, index = 0): { mermaid: string; blocks: number } {
   const src = String(text ?? '').replace(/^\uFEFF/, '');
-  const blocks = [...src.matchAll(/```+\s*mermaid[^\n]*\n([\s\S]*?)```+/gi)].map((m) => m[1].trim());
+  const blocks = khoiMermaid(src);
   if (blocks.length) return { mermaid: blocks[Math.min(index, blocks.length - 1)], blocks: blocks.length };
   if (!mermaidKind(src)) throw new ImportError('No Mermaid diagram found — the file should start with a diagram keyword (flowchart, sequenceDiagram, erDiagram…) or contain a ```mermaid block');
   return { mermaid: src.trim(), blocks: 1 };
@@ -379,9 +392,9 @@ export function importFile(input: { fileName: string; content: string; base64?: 
   const title = input.fileName.replace(/^.*\//, '').replace(/\.(drawio|xml|excalidraw|json|mmd|mermaid|md|png|svg|sql|ddl|puml|plantuml|pu|iuml|wsd)(\.(xml|png|svg))?$/i, '').replace(/[_-]+/g, ' ').trim().slice(0, 180) || 'Imported diagram';
   // dm5 G2 (B18): .puml ⇒ sơ đồ PlantUML (nguồn nguyên văn; SVG vẽ ở máy render tự host). Trước đây tệp này rơi xuống nhánh
   // Mermaid và thành một "Mermaid" rác loại OTHER.
-  if (PLANTUML_EXT.test(name) || /^\s*@start(uml|mindmap|gantt|salt|json|yaml)\b/m.test(buf.toString('utf8', 0, 4000))) {
+  if (PLANTUML_EXT.test(name) || /^[^\S\n]*@start(uml|mindmap|gantt|salt|json|yaml)\b/m.test(buf.toString('utf8', 0, 4000))) {
     const src = buf.toString('utf8').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
-    const blocks = src.match(/^\s*@start\w+/gm)?.length ?? 0;
+    const blocks = src.match(/^[^\S\n]*@start\w+/gm)?.length ?? 0;
     const lint = lintPlantUml(src);
     if (!blocks) throw new ImportError('No @startuml … @enduml block found in this PlantUML file');
     const notes = [`Kept as PlantUML (${blocks} diagram block${blocks > 1 ? 's' : ''}) — the picture is drawn by the server's own PlantUML renderer.`];

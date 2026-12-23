@@ -52,7 +52,7 @@ function scoreRepo(r: GhRepo): { score: number; reason: string } {
 }
 
 export async function syncGitHub(userId: number, usernameRaw: string) {
-  const username = String(usernameRaw).trim().replace(/^@/, '').replace(/^https?:\/\/github\.com\//i, '').replace(/\/.*$/, '');
+  const username = String(usernameRaw).slice(0, 300).trim().replace(/^@/, '').replace(/^https?:\/\/github\.com\//i, '').split('/')[0];
   if (!/^[a-zA-Z0-9-]{1,39}$/.test(username)) throw new BadRequestError('Tên GitHub không hợp lệ');
 
   const res = await ghFetch(`/users/${username}/repos?sort=pushed&per_page=100&type=owner`);

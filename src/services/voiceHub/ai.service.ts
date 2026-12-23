@@ -127,7 +127,7 @@ export function aiStatus(): { available: boolean } {
 /** Strip HTML/markdown to plain text and cap it. */
 function toPlainText(input: string, max = 6_000): string {
   return String(input ?? '')
-    .replace(/<[^>]+>/g, ' ')
+    .replace(/<[^<>]+>/g, ' ')
     .replace(/[#*`>_~]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()

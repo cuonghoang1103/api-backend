@@ -31,7 +31,7 @@ export const SITE_FROM_NAME = 'CuongThai.com';
 
 /** "Tên <a@b>" hoặc "a@b" ⇒ "Tên mới <a@b>" (bỏ ký tự có thể bẻ header). */
 export function withFromName(from: string, name: string): string {
-  const addr = /<([^>]+)>/.exec(from)?.[1] ?? from.trim();
+  const addr = /<([^<>]+)>/.exec(from)?.[1] ?? from.trim();
   const safe = name.replace(/[\r\n"<>]/g, '').trim();
   return safe ? `"${safe}" <${addr}>` : addr;
 }

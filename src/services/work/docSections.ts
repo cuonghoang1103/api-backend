@@ -14,7 +14,7 @@ const textOf = (n: PmNode): string => (n.text ?? '') + (n.content ?? []).map(tex
 
 /** Chuẩn hoá chữ tiêu đề để so khớp: bỏ số mục đầu dòng, dấu câu cuối, hoa/thường, khoảng trắng. */
 export function normHeading(s: string): string {
-  return s.normalize('NFC').toLowerCase().replace(/^\s*(\d+(\.\d+)*\.?|[ivx]+\.)\s+/i, '').replace(/[\s:.\-–—]+$/g, '').replace(/\s+/g, ' ').trim();
+  return s.normalize('NFC').toLowerCase().replace(/^\s*(\d+(\.\d+)*\.?|[ivx]+\.)\s+/i, '').replace(/(?<![\s:.\-–—])[\s:.\-–—]+$/g, '').replace(/\s+/g, ' ').trim();
 }
 
 export interface SectionResult { doc: PmNode; found: boolean; replacedBlocks: number }

@@ -12,6 +12,7 @@
  *   R4  Vision & Scope điền từ dữ liệu; R25 điền các mẫu Wiegers (Use Cases, Business Rules, SRS, Data Dictionary)
  */
 
+import { maNgan } from '../../utils/chuTuyenTinh.js';
 import type { PmNode } from './docMarkdown.js';
 import { plainText } from './docExport.js';
 import { buildTable, replaceTableAfterHeading, tableRowsText } from './docFill.js';
@@ -68,7 +69,7 @@ export const feKey = (n: number) => `FE-${n}`;
 /** "FE-3" / "fe3" / "3" / 3 ⇒ 3. */
 export function feNumber(ref: unknown): number | null {
   if (typeof ref === 'number') return Number.isInteger(ref) && ref > 0 ? ref : null;
-  const m = /^\s*(?:FE\s*-?\s*)?0*(\d{1,5})\s*$/i.exec(String(ref ?? ''));
+  const m = /^\s*(?:FE\s*-?\s*)?0*(\d{1,5})\s*$/i.exec(maNgan(ref));
   return m ? Number(m[1]) : null;
 }
 export const feRefsIn = (text: string | null | undefined) =>
@@ -143,7 +144,7 @@ export interface CompPart { name: string; optional: boolean; min: number; max: n
 export function parseComposition(text: string | null | undefined): CompPart[] {
   const out: CompPart[] = [];
   for (const raw of String(text ?? '').replace(/\r?\n/g, ' ').split('+')) {
-    let s = raw.trim();
+    let s = raw.trim().slice(0, 1000);
     if (!s) continue;
     if (/^["“”'].*["“”']$/.test(s)) { out.push({ name: s.replace(/^["“”']|["“”']$/g, ''), optional: false, min: 1, max: 1, repeating: false, literal: true }); continue; }
     let optional = false;
@@ -273,7 +274,7 @@ export function nounCandidates(text: string | null | undefined): string[] {
         void endIdx;
       };
       words.forEach((w, i) => {
-        const bare = w.replace(/^[("'“]+|[)"'”.,!?;:]+$/g, '');
+        const bare = w.replace(/^[("'“]+|(?<![)"'”.,!?;:])[)"'”.,!?;:]+$/g, '');
         const cap = bare.length >= 2 && /^\p{Lu}[\p{L}\p{N}'’-]*$/u.test(bare);
         if (cap && !/^(UC|BR|FE)-?\d+$/i.test(bare)) {
           if (!run.length) startIdx = i;
@@ -646,7 +647,7 @@ export function applyVisionScopeFill(doc: PmNode, d: VisionScopeData, only?: VsS
 // ─── R25 Các mẫu Wiegers khác ────────────────────────────────────
 
 const cellNodes = (text: string | null | undefined, bold = false): PmNode[] => {
-  const lines = String(text ?? '').replace(/\r\n?/g, '\n').split('\n').map((l) => l.replace(/\s+$/, ''));
+  const lines = String(text ?? '').replace(/\r\n?/g, '\n').split('\n').map((l) => l.replace(/(?<!\s)\s+$/, ''));
   const kept = lines.filter((l, i) => l || (i > 0 && lines[i - 1]));
   if (!kept.length || (kept.length === 1 && !kept[0])) return [{ type: 'paragraph' }];
   return kept.map((l) => (l ? { type: 'paragraph', content: [bold ? { type: 'text', text: l, marks: [{ type: 'bold' }] } : t(l)] } : { type: 'paragraph' }));

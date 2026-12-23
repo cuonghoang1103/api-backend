@@ -194,7 +194,7 @@ const TRAN_MUC_LUC = 6_000;
 
 function anhTrongBai(html: string | null | undefined): string[] {
   const ra: string[] = [];
-  const re = /<img\b[^>]*>/gi;
+  const re = /<img\b[^<>]*>/gi;
   let m: RegExpExecArray | null;
   while ((m = re.exec(String(html || ''))) && ra.length < 25) {
     const alt = m[0].match(/\balt\s*=\s*["']([^"']*)["']/i)?.[1]?.trim();

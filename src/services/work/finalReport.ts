@@ -134,7 +134,7 @@ export interface FinalFacts {
 
 const codeRe = (fam: CodeFamily) => new RegExp(`(?<![A-Za-z0-9])${fam}-?(\\d{1,4})(?![0-9])`, 'g');
 const fmtCode = (fam: CodeFamily, n: number) => (fam === 'FE' || fam === 'LI' ? `${fam}-${n}` : `${fam}-${String(n).padStart(2, '0')}`);
-const normName = (s: string) => s.toLowerCase().replace(/\([^)]*\)/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const normName = (s: string) => s.toLowerCase().replace(/\([^()]*\)/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
 /** Mọi bảng của một doc (kể cả lồng trong khối khác). */
 function tablesOf(doc: unknown): PmNode[] {

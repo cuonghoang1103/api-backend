@@ -42,7 +42,7 @@ export function tieuDeLui(cauHoi: string): string {
 /** Làm sạch câu model trả: bỏ ngoặc kép, "Tiêu đề:", dấu chấm cuối; quá dài/rỗng ⇒ null. */
 export function lamSachTieuDe(raw: string): string | null {
   let s = (raw ?? '').normalize('NFC').split('\n').map((x) => x.trim()).find(Boolean) ?? '';
-  s = s.replace(/^(tiêu đề|title)\s*[:：-]\s*/i, '').replace(/^["'“”«»*#\s]+/, '').replace(/["'“”«»*.。\s]+$/, '').trim();
+  s = s.replace(/^(tiêu đề|title)\s*[:：-]\s*/i, '').replace(/^["'“”«»*#\s]+/, '').replace(/(?<!["'“”«»*.。\s])["'“”«»*.。\s]+$/, '').trim();
   if (!s || s.length < 2 || s.length > 80) return null;
   return s;
 }

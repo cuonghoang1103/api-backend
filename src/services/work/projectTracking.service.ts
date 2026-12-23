@@ -120,7 +120,7 @@ export async function loadRequirements(projectId: number): Promise<{ project: { 
       evidence: val(it, F.evidence) ?? '',
       resolved: fmtDate(it.resolvedAt), updated: fmtDate(it.updatedAt), updatedAt: it.updatedAt, dueDate: it.dueDate,
       // Chỉ đếm DÒNG tiêu chí "Unhappy: …" (mẫu Req) — không đếm chữ unhappy trong câu giải thích Quality.
-      unhappyCount: (desc.match(/(^|\n)\s*unhappy\s*:/gi) ?? []).length,
+      unhappyCount: (desc.match(/(^|\n)[^\S\n]*unhappy\s*:/gi) ?? []).length,
       descriptionLength: desc.trim().length,
       version: it.fixVersion ? { name: it.fixVersion.name, startDate: it.fixVersion.startDate, releaseDate: it.fixVersion.releaseDate } : null,
     };

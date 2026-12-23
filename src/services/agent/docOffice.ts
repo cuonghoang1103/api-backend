@@ -25,6 +25,8 @@
  * đã giải nén; vượt trần thì dừng và nói rõ, không đọc tiếp.
  */
 import zlib from 'node:zlib';
+import { boCuoi } from '../../utils/chuTuyenTinh.js';
+import { khoiXml, thuocTinh, trongThe } from '../../utils/xmlTuyenTinh.js';
 
 /** Trần chữ trả về — cùng trần với PDF (`docPdf.ts`). */
 export const MAX_CHU_OFFICE = 120_000;
@@ -109,22 +111,18 @@ export function giaiThucThe(s: string): string {
 
 /** Chữ của một đoạn (`<a:p>` / `<w:p>`): nối mọi `<x:t>`, giữ tab và ngắt dòng. */
 function chuDoan(xml: string, ns: 'a' | 'w'): string {
-  const re = new RegExp(`<${ns}:t(?:\\s[^>]*)?>([\\s\\S]*?)</${ns}:t>|<${ns}:tab\\s*/>|<${ns}:br\\s*/>`, 'g');
   let s = '';
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(xml))) {
-    if (m[1] !== undefined) s += giaiThucThe(m[1]);
-    else if (m[0].includes(':tab')) s += '\t';
-    else s += '\n';
+  for (const k of khoiXml(xml, [`${ns}:tab`, `${ns}:br`, `${ns}:t`])) {
+    if (k.ten.endsWith(':t')) s += giaiThucThe(k.trong ?? '');
+    else if (k.trong == null && !k.thuoc.trim()) s += k.ten.endsWith(':tab') ? '\t' : '\n';
   }
   return s;
 }
 
 function cacDoan(xml: string, ns: 'a' | 'w'): string[] {
   const ra: string[] = [];
-  const re = new RegExp(`<${ns}:p[\\s>][\\s\\S]*?</${ns}:p>`, 'g');
-  for (const m of xml.match(re) ?? []) {
-    const t = chuDoan(m, ns).replace(/[ \u00a0]+$/g, '');
+  for (const k of khoiXml(xml, `${ns}:p`)) {
+    const t = boCuoi(chuDoan(k.trong ?? '', ns), ' \u00a0');
     if (t.trim()) ra.push(t);
   }
   return ra;
@@ -133,9 +131,9 @@ function cacDoan(xml: string, ns: 'a' | 'w'): string[] {
 /** Đọc file `.rels` thành bảng Id → Target. */
 function docRels(xml: string | null): Map<string, string> {
   const bang = new Map<string, string>();
-  for (const m of (xml ?? '').matchAll(/<Relationship\b([^>]*)\/?>/g)) {
-    const id = /\bId="([^"]+)"/.exec(m[1]!)?.[1];
-    const dich = /\bTarget="([^"]+)"/.exec(m[1]!)?.[1];
+  for (const k of khoiXml(xml ?? '', 'Relationship')) {
+    const id = thuocTinh(k.thuoc, 'Id');
+    const dich = thuocTinh(k.thuoc, 'Target');
     if (id && dich) bang.set(id, dich);
   }
   return bang;
@@ -151,7 +149,7 @@ function noiDuong(thuMuc: string, dich: string): string {
   return doan.join('/');
 }
 
-const soTrongTen = (s: string): number => Number(/(\d+)\.xml$/.exec(s)?.[1] ?? 0);
+const soTrongTen = (s: string): number => Number(/(\d{1,9})\.xml$/.exec(s)?.[1] ?? 0);
 
 // ─── Từng định dạng ────────────────────────────────────────────────
 
@@ -165,8 +163,8 @@ function docPptx(z: Zip): KetQuaOffice {
   const pres = z.doc('ppt/presentation.xml');
   const rels = docRels(z.doc('ppt/_rels/presentation.xml.rels'));
   if (pres) {
-    for (const m of pres.matchAll(/<p:sldId\b[^>]*\br:id="([^"]+)"/g)) {
-      const dich = rels.get(m[1]!);
+    for (const k of khoiXml(pres, 'p:sldId')) {
+      const dich = rels.get(thuocTinh(k.thuoc, 'r:id') ?? '');
       if (dich) dsSlide.push(noiDuong('ppt', dich));
     }
   }
@@ -197,14 +195,16 @@ function docPptx(z: Zip): KetQuaOffice {
 function docDocx(z: Zip): KetQuaOffice {
   const xml = z.doc('word/document.xml');
   if (xml === null) throw new Error('thiếu word/document.xml');
-  const than = /<w:body>([\s\S]*)<\/w:body>/.exec(xml)?.[1] ?? xml;
+  const dau = xml.indexOf('<w:body>'); const cuoi = xml.lastIndexOf('</w:body>');
+  const than = dau >= 0 && cuoi > dau ? xml.slice(dau + 8, cuoi) : xml;
   const dong: string[] = [];
   // Duyệt khối cấp cao theo thứ tự: đoạn văn và BẢNG (bảng giữ dạng hàng | ô).
-  for (const m of than.matchAll(/<w:tbl>[\s\S]*?<\/w:tbl>|<w:p[\s>][\s\S]*?<\/w:p>/g)) {
-    const k = m[0];
-    if (k.startsWith('<w:tbl>')) {
-      for (const hang of k.match(/<w:tr[\s>][\s\S]*?<\/w:tr>/g) ?? []) {
-        const o = (hang.match(/<w:tc[\s>][\s\S]*?<\/w:tc>/g) ?? []).map((c) => cacDoan(c, 'w').join(' ').trim());
+  for (const m of khoiXml(than, ['w:tbl', 'w:p'])) {
+    const k = m.trong;
+    if (k == null) continue;
+    if (m.ten === 'w:tbl') {
+      for (const hang of khoiXml(k, 'w:tr')) {
+        const o = [...khoiXml(hang.trong ?? '', 'w:tc')].map((c) => cacDoan(c.trong ?? '', 'w').join(' ').trim());
         if (o.some(Boolean)) dong.push(`| ${o.join(' | ')} |`);
       }
       dong.push('');
@@ -219,20 +219,21 @@ function docDocx(z: Zip): KetQuaOffice {
   return ketThuc('docx', dong.length, chu);
 }
 
+/** Chữ trong các thẻ `<t>` của một ô. */
+const chuO = (xml: string) => [...khoiXml(xml, 't')].map((k) => giaiThucThe(k.trong ?? '')).join('');
+
 function docXlsx(z: Zip): KetQuaOffice {
   const chung: string[] = [];
   const ss = z.doc('xl/sharedStrings.xml');
   if (ss) {
-    for (const m of ss.match(/<si>[\s\S]*?<\/si>/g) ?? []) {
-      chung.push([...m.matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g)].map((x) => giaiThucThe(x[1]!)).join(''));
-    }
+    for (const k of khoiXml(ss, 'si')) chung.push(chuO(k.trong ?? ''));
   }
   const wb = z.doc('xl/workbook.xml') ?? '';
   const rels = docRels(z.doc('xl/_rels/workbook.xml.rels'));
   const sheet: Array<{ ten: string; duong: string }> = [];
-  for (const m of wb.matchAll(/<sheet\b([^>]*)\/?>/g)) {
-    const ten = giaiThucThe(/\bname="([^"]*)"/.exec(m[1]!)?.[1] ?? '');
-    const rid = /\br:id="([^"]+)"/.exec(m[1]!)?.[1];
+  for (const k of khoiXml(wb, 'sheet')) {
+    const ten = giaiThucThe(thuocTinh(k.thuoc, 'name') ?? '');
+    const rid = thuocTinh(k.thuoc, 'r:id');
     const dich = rid ? rels.get(rid) : undefined;
     if (dich) sheet.push({ ten, duong: noiDuong('xl', dich) });
   }
@@ -241,24 +242,24 @@ function docXlsx(z: Zip): KetQuaOffice {
     const xml = z.doc(s.duong);
     if (!xml) continue;
     const dong: string[] = [];
-    for (const hang of xml.match(/<row\b[\s\S]*?<\/row>/g) ?? []) {
+    for (const hang of khoiXml(xml, 'row')) {
       const o: string[] = [];
-      for (const c of hang.matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+      for (const c of khoiXml(hang.trong ?? '', 'c')) {
         /* Đặt ô theo ĐỊA CHỈ (`r="C5"`), không theo thứ tự xuất hiện: file chỉ
            ghi ô CÓ dữ liệu, nên bỏ qua địa chỉ là ô ở cột C trượt sang cột A
            mỗi khi A, B trống — và bảng điểm đọc ra sai hàng sai cột. */
-        const cot = /\br="([A-Z]+)\d+"/.exec(c[1]!)?.[1];
+        const cot = /^([A-Z]{1,3})\d+$/.exec(thuocTinh(c.thuoc, 'r') ?? '')?.[1];
         if (cot) {
           let viTri = 0;
           for (const ch of cot) viTri = viTri * 26 + (ch.charCodeAt(0) - 64);
           while (o.length < Math.min(viTri - 1, 200)) o.push('');
         }
-        const kieu = /\bt="([^"]+)"/.exec(c[1]!)?.[1];
-        const trong = c[2] ?? '';
-        const v = /<v>([\s\S]*?)<\/v>/.exec(trong)?.[1];
+        const kieu = thuocTinh(c.thuoc, 't');
+        const trong = c.trong ?? '';
+        const v = trongThe(trong, 'v');
         let gt = '';
         if (kieu === 's' && v !== undefined) gt = chung[Number(v)] ?? '';
-        else if (kieu === 'inlineStr') gt = [...trong.matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g)].map((x) => giaiThucThe(x[1]!)).join('');
+        else if (kieu === 'inlineStr') gt = chuO(trong);
         else if (v !== undefined) gt = giaiThucThe(v);
         o.push(gt.replace(/\t|\n/g, ' '));
       }

@@ -15,6 +15,7 @@
  * and the Note content save (contentJson + cached contentHtml).
  * Attachments / links / vocab / search arrive in later phases.
  */
+import { RE_THE } from '../utils/chuTuyenTinh.js';
 import { prisma } from '../config/database.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { Prisma } from '@prisma/client';
@@ -1116,7 +1117,7 @@ export function reorderVocab(userId: number, noteId: number, orderedIds: unknown
  */
 export function htmlToText(html: string | null): string {
   if (!html) return '';
-  return html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  return html.replace(RE_THE, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 }
 
 function snippet(text: string, q: string, radius = 60): string {

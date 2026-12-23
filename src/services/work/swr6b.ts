@@ -12,6 +12,7 @@
  *   Xuất: báo cáo elicitation (TipTap ⇒ docExport .docx/.pdf) + chèn mô hình/NFR/stakeholder vào mẫu SRS Wiegers.
  */
 
+import { maNgan } from '../../utils/chuTuyenTinh.js';
 import { z } from 'zod';
 import { blocksFor, isPlaced, type PlacedDiagram } from './diagramFill.js';
 import { buildTable, replaceTableAfterHeading } from './docFill.js';
@@ -38,7 +39,7 @@ export type Attitude = (typeof ATTITUDES)[number];
 export const ATTITUDE_LABEL: Record<Attitude, string> = { CHAMPION: 'Champion', SUPPORTER: 'Supporter', NEUTRAL: 'Neutral', CRITIC: 'Critic', BLOCKER: 'Blocker' };
 export const shKey = (n: number) => `SH-${n}`;
 export function shNumber(ref: unknown): number | null {
-  const m = /^\s*(?:SH\s*-?\s*)?(\d{1,6})\s*$/i.exec(String(ref ?? ''));
+  const m = /^\s*(?:SH\s*-?\s*)?(\d{1,6})\s*$/i.exec(maNgan(ref));
   return m ? Number(m[1]) : null;
 }
 
@@ -120,7 +121,7 @@ export const SESSION_STATUSES = ['PLANNED', 'DONE', 'CANCELLED'] as const;
 export type SessionStatus = (typeof SESSION_STATUSES)[number];
 export const elcKey = (n: number) => `ELC-${n}`;
 export function elcNumber(ref: unknown): number | null {
-  const m = /^\s*(?:ELC\s*-?\s*)?(\d{1,6})\s*$/i.exec(String(ref ?? ''));
+  const m = /^\s*(?:ELC\s*-?\s*)?(\d{1,6})\s*$/i.exec(maNgan(ref));
   return m ? Number(m[1]) : null;
 }
 

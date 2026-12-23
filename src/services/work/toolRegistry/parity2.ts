@@ -73,7 +73,7 @@ const W = (ctx: McpCtx) => requireWrite(ctx);
 
 /** "SV-3" / "ELC-2" / 3 ⇒ 3. */
 function numOf(ref: number | string, what: string): number {
-  const n = typeof ref === 'number' ? ref : Number(/(\d+)\s*$/.exec(ref)?.[1] ?? NaN);
+  const n = typeof ref === 'number' ? ref : Number(/(?<!\d)(\d+)\s*$/.exec(ref)?.[1] ?? NaN);
   if (!Number.isInteger(n) || n <= 0) throw new BadRequestError(`"${String(ref)}" is not a ${what}`, 'VALIDATION_ERROR');
   return n;
 }

@@ -216,7 +216,7 @@ const sprintCurrent = defineTool({
 
 const meetingRef = z.union([z.number().int().positive(), z.string().min(1).max(20)]).describe('Meeting number (3) or key ("M-3")');
 const meetingNo = (ref: number | string) => {
-  const n = typeof ref === 'number' ? ref : Number(/(\d+)\s*$/.exec(ref)?.[1] ?? NaN);
+  const n = typeof ref === 'number' ? ref : Number(/(?<!\d)(\d+)\s*$/.exec(ref)?.[1] ?? NaN);
   if (!Number.isInteger(n) || n <= 0) throw new BadRequestError(`"${String(ref)}" is not a meeting (use 3 or "M-3")`, 'VALIDATION_ERROR');
   return n;
 };
@@ -303,7 +303,7 @@ const meetingIssues = defineTool({
 
 const raidRef = z.union([z.number().int().positive(), z.string().min(1).max(20)]).describe('RAID number (4) or key ("R-4")');
 const raidNo = (ref: number | string) => {
-  const n = typeof ref === 'number' ? ref : Number(/(\d+)\s*$/.exec(ref)?.[1] ?? NaN);
+  const n = typeof ref === 'number' ? ref : Number(/(?<!\d)(\d+)\s*$/.exec(ref)?.[1] ?? NaN);
   if (!Number.isInteger(n) || n <= 0) throw new BadRequestError(`"${String(ref)}" is not a RAID item`, 'VALIDATION_ERROR');
   return n;
 };

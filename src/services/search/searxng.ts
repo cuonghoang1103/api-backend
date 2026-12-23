@@ -22,7 +22,7 @@
 import { logger } from '../../utils/logger.js';
 
 /** Địa chỉ SearXNG. Cổng cầu docker — cùng lối như máy đọc ở máy nhà. */
-const GOC = (process.env.SEARXNG_URL || 'http://172.18.0.1:8888').replace(/\/+$/, '');
+const GOC = (process.env.SEARXNG_URL || 'http://172.18.0.1:8888').replace(/(?<!\/)\/+$/, '');
 
 /**
  * Trần thời gian. Ngắn có chủ ý: người dùng đang chờ câu trả lời, và một

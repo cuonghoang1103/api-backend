@@ -652,7 +652,7 @@ export async function setCrRefs(userId: number, projectId: number, crNumber: num
   if (cr.status === 'IMPLEMENTED' || cr.status === 'REJECTED') throw new ConflictError(`This change request is ${cr.status.toLowerCase()} — its affected items can no longer change`);
   if (cr.status === 'APPROVED') throw new ConflictError('This change request is already approved — the affected items it was approved for cannot be widened; raise a new CR');
   // Nhận khoá người đọc: REQ "KEY-12" | "12" · UC "UC-3" · BR "BR-2" · DOC "DOC-5"/"5".
-  const num = (s: string) => Number(/(\d+)\s*$/.exec(s)?.[1] ?? NaN);
+  const num = (s: string) => Number(/(?<!\d)(\d+)\s*$/.exec(s)?.[1] ?? NaN);
   const resolved: Array<{ kind: BaselineKind; refId: number }> = [];
   for (const r of refs) {
     const n = num(r.ref);

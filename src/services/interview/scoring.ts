@@ -57,7 +57,8 @@ const INJECTION_PATTERNS: RegExp[] = [
 ];
 
 export function detectInjection(rawAnswer: string): boolean {
-  return INJECTION_PATTERNS.some((re) => re.test(rawAnswer || ''));
+  const s = String(rawAnswer || '').slice(0, 5000);
+  return INJECTION_PATTERNS.some((re) => re.test(s));
 }
 
 export function letterGrade(score: number): LetterGrade {

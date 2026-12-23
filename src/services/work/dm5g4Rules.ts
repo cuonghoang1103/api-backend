@@ -12,6 +12,7 @@
  *   normalizeG4Settings        — khoá settings của G4 (aiReviewMode, present, roleAlert, codeHealth, releaseRequireGreenCi)
  */
 
+import { boTrangCuoiDong } from '../../utils/chuTuyenTinh.js';
 import type { CodeFinding, CodeReviewResult } from './codeReviewRules.js';
 
 // ═══ C5 — mũ vai ════════════════════════════════════════════════════
@@ -156,7 +157,7 @@ export function stripCode(s: string | null | undefined): { text: string; hadCode
     return !code;
   }).join('\n');
   t = t.replace(/`([^`\n]{41,})`/g, () => { had = true; return '…'; });
-  return { text: t.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim(), hadCode: had };
+  return { text: boTrangCuoiDong(t).replace(/\n{3,}/g, '\n\n').trim(), hadCode: had };
 }
 
 const QUESTION: Record<CodeFinding['category'], [en: string, vi: string]> = {

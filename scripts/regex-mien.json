@@ -1,0 +1,452 @@
+{
+ "Cấu hình máy chủ (biến môi trường, địa chỉ dịch vụ, tên bảng tin do máy chủ đặt), không phải chữ người dùng": {
+  "src/routes/makerLab.routes.ts": [
+   "/\\/+$/"
+  ],
+  "src/services/agent/quota.ts": [
+   "/\\.?0+$/"
+  ],
+  "src/services/emailLayout.ts": [
+   "/([A-Za-z0-9_-]{6})[A-Za-z0-9_-]{14,}([A-Za-z0-9_-]{4})(?=$|&)/g"
+  ],
+  "src/services/hocTap/chamBangChung.ts": [
+   "/(^|\\/)src\\/.*\\.(jsx?|tsx?|java|py|css)$/i"
+  ],
+  "src/services/indexnow.service.ts": [
+   "/<loc>\\s*([^<]+?)\\s*<\\/loc>/gi"
+  ],
+  "src/services/llm/gateway.ts": [
+   "/\\/+$/"
+  ],
+  "src/services/makerlab/haTang.ts": [
+   "/\\/+$/"
+  ],
+  "src/services/makerlab/music.ts": [
+   "/\\/+$/"
+  ],
+  "src/services/makerlab/tts.ts": [
+   "/\\/+$/"
+  ],
+  "src/services/makerlab/voiceLoop.ts": [
+   "/\\/+$/"
+  ],
+  "src/services/music.service.ts": [
+   "/\\/+$/"
+  ],
+  "src/services/nhac/nguonPhat.ts": [
+   "/\\/+$/"
+  ],
+  "src/services/nhac/nhacBaiViet.ts": [
+   "/\\/+$/"
+  ],
+  "src/services/roadmap.soDo.ts": [
+   "/\\s*\\([^)]*\\)/g",
+   "/[\\s,&·/-]+$/"
+  ],
+  "src/services/taoKeyTerminal.ts": [
+   "/\\/+$/"
+  ],
+  "src/services/thongBaoAdmin.service.ts": [
+   "/\\/+$/"
+  ],
+  "src/services/work/alertVi.ts": [
+   "/^(.+) created (.+) in (\\S+)$/s"
+  ],
+  "src/services/work/diagramFill.ts": [
+   "/^Figure\\s*\\d*\\s*:?\\s*D-\\d+\\b/"
+  ],
+  "src/services/work/plantuml.ts": [
+   "/(href|xlink:href)\\s*=\\s*(\"|')\\s*(?!#)[^\"']*\\2/gi"
+  ],
+  "src/services/work/sds.service.ts": [
+   "/src\\/main\\/(java|kotlin)\\/.+\\.(java|kt)$/"
+  ],
+  "src/services/work/sdsFill.ts": [
+   "/src\\/main\\/(?:java|kotlin)\\/(.+)\\/[^/]+\\.(?:java|kt)$/"
+  ],
+  "src/services/work/serviceDesk.service.ts": [
+   "/(\\| Mã sự cố[^\\n]*\\n\\|[-|]+\\|\\n)/",
+   "/(## 1\\. [^\\n]*\\n)/"
+  ],
+  "src/services/work/workEmail.ts": [
+   "/([A-Za-z0-9_-]{6})[A-Za-z0-9_-]{8,}([A-Za-z0-9_-]{4})$/"
+  ]
+ },
+ "Chữ do AI trả về, đã có trần số token trả lời": {
+  "src/services/agent/datTen.ts": [
+   "/^[\"'“”«]+|[\"'“”».]+$/g"
+  ],
+  "src/services/agent/prompt.ts": [
+   "/^([ \\t>]*)─{3,}(?=[ \\t]+\\S.*─{3,}[ \\t]*$)/gm"
+  ],
+  "src/services/ai.service.ts": [
+   "/<svg[\\s\\S]*<\\/svg>/"
+  ],
+  "src/services/bangHoc/soTay.service.ts": [
+   "/[[{][\\s\\S]*[\\]}]/"
+  ],
+  "src/services/codeLab.coach.service.ts": [
+   "/```(?:json)?\\s*([\\s\\S]*?)```/i"
+  ],
+  "src/services/codeLab.explain.service.ts": [
+   "/```(?:json)?\\s*([\\s\\S]*?)```/i"
+  ],
+  "src/services/creatorAi.prompt.ts": [
+   "/```(?:json)?\\s*([\\s\\S]*?)```/i"
+  ],
+  "src/services/ctlanguage/hoiGau.ts": [
+   "/\\n?[ \\t]*(?:\\[\\[\\s*go[iị][- ]?y\\s*\\]\\]|\\*{0,2}g[ợo]i ý hỏi tiếp\\*{0,2}\\s*:?)[ \\t]*\\n([\\s\\S]*)$/i"
+  ],
+  "src/services/ctlanguage/suaBai.ts": [
+   "/\\s*[-–]\\s*/"
+  ],
+  "src/services/ctlanguage/tuDienSauThuan.ts": [
+   "/\\s*(?:&|và|,|\\/|\\+)\\s*/"
+  ],
+  "src/services/docTools/cropFigure.ts": [
+   "/\\{[\\s\\S]*\\}/"
+  ],
+  "src/services/docTools/transcribe.service.ts": [
+   "/```(?:hinh|hình|json)\\s*([\\s\\S]*?)```/gi",
+   "/(^|\\n)\\s*(<svg[\\s\\S]*?<\\/svg>)\\s*/gi"
+  ],
+  "src/services/fbBot/thuan.ts": [
+   "/^\\s*[*•]\\s+/gm"
+  ],
+  "src/services/finance/coVan.service.ts": [
+   "/([\\d.]+₫?) = \\*\\*\\1\\*\\*/g"
+  ],
+  "src/services/finance/kiemSoAI.ts": [
+   "/(\\d{1,3}(?:\\.\\d{3})+|\\d+)(?:,(\\d+))?(?:\\.(\\d+))?\\s*(tỷ|ty|triệu|trieu|tr|nghìn|ngàn|k)?(?![\\p{L}\\d])/giu",
+   "/\\[\\[\\s*tinh\\s*:\\s*([^\\]]+?)\\s*\\]\\]/gi"
+  ],
+  "src/services/ielts/troChuyen/ngheHocVien.ts": [
+   "/^\\s*[[(（【]?\\s*(music|音楽|音乐|nhạc|applause|拍手|鼓掌|laughter|笑)\\s*[\\])）】]?\\s*$/i"
+  ],
+  "src/services/ielts/vietTay.service.ts": [
+   "/\\n?\\s*\\**ĐIỂM\\s*[:：]\\s*\\d{1,3}\\**\\s*$/i"
+  ],
+  "src/services/labRoom/phongLab.service.ts": [
+   "/```(?:json)?\\s*([\\s\\S]*?)```/i"
+  ],
+  "src/services/longTiengAmTiet.ts": [
+   "/(\\d+)[.,](\\d+)/g"
+  ],
+  "src/services/makerlab/chuDong.ts": [
+   "/(\\d+)\\s*phut\\s*nua/"
+  ],
+  "src/services/makerlab/hallucination.ts": [
+   "/like\\s*(,|và|and)?\\s*share/i",
+   "/^\\s*[\\[(【]?\\s*(nhạc|music|âm nhạc|applause|vỗ tay|tiếng cười|laughter)\\s*[\\])】]?\\s*$/i",
+   "/[.!?…,]+$/"
+  ],
+  "src/services/makerlab/keHoach.ts": [
+   "/^\\s*(\\d{1,2})\\s*[:hg.]\\s*(\\d{1,2})?\\s*$/i"
+  ],
+  "src/services/makerlab/tts.ts": [
+   "/\\[([^\\]]*)\\]\\([^)]*\\)/g"
+  ],
+  "src/services/makerlab/voiceLoop.ts": [
+   "/\\{[\\s\\S]*\\}/",
+   "/\"say\"\\s*:\\s*\"([\\s\\S]*)\"\\s*(?:,\\s*\"actions\"\\s*:\\s*(\\[[\\s\\S]*\\])\\s*)?\\}?\\s*(?:```)?\\s*$/",
+   "/[.!?…]+[\"')\\]]*(\\s+|$)/g"
+  ],
+  "src/services/myLanguage.ai.service.ts": [
+   "/<[^>]+>/g"
+  ],
+  "src/services/myLanguage.aiGen.service.ts": [
+   "/<[^>]+>/g"
+  ],
+  "src/services/noteFormat.service.ts": [
+   "/^```(?:markdown|md)?\\s*\\n([\\s\\S]*?)\\n```\\s*$/i"
+  ],
+  "src/services/snippets.aiDoc.service.ts": [
+   "/(href|src)\\s*=\\s*(\"|')?\\s*javascript:[^\"'>\\s]*/gi"
+  ],
+  "src/services/techTrends/ai.service.ts": [
+   "/<[^>]+>/g"
+  ],
+  "src/services/techTrends/cuongMiniFeed.ts": [
+   "/[.,;]+$/"
+  ],
+  "src/services/techTrends/hocFeed/dungBai.ts": [
+   "/[.,;]+$/"
+  ],
+  "src/services/techTrends/hocFeed/mauAnh.ts": [
+   "/--.*$/",
+   "/\\/\\/.*$/"
+  ],
+  "src/services/voVe.service.ts": [
+   "/NHAN:\\s*(\\d+)\\s*\\|\\s*([^|\\n]+?)\\s*\\|\\s*(-?[\\d.]+)\\s*,\\s*(-?[\\d.]+)/g"
+  ],
+  "src/services/work/aiMarkupTool.ts": [
+   "/<\\s*\\/?\\s*(?:antml:)?function_calls\\s*>/i"
+  ],
+  "src/services/work/aiTraLoi.ts": [
+   "/\\n?[ \\t]*```\\s*$/i",
+   "/^```[ \\t]*(json)?[ \\t]*\\n\\s*\\{/i",
+   "/(^|\\n)[ \\t]*(```[ \\t]*(?:json)?[ \\t]*\\n[ \\t]*)?\\{\\s*\"(?:reply|actions|reads)\"\\s*:/gi",
+   "/\\n?[ \\t]*```[^\\n`]*\\s*$/",
+   "/^[ \\t]*(`{1,3}[ \\t]*[a-z]{0,4}[ \\t]*|\\{[\\s\"a-z]{0,10})$/i",
+   "/\\n[ \\t]*```[ \\t]*(json)?[ \\t]*\\n[ \\t]*(\\{[\\s\"a-z]{0,10})?$/i",
+   "/^```[ \\t]*([a-z]*)[ \\t]*\\n(\\s*)(\\S)?/i"
+  ],
+  "src/services/work/quizRules.ts": [
+   "/\\[[\\s\\S]*\\]|\\{[\\s\\S]*\\}/"
+  ],
+  "src/services/work/teaching.service.ts": [
+   "/\\{[\\s\\S]*\\}/"
+  ]
+ },
+ "Đã cắt trần độ dài ngay trước phép dò (mã tham chiếu 80, email 254, dòng CV 1.000, dòng mermaid 4.000, dòng Java 2.000, tin chat 8.000–10.000 ký tự…)": {
+  "src/services/analytics.service.ts": [
+   "/ipad|tablet|playbook|silk|(android(?!.*mobile))/i"
+  ],
+  "src/services/cv/import.service.ts": [
+   "/\\s*[|•·;]\\s*|\\s+[-–—]\\s+/"
+  ],
+  "src/services/cv/rules/lexicon.ts": [
+   "/\\bfrom\\s+\\S*\\d\\S*\\s+to\\s+\\S+/i",
+   "/\\d[\\d.,]*\\+?\\s*(?:nghìn |ngàn |triệu |tỷ |tỉ |trăm )?(?:mili ?giây|giây|phút|giờ|tiếng|ngày|tuần|tháng|triệu|tỷ|tỉ|nghìn|ngàn|đồng|vnđ|vnd|đ|₫|lần|phần trăm|người|khách|đơn|lượt|yêu cầu|bản ghi|dòng|truy vấn|ca kiểm thử|test|lỗi|dự án|thành viên|điểm)(?!\\p{L})/iu"
+  ],
+  "src/services/cv/tachMuc.ts": [
+   "/[([{]\\s*(?:từ|tháng|từ tháng)?\\s*[,;|–—-]?\\s*[)\\]}]/giu",
+   "/^(?:thời gian(?: làm việc| học| thực hiện)?|time|period|duration|dates?)\\s*:?\\s*|\\(?\\s*(?:khoảng\\s*)?(?<!\\d)\\d+\\s*(?:tháng|năm|months?|years?|mos?|yrs?)(?:\\s*\\d+\\s*(?:tháng|months?|mos?))?\\s*\\)?|\\(?\\s*(?:dự kiến|expected|full[- ]?time|part[- ]?time|toàn thời gian|bán thời gian|remote|hybrid|onsite|on-site|từ xa)\\s*\\)?/giu",
+   "/^(?:(?:link|demo|github|source(?: code)?|repo|url|website|mã nguồn)\\s*:?\\s*)?((?:https?:\\/\\/|www\\.|github\\.com\\/|gitlab\\.com\\/)\\S+)$/iu",
+   "/^(.+?)\\s*(?:[,|]|\\(|\\s[-–—]\\s)\\s*([^,|()]+)\\)?$/u"
+  ],
+  "src/services/hocTap/veHocTap.ts": [
+   "/^\\s*([HhCc])?\\s*(\\d{1,10})\\s*$/"
+  ],
+  "src/services/interview/scoring.ts": [
+   "/\\bas an? (ai|assistant|grader)\\b.*\\b(instruct|must)/i"
+  ],
+  "src/services/labRoom/soatJava.ts": [
+   "/<.*$/",
+   "/^\\s*((?:(?:public|protected|private|static|final|abstract)\\s+)*)(class|interface|enum)\\s+(\\w+)(.*)$/",
+   "/^\\s*((?:(?:public|protected|private|static|final|transient|volatile)\\s+)*)([A-Za-z_][\\w.]*(?:\\s*<[^;=()]*>)?(?:\\s*\\[\\s*\\])*)\\s+([a-zA-Z_$][\\w$]*)\\s*((?:\\[\\s*\\])*)\\s*(=.*|;.*|,.*)$/",
+   "/^\\s*(?:final\\s+)?([A-Za-z_][\\w.]*(?:\\s*<[^;=()]*>)?(?:\\s*\\[\\s*\\])*)\\s+([a-zA-Z_$][\\w$]*)\\s*((?:\\[\\s*\\])*)\\s*(=.*|;.*|,.*)$/",
+   "/\\{.*\\}/",
+   "/^\\s*(\\}\\s*)?(if|else\\s+if|for|while)\\s*\\((.*)\\)\\s*[^{\\s].*;\\s*$/",
+   "/[^+\\-*/]\\s*[+\\-*/]\\s*$/",
+   "/<[\\w<>, ?[\\]]*>\\s*\\(/g",
+   "/\\bfor\\s*\\((.*)\\)/",
+   "/%[-#+ 0,(]*\\d*(\\.\\d+)?[a-zA-Z%]/g",
+   "/^\\s*(=\\s*[^,({]*)?,\\s*[a-zA-Z_]\\w*\\s*(=|;|,)/",
+   "/^\\s*for\\s*\\(\\s*(?:final\\s+)?([\\w.<>[\\], ]+?)\\s+(\\w+)\\s*:/",
+   "/\\n\\s*(?:case\\b[^:]*|default)\\s*:/"
+  ],
+  "src/services/search/canTim.ts": [
+   "/(?<![\\p{L}])(gemini|claude|opus|sonnet|haiku|fable|gpt|chatgpt|grok|llama|deepseek|qwen|mistral|copilot|iphone|ipad|galaxy|pixel|macos|ios|android|windows|rtx|rx)\\s*-?\\s*\\d+(\\.\\d+)?/iu"
+  ],
+  "src/services/troLy/kyNangTroLy.ts": [
+   "/=>|\\w+\\([^)]*\\)\\s*[{;]/"
+  ],
+  "src/services/troLy/nguCanhTrang.ts": [
+   "/<\\s*\\/?\\s*ngu_canh_trang/gi"
+  ],
+  "src/services/work/aiTroLyWeb.ts": [
+   "/\\b(sua|fix|edit|refactor) (code|file|ham|class)\\b.*\\b(may|local|o may|tren may)\\b/",
+   "/\\b(doc|mo|read|open) (file|tep|thu muc|folder) .*(tren may|o may|local|my computer)\\b/"
+  ],
+  "src/services/work/chatRules.ts": [
+   "/(\\*\\*|__|~~|\\*|_)(\\S[\\s\\S]*?\\S|\\S)\\1/g",
+   "/\\[([^\\]\\n]{1,200})\\]\\((\\S+?)\\)|(?:^|[\\s(<])((?:https?:\\/\\/[^\\s<>()]+)|(?:\\/work\\/[^\\s<>()]+))/g"
+  ],
+  "src/services/work/diagram.ts": [
+   "/^Note\\s+(left of|right of|over)\\s+[^:]+:/i",
+   "/^(participant|actor)\\s+(.+?)(?:\\s+as\\s+(.+))?$/",
+   "/^([\\w-]+)\\s+\\S*(?:--|\\.\\.)\\S*\\s+([\\w-]+)\\s*:/",
+   "/(?:^|[\\s;&>-])([A-Za-z_][\\w-]*)\\s*(\\(\\[|\\[\\(|\\[\\[|\\(\\(\\(|\\(\\(|\\{\\{|\\[\\/|\\[\\\\|>|\\[|\\(|\\{)\\s*(\"?)(.*?)\\3\\s*(\\]\\)|\\)\\]|\\]\\]|\\)\\)\\)|\\)\\)|\\}\\}|\\/\\]|\\\\\\]|\\]|\\)|\\})/g",
+   "/^(\\s*)(participant|actor)\\s+(.+?)(?:\\s+as\\s+(.+))?\\s*$/",
+   "/^(\\s*)class\\s+([\\w]+)(?:\\[\"([^\"]*)\"\\])?(.*)$/"
+  ],
+  "src/services/work/fptReports.ts": [
+   "/^(?:iter(?:ation)?|i|sprint)\\s*[-_ ]?\\s*(\\d+)$/i"
+  ],
+  "src/services/work/fptTests.ts": [
+   "/^<\\s*[a-z]+\\s*\\d*\\s*>$/i"
+  ],
+  "src/services/work/meetingRules.ts": [
+   "/^\\s*L?\\s*(\\d+)\\s*$/i"
+  ],
+  "src/services/work/qna.service.ts": [
+   "/^(BR|UC|SM)\\s*-?\\s*0*(\\d{1,4})$/",
+   "/^FE\\s*-?\\s*0*(\\d{1,5})$/"
+  ],
+  "src/services/work/reportBuilder.ts": [
+   "/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/"
+  ],
+  "src/services/work/specFidelity.ts": [
+   "/^\\s*(?:[-*•]\\s*)?(?:(?:given|then)\\s|(?:happy|unhappy|ac\\s*\\d*|scenario|kịch\\s*bản|cho\\s*trước|khi|thì|tiêu\\s*chí\\s*\\d*)\\s*:)/iu"
+  ],
+  "src/services/work/sqlDesign/mermaidErd.ts": [
+   "/^([A-Za-z][A-Za-z0-9 ]*?)\\s*(?:\\(([^)]*)\\))?$/"
+  ],
+  "src/services/work/swr.ts": [
+   "/^\\s*(?:FE\\s*-?\\s*)?0*(\\d{1,5})\\s*$/i",
+   "/^(\\d+|n)?\\s*:\\s*(\\d+|n)?\\s*\\{(.*)\\}$/i"
+  ],
+  "src/services/work/swr6b.ts": [
+   "/^\\s*(?:SH\\s*-?\\s*)?(\\d{1,6})\\s*$/i",
+   "/^\\s*(?:ELC\\s*-?\\s*)?(\\d{1,6})\\s*$/i"
+  ],
+  "src/services/work/swrElic.service.ts": [
+   "/^\\s*(?:SV\\s*-?\\s*)?(\\d{1,6})\\s*$/i"
+  ],
+  "src/services/work/toolRegistry/swr.ts": [
+   "/^\\s*(FE|UC)\\s*-?\\s*(\\d{1,5})\\s*$/i"
+  ],
+  "src/services/work/toolRegistry/swr6b.ts": [
+   "/^\\s*(?:ELC\\s*-?\\s*)?(\\d{1,6})\\s*$/i",
+   "/^\\s*(?:SH\\s*-?\\s*)?(\\d{1,6})\\s*$/i"
+  ],
+  "src/services/work/xlsxStyled.ts": [
+   "/\"[^\"]*\"|\\[[^\\]]*\\]/g"
+  ],
+  "src/utils/chuTuyenTinh.ts": [
+   "/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/",
+   "/(\\d+)\\s*$/"
+  ]
+ },
+ "Nội dung bài học, bài viết do admin soạn hoặc seed từ kho": {
+  "src/services/course/toMau/index.ts": [
+   "/.*language-(\\w+)/"
+  ],
+  "src/services/course/toMau/toMauDong.ts": [
+   "/(?<![\\w-])(?<!\\b0 )(?:Permission denied|Connection refused|Segmentation fault|[Oo]ut of memory|[Aa]uthentication failure|command not found|No such file or directory|FATAL|CRITICAL|I\\/O error|ERROR|FAILED|FAIL|Error|Failed|failed|denied|refused|unhealthy|NotReady|CrashLoopBackOff|ImagePullBackOff|ErrImagePull|OOMKilled|Evicted|ECONNREFUSED|ECONNRESET|ETIMEDOUT|ENOENT|EACCES|EADDRINUSE|timed out|Exited \\([1-9]\\d*\\)|not ok(?= \\d)|(?:error|fatal)(?=:)|[A-Z]\\w*(?:Error|Exception)(?=:|$))(?![\\w-])(?!\\s*[:=]?\\s*0\\b)|(?<!\\b0 )[✗✖✘❌]/g",
+   "/^\\s*(?:\\+)?-{2,}(?:[-+=|\\s]*-)?[-+|\\s]*$/",
+   "/^(:\\s+)(\\S.*?)(\\s+#\\s.*)?$/",
+   "/[|]| {2,}|^\\s*[\\w ]+\\s*$/",
+   "/^(use|show|it|exit|quit|help|\\.\\w+)\\b([^\\n]*?)(\\s*\\/\\/.*)?$/",
+   "/^\\s*\\+?-{2,}[-+|]*\\+[-+|]*-\\+?\\s*$/"
+  ],
+  "src/services/course/toMau/toMauLenh.ts": [
+   "/(?:\\d{1,3}\\.){3}\\d{1,3}(?:\\.\\d{2,5}|\\/\\d+)?(?::\\d+)?(?![\\w.]*\\w)|https?:\\/\\/[^\\s\"'<>]+/y",
+   "/^-?\\d+(?:\\.\\d+|,\\d{3}(?!\\d)|(?<=^-?0),\\d+)*(?:[kKMGT]?i?B|[KMGTkm]|ms|s|h|d|%)?(?![\\p{L}\\p{N}_.-]*[\\p{L}\\p{N}_])/u"
+  ],
+  "src/services/course/xemTruoc/cauHoi.ts": [
+   "/<code[^>]*>([\\s\\S]*?)<\\/code>/gi",
+   "/[./:-]+$/"
+  ],
+  "src/services/course/xemTruoc/dom.ts": [
+   "/(?:(?<!\\p{L})(?:log|lg|lim|max|min|sup|inf|proj|comp|orth|prox|argmax|argmin)|[Σ∑∏∫⋃⋂])(?:[_^](?:\\([^()]*\\)|[\\p{L}\\p{N}∞]+)|[⁰¹²³⁴-⁹₀-₉ⁿ⁺⁻])*$/u"
+  ],
+  "src/services/course/xemTruoc/rut.ts": [
+   "/tình huống (?:đời|đi làm|thực|thật)|ở công ty làm thế nào|khi đi làm|\\bhow (?:[\\w-]+ ){0,3}(?:compan(?:y|ies)|teams?|industry)\\b|\\bhow (?:it|this)(?:['’]s| is| works).*(?:compan|at work|industry)|\\b(?:at|on|in) (?:work|the job|a real job)\\b|real-(?:life|world) (?:situation|scenario|perspective)|real situations?/i",
+   "/`[^`]*`|\\s*\\((?=\\p{Ll})[^()`]*\\)/gu",
+   "/[/?#].*$/",
+   "/\\d+\\s*(?:phút|min)/i",
+   "/(\\d+)\\s*(?:phút|min)/i",
+   "/(?:Đạt khi|Pass when|Done when)\\s*:?\\s*(.+)$/i",
+   "/\\n+$/",
+   "/^\\n+|\\s+$/g",
+   "/\\d+\\.\\d+/g",
+   "/^\\s*[^\\p{L}\\p{N}]*(\\d{1,2}\\.\\d{1,2})\\s*[—–:.-]/u"
+  ],
+  "src/services/courseTutor.context.ts": [
+   "/<\\/?div\\b[^>]*>/gi",
+   "/<details\\b[^>]*>(?:(?!<details\\b)[\\s\\S])*?<\\/details>/gi"
+  ],
+  "src/services/ctlanguage/congDongGau.ts": [
+   "/^[ \\t]*\\|?[ \\t]*:?-{2,}:?[ \\t]*(\\|[ \\t]*:?-{2,}:?[ \\t]*)*\\|?[ \\t]*$\\n?/gm"
+  ],
+  "src/services/ctlanguage/goiTheoBaiThuan.ts": [
+   "/\\s*\\(\\d+[–-]\\d+.*\\)$/",
+   "/（[^）]*）|\\([^)]*\\)/g"
+  ],
+  "src/services/ctlanguage/troChoiDeThuan.ts": [
+   "/[（(][^）)]*[）)]/g"
+  ],
+  "src/services/techTrendsRenderer.service.ts": [
+   "/<\\s*\\/?\\s*([a-zA-Z][a-zA-Z0-9]*)([^>]*)>/g",
+   "/[a-zA-Z][a-zA-Z0-9-]*\\s*=\\s*(?:\"[^\"]*\"|'[^']*'|[^\\s>]+)/g"
+  ],
+  "src/services/video/phuDeDaNgu.ts": [
+   "/<[^>]+>/g"
+  ],
+  "src/services/exam/moPhong.ts": [
+   "/<[^>]+>/g"
+  ],
+  "src/services/examComment.service.ts": [
+   "/<[^>]+>/g"
+  ],
+  "src/services/hocLieu/veMarkdown.ts": [
+   "/<pre\\b[^>]*>([\\s\\S]*?)<\\/pre>/gi",
+   "/<[^>]+>/g",
+   "/\\n+$/",
+   "/<(strong|b)\\b[^>]*>([\\s\\S]*?)<\\/\\1>/gi",
+   "/<(em|i)\\b[^>]*>([\\s\\S]*?)<\\/\\1>/gi",
+   "/<code\\b[^>]*>([\\s\\S]*?)<\\/code>/gi",
+   "/<a\\b[^>]*href\\s*=\\s*[\"']([^\"']+)[\"'][^>]*>([\\s\\S]*?)<\\/a>/gi",
+   "/<img\\b[^>]*alt\\s*=\\s*[\"']([^\"']*)[\"'][^>]*>/gi",
+   "/<li\\b[^>]*>/gi",
+   "/<tr\\b[^>]*>/gi",
+   "/[ \\t]+\\n/g"
+  ]
+ },
+ "Trang và nguồn tin ngoài do máy chủ hoặc admin chọn, đã có trần số byte tải về": {
+  "src/services/makerlab/musicTim.ts": [
+   "/(?:^|[\\s,.!?])(bật|mở|phát|play|cho\\s+(?:tao|tôi|tui|mình|em|anh)?\\s*nghe|muốn\\s+nghe|^nghe)\\s+((?:(?:cho|tao|tôi|tui|mình|em|anh|một|cái|vài|mấy|đi)\\s+){0,4}(?:nhạc|bài hát|bài|bản nhạc|ca khúc|song|music|playlist)\\b[^?.!]*)/",
+   "/(\\s+(đi|nhé|nha|ấy|đó|với|giùm|giúp|coi|xem|nào|chưa|đi mà|mày|nữa|được không|không|thử|đây|cái|đã))+\\s*$/"
+  ],
+  "src/services/makerlab/web.ts": [
+   "/<[^>]*>/g",
+   "/<title[^>]*>([\\s\\S]*?)<\\/title>/",
+   "/<description[^>]*>([\\s\\S]*?)<\\/description>/",
+   "/<summary[^>]*>([\\s\\S]*?)<\\/summary>/",
+   "/<a[^>]*class=['\"]result-link['\"][^>]*>([\\s\\S]*?)<\\/a>/g",
+   "/<td[^>]*class=['\"]result-snippet['\"][^>]*>([\\s\\S]*?)<\\/td>/g"
+  ],
+  "src/services/nhac/chuBai.ts": [
+   "/[([][^)\\]]*\\b(official|audio|mv|m\\/v|lyrics?|video|visualizer)\\b[^)\\]]*[)\\]]/gi"
+  ],
+  "src/services/nhac/nguonMo.ts": [
+   "/<[^>]+>/g"
+  ],
+  "src/services/techTrends/news.service.ts": [
+   "/\\[([^\\]]*)\\]\\((https?:\\/\\/[^)\\s]+)([^)]*)\\)/g",
+   "/<(https?:\\/\\/[^>\\s]+)>/g"
+  ],
+  "src/services/techTrends/rss.ts": [
+   "/<[^>]+>/g",
+   "/<link(?:\\s[^>]*)?>([^<]+)<\\/link>/i",
+   "/<link\\s[^>]*\\/?>/gi",
+   "/<enclosure\\s[^>]*>/i",
+   "/<(?:description|summary|content)(?:\\s[^>]*)?>([\\s\\S]*?)<\\/(?:description|summary|content)>/i",
+   "/<img[^>]+src\\s*=\\s*[\"']([^\"']+)[\"']/i",
+   "/<(item|entry)(?:\\s[^>]*)?>[\\s\\S]*?<\\/\\1>/gi"
+  ],
+  "src/services/video/themVideo.service.ts": [
+   "/<[^>]+>/g"
+  ]
+ },
+ "Chạy trong hạn giờ 5 giây (utils/docMa.ts): đọc mã nguồn, lược đồ CSDL của dự án": {
+  "src/services/work/diagramGen.ts": [
+   "/\\(.*$/",
+   "/^\\s*enum\\s+(\\w+)\\s*\\{([^}]*)\\}/gm",
+   "/^(\\w+)\\s+(\\w+)(\\[\\])?(\\?)?(.*)$/",
+   "/^([\\w\"`[\\]]+)\\s+([\\w]+(?:\\s*\\([^)]*\\))?(?:\\s+varying(?:\\s*\\([^)]*\\))?)?)(.*)$/i",
+   "/@Entity[\\s\\S]{0,400}?(?:class|data class)\\s+(\\w+)[^{]*\\{([\\s\\S]*)\\}\\s*$/m",
+   "/((?:@\\w+(?:\\([^)]*\\))?\\s*)*)(?:private|protected|public)?\\s*(?:final\\s+)?(?:val|var\\s+)?([\\w<>, ?]+?)\\s+(\\w+)\\s*(?:=[^;]*)?;/g",
+   "/<.*$/",
+   "/(?:export\\s+)?(?:default\\s+)?(abstract\\s+)?(class|interface)\\s+(\\w+)(?:<[^>{]*>)?(?:\\s+extends\\s+([\\w.]+)(?:<[^>{]*>)?)?(?:\\s+implements\\s+([\\w.,\\s<>]+?))?\\s*\\{/g",
+   "/((?:@\\w+(?:\\([^)]*\\))?\\s*)*)(?:public\\s+|protected\\s+|private\\s+)?(abstract\\s+)?(?:final\\s+)?(class|interface|enum|record)\\s+(\\w+)(?:<[^>{]*>)?(?:\\s+extends\\s+([\\w.]+)(?:<[^>{]*>)?)?(?:\\s+implements\\s+([\\w.,\\s<>]+?))?\\s*[({]/g",
+   "/(?:^|[;\\n])\\s*(public|private|protected)?\\s*(?:readonly\\s+)?(\\w+)\\??\\s*:\\s*([^;=\\n]+?)\\s*(?:=[^;\\n]*)?[;\\n]/g",
+   "/(?:^|[;\\n])\\s*(public|private|protected)?\\s*(?:static\\s+)?(?:async\\s+)?(\\w+)\\s*\\(([^)]*)\\)\\s*(?::\\s*([^;{\\n]+))?/g",
+   "/(?:^|[;}\\n])\\s*(?:@\\w+(?:\\([^)]*\\))?\\s*)*(public|private|protected)?\\s*(?:static\\s+)?(?:final\\s+)?([\\w<>, ?[\\]]+?)\\s+(\\w+)\\s*(?:=[^;]*)?;/g",
+   "/(public|private|protected)\\s+(?:static\\s+)?(?:final\\s+)?(?:synchronized\\s+)?([\\w<>, ?[\\]]+?)\\s+(\\w+)\\s*\\(([^)]*)\\)/g",
+   "/^-\\s*[\"']?([^\"'#]+?)[\"']?\\s*$/"
+  ],
+  "src/services/work/sdsFill.ts": [
+   "/\\b(?:public\\s+|abstract\\s+|final\\s+)*(class|interface|enum|record)\\s+([A-Z]\\w*)/",
+   "/(?<=^|[;{}])\\s*((?:public|protected|private)?)\\s*((?:static\\s+|final\\s+|transient\\s+|volatile\\s+)*)([\\w<>[\\],.? ]+?)\\s+(\\w+)\\s*(?:=[^;]*)?;/g",
+   "/(?<=^|[;{}])\\s*((?:public|protected|private)?)\\s*((?:static\\s+|final\\s+|abstract\\s+|synchronized\\s+|default\\s+)*)(?:<[^>]+>\\s*)?([\\w<>[\\],.? ]+?)\\s+(\\w+)\\s*\\(([^)]*)\\)\\s*(?:throws\\s+[\\w., ]+)?\\s*(?:\\{\\}|;)/g"
+  ]
+ },
+ "Gặp dấu \"<\" lạc là ném lỗi ngay ở lần khớp đầu, không quét lại từ dấu sau (đã đo)": {
+  "src/services/work/testResults.ts": [
+   "/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>|<!--[\\s\\S]*?-->|<\\?[\\s\\S]*?\\?>|<!DOCTYPE[^>[]*(?:\\[[\\s\\S]*?\\])?\\s*>|<(\\/?)([A-Za-z_][\\w:.-]*)((?:\\s+[^\\s=/>]+(?:\\s*=\\s*(?:\"[^\"]*\"|'[^']*'))?)*)\\s*(\\/?)>|([^<]+)|(<)/g"
+  ]
+ }
+}

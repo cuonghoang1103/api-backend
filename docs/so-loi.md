@@ -4603,3 +4603,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** chỉ xét 2.000 ký tự đầu, bỏ dấu ở cuối bằng vòng lặp; test đo thời gian với chuỗi 300.000 ký tự.
 - **Ảnh hưởng:** mọi lượt hỏi gia sư bài học; chưa thấy sự cố thật.
 - **Bài học:** chữ do client gửi phải bị cắt trần TRƯỚC regex đầu tiên. Regex dạng `[x]+$` trên chữ dài là bẫy.
+
+## 23/12/2026 — Regex chạy chậm trên chữ rất dài làm đứng cả web (REGEXTREO2312)
+- **Triệu chứng:** một yêu cầu có chữ rất dài, hoặc tệp Excel vài KB nở ra nhiều khi giải nén, giữ tiến trình Node bận từ vài giây tới nhiều phút; mọi người dùng khác phải chờ.
+- **Nguyên nhân:** nhiều regex kiểm email, bỏ thẻ HTML, cắt khoảng trắng cuối, đọc XML tốn thời gian theo bình phương hoặc lập phương độ dài, và chạy trước bước kiểm độ dài.
+- **Cách sửa:** hàm tuyến tính dùng chung ở `src/utils/chuTuyenTinh.ts`, `src/utils/xmlTuyenTinh.ts`; trần độ dài đặt trước phép dò; việc đọc mã nguồn, Markdown, Excel có hạn giờ (`src/utils/coHan.ts`); Excel có trần giải nén, số dòng, số cột, số ô. `/ai/chat/sync` có trần và hạn mức như `/chat`. Kết quả đã so với bản cũ trên tệp thật và chuỗi ngẫu nhiên.
+- **Ảnh hưởng:** chưa thấy sự cố thật. "a < b" trong chữ thường nay không còn bị nuốt khi bỏ thẻ HTML; tệp Excel có ô ngoài 200.000 dòng hoặc 2.000 cột bị từ chối.
+- **Bài học:** không đặt hai phép lặp cạnh nhau cùng nhận một ký tự. `scripts/kiem-regex.test.mjs` đo mọi regex mới trong src/, chỗ được miễn phải ghi lý do ở `scripts/regex-mien.json`.

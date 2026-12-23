@@ -65,7 +65,7 @@ export function phamVi(bai?: number): string {
   return `Người học đang ở Bài ${n} giáo trình できる日本語 初級 (sơ cấp, ポイント 1 → hết Bài ${n}). Câu gợi ý không dùng ngữ pháp ngoài sơ cấp.`;
 }
 
-const sach = (x: unknown, n: number) => String(x ?? '').replace(/\{!?([^|}]+)\|[^}]+\}/g, '$1').replace(/\s+/g, ' ').trim().slice(0, n);
+const sach = (x: unknown, n: number) => String(x ?? '').slice(0, n * 8).replace(/\{!?([^{|}]+)\|[^{}]+\}/g, '$1').replace(/\s+/g, ' ').trim().slice(0, n);
 
 /** Gợi ý cho Whisper: CHỈ câu hỏi (không đưa câu mẫu — Whisper hay "chép" lại lời gợi ý khi người học nói khác). */
 export function goiYWhisper(cauHoi: string): string {

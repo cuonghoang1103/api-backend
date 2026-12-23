@@ -75,7 +75,7 @@ export function nhanKyNang(cau: string, coAnh = false): KyNangTroLy | null {
   if (!c) return null;
 
   if (/```/.test(c)
-    || /^\s*(import|from|def|class|function|const|let|var|public|#include|SELECT|INSERT|UPDATE)\s/m.test(c)
+    || /^[^\S\n]*(import|from|def|class|function|const|let|var|public|#include|SELECT|INSERT|UPDATE)\s/m.test(c)
     || /=>|\w+\([^)]*\)\s*[{;]/.test(c)
     || TU_CODE.test(c)) {
     return 'code';

@@ -20,8 +20,8 @@ export interface UcNameCheck { uc: string; name: string; issue: string | null; i
 
 /** Tiêu đề thẻ "khớp" tên UC khi (bỏ dấu, bỏ mã UC-xx/ngoặc) bằng nhau hoặc chứa nhau. */
 export function sameUcName(ucName: string, issueTitle: string): boolean {
-  const a = fold(ucName.replace(/\bUC-?\d+\b/gi, '').replace(/\([^)]*\)/g, ''));
-  const b = fold(issueTitle.replace(/\bUC-?\d+\b/gi, '').replace(/\([^)]*\)/g, '').replace(/^\[[^\]]*\]\s*/, ''));
+  const a = fold(ucName.replace(/\bUC-?\d+\b/gi, '').replace(/\([^()]*\)/g, ''));
+  const b = fold(issueTitle.replace(/\bUC-?\d+\b/gi, '').replace(/\([^()]*\)/g, '').replace(/^\[[^\]]*\]\s*/, ''));
   return !!a && !!b && (a === b || b.includes(a) || a.includes(b));
 }
 

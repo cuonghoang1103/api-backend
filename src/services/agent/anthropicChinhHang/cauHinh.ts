@@ -25,7 +25,7 @@ import { bangModel, hangSo, laMaCuongMini, timModel } from '../bangModel.js';
 
 /** Gốc API, KHÔNG kèm `/v1`. Đổi được để test trỏ vào máy chủ giả trên 127.0.0.1. */
 export function gocChinhHang(): string {
-  const goc = (process.env.ANTHROPIC_CHINH_HANG_BASE_URL?.trim() || 'https://api.anthropic.com').replace(/\/+$/, '');
+  const goc = (process.env.ANTHROPIC_CHINH_HANG_BASE_URL?.trim() || 'https://api.anthropic.com').replace(/(?<!\/)\/+$/, '');
   /* Chốt an toàn: lúc chạy test mà vẫn trỏ api.anthropic.com thật ⇒ ném ngay
      (cùng tinh thần dây bẫy R2 trong CLAUDE.md). Test không bao giờ được tốn
      credit thật. */

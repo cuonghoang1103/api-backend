@@ -17,6 +17,9 @@
  * đường dẫn về bài học được ghi thành chữ thường. `generateJSON` tự rơi mark
  * link khi nhập markdown (giữ chữ, mất href).
  */
+import { AppError } from '../middleware/errorHandler.js';
+import { boCuoi, chuTieuDe } from '../utils/chuTuyenTinh.js';
+import { coHan, QuaHan } from '../utils/coHan.js';
 import { generateHTML, generateJSON } from '@tiptap/html';
 import { marked } from 'marked';
 import type { JSONContent } from '@tiptap/core';
@@ -35,7 +38,7 @@ export function htmlToDoc(html: string): TiptapDoc {
   // `marked` ghi ngôn ngữ vào class của <code>; codeBlock phía máy chủ không đọc
   // class đó. Gán lại theo THỨ TỰ xuất hiện — ProseMirror duyệt cây theo đúng
   // thứ tự tài liệu, cùng thứ tự với regex quét chuỗi HTML.
-  const langs = [...html.matchAll(/<pre[^>]*>\s*<code(?:\s+class="([^"]*)")?/g)].map((m) => {
+  const langs = [...html.matchAll(/<pre[^<>]*>\s*<code(?:\s+class="([^"<]*)")?/g)].map((m) => {
     const cls = m[1] ?? '';
     const found = /(?:^|\s)language-([\w+#.-]{1,30})/.exec(cls);
     return found ? found[1] : '';
@@ -59,8 +62,13 @@ export function docToHtml(doc: TiptapDoc): string {
  * Markdown → HTML. `breaks: true` vì người dùng ghi nhanh gõ Enter là muốn
  * xuống dòng thật, không phải chờ một dòng trống.
  */
+const HAN_MD_MS = 3_000;
 export function markdownToHtml(md: string): string {
-  return marked.parse(md ?? '', { gfm: true, breaks: true, async: false }) as string;
+  // Thư viện `marked` chậm theo bình phương với vài kiểu chữ ⇒ có hạn giờ; tệp ghi chú thật 500 KB xong trong vài chục mili giây.
+  try { return coHan(HAN_MD_MS, () => marked.parse(md ?? '', { gfm: true, breaks: true, async: false }) as string); } catch (e) {
+    if (e instanceof QuaHan) throw new AppError('Nội dung Markdown quá phức tạp nên không đọc được. Hãy chia nhỏ tệp rồi nhập lại.', 400, 'MARKDOWN_QUA_PHUC_TAP');
+    throw e;
+  }
 }
 
 export function markdownToDoc(md: string): TiptapDoc {
@@ -85,8 +93,12 @@ export function nodeText(node: JSONContent | undefined): string {
 
 /** Tiêu đề từ markdown: dòng `# ...` đầu tiên, không có thì null. */
 export function titleFromMarkdown(md: string): string | null {
-  const m = /^\s{0,3}#\s+(.+?)\s*#*\s*$/m.exec(md);
-  return m ? m[1].replace(/[*_`]/g, '').trim().slice(0, 300) || null : null;
+  for (const dong of md.split(/\r\n|[\n\r]/)) {
+    if (!/^\s{0,3}#\s/.test(dong)) continue;
+    const t = chuTieuDe(dong.trim(), 1);
+    if (t) return t.replace(/[*_`]/g, '').trim().slice(0, 300) || null;
+  }
+  return null;
 }
 
 // ─── Mẫu trang ───────────────────────────────────────────────
@@ -455,7 +467,7 @@ export function findTemplate(key: unknown): NoteTemplate | null {
 
 /** Mặt trước thẻ ôn: "Lệnh nào để <nghĩa>?" */
 export function matTruocThe(nghia: string): string {
-  const n = nghia.trim().replace(/[.?!…]+$/, '');
+  const n = boCuoi(nghia.trim(), '.?!…');
   return `Lệnh nào để ${n}?`;
 }
 

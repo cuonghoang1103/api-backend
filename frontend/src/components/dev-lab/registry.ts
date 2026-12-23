@@ -48,6 +48,13 @@ export const DEV_LABS: Record<string, LabDef> = {
     presets: ['branch', 'ff', 'merge', 'rebase', 'shared'],
     load: () => import('./GitSim'),
   },
+  mvcc: {
+    en: 'Two sessions, one table', vi: 'Hai phiên, một bảng', chapterEn: 'SQL', chapterVi: 'SQL',
+    descEn: 'Two PostgreSQL sessions work on the same row. See which version each of them reads, who waits for whom, how an update gets lost, and how a deadlock ends.',
+    descVi: 'Hai phiên PostgreSQL làm việc trên cùng một dòng. Thấy mỗi bên đọc phiên bản nào, ai chờ ai, một lần ghi bị mất ra sao, và deadlock kết thúc thế nào.',
+    presets: ['read', 'snapshot', 'lost', 'lock', 'deadlock'],
+    load: () => import('./MvccSim'),
+  },
   agent: {
     en: 'The agent loop, with a person in it', vi: 'Vòng lặp agent, có người duyệt', chapterEn: 'AI', chapterVi: 'AI',
     descEn: 'A model asks for tools, your program decides what may run, and you approve the refund. Includes an order hidden in the data and a loop that never stops.',

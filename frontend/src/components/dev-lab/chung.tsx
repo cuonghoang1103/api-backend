@@ -22,7 +22,7 @@ export const PhimTat = ({ lang }: { lang: Lang }) => (
 );
 
 const TU_JS = /('(?:[^'\\]|\\.)*')|\b(function|return|const|let|async|await)\b/g;
-const TU_SQL = /('(?:[^'\\]|\\.)*')|\b(SELECT|FROM|LEFT JOIN|INNER JOIN|JOIN|ON|WHERE|GROUP BY|ORDER BY|LIMIT|CREATE INDEX)\b/g;
+const TU_SQL = /('(?:[^'\\]|\\.)*')|\b(SELECT|FROM|LEFT JOIN|INNER JOIN|JOIN|ON|WHERE|GROUP BY|ORDER BY|LIMIT|CREATE INDEX|BEGIN|COMMIT|ROLLBACK|ISOLATION LEVEL|REPEATABLE READ|UPDATE|SET|FOR UPDATE|VACUUM|VERBOSE)\b/g;
 const TU_PY = /('(?:[^'\\]|\\.)*')|\b(def|return|import|from|for|in|is|not|if|else|print|None|True|False)\b/g;
 const TU = { js: TU_JS, sql: TU_SQL, py: TU_PY };
 export function toMau(dong: string, loai: keyof typeof TU): ReactNode[] {

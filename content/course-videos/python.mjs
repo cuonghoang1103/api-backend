@@ -4,5 +4,9 @@
 export default {
   courseSlug: 'python',
   lessons: {
+    'py-0-3-js-sang-python': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/00-vi-sao-python/00-05-js-sang-python-0e6ad0f2.mp4' }, defaultVideoTrack: 'VI' },
+    'py-1-3-dieu-kien': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/01-kieu-du-lieu-va-luong/01-03-dieu-kien-6684b0ac.mp4' }, defaultVideoTrack: 'VI' },
+    'py-1-1-kieu-du-lieu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/01-kieu-du-lieu-va-luong/01-01-kieu-du-lieu-319ace8c.mp4' }, defaultVideoTrack: 'VI' },
+    'py-1-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/01-kieu-du-lieu-va-luong/01-05-lab-da97a161.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

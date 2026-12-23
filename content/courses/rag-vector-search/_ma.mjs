@@ -2399,7 +2399,6 @@ UPDATE jobs SET tries = tries + 1, problem = %s,
     not_before = clock_timestamp() + interval '1 minute' * 2 ^ tries
 WHERE origin = %s
 """
-GONE = "DELETE FROM passages WHERE origin = %s AND id <> ALL(%s)"
 type Read = Callable[[str], list[Passage]]
 
 
@@ -2414,16 +2413,15 @@ def sync_file(
     rows = db.execute("SELECT id, origin, fingerprint FROM passages").fetchall()
     there = {id: (place, mark) for id, place, mark in rows}
     mine = {id for id, (place, _) in there.items() if place == origin}
-    # ⟦an empty or half copied file: only the night shift with its limit may delete|||tệp trống hay chép dở: chỉ ca đêm, có chốt chặn, mới được xoá⟧
-    if len(mine - {p.id for p in found}) > len(mine) / 2:
-        raise ValueError("more than half of this file would vanish")
+    # ⟦perhaps only half of it has arrived: deleting is for the night, with its limit|||có khi tệp mới chép được một nửa: xoá là việc của ca đêm, có chốt chặn⟧
+    if missing := mine - {p.id for p in found}:
+        raise ValueError(f"{len(missing)} rules would vanish")
     others = {place: "" for place, _ in there.values() if place != origin}
     one_place_each({origin: found}, others, there)
     changed = [p for p in found if there.get(p.id) != (origin, fingerprint(p))]
     for p in changed:
         save(db, origin, p, store)
-    gone = db.execute(GONE, [origin, [p.id for p in found]]).rowcount
-    return f"{len(changed)} written, {gone} deleted"
+    return f"{len(changed)} of {len(found)} written"
 
 
 def work(db: psycopg.Connection, read: Read, store: Cache) -> str:
@@ -2458,6 +2456,7 @@ ENDING = """
 SELECT p.id, p.title, p.valid_to, n.id
 FROM passages p LEFT JOIN passages n
   ON n.title = p.title AND n.id <> p.id AND n.valid_from = p.valid_to + 1
+  AND substring(n.id FROM '^[A-Z]+') = substring(p.id FROM '^[A-Z]+')
 WHERE p.valid_to BETWEEN %(today)s AND %(today)s + %(days)s AND p.binding
 ORDER BY p.valid_to, p.id
 """
@@ -2471,7 +2470,8 @@ def ending(
 `;
 const WATCH_SQL = `
 CREATE TABLE IF NOT EXISTS asked (
-    at      timestamptz NOT NULL DEFAULT now(),
+    -- ⟦only the hour: with the minute, another log would tell who it was|||chỉ ghi giờ: ghi cả phút thì đối chiếu nhật ký khác là biết ai hỏi⟧
+    at      timestamptz NOT NULL DEFAULT date_trunc('hour', now()),
     outcome text NOT NULL,          -- answered, silent, broken
     dropped int  NOT NULL,          -- ⟦sentences without proof|||số câu không chứng minh được⟧
     quoted  text[] NOT NULL,        -- ⟦ids of the rules, never the question|||mã quy định, không bao giờ ghi câu hỏi⟧
@@ -2637,14 +2637,22 @@ def counts(
     return dict(db.execute(COUNTS, [start, end]).fetchall())
 
 
+LAST_NIGHT = "SELECT max(at) FROM runs WHERE name = 'night'"
+
+
 def concerns(db: psycopg.Connection, today: date) -> list[str]:
     """⟦each line is work for somebody; empty: have a coffee|||mỗi dòng là việc cho ai đó; rỗng: đi uống cà phê⟧"""
     result = []
     end = datetime.combine(today, time(), VIET_NAM)
     start, past = end - timedelta(days=1), end - timedelta(days=29)
+    (last,) = db.execute(LAST_NIGHT).fetchone()
+    if last is None or last < end:
+        when = f"{last.astimezone(VIET_NAM):%d/%m %H:%M}" if last else "never"
+        result.append(f"no night run since midnight, the last one: {when}")
     now, before = counts(db, start, end), counts(db, past, start)
     n, n_before = sum(now.values()), sum(before.values())
-    if n == 0:
+    # ⟦Sunday is quiet by itself|||Chủ nhật thì vốn đã vắng⟧
+    if n == 0 and start.weekday() < 6:
         result.append("nobody asked anything yesterday: is the assistant running?")
     for name in ("silent", "broken"):
         k = now.get(name, 0)
@@ -2672,8 +2680,115 @@ if __name__ == "__main__":
         today = date.fromisoformat(sys.argv[1])
     with connect() as db:
         lines = concerns(db, today)
+    # ⟦always a line with the time: an old page or no page is an alarm, too|||lúc nào cũng có dòng ghi giờ: bản tin cũ hay không có bản tin cũng là báo động⟧
+    print(f"{datetime.now(VIET_NAM):%d/%m %H:%M}, report for {today:%d/%m}")
     print("\\n".join(lines) or "nothing needs you today")
     sys.exit(1 if lines else 0)
+`;
+const CHANGE_MODEL_PY = `
+"""⟦Another embedding model: fill beside, check, exchange once.|||Đổi mô hình embedding: điền bên cạnh, kiểm, tráo một lần.⟧"""
+
+import psycopg
+from psycopg import sql
+
+from embed import Embedder
+
+MISSING = "SELECT passage_id, part, text FROM pieces WHERE {} IS NULL ORDER BY 1, 2"
+# ⟦AND text: if somebody has just changed the words, this vector belongs to nobody|||AND text: nếu có người vừa đổi chữ thì vector này không còn là của ai⟧
+SET = "UPDATE pieces SET {} = %s WHERE passage_id = %s AND part = %s AND text = %s"
+WHICH = """
+SELECT col_description(attrelid, attnum) FROM pg_attribute
+WHERE attrelid = 'pieces'::regclass AND attname = 'embedding'
+"""
+
+
+def begin(db: psycopg.Connection, old: str, new: str) -> None:
+    """⟦a second column; each one carries the name of its model as a comment|||thêm cột thứ hai; mỗi cột mang tên mô hình của mình trong phần ghi chú⟧"""
+    db.execute("ALTER TABLE pieces ADD COLUMN next vector(384)")
+    for column, model in (("embedding", old), ("next", new)):
+        note = sql.SQL("COMMENT ON COLUMN pieces.{} IS {}")
+        db.execute(note.format(sql.Identifier(column), sql.Literal(model)))
+
+
+def asks_with(db: psycopg.Connection) -> str:
+    """⟦with which model must a question be asked now?|||bây giờ phải hỏi bằng mô hình nào?⟧"""
+    return db.execute(WHICH).fetchone()[0]
+
+
+def fill(db: psycopg.Connection, column: str, model: Embedder) -> int:
+    """⟦calculates what is missing in this column; run it after every save as well|||tính những ô còn trống của cột này; lần lưu nào xong cũng phải chạy⟧"""
+    name = sql.Identifier(column)
+    rows = db.execute(sql.SQL(MISSING).format(name)).fetchall()
+    if rows:
+        vectors = model.passages([text for *_, text in rows])
+        values = [(v, *row) for v, row in zip(vectors, rows, strict=True)]
+        db.cursor().executemany(sql.SQL(SET).format(name), values)
+    return len(rows)
+
+
+def exchange(db: psycopg.Connection, new: Embedder) -> int:
+    """⟦everything or nothing; gives back how many were still missing|||được tất cả hoặc không gì cả; trả về số ô lúc đó còn trống⟧"""
+    with db.transaction():
+        # ⟦nobody saves until we are done; who asks waits only for the last lines|||tới khi xong không ai lưu được; người hỏi chỉ phải đợi mấy dòng cuối⟧
+        db.execute("LOCK TABLE pieces IN SHARE ROW EXCLUSIVE MODE")
+        late = fill(db, "next", new)
+        # ⟦one empty place is enough, and this is an error and all stays as it was|||chỉ cần một ô trống là lỗi, và mọi thứ còn nguyên như cũ⟧
+        db.execute("ALTER TABLE pieces ALTER next SET NOT NULL")
+        db.execute("ALTER TABLE pieces RENAME embedding TO previous")
+        db.execute("ALTER TABLE pieces ALTER previous DROP NOT NULL")
+        db.execute("ALTER TABLE pieces RENAME next TO embedding")
+    return late
+`;
+const NIGHT_SQL = `
+CREATE TABLE IF NOT EXISTS runs (
+    name     text NOT NULL,
+    at       timestamptz NOT NULL DEFAULT now(),
+    problems int NOT NULL
+);
+`;
+const NIGHT_PY = `
+"""⟦Half past two: compare everything, tidy up, leave a trace that it has run.|||Hai rưỡi đêm: so lại tất cả, dọn dẹp, để lại dấu là đã chạy.⟧"""
+
+import time
+from collections.abc import Callable
+
+import psycopg
+
+from sync import Readers, sync
+from vector_cache import Cache
+
+
+def patiently[T](run: Callable[[], T], tries: int, pause: float) -> T:
+    """⟦a worker is just reading a file? Wait for him instead of losing the night|||đang có người thợ đọc dở một tệp? Đợi, đừng bỏ cả đêm⟧"""
+    while True:
+        tries -= 1
+        try:
+            return run()
+        except RuntimeError as e:
+            if "another sync" not in str(e) or tries < 1:
+                raise
+            time.sleep(pause)
+
+
+def night(
+    db: psycopg.Connection,
+    readers: Readers,
+    store: Cache,
+    tries: int = 20,
+    pause: float = 30,
+) -> dict[str, str]:
+    """⟦gives back what a person has to look at|||trả về những gì cần người xem⟧"""
+    (start,) = db.execute("SELECT clock_timestamp()").fetchone()
+    _, problems = patiently(lambda: sync(db, readers, store), tries, pause)
+    # ⟦read well tonight: no job any more, unless somebody has saved it since|||đêm nay đọc tốt: hết việc, trừ khi từ đó có người lưu lại⟧
+    good = [origin for origin in readers if origin not in problems]
+    db.execute(
+        "DELETE FROM jobs WHERE origin = ANY(%s) AND wanted < %s", [good, start]
+    )
+    db.execute(
+        "INSERT INTO runs (name, problems) VALUES ('night', %s)", [len(problems)]
+    )
+    return problems
 `;
 export default {
   'data.py': { bai: '0.3', ma: DATA },
@@ -2728,10 +2843,13 @@ export default {
   'evaluate.py': { bai: '8.5', ma: EVALUATE_PY },
   'jobs.sql': { bai: '9.1', ma: JOBS_SQL },
   'jobs.py': { bai: '9.1', ma: JOBS_PY },
+  'change_model.py': { bai: '9.1', ma: CHANGE_MODEL_PY },
   'ending.py': { bai: '9.2', ma: ENDING_PY },
   'watch.sql': { bai: '9.3', ma: WATCH_SQL },
   'watch.py': { bai: '9.3', ma: WATCH_PY },
   'answer_cache.sql': { bai: '9.4', ma: ANSWER_CACHE_SQL },
   'answer_cache.py': { bai: '9.4', ma: ANSWER_CACHE_PY },
+  'night.sql': { bai: '9.5', ma: NIGHT_SQL },
+  'night.py': { bai: '9.5', ma: NIGHT_PY },
   'morning.py': { bai: '9.5', ma: MORNING_PY },
 };

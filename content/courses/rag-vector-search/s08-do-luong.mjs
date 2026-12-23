@@ -4,6 +4,36 @@ import MA from './_ma.mjs';
 
 const TRO = ['data.py', 'embed.py', 'measure.py', 'vector_cache.py', 'cutting.py', 'structure.py', 'read_pdf.py', 'ingest.py', 'db.py', 'tables.sql', 'words.sql', 'sync.py', 'nearest.py', 'fulltext.py', 'hybrid.py', 'restore.py', 'find.py', 'candidates.py', 'ask.py', 'judge.py', 'retrieve.py', 'sources.py', 'answer.py', 'check.py', 'assistant.py'];
 
+const MARK_YOURSELF = `
+import sys
+from datetime import date
+from pathlib import Path
+
+from assistant import Assistant
+from data import passages, questions
+from db import connect
+
+# ⟦easy and difficult ones, shuffled: with 20 easy ones you would learn nothing|||câu dễ câu khó xáo lẫn: chấm 20 câu dễ thì chẳng học được gì⟧
+CHOSEN = """Q003 Q029 Q045 Q031 Q042 Q010 Q014 Q030 Q005 Q048
+            Q028 Q026 Q015 Q052 Q002 Q016 Q035 Q007 Q017 Q038""".split()
+file = Path("my_marks.txt")
+if file.exists():
+    sys.exit("my_marks.txt is there already: your marks stay as they are")
+rules = {p.id: p.full for p in passages()}
+pages = {}
+with connect() as db:
+    assistant = Assistant(db)
+    for q in questions():
+        reply = assistant.reply(q.text, date.fromisoformat(q.as_of), q.role)
+        said = " ".join(claim.text for claim in reply.answer.claims)
+        if q.sources and said:
+            rule = "\\n\\n".join(rules[id] for id in q.sources)
+            pages[q.id] = (f"### {q.id}\\nQUESTION, asked on {q.as_of}: {q.text}\\n"
+                           f"RULE: {rule}\\nANSWER: {said}\\nmark: \\n")
+file.write_text("\\n".join(pages[id] for id in CHOSEN), "utf-8")
+print(len(CHOSEN), "answers are waiting in my_marks.txt")
+`;
+
 const B1 = bai({
   so: '8.1', slug: 'rag-8-1-bo-cau-hoi-mau', ten: ['Building a golden question set', 'Xây bộ câu hỏi mẫu chuẩn (golden set)'],
   h2: ['The question list is the most valuable file of the project', 'Bộ câu hỏi là tệp quý nhất của dự án'],
@@ -24,7 +54,10 @@ const B1 = bai({
       ['**On another day** (9): the wedding in October 2025 and the wedding in December 2026.', '**Ngày khác** (9): cưới tháng 10/2025 và cưới tháng 12/2026.'],
       ['**Typed as people type** (16).', '**Gõ như người ta vẫn gõ** (16).']),
     p('Where do they come from? At first you write them yourself, together with somebody who answers such questions every day; twenty are enough to begin. After that the **log** delivers them: questions to which the assistant said “not in the documents”, questions after which somebody called human resources anyway. One rule: the person who writes the answer must not look at what the assistant says.', 'Chúng từ đâu ra? Lúc đầu bạn tự viết, cùng với người ngày nào cũng trả lời những câu như vậy; hai mươi câu là đủ để bắt đầu. Sau đó **nhật ký** sẽ cung cấp: những câu mà trợ lý nói “không có trong tài liệu”, những câu mà hỏi xong người ta vẫn gọi phòng nhân sự. Một luật: người viết đáp án không được nhìn câu trả lời của trợ lý.'),
-    h('3. Marking without a model', '3. Chấm mà không cần mô hình'),
+    h('3. First you', '3. Bạn chấm trước'),
+    p('**Before you read on, mark some answers yourself.** From here on the course talks about single answers, and then you can no longer judge them with fresh eyes. This program writes 20 answers into a file, each with its question, day and rule. Put `right`, `partly` or `wrong` behind every `mark:`, and `partly` means that the main point is right, but something important is missing or wrong. It takes about half an hour. In Lesson 8.3 you compare your marks with those of two AI models.', '**Khoan đọc tiếp, bạn hãy tự chấm vài câu đã.** Từ đây trở đi bài có nhắc tới từng câu trả lời, và khi đó bạn không còn chấm bằng con mắt mới được nữa. Chương trình này ghi 20 câu trả lời ra một tệp, mỗi câu kèm câu hỏi, ngày hỏi và quy định. Điền `right`, `partly` hoặc `wrong` sau mỗi chữ `mark:`, trong đó `partly` là ý chính đúng, nhưng thiếu hoặc sai một điều quan trọng. Mất chừng nửa tiếng. Tới Bài 8.3 bạn sẽ so điểm của mình với điểm của hai mô hình AI.'),
+    chay({ id: '8-3-bai', pg: true, truoc: ['uv run sync.py'], co: TRO, tep: { 'mark_yourself.py': MARK_YOURSELF }, lenh: 'uv run mark_yourself.py 2>/dev/null', win: 'uv run mark_yourself.py' }),
+    h('4. Marking without a model', '4. Chấm mà không cần mô hình'),
     ma('python', MA['mark.py'].ma, 'mark.py'),
     chay({ id: '8-1-cham', pg: true, truoc: ['uv run sync.py'], co: TRO.concat('mark.py'), tep: { 'by_words.py': `
 from datetime import date
@@ -228,36 +261,6 @@ def kappa(a: list[str], b: list[str]) -> float:
 
 `;
 
-const MARK_YOURSELF = `
-import sys
-from datetime import date
-from pathlib import Path
-
-from assistant import Assistant
-from data import passages, questions
-from db import connect
-
-# ⟦easy and difficult ones, shuffled: with 20 easy ones you would learn nothing|||câu dễ câu khó xáo lẫn: chấm 20 câu dễ thì chẳng học được gì⟧
-CHOSEN = """Q003 Q029 Q045 Q031 Q042 Q010 Q014 Q030 Q005 Q048
-            Q028 Q026 Q015 Q052 Q002 Q016 Q035 Q007 Q017 Q038""".split()
-file = Path("my_marks.txt")
-if file.exists():
-    sys.exit("my_marks.txt is there already: your marks stay as they are")
-rules = {p.id: p.full for p in passages()}
-pages = {}
-with connect() as db:
-    assistant = Assistant(db)
-    for q in questions():
-        reply = assistant.reply(q.text, date.fromisoformat(q.as_of), q.role)
-        said = " ".join(claim.text for claim in reply.answer.claims)
-        if q.sources and said:
-            rule = "\\n\\n".join(rules[id] for id in q.sources)
-            pages[q.id] = (f"### {q.id}\\nQUESTION, asked on {q.as_of}: {q.text}\\n"
-                           f"RULE: {rule}\\nANSWER: {said}\\nmark: \\n")
-file.write_text("\\n".join(pages[id] for id in CHOSEN), "utf-8")
-print(len(CHOSEN), "answers are waiting in my_marks.txt")
-`;
-
 const COMPARE = `
 import re
 import sys
@@ -341,9 +344,7 @@ for bad_share in (0.40, 0.10, 0.03, 0.01):
 ` }, lenh: 'python3 alarms.py' }),
     p('With 3% bad sentences five of six alarms hit a **good** one. Whoever deletes automatically throws away 133 right sentences to get rid of 28 wrong ones. So the referee does not delete. He sorts: his “no” puts an answer on the pile that a person reads first. For such a pile 160 of 1,000 with every sixth bad is excellent; without him you would have to read all 1,000. (And 56 of 59 holds for the two kinds of damage that **we** have invented. Real mistakes can be harder to see: the one with the mother-in-law, below, he did not notice.)', 'Khi chỉ 3% số câu hỏng, năm trên sáu báo động trúng vào câu **tốt**. Ai cho tự động xoá thì vứt 133 câu đúng để bỏ được 28 câu sai. Vì vậy trọng tài không xoá. Ông ta phân loại: tiếng “không” của ông đưa câu trả lời vào chồng mà người đọc trước. Với chồng đó, 160 trên 1.000 mà cứ sáu câu có một câu hỏng là rất tốt; không có ông ta thì bạn phải đọc cả 1.000. (Và 56 trên 59 chỉ đúng cho hai kiểu phá do **ta** tự nghĩ ra. Lỗi thật có thể khó thấy hơn: ca mẹ vợ, ở bên dưới, ông ta không nhận ra.)'),
     h('4. Marking against the right rule', '4. Chấm theo quy định đúng'),
-    p('**Before you read on, mark some yourself.** This program writes 20 answers into a file, each with its question, day and rule. Put `right`, `partly` or `wrong` behind every `mark:`, with the words of the referee: partly means that the main point is right, but something important is missing or wrong. It takes about half an hour, and in the lab you compare. Below this point the answers are discussed.', '**Khoan đọc tiếp, bạn hãy tự chấm đã.** Chương trình này ghi 20 câu trả lời ra một tệp, mỗi câu kèm câu hỏi, ngày hỏi và quy định. Điền `right`, `partly` hoặc `wrong` sau mỗi chữ `mark:`, theo đúng lời dặn trọng tài: partly là ý chính đúng, nhưng thiếu hoặc sai một điều quan trọng. Mất chừng nửa tiếng, và ở phần thực hành bạn sẽ so. Từ dưới chỗ này trở đi, bài có nhắc tới lời giải.'),
-    chay({ id: '8-3-bai', pg: true, truoc: ['uv run sync.py'], co: TRO, tep: { 'mark_yourself.py': MARK_YOURSELF }, lenh: 'uv run mark_yourself.py 2>/dev/null', win: 'uv run mark_yourself.py' }),
-    p('Done? Then let the machines mark, all 52 of them: the word list of Lesson 8.1 and the referee. We compare both with a first marking, in which every answer was read together with its rule.', 'Xong chưa? Giờ cho máy chấm, đủ cả 52 câu: danh sách từ của Bài 8.1 và trọng tài. Ta so cả hai với lượt chấm thứ nhất, trong đó từng câu trả lời được đọc cùng với quy định của nó.'),
+    p('Your 20 marks from Lesson 8.1 are waiting for the lab. (Not done yet? Do it now, before the next output.) Here the machines mark, all 52 answers: the word list of Lesson 8.1 and the referee. We compare both with a first marking, in which every answer was read together with its rule.', '20 điểm bạn chấm ở Bài 8.1 để dành cho phần thực hành. (Chưa chấm? Làm ngay đi, trước khi xem kết quả bên dưới.) Ở đây máy chấm, đủ cả 52 câu: danh sách từ của Bài 8.1 và trọng tài. Ta so cả hai với lượt chấm thứ nhất, trong đó từng câu trả lời được đọc cùng với quy định của nó.'),
     ma('python', MA['ai_marks.py'].ma, 'ai_marks.py'),
     chay({ id: '8-3-cham', pg: true, truoc: ['uv run sync.py'], co: TRO.concat('referee.py', 'mark.py', 'ai_marks.py'), tep: { 'three_markers.py': `
 from collections import Counter
@@ -396,7 +397,7 @@ print({f"{name} = first": f"{n} of {len(cases)}" for name, n in count.items()})
     ['How much do two markers agree **beyond chance**? If both say “right” in 95% of cases, they agree in 90% even with their eyes closed. Write `agreement(a, b)`: the share of equal marks.', 'Hai người chấm khớp nhau tới đâu **ngoài phần tình cờ**? Nếu cả hai nói “đúng” ở 95% số ca thì nhắm mắt cũng khớp 90%. Viết `agreement(a, b)`: tỉ lệ hai điểm giống nhau.'],
     ['Write `by_chance(a, b)`: for each mark multiply the share with which the one uses it by the share of the other, and add up.', 'Viết `by_chance(a, b)`: với mỗi loại điểm, nhân tỉ lệ người này dùng nó với tỉ lệ người kia dùng nó, rồi cộng lại.'],
     ['Write `kappa(a, b)`: `(agreement - chance) / (1 - chance)`; if chance is 1: 1.0 for complete agreement. All rounded to 2 places at the very end. (This is Cohen’s kappa.)', 'Viết `kappa(a, b)`: `(khớp - tình cờ) / (1 - tình cờ)`; nếu tình cờ bằng 1 thì trả về 1.0 khi khớp hoàn toàn. Chỉ làm tròn 2 chữ số ở bước cuối. (Đây là hệ số kappa của Cohen.)'],
-    ['Fill in your 20 marks from section 4 and write `compare.py`: it reads `my_marks.txt`, stops if a mark is missing, and prints agreement and kappa for you and the first marking, you and the second, and the two with each other. Then the questions on which you differ from **both**.', 'Điền nốt 20 điểm của bạn ở mục 4 và viết `compare.py`: đọc `my_marks.txt`, dừng nếu còn thiếu điểm, in độ khớp và kappa giữa bạn với lượt một, bạn với lượt hai, và hai lượt với nhau. Sau đó là những câu bạn chấm khác **cả hai**.'],
+    ['Take your 20 marks from Lesson 8.1 and write `compare.py`: it reads `my_marks.txt`, stops if a mark is missing, and prints agreement and kappa for you and the first marking, you and the second, and the two with each other. Then the questions on which you differ from **both**.', 'Lấy 20 điểm bạn đã chấm ở Bài 8.1 và viết `compare.py`: đọc `my_marks.txt`, dừng nếu còn thiếu điểm, in độ khớp và kappa giữa bạn với lượt một, bạn với lượt hai, và hai lượt với nhau. Sau đó là những câu bạn chấm khác **cả hai**.'],
     ['Read those questions once more, with the rule beside them. Write one sentence for each: were you wrong, were both models wrong, or is the word “important” to blame?', 'Đọc lại những câu đó, để quy định ngay bên cạnh. Mỗi câu viết một dòng: bạn sai, cả hai mô hình sai, hay tại chữ “quan trọng”?'],
   ], dat: ['the functions give the output below, you can say why the last line of `kappa.py` is worth so little, and `compare.py` shows **your** numbers.', 'các hàm ra đúng kết quả bên dưới, bạn nói được vì sao dòng cuối của `kappa.py` đáng giá rất ít, và `compare.py` in ra số **của bạn**.'],
   giai: [chay({ id: '8-3-lab', tep: { 'kappa.py': `${KAPPA}#---
@@ -414,7 +415,7 @@ if __name__ == "__main__":
     show(hand, review)
     show(hand, ["right"] * 52)
 ` }, lenh: 'python3 kappa.py' }), p('The line before the last is real: the two markings by AI models, 96% agreement and a kappa of **0.79**. As consistency that counts as good; whether both are right it does not say. The last marker says “right” to everything. He agrees with the first marking in 92% of all cases and has a kappa of 0. Ask for this number whenever somebody shows you a high agreement.', 'Dòng áp chót là số thật: hai lượt chấm của mô hình AI, khớp 96% và kappa **0,79**. Xét về nhất quán thì vậy là tốt; còn cả hai có đúng không thì con số này không nói. Người chấm cuối cùng nói “đúng” với mọi câu. Ông ta khớp với lượt thứ nhất ở 92% số ca và có kappa bằng 0. Hễ ai khoe tỉ lệ khớp cao thì hãy hỏi con số này.'),
-    p('Now `compare.py`. We cannot show you your marks. So a lazy reader fills in “right” wherever a mark is missing, and you see what the program says to that:', 'Giờ tới `compare.py`. Chúng tôi không thể in điểm của bạn ở đây. Vì vậy cho một người chấm lười điền “right” vào mọi chỗ còn trống, để bạn thấy chương trình nói gì:'),
+    p('Now `compare.py`; `my_marks.txt` comes from `mark_yourself.py` in Lesson 8.1. We cannot show you your marks. So a lazy reader fills in “right” wherever a mark is missing, and you see what the program says to that:', 'Giờ tới `compare.py`; tệp `my_marks.txt` do `mark_yourself.py` ở Bài 8.1 ghi ra. Chúng tôi không thể in điểm của bạn ở đây. Vì vậy cho một người chấm lười điền “right” vào mọi chỗ còn trống, để bạn thấy chương trình nói gì:'),
     chay({ id: '8-3-so', pg: true, truoc: ['uv run sync.py', 'uv run mark_yourself.py'], co: TRO.concat('ai_marks.py'), tep: { 'compare.py': COMPARE, 'lazy.py': `
 from pathlib import Path
 

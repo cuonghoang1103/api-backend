@@ -825,6 +825,13 @@
    "$ uv run all_questions.py\n1 of 2 sentences dropped\nnormal, there         26 answered   2 nothing said   0 broken   0 dropped\ntyped badly, there    15 answered   1 nothing said   0 broken   0 dropped\ndate, there            9 answered   0 nothing said   0 broken   1 dropped\naccess, there          2 answered   0 nothing said   0 broken   0 dropped\naccess, not there      0 answered   2 nothing said   0 broken   0 dropped\nnot there, not there   1 answered   6 nothing said   0 broken   0 dropped\n$ uv run all_questions.py broken 2>&1 | tail -2\nnot there, not there   0 answered   4 nothing said   3 broken   0 dropped\n57 answers broken: this table is worthless"
   ]
  },
+ "8-3-bai": {
+  "bam": "9877516e48ecdd",
+  "ra": [
+   "$ uv run mark_yourself.py 2>/dev/null\n20 answers are waiting in my_marks.txt",
+   "$ uv run mark_yourself.py 2>/dev/null\n20 answers are waiting in my_marks.txt"
+  ]
+ },
  "8-1-cham": {
   "bam": "822ca00b377f8e",
   "ra": [
@@ -865,13 +872,6 @@
   "ra": [
    "$ python3 alarms.py\n 40% bad:  462 alarms in 1,000 sentences,  82% of them real\n 10% bad:  218 alarms in 1,000 sentences,  44% of them real\n  3% bad:  161 alarms in 1,000 sentences,  18% of them real\n  1% bad:  145 alarms in 1,000 sentences,   7% of them real",
    "$ python3 alarms.py\n 40% bad:  462 alarms in 1,000 sentences,  82% of them real\n 10% bad:  218 alarms in 1,000 sentences,  44% of them real\n  3% bad:  161 alarms in 1,000 sentences,  18% of them real\n  1% bad:  145 alarms in 1,000 sentences,   7% of them real"
-  ]
- },
- "8-3-bai": {
-  "bam": "9877516e48ecdd",
-  "ra": [
-   "$ uv run mark_yourself.py 2>/dev/null\n20 answers are waiting in my_marks.txt",
-   "$ uv run mark_yourself.py 2>/dev/null\n20 answers are waiting in my_marks.txt"
   ]
  },
  "8-3-cham": {
@@ -938,10 +938,10 @@
   ]
  },
  "9-1-ngay": {
-  "bam": "26ce4e3ae0222c",
+  "bam": "4338ec454a057e",
   "ra": [
-   "$ uv run a_day.py\n3 jobs\n   handbook/so-tay-nhan-vien-2026.md: 1 written, 0 deleted\n   handbook/cong-tac-phi.md: ValueError, try 1\n   handbook/tien-thu-ho.md: ValueError, try 1\nleft: handbook/cong-tac-phi.md handbook/tien-thu-ho.md\n297 rules",
-   "$ uv run a_day.py\n3 jobs\n   handbook/so-tay-nhan-vien-2026.md: 1 written, 0 deleted\n   handbook/cong-tac-phi.md: ValueError, try 1\n   handbook/tien-thu-ho.md: ValueError, try 1\nleft: handbook/cong-tac-phi.md handbook/tien-thu-ho.md\n297 rules"
+   "$ uv run a_day.py\n3 jobs\n   handbook/so-tay-nhan-vien-2026.md: 1 of 10 written\n   handbook/cong-tac-phi.md: ValueError, try 1\n   handbook/tien-thu-ho.md: ValueError, try 1\nleft: handbook/cong-tac-phi.md handbook/tien-thu-ho.md\n297 rules",
+   "$ uv run a_day.py\n3 jobs\n   handbook/so-tay-nhan-vien-2026.md: 1 of 10 written\n   handbook/cong-tac-phi.md: ValueError, try 1\n   handbook/tien-thu-ho.md: ValueError, try 1\nleft: handbook/cong-tac-phi.md handbook/tien-thu-ho.md\n297 rules"
   ]
  },
  "9-1-tron": {
@@ -949,6 +949,13 @@
   "ra": [
    "$ uv run mixed.py\nnew vectors   asked with the old model   with the new one\n         0%                  25 of 28              1 of 28\n        10%                  25 of 28              0 of 28\n        50%                  11 of 28             16 of 28\n        90%                   1 of 28             21 of 28\n       100%                   1 of 28             21 of 28",
    "$ uv run mixed.py\nnew vectors   asked with the old model   with the new one\n         0%                  25 of 28              1 of 28\n        10%                  25 of 28              0 of 28\n        50%                  11 of 28             16 of 28\n        90%                   1 of 28             21 of 28\n       100%                   1 of 28             21 of 28"
+  ]
+ },
+ "9-1-trao": {
+  "bam": "0ced9ba8e8f081",
+  "ra": [
+   "$ uv run new_model.py\nfilled: 359 | asks with small e5 1\nsaved: handbook/so-tay-nhan-vien-2026.md: 1 of 10 written\nempty in next: 1\nexchanged, 1 filled late | asks with paraphrase 1\nsaved: handbook/so-tay-nhan-vien-2026.md: 1 of 10 written\nway back, filled: 1 | place 1",
+   "$ uv run new_model.py\nfilled: 359 | asks with small e5 1\nsaved: handbook/so-tay-nhan-vien-2026.md: 1 of 10 written\nempty in next: 1\nexchanged, 1 filled late | asks with paraphrase 1\nsaved: handbook/so-tay-nhan-vien-2026.md: 1 of 10 written\nway back, filled: 1 | place 1"
   ]
  },
  "9-1-lab": {
@@ -959,17 +966,17 @@
   ]
  },
  "9-2-het": {
-  "bam": "9205388ec8fbbf",
+  "bam": "380f5a86dcc775",
   "ra": [
    "$ uv run look_ahead.py\non 2025-12-10: 9 rules end within 30 days\n   NOTHING follows ST24-6 after 2025-12-31: 6. Làm việc từ xa\non 2026-06-10: 1 rules end within 30 days\non 2026-12-23: 0 rules end within 30 days",
    "$ uv run look_ahead.py\non 2025-12-10: 9 rules end within 30 days\n   NOTHING follows ST24-6 after 2025-12-31: 6. Làm việc từ xa\non 2026-06-10: 1 rules end within 30 days\non 2026-12-23: 0 rules end within 30 days"
   ]
  },
  "9-2-ten": {
-  "bam": "92262d0c7dcb26",
+  "bam": "ac3a78bcc45481",
   "ra": [
-   "$ uv run follow.py\nbefore:  pieces.text (1) | on the disk: True\ndeleted: nothing | on the disk: True\nVACUUM:  nothing | on the disk: False\nfiles:\n   data/answers.json\n   data/handbook/ho-so-ky-luat-2026.md\n   data/passages.jsonl\n   data/questions.csv",
-   "$ uv run follow.py\nbefore:  pieces.text (1) | on the disk: True\ndeleted: nothing | on the disk: True\nVACUUM:  nothing | on the disk: False\nfiles:\n   data/answers.json\n   data/handbook/ho-so-ky-luat-2026.md\n   data/passages.jsonl\n   data/questions.csv"
+   "$ uv run follow.py\nbefore:       pieces.text (1) | on the disk: pieces, pieces_words\ndeleted:      nothing | on the disk: pieces, pieces_words\nVACUUM:       nothing | on the disk: pieces_words\nVACUUM FULL:  nothing | on the disk: nothing found\nfiles:\n   data/answers.json\n   data/handbook/ho-so-ky-luat-2026.md\n   data/passages.jsonl\n   data/questions.csv",
+   "$ uv run follow.py\nbefore:       pieces.text (1) | on the disk: pieces, pieces_words\ndeleted:      nothing | on the disk: pieces, pieces_words\nVACUUM:       nothing | on the disk: pieces_words\nVACUUM FULL:  nothing | on the disk: nothing found\nfiles:\n   data/answers.json\n   data/handbook/ho-so-ky-luat-2026.md\n   data/passages.jsonl\n   data/questions.csv"
   ]
  },
  "9-2-lab": {
@@ -980,10 +987,10 @@
   ]
  },
  "9-3-chay": {
-  "bam": "9bec742c0c8f7e",
+  "bam": "ea6efd2ee8d3c7",
   "ra": [
-   "$ uv run replay.py 2>/dev/null\n{'answered': 53, 'silent': 11}\nsentences dropped: 1\nsearch    22.4 ms, asked 64 times\njudge      0.7 ms, asked 64 times\nanswer     0.6 ms, asked 57 times\nmost quoted: {'BLLD-115': 4, 'ST26-2': 4, 'ST26-3': 4}",
-   "$ uv run replay.py 2>/dev/null\n{'answered': 53, 'silent': 11}\nsentences dropped: 1\nsearch    22.4 ms, asked 64 times\njudge      0.7 ms, asked 64 times\nanswer     0.6 ms, asked 57 times\nmost quoted: {'BLLD-115': 4, 'ST26-2': 4, 'ST26-3': 4}"
+   "$ uv run replay.py 2>/dev/null\n{'answered': 53, 'silent': 11}\nsentences dropped: 1\nsearch    17.0 ms, asked 64 times\njudge      0.7 ms, asked 64 times\nanswer     0.6 ms, asked 57 times\nmost quoted: {'BLLD-115': 4, 'ST26-2': 4, 'ST26-3': 4}",
+   "$ uv run replay.py 2>/dev/null\n{'answered': 53, 'silent': 11}\nsentences dropped: 1\nsearch    17.0 ms, asked 64 times\njudge      0.7 ms, asked 64 times\nanswer     0.6 ms, asked 57 times\nmost quoted: {'BLLD-115': 4, 'ST26-2': 4, 'ST26-3': 4}"
   ]
  },
  "9-3-la": {
@@ -1029,17 +1036,17 @@
   ]
  },
  "9-5-sang": {
-  "bam": "2d6d79b94830e9",
+  "bam": "7e0f778f2ff447",
   "ra": [
-   "$ uv run bad_morning.py\nTuesday, half past six:\n   (nothing)\nWednesday, half past six:\n   silent: 17 of 40, before 140 of 1120\n   file is not read: handbook/lam-them-gio.md (ValueError)\n   ends on 2025-12-31 without a successor: ST24-6\n   quoted for the first time: NB-7",
-   "$ uv run bad_morning.py\nTuesday, half past six:\n   (nothing)\nWednesday, half past six:\n   silent: 17 of 40, before 140 of 1120\n   file is not read: handbook/lam-them-gio.md (ValueError)\n   ends on 2025-12-31 without a successor: ST24-6\n   quoted for the first time: NB-7"
+   "$ uv run bad_morning.py\nTuesday, half past six:\n   (nothing)\nWednesday, half past six:\n   no night run since midnight, the last one: 09/12 02:30\n   silent: 17 of 40, before 140 of 1120\n   file is not read: handbook/lam-them-gio.md (ValueError)\n   ends on 2025-12-31 without a successor: ST24-6\n   quoted for the first time: NB-7",
+   "$ uv run bad_morning.py\nTuesday, half past six:\n   (nothing)\nWednesday, half past six:\n   no night run since midnight, the last one: 09/12 02:30\n   silent: 17 of 40, before 140 of 1120\n   file is not read: handbook/lam-them-gio.md (ValueError)\n   ends on 2025-12-31 without a successor: ST24-6\n   quoted for the first time: NB-7"
   ]
  },
  "9-5-test": {
-  "bam": "3d264b84fc67ae",
+  "bam": "34fed2a3c8c58e",
   "ra": [
-   "$ uv run pytest -q test_upkeep.py\n................                                                         [100%]\n16 passed in …s",
-   "$ uv run pytest -q test_upkeep.py\n................                                                         [100%]\n16 passed in …s"
+   "$ uv run pytest -q test_upkeep.py\n.......................                                                  [100%]\n23 passed in …s",
+   "$ uv run pytest -q test_upkeep.py\n.......................                                                  [100%]\n23 passed in …s"
   ]
  }
 }

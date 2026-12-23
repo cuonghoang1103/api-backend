@@ -19,7 +19,8 @@ def moi_loi_hoi(model):
     """Tiền trung bình một lần hỏi nhãn, một lần soạn nháp, tính từ số token đo thật."""
     nhom = {'nhãn': [], 'nháp': []}
     for t in KHO[model].values():
-        nhom[t['viec']].append(dong(model, t['vao'], t['ra']))
+        if t['viec'] in nhom:
+            nhom[t['viec']].append(dong(model, t['vao'], t['ra']))
     return {ten: sum(ds) / len(ds) for ten, ds in nhom.items()}
 
 def viet(n):

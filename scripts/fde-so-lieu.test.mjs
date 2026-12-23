@@ -1,7 +1,8 @@
 /**
  * Khoá Forward Deployed Engineer: mọi con số trong bài phải do dữ liệu tính ra.
- *   node --test scripts/fde-so-lieu.test.mjs
- *  1. Sinh lại dữ liệu khách từ hạt giống, chạy lại mọi mã trong bài, tính lại mọi con số ⇒ phải y hệt _ma.mjs, _so.mjs và tệp zip đang phát.
+ *   node --test scripts/fde-so-lieu.test.mjs          bản nhanh, nằm trong npm test: so dấu vân tay, con số gõ tay, link (chừng một giây)
+ *   npm run test:fde                                  bản đầy đủ: chạy thật mọi chương trình (chừng nửa phút)
+ *  1. Bản đầy đủ: sinh lại dữ liệu khách từ hạt giống, chạy lại mọi mã trong bài, tính lại mọi con số ⇒ phải y hệt _ma.mjs, _so.mjs và tệp zip đang phát.
  *  2. Bài chỉ được viết con số của Cò Trắng bằng {{tên}}. Con số gõ tay phải có trong DUOC_PHEP kèm lý do, không thì ĐỎ.
  *  3. Mã đơn CT… nhắc trong bài phải có thật trong CSDL (trừ mã thứ ba của ví dụ dò mã). Link sang bài khác phải mở được.
  */
@@ -12,6 +13,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { describe, it } from 'node:test';
 import { pathToFileURL } from 'node:url';
+import { DAU, dau } from './fde-dau-van-tay.mjs';
 
 const K = path.resolve('content/courses/forward-deployed-engineer');
 const khoa = (await import(pathToFileURL(`${K}.mjs`).href)).default;
@@ -56,14 +58,21 @@ const TUNG_SO = {
   's05/quy-dinh.mjs': { 1000000: 'mức trong tệp quy-dinh/', 30000: 'ví dụ', 120000: 'bốn lần phí ví dụ', 3000000: 'ví dụ', 300: 'ví dụ chung' }, 's05/sap.mjs': { 60: 'giây trong mã', 700: 'giây trong mã', 100: 'giây in ra', 5136: 'số phiếu có thật', 30: 'cỡ mẫu' },
   's05/hoa-don.mjs': { 9000: 'ví dụ đời thường', 0.3: 'dự toán ở bài 2.5', 20: 'tỷ lệ bảng giá 2 / 0,1; trần nói miệng', 200000: 'ví dụ', 1000: 'hạn mức trong mã', 40: 'ví dụ', 5400: 'công ty giả định', 54: 'một phần trăm của 5.400', 12: 'đồng xin trước trong mã', 130: 'đồng xin trước, mô hình lớn', 100: 'bậc giá 100.000 token', 11: 'ngày', 24: 'ngày' },
   's05/lab.mjs': { 11: 'ngày', 24: 'ngày', 10: 'thang điểm', 6071: 'số phiếu có thật', 6044: 'số phiếu có thật', 6048: 'số phiếu có thật', 6063: 'số phiếu có thật', 6079: 'số phiếu có thật', 6069: 'số phiếu có thật' }, 's05/quiz.mjs': { 12: 'số câu', 50: 'cỡ bộ phiếu', 100: 'câu nên tránh' },
+  's06/muc.mjs': { 12: 'từ kết quả muc_tu_chu.py', 100: 'mẫu số', 300: 'từ kết quả muc_tu_chu.py', 30: 'ba chia cho mười', 200: 'ví dụ chung' }, 's06/giay.mjs': { 23: 'số phiếu chờ lúc 10:36, bản vẽ', 400: 'ví dụ chung' }, 's06/dung.mjs': { 19: 'từ hai_nguoi.py', 6044: 'số phiếu có thật', 415: 'mã HTTP' },
+  's06/rao.mjs': { 409: 'mã HTTP', 118: 'dạng viết mã đơn', 118007: 'dạng viết mã đơn', 763: 'số điện thoại giả', 900: 'số điện thoại giả', '0900': 'số điện thoại giả' }, 's06/dung-khan.mjs': { 12: 'từ tu_dung.py', 100: 'mục tiêu trong bản phạm vi' }, 's06/nhat-ky.mjs': { 6071: 'số phiếu có thật', 41: 'từ dien_tap.py', 60: 'ví dụ, bài ghi rõ', 90: 'hạn lưu trong mã', 25: 'số luật 91/2025', 91: 'số luật; phép thử', 356: 'số nghị định', 89: 'phép thử' },
+  's06/lab.mjs': { 10: 'thang điểm' }, 's06/quiz.mjs': { 12: 'số câu', 10: 'mốc phần trăm', 14: 'ba chia cho 22', 100: 'mẫu số', 300: 'từ muc_tu_chu.py', 400: 'ví dụ chung', 409: 'mã HTTP' },
   's02/quiz.mjs': { 14: 'số câu', 20000: 'phí giả định', 50: 'cỡ mẫu', 100: 'cỡ mẫu tuần', 300: 'phương án sai', 15: 'mục tiêu', 11: 'phòng khám', 20: 'phòng khám; giả định', 40: 'lời anh Dũng', 45: '' },
 };
 /** Chữ của bài sau khi bỏ mã, token, thuộc tính, chú thích. */
-const chuGoc = (s) => s.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/^import .*$/gm, ' ').replace(/\{\{[a-z0-9_]+\}\}/g, ' ').replace(/https?:\/\/[^\s'"`)]+/g, ' ').replace(/(?:fde|dm5|agl|pay|api|rx|nodejs|postgresql|llm|tst|dk|ga|deploy|obs|sec|tak)-[\w-]+/g, ' ')
+const chuGoc = (s) => s.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/^import .*$/gm, ' ').replace(/\{\{[a-z0-9_]+\}\}/g, ' ').replace(/https?:\/\/[^\s'"`)]+/g, ' ').replace(/(?:fde|auth|agt|ir|dm5|agl|pay|api|rx|nodejs|postgresql|llm|tst|dk|ga|deploy|obs|sec|tak)-[\w-]+/g, ' ')
   .replace(/CODE\[[^\]]*\]|OUT\[[^\]]*\]/g, ' ').replace(/<code>[\s\S]*?<\/code>/g, ' ').replace(/slug: [^\n]*|chuong: \d+|so: '[^']*'|en\), \d+|\), \d+, `|'\), \d+,/g, ' ').replace(/Q\('fde\d+q\d+'/g, ' ').replace(/\], \d,/g, ' ');
 
 describe('khoá FDE: con số đi theo dữ liệu', () => {
-  it('sinh lại dữ liệu, mã và con số ra y hệt bản đang phát', { skip: coPython ? false : 'máy không có Python 3.9+' }, () => {
+  it('mã, dữ liệu, con số và tệp zip khớp lần chạy thật gần nhất', () => {
+    assert.deepEqual(dau(), JSON.parse(fs.readFileSync(DAU, 'utf8')), 'có tệp trong _khach/, _ma.mjs, _so.mjs hoặc zip đã đổi: chạy bash _khach/lam-lai.sh <thư mục tạm>');
+  });
+
+  it('sinh lại dữ liệu, mã và con số ra y hệt bản đang phát', { skip: !process.env.FDE_DAY_DU ? 'bản đầy đủ: npm run test:fde' : coPython ? false : 'máy không có Python 3.9+' }, () => {
     const T = fs.mkdtempSync(path.join(os.tmpdir(), 'fde-')); const D = `${T}/khach-co-trang`; const env = { ...process.env, FDE_RA: T, PYTHONIOENCODING: 'utf-8' };
     execFileSync('python3', [`${K}/_khach/tao_du_lieu.py`, D], { env }); fs.copyFileSync(`${K}/_khach/phat/hoi.py`, `${D}/hoi.py`);
     // Chương 4 nói chuyện với một phần mềm giả có hạn chờ 0,4 giây: máy quá tải có thể trễ thật, nên cho làm lại tối đa 3 lần.
@@ -95,7 +104,7 @@ describe('khoá FDE: con số đi theo dữ liệu', () => {
 
   it('mã đơn trong bài có thật, link sang bài khác mở được', async () => {
     const sql = fs.existsSync('frontend/public/tai-lieu/fde-co-trang-v1.zip'); assert.ok(sql);
-    const that = new Set(Object.entries(SO).filter(([k]) => /^(don_(?:vy|mau|ting|dian)|do_[123])$/.test(k)).map(([, v]) => v)); that.add('CT129999'); that.add('CT120014'); /* phiếu 0 đồng đặt ra trong hang_doi.py */ const cache = new Map(); const loi = [];
+    const that = new Set(Object.entries(SO).filter(([k]) => /^(don_(?:vy|mau|ting|dian)|do_[123])$/.test(k)).map(([, v]) => v)); that.add('CT129999'); that.add('CT120014'); that.add('CT118007'); /* phiếu 0 đồng đặt ra trong hang_doi.py */ const cache = new Map(); const loi = [];
     const bai = async (k) => { if (!cache.has(k)) { const f = path.resolve(`content/courses/${k}.mjs`); cache.set(k, fs.existsSync(f) ? new Set((await import(pathToFileURL(f).href)).default.sections.flatMap((x) => x.lessons.map((l) => l.slug))) : null); } return cache.get(k); };
     for (const s of khoa.sections) for (const l of s.lessons) {
       const van = l.content.replace(/<pre[\s\S]*?<\/pre>/g, ' '); for (const [m] of van.matchAll(/CT1\d{5}/g)) if (!that.has(m)) loi.push(`${l.slug}: mã ${m} gõ tay`);

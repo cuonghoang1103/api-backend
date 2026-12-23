@@ -206,6 +206,14 @@ export const SO = {
  "dp_phieu": 61,
  "dp_co": 29,
  "dp_hoi": 33,
+ "tc_tong": 10,
+ "tc_giu": 3,
+ "tc_linh": 6,
+ "tc_dung": 1,
+ "d_sai_that": 2,
+ "tu_dung_pct": 27,
+ "chuot_phut": 10,
+ "chuot_tuan": 61,
  "hd_thu_lai": 7,
  "db_don": 127
 };

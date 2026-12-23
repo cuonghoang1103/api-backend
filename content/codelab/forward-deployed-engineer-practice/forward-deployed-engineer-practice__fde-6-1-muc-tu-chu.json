@@ -1,0 +1,209 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-6-1-muc-tu-chu",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-6-1-muc-tu-chu"
+  },
+  "exercises": [
+    {
+      "title": "Is there enough evidence to move up?",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "rule of three"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p><code>results</code> are answers in the order they were sent: 1 = right, 0 = wrong. Look only at the flawless run at the <strong>end</strong>. After <em>n</em> flawless answers the true error rate may still be 3 / n. Return <code>true</code> if that is at most <code>allowedPerHundred</code> percent.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>No answers, or a mistake at the very end: <code>false</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p><code>results</code> là các câu trả lời theo thứ tự đã gửi: 1 = đúng, 0 = sai. Chỉ nhìn chuỗi không sai ở <strong>cuối</strong>. Sau <em>n</em> câu không sai, tỷ lệ sai thật vẫn có thể là 3 / n. Trả về <code>true</code> nếu con số đó nhiều nhất là <code>allowedPerHundred</code> phần trăm.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Chưa có câu nào, hoặc câu cuối cùng sai: <code>false</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "mayMoveUp([1,1,1,1,1,1,1,1,1,1], 30)",
+          "output": "true",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Count from the back until the first 0.|||Đếm từ cuối về tới số 0 đầu tiên.",
+        "3 / n ≤ p / 100 is the same as 300 ≤ p × n. No division needed.|||3 / n ≤ p / 100 cũng là 300 ≤ p × n. Khỏi phải chia."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** results: 1 = right, 0 = wrong, oldest first; allowedPerHundred: percent */\nfunction mayMoveUp(results, allowedPerHundred) {\n  // Write your solution here\n  return true;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function mayMoveUp(results, allowedPerHundred) {\n  let n = 0;\n  for (let i = results.length - 1; i >= 0 && results[i] === 1; i--) n++;   // flawless run at the end\n  return n > 0 && 300 <= allowedPerHundred * n;                             // 3 / n <= p / 100\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><p>One mistake sets you back to the start. That feels hard, and it is honest: something was wrong, and you do not know yet whether it still is.</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>Một lần sai đưa bạn về vạch xuất phát. Nghe thì gắt, nhưng thật: đã có gì đó sai, và bạn chưa biết nó còn sai không.</p></p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: mayMoveUp([1,1,1,1,1,1,1,1,1,1], 30)",
+              "vi": "Ca 1"
+            },
+            "goi": "mayMoveUp([1,1,1,1,1,1,1,1,1,1], 30)",
+            "mongDoi": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                30
+              ],
+              "mong": true
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: mayMoveUp([1,1,1,1,1,1,1,1,1,0], 30)",
+              "vi": "Ca 2"
+            },
+            "goi": "mayMoveUp([1,1,1,1,1,1,1,1,1,0], 30)",
+            "mongDoi": false,
+            "du": {
+              "args": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                30
+              ],
+              "mong": false
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: mayMoveUp([0,1,1,1], 100)",
+              "vi": "Ca 3"
+            },
+            "goi": "mayMoveUp([0,1,1,1], 100)",
+            "mongDoi": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                100
+              ],
+              "mong": true
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "mayMoveUp([], 100)",
+            "mongDoi": false,
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                100
+              ],
+              "mong": false
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "mayMoveUp([1,1,1,0,1,1], 100)",
+            "mongDoi": false,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  1,
+                  1,
+                  0,
+                  1,
+                  1
+                ],
+                100
+              ],
+              "mong": false
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "mayMoveUp",
+          "kieu": "(int[] results, int allowedPerHundred) -> bool",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public boolean mayMoveUp(int[] results, int allowedPerHundred) {\n        // Write your solution here\n        return false;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def mayMoveUp(self, results: List[int], allowedPerHundred: int) -> bool:\n        # Write your solution here\n        return False\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting all right answers, also those before the last mistake.|||Đếm mọi câu đúng, kể cả những câu trước lần sai gần nhất."
+        },
+        {
+          "loi": "Dividing by zero when the list is empty.|||Chia cho 0 khi danh sách rỗng."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "evidence",
+          "vi": "bằng chứng"
+        }
+      ]
+    }
+  ]
+}

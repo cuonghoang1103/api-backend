@@ -99,6 +99,13 @@
 - **Ảnh hưởng:** công tắc trong admin vô tác dụng từ 06/12 tới 23/12.
 - **Bài học:** tắt một tính năng ở giao diện mới thì tắt luôn công tắc của nó, hoặc ghi rõ ở màn quản trị là đang không chạy.
 
+### 23/12/2026 — Khoá FDE Chương 6 — trang duyệt mất chữ đang gõ, nhật ký "không sửa được" vẫn viết đè được, lời hứa xoá không có mã (FDEDUYET2312)
+- **Triệu chứng:** gõ dở quá ba phút thì người khác lấy được phiếu và ô trả lời trống trơn; `INSERT OR REPLACE` đổi tên người trong nhật ký mà trigger không kêu; quy định ghi "mỗi đêm tự xoá" nhưng không có gì xoá; ba chỗ nói ba kiểu về ai được tắt trợ lý; trang không nói bấm Gửi là giả.
+- **Nguyên nhân:** hạn giữ tính từ lúc mở; SQLite không gọi trigger xoá khi REPLACE nếu chưa bật `recursive_triggers`; bài viết quy định trước mã.
+- **Cách sửa:** `giu_them` gia hạn khi còn gõ, trang nhớ chữ theo từng phiếu; `PRAGMA recursive_triggers = ON`; `don_dem.py` xoá nhật ký, phiếu và tệp nháp quá 90 ngày, che số điện thoại trước khi ghi; ai trong nhóm cũng tắt được, chỉ trưởng nhóm bật lại; dải chữ đỏ BẢN TẬP trên màn hình; kiểm header Host.
+- **Ảnh hưởng:** chưa lên web, người soát bắt được.
+- **Bài học:** quy định nào viết trong bài thì phải có mã thực hiện và phép thử; "không sửa được" phải thử bằng mọi câu lệnh ghi, không chỉ UPDATE và DELETE.
+
 ### 23/12/2026 — Khoá FDE Chương 5 — chế độ gọi mô hình thật có thể in khoá API, không trần chi phí, một câu trả lời lạ làm mất cả ngày (FDEGOITHAT2312)
 - **Triệu chứng:** khoá dán dính xuống dòng thì traceback in `Invalid header value b'Bearer sk-…'`; không chương trình nào gọi `han_muc.xin()` dù bài nói có; mã 200 mà `content` null, thiếu `usage`, hoặc 400/401 thì `mot_ngay.py` chết và không ghi tệp.
 - **Nguyên nhân:** chế độ thật mới thử đúng một câu trả lời tốt; `raise … ` trong khối `except` giữ lại lỗi gốc; hạn mức được dạy mà chưa nối vào cửa gọi.

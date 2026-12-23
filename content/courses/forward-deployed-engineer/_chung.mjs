@@ -23,6 +23,7 @@ export const TAI = '/tai-lieu/fde-co-trang-v1.zip';
 
 export const py = (ma) => `<pre><code class="language-python">${esc(ma)}</code></pre>`;
 export const chu = (ma) => `<pre><code class="language-text">${esc(ma)}</code></pre>`;
+export const ma = (ngon, s) => `<pre><code class="language-${ngon}">${esc(s)}</code></pre>`;
 /** Kết quả chạy thật. */
 export const ra = (s) => `<div class="out"><pre>${esc(s)}</pre></div>`;
 export const ve = (ma) => `<pre><code class="language-mermaid">${esc(ma.trim())}</code></pre>`;

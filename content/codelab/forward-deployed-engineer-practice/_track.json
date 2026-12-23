@@ -18,6 +18,9 @@
     { "slug": "fde-5-2-dau-ra-co-cau-truc", "name": "5.2 Do not trust the answer", "level": "INTERMEDIATE", "description": "Luyện: chỉ nhận nhãn có trong bảng, còn lại chuyển cho người" },
     { "slug": "fde-5-3-goi-cong-cu", "name": "5.3 One ticket, one order", "level": "INTERMEDIATE", "description": "Luyện: chọn đúng một đơn được phép tra, không lộ đơn của người khác" },
     { "slug": "fde-5-5-chi-phi-do-tre", "name": "5.5 A limit that holds", "level": "INTERMEDIATE", "description": "Luyện: kiểm hạn mức ngày trước khi tiêu" },
-    { "slug": "fde-5-6-doi-nha-cung-cap", "name": "5.6 A switch that looks after itself", "level": "INTERMEDIATE", "description": "Luyện: cầu dao mở sau vài lần hỏng liền nhau" }
+    { "slug": "fde-5-6-doi-nha-cung-cap", "name": "5.6 A switch that looks after itself", "level": "INTERMEDIATE", "description": "Luyện: cầu dao mở sau vài lần hỏng liền nhau" },
+    { "slug": "fde-6-1-muc-tu-chu", "name": "6.1 How much may it do alone?", "level": "INTERMEDIATE", "description": "Luyện: bao nhiêu câu không sai thì đủ bằng chứng để lên một mức tự chủ" },
+    { "slug": "fde-6-3-dung-trang-duyet", "name": "6.3 Two people, one ticket", "level": "INTERMEDIATE", "description": "Luyện: giữ phiếu có hạn bằng một câu lệnh · tìm câu nháp đã cũ" },
+    { "slug": "fde-6-5-dung-khan", "name": "6.5 Stopping by itself", "level": "INTERMEDIATE", "description": "Luyện: tự dừng khi trong cửa sổ gần nhất có quá nhiều câu sai sự thật" }
   ]
 }

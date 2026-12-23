@@ -1,0 +1,255 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-11-4-bao-gia-chay-thu",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-11-4-bao-gia-chay-thu"
+  },
+  "exercises": [
+    {
+      "title": "Which endings pay too little?",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "comparison without division"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>Ending <em>i</em> brings you <code>paid[i]</code> thousand VND for <code>days[i]</code> days of work. One of your days is worth <code>dayPrice</code> thousand. Return the numbers (from 0) of all endings in which you earn <strong>less than half</strong> of your day’s price per day, in order.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Exactly half does not hurt yet.</li>\n  <li>With 0 days of work nothing hurts.</li>\n</ul>",
+      "problemHtmlVi": "<p>Kết cục thứ <em>i</em> mang về <code>paid[i]</code> nghìn đồng cho <code>days[i]</code> ngày công. Một ngày công của bạn đáng <code>dayPrice</code> nghìn. Trả về số thứ tự (từ 0) của mọi kết cục mà mỗi ngày bạn được <strong>chưa tới một nửa</strong> giá ngày công, theo đúng thứ tự.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Vừa đúng một nửa thì chưa tính.</li>\n  <li>Làm 0 ngày thì không có gì để xót.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "painful([36000,36000,6000], [25,40,25], 1200)",
+          "output": "[2]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Less than half per day: <code>paid / days &lt; dayPrice / 2</code>.|||Chưa tới một nửa mỗi ngày: <code>paid / days &lt; dayPrice / 2</code>.",
+        "Multiply both sides by 2 and by the days. Then there is no division, and no 0 below the line.|||Nhân hai vế với 2 và với số ngày. Khi đó hết phép chia, cũng không lo chia cho 0."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** Returns the indexes of the endings that pay less than half a day's price per day */\nfunction painful(paid, days, dayPrice) {\n  // Write your solution here\n  return [-1];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function painful(paid, days, dayPrice) {\n  const result = [];\n  for (let i = 0; i < paid.length; i++) {\n    if (2 * paid[i] < dayPrice * days[i]) result.push(i);\n  }\n  return result;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><p>Do this before you send the offer. For every ending in the list one sentence belongs into the contract, or you accept it knowingly.</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>Hãy làm phép tính này trước khi gửi báo giá. Mỗi kết cục trong danh sách cần một câu trong hợp đồng, còn không thì bạn chấp nhận nó khi đã biết rõ.</p></p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: painful([36000,36000,6000], [25,40,25], 1200)",
+              "vi": "Ca 1"
+            },
+            "goi": "painful([36000,36000,6000], [25,40,25], 1200)",
+            "mongDoi": [
+              2
+            ],
+            "du": {
+              "args": [
+                [
+                  36000,
+                  36000,
+                  6000
+                ],
+                [
+                  25,
+                  40,
+                  25
+                ],
+                1200
+              ],
+              "mong": [
+                2
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: painful([15000,14999], [25,25], 1200)",
+              "vi": "Ca 2"
+            },
+            "goi": "painful([15000,14999], [25,25], 1200)",
+            "mongDoi": [
+              1
+            ],
+            "du": {
+              "args": [
+                [
+                  15000,
+                  14999
+                ],
+                [
+                  25,
+                  25
+                ],
+                1200
+              ],
+              "mong": [
+                1
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: painful([0,0], [0,1], 1200)",
+              "vi": "Ca 3"
+            },
+            "goi": "painful([0,0], [0,1], 1200)",
+            "mongDoi": [
+              1
+            ],
+            "du": {
+              "args": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ],
+                1200
+              ],
+              "mong": [
+                1
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "painful([], [], 1000)",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [],
+                1000
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "painful([5,5,7], [3,4,5], 3)",
+            "mongDoi": [
+              1,
+              2
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  5,
+                  7
+                ],
+                [
+                  3,
+                  4,
+                  5
+                ],
+                3
+              ],
+              "mong": [
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "painful([12000,11000,6000], [9,60,9], 1200)",
+            "mongDoi": [
+              1
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  12000,
+                  11000,
+                  6000
+                ],
+                [
+                  9,
+                  60,
+                  9
+                ],
+                1200
+              ],
+              "mong": [
+                1
+              ]
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "painful",
+          "kieu": "(int[] paid, int[] days, int dayPrice) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] painful(int[] paid, int[] days, int dayPrice) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def painful(self, paid: List[int], days: List[int], dayPrice: int) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Dividing whole numbers and losing the rest. In Java 5 / 2 is 2.|||Chia hai số nguyên rồi mất phần dư. Trong Java, 5 / 2 là 2."
+        },
+        {
+          "loi": "Comparing only what is paid. 36 million for 25 days and for 60 days are not the same.|||Chỉ so tiền nhận được. 36 triệu cho 25 ngày và cho 60 ngày là hai chuyện khác nhau."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "worst case",
+          "vi": "trường hợp xấu nhất"
+        }
+      ]
+    }
+  ]
+}

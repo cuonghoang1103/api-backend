@@ -37,6 +37,10 @@
     { "slug": "fde-10-2-co-dung-that-khong", "name": "10.2 Sent without reading", "level": "INTERMEDIATE", "description": "Luyện: đếm câu nháp gửi đi quá nhanh để kịp đọc, theo tuần, không nêu tên" },
     { "slug": "fde-10-3-ban-giao", "name": "10.3 Nobody has it", "level": "INTERMEDIATE", "description": "Luyện: tìm việc chưa có người giữ thật và người thay thật" },
     { "slug": "fde-10-4-playbook", "name": "10.4 The third time", "level": "INTERMEDIATE", "description": "Luyện: đếm khách khác nhau để biết phần nào đáng làm bản chung" },
-    { "slug": "fde-10-5-phan-hoi-san-pham", "name": "10.5 Evidence, not wishes", "level": "INTERMEDIATE", "description": "Luyện: xếp yêu cầu theo bằng chứng, bỏ mong muốn không có số" }
+    { "slug": "fde-10-5-phan-hoi-san-pham", "name": "10.5 Evidence, not wishes", "level": "INTERMEDIATE", "description": "Luyện: xếp yêu cầu theo bằng chứng, bỏ mong muốn không có số" },
+    { "slug": "fde-11-1-tan-cong-qua-phieu", "name": "11.1 Words we have never seen", "level": "INTERMEDIATE", "description": "Luyện: tìm từ lạ trong câu nháp theo danh sách cho phép" },
+    { "slug": "fde-11-2-ro-ri", "name": "11.2 Who deletes this?", "level": "INTERMEDIATE", "description": "Luyện: tìm chỗ có dữ liệu cá nhân mà không ai xoá, hoặc đã quá hạn" },
+    { "slug": "fde-11-3-luat-du-lieu", "name": "11.3 Two kinds of days", "level": "INTERMEDIATE", "description": "Luyện: tính hạn trả lời theo ngày làm việc, bỏ cuối tuần và ngày nghỉ" },
+    { "slug": "fde-11-4-bao-gia-chay-thu", "name": "11.4 The endings that hurt", "level": "INTERMEDIATE", "description": "Luyện: tìm kết cục mà tiền mỗi ngày chưa tới nửa giá ngày công" }
   ]
 }

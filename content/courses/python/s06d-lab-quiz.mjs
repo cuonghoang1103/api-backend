@@ -12,7 +12,7 @@ for r in csv.reader(open("day.csv"), delimiter=";"):
 print("REPORT", datetime.datetime.now())
 for c in t: print(c, t[c])
 `;
-const DAY = 'code;city;amount\nSM-1;HN;135000\nSM-2;DN;see mail\nSM-3;HN;45000\nSM-4;DN;20000\n';
+const DAY = 'code;city;amount\nSM-1;HN;135000\nSM-2;DN;see mail\nSM-3;HN;45000\nSM-4;DN;20000\nSM-5;HN\n';
 const LAB = chay({ id: '6-8-lab', tep: { 'day.csv': DAY, 'pyproject.toml': `
 [project]
 name = "dayreport"
@@ -63,10 +63,10 @@ class Row:
         return self.amount.isdecimal()
 
 
-def totals(rows: Iterable[Row], city: str | None = None) -> dict[str, int]:
+def totals(rows: Iterable[Row]) -> dict[str, int]:
     result: dict[str, int] = {}
     for row in rows:
-        if row.is_good and city in (None, row.city):
+        if row.is_good:
             result[row.city] = result.get(row.city, 0) + int(row.amount)
     return dict(sorted(result.items()))
 
@@ -87,7 +87,7 @@ from dayreport.core import Row, report, totals
 
 def read(path: Path) -> list[Row]:
     with path.open(encoding="utf-8-sig", newline="") as f:
-        reader = csv.DictReader(f, delimiter=";")
+        reader = csv.DictReader(f, delimiter=";", restval="")
         return [
             Row(line, row["city"].strip().upper(), row["amount"].strip())
             for line, row in enumerate(reader, start=2)
@@ -116,9 +116,13 @@ def main(argv: list[str] | None = None) -> int:
     except FileNotFoundError as e:
         print(f"dayreport: {e.filename}: no such file", file=sys.stderr)
         return 3
+    rows = [row for table in tables.values() for row in table]
     if args.command == "total":
-        rows = [row for table in tables.values() for row in table]
-        print(*report(totals(rows, args.city), city_names()), sep="\\n")
+        rows = [row for row in rows if args.city in (None, row.city)]
+        broken = sum(not row.is_good for row in rows)
+        if broken:
+            print(f"dayreport: broken rows left out: {broken}", file=sys.stderr)
+        print(*report(totals(rows), city_names()), sep="\\n")
         return 0
     broken = 0
     for path, table in tables.items():
@@ -145,17 +149,17 @@ const B8 = bai({
     p('Find at least five things before you go on. Two of them cost the company money without anybody noticing.', 'Hãy tìm ít nhất năm chỗ rồi mới đọc tiếp. Hai trong số đó làm công ty mất tiền mà không ai hay.'),
     h('The task', 'Đề bài'),
     ol(['A uv project `dayreport` with `src` layout, `core.py` (calculates, no files, no print) and `cli.py`.', 'Một dự án uv tên `dayreport` theo kiểu `src`, có `core.py` (tính toán, không đọc tệp, không print) và `cli.py`.'],
-      ['`dayreport total FILE... [--city HN]` prints the sum per city, sorted by code, and a last line `Total`. The name takes 10 places, the amount 12 with separators.', '`dayreport total FILE... [--city HN]` in tổng theo thành phố, sắp theo mã, dòng cuối là `Total`. Tên chiếm 10 chỗ, số tiền chiếm 12 chỗ có dấu ngăn.'],
+      ['`dayreport total FILE... [--city HN]` prints the sum per city, sorted by code, and a last line `Total`. The name takes 10 places, the amount 12 with separators. If broken rows were left out, it says so on standard error: `dayreport: broken rows left out: 2`.', '`dayreport total FILE... [--city HN]` in tổng theo thành phố, sắp theo mã, dòng cuối là `Total`. Tên chiếm 10 chỗ, số tiền chiếm 12 chỗ có dấu ngăn. Có bỏ dòng hỏng nào thì phải nói ra ở đầu ra lỗi: `dayreport: broken rows left out: 2`.'],
       ['The names of the cities come from `cities.csv` **inside the package** (`HN;Hà Nội`, `DN;Đà Nẵng`); unknown codes are printed as they are.', 'Tên thành phố lấy từ `cities.csv` nằm **trong package** (`HN;Hà Nội`, `DN;Đà Nẵng`); mã lạ thì in nguyên mã.'],
-      ['`dayreport check FILE...` writes each broken row to standard error as `day.csv:3: amount \'see mail\'`. Exit code 1 if there is one, otherwise 0.', '`dayreport check FILE...` ghi mỗi dòng hỏng ra đầu ra lỗi, dạng `day.csv:3: amount \'see mail\'`. Có dòng hỏng thì mã thoát 1, không thì 0.'],
+      ['`dayreport check FILE...` writes each broken row to standard error as `day.csv:3: amount \'see mail\'`. A row in which columns are missing is broken, too (`amount \'\'`). Exit code 1 if there is one, otherwise 0.', '`dayreport check FILE...` ghi mỗi dòng hỏng ra đầu ra lỗi, dạng `day.csv:3: amount \'see mail\'`. Dòng thiếu cột cũng là hỏng (`amount \'\'`). Có dòng hỏng thì mã thoát 1, không thì 0.'],
       ['Missing file: exit code 3 and one line without traceback. `--version` prints the number from `pyproject.toml`.', 'Thiếu tệp: mã thoát 3 và một dòng, không traceback. `--version` in con số lấy từ `pyproject.toml`.'],
       ['`ruff check` with the groups of Lesson 6.3, `ruff format --check` and `pyright` in strict mode are silent. A README of five lines with the exit codes.', '`ruff check` với các nhóm luật ở Bài 6.3, `ruff format --check` và `pyright` chế độ strict đều im lặng. README năm dòng có ghi các mã thoát.'],
       ['Build the wheel, install it in a new environment in another folder, and run all commands there.', 'Dựng wheel, cài vào một môi trường mới ở thư mục khác, rồi chạy mọi lệnh ở đó.']),
-    ul(['`nargs="+"` in `add_argument` takes one or more values.', '`nargs="+"` trong `add_argument` nhận một hoặc nhiều giá trị.'], ['`parser.add_argument("--version", action="version", version=…)` prints and ends.', '`parser.add_argument("--version", action="version", version=…)` in ra rồi kết thúc.'], ['The command of `[project.scripts]` calls a function; its return value becomes the exit code.', 'Lệnh khai trong `[project.scripts]` gọi một hàm; giá trị trả về của hàm thành mã thoát.']),
+    ul(['Write `exclude-newer = "7 days"` into `[tool.uv]` first and then `uv add --dev ruff pyright`; the other way round uv may answer `No solution found` (Lesson 6.7).', 'Ghi `exclude-newer = "7 days"` vào `[tool.uv]` trước rồi mới `uv add --dev ruff pyright`; làm ngược lại thì uv có thể báo `No solution found` (Bài 6.7).'], ['`csv.DictReader(…, restval="")` fills missing columns with an empty text.', '`csv.DictReader(…, restval="")` điền chuỗi rỗng cho cột bị thiếu.'], ['`nargs="+"` in `add_argument` takes one or more values.', '`nargs="+"` trong `add_argument` nhận một hoặc nhiều giá trị.'], ['`parser.add_argument("--version", action="version", version=…)` prints and ends.', '`parser.add_argument("--version", action="version", version=…)` in ra rồi kết thúc.'], ['The command of `[project.scripts]` calls a function; its return value becomes the exit code.', 'Lệnh khai trong `[project.scripts]` gọi một hàm; giá trị trả về của hàm thành mã thoát.']),
     phaiRa(LAB),
     h('Rubric', 'Thang điểm'),
     bang([['Question', 'Câu hỏi'], ['Points', 'Điểm']], [['The commands print what stands above, also in the new environment', 'Các lệnh in đúng như trên, cả trong môi trường mới'], '3'], [['Exit codes and the two outputs are separated correctly', 'Mã thoát đúng, hai đầu ra tách đúng'], '2'], [['`core.py` can be tested without files', '`core.py` thử được mà không cần tệp'], '2'], [['ruff and pyright strict are silent, without `noqa` and `ignore`', 'ruff và pyright strict im lặng, không dùng `noqa` hay `ignore`'], '2'], [['Somebody else has installed it with the README alone', 'Có người khác chỉ đọc README mà cài được'], '1']),
-    giai(LAB, ul(['**The expensive mistakes of the old script**: `except: pass` throws away orders without a word, and a missing number looks like a smaller total. In addition, `open("day.csv")` takes the file of whatever folder one happens to stand in, perhaps the one of yesterday.', '**Hai chỗ tốn tiền của script cũ**: `except: pass` vứt đơn đi mà không nói một lời, và thiếu một con số thì trông như tổng nhỏ đi. Thêm nữa, `open("day.csv")` lấy tệp của thư mục mình tình cờ đang đứng, có khi là tệp hôm qua.'], ['The others: no encoding, file never closed, time without a zone, names of one letter, everything at the top level so that nothing can be tested.', 'Những chỗ khác: không ghi mã hoá, tệp không đóng, giờ không có múi giờ, tên một chữ cái, mọi thứ nằm ở tầng ngoài cùng nên không thử được gì.'], ['`total` still ignores broken rows. Is this right? Discuss it: perhaps it should print a warning to standard error. The solution leaves it to `check`, and the README says so.', '`total` vẫn bỏ qua dòng hỏng. Vậy có đúng không? Đáng bàn: có lẽ nên in một lời cảnh báo ra đầu ra lỗi. Lời giải để việc đó cho `check`, và README có ghi rõ.'])),
+    giai(LAB, ul(['**The expensive mistakes of the old script**: `except: pass` throws away orders without a word, and a missing number looks like a smaller total. In addition, `open("day.csv")` takes the file of whatever folder one happens to stand in, perhaps the one of yesterday.', '**Hai chỗ tốn tiền của script cũ**: `except: pass` vứt đơn đi mà không nói một lời, và thiếu một con số thì trông như tổng nhỏ đi. Thêm nữa, `open("day.csv")` lấy tệp của thư mục mình tình cờ đang đứng, có khi là tệp hôm qua.'], ['The others: no encoding, file never closed, time without a zone, names of one letter, everything at the top level so that nothing can be tested.', 'Những chỗ khác: không ghi mã hoá, tệp không đóng, giờ không có múi giờ, tên một chữ cái, mọi thứ nằm ở tầng ngoài cùng nên không thử được gì.'], ['`total` leaves out broken rows, but no longer in silence. Should it even end with exit code 1? Ask the office: some want a sum in any case, others none at all as long as a row is missing.', '`total` có bỏ dòng hỏng, nhưng không còn im lặng nữa. Có nên cho nó thoát luôn với mã 1 không? Hãy hỏi văn phòng: nơi thì cần con số bằng mọi giá, nơi thì còn thiếu dòng là không nhận con số nào.'])),
     h('If you have time left', 'Nếu còn thời gian'),
     ul(['A command `dayreport total --json` for other programs.', 'Thêm `dayreport total --json` cho chương trình khác dùng.'], ['Write the same command line with Typer and compare the number of lines.', 'Viết lại dòng lệnh đó bằng Typer rồi so số dòng.']),
   ],
@@ -177,7 +181,7 @@ const B9 = quiz({
     [['Your tool opens templates/letter.txt. In the project it works, after installing it does not. The best repair?', 'Công cụ của bạn mở templates/letter.txt. Trong dự án thì chạy, cài xong thì không. Sửa thế nào là tốt nhất?'], [['Put the file into the package and read it with importlib.resources', 'Đặt tệp vào package và đọc bằng importlib.resources'], ['Tell the users to start it only in the project folder', 'Dặn người dùng chỉ chạy trong thư mục dự án'], ['Put the absolute path of your computer into the code', 'Ghi đường dẫn tuyệt đối trên máy bạn vào mã'], ['Copy the file to the desktop of every user', 'Chép tệp ra màn hình của từng người dùng']], ['A relative path begins in the folder in which the user stands. files("package") asks where the package lies.', 'Đường dẫn tương đối tính từ thư mục người dùng đang đứng. files("package") thì hỏi package nằm ở đâu.']],
     [['Your nightly tool prints “ERROR: 3 files missing” and ends with exit code 0. What does the scheduler see?', 'Công cụ chạy đêm in “ERROR: 3 files missing” rồi thoát với mã 0. Bộ lập lịch thấy gì?'], [['A success', 'Một lượt thành công'], ['A failure, because the word ERROR was printed', 'Một lượt hỏng, vì có in chữ ERROR'], ['A warning', 'Một lời cảnh báo'], ['Nothing at all until the next restart', 'Không thấy gì cho tới lần khởi động lại']], ['Programs read the number, not the text. return 1 or sys.exit(1) makes the failure visible.', 'Chương trình đọc con số, không đọc chữ. return 1 hoặc sys.exit(1) mới làm lộ ra chuyện hỏng.']],
     [['parser.add_argument("--express", type=bool). What is args.express after --express False?', 'parser.add_argument("--express", type=bool). Gõ --express False thì args.express là gì?'], [['True, because the text is not empty', 'True, vì chuỗi không rỗng'], ['False, argparse knows the word', 'False, argparse hiểu chữ này'], ['None', 'None'], ['An error message, bool is not allowed as a type', 'Báo lỗi, bool không được dùng làm type']], ['type= is just called: bool("False") is True. Use action="store_true" or BooleanOptionalAction.', 'type= chỉ đơn giản là được gọi: bool("False") là True. Dùng action="store_true" hoặc BooleanOptionalAction.']],
-    [['Why does --no-build make installing safer?', 'Vì sao --no-build làm việc cài an toàn hơn?'], [['Because an sdist runs code while it is being installed, a wheel does not', 'Vì sdist chạy mã ngay lúc cài, wheel thì không'], ['Because wheels have been checked by PyPI for viruses', 'Vì wheel đã được PyPI quét vi-rút'], ['Because packages become smaller without a build', 'Vì không dựng thì gói nhỏ hơn'], ['Because nothing at all is downloaded', 'Vì không tải gì về cả']], ['It closes one door, not all: when you import the package, its code runs in any case.', 'Nó đóng một cánh cửa thôi, không phải tất cả: tới lúc import thì mã của gói vẫn chạy.']],
+    [['Why does --no-build make installing safer?', 'Vì sao --no-build làm việc cài an toàn hơn?'], [['Because an sdist runs code while it is being installed, a wheel does not', 'Vì sdist chạy mã ngay lúc cài, wheel thì không'], ['Because wheels have been checked by PyPI for viruses', 'Vì wheel đã được PyPI quét vi-rút'], ['Because packages become smaller without a build', 'Vì không dựng thì gói nhỏ hơn'], ['Because nothing at all is downloaded', 'Vì không tải gì về cả']], ['It closes one door only: code in a wheel still runs when you import it, sometimes already when Python next starts (a .pth file).', 'Nó đóng một cánh cửa thôi: mã trong wheel vẫn chạy khi bạn import, có khi ngay lần Python khởi động sau (tệp .pth).']],
     [['Version 4.2.1 of a library you use was poisoned this morning and discovered this afternoon. Which project was safe without doing anything?', 'Bản 4.2.1 của một thư viện bạn dùng bị đầu độc sáng nay, chiều nay bị phát hiện. Dự án nào không cần làm gì mà vẫn an toàn?'], [['The one with uv sync --locked and exclude-newer of seven days', 'Dự án dùng uv sync --locked và exclude-newer bảy ngày'], ['The one that installs the newest version every night', 'Dự án đêm nào cũng cài bản mới nhất'], ['The one whose requirements.txt says only the name of the library', 'Dự án có requirements.txt chỉ ghi tên thư viện'], ['The one with the longest README', 'Dự án có README dài nhất']], ['The lock file keeps yesterday\'s version with its hash, and an upgrade does not see anything younger than a week.', 'Lockfile giữ phiên bản hôm qua kèm mã băm, và khi nâng cấp cũng không nhìn thấy thứ gì chưa đủ một tuần tuổi.']],
   ],
 });

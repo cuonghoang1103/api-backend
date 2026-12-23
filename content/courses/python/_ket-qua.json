@@ -1364,6 +1364,13 @@
    "$ uv venv -q\n$ uv pip install -q ./harmless\n$ cat /tmp/i-was-here.txt; echo; rm /tmp/i-was-here.txt\nyour files were open to me\n$ uv pip install --no-build --reinstall ./harmless\nerror: Building source distributions is disabled"
   ]
  },
+ "6-7-pth": {
+  "bam": "62cdf66b46bc73",
+  "ra": [
+   "$ python3 make_wheel.py\n$ uv venv -q\n$ uv pip install -q --no-build ./quiet-1.0-py3-none-any.whl\n$ uv run --no-project python -c \"print('hello')\"\nquiet.pth has run\nhello",
+   "$ python3 make_wheel.py\n$ uv venv -q\n$ uv pip install -q --no-build ./quiet-1.0-py3-none-any.whl\n$ uv run --no-project python -c \"print('hello')\"\nquiet.pth has run\nhello"
+  ]
+ },
  "6-7-audit": {
   "bam": "b7c290dfc22ddc",
   "ra": [
@@ -1372,17 +1379,17 @@
   ]
  },
  "6-7-lab": {
-  "bam": "8f110febb21f5c",
+  "bam": "fbdc3090d0ea6d",
   "ra": [
-   "$ python3 check_lock.py small.lock; echo \"exit code $?\"\nidna 3.22 ok\noldthing 0.1 BUILDS NO HASH\nexit code 1",
-   "$ python3 check_lock.py small.lock; echo \"exit code $?\"\nidna 3.22 ok\noldthing 0.1 BUILDS NO HASH\nexit code 1"
+   "$ python3 check_lock.py small.lock; echo \"exit code $?\"\nidna 3.22 ok\noldthing 0.1 BUILDS NO HASH\nhelper 2.0 NOT FROM A REGISTRY\nexit code 1",
+   "$ python3 check_lock.py small.lock; echo \"exit code $?\"\nidna 3.22 ok\noldthing 0.1 BUILDS NO HASH\nhelper 2.0 NOT FROM A REGISTRY\nexit code 1"
   ]
  },
  "6-8-lab": {
-  "bam": "1c825d544953ea",
+  "bam": "40288029cff8e9",
   "ra": [
-   "$ uv sync -q\n$ uv run ruff check\nAll checks passed!\n$ uv run ruff format --check\n4 files already formatted\n$ uv run pyright\n0 errors, 0 warnings, 0 informations\n$ uv build --wheel -q\n$ mkdir colleague\n$ cp dist/*.whl day.csv colleague\n$ cd colleague\n$ uv venv -q\n$ uv pip install -q *.whl\n$ .venv/bin/dayreport total day.csv\nĐà Nẵng         20,000\nHà Nội         180,000\nTotal          200,000\n$ .venv/bin/dayreport total day.csv --city dn\nĐà Nẵng         20,000\nTotal           20,000\n$ .venv/bin/dayreport check day.csv; echo \"exit code $?\"\nday.csv:3: amount 'see mail'\nexit code 1\n$ .venv/bin/dayreport total no.csv; echo \"exit code $?\"\ndayreport: no.csv: no such file\nexit code 3\n$ .venv/bin/dayreport --version\n1.0.0",
-   "$ uv sync -q\n$ uv run ruff check\nAll checks passed!\n$ uv run ruff format --check\n4 files already formatted\n$ uv run pyright\n0 errors, 0 warnings, 0 informations\n$ uv build --wheel -q\n$ mkdir colleague\n$ cp dist/*.whl day.csv colleague\n$ cd colleague\n$ uv venv -q\n$ uv pip install -q *.whl\n$ .venv/bin/dayreport total day.csv\nĐà Nẵng         20,000\nHà Nội         180,000\nTotal          200,000\n$ .venv/bin/dayreport total day.csv --city dn\nĐà Nẵng         20,000\nTotal           20,000\n$ .venv/bin/dayreport check day.csv; echo \"exit code $?\"\nday.csv:3: amount 'see mail'\nexit code 1\n$ .venv/bin/dayreport total no.csv; echo \"exit code $?\"\ndayreport: no.csv: no such file\nexit code 3\n$ .venv/bin/dayreport --version\n1.0.0"
+   "$ uv sync -q\n$ uv run ruff check\nAll checks passed!\n$ uv run ruff format --check\n4 files already formatted\n$ uv run pyright\n0 errors, 0 warnings, 0 informations\n$ uv build --wheel -q\n$ mkdir colleague\n$ cp dist/*.whl day.csv colleague\n$ cd colleague\n$ uv venv -q\n$ uv pip install -q *.whl\n$ .venv/bin/dayreport total day.csv\ndayreport: broken rows left out: 2\nĐà Nẵng         20,000\nHà Nội         180,000\nTotal          200,000\n$ .venv/bin/dayreport total day.csv --city dn\ndayreport: broken rows left out: 1\nĐà Nẵng         20,000\nTotal           20,000\n$ .venv/bin/dayreport check day.csv; echo \"exit code $?\"\nday.csv:3: amount 'see mail'\nday.csv:6: amount ''\nexit code 1\n$ .venv/bin/dayreport total no.csv; echo \"exit code $?\"\ndayreport: no.csv: no such file\nexit code 3\n$ .venv/bin/dayreport --version\n1.0.0",
+   "$ uv sync -q\n$ uv run ruff check\nAll checks passed!\n$ uv run ruff format --check\n4 files already formatted\n$ uv run pyright\n0 errors, 0 warnings, 0 informations\n$ uv build --wheel -q\n$ mkdir colleague\n$ cp dist/*.whl day.csv colleague\n$ cd colleague\n$ uv venv -q\n$ uv pip install -q *.whl\n$ .venv/bin/dayreport total day.csv\ndayreport: broken rows left out: 2\nĐà Nẵng         20,000\nHà Nội         180,000\nTotal          200,000\n$ .venv/bin/dayreport total day.csv --city dn\ndayreport: broken rows left out: 1\nĐà Nẵng         20,000\nTotal           20,000\n$ .venv/bin/dayreport check day.csv; echo \"exit code $?\"\nday.csv:3: amount 'see mail'\nday.csv:6: amount ''\nexit code 1\n$ .venv/bin/dayreport total no.csv; echo \"exit code $?\"\ndayreport: no.csv: no such file\nexit code 3\n$ .venv/bin/dayreport --version\n1.0.0"
   ]
  },
  "7-1-dau": {

@@ -78,7 +78,8 @@ export const KHOI = [];
 export function chay({ id, tep = {}, co = [], lenh, go, an = [], chiMa = false, win, pg, motLan }) {
   const tach = (b) => gon(b).split('#---\n');
   const cu = Object.fromEntries(co.map((t) => { if (!MA[t]) throw new Error(`${id}: _ma.mjs chưa có ${t}`); return [t, gon(MA[t].ma)]; }));
-  const nhac = (n) => (co.length ? `\n<p class="muted">${n ? 'Dùng lại từ bài trước' : 'Files from earlier lessons'}: ${co.map((t) => `<code>${esc(t)}</code> (${MA[t].bai})`).join(', ')}.</p>` : '');
+  const xua = co.filter((t) => MA[t].bai !== id.split('-').slice(0, 2).join('.'));
+  const nhac = (n) => (xua.length ? `\n<p class="muted">${n ? 'Dùng lại từ bài trước' : 'Files from earlier lessons'}: ${xua.map((t) => `<code>${esc(t)}</code> (${MA[t].bai})`).join(', ')}.</p>` : '');
   const spec = { tep: { ...cu, ...Object.fromEntries(Object.entries(tep).map(([a, b]) => [a, tach(b).join('')])) }, lenh: [lenh].flat(), ...(go !== undefined ? { go } : {}), ...(pg ? { pg } : {}), ...(motLan ? { motLan } : {}) };
   const ra = ketQua('chay', id, spec);
   KHOI.push({ id, tep: spec.tep, lenh: spec.lenh, win, an });

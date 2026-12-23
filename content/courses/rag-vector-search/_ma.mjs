@@ -33,6 +33,8 @@ class Question:
     role: str
     sources: tuple[str, ...]
     must_contain: tuple[str, ...]
+    # ⟦for each source the words that give the answer, copied exactly|||với mỗi nguồn: những chữ chứa câu trả lời, chép nguyên văn⟧
+    evidence: tuple[tuple[str, ...], ...]
     text: str
 
 
@@ -54,6 +56,9 @@ def questions(*kinds: str, path: str = "data/questions.csv") -> list[Question]:
             row["role"],
             tuple(row["sources"].split()),
             tuple(x for x in row["must_contain"].split("|") if x),
+            tuple(
+                tuple(x.split(" && ")) for x in row["evidence"].split(" || ") if x
+            ),
             row["question"],
         )
         for row in rows
@@ -157,6 +162,7 @@ class Embedder:
         folder: str = "model/e5-small",
         question_prefix: str = "query: ",
         passage_prefix: str = "passage: ",
+        limit: int = LIMIT,
     ) -> None:
         self.tokenizer = Tokenizer.from_file(f"{folder}/tokenizer.json").compile()
         options = ort.SessionOptions()
@@ -168,6 +174,7 @@ class Embedder:
         self.inputs = {x.name for x in self.model.get_inputs()}
         self.question_prefix = question_prefix
         self.passage_prefix = passage_prefix
+        self.limit = limit
 
     def questions(self, texts: Sequence[str]) -> np.ndarray:
         return self.encode([self.question_prefix + text for text in texts])
@@ -179,11 +186,16 @@ class Embedder:
         # ⟦one after the other: Lesson 1.2 shows why not in batches|||từng đoạn một: Bài 1.2 cho thấy vì sao không gom lô⟧
         return np.vstack([self._one(text) for text in texts])
 
-    def _one(self, text: str) -> np.ndarray:
+    def tokens(self, text: str) -> list[int]:
+        """⟦the numbers of the word pieces, at most as many as the model can read|||số hiệu của các mảnh chữ, nhiều nhất bằng mức mô hình đọc được⟧"""
         ids = self.tokenizer.encode(text).ids
-        if len(ids) > LIMIT:
-            # ⟦too long: cut, but keep the end mark|||quá dài: cắt, nhưng giữ dấu kết thúc⟧
-            ids = ids[: LIMIT - 1] + ids[-1:]
+        if len(ids) > self.limit:
+            # ⟦too long: cut, but keep the end mark|||dài quá: cắt, nhưng giữ dấu kết thúc⟧
+            ids = ids[: self.limit - 1] + ids[-1:]
+        return ids
+
+    def _one(self, text: str) -> np.ndarray:
+        ids = self.tokens(text)
         row = np.array([ids], dtype=np.int64)
         feed = {
             "input_ids": row,
@@ -214,7 +226,7 @@ class NotRecorded(Exception):
 
 
 def key(system: str, user: str, model: str) -> str:
-    text = "\\n---\\n".join((model, system, user))
+    text = f"{model}\\n---\\n{system}\\n---\\n{user}"
     return hashlib.sha256(text.encode()).hexdigest()[:16]
 
 
@@ -257,19 +269,42 @@ from pathlib import Path
 
 import httpx
 
-# ⟦intfloat/multilingual-e5-small, licence MIT, exactly this version|||intfloat/multilingual-e5-small, giấy phép MIT, đúng phiên bản này⟧
-BASE = (
-    "https://huggingface.co/intfloat/multilingual-e5-small/resolve/"
-    "614241f622f53c4eeff9890bdc4f31cfecc418b3/onnx/"
-)
-FILES = {
-    "model.onnx": (
-        "model_qint8_avx512_vnni.onnx",
-        "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
+HUB = "https://huggingface.co"
+# ⟦folder: (author/model, version, licence, files with their hashes)|||thư mục: (tác giả/mô hình, phiên bản, giấy phép, tệp kèm mã băm)⟧
+MODELS = {
+    "e5-small": (
+        "intfloat/multilingual-e5-small",
+        "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "MIT",
+        {
+            "onnx/model_qint8_avx512_vnni.onnx": "dd476dd0c2514e9b9be83aeb3853fac0"
+            "763e0bdf4a71645407587d77c48a2d88",
+            "onnx/tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f7"
+            "0fdacdc25bbbd68038369d14ebdf4c39",
+        },
     ),
-    "tokenizer.json": (
-        "tokenizer.json",
-        "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+    # ⟦the next two are only for the comparison in Lesson 1.1|||hai mô hình sau chỉ để so ở Bài 1.1⟧
+    "minilm": (
+        "sentence-transformers/all-MiniLM-L6-v2",
+        "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "Apache 2.0",
+        {
+            "onnx/model_qint8_arm64.onnx": "4278337fd0ff3c68bfb6291042cad8ab"
+            "363e1d9fbc43dcb499fe91c871902474",
+            "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611"
+            "b2561a3a27eeab05e5aa30f411572037",
+        },
+    ),
+    "paraphrase": (
+        "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+        "Apache 2.0",
+        {
+            "onnx/model_qint8_arm64.onnx": "783fea82d71a58179b830a4dbd2d5844"
+            "7e640609e98eedf9ffa12622d375a672",
+            "tokenizer.json": "2c3387be76557bd40970cec13153b3bb"
+            "f80407865484b209e655e5e4729076b8",
+        },
     ),
 }
 
@@ -284,29 +319,33 @@ def fetch(url: str, target: Path) -> None:
     part.replace(target)
 
 
-def main() -> int:
-    folder = Path("model/e5-small")
-    folder.mkdir(parents=True, exist_ok=True)
-    for name, (remote, wanted) in FILES.items():
-        target = folder / name
-        if not target.exists():
-            fetch(BASE + remote, target)
-        with target.open("rb") as f:
-            found = hashlib.file_digest(f, "sha256").hexdigest()
-        good = found == wanted
-        size = target.stat().st_size / 1e6
-        print(f"{name:<15} {size:6.1f} MB  {'ok' if good else 'WRONG: delete it'}")
-        if not good:
-            return 1
+def main(names: list[str]) -> int:
+    for name in names or ["e5-small"]:
+        author, version, licence, files = MODELS[name]
+        print(f"{name}: {author}, licence {licence}")
+        folder = Path("model") / name
+        folder.mkdir(parents=True, exist_ok=True)
+        for remote, wanted in files.items():
+            target = folder / f"{'model' if '.onnx' in remote else 'tokenizer'}"
+            target = target.with_suffix(Path(remote).suffix)
+            if not target.exists():
+                fetch(f"{HUB}/{author}/resolve/{version}/{remote}", target)
+            with target.open("rb") as f:
+                good = hashlib.file_digest(f, "sha256").hexdigest() == wanted
+            size = target.stat().st_size / 1e6
+            print(f"  {target.name:<15}{size:6.1f} MB  {'ok' if good else 'WRONG'}")
+            if not good:
+                return 1
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))
 `;
 const INDEX = `
 """⟦All passages as vectors: calculated once, kept in a file.|||Mọi đoạn thành vector: tính một lần, giữ trong một tệp.⟧"""
 
+import hashlib
 import time
 from pathlib import Path
 
@@ -314,7 +353,13 @@ import numpy as np
 
 from data import passages
 
-FILE = Path("index/passages.npy")
+FILE = Path("index/passages.npz")
+
+
+def fingerprint() -> str:
+    """⟦changes as soon as one letter of one passage changes|||đổi ngay khi một chữ của một đoạn đổi⟧"""
+    texts = "\\0".join(p.full for p in passages())
+    return hashlib.sha256(texts.encode()).hexdigest()
 
 
 def build() -> None:
@@ -324,7 +369,7 @@ def build() -> None:
     start = time.perf_counter()
     vectors = Embedder().passages([p.full for p in passages()])
     FILE.parent.mkdir(exist_ok=True)
-    np.save(FILE, vectors)
+    np.savez(FILE, vectors=vectors, made_from=fingerprint())
     seconds = time.perf_counter() - start
     print(
         f"{len(vectors)} passages, {vectors.nbytes / 1024:.0f} KB, {seconds:.0f} s"
@@ -332,14 +377,134 @@ def build() -> None:
 
 
 def load() -> np.ndarray:
-    vectors = np.load(FILE)
-    if len(vectors) != len(passages()):
-        raise SystemExit("the collection has changed: uv run index.py")
-    return vectors
+    with np.load(FILE) as file:
+        if str(file["made_from"]) != fingerprint():
+            raise SystemExit("the collection has changed: uv run index.py")
+        return file["vectors"]
 
 
 if __name__ == "__main__":
     build()
+`;
+const COMPARE = `
+"""⟦Two ways on the same questions: who wins, and could it be chance? (Lab 0.4)|||Hai cách trên cùng bộ câu: ai thắng, và có phải tình cờ? (Lab 0.4)⟧"""
+
+import math
+
+type Places = list[int | None]
+
+
+def compare(a: Places, b: Places, k: int = 5) -> tuple[int, int]:
+    def hit(place: int | None) -> bool:
+        return place is not None and place <= k
+
+    pairs = list(zip(a, b, strict=True))
+    return (
+        sum(hit(x) and not hit(y) for x, y in pairs),
+        sum(hit(y) and not hit(x) for x, y in pairs),
+    )
+
+
+def chance(wins: int, losses: int) -> float:
+    n = wins + losses
+    tail = sum(math.comb(n, k) for k in range(max(wins, losses), n + 1))
+    return min(1.0, 2 * tail / 2**n)
+
+
+def verdict(new: Places, old: Places, k: int = 5) -> str:
+    wins, losses = compare(new, old, k)
+    p = chance(wins, losses)
+    word = "not proven" if p >= 0.05 else ("better" if wins > losses else "worse")
+    return f"wins {wins}, loses {losses}, by chance in {p:.1%}: {word}"
+`;
+const EXPERIMENT = `
+"""⟦One line for each experiment: search all questions of a kind, give the places.|||Mỗi thí nghiệm một dòng: tìm cho mọi câu của một loại, trả về các hạng.⟧"""
+
+from collections.abc import Callable, Sequence
+
+from data import Passage, Question, passages, questions
+from measure import first_hit, order
+
+type Search = Callable[[str], Sequence[float]]
+
+
+def places(
+    search: Search, asked: list[Question], collection: list[Passage] | None = None
+) -> list[int | None]:
+    collection = collection or passages()
+    result = []
+    for question in asked:
+        ranked = [collection[i] for i in order(search(question.text))]
+        result.append(first_hit(ranked, question))
+    return result
+
+
+def both_kinds(search: Search) -> dict[str, list[int | None]]:
+    return {
+        kind: places(search, questions(kind)) for kind in ("normal", "typed badly")
+    }
+`;
+const CACHE = `
+"""⟦Each text is calculated once, until something it depends on changes.|||Mỗi đoạn chữ chỉ tính một lần, tới khi có thứ gì nó phụ thuộc thay đổi.⟧"""
+
+import hashlib
+import sqlite3
+from collections.abc import Callable, Sequence
+
+import numpy as np
+
+type Calculate = Callable[[Sequence[str]], np.ndarray]
+
+
+class Cache:
+    def __init__(self, file: str, recipe: str, calculate: Calculate) -> None:
+        """⟦recipe: model with version, prefix, limit; all except the text|||recipe: mô hình, phiên bản, tiền tố, giới hạn; mọi thứ trừ chữ⟧"""
+        self.db = sqlite3.connect(file)
+        self.db.execute(
+            "CREATE TABLE IF NOT EXISTS vectors (key TEXT PRIMARY KEY, vector BLOB)"
+        )
+        self.recipe = recipe
+        self.calculate = calculate
+        self.calculated = 0
+
+    def key(self, text: str) -> str:
+        return hashlib.sha256(f"{self.recipe}\\0{text}".encode()).hexdigest()
+
+    def get(self, texts: Sequence[str]) -> np.ndarray:
+        keys = [self.key(text) for text in texts]
+        known = {}
+        for key in set(keys):
+            query = "SELECT vector FROM vectors WHERE key = ?"
+            if row := self.db.execute(query, (key,)).fetchone():
+                known[key] = np.frombuffer(row[0], dtype=np.float32)
+        missing = {k: t for k, t in zip(keys, texts, strict=True) if k not in known}
+        self.calculated = len(missing)
+        if missing:
+            new = self.calculate(list(missing.values())).astype(np.float32)
+            known.update(zip(missing, new, strict=True))
+            with self.db:
+                self.db.executemany(
+                    "INSERT OR IGNORE INTO vectors VALUES (?, ?)",
+                    [(key, known[key].tobytes()) for key in missing],
+                )
+        return np.vstack([known[key] for key in keys])
+`;
+const RUNS = `
+"""⟦The place of every question, kept so that later experiments can be compared.|||Hạng của từng câu hỏi, giữ lại để các thí nghiệm sau còn so.⟧"""
+
+import json
+from pathlib import Path
+
+type Result = dict[str, list[int | None]]
+
+
+def save(name: str, result: Result) -> None:
+    Path("runs").mkdir(exist_ok=True)
+    Path(f"runs/{name}.json").write_text(json.dumps(result), encoding="utf-8")
+
+
+def load(name: str) -> Result:
+    return json.loads(Path(f"runs/{name}.json").read_text(encoding="utf-8"))
 `;
 export const PROJECT = `
 [project]
@@ -351,6 +516,7 @@ dependencies = [
     "httpx>=0.28,<0.30",
     "numpy>=2.3",
     "onnxruntime>=1.24,<1.33",
+    "pypdf>=7.4,<8",
     "tokenizers>=1.0,<2",
 ]
 
@@ -369,4 +535,8 @@ export default {
   'ask.py': { bai: '0.2', ma: ASK },
   'keyword_search.py': { bai: '0.4', ma: KEYWORD },
   'measure.py': { bai: '0.4', ma: MEASURE },
+  'compare.py': { bai: '0.4', ma: COMPARE },
+  'experiment.py': { bai: '1.1', ma: EXPERIMENT },
+  'vector_cache.py': { bai: '1.4', ma: CACHE },
+  'runs.py': { bai: '1.5', ma: RUNS },
 };

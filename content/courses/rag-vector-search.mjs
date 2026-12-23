@@ -20,9 +20,9 @@ export default {
     syncOrder: true,
     thumbnailUrl: 'https://media.cuongthai.com/images/course-covers/rag-vector-search.png?v=1',
     shortDescription: 'Make an LLM answer from your own documents, correctly: embeddings, chunking, pgvector on PostgreSQL, hybrid vector + full-text search, reranking, citations, and measuring whether the answers are actually right.|||Làm cho LLM trả lời đúng bằng chính tài liệu của bạn: embedding, chunking, pgvector trên PostgreSQL, tìm kiếm lai vector + full-text, rerank, trích nguồn, và đo xem câu trả lời có thật sự đúng không.',
-    description: 'RAG (Retrieval-Augmented Generation) là cách đưa dữ liệu riêng của bạn vào câu trả lời của LLM mà không cần fine-tune model. Khoá đi từ embedding là gì và cách chọn model embedding, chiến lược chia nhỏ tài liệu (chunking) sao cho tìm kiếm hiệu quả, cài đặt và dùng pgvector trên chính PostgreSQL bạn đã học (index HNSW/IVFFlat), lưu và truy vấn vector qua Prisma/SQL thô, tìm kiếm lai kết hợp vector với full-text search PostgreSQL, rerank kết quả bằng cross-encoder, trích dẫn nguồn để câu trả lời có thể kiểm chứng thay vì "bịa có vẻ đúng", tới cách đo chất lượng RAG bằng bộ câu hỏi mẫu thay vì cảm tính. Ví dụ thực hành: tìm kiếm có trích nguồn trên một tập tài liệu thật.',
+    description: 'RAG (Retrieval-Augmented Generation) là cách đưa dữ liệu riêng của bạn vào câu trả lời của LLM mà không cần fine-tune model. Khoá đi từ embedding là gì và cách chọn model embedding, chiến lược chia nhỏ tài liệu (chunking) sao cho tìm kiếm hiệu quả, cài đặt và dùng pgvector trên chính PostgreSQL bạn đã học (index HNSW/IVFFlat), lưu và truy vấn vector bằng SQL thô và Prisma, tìm kiếm lai kết hợp vector với full-text search PostgreSQL, rerank kết quả bằng cross-encoder, trích dẫn nguồn để câu trả lời có thể kiểm chứng thay vì "bịa có vẻ đúng", tới cách đo chất lượng RAG bằng bộ câu hỏi mẫu thay vì cảm tính. Hai chương cuối nói về quyền xem, an toàn và các kỹ thuật nâng cao. Dự án xuyên suốt: trợ lý “Hỏi Sao Mai” trả lời câu hỏi của nhân viên từ Bộ luật Lao động và nội quy của một công ty giả định, có trích nguồn và ngày hiệu lực; mô hình embedding chạy ngay trên máy bạn.',
     whatYouLearn: 'Hiểu embedding là gì và chọn đúng model theo chi phí/độ chính xác; chia nhỏ tài liệu (chunking) đúng cách để không cắt đứt ngữ nghĩa; cài pgvector và chọn đúng loại index cho quy mô dữ liệu; viết truy vấn tìm kiếm lai (vector + full-text) và xếp hạng kết quả; rerank để lấy đúng đoạn liên quan nhất trước khi đưa vào prompt; buộc LLM trích dẫn nguồn thay vì trả lời không kiểm chứng được; và đánh giá chất lượng RAG bằng chỉ số cụ thể thay vì đoán.',
-    requirements: 'Đã học khoá LLM Apps của CuongThai (gọi API, streaming, structured output). Biết PostgreSQL ở mức cơ bản (SELECT, JOIN, index) — khoá PostgreSQL trên trang này là nền tốt. Nên biết Prisma ORM để làm theo phần lưu trữ, dù khoá vẫn dùng cả SQL thô khi cần.',
+    requirements: 'Đã học khoá LLM Apps của CuongThai (gọi API, streaming, structured output). Biết Python (khoá Python for Backend & AI): mã của khoá viết bằng Python 3.14. Biết PostgreSQL ở mức cơ bản (SELECT, JOIN, index), khoá PostgreSQL trên trang này là nền tốt. Prisma chỉ dùng ở Chương 4, bên cạnh SQL thô. Không cần khoá API trả tiền hay card đồ hoạ.',
     documentsNote: 'Tài liệu chính: github.com/pgvector/pgvector (index HNSW/IVFFlat) • postgresql.org/docs (full-text search) • docs.anthropic.com và platform.openai.com/docs cho embedding API • sbert.net cho cross-encoder rerank.',
   },
   sections: khung('rag', [
@@ -100,6 +100,20 @@ export default {
       ['dung-pipeline', 'Building the ingestion and query pipeline', 'Dựng pipeline nạp dữ liệu và truy vấn', 'Chunk → embed → lưu vào pgvector · Truy vấn hybrid + rerank · Prompt buộc model trả lời kèm trích dẫn'],
       ['danh-gia', 'Evaluating it against a golden set', 'Đánh giá bằng bộ câu hỏi mẫu', 'Chạy golden set đã chuẩn bị · Đo recall@k và chất lượng câu trả lời · Tinh chỉnh chunking/rerank dựa trên kết quả đo được'],
       ['tong-ket', 'Wrap-up and the checklist', 'Tổng kết và checklist', 'Checklist năng lực cả khoá · Khi nào cần một agent thật sự điều phối nhiều bước tìm kiếm (khoá AI Agents) · Ghi chú vận hành: theo dõi chi phí và chất lượng theo thời gian'],
+    ]],
+    ['Chapter 11 — Access rights and safety', 'Chương 11 — Quyền xem và an toàn', 'Tài liệu nào ai được đọc, tài liệu cài lệnh, và dữ liệu cá nhân trong vector.', [
+      ['quyen-xem', 'Access rights belong in the search, not in the prompt', 'Quyền xem nằm trong câu tìm, không nằm trong lời hỏi', 'Lọc theo vai ngay trong SQL · Row Level Security · Vì sao dặn mô hình "đừng nói" là không đủ · Đo rò rỉ bằng câu hỏi hai vai'],
+      ['tai-lieu-cai-lenh', 'Documents that give orders: prompt injection through the collection', 'Tài liệu biết ra lệnh: cài lệnh qua kho', 'Tấn công kho của chính mình trên máy mình · Ai được nạp tài liệu, dấu vết và duyệt · Chặn ở đầu ra'],
+      ['du-lieu-ca-nhan', 'Vectors are personal data, too: deleting, logs, questions', 'Vector cũng là dữ liệu cá nhân: xoá, nhật ký, câu hỏi', 'Đoán lại chữ từ vector · Xoá thật ở mọi nơi · Nhật ký câu hỏi giữ bao lâu'],
+      ['lab', 'Lab: attack your own assistant', 'Lab: tự tấn công trợ lý của mình', 'Bộ câu hỏi tấn công · Báo cáo trước và sau khi vá'],
+      ['quiz', 'Chapter 11 quiz', 'Kiểm tra Chương 11', '10 câu có giải thích'],
+    ]],
+    ['Chapter 12 — When simple RAG is not enough', 'Chương 12 — Khi RAG đơn giản chưa đủ', 'Các kỹ thuật nâng cao, mỗi thứ đều đo trên cùng bộ câu hỏi rồi mới khuyên dùng.', [
+      ['viet-lai-cau-hoi', 'Rewriting the question', 'Viết lại câu hỏi', 'Câu gõ ẩu, câu nối tiếp trong hội thoại · Nhiều cách hỏi rồi gộp kết quả · Giá và độ trễ'],
+      ['cau-hoi-nhieu-buoc', 'Questions with several steps, and search as a tool', 'Câu hỏi nhiều bước, và tìm kiếm như một công cụ', 'Tách câu hỏi · Để mô hình tự gọi tìm nhiều lần · Giới hạn số bước'],
+      ['ngu-canh-cho-doan', 'Context for passages, graphs, and the whole document in the prompt', 'Thêm ngữ cảnh cho đoạn, đồ thị, và đưa cả tài liệu vào lời hỏi', 'Contextual retrieval · Khi nào đồ thị tri thức đáng công · So với cửa sổ ngữ cảnh dài và bộ nhớ đệm'],
+      ['phong-van', 'The interview: twenty questions about RAG', 'Phỏng vấn: hai mươi câu về RAG', 'Trả lời bằng con số của dự án mình · Vẽ kiến trúc trên bảng'],
+      ['de-cuoi-khoa', 'Final exam', 'Đề cuối khoá', '40 câu có giải thích'],
     ]],
   ]).map((sec, i) => (SOAN[i] ? ghep(sec, SOAN[i]) : sec)),
 };

@@ -13,19 +13,22 @@ Kế hoạch đầy đủ, bảng ranh giới với khoá khác và lý do chọ
 
 ## Bộ câu hỏi
 
-84 câu gốc, 120 dòng: 56 câu thường (32 câu có thêm cách gõ ẩu), 10 theo ngày, 4 theo quyền (mỗi câu hai vai), 14 không có trong kho. Chia đôi theo CÂU GỐC: `questions.csv` để tập, `locked.csv` để khoá.
+82 câu gốc, 132 dòng: 64 để tập (`questions.csv`), 68 để khoá (`locked.csv`). Mỗi phần có 28 câu thường, 16 cách gõ ẩu của các câu đó, 4 câu theo quyền, 7 câu không có trong kho; theo ngày: 9 và 13.
+- Mỗi câu có **ngày hỏi**; đáp án về luật đúng vào ngày đó. Mỗi câu có đáp án kèm **bằng chứng**: chữ nguyên văn mà chỉ đoạn đúng mới có (`tao_cau_hoi.py` kiểm). Nhờ bằng chứng mà Chương 2 chấm được mọi cách cắt đoạn.
+- Chia theo CÂU GỐC. Câu gần giống nhau phải chung số gốc: chương trình dừng nếu hai câu ở hai phần giống nhau từ 0,8 (so chữ, bỏ dấu).
+- 14 trên 59 câu khoá có nguồn cần một đoạn mà phần tập cũng cần (câu khác, cùng quy định). Chấp nhận, và bài 0.4 nói ra.
 - Phần khoá chỉ đo ba lần (sau Chương 2, sau Chương 6, cuối khoá) và chỉ in con số. Khi soạn cũng không chỉnh gì theo nó.
-- 23/12/2026, trước khi có luật này, người soạn đã chạy thử một lần trên cả hai phần khi chọn dữ liệu và thấy các câu hỏng của phần khoá; từ đó chỉ thêm 9 cách gõ ẩu, không đổi câu gốc, không chỉnh cách tìm theo nó.
+- 23/12/2026, trước khi có luật này, người soạn đã chạy thử một lần trên cả hai phần khi chọn dữ liệu và thấy các câu hỏng của phần khoá. Từ đó phần khoá chỉ đổi để sửa lỗi người soát chỉ ra (ngày, đáp án, cặp trùng) và thêm câu theo ngày; không chỉnh cách tìm theo nó.
 - Báo cáo theo từng loại câu, kèm số câu và khoảng Wilson; so hai cách bằng thắng thua trên cùng câu và phép thử dấu. Dưới 5% mới nói "tốt hơn".
 
 ## Tiến độ
 
 | Phần | Trạng thái |
 |---|---|
-| Dữ liệu, bộ câu hỏi, Mục 0 | xong 23/12/2026 |
+| Dữ liệu, bộ câu hỏi, Mục 0 | xong 23/12/2026, đã sửa theo lượt soát thứ nhất |
 | Chương 1, 2 | đang soạn |
 | Chương 3 tới 12, Code Lab, đề cuối khoá | chưa |
 
 ## Chưa kiểm
 
-Windows, máy 8 GB. Chữ của ba văn bản luật chép từ bản đăng lại, chưa đối chiếu từng chữ với bản gốc (bản PDF gốc của Chính phủ là bản scan).
+Windows, máy 8 GB, laptop Intel cũ chỉ có AVX2 (mô hình 8 bit có thể cho số cuối khác). Chữ luật: đã đối chiếu, xem `_du-lieu/DOC-TRUOC.md`. Luật ban hành sau 23/12/2026 thì chưa có: mỗi lần nâng bản zip phải xem lại.

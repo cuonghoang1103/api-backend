@@ -3,6 +3,7 @@
     <python 3.14 có pypdf> tao_kho.py <thư mục ra>
 passages.jsonl: mỗi dòng một điều luật hoặc một mục nội quy, chữ đã sạch. Đây là bản "làm tay cẩn thận" để Chương 2 so với cách nạp tự động."""
 import json, re, sys, unicodedata
+from datetime import date, timedelta
 from pathlib import Path
 import pypdf
 
@@ -18,7 +19,7 @@ for p in pypdf.PdfReader(DAY / 'luat/bo-luat-lao-dong-cong-bao-131.pdf').pages:
     t = p.extract_text() or ''
     t = re.sub(r'^\s*(?:\d+\s+)?CÔNG BÁO/Số 131/Ngày 28-02-2026(?:\s+\d+)?\s*', '', t)
     dong = [d.rstrip() for d in t.split('\n')]
-    cat = next((i for i, d in enumerate(dong) if re.match(r'\s*\d ?\d? ?(?:(?:Khoản|Điểm|Điều|Cụm từ|Mục) này được|Luật .+ có căn cứ ban hành)', d)), len(dong))
+    cat = next((i for i, d in enumerate(dong) if re.match(r'\s*\d ?\d? ?(?:(?:Khoản|Điểm|Điều|Cụm từ|Mục) này được|Luật .+ có căn cứ ban hành|Điều \d+ của Luật)', d)), len(dong))
     if '--xem' in sys.argv and cat < len(dong): print('CẮT', repr(dong[cat][:110]), len(dong) - cat)
     trang.append('\n'.join(dong[:cat]))
 t = '\n'.join(trang)
@@ -34,12 +35,23 @@ for a, b in zip(m, m[1:] + [None]):
     while i < len(d) and not re.match(r'(\d+\.|[a-zđ]\))', d[i]) and len(' '.join(ten)) < 160 and (re.match(r'[a-zđàáảãạăâêôơưèéẻẽẹìíỉĩịòóỏõọùúủũụỳýỷỹỵ]', d[i]) or ten[-1].endswith((' đủ', ' từ', ' của'))): ten.append(d[i]); i += 1
     doan = []
     for x in d[i:]:
-        x = re.sub(r'^(\d+)\.\d{1,2}\s', r'\1. ', x); x = re.sub(r'^([a-zđ]\))\d{1,2}', r'\1 ', x)
-        if re.match(r'(\d+\.\s|[a-zđ]\)\s)', x) or not doan: doan.append(x)
+        x = re.sub(r'^(\d+[a-zđ]?)\.\d{1,2}\s', r'\1. ', x); x = re.sub(r'^([a-zđ]\))\d{1,2}', r'\1 ', x)
+        if re.match(r'(\d+[a-zđ]?\.\s|[a-zđ]\)\s)', x) or not doan: doan.append(x)
         else: doan[-1] += ' ' + x
     dieu[n] = (' '.join(ten), re.sub(r'[ \t]+', ' ', '\n'.join(doan)))
 assert sorted(dieu) == list(range(1, 221)), [n for n in range(1, 221) if n not in dieu]
-for n in sorted(dieu): them(f'BLLD-{n}', 'Bộ luật Lao động', f'Điều {n}. {dieu[n][0]}', dieu[n][1], '2021-01-01' if n != 139 else '2026-07-01')
+for n, (ten, chu) in dieu.items(): # chú thích của Công báo không được lẫn vào điều luật (23/12/2026: Điều 218 từng nuốt 1.600 ký tự chú thích số 6)
+    sot = re.search(r'có hiệu lực kể từ ngày[^“]{0,60}quy định như sau|này được (?:sửa đổi|bổ sung)[^.]{0,40}theo quy định tại|\d[a-zđ]?\.\d\d ', ten + '\n' + chu)
+    assert not sot, (n, sot[0])
+# Bốn điều đã đổi từ khi Bộ luật có hiệu lực: chú thích Công báo ghi ngày; chữ bản cũ chép từ bản gốc 45/2019/QH14
+DOI = {59: '2026-01-01', 61: '2026-01-01', 139: '2026-07-01', 154: '2026-01-01'}
+cu = (DAY / 'luat/bo-luat-lao-dong-bon-dieu-ban-cu.txt').read_text(encoding='utf-8')
+for n in sorted(dieu):
+    them(f'BLLD-{n}', 'Bộ luật Lao động', f'Điều {n}. {dieu[n][0]}', dieu[n][1], DOI.get(n, '2021-01-01'))
+    if n in DOI:
+        truoc = str(date.fromisoformat(DOI[n]) - timedelta(days=1)); dau, _, chu = re.split(r'(?m)^(?=Điều \d+\. )', cu[cu.index(f'Điều {n}. '):])[1].partition('\n')
+        assert dau == f'Điều {n}. {dieu[n][0]}' and chu.strip() != dieu[n][1], n
+        them(f'BLLD-{n}-2021', 'Bộ luật Lao động', dau, chu, '2021-01-01', truoc)
 
 # 2. Nghị quyết 28 và Luật 52: mỗi điều hoặc mỗi khoản sửa đổi một mục
 nq = (DAY / 'luat/nghi-quyet-28-2026.txt').read_text(encoding='utf-8')

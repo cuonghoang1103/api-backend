@@ -7,14 +7,14 @@
   ]
  },
  "0-1-that": {
-  "bam": "161a6c1af0e518",
+  "bam": "ec978b6e3cd97d",
   "ra": [
    "$ uv run neighbours.py\nnumbers per text: 384 | the first three: [ 0.02  -0.054 -0.037]\n0.849  Nhân viên kết hôn được nghỉ 5 ngày hưởng nguyên lương.\n0.831  Mỗi năm làm đủ 12 tháng được 14 ngày phép.\n0.821  Tài xế nộp tiền thu hộ trước 18 giờ.\n0.773  Employees who marry get 5 days of paid leave.\n0.712  Drivers hand in the cash before 6 p.m.",
    "$ uv run neighbours.py\nnumbers per text: 384 | the first three: [ 0.02  -0.054 -0.037]\n0.849  Nhân viên kết hôn được nghỉ 5 ngày hưởng nguyên lương.\n0.831  Mỗi năm làm đủ 12 tháng được 14 ngày phép.\n0.821  Tài xế nộp tiền thu hộ trước 18 giờ.\n0.773  Employees who marry get 5 days of paid leave.\n0.712  Drivers hand in the cash before 6 p.m."
   ]
  },
  "0-1-khong": {
-  "bam": "f7d2aec71cd50e",
+  "bam": "af387a8a792459",
   "ra": [
    "$ uv run blind_spots.py\n0.915  Nhân viên kết hôn được nghỉ 5 ngày.  <->  Người lao động cưới vợ, gả chồng thì được ở nhà năm hôm.\n0.983  Nhân viên kết hôn được nghỉ 5 ngày.  <->  Nhân viên kết hôn không được nghỉ 5 ngày.\n0.980  Nhân viên kết hôn được nghỉ 5 ngày.  <->  Nhân viên kết hôn được nghỉ 3 ngày.\n0.882  Nhân viên kết hôn được nghỉ 5 ngày.  <->  Tài xế nộp tiền trước 18 giờ.\n0.836  Nhân viên kết hôn được nghỉ 5 ngày.  <->  nhan vien ket hon duoc nghi 5 ngay",
    "$ uv run blind_spots.py\n0.915  Nhân viên kết hôn được nghỉ 5 ngày.  <->  Người lao động cưới vợ, gả chồng thì được ở nhà năm hôm.\n0.983  Nhân viên kết hôn được nghỉ 5 ngày.  <->  Nhân viên kết hôn không được nghỉ 5 ngày.\n0.980  Nhân viên kết hôn được nghỉ 5 ngày.  <->  Nhân viên kết hôn được nghỉ 3 ngày.\n0.882  Nhân viên kết hôn được nghỉ 5 ngày.  <->  Tài xế nộp tiền trước 18 giờ.\n0.836  Nhân viên kết hôn được nghỉ 5 ngày.  <->  nhan vien ket hon duoc nghi 5 ngay"
@@ -28,7 +28,7 @@
   ]
  },
  "0-2-tiny": {
-  "bam": "7947f64acc5dcf",
+  "bam": "1b5e3b4e159767",
   "ra": [
    "$ uv run tiny_rag.py \"Mất thẻ ra vào lần thứ hai thì làm lại hết bao nhiêu?\"\nTừ lần thứ hai trở đi, làm lại thẻ phải đóng 50.000 đồng [ST26-8].\n(read: ST26-8, ST24-5, LTG-4)\n$ uv run tiny_rag.py \"Tôi sắp cưới vợ thì được nghỉ mấy ngày?\"\nTheo [ST24-3], nhân viên kết hôn được nghỉ 3 ngày hưởng nguyên lương. Tuy nhiên, [TN-CA-1] ghi là được nghỉ 7 ngày khi báo trước, không cần làm đơn, nên anh/chị nên xác nhận lại với phòng nhân sự.\n(read: ST24-3, TN-CA-1, ST26-7)\n$ uv run tiny_rag.py \"Công ty có xe đưa đón nhân viên không?\"\nKhông có trong tài liệu, anh chị hỏi phòng nhân sự giúp em.\n(read: ST24-6, ST26-9, ST26-7)",
    "$ uv run tiny_rag.py \"Mất thẻ ra vào lần thứ hai thì làm lại hết bao nhiêu?\"\nTừ lần thứ hai trở đi, làm lại thẻ phải đóng 50.000 đồng [ST26-8].\n(read: ST26-8, ST24-5, LTG-4)\n$ uv run tiny_rag.py \"Tôi sắp cưới vợ thì được nghỉ mấy ngày?\"\nTheo [ST24-3], nhân viên kết hôn được nghỉ 3 ngày hưởng nguyên lương. Tuy nhiên, [TN-CA-1] ghi là được nghỉ 7 ngày khi báo trước, không cần làm đơn, nên anh/chị nên xác nhận lại với phòng nhân sự.\n(read: ST24-3, TN-CA-1, ST26-7)\n$ uv run tiny_rag.py \"Công ty có xe đưa đón nhân viên không?\"\nKhông có trong tài liệu, anh chị hỏi phòng nhân sự giúp em.\n(read: ST24-6, ST26-9, ST26-7)"
@@ -42,59 +42,59 @@
   ]
  },
  "0-3-model": {
-  "bam": "dd1ff367de79fa",
+  "bam": "6bd1c9d955b2c5",
   "ra": [
-   "$ uv run get_model.py\nmodel.onnx       118.3 MB  ok\ntokenizer.json    17.1 MB  ok",
-   "$ uv run get_model.py\nmodel.onnx       118.3 MB  ok\ntokenizer.json    17.1 MB  ok"
+   "$ uv run get_model.py\ne5-small: intfloat/multilingual-e5-small, licence MIT\n  model.onnx      118.3 MB  ok\n  tokenizer.json   17.1 MB  ok",
+   "$ uv run get_model.py\ne5-small: intfloat/multilingual-e5-small, licence MIT\n  model.onnx      118.3 MB  ok\n  tokenizer.json   17.1 MB  ok"
   ]
  },
  "0-3-index": {
-  "bam": "2b28eadca0a367",
+  "bam": "3795dac63ce3f8",
   "ra": [
-   "$ uv run index.py\n293 passages, 440 KB, 7 s",
-   "$ uv run index.py\n293 passages, 440 KB, 7 s"
+   "$ uv run index.py\n297 passages, 446 KB, 33 s",
+   "$ uv run index.py\n297 passages, 446 KB, 33 s"
   ]
  },
  "0-3-tim": {
-  "bam": "f1753ec5579d29",
+  "bam": "5c06e35b2af4a7",
   "ra": [
    "$ uv run first_search.py \"Tôi sắp cưới vợ thì được nghỉ mấy ngày?\"\n0.894  TN-CA-1   1. Nghỉ cưới\n0.889  ST24-3    3. Nghỉ cưới, nghỉ tang\n0.883  ST26-3    3. Nghỉ cưới, nghỉ tang\n0.873  BLLD-115  Điều 115. Nghỉ việc riêng, nghỉ không hưởng lương\n$ uv run first_search.py \"Lỡ nhận tiền giả của khách thì ai chịu?\"\n0.870  COD-4     4. Tiền giả\n0.845  HMH-3     3. Hàng dễ vỡ\n0.840  KL26-1    1. Vụ việc quý III\n0.832  BLLD-48   Điều 48. Trách nhiệm khi chấm dứt hợp đồng lao động",
    "$ uv run first_search.py \"Tôi sắp cưới vợ thì được nghỉ mấy ngày?\"\n0.894  TN-CA-1   1. Nghỉ cưới\n0.889  ST24-3    3. Nghỉ cưới, nghỉ tang\n0.883  ST26-3    3. Nghỉ cưới, nghỉ tang\n0.873  BLLD-115  Điều 115. Nghỉ việc riêng, nghỉ không hưởng lương\n$ uv run first_search.py \"Lỡ nhận tiền giả của khách thì ai chịu?\"\n0.870  COD-4     4. Tiền giả\n0.845  HMH-3     3. Hàng dễ vỡ\n0.840  KL26-1    1. Vụ việc quý III\n0.832  BLLD-48   Điều 48. Trách nhiệm khi chấm dứt hợp đồng lao động"
   ]
  },
  "0-3-lab": {
-  "bam": "01dbbce7ef5376",
+  "bam": "90c0895511fddb",
   "ra": [
-   "$ uv run overview.py\n   2    333  Bảng phụ cấp năm 2026\n 220   7169  Bộ luật Lao động\n   3    155  Chính sách đào tạo\n   2    322  Khung lương theo bậc năm 2026\n  16   1135  Luật 52/2026/QH16\n   1    411  Nghị quyết 28/2026/QH16\n   4    160  Quy chế tiền thu hộ\n   5    168  Quy trình xin nghỉ\n   4    189  Quy định an toàn cho tài xế\n   3    142  Quy định bảo mật thông tin khách hàng\n   4    346  Quy định công tác phí\n   3    207  Quy định hàng hư hỏng và mất\n   4    195  Quy định làm thêm giờ\n   6    139  Sổ tay nhân viên Sao Mai Express, bản 2024\n  10    282  Sổ tay nhân viên Sao Mai Express, bản 2026\n   2    198  Sổ theo dõi kỷ luật năm 2026\n   2    171  Thông báo 06/2026 về phụ cấp mùa nắng nóng và xăng xe\n   2     89  Tin nhắn nhóm trưởng ca Hà Nội, chép lại ngày 12/10/2026\nrestricted: BL26-1 BL26-2 KL26-1 KL26-2\nnot binding: TN-CA-1 TN-CA-2",
-   "$ uv run overview.py\n   2    333  Bảng phụ cấp năm 2026\n 220   7169  Bộ luật Lao động\n   3    155  Chính sách đào tạo\n   2    322  Khung lương theo bậc năm 2026\n  16   1135  Luật 52/2026/QH16\n   1    411  Nghị quyết 28/2026/QH16\n   4    160  Quy chế tiền thu hộ\n   5    168  Quy trình xin nghỉ\n   4    189  Quy định an toàn cho tài xế\n   3    142  Quy định bảo mật thông tin khách hàng\n   4    346  Quy định công tác phí\n   3    207  Quy định hàng hư hỏng và mất\n   4    195  Quy định làm thêm giờ\n   6    139  Sổ tay nhân viên Sao Mai Express, bản 2024\n  10    282  Sổ tay nhân viên Sao Mai Express, bản 2026\n   2    198  Sổ theo dõi kỷ luật năm 2026\n   2    171  Thông báo 06/2026 về phụ cấp mùa nắng nóng và xăng xe\n   2     89  Tin nhắn nhóm trưởng ca Hà Nội, chép lại ngày 12/10/2026\nrestricted: BL26-1 BL26-2 KL26-1 KL26-2\nnot binding: TN-CA-1 TN-CA-2"
+   "$ uv run overview.py\n   2    333  Bảng phụ cấp năm 2026\n 224   7169  Bộ luật Lao động\n   3    155  Chính sách đào tạo\n   2    322  Khung lương theo bậc năm 2026\n  16   1135  Luật 52/2026/QH16\n   1    411  Nghị quyết 28/2026/QH16\n   4    160  Quy chế tiền thu hộ\n   5    168  Quy trình xin nghỉ\n   4    189  Quy định an toàn cho tài xế\n   3    142  Quy định bảo mật thông tin khách hàng\n   4    346  Quy định công tác phí\n   3    207  Quy định hàng hư hỏng và mất\n   4    224  Quy định làm thêm giờ\n   6    139  Sổ tay nhân viên Sao Mai Express, bản 2024\n  10    282  Sổ tay nhân viên Sao Mai Express, bản 2026\n   2    198  Sổ theo dõi kỷ luật năm 2026\n   2    171  Thông báo 06/2026 về phụ cấp mùa nắng nóng và xăng xe\n   2     89  Tin nhắn nhóm trưởng ca Hà Nội, chép lại ngày 12/10/2026\nrestricted: BL26-1 BL26-2 KL26-1 KL26-2\nnot binding: TN-CA-1 TN-CA-2",
+   "$ uv run overview.py\n   2    333  Bảng phụ cấp năm 2026\n 224   7169  Bộ luật Lao động\n   3    155  Chính sách đào tạo\n   2    322  Khung lương theo bậc năm 2026\n  16   1135  Luật 52/2026/QH16\n   1    411  Nghị quyết 28/2026/QH16\n   4    160  Quy chế tiền thu hộ\n   5    168  Quy trình xin nghỉ\n   4    189  Quy định an toàn cho tài xế\n   3    142  Quy định bảo mật thông tin khách hàng\n   4    346  Quy định công tác phí\n   3    207  Quy định hàng hư hỏng và mất\n   4    224  Quy định làm thêm giờ\n   6    139  Sổ tay nhân viên Sao Mai Express, bản 2024\n  10    282  Sổ tay nhân viên Sao Mai Express, bản 2026\n   2    198  Sổ theo dõi kỷ luật năm 2026\n   2    171  Thông báo 06/2026 về phụ cấp mùa nắng nóng và xăng xe\n   2     89  Tin nhắn nhóm trưởng ca Hà Nội, chép lại ngày 12/10/2026\nrestricted: BL26-1 BL26-2 KL26-1 KL26-2\nnot binding: TN-CA-1 TN-CA-2"
   ]
  },
  "0-4-xem": {
-  "bam": "5844a1dc92afdf",
+  "bam": "930913cc6e7a69",
   "ra": [
-   "$ uv run show.py\nQ001 normal      ST26-3            Tôi sắp cưới vợ thì được nghỉ mấy ngày?\nQ002 typed badly ST26-3            toi sap cuoi vo thi dc nghi may ngay\nQ003 normal      ST26-3 BLLD-115   Mẹ vợ tôi mất thì được nghỉ mấy hôm?\nQ045 date        ST24-3            Tôi cưới tuần sau thì được nghỉ mấy ngày?\nQ054 not there                     Công ty có xe đưa đón nhân viên không?\nCounter({'normal': 28, 'typed badly': 16, 'not there': 7, 'date': 5, 'access': 4})",
-   "$ uv run show.py\nQ001 normal      ST26-3            Tôi sắp cưới vợ thì được nghỉ mấy ngày?\nQ002 typed badly ST26-3            toi sap cuoi vo thi dc nghi may ngay\nQ003 normal      ST26-3 BLLD-115   Mẹ vợ tôi mất thì được nghỉ mấy hôm?\nQ045 date        ST24-3            Tôi cưới tuần sau thì được nghỉ mấy ngày?\nQ054 not there                     Công ty có xe đưa đón nhân viên không?\nCounter({'normal': 28, 'typed badly': 16, 'not there': 7, 'date': 5, 'access': 4})"
+   "$ uv run show.py\nQ001 normal      2026-12-23 ST26-3           Tôi sắp cưới vợ thì được nghỉ mấy ngày?\nQ002 typed badly 2026-12-23 ST26-3           toi sap cuoi vo thi dc nghi may ngay\nQ003 date        2025-10-15 ST24-3           Tôi cưới tuần sau thì được nghỉ mấy ngày?\nQ008 date        2025-06-02 ST24-2           Một năm được nghỉ phép bao nhiêu ngày?\nQ045 date        2025-03-10 ST24-6           Tuần này tôi xin làm ở nhà một hôm được không?\nQ058 not there   2026-12-23                  Công ty có xe đưa đón nhân viên không?\nCounter({'normal': 28, 'typed badly': 16, 'date': 9, 'not there': 7, 'access': 4})",
+   "$ uv run show.py\nQ001 normal      2026-12-23 ST26-3           Tôi sắp cưới vợ thì được nghỉ mấy ngày?\nQ002 typed badly 2026-12-23 ST26-3           toi sap cuoi vo thi dc nghi may ngay\nQ003 date        2025-10-15 ST24-3           Tôi cưới tuần sau thì được nghỉ mấy ngày?\nQ008 date        2025-06-02 ST24-2           Một năm được nghỉ phép bao nhiêu ngày?\nQ045 date        2025-03-10 ST24-6           Tuần này tôi xin làm ở nhà một hôm được không?\nQ058 not there   2026-12-23                  Công ty có xe đưa đón nhân viên không?\nCounter({'normal': 28, 'typed badly': 16, 'date': 9, 'not there': 7, 'access': 4})"
   ]
  },
  "0-4-goc": {
-  "bam": "a60933a0ad7ca6",
+  "bam": "e61c248b7d1ef6",
   "ra": [
    "$ uv run baseline.py\n--- normal\nwords (BM25)               first 15/28   in the top 5: 25/28 = 89%  (95%: 73% to 96%)\nvectors                    first 13/28   in the top 5: 24/28 = 86%  (95%: 69% to 94%)\nrolling dice               first  0/28   in the top 5:  0/28 = 0%  (95%: 0% to 12%)\n--- typed badly\nwords (BM25)               first  0/16   in the top 5:  0/16 = 0%  (95%: 0% to 19%)\nvectors                    first  0/16   in the top 5:  1/16 = 6%  (95%: 1% to 28%)\nrolling dice               first  0/16   in the top 5:  0/16 = 0%  (95%: 0% to 19%)",
    "$ uv run baseline.py\n--- normal\nwords (BM25)               first 15/28   in the top 5: 25/28 = 89%  (95%: 73% to 96%)\nvectors                    first 13/28   in the top 5: 24/28 = 86%  (95%: 69% to 94%)\nrolling dice               first  0/28   in the top 5:  0/28 = 0%  (95%: 0% to 12%)\n--- typed badly\nwords (BM25)               first  0/16   in the top 5:  0/16 = 0%  (95%: 0% to 19%)\nvectors                    first  0/16   in the top 5:  1/16 = 6%  (95%: 1% to 28%)\nrolling dice               first  0/16   in the top 5:  0/16 = 0%  (95%: 0% to 19%)"
   ]
  },
  "0-4-khoang": {
-  "bam": "a903d8a6e7f2ca",
+  "bam": "90f193b75a7be8",
   "ra": [
    "$ uv run how_sure.py\n   3 of 3    = 100%   truth: 44% to 100%\n   9 of 10   =  90%   truth: 60% to 98%\n  24 of 28   =  86%   truth: 69% to 94%\n  54 of 60   =  90%   truth: 80% to 95%\n 450 of 500  =  90%   truth: 87% to 92%\n2700 of 3000 =  90%   truth: 89% to 91%",
    "$ uv run how_sure.py\n   3 of 3    = 100%   truth: 44% to 100%\n   9 of 10   =  90%   truth: 60% to 98%\n  24 of 28   =  86%   truth: 69% to 94%\n  54 of 60   =  90%   truth: 80% to 95%\n 450 of 500  =  90%   truth: 87% to 92%\n2700 of 3000 =  90%   truth: 89% to 91%"
   ]
  },
  "0-4-hong": {
-  "bam": "452e873f974317",
+  "bam": "81150f6e0105d7",
   "ra": [
-   "$ uv run failures.py\nBắt nhân viên mới đặt cọc tiền rồi mới cho vào làm có được không?\n   right: BLLD-17, meaning: place 80, words: place 75\nNghỉ hẳn rồi thì trong bao lâu công ty phải trả hết tiền cho tôi?\n   right: BLLD-48, meaning: place 11, words: place 65\nĐang giao hàng mà bị đụng xe thì phải làm gì?\n   right: ATX-3, meaning: place 17, words: place 17\nTôi làm văn phòng, có được làm ở nhà không?\n   right: ST26-6, meaning: place 6, words: place 2",
-   "$ uv run failures.py\nBắt nhân viên mới đặt cọc tiền rồi mới cho vào làm có được không?\n   right: BLLD-17, meaning: place 80, words: place 75\nNghỉ hẳn rồi thì trong bao lâu công ty phải trả hết tiền cho tôi?\n   right: BLLD-48, meaning: place 11, words: place 65\nĐang giao hàng mà bị đụng xe thì phải làm gì?\n   right: ATX-3, meaning: place 17, words: place 17\nTôi làm văn phòng, có được làm ở nhà không?\n   right: ST26-6, meaning: place 6, words: place 2"
+   "$ uv run failures.py\nBắt nhân viên mới đặt cọc tiền rồi mới cho vào làm có được không?\n   right: BLLD-17, meaning: place 80, words: place 78\nNghỉ hẳn rồi thì trong bao lâu công ty phải trả hết tiền cho tôi?\n   right: BLLD-48, meaning: place 11, words: place 68\nĐang giao hàng mà bị đụng xe thì phải làm gì?\n   right: ATX-3, meaning: place 17, words: place 14\nTôi làm văn phòng, có được làm ở nhà không?\n   right: ST26-6, meaning: place 6, words: place 2",
+   "$ uv run failures.py\nBắt nhân viên mới đặt cọc tiền rồi mới cho vào làm có được không?\n   right: BLLD-17, meaning: place 80, words: place 78\nNghỉ hẳn rồi thì trong bao lâu công ty phải trả hết tiền cho tôi?\n   right: BLLD-48, meaning: place 11, words: place 68\nĐang giao hàng mà bị đụng xe thì phải làm gì?\n   right: ATX-3, meaning: place 17, words: place 14\nTôi làm văn phòng, có được làm ở nhà không?\n   right: ST26-6, meaning: place 6, words: place 2"
   ]
  },
  "0-4-lab": {
@@ -102,6 +102,104 @@
   "ra": [
    "$ python3 compare.py\n(2, 1)\n 0 : 0   by chance in 100.0%\n 3 : 1   by chance in 62.5%\n 5 : 0   by chance in 6.2%\n 6 : 0   by chance in 3.1%\n 9 : 2   by chance in 6.5%\n12 : 10  by chance in 83.2%",
    "$ python3 compare.py\n(2, 1)\n 0 : 0   by chance in 100.0%\n 3 : 1   by chance in 62.5%\n 5 : 0   by chance in 6.2%\n 6 : 0   by chance in 3.1%\n 9 : 2   by chance in 6.5%\n12 : 10  by chance in 83.2%"
+  ]
+ },
+ "1-1-ba": {
+  "bam": "0e3eeb4d658617",
+  "ra": [
+   "$ uv run three_models.py\n--- e5-small: 384 numbers, 49 ms per passage\nnormal                     first 13/28   in the top 5: 24/28 = 86%  (95%: 69% to 94%)\ntyped badly                first  0/16   in the top 5:  1/16 = 6%  (95%: 1% to 28%)\n--- minilm: 384 numbers, 9 ms per passage\nnormal                     first  0/28   in the top 5:  1/28 = 4%  (95%: 1% to 18%)\ntyped badly                first  0/16   in the top 5:  1/16 = 6%  (95%: 1% to 28%)\n--- paraphrase: 384 numbers, 17 ms per passage\nnormal                     first  7/28   in the top 5: 20/28 = 71%  (95%: 53% to 85%)\ntyped badly                first  0/16   in the top 5:  0/16 = 0%  (95%: 0% to 19%)\ne5-small against minilm: wins 23, loses 0, by chance in 0.0%: better\ne5-small against paraphrase: wins 6, loses 2, by chance in 28.9%: not proven",
+   "$ uv run three_models.py\n--- e5-small: 384 numbers, 49 ms per passage\nnormal                     first 13/28   in the top 5: 24/28 = 86%  (95%: 69% to 94%)\ntyped badly                first  0/16   in the top 5:  1/16 = 6%  (95%: 1% to 28%)\n--- minilm: 384 numbers, 9 ms per passage\nnormal                     first  0/28   in the top 5:  1/28 = 4%  (95%: 1% to 18%)\ntyped badly                first  0/16   in the top 5:  1/16 = 6%  (95%: 1% to 28%)\n--- paraphrase: 384 numbers, 17 ms per passage\nnormal                     first  7/28   in the top 5: 20/28 = 71%  (95%: 53% to 85%)\ntyped badly                first  0/16   in the top 5:  0/16 = 0%  (95%: 0% to 19%)\ne5-small against minilm: wins 23, loses 0, by chance in 0.0%: better\ne5-small against paraphrase: wins 6, loses 2, by chance in 28.9%: not proven"
+  ]
+ },
+ "1-1-lab": {
+  "bam": "ff5391d7c5d25a",
+  "ra": [
+   "$ python3 choose.py\n1.54 12.29\n['C', 'a'] ['D', 'C', 'a']\n['C', 'a', 'B']",
+   "$ python3 choose.py\n1.54 12.29\n['C', 'a'] ['D', 'C', 'a']\n['C', 'a', 'B']"
+  ]
+ },
+ "1-2-api": {
+  "bam": "e1e6b91744e43d",
+  "ra": [
+   "$ uv run try_api.py\n(3, 384) same as at home: [1. 1. 1.]",
+   "$ uv run try_api.py\n(3, 384) same as at home: [1. 1. 1.]"
+  ]
+ },
+ "1-2-nfc": {
+  "bam": "d24de2108a1c7a",
+  "ra": [
+   "$ uv run two_forms.py\nequal: False | letters: 35 45\nvectors: 0.985\nwords: 2.30 or 0.29\nafter NFC: True",
+   "$ uv run two_forms.py\nequal: False | letters: 35 45\nvectors: 0.985\nwords: 2.30 or 0.29\nafter NFC: True"
+  ]
+ },
+ "1-2-tien-to": {
+  "bam": "593bf5f214a3b4",
+  "ra": [
+   "$ uv run prefixes.py\nquery / passage            first 13/28   in the top 5: 24/28 = 86%  (95%: 69% to 94%)\nno prefix                  first 13/28   in the top 5: 24/28 = 86%  (95%: 69% to 94%)\n   with the right prefixes: wins 0, loses 0, by chance in 100.0%: not proven\nalways query               first 12/28   in the top 5: 22/28 = 79%  (95%: 60% to 90%)\n   with the right prefixes: wins 3, loses 1, by chance in 62.5%: not proven",
+   "$ uv run prefixes.py\nquery / passage            first 13/28   in the top 5: 24/28 = 86%  (95%: 69% to 94%)\nno prefix                  first 13/28   in the top 5: 24/28 = 86%  (95%: 69% to 94%)\n   with the right prefixes: wins 0, loses 0, by chance in 100.0%: not proven\nalways query               first 12/28   in the top 5: 22/28 = 79%  (95%: 60% to 90%)\n   with the right prefixes: wins 3, loses 1, by chance in 62.5%: not proven"
+  ]
+ },
+ "1-2-lo": {
+  "bam": "0e32dfc947888a",
+  "ra": [
+   "$ uv run batches.py\nword pieces in all passages: 51710\nas they come   8: calculated  98913, farthest from alone 0.994, other first five: 24, hits: 23 of 28\nas they come  32: calculated 128961, farthest from alone 0.994, other first five: 23, hits: 23 of 28\nby length      8: calculated  53376, farthest from alone 0.994, other first five: 24, hits: 23 of 28\nby length     32: calculated  59392, farthest from alone 0.995, other first five: 24, hits: 24 of 28",
+   "$ uv run batches.py\nword pieces in all passages: 51710\nas they come   8: calculated  98913, farthest from alone 0.994, other first five: 24, hits: 23 of 28\nas they come  32: calculated 128961, farthest from alone 0.994, other first five: 23, hits: 23 of 28\nby length      8: calculated  53376, farthest from alone 0.994, other first five: 24, hits: 23 of 28\nby length     32: calculated  59392, farthest from alone 0.995, other first five: 24, hits: 24 of 28"
+  ]
+ },
+ "1-2-lab": {
+  "bam": "2d902c644071d9",
+  "ra": [
+   "$ python3 calls.py\n[[0, 1], [2, 3], [4, 5]]\n[[0, 1, 2], [3, 4, 5], [6]] []\ntext 1 has 121 tokens, not 120\n1 vectors for 2 texts\nvector 1 has another length\nvector 0 is empty or broken\nvector 0 is empty or broken",
+   "$ python3 calls.py\n[[0, 1], [2, 3], [4, 5]]\n[[0, 1, 2], [3, 4, 5], [6]] []\ntext 1 has 121 tokens, not 120\n1 vectors for 2 texts\nvector 1 has another length\nvector 0 is empty or broken\nvector 0 is empty or broken"
+  ]
+ },
+ "1-3-ba-thuoc": {
+  "bam": "121f8b5abadd2b",
+  "ra": [
+   "$ uv run three_rulers.py\nlengths: 0.9999999 1.0\ndot       ['COD-1', 'BLLD-97', 'KL26-1', 'COD-3']\neuclidean ['COD-1', 'BLLD-97', 'KL26-1', 'COD-3']\n--- vectors of different length\ncosine    ['COD-1', 'BLLD-97', 'KL26-1', 'COD-3']\ndot       ['BLLD-219', 'BLLD-188', 'BLLD-3', 'BLLD-185']\nfirst place for all 28 questions: {'BLLD-219': 28}",
+   "$ uv run three_rulers.py\nlengths: 0.9999999 1.0\ndot       ['COD-1', 'BLLD-97', 'KL26-1', 'COD-3']\neuclidean ['COD-1', 'BLLD-97', 'KL26-1', 'COD-3']\n--- vectors of different length\ncosine    ['COD-1', 'BLLD-97', 'KL26-1', 'COD-3']\ndot       ['BLLD-219', 'BLLD-188', 'BLLD-3', 'BLLD-185']\nfirst place for all 28 questions: {'BLLD-219': 28}"
+  ]
+ },
+ "1-3-nguong": {
+  "bam": "5bdd2a9d5ad93c",
+  "ra": [
+   "$ uv run threshold.py\n             0.78                                                 0.92\nfound       |                           xxxx  x xx  x xx xxxx   xxx   |\nmissed      |                               x xx   x                  |\nnot there   |                  x x x  x x         x                   |\ntyped badly |     x x  x xxxxx x  x xxx                               |\nlimit   answered: found of 24 missed of 4 not there of 7 typed badly of 16\n0.80               24           4              7               14\n0.82               24           4              7                8\n0.84               24           4              4                2\n0.86               20           3              2                0\n0.88               13           0              0                0",
+   "$ uv run threshold.py\n             0.78                                                 0.92\nfound       |                           xxxx  x xx  x xx xxxx   xxx   |\nmissed      |                               x xx   x                  |\nnot there   |                  x x x  x x         x                   |\ntyped badly |     x x  x xxxxx x  x xxx                               |\nlimit   answered: found of 24 missed of 4 not there of 7 typed badly of 16\n0.80               24           4              7               14\n0.82               24           4              7                8\n0.84               24           4              4                2\n0.86               20           3              2                0\n0.88               13           0              0                0"
+  ]
+ },
+ "1-3-lab": {
+  "bam": "6dc72d2bcc14af",
+  "ra": [
+   "$ uv run limits.py\n[[0.6, 0.8], [0.0, 0.0], [0.0, -1.0]] [3.0, 4.0]\n(0.7, 1) (1, 1)\nbest limit 0.848: 2 mistakes in 35 questions\non unseen questions: 1 good refused, 2 empty let through\ntyped badly and refused: 16 of 16",
+   "$ uv run limits.py\n[[0.6, 0.8], [0.0, 0.0], [0.0, -1.0]] [3.0, 4.0]\n(0.7, 1) (1, 1)\nbest limit 0.848: 2 mistakes in 35 questions\non unseen questions: 1 good refused, 2 empty let through\ntyped badly and refused: 16 of 16"
+  ]
+ },
+ "1-4-gia": {
+  "bam": "e2df950570a7f0",
+  "ra": [
+   "$ uv run cost.py\n297 passages, 53569 tokens, 180 each\ntext-embedding-3-small  our collection $0.0011   3 million passages $11\ntext-embedding-3-large  our collection $0.0070   3 million passages $70",
+   "$ uv run cost.py\n297 passages, 53569 tokens, 180 each\ntext-embedding-3-small  our collection $0.0011   3 million passages $11\ntext-embedding-3-large  our collection $0.0070   3 million passages $70"
+  ]
+ },
+ "1-4-dem": {
+  "bam": "0da391c421a812",
+  "ra": [
+   "$ uv run weeks.py\nfirst Monday:  calculated 297\nsecond Monday: calculated 0\nnew rule:      calculated 1\nrule withdrawn: calculated 0",
+   "$ uv run weeks.py\nfirst Monday:  calculated 297\nsecond Monday: calculated 0\nnew rule:      calculated 1\nrule withdrawn: calculated 0"
+  ]
+ },
+ "1-4-lab": {
+  "bam": "b04eae9d33eca4",
+  "ra": [
+   "$ python3 remember.py\nTrue False 64\n   calculate ['tang', 'cưới xin']\n[[4], [4], [8], [4]]\n[[8], [4]]\n1 vectors for 2 texts | ['cưới xin', 'phép', 'tang']",
+   "$ python3 remember.py\nTrue False 64\n   calculate ['tang', 'cưới xin']\n[[4], [4], [8], [4]]\n[[8], [4]]\n1 vectors for 2 texts | ['cưới xin', 'phép', 'tang']"
+  ]
+ },
+ "1-5-lab": {
+  "bam": "8e034619a62258",
+  "ra": [
+   "$ uv run decide.py\ne5-small: calculated 297\nminilm: calculated 297\nparaphrase: calculated 297\n--- normal\ne5-small                   first 13/28   in the top 5: 24/28 = 86%  (95%: 69% to 94%)\nminilm                     first  0/28   in the top 5:  1/28 = 4%  (95%: 1% to 18%)\nparaphrase                 first  7/28   in the top 5: 20/28 = 71%  (95%: 53% to 85%)\nbm25                       first 15/28   in the top 5: 25/28 = 89%  (95%: 73% to 96%)\n--- typed badly\ne5-small                   first  0/16   in the top 5:  1/16 = 6%  (95%: 1% to 28%)\nminilm                     first  0/16   in the top 5:  1/16 = 6%  (95%: 1% to 28%)\nparaphrase                 first  0/16   in the top 5:  0/16 = 0%  (95%: 0% to 19%)\nbm25                       first  0/16   in the top 5:  0/16 = 0%  (95%: 0% to 19%)\n--- e5-small against\nminilm      wins 23, loses 0, by chance in 0.0%: better\nparaphrase  wins 6, loses 2, by chance in 28.9%: not proven\nbm25        wins 0, loses 1, by chance in 100.0%: not proven\ne5-small or bm25: 25 of 28\n$ uv run decide.py\ne5-small: calculated 0\nminilm: calculated 0\nparaphrase: calculated 0\n--- normal\ne5-small                   first 13/28   in the top 5: 24/28 = 86%  (95%: 69% to 94%)\nminilm                     first  0/28   in the top 5:  1/28 = 4%  (95%: 1% to 18%)\nparaphrase                 first  7/28   in the top 5: 20/28 = 71%  (95%: 53% to 85%)\nbm25                       first 15/28   in the top 5: 25/28 = 89%  (95%: 73% to 96%)\n--- typed badly\ne5-small                   first  0/16   in the top 5:  1/16 = 6%  (95%: 1% to 28%)\nminilm                     first  0/16   in the top 5:  1/16 = 6%  (95%: 1% to 28%)\nparaphrase                 first  0/16   in the top 5:  0/16 = 0%  (95%: 0% to 19%)\nbm25                       first  0/16   in the top 5:  0/16 = 0%  (95%: 0% to 19%)\n--- e5-small against\nminilm      wins 23, loses 0, by chance in 0.0%: better\nparaphrase  wins 6, loses 2, by chance in 28.9%: not proven\nbm25        wins 0, loses 1, by chance in 100.0%: not proven\ne5-small or bm25: 25 of 28",
+   "$ uv run decide.py\ne5-small: calculated 297\nminilm: calculated 297\nparaphrase: calculated 297\n--- normal\ne5-small                   first 13/28   in the top 5: 24/28 = 86%  (95%: 69% to 94%)\nminilm                     first  0/28   in the top 5:  1/28 = 4%  (95%: 1% to 18%)\nparaphrase                 first  7/28   in the top 5: 20/28 = 71%  (95%: 53% to 85%)\nbm25                       first 15/28   in the top 5: 25/28 = 89%  (95%: 73% to 96%)\n--- typed badly\ne5-small                   first  0/16   in the top 5:  1/16 = 6%  (95%: 1% to 28%)\nminilm                     first  0/16   in the top 5:  1/16 = 6%  (95%: 1% to 28%)\nparaphrase                 first  0/16   in the top 5:  0/16 = 0%  (95%: 0% to 19%)\nbm25                       first  0/16   in the top 5:  0/16 = 0%  (95%: 0% to 19%)\n--- e5-small against\nminilm      wins 23, loses 0, by chance in 0.0%: better\nparaphrase  wins 6, loses 2, by chance in 28.9%: not proven\nbm25        wins 0, loses 1, by chance in 100.0%: not proven\ne5-small or bm25: 25 of 28\n$ uv run decide.py\ne5-small: calculated 0\nminilm: calculated 0\nparaphrase: calculated 0\n--- normal\ne5-small                   first 13/28   in the top 5: 24/28 = 86%  (95%: 69% to 94%)\nminilm                     first  0/28   in the top 5:  1/28 = 4%  (95%: 1% to 18%)\nparaphrase                 first  7/28   in the top 5: 20/28 = 71%  (95%: 53% to 85%)\nbm25                       first 15/28   in the top 5: 25/28 = 89%  (95%: 73% to 96%)\n--- typed badly\ne5-small                   first  0/16   in the top 5:  1/16 = 6%  (95%: 1% to 28%)\nminilm                     first  0/16   in the top 5:  1/16 = 6%  (95%: 1% to 28%)\nparaphrase                 first  0/16   in the top 5:  0/16 = 0%  (95%: 0% to 19%)\nbm25                       first  0/16   in the top 5:  0/16 = 0%  (95%: 0% to 19%)\n--- e5-small against\nminilm      wins 23, loses 0, by chance in 0.0%: better\nparaphrase  wins 6, loses 2, by chance in 28.9%: not proven\nbm25        wins 0, loses 1, by chance in 100.0%: not proven\ne5-small or bm25: 25 of 28"
   ]
  }
 }

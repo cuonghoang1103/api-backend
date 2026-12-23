@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 23/12/2026 — Khoá RAG, bộ dữ liệu — một điều luật lẫn 1.600 ký tự của luật khác, bốn điều thiếu ngày, ba cặp câu lọt sang phần khoá (RAGDULIEU2312)
+- **Triệu chứng:** Điều 218 mở đầu bằng "Điều 50 của Luật Công nghiệp công nghệ số…"; Điều 154 còn số chú thích "8a.55"; Điều 59, 61, 154 ghi áp dụng từ 2021 dù đã sửa từ 01/01/2026; hỏi thai sản tháng 5/2026 thì kho không có điều nào; tuổi nghỉ hưu chấm theo 62 (chỉ đúng từ 2028); trợ cấp thôi việc thiếu ý trừ thời gian bảo hiểm thất nghiệp; ba cặp câu gần y hệt nằm ở cả phần tập lẫn phần khoá. Bài 0.2 viết "công ty không có xe" trong khi tài liệu chỉ không nhắc tới.
+- **Nguyên nhân:** `content/courses/rag-vector-search/_du-lieu/tao_kho.py` nhận chú thích theo mẫu câu mở đầu, chú thích số 6 mở đầu khác; ngày hiệu lực chỉ ghi tay cho Điều 139; `cau-hoi.txt` đánh hai số gốc cho hai cách hỏi của một câu.
+- **Cách sửa:** `tao_kho.py` dừng khi điều luật còn chữ của chú thích; thêm bản cũ của bốn điều, chép từ bản gốc 2019; mỗi câu hỏi có ngày hỏi và chữ bằng chứng nguyên văn mà chỉ đoạn đúng mới có; `tao_cau_hoi.py` dừng khi hai câu ở hai phần giống nhau từ 0,8. Đã đưa từng lỗi trở lại để chắc các phép chặn bắt được.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** gỡ rác theo mẫu thì phải có phép kiểm riêng cho phần còn lại; đáp án về luật chỉ đúng vào một ngày; "tài liệu không nói" khác với "không có thật".
+
 ### 23/12/2026 — Bộ kiểm khoá Python — 63 lỗi giả sau khi gắn slide vào đầu bài (KIEMSLIDE2312)
 - **Triệu chứng:** gộp slide xong, `node content/courses/python/_kiem.mjs` báo 63 lỗi: EN/VI lệch số `<pre>`, `<li>`, `<tr>`, `<h3>`, và gạch ngang dài trong tiêu đề slide.
 - **Nguyên nhân:** bài giờ là slide EN, slide VI, bài EN, bài VI. Bộ kiểm chẻ một lần ở khối `ml-vi` đầu tiên nên đem slide EN so với cả ba phần còn lại. Phần slide lên nhánh mà chỉ chạy `kiem-slide`, không chạy bộ kiểm của khoá.

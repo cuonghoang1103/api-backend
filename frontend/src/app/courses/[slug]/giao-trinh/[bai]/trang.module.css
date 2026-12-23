@@ -5,6 +5,7 @@
 .dau { display: flex; justify-content: space-between; align-items: center; }
 .dau a, .dau button { font: 500 15px 'Be Vietnam Pro', system-ui, sans-serif; color: inherit; opacity: 0.78; text-decoration: none; background: none; border: 0; min-height: 44px; display: flex; align-items: center; cursor: pointer; padding: 0; }
 .dau a:hover, .dau button:hover { opacity: 1; }
+.dau .sangNgu { margin-left: auto; margin-right: 22px; }
 .trang h1 { font: 700 clamp(30px, 5vw, 42px)/1.14 'Be Vietnam Pro', system-ui, sans-serif; letter-spacing: -0.02em; margin: 18px 0 6px; text-wrap: balance; }
 .trang .phu { margin: 0 0 14px; opacity: 0.78; font-size: 16px; }
 .cuoi { margin-top: 38px; }

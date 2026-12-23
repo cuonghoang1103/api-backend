@@ -11,13 +11,14 @@ type MucSitemap = MetadataRoute.Sitemap[number] & { images?: string[] };
 export function xmlSitemap(ds: readonly MucSitemap[]): string {
   const url = ds.map((x) => [
     '<url>', `<loc>${thoat(x.url)}</loc>`,
+    ...Object.entries(x.alternates?.languages ?? {}).map(([n, u]) => `<xhtml:link rel="alternate" hreflang="${thoat(n)}" href="${thoat(String(u))}"/>`),
     ...(x.images ?? []).filter((i) => /^https?:\/\//.test(i)).map((i) => `<image:image><image:loc>${thoat(i)}</image:loc></image:image>`),
     ...(x.lastModified ? [`<lastmod>${new Date(x.lastModified).toISOString()}</lastmod>`] : []),
     ...(x.changeFrequency ? [`<changefreq>${x.changeFrequency}</changefreq>`] : []),
     ...(x.priority !== undefined ? [`<priority>${x.priority}</priority>`] : []),
     '</url>',
   ].join('\n'));
-  return `${DAU}<urlset xmlns="${NS}" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${url.join('\n')}\n</urlset>\n`;
+  return `${DAU}<urlset xmlns="${NS}" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${url.join('\n')}\n</urlset>\n`;
 }
 
 export const xmlMucLuc = (ds: readonly string[]): string =>

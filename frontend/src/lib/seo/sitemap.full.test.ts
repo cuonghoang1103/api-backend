@@ -30,8 +30,9 @@ before(() => {
       : p === '/tech-trends/articles' ? { data: [{ slug: 'bai-1', publishedAt: '2026-07-30T06:47:00Z', updatedAt: '2026-12-21T00:00:00Z' }] }
       : p === '/tu-dien-lenh/slugs' ? { data: { lenh: ['ls'], nhom: ['tep'] } }
       : p === '/courses/giao-trinh/chi-muc' ? (hong ? null : { data: (u.searchParams.get('khoa') ?? '').split(',').flatMap((k) => [
-          { khoa: k, slug: `${k}-bai`, ten: '1.1 — A & B|||1.1 — A', chuong: 'Chapter 1|||Chương 1', loai: 'VIDEO', mienPhi: true, dangSoan: false, soChu: 1500 },
-          { khoa: k, slug: `${k}-ngan`, ten: 'x', chuong: 'c', loai: 'VIDEO', mienPhi: true, dangSoan: false, soChu: 1499 }]) })
+          { khoa: k, slug: `${k}-bai`, ten: '1.1 — A & B|||1.1 — A', chuong: 'Chapter 1|||Chương 1', loai: 'VIDEO', mienPhi: true, ban: { en: { soChu: 1500, dangSoan: false }, vi: { soChu: 1500, dangSoan: false } } },
+          { khoa: k, slug: `${k}-chi-vi`, ten: '1.2 — B', chuong: 'c', loai: 'VIDEO', mienPhi: true, ban: { en: { soChu: 10, dangSoan: false }, vi: { soChu: 2000, dangSoan: false } } },
+          { khoa: k, slug: `${k}-ngan`, ten: 'x', chuong: 'c', loai: 'VIDEO', mienPhi: true, ban: { en: { soChu: 1499, dangSoan: false }, vi: { soChu: 1499, dangSoan: false } } }]) })
       : null;
     return new Response(JSON.stringify(ra), { status: ra ? 200 : 404 });
   }) as typeof fetch;
@@ -69,9 +70,22 @@ test('mục lục trỏ đúng hai tệp có tuyến thật; tệp trang giữ n
 
 test('tệp giáo trình: chỉ bài đủ điều kiện của khoá đã soạn xong; backend hỏng ⇒ 503, không phải tệp rỗng', async () => {
   const xml = await (await tepGiaoTrinh()).text();
-  const url = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.ok(url.length > 50 && url.every((u) => /^https:\/\/cuongthai\.com\/courses\/([a-z0-9-]+)\/giao-trinh\/\1-bai$/.test(u)), url[0]);
-  assert.equal(new Set(url).size, url.length);
+  const muc = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => ({
+    url: /<loc>([^<]+)/.exec(m[1])![1], cap: Object.fromEntries([...m[1].matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)].map((x) => [x[1], x[2]])),
+  }));
+  const theo = new Map(muc.map((m) => [m.url, m]));
+  assert.ok(muc.length > 150); assert.equal(theo.size, muc.length);
+  assert.ok(!xml.includes('-ngan<'));
+  let doi = 0;
+  for (const m of muc) {
+    if (m.url.endsWith('-chi-vi')) { assert.match(m.url, /\.com\/vi\//); assert.deepEqual(m.cap, {}); continue; }
+    // Trỏ qua lại: có chính mình, bản kia cũng nằm trong sitemap, và bản kia kê đúng cùng một bộ.
+    assert.deepEqual(Object.keys(m.cap).sort(), ['en', 'vi', 'x-default']); assert.ok([m.cap.en, m.cap.vi].includes(m.url));
+    assert.equal(m.cap['x-default'], m.cap.en); assert.equal(m.cap.vi, m.cap.en.replace('.com/', '.com/vi/'));
+    for (const kia of [m.cap.en, m.cap.vi]) assert.deepEqual(theo.get(kia)?.cap, m.cap, kia);
+    doi++;
+  }
+  assert.ok(doi > 100 && doi % 2 === 0);
   hong = true;
   try { const r = await tepGiaoTrinh(); assert.equal(r.status, 503); assert.ok(r.headers.get('retry-after')); } finally { hong = false; }
 });

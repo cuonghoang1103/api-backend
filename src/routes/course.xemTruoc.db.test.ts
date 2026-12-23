@@ -155,7 +155,7 @@ describe('Xem trước và giáo trình', { skip: !RUN }, () => {
     for (const b of r.d) { assert.equal(b.mienPhi, true); assert.equal(b.loai, 'VIDEO'); assert.match(b.ten, /\|\|\|/); assert.doesNotMatch(JSON.stringify(b), /BI-MAT/); }
     // Lệnh bị khoá với khách không được tính là chữ đọc được; số ở trang bài và ở danh sách là một.
     const d = (await goi(`/${khoa.slug}/bai/${bai.ba!.slug}/giao-trinh`)).d;
-    assert.ok(d.khoaPhan.includes('lenh')); assert.equal(d.seo.soChu, r.d[2].soChu); assert.ok(d.seo.soChu > 40 && d.seo.soChu < 600, String(d.seo.soChu));
+    assert.ok(d.khoaPhan.includes('lenh')); assert.equal(d.seo.soChu, r.d[2].soChu); assert.deepEqual(d.seo.ban, r.d[2].ban); assert.deepEqual(Object.keys(d.seo.ban), ['vi'], 'chưa có bản Anh thì không kê'); assert.ok(d.seo.soChu > 40 && d.seo.soChu < 600, String(d.seo.soChu));
     assert.equal((await goi('/giao-trinh/chi-muc')).d.length, 0);
   });
 

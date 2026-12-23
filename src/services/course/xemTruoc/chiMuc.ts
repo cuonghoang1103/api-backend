@@ -58,7 +58,12 @@ export interface BaiChiMuc {
   khoa: string; slug: string; ten: string; chuong: string; loai: string; mienPhi: boolean; dangSoan: boolean;
   /** Ngôn ngữ của bản sẽ phục vụ khi hỏi `ngon`, và số chữ khách đọc được trong bản đó. */
   ngonNgu: string; soChu: number;
+  /** Từng bản ngôn ngữ có thật — luật của web xét riêng từng bản. */
+  ban: BanNgonNgu;
 }
+export type BanNgonNgu = Partial<Record<NgonNgu, { soChu: number; dangSoan: boolean }>>;
+export const banCua = (ds: ReadonlyArray<HangDo & { ngonNgu: string; dangSoan: boolean }>): BanNgonNgu =>
+  Object.fromEntries(ds.map((h) => [h.ngonNgu, { soChu: soChuKhach(h), dangSoan: h.dangSoan }]));
 
 /** Mọi bài đã xuất bản, có phần đọc, của MỘT khoá công khai. Khoá nháp, riêng admin, sắp ra mắt ⇒ rỗng. */
 async function cuaKhoa(slug: string, ngon: NgonNgu): Promise<BaiChiMuc[]> {
@@ -68,11 +73,11 @@ async function cuaKhoa(slug: string, ngon: NgonNgu): Promise<BaiChiMuc[]> {
   const bai = await prisma.lesson.findMany({
     where: { isPublished: true, slug: { not: null }, section: { courseId: k.id } },
     orderBy: [{ section: { sortOrder: 'asc' } }, { sectionId: 'asc' }, { sortOrder: 'asc' }, { id: 'asc' }],
-    select: { slug: true, title: true, lessonType: true, section: { select: { title: true } }, xemTruoc: { where: { ngonNgu: { in: [ngon, 'vi'] } }, select: { ngonNgu: true, dangSoan: true, ...COT_DO } } },
+    select: { slug: true, title: true, lessonType: true, section: { select: { title: true } }, xemTruoc: { select: { ngonNgu: true, dangSoan: true, ...COT_DO } } },
   });
   return bai.flatMap((b) => {
-    const h = b.xemTruoc.find((x) => x.ngonNgu === ngon) ?? b.xemTruoc[0];
-    return h ? [{ khoa: k.slug, slug: b.slug!, ten: b.title, chuong: b.section.title, loai: b.lessonType, mienPhi, dangSoan: h.dangSoan, ngonNgu: h.ngonNgu, soChu: soChuKhach(h) }] : [];
+    const h = b.xemTruoc.find((x) => x.ngonNgu === ngon) ?? b.xemTruoc.find((x) => x.ngonNgu === 'vi');
+    return h ? [{ khoa: k.slug, slug: b.slug!, ten: b.title, chuong: b.section.title, loai: b.lessonType, mienPhi, dangSoan: h.dangSoan, ngonNgu: h.ngonNgu, soChu: soChuKhach(h), ban: banCua(b.xemTruoc) }] : [];
   });
 }
 

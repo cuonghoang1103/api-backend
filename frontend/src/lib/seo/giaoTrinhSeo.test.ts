@@ -1,17 +1,19 @@
 /** Luật lập chỉ mục bài giáo trình (24/12/2026). Cần alias "@/": chạy với tsconfig của frontend. */
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { catCau, duocLapChiMuc, duongGiaoTrinh, laBaiDe, lyDoKhongLapChiMuc, type BaiXetChiMuc } from './giaoTrinhSeo';
+import { catCau, duocLapChiMuc, hreflangCua, laBaiDe, lyDoKhongLapChiMuc, type BaiXetChiMuc } from './giaoTrinhSeo';
 
-const bai = (x: Partial<BaiXetChiMuc> = {}): BaiXetChiMuc => ({ khoa: 'docker', slug: 'dk-1-1-image', ten: '1.1 — Images|||1.1 — Image là gì', chuong: 'Chapter 1 — Images|||Chương 1 — Image', loai: 'VIDEO', mienPhi: true, dangSoan: false, soChu: 1500, ...x });
+const du = { soChu: 1500, dangSoan: false };
+const bai = (x: Partial<BaiXetChiMuc> = {}): BaiXetChiMuc => ({ khoa: 'docker', slug: 'dk-1-1-image', ten: '1.1 — Images|||1.1 — Image là gì', chuong: 'Chapter 1 — Images|||Chương 1 — Image', loai: 'VIDEO', mienPhi: true, ban: { en: du, vi: du }, ...x });
 
 test('đủ mọi điều kiện mới được; thiếu một là không, nói rõ vì sao', () => {
-  assert.equal(duocLapChiMuc(bai()), true);
-  assert.equal(lyDoKhongLapChiMuc(bai({ khoa: 'khoa-chua-co-dau-done' })), 'khoa-chua-xong');
-  assert.equal(lyDoKhongLapChiMuc(bai({ mienPhi: false })), 'khong-mien-phi');
-  assert.equal(lyDoKhongLapChiMuc(bai({ dangSoan: true })), 'dang-soan');
-  assert.equal(lyDoKhongLapChiMuc(bai({ slug: null })), 'dang-soan');
-  assert.equal(lyDoKhongLapChiMuc(bai({ soChu: 1499 })), 'it-chu');
+  assert.equal(duocLapChiMuc(bai(), 'en'), true);
+  assert.equal(lyDoKhongLapChiMuc(bai({ khoa: 'khoa-chua-co-dau-done' }), 'en'), 'khoa-chua-xong');
+  assert.equal(lyDoKhongLapChiMuc(bai({ mienPhi: false }), 'en'), 'khong-mien-phi');
+  assert.equal(lyDoKhongLapChiMuc(bai({ ban: { en: { ...du, dangSoan: true } } }), 'en'), 'dang-soan');
+  assert.equal(lyDoKhongLapChiMuc(bai({ slug: null }), 'en'), 'chua-co-ban');
+  assert.equal(lyDoKhongLapChiMuc(bai({ ban: undefined }), 'en'), 'chua-co-ban');
+  assert.equal(lyDoKhongLapChiMuc(bai({ ban: { en: { ...du, soChu: 1499 } } }), 'en'), 'it-chu');
 });
 
 test('quiz, đề thi, chữa đề, đáp án, danh mục tài liệu: không', () => {
@@ -29,11 +31,19 @@ test('bài giảng có chữ gần giống thì vẫn được', () => {
     { slug: 'rd-0-1-van-de', ten: '0.1 — What Redis solves|||0.1 — Redis giải quyết gì' },
     { slug: 'git-3-1-pull', ten: 'Permissions and people|||Thiết lập quyền' },
     { chuong: 'Chapter 11 — What survived measurement, and a final exam|||Chương 11 — Cái sống qua đo lường' },
-  ]) assert.equal(lyDoKhongLapChiMuc(bai(x)), null, JSON.stringify(x));
+  ]) assert.equal(lyDoKhongLapChiMuc(bai(x), 'vi'), null, JSON.stringify(x));
 });
 
-test('mô tả cắt ở ranh giới từ; đường dẫn', () => {
+test('mỗi ngôn ngữ xét riêng; hreflang chỉ có khi CẢ HAI bản được lập chỉ mục', () => {
+  const chiVi = bai({ ban: { en: { ...du, soChu: 900 }, vi: du } });
+  assert.deepEqual([duocLapChiMuc(chiVi, 'en'), duocLapChiMuc(chiVi, 'vi')], [false, true]);
+  assert.equal(hreflangCua(chiVi), undefined);
+  assert.equal(lyDoKhongLapChiMuc(bai({ ban: { vi: du } }), 'en'), 'chua-co-ban'); // địa chỉ Anh đang hiện bản Việt ⇒ không nộp
+  const en = 'https://cuongthai.com/courses/docker/giao-trinh/dk-1-1-image';
+  assert.deepEqual(hreflangCua(bai()), { vi: en.replace('.com/', '.com/vi/'), en, 'x-default': en });
+});
+
+test('mô tả cắt ở ranh giới từ', () => {
   assert.equal(catCau('<b>Một</b> &lt;div&gt;  hai'), 'Một <div> hai');
   const dai = catCau('chữ '.repeat(100)); assert.ok(dai.length <= 160 && dai.endsWith('chữ…'));
-  assert.equal(duongGiaoTrinh('docker', 'dk-1-1'), '/courses/docker/giao-trinh/dk-1-1');
 });

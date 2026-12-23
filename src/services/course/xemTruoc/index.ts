@@ -18,7 +18,7 @@ import { COT_QUYEN, hieuLucKhoa } from '../cheDoQuyen.js';
 import { loai, toHtml, toMau, LOP, type Mau } from '../toMau/toMauLenh.js';
 import { LA_SHELL, tenShiki, toMauKhoi } from '../toMau/toMauKhoi.js';
 import { chonCauHoi, type CauQuiz } from './cauHoi.js';
-import { soChuKhach } from './chiMuc.js';
+import { banCua, soChuKhach } from './chiMuc.js';
 import { NHAY_THAT } from './dom.js';
 import { COT_RUT, COT_SOAN, type BaiSoan, type CauHoiBai, type HinhBai, type Khoi, type ManhNghia, type Phan, type TepSoan } from './kieu.js';
 import { laTiengViet, noiBai, PHIEN_BAN_RUT, rutXemTruoc, soCuaBai, type BaiNoi, type KetQuaRut, type LenhRut, type MoXeRut, type NgonNgu } from './rut.js';
@@ -416,7 +416,7 @@ export async function docGiaoTrinh(khoaSlug: string, bai: string, userId: number
   const goc = {
     lienTruoc: lienKe(o - 1), lienSau: lienKe(o + 1),
     // Số liệu cho luật lập chỉ mục của web (frontend/src/lib/seo/giaoTrinhSeo.ts).
-    seo: { ten: l.title, chuong: l.section.title, loai: l.lessonType, mienPhi: (await hieuLucKhoa(khoa)).kieu === 'FREE', soChu: h ? soChuKhach(h) : 0 },
+    seo: { ten: l.title, chuong: l.section.title, loai: l.lessonType, mienPhi: (await hieuLucKhoa(khoa)).kieu === 'FREE', soChu: h ? soChuKhach(h) : 0, ban: banCua(l.xemTruoc) },
     id: l.id, slug: l.slug, so, ten: ten!.trim(), tenPhu: phu.join(': ').trim() || null, videoGiay: l.videoDurationSeconds,
     khoa: { slug: khoa.slug, ten: pickLang(khoa.title, ngon) }, chuong: pickLang(l.section.title, ngon), xem,
     nenHocTruoc: (vi?.nenHocTruoc ?? []).map((i) => lienQuan.get(i)).filter(Boolean), dungLaiO: (vi?.dungLaiO ?? []).map((i) => lienQuan.get(i)).filter(Boolean),

@@ -154,6 +154,7 @@ export const MENU_PREFIXES: Record<MenuId, string[]> = {
 };
 export function menuForPath(pathname: string | null): MenuId | null {
   if (!pathname) return null;
+  pathname = pathname.replace(/^\/vi(?=\/courses\/)/, ''); // địa chỉ tiếng Việt của bài giáo trình (lib/diaChiNgonNgu.ts)
   // Tiền tố khớp DÀI NHẤT thắng (vd `/language/app` ⇒ tools, `/language` ⇒ practice).
   let best: { id: MenuId; len: number } | null = null;
   for (const id of MENU_ORDER) {

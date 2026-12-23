@@ -15,7 +15,7 @@ async function motNhum(khoa: readonly string[], hetGioMs: number): Promise<BaiXe
 }
 
 /**
- * Kê bài giáo trình của các khoá (phía máy chủ). `lang=en`: bot không có cookie nên nhận bản tiếng Anh ⇒ đếm chữ của đúng bản đó.
+ * Kê bài giáo trình của các khoá (phía máy chủ), kèm số chữ của TỪNG bản ngôn ngữ (`ban`).
  * Backend nhớ một giờ, ở đây nhớ thêm một giờ. `null` = có nhúm hỏng: người gọi tự quyết (sitemap trả 503, trang khoá bỏ mục này).
  */
 export async function keBaiGiaoTrinh(khoa: readonly string[], hetGioMs = 4000): Promise<BaiXetChiMuc[] | null> {

@@ -116,7 +116,8 @@ export default async function CourseDetailPage({ params }: PageProps) {
   // nhập thì để client hỏi lại bằng phiên của họ: khoá nháp / riêng admin cũng trả 404 cho bản công khai này.
   if (trangThai === 'khong-co' && !coCookiePhien(cookies().toString())) notFound();
 
-  const baiDoc = khoaDu100(params.slug) ? ((await keBaiGiaoTrinh([params.slug])) ?? []).filter(duocLapChiMuc).map(({ slug, ten, chuong }) => ({ slug: slug!, ten, chuong })) : [];
+  const baiDoc = khoaDu100(params.slug) ? ((await keBaiGiaoTrinh([params.slug])) ?? [])
+    .map((b) => ({ slug: b.slug!, ten: b.ten, chuong: b.chuong, en: duocLapChiMuc(b, 'en'), vi: duocLapChiMuc(b, 'vi') })).filter((b) => b.en || b.vi) : [];
 
   const url = `https://cuongthai.com/courses/${params.slug}`;
   const giayVideo: number = course?.baoGom?.giayVideo ?? course?.totalDurationSeconds ?? 0;

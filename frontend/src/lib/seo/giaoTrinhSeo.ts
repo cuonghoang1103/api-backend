@@ -4,9 +4,11 @@
  *
  * Chỉ quyết Google có được lập chỉ mục phần KHÁCH vốn đã đọc được hay không; KHÔNG mở thêm quyền xem. Khách ở trang này thấy
  * phần đọc của bài; mô phỏng và lệnh cần đăng nhập (trừ bài học thử), và Google thấy y hệt khách.
+ * Mỗi ngôn ngữ một địa chỉ (lib/diaChiNgonNgu.ts) và được xét RIÊNG: bản Anh đủ chữ không kéo bản Việt lên cùng, và ngược lại.
  * THUẦN, có test. Muốn nới/siết thì sửa ở đây.
  */
 import { khoaDu100 } from '@/lib/khoaDu100';
+import { duongGiaoTrinh, type NgonDiaChi } from '@/lib/diaChiNgonNgu';
 
 export const SO_CHU_TOI_THIEU = 1500;
 
@@ -18,9 +20,8 @@ export interface BaiXetChiMuc {
   loai: string;
   /** Khoá đang miễn phí (chế độ hiệu lực, không phải cột CSDL). API chỉ trả khoá/bài công khai nên không xét lại ở đây. */
   mienPhi: boolean;
-  dangSoan?: boolean;
-  /** Số chữ khách đọc được, một ngôn ngữ — backend đo (`soChuKhach`). */
-  soChu: number;
+  /** Từng bản ngôn ngữ CÓ THẬT của bài: số chữ khách đọc được (backend đo, `soChuKhach`). Thiếu khoá = bài chưa có bản đó. */
+  ban?: Partial<Record<NgonDiaChi, { soChu: number; dangSoan: boolean }>>;
 }
 
 const LOAI_BO = new Set(['QUIZ', 'EXAM', 'TEST', 'SOLUTION', 'TOOLKIT']);
@@ -34,18 +35,31 @@ const CHUONG_DE = /^[^\p{L}]*(?:FE|PE|PT\d*|exams?|final exam|practical exam|exa
 export const laBaiDe = (b: Pick<BaiXetChiMuc, 'loai' | 'slug' | 'ten' | 'chuong'>): boolean =>
   LOAI_BO.has(b.loai.toUpperCase()) || SLUG_DE.test(b.slug ?? '') || b.ten.split('|||').some((x) => TEN_DE.test(x)) || b.chuong.split('|||').some((x) => CHUONG_DE.test(x));
 
-export type LyDoKhong = 'khoa-chua-xong' | 'khong-mien-phi' | 'dang-soan' | 'bai-de' | 'it-chu';
+export type LyDoKhong = 'khoa-chua-xong' | 'khong-mien-phi' | 'chua-co-ban' | 'dang-soan' | 'bai-de' | 'it-chu';
 /** null = được lập chỉ mục. */
-export function lyDoKhongLapChiMuc(b: BaiXetChiMuc): LyDoKhong | null {
+export function lyDoKhongLapChiMuc(b: BaiXetChiMuc, ngon: NgonDiaChi): LyDoKhong | null {
   if (!khoaDu100(b.khoa)) return 'khoa-chua-xong';
   if (!b.mienPhi) return 'khong-mien-phi';
-  if (!b.slug || b.dangSoan) return 'dang-soan';
+  const ban = b.ban?.[ngon];
+  if (!b.slug || !ban) return 'chua-co-ban';
+  if (ban.dangSoan) return 'dang-soan';
   if (laBaiDe(b)) return 'bai-de';
-  return b.soChu >= SO_CHU_TOI_THIEU ? null : 'it-chu';
+  return ban.soChu >= SO_CHU_TOI_THIEU ? null : 'it-chu';
 }
-export const duocLapChiMuc = (b: BaiXetChiMuc): boolean => lyDoKhongLapChiMuc(b) === null;
+export const duocLapChiMuc = (b: BaiXetChiMuc, ngon: NgonDiaChi): boolean => lyDoKhongLapChiMuc(b, ngon) === null;
 
-export const duongGiaoTrinh = (khoa: string, bai: string) => `/courses/${khoa}/giao-trinh/${encodeURIComponent(bai)}`;
+const SITE = 'https://cuongthai.com';
+export const urlGiaoTrinh = (khoa: string, bai: string, ngon: NgonDiaChi) => `${SITE}${duongGiaoTrinh(khoa, bai, ngon)}`;
+
+/**
+ * hreflang của một bài: chỉ kê bản ĐƯỢC lập chỉ mục (trỏ tới trang noindex là cặp hỏng), và chỉ khi có đủ hai bản. Hai trang gọi
+ * cùng hàm này với cùng dữ liệu ⇒ luôn trỏ qua lại đúng. `x-default` = địa chỉ chính (Anh).
+ */
+export function hreflangCua(b: BaiXetChiMuc): Record<'en' | 'vi' | 'x-default', string> | undefined {
+  if (!duocLapChiMuc(b, 'en') || !duocLapChiMuc(b, 'vi')) return undefined;
+  const en = urlGiaoTrinh(b.khoa, b.slug!, 'en');
+  return { vi: urlGiaoTrinh(b.khoa, b.slug!, 'vi'), en, 'x-default': en };
+}
 
 /** HTML/markdown nhẹ ⇒ một câu mô tả, cắt ở ranh giới từ. */
 export function catCau(h: string | null | undefined, max = 160): string {

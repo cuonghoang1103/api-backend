@@ -9,6 +9,7 @@
  */
 
 import { anhTuyetDoi } from '@/lib/anhTuyetDoi';
+import { xepHangVe } from '@/lib/soDo/hangDoi';
 
 export type Variant = 'light' | 'dark' | 'print';
 
@@ -67,7 +68,6 @@ export function mermaidTheme(v: Variant) {
 }
 
 let seq = 0;
-let queue: Promise<unknown> = Promise.resolve();
 
 async function lib(v: Variant) {
   const mermaid = (await import('mermaid')).default;
@@ -82,16 +82,9 @@ async function lib(v: Variant) {
   return mermaid;
 }
 
-/** Hàng đợi: mermaid là singleton — hai lần vẽ cùng lúc với theme khác nhau sẽ giẫm cấu hình của nhau. */
-function serial<T>(fn: () => Promise<T>): Promise<T> {
-  const run = queue.then(fn, fn);
-  queue = run.catch(() => undefined);
-  return run;
-}
-
 /** Vẽ ⇒ SVG chuỗi (theme CT Work). Lỗi cú pháp ⇒ ném Error có thông điệp của mermaid. */
 export function renderDiagramSvg(source: string, v: Variant): Promise<string> {
-  return serial(async () => {
+  return xepHangVe(async () => {
     const mermaid = await lib(v);
     const id = `ctw-dg-${++seq}-${Math.random().toString(36).slice(2, 7)}`;
     try {
@@ -107,7 +100,7 @@ export interface ParseResult { ok: boolean; message: string | null; line: number
 
 /** Kiểm cú pháp THẬT bằng mermaid.parse — thông điệp gọn + số dòng (để tô dòng lỗi trong trình soạn). */
 export function parseMermaid(source: string): Promise<ParseResult> {
-  return serial(async () => {
+  return xepHangVe(async () => {
     if (!source.trim()) return { ok: false, message: 'The diagram is empty', line: null };
     const mermaid = (await import('mermaid')).default;
     try {

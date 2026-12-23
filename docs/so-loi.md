@@ -4506,6 +4506,13 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Ảnh hưởng:** nội dung 4 khoá; vài video đã dựng còn nói theo bản cũ (danh sách trong báo cáo soát).
 - **Bài học:** bài lab phải chạy lại trong thư mục trống chỉ với những gì bài đưa ra; khoá jenkins-gitlab-ci và kubernetes còn dòng `npm install js-yaml` chưa ghim.
 
+## 23/12/2026 — Sơ đồ trong bài nền đen cứng, chữ chìm và tên bị cắt đuôi ở giao diện sáng (SODOSANG2312)
+- **Triệu chứng:** bài SWP391 3.11 nền sáng, cửa sổ hẹp: sơ đồ nền đen, nhãn xám trên xám, tên trạng thái mất chữ cuối ("PENDING_APPROVA").
+- **Nguyên nhân:** `mermaidRuntime.ts`, `MermaidDiagram.tsx`, `ExamRichContent.tsx` luôn đặt chủ đề tối; nhãn là HTML nên CSS của bài đổi màu và cỡ chữ sau khi mermaid đã đo khung; hình bị ép theo bề ngang màn hẹp.
+- **Cách sửa:** một bộ vẽ chung `frontend/src/lib/soDo/`: theo sáng/tối và vẽ lại khi đổi, nhãn là chữ SVG đo sau khi phông tải xong, hình nằm trong shadow root nên CSS của bài không chạm tới, chữ dưới mức AA tự đổi màu, cuộn ngang và xem toàn màn hình. CT Work dùng chung hàng đợi vẽ.
+- **Ảnh hưởng:** mọi sơ đồ ở bài học, đề thi, chat, blog, Exp Hub. Vẽ thử hơn 800 sơ đồ trong kho ở cả hai chế độ: không chữ nào tràn khung hay dưới AA. Sửa kèm một sơ đồ sai cú pháp ở khoá fullstack-project 8.3.
+- **Bài học:** hình vẽ sẵn chèn vào bài phải tách khỏi CSS của bài, và phải xem ở cả hai chế độ màu.
+
 ## 23/12/2026 — Khoá học dạy tên cấu hình lỗi đã bị gỡ ở Spring Boot 4 (TENLOIBOOT42312)
 - **Triệu chứng:** Spring 1.4 và 10.3, Debug 2.5, Dự án fullstack 2.1, Bảo mật web chương 10 bảo giữ `server.error.include-*` ở `never`; ở Boot 4.1.2 đặt tên này thành `always` thì không có gì đổi.
 - **Nguyên nhân:** Boot 4.0 chuyển sang `spring.web.error.*` và gỡ tên cũ; các bài dùng tên của Boot 3, riêng Spring chương 5 đã đúng.

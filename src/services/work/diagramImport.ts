@@ -15,6 +15,8 @@
  */
 
 import zlib from 'node:zlib';
+import { coHan, QuaHan } from '../../utils/coHan.js';
+import { khoiXml, type KhoiXml } from '../../utils/xmlTuyenTinh.js';
 import { mmId, mmLabel, mermaidKind, typeFromMermaid, type DiagramType } from './diagram.js';
 import { analyzeSql, DIALECT_LABEL, joinMeta, toMermaid } from './sqlDesign/index.js';
 import { mbText, WORK_LIMITS } from './limits.js';
@@ -134,17 +136,22 @@ export function loadMxfile(input: Buffer | string): string {
   throw new ImportError('This is not a draw.io file (no mxfile or mxGraphModel found)');
 }
 
+/** Hạn đọc một tệp nhập: tệp thật vài MB xong dưới nửa giây. */
+function trongHan<T>(viec: () => T): T {
+  try { return coHan(3_000, viec); } catch (e) { throw e instanceof QuaHan ? new ImportError('This file is too complex to read. Export one page at a time and try again.') : e; }
+}
+
 /** Các trang của tệp draw.io ⇒ IR. */
-export function parseDrawio(input: Buffer | string): IrPage[] {
+export function parseDrawio(input: Buffer | string): IrPage[] { return trongHan(() => parseDrawioGoc(input)); }
+function parseDrawioGoc(input: Buffer | string): IrPage[] {
   const xml = loadMxfile(input);
   const pages: Array<{ name: string; model: string }> = [];
-  const diagRe = /<diagram\b([^<>]*)>([\s\S]*?)<\/diagram>/g;
   let any = false;
-  for (const m of xml.matchAll(diagRe)) {
+  for (const k of khoiXml(xml, 'diagram')) {
     any = true;
     if (pages.length >= 100) throw new ImportError('Too many pages (max 100)');
-    const a = attrs(m[1]);
-    let model = m[2];
+    const a = attrs(k.thuoc);
+    let model = k.trong ?? '';
     if (!model.includes('<mxGraphModel')) {
       const inf = inflate(model);
       if (!inf) continue;
@@ -157,35 +164,40 @@ export function parseDrawio(input: Buffer | string): IrPage[] {
   return pages.map((p) => parseModel(p.name, p.model));
 }
 
+/** Khối đầu tiên của một thẻ (thoả `hop`). */
+function dauTien(xml: string, ten: string, hop: (k: KhoiXml) => boolean = () => true): KhoiXml | undefined {
+  for (const k of khoiXml(xml, ten)) if (hop(k)) return k;
+  return undefined;
+}
+
 function parseModel(name: string, model: string): IrPage {
   const cells: Array<{ id: string; a: Record<string, string>; value: string; geom: Record<string, string>; relative: boolean; offset: [number, number] }> = [];
   // <object …><mxCell …>…</mxCell></object>  hoặc  <mxCell …/> / <mxCell …>…</mxCell>
-  const re = /<(object|UserObject)\b([^<>]*)>([\s\S]*?)<\/\1>|<mxCell\b([^<>]*?)(?:\/>|>([\s\S]*?)<\/mxCell>)/g;
-  for (const m of model.matchAll(re)) {
+  for (const m of khoiXml(model, ['object', 'UserObject', 'mxCell'])) {
     if (cells.length > MAX_CELLS) throw new ImportError(`Too many shapes on page "${name}" (max ${MAX_CELLS})`);
     let a: Record<string, string>;
     let inner: string;
     let value: string;
     let id: string;
-    if (m[1]) {
-      const oa = attrs(m[2]);
-      const cm = /<mxCell\b([^>]*?)(?:\/>|>([\s\S]*?)<\/mxCell>)/.exec(m[3]);
+    if (m.ten !== 'mxCell') {
+      const oa = attrs(m.thuoc);
+      const cm = dauTien(m.trong ?? '', 'mxCell');
       if (!cm) continue;
-      a = attrs(cm[1]);
-      inner = cm[2] ?? '';
+      a = attrs(cm.thuoc);
+      inner = cm.trong ?? '';
       value = oa.label ?? '';
       id = oa.id || a.id || '';
     } else {
-      a = attrs(m[4]);
-      inner = m[5] ?? '';
+      a = attrs(m.thuoc);
+      inner = m.trong ?? '';
       value = a.value ?? '';
       id = a.id ?? '';
     }
     if (!id) continue;
-    const g = /<mxGeometry\b([^>]*?)(?:\/>|>([\s\S]*?)<\/mxGeometry>)/.exec(inner);
-    const geom = g ? attrs(g[1]) : {};
-    const off = g?.[2] ? /<mxPoint\b([^<>]*as="offset"[^<>]*)\/?>/.exec(g[2]) : null;
-    const oa = off ? attrs(off[1]) : {};
+    const g = dauTien(inner, 'mxGeometry');
+    const geom = g ? attrs(g.thuoc) : {};
+    const off = g?.trong ? dauTien(g.trong, 'mxPoint', (k) => k.thuoc.includes('as="offset"')) : undefined;
+    const oa = off ? attrs(off.thuoc) : {};
     cells.push({ id, a, value, geom, relative: geom.relative === '1', offset: [Number(oa.x ?? 0), Number(oa.y ?? 0)] });
   }
   const byId = new Map(cells.map((c) => [c.id, c]));
@@ -385,7 +397,8 @@ export interface ImportResult {
 }
 
 /** Một điểm vào: tên tệp + nội dung (base64 hoặc chữ) ⇒ sơ đồ để lưu. */
-export function importFile(input: { fileName: string; content: string; base64?: boolean; page?: number; to?: 'mermaid' | 'native' }): ImportResult {
+export function importFile(input: { fileName: string; content: string; base64?: boolean; page?: number; to?: 'mermaid' | 'native' }): ImportResult { return trongHan(() => importFileGoc(input)); }
+function importFileGoc(input: Parameters<typeof importFile>[0]): ImportResult {
   const name = input.fileName.toLowerCase();
   const buf = input.base64 ? Buffer.from(input.content, 'base64') : Buffer.from(input.content, 'utf8');
   if (buf.length > MAX_IMPORT_BYTES) throw new ImportError(`The file is too large (max ${mbText(MAX_IMPORT_BYTES)})`);
@@ -427,7 +440,7 @@ export function importFile(input: { fileName: string; content: string; base64?: 
     return { format: 'EXCALIDRAW', type: 'WHITEBOARD', source: json, title, fidelity: { kept: els.length, merged: [], dropped: [], notes: ['Kept as an Excalidraw drawing — edit it in the whiteboard editor.'] } };
   }
   if (/\.(drawio|xml)(\.(png|svg))?$|\.drawio\.(png|svg)$/.test(name) || buf.toString('utf8', 0, 4000).includes('<mxfile') || buf.toString('utf8', 0, 4000).includes('<mxGraphModel')) {
-    const pages = parseDrawio(buf);
+    const pages = parseDrawioGoc(buf);
     const pi = Math.min(Math.max(input.page ?? 0, 0), Math.max(pages.length - 1, 0));
     const page = pages[pi];
     if (!page || (!page.nodes.length && !page.edges.length)) throw new ImportError('The draw.io page is empty (or only has images) — nothing to import');

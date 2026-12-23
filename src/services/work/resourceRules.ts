@@ -12,6 +12,7 @@
  *   - blockedAddress : IP nội bộ/loopback/link-local/CGNAT/metadata ⇒ chặn (chống SSRF), kể cả IPv4 ánh xạ IPv6 dạng hex
  */
 
+import { theMeta } from '../../utils/svgSach.js';
 import { chuTieuDe, laEmail } from '../../utils/chuTuyenTinh.js';
 import { isIP } from 'node:net';
 import { laIpNoiBo } from '../../utils/diaChiMang.js';
@@ -298,7 +299,7 @@ export function looksLikeCsv(text: string): boolean {
   return lines.every((l) => /[,\t;]/.test(l) && /https?:\/\/|mailto:/i.test(l) && !/^\s*[-*+]\s/.test(l) && !/\]\(/.test(l));
 }
 
-const MD_LINK = /\[([^[\]]{0,300})\]\(\s*<?([^()\s>]+)>?(?:\s+"[^"]*")?\s*\)/;
+const MD_LINK = /\[([^[\]]{0,300})\]\(\s*<?((?:[^()\s>]|\([^()\s>]*\))+)>?(?:\s+"[^"]*")?\s*\)/;
 const BARE_URL = /(https?:\/\/[^\s<>()]+[^\s<>().,;:!?'"]|mailto:[^\s<>()]+)/i;
 
 /** Tách "#tag" khỏi một đoạn chữ. */
@@ -405,11 +406,8 @@ function decodeEntities(s: string): string {
 }
 
 export function metaContent(html: string, key: string): string | null {
-  const re = new RegExp(`<meta\\b[^>]*(?:property|name)\\s*=\\s*["']${key}["'][^>]*>`, 'i');
-  const tag = re.exec(html)?.[0];
-  if (!tag) return null;
-  const c = /content\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(tag);
-  return c ? (c[1] ?? c[2] ?? null) : null;
+  const k = key.toLowerCase();
+  return theMeta(html).find((t) => t.get('property')?.toLowerCase() === k || t.get('name')?.toLowerCase() === k)?.get('content') ?? null;
 }
 
 /** <title> / og:title / og:description từ phần đầu một trang HTML. */

@@ -92,6 +92,35 @@ export class Zip {
     this.daGiai += ra.length;
     return ra.toString('utf8');
   }
+
+  /**
+   * Phần ĐẦU của một mục, cho nơi chỉ cần vài trăm dòng đầu: mục lớn thì chỉ giải nén một đoạn (tối đa `TRAN_MUC`) thay vì từ chối cả tệp.
+   * `cat` = còn phần sau chưa đọc. Hết trần tổng ⇒ chữ rỗng.
+   */
+  docDau(ten: string): { chu: string; cat: boolean } | null {
+    const m = this.muc.get(ten);
+    if (!m) return null;
+    const con = TRAN_TONG - this.daGiai;
+    if (m.goc <= TRAN_MUC && m.goc <= con) {
+      // Kích thước khai trong mục lục có thể nói dối: nở quá trần thì cũng chỉ lấy phần đầu.
+      try { return { chu: this.doc(ten)!, cat: false }; } catch (e) { if ((e as { code?: string }).code !== 'ERR_BUFFER_TOO_LARGE') throw e; }
+    }
+    const tran = Math.min(TRAN_MUC, con);
+    if (tran < 1024 * 1024) return { chu: '', cat: true };
+    const b = this.b;
+    if (m.viTri + 30 > b.length || b.readUInt32LE(m.viTri) !== 0x04034b50) throw new Error(`mục "${ten}" hỏng`);
+    const dau = m.viTri + 30 + b.readUInt16LE(m.viTri + 26) + b.readUInt16LE(m.viTri + 28);
+    if (m.phuongPhap === 0) { const ra = b.subarray(dau, dau + Math.min(m.nen, tran)); this.daGiai += ra.length; return { chu: ra.toString('utf8'), cat: true }; }
+    if (m.phuongPhap !== 8) throw new Error(`kiểu nén ${m.phuongPhap} chưa hỗ trợ`);
+    // Đưa vào một phần dữ liệu nén; nở quá trần thì đưa ít đi. Mỗi lần tối đa `tran` byte ra nên số lần thử không làm tốn bộ nhớ.
+    for (let n = Math.min(m.nen, Math.ceil(m.nen * Math.min(1, tran / Math.max(m.goc, 1)) * 0.8) + 64); n >= 64; n = Math.floor(n / 4)) {
+      try {
+        const ra = zlib.inflateRawSync(b.subarray(dau, dau + n), { maxOutputLength: tran, finishFlush: zlib.constants.Z_SYNC_FLUSH });
+        this.daGiai += ra.length; return { chu: ra.toString('utf8'), cat: true };
+      } catch (e) { if ((e as { code?: string }).code !== 'ERR_BUFFER_TOO_LARGE') throw e; }
+    }
+    return { chu: '', cat: true };
+  }
 }
 
 // ─── XML → chữ ─────────────────────────────────────────────────────

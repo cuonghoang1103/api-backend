@@ -109,8 +109,8 @@ export function plainText(md: string, max = 160): string {
   const s = md
     .replace(/```[\s\S]*?```/g, ' [code] ')
     .replace(/`([^`]+)`/g, '$1')
-    .replace(/!\[[^[\]]*\]\([^()]*\)/g, '[image]')
-    .replace(/\[([^[\]]+)\]\([^()]*\)/g, '$1')
+    .replace(/!\[[^[\]]*\]\((?:[^()]|\([^()]*\))*\)/g, '[image]')
+    .replace(/\[([^[\]]+)\]\((?:[^()]|\([^()]*\))*\)/g, '$1')
     .replace(/^#{1,6}\s+/gm, '')
     .replace(/(\*\*|__|~~|\*|_)(\S[\s\S]*?\S|\S)\1/g, '$2')
     .replace(/^[^\S\n]*>\s?/gm, '')

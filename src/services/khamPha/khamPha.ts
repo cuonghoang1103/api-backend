@@ -73,7 +73,7 @@ const soNguyen = (v: unknown): number => (typeof v === 'number' && Number.isFini
 const dsChuoi = (v: unknown): string[] => (Array.isArray(v) ? v.map(chuoi).filter(Boolean) : []);
 /** Nhận id 11 ký tự hoặc mọi dạng link YouTube (watch?v=, youtu.be/, /shorts/, /embed/, /live/). */
 export function layYoutubeId(v: unknown): string | undefined {
-  const s = chuoi(v);
+  const s = chuoi(v).slice(0, 2000);
   if (!s) return undefined;
   if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
   const m = /(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])/.exec(s);

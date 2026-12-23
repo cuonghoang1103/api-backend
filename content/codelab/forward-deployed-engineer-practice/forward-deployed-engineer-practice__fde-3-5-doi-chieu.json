@@ -1,0 +1,562 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-3-5-doi-chieu",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-3-5-doi-chieu"
+  },
+  "exercises": [
+    {
+      "title": "One phone number, five spellings",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "normalising"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>Return the phone number in the form <code>0900000060</code>. Dots, spaces and dashes disappear, a leading <code>+84</code> or <code>84</code> becomes <code>0</code>. If the result does not have exactly 10 digits, return an empty string: a wrong number is worse than none.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Always 10 digits or an empty string.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trả về số điện thoại dạng <code>0900000060</code>. Bỏ dấu chấm, dấu cách, gạch ngang; <code>+84</code> hoặc <code>84</code> ở đầu đổi thành <code>0</code>. Nếu kết quả không đúng 10 chữ số thì trả về chuỗi rỗng: số sai còn tệ hơn không có số.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Luôn là 10 chữ số hoặc chuỗi rỗng.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "cleanPhone(\"0900 000 060\")",
+          "output": "\"0900000060\"",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Remove all non-digits first.|||Bỏ mọi ký tự không phải chữ số trước.",
+        "Only then look at the beginning.|||Rồi mới xét phần đầu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** text: a phone number as people type it. Returns 10 digits starting with 0, or '' */\nfunction cleanPhone(text) {\n  // Write your solution here\n  return text;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function cleanPhone(text) {\n  let digits = text.replace(/\\D/g, '');              // 1. keep digits only\n  if (digits.startsWith('84') && digits.length === 11) digits = '0' + digits.slice(2);   // 2. country code -> 0\n  return /^0\\d{9}$/.test(digits) ? digits : '';      // 3. anything else is not a phone number\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><p>Clean, then check. The check is what makes the function safe to use as a key.</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>Làm sạch, rồi kiểm. Chính bước kiểm làm hàm này dùng làm khoá được.</p></p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: cleanPhone(\"0900 000 060\")",
+              "vi": "Ca 1"
+            },
+            "goi": "cleanPhone(\"0900 000 060\")",
+            "mongDoi": "0900000060",
+            "du": {
+              "args": [
+                "0900 000 060"
+              ],
+              "mong": "0900000060"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: cleanPhone(\"+84900000060\")",
+              "vi": "Ca 2"
+            },
+            "goi": "cleanPhone(\"+84900000060\")",
+            "mongDoi": "0900000060",
+            "du": {
+              "args": [
+                "+84900000060"
+              ],
+              "mong": "0900000060"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: cleanPhone(\"0900.000.060\")",
+              "vi": "Ca 3"
+            },
+            "goi": "cleanPhone(\"0900.000.060\")",
+            "mongDoi": "0900000060",
+            "du": {
+              "args": [
+                "0900.000.060"
+              ],
+              "mong": "0900000060"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "cleanPhone(\"0900-840-084\")",
+            "mongDoi": "0900840084",
+            "an": true,
+            "du": {
+              "args": [
+                "0900-840-084"
+              ],
+              "mong": "0900840084"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "cleanPhone(\"090000006\")",
+            "mongDoi": "",
+            "an": true,
+            "du": {
+              "args": [
+                "090000006"
+              ],
+              "mong": ""
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "cleanPhone(\"\")",
+            "mongDoi": "",
+            "an": true,
+            "du": {
+              "args": [
+                ""
+              ],
+              "mong": ""
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "cleanPhone",
+          "kieu": "(string text) -> string",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String cleanPhone(String text) {\n        // Write your solution here\n        return \"\";\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def cleanPhone(self, text: str) -> str:\n        # Write your solution here\n        return \"\"\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Replacing every 84 in the number, also in the middle.|||Thay mọi chỗ có 84, kể cả ở giữa số."
+        },
+        {
+          "loi": "Returning a 9-digit number as if it were fine.|||Trả về số có 9 chữ số như thể nó đúng."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "key",
+          "vi": "khoá để nối hai nguồn"
+        }
+      ]
+    },
+    {
+      "title": "Sort one line of the sheet into its group",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "classification"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>Compare the amount in Ms Tam’s sheet with the amount in the system. <code>system = -1</code> means: the system has no delivered order with this code. Return one of <code>MATCH</code>, <code>ZERO_MISSING</code> (the sheet is exactly one tenth), <code>LOWER</code>, <code>HIGHER</code>, <code>NOT_DELIVERED</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Every pair belongs to exactly one group.</li>\n</ul>",
+      "problemHtmlVi": "<p>So số tiền trong sổ chị Tâm với số tiền trong hệ thống. <code>system = -1</code> nghĩa là hệ thống không có đơn đã giao nào mang mã này. Trả về một trong <code>MATCH</code>, <code>ZERO_MISSING</code> (sổ đúng bằng một phần mười), <code>LOWER</code>, <code>HIGHER</code>, <code>NOT_DELIVERED</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Mỗi cặp thuộc đúng một nhóm.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "compareLine(580000, 580000)",
+          "output": "\"MATCH\"",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Check the special value -1 first.|||Xét giá trị đặc biệt -1 trước.",
+        "ZERO_MISSING: compare sheet * 10 with system.|||ZERO_MISSING: so sheet * 10 với system."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** sheet, system: amounts in VND; system is -1 when there is no such delivered order */\nfunction compareLine(sheet, system) {\n  // Write your solution here\n  return 'MATCH';\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function compareLine(sheet, system) {\n  if (system === -1) return 'NOT_DELIVERED';     // nothing to compare with\n  if (sheet === system) return 'MATCH';\n  if (sheet * 10 === system) return 'ZERO_MISSING';   // before LOWER, because it is also lower\n  return sheet < system ? 'LOWER' : 'HIGHER';\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><p>The order of the questions decides. Go from the most special case to the most general one, and the groups cannot overlap.</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>Thứ tự câu hỏi quyết định tất cả. Đi từ ca đặc biệt nhất tới ca chung nhất thì các nhóm không chồng lên nhau.</p></p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: compareLine(580000, 580000)",
+              "vi": "Ca 1"
+            },
+            "goi": "compareLine(580000, 580000)",
+            "mongDoi": "MATCH",
+            "du": {
+              "args": [
+                580000,
+                580000
+              ],
+              "mong": "MATCH"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: compareLine(79000, 790000)",
+              "vi": "Ca 2"
+            },
+            "goi": "compareLine(79000, 790000)",
+            "mongDoi": "ZERO_MISSING",
+            "du": {
+              "args": [
+                79000,
+                790000
+              ],
+              "mong": "ZERO_MISSING"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: compareLine(605000, 610000)",
+              "vi": "Ca 3"
+            },
+            "goi": "compareLine(605000, 610000)",
+            "mongDoi": "LOWER",
+            "du": {
+              "args": [
+                605000,
+                610000
+              ],
+              "mong": "LOWER"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "compareLine(300000, -1)",
+            "mongDoi": "NOT_DELIVERED",
+            "an": true,
+            "du": {
+              "args": [
+                300000,
+                -1
+              ],
+              "mong": "NOT_DELIVERED"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "compareLine(700000, 650000)",
+            "mongDoi": "HIGHER",
+            "an": true,
+            "du": {
+              "args": [
+                700000,
+                650000
+              ],
+              "mong": "HIGHER"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "compareLine(0, 0)",
+            "mongDoi": "MATCH",
+            "an": true,
+            "du": {
+              "args": [
+                0,
+                0
+              ],
+              "mong": "MATCH"
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "compareLine",
+          "kieu": "(long sheet, long system) -> string",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String compareLine(long sheet, long system) {\n        // Write your solution here\n        return \"\";\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def compareLine(self, sheet: int, system: int) -> str:\n        # Write your solution here\n        return \"\"\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Testing LOWER before ZERO_MISSING: the missing zero is never found.|||Xét LOWER trước ZERO_MISSING: không bao giờ thấy lỗi thiếu số 0."
+        },
+        {
+          "loi": "0 and 0: that is a match, not a missing zero.|||0 và 0: đó là khớp, không phải thiếu số 0."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "reconciliation",
+          "vi": "đối chiếu"
+        }
+      ]
+    },
+    {
+      "title": "Net difference and gross difference",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "net and gross"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p><code>sheet[i]</code> and <code>system[i]</code> are the two amounts of the same parcel (0 = missing on that side). Return <code>[net, gross]</code>: net is the sum of <code>sheet − system</code>, gross is the sum of the absolute differences.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Both lists have the same length.</li>\n</ul>",
+      "problemHtmlVi": "<p><code>sheet[i]</code> và <code>system[i]</code> là hai số tiền của cùng một đơn (0 = bên đó không có). Trả về <code>[net, gross]</code>: net là tổng của <code>sheet − system</code>, gross là tổng các độ lệch lấy giá trị tuyệt đối.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Hai danh sách dài bằng nhau.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "differences([100,50,0], [100,0,50])",
+          "output": "[0,100]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "One loop is enough.|||Một vòng lặp là đủ.",
+        "Math.abs, or max minus min.|||Math.abs, hoặc lấy lớn trừ nhỏ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** sheet[i], system[i]: two amounts of the same parcel. Returns [net, gross] */\nfunction differences(sheet, system) {\n  // Write your solution here\n  return [0, 0];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function differences(sheet, system) {\n  let net = 0, gross = 0;\n  for (let i = 0; i < sheet.length; i++) {\n    const d = sheet[i] - system[i];\n    net += d;                 // plus and minus cancel here\n    gross += Math.abs(d);     // every error counts here\n  }\n  return [net, gross];\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><p>A net difference near zero says nothing. Report both numbers, and people ask the right question.</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>Lệch ròng gần bằng 0 không nói lên điều gì. Báo cả hai con số thì người ta sẽ hỏi đúng câu cần hỏi.</p></p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: differences([100,50,0], [100,0,50])",
+              "vi": "Ca 1"
+            },
+            "goi": "differences([100,50,0], [100,0,50])",
+            "mongDoi": [
+              0,
+              100
+            ],
+            "du": {
+              "args": [
+                [
+                  100,
+                  50,
+                  0
+                ],
+                [
+                  100,
+                  0,
+                  50
+                ]
+              ],
+              "mong": [
+                0,
+                100
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: differences([79000,605000], [790000,610000])",
+              "vi": "Ca 2"
+            },
+            "goi": "differences([79000,605000], [790000,610000])",
+            "mongDoi": [
+              -716000,
+              716000
+            ],
+            "du": {
+              "args": [
+                [
+                  79000,
+                  605000
+                ],
+                [
+                  790000,
+                  610000
+                ]
+              ],
+              "mong": [
+                -716000,
+                716000
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 3",
+              "vi": "Ca ẩn 3"
+            },
+            "goi": "differences([], [])",
+            "mongDoi": [
+              0,
+              0
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                []
+              ],
+              "mong": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "differences([5,5,5], [6,4,5])",
+            "mongDoi": [
+              0,
+              2
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  5,
+                  5
+                ],
+                [
+                  6,
+                  4,
+                  5
+                ]
+              ],
+              "mong": [
+                0,
+                2
+              ]
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "differences",
+          "kieu": "(int[] sheet, int[] system) -> long[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long[] differences(int[] sheet, int[] system) {\n        // Write your solution here\n        return new long[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def differences(self, sheet: List[int], system: List[int]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Taking the absolute value of the final sum: opposite errors have already cancelled.|||Lấy giá trị tuyệt đối của tổng cuối: các lỗi ngược chiều đã bù nhau mất rồi."
+        },
+        {
+          "loi": "Stopping at the first zero.|||Dừng lại ở số 0 đầu tiên."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "net / gross",
+          "vi": "ròng / gộp"
+        }
+      ]
+    }
+  ]
+}

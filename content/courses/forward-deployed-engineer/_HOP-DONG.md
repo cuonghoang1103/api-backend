@@ -7,6 +7,8 @@
 - **Một bài** = `bai({ slug, chuong, so, en, vi, moTa, L: (t, en) => html })`. Khung: dẫn vào → liên tưởng đời thường → làm trên Cò Trắng → bẫy → góc kẻ xấu (khi có) → câu tiếng Anh → thực hành có "Đạt khi" → thuật ngữ → tóm tắt. Chương có lab, quiz từ 12 câu, một lần đóng vai với CuongMini, dòng "Cho hồ sơ của bạn".
 - **Không lặp khoá có sẵn** (chủ máy dặn 23/12). Phần nền chỉ nhắc 3–5 câu đủ dùng + link đúng bài. Thời lượng dành cho việc làm việc đó ở chỗ khách. Bảng dưới là hợp đồng soát trùng.
 - **Con số thị trường** có link nguồn và ngày xem. Giả định ghi chữ "giả định". Phòng khám, thư viện ở Chương 2 là đặt ra.
+- **Code Lab:** `content/codelab/forward-deployed-engineer-practice/` (SQL chạy PostgreSQL trong trình duyệt; bài hàm khai `kieu` thì chấm được JS, Python, Java). Sửa nguồn rồi `node scripts/codelab-xuat-de.mjs --track forward-deployed-engineer-practice` và `npx tsx scripts/codelab-kiem-cham-trinh-duyet.mjs --track forward-deployed-engineer-practice`.
+- **Mã dùng lại qua các chương:** `sach.db` (3.4) và `tra_don(ma, luc)` (Lab 3) là nền của Chương 5, 6.
 - Soạn xong chương N: viết `sNN-*.mjs` + `sNN/`, import ở `../forward-deployed-engineer.mjs`, đổi `khungChuong(3)` thành chương kế tiếp. Slug ở `_khung.mjs` giữ nguyên khi soạn.
 - Mô tả viết `EN|||VI`; sửa xong chạy `_xuat-en.mjs`. Sơ đồ là Mermaid, nhãn không có thẻ HTML, `:` hay `;`; từ 6 ô trở lên thì vẽ dọc. Không ảnh AI.
 

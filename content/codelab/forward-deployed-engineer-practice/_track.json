@@ -1,0 +1,15 @@
+{
+  "groupSlug": "cuongthai",
+  "slug": "forward-deployed-engineer-practice",
+  "name": "Forward Deployed Engineer: bài luyện trên dữ liệu khách",
+  "language": "sql",
+  "color": "#34D399",
+  "docsUrl": "https://www.postgresql.org/docs/current/",
+  "status": "PUBLISHED",
+  "level": "INTERMEDIATE",
+  "description": "Bài luyện chấm tự động của khoá Forward Deployed Engineer, trên lát cắt dữ liệu bừa bộn của Chuyển phát Cò Trắng (hư cấu). SQL chạy trên PostgreSQL ngay trong trình duyệt; bài viết hàm chọn được JavaScript, Python hoặc Java.",
+  "modules": [
+    { "slug": "fde-3-2-sql-tren-du-lieu-la", "name": "3.2 Counting on messy data", "level": "INTERMEDIATE", "description": "Luyện: hồ sơ shop trùng · hai kiểu ngày trong một cột · bảng quy đổi trạng thái · cộng tiền không bị nhân đôi" },
+    { "slug": "fde-3-5-doi-chieu", "name": "3.5 Reconciliation in code", "level": "INTERMEDIATE", "description": "Luyện: làm sạch số điện thoại · xếp một dòng vào đúng nhóm · lệch ròng và lệch gộp" }
+  ]
+}

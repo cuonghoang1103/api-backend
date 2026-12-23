@@ -1,5 +1,5 @@
 /**
- * Dựng thử hai trang Code Lab bằng ĐÚNG component thật (esbuild + renderToString), không cần `next build` (24/12/2026).
+ * Dựng thử trang Code Lab, Academy và chân trang bằng ĐÚNG component thật (esbuild + renderToString), không cần `next build` (24/12/2026).
  * Chỉ thay ba thứ thuộc về Next (link, navigation, dynamic) và lớp gọi mạng. `goiMayChu()` trả hàm vẽ HTML; `goiTrinhDuyet()`
  * trả mã chạy trong jsdom để thử hydrate.
  */
@@ -26,7 +26,8 @@ const GIA = {
     React.useEffect(() => { let s = true; Promise.resolve(nap()).then((m) => s && setC(() => m.default ?? m), () => {}); return () => { s = false; }; }, []);
     return C ? React.createElement(C, p) : (o.loading ? React.createElement(o.loading) : null); }; }`,
   '@/lib/api': `const goi = (pt) => (u, ...a) => globalThis.__api(pt, u, ...a); const api = { get: goi('get'), post: goi('post'), put: goi('put'), patch: goi('patch'), delete: goi('delete') };
-    module.exports = { api, default: api };`, // CJS: tên khác (proApi, messagingApi…) là undefined, trang Code Lab không gọi tới
+    const academyApi = { getSemesters: () => api.get('/academy/semesters'), getCoursesBySemester: (id) => api.get('/courses/semester/' + id + '?gon=1') };
+    module.exports = { api, academyApi, default: api };`, // CJS: tên khác (proApi, messagingApi…) là undefined, các trang này không gọi tới
 };
 
 function phanGiai() {
@@ -49,7 +50,16 @@ function phanGiai() {
 const NHAP = `import React from 'react';
 import Bai from '@/app/code-lab/[trackSlug]/[exerciseSlug]/TrangBaiClient';
 import Mon from '@/app/code-lab/[trackSlug]/TrangMonClient';
-const cay = (loai, banDau) => React.createElement(loai === 'bai' ? Bai : Mon, { banDau });
+import Academy from '@/app/academy/TrangAcademyClient';
+import SoDo from '@/app/academy/so-do-mon-hoc/SoDoMonHocClient';
+import ChanTrang from '@/components/layout/chanTrang/ChanTrangWeb';
+import { HydrationBoundary, QueryClient, QueryClientProvider } from '@tanstack/react-query';
+const h = React.createElement;
+const TRANG = { bai: Bai, mon: Mon, academy: Academy, 'so-do': SoDo, 'chan-trang': ChanTrang };
+// Code Lab nhận banDau qua props; Academy nhận qua React Query (banDau = gói dehydrate).
+const cay = (loai, banDau) => (loai === 'academy' || loai === 'so-do'
+  ? h(QueryClientProvider, { client: new QueryClient() }, h(HydrationBoundary, { state: banDau }, h(TRANG[loai])))
+  : h(TRANG[loai], { banDau }));
 `;
 
 async function goi(ma, them) {
@@ -74,10 +84,11 @@ export { rutDe, rutMon, deCungBaiHoc } from '@/lib/codelabCongKhai'; export { co
   return { ...m.exports, ve: (loai, banDau, duong) => { datDuong(duong); return m.exports.ve(loai, banDau); } };
 }
 
-/** Hai page.tsx + hai layout (metadata) phía máy chủ. */
+/** Các page.tsx + layout (metadata) phía máy chủ. */
 export async function goiTrang() {
   const T = '@/app/code-lab/[trackSlug]';
   const ma = await goi(`export { default as TrangMon } from '${T}/page'; export { default as TrangBai } from '${T}/[exerciseSlug]/page';
+export { layAcademy } from '@/app/academy/_mayChu'; export { default as TrangAcademy } from '@/app/academy/page';
 export { generateMetadata as theMon } from '${T}/layout'; export { generateMetadata as theBai } from '${T}/[exerciseSlug]/layout';`, {
     platform: 'node', format: 'cjs', external: ['isomorphic-dompurify', 'jsdom'],
   });
@@ -87,12 +98,12 @@ export { generateMetadata as theMon } from '${T}/layout'; export { generateMetad
   return m.exports;
 }
 
-export function datDuong({ params, search = '' }, noi = globalThis) {
-  noi.__duong = Object.assign(noi.__duong ?? {}, { params, search, pathname: `/code-lab/${Object.values(params).join('/')}` });
+export function datDuong({ params = {}, search = '', pathname }, noi = globalThis) {
+  noi.__duong = Object.assign(noi.__duong ?? {}, { params, search, pathname: pathname ?? `/code-lab/${Object.values(params).join('/')}` });
 }
 
 /** Mã IIFE cho jsdom: `window.__gan(loai, banDau, loiHydrate)` gắn vào #goc. */
 export const goiTrinhDuyet = () => goi(`import { hydrateRoot } from 'react-dom/client';
 window.__gan = (l, b, loi) => hydrateRoot(document.getElementById('goc'), cay(l, b), { onRecoverableError: (e) => loi.push(String(e?.message ?? e)) });`, {
-  platform: 'browser', format: 'iife',
+  platform: 'browser', format: 'iife', banner: { js: `var process = { env: {} };` }, // Next thay process.env.* lúc build
 });

@@ -104,11 +104,14 @@ const MON = () => {
   return { ds, tho: { id: 1, groupId: 1, name: 'FER202', slug: 'fer202-practice', language: 'javascript', level: 'BEGINNER', sortOrder: 0, status: 'PUBLISHED', group: { id: 1, name: 'FPTU', slug: 'fptu' }, modules } };
 };
 
-test('trang môn: h1 + <a href> thật tới TỪNG đề, kể cả chương đang gập', () => {
+test('trang môn: h1 + mục "Tất cả đề" mở được, có link tới TỪNG đề; không có khối link ẩn', () => {
   const { ds, tho } = MON();
   const html = mc.ve('mon', mc.rutMon(tho), { params: { trackSlug: tho.slug } });
   assert.equal(html.match(/<h1[\s>]/g)?.length, 1);
-  for (const e of ds) assert.ok(html.includes(`href="/code-lab/${tho.slug}/${e.slug}"`), e.title);
+  const muc = /<details[\s\S]*?<\/details>/.exec(html)?.[0] ?? '';
+  assert.match(goThe(muc), new RegExp(`^Tất cả đề của môn \\(${ds.length}\\)`));
+  for (const e of ds) assert.ok(muc.includes(`href="/code-lab/${tho.slug}/${e.slug}"`), e.title);
+  assert.ok(!/<(ul|nav|section)[^>]* hidden=""/.test(html), 'link để ẩn cho riêng máy đọc bị coi là spam');
 });
 
 test('không có bản máy chủ (đã đăng nhập, app desktop, backend lỗi) ⇒ HTML y như trước: chỉ vòng quay', () => {
@@ -135,11 +138,12 @@ test('hydrate trong jsdom: không lệch HTML; tải xong thì khung làm bài h
     { ten: 'trang môn, API hỏng', loai: 'mon', banDau: mc.rutMon(tho), duong: { params: { trackSlug: tho.slug } }, full: null },
   ];
   for (const c of ca) {
-    await t.test(c.ten, async () => {
+    await t.test(c.ten, async (tt) => {
       const loi = []; const vc = new VirtualConsole();
       vc.on('error', (...a) => { const s = a.map(String).join(' '); if (/hydrat|did not match|server HTML|server rendered/i.test(s)) loi.push(s); });
       const html = mc.ve(c.loai, c.banDau, c.duong);
       const w = new JSDOM(`<!doctype html><html><body><div id="goc">${html}</div></body></html>`, { url: 'https://cuongthai.com/', runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: vc }).window;
+      tt.after(() => w.close()); // không đóng thì đồng hồ của jsdom giữ tiến trình sống mãi
       w.matchMedia ??= () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
       w.ResizeObserver ??= class { observe() {} unobserve() {} disconnect() {} };
       w.IntersectionObserver ??= class { observe() {} unobserve() {} disconnect() {} };
@@ -158,7 +162,6 @@ test('hydrate trong jsdom: không lệch HTML; tải xong thì khung làm bài h
         assert.equal(!!sau.querySelector('.cl-ws-actions'), !!c.full);
         if (!c.full) assert.match(sau.textContent, /Chưa tải được khung làm bài/);
       }
-      w.close();
     });
   }
 });

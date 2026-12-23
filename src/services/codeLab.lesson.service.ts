@@ -193,12 +193,13 @@ export async function commitLesson(
 }
 
 /** Public: full lesson for one module (empty block list when none). */
-export async function getModuleLesson(moduleId: number) {
+/** Bài giảng của một module. Track nháp ⇒ 404 cho người không phải admin/editor — cùng luật với track, đề, lời giải. */
+export async function getModuleLesson(moduleId: number, opts: { admin?: boolean } = {}) {
   const mod = await prisma.codeModule.findUnique({
     where: { id: moduleId },
-    select: { id: true, name: true, lessonBlocks: true, lessonModel: true, lessonGeneratedAt: true },
+    select: { id: true, name: true, lessonBlocks: true, lessonModel: true, lessonGeneratedAt: true, track: { select: { status: true } } },
   });
-  if (!mod) throw new NotFoundError('Module not found.');
+  if (!mod || (!opts.admin && mod.track.status !== 'PUBLISHED')) throw new NotFoundError('Module not found.');
   return {
     id: mod.id,
     name: mod.name,
@@ -278,8 +279,10 @@ understand part of it. You answer about THAT lesson.
  */
 export async function hoiBaiGiang(
   moduleId: number,
-  opts: { userId: number; question: string; muc?: string; history?: Array<{ role: 'user' | 'assistant'; content: string }> },
+  opts: { userId: number; admin?: boolean; question: string; muc?: string; history?: Array<{ role: 'user' | 'assistant'; content: string }> },
 ): Promise<{ answer: string }> {
+  const { track } = await prisma.codeModule.findUnique({ where: { id: moduleId }, select: { track: { select: { status: true } } } }) ?? {};
+  if (!track || (!opts.admin && track.status !== 'PUBLISHED')) throw new NotFoundError('Module not found.');
   const cauHoi = (opts.question || '').trim();
   if (!cauHoi) throw new BadRequestError('Bạn chưa nhập câu hỏi.');
   if (cauHoi.length > MAX_CAU_HOI) throw new BadRequestError('Câu hỏi dài quá, rút gọn giúp mình.');

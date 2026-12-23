@@ -40,6 +40,7 @@ import { LevelPill, ProgressRing, TechIcon, VerifiedBadge, parseVerified } from 
 import { ModuleLesson } from '@/components/code-lab/ModuleLesson';
 import { CourseBackLink } from '@/components/code-lab/CourseBackLink';
 import { SkillCoverage } from '@/components/code-lab/SkillCoverage';
+import TatCaLienKet from '@/components/common/TatCaLienKet';
 import { LabRoomBar } from '@/components/code-lab/LabRoomBar';
 import { LabRoomBeacon } from '@/components/code-lab/LabRoomBeacon';
 
@@ -478,13 +479,6 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
             <ArrowRight size={15} />
           </span>
         </Link>
-        {/* Danh sách đề của bài học — gập kín (bấm dòng trên thì trang bài học hiện đúng danh sách này). Để sẵn trong HTML cho
-            máy tìm kiếm đi tới từng đề. <a> thường, không phải <Link>: môn lớn có hơn 500 đề. */}
-        {!motDe && soDe > 0 && (
-          <ul hidden>
-            {sortEasyToHard(m.exercises || []).map((e) => <li key={e.id}><a href={`/code-lab/${slug}/${e.slug}`}>{e.title}</a></li>)}
-          </ul>
-        )}
       </li>
     );
   };
@@ -774,10 +768,9 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
                       </span>
                     )}
                   </button>
-                  {/* Chương gập vẫn nằm trong HTML (chỉ ẩn), để link của nó đọc được khi chưa chạy JavaScript. */}
-                  {(() => {
+                  {mo && (() => {
                     const ds = sapTheoDang(g.dong);
-                    return <ul className="cl-toc-list" hidden={!mo}>{ds.map((d, i) => renderDong(d, i, ds))}</ul>;
+                    return <ul className="cl-toc-list">{ds.map((d, i) => renderDong(d, i, ds))}</ul>;
                   })()}
                 </section>
               );
@@ -785,6 +778,13 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
           </div>
 
           <div className="mt-6"><SkillCoverage trackSlug={slug} /></div>
+          <TatCaLienKet
+            tieuDe={`Tất cả đề của môn (${total})`}
+            nhom={mucLuc.nhom.flatMap((g) => sapTheoDang(g.dong)).map((d) => ({
+              ten: d.module.name,
+              ds: sortEasyToHard(d.module.exercises || []).map((e) => ({ href: `/code-lab/${slug}/${e.slug}`, ten: e.title })),
+            }))}
+          />
         </>
       )}
 

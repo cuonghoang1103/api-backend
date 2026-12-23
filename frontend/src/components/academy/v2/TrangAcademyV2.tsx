@@ -24,6 +24,7 @@ import DanhSachKyV2 from './DanhSachKyV2';
 import KhoiNganhV2 from './KhoiNganhV2';
 import TimMonV2 from './TimMonV2';
 import s from './academyV2.module.css';
+import TatCaMon from './TatCaMon';
 import KhuNoiBatMon from '@/components/courses/noi-bat/KhuNoiBatMon';
 
 export interface TrangAcademyV2Props {
@@ -254,6 +255,7 @@ export default function TrangAcademyV2({
                 c={c}
               />
             </main>
+            <TatCaMon semesters={semesters} coursesBySemester={coursesBySemester} nn={nn} className="mt-12" />
           </>
         )}
       </div>

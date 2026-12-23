@@ -14,12 +14,18 @@ import { thuLaiNeuTam } from './loiTam';
  * a fresh client per call so request state never leaks between users
  * (the App-Router pattern).
  */
+/**
+ * Thời gian giữ dữ liệu không ai dùng. Trên MÁY CHỦ phải là Infinity: số hữu hạn là một setTimeout, và mỗi lượt dựng trang để lại
+ * một đồng hồ 30 phút giữ nguyên dữ liệu của lượt đó trong bộ nhớ (24/12/2026). Infinity ⇒ không hẹn giờ, xong lượt là được dọn.
+ */
+export const GIU_30_PHUT = typeof window === 'undefined' ? Infinity : 30 * 60_000;
+
 function makeClient(): QueryClient {
   return new QueryClient({
     defaultOptions: {
       queries: {
         staleTime: 5 * 60 * 1000,
-        gcTime: 30 * 60 * 1000,
+        gcTime: GIU_30_PHUT,
         retry: thuLaiNeuTam(2),
         refetchOnWindowFocus: false,
         refetchOnReconnect: true,

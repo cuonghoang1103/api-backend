@@ -329,6 +329,16 @@ declare module '@/components/courses/chuong-trinh/ChuongTrinhClient' {
 declare module '@/components/courses/chuong-trinh/chu' {
   export function docCheDo(v: string | undefined): string;
 }
+declare module '@/app/academy/TrangAcademyClient' {
+  import type { ComponentType } from 'react';
+  const Trang: ComponentType;
+  export default Trang;
+}
+declare module '@/app/academy/so-do-mon-hoc/SoDoMonHocClient' {
+  import type { ComponentType } from 'react';
+  const Trang: ComponentType;
+  export default Trang;
+}
 declare module '@/app/code-lab/[trackSlug]/TrangMonClient' {
   import type { ComponentType } from 'react';
   const Trang: ComponentType;

@@ -241,7 +241,7 @@ const TUYEN_KHAC: readonly TuyenWeb[] = [
      chứ không phải mã — chép sang đây là chép một bảng dữ liệu sẽ đổi theo
      chương trình đào tạo, rồi hai bản lệch nhau lúc nào không hay. */
   { mau: '/academy/tu-van-nganh', nap: () => import('@/app/academy/tu-van-nganh/page') },
-  { mau: '/academy/so-do-mon-hoc', nap: () => import('@/app/academy/so-do-mon-hoc/page') },
+  { mau: '/academy/so-do-mon-hoc', nap: () => import('@/app/academy/so-do-mon-hoc/SoDoMonHocClient') },
 
   /* ── Học viện + Courses: GIỐNG WEB 100% (08/11/2026) ──
      Người dùng: *"giao diện và bố cục giống trên web 100%… trên web đã update nhiều rồi mà trên app vẫn như
@@ -249,7 +249,8 @@ const TUYEN_KHAC: readonly TuyenWeb[] = [
      đọc ngoại tuyến của Học viện — người dùng chọn giống web (web là nơi nội dung được cập nhật).
      Courses: ba `page.tsx` là server component ⇒ dựng qua `trangKhoaHocApp.tsx`.
      `/academy/courses/*` là hai trang CHUYỂN HƯỚNG cũ của web (⇒ `/courses/*`) — giữ để link cũ không gãy. */
-  { mau: '/academy', nap: () => import('@/app/academy/page') },
+  /* page.tsx của /academy và sơ đồ môn là server component (24/12/2026) ⇒ nạp thẳng component client. */
+  { mau: '/academy', nap: () => import('@/app/academy/TrangAcademyClient') },
   { mau: '/academy/courses/:slug', nap: () => import('@/app/academy/courses/[slug]/page') },
   { mau: '/academy/courses/:slug/learn', nap: () => import('@/app/academy/courses/[slug]/learn/page') },
   { mau: '/courses', nap: () => import('./trangKhoaHocApp').then((m) => ({ default: m.KhoaHocDanhSach })) },

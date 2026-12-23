@@ -2,14 +2,11 @@
 
 import { useQuery, useQueries } from '@tanstack/react-query';
 import { academyApi } from '@/lib/api';
+import { academyKeys } from '@/lib/academyKeys';
+import { GIU_30_PHUT } from '@/lib/queryClient';
 import type { Course, Semester } from '@/types';
 
-export const academyKeys = {
-  all: ['academy'] as const,
-  semesters: () => [...academyKeys.all, 'semesters'] as const,
-  coursesBySemester: (semesterId: number) =>
-    [...academyKeys.all, 'semester', semesterId, 'courses'] as const,
-};
+export { academyKeys };
 
 /**
  * Fetch all semesters. staleTime: 5 minutes — semester list rarely changes,
@@ -23,7 +20,7 @@ export function useSemesters() {
       return (res.data.data || []) as Semester[];
     },
     staleTime: 5 * 60_000,
-    gcTime: 30 * 60_000,
+    gcTime: GIU_30_PHUT,
   });
 }
 
@@ -46,7 +43,7 @@ export function useCoursesBySemesters(semesters: Semester[]) {
       },
       enabled: semester.id > 0,
       staleTime: 5 * 60_000,
-      gcTime: 30 * 60_000,
+      gcTime: GIU_30_PHUT,
     })),
   });
 }

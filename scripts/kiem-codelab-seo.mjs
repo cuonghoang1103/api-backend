@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Kiểm Code Lab trên bản ĐANG CHẠY (24/12/2026): Google đọc được đề, địa chỉ bịa trả 404, không lộ lời giải. CHỈ ĐỌC, giãn cách
+ * Kiểm Code Lab trên bản ĐANG CHẠY (24/12/2026): Google đọc được đề, địa chỉ bịa trả 404, không lộ lời giải; kèm Academy + chân trang. CHỈ ĐỌC, giãn cách
  * 2,6 giây mỗi yêu cầu, thoát mã 1 nếu có điều hỏng.
  *
  *   node scripts/kiem-codelab-seo.mjs                          # https://cuongthai.com
@@ -77,6 +77,7 @@ for (const mon of ['python', 'fer202-practice']) {
   console.log(`\n/code-lab/${mon} — ${ma}, ${chu(boKhoi(than)).length} ký tự, ${bai.length} bài`);
   bao(ma === 200, 'mã 200'); bao(/<h1[\s>]/.test(than), 'có h1');
   bao(bai.length > 0 && thieu.length === 0, 'có <a href> tới mọi bài', thieu.length ? `thiếu ${thieu.length}, vd ${thieu[0].slug}` : '');
+  bao(/<details[^>]*><summary[^>]*>[\s\S]{0,600}?Tất cả đề của môn/.test(than), 'danh sách bài là mục mở được, không phải khối ẩn');
 }
 
 await kiemBai('c', 'anagram-checker-using-pointer-arithmetic', 'pointer arithmetic instead of array indexing');
@@ -84,6 +85,12 @@ await kiemBai('git', 'navigate-commit-history-and-restore-earlier-project-state'
 const sm = (await api('sitemap'))?.exercises ?? [];
 for (let i = 0; i < SO && sm.length; i++) { const x = sm[Math.floor(Math.random() * sm.length)]; await kiemBai(x.trackSlug, x.slug); }
 
-console.log('\nMenu'); const tr = await lay('/tu-dien-lenh/7z');
-bao(/<a [^>]*href="\/courses"/.test(tr.than), 'trang bất kỳ có <a href="/courses"> trong HTML gốc');
+for (const d of ['/academy', '/academy/so-do-mon-hoc', '/academy/so-do-mon-hoc?faculty=it&major=se&combo=react-nodejs']) {
+  const { ma, than } = await lay(d); const n = new Set([...than.matchAll(/href="\/courses\/([^"/]+)"/g)].map((m) => m[1])).size;
+  console.log(`\n${d} — ${ma}, ${chu(boKhoi(than)).length} ký tự, link tới ${n} môn`);
+  bao(ma === 200 && /<h1[\s>]/.test(than), 'có h1'); bao(chu(boKhoi(than)).length > 2000, 'có chữ'); bao(n > 300, 'có link tới các môn');
+}
+
+console.log('\nChân trang'); const tr = await lay('/courses/docker');
+bao(/<footer[\s\S]*<a [^>]*href="\/courses"[\s\S]*<\/footer>/.test(tr.than), 'HTML gốc của trang khoá có chân trang thật với <a href="/courses">');
 console.log(hong ? `\n✗ ${hong} điều hỏng` : '\n✓ Đạt hết'); process.exit(hong ? 1 : 0);

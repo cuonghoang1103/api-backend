@@ -722,9 +722,9 @@ router.post('/admin/ai/exercises/commit', authenticate, requireRole('ADMIN', 'ED
 });
 
 // ─── Module LESSON (NTU-style tutorial) ──────────────────────────
-// Public: full lesson for one module (fetched on demand, not in the tree).
-router.get('/modules/:id(\\d+)/lesson', async (req, res: Response<ApiResponse>, next) => {
-  try { res.json({ success: true, data: await getModuleLesson(parseInt(req.params.id)) }); } catch (e) { next(e); }
+// Public: full lesson for one module (fetched on demand, not in the tree). Track nháp: chỉ admin/editor.
+router.get('/modules/:id(\\d+)/lesson', optionalAuth, async (req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await getModuleLesson(parseInt(req.params.id), { admin: isEditor(req) }) }); } catch (e) { next(e); }
 });
 // Hỏi AI về CHÍNH bài giảng đang đọc. Cần đăng nhập (mỗi lượt tính vào hạn mức
 // AI của người hỏi), không cần Pro: đây là chỗ người học mắc ngay khi đọc, dựng
@@ -733,6 +733,7 @@ router.post('/modules/:id(\\d+)/lesson/ask', authenticate, async (req, res: Resp
   try {
     res.json({ success: true, data: await hoiBaiGiang(parseInt(req.params.id), {
       userId: req.user!.userId,
+      admin: isEditor(req),
       question: docCauHoi(req.body?.question),
       muc: req.body?.muc ? String(req.body.muc) : undefined,
       history: docLichSu(req.body?.history),

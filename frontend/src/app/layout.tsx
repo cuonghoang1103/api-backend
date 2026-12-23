@@ -55,7 +55,6 @@ import '@fontsource/jetbrains-mono/500.css'
 import '@fontsource-variable/fraunces/opsz.css'
 import dynamic from 'next/dynamic'
 import SiteNav from '@/components/layout/nav/SiteNav'
-import LienKetSan from '@/components/layout/nav/LienKetSan'
 import CartDrawer from '@/components/shop/CartDrawer'
 import { CART_ENABLED } from '@/lib/featureFlags'
 import AuthProvider from '@/components/providers/AuthProvider'
@@ -426,7 +425,7 @@ export default function RootLayout({
           <LocaleWrapper>
             <ServiceWorkerRegister />
             <AppBootSplash />
-            <ClientOnly fallback={<LienKetSan />}>
+            <ClientOnly>
               <SiteNav />
               {CART_ENABLED && <CartDrawer />}
             </ClientOnly>
@@ -438,9 +437,9 @@ export default function RootLayout({
               {children}
               {/* Trong <main> (không phải sau nó): phần đệm đáy của .app-main (thanh tab điện thoại, nút robot)
                   nằm DƯỚI chân trang ⇒ chân trang không bị thanh tab che. */}
-              <ClientOnly>
-                <ChanTrangWeb />
-              </ClientOnly>
+              {/* Dựng sẵn ở máy chủ (24/12/2026, trước bọc ClientOnly): menu trên chỉ có ở trình duyệt, nên đây là chỗ duy nhất
+                  HTML gốc có link thật, nhìn thấy được, tới /courses, /academy… */}
+              <ChanTrangWeb />
             </main>
 
             <ClientOnly>

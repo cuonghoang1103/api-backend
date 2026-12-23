@@ -1806,7 +1806,7 @@ const c1q = quiz('pfp191-1-quiz', 'Quiz 1 — Sessions 1–9: from hardware to i
   { id: 'q6',
     question: 'What does this print?|||Đoạn này in ra gì?',
     code: 'print("ab" * 2 + "c")\\nprint(type(7 / 1))', codeLang: 'python',
-    options: ['ababc then &lt;class \'float\'&gt;|||ababc rồi &lt;class \'float\'&gt;', 'abab c then &lt;class \'int\'&gt;|||abab c rồi &lt;class \'int\'&gt;', 'ab2c then &lt;class \'float\'&gt;|||ab2c rồi &lt;class \'float\'&gt;', 'Error: cannot multiply a string|||Lỗi: không nhân được chuỗi'],
+    options: ['ababc then <class \'float\'>|||ababc rồi <class \'float\'>', 'abab c then <class \'int\'>|||abab c rồi <class \'int\'>', 'ab2c then <class \'float\'>|||ab2c rồi <class \'float\'>', 'Error: cannot multiply a string|||Lỗi: không nhân được chuỗi'],
     correctIndex: 0, points: 1,
     explanation: 'On strings * repeats and + glues: "ab"*2 is "abab", then +"c" gives "ababc". And / always returns a float, so 7 / 1 is 7.0 of type float.|||Trên chuỗi thì * là lặp và + là dán: "ab"*2 ra "abab", cộng "c" ra "ababc". Và / luôn trả về float, nên 7 / 1 là 7.0 kiểu float.' },
   { id: 'q7',

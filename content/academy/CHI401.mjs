@@ -645,7 +645,7 @@ B: 是啊，随着科技发展，我们要不断学习，抓住机会。 Shì a,
 
 const b8q = quiz('chi401-quiz-8', 'Quiz 8 — Globalization & the future|||Quiz 8 — Toàn cầu hóa & tương lai', [
   { id: 'q1', question: '"全球化之所以重要，是因为它带来了机会" nghĩa là? / What does it mean?', options: ['toàn cầu hóa không quan trọng|||globalization is not important', 'sở dĩ toàn cầu hóa quan trọng là vì nó mang lại cơ hội|||the reason globalization matters is that it brings opportunities', 'nếu quan trọng thì có cơ hội|||if important, there are chances', 'cơ hội làm toàn cầu hóa quan trọng hơn|||chances make it more important'], correctIndex: 1, explanation: '之所以…是因为… nêu sự thật rồi nêu nguyên nhân: 之所以重要，是因为带来了机会.' },
-  { id: 'q2', question: '"随着科技的发展" nghĩa là? / What does it mean?', options: ['trước khi công nghệ phát triển|||before technology develops', 'cùng với sự phát triển của khoa học công nghệ|||as science &amp; technology develops', 'không cần công nghệ|||without technology', 'công nghệ ngừng phát triển|||technology stops developing'], correctIndex: 1, explanation: '随着 = cùng với, theo: 随着科技的发展，世界变化得越来越快.' },
+  { id: 'q2', question: '"随着科技的发展" nghĩa là? / What does it mean?', options: ['trước khi công nghệ phát triển|||before technology develops', 'cùng với sự phát triển của khoa học công nghệ|||as science & technology develops', 'không cần công nghệ|||without technology', 'công nghệ ngừng phát triển|||technology stops developing'], correctIndex: 1, explanation: '随着 = cùng với, theo: 随着科技的发展，世界变化得越来越快.' },
   { id: 'q3', question: '"趋势" (qūshì) nghĩa là? / What does 趋势 mean?', options: ['nguyên nhân|||cause', 'xu thế, xu hướng|||trend', 'cơ hội|||opportunity', 'cạnh tranh|||competition'], correctIndex: 1, explanation: '趋势 = xu thế: 全球化是不可避免的趋势.' },
 ]);
 

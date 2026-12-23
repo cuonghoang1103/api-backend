@@ -454,7 +454,7 @@ nào có một bài test so OUTPUT với ý định.
             correctIndex: 0, points: 1,
           },
           {
-            question: 'Uploading a file named <code>clip.mp4";id;#</code> executes commands on your server. Root cause and fix?|||Upload một file tên <code>clip.mp4";id;#</code> thực thi lệnh trên server bạn. Nguyên nhân gốc và cách vá?',
+            question: 'Uploading a file named `clip.mp4";id;#` executes commands on your server. Root cause and fix?|||Upload một file tên `clip.mp4";id;#` thực thi lệnh trên server bạn. Nguyên nhân gốc và cách vá?',
             options: [
               'A shell string was built with path.extname(originalName) and run through exec(). A slash-free name survives extname intact, closes the quoted argument, and runs arbitrary commands. Fix with execFile/spawn and an argv array so no shell exists — quoting is never the fix. Better still, never derive a filesystem path from a user filename; use randomUUID().|||Một chuỗi shell được dựng bằng path.extname(originalName) rồi chạy qua exec(). Một cái tên không có dấu gạch chéo sống sót nguyên qua extname, đóng tham số có nháy, và chạy lệnh tuỳ ý. Hãy vá bằng execFile/spawn với mảng argv để không tồn tại shell — đặt nháy không bao giờ là cách vá. Tốt hơn nữa, đừng bao giờ suy một đường dẫn từ tên file người dùng; hãy dùng randomUUID().',
               'Add more shell escaping around the path|||Thêm escaping shell quanh đường dẫn',

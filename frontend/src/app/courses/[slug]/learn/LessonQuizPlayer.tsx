@@ -20,13 +20,13 @@ function unescapeText(s: string): string {
   return (s || '').replace(/\\r\\n/g, '\n').replace(/\\n/g, '\n').replace(/\\t/g, '  ');
 }
 
-/** Chữ của đề: đoạn giữa hai dấu ` là mã. Dấu ` lẻ thì giữ nguyên. */
+/** Chữ của đề: đoạn giữa hai dấu ` là mã; mã có sẵn dấu ` thì bọc bằng hai dấu `` (như Markdown). Dấu ` lẻ thì giữ nguyên. */
 function ChuCoMa({ chu }: { chu: string }) {
   return (
     <>
-      {chu.split(/(`[^`\n]+`)/).map((d, i) =>
+      {chu.split(/(``[^\n]+?``|`[^`\n]+`)/).map((d, i) =>
         d.length > 2 && d.startsWith('`') && d.endsWith('`')
-          ? <code key={i} className="rounded border border-darkborder bg-darkbg px-1 py-0.5 font-mono text-[0.9em] text-text-primary [overflow-wrap:anywhere]">{d.slice(1, -1)}</code>
+          ? <code key={i} className="rounded border border-darkborder bg-darkbg px-1 py-0.5 font-mono text-[0.9em] text-text-primary [overflow-wrap:anywhere]">{d.startsWith('``') ? d.slice(2, -2).trim() : d.slice(1, -1)}</code>
           : <Fragment key={i}>{d}</Fragment>)}
     </>
   );

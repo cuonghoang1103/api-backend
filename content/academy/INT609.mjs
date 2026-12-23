@@ -665,8 +665,8 @@ Chunk    *—* ChatMessage  : một câu trả lời trích dẫn các chunk đ�
                 question: 'Which column and operator make semantic search possible in Postgres with pgvector?|||Cột và toán tử nào khiến tìm kiếm ngữ nghĩa khả thi trong Postgres với pgvector?',
                 options: [
                   'A TEXT column and LIKE|||Cột TEXT và LIKE',
-                  'A vector(1536) column and the cosine-distance operator &lt;=&gt;|||Cột vector(1536) và toán tử khoảng cách cosine &lt;=&gt;',
-                  'A JSON column and -&gt;&gt;|||Cột JSON và -&gt;&gt;',
+                  'A vector(1536) column and the cosine-distance operator <=>|||Cột vector(1536) và toán tử khoảng cách cosine <=>',
+                  'A JSON column and ->>|||Cột JSON và ->>',
                   'An INT column and BETWEEN|||Cột INT và BETWEEN',
                 ], correctIndex: 1,
               },
@@ -1769,8 +1769,8 @@ CREATE EXTENSION IF NOT EXISTS vector;   <span class="tok-comment"># phải tồ
                 "question": "Which column and operator make semantic search possible in Postgres with pgvector?|||Cột và toán tử nào khiến tìm kiếm ngữ nghĩa khả thi trong Postgres với pgvector?",
                 "options": [
                   "A TEXT column and LIKE|||Cột TEXT và LIKE",
-                  "A vector(1536) column and the cosine-distance operator &lt;=&gt;|||Cột vector(1536) và toán tử khoảng cách cosine &lt;=&gt;",
-                  "A JSON column and -&gt;&gt;|||Cột JSON và -&gt;&gt;",
+                  "A vector(1536) column and the cosine-distance operator <=>|||Cột vector(1536) và toán tử khoảng cách cosine <=>",
+                  "A JSON column and ->>|||Cột JSON và ->>",
                   "An INT column and BETWEEN|||Cột INT và BETWEEN"
                 ],
                 "correctIndex": 1

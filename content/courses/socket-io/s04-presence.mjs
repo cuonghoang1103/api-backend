@@ -2229,9 +2229,9 @@ process.exit(0);</code></pre>
         timeLimitSeconds: 600,
         questions: [
           {
-            question: 'Why does naive <code>io.emit(&quot;presence:update&quot;)</code> lead to O(N²) cost during deploy?|||Vì sao <code>io.emit(&quot;presence:update&quot;)</code> ngây thơ dẫn đến cost O(N²) khi deploy?',
+            question: 'Why does naive `io.emit("presence:update")` lead to O(N²) cost during deploy?|||Vì sao `io.emit("presence:update")` ngây thơ dẫn đến cost O(N²) khi deploy?',
             options: [
-              'Because during deploy, all N users disconnect + reconnect roughly simultaneously — each of the 2N events is broadcast to N sockets = 2N² packets in a few seconds, at N=10.000 that\'s 200M packets|||Vì khi deploy, cả N user disconnect + reconnect gần như đồng thời — mỗi trong 2N events broadcast đến N sockets = 2N² packets trong vài giây, ở N=10.000 là 200M packets',
+              'Because during deploy, all N users disconnect + reconnect roughly simultaneously — each of the 2N events is broadcast to N sockets = 2N² packets in a few seconds, at N=10,000 that\'s 200M packets|||Vì khi deploy, cả N user disconnect + reconnect gần như đồng thời — mỗi trong 2N events broadcast đến N sockets = 2N² packets trong vài giây, ở N=10.000 là 200M packets',
               'Because JSON.stringify is O(N)|||Vì JSON.stringify là O(N)',
               'Because socket.io uses recursion|||Vì socket.io dùng recursion',
               'Because Node.js is single-threaded|||Vì Node.js là single-threaded',
@@ -2240,7 +2240,7 @@ process.exit(0);</code></pre>
             points: 1,
           },
           {
-            question: 'What is <code>audience</code> in this repo\'s <code>emitPresenceTo(audience)</code>?|||<code>audience</code> trong <code>emitPresenceTo(audience)</code> của kho này là gì?',
+            question: 'What is `audience` in this repo\'s `emitPresenceTo(audience)`?|||`audience` trong `emitPresenceTo(audience)` của kho này là gì?',
             options: [
               'The union of user\'s friends and thread peers — the only users whose UI actually renders this user\'s presence. Cached in Redis 5min, invalidated on friend/thread changes|||Hợp của friends của user và thread peers — chỉ user nào UI thật sự render presence của user này. Cache Redis 5 phút, invalidate khi friend/thread đổi',
               'All online users|||Mọi user online',
@@ -2253,7 +2253,7 @@ process.exit(0);</code></pre>
           {
             question: 'User has 3 tabs open, closes 1. What should happen to their presence?|||User có 3 tab mở, đóng 1. Presence của họ thế nào?',
             options: [
-              'Nothing — still online. This requires reference counting: <code>Map&lt;userId, Set&lt;socketId&gt;&gt;</code>, emit offline only when the Set becomes empty|||Không gì — vẫn online. Cái này cần reference counting: <code>Map&lt;userId, Set&lt;socketId&gt;&gt;</code>, emit offline chỉ khi Set về rỗng',
+              'Nothing — still online. This requires reference counting: `Map<userId, Set<socketId>>`, emit offline only when the Set becomes empty|||Không gì — vẫn online. Cái này cần reference counting: `Map<userId, Set<socketId>>`, emit offline chỉ khi Set về rỗng',
               'Immediately offline — reset UI|||Ngay lập tức offline — reset UI',
               'Flicker between online and offline|||Nhấp nháy giữa online và offline',
               'Depends on which tab was primary|||Phụ thuộc tab nào là primary',
@@ -2275,7 +2275,7 @@ process.exit(0);</code></pre>
           {
             question: 'What is the difference between DELIVERED and READ in read receipts?|||Khác biệt giữa DELIVERED và READ trong read receipts?',
             options: [
-              'DELIVERED = client received the packet (double tick). READ = user actually viewed it (blue tick, needs IntersectionObserver + tab visible). Merging them shows &quot;seen&quot; even when user hasn\'t opened the tab|||DELIVERED = client nhận packet (tick đôi). READ = user thật sự xem (tick xanh, cần IntersectionObserver + tab visible). Gộp lại hiện &quot;đã xem&quot; ngay cả khi user chưa mở tab',
+              'DELIVERED = client received the packet (double tick). READ = user actually viewed it (blue tick, needs IntersectionObserver + tab visible). Merging them shows "seen" even when user hasn\'t opened the tab|||DELIVERED = client nhận packet (tick đôi). READ = user thật sự xem (tick xanh, cần IntersectionObserver + tab visible). Gộp lại hiện "đã xem" ngay cả khi user chưa mở tab',
               'They are the same thing|||Chúng là cùng một thứ',
               'DELIVERED is optional, READ is required|||DELIVERED optional, READ bắt buộc',
               'DELIVERED is client-side, READ is server-side|||DELIVERED phía client, READ phía server',

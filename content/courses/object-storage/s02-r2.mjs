@@ -898,9 +898,9 @@ $ grep -nE "const loi = res.Errors|deleteObjects: \\$\\{loi.length\\}" src/confi
             correctIndex: 0, points: 1,
           },
           {
-            question: 'Setting <code>region: &quot;us-east-1&quot;</code> when initializing R2 S3Client. Result?|||Set <code>region: &quot;us-east-1&quot;</code> khi init R2 S3Client. Kết quả?',
+            question: 'Setting `region: "us-east-1"` when initializing R2 S3Client. Result?|||Set `region: "us-east-1"` khi init R2 S3Client. Kết quả?',
             options: [
-              'Works — R2 docs make an empty region and us-east-1 aliases of <code>auto</code>. Convention is <code>region: &quot;auto&quot;</code>; only a MISSING region fails (SDK: Region is missing)|||Chạy được — tài liệu R2 coi region rỗng và us-east-1 là bí danh của <code>auto</code>. Quy ước là <code>region: &quot;auto&quot;</code>; chỉ THIẾU region mới lỗi (SDK: Region is missing)',
+              'Works — R2 docs make an empty region and us-east-1 aliases of `auto`. Convention is `region: "auto"`; only a MISSING region fails (SDK: Region is missing)|||Chạy được — tài liệu R2 coi region rỗng và us-east-1 là bí danh của `auto`. Quy ước là `region: "auto"`; chỉ THIẾU region mới lỗi (SDK: Region is missing)',
               'Error — invalid R2 region|||Error — invalid R2 region',
               'Bucket created in us-east-1|||Bucket tạo ở us-east-1',
               'Extra latency|||Latency thêm',

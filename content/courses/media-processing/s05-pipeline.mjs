@@ -1208,9 +1208,9 @@ là sai — hãy truyền -threads tường minh và đặt bằng số nhân ÷
         timeLimitSeconds: 400,
         questions: [
           {
-            question: 'A new route calls <code>sharp()</code> and <code>provider.put()</code> directly instead of <code>uploadImage()</code>. What breaks — and only on that route?|||Một route mới gọi thẳng <code>sharp()</code> và <code>provider.put()</code> thay vì <code>uploadImage()</code>. Cái gì hỏng — và chỉ hỏng trên route đó?',
+            question: 'A new route calls `sharp()` and `provider.put()` directly instead of `uploadImage()`. What breaks — and only on that route?|||Một route mới gọi thẳng `sharp()` và `provider.put()` thay vì `uploadImage()`. Cái gì hỏng — và chỉ hỏng trên route đó?',
             options: [
-              'The pixel budget and concurrency gate (so the decompression bomb works again), EXIF rotation, the SVG rejection, the u&lt;id&gt; ownership segment, and the output-format key rule. Each is a bug that exists only on the bypassing route, which is what makes them hard to find — the feature works everywhere you tested. Enforce with a CI grep, not a review convention.|||Ngân sách pixel và cổng concurrency (nên decompression bomb chạy lại được), xoay EXIF, việc từ chối SVG, đoạn quyền sở hữu u&lt;id&gt;, và luật key theo format output. Mỗi cái là một bug chỉ tồn tại trên route đi vòng, đó là điều khiến chúng khó tìm — tính năng chạy tốt ở mọi chỗ bạn đã thử. Hãy thi hành bằng grep trong CI, không phải bằng quy ước review.',
+              'The pixel budget and concurrency gate (so the decompression bomb works again), EXIF rotation, the SVG rejection, the u<id> ownership segment, and the output-format key rule. Each is a bug that exists only on the bypassing route, which is what makes them hard to find — the feature works everywhere you tested. Enforce with a CI grep, not a review convention.|||Ngân sách pixel và cổng concurrency (nên decompression bomb chạy lại được), xoay EXIF, việc từ chối SVG, đoạn quyền sở hữu u<id>, và luật key theo format output. Mỗi cái là một bug chỉ tồn tại trên route đi vòng, đó là điều khiến chúng khó tìm — tính năng chạy tốt ở mọi chỗ bạn đã thử. Hãy thi hành bằng grep trong CI, không phải bằng quy ước review.',
               'Nothing — Sharp applies its own defaults|||Không gì — Sharp tự áp mặc định của nó',
               'Only the logging line is lost|||Chỉ mất dòng log',
               'The route will fail to compile|||Route sẽ không biên dịch được',
@@ -1218,7 +1218,7 @@ là sai — hãy truyền -threads tường minh và đặt bằng số nhân ÷
             correctIndex: 0, points: 1,
           },
           {
-            question: 'Why does <code>buildKey()</code> throw away the user\'s original filename and keep only the extension?|||Vì sao <code>buildKey()</code> vứt bỏ tên file gốc của người dùng và chỉ giữ extension?',
+            question: 'Why does `buildKey()` throw away the user\'s original filename and keep only the extension?|||Vì sao `buildKey()` vứt bỏ tên file gốc của người dùng và chỉ giữ extension?',
             options: [
               'Four reasons: no shell/path metacharacters ever reach a key (the Chapter 3 injection travelled exactly that path), no NFC-vs-NFD unicode lookup problems, no information disclosure through public URLs, and no collisions between users uploading "avatar.png". Store the original name in a DB column and apply it at download time via Content-Disposition with the RFC 5987 filename*=UTF-8\'\' form.|||Bốn lý do: không ký tự đặc biệt shell/đường dẫn nào chạm tới key (vụ injection Chương 3 đi đúng con đường đó), không có vấn đề tra cứu unicode NFC-vs-NFD, không rò rỉ thông tin qua URL công khai, và không đụng độ giữa những người cùng upload "avatar.png". Lưu tên gốc vào một cột DB và áp lúc tải xuống qua Content-Disposition với dạng RFC 5987 filename*=UTF-8\'\'.',
               'Only to keep keys short|||Chỉ để key ngắn gọn',
@@ -1228,7 +1228,7 @@ là sai — hãy truyền -threads tường minh và đặt bằng số nhân ÷
             correctIndex: 0, points: 1,
           },
           {
-            question: 'A transcode worker calls <code>buildKey()</code> to name its output variants. The queue redelivers the job. What happens?|||Một worker transcode gọi <code>buildKey()</code> để đặt tên cho variant output. Hàng đợi giao lại job đó. Chuyện gì xảy ra?',
+            question: 'A transcode worker calls `buildKey()` to name its output variants. The queue redelivers the job. What happens?|||Một worker transcode gọi `buildKey()` để đặt tên cho variant output. Hàng đợi giao lại job đó. Chuyện gì xảy ra?',
             options: [
               'buildKey() embeds Date.now() and random bytes, so the retry writes a SECOND complete set of variants under fresh keys. The DB points at the newest set; the first set becomes orphans no cleanup job knows about. Derive worker output keys deterministically from the input key so a retry overwrites rather than duplicates.|||buildKey() nhúng Date.now() và byte ngẫu nhiên, nên lần retry ghi ra nguyên một bộ variant THỨ HAI dưới key mới. DB trỏ vào bộ mới nhất; bộ đầu thành mồ côi mà không job dọn dẹp nào biết. Hãy suy key output của worker một cách tất định từ key input để lần retry ghi đè chứ không nhân đôi.',
               'Nothing — the queue guarantees exactly-once delivery|||Không gì — hàng đợi bảo đảm giao đúng một lần',

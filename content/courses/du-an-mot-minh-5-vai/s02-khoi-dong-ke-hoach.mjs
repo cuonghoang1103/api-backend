@@ -13,7 +13,7 @@ import B7 from './s02/b7-lab.mjs';
 
 const QUIZ2 = [
   Q('dm5-2-q1',
-    'What is the main lesson of the $170M FBI Virtual Case File failure (DOJ OIG 05-07 &amp; IEEE Spectrum, 2005) for a PM wearing hat C1 at project kickoff?|||Bài học chính từ thất bại 170 triệu USD của dự án FBI Virtual Case File (DOJ OIG 05-07 &amp; IEEE Spectrum, 2005) dành cho PM đội mũ C1 lúc khởi động là gì?',
+    'What is the main lesson of the $170M FBI Virtual Case File failure (DOJ OIG 05-07 & IEEE Spectrum, 2005) for a PM wearing hat C1 at project kickoff?|||Bài học chính từ thất bại 170 triệu USD của dự án FBI Virtual Case File (DOJ OIG 05-07 & IEEE Spectrum, 2005) dành cho PM đội mũ C1 lúc khởi động là gì?',
     [
       'Government projects should never use web browsers|||Các dự án chính phủ không bao giờ nên dùng trình duyệt web',
       'Without a locked Project Charter, MoSCoW ceiling (≤ 60% Must-have effort hours), and formal change control, uncontrolled scope creep burns through the entire schedule and budget before delivery|||Thiếu Project Charter đã khoá, trần MoSCoW (≤ 60% giờ ước Must-have) và kiểm soát thay đổi chính thức, tình trạng phình phạm vi sẽ đốt sạch lịch và ngân sách trước khi bàn giao được sản phẩm',
@@ -38,7 +38,7 @@ const QUIZ2 = [
     'Which WBS structure obeys BOTH the PMI 100% Rule AND SWP391 Vertical-Slice grading?|||Cấu trúc WBS nào tuân thủ ĐỒNG THỜI cả Quy tắc 100% của PMI lẫn luật chấm Miền dọc của SWP391?',
     [
       'Level 1 = "Code Backend" / "Code Frontend" / "Write Docs" with no Non-UI jobs or reports listed|||Cấp 1 = "Code Backend" / "Code Frontend" / "Viết tài liệu", bỏ qua job chạy ngầm và báo cáo',
-      'Level 1 = Workflows/Epics + Governance/Docs Epic; Level 2 = concrete UI Screens &amp; Non-UI Reqs (1 LOC owner each, exact SRS names); Level 3 = 5 role sub-tasks per Req with independent PR review|||Cấp 1 = Luồng nghiệp vụ/Epic + Epic Quản trị/Hồ sơ; Cấp 2 = Màn hình UI &amp; Req Non-UI cụ thể (mỗi Req 1 chủ LOC, khớp tên SRS); Cấp 3 = 5 việc con theo vai cho mỗi Req có review PR độc lập',
+      'Level 1 = Workflows/Epics + Governance/Docs Epic; Level 2 = concrete UI Screens & Non-UI Reqs (1 LOC owner each, exact SRS names); Level 3 = 5 role sub-tasks per Req with independent PR review|||Cấp 1 = Luồng nghiệp vụ/Epic + Epic Quản trị/Hồ sơ; Cấp 2 = Màn hình UI & Req Non-UI cụ thể (mỗi Req 1 chủ LOC, khớp tên SRS); Cấp 3 = 5 việc con theo vai cho mỗi Req có review PR độc lập',
       'Splitting S22 Create Reservation in half so two people share its LOC|||Cắt đôi màn S22 Create Reservation để hai người chia nhau điểm LOC',
       'Putting only UI screens in WBS and doing SRS, Testing, and CI "off the board" on weekends|||Chỉ đưa màn hình UI vào WBS còn SRS, Kiểm thử và CI tự làm "ngoài bảng" vào cuối tuần',
     ],
@@ -46,7 +46,7 @@ const QUIZ2 = [
     'A deliverable-oriented WBS covers 100% of in-scope work (screens, Non-UI jobs N1–N6, docs, CI, tests) and assigns each Req vertically to one LOC owner under the Single-Name Rule, with independent cross-hat review. Lesson 2.2.|||WBS hướng sản phẩm bàn giao phủ đủ 100% việc trong phạm vi (màn hình, job Non-UI N1–N6, hồ sơ, CI, test) và giao dọc từng Req cho một chủ LOC theo Luật Một Tên Duy Nhất, kèm review chéo độc lập. Bài 2.2.'),
 
   Q('dm5-2-q4',
-    'Why is attaching a real CT Work ticket ID (e.g., LF-22) to every Git branch and commit a strong change-management &amp; audit habit aligned with ISO/IEC 27001?|||Vì sao gắn mã thẻ CT Work thật (vd LF-22) vào mọi nhánh và commit Git lại là thói quen kiểm soát thay đổi &amp; kiểm toán tốt phù hợp ISO/IEC 27001?',
+    'Why is attaching a real CT Work ticket ID (e.g., LF-22) to every Git branch and commit a strong change-management & audit habit aligned with ISO/IEC 27001?|||Vì sao gắn mã thẻ CT Work thật (vd LF-22) vào mọi nhánh và commit Git lại là thói quen kiểm soát thay đổi & kiểm toán tốt phù hợp ISO/IEC 27001?',
     [
       'Because Git refuses to commit without numbers in the message|||Vì Git không cho commit nếu thiếu số trong thông điệp',
       'It is a widely adopted way to demonstrate a formal change-control process (ISO/IEC 27001 A.8.32), linking sampled production edits to an approved WBS ticket and independent review to block untracked "orphan commits"|||Đây là cách phổ biến để chứng minh quy trình kiểm soát thay đổi chính thức (ISO/IEC 27001 A.8.32), nối các thay đổi được lấy mẫu về thẻ WBS đã duyệt kèm review độc lập và chặn "commit mồ côi"',
@@ -82,7 +82,7 @@ const QUIZ2 = [
     'In a RAID Log, your lecturer has NOT yet confirmed whether PostgreSQL is allowed instead of MySQL, and meanwhile your Week-11 feedback says "Email Service is missing from the Student UC diagram." How should you classify those two items?|||Trong sổ RAID, giảng viên CHƯA xác nhận có cho dùng PostgreSQL thay MySQL hay không, còn trong góp ý Tuần 11 thầy ghi "Thiếu Email Service trong sơ đồ UC Student." Bạn phân loại hai mục này thế nào?',
     [
       'Both are Defects|||Cả hai đều là Defect',
-      'PostgreSQL approval is an unverified Assumption (and Dependency on lecturer Q&amp;A #1, with a MySQL Plan B); the lecturer\'s missing-actor feedback is an active Issue (and Review Defect) needing an Owner &amp; Due Date|||Việc được duyệt PostgreSQL là một Giả định (Assumption) chưa kiểm chứng (kèm Phụ thuộc Q&amp;A #1 với thầy, có Plan B MySQL); còn góp ý thiếu actor của thầy là một Vấn đề (Issue) đang diễn ra (kèm Review Defect) cần Owner &amp; Hạn xử lý',
+      'PostgreSQL approval is an unverified Assumption (and Dependency on lecturer Q&A #1, with a MySQL Plan B); the lecturer\'s missing-actor feedback is an active Issue (and Review Defect) needing an Owner & Due Date|||Việc được duyệt PostgreSQL là một Giả định (Assumption) chưa kiểm chứng (kèm Phụ thuộc Q&A #1 với thầy, có Plan B MySQL); còn góp ý thiếu actor của thầy là một Vấn đề (Issue) đang diễn ra (kèm Review Defect) cần Owner & Hạn xử lý',
       'Both are Risks that you can ignore until Week 10|||Cả hai đều là Rủi ro có thể mặc kệ tới Tuần 10',
       'PostgreSQL approval is an Exclusion; the lecturer feedback is an Assumption|||Duyệt PostgreSQL là Exclusion; góp ý thầy là Assumption',
     ],
@@ -90,26 +90,26 @@ const QUIZ2 = [
     'Separating Risks (future), Assumptions (unverified beliefs), Issues (active problems right now), and Dependencies (waiting on external approval) keeps RAID sharp and actionable — avoiding TSB Bank 2018-style blind spots. Lesson 2.4.|||Tách rạch ròi Risk (tương lai), Assumption (giả định chưa kiểm), Issue (vấn đề đang xảy ra) và Dependency (chờ bên ngoài) giữ cho sổ RAID sắc nét và hành động được — tránh điểm mù kiểu TSB Bank 2018. Bài 2.4.'),
 
   Q('dm5-2-q8',
-    'On Wednesday of Week 5, you realize a nasty bug + midterm exam will push your Iteration-2 Critical Path back by 2 days. Following the Communication &amp; Escalation Ladder (Lesson 2.5), what should you do?|||Vào thứ Tư Tuần 5, bạn nhận ra một bug nặng + lịch thi giữa kỳ sẽ làm Đường găng Iteration 2 trễ 2 ngày. Theo Thang Leo thang Truyền thông (Bài 2.5), bạn nên làm gì?',
+    'On Wednesday of Week 5, you realize a nasty bug + midterm exam will push your Iteration-2 Critical Path back by 2 days. Following the Communication & Escalation Ladder (Lesson 2.5), what should you do?|||Vào thứ Tư Tuần 5, bạn nhận ra một bug nặng + lịch thi giữa kỳ sẽ làm Đường găng Iteration 2 trễ 2 ngày. Theo Thang Leo thang Truyền thông (Bài 2.5), bạn nên làm gì?',
     [
       'Stay silent and hope to pull three all-nighters before Sunday so the lecturer never finds out|||Im lặng và hy vọng thức trắng ba đêm trước Chủ nhật để thầy không biết',
       'Send the lecturer a 1-line chat: "Teacher I am stuck, please help" with no options|||Nhắn thầy một dòng: "Thầy ơi em kẹt rồi, thầy giúp em với" không kèm phương án nào',
-      'Escalate early (Amber/Red) in writing using Situation → Impact → 2 Concrete Options → Recommendation (e.g., keep S22 booking at Quality L2 and defer Could-have S47 to Iter 3), then log the approved decision in Q&amp;A/Changes|||Báo sớm (Vàng/Đỏ) bằng văn bản theo khung Tình huống → Tác động → 2 Phương án cụ thể → Đề xuất (vd giữ S22 đặt lịch đạt Quality L2 và dời S47 Could-have sang Iter 3), rồi ghi quyết định đã duyệt vào Q&amp;A/Changes',
+      'Escalate early (Amber/Red) in writing using Situation → Impact → 2 Concrete Options → Recommendation (e.g., keep S22 booking at Quality L2 and defer Could-have S47 to Iter 3), then log the approved decision in Q&A/Changes|||Báo sớm (Vàng/Đỏ) bằng văn bản theo khung Tình huống → Tác động → 2 Phương án cụ thể → Đề xuất (vd giữ S22 đặt lịch đạt Quality L2 và dời S47 Could-have sang Iter 3), rồi ghi quyết định đã duyệt vào Q&A/Changes',
       'Delete the broken test cases so the board looks Green|||Xoá bớt các test case đang lỗi để bảng trông màu Xanh',
     ],
     2,
-    'The No-Surprises Rule &amp; Hourensou mean surfacing risks early with structured trade-off options — never hiding delays or dumping raw problems upward. Lesson 2.5.|||Luật Không bất ngờ &amp; Hourensou đòi hỏi báo sớm kèm phương án đánh đổi có cấu trúc — không giấu trễ và cũng không đẩy vấn đề thô lên trên. Bài 2.5.'),
+    'The No-Surprises Rule & Hourensou mean surfacing risks early with structured trade-off options — never hiding delays or dumping raw problems upward. Lesson 2.5.|||Luật Không bất ngờ & Hourensou đòi hỏi báo sớm kèm phương án đánh đổi có cấu trúc — không giấu trễ và cũng không đẩy vấn đề thô lên trên. Bài 2.5.'),
 
   Q('dm5-2-q9',
     'What is the right build order between Report 2 Project Tracking (Excel) and Report 2 Project Management Plan (Word), and what are two real template traps you must fix in the Excel workbook?|||Thứ tự dựng đúng giữa Report 2 Project Tracking (Excel) và Report 2 Project Management Plan (Word) là gì, và hai cái bẫy kỹ thuật thật nào bạn phải sửa trong file Excel mẫu?',
     [
       'Write PMP Word first, then invent Excel numbers later; leave #REF! cells untouched so the template stays original|||Viết PMP Word trước rồi bịa số Excel sau; giữ nguyên các ô #REF! để file giống hệt mẫu',
-      'Build Project Tracking (Excel) FIRST so Scope &amp; WBS feed PMP §1.1 identically; fix (1) clear mistaken Status Data Validation on Scope col G (Actual Effort) so it holds numbers, and (2) repair broken #REF!/#N/A COUNTIF/SUMIF summary formulas on WBS|||Dựng Project Tracking (Excel) TRƯỚC để Scope &amp; WBS đổ số khớp 100% sang PMP §1.1; sửa (1) xoá Data Validation bị áp nhầm ở cột G Actual Effort sheet Scope để nhập số, và (2) sửa công thức tổng COUNTIF/SUMIF đang lỗi #REF!/#N/A ở đầu sheet WBS',
-      'Delete the Q&amp;A and Issues sheets to make the Excel file shorter|||Xoá bớt sheet Q&amp;A và Issues cho file Excel gọn hơn',
+      'Build Project Tracking (Excel) FIRST so Scope & WBS feed PMP §1.1 identically; fix (1) clear mistaken Status Data Validation on Scope col G (Actual Effort) so it holds numbers, and (2) repair broken #REF!/#N/A COUNTIF/SUMIF summary formulas on WBS|||Dựng Project Tracking (Excel) TRƯỚC để Scope & WBS đổ số khớp 100% sang PMP §1.1; sửa (1) xoá Data Validation bị áp nhầm ở cột G Actual Effort sheet Scope để nhập số, và (2) sửa công thức tổng COUNTIF/SUMIF đang lỗi #REF!/#N/A ở đầu sheet WBS',
+      'Delete the Q&A and Issues sheets to make the Excel file shorter|||Xoá bớt sheet Q&A và Issues cho file Excel gọn hơn',
       'Type "Completed" into Actual Effort and keep 5 fake student names in RACI|||Gõ chữ "Completed" vào cột Actual Effort và giữ 5 tên sinh viên giả trong RACI',
     ],
     1,
-    'Excel Tracking is the numerical source of truth for PMP §1.1 &amp; §1.2; clearing Scope col G validation and repairing WBS #REF! summary cells eliminates two of the most common submission bugs. Lesson 2.6.|||Excel Tracking là nguồn số liệu chuẩn cho PMP §1.1 &amp; §1.2; xoá Data Validation lỗi ở cột G Scope và sửa ô tổng #REF! của WBS loại bỏ hai lỗi kỹ thuật phổ biến nhất khi nộp bài. Bài 2.6.'),
+    'Excel Tracking is the numerical source of truth for PMP §1.1 & §1.2; clearing Scope col G validation and repairing WBS #REF! summary cells eliminates two of the most common submission bugs. Lesson 2.6.|||Excel Tracking là nguồn số liệu chuẩn cho PMP §1.1 & §1.2; xoá Data Validation lỗi ở cột G Scope và sửa ô tổng #REF! của WBS loại bỏ hai lỗi kỹ thuật phổ biến nhất khi nộp bài. Bài 2.6.'),
 
   Q('dm5-2-q10',
     'Before exporting Report 1 and Report 2 to PDF for submission, what should hat C5 (QA) run to prevent template contamination and hidden PII/metadata leaks?|||Trước khi xuất Report 1 và Report 2 sang PDF để nộp, mũ C5 (QA) cần chạy kiểm tra gì để chặn nhiễm bẩn tệp mẫu và rò rỉ PII/siêu dữ liệu ẩn?',
@@ -120,7 +120,7 @@ const QUIZ2 = [
       'Skip Record of Changes until Report 7 in Week 20|||Bỏ trống Record of Changes tới tận Report 7 ở Tuần 20',
     ],
     1,
-    'A 10-minute C5 Red-Pen + Document Inspector pass catches leftover sample text, broken TOCs, formula drift, and hidden metadata before your lecturer ever sees the file. Lesson 2.6 &amp; Lab 2.7.|||10 phút soát Bút đỏ + Document Inspector dưới mũ C5 bắt sạch chữ mẫu cũ, mục lục lệch trang, sai công thức và siêu dữ liệu ẩn trước khi giảng viên mở file. Bài 2.6 &amp; Lab 2.7.'),
+    'A 10-minute C5 Red-Pen + Document Inspector pass catches leftover sample text, broken TOCs, formula drift, and hidden metadata before your lecturer ever sees the file. Lesson 2.6 & Lab 2.7.|||10 phút soát Bút đỏ + Document Inspector dưới mũ C5 bắt sạch chữ mẫu cũ, mục lục lệch trang, sai công thức và siêu dữ liệu ẩn trước khi giảng viên mở file. Bài 2.6 & Lab 2.7.'),
 ];
 
 export default {

@@ -97,7 +97,7 @@ Phép đếm (kết quả đồng khả năng):
 
 const c1q = quiz('ipy111-quiz-1', 'Quiz 1 — Sample space & events|||Quiz 1 — Không gian mẫu & biến cố', [
   { id: 'q1', question: 'The sample space of an experiment is?|||Không gian mẫu của một phép thử là?', options: ['One favorable outcome|||Một kết quả thuận lợi', 'The set of ALL possible outcomes|||Tập TẤT CẢ kết quả có thể', 'A probability between 0 and 1|||Một xác suất từ 0 đến 1', 'The number of trials|||Số lần thử'], correctIndex: 1, explanation: 'Không gian mẫu S là tập tất cả kết quả có thể của phép thử.' },
-  { id: 'q2', question: 'Which is a valid probability axiom?|||Đâu là một tiên đề xác suất hợp lệ?', options: ['P(S) = 0', 'P(A) can be negative|||P(A) có thể âm', 'P(S) = 1', 'P(A) &gt; 1 is allowed|||P(A) &gt; 1 được phép'], correctIndex: 2, explanation: 'P(S) = 1: chắc chắn có một kết quả xảy ra; và P(A) luôn nằm trong [0,1].' },
+  { id: 'q2', question: 'Which is a valid probability axiom?|||Đâu là một tiên đề xác suất hợp lệ?', options: ['P(S) = 0', 'P(A) can be negative|||P(A) có thể âm', 'P(S) = 1', 'P(A) > 1 is allowed|||P(A) > 1 được phép'], correctIndex: 2, explanation: 'P(S) = 1: chắc chắn có một kết quả xảy ra; và P(A) luôn nằm trong [0,1].' },
   { id: 'q3', question: 'Rolling two fair dice, P(sum = 7) is?|||Gieo hai xúc xắc cân đối, P(tổng = 7) là?', options: ['1/12', '1/6', '1/36', '7/36'], correctIndex: 1, explanation: '6 kết quả thuận lợi trên 36 → 6/36 = 1/6.' },
 ]);
 
@@ -328,8 +328,8 @@ Kỳ vọng:  E[X] = tích phân của  x * f(x) dx
 
 const c6q = quiz('ipy111-quiz-6', 'Quiz 6 — Continuous random variables|||Quiz 6 — Biến ngẫu nhiên liên tục', [
   { id: 'q1', question: 'For a continuous RV, P(X = c) equals?|||Với một RV liên tục, P(X = c) bằng?', options: ['1', '0', 'f(c)', '0.5'], correctIndex: 1, explanation: 'Một điểm đơn lẻ có diện tích 0, nên P(X = c) = 0 cho RV liên tục.' },
-  { id: 'q2', question: 'The CDF F(x) represents?|||Hàm phân phối tích lũy F(x) biểu diễn?', options: ['P(X = x)', 'P(X &lt;= x)', 'the density at x|||mật độ tại x', 'the mean|||trung bình'], correctIndex: 1, explanation: 'F(x) = P(X <= x), tích phân của mật độ từ -vô cực tới x.' },
-  { id: 'q3', question: 'P(a &lt;= X &lt;= b) for a continuous RV equals?|||P(a &lt;= X &lt;= b) với RV liên tục bằng?', options: ['F(b) - F(a)', 'f(b) - f(a)', 'F(a) - F(b)', 'f(a) * f(b)'], correctIndex: 0, explanation: 'Bằng diện tích dưới mật độ giữa a và b = F(b) - F(a).' },
+  { id: 'q2', question: 'The CDF F(x) represents?|||Hàm phân phối tích lũy F(x) biểu diễn?', options: ['P(X = x)', 'P(X <= x)', 'the density at x|||mật độ tại x', 'the mean|||trung bình'], correctIndex: 1, explanation: 'F(x) = P(X <= x), tích phân của mật độ từ -vô cực tới x.' },
+  { id: 'q3', question: 'P(a <= X <= b) for a continuous RV equals?|||P(a <= X <= b) với RV liên tục bằng?', options: ['F(b) - F(a)', 'f(b) - f(a)', 'F(a) - F(b)', 'f(a) * f(b)'], correctIndex: 0, explanation: 'Bằng diện tích dưới mật độ giữa a và b = F(b) - F(a).' },
 ]);
 
 const c7 = doc('ipy111-7-1-continuous-dists', '7.1 — Key continuous distributions|||7.1 — Phân phối liên tục quan trọng',

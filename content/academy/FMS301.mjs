@@ -190,7 +190,7 @@ const c3 = doc('fms301-3-1-monte-carlo-npv', '3.1 — Basic Monte Carlo simulati
 
 const c3q = quiz('fms301-quiz-3', 'Quiz 3 — Monte Carlo NPV|||Quiz 3 — Monte Carlo NPV', [
   { id: 'q1', question: 'Trong mô phỏng NPV, mỗi "lượt thử" (trial) là gì?', options: ['Một lần đọc báo cáo tài chính', 'Rút một giá trị ngẫu nhiên cho mỗi biến bất định rồi tính ra MỘT NPV', 'Chạy lại toàn bộ 10.000 lượt', 'Một năm trong dự án'], correctIndex: 1, explanation: 'Một trial = một bộ giá trị ngẫu nhiên → một NPV; lặp N lần cho ra phân phối NPV.' },
-  { id: 'q2', question: 'P(NPV &lt; 0) trong kết quả mô phỏng có nghĩa là gì?', options: ['NPV trung bình luôn âm', 'Xác suất dự án lỗ (NPV âm) ước tính từ các lượt thử', 'Số lượt thử bị lỗi', 'Tỉ lệ chiết khấu'], correctIndex: 1, explanation: 'Đây là tỉ lệ lượt thử cho NPV âm — thước đo rủi ro mà NPV một-điểm không có.' },
+  { id: 'q2', question: 'P(NPV < 0) trong kết quả mô phỏng có nghĩa là gì?', options: ['NPV trung bình luôn âm', 'Xác suất dự án lỗ (NPV âm) ước tính từ các lượt thử', 'Số lượt thử bị lỗi', 'Tỉ lệ chiết khấu'], correctIndex: 1, explanation: 'Đây là tỉ lệ lượt thử cho NPV âm — thước đo rủi ro mà NPV một-điểm không có.' },
   { id: 'q3', question: 'Vì sao mô hình NPV mô phỏng khác mô hình NPV tất định ở FIM302c?', options: ['Không khác, chỉ đổi tên', 'Mô phỏng gán phân phối cho dòng tiền và ra một phân phối NPV, thay vì một số cố định', 'Mô phỏng không cần tỉ lệ chiết khấu', 'Mô phỏng chỉ dùng cho cổ phiếu'], correctIndex: 1, explanation: 'Tất định: một giá trị mỗi biến → một NPV. Mô phỏng: phân phối mỗi biến → phân phối NPV.' },
 ]);
 

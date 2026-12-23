@@ -790,7 +790,7 @@ xin video/mp4 ⇒ {"key":"user-files/u7/1794642976195-tep","uploadUrl":"http://l
             correctIndex: 0, points: 1,
           },
           {
-            question: 'Presigned PUT signs only &#39;host&#39; header. What&#39;s the attack?|||Presigned PUT sign chỉ &#39;host&#39; header. Attack gì?',
+            question: 'Presigned PUT signs only \'host\' header. What\'s the attack?|||Presigned PUT sign chỉ \'host\' header. Attack gì?',
             options: [
               'Attacker PUT with Content-Type: text/html instead of the signed content type. R2 stores as HTML; media domain serves it as HTML → stored XSS|||Attacker PUT với Content-Type: text/html thay vì content type signed. R2 lưu như HTML; media domain serve như HTML → stored XSS',
               'No attack — SDK handles it|||Không attack — SDK tự lo',
@@ -802,7 +802,7 @@ xin video/mp4 ⇒ {"key":"user-files/u7/1794642976195-tep","uploadUrl":"http://l
           {
             question: 'Fix for the SigV4 XSS vulnerability?|||Vá SigV4 XSS?',
             options: [
-              '<code>signableHeaders: new Set([&#39;host&#39;, &#39;content-type&#39;])</code> passes to getSignedUrl. Now signature binds content-type; wrong PUT returns 403|||<code>signableHeaders: new Set([&#39;host&#39;, &#39;content-type&#39;])</code> passes to getSignedUrl. Signature bind content-type; PUT sai trả 403',
+              '`signableHeaders: new Set([\'host\', \'content-type\'])` passes to getSignedUrl. Now signature binds content-type; wrong PUT returns 403|||`signableHeaders: new Set([\'host\', \'content-type\'])` passes to getSignedUrl. Signature bind content-type; PUT sai trả 403',
               'Increase URL expiry|||Tăng URL expiry',
               'Use HTTPS only|||Chỉ dùng HTTPS',
               'Disable presigned upload|||Tắt presigned upload',
@@ -812,7 +812,7 @@ xin video/mp4 ⇒ {"key":"user-files/u7/1794642976195-tep","uploadUrl":"http://l
           {
             question: 'You fix the vulnerability. Client PUTs same content type used at signing. Result?|||Bạn vá vulnerability. Client PUT cùng content type dùng lúc sign. Result?',
             options: [
-              '200 OK — signature matches. Client MUST send exact Content-Type. This repo&#39;s FE does <code>xhr.setRequestHeader(&#39;Content-Type&#39;, file.type)</code> matching what was sent to /presign-r2|||200 OK — signature match. Client PHẢI gửi Content-Type chính xác. FE kho này làm <code>xhr.setRequestHeader(&#39;Content-Type&#39;, file.type)</code> khớp cái gửi tới /presign-r2',
+              '200 OK — signature matches. Client MUST send exact Content-Type. This repo\'s FE does `xhr.setRequestHeader(\'Content-Type\', file.type)` matching what was sent to /presign-r2|||200 OK — signature match. Client PHẢI gửi Content-Type chính xác. FE kho này làm `xhr.setRequestHeader(\'Content-Type\', file.type)` khớp cái gửi tới /presign-r2',
               '403 always|||403 luôn',
               'Depends on file size|||Phụ thuộc file size',
               '500 error|||500 error',

@@ -1741,7 +1741,7 @@ process.exit(0);</code></pre>
           {
             question: 'Measuring server-to-client bytes for 20 messages: polling 681, WebSocket 681. What does the equal number tell you?|||Đo bytes server→client cho 20 msg: polling 681, WebSocket 681. Con số bằng nói với bạn gì?',
             options: [
-              'The overhead difference between transports is NOT at the socket.io layer (payload is identical). It&#39;s at the HTTP layer (headers per poll) and in latency (extra RTTs) — the &quot;133×&quot; from Section 0.2 is worst-case, not typical|||Khác biệt overhead giữa transports KHÔNG ở tầng socket.io (payload y hệt). Ở tầng HTTP (header per poll) và latency (RTT thêm) — &quot;133×&quot; ở Mục 0.2 là worst-case, không typical',
+              'The overhead difference between transports is NOT at the socket.io layer (payload is identical). It\'s at the HTTP layer (headers per poll) and in latency (extra RTTs) — the "133×" from Section 0.2 is worst-case, not typical|||Khác biệt overhead giữa transports KHÔNG ở tầng socket.io (payload y hệt). Ở tầng HTTP (header per poll) và latency (RTT thêm) — "133×" ở Mục 0.2 là worst-case, không typical',
               'Both transports use the same protocol underneath|||Cả hai transport dùng cùng protocol bên dưới',
               'Socket.io always adds padding to match sizes|||Socket.io thêm padding để khớp kích thước',
               'The measurement was buggy|||Phép đo bị bug',
@@ -1750,11 +1750,11 @@ process.exit(0);</code></pre>
             points: 1,
           },
           {
-            question: 'Nginx <code>proxy_read_timeout</code> is default 60s. What must be true of <code>pingInterval</code>?|||Nginx <code>proxy_read_timeout</code> mặc định 60s. Cái gì phải đúng về <code>pingInterval</code>?',
+            question: 'Nginx `proxy_read_timeout` is default 60s. What must be true of `pingInterval`?|||Nginx `proxy_read_timeout` mặc định 60s. Cái gì phải đúng về `pingInterval`?',
             options: [
               'pingInterval MUST be less than proxy_read_timeout — otherwise nginx kills the idle connection before socket.io sends a ping, causing periodic silent transport closes|||pingInterval PHẢI nhỏ hơn proxy_read_timeout — nếu không nginx giết idle connection trước khi socket.io ping, gây silent transport close định kỳ',
               'pingInterval must equal proxy_read_timeout exactly|||pingInterval phải bằng đúng proxy_read_timeout',
-              'They&#39;re unrelated — proxy is only for HTTP|||Không liên quan — proxy chỉ cho HTTP',
+              'They\'re unrelated — proxy is only for HTTP|||Không liên quan — proxy chỉ cho HTTP',
               'pingInterval must be GREATER than proxy_read_timeout|||pingInterval phải LỚN HƠN proxy_read_timeout',
             ],
             correctIndex: 0,
@@ -1763,7 +1763,7 @@ process.exit(0);</code></pre>
           {
             question: 'In a 4-worker cluster behind nginx round-robin (no sticky), what happens to polling clients?|||Trong cluster 4 worker sau nginx round-robin (không sticky), chuyện gì xảy ra với client polling?',
             options: [
-              '75% of subsequent requests hit a worker that does not know the sid, returning HTTP 400 &quot;Session ID unknown&quot; — chat is unusably flaky. Fix: sticky sessions via ip_hash or hash $cookie_io|||75% các request tiếp theo đến worker không biết sid, trả HTTP 400 &quot;Session ID unknown&quot; — chat lag không dùng được. Vá: sticky sessions qua ip_hash hoặc hash $cookie_io',
+              '75% of subsequent requests hit a worker that does not know the sid, returning HTTP 400 "Session ID unknown" — chat is unusably flaky. Fix: sticky sessions via ip_hash or hash $cookie_io|||75% các request tiếp theo đến worker không biết sid, trả HTTP 400 "Session ID unknown" — chat lag không dùng được. Vá: sticky sessions qua ip_hash hoặc hash $cookie_io',
               'Nothing — Redis adapter handles it automatically|||Không gì — Redis adapter tự lo',
               'Nginx retries transparently|||Nginx retry trong suốt',
               'Clients auto-reconnect and pick the right worker|||Client tự reconnect và chọn đúng worker',
@@ -1772,10 +1772,10 @@ process.exit(0);</code></pre>
             points: 1,
           },
           {
-            question: 'You run <code>curl -s .../socket.io/?EIO=4&amp;transport=polling</code> and get <code>0{&quot;pingTimeout&quot;:20000,...}</code>. What has that told you?|||Bạn chạy <code>curl -s .../socket.io/?EIO=4&amp;transport=polling</code> và nhận <code>0{&quot;pingTimeout&quot;:20000,...}</code>. Nó nói cho bạn gì?',
+            question: 'You run `curl -s .../socket.io/?EIO=4&transport=polling` and get `0{"pingTimeout":20000,...}`. What has that told you?|||Bạn chạy `curl -s .../socket.io/?EIO=4&transport=polling` và nhận `0{"pingTimeout":20000,...}`. Nó nói cho bạn gì?',
             options: [
               'Server is running default config (20s pingTimeout). If your code sets 60000, the deploy did NOT ship your change — check the running image tag|||Server chạy config mặc định (20s pingTimeout). Nếu code bạn đặt 60000, deploy KHÔNG lên bản của bạn — kiểm image tag',
-              'Nothing — pingTimeout doesn&#39;t appear in the OPEN packet|||Không gì — pingTimeout không có trong OPEN packet',
+              'Nothing — pingTimeout doesn\'t appear in the OPEN packet|||Không gì — pingTimeout không có trong OPEN packet',
               'Server is misconfigured — should be 60000|||Server sai cấu hình — phải là 60000',
               'Client should override to 20000|||Client nên override thành 20000',
             ],
@@ -1783,7 +1783,7 @@ process.exit(0);</code></pre>
             points: 1,
           },
           {
-            question: 'Sending <code>Buffer.alloc(1024)</code> via socket.io on WebSocket transport. What&#39;s the on-wire size?|||Gửi <code>Buffer.alloc(1024)</code> qua socket.io trên transport WebSocket. Kích thước trên dây?',
+            question: 'Sending `Buffer.alloc(1024)` via socket.io on WebSocket transport. What\'s the on-wire size?|||Gửi `Buffer.alloc(1024)` qua socket.io trên transport WebSocket. Kích thước trên dây?',
             options: [
               '~1026-1038 bytes — the Buffer becomes a native WebSocket binary frame (opcode 0x02), no base64. Polling transport would need base64 + a second HTTP request, ~1400 bytes|||~1026-1038 bytes — Buffer thành binary frame native của WebSocket (opcode 0x02), không base64. Polling sẽ cần base64 + request HTTP thứ hai, ~1400 bytes',
               '~1400 bytes always — socket.io base64 encodes all binary|||~1400 bytes luôn — socket.io base64 encode mọi binary',

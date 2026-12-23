@@ -2094,7 +2094,7 @@ EIO3=1 npx tsx may9.ts &amp;  node tay95.mjs 3                   <span class="to
         timeLimitSeconds: 600,
         questions: [
           {
-            question: 'Why is device.gateway.ts (1.113 lines) larger than messaging.socket.ts (668 lines)?|||Vì sao device.gateway.ts (1.113 dòng) lớn hơn messaging.socket.ts (668 dòng)?',
+            question: 'Why is device.gateway.ts (1,113 lines) larger than messaging.socket.ts (668 lines)?|||Vì sao device.gateway.ts (1.113 dòng) lớn hơn messaging.socket.ts (668 dòng)?',
             options: [
               'Mostly the robot’s own work — streaming voice (~35% of the file), commands, logs, telemetry; only ~8% is protocol plumbing socket.io would give for free (heartbeat, event routing)|||Phần lớn là việc riêng của robot — bơm tiếng nói (~35% tệp), lệnh, log, telemetry; chỉ ~8% là ống nước giao thức socket.io cho không (heartbeat, chuyển sự kiện)',
               'Device gateway handles more traffic|||Device gateway handle nhiều traffic hơn',
@@ -2105,9 +2105,9 @@ EIO3=1 npx tsx may9.ts &amp;  node tay95.mjs 3                   <span class="to
             points: 1,
           },
           {
-            question: '1.000 ESP32 devices power-cycle simultaneously after outage. What must the reconnect logic do?|||1.000 ESP32 device power-cycle đồng thời sau outage. Reconnect logic phải làm gì?',
+            question: '1,000 ESP32 devices power-cycle simultaneously after outage. What must the reconnect logic do?|||1.000 ESP32 device power-cycle đồng thời sau outage. Reconnect logic phải làm gì?',
             options: [
-              'Exponential backoff with JITTER (±20%) — otherwise 1.000 devices all attempt at t=30s and server can be overwhelmed|||Exponential backoff với JITTER (±20%) — không thì 1.000 device đều thử ở t=30s và server có thể overload',
+              'Exponential backoff with JITTER (±20%) — otherwise 1,000 devices all attempt at t=30s and server can be overwhelmed|||Exponential backoff với JITTER (±20%) — không thì 1.000 device đều thử ở t=30s và server có thể overload',
               'Immediate retry every 100ms|||Thử lại ngay mỗi 100ms',
               'Wait 10 minutes before retry|||Đợi 10 phút mới retry',
               'Give up after first failure|||Bỏ cuộc sau lần fail đầu',
@@ -2118,7 +2118,7 @@ EIO3=1 npx tsx may9.ts &amp;  node tay95.mjs 3                   <span class="to
           {
             question: 'JSON parsing on ESP32 costs ~5ms and ~2 KB RAM per parse. When to switch to binary?|||Parse JSON trên ESP32 tốn ~5ms và ~2 KB RAM per parse. Khi nào chuyển binary?',
             options: [
-              'When telemetry frequency exceeds ~10 msg/s per device — JSON is fine for &lt;1/s; use MessagePack/CBOR for 1-10/s; use custom binary/Protobuf for &gt;10/s|||Khi tần suất telemetry vượt ~10 msg/s per device — JSON OK cho &lt;1/s; dùng MessagePack/CBOR cho 1-10/s; custom binary/Protobuf cho &gt;10/s',
+              'When telemetry frequency exceeds ~10 msg/s per device — JSON is fine for <1/s; use MessagePack/CBOR for 1-10/s; use custom binary/Protobuf for >10/s|||Khi tần suất telemetry vượt ~10 msg/s per device — JSON OK cho <1/s; dùng MessagePack/CBOR cho 1-10/s; custom binary/Protobuf cho >10/s',
               'Always immediately|||Luôn luôn ngay',
               'Never — JSON always wins|||Không bao giờ — JSON luôn thắng',
               'Only for security|||Chỉ vì bảo mật',
@@ -2129,7 +2129,7 @@ EIO3=1 npx tsx may9.ts &amp;  node tay95.mjs 3                   <span class="to
           {
             question: 'How does dashboard tier receive device telemetry?|||Dashboard tier nhận device telemetry thế nào?',
             options: [
-              'Bridge pattern: device sends via raw ws → gateway forwards to socket.io room <code>device:XX</code> → dashboard subscribes via socket.io <code>maker:device:join</code>. Loose coupling: swapping either tier does not affect the other|||Bridge pattern: device gửi qua raw ws → gateway forward vào socket.io room <code>device:XX</code> → dashboard subscribe qua socket.io <code>maker:device:join</code>. Loose coupling: swap tier nào cũng không affect tier kia',
+              'Bridge pattern: device sends via raw ws → gateway forwards to socket.io room `device:XX` → dashboard subscribes via socket.io `maker:device:join`. Loose coupling: swapping either tier does not affect the other|||Bridge pattern: device gửi qua raw ws → gateway forward vào socket.io room `device:XX` → dashboard subscribe qua socket.io `maker:device:join`. Loose coupling: swap tier nào cũng không affect tier kia',
               'Direct WebSocket connection to device|||WebSocket trực tiếp đến device',
               'HTTP polling|||HTTP polling',
               'MQTT broker|||MQTT broker',
@@ -2138,7 +2138,7 @@ EIO3=1 npx tsx may9.ts &amp;  node tay95.mjs 3                   <span class="to
             points: 1,
           },
           {
-            question: 'You&#39;re building a mobile chat app. Which client library?|||Bạn build mobile chat app. Client library nào?',
+            question: 'You\'re building a mobile chat app. Which client library?|||Bạn build mobile chat app. Client library nào?',
             options: [
               'socket.io-client-swift (iOS) or socket.io-client-java (Android) — native libraries exist for both platforms, API similar to web socket.io-client, no need for bridge or raw ws|||socket.io-client-swift (iOS) hoặc socket.io-client-java (Android) — native library có cho cả hai, API giống web socket.io-client, không cần bridge hay raw ws',
               'Raw WebSocket for lightweight|||Raw WebSocket cho lightweight',

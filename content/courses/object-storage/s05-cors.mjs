@@ -1689,7 +1689,7 @@ $ grep -n "defaultCorsOrigins = \\[" -A4 src/index.ts; grep -n "credentials: tru
             correctIndex: 0, points: 1,
           },
           {
-            question: 'Production CORS: <code>AllowedOrigins: [&quot;*&quot;]</code>. Risk?|||CORS production: <code>AllowedOrigins: [&quot;*&quot;]</code>. Nguy cơ?',
+            question: 'Production CORS: `AllowedOrigins: ["*"]`. Risk?|||CORS production: `AllowedOrigins: ["*"]`. Nguy cơ?',
             options: [
               'Any website\'s JavaScript may then use a signed URL it obtains and read the reply — but a leaked signed URL works from curl anyway (CORS is not access control). Keep explicit origins as one more layer; the signature is the real lock|||JavaScript của bất kỳ website nào cũng dùng được signed URL nó lấy được và đọc câu trả lời — nhưng signed URL bị lộ thì curl vẫn dùng được (CORS không phải kiểm soát truy cập). Giữ origin ghi rõ như một lớp phòng thêm; ổ khoá thật là chữ ký',
               'No risk|||Không nguy cơ',

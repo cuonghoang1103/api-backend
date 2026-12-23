@@ -358,7 +358,7 @@ const c5 = doc('mep301-5-1-post-production', '5.1 — Post-production & editing|
   ]]);
 
 const c5q = quiz('mep301-quiz-5', 'Quiz 5 — Post-production & editing|||Quiz 5 — Hậu kỳ & biên tập', [
-  { id: 'q1', question: 'Thứ tự đúng của các lượt dựng phim?', options: ['Fine cut → rough cut → màu/âm thanh', 'Rough cut → fine cut → màu &amp; âm thanh', 'Màu/âm thanh → rough cut → fine cut', 'Không có thứ tự, làm tuỳ ý'], correctIndex: 1, explanation: 'Chuẩn: ghép thô theo thứ tự trước (rough cut), rồi tinh chỉnh (fine cut), rồi màu/âm thanh.' },
+  { id: 'q1', question: 'Thứ tự đúng của các lượt dựng phim?', options: ['Fine cut → rough cut → màu/âm thanh', 'Rough cut → fine cut → màu & âm thanh', 'Màu/âm thanh → rough cut → fine cut', 'Không có thứ tự, làm tuỳ ý'], correctIndex: 1, explanation: 'Chuẩn: ghép thô theo thứ tự trước (rough cut), rồi tinh chỉnh (fine cut), rồi màu/âm thanh.' },
   { id: 'q2', question: 'Trong mix âm thanh, lớp nào LUÔN phải rõ nhất?', options: ['Nhạc nền', 'Hiệu ứng âm thanh', 'Lời đọc (voice-over)', 'Tiếng ồn phòng'], correctIndex: 2, explanation: 'Nếu nhạc/hiệu ứng lấn lời đọc, thông điệp chính bị chìm — lời đọc phải là lớp rõ nhất.' },
   { id: 'q3', question: 'Color grading dùng để làm gì?', options: ['Tăng âm lượng', 'Giữ hình ảnh nhất quán giữa các shot quay khác thời điểm/ánh sáng', 'Thay thế storyboard', 'Xuất file cuối cùng'], correctIndex: 1, explanation: 'Grading chỉnh màu để các shot rời rạc trông như thuộc cùng một sản phẩm.' },
 ]);

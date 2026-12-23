@@ -294,7 +294,7 @@ Nay    Nền kinh tế lớn thứ 10-13 thế giới; thành viên G20;
   ]]);
 
 const c4q = quiz('kos301-quiz-4', 'Quiz 4 — Kinh tế Hàn Quốc|||Quiz 4 — Kinh tế Hàn Quốc', [
-  { id: 'q1', question: '"Kỳ tích sông Hàn" (한강의 기적) chỉ điều gì?', options: ['Việc xây cầu qua sông Hàn', 'Sự công nghiệp hoá &amp; tăng trưởng kinh tế thần tốc từ thập niên 1960-1990', 'Khủng hoảng tài chính 1997', 'Làn sóng Hallyu'], correctIndex: 1, explanation: '"Kỳ tích sông Hàn" là tên gọi cho quá trình Hàn Quốc chuyển từ nước nghèo thành nền kinh tế công nghiệp hiện đại, bắt đầu dưới thời Park Chung-hee.' },
+  { id: 'q1', question: '"Kỳ tích sông Hàn" (한강의 기적) chỉ điều gì?', options: ['Việc xây cầu qua sông Hàn', 'Sự công nghiệp hoá & tăng trưởng kinh tế thần tốc từ thập niên 1960-1990', 'Khủng hoảng tài chính 1997', 'Làn sóng Hallyu'], correctIndex: 1, explanation: '"Kỳ tích sông Hàn" là tên gọi cho quá trình Hàn Quốc chuyển từ nước nghèo thành nền kinh tế công nghiệp hiện đại, bắt đầu dưới thời Park Chung-hee.' },
   { id: 'q2', question: 'Chaebol (재벌) là gì?', options: ['Cơ quan chính phủ quản lý xuất khẩu', 'Tập đoàn kinh doanh lớn do gia đình kiểm soát, đa ngành', 'Một loại thuế thu nhập', 'Tên gọi khác của Quốc hội'], correctIndex: 1, explanation: 'Chaebol là tập đoàn gia đình đa ngành như Samsung, Hyundai, LG, SK — trụ cột của nền kinh tế xuất khẩu Hàn Quốc.' },
   { id: 'q3', question: 'Sự kiện 1997 buộc Hàn Quốc phải nhận cứu trợ từ IMF được gọi là?', options: ['한강의 기적 (Kỳ tích sông Hàn)', '외환위기 (Khủng hoảng ngoại hối)', '저출산 (Tỷ lệ sinh thấp)', '한류 (Làn sóng Hallyu)'], correctIndex: 1, explanation: '외환위기 (oehwan wigi) là tên Hàn Quốc gọi Khủng hoảng tài chính châu Á 1997, dẫn tới gói cứu trợ và tái cơ cấu của IMF.' },
 ]);

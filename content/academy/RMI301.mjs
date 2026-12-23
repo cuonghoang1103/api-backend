@@ -435,7 +435,7 @@ Quy tắc quyết định: NPV &gt; 0 -> CHẤP NHẬN dự án (tạo ra giá t
   ]]);
 
 const c6q = quiz('rmi301-quiz-6', 'Quiz 6 — NPV, IRR & real options|||Quiz 6 — NPV, IRR & real options', [
-  { id: 'q1', question: 'Theo quy tắc NPV, một dự án nên được chấp nhận khi nào?', options: ['NPV = 0', 'NPV &gt; 0', 'NPV &lt; 0', 'IRR = 0'], correctIndex: 1, explanation: 'NPV dương nghĩa là dự án tạo ra giá trị vượt vốn đầu tư ban đầu sau khi chiết khấu, nên nên được chấp nhận.' },
+  { id: 'q1', question: 'Theo quy tắc NPV, một dự án nên được chấp nhận khi nào?', options: ['NPV = 0', 'NPV > 0', 'NPV < 0', 'IRR = 0'], correctIndex: 1, explanation: 'NPV dương nghĩa là dự án tạo ra giá trị vượt vốn đầu tư ban đầu sau khi chiết khấu, nên nên được chấp nhận.' },
   { id: 'q2', question: 'IRR (Internal Rate of Return) được định nghĩa là gì?', options: ['Lãi suất phi rủi ro của thị trường', 'Tỷ lệ chiết khấu làm NPV của dự án bằng đúng 0', 'Tổng dòng tiền của dự án', 'Tỷ lệ lạm phát dự kiến'], correctIndex: 1, explanation: 'IRR là mức tỷ lệ chiết khấu mà tại đó NPV = 0 — tỷ suất sinh lời hoà vốn của chính dự án.' },
   { id: 'q3', question: 'Real option "quyền mở rộng" (option to expand) làm gì với giá trị một dự án?', options: ['Luôn làm giảm giá trị dự án', 'Có thể làm tăng giá trị tổng của dự án so với NPV tĩnh', 'Không ảnh hưởng gì đến giá trị dự án', 'Chỉ áp dụng cho dự án đã lỗ'], correctIndex: 1, explanation: 'Giá trị tổng = NPV tĩnh + giá trị các real option; quyền mở rộng khi dự án thành công làm tăng thêm giá trị này.' },
 ]);

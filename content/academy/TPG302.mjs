@@ -517,7 +517,7 @@ Kiểm tra  -> chạy EPUBCheck trước khi phát hành
 
 const c8q = quiz('tpg302-quiz-8', 'Quiz 8 — E-publishing|||Quiz 8 — Xuất bản điện tử', [
   { id: 'q1', question: 'Định dạng nào để chữ CHẢY LẠI theo mọi màn hình, người đọc chỉnh được cỡ chữ?', options: ['PDF cố định', 'EPUB reflowable (tái dòng)', 'EPUB fixed-layout', 'JPEG'], correctIndex: 1, explanation: 'EPUB reflowable tái dòng theo màn hình; fixed-layout thì giữ nguyên trang.' },
-  { id: 'q2', question: 'Trong InDesign, thứ trở thành "CSS" của EPUB xuất ra là?', options: ['Master pages', 'Paragraph &amp; Character Styles', 'Số trang', 'Màu nền'], correctIndex: 1, explanation: 'Style đoạn/ký tự ánh xạ thành CSS khi xuất EPUB; dùng style nhất quán cho e-book sạch.' },
+  { id: 'q2', question: 'Trong InDesign, thứ trở thành "CSS" của EPUB xuất ra là?', options: ['Master pages', 'Paragraph & Character Styles', 'Số trang', 'Màu nền'], correctIndex: 1, explanation: 'Style đoạn/ký tự ánh xạ thành CSS khi xuất EPUB; dùng style nhất quán cho e-book sạch.' },
   { id: 'q3', question: 'Công cụ kiểm tính hợp lệ của tệp EPUB trước khi phát hành là?', options: ['EPUBCheck', 'EPUBCheck không tồn tại', 'Photoshop', 'WCAG'], correctIndex: 0, explanation: 'EPUBCheck xác nhận EPUB hợp lệ; cửa hàng từ chối file không đạt.' },
 ]);
 

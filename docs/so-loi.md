@@ -4540,3 +4540,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `soMu()` ghi 2⁵³, x₁ khi toàn số, còn lại ghi `^` và `_` (2^(32−p), e^x, x_i); dùng cả ở `cauHoi.ts`. `gon()` chừa các ký hiệu trên ra. Thêm một phép thử. Bản soát thêm: chữ dính ngay sau chỉ số thì chèn "·" hoặc dấu cách (`noiMu()`: z_α·σ, log_b a, ∫_a^b e^x dx), bỏ trần 24 ký tự, chỉ số "th" như V_th không còn bị coi là "1st".
 - **Ảnh hưởng:** 996 lượt rút của các môn toán, xác suất, vật lý, mạng hiện sai công thức; so 93.640 lượt trước và sau, không mất chữ nào, hai bài thêm được một mục. Cần chạy lại bước đổ bảng xem trước.
 - **Bài học:** đưa HTML về chữ thường thì thẻ nào mang nghĩa phải đổi sang ký hiệu tương đương, không bỏ đi.
+
+## 23/12/2026 — Quiz hiện nguyên mã HTML (`<code>`, `&quot;`, `&#39;`) và số viết kiểu Việt trong câu tiếng Anh (QUIZMAHTML2312)
+- **Triệu chứng:** quiz Socket.IO, Tailwind, Hệ điều hành… hiện `<code>io.on(&quot;x&quot;)</code>` nguyên văn; câu tiếng Anh của Tailwind ghi "371.550 bytes", người đọc hiểu là 371.
+- **Nguyên nhân:** `LessonQuizPlayer.tsx › ChuCoMa` in chữ thuần, chỉ hiểu dấu `, còn 52 khoá soạn đề theo kiểu HTML như phòng thi (phòng thi dùng `ExamRichContent` nên không lỗi). Số thì chép nguyên từ bản tiếng Việt.
+- **Cách sửa:** `scripts/quiz-viet-lai/loi-may.mjs` đổi `<code>` thành dấu `, giải mã thực thể, đổi dấu số ở nửa tiếng Anh; `ChuCoMa` nhận thêm cặp `` `` `` cho mã có sẵn dấu `.
+- **Ảnh hưởng:** 491 câu, 781 chuỗi ở 52 khoá; so lại 671 khoá với bản cũ, không chuỗi nào khác bị đổi, đáp án giữ nguyên. Lên web phải seed lại các khoá này.
+- **Bài học:** cùng một kiểu dữ liệu mà hai nơi hiển thị khác luật (HTML và chữ thuần) thì phải có phép quét; chạy lại script trên, kho sạch in "TỔNG câu 0".

@@ -2001,9 +2001,9 @@ process.exit(0);</code></pre>
         timeLimitSeconds: 600,
         questions: [
           {
-            question: 'What does <code>io.to(&quot;A&quot;).to(&quot;B&quot;).emit(&quot;x&quot;)</code> do?|||<code>io.to(&quot;A&quot;).to(&quot;B&quot;).emit(&quot;x&quot;)</code> làm gì?',
+            question: 'What does `io.to("A").to("B").emit("x")` do?|||`io.to("A").to("B").emit("x")` làm gì?',
             options: [
-              'UNION — every socket in A OR B receives it once, the same as <code>io.to([&quot;A&quot;, &quot;B&quot;])</code>|||UNION — mọi socket ở A HOẶC B nhận đúng một lần, giống <code>io.to([&quot;A&quot;, &quot;B&quot;])</code>',
+              'UNION — every socket in A OR B receives it once, the same as `io.to(["A", "B"])`|||UNION — mọi socket ở A HOẶC B nhận đúng một lần, giống `io.to(["A", "B"])`',
               'INTERSECTION — only sockets in BOTH A AND B|||INTERSECTION — chỉ socket ở CẢ A VÀ B',
               'Only to A — B is ignored|||Chỉ đến A — B bị bỏ qua',
               'Only to B — chained call overrides|||Chỉ đến B — chain call ghi đè',
@@ -2023,9 +2023,9 @@ process.exit(0);</code></pre>
             points: 1,
           },
           {
-            question: 'A host disconnects from a listen-together room. What happens to <code>hostState.get(roomId)</code>?|||Host disconnect khỏi listen-together room. Chuyện gì với <code>hostState.get(roomId)</code>?',
+            question: 'A host disconnects from a listen-together room. What happens to `hostState.get(roomId)`?|||Host disconnect khỏi listen-together room. Chuyện gì với `hostState.get(roomId)`?',
             options: [
-              'It leaks unless you cleanup manually — the socket.io adapter deletes the room from its own rooms Map, but does NOT touch your app state; you must hook <code>disconnect</code> and delete state yourself|||Nó leak nếu không cleanup thủ công — adapter socket.io xoá room khỏi rooms Map của mình, nhưng KHÔNG đụng app state của bạn; bạn phải hook <code>disconnect</code> và xoá state',
+              'It leaks unless you cleanup manually — the socket.io adapter deletes the room from its own rooms Map, but does NOT touch your app state; you must hook `disconnect` and delete state yourself|||Nó leak nếu không cleanup thủ công — adapter socket.io xoá room khỏi rooms Map của mình, nhưng KHÔNG đụng app state của bạn; bạn phải hook `disconnect` và xoá state',
               'Automatically deleted with the room|||Tự động xoá cùng room',
               'Marked as stale but kept for reconnect|||Đánh dấu stale nhưng giữ cho reconnect',
               'Moved to Redis|||Chuyển sang Redis',
@@ -2034,9 +2034,9 @@ process.exit(0);</code></pre>
             points: 1,
           },
           {
-            question: 'A typing indicator uses <code>io.to(room).emit(&quot;typing&quot;)</code>. What&#39;s the bug and fix?|||Typing indicator dùng <code>io.to(room).emit(&quot;typing&quot;)</code>. Bug và fix?',
+            question: 'A typing indicator uses `io.to(room).emit("typing")`. What\'s the bug and fix?|||Typing indicator dùng `io.to(room).emit("typing")`. Bug và fix?',
             options: [
-              'The typer sees their OWN typing indicator (io.to includes the sender). Fix: <code>socket.to(room).emit(&quot;typing&quot;)</code> which excludes the sender|||Người gõ tự thấy typing indicator của MÌNH (io.to bao gồm sender). Fix: <code>socket.to(room).emit(&quot;typing&quot;)</code> loại trừ sender',
+              'The typer sees their OWN typing indicator (io.to includes the sender). Fix: `socket.to(room).emit("typing")` which excludes the sender|||Người gõ tự thấy typing indicator của MÌNH (io.to bao gồm sender). Fix: `socket.to(room).emit("typing")` loại trừ sender',
               'Bug: message doesn\'t reach anyone; fix: use io.emit|||Bug: message không đến ai; fix: dùng io.emit',
               'Bug: infinite loop; fix: use volatile|||Bug: vòng lặp vô hạn; fix: dùng volatile',
               'No bug — this is correct usage|||Không bug — đây là cách dùng đúng',
@@ -2045,7 +2045,7 @@ process.exit(0);</code></pre>
             points: 1,
           },
           {
-            question: 'Using <code>volatile.emit</code> for chat messages. What&#39;s the outcome?|||Dùng <code>volatile.emit</code> cho chat messages. Kết quả gì?',
+            question: 'Using `volatile.emit` for chat messages. What\'s the outcome?|||Dùng `volatile.emit` cho chat messages. Kết quả gì?',
             options: [
               'Messages get DROPPED when client is briefly slow (e.g., transport close during Wi-Fi hop). Chat loses messages unpredictably. volatile is only for high-frequency low-value data like cursor position|||Tin nhắn bị DROP khi client chậm thoáng qua (ví dụ transport close khi chuyển Wi-Fi). Chat mất tin không đoán được. volatile chỉ cho data tần số cao giá trị thấp như con trỏ',
               'Messages arrive faster|||Tin nhắn đến nhanh hơn',
@@ -2058,10 +2058,10 @@ process.exit(0);</code></pre>
           {
             question: 'You want to name a new event. Which is best?|||Bạn muốn đặt tên event mới. Cái nào tốt nhất?',
             options: [
-              '<code>notes:updated</code> — feature prefix + verb, follows this repo\'s convention across 36 event names with 0 clashes. Grep-friendly and never overlaps reserved names|||<code>notes:updated</code> — prefix feature + verb, theo convention của kho qua 36 event name với 0 clash. Grep dễ và không bao giờ đụng reserved',
-              '<code>update</code> — short and clean|||<code>update</code> — ngắn gọn',
-              '<code>message</code> — familiar|||<code>message</code> — quen',
-              '<code>connect</code> — reused from socket.io|||<code>connect</code> — dùng lại từ socket.io',
+              '`notes:updated` — feature prefix + verb, follows this repo\'s convention across 36 event names with 0 clashes. Grep-friendly and never overlaps reserved names|||`notes:updated` — prefix feature + verb, theo convention của kho qua 36 event name với 0 clash. Grep dễ và không bao giờ đụng reserved',
+              '`update` — short and clean|||`update` — ngắn gọn',
+              '`message` — familiar|||`message` — quen',
+              '`connect` — reused from socket.io|||`connect` — dùng lại từ socket.io',
             ],
             correctIndex: 0,
             points: 1,

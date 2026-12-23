@@ -1171,9 +1171,9 @@ for (const line of lines) {
             correctIndex: 0, points: 1,
           },
           {
-            question: 'Dual-write code: <code>await Promise.all([s3Put, r2Put])</code>. What breaks?|||Code dual-write: <code>await Promise.all([s3Put, r2Put])</code>. Cái gì vỡ?',
+            question: 'Dual-write code: `await Promise.all([s3Put, r2Put])`. What breaks?|||Code dual-write: `await Promise.all([s3Put, r2Put])`. Cái gì vỡ?',
             options: [
-              'If R2 is briefly unavailable, every write to your app returns 500 to the user — Promise.all rejects on the first failure. The whole point of the secondary is that its failure is invisible. Use fire-and-forget with a warn log: <code>await cmd(s3); cmd(r2).catch(warn)</code>. Reconciliation catches drift later.|||Nếu R2 unavailable ngắn, mọi write app trả 500 cho user — Promise.all reject ở fail đầu. Toàn điểm secondary là fail vô hình. Dùng fire-and-forget với warn log: <code>await cmd(s3); cmd(r2).catch(warn)</code>. Reconciliation bắt drift sau.',
+              'If R2 is briefly unavailable, every write to your app returns 500 to the user — Promise.all rejects on the first failure. The whole point of the secondary is that its failure is invisible. Use fire-and-forget with a warn log: `await cmd(s3); cmd(r2).catch(warn)`. Reconciliation catches drift later.|||Nếu R2 unavailable ngắn, mọi write app trả 500 cho user — Promise.all reject ở fail đầu. Toàn điểm secondary là fail vô hình. Dùng fire-and-forget với warn log: `await cmd(s3); cmd(r2).catch(warn)`. Reconciliation bắt drift sau.',
               'Nothing, this is correct|||Không gì, đúng',
               'Slower but safer|||Chậm hơn nhưng an toàn hơn',
               'R2 latency doubles|||Latency R2 gấp đôi',

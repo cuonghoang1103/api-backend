@@ -1444,9 +1444,9 @@ $ curl -s -o /dev/null -w "%{http_code}  %{url_effective}\\n" "http://localhost:
         timeLimitSeconds: 360,
         questions: [
           {
-            question: 'You want to rename &quot;photos/2026/&quot; to &quot;photos/2025/&quot; in S3. What&#39;s the operation?|||Bạn muốn rename &quot;photos/2026/&quot; thành &quot;photos/2025/&quot; trong S3. Operation gì?',
+            question: 'You want to rename "photos/2026/" to "photos/2025/" in S3. What\'s the operation?|||Bạn muốn rename "photos/2026/" thành "photos/2025/" trong S3. Operation gì?',
             options: [
-              'COPY each object then DELETE original — S3 has no directories, only flat keys. &quot;/&quot; is just a character. Renaming = full copy + delete of every matching object|||COPY từng object rồi DELETE gốc — S3 không có directory, chỉ flat key. &quot;/&quot; chỉ là ký tự. Rename = full copy + delete của mọi object khớp',
+              'COPY each object then DELETE original — S3 has no directories, only flat keys. "/" is just a character. Renaming = full copy + delete of every matching object|||COPY từng object rồi DELETE gốc — S3 không có directory, chỉ flat key. "/" chỉ là ký tự. Rename = full copy + delete của mọi object khớp',
               'S3 has a mv command|||S3 có lệnh mv',
               'Rename the parent folder|||Rename parent folder',
               'Set an alias|||Đặt alias',

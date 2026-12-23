@@ -1581,7 +1581,7 @@ BẬT LẠI:   các bước chính xác, và điều kiện gì nên khiến ai 
             points: 1,
           },
           {
-            question: 'Why does &#96;throw new Error(&#96;Note \${id} not found for user \${uid}&#96;)&#96; break error tracking?|||Vì sao &#96;throw new Error(&#96;Note \${id} not found for user \${uid}&#96;)&#96; làm hỏng việc theo dõi lỗi?',
+            question: 'Why does `` throw new Error(`Note ${id} not found for user ${uid}`) `` break error tracking?|||Vì sao `` throw new Error(`Note ${id} not found for user ${uid}`) `` làm hỏng việc theo dõi lỗi?',
             options: [
               'Every distinct pair of ids produces a distinct message, hence a distinct fingerprint, hence a separate issue with exactly one event — so no issue ever crosses an alert threshold, "resolve" cannot work, and a bug affecting 4,120 users generates no alert at all. Use a stable message with the ids as structured context.|||Mỗi cặp id khác nhau sinh ra một thông điệp khác nhau, do đó một vân tay khác nhau, do đó một vấn đề riêng chỉ có đúng một sự kiện — nên không vấn đề nào từng vượt được ngưỡng cảnh báo, "đã giải quyết" không hoạt động được, và một lỗi ảnh hưởng 4.120 người dùng chẳng sinh ra cảnh báo nào. Hãy dùng một thông điệp ổn định với các id làm ngữ cảnh có cấu trúc.',
               'Template literals are not supported in Error messages|||Template literal không được hỗ trợ trong thông điệp Error',

@@ -147,9 +147,9 @@ export default {
         timeLimitSeconds: 900,
         questions: [
           {
-            question: 'Rename &quot;photos/2026/&quot; to &quot;photos/2025/&quot; in R2/S3?|||Rename &quot;photos/2026/&quot; thành &quot;photos/2025/&quot; trong R2/S3?',
+            question: 'Rename "photos/2026/" to "photos/2025/" in R2/S3?|||Rename "photos/2026/" thành "photos/2025/" trong R2/S3?',
             options: [
-              'COPY each object + DELETE original. No directory concept — &quot;/&quot; is just a character in flat keys|||COPY từng object + DELETE gốc. Không có directory — &quot;/&quot; chỉ là ký tự trong flat key',
+              'COPY each object + DELETE original. No directory concept — "/" is just a character in flat keys|||COPY từng object + DELETE gốc. Không có directory — "/" chỉ là ký tự trong flat key',
               'S3 mv command|||S3 mv command',
               'Rename folder|||Rename folder',
               'Alias|||Alias',
@@ -159,10 +159,10 @@ export default {
           {
             question: 'R2 setting for AWS SDK region?|||Setting R2 cho AWS SDK region?',
             options: [
-              '<code>region: &quot;auto&quot;</code> — R2 ignores region but SDK requires string. Any other value silently ignored|||<code>region: &quot;auto&quot;</code> — R2 ignore region nhưng SDK cần string. Value khác silently ignore',
-              '&quot;us-east-1&quot;|||&quot;us-east-1&quot;',
-              '&quot;global&quot;|||&quot;global&quot;',
-              '&quot;undefined&quot;|||&quot;undefined&quot;',
+              '`region: "auto"` — R2 ignores region but SDK requires string. Any other value silently ignored|||`region: "auto"` — R2 ignore region nhưng SDK cần string. Value khác silently ignore',
+              '"us-east-1"|||"us-east-1"',
+              '"global"|||"global"',
+              '"undefined"|||"undefined"',
             ],
             correctIndex: 0, points: 1,
           },
@@ -179,7 +179,7 @@ export default {
           {
             question: 'Presigned PUT signed only host header. Vulnerability?|||Presigned PUT sign chỉ host header. Vulnerability?',
             options: [
-              'Attacker PUT with Content-Type: text/html instead of intended type → stored XSS on media domain. Fix: <code>signableHeaders: new Set([&#39;host&#39;, &#39;content-type&#39;])</code>|||Attacker PUT với Content-Type: text/html thay vì type intended → stored XSS trên media domain. Fix: <code>signableHeaders: new Set([&#39;host&#39;, &#39;content-type&#39;])</code>',
+              'Attacker PUT with Content-Type: text/html instead of intended type → stored XSS on media domain. Fix: `signableHeaders: new Set([\'host\', \'content-type\'])`|||Attacker PUT với Content-Type: text/html thay vì type intended → stored XSS trên media domain. Fix: `signableHeaders: new Set([\'host\', \'content-type\'])`',
               'No vulnerability|||Không vulnerability',
               'DDoS|||DDoS',
               'Overwrite|||Overwrite',
@@ -199,7 +199,7 @@ export default {
           {
             question: 'Cache-Control for user avatar that changes occasionally?|||Cache-Control cho user avatar đôi khi đổi?',
             options: [
-              'Best: use versioned URL (avatar-v42.jpg) + <code>max-age=31536000, immutable</code>. Avatar changes = new URL, cache doesn\'t fight|||Tốt nhất: dùng versioned URL (avatar-v42.jpg) + <code>max-age=31536000, immutable</code>. Avatar đổi = URL mới, cache không đấu',
+              'Best: use versioned URL (avatar-v42.jpg) + `max-age=31536000, immutable`. Avatar changes = new URL, cache doesn\'t fight|||Tốt nhất: dùng versioned URL (avatar-v42.jpg) + `max-age=31536000, immutable`. Avatar đổi = URL mới, cache không đấu',
               'no-cache always|||no-cache luôn',
               'max-age=0|||max-age=0',
               '10 seconds|||10 giây',

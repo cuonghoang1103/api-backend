@@ -2310,31 +2310,31 @@ await cho(200); c.close(); gia.close(); io.close(); process.exit(0);</code></pre
         timeLimitSeconds: 600,
         questions: [
           {
-            question: 'At <code>io.on(&quot;connection&quot;, s =&gt; ...)</code>, what is <code>s.conn.transport.name</code>?|||Ở <code>io.on(&quot;connection&quot;, s =&gt; ...)</code>, <code>s.conn.transport.name</code> là gì?',
+            question: 'At `io.on("connection", s => ...)`, what is `s.conn.transport.name`?|||Ở `io.on("connection", s => ...)`, `s.conn.transport.name` là gì?',
             options: [
-              '&quot;polling&quot; — the client hasn\'t upgraded yet; upgrade fires ~9ms later|||&quot;polling&quot; — client chưa upgrade; upgrade fire ~9ms sau đó',
-              '&quot;websocket&quot; — always, at connection time|||&quot;websocket&quot; — luôn, tại thời điểm connection',
+              '"polling" — the client hasn\'t upgraded yet; upgrade fires ~9ms later|||"polling" — client chưa upgrade; upgrade fire ~9ms sau đó',
+              '"websocket" — always, at connection time|||"websocket" — luôn, tại thời điểm connection',
               'undefined — transport is set later|||undefined — transport được set sau',
-              'Depends on the client&#39;s network|||Phụ thuộc network của client',
+              'Depends on the client\'s network|||Phụ thuộc network của client',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'Client sees <code>disconnect(&quot;transport close&quot;)</code>. What happens next?|||Client thấy <code>disconnect(&quot;transport close&quot;)</code>. Chuyện gì tiếp theo?',
+            question: 'Client sees `disconnect("transport close")`. What happens next?|||Client thấy `disconnect("transport close")`. Chuyện gì tiếp theo?',
             options: [
               'Client automatically retries with exponential backoff (1s, 2s, 4s, capped at 5s) — no code needed; server should DEBOUNCE presence updates by 2s to avoid UI flicker|||Client tự động thử lại với backoff (1s, 2s, 4s, tối đa 5s) — không cần code; server nên DEBOUNCE cập nhật presence 2s để tránh UI flap',
               'Nothing — client stays disconnected until user reloads|||Không gì — client stay disconnect tới khi user reload',
               'Client immediately logs out|||Client đăng xuất ngay',
-              'Server-side <code>disconnect</code> handler blocks reconnect|||Handler <code>disconnect</code> server-side chặn reconnect',
+              'Server-side `disconnect` handler blocks reconnect|||Handler `disconnect` server-side chặn reconnect',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'After reconnect, <code>socket.id</code> is <code>&quot;JAlAcN...&quot;</code> where it was <code>&quot;wk01tA...&quot;</code>. Why?|||Sau reconnect, <code>socket.id</code> là <code>&quot;JAlAcN...&quot;</code> khi trước là <code>&quot;wk01tA...&quot;</code>. Vì sao?',
+            question: 'After reconnect, `socket.id` is `"JAlAcN..."` where it was `"wk01tA..."`. Why?|||Sau reconnect, `socket.id` là `"JAlAcN..."` khi trước là `"wk01tA..."`. Vì sao?',
             options: [
-              'Server sees a fresh connection — <code>connection</code> handler fires again with a brand-new sid. Server-side state must be keyed by <code>userId</code>, not <code>socket.id</code>, to survive reconnect|||Server thấy connection MỚI hoàn toàn — handler <code>connection</code> fire lại với sid mới. State server-side phải khoá theo <code>userId</code>, không theo <code>socket.id</code>, để sống sót reconnect',
+              'Server sees a fresh connection — `connection` handler fires again with a brand-new sid. Server-side state must be keyed by `userId`, not `socket.id`, to survive reconnect|||Server thấy connection MỚI hoàn toàn — handler `connection` fire lại với sid mới. State server-side phải khoá theo `userId`, không theo `socket.id`, để sống sót reconnect',
               'A bug — sid should be stable|||Bug — sid phải ổn định',
               'The server rotated its sid pool|||Server đã xoay pool sid',
               'The client passed a new session ID|||Client đã truyền session ID mới',
@@ -2343,22 +2343,22 @@ await cho(200); c.close(); gia.close(); io.close(); process.exit(0);</code></pre
             points: 1,
           },
           {
-            question: 'Middleware <code>io.use((s, next) =&gt; { /* forgot next() */ })</code>. What does the client see?|||Middleware <code>io.use((s, next) =&gt; { /* quên next() */ })</code>. Client thấy gì?',
+            question: 'Middleware `io.use((s, next) => { /* forgot next() */ })`. What does the client see?|||Middleware `io.use((s, next) => { /* quên next() */ })`. Client thấy gì?',
             options: [
-              'Nothing for ~20-30s, then a <code>connect_error</code> with timeout — because middleware never called <code>next()</code> so the handshake never completed|||Không gì trong ~20-30s, rồi <code>connect_error</code> với timeout — vì middleware không gọi <code>next()</code> nên handshake không hoàn tất',
-              'Immediate <code>connect_error</code> with &quot;middleware missing next&quot;|||<code>connect_error</code> tức thì với &quot;middleware thiếu next&quot;',
+              'Nothing for ~20-30s, then a `connect_error` with timeout — because middleware never called `next()` so the handshake never completed|||Không gì trong ~20-30s, rồi `connect_error` với timeout — vì middleware không gọi `next()` nên handshake không hoàn tất',
+              'Immediate `connect_error` with "middleware missing next"|||`connect_error` tức thì với "middleware thiếu next"',
               'Connection succeeds silently|||Kết nối thành công âm thầm',
-              '<code>disconnect</code> event with reason &quot;middleware error&quot;|||<code>disconnect</code> với reason &quot;middleware error&quot;',
+              '`disconnect` event with reason "middleware error"|||`disconnect` với reason "middleware error"',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'You call <code>logout()</code> on every <code>connect_error</code>. What is the bug?|||Bạn gọi <code>logout()</code> mỗi <code>connect_error</code>. Bug là gì?',
+            question: 'You call `logout()` on every `connect_error`. What is the bug?|||Bạn gọi `logout()` mỗi `connect_error`. Bug là gì?',
             options: [
-              '<code>connect_error</code> fires for BOTH auth failures (should log out) AND transport errors like network drops (should NOT log out) — 5s Wi-Fi loss will kick the user to /login|||<code>connect_error</code> fire cho CẢ auth fail (nên logout) VÀ lỗi transport như mất mạng (KHÔNG nên logout) — mất Wi-Fi 5s sẽ đá user về /login',
-              '<code>logout()</code> is not synchronous|||<code>logout()</code> không đồng bộ',
-              '<code>connect_error</code> is deprecated|||<code>connect_error</code> bị deprecated',
+              '`connect_error` fires for BOTH auth failures (should log out) AND transport errors like network drops (should NOT log out) — 5s Wi-Fi loss will kick the user to /login|||`connect_error` fire cho CẢ auth fail (nên logout) VÀ lỗi transport như mất mạng (KHÔNG nên logout) — mất Wi-Fi 5s sẽ đá user về /login',
+              '`logout()` is not synchronous|||`logout()` không đồng bộ',
+              '`connect_error` is deprecated|||`connect_error` bị deprecated',
               'The event only fires after 30s|||Event chỉ fire sau 30s',
             ],
             correctIndex: 0,
@@ -2367,7 +2367,7 @@ await cho(200); c.close(); gia.close(); io.close(); process.exit(0);</code></pre
           {
             question: 'Which state pattern fits chat MESSAGES (must not be lost)?|||Pattern state nào hợp với TIN NHẮN chat (không được mất)?',
             options: [
-              'Pattern 3 client-refetched — messages live in DB anyway; on reconnect fetch <code>?since=lastSeen</code>. Do not rely on emit reaching the client|||Pattern 3 client refetch — tin nhắn vốn ở DB; khi reconnect fetch <code>?since=lastSeen</code>. Không dựa vào emit tới client',
+              'Pattern 3 client-refetched — messages live in DB anyway; on reconnect fetch `?since=lastSeen`. Do not rely on emit reaching the client|||Pattern 3 client refetch — tin nhắn vốn ở DB; khi reconnect fetch `?since=lastSeen`. Không dựa vào emit tới client',
               'Pattern 1 ephemeral — messages are OK to lose on reconnect|||Pattern 1 ephemeral — tin nhắn OK mất khi reconnect',
               'Pattern 2 server RAM — server holds every message in memory|||Pattern 2 server RAM — server giữ mọi tin trong bộ nhớ',
               'None — messages should be a HTTP POST, not socket|||Không — tin nhắn nên là HTTP POST, không socket',

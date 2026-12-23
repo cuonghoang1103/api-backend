@@ -2773,7 +2773,7 @@ process.exit(0);</code></pre>
         timeLimitSeconds: 600,
         questions: [
           {
-            question: 'In a 4-worker cluster WITHOUT Redis adapter, <code>io.to(&quot;room&quot;).emit(...)</code> reaches how many recipients?|||Trong cluster 4 worker KHÔNG có Redis adapter, <code>io.to(&quot;room&quot;).emit(...)</code> đến bao nhiêu người nhận?',
+            question: 'In a 4-worker cluster WITHOUT Redis adapter, `io.to("room").emit(...)` reaches how many recipients?|||Trong cluster 4 worker KHÔNG có Redis adapter, `io.to("room").emit(...)` đến bao nhiêu người nhận?',
             options: [
               'Only the sockets on the CURRENT worker — roughly 1/4 of the room. Silent partial delivery. Fix: attach Redis adapter (pub/sub across workers)|||Chỉ socket trên worker HIỆN TẠI — khoảng 1/4 room. Delivery một phần âm thầm. Fix: attach Redis adapter (pub/sub qua worker)',
               'All sockets in the room, socket.io handles cluster automatically|||Mọi socket trong room, socket.io tự xử lý cluster',
@@ -2784,7 +2784,7 @@ process.exit(0);</code></pre>
             points: 1,
           },
           {
-            question: 'What does <code>await io.fetchSockets()</code> return in a cluster with Redis adapter?|||<code>await io.fetchSockets()</code> trong cluster có Redis adapter trả gì?',
+            question: 'What does `await io.fetchSockets()` return in a cluster with Redis adapter?|||`await io.fetchSockets()` trong cluster có Redis adapter trả gì?',
             options: [
               'An array of RemoteSocket instances from ALL workers — a cluster-aware view; supports emit and data access but NOT on/off (RemoteSocket does not subscribe)|||Mảng RemoteSocket từ MỌI worker — cluster-aware; hỗ trợ emit và truy cập data nhưng KHÔNG on/off (RemoteSocket không subscribe)',
               'Only sockets on the current worker|||Chỉ socket trên worker hiện tại',
@@ -2828,7 +2828,7 @@ process.exit(0);</code></pre>
             points: 1,
           },
           {
-            question: 'Which is TRUE about <code>@socket.io/redis-streams-adapter</code>?|||Điều gì ĐÚNG về <code>@socket.io/redis-streams-adapter</code>?',
+            question: 'Which is TRUE about `@socket.io/redis-streams-adapter`?|||Điều gì ĐÚNG về `@socket.io/redis-streams-adapter`?',
             options: [
               'Uses Redis Streams which PERSIST messages — a worker joining late can REPLAY missed messages; useful when clients reconnect after long offline periods|||Dùng Redis Streams PERSIST messages — worker join muộn có thể REPLAY messages đã mất; hữu ích khi client reconnect sau offline lâu',
               'Faster than pub/sub adapter|||Nhanh hơn pub/sub adapter',

@@ -1183,7 +1183,7 @@ Range 0-99 trên signed URL ⇒ HTTP 206 · 100 byte (video tua được)</div>
         timeLimitSeconds: 360,
         questions: [
           {
-            question: 'Serving avatar to browser via <code>https://xxx.r2.cloudflarestorage.com/...</code>. What happens?|||Serve avatar cho browser qua <code>https://xxx.r2.cloudflarestorage.com/...</code>. Chuyện gì?',
+            question: 'Serving avatar to browser via `https://xxx.r2.cloudflarestorage.com/...`. What happens?|||Serve avatar cho browser qua `https://xxx.r2.cloudflarestorage.com/...`. Chuyện gì?',
             options: [
               'Requires a signature — the browser gets 403 AccessDenied (no SigV4 signature). Use the custom-domain URL that goes through the CDN (public, cached)|||Cần chữ ký — trình duyệt nhận 403 AccessDenied (không có chữ ký SigV4). Dùng URL tên miền riêng qua CDN (public, cached)',
               'Works fine|||Chạy ok',

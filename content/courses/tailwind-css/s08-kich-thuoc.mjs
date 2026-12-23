@@ -913,9 +913,9 @@ fi
         timeLimitSeconds: 720,
         questions: [
           {
-            question: 'The build emits 371.550 bytes of CSS and 3.664 rules. Why is the rule count the more reassuring of the two numbers?|||Bản dựng phát ra 371.550 byte CSS và 3.664 quy tắc. Vì sao SỐ QUY TẮC mới là con số đáng yên tâm hơn trong hai cái?',
+            question: 'The build emits 371,550 bytes of CSS and 3,664 rules. Why is the rule count the more reassuring of the two numbers?|||Bản dựng phát ra 371.550 byte CSS và 3.664 quy tắc. Vì sao SỐ QUY TẮC mới là con số đáng yên tâm hơn trong hai cái?',
             options: [
-              'Because it independently confirms the scan worked — Section 0 counted 3.683 distinct utility classes in the source by a completely different method, and the two agree to within 0,5%|||Vì nó XÁC NHẬN ĐỘC LẬP rằng phép quét đã chạy đúng — Mục 0 đếm được 3.683 lớp tiện ích khác nhau trong mã nguồn bằng một phương pháp HOÀN TOÀN KHÁC, và hai con số khớp nhau trong 0,5%',
+              'Because it independently confirms the scan worked — Section 0 counted 3,683 distinct utility classes in the source by a completely different method, and the two agree to within 0.5%|||Vì nó XÁC NHẬN ĐỘC LẬP rằng phép quét đã chạy đúng — Mục 0 đếm được 3.683 lớp tiện ích khác nhau trong mã nguồn bằng một phương pháp HOÀN TOÀN KHÁC, và hai con số khớp nhau trong 0,5%',
               'Because rule count is what browsers spend time parsing, and bytes are irrelevant to parse cost|||Vì số quy tắc là thứ trình duyệt tốn thời gian phân tích, còn byte thì không liên quan gì tới chi phí phân tích',
               'Because Tailwind guarantees one rule per class in the config|||Vì Tailwind bảo đảm mỗi lớp trong config cho đúng một quy tắc',
               'Because the raw byte count changes with the minifier and the rule count does not|||Vì số byte thô thay đổi theo bộ rút gọn còn số quy tắc thì không',
@@ -924,10 +924,10 @@ fi
             points: 1,
           },
           {
-            question: 'Tailwind&#39;s output is 371.550 raw bytes and <code>globals.css</code> is 166.234. Which costs more to transfer, and what does that prove?|||Đầu ra Tailwind là 371.550 byte thô còn <code>globals.css</code> là 166.234. Cái nào tốn NHIỀU HƠN qua mạng, và điều đó chứng minh gì?',
+            question: 'Tailwind\'s output is 371,550 raw bytes and `globals.css` is 166,234. Which costs more to transfer, and what does that prove?|||Đầu ra Tailwind là 371.550 byte thô còn `globals.css` là 166.234. Cái nào tốn NHIỀU HƠN qua mạng, và điều đó chứng minh gì?',
             options: [
-              '<code>globals.css</code> — 45.229 gzipped against Tailwind&#39;s 43.623. Less than half the raw size, more bytes on the wire, so raw size is not a proxy for transfer size when internal repetition differs|||<code>globals.css</code> — 45.229 byte gzip so với 43.623 của Tailwind. Chưa bằng NỬA kích thước thô mà tốn nhiều byte hơn qua mạng, nên kích thước thô KHÔNG đại diện cho kích thước truyền khi độ lặp bên trong khác nhau',
-              'Tailwind — it is 2,2× larger raw, so it is roughly 2,2× larger compressed too|||Tailwind — nó lớn gấp 2,2 lần khi thô, nên nén xong cũng lớn gấp khoảng 2,2 lần',
+              '`globals.css` — 45,229 gzipped against Tailwind\'s 43,623. Less than half the raw size, more bytes on the wire, so raw size is not a proxy for transfer size when internal repetition differs|||`globals.css` — 45.229 byte gzip so với 43.623 của Tailwind. Chưa bằng NỬA kích thước thô mà tốn nhiều byte hơn qua mạng, nên kích thước thô KHÔNG đại diện cho kích thước truyền khi độ lặp bên trong khác nhau',
+              'Tailwind — it is 2.2× larger raw, so it is roughly 2.2× larger compressed too|||Tailwind — nó lớn gấp 2,2 lần khi thô, nên nén xong cũng lớn gấp khoảng 2,2 lần',
               'They transfer identically, because gzip normalises all CSS to the same density|||Chúng truyền y hệt nhau, vì gzip đưa mọi CSS về cùng một mật độ',
               'Impossible to say without knowing which minifier ran|||Không thể nói được nếu chưa biết bộ rút gọn nào đã chạy',
             ],
@@ -935,7 +935,7 @@ fi
             points: 1,
           },
           {
-            question: 'Why does utility CSS compress 2,3× better than hand-written CSS of the same kind of content?|||Vì sao CSS tiện ích nén TỐT HƠN 2,3 lần so với CSS viết tay cùng loại nội dung?',
+            question: 'Why does utility CSS compress 2.3× better than hand-written CSS of the same kind of content?|||Vì sao CSS tiện ích nén TỐT HƠN 2,3 lần so với CSS viết tay cùng loại nội dung?',
             options: [
               'gzip replaces repeated byte sequences with back-references, and sorted utility output is pathologically repetitive — thousands of rules with the same property names and values from a small scale, sitting adjacent|||gzip thay các dãy byte lặp bằng tham chiếu lùi, mà đầu ra tiện ích ĐÃ SẮP XẾP thì lặp đến mức bệnh lý — hàng nghìn quy tắc cùng tên thuộc tính, cùng giá trị lấy từ một thang nhỏ, nằm SÁT NHAU',
               'Because Tailwind pre-compresses its output before writing the file|||Vì Tailwind nén trước đầu ra rồi mới ghi file',
@@ -946,10 +946,10 @@ fi
             points: 1,
           },
           {
-            question: 'Weighed separately: base 10.379 B, components 706 B, utilities 356.346 B. What follows?|||Cân riêng từng phần: base 10.379 B, components 706 B, utilities 356.346 B. Suy ra điều gì?',
+            question: 'Weighed separately: base 10,379 B, components 706 B, utilities 356,346 B. What follows?|||Cân riêng từng phần: base 10.379 B, components 706 B, utilities 356.346 B. Suy ra điều gì?',
             options: [
               'Utilities are 96% of the payload, so every conversation about CSS size is a conversation about utilities — and the 706-byte components band is small because this repo puts almost no custom CSS inside a layer|||Tiện ích là 96% tải trọng, nên mọi cuộc bàn về kích thước CSS đều là cuộc bàn về TIỆN ÍCH — và dải components 706 byte nhỏ vì kho này gần như KHÔNG đặt CSS tuỳ biến nào trong layer',
-              'Preflight is the obvious place to cut, since 10.379 bytes is the second-largest band|||Preflight là chỗ cắt hiển nhiên, vì 10.379 byte là dải lớn thứ hai',
+              'Preflight is the obvious place to cut, since 10,379 bytes is the second-largest band|||Preflight là chỗ cắt hiển nhiên, vì 10.379 byte là dải lớn thứ hai',
               'The components band is broken — 706 bytes means the directive failed to emit|||Dải components bị hỏng — 706 byte nghĩa là chỉ thị không phát ra được gì',
               'Base and components together are worth optimising before utilities, because they are easier to change|||Base và components gộp lại đáng tối ưu TRƯỚC tiện ích, vì chúng dễ sửa hơn',
             ],
@@ -959,18 +959,18 @@ fi
           {
             question: 'Which rule family is disproportionately expensive, and by how much?|||Nhóm quy tắc nào đắt một cách MẤT CÂN ĐỐI, và đắt bao nhiêu?',
             options: [
-              'Gradient and shadow — 434 rules carrying 90.130 bytes: 11,8% of rules but 28,4% of bytes, so 2,4× heavier per rule than average, because both emit long multi-part values and this repo stacks four shadow layers|||Gradient và bóng — 434 quy tắc mang 90.130 byte: 11,8% số quy tắc nhưng 28,4% số byte, tức nặng gấp 2,4 lần trung bình mỗi quy tắc, vì cả hai phát ra giá trị NHIỀU PHẦN dài và kho này xếp bốn lớp bóng',
+              'Gradient and shadow — 434 rules carrying 90,130 bytes: 11.8% of rules but 28.4% of bytes, so 2.4× heavier per rule than average, because both emit long multi-part values and this repo stacks four shadow layers|||Gradient và bóng — 434 quy tắc mang 90.130 byte: 11,8% số quy tắc nhưng 28,4% số byte, tức nặng gấp 2,4 lần trung bình mỗi quy tắc, vì cả hai phát ra giá trị NHIỀU PHẦN dài và kho này xếp bốn lớp bóng',
               'Spacing — it has the most rules, so it must carry the most bytes|||Khoảng cách — nó có nhiều quy tắc nhất, nên hẳn phải mang nhiều byte nhất',
               'Animation — nine rules but very long keyframe bodies|||Hoạt ảnh — chín quy tắc nhưng thân keyframe rất dài',
-              'Colour — 2.677 dark-theme uses make it the heaviest family|||Màu — 2.677 lượt dùng theme tối làm nó thành nhóm nặng nhất',
+              'Colour — 2,677 dark-theme uses make it the heaviest family|||Màu — 2.677 lượt dùng theme tối làm nó thành nhóm nặng nhất',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'A colleague reports the CSS build got 36× faster overnight — 147 ms instead of 5.300 ms. What do you check first?|||Một đồng nghiệp báo bản dựng CSS đột nhiên NHANH GẤP 36 LẦN qua một đêm — 147 ms thay vì 5.300 ms. Bạn kiểm tra gì TRƯỚC?',
+            question: 'A colleague reports the CSS build got 36× faster overnight — 147 ms instead of 5,300 ms. What do you check first?|||Một đồng nghiệp báo bản dựng CSS đột nhiên NHANH GẤP 36 LẦN qua một đêm — 147 ms thay vì 5.300 ms. Bạn kiểm tra gì TRƯỚC?',
             options: [
-              'The rule count and output size — a broken <code>content</code> glob emits 10.379 bytes and ZERO rules, which is exactly Preflight alone. Fast is the symptom; scanning nothing is the cause|||Số quy tắc và kích thước đầu ra — một glob <code>content</code> hỏng phát ra 10.379 byte và KHÔNG quy tắc nào, đúng bằng một mình Preflight. NHANH là triệu chứng; không quét gì mới là nguyên nhân',
+              'The rule count and output size — a broken `content` glob emits 10,379 bytes and ZERO rules, which is exactly Preflight alone. Fast is the symptom; scanning nothing is the cause|||Số quy tắc và kích thước đầu ra — một glob `content` hỏng phát ra 10.379 byte và KHÔNG quy tắc nào, đúng bằng một mình Preflight. NHANH là triệu chứng; không quét gì mới là nguyên nhân',
               'Whether the machine has more RAM available than yesterday|||Xem máy có nhiều RAM rảnh hơn hôm qua không',
               'Nothing — a faster build is unambiguously good news|||Không gì cả — dựng nhanh hơn là tin tốt không cần bàn',
               'Whether someone enabled the Tailwind build cache|||Xem có ai bật bộ đệm dựng của Tailwind không',
@@ -990,10 +990,10 @@ fi
             points: 1,
           },
           {
-            question: 'Which of these is the chapter&#39;s actual conclusion about optimisation work?|||Cái nào là KẾT LUẬN THẬT của chương này về việc tối ưu?',
+            question: 'Which of these is the chapter\'s actual conclusion about optimisation work?|||Cái nào là KẾT LUẬN THẬT của chương này về việc tối ưu?',
             options: [
               'Enable compression and set cache headers — two config lines worth 99% of the available win — then STOP, because at 45 KB the remaining leverage is in fonts and images, not CSS|||Bật nén và đặt header cache — hai dòng cấu hình đáng 99% cái lợi có sẵn — rồi DỪNG, vì ở mức 45 KB thì đòn bẩy còn lại nằm ở FONT và ẢNH, không phải CSS',
-              'Disable Preflight to recover 6,5% of the payload|||Tắt Preflight để lấy lại 6,5% tải trọng',
+              'Disable Preflight to recover 6.5% of the payload|||Tắt Preflight để lấy lại 6,5% tải trọng',
               'Split the CSS per route so each page downloads only what it needs|||Chẻ CSS theo từng route để mỗi trang chỉ tải phần nó cần',
               'Add a precautionary safelist so no class can ever be missed|||Thêm một safelist phòng xa để không lớp nào bị bỏ sót',
             ],

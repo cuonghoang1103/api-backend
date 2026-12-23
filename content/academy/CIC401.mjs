@@ -549,7 +549,7 @@ Ch7 (十个成语 dùng như ẩn dụ có sẵn — xem Chương 7)
   ]]);
 
 const c8q = quiz('cic401-quiz-8', 'Quiz 8 — HSK6 review|||Quiz 8 — Ôn tập HSK6', [
-  { id: 'q1', question: 'Trong khung 5 đoạn của bài nghị luận (议论文), đoạn "让步与反驳" nằm ở vị trí nào?', options: ['Đoạn 3, sau luận chứng ủng hộ và trước phần đào sâu', 'Đoạn mở bài đầu tiên', 'Đoạn kết luận cuối cùng', 'Không thuộc cấu trúc bài nghị luận'], correctIndex: 0, explanation: 'Khung 5 đoạn: mở bài → luận chứng ủng hộ → nhượng bộ &amp; phản bác → đào sâu → kết luận.' },
+  { id: 'q1', question: 'Trong khung 5 đoạn của bài nghị luận (议论文), đoạn "让步与反驳" nằm ở vị trí nào?', options: ['Đoạn 3, sau luận chứng ủng hộ và trước phần đào sâu', 'Đoạn mở bài đầu tiên', 'Đoạn kết luận cuối cùng', 'Không thuộc cấu trúc bài nghị luận'], correctIndex: 0, explanation: 'Khung 5 đoạn: mở bài → luận chứng ủng hộ → nhượng bộ & phản bác → đào sâu → kết luận.' },
   { id: 'q2', question: 'Chiến thuật đọc hiểu HSK6 khuyên nên chú ý từ nào để tìm điểm "bản lề" của lập luận?', options: ['而/但是/然而/却', '的/了/吗/呢', '一/二/三/四', '很/太/非常/特别'], correctIndex: 0, explanation: 'Các từ chuyển ý như 而/但是/然而/却 đánh dấu chỗ lập luận đổi hướng — câu sau đó thường chứa ý chính.' },
   { id: 'q3', question: 'Vì sao nên thuộc sẵn MỘT khung kết luận (综上所述…归根结底…) thay vì ứng biến mỗi lần?', options: ['Vì một kết luận vững chắc, tái sử dụng được ăn điểm cao hơn ứng biến vội vàng dưới áp lực thời gian', 'Vì giám khảo chỉ chấm điểm đoạn kết luận', 'Vì đề thi không cho phép viết kết luận khác nhau giữa các bài', 'Vì từ vựng trong đoạn kết luận không được lặp lại ở đoạn khác'], correctIndex: 0, explanation: 'Một khung kết luận đã luyện kỹ giúp tránh lỗi cấu trúc/ngữ pháp khi viết vội trong thời gian thi có hạn.' },
 ]);

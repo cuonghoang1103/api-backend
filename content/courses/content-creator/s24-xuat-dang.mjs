@@ -642,7 +642,7 @@ ${slide('cr-24', 14, '"Fair use" vs Luật Sở hữu trí tuệ Việt Nam')}
         timeLimitSeconds: 900,
         questions: [
           {
-            question: 'You export a 1080p video for YouTube with &#96;-b:v 8M -maxrate 8M -bufsize 16M&#96;. x264\'s own log prints &#96;rc=cbr&#96; instead of the variable bitrate YouTube recommends. What actually caused this?|||Bạn xuất video 1080p cho YouTube với &#96;-b:v 8M -maxrate 8M -bufsize 16M&#96;. Log của chính x264 in ra &#96;rc=cbr&#96; thay vì bitrate biến đổi YouTube khuyến nghị. Điều gì thật sự gây ra chuyện này?',
+            question: 'You export a 1080p video for YouTube with `-b:v 8M -maxrate 8M -bufsize 16M`. x264\'s own log prints `rc=cbr` instead of the variable bitrate YouTube recommends. What actually caused this?|||Bạn xuất video 1080p cho YouTube với `-b:v 8M -maxrate 8M -bufsize 16M`. Log của chính x264 in ra `rc=cbr` thay vì bitrate biến đổi YouTube khuyến nghị. Điều gì thật sự gây ra chuyện này?',
             options: [
               'Setting -maxrate equal to -b:v collapses x264\'s rate control into a near-constant mode|||Đặt -maxrate bằng -b:v làm chế độ kiểm soát tốc độ của x264 co về gần như hằng số',
               'The -bufsize value was too small for any bitrate mode to work|||Giá trị -bufsize quá nhỏ nên không chế độ bitrate nào hoạt động được',

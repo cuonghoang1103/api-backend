@@ -950,7 +950,7 @@ cva() KHONG bọc cn()                         : 12   file
           {
             question: 'Which question in the four-question tree does NOT belong?|||Câu nào KHÔNG thuộc cây bốn câu hỏi?',
             options: [
-              'Should I add <code>!important</code> to force it?|||Có nên thêm <code>!important</code> để ép không?',
+              'Should I add `!important` to force it?|||Có nên thêm `!important` để ép không?',
               'Was the rule generated at all?|||Quy tắc có được phát sinh không?',
               'Is another rule overriding it?|||Có quy tắc khác đang đè nó không?',
               'Which appears later in the emitted CSS?|||Cái nào xuất hiện sau trong CSS phát sinh?',
@@ -959,7 +959,7 @@ cva() KHONG bọc cn()                         : 12   file
             points: 1,
           },
           {
-            question: '<code>grep -c &quot;bg-bg-elevated&quot; out.css</code> returns 0. What has that told you?|||<code>grep -c &quot;bg-bg-elevated&quot; out.css</code> trả 0. Điều đó nói với bạn cái gì?',
+            question: '`grep -c "bg-bg-elevated" out.css` returns 0. What has that told you?|||`grep -c "bg-bg-elevated" out.css` trả 0. Điều đó nói với bạn cái gì?',
             options: [
               'Q1 answered NO — the rule does not exist. Everything downstream (Q2/Q3/Q4/!important) is moot; the class needs a token declaration before anything else|||Q1 trả KHÔNG — quy tắc không tồn tại. Mọi thứ xuôi dòng (Q2/Q3/Q4/!important) đều vô nghĩa; lớp cần một khai báo token trước khi làm bất cứ điều gì khác',
               'The class needs !important to become visible|||Lớp cần !important để lộ ra',
@@ -970,31 +970,31 @@ cva() KHONG bọc cn()                         : 12   file
             points: 1,
           },
           {
-            question: 'You see <code>mt-1 mt-2 mt-3 mt-4 mt-8 mt-10 mt-12 mt-16 mt-20 mt-24 mt-32</code> and want to know which applies. Where do you look?|||Bạn thấy <code>mt-1 mt-2 mt-3 mt-4 mt-8 mt-10 mt-12 mt-16 mt-20 mt-24 mt-32</code> và muốn biết cái nào áp. Bạn nhìn ở đâu?',
+            question: 'You see `mt-1 mt-2 mt-3 mt-4 mt-8 mt-10 mt-12 mt-16 mt-20 mt-24 mt-32` and want to know which applies. Where do you look?|||Bạn thấy `mt-1 mt-2 mt-3 mt-4 mt-8 mt-10 mt-12 mt-16 mt-20 mt-24 mt-32` và muốn biết cái nào áp. Bạn nhìn ở đâu?',
             options: [
-              'DevTools Styles panel — the winner is at the top without a strikethrough. In this case it is <code>mt-8</code>, because Tailwind sorts utilities as strings and &quot;8&quot; sits last alphabetically among {1,10,12,16,2,20,24,3,32,4,8}|||Bảng Styles của DevTools — kẻ thắng ở trên cùng không gạch. Ở đây là <code>mt-8</code>, vì Tailwind sắp utility theo chuỗi và &quot;8&quot; đứng cuối alphabet trong {1,10,12,16,2,20,24,3,32,4,8}',
-              'The last one written wins, always — so <code>mt-32</code>|||Cái viết cuối luôn thắng — nên <code>mt-32</code>',
-              'The largest value wins — so <code>mt-32</code>|||Giá trị lớn nhất thắng — nên <code>mt-32</code>',
+              'DevTools Styles panel — the winner is at the top without a strikethrough. In this case it is `mt-8`, because Tailwind sorts utilities as strings and "8" sits last alphabetically among {1,10,12,16,2,20,24,3,32,4,8}|||Bảng Styles của DevTools — kẻ thắng ở trên cùng không gạch. Ở đây là `mt-8`, vì Tailwind sắp utility theo chuỗi và "8" đứng cuối alphabet trong {1,10,12,16,2,20,24,3,32,4,8}',
+              'The last one written wins, always — so `mt-32`|||Cái viết cuối luôn thắng — nên `mt-32`',
+              'The largest value wins — so `mt-32`|||Giá trị lớn nhất thắng — nên `mt-32`',
               'DevTools Computed panel shows the winning class name|||Bảng Computed của DevTools cho tên lớp thắng',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'A rule in <code>@layer components</code> at specificity 0,2,1 is still overridden by a <code>.text-red-500</code> utility at 0,1,0. Why?|||Một quy tắc trong <code>@layer components</code> ở độ đặc hiệu 0,2,1 vẫn bị <code>.text-red-500</code> ở 0,1,0 đè. Vì sao?',
+            question: 'A rule in `@layer components` at specificity 0,2,1 is still overridden by a `.text-red-500` utility at 0,1,0. Why?|||Một quy tắc trong `@layer components` ở độ đặc hiệu 0,2,1 vẫn bị `.text-red-500` ở 0,1,0 đè. Vì sao?',
             options: [
-              'It is NOT — <code>@layer</code> only decides ties on specificity. The 0,2,1 rule wins against the 0,1,0 utility regardless of which layer either sits in|||KHÔNG — <code>@layer</code> chỉ quyết định khi độ đặc hiệu HOÀ. Quy tắc 0,2,1 thắng utility 0,1,0 bất kể mỗi cái nằm ở layer nào',
+              'It is NOT — `@layer` only decides ties on specificity. The 0,2,1 rule wins against the 0,1,0 utility regardless of which layer either sits in|||KHÔNG — `@layer` chỉ quyết định khi độ đặc hiệu HOÀ. Quy tắc 0,2,1 thắng utility 0,1,0 bất kể mỗi cái nằm ở layer nào',
               'Because Tailwind strips @layer at build time so it does nothing|||Vì Tailwind xoá @layer lúc dựng nên nó không làm gì',
               'Because utilities always win against custom CSS|||Vì utility luôn thắng CSS tuỳ biến',
-              'Because <code>text-red-500</code> is emitted after the layer block|||Vì <code>text-red-500</code> phát sinh sau khối layer',
+              'Because `text-red-500` is emitted after the layer block|||Vì `text-red-500` phát sinh sau khối layer',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'Of 620 hand-written <code>.rich-content</code> rules, how many can be tied by a single-class utility?|||Trong 620 quy tắc <code>.rich-content</code> viết tay, bao nhiêu cái có thể HOÀ với một utility lớp-đơn?',
+            question: 'Of 620 hand-written `.rich-content` rules, how many can be tied by a single-class utility?|||Trong 620 quy tắc `.rich-content` viết tay, bao nhiêu cái có thể HOÀ với một utility lớp-đơn?',
             options: [
-              '40 out of 620 (6,5%). The other 580 use descendant or double-class selectors that outrank a 0,1,0 utility on specificity from anywhere — utility cannot reach them|||40 trên 620 (6,5%). 580 cái còn lại dùng selector con cháu hoặc hai-lớp vượt utility 0,1,0 về độ đặc hiệu ở bất cứ đâu — utility không tới được',
+              '40 out of 620 (6.5%). The other 580 use descendant or double-class selectors that outrank a 0,1,0 utility on specificity from anywhere — utility cannot reach them|||40 trên 620 (6,5%). 580 cái còn lại dùng selector con cháu hoặc hai-lớp vượt utility 0,1,0 về độ đặc hiệu ở bất cứ đâu — utility không tới được',
               'All 620 — every rule can be tied by adding more utility classes|||Cả 620 — mọi quy tắc đều tie được bằng cách thêm utility',
               'None — utility can never override hand-written CSS|||Không cái nào — utility không bao giờ đè được CSS viết tay',
               '620 — that is what @layer is for|||620 — đó là chức năng của @layer',
@@ -1003,9 +1003,9 @@ cva() KHONG bọc cn()                         : 12   file
             points: 1,
           },
           {
-            question: 'When is <code>!important</code> (or <code>!mt-4</code>) genuinely the right fix?|||Khi nào <code>!important</code> (hoặc <code>!mt-4</code>) thật sự là bản vá đúng?',
+            question: 'When is `!important` (or `!mt-4`) genuinely the right fix?|||Khi nào `!important` (hoặc `!mt-4`) thật sự là bản vá đúng?',
             options: [
-              'Only when you do not control the competitor&#39;s selector — typically inline styles from a third-party UI library. Inside your own codebase, every other case has a cheaper fix|||Chỉ khi bạn không kiểm soát selector của đối thủ — thường là inline style từ thư viện UI bên thứ ba. Bên trong kho mã của bạn, mọi trường hợp khác đều có bản vá rẻ hơn',
+              'Only when you do not control the competitor\'s selector — typically inline styles from a third-party UI library. Inside your own codebase, every other case has a cheaper fix|||Chỉ khi bạn không kiểm soát selector của đối thủ — thường là inline style từ thư viện UI bên thứ ba. Bên trong kho mã của bạn, mọi trường hợp khác đều có bản vá rẻ hơn',
               'Any time an override does not work on the first try|||Bất cứ khi nào override không chạy lần đầu',
               'When two utilities collide — it is the standard way to break ties|||Khi hai utility đụng nhau — đó là cách chuẩn phá hoà',
               'Never — !important should be removed entirely|||Không bao giờ — !important nên bị bỏ hoàn toàn',
@@ -1016,16 +1016,16 @@ cva() KHONG bọc cn()                         : 12   file
           {
             question: 'Which of these AI-generated patterns creates the WORST class-name detection failure?|||Pattern nào máy sinh mã AI tạo ra hỏng phát-hiện-tên-lớp TỆ NHẤT?',
             options: [
-              '<code>&#96;text-\${size}&#96;</code> — Tailwind sees only the prefix <code>text-</code>, and the class name is never scanned. Q1 fails and no utility exists to apply|||<code>&#96;text-\${size}&#96;</code> — Tailwind chỉ thấy tiền tố <code>text-</code>, và tên lớp không bao giờ được quét. Q1 fail và không utility nào tồn tại để áp',
-              '<code>cva()</code> with three variants — this compiles fine|||<code>cva()</code> với ba variant — cái này biên dịch ổn',
-              '<code>&#96;btn btn-primary&#96;</code> — literal names split by space|||<code>&#96;btn btn-primary&#96;</code> — tên literal chia bằng khoảng trắng',
-              '<code>&#96;\${styles[variant]}&#96;</code> where <code>styles</code> is a full-name lookup|||<code>&#96;\${styles[variant]}&#96;</code> với <code>styles</code> là lookup tên đầy đủ',
+              '`` `text-${size}` `` — Tailwind sees only the prefix `text-`, and the class name is never scanned. Q1 fails and no utility exists to apply|||`` `text-${size}` `` — Tailwind chỉ thấy tiền tố `text-`, và tên lớp không bao giờ được quét. Q1 fail và không utility nào tồn tại để áp',
+              '`cva()` with three variants — this compiles fine|||`cva()` với ba variant — cái này biên dịch ổn',
+              '`` `btn btn-primary` `` — literal names split by space|||`` `btn btn-primary` `` — tên literal chia bằng khoảng trắng',
+              '`` `${styles[variant]}` `` where `styles` is a full-name lookup|||`` `${styles[variant]}` `` với `styles` là lookup tên đầy đủ',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'What is the more reliable way to keep AI-generated code using <code>cn()</code>?|||Cách nào ĐÁNG TIN hơn để giữ code AI dùng <code>cn()</code>?',
+            question: 'What is the more reliable way to keep AI-generated code using `cn()`?|||Cách nào ĐÁNG TIN hơn để giữ code AI dùng `cn()`?',
             options: [
               'An ESLint rule that rejects the commit — because instructions in a system prompt are followed on turn 1 and forgotten on turn 3 as the context window fills|||Một ESLint rule TỪ CHỐI commit — vì hướng dẫn trong system prompt được theo ở lượt 1 và quên ở lượt 3 khi context window đầy',
               'A warning comment in the README|||Một comment cảnh báo trong README',

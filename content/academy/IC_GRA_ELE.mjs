@@ -275,7 +275,7 @@ const c3 = doc('ic-gra-ele-3-1-eda-flow', '3.1 — EDA tools & the design flow||
 const c3q = quiz('ic-gra-ele-quiz-3', 'Quiz 3 — EDA & flow|||Quiz 3 — EDA & luồng', [
   { id: 'q1', question: 'Trong luồng số, bước "Synthesis" (tổng hợp) làm gì?', options: ['Biến RTL thành netlist cổng logic', 'Vẽ schematic analog', 'Mô phỏng SPICE', 'Đóng gói chip vào vỏ'], correctIndex: 0, explanation: 'Synthesis biến mã RTL (Verilog/VHDL) thành netlist các cổng logic.' },
   { id: 'q2', question: 'Bộ công cụ mã nguồn mở nào cho luồng SỐ đầy đủ RTL-to-GDSII?', options: ['ngspice + Xschem', 'Yosys + OpenLane + Sky130', 'Cadence Virtuoso', 'Chỉ Verilator'], correctIndex: 1, explanation: 'Yosys (tổng hợp) + OpenLane (place-and-route) + PDK Sky130 tạo luồng số RTL-to-GDSII miễn phí.' },
-  { id: 'q3', question: 'DRC / LVS trong luồng analog dùng để?', options: ['Viết testbench UVM', 'Kiểm layout đúng luật &amp; khớp schematic', 'Tổng hợp RTL', 'Chọn chủ đề đồ án'], correctIndex: 1, explanation: 'DRC kiểm luật thiết kế của layout, LVS kiểm layout khớp với schematic (netlist).' },
+  { id: 'q3', question: 'DRC / LVS trong luồng analog dùng để?', options: ['Viết testbench UVM', 'Kiểm layout đúng luật & khớp schematic', 'Tổng hợp RTL', 'Chọn chủ đề đồ án'], correctIndex: 1, explanation: 'DRC kiểm luật thiết kế của layout, LVS kiểm layout khớp với schematic (netlist).' },
 ]);
 
 const c4 = doc('ic-gra-ele-4-1-learning-contract', '4.1 — Self-study method & the learning contract|||4.1 — Phương pháp tự học & lập learning contract',

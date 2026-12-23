@@ -1083,7 +1083,7 @@ colors: {
         timeLimitSeconds: 720,
         questions: [
           {
-            question: 'Why does <code>colors: { primary: "var(--text-primary)" }</code> make one class correct in both themes?|||Vì sao <code>colors: { primary: "var(--text-primary)" }</code> làm MỘT lớp đúng ở cả hai theme?',
+            question: 'Why does `colors: { primary: "var(--text-primary)" }` make one class correct in both themes?|||Vì sao `colors: { primary: "var(--text-primary)" }` làm MỘT lớp đúng ở cả hai theme?',
             options: [
               'Tailwind emits the variable literally and never resolves it — resolution happens in the browser per element, so toggling a theme class re-resolves every use with no rebuild and no variant|||Tailwind phát sinh cái biến NGUYÊN VĂN và không bao giờ phân giải nó — việc phân giải xảy ra trong trình duyệt theo từng thẻ, nên bật một lớp theme sẽ phân giải lại mọi lượt dùng mà không cần dựng lại và không cần biến thể',
               'Tailwind generates two rules, one per theme|||Tailwind phát sinh hai quy tắc, mỗi theme một cái',
@@ -1094,7 +1094,7 @@ colors: {
             points: 1,
           },
           {
-            question: 'With <code>naive: "var(--c)"</code> in the config, what does <code>bg-naive/50</code> produce?|||Với <code>naive: "var(--c)"</code> trong config, <code>bg-naive/50</code> đẻ ra gì?',
+            question: 'With `naive: "var(--c)"` in the config, what does `bg-naive/50` produce?|||Với `naive: "var(--c)"` trong config, `bg-naive/50` đẻ ra gì?',
             options: [
               'Nothing — the rule is NOT generated at all, because Tailwind cannot inject an alpha channel into an opaque value it does not understand. The class is in the markup and refers to nothing|||KHÔNG GÌ — quy tắc KHÔNG hề được phát sinh, vì Tailwind không chèn được một kênh alpha vào một giá trị đục mà nó không hiểu. Cái lớp CÓ trong mã đánh dấu và trỏ tới KHÔNG GÌ',
               'A rule with opacity 0.5 applied via a filter|||Một quy tắc với opacity 0,5 áp qua một filter',
@@ -1116,9 +1116,9 @@ colors: {
             points: 1,
           },
           {
-            question: 'Fixing it requires changing the variables to channels AND wrapping in <code>rgb(… / &lt;alpha-value&gt;)</code>. Why must both ship together?|||Vá nó đòi đổi các biến sang KÊNH VÀ bọc trong <code>rgb(… / &lt;alpha-value&gt;)</code>. Vì sao cả hai phải đi CÙNG NHAU?',
+            question: 'Fixing it requires changing the variables to channels AND wrapping in `rgb(… / <alpha-value>)`. Why must both ship together?|||Vá nó đòi đổi các biến sang KÊNH VÀ bọc trong `rgb(… / <alpha-value>)`. Vì sao cả hai phải đi CÙNG NHAU?',
             options: [
-              'Either alone produces invalid CSS — config only gives <code>rgb(#64748b / 1)</code>, variables only gives <code>var(--x)</code> resolving to bare numbers. A partial deploy breaks all 4,304 uses, not just the 91|||Mỗi cái một mình đẻ ra CSS không hợp lệ — chỉ config thì cho <code>rgb(#64748b / 1)</code>, chỉ biến thì cho <code>var(--x)</code> phân giải thành các số trần. Một cú deploy nửa vời làm vỡ CẢ 4.304 lượt dùng, không chỉ 91',
+              'Either alone produces invalid CSS — config only gives `rgb(#64748b / 1)`, variables only gives `var(--x)` resolving to bare numbers. A partial deploy breaks all 4,304 uses, not just the 91|||Mỗi cái một mình đẻ ra CSS không hợp lệ — chỉ config thì cho `rgb(#64748b / 1)`, chỉ biến thì cho `var(--x)` phân giải thành các số trần. Một cú deploy nửa vời làm vỡ CẢ 4.304 lượt dùng, không chỉ 91',
               'Tailwind caches the config between builds|||Tailwind cache config giữa các lần dựng',
               'The order matters but they can be separate commits|||Thứ tự quan trọng nhưng chúng có thể là hai commit riêng',
               'They do not — either half fixes it independently|||Không cần — mỗi nửa tự vá được độc lập',
@@ -1127,9 +1127,9 @@ colors: {
             points: 1,
           },
           {
-            question: 'This theme puts LIGHT values in <code>:root</code> and overrides for dark. Why is that direction better than the reverse?|||Theme này đặt giá trị SÁNG trong <code>:root</code> và đè cho tối. Vì sao chiều ấy TỐT HƠN chiều ngược lại?',
+            question: 'This theme puts LIGHT values in `:root` and overrides for dark. Why is that direction better than the reverse?|||Theme này đặt giá trị SÁNG trong `:root` và đè cho tối. Vì sao chiều ấy TỐT HƠN chiều ngược lại?',
             options: [
-              'Whatever <code>:root</code> holds is what renders with no theme class — first paint, server response, or a failed theme script. A light base means a failure still renders a readable light page|||Bất cứ thứ gì <code>:root</code> giữ là cái được dựng khi KHÔNG có lớp theme — lần vẽ đầu, phản hồi máy chủ, hoặc một script theme hỏng. Nền sáng nghĩa là một cú hỏng vẫn dựng ra một trang sáng ĐỌC ĐƯỢC',
+              'Whatever `:root` holds is what renders with no theme class — first paint, server response, or a failed theme script. A light base means a failure still renders a readable light page|||Bất cứ thứ gì `:root` giữ là cái được dựng khi KHÔNG có lớp theme — lần vẽ đầu, phản hồi máy chủ, hoặc một script theme hỏng. Nền sáng nghĩa là một cú hỏng vẫn dựng ra một trang sáng ĐỌC ĐƯỢC',
               'Dark values compress better in the CSS payload|||Giá trị tối nén tốt hơn trong tải trọng CSS',
               'CSS requires :root to hold the lighter values|||CSS đòi :root phải giữ các giá trị sáng hơn',
               'It halves the number of variables needed|||Nó giảm một nửa số biến cần thiết',
@@ -1138,7 +1138,7 @@ colors: {
             points: 1,
           },
           {
-            question: 'Setting <code>style="--card-bg: #1e293b"</code> on each of 200 cards is a regression. Why?|||Đặt <code>style="--card-bg: #1e293b"</code> lên từng cái trong 200 thẻ card là một cú THOÁI LUI. Vì sao?',
+            question: 'Setting `style="--card-bg: #1e293b"` on each of 200 cards is a regression. Why?|||Đặt `style="--card-bg: #1e293b"` lên từng cái trong 200 thẻ card là một cú THOÁI LUI. Vì sao?',
             options: [
               'It moves duplication from the stylesheet, where it was deduplicated, into the markup, where it is not — 200 copies of the same string in the HTML payload. Set it on an ANCESTOR and let it inherit|||Nó DỜI sự trùng lặp khỏi bảng kiểu, nơi nó ĐƯỢC khử trùng lặp, vào mã đánh dấu, nơi nó KHÔNG — 200 bản sao của cùng một chuỗi trong tải trọng HTML. Hãy đặt nó lên một TỔ TIÊN và để nó KẾ THỪA',
               'Inline styles cannot define custom properties|||Inline style không định nghĩa được custom property',

@@ -2190,7 +2190,7 @@ server.listen(19802, () =&gt; console.log('lai.mjs nghe :19802'));</code></pre>
         timeLimitSeconds: 600,
         questions: [
           {
-            question: 'Server calls <code>socket.emit(&quot;msg&quot;, data)</code>. Client disconnects 100ms later before packet arrives. What happens?|||Server gọi <code>socket.emit(&quot;msg&quot;, data)</code>. Client disconnect 100ms sau trước khi packet đến. Chuyện gì?',
+            question: 'Server calls `socket.emit("msg", data)`. Client disconnects 100ms later before packet arrives. What happens?|||Server gọi `socket.emit("msg", data)`. Client disconnect 100ms sau trước khi packet đến. Chuyện gì?',
             options: [
               'Message is LOST silently. No exception, no log — socket.io is at-most-once by default. Reconnect does NOT replay|||Message MẤT âm thầm. Không exception, không log — socket.io default at-most-once. Reconnect KHÔNG replay',
               'Message queues on server and delivers on reconnect|||Message xếp hàng ở server và deliver khi reconnect',
@@ -2203,7 +2203,7 @@ server.listen(19802, () =&gt; console.log('lai.mjs nghe :19802'));</code></pre>
           {
             question: 'You need at-least-once delivery for chat messages. What\'s the pattern?|||Bạn cần at-least-once delivery cho chat messages. Pattern gì?',
             options: [
-              '<code>emitWithAck</code> with timeout + retry loop with backoff + client-generated messageId (UUID) for server-side deduplication|||<code>emitWithAck</code> với timeout + retry loop với backoff + messageId (UUID) sinh phía client cho server dedupe',
+              '`emitWithAck` with timeout + retry loop with backoff + client-generated messageId (UUID) for server-side deduplication|||`emitWithAck` với timeout + retry loop với backoff + messageId (UUID) sinh phía client cho server dedupe',
               'Just call emit() twice for redundancy|||Chỉ gọi emit() hai lần cho redundancy',
               'Use volatile.emit which has built-in ack|||Dùng volatile.emit có built-in ack',
               'Set pingInterval to 1s|||Đặt pingInterval là 1s',
@@ -2247,7 +2247,7 @@ server.listen(19802, () =&gt; console.log('lai.mjs nghe :19802'));</code></pre>
           {
             question: 'Which task is BEST as an HTTP POST rather than socket.io emit?|||Task nào TỐT NHẤT là HTTP POST thay vì socket.io emit?',
             options: [
-              'File upload — needs progress, chunk, resume, retry. HTTP tools mature. Socket.io <code>maxHttpBufferSize</code> caps at 1 MB and no built-in progress|||Upload file — cần progress, chunk, resume, retry. HTTP tools chín. Socket.io <code>maxHttpBufferSize</code> cap 1 MB và không có progress built-in',
+              'File upload — needs progress, chunk, resume, retry. HTTP tools mature. Socket.io `maxHttpBufferSize` caps at 1 MB and no built-in progress|||Upload file — cần progress, chunk, resume, retry. HTTP tools chín. Socket.io `maxHttpBufferSize` cap 1 MB và không có progress built-in',
               'Typing indicator|||Typing indicator',
               'Chat message from server broadcast|||Chat message từ server broadcast',
               'Live cursor position update|||Cập nhật vị trí con trỏ live',

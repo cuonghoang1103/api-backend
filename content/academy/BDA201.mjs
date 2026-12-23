@@ -125,7 +125,7 @@ const c2 = doc('bda201-2-1-data-collection-cleaning', '2.1 — Collecting, clean
   ]]);
 
 const c2q = quiz('bda201-quiz-2', 'Quiz 2 — Data collection & cleaning|||Quiz 2 — Thu thập & làm sạch dữ liệu', [
-  { id: 'q1', question: 'Dữ liệu từ lượt click, lượt xem trang thuộc nguồn nào?', options: ['Giao dịch (transactional)', 'Web &amp; app analytics', 'Khảo sát', 'Bên thứ ba'], correctIndex: 1, explanation: 'Click, page view, thời gian phiên là dữ liệu web/app analytics.' },
+  { id: 'q1', question: 'Dữ liệu từ lượt click, lượt xem trang thuộc nguồn nào?', options: ['Giao dịch (transactional)', 'Web & app analytics', 'Khảo sát', 'Bên thứ ba'], correctIndex: 1, explanation: 'Click, page view, thời gian phiên là dữ liệu web/app analytics.' },
   { id: 'q2', question: 'Một đơn hàng "gõ nhầm" giá trị cực lớn làm lệch trung bình gọi là?', options: ['Giá trị thiếu', 'Trùng lặp', 'Ngoại lệ (outlier)', 'Định dạng không nhất quán'], correctIndex: 2, explanation: 'Outlier là giá trị bất thường, cần kiểm tra trước khi loại bỏ.' },
   { id: 'q3', question: 'Vì sao KHÔNG nên xoá ngoại lệ ngay lập tức?', options: ['Ngoại lệ luôn là lỗi nhập liệu', 'Ngoại lệ có thể là dữ liệu thật, cần kiểm tra trước', 'Xoá ngoại lệ vi phạm pháp luật', 'Excel không cho phép xoá dòng'], correctIndex: 1, explanation: 'Một số ngoại lệ phản ánh sự kiện thật (đơn hàng lớn có thật) chứ không phải lỗi.' },
 ]);

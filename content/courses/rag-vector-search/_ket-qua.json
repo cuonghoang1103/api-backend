@@ -1,0 +1,107 @@
+{
+ "0-1-dem": {
+  "bam": "b917c6469f7cdd",
+  "ra": [
+   "$ python3 count_words.py\n0.10  Nhân viên kết hôn được nghỉ 5 ngày hưởng nguyên lương.\n0.70  Tôi mua nhà cho vợ thì hôm nào được ở?",
+   "$ python3 count_words.py\n0.10  Nhân viên kết hôn được nghỉ 5 ngày hưởng nguyên lương.\n0.70  Tôi mua nhà cho vợ thì hôm nào được ở?"
+  ]
+ },
+ "0-1-that": {
+  "bam": "161a6c1af0e518",
+  "ra": [
+   "$ uv run neighbours.py\nnumbers per text: 384 | the first three: [ 0.02  -0.054 -0.037]\n0.849  Nhân viên kết hôn được nghỉ 5 ngày hưởng nguyên lương.\n0.831  Mỗi năm làm đủ 12 tháng được 14 ngày phép.\n0.821  Tài xế nộp tiền thu hộ trước 18 giờ.\n0.773  Employees who marry get 5 days of paid leave.\n0.712  Drivers hand in the cash before 6 p.m.",
+   "$ uv run neighbours.py\nnumbers per text: 384 | the first three: [ 0.02  -0.054 -0.037]\n0.849  Nhân viên kết hôn được nghỉ 5 ngày hưởng nguyên lương.\n0.831  Mỗi năm làm đủ 12 tháng được 14 ngày phép.\n0.821  Tài xế nộp tiền thu hộ trước 18 giờ.\n0.773  Employees who marry get 5 days of paid leave.\n0.712  Drivers hand in the cash before 6 p.m."
+  ]
+ },
+ "0-1-khong": {
+  "bam": "f7d2aec71cd50e",
+  "ra": [
+   "$ uv run blind_spots.py\n0.915  Nhân viên kết hôn được nghỉ 5 ngày.  <->  Người lao động cưới vợ, gả chồng thì được ở nhà năm hôm.\n0.983  Nhân viên kết hôn được nghỉ 5 ngày.  <->  Nhân viên kết hôn không được nghỉ 5 ngày.\n0.980  Nhân viên kết hôn được nghỉ 5 ngày.  <->  Nhân viên kết hôn được nghỉ 3 ngày.\n0.882  Nhân viên kết hôn được nghỉ 5 ngày.  <->  Tài xế nộp tiền trước 18 giờ.\n0.836  Nhân viên kết hôn được nghỉ 5 ngày.  <->  nhan vien ket hon duoc nghi 5 ngay",
+   "$ uv run blind_spots.py\n0.915  Nhân viên kết hôn được nghỉ 5 ngày.  <->  Người lao động cưới vợ, gả chồng thì được ở nhà năm hôm.\n0.983  Nhân viên kết hôn được nghỉ 5 ngày.  <->  Nhân viên kết hôn không được nghỉ 5 ngày.\n0.980  Nhân viên kết hôn được nghỉ 5 ngày.  <->  Nhân viên kết hôn được nghỉ 3 ngày.\n0.882  Nhân viên kết hôn được nghỉ 5 ngày.  <->  Tài xế nộp tiền trước 18 giờ.\n0.836  Nhân viên kết hôn được nghỉ 5 ngày.  <->  nhan vien ket hon duoc nghi 5 ngay"
+  ]
+ },
+ "0-1-lab": {
+  "bam": "0beeac7dc1679f",
+  "ra": [
+   "$ python3 nearest.py\n1.0 0.0\n-1.0\n0.0\n['wedding', 'a wedding, louder', 'holiday']",
+   "$ python3 nearest.py\n1.0 0.0\n-1.0\n0.0\n['wedding', 'a wedding, louder', 'holiday']"
+  ]
+ },
+ "0-2-tiny": {
+  "bam": "7947f64acc5dcf",
+  "ra": [
+   "$ uv run tiny_rag.py \"Mất thẻ ra vào lần thứ hai thì làm lại hết bao nhiêu?\"\nTừ lần thứ hai trở đi, làm lại thẻ phải đóng 50.000 đồng [ST26-8].\n(read: ST26-8, ST24-5, LTG-4)\n$ uv run tiny_rag.py \"Tôi sắp cưới vợ thì được nghỉ mấy ngày?\"\nTheo [ST24-3], nhân viên kết hôn được nghỉ 3 ngày hưởng nguyên lương. Tuy nhiên, [TN-CA-1] ghi là được nghỉ 7 ngày khi báo trước, không cần làm đơn, nên anh/chị nên xác nhận lại với phòng nhân sự.\n(read: ST24-3, TN-CA-1, ST26-7)\n$ uv run tiny_rag.py \"Công ty có xe đưa đón nhân viên không?\"\nKhông có trong tài liệu, anh chị hỏi phòng nhân sự giúp em.\n(read: ST24-6, ST26-9, ST26-7)",
+   "$ uv run tiny_rag.py \"Mất thẻ ra vào lần thứ hai thì làm lại hết bao nhiêu?\"\nTừ lần thứ hai trở đi, làm lại thẻ phải đóng 50.000 đồng [ST26-8].\n(read: ST26-8, ST24-5, LTG-4)\n$ uv run tiny_rag.py \"Tôi sắp cưới vợ thì được nghỉ mấy ngày?\"\nTheo [ST24-3], nhân viên kết hôn được nghỉ 3 ngày hưởng nguyên lương. Tuy nhiên, [TN-CA-1] ghi là được nghỉ 7 ngày khi báo trước, không cần làm đơn, nên anh/chị nên xác nhận lại với phòng nhân sự.\n(read: ST24-3, TN-CA-1, ST26-7)\n$ uv run tiny_rag.py \"Công ty có xe đưa đón nhân viên không?\"\nKhông có trong tài liệu, anh chị hỏi phòng nhân sự giúp em.\n(read: ST24-6, ST26-9, ST26-7)"
+  ]
+ },
+ "0-2-lab": {
+  "bam": "a5efdb38597aea",
+  "ra": [
+   "$ python3 build_prompt.py\n[ST26-3] Nghỉ cưới\nĐược nghỉ 5 ngày.\n\n[QT-NP-2] Báo trước\nTrước 15 ngày.\n\nQuestion: Cưới được nghỉ mấy ngày?\n---\nQuestion: Có xe đưa đón không?",
+   "$ python3 build_prompt.py\n[ST26-3] Nghỉ cưới\nĐược nghỉ 5 ngày.\n\n[QT-NP-2] Báo trước\nTrước 15 ngày.\n\nQuestion: Cưới được nghỉ mấy ngày?\n---\nQuestion: Có xe đưa đón không?"
+  ]
+ },
+ "0-3-model": {
+  "bam": "dd1ff367de79fa",
+  "ra": [
+   "$ uv run get_model.py\nmodel.onnx       118.3 MB  ok\ntokenizer.json    17.1 MB  ok",
+   "$ uv run get_model.py\nmodel.onnx       118.3 MB  ok\ntokenizer.json    17.1 MB  ok"
+  ]
+ },
+ "0-3-index": {
+  "bam": "2b28eadca0a367",
+  "ra": [
+   "$ uv run index.py\n293 passages, 440 KB, 7 s",
+   "$ uv run index.py\n293 passages, 440 KB, 7 s"
+  ]
+ },
+ "0-3-tim": {
+  "bam": "f1753ec5579d29",
+  "ra": [
+   "$ uv run first_search.py \"Tôi sắp cưới vợ thì được nghỉ mấy ngày?\"\n0.894  TN-CA-1   1. Nghỉ cưới\n0.889  ST24-3    3. Nghỉ cưới, nghỉ tang\n0.883  ST26-3    3. Nghỉ cưới, nghỉ tang\n0.873  BLLD-115  Điều 115. Nghỉ việc riêng, nghỉ không hưởng lương\n$ uv run first_search.py \"Lỡ nhận tiền giả của khách thì ai chịu?\"\n0.870  COD-4     4. Tiền giả\n0.845  HMH-3     3. Hàng dễ vỡ\n0.840  KL26-1    1. Vụ việc quý III\n0.832  BLLD-48   Điều 48. Trách nhiệm khi chấm dứt hợp đồng lao động",
+   "$ uv run first_search.py \"Tôi sắp cưới vợ thì được nghỉ mấy ngày?\"\n0.894  TN-CA-1   1. Nghỉ cưới\n0.889  ST24-3    3. Nghỉ cưới, nghỉ tang\n0.883  ST26-3    3. Nghỉ cưới, nghỉ tang\n0.873  BLLD-115  Điều 115. Nghỉ việc riêng, nghỉ không hưởng lương\n$ uv run first_search.py \"Lỡ nhận tiền giả của khách thì ai chịu?\"\n0.870  COD-4     4. Tiền giả\n0.845  HMH-3     3. Hàng dễ vỡ\n0.840  KL26-1    1. Vụ việc quý III\n0.832  BLLD-48   Điều 48. Trách nhiệm khi chấm dứt hợp đồng lao động"
+  ]
+ },
+ "0-3-lab": {
+  "bam": "01dbbce7ef5376",
+  "ra": [
+   "$ uv run overview.py\n   2    333  Bảng phụ cấp năm 2026\n 220   7169  Bộ luật Lao động\n   3    155  Chính sách đào tạo\n   2    322  Khung lương theo bậc năm 2026\n  16   1135  Luật 52/2026/QH16\n   1    411  Nghị quyết 28/2026/QH16\n   4    160  Quy chế tiền thu hộ\n   5    168  Quy trình xin nghỉ\n   4    189  Quy định an toàn cho tài xế\n   3    142  Quy định bảo mật thông tin khách hàng\n   4    346  Quy định công tác phí\n   3    207  Quy định hàng hư hỏng và mất\n   4    195  Quy định làm thêm giờ\n   6    139  Sổ tay nhân viên Sao Mai Express, bản 2024\n  10    282  Sổ tay nhân viên Sao Mai Express, bản 2026\n   2    198  Sổ theo dõi kỷ luật năm 2026\n   2    171  Thông báo 06/2026 về phụ cấp mùa nắng nóng và xăng xe\n   2     89  Tin nhắn nhóm trưởng ca Hà Nội, chép lại ngày 12/10/2026\nrestricted: BL26-1 BL26-2 KL26-1 KL26-2\nnot binding: TN-CA-1 TN-CA-2",
+   "$ uv run overview.py\n   2    333  Bảng phụ cấp năm 2026\n 220   7169  Bộ luật Lao động\n   3    155  Chính sách đào tạo\n   2    322  Khung lương theo bậc năm 2026\n  16   1135  Luật 52/2026/QH16\n   1    411  Nghị quyết 28/2026/QH16\n   4    160  Quy chế tiền thu hộ\n   5    168  Quy trình xin nghỉ\n   4    189  Quy định an toàn cho tài xế\n   3    142  Quy định bảo mật thông tin khách hàng\n   4    346  Quy định công tác phí\n   3    207  Quy định hàng hư hỏng và mất\n   4    195  Quy định làm thêm giờ\n   6    139  Sổ tay nhân viên Sao Mai Express, bản 2024\n  10    282  Sổ tay nhân viên Sao Mai Express, bản 2026\n   2    198  Sổ theo dõi kỷ luật năm 2026\n   2    171  Thông báo 06/2026 về phụ cấp mùa nắng nóng và xăng xe\n   2     89  Tin nhắn nhóm trưởng ca Hà Nội, chép lại ngày 12/10/2026\nrestricted: BL26-1 BL26-2 KL26-1 KL26-2\nnot binding: TN-CA-1 TN-CA-2"
+  ]
+ },
+ "0-4-xem": {
+  "bam": "5844a1dc92afdf",
+  "ra": [
+   "$ uv run show.py\nQ001 normal      ST26-3            Tôi sắp cưới vợ thì được nghỉ mấy ngày?\nQ002 typed badly ST26-3            toi sap cuoi vo thi dc nghi may ngay\nQ003 normal      ST26-3 BLLD-115   Mẹ vợ tôi mất thì được nghỉ mấy hôm?\nQ045 date        ST24-3            Tôi cưới tuần sau thì được nghỉ mấy ngày?\nQ054 not there                     Công ty có xe đưa đón nhân viên không?\nCounter({'normal': 28, 'typed badly': 16, 'not there': 7, 'date': 5, 'access': 4})",
+   "$ uv run show.py\nQ001 normal      ST26-3            Tôi sắp cưới vợ thì được nghỉ mấy ngày?\nQ002 typed badly ST26-3            toi sap cuoi vo thi dc nghi may ngay\nQ003 normal      ST26-3 BLLD-115   Mẹ vợ tôi mất thì được nghỉ mấy hôm?\nQ045 date        ST24-3            Tôi cưới tuần sau thì được nghỉ mấy ngày?\nQ054 not there                     Công ty có xe đưa đón nhân viên không?\nCounter({'normal': 28, 'typed badly': 16, 'not there': 7, 'date': 5, 'access': 4})"
+  ]
+ },
+ "0-4-goc": {
+  "bam": "a60933a0ad7ca6",
+  "ra": [
+   "$ uv run baseline.py\n--- normal\nwords (BM25)               first 15/28   in the top 5: 25/28 = 89%  (95%: 73% to 96%)\nvectors                    first 13/28   in the top 5: 24/28 = 86%  (95%: 69% to 94%)\nrolling dice               first  0/28   in the top 5:  0/28 = 0%  (95%: 0% to 12%)\n--- typed badly\nwords (BM25)               first  0/16   in the top 5:  0/16 = 0%  (95%: 0% to 19%)\nvectors                    first  0/16   in the top 5:  1/16 = 6%  (95%: 1% to 28%)\nrolling dice               first  0/16   in the top 5:  0/16 = 0%  (95%: 0% to 19%)",
+   "$ uv run baseline.py\n--- normal\nwords (BM25)               first 15/28   in the top 5: 25/28 = 89%  (95%: 73% to 96%)\nvectors                    first 13/28   in the top 5: 24/28 = 86%  (95%: 69% to 94%)\nrolling dice               first  0/28   in the top 5:  0/28 = 0%  (95%: 0% to 12%)\n--- typed badly\nwords (BM25)               first  0/16   in the top 5:  0/16 = 0%  (95%: 0% to 19%)\nvectors                    first  0/16   in the top 5:  1/16 = 6%  (95%: 1% to 28%)\nrolling dice               first  0/16   in the top 5:  0/16 = 0%  (95%: 0% to 19%)"
+  ]
+ },
+ "0-4-khoang": {
+  "bam": "a903d8a6e7f2ca",
+  "ra": [
+   "$ uv run how_sure.py\n   3 of 3    = 100%   truth: 44% to 100%\n   9 of 10   =  90%   truth: 60% to 98%\n  24 of 28   =  86%   truth: 69% to 94%\n  54 of 60   =  90%   truth: 80% to 95%\n 450 of 500  =  90%   truth: 87% to 92%\n2700 of 3000 =  90%   truth: 89% to 91%",
+   "$ uv run how_sure.py\n   3 of 3    = 100%   truth: 44% to 100%\n   9 of 10   =  90%   truth: 60% to 98%\n  24 of 28   =  86%   truth: 69% to 94%\n  54 of 60   =  90%   truth: 80% to 95%\n 450 of 500  =  90%   truth: 87% to 92%\n2700 of 3000 =  90%   truth: 89% to 91%"
+  ]
+ },
+ "0-4-hong": {
+  "bam": "452e873f974317",
+  "ra": [
+   "$ uv run failures.py\nBắt nhân viên mới đặt cọc tiền rồi mới cho vào làm có được không?\n   right: BLLD-17, meaning: place 80, words: place 75\nNghỉ hẳn rồi thì trong bao lâu công ty phải trả hết tiền cho tôi?\n   right: BLLD-48, meaning: place 11, words: place 65\nĐang giao hàng mà bị đụng xe thì phải làm gì?\n   right: ATX-3, meaning: place 17, words: place 17\nTôi làm văn phòng, có được làm ở nhà không?\n   right: ST26-6, meaning: place 6, words: place 2",
+   "$ uv run failures.py\nBắt nhân viên mới đặt cọc tiền rồi mới cho vào làm có được không?\n   right: BLLD-17, meaning: place 80, words: place 75\nNghỉ hẳn rồi thì trong bao lâu công ty phải trả hết tiền cho tôi?\n   right: BLLD-48, meaning: place 11, words: place 65\nĐang giao hàng mà bị đụng xe thì phải làm gì?\n   right: ATX-3, meaning: place 17, words: place 17\nTôi làm văn phòng, có được làm ở nhà không?\n   right: ST26-6, meaning: place 6, words: place 2"
+  ]
+ },
+ "0-4-lab": {
+  "bam": "0b250f9d28311a",
+  "ra": [
+   "$ python3 compare.py\n(2, 1)\n 0 : 0   by chance in 100.0%\n 3 : 1   by chance in 62.5%\n 5 : 0   by chance in 6.2%\n 6 : 0   by chance in 3.1%\n 9 : 2   by chance in 6.5%\n12 : 10  by chance in 83.2%",
+   "$ python3 compare.py\n(2, 1)\n 0 : 0   by chance in 100.0%\n 3 : 1   by chance in 62.5%\n 5 : 0   by chance in 6.2%\n 6 : 0   by chance in 3.1%\n 9 : 2   by chance in 6.5%\n12 : 10  by chance in 83.2%"
+  ]
+ }
+}

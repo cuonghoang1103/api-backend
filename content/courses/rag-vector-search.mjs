@@ -1,10 +1,12 @@
 /**
- * RAG, Embeddings & Vector Search — khoá học CuongThai (Courses, GENERAL). KHUNG dựng 25/09/2026 (công khai ngay theo cách
+ * RAG, Embeddings & Vector Search — khoá học CuongThai (Courses, GENERAL). Đang soạn thật từ 23/12/2026 (xong Mục 0). KHUNG dựng 25/09/2026 (công khai ngay theo cách
  * làm của 11 khoá khung trước — status PUBLISHED, bài chưa soạn hiện "Đang soạn"), chi tiết soạn sau. Nằm trong lộ trình
  * ở ~/Documents/LO-TRINH-HOC.md. Nối tiếp khoá LLM Apps; dùng PostgreSQL + pgvector, đúng hạ tầng site đang chạy
  * (xem reference_pgvector_tren_prod trong bộ nhớ). Xem _chung/khung.mjs.
  */
 import { khung } from './_chung/khung.mjs';
+import { ghep } from './rag-vector-search/_chung.mjs';
+import SOAN from './rag-vector-search/_cac-chuong.mjs'; // bài đã soạn thật; bài còn lại hiện đề cương "Đang soạn". Xem rag-vector-search/_KE-HOACH.md
 
 export default {
   category: { slug: 'ai', name: 'AI & Tự động hoá', icon: 'Sparkles', sortOrder: 6 },
@@ -29,18 +31,26 @@ export default {
       ['bat-dau-khi-khong-co', 'Start here (2/2) — RAG vs fine-tuning, and how to study this course', 'Bắt đầu tại đây (2/2) — RAG so với fine-tune, và cách học khoá này', 'Khi nào RAG đủ, khi nào cần fine-tune (khoá Deep Learning) · Tình huống thật: chatbot bịa thông tin vì không có nguồn để trích · Lộ trình: embedding → chunking → lưu trữ → tìm kiếm → rerank → trích nguồn → đo chất lượng'],
       ['embedding-la-gi', 'What embeddings are, intuitively', 'Embedding là gì, hiểu một cách trực quan', 'Vector số biểu diễn ý nghĩa văn bản · Khoảng cách vector ≈ độ liên quan ngữ nghĩa · Ví dụ trực quan: hai câu khác chữ nhưng gần nghĩa vẫn có vector gần nhau'],
       ['kien-truc-rag', 'The RAG architecture at a glance', 'Kiến trúc RAG nhìn tổng thể', 'Pipeline: nạp tài liệu → chunk → embed → lưu → truy vấn → đưa vào prompt → LLM trả lời · Hai giai đoạn tách biệt: indexing (chạy trước) và querying (chạy lúc người dùng hỏi)'],
+      ['phong-thi-nghiem', 'Your lab: data, a small model and Python 3.14, without a paid key', 'Phòng thí nghiệm của bạn: dữ liệu, một mô hình nhỏ và Python 3.14, không cần khoá trả tiền', 'Bộ dữ liệu Hỏi Sao Mai: Bộ luật Lao động và nội quy bịa · Cài Python 3.14 song song bằng uv · Tải mô hình từ tác giả và kiểm mã băm'],
+      ['thuoc-do', 'The ruler first: questions with known sources, hit@5 and honest intervals', 'Thước đo trước tiên: câu hỏi có nguồn đúng, hit@5 và khoảng tin cậy trung thực', 'Phần tập và phần khoá · Điểm xuất phát của tìm theo từ và theo nghĩa · Khoảng tin cậy khi ít câu'],
+      ['quiz', 'Section 0 quiz', 'Kiểm tra Mục 0', '10 câu có giải thích'],
     ]],
     ['Chapter 1 — Embeddings', 'Chương 1 — Embedding', 'Chọn model, sinh vector, và hiểu chi phí.', [
       ['chon-model-embedding', 'Choosing an embedding model', 'Chọn model embedding', 'Số chiều vector (dimensions) và đánh đổi độ chính xác/chi phí lưu trữ · Embedding đa ngôn ngữ cho nội dung tiếng Việt · Model embedding riêng vs dùng chung API với LLM'],
       ['sinh-embedding', 'Generating embeddings via API', 'Sinh embedding qua API', 'Gọi API embedding, nhận mảng số thực · Batch nhiều đoạn văn bản trong một request cho rẻ và nhanh hơn · Chuẩn hoá văn bản trước khi embed'],
       ['do-tuong-dong', 'Similarity metrics: cosine, dot product, Euclidean', 'Độ đo tương đồng: cosine, dot product, Euclidean', 'Cosine similarity là mặc định phổ biến nhất · Khi nào dot product tương đương cosine (vector đã chuẩn hoá) · Chọn metric khớp với model embedding đã dùng'],
       ['chi-phi-embedding', 'Cost and re-embedding strategy', 'Chi phí và chiến lược nhúng lại', 'Embedding rẻ hơn nhiều so với gọi LLM sinh văn bản, nhưng vẫn tính tiền · Chỉ nhúng lại phần tài liệu đã đổi, không nhúng lại toàn bộ · Đổi model embedding thì phải nhúng lại toàn bộ kho'],
+      ['lab', 'Lab: choose the model for “Hỏi Sao Mai”', 'Lab: chọn mô hình cho “Hỏi Sao Mai”', 'Ba ứng viên, cùng một bộ câu hỏi · Bộ nhớ đệm theo nội dung · Báo cáo một trang có số câu và khoảng tin cậy'],
+      ['quiz', 'Chapter 1 quiz', 'Kiểm tra Chương 1', '10 câu có giải thích'],
     ]],
     ['Chapter 2 — Chunking strategies', 'Chương 2 — Chiến lược chia nhỏ tài liệu', 'Chia sao cho tìm được, mà không cắt đứt ngữ nghĩa.', [
       ['vi-sao-chunk', 'Why you cannot embed a whole document', 'Vì sao không thể nhúng nguyên cả tài liệu', 'Giới hạn độ dài đầu vào của model embedding · Đoạn quá dài làm loãng ý nghĩa vector · Đoạn quá ngắn mất ngữ cảnh'],
       ['fixed-size', 'Fixed-size chunking with overlap', 'Chia theo kích thước cố định có chồng lấn (overlap)', 'Chia theo số token/ký tự · Overlap giữa các đoạn để không cắt đứt câu quan trọng · Đơn giản, dùng được cho phần lớn trường hợp'],
       ['semantic-chunk', 'Semantic and structure-aware chunking', 'Chia theo ngữ nghĩa và cấu trúc tài liệu', 'Chia theo heading/đoạn văn/bảng thay vì cắt cứng · Giữ nguyên bảng và code block không bị xé đôi · Chunk theo cấu trúc Markdown/HTML khi tài liệu có sẵn cấu trúc'],
       ['metadata-chunk', 'Attaching metadata to chunks', 'Gắn metadata vào từng đoạn', 'Lưu nguồn, số trang, tiêu đề mục cùng với chunk · Metadata dùng để lọc trước khi tìm kiếm và để trích dẫn sau này · Không lưu chunk trần không có ngữ cảnh gốc'],
+      ['tai-lieu-ban', 'Dirty documents: PDF with and without text, headers in the middle of a sentence, footnotes', 'Tài liệu bẩn: PDF có chữ và PDF scan, đầu trang chen giữa câu, chú thích cuối trang', 'Rút chữ từ PDF · Nhận ra trang scan · Gỡ đầu trang và chú thích · So với bản làm tay'],
+      ['lab', 'Lab: from the gazette to a collection that can be searched', 'Lab: từ bản Công báo tới một kho tìm được', 'Nạp cả hai nguồn · Đo phần tập · Lần mở phần khoá đầu tiên'],
+      ['quiz', 'Chapter 2 quiz', 'Kiểm tra Chương 2', '10 câu có giải thích'],
     ]],
     ['Chapter 3 — pgvector on PostgreSQL', 'Chương 3 — pgvector trên PostgreSQL', 'Cài đặt, kiểu dữ liệu vector, và chọn index đúng quy mô.', [
       ['cai-dat-pgvector', 'Installing the pgvector extension', 'Cài extension pgvector', 'CREATE EXTENSION vector · Kiểu cột vector(n) khớp số chiều model embedding · Chạy pgvector trong Docker (image có sẵn extension)'],
@@ -91,5 +101,5 @@ export default {
       ['danh-gia', 'Evaluating it against a golden set', 'Đánh giá bằng bộ câu hỏi mẫu', 'Chạy golden set đã chuẩn bị · Đo recall@k và chất lượng câu trả lời · Tinh chỉnh chunking/rerank dựa trên kết quả đo được'],
       ['tong-ket', 'Wrap-up and the checklist', 'Tổng kết và checklist', 'Checklist năng lực cả khoá · Khi nào cần một agent thật sự điều phối nhiều bước tìm kiếm (khoá AI Agents) · Ghi chú vận hành: theo dõi chi phí và chất lượng theo thời gian'],
     ]],
-  ]),
+  ]).map((sec, i) => (SOAN[i] ? ghep(sec, SOAN[i]) : sec)),
 };

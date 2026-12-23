@@ -39,6 +39,7 @@ export const TOAN_CANH: Record<string, { nhom: NhomLoTrinhId; truoc: string[] }>
   devops: { nhom: 'nghe', truoc: ['linux-co-ban', 'mang-may-tinh', 'backend'] },
   qa: { nhom: 'nghe', truoc: ['tu-duy-giai-quyet-van-de', 'git'] },
   'ai-engineer': { nhom: 'nghe', truoc: ['python', 'backend'] },
+  fde: { nhom: 'nghe', truoc: ['lap-trinh-co-ban', 'git'] },
   'cloud-architect': { nhom: 'nghe', truoc: ['devops', 'system-design'] },
   'software-architect': { nhom: 'nghe', truoc: ['backend', 'system-design'] },
   'cyber-security': { nhom: 'nghe', truoc: ['linux-co-ban', 'mang-may-tinh', 'lap-trinh-co-ban'] },

@@ -7,6 +7,20 @@
 
 
 
+### 23/12/2026 — Lộ trình — bài đọc tiếng Anh không bao giờ hiện, nút "Bước tiếp" bị cắt, số liệu bị nối (BAIDOCEN2312)
+- **Triệu chứng:** xem bản EN, khung bước vẫn hiện bài đọc tiếng Việt dù máy chủ đã trả `bodyEn`; cửa sổ 1360 px và điện thoại 390 px mất một phần nút "Bước tiếp"; mô tả EN khoá hệ điều hành ghi "p99,322 ms" thay vì "p99 322 ms".
+- **Nguyên nhân:** `BangBuocV2.tsx`, `StepPanel.tsx` chỉ đọc `body` (trước đó chưa có bài đọc EN nào nên không ai thấy); chân khung không cho xuống dòng; `SO_CACH` trong `khoa-hoc-dich-en.py` coi "99 322" là một số viết cách.
+- **Cách sửa:** hàm chung `baiDocTheoNgu` có test; chân khung cho xuống dòng; phép dò số không bắt đầu giữa một từ.
+- **Ảnh hưởng:** chỉ bản tiếng Anh và hai cỡ màn hình đó.
+- **Bài học:** thêm trường ở API thì mở trang thật có dữ liệu thật ở trường đó; trường chưa có dữ liệu thì chưa được coi là đã nối.
+
+### 23/12/2026 — Khoá Python đợt 1 — tệp ví dụ làm hỏng thư viện, đề không cho dữ liệu để tự chấm (PYTHONDOT12312)
+- **Triệu chứng:** `numbers.py` ở bài 3.4 làm `decimal` và `pydantic` không nạp được trong cùng thư mục; lệnh `saomai` ở 2.4 báo `cannot import name 'main'`; validator ở 4.5 biến `12.5 đ` thành 125; ba lab và vài bài thực hành phải mở lời giải mới biết đúng sai; bài tên "while" không có ví dụ `while`; 2.4 đòi đọc tệp khi chưa dạy.
+- **Nguyên nhân:** mỗi khối mã được chạy thật nhưng chạy riêng trong thư mục trống, nên không thấy các tệp giẫm nhau; `pyproject.toml` chỉ được in ra chứ chưa từng cài; không có phép kiểm nào về thứ tự dạy hay về phần đề.
+- **Cách sửa:** đổi tên tệp, thêm `main`, `[build-system]` và cài thật bằng `uv sync` từ thư mục trống; một hàm đọc tiền khắt khe dùng chung (`python/_mau.mjs`); dữ liệu và kết quả đưa vào đề; `_kiem.py` bắt tên tệp trùng thư viện chuẩn, cú pháp dùng trước khi dạy, dòng quá 84 ký tự, lệnh thiếu bản Windows, đề thiếu dữ liệu.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** "output chạy thật" chưa đủ; phải làm lại bài đúng như người học: cùng một thư mục, chỉ dùng thứ đã học, không mở lời giải.
+
 ### 23/12/2026 — App iPad — bộ kiểm báo đạt khi chạy 0 bài thử; bản sửa dở lọt vào iPad (IPADCAI2312)
 - **Triệu chứng:** 05:33 iPad nhận bản 0.1.0 (1) dựng từ mã chưa commit; 06:12 chặng "mở lại sau cài đè" báo đạt mà không có bài nào chạy.
 - **Nguyên nhân:** script cài dựng thẳng từ thư mục đang sửa và không xem cây sạch; `xcodebuild` in `TEST EXECUTE SUCCEEDED` cả khi lọc ra 0 bài. Bài thử "xuất" chỉ tìm chữ "Đã xuất xong" nên bỏ qua lỗi lưu vào Tệp.
@@ -34,6 +48,13 @@
 - **Cách sửa:** ghi rõ mô hình và giả định ở đầu đề (VI + EN), nói rõ cách chọn khi bằng giá, thêm 4 ca kiểm cho 4 bài sai từng lọt.
 - **Ảnh hưởng:** chưa lên web.
 - **Bài học:** luật nào do người ra đề đặt thì nói thẳng là mô hình và nêu máy thật khác ở đâu; hai đề cùng chương phải dùng cùng giả định.
+
+### 23/12/2026 — Dây chuyền video — làn dựng bị giết ở bước ghép tiếng cuối tập (GHEPTIENG2312)
+- **Triệu chứng:** 09:08, 09:56 và 10:36 hai làn dựng bị giết vì hết bộ nhớ khi hình đã dựng gần xong; `prna-8-1` làm lại ba lượt, `jgc-10-1` mất 51 phút.
+- **Nguyên nhân:** tập có từ 32 track tiếng thì Remotion (`renderer/dist/merge-audio-track.js`) ghép mỗi nhóm 10 track thành một wav dài bằng cả tập, gần như toàn im lặng. `prna-8-1` có 235 track nên ra 24 tệp × 261 MB = 6,3 GB. Từ 23/12 thư mục tạm nằm ở `/dev/shm`, tức là trong RAM và tính vào trần 7 GB của làn.
+- **Cách sửa:** `xuat/ghep-tieng-thua.cjs` (nạp khi gọi `remotion render`) trả lại vùng toàn byte 0 của từng tệp ngay khi ghép xong nhóm, và cho bước ghép cuối của hai làn xếp hàng. Phần tạm giảm từ 6,8 GB còn 1,1 GB, tệp tiếng ra trùng mã băm với cách cũ. Tập làm hết bộ nhớ hai lần được ghi vào `scratchpad/render-het-ram.txt` và hàng bỏ qua.
+- **Ảnh hưởng:** năm lượt dựng phải làm lại, không hỏng video nào đã xong.
+- **Bài học:** dời thư mục tạm vào RAM thì phải đo hết cả lượt, kể cả phút cuối; lượt đo trước chỉ xem lúc dựng hình.
 
 ### 23/12/2026 — Dây chuyền video — máy L4 bị Colab thu giữa lúc đang chạy (L4THU2312)
 - **Triệu chứng:** 04:22 và 04:44 mất phiên GPU, mỗi lần bỏ 11 việc giọng và 3 tập đang dựng.
@@ -4736,3 +4757,17 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** hàm tuyến tính dùng chung ở `src/utils/chuTuyenTinh.ts`, `src/utils/xmlTuyenTinh.ts`; trần độ dài đặt trước phép dò; việc đọc mã nguồn, Markdown, Excel có hạn giờ (`src/utils/coHan.ts`); Excel có trần giải nén, số dòng, số cột, số ô. `/ai/chat/sync` có trần và hạn mức như `/chat`. Kết quả đã so với bản cũ trên tệp thật và chuỗi ngẫu nhiên.
 - **Ảnh hưởng:** chưa thấy sự cố thật. "a < b" trong chữ thường nay không còn bị nuốt khi bỏ thẻ HTML; tệp Excel có ô ngoài 200.000 dòng hoặc 2.000 cột bị từ chối.
 - **Bài học:** không đặt hai phép lặp cạnh nhau cùng nhận một ký tự. `scripts/kiem-regex.test.mjs` đo mọi regex mới trong src/, chỗ được miễn phải ghi lý do ở `scripts/regex-mien.json`.
+
+## 23/12/2026 — Hai khoá có dấu DONE đỏ mà bài vẫn ghi "đang soạn" (DONECHU2312)
+- **Triệu chứng:** AWS DevOps Pro (58/60 bài) và Cloud AWS (25/98 bài) mang dấu đỏ, mở bài chỉ thấy đề cương dưới video.
+- **Nguyên nhân:** script đếm dấu chỉ xét "bài có video giọng mới", không xét chữ và slide như luật ghi trong `khoaDu100.ts`.
+- **Cách sửa:** gỡ hai dấu; `scripts/khoa-done-du-chu.test.mjs` trong `npm test` báo đỏ khi khoá có dấu còn bài đề cương.
+- **Ảnh hưởng:** người học tưởng khoá đủ bài.
+- **Bài học:** luật có hai vế thì máy đếm phải đo đủ hai vế.
+
+## 23/12/2026 — deploy-nha.sh báo "GitHub đã có commit" trong khi main còn thiếu 339 commit (DAYMAIN2312)
+- **Triệu chứng:** deploy từ worktree nhánh `web/luot13-2312` xong, log nói không cần push, GitHub vẫn ở bản cũ.
+- **Nguyên nhân:** bước 8 so và đẩy theo tên nhánh đang đứng; origin không có nhánh đó nên `git rev-list` lỗi và `|| echo 0` biến lỗi thành "0 commit".
+- **Cách sửa:** luôn so và đẩy lên `main`; đếm lỗi thì ghi "?" chứ không ghi 0.
+- **Ảnh hưởng:** GitHub chậm hơn production; đã đẩy tay ngay sau deploy.
+- **Bài học:** đừng đổi lỗi lệnh thành con số có nghĩa.

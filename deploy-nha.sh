@@ -1221,9 +1221,12 @@ fi
 # `tsc`/`next build`, KHÔNG chạy `npm test` lẫn hai bộ eval golden-set. Bốn thứ
 # CI chặn mà Docker không chặn.
 if [ "$KHONG_HOI" != true ]; then
-    git fetch --quiet origin "$NHANH" 2>/dev/null || true
+    # Luôn so và đẩy lên MAIN, kể cả khi deploy từ nhánh lượt (web/luotNN trong worktree). Trước 23/12/2026 dùng tên nhánh đang đứng:
+    # origin không có nhánh đó ⇒ đếm lỗi ⇒ 0 ⇒ báo "GitHub đã có commit này rồi" trong khi main còn thiếu 339 commit.
+    NHANH_DAY=main
+    git fetch --quiet origin "$NHANH_DAY" 2>/dev/null || true
     # Đếm và đẩy ĐÚNG commit đã deploy (${SHA_DU}), không phải HEAD lúc này.
-    CHUA_DAY=$(git rev-list --count "origin/${NHANH}..${SHA_DU}" 2>/dev/null || echo 0)
+    CHUA_DAY=$(git rev-list --count "origin/${NHANH_DAY}..${SHA_DU}" 2>/dev/null || echo "?")
     HEAD_NAY=$(git rev-parse HEAD 2>/dev/null)
     if [ "$HEAD_NAY" != "$SHA_DU" ]; then
         warn "HEAD đã đổi trong lúc deploy (${SHA} → ${HEAD_NAY:0:8}): phiên khác commit giữa chừng."
@@ -1259,7 +1262,7 @@ if [ "$KHONG_HOI" != true ]; then
             # đồng bộ, và đó là điều ĐÚNG: đẩy một commit làm đỏ CI lên nhánh
             # chung thì người sau phải dọn.
             warn "Có phép kiểm hỏng:${KIEM_HONG} — KHÔNG push."
-            warn "Production vẫn chạy ${SHA} bình thường. Sửa xong thì: git push origin ${SHA_DU}:${NHANH}"
+            warn "Production vẫn chạy ${SHA} bình thường. Sửa xong thì: git push origin ${SHA_DU}:refs/heads/${NHANH_DAY}"
             # ⚠️ BÁO ra ngoài. Đây chính là ca dễ trôi qua im lặng: deploy vẫn
             # kết thúc THÀNH CÔNG, log không đỏ, và commit lại bắt đầu dồn —
             # đúng cách bước hỏi-duyệt cũ đã âm thầm gom tới 288 commit.
@@ -1267,8 +1270,8 @@ if [ "$KHONG_HOI" != true ]; then
         else
             ok "Bộ kiểm của CI xanh hết — đang push ${SHA} lên GitHub..."
             # KHÔNG --force, không bao giờ. Đẩy SHA đã deploy, KHÔNG phải HEAD.
-            if git push origin "${SHA_DU}:refs/heads/${NHANH}"; then
-                ok "Đã push ${SHA} lên origin/${NHANH} (${CHUA_DAY} commit)"
+            if git push origin "${SHA_DU}:refs/heads/${NHANH_DAY}"; then
+                ok "Đã push ${SHA} lên origin/${NHANH_DAY} (${CHUA_DAY} commit)"
             else
                 fail "Push hỏng — production vẫn đang chạy bình thường, chỉ GitHub là chưa đồng bộ."
             fi

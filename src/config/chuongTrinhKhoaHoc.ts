@@ -1,5 +1,5 @@
 /**
- * Chương trình đào tạo của /courses (khoá ngoài Academy) — 15 kỳ, 4 năm, mỗi kỳ 5 khoá.
+ * Chương trình đào tạo của /courses (khoá ngoài Academy) — 15 kỳ, 4 năm, mỗi kỳ tối đa 7 khoá (chủ web chốt 23/12/2026; trước là đúng 5). Chỉ xếp khoá đã soạn đủ bài.
  *
  * Ở đây chỉ có KHUNG: năm nào, kỳ nào, tên và mô tả (VI + EN). Khoá nào thuộc kỳ nào nằm trong CSDL
  * (`courses.lo_trinh_ky` + `lo_trinh_thu_tu`), gán bằng `scripts/gan-chuong-trinh-khoa-hoc.mjs` từ
@@ -65,15 +65,15 @@ export const KY_HOC: readonly KyHoc[] = [
     so: 1, nam: 1,
     ten: 'Nhập môn & công cụ của lập trình viên',
     tenEn: 'Introduction & the developer’s toolkit',
-    moTa: 'Dựng trang web tĩnh, làm việc trên terminal Linux, quản lý mã bằng Git và phối hợp trong nhóm Scrum.',
-    moTaEn: 'Build static web pages, work in a Linux terminal, manage code with Git and collaborate in a Scrum team.',
+    moTa: 'Cài đủ đồ nghề, dựng trang web tĩnh, làm việc trên terminal Linux, dùng Git, phối hợp nhóm Scrum và đọc tài liệu tiếng Anh.',
+    moTaEn: 'Set up your tools, build static web pages, work in a Linux terminal, use Git, collaborate in a Scrum team and read technical English.',
   },
   {
     so: 2, nam: 1,
     ten: 'Ngôn ngữ & tư duy kỹ thuật',
     tenEn: 'Languages & engineering thinking',
-    moTa: 'Viết TypeScript và Python sạch, hiểu hệ điều hành chạy mã ra sao, viết test và làm việc cùng AI.',
-    moTaEn: 'Write clean TypeScript and Python, understand how the OS runs your code, write tests and code alongside AI.',
+    moTa: 'Viết TypeScript và Python sạch, hiểu hệ điều hành chạy mã ra sao, viết test, gỡ lỗi có phương pháp và đọc được mã cũ.',
+    moTaEn: 'Write clean TypeScript and Python, understand how the OS runs your code, write tests, debug methodically and read legacy code.',
   },
   {
     so: 3, nam: 1,
@@ -86,15 +86,15 @@ export const KY_HOC: readonly KyHoc[] = [
     so: 4, nam: 2,
     ten: 'Backend căn bản',
     tenEn: 'Backend fundamentals',
-    moTa: 'Viết REST API bằng Node.js trên PostgreSQL và Prisma, có đăng nhập an toàn và bộ nhớ đệm Redis.',
-    moTaEn: 'Build Node.js REST APIs on PostgreSQL and Prisma, with secure authentication and Redis caching.',
+    moTa: 'Viết REST API bằng Node.js và NestJS trên PostgreSQL, MongoDB, có đăng nhập an toàn và bộ nhớ đệm Redis.',
+    moTaEn: 'Build REST APIs with Node.js and NestJS on PostgreSQL and MongoDB, with secure authentication and Redis caching.',
   },
   {
     so: 5, nam: 2,
     ten: 'Đưa sản phẩm lên mạng',
     tenEn: 'Shipping to production',
-    moTa: 'Đóng gói bằng Docker, cấu hình Nginx, tự deploy lên VPS và đám mây với CI/CD GitHub Actions.',
-    moTaEn: 'Containerise with Docker, configure Nginx, and deploy to a VPS and the cloud with GitHub Actions CI/CD.',
+    moTa: 'Đóng gói bằng Docker, cấu hình Nginx, tự deploy lên VPS và đám mây, dựng CI/CD và đọc log khi có sự cố.',
+    moTaEn: 'Containerise with Docker, configure Nginx, deploy to a VPS and the cloud, set up CI/CD and read logs when things break.',
   },
   {
     so: 6, nam: 2,
@@ -107,8 +107,8 @@ export const KY_HOC: readonly KyHoc[] = [
     so: 7, nam: 2,
     ten: 'Backend nâng cao',
     tenEn: 'Advanced backend',
-    moTa: 'Thiết kế API bền vững, viết dịch vụ bằng Spring Boot và FastAPI, chạy job nền và gửi email đáng tin cậy.',
-    moTaEn: 'Design durable APIs, build services in Spring Boot and FastAPI, run background jobs and deliver email reliably.',
+    moTa: 'Nắm Java lõi, thiết kế API bền vững, viết dịch vụ bằng Spring Boot và FastAPI, chạy job nền và gửi email đáng tin cậy.',
+    moTaEn: 'Master core Java, design durable APIs, build services in Spring Boot and FastAPI, run background jobs and deliver email reliably.',
   },
   {
     so: 8, nam: 3,

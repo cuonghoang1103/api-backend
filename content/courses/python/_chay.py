@@ -1,0 +1,151 @@
+"""Chạy các khối của khoá Python (gọi từ _chay.mjs). In JSON { py, kq: { id: [en, vi] } }."""
+import code, contextlib, io, json, os, pty, re, select, shutil, subprocess, sys, tempfile, time
+
+GOC = "/private/tmp/hoc-python" if sys.platform == "darwin" else "/tmp/hoc-python"
+NHA = "/home/an/hoc-python"
+BIN = os.path.dirname(os.path.abspath(sys.executable))
+ENV = {**{k: v for k, v in os.environ.items() if k in ("HOME", "LANG", "TMPDIR", "USER") or k.startswith("UV_")},
+       "PATH": BIN + ":" + os.environ["PATH"], "PYTHONUNBUFFERED": "1", "PYTHONUTF8": "1", "NO_COLOR": "1", "LC_ALL": "en_US.UTF-8",
+       "PYTHONDONTWRITEBYTECODE": "1", "COLUMNS": "100"}
+
+
+def sach(s):
+    s = s.replace("\r\n", "\n").replace("\r", "\n")
+    s = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", s)
+    s = re.sub(r"\bin \d+(\.\d+)?m?s\b", "in … ms", s)   # uv: thời gian mỗi lần một khác
+    s = s.replace(GOC, NHA).replace("/tmp/hoc-python", NHA)
+    s = re.sub(r"/[^\s\"']*?/lib/python3\.\d+/site-packages/", ".venv/lib/python3.15/site-packages/", s)
+    s = re.sub(r"/[^\s\"']*?/lib/python3\.\d+/", "/usr/lib/python3.15/", s)
+    return s
+
+
+def chay(v):
+    shutil.rmtree(GOC, ignore_errors=True)
+    os.makedirs(GOC)
+    for ten, nd in v["tep"].items():
+        os.makedirs(os.path.dirname(os.path.join(GOC, ten)) or GOC, exist_ok=True)
+        with open(os.path.join(GOC, ten), "w", encoding="utf-8", newline="") as f:
+            f.write(nd)
+    ra, cho_dung = [], GOC
+    for lenh in v["lenh"]:
+        m = re.fullmatch(r"(.*?) ⟨(\d+)⟩", lenh)
+        lenh, giu = (m[1], int(m[2])) if m else (lenh, 0)
+        ra.append("$ " + lenh)
+        if lenh.startswith("cd "):
+            cho_dung = os.path.join(cho_dung, lenh[3:])
+            continue
+        that = lenh
+        if v.get("go") is not None:
+            cha, con = pty.openpty()
+            q = subprocess.Popen(["bash", "-c", that], cwd=GOC, env=ENV, stdin=con, stdout=con, stderr=con, close_fds=True)
+            os.close(con)
+            buf, cho = b"", v["go"].split("\n")
+            if cho and cho[-1] == "":
+                cho.pop()
+            het = time.time() + 20
+            while time.time() < het:
+                r, _, _ = select.select([cha], [], [], 0.35)
+                if r:
+                    try:
+                        d = os.read(cha, 65536)
+                    except OSError:
+                        break
+                    if not d:
+                        break
+                    buf += d
+                elif q.poll() is not None:
+                    break
+                elif cho:
+                    os.write(cha, (cho.pop(0) + "\n").encode())
+            q.wait(5)
+            os.close(cha)
+            ra.append(buf.decode("utf-8", "replace").rstrip("\n"))
+        else:
+            q = subprocess.run(["bash", "-c", that], cwd=cho_dung, env=ENV, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
+            t = q.stdout.decode("utf-8", "replace").rstrip("\n")
+            if giu and t.count("\n") >= giu:
+                t = "…\n" + "\n".join(t.split("\n")[-giu:])
+            if t:
+                ra.append(t)
+    return sach("\n".join(ra))
+
+
+def repl(v):
+    c = code.InteractiveConsole({"__name__": "__console__"})
+    ra, tiep = [], False
+    for d in v["dong"]:
+        for i, dong in enumerate(d.split("\n")):
+            g = io.StringIO()
+            with contextlib.redirect_stdout(g), contextlib.redirect_stderr(g):
+                ra.append(("... " if tiep else ">>> ") + dong)
+                tiep = c.push(dong)
+            if g.getvalue():
+                ra.append(g.getvalue().rstrip("\n"))
+        if tiep:
+            g = io.StringIO()
+            with contextlib.redirect_stdout(g), contextlib.redirect_stderr(g):
+                tiep = c.push("")
+            ra.append("...")
+            if g.getvalue():
+                ra.append(g.getvalue().rstrip("\n"))
+    return sach("\n".join(ra))
+
+
+def vet(v):
+    src = v["src"]
+    dong = src.split("\n")
+    so, giu, buoc, g = {}, [], [], io.StringIO()
+    chiXem = v.get("bien")
+
+    def ten(x):
+        if isinstance(x, (list, dict, set)) or (hasattr(x, "__dict__") and not isinstance(x, type) and not callable(x)):
+            if id(x) not in so:
+                giu.append(x)
+                so[id(x)] = len(so) + 1
+            return f"#{so[id(x)]} {x!r}"
+        return repr(x)
+
+    def chup(f):
+        d = f.f_locals
+        return {k: ten(x) for k, x in d.items() if not k.startswith("__") and not callable(x) and type(x).__name__ != "module" and (not chiXem or k in chiXem)}
+
+    truoc = [None, 0]
+
+    def ghi(f):
+        if truoc[0] is not None:
+            s = g.getvalue()
+            buoc.append({"ma": dong[truoc[0] - 1].rstrip(), "bien": chup(f), "out": s[truoc[1]:].rstrip("\n").replace("\n", " ⏎ ")})
+            truoc[1] = len(s)
+
+    def tr(f, ev, arg):
+        if f.f_code.co_filename != "<vet>":
+            return None
+        if ev == "line":
+            ghi(f)
+            truoc[0] = f.f_lineno
+        elif ev == "return":
+            ghi(f)
+            truoc[0] = None if f.f_code.co_name == "<module>" else f.f_back.f_lineno
+        return tr
+
+    ma = compile(src, "<vet>", "exec")
+    with contextlib.redirect_stdout(g):
+        sys.settrace(tr)
+        try:
+            exec(ma, {"__name__": "__vet__"})
+        finally:
+            sys.settrace(None)
+    return json.dumps({"buoc": buoc}, ensure_ascii=False)
+
+
+kq = {}
+for viec in json.load(open(sys.argv[1], encoding="utf-8")):
+    f = {"chay": chay, "repl": repl, "vet": vet}[viec["loai"]]
+    a, b = viec["viec"]
+    try:
+        x = f(a)
+        kq[viec["id"]] = [x, x if a == b else f(b)]
+    except Exception as e:
+        sys.exit(f"{viec['id']}: {type(e).__name__}: {e}")
+shutil.rmtree(GOC, ignore_errors=True)
+print(json.dumps({"py": sys.version.split()[0], "kq": kq}, ensure_ascii=False))

@@ -23,6 +23,10 @@
   "ten": "Code Lab: API & System Design: practice",
   "nguon": "243 auto-graded exercises"
  },
+ "/code-lab/api-design-practice|Luyện thiết kế API": {
+  "ten": "API design practice",
+  "nguon": "Code Lab · auto-graded"
+ },
  "/code-lab/aspnet-core|ASP.NET Core": {
   "ten": "ASP.NET Core",
   "nguon": "Code Lab · auto-graded"
@@ -459,6 +463,10 @@
   "ten": "Code Lab: PostgreSQL: SQL practice on a real database",
   "nguon": "292 auto-graded exercises"
  },
+ "/code-lab/postgresql-practice|Luyện PostgreSQL": {
+  "ten": "PostgreSQL practice",
+  "nguon": "Code Lab · auto-graded"
+ },
  "/code-lab/postgresql-practice|PostgreSQL — Luyện tập SQL chấm thật": {
   "ten": "PostgreSQL: SQL practice on a real database",
   "nguon": "Code Lab · auto-graded"
@@ -823,6 +831,14 @@
   "ten": "11.3 — Time zones, meeting minutes and confirming in writing",
   "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chapter 11"
  },
+ "/courses/agile-teamwork/learn?lessonSlug=agl-11-4-tinh-huong-kho|11.4 — Tình huống khó: đổi yêu cầu sát hạn, khách phàn nàn lỗi, yêu cầu ngoài phạm vi": {
+  "ten": "11.4 — Hard situations: last-minute changes, angry bug reports, out-of-scope requests",
+  "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chapter 11"
+ },
+ "/courses/agile-teamwork/learn?lessonSlug=agl-11-5-lab|11.5 — Lab: đóng vai họp review với khách Nhật và demo với khách Mỹ": {
+  "ten": "11.5 — Lab: role-play a Japanese client review and an American client demo",
+  "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chapter 11"
+ },
  "/courses/agile-teamwork/learn?lessonSlug=agl-2-1-ticket|2.1 — Viết ticket ai cũng nhận làm được": {
   "ten": "2.1 — Writing tickets people can pick up",
   "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chapter 2"
@@ -982,6 +998,14 @@
  "/courses/agile-teamwork/learn?lessonSlug=agl-9-9-quiz|9.9 — Kiểm tra Chương 9": {
   "ten": "9.9 — Chapter 9 quiz",
   "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chapter 9"
+ },
+ "/courses/ai-agents/learn?lessonSlug=agt-0-8-bat-dau-tai-day|Bắt đầu tại đây (1/2) — Agent khác một lần gọi tool ở đâu, và vì sao 2025–2026 làm nó thành thật": {
+  "ten": "Start here (1/2) — Agents vs single tool calls, and why 2025–2026 made this real",
+  "nguon": "AI Agents & LLM Evaluation · Section 0"
+ },
+ "/courses/ai-agents/learn?lessonSlug=agt-0-9-bat-dau-khi-khong-co|Bắt đầu tại đây (2/2) — Không có guardrail và eval thì hỏng ở đâu, và cách học khoá này": {
+  "ten": "Start here (2/2) — What goes wrong without guardrails and eval, and how to study this course",
+  "nguon": "AI Agents & LLM Evaluation · Section 0"
  },
  "/courses/ai-coding/learn?lessonSlug=ai-0-8-bat-dau-tai-day|Bắt đầu tại đây (1/2) — LLM và agent viết code là gì, và khoá này giúp bạn làm chủ nó ra sao": {
   "ten": "Start here (1/2) — What LLMs and coding agents are, and how this course keeps you in control",
@@ -1535,6 +1559,10 @@
   "ten": "11.2 — Rotating a key without logging everyone out",
   "nguon": "Authentication · Chapter 11"
  },
+ "/courses/authentication/learn?lessonSlug=auth-11-4-nhat-ky-kiem-toan|11.4 — Nhật ký kiểm toán: ghi gì, và tuyệt đối KHÔNG ghi gì": {
+  "ten": "11.4 — The audit log: what to write, and what never to",
+  "nguon": "Authentication · Chapter 11"
+ },
  "/courses/authentication/learn?lessonSlug=auth-11-5-giam-sat|11.5 — Sáu tín hiệu, và cuốn runbook cho lúc một cái nổ": {
   "ten": "11.5 — Six signals, and the runbook for when one fires",
   "nguon": "Authentication · Chapter 11"
@@ -1739,9 +1767,25 @@
   "ten": "2.1 — Retries and backoff",
   "nguon": "Queues & Background Jobs · Chapter 2"
  },
+ "/courses/background-jobs/learn?lessonSlug=job-2-2-doc|2.2 — Thông điệp độc và xử lý job chết": {
+  "ten": "2.2 — Poison messages and dead-letter handling",
+  "nguon": "Queues & Background Jobs · Chapter 2"
+ },
+ "/courses/background-jobs/learn?lessonSlug=job-3-2-idempotent|3.2 — Viết job idempotent": {
+  "ten": "3.2 — Writing idempotent jobs",
+  "nguon": "Queues & Background Jobs · Chapter 3"
+ },
  "/courses/background-jobs/learn?lessonSlug=job-4-1-cron|4.1 — Cron khi chạy nhiều máy": {
   "ten": "4.1 — Cron in a multi-instance world",
   "nguon": "Queues & Background Jobs · Chapter 4"
+ },
+ "/courses/background-jobs/learn?lessonSlug=job-4-2-lap-lich|4.2 — Job lặp lại và job scheduler": {
+  "ten": "4.2 — Repeatable jobs and job schedulers",
+  "nguon": "Queues & Background Jobs · Chapter 4"
+ },
+ "/courses/background-jobs/learn?lessonSlug=job-5-2-rate-limit|5.2 — Hàng đợi giới hạn tần suất cho API bên thứ ba": {
+  "ten": "5.2 — Rate-limited queues for third-party APIs",
+  "nguon": "Queues & Background Jobs · Chapter 5"
  },
  "/courses/background-jobs/learn?lessonSlug=job-6-4-saga|6.4 — Quy trình nghiệp vụ nhiều bước (saga)": {
   "ten": "6.4 — Multi-step business processes (sagas)",
@@ -3391,6 +3435,10 @@
   "ten": "10.3 — The backup that failed and the restore that lied",
   "nguon": "Deploy to a VPS · Chapter 10"
  },
+ "/courses/deploy-vps/learn?lessonSlug=deploy-11-1-nam-phut-dau|11.1 — Năm phút đầu tiên": {
+  "ten": "11.1 — The first five minutes",
+  "nguon": "Deploy to a VPS · Chapter 11"
+ },
  "/courses/deploy-vps/learn?lessonSlug=deploy-12-0-slides|12.0 — Slide Chương 12: từ tên miền tới HTTPS bằng hình": {
   "ten": "12.0 — Chapter 12 slides: from a domain to HTTPS in pictures",
   "nguon": "Deploy to a VPS · Chapter 12"
@@ -4803,6 +4851,14 @@
   "ten": "10.2 — Minimum security before demo (OWASP & API authorization)",
   "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chapter 10"
  },
+ "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-10-4-release-deploy|10.4 — Release: phiên bản, changelog, Software Package, deploy demo": {
+  "ten": "10.4 — Release: versioning, changelog, Software Package & demo deployment",
+  "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chapter 10"
+ },
+ "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-12-2-bang-chung-nang-luc|12.2 — Biến dự án thành bằng chứng năng lực (CV, portfolio, phỏng vấn)": {
+  "ten": "12.2 — Turning Your Project into Verifiable Proof of Competence (CV, Portfolio & Interviews)",
+  "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chapter 12"
+ },
  "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-2-1-charter-pham-vi|2.1 — Project Charter & phạm vi: MoSCoW, MaxLOC và cái KHÔNG làm": {
   "ten": "2.1 — Project Charter & Scope: MoSCoW, MaxLOC & What NOT to Build",
   "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chapter 2"
@@ -4827,6 +4883,10 @@
   "ten": "3.3 — Enterprise Status Reporting: RAG, % Complete, Burndown, Velocity & CFD",
   "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chapter 3"
  },
+ "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-3-5-quan-ly-thay-doi-cr|3.5 — Quản lý thay đổi: CR, phân tích ảnh hưởng, phê duyệt và cập nhật SRS/RTM": {
+  "ten": "3.5 — Change Management: Change Requests (CR), Impact Analysis, Approval & SRS/RTM Sync",
+  "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chapter 3"
+ },
  "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-3-6-hop-bien-ban-action-item|3.6 — Họp như công ty: planning, review/demo, retro, biên bản và action item (phiên bản một người)": {
   "ten": "3.6 — Running Enterprise Meetings: Planning, Review/Demo, Retro, Minutes & Action Items (Solo 5-Hat Edition)",
   "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chapter 3"
@@ -4841,6 +4901,10 @@
  },
  "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-4-5-user-story-ac|4.5 — User story & tiêu chí chấp nhận (Given/When/Then)": {
   "ten": "4.5 — User Stories & Acceptance Criteria (Given/When/Then)",
+  "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chapter 4"
+ },
+ "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-4-7-review-cheo-yeu-cau|4.7 — Review chéo yêu cầu: Dev hỏi \"làm được không\", QA hỏi \"kiểm được không\"": {
+  "ten": "4.7 — Cross-Role Requirement Review: Dev \"Buildable?\", QA \"Testable?\"",
   "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chapter 4"
  },
  "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-4-quiz|4.9 — Kiểm tra Chương 4": {
@@ -4867,6 +4931,10 @@
   "ten": "6.7 — Chapter 6 Quiz",
   "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chapter 6"
  },
+ "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-7-4-demo-review-giang-vien|7.4 — Demo & review với GV: chuẩn bị, kịch bản, ghi nhận góp ý thành thẻ": {
+  "ten": "7.4 — Demo & Review with Your Lecturer: Preparation, Script & Turning Feedback into Tickets",
+  "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chapter 7"
+ },
  "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-8-4-no-ky-thuat-ghi-do-tra|8.4 — Nợ kỹ thuật: ghi, đo, trả có kế hoạch": {
   "ten": "8.4 — Technical Debt: Recording, Measuring & Paying It Down on Schedule",
   "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chapter 8"
@@ -4874,6 +4942,10 @@
  "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-8-quiz|8.7 — Kiểm tra Chương 8": {
   "ten": "8.7 — Chapter 8 Quiz",
   "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chapter 8"
+ },
+ "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-9-6-uat-cong-khach-ct-work|9.6 — UAT với \"khách\" qua cổng khách CT Work": {
+  "ten": "9.6 — User Acceptance Testing (UAT) with \"Clients\" via the CT Work Client Portal",
+  "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chapter 9"
  },
  "/courses/du-an-mot-minh-5-vai|Dự án một mình năm vai": {
   "ten": "One person, five roles project",
@@ -6523,6 +6595,10 @@
   "ten": "1.4 — LinkedIn for students: a profile recruiters find, connections, and asking for a referral",
   "nguon": "IT Interview Prep · Chapter 1"
  },
+ "/courses/interview-prep/learn?lessonSlug=pv-1-5-lab-cv|1.5 — Lab 1: viết CV, may đo thành ba bản, và kiểm thử trước khi gửi": {
+  "ten": "1.5 — Lab 1: write your CV, tailor it three ways, and test it before sending",
+  "nguon": "IT Interview Prep · Chapter 1"
+ },
  "/courses/interview-prep/learn?lessonSlug=pv-1-6-quiz|1.6 — Kiểm tra Chương 1": {
   "ten": "1.6 — Chapter 1 check",
   "nguon": "IT Interview Prep · Chapter 1"
@@ -6533,6 +6609,10 @@
  },
  "/courses/interview-prep/learn?lessonSlug=pv-10-2-ho-so|10.2 — Sản phẩm D1–D3: CV, GitHub và LinkedIn, soát từng dòng": {
   "ten": "10.2 — Deliverables D1–D3: the CV, the GitHub profile and LinkedIn, checked line by line",
+  "nguon": "IT Interview Prep · Chapter 10"
+ },
+ "/courses/interview-prep/learn?lessonSlug=pv-10-4-mock-cuoi|10.4 — Sản phẩm D7: buổi phỏng vấn thử cuối 60 phút, trọn mọi vòng": {
+  "ten": "10.4 — Deliverable D7: the final 60-minute mock interview",
   "nguon": "IT Interview Prep · Chapter 10"
  },
  "/courses/interview-prep/learn?lessonSlug=pv-10-5-kiem-tra-cuoi-khoa|10.5 — Kiểm tra cuối khoá: cả khoá học trong 20 tình huống": {
@@ -6627,8 +6707,16 @@
   "ten": "7.1 — The coding round in one lesson: a solving framework, Big-O, and eight patterns with solutions in JavaScript and Java",
   "nguon": "IT Interview Prep · Chapter 7"
  },
+ "/courses/interview-prep/learn?lessonSlug=pv-7-2-live-coding|7.2 — Code trực tiếp và lập trình cặp: nghĩ thành tiếng, nhận gợi ý, tự test bằng tay": {
+  "ten": "7.2 — Live coding and pair programming: thinking out loud, taking hints, testing by hand",
+  "nguon": "IT Interview Prep · Chapter 7"
+ },
  "/courses/interview-prep/learn?lessonSlug=pv-7-3-system-design|7.3 — System design cho junior: kỳ vọng thật, khung bốn bước, dịch vụ rút gọn link, và vẽ lại chính dự án của bạn": {
   "ten": "7.3 — System design for juniors: what is really expected, a four-step framework, a URL shortener, and your own project redrawn",
+  "nguon": "IT Interview Prep · Chapter 7"
+ },
+ "/courses/interview-prep/learn?lessonSlug=pv-7-4-take-home|7.4 — Dự án làm ở nhà: phạm vi, chất lượng, trình bày, dùng AI trung thực, và chạy kho mã của người lạ an toàn": {
+  "ten": "7.4 — Take-home projects: scope, quality, presentation, honest AI use, and running a stranger’s repository safely",
   "nguon": "IT Interview Prep · Chapter 7"
  },
  "/courses/interview-prep/learn?lessonSlug=pv-7-5-lab-mock-coding|7.5 — Lab: vòng coding thử có giờ — hai bài, phiếu chấm, và lời giải đầy đủ": {
@@ -6669,6 +6757,10 @@
  },
  "/courses/interview-prep/learn?lessonSlug=pv-9-3-offer|9.3 — Đọc và thương lượng offer: trợ cấp vs lương, gross vs net, thử việc, hợp đồng, NDA": {
   "ten": "9.3 — Reading and negotiating an offer: allowance vs salary, gross vs net, probation, contract, NDA",
+  "nguon": "IT Interview Prep · Chapter 9"
+ },
+ "/courses/interview-prep/learn?lessonSlug=pv-9-4-tong-ket|9.4 — Checklist sẵn sàng phỏng vấn: ngày hôm trước, buổi sáng hôm đó, và chuẩn bị phỏng vấn online": {
+  "ten": "9.4 — Your interview-ready checklist: the day before, the morning of, and the online setup",
   "nguon": "IT Interview Prep · Chapter 9"
  },
  "/courses/interview-prep/learn?lessonSlug=pv-9-5-lab-email-offer|9.5 — Lab 9: viết bốn email và chọn giữa hai offer": {
@@ -6966,6 +7058,14 @@
  "/courses/isd201-information-systems-in-the-digital-age/learn?lessonSlug=isd201-flm-b037|📑 Buổi 37 — Enterprise Systems (ERP) & Business Value": {
   "ten": "📑 Session 37 — Enterprise Systems (ERP) & Business Value",
   "nguon": "Information Systems in the Digital Age"
+ },
+ "/courses/ism302-enterprise-resource-planning/learn?lessonSlug=ism302-1-1-erp-la-gi|1.1 — ERP là gì? Từ MRP đến ERP": {
+  "ten": "1.1 — What is ERP? MRP to ERP",
+  "nguon": "Enterprise Resource Planning · Chapter 1"
+ },
+ "/courses/ism302-enterprise-resource-planning/learn?lessonSlug=ism302-7-1-implementation|7.1 — Triển khai ERP": {
+  "ten": "7.1 — Implementing ERP",
+  "nguon": "Enterprise Resource Planning · Chapter 7"
  },
  "/courses/itb302c-business-intelligence-bi/learn?lessonSlug=itb302c-3-1-dimensional-modeling|3.1 — Mô hình dữ liệu đa chiều": {
   "ten": "3.1 — Dimensional modeling",
@@ -8243,6 +8343,10 @@
   "ten": "1.2 — Key parameters: temperature, max_tokens, stop",
   "nguon": "Building AI Apps with LLMs · Chapter 1"
  },
+ "/courses/llm-apps/learn?lessonSlug=llm-1-3-xu-ly-loi|1.3 — Xử lý lỗi từ API": {
+  "ten": "1.3 — Handling API errors",
+  "nguon": "Building AI Apps with LLMs · Chapter 1"
+ },
  "/courses/llm-apps/learn?lessonSlug=llm-1-4-sdk-vs-http|1.4 — Dùng SDK hay gọi HTTP trần": {
   "ten": "1.4 — SDK vs raw HTTP calls",
   "nguon": "Building AI Apps with LLMs · Chapter 1"
@@ -8254,6 +8358,14 @@
  "/courses/llm-apps/learn?lessonSlug=llm-1-6-quiz|1.6 — Kiểm tra Chương 1": {
   "ten": "1.6 — Chapter 1 quiz",
   "nguon": "Building AI Apps with LLMs · Chapter 1"
+ },
+ "/courses/llm-apps/learn?lessonSlug=llm-10-1-thiet-ke-tinh-nang|10.1 — Thiết kế một tính năng AI từ đầu tới cuối": {
+  "ten": "10.1 — Designing an AI feature end to end",
+  "nguon": "Building AI Apps with LLMs · Chapter 10"
+ },
+ "/courses/llm-apps/learn?lessonSlug=llm-10-2-xay-dung|10.2 — Xây dựng: kết hợp streaming và tool calling": {
+  "ten": "10.2 — Building it: streaming + tool calling together",
+  "nguon": "Building AI Apps with LLMs · Chapter 10"
  },
  "/courses/llm-apps/learn?lessonSlug=llm-10-3-chan-chi-phi-an-toan|10.3 — Thêm trần chi phí và kiểm tra an toàn": {
   "ten": "10.3 — Adding cost caps and safety checks",
@@ -8295,6 +8407,10 @@
   "ten": "3.6 — Chapter 3 quiz",
   "nguon": "Building AI Apps with LLMs · Chapter 3"
  },
+ "/courses/llm-apps/learn?lessonSlug=llm-4-1-vi-sao-structured|4.1 — Vì sao output văn bản tự do làm vỡ code": {
+  "ten": "4.1 — Why free-text output breaks code",
+  "nguon": "Building AI Apps with LLMs · Chapter 4"
+ },
  "/courses/llm-apps/learn?lessonSlug=llm-4-2-json-schema|4.2 — Ép output theo JSON schema": {
   "ten": "4.2 — Constraining output with a JSON schema",
   "nguon": "Building AI Apps with LLMs · Chapter 4"
@@ -8303,8 +8419,16 @@
   "ten": "4.3 — Handling malformed or partial output",
   "nguon": "Building AI Apps with LLMs · Chapter 4"
  },
+ "/courses/llm-apps/learn?lessonSlug=llm-4-4-extraction|4.4 — Ví dụ thực hành: trích xuất dữ liệu có cấu trúc từ văn bản": {
+  "ten": "4.4 — A worked example: extracting structured data from text",
+  "nguon": "Building AI Apps with LLMs · Chapter 4"
+ },
  "/courses/llm-apps/learn?lessonSlug=llm-4-5-lab|4.5 — 🧪 Lab 4: Đường ống Tiếp nhận & Trích xuất Lai LabFlow + 🛠 Mốc dự án 4": {
   "ten": "4.5 — 🧪 Lab 4: LabFlow Structured Intake & Hybrid Extraction Pipeline + 🛠 Project Milestone 4",
+  "nguon": "Building AI Apps with LLMs · Chapter 4"
+ },
+ "/courses/llm-apps/learn?lessonSlug=llm-4-6-quiz|4.6 — Kiểm tra Chương 4": {
+  "ten": "4.6 — Chapter 4 quiz",
   "nguon": "Building AI Apps with LLMs · Chapter 4"
  },
  "/courses/llm-apps/learn?lessonSlug=llm-5-1-tool-la-gi|5.1 — Tool calling thực chất là gì": {
@@ -8387,6 +8511,10 @@
   "ten": "8.6 — Chapter 8 quiz",
   "nguon": "Building AI Apps with LLMs · Chapter 8"
  },
+ "/courses/llm-apps/learn?lessonSlug=llm-9-2-pydantic-cho-llm|9.2 — Validate output của LLM bằng Pydantic": {
+  "ten": "9.2 — Validating LLM output with Pydantic",
+  "nguon": "Building AI Apps with LLMs · Chapter 9"
+ },
  "/courses/llm-apps/learn?lessonSlug=llm-9-5-lab|9.5 — 🧪 Lab 9: Backend AI Python/FastAPI & Sidecar Lai LabFlow + 🛠 Mốc dự án 9": {
   "ten": "9.5 — 🧪 Lab 9: LabFlow Python/FastAPI AI Backend & Hybrid Sidecar + 🛠 Milestone 9",
   "nguon": "Building AI Apps with LLMs · Chapter 9"
@@ -8405,6 +8533,10 @@
  },
  "/courses/log-tu-a-den-z/learn?lessonSlug=log-10-7-java-mdc-json-hieu-nang|10.7 — Log Java trên production: MDC và correlation id, xuất JSON, bẫy hiệu năng, và Log4Shell": {
   "ten": "10.7 — Java logging in production: MDC and correlation ids, JSON output, performance traps, and Log4Shell",
+  "nguon": "Reading & Mastering Logs A–Z · Chapter 10"
+ },
+ "/courses/log-tu-a-den-z/learn?lessonSlug=log-10-8-log-cau-truc|10.8 — Log JSON có cấu trúc: tên trường chung (ECS, OpenTelemetry), mỗi sự kiện một dòng, bẫy nhiều dòng": {
+  "ten": "10.8 — Structured JSON logs: common field names (ECS, OpenTelemetry), one event per line, multiline traps",
   "nguon": "Reading & Mastering Logs A–Z · Chapter 10"
  },
  "/courses/log-tu-a-den-z/learn?lessonSlug=log-11-4-ufw-iptables|Log tường lửa Linux: mức log của ufw, dòng [UFW BLOCK], quy tắc log của iptables/nftables có tiền tố và giới hạn tốc độ": {
@@ -10855,6 +10987,10 @@
   "ten": "7.1 — An error is not a log line",
   "nguon": "Observability & Monitoring (Node.js on a VPS) · Chapter 7"
  },
+ "/courses/observability-monitoring/learn?lessonSlug=obs-7-3-pii|7.3 — Dữ liệu cá nhân trong báo cáo lỗi, và kho này làm gì với nó": {
+  "ten": "7.3 — PII in error reports, and what this repo does about it",
+  "nguon": "Observability & Monitoring (Node.js on a VPS) · Chapter 7"
+ },
  "/courses/observability-monitoring/learn?lessonSlug=obs-7-4-release-va-noi-lai|7.4 — Bản phát hành, source map, và nối bốn trụ cột lại": {
   "ten": "7.4 — Releases, source maps, and joining the four pillars",
   "nguon": "Observability & Monitoring (Node.js on a VPS) · Chapter 7"
@@ -11791,6 +11927,10 @@
   "ten": "🛠 Project milestone 9 — An index plan driven by your queries",
   "nguon": "PostgreSQL · Chapter 9"
  },
+ "/courses/postgresql/learn?lessonSlug=postgresql-pe2-chua-tron-de|Chữa trọn đề PE2 — 10 việc SQL trên CT Shop": {
+  "ten": "PE2 fully solved — 10 SQL tasks on CT Shop",
+  "nguon": "PostgreSQL · Final exams, fully solved"
+ },
  "/courses/prc392c-cloud-computing/learn?lessonSlug=prc392c-0-1-overview|Tổng quan: Điện toán đám mây trên AWS": {
   "ten": "Course overview: Cloud Computing on AWS",
   "nguon": "Cloud Computing · Course introduction"
@@ -12058,6 +12198,10 @@
  "/courses/prisma-orm/learn?lessonSlug=pr-9-4-connection-pool|9.4 — Connection pool, tính bằng số học": {
   "ten": "9.4 — The connection pool, sized by arithmetic",
   "nguon": "Prisma ORM · Chapter 9"
+ },
+ "/courses/privacy-data-law/learn?lessonSlug=pdl-0-8-bat-dau-tai-day|Bắt đầu tại đây (1/2) — Quyền riêng tư là gì, luật bảo vệ dữ liệu ra đời thế nào, và những bê bối, khoản phạt đã định hình nó": {
+  "ten": "Start here (1/2) — What privacy means, how data protection law emerged, and the scandals and fines that shaped it",
+  "nguon": "Privacy & Data Protection Law · Section 0"
  },
  "/courses/prn212-basis-cross-platform-application-programming-with-net/learn?lessonSlug=prn212-10-1-xml-json|10.1 — Làm việc với XML & JSON": {
   "ten": "10.1 — Working with XML & JSON",
@@ -12474,6 +12618,18 @@
  "/courses/pwd301-python-web-development/learn?lessonSlug=pwd301-quiz-4|Quiz 4 — REST & triển khai": {
   "ten": "Quiz 4 — REST & deploy",
   "nguon": "Python Web Development · Chapter 4"
+ },
+ "/courses/python/learn?lessonSlug=py-0-8-bat-dau-tai-day|Bắt đầu tại đây (1/2) — Python là gì, lịch sử ra đời, và vì sao nó chạy cả thế giới AI": {
+  "ten": "Start here (1/2) — What Python is, its history, and why it runs the AI world",
+  "nguon": "Python for Backend & AI · Section 0"
+ },
+ "/courses/rag-vector-search/learn?lessonSlug=rag-0-8-bat-dau-tai-day|Bắt đầu tại đây (1/2) — RAG là gì, và vì sao \"dán thẳng vào prompt\" hết tác dụng": {
+  "ten": "Start here (1/2) — What RAG is, and why \"just paste it in the prompt\" stops working",
+  "nguon": "RAG, Embeddings & Vector Search · Section 0"
+ },
+ "/courses/rag-vector-search/learn?lessonSlug=rag-0-9-bat-dau-khi-khong-co|Bắt đầu tại đây (2/2) — RAG so với fine-tune, và cách học khoá này": {
+  "ten": "Start here (2/2) — RAG vs fine-tuning, and how to study this course",
+  "nguon": "RAG, Embeddings & Vector Search · Section 0"
  },
  "/courses/rai101-introduction-to-robotics-and-artificial-intelligence/learn?lessonSlug=rai101-ts-3-2|3.2 — Phép quay: ma trận quay 2D và 3D": {
   "ten": "3.2 — Rotations: 2D and 3D rotation matrices",
@@ -13519,6 +13675,14 @@
   "ten": "1.1 — What is a requirement? Functional vs non-functional",
   "nguon": "Software Requirements · Chapter 1"
  },
+ "/courses/software-requirements/learn?lessonSlug=swr302-10-1-prioritization|10.1 — Đặt ưu tiên yêu cầu: MoSCoW & giá trị/chi phí/rủi ro": {
+  "ten": "10.1 — Setting requirement priorities: MoSCoW & value/cost/risk",
+  "nguon": "Software Requirements · Chapter 10"
+ },
+ "/courses/software-requirements/learn?lessonSlug=swr302-2-1-stakeholder-user-class|2.1 — Stakeholder, user class & product champion": {
+  "ten": "2.1 — Stakeholders, user classes & the product champion",
+  "nguon": "Software Requirements · Chapter 2"
+ },
  "/courses/software-requirements/learn?lessonSlug=swr302-3-1-ky-thuat-elicitation|3.1 — Kỹ thuật khai thác: phỏng vấn, workshop, quan sát, bảng hỏi, prototype": {
   "ten": "3.1 — Elicitation techniques: interview, workshop, observation, questionnaire, prototype",
   "nguon": "Software Requirements · Chapter 3"
@@ -13542,6 +13706,10 @@
  "/courses/software-requirements/learn?lessonSlug=swr302-6-4-ch17-testing-acceptance|6.4 — Slide: test yêu cầu & acceptance criteria (Ch.17 · 25–28)": {
   "ten": "6.4 — Slides: testing requirements & acceptance criteria (Ch.17 · 25–28)",
   "nguon": "Software Requirements · Chapter 6"
+ },
+ "/courses/software-requirements/learn?lessonSlug=swr302-lab-swimlane|L.3 — Swimlane: ai làm gì, theo thứ tự nào": {
+  "ten": "L.3 — Swimlane: who does what, in what order",
+  "nguon": "Software Requirements · LAB: modelling workshop"
  },
  "/courses/software-testing/learn?lessonSlug=swt301-agile-quadrants|9.1 — Nền tảng Agile: Tuyên ngôn, cả đội cùng làm, phản hồi sớm": {
   "ten": "9.1 — Agile fundamentals: the Manifesto, the whole team, early feedback",
@@ -14191,6 +14359,10 @@
   "ten": "0.1 — Your toolbox: diagrams, estimation sheets and a local stack",
   "nguon": "System Design in Practice · Section 0"
  },
+ "/courses/system-design/learn?lessonSlug=sysd-0-2-yeu-cau|0.2 — Từ ý tưởng mơ hồ tới yêu cầu: chức năng, phi chức năng, SLO": {
+  "ten": "0.2 — From vague idea to requirements: functional, non-functional, SLOs",
+  "nguon": "System Design in Practice · Section 0"
+ },
  "/courses/system-design/learn?lessonSlug=sysd-0-3-lab|0.3 — 🧪 Lab 0: Kiểm toán thiết kế UniPrint & 🛠 Mốc dự án 0": {
   "ten": "0.3 — 🧪 Lab 0: Audit UniPrint & 🛠 Project Milestone 0",
   "nguon": "System Design in Practice · Section 0"
@@ -14433,6 +14605,10 @@
  },
  "/courses/testing/learn?lessonSlug=tst-10b-3-xac-thuc|10B.3 — Test API có xác thực: JWT, hết hạn, OAuth 2.0 và token giả mạo": {
   "ten": "10B.3 — Testing APIs behind authentication: JWT, expiry, OAuth 2.0 and forged tokens",
+  "nguon": "Testing · Chapter 10B"
+ },
+ "/courses/testing/learn?lessonSlug=tst-10b-4-du-lieu|10B.4 — Test hướng dữ liệu: một request, mười lăm ca biên từ CSV và JSON": {
+  "ten": "10B.4 — Data-driven tests: one request, fifteen boundary cases from CSV and JSON",
   "nguon": "Testing · Chapter 10B"
  },
  "/courses/testing/learn?lessonSlug=tst-10b-7-lab-postman|Lab 10B — Một collection Postman bắt 8 bug được cài vào API": {
@@ -15755,6 +15931,10 @@
   "ten": "7.1 — Where secrets live, and where they must not",
   "nguon": "Web Security · Chapter 7"
  },
+ "/courses/web-security/learn?lessonSlug=sec-7-2-git|7.2 — Bí mật lộ trong lịch sử Git": {
+  "ten": "7.2 — Leaked secrets in Git history",
+  "nguon": "Web Security · Chapter 7"
+ },
  "/courses/web-security/learn?lessonSlug=sec-7-5-lab|7.5 — 🧪 Lab 7: Bí mật, Git, Docker/CI & Frontend + 🛠 Mốc dự án 7": {
   "ten": "7.5 — 🧪 Lab 7: Secrets, Git, Docker/CI & Frontend + 🛠 Milestone 7",
   "nguon": "Web Security · Chapter 7"
@@ -15865,6 +16045,14 @@
  },
  "/roadmap/phong-van-java-backend|Phỏng vấn Java Backend": {
   "ten": "Java Backend Interviews roadmap",
+  "nguon": "Tool on CuongThai"
+ },
+ "/roadmap/python|Lộ trình Python": {
+  "ten": "Python roadmap",
+  "nguon": "Tool on CuongThai"
+ },
+ "/roadmap/sql|Lộ trình SQL": {
+  "ten": "SQL roadmap",
   "nguon": "Tool on CuongThai"
  },
  "/simulation?scenario=ai-chat|Chat AI — đường đi của một câu trả lời": {

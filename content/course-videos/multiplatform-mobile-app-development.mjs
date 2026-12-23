@@ -40,5 +40,7 @@ export default {
     'mma301-6-1-defense': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/06-project-van-dap-on-thi/06-01-project-demo-van-dap-0389105b.mp4' }, defaultVideoTrack: 'VI'},
     'mma301-6-2-exam-question-bank': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/06-project-van-dap-on-thi/06-02-on-thi-pe-fe-ngan-hang-clo-6c484724.mp4' }, defaultVideoTrack: 'VI'},
     'mma301-d1-6-component-cot-loi-sau': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/01-nen-tang-rn-styling/01-06-component-cot-loi-sau-12b1e305.mp4' }, defaultVideoTrack: 'VI' },
+    'mma301-d1-7-stylesheet-flexbox': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/01-nen-tang-rn-styling/01-07-stylesheet-flexbox-649dc52e.mp4' }, defaultVideoTrack: 'VI' },
+    'mma301-d3-5-redux-toolkit': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/03-state-danh-sach/03-05-redux-toolkit-296cff7f.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

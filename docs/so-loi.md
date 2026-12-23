@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Bài kiểm — gia sư CuongMini lúc đỏ lúc xanh khi máy bận (CONGGIA2412)
+- **Triệu chứng:** `courseTutor.cong.test.ts` đỏ 1–3 bài khi chạy cả bộ, chạy riêng thì xanh; bước kiểm trước khi đẩy mã có thể bỏ qua việc đẩy vì nó.
+- **Nguyên nhân:** cổng AI giả đọc biến `kieu` sau một hẹn giờ 1 ms; máy bận thì bài kiểm đã đổi `kieu` cho câu sau, câu thứ ba đang phải "treo" lại trả lời xong và nhả làn.
+- **Cách sửa:** chốt `kieu` ngay lúc nhận câu hỏi. Tái hiện bằng 8 tiến trình chiếm CPU: trước sửa đỏ 1 trên 3 lần, sau sửa xanh 4 trên 4.
+- **Ảnh hưởng:** chỉ bài kiểm, web không sao.
+- **Bài học:** bài kiểm lúc đỏ lúc xanh thì ép máy bận để tái hiện, đừng chạy lại cho tới khi xanh.
+
 ### 24/12/2026 — CuongMini — câu hỏi đầu tiên sau mỗi lần đưa bản mới phải chờ hơn 14 giây (CHAMLANDAU2412)
 - **Triệu chứng:** máy chủ vừa lên 90 giây, khách hỏi một câu thì 14 giây chưa ra chữ; các câu sau 3–8 giây.
 - **Nguyên nhân:** bản kiến thức, kho chủ đề khoá học và mô hình tìm kiếm đều chỉ nạp khi có câu hỏi đầu tiên (`ai.service.ts`), dồn vào đúng một người. Mô hình nạp hỏng một lần còn giữ mãi lời hứa hỏng.

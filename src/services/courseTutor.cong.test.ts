@@ -10,13 +10,13 @@ const DAI = 'Đây là câu trả lời mẫu đủ dài để vượt qua ngư�
 const cong = http.createServer((q, r) => {
   let b = ''; q.on('data', (d) => { b += d; });
   q.on('end', async () => {
-    const j = JSON.parse(b); goi.push(j); dinh = Math.max(dinh, ++dangChay);
-    await new Promise((z) => setTimeout(z, kieu === 'cham' ? 40 : 1)); dangChay--;
+    const j = JSON.parse(b); goi.push(j); const luc = kieu; /* chốt ngay: máy bận thì test đã đổi `kieu` trước khi hẹn giờ dưới đây chạy (CONGGIA2412) */ dinh = Math.max(dinh, ++dangChay);
+    await new Promise((z) => setTimeout(z, luc === 'cham' ? 40 : 1)); dangChay--;
     r.on('close', () => { if (!r.writableFinished) ngat++; });
-    if (kieu === 'im') return;
-    if (kieu === 'loi') { r.writeHead(400, { 'content-type': 'application/json' }); r.end('{"error":{"message":"hỏng"}}'); return; }
-    const claude = q.url!.includes('/messages'); const text = kieu === 'tiengAnh' ? 'This answer is entirely in English although the reader asked for Vietnamese. '.repeat(4) : DAI + goi.length;
-    const ly = kieu === 'tran' ? (claude ? 'max_tokens' : 'length') : claude ? 'end_turn' : 'stop';
+    if (luc === 'im') return;
+    if (luc === 'loi') { r.writeHead(400, { 'content-type': 'application/json' }); r.end('{"error":{"message":"hỏng"}}'); return; }
+    const claude = q.url!.includes('/messages'); const text = luc === 'tiengAnh' ? 'This answer is entirely in English although the reader asked for Vietnamese. '.repeat(4) : DAI + goi.length;
+    const ly = luc === 'tran' ? (claude ? 'max_tokens' : 'length') : claude ? 'end_turn' : 'stop';
     if (!j.stream) {
       r.writeHead(200, { 'content-type': 'application/json' });
       r.end(JSON.stringify(claude ? { content: [{ type: 'text', text }], stop_reason: ly, usage: { input_tokens: 1000, output_tokens: 50 } }
@@ -25,12 +25,12 @@ const cong = http.createServer((q, r) => {
     r.writeHead(200, { 'content-type': 'text/event-stream' });
     const gui = (o: unknown) => r.write(`data: ${JSON.stringify(o)}\n\n`);
     if (claude) {
-      if (kieu === 'treo') { gui({ type: 'content_block_delta', delta: { type: 'text_delta', text } }); return; }
+      if (luc === 'treo') { gui({ type: 'content_block_delta', delta: { type: 'text_delta', text } }); return; }
       gui({ type: 'message_start', message: { usage: { input_tokens: 1000 } } }); gui({ type: 'content_block_delta', delta: { type: 'text_delta', text } });
-      if (kieu !== 'cut') gui({ type: 'message_delta', delta: { stop_reason: ly }, usage: { output_tokens: 50 } });
+      if (luc !== 'cut') gui({ type: 'message_delta', delta: { stop_reason: ly }, usage: { output_tokens: 50 } });
     } else {
-      gui({ choices: [{ delta: { content: text } }] }); if (kieu === 'treo') return;
-      if (kieu !== 'cut') gui({ choices: [{ delta: {}, finish_reason: ly }], usage: { prompt_tokens: 1000, completion_tokens: 50 } });
+      gui({ choices: [{ delta: { content: text } }] }); if (luc === 'treo') return;
+      if (luc !== 'cut') gui({ choices: [{ delta: {}, finish_reason: ly }], usage: { prompt_tokens: 1000, completion_tokens: 50 } });
     }
     r.end();
   });

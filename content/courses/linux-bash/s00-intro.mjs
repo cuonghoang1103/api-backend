@@ -1186,6 +1186,8 @@ ${slide('lx-00', 17, 'Lộ trình 17 phần: năm chặng từ cd tới vận h�
 <p class="lead">People say "the terminal", "the shell", "the command line" and "Linux" as if they were one thing. They are four, they sit in layers, and knowing which is which explains half the confusing errors you will meet.</p>
 ${slide('lx-00', 19, 'Four layers behind the black window: each error belongs to ONE of them')}
 
+<p>Keep the restaurant from the beginning in mind. The <strong>terminal</strong> is the table with the order slip: you write on it and the dish is put down on it. The <strong>shell</strong> is the waiter who reads the slip and calls the right cook. The <strong>programs</strong> are the cooks. The <strong>kernel</strong> is the storekeeper with the only key: every cook has to ask him for every box, and he checks who may have it.</p>
+
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">Terminal emulator</span><span class="lz-v">The <strong>window</strong>. iTerm, Windows Terminal, GNOME Terminal, the panel in VS Code. It draws characters and captures keystrokes. It runs no commands.</span></div>
   <div class="lz-layer"><span class="lz-k">Shell</span><span class="lz-v">The <strong>program</strong> running inside that window — <code>bash</code>, <code>zsh</code>, <code>fish</code>. It reads what you type, interprets it, and starts other programs.</span></div>
@@ -1368,6 +1370,8 @@ source doi-thu-muc.sh; pwd</code></pre>
 <h2>Ba lớp đằng sau cái cửa sổ đen ấy</h2>
 <p class="lead">Người ta nói "terminal", "shell", "dòng lệnh" và "Linux" như thể chúng là một thứ. Chúng là bốn thứ, xếp thành lớp, và biết cái nào là cái nào sẽ giải thích được một nửa số lỗi khó hiểu bạn sẽ gặp.</p>
 ${slide('lx-00', 19, 'Bốn lớp sau cái cửa sổ đen: mỗi lỗi thuộc về MỘT lớp')}
+
+<p>Hãy giữ hình ảnh quán ăn ở đầu khoá. <strong>Terminal</strong> là cái bàn có tờ giấy gọi món: bạn viết lên đó, và món cũng được đặt xuống đó. <strong>Shell</strong> là người phục vụ, đọc tờ giấy rồi gọi đúng đầu bếp. Các <strong>chương trình</strong> là đầu bếp. <strong>Kernel</strong> là người quản lý kho giữ chiếc chìa khoá duy nhất: đầu bếp nào cần thùng hàng gì cũng phải xin, và người đó xem ai được lấy.</p>
 
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">Trình giả lập terminal</span><span class="lz-v">Cái <strong>CỬA SỔ</strong>. iTerm, Windows Terminal, GNOME Terminal, ô terminal trong VS Code. Nó vẽ ký tự và bắt phím. Nó không chạy lệnh nào cả.</span></div>

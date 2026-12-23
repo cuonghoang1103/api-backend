@@ -1,0 +1,25 @@
+{
+  "groupSlug": "cuongthai",
+  "slug": "linux-bash-practice",
+  "name": "Linux & Bash — Luyện tập",
+  "language": "javascript",
+  "color": "#4EAA25",
+  "docsUrl": "https://man7.org/linux/man-pages/man1/bash.1.html",
+  "status": "PUBLISHED",
+  "level": "BEGINNER",
+  "description": "Bộ luyện đi kèm khoá Linux & Bash. Viết những hàm nhỏ đọc một dòng lệnh giống như shell: cắt thành từng lệnh, thành từng từ, tìm file sẽ bị ghi, xếp mức nguy hiểm và soi thay đổi không ai gọi.",
+  "modules": [
+    {
+      "slug": "lnx-18-3-mo-mot-lenh-dai",
+      "name": "18.3 Take a long command apart",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Cut a line into its commands · What does the program receive? · Which files will be written?"
+    },
+    {
+      "slug": "lnx-18-4-nam-cau-hoi",
+      "name": "18.4 Five questions before you say yes",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Read, write or danger? · What did nobody order?"
+    }
+  ]
+}

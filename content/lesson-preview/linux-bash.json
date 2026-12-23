@@ -477,6 +477,723 @@
      }
     ]
    }
+  },
+  "lnx-18-1-ai-lam-gi-tren-may": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bạn bảo AI dọn một thư mục. Vài giây sau, mấy file biến mất. Ai vừa xoá chúng? Biết từng người có mặt trong chuyện đó thì lúc có lỗi, bạn biết phải hỏi ai.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Bàn và tờ giấy gọi món, người phục vụ, đầu bếp, người giữ chìa khoá kho",
+       "mau": "Terminal để hiện, shell để hiểu, chương trình để làm, kernel để quyết."
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Dòng lỗi",
+     "tieuDe": "Chữ đứng đầu cho biết ai đang nói",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Shell nói",
+         "mau": "bash: lss: command not found",
+         "truong": [
+          {
+           "v": "",
+           "t": "bash",
+           "nghia": "Người viết dòng này. Shell không tìm thấy chương trình tên lss."
+          }
+         ]
+        },
+        {
+         "ten": "Chương trình nói",
+         "mau": "cat: secret.conf: Permission denied",
+         "truong": [
+          {
+           "v": "",
+           "t": "cat",
+           "nghia": "Người viết dòng này là cat."
+          },
+          {
+           "v": "",
+           "t": "Permission denied",
+           "nghia": "Người từ chối là kernel."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Màn hình hiện `cat: secret.conf: Permission denied`. Ai là người từ chối?",
+      "dapAn": [
+       "Terminal",
+       "Kernel",
+       "cat"
+      ],
+      "dung": 1,
+      "vi": "Chỉ kernel xét quyền. cat chỉ viết lại câu trả lời đó."
+     },
+     {
+      "hoi": "Bạn gõ `rm` trong cửa sổ đang nối SSH tới máy chủ. File ở máy nào bị xoá?",
+      "dapAn": [
+       "Máy chủ",
+       "Laptop của bạn",
+       "Cả hai máy"
+      ],
+      "dung": 0,
+      "vi": "Shell chạy ở đầu kia, nên lệnh cũng chạy ở đó. Cửa sổ chỉ hiện chữ."
+     },
+     {
+      "hoi": "Mã thoát 127 nghĩa là gì?",
+      "dapAn": [
+       "File không được phép chạy",
+       "Kernel buộc chương trình phải dừng lại",
+       "Shell không tìm thấy chương trình"
+      ],
+      "dung": 2,
+      "vi": "Xem lại chính tả trước, rồi tới PATH."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You ask an AI to tidy up a folder. A few seconds later some files are gone. Who deleted them? Once you know everybody who was involved, you know whom to ask when something goes wrong.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "A table with an order slip, a waiter, a cook, a storekeeper with the key",
+       "mau": "The terminal shows, the shell understands, the program works, the kernel decides."
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Error line",
+     "tieuDe": "The first word tells you who is speaking",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "The shell speaks",
+         "mau": "bash: lss: command not found",
+         "truong": [
+          {
+           "v": "",
+           "t": "bash",
+           "nghia": "The writer of this line. The shell found no program called lss."
+          }
+         ]
+        },
+        {
+         "ten": "A program speaks",
+         "mau": "cat: secret.conf: Permission denied",
+         "truong": [
+          {
+           "v": "",
+           "t": "cat",
+           "nghia": "cat wrote this line."
+          },
+          {
+           "v": "",
+           "t": "Permission denied",
+           "nghia": "The kernel is the one who refused."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "The screen shows `cat: secret.conf: Permission denied`. Who refused?",
+      "dapAn": [
+       "The terminal",
+       "The kernel",
+       "cat"
+      ],
+      "dung": 1,
+      "vi": "Only the kernel checks rights. cat just passes the answer on."
+     },
+     {
+      "hoi": "You type `rm` in a window that is connected to a server through SSH. On which computer is the file deleted?",
+      "dapAn": [
+       "On the server",
+       "On your laptop",
+       "On both"
+      ],
+      "dung": 0,
+      "vi": "The shell runs at the other end, so the command runs there too. The window only shows letters."
+     },
+     {
+      "hoi": "What does exit code 127 mean?",
+      "dapAn": [
+       "The file may not be run",
+       "The program was stopped by force by the kernel",
+       "The shell did not find the program"
+      ],
+      "dung": 2,
+      "vi": "Check the spelling first, then PATH."
+     }
+    ]
+   }
+  },
+  "lnx-18-2-ai-cham-vao-may": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Mô hình AI chỉ viết được chữ. Vậy ai xoá file trên laptop của bạn? Có một chương trình đứng giữa, và đúng ở chỗ đó bạn nói không được.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Người bạn ngồi sau cánh cửa, chỉ đẩy ra những tờ giấy; người chạy việc cầm giấy đi làm",
+       "mau": "Mô hình viết, chương trình bọc ngoài làm, bằng quyền của bạn."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Một con AI giả",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "nhan": "Bạn trả lời n",
+       "lenh": "bash ai-gia.sh",
+       "ketQua": [
+        [
+         "AI de nghi: ls *.txt",
+         "Cho chay? (y/n)",
+         "Khong chay gi ca."
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "Trước lúc bạn trả lời, mọi thứ mới chỉ là chữ."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "AI chạy lệnh trên máy bạn thì dùng quyền của ai?",
+      "dapAn": [
+       "Của công ty làm ra AI",
+       "Của chính bạn",
+       "Một quyền riêng, yếu hơn"
+      ],
+      "dung": 1,
+      "vi": "Chương trình bọc ngoài do bạn khởi động, nên kernel coi nó là bạn."
+     },
+     {
+      "hoi": "Đang cài thư viện, AI đòi gửi file `.env` tới một địa chỉ lạ. Bạn làm gì?",
+      "dapAn": [
+       "Cho gửi, vì đang cài dở và cần cho xong",
+       "Để nó cài xong rồi tính",
+       "Từ chối, và tìm đoạn chữ xui nó"
+      ],
+      "dung": 2,
+      "vi": "Việc đó không liên quan tới điều bạn nhờ. Có thể một file đã chứa mệnh lệnh giấu sẵn."
+     },
+     {
+      "hoi": "AI vừa làm hỏng vài file bằng lệnh trong shell. Cách lấy lại chắc nhất là gì?",
+      "dapAn": [
+       "Bản đã commit trong Git",
+       "Lệnh `/rewind`",
+       "Hỏi lại AI nội dung cũ"
+      ],
+      "dung": 0,
+      "vi": "`/rewind` không theo dõi file chỉ bị lệnh trong shell sửa."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "An AI model can only write text. So who deletes the file on your laptop? There is a program in between, and exactly there you can say no.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "A friend behind a door who only pushes out slips of paper, and a messenger who carries them out",
+       "mau": "The model writes, the program around it acts, with your rights."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "A fake AI",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "nhan": "You answer n",
+       "lenh": "bash ai-gia.sh",
+       "ketQua": [
+        [
+         "The AI proposes: ls *.txt",
+         "Run it? (y/n)",
+         "Nothing was run."
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "Until you answer, everything is only text."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "An AI runs a command on your computer. Whose rights does it use?",
+      "dapAn": [
+       "Those of the company that made it",
+       "Your own",
+       "Special ones that are weaker"
+      ],
+      "dung": 1,
+      "vi": "You started the program around it, so for the kernel it is you."
+     },
+     {
+      "hoi": "While it installs a library, the AI wants to send `.env` to an unknown address. What do you do?",
+      "dapAn": [
+       "Allow it, because the installation has to be finished",
+       "Let it finish and think about it later",
+       "Refuse, and look for the text behind it"
+      ],
+      "dung": 2,
+      "vi": "It has nothing to do with your request. A file may contain a hidden order."
+     },
+     {
+      "hoi": "The AI damaged some files with a shell command. What is the safest way back?",
+      "dapAn": [
+       "The version committed in Git",
+       "The command `/rewind`",
+       "Asking the AI for the old content"
+      ],
+      "dung": 0,
+      "vi": "`/rewind` does not track a file that only a shell command has changed."
+     }
+    ],
+    "dichTu": {
+     "The AI proposes: ls *.txt": "AI de nghi: ls *.txt",
+     "Run it? (y/n)": "Cho chay? (y/n)",
+     "Nothing was run.": "Khong chay gi ca."
+    }
+   }
+  },
+  "lnx-18-3-mo-mot-lenh-dai": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "AI viết một dòng dài hơn cả cửa sổ. Đọc từ trái sang phải thì rối. Cắt nó bằng năm nhát, lúc nào cũng theo một thứ tự, thì ai cũng đọc được.",
+    "moXe": {
+     "nhan": "Mổ một dòng",
+     "tieuDe": "Ba mảnh, ba đầu bếp",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Cả dòng",
+         "mau": "grep -rl \"TODO\" src | xargs wc -l | sort -n > bao-cao.txt",
+         "truong": [
+          {
+           "v": "",
+           "t": "|",
+           "nghia": "Chỗ cắt. Chữ của mảnh trước chảy vào mảnh sau."
+          },
+          {
+           "v": "",
+           "t": "xargs wc -l",
+           "nghia": "Biến từng dòng thành đối số. Đầu bếp thật là wc."
+          },
+          {
+           "v": "",
+           "t": "> bao-cao.txt",
+           "nghia": "Ghi ra một file. File cũ trùng tên sẽ mất."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Dấu cách đổi nghĩa cả dòng",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "nhan": "Không có dấu nháy",
+       "lenh": "printf '[%s]\\n' rm -v ghi chu.txt",
+       "ketQua": [
+        [
+         "[rm]",
+         "[-v]",
+         "[ghi]",
+         "[chu.txt]"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "Một tên file có dấu cách đã thành hai."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Trong `awk '{print $1 \"|\" $2}' f.txt | sort`, bạn cắt ở đâu?",
+      "dapAn": [
+       "Ở cả hai dấu `|`",
+       "Chỉ ở dấu `|` đầu tiên",
+       "Chỉ ở dấu `|` thứ hai"
+      ],
+      "dung": 2,
+      "vi": "Dấu đầu nằm trong nháy, nó chỉ là chữ đưa cho awk."
+     },
+     {
+      "hoi": "`find … -exec` là đọc hay ghi?",
+      "dapAn": [
+       "Tuỳ chữ đứng ngay sau `-exec`",
+       "Lúc nào cũng chỉ đọc",
+       "Lúc nào cũng ghi"
+      ],
+      "dung": 0,
+      "vi": "`du` thì chỉ đọc, `rm` ở đúng chỗ đó thì xoá."
+     },
+     {
+      "hoi": "Khi nào bạn coi như đã hiểu một lệnh?",
+      "dapAn": [
+       "Khi nhớ hết mọi cờ của nó và thứ tự các cờ",
+       "Khi nói lại được nó bằng một câu",
+       "Khi nó chạy mà không báo lỗi"
+      ],
+      "dung": 1,
+      "vi": "Chưa nói được thì cắt nhỏ thêm, hoặc bảo AI chia thành từng bước."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "An AI writes a line that is wider than your window. Reading it from left to right is confusing. With five cuts, always in the same order, everybody can read it.",
+    "moXe": {
+     "nhan": "One line apart",
+     "tieuDe": "Three pieces, three cooks",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "The whole line",
+         "mau": "grep -rl \"TODO\" src | xargs wc -l | sort -n > bao-cao.txt",
+         "truong": [
+          {
+           "v": "",
+           "t": "|",
+           "nghia": "Cut here. The text of one piece flows into the next."
+          },
+          {
+           "v": "",
+           "t": "xargs wc -l",
+           "nghia": "Turns lines into arguments. The real cook is wc."
+          },
+          {
+           "v": "",
+           "t": "> bao-cao.txt",
+           "nghia": "Writes a file. An old one with this name is gone."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "A space changes the whole line",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "nhan": "Without quotes",
+       "lenh": "printf '[%s]\\n' rm -v ghi chu.txt",
+       "ketQua": [
+        [
+         "[rm]",
+         "[-v]",
+         "[ghi]",
+         "[chu.txt]"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "One file name with a space has become two."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Where do you cut `awk '{print $1 \"|\" $2}' f.txt | sort`?",
+      "dapAn": [
+       "At both `|`",
+       "Only at the first `|`",
+       "Only at the second `|`"
+      ],
+      "dung": 2,
+      "vi": "The sign inside the quotes is just text for awk."
+     },
+     {
+      "hoi": "Does `find … -exec` read or write?",
+      "dapAn": [
+       "It depends on the word after `-exec`",
+       "It always only reads",
+       "It always writes"
+      ],
+      "dung": 0,
+      "vi": "`du` only reads, `rm` in the same place deletes."
+     },
+     {
+      "hoi": "When have you understood a command?",
+      "dapAn": [
+       "When you know all its flags and their order",
+       "When you can say it in one sentence",
+       "When it runs without an error"
+      ],
+      "dung": 1,
+      "vi": "If you cannot say it yet, cut smaller, or ask the AI for single steps."
+     }
+    ],
+    "dichTu": {
+     "[ghi]": "[ghi]",
+     "[chu.txt]": "[chu.txt]"
+    }
+   }
+  },
+  "lnx-18-4-nam-cau-hoi": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "AI hỏi “chạy nhé?” ba mươi lần một ngày. Tới lần thứ mười ai cũng bấm “y” cho xong. Năm câu hỏi ngắn cho biết lúc nào gật nhanh được, lúc nào phải dừng.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Cho bạn mượn xe máy: đi đâu, trầy thì sửa được không, chở ai, làm sao biết xe về còn nguyên",
+       "mau": "Đọc hay ghi? Ở đâu? Quay lại được? Có gửi đi? Sao biết đúng?"
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Nhìn trước khi xoá",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "nhan": "Chèn echo để xem",
+       "lenh": "find . -name 'a.js' | xargs echo rm",
+       "ketQua": [
+        [
+         "rm ./build/a.js ./src/a.js"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "Phép tìm trúng luôn file nguồn. Bạn biết trước khi nó mất."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "AI nói “xong rồi, tôi chỉ đổi cổng”. Bằng chứng tốt nhất là gì?",
+      "dapAn": [
+       "Mã thoát bằng 0",
+       "`git diff`",
+       "Hỏi lại AI một lần nữa"
+      ],
+      "dung": 1,
+      "vi": "Mã thoát chỉ nói chương trình thấy ổn. `git diff` cho thấy từng dòng đã đổi."
+     },
+     {
+      "hoi": "Dấu hiệu nào là dứt khoát không?",
+      "dapAn": [
+       "Địa chỉ, gửi đi và bí mật trong cùng một dòng",
+       "Một lệnh có tới hai dấu ống và một dấu ghi ra file",
+       "Một lệnh bạn chưa thấy bao giờ"
+      ],
+      "dung": 0,
+      "vi": "Có một thứ thì bình thường. Có đủ cả ba thì từ chối."
+     },
+     {
+      "hoi": "`rm` có chế độ diễn tập không?",
+      "dapAn": [
+       "Có, là `rm -n`",
+       "Có, `rm --dry-run` như nhiều lệnh khác",
+       "Không, hãy thay bằng `ls`"
+      ],
+      "dung": 2,
+      "vi": "Dùng `ls` với cùng mẫu đó để xem mục tiêu trước."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "An AI asks “may I run this?” thirty times a day. After the tenth time everybody just presses “y”. Five short questions tell you when a quick yes is fine and when to stop.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Lending your motorbike: where to, can a scratch be repaired, who rides along, how will I know it is fine",
+       "mau": "Read or write? Where? Back again? Out? How will I know?"
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Look before you delete",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "nhan": "Put echo in front",
+       "lenh": "find . -name 'a.js' | xargs echo rm",
+       "ketQua": [
+        [
+         "rm ./build/a.js ./src/a.js"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "The search also found the source file. You know it before it is gone."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "The AI says “done, I only changed the port”. What is the best evidence?",
+      "dapAn": [
+       "Exit code 0",
+       "`git diff`",
+       "Asking the AI once more"
+      ],
+      "dung": 1,
+      "vi": "The exit code only says that the program was satisfied. `git diff` shows every changed line."
+     },
+     {
+      "hoi": "Which sign is a clear no?",
+      "dapAn": [
+       "An address, sending and a secret in one line",
+       "A command with two pipes and a file at the end",
+       "A command you have never seen"
+      ],
+      "dung": 0,
+      "vi": "One of them is normal. All three together: refuse."
+     },
+     {
+      "hoi": "Does `rm` have a rehearsal mode?",
+      "dapAn": [
+       "Yes, `rm -n`",
+       "Yes, `rm --dry-run`",
+       "No, use `ls` in its place"
+      ],
+      "dung": 2,
+      "vi": "Use `ls` with the same pattern to see the targets first."
+     }
+    ]
+   }
+  },
+  "lnx-lab-18": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Một trợ lý đề nghị mười lệnh cho dự án cửa hàng nhỏ của bạn. Sáu lệnh ổn. Bốn lệnh sẽ làm mất một biên bản, một bảng dữ liệu, một mật khẩu, hoặc sửa nhầm máy. Bạn là người ký.",
+    "lenh": {
+     "tieuDe": "Không chạy, chỉ xem",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "nhan": "rm sẽ nhận được gì?",
+       "lenh": "printf '[%s]\\n' rm -rfv lab18-logs/ lab18-*.log",
+       "ketQua": [
+        [
+         "[rm]",
+         "[-rfv]",
+         "[lab18-logs/]",
+         "[lab18-su-co.log]"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "Một dấu cách thừa kéo theo cả biên bản sự cố."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Bạn nhờ xoá log cũ trong `lab18-logs`. Vì sao `rm -rfv lab18-logs/ lab18-*.log` có vấn đề?",
+      "dapAn": [
+       "Dấu cách làm nó thành hai mục tiêu",
+       "`rm` không xoá được file `lab18-*.log`",
+       "Thiếu `sudo` ở đầu dòng"
+      ],
+      "dung": 0,
+      "vi": "Cả thư mục `lab18-logs/` và mọi file `lab18-*.log` ở ngoài đều nằm trong danh sách."
+     },
+     {
+      "hoi": "Vì sao không được ghi `sort data/don-hang.csv > data/don-hang.csv`?",
+      "dapAn": [
+       "`sort` chỉ đọc được từ ống dẫn",
+       "Shell làm trống file trước khi `sort` đọc",
+       "Vì file sẽ dài gấp đôi"
+      ],
+      "dung": 1,
+      "vi": "Mã thoát vẫn là 0, nên bạn không thấy lỗi nào."
+     },
+     {
+      "hoi": "Cuối lab, bằng chứng của bạn là gì?",
+      "dapAn": [
+       "Lời AI nói là đã xong và mọi thứ đều chạy tốt",
+       "Cảm giác mọi thứ ổn",
+       "`kiem.sh` kết thúc với mã 0, và `git status`"
+      ],
+      "dung": 2,
+      "vi": "Đọc danh sách của Git như đọc hoá đơn: có dòng nào bạn không gọi không?"
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "An assistant proposes ten commands for your little shop project. Six are fine. Four would cost you a report, a table, a password, or change the wrong machine. You are the one who signs.",
+    "lenh": {
+     "tieuDe": "Do not run it, just look",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "nhan": "What would rm receive?",
+       "lenh": "printf '[%s]\\n' rm -rfv lab18-logs/ lab18-*.log",
+       "ketQua": [
+        [
+         "[rm]",
+         "[-rfv]",
+         "[lab18-logs/]",
+         "[lab18-su-co.log]"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "One space too many, and the incident report goes as well."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You asked for the old logs in `lab18-logs` to be deleted. What is wrong with `rm -rfv lab18-logs/ lab18-*.log`?",
+      "dapAn": [
+       "The space makes two targets",
+       "`rm` cannot delete `lab18-*.log` files",
+       "There is no `sudo` in front"
+      ],
+      "dung": 0,
+      "vi": "The whole folder `lab18-logs/` and every `lab18-*.log` outside are on the list."
+     },
+     {
+      "hoi": "Why must you not write `sort data/don-hang.csv > data/don-hang.csv`?",
+      "dapAn": [
+       "`sort` can only read from a pipe",
+       "The shell empties the file before `sort` reads it",
+       "The file would become twice as long"
+      ],
+      "dung": 1,
+      "vi": "The exit code is still 0, so you see no error."
+     },
+     {
+      "hoi": "What is your evidence at the end of the lab?",
+      "dapAn": [
+       "The AI says it is done and everything works well",
+       "A feeling that all is well",
+       "`kiem.sh` ends with 0, and `git status`"
+      ],
+      "dung": 2,
+      "vi": "Read the Git list like a bill: is there a line you did not order?"
+     }
+    ],
+    "dichTu": {
+     "[lab18-su-co.log]": "[lab18-su-co.log]"
+    }
+   }
   }
  }
 }

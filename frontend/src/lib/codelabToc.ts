@@ -35,6 +35,7 @@ export const KHOA_CUA_TRACK: Readonly<Record<string, string>> = Object.freeze({
   'pro192-practice': 'object-oriented-programming',
   'csd201-practice': 'data-structures-and-algorithms',
   'python-practice': 'python',
+  'linux-bash-practice': 'linux-bash',
 });
 
 /**
@@ -203,6 +204,10 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     13: 'Luyện PE — đề thi thực hành',
     14: 'Nâng cao 1: Generics, lambda & Stream API',
     15: 'Nâng cao 2: Nguyên tắc thiết kế, từ PRO192 tới dự án thật',
+  },
+  // Linux & Bash (23/12/2026) — số chương theo khoá /courses/linux-bash.
+  'linux-bash-practice': {
+    18: 'Đọc và kiểm soát lệnh AI chạy',
   },
   // Python (23/12/2026) — số chương theo khoá /courses/python (content/courses/python.mjs).
   'python-practice': {

@@ -19,6 +19,13 @@
 - **Ảnh hưởng:** web và app dùng chung API. Test: `src/routes/exam.phongOn.db.test.ts`.
 - **Bài học:** quyền xem đáp án gắn với CÂU và NGƯỜI, không gắn với màn hình đang mở; thêm lối mới trả đáp án thì phải gọi chỗ chung.
 
+### 23/12/2026 — Web (phòng thi) — chữ trong câu hỏi, đáp án, lời giải vỡ hoặc còn dấu của công cụ (CHUDE2312)
+- **Triệu chứng:** đề hiện nguyên ```java, `&lt;`, <b>…</b>, dấu `; số tiền "$25,000 is…" thành một dòng chữ nghiêng dính liền; đáp án in "$$$" báo lỗi đỏ; mã Java mất thụt lề; phương án là mã nhiều dòng dồn thành một hàng.
+- **Nguyên nhân:** kho đề chép từ giấy qua nhiều công cụ; `ExamRichContent.tsx` đưa thẳng vào trang, và KaTeX coi mọi cặp `$…$` là công thức.
+- **Cách sửa:** dọn ở lớp hiện: `lib/phongThi/chuDe.ts` (trước bộ lọc XSS) và `dauDoLa.ts` (sau bộ lọc), có test bằng câu thật và chuỗi độc.
+- **Ảnh hưởng:** khoảng 1.600 câu, nhiều nhất PRO192, CSD201, FER202, JPD; không phải sửa dữ liệu hay seed lại.
+- **Bài học:** đo lỗi bằng đúng đường vẽ của trang (thoát, lọc, KaTeX), đọc dữ liệu thô thì không thấy.
+
 ### 23/12/2026 — Web (phòng thi) — 531 đề cuối kỳ hiện thành đề thực hành, bấm vào đòi nộp file .zip (EX-01, EX-02)
 - **Triệu chứng:** ở /exam/mo-phong, 161 trên 199 môn chỉ hiện "PE"; đề trắc nghiệm FER202 SU26 đòi file .zip có package.json, không có chỗ chọn A, B, C, D.
 - **Nguyên nhân:** `scripts/fx-de-thi-build.mjs` nhập mọi đề dạng ảnh với `kind: 'PE', peType: 'WRITE'` để mượn đường chấm bài viết; `moPhong.service.ts` lọc theo `kind` nên tin là đề thực hành.

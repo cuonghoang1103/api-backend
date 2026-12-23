@@ -24,6 +24,10 @@ export interface GiaoTrinhBai {
   /** Người đang xem có quyền học bài này. */
   xem: boolean;
   nenHocTruoc: BaiLienQuan[]; dungLaiO: BaiLienQuan[]; baiSau?: { so: string | null; slug: string | null; ten: string } | null;
+  /** Bài liền trước / liền sau trong cả khoá (24/12/2026; app cũ không cần). */
+  lienTruoc?: { slug: string; ten: string } | null; lienSau?: { slug: string; ten: string } | null;
+  /** Số liệu cho luật lập chỉ mục (lib/seo/giaoTrinhSeo.ts). */
+  seo?: { ten: string; chuong: string; loai: string; mienPhi: boolean; ban?: Partial<Record<'en' | 'vi', { soChu: number; dangSoan: boolean }>> };
   coNoiDung: boolean; ngonNgu: 'vi' | 'en'; moTa?: string;
   dangSoan?: boolean;
   khoaPhan?: string[];

@@ -93,4 +93,31 @@ for (const d of ['/academy', '/academy/so-do-mon-hoc', '/academy/so-do-mon-hoc?f
 
 console.log('\nChân trang'); const tr = await lay('/courses/docker');
 bao(/<footer[\s\S]*<a [^>]*href="\/courses"[\s\S]*<\/footer>/.test(tr.than), 'HTML gốc của trang khoá có chân trang thật với <a href="/courses">');
+console.log('\nSitemap'); const loc = (x) => [...x.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(/^https:\/\/[^/]+/, ''));
+const ml = await lay('/sitemap.xml'); const con = loc(ml.than);
+bao(/<sitemapindex/.test(ml.than) && con.length === 2, 'sitemap.xml là mục lục', con.join(' '));
+const trang = loc((await lay('/sitemap-trang.xml')).than); const gt = loc((await lay('/sitemap-giao-trinh.xml')).than);
+bao(trang.length > 500 && !trang.some((u) => /^\/code-lab\/[^/]+\/[^/]+$/.test(u) && !/\/(phong|su-co)/.test(u)), `sitemap-trang.xml có ${trang.length} URL, chưa có bài Code Lab`);
+const gtVi = gt.filter((u) => u.startsWith('/vi/')); const gtEn = gt.filter((u) => !u.startsWith('/vi/'));
+bao(gtEn.length > 1000 && gtVi.length > 1000 && gt.every((u) => /^(\/vi)?\/courses\/[^/]+\/giao-trinh\/[^/]+$/.test(u)), `sitemap-giao-trinh.xml có ${gtEn.length} bài tiếng Anh, ${gtVi.length} bài tiếng Việt`);
+const hreflang = (h) => Object.fromEntries([...h.matchAll(/<link rel="alternate" hrefLang="([^"]+)" href="([^"]+)"/gi)].map((m) => [m[1], m[2]]));
+
+for (let i = 0; i < Math.min(SO || 2, gt.length); i++) {
+  const u = gt[Math.floor(Math.random() * gt.length)]; const { ma, than } = await lay(u); const c = chu(boKhoi(than));
+  const can = /<link rel="canonical" href="([^"]+)"/.exec(than)?.[1] ?? '';
+  console.log(`\n${u} — ${ma}, ${c.length} ký tự — ${goi(/<title>([^<]*)/.exec(than)?.[1])}`);
+  bao(ma === 200 && !/noindex/.test(robots(than)) && /index/.test(robots(than)), 'mã 200, cho lập chỉ mục', robots(than));
+  const vi = u.startsWith('/vi/'); const cap = hreflang(than);
+  bao(new RegExp(`<main[^>]* lang="${vi ? 'vi' : 'en'}"`).test(than), `nội dung ${vi ? 'tiếng Việt' : 'tiếng Anh'}`);
+  if (cap.en || cap.vi) {
+    const kia = (vi ? cap.en : cap.vi)?.replace(/^https:\/\/[^/]+/, ''); const r = kia ? await lay(kia) : null;
+    bao(!!r && r.ma === 200 && JSON.stringify(hreflang(r.than)) === JSON.stringify(cap) && (vi ? cap.vi : cap.en) === can && cap['x-default'] === cap.en, 'hreflang vi/en/x-default trỏ qua lại đúng', kia);
+  } else bao(!gt.includes(vi ? u.slice(3) : `/vi${u}`), 'chỉ một bản đủ điều kiện nên không khai hreflang');
+  bao(![...than.matchAll(/href="((?:\/vi)?\/courses\/[^"/]+\/giao-trinh\/[^"]+)"(?![^>]*hreflang)/gi)].some((m) => m[1].startsWith('/vi/') !== vi && !/hreflang/i.test(than.slice(m.index - 120, m.index + 200))), 'bài trước/sau ở cùng thứ tiếng');
+  bao(can === `https://cuongthai.com${u}`, 'canonical là chính nó', can); bao(c.length >= 1400, 'đủ chữ');
+  bao(than.includes(`href="${u.split('/giao-trinh/')[0].replace(/^\/vi/, '')}"`) && /href="(\/vi)?\/courses\/[^"/]+\/giao-trinh\//.test(than), 'link về khoá và tới bài trước/sau');
+  bao(/"@type":"LearningResource"/.test(than), 'có dữ liệu có cấu trúc');
+}
+if (gtEn.length) { const k = gtEn[0].split('/giao-trinh/')[0]; const { than } = await lay(k); const co = gtEn.filter((u) => u.startsWith(`${k}/`)); bao(co.every((u) => than.includes(`href="${u}"`)), `${k} có link tới đủ ${co.length} bài`); }
+
 console.log(hong ? `\n✗ ${hong} điều hỏng` : '\n✓ Đạt hết'); process.exit(hong ? 1 : 0);

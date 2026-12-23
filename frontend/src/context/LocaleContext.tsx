@@ -1,6 +1,8 @@
 'use client';
 
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, useMemo, ReactNode } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { diaChiTheoNgon, ngonBatBuoc } from '@/lib/diaChiNgonNgu';
 // Static imports (≈17–19KB raw each) so translations exist during SSR and
 // the very first client render alike. The old dynamic import() left the
 // cache EMPTY at SSR — t() rendered raw keys ("hero.badge") into the server
@@ -45,8 +47,14 @@ function getNestedValue(obj: any, path: string): string | undefined {
   return typeof value === 'string' ? value : undefined;
 }
 
+const ghiCookie = (l: Locale) => { document.cookie = `locale=${l}; path=/; max-age=${60 * 60 * 24 * 365}; SameSite=Lax`; };
+
 export function LocaleProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>('en');
+  // `chon` = lựa chọn của người dùng (cookie). Địa chỉ /vi/… luôn hiện tiếng Việt dù đã chọn EN, và KHÔNG ghi đè lựa chọn đó.
+  const [chon, setLocaleState] = useState<Locale>('en');
+  const batBuoc = ngonBatBuoc(usePathname());
+  const locale: Locale = batBuoc ?? chon;
+  const router = useRouter();
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
@@ -55,7 +63,11 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
       .find(row => row.startsWith('locale='))
       ?.split('=')[1] as Locale;
 
-    const resolved = (savedLocale && (savedLocale === 'vi' || savedLocale === 'en')) ? savedLocale : 'en';
+    const daChon = savedLocale === 'vi' || savedLocale === 'en';
+    // Khách mới vào thẳng địa chỉ /vi/ (từ Google) và chưa từng chọn: nhớ tiếng Việt, để bấm sang trang khác không bị đổi sang Anh.
+    const tuDiaChi = daChon ? null : ngonBatBuoc(window.location.pathname);
+    if (tuDiaChi) ghiCookie(tuDiaChi);
+    const resolved: Locale = daChon ? savedLocale : tuDiaChi ?? 'en';
     setLocaleState(resolved);
 
     loadTranslations(resolved).then(() => setIsLoaded(true));
@@ -90,9 +102,12 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
 
   const setLocale = (newLocale: Locale) => {
     setLocaleState(newLocale);
-    document.cookie = `locale=${newLocale}; path=/; max-age=${60 * 60 * 24 * 365}; SameSite=Lax`;
+    ghiCookie(newLocale);
     loadTranslations(newLocale);
     window.dispatchEvent(new Event('locale-changed'));
+    // Trang có địa chỉ riêng cho từng ngôn ngữ ⇒ đổi ngôn ngữ là sang địa chỉ kia (chỉ khi người dùng bấm, không bao giờ tự chuyển).
+    const den = diaChiTheoNgon(window.location.pathname, newLocale);
+    if (den && den !== window.location.pathname) router.push(den);
   };
 
   // 27/10/2026: nhận tham số — trước đây bỏ qua params nên admin hiện nguyên "{count} sản phẩm", "{start}–{end}".
@@ -109,9 +124,14 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     return key;
   };
 
+  // Đọc đường dẫn ở đây khiến provider vẽ lại mỗi lần đổi trang ⇒ giữ nguyên giá trị khi ngôn ngữ không đổi, không thì mọi
+  // component dùng t() cũng vẽ lại theo.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const giaTri = useMemo(() => ({ locale, setLocale, t, isLoaded }), [locale, isLoaded, router]);
+
   // Always render children - don't block rendering while loading
   return (
-    <LocaleContext.Provider value={{ locale, setLocale, t, isLoaded }}>
+    <LocaleContext.Provider value={giaTri}>
       {children}
     </LocaleContext.Provider>
   );

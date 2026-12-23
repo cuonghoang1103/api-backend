@@ -13,7 +13,7 @@
  *
  * NGUỒN ĐỐI CHIẾU — mỗi dữ kiện phải có chỗ đứng trong repo; sản phẩm đổi thì sửa ở đây, đừng bịa thêm:
  *   [nav]      frontend/src/components/layout/nav/navTree.ts (menu chính: trang nào có, mô tả; `gate` = ai thấy)
- *   [sitemap]  frontend/src/app/sitemap.ts (trang công khai)
+ *   [sitemap]  frontend/src/lib/seo/sitemapTrang.ts (trang công khai)
  *   [about]    frontend/src/app/about/aboutProducts.ts (sản phẩm + nền tảng; app iOS CuongThai còn TestFlight)
  *   [pro]      frontend/src/app/pro/page.tsx (quyền lợi, 3 cách trả, "Không tự động gia hạn", cộng dồn, mã Pro)
  *   [vi]       frontend/src/app/wallet/page.tsx ("1 điểm = 1 đ · dùng để mua hàng trong shop và nâng cấp Pro")

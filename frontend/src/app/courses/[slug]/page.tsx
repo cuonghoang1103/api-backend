@@ -6,6 +6,10 @@ import { getServerApiBaseUrl } from '@/lib/server-api';
 import { pickLang } from '@/lib/utils';
 import { coCookiePhien, trangThaiTuMa, type TrangThaiKhoa } from '@/lib/khoaTonTai';
 import type { Course } from '@/types';
+import { khoaDu100 } from '@/lib/khoaDu100';
+import { duocLapChiMuc } from '@/lib/seo/giaoTrinhSeo';
+import { keBaiGiaoTrinh } from '@/lib/seo/keBaiGiaoTrinh';
+import DocTungBai from '@/components/courses/giao-trinh/DocTungBai';
 import CoursePageClient from './CoursePageClient';
 import { OG_SITE, ogImageOr } from '@/lib/og/pickImage'; // UX-D
 
@@ -112,6 +116,9 @@ export default async function CourseDetailPage({ params }: PageProps) {
   // nhập thì để client hỏi lại bằng phiên của họ: khoá nháp / riêng admin cũng trả 404 cho bản công khai này.
   if (trangThai === 'khong-co' && !coCookiePhien(cookies().toString())) notFound();
 
+  const baiDoc = khoaDu100(params.slug) ? ((await keBaiGiaoTrinh([params.slug])) ?? [])
+    .map((b) => ({ slug: b.slug!, ten: b.ten, chuong: b.chuong, en: duocLapChiMuc(b, 'en'), vi: duocLapChiMuc(b, 'vi') })).filter((b) => b.en || b.vi) : [];
+
   const url = `https://cuongthai.com/courses/${params.slug}`;
   const giayVideo: number = course?.baoGom?.giayVideo ?? course?.totalDurationSeconds ?? 0;
   // Cùng luật với CoursePageClient: accessType là nguồn chuẩn, isFree chỉ là dự phòng.
@@ -160,7 +167,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
         />
       )}
       {/* initialCourse = bản CÔNG KHAI ⇒ hero + mục lục có ngay trong HTML server; lỗi/404 ⇒ null ⇒ client tự tải như cũ. */}
-      <CoursePageClient initialCourse={course} />
+      <CoursePageClient initialCourse={course} cuoiTrang={baiDoc.length ? <DocTungBai khoa={params.slug} bai={baiDoc} /> : null} />
     </>
   );
 }

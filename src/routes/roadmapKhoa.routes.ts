@@ -8,15 +8,27 @@
 import { Router, type Response } from 'express';
 import type { ApiResponse } from '../types/index.js';
 import { optionalAuthConHan } from '../middleware/auth.js';
+import { keBaiChiMuc } from '../services/course/xemTruoc/chiMuc.js';
 import { docGiaoTrinh, docRoadmapTuBang } from '../services/course/xemTruoc/index.js';
 import { docRoadmapKhoa, dsKhoaCoRoadmap } from '../services/roadmapKhoa.js';
 
 const router = Router();
+const MAX_KHOA = 200;
 const ngonNgu = (v: unknown) => (v === 'en' ? 'en' as const : 'vi' as const);
 
 router.get('/roadmap/danh-sach', (_req, res: Response<ApiResponse>) => {
   res.set('Cache-Control', 'public, max-age=300');
   res.json({ success: true, data: dsKhoaCoRoadmap() });
+});
+
+// GET /api/v1/courses/giao-trinh/chi-muc?khoa=a,b&lang=en — số chữ khách đọc được ở từng bài, cho sitemap và mục "đọc từng bài".
+router.get('/giao-trinh/chi-muc', async (req, res: Response<ApiResponse>, next) => {
+  try {
+    const khoa = [...new Set(String(req.query.khoa ?? '').split(',').map((s) => s.trim()).filter((s) => /^[a-z0-9-]{1,120}$/.test(s)))].slice(0, MAX_KHOA);
+    const data = await keBaiChiMuc(khoa, ngonNgu(req.query.lang));
+    res.set('Cache-Control', 'public, max-age=300');
+    res.json({ success: true, data });
+  } catch (e) { next(e); }
 });
 
 router.get('/:slug/roadmap', async (req, res: Response<ApiResponse>, next) => {

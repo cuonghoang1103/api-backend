@@ -2,7 +2,7 @@
 
 import { useMoTaBaiEn } from '@/lib/useMoTaBaiEn';
 import { laBaiCongCu } from '@/lib/boCongCu';
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback, type ReactNode } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -338,7 +338,7 @@ function OldCourseAccessOptions({
  * lệch hydrate); sau mount trang vẫn tải lại bằng phiên người xem để lấy phần theo người (đã ghi danh, tiến độ, nút
  * học tiếp, quyền admin). null (máy chủ lỗi / 404 / khoá nháp chỉ admin thấy) ⇒ y như cũ: spinner rồi client tải.
  */
-export default function CourseDetailPage({ initialCourse = null }: { initialCourse?: Course | null }) {
+export default function CourseDetailPage({ initialCourse = null, cuoiTrang = null }: { initialCourse?: Course | null; cuoiTrang?: ReactNode }) {
   const uiV2 = useUiV2();
   const params = useParams();
   const router = useRouter();
@@ -752,7 +752,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
       submittingReview,
       submitReview,
     };
-    return <TrangKhoaV2 {...v2Props} />;
+    return <TrangKhoaV2 {...v2Props} cuoiTrang={cuoiTrang} />;
   }
 
   return (
@@ -1303,6 +1303,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
             </section>
           </div>
         </div>
+        {cuoiTrang}
       </div>
     </div>
   );

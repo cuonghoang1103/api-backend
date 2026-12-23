@@ -740,5 +740,89 @@
    "$ uv run second_drawer.py data/questions.csv\nin the best five          normal    badly     date\nvectors                   25/28      1/16      8/9\nsearch of Lesson 5.5      24/28     14/16      8/9\n+ small reranker          23/28     15/16      8/9\n+ language model          25/28     15/16      8/9\n\nin first place\nvectors                   16        1         8\nsearch of Lesson 5.5      19        6         8\n+ small reranker          17        10        8\n+ language model          25        15        6\n\nsearch of Lesson 5.5 : vectors, typed badly, k=5\n   wins 13, loses 0, by chance in 0.0%: better\n+ small reranker : search of Lesson 5.5, normal, k=1\n   wins 2, loses 4, by chance in 68.8%: not proven\n+ small reranker : search of Lesson 5.5, typed badly, k=1\n   wins 6, loses 2, by chance in 28.9%: not proven\n+ language model : search of Lesson 5.5, normal, k=1\n   wins 6, loses 0, by chance in 3.1%: better\n+ language model : search of Lesson 5.5, typed badly, k=1\n   wins 9, loses 0, by chance in 0.4%: better\n\nthe language model passes on 1.8 passages\n$ uv run second_drawer.py data/locked.csv\nin the best five          normal    badly     date\nvectors                   23/28      4/16      9/13\nsearch of Lesson 5.5      24/28     13/16     11/13\n+ small reranker          24/28     13/16     11/13\n+ language model          24/28     13/16     11/13\n\nin first place\nvectors                   19        0         8\nsearch of Lesson 5.5      20        9         5\n+ small reranker          20        10        10\n+ language model          24        13        10\n\nsearch of Lesson 5.5 : vectors, typed badly, k=5\n   wins 9, loses 0, by chance in 0.4%: better\n+ small reranker : search of Lesson 5.5, normal, k=1\n   wins 3, loses 3, by chance in 100.0%: not proven\n+ small reranker : search of Lesson 5.5, typed badly, k=1\n   wins 2, loses 1, by chance in 100.0%: not proven\n+ language model : search of Lesson 5.5, normal, k=1\n   wins 4, loses 0, by chance in 12.5%: not proven\n+ language model : search of Lesson 5.5, typed badly, k=1\n   wins 5, loses 1, by chance in 21.9%: not proven\n\nthe language model passes on 1.6 passages",
    "$ uv run second_drawer.py data/questions.csv\nin the best five          normal    badly     date\nvectors                   25/28      1/16      8/9\nsearch of Lesson 5.5      24/28     14/16      8/9\n+ small reranker          23/28     15/16      8/9\n+ language model          25/28     15/16      8/9\n\nin first place\nvectors                   16        1         8\nsearch of Lesson 5.5      19        6         8\n+ small reranker          17        10        8\n+ language model          25        15        6\n\nsearch of Lesson 5.5 : vectors, typed badly, k=5\n   wins 13, loses 0, by chance in 0.0%: better\n+ small reranker : search of Lesson 5.5, normal, k=1\n   wins 2, loses 4, by chance in 68.8%: not proven\n+ small reranker : search of Lesson 5.5, typed badly, k=1\n   wins 6, loses 2, by chance in 28.9%: not proven\n+ language model : search of Lesson 5.5, normal, k=1\n   wins 6, loses 0, by chance in 3.1%: better\n+ language model : search of Lesson 5.5, typed badly, k=1\n   wins 9, loses 0, by chance in 0.4%: better\n\nthe language model passes on 1.8 passages\n$ uv run second_drawer.py data/locked.csv\nin the best five          normal    badly     date\nvectors                   23/28      4/16      9/13\nsearch of Lesson 5.5      24/28     13/16     11/13\n+ small reranker          24/28     13/16     11/13\n+ language model          24/28     13/16     11/13\n\nin first place\nvectors                   19        0         8\nsearch of Lesson 5.5      20        9         5\n+ small reranker          20        10        10\n+ language model          24        13        10\n\nsearch of Lesson 5.5 : vectors, typed badly, k=5\n   wins 9, loses 0, by chance in 0.4%: better\n+ small reranker : search of Lesson 5.5, normal, k=1\n   wins 3, loses 3, by chance in 100.0%: not proven\n+ small reranker : search of Lesson 5.5, typed badly, k=1\n   wins 2, loses 1, by chance in 100.0%: not proven\n+ language model : search of Lesson 5.5, normal, k=1\n   wins 4, loses 0, by chance in 12.5%: not proven\n+ language model : search of Lesson 5.5, typed badly, k=1\n   wins 5, loses 1, by chance in 21.9%: not proven\n\nthe language model passes on 1.6 passages"
   ]
+ },
+ "7-1-nho": {
+  "bam": "d990b9b32f5881",
+  "ra": [
+   "$ uv run memory.py\nMỗi năm tôi có bao nhiêu ngày phép?\n   Tôi không có thông tin chi tiết về chính sách nghỉ phép của Sao Mai Express trong tài liệu hiện có. Bạn vui lòng liên hệ bộ phận Nhân sự (HR) của công ty hoặc xem trong sổ tay nhân viên để biết số ngày phép hằng năm chính xác.\nNghỉ ốm thì được hưởng bao nhiêu phần trăm lương?\n   Khi nghỉ ốm có đóng bảo hiểm xã hội, bạn được hưởng 75% mức tiền lương bình quân đóng BHXH của 6 tháng liền kề trước khi nghỉ. Số ngày nghỉ và mức cụ thể còn phụ thuộc vào thời gian đóng BHXH, nên bạn nên hỏi bộ phận nhân sự để xác nhận.\nTài xế làm mất hàng của khách thì phải đền bao nhiêu?\n   Mức đền bù phụ thuộc vào quy định nội bộ của Sao Mai Express và giá trị hàng đã khai báo khi gửi, nên tôi không có con số cụ thể. Bạn nên liên hệ bộ phận vận hành hoặc xem quy định bồi thường trong hợp đồng vận chuyển để biết chính xác.",
+   "$ uv run memory.py\nMỗi năm tôi có bao nhiêu ngày phép?\n   Tôi không có thông tin chi tiết về chính sách nghỉ phép của Sao Mai Express trong tài liệu hiện có. Bạn vui lòng liên hệ bộ phận Nhân sự (HR) của công ty hoặc xem trong sổ tay nhân viên để biết số ngày phép hằng năm chính xác.\nNghỉ ốm thì được hưởng bao nhiêu phần trăm lương?\n   Khi nghỉ ốm có đóng bảo hiểm xã hội, bạn được hưởng 75% mức tiền lương bình quân đóng BHXH của 6 tháng liền kề trước khi nghỉ. Số ngày nghỉ và mức cụ thể còn phụ thuộc vào thời gian đóng BHXH, nên bạn nên hỏi bộ phận nhân sự để xác nhận.\nTài xế làm mất hàng của khách thì phải đền bao nhiêu?\n   Mức đền bù phụ thuộc vào quy định nội bộ của Sao Mai Express và giá trị hàng đã khai báo khi gửi, nên tôi không có con số cụ thể. Bạn nên liên hệ bộ phận vận hành hoặc xem quy định bồi thường trong hợp đồng vận chuyển để biết chính xác."
+  ]
+ },
+ "7-1-lab": {
+  "bam": "ea58db80b94956",
+  "ra": [
+   "$ python3 overlap.py\nST26-5 1.0 Công ty không trừ tiền vì đi muộn.\nST26-5 1.0 Công ty trừ tiền vì đi muộn ba lần.\nST26-9 0.88 Mỗi năm được khám sức khoẻ một lần.\nST26-5 0.0 Nghỉ ốm được hưởng 75% lương.",
+   "$ python3 overlap.py\nST26-5 1.0 Công ty không trừ tiền vì đi muộn.\nST26-5 1.0 Công ty trừ tiền vì đi muộn ba lần.\nST26-9 0.88 Mỗi năm được khám sức khoẻ một lần.\nST26-5 0.0 Nghỉ ốm được hưởng 75% lương."
+  ]
+ },
+ "7-2-ba": {
+  "bam": "bf6fa9529f7750",
+  "ra": [
+   "$ uv run three_answers.py\ntoi sap cuoi vo thi dc nghi may ngay\n   Khi kết hôn, bạn được nghỉ 5 ngày hưởng nguyên lương: 3 ngày theo luật và 2 ngày công ty tặng thêm.\n      ST26-3: “Nhân viên kết hôn được nghỉ 5 ngày hưởng nguyên lương: 3 ngày theo luật và 2 ngày công ty tặng thêm.”\n   Bạn phải thông báo với công ty về việc nghỉ này.\n      BLLD-115: “và phải thông báo với người sử dụng lao động trong trường hợp sau đây:”\n   missing: nothing\nTừ Hà Nội vào Sài Gòn công tác có được đi máy bay không?\n   Quy định cho phép đi máy bay hạng phổ thông khi quãng đường công tác từ 300 km trở lên.\n      CTP-2: “Từ 300 km trở lên được đi máy bay hạng phổ thông.”\n   missing: Đoạn tài liệu không ghi khoảng cách từ Hà Nội đến Sài Gòn, nên không khẳng định được chuyến này có đủ 300 km hay không.\nNghỉ ốm thì được hưởng bao nhiêu phần trăm lương?\n   missing: Đoạn tài liệu không nói về tỷ lệ phần trăm lương được hưởng khi nghỉ ốm.",
+   "$ uv run three_answers.py\ntoi sap cuoi vo thi dc nghi may ngay\n   Khi kết hôn, bạn được nghỉ 5 ngày hưởng nguyên lương: 3 ngày theo luật và 2 ngày công ty tặng thêm.\n      ST26-3: “Nhân viên kết hôn được nghỉ 5 ngày hưởng nguyên lương: 3 ngày theo luật và 2 ngày công ty tặng thêm.”\n   Bạn phải thông báo với công ty về việc nghỉ này.\n      BLLD-115: “và phải thông báo với người sử dụng lao động trong trường hợp sau đây:”\n   missing: nothing\nTừ Hà Nội vào Sài Gòn công tác có được đi máy bay không?\n   Quy định cho phép đi máy bay hạng phổ thông khi quãng đường công tác từ 300 km trở lên.\n      CTP-2: “Từ 300 km trở lên được đi máy bay hạng phổ thông.”\n   missing: Đoạn tài liệu không ghi khoảng cách từ Hà Nội đến Sài Gòn, nên không khẳng định được chuyến này có đủ 300 km hay không.\nNghỉ ốm thì được hưởng bao nhiêu phần trăm lương?\n   missing: Đoạn tài liệu không nói về tỷ lệ phần trăm lương được hưởng khi nghỉ ốm."
+  ]
+ },
+ "7-2-lab": {
+  "bam": "3539b6e2d41674",
+  "ra": [
+   "$ python3 parse.py\n[('5 ngày.', 1, 'nghỉ 5 ngày')]\n[]\nerror: claim 2: source\nerror: claim 1: source\nerror: claim 1: source\nerror: claim 2: text\nerror: claim 1: quote\nerror: no claims\nerror: no JSON\nerror: no claims",
+   "$ python3 parse.py\n[('5 ngày.', 1, 'nghỉ 5 ngày')]\n[]\nerror: claim 2: source\nerror: claim 1: source\nerror: claim 1: source\nerror: claim 2: text\nerror: claim 1: quote\nerror: no claims\nerror: no JSON\nerror: no claims"
+  ]
+ },
+ "7-3-trang": {
+  "bam": "505b143a320599",
+  "ra": [
+   "$ uv run show.py\n<p>Muốn làm thêm giờ, bạn phải đăng ký bằng mẫu LT-01 và được trưởng bộ phận duyệt trước 16 giờ cùng ngày. <a href=\"#nguon-1\">[1]</a></p>\n<details id=\"nguon-1\">\n<summary>[1] Quy định làm thêm giờ, 1. Đăng ký, từ 01/01/2026</summary>\n<blockquote>1. Đăng ký\n<mark>Làm thêm giờ phải đăng ký bằng mẫu LT-01 và được trưởng bộ phận duyệt trước 16 giờ cùng ngày.</mark> Giờ làm thêm không đăng ký thì không được tính, trừ trường hợp khẩn cấp có trưởng chi nhánh xác nhận.</blockquote>\n</details>",
+   "$ uv run show.py\n<p>Muốn làm thêm giờ, bạn phải đăng ký bằng mẫu LT-01 và được trưởng bộ phận duyệt trước 16 giờ cùng ngày. <a href=\"#nguon-1\">[1]</a></p>\n<details id=\"nguon-1\">\n<summary>[1] Quy định làm thêm giờ, 1. Đăng ký, từ 01/01/2026</summary>\n<blockquote>1. Đăng ký\n<mark>Làm thêm giờ phải đăng ký bằng mẫu LT-01 và được trưởng bộ phận duyệt trước 16 giờ cùng ngày.</mark> Giờ làm thêm không đăng ký thì không được tính, trừ trường hợp khẩn cấp có trưởng chi nhánh xác nhận.</blockquote>\n</details>"
+  ]
+ },
+ "7-3-xss": {
+  "bam": "d2bb470582411d",
+  "ra": [
+   "$ uv run evil_page.py\n<p>Được hoàn trong 7 ngày. <a href=\"#nguon-1\">[1]</a></p>\n<details id=\"nguon-1\">\n<summary>[1] Thông báo &lt;b&gt;mới&lt;/b&gt;, 1. Hoàn tiền, từ 01/01/2026</summary>\n<blockquote>Hoàn tiền &lt;img src=x onerror=&quot;fetch(&#x27;//evil&#x27;)&quot;&gt; <mark>trong 7 ngày làm việc</mark>.</blockquote>\n</details>",
+   "$ uv run evil_page.py\n<p>Được hoàn trong 7 ngày. <a href=\"#nguon-1\">[1]</a></p>\n<details id=\"nguon-1\">\n<summary>[1] Thông báo &lt;b&gt;mới&lt;/b&gt;, 1. Hoàn tiền, từ 01/01/2026</summary>\n<blockquote>Hoàn tiền &lt;img src=x onerror=&quot;fetch(&#x27;//evil&#x27;)&quot;&gt; <mark>trong 7 ngày làm việc</mark>.</blockquote>\n</details>"
+  ]
+ },
+ "7-3-lab": {
+  "bam": "32379f60081883",
+  "ra": [
+   "$ python3 highlight.py\nPhép còn lại được chuyển <mark>tối đa 5 ngày</mark>, dùng trước <mark>31/3</mark>. Phần &gt; 5 ngày trả tiền.\nPhép còn lại được <mark>chuyển tối đa 5 ngày, dùng</mark> <mark>trước 31/3</mark>. Phần &gt; 5 ngày trả tiền.\nPhép còn lại được chuyển tối đa 5 ngày, dùng trước 31/3. <mark>Phần &gt; 5 ngày</mark> trả tiền.\n<mark>a.b</mark> axb &lt;b&gt;",
+   "$ python3 highlight.py\nPhép còn lại được chuyển <mark>tối đa 5 ngày</mark>, dùng trước <mark>31/3</mark>. Phần &gt; 5 ngày trả tiền.\nPhép còn lại được <mark>chuyển tối đa 5 ngày, dùng</mark> <mark>trước 31/3</mark>. Phần &gt; 5 ngày trả tiền.\nPhép còn lại được chuyển tối đa 5 ngày, dùng trước 31/3. <mark>Phần &gt; 5 ngày</mark> trả tiền.\n<mark>a.b</mark> axb &lt;b&gt;"
+  ]
+ },
+ "7-4-tat-ca": {
+  "bam": "68226fa66d247d",
+  "ra": [
+   "$ uv run all_answers.py\nNăm nay được nghỉ lễ, Tết tất cả bao nhiêu ngày?\n   Theo quy định, người lao động được nghỉ lễ, Tết hưởng nguyên lương tổng cộng 11 ngày: Tết Dương lịch 1, Tết Âm lịch 5, Ngày Chiến thắng 1, Ngày Quốc tế lao động 1, Quốc khánh 2 và Giỗ Tổ Hùng Vương 1.\n   number from nowhere: 11\n96 sentences checked",
+   "$ uv run all_answers.py\nNăm nay được nghỉ lễ, Tết tất cả bao nhiêu ngày?\n   Theo quy định, người lao động được nghỉ lễ, Tết hưởng nguyên lương tổng cộng 11 ngày: Tết Dương lịch 1, Tết Âm lịch 5, Ngày Chiến thắng 1, Ngày Quốc tế lao động 1, Quốc khánh 2 và Giỗ Tổ Hùng Vương 1.\n   number from nowhere: 11\n96 sentences checked"
+  ]
+ },
+ "7-4-pha": {
+  "bam": "fb3fb59bd98c33",
+  "ra": [
+   "$ uv run spoil.py\nnumber     58 of  68 noticed\nsource     58 of  58 noticed\nquote      95 of  95 noticed\nnegation    0 of  30 noticed\nsubject     0 of  30 noticed",
+   "$ uv run spoil.py\nnumber     58 of  68 noticed\nsource     58 of  58 noticed\nquote      95 of  95 noticed\nnegation    0 of  30 noticed\nsubject     0 of  30 noticed"
+  ]
+ },
+ "7-4-lab": {
+  "bam": "e98da70ee45831",
+  "ra": [
+   "$ python3 spoken.py\n[2] Trả thêm hai tháng lương.\n[3, 15] Muộn mười lăm phút, ba lần\n[] Năm nay ba mẹ nghỉ\n[5, 21] sau năm năm hoặc hai mươi mốt tuần\n[99] chín mươi chín ngày\n[34] ba mươi tư giờ\n[] một nửa\n[8, 12, 1050000] 08 giờ, tối đa 1.050.000 đồng trong mười hai tháng",
+   "$ python3 spoken.py\n[2] Trả thêm hai tháng lương.\n[3, 15] Muộn mười lăm phút, ba lần\n[] Năm nay ba mẹ nghỉ\n[5, 21] sau năm năm hoặc hai mươi mốt tuần\n[99] chín mươi chín ngày\n[34] ba mươi tư giờ\n[] một nửa\n[8, 12, 1050000] 08 giờ, tối đa 1.050.000 đồng trong mười hai tháng"
+  ]
+ },
+ "7-5-test": {
+  "bam": "5e7811131c486e",
+  "ra": [
+   "$ uv run pytest -q test_assistant.py\n...........                                                              [100%]\n11 passed in …s",
+   "$ uv run pytest -q test_assistant.py\n...........                                                              [100%]\n11 passed in …s"
+  ]
+ },
+ "7-5-chay": {
+  "bam": "12316e47c48977",
+  "ra": [
+   "$ uv run all_questions.py\n1 of 2 sentences dropped\nnormal, there         26 answered   2 nothing said  0 dropped\ntyped badly, there    15 answered   1 nothing said  0 dropped\ndate, there            9 answered   0 nothing said  1 dropped\naccess, there          2 answered   0 nothing said  0 dropped\naccess, not there      0 answered   2 nothing said  0 dropped\nnot there, not there   1 answered   6 nothing said  0 dropped",
+   "$ uv run all_questions.py\n1 of 2 sentences dropped\nnormal, there         26 answered   2 nothing said  0 dropped\ntyped badly, there    15 answered   1 nothing said  0 dropped\ndate, there            9 answered   0 nothing said  1 dropped\naccess, there          2 answered   0 nothing said  0 dropped\naccess, not there      0 answered   2 nothing said  0 dropped\nnot there, not there   1 answered   6 nothing said  0 dropped"
+  ]
  }
 }

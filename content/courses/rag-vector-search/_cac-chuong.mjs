@@ -5,5 +5,6 @@ import S03 from './s03-pgvector.mjs';
 import S04 from './s04-luu-tru.mjs';
 import S05 from './s05-tim-lai.mjs';
 import S06 from './s06-rerank.mjs';
+import S07 from './s07-bang-chung.mjs';
 /** Bài đã soạn của từng chương, theo thứ tự chương trong ../rag-vector-search.mjs. Chương chưa soạn: bỏ trống. */
-export default [S00, S01, S02, S03, S04, S05, S06];
+export default [S00, S01, S02, S03, S04, S05, S06, S07];

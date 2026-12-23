@@ -10,6 +10,7 @@ import fde_00_9 from './fde-00-9.mjs';
 import fde_01_1 from './fde-01-1.mjs';
 import fde_01_2 from './fde-01-2.mjs';
 import fde_01_3 from './fde-01-3.mjs';
+import fde_01_4 from './fde-01-4.mjs';
 
 export const GIANG = {
   'fde-0-1-vai-tro': fde_00_1,
@@ -23,4 +24,5 @@ export const GIANG = {
   'fde-1-1-truoc-khi-gap': fde_01_1,
   'fde-1-2-phong-van': fde_01_2,
   'fde-1-3-ngoi-canh': fde_01_3,
+  'fde-1-4-ve-quy-trinh': fde_01_4,
 };

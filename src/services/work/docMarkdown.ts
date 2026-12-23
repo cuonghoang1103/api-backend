@@ -48,8 +48,9 @@ interface Md {
   children?: Md[];
 }
 
-/** Thư viện đọc Markdown chậm theo bình phương với dấu nhấn và danh sách lồng dở dang. Trang thật 1 MB xong trong khoảng một giây. */
-const HAN_DOC_MS = 3_000;
+/** Thư viện đọc Markdown chậm theo bình phương với số ô bảng, dấu nhấn và danh sách lồng dở dang. Trang thật nặng nhất trong repo
+ * (155 KB, nhiều bảng) và 1 MB văn bản thường đều mất khoảng một giây trên máy rảnh; máy chủ thật chậm hơn nên hạn để rộng. */
+const HAN_DOC_MS = 8_000;
 const parser = unified().use(remarkParse).use(remarkGfm);
 
 /**
@@ -226,10 +227,10 @@ export interface ConvertedDoc {
  * Markdown ⇒ TipTap. `dropTitle`: bỏ tiêu đề mức 1 ĐẦU TIÊN khỏi nội dung (trang
  * có ô tiêu đề riêng, giữ lại thì thấy hai lần).
  */
-export function markdownToTiptap(md: string, opts: { dropTitle?: boolean } = {}): ConvertedDoc {
-  try { return coHan(HAN_DOC_MS, () => chuyen(md, opts)); } catch (e) {
+export function markdownToTiptap(md: string, opts: { dropTitle?: boolean; hanMs?: number } = {}): ConvertedDoc {
+  try { return coHan(opts.hanMs ?? HAN_DOC_MS, () => chuyen(md, opts)); } catch (e) {
     // `RangeError`: danh sách hay trích dẫn lồng hàng nghìn tầng làm tràn ngăn xếp.
-    if (e instanceof QuaHan || e instanceof RangeError) throw new BadRequestError('This Markdown is too complex to convert. Split it into smaller pages.', 'MARKDOWN_TOO_COMPLEX');
+    if (e instanceof QuaHan || e instanceof RangeError) throw new BadRequestError('This Markdown took too long to convert. Split it into smaller pages and try again.', 'MARKDOWN_TOO_COMPLEX');
     throw e;
   }
 }

@@ -136,7 +136,7 @@ export function loadMxfile(input: Buffer | string): string {
   throw new ImportError('This is not a draw.io file (no mxfile or mxGraphModel found)');
 }
 
-/** Hạn đọc một tệp nhập: tệp thật vài MB xong dưới nửa giây. */
+/** Hạn đọc một tệp nhập: tệp thật lớn nhất đo được (784 KB SQL) mất 0,2 giây. */
 function trongHan<T>(viec: () => T): T {
   try { return coHan(3_000, viec); } catch (e) { throw e instanceof QuaHan ? new ImportError('This file is too complex to read. Export one page at a time and try again.') : e; }
 }

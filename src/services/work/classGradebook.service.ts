@@ -18,7 +18,7 @@ import { classCtx } from './classwork.service.js';
 import { gradebookSources, type GradebookCell, type GradebookCtx, type GradebookItem } from './classGradebookSources.js';
 import { GRADEBOOK_MODES, normalizeWeights, parseGradeImport, totalOf, type GbCell, type GradebookMode, type ImportPreview } from './classworkRules.js';
 import { parseCsv } from './teachingRules.js';
-import { readXlsx, writeXlsx, XSheet, type XStyle } from './xlsxStyled.js';
+import { loiDocXlsx, readXlsx, writeXlsx, XSheet, type XStyle } from './xlsxStyled.js';
 import { mbText, WORK_LIMITS } from './limits.js';
 
 async function settingsOf(classId: number) {
@@ -161,7 +161,7 @@ function tableOf(src: GradeImportSource): string[][] {
   const buf = Buffer.from(src.xlsxBase64, 'base64');
   if (buf.length > WORK_LIMITS.importBytes) throw new BadRequestError(`The file is too large (max ${mbText(WORK_LIMITS.importBytes)})`, 'WORK_GRADEBOOK_IMPORT');
   let sheets;
-  try { sheets = readXlsx(buf); } catch { throw new BadRequestError('This is not an .xlsx file', 'WORK_GRADEBOOK_IMPORT'); }
+  try { sheets = readXlsx(buf); } catch (e) { throw new BadRequestError(loiDocXlsx(e, 'This is not an .xlsx file'), 'WORK_GRADEBOOK_IMPORT'); }
   const first = sheets.find((s) => s.maxRow > 0 && s.maxCol > 0);
   if (!first) return [];
   const out: string[][] = [];

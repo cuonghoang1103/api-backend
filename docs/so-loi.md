@@ -4604,10 +4604,17 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Ảnh hưởng:** mọi lượt hỏi gia sư bài học; chưa thấy sự cố thật.
 - **Bài học:** chữ do client gửi phải bị cắt trần TRƯỚC regex đầu tiên. Regex dạng `[x]+$` trên chữ dài là bẫy.
 
+## 23/12/2026 — Hạn đọc Excel 5 giây suýt từ chối tệp mẫu thật của trường (XLSXHAN2312)
+- **Triệu chứng:** test nhập Report 5.1 thật đỏ khi Mac tải nặng, lỗi ghi là tệp quá lớn; đọc riêng tệp đó mất hơn 2 giây.
+- **Nguyên nhân:** mẫu của trường kẻ khung hàng trăm nghìn ô trống, mỗi ô dựng vài regex rồi mới bỏ đi. Có từ trước; bản sửa regex làm chậm thêm khoảng 15%. Hạn 5 giây đặt theo dữ liệu tự dựng, chưa đo tệp thật.
+- **Cách sửa:** `src/services/work/xlsxStyled.ts` bỏ ô trống ngay tại thẻ: 2,5 giây còn 0,15 giây, 98 tệp .xlsx thật đọc ra giống hệt. Hạn mới tính từ số đo tệp thật lớn nhất, cách ít nhất 5 lần. Quá hạn thì báo "đọc quá lâu", không nói tệp quá lớn hay sai loại.
+- **Ảnh hưởng:** chưa lên web nên chưa ai bị.
+- **Bài học:** đặt hạn giờ phải đo bằng dữ liệu thật nặng nhất trước, và máy chủ chậm hơn máy mình.
+
 ## 23/12/2026 — Bộ lọc SVG để lọt thẻ viết méo; nhập draw.io, Markdown và SVG lớn làm web đứng (SVGLOC2312)
 - **Triệu chứng:** người soát thấy một kiểu thẻ script viết sai cú pháp còn nguyên sau khi lọc ảnh sơ đồ; tệp draw.io, trang Docs bằng Markdown và ảnh SVG chứa chuỗi lặp lại giữ máy chủ từ vài giây tới nhiều phút.
 - **Nguyên nhân:** lọc bằng chuỗi phép thay regex nên thẻ méo rơi ngoài khuôn; các phép đọc khối quét lại từ mỗi thẻ mở; thư viện Markdown chậm theo bình phương.
-- **Cách sửa:** `src/utils/svgSach.ts` đọc từng thẻ một lượt, lọc xong kiểm lại, còn thứ bị cấm hoặc không đọc được thì từ chối cả ảnh. draw.io đọc bằng `khoiXml`. Hạn giờ: SVG 2 giây, draw.io và Markdown 3 giây, Excel của CT Work 5 giây. AI Chat đọc phần đầu của Excel lớn thay vì từ chối.
+- **Cách sửa:** `src/utils/svgSach.ts` đọc từng thẻ một lượt, lọc xong kiểm lại, còn thứ bị cấm hoặc không đọc được thì từ chối cả ảnh. draw.io đọc bằng `khoiXml`. Hạn giờ: SVG 2 giây, draw.io 3 giây, Markdown và Excel 8 giây. AI Chat đọc phần đầu của Excel lớn thay vì từ chối.
 - **Ảnh hưởng:** chưa thấy ai lợi dụng. 17 loại sơ đồ Mermaid vẽ thật qua bộ lọc mới giống từng ký tự, trừ journey dùng chữ thay thế có sẵn.
 - **Bài học:** lọc bằng danh sách phép thay thì phải kiểm lại kết quả; đọc theo cú pháp chắc hơn vá thêm một phép thay.
 

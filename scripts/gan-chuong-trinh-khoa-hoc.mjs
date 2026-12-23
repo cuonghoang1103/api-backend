@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Gán khoá học vào CHƯƠNG TRÌNH ĐÀO TẠO của /courses (15 kỳ × 5 khoá) từ `scripts/chuong-trinh-15-ky.json`.
+ * Gán khoá học vào CHƯƠNG TRÌNH ĐÀO TẠO của /courses (15 kỳ, mỗi kỳ tối đa 7 khoá) từ `scripts/chuong-trinh-15-ky.json`.
  *
  *   node scripts/gan-chuong-trinh-khoa-hoc.mjs            # CHẠY THỬ (mặc định) — chỉ in, không ghi gì
  *   node scripts/gan-chuong-trinh-khoa-hoc.mjs --ghi      # ghi thật vào CSDL ở DATABASE_URL

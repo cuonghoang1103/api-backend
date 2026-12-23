@@ -31,17 +31,17 @@ test('mọi năm/kỳ có đủ chữ VI + EN (trang song ngữ, app iOS đọc 
   }
 });
 
-test('JSON gán khớp khung: 15 kỳ × 5 khoá, 75 slug không trùng, đúng năm + đúng tên kỳ', () => {
+test('JSON gán khớp khung: 15 kỳ, mỗi kỳ 5 tới 7 khoá, slug không trùng, đúng năm + đúng tên kỳ', () => {
   assert.equal(khung.length, 15);
   const slugs = khung.flatMap((k) => k.mon.map((m) => m.slug));
-  assert.equal(slugs.length, 75);
-  assert.equal(new Set(slugs).size, 75, 'một khoá chỉ được ở MỘT kỳ');
+  assert.equal(new Set(slugs).size, slugs.length, 'một khoá chỉ được ở MỘT kỳ');
   for (const k of khung) {
     const cfg = KY_HOC.find((x) => x.so === k.ky);
     assert.ok(cfg, `kỳ ${k.ky} không có trong cấu hình`);
     assert.equal(k.nam, cfg.nam, `kỳ ${k.ky}: năm lệch`);
     assert.equal(k.ten, cfg.ten, `kỳ ${k.ky}: tên lệch giữa JSON và config`);
-    assert.deepEqual(k.mon.map((m) => m.thuTu), [1, 2, 3, 4, 5]);
+    assert.ok(k.mon.length >= 5 && k.mon.length <= 7, `kỳ ${k.ky}: ${k.mon.length} khoá, chủ web chốt tối đa 7`);
+    assert.deepEqual(k.mon.map((m) => m.thuTu), k.mon.map((_, i) => i + 1));
   }
 });
 

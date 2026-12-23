@@ -4736,3 +4736,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** hàm tuyến tính dùng chung ở `src/utils/chuTuyenTinh.ts`, `src/utils/xmlTuyenTinh.ts`; trần độ dài đặt trước phép dò; việc đọc mã nguồn, Markdown, Excel có hạn giờ (`src/utils/coHan.ts`); Excel có trần giải nén, số dòng, số cột, số ô. `/ai/chat/sync` có trần và hạn mức như `/chat`. Kết quả đã so với bản cũ trên tệp thật và chuỗi ngẫu nhiên.
 - **Ảnh hưởng:** chưa thấy sự cố thật. "a < b" trong chữ thường nay không còn bị nuốt khi bỏ thẻ HTML; tệp Excel có ô ngoài 200.000 dòng hoặc 2.000 cột bị từ chối.
 - **Bài học:** không đặt hai phép lặp cạnh nhau cùng nhận một ký tự. `scripts/kiem-regex.test.mjs` đo mọi regex mới trong src/, chỗ được miễn phải ghi lý do ở `scripts/regex-mien.json`.
+
+## 23/12/2026 — Hai khoá có dấu DONE đỏ mà bài vẫn ghi "đang soạn" (DONECHU2312)
+- **Triệu chứng:** AWS DevOps Pro (58/60 bài) và Cloud AWS (25/98 bài) mang dấu đỏ, mở bài chỉ thấy đề cương dưới video.
+- **Nguyên nhân:** script đếm dấu chỉ xét "bài có video giọng mới", không xét chữ và slide như luật ghi trong `khoaDu100.ts`.
+- **Cách sửa:** gỡ hai dấu; `scripts/khoa-done-du-chu.test.mjs` trong `npm test` báo đỏ khi khoá có dấu còn bài đề cương.
+- **Ảnh hưởng:** người học tưởng khoá đủ bài.
+- **Bài học:** luật có hai vế thì máy đếm phải đo đủ hai vế.

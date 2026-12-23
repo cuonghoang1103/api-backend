@@ -815,6 +815,244 @@ def collection() -> list[Passage]:
         raise ValueError("two passages with the same id")
     return result
 `;
+const DB = `
+"""⟦One door to the database.|||Một cửa vào cơ sở dữ liệu.⟧"""
+
+import os
+
+import psycopg
+from pgvector.psycopg import register_vector
+
+# ⟦no password: this server listens only on your own computer|||không mật khẩu: máy chủ này chỉ nghe trên máy của bạn⟧
+LOCAL = "postgresql://postgres@localhost:5433/saomai"
+
+
+def connect() -> psycopg.Connection:
+    db = psycopg.connect(os.environ.get("DATABASE_URL", LOCAL), autocommit=True)
+    db.execute("CREATE EXTENSION IF NOT EXISTS vector")
+    register_vector(db)
+    return db
+`;
+const SQL_PY = `
+"""⟦Runs the statements of a file and shows what comes back: uv run sql.py x.sql|||Chạy các câu lệnh trong tệp và in kết quả: uv run sql.py x.sql⟧"""
+
+import re
+import sys
+from pathlib import Path
+
+from db import connect
+
+
+def show(names: list[str], rows: list[tuple]) -> None:
+    table = [names, *([str(x) for x in row] for row in rows)]
+    widths = [max(map(len, column)) for column in zip(*table, strict=True)]
+    for line in table:
+        cells = (x.ljust(w) for x, w in zip(line, widths, strict=True))
+        print("  " + "  ".join(cells).rstrip())
+
+
+if __name__ == "__main__":
+    text = Path(sys.argv[1]).read_text(encoding="utf-8")
+    with connect() as db:
+        for statement in re.split(r";\\s*\\n", text.strip().rstrip(";") + "\\n"):
+            print(statement.strip() + ";")
+            result = db.execute(statement.encode())
+            if result.description:
+                show([c.name for c in result.description], result.fetchall())
+`;
+const SCHEMA = `
+CREATE TABLE IF NOT EXISTS chunks (
+    id         bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    passage    text NOT NULL,
+    part       int  NOT NULL,
+    source     text NOT NULL,
+    title      text NOT NULL,
+    text       text NOT NULL,
+    valid_from date NOT NULL,
+    valid_to   date,
+    access     text NOT NULL,
+    binding    boolean NOT NULL,
+    embedding  vector(384) NOT NULL,
+    UNIQUE (passage, part)
+);
+`;
+const LOAD = `
+"""⟦The collection of Chapter 2 goes into the database.|||Kho của Chương 2 dọn vào cơ sở dữ liệu.⟧"""
+
+from pathlib import Path
+
+from cutting import RECIPE, model
+from db import connect
+from ingest import collection
+from structure import pieces
+from vector_cache import Cache
+
+INSERT = """
+INSERT INTO chunks (passage, part, source, title, text, valid_from, valid_to,
+                    access, binding, embedding)
+VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+"""
+
+
+def main() -> None:
+    Path("index").mkdir(exist_ok=True)
+    store = Cache("index/cache.db", RECIPE, model().passages)
+    chunks = [
+        (p, part, text)
+        for p in collection()
+        for part, text in enumerate(pieces(p.title, p.text), start=1)
+    ]
+    vectors = store.get([text for _, _, text in chunks])
+    rows = [
+        (
+            p.id,
+            part,
+            p.source,
+            p.title,
+            text,
+            p.valid_from,
+            p.valid_to or None,
+            p.access,
+            p.binding,
+            vector,
+        )
+        for (p, part, text), vector in zip(chunks, vectors, strict=True)
+    ]
+    with connect() as db, db.transaction():
+        db.execute(Path("schema.sql").read_text("utf-8").encode())
+        db.execute("TRUNCATE chunks")
+        db.cursor().executemany(INSERT, rows)
+    print(f"{len(rows)} chunks from {len({row[0] for row in rows})} passages")
+
+
+if __name__ == "__main__":
+    main()
+`;
+const MANY = `
+"""⟦Two larger tables for experiments: real chunks, and a big invented one.|||Hai bảng lớn hơn để thử: đoạn thật, và một bảng to bịa ra.⟧"""
+
+import re
+import sys
+import time
+
+import numpy as np
+
+from cut import fixed
+from cutting import RECIPE, documents, model
+from data import passages
+from db import connect
+from structure import pieces
+from vector_cache import Cache
+
+
+def real() -> np.ndarray:
+    """⟦about 3,400 real texts: our collection, cut in five ways|||chừng 3.400 đoạn thật: kho của ta, cắt theo năm kiểu⟧"""
+    texts = [c for p in passages() for c in pieces(p.title, p.text)]
+    for p in passages():
+        texts += [s for s in re.split(r"(?<=[.;:])\\s+|\\n", p.text) if len(s) > 20]
+    for most, overlap in ((64, 0), (128, 32), (256, 64)):
+        texts += [c for doc in documents() for c in fixed(doc, most, overlap)]
+    store = Cache("index/cache.db", RECIPE, model().passages)
+    return store.get(list(dict.fromkeys(texts)))
+
+
+def invented(vectors: np.ndarray, n: int) -> np.ndarray:
+    """⟦points between two real ones, so that they are spread like real ones|||điểm nằm giữa hai điểm thật, để chúng trải ra gần như thật⟧"""
+    dice = np.random.default_rng(1)
+    a, b = (vectors[dice.integers(0, len(vectors), n)] for _ in range(2))
+    share = dice.random((n, 1))
+    mixed = share * a + (1 - share) * b + dice.normal(0, 0.005, a.shape)
+    return (mixed / np.linalg.norm(mixed, axis=1, keepdims=True)).astype(np.float32)
+
+
+def save(table: str, vectors: np.ndarray) -> None:
+    start = time.perf_counter()
+    with connect() as db:
+        db.execute(f"DROP TABLE IF EXISTS {table}")
+        db.execute(f"CREATE TABLE {table} (id int, team int, v vector(384))")
+        copy = f"COPY {table} FROM STDIN WITH (FORMAT BINARY)"
+        with db.cursor().copy(copy) as rows:
+            rows.set_types(["int4", "int4", "vector"])
+            for i, v in enumerate(vectors):
+                rows.write_row((i, i % 100, v))
+        db.execute(f"VACUUM ANALYZE {table}")
+    print(f"{table}: {len(vectors)} rows, {time.perf_counter() - start:.0f} s")
+
+
+if __name__ == "__main__":
+    few = real()
+    save("few", few)
+    save("many", invented(few, int(sys.argv[1]) if len(sys.argv) > 1 else 100_000))
+`;
+const RECALL = `
+"""⟦How much does an index find of what an exact search finds?|||Index tìm được bao nhiêu phần so với tìm chính xác?⟧"""
+
+import time
+from collections.abc import Sequence
+from statistics import median
+
+import numpy as np
+import psycopg
+
+from cutting import model
+from data import questions
+
+
+def ask(db: psycopg.Connection, query: str, vectors: np.ndarray):
+    """⟦for each vector the ids that the query finds; and the median time in ms|||với mỗi vector: các id tìm được; và thời gian trung vị, ms⟧"""
+    result, times = [], []
+    for v in vectors:
+        start = time.perf_counter()
+        rows = db.execute(query, [v]).fetchall()
+        times.append((time.perf_counter() - start) * 1000)
+        result.append([row[0] for row in rows])
+    return result, median(times)
+
+
+def recall(found: Sequence[Sequence[int]], exact: Sequence[Sequence[int]]) -> float:
+    """⟦share of the exact neighbours that were found as well|||phần hàng xóm chính xác cũng được tìm thấy⟧"""
+    hits = sum(len(set(a) & set(b)) for a, b in zip(found, exact, strict=True))
+    return hits / sum(map(len, exact))
+
+
+def our_questions() -> np.ndarray:
+    return model().questions([q.text for q in questions()])
+`;
+const SEARCH = `
+"""⟦The best passages for one question, on one day, for one person.|||Các đoạn tốt nhất cho một câu hỏi, vào một ngày, cho một người.⟧"""
+
+from datetime import date
+from typing import NamedTuple
+
+import numpy as np
+import psycopg
+from psycopg.rows import namedtuple_row
+
+from cutting import model
+
+NEAREST = """
+SELECT passage, part, source, title, text, 1 - (embedding <=> %(q)s) AS cosine
+FROM chunks
+WHERE valid_from <= %(day)s AND (valid_to IS NULL OR valid_to >= %(day)s)
+  AND access IN ('moi-nguoi', %(role)s)
+  AND binding
+ORDER BY embedding <=> %(q)s
+LIMIT %(k)s
+"""
+
+
+def nearest(
+    db: psycopg.Connection, q: np.ndarray, day: date, role: str, k: int = 5
+) -> list[NamedTuple]:
+    values = {"q": q, "day": day, "role": role, "k": k}
+    return db.cursor(row_factory=namedtuple_row).execute(NEAREST, values).fetchall()
+
+
+def search(
+    db: psycopg.Connection, question: str, day: date, role: str, k: int = 5
+) -> list[NamedTuple]:
+    return nearest(db, model().questions([question])[0], day, role, k)
+`;
 export const PROJECT = `
 [project]
 name = "hoi-sao-mai"
@@ -825,6 +1063,8 @@ dependencies = [
     "httpx>=0.28,<0.30",
     "numpy>=2.3",
     "onnxruntime>=1.24,<1.33",
+    "pgvector>=0.5,<0.6",
+    "psycopg[binary]>=3.3,<4",
     "pypdf>=7.4,<8",
     "tokenizers>=1.0,<2",
 ]
@@ -854,4 +1094,11 @@ export default {
   'filters.py': { bai: '2.4', ma: FILTERS },
   'read_pdf.py': { bai: '2.5', ma: READ_PDF },
   'ingest.py': { bai: '2.6', ma: INGEST },
+  'db.py': { bai: '3.1', ma: DB },
+  'sql.py': { bai: '3.1', ma: SQL_PY },
+  'schema.sql': { bai: '3.1', ma: SCHEMA },
+  'load.py': { bai: '3.1', ma: LOAD },
+  'many.py': { bai: '3.2', ma: MANY },
+  'recall.py': { bai: '3.2', ma: RECALL },
+  'search.py': { bai: '3.3', ma: SEARCH },
 };

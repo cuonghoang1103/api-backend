@@ -20,6 +20,13 @@ export const DEV_LABS: Record<string, LabDef> = {
     presets: ['snapshot', 'updater', 'mixed', 'timer'],
     load: () => import('./ReactSim'),
   },
+  effect: {
+    en: 'useEffect: when does it run?', vi: 'useEffect: chạy lúc nào?', chapterEn: 'React', chapterVi: 'React',
+    descEn: 'A chat room opens, changes theme, switches room and closes. Compare [id], an empty array, no array, a missing cleanup and Strict Mode, and count the open connections.',
+    descVi: 'Một phòng chat mở ra, đổi giao diện, đổi phòng rồi đóng. So [id], mảng rỗng, không có mảng, quên cleanup và Strict Mode, đếm xem còn mấy kết nối mở.',
+    presets: ['deps', 'empty', 'none', 'leak', 'strict'],
+    load: () => import('./EffectSim'),
+  },
   join: {
     en: 'JOIN and GROUP BY, row by row', vi: 'JOIN và GROUP BY, từng dòng một', chapterEn: 'SQL', chapterVi: 'SQL',
     descEn: 'Compare one pair of rows at a time: matches, rows without a match, NULL keys, rows multiplied by duplicate keys, then the groups filling up.',

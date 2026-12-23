@@ -74,6 +74,21 @@
 .w .nutWeb { justify-self: start; min-width: 64px; text-align: center; border: 1px solid var(--ol-text); border-radius: 6px; padding: 5px 16px; background: var(--ol-bg); color: var(--ol-text); font: 700 16px/1.4 Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
 .w .nutNhan { box-shadow: 0 0 0 3px var(--ol-warn); }
 
+/* ── useEffect ── */
+.w .pha5 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--ol-border); border-radius: 8px; overflow: hidden; }
+.w .pha5 > li { margin: 0; padding: 6px 4px; text-align: center; font-size: 12.5px; font-weight: 600; color: var(--ol-muted); border-right: 1px solid var(--ol-border); list-style: none; }
+.w .pha5 > li:last-child { border-right: 0; } .w .pha5 > li::before { content: none; }
+.w .pha5 > .phaBat { background: var(--ol-accent-bg); color: var(--ol-text); box-shadow: inset 0 -3px 0 var(--ol-accent); }
+.w .soPhu { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 27px; }
+.w .soPhu code { background: none; border: 0; padding: 0; color: var(--ol-text); font: 700 14px/1.5 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; }
+.w .soPhu > i { font-style: normal; color: var(--ol-muted); } .w .soPhu > span { margin-left: auto; }
+.w .efO { min-height: 82px; }
+.w .phongChat { display: block; border: 1px solid #c8cdd6; border-radius: 6px; padding: 5px 10px; background: #fff; color: #1c1f24; font: 700 14px/1.5 Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
+.w .phongToi { background: #1c1f24; color: #f2f3f5; border-color: #565c68; }
+.w .efCon { flex: 1 1 auto; min-height: 104px; }
+.w .efRa { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px 12px; font-size: 12.5px; line-height: 1.6; }
+.w .efRa > span { white-space: nowrap; } .w .efMo { color: var(--ol-muted); }
+
 /* ── bảng dữ liệu ── */
 .w .bang { width: 100%; border-collapse: collapse; margin: 0; font: 12.5px/1.45 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; }
 .w .bang th, .w .bang td { border: 1px solid var(--ol-border); padding: 5px 8px; text-align: left; background: transparent; color: var(--ol-text); font-size: 12.5px; }
@@ -158,7 +173,9 @@
   .w .nhom { grid-template-columns: minmax(0, 1fr); }
   .w .nhom > .khoi { display: grid; grid-template-columns: 48px minmax(0, 1fr) 128px; align-items: center; gap: 6px; padding: 6px 10px; } .w .nhom dl { margin: 0; }
   .w .vong4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .w .vong4 > div:nth-child(2) { border-right: 0; } .w .vong4 > div:nth-child(-n+2) { border-bottom: 1px solid var(--ol-border); }
-  .w .hangDoi { min-height: 0; }
+  .w .hangDoi, .w .efO, .w .efCon { min-height: 0; }
+  .w .efRa { grid-template-columns: repeat(2, minmax(0, 1fr)); } .w .pha5 > li { font-size: 12px; }
+  .w .dkPhai > .hai { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .w .baChang { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } .w .baChang > i { display: none; } .w .baChang .khoi { min-height: 0; }
   .w .baChang .khoi:last-child { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; } .w .baChang .khoi:last-child .tieuDe { margin: 0; }
   .w .vong > div { padding: 6px 8px; } .w .vong > div > span { display: none; }

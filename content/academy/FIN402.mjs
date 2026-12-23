@@ -38,7 +38,7 @@ const taiLieu = doc('fin402-0-0-tai-lieu', '📚 Course materials & references||
 <ul>
 <li><a href="https://www.optionsprofitcalculator.com/" target="_blank" rel="noopener">Options Profit Calculator</a> — draw payoff/profit diagrams for any option strategy</li>
 <li><a href="https://www.cboe.com/education/tools/" target="_blank" rel="noopener">Cboe education tools</a> — options basics calculators</li>
-<li><a href="https://www.hnx.vn" target="_blank" rel="noopener">HNX (Sở GDCK Hà Nội)</a> — nơi niêm yết hợp đồng tương lai VN30 &amp; trái phiếu chính phủ tại Việt Nam</li>
+<li><a href="https://www.hnx.vn" target="_blank" rel="noopener">HNX (Sở GDCK Hà Nội)</a> — where VN30 futures &amp; government bonds are listed in Vietnam</li>
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>
 <ol>

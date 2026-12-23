@@ -4610,3 +4610,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `content/courses/_chung/chu-thich-slide.mjs` nhận chuỗi (HTML y cũ) hoặc cặp `['EN', 'VI']` với một thẻ ảnh; `frontend/src/lib/altAnhSlide.ts` đổi alt theo ngôn ngữ; bộ đếm đọc cả chữ ngoài hai khối.
 - **Ảnh hưởng:** chữ tiếng Việt giữ nguyên, khoá khác không đổi byte nào. Cần seed lại bảy khoá và deploy frontend. Còn 1.164 chú thích cùng kiểu ở web-foundations, Academy và chương 6 github-actions.
 - **Bài học:** bộ đếm chỉ nhìn nơi mình đoán có lỗi thì số 0 của nó không nói lên gì; đếm phần nằm ngoài trước khi báo xong.
+
+## 23/12/2026 — Hơn 1.100 đoạn trong bài và 1.300 chú thích slide vẫn hiện tiếng Việt cho người đọc tiếng Anh (ENTRONGBAI2312)
+- **Triệu chứng:** chọn EN mà bảng thuật ngữ content-creator, thẻ nguồn socket-io/tailwind-css/media-processing, ghi chú FLM của SSA101/VCM202, chú thích slide CS1–CS10 ở Academy vẫn là tiếng Việt hoặc nửa Anh nửa Việt.
+- **Nguyên nhân:** soạn vế EN bằng cách chép vế VI rồi sửa dở; `slide()` của Academy đặt chú thích ngoài hai khối; bảng, thẻ, khối mã viết một hằng số cho cả hai vế.
+- **Cách sửa:** dịch tay từng đoạn (`ap-tu-dien-en.mjs --tu`); `chu-thich-slide.mjs` nhận cặp EN/VI cho cả dạng Academy; `_chung/hai-thu-tieng.mjs` tách `EN|||VI` lúc dựng khoá; `docSlide.ts`, `nutHoiSlide.ts`, `altAnhSlide.ts`, `doanSlide()` đọc được chú thích hai thứ tiếng.
+- **Ảnh hưởng:** vế tiếng Việt giữ nguyên từng ký tự. Cần seed lại các khoá có đổi, deploy cả frontend lẫn backend. Còn 19 chú thích chương 6 github-actions.
+- **Bài học:** dòng nửa Anh nửa Việt lọt bộ đếm vì đường dẫn dài kéo tỉ lệ chữ Việt xuống; phải đọc cả nhóm thẻ cùng kiểu, không chỉ những dòng máy chỉ ra.

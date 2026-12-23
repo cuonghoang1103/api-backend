@@ -12,7 +12,7 @@ Kế hoạch đầy đủ, bảng ranh giới với khoá khác và lý do chọ
 - Kiểm: `node content/courses/rag-vector-search/_kiem.mjs --py <python> --link`, `node scripts/course-content-check.mjs content/courses/rag-vector-search.mjs`.
 - Mã dùng lại qua nhiều bài nằm ở `_ma.mjs`; khối ghi `co: ['embed.py']` thì bài tự nhắc tệp đó ở bài nào.
 - Dữ liệu: nguồn ở `_du-lieu/` (`luat/`, `noi-quy/`, `cau-hoi.txt`). `tao_kho.py` và `tao_cau_hoi.py` dựng ra; `dong-goi.sh` đóng thành `frontend/public/tai-lieu/rag-hoi-sao-mai-v1.zip`. Đổi dữ liệu là phải: dựng lại, `python index.py`, chạy lại mọi khối, đóng gói lại, và nếu đã lên web thì tăng số bản của tệp zip.
-- Câu trả lời của mô hình là câu THẬT, ghi bằng `_du-lieu/ghi_cau.py` qua `claude -p` (gói của máy, không khoá trả tiền), mặc định Haiku 5.5. Trần 640 lượt cho cả khoá, mỗi đợt tối đa 150. Đã dùng: số khoá trong `_du-lieu/answers.json` (136 sau Chương 6), cộng 65 lượt thử nghiệm Chương 6 không giữ lại, tổng 201.
+- Câu trả lời của mô hình là câu THẬT, ghi bằng `_du-lieu/ghi_cau.py` qua `claude -p` (gói của máy, không khoá trả tiền), mặc định Haiku 5.5. Trần 640 lượt cho cả khoá, mỗi đợt tối đa 150. Đã dùng tới hết Chương 7: 263 (197 câu còn trong `_du-lieu/answers.json`, phần còn lại là lượt thử không giữ).
 
 ## Bộ câu hỏi
 
@@ -39,7 +39,8 @@ Kế hoạch đầy đủ, bảng ranh giới với khoá khác và lý do chọ
 | Chương 4 | xong 24/12/2026, đã soát (sửa cùng ngày) |
 | Chương 5 | xong 24/12/2026, đã soát (sửa cùng ngày) |
 | Chương 6 | xong 24/12/2026, đã soát (sửa cùng ngày) |
-| Chương 7 tới 12, Code Lab, đề cuối khoá | chưa |
+| Chương 7 | xong 24/12/2026, đã soát (sửa cùng ngày) |
+| Chương 8 tới 12, Code Lab, đề cuối khoá | chưa |
 
 ## Chưa kiểm
 

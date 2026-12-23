@@ -1,5 +1,5 @@
 /**
- * RAG, Embeddings & Vector Search — khoá học CuongThai (Courses, GENERAL). Đang soạn thật từ 23/12/2026 (xong Mục 0, Chương 1 tới 6). KHUNG dựng 25/09/2026 (công khai ngay theo cách
+ * RAG, Embeddings & Vector Search — khoá học CuongThai (Courses, GENERAL). Đang soạn thật từ 23/12/2026 (xong Mục 0, Chương 1 tới 7). KHUNG dựng 25/09/2026 (công khai ngay theo cách
  * làm của 11 khoá khung trước — status PUBLISHED, bài chưa soạn hiện "Đang soạn"), chi tiết soạn sau. Nằm trong lộ trình
  * ở ~/Documents/LO-TRINH-HOC.md. Nối tiếp khoá LLM Apps; dùng PostgreSQL + pgvector, đúng hạ tầng site đang chạy
  * (xem reference_pgvector_tren_prod trong bộ nhớ). Xem _chung/khung.mjs.
@@ -90,6 +90,8 @@ export default {
       ['prompt-tri-dan', 'Prompting for inline citations', 'Viết prompt để có trích dẫn ngay trong câu trả lời', 'Yêu cầu model gắn số nguồn [1] [2] theo từng câu · Ánh xạ số nguồn về chunk gốc để hiển thị · Định dạng structured output cho câu trả lời + danh sách nguồn'],
       ['hien-thi-nguon', 'Displaying sources in the UI', 'Hiển thị nguồn trên giao diện', 'Link/trích đoạn gốc bên cạnh câu trả lời · Người dùng bấm vào để xem nguyên văn · Tăng độ tin cậy của tính năng AI trong mắt người dùng'],
       ['phat-hien-bia', 'Detecting unsupported claims (hallucination)', 'Phát hiện khẳng định không có căn cứ (bịa)', 'So khớp câu trả lời với nội dung nguồn đã trích · Đánh dấu khi model đưa số liệu không xuất hiện trong ngữ cảnh · Bài học từ chính site này: chốt chặn "không bịa số liệu chưa xác nhận" trong CV critique'],
+      ['lab', 'Lab: Hỏi Sao Mai answers', 'Lab: Hỏi Sao Mai trả lời', 'Ráp tìm, trả lời, kiểm · Không chứng minh được thì không nói · Trục trặc khác với không có'],
+      ['quiz', 'Chapter 7 quiz', 'Kiểm tra Chương 7', '10 câu có giải thích'],
     ]],
     ['Chapter 8 — Evaluating RAG quality', 'Chương 8 — Đánh giá chất lượng RAG', 'Đo bằng số liệu, không đo bằng cảm giác "trông có vẻ ổn".', [
       ['bo-cau-hoi-mau', 'Building a golden question set', 'Xây bộ câu hỏi mẫu chuẩn (golden set)', 'Tập câu hỏi + câu trả lời đúng đã biết trước · Bao phủ cả câu dễ và câu hiểm (không có trong dữ liệu) · Cập nhật bộ câu hỏi khi kho tài liệu thay đổi'],

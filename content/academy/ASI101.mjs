@@ -116,7 +116,7 @@ const sachRef01 =
   '<span class="sach-ico">📘</span>' +
   '<span class="sach-than">' +
   '<span class="sach-ten">Automotive Software Architectures: An Introduction</span>' +
-  '<span class="sach-phu">Miroslaw Staron &middot; Springer &middot; 2021 &middot; 2nd ed &middot; ISBN 9783030659387 &middot; Ref textbook 01 (buổi 43-53)</span>' +
+  '<span class="sach-phu">Miroslaw Staron &middot; Springer &middot; 2021 &middot; 2nd ed &middot; ISBN 9783030659387 &middot; Ref textbook 01 (sessions 43-53)|||Miroslaw Staron &middot; Springer &middot; 2021 &middot; 2nd ed &middot; ISBN 9783030659387 &middot; Ref textbook 01 (buổi 43-53)</span>' +
   '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Reference|||Tham khảo</span><span class="sach-nhan giay">Printed book|||Sách giấy</span></span>' +
   '</span>' +
   '</div></div>';
@@ -127,7 +127,7 @@ const sachRef02 =
   '<span class="sach-ico">📗</span>' +
   '<span class="sach-than">' +
   '<span class="sach-ten">Introduction to Automotive Engineering</span>' +
-  '<span class="sach-phu">R. Sakthivel, Faisal O. Mahroogi, S. Narayan, S. Abudbaker, M. U. Kaisan, Youssef Alammari &middot; Wiley-Scrivener &middot; 2019 &middot; 1st ed &middot; ISBN 9781119479802 &middot; Ref textbook 02 (buổi 39-42)</span>' +
+  '<span class="sach-phu">R. Sakthivel, Faisal O. Mahroogi, S. Narayan, S. Abudbaker, M. U. Kaisan, Youssef Alammari &middot; Wiley-Scrivener &middot; 2019 &middot; 1st ed &middot; ISBN 9781119479802 &middot; Ref textbook 02 (sessions 39-42)|||R. Sakthivel, Faisal O. Mahroogi, S. Narayan, S. Abudbaker, M. U. Kaisan, Youssef Alammari &middot; Wiley-Scrivener &middot; 2019 &middot; 1st ed &middot; ISBN 9781119479802 &middot; Ref textbook 02 (buổi 39-42)</span>' +
   '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Reference|||Tham khảo</span><span class="sach-nhan giay">Printed book|||Sách giấy</span></span>' +
   '</span>' +
   '</div></div>';
@@ -451,15 +451,15 @@ const l11 = doc('asi101-1-1-thi-truong-oto', '1.1 — Automobile evaluation & th
 <div class="pitfall"><strong>⚠️ Common mistake.</strong> Calling a components supplier an "OEM" — in the automotive industry, OEM specifically means the vehicle brand, not the parts supplier. Bosch is a components manufacturer that supplies many different OEMs; Bosch itself does not sell a "Bosch car".</div>
 <h3>Automotive research perspectives</h3>
 <p>Research in this field spans several angles: engineering research (better engines, lighter materials), market research (what buyers want, pricing), policy research (emission standards, safety law), and — increasingly — software/AI research (autonomous driving, connected vehicles). A software engineer entering this field usually sits at the intersection of the last one with the first three.</p>
-<div class="note-ct"><strong>Added by CuongThai (not a university rule):</strong> Giáo trình chính nhìn từ góc Ấn Độ, nhưng vì bạn học tại Việt Nam, dưới đây là bức tranh thị trường ô tô Việt Nam để đối chiếu.
-<h4>Bối cảnh Việt Nam</h4>
+<div class="note-ct"><strong>Added by CuongThai (not a university rule):</strong> The main textbook looks from India, but since you study in Vietnam, here is a picture of the Vietnamese car market for comparison.
+<h4>The situation in Vietnam</h4>
 <table>
 <tr><th>Hãng</th><th>OEM type</th><th>Features</th></tr>
-<tr><td><strong>VinFast</strong></td><td>OEM nội địa, thuần điện</td><td>Hãng xe Việt duy nhất tự thiết kế &amp; sản xuất, chuyển hẳn sang xe điện (VF 3, VF 5, VF 8, VF 9...).</td></tr>
-<tr><td><strong>THACO</strong></td><td>OEM lắp ráp trong nước cho nhiều thương hiệu ngoại</td><td>Lắp ráp Kia, Mazda, Peugeot tại Chu Lai — mô hình gần giống Maruti Suzuki lắp ráp cho Suzuki tại Ấn Độ.</td></tr>
-<tr><td><strong>TC Motor (Thành Công)</strong></td><td>OEM lắp ráp &amp; phân phối cho Hyundai</td><td>Đối tác lắp ráp Hyundai tại Việt Nam, một trong những hãng bán chạy nhất thị trường.</td></tr>
+<tr><td><strong>VinFast</strong></td><td>Domestic OEM, all electric</td><td>The only Vietnamese car maker that designs &amp; builds its own cars; it has moved entirely to electric vehicles (VF 3, VF 5, VF 8, VF 9...).</td></tr>
+<tr><td><strong>THACO</strong></td><td>OEM assembling locally for several foreign brands</td><td>Assembles Kia, Mazda and Peugeot in Chu Lai — a model close to Maruti Suzuki assembling for Suzuki in India.</td></tr>
+<tr><td><strong>TC Motor (Thành Công)</strong></td><td>OEM assembling &amp; distributing for Hyundai</td><td>Hyundai's assembly partner in Vietnam, one of the best-selling brands on the market.</td></tr>
 </table>
-<p>Cả ba đều là ví dụ tốt cho khái niệm OEM ở trên: họ bán xe mang thương hiệu riêng (hoặc thương hiệu đối tác) trực tiếp cho người tiêu dùng, khác với nhà sản xuất phụ tùng (ví dụ các công ty linh kiện trong khu công nghiệp cung cấp cho VinFast/THACO mà người mua xe không biết tên).</p></div>
+<p>All three are good examples of the OEM idea above: they sell cars under their own brand (or a partner's brand) directly to consumers, unlike parts makers (for example the component companies in industrial parks that supply VinFast/THACO and whose names car buyers never hear).</p></div>
 <h3>Exercise</h3>
 <p><strong>E1.</strong> Classify each of the following as OEM or components manufacturer, and justify in one sentence: (a) VinFast, (b) Bosch, (c) THACO, (d) a factory in Hai Phong that only makes wiring harnesses for VinFast.</p>
 <div class="dap-an"><p><strong>Answer.</strong> (a) VinFast — OEM: it sells a finished, badged car to drivers. (b) Bosch — components manufacturer: it sells fuel-injection/braking components TO OEMs, not finished cars to drivers. (c) THACO — OEM: it assembles and sells badged vehicles (its own trucks, plus Kia/Mazda/Peugeot under license) to end customers. (d) The Hai Phong factory — components manufacturer: its customer is VinFast, not the driver, and its product (a wiring harness) is hidden inside the finished car.</p></div>`,

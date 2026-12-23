@@ -1,7 +1,7 @@
 /**
  * Tiếng của CuongMini ở sảnh: MỘT thẻ audio phát tệp thu sẵn (24/12/2026).
  *
- * Trước đây gấu ở sảnh chỉ kêu líu ríu bằng Web Audio (giongGau.ts), không nói thành lời. Trên iPhone, iPad, Web Audio đi theo nút gạt im lặng còn thẻ
+ * Trước đây gấu ở sảnh chỉ kêu líu ríu bằng Web Audio, không nói thành lời. Trên iPhone, iPad, Web Audio đi theo nút gạt im lặng còn thẻ
  * audio thì không, nên ở đây dùng thẻ audio. Trình duyệt chặn phát khi chưa ai chạm vào trang: lần chạm hoặc gõ phím đầu tiên mở khoá, trước đó chỉ hiện chữ.
  * Tệp hỏng hay mất mạng thì im lặng bỏ qua, chữ vẫn hiện.
  */

@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { languageApi } from '@/lib/language-api';
 import { useTienDoBaKhoa } from '@/lib/useTienDoBaKhoa';
 import { BA_KHOA, type KhoaCuaTieng, type MaTieng } from '@/lib/tienDoBaKhoa';
-import { docVaGhiLanCuoi } from '@/components/language/mascot/trangThaiBip';
+import { docVaGhiLanCuoi } from './linh-vat-sanh/lanCuoi';
 import type { LanguageCard, VocabWord } from '@/types/language';
 
 export type Tiem = KhoaCuaTieng & { bai: number | null; due: number; tu: number; counts: LanguageCard['counts'] | null };

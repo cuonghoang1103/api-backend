@@ -17,7 +17,7 @@ export const CUA: Record<MaTieng, { o: Khung; chan: readonly [number, number]; r
 /** Mốc (ms) tính từ lúc chạm. `bay`: nhảy tới cửa. Xa thì nhảy lâu hơn một chút, không bao giờ quá 420. */
 export function mocVaoCua(quangDuong: number) {
   const bay = Math.round(Math.min(420, 220 + quangDuong * 0.35)); const vay = bay + 250;
-  return { bay, moCua: [Math.max(0, bay - 240), 320] as const, vay, buoc: 340, chuyen: vay + 250, tien: [bay + 120, 480] as const, het: vay + 380 };
+  return { bay, moCua: [Math.max(0, bay - 240), 320] as const, vay, buoc: 340, chuyen: vay + 250, tien: [Math.round(bay * 0.3), Math.round(bay * 0.7) + 630] as const, het: vay + 380 };
 }
 /** Bấm thường bằng chuột trái hoặc ngón tay mới diễn. Mở tab mới, bàn phím, giảm chuyển động: để trình duyệt đi thẳng. */
 export function nenDien(e: { defaultPrevented: boolean; button: number; detail: number; metaKey: boolean; ctrlKey: boolean; shiftKey: boolean; altKey: boolean }, giamChuyenDong: boolean): boolean {

@@ -1,15 +1,18 @@
 'use client';
 
 /** Trang /language, phong cách Cổ điển: trang giấy ấm, chữ là chính. Đủ mọi thứ của Con phố, không ảnh. */
-import type { ReactNode } from 'react';
+import { useMemo, useRef, type ReactNode } from 'react';
 import Link from 'next/link';
 import { useTranslation } from '@/context/LocaleContext';
-import GauChao from '@/components/language/mascot/GauChao';
+import CuongMiniRobot from '@/components/cuongmini/CuongMiniRobot';
+import { useNutNoiStore } from '@/components/cuongmini/nutNoiStore';
 import { NutPhongCach } from '@/components/language/vo/NutPhongCach';
 import { SpeakerButton } from '@/components/language/primitives';
-import { KHOA_CHINH } from '@/lib/khoaChinh';
 import { CHU } from './chuNgoaiNgu';
 import { DanhSach } from './DanhSach';
+import { LoiCuongMini } from './linh-vat-sanh/LoiCuongMini';
+import { useChoCuaTrang } from './linh-vat-sanh/useChoCuaTrang';
+import { useCuongMiniSanh } from './linh-vat-sanh/useCuongMiniSanh';
 import { useNgoaiNgu, useTuCuaNgay } from './useNgoaiNgu';
 import { useLopHtml } from '@/hooks/useLopHtml';
 import s from './coDienNgoaiNgu.module.css';
@@ -21,6 +24,8 @@ export default function CoDienNgoaiNgu({ daiApp }: { daiApp?: ReactNode }) {
   const { tiem, tiep, sanSang, sapMo, dangNhap, loi, vangNgay, streak } = useNgoaiNgu();
   const code = tiep?.code ?? 'en';
   const w = useTuCuaNgay(code);
+  const cm = useCuongMiniSanh(useMemo(() => (sanSang ? { vangNgay, due: tiep?.due ?? 0, streak, dangHoc: !!tiep } : null), [sanSang, vangNgay, tiep, streak]));
+  const hoi = useNutNoiStore((x) => x.mo); const cho = useRef<HTMLDivElement>(null); useChoCuaTrang(cho);
   return (
     <div className={s.trang} data-vo-noi="" data-co-dien>
       <div className={s.giay}>
@@ -34,7 +39,10 @@ export default function CoDienNgoaiNgu({ daiApp }: { daiApp?: ReactNode }) {
               <NutPhongCach khoa="sanh" vo="cu" lop={s.phu} />
             </div>
           </div>
-          <GauChao variant="bip" size={150} huong="tren" bubbleClassName={s.loiGau} tinhHinh={{ vangNgay, due: tiep?.due ?? 0, streak, dangNhap, tenKhoa: tiep ? (nn === 'vi' ? KHOA_CHINH[tiep.code]?.ten ?? tiep.ten.vi : tiep.ten.en) : undefined }} />
+          <div ref={cho} className={s.cuongMini}>
+            <button type="button" data-cm-sanh onClick={() => cm.noi('bam')} aria-label={c.bamRobot} title={c.bamRobot}><CuongMiniRobot size={132} mood={cm.dangNoi ? cm.cau?.mat ?? 'vui' : 'thuong'} /></button>
+            <LoiCuongMini cau={cm.cau} nn={nn} tat={cm.tat} onLoa={cm.doiLoa} onHoi={hoi} />
+          </div>
         </header>
         <DanhSach tiem={tiem} c={c} nn={nn} />
         <div className={s.cuoi}>

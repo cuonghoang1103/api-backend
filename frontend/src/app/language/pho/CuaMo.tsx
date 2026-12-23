@@ -21,7 +21,7 @@ function Manh({ k, lop, viec }: { k: Khung; lop?: string; viec?: string }) {
   return <span className={`${s.manh} ${lop ?? ''}`} data-viec={viec} style={o(k)}><span className={s.manhTrong} style={{ width: `${10000 / w}%`, height: `${10000 / h}%`, left: `${(-l * 100) / w}%`, top: `${(-t * 100) / h}%` }}><i className={s.nha} /><i className={s.den} /></span></span>;
 }
 /** Bốn khung quay lưng xếp chồng, bật tắt opacity theo bước chân. */
-const LungDi = ({ rong }: { rong: number }) => <>{[0, 1, 2, 3].map((i) => <span key={i} className={s.khungChan} data-khung={i}><CuongMiniRobot size={rong} dang="vao" khung={i} /></span>)}</>;
+const LungDi = ({ rong }: { rong: number }) => <>{[0, 1, 2, 3].map((i) => <span key={i} className={s.khungChan} data-khung={i}><CuongMiniRobot size={rong} dang="vao" khung={i} chuyen={0} /></span>)}</>;
 
 const NUA: Record<'trai' | 'phai', Khung> = { trai: [8.4, 59.1, 17.5, 89.4], phai: [17.5, 59.1, 26.6, 89.4] };
 export function CuaMo({ code, rongTiem }: { code: MaTieng; rongTiem: number }) {

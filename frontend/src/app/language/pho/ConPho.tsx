@@ -90,7 +90,7 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
 
   /** Vừa chạm là tải ngay trang học và ảnh trong tiệm; bấm xong thì diễn cảnh vào cửa, chạm lần nữa thì vào luôn. */
   const router = useRouter(); const daTai = useRef(new Set<string>()); const dangMo = useRef(false); useEffect(() => { dangMo.current = mo !== null; }, [mo]);
-  const taiTruoc = useCallback((t: Tiem) => { if (daTai.current.has(t.href)) return; daTai.current.add(t.href); router.prefetch(t.href, { kind: PrefetchKind.FULL }); const a = ANH_TRONG[t.code]; if (a) { const i = new Image(); i.src = a; } napTruoc('vao-1'); napTruoc(`cua-${t.code}`); }, [router]);
+  const taiTruoc = useCallback((t: Tiem) => { if (daTai.current.has(t.href)) return; daTai.current.add(t.href); router.prefetch(t.href, { kind: PrefetchKind.FULL }); const a = ANH_TRONG[t.code]; if (a) { const i = new Image(); i.src = a; void i.decode().catch(() => undefined); } const q = san.current?.closest<HTMLElement>('[data-may-quay]'); if (q) q.style.willChange = 'transform'; /* giữ cỡ vẽ hiện tại lúc phóng: không phải vẽ lại cả phố ở cỡ lớn */ ['vao-1', 'vao-2', 'vao-3'].forEach(napTruoc); napTruoc(`cua-${t.code}`); }, [router]);
   const vao = useCallback((e: MouseEvent<HTMLAnchorElement>, t: Tiem) => {
     if (!nenDien(e.nativeEvent, window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return; const o = san.current?.querySelector<HTMLElement>(`[data-tiem="${t.code}"]`); if (o) setRongTiem(o.clientWidth);
     roi(); const lanDau = !dangMo.current; if (tay.current?.vaoCua(t.code, () => router.push(t.href))) { e.preventDefault(); if (lanDau) noi('vao', false, `cua-${t.code}`); }
@@ -199,7 +199,7 @@ function CuaTiem({ t, c, nn, laTiep, hieuUng, re, mo, onRe, onRoi, onCham, onVao
           <span className={s.bien} data-tranh-mua>
             <b>{t.ten[nn]}</b><small>{t.code === 'zh' && <i lang="zh" aria-hidden>百字柜</i>}{t.toi}</small>
           </span>
-          <span className={s.bang} data-tranh-mua>
+          <span className={s.bang} data-viec="giay" data-tranh-mua>
             <span>{t.bai === null ? '\u00a0' : c.daHoc(t.bai)}</span>
             {t.due > 0 && <strong>{c.canOn(t.due)}</strong>}
           </span>

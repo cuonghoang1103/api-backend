@@ -17,7 +17,7 @@ export function DanhSach({ tiem, c, nn }: { tiem: Tiem[]; c: ChuNN; nn: 'vi' | '
   return (
     <div className={s.cot}>
       {tiem.map((t) => (
-        <section key={t.code} aria-labelledby={`ds-${t.code}`} data-gap={!mo.includes(t.code) || undefined}>
+        <section key={t.code} data-tieng={t.code} aria-labelledby={`ds-${t.code}`} data-gap={!mo.includes(t.code) || undefined}>
           <h3 id={`ds-${t.code}`}>
             <span className={s.rong}>{t.ten[nn]}</span>
             <button type="button" className={s.hep} aria-expanded={mo.includes(t.code)} onClick={() => setMo((x) => (x.includes(t.code) ? x.filter((y) => y !== t.code) : [...x, t.code]))}>{t.ten[nn]}</button>

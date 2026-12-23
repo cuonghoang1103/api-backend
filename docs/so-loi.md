@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Code Lab Python 6.5 — lời giải mẫu nhận `nan` là cân nặng hợp lệ (PYTHONNAN2312)
+- **Triệu chứng:** `main.py nan` in 15000 và thoát mã 0, `main.py inf` văng `OverflowError`; đề đòi mã 2 khi cân nặng không phải số.
+- **Nguyên nhân:** `nguon/py-6-5-cli.mjs`: `float("nan") <= 0` là sai và `max(0, nan)` ra 0; bộ chấm không có ca `nan`, nên lời giải và bài đúng mẫu cùng sai mà vẫn đạt.
+- **Cách sửa:** `math.isfinite(value) and value > 0`, hai ca ẩn `nan`, `inf`, hai bài sai mẫu tương ứng; bài 7.3 đưa `nan`, `inf` vào dãy giá trị khó chịu.
+- **Ảnh hưởng:** chưa lên production.
+- **Bài học:** viết điều kiện theo thứ được chấp nhận (`hữu hạn và > 0`), không theo thứ bị từ chối; hàm nào nhận `float(chữ)` cũng phải thử `nan` và `inf`.
+
 ### 23/12/2026 — Khoá Python Chương 6 — lệnh vá gấp tự mất tác dụng, wheel tưởng là vô hại, nhật ký hỏng sau lần sập (PYTHONCH62312)
 - **Triệu chứng:** thêm `exclude-newer = "7 days"` sau `uv add` thì uv báo `No solution found`; `--exclude-newer-package` trên dòng lệnh làm `uv sync --locked` lỗi rồi lần `uv lock` sau hạ về bản còn lỗ hổng; bài 6.7 và quiz nói mã trong wheel chỉ chạy lúc import; lời giải Code Lab 5.3 dính sự kiện mới vào nửa dòng cũ.
 - **Nguyên nhân:** `s06c-dong-goi.mjs`, `s06d-lab-quiz.mjs`, `nguon/py-5-3-file-json.mjs`: mỗi khối chạy riêng nên không thấy thứ tự của cả chương; lệnh vá gấp viết theo tài liệu mà chưa chạy bước kế tiếp; bộ chấm nhật ký chỉ thử đọc sau lần sập, chưa thử ghi tiếp.

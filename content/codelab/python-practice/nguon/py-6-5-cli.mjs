@@ -2,12 +2,13 @@
 import { ct, modun } from './_py.mjs';
 
 const PHI = `import argparse
+import math
 import sys
 
 
 def positive(text):
     value = float(text)
-    if value <= 0:
+    if not (math.isfinite(value) and value > 0):
         raise argparse.ArgumentTypeError(f"must be above 0, got {text}")
     return value
 
@@ -39,14 +40,14 @@ weight = float(sys.argv[1])
 print(15000 + (weight - 2) * 5000)
 `,
   giai: PHI,
-  ca: [[{ doiSo: ['3.5', '--zone', 'outer', '-n', '2', '--express'], mong: '105000\n' }, ['all options', 'đủ mọi tuỳ chọn']], [{ doiSo: ['1'], mong: '15000\n' }, ['below 2 kg nothing is added or taken away', 'dưới 2 kg thì không cộng cũng không trừ']], [{ doiSo: ['heavy'], maThoat: 2 }, ['not a number', 'không phải số']], [{ doiSo: ['3', '--zone', 'moon'], maThoat: 2 }, ['an unknown zone', 'vùng lạ']], [{ doiSo: ['--count', '3', '2.1'] }, ['option first, and a part of a kg', 'tuỳ chọn đứng trước, và kg lẻ']], [{ doiSo: ['0'], maThoat: 2 }, ['zero kg', 'không kg']], [{ doiSo: [], maThoat: 2 }, ['no weight', 'không ghi cân nặng']]],
-  an: 3,
+  ca: [[{ doiSo: ['3.5', '--zone', 'outer', '-n', '2', '--express'], mong: '105000\n' }, ['all options', 'đủ mọi tuỳ chọn']], [{ doiSo: ['1'], mong: '15000\n' }, ['below 2 kg nothing is added or taken away', 'dưới 2 kg thì không cộng cũng không trừ']], [{ doiSo: ['heavy'], maThoat: 2 }, ['not a number', 'không phải số']], [{ doiSo: ['3', '--zone', 'moon'], maThoat: 2 }, ['an unknown zone', 'vùng lạ']], [{ doiSo: ['--count', '3', '2.1'] }, ['option first, and a part of a kg', 'tuỳ chọn đứng trước, và kg lẻ']], [{ doiSo: ['0'], maThoat: 2 }, ['zero kg', 'không kg']], [{ doiSo: [], maThoat: 2 }, ['no weight', 'không ghi cân nặng']], [{ doiSo: ['nan'], maThoat: 2 }, ['nan: float accepts the word “not a number”', 'nan: float chấp nhận cả chữ “không phải số”']], [{ doiSo: ['inf'], maThoat: 2 }, ['inf: infinitely heavy', 'inf: nặng vô hạn']]],
+  an: 5,
   goiY: [['`type=` accepts your own function; `argparse.ArgumentTypeError("…")` becomes a clean message with exit code 2.', '`type=` nhận hàm của bạn; `argparse.ArgumentTypeError("…")` thành lời báo gọn gàng kèm mã thoát 2.'], ['`action="store_true"` for `--express`.', 'Dùng `action="store_true"` cho `--express`.']],
-  loi: [['`type=bool`: `--express False` would be true.', '`type=bool`: gõ `--express False` lại thành đúng.'], ['A discount for light parcels, because `weight - 2` is negative.', 'Kiện nhẹ lại được giảm giá, vì `weight - 2` ra số âm.']],
+  loi: [['`if value <= 0`: `float("nan")` is accepted, because every comparison with nan is false. Ask `math.isfinite(value)`, too.', '`if value <= 0`: `float("nan")` lọt qua, vì so sánh nào với nan cũng ra sai. Hãy hỏi thêm `math.isfinite(value)`.'], ['`type=bool`: `--express False` would be true.', '`type=bool`: gõ `--express False` lại thành đúng.'], ['A discount for light parcels, because `weight - 2` is negative.', 'Kiện nhẹ lại được giảm giá, vì `weight - 2` ra số âm.']],
   gt: ['argparse takes over the reading, the checking and the help text; your code only calculates. Wrong calls end with 2, before anything is calculated.', 'argparse lo việc đọc, kiểm và viết phần trợ giúp; mã của bạn chỉ còn tính toán. Gọi sai thì thoát với mã 2 trước khi tính bất cứ gì.'],
   kn: ['argparse', 'exit code'],
-  sai: [['giảm giá kiện nhẹ', PHI.replace('max(0, args.weight - 2)', '(args.weight - 2)')], ['cho 0 kg', PHI.replace('value <= 0', 'value < 0')], ['quên số kiện ở phần hoả tốc', PHI.replace('    if args.express:\n        price += 20000\n    print(price * args.count)', '    price *= args.count\n    if args.express:\n        price += 20000\n    print(price)')], ['không choices', PHI.replace(', choices=["inner", "outer"]', '')], ['cắt kg lẻ', PHI.replace('round(max(0, args.weight - 2) * 5000)', 'int(max(0, args.weight - 2)) * 5000')], ['float ra ngoài', PHI.replace('type=positive', 'type=float')]],
-  dung: [['parser.error', `import argparse\n\np = argparse.ArgumentParser()\np.add_argument("weight", type=float)\np.add_argument("--zone", default="inner")\np.add_argument("--count", "-n", type=int, default=1)\np.add_argument("--express", action=argparse.BooleanOptionalAction, default=False)\na = p.parse_args()\nbase = {"inner": 15000, "outer": 25000}\nif a.weight <= 0:\n    p.error("weight must be above 0")\nif a.zone not in base:\n    p.error("unknown zone")\nextra = int(round((a.weight - 2) * 5000)) if a.weight > 2 else 0\nprint((base[a.zone] + extra + 20000 * a.express) * a.count)\n`]],
+  sai: [['giảm giá kiện nhẹ', PHI.replace('max(0, args.weight - 2)', '(args.weight - 2)')], ['cho 0 kg', PHI.replace('value > 0', 'value >= 0')], ['quên số kiện ở phần hoả tốc', PHI.replace('    if args.express:\n        price += 20000\n    print(price * args.count)', '    price *= args.count\n    if args.express:\n        price += 20000\n    print(price)')], ['không choices', PHI.replace(', choices=["inner", "outer"]', '')], ['cắt kg lẻ', PHI.replace('round(max(0, args.weight - 2) * 5000)', 'int(max(0, args.weight - 2)) * 5000')], ['float ra ngoài', PHI.replace('type=positive', 'type=float')], ['nhận nan', PHI.replace('not (math.isfinite(value) and value > 0)', 'value <= 0 or value == math.inf')], ['nhận inf', PHI.replace('not (math.isfinite(value) and value > 0)', 'not value > 0')]],
+  dung: [['parser.error', `import argparse\n\np = argparse.ArgumentParser()\np.add_argument("weight", type=float)\np.add_argument("--zone", default="inner")\np.add_argument("--count", "-n", type=int, default=1)\np.add_argument("--express", action=argparse.BooleanOptionalAction, default=False)\na = p.parse_args()\nbase = {"inner": 15000, "outer": 25000}\nif not 0 < a.weight < 100000:\n    p.error("weight must be above 0")\nif a.zone not in base:\n    p.error("unknown zone")\nextra = int(round((a.weight - 2) * 5000)) if a.weight > 2 else 0\nprint((base[a.zone] + extra + 20000 * a.express) * a.count)\n`]],
 });
 
 const CC = `import argparse

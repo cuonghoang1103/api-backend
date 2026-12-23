@@ -54,7 +54,7 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "import argparse\nimport sys\n\n\ndef positive(text):\n    value = float(text)\n    if value <= 0:\n        raise argparse.ArgumentTypeError(f\"must be above 0, got {text}\")\n    return value\n\n\ndef main():\n    parser = argparse.ArgumentParser(prog=\"fees\")\n    parser.add_argument(\"weight\", type=positive)\n    parser.add_argument(\"--zone\", choices=[\"inner\", \"outer\"], default=\"inner\")\n    parser.add_argument(\"-n\", \"--count\", type=int, default=1)\n    parser.add_argument(\"--express\", action=\"store_true\")\n    args = parser.parse_args()\n    price = 15000 if args.zone == \"inner\" else 25000\n    price += round(max(0, args.weight - 2) * 5000)\n    if args.express:\n        price += 20000\n    print(price * args.count)\n    return 0\n\n\nsys.exit(main())\n"
+          "code": "import argparse\nimport math\nimport sys\n\n\ndef positive(text):\n    value = float(text)\n    if not (math.isfinite(value) and value > 0):\n        raise argparse.ArgumentTypeError(f\"must be above 0, got {text}\")\n    return value\n\n\ndef main():\n    parser = argparse.ArgumentParser(prog=\"fees\")\n    parser.add_argument(\"weight\", type=positive)\n    parser.add_argument(\"--zone\", choices=[\"inner\", \"outer\"], default=\"inner\")\n    parser.add_argument(\"-n\", \"--count\", type=int, default=1)\n    parser.add_argument(\"--express\", action=\"store_true\")\n    args = parser.parse_args()\n    price = 15000 if args.zone == \"inner\" else 25000\n    price += round(max(0, args.weight - 2) * 5000)\n    if args.express:\n        price += 20000\n    print(price * args.count)\n    return 0\n\n\nsys.exit(main())\n"
         }
       ],
       "solutionExplanationHtml": "<p>argparse takes over the reading, the checking and the help text; your code only calculates. Wrong calls end with 2, before anything is calculated.</p>",
@@ -156,12 +156,41 @@
             "maThoat": 2,
             "an": true,
             "mongDoi": ""
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "nan: float accepts the word “not a number”",
+              "vi": "nan: float chấp nhận cả chữ “không phải số”"
+            },
+            "doiSo": [
+              "nan"
+            ],
+            "maThoat": 2,
+            "an": true,
+            "mongDoi": ""
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "inf: infinitely heavy",
+              "vi": "inf: nặng vô hạn"
+            },
+            "doiSo": [
+              "inf"
+            ],
+            "maThoat": 2,
+            "an": true,
+            "mongDoi": ""
           }
         ]
       },
       "gradeKind": "py",
       "kind": "practice",
       "mistakesJson": [
+        {
+          "loi": "<code>if value &lt;= 0</code>: <code>float(\"nan\")</code> is accepted, because every comparison with nan is false. Ask <code>math.isfinite(value)</code>, too.|||<code>if value &lt;= 0</code>: <code>float(\"nan\")</code> lọt qua, vì so sánh nào với nan cũng ra sai. Hãy hỏi thêm <code>math.isfinite(value)</code>."
+        },
         {
           "loi": "<code>type=bool</code>: <code>--express False</code> would be true.|||<code>type=bool</code>: gõ <code>--express False</code> lại thành đúng."
         },

@@ -8,10 +8,10 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import {
-  chonNguonPhuDe, chuanTrack, chuCau, docDoanHoi, docPhan, dungKhoiPhuDe, khoaCacheDoan, khoaCacheTheoTrack, laTrackRieng,
+  chonNguonPhuDe, chuanTrack, chuCau, docDoanHoi, docPhan, dungKhoiPhuDe, laTrackRieng,
   rutGonPhuDe,
 } from './phuDeRieng.js';
-import { cacheKeyHopLe, themPhongVideoRieng } from '../courseTutor.service.js';
+import { themPhongVideoRieng } from '../courseTutor.service.js';
 
 const rieng = { videoUrl: 'https://media/x-1.mp4', cues: [] as unknown[] };
 const yt = { cues: [] as unknown[] };
@@ -45,13 +45,6 @@ test('YT / không truyền track ⇒ phụ đề YouTube như cũ, bỏ qua ph�
   assert.equal(chonNguonPhuDe('YT', rieng, 'https://media/x-1.mp4', yt)?.loai, 'youtube');
   assert.equal(chonNguonPhuDe(undefined, rieng, 'https://media/x-1.mp4', yt)?.loai, 'youtube');
   assert.equal(chonNguonPhuDe(undefined, rieng, 'x', null), null);
-});
-
-test('khoá cache chip tách theo track video riêng, YouTube giữ nguyên', () => {
-  assert.equal(khoaCacheTheoTrack('video_tomtat', 'VI', true), 'video_tomtat@vi');
-  assert.equal(khoaCacheTheoTrack('video_tomtat', 'YT', true), 'video_tomtat');
-  assert.equal(khoaCacheTheoTrack('video_tomtat', undefined, true), 'video_tomtat');
-  assert.equal(khoaCacheTheoTrack('start', 'VI', false), 'start', 'ngoài phòng video không đổi khoá');
 });
 
 test('chuCau đọc cả {t,en} lẫn {t,vi}', () => {
@@ -121,13 +114,4 @@ test('rutGonPhuDe: video dài vẫn PHỦ TỚI CUỐI (giữ 1/k câu), không 
   assert.ok(buoc > 1);
   assert.match(text, new RegExp(`\\[${Math.floor(899 / buoc) * buoc}:00\\]`), 'còn câu gần cuối video');
   assert.deepEqual(rutGonPhuDe(['a', 'b'], 100), { text: 'a\nb', buoc: 1 });
-});
-
-test('cacheKeyHopLe: khoá theo đoạn phải KHỚP mốc của đoạn — lệch thì bỏ cache', () => {
-  const doan = { tu: 200, den: 320 };
-  assert.equal(cacheKeyHopLe({ cacheKey: khoaCacheDoan('pgt', doan), doan }), 'pgt@200-320');
-  assert.equal(cacheKeyHopLe({ cacheKey: 'pgt@0-60', doan }), undefined);
-  assert.equal(cacheKeyHopLe({ cacheKey: 'start', doan }), undefined, 'chip của bài không dùng cho câu hỏi theo đoạn');
-  assert.equal(cacheKeyHopLe({ cacheKey: 'start' }), 'start');
-  assert.equal(cacheKeyHopLe({ cacheKey: 'pgt@200-320' }), undefined, 'khoá đoạn mà không có đoạn ⇒ bỏ');
 });

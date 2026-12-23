@@ -10568,7 +10568,7 @@ const L_cs4_2 = {
 </table>`),
     walkHead('cs4', 13, 25),
     walk('cs4', [
-      [13, 'MVCC trong PostgreSQL: xmin, xmax, ctid',
+      [13, ['MVCC in PostgreSQL: xmin, xmax, ctid', 'MVCC trong PostgreSQL: xmin, xmax, ctid'],
         `<p class="y-chinh">🎯 In PostgreSQL an UPDATE never changes a row in place: it stamps the old version with xmax and inserts a new version with xmin — both live in the same page until VACUUM.</p>
 <p>Every row version carries two hidden transaction IDs: <code>xmin</code> (who created it) and <code>xmax</code> (who deleted or replaced it; 0 = still alive), plus <code>ctid</code>, its address (page, line pointer). A is mid-UPDATE; we look straight into page 0 with <code>pageinspect</code> and ask A and B what they see:</p>
 <pre><code class="language-sql">CALL chay('A', 'BEGIN');
@@ -18408,7 +18408,7 @@ UPDATE 1</div>
 </tbody>
 </table>
 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-3-1-khoa-chinh">PostgreSQL 3.1 — khoá chính</a>.</div>`],
-      [5, 'IDENTITY, SEQUENCE hay UUID',
+      [5, ['IDENTITY, SEQUENCE or UUID', 'IDENTITY, SEQUENCE hay UUID'],
         `<p class="y-chinh">🎯 Surrogate keys come from a per-table counter (IDENTITY), a shared counter (SEQUENCE) or a UUID; counters never give numbers back, so gaps are normal.</p>
 <pre><code class="language-sql">INSERT INTO dbo.khach_hang (ho_ten) VALUES (N'An'), (N'Bình');
 BEGIN TRAN;
@@ -18617,7 +18617,7 @@ INSERT 0 1</div>
 <pre><code class="language-sql">INSERT INTO khach_hang (id, ho_ten) VALUES (99, 'Em');   -- ALWAYS từ chối id tự gõ</code></pre>
 <div class="out"><b>ERROR:  cannot insert a non-DEFAULT value into column "id"</b></div>
 Bài liên quan: <a href="/courses/postgresql/learn?lessonSlug=postgresql-2-4-uuid-enum-array-jsonb">PostgreSQL 2.4 — UUID, enum, mảng, JSONB</a>.</div>`],
-      [6, 'UUID v4 hay v7',
+      [6, ['UUID v4 or v7', 'UUID v4 hay v7'],
         `<p class="y-chinh">🎯 A random UUID (v4) lands in the middle of the B+tree and splits pages all the time; a time-ordered UUID (v7) lands at the end like an identity — except on SQL Server, which sorts <code>uniqueidentifier</code> by its last bytes first.</p>
 <p>UUID v4 is 122 random bits. UUID v7 (RFC 9562, 2024) starts with a 48-bit Unix timestamp in milliseconds, then random bits, so ids created later sort later. ULID is a community format with the same idea, written as 26 characters. The script inserts 20,000 rows one at a time into four tables that differ only in the key (the "random" parts are MD5 hashes of a counter so every run is identical):</p>
 <pre><code class="language-sql">SELECT t.name AS bang, s.page_count AS so_trang_la,

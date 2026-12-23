@@ -717,7 +717,7 @@ const c1quiz = quiz('vcm202-quiz-1', 'Quiz — Chapter 1 (buổi 1-6)|||Quiz —
 const k21 = doc('vcm202-2-1-assignment1-brief', '2.1 — Assignment 1: Drawing brief (khung)|||2.1 — Bài tập 1: Đề bài vẽ để truyền đạt (khung)',
   'Buổi 7-9, CLO1/CLO2, Assignment 1 (10%). Khung.',
   [[
-    `<span class="eyebrow">VCM202 · Chapter 2 · Lesson 2.1 · Sessions 7-9 · CLO1, CLO2 · Khung</span>
+    `<span class="eyebrow">VCM202 · Chapter 2 · Lesson 2.1 · Sessions 7-9 · CLO1, CLO2 · Outline</span>
 <h2>Assignment 1 — Drawing as a means of communication</h2>
 <ul>
 <li><strong>Sessions:</strong> 7-9 (sessions 8-9 repeat session 7 word for word — work in class).</li>
@@ -744,7 +744,7 @@ const k21 = doc('vcm202-2-1-assignment1-brief', '2.1 — Assignment 1: Drawing b
 const k22 = doc('vcm202-2-2-assignment1-tiep-cham', '2.2 — Assignment 1: Continue & Grading (khung)|||2.2 — Bài tập 1: Tiếp tục & Chấm điểm (khung)',
   'Buổi 10-12, CLO1/CLO2, Assignment 1 (10%). Khung.',
   [[
-    `<span class="eyebrow">VCM202 · Chapter 2 · Lesson 2.2 · Sessions 10-12 · CLO1, CLO2 · Khung</span>
+    `<span class="eyebrow">VCM202 · Chapter 2 · Lesson 2.2 · Sessions 10-12 · CLO1, CLO2 · Outline</span>
 <h2>Assignment 1 — Continue &amp; Grading</h2>
 <ul>
 <li><strong>Sessions:</strong> 10-12.</li>
@@ -769,7 +769,7 @@ const k22 = doc('vcm202-2-2-assignment1-tiep-cham', '2.2 — Assignment 1: Conti
 const k31 = doc('vcm202-5-1-color', '3.1 — Getting attention: Contrast, figure-ground & colour (khung)|||3.1 — Gây chú ý: Tương phản, hình-nền & màu sắc (khung)',
   'Buổi 13-14, CLO3. Khung.',
   [[
-    `<span class="eyebrow">VCM202 · Chapter 3 · Lesson 3.1 · Sessions 13-14 · CLO3 · Khung</span>
+    `<span class="eyebrow">VCM202 · Chapter 3 · Lesson 3.1 · Sessions 13-14 · CLO3 · Outline</span>
 <h2>Getting attention — Contrast, figure-ground &amp; colour; scale, layering, symmetry</h2>
 <ul>
 <li><strong>Sessions:</strong> 13-14.</li>
@@ -792,7 +792,7 @@ const k31 = doc('vcm202-5-1-color', '3.1 — Getting attention: Contrast, figure
 const k32 = doc('vcm202-3-2-gay-chu-y-pattern-nhip-dieu', '3.2 — Getting attention: Pattern, sequence, rhythm & motion (khung)|||3.2 — Gây chú ý: Hoa văn, chuỗi, nhịp điệu & chuyển động (khung)',
   'Buổi 15, CLO3. Khung — lưu ý đánh số mục bắt đầu từ 7 trong bản gốc FLM.',
   [[
-    `<span class="eyebrow">VCM202 · Chapter 3 · Lesson 3.2 · Session 15 · CLO3 · Khung</span>
+    `<span class="eyebrow">VCM202 · Chapter 3 · Lesson 3.2 · Session 15 · CLO3 · Outline</span>
 <h2>Getting attention — Pattern, series/sequences, rhythm &amp; motion</h2>
 <ul>
 <li><strong>Sessions:</strong> 15.</li>
@@ -817,7 +817,7 @@ const k32 = doc('vcm202-3-2-gay-chu-y-pattern-nhip-dieu', '3.2 — Getting atten
 const k41 = doc('vcm202-4-1-assignment2-brief', '4.1 — Assignment 2: Composition brief (khung)|||4.1 — Bài tập 2: Đề bài bố cục (khung)',
   'Buổi 16-18, CLO2/CLO3, Assignment 2 (15%). Khung.',
   [[
-    `<span class="eyebrow">VCM202 · Chapter 4 · Lesson 4.1 · Sessions 16-18 · CLO2, CLO3 · Khung</span>
+    `<span class="eyebrow">VCM202 · Chapter 4 · Lesson 4.1 · Sessions 16-18 · CLO2, CLO3 · Outline</span>
 <h2>Assignment 2 — Composition</h2>
 <ul>
 <li><strong>Sessions:</strong> 16-18 (sessions 17-18 repeat session 16 word for word — work in class).</li>
@@ -844,7 +844,7 @@ const k41 = doc('vcm202-4-1-assignment2-brief', '4.1 — Assignment 2: Compositi
 const k42 = doc('vcm202-4-2-assignment2-tiep-cham', '4.2 — Assignment 2: Continue, AI/digital tools & Grading (khung)|||4.2 — Bài tập 2: Tiếp tục, công cụ AI/số & Chấm điểm (khung)',
   'Buổi 19-21, CLO2/CLO3, Assignment 2 (15%). Khung.',
   [[
-    `<span class="eyebrow">VCM202 · Chapter 4 · Lesson 4.2 · Sessions 19-21 · CLO2, CLO3 · Khung</span>
+    `<span class="eyebrow">VCM202 · Chapter 4 · Lesson 4.2 · Sessions 19-21 · CLO2, CLO3 · Outline</span>
 <h2>Assignment 2 — Continue, developing with AI/digital tools &amp; Grading</h2>
 <ul>
 <li><strong>Sessions:</strong> 19-21.</li>
@@ -869,7 +869,7 @@ const k42 = doc('vcm202-4-2-assignment2-tiep-cham', '4.2 — Assignment 2: Conti
 const k51 = doc('vcm202-4-1-gestalt', '5.1 — Orienting for use & interpretation (khung)|||5.1 — Định hướng sử dụng & diễn giải (khung)',
   'Buổi 22-23, CLO3/CLO4. Khung — lưu ý đánh số mục bị nhảy/trùng trong bản gốc FLM.',
   [[
-    `<span class="eyebrow">VCM202 · Chapter 5 · Lesson 5.1 · Sessions 22-23 · CLO3, CLO4 · Khung</span>
+    `<span class="eyebrow">VCM202 · Chapter 5 · Lesson 5.1 · Sessions 22-23 · CLO3, CLO4 · Outline</span>
 <h2>Orienting for use and interpretation</h2>
 <ul>
 <li><strong>Sessions:</strong> 22-23.</li>
@@ -894,7 +894,7 @@ const k51 = doc('vcm202-4-1-gestalt', '5.1 — Orienting for use & interpretatio
 const k61 = doc('vcm202-6-1-assignment3-brief', '6.1 — Assignment 3: Collage brief & research (khung)|||6.1 — Bài tập 3: Đề bài Collage & nghiên cứu (khung)',
   'Buổi 24-26, CLO3/CLO4, Assignment 3 (15%). Khung.',
   [[
-    `<span class="eyebrow">VCM202 · Chapter 6 · Lesson 6.1 · Sessions 24-26 · CLO3, CLO4 · Khung</span>
+    `<span class="eyebrow">VCM202 · Chapter 6 · Lesson 6.1 · Sessions 24-26 · CLO3, CLO4 · Outline</span>
 <h2>Assignment 3 — Collage</h2>
 <ul>
 <li><strong>Sessions:</strong> 24-26 (sessions 25-26 repeat session 24 word for word — work in class).</li>
@@ -921,7 +921,7 @@ const k61 = doc('vcm202-6-1-assignment3-brief', '6.1 — Assignment 3: Collage b
 const k62 = doc('vcm202-6-2-assignment3-tiep', '6.2 — Assignment 3: Continue (khung)|||6.2 — Bài tập 3: Tiếp tục (khung)',
   'Buổi 27-29, CLO2/CLO4, Assignment 3 (15%). Khung.',
   [[
-    `<span class="eyebrow">VCM202 · Chapter 6 · Lesson 6.2 · Sessions 27-29 · CLO2, CLO4 · Khung</span>
+    `<span class="eyebrow">VCM202 · Chapter 6 · Lesson 6.2 · Sessions 27-29 · CLO2, CLO4 · Outline</span>
 <h2>Assignment 3 — Collage (Continue)</h2>
 <ul>
 <li><strong>Sessions:</strong> 27-29.</li>
@@ -946,7 +946,7 @@ const k62 = doc('vcm202-6-2-assignment3-tiep', '6.2 — Assignment 3: Continue (
 const k63 = doc('vcm202-6-3-assignment3-cham', '6.3 — Assignment 3: Grading (khung)|||6.3 — Bài tập 3: Chấm điểm (khung)',
   'Buổi 30, CLO2/CLO4, Assignment 3 (15%). Khung.',
   [[
-    `<span class="eyebrow">VCM202 · Chapter 6 · Lesson 6.3 · Session 30 · CLO2, CLO4 · Khung</span>
+    `<span class="eyebrow">VCM202 · Chapter 6 · Lesson 6.3 · Session 30 · CLO2, CLO4 · Outline</span>
 <h2>Assignment 3 — Grading and Evaluating</h2>
 <ul>
 <li><strong>Sessions:</strong> 30.</li>
@@ -969,7 +969,7 @@ const k63 = doc('vcm202-6-3-assignment3-cham', '6.3 — Assignment 3: Grading (k
 const k71 = doc('vcm202-7-1-semiotics', '7.1 — Interacting, interpreting & experiencing: semiotics (khung)|||7.1 — Tương tác, diễn giải & trải nghiệm: ký hiệu học (khung)',
   'Buổi 31-32, CLO3/CLO4. Khung — lưu ý đánh số mục bị nhảy trong bản gốc FLM.',
   [[
-    `<span class="eyebrow">VCM202 · Chapter 7 · Lesson 7.1 · Sessions 31-32 · CLO3, CLO4 · Khung</span>
+    `<span class="eyebrow">VCM202 · Chapter 7 · Lesson 7.1 · Sessions 31-32 · CLO3, CLO4 · Outline</span>
 <h2>Interacting, interpreting and experiencing</h2>
 <ul>
 <li><strong>Sessions:</strong> 31-32.</li>
@@ -994,7 +994,7 @@ const k71 = doc('vcm202-7-1-semiotics', '7.1 — Interacting, interpreting & exp
 const k81 = doc('vcm202-8-1-assignment4-brief', '8.1 — Assignment 4: Multiple frame story brief (khung)|||8.1 — Bài tập 4: Đề bài Truyện nhiều khung hình (khung)',
   'Buổi 33-35, CLO2/CLO3/CLO4, Assignment 4 (20%). Khung.',
   [[
-    `<span class="eyebrow">VCM202 · Chapter 8 · Lesson 8.1 · Sessions 33-35 · CLO2, CLO3, CLO4 · Khung</span>
+    `<span class="eyebrow">VCM202 · Chapter 8 · Lesson 8.1 · Sessions 33-35 · CLO2, CLO3, CLO4 · Outline</span>
 <h2>Assignment 4 — Multiple frame story</h2>
 <ul>
 <li><strong>Sessions:</strong> 33-35 (sessions 34-35 repeat session 33 word for word — work in class).</li>
@@ -1021,7 +1021,7 @@ const k81 = doc('vcm202-8-1-assignment4-brief', '8.1 — Assignment 4: Multiple 
 const k82 = doc('vcm202-8-2-assignment4-tiep', '8.2 — Assignment 4: Continue — group work (khung)|||8.2 — Bài tập 4: Tiếp tục — làm việc nhóm (khung)',
   'Buổi 36-44, CLO2/CLO3/CLO4, Assignment 4 (20%). Khung.',
   [[
-    `<span class="eyebrow">VCM202 · Chapter 8 · Lesson 8.2 · Sessions 36-44 · CLO2, CLO3, CLO4 · Khung</span>
+    `<span class="eyebrow">VCM202 · Chapter 8 · Lesson 8.2 · Sessions 36-44 · CLO2, CLO3, CLO4 · Outline</span>
 <h2>Assignment 4 — Continue (group studio time)</h2>
 <ul>
 <li><strong>Sessions:</strong> 36-44 — 9 sessions in a row; FLM writes "ASSIGNMENT 4. MULTIPLE FRAME STORY (Continue)" word for word for every one of them.</li>
@@ -1044,7 +1044,7 @@ const k82 = doc('vcm202-8-2-assignment4-tiep', '8.2 — Assignment 4: Continue �
 const k83 = doc('vcm202-8-3-assignment4-cham', '8.3 — Assignment 4: Grading (khung)|||8.3 — Bài tập 4: Chấm điểm (khung)',
   'Buổi 45, CLO2/CLO3/CLO4, Assignment 4 (20%). Khung.',
   [[
-    `<span class="eyebrow">VCM202 · Chapter 8 · Lesson 8.3 · Session 45 · CLO2, CLO3, CLO4 · Khung</span>
+    `<span class="eyebrow">VCM202 · Chapter 8 · Lesson 8.3 · Session 45 · CLO2, CLO3, CLO4 · Outline</span>
 <h2>Assignment 4 — Grading and Evaluating</h2>
 <ul>
 <li><strong>Sessions:</strong> 45.</li>
@@ -1067,7 +1067,7 @@ const k83 = doc('vcm202-8-3-assignment4-cham', '8.3 — Assignment 4: Grading (k
 const k91 = doc('vcm202-9-1-ghi-nho-mo-rong-nghia', '9.1 — Retaining & extending meaning (khung)|||9.1 — Ghi nhớ & mở rộng nghĩa (khung)',
   'Buổi 46-47, CLO5. Khung — lưu ý đánh số mục bị thiếu trong bản gốc FLM.',
   [[
-    `<span class="eyebrow">VCM202 · Chapter 9 · Lesson 9.1 · Sessions 46-47 · CLO5 · Khung</span>
+    `<span class="eyebrow">VCM202 · Chapter 9 · Lesson 9.1 · Sessions 46-47 · CLO5 · Outline</span>
 <h2>Retaining and extending meaning</h2>
 <ul>
 <li><strong>Sessions:</strong> 46-47.</li>
@@ -1092,7 +1092,7 @@ const k91 = doc('vcm202-9-1-ghi-nho-mo-rong-nghia', '9.1 — Retaining & extendi
 const k101 = doc('vcm202-8-1-applications', '10.1 — Assignment 5: Visual storytelling brief (khung)|||10.1 — Bài tập 5: Đề bài Kể chuyện bằng hình (khung)',
   'Buổi 48-50, CLO2/CLO4/CLO5, Assignment 5 (30%). Khung.',
   [[
-    `<span class="eyebrow">VCM202 · Chapter 10 · Lesson 10.1 · Sessions 48-50 · CLO2, CLO4, CLO5 · Khung</span>
+    `<span class="eyebrow">VCM202 · Chapter 10 · Lesson 10.1 · Sessions 48-50 · CLO2, CLO4, CLO5 · Outline</span>
 <h2>Assignment 5 — Visual storytelling</h2>
 <div class="callout danger"><span class="badge">⚠️ Biggest single grade</span> Assignment 5 alone is worth <strong>30%</strong> of the whole course — bigger than any other single item (see 0.2).</div>
 <ul>
@@ -1121,7 +1121,7 @@ const k101 = doc('vcm202-8-1-applications', '10.1 — Assignment 5: Visual story
 const k102 = doc('vcm202-10-2-assignment5-tiep', '10.2 — Assignment 5: Continue — group work (khung)|||10.2 — Bài tập 5: Tiếp tục — làm việc nhóm (khung)',
   'Buổi 51-59, CLO2/CLO4/CLO5, Assignment 5 (30%). Khung.',
   [[
-    `<span class="eyebrow">VCM202 · Chapter 10 · Lesson 10.2 · Sessions 51-59 · CLO2, CLO4, CLO5 · Khung</span>
+    `<span class="eyebrow">VCM202 · Chapter 10 · Lesson 10.2 · Sessions 51-59 · CLO2, CLO4, CLO5 · Outline</span>
 <h2>Assignment 5 — Continue (group studio time)</h2>
 <ul>
 <li><strong>Sessions:</strong> 51-59 — 9 sessions in a row; FLM gives the same Assignment 5 topic word for word for every one of them.</li>
@@ -1144,7 +1144,7 @@ const k102 = doc('vcm202-10-2-assignment5-tiep', '10.2 — Assignment 5: Continu
 const k103 = doc('vcm202-10-3-assignment5-cham', '10.3 — Assignment 5: Grading (khung)|||10.3 — Bài tập 5: Chấm điểm (khung)',
   'Buổi 60, CLO2/CLO4/CLO5, Assignment 5 (30%). Khung — buổi cuối cùng của môn.',
   [[
-    `<span class="eyebrow">VCM202 · Chapter 10 · Lesson 10.3 · Session 60 · CLO2, CLO4, CLO5 · Khung</span>
+    `<span class="eyebrow">VCM202 · Chapter 10 · Lesson 10.3 · Session 60 · CLO2, CLO4, CLO5 · Outline</span>
 <h2>Assignment 5 — Grading and Evaluating (final session)</h2>
 <ul>
 <li><strong>Sessions:</strong> 60 — the last session of the course.</li>

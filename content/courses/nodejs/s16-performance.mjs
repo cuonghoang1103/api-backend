@@ -932,7 +932,7 @@ keepAlive maxSockets:2 (quá chật)          46ms   10.814/giây</div>
 <p>All three do the same thing — run N processes behind one port — and differ in who supervises them:</p>
 
 <div class="lz-map">
-  <div class="lz-node"><span class="lz-t">cluster (trong code)</span><span class="lz-d">Nothing to install, but the parent process is a SINGLE POINT OF FAILURE and you have to write the worker-restart logic yourself</span></div>
+  <div class="lz-node"><span class="lz-t">cluster (in code)</span><span class="lz-d">Nothing to install, but the parent process is a SINGLE POINT OF FAILURE and you have to write the worker-restart logic yourself</span></div>
   <div class="lz-node"><span class="lz-t">PM2</span><span class="lz-d">Automatic restarts, zero-downtime reloads, logging. One more thing to operate, and it duplicates what Docker does</span></div>
   <div class="lz-node"><span class="lz-t">N container</span><span class="lz-d">1 process per container, replicated with Docker/Kubernetes. The healthiest option — the orchestrator handles restarts, health checks and rolling deploys</span></div>
 </div>

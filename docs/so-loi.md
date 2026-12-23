@@ -4631,3 +4631,24 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** luật dời vào `scripts/lib/ten-khoa.mjs`, cả hai cùng gọi; `scripts/ten-khoa.test.mjs` vào `npm test`.
 - **Ảnh hưởng:** chỉ là cảnh báo sai, dữ liệu không hỏng.
 - **Bài học:** bộ kiểm báo trước cho một bước khác thì phải dùng chung mã với bước đó.
+
+## 23/12/2026 — Dòng nguồn FLM ở vế tiếng Anh bị cụt, mất số buổi và tên chủ đề (ENCUT2312)
+- **Triệu chứng:** PFP191, EEI101, SDI101m, NWC204: vế EN chỉ còn "Source: FLM · Syllabus … of 21/08/2026", vế VI vẫn đủ. 157 dòng.
+- **Nguyên nhân:** `NGUON` đổi thành `'EN|||VI'` trong đợt dịch câu lặp, nhưng 122 chỗ nối thêm chữ phía sau; `ve()` coi phần nối là của vế VI.
+- **Cách sửa:** tách `NGUON_EN` / `NGUON_VI`. Đã so 469 dòng nguồn EN với VI: số và phần trích khớp hết. `scripts/hai-thu-tieng.test.mjs` (trong `npm test`) báo đỏ khi nối chữ vào hằng `EN|||VI`.
+- **Ảnh hưởng:** chưa lên web. Cần seed lại bốn môn.
+- **Bài học:** đổi một hằng sang dạng hai vế thì xem hết chỗ dùng nó; so vế VI không đổi chưa đủ, phải so EN với VI.
+
+## 23/12/2026 — Hỏi theo slide: sai ngôn ngữ và gia sư không nhận được phần giảng (SLIDENGU2312)
+- **Triệu chứng:** đọc VI mà danh sách slide hiện tên tiếng Anh (khoảng 2.100 slide), gia sư nhận đoạn giảng tiếng Anh; ngoài ra 22.952 trên 34.324 slide bị máy chủ từ chối mã bộ, gia sư trả lời mà không có phần giảng.
+- **Nguyên nhân:** `docSlide()` và `doanSlide()` lấy bản đứng trước, mà khối EN đứng trước; `docSlideHoi()` chỉ nhận chữ, số và `_.-` nên bỏ "⭐ CS1", "Chapter 2 · Processes"; biểu thức dò chú thích nhảy qua `</p>`.
+- **Cách sửa:** lọc khối của ngôn ngữ kia trước khi tìm (`frontend/src/lib/motNguBai.ts`, `boNgonNguKhac`), khối đang đọc không có slide thì đọc cả bài; mã bộ nhận một dòng tới 80 ký tự; nút "Hỏi slide này" theo ngôn ngữ giao diện.
+- **Ảnh hưởng:** cần deploy cả frontend lẫn backend. Không đổi dữ liệu.
+- **Bài học:** hai đầu cùng truyền một mã thì đo trên dữ liệu thật xem bao nhiêu mã qua được, đừng chỉ thử mã mẫu trong test.
+
+## 23/12/2026 — Cache gia sư trùng khoá giữa các slide, và tin khoá client tự khai (KHOACACHE2312)
+- **Triệu chứng:** hỏi slide 12 có thể nhận câu trả lời của slide 1; gửi một câu bất kỳ kèm `cacheKey` của chip là câu trả lời đó được phát cho mọi người học của bài.
+- **Nguyên nhân:** `khoaCacheSlide()` cắt 40 ký tự rồi `khoaCacheCoVanTay()` cắt còn 30, mã bộ dài làm mất số slide (128.156 trên 190.287 slide trùng khoá trong bài). Máy chủ dùng thẳng `cacheKey` của client, kể cả khi lượt hỏi có lịch sử, đề quiz hoặc tên slide do client đặt.
+- **Cách sửa:** `src/services/courseTutor.cauMau.ts` tự nhận câu mẫu và tự dựng khoá (băm mã bộ + số slide); slide phải có thật trong bài, đoạn video phải đúng một phần của mục lục; câu mẫu thì bỏ lịch sử, đề quiz, mốc xem do client gửi, tên slide và tên đoạn lấy từ dữ liệu. Không khớp thì vẫn trả lời, không đụng cache. Khoá dài được băm thay vì cắt.
+- **Ảnh hưởng:** không migration. Mọi câu trả lời đã lưu trước đó không được đọc lại vì không biết mục nào sạch; mỗi câu mẫu tốn lại một lượt gọi AI. App desktop cũ không gửi `slide` vẫn được nhận từ câu hỏi. Kiểm toàn kho: `scripts/kiem-khoa-slide.mts`.
+- **Bài học:** cache dùng chung thì khoá và mọi thứ đi vào prompt phải do máy chủ quyết định; vừa cột thì băm, đừng cắt.

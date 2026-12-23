@@ -7606,7 +7606,7 @@ const L_cs3_2 = {
 </table>`),
     walkHead('cs3', 14, 26),
     walk('cs3', [
-      [14, 'Pattern matching cho instanceof',
+      [14, ['Pattern matching for instanceof', 'Pattern matching cho instanceof'],
         `<p class="y-chinh">🎯 <code>o instanceof String s</code> (Java 16, JEP 394) tests the type, casts and declares a variable in one step; the variable exists only where the test is certainly true.</p>
 <pre class="trich"><code class="language-java">static String moTaCu(Object o) {                   // Java 8: test, then cast by hand
     if (o instanceof String) {
@@ -17708,7 +17708,7 @@ static String causeKept(String key) {
 <p>(3) <strong>Quá rộng</strong>: <code>catch (Exception e)</code> định dành cho "thiết bị bận" nhưng bắt luôn <code>NullPointerException</code> của một lỗi gõ ("osc-01" không có trong map) — một lỗi lập trình bị báo cho người dùng thành "bận". (4) <strong>try-with-resources</strong> đóng tài nguyên theo thứ tự ngược (B rồi A); khi thân khối ném và cả hai lần <code>close()</code> cũng ném, exception của thân là cái bạn bắt được, còn hai lỗi lúc đóng được gắn vào dạng <em>suppressed</em> (bị nén) — không mất gì, nếu bạn nhìn vào <code>getSuppressed()</code>.</p>
 <p class="meo">🧠 Ba luật phủ cả bốn: bắt kiểu <em>hẹp nhất</em> mà bạn thật sự xử lý được; không xử lý được thì ném lại kèm cause hoặc để nó lan lên; đừng bao giờ dùng exception thay cho một câu <code>if</code> trên luồng bình thường (kiểm <code>containsKey</code>, đừng chờ NPE).</p>
 <div class="pitfall">⚠️ <strong>Phòng thi PE (JDK 8)</strong>: try-with-resources có từ Java 7, nên dùng được trên JDK 8 — và là cách đúng để đóng <code>Scanner</code> hay file trong các câu đọc–ghi file (<a href="/courses/object-oriented-programming/learn?lessonSlug=pro192-on-ch9">9.2</a>).</div>`],
-      [13, 'Logger thay System.out: java.util.logging',
+      [13, ['A logger instead of System.out: java.util.logging', 'Logger thay System.out: java.util.logging'],
         `<p class="y-chinh">🎯 A logger gives every message a level, a source and a destination, and lets you change what is printed without touching the code; <code>java.util.logging</code> (JUL) is built into the JDK, so this runs with no library at all.</p>
 <pre class="trich"><code class="language-java">// One-time setup (in Spring Boot: application.yml does this)
 static Logger setup(Level level) {

@@ -65,10 +65,12 @@ function usePhimTatGiaSu(lessonId: number, bat: boolean, chu: ChuGiaSu) {
   }, [lessonId, bat, chu]);
 }
 
-export function CourseTutor({ lessonId, courseCode, courseTitle, lessonTitle, noiDungHtml, quizContext, autoAsk }: {
+export function CourseTutor({ lessonId, courseCode, courseTitle, lessonTitle, noiDungHtml, locale, quizContext, autoAsk }: {
   lessonId: number; courseCode?: string; courseTitle?: string; lessonTitle?: string;
   /** HTML của bài — để đọc ra danh sách slide. Không truyền thì mục hỏi-theo-slide ẩn. */
   noiDungHtml?: string;
+  /** Ngôn ngữ đang đọc bài — tên slide lấy ở đúng khối của ngôn ngữ đó. */
+  locale?: string;
   /** Có ⇒ chế độ hỏi trong quiz: gia sư biết đề+đáp án các câu, học viên chỉ gõ "câu N". */
   quizContext?: TutorQuizItem[];
   /** Câu hỏi bắn đi NGAY khi `key` đổi — dùng cho nút "Hỏi AI vì sao sai" ở từng câu quiz. */
@@ -104,7 +106,7 @@ export function CourseTutor({ lessonId, courseCode, courseTitle, lessonTitle, no
    */
   const datBai = useGiaSuBaiStore((s) => s.datBai);
   /* Đọc MỘT LẦN cho mỗi lần nội dung đổi — nội dung bài dài chục nghìn ký tự. */
-  const slides = useMemo(() => docSlide(noiDungHtml), [noiDungHtml]);
+  const slides = useMemo(() => docSlide(noiDungHtml, locale), [noiDungHtml, locale]);
   useEffect(() => {
     if (inQuiz) return undefined;
     datBai({

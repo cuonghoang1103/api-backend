@@ -3262,7 +3262,8 @@ router.post('/lessons/:id(\\d+)/ai/ask', authenticate, async (req, res: Response
       history: Array.isArray(req.body?.history) ? req.body.history : [],
       english: req.body?.english === true,
       ngonNguWeb: req.body?.ngonNguWeb === 'en' ? 'en' : 'vi',
-      cacheKey: typeof req.body?.cacheKey === 'string' ? req.body.cacheKey.slice(0, 40) : undefined,
+      // Chỉ để BÁO đây là câu mẫu; máy chủ tự đối chiếu câu hỏi và tự dựng khoá (`courseTutor.cauMau.ts`).
+      cacheKey: typeof req.body?.cacheKey === 'string' ? req.body.cacheKey.slice(0, 80) : undefined,
       // "Hỏi lại mới": bỏ qua ĐỌC cache nhưng vẫn GHI ĐÈ — đường duy nhất
       // sửa được một mục cache hỏng (xem TutorAskOpts.refresh).
       refresh: req.body?.refresh === true,
@@ -3317,7 +3318,8 @@ router.post('/lessons/:id(\\d+)/ai/ask-stream', authenticate, async (req, res) =
         history: Array.isArray(req.body?.history) ? req.body.history : [],
         english: req.body?.english === true,
         ngonNguWeb: req.body?.ngonNguWeb === 'en' ? 'en' : 'vi',
-        cacheKey: typeof req.body?.cacheKey === 'string' ? req.body.cacheKey.slice(0, 40) : undefined,
+        // Chỉ để BÁO đây là câu mẫu; máy chủ tự đối chiếu câu hỏi và tự dựng khoá (`courseTutor.cauMau.ts`).
+      cacheKey: typeof req.body?.cacheKey === 'string' ? req.body.cacheKey.slice(0, 80) : undefined,
         // "Hỏi lại mới": bỏ qua ĐỌC cache nhưng vẫn GHI ĐÈ — đường duy nhất
         // sửa được một mục cache hỏng (xem TutorAskOpts.refresh).
         refresh: req.body?.refresh === true,

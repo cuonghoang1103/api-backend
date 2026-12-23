@@ -18,8 +18,8 @@ test('cặp EN/VI: một thẻ ảnh, alt theo ngôn ngữ đang đọc, trướ
   assert.equal(CAP.match(/<img/g)?.length, 1);
   for (const h of [CAP, sanitizeHtml(CAP)]) {
     assert.equal(altAnhSlide(h, 'vi'), h);
-    assert.deepEqual(docSlide(h).map((s) => s.ten), ['Một "thùng" & hơn nữa']);
-    assert.deepEqual(docSlide(altAnhSlide(h, 'en')).map((s) => [s.bo, s.so, s.ten]), [['DK-00', 3, 'A "box" & more']]);
+    assert.deepEqual(docSlide(h, 'vi').map((s) => s.ten), ['Một "thùng" & hơn nữa']);
+    assert.deepEqual(docSlide(altAnhSlide(h, 'en'), 'en').map((s) => [s.bo, s.so, s.ten]), [['DK-00', 3, 'A "box" & more']]);
   }
 });
 
@@ -33,7 +33,7 @@ test('slide Academy (chú thích có <strong>mã bộ</strong>): hai khối div,
   assert.equal(cap.match(/<img/g)?.length, 1);
   for (const h of [cap, sanitizeHtml(cap)]) {
     assert.equal(altAnhSlide(h, 'vi'), h);
-    const vi = docSlide(h); const en = docSlide(altAnhSlide(h, 'en'));
+    const vi = docSlide(h, 'vi'); const en = docSlide(altAnhSlide(h, 'en'), 'en');
     assert.deepEqual([vi.length, vi[0].so, vi[0].ten], [1, 3, 'Bản "chuẩn"']);
     assert.deepEqual([en.length, en[0].so, en[0].bo, en[0].tong, en[0].ten], [1, 3, vi[0].bo, vi[0].tong, 'The "standard" version']);
   }
@@ -48,4 +48,20 @@ test('veHaiThu: chữ dùng chung "EN|||VI" giữ đúng một vế ở mỗi kh
   assert.equal(veHaiThu('<p>yes|||có</p>'), '<p><span class="ml-en">yes</span><span class="ml-vi">có</span></p>');
   const git = '<div class="ml-en"><pre>x\n||||||| base\ny</pre></div>';
   assert.equal(veHaiThu(git), git);
+});
+
+test('docSlide: slide nằm trong cả hai khối ngôn ngữ ⇒ tên theo ngôn ngữ đang đọc; bài một thứ tiếng vẫn đọc được', () => {
+  const en = `<div class="ml-en">${slide('dk-00', 3, '20 years')}<div>x</div>${slide('dk-00', 4, 'Four')}</div>`;
+  const vi = `<div class="ml-vi">${slide('dk-00', 3, '20 năm')}${slide('dk-00', 4, 'Bốn')}</div>`;
+  const ten = (h: string, l?: string) => docSlide(h, l).map((s) => s.ten);
+  assert.deepEqual(ten(en + vi, 'vi'), ['20 năm', 'Bốn']);
+  assert.deepEqual(ten(en + vi, 'en'), ['20 years', 'Four']);
+  assert.deepEqual(ten(en, 'vi'), ['20 years', 'Four']);
+  assert.deepEqual(ten(vi, 'en'), ['20 năm', 'Bốn']);
+  assert.deepEqual(ten(`${en}<div class="ml-vi"><p>không slide</p></div>`, 'vi'), ['20 years', 'Four'], 'khối đang đọc không có slide ⇒ đọc cả bài');
+});
+
+test('docSlide: chú thích sơ đồ không có số slide thì không ghép nhầm sang chú thích sau', () => {
+  const h = '<p class="chu-thich"><strong>Tiến trình (process)</strong> trong bộ nhớ</p><p class="chu-thich">📑 <strong>CS1</strong> · slide 2/9 — Tên</p>';
+  assert.deepEqual(docSlide(h).map((s) => [s.bo, s.so, s.ten]), [['CS1', 2, 'Tên']]);
 });

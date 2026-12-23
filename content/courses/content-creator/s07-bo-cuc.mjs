@@ -399,7 +399,7 @@ ${slide('cr-07', 10, 'Safe areas for vertical 9:16 video')}
   <div class="kv"><span class="k">Rule of thirds</span><span class="v">Quy tắc 1/3 — placing key points of interest near the intersections of a 3×3 grid instead of dead center.</span></div>
   <div class="kv"><span class="k">Headroom</span><span class="v">Khoảng trống đầu — the space between the top of the subject's head and the top edge of the frame.</span></div>
   <div class="kv"><span class="k">Lead room / looking room</span><span class="v">Khoảng nhìn — empty space left in the direction a subject is facing or looking.</span></div>
-  <div class="kv"><span class="k">Frame-in-frame</span><span class="v">Khung trong khung — shooting through a natural edge (doorway, shelf, screen) to draw the eye to the subject.</span></div>
+  <div class="kv"><span class="k">Frame-in-frame</span><span class="v">Shooting through a natural edge (doorway, shelf, screen) to draw the eye to the subject.</span></div>
   <div class="kv"><span class="k">Safe zone</span><span class="v">Vùng an toàn — the part of a vertical frame not covered by a platform's own on-screen interface; unofficial and platform-dependent, always verify yourself.</span></div>
 </div>
 

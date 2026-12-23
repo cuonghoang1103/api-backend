@@ -1288,7 +1288,7 @@ sudo etcdutl snapshot status /tmp/etcd-luyen.db</code></pre>
 <h3>📚 Full documentation</h3>
 <a class="link-card" href="https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/" target="_blank" rel="noopener">
   <span class="lc-ico">🪪</span>
-  <span class="lc-body"><span class="lc-title">Certificate Management with kubeadm</span><span class="lc-sub">1-year expiry, check-expiration, renew — the base of section 2.</span></span>
+  <span class="lc-body"><span class="lc-title">Certificate Management with kubeadm</span><span class="lc-sub">1-year expiry, check-expiration, renew — background for section 2.</span></span>
 </a>
 <a class="link-card" href="https://kubernetes.io/docs/setup/best-practices/certificates/" target="_blank" rel="noopener">
   <span class="lc-ico">🔐</span>

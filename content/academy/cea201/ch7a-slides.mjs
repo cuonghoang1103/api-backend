@@ -115,7 +115,7 @@ export default {
 <li><strong>Sensors and actuators are worth a second look.</strong> They are the entire embedded world: a sensor is input-only (temperature, position), an actuator output-only (motor, valve). This is the category CEA201 shares with robotics and IoT courses, and the reason an I/O module must sometimes convert analogue to digital.</li>
 </ul>
 <p class="pitfall">⚠️ The extracted text splits "<strong>Three</strong>" and "<strong>categories:</strong>" onto two lines — that is a line-break artefact of the .pptx, not two separate bullets. There are exactly three categories, no more.</p>
-<p class="meo">💡 Mnemonic: <strong>human · machine · far away</strong> — human (a person reads it), machine (equipment reads it), communication (something far away reads it).</p>`,
+<p class="meo">💡 Mnemonic: <strong>human · machine · remote</strong> — human (a person reads it), machine (equipment reads it), communication (something far away reads it).</p>`,
         `<p class="y-chinh">🎯 Thiết bị ngoài <strong>cung cấp phương tiện trao đổi dữ liệu giữa môi trường bên ngoài và máy tính</strong>. Chúng <strong>gắn vào máy tính bằng một đường nối tới module I/O</strong>, và đường nối đó chở ba loại lưu lượng: <strong>điều khiển, trạng thái và dữ liệu</strong>. Thiết bị nối theo kiểu này gọi là <strong>thiết bị ngoại vi (peripheral device)</strong>.</p>
 <table>
 <tr><th>Nhóm</th><th>Định nghĩa của slide</th><th>Ví dụ slide nêu</th></tr>

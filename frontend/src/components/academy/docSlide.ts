@@ -25,6 +25,8 @@
  * ra nên hình dạng của nó ổn định, không phải HTML lạ ngoài internet.
  */
 
+import { motNguBai } from '../../lib/motNguBai';
+
 export interface Slide {
   /** Số thứ tự trong bộ. */
   so: number;
@@ -36,8 +38,8 @@ export interface Slide {
   ten: string;
 }
 
-/** `📑 <strong>SWT0</strong> · slide 2/21 — ISTQB` */
-const CHU_THICH = /<p class="chu-thich">[\s\S]*?<strong>([^<]+)<\/strong>[\s\S]*?slide\s+(\d+)\s*\/\s*(\d+)\s*(?:—|-|–)?\s*([^<]*)<\/p>/gi;
+/** `📑 <strong>SWT0</strong> · slide 2/21 — ISTQB`. Không vượt `</p>`: chú thích của sơ đồ thường không có số slide, vượt qua là ghép nhầm sang chú thích sau. */
+const CHU_THICH = /<p class="chu-thich">(?:(?!<\/p>)[\s\S])*?<strong>([^<]+)<\/strong>(?:(?!<\/p>)[\s\S])*?slide\s+(\d+)\s*\/\s*(\d+)\s*(?:—|-|–)?\s*([^<]*)<\/p>/gi;
 
 /** Đường lùi: `alt="SWT0 slide 2: ISTQB"` — dùng khi chú thích thiếu/khác kiểu. */
 const ALT = /<img[^>]*\balt="([^"]*?)\s+slide\s+(\d+)\s*:\s*([^"]*)"/gi;
@@ -54,10 +56,20 @@ function donTen(s: string): string {
  *
  * Trả về mảng RỖNG khi bài không có slide — chỗ gọi dựa vào đó để ẩn hẳn mục
  * chọn slide, chứ không hiện một danh sách trống.
+ *
+ * `locale`: ngôn ngữ đang đọc. Bài song ngữ có slide trong CẢ hai khối (docker, git…) hoặc chú thích hai thứ tiếng thì cùng một
+ * slide xuất hiện hai lần; không lọc trước thì bản đứng trước thắng, và người đọc tiếng Việt thấy tên slide tiếng Anh.
+ * Khối của ngôn ngữ đang đọc không có slide nào ⇒ đọc cả bài.
  */
-export function docSlide(html: string | null | undefined): Slide[] {
-  const s = String(html ?? '');
-  if (!s) return [];
+export function docSlide(html: string | null | undefined, locale?: string): Slide[] {
+  const ca = String(html ?? '');
+  if (!ca) return [];
+  const mot = locale ? motNguBai(ca, locale) : ca;
+  const ra = docMot(mot);
+  return ra.length || mot === ca ? ra : docMot(ca);
+}
+
+function docMot(s: string): Slide[] {
 
   const ra: Slide[] = [];
   const daCo = new Set<string>();
@@ -85,13 +97,6 @@ export function docSlide(html: string | null | undefined): Slide[] {
     }
   }
 
-  /* Chú thích hai thứ tiếng (hai khối ml-vi / ml-en cạnh nhau): bản tiếng Việt đứng trước nên vòng trên luôn lấy tên tiếng Việt.
-     `alt` thì đã theo ngôn ngữ đang đọc (altAnhSlide) ⇒ slide nào có cặp thì lấy tên ở alt. */
-  if (s.includes('<div class="ml-en"><p class="chu-thich">')) {
-    const tenAlt = new Map([...s.matchAll(ALT)].map((m) => [`${donTen(m[1] ?? '')}#${Number(m[2])}`, donTen(m[3] ?? '')]));
-    for (const x of ra) x.ten = tenAlt.get(`${x.bo}#${x.so}`) || x.ten;
-  }
-
   // Xếp theo bộ rồi theo số — đúng thứ tự người học gặp chúng khi đọc bài.
   ra.sort((a, b) => (a.bo === b.bo ? a.so - b.so : a.bo.localeCompare(b.bo)));
   return ra;
@@ -117,9 +122,9 @@ export function cauHoiSlide(s: Slide): string {
  * thêm một lượt gọi model nào. Một bài 21 slide có 500 người học thì khác biệt
  * là 21 lượt gọi thay vì 10.500.
  *
- * Trần 40 ký tự là giới hạn máy chủ cắt `cacheKey` — vượt là hai slide khác
- * nhau bị cắt thành cùng một khoá và người học nhận nhầm lời giảng.
+ * Đây chỉ là lời BÁO "câu này là câu mẫu theo slide". Khoá thật do máy chủ dựng từ mã băm của bộ + số slide, và chỉ khi câu hỏi đúng
+ * câu mẫu của một slide có thật trong bài (`src/services/courseTutor.cauMau.ts`). Số đứng trước bộ để dù bị cắt vẫn khác nhau.
  */
 export function khoaCacheSlide(s: Slide): string {
-  return `slide:${s.bo}:${s.so}`.slice(0, 40);
+  return `slide:${s.so}:${s.bo}`.slice(0, 40);
 }

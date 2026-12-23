@@ -3359,7 +3359,7 @@ private Reservation reservation;</code></pre>
 );</code></pre>
 <p>Để ý hai đường khác nhau rời ReservationItem: ◆ về chủ của nó (lan truyền xoá) và một liên kết thường tới Equipment (không lan truyền, và <code>RESTRICT</code> để không xoá được thiết bị đang được đặt).</p>
 <div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): các hợp thành khác của LabFlow qua cùng phép thử — Reservation ◆ CheckinToken (mã QR vô nghĩa khi không còn reservation), Building ◆ Lab trong danh mục. MaintenanceTicket <em>không</em> là bộ phận của Equipment: phiếu là lịch sử, phải còn kể cả khi thiết bị bị thanh lý, nên nó là liên kết thường.</div>`],
-      [12, 'cascade REMOVE hay orphanRemoval?',
+      [12, ['cascade REMOVE or orphanRemoval?', 'cascade REMOVE hay orphanRemoval?'],
         `<p class="y-chinh">🎯 <code>cascade = REMOVE</code> answers "delete the parent → delete the children". <code>orphanRemoval = true</code> also answers "a child taken out of the collection → delete it". Composition needs both meanings; that is why ◆ maps to <code>orphanRemoval = true</code>.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/0069d7b0683b521151793c9eb13b187ae1e5fe61.svg" alt="orphanRemoval: an item removed from the collection is deleted at flush; without it the row stays and still points to R1" loading="lazy" /><p class="chu-thich">🧩 orphanRemoval: an item removed from the collection is deleted at flush; without it the row stays and still points to R1</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -11467,7 +11467,7 @@ WS ..&gt; service : via public service
 <p>Các mũi tên bị cấm chính là đường tắt người ta đi vào tuần cuối trước hạn nộp ("chỉ cần đếm thôi, tiêm luôn repository cho nhanh"). Mỗi đường tắt kéo một luật nghiệp vụ ra khỏi chỗ nó được thực thi.</p>
 <div class="pitfall">"Service chỉ chuyển tiếp nên controller gọi thẳng repository cũng được": ngày bạn thêm kiểm quyền hay ghi audit vào service, controller đó lặng lẽ đi vòng qua.</div>
 <p class="meo">🧠 Slide 20 biến bảng này thành một bài kiểm làm build đỏ.</p>`],
-      [9, 'Package-by-layer hay package-by-feature',
+      [9, ['Package-by-layer or package-by-feature', 'Package-by-layer hay package-by-feature'],
         `<p class="y-chinh">🎯 Two ways to cut the same classes into packages: by technical layer (controller, service, repository, entity) or by business feature (reservation, waitlist, catalog), with the layers inside each feature.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/1f1bb1ac08bb1a0368ae9560dc9f85aa6cede2f9.svg" alt="Package by layer (slide 9)" loading="lazy" /><p class="chu-thich">🧩 Package by layer (slide 9)</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml

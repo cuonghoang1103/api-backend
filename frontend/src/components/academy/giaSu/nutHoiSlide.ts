@@ -13,16 +13,18 @@
  */
 import { useEffect, type DependencyList } from 'react';
 import { docSlide } from '@/components/academy/docSlide';
+import { useChuGiaSu } from '@/components/academy/giaSu/chuGiaSu';
 import { moGiaSuBai } from '@/store/giaSuBaiStore';
 import './giaSu.css';
 
-export function useNutHoiSlide(layKhung: () => HTMLElement | null, lessonId: number | null, deps: DependencyList) {
+export function useNutHoiSlide(layKhung: () => HTMLElement | null, lessonId: number | null, locale: string, deps: DependencyList) {
+  const chu = useChuGiaSu();
   useEffect(() => {
     const root = layKhung();
     if (!root || lessonId == null) return undefined;
     const daGan: HTMLButtonElement[] = [];
     root.querySelectorAll<HTMLElement>('.anh-slide').forEach((khoi) => {
-      const sl = docSlide(khoi.outerHTML)[0];
+      const sl = docSlide(khoi.outerHTML, locale)[0];
       if (!sl) return;
       /* Chú thích hai thứ tiếng có hai dòng .chu-thich, mỗi lúc chỉ hiện một ⇒ gắn nút vào cả hai. */
       const cho = [...khoi.querySelectorAll<HTMLElement>('.chu-thich')];
@@ -31,8 +33,8 @@ export function useNutHoiSlide(layKhung: () => HTMLElement | null, lessonId: num
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'gsb-nut-slide';
-        b.textContent = '💬 Hỏi slide này';
-        b.title = `Hỏi CuongMini về slide ${sl.so}${sl.ten ? ` — ${sl.ten}` : ''}`;
+        b.textContent = chu.hoiSlideNay;
+        b.title = chu.hoiSlideNayTitle(sl.so, sl.ten);
         b.addEventListener('click', (e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -44,5 +46,5 @@ export function useNutHoiSlide(layKhung: () => HTMLElement | null, lessonId: num
     });
     return () => { daGan.forEach((b) => b.remove()); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, deps);
+  }, [...deps, chu]);
 }

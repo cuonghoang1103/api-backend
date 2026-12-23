@@ -10,7 +10,7 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
 
 const THE = [
   lienKet({ khoa: 'nestjs', bai: 'nst-9-1-bullmq', title: 'NestJS 9.1 — Queues with @nestjs/bullmq: producers, processors, retries and idempotency|||NestJS 9.1 — Hàng đợi với @nestjs/bullmq', sub: 'When an event must not be lost: durable jobs in Redis, retries, idempotency.|||Khi sự kiện không được phép mất: job bền trong Redis, thử lại, idempotency.', cta: 'Open lesson →|||Mở bài →' }),
-  lienKet({ khoa: 'distributed-systems', bai: 'dist-1-2-mang-khong-tin-cay', title: 'Distributed Systems 1.2 — Unreliable networks|||Hệ phân tán 1.2 — Mạng không tin cậy', sub: 'Slow and dead cannot be told apart: the base of sections 2 and 4.|||Không phân biệt được chậm và chết — nền của mục 2 và 4.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'distributed-systems', bai: 'dist-1-2-mang-khong-tin-cay', title: 'Distributed Systems 1.2 — Unreliable networks|||Hệ phân tán 1.2 — Mạng không tin cậy', sub: 'Slow and dead cannot be told apart: background for sections 2 and 4.|||Không phân biệt được chậm và chết — nền của mục 2 và 4.', cta: 'Open lesson →|||Mở bài →' }),
   lienKet({ khoa: 'kafka', bai: 'kafka-2-3-acks-retry', title: 'Kafka 2.3 — acks, retries and durability|||Kafka 2.3 — acks, thử lại và độ bền', sub: 'A transport with consumer groups and durable storage, if you need more than Redis pub/sub.|||Transport có consumer group và lưu bền, nếu bạn cần hơn Redis pub/sub.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 

@@ -48,7 +48,7 @@ ${gallery('lx-14', [
   [10, ['The USE method', 'Phương pháp USE']], [11, ['One core at its limit: mpstat -P ALL, pidstat', 'Một lõi kịch trần: mpstat -P ALL, pidstat']], [12, ['Saturation: vmstat r, PSI', 'Bão hoà: vmstat r, PSI']],
   [13, ['perf and flame graphs', 'perf và flame graph']], [14, ['Disk: iostat -x, fio', 'Đĩa: iostat -x, fio']], [15, ['Network: iperf3, sar -n DEV, ss -s', 'Mạng: iperf3, sar -n DEV, ss -s']],
   [16, ['Five storage layers', 'Năm tầng lưu trữ']], [17, ['Partitioning a disk on a loop file', 'Chia đĩa trên file loop']], [18, ['fstab: UUID and nofail', 'fstab: UUID và nofail']], [19, ['LVM: growing while it runs', 'LVM: nới khi đang chạy']],
-  [20, ['ext4 hay XFS, swap file', 'ext4 hay XFS, swap file']], [21, ['Checksums and rsync -c', 'Checksum và rsync -c']],
+  [20, ['ext4 or XFS, swap file', 'ext4 hay XFS, swap file']], [21, ['Checksums and rsync -c', 'Checksum và rsync -c']],
   [22, ['Security in layers', 'Bảo mật nhiều lớp']], [23, ['SSH: ed25519 and sshd -T', 'SSH: ed25519 và sshd -T']], [24, ['Writing nftables rules by hand', 'nftables tự viết']], [25, ['fail2ban for your app\'s log', 'fail2ban cho log của app']],
   [26, ['SELinux: labels', 'SELinux: nhãn']], [27, ['A narrow sudoers rule that still leads to root', 'sudoers hẹp mà vẫn thành root']], [28, ['lynis and auditd', 'lynis và auditd']],
   [29, ['Common mistakes', 'Sai lầm hay gặp']], [30, ['Quick reference: Chapter 14 (1/2)', 'Bảng tra nhanh (1/2)']], [31, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']], [32, ['Chapter 14 practice', 'Thực hành chương 14']],
@@ -1343,7 +1343,7 @@ loop1              7:1    0  512M  0 loop
 </table>
 
 <h3>ext4 or XFS — and a swap file</h3>
-${slide('lx-14', 20, 'ext4 hay XFS, swap file')}
+${slide('lx-14', 20, 'ext4 or XFS, swap file')}
 <p>Ubuntu and Debian default to <strong>ext4</strong>; RHEL, Rocky and Fedora Server default to <strong>XFS</strong>; Fedora Workstation (the <code>lsblk</code> above) uses <strong>btrfs</strong>. All three grow online. The difference that bites: <strong>XFS cannot be shrunk, ever</strong>:</p>
 <pre><code>mkfs.xfs -q /dev/vg_x/lv_x; mount /dev/vg_x/lv_x /mnt/x
 lvreduce -r -y -L 200M vg_x/lv_x</code></pre>

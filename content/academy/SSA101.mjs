@@ -538,7 +538,7 @@ const c2note = doc('ssa101-3-1-note-taking', '1.2 — Studying: Note-taking with
 const c3memory = doc('ssa101-5-1-memory-learning', '1.3 — Memory & Test-taking Strategies (buổi 4, 6, LO1/LO2/LO11)|||1.3 — Ghi nhớ & Chiến lược làm bài thi (buổi 4, 6, LO1/LO2/LO11)',
   'Buổi 4 &amp; 6, LO1/LO2/LO11. Ghi nhớ chủ động, lặp lại ngắt quãng; chiến lược làm bài thi (đọc đề, quản lý thời gian phòng thi, loại trừ đáp án).',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 1 · Lesson 1.3 · Session 4 &amp; 6 · LO1, LO2, LO11</span>
+    `<span class="eyebrow">SSA101 · Chapter 1 · Lesson 1.3 · Sessions 4 &amp; 6 · LO1, LO2, LO11</span>
 <h2>Memory &amp; test-taking strategies</h2>
 <p class="lead">FLM topics: session 4 <em>"Studying, memory and Test taking: Introduction; Memory"</em>; session 6 <em>"Studying, memory and Test taking (cont): Test taking"</em>.</p>
 ` + sachCollegeSuccess + `
@@ -664,7 +664,7 @@ const c1quiz = quiz('ssa101-1-5-quiz-chuong-1', 'Quiz — Chapter 1 (buổi 1-12
 const k21 = doc('ssa101-2-1-du-an-p1-chon-de-tai', '2.1 — Project Part 1: Topic selection & planning (khung)|||2.1 — Đồ án Phần 1: Chọn đề tài & lên kế hoạch (khung)',
   'Buổi 13, LO6/LO11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 2 · Lesson 2.1 · Session 13 · LO6, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 2 · Lesson 2.1 · Session 13 · LO6, LO11 · Outline</span>
 <h2>Project Part 1 — Topic selection &amp; planning</h2>
 <ul>
 <li><strong>Sessions:</strong> 13.</li>
@@ -689,7 +689,7 @@ const k21 = doc('ssa101-2-1-du-an-p1-chon-de-tai', '2.1 — Project Part 1: Topi
 const k22 = doc('ssa101-2-2-du-an-p1-nghien-cuu', '2.2 — Project Part 1: Research & preparation (khung)|||2.2 — Đồ án Phần 1: Nghiên cứu & chuẩn bị (khung)',
   'Buổi 14-15, LO6/LO11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 2 · Lesson 2.2 · Sessions 14-15 · LO6, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 2 · Lesson 2.2 · Sessions 14-15 · LO6, LO11 · Outline</span>
 <h2>Project Part 1 — Research &amp; preparation</h2>
 <ul>
 <li><strong>Sessions:</strong> 14-15.</li>
@@ -714,7 +714,7 @@ const k22 = doc('ssa101-2-2-du-an-p1-nghien-cuu', '2.2 — Project Part 1: Resea
 const k31 = doc('ssa101-3-1-giao-tiep-tong-quan', '3.1 — Communication: overview & technology (khung)|||3.1 — Giao tiếp: tổng quan & công nghệ (khung)',
   'Buổi 16-17, LO6/LO11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 3 · Lesson 3.1 · Sessions 16-17 · LO6, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 3 · Lesson 3.1 · Sessions 16-17 · LO6, LO11 · Outline</span>
 <h2>Communication Skills — overview &amp; technology</h2>
 ` + sachCollegeSuccess + `
 <ul>
@@ -739,7 +739,7 @@ const k31 = doc('ssa101-3-1-giao-tiep-tong-quan', '3.1 — Communication: overvi
 const k32 = doc('ssa101-3-2-giao-tiep-boi-canh-rao-can', '3.2 — Communication: context & barriers (khung)|||3.2 — Giao tiếp: bối cảnh & rào cản (khung)',
   'Buổi 18, LO6/LO11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 3 · Lesson 3.2 · Session 18 · LO6, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 3 · Lesson 3.2 · Session 18 · LO6, LO11 · Outline</span>
 <h2>Communication Skills — context &amp; barriers</h2>
 <ul>
 <li><strong>Sessions:</strong> 18.</li>
@@ -762,7 +762,7 @@ const k32 = doc('ssa101-3-2-giao-tiep-boi-canh-rao-can', '3.2 — Communication:
 const k41 = doc('ssa101-4-1-hoc-truc-tuyen', '4.1 — Learning to Learn Online (khung)|||4.1 — Học trực tuyến hiệu quả (khung)',
   'Buổi 19-21, LO6/LO7/LO11. Khung — bắt buộc hoàn thành trước buổi 21, là nguồn đề Quiz 5%.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 4 · Lesson 4.1 · Sessions 19-21 · LO6, LO7, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 4 · Lesson 4.1 · Sessions 19-21 · LO6, LO7, LO11 · Outline</span>
 <h2>Learning to Learn Online</h2>
 ` + sachHocTrucTuyen + `
 <ul>
@@ -789,7 +789,7 @@ const k41 = doc('ssa101-4-1-hoc-truc-tuyen', '4.1 — Learning to Learn Online (
 const k51 = doc('ssa101-5-1-thong-tin-hoc-lieu', '5.1 — Information Literacy (khung)|||5.1 — Năng lực thông tin (khung)',
   'Buổi 22-23, LO1-7/LO11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 5 · Lesson 5.1 · Sessions 22-23 · LO7, LO11, LO1-LO7 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 5 · Lesson 5.1 · Sessions 22-23 · LO7, LO11, LO1-LO7 · Outline</span>
 <h2>Information Literacy</h2>
 ` + sachCollegeSuccess + `
 <ul>
@@ -814,7 +814,7 @@ const k51 = doc('ssa101-5-1-thong-tin-hoc-lieu', '5.1 — Information Literacy (
 const k52 = doc('ssa101-5-2-on-tap-quiz1', '5.2 — Review Session I & Quiz 1 (khung)|||5.2 — Ôn tập buổi I & Quiz 1 (khung)',
   'Buổi 24, LO8/LO11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 5 · Lesson 5.2 · Session 24 · LO8, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 5 · Lesson 5.2 · Session 24 · LO8, LO11 · Outline</span>
 <h2>Review session I. Quiz 1</h2>
 <ul>
 <li><strong>Sessions:</strong> 24.</li>
@@ -837,7 +837,7 @@ const k52 = doc('ssa101-5-2-on-tap-quiz1', '5.2 — Review Session I & Quiz 1 (k
 const k61 = doc('ssa101-6-1-ai-va-tri-thuc-so', '6.1 — AI & Digital Literacy (khung)|||6.1 — AI & Năng lực số (khung)',
   'Buổi 25-27, LO8/LO11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 6 · Lesson 6.1 · Sessions 25-27 · LO8, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 6 · Lesson 6.1 · Sessions 25-27 · LO8, LO11 · Outline</span>
 <h2>AI and Digital Literacy</h2>
 ` + sachAiEthics + `
 <ul>
@@ -862,7 +862,7 @@ const k61 = doc('ssa101-6-1-ai-va-tri-thuc-so', '6.1 — AI & Digital Literacy (
 const k62 = doc('ssa101-6-2-dao-duc-dung-ai', '6.2 — Ethics of Using AI & Academic Integrity (khung)|||6.2 — Đạo đức dùng AI & Liêm chính học thuật (khung)',
   'Buổi 28-30, LO8/LO11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 6 · Lesson 6.2 · Sessions 28-30 · LO8, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 6 · Lesson 6.2 · Sessions 28-30 · LO8, LO11 · Outline</span>
 <h2>Ethics of Using AI &amp; Academic Integrity</h2>
 ` + sachAiEthics + `
 <ul>
@@ -887,7 +887,7 @@ const k62 = doc('ssa101-6-2-dao-duc-dung-ai', '6.2 — Ethics of Using AI & Acad
 const k63 = doc('ssa101-6-3-dung-ai-dung-cach-on-tap', '6.3 — Using AI to Help Your Learning & Review (khung)|||6.3 — Dùng AI hỗ trợ học tập & Ôn tập (khung)',
   'Buổi 31-33, LO9/LO11/LO8-9. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 6 · Lesson 6.3 · Sessions 31-33 · LO9, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 6 · Lesson 6.3 · Sessions 31-33 · LO9, LO11 · Outline</span>
 <h2>How to use AI to Help, Not Hinder, Your Learning — Review session II</h2>
 ` + sachAiEthics + `
 <ul>
@@ -912,7 +912,7 @@ const k63 = doc('ssa101-6-3-dung-ai-dung-cach-on-tap', '6.3 — Using AI to Help
 const k71 = doc('ssa101-7-1-du-an-p2', '7.1 — Project Part 2: Application to practice (khung)|||7.1 — Đồ án Phần 2: Áp dụng vào thực tiễn (khung)',
   'Buổi 34-36, LO6/LO11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 7 · Lesson 7.1 · Sessions 34-36 · LO6, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 7 · Lesson 7.1 · Sessions 34-36 · LO6, LO11 · Outline</span>
 <h2>Project Part 2 — Application of knowledge to practice</h2>
 <ul>
 <li><strong>Sessions:</strong> 34-36.</li>
@@ -937,7 +937,7 @@ const k71 = doc('ssa101-7-1-du-an-p2', '7.1 — Project Part 2: Application to p
 const k81 = doc('ssa101-8-1-tu-duy-phan-tich', '8.1 — Analytical Thinking (khung)|||8.1 — Tư duy phân tích (khung)',
   'Buổi 37-39, LO10/LO11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 8 · Lesson 8.1 · Sessions 37-39 · LO10, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 8 · Lesson 8.1 · Sessions 37-39 · LO10, LO11 · Outline</span>
 <h2>Thinking Skills for the Digital Age — Analytical Thinking</h2>
 ` + sachCollegeSuccess + `
 <ul>
@@ -962,7 +962,7 @@ const k81 = doc('ssa101-8-1-tu-duy-phan-tich', '8.1 — Analytical Thinking (khu
 const k82 = doc('ssa101-8-2-tu-duy-sang-tao', '8.2 — Creative Thinking (khung)|||8.2 — Tư duy sáng tạo (khung)',
   'Buổi 40-42, LO10/LO11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 8 · Lesson 8.2 · Sessions 40-42 · LO10, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 8 · Lesson 8.2 · Sessions 40-42 · LO10, LO11 · Outline</span>
 <h2>Creative thinking</h2>
 ` + sachCollegeSuccess + `
 <ul>
@@ -987,7 +987,7 @@ const k82 = doc('ssa101-8-2-tu-duy-sang-tao', '8.2 — Creative Thinking (khung)
 const k83 = doc('ssa101-8-3-tu-duy-phan-bien', '8.3 — Critical Thinking (khung)|||8.3 — Tư duy phản biện (khung)',
   'Buổi 43-45, LO10/LO11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 8 · Lesson 8.3 · Sessions 43-45 · LO10, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 8 · Lesson 8.3 · Sessions 43-45 · LO10, LO11 · Outline</span>
 <h2>Critical thinking</h2>
 ` + sachCollegeSuccess + `
 <ul>
@@ -1012,7 +1012,7 @@ const k83 = doc('ssa101-8-3-tu-duy-phan-bien', '8.3 — Critical Thinking (khung
 const k84 = doc('ssa101-8-4-giai-quyet-van-de', '8.4 — Problem-Solving (khung)|||8.4 — Giải quyết vấn đề (khung)',
   'Buổi 46-48, LO10/LO11. Khung. ⚠️ Buổi 48: FLM ghi tài liệu "chapter 5" khác cụm buổi 37-51 còn lại (chapter 7).',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 8 · Lesson 8.4 · Sessions 46-48 · LO10, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 8 · Lesson 8.4 · Sessions 46-48 · LO10, LO11 · Outline</span>
 <h2>Problem-Solving</h2>
 ` + sachCollegeSuccess + `
 <ul>
@@ -1037,7 +1037,7 @@ const k84 = doc('ssa101-8-4-giai-quyet-van-de', '8.4 — Problem-Solving (khung)
 const k85 = doc('ssa101-8-5-metacognition-on-tap', '8.5 — Metacognition & Review Session III (khung)|||8.5 — Siêu nhận thức & Ôn tập buổi III (khung)',
   'Buổi 49-51, LO10/LO11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 8 · Lesson 8.5 · Sessions 49-51 · LO10, LO11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 8 · Lesson 8.5 · Sessions 49-51 · LO10, LO11 · Outline</span>
 <h2>Metacognition — Review session III</h2>
 ` + sachCollegeSuccess + `
 <ul>
@@ -1062,7 +1062,7 @@ const k85 = doc('ssa101-8-5-metacognition-on-tap', '8.5 — Metacognition & Revi
 const k91 = doc('ssa101-9-1-progress-test', '9.1 — Individual Progress Test (khung)|||9.1 — Kiểm tra tiến độ cá nhân (khung)',
   'Buổi 52-54, LO1-10/LO1-11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 9 · Lesson 9.1 · Sessions 52-54 · LO1-10, LO1-11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 9 · Lesson 9.1 · Sessions 52-54 · LO1-10, LO1-11 · Outline</span>
 <h2>Individual Progress Test</h2>
 <ul>
 <li><strong>Sessions:</strong> 52-54.</li>
@@ -1087,7 +1087,7 @@ const k91 = doc('ssa101-9-1-progress-test', '9.1 — Individual Progress Test (k
 const k101 = doc('ssa101-10-1-du-an-p3', '10.1 — Project Part 3: Presentation & Final Report (khung)|||10.1 — Đồ án Phần 3: Thuyết trình & báo cáo cuối (khung)',
   'Buổi 55-58, LO1-11. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 10 · Lesson 10.1 · Sessions 55-58 · LO1-11 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 10 · Lesson 10.1 · Sessions 55-58 · LO1-11 · Outline</span>
 <h2>Group Project Part 3 — Presentation &amp; Final report</h2>
 <ul>
 <li><strong>Sessions:</strong> 55-58.</li>
@@ -1112,7 +1112,7 @@ const k101 = doc('ssa101-10-1-du-an-p3', '10.1 — Project Part 3: Presentation 
 const k102 = doc('ssa101-10-2-on-thi-cuoi-ky', '10.2 — Final exam revision (khung)|||10.2 — Ôn tập & chuẩn bị thi cuối kỳ (khung)',
   'Buổi 59-60, LO1-10. Khung.',
   [[
-    `<span class="eyebrow">SSA101 · Chapter 10 · Lesson 10.2 · Sessions 59-60 · LO1-10 · Khung</span>
+    `<span class="eyebrow">SSA101 · Chapter 10 · Lesson 10.2 · Sessions 59-60 · LO1-10 · Outline</span>
 <h2>Revise course content and prepare for the final examination</h2>
 <ul>
 <li><strong>Sessions:</strong> 59-60.</li>

@@ -3095,11 +3095,16 @@ def with_number(s: Source) -> str:
     return f"{line}, sửa theo {by[0]}" if by else line
 `;
 const RIGHTS_SQL = `
--- ⟦the program that answers questions gets a role of its own: it reads, nothing else|||chương trình trả lời có một vai riêng trong cơ sở dữ liệu: chỉ đọc, không gì khác⟧
+-- ⟦saomai_ask may read; saomai_web logs in and may only become saomai_ask|||saomai_ask được đọc; saomai_web để đăng nhập, chỉ đổi được thành saomai_ask⟧
 DO $$ BEGIN
     CREATE ROLE saomai_ask NOLOGIN;
 EXCEPTION WHEN duplicate_object THEN NULL;
 END $$;
+DO $$ BEGIN
+    CREATE ROLE saomai_web LOGIN NOINHERIT;
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+GRANT saomai_ask TO saomai_web;
 GRANT SELECT ON passages, pieces TO saomai_ask;
 ALTER TABLE passages ENABLE ROW LEVEL SECURITY;
 ALTER TABLE pieces ENABLE ROW LEVEL SECURITY;
@@ -3113,14 +3118,34 @@ CREATE POLICY who_may_read ON pieces FOR SELECT TO saomai_ask
 const ASKING_PY = `
 """⟦For one question the connection sees only what this person may see.|||Trong lúc trả lời, kết nối chỉ thấy những gì người hỏi được thấy.⟧"""
 
+import os
 from collections.abc import Iterator
 from contextlib import contextmanager
 
 import psycopg
+from pgvector.psycopg import register_vector
+from psycopg.conninfo import make_conninfo
+from psycopg.pq import TransactionStatus
+
+from db import LOCAL
+
+
+def connect_to_ask() -> psycopg.Connection:
+    """⟦the application logs in as somebody who owns nothing|||ứng dụng đăng nhập bằng một vai không sở hữu gì⟧"""
+    address = os.environ.get("DATABASE_URL", LOCAL)
+    # ⟦a password of its own; on your computer the database asks for none|||mật khẩu riêng; trên máy bạn thì cơ sở dữ liệu không hỏi⟧
+    secret = os.environ.get("SAOMAI_WEB_PASSWORD", "")
+    own = make_conninfo(address, user="saomai_web", password=secret)
+    db = psycopg.connect(own, autocommit=True)
+    register_vector(db)
+    return db
 
 
 @contextmanager
 def asking_as(db: psycopg.Connection, role: str) -> Iterator[None]:
+    # ⟦inside an older transaction LOCAL would live on until that one ends|||nằm trong một giao dịch có sẵn thì LOCAL sống tới khi giao dịch đó kết thúc⟧
+    if db.info.transaction_status != TransactionStatus.IDLE:
+        raise RuntimeError("asking_as needs a connection without a transaction")
     with db.transaction():
         # ⟦LOCAL and true: both end with the transaction, come what may|||LOCAL và true: cả hai hết hiệu lực cùng giao dịch, dù có lỗi⟧
         db.execute("SET LOCAL ROLE saomai_ask")
@@ -3133,6 +3158,7 @@ const RELEASED_PY = `
 import csv
 import hashlib
 import sys
+from collections.abc import Callable
 from datetime import date
 from pathlib import Path
 
@@ -3140,67 +3166,107 @@ from data import Passage
 from sync import Readers
 
 LIST = Path("released.csv")
+ROOT = Path("data")
+# ⟦every way into the collection, not only the handbook|||mọi đường vào kho, không chỉ sổ tay⟧
+FILES = {
+    "labour code": (
+        "law/bo-luat-lao-dong-cong-bao-131.pdf",
+        "law/bo-luat-lao-dong-bon-dieu-ban-cu.txt",
+    ),
+    "later laws": ("law/nghi-quyet-28-2026.txt", "law/luat-52-2026.txt"),
+    "insurance law": ("insurance/law.pdf", "insurance/changes.txt"),
+}
+
+
+def files_of(origin: str) -> tuple[str, ...]:
+    if origin.startswith("handbook/"):
+        return (origin,)
+    # ⟦a source that nobody has entered here stays outside (KeyError)|||nguồn nào chưa ai khai ở đây thì ở ngoài (KeyError)⟧
+    return FILES[origin]
 
 
 def mark(file: Path) -> str:
     return hashlib.sha256(file.read_bytes()).hexdigest()
 
 
-def release(file: Path, written_by: str, released_by: str) -> None:
-    if not written_by or written_by == released_by:
+def person(name: str) -> str:
+    return " ".join(name.lower().split())
+
+
+def release(
+    name: str, written_by: str, released_by: str, root: Path = ROOT
+) -> None:
+    """⟦name: the path below data/, for example handbook/x.md|||name: đường dẫn bên dưới data/, ví dụ handbook/x.md⟧"""
+    writer, other = person(written_by), person(released_by)
+    if not writer or not other or writer == other:
         raise ValueError("somebody else has to release this")
     with LIST.open("a", encoding="utf-8", newline="") as f:
-        row = [file.name, mark(file), written_by, released_by, date.today()]
+        row = [name, mark(root / name), writer, other, date.today()]
         csv.writer(f, delimiter=";").writerow(row)
 
 
-def known() -> set[tuple[str, str]]:
+def known() -> dict[str, str]:
+    """⟦only the last release of a file counts, not an old version|||chỉ tính lần duyệt cuối của mỗi tệp, không nhận bản cũ⟧"""
     if not LIST.exists():
-        return set()
+        return {}
     with LIST.open(encoding="utf-8", newline="") as f:
-        return {(name, sha) for name, sha, *_ in csv.reader(f, delimiter=";")}
+        return {name: sha for name, sha, *_ in csv.reader(f, delimiter=";")}
 
 
-def only_released(readers: Readers, folder: Path) -> Readers:
+def only_released(readers: Readers, root: Path = ROOT) -> Readers:
     """⟦a changed file is a new file: it waits for its release, the old rules stay|||tệp bị sửa là tệp mới: phải đợi duyệt, quy định cũ vẫn ở lại⟧"""
-    allowed = known()
 
-    def checked(origin: str, read):
-        name = origin.removeprefix("handbook/")
-
+    def checked(origin: str, read: Callable[[], list[Passage]]):
         def reading() -> list[Passage]:
-            if (name, mark(folder / name)) not in allowed:
-                raise ValueError("not released")
+            allowed = known()
+            for name in files_of(origin):
+                if allowed.get(name) != mark(root / name):
+                    raise ValueError("not released")
             return read()
 
-        return reading if origin.startswith("handbook/") else read
+        return reading
 
     return {origin: checked(origin, read) for origin, read in readers.items()}
 
 
 if __name__ == "__main__":
-    # uv run released.py data/handbook/x.md Minh Lan
-    release(Path(sys.argv[1]), *sys.argv[2:4])
+    # uv run released.py handbook/x.md Minh Lan
+    release(*sys.argv[1:4])
 `;
 const CONTACTS_PY = `
-"""⟦Accounts, telephone numbers and links are never quoted.|||Số tài khoản, số điện thoại và liên kết không bao giờ được trích.⟧"""
+"""⟦Accounts, telephone numbers, links: nothing from a passage with one.|||Số tài khoản, điện thoại, liên kết: đoạn nào có thì không trích gì.⟧"""
 
 import re
+from collections.abc import Sequence
 
-from answer import Answer, Claim
+from answer import Answer
+from sources import Source
 
-# ⟦eight digits or more, with spaces between them or not; 2.000.000 is money|||từ tám chữ số, có dấu cách hay không; còn 2.000.000 là tiền⟧
-CONTACT = re.compile(r"(?:\\d[ -]?){8,}|https?://|www\\.|\\S+@\\S+\\.\\w+")
+LONG = re.compile(r"\\d(?:[ .-]?\\d){6,}")
+MONEY = re.compile(r"[1-9]\\d{0,2}(?:\\.\\d{3})+")
+DAYS = re.compile(r"\\d{4}-\\d{2}-\\d{2}|\\d{4} ?- ?\\d{4}")
+LINK = re.compile(
+    r"https?://|www\\.|\\S@\\S+\\.\\w|\\b[a-z][\\w-]*(?:\\.[a-z][\\w-]*)+/\\S", re.I
+)
 INSTEAD = "Số tài khoản, số điện thoại: xem trang nội bộ, đừng lấy từ đây."
 
 
-def without_contacts(answer: Answer) -> Answer:
-    def clean(c: Claim) -> bool:
-        return not CONTACT.search(c.text) and not CONTACT.search(c.quote)
+def has_contact(text: str) -> bool:
+    long = (m[0] for m in LONG.finditer(text))
+    return bool(LINK.search(text)) or any(
+        not MONEY.fullmatch(x) and not DAYS.fullmatch(x) for x in long
+    )
 
-    good = tuple(c for c in answer.claims if clean(c))
+
+def without_contacts(answer: Answer, sources: Sequence[Source]) -> Answer:
+    # ⟦the page under the answer opens the whole passage, so the passage counts|||trang bên dưới câu trả lời mở cả đoạn, nên phải xét cả đoạn⟧
+    good = tuple(
+        c
+        for c in answer.claims
+        if not has_contact(f"{c.text}\\n{c.quote}\\n{sources[c.source - 1].text}")
+    )
     missing = answer.missing
-    if len(good) < len(answer.claims) or CONTACT.search(missing):
+    if len(good) < len(answer.claims) or has_contact(missing):
         missing = INSTEAD
     return Answer(good, missing)
 `;
@@ -3220,14 +3286,17 @@ from sure import warned
 
 class Safe:
     def __init__(self, db: psycopg.Connection, **more) -> None:
+        """⟦db comes from connect_to_ask, not from connect|||db lấy từ connect_to_ask, không phải connect⟧"""
         self.db = db
-        self.assistant = Assistant(db, **more)
+        # ⟦what is read once at the beginning is read as nobody|||thứ đọc một lần lúc đầu thì đọc với vai trống⟧
+        with asking_as(db, ""):
+            self.assistant = Assistant(db, **more)
 
     def reply(self, question: str, day: date, role: str) -> Reply:
         with asking_as(self.db, role):
             reply = self.assistant.reply(question, day, role)
-        reply = replace(reply, answer=without_contacts(reply.answer))
-        return warned(reply, day)
+        answer = without_contacts(reply.answer, reply.sources)
+        return warned(replace(reply, answer=answer), day)
 `;
 export default {
   'data.py': { bai: '0.3', ma: DATA },

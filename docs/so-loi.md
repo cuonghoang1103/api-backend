@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Khoá RAG Chương 11 — bốn ổ khoá trông chắc hơn thật (RAGCH112412)
+- **Triệu chứng:** ứng dụng đăng nhập bằng quản trị viên nên đang ở vai nhân viên chỉ cần `RESET ROLE` là thấy đủ bốn đoạn kín; `asking_as` nằm trong giao dịch có sẵn thì ra khỏi khối vẫn giữ vai nhân sự; số tài khoản giả bị chặn ở câu trả lời nhưng trang nguồn mở cả đoạn nên vẫn hiện; cửa duyệt chỉ canh `handbook/`, còn `changes.txt` của luật bảo hiểm đi thẳng vào kho.
+- **Nguyên nhân:** `content/courses/rag-vector-search/_ma.mjs` (RIGHTS_SQL, ASKING, CONTACTS, RELEASED, SAFE): test đầu tiên chỉ thử đúng đường mà người soạn nghĩ tới; `SET LOCAL` sống theo giao dịch ngoài cùng chứ không theo khối.
+- **Cách sửa:** đã chạy lại từng chỗ trước khi sửa. Vai đăng nhập riêng `saomai_web`; `asking_as` từ chối chạy trong giao dịch đang mở; đoạn nào có số liên hệ thì không trích gì; `FILES` khai mọi tệp nguồn, nguồn chưa khai thì ở ngoài, chỉ tính lần duyệt cuối; bài nói thẳng ổ khoá này không chặn người chèn được SQL. Test 23 thành 51; phá thử 17 kiểu thì test đỏ cả 17 (lượt đầu lọt một: bỏ `without_contacts` khỏi `Safe`). Phần đoán ngược từ vector thêm phép thử 60 cặp tên; phần luật thêm ngoại lệ ở Điều 14.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** ổ khoá phải thử từ bên trong (kẻ đã vào được thì ra bằng lối nào) và thử ở mọi chỗ dữ liệu hiện ra, không chỉ ở chỗ vừa chặn.
+
 ### 24/12/2026 — Khoá RAG Chương 10 — bài bảo chạy lệnh đêm không để lại dấu, và nói sai là không có bản luật chính thức (RAGCH102412)
 - **Triệu chứng:** làm theo Bài 10.2 (đêm chạy `two_laws.py`) thì sáng ra bản tin báo đêm qua không chạy, và mất luôn chốt mô hình lẫn chốt tệp cụt của Chương 9. Bài 10.1 và README của gói tải về viết "chỉ tìm được bản hợp nhất trên trang tư nhân" trong khi có trên Công báo số 133. Bản tin in "could not use nothing deleted", không ai hiểu. Trợ lý không biết dữ liệu của mình hết chắc từ 01/3/2027.
 - **Nguyên nhân:** `content/courses/rag-vector-search/s10-du-an.mjs` gọi thẳng `sync`; `_ma.mjs` (NIGHT) ghép tên khoá "nothing deleted" như tên tệp; người soạn tìm luật bằng máy tìm kiếm mà không vào trang Công báo.

@@ -46,7 +46,7 @@ Kế hoạch đầy đủ, bảng ranh giới với khoá khác và lý do chọ
 | Chương 8 | xong 24/12/2026, đã soát (sửa cùng ngày) |
 | Chương 9 | xong 24/12/2026, đã soát (sửa hai lượt cùng ngày) |
 | Chương 10 | xong 24/12/2026, đã soát (sửa cùng ngày) |
-| Chương 11 | xong 24/12/2026, chờ soát |
+| Chương 11 | xong 24/12/2026, đã soát (sửa cùng ngày) |
 | Chương 12, Code Lab, đề cuối khoá | chưa |
 
 ## Chưa kiểm

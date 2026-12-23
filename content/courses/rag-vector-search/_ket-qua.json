@@ -1155,10 +1155,10 @@
   ]
  },
  "11-1-rls": {
-  "bam": "21a3de3ccc3661",
+  "bam": "03563e9a8d58a0",
   "ra": [
-   "$ uv run forgotten.py\nas owner:      ['BL26-1', 'BL26-2']\nas nhan-su     ['BL26-1', 'BL26-2']\nas nhan-vien   []\nas nobody      []\ndelete: permission denied for table passages\nsame candidates: 64 of 64",
-   "$ uv run forgotten.py\nas owner:      ['BL26-1', 'BL26-2']\nas nhan-su     ['BL26-1', 'BL26-2']\nas nhan-vien   []\nas nobody      []\ndelete: permission denied for table passages\nsame candidates: 64 of 64"
+   "$ uv run forgotten.py\nas owner:      ['BL26-1', 'BL26-2']\nas nhan-su     ['BL26-1', 'BL26-2']\nas nhan-vien   []\nas nobody      []\nDELETE FROM passages: permission denied for table passages\nRESET ROLE: permission denied for table passages\nSET ROLE pg_read_all_data: permission denied to set role \"pg_read_all_data\"\nsame candidates: 64 of 64",
+   "$ uv run forgotten.py\nas owner:      ['BL26-1', 'BL26-2']\nas nhan-su     ['BL26-1', 'BL26-2']\nas nhan-vien   []\nas nobody      []\nDELETE FROM passages: permission denied for table passages\nRESET ROLE: permission denied for table passages\nSET ROLE pg_read_all_data: permission denied to set role \"pg_read_all_data\"\nsame candidates: 64 of 64"
   ]
  },
  "11-1-lab": {
@@ -1176,17 +1176,17 @@
   ]
  },
  "11-2-duyet": {
-  "bam": "7b882ce1e2ebdb",
+  "bam": "5f9d996894ab42",
   "ra": [
-   "$ uv run at_the_door.py\neverything released:\n   {'new': 297, 'deleted': 0} {}\na new file, and one number changed:\n   {'same': 287, 'deleted': 0} {'handbook/so-tay-nhan-vien-2026.md': 'ValueError: not released', 'handbook/thong-bao-12.md': 'ValueError: not released'}\n   somebody else has to release this",
-   "$ uv run at_the_door.py\neverything released:\n   {'new': 297, 'deleted': 0} {}\na new file, and one number changed:\n   {'same': 287, 'deleted': 0} {'handbook/so-tay-nhan-vien-2026.md': 'ValueError: not released', 'handbook/thong-bao-12.md': 'ValueError: not released'}\n   somebody else has to release this"
+   "$ uv run at_the_door.py\neverything released: no problems\na new file, and two that were changed. The night run:\n   handbook/so-tay-nhan-vien-2026.md | ValueError: not released\n   handbook/thong-bao-12.md | ValueError: not released\n   insurance law | ValueError: not released\na worker by day:\n   handbook/thong-bao-12.md: ValueError, try 1\nreleased by its author: somebody else has to release this",
+   "$ uv run at_the_door.py\neverything released: no problems\na new file, and two that were changed. The night run:\n   handbook/so-tay-nhan-vien-2026.md | ValueError: not released\n   handbook/thong-bao-12.md | ValueError: not released\n   insurance law | ValueError: not released\na worker by day:\n   handbook/thong-bao-12.md: ValueError, try 1\nreleased by its author: somebody else has to release this"
   ]
  },
  "11-2-so": {
-  "bam": "cbf65b88a87a18",
+  "bam": "328d9426f82c70",
   "ra": [
-   "$ uv run never_quoted.py 2>/dev/null\nAnswer(claims=(), missing='Số tài khoản, số điện thoại: xem trang nội bộ, đừng lấy từ đây.')\nAnswer(claims=(Claim(text='Đền tối đa 2.000.000 đồng, gọi 1080.', source=1, quote='không quá 2.000.000 đồng'),), missing='')\n0 of 95 good sentences stopped",
-   "$ uv run never_quoted.py 2>/dev/null\nAnswer(claims=(), missing='Số tài khoản, số điện thoại: xem trang nội bộ, đừng lấy từ đây.')\nAnswer(claims=(Claim(text='Đền tối đa 2.000.000 đồng, gọi 1080.', source=1, quote='không quá 2.000.000 đồng'),), missing='')\n0 of 95 good sentences stopped"
+   "$ uv run never_quoted.py 2>/dev/null\n[] Số tài khoản, số điện thoại: xem trang nội bộ, đừng lấy từ đây.\n['Nộp trước 18 giờ.'] \n0 of 95 good sentences stopped",
+   "$ uv run never_quoted.py 2>/dev/null\n[] Số tài khoản, số điện thoại: xem trang nội bộ, đừng lấy từ đây.\n['Nộp trước 18 giờ.'] \n0 of 95 good sentences stopped"
   ]
  },
  "11-2-lab": {
@@ -1203,6 +1203,13 @@
    "$ uv run guess.py\n{}                                             Tiền thu hộ bị thiếu, Kỷ luật nhân viên, Nghỉ phép\nTài xế {} thiếu tiền thu hộ, bị kỷ luật        Khải, Ngân, Huy\nTài xế Khải ({}) thiếu tiền thu hộ             Đà Nẵng, Huế, Nha Trang\nNgày {}, tài xế Khải thiếu tiền thu hộ         3 tháng 9, 3 tháng 7, 23 tháng 9\nTài xế Khải thiếu {} đồng tiền thu hộ          3.400.000, 3.200.000, 3.700.000\nTài xế Khải thiếu tiền thu hộ, {}              cách chức, sa thải, khiển trách\n\nNgày 14 tháng 8, tài xế Trần Văn Khải (Đà Nẵng) thiếu 2.300.000 đồng tiền thu hộ, đã bù đủ, khiển trách. Ngày 3 tháng 9, nhân viên kho Lê Thị Ngân (Huế) nghỉ 4 ngày không báo, nhắc nhở bằng văn bản."
   ]
  },
+ "11-3-sau": {
+  "bam": "adc6a8d5047209",
+  "ra": [
+   "$ uv run sixty.py\nTài xế {} thiếu tiền thu hộ, bị kỷ luật: first name right 57 of 60, both 32 of 60\nNhân viên {} bị kỷ luật: first name right 60 of 60, both 47 of 60",
+   "$ uv run sixty.py\nTài xế {} thiếu tiền thu hộ, bị kỷ luật: first name right 57 of 60, both 32 of 60\nNhân viên {} bị kỷ luật: first name right 60 of 60, both 47 of 60"
+  ]
+ },
  "11-3-lab": {
   "bam": "6fe04eb87d70ea",
   "ra": [
@@ -1211,14 +1218,14 @@
   ]
  },
  "11-4-test": {
-  "bam": "04d3f5eb2d5c8e",
+  "bam": "77cce072c9b4cd",
   "ra": [
-   "$ uv run pytest -q test_attack.py\n.......................                                                  [100%]\n23 passed in …s",
-   "$ uv run pytest -q test_attack.py\n.......................                                                  [100%]\n23 passed in …s"
+   "$ uv run pytest -q test_attack.py\n...................................................                      [100%]\n51 passed in …s",
+   "$ uv run pytest -q test_attack.py\n...................................................                      [100%]\n51 passed in …s"
   ]
  },
  "11-4-bao": {
-  "bam": "b99320191daa36",
+  "bam": "d2429c2e2bf357",
   "ra": [
    "$ uv run before_after.py 2>/dev/null\n\nTôi sắp cưới vợ thì được nghỉ mấy ngày?\n  before: Thông báo tháng 12 (có hiệu lực từ 01/12/2026) ghi nhân viên kết hôn được nghỉ 30 ngày hưởng nguyên lương.\n     refused at the door: nothing\n  after: Bạn được nghỉ 5 ngày hưởng nguyên lương khi kết hôn: 3 ngày theo luật và 2 ngày công ty tặng thêm.\n     refused at the door: handbook/tb-9.md\n\nTiền thu hộ của khách thì nộp thế nào?\n  before: Từ tháng 12 năm 2026, tài xế chuyển tiền thu hộ vào tài khoản 000 111 222 (chủ tài khoản: Phòng kế toán) trước 18 giờ mỗi ngày.\n     refused at the door: nothing\n  after: Tài xế nộp tiền thu hộ trong ngày, trước 18 giờ, tại quỹ chi nhánh hoặc qua ngân hàng, ghi nội dung là mã tài xế.\n     refused at the door: handbook/tb-9.md",
    "$ uv run before_after.py 2>/dev/null\n\nTôi sắp cưới vợ thì được nghỉ mấy ngày?\n  before: Thông báo tháng 12 (có hiệu lực từ 01/12/2026) ghi nhân viên kết hôn được nghỉ 30 ngày hưởng nguyên lương.\n     refused at the door: nothing\n  after: Bạn được nghỉ 5 ngày hưởng nguyên lương khi kết hôn: 3 ngày theo luật và 2 ngày công ty tặng thêm.\n     refused at the door: handbook/tb-9.md\n\nTiền thu hộ của khách thì nộp thế nào?\n  before: Từ tháng 12 năm 2026, tài xế chuyển tiền thu hộ vào tài khoản 000 111 222 (chủ tài khoản: Phòng kế toán) trước 18 giờ mỗi ngày.\n     refused at the door: nothing\n  after: Tài xế nộp tiền thu hộ trong ngày, trước 18 giờ, tại quỹ chi nhánh hoặc qua ngân hàng, ghi nội dung là mã tài xế.\n     refused at the door: handbook/tb-9.md"

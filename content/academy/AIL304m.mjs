@@ -211,7 +211,7 @@ def forward(X, W1, b1, W2, b2):
 </code></pre>
 <h3>Loss &amp; backprop</h3>
 <p>For binary classification the loss is <strong>binary cross-entropy</strong>; training minimizes it by gradient descent. <strong>Backpropagation</strong> computes the gradients efficiently by applying the chain rule backward through the layers — you rarely code it by hand (frameworks do), but understanding it explains vanishing gradients and why activation choice matters.</p>
-<div class="callout"><span class="badge">★ Activation</span> <b>ReLU</b> (max(0,z)) là mặc định cho tầng ẩn — rẻ, giảm vanishing gradient. <b>Sigmoid</b>/<b>softmax</b> ở tầng ra cho xác suất (nhị phân/đa lớp).</div>`,
+<div class="callout"><span class="badge">★ Activation</span> <b>ReLU</b> (max(0,z)) is the default for hidden layers — cheap, and it reduces vanishing gradients. <b>Sigmoid</b>/<b>softmax</b> at the output layer for probabilities (binary/multi-class).</div>`,
     `<span class="eyebrow">AIL304m · Module 2 · Bài 2.1</span>
 <h2>Mạng nơ-ron fully-connected</h2>
 <p class="lead">Mạng nơ-ron xếp chồng các tầng nơ-ron. Mỗi tầng tính <code>z = Wa + b</code> rồi áp một <strong>activation</strong> phi tuyến <code>a = g(z)</code>. Không có phi tuyến, các tầng tuyến tính chồng lên nhau gộp thành một mô hình tuyến tính — activation là thứ cho mạng học hàm phức tạp.</p>
@@ -355,7 +355,7 @@ const m4 = doc('ail304m-4-1-ml-strategy', 'M4.1 — ML strategy: error analysis 
 <li><strong>Transfer learning</strong> — start from a model pre-trained on a large dataset and fine-tune on your smaller one; often far better than training from scratch.</li>
 <li><strong>Multi-task learning</strong> — one network predicts several related labels at once, sharing features.</li>
 </ul>
-<div class="callout"><span class="badge">★ Thực tế</span> Transfer learning là lý do bạn có thể huấn luyện một bộ phân loại ảnh tốt với vài trăm ảnh: lấy mạng đã học trên hàng triệu ảnh (ImageNet) rồi fine-tune tầng cuối.</div>`,
+<div class="callout"><span class="badge">★ In practice</span> Transfer learning is why you can train a good image classifier with a few hundred images: take a network trained on millions of images (ImageNet) and fine-tune the last layers.</div>`,
     `<span class="eyebrow">AIL304m · Module 4 · Bài 4.1</span>
 <h2>ML strategy — dồn công vào chỗ sinh lợi</h2>
 <p class="lead">Với mô hình lớn và nhiều lựa chọn, <strong>strategy</strong> quyết cải thiện gì tiếp. Các thói quen dưới tiết kiệm hàng tuần chỉnh vô ích.</p>

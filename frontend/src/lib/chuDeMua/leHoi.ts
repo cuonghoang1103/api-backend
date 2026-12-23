@@ -16,7 +16,7 @@ export const parseDatLe = (raw: unknown): DatLe => (typeof raw === 'string' && (
 /** Ngày sinh nhật CuongThai [tháng, ngày]. null = chưa đặt: không tự bật. */
 export const NGAY_SINH_NHAT = null as readonly [number, number] | null;
 /** Lễ nào đã có hiệu ứng riêng; lễ chưa làm xong thì không hiện trong bảng chọn và không tự bật. */
-export const LE_SAN_SANG: ReadonlySet<Le> = new Set<Le>(['tet', 'halloween', 'noel', 'namMoi']);
+export const LE_SAN_SANG: ReadonlySet<Le> = new Set<Le>(['tet', 'valentine', 'phuNu', 'quocLe', 'trungThu', 'halloween', 'noel', 'namMoi', 'sinhNhat']);
 
 /** Mùa làm nền màu khi người dùng chọn thẳng lễ đó. */
 export const MUA_CUA_LE: Record<Le, Mua> = { tet: 'xuan', valentine: 'xuan', phuNu: 'xuan', quocLe: 'ha', trungThu: 'thu', halloween: 'thu', noel: 'dong', namMoi: 'dong', sinhNhat: 'xuan' };
@@ -59,7 +59,7 @@ export const TEN_LUA_CHON: Record<LuaChon, { ten: HaiThu; moTa: HaiThu }> = {
   tuDong: { ten: { vi: 'Tự động', en: 'Automatic' }, moTa: { vi: 'Đổi theo mùa và ngày lễ', en: 'Follows the season and holidays' } },
   tat: { ten: { vi: 'Tắt', en: 'Off' }, moTa: { vi: 'Giao diện thường, không hiệu ứng', en: 'Plain look, no effects' } },
   xuan: { ten: { vi: 'Xuân', en: 'Spring' }, moTa: { vi: 'Cánh hoa anh đào rơi và đọng lại', en: 'Cherry petals fall and settle' } },
-  ha: { ten: { vi: 'Hạ', en: 'Summer' }, moTa: { vi: 'Đốm nắng bay nhẹ', en: 'Drifting specks of sunlight' } },
+  ha: { ten: { vi: 'Hạ', en: 'Summer' }, moTa: { vi: 'Cát, vỏ sò, bong bóng chạm là vỡ', en: 'Sand, shells, bubbles that pop' } },
   thu: { ten: { vi: 'Thu', en: 'Autumn' }, moTa: { vi: 'Lá vàng rơi, gom được thành đống', en: 'Golden leaves you can sweep into piles' } },
   dong: { ten: { vi: 'Đông', en: 'Winter' }, moTa: { vi: 'Tuyết rơi và đọng trên các khung', en: 'Snow falls and settles on the panels' } },
   tet: { ten: { vi: 'Tết Nguyên Đán', en: 'Lunar New Year' }, moTa: { vi: 'Hoa mai, hoa đào, lì xì', en: 'Apricot and peach blossom, lucky envelopes' } },
@@ -78,5 +78,10 @@ export const CAU_CHUC: Partial<Record<LuaChon, readonly HaiThu[]>> = {
   xuan: [{ vi: 'Xuân về rồi!', en: 'Spring is here!' }, { vi: 'Ngửi hoa rồi học tiếp nào', en: 'Smell the flowers, then back to it' }],
   thu: [{ vi: 'Nhiều lá quá!', en: 'So many leaves!' }, { vi: 'Quét lá giúp mình với', en: 'Help me sweep these up' }],
   halloween: [{ vi: 'Hù!', en: 'Boo!' }, { vi: 'Cho kẹo hay bị ghẹo?', en: 'Trick or treat?' }],
+  ha: [{ vi: 'Nóng quá!', en: 'So hot!' }, { vi: 'Ăn kem không?', en: 'Ice cream?' }],
+  trungThu: [{ vi: 'Trung thu vui vẻ!', en: 'Happy Mid-Autumn!' }, { vi: 'Trăng tròn quá!', en: 'What a moon!' }],
+  valentine: [{ vi: 'Tặng bạn nè!', en: 'This is for you!' }], phuNu: [{ vi: 'Chúc bạn một ngày thật vui!', en: 'Have a lovely day!' }],
+  sinhNhat: [{ vi: 'Chúc mừng sinh nhật CuongThai!', en: 'Happy birthday, CuongThai!' }], quocLe: [{ vi: 'Mừng ngày lễ của đất nước', en: 'Marking a national day' }],
+  dong: [{ vi: 'Lạnh quá!', en: 'Brr, chilly!' }, { vi: 'Giữ ấm rồi học tiếp nhé', en: 'Stay warm and keep learning' }],
   noel: [{ vi: 'Giáng sinh an lành!', en: 'Merry Christmas!' }], namMoi: [{ vi: 'Chúc mừng năm mới!', en: 'Happy New Year!' }],
 };

@@ -9,7 +9,7 @@ import { giuaDay, haBac, type Bac } from '@/lib/chuDeMua/mucHieuUng';
 import type { AmMua } from './amMua';
 import { BoTuyet, DX, datMuc, dungGo, nenThanh, taoThanh, type Thanh } from './tuyetDong';
 import { veSong, veThanh } from './veTuyet';
-import { veDongVat, veSongVat, type VatLieu } from './veDong';
+import { KHONG_DONG, veDongVat, veSongVat, type VatLieu } from './veDong';
 
 export interface TuyChon {
   le: Le | null; toi: boolean; /** cánh hoa, lá, kẹo…; null = tuyết */ vl: VatLieu | null;
@@ -106,7 +106,7 @@ export function chayTuyetDong(o: TuyChon): () => void {
   const datBo = () => { for (const k of [TR, MAN]) k.bo.datThanh([...ds].filter((d) => d.ks === k).map((d) => d.t)); };
   const taoDong = (el: HTMLElement | null, ks: KhongGian, r: { x: number; y: number; w: number; bo: number; tran: number }, lon: boolean, cuon: HTMLElement | null, dayBan: number): Dong | null => {
     const cv = document.createElement('canvas'), c = cv.getContext('2d'); if (!c) return null; cv.style.cssText = 'position:absolute;left:0;top:0';
-    const t = taoThanh({ ...r, hat: (Math.round(r.x * 7 + r.w) % 900) + ds.size }, dayBan), d: Dong = { el, t, ks, lon, cam: null, cuon, tren: el ? (lon ? 98 : Math.ceil(r.tran * 2.4 + 10)) : Math.ceil(caoDay() + 24), duoi: el ? 6 + Math.ceil(Math.min(20, r.bo * 0.7)) : 4, cv, c, daVe: new Float32Array(t.h.length).fill(-1), thay: true, song: null };
+    const t = taoThanh({ ...r, tran: o.vl === KHONG_DONG ? 0 : r.tran, hat: (Math.round(r.x * 7 + r.w) % 900) + ds.size }, dayBan), d: Dong = { el, t, ks, lon, cam: null, cuon, tren: el ? (lon ? 98 : Math.ceil(r.tran * 2.4 + 10)) : Math.ceil(caoDay() + 24), duoi: el ? 6 + Math.ceil(Math.min(20, r.bo * 0.7)) : 4, cv, c, daVe: new Float32Array(t.h.length).fill(-1), thay: true, song: null };
     const cu = el && matCu.get(el); if (cu && cu.length === t.h.length) t.h.set(cu);
     datCv(d); ks.host.appendChild(cv); ds.add(d); if (el) { nhoEl.set(el, d); theoCv.set(cv, d); io.observe(cv); } return d;
   };

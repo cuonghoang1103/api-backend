@@ -10,7 +10,7 @@ export function CanhDien({ tro, b, i, yen = false }: { tro: Tro; b: Buoc; i: num
     <>
       {c.sau?.(b)}
       <span className={s.robot} style={{ transform: `translate(${b.x}px, ${b.y ?? 0}px) rotate(${b.nghieng ?? 0}deg)`, transitionDuration: `${b.truot ?? 180}ms` }}>
-        <span className={s.lat} style={b.lat ? { transform: 'scaleX(-1)' } : undefined}><CuongMiniRobot size={52} dang={b.dang} khung={b.khung} />{c.mac?.(b)}</span>
+        <span className={s.lat} style={b.lat ? { transform: 'scaleX(-1)' } : undefined}>{tro === 'chaoCo' ? <CuongMiniRobot size={52} tinh /> : <CuongMiniRobot size={52} dang={b.dang} khung={b.khung} />}{c.mac?.(b)}</span>
       </span>
       {c.truoc?.(b)}
       {!yen && <VatBuoc b={b} i={i} />}

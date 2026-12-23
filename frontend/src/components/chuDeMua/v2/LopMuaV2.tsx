@@ -26,6 +26,7 @@ import PhongCanh from './PhongCanh';
 import RoiBay from './RoiBay';
 import { layBo } from './boLe';
 import { chayTuyetDong, type ChoDung } from './dieuKhien';
+import { KHONG_DONG } from './veDong';
 import { veDay, type Day } from './dayTrangTri';
 import { chayCanvasMua } from './canvasMua';
 import { chayLopRoi, veLopRoi } from './tuyetRoi';
@@ -91,14 +92,15 @@ export default function LopMuaV2({ mua, le, toi, giam, dungYen }: { mua: Mua; le
   const anRobot = usePreferencesStore((x) => x.hienTroLy) === false;
   const muaVe: Mua = le === 'namMoi' ? 'dong' : mua, bo = useMemo(() => layBo(mua, le), [mua, le]);
 
+  // Pháo hoa chỉ lúc vừa mở trang, mười sáu giây rồi dỡ canvas
+  const [phao, setPhao] = useState(bo.canvas === 'phao'); useEffect(() => { if (!phao) return; const h = setTimeout(() => setPhao(false), 16_000); return () => clearTimeout(h); }, [phao]);
   const duong = usePathname() || '/', duongRef = useRef(duong), may = useRef<AmMua | null>(null);
   useEffect(() => { duongRef.current = duong; }, [duong]);
   const { muc } = useMucHieuUng(), [bac, setBac] = useState<Bac>(() => bacBanDau(navigator.hardwareConcurrency, (navigator as { deviceMemory?: number }).deviceMemory, muc, docBac()));
   const haThem = useCallback((n: number) => setBac((b) => { const m = Math.min(3, b + n) as Bac; try { sessionStorage.setItem(KHOA_BAC, String(m)); } catch { /* chế độ riêng tư */ } return m; }), []);
   const tuyet = bo.roi === 'tuyet', dong = bo.dong !== null, tinh = giam || dungYen || bac >= 3;
   useEffect(() => {
-    if (!dong) return;
-    return chayTuyetDong({ le, toi, tinh, vl: bo.dong === 'tuyet' ? null : bo.dong, duongDan: () => duongRef.current, coNut: () => useGiaSuBaiStore.getState().robotSan || usePreferencesStore.getState().hienTroLy === false, nhacPhat: () => useMusicStore.getState().isPlaying, am: () => may.current, baoBien: setThanh, baoCho: setCho, baoBac: haThem });
+    return chayTuyetDong({ le, toi, tinh: tinh || !dong, vl: bo.dong === 'tuyet' ? null : bo.dong ?? KHONG_DONG, duongDan: () => duongRef.current, coNut: () => useGiaSuBaiStore.getState().robotSan || usePreferencesStore.getState().hienTroLy === false, nhacPhat: () => useMusicStore.getState().isPlaying, am: () => may.current, baoBien: setThanh, baoCho: setCho, baoBac: haThem });
   }, [dong, bo, le, toi, tinh, haThem]);
 
   // Âm thanh: mặc định tắt; nhớ lựa chọn; trình duyệt đòi một lần chạm trước khi phát.
@@ -124,12 +126,12 @@ export default function LopMuaV2({ mua, le, toi, giam, dungYen }: { mua: Mua; le
 
   const cheDo = dungYen ? 'yen' : giam || bac >= 2 ? 'cham' : 'chay', roi = !dungYen && bac < 2;
   return <>{dong && coNut && !tinh && bac < 2 && mucMay === 'du' && <TroTrenNut duong={duong} bo={bo} />}{bo.day && <DayTreo loai={bo.day} toi={toi} yen={cheDo !== 'chay'} />}
-    {dong && !coNut && !anRobot && <CuongMiniDong key={le ?? mua} cho={cho} en={en} yen={tinh || bac >= 2} dsTro={bo.tro} cau={CAU_CHUC[le ?? mua] ?? []} />}
+    {!coNut && !anRobot && <CuongMiniDong key={le ?? mua} cho={cho} en={en} yen={tinh || bac >= 2} dsTro={bo.tro} cau={CAU_CHUC[le ?? mua] ?? []} />}
     {bo.phong && createPortal(<PhongCanh loai={bo.phong} toi={toi} duong={duong} />, document.body)}{createPortal(
     <div className={s.goc} data-lop-mua={muaVe} data-le={le ?? ''} data-che-do={cheDo} style={{ '--thanh': `${thanh}px` } as React.CSSProperties}>
       {tuyet && roi && <TuyetRoi toi={toi} lop={bac >= 1 || giam ? 1 : 2} cham={giam ? 2 : 1} />}
-      {roi && bo.roi && bo.roi !== 'tuyet' && <RoiBay hinh={bo.roi} co={bo.coRoi} it={bac >= 1 || giam} cham={giam ? 2 : 1} />}
-      {roi && (bo.canvas === 'nang' || (bo.canvas === 'phao' && !giam)) && <CanvasMua mua={muaVe} toi={toi} phaoHoa={bo.canvas === 'phao'} it={giam || bac >= 1} />}
+      {roi && bo.roi && bo.roi !== 'tuyet' && <RoiBay hinh={bo.roi} co={bo.coRoi} it={bac >= 1 || giam} cham={giam ? 2 : 1} len={bo.len} />}
+      {phao && roi && !giam && bac < 1 && <CanvasMua mua={muaVe} toi={toi} phaoHoa it />}
       {bo.bay && !tinh && bac < 1 && <BayNgang loai={bo.bay} mat={thanh} />}
     </div>, document.body)}</>;
 }

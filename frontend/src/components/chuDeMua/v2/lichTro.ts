@@ -4,11 +4,12 @@
  */
 export type Tro = 'tuyet' | 'truot' | 'cacao' | 'hung'
   | 'cayDao' | 'buom' | 'hungHoa' | 'dieu' | 'liXi' | 'muaLan' | 'banhChung' | 'cayMai' | 'cauDoi'
-  | 'dongLa' | 'nhayLa' | 'hungLa' | 'hatDe' | 'tra' | 'khacBi' | 'ma' | 'trumKhan' | 'xinKeo' | 'cuoiChoi';
+  | 'dongLa' | 'nhayLa' | 'hungLa' | 'hatDe' | 'tra' | 'khacBi' | 'ma' | 'trumKhan' | 'xinKeo' | 'cuoiChoi'
+  | 'kem' | 'luotVan' | 'thoiBong' | 'quatMat' | 'veKeu' | 'ruocDen' | 'ngamTrang' | 'banhTrung' | 'choiTho' | 'phaoBong' | 'banPhao' | 'demNguoc' | 'bongBay' | 'banhKem' | 'thoiNen' | 'guiTim' | 'bongTim' | 'boHoa' | 'hungTim' | 'tuoiHoa' | 'thiep' | 'hungHong' | 'chaoCo';
 /** Bốn trò tuyết, dùng cho mùa đông và Noel. */
 export const DS_TRO: readonly Tro[] = ['tuyet', 'truot', 'cacao', 'hung'];
 /** Thứ thoáng qua trong một bước: rơi vào tay, hoặc văng ra. */
-export type Vat = 'bong' | 'vun' | 'canhHoa' | 'la' | 'keo' | 'liXi' | 'hatDe' | 'vunLa' | 'vunHoa' | 'vunXu' | 'vunKeo';
+export type Vat = 'bong' | 'vun' | 'canhHoa' | 'la' | 'keo' | 'liXi' | 'hatDe' | 'vunLa' | 'vunHoa' | 'vunXu' | 'vunKeo' | 'bongNuoc' | 'vunGiay' | 'timBay' | 'timRoi' | 'hongRoi' | 'vunHong';
 export interface Buoc { dang: 'dapTuyet' | 'truot' | 'ngoi' | 'hungTuyet' | 'cam'; khung: number; ms: number; x: number; /** px, âm = nhấc lên */ y?: number; /** độ */ nghieng?: number; lat?: boolean; /** ms trượt tới x */ truot?: number; /** vật đang làm tới đâu (0..5), bỏ trống = tan đi */ muc?: number; vat?: Vat }
 const d = (khung: number, ms: number, muc: number | undefined, vat?: Vat): Buoc => ({ dang: 'dapTuyet', khung, ms, x: 42, muc, vat });
 const t = (khung: number, ms: number, x: number, nghieng: number, lat = false, vat?: Vat): Buoc => ({ dang: 'truot', khung, ms, x, nghieng, lat, truot: Math.min(ms, 900), vat });
@@ -37,6 +38,32 @@ export const BUOC: Record<Tro, readonly Buoc[]> = {
   // trùm khăn đi doạ người, gặp quả bí sáng đèn thì tự sợ
   trumKhan: [{ ...t(0, 900, 6, -4), muc: 0 }, { ...t(1, 900, 26, 5), muc: 0 }, { ...t(0, 900, 40, 0), muc: 1 }, { ...t(0, 700, 40, 0), y: -6, muc: 1, truot: 180 }, { ...t(0, 900, 40, 0), muc: 0 }, h(2, 340, 54, { muc: 2, y: -9, truot: 120 }), h(2, 800, 54, { muc: 2, truot: 160 }), h(3, 1500, 54, { muc: 3 }), { ...d(3, 1500, 3), x: 50 }, { ...d(0, 600, undefined), x: 50 }],
   cuoiChoi: [[2, -7, -5, 0], [28, -12, -7, 0], [52, -7, 4, 0], [52, -9, 0, 0], [28, -12, 7, 1], [4, -7, -4, 1], [4, -9, 0, 1], [28, -10, 0, 0]].map(([x, y, g, l]) => ({ dang: 'truot' as const, khung: 0, ms: 1000, x, y, nghieng: g, lat: !!l, truot: 950, muc: 0 })),
+  // ── Hạ
+  kem: [0, 0, 1, 1, 2, 2, 3].map((m, i) => ({ dang: 'cam' as const, khung: 1, ms: i === 6 ? 2200 : 900, x: 28, nghieng: i % 2 ? 4 : -2, truot: 600, muc: m })),
+  luotVan: [[4, 0, 6], [22, -7, -6], [44, -1, 7], [54, -6, -5], [36, 0, 6], [18, -7, -6], [4, -1, 4], [28, -5, 0]].map(([x, y, g], i) => ({ dang: 'truot' as const, khung: i % 2, ms: 1000, x, y: y - 5, nghieng: g, lat: i > 3 && i < 7, truot: 950, muc: 0 })),
+  thoiBong: [0, 1, 2, 3, 4, 5].map((i) => ({ dang: 'cam' as const, khung: 1, ms: i % 2 ? 1700 : 900, x: 6, nghieng: i % 2 ? 3 : -2, truot: 500, muc: 0, vat: (i % 2 ? 'bongNuoc' : undefined) as Vat | undefined })),
+  quatMat: [[-3, 0], [3, 0], [-3, 0], [3, 1], [0, 0]].map(([g, k]) => ({ dang: 'ngoi' as const, khung: k, ms: 1500, x: 48, nghieng: g, truot: 1000, muc: 0 })),
+  veKeu: [h(0, 1700, 50, { muc: 0 }), h(2, 320, 54, { muc: 1, y: -8, truot: 120 }), h(2, 800, 54, { muc: 1, truot: 160 }), h(3, 1500, 54, { muc: 1 }), { ...d(3, 1600, 0), x: 50 }, { ...d(0, 1200, 0), x: 50 }, { ...d(0, 700, undefined), x: 50 }],
+  // ── Trung thu
+  ruocDen: [[0, -3, 0], [18, 3, 0], [34, -3, 0], [50, 2, 0], [50, 0, 1], [32, 3, 1], [16, -3, 1], [2, 2, 1], [2, 0, 0]].map(([x, g, l]) => ({ dang: 'cam' as const, khung: 0, ms: 1000, x, nghieng: g, lat: !!l, truot: x === 50 && !g ? 180 : 950, muc: 0 })),
+  ngamTrang: [0, 0, 1, 1, 1].map((m, i) => ({ dang: 'ngoi' as const, khung: i === 3 ? 1 : 0, ms: 2000, x: 50, nghieng: [-2, 2, -2, 0, 2][i], truot: 1200, muc: m })),
+  banhTrung: lam(2200),
+  choiTho: [{ ...d(0, 900, 0), x: 50 }, { ...d(3, 900, 1), x: 50 }, h(0, 900, 44, { muc: 2, truot: 600 }), { ...d(3, 900, 3), x: 44 }, { ...d(0, 900, 4), x: 50, truot: 600 }, { ...d(3, 1700, 5), x: 50 }, { ...d(0, 700, undefined), x: 50 }],
+  // ── Năm mới, sinh nhật
+  phaoBong: [[28, -4], [36, 4], [24, -4], [32, 4], [28, 0]].map(([x, g]) => ({ dang: 'cam' as const, khung: 0, ms: 1300, x, nghieng: g, truot: 1100, muc: 0 })),
+  banPhao: [d(0, 1100, 0), d(1, 700, 0), d(3, 900, 1, 'vunGiay'), d(0, 500, 1), d(3, 1500, 1, 'vunGiay'), d(0, 900, 0), d(0, 700, undefined)],
+  demNguoc: [d(0, 1000, 0), d(1, 1000, 1), d(0, 1000, 2), d(3, 900, 3, 'vunGiay'), d(0, 420, 3), d(3, 1800, 3, 'vunGiay'), d(0, 900, 3), d(0, 700, undefined)],
+  bongBay: [[28, 0, 0], [28, -5, -5], [34, -9, 5], [24, -10, -5], [30, -6, 4], [28, 0, 0]].map(([x, y, g]) => ({ dang: 'cam' as const, khung: 0, ms: 1500, x, y, nghieng: g, truot: 1400, muc: 0 })),
+  banhKem: lam(1800),
+  thoiNen: [d(0, 1300, 0), h(1, 900, 40, { muc: 0, nghieng: 5, truot: 500 }), h(1, 700, 34, { muc: 1, nghieng: -8, truot: 200 }), d(3, 1700, 1, 'vunGiay'), d(0, 1300, 1), d(0, 700, undefined)],
+  // ── Valentine, Ngày Phụ nữ
+  guiTim: [d(0, 1000, 0), d(1, 700, 0), d(3, 1500, 1, 'timBay'), d(0, 700, 1), d(3, 1700, 1, 'timBay'), d(0, 900, 0), d(0, 700, undefined)],
+  bongTim: [[28, 0, 0], [28, -5, -5], [34, -9, 5], [24, -10, -5], [30, -6, 4], [28, 0, 0]].map(([x, y, g]) => ({ dang: 'cam' as const, khung: 0, ms: 1500, x, y, nghieng: g, truot: 1400, muc: 0 })),
+  boHoa: lam(2400), hungTim: [h(0, 2300, 28, { vat: 'timRoi' }), { ...d(3, 1300, undefined), x: 28 }, h(0, 2300, 34, { vat: 'timRoi', truot: 500 }), { ...d(3, 1700, undefined), x: 34 }],
+  tuoiHoa: [0, 1, 2, 3, 4, 5].flatMap((m) => [{ dang: 'cam' as const, khung: 1, ms: 700, x: 48, nghieng: -9, truot: 400, muc: m }, { dang: 'cam' as const, khung: 1, ms: 700, x: 48, nghieng: 0, truot: 400, muc: m }] as Buoc[]).concat([{ ...d(3, 1900, 5), x: 48 }, { ...d(0, 700, undefined), x: 48 }]),
+  thiep: lam(2200), hungHong: hung('hongRoi', 'vunHong'),
+  // Quốc lễ: đứng nghiêm cạnh cờ, không trò nào khác
+  chaoCo: [{ dang: 'dapTuyet', khung: 0, ms: 60_000, x: 50, muc: 0 }],
 };
 /** Sang một trò khác, không lặp trò vừa chơi. */
 export const doiTro = (c: Tro, ds: readonly Tro[] = DS_TRO, r = Math.random()): Tro => { const k = ds.filter((x) => x !== c); return k.length ? k[Math.min(k.length - 1, Math.floor(r * k.length))] : c; };

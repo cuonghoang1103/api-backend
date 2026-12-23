@@ -13,6 +13,14 @@
 .trum { position: absolute; left: 0; top: 0; } .trum[data-lan] { left: -4px; top: -4px; }
 .choi { position: absolute; left: -13px; bottom: -6px; }
 .but { position: absolute; left: -4px; top: 15px; transition: transform 0.25s ease; } .but[data-xuong] { transform: translate(6px, 9px); }
+/* Đồ cầm tay: tay phải ngang ngực, tay phải giơ cao */
+.tayPhai { position: absolute; left: 30px; top: 8px; } .van { position: absolute; left: -7px; bottom: -7px; } .can { position: absolute; left: 40px; top: 18px; transform: rotate(-28deg); transform-origin: 0 100%; } .denTreo { position: absolute; left: 54px; top: 1px; transform: scale(0.72); transform-origin: 50% 0; }
+.que { position: absolute; left: 43px; top: 8px; width: 2px; height: 19px; border-radius: 1px; background: #8a97bd; transform: rotate(14deg); } .sang { position: absolute; left: 34px; top: -8px; } .bongTay { position: absolute; left: 30px; top: -19px; } .binh { position: absolute; left: -11px; top: 20px; }
+.loe { display: block; animation: loe 0.42s steps(3) 40 alternate; } @keyframes loe { from { transform: scale(0.7) rotate(0deg); } to { transform: scale(1.15) rotate(26deg); } }
+.quat { position: relative; display: block; } .canhQuat { position: absolute; left: 5px; top: 3px; animation: quay 0.5s linear 60; } @keyframes quay { to { transform: rotate(360deg); } }
+/* Bay lên rồi tan: bong bóng, trái tim */
+.bay { position: absolute; bottom: 24px; } .bay i { position: absolute; left: 0; bottom: 0; animation: bay 1.9s ease-out both; } .bay i:nth-child(2) { left: 12px; animation-delay: 0.25s; } .bay i:nth-child(3) { left: 4px; animation-delay: 0.5s; }
+@keyframes bay { 0% { opacity: 0; transform: translate(0, 6px) scale(0.3); } 18% { opacity: 1; } 60% { transform: translate(10px, -18px) scale(1); } 100% { opacity: 0; transform: translate(18px, -40px) scale(1.1); } }
 .nho { display: block; transform: scale(0.72); transform-origin: 0 100%; }
 /* Bướm vỗ cánh, diều và ma lượn: chỉ transform trên thẻ HTML, có số lần nhất định vì mỗi trò chỉ kéo dài vài chục giây */
 .vay { display: block; animation: vay 0.34s steps(4) 60 alternate; } @keyframes vay { from { transform: scaleX(1); } to { transform: scaleX(0.42); } }
@@ -30,5 +38,5 @@
 /* Vùng bấm chỉ ôm robot */
 .nut { position: absolute; left: 26px; bottom: 0; width: 58px; height: 54px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; border-radius: 14px; }
 .nut:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { .robot { transition: none; } .hoi i, .bong, .vun, .roiCham { animation: none; opacity: 0; } .vay, .lieng { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .robot { transition: none; } .hoi i, .bong, .vun, .roiCham, .bay i { animation: none; opacity: 0; } .vay, .lieng, .loe, .canhQuat { animation: none; } }
 @media print { .goc { display: none; } }

@@ -26,7 +26,7 @@ describe('lịch lễ tự động', () => {
     assert.deepEqual([le(2027, 4, 30), le(2027, 9, 2), le(2028, 2, 14), le(2027, 3, 8), le(2027, 10, 20), le(2027, 10, 31), le(2027, 11, 1), le(2027, 12, 24), le(2028, 1, 1)], ['quocLe', 'quocLe', 'valentine', 'phuNu', 'phuNu', 'halloween', null, 'noel', 'namMoi']);
     assert.equal(le(2029, 2, 14), 'tet'); // mùng 2
   });
-  it('lễ chưa làm xong hiệu ứng thì không tự bật và không có trong bảng chọn', () => {
+  it('lễ tự bật nào cũng có trong bảng chọn thì không tự bật và không có trong bảng chọn', () => {
     for (let d = new Date(2027, 0, 1); d.getFullYear() < 2028; d.setDate(d.getDate() + 1)) { const l = giaiLe('tuDong', d); if (l) assert.ok(LE_SAN_SANG.has(l), l); }
     for (const l of CAC_LUA_CHON) if (laLe(l)) assert.ok(LE_SAN_SANG.has(l));
   });

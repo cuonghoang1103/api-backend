@@ -22,6 +22,6 @@ export function veLopRoi(cv: HTMLCanvasElement, w: number, h: number, lop: numbe
   }
 }
 /** Hoạt ảnh của một lớp: đi đúng một véc-tơ lặp nên nối vòng không giật. Trả hàm huỷ. */
-export function chayLopRoi(cv: HTMLCanvasElement, h: number, lop: number, cham: number): () => void {
-  const L = LOP_ROI[lop], buoc = Math.max(40, Math.round((h / L.toc) * cham * NHIP)), giay = buoc / NHIP, a = cv.animate([{ transform: `translate3d(0, ${-h}px, 0)` }, { transform: `translate3d(${L.lech}px, 0, 0)` }], { duration: giay * 1000, iterations: Infinity, easing: `steps(${buoc})` }); return () => a.cancel();
+export function chayLopRoi(cv: HTMLCanvasElement, h: number, lop: number, cham: number, len = false): () => void {
+  const L = LOP_ROI[lop], buoc = Math.max(40, Math.round((h / L.toc) * cham * NHIP)), giay = buoc / NHIP, a = cv.animate([{ transform: `translate3d(0, ${-h}px, 0)` }, { transform: `translate3d(${L.lech}px, 0, 0)` }], { duration: giay * 1000, iterations: Infinity, direction: len ? 'reverse' : 'normal', easing: `steps(${buoc})` }); return () => a.cancel();
 }

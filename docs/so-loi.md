@@ -11,6 +11,7 @@
 - **Cách sửa:** bỏ bảng, tính bằng thuật toán âm lịch múi giờ +7 (`lib/chuDeMua/amLich.ts`), test khoá 2024–2040 và ba năm lệch đã biết (1968, 1985, 2007).
 - **Ảnh hưởng:** chỉ lời chào ở trang; chưa người dùng nào gặp.
 - **Bài học:** âm lịch Việt Nam không phải lịch Trung Quốc. Đừng chép bảng, cũng đừng dùng `Intl` với lịch `chinese` (giờ Bắc Kinh, lại sai ở vài năm).
+
 ### 24/12/2026 — CuongMini — mặt lúc nghỉ "đáng sợ": mắt tròn sáng, miệng cười suốt (MATNGHI2412)
 - **Triệu chứng:** chủ web xem trên web thật, chê con robot đứng yên nhìn chằm chằm và cười trông đáng sợ; bản trước dễ thương hơn.
 - **Nguyên nhân:** `hinhRobot.tsx › Mat` đổi sang mắt chấm tròn có đốm sáng, miệng cười vẽ rõ, màu xanh sáng trên nền tối; mặt đó hiện suốt mà gần như không cử động.
@@ -24,6 +25,13 @@
 - **Cách sửa:** gỡ `DayDen`, `dayDen.ts`, CSS và phần vẽ đèn ở giao diện cũ (`veMua.ts`). Còn vạch màu 2 px ở mép dưới thanh.
 - **Ảnh hưởng:** mọi trang ở chủ đề Noel.
 - **Bài học:** không treo đồ trang trí lên thanh điều hướng.
+
+### 24/12/2026 — Thanh menu — ảnh đại diện bị cắt ở màn 1280 khi đăng nhập gói Pro (MENU1280)
+- **Triệu chứng:** màn rộng 1280 px, ảnh đại diện ở góc phải nằm nửa ngoài màn hình. Cửa sổ 1024 px và 1320 px cũng tràn.
+- **Nguyên nhân:** `nav.module.css › .searchPill` hiện ô tìm dài 208 px từ 1280 px, trong khi tài khoản Pro có thêm nhãn PRO, chuông, tin nhắn và ảnh đại diện. Thanh dài 1317 px trên 1272 px dùng được.
+- **Cách sửa:** ô tìm dài chỉ hiện từ 1400 px, dưới đó là nút kính lúp; 1024 tới 1099 px thu khoảng cách và bề ngang nút tròn.
+- **Ảnh hưởng:** người đăng nhập dùng máy 13 inch; khách và màn từ 1366 px không bị.
+- **Bài học:** kiểm thanh menu bằng tài khoản có nhiều nút nhất (Pro, tiếng Việt), ở đúng các mốc đổi bố cục, không chỉ ở 1440.
 
 ### 24/12/2026 — Ngoại ngữ — ba tiếng cùng ghi "31 thẻ cần ôn" (THETHEOTIENG2412)
 - **Triệu chứng:** ở /language, tiệm Anh, Nhật, Trung hiện cùng một số thẻ, kể cả tiếng chưa học bài nào.

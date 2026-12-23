@@ -15,6 +15,7 @@
  * Phần DB (đọc thẻ/worklog/RAID/provenance, quyền, lưu kỳ báo cáo) ở fptReports.service.ts.
  */
 
+import { maNgan } from '../../utils/chuTuyenTinh.js';
 import { colName, safeSheetName, XSheet, type XStyle } from './xlsxStyled.js';
 
 // ─── A3: bảng quy đổi độ phức tạp → effort ───────────────────────
@@ -89,7 +90,7 @@ export function asComplexity(v: unknown): Complexity | null {
 /** "iter1" | "Iteration 1" | "I1" ⇒ "Iteration 1" (chữ của mẫu); tên khác giữ nguyên. */
 export function iterationLabel(raw: string | null | undefined): string {
   const s = (raw ?? '').trim();
-  const m = /^(?:iter(?:ation)?|i|sprint)\s*[-_ ]?\s*(\d+)$/i.exec(s);
+  const m = /^(?:iter(?:ation)?|i|sprint)\s*[-_ ]?\s*(\d+)$/i.exec(maNgan(s));
   return m ? `Iteration ${Number(m[1])}` : s;
 }
 
@@ -487,7 +488,7 @@ export function iterIndex(names: string[]): Map<string, number> {
   const named = names.filter(Boolean);
   const used = new Set<number>();
   for (const n of named) {
-    const m = /(\d+)\s*$/.exec(n);
+    const m = /(?<!\d)(\d+)\s*$/.exec(n);
     if (m && /iter|sprint|^i\d/i.test(n) && !used.has(Number(m[1]))) { out.set(n, Number(m[1])); used.add(Number(m[1])); }
   }
   let k = 1;

@@ -22,6 +22,7 @@
  *   - Chế độ GIẢ LẬP: ADMIN bấm "Send a test message" ⇒ đề xuất `simulated` đi đúng đường duyệt — thử khi chưa có OA/tên miền.
  */
 
+import { laEmail } from '../../utils/chuTuyenTinh.js';
 import crypto from 'node:crypto';
 import { Prisma } from '@prisma/client';
 import { z } from 'zod';
@@ -87,7 +88,7 @@ function buildConfig(kind: IntakeKind, input: Partial<ChannelInput>, cur: Channe
   const out: ChannelConfig = { ...cur };
   if (kind === 'EMAIL' && input.address !== undefined) {
     const a = input.address.toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a)) throw new BadRequestError('Enter the receiving address, e.g. requests-abc@inbound.example.com', 'WORK_INTAKE_BAD_CONFIG');
+    if (!laEmail(a)) throw new BadRequestError('Enter the receiving address, e.g. requests-abc@inbound.example.com', 'WORK_INTAKE_BAD_CONFIG');
     out.address = a;
   }
   if (kind === 'DISCORD') {

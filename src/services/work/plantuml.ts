@@ -11,6 +11,7 @@
  */
 
 import { deflateRawSync } from 'node:zlib';
+import { locSvg } from '../../utils/svgSach.js';
 import type { DiagramType } from './diagram.js';
 
 export const PLANTUML_EXT = /\.(puml|plantuml|pu|iuml|wsd)$/i;
@@ -52,26 +53,21 @@ export function lintPlantUml(src: string): PumlLint {
 /** Loại sơ đồ đoán từ từ khoá PlantUML. */
 export function typeFromPlantUml(src: string): DiagramType {
   const s = String(src ?? '');
-  if (/^\s*@startmindmap/im.test(s)) return 'MINDMAP';
-  if (/^\s*@startgantt/im.test(s)) return 'GANTT';
-  if (/^\s*(actor|usecase)\b|\(\s*[^)]+\)\s*as\b|^\s*:[^:]+:\s*-+>/im.test(s) && /usecase|\([^)]+\)/i.test(s)) return 'USE_CASE';
-  if (/^\s*(entity|table)\b.*\{/im.test(s)) return 'ERD';
-  if (/^\s*(abstract\s+)?(class|interface|enum)\s+\w+/im.test(s)) return 'CLASS';
-  if (/^\s*\[\*\]\s*-+>|^\s*state\s+\w+/im.test(s)) return 'STATE';
-  if (/^\s*(start|stop)\s*$|^\s*:[^;\n]+;\s*$/im.test(s)) return 'ACTIVITY';
-  if (/^\s*(participant|boundary|control|database|collections|queue)\s+/im.test(s) || /^\s*\w+\s*-+>>?\s*\w+\s*:/m.test(s)) return 'SEQUENCE';
-  if (/^\s*(node|component|cloud|artifact)\s+/im.test(s)) return 'DEPLOYMENT';
+  if (/^[^\S\n]*@startmindmap/im.test(s)) return 'MINDMAP';
+  if (/^[^\S\n]*@startgantt/im.test(s)) return 'GANTT';
+  if (/^[^\S\n]*(actor|usecase)\b|\([^()]+\)\s*as\b|^[^\S\n]*:[^:]+:\s*-+>/im.test(s) && /usecase|\([^()]+\)/i.test(s)) return 'USE_CASE';
+  if (/^[^\S\n]*(entity|table)\b.*\{/im.test(s)) return 'ERD';
+  if (/^[^\S\n]*(abstract\s+)?(class|interface|enum)\s+\w+/im.test(s)) return 'CLASS';
+  if (/^[^\S\n]*\[\*\]\s*-+>|^[^\S\n]*state\s+\w+/im.test(s)) return 'STATE';
+  if (/^[^\S\n]*(start|stop)\s*$|^[^\S\n]*:[^;\n]+;\s*$/im.test(s)) return 'ACTIVITY';
+  if (/^[^\S\n]*(participant|boundary|control|database|collections|queue)\s+/im.test(s) || /^[^\S\n]*\w+\s*-+>>?\s*\w+\s*:/m.test(s)) return 'SEQUENCE';
+  if (/^[^\S\n]*(node|component|cloud|artifact)\s+/im.test(s)) return 'DEPLOYMENT';
   return 'OTHER';
 }
 
 /** Làm sạch SVG trả về (máy render tự host vẫn coi là không tin cậy). */
-export function sanitizeSvg(svg: string): string {
-  return String(svg ?? '')
-    .replace(/<\?xml[^>]*\?>/g, '')
-    .replace(/<script[\s\S]*?<\/script\s*>/gi, '')
-    .replace(/<foreignObject[\s\S]*?<\/foreignObject\s*>/gi, '')
-    .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-    .replace(/(href|xlink:href)\s*=\s*("|')\s*(?!#)[^"']*\2/gi, '$1="#"');
+export function sanitizeSvg(svg: string): string | null {
+  return locSvg(String(svg ?? '').trim(), { href: (v) => v.startsWith('#'), hrefKhac: 'rong', boNgoai: true });
 }
 
 export class PlantUmlUnavailable extends Error {}
@@ -80,7 +76,7 @@ let fetchOverride: ((url: string) => Promise<{ ok: boolean; status: number; text
 /** CHỈ cho test: thay lời gọi máy render. */
 export function _setPlantUmlFetchForTests(fn: typeof fetchOverride): void { fetchOverride = fn; }
 
-export const plantumlServer = () => (process.env.PLANTUML_SERVER_URL ?? '').trim().replace(/\/+$/, '') || null;
+export const plantumlServer = () => (process.env.PLANTUML_SERVER_URL ?? '').trim().replace(/(?<!\/)\/+$/, '') || null;
 
 /** Vẽ SVG ở máy render tự host. Không cấu hình ⇒ PlantUmlUnavailable. */
 export async function renderPlantUml(source: string): Promise<string> {
@@ -93,5 +89,7 @@ export async function renderPlantUml(source: string): Promise<string> {
   })();
   // plantuml-server trả 400 kèm SVG báo lỗi cú pháp — vẫn là SVG hợp lệ để người xem chỗ sai.
   if (!r.text.includes('<svg')) throw new PlantUmlUnavailable(`The PlantUML server answered HTTP ${r.status} without an SVG`);
-  return sanitizeSvg(r.text);
+  const sach = r.text.length <= 20_000_000 ? sanitizeSvg(r.text) : null;
+  if (!sach) throw new PlantUmlUnavailable('The PlantUML server returned an SVG that could not be cleaned safely');
+  return sach;
 }

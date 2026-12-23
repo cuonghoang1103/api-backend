@@ -819,13 +819,15 @@ router.get('/chat/kho-ma', authenticate, async (req: any, res: Response<ApiRespo
 // POST /api/v1/ai/chat/sync
 // Non-streaming fallback
 // ════════════════════════════════════════════════════════════════
-router.post('/chat/sync', optionalAuth, async (req: any, res: Response<ApiResponse>, next) => {
+router.post('/chat/sync', optionalAuth, quotaMiddleware(), async (req: any, res: Response<ApiResponse>, next) => {
   try {
     const { message, sessionId, documentType, topK } = req.body as ChatMessageDto;
 
-    if (!message?.trim()) {
+    if (typeof message !== 'string' || !message.trim()) {
       throw new AppError('Message is required', 400, 'MISSING_MESSAGE');
     }
+    // Cùng trần và cùng hạn mức (khách tính theo IP) với `/chat`.
+    if (message.length > 10000) throw new AppError('Tin nhắn quá dài — tối đa 10.000 ký tự.', 400, 'MESSAGE_TOO_LONG');
 
     const result = await aiService.sendChat({
       userId: req.userId,

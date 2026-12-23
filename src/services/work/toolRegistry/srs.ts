@@ -348,7 +348,7 @@ const qnaAnswer = defineTool({
   input: z.object({ project: projectArg, question: z.union([z.number().int().positive(), z.string().min(1).max(12)]).describe('Number (4) or key ("Q-4")'), answer: z.string().max(20_000).optional(), status: z.enum(QUESTION_STATUSES).optional(), targetRef: z.string().max(60).optional() }),
   run: async (ctx, a) => {
     requireWrite(ctx);
-    const n = typeof a.question === 'number' ? a.question : Number(/(\d+)\s*$/.exec(a.question)?.[1] ?? NaN);
+    const n = typeof a.question === 'number' ? a.question : Number(/(?<!\d)(\d+)\s*$/.exec(a.question)?.[1] ?? NaN);
     if (!Number.isInteger(n) || n <= 0) throw new BadRequestError(`"${String(a.question)}" is not a question`, 'VALIDATION_ERROR');
     const p = await projectFor(ctx, a.project, [['PATCH', `/qna/${n}`]]);
     if (a.answer === undefined && a.status === undefined && a.targetRef === undefined) throw new BadRequestError('Give an answer, a status or a targetRef', 'VALIDATION_ERROR');

@@ -52,7 +52,7 @@ interface Doan { a: Diem; b: Diem }
 /** Rút mọi đoạn thẳng: `<line>` và các chặng của `<path>` (M/L/moveto/lineto). */
 function doanTrongHinh(svg: string): Doan[] {
   const ra: Doan[] = [];
-  for (const m of svg.matchAll(/<line\b[^>]*>/g)) {
+  for (const m of svg.matchAll(/<line\b[^<>]*>/g)) {
     const x1 = thuocTinhSo(m[0], 'x1');
     const y1 = thuocTinhSo(m[0], 'y1');
     const x2 = thuocTinhSo(m[0], 'x2');
@@ -121,7 +121,7 @@ export function docHinh(svg: string): {
   viewBox: [number, number, number, number] | null;
 } {
   const tatCaTron: DuongTron[] = [];
-  for (const m of svg.matchAll(/<circle\b[^>]*>/g)) {
+  for (const m of svg.matchAll(/<circle\b[^<>]*>/g)) {
     const the = m[0];
     const x = thuocTinhSo(the, 'cx');
     const y = thuocTinhSo(the, 'cy');
@@ -133,11 +133,11 @@ export function docHinh(svg: string): {
   const duongTron = tatCaTron.filter((c) => c.r > 5);
 
   const nhan: Array<Diem & { ten: string }> = [];
-  for (const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+  for (const m of svg.matchAll(/<text\b([^<>]*)>([\s\S]*?)<\/text>/g)) {
     const x = thuocTinhSo(m[1], 'x');
     const y = thuocTinhSo(m[1], 'y');
     // Chỉ lấy nhãn ĐỈNH: một chữ in hoa, có thể kèm chỉ số (A, B, M₁, O').
-    const ten = m[2].replace(/<[^>]*>/g, '').trim();
+    const ten = m[2].replace(/<[^<>]*>/g, '').trim();
     if (x !== null && y !== null && /^[A-Z][\d'′₀-₉]?$/.test(ten)) nhan.push({ x, y, ten });
   }
 
@@ -276,7 +276,7 @@ export function kiemHinh(
       ...nhan,
       ...Object.values(diem),
     ];
-    for (const the of svg.matchAll(/<(line|rect)\b[^>]*>/g)) {
+    for (const the of svg.matchAll(/<(line|rect)\b[^<>]*>/g)) {
       for (const a of ['x1', 'x2', 'x', 'cx']) {
         const x = thuocTinhSo(the[0], a);
         const y = thuocTinhSo(the[0], a.replace('x', 'y'));
@@ -327,10 +327,10 @@ export function kiemHinh(
   // hình vẽ, bị che mất, trông không chuyên nghiệp".
   const doan = doanTrongHinh(svg);
   if (doan.length) {
-    for (const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+    for (const m of svg.matchAll(/<text\b([^<>]*)>([\s\S]*?)<\/text>/g)) {
       const x = thuocTinhSo(m[1], 'x');
       const y = thuocTinhSo(m[1], 'y');
-      const chu = m[2].replace(/<[^>]*>/g, '').trim();
+      const chu = m[2].replace(/<[^<>]*>/g, '').trim();
       if (x === null || y === null || !chu || chu.length > 4) continue;
       const co = thuocTinhSo(m[1], 'font-size') ?? 14;
       const neo = /text-anchor="([^"]+)"/.exec(m[1])?.[1] ?? 'start';
@@ -436,5 +436,5 @@ export function thayHinh(cauTraLoi: string, thuTu: number, svgMoi: string): stri
 
 /** Gỡ khối ```check khỏi câu trả lời — nó là dữ liệu cho máy, không phải cho người đọc. */
 export function goKhoiCheck(cauTraLoi: string): string {
-  return cauTraLoi.replace(/\n*```check\s*\n[\s\S]*?```/g, '');
+  return cauTraLoi.replace(/(?<!\n)\n*```check\s*\n[\s\S]*?```/g, '');
 }

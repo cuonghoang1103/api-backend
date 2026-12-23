@@ -229,7 +229,7 @@ export function safeGitlabBase(raw: unknown): string | null {
     const u = new URL(String(raw ?? ''));
     if (u.protocol !== 'https:') return null;
     // Bỏ dấu chấm cuối: `localhost.` / `x.internal.` là cùng một tên với bản không chấm (QA 18/10/2026).
-    const h = u.hostname.toLowerCase().replace(/\.+$/, '');
+    const h = u.hostname.toLowerCase().replace(/(?<!\.)\.+$/, '');
     if (!h || u.username || u.password) return null;
     if (h === 'localhost' || h.endsWith('.localhost') || h.endsWith('.local') || h.endsWith('.internal')) return null;
     if (/^\d+\.\d+\.\d+\.\d+$/.test(h) || h.includes(':') || h.startsWith('[')) return null; // IP thô (v4/v6)

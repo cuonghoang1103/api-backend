@@ -224,7 +224,7 @@ export function deNoiIelts(so: number, muc: string, d: NguonNoiIelts, nguon: str
 /** Phần chữ Hán đứng đầu ("请介绍一下你的家人。 Qǐng… — Hãy…" ⇒ "请介绍一下你的家人。"). */
 export function chuHanDau(s: string): string {
   const m = String(s ?? '').match(/^[^A-Za-zĀ-ɏ]+/);
-  return (m ? m[0] : s).replace(/[\s—–-]+$/, '').trim();
+  return (m ? m[0] : s).replace(/(?<![\s—–-])[\s—–-]+$/, '').trim();
 }
 
 /** Đề HSKK (`kyThi: HSKK`, 3 nhóm: nhắc lại · nghe–trả lời · trả lời) ⇒ kịch bản giám khảo. null nếu đề không đúng dạng. */

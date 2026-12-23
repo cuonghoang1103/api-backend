@@ -60,7 +60,7 @@ let lay: Lay = layMacDinh;
 /** Test thay đường mạng. */
 export function _datNguonLay(f: Lay | null): void { lay = f ?? layMacDinh; nhoMucLuc.clear(); nhoBai.clear(); }
 
-const goc = () => (process.env.SACH_HOC_NGUON_URL || config.frontendUrl || 'https://cuongthai.com').replace(/\/+$/, '');
+const goc = () => (process.env.SACH_HOC_NGUON_URL || config.frontendUrl || 'https://cuongthai.com').replace(/(?<!\/)\/+$/, '');
 const nhoMucLuc = new Map<string, { luc: number; d: MucLucSach }>();
 const nhoBai = new Map<string, MucBai[]>();
 const MUC_LUC_MS = 10 * 60_000;
@@ -96,7 +96,7 @@ export async function noiDungBuoi(khoa: string, b: BuoiSach, phienBan: string): 
 /** Link sâu tới một buổi trên web. */
 export function linkBuoi(khoa: string, b: BuoiSach): string {
   const s = SACH[khoa]!;
-  const base = config.frontendUrl?.replace(/\/+$/, '') || 'https://cuongthai.com';
+  const base = config.frontendUrl?.replace(/(?<!\/)\/+$/, '') || 'https://cuongthai.com';
   if (s.theoBai && b.so !== undefined) return `${base}${s.trang}?bai=${b.so}`;
   return `${base}${s.trang}`;
 }

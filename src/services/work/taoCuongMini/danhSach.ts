@@ -7,7 +7,7 @@
  */
 
 import { foldVi } from '../fold.js';
-import { readXlsx } from '../xlsxStyled.js';
+import { loiDocXlsx, readXlsx } from '../xlsxStyled.js';
 import { CAP, type RosterRow } from './kieu.js';
 
 export type RosterField = 'name' | 'lastName' | 'firstName' | 'studentId' | 'email' | 'role' | 'skills' | 'level' | 'hours' | 'prefs' | 'group' | 'no';
@@ -31,7 +31,7 @@ const HEADERS: Array<[RosterField, string[]]> = [
 const norm = (s: string) => foldVi(s).replace(/[_*`]/g, ' ').replace(/\s+/g, ' ').trim();
 
 export function fieldOfHeader(raw: string): RosterField | null {
-  const h = norm(raw).replace(/[:.()]+$/g, '').trim();
+  const h = norm(raw).replace(/(?<![:.()])[:.()]+$/g, '').trim();
   if (!h) return null;
   for (const [f, names] of HEADERS) if (names.includes(h)) return f;
   // "Họ và tên SV", "MSSV (Student ID)", "Email FPT" — khớp phần đầu/chứa, từ dài trước (tránh "id" khớp nhầm).
@@ -112,7 +112,7 @@ export function textToTable(text: string): string[][] {
   const lines = text.replace(/^﻿/, '').split(/\r?\n/).filter((l) => l.trim());
   const sep = detectDelimiter(lines);
   return lines
-    .filter((l) => !(sep === '|' && /^\s*\|?\s*:?-{2,}/.test(l)))
+    .filter((l) => !(sep === '|' && /^\|? ?:?-{2,}/.test(l.trimStart().slice(0, 200).replace(/\s+/g, ' '))))
     .map((l) => splitLine(l, sep));
 }
 
@@ -216,7 +216,8 @@ export function parseRosterText(text: string): RosterParse {
 export function parseRosterFile(buf: Buffer, fileName: string): RosterParse {
   const lower = fileName.toLowerCase();
   if (lower.endsWith('.xlsx') || lower.endsWith('.xlsm')) {
-    const sheets = readXlsx(buf);
+    let sheets: ReturnType<typeof readXlsx>;
+    try { sheets = readXlsx(buf); } catch (e) { return { rows: [], headerFound: false, columns: [], warnings: [loiDocXlsx(e, 'This is not an .xlsx file')] }; }
     for (const sh of sheets) {
       const table: string[][] = [];
       for (let r = 1; r <= Math.min(sh.maxRow, CAP.members + 20); r++) {

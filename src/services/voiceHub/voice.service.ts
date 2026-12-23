@@ -50,7 +50,7 @@ async function ensureUniqueSlug(baseValue: string, excludeId?: number): Promise<
 
 /** Extract an 11-char YouTube video id from a URL or bare id. Returns null if none. */
 export function parseYoutubeId(input: string | null | undefined): string | null {
-  const s = String(input ?? '').trim();
+  const s = String(input ?? '').slice(0, 2000).trim();
   if (!s) return null;
   if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
   const patterns = [

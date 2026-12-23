@@ -16,10 +16,11 @@
  * ⚠️ MÁY NHÀ CÓ THỂ TẮT. Mọi hàm ở đây phải trả về "không có" thay vì ném, để
  * Trợ lý lùi về tìm theo từ khoá — mất độ tinh, không mất tính năng.
  */
+import { boKhoiThe, RE_THE } from '../utils/chuTuyenTinh.js';
 import { prisma } from '../config/database.js';
 import { logger } from '../utils/logger.js';
 
-const NHUNG_URL = (process.env.NHUNG_URL || 'http://172.18.0.1:18101').replace(/\/+$/, '');
+const NHUNG_URL = (process.env.NHUNG_URL || 'http://172.18.0.1:18101').replace(/(?<!\/)\/+$/, '');
 const NHUNG_KEY = process.env.LLM_LOCAL_API_KEY || '';
 const SO_CHIEU = 1024;
 
@@ -30,9 +31,8 @@ const CHONG_LAN = 200;
 const TRAN_MAU = 40;
 
 export function boThe(html: string): string {
-  return html
-    .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
+  return boKhoiThe(html, ['script', 'style'], ' ')
+    .replace(RE_THE, ' ')
     .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
     .replace(/\s+/g, ' ')
     .trim();

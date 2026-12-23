@@ -69,7 +69,7 @@ export function readAppState<T extends Record<string, unknown>>(secret: string, 
 // ─── Manifest ─────────────────────────────────────────────────────
 
 export function appManifest(base: string, opts: { name?: string } = {}) {
-  const b = base.replace(/\/+$/, '');
+  const b = base.replace(/(?<!\/)\/+$/, '');
   return {
     name: (opts.name ?? 'CT Work by CuongThai').slice(0, 34),
     url: b,

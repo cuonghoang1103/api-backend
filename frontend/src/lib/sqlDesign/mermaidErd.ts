@@ -34,7 +34,7 @@ function sqlType(raw: string, d: Dialect): DataType {
     case 'ENUM': return mk('VARCHAR', [30]);
     default: {
       // Đã là kiểu SQL: VARCHAR(100), decimal(12,0), nvarchar(max)…
-      const m = /^([A-Za-z][A-Za-z0-9 ]*?)\s*(?:\(([^)]*)\))?$/.exec(t.replace(/-/g, ','));
+      const m = /^([A-Za-z][A-Za-z0-9 ]*?)\s*(?:\(([^)]*)\))?$/.exec(t.slice(0, 300).replace(/-/g, ','));
       if (m) {
         const args = (m[2] ?? '').split(',').map((x) => x.trim()).filter(Boolean).map((x) => (/^\d+$/.test(x) ? Number(x) : x.toUpperCase()));
         return mk(m[1].toUpperCase(), args);

@@ -141,7 +141,7 @@ export function generateEpBva(raw: unknown): DesignResult {
   }
   for (const { f, classes } of all) {
     for (const c of classes.filter((x) => !x.valid && !x.boundary)) {
-      push(`${f.name} ${c.label}`, { ...nominal, [f.name]: c.sample }, `Rejected: ${f.name} ${c.label.replace(/\s*\(invalid partition\)/, '')} is not allowed`, 'A', ['EP']);
+      push(`${f.name} ${c.label}`, { ...nominal, [f.name]: c.sample }, `Rejected: ${f.name} ${c.label.replace(/(?<!\s)\s*\(invalid partition\)/, '')} is not allowed`, 'A', ['EP']);
     }
   }
   const total = all.reduce((n, x) => n + x.classes.length, 0);

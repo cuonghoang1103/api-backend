@@ -91,7 +91,7 @@ export async function chamJavaMayNha(testsJson: unknown, code: unknown, cheDo: '
   };
   const than = JSON.stringify(yc);
   const tg = Date.now();
-  const goc = (process.env.CODELAB_CHAM_URL || URL_MAC_DINH).replace(/\/+$/, '');
+  const goc = (process.env.CODELAB_CHAM_URL || URL_MAC_DINH).replace(/(?<!\/)\/+$/, '');
 
   // 1. dò sức khoẻ (trần 4 s): hầm đứt / máy nhà tắt ⇒ báo ngay, không giữ người học chờ tới trần tổng
   try {

@@ -428,7 +428,7 @@ export const HELP_TOPIC_BY_ID: Record<string, HelpTopic> = Object.fromEntries(HE
 
 // ─── Phân tích đầu ra của model (THUẦN, kiểm được, không mạng) ────────
 
-const TOPICS_LINE = /^\s*TOPICS\s*:\s*(.*)$/im;
+const TOPICS_LINE = /^[^\S\n]*TOPICS\s*:\s*(.*)$/im;
 
 /**
  * Tách câu trả lời khỏi dòng `TOPICS: id1,id2` ở cuối. Trả về câu trả lời đã

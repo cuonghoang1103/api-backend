@@ -23,6 +23,7 @@
  * chính, gửi ra ngoài, xoá dự án/không gian — xem docs/cuongmini-ctwork-parity.md mục "Chỉ người".
  */
 
+import { chuTieuDe } from '../../../utils/chuTuyenTinh.js';
 import { Prisma } from '@prisma/client';
 import { z } from 'zod';
 import { prisma } from '../../../config/database.js';
@@ -71,7 +72,7 @@ async function issueHit(ctx: McpCtx, project: string, issue: unknown, routes: (n
 
 /** "Q-4" / "R-3" / 4 ⇒ 4. */
 function numOf(ref: number | string, what: string): number {
-  const n = typeof ref === 'number' ? ref : Number(/(\d+)\s*$/.exec(ref)?.[1] ?? NaN);
+  const n = typeof ref === 'number' ? ref : Number(/(?<!\d)(\d+)\s*$/.exec(ref)?.[1] ?? NaN);
   if (!Number.isInteger(n) || n <= 0) throw new BadRequestError(`"${String(ref)}" is not a ${what}`, 'VALIDATION_ERROR');
   return n;
 }
@@ -170,9 +171,9 @@ const webLinkRemove = defineTool({
     const { p, n, key } = await issueHit(ctx, a.project, a.issue, (n) => [['DELETE', `/issues/${n}/web-links/1`]]);
     let id = a.id;
     if (!id) {
-      const want = a.url!.trim().replace(/\/+$/, '');
+      const want = a.url!.trim().replace(/(?<!\/)\/+$/, '');
       const rows = await prisma.workIssueWebLink.findMany({ where: { issue: { projectId: p.id, number: n, deletedAt: null } }, select: { id: true, url: true } });
-      const hit = rows.filter((r) => r.url.replace(/\/+$/, '') === want);
+      const hit = rows.filter((r) => r.url.replace(/(?<!\/)\/+$/, '') === want);
       if (hit.length !== 1) throw new NotFoundError(`No web link ${a.url} on ${key}`);
       id = hit[0].id;
     }
@@ -278,7 +279,7 @@ const pageUpdate = defineTool({
     if (a.title === undefined && a.markdown === undefined && a.status === undefined) throw new BadRequestError('Pass title, markdown or status', 'VALIDATION_ERROR');
     const p = await projectFor(ctx, a.project, [['PATCH', `/pages/${a.page}`]]);
     const cur = await pages.getPage(ctx.userId, p.id, a.page) as { title: string; version: number };
-    const content = a.markdown !== undefined ? markdownToTiptap(a.markdown, { dropTitle: /^\s*#\s+/.test(a.markdown) && (a.title ?? cur.title).trim() === (/^\s*#\s+(.+?)\s*#*\s*$/m.exec(a.markdown)?.[1] ?? '').trim() }).doc : undefined;
+    const content = a.markdown !== undefined ? markdownToTiptap(a.markdown, { dropTitle: /^\s*#\s+/.test(a.markdown) && (a.title ?? cur.title).trim() === (chuTieuDe(a.markdown.trimStart().split('\n')[0].trim(), 1) ?? '') }).doc : undefined;
     const r = await pages.updatePage(ctx.userId, p.id, a.page, {
       ...(a.title !== undefined ? { title: a.title } : {}), ...(content ? { contentJson: content } : {}), ...(a.status ? { status: a.status } : {}),
       baseVersion: cur.version, ...(a.versionNote ? { versionNote: a.versionNote } : {}), aiAssisted: true,
@@ -588,9 +589,9 @@ const chatDelete = defineTool({
 
 async function resourceIdOf(projectId: number, ref: number | string): Promise<number> {
   if (typeof ref === 'number') return ref;
-  const want = ref.trim().replace(/\/+$/, '');
+  const want = ref.trim().replace(/(?<!\/)\/+$/, '');
   const rows = await prisma.workResource.findMany({ where: { projectId }, select: { id: true, url: true } });
-  const hit = rows.filter((r) => r.url.replace(/\/+$/, '') === want);
+  const hit = rows.filter((r) => r.url.replace(/(?<!\/)\/+$/, '') === want);
   if (hit.length !== 1) throw new NotFoundError(`No resource with URL ${ref} — call project_resources`);
   return hit[0].id;
 }
@@ -690,7 +691,7 @@ const projectRepos = defineTool({
     };
     if (gh?.repoFullName) add(repoOfUrl(`https://github.com/${gh.repoFullName}`, 'Code page (GitHub connection)'));
     if (gl?.repoPath) {
-      const webBase = String((gl.config as { webBase?: unknown } | null)?.webBase ?? 'https://gitlab.com').replace(/\/+$/, '');
+      const webBase = String((gl.config as { webBase?: unknown } | null)?.webBase ?? 'https://gitlab.com').replace(/(?<!\/)\/+$/, '');
       const host = (() => { try { return new URL(webBase).hostname; } catch { return 'gitlab.com'; } })();
       add({ source: 'Code page (GitLab connection)', host, path: gl.repoPath, web: `${webBase}/${gl.repoPath}`, cloneHttps: `${webBase}/${gl.repoPath}.git`, cloneSsh: `git@${host}:${gl.repoPath}.git`, defaultBranch: null });
     }

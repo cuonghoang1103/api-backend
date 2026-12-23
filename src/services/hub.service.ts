@@ -11,6 +11,8 @@
 // 95% of sites because Open Graph markup is repetitive; we only fall
 // back to <title>/<meta name=description> when og:* tags are absent.
 
+import { khoiThe } from '../utils/chuTuyenTinh.js';
+import { theMeta } from '../utils/svgSach.js';
 import { prisma } from '../config/database.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { goiMotChang, ipCongKhai, LoiTai } from './linkNgoai/taiAnToan.js';
@@ -1050,35 +1052,25 @@ async function uniquePublicSlug(): Promise<string> {
   return `${nanoid(8)}${Date.now().toString(36)}`;
 }
 
-function pickMeta(html: string, names: string[]): string | null {
+/** Giá trị thẻ meta đầu tiên khớp một trong các tên. */
+export function pickMeta(html: string, names: string[]): string | null {
+  const ds = theMeta(html);
   for (const name of names) {
-    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const re = new RegExp(
-      `<meta[^>]+(?:property|name)\\s*=\\s*["']${escaped}["'][^>]*content\\s*=\\s*["']([^"']+)["']`,
-      'i',
-    );
-    const m = html.match(re);
-    if (m?.[1]) return decodeHtmlEntities(m[1].trim());
-    // Try the alternative order: content= before property= (rare but valid HTML).
-    const re2 = new RegExp(
-      `<meta[^>]+content\\s*=\\s*["']([^"']+)["'][^>]+(?:property|name)\\s*=\\s*["']${escaped}["']`,
-      'i',
-    );
-    const m2 = html.match(re2);
-    if (m2?.[1]) return decodeHtmlEntities(m2[1].trim());
+    const n = name.toLowerCase();
+    const c = ds.find((t) => (t.get('property')?.toLowerCase() === n || t.get('name')?.toLowerCase() === n) && t.get('content'))?.get('content');
+    if (c) return decodeHtmlEntities(c.trim());
   }
   return null;
 }
 
 function pickTagTitle(html: string): string | null {
-  const m = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
-  if (!m?.[1]) return null;
-  return decodeHtmlEntities(m[1].trim()).slice(0, 500);
+  for (const k of khoiThe(html, ['title'])) return k.trong ? decodeHtmlEntities(k.trong.slice(0, 5000).trim()).slice(0, 500) : null;
+  return null;
 }
 
 function pickFavicon(html: string, baseUrl: URL): string | null {
   // Look for <link rel="icon" ...> or rel="shortcut icon"
-  const linkRe = /<link[^>]+rel\s*=\s*["'](?:shortcut\s+icon|icon|apple-touch-icon)["'][^>]+href\s*=\s*["']([^"']+)["']/gi;
+  const linkRe = /<link\b(?=[^<>]{0,2000}\srel\s{0,5}=\s{0,5}["'](?:shortcut\s{1,5}icon|icon|apple-touch-icon)["'])[^<>]{0,2000}?\shref\s{0,5}=\s{0,5}["']([^"'<>]+)["']/gi;
   let m: RegExpExecArray | null;
   let best: string | null = null;
   while ((m = linkRe.exec(html)) !== null) {

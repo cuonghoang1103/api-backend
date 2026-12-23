@@ -23,6 +23,7 @@
  * Khoá R2 = băm của (giọng, tốc độ, kiểu, chữ): cùng một câu chỉ tốn tiền
  * sinh đúng một lần cho cả trang web, mọi người học sau nghe lại file đó.
  */
+import { tachGon } from '../../utils/chuTuyenTinh.js';
 import crypto from 'node:crypto';
 import { BadRequestError } from '../../middleware/errorHandler.js';
 import { objectExists, putObject, buildPublicUrl } from '../../config/r2.js';
@@ -118,7 +119,7 @@ const escXml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').rep
  * "dot", "Greenwood Road") đọc như từ thường.
  */
 function ssmlDanhVan(text: string): string {
-  const parts = text.split(/\s*,\s*/).filter(Boolean);
+  const parts = tachGon(text, ',').filter(Boolean);
   const body = parts
     .map((p) => (/^[A-Za-z0-9]$/.test(p)
       ? `<say-as interpret-as="characters">${escXml(p)}</say-as>`
@@ -158,7 +159,7 @@ async function docGoogleDich(text: string, giong: Giong, bam: string, danhVan: b
   const keyGt = `ielts/audio/gt-${giong.slice(0, 2)}/${bam}.mp3`;
   if (await objectExists(keyGt)) return { url: buildPublicUrl(keyGt), giongDon: true };
   const tl = giong.startsWith('ja') ? 'ja' : giong.startsWith('zh') ? 'zh-CN' : giong.startsWith('us') ? 'en-US' : giong.startsWith('au') || giong.startsWith('nz') ? 'en-AU' : giong.startsWith('ca') ? 'en-US' : 'en-GB';
-  const doc = danhVan ? text.split(/\s*,\s*/).join('. ') : text;
+  const doc = danhVan ? tachGon(text, ',').join('. ') : text;
   const mp3 = await synthesizeGoogle(doc, tl);
   const { url } = await putObject(keyGt, mp3, 'audio/mpeg');
   return { url, giongDon: true };

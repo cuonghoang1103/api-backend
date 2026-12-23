@@ -587,7 +587,7 @@ class Parser {
     if (this.i === start) { const t = this.peek(); this.err('SQL_DEFAULT_EMPTY', t, 'DEFAULT cần một giá trị (ví dụ DEFAULT 0, DEFAULT N\'…\', DEFAULT SYSDATETIME())', 'DEFAULT needs a value (e.g. DEFAULT 0, DEFAULT \'…\', DEFAULT CURRENT_TIMESTAMP)'); }
     let e = this.exprOf(start, this.i);
     // ((0)) kiểu SSMS ⇒ 0
-    while (e.toks.length >= 2 && e.toks[0].v === '(' && e.toks[e.toks.length - 1].v === ')' && balancedInner(e.toks)) e = { text: e.text.replace(/^\(\s*/, '').replace(/\s*\)$/, ''), toks: e.toks.slice(1, -1) };
+    while (e.toks.length >= 2 && e.toks[0].v === '(' && e.toks[e.toks.length - 1].v === ')' && balancedInner(e.toks)) e = { text: e.text.replace(/^\(\s*/, '').slice(0, -1).trimEnd(), toks: e.toks.slice(1, -1) };
     return e;
   }
 

@@ -253,7 +253,7 @@ export function mentionsQuality(text: string): boolean {
 
 // ─── Acceptance criteria · edge case · câu yêu cầu ───────────────
 
-const AC_HEADING = /(acceptance\s+criteria|tiêu\s+chí\s+(chấp\s+nhận|nghiệm\s+thu)|điều\s+kiện\s+(chấp\s+nhận|hoàn\s+thành)|definition\s+of\s+done|^\s*ac\s*[:\d])/imu;
+const AC_HEADING = /(acceptance\s+criteria|tiêu\s+chí\s+(chấp\s+nhận|nghiệm\s+thu)|điều\s+kiện\s+(chấp\s+nhận|hoàn\s+thành)|definition\s+of\s+done|^[^\S\n]*ac\s*[:\d])/imu;
 const AC_LINE = /^\s*(?:[-*•]\s*)?(?:(?:given|then)\s|(?:happy|unhappy|ac\s*\d*|scenario|kịch\s*bản|cho\s*trước|khi|thì|tiêu\s*chí\s*\d*)\s*:)/iu;
 const GHERKIN = /(?<![\p{L}])(given|cho trước)(?![\p{L}])[\s\S]{0,300}?(?<![\p{L}])(then|thì)(?![\p{L}])/iu;
 
@@ -264,9 +264,9 @@ export function acceptanceCriteria(text: string, taskItems = 0): { has: boolean;
   let count = 0;
   let inSection = false;
   for (const line of lines) {
-    const t = line.trim();
+    const t = line.slice(0, 5000).trim();
     if (!t) continue;
-    if (AC_HEADING.test(t) && t.length < 80) { inSection = true; continue; }
+    if (t.length < 80 && AC_HEADING.test(t)) { inSection = true; continue; }
     if (AC_LINE.test(t)) { count++; continue; }
     if (inSection && /^(\d+[.)]|[-*•])\s+/.test(t)) { count++; continue; }
     if (inSection && t.length < 300 && !/[:：]$/.test(t)) count++;
@@ -274,7 +274,7 @@ export function acceptanceCriteria(text: string, taskItems = 0): { has: boolean;
     if (inSection && /[:：]$/.test(t)) inSection = false;
   }
   count += taskItems;
-  const unhappy = (s.match(/(^|\n)\s*(?:[-*•]\s*)?unhappy\s*:/gi) ?? []).length;
+  const unhappy = (s.match(/(^|\n)[^\S\n]*(?:[-*•]\s*)?unhappy\s*:/gi) ?? []).length;
   return { has: count > 0 || GHERKIN.test(s), count: Math.max(count, GHERKIN.test(s) ? 1 : 0), unhappy };
 }
 
@@ -768,8 +768,9 @@ const AI_NAME = /(claude|anthropic|openai|chatgpt|gpt-?\d|codex|copilot|gemini|b
 /** Model AI trong trailer `Co-Authored-By: <tên> <email>` của commit/PR. Không có ⇒ null. */
 export function aiCoAuthorIn(text: string | null | undefined): string | null {
   if (!text) return null;
-  for (const m of text.matchAll(/^[ \t>]*co-authored-by:\s*([^<\n]+?)\s*<([^>\n]*)>/gim)) {
+  for (const m of text.matchAll(/^[ \t>]*co-authored-by:([^<\n]+)<([^<>\n]*)>/gim)) {
     const name = m[1].trim();
+    if (!name) continue;
     if (AI_NAME.test(name) || AI_NAME.test(m[2]) || /noreply@anthropic\.com/i.test(m[2])) return name.slice(0, 120);
   }
   return null;

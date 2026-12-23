@@ -1,3 +1,4 @@
+import { laEmail } from '../utils/chuTuyenTinh.js';
 import { Router, type Response } from 'express';
 import { Prisma } from '@prisma/client';
 import { nanoid } from 'nanoid';
@@ -1126,7 +1127,7 @@ router.post('/orders', authenticate, shopOrderLimiter, async (req: any, res: Res
     if (!buyerName || !buyerEmail || !items?.length) {
       throw new AppError('Thiếu thông tin bắt buộc', 400);
     }
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(buyerEmail))) {
+    if (!laEmail(String(buyerEmail))) {
       throw new AppError('Email không hợp lệ', 400);
     }
     if (items.length > 50) throw new AppError('Một đơn tối đa 50 dòng sản phẩm', 400);

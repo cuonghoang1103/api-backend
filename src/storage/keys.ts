@@ -27,7 +27,7 @@ function randomSuffix(): string {
 
 /** Always use forward slashes in keys, regardless of host OS. */
 function normalize(key: string): string {
-  return key.replace(/\\/g, '/').replace(/^\/+/, '').replace(/\/+$/, '');
+  return key.replace(/\\/g, '/').replace(/^\/+/, '').replace(/(?<!\/)\/+$/, '');
 }
 
 /** Build a key under the given category. `originalName` is used

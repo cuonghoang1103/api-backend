@@ -451,4 +451,4 @@ export function scheduleDue(
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-export const validEmail = (e: string) => EMAIL_RE.test(e) && e.length <= 254 && !e.endsWith('@agents.invalid');
+export const validEmail = (e: string) => e.length <= 254 && EMAIL_RE.test(e) && !e.endsWith('@agents.invalid');

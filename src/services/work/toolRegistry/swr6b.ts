@@ -10,6 +10,7 @@
  * Không có lệnh nhận/bỏ đề xuất, mở/đóng khảo sát, xác nhận prototype, đổi RACI: người làm (service + AGENT_DENIED_ROUTES chặn).
  */
 
+import { maNgan } from '../../../utils/chuTuyenTinh.js';
 import { z } from 'zod';
 import { BadRequestError } from '../../../middleware/errorHandler.js';
 import { issueNumber, projectFor, requireWrite } from '../../../mcp/context.js';
@@ -26,12 +27,12 @@ const shArg = z.union([z.number().int().positive(), z.string().min(1).max(12)]).
 const elcArg = z.union([z.number().int().positive(), z.string().min(1).max(12)]).describe('Session number (3) or ID ("ELC-3")');
 const url = (p: { workspaceSlug: string; key: string }, tab: string) => `/work/${p.workspaceSlug}/${p.key}/wiegers?tab=${tab}`;
 const elcNo = (r: number | string) => {
-  const m = /^\s*(?:ELC\s*-?\s*)?(\d{1,6})\s*$/i.exec(String(r));
+  const m = /^\s*(?:ELC\s*-?\s*)?(\d{1,6})\s*$/i.exec(maNgan(r));
   if (!m) throw new BadRequestError(`"${String(r)}" is not a session (use 3 or "ELC-3")`, 'VALIDATION_ERROR');
   return Number(m[1]);
 };
 const shNo = (r: number | string) => {
-  const m = /^\s*(?:SH\s*-?\s*)?(\d{1,6})\s*$/i.exec(String(r));
+  const m = /^\s*(?:SH\s*-?\s*)?(\d{1,6})\s*$/i.exec(maNgan(r));
   if (!m) throw new BadRequestError(`"${String(r)}" is not a stakeholder (use 2 or "SH-2")`, 'VALIDATION_ERROR');
   return Number(m[1]);
 };

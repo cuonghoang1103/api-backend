@@ -64,7 +64,7 @@ function plain(html: string | null | undefined, cap = 7000): string {
   return html
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/(p|li|h[1-6]|tr|pre)>/gi, '\n')
-    .replace(/<[^>]+>/g, ' ')
+    .replace(/<[^<>]+>/g, ' ')
     .replace(RE_THUC_THE, motThucThe)
     .replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n')
     .trim().slice(0, cap);

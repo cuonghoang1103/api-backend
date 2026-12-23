@@ -41,7 +41,7 @@ export function tachTu(s: string): VanBan {
     .replace(/\b(do|does|did|is|are|was|were|wo|ca|could|should|would|has|have|had)n't\b/g, '$1 not').replace(/\bcannot\b/g, 'can not');
   const tu: Tu[] = [];
   let cau = 0;
-  for (const m of t.matchAll(/[\p{L}\p{N}#%+]+|[.!?;:\n]+(?=\s|$)|,/gu)) {
+  for (const m of t.matchAll(/[\p{L}\p{N}#%+]+|(?<![.!?;:\n])[.!?;:\n]+(?=\s|$)|,/gu)) {
     const c = m[0];
     if (/^[.!?;:\n]/.test(c)) { cau++; continue; }
     if (c === ',') continue;
@@ -217,7 +217,7 @@ export function neuY(vb: VanBan, khoa: string, synonyms: SynonymMap = {}, boQua:
   for (const cach of cachCuaKhoa(khoa, synonyms)) {
     // "in (" và khoá chỉ có ký hiệu: so thẳng trên chữ gốc.
     if (/^\p{L}{1,3}\s*\($/u.test(cach.trim())) {
-      const m = new RegExp(`(?<!\\p{L})${cach.trim().replace(/\s*\($/, '')}\\s*\\(`, 'iu').exec(vb.tho);
+      const m = new RegExp(`(?<!\\p{L})${cach.trim().replace(/(?<!\s)\s*\($/, '')}\\s*\\(`, 'iu').exec(vb.tho);
       if (m) return [0, 0];
       continue;
     }

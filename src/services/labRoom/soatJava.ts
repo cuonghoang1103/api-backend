@@ -20,6 +20,7 @@
  * có hàm static, nối chuỗi bằng +) thì báo "rủi ro", không báo "trượt".
  */
 import AdmZip from 'adm-zip';
+import { coHan, QuaHan } from '../../utils/coHan.js';
 
 export type KetMuc = 'dat' | 'truot' | 'ruiRo';
 
@@ -106,7 +107,9 @@ interface Dong {
 }
 
 function tachDong(text: string): Dong[] {
-  const raws = text.replace(/\r\n?/g, '\n').split('\n');
+  // Mã Java thật không có dòng nào dài tới vậy; gần trăm phép dò phía dưới chạy trên từng dòng, nhiều phép tốn theo lập phương
+  // của một dải khoảng trắng.
+  const raws = text.replace(/\r\n?/g, '\n').split('\n').map((l) => (l.length < 100 ? l : l.slice(0, 2000).replace(/[^\S\n]{100,}/g, ' '.repeat(100))));
   const ds: Dong[] = raws.map((raw, i) => ({ so: i + 1, raw, code: '', coComment: false, chuoi: [], trongBlock: false }));
   let state: 'code' | 'block' | 'string' | 'char' = 'code';
   let buf = '';
@@ -447,7 +450,7 @@ function goiCuaDuong(duong: string, text: string): string {
     const phan = m[1]!.split('/');
     return phan.length >= 2 ? phan[0]! : '';
   }
-  const p = /^\s*package\s+([\w.]+)\s*;/m.exec(text);
+  const p = /^[^\S\n]*package\s+([\w.]+)\s*;/m.exec(text);
   return p ? p[1]!.split('.')[0]! : '';
 }
 
@@ -574,7 +577,7 @@ function soatTep(t: TepDaDoc, g: GhiLoi) {
   const ngoaiConstants = goi !== 'constants';
 
   // 1.2 package chữ thường
-  const pk = /^\s*package\s+([\w.]+)\s*;/m.exec(code.join('\n'));
+  const pk = /^[^\S\n]*package\s+([\w.]+)\s*;/m.exec(code.join('\n'));
   if (pk && pk[1] !== pk[1]!.toLowerCase()) g.ghi('1.2', 'truot', f, null, `package "${pk[1]}" phải viết thường`);
 
   // 3.6 import không dùng
@@ -590,7 +593,7 @@ function soatTep(t: TepDaDoc, g: GhiLoi) {
     const d = ds[i]!;
     const c = d.code;
     const s = c.trim();
-    const daiCode = c.replace(/\s+$/, '').length;
+    const daiCode = c.replace(/(?<!\s)\s+$/, '').length;
     if (daiCode > 100) g.ghi('2.3', 'truot', f, d.so, `dòng code dài ${daiCode} ký tự (> 100)`);
     if (s === '{') g.ghi('2.1', 'truot', f, d.so, '"{" đứng riêng một dòng — phải ở cuối dòng khai báo');
     if (/[^\s{]\s*\}\s*$/.test(c) && !/\{.*\}/.test(c) && s !== '}' && !s.startsWith('}')) {
@@ -774,7 +777,7 @@ function soatTep(t: TepDaDoc, g: GhiLoi) {
     // 2.8 dòng trống giữa các method
     let k = h.dong - 2;
     while (k >= 0 && ((ds[k]!.coComment && !code[k]!.trim()) || code[k]!.trim().startsWith('@') || ds[k]!.trongBlock)) k -= 1;
-    if (k >= 0 && ds[k]!.raw.trim() && !code[k]!.replace(/\s+$/, '').endsWith('{')) {
+    if (k >= 0 && ds[k]!.raw.trim() && !code[k]!.replace(/(?<!\s)\s+$/, '').endsWith('{')) {
       g.ghi('2.8', 'truot', f, h.dong, `thiếu dòng trống giữa các method (trước "${h.ten}")`);
     }
     // tham số: tên, trùng field, không dùng
@@ -831,7 +834,7 @@ function soatTep(t: TepDaDoc, g: GhiLoi) {
     const c = code[q]!;
     if (sauCap >= 1 && !c.trim() && ds[q]!.coComment && !ds[q]!.trongBlock && ds[q]!.raw.trim().startsWith('//')) {
       const p = q - 1;
-      if (p >= 0 && ds[p]!.raw.trim() && code[p]!.trim() && !code[p]!.replace(/\s+$/, '').endsWith('{') && !trongThan(q)) {
+      if (p >= 0 && ds[p]!.raw.trim() && code[p]!.trim() && !code[p]!.replace(/(?<!\s)\s+$/, '').endsWith('{') && !trongThan(q)) {
         g.ghi('2.8', 'truot', f, q + 1, 'thiếu dòng trống TRƯỚC comment');
       }
     }
@@ -853,7 +856,7 @@ function soatTep(t: TepDaDoc, g: GhiLoi) {
       coTren = ds[p]!.coComment || ds[p]!.trongBlock;
       break;
     }
-    if (!coTren && c.replace(/\s+$/, '').endsWith('{')) {
+    if (!coTren && c.replace(/(?<!\s)\s+$/, '').endsWith('{')) {
       let n = q + 1;
       while (n < ds.length && !ds[n]!.raw.trim()) n += 1;
       if (n < ds.length && ds[n]!.coComment) coTren = true;
@@ -868,11 +871,15 @@ function soatTep(t: TepDaDoc, g: GhiLoi) {
 /** Loại của một dòng trong thân method — để biết chỗ nào thiếu dòng trống (mục 2.8). */
 type LoaiDong = 'mo' | 'khai' | 'lenh' | 'comment' | 'rong' | 'dong';
 
+/** Phần code của từng dòng, tính một lần cho mỗi tệp: hàm dưới chạy cho từng phương thức. */
+const KHO_MA = new WeakMap<Dong[], string[]>();
+function maCua(ds: Dong[]): string[] { let c = KHO_MA.get(ds); if (!c) { c = ds.map((d) => d.code); KHO_MA.set(ds, c); } return c; }
+
 function soatThan(
   h: HamJava, chiSo: number[], ds: Dong[], tenTruong: Map<string, TruongJava>, truongChuoi: Set<string>,
   f: string, g: GhiLoi, kiemTen: (ten: string, kieu: string, so: number, noi: string) => void,
 ) {
-  const code = ds.map((d) => d.code);
+  const code = maCua(ds);
   const bienChuoi = new Set(truongChuoi);
   for (const [kieu, ten] of h.thamSo) if (kieu === 'String') bienChuoi.add(ten);
   const chong: Array<{ daCoLenh: boolean }> = [{ daCoLenh: false }];
@@ -958,7 +965,7 @@ function soatThan(
             loaiNay = 'mo';
           }
         }
-        const fe = /^\s*for\s*\(\s*(?:final\s+)?([\w.<>[\], ]+?)\s+(\w+)\s*:/.exec(c);
+        const fe = /^\s*for\s*\(\s*(?:final\s+)?([\w.<>[\], ]+?)\s+(\w+)\s*:/.exec(c.replace(/\s+/g, ' '));
         if (fe) {
           kiemTen(fe[2]!, fe[1]!, d.so, 'biến lặp');
           if (tenTruong.has(fe[2]!)) g.ghi('3.2', 'truot', f, d.so, `biến lặp "${fe[2]}" trùng tên field`);
@@ -984,29 +991,34 @@ function soatThan(
   // 3.3 + 3.5 trên điều kiện if/while
   const noi = chiSo.map((q) => code[q]!).join('\n');
   const dongDau = (h.than ? h.than[0] : 0) + 2;
+  /** Đếm số dòng trước mỗi chỗ khớp trong MỘT lượt đi: các chỗ khớp tới theo thứ tự tăng dần. */
+  const demDong = () => { let vt = 0; let n = 0; return (toi: number) => { for (; vt < toi; vt++) if (noi[vt] === '\n') n++; return n; }; };
+  let dem = demDong();
   for (const m of noi.matchAll(/\b(if|while)\s*\(/g)) {
     const bd = (m.index || 0) + m[0].length;
     let dd = 1;
     let q = bd;
-    while (q < noi.length && dd) {
+    const het = Math.min(noi.length, bd + 5000); // điều kiện thật dài vài trăm ký tự; ngoặc hở thì không đi tới hết tệp
+    while (q < het && dd) {
       if (noi[q] === '(') dd += 1;
       else if (noi[q] === ')') dd -= 1;
       q += 1;
     }
     const dk = noi.slice(bd, q - 1).replace(/\n/g, ' ');
-    const so = dongDau + noi.slice(0, m.index).split('\n').length - 1;
+    const so = dongDau + dem(m.index);
     for (const [muc, ghi] of soatNgoac(dk)) g.ghi('3.3', muc, f, so, ghi);
-    for (const ss of dk.matchAll(/(\w+)\s*(==|!=)\s*(\w+)/g)) {
+    for (const ss of dk.matchAll(/(?<!\w)(\w+)\s*(==|!=)\s*(\w+)/g)) {
       const [, a, op, b2] = ss;
       if ((bienChuoi.has(a!) && b2 !== 'null') || (bienChuoi.has(b2!) && a !== 'null')) {
         g.ghi('3.5', 'truot', f, so, `so sánh String "${a} ${op} ${b2}" bằng ==`);
       }
     }
   }
-  for (const m of noi.matchAll(/(?:\breturn\s+|[^=!<>]=\s*)([^;{]+);/g)) {
+  dem = demDong();
+  for (const m of noi.matchAll(/(?:\breturn\s+|[^=!<>]=\s*)(?=\S)([^;{]{1,2000});/g)) {
     const bt = m[1]!;
     if (bt.trim().startsWith('new ') || bt.includes('->')) continue;
-    const so = dongDau + noi.slice(0, m.index).split('\n').length - 1;
+    const so = dongDau + dem(m.index);
     for (const [muc, ghi] of soatNgoac(bt)) g.ghi('3.3', muc, f, so, ghi);
   }
   // 3.8 cộng chuỗi
@@ -1139,6 +1151,11 @@ export function soatDuAn(tepVao: TepJava[]): KetQuaMay {
     goi: [...new Set(tep.map((t) => t.goi || '(mặc định)'))].sort(),
     coRepository: tep.some((t) => t.goi === 'repository'),
   };
+}
+
+/** Bản dùng trên bài người học nộp: soát quá 10 giây thì thôi (null), bài vẫn được chấm bằng AI như khi không có tệp .java. */
+export function soatDuAnCoHan(tepVao: TepJava[]): KetQuaMay | null {
+  try { return coHan(10_000, () => soatDuAn(tepVao)); } catch (e) { if (e instanceof QuaHan) return null; throw e; }
 }
 
 /** Tóm tắt kết quả máy thành đoạn văn cho prompt chấm (gọn, có file:dòng). */

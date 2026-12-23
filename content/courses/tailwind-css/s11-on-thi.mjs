@@ -88,10 +88,10 @@ export default {
 </div>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind CSS documentation</span><span class="lc-sub">tailwindcss.com/docs — nguồn chính cho mọi câu ở cột A. Đọc &quot;Core concepts&quot; trước, phần khác đọc khi cần.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Chrome DevTools — Rendering pane</span><span class="lc-sub">developer.chrome.com/docs/devtools/rendering — công cụ để giả lập <code>prefers-reduced-motion</code>, <code>prefers-color-scheme</code>, và các mode khác — kiểm được cột B (bảng màu, chuyển động) trên kho của bạn mà không cần thay đổi hệ điều hành.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">github.com/dcastil/tailwind-merge</span><span class="lc-sub">Đọc README một lần. Sáu chương của khoá này dựa trên hiểu tại sao nó tồn tại.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Track Tailwind CSS — Code Lab</span><span class="lc-sub">/code-lab/tracks/tailwind-css${REF} — chín thử thách thực hành áp cây quyết định của Chương 10 vào từng phép đo của Cột B.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind CSS documentation</span><span class="lc-sub">tailwindcss.com/docs — the main source for every statement in column A. Read &quot;Core concepts&quot; first, the rest when you need it.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Chrome DevTools — Rendering pane</span><span class="lc-sub">developer.chrome.com/docs/devtools/rendering — the tool to emulate <code>prefers-reduced-motion</code>, <code>prefers-color-scheme</code>, and other modes — it lets you check column B (palette, motion) on your repository without changing the operating system.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">github.com/dcastil/tailwind-merge</span><span class="lc-sub">Read the README once. Six chapters of this course rest on understanding why it exists.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Track Tailwind CSS — Code Lab</span><span class="lc-sub">/code-lab/tracks/tailwind-css${REF} — nine practice challenges that apply the Chapter 10 decision tree to each measurement in Column B.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 11 · Bài 11.1</span>

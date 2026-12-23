@@ -89,11 +89,11 @@ const BANG_PHIM = `<table>
 <tr><td>Step over</td><td>F8</td><td>F8</td><td><code>next</code></td></tr>
 <tr><td>Step into</td><td>F7</td><td>F7</td><td><code>step</code></td></tr>
 <tr><td>Step out</td><td>Shift+F8</td><td>⇧F8</td><td><code>step up</code></td></tr>
-<tr><td>Run to cursor</td><td>Alt+F9</td><td>⌥F9</td><td>(breakpoint tạm + <code>cont</code>)</td></tr>
+<tr><td>Run to cursor</td><td>Alt+F9</td><td>⌥F9</td><td>(a temporary breakpoint +|||(breakpoint tạm + <code>cont</code>)</td></tr>
 <tr><td>Resume</td><td>F9</td><td>⌘⌥R</td><td><code>cont</code></td></tr>
 <tr><td>Evaluate Expression</td><td>Alt+F8</td><td>⌥F8</td><td><code>print</code> / <code>eval</code></td></tr>
-<tr><td>Set Value</td><td>F2 (trong Variables)</td><td>F2</td><td><code>set biến = giá trị</code></td></tr>
-<tr><td>View breakpoints</td><td>Ctrl+Shift+F8</td><td>⌘⇧F8</td><td><code>clear</code> (liệt kê)</td></tr>
+<tr><td>Set Value</td><td>F2 (in Variables)|||F2 (trong Variables)</td><td>F2</td><td><code>set biến = giá trị</code></td></tr>
+<tr><td>View breakpoints</td><td>Ctrl+Shift+F8</td><td>⌘⇧F8</td><td><code>clear</code> (list)|||(liệt kê)</td></tr>
 </tbody></table>`;
 
 const NGUON = [

@@ -85,7 +85,7 @@ const NGUON = [
   nguon('📰', 'The Hacker News — Exposed JDWP interfaces lead to crypto mining (07/2025)', 'A summary of the Wiz report, plus the Hpingbot botnet.|||Tóm tắt báo cáo Wiz, kèm botnet Hpingbot.', 'https://thehackernews.com/2025/07/alert-exposed-jdwp-interfaces-lead-to.html'),
   nguon('🛠️', 'IOActive — jdwp-shellifier', 'A public tool since 2014: it turns an open JDWP port into a shell. It is old, so automated scanning is routine.|||Công cụ công khai từ 2014: biến một cổng JDWP mở thành shell. Có từ lâu, nên quét tự động là chuyện thường.', 'https://github.com/IOActive/jdwp-shellifier'),
   lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-3-4-attach', title: 'Lesson 3.4 — Attaching to a running process: --inspect, --inspect-brk and Docker|||Bài 3.4 — attach Node.js và cổng 9229', sub: 'The same security lesson on the Node side: an open inspector = arbitrary code execution.|||Cùng bài học bảo mật ở phía Node: inspector mở = chạy mã tuỳ ý.', cta: 'Open lesson →|||Mở bài →' }),
-  lienKet({ khoa: 'docker', bai: 'dk-13-2-hot-reload-debug', title: 'Docker 13.2 — debugger trong container', sub: 'Compose, volumes, hot reload; this lesson only adds the JVM part.|||Compose, volume, hot reload; bài này chỉ thêm phần JVM.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-13-2-hot-reload-debug', title: 'Docker 13.2 — a debugger inside a container|||Docker 13.2 — debugger trong container', sub: 'Compose, volumes, hot reload; this lesson only adds the JVM part.|||Compose, volume, hot reload; bài này chỉ thêm phần JVM.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {

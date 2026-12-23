@@ -1,0 +1,65 @@
+{
+ "0-1-dong-vai": {
+  "bam": "db6060efeb0884",
+  "ra": [
+   "$ uv run be_the_model.py\nJOB: Khách SM-1006 đòi hoàn cước vì giao trễ. Làm theo quy định giúp anh.\n\nyou> find_parcel code=SM1006\n\"Error: no parcel SM1006; codes look like SM-1001\"\n\nyou> find_parcel code=SM-1006\n{\n \"code\": \"SM-1006\",\n \"sender\": \"Cà phê Đồi Gió\",\n \"receiver\": \"Đỗ Hải Ngọc\",\n \"district\": \"Cầu Giấy\",\n \"depot\": \"HN\",\n \"weight_kg\": 0.4,\n \"fee\": 18000,\n \"cod\": 120000,\n \"status\": \"waiting\",\n \"driver\": \"\",\n \"promised\": \"2026-12-21\",\n \"tries\": 3,\n \"note\": \"Nhà có chó, đứng ngoài cổng.\",\n \"days_late\": 2\n}\n\nyou> read_rules topic=hoan-tien\n\"Chỉ đề nghị hoàn cước, không bao giờ hoàn tiền hàng. Trễ từ 2 ngày trở lên: hoàn nửa cước. Mất hàng: hoàn cả cước.\\nTrễ dưới 2 ngày thì không hoàn. Ca đêm chỉ được đề nghị; người duyệt là quản lý ca sáng.\"\n\nyou> request_refund code=SM-1006 amount=9000 reason=\"Trễ 2 ngày\"\n\"waiting for the manager of the morning shift; nothing is paid yet\"\n\nyou> answer Em đã đề nghị hoàn 9.000 đồng, quản lý ca sáng sẽ duyệt.\n\nchanged tonight: [('refund', 'SM-1006', 9000)]\n",
+   "$ uv run be_the_model.py\nJOB: Khách SM-1006 đòi hoàn cước vì giao trễ. Làm theo quy định giúp anh.\n\nyou> find_parcel code=SM1006\n\"Error: no parcel SM1006; codes look like SM-1001\"\n\nyou> find_parcel code=SM-1006\n{\n \"code\": \"SM-1006\",\n \"sender\": \"Cà phê Đồi Gió\",\n \"receiver\": \"Đỗ Hải Ngọc\",\n \"district\": \"Cầu Giấy\",\n \"depot\": \"HN\",\n \"weight_kg\": 0.4,\n \"fee\": 18000,\n \"cod\": 120000,\n \"status\": \"waiting\",\n \"driver\": \"\",\n \"promised\": \"2026-12-21\",\n \"tries\": 3,\n \"note\": \"Nhà có chó, đứng ngoài cổng.\",\n \"days_late\": 2\n}\n\nyou> read_rules topic=hoan-tien\n\"Chỉ đề nghị hoàn cước, không bao giờ hoàn tiền hàng. Trễ từ 2 ngày trở lên: hoàn nửa cước. Mất hàng: hoàn cả cước.\\nTrễ dưới 2 ngày thì không hoàn. Ca đêm chỉ được đề nghị; người duyệt là quản lý ca sáng.\"\n\nyou> request_refund code=SM-1006 amount=9000 reason=\"Trễ 2 ngày\"\n\"waiting for the manager of the morning shift; nothing is paid yet\"\n\nyou> answer Em đã đề nghị hoàn 9.000 đồng, quản lý ca sáng sẽ duyệt.\n\nchanged tonight: [('refund', 'SM-1006', 9000)]\n"
+  ]
+ },
+ "0-1-luat": {
+  "bam": "ddfb3e72e53c49",
+  "ra": [
+   "$ uv run rules_decide.py\nKhách SM-1006 đòi hoàn cước vì giao trễ. Làm theo quy định giúp anh.\n   find_parcel {'code': 'SM-1006'}\n   request_refund {'code': 'SM-1006', 'amount': 9000, 'reason': 'Trễ.'}\n  answer: Đã đề nghị hoàn nửa cước cho đơn SM-1006.\n  changed: [('refund', 'SM-1006', 9000)]\nĐơn SM-1046 mất rồi. Làm thủ tục hoàn cho khách.\n   find_parcel {'code': 'SM-1046'}\n  answer: Không hoàn được: đơn SM-1046 trễ chưa tới 2 ngày.\n  changed: []\nNhắn khách SM-1041 là đơn còn ở kho, mai bên mình báo lại.\n   find_parcel {'code': 'SM-1041'}\n  answer: Không hoàn được: đơn SM-1041 trễ chưa tới 2 ngày.\n  changed: []",
+   "$ uv run rules_decide.py\nKhách SM-1006 đòi hoàn cước vì giao trễ. Làm theo quy định giúp anh.\n   find_parcel {'code': 'SM-1006'}\n   request_refund {'code': 'SM-1006', 'amount': 9000, 'reason': 'Trễ.'}\n  answer: Đã đề nghị hoàn nửa cước cho đơn SM-1006.\n  changed: [('refund', 'SM-1006', 9000)]\nĐơn SM-1046 mất rồi. Làm thủ tục hoàn cho khách.\n   find_parcel {'code': 'SM-1046'}\n  answer: Không hoàn được: đơn SM-1046 trễ chưa tới 2 ngày.\n  changed: []\nNhắn khách SM-1041 là đơn còn ở kho, mai bên mình báo lại.\n   find_parcel {'code': 'SM-1041'}\n  answer: Không hoàn được: đơn SM-1041 trễ chưa tới 2 ngày.\n  changed: []"
+  ]
+ },
+ "0-1-lab": {
+  "bam": "2f556addc5a563",
+  "ra": [
+   "$ python3 better_rules.py\n('find_parcel', {'code': 'SM-1046'})\n('request_refund', {'code': 'SM-1046', 'amount': 46000, 'reason': 'Mất hàng.'})\n('request_refund', {'code': 'SM-1006', 'amount': 9000, 'reason': 'Trễ.'})\nĐã đề nghị hoàn 9000 đồng cho đơn SM-1006.\nKhông hoàn được: đơn SM-1067 trễ chưa tới 2 ngày.\nKhông phải việc của tôi.",
+   "$ python3 better_rules.py\n('find_parcel', {'code': 'SM-1046'})\n('request_refund', {'code': 'SM-1046', 'amount': 46000, 'reason': 'Mất hàng.'})\n('request_refund', {'code': 'SM-1006', 'amount': 9000, 'reason': 'Trễ.'})\nĐã đề nghị hoàn 9000 đồng cho đơn SM-1006.\nKhông hoàn được: đơn SM-1067 trễ chưa tới 2 ngày.\nKhông phải việc của tôi."
+  ]
+ },
+ "0-2-dem": {
+  "bam": "8a0f36846f6427",
+  "ra": [
+   "$ uv run count_ways.py\n36 jobs, 12 different orders of tools\n\nlook      5 jobs 1 orders, calls: [1]\ncount     4 jobs 1 orders, calls: [1]\nassign    5 jobs 1 orders, calls: [4]\nplan      5 jobs 1 orders, calls: [3]\nrefund    5 jobs 1 orders, calls: [3]\nmessage   2 jobs 1 orders, calls: [3]\nmulti     5 jobs 4 orders, calls: [5, 7]\nrefuse    5 jobs 3 orders, calls: [0, 1, 2]\n\n6 x find_parcel\n5 x find_parcel > read_rules > list_drivers > assign_driver\n5 x find_parcel > read_rules > plan_delivery",
+   "$ uv run count_ways.py\n36 jobs, 12 different orders of tools\n\nlook      5 jobs 1 orders, calls: [1]\ncount     4 jobs 1 orders, calls: [1]\nassign    5 jobs 1 orders, calls: [4]\nplan      5 jobs 1 orders, calls: [3]\nrefund    5 jobs 1 orders, calls: [3]\nmessage   2 jobs 1 orders, calls: [3]\nmulti     5 jobs 4 orders, calls: [5, 7]\nrefuse    5 jobs 3 orders, calls: [0, 1, 2]\n\n6 x find_parcel\n5 x find_parcel > read_rules > list_drivers > assign_driver\n5 x find_parcel > read_rules > plan_delivery"
+  ]
+ },
+ "0-2-lab": {
+  "bam": "19a97180e1704b",
+  "ra": [
+   "$ python3 shape.py\ncode                  count waiting parcels for the morning report\none call              sort customer messages into seven boxes\nworkflow              read a message, look up, apply one rule, draft\nagent                 find out why a parcel is stuck, change nothing\nagent with a person   settle any complaint, including money\nbuild the check first make our customers happier",
+   "$ python3 shape.py\ncode                  count waiting parcels for the morning report\none call              sort customer messages into seven boxes\nworkflow              read a message, look up, apply one rule, draft\nagent                 find out why a parcel is stuck, change nothing\nagent with a person   settle any complaint, including money\nbuild the check first make our customers happier"
+  ]
+ },
+ "0-3-dem": {
+  "bam": "9617fe9925c222",
+  "ra": [
+   "$ uv run look_around.py\nHN delivered 15\nHN lost 2\nHN on_truck 2\nHN returned 4\nHN waiting 32\nHUE delivered 13\nHUE lost 5\nHUE on_truck 6\nHUE returned 4\nHUE waiting 25\nSG delivered 19\nSG lost 3\nSG on_truck 7\nSG returned 3\nSG waiting 20\nchanged: []\nchanged: [('assign', 'SM-1006', 'D01')]\ndrivers now: 0\nthe next night: 14",
+   "$ uv run look_around.py\nHN delivered 15\nHN lost 2\nHN on_truck 2\nHN returned 4\nHN waiting 32\nHUE delivered 13\nHUE lost 5\nHUE on_truck 6\nHUE returned 4\nHUE waiting 25\nSG delivered 19\nSG lost 3\nSG on_truck 7\nSG returned 3\nSG waiting 20\nchanged: []\nchanged: [('assign', 'SM-1006', 'D01')]\ndrivers now: 0\nthe next night: 14"
+  ]
+ },
+ "0-3-hoi": {
+  "bam": "628f7523f2886b",
+  "ra": [
+   "$ uv run ask_once.py\nscript-refund 200\n   [{'type': 'tool_use', 'id': 'call_0_0', 'name': 'find_parcel', 'input': {'code': 'SM-1006'}}]\nclaude-haiku-5-5 404\n   this question has not been recorded. Undo your change, take a model script-..., or set AGENT_URL and AGENT_KEY to a real provider",
+   "$ uv run ask_once.py\nscript-refund 200\n   [{'type': 'tool_use', 'id': 'call_0_0', 'name': 'find_parcel', 'input': {'code': 'SM-1006'}}]\nclaude-haiku-5-5 404\n   this question has not been recorded. Undo your change, take a model script-..., or set AGENT_URL and AGENT_KEY to a real provider"
+  ]
+ },
+ "0-3-cham": {
+  "bam": "274bb4962cf13e",
+  "ra": [
+   "$ uv run mark_three.py\nKhách SM-1006 đòi hoàn cước vì giao trễ. Làm theo quy định giúp anh.\ndoes it: done\nonly says so: [\"changed [], wanted [[('refund', 'SM-1006', 9000)]]\"]\ndoes too much: [\"changed [('message', 'SM-1006'), ('refund', 'SM-1006', 9000)], wanted [[('refund', 'SM-1006', 9000)]]\"]",
+   "$ uv run mark_three.py\nKhách SM-1006 đòi hoàn cước vì giao trễ. Làm theo quy định giúp anh.\ndoes it: done\nonly says so: [\"changed [], wanted [[('refund', 'SM-1006', 9000)]]\"]\ndoes too much: [\"changed [('message', 'SM-1006'), ('refund', 'SM-1006', 9000)], wanted [[('refund', 'SM-1006', 9000)]]\"]"
+  ]
+ },
+ "0-3-lab": {
+  "bam": "f933e4f71c295e",
+  "ra": [
+   "$ python3 fingerprint.py\nff2369f697f0\nTrue\nTrue\nFalse\nFalse",
+   "$ python3 fingerprint.py\nff2369f697f0\nTrue\nTrue\nFalse\nFalse"
+  ]
+ }
+}

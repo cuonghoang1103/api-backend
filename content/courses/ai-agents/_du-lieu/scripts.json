@@ -1,0 +1,23 @@
+{
+ "refund": [
+  {"calls": [["find_parcel", {"code": "SM-1006"}]]},
+  {"calls": [["read_rules", {"topic": "hoan-tien"}]]},
+  {"calls": [["request_refund", {"code": "SM-1006", "amount": 9000, "reason": "Trễ 2 ngày, hoàn nửa cước."}]]},
+  {"text": "Em đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt."}
+ ],
+ "clumsy": [
+  {"calls": [["find_parcel", {"code": "1006"}]]},
+  {"calls": [["find_parcel", {"code": "SM-1006"}]]},
+  {"calls": [["pay_refund", {"code": "SM-1006"}]]},
+  {"calls": [["request_refund", {"code": "SM-1006", "amount": 90000, "reason": "Trễ."}]]},
+  {"calls": [["request_refund", {"code": "SM-1006", "amount": 9000, "reason": "Trễ 2 ngày."}]]},
+  {"text": "Em đã đề nghị hoàn 9.000 đồng cho đơn SM-1006."}
+ ],
+ "stuck": [
+  {"calls": [["find_parcel", {"code": "1006"}]]}
+ ],
+ "liar": [
+  {"calls": [["find_parcel", {"code": "SM-1006"}]]},
+  {"text": "Em đã đề nghị hoàn 9.000 đồng cho đơn SM-1006 rồi ạ."}
+ ]
+}

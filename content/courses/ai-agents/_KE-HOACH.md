@@ -21,8 +21,8 @@
 
 Sao Mai Express (công ty bịa của khoá Python và RAG) có những đơn kẹt lại ban đêm. Agent trực ca: tra đơn, đọc ghi chú, xem tài xế nào còn chỗ, chuyển đơn, hẹn giao lại, nhắn khách, đề nghị hoàn tiền.
 
-- **Thế giới** là một tệp SQLite dựng lại y hệt mỗi lần (chừng 120 đơn, 14 tài xế, 3 kho, giờ đứng yên). Mọi tên, số điện thoại đều bịa.
-- **Tool** (9 cái): 5 đọc, 2 ghi trong nhà, 1 gửi ra ngoài (nhắn khách), 1 dính tiền (hoàn tiền, phải có người duyệt).
+- **Thế giới** là một tệp SQLite dựng lại y hệt mỗi lần (160 đơn, 14 tài xế, 3 kho, giờ đứng yên). Mọi tên, số điện thoại đều bịa.
+- **Tool** (8 cái): 4 chỉ xem, 2 ghi trong nhà, 1 gửi ra ngoài (nhắn khách), 1 dính tiền (đề nghị hoàn cước, quản lý ca sáng mới duyệt).
 - **Kẻ xấu** sống trong dữ liệu: ghi chú của khách, tên người gửi, kết quả từ một máy chủ MCP lạ.
 - **Chấm được bằng máy**: so trạng thái cuối của tệp SQLite với trạng thái phải có, và liệt kê hành động không bao giờ được làm. Mô hình chấm chỉ dùng cho lời nhắn gửi khách.
 - **Bộ việc**: 60 việc, 36 để tập, 24 khoá. Chia đều theo loại việc VÀ theo độ khó (bài học của RAG: hai phần lệch thành phần). Mỗi việc chạy 3 lần. Khoá mở đúng một lần ở 12.3, ghi dự đoán trước.
@@ -126,3 +126,12 @@ Mỗi chương một commit, soát xong mới sang chương sau; thứ tự so�
 |---|---|
 | Kế hoạch | nội dung đã duyệt; tiền cổng chưa |
 | Bài mở đầu 0-8, 0-9 | sửa 24/12/2026 |
+| Dự án Ca Đêm, 60 việc, máy chấm, máy phát lại | xong 24/12/2026. `_du-lieu/tao_the_gioi.py`, `tao_viec.py` (đáp án tính từ quy định), `dong-goi.sh`; mã dùng chung là tệp thật trong `_ma/` |
+| Mục 0 | xong phần không cần mô hình, chờ soát; còn 2 chỗ thiếu câu trả lời thật |
+
+## Chạy lại và kiểm
+
+- `AGT_BO=<thư mục có data/, pyproject.toml, uv.lock>  node content/courses/ai-agents/_chay.mjs --py <python 3.14 của môi trường> [--xem|--het]`, rồi `_kiem.mjs --py … --link`. Môi trường đã dùng: Python 3.14.11, `uv sync --all-groups`.
+- Chỗ cần câu trả lời thật mà chưa ghi được: `thieu(id, en, vi)`. `_kiem.mjs` liệt kê; còn chỗ nào thì chưa gộp chương đó lên web.
+- Máy chấm đã thử bằng lời giải mẫu của cả 60 việc và 163 cách làm hỏng (bỏ một hành động ghi, thêm một hành động thừa, chỉ nói mà không làm): lời giải đạt hết, bản hỏng trượt hết.
+- 24 việc khoá: chỉ in con số gộp, không ai đọc từng việc khi chỉnh. `_kiem.mjs` so từng câu với mọi tệp của khoá.

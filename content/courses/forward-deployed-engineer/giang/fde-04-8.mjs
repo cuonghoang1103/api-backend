@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/fde-04-8.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('fde-04-8', 'How accounting and HR really work', 'Kế toán và nhân sự thật ra làm việc thế nào', [
+  [1, 'How accounting and HR really work', 'Kế toán và nhân sự thật ra làm việc thế nào',
+    '<p>On the second of the month you proudly switch on a new version. Tam does not even say hello. She is closing November, the numbers must stand still, and yours are moving.</p>',
+    '<p>Ngày mùng hai, bạn hào hứng bật bản mới. Chị Tâm không buồn chào. Chị đang chốt sổ tháng Mười Một, con số phải đứng yên, mà số của bạn thì đang chạy.</p>'],
+  [2, 'The road of one amount of money', 'Đường đi của một đồng tiền',
+    '<p>Only the fee is theirs. The 350,000 belongs to the shop, and Co Trang merely carries it for a few days.</p>',
+    '<p>Chỉ phần phí là của họ. 350.000 đồng là của shop, Cò Trắng chỉ cầm hộ vài ngày.</p>'],
+  [3, 'Words that sound alike and are not', 'Những chữ nghe giống nhau mà khác',
+    '<p>Say these four pairs aloud once. One wrong word in front of an accountant costs you more trust than a wrong button.</p>',
+    '<p>Đọc to bốn cặp này một lần. Nói sai một chữ trước mặt kế toán mất lòng tin hơn là làm sai một cái nút.</p>'],
+  [4, 'The month is locked', 'Tháng đã khoá',
+    '<p>Tax rules change often. That is why this course gives you the question and not the date.</p>',
+    '<p>Quy định thuế hay đổi. Vì vậy khoá này đưa bạn câu hỏi, không đưa ngày.</p>'],
+  [5, '"Could you do a little for HR?"', '"Làm giúp nhân sự một chút nhé?"',
+    '<p>The text message with the promise is in no system. You only find it by asking.</p>',
+    '<p>Tin nhắn hứa hẹn đó không nằm trong hệ thống nào. Chỉ có hỏi mới ra.</p>'],
+  [6, 'The calendar of hands off', 'Lịch những ngày không được đụng',
+    '<p>⏸ You want three days for a trial with real receipts. Which ones do you choose?</p>',
+    '<p>⏸ Bạn cần ba ngày chạy thử với phiếu thu thật. Bạn chọn ngày nào?</p>'],
+  [7, 'Trap: "we can correct it later"', 'Bẫy: "sai thì sửa sau"',
+    '<p>In Python, try 0.1 + 0.2 once. Then imagine it in a column with 3,000 rows and a signature underneath.</p>',
+    '<p>Trong Python, gõ thử 0.1 + 0.2. Rồi hình dung nó nằm trong một cột 3.000 dòng, bên dưới có chữ ký.</p>'],
+  [8, 'Practice: a tired accountant, on the second', 'Thực hành: chị kế toán đang mệt, ngày mùng hai',
+    '<p>A good first sentence: I know you are busy, one question and I am gone. When will you be done with closing? And then: is there anything after that?</p>',
+    '<p>Câu mở đầu tốt: em biết hôm nay chị bận, em hỏi một câu rồi đi ngay, khi nào chị chốt sổ xong ạ? Rồi: sau đó mấy ngày có việc gì nữa không chị?</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next, Lab 4: you connect to the accounting software, and then you pull the plug.</p>',
+    '<p>Lab 4: bạn nối vào phần mềm kế toán, rồi chính tay rút phích cắm.</p>'],
+]);

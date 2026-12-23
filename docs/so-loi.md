@@ -5332,3 +5332,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `courseTutor.caKhoa.ts` + `courseTutor.khoChiMuc.ts`: mục lục cả khoá, tìm đoạn ở bài khác bằng BM25 trong RAM, model chỉ viết ký hiệu còn máy chủ dựng link; hỏi về khoá thì luôn tra cả web; "DI" chỉ nhận khi viết hoa.
 - **Ảnh hưởng:** mọi khoá, từ khi có gia sư tới 24/12/2026.
 - **Bài học:** đoạn trích từ bài khác là đường lộ đáp án mới: bài chữa quiz, chữa đề và đoạn chép lại câu quiz phải xét quyền ở máy chủ trước khi đưa cho model, không dặn model tự giữ.
+
+## 24/12/2026 — 13 video FER202 có cửa sổ trình duyệt trắng trơn (ANHTRANG2412)
+- **Triệu chứng:** cảnh "Chạy thật" chỉ có khung `localhost` trống với biểu tượng ảnh vỡ ở góc; lời giảng nói "bấm ba lần, số hiện ba" mà không thấy gì. Lượt render ghi "ok", bộ kiểm ký hiệu cũng không bắt. Tập: 8.6–8.13 (Ex 12a → 15b), 10.1, 10.2, 12.3, Ex 24, Ex 25.
+- **Nguyên nhân:** hai đường. (1) 20/11 lồng lại giọng, tám tập Chương 8 chỉ có `giong.wav` + `thoigian.json` trong `public/bai/<id>`, thiếu `anh/`. (2) Năm tập Chương 10 và 12 mượn ảnh ở thư mục của tập khác (`bai/fer-10-ex23/`, `bai/fer-12-3/slides/`…), mà làn máy thuê chỉ nhận thư mục của chính tập đó. Cả hai đều đi qua thẻ `<img>` trơn (`src/bai/fer-6-1/chung6.tsx`, `fer-10-1/chung10.tsx`…): tệp thiếu thì trình duyệt vẽ ảnh vỡ rồi đi tiếp, khác `<Img>` của Remotion.
+- **Cách sửa:** `src/khung/chotAnh.ts` (nạp từ `Root.tsx`, kho video-bai-giang): `<img>` trỏ vào `public/` mà nạp hỏng ⇒ `cancelRender`, không ra tệp; ảnh chưa nạp xong ⇒ giữ khung lại. Bù ảnh, dùng đúng giọng của bản đang phát, dựng lại 13 tập với tên tệp R2 mới.
+- **Ảnh hưởng:** người học FER202 từ 20/11 tới 24/12. Đã dò khung trên đủ 74 tập FER202 dùng thẻ này, và so giờ ảnh có mặt với giờ dựng cho RDS, Testing: không còn tập nào khác.
+- **Bài học:** "render ok" chỉ nói tiến trình thoát 0. Tài nguyên thiếu phải làm lượt dựng đỏ; và một tập dùng tài nguyên của tập khác là một phụ thuộc phải khai ra, không thì máy khác không có.

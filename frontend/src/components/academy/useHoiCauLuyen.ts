@@ -21,6 +21,7 @@
 import { useCallback, useRef } from 'react';
 import { toast } from 'react-hot-toast';
 import { api, examApi } from '@/lib/api';
+import { docSseGiaSu, LoiGiaSu } from '@/lib/docSseGiaSu';
 import { useHoiCauLuyenStore, type LuotAI } from '@/store/hoiCauLuyenStore';
 
 export type CheDoHoi =
@@ -79,6 +80,9 @@ export function useLuotCua(qid: number | null | undefined): LuotAI[] {
   return useHoiCauLuyenStore((s) => (qid != null ? (s.cuoc[qid] ?? RONG) : RONG));
 }
 
+/** Cả trang chỉ có một lượt đang hỏi (xem `dangHoi` trong kho); hai lối vào đều huỷ được nó. */
+let dangHuy: AbortController | null = null;
+
 export function useHoiCauLuyen() {
   const datCuoc = useHoiCauLuyenStore((s) => s.datCuoc);
   const dangHoi = useHoiCauLuyenStore((s) => s.dangHoi);
@@ -93,7 +97,7 @@ export function useHoiCauLuyen() {
   }, [datCuoc]);
 
   const chayStream = useCallback(async (
-    qid: number, aIdx: number, body: { mode: CheDoHoi; question?: string; history: { role: string; content: string }[] },
+    qid: number, aIdx: number, body: { mode: CheDoHoi; question?: string; history: { role: string; content: string }[] }, signal: AbortSignal,
   ) => {
     /* ⚠️ ĐƯỜNG DẪN TUYỆT ĐỐI dựng từ `baseURL` của axios — cùng lý do ở
        `useGiaSuBai`: app desktop dùng lại component này ở origin `app://`,
@@ -102,48 +106,12 @@ export function useHoiCauLuyen() {
     const tok = layToken();
     const res = await fetch(`${goc}/api/v1/exams/practice/questions/${qid}/ai/ask-stream`, {
       method: 'POST',
+      signal,
       headers: { 'Content-Type': 'application/json', ...(tok ? { Authorization: `Bearer ${tok}` } : {}) },
       body: JSON.stringify(body),
     });
-    if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`);
-
-    const reader = res.body.getReader();
-    const decoder = new TextDecoder();
-    let buffer = '';
-    let acc = '';
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      buffer += decoder.decode(value, { stream: true });
-      const frames = buffer.split('\n\n');
-      buffer = frames.pop() || '';
-      for (const frame of frames) {
-        for (const line of frame.split('\n')) {
-          if (!line.startsWith('data:')) continue;
-          const raw = line.slice(5).trim();
-          if (!raw) continue;
-          let evt: { type?: string; text?: string; answer?: string; error?: string; cached?: boolean };
-          try { evt = JSON.parse(raw); } catch { continue; }
-          if (evt.type === 'delta' && evt.text) {
-            acc += evt.text;
-            patch(qid, aIdx, { content: acc });
-          } else if (evt.type === 'done') {
-            // Bản chuẩn cuối — thay hẳn (né lặp nếu stream có retry).
-            patch(qid, aIdx, { content: evt.answer ?? acc, streaming: false, cached: !!evt.cached });
-            return;
-          } else if (evt.type === 'error') {
-            /* Lỗi CÓ CHỦ Ý từ máy chủ (chưa Pro, hết hạn mức, câu không tồn
-               tại) — đánh dấu để KHÔNG lùi sang POST: lùi thì chỉ nhận lại
-               đúng lỗi đó lần nữa, tốn thêm một vòng chờ. */
-            const e = new Error(evt.error || 'CuongMini chưa trả lời được.');
-            (e as Error & { tuMayChu?: boolean }).tuMayChu = true;
-            throw e;
-          }
-        }
-      }
-    }
-    if (!acc.trim()) throw new Error('empty stream');
-    patch(qid, aIdx, { content: acc, streaming: false });
+    const kq = await docSseGiaSu(res, { onChu: (acc) => patch(qid, aIdx, { content: acc, cho: false }), onCho: (cho) => patch(qid, aIdx, { cho }) });
+    patch(qid, aIdx, { content: kq.answer, streaming: false, cho: false, cached: kq.cached });
   }, [patch]);
 
   /**
@@ -176,10 +144,13 @@ export function useHoiCauLuyen() {
     });
 
     const body = { mode, ...(mode === 'free_qa' ? { question: q } : {}), history: lichSu };
+    const dung = new AbortController(); dangHuy = dung;
     try {
-      await chayStream(qid, aIdx, body);
+      await chayStream(qid, aIdx, body, dung.signal);
     } catch (loi) {
-      const tuMayChu = !!(loi as { tuMayChu?: boolean })?.tuMayChu;
+      if (dung.signal.aborted) { datCuoc(qid, (t) => t.slice(0, -2)); return; }
+      /* Lỗi máy chủ cố ý gửi về (chưa Pro, hết hạn mức): lùi sang POST chỉ nhận lại đúng lỗi đó, tốn thêm một vòng chờ. */
+      const tuMayChu = loi instanceof LoiGiaSu;
       let thongBao = (loi as Error)?.message || 'CuongMini chưa trả lời được. Thử lại nhé.';
       let xong = false;
       if (!tuMayChu) {
@@ -199,6 +170,7 @@ export function useHoiCauLuyen() {
         toast.error(thongBao);
       }
     } finally {
+      if (dangHuy === dung) dangHuy = null;
       dangChay.current = false;
       datDangHoi(null);
     }
@@ -206,5 +178,8 @@ export function useHoiCauLuyen() {
 
   const xoaCuoc = useCallback((qid: number) => datCuoc(qid, () => []), [datCuoc]);
 
-  return { hoi, dangHoi, xoaCuoc };
+  /** Bỏ câu đang chờ tới lượt. */
+  const huyHoi = useCallback(() => dangHuy?.abort(), []);
+
+  return { hoi, dangHoi, xoaCuoc, huyHoi };
 }

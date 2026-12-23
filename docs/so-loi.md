@@ -4688,6 +4688,13 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Ảnh hưởng:** emoji ghép có thể tách thành các emoji rời trong câu hỏi.
 - **Bài học:** so sánh trên bản đã chuẩn hoá thì cũng phải dùng bản đã chuẩn hoá.
 
+## 23/12/2026 — Hỏi AI câu thứ tư thì chờ mà không biết vì sao; Phòng thi tính cả giờ xếp hàng vào hạn 40 giây (CHOLUOT2312)
+- **Triệu chứng:** mở hơn 3 câu hỏi AI cùng lúc thì câu sau chỉ hiện "Đang soạn…" tới 90 giây; ở Phòng thi, chờ quá 40 giây thì bị xếp lại cuối hàng.
+- **Nguyên nhân:** máy chủ không báo cho trình duyệt là đang xếp hàng; đồng hồ chờ chữ đầu của `examTutor.service.ts` chạy từ lúc gửi chứ không phải lúc được gọi AI.
+- **Cách sửa:** luồng SSE gửi thêm khung `cho`; giao diện hiện "Đang chờ câu trước trả lời xong" kèm nút huỷ (VI, EN). Giờ xếp hàng không tính vào hạn 40 giây. Ba bản chép đọc SSE gom về `frontend/src/lib/docSseGiaSu.ts`.
+- **Ảnh hưởng:** gia sư bài học, phòng video, robot, luyện chương, Phòng thi. App bản cũ bỏ qua khung mới, chạy như trước.
+- **Bài học:** hạn giờ phải bắt đầu đếm từ lúc việc thật sự chạy.
+
 ## 23/12/2026 — Đóng trang mà câu hỏi AI cũ vẫn giữ làn; một câu ở Phòng thi giữ hai làn (LANAI2312)
 - **Triệu chứng:** hỏi rồi rời trang 3 lần thì câu thứ tư chờ tới 90 giây không lời báo; lượt treo thì mất làn tới khi khởi động lại máy chủ; mở đề, để hết giờ mà không nộp thì đọc được bình luận có đáp án.
 - **Nguyên nhân:** `llmComplete` không huỷ được từ bên ngoài; Phòng thi bỏ cuộc sau 40 giây nhưng không ngắt lời gọi cũ; `src/services/llm/giuCho.ts` đếm làn bằng con số nên không biết lượt nào đã quá hạn. CV và đọc ảnh đi đường riêng, không giữ chỗ hạn mức. Khoá bình luận xét theo giờ nộp.

@@ -811,7 +811,7 @@ export async function llmComplete(opts: LlmCompleteOpts): Promise<LLMResult> {
   const purpose = opts.purpose ?? purposeFor(opts.step, opts.feature);
   const tra = await batDauLuot(opts.userId, uocToken(opts.system, opts.messages, opts.maxTokens), {
     gioiHan: !tatTranToken() && !isBackgroundFeature(opts.feature) && opts.feature !== 'work' && uuTienCua(purpose) !== 'nen' && !purpose.startsWith('work_'),
-    signal: opts.signal, mien: laAdminMien(opts.userId),
+    signal: opts.signal, mien: laAdminMien(opts.userId), khiCho: opts.onCho,
   }).catch((e: unknown) => { throw e instanceof QuaNhieuLuot ? new LLMError(e.message, false, 429, 'AI_QUA_NHIEU_LUOT') : e instanceof DaHuyLuot ? loiHuy() : e; });
   try { return await chayLlm(opts); } finally { tra(); }
 }
@@ -841,6 +841,8 @@ export interface LlmCompleteOpts {
    * ghi sổ theo ước lượng, không thì hỏi rồi đóng trang là dùng AI không tốn hạn mức.
    */
   signal?: AbortSignal;
+  /** Lượt này phải xếp hàng sau các câu khác của cùng người (`true`), rồi tới lượt (`false`). Xem `khiCho` ở `llm/giuCho.ts`. */
+  onCho?: (dangCho: boolean) => void;
   /**
    * 22/10/2026 (chuỗi cổng CT Work) — ÉP điểm cuối + model cho lượt này (bỏ qua `endpointFor`/`modelFor`). Dùng cùng
    * `khongLui: true` để KHÔNG tự lùi rambo → modelapi bên trong: nơi gọi tự đi chuỗi lùi của nó (rambo → chính hãng →

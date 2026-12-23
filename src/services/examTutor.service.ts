@@ -79,6 +79,8 @@ export interface ExamTutorAskOpts {
   congAnthropicVe?: unknown;
   /** Người hỏi đóng trang ⇒ dừng gọi AI, trả làn cho câu hỏi sau. */
   signal?: AbortSignal;
+  /** Phải xếp hàng sau câu trước (`true`), rồi tới lượt (`false`). */
+  onCho?: (dangCho: boolean) => void;
 }
 
 async function assertPro(userId: number) {
@@ -368,25 +370,27 @@ export class DeadlineError extends Error {}
  * treo thật thì nó vẫn kêu.
  */
 export function withFirstTokenDeadline<T>(
-  chay: (onTok?: (d: string) => void) => Promise<T>,
+  chay: (onTok: ((d: string) => void) | undefined, dangCho: (cho: boolean) => void) => Promise<T>,
   ms: number,
   onToken?: (delta: string) => void,
 ): Promise<T> {
   return new Promise((resolve, reject) => {
-    let dongHo: ReturnType<typeof setTimeout> | null = setTimeout(
-      () => reject(new DeadlineError(`quá ${ms}ms mà chưa có chữ nào`)),
-      ms,
-    );
+    let dongHo: ReturnType<typeof setTimeout> | null = null;
+    let coChu = false;
     const tatDongHo = () => {
       if (dongHo) { clearTimeout(dongHo); dongHo = null; }
     };
+    const batDongHo = () => { tatDongHo(); dongHo = setTimeout(() => reject(new DeadlineError(`quá ${ms}ms mà chưa có chữ nào`)), ms); };
+    batDongHo();
+    // Xếp hàng sau câu khác của chính người hỏi không phải lỗi của cổng ⇒ chỉ tính giờ từ lúc được chạy.
+    const dangCho = (cho: boolean) => { if (coChu) return; if (cho) tatDongHo(); else batDongHo(); };
     // Chữ đầu tiên tới là tắt trần — từ đây model đã chứng minh nó sống.
     const boc = onToken
-      ? (d: string) => { tatDongHo(); onToken(d); }
+      ? (d: string) => { coChu = true; tatDongHo(); onToken(d); }
       : undefined;
-    chay(boc).then(
-      (v) => { tatDongHo(); resolve(v); },
-      (e) => { tatDongHo(); reject(e); },
+    chay(boc, dangCho).then(
+      (v) => { coChu = true; tatDongHo(); resolve(v); },
+      (e) => { coChu = true; tatDongHo(); reject(e); },
     );
   });
 }
@@ -458,8 +462,9 @@ async function callTutor(
   onToken?: (delta: string) => void,
   congAnthropicVe?: unknown,
   signal?: AbortSignal,
+  onCho?: (dangCho: boolean) => void,
 ): Promise<{ text: string; biCat?: boolean; thieuKet?: boolean }> {
-  const call = (purpose: 'exam_tutor' | 'chat_max', timeoutMs: number, onTok?: (delta: string) => void, huy = signal) => llmComplete({
+  const call = (purpose: 'exam_tutor' | 'chat_max', timeoutMs: number, onTok?: (delta: string) => void, huy = signal, khiCho = onCho) => llmComplete({
     step: 'generation',
     feature: 'exam',
     purpose,
@@ -473,6 +478,7 @@ async function callTutor(
     userId,
     onToken: onTok,
     signal: huy,
+    onCho: khiCho,
   });
 
   // Người dùng tự chọn tay — gọi thẳng, đợi đủ lâu (180s/lượt), không lùi
@@ -494,19 +500,20 @@ async function callTutor(
     // Trần 40s chỉ áp cho quãng CHỜ CHỮ ĐẦU. Có chữ rồi thì để nó chảy hết,
     // dù câu trả lời dài tới đâu.
     return await withFirstTokenDeadline(
-      (tok) => call('exam_tutor', 60_000, tok, signal ? AbortSignal.any([signal, boCuoc.signal]) : boCuoc.signal),
+      (tok, dangCho) => call('exam_tutor', 60_000, tok, signal ? AbortSignal.any([signal, boCuoc.signal]) : boCuoc.signal, (cho) => { dangCho(cho); onCho?.(cho); }),
       choChuDau(),
       ghiNhan,
     );
   } catch (e) {
     boCuoc.abort(HUY_NOI_BO);
-    if (gotDelta || signal?.aborted) throw e;
+    // Hàng chờ đầy hoặc chờ quá lâu: đổi cổng cũng phải xếp lại đúng hàng đó.
+    if (gotDelta || signal?.aborted || (e as { code?: string }).code === 'AI_QUA_NHIEU_LUOT') throw e;
     logger.warn('exam_tutor: rambo/opus lỗi hoặc quá 40s, thử cổng Claude chính hãng rồi mới tới chat_max', {
       error: e instanceof Error ? e.message : String(e),
       isDeadline: e instanceof DeadlineError,
     });
     /* Chỉ ném khi cổng chính hãng ĐÃ nhả chữ rồi mới gãy; còn lại trả null. */
-    const nha = await batDauLuot(userId, uocToken(system, messages, 6000), { gioiHan: !tatTranToken(), signal, mien: laAdminMien(userId) }).catch((e: unknown) => { throw new AppError((e as Error).message, 429, 'AI_QUA_NHIEU_LUOT'); });
+    const nha = await batDauLuot(userId, uocToken(system, messages, 6000), { gioiHan: !tatTranToken(), signal, mien: laAdminMien(userId), khiCho: onCho }).catch((e: unknown) => { throw new AppError((e as Error).message, 429, 'AI_QUA_NHIEU_LUOT'); });
     const ch = await goiTutorChinhHang(system, messages, userId, congAnthropicVe, onToken, signal).finally(nha);
     if (ch) return ch;
     return call('chat_max', 180_000, onToken);
@@ -540,7 +547,7 @@ export async function askExamTutorStream(goc: ExamTutorAskOpts, onToken: (delta:
 
   await assertAiReady(opts.userId);
   const { system, messages } = buildTutorCall(opts, nguCanh);
-  const res = await callTutor(system, messages, opts.userId, opts.provider, onToken, opts.congAnthropicVe, opts.signal);
+  const res = await callTutor(system, messages, opts.userId, opts.provider, onToken, opts.congAnthropicVe, opts.signal, opts.onCho);
   /* Cắt giữa chừng thì PHẢI NÓI RA — xem `LLMResult.biCat`. */
   const answer = ((res.text || '').trim() + (res.biCat ? '\n\n> ⚠️ *Câu trả lời chạm trần độ dài nên bị cắt ở đây. Hỏi tiếp “nói tiếp phần còn lại” để nghe nốt.*' : '')).trim();
   if (!answer) throw new AppError('CuongMini chưa trả lời được. Thử lại nhé.', 400);

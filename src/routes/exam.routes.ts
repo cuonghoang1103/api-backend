@@ -326,12 +326,13 @@ router.post('/attempts/:attemptId/ai/ask-stream', authenticate, async (req, res)
         question: docCauHoi(req.body?.question),
         history: docLichSu(req.body?.history),
         provider: (req.body?.provider === 'opus' || req.body?.provider === 'sol') ? (req.body.provider as TutorProvider) : undefined, congAnthropicVe: req.body?.congAnthropicVe, signal: tinHieuKhachDong(res),
+        onCho: (dang) => send({ type: 'cho', dang }),
       },
       (delta) => send({ type: 'delta', text: delta }),
     );
     send({ type: 'done', answer: out.answer, cached: out.cached });
   } catch (e) {
-    send({ type: 'error', error: (e as Error)?.message || 'CuongMini chưa trả lời được. Thử lại nhé.' });
+    send({ type: 'error', error: (e as Error)?.message || 'CuongMini chưa trả lời được. Thử lại nhé.', code: (e as { code?: string })?.code });
   } finally {
     clearInterval(keepalive);
     if (!res.writableEnded) res.end();
@@ -380,12 +381,13 @@ router.post('/practice/questions/:questionId(\\d+)/ai/ask-stream', authenticate,
         question: docCauHoi(req.body?.question),
         history: docLichSu(req.body?.history),
         provider: (req.body?.provider === 'opus' || req.body?.provider === 'sol') ? (req.body.provider as TutorProvider) : undefined, congAnthropicVe: req.body?.congAnthropicVe, signal: tinHieuKhachDong(res),
+        onCho: (dang) => send({ type: 'cho', dang }),
       },
       (delta) => send({ type: 'delta', text: delta }),
     );
     send({ type: 'done', answer: out.answer, cached: out.cached });
   } catch (e) {
-    send({ type: 'error', error: (e as Error)?.message || 'CuongMini chưa trả lời được. Thử lại nhé.' });
+    send({ type: 'error', error: (e as Error)?.message || 'CuongMini chưa trả lời được. Thử lại nhé.', code: (e as { code?: string })?.code });
   } finally {
     clearInterval(keepalive);
     if (!res.writableEnded) res.end();

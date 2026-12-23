@@ -39,7 +39,7 @@ export default {
     'cka-13-2-van-hanh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/13-du-an-cuoi-khoa/13-02-van-hanh-50512fad.mp4' }, defaultVideoTrack: 'VI'},
     'cka-4-4-bao-tri-etcd': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/04-etcd/04-04-bao-tri-etcd-47027d4d.mp4' }, defaultVideoTrack: 'VI'},
     'cka-5-1-pki': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/05-pki-va-bao-mat-control-plane/05-01-pki-51f1b0ba.mp4' }, defaultVideoTrack: 'VI'},
-    'cka-5-2-gia-han': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/05-pki-va-bao-mat-control-plane/05-02-gia-han-05908c3a.mp4' }, defaultVideoTrack: 'VI'},
+    'cka-5-2-gia-han': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/05-pki-va-bao-mat-control-plane/05-02-gia-han-c2b5a1e0.mp4' }, defaultVideoTrack: 'VI'},
     'cka-5-4-rbac-quan-tri': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/05-pki-va-bao-mat-control-plane/05-04-rbac-quan-tri-76499cf9.mp4' }, defaultVideoTrack: 'VI'},
     'cka-5-5-audit-ma-hoa': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/05-pki-va-bao-mat-control-plane/05-05-audit-ma-hoa-72dd6b17.mp4' }, defaultVideoTrack: 'VI'},
     'cka-6-1-mo-hinh-mang': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/06-mang-cua-cum/06-01-mo-hinh-mang-6702f0c1.mp4' }, defaultVideoTrack: 'VI'},
@@ -78,5 +78,7 @@ export default {
     'cka-4-5-dien-tap': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/04-etcd/04-05-dien-tap-28f412c3.mp4' }, defaultVideoTrack: 'VI' },
     'cka-6-3-coredns': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/06-mang-cua-cum/06-03-coredns-6d1a88e4.mp4' }, defaultVideoTrack: 'VI' },
     'cka-10-2-node-notready': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/10-go-loi-cum/10-02-node-notready-261d1857.mp4' }, defaultVideoTrack: 'VI' },
+    'cka-8-2-limit-range': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/08-tai-nguyen-han-muc/08-02-limit-range-6ecdffa3.mp4' }, defaultVideoTrack: 'VI' },
+    'cka-5-3-nguoi-dung-csr': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/05-pki-va-bao-mat-control-plane/05-03-nguoi-dung-csr-df1222b5.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

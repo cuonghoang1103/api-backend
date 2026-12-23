@@ -8,7 +8,9 @@
 - **Không lặp khoá có sẵn** (chủ máy dặn 23/12). Phần nền chỉ nhắc 3–5 câu đủ dùng + link đúng bài. Thời lượng dành cho việc làm việc đó ở chỗ khách. Bảng dưới là hợp đồng soát trùng.
 - **Con số thị trường** có link nguồn và ngày xem. Giả định ghi chữ "giả định". Phòng khám, thư viện ở Chương 2 là đặt ra.
 - **Code Lab:** `content/codelab/forward-deployed-engineer-practice/` (SQL chạy PostgreSQL trong trình duyệt; bài hàm khai `kieu` thì chấm được JS, Python, Java). Sửa nguồn rồi `node scripts/codelab-xuat-de.mjs --track forward-deployed-engineer-practice` và `npx tsx scripts/codelab-kiem-cham-trinh-duyet.mjs --track forward-deployed-engineer-practice`.
-- **Mã dùng lại qua các chương:** `sach.db` (3.4) và `tra_don(ma, luc)` (Lab 3) là nền của Chương 5, 6.
+- **Mã dùng lại qua các chương:** `sach.db` (3.4) và `tra_don(ma, luc)` (Lab 3) là nền của Chương 5, 6. `ke_toan.py`, `hang_doi.py`, `quyen.py` (Chương 4) dùng lại ở Chương 6, 8.
+- **Phần mềm ngoài** (PostgreSQL, MCP…) phải chạy thật rồi mới chép câu trả lời; bản chạy tay lưu ở `_khach/that/`. Odoo, Jira, kế toán là máy giả `_khach/phat/ke-toan/`, bài phải nói rõ là giả. n8n chưa chạy, bài 4.6 ghi rõ.
+- **Đầu việc chương sau phải chạy được với quyền đã xin ở bài 3.1** (cột được cấp, chỉ đọc).
 - Soạn xong chương N: viết `sNN-*.mjs` + `sNN/`, import ở `../forward-deployed-engineer.mjs`, đổi `khungChuong(3)` thành chương kế tiếp. Slug ở `_khung.mjs` giữ nguyên khi soạn.
 - Mô tả viết `EN|||VI`; sửa xong chạy `_xuat-en.mjs`. Sơ đồ là Mermaid, nhãn không có thẻ HTML, `:` hay `;`; từ 6 ô trở lên thì vẽ dọc. Không ảnh AI.
 

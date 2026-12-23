@@ -1,0 +1,608 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-4-2-thu-lai-chong-trung",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-4-2-thu-lai-chong-trung"
+  },
+  "exercises": [
+    {
+      "title": "What does this answer allow?",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "error handling"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>You sent a receipt. <code>status</code> is the HTTP code, <strong>0 means the time ran out</strong>. <code>ok</code> is 1 or 0 from the body. <code>attempt</code> counts from 1. Return <code>DONE</code>, <code>LOOK</code> (nobody knows whether it was written), <code>WAIT</code> (429 or 500 and above, fewer than 5 attempts) or <code>PERSON</code> (refused, or 5 attempts used).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>A timeout is always <code>LOOK</code>, also on attempt 5.</li>\n  <li>Status 200 with <code>ok = 0</code> is a refusal.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn vừa gửi một phiếu thu. <code>status</code> là mã HTTP, <strong>0 nghĩa là hết giờ chờ</strong>. <code>ok</code> là 1 hoặc 0, lấy từ phần thân. <code>attempt</code> đếm từ 1. Trả về <code>DONE</code>, <code>LOOK</code> (không ai biết đã ghi chưa), <code>WAIT</code> (429 hoặc từ 500 trở lên, chưa đủ 5 lần) hoặc <code>PERSON</code> (bị từ chối, hoặc đã đủ 5 lần).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Hết giờ chờ luôn là <code>LOOK</code>, kể cả ở lần 5.</li>\n  <li>Mã 200 mà <code>ok = 0</code> là bị từ chối.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "nextStep(200, 1, 1)",
+          "output": "\"DONE\"",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Ask about 0 first, it is the special case.|||Hỏi về số 0 trước, nó là ca đặc biệt.",
+        "429 is below 500, but it is only \"too fast\".|||429 nhỏ hơn 500, nhưng nó chỉ là \"nhanh quá\"."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** status: HTTP code, 0 = timeout; ok: 1 or 0; attempt: 1, 2, 3 ... */\nfunction nextStep(status, ok, attempt) {\n  // Write your solution here\n  return 'DONE';\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function nextStep(status, ok, attempt) {\n  if (status === 0) return 'LOOK';                       // unknown: look before you repeat\n  if (status === 429 || status >= 500) return attempt < 5 ? 'WAIT' : 'PERSON';\n  if (status >= 400 || ok === 0) return 'PERSON';        // refused, repeating is useless\n  return 'DONE';\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><p>Four outcomes, four different duties. Only one of them may be repeated without looking.</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>Bốn kết cục, bốn việc phải làm khác nhau. Chỉ một trong số đó được làm lại mà không cần nhìn.</p></p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: nextStep(200, 1, 1)",
+              "vi": "Ca 1"
+            },
+            "goi": "nextStep(200, 1, 1)",
+            "mongDoi": "DONE",
+            "du": {
+              "args": [
+                200,
+                1,
+                1
+              ],
+              "mong": "DONE"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: nextStep(0, 0, 1)",
+              "vi": "Ca 2"
+            },
+            "goi": "nextStep(0, 0, 1)",
+            "mongDoi": "LOOK",
+            "du": {
+              "args": [
+                0,
+                0,
+                1
+              ],
+              "mong": "LOOK"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: nextStep(200, 0, 1)",
+              "vi": "Ca 3"
+            },
+            "goi": "nextStep(200, 0, 1)",
+            "mongDoi": "PERSON",
+            "du": {
+              "args": [
+                200,
+                0,
+                1
+              ],
+              "mong": "PERSON"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 4: nextStep(503, 0, 2)",
+              "vi": "Ca 4"
+            },
+            "goi": "nextStep(503, 0, 2)",
+            "mongDoi": "WAIT",
+            "du": {
+              "args": [
+                503,
+                0,
+                2
+              ],
+              "mong": "WAIT"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "nextStep(503, 0, 5)",
+            "mongDoi": "PERSON",
+            "an": true,
+            "du": {
+              "args": [
+                503,
+                0,
+                5
+              ],
+              "mong": "PERSON"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "nextStep(429, 0, 1)",
+            "mongDoi": "WAIT",
+            "an": true,
+            "du": {
+              "args": [
+                429,
+                0,
+                1
+              ],
+              "mong": "WAIT"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "nextStep(400, 0, 1)",
+            "mongDoi": "PERSON",
+            "an": true,
+            "du": {
+              "args": [
+                400,
+                0,
+                1
+              ],
+              "mong": "PERSON"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "nextStep(0, 0, 5)",
+            "mongDoi": "LOOK",
+            "an": true,
+            "du": {
+              "args": [
+                0,
+                0,
+                5
+              ],
+              "mong": "LOOK"
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "nextStep",
+          "kieu": "(int status, int ok, int attempt) -> string",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String nextStep(int status, int ok, int attempt) {\n        // Write your solution here\n        return \"\";\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def nextStep(self, status: int, ok: int, attempt: int) -> str:\n        # Write your solution here\n        return \"\"\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Treating every 200 as success.|||Cứ thấy 200 là coi như thành công."
+        },
+        {
+          "loi": "Sending again after a timeout: this is how money is booked twice.|||Hết giờ chờ là gửi lại ngay: tiền bị ghi hai lần chính là từ đây."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "timeout",
+          "vi": "hết giờ chờ"
+        }
+      ]
+    },
+    {
+      "title": "Pauses that grow, with a limit",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "backoff"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The accounting software answers 503, so your program waits before it asks again. Asking faster and faster only keeps the machine busy.</p><p>Return the <code>count</code> pauses in milliseconds: the first one is <code>first</code>, each next one is twice as long, but none is longer than <code>limit</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>count</code> can be 0: return an empty list.</li>\n</ul>",
+      "problemHtmlVi": "<p>Phần mềm kế toán trả về 503, nên chương trình của bạn nghỉ một chút rồi mới hỏi lại. Hỏi dồn dập chỉ làm máy bận thêm.</p><p>Trả về <code>count</code> quãng nghỉ tính bằng mili giây: quãng đầu là <code>first</code>, mỗi quãng sau dài gấp đôi, nhưng không quãng nào dài hơn <code>limit</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>count</code> có thể bằng 0: trả về danh sách rỗng.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "pauses(50, 1000, 4)",
+          "output": "[50,100,200,400]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Keep the current pause in a variable and double it.|||Giữ quãng nghỉ hiện tại trong một biến rồi nhân đôi.",
+        "Math.min(pause, limit)|||Math.min(quãng nghỉ, limit)"
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** first, limit in milliseconds. Returns a list with count pauses */\nfunction pauses(first, limit, count) {\n  // Write your solution here\n  return [];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function pauses(first, limit, count) {\n  const result = [];\n  let pause = Math.min(first, limit);\n  for (let i = 0; i < count; i++) {\n    result.push(pause);\n    pause = Math.min(pause * 2, limit);     // grows, but never above the limit\n  }\n  return result;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><p>A busy machine needs quiet, not pressure. The limit makes sure that your program is awake again when the other side is.</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>Máy đang bận cần yên tĩnh, không cần thúc ép. Cái trần bảo đảm chương trình của bạn thức dậy khi bên kia đã khoẻ lại.</p></p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: pauses(50, 1000, 4)",
+              "vi": "Ca 1"
+            },
+            "goi": "pauses(50, 1000, 4)",
+            "mongDoi": [
+              50,
+              100,
+              200,
+              400
+            ],
+            "du": {
+              "args": [
+                50,
+                1000,
+                4
+              ],
+              "mong": [
+                50,
+                100,
+                200,
+                400
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: pauses(100, 500, 5)",
+              "vi": "Ca 2"
+            },
+            "goi": "pauses(100, 500, 5)",
+            "mongDoi": [
+              100,
+              200,
+              400,
+              500,
+              500
+            ],
+            "du": {
+              "args": [
+                100,
+                500,
+                5
+              ],
+              "mong": [
+                100,
+                200,
+                400,
+                500,
+                500
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 3",
+              "vi": "Ca ẩn 3"
+            },
+            "goi": "pauses(900, 500, 2)",
+            "mongDoi": [
+              500,
+              500
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                900,
+                500,
+                2
+              ],
+              "mong": [
+                500,
+                500
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "pauses(50, 1000, 0)",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                50,
+                1000,
+                0
+              ],
+              "mong": []
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "pauses",
+          "kieu": "(int first, int limit, int count) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] pauses(int first, int limit, int count) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def pauses(self, first: int, limit: int, count: int) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Doubling without a limit: after 20 tries the program sleeps for days.|||Nhân đôi mà không có trần: sau 20 lần chương trình ngủ nhiều ngày."
+        },
+        {
+          "loi": "Forgetting that the first pause can already be above the limit.|||Quên rằng quãng đầu cũng có thể đã vượt trần."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "backoff",
+          "vi": "nghỉ dài dần"
+        }
+      ]
+    },
+    {
+      "title": "How much money was booked twice?",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "sets"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The accounting software returns all receipts. <code>marks[i]</code> is the mark in the comment field, <code>amounts[i]</code> the amount. The first receipt with a mark is right, every further one with the same mark is a duplicate. Return the sum of the duplicates. An empty mark means that Ms Tam typed it by hand: never a duplicate.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Both lists have the same length.</li>\n</ul>",
+      "problemHtmlVi": "<p>Phần mềm kế toán trả về mọi phiếu thu. <code>marks[i]</code> là dấu trong ô ghi chú, <code>amounts[i]</code> là số tiền. Phiếu đầu tiên mang một dấu là đúng, các phiếu sau cùng dấu là bị trùng. Trả về tổng tiền của các phiếu trùng. Dấu rỗng nghĩa là chị Tâm nhập tay: không bao giờ tính là trùng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Hai danh sách dài bằng nhau.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "bookedTwice([\"CT1\",\"CT2\",\"CT1\"], [45000,45000,45000])",
+          "output": "45000",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Remember the marks you have already seen.|||Nhớ những dấu đã gặp.",
+        "Skip the empty marks before you compare.|||Bỏ qua dấu rỗng trước khi so."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** marks[i], amounts[i]: one receipt. Returns the sum of all duplicates */\nfunction bookedTwice(marks, amounts) {\n  // Write your solution here\n  return 0;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function bookedTwice(marks, amounts) {\n  const seen = new Set();\n  let sum = 0;\n  for (let i = 0; i < marks.length; i++) {\n    if (marks[i] === '') continue;              // typed by hand\n    if (seen.has(marks[i])) sum += amounts[i];  // the same fact again\n    seen.add(marks[i]);\n  }\n  return sum;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><p>A mark says \"this is the same fact\". An amount only says \"this is the same number\".</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>Dấu nói \"đây là cùng một sự việc\". Số tiền chỉ nói \"đây là cùng một con số\".</p></p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: bookedTwice([\"CT1\",\"CT2\",\"CT1\"], [45000,45000,45000])",
+              "vi": "Ca 1"
+            },
+            "goi": "bookedTwice([\"CT1\",\"CT2\",\"CT1\"], [45000,45000,45000])",
+            "mongDoi": 45000,
+            "du": {
+              "args": [
+                [
+                  "CT1",
+                  "CT2",
+                  "CT1"
+                ],
+                [
+                  45000,
+                  45000,
+                  45000
+                ]
+              ],
+              "mong": 45000
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: bookedTwice([\"CT1\",\"CT2\"], [100,200])",
+              "vi": "Ca 2"
+            },
+            "goi": "bookedTwice([\"CT1\",\"CT2\"], [100,200])",
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  "CT1",
+                  "CT2"
+                ],
+                [
+                  100,
+                  200
+                ]
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 3",
+              "vi": "Ca ẩn 3"
+            },
+            "goi": "bookedTwice([\"\",\"\",\"CT1\"], [500,500,100])",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "",
+                  "",
+                  "CT1"
+                ],
+                [
+                  500,
+                  500,
+                  100
+                ]
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "bookedTwice([\"A\",\"A\",\"A\"], [10,10,10])",
+            "mongDoi": 20,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "A",
+                  "A",
+                  "A"
+                ],
+                [
+                  10,
+                  10,
+                  10
+                ]
+              ],
+              "mong": 20
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "bookedTwice([], [])",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                []
+              ],
+              "mong": 0
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "bookedTwice",
+          "kieu": "(string[] marks, int[] amounts) -> long",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long bookedTwice(String[] marks, int[] amounts) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def bookedTwice(self, marks: List[str], amounts: List[int]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Comparing amounts instead of marks: two shops may both owe 45,000.|||So số tiền thay vì so dấu: hai shop có thể cùng là 45.000."
+        },
+        {
+          "loi": "Counting the first receipt as well.|||Tính luôn cả phiếu đầu tiên."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "duplicate",
+          "vi": "bản trùng"
+        }
+      ]
+    }
+  ]
+}

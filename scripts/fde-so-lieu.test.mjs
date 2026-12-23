@@ -48,6 +48,10 @@ const TUNG_SO = {
   's03/ca-nhan.mjs': { 47: 'thẻ gửi áo', 12: 'địa chỉ trong lời nhắn mẫu', 300: 'cỡ bộ kiểm, kế hoạch Chương 7', 20: 'cỡ mẫu' },
   's03/doi-chieu.mjs': { 20000: 'sổ chi tiêu gia đình' }, 's03/excel.mjs': { 46: 'số dòng một trang sổ', 17: 'ngày sai kiểu', 11: 'ngày sai kiểu', 40: 'ví dụ', 1000: 'phép thử' },
   's03/lab.mjs': { 10: 'thang điểm', 99: 'phép thử', 99000000: 'phép thử' }, 's03/lam-sach.mjs': { 2650000: 'ví dụ', 265000: 'ví dụ', 1900050: 'số đoán sai, ví dụ', 5000: 'số đoán sai, ví dụ' }, 's03/hoi-csdl.mjs': {}, 's03/quiz.mjs': { 12: 'số câu; địa chỉ mẫu', 9: 'giờ', 11: 'ngày', 23: 'ngày' },
+  's04/api-la.mjs': { 200: 'mã HTTP', 500: 'mã HTTP', 503: 'mã HTTP', 1000: 'phiếu thử', '45.5': 'phép thử', 2030: 'phép thử' }, 's04/dang-nhap.mjs': { 365: 'Microsoft 365' },
+  's04/hang-doi.mjs': { 4000: 'ví dụ chung', 20: 'số việc đưa vào, khớp mã' }, 's04/ke-toan-nhan-su.mjs': { 350000: 'ví dụ một đơn', 252: 'số nghị định', 113: 'số điều luật', 12: 'ngày phép theo luật', 14: 'ngày phép theo luật', 16: 'ngày phép theo luật', 90: 'ví dụ', 18: 'ngày trong tháng', 20: 'ngày trong tháng', 28: 'ngày trong tháng' },
+  's04/lab.mjs': { 20: 'cỡ trang danh sách, khớp mã', 19: 'ngày', 10: 'thang điểm', 50: 'dung_sau trong mã', 503: 'mã HTTP' }, 's04/n8n-mcp.mjs': { 11: 'ngày trong lệnh', 24: 'ngày trong lệnh' }, 's04/odoo-jira.mjs': { 22: 'phiên bản Odoo', 19: 'phiên bản Odoo', 9: 'số bản ghi trong máy giả', 403: 'mã HTTP', 3000: 'ví dụ chung' },
+  's04/quiz.mjs': { 12: 'số câu', 200: 'mã HTTP' }, 's04/thu-lai.mjs': { 503: 'mã HTTP', 0.05: 'quãng nghỉ trong mã', 0.1: 'quãng nghỉ trong mã' }, 's04/tuong-lua.mjs': { '203.0.113.24': 'địa chỉ ví dụ', '10.0.4.12': 'địa chỉ ví dụ', 443: 'cổng', 86400: 'giây một ngày', 720: 'phép tính' },
   's02/quiz.mjs': { 14: 'số câu', 20000: 'phí giả định', 50: 'cỡ mẫu', 100: 'cỡ mẫu tuần', 300: 'phương án sai', 15: 'mục tiêu', 11: 'phòng khám', 20: 'phòng khám; giả định', 40: 'lời anh Dũng', 45: '' },
 };
 /** Chữ của bài sau khi bỏ mã, token, thuộc tính, chú thích. */
@@ -58,11 +62,14 @@ describe('khoá FDE: con số đi theo dữ liệu', () => {
   it('sinh lại dữ liệu, mã và con số ra y hệt bản đang phát', { skip: coPython ? false : 'máy không có Python 3.9+' }, () => {
     const T = fs.mkdtempSync(path.join(os.tmpdir(), 'fde-')); const D = `${T}/khach-co-trang`; const env = { ...process.env, FDE_RA: T, PYTHONIOENCODING: 'utf-8' };
     execFileSync('python3', [`${K}/_khach/tao_du_lieu.py`, D], { env }); fs.copyFileSync(`${K}/_khach/phat/hoi.py`, `${D}/hoi.py`);
-    execFileSync('python3', [`${K}/_khach/so_lieu.py`, D], { env }); execFileSync('python3', [`${K}/_khach/sinh_ma.py`, D], { env });
+    // Chương 4 nói chuyện với một phần mềm giả có hạn chờ 0,4 giây: máy quá tải có thể trễ thật, nên cho làm lại tối đa 3 lần.
+    const cu = (f) => fs.readFileSync(`${K}/${f}`, 'utf8'); const lan = () => { try { for (const f of ['sinh_ma.py', 'so_lieu.py']) execFileSync('python3', [`${K}/_khach/${f}`, D], { env, stdio: ['ignore', 'ignore', 'pipe'] }); } catch (e) { return String(e.stderr || e); } return ['_so.mjs', '_ma.mjs'].every((f) => fs.readFileSync(`${T}/${f}`, 'utf8') === cu(f)) ? '' : 'khác bản đang phát'; };
+    let loi = lan(); for (let i = 0; loi && i < 2; i++) loi = lan(); assert.ok(!loi || loi === 'khác bản đang phát', loi);
     for (const f of ['_so.mjs', '_ma.mjs']) assert.equal(fs.readFileSync(`${T}/${f}`, 'utf8'), fs.readFileSync(`${K}/${f}`, 'utf8'), `${f} cũ: chạy bash _khach/lam-lai.sh <thư mục tạm>`);
     execFileSync('python3', ['-c', 'import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])', 'frontend/public/tai-lieu/fde-co-trang-v1.zip', `${T}/zip`]);
     // tệp .db không so từng byte: SQLite khác phiên bản ghi khác nhau. Bản .sql chứa đủ cùng dữ liệu.
     for (const f of ['cotrang-postgres.sql', 'quan-sat-linh.csv', 'dap-an-nhan-50-phieu.csv']) assert.equal(fs.readFileSync(`${T}/zip/khach-co-trang/${f}`, 'utf8'), fs.readFileSync(`${D}/${f}`, 'utf8'), `zip cũ: ${f}`);
+    for (const f of ['he_thong_gia.py', 'tai-lieu-api-2016.md']) assert.equal(fs.readFileSync(`${T}/zip/khach-co-trang/ke-toan/${f}`, 'utf8'), fs.readFileSync(`${K}/_khach/phat/ke-toan/${f}`, 'utf8'), `zip cũ: ${f}`);
     for (const f of fs.readdirSync(`${K}/_khach/phat/phong-van`)) assert.equal(fs.readFileSync(`${T}/zip/khach-co-trang/phong-van/${f}`, 'utf8'), fs.readFileSync(`${K}/_khach/phat/phong-van/${f}`, 'utf8'), `zip cũ: ${f}`);
     fs.rmSync(T, { recursive: true, force: true });
   });
@@ -83,7 +90,7 @@ describe('khoá FDE: con số đi theo dữ liệu', () => {
 
   it('mã đơn trong bài có thật, link sang bài khác mở được', async () => {
     const sql = fs.existsSync('frontend/public/tai-lieu/fde-co-trang-v1.zip'); assert.ok(sql);
-    const that = new Set(Object.entries(SO).filter(([k]) => /^(don_vy|don_mau|do_[123])$/.test(k)).map(([, v]) => v)); const cache = new Map(); const loi = [];
+    const that = new Set(Object.entries(SO).filter(([k]) => /^(don_vy|don_mau|do_[123])$/.test(k)).map(([, v]) => v)); that.add('CT129999'); /* phiếu 0 đồng đặt ra trong hang_doi.py */ const cache = new Map(); const loi = [];
     const bai = async (k) => { if (!cache.has(k)) { const f = path.resolve(`content/courses/${k}.mjs`); cache.set(k, fs.existsSync(f) ? new Set((await import(pathToFileURL(f).href)).default.sections.flatMap((x) => x.lessons.map((l) => l.slug))) : null); } return cache.get(k); };
     for (const s of khoa.sections) for (const l of s.lessons) {
       const van = l.content.replace(/<pre[\s\S]*?<\/pre>/g, ' '); for (const [m] of van.matchAll(/CT1\d{5}/g)) if (!that.has(m)) loi.push(`${l.slug}: mã ${m} gõ tay`);

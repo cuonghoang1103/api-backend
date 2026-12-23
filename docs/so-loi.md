@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Khoá FDE Lab 4 — hàng đợi báo "xong 127" trong khi sổ kế toán trống (FDEHANGDOI2312)
+- **Triệu chứng:** chạy lại bộ sinh kết quả thì `dong_bo.py` in `{'xong': 127}` ngay từ đầu, phần đối chiếu lại ra 127 đơn thiếu; `hoi_su_kien.py` in "làm 0".
+- **Nguyên nhân:** lượt trước hỏng giữa chừng nên không dọn `dong-bo.db`, `da-xu-ly.json`; phần mềm kế toán giả thì khởi động lại với sổ trống. Hàng đợi chỉ nhớ việc nó đã làm, không biết bên kia đã mất dữ liệu.
+- **Cách sửa:** `_khach/sinh_ma.py` dọn tệp sinh ra ở cả đầu lẫn cuối; đưa đúng tình huống này vào Lab 4, việc 4.
+- **Ảnh hưởng:** chỉ kết quả in thử trên máy, chưa vào bài.
+- **Bài học:** "xong" trong sổ của mình không phải bằng chứng; phải đọc lại từ phía bên kia. Và bộ sinh kết quả phải dọn trạng thái cũ trước khi chạy, không chỉ sau khi chạy.
+
 ### 23/12/2026 — Khoá FDE Chương 3 — câu trả lời của PostgreSQL chép theo trí nhớ, tài khoản xin ở bài đầu không chạy nổi bài sau (FDEC32312)
 - **Triệu chứng:** bài 3.1 ghi `DELETE` trả về `permission denied`, chạy thật ra `cannot execute DELETE in a read-only transaction`; `lam_sach.py` ở 3.4 đọc bảng `customers` mà email ở 3.1 không xin; `19000.50` và `-5000` bị đoán thành số khác mà bốn phép kiểm vẫn báo đạt; `NOLOGIN` không dừng câu đang chạy; `che.py` quên đặt khoá thì dùng khoá in sẵn trong code.
 - **Nguyên nhân:** chỉ mã Python được chạy tự động; phần PostgreSQL chỉ thử là chạy được chứ không so câu trả lời. Không ai lấy quyền đã xin rồi chạy lại chương trình của các bài sau.

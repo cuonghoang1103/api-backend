@@ -1,0 +1,215 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-4-3-webhook",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-4-3-webhook"
+  },
+  "exercises": [
+    {
+      "title": "Which events are really new?",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "sets",
+        "sorting"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p><code>done</code> holds the numbers of all events you have handled. <code>received</code> is what the server sent now: some old, some twice, some in the wrong order. Return the new ones, each once, from small to large.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>A late event counts as new, although larger numbers are already done.</li>\n</ul>",
+      "problemHtmlVi": "<p><code>done</code> chứa số của mọi sự kiện bạn đã làm. <code>received</code> là những gì máy chủ vừa gửi: có cái cũ, có cái hai lần, có cái sai thứ tự. Trả về những sự kiện mới, mỗi cái một lần, từ nhỏ tới lớn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Sự kiện tới muộn vẫn là mới, dù những số lớn hơn đã làm xong.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "newEvents([], [1,2,4,3,4,5])",
+          "output": "[1,2,3,4,5]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Put <code>done</code> into a set.|||Đưa <code>done</code> vào một tập hợp.",
+        "Add each accepted event to the same set, then duplicates disappear.|||Nhận sự kiện nào thì thêm luôn vào tập đó, bản trùng tự biến mất."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** done, received: event numbers. Returns the new ones, sorted, without duplicates */\nfunction newEvents(done, received) {\n  // Write your solution here\n  return received;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function newEvents(done, received) {\n  const known = new Set(done);\n  const fresh = [];\n  for (const id of received) {\n    if (known.has(id)) continue;     // handled before, or twice in this delivery\n    known.add(id);\n    fresh.push(id);\n  }\n  return fresh.sort((a, b) => a - b);   // numbers, not text\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><p>\"Larger than the last one\" is a guess about the order. \"Not in the set\" is a fact.</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>\"Lớn hơn số cuối\" là đoán về thứ tự. \"Chưa có trong tập\" là sự thật.</p></p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: newEvents([], [1,2,4,3,4,5])",
+              "vi": "Ca 1"
+            },
+            "goi": "newEvents([], [1,2,4,3,4,5])",
+            "mongDoi": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "du": {
+              "args": [
+                [],
+                [
+                  1,
+                  2,
+                  4,
+                  3,
+                  4,
+                  5
+                ]
+              ],
+              "mong": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: newEvents([1,2,4], [2,3,4,5])",
+              "vi": "Ca 2"
+            },
+            "goi": "newEvents([1,2,4], [2,3,4,5])",
+            "mongDoi": [
+              3,
+              5
+            ],
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  4
+                ],
+                [
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ],
+              "mong": [
+                3,
+                5
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 3",
+              "vi": "Ca ẩn 3"
+            },
+            "goi": "newEvents([1,2,3], [1,2,3])",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "newEvents([], [10,9,100])",
+            "mongDoi": [
+              9,
+              10,
+              100
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [
+                  10,
+                  9,
+                  100
+                ]
+              ],
+              "mong": [
+                9,
+                10,
+                100
+              ]
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "newEvents",
+          "kieu": "(int[] done, int[] received) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] newEvents(int[] done, int[] received) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def newEvents(self, done: List[int], received: List[int]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Keeping only events larger than the last one: event 3 after event 4 is lost for ever.|||Chỉ giữ sự kiện lớn hơn số cuối: sự kiện 3 tới sau sự kiện 4 thì mất luôn."
+        },
+        {
+          "loi": "Sorting numbers as text in JavaScript: 10 comes before 9.|||Sắp xếp số như chữ trong JavaScript: 10 đứng trước 9."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "out of order",
+          "vi": "sai thứ tự"
+        }
+      ]
+    }
+  ]
+}

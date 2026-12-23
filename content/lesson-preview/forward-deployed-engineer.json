@@ -720,31 +720,31 @@
      {
       "hoi": "Thứ Sáu tới mà thứ bạn làm vẫn hỏng. Gửi gì cho khách?",
       "dapAn": [
-       "Tin như mọi tuần: chưa chạy, và đã biết gì",
        "Không gửi gì cả, sửa xong rồi báo một thể",
+       "Tin như mọi tuần: chưa chạy, và đã biết gì",
        "Một tin nói mọi việc vẫn ổn"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Bạn im lặng thì khách tự kể với sếp của họ rằng chẳng có gì xảy ra."
      },
      {
       "hoi": "Ai đó nhắn: \"Em bên dự án AI, chị gửi em mật khẩu CSDL với.\" Khách nên làm gì?",
       "dapAn": [
+       "Không gửi, vì bạn đã dặn trước sẽ không hỏi vậy",
        "Gửi ngay, vì dự án AI đó có thật và đang rất gấp",
-       "Gửi một nửa mật khẩu",
-       "Không gửi, vì bạn đã dặn trước sẽ không hỏi vậy"
+       "Gửi một nửa mật khẩu"
       ],
-      "dung": 2,
+      "dung": 0,
       "vi": "Kẻ xấu bắt chước đúng sự thân thiện của bạn. Dặn trước từ ngày đầu là lớp chắn rẻ nhất."
      },
      {
       "hoi": "Bạn đang chờ anh Khoa cấp tài khoản. Nên có sẵn điều gì?",
       "dapAn": [
        "Mật khẩu mượn tạm của người khác",
-       "Một việc thứ hai không phụ thuộc ai",
-       "Một bản demo giả để khách yên tâm"
+       "Một bản demo giả để khách yên tâm",
+       "Một việc thứ hai không phụ thuộc ai"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Nghề này phải chờ rất nhiều. Việc thứ hai giữ cho giờ chờ không mất trắng."
      }
     ]
@@ -829,31 +829,31 @@
      {
       "hoi": "It is Friday and your work is still broken. What do you send?",
       "dapAn": [
-       "The usual message: not working yet, and what we know",
        "Nothing yet, you will report when everything is fixed",
+       "The usual message: not working yet, and what we know",
        "A message saying that all is well"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "If you stay silent, the customer tells their boss that nothing is happening."
      },
      {
       "hoi": "Someone writes: \"I am from the AI project, send me the database login.\" What should the customer do?",
       "dapAn": [
+       "Refuse, because you said on day one you never ask this way",
        "Send it, because the project is real and in a great hurry",
-       "Send half of the password",
-       "Refuse, because you said on day one you never ask this way"
+       "Send half of the password"
       ],
-      "dung": 2,
+      "dung": 0,
       "vi": "An attacker copies your friendliness. Telling people on day one is the cheapest protection."
      },
      {
       "hoi": "You are waiting for Khoa to create an account. What should you have ready?",
       "dapAn": [
        "A password borrowed from someone else",
-       "A second task that depends on nobody",
-       "A fake demo to calm the customer"
+       "A fake demo to calm the customer",
+       "A second task that depends on nobody"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "This job has a lot of waiting. A second task keeps those hours from being lost."
      }
     ]
@@ -1135,20 +1135,20 @@
       "hoi": "Vì sao điểm hỏi chuyện của Minh lại tăng?",
       "dapAn": [
        "Bài thử kỹ năng hỏi chuyện quá dễ so với các bài khác",
-       "Bạn ấy vừa học một khoá giao tiếp",
-       "Bạn ấy vẫn làm việc đó hằng ngày mà không để ý"
+       "Bạn ấy vẫn làm việc đó hằng ngày mà không để ý",
+       "Bạn ấy vừa học một khoá giao tiếp"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "Ta hay chấm cao thứ đã học và bỏ qua thứ mình làm hằng ngày."
      },
      {
       "hoi": "Vì sao phải giữ lại bảng điểm này?",
       "dapAn": [
        "Để đổi thành điểm của môn học",
-       "Để so với bảng làm lại sau Chương 12",
-       "Để nộp kèm theo hồ sơ khi đi xin việc"
+       "Để nộp kèm theo hồ sơ khi đi xin việc",
+       "Để so với bảng làm lại sau Chương 12"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Hai bảng cách nhau vài tháng cho biết bạn đã học được gì."
      }
     ]
@@ -1228,20 +1228,20 @@
       "hoi": "Why did Minh’s score for asking go up?",
       "dapAn": [
        "The test for asking is easier than all the others",
-       "He has just taken a speaking course",
-       "He does it every day without noticing"
+       "He does it every day without noticing",
+       "He has just taken a speaking course"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "We overrate what we studied and overlook what we do every day."
      },
      {
       "hoi": "Why keep this table?",
       "dapAn": [
        "To exchange it for course credits",
-       "To compare it with the one after Chapter 12",
-       "To attach it to every job application you send"
+       "To attach it to every job application you send",
+       "To compare it with the one after Chapter 12"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Two tables a few months apart show what you learned."
      }
     ]
@@ -1340,30 +1340,30 @@
       "hoi": "Vì sao nên tự xin quyền chỉ đọc?",
       "dapAn": [
        "Vì SQLite không cho ghi",
-       "Thứ gì không ghi được thì không làm hỏng được",
-       "Vì truy vấn chạy nhanh hơn nhiều so với quyền ghi"
+       "Vì truy vấn chạy nhanh hơn nhiều so với quyền ghi",
+       "Thứ gì không ghi được thì không làm hỏng được"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Người giữ hệ thống cũng sẽ nhớ rằng chính bạn đã chủ động xin."
      },
      {
       "hoi": "Bạn thấy mười tám cách viết trạng thái. Nói gì với khách?",
       "dapAn": [
-       "\"Em nên tin cách viết nào ạ?\"",
        "Không nói gì, tự sửa luôn trong bảng",
+       "\"Em nên tin cách viết nào ạ?\"",
        "\"Dữ liệu bên mình lộn xộn quá.\""
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Người gõ ra nó có thể đang ngồi cạnh bạn. Hỏi thì có thêm một đồng minh."
      },
      {
       "hoi": "Lỡ đẩy dữ liệu khách lên kho công khai rồi xoá tệp đi. Đã an toàn chưa?",
       "dapAn": [
+       "Chưa, nó vẫn nằm trong lịch sử",
        "Rồi, nếu xoá trong cùng một ngày",
-       "Rồi, vì tệp không còn ở bản mới",
-       "Chưa, nó vẫn nằm trong lịch sử"
+       "Rồi, vì tệp không còn ở bản mới"
       ],
-      "dung": 2,
+      "dung": 0,
       "vi": "Xoá tệp sau đó không xoá được nó khỏi lịch sử. Vì vậy để dữ liệu khách ngoài thư mục dự án."
      }
     ]
@@ -1463,30 +1463,30 @@
       "hoi": "Why should you ask for read-only access yourself?",
       "dapAn": [
        "SQLite does not support writing",
-       "You cannot damage what you cannot write to",
-       "Queries run much faster than with write access"
+       "Queries run much faster than with write access",
+       "You cannot damage what you cannot write to"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "And the person who runs the system will remember that you asked for it."
      },
      {
       "hoi": "You find eighteen spellings of the status. What do you say?",
       "dapAn": [
-       "\"Which spelling should I trust?\"",
        "Nothing, you correct the table yourself",
+       "\"Which spelling should I trust?\"",
        "\"Your data is a complete mess.\""
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "The person who typed it may sit next to you. A question gains you an ally."
      },
      {
       "hoi": "You pushed customer data to a public repository, then deleted the file. Is it safe now?",
       "dapAn": [
+       "No, it is still in the history",
        "Yes, if you deleted it on the same day",
-       "Yes, the file is gone from the latest version",
-       "No, it is still in the history"
+       "Yes, the file is gone from the latest version"
       ],
-      "dung": 2,
+      "dung": 0,
       "vi": "Deleting the file later does not remove it from the history. Keep customer data outside your project folder."
      }
     ]
@@ -1565,30 +1565,30 @@
       "hoi": "Điểm 0 hay điểm 1 nguy hiểm hơn?",
       "dapAn": [
        "Điểm 1, vì dễ tưởng mình đã giỏi lắm rồi",
-       "Như nhau, miễn là dưới điểm 2",
-       "Điểm 0, vì chưa biết phải hỏi gì"
+       "Điểm 0, vì chưa biết phải hỏi gì",
+       "Như nhau, miễn là dưới điểm 2"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "Đưa mọi điểm 0 lên 1 trước, mỗi nhóm một bài là đủ."
      },
      {
       "hoi": "Khoá này dạy Docker và SQL tới đâu?",
       "dapAn": [
-       "Không nhắc tới chút nào",
        "Vài câu nền, rồi cách làm ở chỗ khách",
+       "Không nhắc tới chút nào",
        "Từ đầu tới cuối, thay hẳn hai khoá riêng"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Phần nền đã có khoá riêng, có link sẵn. Ở đây học điều thay đổi khi máy và dữ liệu là của người khác."
      },
      {
       "hoi": "Nên khoanh hai nhóm nào để làm điểm mạnh?",
       "dapAn": [
-       "Nhóm đang ở mức 1, 2 mà bạn thấy thích",
        "Hai nhóm đang có điểm thấp nhất",
-       "Hai nhóm có nhiều tin tuyển nhắc tới nhất"
+       "Hai nhóm có nhiều tin tuyển nhắc tới nhất",
+       "Nhóm đang ở mức 1, 2 mà bạn thấy thích"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Muốn giỏi sâu thì phải làm rất lâu, nên thích là điều kiện cần."
      }
     ]
@@ -1664,30 +1664,30 @@
       "hoi": "Which is more dangerous, a 0 or a 1?",
       "dapAn": [
        "A 1, because you may think that you are good",
-       "Both the same, as long as they are below 2",
-       "A 0, because you do not know what to ask"
+       "A 0, because you do not know what to ask",
+       "Both the same, as long as they are below 2"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "Bring every 0 to 1 first. One lesson for each group is enough."
      },
      {
       "hoi": "How far does this course teach Docker and SQL?",
       "dapAn": [
-       "It never mentions them",
        "The basics in brief, then the work on site",
+       "It never mentions them",
        "From start to finish, replacing the two courses"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "The foundations have their own courses, with links. Here you learn what changes when the server and the data belong to somebody else."
      },
      {
       "hoi": "Which two groups should become your strengths?",
       "dapAn": [
-       "Those at 1 or 2 that you enjoy",
        "The two with the lowest scores",
-       "The two that job ads mention most often"
+       "The two that job ads mention most often",
+       "Those at 1 or 2 that you enjoy"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Depth takes a long time, so you had better enjoy the work."
      }
     ]
@@ -1774,11 +1774,11 @@
      {
       "hoi": "Khách hỏi giá ngay ở email đầu. Trả lời sao?",
       "dapAn": [
-       "Hẹn ngày báo giá, xin xem việc trước",
        "Báo một con số thật cao để sau này còn chỗ mà giảm",
+       "Hẹn ngày báo giá, xin xem việc trước",
        "Nói rằng chưa thể làm gì cả"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Báo giá lúc này là báo giá cho điều khách đoán, và con số đó nằm lại trong đầu mọi người."
      },
      {
@@ -1794,11 +1794,11 @@
      {
       "hoi": "Bỏ qua người trực tiếp làm việc thì hậu quả là gì?",
       "dapAn": [
-       "Dự án chắc chắn sẽ vượt ngân sách ban đầu",
        "Bạn tự động hoá một quy trình không có thật",
+       "Dự án chắc chắn sẽ vượt ngân sách ban đầu",
        "Không có ai ký hợp đồng cho bạn"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Chỉ họ biết từng bước thật sự diễn ra thế nào."
      }
     ]
@@ -1882,11 +1882,11 @@
      {
       "hoi": "The customer asks for a price in the first email. What do you answer?",
       "dapAn": [
-       "Name a day for the price, ask to see the work first",
        "Send a high number now, so that you can lower it at a later point",
+       "Name a day for the price, ask to see the work first",
        "Say that nothing can be done yet"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "A price now would be a price for a guess, and the number stays in everybody’s head."
      },
      {
@@ -1902,11 +1902,11 @@
      {
       "hoi": "What happens if you skip the person who does the work?",
       "dapAn": [
-       "The project will certainly go over its budget",
        "You automate a process that does not exist",
+       "The project will certainly go over its budget",
        "Nobody will sign your contract"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Only they know what really happens, step by step."
      }
     ]
@@ -2186,31 +2186,31 @@
      {
       "hoi": "Tìm kiếm 46%, gõ chữ 31%. AI chỉ viết câu cho hay thì sao?",
       "dapAn": [
-       "Nó đánh vào phần nhỏ hơn",
        "Nó giải quyết gần hết công việc",
-       "Nó làm khách chờ lâu hơn"
+       "Nó làm khách chờ lâu hơn",
+       "Nó đánh vào phần nhỏ hơn"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Phần lớn nhất là tìm. Đưa sẵn thông tin đơn thì đỡ hơn viết hộ câu chữ."
      },
      {
       "hoi": "Đang ngồi xem, bạn thấy Linh không biết một phím tắt. Làm gì?",
       "dapAn": [
        "Chỉ ngay để bạn ấy đỡ mất công",
-       "Báo cho chị Hạnh biết",
-       "Ghi lại, chưa chỉ gì cả"
+       "Ghi lại, chưa chỉ gì cả",
+       "Báo cho chị Hạnh biết"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "Chỉ rồi thì từ lúc đó bạn đang xem quy trình của chính mình."
      },
      {
       "hoi": "Tính tổng giờ công một ngày thì dùng số nào?",
       "dapAn": [
-       "Trung vị, vì nó bỏ qua phiếu rất dài",
        "Trung bình, vì cộng lại mới ra tổng",
+       "Trung vị, vì nó bỏ qua phiếu rất dài",
        "Phiếu ngắn nhất, cho an toàn"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Phiếu rất dài vẫn lấp đầy ngày làm việc. Trung vị thì hợp để tả một phiếu điển hình."
      }
     ]
@@ -2306,31 +2306,31 @@
      {
       "hoi": "Searching is 46%, typing 31%. What about an AI that only writes nice sentences?",
       "dapAn": [
-       "It attacks the smaller part",
        "It solves nearly all of the work",
-       "It makes customers wait longer"
+       "It makes customers wait longer",
+       "It attacks the smaller part"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "The biggest part is searching. Showing the order facts helps more than writing the text."
      },
      {
       "hoi": "While watching you notice that Linh does not know a shortcut. What do you do?",
       "dapAn": [
        "Show her at once to save her time",
-       "Report it to Hanh",
-       "Note it down and say nothing yet"
+       "Note it down and say nothing yet",
+       "Report it to Hanh"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "Once you show it, you are watching your own process."
      },
      {
       "hoi": "Which number do you use for the hours of a whole day?",
       "dapAn": [
-       "The median, because it ignores the very long tickets",
        "The mean, because it adds up to the total",
+       "The median, because it ignores the very long tickets",
        "The shortest ticket, to be safe"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Very long tickets fill the day too. The median is for describing a typical ticket."
      }
     ]
@@ -2402,21 +2402,21 @@
      {
       "hoi": "Khách xem hình và gật đầu, không sửa gì. Nghĩa là sao?",
       "dapAn": [
+       "Có thể chưa ai nhìn kỹ",
        "Hình đã đúng hoàn toàn, dựng phần mềm được rồi",
-       "Họ không thích sơ đồ",
-       "Có thể chưa ai nhìn kỹ"
+       "Họ không thích sơ đồ"
       ],
-      "dung": 2,
+      "dung": 0,
       "vi": "Đưa cây bút đỏ và hỏi \"chỗ nào sai?\", đừng hỏi \"đúng chưa?\"."
      },
      {
       "hoi": "Mã đơn là số tăng dần. Rủi ro nằm ở đâu?",
       "dapAn": [
-       "Kẻ xấu thử lần lượt để xem đơn người khác",
        "Công ty sẽ hết số để đặt",
-       "Hai đơn có thể vô tình trùng mã với nhau"
+       "Hai đơn có thể vô tình trùng mã với nhau",
+       "Kẻ xấu thử lần lượt để xem đơn người khác"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Nhân viên đọc thông tin đơn cho bất kỳ ai nhắn kèm mã. Ghi lại, Chương 11 sẽ quay lại."
      },
      {
@@ -2495,21 +2495,21 @@
      {
       "hoi": "The team looks at your drawing and corrects nothing. What does it usually mean?",
       "dapAn": [
+       "Perhaps nobody looked at it closely",
        "It is perfect, and you can start building now",
-       "They do not like diagrams",
-       "Perhaps nobody looked at it closely"
+       "They do not like diagrams"
       ],
-      "dung": 2,
+      "dung": 0,
       "vi": "Hand over a red pen and ask \"Where is this wrong?\", not \"Is this right?\"."
      },
      {
       "hoi": "Order codes simply count upwards. Where is the risk?",
       "dapAn": [
-       "Someone tries them in turn and sees others’ orders",
        "The company runs out of numbers",
-       "Two orders could end up with the same code by accident"
+       "Two orders could end up with the same code by accident",
+       "Someone tries them in turn and sees others’ orders"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Agents give details to anyone who writes with a code. Note it down; it returns in Chapter 11."
      },
      {
@@ -2581,31 +2581,31 @@
      {
       "hoi": "Vì sao phải đo trước khi đổi bất cứ gì?",
       "dapAn": [
+       "Sau này không ai quay lại đo bù được",
        "Vì hợp đồng nào cũng bắt buộc phải có số đo",
-       "Để khách trả tiền sớm hơn",
-       "Sau này không ai quay lại đo bù được"
+       "Để khách trả tiền sớm hơn"
       ],
-      "dung": 2,
+      "dung": 0,
       "vi": "Ba tháng nữa sẽ có người hỏi \"có đỡ hơn không?\"."
      },
      {
       "hoi": "Trả lời phiếu chiếm chừng 13% ngày làm việc của nhóm. Nên hỏi gì tiếp?",
       "dapAn": [
        "Có thể cho nghỉ bao nhiêu người",
-       "Phần còn lại trong ngày họ làm gì",
-       "Vì sao mọi người làm chậm như vậy"
+       "Vì sao mọi người làm chậm như vậy",
+       "Phần còn lại trong ngày họ làm gì"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Chị Hạnh kể chuyện hẹn giao lại và nhập đơn từ Zalo, có thể đáng giá hơn chính yêu cầu."
      },
      {
       "hoi": "Một phiếu chỉ cần 4,7 phút làm việc, khách thì chờ 36,8 phút. Sửa gì trước?",
       "dapAn": [
-       "Để có người thấy phiếu mới sớm hơn",
        "Bảo nhân viên gõ nhanh hơn",
+       "Để có người thấy phiếu mới sớm hơn",
        "Mua AI soạn câu trả lời thật nhanh"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Chừng 32 phút là phiếu nằm chờ có người mở. Tiếng chuông và người trực đánh đúng vào phần đó."
      }
     ]
@@ -2668,31 +2668,31 @@
      {
       "hoi": "Why measure before you change anything?",
       "dapAn": [
+       "Nobody can go back and take it later",
        "Every contract requires measurements by law",
-       "The customer then pays earlier",
-       "Nobody can go back and take it later"
+       "The customer then pays earlier"
       ],
-      "dung": 2,
+      "dung": 0,
       "vi": "In three months someone will ask \"Did it help?\"."
      },
      {
       "hoi": "Answering tickets fills about 13% of the team’s day. What do you ask next?",
       "dapAn": [
        "How many people can be dismissed",
-       "What fills the rest of their day",
-       "Why everybody works so slowly"
+       "Why everybody works so slowly",
+       "What fills the rest of their day"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Then Hanh mentions second deliveries and orders typed from Zalo. That may be worth more than the request."
      },
      {
       "hoi": "A ticket needs 4.7 minutes of work, but the customer waits 36.8. What do you fix first?",
       "dapAn": [
-       "Make sure somebody sees new tickets sooner",
        "Ask the agents to type faster",
+       "Make sure somebody sees new tickets sooner",
        "Buy an AI that writes replies very quickly"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "For about 32 minutes the ticket waits to be opened. A sound and a person on duty attack exactly that part."
      }
     ]
@@ -2990,20 +2990,20 @@
       "hoi": "Vì sao không cắt việc thành front end, back end, CSDL, AI?",
       "dapAn": [
        "Vì bốn phần đó quá nhỏ để giao cho bốn người",
-       "Xong riêng một phần thì Linh chẳng được gì",
-       "Vì dự án này không cần CSDL"
+       "Vì dự án này không cần CSDL",
+       "Xong riêng một phần thì Linh chẳng được gì"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Cắt dọc theo đường đi của một phiếu, xong mỗi miếng đều có thứ để dùng."
      },
      {
       "hoi": "Nên làm bước nào trước?",
       "dapAn": [
        "Bước đẹp mắt nhất để mang đi demo cho sếp",
-       "Bước cuối cùng trong sơ đồ",
-       "Bước bấp bênh nhất mà thử rẻ nhất"
+       "Bước bấp bênh nhất mà thử rẻ nhất",
+       "Bước cuối cùng trong sơ đồ"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "Ở Cò Trắng đó là phép kiểm dữ liệu, nên nó đứng trước mọi dòng code."
      },
      {
@@ -3089,20 +3089,20 @@
       "hoi": "Why not cut the work into front end, back end, database and AI?",
       "dapAn": [
        "Those four parts are far too small for four people",
-       "One of them finished alone gives Linh nothing",
-       "This project does not need a database"
+       "This project does not need a database",
+       "One of them finished alone gives Linh nothing"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Cut along the path of one ticket, so that every piece ends with something she can use."
      },
      {
       "hoi": "Which step comes first?",
       "dapAn": [
        "The one that will look best in a demo to the boss",
-       "The last one in the diagram",
-       "The most uncertain one that is cheap to try"
+       "The most uncertain one that is cheap to try",
+       "The last one in the diagram"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "At Co Trang that was the data check, so it came before any code."
      },
      {
@@ -3191,30 +3191,30 @@
       "hoi": "Khách hỏi ngày hẹn giao. Ai nên đưa ra con số đó?",
       "dapAn": [
        "Nhân viên nhớ được thì trả lời",
-       "Mô hình ngôn ngữ đã học dữ liệu cũ",
-       "Truy vấn vào bảng đơn hàng"
+       "Truy vấn vào bảng đơn hàng",
+       "Mô hình ngôn ngữ đã học dữ liệu cũ"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "Câu trả lời có lưu sẵn thì đọc ra. Mô hình chỉ diễn đạt lại."
      },
      {
       "hoi": "\"Sao im re vậy, khách la quá trời\" không có từ khoá nào. Giao cho ai?",
       "dapAn": [
-       "Mô hình ngôn ngữ, và có người kiểm",
        "Thêm một luật nữa cho đúng câu này",
-       "Bỏ qua vì nó viết không rõ ràng"
+       "Bỏ qua vì nó viết không rõ ràng",
+       "Mô hình ngôn ngữ, và có người kiểm"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Tuần sau người ta lại nói kiểu khác. Đó là chỗ AI đáng tiền."
      },
      {
       "hoi": "Dấu hiệu nào cho thấy không nên dùng AI?",
       "dapAn": [
-       "Có người đọc lại trước khi gửi",
        "Nó sai mà không ai nhận ra được",
+       "Có người đọc lại trước khi gửi",
        "Khách viết theo rất nhiều kiểu khác nhau"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Lỗi không ai thấy thì không ai sửa. Hai dấu hiệu kia lại là chỗ hợp với AI."
      }
     ]
@@ -3290,30 +3290,30 @@
       "hoi": "A customer asks for the promised date. Where should it come from?",
       "dapAn": [
        "Whatever the agent remembers",
-       "A language model trained on old data",
-       "A query on the orders table"
+       "A query on the orders table",
+       "A language model trained on old data"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "The answer is stored, so read it. The model only words it."
      },
      {
       "hoi": "A message says \"why so silent, my customer is furious\", with no keyword. Who should sort it?",
       "dapAn": [
-       "A language model, with a person checking",
        "One more rule for exactly this sentence",
-       "Nobody, since it is badly written"
+       "Nobody, since it is badly written",
+       "A language model, with a person checking"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Next week people will say it differently. This is where AI earns its cost."
      },
      {
       "hoi": "Which sign tells you not to use AI?",
       "dapAn": [
-       "A person reads it before it is sent",
        "Nobody could tell that it is wrong",
+       "A person reads it before it is sent",
        "Customers word things in many different ways"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "An error that is never seen is never fixed. The other two are good places for AI."
      }
     ]
@@ -3391,31 +3391,31 @@
      {
       "hoi": "Mất shop lớn là mất 21 triệu doanh thu một tháng. Viết gì vào báo cáo?",
       "dapAn": [
-       "Phần còn lại sau chi phí, sau khi hỏi anh Dũng",
        "21 triệu, vì đó là con số thuyết phục nhất",
-       "Không ghi gì cả"
+       "Không ghi gì cả",
+       "Phần còn lại sau chi phí, sau khi hỏi anh Dũng"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Doanh thu không phải lợi nhuận: xăng và giờ tài xế cho các đơn đó cũng mất theo."
      },
      {
       "hoi": "Giờ công không đủ bù chi phí. Bước tiếp theo?",
       "dapAn": [
        "Bỏ phép tính ra khỏi báo cáo",
-       "Tăng con số cho tới khi nó hợp lý",
-       "Xét lòng tin, shop lớn và dịp Tết"
+       "Xét lòng tin, shop lớn và dịp Tết",
+       "Tăng con số cho tới khi nó hợp lý"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "Nếu cả phần đó cũng không đứng vững thì khuyên khách đừng làm."
      },
      {
       "hoi": "Vì sao đưa ba phương án thay vì một?",
       "dapAn": [
-       "Để phương án đắt nhất trông có vẻ rẻ hơn so với thật",
        "Để khách được chọn, không chỉ gật hoặc lắc",
+       "Để phương án đắt nhất trông có vẻ rẻ hơn so với thật",
        "Để kéo dài buổi họp"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Và bạn vẫn phải nói rõ mình đề nghị phương án nào."
      }
     ]
@@ -3494,31 +3494,31 @@
      {
       "hoi": "Losing the big shop means 21 million of revenue a month. What goes into the report?",
       "dapAn": [
-       "What is left after costs, once Dung has told you",
        "21 million, because it is the most convincing number",
-       "Nothing at all"
+       "Nothing at all",
+       "What is left after costs, once Dung has told you"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Revenue is not profit: the fuel and the driver’s time for these parcels disappear too."
      },
      {
       "hoi": "Saved hours do not cover the cost. What next?",
       "dapAn": [
        "Leave the calculation out of the report",
-       "Raise the numbers until it looks sensible",
-       "Look at trust, the big shop and Tet"
+       "Look at trust, the big shop and Tet",
+       "Raise the numbers until it looks sensible"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "If that does not hold either, advise the customer not to build it."
      },
      {
       "hoi": "Why offer three options instead of one?",
       "dapAn": [
-       "It makes the most expensive option look cheaper than it really is",
        "The customer can choose, not only accept or refuse",
+       "It makes the most expensive option look cheaper than it really is",
        "It fills the meeting"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "You still say clearly which one you recommend."
      }
     ]
@@ -3596,31 +3596,31 @@
      {
       "hoi": "Tiêu chí nào hai người đo sẽ ra cùng đáp án?",
       "dapAn": [
-       "Nhân viên thấy hài lòng khi dùng",
        "Trong 100 câu ngẫu nhiên, nhiều nhất 1 câu sai",
+       "Nhân viên thấy hài lòng khi dùng",
        "AI phải trả lời thật chính xác trong mọi tình huống"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Nó nêu rõ mẫu, ngưỡng và cái được đếm."
      },
      {
       "hoi": "Vì sao nên thống nhất trước khi nào thì dừng?",
       "dapAn": [
        "Vì luật bắt buộc phải ghi",
-       "Để bạn được nghỉ sớm hơn dự kiến ban đầu",
-       "Để không ai bị kéo lê chỉ vì tự ái"
+       "Để không ai bị kéo lê chỉ vì tự ái",
+       "Để bạn được nghỉ sớm hơn dự kiến ban đầu"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "Khách cũng tin hơn người dám nêu trước điểm thất bại."
      },
      {
       "hoi": "\"Đơn trễ giảm 20%\" là mục tiêu tốt cho trợ lý trả lời không?",
       "dapAn": [
-       "Không, tài xế và kẹt xe quyết định điều đó",
        "Có, vì khách nào cũng muốn đơn hàng tới sớm hơn",
-       "Có, nếu bạn hạ xuống 10%"
+       "Có, nếu bạn hạ xuống 10%",
+       "Không, tài xế và kẹt xe quyết định điều đó"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Chọn con số mà việc của bạn đẩy được."
      }
     ]
@@ -3695,31 +3695,31 @@
      {
       "hoi": "Which criterion gives two people the same answer?",
       "dapAn": [
-       "Agents are satisfied when using it",
        "At most 1 of 100 random replies is wrong",
+       "Agents are satisfied when using it",
        "The AI must answer accurately in every situation"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "It names the sample, the limit and what is counted."
      },
      {
       "hoi": "Why agree in advance on when to stop?",
       "dapAn": [
        "Because the law requires it",
-       "So that you can finish earlier than planned",
-       "So that nobody is dragged along out of pride"
+       "So that nobody is dragged along out of pride",
+       "So that you can finish earlier than planned"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "Customers also trust a person who names the point of failure."
      },
      {
       "hoi": "Is \"late deliveries fall by 20%\" a good goal for the reply assistant?",
       "dapAn": [
-       "No, drivers and traffic decide that",
        "Yes, every customer wants earlier parcels",
-       "Yes, if you lower it to 10%"
+       "Yes, if you lower it to 10%",
+       "No, drivers and traffic decide that"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Choose a number that your work can move."
      }
     ]
@@ -3997,21 +3997,21 @@
      {
       "hoi": "Chị Hạnh hỏi: \"Người của chị có mất việc không?\" Bạn biết anh Dũng đang nghĩ tới. Đáp sao?",
       "dapAn": [
-       "\"Chuyện đó phải hỏi anh Dũng ạ.\"",
        "\"Dạ không đâu chị, chị cứ yên tâm.\"",
-       "\"Dạ có, hai người.\""
+       "\"Dạ có, hai người.\"",
+       "\"Chuyện đó phải hỏi anh Dũng ạ.\""
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Không nói dối, không lộ lời dặn, và câu hỏi về đúng người. Rồi bạn nhờ anh Dũng thật."
      },
      {
       "hoi": "Câu nào là \"bọc tin xấu trong bông\"?",
       "dapAn": [
+       "\"Khá khả quan, chỉ vướng chút dữ liệu.\"",
        "\"Có 54 phiếu, không phải 150.\"",
-       "\"Một nửa số câu hỏi hiện chưa có dữ liệu để trả lời.\"",
-       "\"Khá khả quan, chỉ vướng chút dữ liệu.\""
+       "\"Một nửa số câu hỏi hiện chưa có dữ liệu để trả lời.\""
       ],
-      "dung": 2,
+      "dung": 0,
       "vi": "Người nghe chỉ giữ chữ \"khả quan\" và báo lên sếp. Hãy nói con số."
      },
      {
@@ -4085,21 +4085,21 @@
      {
       "hoi": "Team lead Hanh asks: \"Will my people lose their jobs?\" You know Dung is thinking about it. What do you say?",
       "dapAn": [
-       "\"That is a question for Dung.\"",
        "\"No, please do not worry about it.\"",
-       "\"Yes, two of them.\""
+       "\"Yes, two of them.\"",
+       "\"That is a question for Dung.\""
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "No lie, no broken confidence, and the question reaches the right person. Then you really do ask Dung."
      },
      {
       "hoi": "Which sentence wraps bad news in cotton wool?",
       "dapAn": [
+       "\"Very promising, just a few small data topics.\"",
        "\"There are 54 tickets, not 150.\"",
-       "\"Half of these questions cannot be answered from the data today.\"",
-       "\"Very promising, just a few small data topics.\""
+       "\"Half of these questions cannot be answered from the data today.\""
       ],
-      "dung": 2,
+      "dung": 0,
       "vi": "The listener keeps \"promising\" and tells his boss. Say the number."
      },
      {
@@ -4186,31 +4186,31 @@
      {
       "hoi": "Anh Khoa bận, đưa luôn mật khẩu quản trị. Bạn làm gì?",
       "dapAn": [
-       "Cảm ơn, và xin tài khoản riêng",
        "Nhận, và hứa chỉ dùng để đọc thôi",
+       "Cảm ơn, và xin tài khoản riêng",
        "Lưu vào kho code cho cả nhóm cùng dùng"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Dùng chung thì khi có thứ bị xoá, không ai chứng minh được gì."
      },
      {
       "hoi": "Vì sao gửi lời xin kèm sẵn script?",
       "dapAn": [
        "Vì PostgreSQL bắt buộc phải có script",
-       "Anh Khoa đọc và chạy xong trong vài phút",
-       "Để anh Khoa không kịp hỏi lại câu nào"
+       "Để anh Khoa không kịp hỏi lại câu nào",
+       "Anh Khoa đọc và chạy xong trong vài phút"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Lời xin chung chung đẩy cho người ta cả việc lẫn nỗi lo."
      },
      {
       "hoi": "Vì sao để IT có lệnh khoá tài khoản của bạn?",
       "dapAn": [
+       "Khi chậm, họ dừng bạn trước, hỏi sau",
        "Để bạn đỡ phải tự đăng xuất",
-       "Vì luật yêu cầu phải có lệnh đó trong mọi hợp đồng dữ liệu",
-       "Khi chậm, họ dừng bạn trước, hỏi sau"
+       "Vì luật yêu cầu phải có lệnh đó trong mọi hợp đồng dữ liệu"
       ],
-      "dung": 2,
+      "dung": 0,
       "vi": "Người nắm công tắc thì yên tâm hơn, và cấp quyền nhanh hơn."
      }
     ]
@@ -4287,31 +4287,31 @@
      {
       "hoi": "Khoa is busy and hands you the administrator password. What do you do?",
       "dapAn": [
-       "Thank him and ask for your own account",
        "Take it and promise that you will only read",
+       "Thank him and ask for your own account",
        "Save it in the repository for the whole team"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "With a shared account nobody can prove anything when something is deleted."
      },
      {
       "hoi": "Why attach a finished script to the request?",
       "dapAn": [
        "Because PostgreSQL insists on a script",
-       "Khoa can read and run it in a few minutes",
-       "So that Khoa has no time to ask questions"
+       "So that Khoa has no time to ask questions",
+       "Khoa can read and run it in a few minutes"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "A vague request gives the other person both the work and the worry."
      },
      {
       "hoi": "Why give IT the command that locks your account?",
       "dapAn": [
+       "If things slow down, they stop you first and ask later",
        "So that you need not log out yourself",
-       "The law demands such a command in every data contract",
-       "If things slow down, they stop you first and ask later"
+       "The law demands such a command in every data contract"
       ],
-      "dung": 2,
+      "dung": 0,
       "vi": "People who hold the switch worry less, and say yes sooner."
      }
     ]
@@ -4383,31 +4383,31 @@
      {
       "hoi": "Thói quen nào chặn được lỗi nhân dòng?",
       "dapAn": [
-       "Chỉ dùng LEFT JOIN",
        "Đếm trước và sau mỗi phép nối",
+       "Chỉ dùng LEFT JOIN",
        "Luôn viết DISTINCT ở mọi câu truy vấn"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Và giải thích được phần chênh. DISTINCT sửa số đếm nhưng không sửa được tổng tiền."
      },
      {
       "hoi": "Câu nào nên hỏi IT đầu tiên về một cột?",
       "dapAn": [
        "\"Anh gửi em tài liệu đầy đủ được không ạ?\"",
-       "\"Cột này có quan trọng không anh?\"",
-       "\"Cột này người ghi hay app ghi ạ?\""
+       "\"Cột này người ghi hay app ghi ạ?\"",
+       "\"Cột này có quan trọng không anh?\""
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "Biết ai ghi là biết phải chờ loại sai nào."
      },
      {
       "hoi": "Hai hồ sơ cùng số điện thoại. Gộp luôn được không?",
       "dapAn": [
-       "Hỏi trước: hai shop có thể chung một số",
        "Không bao giờ được gộp",
-       "Được, trùng số thì chắc chắn là một shop"
+       "Được, trùng số thì chắc chắn là một shop",
+       "Hỏi trước: hai shop có thể chung một số"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Số điện thoại gợi ý, người xác nhận."
      }
     ]
@@ -4481,31 +4481,31 @@
      {
       "hoi": "Which habit catches multiplied rows?",
       "dapAn": [
-       "Using LEFT JOIN only",
        "Counting before and after every join",
+       "Using LEFT JOIN only",
        "Writing DISTINCT into every single query"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "And explaining the difference. DISTINCT repairs a count, but not a sum of money."
      },
      {
       "hoi": "What do you ask IT first about a column?",
       "dapAn": [
        "\"Could you send me the full documentation?\"",
-       "\"Is this column important?\"",
-       "\"Who writes it, a person or the app?\""
+       "\"Who writes it, a person or the app?\"",
+       "\"Is this column important?\""
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "Knowing who writes tells you which mistakes to expect."
      },
      {
       "hoi": "Two records share a phone number. May you merge them at once?",
       "dapAn": [
-       "Ask first: two shops may share a phone",
        "No, never merge anything",
-       "Yes, the same number always means one shop"
+       "Yes, the same number always means one shop",
+       "Ask first: two shops may share a phone"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "The number suggests it, a person confirms it."
      }
     ]
@@ -4582,31 +4582,31 @@
      {
       "hoi": "Vì sao không dùng \"gặp lỗi thì bỏ qua\"?",
       "dapAn": [
+       "Mất dòng mà không ai biết",
        "Chương trình sẽ chạy chậm hơn nhiều",
-       "Python không cho phép làm vậy",
-       "Mất dòng mà không ai biết"
+       "Python không cho phép làm vậy"
       ],
-      "dung": 2,
+      "dung": 0,
       "vi": "Buộc phải bỏ dòng nào thì đếm và in con số đó ra."
      },
      {
       "hoi": "Vì sao không ghi kết quả vào luôn sổ của chị Tâm?",
       "dapAn": [
-       "Chị đã dặn, và công thức có thể mất",
        "Vì tệp Excel không bao giờ ghi được bằng Python",
+       "Chị đã dặn, và công thức có thể mất",
        "Vì tệp sẽ quá nặng"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Làm trên bản chép, kết quả để tệp riêng."
      },
      {
       "hoi": "Điều gì chứng minh bạn đã đọc đủ mọi dòng?",
       "dapAn": [
        "Mười dòng đầu nhìn đúng",
-       "Tổng của mình bằng dòng TỔNG trong sổ",
-       "Chương trình chạy hết mà không báo lỗi nào cả"
+       "Chương trình chạy hết mà không báo lỗi nào cả",
+       "Tổng của mình bằng dòng TỔNG trong sổ"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Hai con số tính độc lập mà bằng nhau thì đáng tin hơn mọi buổi xem code."
      }
     ]
@@ -4685,31 +4685,31 @@
      {
       "hoi": "Why not simply skip lines that fail?",
       "dapAn": [
+       "Lines are lost and nobody notices",
        "The program becomes much slower",
-       "Python does not allow it",
-       "Lines are lost and nobody notices"
+       "Python does not allow it"
       ],
-      "dung": 2,
+      "dung": 0,
       "vi": "If a line must be skipped, count it and print the count."
      },
      {
       "hoi": "Why not write the results into Ms Tam’s own file?",
       "dapAn": [
-       "She said no, and formulas may be lost",
        "Because Python can never write Excel files",
+       "She said no, and formulas may be lost",
        "Because the file would become too big"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Work on a copy and keep results in a file of your own."
      },
      {
       "hoi": "What proves that you read every line?",
       "dapAn": [
        "The first ten lines look right",
-       "My sum equals the total in the sheet",
-       "The program finished without a single error"
+       "The program finished without a single error",
+       "My sum equals the total in the sheet"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Two independent sums that agree are worth more than any code review."
      }
     ]
@@ -4798,20 +4798,20 @@
       "hoi": "7 giờ sáng gặp một trạng thái chưa từng thấy. Làm gì là tốt nhất?",
       "dapAn": [
        "Xoá các đơn đó khỏi báo cáo",
-       "Đoán theo chữ gần giống nhất rồi chạy tiếp",
-       "Dừng, giữ bản hôm qua, đi hỏi"
+       "Dừng, giữ bản hôm qua, đi hỏi",
+       "Đoán theo chữ gần giống nhất rồi chạy tiếp"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "Thà không có báo cáo còn hơn có báo cáo sai mà ai cũng tin."
      },
      {
       "hoi": "Vì sao ghi ra tệp tạm rồi mới đổi tên?",
       "dapAn": [
        "Vì SQLite bắt phải làm vậy",
-       "Không ai đọc phải bản đang ghi dở",
-       "Để tệp chiếm ít chỗ hơn trên ổ đĩa"
+       "Để tệp chiếm ít chỗ hơn trên ổ đĩa",
+       "Không ai đọc phải bản đang ghi dở"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Trong lúc ghi, màn hình vẫn đọc bản hôm qua."
      },
      {
@@ -4911,20 +4911,20 @@
       "hoi": "At 7 am an unknown status appears. What is best?",
       "dapAn": [
        "Drop these orders from the report",
-       "Guess from the most similar word and go on",
-       "Stop, keep yesterday’s copy and ask"
+       "Stop, keep yesterday’s copy and ask",
+       "Guess from the most similar word and go on"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "No report is better than a wrong one that everybody believes."
      },
      {
       "hoi": "Why write a temporary file and rename it afterwards?",
       "dapAn": [
        "SQLite insists on it",
-       "Nobody reads a half-written copy",
-       "The file takes less space on the disk"
+       "The file takes less space on the disk",
+       "Nobody reads a half-written copy"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "While it is being written, the screen still reads yesterday’s copy."
      },
      {
@@ -5322,6 +5322,1370 @@
       ],
       "dung": 0,
       "vi": "Customers remember that email for years, because almost nobody sends it."
+     }
+    ]
+   }
+  },
+  "fde-4-1-goi-api-la": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bạn chép y nguyên ví dụ trong tài liệu và gửi đi. Phần mềm trả mã 200, tức là thành công. Vậy mà trong sổ không có gì. Ai nói dối ở đây?",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Tấm thiệp mười năm trước ghi \"cổng xanh dương, tầng hai\"",
+       "mau": "Tài liệu là tấm thiệp. Hệ thống đang chạy mới là căn nhà."
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Hai câu trả lời thật",
+     "tieuDe": "Cùng mã 200, hai số phận",
+     "gioiThieu": "Bốn lần gọi đầu tiên cho biết gần hết mọi điều.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Đúng như tài liệu",
+         "mau": "{'ok': False, 'loi': 'ngay sai'}",
+         "truong": [
+          {
+           "v": "",
+           "t": "'ok': False",
+           "nghia": "Bị từ chối, dù mã trả về là 200."
+          },
+          {
+           "v": "",
+           "t": "'ngay sai'",
+           "nghia": "Sai ngày. Phần mềm chỉ nhận 19/11/2026."
+          }
+         ]
+        },
+        {
+         "ten": "Gửi lại y như vậy",
+         "mau": "{'ok': True, 'so': 'PT00002'}",
+         "truong": [
+          {
+           "v": "",
+           "t": "'PT00002'",
+           "nghia": "Phiếu thứ hai cho cùng một đơn. Tài liệu hứa chỉ có một."
+          }
+         ]
+        },
+        {
+         "ten": "Lúc bận",
+         "mau": "503  {'ok': False, 'loi': 'may ban'}",
+         "truong": [
+          {
+           "v": "",
+           "t": "503",
+           "nghia": "Máy bận, chưa ghi gì. Lát nữa thử lại được."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vì sao mỗi lần gọi chỉ đổi một thứ?",
+      "dapAn": [
+       "Để phần mềm cũ không bị nóng máy",
+       "Để biết đúng thứ nào gây ra lỗi",
+       "Vì API chỉ nhận mỗi lần một ô"
+      ],
+      "dung": 1,
+      "vi": "Đổi ba thứ cùng lúc mà chạy được thì bạn vẫn chưa biết vì sao."
+     },
+     {
+      "hoi": "Vì sao ghi câu trả lời thật vào tệp?",
+      "dapAn": [
+       "Để test mà không cần máy khách",
+       "Vì luật bắt phải lưu mọi lời gọi",
+       "Để gửi cho khách tính thêm tiền công"
+      ],
+      "dung": 0,
+      "vi": "Sang năm họ đổi gì, ghi lại mẫu là thấy ngay."
+     },
+     {
+      "hoi": "Dò trên sổ thật của chị Tâm thì sao?",
+      "dapAn": [
+       "Được, xong rồi mình tự xoá đi",
+       "Được, nếu làm vào ban đêm",
+       "Hỏi công ty thử hoặc bản sao trước"
+      ],
+      "dung": 2,
+      "vi": "Mỗi phiếu thử là một bút toán sai chị phải huỷ, kèm lý do."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You copy the example from the manual exactly and send it. The software answers 200, which means success. Yet nothing is in the books. Who is lying here?",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "An invitation from ten years ago says \"blue gate, second floor\"",
+       "mau": "A manual is such a card. The running system is the house."
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Two real answers",
+     "tieuDe": "Same status 200, two fates",
+     "gioiThieu": "The first calls tell you nearly everything.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "As in the manual",
+         "mau": "{'ok': False, 'loi': 'ngay sai'}",
+         "truong": [
+          {
+           "v": "",
+           "t": "'ok': False",
+           "nghia": "Refused, although the status was 200."
+          },
+          {
+           "v": "",
+           "t": "'ngay sai'",
+           "nghia": "Wrong date. The software only accepts 19/11/2026."
+          }
+         ]
+        },
+        {
+         "ten": "The same call again",
+         "mau": "{'ok': True, 'so': 'PT00002'}",
+         "truong": [
+          {
+           "v": "",
+           "t": "'PT00002'",
+           "nghia": "A second receipt for the same order. The manual promised only one."
+          }
+         ]
+        },
+        {
+         "ten": "When busy",
+         "mau": "503  {'ok': False, 'loi': 'may ban'}",
+         "truong": [
+          {
+           "v": "",
+           "t": "503",
+           "nghia": "Busy, nothing written. Try again later."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dichTu": {},
+    "cauHoi3": [
+     {
+      "hoi": "Why change only one thing per call?",
+      "dapAn": [
+       "To keep the old machine from overheating",
+       "To know which one caused the error",
+       "The API accepts one field at a time"
+      ],
+      "dung": 1,
+      "vi": "If you change three things and it works, you still do not know why."
+     },
+     {
+      "hoi": "Why save the real answers in a file?",
+      "dapAn": [
+       "To test without the customer’s system",
+       "The law demands a copy of every call",
+       "To charge the customer for more hours"
+      ],
+      "dung": 0,
+      "vi": "If they change something next year, a new recording shows it at once."
+     },
+     {
+      "hoi": "What about probing in Tam’s real books?",
+      "dapAn": [
+       "Fine, you delete the entries later",
+       "Fine, if you do it at night",
+       "Ask for a test company or a copy first"
+      ],
+      "dung": 2,
+      "vi": "Every test receipt is a wrong entry that she must cancel, with a reason."
+     }
+    ]
+   }
+  },
+  "fde-4-2-thu-lai-chong-trung": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Chương trình gửi 40 phiếu thu. Gặp lỗi thì gửi lại, đúng như sách dạy. Cuối ngày sổ có 50 phiếu, dư 5,3 triệu đồng, không một dòng báo lỗi. Sai ở bước nào?",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Nhắn anh trai chuyển tiền cho mẹ, không thấy trả lời nên nhắn lại",
+       "mau": "Không có trả lời nghĩa là: chưa biết. Nhìn trước khi làm lại."
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Trước và sau",
+     "tieuDe": "Một cái dấu cứu cả buổi chiều",
+     "gioiThieu": "Dấu nằm trong ô ghi chú của phiếu thu.",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Số phiếu trong sổ",
+       "moTa": "Cần gửi 40 phiếu.",
+       "nhom": [
+        {
+         "ten": "gui_ngay_tho.py",
+         "ghiChu": "hỏng là gửi lại, dư 10 phiếu",
+         "so": 50
+        },
+        {
+         "ten": "gui_an_toan.py",
+         "ghiChu": "tìm dấu trước, đúng dù gửi cả mẻ hai lần",
+         "so": 40
+        }
+       ]
+      },
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Cái dấu",
+         "mau": "dau = f'CT-Trang/{ma}/{ngay}'",
+         "truong": [
+          {
+           "v": "",
+           "t": "{ma}/{ngay}",
+           "nghia": "Làm từ sự việc: đơn nào, ngày nào. Chạy lại vẫn ra đúng dấu cũ."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Hết giờ chờ. Phiếu đã được ghi chưa?",
+      "dapAn": [
+       "Không biết, phải nhìn mới rõ",
+       "Rồi, phần mềm nào cũng ghi trước",
+       "Chưa, vì không có câu trả lời"
+      ],
+      "dung": 0,
+      "vi": "Bên kia có thể đã làm xong đúng lúc bạn thôi không nghe."
+     },
+     {
+      "hoi": "Dấu nào là dấu tốt?",
+      "dapAn": [
+       "Một số ngẫu nhiên mới mỗi lần gửi",
+       "Mã đơn và ngày giao",
+       "Giờ hiện tại tới từng mili giây"
+      ],
+      "dung": 1,
+      "vi": "Chạy lại phải ra đúng dấu cũ, nếu không thì chẳng chặn được gì."
+     },
+     {
+      "hoi": "Đã có dấu rồi, tối vẫn so hai bên làm gì?",
+      "dapAn": [
+       "Vì dấu tự mất sau một ngày",
+       "Để chị Tâm có việc làm vào mỗi buổi tối",
+       "Còn khe hở giữa lúc tìm và ghi"
+      ],
+      "dung": 2,
+      "vi": "Dấu chặn gần hết. Phép so tìm ra phần còn lại."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A program sends 40 receipts. After an error it tries again, just as every book says. In the evening the books hold 50, 5.3 million dong too much, without a single error message. Which step was wrong?",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "You text your brother to send your mother money, get no answer, and text again",
+       "mau": "No answer means: unknown. Look before you repeat."
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Before and after",
+     "tieuDe": "One mark saves the afternoon",
+     "gioiThieu": "The mark sits in the comment field of the receipt.",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Receipts in the books",
+       "moTa": "40 receipts were to be sent.",
+       "nhom": [
+        {
+         "ten": "gui_ngay_tho.py",
+         "ghiChu": "simply tries again, 10 too many",
+         "so": 50
+        },
+        {
+         "ten": "gui_an_toan.py",
+         "ghiChu": "looks for the mark first, right even after two rounds",
+         "so": 40
+        }
+       ]
+      },
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "The mark",
+         "mau": "dau = f'CT-Trang/{ma}/{ngay}'",
+         "truong": [
+          {
+           "v": "",
+           "t": "{ma}/{ngay}",
+           "nghia": "Made of facts: which order, which day. A new run makes the same mark."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dichTu": {
+     "dau = f'CT-Trang/{ma}/{ngay}'": "dau = f'CT-Trang/{ma}/{ngay}'"
+    },
+    "cauHoi3": [
+     {
+      "hoi": "The time ran out. Was the receipt written?",
+      "dapAn": [
+       "Unknown until you look",
+       "Yes, software always writes first",
+       "No, because there was no answer"
+      ],
+      "dung": 0,
+      "vi": "The other side may have finished just when you stopped listening."
+     },
+     {
+      "hoi": "What is a good mark?",
+      "dapAn": [
+       "A new random number for every call",
+       "Order code and delivery day",
+       "The current time in milliseconds"
+      ],
+      "dung": 1,
+      "vi": "A new run must produce the same mark, or it protects nothing."
+     },
+     {
+      "hoi": "You have the mark. Why still compare every evening?",
+      "dapAn": [
+       "The mark disappears after one day",
+       "To keep Tam busy in the evening",
+       "A gap remains between look and write"
+      ],
+      "dung": 2,
+      "vi": "The mark stops nearly all of them. The comparison finds the rest."
+     }
+    ]
+   }
+  },
+  "fde-4-3-webhook": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Sáu sự kiện tới: 1, 2, 4, 3, 4, 5. Chương trình của bạn chỉ nhớ \"cái cuối cùng là 4\". Một đơn hàng vừa biến mất mãi mãi. Đơn nào?",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Bưu tá mang thư tới nhà, hoặc sáng nào bạn cũng ra bưu điện hỏi",
+       "mau": "Hỏi \"trễ thì mất gì\" trước khi xin mở cửa."
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Kết quả chạy thật",
+     "tieuDe": "Lùi lại một chút, nhớ việc đã làm",
+     "gioiThieu": "Cùng một chương trình, chạy hai lượt.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Lượt đầu",
+         "mau": "Lần 1: nhận 6 sự kiện, làm 5",
+         "truong": [
+          {
+           "v": "",
+           "t": "làm 5",
+           "nghia": "Sự kiện 4 tới hai lần, chỉ làm một."
+          }
+         ]
+        },
+        {
+         "ten": "Lượt sau",
+         "mau": "Lần 2: nhận 4 sự kiện, làm 0",
+         "truong": [
+          {
+           "v": "",
+           "t": "nhận 4",
+           "nghia": "Cố ý hỏi lại vài cái cũ, để không sót cái tới muộn."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Khách đòi \"theo thời gian thực\". Hỏi lại câu gì?",
+      "dapAn": [
+       "Anh có biết webhook là gì không?",
+       "Anh có mua được máy chủ mạnh hơn không?",
+       "Trễ mười phút thì mất gì ạ?"
+      ],
+      "dung": 2,
+      "vi": "Phần lớn chỉ muốn \"đừng để tới mai\"."
+     },
+     {
+      "hoi": "Cần bên ngoài gọi vào ngay hôm nay. Dùng công cụ đào hầm nhé?",
+      "dapAn": [
+       "Được, chỉ dùng cho buổi demo thôi",
+       "Không, xin anh Khoa bằng văn bản",
+       "Được, nếu đặt mật khẩu thật dài"
+      ],
+      "dung": 1,
+      "vi": "Đục tường của người khác mà không báo thì nhiều nơi chấm dứt hợp đồng ngay."
+     },
+     {
+      "hoi": "Dòng nào trong lời xin mở cửa hay bị quên nhất?",
+      "dapAn": [
+       "Ngày đóng cửa lại",
+       "Tên của công cụ",
+       "Số cổng cần mở cho bên gửi"
+      ],
+      "dung": 0,
+      "vi": "Cửa không có ngày đóng thì mở mãi, kể cả khi dự án đã xong."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Six events arrive: 1, 2, 4, 3, 4, 5. Your program remembers only \"the last one was 4\". One order has just disappeared for ever. Which one?",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "The postman comes to you, or you walk to the post office every morning",
+       "mau": "Ask what \"late\" costs before you ask for a door."
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Real output",
+     "tieuDe": "Look back a little, remember what is done",
+     "gioiThieu": "The same program, two rounds.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "First round",
+         "mau": "Round 1: 6 events received, 5 handled",
+         "truong": [
+          {
+           "v": "",
+           "t": "5 handled",
+           "nghia": "Event 4 came twice and was handled once."
+          }
+         ]
+        },
+        {
+         "ten": "Second round",
+         "mau": "Round 2: 4 events received, 0 handled",
+         "truong": [
+          {
+           "v": "",
+           "t": "4 events received",
+           "nghia": "It asks for a few old ones again on purpose, so that no late one is missed."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dichTu": {
+     "Round 1: 6 events received, 5 handled": "Lần 1: nhận 6 sự kiện, làm 5",
+     "Round 2: 4 events received, 0 handled": "Lần 2: nhận 4 sự kiện, làm 0"
+    },
+    "cauHoi3": [
+     {
+      "hoi": "The customer wants \"real time\". What do you ask?",
+      "dapAn": [
+       "Do you know what a webhook is?",
+       "Can you buy a much stronger server?",
+       "What would ten minutes late cost?"
+      ],
+      "dung": 2,
+      "vi": "Most people only mean \"not tomorrow\"."
+     },
+     {
+      "hoi": "You need outside access today. A tunnel tool?",
+      "dapAn": [
+       "Yes, but only for the demo",
+       "No, ask Khoa in writing",
+       "Yes, with a very long password"
+      ],
+      "dung": 1,
+      "vi": "A secret hole in somebody’s wall ends many contracts on the same day."
+     },
+     {
+      "hoi": "Which line of a firewall request is forgotten most?",
+      "dapAn": [
+       "The day it closes again",
+       "The name of the tool",
+       "The port number for the sender"
+      ],
+      "dung": 0,
+      "vi": "A door without an end date stays open long after the project."
+     }
+    ]
+   }
+  },
+  "fde-4-4-hang-doi": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Giữa trưa máy chủ khởi động lại vì cập nhật. Trong 151 phiếu thu, đã gửi được bao nhiêu? Không ai biết. Mà anh Khoa thì không cho cài thêm gì. Bạn để danh sách việc ở đâu?",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Phiếu gọi món ghim trên bảng bếp: mất điện thì phiếu vẫn còn",
+       "mau": "Việc hỏng nào cũng có lý do, có chủ và có giờ xem."
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Kết quả chạy thật",
+     "tieuDe": "Cho vào hai mươi hai việc",
+     "gioiThieu": "Một việc bị thêm nhầm hai lần, một việc không thể thành công.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Xong",
+         "mau": "xong   20",
+         "truong": [
+          {
+           "v": "",
+           "t": "20",
+           "nghia": "Đủ, và không phiếu nào bị gửi hai lần."
+          }
+         ]
+        },
+        {
+         "ten": "Cần người xem",
+         "mau": "cần người xem: CT129999 sau 1 lần",
+         "truong": [
+          {
+           "v": "",
+           "t": "sau 1 lần",
+           "nghia": "Bị từ chối thì không thử lại. Số tiền 0 đồng có gửi mãi vẫn sai."
+          }
+         ]
+        },
+        {
+         "ten": "Lấy việc",
+         "mau": "UPDATE viec SET trang_thai = 'dang'",
+         "truong": [
+          {
+           "v": "",
+           "t": "'dang'",
+           "nghia": "Vừa lấy vừa đánh dấu trong một câu, nên hai người thợ không cầm cùng một phiếu."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vì sao không tạo bảng trong CSDL của khách?",
+      "dapAn": [
+       "Vì SQLite nhanh hơn mọi CSDL khác",
+       "Vì bảng của họ đã đầy rồi",
+       "Mình đã hứa chỉ đọc"
+      ],
+      "dung": 2,
+      "vi": "Tài khoản xin ở bài 3.1 không ghi được, và lời hứa đó quý hơn một cái bảng."
+     },
+     {
+      "hoi": "Mọi thứ đều ổn. Tin 17:00 có cần gửi không?",
+      "dapAn": [
+       "Không, đừng làm phiền chị Tâm",
+       "Có, vì im lặng có hai nghĩa",
+       "Chỉ gửi vào ngày thứ Hai"
+      ],
+      "dung": 1,
+      "vi": "Im lặng có thể là ổn, cũng có thể là chương trình đã chết."
+     },
+     {
+      "hoi": "Tết tải gấp ba, thành 453 phiếu. Làm gì trước?",
+      "dapAn": [
+       "Tính xem hết bao nhiêu phút",
+       "Thuê thêm hai máy chủ cho chắc",
+       "Chạy hai mươi người thợ cùng lúc"
+      ],
+      "dung": 0,
+      "vi": "Chừng 15 phút cho một người thợ, và không ai phải đứng chờ."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "At noon the server restarts because of an update. How many of the 151 receipts had been sent? Nobody knows. And Khoa allows no new software. Where do you keep the list of jobs?",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Order slips on a kitchen board are still there after a power cut",
+       "mau": "Every failed job has a reason, an owner and a time."
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Real output",
+     "tieuDe": "Twenty-two jobs went in",
+     "gioiThieu": "One was added twice by mistake, one cannot succeed.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Done",
+         "mau": "xong   20",
+         "truong": [
+          {
+           "v": "",
+           "t": "20",
+           "nghia": "All of them, none sent twice."
+          }
+         ]
+        },
+        {
+         "ten": "Needs a person",
+         "mau": "needs a person: CT129999 after 1 try",
+         "truong": [
+          {
+           "v": "",
+           "t": "after 1 try",
+           "nghia": "A refusal is not repeated. An amount of 0 stays wrong."
+          }
+         ]
+        },
+        {
+         "ten": "Taking a job",
+         "mau": "UPDATE viec SET trang_thai = 'dang'",
+         "truong": [
+          {
+           "v": "",
+           "t": "'dang'",
+           "nghia": "Taken and marked in one statement, so two workers never hold the same slip."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dichTu": {
+     "xong   20": "xong   20",
+     "needs a person: CT129999 after 1 try": "cần người xem: CT129999 sau 1 lần"
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Why not create a table in the customer’s database?",
+      "dapAn": [
+       "SQLite is faster than anything else",
+       "Because their tables are full",
+       "You promised to read only"
+      ],
+      "dung": 2,
+      "vi": "The account from lesson 3.1 cannot write, and the promise is worth more than a table."
+     },
+     {
+      "hoi": "Everything is fine. Send the 17:00 message anyway?",
+      "dapAn": [
+       "No, do not disturb Tam for nothing",
+       "Yes, silence has two meanings",
+       "Only on Mondays"
+      ],
+      "dung": 1,
+      "vi": "Silence may mean that all is well, or that the program is dead."
+     },
+     {
+      "hoi": "At Tet the load triples to 453 receipts. What first?",
+      "dapAn": [
+       "Calculate how many minutes it takes",
+       "Rent two more servers to be safe",
+       "Run twenty workers at once"
+      ],
+      "dung": 0,
+      "vi": "About 15 minutes for one worker, and nobody is waiting."
+     }
+    ]
+   }
+  },
+  "fde-4-5-dang-nhap-sso": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "17:00 anh Khoa khoá tài khoản của một nhân viên vừa nghỉ. 17:01 điện thoại của cô ấy vẫn mở được đơn hàng của mọi khách. Anh Khoa đã làm đúng hết. Lỗi nằm ở đâu?",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Thẻ nhân viên: huỷ một tấm thẻ, mọi cánh cửa cùng khoá",
+       "mau": "Khách nói đó là ai. Bạn quyết được làm gì, và mặc định là \"không\"."
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Ai được làm gì",
+     "tieuDe": "Mặc định là không",
+     "gioiThieu": "Vai trò lấy từ nhóm có thật, không phải \"admin, editor, viewer\".",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Trưởng nhóm",
+         "mau": "'cskh-truong-nhom': {'xem_don', 'duyet_nhap', 'tat_tro_ly', 'xem_bao_cao'}",
+         "truong": [
+          {
+           "v": "",
+           "t": "'tat_tro_ly'",
+           "nghia": "Chị Hạnh dừng được trợ lý trong vài giây."
+          }
+         ]
+        },
+        {
+         "ten": "Người đã nghỉ",
+         "mau": "if not nguoi.get('dang_lam'):",
+         "truong": [
+          {
+           "v": "",
+           "t": "'dang_lam'",
+           "nghia": "Còn làm việc không? Không thì mọi câu trả lời đều là không."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Câu nào nên hỏi IT ngay tuần đầu?",
+      "dapAn": [
+       "Ai đăng ký ứng dụng được, mất bao lâu?",
+       "Màu chính của trang đăng nhập là gì?",
+       "Mật khẩu quản trị là gì ạ?"
+      ],
+      "dung": 0,
+      "vi": "Thường chỉ một người làm được, và người đó hay đi vắng."
+     },
+     {
+      "hoi": "Giấu nút \"Duyệt\" đi là đủ chưa?",
+      "dapAn": [
+       "Đủ, không thấy thì không bấm được",
+       "Đủ, nếu nút nằm ở trang riêng",
+       "Chưa, máy chủ phải tự kiểm"
+      ],
+      "dung": 2,
+      "vi": "Ai biết gõ địa chỉ thì không cần cái nút."
+     },
+     {
+      "hoi": "Vì sao đừng nhận người bằng địa chỉ email?",
+      "dapAn": [
+       "Email dài quá, tốn chỗ lưu",
+       "Email có thể cấp cho người khác",
+       "Email không có dấu tiếng Việt"
+      ],
+      "dung": 1,
+      "vi": "Bạn Mai mới sẽ thừa hưởng quyền của Mai cũ. Hãy lưu mã cố định."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "At 17:00 Khoa closes the account of an agent who has left. At 17:01 her phone still opens the orders of every customer. Khoa did everything right. Where is the mistake?",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "A staff badge: cancel one card and every door closes",
+       "mau": "They say who it is. You say what they may do, and \"no\" is the default."
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Who may do what",
+     "tieuDe": "The default is no",
+     "gioiThieu": "Roles come from the real team, not from \"admin, editor, viewer\".",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Team lead",
+         "mau": "'cskh-truong-nhom': {'xem_don', 'duyet_nhap', 'tat_tro_ly', 'xem_bao_cao'}",
+         "truong": [
+          {
+           "v": "",
+           "t": "'tat_tro_ly'",
+           "nghia": "The team lead can stop the assistant within seconds."
+          }
+         ]
+        },
+        {
+         "ten": "Somebody who left",
+         "mau": "if not nguoi.get('dang_lam'):",
+         "truong": [
+          {
+           "v": "",
+           "t": "'dang_lam'",
+           "nghia": "Still employed? If not, every answer is no."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dichTu": {},
+    "cauHoi3": [
+     {
+      "hoi": "What do you ask IT in the first week?",
+      "dapAn": [
+       "Who can register an app, and how fast?",
+       "What colour should the login page have?",
+       "What is the administrator password?"
+      ],
+      "dung": 0,
+      "vi": "Often only one person can do it, and that person is away."
+     },
+     {
+      "hoi": "Is hiding the \"Approve\" button enough?",
+      "dapAn": [
+       "Yes, nobody clicks what is hidden",
+       "Yes, if it is on its own page",
+       "No, the server must check"
+      ],
+      "dung": 2,
+      "vi": "Whoever can type an address does not need the button."
+     },
+     {
+      "hoi": "Why not recognise people by email address?",
+      "dapAn": [
+       "Addresses need too much storage",
+       "It may be given to somebody else",
+       "Addresses have no Vietnamese accents"
+      ],
+      "dung": 1,
+      "vi": "The new Mai would inherit the old one’s rights. Store the fixed identifier."
+     }
+    ]
+   }
+  },
+  "fde-4-6-n8n-mcp": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Chị Tâm muốn tin nhắn tới lúc 16:30 thay vì 17:00. Đổi một con số. Vì sao việc này có khi tốn của khách nửa ngày công và một cuộc gọi?",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Kệ lắp ghép thì nhà tự dời ván, tủ âm tường thì phải gọi thợ",
+       "mau": "Chọn theo việc sang năm ai sẽ sửa."
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Một ổ cắm chung",
+     "tieuDe": "Trợ lý nào cũng gọi được, mà không ai gọi quá được",
+     "gioiThieu": "Vài dòng trong máy chủ MCP nhỏ của bài này.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Tự giới thiệu",
+         "mau": "'description': 'Look up ONE parcel by its order code: depot, promised date, last scan.'",
+         "truong": [
+          {
+           "v": "",
+           "t": "ONE parcel",
+           "nghia": "Mỗi lần một đơn. Không có chỗ hỏi \"mọi đơn của khách này\"."
+          }
+         ]
+        },
+        {
+         "ten": "Trả lời",
+         "mau": "json.dumps(tra_don(**yc['params']['arguments']), ensure_ascii=False)",
+         "truong": [
+          {
+           "v": "",
+           "t": "tra_don",
+           "nghia": "Hàm của Lab 3. Giới hạn nằm trong hàm nên trợ lý nào cũng phải theo."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Việc nào hợp với luồng kéo thả?",
+      "dapAn": [
+       "Gửi phiếu thu sang kế toán",
+       "Tính lương cho mọi tài xế cuối tháng",
+       "Tin nhắc hằng ngày, câu chữ hay đổi"
+      ],
+      "dung": 2,
+      "vi": "Sai thì không hại, và người giữ tự sửa được."
+     },
+     {
+      "hoi": "Trước khi cho một luồng chạy thật, phải có câu trả lời nào?",
+      "dapAn": [
+       "8 giờ tối hỏng thì ai sửa",
+       "Có bao nhiêu người từng xem luồng đó",
+       "Luồng có bao nhiêu màu"
+      ],
+      "dung": 0,
+      "vi": "Một cái tên, một tấm thẻ cách chữa, để ngay cạnh luồng."
+     },
+     {
+      "hoi": "Gặp một máy chủ MCP lạ trên mạng. Làm gì?",
+      "dapAn": [
+       "Cài luôn, trợ lý sẽ tự biết giới hạn",
+       "Xem ai làm ra và nó đụng được vào đâu",
+       "Cài vào máy của khách để thử"
+      ],
+      "dung": 1,
+      "vi": "Nó chạy với đúng quyền của người khởi động nó."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Tam wants her message at 16:30 instead of 17:00. One number. Why does this sometimes cost a customer half a day of work and a phone call?",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "A family moves the board of a kit shelf alone, but a built-in cupboard needs the carpenter",
+       "mau": "Choose by who will change it next year."
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "One common plug",
+     "tieuDe": "Any assistant can call it, and none can ask for too much",
+     "gioiThieu": "A few lines from the small MCP server in this lesson.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Introducing itself",
+         "mau": "'description': 'Look up ONE parcel by its order code: depot, promised date, last scan.'",
+         "truong": [
+          {
+           "v": "",
+           "t": "ONE parcel",
+           "nghia": "One order at a time. There is no way to ask for all orders of a customer."
+          }
+         ]
+        },
+        {
+         "ten": "Answering",
+         "mau": "json.dumps(tra_don(**yc['params']['arguments']), ensure_ascii=False)",
+         "truong": [
+          {
+           "v": "",
+           "t": "tra_don",
+           "nghia": "The function from Lab 3. The limit lives inside, so every assistant must obey it."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dichTu": {},
+    "cauHoi3": [
+     {
+      "hoi": "Which job suits a flow of boxes?",
+      "dapAn": [
+       "Sending receipts to accounting",
+       "Calculating every driver’s monthly pay",
+       "A daily reminder with changing words"
+      ],
+      "dung": 2,
+      "vi": "A mistake is harmless, and the owner can change it alone."
+     },
+     {
+      "hoi": "Which answer do you need before a flow goes live?",
+      "dapAn": [
+       "Who repairs it at 8 in the evening",
+       "How many people have ever looked at it",
+       "How many colours the picture has"
+      ],
+      "dung": 0,
+      "vi": "One name and a short repair card, right beside the flow."
+     },
+     {
+      "hoi": "You find an unknown MCP server online. What now?",
+      "dapAn": [
+       "Install it, the assistant knows the limits",
+       "Check who made it and what it touches",
+       "Try it on the customer’s machine"
+      ],
+      "dung": 1,
+      "vi": "It runs with all rights of the person who starts it."
+     }
+    ]
+   }
+  },
+  "fde-4-7-odoo-jira": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bạn làm một màn hình mới rất đẹp cho khách. Hai tuần sau không ai mở. Họ vẫn ngồi cả ngày trong Odoo. Đáng lẽ bạn nên đặt công cụ ở đâu?",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Cô bạn không cần bếp mới, chỉ cần cái móc treo muôi",
+       "mau": "Xuất hiện ở nơi người ta đang có mặt."
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Hỏi một hệ thống lạ",
+     "tieuDe": "Đọc một, ghi một, bị từ chối một lần",
+     "gioiThieu": "Chạy trên máy giả của khoá, làm theo tài liệu Odoo 19.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Ghi",
+         "mau": "(200, True)",
+         "truong": [
+          {
+           "v": "",
+           "t": "True",
+           "nghia": "Đã ghi một ô vô hại. Giờ mở màn hình ra nhìn tận mắt."
+          }
+         ]
+        },
+        {
+         "ten": "Bị từ chối",
+         "mau": "(403, {'name': 'odoo.exceptions.AccessError'",
+         "truong": [
+          {
+           "v": "",
+           "t": "403",
+           "nghia": "Chương trình không xem được hoá đơn. Tin vui, và nên ghi vào báo cáo."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vì sao chương trình cần tài khoản riêng?",
+      "dapAn": [
+       "Quyền vừa đủ, nhật ký rõ ai làm",
+       "Để khỏi phải nhớ mật khẩu",
+       "Vì tài khoản riêng chạy nhanh hơn nhiều"
+      ],
+      "dung": 0,
+      "vi": "Dùng tài khoản của anh Khoa thì anh ấy sẽ là người bị hỏi."
+     },
+     {
+      "hoi": "Khoá chạy tốt hôm nay. Còn phải ghi lại gì?",
+      "dapAn": [
+       "Một bản sao của khoá trong kho code",
+       "Ngày hết hạn và tên người gia hạn",
+       "Giờ bạn tạo ra nó"
+      ],
+      "dung": 1,
+      "vi": "Khoá thường hết hạn đúng lúc bạn không còn ở đó."
+     },
+     {
+      "hoi": "Phiếu Jira tốt là phiếu thế nào?",
+      "dapAn": [
+       "Có nhiều nhãn và màu sắc",
+       "Dài ít nhất hai trang cho đầy đủ",
+       "Người chưa gặp Linh vẫn làm xong được"
+      ],
+      "dung": 2,
+      "vi": "Chuyện gì, đã quyết gì, làm gì, xong khi nào, không gồm gì."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You build a beautiful new screen for the customer. Two weeks later nobody opens it. They still sit in Odoo all day. Where should your tool have been?",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Your aunt needs no new kitchen, only a hook for the ladle",
+       "mau": "Appear where people already are."
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Talking to a foreign system",
+     "tieuDe": "Read one, write one, be refused once",
+     "gioiThieu": "Run against the fake system of this course, which follows the Odoo 19 documentation.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Write",
+         "mau": "(200, True)",
+         "truong": [
+          {
+           "v": "",
+           "t": "True",
+           "nghia": "One harmless field is written. Now open the screen and look at it."
+          }
+         ]
+        },
+        {
+         "ten": "Refused",
+         "mau": "(403, {'name': 'odoo.exceptions.AccessError'",
+         "truong": [
+          {
+           "v": "",
+           "t": "403",
+           "nghia": "The program cannot see invoices. Good news, worth a line in your report."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dichTu": {},
+    "cauHoi3": [
+     {
+      "hoi": "Why does the program need its own account?",
+      "dapAn": [
+       "Just enough rights, and an honest log",
+       "So that nobody has to remember a password",
+       "Because its own account is much faster"
+      ],
+      "dung": 0,
+      "vi": "With Khoa’s account, Khoa will be asked about everything."
+     },
+     {
+      "hoi": "The key works today. What must you still write down?",
+      "dapAn": [
+       "A copy of the key in the repository",
+       "Its end date and who renews it",
+       "The hour when you created it"
+      ],
+      "dung": 1,
+      "vi": "Keys tend to expire when you are no longer there."
+     },
+     {
+      "hoi": "What is a good Jira ticket?",
+      "dapAn": [
+       "It has many labels and colours",
+       "It has two full pages, to be complete",
+       "A stranger to Linh can finish it"
+      ],
+      "dung": 2,
+      "vi": "What happened, what was decided, what to do, when it is done, what is not part of it."
+     }
+    ]
+   }
+  },
+  "fde-4-8-ke-toan-nhan-su": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Mùng hai đầu tháng, bạn bật bản mới, chạy tốt, không lỗi nào. Chị Tâm giận tới mức không chào. Bạn đã làm sai điều gì?",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Kiểm kho thì phải đóng cửa hàng, hàng không được chạy ra chạy vào",
+       "mau": "Biết những ngày con số phải đứng yên."
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Cuốn lịch cấm đụng",
+     "tieuDe": "Làm cùng kế toán trong mười phút",
+     "gioiThieu": "Dán lên tường, và kiểm trước mỗi lần lên bản mới.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Đầu tháng",
+         "mau": "Mùng 1 tới 5 hằng tháng     chốt sổ",
+         "truong": [
+          {
+           "v": "",
+           "t": "chốt sổ",
+           "nghia": "Khoá tháng cũ. Từ đó không thêm được gì mang ngày cũ."
+          }
+         ]
+        },
+        {
+         "ten": "Trước hạn thuế",
+         "mau": "18 tới 20                   khai thuế",
+         "truong": [
+          {
+           "v": "",
+           "t": "khai thuế",
+           "nghia": "Hạn khai theo tháng là ngày 20 của tháng sau."
+          }
+         ]
+        },
+        {
+         "ten": "Cuối tháng",
+         "mau": "28 tới cuối tháng           tính lương",
+         "truong": [
+          {
+           "v": "",
+           "t": "tính lương",
+           "nghia": "Ai cũng tự kiểm con số này. Đừng bao giờ thử nghiệm trên nó."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Shop nhờ thu hộ 350.000 đồng. Doanh thu của Cò Trắng là bao nhiêu?",
+      "dapAn": [
+       "Đủ 350.000 đồng",
+       "350.000 đồng trừ tiền xăng của tài xế",
+       "Chỉ phần phí giao hàng"
+      ],
+      "dung": 2,
+      "vi": "Tiền thu hộ là của shop, Cò Trắng chỉ cầm giúp."
+     },
+     {
+      "hoi": "Bút toán ghi sai thì kế toán làm gì?",
+      "dapAn": [
+       "Xoá đi cho sổ sạch",
+       "Ghi thêm một bút toán đảo",
+       "Sửa thẳng con số trong dòng cũ"
+      ],
+      "dung": 1,
+      "vi": "Ai cũng phải thấy được cả lỗi lẫn chỗ sửa."
+     },
+     {
+      "hoi": "Phiếu thu ngày 30/11 lòi ra vào 5/12. Ai quyết?",
+      "dapAn": [
+       "Chị Tâm",
+       "Chương trình của bạn",
+       "Ngày ghi trên phiếu"
+      ],
+      "dung": 0,
+      "vi": "Tháng Mười Một có thể đã khoá. Đó là quyết định kế toán."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "On the second of the month you switch on a new version. It works, without an error. Tam is so angry that she does not say hello. What did you do wrong?",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "A shop closes for stocktaking, because nothing may move while you count",
+       "mau": "Know the days on which numbers must stand still."
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "The untouchable days",
+     "tieuDe": "Made with accounting in ten minutes",
+     "gioiThieu": "Hang it on the wall and check it before every release.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Start of the month",
+         "mau": "1st to 5th of each month    closing",
+         "truong": [
+          {
+           "v": "",
+           "t": "closing",
+           "nghia": "The old month is locked. Nothing with an old date may be added."
+          }
+         ]
+        },
+        {
+         "ten": "Before the tax date",
+         "mau": "18th to 20th                tax return",
+         "truong": [
+          {
+           "v": "",
+           "t": "tax return",
+           "nghia": "Monthly taxes are due by the 20th of the next month."
+          }
+         ]
+        },
+        {
+         "ten": "End of the month",
+         "mau": "28th to the end             pay",
+         "truong": [
+          {
+           "v": "",
+           "t": "pay",
+           "nghia": "Everybody checks this number. Never experiment with it."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "dichTu": {
+     "1st to 5th of each month    closing": "Mùng 1 tới 5 hằng tháng     chốt sổ",
+     "18th to 20th                tax return": "18 tới 20                   khai thuế",
+     "28th to the end             pay": "28 tới cuối tháng           tính lương"
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A shop has 350,000 dong collected. What is Co Trang’s revenue?",
+      "dapAn": [
+       "The full 350,000 dong",
+       "350,000 dong minus the driver’s petrol",
+       "Only the delivery fee"
+      ],
+      "dung": 2,
+      "vi": "The cash belongs to the shop. Co Trang only carries it."
+     },
+     {
+      "hoi": "What does an accountant do with a wrong entry?",
+      "dapAn": [
+       "Deletes it to keep the books clean",
+       "Adds an entry that reverses it",
+       "Corrects the number in the old line"
+      ],
+      "dung": 1,
+      "vi": "Everybody must be able to see the mistake and the repair."
+     },
+     {
+      "hoi": "A receipt of 30 November turns up on 5 December. Who decides?",
+      "dapAn": [
+       "Tam",
+       "Your program",
+       "The date on the paper"
+      ],
+      "dung": 0,
+      "vi": "November may be locked already. This is an accounting decision."
      }
     ]
    }

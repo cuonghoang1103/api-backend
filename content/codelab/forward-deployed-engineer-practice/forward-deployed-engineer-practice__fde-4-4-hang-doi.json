@@ -1,0 +1,303 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-4-4-hang-doi",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-4-4-hang-doi"
+  },
+  "exercises": [
+    {
+      "title": "Take one job in a single statement",
+      "language": "sql",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "UPDATE … RETURNING"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "postgresql",
+        "queue",
+        "update"
+      ],
+      "problemHtml": "<p>Take the next waiting job: fewest <code>tries</code> first, then the smallest <code>id</code>. In <strong>one</strong> statement set it to <code>doing</code>, add 1 to <code>tries</code>, and return <code>id, order_code, tries</code> (the new value).</p>\n<p><b>Table</b> <code>jobs(id, order_code, state, tries, taken_at, error)</code>. <code>state</code> is <code>waiting</code>, <code>doing</code>, <code>done</code> or <code>failed</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Exactly one row comes back.</li>\n  <li>Jobs in another state are not touched.</li>\n</ul>",
+      "problemHtmlVi": "<p>Lấy việc đang chờ kế tiếp: ít <code>tries</code> nhất trước, rồi tới <code>id</code> nhỏ nhất. Trong <strong>một</strong> câu, đổi nó thành <code>doing</code>, cộng 1 vào <code>tries</code>, và trả về <code>id, order_code, tries</code> (giá trị mới).</p>\n<p><b>Bảng</b> <code>jobs(id, order_code, state, tries, taken_at, error)</code>. <code>state</code> là <code>waiting</code> (chờ), <code>doing</code> (đang làm), <code>done</code> (xong) hoặc <code>failed</code> (hỏng).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về đúng một dòng.</li>\n  <li>Không đụng tới việc ở trạng thái khác.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "The sample database of this task (schema above).|||CSDL mẫu của bài (lược đồ ở trên).",
+          "output": "id | order_code | tries\n---+------------+------\n4  | CT118004   | 1    ",
+          "explanation": "Expected result of check \"The job that never had a turn\" (row order does not matter).|||Kết quả mong đợi của kiểm \"Việc chưa tới lượt lần nào\" (thứ tự dòng không quan trọng)."
+        }
+      ],
+      "hintsJson": [
+        "The WHERE of the UPDATE may contain a subquery with LIMIT 1.|||WHERE của UPDATE được chứa truy vấn con có LIMIT 1.",
+        "RETURNING works like a SELECT on the changed row.|||RETURNING giống như SELECT trên dòng vừa đổi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "-- Write your PostgreSQL statement(s) below. Each check runs on a fresh copy of the sample database, then rolls back.\n-- Viết (các) câu PostgreSQL bên dưới. Mỗi kiểm chạy trên một bản CSDL mẫu sạch rồi huỷ.\n-- Ctrl/⌘ + Enter: run sample checks · + Shift: submit.\n"
+        },
+        {
+          "name": "hang-doi-mini.sql",
+          "language": "sql",
+          "code": "-- hang-doi-mini.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- hang-doi-mini.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE jobs (id int PRIMARY KEY, order_code text UNIQUE, state text, tries int, taken_at timestamp, error text);\nINSERT INTO jobs VALUES\n (1, 'CT118001', 'done', 1, '2026-11-20 09:00', NULL), (2, 'CT118002', 'waiting', 2, '2026-11-20 16:40', 'HTTP 503'),\n (3, 'CT118003', 'failed', 1, '2026-11-20 10:00', 'invalid amount'), (4, 'CT118004', 'waiting', 0, NULL, NULL),\n (5, 'CT118005', 'doing', 1, '2026-11-20 11:15', NULL), (6, 'CT118006', 'waiting', 0, NULL, NULL),\n (7, 'CT118007', 'doing', 1, '2026-11-20 16:58', NULL);\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "UPDATE jobs\nSET state = 'doing', tries = tries + 1\nWHERE id = (SELECT id FROM jobs\n            WHERE state = 'waiting'\n            ORDER BY tries, id\n            LIMIT 1)                       -- choose one ...\nRETURNING id, order_code, tries;           -- ... and see what you got\n"
+        },
+        {
+          "name": "hang-doi-mini.sql",
+          "language": "sql",
+          "code": "-- hang-doi-mini.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- hang-doi-mini.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE jobs (id int PRIMARY KEY, order_code text UNIQUE, state text, tries int, taken_at timestamp, error text);\nINSERT INTO jobs VALUES\n (1, 'CT118001', 'done', 1, '2026-11-20 09:00', NULL), (2, 'CT118002', 'waiting', 2, '2026-11-20 16:40', 'HTTP 503'),\n (3, 'CT118003', 'failed', 1, '2026-11-20 10:00', 'invalid amount'), (4, 'CT118004', 'waiting', 0, NULL, NULL),\n (5, 'CT118005', 'doing', 1, '2026-11-20 11:15', NULL), (6, 'CT118006', 'waiting', 0, NULL, NULL),\n (7, 'CT118007', 'doing', 1, '2026-11-20 16:58', NULL);\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>With one worker this is enough. With several workers on PostgreSQL, add <code>FOR UPDATE SKIP LOCKED</code> to the subquery, so that nobody waits for a job somebody else has already taken.</p>",
+      "solutionExplanationHtmlVi": "<p>Một người thợ thì vậy là đủ. Nhiều thợ trên PostgreSQL thì thêm <code>FOR UPDATE SKIP LOCKED</code> vào truy vấn con, để không ai phải đợi việc mà người khác đã cầm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "sql-pg",
+        "csdl": "CREATE TABLE jobs (id int PRIMARY KEY, order_code text UNIQUE, state text, tries int, taken_at timestamp, error text);\nINSERT INTO jobs VALUES\n (1, 'CT118001', 'done', 1, '2026-11-20 09:00', NULL), (2, 'CT118002', 'waiting', 2, '2026-11-20 16:40', 'HTTP 503'),\n (3, 'CT118003', 'failed', 1, '2026-11-20 10:00', 'invalid amount'), (4, 'CT118004', 'waiting', 0, NULL, NULL),\n (5, 'CT118005', 'doing', 1, '2026-11-20 11:15', NULL), (6, 'CT118006', 'waiting', 0, NULL, NULL),\n (7, 'CT118007', 'doing', 1, '2026-11-20 16:58', NULL);",
+        "tepChinh": "query.sql",
+        "kiem": [
+          {
+            "kiem": "ket-qua",
+            "moTa": "The job that never had a turn|||Việc chưa tới lượt lần nào",
+            "mongDoi": {
+              "cot": [
+                "id",
+                "order_code",
+                "tries"
+              ],
+              "hang": [
+                [
+                  4,
+                  "CT118004",
+                  1
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "Only a job with two tries is left|||Chỉ còn việc đã thử hai lần",
+            "an": true,
+            "themCsdl": "DELETE FROM jobs WHERE id IN (4, 6)",
+            "mongDoi": {
+              "cot": [
+                "id",
+                "order_code",
+                "tries"
+              ],
+              "hang": [
+                [
+                  2,
+                  "CT118002",
+                  3
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "A new job with a smaller number|||Thêm việc mới có số nhỏ hơn",
+            "an": true,
+            "themCsdl": "INSERT INTO jobs VALUES (0, 'CT118000', 'waiting', 0, NULL, NULL)",
+            "mongDoi": {
+              "cot": [
+                "id",
+                "order_code",
+                "tries"
+              ],
+              "hang": [
+                [
+                  0,
+                  "CT118000",
+                  1
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "gradeKind": "sql-pg",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "SELECT first, UPDATE later: two workers can take the same job.|||SELECT trước rồi UPDATE sau: hai người thợ có thể cầm cùng một việc."
+        },
+        {
+          "loi": "Forgetting the subquery: every waiting job is marked at once.|||Quên truy vấn con: mọi việc đang chờ bị đánh dấu cùng lúc."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "worker",
+          "vi": "người thợ"
+        }
+      ]
+    },
+    {
+      "title": "The message at 17:00",
+      "language": "sql",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "OR",
+        "COALESCE",
+        "interval"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "postgresql",
+        "queue",
+        "monitoring"
+      ],
+      "problemHtml": "<p>It is <code>2026-11-20 17:00</code>. Return <code>order_code, reason</code> for everything a person must see: all <code>failed</code> jobs with their error, and jobs that have been <code>doing</code> for more than 10 minutes, with the reason <code>stuck</code>. Order by <code>order_code</code>.</p>\n<p><b>Table</b> <code>jobs(id, order_code, state, tries, taken_at, error)</code>. <code>state</code> is <code>waiting</code>, <code>doing</code>, <code>done</code> or <code>failed</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>A job that started two minutes ago is not stuck.</li>\n  <li>Waiting jobs are not on the list, even if they had an error before.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bây giờ là <code>2026-11-20 17:00</code>. Trả về <code>order_code, reason</code> cho mọi việc cần người xem: mọi việc <code>failed</code> kèm lỗi của nó, và việc <code>doing</code> đã quá 10 phút, với lý do <code>stuck</code>. Sắp theo <code>order_code</code>.</p>\n<p><b>Bảng</b> <code>jobs(id, order_code, state, tries, taken_at, error)</code>. <code>state</code> là <code>waiting</code> (chờ), <code>doing</code> (đang làm), <code>done</code> (xong) hoặc <code>failed</code> (hỏng).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Việc mới bắt đầu hai phút trước thì chưa phải bị kẹt.</li>\n  <li>Việc đang chờ không vào danh sách, dù trước đó từng lỗi.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "The sample database of this task (schema above).|||CSDL mẫu của bài (lược đồ ở trên).",
+          "output": "order_code | reason        \n-----------+---------------\nCT118003   | invalid amount\nCT118005   | stuck         ",
+          "explanation": "Expected result of check \"One failed, one stuck\" (row order matters).|||Kết quả mong đợi của kiểm \"Một việc hỏng, một việc kẹt\" (đúng thứ tự dòng)."
+        }
+      ],
+      "hintsJson": [
+        "Two groups of rows, connected with OR. Put the second one into brackets.|||Hai nhóm dòng nối bằng OR. Đặt nhóm thứ hai trong ngoặc.",
+        "timestamp '…' - interval '10 minutes'"
+      ],
+      "starterCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "-- Write your PostgreSQL statement(s) below. Each check runs on a fresh copy of the sample database, then rolls back.\n-- Viết (các) câu PostgreSQL bên dưới. Mỗi kiểm chạy trên một bản CSDL mẫu sạch rồi huỷ.\n-- Ctrl/⌘ + Enter: run sample checks · + Shift: submit.\n"
+        },
+        {
+          "name": "hang-doi-mini.sql",
+          "language": "sql",
+          "code": "-- hang-doi-mini.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- hang-doi-mini.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE jobs (id int PRIMARY KEY, order_code text UNIQUE, state text, tries int, taken_at timestamp, error text);\nINSERT INTO jobs VALUES\n (1, 'CT118001', 'done', 1, '2026-11-20 09:00', NULL), (2, 'CT118002', 'waiting', 2, '2026-11-20 16:40', 'HTTP 503'),\n (3, 'CT118003', 'failed', 1, '2026-11-20 10:00', 'invalid amount'), (4, 'CT118004', 'waiting', 0, NULL, NULL),\n (5, 'CT118005', 'doing', 1, '2026-11-20 11:15', NULL), (6, 'CT118006', 'waiting', 0, NULL, NULL),\n (7, 'CT118007', 'doing', 1, '2026-11-20 16:58', NULL);\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "SELECT order_code,\n       CASE WHEN state = 'failed' THEN error ELSE 'stuck' END AS reason\nFROM jobs\nWHERE state = 'failed'\n   OR (state = 'doing' AND taken_at < timestamp '2026-11-20 17:00' - interval '10 minutes')\nORDER BY order_code;\n"
+        },
+        {
+          "name": "hang-doi-mini.sql",
+          "language": "sql",
+          "code": "-- hang-doi-mini.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- hang-doi-mini.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE jobs (id int PRIMARY KEY, order_code text UNIQUE, state text, tries int, taken_at timestamp, error text);\nINSERT INTO jobs VALUES\n (1, 'CT118001', 'done', 1, '2026-11-20 09:00', NULL), (2, 'CT118002', 'waiting', 2, '2026-11-20 16:40', 'HTTP 503'),\n (3, 'CT118003', 'failed', 1, '2026-11-20 10:00', 'invalid amount'), (4, 'CT118004', 'waiting', 0, NULL, NULL),\n (5, 'CT118005', 'doing', 1, '2026-11-20 11:15', NULL), (6, 'CT118006', 'waiting', 0, NULL, NULL),\n (7, 'CT118007', 'doing', 1, '2026-11-20 16:58', NULL);\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A list for people needs a reason in every line. The state is for the machine, the reason is for Tam.</p>",
+      "solutionExplanationHtmlVi": "<p>Danh sách cho người đọc thì dòng nào cũng cần lý do. Trạng thái là cho máy, lý do là cho chị Tâm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "sql-pg",
+        "csdl": "CREATE TABLE jobs (id int PRIMARY KEY, order_code text UNIQUE, state text, tries int, taken_at timestamp, error text);\nINSERT INTO jobs VALUES\n (1, 'CT118001', 'done', 1, '2026-11-20 09:00', NULL), (2, 'CT118002', 'waiting', 2, '2026-11-20 16:40', 'HTTP 503'),\n (3, 'CT118003', 'failed', 1, '2026-11-20 10:00', 'invalid amount'), (4, 'CT118004', 'waiting', 0, NULL, NULL),\n (5, 'CT118005', 'doing', 1, '2026-11-20 11:15', NULL), (6, 'CT118006', 'waiting', 0, NULL, NULL),\n (7, 'CT118007', 'doing', 1, '2026-11-20 16:58', NULL);",
+        "tepChinh": "query.sql",
+        "kiem": [
+          {
+            "kiem": "ket-qua",
+            "moTa": "One failed, one stuck|||Một việc hỏng, một việc kẹt",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "order_code",
+                "reason"
+              ],
+              "hang": [
+                [
+                  "CT118003",
+                  "invalid amount"
+                ],
+                [
+                  "CT118005",
+                  "stuck"
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "A stuck job that had an error earlier|||Việc kẹt từng có lỗi trước đó",
+            "an": true,
+            "themCsdl": "INSERT INTO jobs VALUES (8, 'CT118008', 'doing', 2, '2026-11-20 08:00', 'HTTP 503')",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "order_code",
+                "reason"
+              ],
+              "hang": [
+                [
+                  "CT118003",
+                  "invalid amount"
+                ],
+                [
+                  "CT118005",
+                  "stuck"
+                ],
+                [
+                  "CT118008",
+                  "stuck"
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "Only failed jobs|||Chỉ còn việc hỏng",
+            "an": true,
+            "themCsdl": "DELETE FROM jobs WHERE state = 'doing'",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "order_code",
+                "reason"
+              ],
+              "hang": [
+                [
+                  "CT118003",
+                  "invalid amount"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "gradeKind": "sql-pg",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Showing only failed jobs: a job that died in the middle stays invisible.|||Chỉ hiện việc hỏng: việc chết giữa chừng thì không ai thấy."
+        },
+        {
+          "loi": "AND and OR without brackets: old waiting jobs slip in.|||AND và OR không có ngoặc: việc chờ cũ lọt vào."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "stuck",
+          "vi": "bị kẹt"
+        }
+      ]
+    }
+  ]
+}

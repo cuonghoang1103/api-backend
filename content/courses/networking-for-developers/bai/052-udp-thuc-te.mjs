@@ -66,7 +66,7 @@ ${run('c52-altsvc', 'curl -sI --max-time 10 https://www.cloudflare.com/', 1)}
 <tr><td><code>curl --http3 https://…</code></td><td>force HTTP/3 — but needs a curl built with HTTP/3 support</td></tr>
 <tr><td>server: UDP listener + <code>Alt-Svc</code></td><td>the two server-side signals from lesson 5.2</td></tr>
 </table>
-<p><span style="font-size:0.9em;color:#777">⏳ Chưa chạy thật trong lab: <code>curl --http3</code> để lấy qua QUIC — ảnh <code>net-lab</code> dựng curl 8.18 KHÔNG kèm HTTP/3 (và curl của macOS cũng không). Dùng bảng Network của trình duyệt, hoặc <code>chrome://net-export</code>.</span> <!-- CHAY-O-MAY: curl --http3 fetch — net-lab curl lacks HTTP/3 --></p>
+<p><span style="font-size:0.9em;color:#777">⏳ Not run for real in the lab: <code>curl --http3</code> to fetch over QUIC — the image <code>net-lab</code> ships curl 8.18 built WITHOUT HTTP/3 (and so does macOS curl). Use the browser's Network tab, or <code>chrome://net-export</code>.</span> <!-- CHAY-O-MAY: curl --http3 fetch — net-lab curl lacks HTTP/3 --></p>
 
 <h3>When to force or disable HTTP/3</h3>
 <ul>

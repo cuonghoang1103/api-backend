@@ -70,7 +70,7 @@ ${run('c52-altsvc', 'curl -sI --max-time 10 https://www.cloudflare.com/', 1)}
 
 <div class="pitfall co-tieu-de">
 <p><strong>You cannot read QUIC the way you read TCP.</strong> QUIC encrypts almost everything, including most transport headers, so <code>tcpdump</code> shows little more than “UDP datagrams to port 443”. To actually read a QUIC connection you need the keys: the server’s, or an <code>SSLKEYLOGFILE</code> from a browser you control, fed to Wireshark. Debugging shifts from reading packets to reading <em>logs</em> — the server’s HTTP/3 access log, the browser’s <code>chrome://net-export</code>. Plan for this before you deploy HTTP/3.
-<br><span style="font-size:0.9em;color:#777">⏳ Chưa chạy thật trong lab: bắt và giải mã cú bắt tay QUIC — ảnh lab không có client HTTP/3 (curl thiếu HTTP/3; không có client h3 khác). Phía máy chủ ở trên là thật; cú bắt tay đọc theo RFC 9000 + bài viết Cloudflare.</span> <!-- CHAY-O-MAY: QUIC client handshake capture — no h3 client in net-lab image -->
+<br><span style="font-size:0.9em;color:#777">⏳ Not run for real in the lab: capturing and decrypting a QUIC handshake — the lab image has no HTTP/3 client (its curl is built without HTTP/3; there is no other h3 client). The server side above is real; the handshake is read from RFC 9000 + a Cloudflare article.</span> <!-- CHAY-O-MAY: QUIC client handshake capture — no h3 client in net-lab image -->
 </p>
 </div>
 

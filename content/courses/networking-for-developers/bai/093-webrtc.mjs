@@ -39,7 +39,7 @@ ${run('c94-stun', 'python3', 1)}
 
 <h3>TURN: relay when direct is impossible</h3>
 <p>Some NATs — <strong>symmetric</strong> ones, common in corporate networks — hand out a <em>different</em> public port for every destination, which makes the mapping STUN found useless to a third peer. When ICE can find no direct path, the media has to flow through a <strong>TURN</strong> server that relays packets between the two peers.</p>
-<p>⏳ <strong>Chưa chạy thật trong lab</strong> — the lab has no TURN server, so there is no relay capture to show; the STUN step above is real, and the relay is described here.</p>
+<p>⏳ <strong>Not run for real in the lab</strong> — the lab has no TURN server, so there is no relay capture to show; the STUN step above is real, and the relay is described here.</p>
 <!-- CHAY-O-MAY: TURN relay cần một máy chủ TURN (vd coturn) + hai peer sau NAT đối xứng. Lab net-lab không dựng TURN; bước STUN (c94-stun) chạy thật với STUN công cộng, IP che. Dựng TURN vượt phạm vi "lướt qua" của bài. -->
 <p>TURN is a <strong>fallback</strong>: it adds a hop and consumes server bandwidth for the whole call, so ICE uses it only when nothing direct works. In the real world a meaningful fraction of calls — behind strict firewalls and symmetric NAT — end up relayed, which is why a production WebRTC app must run or rent a TURN server even though most calls never touch it.</p>
 

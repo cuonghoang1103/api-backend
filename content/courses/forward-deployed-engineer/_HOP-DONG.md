@@ -28,6 +28,8 @@
 | 11 | Đòn tấn công tới dưới dạng phiếu, luật VN đang hiệu lực áp vào Cò Trắng, chạy thử có trả tiền, đọc hợp đồng | `web-security`; `llm-apps` Ch7; `privacy-data-law`; `agile-teamwork` Ch9–10 | Không dạy OWASP, GDPR tổng quát |
 | 12 | Vòng riêng của FDE: phân rã, dữ liệu bẩn, người phỏng vấn đóng vai khách; một khách thật | `interview-prep` Ch2, Ch7; `phong-van-big-tech`; `dsa-interview` | Không dạy STAR, LeetCode, system design |
 
+**Nhớ sửa sau:** bài 0.6 ghi "(đang soạn)" cạnh khoá Solo Product (`soan('solo-product', …)` trong `s00/ban-do.mjs`). Khoá đó soạn xong thì đổi thành link bài thật.
+
 **Hẹn trước trong bài đã có:** Ch3 đối chiếu sổ COD của chị Tâm; Ch4 ERP giả; Ch5 bảy nhãn thành lược đồ; Ch6 màn hình duyệt cho Linh, có tiếng chuông sau năm phút; Ch7 đo luật và mô hình trên cùng bộ phiếu (nhãn đủ do generator xuất khi có tham số thứ hai); Ch8 chạy thử từng bước, cửa quyết hết tuần 2; Ch11 luật dữ liệu cá nhân, hợp đồng; Ch12 sáu câu chuyện.
 
 Kiểm: `node --test scripts/fde-so-lieu.test.mjs scripts/quiz-song-ngu.test.mjs scripts/bo-cong-cu.test.mjs` · `node scripts/course-content-check.mjs content/courses/forward-deployed-engineer.mjs` · `node scripts/kiem-giao-trinh.mjs forward-deployed-engineer`

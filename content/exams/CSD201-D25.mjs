@@ -223,16 +223,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D25/q9.png",
           "options": [
             {
-              "text": "<pre><code class=\"language-text\">index: 0 1 2 3 4 5\nvalue:   i n g   o</code></pre>|||<pre><code class=\"language-text\">index: 0 1 2 3 4 5\nvalue:   i n g   o</code></pre>"
+              "text": "<p>(1)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td></td><td>i</td><td>n</td><td>g</td><td></td><td>o</td></tr></table>"
             },
             {
-              "text": "<pre><code class=\"language-text\">index: 0 1 2 3 4 5\nvalue: i n g     o</code></pre>|||<pre><code class=\"language-text\">index: 0 1 2 3 4 5\nvalue: i n g     o</code></pre>"
+              "text": "<p>(2)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>i</td><td>n</td><td>g</td><td></td><td></td><td>o</td></tr></table>"
             },
             {
-              "text": "<pre><code class=\"language-text\">index: 0 1 2 3 4 5\nvalue:   i n g o</code></pre>|||<pre><code class=\"language-text\">index: 0 1 2 3 4 5\nvalue:   i n g o</code></pre>"
+              "text": "<p>(3)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td></td><td>i</td><td>n</td><td>g</td><td>o</td><td></td></tr></table>"
             },
             {
-              "text": "<pre><code class=\"language-text\">index: 0 1 2 3 4 5\nvalue:   n i n g</code></pre>|||<pre><code class=\"language-text\">index: 0 1 2 3 4 5\nvalue:   n i n g</code></pre>"
+              "text": "<p>(4)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td></td><td>n</td><td>i</td><td>n</td><td>g</td><td></td></tr></table>"
             }
           ],
           "correctIndexes": [

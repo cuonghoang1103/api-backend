@@ -7060,7 +7060,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "The ___is the highest level in the file system hierarchy.This does not have a parent directory|||___ là mức cao nhất trong phân cấp hệ thống tệp. Nó không có thư mục cha",
+          "prompt": "The ___is the highest level in the file system hierarchy. This does not have a parent directory|||___ là mức cao nhất trong phân cấp hệ thống tệp. Nó không có thư mục cha",
           "options": [
             {
               "text": "Root directory|||Thư mục gốc (root)"

@@ -597,17 +597,20 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.1667,
-          "prompt": "<div class=\"ml-en\"><p>Which code properly creates the nested list structure shown here?<br/>1. Vegetables<br/>2. Fruit<br/>   • Blueberries<br/>   • Bananas<br/>Notice that the blueberries and bananas are part of the fruit component.</p></div><div class=\"ml-vi\"><p>Đoạn mã nào tạo đúng cấu trúc danh sách lồng nhau sau đây?<br/>1. Vegetables<br/>2. Fruit<br/>   • Blueberries<br/>   • Bananas<br/>Lưu ý blueberries và bananas là thành phần con nằm trong Fruit.</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which code properly creates the nested list structure shown here?<br/>1. Vegetables<br/>2. Fruit<br/>   - Blueberries<br/>   - Bananas<br/>Notice that the blueberries and bananas are part of the fruit component.</p></div><div class=\"ml-vi\"><p>Đoạn mã nào tạo đúng cấu trúc danh sách lồng nhau sau đây?<br/>1. Vegetables<br/>2. Fruit<br/>   - Blueberries<br/>   - Bananas<br/>Lưu ý rằng blueberries và bananas là thành phần con của mục fruit.</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D23/q26.png",
           "options": [
             {
-              "text": "<ul>\n  <li>Vegetables</li>\n  <li>Fruit\n    <ol>\n      <li>Blueberries</li>\n  <li>Bananas</li>\n    </ol>\n  </li>\n</ul>|||<ul>\n  <li>Vegetables</li>\n  <li>Fruit\n    <ol>\n      <li>Blueberries</li>\n  <li>Bananas</li>\n    </ol>\n  </li>\n</ul>"
+              "text": "&amp;lt;ul&amp;gt;\n  &amp;lt;li&amp;gt;Vegetables&amp;lt;/li&amp;gt;\n  &amp;lt;li&amp;gt;Fruit\n    &amp;lt;ol&amp;gt;\n      &amp;lt;li&amp;gt;Blueberries&amp;lt;/li&amp;gt;\n      &amp;lt;li&amp;gt;Bananas&amp;lt;/li&amp;gt;\n    &amp;lt;/ol&amp;gt;\n  &amp;lt;/li&amp;gt;\n&amp;lt;/ul&amp;gt;|||&amp;lt;ul&amp;gt;\n  &amp;lt;li&amp;gt;Vegetables&amp;lt;/li&amp;gt;\n  &amp;lt;li&amp;gt;Fruit\n    &amp;lt;ol&amp;gt;\n      &amp;lt;li&amp;gt;Blueberries&amp;lt;/li&amp;gt;\n      &amp;lt;li&amp;gt;Bananas&amp;lt;/li&amp;gt;\n    &amp;lt;/ol&amp;gt;\n  &amp;lt;/li&amp;gt;\n&amp;lt;/ul&amp;gt;"
             },
             {
-              "text": "<ul>\n  <li>Vegetables</li>\n  <li>Fruit</li>\n  <ol>\n    <li>Blueberries</li>\n    <li>Bananas</li>\n  </ol>\n</ul>|||<ul>\n  <li>Vegetables</li>\n  <li>Fruit</li>\n  <ol>\n    <li>Blueberries</li>\n    <li>Bananas</li>\n  </ol>\n</ul>"
+              "text": "&amp;lt;ul&amp;gt;\n  &amp;lt;li&amp;gt;Vegetables&amp;lt;/li&amp;gt;\n  &amp;lt;li&amp;gt;Fruit&amp;lt;/li&amp;gt;\n  &amp;lt;ol&amp;gt;\n    &amp;lt;li&amp;gt;Blueberries&amp;lt;/li&amp;gt;\n    &amp;lt;li&amp;gt;Bananas&amp;lt;/li&amp;gt;\n  &amp;lt;/ol&amp;gt;\n&amp;lt;/ul&amp;gt;|||&amp;lt;ul&amp;gt;\n  &amp;lt;li&amp;gt;Vegetables&amp;lt;/li&amp;gt;\n  &amp;lt;li&amp;gt;Fruit&amp;lt;/li&amp;gt;\n  &amp;lt;ol&amp;gt;\n    &amp;lt;li&amp;gt;Blueberries&amp;lt;/li&amp;gt;\n    &amp;lt;li&amp;gt;Bananas&amp;lt;/li&amp;gt;\n  &amp;lt;/ol&amp;gt;\n&amp;lt;/ul&amp;gt;"
             },
             {
-              "text": "&lt;ol&gt;\n  &lt;li&gt;Vegetables&lt;/li&gt;\n  &lt;li&gt;Fruit\n    &lt;ul&gt;\n      &lt;li&gt;Blueberries&lt;/li&gt;\n      [image cropped here — the remainder of option C, and any further option such as D, were not visible in the source crop and are not transcribed]|||&lt;ol&gt;\n  &lt;li&gt;Vegetables&lt;/li&gt;\n  &lt;li&gt;Fruit\n    &lt;ul&gt;\n      &lt;li&gt;Blueberries&lt;/li&gt;\n      [ảnh bị cắt tại đây — phần còn lại của đáp án C, và bất kỳ đáp án nào khác như D, không nhìn thấy được trong ảnh gốc đã cắt nên không được chép lại]"
+              "text": "&amp;lt;ol&amp;gt;\n  &amp;lt;li&amp;gt;Vegetables&amp;lt;/li&amp;gt;\n  &amp;lt;li&amp;gt;Fruit\n    &amp;lt;ul&amp;gt;\n      &amp;lt;li&amp;gt;Blueberries&amp;lt;/li&amp;gt;\n      &amp;lt;li&amp;gt;Bananas&amp;lt;/li&amp;gt;\n    &amp;lt;/ul&amp;gt;\n  &amp;lt;/li&amp;gt;\n&amp;lt;/ol&amp;gt;|||&amp;lt;ol&amp;gt;\n  &amp;lt;li&amp;gt;Vegetables&amp;lt;/li&amp;gt;\n  &amp;lt;li&amp;gt;Fruit\n    &amp;lt;ul&amp;gt;\n      &amp;lt;li&amp;gt;Blueberries&amp;lt;/li&amp;gt;\n      &amp;lt;li&amp;gt;Bananas&amp;lt;/li&amp;gt;\n    &amp;lt;/ul&amp;gt;\n  &amp;lt;/li&amp;gt;\n&amp;lt;/ol&amp;gt;"
+            },
+            {
+              "text": "&amp;lt;ol&amp;gt;\n  &amp;lt;li&amp;gt;Vegetables&amp;lt;/li&amp;gt;\n  &amp;lt;li&amp;gt;Fruit&amp;lt;/li&amp;gt;\n  &amp;lt;ul&amp;gt;\n    &amp;lt;li&amp;gt;Blueberries&amp;lt;/li&amp;gt;\n    &amp;lt;li&amp;gt;Bananas&amp;lt;/li&amp;gt;\n  &amp;lt;/ul&amp;gt;\n&amp;lt;/ol&amp;gt;|||&amp;lt;ol&amp;gt;\n  &amp;lt;li&amp;gt;Vegetables&amp;lt;/li&amp;gt;\n  &amp;lt;li&amp;gt;Fruit&amp;lt;/li&amp;gt;\n  &amp;lt;ul&amp;gt;\n    &amp;lt;li&amp;gt;Blueberries&amp;lt;/li&amp;gt;\n    &amp;lt;li&amp;gt;Bananas&amp;lt;/li&amp;gt;\n  &amp;lt;/ul&amp;gt;\n&amp;lt;/ol&amp;gt;"
             }
           ],
           "correctIndexes": [

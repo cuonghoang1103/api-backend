@@ -169,7 +169,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D34/q7.png",
           "options": [
             {
-              "text": "そして|||そして"
+              "text": "が|||が"
             },
             {
               "text": "それから|||それから"

@@ -637,7 +637,13 @@ export default {
               "text": "A\nBB\nCCC\nDDDD\nEEEEE|||A\nBB\nCCC\nDDDD\nEEEEE"
             },
             {
-              "text": "AAAAA\nBBBB\nCCC\n(image cut off here — remaining text not visible)|||AAAAA\nBBBB\nCCC\n(ảnh bị cắt tại đây — phần còn lại không nhìn thấy)"
+              "text": "AAAAA<br>BBBB<br>CCC<br>DD<br>E|||AAAAA<br>BBBB<br>CCC<br>DD<br>E"
+            },
+            {
+              "text": "A<br>AB<br>ABC<br>ABCD<br>ABCDE|||A<br>AB<br>ABC<br>ABCD<br>ABCDE"
+            },
+            {
+              "text": "A<br>AA<br>AAA<br>AAAA<br>AAAAA|||A<br>AA<br>AAA<br>AAAA<br>AAAAA"
             }
           ],
           "correctIndexes": [

@@ -255,7 +255,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.1667,
-          "prompt": "<div class=\"ml-en\"><p>Descendant selectors, e.g. nav a{...}, are more general than child selectors, e.g. nav&gt;a{...}</p><pre><code class=\"language-css\"><span class=\"hljs-selector-tag\">nav</span> <span class=\"hljs-selector-tag\">a</span>{\n  ..\n}\n<span class=\"hljs-selector-tag\">nav</span>&gt;<span class=\"hljs-selector-tag\">a</span>{\n  ..\n}</code></pre></div><div class=\"ml-vi\"><p>Bộ chọn hậu duệ (descendant selector), ví dụ nav a{...}, tổng quát hơn bộ chọn con trực tiếp (child selector), ví dụ nav&gt;a{...}</p><pre><code class=\"language-css\"><span class=\"hljs-selector-tag\">nav</span> <span class=\"hljs-selector-tag\">a</span>{\n  ..\n}\n<span class=\"hljs-selector-tag\">nav</span>&gt;<span class=\"hljs-selector-tag\">a</span>{\n  ..\n}</code></pre></div>",
+          "prompt": "<div class=\"ml-en\"><pre><code class=\"language-css\">Descendant selectors, e.g. nav a{...}, are more general than child selectors, e.g. nav&gt;a{...}\nnav a{\n  ..\n}\nnav&gt;a{\n  ..\n}</code></pre></div><div class=\"ml-vi\"><pre><code class=\"language-css\">Bộ chọn hậu duệ (descendant selector), ví dụ nav a{...}, tổng quát hơn bộ chọn con trực tiếp (child selector), ví dụ nav&gt;a{...}\nnav a{\n  ..\n}\nnav&gt;a{\n  ..\n}</code></pre></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D13/q11.png",
           "options": [
             {

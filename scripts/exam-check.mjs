@@ -30,6 +30,7 @@ import { readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { loiChu } from './_exam-loi-chu.mjs';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const EXAM_DIR = path.join(ROOT, 'content/exams');
 
@@ -156,6 +157,7 @@ async function checkFile(file) {
     for (const [i, q] of qs.entries()) {
       const at = `${exam.code} câu ${i + 1}`;
       checkNoNul(at, q.prompt);
+      for (const l of loiChu(q, spec.course.courseCode || spec.course.slug)) (/trùng hệt/.test(l) ? warn : err)(`${at}: ${l}`);
 
       if (q.kind === 'MCQ') {
         mcqPoints += Number(q.points ?? 1);

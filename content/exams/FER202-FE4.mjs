@@ -333,20 +333,20 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Which code snippet demonstrates how to handle a route parameter in React Router?</p><pre><code class=\"language-jsx\"><span class=\"hljs-comment\">// A. &lt;Route path=&quot;/users/:id&quot; component={UserDetail} /&gt;</span>\n<span class=\"hljs-comment\">// B. &lt;Link to=&quot;/users&quot;&gt;Users&lt;/Link&gt;</span>\n<span class=\"hljs-comment\">// C. import { BrowserRouter as Router, Route } from &quot;react-router-dom&quot;;</span>\n<span class=\"hljs-comment\">// D. import { Link, Route } from &quot;react-router-dom&quot;;</span></code></pre></div><div class=\"ml-vi\"><p>Đoạn code nào thể hiện cách xử lý một tham số route trong React Router?</p><pre><code class=\"language-jsx\"><span class=\"hljs-comment\">// A. &lt;Route path=&quot;/users/:id&quot; component={UserDetail} /&gt;</span>\n<span class=\"hljs-comment\">// B. &lt;Link to=&quot;/users&quot;&gt;Users&lt;/Link&gt;</span>\n<span class=\"hljs-comment\">// C. import { BrowserRouter as Router, Route } from &quot;react-router-dom&quot;;</span>\n<span class=\"hljs-comment\">// D. import { Link, Route } from &quot;react-router-dom&quot;;</span></code></pre></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which code snippet demonstrates how to handle a route parameter in React Router?</p></div><div class=\"ml-vi\"><p>Đoạn code nào thể hiện cách xử lý một tham số route trong React Router?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/FER202/FE4-v3/q14.png",
           "options": [
             {
-              "text": "Option A|||Phương án A"
+              "text": "<code>&lt;Route path=\"/users/:id\" component={UserDetail} /&gt;</code>|||<code>&lt;Route path=\"/users/:id\" component={UserDetail} /&gt;</code>"
             },
             {
-              "text": "Option B|||Phương án B"
+              "text": "<code>&lt;Link to=\"/users\"&gt;Users&lt;/Link&gt;</code>|||<code>&lt;Link to=\"/users\"&gt;Users&lt;/Link&gt;</code>"
             },
             {
-              "text": "Option C|||Phương án C"
+              "text": "<code>import { BrowserRouter as Router, Route } from \"react-router-dom\";</code>|||<code>import { BrowserRouter as Router, Route } from \"react-router-dom\";</code>"
             },
             {
-              "text": "Option D|||Phương án D"
+              "text": "<code>import { Link, Route } from \"react-router-dom\";</code>|||<code>import { Link, Route } from \"react-router-dom\";</code>"
             }
           ],
           "correctIndexes": [
@@ -381,20 +381,20 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>How do you define a dynamic route parameter in React Router?</p><pre><code class=\"language-jsx\"><span class=\"hljs-comment\">// A. &lt;Route path=&quot;/users/:userId&quot; component={UserDetail} /&gt;</span>\n<span class=\"hljs-comment\">// B. &lt;Route path=&quot;/users&quot; component={UserDetail} /&gt;</span>\n<span class=\"hljs-comment\">// C. &lt;Route path=&quot;/users/{userId}&quot; component={UserDetail} /&gt;</span>\n<span class=\"hljs-comment\">// D. &lt;Route path=&quot;/users?userId=:userId&quot; component={UserDetail} /&gt;</span></code></pre></div><div class=\"ml-vi\"><p>Làm sao định nghĩa một tham số route động trong React Router?</p><pre><code class=\"language-jsx\"><span class=\"hljs-comment\">// A. &lt;Route path=&quot;/users/:userId&quot; component={UserDetail} /&gt;</span>\n<span class=\"hljs-comment\">// B. &lt;Route path=&quot;/users&quot; component={UserDetail} /&gt;</span>\n<span class=\"hljs-comment\">// C. &lt;Route path=&quot;/users/{userId}&quot; component={UserDetail} /&gt;</span>\n<span class=\"hljs-comment\">// D. &lt;Route path=&quot;/users?userId=:userId&quot; component={UserDetail} /&gt;</span></code></pre></div>",
+          "prompt": "<div class=\"ml-en\"><p>How do you define a dynamic route parameter in React Router?</p></div><div class=\"ml-vi\"><p>Làm sao định nghĩa một tham số route động trong React Router?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/FER202/FE4-v3/q16.png",
           "options": [
             {
-              "text": "Option A|||Phương án A"
+              "text": "<code>&lt;Route path=\"/users/:userId\" component={UserDetail} /&gt;</code>|||<code>&lt;Route path=\"/users/:userId\" component={UserDetail} /&gt;</code>"
             },
             {
-              "text": "Option B|||Phương án B"
+              "text": "<code>&lt;Route path=\"/users\" component={UserDetail} /&gt;</code>|||<code>&lt;Route path=\"/users\" component={UserDetail} /&gt;</code>"
             },
             {
-              "text": "Option C|||Phương án C"
+              "text": "<code>&lt;Route path=\"/users/{userId}\" component={UserDetail} /&gt;</code>|||<code>&lt;Route path=\"/users/{userId}\" component={UserDetail} /&gt;</code>"
             },
             {
-              "text": "Option D|||Phương án D"
+              "text": "<code>&lt;Route path=\"/users?userId=:userId\" component={UserDetail} /&gt;</code>|||<code>&lt;Route path=\"/users?userId=:userId\" component={UserDetail} /&gt;</code>"
             }
           ],
           "correctIndexes": [
@@ -525,20 +525,20 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Select the code snippet that correctly defines a Functional Component in React. (Choose 2 answers)</p><pre><code class=\"language-jsx\"><span class=\"hljs-comment\">// A. class MyComponent extends React.Component {</span>\n<span class=\"hljs-comment\">//      render() {</span>\n<span class=\"hljs-comment\">//        return &lt;div&gt;Hello, World!&lt;/div&gt;;</span>\n<span class=\"hljs-comment\">//      }</span>\n<span class=\"hljs-comment\">//    }</span>\n\n<span class=\"hljs-comment\">// B. function MyComponent() {</span>\n<span class=\"hljs-comment\">//      return &lt;div&gt;Hello, World!&lt;/div&gt;;</span>\n<span class=\"hljs-comment\">//    }</span>\n\n<span class=\"hljs-comment\">// C. const MyComponent = () =&gt; {</span>\n<span class=\"hljs-comment\">//      return &lt;div&gt;Hello, World!&lt;/div&gt;;</span>\n<span class=\"hljs-comment\">//    };</span>\n\n<span class=\"hljs-comment\">// D. const MyComponent = React.createClass({</span>\n<span class=\"hljs-comment\">//      render() {</span>\n<span class=\"hljs-comment\">//        return &lt;div&gt;Hello, World!&lt;/div&gt;;</span>\n<span class=\"hljs-comment\">//      }</span>\n<span class=\"hljs-comment\">//    });</span></code></pre></div><div class=\"ml-vi\"><p>Chọn (các) đoạn code định nghĩa đúng một Functional Component trong React. (Chọn 2 đáp án)</p><pre><code class=\"language-jsx\"><span class=\"hljs-comment\">// A. class MyComponent extends React.Component {</span>\n<span class=\"hljs-comment\">//      render() {</span>\n<span class=\"hljs-comment\">//        return &lt;div&gt;Hello, World!&lt;/div&gt;;</span>\n<span class=\"hljs-comment\">//      }</span>\n<span class=\"hljs-comment\">//    }</span>\n\n<span class=\"hljs-comment\">// B. function MyComponent() {</span>\n<span class=\"hljs-comment\">//      return &lt;div&gt;Hello, World!&lt;/div&gt;;</span>\n<span class=\"hljs-comment\">//    }</span>\n\n<span class=\"hljs-comment\">// C. const MyComponent = () =&gt; {</span>\n<span class=\"hljs-comment\">//      return &lt;div&gt;Hello, World!&lt;/div&gt;;</span>\n<span class=\"hljs-comment\">//    };</span>\n\n<span class=\"hljs-comment\">// D. const MyComponent = React.createClass({</span>\n<span class=\"hljs-comment\">//      render() {</span>\n<span class=\"hljs-comment\">//        return &lt;div&gt;Hello, World!&lt;/div&gt;;</span>\n<span class=\"hljs-comment\">//      }</span>\n<span class=\"hljs-comment\">//    });</span></code></pre></div>",
+          "prompt": "<div class=\"ml-en\"><p>Select the code snippet that correctly defines a Functional Component in React. (Choose 2 answers)</p></div><div class=\"ml-vi\"><p>Chọn (các) đoạn code định nghĩa đúng một Functional Component trong React. (Chọn 2 đáp án)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/FER202/FE4-v3/q22.png",
           "options": [
             {
-              "text": "Option A|||Phương án A"
+              "text": "<pre><code class=\"language-jsx\">class MyComponent extends React.Component {\n  render() {\n    return &lt;div&gt;Hello, World!&lt;/div&gt;;\n  }\n}</code></pre>|||<pre><code class=\"language-jsx\">class MyComponent extends React.Component {\n  render() {\n    return &lt;div&gt;Hello, World!&lt;/div&gt;;\n  }\n}</code></pre>"
             },
             {
-              "text": "Option B|||Phương án B"
+              "text": "<pre><code class=\"language-jsx\">function MyComponent() {\n  return &lt;div&gt;Hello, World!&lt;/div&gt;;\n}</code></pre>|||<pre><code class=\"language-jsx\">function MyComponent() {\n  return &lt;div&gt;Hello, World!&lt;/div&gt;;\n}</code></pre>"
             },
             {
-              "text": "Option C|||Phương án C"
+              "text": "<pre><code class=\"language-jsx\">const MyComponent = () =&gt; {\n  return &lt;div&gt;Hello, World!&lt;/div&gt;;\n};</code></pre>|||<pre><code class=\"language-jsx\">const MyComponent = () =&gt; {\n  return &lt;div&gt;Hello, World!&lt;/div&gt;;\n};</code></pre>"
             },
             {
-              "text": "Option D|||Phương án D"
+              "text": "<pre><code class=\"language-jsx\">const MyComponent = React.createClass({\n  render() {\n    return &lt;div&gt;Hello, World!&lt;/div&gt;;\n  }\n});</code></pre>|||<pre><code class=\"language-jsx\">const MyComponent = React.createClass({\n  render() {\n    return &lt;div&gt;Hello, World!&lt;/div&gt;;\n  }\n});</code></pre>"
             }
           ],
           "correctIndexes": [
@@ -646,20 +646,20 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>How would you use the useContext Hook to access a shared theme in a React component?</p><pre><code class=\"language-javascript\"><span class=\"hljs-comment\">// A. const theme = useContext(ThemeContext);</span>\n<span class=\"hljs-comment\">// B. const { theme } = useContext(ThemeContext);</span>\n<span class=\"hljs-comment\">// C. const { theme } = useContext(ThemeContext.Provider);</span>\n<span class=\"hljs-comment\">// D. const theme = useContext(ThemeContext.Provider);</span></code></pre></div><div class=\"ml-vi\"><p>Làm sao dùng hook useContext để lấy theme dùng chung trong một component React?</p><pre><code class=\"language-javascript\"><span class=\"hljs-comment\">// A. const theme = useContext(ThemeContext);</span>\n<span class=\"hljs-comment\">// B. const { theme } = useContext(ThemeContext);</span>\n<span class=\"hljs-comment\">// C. const { theme } = useContext(ThemeContext.Provider);</span>\n<span class=\"hljs-comment\">// D. const theme = useContext(ThemeContext.Provider);</span></code></pre></div>",
+          "prompt": "<div class=\"ml-en\"><p>How would you use the useContext Hook to access a shared theme in a React component?</p></div><div class=\"ml-vi\"><p>Làm sao dùng hook useContext để lấy theme dùng chung trong một component React?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/FER202/FE4-v3/q27.png",
           "options": [
             {
-              "text": "Option A|||Phương án A"
+              "text": "<code>const theme = useContext(ThemeContext);</code>|||<code>const theme = useContext(ThemeContext);</code>"
             },
             {
-              "text": "Option B|||Phương án B"
+              "text": "<code>const { theme } = useContext(ThemeContext);</code>|||<code>const { theme } = useContext(ThemeContext);</code>"
             },
             {
-              "text": "Option C|||Phương án C"
+              "text": "<code>const { theme } = useContext(ThemeContext.Provider);</code>|||<code>const { theme } = useContext(ThemeContext.Provider);</code>"
             },
             {
-              "text": "Option D|||Phương án D"
+              "text": "<code>const theme = useContext(ThemeContext.Provider);</code>|||<code>const theme = useContext(ThemeContext.Provider);</code>"
             }
           ],
           "correctIndexes": [
@@ -1174,20 +1174,20 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>How do you define a lazy component in React? (Choose 2 answers)</p><pre><code class=\"language-javascript\"><span class=\"hljs-comment\">// A. const MyComponent = React.lazy(() =&gt; import(&#x27;./MyComponent&#x27;));</span>\n<span class=\"hljs-comment\">// B. const MyComponent = lazy(() =&gt; import(&#x27;./MyComponent&#x27;));</span>\n<span class=\"hljs-comment\">// C. const MyComponent = import(&#x27;./MyComponent&#x27;).lazy();</span>\n<span class=\"hljs-comment\">// D. const MyComponent = React.importLazy(&#x27;./MyComponent&#x27;);</span></code></pre></div><div class=\"ml-vi\"><p>Làm sao định nghĩa một component lazy trong React? (Chọn 2 đáp án)</p><pre><code class=\"language-javascript\"><span class=\"hljs-comment\">// A. const MyComponent = React.lazy(() =&gt; import(&#x27;./MyComponent&#x27;));</span>\n<span class=\"hljs-comment\">// B. const MyComponent = lazy(() =&gt; import(&#x27;./MyComponent&#x27;));</span>\n<span class=\"hljs-comment\">// C. const MyComponent = import(&#x27;./MyComponent&#x27;).lazy();</span>\n<span class=\"hljs-comment\">// D. const MyComponent = React.importLazy(&#x27;./MyComponent&#x27;);</span></code></pre></div>",
+          "prompt": "<div class=\"ml-en\"><p>How do you define a lazy component in React? (Choose 2 answers)</p></div><div class=\"ml-vi\"><p>Làm sao định nghĩa một component lazy trong React? (Chọn 2 đáp án)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/FER202/FE4-v3/q49.png",
           "options": [
             {
-              "text": "Option A|||Phương án A"
+              "text": "<code>const MyComponent = React.lazy(() =&gt; import('./MyComponent'));</code>|||<code>const MyComponent = React.lazy(() =&gt; import('./MyComponent'));</code>"
             },
             {
-              "text": "Option B|||Phương án B"
+              "text": "<code>const MyComponent = lazy(() =&gt; import('./MyComponent'));</code>|||<code>const MyComponent = lazy(() =&gt; import('./MyComponent'));</code>"
             },
             {
-              "text": "Option C|||Phương án C"
+              "text": "<code>const MyComponent = import('./MyComponent').lazy();</code>|||<code>const MyComponent = import('./MyComponent').lazy();</code>"
             },
             {
-              "text": "Option D|||Phương án D"
+              "text": "<code>const MyComponent = React.importLazy('./MyComponent');</code>|||<code>const MyComponent = React.importLazy('./MyComponent');</code>"
             }
           ],
           "correctIndexes": [

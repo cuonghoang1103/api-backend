@@ -1200,6 +1200,16 @@
    "cu": [0],
    "moi": [0,2,3],
    "nguon": "developer.android.com, Room: database class, data entities, DAO"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "VNR202-FE22.mjs",
+   "de": "FE22",
+   "cau": 59,
+   "dong": null,
+   "cu": [0],
+   "moi": [0,1,2],
+   "nguon": "ảnh đề ghi Choose 3 answers; lời giải có sẵn nêu đủ ba thuận lợi"
   }
  ]
 }

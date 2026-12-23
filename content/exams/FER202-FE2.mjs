@@ -309,20 +309,20 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>How do you declare a route in React Router?</p><pre><code class=\"language-jsx\"><span class=\"hljs-comment\">// A. Using &lt;Link path=&quot;/&quot; element={&lt;Home /&gt;} /&gt;</span>\n<span class=\"hljs-comment\">// B. Using &lt;Route path=&quot;/&quot; element={&lt;Home /&gt;} /&gt;</span>\n<span class=\"hljs-comment\">// C. Using &lt;Routes path=&quot;/&quot; element={&lt;Home /&gt;} /&gt;</span>\n<span class=\"hljs-comment\">// D. Using &lt;context path=&quot;/&quot;&gt;&lt;/context&gt;&lt;/suspense&gt;&lt;/home&gt;</span></code></pre></div><div class=\"ml-vi\"><p>Làm sao khai báo một route trong React Router?</p><pre><code class=\"language-jsx\"><span class=\"hljs-comment\">// A. Using &lt;Link path=&quot;/&quot; element={&lt;Home /&gt;} /&gt;</span>\n<span class=\"hljs-comment\">// B. Using &lt;Route path=&quot;/&quot; element={&lt;Home /&gt;} /&gt;</span>\n<span class=\"hljs-comment\">// C. Using &lt;Routes path=&quot;/&quot; element={&lt;Home /&gt;} /&gt;</span>\n<span class=\"hljs-comment\">// D. Using &lt;context path=&quot;/&quot;&gt;&lt;/context&gt;&lt;/suspense&gt;&lt;/home&gt;</span></code></pre></div>",
+          "prompt": "<div class=\"ml-en\"><p>How do you declare a route in React Router?</p></div><div class=\"ml-vi\"><p>Làm sao khai báo một route trong React Router?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/FER202/FE2-v2/q13.png",
           "options": [
             {
-              "text": "Option A|||Phương án A"
+              "text": "<code>Using &lt;Link path=\"/\" element={&lt;Home /&gt;} /&gt;</code>|||<code>Using &lt;Link path=\"/\" element={&lt;Home /&gt;} /&gt;</code>"
             },
             {
-              "text": "Option B|||Phương án B"
+              "text": "<code>Using &lt;Route path=\"/\" element={&lt;Home /&gt;} /&gt;</code>|||<code>Using &lt;Route path=\"/\" element={&lt;Home /&gt;} /&gt;</code>"
             },
             {
-              "text": "Option C|||Phương án C"
+              "text": "<code>Using &lt;Routes path=\"/\" element={&lt;Home /&gt;} /&gt;</code>|||<code>Using &lt;Routes path=\"/\" element={&lt;Home /&gt;} /&gt;</code>"
             },
             {
-              "text": "Option D|||Phương án D"
+              "text": "<code>Using &lt;context path=\"/\"&gt;&lt;/context&gt;&lt;/suspense&gt;&lt;/home&gt;</code>|||<code>Using &lt;context path=\"/\"&gt;&lt;/context&gt;&lt;/suspense&gt;&lt;/home&gt;</code>"
             }
           ],
           "correctIndexes": [
@@ -405,20 +405,20 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Which of the following is the correct way to use useSelector to access a value from the Redux store?</p><pre><code class=\"language-javascript\"><span class=\"hljs-comment\">// A. const value = useSelector((store) =&gt; store.value);</span>\n<span class=\"hljs-comment\">// B. const value = useSelector((state) =&gt; state.value);</span>\n<span class=\"hljs-comment\">// C. const value = useSelector((context) =&gt; context.value);</span>\n<span class=\"hljs-comment\">// D. const value = useSelector((redux) =&gt; redux.value);</span></code></pre></div><div class=\"ml-vi\"><p>Cách nào dùng useSelector đúng để lấy một giá trị từ Redux store?</p><pre><code class=\"language-javascript\"><span class=\"hljs-comment\">// A. const value = useSelector((store) =&gt; store.value);</span>\n<span class=\"hljs-comment\">// B. const value = useSelector((state) =&gt; state.value);</span>\n<span class=\"hljs-comment\">// C. const value = useSelector((context) =&gt; context.value);</span>\n<span class=\"hljs-comment\">// D. const value = useSelector((redux) =&gt; redux.value);</span></code></pre></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which of the following is the correct way to use useSelector to access a value from the Redux store?</p></div><div class=\"ml-vi\"><p>Cách nào dùng useSelector đúng để lấy một giá trị từ Redux store?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/FER202/FE2-v2/q17.png",
           "options": [
             {
-              "text": "Option A|||Phương án A"
+              "text": "<code>const value = useSelector((store) =&gt; store.value);</code>|||<code>const value = useSelector((store) =&gt; store.value);</code>"
             },
             {
-              "text": "Option B|||Phương án B"
+              "text": "<code>const value = useSelector((state) =&gt; state.value);</code>|||<code>const value = useSelector((state) =&gt; state.value);</code>"
             },
             {
-              "text": "Option C|||Phương án C"
+              "text": "<code>const value = useSelector((context) =&gt; context.value);</code>|||<code>const value = useSelector((context) =&gt; context.value);</code>"
             },
             {
-              "text": "Option D|||Phương án D"
+              "text": "<code>const value = useSelector((redux) =&gt; redux.value);</code>|||<code>const value = useSelector((redux) =&gt; redux.value);</code>"
             }
           ],
           "correctIndexes": [
@@ -502,20 +502,20 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>How would you use the useContext Hook to access a shared theme in a React component?</p><pre><code class=\"language-javascript\"><span class=\"hljs-comment\">// A. const theme = useContext(ThemeContext);</span>\n<span class=\"hljs-comment\">// B. const { theme } = useContext(ThemeContext);</span>\n<span class=\"hljs-comment\">// C. const { theme } = useContext(ThemeContext.Provider);</span>\n<span class=\"hljs-comment\">// D. const theme = useContext(ThemeContext.Provider);</span></code></pre></div><div class=\"ml-vi\"><p>Làm sao dùng hook useContext để lấy theme dùng chung trong một component React?</p><pre><code class=\"language-javascript\"><span class=\"hljs-comment\">// A. const theme = useContext(ThemeContext);</span>\n<span class=\"hljs-comment\">// B. const { theme } = useContext(ThemeContext);</span>\n<span class=\"hljs-comment\">// C. const { theme } = useContext(ThemeContext.Provider);</span>\n<span class=\"hljs-comment\">// D. const theme = useContext(ThemeContext.Provider);</span></code></pre></div>",
+          "prompt": "<div class=\"ml-en\"><p>How would you use the useContext Hook to access a shared theme in a React component?</p></div><div class=\"ml-vi\"><p>Làm sao dùng hook useContext để lấy theme dùng chung trong một component React?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/FER202/FE2-v2/q21.png",
           "options": [
             {
-              "text": "Option A|||Phương án A"
+              "text": "<code>const theme = useContext(ThemeContext);</code>|||<code>const theme = useContext(ThemeContext);</code>"
             },
             {
-              "text": "Option B|||Phương án B"
+              "text": "<code>const { theme } = useContext(ThemeContext);</code>|||<code>const { theme } = useContext(ThemeContext);</code>"
             },
             {
-              "text": "Option C|||Phương án C"
+              "text": "<code>const { theme } = useContext(ThemeContext.Provider);</code>|||<code>const { theme } = useContext(ThemeContext.Provider);</code>"
             },
             {
-              "text": "Option D|||Phương án D"
+              "text": "<code>const theme = useContext(ThemeContext.Provider);</code>|||<code>const theme = useContext(ThemeContext.Provider);</code>"
             }
           ],
           "correctIndexes": [
@@ -622,20 +622,20 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>How would you render a user&#39;s name dynamically inside an &lt;h2&gt; tag in JSX?</p><pre><code class=\"language-jsx\"><span class=\"hljs-comment\">// A. &lt;h2&gt; &lt;p&gt;{userName}&lt;/p&gt; &lt;/h2&gt;</span>\n<span class=\"hljs-comment\">// B. &lt;h2&gt; {userName} &lt;/h2&gt;</span>\n<span class=\"hljs-comment\">// C. &lt;h2&gt; &quot;userName&quot; &lt;/h2&gt;</span>\n<span class=\"hljs-comment\">// D. &lt;h2&gt;{userName: &quot;John&quot;}&lt;/h2&gt;</span></code></pre></div><div class=\"ml-vi\"><p>Làm sao render tên người dùng động bên trong thẻ &lt;h2&gt; trong JSX?</p><pre><code class=\"language-jsx\"><span class=\"hljs-comment\">// A. &lt;h2&gt; &lt;p&gt;{userName}&lt;/p&gt; &lt;/h2&gt;</span>\n<span class=\"hljs-comment\">// B. &lt;h2&gt; {userName} &lt;/h2&gt;</span>\n<span class=\"hljs-comment\">// C. &lt;h2&gt; &quot;userName&quot; &lt;/h2&gt;</span>\n<span class=\"hljs-comment\">// D. &lt;h2&gt;{userName: &quot;John&quot;}&lt;/h2&gt;</span></code></pre></div>",
+          "prompt": "<div class=\"ml-en\"><p>How would you render a user&#39;s name dynamically inside an &lt;h2&gt; tag in JSX?</p></div><div class=\"ml-vi\"><p>Làm sao render tên người dùng động bên trong thẻ &lt;h2&gt; trong JSX?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/FER202/FE2-v2/q26.png",
           "options": [
             {
-              "text": "Option A|||Phương án A"
+              "text": "<code>&lt;h2&gt; &lt;p&gt;{userName}&lt;/p&gt; &lt;/h2&gt;</code>|||<code>&lt;h2&gt; &lt;p&gt;{userName}&lt;/p&gt; &lt;/h2&gt;</code>"
             },
             {
-              "text": "Option B|||Phương án B"
+              "text": "<code>&lt;h2&gt; {userName} &lt;/h2&gt;</code>|||<code>&lt;h2&gt; {userName} &lt;/h2&gt;</code>"
             },
             {
-              "text": "Option C|||Phương án C"
+              "text": "<code>&lt;h2&gt; \"userName\" &lt;/h2&gt;</code>|||<code>&lt;h2&gt; \"userName\" &lt;/h2&gt;</code>"
             },
             {
-              "text": "Option D|||Phương án D"
+              "text": "<code>&lt;h2&gt;{userName: \"John\"}&lt;/h2&gt;</code>|||<code>&lt;h2&gt;{userName: \"John\"}&lt;/h2&gt;</code>"
             }
           ],
           "correctIndexes": [
@@ -1033,20 +1033,20 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>How would you extract and display multiple parameters, userId and postId, in a component?</p><pre><code class=\"language-javascript\"><span class=\"hljs-comment\">// A. const { userId, postId } = useParams();</span>\n<span class=\"hljs-comment\">// B. const userId = useParams(&#x27;userId&#x27;); const postId = useParams(&#x27;postId&#x27;);</span>\n<span class=\"hljs-comment\">// C. const userId = route.params.userId; const postId = route.params.postId;</span>\n<span class=\"hljs-comment\">// D. const { userId } = useParams(); const { postId } = useParams();</span></code></pre></div><div class=\"ml-vi\"><p>Làm sao trích xuất và hiển thị nhiều tham số, userId và postId, trong một component?</p><pre><code class=\"language-javascript\"><span class=\"hljs-comment\">// A. const { userId, postId } = useParams();</span>\n<span class=\"hljs-comment\">// B. const userId = useParams(&#x27;userId&#x27;); const postId = useParams(&#x27;postId&#x27;);</span>\n<span class=\"hljs-comment\">// C. const userId = route.params.userId; const postId = route.params.postId;</span>\n<span class=\"hljs-comment\">// D. const { userId } = useParams(); const { postId } = useParams();</span></code></pre></div>",
+          "prompt": "<div class=\"ml-en\"><p>How would you extract and display multiple parameters, userId and postId, in a component?</p></div><div class=\"ml-vi\"><p>Làm sao trích xuất và hiển thị nhiều tham số, userId và postId, trong một component?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/FER202/FE2-v2/q43.png",
           "options": [
             {
-              "text": "Option A|||Phương án A"
+              "text": "<code>const { userId, postId } = useParams();</code>|||<code>const { userId, postId } = useParams();</code>"
             },
             {
-              "text": "Option B|||Phương án B"
+              "text": "<code>const userId = useParams('userId'); const postId = useParams('postId');</code>|||<code>const userId = useParams('userId'); const postId = useParams('postId');</code>"
             },
             {
-              "text": "Option C|||Phương án C"
+              "text": "<code>const userId = route.params.userId; const postId = route.params.postId;</code>|||<code>const userId = route.params.userId; const postId = route.params.postId;</code>"
             },
             {
-              "text": "Option D|||Phương án D"
+              "text": "<code>const { userId } = useParams(); const { postId } = useParams();</code>|||<code>const { userId } = useParams(); const { postId } = useParams();</code>"
             }
           ],
           "correctIndexes": [
@@ -1057,20 +1057,20 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>How would you navigate programmatically to a route with a parameter using useNavigate in React Router?</p><pre><code class=\"language-javascript\"><span class=\"hljs-comment\">// A. navigate(&quot;/user:id&quot;);</span>\n<span class=\"hljs-comment\">// B. navigate(&quot;/user?id=123&quot;);</span>\n<span class=\"hljs-comment\">// C. navigate(&quot;/user/123&quot;);</span>\n<span class=\"hljs-comment\">// D. navigate({ path: &quot;/user/123&quot; });</span></code></pre></div><div class=\"ml-vi\"><p>Làm sao điều hướng bằng code tới một route có tham số dùng useNavigate trong React Router?</p><pre><code class=\"language-javascript\"><span class=\"hljs-comment\">// A. navigate(&quot;/user:id&quot;);</span>\n<span class=\"hljs-comment\">// B. navigate(&quot;/user?id=123&quot;);</span>\n<span class=\"hljs-comment\">// C. navigate(&quot;/user/123&quot;);</span>\n<span class=\"hljs-comment\">// D. navigate({ path: &quot;/user/123&quot; });</span></code></pre></div>",
+          "prompt": "<div class=\"ml-en\"><p>How would you navigate programmatically to a route with a parameter using useNavigate in React Router?</p></div><div class=\"ml-vi\"><p>Làm sao điều hướng bằng code tới một route có tham số dùng useNavigate trong React Router?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/FER202/FE2-v2/q44.png",
           "options": [
             {
-              "text": "Option A|||Phương án A"
+              "text": "<code>navigate(\"/user:id\");</code>|||<code>navigate(\"/user:id\");</code>"
             },
             {
-              "text": "Option B|||Phương án B"
+              "text": "<code>navigate(\"/user?id=123\");</code>|||<code>navigate(\"/user?id=123\");</code>"
             },
             {
-              "text": "Option C|||Phương án C"
+              "text": "<code>navigate(\"/user/123\");</code>|||<code>navigate(\"/user/123\");</code>"
             },
             {
-              "text": "Option D|||Phương án D"
+              "text": "<code>navigate({ path: \"/user/123\" });</code>|||<code>navigate({ path: \"/user/123\" });</code>"
             }
           ],
           "correctIndexes": [

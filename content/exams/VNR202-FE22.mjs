@@ -1430,7 +1430,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            0,
+            1,
+            2
           ],
           "explanation": "<div class=\"ml-en\"><p>The three advantages after Geneva 1954 were the strong growth of the socialist bloc, the rising world national liberation movement, and having the North completely liberated as the great rear base; the US&#39;s global hegemonic ambition (D) was a difficulty/threat, not an advantage.</p></div><div class=\"ml-vi\"><p>Ba thuận lợi sau Hiệp định Giơnevơ 1954 là hệ thống XHCN lớn mạnh, phong trào giải phóng dân tộc thế giới lên cao, và miền Bắc hoàn toàn giải phóng làm hậu phương lớn; còn âm mưu bá chủ toàn cầu của Mỹ (D) là khó khăn/thách thức, không phải thuận lợi.</p></div>"
         },

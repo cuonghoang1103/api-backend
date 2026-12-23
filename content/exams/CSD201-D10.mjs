@@ -1066,16 +1066,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D10/q44.png",
           "options": [
             {
-              "text": "<pre><code class=\"language-text\">index: 0  1    2  3   4    5   6   7    8    9\nvalue:    221     33  204  95       243  53</code></pre>|||<pre><code class=\"language-text\">index: 0  1    2  3   4    5   6   7    8    9\nvalue:    221     33  204  95       243  53</code></pre>"
+              "text": "<p>(2)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td>221</td><td></td><td>33</td><td>204</td><td>95</td><td></td><td></td><td>53</td><td>243</td></tr></table>"
             },
             {
-              "text": "<pre><code class=\"language-text\">index: 0  1    2  3   4    5   6   7    8   9\nvalue:    221     33  204  95        53  243</code></pre>|||<pre><code class=\"language-text\">index: 0  1    2  3   4    5   6   7    8   9\nvalue:    221     33  204  95        53  243</code></pre>"
+              "text": "<p>(1)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td>221</td><td></td><td>33</td><td>204</td><td>95</td><td></td><td></td><td>243</td><td>53</td></tr></table>"
             },
             {
-              "text": "<pre><code class=\"language-text\">index: 0  1    2  3   4    5   6    7  8  9\nvalue:    221     33  204  95  243  53</code></pre>|||<pre><code class=\"language-text\">index: 0  1    2  3   4    5   6    7  8  9\nvalue:    221     33  204  95  243  53</code></pre>"
+              "text": "<p>(3)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td>221</td><td></td><td>33</td><td>204</td><td>95</td><td>243</td><td>53</td><td></td><td></td></tr></table>"
             },
             {
-              "text": "<pre><code class=\"language-text\">index: 0  1    2  3   4    5   6   7    8  9\nvalue:    221     33  204  95  53  243</code></pre>|||<pre><code class=\"language-text\">index: 0  1    2  3   4    5   6   7    8  9\nvalue:    221     33  204  95  53  243</code></pre>"
+              "text": "<p>(4)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td>221</td><td></td><td>33</td><td>204</td><td>95</td><td>53</td><td>243</td><td></td><td></td></tr></table>"
             }
           ],
           "correctIndexes": [
@@ -1090,16 +1090,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D10/q45.png",
           "options": [
             {
-              "text": "<pre><code class=\"language-text\">index: 0 1    2 3 4 5   6   7  8    9\nvalue:  205         65  76     96</code></pre>|||<pre><code class=\"language-text\">index: 0 1    2 3 4 5   6   7  8    9\nvalue:  205         65  76     96</code></pre>"
+              "text": "<p>(1)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td>205</td><td></td><td></td><td></td><td>65</td><td>76</td><td></td><td>96</td><td></td></tr></table>"
             },
             {
-              "text": "<pre><code class=\"language-text\">index: 0    1 2 3 4 5   6   7   8 9\nvalue: 205        65  76  96</code></pre>|||<pre><code class=\"language-text\">index: 0    1 2 3 4 5   6   7   8 9\nvalue: 205        65  76  96</code></pre>"
+              "text": "<p>(4)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td></td><td></td><td></td><td></td><td>65</td><td>76</td><td>96</td><td></td><td>205</td></tr></table>"
             },
             {
-              "text": "<pre><code class=\"language-text\">index: 0  1 2 3 4 5   6   7   8    9\nvalue:        65  76  96  205</code></pre>|||<pre><code class=\"language-text\">index: 0  1 2 3 4 5   6   7   8    9\nvalue:        65  76  96  205</code></pre>"
+              "text": "<p>(2)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td>205</td><td></td><td></td><td></td><td></td><td>65</td><td>76</td><td>96</td><td></td><td></td></tr></table>"
             },
             {
-              "text": "<pre><code class=\"language-text\">index: 0 1 2 3 4 5   6   7   8 9\nvalue:       65  76  96     205</code></pre>|||<pre><code class=\"language-text\">index: 0 1 2 3 4 5   6   7   8 9\nvalue:       65  76  96     205</code></pre>"
+              "text": "<p>(3)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td></td><td></td><td></td><td></td><td>65</td><td>76</td><td>96</td><td>205</td><td></td></tr></table>"
             }
           ],
           "correctIndexes": [

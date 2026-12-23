@@ -154,7 +154,7 @@ export default {
               "text": "|&amp;||||&amp;"
             },
             {
-              "text": "|||||"
+              "text": "&#124;|||&#124;"
             }
           ],
           "correctIndexes": [

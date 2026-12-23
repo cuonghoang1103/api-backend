@@ -577,7 +577,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/PT1/q24.png",
           "options": [
             {
-              "text": "Functional requirements of the system are described in terms of functions, inputs, and ou… (the original scan is cut off at the right edge; the word is &quot;outputs&quot;)|||Yêu cầu chức năng của hệ thống được mô tả theo hàm, đầu vào và đầu ra (ảnh đề gốc bị cắt ở mép phải, chữ cuối là &quot;outputs&quot;)"
+              "text": "Functional requirements of the system are described in terms of functions, inputs, and outputs.|||Yêu cầu chức năng của hệ thống được mô tả theo các hàm, đầu vào và đầu ra."
             },
             {
               "text": "Functional requirements of the system are described in terms of actors and use cases.|||Yêu cầu chức năng của hệ thống được mô tả theo TÁC NHÂN và CA SỬ DỤNG."

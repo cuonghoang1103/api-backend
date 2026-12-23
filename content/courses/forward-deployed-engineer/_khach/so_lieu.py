@@ -171,6 +171,11 @@ for kho_ in ('Bắc', 'Nam', 'Đông'):                       # ba tuần cuối
         for p_ in range(9 * 60, 17 * 60, 15):
             t_ = datetime(2026, 11, n_) + timedelta(minutes=p_)
             if t_.weekday() < 6: S['v_tuoi'] = max(S['v_tuoi'], round((t_ - v_[bisect.bisect_right(v_, t_) - 1]).total_seconds() / 60))
+# chương 9
+for k_, ten_ in (('bac', 'Bắc'), ('nam', 'Nam'), ('dong', 'Đông')):
+    r_ = re.search(rf'kho {ten_} +([\d.]+) +(\d+) trên +(\d+), tức (\d+)% +(\d+) trên +\d+, tức (\d+)%', OUT['9_hai']); S[f'p_{k_}_hoi'] = float(r_[1]); S[f'p_{k_}_cu'], S[f'p_{k_}_phieu'], S[f'p_{k_}_cu_pct'], S[f'p_{k_}_som'], S[f'p_{k_}_som_pct'] = (int(r_[i]) for i in (2, 3, 4, 5, 6))
+S['p_som_tong'] = sum(S[f'p_{k_}_som'] for k_ in ('bac', 'nam', 'dong')); S['p_phieu_tong'] = sum(S[f'p_{k_}_phieu'] for k_ in ('bac', 'nam', 'dong')); S['p_som_pct'] = round(100 * S['p_som_tong'] / S['p_phieu_tong'])
+S['n_ten'], S['n_ma'] = (int(x) for x in re.search(r'đọc được: (\d+) tên shop, (\d+) mã đơn', OUT['9_chuan_bi']).groups())
 S['chuot_phut'] = round(S['d_phieu'] * 4 * 3 / 60); S['chuot_tuan'] = round(S['d_phieu'] * 4 * 3 / 60 * 6)
 S['hd_thu_lai'] = int(re.search(r'một lần: (\d+)', OUT['hang_doi.py'])[1]); S['db_don'] = int(re.search(r'khớp +(\d+)', OUT['dong_bo.py'])[1])
 with open(os.environ.get('FDE_RA', f'{GOC}/..') + '/_so.mjs', 'w', encoding='utf-8') as o:

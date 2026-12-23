@@ -62,7 +62,7 @@ ${cl('info', `<p>${t(`Changing a key that signs logins, where every user would b
 ${cauAnh([
     ['Please type it in yourself. I do not want to see it.', 'Anh tự gõ vào giúp em. Em không muốn thấy nó.', 'Somebody is about to send you a password', 'Khi có người sắp gửi mật khẩu cho bạn'],
     ['Until when do I need this, and who closes it?', 'Em cần cái này tới bao giờ, và ai đóng?', 'You are given any access', 'Mỗi khi được cấp quyền gì đó'],
-    ['Everything of yours is deleted. Here is the list, please sign.', 'Dữ liệu của bên anh em xoá hết rồi. Đây là danh sách, anh ký giúp em.', 'The last afternoon', 'Buổi chiều cuối cùng'],
+    ['All your data is deleted. Here is the list. Please sign it.', 'Dữ liệu của bên anh em xoá hết rồi. Đây là danh sách, anh ký giúp em.', 'The last afternoon', 'Buổi chiều cuối cùng'],
   ], en)}
 ${tap(en, t('your own book', 'cuốn sổ của chính bạn'), 25, `<p>${t('Take a real project: a course, a club, a job. Write one line for each access you still have: shared folders, chat groups, a server, a page you may edit. Fill in the two last columns. Close two of them today.', 'Lấy một dự án thật: một môn học, một câu lạc bộ, một chỗ làm. Ghi mỗi quyền bạn còn giữ thành một dòng: thư mục chia sẻ, nhóm chat, máy chủ, trang web bạn sửa được. Điền hai cột cuối. Đóng hai cái ngay hôm nay.')}</p>`,
     t('you have found one access that surprised you.', 'bạn tìm ra một quyền làm chính bạn bất ngờ.'),

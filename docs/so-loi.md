@@ -155,6 +155,13 @@
 - **Ảnh hưởng:** công tắc trong admin vô tác dụng từ 06/12 tới 23/12.
 - **Bài học:** tắt một tính năng ở giao diện mới thì tắt luôn công tắc của nó, hoặc ghi rõ ở màn quản trị là đang không chạy.
 
+### 23/12/2026 — Khoá FDE Chương 9 — trang luyện nói vẫn ghi âm sau khi đổi nhóm câu, nút dừng biến mất (FDEMIC2312)
+- **Triệu chứng:** bấm "Ghi âm" rồi bấm nhóm khác, "Che tiếng Anh" hoặc "Bốc 10 câu": micro vẫn sáng, trang không còn nút nào để dừng.
+- **Nguyên nhân:** `_khach/luyen-noi.khung.html › ve()` dựng lại danh sách mà không dừng `MediaRecorder`; lúc đang chờ xin phép micro mà đổi nhóm thì bản ghi gắn vào nút đã bị gỡ.
+- **Cách sửa:** một hàm `dungGhi()` nhả cả luồng micro, gọi ở đầu `ve()` và ở `pagehide`; xin phép xong mà nút không còn trên trang thì nhả ngay. Chỉ dùng giọng cài sẵn trong máy, thiếu thì báo.
+- **Ảnh hưởng:** chưa lên web; micro mở ngoài ý muốn là chuyện riêng tư, không chỉ là lỗi giao diện.
+- **Bài học:** thứ gì mở thiết bị thì mọi lối rời màn hình phải đi qua cùng một hàm đóng; thử bằng cách đếm luồng còn sống, không nhìn nút.
+
 ### 23/12/2026 — Khoá FDE Chương 8 — máy báo "Đã khôi phục", "Đã bật" trong khi CSDL hỏng (FDEBAO2312)
 - **Triệu chứng:** mất điện giữa lúc ghi rồi khôi phục thì máy báo xong mà `database disk image is malformed`; đổi tên cột rồi lùi bản thì in "Đã bật" mà danh sách phiếu chết; `lui` hai lần quay lại bản hỏng; cài dở vì mất điện thì báo "đã có"; dùng thật mà đồng hồ đứng ở 24/11.
 - **Nguyên nhân:** `van_hanh.py › khoi_phuc` để lại `duyet.db-journal`, SQLite áp nó lên bản vừa chép; `bat` chỉ hỏi trang chủ; `phieu_doi.py` in cứng "dữ liệu không bị đụng tới"; `cai_dat.py` đổi tên thư mục trước khi chép xong và `lui` ghi đè `TRUOC_DO`; không chỗ nào đặt `GIO_DAU=bay-gio`.

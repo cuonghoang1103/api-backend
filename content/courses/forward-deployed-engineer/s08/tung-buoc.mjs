@@ -64,7 +64,7 @@ Bánh kem: ở bậc 3.`))}
 
 <h3>${t('Down without shame', 'Lùi mà không ngại')}</h3>
 <p>${t('On Wednesday 7 of 31 drafts are wrong, and it is step 2. What do you write to Dung? If you begin with "unfortunately", he learns that going back is a defeat, and next time somebody will hide it. Write it as what it is, the plan doing its job:', 'Thứ Tư, 7 trong 31 câu nháp sai, và đang ở bậc 2. Bạn viết gì cho anh Dũng? Nếu bạn mở đầu bằng "rất tiếc", anh sẽ học được rằng lùi là thua, và lần sau sẽ có người giấu. Hãy viết đúng như nó là, kế hoạch đang làm việc của nó:')}</p>
-${chu(t(`We are back at step 1 since 10:40, as planned for more than 15 wrong in 100.
+${chu(t(`We went back to step 1 at 10:40, as planned for more than 15 wrong in 100.
 Phuc answers without drafts, nothing else has changed for him or for the shops.
 All 7 wrong drafts were stopped by a person. Six come from the East depot.
 Tomorrow at 10:00 I know why. Then Hanh decides about step 2.`, `Từ 10:40 bên em về lại bậc 1, đúng như đã hẹn khi quá 15 câu sai trên 100.
@@ -78,7 +78,7 @@ ${cl('info', `<p>${t(`Moving web traffic step by step, with two versions side by
 ${cauAnh([
     ['Let it run silently first. Nobody will see anything.', 'Cho nó chạy ngầm trước. Không ai thấy gì hết.', 'People are nervous about the first day', 'Khi mọi người lo về ngày đầu'],
     ['We agreed on this number last week.', 'Con số này mình đã hẹn từ tuần trước.', 'Somebody wants to skip a step', 'Khi có người muốn bỏ qua một bậc'],
-    ['We are back at step one, as planned.', 'Mình về lại bậc một, đúng như kế hoạch.', 'Reporting a step back', 'Khi báo là đã lùi một bậc'],
+    ['We went back to stage one, as planned.', 'Mình về lại bậc một, đúng như kế hoạch.', 'Reporting a step back', 'Khi báo là đã lùi một bậc'],
   ], en)}
 ${tap(en, t('steps for the clinic', 'các bậc cho phòng khám'), 20, `<p>${t('The clinic’s program sends reminders to patients by itself. Design four steps. What is "silent" here? Who is the first group? Which number opens each door, and who may go back at 7 in the morning?', 'Chương trình của phòng khám tự gửi tin nhắc cho bệnh nhân. Hãy thiết kế bốn bậc. Ở đây, "chạy ngầm" là gì? Nhóm đầu tiên là ai? Con số nào mở mỗi cánh cửa, và 7 giờ sáng thì ai được lùi?')}</p>`,
     t('in none of your steps a real patient is the first to notice a mistake.', 'không có bậc nào mà bệnh nhân thật là người đầu tiên phát hiện lỗi.'),

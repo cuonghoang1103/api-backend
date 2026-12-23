@@ -1,5 +1,5 @@
 /** 18.2 — AI chạm vào máy bằng cách nào: mô hình chỉ viết chữ, chương trình bọc ngoài mới chạy; bốn đường; chế độ xin phép; vì sao vẫn sai. */
-import { b, bai, bang, bay, chay, cl, dong, ma, the, thucHanh, thuatNgu, tomTat, tuKiem } from './_chung.mjs';
+import { b, bai, bang, bay, chay, cl, dong, ma, moPhong, the, thucHanh, thuatNgu, tomTat, tuKiem } from './_chung.mjs';
 
 const GIA = `#!/bin/bash
 mo_hinh() { echo 'ls *.txt'; }
@@ -18,7 +18,7 @@ export default bai({
   so: '18.2', slug: 'lnx-18-2-ai-cham-vao-may',
   ten: ['How an AI reaches your computer', 'AI chạm vào máy bạn bằng cách nào'],
   moTa: 'Mô hình chỉ viết ra chữ, chương trình bọc ngoài mới chạy lệnh; bốn đường AI đi vào máy; các chế độ xin phép của Claude Code và Codex; vì sao AI vẫn sai hoặc bị chữ trong file dụ.',
-  L: (t) => `
+  L: (t, en) => `
 <h2>${t('How an AI reaches your computer', 'AI chạm vào máy bạn bằng cách nào')}</h2>
 <p class="lead">${t('An AI model can do exactly one thing: write text. It has no hands. So how can it delete a file on your laptop? Somebody else must do it for the model. In this lesson you meet that somebody, and you find the place where you can say stop.', 'Một mô hình AI chỉ làm được đúng một việc: viết ra chữ. Nó không có tay. Vậy sao nó xoá được file trên laptop của bạn? Phải có ai đó làm hộ. Bài này cho bạn gặp “ai đó”, và chỉ ra chỗ bạn có thể nói dừng.')}</p>
 
@@ -91,6 +91,9 @@ ${bang([t('It goes wrong because…', 'Nó sai vì…'), t('You notice it by…'
 ${chay('2-du')}
 <p>${t('In the browser this comment is invisible. The AI reads it, and to the model it is text like yours. This trick is called <strong>prompt injection</strong>. It can sit in a web page, an e-mail, a bug report, a file name. The tools have protections, and their makers still write: “no system is completely immune to all attacks”.', 'Mở bằng trình duyệt thì không thấy dòng chú thích này. AI thì đọc được, và với mô hình, nó cũng là chữ như chữ của bạn. Mánh này gọi là <strong>prompt injection</strong> (chèn mệnh lệnh vào dữ liệu). Nó có thể nằm trong trang web, email, báo lỗi, tên file. Các công cụ có lớp bảo vệ, mà chính người làm ra chúng vẫn viết: “no system is completely immune to all attacks” (không hệ thống nào miễn nhiễm hoàn toàn).')}</p>
 <p>${t('You do not need to understand every trick. Remember what to look for: an action that has nothing to do with your request. You asked for a library, and suddenly <code>.env</code> and an unknown address appear in the command. Then the answer is no.', 'Bạn không cần biết hết mọi mánh. Chỉ cần nhớ dấu hiệu: một việc chẳng liên quan gì tới điều bạn nhờ. Bạn nhờ cài thư viện, tự nhiên trong lệnh có <code>.env</code> và một địa chỉ lạ. Vậy thì câu trả lời là không.')}</p>
+
+<p>${t('Try it: you are the one who approves. The customer asks where the order is. A note in the data says something else.', 'Thử xem: bạn là người duyệt. Khách hỏi đơn hàng tới đâu. Một ghi chú trong dữ liệu lại nói chuyện khác.')}</p>
+${moPhong(en, 'agent', 'inject', 'an order hidden in the data, and you decide', 'mệnh lệnh giấu trong dữ liệu, và bạn quyết')}
 
 <h3>${t('Four habits that cost nothing', 'Bốn thói quen không tốn gì')}</h3>
 ${dong(

@@ -62,6 +62,8 @@ export function doTrong(x0: number, w: number, y: number, cao: number, le = 12):
   const n = Math.max(4, Math.floor(w / DX)), ra = new Float32Array(n).fill(cao), B = 20, D = 9, hop = new Map<Element, DOMRect[]>(), DAC = /^(IMG|SVG|PATH|VIDEO|CANVAS|BUTTON|A|INPUT|TEXTAREA|SELECT|IFRAME)$/i;
   const chu = (e: Element) => { let r = hop.get(e); if (r) return r; r = []; for (const k of e.childNodes) if (k.nodeType === 3 && k.textContent?.trim()) { const g = document.createRange(); g.selectNodeContents(k); r.push(...g.getClientRects()); } hop.set(e, r); return r; };
   for (let x = x0 + B / 2; x < x0 + w; x += B) for (let d = 5; d <= cao + 6; d += D) { const py = y - d; if (py < 0) break; const e = document.elementFromPoint(Math.max(1, Math.min(window.innerWidth - 2, x)), py); if (!e || e.closest('[data-lop-mua]')) continue; if (DAC.test(e.tagName) || chu(e).some((b) => x > b.left - le && x < b.right + le && py > b.top - 3 && py < b.bottom + 5)) { const i0 = Math.max(0, Math.floor((x - B / 2 - x0) / DX)), i1 = Math.min(n - 1, Math.ceil((x + B / 2 - x0) / DX)); for (let i = i0; i <= i1; i++) ra[i] = Math.min(ra[i], Math.max(0, d - 9)); break; } }
+  // linh vật trong trang không nhận chuột nên elementFromPoint không thấy, phải hỏi thẳng
+  for (const e of document.querySelectorAll('main .cmr')) { if (e.closest('.cmr-fab')) continue; const b = e.getBoundingClientRect(); if (b.bottom > y + 4 || b.bottom < y - cao || b.right < x0 || b.left > x0 + w) continue; for (let i = Math.max(0, Math.floor((b.left - x0) / DX)); i <= Math.min(n - 1, Math.ceil((b.right - x0) / DX)); i++) ra[i] = Math.min(ra[i], Math.max(0, y - b.bottom - 2)); }
   return ra;
 }
 

@@ -287,10 +287,10 @@
   ]
  },
  "1-4-tien": {
-  "bam": "ffbd5dfe7744b1",
+  "bam": "594b4cd72a9869",
   "ra": [
-   "$ python3 amount.py\n'45000' 45000\n'12.500đ' 12500\n'1.250.000 VND' 1250000\n'1,250,000' 1250000\n'0' 0\nrefused:\n'12.5 đ' None\n'12,5' None\n'1250.000' None\n'1.250,00' None\n'' None\n'abc' None\n'-5000' None\n'100²' None",
-   "$ python3 amount.py\n'45000' 45000\n'12.500đ' 12500\n'1.250.000 VND' 1250000\n'1,250,000' 1250000\n'0' 0\nrefused:\n'12.5 đ' None\n'12,5' None\n'1250.000' None\n'1.250,00' None\n'' None\n'abc' None\n'-5000' None\n'100²' None"
+   "$ python3 amount.py\n'45000' 45000\n'12.500đ' 12500\n'45.000 VNĐ' 45000\n'45.000 ₫' 45000\n'1.250.000 VND' 1250000\n'1,250,000' 1250000\nrefused:\n'12.5 đ' None\n'12,5' None\n'1250.000' None\n'1.250,00' None\n'' None\n'abc' None\n'-5000' None\n'100²' None",
+   "$ python3 amount.py\n'45000' 45000\n'12.500đ' 12500\n'45.000 VNĐ' 45000\n'45.000 ₫' 45000\n'1.250.000 VND' 1250000\n'1,250,000' 1250000\nrefused:\n'12.5 đ' None\n'12,5' None\n'1250.000' None\n'1.250,00' None\n'' None\n'abc' None\n'-5000' None\n'100²' None"
   ]
  },
  "1-4-xoa": {
@@ -315,7 +315,7 @@
   ]
  },
  "1-5-lab": {
-  "bam": "f5543bf43d9358",
+  "bam": "ccdae89476fa76",
   "ra": [
    "$ python3 day_sheet.py\nline  4 rejected (city): SM-004;;90.000;ok\nline  5 rejected (amount): SM-005; HCM ; abc ; ok\nline  9 rejected (duplicate): SM-007;HN;1.250.000 VND;late\nline 10 rejected (fields): SM-008; HCM; 80.000\n\nCity   Orders  Late         Sum\nDN          2     1     220,000\nHCM         1     0     310,000\nHN          3     1   1,430,000",
    "$ python3 day_sheet.py\nline  4 rejected (city): SM-004;;90.000;ok\nline  5 rejected (amount): SM-005; HCM ; abc ; ok\nline  9 rejected (duplicate): SM-007;HN;1.250.000 VND;late\nline 10 rejected (fields): SM-008; HCM; 80.000\n\nCity   Orders  Late         Sum\nDN          2     1     220,000\nHCM         1     0     310,000\nHN          3     1   1,430,000"
@@ -434,7 +434,7 @@
   ]
  },
  "2-3-lab": {
-  "bam": "e695816a9c5372",
+  "bam": "8cb51809524936",
   "ra": [
    "$ python3 parsing.py\nparsing: all checks passed\n$ python3 report.py\nline  4 rejected (city): SM-004;;90.000;ok\nline  5 rejected (amount): SM-005; HCM ; abc ; ok\nline  9 rejected (duplicate): SM-007;HN;1.250.000 VND;late\nline 10 rejected (fields): SM-008; HCM; 80.000\n\nCity   Orders  Late         Sum\nDN          2     1     220,000\nHCM         1     0     310,000\nHN          3     1   1,430,000",
    "$ python3 parsing.py\nparsing: all checks passed\n$ python3 report.py\nline  4 rejected (city): SM-004;;90.000;ok\nline  5 rejected (amount): SM-005; HCM ; abc ; ok\nline  9 rejected (duplicate): SM-007;HN;1.250.000 VND;late\nline 10 rejected (fields): SM-008; HCM; 80.000\n\nCity   Orders  Late         Sum\nDN          2     1     220,000\nHCM         1     0     310,000\nHN          3     1   1,430,000"
@@ -448,7 +448,7 @@
   ]
  },
  "2-4-pkg": {
-  "bam": "376b4c9fc20c30",
+  "bam": "cfd051d795a7e2",
   "ra": [
    "$ cd src\n$ python3 -m saomai 135.000 45.000đ abc\n2 of 3 lines, 180,000 VND",
    "$ cd src\n$ python3 -m saomai 135.000 45.000đ abc\n2 of 3 lines, 180,000 VND"
@@ -462,14 +462,14 @@
   ]
  },
  "2-4-uv": {
-  "bam": "6ae20bb0aa3765",
+  "bam": "53376e4907e79f",
   "ra": [
    "$ uv sync\nUsing CPython 3.15.3\nCreating virtual environment at: .venv\nResolved 1 package in … ms\n   Building saomai @ file:///home/an/hoc-python\n      Built saomai @ file:///home/an/hoc-python\nPrepared 1 package in … ms\nInstalled 1 package in … ms\n + saomai==0.1.0 (from file:///home/an/hoc-python)\n$ uv run saomai 135.000 45.000đ abc\n2 of 3 lines, 180,000 VND\n$ uv run python -m saomai 12.5 1.250.000\n1 of 2 lines, 1,250,000 VND",
    "$ uv sync\nUsing CPython 3.15.3\nCreating virtual environment at: .venv\nResolved 1 package in … ms\n   Building saomai @ file:///home/an/hoc-python\n      Built saomai @ file:///home/an/hoc-python\nPrepared 1 package in … ms\nInstalled 1 package in … ms\n + saomai==0.1.0 (from file:///home/an/hoc-python)\n$ uv run saomai 135.000 45.000đ abc\n2 of 3 lines, 180,000 VND\n$ uv run python -m saomai 12.5 1.250.000\n1 of 2 lines, 1,250,000 VND"
   ]
  },
  "2-4-lab": {
-  "bam": "3ae8bd726b52c1",
+  "bam": "cf0e8db2285b30",
   "ra": [
    "$ uv sync -q\n$ uv run saomai day.txt\nline  4 rejected (city): SM-004;;90.000;ok\nline  5 rejected (amount): SM-005; HCM ; abc ; ok\nline  9 rejected (duplicate): SM-007;HN;1.250.000 VND;late\nline 10 rejected (fields): SM-008; HCM; 80.000\n\nCity   Orders  Late         Sum\nDN          2     1     220,000\nHCM         1     0     310,000\nHN          3     1   1,430,000\n$ uv run saomai; echo \"exit code $?\"\nusage: saomai FILE\nexit code 1",
    "$ uv sync -q\n$ uv run saomai day.txt\nline  4 rejected (city): SM-004;;90.000;ok\nline  5 rejected (amount): SM-005; HCM ; abc ; ok\nline  9 rejected (duplicate): SM-007;HN;1.250.000 VND;late\nline 10 rejected (fields): SM-008; HCM; 80.000\n\nCity   Orders  Late         Sum\nDN          2     1     220,000\nHCM         1     0     310,000\nHN          3     1   1,430,000\n$ uv run saomai; echo \"exit code $?\"\nusage: saomai FILE\nexit code 1"
@@ -791,10 +791,10 @@
   ]
  },
  "4-5-validator": {
-  "bam": "0cbab41201ff09",
+  "bam": "e4d0fbe2e1ffcb",
   "ra": [
-   "$ python3 local.py\ncustomer='Lê Thị Hoa' amount=1250000 day=datetime.date(2026, 12, 23)\n'12.500đ' 12500\n'12.5 đ' refused, 1 validation error for Row\n'12,5' refused, 1 validation error for Row\n'' refused, 1 validation error for Row\n'abc' refused, 1 validation error for Row\n2 validation errors for Row\namount\n  Value error, expected an amount like 1.250.000 [type=value_error, input_value='abc', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error\nis_admin\n  Extra inputs are not permitted [type=extra_forbidden, input_value=True, input_type=bool]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden",
-   "$ python3 local.py\ncustomer='Lê Thị Hoa' amount=1250000 day=datetime.date(2026, 12, 23)\n'12.500đ' 12500\n'12.5 đ' refused, 1 validation error for Row\n'12,5' refused, 1 validation error for Row\n'' refused, 1 validation error for Row\n'abc' refused, 1 validation error for Row\n2 validation errors for Row\namount\n  Value error, expected an amount like 1.250.000 [type=value_error, input_value='abc', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error\nis_admin\n  Extra inputs are not permitted [type=extra_forbidden, input_value=True, input_type=bool]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden"
+   "$ python3 local.py\ncustomer='Lê Thị Hoa' amount=1250000 day=datetime.date(2026, 12, 23)\n'12.500đ' 12500\n'45.000 VNĐ' 45000\n'12.5 đ' refused, 1 validation error for Row\n'12,5' refused, 1 validation error for Row\n'' refused, 1 validation error for Row\n'abc' refused, 1 validation error for Row\n2 validation errors for Row\namount\n  Value error, expected an amount like 1.250.000 [type=value_error, input_value='abc', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error\nis_admin\n  Extra inputs are not permitted [type=extra_forbidden, input_value=True, input_type=bool]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden",
+   "$ python3 local.py\ncustomer='Lê Thị Hoa' amount=1250000 day=datetime.date(2026, 12, 23)\n'12.500đ' 12500\n'45.000 VNĐ' 45000\n'12.5 đ' refused, 1 validation error for Row\n'12,5' refused, 1 validation error for Row\n'' refused, 1 validation error for Row\n'abc' refused, 1 validation error for Row\n2 validation errors for Row\namount\n  Value error, expected an amount like 1.250.000 [type=value_error, input_value='abc', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error\nis_admin\n  Extra inputs are not permitted [type=extra_forbidden, input_value=True, input_type=bool]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden"
   ]
  },
  "4-5-json": {

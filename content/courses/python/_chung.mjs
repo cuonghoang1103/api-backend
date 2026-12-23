@@ -73,7 +73,7 @@ export function chay({ id, tep = {}, lenh, go, an = [], chiMa = false, win }) {
   const tach = (b) => gon(b).split('#---\n');
   const spec = { tep: Object.fromEntries(Object.entries(tep).map(([a, b]) => [a, tach(b).join('')])), lenh: [lenh].flat(), ...(go !== undefined ? { go } : {}) };
   const ra = ketQua('chay', id, spec);
-  KHOI.push({ id, tep: spec.tep, lenh: spec.lenh, win });
+  KHOI.push({ id, tep: spec.tep, lenh: spec.lenh, win, an });
   const kq = (n) => `<div class="out">${esc(ra[n]).trimEnd()}</div>${win ? `\n<p>Windows: ${[win].flat().map((x) => `<code>${esc(x)}</code>`).join(n ? ' rồi ' : ' then ')}</p>` : ''}`;
   return {
     ve: (n) => {

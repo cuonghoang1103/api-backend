@@ -673,6 +673,7 @@ except ValidationError as e:
 ` }, lenh: 'python3 order.py' }),
     ul(['Good text is **converted**: `"2.5"` becomes 2.5, `"2026-12-23"` a real date.', 'Chuỗi hợp lệ được **đổi kiểu**: `"2.5"` thành 2.5, `"2026-12-23"` thành ngày thật.'], ['Bad data is refused, and **all** problems come at once. That is worth gold for the person who has to correct an Excel file.', 'Dữ liệu sai bị từ chối, và **mọi** vấn đề được báo cùng lúc. Với người phải sửa tệp Excel thì điều này quý như vàng.'], ['`Literal["HN", "DN"]` allows exactly these values. `pattern` is a regular expression as in JavaScript: `^SM-`, then one or more digits, then the end (`$`). Lesson 5.6 covers them.', '`Literal["HN", "DN"]` chỉ cho đúng những giá trị này. `pattern` là biểu thức chính quy như trong JavaScript: `^SM-`, rồi một hay nhiều chữ số, rồi hết (`$`). Bài 5.6 nói kỹ.'], ['After this line the rest of the program may trust every field.', 'Qua dòng này rồi thì phần còn lại của chương trình được phép tin mọi trường.']),
     h('2. Teach it your local habits', '2. Dạy nó thói quen địa phương'),
+    p('Make a file `amounts.py` and copy only the function `amount_of` from Lesson 1.4 into it, without the test lines below it.', 'Tạo tệp `amounts.py` và chép vào đó chỉ hàm `amount_of` của Bài 1.4, không chép các dòng thử bên dưới.'),
     chay({ id: '4-5-validator', tep: { 'amounts.py': `
 ${DOC_TIEN}
 `, 'local.py': `
@@ -710,7 +711,7 @@ class Row(BaseModel):
 
 
 print(Row(customer="  Lê Thị Hoa ", amount="1.250.000 đ", day="23/12/2026"))
-for amount in ("12.500đ", "12.5 đ", "12,5", "", "abc"):
+for amount in ("12.500đ", "45.000 VNĐ", "12.5 đ", "12,5", "", "abc"):
     try:
         row = Row(customer="An", amount=amount, day="2026-12-23")
         print(repr(amount), row.amount)
@@ -721,7 +722,7 @@ try:
 except ValueError as e:
     print(e)
 ` }, an: ['amounts.py'], lenh: 'python3 local.py' }),
-    p('`amounts.py` holds the strict function `amount_of` from Lesson 1.4. A validator refuses a value by raising a `ValueError`; Pydantic catches it and adds the address. `mode="before"` runs before the conversion, so you can repair the notation. `extra="forbid"` refuses fields that nobody has asked for; without it they are silently dropped.', '`amounts.py` chứa hàm khắt khe `amount_of` của Bài 1.4. Validator từ chối bằng cách ném `ValueError`; Pydantic bắt lấy và thêm địa chỉ. `mode="before"` chạy trước bước đổi kiểu, nên bạn sửa được cách viết. `extra="forbid"` từ chối những trường không ai xin; thiếu nó thì chúng bị bỏ đi trong im lặng.'),
+    p('A validator refuses a value by raising a `ValueError`; Pydantic catches it and adds the address. `mode="before"` runs before the conversion, so you can repair the notation. `extra="forbid"` refuses fields that nobody has asked for; without it they are silently dropped.', 'Validator từ chối bằng cách ném `ValueError`; Pydantic bắt lấy và thêm địa chỉ. `mode="before"` chạy trước bước đổi kiểu, nên bạn sửa được cách viết. `extra="forbid"` từ chối những trường không ai xin; thiếu nó thì chúng bị bỏ đi trong im lặng.'),
     h('3. Nested data, JSON in and out', '3. Dữ liệu lồng nhau, JSON vào và ra'),
     chay({ id: '4-5-json', tep: { 'nested.py': `
 from pydantic import BaseModel, computed_field
@@ -826,7 +827,7 @@ print(bad)
 ` }, lenh: 'python3 contacts.py' })] },
   tu: [['validation', 'Checking whether data keep the rules.', 'Kiểm xem dữ liệu có đúng luật không.', 'kiểm tra hợp lệ'], ['BaseModel', 'The parent class of all Pydantic models.', 'Lớp cha của mọi model Pydantic.'], ['coercion', 'Automatic conversion into the wanted type.', 'Tự động đổi sang kiểu cần có.', 'ép kiểu tự động'], ['validator', 'Your own function that repairs or refuses a field.', 'Hàm của bạn để sửa hoặc từ chối một trường.'], ['serialisation', 'Turning objects into JSON or dicts.', 'Biến đối tượng thành JSON hoặc dict.', 'tuần tự hoá']],
   chot: [['Check once at the entrance, trust inside.', 'Kiểm một lần ở cửa vào, bên trong thì tin.'], ['All errors come at once, with their address.', 'Mọi lỗi được báo cùng lúc, kèm địa chỉ.'], ['`mode="before"` repairs local notations.', '`mode="before"` sửa cách viết địa phương.'], ['`extra="forbid"` and length limits against unwelcome input.', '`extra="forbid"` và giới hạn độ dài để chặn dữ liệu không mời.']],
-  lien: [[['Check the answer of a language model with Pydantic', 'Kiểm câu trả lời của mô hình ngôn ngữ bằng Pydantic'], ['The next step for AI programs, in LLM Apps.', 'Bước tiếp theo cho chương trình AI, ở khoá LLM Apps.'], '/courses/llm-apps/learn?lessonSlug=llm-9-2-pydantic-cho-llm'], [['FastAPI', 'FastAPI'], ['Models as the contract of a web API; this lesson stops where that course begins.', 'Model làm hợp đồng của một web API; bài này dừng ở chỗ khoá đó bắt đầu.'], '/courses/fastapi']],
+  lien: [[['Check the answer of a language model with Pydantic', 'Kiểm câu trả lời của mô hình ngôn ngữ bằng Pydantic'], ['The next step for AI programs, in LLM Apps.', 'Bước tiếp theo cho chương trình AI, ở khoá LLM Apps.'], '/courses/llm-apps/learn?lessonSlug=llm-9-2-pydantic-cho-llm']],
   nguon: [['Pydantic documentation', ['Models, fields, validators.', 'Model, field, validator.'], 'https://docs.pydantic.dev/latest/concepts/models/'], ['Conversion table', ['What becomes what, in both modes.', 'Kiểu nào đổi thành kiểu nào, ở cả hai chế độ.'], 'https://docs.pydantic.dev/latest/concepts/conversion_table/']],
 });
 

@@ -67,6 +67,11 @@ for (const b of BAI) {
   if (/^Lab/.test(b.ten[0])) { const h = khoa.sections.flatMap((s) => s.lessons).find((l) => l.slug === b.slug)?.content ?? ''; if (!/The output you must get|Check yourself/.test(h)) bao(b.slug, 'lab chưa có kết quả phải ra trong đề'); if (!/<th>Points<\/th>/.test(h)) bao(b.slug, 'lab thiếu thang điểm'); }
   if (b.lab && /lời giải/.test(b.lab.dat[1])) bao(b.slug, 'câu "đạt khi" bắt mở lời giải');
 }
+// khối nạp một tệp bị ẩn ⇒ bài phải nói cho người học biết tệp đó (cả hai thứ tiếng), không thì gõ theo là ModuleNotFoundError
+for (const x of KHOI) {
+  const bai = khoa.sections.flatMap((s) => s.lessons).find((l) => l.slug.startsWith(`py-${x.id.split('-').slice(0, 2).join('-')}-`));
+  for (const t of (x.an ?? []).filter((t) => t.endsWith('.py') && !t.endsWith('__init__.py'))) for (const [i, h] of bai.content.split('<div class="ml-vi">').entries()) if (!h.includes(`<code>${t}</code>`)) bao(x.id, `dùng tệp ẩn ${t} mà bản ${i ? 'VI' : 'EN'} không nhắc`);
+}
 console.log(`${KHOI.length} khối chạy · ${soan} bài đã soạn · ${cau} câu quiz · đúng là câu dài nhất ${dai} (${Math.round((100 * dai) / cau)}%) · vị trí ${vt} · ${links.size} liên kết`);
 if (process.argv.includes('--link')) for (const [u, bai] of links) {
   if (/^https?:/.test(u)) { const r = await fetch(u, { headers: { 'user-agent': 'Mozilla/5.0' }, redirect: 'follow' }).catch((e) => ({ status: e.message })); if (r.status !== 200) bao(bai, 'link', r.status, u); else if (u.includes('#')) { const t = await r.text(); if (!t.includes(`id="${decodeURIComponent(u.split('#')[1])}"`)) bao(bai, 'không thấy neo', u); } } else { const k = u.match(/^\/courses\/([^/?#]+)/)?.[1]; if (!k || !fs.existsSync(new URL(`../${k}.mjs`, thu))) { bao(bai, 'link trong', u); continue; } const b = u.match(/lessonSlug=([^&#]+)/)?.[1]; if (b && !fs.readdirSync(thu.pathname.replace(/python\/$/, k), { recursive: true, withFileTypes: false }).concat('').some((f) => { const d = `${thu.pathname.replace(/python\/$/, k)}/${f}`; return /\.mjs$/.test(f) && fs.readFileSync(d, 'utf8').includes(b); })) bao(bai, 'không thấy bài', u); }

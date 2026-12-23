@@ -2,7 +2,10 @@
 /** Đọc số tiền: chỉ nhận dạng rõ ràng, thứ mơ hồ trả None. */
 export const DOC_TIEN = `def amount_of(text):
     """⟦'1.250.000 đ' -> 1250000; None if it is not clearly an amount|||'1.250.000 đ' -> 1250000; không rõ là số tiền thì trả None⟧"""
-    text = text.lower().replace("vnd", "").replace("đ", "").strip()
+    text = text.lower()
+    for unit in ("vnđ", "vnd", "đ", "₫"):
+        text = text.replace(unit, "")
+    text = text.strip()
     if "." in text and "," in text:
         return None
     groups = text.replace(",", ".").split(".")

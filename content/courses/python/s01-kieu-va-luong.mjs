@@ -398,7 +398,8 @@ print(total)
 ${DOC_TIEN}
 
 
-for text in ("45000", "12.500đ", "1.250.000 VND", "1,250,000", "0"):
+good = ("45000", "12.500đ", "45.000 VNĐ", "45.000 ₫", "1.250.000 VND", "1,250,000")
+for text in good:
     print(repr(text), amount_of(text))
 print("refused:")
 for text in ("12.5 đ", "12,5", "1250.000", "1.250,00", "", "abc", "-5000", "100²"):

@@ -344,6 +344,7 @@ ${LY_DO}
 if __name__ == "__main__":
     assert amount_of("1.250.000 VND") == 1_250_000
     assert amount_of("12.500đ") == 12_500
+    assert amount_of("45.000 VNĐ") == 45_000
     assert amount_of("1,250,000") == 1_250_000
     assert amount_of("12.5 đ") is None
     assert amount_of("12,5") is None

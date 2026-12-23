@@ -30,23 +30,24 @@ Bối cảnh ví dụ xuyên suốt: công ty giao hàng giả tưởng "Sao Mai
 
 ## Khoá này dạy, khoá kia dạy
 
-Chủ máy dặn 23/12/2026: học chuyên sâu, dùng được thật, không lặp lại khoá đã có trên /courses. Kiến thức nền có khoá riêng thì nhắc một hai câu đủ dùng rồi đặt thẻ link (`lien:` trong `bai()`), dành chỗ cho thứ chỉ Python mới có. FastAPI, RAG, AI Agents, Data Engineering: chỉ dạy tới chỗ nối.
+Chủ máy dặn 23/12/2026: học chuyên sâu, dùng được thật, không lặp lại khoá đã có trên /courses. Kiến thức nền có khoá riêng thì nhắc một hai câu đủ dùng rồi đặt thẻ link (`lien:` trong `bai()`), dành chỗ cho thứ chỉ Python mới có. FastAPI, RAG, AI Agents, Data Engineering: chỉ dạy tới chỗ nối. Khoá FDE (`forward-deployed-engineer`, đang soạn) giữ phần làm việc với khách: khảo sát, phỏng vấn, phạm vi, dữ liệu của khách, tích hợp hệ thống khách, họp bàn giao; Python giữ phần viết mã.
+Không trỏ người học sang bài còn "Đang soạn": thứ cần ngay thì giữ một đoạn đủ dùng tại chỗ.
 
 | Chương | Khoá Python dạy | Khoá khác dạy (link, không dạy lại) |
 |---|---|---|
 | 0 | cài Python, venv, bản đồ JS sang Python, traceback đầu tiên | VS Code: `web-foundations` 1.2 · mã thoát trong shell: `linux-bash` 6.4 · traceback dài, ngoại lệ lồng nhau: `debug-co-phuong-phap` 2.4 |
 | 1 | int, float, Decimal, chuỗi Unicode, truthiness, `match`, vòng lặp kiểu Python | cú pháp lập trình cơ bản: người học đã có từ `web-foundations` Chương 4 |
 | 2 | tham số theo tên, `*`/`**`, mặc định dùng chung, import, package, cài bằng uv | npm và semver: `nodejs` Chương 4 |
-| 3 | dict, set, comprehension, generator, itertools | Big-O và bài thuật toán: `dsa-interview` |
+| 3 | dict, set, comprehension, generator, itertools | Big-O và bài thuật toán: `dsa-interview` · generator trong JS: `web-foundations` 15.3 |
 | 4 | dataclass, dunder, Protocol, Pydantic cho dữ liệu vào của script | thiết kế dễ test: `testing` 3.4 · Pydantic làm hợp đồng API, settings, response model: `fastapi` Chương 1, 2 · kiểm đầu ra LLM: `llm-apps` 9.2 |
-| 5 | `raise from`, nhóm ngoại lệ, `with` tự viết, pathlib, csv, openpyxl, dữ liệu bẩn tiếng Việt, module `logging`, zoneinfo, module `re` | đọc log, trường chung, log có cấu trúc: `log-tu-a-den-z` 10.8 · cú pháp regex: `ide-va-do-nghe-dev` Chương 4, `web-foundations` 11.5 · chất lượng dữ liệu của kho phân tích: `data-engineering` Chương 8 |
+| 5 | `raise from`, nhóm ngoại lệ, `with` tự viết, pathlib, csv, openpyxl, dữ liệu bẩn tiếng Việt, module `logging`, zoneinfo, module `re` | đọc log, trường chung, log có cấu trúc: `log-tu-a-den-z` 10.8 · cú pháp regex: `ide-va-do-nghe-dev` Chương 4, `web-foundations` 11.5 · chất lượng dữ liệu của kho phân tích: `data-engineering` Chương 8 (đang soạn, chưa link) · đối chiếu dữ liệu với khách: FDE Chương 3 |
 | 6 | uv, type hint, pyright, ruff, argparse và Typer, wheel, PyPI | semver, chuỗi cung ứng: `nodejs` 4.2, 4.3 · phát hành trong CI: `github-actions` Chương 14 |
 | 7 | pytest: fixture, parametrize, monkeypatch, tmp_path, MockTransport | thế nào là test tốt, stub/mock/fake, TDD, độ phủ: `testing` Chương 1, 3, 8, 10 |
-| 8 | httpx, retry viết bằng decorator, generator đi qua các trang, client sống được với API trục trặc | HTTP và mã trạng thái: `web-foundations` Chương 6 · lùi dần, idempotency, thiết kế phân trang phía máy chủ: `api-design` Chương 3, 5 · hạn mức của API AI: `llm-apps` 6.3 |
-| 9 | coroutine khác Promise, TaskGroup, Semaphore, GIL, luồng và tiến trình, đo bằng cProfile | event loop: `web-foundations` 5.1, `nodejs` 2.2 · gọi nhiều tool AI song song: `llm-apps` 9.3 |
-| 10 | numpy vừa đủ, pandas cho bảng văn phòng, merge có kiểm, sqlite3 và psycopg | numpy và pandas cho mô hình: `machine-learning` Chương 3, 4 · thống kê, EDA: `statistics-data-science` · SQL: `postgresql` · ETL, Airflow, dbt: `data-engineering` |
+| 8 | httpx, retry viết bằng decorator, generator đi qua các trang, client sống được với API trục trặc | HTTP và mã trạng thái: `web-foundations` Chương 6 · lùi dần, idempotency, thiết kế phân trang phía máy chủ: `api-design` Chương 3, 5 · hạn mức của API AI: `llm-apps` 6.3 · tích hợp hệ thống cũ của khách: FDE Chương 4 |
+| 9 | coroutine khác Promise, TaskGroup, Semaphore; 9.5 chọn và viết `concurrent.futures` cho việc văn phòng; 9.6 `timeit`, `tracemalloc`, đọc `cProfile` của script | GIL, threading, multiprocessing, asyncio có đo: `operating-systems-for-developers` 4.4 · profiler: `operating-systems-for-developers` 15.4 · event loop: `web-foundations` 5.1, `nodejs` 2.2 · gọi nhiều tool AI song song: `llm-apps` 9.3 |
+| 10 | numpy vừa đủ, pandas cho bảng văn phòng, giá trị thiếu trong Excel thật, merge có kiểm, sqlite3 và psycopg | numpy và pandas cho mô hình: `machine-learning` Chương 3, 4 (đang soạn, chưa link) · thống kê, EDA: `statistics-data-science` (đang soạn, chưa link) · SQL: `postgresql` · ETL, Airflow, dbt: `data-engineering` |
 | 11 | ráp CLI + httpx + asyncio + pandas thành một công cụ có test | làm API: `fastapi` |
-| 12 | quan sát việc, thu gom tệp, báo cáo Excel, chạy theo lịch, bàn giao | cú pháp cron và systemd timer: `linux-bash` 11.2 · cron nhiều máy, hàng đợi: `background-jobs` 4.1 · Actions theo lịch: `github-actions` |
+| 12 | việc làm tay thành bước và ca test, thu gom tệp, báo cáo Excel, chạy theo lịch, nhật ký và tự kiểm | phỏng vấn và quan sát người dùng: FDE Chương 1 · đào tạo, họp bàn giao, playbook: FDE Chương 10 · cú pháp cron và systemd timer: `linux-bash` 11.2 · cron nhiều máy, hàng đợi: `background-jobs` 4.1 · Actions theo lịch: `github-actions` |
 
 ## Yêu cầu của chủ máy nằm ở bài nào
 

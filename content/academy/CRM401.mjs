@@ -40,7 +40,7 @@ const taiLieu = doc('crm401-0-0-materials', 'Course materials & references|||Tà
 <li><a href="https://www.laurenceanthony.net/software/antconc/" target="_blank" rel="noopener">AntConc</a> — free concordance/corpus analysis tool, widely used in linguistics theses</li>
 <li><a href="https://www.mendeley.com/" target="_blank" rel="noopener">Mendeley</a> / <a href="https://www.zotero.org/" target="_blank" rel="noopener">Zotero</a> — free reference managers, auto-format APA citations</li>
 </ul>
-<div class="callout"><span class="badge">Lưu ý</span> Đây là nguồn để tự nghiên cứu thêm, không thay thế slide chính thức của FLM. Mọi ví dụ đề tài trong môn đều mang tính minh hoạ phương pháp, không phải đề tài bắt buộc phải làm.</div>`,
+<div class="callout"><span class="badge">Note</span> These are sources for your own research; they do not replace the official FLM slides. Every example topic in this course illustrates a method; none of them is a required topic.</div>`,
     `<span class="eyebrow">CRM401 · Tài liệu tham khảo</span>
 <h2>Tài liệu tham khảo</h2>
 <p class="lead">Môn này dựa trên ba nguồn tham khảo chính, được <strong>trích dẫn</strong>, không phát PDF. Dùng slide chính thức của FLM (flm.fpt.edu.vn) làm nguồn chính, và các đường dẫn dưới đây để đọc thêm.</p>

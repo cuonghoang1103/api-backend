@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/fde-11-2.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('fde-11-2', 'How data leaves a company', 'Dữ liệu rời công ty bằng đường nào', [
+  [1, 'How data leaves a company', 'Dữ liệu rời công ty bằng đường nào',
+    '<p>Wednesday, 3 February. Linh wants to show Hanh one strange draft and sends the file of the day to the chat. Wrong group. 51 messages of other shops. Three people have already written “?”. Nobody broke in, no password was lost. Most leaks look like this. The story is invented.</p>',
+    '<p>Thứ Tư, 3/2. Linh muốn cho chị Hạnh xem một câu nháp lạ, bạn ấy gửi tệp của cả ngày vào nhóm chat. Nhầm nhóm. 51 lời nhắn của các shop khác. Ba người đã nhắn “?”. Không ai đột nhập, không mật khẩu nào bị mất. Phần lớn những lần rò rỉ trông như vậy. Câu chuyện là đặt ra.</p>'],
+  [2, 'Water in the house', 'Nước trong nhà',
+    '<p>So we draw a map: where does the data of Co Trang lie today, who deletes it, and when? ⏸ Guess the number of places first.</p>',
+    '<p>Vậy ta vẽ một tấm bản đồ: hôm nay dữ liệu của Cò Trắng nằm ở những đâu, ai xoá, và bao giờ? ⏸ Hãy đoán số chỗ trước.</p>'],
+  [3, 'The map', 'Tấm bản đồ',
+    '<p>The columns: file, parcel codes, telephone numbers, who deletes it and when. CHƯA AI NHẬN means: nobody has taken it on. The database now gets read directly with the reading account, no copy. Two of the four are false alarms: numbers that look like telephone numbers. Write that down, so that nobody searches again.</p>',
+    '<p>Cotrang.db thì từ giờ đọc thẳng bằng tài khoản chỉ đọc, không giữ bản sao. Hai trong bốn dòng là báo nhầm: những dãy số trông như số điện thoại. Ghi lại, để khỏi ai tìm lần nữa.</p>'],
+  [4, 'The file on your own desktop', 'Tệp trên màn hình nền của bạn',
+    '<p>This row is the one worth talking about. Accounts are easy to list. Copies are not.</p>',
+    '<p>Dòng này mới đáng nói. Tài khoản thì dễ kể ra. Bản sao thì không.</p>'],
+  [5, 'Four ways out', 'Bốn con đường ra',
+    '<p>Not one of the four is a burglar.</p>',
+    '<p>Trong bốn đường, không đường nào là kẻ trộm.</p>'],
+  [6, 'The first hour', 'Giờ đầu tiên',
+    '<p>Linh is white in the face. The first sentence decides about the next leak: if she is shouted at now, nobody will tell you in summer.</p>',
+    '<p>Mặt Linh trắng bệch. Câu nói đầu tiên quyết định lần rò rỉ kế tiếp: giờ mà bạn ấy bị mắng thì tới hè có chuyện sẽ không ai báo cho bạn.</p>'],
+  [7, 'Do, and do not', 'Nên, và đừng',
+    '<p>As in lesson 8.8: no guilty person in the report.</p>',
+    '<p>Viết như bài 8.8: không có người có lỗi.</p>'],
+  [8, 'Trap: "it is only test data"', 'Bẫy: "dữ liệu test thôi mà"',
+    '<p>Often found: a class list with telephone numbers, the photo of an identity card, the CV of a friend.</p>',
+    '<p>Hay thấy: danh sách lớp có số điện thoại, ảnh căn cước của ai đó, CV của một người bạn.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next: 11.3, Vietnamese law on personal data.</p>',
+    '<p>Bài tiếp: 11.3, luật Việt Nam về dữ liệu cá nhân.</p>'],
+]);

@@ -39,15 +39,15 @@ const taiLieu = doc('imc301c-0-0-tai-lieu', '📚 Course materials & references|
 <h3>🛠️ Tools</h3>
 <ul>
 <li><a href="https://ads.google.com/" target="_blank" rel="noopener">Google Ads</a> &amp; <a href="https://trends.google.com/" target="_blank" rel="noopener">Google Trends</a> — search &amp; trend data</li>
-<li><a href="https://business.facebook.com/" target="_blank" rel="noopener">Meta Business Suite</a> — quản trị nội dung &amp; quảng cáo đa nền tảng</li>
-<li><a href="https://buffer.com/" target="_blank" rel="noopener">Buffer</a> / <a href="https://later.com/" target="_blank" rel="noopener">Later</a> — lịch nội dung đa kênh</li>
+<li><a href="https://business.facebook.com/" target="_blank" rel="noopener">Meta Business Suite</a> — manage content &amp; ads on several platforms</li>
+<li><a href="https://buffer.com/" target="_blank" rel="noopener">Buffer</a> / <a href="https://later.com/" target="_blank" rel="noopener">Later</a> — multi-channel content calendar</li>
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>
 <ol>
-<li><strong>Foundation / exam core</strong> — hành vi tiêu dùng số, chiến lược thông điệp, owned/earned/paid media.</li>
-<li><strong>Practice</strong> — dựng content calendar &amp; storytelling cho một brand giả định.</li>
-<li><strong>Go deeper</strong> — social/influencer, quảng cáo số &amp; programmatic, omnichannel journey.</li>
-<li><strong>Job-ready</strong> — đọc dashboard KPI, mô hình attribution, theo kịp xu hướng AI &amp; cookieless.</li>
+<li><strong>Foundation / exam core</strong> — digital consumer behaviour, message strategy, owned/earned/paid media.</li>
+<li><strong>Practice</strong> — build a content calendar &amp; storytelling for an imaginary brand.</li>
+<li><strong>Go deeper</strong> — social/influencer, digital &amp; programmatic advertising, the omnichannel journey.</li>
+<li><strong>Job-ready</strong> — read a KPI dashboard and attribution models, keep up with AI &amp; cookieless trends.</li>
 </ol></div>`,
     `<span class="eyebrow">IMC301c · Tài liệu</span>
 <h2>Trung tâm tài liệu tham khảo</h2>

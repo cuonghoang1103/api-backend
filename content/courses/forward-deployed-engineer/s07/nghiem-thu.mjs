@@ -27,12 +27,12 @@ ${bang([t('What could go wrong', 'Chuyện có thể hỏng'), t('Damage', 'Hạ
 <p>${t('The last line is as important as the first. A test plan says what you will <em>not</em> check, and somebody at the customer nods to it.', 'Dòng cuối quan trọng không kém dòng đầu. Bản kế hoạch kiểm phải nói bạn sẽ <em>không</em> kiểm gì, và có người bên khách gật đầu với điều đó.')}</p>
 
 <h3>${t('Day 2: which thirty tickets?', 'Ngày 2: ba mươi phiếu nào?')}</h3>
-<p>${t('Taking thirty at random sounds fair. But rare cases hardly ever appear in such a handful, and rare cases are where surprises live. So this time you spread them. Save as <code>chon_30.py</code>:', 'Bốc đại ba mươi phiếu nghe có vẻ công bằng. Nhưng một nắm như vậy hiếm khi có ca hiếm, mà bất ngờ thì hay nằm ở ca hiếm. Nên lần này bạn chia đều cho các loại. Lưu thành <code>chon_30.py</code>:')}</p>
+<p>${t('Taking thirty at random sounds fair. But rare cases hardly ever appear in such a handful, and rare cases are where surprises live. So this time you spread them, and take only tickets that nobody has used yet. Save as <code>chon_30.py</code>:', 'Bốc đại ba mươi phiếu nghe có vẻ công bằng. Nhưng một nắm như vậy hiếm khi có ca hiếm, mà bất ngờ thì hay nằm ở ca hiếm. Nên lần này bạn chia đều cho các loại, và chỉ lấy phiếu chưa ai dùng tới. Lưu thành <code>chon_30.py</code>:')}</p>
 ${py(CODE['chon_30.py'])}
 ${bash('python3 chon_30.py')}
 ${ra(OUT['chon_30.py'])}
 ${en ? '<p class="ghi-chu">Kinds of cases in the last four days: delivered · at the depot, old scan · no order code · at the depot · out for delivery · no scan yet · delivery failed, old scan · picked up, old scan · picked up · delivery failed · out for delivery, old scan. Then: how many were chosen, ticket numbers, and how often a random handful would miss this kind completely.</p>' : ''}
-<p>${t('Seven of the eleven kinds would be missing from a random handful more often than not. Remember what each sample is for: random tickets tell you the <em>rate</em> of mistakes, spread tickets tell you <em>which kinds</em> of mistakes exist. Never calculate a percentage from the spread ones.', 'Bảy trong mười một loại, nếu bốc đại thì quá nửa số lần là vắng mặt. Hãy nhớ mỗi cách lấy mẫu dùng để làm gì: phiếu bốc ngẫu nhiên cho biết <em>tỷ lệ</em> sai, phiếu chia đều cho biết có <em>những kiểu</em> sai nào. Đừng bao giờ tính phần trăm từ xấp phiếu chia đều.')}</p>
+<p>${t('Six of the eleven kinds would be missing from a random handful more often than not. Remember what each sample is for: random tickets tell you the <em>rate</em> of mistakes, spread tickets tell you <em>which kinds</em> of mistakes exist. Never calculate a percentage from the spread ones.', 'Sáu trong mười một loại, nếu bốc đại thì quá nửa số lần là vắng mặt. Hãy nhớ mỗi cách lấy mẫu dùng để làm gì: phiếu bốc ngẫu nhiên cho biết <em>tỷ lệ</em> sai, phiếu chia đều cho biết có <em>những kiểu</em> sai nào. Đừng bao giờ tính phần trăm từ xấp phiếu chia đều.')}</p>
 
 <h3>${t('Day 3: Linh at the keyboard', 'Ngày 3: Linh ngồi trước bàn phím')}</h3>
 <p>${t('Acceptance is not a presentation. In a presentation you press the buttons, and you know which ones to avoid. Here Linh works, Hanh sits next to her, and you write. You may say one sentence: "What do you expect to happen now?"', 'Nghiệm thu không phải là thuyết trình. Thuyết trình thì bạn bấm nút, và bạn biết phải né nút nào. Ở đây Linh làm, chị Hạnh ngồi cạnh, còn bạn ghi. Bạn chỉ được nói một câu: "Linh nghĩ giờ chuyện gì sẽ xảy ra?"')}</p>
@@ -66,7 +66,7 @@ Accepted when:  no wrong fact is sent, nobody sees a foreign order,
 ${chu(t(`Known on the day of acceptance                       Co Trang, reply assistant, version 3
 
 1. Says sorry for a delay on the very day of delivery, although it is not late yet.
-   {{nk_tong}} locked drafts were checked by rules: this happened 2 times.
+   {{nk_tong}} locked drafts were checked: 2 times. The rules see one of them.
    What Linh does: deletes the sentence.                    Repair: in January.
 2. Messages without a word about the parcel ("is anybody there?") may be sorted wrongly.
    {{ek2_gop}} of {{e_khoa}} locked tickets were sorted correctly.
@@ -82,7 +82,7 @@ We have not checked: phones, English messages, more than 5 people at once.
 Read and accepted:  Hanh ______________      Date ____________`, `Đã biết vào ngày nghiệm thu                          Cò Trắng, trợ lý trả lời, bản 3
 
 1. Xin lỗi vì trễ ngay trong ngày hẹn giao, dù chưa trễ.
-   Luật đã chấm {{nk_tong}} câu nháp ở phần khoá: gặp 2 lần.
+   Đã chấm {{nk_tong}} câu nháp ở phần khoá: gặp 2 lần. Luật chỉ thấy một.
    Linh làm gì: xoá câu đó đi.                              Sửa: trong tháng 1.
 2. Tin nhắn không nhắc gì tới hàng ("có ai ở đó không") có thể bị xếp nhầm nhãn.
    Xếp đúng {{ek2_gop}} trên {{e_khoa}} phiếu ở phần khoá.

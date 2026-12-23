@@ -1,6 +1,5 @@
-import random, sqlite3
+import csv, random, sqlite3
 from collections import defaultdict
-from bo_mau import doc
 from su_that import cua_phieu
 
 def loai_ca(so):
@@ -14,7 +13,8 @@ def loai_ca(so):
 def chon(tong=30, tu='2026-11-25'):
     """Chia đều cho các loại ca, thay vì bốc ngẫu nhiên: loại hiếm cũng phải có mặt."""
     con = sqlite3.connect('file:cotrang.db?mode=ro', uri=True)
-    da_xem = {so for so, *_ in doc('sua')}
+    with open('bo-mau.csv', encoding='utf-8-sig') as f:
+        da_xem = {int(r['id']) for r in csv.DictReader(f)}      # cả phần sửa lẫn phần khoá
     nhom = defaultdict(list)
     for (so,) in con.execute('SELECT id FROM tickets WHERE opened_at >= ? ORDER BY id', (tu,)):
         if so not in da_xem:

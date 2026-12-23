@@ -7,7 +7,7 @@ from thong_ke import khoang, pt
 def cham(cau, st, luc, hua_som=False):
     """Chấm bằng luật: rẻ, lần nào cũng như nhau, nói được sai ở đâu. Trả về danh sách lỗi."""
     loi = [x for x in kiem(cau, st) if not x.startswith('VIỆC')]
-    if re.search(r'\btrễ|chậm (?!trả lời)|hẹn lại nhiều|hẹn giao nhiều', cau) and luc[:10] <= st['hen']:
+    if re.search(r'\btrễ|hẹn lại nhiều', cau) and luc[:10] <= st['hen']:
         loi.append('nhận là trễ, trong khi chưa quá ngày hẹn')
     if st['quet_cuoi'] and not st['con_moi'] and not re.search(r'(gọi|liên hệ)( với)? tài xế', cau):
         loi.append('lượt quét đã cũ mà không nói sẽ gọi tài xế')

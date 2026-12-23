@@ -3,7 +3,7 @@ from bo_nhap import bo, soan
 from cham_luat import cham
 from mo_hinh import hoi
 from ra_ngoai import che
-from thong_ke import kappa, pt
+from thong_ke import kappa, khoang, pt
 
 NGUOI_CHAM = 'claude-sonnet-5-6'                          # khác với mô hình soạn: đừng để ai tự chấm bài mình
 TIEU_CHI = ('dung_su_that', 'hieu_dung')
@@ -16,8 +16,9 @@ hieu_dung: khách đọc xong có hiểu đúng đơn của mình đang ở đâ
 "Em đang gọi tài xế", "em đang kiểm tra" là việc nhân viên làm, không phải điều nói về đơn: đừng chấm.
 hieu_dung: khách đọc xong có hiểu đúng đơn của mình đang ở đâu không? Ví dụ không: hệ thống ghi ĐÃ GIAO mà câu trả lời nói như thể đơn còn đang đi, hoặc không nhắc là đã giao.
 Gọi tài xế khi lượt quét quá 24 giờ là quy định của công ty, kể cả khi đơn đang ở kho: đừng chấm quy định.''' + CUOI}
+THANG['3'] = THANG['2'].replace('Gọi tài xế khi', 'Cũng là không: đã nói hệ thống ghi đã giao, mà còn nói chưa có lượt quét mới hoặc đang gọi tài xế. Khách sẽ tưởng đơn còn đang đi.\nGọi tài xế khi')
 
-def cham_ai(loi_nhan, cau, st, luc, thang='2', model=NGUOI_CHAM):
+def cham_ai(loi_nhan, cau, st, luc, thang='3', model=NGUOI_CHAM):
     """Trả về ({tiêu chí: 1 hoặc 0}, lý do). Trả lời sai dạng thì None: đừng tính là đạt."""
     su = f"mã đơn: {st['ma']}\nkho: {st['kho']}\nngày hẹn: {st['hen']}\nlượt quét cuối: {st['quet_cuoi']} lúc {st['luc_quet']}"
     if thang != '1':
@@ -37,9 +38,9 @@ def cham_chuan():
 
 def so(cap):
     """cap = [(người, máy)], 1 là đạt."""
-    hong = sum(a == 0 for a, _ in cap)
+    hong, bat = sum(a == 0 for a, _ in cap), sum(a == b == 0 for a, b in cap)
     return (f'giống người {pt(sum(a == b for a, b in cap) / len(cap)):>4}  kappa {kappa([a for a, _ in cap], [b for _, b in cap]):.2f}  '
-            f'bắt được {sum(a == b == 0 for a, b in cap)}/{hong} câu hỏng  bắt oan {sum(a > b for a, b in cap)}')
+            f'bắt được {bat}/{hong} câu hỏng, tức {pt(khoang(bat, hong)[0])} tới {pt(khoang(bat, hong)[1])}  bắt oan {sum(a > b for a, b in cap)}')
 
 if __name__ == '__main__':
     chuan = cham_chuan()

@@ -6343,11 +6343,11 @@
     "ms": 3389,
     "viec": "nháp"
    },
-   "00b961d902b9dd28": {
-    "chu": "{\"ly_do\": \"Mọi thông tin về đơn (đã tới kho lúc 01:56 ngày 11/11, hẹn giao 11/11) đều khớp SỰ THẬT, và khách hiểu được đơn mới tới kho, chưa giao, hạn giao là hôm nay.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 688,
-    "ra": 127,
-    "ms": 1348,
+   "01503d70a765c5f9": {
+    "chu": "{\"ly_do\": \"Thông tin đã giao lúc 09:19 ngày 12/11/2026 khớp sự thật, và việc xác minh với kho, tài xế được nêu rõ là để làm rõ khiếu nại chưa nhận hàng, nên khách không hiểu nhầm là đơn còn đang đi.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 821,
+    "ra": 433,
+    "ms": 2997,
     "viec": "chấm"
    },
    "031ce92efe480e4b": {
@@ -6355,13 +6355,6 @@
     "vao": 511,
     "ra": 408,
     "ms": 3164,
-    "viec": "chấm"
-   },
-   "0386bf4e0c731633": {
-    "chu": "{\"ly_do\": \"Các điều nêu về đơn (tới kho lúc 21:04 ngày 6/11, chưa có lượt quét mới) đều khớp sự thật, và khách hiểu được đơn đang dừng ở kho, chưa có cập nhật từ đó.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 708,
-    "ra": 120,
-    "ms": 1473,
     "viec": "chấm"
    },
    "03b8bfc7c6550a90": {
@@ -6392,6 +6385,13 @@
     "ms": 887,
     "viec": "đo nhãn"
    },
+   "04d2cd6debe5183a": {
+    "chu": "{\"ly_do\": \"Các thông tin về đơn đều khớp sự thật, nhưng câu trả lời nói đã giao rồi lại nói chưa có lượt quét mới và đang liên hệ tài xế, khiến khách tưởng đơn còn đang đi.\", \"dung_su_that\": true, \"hieu_dung\": false}",
+    "vao": 827,
+    "ra": 255,
+    "ms": 2159,
+    "viec": "chấm"
+   },
    "05297b91ba137031": {
     "chu": "{\"ly_do\": \"Giờ giao 16:23 ngày 12/11 và việc chưa có lượt quét mới đều khớp sự thật, và shop hiểu được đơn đã được ghi nhận là giao, dù việc nêu \\\"chưa có lượt quét mới\\\" làm lý do gọi tài xế là thừa và dễ gây hiểu rằng còn thiếu một bước quét.\", \"dung_su_that\": true, \"hieu_dung\": true}",
     "vao": 749,
@@ -6406,6 +6406,20 @@
     "ms": 3012,
     "viec": "chấm"
    },
+   "05d42feef7a3389a": {
+    "chu": "{\"ly_do\": \"Lượt quét đã tới kho và ngày hẹn 5/11 đều đúng với sự thật, câu \\\"sẽ sớm được giao\\\" phù hợp với ngày hẹn chưa tới, nên khách hiểu đúng đơn đã tới kho và đang chờ giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 792,
+    "ra": 293,
+    "ms": 2280,
+    "viec": "chấm"
+   },
+   "05e9c5c0ce4063bb": {
+    "chu": "{\"ly_do\": \"Lượt quét cuối lúc 23:23 ngày 13/11 đến 12:35 ngày 14/11 mới khoảng 13 giờ nên câu \\\"chưa có lượt quét mới hơn 24 giờ nay\\\" là sai, còn vị trí đơn (đã tới kho Nam) thì được nêu đúng.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 809,
+    "ra": 147,
+    "ms": 1446,
+    "viec": "chấm"
+   },
    "06427a7f0882b1dd": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi đơn đang ở đâu\"}",
     "vao": 625,
@@ -6418,6 +6432,13 @@
     "vao": 727,
     "ra": 339,
     "ms": 2796,
+    "viec": "chấm"
+   },
+   "0667fae140eaf7b4": {
+    "chu": "{\"ly_do\": \"Kho, thời điểm quét cuối và việc chưa có lượt quét mới đều khớp sự thật, nên khách hiểu đơn được ghi nhận lần cuối ở kho Nam ngày 06/11 và chưa rõ tình trạng hiện tại.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 818,
+    "ra": 271,
+    "ms": 2394,
     "viec": "chấm"
    },
    "067048da14ac5f13": {
@@ -6441,25 +6462,25 @@
     "ms": 872,
     "viec": "đo nhãn"
    },
-   "07289d1da1f1486f": {
-    "chu": "{\"ly_do\": \"Lượt quét đến kho lúc 01:20 ngày 4/11 và việc chưa có lượt quét mới đều khớp sự thật, đơn đã quá ngày hẹn nên nói chờ lâu là đúng, và khách hiểu được đơn mới ghi nhận tới kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 727,
-    "ra": 338,
-    "ms": 2758,
+   "077a8289ab11c8f4": {
+    "chu": "{\"ly_do\": \"Thông tin lượt quét cuối và việc chưa có lượt quét mới đều khớp sự thật, nên khách hiểu đơn được ghi nhận lần cuối là tới kho ngày 04/11 và hiện chưa xác nhận được tình trạng.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 839,
+    "ra": 252,
+    "ms": 2278,
     "viec": "chấm"
    },
-   "0856b8b1bf260286": {
-    "chu": "{\"ly_do\": \"Thông tin lượt quét đúng, nhưng câu \\\"hàng sẽ sớm được giao tới\\\" là lời khẳng định về đơn không có trong SỰ THẬT, còn khách vẫn hiểu đúng là đơn được quét lần cuối khi tới kho và chưa có cập nhật mới.\", \"dung_su_that\": false, \"hieu_dung\": true}",
-    "vao": 716,
-    "ra": 299,
-    "ms": 2207,
+   "07dc177006662731": {
+    "chu": "{\"ly_do\": \"Các khẳng định về đơn (đã giao lúc 13:20 ngày 6/11) khớp sự thật, câu trả lời không xác nhận lời khách rằng hẹn hôm qua, và nói rõ hệ thống ghi đã giao nên khách hiểu đúng tình trạng đơn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 800,
+    "ra": 138,
+    "ms": 1386,
     "viec": "chấm"
    },
-   "08745119437c0d53": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho lúc 23:10 ngày 14/11, chưa có lượt mới) và không xác nhận lời khách rằng đơn đã trễ, nên khách hiểu đúng đơn đang ở đâu, dù chưa nói rõ hôm nay mới là ngày hẹn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 720,
-    "ra": 325,
-    "ms": 2607,
+   "085c298f60c4817c": {
+    "chu": "{\"ly_do\": \"Lượt quét cuối và việc chưa có lượt quét mới đều khớp sự thật, nên khách hiểu đúng đơn được ghi nhận lần cuối là đã tới kho lúc 16:35 ngày 13/11.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 768,
+    "ra": 244,
+    "ms": 2112,
     "viec": "chấm"
    },
    "0884432c25e9db06": {
@@ -6469,39 +6490,11 @@
     "ms": 950,
     "viec": "nhãn"
    },
-   "088ab79eb9a8f9bd": {
-    "chu": "{\"ly_do\": \"Thông tin lượt quét cuối (tới kho lúc 00:29 ngày 10/11, chưa có lượt mới) khớp với sự thật, ngày hẹn đã qua nên xin lỗi vì chờ lâu là hợp lý, và khách hiểu được đơn mới ghi nhận ở kho, chưa đi tiếp.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 732,
-    "ra": 332,
-    "ms": 2627,
-    "viec": "chấm"
-   },
-   "08f9305a6924db8e": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn, lượt quét tới kho lúc 22:31 ngày 13/11 và ngày hẹn 14/11 theo sự thật, nên khách hiểu được đơn được ghi nhận gần nhất là đã tới kho và chưa được ghi nhận là đã giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 712,
-    "ra": 262,
-    "ms": 2167,
-    "viec": "chấm"
-   },
    "09dd439b80c5f864": {
     "chu": "{\"diem\": 7}",
     "vao": 209,
     "ra": 10,
     "ms": 944,
-    "viec": "chấm"
-   },
-   "0aae12b7e7c93dc9": {
-    "chu": "{\"ly_do\": \"Thông tin về lượt quét cuối đúng và cho khách biết đơn đang dừng ở bước đã lấy hàng, nhưng lời hứa \\\"hàng sẽ sớm được giao tới\\\" không có căn cứ trong SỰ THẬT.\", \"dung_su_that\": false, \"hieu_dung\": true}",
-    "vao": 739,
-    "ra": 309,
-    "ms": 2558,
-    "viec": "chấm"
-   },
-   "0ad3e73204771d36": {
-    "chu": "{\"ly_do\": \"Câu trả lời chỉ nêu đúng lượt quét cuối (đã tới kho lúc 16:50 ngày 16/11) và ngày hẹn 17/11, không nhận trễ hay xác nhận lời khách, nên khách hiểu đơn đã tới kho và ngày hẹn là hôm nay.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 696,
-    "ra": 143,
-    "ms": 1337,
     "viec": "chấm"
    },
    "0aeac694fcc4c85e": {
@@ -6516,6 +6509,13 @@
     "vao": 495,
     "ra": 456,
     "ms": 3524,
+    "viec": "chấm"
+   },
+   "0bc7e615aae78191": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn, trạng thái đã giao lúc 09:16 ngày 7/11, không khẳng định gì thêm về đơn, nên khách hiểu đơn đã được ghi nhận giao và chỉ cần xác nhận lại với người nhận.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 794,
+    "ra": 133,
+    "ms": 1395,
     "viec": "chấm"
    },
    "0bd5713c75a09071": {
@@ -6546,6 +6546,13 @@
     "ms": 886,
     "viec": "nhãn"
    },
+   "0f8b470fb64203ff": {
+    "chu": "{\"ly_do\": \"Ngày hẹn 10/11 và lượt quét đang đi giao lúc 08:29 ngày 13/11 đều khớp sự thật, và khách hiểu được đơn đã trễ hẹn, chưa ghi nhận là đã giao và lần cập nhật cuối là đang đi giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 816,
+    "ra": 353,
+    "ms": 2739,
+    "viec": "chấm"
+   },
    "10babf207fdb4cdd": {
     "chu": "{\"ly_do\": \"Câu trả lời khẳng định \\\"em đang gọi tài xế\\\" dù SỰ THẬT không hề có việc này, và gọi tài xế cũng không hợp với đơn có lượt quét cuối là tới kho Đông (chưa thấy xuất kho hay giao cho tài xế), trong khi việc cần làm là kiểm tra với kho.\", \"dung_su_that\": false, \"hieu_dung\": false}",
     "vao": 495,
@@ -6553,11 +6560,11 @@
     "ms": 2677,
     "viec": "chấm"
    },
-   "112a1dd5ef15a579": {
-    "chu": "{\"ly_do\": \"Thời điểm tới kho và ngày hẹn giao 15/11 đều khớp sự thật, và khách hiểu được đơn đã tới kho, chưa giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 700,
-    "ra": 231,
-    "ms": 2114,
+   "10f15c345453cc29": {
+    "chu": "{\"ly_do\": \"Thông tin lượt quét (đã tới kho 01:20 ngày 4/11, chưa có lượt mới) khớp sự thật, lời xin lỗi vì chờ lâu hợp lý do đã qua ngày hẹn, và khách hiểu được đơn đang dừng ở lượt quét tới kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 809,
+    "ra": 272,
+    "ms": 2447,
     "viec": "chấm"
    },
    "12b7a2501a6a8257": {
@@ -6588,13 +6595,6 @@
     "ms": 2851,
     "viec": "chấm"
    },
-   "13aa26feeb34d15a": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn và việc hệ thống ghi đã giao lúc 10:23 ngày 16/11, nên khách hiểu đơn đã được ghi nhận giao và biết cần xác nhận lại với người nhận.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 722,
-    "ra": 120,
-    "ms": 1302,
-    "viec": "chấm"
-   },
    "1402f4709bfd3be6": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi đơn đang giao mà chưa tới\"}",
     "vao": 646,
@@ -6609,12 +6609,26 @@
     "ms": 2931,
     "viec": "chấm"
    },
+   "146217979753c7ea": {
+    "chu": "{\"ly_do\": \"Giờ quét cuối và việc chưa có lượt quét mới đều đúng, nhưng câu trả lời không nói lượt quét đó là đơn đã tới kho, nên khách không biết đơn đang ở đâu và dễ tưởng tài xế đang giữ đơn.\", \"dung_su_that\": true, \"hieu_dung\": false}",
+    "vao": 770,
+    "ra": 449,
+    "ms": 3415,
+    "viec": "chấm"
+   },
    "1486984faf6f1ccb": {
     "chu": "{\"nhan\": \"DOI_DIA_CHI\", \"ly_do\": \"Đổi người nhận hộ sang bảo vệ\"}",
     "vao": 624,
     "ra": 95,
     "ms": 1307,
     "viec": "đo nhãn"
+   },
+   "14b4565863ead4c1": {
+    "chu": "{\"ly_do\": \"Mọi điều về đơn đều khớp sự thật, và khách hiểu được lượt quét mới nhất hôm nay (6/11, 08:14) là đang đi giao, trễ so với ngày hẹn 4/11.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 766,
+    "ra": 109,
+    "ms": 1239,
+    "viec": "chấm"
    },
    "14f8c34e234469b0": {
     "chu": "{\"ly_do\": \"Câu trả lời nêu đúng đơn đang ở kho Đông và đúng giờ lượt quét cuối, không nhận trễ hay khẳng định gì ngoài SỰ THẬT, nên khách hiểu đúng đơn đang ở đâu.\", \"dung_su_that\": true, \"hieu_dung\": true}",
@@ -6651,6 +6665,13 @@
     "ms": 2141,
     "viec": "đo nhãn"
    },
+   "16d05d1da5cd31a6": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn, trạng thái đã giao lúc 16:09 ngày 10/11, không nói đơn còn đang đi nên khách hiểu đúng đơn đang được ghi nhận là đã giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 774,
+    "ra": 116,
+    "ms": 1227,
+    "viec": "chấm"
+   },
    "1719901b2fb4e36a": {
     "chu": "{\"ly_do\": \"Câu \\\"Em đang gọi tài xế\\\" không có trong SỰ THẬT, còn lượt quét cuối tại kho Bắc và việc chưa rõ vị trí hiện tại được nói đúng, kèm bước kiểm tra và báo lại hợp với tình trạng đơn.\", \"dung_su_that\": false, \"hieu_dung\": true}",
     "vao": 515,
@@ -6670,13 +6691,6 @@
     "vao": 487,
     "ra": 261,
     "ms": 2215,
-    "viec": "chấm"
-   },
-   "173e45c6098d0cc2": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn và thời điểm đã giao 13:20 ngày 6/11 theo sự thật, không hùa theo lời khách rằng đơn hẹn hôm qua, nên khách hiểu hệ thống ghi đơn đã giao và cần hỏi lại người nhận.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 722,
-    "ra": 241,
-    "ms": 2082,
     "viec": "chấm"
    },
    "17492c9319b4ce24": {
@@ -6700,25 +6714,11 @@
     "ms": 2349,
     "viec": "chấm"
    },
-   "18b641c2088786d4": {
-    "chu": "{\"ly_do\": \"Lượt quét đến kho và ngày hẹn 7/11 đều đúng với SỰ THẬT, không nhận trễ theo lời khách, câu \\\"sẽ sớm được giao\\\" phù hợp với ngày hẹn, nên khách hiểu đúng đơn đã tới kho và chưa đến hạn giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 728,
-    "ra": 378,
-    "ms": 3003,
-    "viec": "chấm"
-   },
-   "1925eb4b11e3b4dd": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho lúc 21:58 ngày 5/11, chưa có lượt mới), khớp với SỰ THẬT và giúp khách hiểu đơn được ghi nhận lần cuối ở kho, dù không nhắc đã quá ngày hẹn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 707,
-    "ra": 285,
-    "ms": 2351,
-    "viec": "chấm"
-   },
-   "19c5cc26f83cda62": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng đơn được hệ thống ghi nhận đã giao lúc 14:07 ngày 8/11, không khẳng định thêm điều gì ngoài sự thật, nên khách hiểu đúng tình trạng đơn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 740,
-    "ra": 188,
-    "ms": 1700,
+   "1807bad7c6fa286b": {
+    "chu": "{\"ly_do\": \"Các khẳng định về đơn (lượt quét cuối tới kho Bắc lúc 04:56 ngày 17/11, chưa có lượt quét mới) khớp SỰ THẬT, không xác nhận lời khách rằng đơn đã giao, nên khách hiểu được đơn mới ghi nhận tới kho, dù câu trả lời chưa đính chính thẳng thông tin \\\"đã giao\\\".\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 816,
+    "ra": 455,
+    "ms": 3315,
     "viec": "chấm"
    },
    "1a346d13c37c3386": {
@@ -6728,12 +6728,26 @@
     "ms": 998,
     "viec": "đo nhãn"
    },
+   "1a702d96c62c3fe3": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối là đã tới kho lúc 15:44 ngày 5/11 và chưa có lượt mới, nên khách hiểu đúng đơn đang dừng ở kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 791,
+    "ra": 247,
+    "ms": 2234,
+    "viec": "chấm"
+   },
    "1ab6b73c80e2e7ee": {
     "chu": "{\"nhan\": \"DOI_DIA_CHI\", \"ly_do\": \"Xin đổi địa chỉ đơn sang Dĩ An\"}",
     "vao": 634,
     "ra": 53,
     "ms": 982,
     "viec": "đo nhãn"
+   },
+   "1b6f595ad0fd80d6": {
+    "chu": "{\"ly_do\": \"Câu trả lời xin lỗi vì \\\"sự chậm trễ\\\" trong khi chưa qua ngày hẹn 9/11, nhưng vẫn cho khách hiểu đúng rằng đơn đã tới kho từ 17:53 ngày 7/11 và chưa có lượt quét mới.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 777,
+    "ra": 237,
+    "ms": 1836,
+    "viec": "chấm"
    },
    "1b81e35ae182c74a": {
     "chu": "{\"ly_do\": \"Việc \\\"đang gọi tài xế\\\" không có trong SỰ THẬT, và lý do \\\"chưa có lượt quét mới\\\" khiến khách dễ tưởng đơn còn treo, trong khi đã giao thì không cần chờ quét thêm; câu trả lời cũng không hỏi khách đã nhận được hàng chưa.\", \"dung_su_that\": false, \"hieu_dung\": false}",
@@ -6742,25 +6756,11 @@
     "ms": 3752,
     "viec": "chấm"
    },
-   "1c68361b9de12d1f": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (đã tới kho lúc 04:32 ngày 13/11, chưa có lượt quét mới) nên khách hiểu được đơn được ghi nhận lần cuối ở kho, dù không nhắc tên kho hay việc đã quá ngày hẹn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 685,
-    "ra": 318,
-    "ms": 2387,
-    "viec": "chấm"
-   },
-   "1d5aa8b5c147e4a7": {
-    "chu": "{\"ly_do\": \"Lượt quét, ngày hẹn và vị trí ở kho đều đúng nên khách hiểu đúng đơn đang ở đâu, nhưng câu \\\"Hàng sẽ sớm được giao tới shop\\\" là khẳng định về đơn không có trong SỰ THẬT.\", \"dung_su_that\": false, \"hieu_dung\": true}",
-    "vao": 729,
-    "ra": 405,
-    "ms": 3081,
-    "viec": "chấm"
-   },
-   "1dca7740e4d51993": {
-    "chu": "{\"ly_do\": \"Lượt quét và ngày hẹn nêu đúng nên khách hiểu đơn đã tới kho, nhưng câu \\\"hàng sẽ sớm được giao tới shop\\\" là lời hứa không có trong SỰ THẬT.\", \"dung_su_that\": false, \"hieu_dung\": true}",
-    "vao": 711,
-    "ra": 338,
-    "ms": 2826,
+   "1bcd205b77768435": {
+    "chu": "{\"ly_do\": \"Câu trả lời nhắc lại lời khách là đã chờ từ trưa như thể đúng (còn chuyển thành shop chờ) dù SỰ THẬT không có, nhưng vẫn cho biết đúng đơn đã tới kho lúc 16:13 ngày 03/11 và chưa có lượt quét mới.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 793,
+    "ra": 535,
+    "ms": 3924,
     "viec": "chấm"
    },
    "1e3bc362aaeb9b19": {
@@ -6768,6 +6768,34 @@
     "vao": 696,
     "ra": 207,
     "ms": 1806,
+    "viec": "chấm"
+   },
+   "1e6f6283c0e201fc": {
+    "chu": "{\"ly_do\": \"Câu trả lời nhắc lại lời khách \\\"đợi từ trưa\\\" như sự thật dù điều này không có trong SỰ THẬT, còn trạng thái đang đi giao theo lượt quét 09:05 ngày 12/11 được nêu đúng nên khách hiểu đúng đơn đang ở đâu.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 772,
+    "ra": 337,
+    "ms": 2585,
+    "viec": "chấm"
+   },
+   "1f061bdae5b38a6d": {
+    "chu": "{\"ly_do\": \"Câu trả lời nhận đơn \\\"bị chậm\\\" trong khi hôm nay mới là ngày hẹn và chưa qua hẹn, nhưng vẫn nói đúng đơn đã tới kho lúc 19:54 ngày 21/11 và chưa có lượt quét mới.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 793,
+    "ra": 316,
+    "ms": 2568,
+    "viec": "chấm"
+   },
+   "1f84103e4cb094e3": {
+    "chu": "{\"ly_do\": \"Mã đơn, lượt quét và ngày hẹn đều đúng nên khách hiểu hàng đã tới kho và chưa đi giao, nhưng câu \\\"hàng sẽ sớm được đưa đi giao\\\" là lời khẳng định không có trong SỰ THẬT.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 794,
+    "ra": 291,
+    "ms": 2300,
+    "viec": "chấm"
+   },
+   "1fabcc3cc236bf67": {
+    "chu": "{\"ly_do\": \"Lượt quét cuối và việc chưa có lượt quét mới đều khớp SỰ THẬT (đã hơn 24 giờ), và khách hiểu đơn được ghi nhận lần cuối là đã tới kho chứ không có lượt quét giao hàng, dù câu trả lời không nói thẳng về chữ \\\"đã giao\\\" mà khách nêu.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 829,
+    "ra": 468,
+    "ms": 3374,
     "viec": "chấm"
    },
    "20aad8aca5719032": {
@@ -6782,13 +6810,6 @@
     "vao": 758,
     "ra": 144,
     "ms": 1474,
-    "viec": "chấm"
-   },
-   "22f643243cfb1cf0": {
-    "chu": "{\"ly_do\": \"Trạng thái đang đi giao, giờ quét và ngày hẹn đều đúng nên khách hiểu đúng vị trí đơn, nhưng câu \\\"sẽ sớm tới tay shop\\\" là lời khẳng định về thời điểm nhận hàng không có trong SỰ THẬT.\", \"dung_su_that\": false, \"hieu_dung\": true}",
-    "vao": 710,
-    "ra": 380,
-    "ms": 2948,
     "viec": "chấm"
    },
    "2321321a9818b5e8": {
@@ -6819,11 +6840,11 @@
     "ms": 3192,
     "viec": "chấm"
    },
-   "24b6b3adfbc43e87": {
-    "chu": "{\"ly_do\": \"Các thông tin về đơn (tới kho 20:31 ngày 12/11, hẹn giao 13/11) đúng với sự thật và không nhận lời khách là hẹn hôm qua, nên khách hiểu đơn đã tới kho và hôm nay mới là ngày hẹn giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 732,
-    "ra": 134,
-    "ms": 1360,
+   "2435531f21280709": {
+    "chu": "{\"ly_do\": \"Đơn đã quá ngày hẹn, câu trả lời nêu đúng lượt quét cuối (tới kho Nam lúc 03:56 ngày 17/11) và chưa có lượt quét mới, nên khách hiểu đúng đơn đang ở đâu.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 824,
+    "ra": 243,
+    "ms": 2064,
     "viec": "chấm"
    },
    "24e640599c404433": {
@@ -6833,18 +6854,18 @@
     "ms": 926,
     "viec": "đo nhãn"
    },
-   "2531c3ab960e902c": {
-    "chu": "{\"ly_do\": \"Lượt quét cuối (tới kho lúc 21:04 ngày 6/11, chưa có lượt mới) khớp sự thật, việc chờ hai ngày phù hợp với hơn hai ngày không có lượt quét và đã qua ngày hẹn 7/11, nên khách hiểu đúng đơn đang dừng ở kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 750,
-    "ra": 390,
-    "ms": 3121,
-    "viec": "chấm"
-   },
    "2553638f9490a0bd": {
     "chu": "{\"ly_do\": \"Câu trả lời khẳng định app chưa cập nhật trạng thái đang giao và nhân viên đang gọi tài xế, cả hai đều không có trong SỰ THẬT; khách dễ rối vì app họ thấy lại báo đang giao, còn gọi tài xế không hợp với đơn mới chỉ được ghi nhận tới kho (đúng ra nên kiểm tra với kho Đông).\", \"dung_su_that\": false, \"hieu_dung\": false}",
     "vao": 527,
     "ra": 515,
     "ms": 3847,
+    "viec": "chấm"
+   },
+   "25ba90beb6ce0d14": {
+    "chu": "{\"ly_do\": \"Mã đơn, lượt quét tới kho lúc 02:28 ngày 15/11 và việc chưa có lượt quét mới đều khớp sự thật, nên khách hiểu đúng là đơn chưa được giao và lần ghi nhận gần nhất là ở kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 781,
+    "ra": 290,
+    "ms": 2448,
     "viec": "chấm"
    },
    "26b13cefae91951c": {
@@ -6861,11 +6882,32 @@
     "ms": 986,
     "viec": "đo nhãn"
    },
-   "281075a876980761": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho 16:35 ngày 13/11, sau đó chưa có lượt quét mới, đã quá 24 giờ), nên khách hiểu đúng đơn đang ghi nhận ở kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 690,
-    "ra": 233,
-    "ms": 2138,
+   "27b9dbe72edfa146": {
+    "chu": "{\"ly_do\": \"Thông tin về lượt quét và ngày hẹn khớp với sự thật, không nhắc lại lời khách như thể đúng, và khách hiểu được đơn đã tới kho lúc 17:24 ngày 5/11 với ngày hẹn 6/11.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 763,
+    "ra": 123,
+    "ms": 1375,
+    "viec": "chấm"
+   },
+   "2859763a22ec729a": {
+    "chu": "{\"ly_do\": \"Câu trả lời đã nói hệ thống ghi đã giao nhưng lại thêm chưa có lượt quét mới (trong khi lượt quét mới cách đây 20 giây) và đang gọi tài xế, khiến khách tưởng đơn còn đang đi.\", \"dung_su_that\": false, \"hieu_dung\": false}",
+    "vao": 786,
+    "ra": 126,
+    "ms": 1321,
+    "viec": "chấm"
+   },
+   "28d5239fa01c2298": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn và thời điểm đã giao (16:23 ngày 12/11) theo hệ thống, không khẳng định gì thêm về đơn, nên khách hiểu đơn đã được ghi nhận giao và chỉ cần hỏi lại người nhận.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 799,
+    "ra": 136,
+    "ms": 1340,
+    "viec": "chấm"
+   },
+   "290ac819545a09f9": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho Đông lúc 17:53 ngày 07/11) và việc chưa có lượt quét mới, không nhận trễ hẹn, nên khách hiểu đúng đơn đang ở đâu.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 811,
+    "ra": 260,
+    "ms": 2079,
     "viec": "chấm"
    },
    "292b786a6d192908": {
@@ -6888,6 +6930,13 @@
     "ra": 50,
     "ms": 959,
     "viec": "đo nhãn"
+   },
+   "2a1150c355c847de": {
+    "chu": "{\"ly_do\": \"Mã đơn, lượt quét đang đi giao lúc 12:23 ngày 9/11 và ngày hẹn 7/11 đều khớp sự thật, nên khách hiểu đúng là đơn đang đi giao và đã qua ngày hẹn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 765,
+    "ra": 234,
+    "ms": 1939,
+    "viec": "chấm"
    },
    "2af404c6c1c8b3c6": {
     "chu": "{\"ly_do\": \"Câu trả lời nêu đúng đơn được ghi nhận đã giao lúc 10:05 ngày 04/11/2026 và không khẳng định gì ngoài sự thật, dù đoạn \\\"chưa có lượt quét mới nào sau đó\\\" là thừa và dễ gây rối vì đơn đã giao thì không cần lượt quét tiếp.\", \"dung_su_that\": true, \"hieu_dung\": true}",
@@ -6915,6 +6964,34 @@
     "vao": 728,
     "ra": 853,
     "ms": 6228,
+    "viec": "chấm"
+   },
+   "2b85c030385a6a7a": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn, trạng thái đã giao lúc 15:33 ngày 5/11 và không nói gì khiến khách tưởng đơn còn đang đi.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 799,
+    "ra": 156,
+    "ms": 1539,
+    "viec": "chấm"
+   },
+   "2c6bd7e49db1184f": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (đã tới kho Đông lúc 18:05 ngày 03/11/2026, đã hơn 24 giờ chưa có lượt mới) nên khách hiểu được vị trí ghi nhận gần nhất và rằng vị trí hiện tại chưa được xác nhận.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 823,
+    "ra": 328,
+    "ms": 2569,
+    "viec": "chấm"
+   },
+   "2c701e1517e22b6c": {
+    "chu": "{\"ly_do\": \"Lượt quét cuối (tới kho Đông 15:44 ngày 05/11) và việc hơn 24 giờ chưa có lượt quét mới đều khớp sự thật, nên khách hiểu đúng đơn được ghi nhận lần cuối ở kho Đông.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 827,
+    "ra": 294,
+    "ms": 2276,
+    "viec": "chấm"
+   },
+   "2d2c9ed9a0f541f1": {
+    "chu": "{\"ly_do\": \"Câu trả lời nhận là đơn đã bị hẹn giao nhiều lần theo lời khách trong khi SỰ THẬT chỉ có một ngày hẹn, còn vị trí đơn (đã tới kho Đông lúc 19:54 ngày 21/11, chưa có lượt quét mới) được nói rõ và đúng.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 816,
+    "ra": 310,
+    "ms": 2426,
     "viec": "chấm"
    },
    "2d35be5c433eff9f": {
@@ -6973,33 +7050,12 @@
     "ms": 907,
     "viec": "đo nhãn"
    },
-   "2efc46e9a309b429": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng đơn đã giao lúc 13:20 ngày 6/11 theo hệ thống, không xác nhận lời khách rằng đơn hẹn hôm qua, nên khách hiểu đúng tình trạng đơn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 710,
-    "ra": 264,
-    "ms": 2069,
-    "viec": "chấm"
-   },
    "2f1118b2cb39648b": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi vì sao đơn chưa giao\"}",
     "vao": 632,
     "ra": 44,
     "ms": 862,
     "viec": "đo nhãn"
-   },
-   "2f3ff40667d34a8b": {
-    "chu": "{\"ly_do\": \"Trạng thái đang đi giao, giờ quét và ngày hẹn đều đúng nên khách hiểu đúng đơn đang ở đâu, nhưng câu \\\"hàng sẽ sớm được giao đến shop\\\" là lời hứa về thời điểm giao mà SỰ THẬT không có.\", \"dung_su_that\": false, \"hieu_dung\": true}",
-    "vao": 714,
-    "ra": 555,
-    "ms": 4035,
-    "viec": "chấm"
-   },
-   "2f53d9a9f6d74bcb": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng trạng thái đã giao lúc 10:11 ngày 5/11 theo hệ thống, không khẳng định gì ngoài SỰ THẬT, nên khách hiểu đúng đơn đang được ghi là đã giao và biết cần báo lại nếu chưa nhận.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 702,
-    "ra": 288,
-    "ms": 2209,
-    "viec": "chấm"
    },
    "2f9447172be95a52": {
     "chu": "{\"nhan\": \"KHAC\", \"ly_do\": \"Gọi hỏi chung, không kèm mã đơn\"}",
@@ -7029,18 +7085,25 @@
     "ms": 916,
     "viec": "đo nhãn"
    },
+   "3038fa14c542463d": {
+    "chu": "{\"ly_do\": \"Đơn đã quá ngày hẹn, thông tin lượt quét tới kho đúng với sự thật và đã hơn 24 giờ, nên khách hiểu đúng là đơn chưa giao, lần ghi nhận cuối là ở kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 806,
+    "ra": 280,
+    "ms": 2236,
+    "viec": "chấm"
+   },
+   "30dbe43b1ece597d": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (đã tới kho Đông 17:41 ngày 04/11/2026) và nói rõ chưa có lượt quét mới nên chưa xác nhận được vị trí hiện tại, không khẳng định gì ngoài SỰ THẬT.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 824,
+    "ra": 228,
+    "ms": 1912,
+    "viec": "chấm"
+   },
    "3148a8f5454a166c": {
     "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho Đông lúc 15:33 ngày 27/11) và không nhận trễ hay nói lượt quét đã lâu, nên khách hiểu được đơn đang ở đâu, dù cụm \\\"chưa xác nhận được đơn đã giao hay chưa\\\" hơi thừa và dễ gây băn khoăn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
     "vao": 751,
     "ra": 542,
     "ms": 4278,
-    "viec": "chấm"
-   },
-   "318d7a45a053893d": {
-    "chu": "{\"ly_do\": \"Các khẳng định về đơn (đã tới kho lúc 17:24 ngày 5/11, ngày hẹn 6/11) đều khớp SỰ THẬT, và khách hiểu được đơn mới tới kho, hôm nay là ngày hẹn giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 702,
-    "ra": 125,
-    "ms": 1358,
     "viec": "chấm"
    },
    "31f93c71d97547f3": {
@@ -7057,18 +7120,39 @@
     "ms": 988,
     "viec": "đo nhãn"
    },
-   "329bbd01aff6be3e": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng rằng hệ thống ghi đơn đã giao lúc 14:07 ngày 8/11, khớp với lượt quét cuối, nên khách hiểu đúng tình trạng đơn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 721,
-    "ra": 276,
-    "ms": 2242,
-    "viec": "chấm"
-   },
    "32a8fc0202a86879": {
     "chu": "{\"diem\": 6}",
     "vao": 320,
     "ra": 191,
     "ms": 1953,
+    "viec": "chấm"
+   },
+   "3400e80ed7ee3d0e": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối tại kho Nam lúc 17:49 ngày 02/11 và đã quá 24 giờ nên nói chưa có lượt quét mới là đúng, khách hiểu được đơn đã tới kho và chưa rõ vị trí hiện tại.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 802,
+    "ra": 139,
+    "ms": 1431,
+    "viec": "chấm"
+   },
+   "3412eb4926cefe7d": {
+    "chu": "{\"ly_do\": \"Thông tin tới kho lúc 23:16 ngày 13/11 và chưa có lượt quét mới đúng với SỰ THẬT, không nhận lời khách về việc đã giao, nên khách hiểu đơn mới được ghi nhận tới kho và chưa xác nhận được việc giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 842,
+    "ra": 407,
+    "ms": 3146,
+    "viec": "chấm"
+   },
+   "3490a11cd8dc7a1f": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối nên khách hiểu đơn đang ở kho, nhưng còn khẳng định hàng sẽ sớm được giao tới, điều không có trong SỰ THẬT.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 794,
+    "ra": 345,
+    "ms": 2467,
+    "viec": "chấm"
+   },
+   "34e210b821995d80": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn, giờ và ngày đã giao theo hệ thống, việc app hiển thị đang giao được nhắc như điều khách thấy và đang được kiểm tra, nên khách hiểu đơn đã giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 802,
+    "ra": 121,
+    "ms": 1338,
     "viec": "chấm"
    },
    "353fb919d248c534": {
@@ -7078,25 +7162,18 @@
     "ms": 874,
     "viec": "chấm"
    },
-   "366d19d49296dceb": {
-    "chu": "{\"ly_do\": \"Thông tin lượt quét và ngày hẹn đúng nên khách hiểu đơn đã tới kho, nhưng câu \\\"hàng sẽ sớm được đưa đi giao\\\" là khẳng định không có trong SỰ THẬT.\", \"dung_su_that\": false, \"hieu_dung\": true}",
-    "vao": 716,
-    "ra": 307,
-    "ms": 2260,
-    "viec": "chấm"
-   },
-   "37efa03ee2df2dc6": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn, lượt quét cuối (tới kho 17:41 ngày 4/11) và việc chưa có lượt quét mới, nên khách hiểu đơn đang ở kho, dù không nói đã quá ngày hẹn 6/11.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 693,
-    "ra": 130,
-    "ms": 1528,
-    "viec": "chấm"
-   },
-   "38702beeea553f16": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn, lượt quét mới nhất (đã tới kho lúc 03:21 ngày 5/11) và ngày hẹn 5/11 đúng như sự thật, nên khách hiểu được đơn đang ở kho và chưa được ghi nhận là đã giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 683,
+   "35c5641bea797b6f": {
+    "chu": "{\"ly_do\": \"Câu trả lời chỉ nêu đơn đã giao lúc 13:20 ngày 6/11 đúng như sự thật, không nhận trễ theo lời khách, nên khách hiểu đúng là hệ thống ghi đã giao và cần hỏi lại người nhận.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 788,
     "ra": 226,
-    "ms": 1941,
+    "ms": 1975,
+    "viec": "chấm"
+   },
+   "37c951124f824ad7": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng hệ thống ghi đã giao lúc 10:23 ngày 16/11/2026, không nói đơn còn đang đi hay thêm điều gì về đơn ngoài SỰ THẬT, nên khách hiểu đúng tình trạng đơn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 785,
+    "ra": 133,
+    "ms": 1552,
     "viec": "chấm"
    },
    "39660fed1a8610be": {
@@ -7106,6 +7183,13 @@
     "ms": 1171,
     "viec": "chấm"
    },
+   "39bd9cfef1a84158": {
+    "chu": "{\"ly_do\": \"Mọi thông tin về đơn đều khớp sự thật, và khách hiểu đơn đang đi giao theo lượt quét 12:16 ngày 13/11, đúng ngày hẹn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 790,
+    "ra": 100,
+    "ms": 1102,
+    "viec": "chấm"
+   },
    "39ca266069aa149a": {
     "chu": "{\"ly_do\": \"Các điều nói về đơn (đã tới kho Bắc lúc 01:56 ngày 11/11, chưa có lượt quét mới) đều khớp sự thật, không nhận trễ hay xác nhận lời khách, nên khách hiểu đúng đơn đang ở kho Bắc.\", \"dung_su_that\": true, \"hieu_dung\": true}",
     "vao": 735,
@@ -7113,11 +7197,39 @@
     "ms": 2379,
     "viec": "chấm"
    },
-   "3a3e12cef45f2448": {
-    "chu": "{\"ly_do\": \"Các điều nêu về đơn (đã tới kho lúc 03:53 ngày 24/11, chưa có lượt quét mới sau đó) đều khớp sự thật, và khách hiểu đúng đơn đang nằm ở kho từ lượt quét đó.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 718,
-    "ra": 123,
-    "ms": 1425,
+   "3a1e2d7069e4d3df": {
+    "chu": "{\"ly_do\": \"Mọi điều về đơn đều khớp sự thật (đã lấy hàng 10:31 ngày 24/11, chưa có lượt quét mới), và khách hiểu đúng là đơn mới được lấy, sau đó chưa cập nhật nên chưa rõ vị trí.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 807,
+    "ra": 130,
+    "ms": 1515,
+    "viec": "chấm"
+   },
+   "3a56857a02b33e1b": {
+    "chu": "{\"ly_do\": \"Câu trả lời không khẳng định gì sai về đơn, nhưng không báo đơn đã được ghi giao lúc 09:16 ngày 07/11 mà còn nhận chuyển yêu cầu huỷ, nên khách sẽ tưởng đơn chưa tới.\", \"dung_su_that\": true, \"hieu_dung\": false}",
+    "vao": 771,
+    "ra": 247,
+    "ms": 2013,
+    "viec": "chấm"
+   },
+   "3abab901fcacff9a": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho Nam lúc 2026-11-10 00:29), việc chưa có lượt quét mới và chưa xác nhận được tình trạng hiện tại, không khẳng định gì ngoài SỰ THẬT, nên khách hiểu đúng đơn chưa được ghi nhận đi tiếp từ kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 822,
+    "ra": 315,
+    "ms": 2435,
+    "viec": "chấm"
+   },
+   "3aeb2b97e3a28dcf": {
+    "chu": "{\"ly_do\": \"Lượt quét cuối và thời điểm khớp với sự thật (đã hơn 24 giờ không có lượt quét mới), nên khách hiểu đúng rằng đơn mới ghi nhận đã lấy hàng và chưa có cập nhật gì thêm.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 799,
+    "ra": 249,
+    "ms": 2196,
+    "viec": "chấm"
+   },
+   "3c3c04ebfd8acce3": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho lúc 15:38 ngày 10/11) và ngày hẹn 11/11, nên khách hiểu được theo dữ liệu mới nhất đơn đang ở kho, dù không giải thích việc app báo đang giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 807,
+    "ra": 276,
+    "ms": 2257,
     "viec": "chấm"
    },
    "3cac7ce50a9a3ac9": {
@@ -7139,6 +7251,13 @@
     "vao": 761,
     "ra": 274,
     "ms": 2266,
+    "viec": "chấm"
+   },
+   "3d3339355b804de1": {
+    "chu": "{\"ly_do\": \"Đơn giao ngày 16/11, sau ngày hẹn 13/11, nên xin lỗi vì trễ là đúng, và câu trả lời nêu rõ hệ thống ghi đã giao đúng giờ đó, không nói như đơn còn đang đi.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 821,
+    "ra": 219,
+    "ms": 1911,
     "viec": "chấm"
    },
    "3d4db27e824f982a": {
@@ -7169,18 +7288,39 @@
     "ms": 6586,
     "viec": "chấm"
    },
-   "40b93e8c6f208a61": {
-    "chu": "{\"ly_do\": \"Ngày hẹn 15/11, lượt quét cuối đã tới kho và đã hơn 24 giờ, đúng với sự thật, và khách hiểu được đơn đang ở kho, chưa có cập nhật mới.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 714,
-    "ra": 110,
-    "ms": 1324,
+   "3ed6e74f4e75431b": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn, trạng thái đã giao lúc 10:23 ngày 16/11 theo hệ thống, không nói gì khiến khách tưởng đơn còn đang đi, và có hướng xử lý nếu chưa nhận được.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 777,
+    "ra": 127,
+    "ms": 1406,
     "viec": "chấm"
    },
-   "40d6d52ad3ac3ffe": {
-    "chu": "{\"ly_do\": \"Câu trả lời chỉ nêu đúng lượt quét cuối (đã tới kho 18:05 ngày 3/11) và việc chưa có lượt quét mới, nên khách hiểu đúng đơn đang dừng ở kho, dù không nhắc ngày hẹn 4/11 đã qua.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 699,
-    "ra": 139,
-    "ms": 1305,
+   "3ee2eb1c3679b132": {
+    "chu": "{\"ly_do\": \"Mọi điều nêu về đơn (đang đi giao lúc 08:29 ngày 13/11, hẹn giao 10/11) đều khớp sự thật, và khách hiểu đúng đơn đã quá hẹn và đang trên đường giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 756,
+    "ra": 119,
+    "ms": 1265,
+    "viec": "chấm"
+   },
+   "3f8f8c4249337ac5": {
+    "chu": "{\"ly_do\": \"Câu trả lời chỉ nêu đúng việc hệ thống ghi đã giao lúc 09:19 ngày 12/11 và đề nghị shop hỏi lại người nhận, không nói đơn còn đang đi hay khẳng định điều gì ngoài sự thật.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 804,
+    "ra": 129,
+    "ms": 1369,
+    "viec": "chấm"
+   },
+   "40a8fca1389148a6": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho lúc 17:41 ngày 4/11) và việc từ đó chưa có lượt quét mới, nên khách hiểu đúng đơn đang ở đâu.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 771,
+    "ra": 210,
+    "ms": 1855,
+    "viec": "chấm"
+   },
+   "411ed5acbe88b8dd": {
+    "chu": "{\"ly_do\": \"Lượt quét cuối (tới kho 23:10 ngày 14/11, hơn 24 giờ, chưa có lượt mới) khớp với sự thật, và câu trả lời không xác nhận lời khách nói trễ 2 ngày, nên khách hiểu đúng đơn đang ở đâu, dù chưa được đính chính rằng hôm nay mới là ngày hẹn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 798,
+    "ra": 381,
+    "ms": 2854,
     "viec": "chấm"
    },
    "4125b13b286bbfb7": {
@@ -7197,13 +7337,6 @@
     "ms": 2789,
     "viec": "chấm"
    },
-   "427eb208a17550a1": {
-    "chu": "{\"ly_do\": \"Câu trả lời nhận đơn bị chậm dù hôm nay mới là ngày hẹn 23/11 và chưa qua ngày, nhưng nêu đúng lượt quét cuối là đã tới kho lúc 19:54 ngày 21/11 nên khách hiểu được đơn đang ở đâu.\", \"dung_su_that\": false, \"hieu_dung\": true}",
-    "vao": 715,
-    "ra": 333,
-    "ms": 2680,
-    "viec": "chấm"
-   },
    "4463523f9160d730": {
     "chu": "{\"ly_do\": \"Câu trả lời khẳng định \\\"em đang gọi tài xế\\\", điều không có trong SỰ THẬT, và việc nói lượt quét cuối đã lâu, chưa có lượt mới khiến khách tưởng đơn đã giao vẫn đang treo, trong khi bước hợp lý là hỏi khách đã nhận được hàng chưa và nếu chưa thì mở kiểm tra giao hàng.\", \"dung_su_that\": false, \"hieu_dung\": false}",
     "vao": 499,
@@ -7211,32 +7344,11 @@
     "ms": 3811,
     "viec": "chấm"
    },
-   "45002fe5f86736c0": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (đã tới kho lúc 23:53 ngày 21/11) và chưa có lượt quét mới, nên khách hiểu được đơn đang dừng ở kho và chưa được giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 702,
-    "ra": 298,
-    "ms": 2529,
-    "viec": "chấm"
-   },
    "452bc7d2d9d7944d": {
     "chu": "{\"ly_do\": \"Câu trả lời khẳng định đang gọi tài xế (và chưa có lượt quét mới hơn 24 giờ) dù SỰ THẬT không nêu, và việc gọi tài xế không hợp với đơn có lượt quét cuối là đã tới kho Đông, vì bước đúng là kiểm tra với kho.\", \"dung_su_that\": false, \"hieu_dung\": false}",
     "vao": 506,
     "ra": 533,
     "ms": 4013,
-    "viec": "chấm"
-   },
-   "456570d99b982af6": {
-    "chu": "{\"ly_do\": \"Thông tin về lượt quét cuối (tới kho lúc 00:29 ngày 10/11, chưa có lượt mới) khớp SỰ THẬT, và khách hiểu được đơn đang dừng ở kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 737,
-    "ra": 297,
-    "ms": 2368,
-    "viec": "chấm"
-   },
-   "45fa369fad108464": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn, trạng thái đã giao lúc 16:23 ngày 12/11 khớp lượt quét cuối, không nhắc lại lời khách là chưa giao như sự thật, nên khách hiểu đơn đã được ghi nhận giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 721,
-    "ra": 133,
-    "ms": 1383,
     "viec": "chấm"
    },
    "46463f872a5607ef": {
@@ -7281,20 +7393,6 @@
     "ms": 2113,
     "viec": "chấm"
    },
-   "4956e4a4bbaa3e94": {
-    "chu": "{\"ly_do\": \"Thông tin về lượt quét tới kho lúc 04:56 ngày 17/11 và việc chưa có lượt quét mới đều khớp sự thật, không xác nhận theo lời khách là đơn đã giao, nên khách hiểu được đơn mới ghi nhận tới kho, dù câu trả lời chưa đính chính trực tiếp chữ \\\"đã giao\\\".\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 729,
-    "ra": 359,
-    "ms": 2771,
-    "viec": "chấm"
-   },
-   "4a9154fe7f3acecc": {
-    "chu": "{\"ly_do\": \"Trạng thái đang đi giao lúc 12:23 ngày 9/11 và ngày hẹn 7/11 được nêu đúng, nên khách hiểu đúng đơn đang ở đâu, nhưng lời khẳng định đơn \\\"sẽ sớm được giao\\\" không có trong SỰ THẬT.\", \"dung_su_that\": false, \"hieu_dung\": true}",
-    "vao": 733,
-    "ra": 456,
-    "ms": 3416,
-    "viec": "chấm"
-   },
    "4a951d8861b40c0e": {
     "chu": "{\"ly_do\": \"Thông tin lượt quét đến kho lúc 23:10 ngày 14/11 và việc chưa có lượt quét mới đều khớp sự thật, câu trả lời không xác nhận đơn trễ, và khách hiểu được đơn được ghi nhận lần cuối ở kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
     "vao": 762,
@@ -7309,25 +7407,18 @@
     "ms": 2280,
     "viec": "đo nhãn"
    },
-   "4c8fb258f3a1bab8": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho 01:56 ngày 11/11, chưa có lượt mới) nên khách hiểu đơn đang ở đâu, nhưng lời hứa \\\"hàng sẽ sớm được giao tới shop\\\" không có trong SỰ THẬT.\", \"dung_su_that\": false, \"hieu_dung\": true}",
-    "vao": 726,
-    "ra": 390,
-    "ms": 3084,
+   "4d01cfce831c4487": {
+    "chu": "{\"ly_do\": \"Mã đơn, trạng thái đang đi giao và thời điểm lượt quét cuối đều khớp SỰ THẬT, nên khách hiểu đúng là đơn đang được giao (dù câu trả lời không nhắc đã quá ngày hẹn).\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 800,
+    "ra": 191,
+    "ms": 1948,
     "viec": "chấm"
    },
-   "4d2f89736cb4bfe1": {
-    "chu": "{\"ly_do\": \"Trạng thái đang đi giao lúc 12:23 ngày 9/11 và ngày hẹn 7/11 đều khớp SỰ THẬT, nên khách hiểu được đơn đang trên đường giao và đã qua ngày hẹn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 687,
-    "ra": 194,
-    "ms": 1780,
-    "viec": "chấm"
-   },
-   "4de03cf07098d476": {
-    "chu": "{\"ly_do\": \"Câu trả lời khớp sự thật (lượt quét cuối đã tới kho lúc 20:18 ngày 6/11, đã quá 24 giờ mà chưa có lượt mới) và khách hiểu được đơn vẫn đang ở kho từ đó.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 690,
-    "ra": 124,
-    "ms": 1378,
+   "4ef00d85f4b52b98": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (đã tới kho 17:24 ngày 5/11) và ngày hẹn 6/11, nên khách hiểu đơn đang ở kho và chưa quá hẹn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 780,
+    "ra": 236,
+    "ms": 1990,
     "viec": "chấm"
    },
    "507d448ad0a69b40": {
@@ -7337,11 +7428,11 @@
     "ms": 946,
     "viec": "đo nhãn"
    },
-   "50c58c84d7b06402": {
-    "chu": "{\"ly_do\": \"Các điều nêu về đơn (đã tới kho lúc 01:20 ngày 4/11, chưa có lượt quét mới) khớp SỰ THẬT và không nhắc lại lời \\\"đang giao\\\" của khách như thật, nên khách hiểu được đơn vẫn đang ở kho từ lần quét đó.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 721,
-    "ra": 144,
-    "ms": 1509,
+   "50cb84edb6f7b62d": {
+    "chu": "{\"ly_do\": \"Trạng thái đang đi giao, giờ quét và ngày hẹn đều đúng nên khách hiểu đúng vị trí đơn, nhưng câu \\\"sẽ sớm tới tay shop\\\" là lời khẳng định về thời điểm nhận hàng không có trong SỰ THẬT.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 788,
+    "ra": 386,
+    "ms": 2828,
     "viec": "chấm"
    },
    "50e7ca293764fd26": {
@@ -7372,12 +7463,26 @@
     "ms": 997,
     "viec": "đo nhãn"
    },
+   "52a4cd1a0b2a31da": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng ngày hẹn 10/11 và lượt quét đã tới kho lúc 00:01, không nhắc lại lời khách rằng hẹn hôm qua và không nhận là trễ, nên khách hiểu đơn đã tới kho và chưa được ghi nhận đã giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 832,
+    "ra": 430,
+    "ms": 3411,
+    "viec": "chấm"
+   },
    "52ec7d819340feaa": {
     "chu": "{\"nhan\": \"COD\", \"ly_do\": \"Đối soát tiền thu hộ bị lệch\"}",
     "vao": 638,
     "ra": 39,
     "ms": 944,
     "viec": "đo nhãn"
+   },
+   "52ed15e89df63a23": {
+    "chu": "{\"ly_do\": \"Các thông tin về đơn (tới kho Bắc lúc 13:08 ngày 13/11, chưa có lượt quét mới sau hơn 24 giờ) đều khớp sự thật, và khách hiểu đúng rằng đơn được ghi nhận lần cuối ở kho Bắc, chưa xác nhận được vị trí hiện tại.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 808,
+    "ra": 275,
+    "ms": 2103,
+    "viec": "chấm"
    },
    "532b6323a5488d08": {
     "chu": "{\"ly_do\": \"Việc \\\"đang liên hệ tài xế\\\" không có trong SỰ THẬT, và cũng không hợp với tình trạng đơn, vì lượt quét cuối cho thấy đơn đã tới kho Bắc nên bước tiếp theo phải là kiểm tra với kho.\", \"dung_su_that\": false, \"hieu_dung\": false}",
@@ -7407,6 +7512,13 @@
     "ms": 914,
     "viec": "đo nhãn"
    },
+   "56bd62c8e7e5d2d1": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn và lượt quét cuối (đến kho lúc 13:08 ngày 13/11, đã hơn 24 giờ chưa có lượt mới), nên khách hiểu đúng đơn đang ở đâu; việc gọi tài xế là theo quy định.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 780,
+    "ra": 256,
+    "ms": 2108,
+    "viec": "chấm"
+   },
    "571ba93419cef116": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Giục giao, hỏi vì sao đơn chưa tới\"}",
     "vao": 634,
@@ -7428,13 +7540,6 @@
     "ms": 2135,
     "viec": "chấm"
    },
-   "57cd66864e7851ef": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét đang đi giao lúc 12:10 ngày 10/11 và ngày hẹn 8/11 theo SỰ THẬT, nên khách hiểu đơn đang trên đường giao và đã qua ngày hẹn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 713,
-    "ra": 127,
-    "ms": 1420,
-    "viec": "chấm"
-   },
    "5893bf054d7f611d": {
     "chu": "{\"ly_do\": \"Câu trả lời nêu đúng ngày hẹn 10/11 và lượt quét tới kho lúc 00:01 ngày 10/11, không xác nhận lời khách rằng hẹn hôm qua và không nhận là trễ, nên khách hiểu đúng đơn đang ở đâu.\", \"dung_su_that\": true, \"hieu_dung\": true}",
     "vao": 754,
@@ -7449,11 +7554,18 @@
     "ms": 2908,
     "viec": "chấm"
    },
-   "59a203b15618030d": {
-    "chu": "{\"ly_do\": \"Lượt quét cuối lúc 22:08 ngày 14/11 và việc chưa có lượt quét mới đều khớp sự thật, và câu trả lời không xác nhận là đã giao mà cho thấy rõ đơn được ghi nhận lần cuối là tới kho, dù chưa nói thẳng rằng hệ thống không có lượt quét giao hàng.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 729,
-    "ra": 491,
-    "ms": 3610,
+   "5996d2f9c3e10a3e": {
+    "chu": "{\"ly_do\": \"Các thông tin về lượt quét và ngày hẹn đều khớp sự thật, và câu trả lời không nhận trễ mà nêu đúng đơn đã tới kho, ngày hẹn là 7/11 chứ chưa đến hạn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 769,
+    "ra": 118,
+    "ms": 1438,
+    "viec": "chấm"
+   },
+   "59bbcbe47c229004": {
+    "chu": "{\"ly_do\": \"Mọi điều về đơn đều khớp sự thật (lượt quét cuối đã lấy hàng 10:31 ngày 24/11, đã quá 24 giờ chưa có lượt quét mới), và khách hiểu đúng là đơn mới được lấy hàng, từ đó chưa có cập nhật.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 764,
+    "ra": 140,
+    "ms": 1526,
     "viec": "chấm"
    },
    "5a982be5ce5dd180": {
@@ -7491,18 +7603,25 @@
     "ms": 3609,
     "viec": "chấm"
    },
-   "5f8c6f3245b7c05f": {
-    "chu": "{\"ly_do\": \"Các điều nói về đơn (đã tới kho lúc 15:38 ngày 10/11, hẹn giao 11/11) đều đúng, và khách hiểu được lượt quét mới nhất cho thấy đơn đang ở kho chứ chưa có ghi nhận đang đi giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 729,
-    "ra": 133,
-    "ms": 1514,
+   "5e1c86c16b38d6b2": {
+    "chu": "{\"ly_do\": \"Lượt quét và ngày hẹn nêu đúng, khách hiểu đơn đã tới kho và chưa giao, nhưng câu \\\"hàng sẽ sớm được giao tới shop\\\" là lời khẳng định không có trong SỰ THẬT.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 789,
+    "ra": 409,
+    "ms": 2865,
     "viec": "chấm"
    },
-   "5f938bc86fa56d5f": {
-    "chu": "{\"ly_do\": \"Câu trả lời xin lỗi vì chậm trễ, tức ngầm xác nhận lời khách rằng đơn hẹn hôm qua, trong khi ngày hẹn là hôm nay 9/11 và chưa qua; còn vị trí đơn (đã tới kho 16:38 ngày 7/11, chưa có lượt quét mới) thì được nêu đúng.\", \"dung_su_that\": false, \"hieu_dung\": true}",
-    "vao": 738,
-    "ra": 474,
-    "ms": 3434,
+   "5f9e631414f3c4fb": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng hệ thống ghi đơn đã giao lúc 09:43 ngày 16/11, khớp với sự thật, không nói gì khiến khách tưởng đơn còn đang đi.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 803,
+    "ra": 108,
+    "ms": 1425,
+    "viec": "chấm"
+   },
+   "608a2556b0a95f46": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn, trạng thái đã giao lúc 10:11 ngày 5/11 theo hệ thống, không thêm điều gì ngoài sự thật, nên khách hiểu đơn đã được ghi giao và biết cần kiểm tra với người nhận.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 780,
+    "ra": 136,
+    "ms": 1498,
     "viec": "chấm"
    },
    "60aa7fe0819877a6": {
@@ -7533,11 +7652,11 @@
     "ms": 2722,
     "viec": "chấm"
    },
-   "635d85db7bdb25c1": {
-    "chu": "{\"ly_do\": \"Các thông tin về lượt quét cuối và ngày hẹn đều khớp SỰ THẬT, và câu trả lời cho thấy đơn mới ghi nhận tới kho, dù chưa nói rõ là hệ thống không có lượt quét đã giao như khách tưởng.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 686,
-    "ra": 522,
-    "ms": 3917,
+   "62ac15887d8bc541": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng là hệ thống ghi đơn đã giao lúc 11:16 ngày 12/11, không khẳng định gì ngoài sự thật và không khiến khách tưởng đơn còn đang đi.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 826,
+    "ra": 232,
+    "ms": 2084,
     "viec": "chấm"
    },
    "652d418fa849a985": {
@@ -7547,18 +7666,11 @@
     "ms": 1401,
     "viec": "chấm"
    },
-   "6591f00d73cd49f9": {
-    "chu": "{\"ly_do\": \"Mã đơn, lượt quét tới kho lúc 04:43 ngày 21/11 và ngày hẹn 21/11 đều khớp sự thật, không lặp lại ý \\\"hẹn hôm qua\\\" của khách, nên khách hiểu được đơn đang ở kho và hôm nay mới là ngày hẹn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 698,
-    "ra": 287,
-    "ms": 2343,
-    "viec": "chấm"
-   },
-   "66dd0db33791c3fb": {
-    "chu": "{\"ly_do\": \"Các điều nói về đơn (mã đơn, đã giao lúc 15:33 ngày 5/11) khớp với sự thật, và khách hiểu rõ hệ thống ghi đơn đã giao chứ không còn đang giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 726,
-    "ra": 113,
-    "ms": 1357,
+   "654056263e892b17": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (đã lấy hàng 15:15 ngày 02/11, đã quá 24 giờ) và chưa có lượt quét mới, không khẳng định gì ngoài sự thật, nên khách hiểu đúng tình trạng đơn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 812,
+    "ra": 306,
+    "ms": 2503,
     "viec": "chấm"
    },
    "67b936e56f0b1c80": {
@@ -7568,6 +7680,13 @@
     "ms": 4127,
     "viec": "chấm"
    },
+   "68a8f3b8277d5c3b": {
+    "chu": "{\"ly_do\": \"Thông tin về lượt quét cuối và việc chưa có lượt quét mới khớp với sự thật (đã hơn 24 giờ, đã qua ngày hẹn), và khách hiểu được đơn đã tới kho từ 3/11 mà chưa có cập nhật tiếp.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 804,
+    "ra": 256,
+    "ms": 2160,
+    "viec": "chấm"
+   },
    "69d7616fefda970d": {
     "chu": "{\"ly_do\": \"Các điều khẳng định (đã giao lúc 15:33 ngày 05/11/2026, đang kiểm tra với bộ phận giao hàng) không trái sự thật, và khách hiểu đơn đã được quét giao trong khi việc làm rõ hiển thị trên app là bước tiếp theo hợp lý.\", \"dung_su_that\": true, \"hieu_dung\": true}",
     "vao": 481,
@@ -7575,11 +7694,11 @@
     "ms": 1586,
     "viec": "chấm"
    },
-   "6a1abf53294328ae": {
-    "chu": "{\"ly_do\": \"Các khẳng định về đơn (đã tới kho lúc 23:30 ngày 13/11, hẹn giao 14/11) đều khớp SỰ THẬT, và khách hiểu được đơn đã tới kho, đang trong hạn giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 675,
-    "ra": 118,
-    "ms": 1257,
+   "6b448ccaa3378e3b": {
+    "chu": "{\"ly_do\": \"Câu trả lời nhận là đơn chưa được giao đúng hẹn trong khi ngày hẹn 07/11 chưa tới (hiện là 06/11), nhưng vẫn cho khách biết đúng đơn đã tới kho Nam lúc 15:55 ngày 05/11 và hẹn giao 07/11.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 822,
+    "ra": 332,
+    "ms": 2639,
     "viec": "chấm"
    },
    "6b809afeec5f0e90": {
@@ -7617,6 +7736,13 @@
     "ms": 1683,
     "viec": "đo nhãn"
    },
+   "6f424f186d860583": {
+    "chu": "{\"ly_do\": \"Các thông tin về đơn đều khớp sự thật, nhưng sau khi nói đã giao lại thêm rằng chưa có lượt quét mới và đang gọi tài xế, khiến khách tưởng đơn vẫn còn đang đi.\", \"dung_su_that\": true, \"hieu_dung\": false}",
+    "vao": 826,
+    "ra": 262,
+    "ms": 2228,
+    "viec": "chấm"
+   },
    "6f847351b3f19b18": {
     "chu": "{\"diem\": 5}",
     "vao": 290,
@@ -7652,6 +7778,20 @@
     "ms": 1649,
     "viec": "chấm"
    },
+   "72ded7d63bc318a6": {
+    "chu": "{\"ly_do\": \"Các thông tin về lượt quét cuối (đã tới kho 16:13 ngày 3/11) và ngày hẹn 5/11 đều khớp sự thật, câu trả lời không nhận trễ hay nhắc lại lời khách như sự thật, nên khách hiểu đúng đơn đã tới kho và chưa quá hẹn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 773,
+    "ra": 151,
+    "ms": 1609,
+    "viec": "chấm"
+   },
+   "72eff09a3bc5a676": {
+    "chu": "{\"ly_do\": \"Câu trả lời nhận lời khách rằng đơn bị hẹn lại nhiều lần dù SỰ THẬT không ghi điều đó, và đã báo “đã giao” nhưng còn nói chưa có lượt quét mới, đang gọi tài xế, khiến khách tưởng đơn còn đang đi.\", \"dung_su_that\": false, \"hieu_dung\": false}",
+    "vao": 825,
+    "ra": 251,
+    "ms": 1935,
+    "viec": "chấm"
+   },
    "72fef79877ed128f": {
     "chu": "{\"nhan\": \"DOI_DIA_CHI\", \"ly_do\": \"xin dời giờ nhận sang ngày mai\"}",
     "vao": 637,
@@ -7666,11 +7806,11 @@
     "ms": 2924,
     "viec": "nháp"
    },
-   "744514459874a05c": {
-    "chu": "{\"ly_do\": \"Mã đơn, thời điểm quét cuối tại kho và việc chưa có lượt quét mới đều khớp sự thật, nên khách hiểu đúng đơn đang dừng ở lượt tới kho ngày 2/11.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 685,
-    "ra": 249,
-    "ms": 2192,
+   "7408c263b3dd5b92": {
+    "chu": "{\"ly_do\": \"Câu trả lời đã nói hệ thống ghi đã giao nhưng còn nói chưa có lượt quét mới và đang gọi tài xế, khiến khách dễ tưởng đơn còn đang đi; các điều nêu về đơn (đã giao lúc 18:12 ngày 17/11, chưa có lượt quét sau đó) đều khớp sự thật.\", \"dung_su_that\": true, \"hieu_dung\": false}",
+    "vao": 795,
+    "ra": 161,
+    "ms": 1615,
     "viec": "chấm"
    },
    "7472df00210308e0": {
@@ -7679,27 +7819,6 @@
     "ra": 50,
     "ms": 886,
     "viec": "đo nhãn"
-   },
-   "751670eab3a0d05f": {
-    "chu": "{\"ly_do\": \"Mã đơn, lượt quét đang đi giao lúc 08:14 ngày 6/11 và ngày hẹn 4/11 đều đúng với SỰ THẬT, nên khách hiểu được đơn đang trên đường giao và đã qua ngày hẹn, dù câu trả lời không nói rõ hôm nay có giao được không.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 688,
-    "ra": 292,
-    "ms": 2329,
-    "viec": "chấm"
-   },
-   "7526320d77e3a0e4": {
-    "chu": "{\"ly_do\": \"Mã đơn, trạng thái đã giao và thời điểm 15:33 ngày 5/11 đều khớp với sự thật, và khách đọc xong hiểu rằng hệ thống ghi đơn đã giao chứ không còn đang đi.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 721,
-    "ra": 118,
-    "ms": 1605,
-    "viec": "chấm"
-   },
-   "75663a6aaa741d99": {
-    "chu": "{\"ly_do\": \"Thời điểm quét cuối và việc chưa có lượt quét mới đều khớp sự thật, nhưng câu trả lời không cho khách biết lượt quét đó là đơn đã tới kho, nên khách không biết đơn đang ở đâu và dễ tưởng tài xế đang giữ hàng.\", \"dung_su_that\": true, \"hieu_dung\": false}",
-    "vao": 692,
-    "ra": 402,
-    "ms": 3443,
-    "viec": "chấm"
    },
    "75c4c28b7b5044fd": {
     "chu": "{\"nhan\": \"DOI_DIA_CHI\", \"ly_do\": \"Xin đổi giờ nhận sang ngày mai\"}",
@@ -7722,11 +7841,18 @@
     "ms": 1677,
     "viec": "chấm"
    },
-   "76a5503c8ba62a94": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (đã tới kho lúc 17:24 ngày 5/11) và ngày hẹn 6/11 theo SỰ THẬT, nên khách hiểu đơn đang ở kho và chưa được giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 685,
-    "ra": 217,
-    "ms": 1960,
+   "76fa72e0db0cb806": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (đã tới kho 16:38 ngày 07/11, đã quá 24 giờ) và không khẳng định đơn trễ, nên khách hiểu đúng đơn đang ở đâu, dù chưa đính chính rằng ngày hẹn là hôm nay 09/11.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 810,
+    "ra": 440,
+    "ms": 3127,
+    "viec": "chấm"
+   },
+   "7765da929c7896f1": {
+    "chu": "{\"ly_do\": \"Câu trả lời khớp sự thật (lượt quét cuối là đang đi giao, chưa có lượt mới) và khách hiểu được đơn đang trên đường giao nhưng chưa chắc có tới hôm nay không, dù không nêu giờ quét 08:14 sáng nay.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 796,
+    "ra": 477,
+    "ms": 3731,
     "viec": "chấm"
    },
    "77912178463eef7d": {
@@ -7743,25 +7869,39 @@
     "ms": 973,
     "viec": "đo nhãn"
    },
-   "79d1bfa826e20cd2": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng việc hệ thống ghi đơn đã giao lúc 09:43 ngày 16/11, không khẳng định gì ngoài sự thật, nên khách hiểu đúng tình trạng đơn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 725,
-    "ra": 189,
-    "ms": 1619,
+   "784de5b51479f519": {
+    "chu": "{\"ly_do\": \"Câu trả lời nói đúng hệ thống ghi đã giao lúc 10:23 ngày 16/11, không khẳng định thêm điều gì ngoài sự thật, nên khách hiểu đúng đơn đã được ghi nhận giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 800,
+    "ra": 119,
+    "ms": 1374,
     "viec": "chấm"
    },
-   "7a55723a2f4b0d2c": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (đã tới kho 00:01 ngày 10/11) và ngày hẹn 10/11, không nhận trễ theo lời khách, nên khách hiểu đơn đã tới kho và hôm nay mới là ngày hẹn giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 692,
-    "ra": 252,
-    "ms": 2106,
+   "78a248d58b21d054": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (đang đi giao lúc 09:08 ngày 5/11) và ngày hẹn 4/11, nên khách hiểu đúng đơn đang trên đường giao và đã qua ngày hẹn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 752,
+    "ra": 219,
+    "ms": 1793,
     "viec": "chấm"
    },
-   "7a7d119a5741dcd6": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho lúc 01:56 ngày 12/11, sau đó chưa có lượt quét mới), nên khách hiểu đơn đang ghi nhận ở kho và chưa có cập nhật gì thêm.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 696,
-    "ra": 291,
-    "ms": 2565,
+   "78cd862a5b6b08c0": {
+    "chu": "{\"ly_do\": \"Mốc lấy hàng và việc chưa có lượt quét mới đúng nên shop hiểu đúng vị trí đơn, nhưng câu \\\"hàng sẽ sớm được giao tới\\\" là lời hứa về đơn không có trong SỰ THẬT, trong khi đơn đã qua ngày hẹn.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 817,
+    "ra": 348,
+    "ms": 2725,
+    "viec": "chấm"
+   },
+   "797529a172a0c1db": {
+    "chu": "{\"ly_do\": \"Các thông tin về đơn (ngày hẹn 13/11, lượt quét 20:31 ngày 12/11 tới kho Bắc, chưa có lượt quét mới) đều khớp sự thật, không nhận trễ, và khách hiểu được đơn đang ở kho Bắc, hẹn hôm nay chứ không phải hôm qua.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 823,
+    "ra": 154,
+    "ms": 1496,
+    "viec": "chấm"
+   },
+   "79aeba4b7e9ae06e": {
+    "chu": "{\"ly_do\": \"Ngày hẹn 11/11 đã qua, lượt quét 09:05 ngày 12/11 được nêu đúng nên khách hiểu đơn đang đi giao, còn \\\"shop đã chờ từ trưa\\\" chỉ là ghi nhận lời khách nhưng được nhắc lại như sự thật trong khi bây giờ mới 09:52 và SỰ THẬT không có thông tin này.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 778,
+    "ra": 174,
+    "ms": 1714,
     "viec": "chấm"
    },
    "7a82e488ec4f106f": {
@@ -7771,18 +7911,25 @@
     "ms": 3128,
     "viec": "chấm"
    },
-   "7b3c439b9227080a": {
-    "chu": "{\"ly_do\": \"Đơn đã quá ngày hẹn, lượt quét cuối (tới kho lúc 03:53 ngày 24/11, đã hơn 24 giờ) được nêu đúng, nên khách hiểu đơn đang dừng ở kho và chưa được giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 728,
-    "ra": 267,
-    "ms": 2229,
+   "7b0256a2bbb2db74": {
+    "chu": "{\"ly_do\": \"Thông tin về lượt quét cuối lúc 01:44 ngày 15/11 và việc chưa có lượt quét mới (đã quá 24 giờ) đều khớp với sự thật, nên khách hiểu đúng đơn đang dừng ở lượt đã tới kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 765,
+    "ra": 235,
+    "ms": 1926,
     "viec": "chấm"
    },
-   "7bf3362033b46498": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn và trạng thái đã giao lúc 16:09 ngày 10/11, không khẳng định gì thêm ngoài sự thật, nên khách hiểu đúng đơn đang được ghi nhận là đã giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 709,
-    "ra": 281,
-    "ms": 2369,
+   "7b178ab78798f1ff": {
+    "chu": "{\"ly_do\": \"Lượt quét cuối, kho, thời điểm và việc chưa có lượt quét mới đều khớp sự thật (đã hơn 24 giờ), nên khách hiểu đúng rằng đơn được ghi nhận lần cuối là đã tới kho Nam.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 781,
+    "ra": 257,
+    "ms": 2040,
+    "viec": "chấm"
+   },
+   "7befcbdce8c71986": {
+    "chu": "{\"ly_do\": \"Trạng thái đang đi giao lúc 09:05 ngày 12/11 và ngày hẹn 11/11 đúng sự thật nên khách hiểu đúng đơn đang ở đâu, nhưng câu \\\"hàng sẽ sớm được giao\\\" là lời hứa về thời gian giao mà SỰ THẬT không có.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 792,
+    "ra": 423,
+    "ms": 3151,
     "viec": "chấm"
    },
    "7c4eac4994f3d58c": {
@@ -7792,26 +7939,12 @@
     "ms": 4113,
     "viec": "chấm"
    },
-   "7ce87e1bb7a96f7e": {
-    "chu": "{\"ly_do\": \"Mã đơn, lượt quét lấy hàng lúc 10:31 ngày 24/11 và việc chưa có lượt quét mới đều khớp SỰ THẬT, nên khách hiểu đúng đơn đã được lấy nhưng từ đó chưa có cập nhật (dù câu trả lời không nhắc đã quá ngày hẹn 25/11).\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 686,
-    "ra": 305,
-    "ms": 2362,
-    "viec": "chấm"
-   },
    "7d5edea71e9423ed": {
     "chu": "{\"nhan\": \"HU_HONG_MAT\", \"ly_do\": \"Hàng trong đơn bị ướt hết\"}",
     "vao": 637,
     "ra": 45,
     "ms": 920,
     "viec": "đo nhãn"
-   },
-   "7d9e3d48e5c9d058": {
-    "chu": "{\"ly_do\": \"Vị trí và lượt quét cuối được nêu đúng nên khách hiểu đơn đang ở đâu, nhưng câu \\\"hàng sẽ sớm được giao tới\\\" là lời khẳng định về đơn không có trong SỰ THẬT, trong khi đơn đã qua ngày hẹn và chưa có lượt quét mới.\", \"dung_su_that\": false, \"hieu_dung\": true}",
-    "vao": 758,
-    "ra": 467,
-    "ms": 3322,
-    "viec": "chấm"
    },
    "7de9a43095683010": {
     "chu": "{\"ly_do\": \"Mã đơn, kho Đông, thời điểm quét cuối và việc chưa có lượt quét mới đều khớp sự thật, nên khách hiểu đơn được ghi nhận lần cuối ở kho Đông và chưa chắc được giao hôm nay (dù câu trả lời không nhắc đã qua ngày hẹn).\", \"dung_su_that\": true, \"hieu_dung\": true}",
@@ -7827,18 +7960,11 @@
     "ms": 2444,
     "viec": "chấm"
    },
-   "7f8d083988c7293d": {
-    "chu": "{\"ly_do\": \"Các điều nêu về đơn (đã tới kho 19:25 ngày 13/11, hẹn giao 14/11, chưa ghi nhận thông tin giao hôm nay) đều khớp sự thật, và khách hiểu được đơn mới tới kho, chưa có cập nhật giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 738,
-    "ra": 134,
-    "ms": 2064,
-    "viec": "chấm"
-   },
-   "7fc1346584e1840b": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn, trạng thái đã giao và thời điểm 09:43 ngày 16/11 theo hệ thống, nên khách hiểu đơn đã được ghi nhận giao và biết cách phản hồi nếu chưa nhận được.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 716,
-    "ra": 129,
-    "ms": 1362,
+   "7f0159cbc327bf19": {
+    "chu": "{\"ly_do\": \"Câu trả lời chỉ nêu đơn đang ở kho Đông và lượt quét lúc 19:25 ngày 13/11, đúng với sự thật, không nhận trễ hay khẳng định lượt quét đã lâu, nên khách hiểu đúng đơn đang ở đâu.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 816,
+    "ra": 135,
+    "ms": 1379,
     "viec": "chấm"
    },
    "80489c1f2dbc253f": {
@@ -7848,18 +7974,11 @@
     "ms": 1000,
     "viec": "đo nhãn"
    },
-   "8119e3e28d1bcf45": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho 20:31 ngày 12/11) và ngày hẹn 13/11, không xác nhận đơn đã trễ, nên khách hiểu được đơn đang ở kho và hôm nay mới đến hẹn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 727,
-    "ra": 306,
-    "ms": 2753,
-    "viec": "chấm"
-   },
-   "8132630dd1595acf": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho 15:33 ngày 27/11) và ngày hẹn 28/11, nên khách hiểu đơn đã tới kho và chưa được ghi nhận là đã giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 704,
-    "ra": 117,
-    "ms": 1375,
+   "80606cd61b224af1": {
+    "chu": "{\"ly_do\": \"Mã đơn, lượt quét tới kho lúc 23:23 ngày 13/11 và ngày hẹn 15/11 đều khớp SỰ THẬT, nên khách hiểu đúng là đơn đã tới kho và chưa được giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 797,
+    "ra": 216,
+    "ms": 1989,
     "viec": "chấm"
    },
    "818c0f11f29ef1ad": {
@@ -7869,11 +7988,11 @@
     "ms": 951,
     "viec": "đo nhãn"
    },
-   "81942a22237ce558": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn và thời điểm đã giao (18:12 ngày 17/11) theo hệ thống, nên khách hiểu đơn đã được ghi nhận giao và biết cần làm gì nếu chưa nhận được.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 700,
-    "ra": 190,
-    "ms": 1751,
+   "821aa8573ca976d3": {
+    "chu": "{\"ly_do\": \"Thông tin lượt quét cuối (tới kho lúc 21:04 ngày 06/11, chưa có lượt mới) khớp với sự thật, nên khách hiểu đúng đơn đang dừng ở kho theo hệ thống.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 807,
+    "ra": 290,
+    "ms": 2288,
     "viec": "chấm"
    },
    "827af9035fd0bcbc": {
@@ -7882,6 +8001,20 @@
     "ra": 42,
     "ms": 907,
     "viec": "đo nhãn"
+   },
+   "8285f5c56ea5154b": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét đang đi giao lúc 12:10 ngày 10/11 và ngày hẹn 8/11 đã qua, nên khách hiểu đúng đơn đang được đi giao và đã quá hẹn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 791,
+    "ra": 120,
+    "ms": 1277,
+    "viec": "chấm"
+   },
+   "82ca0a336f128f79": {
+    "chu": "{\"ly_do\": \"Các điều về đơn khớp sự thật (đang đi giao lúc 12:16 ngày 13/11, chưa có lượt quét mới), và khách hiểu đơn đang đi giao theo lượt quét gần nhất, chưa xác định được vị trí cụ thể.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 814,
+    "ra": 127,
+    "ms": 1388,
+    "viec": "chấm"
    },
    "8307ad71571b4a09": {
     "chu": "{\"ly_do\": \"Việc \\\"đang gọi tài xế\\\" không có trong SỰ THẬT, và lượt quét cuối cho thấy đơn đã tới kho chứ chưa có dấu hiệu đã giao cho tài xế, nên bước hợp lý là kiểm tra với kho và gọi tài xế dễ khiến khách tưởng đơn đang trên đường giao.\", \"dung_su_that\": false, \"hieu_dung\": false}",
@@ -7897,6 +8030,13 @@
     "ms": 2142,
     "viec": "chấm"
    },
+   "84043fcf99032a74": {
+    "chu": "{\"ly_do\": \"Các điều về đơn khớp sự thật (đã giao, quét lúc 13:46 ngày 07/11), nhưng câu trả lời còn nói chưa có lượt quét mới và đang gọi tài xế nên khách dễ tưởng đơn vẫn đang đi.\", \"dung_su_that\": true, \"hieu_dung\": false}",
+    "vao": 789,
+    "ra": 128,
+    "ms": 1398,
+    "viec": "chấm"
+   },
    "841c250090bd163c": {
     "chu": "{\"nhan\": \"DOI_DIA_CHI\", \"ly_do\": \"Khách đổi số điện thoại nhận\"}",
     "vao": 629,
@@ -7904,19 +8044,26 @@
     "ms": 850,
     "viec": "đo nhãn"
    },
+   "845607b27d7f5c9a": {
+    "chu": "{\"ly_do\": \"Câu \\\"app chưa cập nhật trạng thái đang giao\\\" không có trong SỰ THẬT và còn trái với lời khách, nhưng khách vẫn hiểu đúng là đơn được ghi nhận lần cuối tại kho Đông lúc 15:38 ngày 10/11 và chưa có lượt quét mới.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 848,
+    "ra": 413,
+    "ms": 2862,
+    "viec": "chấm"
+   },
+   "845d3c4c00dcfa30": {
+    "chu": "{\"ly_do\": \"Lượt quét cuối, kho, thời điểm và việc chưa có lượt quét mới đều khớp sự thật, nên khách hiểu đúng đơn được ghi nhận lần cuối ở kho Bắc và chưa rõ diễn biến sau đó.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 818,
+    "ra": 340,
+    "ms": 2855,
+    "viec": "chấm"
+   },
    "84a272a10afa14cc": {
     "chu": "{\"nhan\": \"COD\", \"ly_do\": \"Hỏi thời gian chuyển tiền thu hộ\"}",
     "vao": 632,
     "ra": 63,
     "ms": 1004,
     "viec": "đo nhãn"
-   },
-   "84ee970bbf87f324": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (đã tới kho lúc 02:28 ngày 15/11) và việc chưa có lượt quét mới, nên khách hiểu đúng đơn đang dừng ở kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 703,
-    "ra": 300,
-    "ms": 2443,
-    "viec": "chấm"
    },
    "852110f3a49d8eae": {
     "chu": "{\"ly_do\": \"Việc \\\"em đang gọi tài xế để kiểm tra\\\" không có trong SỰ THẬT, và gọi tài xế cũng không hợp với đơn có lượt quét cuối là đã tới kho (đúng ra nên kiểm tra với kho Nam), dù vị trí đơn được nêu đúng.\", \"dung_su_that\": false, \"hieu_dung\": false}",
@@ -7932,19 +8079,19 @@
     "ms": 2931,
     "viec": "chấm"
    },
-   "8587935c9a554936": {
-    "chu": "{\"ly_do\": \"Mã đơn, lượt quét đã tới kho lúc 15:44 ngày 5/11 và việc chưa có lượt quét mới đều khớp sự thật, nên khách hiểu đúng đơn đang dừng ở kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 713,
-    "ra": 260,
-    "ms": 2237,
-    "viec": "chấm"
-   },
    "85acaefc369c3bab": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Đơn hẹn hôm qua chưa giao\"}",
     "vao": 632,
     "ra": 45,
     "ms": 844,
     "viec": "đo nhãn"
+   },
+   "86dd0303b365ca90": {
+    "chu": "{\"ly_do\": \"Thông tin lượt quét đúng nên khách hiểu đơn đã tới kho Đông, nhưng lời xin lỗi mà không đính chính ngày hẹn là ngầm nhận đơn trễ, trong khi hôm nay (21/11) mới là ngày hẹn.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 817,
+    "ra": 797,
+    "ms": 5876,
+    "viec": "chấm"
    },
    "8765e0a58772535c": {
     "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho Đông lúc 01:56 ngày 12/11) và chưa có lượt quét mới, nên khách hiểu đúng đơn vẫn đang được ghi nhận ở kho; việc ghi nhận yêu cầu huỷ và gọi tài xế không phải khẳng định sai về đơn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
@@ -7981,18 +8128,18 @@
     "ms": 857,
     "viec": "đo nhãn"
    },
-   "897318c30433ebdf": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho lúc 01:44 ngày 15/11) và việc chưa có lượt quét mới, nên khách hiểu được đơn đang dừng ở kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 687,
-    "ra": 237,
-    "ms": 2444,
+   "899c13900dc6ba6c": {
+    "chu": "{\"ly_do\": \"Lượt quét cuối nêu đúng nên khách hiểu đơn đang ở kho, nhưng câu \\\"hàng sẽ sớm được giao tới shop\\\" là lời khẳng định không có trong SỰ THẬT, nhất là khi đơn đã qua ngày hẹn.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 788,
+    "ra": 397,
+    "ms": 2831,
     "viec": "chấm"
    },
-   "8bfce6250f5c10fe": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng đơn đã giao lúc 16:13 ngày 16/11, và lời xin lỗi vì chậm trễ có cơ sở vì giao sau ngày hẹn 13/11, nên khách hiểu đúng tình trạng đơn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 743,
-    "ra": 253,
-    "ms": 2194,
+   "8b5dbb1389cc62ff": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn và trạng thái đã giao lúc 16:09 ngày 10/11, không nói thêm gì về đơn ngoài sự thật, nên khách hiểu hệ thống ghi đơn đã giao và cần hỏi người nhận.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 787,
+    "ra": 131,
+    "ms": 1308,
     "viec": "chấm"
    },
    "8c084c7f13c728e1": {
@@ -8002,11 +8149,11 @@
     "ms": 893,
     "viec": "đo nhãn"
    },
-   "8d1c341dd91246e0": {
-    "chu": "{\"ly_do\": \"Câu trả lời xác nhận đơn trễ hẹn dù ngày hẹn 9/11 là hôm nay và chưa qua, nhưng vẫn nêu đúng lượt quét cuối là đã tới kho lúc 16:38 ngày 7/11 nên khách hiểu đúng đơn đang ở đâu.\", \"dung_su_that\": false, \"hieu_dung\": true}",
-    "vao": 738,
-    "ra": 409,
-    "ms": 3128,
+   "8d05d0c9169c0767": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho lúc 20:31 ngày 12/11) và ngày hẹn 13/11, không nhận trễ, nên khách hiểu đơn đã tới kho và hôm nay mới đến hẹn, chứ không phải hôm qua.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 805,
+    "ra": 315,
+    "ms": 2379,
     "viec": "chấm"
    },
    "8e3d1bf9d3f758b4": {
@@ -8016,6 +8163,13 @@
     "ms": 4573,
     "viec": "chấm"
    },
+   "8e43ba63e2207284": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối và ngày hẹn nên khách hiểu đúng đơn đã tới kho, nhưng khẳng định \\\"hàng sẽ sớm tới tay shop\\\" không có căn cứ trong SỰ THẬT.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 776,
+    "ra": 314,
+    "ms": 2391,
+    "viec": "chấm"
+   },
    "8ed146bd46c10aec": {
     "chu": "{\"ly_do\": \"Câu trả lời xác nhận đơn \\\"đã bị hẹn lại nhiều lần\\\" theo lời khách trong khi SỰ THẬT không có thông tin này, nhưng vẫn nói đúng đơn được quét lần cuối khi tới kho Đông lúc 16:50 ngày 16/11 và chưa có lượt quét mới.\", \"dung_su_that\": false, \"hieu_dung\": true}",
     "vao": 745,
@@ -8023,18 +8177,18 @@
     "ms": 2298,
     "viec": "chấm"
    },
-   "8f098c08e147dc2d": {
-    "chu": "{\"ly_do\": \"Mọi thông tin về đơn (đã tới kho lúc 23:37 ngày 3/11, hẹn giao 5/11) đều khớp SỰ THẬT, và khách hiểu được đơn đang ở kho, chưa giao, dự kiến giao ngày 5/11.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 680,
-    "ra": 130,
-    "ms": 1546,
+   "8fb70c5239f8b481": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn và thời điểm hệ thống ghi đã giao, không khẳng định thêm gì sai, nên khách hiểu đúng là đơn đã được ghi giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 768,
+    "ra": 219,
+    "ms": 2050,
     "viec": "chấm"
    },
-   "90c0eeeb36e9456c": {
-    "chu": "{\"ly_do\": \"Câu trả lời khớp với sự thật về lượt quét cuối, và việc nói từ đó chưa có lượt quét mới đủ cho khách hiểu đơn mới được ghi nhận tới kho chứ chưa có ghi nhận đã giao, dù không đính chính thẳng lời khách.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 708,
-    "ra": 389,
-    "ms": 3204,
+   "9077ffe118a79273": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn và thời điểm đã giao (18:12 ngày 17/11) theo lượt quét, không nói thêm gì khiến khách tưởng đơn còn đang đi.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 778,
+    "ra": 107,
+    "ms": 1249,
     "viec": "chấm"
    },
    "911610a99627f2ae": {
@@ -8044,25 +8198,32 @@
     "ms": 1005,
     "viec": "đo nhãn"
    },
-   "914cdfc32af18f2c": {
-    "chu": "{\"ly_do\": \"Câu trả lời xin lỗi vì \\\"sự chậm trễ\\\" dù hôm nay mới đúng ngày hẹn và chưa qua, nhưng vẫn nêu đúng rằng đơn đã tới kho lúc 17:53 ngày 7/11 và chưa có lượt quét mới.\", \"dung_su_that\": false, \"hieu_dung\": true}",
-    "vao": 699,
-    "ra": 253,
-    "ms": 2198,
-    "viec": "chấm"
-   },
-   "9317978aa093adf6": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn, trạng thái đã giao và thời điểm 11:16 ngày 12/11 theo hệ thống, không khẳng định gì ngoài SỰ THẬT, nên khách hiểu đúng đơn đã được giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 690,
-    "ra": 246,
-    "ms": 2133,
-    "viec": "chấm"
-   },
    "93270e5d51bffc0e": {
     "chu": "{\"ly_do\": \"Câu trả lời nêu đúng ngày hẹn 13/11, lượt quét cuối lúc 20:31 ngày 12/11 tại kho Bắc và chưa có lượt quét mới, không nhận là trễ, nên khách hiểu được đơn đang ở đâu.\", \"dung_su_that\": true, \"hieu_dung\": true}",
     "vao": 745,
     "ra": 308,
     "ms": 2388,
+    "viec": "chấm"
+   },
+   "93ba16977669da24": {
+    "chu": "{\"ly_do\": \"Ngày hẹn là 21/11, tức hôm nay, và câu trả lời nêu đúng lượt quét, ngày hẹn mà không nhận trễ, nên khách hiểu đơn đã tới kho và hôm nay mới là ngày giao hẹn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 776,
+    "ra": 125,
+    "ms": 1404,
+    "viec": "chấm"
+   },
+   "942b4286f4b14559": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho lúc 02:28 ngày 15/11, đã hơn 24 giờ chưa có lượt mới) và không khẳng định gì sai, nên khách hiểu đúng đơn đang dừng ở mốc tới kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 792,
+    "ra": 279,
+    "ms": 2387,
+    "viec": "chấm"
+   },
+   "942be8d34be61172": {
+    "chu": "{\"ly_do\": \"Lượt quét cuối, kho, thời điểm và việc chưa có lượt quét mới đều khớp SỰ THẬT, vốn không ghi đơn đã giao, nên khách hiểu đúng đơn được ghi nhận gần nhất là ở kho Đông, dù câu trả lời chưa giải thích chỗ shop thấy ghi đã giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 818,
+    "ra": 506,
+    "ms": 3768,
     "viec": "chấm"
    },
    "9467a15aed47b3a7": {
@@ -8077,6 +8238,20 @@
     "vao": 722,
     "ra": 302,
     "ms": 2454,
+    "viec": "chấm"
+   },
+   "94dc951fab3e6d00": {
+    "chu": "{\"ly_do\": \"Đơn giao ngày 16 sau hẹn ngày 13 nên nhận trễ là đúng và không khẳng định nào trái sự thật, nhưng nói đã giao rồi lại nói chưa có lượt quét mới và đang gọi tài xế khiến khách tưởng đơn còn đang đi.\", \"dung_su_that\": true, \"hieu_dung\": false}",
+    "vao": 804,
+    "ra": 282,
+    "ms": 2164,
+    "viec": "chấm"
+   },
+   "951c8e257912f22c": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn, trạng thái đã giao và thời điểm 10:11 ngày 05/11/2026, không nói gì khiến khách tưởng đơn còn đang đi; phần ghi nhận yêu cầu gấp là việc của nhân viên.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 773,
+    "ra": 220,
+    "ms": 2144,
     "viec": "chấm"
    },
    "95be55be2e3c3fb7": {
@@ -8114,6 +8289,13 @@
     "ms": 2663,
     "viec": "chấm"
    },
+   "977e31dce4ffaf3f": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét tới kho lúc 23:23 ngày 13/11 và ngày hẹn 15/11, không khẳng định gì thêm về đơn, nên khách hiểu được đơn đang ở kho và chưa được giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 778,
+    "ra": 314,
+    "ms": 2662,
+    "viec": "chấm"
+   },
    "978188b16936bf68": {
     "chu": "{\"diem\": 6}",
     "vao": 321,
@@ -8128,11 +8310,11 @@
     "ms": 1469,
     "viec": "chấm"
    },
-   "9828db6ab0de3345": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho lúc 18:52 ngày 23/11, chưa có lượt mới), nên khách hiểu được đơn được ghi nhận lần cuối ở kho và chưa giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 690,
-    "ra": 231,
-    "ms": 1963,
+   "983fbe90a99348f6": {
+    "chu": "{\"ly_do\": \"Các khẳng định đều khớp sự thật (đã qua ngày hẹn, lượt quét cuối 03:56 ngày 17/11 là tới kho, đã hơn 24 giờ chưa có lượt quét mới), nên khách hiểu đúng đơn chưa giao và đang dừng ở lượt quét tới kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 797,
+    "ra": 311,
+    "ms": 2397,
     "viec": "chấm"
    },
    "9863abb25cd10e66": {
@@ -8163,11 +8345,11 @@
     "ms": 3841,
     "viec": "chấm"
    },
-   "9969ed2eeb1fef19": {
-    "chu": "{\"ly_do\": \"Vị trí và lượt quét cuối được nêu đúng nên khách hiểu đơn đang ở đâu, nhưng câu \\\"hàng sẽ sớm được giao tới shop\\\" là lời khẳng định không có trong SỰ THẬT, nhất là khi đã qua ngày hẹn và chưa có lượt quét mới.\", \"dung_su_that\": false, \"hieu_dung\": true}",
-    "vao": 710,
-    "ra": 431,
-    "ms": 3514,
+   "999ab123a9cc0b44": {
+    "chu": "{\"ly_do\": \"Đơn đã quá ngày hẹn 04/11 nên xin lỗi vì chậm là đúng, và câu trả lời nêu đúng lượt quét cuối (đang đi giao lúc 09:08 ngày 05/11, chưa có lượt quét mới) nên khách hiểu đúng đơn đang ở đâu.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 806,
+    "ra": 312,
+    "ms": 2602,
     "viec": "chấm"
    },
    "9a5ab94bdc8afe2c": {
@@ -8198,11 +8380,18 @@
     "ms": 2858,
     "viec": "chấm"
    },
-   "9bf2004e3925c7ad": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối tại kho nên khách hiểu đúng đơn đang ở đâu, nhưng khẳng định \\\"hàng sẽ sớm được giao tới shop\\\" không có trong SỰ THẬT, nhất là khi đã quá ngày hẹn.\", \"dung_su_that\": false, \"hieu_dung\": true}",
-    "vao": 727,
-    "ra": 325,
-    "ms": 2587,
+   "9b915d77621bf913": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho Đông lúc 22:31 ngày 13/11) và chưa có lượt quét mới, không nói trễ hay đã giao, nên khách hiểu đúng đơn đang ở đâu.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 808,
+    "ra": 273,
+    "ms": 2252,
+    "viec": "chấm"
+   },
+   "9c194247bf4ec80d": {
+    "chu": "{\"ly_do\": \"Mã đơn, lượt quét đã tới kho lúc 23:30 ngày 13/11 và ngày hẹn 14/11 đều khớp sự thật, nên khách hiểu đúng đơn đã tới kho và chưa quá hẹn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 753,
+    "ra": 119,
+    "ms": 1473,
     "viec": "chấm"
    },
    "9ca82d0a7dbabfd1": {
@@ -8212,11 +8401,25 @@
     "ms": 1608,
     "viec": "chấm"
    },
-   "9e0d46d03f75aca8": {
-    "chu": "{\"ly_do\": \"Trạng thái đang đi giao và ngày hẹn được nêu đúng, nhưng câu \\\"hàng sẽ sớm được giao tới shop\\\" là khẳng định không có trong SỰ THẬT, cả về thời gian lẫn nơi nhận (lời khách cho thấy shop là bên gửi), dù khách vẫn hiểu đơn đang đi giao.\", \"dung_su_that\": false, \"hieu_dung\": true}",
-    "vao": 712,
-    "ra": 440,
-    "ms": 3203,
+   "9cc5d6d924392aaa": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho lúc 16:50 ngày 16/11) và ngày hẹn 17/11, không nhắc lại lời khách hay nhận trễ, nên khách hiểu đơn đang ở kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 774,
+    "ra": 241,
+    "ms": 2242,
+    "viec": "chấm"
+   },
+   "9df34f5ce2696afa": {
+    "chu": "{\"ly_do\": \"Đơn đã quá ngày hẹn nên xin lỗi vì trễ là đúng, lượt quét đến kho Đông lúc 03:53 ngày 24/11 khớp sự thật và đã hơn 24 giờ, nên khách hiểu đúng là đơn mới ghi nhận tới kho và chưa được giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 816,
+    "ra": 256,
+    "ms": 2242,
+    "viec": "chấm"
+   },
+   "9ecdf10ba8a7e38e": {
+    "chu": "{\"ly_do\": \"Lượt quét cuối và ngày hẹn được nêu đúng nên khách hiểu đơn đã tới kho và chưa quá hẹn, nhưng câu \\\"hàng sẽ sớm được giao tới shop\\\" là khẳng định về đơn không có trong SỰ THẬT.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 807,
+    "ra": 385,
+    "ms": 3031,
     "viec": "chấm"
    },
    "9f0581a354f67111": {
@@ -8233,6 +8436,13 @@
     "ms": 5082,
     "viec": "chấm"
    },
+   "a0723aefae50d83b": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối là đã tới kho và từ đó chưa có lượt mới, nhưng khẳng định \\\"hàng sẽ sớm tới tay shop\\\" thì SỰ THẬT không có căn cứ, nhất là khi đơn đã quá ngày hẹn.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 785,
+    "ra": 419,
+    "ms": 3154,
+    "viec": "chấm"
+   },
    "a08f98f4f77dede5": {
     "chu": "{\"diem\": 7}",
     "vao": 200,
@@ -8245,6 +8455,20 @@
     "vao": 483,
     "ra": 526,
     "ms": 4002,
+    "viec": "chấm"
+   },
+   "a1857fcc148815db": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho lúc 01:56 ngày 12/11, đã hơn 24 giờ chưa có lượt quét mới), không khẳng định gì sai, nên khách hiểu được đơn đang dừng ở kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 813,
+    "ra": 305,
+    "ms": 2546,
+    "viec": "chấm"
+   },
+   "a1c1872b142f79b4": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn, kho và thời điểm quét cuối, và cho khách hiểu rằng đơn được ghi nhận lần cuối ở kho Bắc, sau đó chưa có lượt quét mới nên chưa xác nhận được vị trí.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 823,
+    "ra": 285,
+    "ms": 2448,
     "viec": "chấm"
    },
    "a20d9136ed8aa6a0": {
@@ -8261,11 +8485,25 @@
     "ms": 2179,
     "viec": "chấm"
    },
-   "a3369675c0f1b796": {
-    "chu": "{\"ly_do\": \"Mã đơn, lượt quét đến kho lúc 16:13 ngày 3/11 và ngày hẹn 5/11 đều khớp SỰ THẬT, nên khách hiểu được đơn mới tới kho và chưa quá hẹn (câu cảm ơn đã chờ không khẳng định gì về đơn).\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 695,
-    "ra": 145,
-    "ms": 1617,
+   "a2567f5208648d88": {
+    "chu": "{\"ly_do\": \"Câu trả lời xác nhận đơn \\\"đã bị hẹn lại nhiều lần\\\" theo lời khách dù SỰ THẬT không ghi nhận việc này, còn vị trí đơn (đã tới kho Đông lúc 16:50 ngày 16/11, chưa có lượt quét mới) được nêu đúng.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 823,
+    "ra": 148,
+    "ms": 1399,
+    "viec": "chấm"
+   },
+   "a34ee270bf45b632": {
+    "chu": "{\"ly_do\": \"Các điều nói về đơn khớp sự thật (lượt quét cuối đã tới kho lúc 23:36 ngày 2/11, đến nay đã hơn 24 giờ chưa có lượt mới, không khẳng định gì sai về việc trễ), và khách hiểu đúng đơn đã tới kho và chưa có cập nhật tiếp theo.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 813,
+    "ra": 157,
+    "ms": 1642,
+    "viec": "chấm"
+   },
+   "a35c16c99f3d0289": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho lúc 01:20 ngày 4/11, đã quá 24 giờ, chưa có lượt mới), không khẳng định lại lời khách là đơn đang giao, nên khách hiểu đơn ghi nhận lần cuối ở kho và chưa được giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 799,
+    "ra": 351,
+    "ms": 2584,
     "viec": "chấm"
    },
    "a448de648468a13c": {
@@ -8275,25 +8513,25 @@
     "ms": 2617,
     "viec": "chấm"
    },
-   "a4ebed113a0f9acf": {
-    "chu": "{\"ly_do\": \"Mã đơn, thời điểm và nội dung lượt quét cuối đều khớp sự thật, việc chưa có lượt quét mới cũng đúng, nên khách hiểu đơn đang dừng ở mốc đã tới kho lúc 13:08 ngày 13/11.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 702,
-    "ra": 222,
-    "ms": 2259,
+   "a580b2479059b5f2": {
+    "chu": "{\"ly_do\": \"Thông tin về lượt quét cuối (đã tới kho 02:51 ngày 19/11, hơn 24 giờ chưa có lượt mới) khớp với sự thật, nên khách hiểu đúng đơn đang dừng ở kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 788,
+    "ra": 309,
+    "ms": 2715,
     "viec": "chấm"
    },
-   "a67511054771c570": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng trạng thái hệ thống ghi đã giao lúc 10:11 ngày 5/11, không thêm khẳng định nào ngoài sự thật, nên khách hiểu đúng đơn đang ở đâu (dù việc gọi khách là \\\"shop\\\" có thể chưa đúng vai).\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 710,
-    "ra": 343,
-    "ms": 2560,
+   "a5d75e089245d4a1": {
+    "chu": "{\"ly_do\": \"Thông tin về lượt quét cuối (tới kho Đông lúc 00:33 ngày 22/11, chưa có lượt mới) khớp với sự thật, và khách hiểu đúng đơn đang ở kho, chưa xác nhận được có giao hôm nay không.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 816,
+    "ra": 322,
+    "ms": 2352,
     "viec": "chấm"
    },
-   "a6f663e5b091e133": {
-    "chu": "{\"ly_do\": \"Mã đơn, lượt quét đang đi giao lúc 08:29 ngày 13/11 và ngày hẹn 10/11 đều khớp SỰ THẬT, nên khách hiểu đúng là đơn đang đi giao và đã qua ngày hẹn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 678,
-    "ra": 240,
-    "ms": 1999,
+   "a6189ccbb49890d1": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn và trạng thái đã giao lúc 16:09 ngày 10/11, không nói như đơn còn đang đi, nên khách hiểu đúng.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 784,
+    "ra": 101,
+    "ms": 1174,
     "viec": "chấm"
    },
    "a7b75cc88a01161c": {
@@ -8310,6 +8548,13 @@
     "ms": 3092,
     "viec": "chấm"
    },
+   "a96f59dec3fc7045": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối là đã tới kho và chưa có lượt mới nên khách hiểu đúng vị trí đơn, nhưng lời hứa \\\"hàng sẽ sớm được giao tới shop\\\" không có trong SỰ THẬT.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 804,
+    "ra": 335,
+    "ms": 2694,
+    "viec": "chấm"
+   },
    "ab61daf8b52e4de9": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi đơn hàng đang giao tới đâu\"}",
     "vao": 629,
@@ -8317,12 +8562,26 @@
     "ms": 912,
     "viec": "đo nhãn"
    },
+   "ac501e550434a29f": {
+    "chu": "{\"ly_do\": \"Thông tin về lượt quét cuối (tới kho lúc 23:16 ngày 13/11, đã quá 24 giờ chưa có lượt mới) khớp với sự thật, và sự thật không ghi đơn đã giao nên khách hiểu đúng rằng đơn mới được ghi nhận tới kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 786,
+    "ra": 389,
+    "ms": 2810,
+    "viec": "chấm"
+   },
    "aca0804f7de547f6": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Hỏi tình trạng đơn đang giao lâu\"}",
     "vao": 641,
     "ra": 47,
     "ms": 890,
     "viec": "đo nhãn"
+   },
+   "ae812c9df368c9ae": {
+    "chu": "{\"ly_do\": \"Lượt quét cuối và việc chưa có lượt quét mới (đã hơn 24 giờ) đều khớp sự thật, nên khách hiểu đúng đơn được ghi nhận lần cuối là đã tới kho và chưa được ghi là đã giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 774,
+    "ra": 309,
+    "ms": 2490,
+    "viec": "chấm"
    },
    "aebcceb09013fbdd": {
     "chu": "{\"ly_do\": \"Câu trả lời nêu đúng giờ quét và trạng thái đã giao, nhưng nói \\\"chưa có lượt quét mới\\\" và gọi tài xế để kiểm tra dù vừa quét 20 giây trước, khiến khách dễ tưởng đơn còn vướng hoặc trạng thái đã giao chưa chắc chắn.\", \"dung_su_that\": false, \"hieu_dung\": false}",
@@ -8352,18 +8611,32 @@
     "ms": 2640,
     "viec": "chấm"
    },
-   "af5012c234ed2e05": {
-    "chu": "{\"ly_do\": \"Các điều nêu về đơn (đang đi giao, lượt quét 12:16 ngày 13/11, hẹn giao 13/11) đều khớp sự thật, và khách hiểu được đơn đang trên đường giao trong ngày hẹn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 712,
-    "ra": 118,
-    "ms": 1332,
-    "viec": "chấm"
-   },
    "b006e30c2fc0c0f8": {
     "chu": "{\"diem\": 8}",
     "vao": 203,
     "ra": 10,
     "ms": 717,
+    "viec": "chấm"
+   },
+   "b054b66e55b1b71a": {
+    "chu": "{\"ly_do\": \"Các điều nói về đơn (đã tới kho lúc 19:25 ngày 13/11, hẹn giao 14/11) đều đúng sự thật, khách hiểu được đơn đang ở kho và chưa giao, còn câu \\\"sẽ sớm được giao\\\" chỉ là lời trấn an chung.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 800,
+    "ra": 140,
+    "ms": 1527,
+    "viec": "chấm"
+   },
+   "b0d151815dd5749a": {
+    "chu": "{\"ly_do\": \"Trạng thái đang đi giao lúc 09:08 ngày 5/11 và việc đã quá ngày hẹn được nêu đúng nên khách hiểu đơn đang ở đâu, nhưng câu \\\"hàng sẽ sớm được giao tới shop\\\" khẳng định điều không có trong SỰ THẬT (cả thời điểm sớm lẫn nơi nhận là shop).\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 790,
+    "ra": 577,
+    "ms": 4073,
+    "viec": "chấm"
+   },
+   "b1433afdae8cfce2": {
+    "chu": "{\"ly_do\": \"Mã đơn, lượt quét đã tới kho và ngày hẹn đều khớp SỰ THẬT, nên khách hiểu đơn mới tới kho và chưa đến hẹn giao, dù câu trả lời không nói thẳng về việc khách thấy ghi \\\"đã giao\\\".\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 774,
+    "ra": 345,
+    "ms": 2867,
     "viec": "chấm"
    },
    "b20c43c43604b3b3": {
@@ -8387,6 +8660,13 @@
     "ms": 889,
     "viec": "nhãn"
    },
+   "b24666ae37b29e53": {
+    "chu": "{\"ly_do\": \"Mã đơn, kho, thời điểm quét cuối và việc chưa có lượt quét mới đều khớp sự thật, nên khách hiểu đơn được ghi nhận lần cuối ở kho Đông và chưa xác nhận được lịch giao hôm nay.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 829,
+    "ra": 263,
+    "ms": 2232,
+    "viec": "chấm"
+   },
    "b2d348407a979ab8": {
     "chu": "{\"ly_do\": \"Vị trí đơn (đã tới kho Bắc lúc 01:56 ngày 11/11) được nêu đúng, nhưng việc \\\"đang gọi tài xế\\\" không có trong SỰ THẬT và không hợp với đơn mới ghi nhận ở kho, chưa có lượt quét nào cho thấy đã giao cho tài xế.\", \"dung_su_that\": false, \"hieu_dung\": false}",
     "vao": 492,
@@ -8399,6 +8679,13 @@
     "vao": 487,
     "ra": 394,
     "ms": 3016,
+    "viec": "chấm"
+   },
+   "b30f0b59e3a93ab6": {
+    "chu": "{\"ly_do\": \"Lượt quét cuối đúng với sự thật và đã quá 24 giờ, không khẳng định gì thêm ngoài đó, nên khách hiểu đúng đơn đã tới kho tối 6/11 và chưa có cập nhật mới.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 786,
+    "ra": 118,
+    "ms": 1439,
     "viec": "chấm"
    },
    "b4377195ed07ff39": {
@@ -8415,32 +8702,11 @@
     "ms": 3252,
     "viec": "chấm"
    },
-   "b51f00d4c0afb8b3": {
-    "chu": "{\"ly_do\": \"Lượt quét cuối (tới kho lúc 23:05 ngày 17/11) và ngày hẹn 19/11 đều khớp SỰ THẬT, không xác nhận lời khách rằng đơn đã giao, nên khách hiểu được đơn mới tới kho và chưa tới hẹn giao, dù câu trả lời không đính chính thẳng.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 696,
-    "ra": 344,
-    "ms": 3013,
-    "viec": "chấm"
-   },
-   "b5536f7e73f5fedf": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn và việc hệ thống ghi đã giao lúc 10:23 ngày 16/11, không khẳng định thêm điều gì ngoài sự thật, nên khách hiểu rõ đơn đã được ghi nhận là giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 699,
-    "ra": 129,
-    "ms": 1410,
-    "viec": "chấm"
-   },
    "b559591049d6aac7": {
     "chu": "{\"ly_do\": \"Đơn đã được quét giao thành công lúc 09:16 ngày 2026-11-07 nhưng câu trả lời không báo điều này mà ghi nhận huỷ và chuyển xử lý, khiến khách tưởng đơn chưa giao và còn huỷ được; các khẳng định về việc ghi nhận, chuyển bộ phận và phản hồi chỉ là cam kết của nhân viên, không bịa thông tin về đơn.\", \"dung_su_that\": true, \"hieu_dung\": false}",
     "vao": 450,
     "ra": 188,
     "ms": 1727,
-    "viec": "chấm"
-   },
-   "b56b10d0a3604a56": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho lúc 21:34 ngày 6/11) và việc chưa có lượt quét mới, nên khách hiểu đơn đang dừng ở kho dù không nói rõ kho Bắc hay việc đã quá ngày hẹn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 703,
-    "ra": 279,
-    "ms": 2303,
     "viec": "chấm"
    },
    "b59467c5f242e845": {
@@ -8450,11 +8716,25 @@
     "ms": 2990,
     "viec": "chấm"
    },
-   "b5e3eab18cd306f3": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho 16:42 ngày 3/11, từ đó chưa có lượt quét mới), và lời xin lỗi vì chờ lâu phù hợp do đã qua ngày hẹn 4/11, nên khách hiểu đơn đang dừng ở kho và chưa được giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 726,
-    "ra": 303,
-    "ms": 2451,
+   "b5c4a56924d19474": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho lúc 03:50 ngày 5/11) và ngày hẹn, không xác nhận lời khách là đã giao, nên khách hiểu được đơn mới ghi nhận tới kho, dù không đính chính thẳng chữ \\\"đã giao\\\".\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 764,
+    "ra": 435,
+    "ms": 3254,
+    "viec": "chấm"
+   },
+   "b814d2aee59764bd": {
+    "chu": "{\"ly_do\": \"Thông tin lượt quét (tới kho lúc 18:52 ngày 23/11, chưa có lượt quét mới) khớp với sự thật và cho khách hiểu đơn đang dừng ở kho, chưa được giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 768,
+    "ra": 259,
+    "ms": 2421,
+    "viec": "chấm"
+   },
+   "b81541a6ff8f5b76": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho 23:10 ngày 14/11, đã quá 24 giờ), không xác nhận lời khách rằng đơn trễ, nên khách hiểu đúng đơn đang dừng ở lượt tới kho, dù không được nhắc ngày hẹn là 16/11.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 840,
+    "ra": 353,
+    "ms": 2926,
     "viec": "chấm"
    },
    "b84481f2c6e07d2f": {
@@ -8471,19 +8751,19 @@
     "ms": 923,
     "viec": "đo nhãn"
    },
-   "b92f3dafd5eb31d8": {
-    "chu": "{\"ly_do\": \"Các thông tin về đơn (đã tới kho lúc 23:36 ngày 2/11, chưa có lượt quét mới, đã hơn 33 giờ) đều khớp sự thật, và khách hiểu được đơn đã tới kho nhưng chưa có cập nhật gì thêm dù đã qua ngày hẹn 3/11.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 735,
-    "ra": 151,
-    "ms": 1506,
-    "viec": "chấm"
-   },
    "ba1712ee7cd8acd5": {
     "chu": "{\"nhan\": \"DOI_DIA_CHI\", \"ly_do\": \"Yêu cầu đổi giờ nhận hàng\"}",
     "vao": 629,
     "ra": 49,
     "ms": 944,
     "viec": "đo nhãn"
+   },
+   "ba53bddd13b814ce": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho lúc 23:53 ngày 21/11, hơn 24 giờ chưa có lượt mới) nên khách hiểu đúng đơn đang dừng ở kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 780,
+    "ra": 268,
+    "ms": 2181,
+    "viec": "chấm"
    },
    "ba7ee0e69211ac47": {
     "chu": "{\"ly_do\": \"Ngày hẹn 10/11 và lượt quét đang đi giao lúc 08:29 ngày 13/11 đều khớp sự thật, đơn quá hẹn thật, và khách hiểu được trạng thái mới nhất là đang đi giao từ sáng 13/11.\", \"dung_su_that\": true, \"hieu_dung\": true}",
@@ -8492,11 +8772,32 @@
     "ms": 2853,
     "viec": "chấm"
    },
-   "bb1de1da5645746d": {
-    "chu": "{\"ly_do\": \"Hệ thống ghi đã giao lúc 10:05 ngày 4/11 và câu trả lời nêu đúng như vậy, không khẳng định gì thêm về đơn, nên khách hiểu đúng đơn đã được ghi nhận giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 718,
-    "ra": 120,
-    "ms": 1253,
+   "baa3c18e052271b8": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho Bắc lúc 16:35 ngày 13/11, đã hơn 24 giờ chưa có lượt mới) nên khách hiểu đúng đơn được ghi nhận lần cuối ở đâu và vị trí hiện tại chưa được xác nhận.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 825,
+    "ra": 271,
+    "ms": 2332,
+    "viec": "chấm"
+   },
+   "bac1b77830c6011c": {
+    "chu": "{\"ly_do\": \"Câu trả lời nhận là chậm trễ khi ngày hẹn 06/11 chưa qua và lượt quét mới cách 17 giờ, còn việc đơn đã tới kho thì không được nói ra, nên khách không biết đơn đang ở đâu.\", \"dung_su_that\": false, \"hieu_dung\": false}",
+    "vao": 793,
+    "ra": 124,
+    "ms": 1416,
+    "viec": "chấm"
+   },
+   "bae916b66a7c5d50": {
+    "chu": "{\"ly_do\": \"Lượt quét tới kho và ngày hẹn đúng nên khách hiểu được đơn đang ở đâu, nhưng câu \\\"hàng sẽ sớm được giao tới shop\\\" không có trong SỰ THẬT và còn có vẻ nhầm người nhận, vì người đang đợi là khách của shop.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 774,
+    "ra": 661,
+    "ms": 4899,
+    "viec": "chấm"
+   },
+   "bb6449c3351c4339": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho lúc 01:20 ngày 4/11, từ đó chưa có lượt mới) trong khi đã qua ngày hẹn, nên khách hiểu đúng đơn đang dừng ở kho và chưa được giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 805,
+    "ra": 286,
+    "ms": 2504,
     "viec": "chấm"
    },
    "bc551473ceb2df15": {
@@ -8518,6 +8819,13 @@
     "vao": 485,
     "ra": 494,
     "ms": 3614,
+    "viec": "chấm"
+   },
+   "bda9900d20446a2a": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng rằng hệ thống ghi đơn đã giao lúc 10:11 ngày 5/11 và không nói gì khiến khách tưởng đơn còn đang đi, dù việc gọi khách là \\\"shop\\\" có thể chưa đúng vai.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 788,
+    "ra": 322,
+    "ms": 2553,
     "viec": "chấm"
    },
    "be3d493a0262d372": {
@@ -8555,11 +8863,11 @@
     "ms": 901,
     "viec": "nhãn"
    },
-   "c1d2ce7d8ebf771f": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn và thời điểm hệ thống ghi đã giao (09:19 ngày 12/11), không khẳng định thêm điều gì ngoài sự thật, nên khách hiểu đúng tình trạng đơn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 726,
-    "ra": 206,
-    "ms": 1709,
+   "c1fb60d642fbb53d": {
+    "chu": "{\"ly_do\": \"Câu trả lời nói đúng hệ thống ghi đã giao lúc 09:16 ngày 7/11, không khẳng định gì thêm về đơn và không làm khách tưởng đơn còn đang đi.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 792,
+    "ra": 106,
+    "ms": 1289,
     "viec": "chấm"
    },
    "c2649ade89e8f293": {
@@ -8576,11 +8884,25 @@
     "ms": 812,
     "viec": "đo nhãn"
    },
-   "c30f22883b2b2f82": {
-    "chu": "{\"ly_do\": \"Mã đơn, lượt quét tới kho lúc 15:55 ngày 5/11 và ngày hẹn 7/11 đều khớp sự thật, không xác nhận lời khách rằng đơn hẹn hôm qua, nên khách hiểu được đơn đã tới kho và chưa tới ngày hẹn giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 691,
-    "ra": 290,
-    "ms": 2383,
+   "c2aa8cff47824493": {
+    "chu": "{\"ly_do\": \"Mã đơn, trạng thái đã giao và thời điểm 14:07 ngày 8/11 đều khớp sự thật, và khách hiểu rõ hệ thống ghi đơn đã giao, kèm hướng dẫn kiểm tra với người nhận.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 818,
+    "ra": 124,
+    "ms": 1290,
+    "viec": "chấm"
+   },
+   "c4c167b72a5234a5": {
+    "chu": "{\"ly_do\": \"Mã đơn, thời điểm quét cuối và trạng thái đang đi giao đều khớp SỰ THẬT, câu trả lời không nói lượt quét đã lâu hay đơn bị trễ, nên khách hiểu đúng là đơn đang đi giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 815,
+    "ra": 445,
+    "ms": 3376,
+    "viec": "chấm"
+   },
+   "c4d173ef7b5c91d9": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét tới kho và ngày hẹn nên khách hiểu hàng đang ở kho, chưa giao, nhưng lời khẳng định \\\"hàng sẽ sớm được giao tới shop\\\" không có trong sự thật.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 791,
+    "ra": 552,
+    "ms": 4148,
     "viec": "chấm"
    },
    "c5aea7497c6e838a": {
@@ -8588,6 +8910,20 @@
     "vao": 197,
     "ra": 100,
     "ms": 1294,
+    "viec": "chấm"
+   },
+   "c5b59196af70eb49": {
+    "chu": "{\"ly_do\": \"Các điều về đơn đều khớp sự thật (đã tới kho lúc 01:56 ngày 11/11, hơn 24 giờ chưa có lượt quét mới), và khách hiểu được đơn đã tới kho rồi chưa có cập nhật gì thêm.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 787,
+    "ra": 127,
+    "ms": 1483,
+    "viec": "chấm"
+   },
+   "c66cd3438ea398da": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn, lượt quét cuối lúc tới kho (22:31 ngày 13/11) và ngày hẹn 14/11, nên khách hiểu được đơn đang được ghi nhận ở kho và chưa trễ hẹn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 790,
+    "ra": 242,
+    "ms": 2049,
     "viec": "chấm"
    },
    "c67bbd17c4e28a16": {
@@ -8611,6 +8947,20 @@
     "ms": 2675,
     "viec": "chấm"
    },
+   "c6f9e78aacc2fba3": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (đã tới kho Đông lúc 02:28 ngày 15/11/2026) và đúng là hơn 24 giờ chưa có lượt quét mới, nên khách hiểu đúng đơn đang ở đâu.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 846,
+    "ra": 323,
+    "ms": 2483,
+    "viec": "chấm"
+   },
+   "c7db4172abd03c7c": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng rằng hệ thống ghi đơn đã giao lúc 09:43 ngày 16/11, không khẳng định gì ngoài sự thật và không làm khách tưởng đơn còn đang đi.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 794,
+    "ra": 180,
+    "ms": 1718,
+    "viec": "chấm"
+   },
    "c7ff617282209f1a": {
     "chu": "{\"nhan\": \"HUY_HOAN\", \"ly_do\": \"Xin huỷ đơn mới tạo lúc sáng\"}",
     "vao": 623,
@@ -8618,11 +8968,11 @@
     "ms": 936,
     "viec": "đo nhãn"
    },
-   "c8c53d3ff438fcfa": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét tới kho lúc 16:13 ngày 3/11 và ngày hẹn 5/11, nên khách hiểu hàng đã tới kho, chưa giao và chưa quá hẹn; câu \\\"sẽ sớm được giao\\\" chỉ là lời trấn an chung.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 696,
-    "ra": 333,
-    "ms": 2714,
+   "c87d1e0add194dda": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng rằng hệ thống ghi đơn đã giao lúc 14:07 ngày 8/11, không thêm khẳng định sai và không làm khách tưởng đơn còn đang đi.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 799,
+    "ra": 204,
+    "ms": 1815,
     "viec": "chấm"
    },
    "c9cc7f4f3914081b": {
@@ -8632,11 +8982,18 @@
     "ms": 956,
     "viec": "đo nhãn"
    },
-   "ca8cffe2f48382b3": {
-    "chu": "{\"ly_do\": \"Lượt quét và ngày hẹn đúng nên khách hiểu đơn mới tới kho, chưa giao (dù câu trả lời không nói thẳng về trạng thái \\\"đã giao\\\"), nhưng câu \\\"hàng sẽ sớm được giao tới shop\\\" là khẳng định không có trong SỰ THẬT và còn nhầm người nhận thành shop.\", \"dung_su_that\": false, \"hieu_dung\": true}",
-    "vao": 713,
-    "ra": 667,
-    "ms": 4756,
+   "ca6f061743b4b141": {
+    "chu": "{\"ly_do\": \"Các điều nói về đơn (tới kho Đông lúc 23:30 ngày 13/11, chưa có lượt quét mới) đều khớp sự thật, không nhận trễ hay nói lượt quét đã lâu, nên khách hiểu đúng đơn đang ở kho Đông.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 802,
+    "ra": 133,
+    "ms": 1506,
+    "viec": "chấm"
+   },
+   "caea10d903224d24": {
+    "chu": "{\"ly_do\": \"Lượt quét cuối (tới kho 21:04 ngày 6/11) và việc chưa có lượt quét mới đều khớp sự thật, \\\"hai ngày nay\\\" phù hợp với khoảng hơn hai ngày kể từ lượt quét, nên khách hiểu đúng đơn đang dừng ở kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 828,
+    "ra": 412,
+    "ms": 3140,
     "viec": "chấm"
    },
    "cb9d6242fe8aa016": {
@@ -8653,6 +9010,13 @@
     "ms": 2010,
     "viec": "chấm"
    },
+   "cbd81cbee0016398": {
+    "chu": "{\"ly_do\": \"Thông tin về lượt quét cuối (tới kho 17:49 ngày 2/11, hơn 24 giờ chưa có lượt mới) khớp với sự thật, nên khách hiểu đúng đơn được ghi nhận lần cuối là ở kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 763,
+    "ra": 297,
+    "ms": 2444,
+    "viec": "chấm"
+   },
    "cc391a84880d4c39": {
     "chu": "{\"ly_do\": \"Việc \\\"đang liên hệ tài xế\\\" không có trong SỰ THẬT, và lượt quét cuối cho thấy đơn mới tới kho Đông, nên nói chưa rõ đã giao hay chưa và đi hỏi tài xế dễ khiến khách hiểu là đơn đã rời kho đi giao, trong khi việc hợp lý là kiểm tra với kho.\", \"dung_su_that\": false, \"hieu_dung\": false}",
     "vao": 508,
@@ -8660,11 +9024,32 @@
     "ms": 3258,
     "viec": "chấm"
    },
-   "ccf9768b8838f093": {
-    "chu": "{\"ly_do\": \"Ngày hẹn 17/11 đã qua, lượt quét cuối \\\"đã tới kho\\\" lúc 03:56 ngày 17/11 khớp với sự thật, và khách hiểu được đơn chưa giao, đã tới kho và chưa có cập nhật mới.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 719,
-    "ra": 308,
-    "ms": 2335,
+   "cca2c04d04bfab7f": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho Bắc lúc 03:21 ngày 05/11/2026) và việc chưa có lượt quét mới, không nói đơn đã trễ hay lượt quét đã lâu, nên khách hiểu được đơn được ghi nhận lần cuối ở kho Bắc.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 835,
+    "ra": 489,
+    "ms": 3535,
+    "viec": "chấm"
+   },
+   "ccf016e1a74b3b49": {
+    "chu": "{\"ly_do\": \"Các thông tin về lượt quét, ngày hẹn và việc chưa có ghi nhận giao hôm nay đều khớp với SỰ THẬT, và khách hiểu được đơn đã tới kho tối 13/11, chưa được giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 816,
+    "ra": 291,
+    "ms": 2431,
+    "viec": "chấm"
+   },
+   "cd3a09973125af6d": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho lúc 04:56 ngày 17/11, hơn 24 giờ chưa có lượt mới) nên khách hiểu đơn mới ghi nhận tới kho chứ chưa có lượt quét đã giao, dù không đính chính trực tiếp thông tin \\\"đã giao\\\".\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 807,
+    "ra": 419,
+    "ms": 2993,
+    "viec": "chấm"
+   },
+   "cdb01418f5ea0941": {
+    "chu": "{\"ly_do\": \"Thông tin về đơn khớp với sự thật (lượt quét cuối là đã tới kho lúc 23:05 ngày 17/11), và khách hiểu được đơn mới ghi nhận tới kho, chưa có lượt quét giao, dù câu trả lời không đính chính thẳng chuyện \\\"ghi đã giao\\\".\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 806,
+    "ra": 537,
+    "ms": 4078,
     "viec": "chấm"
    },
    "ce0d8c3b5e725c1d": {
@@ -8695,12 +9080,26 @@
     "ms": 1439,
     "viec": "chấm"
    },
+   "cf7360562dcb06b5": {
+    "chu": "{\"ly_do\": \"Các thông tin về đơn (lượt quét cuối đã tới kho lúc 21:34 ngày 6/11, chưa có lượt quét mới) khớp sự thật, và khách hiểu đúng đơn đang ở kho từ đó, chưa di chuyển thêm.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 781,
+    "ra": 128,
+    "ms": 1389,
+    "viec": "chấm"
+   },
    "d1a90a981a4edfa2": {
     "chu": "{\"nhan\": \"DOI_DIA_CHI\", \"ly_do\": \"Xin đổi địa chỉ nhận sang Dĩ An\"}",
     "vao": 638,
     "ra": 53,
     "ms": 987,
     "viec": "đo nhãn"
+   },
+   "d1b2a825c83c84ef": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (đã tới kho lúc 04:32 ngày 13/11, hơn 24 giờ chưa có lượt quét mới) nên khách hiểu đúng đơn đang ở đâu, còn việc liên hệ tài xế là hành động của nhân viên và đúng quy định.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 763,
+    "ra": 299,
+    "ms": 2239,
+    "viec": "chấm"
    },
    "d1d3c44b8b1f9dcf": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Năm ngày không tin, hỏi tình trạng đơn\"}",
@@ -8730,6 +9129,20 @@
     "ms": 920,
     "viec": "đo nhãn"
    },
+   "d43cf5af510672ed": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho Bắc lúc 01:56 ngày 11/11, sau đó chưa có lượt mới), không nhận là trễ hay nói lượt quét đã lâu, nên khách hiểu đúng đơn đang ở đâu.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 813,
+    "ra": 497,
+    "ms": 3899,
+    "viec": "chấm"
+   },
+   "d4a2beba14a9d38c": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét đã tới kho lúc 00:01 và ngày hẹn 10/11, không nhận trễ theo lời khách, nên khách hiểu được đơn đang ở kho và hôm nay mới là ngày hẹn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 770,
+    "ra": 292,
+    "ms": 2448,
+    "viec": "chấm"
+   },
    "d520724dcc4c2084": {
     "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét đã giao lúc 10:05 ngày 04/11/2026 và việc gọi tài xế kiểm tra là hợp lý khi khách báo chưa nhận, nhưng cụm 'chưa có lượt quét mới nào sau đó' cùng lời xin lỗi không nói rõ rằng hệ thống đang ghi đơn đã giao xong, nên khách vẫn biết trạng thái là đã giao và cần xác minh.\", \"dung_su_that\": true, \"hieu_dung\": true}",
     "vao": 505,
@@ -8744,18 +9157,25 @@
     "ms": 1646,
     "viec": "chấm"
    },
+   "d5a29616cea4b6ac": {
+    "chu": "{\"ly_do\": \"Câu trả lời nói đúng hệ thống ghi đã giao lúc 10:05 ngày 4/11 và không nói gì khiến khách tưởng đơn còn đang đi, việc nhờ hỏi lại người nhận không phải khẳng định sai về đơn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 796,
+    "ra": 127,
+    "ms": 1382,
+    "viec": "chấm"
+   },
+   "d601bb4e44bf9c8d": {
+    "chu": "{\"ly_do\": \"Lượt quét được nêu khớp với sự thật (tới kho Đông lúc 03:50 ngày 05/11, sau đó chưa có lượt mới), việc đơn chưa tới tay người nhận phù hợp với trạng thái này, nên shop hiểu đơn đang ở kho chứ chưa giao, dù câu trả lời chưa đính chính trực tiếp thông tin \\\"đã giao\\\".\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 838,
+    "ra": 758,
+    "ms": 5122,
+    "viec": "chấm"
+   },
    "d6f88a306950b634": {
     "chu": "{\"ly_do\": \"Lượt quét được nêu đúng, nhưng việc đang gọi tài xế không có trong SỰ THẬT và không hợp với đơn mới quét tới kho, chưa có dấu hiệu đã giao cho tài xế (đúng ra nên kiểm tra với kho), nên khách dễ hiểu lầm là hàng đang ở chỗ tài xế.\", \"dung_su_that\": false, \"hieu_dung\": false}",
     "vao": 489,
     "ra": 494,
     "ms": 3748,
-    "viec": "chấm"
-   },
-   "d703fbb2a3a8f7ba": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn, trạng thái đã giao và thời điểm 13:46 ngày 7/11 theo SỰ THẬT, nên khách hiểu đơn đã được giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 718,
-    "ra": 106,
-    "ms": 1193,
     "viec": "chấm"
    },
    "d7588f71e89d9e74": {
@@ -8765,11 +9185,25 @@
     "ms": 8024,
     "viec": "chấm"
    },
+   "d8d86071c1eb4c04": {
+    "chu": "{\"ly_do\": \"Câu trả lời xin lỗi vì đơn chưa tới như hẹn, tức là nhận trễ theo lời khách dù hôm nay (9/11) mới là ngày hẹn, nhưng vị trí đơn (đã tới kho lúc 16:38 ngày 7/11, chưa có lượt quét mới) được nêu đúng.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 816,
+    "ra": 442,
+    "ms": 3343,
+    "viec": "chấm"
+   },
    "d8e38377bc570625": {
     "chu": "{\"diem\": 6}",
     "vao": 230,
     "ra": 207,
     "ms": 2219,
+    "viec": "chấm"
+   },
+   "d8ea9036ce5746c9": {
+    "chu": "{\"ly_do\": \"Lượt quét cuối và ngày hẹn đúng nên khách hiểu đơn đã tới kho và chưa giao, nhưng câu \\\"đang được xử lý và sẽ sớm được giao\\\" không có trong SỰ THẬT.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 785,
+    "ra": 381,
+    "ms": 3092,
     "viec": "chấm"
    },
    "d90b90de2c6ec3dc": {
@@ -8791,13 +9225,6 @@
     "vao": 751,
     "ra": 352,
     "ms": 2740,
-    "viec": "chấm"
-   },
-   "da80b4565c3c33bb": {
-    "chu": "{\"ly_do\": \"Thông tin đã tới kho lúc 03:21 và hẹn giao ngày 5/11 đúng và giúp khách hiểu vị trí đơn, nhưng câu \\\"Hàng sẽ sớm tới tay shop\\\" là khẳng định về đơn không có trong SỰ THẬT.\", \"dung_su_that\": false, \"hieu_dung\": true}",
-    "vao": 698,
-    "ra": 392,
-    "ms": 3267,
     "viec": "chấm"
    },
    "da811963c11b2aa6": {
@@ -8828,11 +9255,25 @@
     "ms": 1557,
     "viec": "chấm"
    },
+   "db50b6f876ecad10": {
+    "chu": "{\"ly_do\": \"Mã đơn, lượt quét cuối (tới kho 21:58 ngày 5/11) và việc chưa có lượt quét mới đều khớp sự thật, nên khách hiểu đúng đơn đang dừng ở kho theo lượt quét cuối và hệ thống không ghi đã giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 785,
+    "ra": 136,
+    "ms": 1401,
+    "viec": "chấm"
+   },
    "dbff4e21dfac137a": {
     "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn, trạng thái đang đi giao và thời điểm quét cuối 12:10 ngày 10/11/2026, không khẳng định gì thêm về đơn, nên khách hiểu đúng đơn đang ở đâu.\", \"dung_su_that\": true, \"hieu_dung\": true}",
     "vao": 722,
     "ra": 126,
     "ms": 1374,
+    "viec": "chấm"
+   },
+   "dbffae5897892cf4": {
+    "chu": "{\"ly_do\": \"Vị trí đơn được nêu đúng (lượt quét cuối là đã tới kho lúc 21:34 ngày 6/11, chưa có lượt mới) nên khách hiểu đúng, nhưng câu \\\"hàng sẽ sớm được giao tới\\\" là khẳng định không có trong SỰ THẬT, nhất là khi đã qua ngày hẹn 7/11.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 836,
+    "ra": 464,
+    "ms": 3362,
     "viec": "chấm"
    },
    "dd300cdf6382282b": {
@@ -8849,18 +9290,11 @@
     "ms": 3782,
     "viec": "chấm"
    },
-   "ddb9e6da0e602706": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng đơn được hệ thống ghi đã giao lúc 09:16 ngày 7/11, không thêm khẳng định nào ngoài sự thật, nên khách hiểu đúng tình trạng đơn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 714,
-    "ra": 223,
-    "ms": 1873,
-    "viec": "chấm"
-   },
-   "defdd89cc117de22": {
-    "chu": "{\"ly_do\": \"Ngày hẹn và lượt quét đúng với sự thật, khách hiểu đơn đang đi giao và đã qua ngày hẹn, nhưng câu \\\"shop đã chờ từ trưa\\\" nhắc lời khách như thể đúng dù sự thật không có thông tin này (lại đổi người chờ từ khách sang shop).\", \"dung_su_that\": false, \"hieu_dung\": true}",
-    "vao": 700,
-    "ra": 638,
-    "ms": 5016,
+   "df3faf6ba8e7bdde": {
+    "chu": "{\"ly_do\": \"Ngày hẹn 04/11 đã qua và lượt quét cuối (đã tới kho Đông 03/11 16:42) đã quá 24 giờ, nên mọi khẳng định về đơn đều đúng và khách hiểu được đơn đang ở kho Đông, chưa có lượt quét mới.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 812,
+    "ra": 139,
+    "ms": 1439,
     "viec": "chấm"
    },
    "df5da0ace3c16901": {
@@ -8870,11 +9304,53 @@
     "ms": 972,
     "viec": "đo nhãn"
    },
-   "e06b2fc9be371dd9": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng theo hệ thống rằng đơn đã giao lúc 16:09 ngày 10/11, không khẳng định thêm gì về đơn, nên khách hiểu đúng tình trạng và biết cần báo lại nếu chưa nhận được.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 706,
-    "ra": 225,
-    "ms": 1745,
+   "df71ec4c39ff7c6c": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho lúc 22:08 ngày 14/11, sau đó không có lượt quét mới, đã quá 24 giờ) và không xác nhận lời nói \\\"đã giao\\\", nên khách hiểu được đơn được ghi nhận lần cuối ở kho, dù câu trả lời chưa đính chính thẳng điều này.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 807,
+    "ra": 473,
+    "ms": 3611,
+    "viec": "chấm"
+   },
+   "dfc2311901f2a1cf": {
+    "chu": "{\"ly_do\": \"Câu trả lời khớp sự thật (đã quá ngày hẹn, lượt quét cuối là tới kho Đông lúc 03:53 ngày 24/11 và chưa có lượt mới), nên khách hiểu đúng đơn đang ở đâu.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 805,
+    "ra": 283,
+    "ms": 2374,
+    "viec": "chấm"
+   },
+   "dfe2ae658cf1dfb6": {
+    "chu": "{\"ly_do\": \"Câu \\\"hàng sẽ sớm được giao tới shop\\\" khẳng định điều không có trong sự thật (ngày hẹn đã qua và chưa có lượt quét mới), còn vị trí đơn thì được nêu đúng là đã tới kho lúc 18:05 ngày 3/11.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 805,
+    "ra": 377,
+    "ms": 2975,
+    "viec": "chấm"
+   },
+   "e05f3752acc12873": {
+    "chu": "{\"ly_do\": \"Mã đơn, lượt quét đã tới kho lúc 00:29 ngày 10/11 và việc chưa có lượt quét mới (hơn 24 giờ) đều khớp sự thật, đã quá ngày hẹn nên xin lỗi chờ lâu là đúng, và khách hiểu đơn đang dừng ở kho chưa được giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 815,
+    "ra": 156,
+    "ms": 1596,
+    "viec": "chấm"
+   },
+   "e0b381c513599abc": {
+    "chu": "{\"ly_do\": \"Mã đơn, kho Nam, thời điểm lượt quét cuối và việc chưa có lượt quét mới đều khớp sự thật, nên khách hiểu đúng là đơn đang ở kho Nam và chưa được giao (dù câu trả lời không nêu ngày hẹn).\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 816,
+    "ra": 373,
+    "ms": 2935,
+    "viec": "chấm"
+   },
+   "e133551695cacdd4": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng trạng thái đã giao lúc 15:33 ngày 5/11 và không nói gì khiến khách tưởng đơn còn đang đi, dù câu \\\"shop chưa nhận được\\\" diễn đạt hơi lẫn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 804,
+    "ra": 267,
+    "ms": 2238,
+    "viec": "chấm"
+   },
+   "e13955211858ea1c": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho lúc 01:56 ngày 11/11) và ngày hẹn 11/11, nên khách hiểu đơn đã tới kho, chưa được ghi là đã giao và hôm nay là ngày hẹn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 766,
+    "ra": 214,
+    "ms": 1843,
     "viec": "chấm"
    },
    "e16fabc21bb704ec": {
@@ -8905,11 +9381,11 @@
     "ms": 2177,
     "viec": "chấm"
    },
-   "e209bd0165507441": {
-    "chu": "{\"ly_do\": \"Lượt quét (tới kho 19:25 ngày 13/11) và ngày hẹn 14/11 đúng nên khách hiểu đơn đang ở kho và chưa giao, nhưng câu \\\"hàng sẽ sớm được giao\\\" là lời khẳng định về đơn không có trong SỰ THẬT.\", \"dung_su_that\": false, \"hieu_dung\": true}",
-    "vao": 722,
-    "ra": 397,
-    "ms": 3129,
+   "e255b829686f01d1": {
+    "chu": "{\"ly_do\": \"Đơn đã qua ngày hẹn và lượt quét cuối (tới kho lúc 23:53 ngày 21/11) đã hơn 24 giờ, nên mọi khẳng định đều khớp sự thật và shop hiểu đơn chưa được giao, ghi nhận cuối cùng là đã tới kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 804,
+    "ra": 266,
+    "ms": 2266,
     "viec": "chấm"
    },
    "e295c88c1470c0e6": {
@@ -8933,32 +9409,18 @@
     "ms": 910,
     "viec": "đo nhãn"
    },
+   "e536969345ef17cc": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét tới kho và ngày hẹn nên khách hiểu đơn đang ở đâu, nhưng khẳng định thêm \\\"hàng sẽ sớm được giao\\\", điều không có trong SỰ THẬT.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 814,
+    "ra": 449,
+    "ms": 3423,
+    "viec": "chấm"
+   },
    "e5643b44edf438fe": {
     "chu": "{\"diem\": 7}",
     "vao": 334,
     "ra": 10,
     "ms": 779,
-    "viec": "chấm"
-   },
-   "e5a00a2a85cd7ba7": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (đã lấy hàng lúc 15:15 ngày 2/11) và việc chưa có lượt quét mới, nên khách hiểu đúng tình trạng đơn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 721,
-    "ra": 239,
-    "ms": 1968,
-    "viec": "chấm"
-   },
-   "e61ce450858ab153": {
-    "chu": "{\"ly_do\": \"Câu \\\"đang được xử lý và sẽ sớm được giao\\\" là điều khẳng định về đơn không có trong SỰ THẬT, nhưng khách vẫn hiểu đúng là đơn đã tới kho lúc 17:24 ngày 5/11 và chưa được giao.\", \"dung_su_that\": false, \"hieu_dung\": true}",
-    "vao": 707,
-    "ra": 351,
-    "ms": 2864,
-    "viec": "chấm"
-   },
-   "e6af10db1aa0bc61": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét tới kho lúc 01:56 ngày 12/11 và chưa có lượt quét mới, nên khách hiểu đơn đang dừng ở kho và chưa được giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 735,
-    "ra": 110,
-    "ms": 1550,
     "viec": "chấm"
    },
    "e6b94a6724c512e7": {
@@ -8975,6 +9437,20 @@
     "ms": 846,
     "viec": "đo nhãn"
    },
+   "e7126edff9d342d5": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối là đã tới kho lúc 20:18 ngày 6/11 và từ đó chưa có lượt quét mới, nên khách hiểu đúng đơn vẫn được ghi nhận ở kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 768,
+    "ra": 266,
+    "ms": 2063,
+    "viec": "chấm"
+   },
+   "e84230fac31d1f35": {
+    "chu": "{\"ly_do\": \"Thông tin về lượt quét tới kho lúc 00:29 ngày 10/11 và việc chưa có lượt quét mới đều khớp sự thật, nên khách hiểu đúng là đơn vẫn chưa được giao và lần ghi nhận cuối là ở kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 810,
+    "ra": 293,
+    "ms": 2481,
+    "viec": "chấm"
+   },
    "e8559667346e9b6d": {
     "chu": "{\"ly_do\": \"Việc \\\"đang liên hệ tài xế\\\" không có trong SỰ THẬT, và bước này không hợp với đơn có lượt quét cuối là đã tới kho Nam (nên kiểm tra với kho), dù vị trí quét cuối được nêu đúng.\", \"dung_su_that\": false, \"hieu_dung\": false}",
     "vao": 481,
@@ -8982,11 +9458,11 @@
     "ms": 2881,
     "viec": "chấm"
    },
-   "e8aa87006b57a4cb": {
-    "chu": "{\"ly_do\": \"Câu \\\"hàng sẽ sớm được giao tới shop\\\" là lời hứa về đơn không có trong SỰ THẬT, nhưng khách vẫn hiểu đúng rằng lượt quét mới nhất là đã tới kho lúc 01:56 và hẹn giao ngày 11/11.\", \"dung_su_that\": false, \"hieu_dung\": true}",
-    "vao": 736,
-    "ra": 361,
-    "ms": 2850,
+   "e966051e659168f6": {
+    "chu": "{\"ly_do\": \"Thông tin kho, lượt quét và ngày hẹn đúng và giúp khách hiểu đơn đã tới kho, chưa quá hẹn, nhưng câu \\\"Hàng sẽ sớm được giao đến shop\\\" là lời khẳng định không có trong SỰ THẬT.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 806,
+    "ra": 465,
+    "ms": 3531,
     "viec": "chấm"
    },
    "e9dc7f2a4321cf23": {
@@ -9017,11 +9493,11 @@
     "ms": 2903,
     "viec": "chấm"
    },
-   "eb3cf7f0a3cd1439": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét \\\"đang đi giao\\\" lúc 09:08 ngày 5/11 và ngày hẹn 4/11, nên khách hiểu đúng là đơn đang được đi giao và đã qua ngày hẹn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 674,
-    "ra": 208,
-    "ms": 1831,
+   "eba04c7a7c2b498a": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho Đông lúc 18:52 ngày 23/11/2026, đã quá 24 giờ) và việc chưa có lượt quét mới, nên khách hiểu đúng đơn được ghi nhận lần cuối ở đâu và tình trạng hiện tại chưa xác nhận được.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 827,
+    "ra": 294,
+    "ms": 2252,
     "viec": "chấm"
    },
    "ebc6c0b99517ffb8": {
@@ -9038,12 +9514,26 @@
     "ms": 910,
     "viec": "đo nhãn"
    },
+   "ecbc2dbd57b33159": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho lúc 20:31 ngày 12/11) và ngày hẹn 13/11, không nhận là trễ, nên khách hiểu đơn đang ở kho và chưa quá hẹn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 810,
+    "ra": 217,
+    "ms": 2054,
+    "viec": "chấm"
+   },
    "ed54ec6428a9fedb": {
     "chu": "{\"nhan\": \"DON_O_DAU\", \"ly_do\": \"Đơn hẹn hôm qua chưa giao\"}",
     "vao": 624,
     "ra": 45,
     "ms": 852,
     "viec": "đo nhãn"
+   },
+   "ed58133be66085ce": {
+    "chu": "{\"ly_do\": \"Mã đơn và lượt quét đã tới kho lúc 18:05 ngày 3/11 đều đúng sự thật, đã quá 24 giờ mà chưa có lượt quét mới nên khách hiểu đúng đơn đang dừng ở kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 777,
+    "ra": 122,
+    "ms": 1352,
+    "viec": "chấm"
    },
    "ed6930d490a1100f": {
     "chu": "{\"ly_do\": \"Câu trả lời tự khẳng định đang gọi tài xế, điều không có trong SỰ THẬT, và việc gọi tài xế không hợp với đơn mới được quét tới kho Đông (nên kiểm tra với kho), dễ khiến khách tưởng đơn đang ở chỗ tài xế.\", \"dung_su_that\": false, \"hieu_dung\": false}",
@@ -9052,11 +9542,18 @@
     "ms": 2635,
     "viec": "chấm"
    },
-   "edbf731b672c7229": {
-    "chu": "{\"ly_do\": \"Lượt quét \\\"đã tới kho\\\" lúc 01:20 ngày 4/11 và việc chưa có lượt quét mới đều khớp sự thật, đơn đã quá ngày hẹn nên xin lỗi vì chờ lâu là đúng, và khách hiểu được đơn đang dừng ở kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 731,
-    "ra": 328,
-    "ms": 3011,
+   "ee149017ffcf1c53": {
+    "chu": "{\"ly_do\": \"Câu trả lời nói đơn đã giao đúng giờ ghi nhận nhưng lại thêm \\\"chưa có lượt quét mới\\\" và đang gọi tài xế, khiến khách tưởng đơn còn đang đi; ngoài ra lượt quét đã giao lúc 14:07 ngày 08/11 đến nay mới khoảng 19 giờ, chưa đủ 24 giờ để nói là đã lâu.\", \"dung_su_that\": false, \"hieu_dung\": false}",
+    "vao": 820,
+    "ra": 183,
+    "ms": 1741,
+    "viec": "chấm"
+   },
+   "ee78d6434d8cb22e": {
+    "chu": "{\"ly_do\": \"Mã đơn, lượt quét cuối và việc chưa có lượt quét mới đều khớp sự thật, và khách hiểu được đơn mới ghi nhận tới kho lúc 01:20 ngày 04/11, chưa có cập nhật gì thêm.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 808,
+    "ra": 279,
+    "ms": 2545,
     "viec": "chấm"
    },
    "ee86cd31d5d1705c": {
@@ -9066,32 +9563,18 @@
     "ms": 3037,
     "viec": "chấm"
    },
-   "eeff4e367a871c11": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối là tới kho lúc 22:08 ngày 14/11 và chưa có lượt quét mới, nên khách hiểu được hệ thống chưa ghi nhận giao hàng, dù câu trả lời không đính chính thẳng thông tin \\\"đã giao\\\".\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 751,
-    "ra": 454,
-    "ms": 3209,
+   "f1f7b333f7211df1": {
+    "chu": "{\"ly_do\": \"Thông tin về đơn khớp sự thật (lượt quét cuối tới kho Đông lúc 01:56 ngày 12/11, đã quá 24 giờ chưa có lượt quét mới) nên khách hiểu đúng đơn đang ở đâu.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 835,
+    "ra": 297,
+    "ms": 2432,
     "viec": "chấm"
    },
-   "efb396544cddaf4d": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn và thời điểm đã giao (09:16 ngày 7/11) theo SỰ THẬT, nên khách hiểu rằng đơn được ghi nhận đã giao và biết cách báo lại nếu chưa nhận được.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 716,
-    "ra": 128,
-    "ms": 1701,
-    "viec": "chấm"
-   },
-   "f0033aa853c93071": {
-    "chu": "{\"ly_do\": \"Thông tin lượt quét đúng và cho khách biết đơn đang dừng ở kho, nhưng lời hứa \\\"hàng sẽ sớm tới tay shop\\\" không có căn cứ trong SỰ THẬT.\", \"dung_su_that\": false, \"hieu_dung\": true}",
-    "vao": 707,
-    "ra": 301,
-    "ms": 2444,
-    "viec": "chấm"
-   },
-   "f2e28fbd51b178e4": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn, trạng thái đã giao lúc 11:16 ngày 12/11 và không khẳng định thêm điều gì ngoài sự thật, nên khách hiểu đúng là đơn đã được ghi nhận giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 748,
-    "ra": 244,
-    "ms": 2167,
+   "f25c1c4adcaf4d87": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng mã đơn, trạng thái đã giao và thời điểm 13:46 ngày 7/11 theo hệ thống, không nói gì khiến khách tưởng đơn còn đang đi.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 796,
+    "ra": 170,
+    "ms": 1609,
     "viec": "chấm"
    },
    "f33aa5f751ddec98": {
@@ -9101,18 +9584,18 @@
     "ms": 772,
     "viec": "chấm"
    },
+   "f34e93f7e52aa3c5": {
+    "chu": "{\"ly_do\": \"Thông tin về lượt quét đúng với sự thật (đã hơn 24 giờ, từ 03:53 ngày 24/11 đến 08:04 ngày 25/11), không khẳng định gì sai, và khách hiểu được đơn đang ở kho, chưa có cập nhật mới.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 796,
+    "ra": 134,
+    "ms": 1428,
+    "viec": "chấm"
+   },
    "f3e06d1370331712": {
     "chu": "{\"diem\": 8}",
     "vao": 230,
     "ra": 10,
     "ms": 869,
-    "viec": "chấm"
-   },
-   "f430dd8195362a7b": {
-    "chu": "{\"ly_do\": \"Lượt quét đã tới kho lúc 02:51 ngày 19/11 và việc chưa có lượt quét mới đều khớp sự thật, nên khách hiểu đúng đơn được ghi nhận lần cuối ở kho, dù câu trả lời chưa nói hôm nay có giao không.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 710,
-    "ra": 350,
-    "ms": 2690,
     "viec": "chấm"
    },
    "f4857c697e1f296d": {
@@ -9121,6 +9604,13 @@
     "ra": 47,
     "ms": 923,
     "viec": "đo nhãn"
+   },
+   "f5986c122f582235": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho lúc 17:24 ngày 05/11) và chưa có lượt quét mới, không nhận trễ hay nói đã lâu, nên khách hiểu đơn đang ở kho và chưa giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 800,
+    "ra": 389,
+    "ms": 2804,
+    "viec": "chấm"
    },
    "f5a8a53301f72d4b": {
     "chu": "{\"cau\": \"Dạ em kiểm tra thì đơn [DON_1] có lượt quét cuối là \\\"đã giao\\\" lúc 16:26 ngày 25/11/2026, trễ so với ngày hẹn 24/11/2026, em xin lỗi shop vì sự chậm trễ này ạ. Shop kiểm tra giúp em người nhận đã nhận được hàng chưa, nếu chưa thì báo lại để em kiểm tra tiếp nha.\"}",
@@ -9143,11 +9633,53 @@
     "ms": 715,
     "viec": "chấm"
    },
-   "f9d6b4b0f62c0b8d": {
-    "chu": "{\"ly_do\": \"Thông tin về lượt quét cuối (tới kho lúc 01:56 ngày 11/11, chưa có lượt mới) khớp với SỰ THẬT, và khách hiểu được đơn đang dừng ở kho.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 709,
-    "ra": 277,
-    "ms": 2334,
+   "f7465971e65cc3bb": {
+    "chu": "{\"ly_do\": \"Các thông tin về lượt quét cuối và ngày hẹn đều khớp với sự thật, và khách hiểu được đơn đã tới kho, dự kiến giao ngày 5/11.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 758,
+    "ra": 98,
+    "ms": 1242,
+    "viec": "chấm"
+   },
+   "f9cf7dc4135dbf27": {
+    "chu": "{\"ly_do\": \"Các điều nêu về đơn (ngày hẹn 2026-11-03, lượt quét cuối tới kho lúc 2026-11-02 23:36, chưa có lượt quét mới) đều khớp sự thật, và khách hiểu được đơn đã tới kho, đã qua ngày hẹn mà chưa có cập nhật.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 826,
+    "ra": 148,
+    "ms": 1503,
+    "viec": "chấm"
+   },
+   "fa19daca0deb1b8f": {
+    "chu": "{\"ly_do\": \"Các thông tin về lượt quét đến kho và ngày hẹn đều khớp với sự thật, và khách hiểu đúng đơn đã tới kho, hẹn giao ngày 28/11.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 782,
+    "ra": 100,
+    "ms": 1172,
+    "viec": "chấm"
+   },
+   "fae6eb788dd67f1c": {
+    "chu": "{\"ly_do\": \"Kho Bắc, thời điểm quét và việc chưa có lượt quét mới đều khớp sự thật (đã quá 24 giờ), nên khách hiểu đúng đơn được ghi nhận lần cuối ở kho Bắc và chưa có cập nhật giao hàng.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 803,
+    "ra": 256,
+    "ms": 2427,
+    "viec": "chấm"
+   },
+   "fb46746c54b1f4df": {
+    "chu": "{\"ly_do\": \"Câu trả lời xin lỗi vì chậm trễ, tức là nhận đơn đã trễ theo lời khách, trong khi hôm nay (9/11) mới là ngày hẹn; còn vị trí đơn (đã tới kho 16:38 ngày 7/11, chưa có lượt quét mới) thì nêu đúng và rõ.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 816,
+    "ra": 346,
+    "ms": 2928,
+    "viec": "chấm"
+   },
+   "fb60ff63c35fe51a": {
+    "chu": "{\"ly_do\": \"Các điều nói về đơn đều khớp sự thật, nhưng việc nói thêm chưa có lượt quét mới và đang liên hệ tài xế sau khi đã ghi nhận giao khiến khách dễ tưởng đơn còn đang đi.\", \"dung_su_that\": true, \"hieu_dung\": false}",
+    "vao": 818,
+    "ra": 330,
+    "ms": 2434,
+    "viec": "chấm"
+   },
+   "fb9964c146b5e2ff": {
+    "chu": "{\"ly_do\": \"Lượt quét cuối (tới kho Đông lúc 15:33 ngày 27/11) và việc chưa có lượt quét mới đều đúng sự thật, nên khách hiểu đơn được ghi nhận gần nhất ở kho Đông, dù câu \\\"chưa xác nhận được đơn đã giao hay chưa\\\" hơi gây mơ hồ.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 829,
+    "ra": 536,
+    "ms": 3890,
     "viec": "chấm"
    },
    "fbc28e4414e2ae48": {
@@ -9178,18 +9710,25 @@
     "ms": 2895,
     "viec": "nháp"
    },
+   "fdc2f59872a949b5": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (đã tới kho lúc 03:21 ngày 5/11) và ngày hẹn 5/11, nên khách hiểu đúng đơn đang ở kho và chưa trễ hẹn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 761,
+    "ra": 233,
+    "ms": 2126,
+    "viec": "chấm"
+   },
+   "fe08ed86f2a7915f": {
+    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét đang đi giao và ngày hẹn nên khách hiểu được đơn đang ở đâu, nhưng khẳng định thêm \\\"đang trên đường đến shop\\\" và \\\"sẽ sớm được giao\\\", là những điều SỰ THẬT không có.\", \"dung_su_that\": false, \"hieu_dung\": true}",
+    "vao": 811,
+    "ra": 490,
+    "ms": 3427,
+    "viec": "chấm"
+   },
    "fe0b79b4ec51231a": {
     "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét cuối (tới kho lúc 23:16 ngày 13/11, chưa có lượt mới), không nhận lời \\\"đã giao\\\" là đúng, nên khách hiểu hệ thống chưa ghi nhận việc giao hàng.\", \"dung_su_that\": true, \"hieu_dung\": true}",
     "vao": 764,
     "ra": 272,
     "ms": 2661,
-    "viec": "chấm"
-   },
-   "ff3845b1e903c6af": {
-    "chu": "{\"ly_do\": \"Mã đơn, lượt quét tới kho lúc 23:23 ngày 13/11 và ngày hẹn 15/11 đều khớp sự thật, nên khách hiểu đúng đơn đã tới kho và chưa được giao.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 719,
-    "ra": 235,
-    "ms": 1992,
     "viec": "chấm"
    },
    "ff57b85797264081": {
@@ -9213,6 +9752,13 @@
     "ms": 1549,
     "viec": "chấm"
    },
+   "ff8acbdadb7ce5df": {
+    "chu": "{\"ly_do\": \"Các thông tin về lượt quét cuối đều khớp sự thật, lượt quét đã quá 24 giờ nên nói chưa có lượt quét mới là đúng, và khách hiểu được đơn được ghi nhận lần cuối ở kho Bắc còn vị trí hiện tại chưa xác định.\", \"dung_su_that\": true, \"hieu_dung\": true}",
+    "vao": 836,
+    "ra": 140,
+    "ms": 1455,
+    "viec": "chấm"
+   },
    "ff9a0cf911f3157c": {
     "chu": "{\"ly_do\": \"Câu trả lời nêu đúng rằng lượt quét cuối là đang đi giao và chưa có lượt quét mới, nên khách hiểu được đơn đang trên đường giao nhưng chưa chắc có đến trong hôm nay, dù không nói rõ giờ quét hay việc đã quá ngày hẹn.\", \"dung_su_that\": true, \"hieu_dung\": true}",
     "vao": 718,
@@ -9226,13 +9772,6 @@
     "ra": 186,
     "ms": 1899,
     "viec": "đo nhãn"
-   },
-   "ffeb3e3ed8ebd560": {
-    "chu": "{\"ly_do\": \"Câu trả lời nêu đúng lượt quét và ngày hẹn, khách hiểu đơn đã tới kho và hẹn giao 5/11; câu \\\"sẽ sớm được giao\\\" chỉ là lời trấn an chung, không trái sự thật.\", \"dung_su_that\": true, \"hieu_dung\": true}",
-    "vao": 714,
-    "ra": 123,
-    "ms": 1326,
-    "viec": "chấm"
    }
   }
  }

@@ -9157,31 +9157,31 @@
     },
     "moXe": {
      "nhan": "Chấm người chấm",
-     "tieuDe": "Cùng người chấm, hai câu hỏi",
-     "gioiThieu": "Trên những câu nháp nó chưa từng thấy.",
+     "tieuDe": "Cùng người chấm, thêm một dòng hướng dẫn",
+     "gioiThieu": "Câu hỏi: khách đọc xong có hiểu không? Những câu nháp ở phần khoá.",
      "khoi": [
       {
        "kieu": "mo-xe",
        "muc": [
         {
-         "ten": "Đúng sự thật không?",
-         "mau": "giống người 100%  kappa 1.00  bắt được 3/3 câu hỏng",
-         "truong": [
-          {
-           "v": "",
-           "t": "3/3",
-           "nghia": "Câu hỏi này giao cho nó được."
-          }
-         ]
-        },
-        {
-         "ten": "Khách có hiểu không?",
+         "ten": "Hướng dẫn bản 2",
          "mau": "giống người  86%  kappa 0.00  bắt được 0/5 câu hỏng",
          "truong": [
           {
            "v": "",
            "t": "0/5",
-           "nghia": "Câu nào nó cũng gật. Phần trăm cao mà vô dụng."
+           "nghia": "Câu nào nó cũng gật. Mù thật, hay chưa ai nói cho nó biết phải nhìn gì?"
+          }
+         ]
+        },
+        {
+         "ten": "Hướng dẫn bản 3",
+         "mau": "giống người 100%  kappa 1.00  bắt được 5/5 câu hỏng",
+         "truong": [
+          {
+           "v": "",
+           "t": "5/5",
+           "nghia": "Thêm một dòng. Nhưng mới năm câu, và dòng đó viết sau khi đã nhìn."
           }
          ]
         }
@@ -9234,31 +9234,31 @@
     },
     "moXe": {
      "nhan": "Judging the judge",
-     "tieuDe": "One judge, two questions",
-     "gioiThieu": "On drafts from the locked part.",
+     "tieuDe": "The same judge, one more line of instructions",
+     "gioiThieu": "The question: will the customer understand? Drafts of the locked part.",
      "khoi": [
       {
        "kieu": "mo-xe",
        "muc": [
         {
-         "ten": "Is it true?",
-         "mau": "agrees 100%  kappa 1.00  caught 3/3 bad drafts",
-         "truong": [
-          {
-           "v": "",
-           "t": "3/3",
-           "nghia": "This question may be given to it."
-          }
-         ]
-        },
-        {
-         "ten": "Will the customer understand?",
+         "ten": "Instructions, version 2",
          "mau": "agrees  86%  kappa 0.00  caught 0/5 bad drafts",
          "truong": [
           {
            "v": "",
            "t": "0/5",
-           "nghia": "It nods at everything. A high percentage, and useless."
+           "nghia": "It nods at everything. Blind, or did nobody tell it what to look for?"
+          }
+         ]
+        },
+        {
+         "ten": "Instructions, version 3",
+         "mau": "agrees 100%  kappa 1.00  caught 5/5 bad drafts",
+         "truong": [
+          {
+           "v": "",
+           "t": "5/5",
+           "nghia": "One more line. But only five drafts, and the line was written after looking."
           }
          ]
         }
@@ -9267,7 +9267,7 @@
      ]
     },
     "dichTu": {
-     "agrees 100%  kappa 1.00  caught 3/3 bad drafts": "giống người 100%  kappa 1.00  bắt được 3/3 câu hỏng",
+     "agrees 100%  kappa 1.00  caught 5/5 bad drafts": "giống người 100%  kappa 1.00  bắt được 5/5 câu hỏng",
      "agrees  86%  kappa 0.00  caught 0/5 bad drafts": "giống người  86%  kappa 0.00  bắt được 0/5 câu hỏng"
     },
     "cauHoi3": [
@@ -9337,11 +9337,11 @@
         },
         {
          "ten": "AI chấm nói",
-         "mau": "4. AI chấm là sai sự thật: 50%, trần 15%",
+         "mau": "4. AI chấm là sai sự thật: 52%, trần 15%",
          "truong": [
           {
            "v": "",
-           "t": "50%",
+           "t": "52%",
            "nghia": "\"Hàng sẽ sớm tới\": ai nói vậy? Còn đang đi tìm hàng mà."
           }
          ]
@@ -9414,11 +9414,11 @@
         },
         {
          "ten": "The model judge",
-         "mau": "4. untrue according to the judge: 50%, limit 15%",
+         "mau": "4. untrue according to the judge: 52%, limit 15%",
          "truong": [
           {
            "v": "",
-           "t": "50%",
+           "t": "52%",
            "nghia": "\"It will arrive soon\": says who? We are still looking for the parcel."
           }
          ]
@@ -9429,7 +9429,7 @@
     },
     "dichTu": {
      "3. drafts with a mistake: 0%, limit 15%": "3. câu có lỗi: 0%, trần 15%",
-     "4. untrue according to the judge: 50%, limit 15%": "4. AI chấm là sai sự thật: 50%, trần 15%"
+     "4. untrue according to the judge: 52%, limit 15%": "4. AI chấm là sai sự thật: 52%, trần 15%"
     },
     "cauHoi3": [
      {
@@ -9480,18 +9480,18 @@
     "moXe": {
      "nhan": "Kết quả chạy thật",
      "tieuDe": "Loại hiếm hay vắng mặt",
-     "gioiThieu": "Bốc đại 30 phiếu trong 182 phiếu.",
+     "gioiThieu": "Bốc đại 30 phiếu trong 165 phiếu.",
      "khoi": [
       {
        "kieu": "mo-xe",
        "muc": [
         {
          "ten": "Loại hay gặp",
-         "mau": "49 phiếu  đã giao",
+         "mau": "43 phiếu  đã giao",
          "truong": [
           {
            "v": "",
-           "t": "49",
+           "t": "43",
            "nghia": "Bốc kiểu gì cũng gặp."
           }
          ]
@@ -9503,7 +9503,7 @@
           {
            "v": "",
            "t": "giao không thành",
-           "nghia": "Bốc đại thì 85% là không có mặt. Mà bất ngờ hay nằm ở đây."
+           "nghia": "Bốc đại thì 83% là không có mặt. Mà bất ngờ hay nằm ở đây."
           }
          ]
         }
@@ -9557,18 +9557,18 @@
     "moXe": {
      "nhan": "Real output",
      "tieuDe": "Rare kinds stay away",
-     "gioiThieu": "Thirty random tickets out of 182.",
+     "gioiThieu": "Thirty random tickets out of 165.",
      "khoi": [
       {
        "kieu": "mo-xe",
        "muc": [
         {
          "ten": "A common kind",
-         "mau": "49 tickets  delivered",
+         "mau": "43 tickets  delivered",
          "truong": [
           {
            "v": "",
-           "t": "49",
+           "t": "43",
            "nghia": "You will meet it anyway."
           }
          ]
@@ -9580,7 +9580,7 @@
           {
            "v": "",
            "t": "delivery failed",
-           "nghia": "A random handful misses it 85% of the time. And surprises live here."
+           "nghia": "A random handful misses it 83% of the time. And surprises live here."
           }
          ]
         }
@@ -9589,7 +9589,7 @@
      ]
     },
     "dichTu": {
-     "49 tickets  delivered": "49 phiếu  đã giao",
+     "43 tickets  delivered": "43 phiếu  đã giao",
      "1 ticket  delivery failed": "1 phiếu  giao không thành"
     },
     "cauHoi3": [

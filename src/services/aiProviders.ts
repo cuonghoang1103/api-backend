@@ -670,7 +670,7 @@ async function getEmbedder() {
  _embedder = await pipeline('feature-extraction', EMBEDDING_MODEL);
  logger.info('Embeddings model loaded', { durationMs: Date.now() - start });
     return _embedder;
-  })();
+  })().catch((e) => { _initPromise = null; throw e; }); // hỏng một lần thì lần sau nạp lại, đừng giữ mãi lời hứa hỏng
   return _initPromise;
 }
 

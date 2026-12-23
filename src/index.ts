@@ -1076,6 +1076,8 @@ async function startServer(): Promise<void> {
  uploadDir: config.uploadDir,
  database: process.env.DATABASE_URL?.split('@')[1] || 'not configured',
  });
+ // Câu hỏi CuongMini đầu tiên sau khi khởi động từng phải chờ hơn 14 giây vì nạp mọi thứ cùng lúc (CHAMLANDAU2412).
+ if (config.nodeEnv === 'production') setTimeout(() => { void import(path.join(__dirname, 'services', 'cuongMini', 'namSan.js')).then((m) => m.namSan()).catch((e) => logger.warn('nạp sẵn CuongMini hỏng', { error: String(e) })); }, 8000).unref();
  });
  } catch (error) {
     logger.error('Failed to start server', { error: error instanceof Error ? error.message : String(error) });

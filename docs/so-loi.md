@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — CuongMini — câu hỏi đầu tiên sau mỗi lần đưa bản mới phải chờ hơn 14 giây (CHAMLANDAU2412)
+- **Triệu chứng:** máy chủ vừa lên 90 giây, khách hỏi một câu thì 14 giây chưa ra chữ; các câu sau 3–8 giây.
+- **Nguyên nhân:** bản kiến thức, kho chủ đề khoá học và mô hình tìm kiếm đều chỉ nạp khi có câu hỏi đầu tiên (`ai.service.ts`), dồn vào đúng một người. Mô hình nạp hỏng một lần còn giữ mãi lời hứa hỏng.
+- **Cách sửa:** `services/cuongMini/namSan.ts` nạp lần lượt 8 giây sau khi máy chủ nghe cổng; `aiProviders.ts` cho nạp lại khi hỏng.
+- **Ảnh hưởng:** một người dùng đầu tiên sau mỗi lượt deploy.
+- **Bài học:** thử trên web thật ngay sau khi đổi bản, đừng chờ máy ấm rồi mới thử.
+
 ### 24/12/2026 — CuongMini — mắt lồi ra và bong bóng "…" treo trên đầu lúc trả lời (ROBOT2412)
 - **Triệu chứng:** đang trả lời thì robot đổi sang mắt tròn to, trên đầu nổi bong bóng ba chấm; mỗi trang một con khác nhau (robot, gấu pixel, gấu trúc, biểu tượng lấp lánh). Chủ web chê xấu.
 - **Nguyên nhân:** ảnh Lottie cũ dùng chung một kiểu "đang gõ" cho cả lúc chờ lẫn lúc viết; các mặt CuongMini do nhiều đợt làm riêng.

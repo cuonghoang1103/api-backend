@@ -64,10 +64,11 @@ async function getRedis(): Promise<ReturnType<typeof createClient>> {
 export const layRedis = getRedis;
 
 // ─── Quota limits (env-overridable) ──────────────────────
+// 24/12/2026: chủ web muốn người học hỏi thoải mái ⇒ đây chỉ là chốt chống máy phá, không phải hạn mức học.
 export const QUOTA_LIMITS = {
   perMinute: parseInt(process.env.QUOTA_PER_MINUTE || '30', 10),
-  perDay: parseInt(process.env.QUOTA_PER_DAY || '500', 10),
-  perMonth: parseInt(process.env.QUOTA_PER_MONTH || '10000', 10),
+  perDay: parseInt(process.env.QUOTA_PER_DAY || '2000', 10),
+  perMonth: parseInt(process.env.QUOTA_PER_MONTH || '40000', 10),
 } as const;
 
 // ─── Time helpers (UTC based, for predictable resets) ───

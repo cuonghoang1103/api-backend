@@ -24,11 +24,12 @@ import s09 from './debug-co-phuong-phap/s09-hom-qua-con-chay.mjs';
 import s10 from './debug-co-phuong-phap/s10-production.mjs';
 import s11 from './debug-co-phuong-phap/s11-bao-cao.mjs';
 import s12 from './debug-co-phuong-phap/s12-du-an-cuoi.mjs';
+import { veKhoa } from './_chung/hai-thu-tieng.mjs';
 
 /** Bài ĐÃ SOẠN (debug-co-phuong-phap/sNN-*.mjs, cùng slug) thay bài khung; bài chưa soạn giữ khung. Tiêu đề chương giữ nguyên từ khung. */
 const DA_SOAN = [s00, s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12];
 
-export default {
+export default veKhoa({
   category: { slug: 'backend', name: 'Backend', icon: 'Server', sortOrder: 1 },
   course: {
     slug: 'debug-co-phuong-phap',
@@ -49,7 +50,7 @@ export default {
     ['Section 0 — Debugging is the job', 'Mục 0 — Gỡ lỗi chính là công việc', 'Vì sao gỡ lỗi chiếm nửa thời gian của intern, và khoá này dạy nó như một quy trình.', [
       ['bat-dau-tai-day', 'Start here (1/2) — Why debugging is most of the job, and what this course gives you', 'Bắt đầu tại đây (1/2) — Vì sao gỡ lỗi là phần lớn công việc, và khoá này cho bạn điều gì', 'Một ngày của intern: đọc lỗi, tái hiện, sửa, chứng minh · Lịch sử chữ "bug": con bướm đêm trong máy Mark II (1947) và vì sao từ này có trước đó · Liên tưởng: bác sĩ khám bệnh — hỏi triệu chứng, xét nghiệm, chẩn đoán, không kê thuốc bừa · Lộ trình 12 chương và dự án 10 lỗi cài sẵn · Câu phỏng vấn hay gặp: "kể về lỗi khó nhất bạn từng sửa"'],
       ['bat-dau-khi-khong-co', 'Start here (2/2) — Debugging without a method: endless console.log, random edits', 'Bắt đầu tại đây (2/2) — Gỡ lỗi không phương pháp: console.log hàng giờ, sửa bừa', 'Ba kiểu gỡ lỗi tốn ngày: đoán rồi sửa, sửa nhiều chỗ một lúc, không ghi lại · Sự cố thật có nguồn: Cloudflare 02/07/2019 (một regex làm CPU 100% toàn cầu) · Knight Capital 2012 (cờ cũ bật lại, 440 triệu USD trong 45 phút) · Tình huống đồ án nhóm: cả nhóm sửa cùng một lỗi suốt đêm · Cam kết của khoá: mỗi lỗi một nhật ký gỡ lỗi'],
-      ['moi-truong-lab', 'Lab setup: the buggy sample app in Docker Compose', 'Dựng môi trường lab: ứng dụng mẫu nhiều lỗi trong Docker Compose', 'Clone repo dbg-lab, docker compose up, kiểm 4 dịch vụ chạy · Cài VS Code, IntelliJ IDEA Community, Chrome, curl, Postman/Bruno · Mac M1 vs Windows/WSL2: khác nhau chỗ nào · Lab: mở 3 lỗi mẫu, ghi lại triệu chứng chưa sửa'],
+      ['moi-truong-lab', 'Lab setup: the buggy sample app in Docker Compose', 'Dựng môi trường lab: ứng dụng mẫu nhiều lỗi trong Docker Compose', 'Clone repo dbg-lab, docker compose up, kiểm 4 dịch vụ chạy · Cài VS Code, IntelliJ IDEA, Chrome, curl, Postman/Bruno · Mac M1 vs Windows/WSL2: khác nhau chỗ nào · Lab: mở 3 lỗi mẫu, ghi lại triệu chứng chưa sửa'],
     ]],
     ['Chapter 1 — The debugging mindset: science on code', 'Chương 1 — Tư duy gỡ lỗi: phương pháp khoa học trên code', 'Tái hiện → khoanh vùng → giả thuyết → kiểm → sửa → chặn tái phát.', [
       ['quy-trinh', 'The loop: reproduce, isolate, hypothesise, test, fix, prevent', 'Vòng lặp: tái hiện, khoanh vùng, giả thuyết, kiểm, sửa, chặn tái phát', 'Mỗi bước trả lời một câu hỏi · Liên tưởng thợ sửa xe máy: nghe tiếng, thay từng bộ phận nghi ngờ · Sửa triệu chứng vs sửa nguyên nhân gốc · Mẫu nhật ký gỡ lỗi (triệu chứng, đã thử, kết quả, kết luận)'],
@@ -149,4 +150,4 @@ export default {
       ['tong-ket', 'Final quiz and checklist', 'Kiểm tra tổng kết và checklist', '20 câu trộn cả khoá · Checklist gỡ lỗi in ra dán cạnh màn hình'],
     ]],
   ]).map((sec, i) => (DA_SOAN[i] ? ghep(sec, DA_SOAN[i]) : sec)),
-};
+});

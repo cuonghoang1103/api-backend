@@ -4,7 +4,7 @@
  * job tổng ci-xanh, actionlint); phần 2 chạy act (sự kiện pull_request) trên BẢN CHÉP SẠCH: lượt xanh + lượt cài lỗi IDOR;
  * phần 3 dựng cổng giữ main cục bộ (scripts/cong-main) và thử bốn đường đưa mã vào main. Output THẬT trên máy nhà.
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const CP = `== 1. Đọc .github/workflows/ci.yml (chưa chạy gì)
   ✔ chạy khi push lên main VÀ khi có pull request
@@ -306,15 +306,15 @@ jobs:
 
 
 const NGUON = [
-  nguon('🧰', 'act — chạy GitHub Actions trên máy của bạn', 'nektosact.com', 'https://nektosact.com/'),
-  nguon('🔍', 'actionlint — kiểm tĩnh workflow GitHub Actions', 'github.com/rhysd/actionlint', 'https://github.com/rhysd/actionlint'),
+  nguon('🧰', 'act — running GitHub Actions on your own machine|||act — chạy GitHub Actions trên máy của bạn', 'nektosact.com', 'https://nektosact.com/'),
+  nguon('🔍', 'actionlint — static checks for GitHub Actions workflows|||actionlint — kiểm tĩnh workflow GitHub Actions', 'github.com/rhysd/actionlint', 'https://github.com/rhysd/actionlint'),
   nguon('📘', 'GitHub Docs — Troubleshooting required status checks', 'docs.github.com', 'https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks'),
 ].join('\n');
 
 const THE = [
-  lienKet({ khoa: 'testing', bai: 'tst-9-5-lab-ci', title: 'Testing Lab 9 — Sửa một pipeline hỏng tới khi check bắt buộc chặn được', sub: 'Thêm một bài tập cùng dạng.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'github-actions', bai: 'ga-6-5-soat', title: 'GitHub Actions 6.5 — Một script soát cả kho bằng một câu lệnh', sub: 'Phần 1 của checkpoint này, làm cho mọi repo.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'github-actions', bai: 'ga-15-1-ci-cho-pr', title: 'GitHub Actions 15.1 — CI cho pull request: bốn job, một Postgres thật', sub: 'Dự án cuối khoá GitHub Actions, cùng hình dạng.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-9-5-lab-ci', title: 'Testing Lab 9 — Fix a broken pipeline until the required check blocks a bug|||Testing Lab 9 — Sửa một pipeline hỏng tới khi check bắt buộc chặn được', sub: 'One more exercise of the same kind.|||Thêm một bài tập cùng dạng.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'github-actions', bai: 'ga-6-5-soat', title: 'GitHub Actions 6.5 — A script that audits a repository in one command|||GitHub Actions 6.5 — Một script soát cả kho bằng một câu lệnh', sub: 'Part 1 of this checkpoint, done for any repo.|||Phần 1 của checkpoint này, làm cho mọi repo.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'github-actions', bai: 'ga-15-1-ci-cho-pr', title: 'GitHub Actions 15.1 — CI for pull requests: four jobs, a real Postgres, one required check|||GitHub Actions 15.1 — CI cho pull request: bốn job, một Postgres thật', sub: 'The final project of the GitHub Actions course, the same shape.|||Dự án cuối khoá GitHub Actions, cùng hình dạng.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -409,8 +409,8 @@ ${spring(true, 'Checkpoint 9 of the Spring course has the same shape; for Spring
 <li>Part 3: only a green commit reaches main; force push and deletion refused.</li>
 <li>A checker must be seen failing for the right reason before you trust it.</li>
 </ul>
-${NGUON}
-${THE}
+${ve(NGUON, 'en')}
+${ve(THE, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -498,8 +498,8 @@ ${spring(false, 'Checkpoint 9 của khoá Spring có cùng hình dạng; với S
 <li>Phần 3: chỉ commit xanh vào được main; force push và xoá bị từ chối.</li>
 <li>Bộ kiểm phải được thấy hỏng vì đúng lý do rồi mới tin.</li>
 </ul>
-${NGUON}
-${THE}
+${ve(NGUON, 'vi')}
+${ve(THE, 'vi')}
 </div>
 `,
 };

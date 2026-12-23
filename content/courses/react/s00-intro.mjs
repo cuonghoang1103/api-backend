@@ -223,7 +223,7 @@ export default {
 <p>Who this course is for: students taking FER202 at FPT (or anyone who learned React from a university syllabus), with JavaScript that is still a bit shaky, who want to be ready for a first frontend job interview. Every time an unfamiliar piece of JavaScript appears — destructuring, spread, <code>?.</code>, <code>async/await</code> — it is explained right where it appears, in a short "JS quick reminder". Lesson 0.3 collects all of them in one place.</p>
 
 <h3>React in one picture: the UI is a function of the state</h3>
-${slide('rx-00', 3, 'UI = f(state): sửa dữ liệu, React vẽ lại')}
+${slide('rx-00', 3, 'UI = f(state): change the data, React redraws')}
 <p>Look at the slide. On the left is the <strong>state</strong> (the data your screen depends on right now): an array of three time slots at a clinic, one of them already booked. In the middle is a <strong>component</strong>: an ordinary JavaScript function that receives that data and returns a description of the screen. On the right is the result the user sees: "2 slots left", one grey button, two green ones.</p>
 <p>The important part is what you <em>do not</em> do. You never write "find the second button and turn it grey, then find the counter and subtract one". You change the data — mark the 08:30 slot as taken — and React calls your function again, compares the new description with the previous one, and patches only the parts of the page that differ. The words you will meet for this, with their Vietnamese meaning:</p>
 <ul>
@@ -260,7 +260,7 @@ function DatLich({ khungGio }: { khungGio: KhungGio[] }) {
 <p>Two more facts to keep straight from day one. First, React is a <strong>library</strong>, not a full framework: it only renders UI. Routing, forms, fetching data from a server and testing come from other libraries you choose (this course picks the ones companies use in 2026: React Router, React Hook Form + Zod, TanStack Query, Vitest + Testing Library). Second, the same component model runs in several places: in the browser with <code>react-dom</code>, on phones with React Native, and on the server inside frameworks such as Next.js. Learning React once pays off in all three.</p>
 
 <h3>Where React came from: twelve dates you can check</h3>
-${slide('rx-00', 4, 'Dòng thời gian React 2012–2026, mọi mốc có nguồn')}
+${slide('rx-00', 4, 'React timeline 2012–2026, every date with a source')}
 <p>History matters in interviews for a simple reason: it explains why the code you meet at work looks the way it does. A 2018 codebase full of classes, a 2020 one full of hooks, a 2025 one with Server Components — all are "React", written in different eras. Every date on the slide was checked against a primary source (the React blog on react.dev, the <code>CHANGELOG.md</code> in the React repository, or the archived blog at legacy.reactjs.org), checked in September 2026.</p>
 <table>
 <thead><tr><th>Date</th><th>What happened</th><th>Source</th></tr></thead>
@@ -295,7 +295,7 @@ ${slide('rx-00', 4, 'Dòng thời gian React 2012–2026, mọi mốc có nguồ
 </ul>
 
 <h3>React compared with Vue, Angular and Svelte</h3>
-${slide('rx-00', 5, 'React, Vue, Angular, Svelte — bốn triết lý')}
+${slide('rx-00', 5, 'React, Vue, Angular, Svelte: four philosophies')}
 <p>The table on the slide compares the four most common choices, with the version each package had on npm in September 2026 (checked with <code>npm view</code>). A few points deserve more than a table cell:</p>
 <ul>
 <li><strong>React</strong> writes the UI in JSX, which is just JavaScript with a tag syntax. There is little "magic": a list is <code>array.map</code>, a condition is a normal <code>? :</code>. The price is that you must be comfortable with JavaScript, and you must choose your own router, form library, and so on.</li>
@@ -309,13 +309,13 @@ ${slide('rx-00', 5, 'React, Vue, Angular, Svelte — bốn triết lý')}
 <p>A good answer in 4 lines: React is a JavaScript library for building UIs from components. I describe what the UI should look like for the current state; React re-renders and updates the DOM when state changes. It only covers the view layer, so a project picks its own router, data fetching and form libraries — Angular ships all of those built in. The same component model also runs on mobile with React Native.</p></div>
 
 <h3>From FER202 to what companies do</h3>
-${slide('rx-00', 6, 'Bản đồ FER202 → công ty')}
+${slide('rx-00', 6, 'The map from FER202 to a company')}
 <p>If you are taking FER202, you already have the foundations: components, props, state, events, lists, maybe Redux. What differs at work in 2026 is mostly the <em>tooling around</em> those foundations. The slide maps each piece, and says which chapter of this course teaches the modern version.</p>
 <div class="callout"><p><strong>🎓 At FER202 you do it this way — 💼 at work they do it that way.</strong></p>
 <p>Create React App, PropTypes, class components with <code>componentDidMount</code>, Redux with thunk, React-Bootstrap → Vite + TypeScript, function components with hooks, TanStack Query for server data, Zustand for client state, Tailwind or CSS Modules · <em>Why:</em> the syllabus tools are not wrong — they teach the same ideas and are fine for a lab — but CRA was deprecated in February 2025, TypeScript catches mistakes before the code runs instead of warning in the console like PropTypes, and hooks are the only style new React documentation teaches. You will still meet the FER202 style in older company projects; knowing both, and why things moved, is exactly what an interviewer wants to hear.</p></div>
 
 <h3>Where this course takes you</h3>
-${slide('rx-00', 7, 'Lộ trình khoá: Mục 0 → Chương 14')}
+${slide('rx-00', 7, 'Course road map: Section 0 → Chapter 14')}
 <p>The course runs from this section to Chapter 14 and builds one project the whole way: <strong>"Đặt lịch phòng khám An Tâm"</strong>, a clinic booking app. By the end of Section 0 you have a Vite + TypeScript project with a static home page and one passing test. Chapters 1–5 add components, state, forms and shared state; 6–9 add a (mocked) API, routing, performance and a full test suite; Chapter 10 is the mid-course project, where you finish the app yourself; 11–14 go deeper (React internals, React 19 features, architecture, going to production).</p>
 <p>Each chapter ends with <strong>🛠 Keep building the project</strong>: steps, a "done when" you can check (a green test or a matching screenshot) and a solution you open only after trying. Other courses on this site connect here: <a href="/courses/typescript">TypeScript</a> for the type system, <a href="/courses/testing">Testing</a> for testing in depth, <a href="/courses/nextjs">Next.js</a> after Chapter 7, <a href="/courses/github-actions">GitHub Actions</a> for CI in Chapter 14.</p>
 
@@ -613,7 +613,7 @@ ${slide('rx-00', 7, 'Lộ trình khoá: Mục 0 → Chương 14')}
 <p class="lead">Lesson 1/2 claimed that describing the screen from the data prevents a whole class of bugs. This lesson proves it with a real experiment you can run: a small booking page written the "edit the DOM by hand" way goes out of sync after one Cancel click, and the same page in React does not. Then we turn to you: how to study this course without burning out, and the project you will build from now to Chapter 14.</p>
 
 <h3>The experiment: a booking page written with jQuery</h3>
-${slide('rx-00', 8, 'jQuery: màn hình lệch dữ liệu sau một lần Huỷ (log thật)')}
+${slide('rx-00', 8, 'jQuery: the screen disagrees with the data after one Cancel (real log)')}
 <p>jQuery is the library that ran most interactive websites before React. It is still in many older company systems, and it is a fair stand-in for "any code that edits the page directly". The page has three time slots (08:00, 08:30, 09:00), a line "3 slots left", a line "My bookings (0)", and an empty "my bookings" list. The data also lives in an array, <code>khungGio</code>, because somebody knew it should.</p>
 <p>Week 1: student A writes the <strong>Book</strong> button. To keep the page correct they must remember <em>four</em> places on the page plus the array:</p>
 <pre><code class="language-js">$('#khung-gio').on('click', '.dat', function () {
@@ -647,7 +647,7 @@ Huỷ 08:00
 <p>The bug is not jQuery&#39;s fault, and it is not student B&#39;s either. The structure made it likely: the data and the screen were kept <strong>separately</strong>, and every event handler had to remember every place that depends on what it changed. With 3 places that is annoying; in a real FER202 project with a header badge, a sidebar, a dashboard and a history list, it is a matter of weeks before one handler forgets one place.</p>
 
 <h3>The same scenario in React: one source of truth</h3>
-${slide('rx-00', 9, 'React: mọi con số tính từ một mảng — test xanh')}
+${slide('rx-00', 9, 'React: every number comes from one array, tests green')}
 <p>Here is the React version. It is real code from this course&#39;s project folder, type-checked with <code>tsc</code> and tested with Vitest (you will understand every line by the end of Chapter 2; for now read it like a story):</p>
 <pre><code class="language-tsx">import { useState } from 'react'
 
@@ -727,7 +727,7 @@ ${SD.motNguonEn}
 <p>Answer: with direct DOM manipulation, the data and the screen are kept separately, so every event handler must update every place that shows that data; as the app grows, handlers forget places and the UI drifts out of sync. React makes the UI a function of the state: I update the state, React re-renders and patches the DOM, so there is one source of truth. It also gives components for reuse and a testing story. For a tiny widget on a static page, plain DOM is still fine.</p></div>
 
 <h3>Learning React without burning out</h3>
-${slide('rx-00', 10, 'Lộ trình tối thiểu và đầy đủ, mỗi buổi 60–90 phút')}
+${slide('rx-00', 10, 'The minimum and the full road map, 60–90 minutes per session')}
 <p>This course is long on purpose: every lesson has real output, a practice exercise and a project step. Nobody should read it cover to cover in a week. Two paths:</p>
 <table>
 <thead><tr><th>Path</th><th>Chapters</th><th>Good for</th><th>Rough time</th></tr></thead>
@@ -747,7 +747,7 @@ ${slide('rx-00', 10, 'Lộ trình tối thiểu và đầy đủ, mỗi buổi 6
 </ul>
 
 <h3>The project you will build: "Đặt lịch phòng khám An Tâm"</h3>
-${slide('rx-00', 11, 'Dự án xuyên suốt — ảnh chụp thật sau Mục 0')}
+${slide('rx-00', 11, 'The course project: a real screenshot after Section 0')}
 <p>From Lesson 0.1 to Chapter 14 you build one app: booking appointments at a fictional clinic. The data is fixed for the whole course so that every chapter fits together: four specialties, six doctors, time slots, patients and appointments. Their TypeScript types (Lesson 0.3 explains the syntax) are:</p>
 <pre><code class="language-ts">// src/types.ts
 export type ChuyenKhoa = 'noi' | 'nhi' | 'da-lieu' | 'rang-ham-mat';
@@ -1002,13 +1002,13 @@ export interface LichHen { id: string; bacSiId: string; khungGioId: string; benh
 <p>Slide 3–7 thuộc Bắt đầu tại đây (1/2) — React là gì, lịch sử với mốc đã kiểm, so sánh với Vue, Angular, Svelte, và bản đồ FER202 sang công ty. Slide 8–11 thuộc Bắt đầu tại đây (2/2): thí nghiệm jQuery làm trang lệch dữ liệu, cùng luồng đó bằng React, lộ trình học và dự án. Slide 12–17 là Bài 0.1 (cài đặt với Vite và TypeScript, đo so với Create React App trên cùng máy), 18–22 là Bài 0.2 (JSX), 23–27 là Bài 0.3 (JavaScript bạn cần). Ba slide cuối là sai lầm hay gặp, bảng tra nhanh và bước dự án đầu tiên. Mọi output terminal và ảnh chụp đều THẬT: ghi ngày 25/09/2026 với create-vite 9.2.1, React 19.3.0, Vite 8.3.1, TypeScript 6.0.3 và Vitest 5.0.1 trên Node 22.22.2.</p>
 </div>
 ${gallery('rx-00', [
-  [1, 'Bìa'], [2, 'Bản đồ Mục 0'],
-  [3, 'UI là hàm của state'], [4, 'Mười hai mốc lịch sử có nguồn'], [5, 'React, Vue, Angular, Svelte'], [6, 'FER202 → công ty'], [7, 'Khoá đưa bạn tới đâu'],
-  [8, 'jQuery: màn hình lệch dữ liệu'], [9, 'React: một nguồn sự thật'], [10, 'Học không kiệt sức'], [11, 'Dự án xuyên suốt'],
-  [12, 'npm create vite'], [13, 'CRA so với Vite, đo thật'], [14, 'Cấu trúc dự án'], [15, 'index.html → main.tsx → App.tsx'], [16, 'Trang mặc định và HMR'], [17, 'vite build không kiểm kiểu'],
-  [18, 'JSX thành lời gọi hàm'], [19, 'Phần tử JSX là object'], [20, 'Bốn luật JSX'], [21, 'Cái gì hiện ra trong { }'], [22, 'Lớp phủ lỗi của Vite'],
-  [23, 'Destructuring và spread'], [24, 'map, filter, find, reduce'], [25, '?. và ??'], [26, 'import và export'], [27, 'async/await'],
-  [28, 'Sai lầm hay gặp'], [29, 'Bảng tra nhanh'], [30, 'Tự gõ tiếp dự án'],
+  [1, ['Cover', 'Bìa']], [2, ['Section 0 map', 'Bản đồ Mục 0']],
+  [3, ['UI = f(state): change the data, React redraws', 'UI là hàm của state']], [4, ['React timeline 2012–2026, every date with a source', 'Mười hai mốc lịch sử có nguồn']], [5, ['React, Vue, Angular, Svelte: four philosophies', 'React, Vue, Angular, Svelte']], [6, ['The map from FER202 to a company', 'FER202 → công ty']], [7, ['Course road map: Section 0 → Chapter 14', 'Khoá đưa bạn tới đâu']],
+  [8, ['jQuery: the screen disagrees with the data after one Cancel (real log)', 'jQuery: màn hình lệch dữ liệu']], [9, ['React: every number comes from one array, tests green', 'React: một nguồn sự thật']], [10, ['The minimum and the full road map, 60–90 minutes per session', 'Học không kiệt sức']], [11, ['The course project: a real screenshot after Section 0', 'Dự án xuyên suốt']],
+  [12, ['npm create vite: two questions, under one second', 'npm create vite']], [13, ['CRA against Vite: same machine, same day', 'CRA so với Vite, đo thật']], [14, ['The project structure: you live only in src/', 'Cấu trúc dự án']], [15, ['index.html → main.tsx → App.tsx', 'index.html → main.tsx → App.tsx']], [16, ['Vite\'s default page: a real screenshot', 'Trang mặc định và HMR']], [17, ['vite build does NOT check types; tsc -b does', 'vite build không kiểm kiểu']],
+  [18, ['JSX becomes function calls before it reaches the browser', 'JSX thành lời gọi hàm']], [19, ['A JSX element is only an object that describes', 'Phần tử JSX là object']], [20, ['Four JSX rules, with real tsc errors', 'Bốn luật JSX']], [21, ['Inside { }: the number 0 shows, true/false/null disappear', 'Cái gì hiện ra trong { }']], [22, ['Vite\'s error overlay: a real screenshot', 'Lớp phủ lỗi của Vite']],
+  [23, ['Destructuring and spread, really run', 'Destructuring và spread']], [24, ['map, filter, find, reduce on danhSachBacSi', 'map, filter, find, reduce']], [25, ['?. and ??, with a truthy/falsy table', '?. và ??']], [26, ['import/export: the right name, the right kind', 'import và export']], [27, ['async/await: the real printing order', 'async/await']],
+  [28, ['Common mistakes', 'Sai lầm hay gặp']], [29, ['Quick reference', 'Bảng tra nhanh']], [30, ['Type the project further', 'Tự gõ tiếp dự án']],
 ])}
 `,
     },
@@ -1037,7 +1037,7 @@ $ npm -v</code></pre>
 <p>Which Node do you need? The tools themselves say it, in the <code>engines</code> field of their <code>package.json</code> (checked in <code>node_modules</code>, September 2026): Vite 8.3.1 needs <code>^20.19.0 || &gt;=22.12.0</code>, and Vitest 5.0.1 needs <code>^22.12.0 || ^24.0.0 || &gt;=26.0.0</code>. So: <strong>Node 22.12 or newer, or Node 24</strong>. If <code>node -v</code> prints v18 or v20, install a current LTS from nodejs.org (or with a version manager such as nvm or fnm) before continuing. Any editor works; the course assumes VS Code, which understands TypeScript and JSX without plugins.</p>
 
 <h3>Creating the project</h3>
-${slide('rx-00', 12, 'npm create vite: hai câu hỏi, dưới một giây')}
+${slide('rx-00', 12, 'npm create vite: two questions, under one second')}
 <p>Open a terminal in the folder where you keep your projects and run the command from the slide. <code>npm create vite@latest</code> downloads the latest <code>create-vite</code> package and runs it; <code>phong-kham</code> is the folder name; everything after the lone <code>--</code> is passed to create-vite, here <code>--template react-ts</code> (React + TypeScript). The real interactive session asked two questions:</p>
 <pre><code class="language-bash">$ npm create vite@latest phong-kham -- --template react-ts</code></pre>
 <div class="out">&gt; npx
@@ -1089,7 +1089,7 @@ found 0 vulnerabilities</div>
 <p>If you prefer no questions at all (for scripts or CI), the tool tells you how: <code>npm create vite@latest phong-kham -- --template react-ts --no-interactive</code>.</p>
 
 <h3>Why not Create React App? Measured, same machine, same day</h3>
-${slide('rx-00', 13, 'CRA so với Vite: đo cùng máy, cùng ngày')}
+${slide('rx-00', 13, 'CRA against Vite: same machine, same day')}
 <p>FER202 material often still starts with <code>npx create-react-app</code>. It still works in 2026 — and it installs React 19.3.0 — so the fair question is what it costs. We ran both on the same machine on 25 September 2026:</p>
 <pre><code class="language-bash">$ npx -y create-react-app@latest thu-cra</code></pre>
 <div class="out">npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. …
@@ -1126,7 +1126,7 @@ added 1292 packages in 48s
 <p><code>npx create-react-app my-app</code>, JavaScript files, <code>npm start</code> on port 3000, <code>npm run eject</code> when you need to change the webpack config → <code>npm create vite@latest my-app -- --template react-ts</code>, TypeScript from the first file, <code>npm run dev</code> on port 5173, a seven-line <code>vite.config.ts</code> you edit directly · <em>Why:</em> CRA is deprecated and unmaintained, 48 times more packages, with known vulnerabilities,, and a dev server that takes seconds instead of a fraction of a second. You will still meet CRA in older company projects: recognise it by <code>react-scripts</code> in <code>package.json</code>. Migrating such a project to Vite is a common first task for a new hire, and react.dev has a guide for it.</p></div>
 
 <h3>What is in the project</h3>
-${slide('rx-00', 14, 'Cấu trúc dự án: bạn chỉ sống trong src/')}
+${slide('rx-00', 14, 'The project structure: you live only in src/')}
 <p>The fresh project has 18 files (without <code>node_modules</code>). You will spend almost all your time in <code>src/</code>, but you should know what each file is for:</p>
 <ul>
 <li><code>index.html</code> — the only HTML page of the app. Its body is just <code>&lt;div id="root"&gt;&lt;/div&gt;</code> and a <code>&lt;script type="module" src="/src/main.tsx"&gt;</code>. In CRA it lived in <code>public/</code>; in Vite it is at the root because Vite treats it as the entry point.</li>
@@ -1166,7 +1166,7 @@ createRoot(document.getElementById('root')!).render(
 <p>Answer: webpack bundles the whole application before the dev server can serve a page, so start-up time grows with the app. Vite&#39;s dev server serves source files as native ES modules and transforms each file only when the browser requests it; dependencies are pre-bundled once and cached. Updates after a save go through HMR for just the changed module. For production it still bundles (with Rolldown in Vite 8) and minifies. Measured on the same machine: about 7 s for CRA versus 0.3–0.4 s for Vite.</p></div>
 
 <h3>The starter page, hot updates and DevTools</h3>
-${slide('rx-00', 16, 'Trang mặc định của Vite — ảnh chụp thật')}
+${slide('rx-00', 16, 'Vite\'s default page: a real screenshot')}
 <p>The screenshot on the slide is the real page, taken with Playwright from the dev server. Seeing it proves the whole chain works: Node, npm, Vite, React and the TypeScript template. Now try the feature that makes daily work pleasant, <strong>HMR (Hot Module Replacement)</strong>: with the page open, change a sentence in <code>src/App.tsx</code> and save. We measured it with a script that edits the file while a real browser is watching:</p>
 <div class="out">TRƯỚC: Khám nhanh, hẹn đúng giờ, không phải xếp hàng.
 SAU: Đặt lịch online, đến là khám. (100 ms)
@@ -1181,7 +1181,7 @@ SAU: Đặt lịch online, đến là khám. (100 ms)
 <!-- CHAY-O-MAY: cài React Developer Tools trên Chrome, mở localhost:5173 của phong-kham, chụp tab Components (thấy <App>) để thêm vào slide/bài 0.1 -->
 
 <h3>vite build does not check types — tsc -b does</h3>
-${slide('rx-00', 17, 'vite build KHÔNG kiểm kiểu — tsc -b mới kiểm')}
+${slide('rx-00', 17, 'vite build does NOT check types; tsc -b does')}
 <p>This is the fact that surprises everyone once. To make development fast, Vite only <em>strips</em> TypeScript types; it never checks them. We put a deliberate type error in <code>App.tsx</code> — <code>const namNay: string = new Date().getFullYear()</code> (a number stored in a string variable) — and ran three commands:</p>
 <pre><code class="language-bash">$ npx tsc -b</code></pre>
 <div class="out">src/App.tsx(13,9): error TS2322: Type 'number' is not assignable to type 'string'.</div>
@@ -1575,7 +1575,7 @@ Dòng import đầu thêm các phép so như <code>toBeInTheDocument()</code>. D
 <p>Every output here was produced on the course machine with TypeScript 6.0.3, React 19.3.0 and Vite 8.3.1. The examples use the clinic project: doctor cards, opening hours, the number of appointments.</p>
 
 <h3>JSX is function calls in disguise</h3>
-${slide('rx-00', 18, 'JSX thành lời gọi hàm trước khi tới trình duyệt')}
+${slide('rx-00', 18, 'JSX becomes function calls before it reaches the browser')}
 <p>Take a tiny component that shows one doctor:</p>
 <pre><code class="language-tsx">export function TheBacSi() {
   const ten = 'BS. Trần Thu Hà'
@@ -1625,7 +1625,7 @@ $RefreshReg$(_c, "TheBacSi");</code></pre>
 <p>Answer: JSX is a syntax extension for JavaScript that lets you write UI as tags. The browser never sees it: a compiler (Babel, TypeScript, or Oxc inside Vite) turns each tag into a function call — <code>jsx(type, props)</code> with the new runtime, <code>React.createElement</code> with the classic one — which returns a plain object describing the element. That is why JSX follows JavaScript rules: <code>className</code> instead of <code>class</code>, one root per expression, and only expressions inside curly braces.</p></div>
 
 <h3>An element is just an object</h3>
-${slide('rx-00', 19, 'Một phần tử JSX chỉ là một object mô tả')}
+${slide('rx-00', 19, 'A JSX element is only an object that describes')}
 <p>If <code>&lt;h1&gt;</code> becomes a function call, what does the call return? We ran it and printed the result:</p>
 <pre><code class="language-tsx">const tieuDe = &lt;h1 className="to"&gt;Phòng khám An Tâm&lt;/h1&gt;
 console.log('typeof:', typeof tieuDe)
@@ -1644,7 +1644,7 @@ console.log(tieuDe)</code></pre>
 ${SD.phanTuEn}
 
 <h3>Four JSX rules, each with the error you will see</h3>
-${slide('rx-00', 20, 'Bốn luật JSX — lỗi tsc thật')}
+${slide('rx-00', 20, 'Four JSX rules, with real tsc errors')}
 <p>Every rule follows from "JSX becomes a function call with a props object". We wrote each mistake on purpose and ran <code>tsc</code> (the same check your editor runs while you type).</p>
 <p><strong>1. One root element per expression.</strong> A function returns one value; <code>return &lt;h1/&gt;&lt;p/&gt;</code> would be two calls side by side, which is not valid JavaScript.</p>
 <pre><code class="language-tsx">export function TrangChu() {
@@ -1682,7 +1682,7 @@ loi/if.tsx(2,54): error TS1381: Unexpected token. Did you mean &#96;{'}'}&#96; o
 <p>Fix: <code>style={{ color: 'red' }}</code>. The outer braces mean "a JavaScript expression", the inner ones are the object; CSS properties are camelCase (<code>backgroundColor</code>, <code>fontSize</code>), and numbers are pixels (<code>{{ marginTop: 8 }}</code>). Comments inside JSX are expressions too: <code>{/* ghi chú */}</code>.</p>
 
 <h3>What shows up inside { }</h3>
-${slide('rx-00', 21, 'Trong { }: số 0 hiện ra, true/false/null biến mất')}
+${slide('rx-00', 21, 'Inside { }: the number 0 shows, true/false/null disappear')}
 <p>The rules above are about compiling. This part is about rendering: which values actually appear on the page. We rendered each case to HTML with <code>renderToStaticMarkup</code> (a function from <code>react-dom/server</code> that returns the HTML React would produce):</p>
 <pre><code class="language-tsx">const soLichHen = 0
 const ds: string[] = []
@@ -1736,7 +1736,7 @@ ${SD.dieuKienEn}
 <p>Nested ternaries (<code>a ? x : b ? y : z</code>) are legal but hard to read; once you need a third branch, move the logic into a variable or a small component. The home page you build in Lesson 0.3 uses the ternary pattern for the red "Nghỉ" cell: <code>className={dong.gio === 'Nghỉ' ? 'nghi' : undefined}</code> — <code>undefined</code> means "no attribute at all".</p>
 
 <h3>When JSX does not even parse: Vite&#39;s error overlay</h3>
-${slide('rx-00', 22, 'Lớp phủ lỗi của Vite — ảnh chụp thật')}
+${slide('rx-00', 22, 'Vite\'s error overlay: a real screenshot')}
 <p>Type errors show up in the editor and in <code>tsc</code>. Syntax errors — JSX the parser cannot understand — also show up right in the browser. We removed one slash from an <code>&lt;img /&gt;</code> in the clinic home page with the dev server running; the screenshot on the slide is what the page turned into. The overlay header says <code>[plugin:vite:oxc] Transform failed with 4 errors</code>, and the first error points exactly at the unclosed tag, with "Opened here" under <code>&lt;img</code> and "Expected <code>&lt;/img&gt;</code>" where the parser gave up.</p>
 <p>How to read it: one mistake produced four errors, because after a broken tag the parser misreads everything that follows (<code>section</code>, <code>main</code>…). Always fix the <strong>first</strong> error, save, and look again; the others usually disappear. The overlay is Vite&#39;s (the Oxc transformer inside the React plugin), not React&#39;s, and it vanishes by itself as soon as the file compiles again.</p>
 
@@ -2153,7 +2153,7 @@ Lỗi: Assignment to constant variable.</div>
 </ul>
 
 <h3>Destructuring: pulling fields out by name or position</h3>
-${slide('rx-00', 23, 'Destructuring và spread, chạy thật')}
+${slide('rx-00', 23, 'Destructuring and spread, really run')}
 <p>Destructuring is the syntax on the left of <code>=</code> that takes an object or array apart. You will see it on the first line of almost every component, so it is worth running once:</p>
 <pre><code class="language-ts">import { danhSachBacSi } from '../../ch00/src/du-lieu/bac-si.ts'
 
@@ -2236,7 +2236,7 @@ ${SD.thamChieuEn}
 <p>Answer: a shallow copy (<code>{ ...obj }</code>, <code>[...arr]</code>) creates a new top-level object but reuses the same nested objects; a deep copy duplicates every level (<code>structuredClone(obj)</code>). React compares state by reference, so an update must produce new objects along the path that changed — and only that path. Mutating a nested object inside a shallow copy changes the old state too, which causes stale UI and bugs; deep-copying everything works but wastes memory and breaks memoization. The usual answer is "copy each level you change".</p></div>
 
 <h3>map, filter, find, reduce: loops that return values</h3>
-${slide('rx-00', 24, 'map, filter, find, reduce trên danhSachBacSi')}
+${slide('rx-00', 24, 'map, filter, find, reduce on danhSachBacSi')}
 <p>In React you rarely write <code>for</code> loops, because JSX needs <em>expressions</em> and these array methods return values. Each takes a function that is called once per item:</p>
 <pre><code class="language-ts">console.log('map    →', danhSachBacSi.map((b) =&gt; b.id).join(' '))
 console.log('filter →', danhSachBacSi.filter((b) =&gt; b.namKinhNghiem &gt;= 10).map((b) =&gt; b.ten))
@@ -2281,7 +2281,7 @@ sau sort(): gốc đã đổi thành bs-6 bs-5 bs-4 bs-3 bs-2 bs-1</div>
 <div class="pitfall co-tieu-de"><strong>Trap — sorting the state array in place.</strong> A doctor list with a "sort by experience" button: <code>setBacSi(bacSi.sort((a, b) =&gt; b.namKinhNghiem - a.namKinhNghiem))</code>. The last two output lines show why this is wrong: <code>sort()</code> rearranges the <em>original</em> array and returns that same array. You have mutated state, and you handed React the same object back, so depending on the situation the list does not re-render, or re-renders in a confusing order later, and any other component holding the old array sees it reshuffled. Use <code>bacSi.toSorted(...)</code> (ES2023, in every current browser and in the project&#39;s TypeScript <code>lib</code>) or <code>[...bacSi].sort(...)</code>. The same applies to <code>reverse()</code>, <code>splice()</code> and <code>push()</code> — each has a non-mutating alternative (<code>toReversed</code>, <code>toSpliced</code>, spread).</div>
 
 <h3>Truthy and falsy, ?. and ??</h3>
-${slide('rx-00', 25, '?. và ??, cùng bảng truthy/falsy')}
+${slide('rx-00', 25, '?. and ??, with a truthy/falsy table')}
 <pre><code class="language-ts">const khongCo = danhSachBacSi.find((b) =&gt; b.id === 'bs-99')
 console.log('?.  →', khongCo?.ten)
 console.log('??  →', khongCo?.ten ?? 'Không tìm thấy')
@@ -2320,7 +2320,7 @@ NaN → falsy
 <p>Answer: <code>||</code> returns the right side when the left side is any falsy value (<code>0</code>, <code>''</code>, <code>false</code>, <code>NaN</code>, <code>null</code>, <code>undefined</code>); <code>??</code> only when it is <code>null</code> or <code>undefined</code>. For default values where 0 or an empty string are valid — a quantity, a page number, a note — <code>??</code> is correct and <code>||</code> is a bug. <code>?.</code> is the companion: it stops a property chain at the first <code>null</code>/<code>undefined</code> instead of throwing.</p></div>
 
 <h3>import and export: how files talk to each other</h3>
-${slide('rx-00', 26, 'import/export: đúng tên, đúng loại')}
+${slide('rx-00', 26, 'import/export: the right name, the right kind')}
 <p>Each file is a <strong>module</strong>: its variables are private unless it <code>export</code>s them. There are two kinds of exports, and mixing them up gives two different errors:</p>
 <pre><code class="language-ts">// tien-ich.ts
 export const TEN_PHONG_KHAM = 'Phòng khám An Tâm'          // named export
@@ -2358,7 +2358,7 @@ hẹn giờ thấy soLich = 1 | hiện tại = 5</div>
 <p>A <strong>closure</strong> is a function together with the variables it could see when it was created. <code>bam</code> still reaches <code>dem</code> after <code>taoBoDem</code> has finished — that is how hooks keep data between renders, in spirit. The second example matters more for React: the timer&#39;s function captured <code>luc = 1</code> when it was created, and prints 1 even though <code>soLich</code> is now 5. Every render of a component is a fresh function call with its own variables, and event handlers or timers created in one render keep seeing <em>that</em> render&#39;s values. Chapter 2 calls it "state as a snapshot", Chapter 4 debugs the "stale closure" it causes in effects.</p>
 
 <h3>Promises and async/await: waiting without freezing</h3>
-${slide('rx-00', 27, 'async/await: thứ tự in ra thật')}
+${slide('rx-00', 27, 'async/await: the real printing order')}
 <p>Anything slow — a network request, a timer — gives you a <strong>Promise</strong>: an object that will later hold a result or an error. <code>await</code> pauses the current <code>async</code> function until the promise settles, while the rest of the program keeps running. We simulated an API with <code>setTimeout</code>:</p>
 <pre><code class="language-ts">import { danhSachBacSi } from '../../ch00/src/du-lieu/bac-si.ts'
 import type { BacSi } from '../../ch00/src/types.ts'
@@ -2442,7 +2442,7 @@ src/minh-hoa/sai-kieu.ts(6,13): error TS18048: 'bs' is possibly 'undefined'.</di
 </ol><p><strong>Done when:</strong> the output lists four ✓ lines under <code>tiện ích danh sách bác sĩ</code> and <code>Tests  4 passed (4)</code>, and <code>tsc -b</code> prints nothing. (The solution is in the 🛠 section below.)</p></div>
 
 <h3>🛠 Keep building the project</h3>
-${slide('rx-00', 30, 'Tự gõ tiếp dự án: trang chủ tĩnh + test đầu tiên')}
+${slide('rx-00', 30, 'Type the project further: a static home page + the first test')}
 <p><strong>Starting point:</strong> this is the first step — an empty folder. At the end of Section 0 you have the project that Chapter 1 starts from.</p>
 <ol>
 <li><strong>Create and run</strong> the project: <code>npm create vite@latest phong-kham -- --template react-ts</code> (Oxlint, No), <code>npm install</code>, <code>npm run dev</code>.</li>
@@ -3406,7 +3406,7 @@ dist/assets/index-CcUL7llf.js   222.07 kB │ gzip: 69.86 kB
 <li>I can read destructuring, spread, <code>map</code>/<code>filter</code>/<code>reduce</code>, <code>?.</code>, <code>??</code> and <code>async/await</code> without looking them up.</li>
 <li>My <code>phong-kham</code> project passes <code>npx tsc -b</code> and <code>npx vitest run</code> (6 tests).</li>
 </ul>
-${slide('rx-00', 29, 'Bảng tra nhanh Mục 0')}
+${slide('rx-00', 29, 'Quick reference: Section 0')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Mục 0 · Kiểm tra</span>

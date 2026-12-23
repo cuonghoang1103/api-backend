@@ -178,17 +178,17 @@ req.on('end', () =&gt; console.log(req.method, req.url, body));</code></pre>
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">form</span><span class="v">biểu mẫu — nhóm điều khiển gửi dữ liệu.</span></div>
-  <div class="kv"><span class="k">control</span><span class="v">điều khiển — ô nhập, nút, danh sách chọn.</span></div>
-  <div class="kv"><span class="k">action / method</span><span class="v">gửi tới đâu / bằng phương thức nào.</span></div>
-  <div class="kv"><span class="k">name / value</span><span class="v">khoá / giá trị của một ô.</span></div>
-  <div class="kv"><span class="k">submit</span><span class="v">gửi form.</span></div>
-  <div class="kv"><span class="k">payload</span><span class="v">dữ liệu mang theo trong request.</span></div>
-  <div class="kv"><span class="k">URL encoding</span><span class="v">mã hoá URL — @ thành %40, dấu cách thành +.</span></div>
-  <div class="kv"><span class="k">label</span><span class="v">nhãn — tên của một ô, bấm được.</span></div>
-  <div class="kv"><span class="k">placeholder</span><span class="v">chữ gợi ý — biến mất khi gõ.</span></div>
-  <div class="kv"><span class="k">validation</span><span class="v">kiểm tra hợp lệ.</span></div>
-  <div class="kv"><span class="k">client-side / server-side</span><span class="v">phía trình duyệt / phía máy chủ.</span></div>
+  <div class="kv"><span class="k">form</span><span class="v">biểu mẫu — a group of controls that sends data.</span></div>
+  <div class="kv"><span class="k">control</span><span class="v">điều khiển — an input, a button, a select list.</span></div>
+  <div class="kv"><span class="k">action / method</span><span class="v">gửi tới đâu / bằng phương thức nào — where it is sent / with which method.</span></div>
+  <div class="kv"><span class="k">name / value</span><span class="v">khoá / giá trị của một ô — the key / the value of a field.</span></div>
+  <div class="kv"><span class="k">submit</span><span class="v">gửi form — sending the form.</span></div>
+  <div class="kv"><span class="k">payload</span><span class="v">dữ liệu mang theo trong request — the data a request carries.</span></div>
+  <div class="kv"><span class="k">URL encoding</span><span class="v">mã hoá URL — @ becomes %40, a space becomes +.</span></div>
+  <div class="kv"><span class="k">label</span><span class="v">nhãn — the name of a field; clicking it works too.</span></div>
+  <div class="kv"><span class="k">placeholder</span><span class="v">chữ gợi ý — disappears when you type.</span></div>
+  <div class="kv"><span class="k">validation</span><span class="v">kiểm tra hợp lệ — checking that input is acceptable.</span></div>
+  <div class="kv"><span class="k">client-side / server-side</span><span class="v">phía trình duyệt / phía máy chủ — in the browser / on the server.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

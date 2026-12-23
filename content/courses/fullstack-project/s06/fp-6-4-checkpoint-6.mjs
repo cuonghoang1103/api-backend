@@ -7,7 +7,7 @@
  * ở bước sau (không đăng nhập ⇒ không thấy nút "Đăng bài") và để sót 2 tiến trình tsx watch + 46 bài thử sau 2 lần ⇒ bọc try/catch:
  * phá thử 13 đạt/4 trượt, 0 tiến trình, 0 bài sót; clone sạch + npm ci (13 s) ⇒ 23/23. vite build: JS 330,59 kB (gzip 104,44 kB).
  */
-import { lienKet, spring } from '../_chung.mjs';
+import { lienKet, spring, ve } from '../_chung.mjs';
 
 const SCRIPT = `// Checkpoint 6 — tự chấm frontend bằng một trình duyệt THẬT (Chrome cài trên máy bạn, điều khiển bằng playwright-core):
 // feed cuộn hết không trùng/không sót, cổng đăng nhập + quay lại đúng trang, token KHÔNG nằm trong storage/cookie đọc được,
@@ -446,8 +446,8 @@ d820cd3 test: checkpoint-6 (23 tiêu chí, Chrome thật qua playwright-core) �
 aa6eeb5 feat(web): proxy /api qua Vite, lớp gọi API (ApiError theo hợp đồng lỗi), feed cuộn vô tận theo cursor, trang bài viết`;
 
 const THE = [
-  lienKet({ khoa: 'testing', bai: 'tst-7-1-playwright', title: 'Testing 7.1 — Playwright: test trình duyệt đầu tiên', sub: 'Checkpoint này là một test e2e viết tay; khoá Testing dạy làm cho đúng chuẩn.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-7-3-on-dinh', title: 'Testing 7.3 — Làm test e2e ổn định', sub: 'Chờ theo điều kiện thay vì ngủ cố định — những chỗ checkpoint còn ngủ.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-7-1-playwright', title: 'Testing 7.1 — Playwright: your first browser test|||Testing 7.1 — Playwright: test trình duyệt đầu tiên', sub: 'This checkpoint is a hand-written e2e test; the Testing course teaches how to do it properly.|||Checkpoint này là một test e2e viết tay; khoá Testing dạy làm cho đúng chuẩn.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-7-3-on-dinh', title: 'Testing 7.3 — Making e2e tests stable|||Testing 7.3 — Làm test e2e ổn định', sub: 'Waiting on a condition instead of sleeping a fixed time: the places where the checkpoint still sleeps.|||Chờ theo điều kiện thay vì ngủ cố định — những chỗ checkpoint còn ngủ.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const BANG_EN = `<table>
@@ -541,7 +541,7 @@ ${BANG_EN}
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — a checkpoint you have never seen fail.</strong> A check that passes on correct code tells you nothing until you have seen it fail on broken code. Break the thing it protects, run it, and read the output: here that exercise found a crash and leftover processes that would have confused every later run.</p></div>
 
-${spring(false, 'With a Spring backend this checkpoint needs only different start commands (<code>./mvnw spring-boot:run</code> instead of <code>npm run dev -w apps/api</code>) and the same contract. Spring projects often write this kind of test with Playwright for Java or Selenium; the questions asked are the same: does the browser keep the session, does it show server errors in the right place, does it render user content safely.', [
+${spring(true, 'With a Spring backend this checkpoint needs only different start commands (<code>./mvnw spring-boot:run</code> instead of <code>npm run dev -w apps/api</code>) and the same contract. Spring projects often write this kind of test with Playwright for Java or Selenium; the questions asked are the same: does the browser keep the session, does it show server errors in the right place, does it render user content safely.', [
   ['sb-moc-22', 'Spring Boot — Project milestone 22: React ↔ Spring end to end'],
   ['sb-21-3-cors-loi', 'Spring Boot 21.3 — Errors and CORS end to end: ProblemDetail in a React form'],
 ])}
@@ -585,7 +585,7 @@ ${spring(false, 'With a Spring backend this checkpoint needs only different star
 <li>First failure: a check matching a comment. Break test: caught the bug, but a crash skipped cleanup — fixed with try/catch.</li>
 <li>Clean clone: 23/23. Bundle 330 kB (104 kB gzip), no server code.</li>
 </ul>
-${THE}
+${ve(THE, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -686,7 +686,7 @@ ${spring(false, 'Với backend Spring, checkpoint này chỉ cần đổi lệnh
 <li>Trượt đầu tiên: phép kiểm khớp chú thích. Phá thử: bắt được lỗi, nhưng cú văng bỏ qua phần dọn — sửa bằng try/catch.</li>
 <li>Clone sạch: 23/23. Bundle 330 kB (gzip 104 kB), không có mã server.</li>
 </ul>
-${THE}
+${ve(THE, 'vi')}
 </div>
 `,
 };

@@ -134,7 +134,7 @@ const NHAN = {
 };
 
 const SO_AC = {"jpd113-quiz-1":"Quiz 1","jpd113-quiz-so":"Quiz 2 (số)","jpd113-quiz-dong-tu":"Quiz 3","jpd113-nguphap-chuong4":"TT ngữ pháp Ch4","jpd113-nguphap-chuong5":"TT ngữ pháp Ch5","jpd113-nguphap-chuong6":"TT ngữ pháp Ch6","jpd113-final-exam-fe":"FE","jpd113-hiragana-goc":"1.1","jpd113-hiragana-bien-am":"1.2","jpd113-n-truong-am-tro-tu":"1.3","jpd113-katakana":"2.1","jpd113-chao-hoi-so":"3.1","jpd113-so-dem-day-du":"3.2","jpd113-tien-gia-ca":"3.3","jpd113-ngay-gio-tuoi":"3.4","jpd113-youbi":"3.5","jpd113-dem-tang":"3.6","jpd113-bai-1-ngu-phap":"4.1","jpd113-mo-ka":"4.2","jpd113-quoc-tich-nghe-nghiep":"4.3","jpd113-tu-trong-ngon-ngu-khac":"4.4","jpd113-bai-2-3-ngu-phap":"5.1","jpd113-kono-sono-ano":"5.2","jpd113-tu-de-hoi":"5.3","jpd113-tro-tu-wo-ni-de-e":"5.4","jpd113-kochira-dokono-nanno":"5.5","jpd113-to-ya-nado":"5.6","jpd113-masu-form":"6.1","jpd113-dong-tu-thuong-gap":"6.2","jpd113-idou-full":"6.3","jpd113-kara-made":"6.4","jpd113-kanji":"7.1","jpd113-kanji-so-thoi-gian":"7.2","jpd113-kanji-nguoi-truong-hoc":"7.3","jpd113-speaking-cau-truc":"S.1","jpd113-speaking-doc-1-7":"S.2","jpd113-speaking-doc-8-13":"S.3","jpd113-speaking-cau-hoi-khong-tranh":"S.4","jpd113-speaking-cau-hoi-co-tranh":"S.5","jpd113-speaking-lo-trinh-meo":"S.6"};
-const acLink = (s) => { if (!SO_AC[s]) throw new Error(`JPD113 boSung: thiếu số bài Academy '${s}'`); return a(AC(s), `Academy ${SO_AC[s]}`); };
+const acLink = (s) => { if (!SO_AC[s]) throw new Error(`JPD113 boSung: thiếu số bài Academy '${s}'`); const n = SO_AC[s]; return a(AC(s), /^TT ngữ pháp/.test(n) ? `Academy ${n.replace('TT ngữ pháp', 'grammar practice')}|||Academy ${n}` : `Academy ${n}`); };
 const a = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
 const dk = (id, k) => {
   if (!NHAN[id]) throw new Error(`JPD113 boSung: thiếu nhãn cho bài Dekiru '${id}'`);
@@ -501,7 +501,7 @@ function khoiThe(ids) {
   for (const id of ids) if (!NHAN[id]) throw new Error(`JPD113 boSung: thiếu nhãn '${id}'`);
   const en = `<h3>🗾 Go deeper on the Dekiru course</h3>\n${ids.map((id) => theDk(id, 'en')).join('\n')}`;
   const vi = `<h3>🗾 Học sâu bài này trên khoá Dekiru</h3>\n${ids.map((id) => theDk(id, 'vi')).join('\n')}`;
-  return `\n<div class="ml-en">\n${en}\n</div>\n<div class="ml-vi">\n${vi}\n</div>\n`;
+  return `\n<div class="ml-en">\n${en.replaceAll('Academy TT ngữ pháp', 'Academy grammar practice').replaceAll('Quiz 2 (số)', 'Quiz 2 (numbers)')}\n</div>\n<div class="ml-vi">\n${vi}\n</div>\n`;
 }
 
 /* ═══════════════════════ 4. ĐÍNH CHÍNH (đặt ĐẦU bài, không sửa chữ cũ) ═══════════════════════ */

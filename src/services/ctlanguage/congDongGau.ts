@@ -64,7 +64,7 @@ export function nhacGau(nn: NnTuDien): string {
  */
 export function tronGau(s: string): string {
   return s
-    .replace(/\{([^|}\n]+)\|([^}\n]+)\}/g, '$1（$2）')
+    .replace(/\{([^{|}\n]+)\|([^{}\n]+)\}/g, '$1（$2）')
     .replace(/^[ \t]*\|?[ \t]*:?-{2,}:?[ \t]*(\|[ \t]*:?-{2,}:?[ \t]*)*\|?[ \t]*$\n?/gm, '')
     .replace(/^[ \t]*\|(.*)\|[ \t]*$/gm, (_, o: string) => o.split('|').map((x) => x.trim()).join(' · '))
     .replace(/^#{1,6}[ \t]+/gm, '')

@@ -31,6 +31,7 @@
  */
 
 import { Router, type Response } from 'express';
+import { LA_VAI_QUAN_TRI } from '../utils/vaiTroQuanTri.js';
 import { authenticate, optionalAuth } from '../middleware/auth.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { prisma } from '../config/database.js';
@@ -1302,7 +1303,7 @@ router.get(
           where: {
             roles: {
               some: {
-                role: { name: { in: ['admin', 'ADMIN', 'ROLE_ADMIN', 'SUPER_ADMIN'] } },
+                role: LA_VAI_QUAN_TRI,
               },
             },
           },

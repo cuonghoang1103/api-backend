@@ -32,18 +32,18 @@ export default {
 <p>Slide 12 là luật quan trọng nhất: cố ý làm hỏng mã và chứng minh test biết chuyển đỏ.</p>
 <p>Lướt trước khi học chương để biết sắp học gì, rồi quay lại ôn sau. Slide nào còn chưa hiểu thì bài dạy nó nằm ngay bên dưới.</p></div>
 ${galleryGiang('wf-test', [
-  [1, "Bìa"],
-  [2, "Nội dung chương"],
-  [3, "Vì sao kiểm bằng tay thất bại"],
-  [4, "Tháp ba tầng"],
+  [1, ["Cover", "Bìa"]],
+  [2, ["Chapter contents", "Nội dung chương"]],
+  [3, ["Why testing by hand fails", "Vì sao kiểm bằng tay thất bại"]],
+  [4, ["The three-level pyramid", "Tháp ba tầng"]],
   [5, "Arrange · Act · Assert"],
-  [6, "Matcher chiếm 95% nhu cầu"],
-  [7, "Tìm phần tử như một CON NGƯỜI ⭐⭐"],
+  [6, ["The matchers that cover 95% of needs", "Matcher chiếm 95% nhu cầu"]],
+  [7, ["Find elements the way a PERSON does ⭐⭐", "Tìm phần tử như một CON NGƯỜI ⭐⭐"]],
   [8, "get · query · find"],
-  [9, "Giả lập mạng — và nhánh HỎNG"],
-  [10, "Điều khiển thời gian, chạy trong CI"],
-  [11, "Kiểm BỘ KIỂM trước khi tin nó"],
-  [12, "Tự luyện"],
+  [9, ["Mocking the network, and the FAILURE branch", "Giả lập mạng — và nhánh HỎNG"]],
+  [10, ["Controlling time, running in CI", "Điều khiển thời gian, chạy trong CI"]],
+  [11, ["Test the TEST before you trust it", "Kiểm BỘ KIỂM trước khi tin nó"]],
+  [12, ["Practice", "Tự luyện"]],
 ])}
 `,
     },

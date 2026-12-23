@@ -100,11 +100,11 @@ export default {
 <p>Mọi terminal trên slide là output thật (git 2.51) từ ba kho thử nhỏ, nên mã băm khớp nhau từ slide này sang slide khác: blob <code>5c661fc</code> giữ <code>README.md</code> ở slide 7 chính là blob hai commit dùng chung ở slide 8, và cũng là mã băm mà <code>printf … | shasum</code> tự tính lại bằng tay ở slide 11. Hai slide cuối là bảng tra nhanh và một buổi thực hành 40 phút — trong đó bạn tự dựng một commit bằng lệnh tầng thấp và nhìn <code>git gc</code> gói rồi tỉa bỏ đối tượng.</p>
 </div>
 ${gallery('git-09', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Tham quan thư mục .git'], [4, 'HEAD và nhánh là file chữ một dòng'],
-  [5, 'objects/: mỗi đối tượng rời là một file'], [6, 'Bốn loại đối tượng'], [7, 'Một commit mở bung ra: commit → tree → blob'],
-  [8, 'Hai commit dùng chung blob'], [9, 'Lần theo từng tầng bằng cat-file -p'], [10, 'index là một file thật'],
-  [11, 'Mã băm = SHA-1 của header + nội dung'], [12, 'Dựng commit bằng năm lệnh tầng thấp'], [13, 'Tag có chú thích là một đối tượng'],
-  [14, 'Đối tượng rời → packfile'], [15, 'Delta trong packfile'], [16, 'gc --prune=now và reflog'], [17, 'Bảng tra nhanh'], [18, 'Thực hành chương 9'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['A tour of .git: what is where', 'Tham quan thư mục .git']], [4, ['HEAD and branches are just one-line text files', 'HEAD và nhánh là file chữ một dòng']],
+  [5, ['objects/: each loose object is a file', 'objects/: mỗi đối tượng rời là một file']], [6, ['Four kinds of object', 'Bốn loại đối tượng']], [7, ['A commit opened up: commit → tree → blob', 'Một commit mở bung ra: commit → tree → blob']],
+  [8, ['Two commits share a blob: an unchanged file costs nothing extra', 'Hai commit dùng chung blob']], [9, ['Following each layer with cat-file -p', 'Lần theo từng tầng bằng cat-file -p']], [10, ['The index: the staging area is a real file', 'index là một file thật']],
+  [11, ['A hash = SHA-1 of the header + the content', 'Mã băm = SHA-1 của header + nội dung']], [12, ['Building a commit with five low-level commands', 'Dựng commit bằng năm lệnh tầng thấp']], [13, ['An annotated tag is an object; a lightweight tag is only a file', 'Tag có chú thích là một đối tượng']],
+  [14, ['Loose objects → packfile: git gc packs them', 'Đối tượng rời → packfile']], [15, ['Deltas: the old version is only the difference', 'Delta trong packfile']], [16, ['gc --prune=now does not delete what the reflog still mentions', 'gc --prune=now và reflog']], [17, ['Quick reference', 'Bảng tra nhanh']], [18, ['Chapter 9 practice', 'Thực hành chương 9']],
 ])}
 `,
     },
@@ -128,7 +128,7 @@ ls -F .git/</code></pre>
 COMMIT_EDITMSG description   info/         objects/      refs/</div>
 
 <h3>The two that matter</h3>
-${slide('git-09', 3, 'Tham quan thư mục .git — thứ gì nằm ở đâu')}
+${slide('git-09', 3, 'A tour of .git: what is where')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">objects/</span><span class="lz-v">The content-addressed database. Every version of every file, every directory listing, every commit you have ever made. This is the repository.</span></div>
   <div class="lz-layer"><span class="lz-k">refs/</span><span class="lz-v">Human-readable names pointing into it: branches under <code>refs/heads/</code>, tags under <code>refs/tags/</code>, remote-tracking under <code>refs/remotes/</code>.</span></div>
@@ -136,7 +136,7 @@ ${slide('git-09', 3, 'Tham quan thư mục .git — thứ gì nằm ở đâu')}
 <p>Objects plus refs <em>is</em> Git. Everything else in that listing is convenience, configuration or cache.</p>
 
 <h3>HEAD — where you are</h3>
-${slide('git-09', 4, 'HEAD và nhánh chỉ là file chữ một dòng')}
+${slide('git-09', 4, 'HEAD and branches are just one-line text files')}
 <pre><code class="language-bash">cat .git/HEAD</code></pre>
 <div class="out">ref: refs/heads/main</div>
 <p>One line. It names the branch you are on (3.1). During a detached HEAD it holds a raw hash instead, which is the entire difference between the two states.</p>
@@ -158,7 +158,7 @@ cat .git/refs/heads/main</code></pre>
 <div class="callout ok">A repository with thousands of refs would mean thousands of tiny files, so Git periodically packs them into <code>packed-refs</code>. If <code>cat .git/refs/heads/main</code> says "No such file", the ref is not missing — it is in <code>packed-refs</code>. Use <code>git rev-parse main</code>, which checks both.</div>
 
 <h3>objects/ — the database</h3>
-${slide('git-09', 5, 'objects/: mỗi đối tượng rời là một file')}
+${slide('git-09', 5, 'objects/: each loose object is a file')}
 <pre><code class="language-bash">ls .git/objects/ | head
 ls .git/objects/3f/</code></pre>
 <div class="out">3f  7b  9e  a7  info  pack
@@ -173,7 +173,7 @@ git cat-file -s 3f8a1c9               <span class="tok-comment"># size in bytes<
 <p>The files are zlib-compressed, so <code>cat</code> shows binary. <code>git cat-file</code> is the tool for reading them, and 9.2 uses it on all four object types.</p>
 
 <h3>index — the staging area, as a real file</h3>
-${slide('git-09', 10, 'index — vùng staging là một file thật')}
+${slide('git-09', 10, 'The index: the staging area is a real file')}
 <pre><code class="language-bash">ls -la .git/index
 git ls-files --stage | head -3</code></pre>
 <div class="out">-rw-r--r-- 1 an an 8394 Aug 21 14:20 .git/index
@@ -391,7 +391,7 @@ HEAD is now at 6a952eb feat: doi loi chao
 </div>
 
 <h3>Reading each one</h3>
-${slide('git-09', 7, 'Một commit mở bung ra: commit → tree → blob')}
+${slide('git-09', 7, 'A commit opened up: commit → tree → blob')}
 <pre><code class="language-bash">git cat-file -p HEAD</code></pre>
 <div class="out">tree 8b7c4a2e1f9d0c3b5a7e9f1d3c5b7a9e1f3d5c7b
 parent 9e2d4b70c1a3f5e7b9d0c2a4f6e8b0d2c4a6f8e0
@@ -418,11 +418,11 @@ feat(auth): add refresh token rotation</div>
 </div>
 
 <h3>Where the file name lives — and why renames are free</h3>
-${slide('git-09', 8, 'Hai commit dùng chung blob — file không đổi, không tốn thêm')}
+${slide('git-09', 8, 'Two commits share a blob: an unchanged file costs nothing extra')}
 <div class="callout ok">A blob does not know its own name. The name lives in the <strong>tree</strong> that points at it. Rename a file without changing its content and Git writes a new tree and reuses the identical blob — which is why renaming a 10 MB file costs almost nothing, and why <code>git log --follow</code> (2.3) has to <em>infer</em> renames rather than read them: Git never recorded one.</div>
 
 <h3>Building a commit by hand</h3>
-${slide('git-09', 12, 'Dựng một commit bằng năm lệnh tầng thấp')}
+${slide('git-09', 12, 'Building a commit with five low-level commands')}
 <p>The most convincing way to believe all this is to make a commit without <code>git add</code> or <code>git commit</code>. Every command below is real:</p>
 <pre><code class="language-bash">mkdir -p /tmp/by-hand &amp;&amp; cd /tmp/by-hand &amp;&amp; git init -q
 
@@ -465,7 +465,7 @@ git cat-file --batch-all-objects --batch-check=<span class="tok-string">'%(objec
   | sort -rn | head -5</code></pre>
 
 <h3>Annotated tags are objects too</h3>
-${slide('git-09', 13, 'Tag có chú thích là một đối tượng; tag nhẹ chỉ là file')}
+${slide('git-09', 13, 'An annotated tag is an object; a lightweight tag is only a file')}
 <pre><code class="language-bash">git tag -a v1.0 -m <span class="tok-string">"first release"</span>
 git cat-file -t v1.0
 git cat-file -p v1.0</code></pre>
@@ -675,7 +675,7 @@ git status -s
 <p class="lead">Chapter 1.2 claimed that storing a full snapshot per commit is not wasteful. This lesson is the proof: Git periodically rewrites thousands of loose objects into a single <strong>packfile</strong> that stores similar objects as deltas against one another.</p>
 
 <h3>Loose objects, then packs</h3>
-${slide('git-09', 14, 'Đối tượng rời → packfile: git gc gói lại')}
+${slide('git-09', 14, 'Loose objects → packfile: git gc packs them')}
 <pre><code class="language-bash">ls .git/objects/</code></pre>
 <div class="out">3f  7b  9e  a7  b2  c4  d8  e0  info  pack</div>
 <p>Two-character directories are <strong>loose objects</strong> — one file each, zlib-compressed, written as you work. Every so often Git packs them:</p>
@@ -693,7 +693,7 @@ ls -lh .git/objects/pack/</code></pre>
 </div>
 
 <h3>Delta compression — the actual saving</h3>
-${slide('git-09', 15, 'Delta: bản cũ chỉ còn là phần khác')}
+${slide('git-09', 15, 'Deltas: the old version is only the difference')}
 <p>Inside a pack, Git stores some objects as a <strong>delta</strong> against a similar one: "take object X and apply these changes". Version 200 of a 500 KB file is stored as a few bytes of difference from version 199.</p>
 <div class="callout ok">This is where the "snapshots vs diffs" question resolves. Git's <em>model</em> is snapshots — every commit names a complete tree, which is what makes checkout fast and history immutable. Git's <em>storage</em> uses deltas inside packfiles, which is what makes it small. The two are independent: the model stays simple while the storage stays cheap.</div>
 <pre><code class="language-bash">git verify-pack -v .git/objects/pack/pack-*.idx | head -6</code></pre>
@@ -703,7 +703,7 @@ a7c2f91d8e0b2c4a6f8e0d2b4c6a8e0f2d4b6c8e blob   4823 1904 131
 <p>Read the last line: a 4,901-byte blob stored in <strong>62 bytes</strong>, as a depth-1 delta against <code>a7c2f91</code>. That single line explains why a repository with a decade of edits to the same files stays small.</p>
 
 <h3>What git gc actually does</h3>
-${slide('git-09', 16, 'gc --prune=now không xoá thứ reflog còn nhắc tới')}
+${slide('git-09', 16, 'gc --prune=now does not delete what the reflog still mentions')}
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">1</div><div class="lz-t">Pack loose objects</div><div class="lz-d">Thousands of small files become one packfile.</div></div>
   <div class="lz-step"><div class="lz-k">2</div><div class="lz-t">Pack refs</div><div class="lz-d">Individual ref files collapse into <code>packed-refs</code> (9.1).</div></div>
@@ -963,7 +963,7 @@ ${DEMO_MOC_10}
 <li>I know which objects <code>git gc --prune=now</code> can really delete — and what the reflog still protects.</li>
 </ul>
 <p><strong>Questions 11–20</strong> are in English, in the style of an FPT final exam (FE): short, precise, one best answer.</p>
-${slide('git-09', 17, 'Bảng tra nhanh Chương 9')}
+${slide('git-09', 17, 'Quick reference: Chapter 9')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Kiểm tra</span>

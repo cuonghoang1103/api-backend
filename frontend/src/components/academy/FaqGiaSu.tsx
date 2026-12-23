@@ -18,7 +18,8 @@
 import { BookMarked, ChevronDown, Loader2, MessageCirclePlus, Trash2 } from 'lucide-react';
 import ChatMarkdown from '@/components/chat/ChatMarkdown';
 import { useFaqGiaSu, type MucFaq } from '@/components/academy/useFaqGiaSu';
-import { useChuGiaSu } from '@/components/academy/giaSu/chuGiaSu';
+import { cauHienThi } from '@/components/academy/giaSu/cauHienThi';
+import { useChuGiaSu, useNgonNguGiaSu } from '@/components/academy/giaSu/chuGiaSu';
 
 export type { MucFaq };
 
@@ -33,6 +34,7 @@ export default function FaqGiaSu({ duong, khoaDoiBai, onHoiTiep }: {
 }) {
   const { mo, batMo, ds, dangTai, moMuc, datMoMuc, xoa, conNua, napThem } = useFaqGiaSu(duong, khoaDoiBai);
   const chu = useChuGiaSu();
+  const ngon = useNgonNguGiaSu();
 
   return (
     <div className="mt-3">
@@ -68,7 +70,7 @@ export default function FaqGiaSu({ duong, khoaDoiBai, onHoiTiep }: {
                     <div className="flex items-start gap-2 px-3 py-2">
                       <button type="button" onClick={() => datMoMuc(dangMo ? null : f.id)} className="flex-1 text-left">
                         <span className="block text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
-                          {f.question}
+                          {cauHienThi(f.question, ngon)}
                         </span>
                         <span className="mt-0.5 block text-[11px]" style={{ color: 'var(--text-secondary)' }}>
                           {f.nguoiHoi}

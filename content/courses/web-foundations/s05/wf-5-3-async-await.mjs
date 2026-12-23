@@ -117,13 +117,13 @@ ${ra(OUT['5-3/top-level'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">async function</span><span class="v">hàm bất đồng bộ — luôn trả về promise.</span></div>
-  <div class="kv"><span class="k">await</span><span class="v">chờ promise chốt, lấy giá trị hoặc ném lỗi.</span></div>
-  <div class="kv"><span class="k">suspend / resume</span><span class="v">tạm dừng / chạy tiếp hàm.</span></div>
-  <div class="kv"><span class="k">sequential</span><span class="v">tuần tự — xong cái này mới tới cái kia.</span></div>
-  <div class="kv"><span class="k">parallel / concurrent</span><span class="v">song song / đồng thời — chạy cùng lúc.</span></div>
-  <div class="kv"><span class="k">floating promise</span><span class="v">promise trôi nổi — không ai await hay catch.</span></div>
-  <div class="kv"><span class="k">top-level await</span><span class="v">await ở cấp ngoài cùng của module.</span></div>
+  <div class="kv"><span class="k">async function</span><span class="v">hàm bất đồng bộ — always returns a promise.</span></div>
+  <div class="kv"><span class="k">await</span><span class="v">chờ promise chốt, lấy giá trị hoặc ném lỗi — waits for a promise to settle, then takes the value or throws.</span></div>
+  <div class="kv"><span class="k">suspend / resume</span><span class="v">tạm dừng / chạy tiếp hàm — pause / continue the function.</span></div>
+  <div class="kv"><span class="k">sequential</span><span class="v">tuần tự — one finishes before the next starts.</span></div>
+  <div class="kv"><span class="k">parallel / concurrent</span><span class="v">song song / đồng thời — running at the same time / overlapping in time.</span></div>
+  <div class="kv"><span class="k">floating promise</span><span class="v">promise trôi nổi — nobody awaits it or catches it.</span></div>
+  <div class="kv"><span class="k">top-level await</span><span class="v">await ở cấp ngoài cùng của module — await at the outermost level of a module.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

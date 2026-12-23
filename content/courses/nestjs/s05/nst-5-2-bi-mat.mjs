@@ -6,23 +6,23 @@
  * tệp .env*). Sự cố: Uber 2016 (FTC, phân tích bản sửa đổi 2018), Toyota T-Connect 12/2017–09/2022 (TechCrunch 12/10/2022).
  * Liên kết chéo: nodejs 17.4 và git 8.3 dạy sâu việc gỡ bí mật khỏi lịch sử — bài này không lặp lại.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { ve, nguon, lienKet } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-17-4-bi-mat-cau-hinh', title: 'Node.js 17.4 — Bí mật: vẫn còn nguyên sau khi bạn đã xoá', sub: 'Bí mật trong lịch sử git, trong image, trong log — phần nền chung cho mọi dự án Node.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'git', bai: 'git-8-3-go-bi-mat', title: 'Git 8.3 — Gỡ một bí mật bị lộ khỏi toàn bộ lịch sử', sub: 'git filter-repo, force push, và vì sao vẫn phải xoay khoá.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'git', bai: 'git-12-1-hooks', title: 'Git 12.1 — Hook: bắt lỗi trước khi nó tồn tại', sub: 'pre-commit, husky, chia sẻ hook cho cả đội.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'docker', bai: 'dk-7-4-tmpfs-bi-mat', title: 'Docker 7.4 — tmpfs, gốc chỉ đọc, và bí mật', sub: 'Đưa bí mật vào container mà không qua biến môi trường.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-17-4-bi-mat-cau-hinh', title: 'Node.js 17.4 — Secrets: still there after you deleted them|||Node.js 17.4 — Bí mật: vẫn còn nguyên sau khi bạn đã xoá', sub: 'Secrets in git history, in images, in logs — the common ground for every Node project.|||Bí mật trong lịch sử git, trong image, trong log — phần nền chung cho mọi dự án Node.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'git', bai: 'git-8-3-go-bi-mat', title: 'Git 8.3 — Removing a leaked secret from all of history|||Git 8.3 — Gỡ một bí mật bị lộ khỏi toàn bộ lịch sử', sub: 'git filter-repo, force push, and why you still have to rotate the key.|||git filter-repo, force push, và vì sao vẫn phải xoay khoá.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'git', bai: 'git-12-1-hooks', title: 'Git 12.1 — Hooks: catching mistakes before they exist|||Git 12.1 — Hook: bắt lỗi trước khi nó tồn tại', sub: 'pre-commit, husky, sharing hooks with the whole team.|||pre-commit, husky, chia sẻ hook cho cả đội.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-7-4-tmpfs-bi-mat', title: 'Docker 7.4 — tmpfs, read-only roots, and secrets|||Docker 7.4 — tmpfs, gốc chỉ đọc, và bí mật', sub: 'Getting a secret into a container without environment variables.|||Đưa bí mật vào container mà không qua biến môi trường.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('🏛', 'FTC — Uber Technologies, phân tích thoả thuận sửa đổi (2018)', 'Khoá truy cập AWS dạng chữ thường trong kho GitHub riêng; 2016 kẻ xâm nhập tải dữ liệu 25,6 triệu tên + email.', 'https://www.ftc.gov/system/files/documents/cases/1523054_uber_technologies_revised_analysis.pdf'),
-  nguon('📰', 'TechCrunch — Toyota customer email addresses exposed (12/10/2022)', 'Mã nguồn T-Connect kèm khoá truy cập máy chủ dữ liệu công khai trên GitHub từ 12/2017 tới 09/2022; 296.019 email.', 'https://techcrunch.com/2022/10/12/toyota-customer-email-addresses-exposed/'),
-  nguon('📘', 'Docker Docs — Build secrets', 'RUN --mount=type=secret: bí mật dùng lúc build, không nằm trong lớp image.', 'https://docs.docker.com/build/building/secrets/'),
-  nguon('📘', 'GitHub Docs — Push protection', 'GitHub chặn push có chuỗi giống khoá của nhà cung cấp đã biết.', 'https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection'),
-  nguon('🛠', 'gitleaks (GitHub)', 'Công cụ quét bí mật mã nguồn mở, dùng làm hook pre-commit hoặc bước CI.', 'https://github.com/gitleaks/gitleaks'),
+  nguon('🏛', 'FTC — Uber Technologies, analysis of the revised agreement (2018)|||FTC — Uber Technologies, phân tích thoả thuận sửa đổi (2018)', 'An AWS access key in plain text in a private GitHub repository; in 2016 intruders downloaded 25.6 million names and emails.|||Khoá truy cập AWS dạng chữ thường trong kho GitHub riêng; 2016 kẻ xâm nhập tải dữ liệu 25,6 triệu tên + email.', 'https://www.ftc.gov/system/files/documents/cases/1523054_uber_technologies_revised_analysis.pdf'),
+  nguon('📰', 'TechCrunch — Toyota customer email addresses exposed (12/10/2022)', 'T-Connect source code, with an access key to the data server, was public on GitHub from December 2017 to September 2022; 296,019 emails.|||Mã nguồn T-Connect kèm khoá truy cập máy chủ dữ liệu công khai trên GitHub từ 12/2017 tới 09/2022; 296.019 email.', 'https://techcrunch.com/2022/10/12/toyota-customer-email-addresses-exposed/'),
+  nguon('📘', 'Docker Docs — Build secrets', 'RUN --mount=type=secret: a secret used at build time that never lands in an image layer.|||RUN --mount=type=secret: bí mật dùng lúc build, không nằm trong lớp image.', 'https://docs.docker.com/build/building/secrets/'),
+  nguon('📘', 'GitHub Docs — Push protection', 'GitHub blocks pushes that contain strings matching the keys of known providers.|||GitHub chặn push có chuỗi giống khoá của nhà cung cấp đã biết.', 'https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection'),
+  nguon('🛠', 'gitleaks (GitHub)', 'An open-source secret scanner, used as a pre-commit hook or a CI step.|||Công cụ quét bí mật mã nguồn mở, dùng làm hook pre-commit hoặc bước CI.', 'https://github.com/gitleaks/gitleaks'),
 ].join('\n');
 const OUT_GIT = "## 1. Lỡ commit .env, rồi \"xoá\" ở commit sau\n$ git add . && git commit -qm \"khởi tạo dự án\" && git log --oneline\n8f70bfe khởi tạo dự án\n$ git rm -q --cached .env && echo .env > .gitignore && git add .gitignore && git commit -qm \"xoá .env\" && git log --oneline\n7c322d8 xoá .env\n8f70bfe khởi tạo dự án\n$ git ls-files\n.gitignore\nmain.js\n$ git show HEAD~1:.env\nDATABASE_URL=postgres://app:Lab-Pg-2026!@db.fpt.test:5432/lab\nJWT_SECRET=9f2c7a1e5b8d4f60a3c9e1b7d5f2a8c4\n$ git log --all -p -S JWT_SECRET --format=\"commit %h %s\" | grep -E \"^(commit|[+-]JWT)\"\ncommit 7c322d8 xoá .env\n-JWT_SECRET=9f2c7a1e5b8d4f60a3c9e1b7d5f2a8c4\ncommit 8f70bfe khởi tạo dự án\n+JWT_SECRET=9f2c7a1e5b8d4f60a3c9e1b7d5f2a8c4\n\n## 2. .gitignore không gỡ được tệp ĐÃ được theo dõi\n$ echo \"API_KEY=sk_live_51Hx0demo0key0\" > config.local && git add config.local && git commit -qm \"thêm cấu hình máy\" && echo config.local >> .gitignore\n$ echo \"API_KEY=sk_live_51Hx0demo0key1\" > config.local && git status --short\n M .gitignore\n M config.local\n\n## 3. Hook pre-commit tự viết chặn bí mật trước khi vào lịch sử\n$ printf \"JWT_SECRET=a8f3e9c2d7b14f6e\\nAWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE\\n\" > src.env.ts && git add src.env.ts && git commit -qm \"thêm cấu hình\"; echo \"exit=$?\"\npre-commit: CHẶN — phát hiện chuỗi giống bí mật:\n1:+JWT_SECRET=a8f3…\n2:+AWS_ACCESS_KEY_ID=AKIA…\nĐưa giá trị vào .env (đã .gitignore), commit .env.example với giá trị rỗng.\nexit=1\n$ git reset -q src.env.ts && rm src.env.ts && printf \"DATABASE_URL=\\nJWT_SECRET=\\nPORT=3000\\n\" > .env.example && git add .env.example && git commit -qm \"thêm .env.example\" && git log --oneline -1\n251ec56 thêm .env.example";
 const MA_HOOK = "#!/usr/bin/env bash\n# chặn commit nếu phần THÊM MỚI có dạng bí mật (bản tối giản — dự án thật dùng gitleaks/trufflehog)\nmau='(AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|sk_live_[0-9A-Za-z]+|(SECRET|PASSWORD|TOKEN|_KEY)[A-Z_]*=[^[:space:]]{8,})'\ntrung=$(git diff --cached -U0 --no-color | grep -E '^\\+[^+]' | grep -nE \"$mau\")\nif [ -n \"$trung\" ]; then\n  echo \"pre-commit: CHẶN — phát hiện chuỗi giống bí mật:\" >&2\n  echo \"$trung\" | sed -E 's/(=.{4}).*/\\1…/' >&2\n  echo \"Đưa giá trị vào .env (đã .gitignore), commit .env.example với giá trị rỗng.\" >&2\n  exit 1\nfi";
@@ -115,8 +115,8 @@ export default {
 <li>Runtime env vars are visible to anyone with Docker access — control that access.</li>
 <li>After a leak: rotate first, investigate, then clean history (Uber 2016, Toyota 2017–2022).</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -197,8 +197,8 @@ ${NGUON}
 <li>Biến môi trường lúc chạy ai có quyền Docker cũng thấy — hãy kiểm soát quyền đó.</li>
 <li>Sau khi lộ: xoay trước, điều tra, rồi mới dọn lịch sử (Uber 2016, Toyota 2017–2022).</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

@@ -47,13 +47,13 @@ export default {
 <p>Slide 3–7 thuộc Bài 8.1 (mã 137, <code>OOMKilled</code>, <code>dmesg</code>, <code>memory.events</code>), 8–12 thuộc 8.2 (OOM killer bắt ai, <code>oom_score_adj</code>, trần cho từng dịch vụ, một unit systemd có trần mềm và trần cứng), 13–17 thuộc 8.3 (swap, cái giá của nó, swap file từng bước, <code>--memory-swap</code> thật ra nghĩa là gì, PSI), 18–22 thuộc 8.4 (ENOSPC, tệp đã xoá còn mở, inode, log Docker không bao giờ xoay, thứ lớn dần trên VPS) và 23–28 thuộc 8.5 (dựng song song, dời việc dựng khỏi máy chủ, heap của Node trong container, ngân sách RAM cho VPS 6 GB, <code>docker stats</code>). Bốn slide cuối là những sai lầm hay gặp, bảng tra nhanh hai trang và một buổi thực hành 45 phút. Mọi terminal là output THẬT ghi ngày 29/09/2026: Docker Desktop trên Mac M1 (máy ảo Linux 7.0 chạy cgroup v2, 8 GB), một container Ubuntu 24.04 chạy systemd 255 thật làm VPS thí nghiệm, giới hạn 1 GiB, và các hệ tệp ext4 nhỏ trên thiết bị loop bên trong nó cho các thí nghiệm đĩa. VPS thật có đĩa chậm hơn và ít CPU hơn nên số mili giây thường lớn hơn; hình dạng của mọi kết quả thì y như vậy.</p>
 </div>
 ${gallery('dv-08', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, '137 = 128 + 9'], [4, 'Đo thật: 137 và OOMKilled=true'], [5, 'dmesg gọi tên nạn nhân'], [6, 'systemd và memory.events'], [7, 'Bốn bộ quần áo; free nói dối'],
-  [8, 'OOM killer chọn cái to nhất'], [9, 'Bản dựng thoát 0, CSDL chết'], [10, 'Thang oom_score_adj'], [11, 'Trần cho từng dịch vụ'], [12, 'Unit systemd và vòng lặp restart'],
-  [13, 'Có swap: 137 thành 0'], [14, 'Cái giá của swap'], [15, 'Tạo swap file'], [16, '--memory-swap là tổng'], [17, 'Ba trạng thái và PSI'],
-  [18, 'Đĩa đầy: ghi hỏng, xoá được'], [19, 'Tệp đã xoá còn mở'], [20, 'Cạn inode'], [21, 'Log Docker không xoay'], [22, 'Thứ lớn dần trên VPS'],
-  [23, 'Hai next build song song: 137'], [24, 'Tuần tự và song song'], [25, 'Dời bản dựng khỏi VPS'], [26, 'Heap của Node trong container'], [27, 'Ngân sách RAM VPS 6 GB'], [28, 'docker stats và mem_limit'],
-  [29, 'Sai lầm hay gặp'], [30, 'Bảng tra nhanh (1/2): RAM và OOM'], [31, 'Bảng tra nhanh (2/2): đĩa'], [32, 'Thực hành chương 8'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['137 = 128 + 9: it was removed, it did not break', '137 = 128 + 9']], [4, ['Measured with Docker: exit 137 and OOMKilled=true', 'Đo thật: 137 và OOMKilled=true']], [5, ['dmesg: constraint, oom_memcg, Killed process', 'dmesg gọi tên nạn nhân']], [6, ['systemd reports oom-kill; memory.events keeps a running count', 'systemd và memory.events']], [7, ['Four disguises of one kill; free lies inside a container', 'Bốn bộ quần áo; free nói dối']],
+  [8, ['The kernel kills the BIGGEST: the database dies, the build exits 0', 'OOM killer chọn cái to nhất']], [9, ['Measured again on cgroup v2: adj=0 the database dies, adj=1000 the build dies', 'Bản dựng thoát 0, CSDL chết']], [10, ['The oom_score_adj scale, with measured points', 'Thang oom_score_adj']], [11, ['A limit for each service', 'Trần cho từng dịch vụ']], [12, ['A systemd unit with a soft limit, a hard limit, an OOM score; restart + OOM = a loop', 'Unit systemd và vòng lặp restart']],
+  [13, ['With swap: 137 becomes 0, RAM is pinned at the limit, swap keeps growing', 'Có swap: 137 thành 0']], [14, ['The price: reading back is hundreds of times slower; vmstat si/so', 'Cái giá của swap']], [15, ['Creating a swap file', 'Tạo swap file']], [16, ['--memory-swap is the TOTAL; a plain mem_limit adds the same amount of swap', '--memory-swap là tổng']], [17, ['Three states: dead, light swapping, thrashing; measured with PSI', 'Ba trạng thái và PSI']],
+  [18, ['Disk full: the WAL write fails, rm still works (measured on an ext4 loop)', 'Đĩa đầy: ghi hỏng, xoá được']], [19, ['A deleted file still open: df 93%, du 21M, lsof +L1, truncate through /proc', 'Tệp đã xoá còn mở']], [20, ['Out of inodes: 52 MB free and still No space left on device', 'Cạn inode']], [21, ['Docker logs without rotation', 'Log Docker không xoay']], [22, ['Build cache, old images, logs, releases: all on the database\'s disk', 'Thứ lớn dần trên VPS']],
+  [23, ['Two real next builds in parallel within 800 MB: both 137', 'Hai next build song song: 137']], [24, ['Sequential and parallel: time, peak memory, outcome', 'Tuần tự và song song']], [25, ['Moving builds off the VPS: the home machine builds, GHCR stores, the VPS only pulls', 'Dời bản dựng khỏi VPS']], [26, ['Node 18 sizes its heap by the whole machine; Node 20/22 take half the cgroup limit', 'Heap của Node trong container']], [27, ['A RAM budget for a 6 GB VPS: a limit per service and some slack', 'Ngân sách RAM VPS 6 GB']], [28, ['docker stats measures each container; mem_limit in compose', 'docker stats và mem_limit']],
+  [29, ['Common mistakes', 'Sai lầm hay gặp']], [30, ['Quick reference: Chapter 8', 'Bảng tra nhanh (1/2): RAM và OOM']], [31, ['Quick reference (2/2): disk', 'Bảng tra nhanh (2/2): đĩa']], [32, ['Chapter 8 practice', 'Thực hành chương 8']],
 ])}
 `,
     },
@@ -71,7 +71,7 @@ ${gallery('dv-08', [
 <p class="lead">Your application did not crash. It did not throw. It did not log anything, because it was not asked to stop — it was removed. Exit code 137 is not an error your code produced; it is the kernel telling you it made a decision on your behalf.</p>
 
 <h3>What 137 means</h3>
-${slide('dv-08', 3, '137 = 128 + 9: bị gỡ đi, không phải vỡ')}
+${slide('dv-08', 3, '137 = 128 + 9: it was removed, it did not break')}
 <p>A shell reports a process killed by signal <em>N</em> as exit code <strong>128 + N</strong>. Signal 9 is <code>SIGKILL</code>, which cannot be caught, blocked, or handled. So:</p>
 
 <div class="kv-grid">
@@ -84,7 +84,7 @@ ${slide('dv-08', 3, '137 = 128 + 9: bị gỡ đi, không phải vỡ')}
 <p>The difference between 137 and 143 is the whole story. A 143 means your shutdown handler ran, connections drained, and the process chose to exit. A 137 means it was gone between one instruction and the next.</p>
 
 <h3>Measuring it properly</h3>
-${slide('dv-08', 4, 'Đo thật với Docker: exit 137 và OOMKilled=true')}
+${slide('dv-08', 4, 'Measured with Docker: exit 137 and OOMKilled=true')}
 <p>The sandbox this course is written in has 16 GB of RAM, which is no use for measuring what happens on a 1 GB VPS. So the measurements below use a real control group with a real limit — the same mechanism Docker uses for <code>--memory</code>, and the same mechanism a cheap VPS uses to give you the slice you paid for:</p>
 
 <pre><code class="language-bash">CG=/sys/fs/cgroup/memory/thu
@@ -136,7 +136,7 @@ ${slide('dv-08', 5, 'dmesg: constraint, oom_memcg, Killed process')}
 <p>That distinction decides what you do next. <code>CONSTRAINT_MEMCG</code> and <code>free -m</code> showing gigabytes available means the fix is a container limit, not more RAM. <code>CONSTRAINT_NONE</code> means the machine genuinely ran out and something has to shrink.</p>
 
 <h3>The cgroup keeps its own counters</h3>
-${slide('dv-08', 6, 'systemd báo oom-kill; memory.events đếm cộng dồn')}
+${slide('dv-08', 6, 'systemd reports oom-kill; memory.events keeps a running count')}
 <pre><code>cat \$CG/memory.max_usage_in_bytes    <span class="tok-comment"># dinh cao nhat tung cham toi</span>
 cat \$CG/memory.oom_control           <span class="tok-comment"># dem so lan bi giet</span>
 cat \$CG/memory.stat                  <span class="tok-comment"># rss, cache, swap … tach ra</span></code></pre>
@@ -153,7 +153,7 @@ oom_kill 1</div>
 </div>
 
 <h3>Recognising it in the wild</h3>
-${slide('dv-08', 7, 'Bốn bộ quần áo của một cú giết; free nói dối trong container')}
+${slide('dv-08', 7, 'Four disguises of one kill; free lies inside a container')}
 <p>Different tools show you the same event in different clothes:</p>
 
 <div class="lz-flow">
@@ -555,7 +555,7 @@ Sep 29 05:49:18.558337 cffcaaa5d26c systemd[1]: thu-oom.service: Failed with res
 <p>That looks like justice — the greedy process died, the small one lived. It is not justice, it is arithmetic: the growing process was simply the biggest thing in the group. Now reverse the sizes, which is what a real server looks like.</p>
 
 <h3>The same rule, pointed the other way</h3>
-${slide('dv-08', 8, 'Nhân giết cái TO NHẤT: csdl chết, bản dựng thoát 0')}
+${slide('dv-08', 8, 'The kernel kills the BIGGEST: the database dies, the build exits 0')}
 <p>Now the database is the big process — 180 MB of buffers, exactly as a database should be — and a build script asks for 120 MB on top of the 188 MB already resident:</p>
 
 <div class="out">  csdl bao pid cua chinh no = 6998
@@ -581,7 +581,7 @@ ${slide('dv-08', 8, 'Nhân giết cái TO NHẤT: csdl chết, bản dựng tho�
 </div>
 
 <h3>The number that decides it</h3>
-${slide('dv-08', 10, 'Thang oom_score_adj và các điểm đo thật')}
+${slide('dv-08', 10, 'The oom_score_adj scale, with measured points')}
 <p>Every process has a score, visible per-process and adjustable:</p>
 
 <pre><code class="language-bash">cat /proc/&lt;pid&gt;/oom_score         <span class="tok-comment"># diem tinh ra, cang cao cang de bi giet</span>
@@ -592,7 +592,7 @@ cat /proc/&lt;pid&gt;/oom_score_adj     <span class="tok-comment"># -1000 … +1
 <p>The score is derived mostly from how much memory the process uses, as a proportion of what is available to it. <code>oom_score_adj</code> is your thumb on the scale: <strong>−1000</strong> means never pick this one if there is any alternative, <strong>+1000</strong> means pick this one first.</p>
 
 <h3>Fixing it, measured</h3>
-${slide('dv-08', 9, 'Đo lại trên cgroup v2: adj=0 thì csdl chết, adj=1000 thì bản dựng chết')}
+${slide('dv-08', 9, 'Measured again on cgroup v2: adj=0 the database dies, adj=1000 the build dies')}
 <p>The textbook fix is to protect the database with <code>-1000</code>. In this sandbox that write was refused — lowering the value requires a privilege the container does not have:</p>
 
 <div class="out">echo -1000 > /proc/7394/oom_score_adj
@@ -648,7 +648,7 @@ cgroup dung 178 MB / 256 MB
   csdl pid 8   : CON SONG</div>
 <p>Same shape as the v1 measurement, on a different kernel (7.0 instead of 6.18) and on cgroup v2: the build exits 0 and the database dies; one line of <code>oom_score_adj</code> swaps the outcome. Two details worth reading slowly. <code>timeout 20</code> is there because the first attempt, with a 180 MB "database", did not finish at all: the group sat at 255 of 256 MB and the build neither progressed nor died for two minutes — the kernel kept evicting the file pages of the <code>node</code> binary itself and reading them back. That frozen state is the no-swap cousin of the thrashing measured in 8.3, and it is why a machine at its limit can look hung rather than broken. And the <code>(dong cuoi: …)</code> column shows the build's last words: <code>XONG</code> when it won, an ordinary progress line when it was the one removed.</p>
 <h3>Doing it properly with systemd</h3>
-${slide('dv-08', 12, 'Unit systemd có trần mềm, trần cứng, điểm OOM; restart + OOM = vòng lặp')}
+${slide('dv-08', 12, 'A systemd unit with a soft limit, a hard limit, an OOM score; restart + OOM = a loop')}
 <p>If the machine has systemd, the setting belongs in the unit rather than in a script:</p>
 
 <pre><code>[Service]
@@ -1051,7 +1051,7 @@ RestartCount=8 OOMKilled=true ExitCode=137</div>
 <p class="lead">Swap is disk pretending to be memory. On a small VPS it is the difference between a process that dies and a process that is merely slow — and both of those are real outcomes you have to choose between deliberately.</p>
 
 <h3>The same workload, with swap</h3>
-${slide('dv-08', 13, 'Có swap: 137 thành 0, RAM ghim ở trần, swap lớn dần')}
+${slide('dv-08', 13, 'With swap: 137 becomes 0, RAM is pinned at the limit, swap keeps growing')}
 <p>Lesson 8.1 measured a 500 MB allocation inside a 256 MB cgroup being killed at 401 ms. Adding a 512 MB swap file and raising the group&#39;s combined memory+swap ceiling to 768 MB:</p>
 
 <pre><code class="language-bash">fallocate -l 512M /swap-thu
@@ -1122,7 +1122,7 @@ echo "  $(systemctl show thu-swap -p Result --value) | $(sudo journalctl -u thu-
   success | XONG 500 MB</div>
 <p>RAM climbs to 255 MB and stays pinned there; swap grows behind it — 31, 89, 231 MB — and both drop to almost nothing the moment the process exits, which is exactly why the "after" reading in the pitfall said zero.</p>
 <h3>Now the bill</h3>
-${slide('dv-08', 14, 'Cái giá: đọc lại chậm hàng trăm lần; vmstat si/so')}
+${slide('dv-08', 14, 'The price: reading back is hundreds of times slower; vmstat si/so')}
 <p>A program that allocates a block of memory and then reads back through all of it three times. Two sizes, same 256 MB ceiling: one that fits, one that does not.</p>
 
 <div class="out">=== VUA RAM: 200 MB trong gioi han 256 MB ===
@@ -1168,7 +1168,7 @@ luot 3: doc lai 400 MB mat 4576.0 ms</div>
  2  0 656424 774892  …  158848 158340</div>
 <p><code>si</code> and <code>so</code> — kilobytes per second swapped in and out — both around 150,000 at the same time. That is the signature of thrashing: pages are read back in only to be pushed out again a moment later. <code>swpd</code> barely moves, which is why alerting on "swap used" misses it.</p>
 <h3>Why "slow" is sometimes worse than "dead"</h3>
-${slide('dv-08', 17, 'Ba trạng thái: chết, swap nhẹ, thrashing; đo bằng PSI')}
+${slide('dv-08', 17, 'Three states: dead, light swapping, thrashing; measured with PSI')}
 <p>A killed process is obvious: exit 137, the supervisor restarts it, monitoring notices, someone looks. A swapping process is not obvious at all. It answers every request, correctly, eventually. Response times go from 40 ms to 4 seconds, timeouts start firing upstream, the connection pool fills with requests that are technically still running, and every dashboard says the service is up.</p>
 
 <div class="lz-flow">
@@ -1233,7 +1233,7 @@ NAME              TYPE  SIZE   USED PRIO
 <tr><td>size 1–2 GB on a 6 GB VPS</td><td>room for idle pages and short spikes; a swap as big as RAM only lets the machine thrash longer before it dies</td></tr>
 </tbody></table>
 <h3>Where the cgroup accounting bites</h3>
-${slide('dv-08', 16, '--memory-swap là TỔNG; mem_limit trơn cho thêm chừng ấy swap')}
+${slide('dv-08', 16, '--memory-swap is the TOTAL; a plain mem_limit adds the same amount of swap')}
 <p>On cgroup v1 there are two ceilings, and the second one is easy to miss:</p>
 
 <div class="lz-stack">
@@ -1576,7 +1576,7 @@ docker inspect -f "$F" $(docker compose ps -q)</code></pre>
 <p class="lead">A full disk does not degrade — it stops. And unlike memory pressure, the process is not killed: it stays alive, receiving errors it very often does not handle, which is how a full disk becomes a corrupted database rather than an outage.</p>
 
 <h3>The straightforward case</h3>
-${slide('dv-08', 18, 'Đĩa đầy: ghi WAL hỏng, rm thì chạy — đo trên ext4 loop')}
+${slide('dv-08', 18, 'Disk full: the WAL write fails, rm still works (measured on an ext4 loop)')}
 <p>A 172 MB filesystem with a 41 MB "database" on it, and a build that writes its cache to the same disk:</p>
 
 <div class="out">=== mot 'ban dung' do bo dem vao cung dia ===
@@ -1614,7 +1614,7 @@ Block size:               4096
 <p>ext4 reserves 5% of the filesystem for root by default. On a data disk that is wasted space you can reclaim with <code>tune2fs -m 1</code>; on the root filesystem it is deliberate, and it is the reason a "full" server still lets you log in and delete something. Set it to zero on <code>/</code> and a runaway log file locks you out of your own machine.</p>
 
 <h3>Case one: df and du disagree</h3>
-${slide('dv-08', 19, 'Tệp đã xoá còn mở: df 93%, du 21M, lsof +L1, cắt qua /proc')}
+${slide('dv-08', 19, 'A deleted file still open: df 93%, du 21M, lsof +L1, truncate through /proc')}
 <p>A process writes a 100 MB log file and keeps it open. Something deletes the file — logrotate, a cleanup script, a person:</p>
 
 <div class="out">=== gio XOA cai log do (giong logrotate lam) ===
@@ -1646,7 +1646,7 @@ python3 10903 root   3w  REG  104857600     0    14 /mnt/dia/cache/log-lon.log (
 </div>
 
 <h3>Case two: free space, and still ENOSPC</h3>
-${slide('dv-08', 20, 'Cạn inode: 52 MB trống vẫn No space left on device')}
+${slide('dv-08', 20, 'Out of inodes: 52 MB free and still No space left on device')}
 <p>A filesystem formatted with few inodes, then filled with small files:</p>
 
 <div class="out">  dung o tep thu 2004: errno 28 No space left on device
@@ -1735,7 +1735,7 @@ docker run --rm alpine sh -c '…cùng vòng lặp… | wc -c'</code></pre>
 </tbody></table>
 <p><code>docker logs</code> reads these files, so capping them also caps how far back <code>docker logs</code> can go. Keep what you need elsewhere (Chapter 9).</p>
 <h3>The disk that takes the database with it</h3>
-${slide('dv-08', 22, 'Cache build, ảnh cũ, log, bản phát hành — cùng đĩa với CSDL')}
+${slide('dv-08', 22, 'Build cache, old images, logs, releases: all on the database\'s disk')}
 <p>This repository&#39;s notes record the version of this that matters: the Docker build cache grew to <strong>7.6 GB on the same disk as PostgreSQL</strong>, and one deploy died mid-run with <em>no space left on device</em> — the disk had dropped to 1.8 GB free while <code>next build</code> was running. The fix was structural, not a cleanup: builds moved off the VPS entirely so the build cache never lands there, and a weekly cron reclaims disk as a backstop.</p>
 
 <div class="lz-flow">
@@ -2137,7 +2137,7 @@ journalctl --disk-usage &amp;&amp; sudo journalctl --vacuum-size=200M</code></pr
 
 
 <h3>The same measurement with two real <code>next build</code> runs</h3>
-${slide('dv-08', 23, 'Hai next build thật song song trong 800 MB: cả hai 137')}
+${slide('dv-08', 23, 'Two real next builds in parallel within 800 MB: both 137')}
 <p>The numbers above come from a program that only allocates memory. To be sure the conclusion survives contact with a real toolchain, the incident was reproduced on 29/09/2026 with the real thing: two minimal Next.js 15 apps, <code>a</code> and <code>b</code> (one page rendering two hundred paragraphs; <code>npm i next@15 react@19 react-dom@19</code>, 331.5 MB of <code>node_modules</code> each), kept in a Docker volume and built by <code>npx next build</code> inside a <code>node:22-alpine</code> container — first with a generous 3 GB ceiling, then with 800 MB and no swap:</p>
 <pre><code class="language-bash">#!/bin/sh
 # hai-ban.sh — dựng HAI app Next (a, b) tuần tự rồi song song, trong cùng một cgroup
@@ -2179,9 +2179,9 @@ a exit=137
 
 <p>With room to spare, parallel saves 16 seconds out of 39 but the group's peak goes from 668 MB to 1,139 MB — the two peaks stack. Under 800 MB, sequential still succeeds (peak 541 MB: with less room, the kernel reclaimed more page cache along the way), while the parallel run lasts 16.3 seconds and ends with <em>both</em> builds killed, twelve milliseconds apart, <code>oom_kill 2</code>. The kernel log shows why the victims look small — about 100 MB of anonymous memory each: <code>next build</code> spreads its work over several <code>node</code> processes, and, judging by their size, the kernel killed one worker process in each build rather than a whole build. The build scripts then report <code>Killed</code> and exit 137. This is the 06/07 incident, reproduced on purpose: a VPS with 6 GB that builds backend and frontend at the same time with a cold cache.</p>
 
-${slide('dv-08', 24, 'Tuần tự và song song: thời gian, đỉnh bộ nhớ, kết cục')}
+${slide('dv-08', 24, 'Sequential and parallel: time, peak memory, outcome')}
 <h3>The four options, in order of preference</h3>
-${slide('dv-08', 25, 'Dời bản dựng khỏi VPS: máy nhà dựng, GHCR, VPS chỉ kéo về')}
+${slide('dv-08', 25, 'Moving builds off the VPS: the home machine builds, GHCR stores, the VPS only pulls')}
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-lname">1. build somewhere else entirely</span><span class="lz-lnote">the artifact arrives finished (Chapter 1). Nothing on the server allocates, nothing competes, and the build cache never lands on the data disk (8.4)</span></div>
 <div class="lz-layer"><span class="lz-lname">2. build on the server, sequentially</span><span class="lz-lnote">halves the peak. Measured above: 138 MB against 270 MB</span></div>
@@ -2192,7 +2192,7 @@ ${slide('dv-08', 25, 'Dời bản dựng khỏi VPS: máy nhà dựng, GHCR, VPS
 <p>This repository moved from 2 to 1 and recorded the numbers: builds on the VPS took about fifteen minutes and were forced to run sequentially precisely because parallel builds were OOM-killed; the same two images built in parallel on a bigger machine take three to six minutes. Roughly 3× faster — and the reason the note gives as more important is the second one: <strong>the VPS no longer holds a build cache at all.</strong></p>
 
 <h3>Capping the build instead of hoping</h3>
-${slide('dv-08', 26, 'Node 18 định heap theo cả máy; Node 20/22 lấy nửa trần cgroup')}
+${slide('dv-08', 26, 'Node 18 sizes its heap by the whole machine; Node 20/22 take half the cgroup limit')}
 <p>If a build must run on the small machine, bound it explicitly rather than letting it find the ceiling by hitting it:</p>
 
 <pre><code class="language-bash"><span class="tok-comment"># Node: dat tran vung nho cu the, va no NEM loi thay vi bi giet</span>
@@ -2228,7 +2228,7 @@ node v22.23.2 heap_size_limit = 259 MB</div>
 #5 ERROR: process "/bin/sh -c echo $N; cat /sys/fs/cgroup/memory.max; node -e …" did not complete successfully: cannot allocate memory</div>
 <p>The first line is the build step reading its own <code>memory.max</code> (256 MiB). "cannot allocate memory" in a build log is the same kill in a third set of clothes.</p>
 <h3>What else is running while you build</h3>
-${slide('dv-08', 28, 'docker stats đo từng container; mem_limit trong compose')}
+${slide('dv-08', 28, 'docker stats measures each container; mem_limit in compose')}
 <p>The build is not the only thing competing. On a small VPS the resident set at rest is usually: the database (largest, by design), the application, nginx, and the log shipper. A build lands on top of all of it, and 8.2 established who loses.</p>
 
 <pre><code class="language-bash"><span class="tok-comment"># truoc khi dung, xem con bao nhieu cho thuc su:</span>
@@ -2265,7 +2265,7 @@ dv08-postgres-1   213.8MiB / 1.5GiB   13.92%</div>
 <p>PostgreSQL grew from 69 MiB idle to 214 MiB after a short read-only load with the default 128 MB <code>shared_buffers</code> — a database's memory is a function of its workload and its configuration, not a constant. nginx's 18 MiB comes from ten worker processes, one per CPU of the Docker VM; on a 2–4 vCPU VPS there are fewer. The <code>LIMIT</code> column shows the ceiling you set; a service without one shows the whole machine there.</p>
 
 <h3>A RAM budget for a 6 GB VPS</h3>
-${slide('dv-08', 27, 'Ngân sách RAM cho VPS 6 GB: trần từng dịch vụ và chỗ dư')}
+${slide('dv-08', 27, 'A RAM budget for a 6 GB VPS: a limit per service and some slack')}
 <p>The stack in this course — PostgreSQL, Redis, the Express backend, the Next.js server and nginx on one 6 GB VPS — needs a written budget, because the kernel will otherwise make one for you at the worst moment. A plan, with the lab measurement each line leans on (this is a budget of ceilings, not a measurement of production):</p>
 <table><thead><tr><th>Component</th><th>Ceiling (plan)</th><th>What it leans on</th></tr></thead><tbody>
 <tr><td>OS, dockerd, containerd, sshd, journald</td><td>~500 MB, no ceiling</td><td>measured in the Docker Desktop VM: dockerd 84–271 MB, containerd 55–72 MB; journald 15 MB on the lab VPS</td></tr>
@@ -2612,7 +2612,7 @@ ${slide('dv-08', 27, 'Ngân sách RAM cho VPS 6 GB: trần từng dịch vụ v�
 <li>I can separate a full disk, a deleted-but-open file and inode exhaustion with three commands, and cap Docker&#39;s logs.</li>
 <li>I can write a RAM budget for a 6 GB VPS and explain why builds are not in it.</li>
 </ul>
-${slide('dv-08', 30, 'Bảng tra nhanh Chương 8')}
+${slide('dv-08', 30, 'Quick reference: Chapter 8')}
 </div>
 
 <div class="ml-vi">

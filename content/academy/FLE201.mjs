@@ -193,7 +193,7 @@ Spoofing        -&gt; place large orders with no intent to execute, cancel once 
 Cornering       -&gt; accumulate a dominant position to control price/supply
 </code></pre>
 <h3>Vietnamese legal treatment</h3>
-<p>The Securities Law 2019 (Điều 12) explicitly bans both insider trading and market manipulation, with SSC administrative fines and, for serious cases, criminal referral under the Penal Code. The <strong>FLC / Trịnh Văn Quyết case (2022)</strong> is the textbook domestic example: selling a large block of shares before disclosing it, and — in the related Penal Code prosecution — years of price manipulation across FLC-linked stocks, causing large investor losses once the truth surfaced.</p>
+<p>The Securities Law 2019 (Article 12) explicitly bans both insider trading and market manipulation, with SSC administrative fines and, for serious cases, criminal referral under the Penal Code. The <strong>FLC / Trịnh Văn Quyết case (2022)</strong> is the textbook domestic example: selling a large block of shares before disclosing it, and — in the related Penal Code prosecution — years of price manipulation across FLC-linked stocks, causing large investor losses once the truth surfaced.</p>
 <div class="callout"><span class="badge">The disclosure test</span> A simple check: if the trade only makes sense once you assume the counterparty doesn't know what you know, or once you assume other investors are being fooled by fabricated activity — it's very likely inside trading or manipulation.</div>`,
     `<span class="eyebrow">FLE201 · Chương 4 · Bài 4.1</span>
 <h2>Giao dịch nội gián &amp; thao túng thị trường</h2>
@@ -425,7 +425,7 @@ const taiLieu = doc('fle201-0-0-tai-lieu', '📚 Course materials & references||
 </ul>
 <h3>⚖️ Vietnamese law sources</h3>
 <ul>
-<li><a href="https://vbpl.vn" target="_blank" rel="noopener">Cơ sở dữ liệu quốc gia về văn bản pháp luật (vbpl.vn)</a> — official text of the Securities Law 2019 (Luật Chứng khoán, No. 54/2019/QH14) and the Law on Credit Institutions 2024 (Luật Các TCTD, No. 32/2024/QH15)</li>
+<li><a href="https://vbpl.vn" target="_blank" rel="noopener">National database of legal documents (vbpl.vn)</a> — official text of the Securities Law 2019 (Luật Chứng khoán, No. 54/2019/QH14) and the Law on Credit Institutions 2024 (Luật Các TCTD, No. 32/2024/QH15)</li>
 <li><a href="https://thuvienphapluat.vn" target="_blank" rel="noopener">Thư Viện Pháp Luật (thuvienphapluat.vn)</a> — searchable Vietnamese legal database, cross-referenced with related decrees/circulars</li>
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>
@@ -481,15 +481,15 @@ export default {
     requirements: 'Không yêu cầu kiến thức tài chính chuyên sâu trước đó. Nên đọc trước tin tức về các vụ việc tài chính Việt Nam gần đây (FLC, SCB/Vạn Thịnh Phát) để liên hệ thực tế.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình FLM, CFA Code of Ethics, sách Boatright, Luật Chứng khoán 2019, Luật Các TCTD 2024.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Vì sao tài chính cần cả luật & đạo đức; lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan luật & đạo đức|||Chapter 1 — Overview of law & ethics', description: 'Luật vs đạo đức, khoảng trống "hợp pháp nhưng phi đạo đức".', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Khung pháp lý tài chính Việt Nam|||Chapter 2 — Vietnam legal framework', description: 'NHNN, UBCKNN, Luật Các TCTD 2024, Luật Chứng khoán 2019.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Đạo đức & CFA Code of Ethics|||Chapter 3 — Ethics & CFA Code of Ethics', description: '6 nguyên tắc & 7 nhóm Standards of Professional Conduct.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Nội gián & thao túng thị trường|||Chapter 4 — Insider trading & manipulation', description: 'MNPI, pump-and-dump, wash trading, case FLC.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Xung đột lợi ích & nghĩa vụ uỷ thác|||Chapter 5 — Conflicts of interest & fiduciary duty', description: 'Duty of loyalty/care, giao dịch bên liên quan, quản lý xung đột.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Công bố thông tin & minh bạch|||Chapter 6 — Disclosure & transparency', description: 'Công bố định kỳ/sự kiện, nguyên tắc công bố công bằng.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Phòng chống rửa tiền (AML)|||Chapter 7 — Anti-money laundering (AML)', description: 'Placement/layering/integration, KYC, FATF.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Quản trị công ty, ESG & tình huống|||Chapter 8 — Governance, ESG & case study', description: 'HĐQT độc lập, ba trụ cột ESG, khung 5 bước phân tích.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình FLM, CFA Code of Ethics, sách Boatright, Luật Chứng khoán 2019, Luật Các TCTD 2024.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Vì sao tài chính cần cả luật & đạo đức; lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — Overview of law & ethics|||Chương 1 — Tổng quan luật & đạo đức', description: 'Luật vs đạo đức, khoảng trống "hợp pháp nhưng phi đạo đức".', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Vietnam legal framework|||Chương 2 — Khung pháp lý tài chính Việt Nam', description: 'NHNN, UBCKNN, Luật Các TCTD 2024, Luật Chứng khoán 2019.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Ethics & CFA Code of Ethics|||Chương 3 — Đạo đức & CFA Code of Ethics', description: '6 nguyên tắc & 7 nhóm Standards of Professional Conduct.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Insider trading & manipulation|||Chương 4 — Nội gián & thao túng thị trường', description: 'MNPI, pump-and-dump, wash trading, case FLC.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Conflicts of interest & fiduciary duty|||Chương 5 — Xung đột lợi ích & nghĩa vụ uỷ thác', description: 'Duty of loyalty/care, giao dịch bên liên quan, quản lý xung đột.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Disclosure & transparency|||Chương 6 — Công bố thông tin & minh bạch', description: 'Công bố định kỳ/sự kiện, nguyên tắc công bố công bằng.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Anti-money laundering (AML)|||Chương 7 — Phòng chống rửa tiền (AML)', description: 'Placement/layering/integration, KYC, FATF.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Governance, ESG & case study|||Chương 8 — Quản trị công ty, ESG & tình huống', description: 'HĐQT độc lập, ba trụ cột ESG, khung 5 bước phân tích.', lessons: [c8, c8q] },
   ],
 };

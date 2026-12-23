@@ -141,18 +141,18 @@ ${ra(OUT['4-5/todo'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">DOM</span><span class="v">cây đối tượng của trang.</span></div>
-  <div class="kv"><span class="k">element / node</span><span class="v">phần tử / nút.</span></div>
-  <div class="kv"><span class="k">querySelector</span><span class="v">tìm phần tử bằng bộ chọn CSS.</span></div>
-  <div class="kv"><span class="k">textContent / innerHTML</span><span class="v">chữ thuần / phân tích thành HTML.</span></div>
-  <div class="kv"><span class="k">XSS</span><span class="v">chèn mã độc qua dữ liệu người dùng.</span></div>
-  <div class="kv"><span class="k">event / listener / handler</span><span class="v">sự kiện / bộ nghe / hàm xử lý.</span></div>
-  <div class="kv"><span class="k">target / currentTarget</span><span class="v">nơi sự kiện bắt đầu / nơi bộ nghe đang chạy.</span></div>
-  <div class="kv"><span class="k">bubbling</span><span class="v">nổi bọt — sự kiện đi ngược lên tổ tiên.</span></div>
-  <div class="kv"><span class="k">event delegation</span><span class="v">ủy quyền sự kiện — một bộ nghe trên cha.</span></div>
-  <div class="kv"><span class="k">preventDefault</span><span class="v">huỷ hành động mặc định của trình duyệt.</span></div>
-  <div class="kv"><span class="k">defer</span><span class="v">chạy script sau khi trang đã phân tích xong.</span></div>
-  <div class="kv"><span class="k">render</span><span class="v">vẽ giao diện từ dữ liệu.</span></div>
+  <div class="kv"><span class="k">DOM</span><span class="v">cây đối tượng của trang — the tree of objects of the page.</span></div>
+  <div class="kv"><span class="k">element / node</span><span class="v">phần tử / nút — a tag in the tree / anything in the tree.</span></div>
+  <div class="kv"><span class="k">querySelector</span><span class="v">tìm phần tử bằng bộ chọn CSS — finds an element by CSS selector.</span></div>
+  <div class="kv"><span class="k">textContent / innerHTML</span><span class="v">chữ thuần / phân tích thành HTML — plain text / parsed as HTML.</span></div>
+  <div class="kv"><span class="k">XSS</span><span class="v">chèn mã độc qua dữ liệu người dùng — malicious code injected through user data.</span></div>
+  <div class="kv"><span class="k">event / listener / handler</span><span class="v">sự kiện / bộ nghe / hàm xử lý — something happens / waits for it / the function that runs.</span></div>
+  <div class="kv"><span class="k">target / currentTarget</span><span class="v">nơi sự kiện bắt đầu / nơi bộ nghe đang chạy — where the event started / where the listener is running.</span></div>
+  <div class="kv"><span class="k">bubbling</span><span class="v">nổi bọt — the event travels up to the ancestors.</span></div>
+  <div class="kv"><span class="k">event delegation</span><span class="v">ủy quyền sự kiện — one listener on the parent.</span></div>
+  <div class="kv"><span class="k">preventDefault</span><span class="v">huỷ hành động mặc định của trình duyệt — cancels the browser's default action.</span></div>
+  <div class="kv"><span class="k">defer</span><span class="v">chạy script sau khi trang đã phân tích xong — runs the script after the page has been parsed.</span></div>
+  <div class="kv"><span class="k">render</span><span class="v">vẽ giao diện từ dữ liệu — draws the interface from data.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

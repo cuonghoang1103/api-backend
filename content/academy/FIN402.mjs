@@ -38,7 +38,7 @@ const taiLieu = doc('fin402-0-0-tai-lieu', '📚 Course materials & references||
 <ul>
 <li><a href="https://www.optionsprofitcalculator.com/" target="_blank" rel="noopener">Options Profit Calculator</a> — draw payoff/profit diagrams for any option strategy</li>
 <li><a href="https://www.cboe.com/education/tools/" target="_blank" rel="noopener">Cboe education tools</a> — options basics calculators</li>
-<li><a href="https://www.hnx.vn" target="_blank" rel="noopener">HNX (Sở GDCK Hà Nội)</a> — nơi niêm yết hợp đồng tương lai VN30 &amp; trái phiếu chính phủ tại Việt Nam</li>
+<li><a href="https://www.hnx.vn" target="_blank" rel="noopener">HNX (Sở GDCK Hà Nội)</a> — where VN30 futures &amp; government bonds are listed in Vietnam</li>
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>
 <ol>
@@ -699,15 +699,15 @@ export default {
     requirements: 'Đã học qua Tài chính doanh nghiệp cơ bản & Thống kê (kỳ vọng, xác suất). Nên có máy tính cầm tay hoặc Excel để làm ví dụ tính toán.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách Hull/McDonald/CFA, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Derivative là gì, 4 nhóm công cụ, 3 vai trò.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan thị trường & vai trò|||Chapter 1 — Market overview & role', description: 'OTC vs sàn, hedging/speculation/arbitrage.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Kỳ hạn & tương lai|||Chapter 2 — Forwards & futures', description: 'Forward vs futures, payoff long/short.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Định giá futures & hedging|||Chapter 3 — Futures pricing & hedging', description: 'Cost-of-carry, short/long hedge, hệ số hedge.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Quyền chọn cơ bản & payoff|||Chapter 4 — Option basics & payoff', description: 'Call/put, payoff, breakeven.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Chiến lược quyền chọn|||Chapter 5 — Option strategies', description: 'Spread, straddle, strangle, covered call.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Định giá quyền chọn|||Chapter 6 — Option pricing', description: 'Nhị thức, Black-Scholes, put-call parity.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Hoán đổi|||Chapter 7 — Swaps', description: 'Interest rate swap, currency swap.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Quản trị rủi ro & thị trường VN|||Chapter 8 — Risk management & Vietnam market', description: 'Rủi ro doanh nghiệp, Barings/LTCM, HNX VN30 futures.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách Hull/McDonald/CFA, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Derivative là gì, 4 nhóm công cụ, 3 vai trò.', lessons: [intro] },
+    { title: 'Chapter 1 — Market overview & role|||Chương 1 — Tổng quan thị trường & vai trò', description: 'OTC vs sàn, hedging/speculation/arbitrage.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Forwards & futures|||Chương 2 — Kỳ hạn & tương lai', description: 'Forward vs futures, payoff long/short.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Futures pricing & hedging|||Chương 3 — Định giá futures & hedging', description: 'Cost-of-carry, short/long hedge, hệ số hedge.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Option basics & payoff|||Chương 4 — Quyền chọn cơ bản & payoff', description: 'Call/put, payoff, breakeven.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Option strategies|||Chương 5 — Chiến lược quyền chọn', description: 'Spread, straddle, strangle, covered call.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Option pricing|||Chương 6 — Định giá quyền chọn', description: 'Nhị thức, Black-Scholes, put-call parity.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Swaps|||Chương 7 — Hoán đổi', description: 'Interest rate swap, currency swap.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Risk management & Vietnam market|||Chương 8 — Quản trị rủi ro & thị trường VN', description: 'Rủi ro doanh nghiệp, Barings/LTCM, HNX VN30 futures.', lessons: [c8, c8q] },
   ],
 };

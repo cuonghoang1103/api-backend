@@ -125,14 +125,14 @@ ${ra(OUT['_t13/out/e2e-timing'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">automated test</span><span class="v">kiểm thử tự động — code chạy code của bạn và kiểm kết quả.</span></div>
-  <div class="kv"><span class="k">test runner</span><span class="v">trình chạy test — công cụ tìm và chạy các test (Vitest, Jest).</span></div>
-  <div class="kv"><span class="k">assertion</span><span class="v">phép khẳng định — dòng nói "kết quả phải là…".</span></div>
-  <div class="kv"><span class="k">regression</span><span class="v">hồi quy — hành vi cũ bị code mới làm hỏng.</span></div>
-  <div class="kv"><span class="k">boundary / edge case</span><span class="v">giá trị biên — ngay tại, ngay dưới, ngay trên giới hạn.</span></div>
-  <div class="kv"><span class="k">unit / integration / end-to-end</span><span class="v">đơn vị / tích hợp / đầu-cuối — ba cỡ test của kim tự tháp.</span></div>
-  <div class="kv"><span class="k">refactor</span><span class="v">tái cấu trúc — đổi bên trong mà giữ nguyên hành vi bên ngoài.</span></div>
-  <div class="kv"><span class="k">coverage</span><span class="v">độ phủ — tỉ lệ dòng code đã chạy khi test (không phải đã được kiểm).</span></div>
+  <div class="kv"><span class="k">automated test</span><span class="v">kiểm thử tự động — code that runs your code and checks the result.</span></div>
+  <div class="kv"><span class="k">test runner</span><span class="v">trình chạy test — the tool that finds and runs tests (Vitest, Jest).</span></div>
+  <div class="kv"><span class="k">assertion</span><span class="v">phép khẳng định — the line that says "the result must be…".</span></div>
+  <div class="kv"><span class="k">regression</span><span class="v">hồi quy — new code breaks old behaviour.</span></div>
+  <div class="kv"><span class="k">boundary / edge case</span><span class="v">giá trị biên — right at, just below and just above a limit.</span></div>
+  <div class="kv"><span class="k">unit / integration / end-to-end</span><span class="v">đơn vị / tích hợp / đầu-cuối — the three sizes of test in the pyramid.</span></div>
+  <div class="kv"><span class="k">refactor</span><span class="v">tái cấu trúc — changes the inside while the outside behaviour stays the same.</span></div>
+  <div class="kv"><span class="k">coverage</span><span class="v">độ phủ — the share of lines that ran during tests (not that were checked).</span></div>
 </div>
 
 <h3>📌 Summary</h3>

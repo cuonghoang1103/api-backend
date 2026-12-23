@@ -26,6 +26,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import { api } from '@/lib/api';
 import { khoaGiaSu, useGiaSuBaiStore, type LuotGiaSu, type NguCanhHoi } from '@/store/giaSuBaiStore';
+import { cauQuaNhieu, docSseGiaSu, laQuaNhieuCau } from '@/lib/docSseGiaSu';
 import { mocDoan } from '@/lib/mucLucVideo';
 import { useNgonNguGiaSu } from '@/components/academy/giaSu/chuGiaSu';
 
@@ -245,7 +246,7 @@ export function useGiaSuBai({ lessonId, quizContext, autoAsk, phongVideo, phuDeG
   /** SSE: đọc luồng, dồn delta vào lượt trợ lý ở vị trí `aIdx`. Ném lỗi để caller lùi. */
   const chayStream = useCallback(async (
     aIdx: number, q: string, history: LuotGiaSu[], english: boolean, images: string[], cacheKey?: string, refresh?: boolean,
-    nguCanh?: NguCanhHoi | null,
+    nguCanh?: NguCanhHoi | null, signal?: AbortSignal,
   ) => {
     /*
      * ⚠️ ĐƯỜNG DẪN TUYỆT ĐỐI, dựng từ `baseURL` của axios.
@@ -259,6 +260,7 @@ export function useGiaSuBai({ lessonId, quizContext, autoAsk, phongVideo, phuDeG
     const goc = String(api.defaults.baseURL ?? '').replace(/\/api\/v1\/?$/, '');
     const res = await fetch(`${goc}/api/v1/courses/lessons/${lessonId}/ai/ask-stream`, {
       method: 'POST',
+      signal,
       headers: { 'Content-Type': 'application/json', ...(layToken() ? { Authorization: `Bearer ${layToken()}` } : {}) },
       body: JSON.stringify({
         question: q, history: history.map(toMsg), english, ngonNguWeb, cacheKey, refresh,
@@ -268,40 +270,9 @@ export function useGiaSuBai({ lessonId, quizContext, autoAsk, phongVideo, phuDeG
         ...thanNguCanh(nguCanh),
       }),
     });
-    if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`);
-
-    const reader = res.body.getReader();
-    const decoder = new TextDecoder();
-    let buffer = '';
-    let acc = '';
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      buffer += decoder.decode(value, { stream: true });
-      const frames = buffer.split('\n\n');
-      buffer = frames.pop() || '';
-      for (const frame of frames) {
-        for (const line of frame.split('\n')) {
-          if (!line.startsWith('data:')) continue;
-          const raw = line.slice(5).trim();
-          if (!raw) continue;
-          let evt: { type?: string; text?: string; answer?: string; error?: string; cached?: boolean; english?: boolean };
-          try { evt = JSON.parse(raw); } catch { continue; }
-          if (evt.type === 'delta' && evt.text) {
-            acc += evt.text;
-            patch(aIdx, { content: acc });
-          } else if (evt.type === 'done') {
-            // Bản chuẩn cuối — thay hẳn (né lặp nếu stream có retry). cached ⇒ nhãn.
-            patch(aIdx, { content: (evt.answer ?? acc), streaming: false, cached: !!evt.cached, ...(evt.english ? { english: true } : {}) });
-            return;
-          } else if (evt.type === 'error') {
-            throw new Error(evt.error || 'AI lỗi');
-          }
-        }
-      }
-    }
-    if (!acc.trim()) throw new Error('empty stream');
-    patch(aIdx, { content: acc, streaming: false });
+    // Bản cuối thay hẳn phần đã gõ (né lặp nếu stream có retry). cached ⇒ nhãn.
+    const kq = await docSseGiaSu(res, { onChu: (acc) => patch(aIdx, { content: acc, cho: false }), onCho: (cho) => patch(aIdx, { cho }) });
+    patch(aIdx, { content: kq.answer, streaming: false, cho: false, cached: kq.cached, ...(kq.english ? { english: true } : {}) });
   }, [lessonId, inQuiz, quizContext, patch, thanVideo, ngonNguWeb]);
 
   /** Hỏi một câu. `showUser:false` + `english:true` là lúc bấm "Bản tiếng Anh". */
@@ -347,9 +318,19 @@ export function useGiaSuBai({ lessonId, quizContext, autoAsk, phongVideo, phuDeG
       }];
     });
 
+    /** Gỡ cặp bong bóng, trả câu hỏi, ảnh và chip về ô nhập (không đè lên thứ người học đã gõ trong lúc chờ). */
+    const goLuot = () => {
+      datCuoc(khoa, (t) => t.slice(0, showUser ? -2 : -1));
+      if (!showUser) return;
+      setQuestion((cu) => (cu.trim() || opts?.cauDaCoNguCanh ? cu : q)); datAnhDan((cu) => (cu.length ? cu : anhGui));
+      if (nguCanh && opts?.nguCanh === undefined) datGhimKho(khoa, nguCanh);
+    };
+    const dung = new AbortController(); DANG_HOI.set(khoa, dung);
     try {
-      await chayStream(aIdx, cauGui, history, english, anhGui, cacheKey, refresh, nguCanh);
-    } catch {
+      await chayStream(aIdx, cauGui, history, english, anhGui, cacheKey, refresh, nguCanh, dung.signal);
+    } catch (loi) {
+      if (dung.signal.aborted) { goLuot(); return; }
+      if (laQuaNhieuCau(loi)) { goLuot(); datSoLoi((n) => n + 1); toast.error(cauQuaNhieu(loi, ngonNguWeb)); return; }
       // SSE hỏng/không hỗ trợ → POST thường, không để gia sư chết.
       try {
         const r = await api.post<{ success: boolean; data: { answer: string; cached?: boolean; english?: boolean } }>(
@@ -366,15 +347,11 @@ export function useGiaSuBai({ lessonId, quizContext, autoAsk, phongVideo, phuDeG
         patch(aIdx, { content: r.data.data.answer, streaming: false, cached: !!r.data.data.cached, ...(r.data.data.english ? { english: true } : {}) });
       } catch (e: unknown) {
         const status = (e as { response?: { status?: number } })?.response?.status;
-        datCuoc(khoa, (t) => t.slice(0, showUser ? -2 : -1)); // gỡ bubble hỏng
-        if (showUser) {
-          setQuestion(opts?.cauDaCoNguCanh ? '' : q);
-          if (nguCanh && opts?.nguCanh === undefined) datGhimKho(khoa, nguCanh); // trả chip về ô nhập
-        }
+        goLuot();
         datSoLoi((n) => n + 1);
-        toast.error(status === 403 ? 'Hỏi AI là tính năng Pro.' : 'AI chưa trả lời được. Thử lại nhé.');
+        toast.error(ngonNguWeb === 'en' ? (status === 403 ? 'Asking AI is a Pro feature.' : 'AI could not answer. Please try again.') : (status === 403 ? 'Hỏi AI là tính năng Pro.' : 'AI chưa trả lời được. Thử lại nhé.'));
       }
-    } finally { setAsking(false); }
+    } finally { if (DANG_HOI.get(khoa) === dung) DANG_HOI.delete(khoa); setAsking(false); }
   }, [asking, lessonId, inQuiz, quizContext, chayStream, patch, datCuoc, khoa, anhDan, thanVideo, datGhimKho, ngonNguWeb]);
 
   /*
@@ -461,6 +438,8 @@ export function useGiaSuBai({ lessonId, quizContext, autoAsk, phongVideo, phuDeG
     turns, question, setQuestion, asking, inQuiz,
     hoi, hoiTiengAnh, hoiLaiMoi, nhoLaiCauCu,
     anhDan, themAnh, boAnh, danVao, MAX_ANH,
+    /** Bỏ câu đang chờ tới lượt. */
+    huyHoi: useCallback(() => DANG_HOI.get(khoa)?.abort(), [khoa]),
     xoaHoiThoai: useCallback(() => xoaCuoc(khoa), [xoaCuoc, khoa]),
     /** Chip ngữ cảnh đang ghim ở ô nhập (đoạn video / slide). */
     ghim,
@@ -478,6 +457,9 @@ export function useGiaSuBai({ lessonId, quizContext, autoAsk, phongVideo, phuDeG
    so bằng `Object.is` — nên component re-render vô tận ở mọi bài chưa có
    hội thoại. Hằng số này khớp chính nó nên vòng lặp không sinh ra. */
 const RONG: LuotGiaSu[] = [];
+
+/** Lượt đang hỏi theo cuộc. Nằm ngoài hook vì hai vỏ cùng hiện một cuộc: nút huỷ ở vỏ nào cũng phải huỷ được. */
+const DANG_HOI = new Map<string, AbortController>();
 
 
 /** Tối đa 3 ảnh mỗi câu hỏi — khớp trần ở route, xem `docAnhDan`. */

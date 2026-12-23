@@ -17,23 +17,23 @@ const taiLieu = doc('keg301-0-0-tai-lieu', '📚 Course materials & references||
   [[
     `<span class="eyebrow">KEG301 · Materials</span>
 <h2>Course materials &amp; resource hub</h2>
-<p class="lead">Tài liệu tham khảo cho môn <strong>Economic Geography of Korea</strong> — vùng kinh tế, công nghiệp, nông-lâm-ngư, giao thông và thương mại quốc tế của Hàn Quốc. Slide &amp; giáo trình chính thức FPTU nằm trên <strong>FLM</strong>; bên dưới là nguồn tham khảo &amp; số liệu chính thức miễn phí.</p>
+<p class="lead">Reference material for the course <strong>Economic Geography of Korea</strong> — Korea's economic regions, industry, agriculture-forestry-fishery, transport and international trade. The official FPTU slides &amp; textbook are on <strong>FLM</strong>; below are free official references &amp; statistics.</p>
 <h3>📘 Textbooks (tham khảo, không đính kèm PDF)</h3>
 <ul>
-<li><em>한국경제지리 (Economic Geography of Korea)</em> — giáo trình tiếng Hàn về vùng kinh tế, tài nguyên, công nghiệp và đô thị hoá của Hàn Quốc.</li>
-<li><em>The Korean Economy: Six Decades of Growth and Development</em> — Il SaKong &amp; Youngsun Koh (KDI) — lịch sử phát triển kinh tế Hàn Quốc theo giai đoạn và vùng.</li>
+<li><em>한국경제지리 (Economic Geography of Korea)</em> — a Korean-language textbook on Korea's economic regions, resources, industry and urbanisation.</li>
+<li><em>The Korean Economy: Six Decades of Growth and Development</em> — Il SaKong &amp; Youngsun Koh (KDI) — the history of Korea's economic development by period and region.</li>
 </ul>
 <h3>🌐 Official statistics (free)</h3>
 <ul>
-<li><a href="https://kosis.kr" target="_blank" rel="noopener">KOSIS — Korean Statistical Information Service</a> — dân số, GRDP theo vùng, công nghiệp, nông-lâm-ngư nghiệp.</li>
-<li><a href="https://www.bok.or.kr" target="_blank" rel="noopener">Bank of Korea (한국은행)</a> — số liệu kinh tế vĩ mô, thương mại, cán cân thanh toán.</li>
-<li><a href="https://english.motie.go.kr" target="_blank" rel="noopener">Ministry of Trade, Industry and Energy (MOTIE)</a> — chính sách công nghiệp &amp; năng lượng.</li>
+<li><a href="https://kosis.kr" target="_blank" rel="noopener">KOSIS — Korean Statistical Information Service</a> — population, GRDP by region, industry, agriculture, forestry and fishery.</li>
+<li><a href="https://www.bok.or.kr" target="_blank" rel="noopener">Bank of Korea (한국은행)</a> — macroeconomic data, trade, balance of payments.</li>
+<li><a href="https://english.motie.go.kr" target="_blank" rel="noopener">Ministry of Trade, Industry and Energy (MOTIE)</a> — industrial &amp; energy policy.</li>
 </ul>
 <h3>🛠️ Tools</h3>
 <ul>
-<li><a href="https://kosis.kr/eng/" target="_blank" rel="noopener">KOSIS (English)</a> — bản đồ &amp; bảng số liệu vùng có thể lọc theo tỉnh/thành.</li>
+<li><a href="https://kosis.kr/eng/" target="_blank" rel="noopener">KOSIS (English)</a> — regional maps &amp; tables that can be filtered by province or city.</li>
 </ul>
-<div class="callout"><span class="badge">Cách học</span> Học theo VÙNG (수도권/영남/호남) chứ không học rời rạc theo chủ đề — mỗi chương gắn một vùng hoặc một ngành với địa danh và thuật ngữ Hàn cụ thể để dễ nhớ khi thi và khi dùng thực tế (hướng dẫn viên, biên phiên dịch, xuất nhập khẩu).</div>`,
+<div class="callout"><span class="badge">How to study</span> Study by REGION (수도권/영남/호남), not topic by topic — each chapter ties one region or one industry to specific Korean place names and terms, which makes them easier to remember in the exam and at work (tour guiding, translation and interpreting, import-export).</div>`,
     `<span class="eyebrow">KEG301 · Tài liệu</span>
 <h2>Trung tâm tài liệu tham khảo</h2>
 <p class="lead">Tài liệu tham khảo cho môn <strong>Địa lý kinh tế Hàn Quốc</strong> — vùng kinh tế, công nghiệp, nông-lâm-ngư và thương mại quốc tế của Hàn Quốc. Slide &amp; giáo trình chính thức FPTU nằm trên <strong>FLM</strong>; bên dưới là nguồn tham khảo &amp; số liệu chính thức miễn phí.</p>
@@ -427,14 +427,14 @@ export default {
     requirements: 'Không yêu cầu kiến thức tiếng Hàn chuyên sâu — môn dùng thuật ngữ Hàn cơ bản kèm romaja & nghĩa Việt. Nên có kiến thức nền về địa lý/kinh tế phổ thông.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình tham khảo, số liệu KOSIS/한국은행, công cụ tra cứu.', lessons: [taiLieu] },
-    { title: 'Chương 1 — Vùng kinh tế|||Chapter 1 — Economic regions', description: '수도권/영남/호남, địa lý tự nhiên.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Tài nguyên & năng lượng|||Chapter 2 — Resources & energy', description: 'Nhập khẩu năng lượng, cơ cấu điện, khí hậu.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Công nghiệp & khu công nghiệp|||Chapter 3 — Industry & industrial complexes', description: 'Ulsan, Changwon, vành đai bán dẫn.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Vùng thủ đô Seoul & đô thị hoá|||Chapter 4 — Seoul & urbanization', description: '수도권 집중, Sejong, Hyeoksin-dosi.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Nông-lâm-ngư nghiệp|||Chapter 5 — Agriculture, forestry & fisheries', description: 'Lúa Honam, ngư nghiệp Busan, phủ xanh rừng.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Giao thông & logistics|||Chapter 6 — Transport & logistics', description: 'Cảng Busan, sân bay Incheon, mạng KTX.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Thương mại quốc tế & FTA|||Chapter 7 — International trade & FTAs', description: 'Kinh tế xuất khẩu, KORUS/EU/RCEP/VKFTA.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Phát triển vùng & ôn tập|||Chapter 8 — Regional development & review', description: 'Chênh lệch vùng, kinh tế đương đại, ôn tập.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình tham khảo, số liệu KOSIS/한국은행, công cụ tra cứu.', lessons: [taiLieu] },
+    { title: 'Chapter 1 — Economic regions|||Chương 1 — Vùng kinh tế', description: '수도권/영남/호남, địa lý tự nhiên.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Resources & energy|||Chương 2 — Tài nguyên & năng lượng', description: 'Nhập khẩu năng lượng, cơ cấu điện, khí hậu.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Industry & industrial complexes|||Chương 3 — Công nghiệp & khu công nghiệp', description: 'Ulsan, Changwon, vành đai bán dẫn.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Seoul & urbanization|||Chương 4 — Vùng thủ đô Seoul & đô thị hoá', description: '수도권 집중, Sejong, Hyeoksin-dosi.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Agriculture, forestry & fisheries|||Chương 5 — Nông-lâm-ngư nghiệp', description: 'Lúa Honam, ngư nghiệp Busan, phủ xanh rừng.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Transport & logistics|||Chương 6 — Giao thông & logistics', description: 'Cảng Busan, sân bay Incheon, mạng KTX.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — International trade & FTAs|||Chương 7 — Thương mại quốc tế & FTA', description: 'Kinh tế xuất khẩu, KORUS/EU/RCEP/VKFTA.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Regional development & review|||Chương 8 — Phát triển vùng & ôn tập', description: 'Chênh lệch vùng, kinh tế đương đại, ôn tập.', lessons: [c8, c8q] },
   ],
 };

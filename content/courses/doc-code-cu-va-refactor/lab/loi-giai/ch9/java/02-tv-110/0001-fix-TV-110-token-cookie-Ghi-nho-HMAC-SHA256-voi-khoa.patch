@@ -46,7 +46,7 @@ index 05cc13d..0f5ae17 100644
 +      # Bo trong ⇒ tinh nang "Ghi nho" tat, dang nhap thuong van chay.
 +      THUVIEN_REMEMBER_KEY: "${THUVIEN_REMEMBER_KEY:-}"
      ports:
-       - "18080:8080"
+       - "127.0.0.1:18080:8080"
      depends_on:
 diff --git a/src/main/java/com/thuvien/servlet/LoginServlet.java b/src/main/java/com/thuvien/servlet/LoginServlet.java
 index 77e1810..46a73e4 100644

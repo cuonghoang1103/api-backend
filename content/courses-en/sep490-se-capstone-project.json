@@ -1,0 +1,10 @@
+{
+"0c445ce2b51f053b": "Scope, team, SRS, use cases.",
+"243180507dbccef1": "Scrum, Git/PR, testing, defense.",
+"3ac993d9fcf4a37c": "<strong>SEP490 — SE Capstone Project</strong> (Term 9) gives you the experience of a <strong>real software project</strong> in a team, across the whole life cycle: <strong>kickoff &amp; requirements</strong> (scope, roles, plan, SRS, use cases/user stories) → <strong>design</strong> (architecture, ERD/normalization, UI wireframes) → <strong>coding, testing &amp; release</strong> (Agile/Scrum, Git branches/PRs, unit/integration/UAT, deployment, documentation, defense). It follows the FLM syllabus, is bilingual, and includes checklists, document templates and a quiz for each chapter. This is a course on process &amp; the capstone project.",
+"a35af14465823db1": "What a capstone is and how it differs from a regular course.",
+"afae4af3d6e4e733": "Choosing a topic and managing scope (avoiding scope creep); organizing the team and roles and planning (milestones/Gantt); functional vs non-functional requirements, SRS, use cases/user stories; architecture design (layered/client-server), ERD and normalization, UI/UX wireframes; the Agile/Scrum process (sprints); Git branches + pull request review; unit/integration/UAT testing (traced back to requirements); deployment, documentation and defending the capstone project.",
+"c97d6004799cdef7": "The textbook and slides on FLM, books, official documentation, YouTube, tools, a roadmap.",
+"ee7ac3db7ae940f5": "Architecture, ERD, wireframes.",
+"f449607ad48fbf24": "You have completed most of the SE program (programming, databases, software engineering, testing). The work is done in teams; you need a Git account."
+}

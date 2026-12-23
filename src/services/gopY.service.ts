@@ -8,7 +8,9 @@
  *      một email; nó vẫn vào hộp thư và bảng thống kê).
  * Admin trả lời ⇒ người gửi thấy ở /gop-y (mục "Góp ý của bạn") + nhận một thông báo chuông.
  */
+import { laEmail } from '../utils/chuTuyenTinh.js';
 import { prisma } from '../config/database.js';
+import { CO_VAI_QUAN_TRI } from '../utils/vaiTroQuanTri.js';
 import { config } from '../config/env.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { logger } from '../utils/logger.js';
@@ -62,10 +64,10 @@ const thoat = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': 
 
 async function emailAdmin(id: number, g: GopYMoi, nguoi: string): Promise<void> {
   const admins = await prisma.user.findMany({
-    where: { enabled: true, roles: { some: { role: { name: { in: ['ADMIN', 'ROLE_ADMIN'] } } } } },
+    where: { enabled: true, ...CO_VAI_QUAN_TRI },
     select: { email: true },
   });
-  const web = (process.env.PUBLIC_WEB_URL || 'https://cuongthai.com').replace(/\/+$/, '');
+  const web = (process.env.PUBLIC_WEB_URL || 'https://cuongthai.com').replace(/(?<!\/)\/+$/, '');
   const sao = g.soSao ? `${'★'.repeat(g.soSao)}${'☆'.repeat(5 - g.soSao)} (${g.soSao}/5)` : '—';
   const dong = (k: string, v: string | null | undefined) =>
     v ? `<tr><td style="padding:4px 12px 4px 0;color:#64748b;white-space:nowrap;vertical-align:top">${k}</td><td style="padding:4px 0">${v}</td></tr>` : '';
@@ -105,7 +107,7 @@ export async function taoGopY(g: GopYMoi, userId: number | null): Promise<{ id: 
     throw new AppError('Hãy viết vài dòng để mình hiểu góp ý của bạn (ít nhất 5 ký tự)', 400, 'GOP_Y_NOI_DUNG');
   }
   const emailLienHe = catChu(g.emailLienHe, 200);
-  if (emailLienHe && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailLienHe)) {
+  if (emailLienHe && !laEmail(emailLienHe)) {
     throw new AppError('Email liên hệ không hợp lệ', 400, 'GOP_Y_EMAIL');
   }
   const ban: GopYMoi = {

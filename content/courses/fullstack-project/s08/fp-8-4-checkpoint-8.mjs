@@ -9,7 +9,7 @@
  * ⇒ 106/106.
  * Nguồn: không có sự cố bảo mật mới trong bài này (đã dẫn CrowdStrike 2024 ở 8.1, GitLab 2017 ở 8.2, Peloton 2021 ở 8.3).
  */
-import { lienKet, spring } from '../_chung.mjs';
+import { lienKet, spring, ve } from '../_chung.mjs';
 
 const SCRIPTS = `    "typecheck": "tsc -p tsconfig.json --noEmit &amp;&amp; tsc -p tsconfig.test.json",
     "test": "vitest run",
@@ -527,11 +527,11 @@ const MERMAID_EN = `flowchart LR
   E --> F["✔ a suite you can trust"]`;
 
 const THE = [
-  lienKet({ khoa: 'testing', bai: 'tst-8-1-do-phu', title: 'Testing 8.1 — Độ phủ: đo được gì và không đo được gì', sub: 'Dòng, nhánh, hàm — và vì sao 100% vẫn có thể chẳng kiểm gì.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-8-2-mutation', title: 'Testing 8.2 — Mutation testing: kiểm tra chính bộ test', sub: 'Stryker làm tự động thứ checkpoint-8 làm bằng tay với 8 lỗi.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-8-3-flaky', title: 'Testing 8.3 — Test chập chờn: tìm và sửa', sub: 'Chạy lặp, cô lập, thời điểm — như vụ CSDL dùng chung ở 8.2.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-9-3-bat-buoc', title: 'Testing 9.3 — Check bắt buộc và bảo vệ nhánh', sub: 'Chương 10 sẽ biến npm test thành check bắt buộc trên GitHub.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-14-5-do-phu-flaky-ci', title: 'Node.js 14.5 — Độ phủ, test chập chờn và CI', sub: 'Cùng chủ đề, góc nhìn Node thuần.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-8-1-do-phu', title: 'Testing 8.1 — Coverage: what it measures and what it cannot|||Testing 8.1 — Độ phủ: đo được gì và không đo được gì', sub: 'Lines, branches, functions, and why 100% may still check nothing.|||Dòng, nhánh, hàm — và vì sao 100% vẫn có thể chẳng kiểm gì.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-8-2-mutation', title: 'Testing 8.2 — Mutation testing: testing your tests|||Testing 8.2 — Mutation testing: kiểm tra chính bộ test', sub: 'Stryker automates what checkpoint-8 does by hand with 8 bugs.|||Stryker làm tự động thứ checkpoint-8 làm bằng tay với 8 lỗi.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-8-3-flaky', title: 'Testing 8.3 — Flaky tests: finding and fixing them|||Testing 8.3 — Test chập chờn: tìm và sửa', sub: 'Repeated runs, isolation, timing: like the shared-database case in 8.2.|||Chạy lặp, cô lập, thời điểm — như vụ CSDL dùng chung ở 8.2.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-9-3-bat-buoc', title: 'Testing 9.3 — Required checks and branch protection|||Testing 9.3 — Check bắt buộc và bảo vệ nhánh', sub: 'Chapter 10 turns npm test into a required check on GitHub.|||Chương 10 sẽ biến npm test thành check bắt buộc trên GitHub.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-14-5-do-phu-flaky-ci', title: 'Node.js 14.5 — Coverage, flaky tests, and CI|||Node.js 14.5 — Độ phủ, test chập chờn và CI', sub: 'The same topic from the plain Node angle.|||Cùng chủ đề, góc nhìn Node thuần.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -586,10 +586,10 @@ export default {
 
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">xanh</span><span class="lz-d">npm test xanh, ≥ 100 test, ba tầng</span></div>
-<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">ổn định</span><span class="lz-d">3 lần liền, &lt; 60 s, không để lại container</span></div>
-<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">sàn</span><span class="lz-d">độ phủ không tụt dưới ngưỡng</span></div>
-<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">bắt lỗi</span><span class="lz-d">8 lỗi thật, mỗi lỗi ⇒ đỏ (chỉ khi gốc xanh)</span></div>
-<div class="lz-step"><span class="lz-k">5</span><span class="lz-t">máy sạch</span><span class="lz-d">không node_modules, không .env ⇒ vẫn xanh</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">stable</span><span class="lz-d">3 runs in a row, &lt; 60 s, no container left behind</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">floor</span><span class="lz-d">coverage never drops below the threshold</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">catches bugs</span><span class="lz-d">8 real bugs, each one ⇒ red (only when the original is green)</span></div>
+<div class="lz-step"><span class="lz-k">5</span><span class="lz-t">clean machine</span><span class="lz-d">no node_modules, no .env ⇒ still green</span></div>
 </div>
 
 <h3>Everyday analogy</h3>
@@ -633,7 +633,7 @@ node scripts/checkpoint-8.mjs           # + Checkpoint 7 → 1 (cần Postgres +
 <li>Deleting two assertions left coverage at 92.25% and let a permission bug through; only the mutation step noticed.</li>
 <li>A clean copy without <code>node_modules</code> or <code>.env</code> must still be green: Chapter 10 will run exactly this in CI.</li>
 </ul>
-${THE}
+${ve(THE, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -727,7 +727,7 @@ node scripts/checkpoint-8.mjs           # + Checkpoint 7 → 1 (cần Postgres +
 <li>Xoá hai khẳng định: độ phủ vẫn 92,25%, lỗi phân quyền lọt; chỉ bước phá thử nhận ra.</li>
 <li>Bản chép sạch không <code>node_modules</code>, không <code>.env</code> vẫn phải xanh: Chương 10 sẽ chạy đúng điều này trên CI.</li>
 </ul>
-${THE}
+${ve(THE, 'vi')}
 </div>
 `,
 };

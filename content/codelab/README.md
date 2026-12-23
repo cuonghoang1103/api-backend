@@ -78,6 +78,7 @@ duLieuMau, chucNang: [{ ten, diem, moTa, yeuCau[], hook[], khoa?, viDu? }], idBa
 `table` | thuần JS | `bang: [{ ma, de, cot:[{ma,ten,luaChon?,phanBietHoa?}], hang:[{ma,o:{cot:'giá trị cho sẵn'}}], dapAn:{'<hàng>.<cột>': 'đáp án' \| ['các','đáp án']}, giaiThich?, nhom? }]` — mỗi ô đáp án là một kiểm (SWT301: phân vùng, giá trị biên, bảng quyết định…)
 `sql` (29/10/2026) | Worker (PGlite) | SQL chạy thật trên PostgreSQL 18 (WASM) ở **chế độ SQL Server** — mục 3b
 `sql-pg` (31/10/2026) | Worker (PGlite) | cùng bộ chạy, **PostgreSQL nguyên bản** (khoá PostgreSQL) — mục 3b′
+`py` (23/12/2026) | Worker (Pyodide, CPython 3.14) | bài PYTHON THUẦN: gọi hàm so cả kiểu, chạy cả chương trình (stdin, đối số, tệp, mã thoát), soi cây cú pháp — mục 3f
 `mutation` (01/11/2026) | Worker | chấm BỘ TEST người học viết: xanh với code đúng, đỏ với từng đột biến cài sẵn (khoá Testing) — mục 3d
 `ts` (01/11/2026) | Worker (TypeScript 6.0.3 tự lưu) | TypeScript: tsc với tsconfig khoá (sạch / dòng `// expect TSxxxx` phải bị từ chối / đúng mã lỗi) + chạy test như Node 22 bỏ kiểu (khoá TypeScript) — mục 3e
 `java` `tsql` `bash` `python` `text-ai` | — | **chưa chấm** (máy chủ nhà / AI — đợt sau); giao diện ghi "sắp có", người học tự đánh dấu
@@ -249,6 +250,15 @@ tests: {
   `npx tsx scripts/codelab-kiem-cham-trinh-duyet.mjs --track testing-practice [--app]`. Đề `manual`: kiểm thật `cham-tai-may.mjs` trên một
   bản sao `_labflow-lite` đã `npm ci` (lời giải N/N exit 0, khởi đầu xanh nhưng exit 1).
 
+### 3d″. Chương 10B của khoá Testing — script Postman chấm trên web (23/12/2026)
+- `testing-practice/nguon/_postman/newman.js` = Newman thu gọn chạy trên máy chấm `mutation` (API `pm` thật: test, expect kiểu Chai, response, năm tầng
+  biến, sendRequest, iterationData, lỗi script được tính như Newman); `_postman/api.js` = API LabFlow Lite trong bộ nhớ. Đề dựng bằng `dePm()` (`nguon/_pm.mjs`).
+- Sửa một trong hai tệp đó ⇒ chạy `node content/codelab/testing-practice/nguon/_postman/_doi-chieu.mjs`: chạy collection THẬT của khoá rồi so với số đo bằng
+  Newman 6.2.3 trong bài (42/42 · Lab 4/8, 6/8, 8/8 · DDT 15/15, 12 đỏ, 7 đỏ · token 2 giây · bảng tám test).
+- `_chung/saiMauJs.mjs › soatSaiMau(de, sai, dung)`: đề `js` kèm bài làm SAI mẫu, máy chấm không bắt được thì bộ dựng ném lỗi; `dung` = bài ĐÚNG viết
+  kiểu khác, bị chấm oan cũng ném lỗi. PRO192 có cùng cặp `sai`/`dung` cho đề Java, đề thi API Design có trong `api-design-exam-kit.mjs`. Đề mới viết cả hai.
+- `codelab-kiem-noi-dung.mjs --chi <tiền tố>`: soát thêm chữ của đề mới (HTML lọt vào cột chữ thường, `<` chưa escape trong Lỗi hay gặp, gạch ngang dài).
+
 ## 3e. Máy chấm TypeScript (`loai: 'ts'`, 01/11/2026) — khoá TypeScript
 
 - Nguồn đề = của KHOÁ: `content/courses/typescript/_de-codelab-ts.json` (máy chấm mẫu của khoá: `scripts/ts/kiem-de-ts.mjs`, tsc 7.0.2 + Node 22).
@@ -285,3 +295,14 @@ node scripts/codelab-seed-authored.mjs --dir content/codelab/<track> --apply --u
 ```
 
 Web Foundations: `node scripts/codelab-kiem-de-web.mjs --xuat` (jsdom) rồi cũng chạy bước 2.
+
+## 3f. Máy chấm Python thuần (`loai: 'py'`, 23/12/2026)
+
+Mã: `frontend/src/components/code-lab/cham/` — `pyHarness.mjs` (harness Python, lược đồ kiểm ở đầu tệp) · `chamPy.ts` · worker + nút Dừng +
+khoá mạng dùng chung với đề đa ngôn ngữ ở `chamPython.ts`. App desktop chạy bằng `desktop/src/renderer/public/hop-cat-python.js` + Pyodide đi kèm.
+Mẫu đề: `python-practice/nguon/_py.mjs` (`ham` · `ct` · `doan`).
+
+- Kiểm: `goi` (biểu thức, `truoc`, `nem`, `chua`, `inRa`, `saiSo`) · `chay` (cả chương trình: `nhap`, `doiSo`, `module`, `tepThem`, `ghi`, `maThoat`, `loiChua`) · `ma` (`phai` / `cam`: `call:eval`, `node:Global`…).
+- `mongDoi` KHÔNG viết tay: `CODELAB_PY=<python 3.13+> node scripts/codelab-xuat-de.mjs --track python-practice` chạy lời giải bằng CPython thật. Ghi thêm `mong` ở vài ca để có phép kiểm độc lập với lời giải.
+- `py: { sai, dung }` của đề: bài sai mẫu phải trượt, bài đúng viết kiểu khác phải đạt hết; không ghi vào JSON.
+- `tests.goi: ['pydantic']`: gói có sẵn trong Pyodide. App chỉ có những wheel nằm trong `desktop/src/renderer/public/pyodide/` ⇒ thêm gói mới thì chạy `node scripts/tai-goi-python.mjs <gói>` trong `desktop/`.

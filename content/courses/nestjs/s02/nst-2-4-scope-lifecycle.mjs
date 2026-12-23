@@ -7,20 +7,20 @@
  * Sự cố thật: Steam 25/12/2015 — cấu hình cache phục vụ trang của người đã đăng nhập cho người khác, ~34 000 tài khoản (Valve, 30/12/2015).
  */
 import G24 from '../giang/nst-02-4.mjs';
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-17-3-pid-1-tat-em', title: 'Node.js 17.3 — PID 1 và tắt êm', sub: 'Vì sao dòng CMD làm mất request đang xử lý — phần Docker của bài này.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'docker', bai: 'dk-1-3-vong-doi', title: 'Docker 1.3 — Vòng đời container và PID 1', sub: 'docker stop gửi SIGTERM, chờ 10 giây, rồi SIGKILL.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'spring-boot', bai: 'sb-3-4-bean-lifecycle', title: 'Spring Boot 3.4 — Vòng đời bean và scope', sub: '@PostConstruct/@PreDestroy và scope request/prototype — để đối chiếu.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-17-3-pid-1-tat-em', title: 'Node.js 17.3 — PID 1: the CMD line that loses every in-flight request|||Node.js 17.3 — PID 1 và tắt êm', sub: 'Why the CMD line loses in-flight requests: the Docker side of this lesson.|||Vì sao dòng CMD làm mất request đang xử lý — phần Docker của bài này.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-1-3-vong-doi', title: 'Docker 1.3 — The container lifecycle, and PID 1|||Docker 1.3 — Vòng đời container và PID 1', sub: 'docker stop sends SIGTERM, waits 10 seconds, then SIGKILL.|||docker stop gửi SIGTERM, chờ 10 giây, rồi SIGKILL.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'spring-boot', bai: 'sb-3-4-bean-lifecycle', title: 'Spring Boot 3.4 — Bean lifecycle and scopes|||Spring Boot 3.4 — Vòng đời bean và scope', sub: '@PostConstruct/@PreDestroy and request/prototype scopes, for comparison.|||@PostConstruct/@PreDestroy và scope request/prototype — để đối chiếu.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'NestJS Docs — Injection scopes', 'DEFAULT, REQUEST, TRANSIENT; scope lan lên chuỗi tiêm; durable provider.', 'https://docs.nestjs.com/fundamentals/injection-scopes'),
-  nguon('📘', 'NestJS Docs — Lifecycle events', 'Thứ tự hook khi khởi động và tắt; enableShutdownHooks.', 'https://docs.nestjs.com/fundamentals/lifecycle-events'),
-  nguon('📰', 'Valve — Steam\'s troubled Christmas (30/12/2015)', 'Lỗi cấu hình cache: khoảng 34 000 tài khoản bị người khác xem trang có thông tin cá nhân.', 'https://store.steampowered.com/oldnews/19852'),
+  nguon('📘', 'NestJS Docs — Injection scopes', 'DEFAULT, REQUEST, TRANSIENT; scope spreads up the injection chain; durable providers.|||DEFAULT, REQUEST, TRANSIENT; scope lan lên chuỗi tiêm; durable provider.', 'https://docs.nestjs.com/fundamentals/injection-scopes'),
+  nguon('📘', 'NestJS Docs — Lifecycle events', 'The order of hooks on startup and shutdown; enableShutdownHooks.|||Thứ tự hook khi khởi động và tắt; enableShutdownHooks.', 'https://docs.nestjs.com/fundamentals/lifecycle-events'),
+  nguon('📰', 'Valve — Steam\'s troubled Christmas (30/12/2015)', 'A cache configuration error: about 34,000 accounts had pages with personal information seen by other people.|||Lỗi cấu hình cache: khoảng 34 000 tài khoản bị người khác xem trang có thông tin cá nhân.', 'https://store.steampowered.com/oldnews/19852'),
 ].join('\n');
 
 const MA_DOCKER = `docker run -d --name nst-run-hook1 -e HOOKS=1 … nst-node:22 node dist/b24/hooks.js   # node là PID 1
@@ -112,8 +112,8 @@ export default {
 <li>Init hooks run leaves-first and are awaited; shutdown hooks run root-first.</li>
 <li>In Docker, call <code>app.enableShutdownHooks()</code>, or <code>docker stop</code> costs 10 s and exit 137.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Bài 2.4</span>
@@ -183,8 +183,8 @@ ${NGUON}
 <li>Hook khởi động chạy từ lá lên và được chờ; hook tắt chạy từ gốc xuống.</li>
 <li>Trong Docker, gọi <code>app.enableShutdownHooks()</code>, kẻo <code>docker stop</code> mất 10 giây và exit 137.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

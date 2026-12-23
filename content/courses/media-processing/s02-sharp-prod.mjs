@@ -200,7 +200,7 @@ raw                                           Content-Disposition:
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">OWASP — Unrestricted File Upload</span><span class="lc-sub">owasp.org/www-community/vulnerabilities/Unrestricted_File_Upload — the SVG/stored-XSS class.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">DOMPurify — SVG profile</span><span class="lc-sub">github.com/cure53/DOMPurify — <code>USE_PROFILES: { svg: true }</code> and its bypass history.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — Content-Security-Policy</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy — <code>default-src 'none'</code> on a media origin.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/storage/uploadService.ts</span><span class="lc-sub"><code>DANGEROUS_MIME</code> / <code>DANGEROUS_EXT</code> / <code>assertSafeUploadType()</code> — hai cổng độc lập.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/storage/uploadService.ts</span><span class="lc-sub"><code>DANGEROUS_MIME</code> / <code>DANGEROUS_EXT</code> / <code>assertSafeUploadType()</code> — two independent gates.</span></span></div>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-10-3-kiem-file-that" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
   <span class="lc-body"><span class="lc-title">Applied in Node.js — lesson 10.3: Never trust the file</span><span class="lc-sub">The Node.js course uploads the same kind of weaponised SVG through a real multer server: the extension and client-MIME checks pass it, file-type says "not recognised" (blocked by luck, not by design), and sharp decodes it into an 80×80 WebP with no onload. It also measures a GIF/HTML polyglot, a JPEG with a script tail, a 758 KB decompression bomb and EXIF/GPS.</span></span>
@@ -616,7 +616,7 @@ The GIF is under ~50 KB                      The conversion saves bytes
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Sharp — animated images</span><span class="lc-sub">sharp.pixelplumbing.com/api-constructor — the <code>animated</code> and <code>pages</code> options.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Google — Animated WebP</span><span class="lc-sub">developers.google.com/speed/webp/docs/riff_container#animation — container format and inter-frame prediction.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — Replace GIFs with video</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/Media/Formats/Video_codecs — why long GIFs should be MP4.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/storage/imageOptimizer.ts</span><span class="lc-sub">Comment &quot;Animated GIF: converted to animated WebP via Sharp's built-in animation support.&quot;</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/storage/imageOptimizer.ts</span><span class="lc-sub">Comment &quot;Animated GIF: converted to animated WebP via Sharp's built-in animation support.&quot;</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Bài 2.2</span>
@@ -1017,7 +1017,7 @@ export function formatSavings(originalSize, optimizedSize) {
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Sharp — output options</span><span class="lc-sub">sharp.pixelplumbing.com/api-output — every quality/effort parameter per format.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Google — WebP compression study</span><span class="lc-sub">developers.google.com/speed/webp/docs/webp_study — the original size-vs-quality measurements.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">mozjpeg</span><span class="lc-sub">github.com/mozilla/mozjpeg — the encoder behind <code>jpeg({ mozjpeg: true })</code>.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/storage/imageOptimizer.ts</span><span class="lc-sub"><code>WEBP_QUALITY = 80</code>, <code>effort: 4</code>, và <code>formatSavings()</code> với nhánh <code>LARGER</code>.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/storage/imageOptimizer.ts</span><span class="lc-sub"><code>WEBP_QUALITY = 80</code>, <code>effort: 4</code>, and <code>formatSavings()</code> with the branch <code>LARGER</code>.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Bài 2.3</span>
@@ -1217,10 +1217,10 @@ export function formatSavings(originalSize, optimizedSize) {
         timeLimitSeconds: 400,
         questions: [
           {
-            question: 'Your app renders user images only via <code>&lt;img src&gt;</code>, where SVG scripts do not run. Is accepting SVG uploads safe?|||App của bạn chỉ render ảnh người dùng qua <code>&lt;img src&gt;</code>, nơi script SVG không chạy. Nhận upload SVG có an toàn không?',
+            question: 'Your app renders user images only via `<img src>`, where SVG scripts do not run. Is accepting SVG uploads safe?|||App của bạn chỉ render ảnh người dùng qua `<img src>`, nơi script SVG không chạy. Nhận upload SVG có an toàn không?',
             options: [
               'No — the attacker does not need your page. They send the victim the direct CDN URL; navigating to an .svg executes its script with your media origin. Reject SVG at two independent gates (MIME set AND filename extension, rejecting if either matches, since the client controls both), or sanitize with DOMPurify and serve from a cookie-less origin.|||Không — kẻ tấn công không cần trang của bạn. Họ gửi nạn nhân URL CDN trực tiếp; điều hướng tới một .svg chạy script của nó với origin media của bạn. Từ chối SVG ở hai cổng độc lập (tập MIME VÀ đuôi tên file, từ chối nếu một trong hai khớp, vì client điều khiển cả hai), hoặc làm sạch bằng DOMPurify và phục vụ từ origin không cookie.',
-              'Yes — <code>&lt;img&gt;</code> is a sandboxed context, that is sufficient|||Có — <code>&lt;img&gt;</code> là ngữ cảnh sandbox, thế là đủ',
+              'Yes — `<img>` is a sandboxed context, that is sufficient|||Có — `<img>` là ngữ cảnh sandbox, thế là đủ',
               'Yes, as long as you check the MIME type is image/svg+xml|||Có, miễn là bạn kiểm MIME type là image/svg+xml',
               'Yes — Sharp strips scripts when it reads the file|||Có — Sharp bóc script khi nó đọc file',
             ],
@@ -1229,7 +1229,7 @@ export function formatSavings(originalSize, optimizedSize) {
           {
             question: 'Users report uploaded GIFs "become still images". No errors in the logs. What happened?|||Người dùng báo GIF upload lên "thành ảnh tĩnh". Không lỗi nào trong log. Chuyện gì đã xảy ra?',
             options: [
-              'Sharp reads only frame 1 unless you pass <code>{ animated: true }</code> to the CONSTRUCTOR — it fails silently, no exception. Check <code>metadata().pages</code> before encoding, and remember the pixel budget then becomes <code>width × height × pages</code> since libvips loads frames as one tall strip (which is also why you must resize by width only).|||Sharp chỉ đọc frame 1 trừ khi bạn truyền <code>{ animated: true }</code> vào CONSTRUCTOR — nó thất bại trong im lặng, không exception. Kiểm <code>metadata().pages</code> trước khi encode, và nhớ ngân sách pixel khi đó thành <code>width × height × pages</code> vì libvips nạp frame thành một dải cao (cũng là vì sao bạn phải resize chỉ theo width).',
+              'Sharp reads only frame 1 unless you pass `{ animated: true }` to the CONSTRUCTOR — it fails silently, no exception. Check `metadata().pages` before encoding, and remember the pixel budget then becomes `width × height × pages` since libvips loads frames as one tall strip (which is also why you must resize by width only).|||Sharp chỉ đọc frame 1 trừ khi bạn truyền `{ animated: true }` vào CONSTRUCTOR — nó thất bại trong im lặng, không exception. Kiểm `metadata().pages` trước khi encode, và nhớ ngân sách pixel khi đó thành `width × height × pages` vì libvips nạp frame thành một dải cao (cũng là vì sao bạn phải resize chỉ theo width).',
               'GIF is unsupported by Sharp — use FFmpeg instead|||Sharp không hỗ trợ GIF — dùng FFmpeg thay thế',
               'The GIFs exceeded the pixel budget and were silently truncated|||GIF vượt ngân sách pixel và bị cắt cụt âm thầm',
               'WebP cannot store animation — keep the GIF|||WebP không lưu được animation — giữ GIF',
@@ -1237,7 +1237,7 @@ export function formatSavings(originalSize, optimizedSize) {
             correctIndex: 0, points: 1,
           },
           {
-            question: 'You switch a pipeline from <code>webp({ quality: 80 })</code> to <code>avif({ quality: 80 })</code>. Files get bigger. Why?|||Bạn chuyển pipeline từ <code>webp({ quality: 80 })</code> sang <code>avif({ quality: 80 })</code>. File to ra. Vì sao?',
+            question: 'You switch a pipeline from `webp({ quality: 80 })` to `avif({ quality: 80 })`. Files get bigger. Why?|||Bạn chuyển pipeline từ `webp({ quality: 80 })` sang `avif({ quality: 80 })`. File to ra. Vì sao?',
             options: [
               'AVIF and WebP quality scales are not comparable. AVIF q=50 ≈ WebP q=80 perceptually; AVIF q=80 measured 681 KB against WebP q=80 at 412 KB — 65% larger for no visible gain. Re-tune quality when switching formats instead of carrying the number across; at q=50 AVIF is 220 KB, 47% smaller than the WebP.|||Thang quality của AVIF và WebP không so được. AVIF q=50 ≈ WebP q=80 về cảm nhận; AVIF q=80 đo được 681 KB so với WebP q=80 ở 412 KB — lớn hơn 65% mà không có lợi ích nhìn thấy. Tinh chỉnh lại quality khi đổi format thay vì mang con số qua; ở q=50 AVIF là 220 KB, nhỏ hơn WebP 47%.',
               'AVIF is simply a worse format than WebP|||AVIF đơn giản là format tệ hơn WebP',

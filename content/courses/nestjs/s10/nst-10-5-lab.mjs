@@ -5,7 +5,7 @@
  * Lần 1: 6/6 xanh. Thử phá (sửa dist, xoá dist + tsbuildinfo giữa các lần): bỏ Redis adapter ⇒ test 3, 4 đỏ; bỏ allowRequest ⇒ test 2 đỏ; phát trước khi giữ chỗ ⇒ test 4 đỏ.
  * Chạy: lab/c10/app/o10.sh 105-dat vitest.lab105.config.ts. Ghép: gen.mjs rồi ghep.sh 105 nst-10-5-lab.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -37,14 +37,14 @@ export class BangGateway implements OnGatewayInit, OnGatewayConnection {
 }`;
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-10-2-ws-auth-scale', title: 'NestJS 10.2 — Xác thực socket và Redis adapter', sub: 'Mọi kỹ thuật lab cần: middleware bắt tay, Origin, hẹn giờ hết hạn, adapter.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-9-4-lab', title: 'NestJS 9.4 — Lab hàng đợi', sub: 'Cùng cách test: ứng dụng là tiến trình con thật, thử phá để chứng minh test có răng.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-12-4-nguyen-tu-rate-limit-lock', title: 'Node.js 12.4 — Nguyên tử, rate limit và khoá với Redis', sub: 'SET NX: một người thắng giữa nhiều tiến trình — nền của LichStore.dat().', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-10-2-ws-auth-scale', title: 'NestJS 10.2 — Authenticating sockets, rooms per resource, and scaling with the Redis adapter|||NestJS 10.2 — Xác thực socket và Redis adapter', sub: 'Every technique the lab needs: handshake middleware, Origin, expiry timers, adapters.|||Mọi kỹ thuật lab cần: middleware bắt tay, Origin, hẹn giờ hết hạn, adapter.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-9-4-lab', title: 'NestJS 9.4 — Lab: Booking approval and reminder emails through a queue|||NestJS 9.4 — Lab hàng đợi', sub: 'The same way of testing: the app is a real child process, and breaking it proves the tests have teeth.|||Cùng cách test: ứng dụng là tiến trình con thật, thử phá để chứng minh test có răng.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-12-4-nguyen-tu-rate-limit-lock', title: 'Node.js 12.4 — Atomicity: rate limiting and locks done right|||Node.js 12.4 — Nguyên tử, rate limit và khoá với Redis', sub: 'SET NX: one winner among many processes; the base of LichStore.dat().|||SET NX: một người thắng giữa nhiều tiến trình — nền của LichStore.dat().', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'Socket.IO docs — Testing', 'Dựng server thật, nối client thật trong test; emitWithAck và timeout.', 'https://socket.io/docs/v4/testing/'),
-  nguon('📘', 'Redis docs — SET (tuỳ chọn NX)', 'Chỉ đặt khi khoá chưa tồn tại; trả nil nếu đã có — nguyên tử giữa mọi client.', 'https://redis.io/docs/latest/commands/set/'),
+  nguon('📘', 'Socket.IO docs — Testing', 'Start a real server and connect a real client in the test; emitWithAck and timeout.|||Dựng server thật, nối client thật trong test; emitWithAck và timeout.', 'https://socket.io/docs/v4/testing/'),
+  nguon('📘', 'Redis docs — SET (the NX option)|||Redis docs — SET (tuỳ chọn NX)', 'Set only if the key does not exist yet; returns nil if it does; atomic across all clients.|||Chỉ đặt khi khoá chưa tồn tại; trả nil nếu đã có — nguyên tử giữa mọi client.', 'https://redis.io/docs/latest/commands/set/'),
 ].join('\n');
 const MA_STORE = "import { Injectable, OnApplicationShutdown } from '@nestjs/common';\nimport { Redis } from 'ioredis';\n\nexport const PHONG = ['L1', 'L2', 'L3'];\nexport const KHUNG = ['07:30', '09:30', '12:30', '14:30'];\n\n@Injectable()\nexport class LichStore implements OnApplicationShutdown {\n  private readonly r = new Redis(process.env.REDIS_URL ?? 'redis://127.0.0.1:41901/10');\n\n  /** Giữ chỗ nguyên tử trên Redis dùng chung cho mọi bản ứng dụng: SET NX ⇒ chỉ một người thắng. */\n  async dat(phong: string, khung: string, sv: number) {\n    return (await this.r.set(`slot:${phong}:${khung}`, String(sv), 'NX')) === 'OK';\n  }\n  async banDo(phong: string) {\n    const v = await this.r.mget(KHUNG.map((k) => `slot:${phong}:${k}`));\n    return Object.fromEntries(KHUNG.map((k, i) => [k, v[i] ? 'DA_DAT' : 'TRONG']));\n  }\n  onApplicationShutdown() { this.r.disconnect(); }\n}";
 const MA_GW = "import { Logger } from '@nestjs/common';\nimport {\n  ConnectedSocket, MessageBody, OnGatewayConnection, OnGatewayInit, SubscribeMessage,\n  WebSocketGateway, WebSocketServer,\n} from '@nestjs/websockets';\nimport type { IncomingMessage } from 'node:http';\nimport type { Server, Socket } from 'socket.io';\nimport { CHO_PHEP, jwt, type NguoiDung } from './xac-thuc.js';\nimport { LichStore, PHONG } from './lich.store.js';\n\n@WebSocketGateway({\n  cors: { origin: CHO_PHEP },\n  // CORS không chặn transport websocket ⇒ tự kiểm Origin lúc bắt tay (chống CSWSH)\n  allowRequest: (req: IncomingMessage, cb: (e: string | null, ok: boolean) => void) => cb(null, CHO_PHEP.includes(req.headers.origin ?? '')),\n})\nexport class BangGateway implements OnGatewayInit, OnGatewayConnection {\n  @WebSocketServer() server: Server;\n  private readonly log = new Logger('BangGateway');\n  constructor(private readonly store: LichStore) {}\n\n  afterInit(server: Server) {\n    server.use((client, next) => {                       // trước khi chấp nhận kết nối: 0 tin lọt\n      jwt.verifyAsync<NguoiDung>(String(client.handshake.auth?.token ?? '')).then(\n        (nd) => { client.data.user = nd; next(); },\n        () => next(new Error('unauthorized')),\n      );\n    });\n  }\n\n  handleConnection(client: Socket) {\n    const nd: NguoiDung = client.data.user;\n    const t = setTimeout(() => client.disconnect(true), nd.exp * 1000 - Date.now());   // token hết hạn ⇒ ngắt\n    client.once('disconnect', () => clearTimeout(t));\n  }\n\n  @SubscribeMessage('theo-doi-phong')\n  async theoDoi(@MessageBody() phong: unknown, @ConnectedSocket() client: Socket) {\n    if (typeof phong !== 'string' || !PHONG.includes(phong)) return { ok: false, loi: 'PHONG_KHONG_CO' };   // lỗi nghiệp vụ đi trong ack\n    for (const r of client.rooms) if (r.startsWith('phong:')) void client.leave(r);   // một tab xem một phòng\n    void client.join(`phong:${phong}`);\n    return { ok: true, banDo: await this.store.banDo(phong) };                         // ảnh chụp ban đầu\n  }\n\n  phatDoi(phong: string, khung: string) {\n    this.server.to(`phong:${phong}`).emit('khung-doi', { phong, khung, trangThai: 'DA_DAT', tu: process.env.PORT });\n  }\n}";
@@ -133,8 +133,8 @@ ${esc(OUT_PHA3)}</div>
 <li>Two instances need the Redis adapter <em>and</em> shared state (Redis, the database) — never in-memory maps.</li>
 <li>Announce after commit; prove each test by breaking the code.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -207,8 +207,8 @@ ${esc(OUT_PHA3)}</div>
 <li>Hai bản cần Redis adapter <em>và</em> trạng thái dùng chung (Redis, DB) — không bao giờ dùng Map trong bộ nhớ.</li>
 <li>Loan báo sau khi commit; chứng minh từng test bằng cách phá mã.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

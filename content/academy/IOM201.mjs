@@ -38,15 +38,15 @@ const taiLieu = doc('iom201-0-0-tai-lieu', '📚 Course materials & references||
 </ul>
 <h3>🛠️ Tools</h3>
 <ul>
-<li>Excel/Google Sheets — dự báo (moving average, exponential smoothing), tính EOQ, biểu đồ kiểm soát</li>
-<li><a href="https://www.tulip.co/resources/" target="_blank" rel="noopener">Process/layout diagram templates</a> — vẽ sơ đồ bố trí, sơ đồ chuỗi cung ứng</li>
+<li>Excel/Google Sheets — forecasting (moving average, exponential smoothing), EOQ, control charts</li>
+<li><a href="https://www.tulip.co/resources/" target="_blank" rel="noopener">Process/layout diagram templates</a> — draw layouts and supply chain diagrams</li>
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>
 <ol>
-<li><strong>Foundation / exam core</strong> — 10 quyết định vận hành, chiến lược cạnh tranh, thiết kế sản phẩm/quy trình/bố trí.</li>
-<li><strong>Practice</strong> — bài tập EOQ, dự báo, hoạch định năng lực; đọc case chuỗi cung ứng toàn cầu.</li>
+<li><strong>Foundation / exam core</strong> — the 10 operations decisions, competitive strategy, product/process/layout design.</li>
+<li><strong>Practice</strong> — exercises on EOQ, forecasting and capacity planning; read a global supply chain case.</li>
 <li><strong>Go deeper</strong> — TQM/Six Sigma/ISO, lean/JIT, Industry 4.0.</li>
-<li><strong>Job-ready</strong> — phân tích một chuỗi cung ứng thật (ví dụ hãng đa quốc gia) theo khung 8 chương.</li>
+<li><strong>Job-ready</strong> — analyse a real supply chain (a multinational, for example) through the 8 chapters.</li>
 </ol></div>`,
     `<span class="eyebrow">IOM201 · Tài liệu</span>
 <h2>Trung tâm tài liệu tham khảo</h2>
@@ -557,15 +557,15 @@ export default {
     requirements: 'Kiến thức nhập môn quản trị kinh doanh cơ bản. Nên biết Excel/Google Sheets để tính EOQ và dự báo.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình Heizer/Render, Slack, Dornier & slide trên FLM, sách, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Vận hành là gì, 10 quyết định, lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan quản trị vận hành quốc tế|||Chapter 1 — Overview of IOM', description: 'Vận hành nội địa vs quốc tế, động lực toàn cầu hoá.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Chiến lược vận hành & cạnh tranh toàn cầu|||Chapter 2 — Operations strategy & global competitiveness', description: 'Ưu tiên cạnh tranh, order winner/qualifier, 4 chiến lược quốc tế.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Thiết kế sản phẩm, quy trình & bố trí|||Chapter 3 — Product, process design & layout', description: 'DFM, ma trận sản phẩm-quy trình, các loại bố trí mặt bằng.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Quản trị chuỗi cung ứng toàn cầu|||Chapter 4 — Global supply chain management', description: 'Outsourcing vs tích hợp dọc, Incoterms, hiệu ứng bullwhip.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Quản trị chất lượng (TQM, Six Sigma, ISO)|||Chapter 5 — Quality management', description: 'TQM, DMAIC, ISO 9001, chi phí chất lượng.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Dự báo & hoạch định năng lực|||Chapter 6 — Forecasting & capacity planning', description: 'Bình quân trượt, san mũ, hồi quy, aggregate planning.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Tồn kho & lean/JIT quốc tế|||Chapter 7 — Inventory & international lean/JIT', description: 'EOQ, tồn kho an toàn, ABC, JIT/Toyota Production System.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Bền vững, Industry 4.0 & thực tiễn|||Chapter 8 — Sustainable operations & Industry 4.0', description: 'Triple bottom line, IoT, digital twin, tổng hợp thực hành.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình Heizer/Render, Slack, Dornier & slide trên FLM, sách, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Vận hành là gì, 10 quyết định, lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — Overview of IOM|||Chương 1 — Tổng quan quản trị vận hành quốc tế', description: 'Vận hành nội địa vs quốc tế, động lực toàn cầu hoá.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Operations strategy & global competitiveness|||Chương 2 — Chiến lược vận hành & cạnh tranh toàn cầu', description: 'Ưu tiên cạnh tranh, order winner/qualifier, 4 chiến lược quốc tế.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Product, process design & layout|||Chương 3 — Thiết kế sản phẩm, quy trình & bố trí', description: 'DFM, ma trận sản phẩm-quy trình, các loại bố trí mặt bằng.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Global supply chain management|||Chương 4 — Quản trị chuỗi cung ứng toàn cầu', description: 'Outsourcing vs tích hợp dọc, Incoterms, hiệu ứng bullwhip.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Quality management|||Chương 5 — Quản trị chất lượng (TQM, Six Sigma, ISO)', description: 'TQM, DMAIC, ISO 9001, chi phí chất lượng.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Forecasting & capacity planning|||Chương 6 — Dự báo & hoạch định năng lực', description: 'Bình quân trượt, san mũ, hồi quy, aggregate planning.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Inventory & international lean/JIT|||Chương 7 — Tồn kho & lean/JIT quốc tế', description: 'EOQ, tồn kho an toàn, ABC, JIT/Toyota Production System.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Sustainable operations & Industry 4.0|||Chương 8 — Bền vững, Industry 4.0 & thực tiễn', description: 'Triple bottom line, IoT, digital twin, tổng hợp thực hành.', lessons: [c8, c8q] },
   ],
 };

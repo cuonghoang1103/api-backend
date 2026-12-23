@@ -1,0 +1,2277 @@
+{
+ "_chang": {
+  "1 · Nền: xây được sản phẩm": {
+   "tenNgan": "Nền: xây được sản phẩm"
+  },
+  "2 · AI chạy thật": {
+   "tenNgan": "AI chạy thật"
+  },
+  "3 · Ở chỗ khách": {
+   "tenNgan": "Ở chỗ khách"
+  },
+  "4 · Xin việc": {
+   "tenNgan": "Xin việc"
+  }
+ },
+ "1 · Nền: xây được sản phẩm › Đọc tin tuyển FDE thật và chọn đường đi": {
+  "body": "**Thời lượng:** khoảng 1,5 giờ kể cả thực hành. **Đường ngắn:** 1,5 giờ. Làm trọn bước này.\n\n**Vì sao cần:** FDE là tên việc mới, mỗi công ty dùng một nghĩa. Đọc tin thật trước thì bạn học đúng thứ người ta trả tiền, không học theo tin đồn.\n\n### Ý chính\n\n- FDE giải một bài toán của khách từ đầu tới cuối: khảo sát, chốt phạm vi, xây, đưa vào chạy, sửa khi hỏng, bàn giao\n- Khác lập trình viên sản phẩm: khách ở ngay cạnh, yêu cầu chưa rõ, dữ liệu là dữ liệu thật\n- Khác tư vấn: bạn viết code và chịu trách nhiệm khi nó chạy sai\n- Tin của Vietmap (TP.HCM, đăng 20/11/2026, 15–20 triệu) cần: Python, JavaScript cơ bản, SQL có JOIN và gộp nhóm, một hệ thống trên API Claude hoặc OpenAI, một dự án có người dùng thật và số đo\n- Tin của OpenAI ở San Francisco cần từ 5 năm kinh nghiệm. Đó là đích xa, không phải tin nộp ngay khi ra trường\n\n### Bản đồ năng lực\n\n- **Xây phần mềm:** Python, JavaScript, TypeScript, SQL, API, Git (chặng 1)\n- **Chất lượng:** kiểm thử unit, tích hợp, end-to-end, dữ liệu (chặng 1); evals cho AI (chặng 2)\n- **DevOps:** Docker, CI/CD, môi trường thử và thật, quay lui (chặng 1, 3)\n- **AI ứng dụng:** đầu ra có cấu trúc, tool calling, RAG, agent (chặng 2)\n- **Bảo mật và pháp lý:** đăng nhập, phân quyền (chặng 1); rào chắn, prompt injection (chặng 2); dữ liệu cá nhân, hợp đồng (chặng 3)\n- **Phân tích và thiết kế:** khảo sát, phạm vi, yêu cầu, thiết kế hệ thống (chặng 3)\n- **Tích hợp:** webhook, chống trùng, n8n, ERP (chặng 3)\n- **Vận hành:** log, giám sát, runbook, sự cố (chặng 3)\n- **Làm việc với người:** demo, báo tin xấu, bàn giao (chặng 3); case, tiếng Anh, phỏng vấn (chặng 4)\n- **Hay bị quên:** đối soát số liệu, ghi lại thay đổi yêu cầu, chi phí mỗi phiếu, chỗ cất bí mật, tài liệu cho người vận hành\n\n### Lỗi hay gặp\n\n- Tin số liệu \"tăng mấy trăm phần trăm\" mà không hỏi ai đếm và đếm ở đâu\n- Học hết mọi framework AI trước khi đọc một tin tuyển nào\n\n### Làm ngay\n\nMở ba tin tuyển ở phần nguồn. Lập bảng ba cột: yêu cầu, bằng chứng mình đang có, việc cần làm. Rồi chọn một trong hai đường dưới đây. Số giờ là ước tính để xếp lịch.\n\n| Chặng | Đủ | Ngắn |\n|---|---|---|\n| 1 · Nền: xây được sản phẩm | 158 giờ | 93,5 giờ |\n| 2 · AI chạy thật | 112,5 giờ | 83 giờ |\n| 3 · Ở chỗ khách | 112,5 giờ | 55,5 giờ |\n| 4 · Xin việc | 83 giờ | 39,5 giờ |\n| Tổng | 466 giờ, 46,6 tuần | 271,5 giờ, 27,1 tuần |\n\nSản phẩm nộp của từng chặng:\n\n- **1 · Nền: xây được sản phẩm**: Công cụ nội bộ đang chạy, kho GitHub và một trang ghi số phút trước, sau\n- **2 · AI chạy thật**: Trợ lý xử lý phiếu chạy được, kèm bảng evals ba lần đo\n- **3 · Ở chỗ khách**: Hồ sơ chạy thử: phạm vi, số đo từng tuần, biên bản sự cố, bộ bàn giao\n- **4 · Xin việc**: Trang hồ sơ FDE: CV, hai case study, sản phẩm chạy được, video 3 phút\n\n**Đường ngắn nhất tới tin junior** bám yêu cầu của Vietmap, cộng phần tối thiểu về kiểm thử, CI/CD, bảo mật và vận hành để dự án có người dùng thật đứng vững. Nó giả định bạn đã biết một ngôn ngữ lập trình và HTML, CSS cơ bản:\n\n- **1 · Nền: xây được sản phẩm**: 93,5 giờ\n  - Đọc tin tuyển FDE thật và chọn đường đi: 1,5 giờ\n  - Python: tệp, dữ liệu, hàm và lỗi: 20 giờ\n  - Python gọi API và làm sạch bảng tính: 10 giờ\n  - JavaScript cho màn hình người dùng: 5 giờ\n  - SQL: JOIN, gộp nhóm và câu hỏi nhiều bước: 13 giờ\n  - SQL kiểm số: NULL, trùng dòng, lệch tổng: 4 giờ\n  - API: gọi, dựng và đọc tài liệu người khác: 7 giờ\n  - Git và pull request: 2 giờ\n  - Kiểm thử phần mềm: unit, tích hợp, end-to-end, dữ liệu: 5 giờ\n  - Đưa một dịch vụ nhỏ lên mạng: 5 giờ\n  - CI/CD, môi trường thử và môi trường thật: 2 giờ\n  - Đăng nhập, phân quyền và bảo mật ứng dụng: 3 giờ\n  - Kiểm tra chặng: Nền xây sản phẩm: 1 giờ\n  - Dự án chặng 1: công cụ nội bộ cho một người dùng thật: 15 giờ\n- **2 · AI chạy thật**: 83 giờ\n  - Gọi API của LLM: tin nhắn, lỗi, token, chi phí: 5 giờ\n  - Đầu ra có cấu trúc: 5 giờ\n  - Tool calling: cho model dùng hàm của bạn: 7 giờ\n  - RAG: trả lời có trích nguồn: 12 giờ\n  - Evals: bộ mẫu có đáp án và đo mỗi lần sửa: 9 giờ\n  - Agent: vòng lặp, giới hạn, và lúc không cần: 6 giờ\n  - Màn hình duyệt: chấp nhận, sửa, từ chối: 9 giờ\n  - Rào chắn: chỉ đọc, hạn mức, dừng khẩn cấp: 7 giờ\n  - Prompt injection và dữ liệu lạ: 2 giờ\n  - Kiểm tra chặng: AI chạy thật: 1 giờ\n  - Dự án chặng 2: trợ lý xử lý phiếu có người duyệt: 20 giờ\n- **3 · Ở chỗ khách**: 55,5 giờ\n  - Khảo sát: hỏi đúng và ngồi cạnh xem làm: 4 giờ\n  - Vẽ quy trình và đo mức hiện tại: 3 giờ\n  - Phân rã bài toán, chốt phạm vi, nói không: 4 giờ\n  - Viết và quản lý yêu cầu: 2 giờ\n  - Kiểm dữ liệu có thật trong hệ thống nguồn: 3 giờ\n  - Thiết kế hệ thống vừa đủ: 2 giờ\n  - Tích hợp hệ thống cũ: webhook, chống trùng, thử lại: 6 giờ\n  - Giám sát, log và runbook: 2 giờ\n  - Đo hằng tuần và cảnh báo đúng chỗ: 4 giờ\n  - Sự cố ở chỗ khách: 3 giờ\n  - Dữ liệu cá nhân và hợp đồng ở Việt Nam: 1,5 giờ\n  - Demo, cập nhật tuần và báo tin xấu: 2 giờ\n  - Bàn giao và playbook: 3 giờ\n  - Kiểm tra chặng: Ở chỗ khách: 1 giờ\n  - Dự án chặng 3: chạy thử trọn vòng ở khách giả lập: 15 giờ\n- **4 · Xin việc**: 39,5 giờ\n  - Làm lại với một khách thật nhỏ: 10 giờ\n  - Viết case study có số đo: 4 giờ\n  - CV và hồ sơ bám theo tin tuyển: 4 giờ\n  - Case phân rã: trả lời một đề mơ hồ: 4 giờ\n  - Bài làm ở nhà và code trực tiếp: 6 giờ\n  - Kể chuyện STAR về khách và sự cố: 2 giờ\n  - Nộp đơn: FDE và những việc lân cận: 3 giờ\n  - Kiểm tra chặng: phỏng vấn thử FDE: 1,5 giờ\n  - Dự án chặng 4: hồ sơ FDE nộp được: 5 giờ\n\nĐi đường ngắn thì sau khi nộp đơn, quay lại học phần đã bỏ qua: TypeScript, triển khai ở môi trường khách và tiếng Anh.\n\n**Đạt khi:** Bảng có ít nhất 12 yêu cầu lấy từ tin thật, mỗi yêu cầu ghi rõ đã có bằng chứng hay chưa, và bạn đã chọn một đường.\n\n### Tự kiểm tra\n\n1. Yêu cầu nào xuất hiện ở cả ba tin?\n2. Trong bảng của bạn, dòng nào là \"biết\" nhưng chưa có gì để cho người khác xem?\n\n> **Đang soạn trên web:** Forward Deployed Engineer. Trong lúc chờ, học bằng các bài và nguồn gắn kèm bước này.",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-0-1-tim-viec",
+    "ten": "0.1 — Tìm việc ở đâu, đọc tin tuyển dụng thế nào, và nhận ra tin lừa đảo",
+    "nguon": "IT Interview Prep · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-0-2-ban-do-ky-nang",
+    "ten": "0.2 — Đối chiếu kỹ năng với tin tuyển dụng: ma trận kỹ năng có bằng chứng",
+    "nguon": "IT Interview Prep · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-0-3-lab-bang-ung-tuyen",
+    "ten": "0.3 — Lab 0: dựng bảng điều khiển tìm việc (bảng theo dõi, ma trận kỹ năng, lịch)",
+    "nguon": "IT Interview Prep · Mục 0",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 90,
+   "batBuoc": true,
+   "lamDuoc": "Nói được FDE làm gì, tin tuyển đòi gì và mình còn thiếu gì."
+  }
+ },
+ "1 · Nền: xây được sản phẩm › Python: tệp, dữ liệu, hàm và lỗi": {
+  "body": "**Thời lượng:** khoảng 25 giờ kể cả thực hành, tức 2,5 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 20 giờ. Đủ để tự viết script xử lý tệp; bỏ qua lớp nâng cao, decorator, đa luồng.\n\n**Vì sao cần:** Python là ngôn ngữ có mặt nhiều nhất trong tin FDE, và phần lớn việc đầu tiên ở chỗ khách là một script đọc dữ liệu lộn xộn.\n\n### Ý chính\n\n- Biến, danh sách, dict, vòng lặp, hàm, module\n- Đọc ghi tệp văn bản, CSV, JSON, để ý mã hoá tiếng Việt (UTF-8)\n- Bắt lỗi đúng chỗ và báo rõ dòng nào hỏng\n- Môi trường ảo và tệp khai thư viện, để máy khác chạy lại được\n- Hàm nhỏ có test\n\n### Lỗi hay gặp\n\n- Bọc cả chương trình trong một `try/except` rồi in \"có lỗi\"\n- Cài thư viện thẳng vào máy, sang máy khác không chạy\n- Xem video mà không gõ lại\n\n### Làm ngay\n\nViết script đọc một tệp CSV 1.000 dòng có dòng thiếu cột, ngày sai và số có dấu phẩy. Ghi ra hai tệp: dòng sạch, và dòng hỏng kèm lý do.\n\n**Đạt khi:** Tổng số dòng hai tệp bằng tệp gốc, và có ít nhất 5 test cho hàm đọc ngày, đọc số.\n\n### Tự kiểm tra\n\n1. Khi một dòng hỏng, nên dừng hẳn hay bỏ qua và ghi lại? Vì sao?\n2. Người khác tải về thì chạy lệnh gì để có đúng thư viện như bạn?\n\n> **Đang soạn trên web:** Python for Backend & AI. Trong lúc chờ, học bằng các bài và nguồn gắn kèm bước này.",
+  "lessons": [
+   {
+    "href": "/courses/python/learn?lessonSlug=py-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — Python là gì, lịch sử ra đời, và vì sao nó chạy cả thế giới AI",
+    "nguon": "Python for Backend & AI · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-2-4-python",
+    "ten": "2.4 — Python: traceback đọc từ dưới lên, ngoại lệ lồng nhau",
+    "nguon": "Debugging Methodically · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/roadmap/python",
+    "ten": "Lộ trình Python",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 1500,
+   "batBuoc": true,
+   "lamDuoc": "Viết được script Python đọc, kiểm và ghi dữ liệu, có test.",
+   "canTruoc": [
+    "1 · Nền: xây được sản phẩm › Đọc tin tuyển FDE thật và chọn đường đi"
+   ]
+  }
+ },
+ "1 · Nền: xây được sản phẩm › Python gọi API và làm sạch bảng tính": {
+  "body": "**Thời lượng:** khoảng 10 giờ kể cả thực hành, tức 1 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 10 giờ. Làm trọn, đây là việc tuần đầu ở chỗ khách.\n\n**Vì sao cần:** Dữ liệu của khách thường nằm trong Excel và trong một API có tài liệu cũ. Ghép được hai thứ đó là bạn đã có ích.\n\n### Ý chính\n\n- Gọi HTTP có thời hạn chờ, thử lại có giãn cách, đọc mã trạng thái\n- Đọc nhiều sheet, ô gộp, tiêu đề ở dòng thứ ba\n- Chuẩn hoá tên, mã, ngày, tiền trước khi ghép\n- Lấy hết các trang của API có phân trang\n- Khoá API để ở biến môi trường\n\n### Lỗi hay gặp\n\n- Ghép hai bảng theo tên người, trong khi tên trùng nhau\n- Không đặt thời hạn chờ nên script treo cả đêm\n- Sửa tay trong Excel rồi quên mất đã sửa gì\n\n### Làm ngay\n\nLấy một tệp Excel có ít nhất hai sheet và một API công khai. Ghép chúng theo mã, xuất báo cáo, in ra số dòng không ghép được.\n\n**Đạt khi:** Chạy lại lần hai ra đúng kết quả cũ, và báo cáo có danh sách dòng không ghép được kèm lý do.\n\n### Tự kiểm tra\n\n1. API trả 429 thì script của bạn làm gì?\n2. Bạn chứng minh không mất dòng nào bằng con số nào?\n\n> **Đang soạn trên web:** Python for Backend & AI, FastAPI. Trong lúc chờ, học bằng các bài và nguồn gắn kèm bước này.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-1-3-xu-ly-loi",
+    "ten": "1.3 — Xử lý lỗi từ API",
+    "nguon": "Building AI Apps with LLMs · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-3-1-offset",
+    "ten": "3.1 — Phân trang offset và vấn đề của nó: limit, thứ tự ổn định, trùng dòng, trang sâu",
+    "nguon": "API & System Design · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-10b-4-du-lieu",
+    "ten": "10B.4 — Test hướng dữ liệu: một request, mười lăm ca biên từ CSV và JSON",
+    "nguon": "Testing · Chương 10B",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 600,
+   "batBuoc": true,
+   "lamDuoc": "Ghép được dữ liệu từ bảng tính và API, biết rõ dòng nào không khớp.",
+   "canTruoc": [
+    "1 · Nền: xây được sản phẩm › Python: tệp, dữ liệu, hàm và lỗi"
+   ]
+  }
+ },
+ "1 · Nền: xây được sản phẩm › JavaScript cho màn hình người dùng": {
+  "body": "**Thời lượng:** khoảng 12 giờ kể cả thực hành, tức 1,2 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 5 giờ. Biến, hàm, mảng, DOM, `fetch` và `async/await`. Đủ để dựng một màn hình có nút Duyệt.\n\n**Vì sao cần:** Người dùng nghiệp vụ không mở terminal. Họ cần một màn hình để xem, sửa và bấm nút.\n\n### Ý chính\n\n- Mảng, object, hàm và module\n- Sự kiện và cập nhật DOM\n- `fetch` với `async/await`, trạng thái đang tải và lỗi\n- Biểu mẫu có kiểm dữ liệu\n- React khi màn hình bắt đầu nhiều trạng thái\n\n### Lỗi hay gặp\n\n- Chỉ làm lúc mọi thứ chạy tốt, không có trạng thái lỗi và trạng thái rỗng\n- Dựng React cho một trang chỉ có một nút\n\n### Làm ngay\n\nDựng trang hiện 20 dòng từ một API, có ô lọc, nút Duyệt và nút Từ chối, và báo lỗi khi mất mạng.\n\n**Đạt khi:** Tắt mạng thì người dùng thấy câu báo lỗi hiểu được, bấm thử lại là chạy tiếp.\n\n### Tự kiểm tra\n\n1. Bấm Duyệt hai lần liền thì chuyện gì xảy ra?\n2. Người dùng biết việc đã lưu nhờ dấu hiệu nào?",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events",
+    "ten": "4.5 — DOM và sự kiện: làm trang tương tác",
+    "nguon": "Nền tảng Lập trình Web · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-5-3-async-await",
+    "ten": "5.3 — async/await: mã bất đồng bộ đọc từ trên xuống",
+    "nguon": "Nền tảng Lập trình Web · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-5-4-fetch-apis",
+    "ten": "5.4 — fetch: lấy dữ liệu từ API",
+    "nguon": "Nền tảng Lập trình Web · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-moc-5",
+    "ten": "🛠 Mốc dự án 5 — Module và dữ liệu đến sau",
+    "nguon": "Nền tảng Lập trình Web · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-5-2-network",
+    "ten": "5.2 — Network: mã trạng thái, header, lỗi CORS, cache, mạng chậm, HAR",
+    "nguon": "Debugging Methodically · Chương 5",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 720,
+   "batBuoc": true,
+   "lamDuoc": "Dựng được màn hình đọc và ghi dữ liệu qua API, có đủ trạng thái lỗi."
+  }
+ },
+ "1 · Nền: xây được sản phẩm › TypeScript ở chỗ dữ liệu vào và ra": {
+  "body": "**Thời lượng:** khoảng 8 giờ kể cả thực hành, tức 0,8 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** bỏ qua lúc này, quay lại sau khi đã nộp đơn.\n\n**Vì sao cần:** Dữ liệu của khách đổi hình dạng mà không báo trước. Kiểm ở cửa vào thì lỗi hiện ngay chỗ nó xảy ra.\n\n### Ý chính\n\n- Kiểu cho dữ liệu của API\n- Thu hẹp kiểu trước khi dùng\n- Kiểm lúc chạy bằng schema, vì kiểu của TypeScript mất khi biên dịch\n- Bật chế độ strict từ đầu\n\n### Lỗi hay gặp\n\n- Ép kiểu bằng `as` cho dữ liệu từ ngoài vào\n- Dùng `any` rồi tin là đã có kiểu\n\n### Làm ngay\n\nThêm TypeScript và một schema cho màn hình vừa làm. Đổi tên một trường ở API giả rồi xem lỗi hiện ở đâu.\n\n**Đạt khi:** Sai hình dạng dữ liệu thì báo lỗi ngay ở lớp gọi API, có tên trường.\n\n### Tự kiểm tra\n\n1. Vì sao biên dịch xanh mà lúc chạy vẫn hỏng?\n2. Chỗ nào trong ứng dụng của bạn là \"cửa vào\"?",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-1-2-chung-minh-gi",
+    "ten": "1.2 — Trình kiểm tra kiểu chứng minh được gì — và không được gì",
+    "nguon": "TypeScript · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-5-1-union-narrowing",
+    "ten": "5.1 — Kiểu union & thu hẹp kiểu",
+    "nguon": "TypeScript · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-9-2-strict-mode",
+    "ten": "9.2 — Chế độ strict",
+    "nguon": "TypeScript · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-13-1-boundary-zod",
+    "ten": "13.1 — Vấn đề tại biên & Zod",
+    "nguon": "TypeScript · Chương 13",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-13-3-schema-source-of-truth",
+    "ten": "13.3 — Schema là nguồn sự thật duy nhất",
+    "nguon": "TypeScript · Chương 13",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 480,
+   "batBuoc": true,
+   "lamDuoc": "Chặn được dữ liệu sai hình dạng ngay ở cửa vào.",
+   "canTruoc": [
+    "1 · Nền: xây được sản phẩm › JavaScript cho màn hình người dùng"
+   ]
+  }
+ },
+ "1 · Nền: xây được sản phẩm › SQL: JOIN, gộp nhóm và câu hỏi nhiều bước": {
+  "body": "**Thời lượng:** khoảng 20 giờ kể cả thực hành, tức 2 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 13 giờ. Chương 4 tới 7 của khoá PostgreSQL: truy vấn, JOIN, gộp nhóm, CTE.\n\n**Vì sao cần:** Câu trả lời cho hầu hết câu hỏi của khách nằm trong cơ sở dữ liệu của họ. Tin Vietmap ghi rõ: JOIN, nhóm và điều kiện phức tạp.\n\n### Ý chính\n\n- Lọc, sắp xếp, đếm\n- INNER JOIN và LEFT JOIN khác nhau ở dòng không khớp\n- GROUP BY, HAVING, FILTER\n- CTE để chia một câu hỏi khó thành các bước đọc được\n- Hàm cửa sổ cho xếp hạng và so với kỳ trước\n- EXPLAIN khi truy vấn chậm\n\n### Lỗi hay gặp\n\n- JOIN rồi cộng tiền, tổng bị nhân lên vì dòng lặp\n- Chép truy vấn AI viết mà không kiểm tổng\n\n### Làm ngay\n\nVới cơ sở dữ liệu CT Shop trong khoá, trả lời 10 câu hỏi kinh doanh, câu nào cũng kèm một truy vấn kiểm chéo.\n\n**Đạt khi:** Mười câu trả lời đều khớp truy vấn kiểm chéo, và bạn giải thích được từng JOIN.\n\n### Tự kiểm tra\n\n1. Vì sao LEFT JOIN kèm điều kiện ở WHERE có thể biến thành INNER JOIN?\n2. Truy vấn nào của bạn chạy chậm nhất, vì sao?",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-4-2-select-where",
+    "ten": "4.2 — SELECT & WHERE: lấy đúng những dòng bạn cần",
+    "nguon": "PostgreSQL · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-5-1-inner-join",
+    "ten": "5.1 — INNER JOIN: ráp các dòng lại với nhau",
+    "nguon": "PostgreSQL · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-5-2-outer-join",
+    "ten": "5.2 — OUTER JOIN: giữ lại các dòng không khớp",
+    "nguon": "PostgreSQL · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-6-2-group-by",
+    "ten": "6.2 — GROUP BY: một tóm tắt cho mỗi nhóm",
+    "nguon": "PostgreSQL · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-7-3-cte",
+    "ten": "7.3 — CTE (WITH): truy vấn theo bước dễ đọc",
+    "nguon": "PostgreSQL · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-3-bao-cao-doanh-thu-ct-shop",
+    "ten": "Lab 3 — CT Shop: báo cáo 9 tháng (JOIN + GROUP BY)",
+    "nguon": "PostgreSQL · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/postgresql-practice",
+    "ten": "Luyện PostgreSQL",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/roadmap/sql",
+    "ten": "Lộ trình SQL",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 1200,
+   "batBuoc": true,
+   "lamDuoc": "Trả lời được câu hỏi kinh doanh nhiều bước bằng SQL và tự kiểm được kết quả."
+  }
+ },
+ "1 · Nền: xây được sản phẩm › SQL kiểm số: NULL, trùng dòng, lệch tổng": {
+  "body": "**Thời lượng:** khoảng 5 giờ kể cả thực hành, tức 0,5 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 4 giờ. Làm trọn phần kiểm NULL, trùng và tổng.\n\n**Vì sao cần:** Kế toán chỉ cần thấy một con số lệch là thôi tin cả hệ thống. FDE phải tìm ra chỗ lệch trước họ.\n\n### Ý chính\n\n- Đếm dòng trước và sau mỗi JOIN\n- Tìm khoá trùng bằng GROUP BY và HAVING\n- NULL không bằng NULL, và bẫy của NOT IN\n- Múi giờ làm lệch ngày chốt sổ\n- So tổng với báo cáo cũ của khách rồi giải thích phần chênh\n\n### Lỗi hay gặp\n\n- Thấy lệch 0,3% thì coi như làm tròn\n- Sửa dữ liệu gốc của khách để hai bên khớp\n\n### Làm ngay\n\nLấy một báo cáo bất kỳ, cố ý thêm 5 dòng trùng, 3 ngày NULL và 2 đơn lúc nửa đêm. Viết bộ truy vấn tìm ra cả mười.\n\n**Đạt khi:** Bộ truy vấn tìm đủ 10 lỗi và không báo nhầm trên dữ liệu sạch.\n\n### Tự kiểm tra\n\n1. Con số của bạn và của khách lệch nhau, bạn kiểm ba thứ gì trước?\n2. Khi nào thì số của khách mới là số sai?",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-5-4-cross-join-traps",
+    "ten": "5.4 — CROSS JOIN & những cạm bẫy join",
+    "nguon": "PostgreSQL · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-6-4-tong-hop-tren-join",
+    "ten": "6.4 — Tổng hợp trên JOIN: thuần hoá fan-out",
+    "nguon": "PostgreSQL · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-7-2-correlated-exists",
+    "ten": "7.2 — Subquery tương quan, EXISTS & bẫy NOT IN",
+    "nguon": "PostgreSQL · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-2-3-ngay-gio",
+    "ten": "2.3 — Boolean, ngày & giờ (và múi giờ)",
+    "nguon": "PostgreSQL · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-7-2-ket-qua-sai",
+    "ten": "7.2 — Kết quả sai: logic NULL, JOIN nhân dòng, GROUP BY, collation, timestamptz",
+    "nguon": "Debugging Methodically · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-7-5-lab",
+    "ten": "7.5 — Lab: Ba lỗi cơ sở dữ liệu trong ứng dụng đặt lịch",
+    "nguon": "Debugging Methodically · Chương 7",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 300,
+   "batBuoc": true,
+   "lamDuoc": "Tìm và giải thích được chỗ lệch giữa hai con số.",
+   "canTruoc": [
+    "1 · Nền: xây được sản phẩm › SQL: JOIN, gộp nhóm và câu hỏi nhiều bước"
+   ]
+  }
+ },
+ "1 · Nền: xây được sản phẩm › API: gọi, dựng và đọc tài liệu người khác": {
+  "body": "**Thời lượng:** khoảng 12 giờ kể cả thực hành, tức 1,2 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 7 giờ. Request, response, mã trạng thái, REST, một định dạng lỗi, xác thực bằng khoá.\n\n**Vì sao cần:** Tích hợp là việc hằng ngày của FDE. Bạn nối những hệ thống mình không viết, có khi tài liệu đã cũ.\n\n### Ý chính\n\n- Phương thức, mã trạng thái, header, JSON\n- Lỗi có một định dạng chung\n- Khoá API, token và quyền tối thiểu\n- Dựng API nhỏ bằng FastAPI hoặc Express\n- Đọc OpenAPI và thử bằng `curl` trước khi viết code\n\n### Lỗi hay gặp\n\n- Trả 200 kèm chữ \"error\" trong thân\n- Tin tài liệu mà không gọi thử\n\n### Làm ngay\n\nDựng API cho bảng dữ liệu ở bước trên: danh sách có lọc, sửa một dòng, từ chối kèm lý do. Viết tệp OpenAPI cho nó.\n\n**Đạt khi:** Một người khác chỉ đọc OpenAPI là gọi được cả ba endpoint.\n\n### Tự kiểm tra\n\n1. 401 và 403 khác nhau thế nào?\n2. Hệ thống kia trả lỗi 500, bạn cần gửi gì cho họ để họ tìm được lỗi?\n\n> **Đang soạn trên web:** FastAPI. Trong lúc chờ, học bằng các bài và nguồn gắn kèm bước này.",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-6-1-request-response",
+    "ten": "6.1 — Request và response: hình dạng của HTTP",
+    "nguon": "Nền tảng Lập trình Web · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-6-3-status-codes",
+    "ten": "6.3 — Mã trạng thái: máy chủ trả lời gì",
+    "nguon": "Nền tảng Lập trình Web · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-2-1-problem-details",
+    "ten": "2.1 — Problem Details (RFC 9457): một định dạng lỗi cho cả API",
+    "nguon": "API & System Design · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-6-1-xac-thuc",
+    "ten": "6.1 — Xác thực: session, JWT, API key, OAuth — tự dựng rồi tự tấn công",
+    "nguon": "API & System Design · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-7-1-openapi",
+    "ten": "7.1 — Viết OpenAPI 3.1: hợp đồng của LabFlow thành một tệp",
+    "nguon": "API & System Design · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-6-2-curl-postman",
+    "ten": "6.2 — Tái hiện request: curl -v, môi trường Postman/Bruno, Copy as cURL",
+    "nguon": "Debugging Methodically · Chương 6",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 720,
+   "batBuoc": true,
+   "lamDuoc": "Dựng được một API nhỏ có tài liệu và gọi được API lạ."
+  }
+ },
+ "1 · Nền: xây được sản phẩm › Git và pull request": {
+  "body": "**Thời lượng:** khoảng 5 giờ kể cả thực hành, tức 0,5 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 2 giờ. Nhánh, commit rõ nghĩa, pull request, hoàn tác.\n\n**Vì sao cần:** Ở chỗ khách có người khác đọc và chạy tiếp code của bạn. Lịch sử sạch giúp họ không phải gọi bạn lúc nửa đêm.\n\n### Ý chính\n\n- Mỗi việc một nhánh\n- Commit nói vì sao\n- Pull request nhỏ, ghi cách đã kiểm\n- Hoàn tác an toàn\n- Bí mật không bao giờ vào Git\n\n### Lỗi hay gặp\n\n- Một commit \"update\" gồm 40 tệp\n- Lỡ đưa khoá lên Git, xoá tệp rồi tưởng đã xong\n\n### Làm ngay\n\nĐưa code ba bước trước lên GitHub thành ba pull request, mỗi cái có mô tả và cách kiểm.\n\n**Đạt khi:** Nhìn mô tả là biết đổi gì, vì sao và kiểm bằng lệnh nào.\n\n### Tự kiểm tra\n\n1. Khoá API đã lên Git thì việc đầu tiên là gì?\n2. Khi nào dùng `revert`, khi nào dùng `reset`?",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-6-1-giai-phau-pr",
+    "ten": "6.1 — Giải phẫu một pull request thật sự được review",
+    "nguon": "Git & GitHub · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-7-1-chien-luoc-nhanh",
+    "ten": "7.1 — Chiến lược nhánh: trunk-based, GitHub flow, git-flow",
+    "nguon": "Git & GitHub · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-1-3-git",
+    "ten": "1.3 — Git: cỗ máy thời gian cho mã của bạn",
+    "nguon": "Nền tảng Lập trình Web · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-10-3-git-workflow",
+    "ten": "10.3 — Quy trình Git cho công việc thật",
+    "nguon": "Nền tảng Lập trình Web · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-7-2-git",
+    "ten": "7.2 — Bí mật lộ trong lịch sử Git",
+    "nguon": "Web Security · Chương 7",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 300,
+   "batBuoc": true,
+   "lamDuoc": "Làm việc theo nhánh và pull request để người khác đọc tiếp được."
+  }
+ },
+ "1 · Nền: xây được sản phẩm › Kiểm thử phần mềm: unit, tích hợp, end-to-end, dữ liệu": {
+  "body": "**Thời lượng:** khoảng 12 giờ kể cả thực hành, tức 1,2 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 5 giờ. Unit test cho luật tính toán, test dữ liệu đầu vào và một luồng end-to-end.\n\n**Vì sao cần:** Ở chỗ khách bạn sửa code giữa ngày làm việc của họ. Test cho bạn biết mình vừa làm hỏng gì, trước khi họ biết.\n\n### Ý chính\n\n- Unit test cho luật nghiệp vụ, chọn ca biên bằng bảng quyết định\n- Test tích hợp chạy với PostgreSQL thật, vì cơ sở dữ liệu giả che mất lỗi\n- End-to-end chỉ cho hai, ba luồng khách dùng mỗi ngày\n- Test dữ liệu: số dòng, trường trống, khoá trùng, tổng tiền, chạy mỗi lần nạp\n- Khác với evals: test trả lời đúng hay sai và phải luôn xanh, evals đo tỉ lệ đúng của AI và có ngưỡng\n\n### Lỗi hay gặp\n\n- Độ phủ 90% mà không test luật tính tiền\n- Test phụ thuộc giờ hiện tại nên lúc xanh lúc đỏ\n- Bỏ qua test đỏ vì \"chạy lại là được\"\n\n### Làm ngay\n\nViết cho công cụ của bạn: 10 unit test, 3 test tích hợp với PostgreSQL, 1 luồng end-to-end và 5 phép kiểm dữ liệu. Sau đó cố ý cài bốn lỗi.\n\n**Đạt khi:** Cả bốn lỗi đều bị một test bắt được, và cả bộ chạy dưới 2 phút.\n\n### Tự kiểm tra\n\n1. Lỗi nào của bạn chỉ test tích hợp mới bắt được?\n2. Vì sao không dùng test đúng, sai để chấm câu trả lời của AI?",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-0-1-kim-tu-thap",
+    "ten": "0.2 — Kim tự tháp test (và chiếc cúp), đo thật trên LabFlow Lite",
+    "nguon": "Testing · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-1-4-ham-thuan",
+    "ten": "1.4 — Test hàm thuần: phân vùng, giá trị biên, bảng quyết định, thuộc tính",
+    "nguon": "Testing · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-4-1-vi-sao",
+    "ten": "4.1 — Vì sao cơ sở dữ liệu thật hơn cơ sở dữ liệu giả: lỗi tranh chấp Chương 2, sửa và chứng minh",
+    "nguon": "Testing · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-5-1-supertest",
+    "ten": "5.1 — Supertest: gửi request mà không cần bật server",
+    "nguon": "Testing · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-7-1-playwright",
+    "ten": "7.1 — Playwright: test trình duyệt đầu tiên",
+    "nguon": "Testing · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-4-5-lab-tich-hop",
+    "ten": "Lab 4 — Test tích hợp cho adapter PostgreSQL: diệt 8 đột biến",
+    "nguon": "Testing · Chương 4",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 720,
+   "batBuoc": true,
+   "lamDuoc": "Có bộ test bắt được lỗi ở luật, dữ liệu, API và luồng chính.",
+   "canTruoc": [
+    "1 · Nền: xây được sản phẩm › API: gọi, dựng và đọc tài liệu người khác"
+   ]
+  }
+ },
+ "1 · Nền: xây được sản phẩm › Đưa một dịch vụ nhỏ lên mạng": {
+  "body": "**Thời lượng:** khoảng 8 giờ kể cả thực hành, tức 0,8 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 5 giờ. Một dịch vụ, một cơ sở dữ liệu, có HTTPS, chạy bằng Compose hoặc một nền tảng có sẵn.\n\n**Vì sao cần:** Sản phẩm chưa có địa chỉ để người khác mở thì chưa có người dùng thật.\n\n### Ý chính\n\n- Đóng gói bằng Docker để chạy giống nhau ở mọi máy\n- Cấu hình nằm ngoài code\n- HTTPS và chỉ mở đúng cổng cần mở\n- Biết bản nào đang chạy\n- Quay về bản cũ được trong vài phút\n\n### Lỗi hay gặp\n\n- Chạy được trên máy mình là dừng\n- Mở cổng cơ sở dữ liệu ra Internet\n\n### Làm ngay\n\nĐưa API và màn hình của bạn lên một địa chỉ HTTPS. Phát hành bản hai, rồi quay về bản một.\n\n**Đạt khi:** Người khác mở được bằng điện thoại, và bạn quay về bản cũ dưới 5 phút.\n\n### Tự kiểm tra\n\n1. Máy chủ khởi động lại thì dịch vụ có tự lên không?\n2. Bí mật của bạn đang nằm ở đâu?",
+  "lessons": [
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-4-1-dockerfile-dau-tien",
+    "ten": "4.1 — Dockerfile đầu tiên, và ngữ cảnh dựng",
+    "nguon": "Docker · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-9-1-file-dau-tien",
+    "ten": "9.1 — File compose đầu tiên của bạn",
+    "nguon": "Docker · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/deploy-vps/learn?lessonSlug=deploy-0-1-bon-buoc",
+    "ten": "0.1 — Bốn bước, và bốn kiểu hỏng",
+    "nguon": "Deploy lên VPS · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/deploy-vps/learn?lessonSlug=deploy-4-1-cau-hinh-song-ngoai-tao-tac",
+    "ten": "4.1 — Cấu hình sống ngoài tạo tác",
+    "nguon": "Deploy lên VPS · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/deploy-vps/learn?lessonSlug=deploy-12-2-reverse-proxy-tls",
+    "ten": "12.2 — Reverse proxy và HTTPS: chứng chỉ từ ACME, gia hạn mãi mãi",
+    "nguon": "Deploy lên VPS · Chương 12",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/deploy-vps/learn?lessonSlug=deploy-6-1-lui-chay-duoc",
+    "ten": "6.1 — Cú lùi CHẠY ĐƯỢC",
+    "nguon": "Deploy lên VPS · Chương 6",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 480,
+   "batBuoc": true,
+   "lamDuoc": "Đưa được một dịch vụ lên mạng và quay lui được.",
+   "canTruoc": [
+    "1 · Nền: xây được sản phẩm › API: gọi, dựng và đọc tài liệu người khác"
+   ]
+  }
+ },
+ "1 · Nền: xây được sản phẩm › CI/CD, môi trường thử và môi trường thật": {
+  "body": "**Thời lượng:** khoảng 8 giờ kể cả thực hành, tức 0,8 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 2 giờ. Một workflow chạy test cho mỗi pull request, và cách quay về bản cũ.\n\n**Vì sao cần:** Khách không cho bạn thử nghiệm trên dữ liệu đang chạy. Bạn cần một chỗ thử giống thật và một đường phát hành lần nào cũng như lần nào.\n\n### Ý chính\n\n- Mỗi pull request tự chạy test và dựng ảnh Docker\n- Một ảnh đi qua mọi môi trường, chỉ đổi cấu hình\n- Môi trường thử có dữ liệu giả hoặc đã che\n- Đổi cơ sở dữ liệu theo bước, bản cũ vẫn chạy được\n- Người bấm duyệt trước khi lên bản thật\n- Quay lui là việc đã tập, không phải kế hoạch\n\n### Lỗi hay gặp\n\n- Dựng lại ảnh khác cho bản thật\n- Chép nguyên dữ liệu khách sang môi trường thử\n- Để khoá trong tệp workflow\n\n### Làm ngay\n\nViết workflow: test, dựng ảnh, đưa lên môi trường thử, chờ bạn duyệt rồi đưa lên bản thật. Phát hành một bản hỏng rồi quay lui.\n\n**Đạt khi:** Pull request có test đỏ thì không gộp được, và quay lui xong dưới 5 phút.\n\n### Tự kiểm tra\n\n1. Nếu GitHub ngừng hoạt động thì bạn phát hành bằng cách nào?\n2. Bản đang chạy là commit nào, bạn xem ở đâu?",
+  "lessons": [
+   {
+    "href": "/courses/github-actions/learn?lessonSlug=ga-0-2-bon-tang",
+    "ten": "0.2 — Workflow, job, bước, runner",
+    "nguon": "GitHub Actions · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/github-actions/learn?lessonSlug=ga-9-2-o-dau",
+    "ten": "9.2 — Dựng ở đây, ship ở kia, và các bước nên chạy ở đâu",
+    "nguon": "GitHub Actions · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/github-actions/learn?lessonSlug=ga-9-4-moi-truong",
+    "ten": "9.4 — Environment, và CON NGƯỜI như một biện pháp kiểm soát",
+    "nguon": "GitHub Actions · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-9-1-github-actions",
+    "ten": "9.1 — Chạy test trong GitHub Actions",
+    "nguon": "Testing · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-16-3-ci-ghcr-deploy",
+    "ten": "16.3 — Đưa lên: CI build, GHCR, deploy và quay lui",
+    "nguon": "Docker · Chương 16",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/deploy-vps/learn?lessonSlug=deploy-14-1-staging-preview",
+    "ten": "14.1 — Dev, staging và production: một ảnh, nhiều cấu hình, và cờ tính năng",
+    "nguon": "Deploy lên VPS · Chương 14",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/deploy-vps/learn?lessonSlug=deploy-5-2-mo-rong-thu-hep",
+    "ten": "5.2 — Mở rộng và thu hẹp: cú đổi tên không bao giờ làm vỡ",
+    "nguon": "Deploy lên VPS · Chương 5",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 480,
+   "batBuoc": true,
+   "lamDuoc": "Phát hành được qua môi trường thử, có người duyệt và quay lui.",
+   "canTruoc": [
+    "1 · Nền: xây được sản phẩm › Đưa một dịch vụ nhỏ lên mạng",
+    "1 · Nền: xây được sản phẩm › Kiểm thử phần mềm: unit, tích hợp, end-to-end, dữ liệu"
+   ]
+  }
+ },
+ "1 · Nền: xây được sản phẩm › Đăng nhập, phân quyền và bảo mật ứng dụng": {
+  "body": "**Thời lượng:** khoảng 10 giờ kể cả thực hành, tức 1 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 3 giờ. Đăng nhập bằng dịch vụ có sẵn, kiểm quyền ở máy chủ, chống SQL injection và đọc nhầm dữ liệu người khác.\n\n**Vì sao cần:** Công cụ của bạn mở vào dữ liệu thật. Một đường dẫn đổi số ở cuối mà xem được hồ sơ người khác là đủ để mất khách.\n\n### Ý chính\n\n- Xác thực là bạn là ai, phân quyền là bạn được làm gì\n- Dùng đăng nhập có sẵn của tổ chức khi được, đừng tự viết\n- Kiểm quyền ở máy chủ cho từng bản ghi, không chỉ ẩn nút\n- Truy vấn có tham số, làm sạch chữ trước khi hiện\n- Bí mật nằm ngoài code và xoay được\n- Vẽ mối đe doạ trong 20 phút trước khi mở cho người dùng\n\n### Lỗi hay gặp\n\n- Ẩn nút Xoá rồi coi là đã phân quyền\n- Một tài khoản dùng chung cho cả phòng\n\n### Làm ngay\n\nThêm đăng nhập và ba vai (xem, duyệt, quản trị) cho công cụ. Rồi đóng vai người xem, thử sửa, thử đổi số trên đường dẫn, thử gọi thẳng API.\n\n**Đạt khi:** Có bảng vai và quyền, mỗi ô có một test, và cả ba kiểu thử đều bị chặn ở máy chủ.\n\n### Tự kiểm tra\n\n1. 401 hay 403 cho người đã đăng nhập mà không đủ quyền?\n2. Nhân viên nghỉ việc hôm nay thì mất quyền sau bao lâu?",
+  "lessons": [
+   {
+    "href": "/courses/authentication/learn?lessonSlug=auth-0-2-ba-bai-toan",
+    "ten": "0.2 — Ba bài toán trốn trong chữ \"đăng nhập\"",
+    "nguon": "Authentication · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/authentication/learn?lessonSlug=auth-9-2-rbac",
+    "ten": "9.2 — RBAC, và cái boolean rồi sẽ thành bốn mươi cái boolean",
+    "nguon": "Authentication · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-3-1-idor",
+    "ten": "3.1 — IDOR / BOLA: đọc dữ liệu của người khác",
+    "nguon": "Web Security · Chương 3",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-1-1-sql",
+    "ten": "1.1 — SQL injection, thấy tận mắt và vá",
+    "nguon": "Web Security · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-0-2-mo-hinh-de-doa",
+    "ten": "0.2 — Mô hình hoá mối đe doạ trong 20 phút",
+    "nguon": "Web Security · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-3-4-test-quyen",
+    "ten": "3.4 — Tự động test phân quyền",
+    "nguon": "Web Security · Chương 3",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-5-2-xac-thuc",
+    "ten": "5.2 — Test xác thực và phân quyền: 401, 403, 404",
+    "nguon": "Testing · Chương 5",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 600,
+   "batBuoc": true,
+   "lamDuoc": "Chặn được người dùng xem hoặc sửa thứ không thuộc quyền của họ.",
+   "canTruoc": [
+    "1 · Nền: xây được sản phẩm › API: gọi, dựng và đọc tài liệu người khác"
+   ]
+  }
+ },
+ "1 · Nền: xây được sản phẩm › Kiểm tra chặng: Nền xây sản phẩm": {
+  "body": "**Thời lượng:** khoảng 1,5 giờ kể cả thực hành. **Đường ngắn:** 1 giờ. Làm câu 1, 2 và 4.\n\n**Vì sao cần:** Chặng sau dựa thẳng vào chặng này. Thiếu SQL hay Python thì phần AI chỉ là bản trình diễn.\n\n### Ý chính\n\n- Không mở tài liệu, chỉ được chạy code\n- Bốn câu: ghép hai bảng lệch mã bằng Python; tìm dòng trùng bằng SQL; thêm một endpoint; đọc một lỗi lạ và khoanh vùng\n- Ghi giờ bắt đầu và kết thúc từng câu\n\n### Làm ngay\n\nTự làm bốn câu trong 90 phút trên dữ liệu của dự án. Nhờ một người, hoặc CuongMini, đọc lời giải và hỏi lại ba câu.\n\n**Đạt khi:** Ít nhất ba câu chạy đúng, và bạn trả lời được cả ba câu hỏi lại.\n\n### Tự kiểm tra\n\n1. Câu nào bạn phải đoán?\n2. Bước nào cần học lại trước khi sang chặng hai?",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-pe2-chua-tron-de",
+    "ten": "Chữa trọn đề PE2 — 10 việc SQL trên CT Shop",
+    "nguon": "PostgreSQL · Thi cuối khoá — chữa trọn đề thực hành v",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/api-design-practice",
+    "ten": "Luyện thiết kế API",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 90,
+   "batBuoc": true,
+   "lamDuoc": "Biết phần nền nào đã chắc và phần nào phải học lại."
+  }
+ },
+ "1 · Nền: xây được sản phẩm › Dự án chặng 1: công cụ nội bộ cho một người dùng thật": {
+  "body": "**Thời lượng:** khoảng 20 giờ kể cả thực hành, tức 2 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 15 giờ. Cùng phạm vi, màn hình tối giản.\n\n**Vì sao cần:** Một công cụ nhỏ có người dùng mỗi ngày đáng giá hơn mười bài tập chép lại, và đúng yêu cầu \"có người dùng thật\" trong tin tuyển.\n\n### Ý chính\n\n- Chọn một người có việc lặp lại bằng Excel: người nhà bán hàng, câu lạc bộ, phòng lab\n- Nhập Excel vào PostgreSQL, có API, có màn hình\n- Đo thời gian làm việc đó trước và sau\n- Chưa cần AI ở chặng này\n\n### Lỗi hay gặp\n\n- Tự nghĩ ra người dùng\n- Thêm tính năng trước khi người dùng mở lần đầu\n\n### Làm ngay\n\nNgồi xem người đó làm việc 30 phút, chọn MỘT việc, làm trong hai tuần, đưa họ dùng một tuần rồi sửa theo điều bạn thấy.\n\n**Đạt khi:** Người đó tự mở lại ít nhất ba ngày trong một tuần mà bạn không nhắc, và bạn có số phút trước và sau.\n\n### Sản phẩm nộp\n\n- Công cụ nội bộ đang chạy, kho GitHub và một trang ghi số phút trước, sau\n- Tệp OpenAPI và hướng dẫn cài lại trong 10 phút\n- Ghi chép buổi ngồi xem người dùng làm việc\n\n### Xong chặng này bạn tự làm được\n\n- Tự dựng một công cụ từ bảng tính tới địa chỉ web cho người khác dùng\n- Tự kiểm số liệu và nói được chỗ lệch\n- Tự nối một API lạ vào sản phẩm của mình\n\n### Tự kiểm tra\n\n1. Người dùng bỏ qua phần nào bạn từng nghĩ là quan trọng?\n2. Bỏ công cụ này đi thì họ có đòi lại không?\n\n### Biết khi nào là đủ\n\nBạn đưa công cụ cho người thứ hai mà không phải ngồi cạnh giải thích.",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-moc-6",
+    "ten": "🛠 Mốc dự án 6 — API REST của riêng bạn",
+    "nguon": "Nền tảng Lập trình Web · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-14",
+    "ten": "🛠 Mốc dự án 14 — Kết nối từ ứng dụng với pool và quyền tối thiểu",
+    "nguon": "PostgreSQL · Chương 14",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-2-1-charter-pham-vi",
+    "ten": "2.1 — Project Charter & phạm vi: MoSCoW, MaxLOC và cái KHÔNG làm",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 2",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 1200,
+   "batBuoc": true,
+   "lamDuoc": "Có một công cụ nội bộ đang được một người dùng thật.",
+   "canTruoc": [
+    "1 · Nền: xây được sản phẩm › SQL kiểm số: NULL, trùng dòng, lệch tổng",
+    "1 · Nền: xây được sản phẩm › CI/CD, môi trường thử và môi trường thật",
+    "1 · Nền: xây được sản phẩm › Đăng nhập, phân quyền và bảo mật ứng dụng",
+    "1 · Nền: xây được sản phẩm › JavaScript cho màn hình người dùng"
+   ]
+  }
+ },
+ "2 · AI chạy thật › Gọi API của LLM: tin nhắn, lỗi, token, chi phí": {
+  "body": "**Thời lượng:** khoảng 8 giờ kể cả thực hành, tức 0,8 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 5 giờ. Cấu trúc tin nhắn, xử lý lỗi, đếm token, đặt trần tiền.\n\n**Vì sao cần:** Mọi thứ phía sau (tool, RAG, agent) đều là cùng một lời gọi này với nhiều dữ liệu hơn.\n\n### Ý chính\n\n- Vai trò system, user, assistant\n- Model không nhớ gì giữa hai lần gọi\n- Lỗi 429, 5xx và hết thời gian chờ: thử lại có giãn cách\n- Token vào và ra tính giá khác nhau\n- Chọn model theo việc, đo rồi mới chọn\n\n### Lỗi hay gặp\n\n- Gửi cả lịch sử dài vào mọi lần gọi\n- Để khoá API ở phía trình duyệt\n- Không có trần chi phí theo ngày\n\n### Làm ngay\n\nViết một hàm Python gọi model, có thời hạn chờ, thử lại, ghi log số token và số tiền ước tính của từng lần gọi.\n\n**Đạt khi:** Ngắt mạng giữa chừng thì hàm báo lỗi rõ, và bạn đọc được tổng tiền của 50 lần gọi.\n\n### Tự kiểm tra\n\n1. Vì sao cùng một câu hỏi có thể ra hai câu trả lời?\n2. Người dùng dán vào 200 trang thì chuyện gì xảy ra?\n\n> **Đang soạn trên web:** Python for Backend & AI. Trong lúc chờ, học bằng các bài và nguồn gắn kèm bước này.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-0-1-goi-api-dau-tien",
+    "ten": "0.1 — Lời gọi API đầu tiên tới một LLM",
+    "nguon": "Building AI Apps with LLMs · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-1-1-cau-truc-message",
+    "ten": "1.1 — Cấu trúc message và lịch sử hội thoại",
+    "nguon": "Building AI Apps with LLMs · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-1-3-xu-ly-loi",
+    "ten": "1.3 — Xử lý lỗi từ API",
+    "nguon": "Building AI Apps with LLMs · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-6-2-uoc-luong-chi-phi",
+    "ten": "6.2 — Ước lượng và đặt trần chi phí",
+    "nguon": "Building AI Apps with LLMs · Chương 6",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-1-5-lab",
+    "ten": "1.5 — 🧪 Lab 1: Lõi Chat LabFlow chuẩn sản phẩm + 🛠 Mốc dự án 1",
+    "nguon": "Building AI Apps with LLMs · Chương 1",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 480,
+   "batBuoc": true,
+   "lamDuoc": "Gọi được LLM từ code, chịu được lỗi và biết mình tốn bao nhiêu.",
+   "canTruoc": [
+    "1 · Nền: xây được sản phẩm › Dự án chặng 1: công cụ nội bộ cho một người dùng thật"
+   ]
+  }
+ },
+ "2 · AI chạy thật › Đầu ra có cấu trúc": {
+  "body": "**Thời lượng:** khoảng 6 giờ kể cả thực hành, tức 0,6 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 5 giờ. Schema, kiểm lại bằng code, xử lý khi sai.\n\n**Vì sao cần:** Phần mềm không đọc được một đoạn văn hay. Nó cần đúng trường, đúng kiểu, và biết khi nào model không chắc.\n\n### Ý chính\n\n- Khai schema, bắt model trả đúng schema\n- Kiểm lại bằng code, vì đúng hình dạng chưa chắc đúng nội dung\n- Có trường cho \"không tìm thấy\" để model khỏi bịa\n- Bắt model chép nguyên đoạn nguồn làm chứng\n- Dữ liệu ra ngoài danh mục cho phép thì chuyển người xem\n\n### Lỗi hay gặp\n\n- Dùng biểu thức chính quy để nhặt JSON trong đoạn văn\n- Schema bắt buộc mọi trường nên model phải bịa cho đủ\n\n### Làm ngay\n\nTrích từ 30 email khiếu nại giao hàng: mã đơn, loại lỗi, mức gấp, câu trích làm chứng. So với bản bạn tự gán.\n\n**Đạt khi:** Có bảng đúng sai từng trường, và mọi mã đơn trả về đều có thật trong email.\n\n### Tự kiểm tra\n\n1. Trường nào hay sai nhất, vì sao?\n2. Khi thiếu thông tin, hệ thống của bạn trả gì?",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-4-1-vi-sao-structured",
+    "ten": "4.1 — Vì sao output văn bản tự do làm vỡ code",
+    "nguon": "Building AI Apps with LLMs · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-4-3-xu-ly-loi-format",
+    "ten": "4.3 — Xử lý output sai định dạng hoặc chưa hoàn chỉnh",
+    "nguon": "Building AI Apps with LLMs · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-4-4-extraction",
+    "ten": "4.4 — Ví dụ thực hành: trích xuất dữ liệu có cấu trúc từ văn bản",
+    "nguon": "Building AI Apps with LLMs · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-4-5-lab",
+    "ten": "4.5 — 🧪 Lab 4: Đường ống Tiếp nhận & Trích xuất Lai LabFlow + 🛠 Mốc dự án 4",
+    "nguon": "Building AI Apps with LLMs · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-9-2-pydantic-cho-llm",
+    "ten": "9.2 — Validate output của LLM bằng Pydantic",
+    "nguon": "Building AI Apps with LLMs · Chương 9",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 360,
+   "batBuoc": true,
+   "lamDuoc": "Lấy được dữ liệu có cấu trúc từ văn bản và biết trường nào không tin được.",
+   "canTruoc": [
+    "2 · AI chạy thật › Gọi API của LLM: tin nhắn, lỗi, token, chi phí"
+   ]
+  }
+ },
+ "2 · AI chạy thật › Tool calling: cho model dùng hàm của bạn": {
+  "body": "**Thời lượng:** khoảng 8 giờ kể cả thực hành, tức 0,8 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 7 giờ. Làm trọn, tin Vietmap nêu đích danh.\n\n**Vì sao cần:** Tool là chỗ AI chạm vào hệ thống thật. Tool thiết kế ẩu thì AI làm hỏng thật.\n\n### Ý chính\n\n- Model chỉ đề nghị gọi hàm, code của bạn mới chạy nó\n- Tên và mô tả tool là phần model đọc để chọn\n- Kiểm tham số như kiểm dữ liệu người dùng\n- Quyền theo người đang đăng nhập, không theo model\n- Trả lỗi bằng câu giúp model sửa\n\n### Lỗi hay gặp\n\n- Một tool chạy được SQL bất kỳ\n- Mười tool gần giống nhau làm model chọn nhầm\n- Tin mã khách hàng do model điền\n\n### Làm ngay\n\nViết ba tool cho cơ sở dữ liệu của bạn: tìm đơn, xem lịch sử giao, đề xuất đổi trạng thái. Tool thứ ba chỉ tạo đề xuất, không ghi thẳng.\n\n**Đạt khi:** 20 câu thử, tool được chọn đúng ít nhất 18, và không câu nào đọc được dữ liệu ngoài quyền.\n\n### Tự kiểm tra\n\n1. Tham số sai thì tool của bạn trả gì cho model?\n2. Vì sao tool \"chạy SQL\" nguy hiểm hơn ba tool hẹp?",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-5-1-tool-la-gi",
+    "ten": "5.1 — Tool calling thực chất là gì",
+    "nguon": "Building AI Apps with LLMs · Chương 5",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-5-2-dinh-nghia-tool",
+    "ten": "5.2 — Định nghĩa tool với schema rõ ràng",
+    "nguon": "Building AI Apps with LLMs · Chương 5",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-5-3-thuc-thi-tool",
+    "ten": "5.3 — Thực thi tool an toàn",
+    "nguon": "Building AI Apps with LLMs · Chương 5",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-5-5-lab",
+    "ten": "5.5 — 🧪 Lab 5: Cổng Vận hành Tool Calling LabFlow + 🛠 Mốc dự án 5",
+    "nguon": "Building AI Apps with LLMs · Chương 5",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 480,
+   "batBuoc": true,
+   "lamDuoc": "Thiết kế được bộ tool hẹp, có kiểm quyền, model dùng đúng.",
+   "canTruoc": [
+    "2 · AI chạy thật › Đầu ra có cấu trúc"
+   ]
+  }
+ },
+ "2 · AI chạy thật › RAG: trả lời có trích nguồn": {
+  "body": "**Thời lượng:** khoảng 15 giờ kể cả thực hành, tức 1,5 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 12 giờ. Chia đoạn, tìm bằng pgvector cộng từ khoá, trích nguồn, biết nói không có.\n\n**Vì sao cần:** Khách hỏi \"câu này lấy ở đâu ra\". Không chỉ được nguồn thì câu trả lời không dùng được trong công việc.\n\n### Ý chính\n\n- Chia tài liệu theo mục, giữ tên tài liệu và số trang\n- Embedding và pgvector; ghép thêm tìm theo từ khoá cho mã số, tên riêng\n- Đo phần tìm riêng, phần trả lời riêng\n- Trích đúng đoạn, bấm là mở được nguồn\n- Không tìm thấy thì nói không có\n- Tài liệu cũ và quyền xem tài liệu\n\n### Lỗi hay gặp\n\n- Đổi prompt mãi trong khi đoạn đúng chưa bao giờ được tìm ra\n- Đưa tài liệu mật vào chung một kho cho mọi người hỏi\n\n### Làm ngay\n\nDựng hỏi đáp trên 20 trang quy định giao hàng, 40 câu hỏi, trong đó 8 câu không có đáp án trong tài liệu.\n\n**Đạt khi:** Đo riêng tỉ lệ tìm đúng đoạn và tỉ lệ trả lời đúng; ít nhất 6 trong 8 câu không có đáp án được từ chối.\n\n### Tự kiểm tra\n\n1. Câu sai của bạn sai ở khâu tìm hay khâu viết?\n2. Tài liệu đổi bản mới thì kho cập nhật thế nào?\n\n> **Đang soạn trên web:** RAG, Embeddings & Vector Search. Trong lúc chờ, học bằng các bài và nguồn gắn kèm bước này.",
+  "lessons": [
+   {
+    "href": "/courses/rag-vector-search/learn?lessonSlug=rag-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — RAG là gì, và vì sao \"dán thẳng vào prompt\" hết tác dụng",
+    "nguon": "RAG, Embeddings & Vector Search · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/rag-vector-search/learn?lessonSlug=rag-0-9-bat-dau-khi-khong-co",
+    "ten": "Bắt đầu tại đây (2/2) — RAG so với fine-tune, và cách học khoá này",
+    "nguon": "RAG, Embeddings & Vector Search · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/ai-study-assistant/learn?lessonSlug=int609-schema",
+    "ten": "1.2 — Schema pgvector & index vector",
+    "nguon": "AI Study Assistant · Mục 1",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "INT609"
+   },
+   {
+    "href": "/courses/ai-study-assistant/learn?lessonSlug=int609-grounding-core",
+    "ten": "4.1 — Neo LLM vào ngữ cảnh truy hồi + trích dẫn",
+    "nguon": "AI Study Assistant · Mục 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "INT609"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-13-3-full-text-search",
+    "ten": "13.3 — Full-text search: tsvector, tsquery và xếp hạng",
+    "nguon": "PostgreSQL · Chương 13",
+    "kieu": "video"
+   },
+   {
+    "href": "/roadmap/ai-engineer",
+    "ten": "Lộ trình AI Engineer",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 900,
+   "batBuoc": true,
+   "lamDuoc": "Dựng được hỏi đáp trên tài liệu của khách, câu nào cũng chỉ được nguồn.",
+   "canTruoc": [
+    "2 · AI chạy thật › Đầu ra có cấu trúc"
+   ]
+  }
+ },
+ "2 · AI chạy thật › Evals: bộ mẫu có đáp án và đo mỗi lần sửa": {
+  "body": "**Thời lượng:** khoảng 12 giờ kể cả thực hành, tức 1,2 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 9 giờ. Bộ mẫu 60 dòng, chấm bằng code, báo cáo theo loại lỗi.\n\n**Vì sao cần:** \"Trông có vẻ tốt hơn\" không thuyết phục được khách. Con số trên bộ mẫu do chính họ gán thì có.\n\n### Ý chính\n\n- Lấy mẫu từ dữ liệu thật, gồm ca khó và ca hiếm\n- Người làm nghiệp vụ gán đáp án, hai người gán lệch nhau thì chốt lại luật\n- Chấm bằng code trước khi nghĩ tới chấm bằng LLM\n- Tách bộ để sửa và bộ để chấm\n- Báo theo loại lỗi, không chỉ một con số chung\n- Chạy lại mỗi khi đổi prompt, model hoặc tool\n\n### Lỗi hay gặp\n\n- Bộ mẫu toàn ca dễ\n- Sửa prompt theo đúng những câu trong bộ chấm\n- Đổi model mà không đo lại\n\n### Làm ngay\n\nGán đáp án cho 60 email khiếu nại, viết lệnh chấm một phát ra bảng, rồi thử hai prompt khác nhau.\n\n**Đạt khi:** Một lệnh ra bảng đúng, sai theo từng loại lỗi, và bạn chọn prompt dựa trên bảng đó.\n\n### Tự kiểm tra\n\n1. Sai loại nào tốn tiền nhất cho khách?\n2. Bộ mẫu của bạn thiếu tình huống nào?\n\n> **Đang soạn trên web:** AI Agents & LLM Evaluation. Trong lúc chờ, học bằng các bài và nguồn gắn kèm bước này.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-2-4-do-luong-prompt",
+    "ten": "2.4 — Kiểm và cải tiến prompt lặp lại",
+    "nguon": "Building AI Apps with LLMs · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-2-5-lab",
+    "ten": "2.5 — 🧪 Lab 2: Bộ máy Prompt & Cổng Eval LabFlow + 🛠 Mốc dự án 2",
+    "nguon": "Building AI Apps with LLMs · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-11-2-ghi-lai-ban-sua",
+    "ten": "11.2 — Ghi lại bản sửa: nguyên nhân gốc, thay đổi, test chặn tái phát",
+    "nguon": "Debugging Methodically · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/ai-agents/learn?lessonSlug=agt-0-9-bat-dau-khi-khong-co",
+    "ten": "Bắt đầu tại đây (2/2) — Không có guardrail và eval thì hỏng ở đâu, và cách học khoá này",
+    "nguon": "AI Agents & LLM Evaluation · Mục 0",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 720,
+   "batBuoc": true,
+   "lamDuoc": "Đo được chất lượng AI bằng một lệnh và nói được nó sai ở đâu.",
+   "canTruoc": [
+    "2 · AI chạy thật › Đầu ra có cấu trúc"
+   ]
+  }
+ },
+ "2 · AI chạy thật › Chấm bằng LLM và cái bẫy của nó": {
+  "body": "**Thời lượng:** khoảng 3 giờ kể cả thực hành. **Đường ngắn:** bỏ qua lúc này, quay lại sau khi đã nộp đơn.\n\n**Vì sao cần:** Có những thứ code không chấm được, như giọng văn hay độ đầy đủ. LLM chấm được, với điều kiện bạn đã chấm chính nó.\n\n### Ý chính\n\n- Hỏi từng tiêu chí đạt hay không đạt, tránh thang 1 tới 10\n- So người chấm máy với người thật trên 50 mẫu\n- Coi chừng thiên vị câu dài và câu đứng trước\n- Kèm lý do để soát lại\n\n### Lỗi hay gặp\n\n- Tin điểm trung bình 8,7 mà chưa ai kiểm người chấm\n\n### Làm ngay\n\nViết người chấm cho tiêu chí \"câu trả lời có bịa quy định không\", so với 50 nhãn của bạn.\n\n**Đạt khi:** Có bảng khớp và lệch giữa máy và người, và biết máy hay bỏ sót loại nào.\n\n### Tự kiểm tra\n\n1. Người chấm máy sai kiểu nào thì nguy hiểm hơn?\n2. Khi nào chỉ cần code là đủ?\n\n> **Đang soạn trên web:** AI Agents & LLM Evaluation. Trong lúc chờ, học bằng các bài và nguồn gắn kèm bước này.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-2-4-do-luong-prompt",
+    "ten": "2.4 — Kiểm và cải tiến prompt lặp lại",
+    "nguon": "Building AI Apps with LLMs · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-7-3-loc-output",
+    "ten": "7.3 — Lọc và kiểm output của model",
+    "nguon": "Building AI Apps with LLMs · Chương 7",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 180,
+   "batBuoc": false,
+   "lamDuoc": "Dùng được LLM để chấm và biết tin nó tới đâu.",
+   "canTruoc": [
+    "2 · AI chạy thật › Evals: bộ mẫu có đáp án và đo mỗi lần sửa"
+   ]
+  }
+ },
+ "2 · AI chạy thật › Agent: vòng lặp, giới hạn, và lúc không cần": {
+  "body": "**Thời lượng:** khoảng 10 giờ kể cả thực hành, tức 1 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 6 giờ. Tự viết vòng lặp, có số bước tối đa. Bỏ qua nhiều agent phối hợp.\n\n**Vì sao cần:** Nhiều việc khách gọi là \"agent\" thật ra là một quy trình ba bước cố định. Biết phân biệt giúp bạn làm rẻ và chắc hơn.\n\n### Ý chính\n\n- Agent là model, tool và một vòng lặp có điều kiện dừng\n- Biết trước các bước thì viết quy trình, không cần agent\n- Giới hạn số bước, thời gian và tiền\n- Ghi lại từng bước để xem lại\n- Trạng thái lưu ngoài model để chạy tiếp được khi đứt\n\n### Lỗi hay gặp\n\n- Dùng khung nhiều agent cho việc một lời gọi làm được\n- Không giới hạn số bước, sáng ra thấy hoá đơn\n\n### Làm ngay\n\nTự viết vòng lặp agent chừng 100 dòng, dùng ba tool ở bước trước, tối đa 8 bước. Làm lại đúng việc đó bằng quy trình cố định rồi so.\n\n**Đạt khi:** Có bảng so hai cách: tỉ lệ đúng, số token, thời gian, và một câu kết luận nên dùng cách nào.\n\n### Tự kiểm tra\n\n1. Agent của bạn dừng vì những lý do nào?\n2. Người dùng xem lại từng bước ở đâu?\n\n> **Đang soạn trên web:** AI Agents & LLM Evaluation. Trong lúc chờ, học bằng các bài và nguồn gắn kèm bước này.",
+  "lessons": [
+   {
+    "href": "/courses/ai-agents/learn?lessonSlug=agt-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — Agent khác một lần gọi tool ở đâu, và vì sao 2025–2026 làm nó thành thật",
+    "nguon": "AI Agents & LLM Evaluation · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-5-4-vi-du-tool",
+    "ten": "5.4 — Ví dụ thực hành: tool tra cứu thời tiết/cơ sở dữ liệu",
+    "nguon": "Building AI Apps with LLMs · Chương 5",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-ai-s51",
+    "ten": "10.D — 📄 Học theo tài liệu · Buổi 51: AI agent viết code trong servlet — vòng lặp biên dịch và tự sửa",
+    "nguon": "Java Web Application Development · Chương 10",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRJ301"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 600,
+   "batBuoc": true,
+   "lamDuoc": "Dựng được agent có giới hạn và biết khi nào không nên dùng agent.",
+   "canTruoc": [
+    "2 · AI chạy thật › Tool calling: cho model dùng hàm của bạn",
+    "2 · AI chạy thật › Evals: bộ mẫu có đáp án và đo mỗi lần sửa"
+   ]
+  }
+ },
+ "2 · AI chạy thật › Màn hình duyệt: chấp nhận, sửa, từ chối": {
+  "body": "**Thời lượng:** khoảng 10 giờ kể cả thực hành, tức 1 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 9 giờ. Làm trọn, tin Vietmap nêu đích danh.\n\n**Vì sao cần:** AI đề xuất, người chịu trách nhiệm quyết định. Màn hình duyệt vừa giữ an toàn vừa sinh ra dữ liệu để đo.\n\n### Ý chính\n\n- Hiện đề xuất cạnh dữ liệu gốc và đoạn làm chứng\n- Ba nút: chấp nhận, sửa, từ chối kèm lý do\n- Nhật ký: ai, lúc nào, AI đề xuất gì, người chọn gì, bản prompt và model nào\n- Mỗi lần sửa là một mẫu mới cho bộ evals\n- Duyệt hàng loạt chỉ cho loại đã có số đo tốt\n\n### Lỗi hay gặp\n\n- Nút Duyệt tất cả ngay từ ngày đầu\n- Chỉ lưu kết quả cuối, mất đề xuất ban đầu\n- Người duyệt bấm theo quán tính vì không thấy bằng chứng\n\n### Làm ngay\n\nDựng màn hình duyệt cho đề xuất đổi trạng thái đơn. Nhờ hai người duyệt 30 đề xuất, trong đó bạn cài 5 cái sai.\n\n**Đạt khi:** Nhật ký trả lời được \"ai duyệt đề xuất này và vì sao\", và bạn biết mấy trong 5 cái sai bị bắt.\n\n### Tự kiểm tra\n\n1. Người duyệt mất bao nhiêu giây cho một đề xuất?\n2. Làm sao phát hiện người duyệt đang bấm bừa?",
+  "lessons": [
+   {
+    "href": "/courses/authentication/learn?lessonSlug=auth-11-4-nhat-ky-kiem-toan",
+    "ten": "11.4 — Nhật ký kiểm toán: ghi gì, và tuyệt đối KHÔNG ghi gì",
+    "nguon": "Authentication · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-8-1-backend-node",
+    "ten": "8.1 — Endpoint chat trong Express có streaming",
+    "nguon": "Building AI Apps with LLMs · Chương 8",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-5-1-idempotency",
+    "ten": "5.1 — Idempotency key cho POST: mất response, đo rồi sửa",
+    "nguon": "API & System Design · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-16-1-illegal-states",
+    "ten": "16.1 — Làm trạng thái sai không biểu diễn được",
+    "nguon": "TypeScript · Chương 16",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 600,
+   "batBuoc": true,
+   "lamDuoc": "Dựng được màn hình duyệt có bằng chứng và nhật ký quyết định.",
+   "canTruoc": [
+    "2 · AI chạy thật › Agent: vòng lặp, giới hạn, và lúc không cần",
+    "1 · Nền: xây được sản phẩm › JavaScript cho màn hình người dùng"
+   ]
+  }
+ },
+ "2 · AI chạy thật › Rào chắn: chỉ đọc, hạn mức, dừng khẩn cấp": {
+  "body": "**Thời lượng:** khoảng 8 giờ kể cả thực hành, tức 0,8 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 7 giờ. Làm trọn bốn rào chắn.\n\n**Vì sao cần:** Prompt dặn \"đừng xoá\" không phải rào chắn. Tài khoản không có quyền xoá mới là rào chắn.\n\n### Ý chính\n\n- Tài khoản cơ sở dữ liệu chỉ đọc cho mọi truy vấn của AI\n- Giới hạn thời gian và số dòng mỗi truy vấn\n- Giới hạn số bản ghi được đổi trong một lượt\n- Chặn thao tác phá huỷ ở tầng code và tầng quyền\n- Công tắc dừng khẩn mà người trực bấm được, không cần deploy\n\n### Lỗi hay gặp\n\n- Lọc chữ DELETE trong câu SQL rồi coi là an toàn\n- Công tắc dừng nằm trong code, muốn tắt phải deploy\n\n### Làm ngay\n\nTạo tài khoản chỉ đọc, đặt thời hạn truy vấn, hạn mức 50 bản ghi mỗi lượt và một công tắc trong bảng cấu hình. Tự tấn công cả bốn.\n\n**Đạt khi:** Bốn lần tấn công đều bị chặn, mỗi lần để lại một dòng log, và công tắc dừng có tác dụng dưới 10 giây.\n\n### Tự kiểm tra\n\n1. Rào chắn nào vẫn đứng vững khi prompt bị lừa?\n2. Ai được bấm nút dừng lúc 2 giờ sáng?",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-5-3-thuc-thi-tool",
+    "ten": "5.3 — Thực thi tool an toàn",
+    "nguon": "Building AI Apps with LLMs · Chương 5",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-7-2-phong-thu",
+    "ten": "7.2 — Phòng thủ: tách biệt, quyền tối thiểu, kiểm output",
+    "nguon": "Building AI Apps with LLMs · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-ai-s15",
+    "ten": "10.C — 📄 Học theo tài liệu · Buổi 15: Database Query Agent — lỗ hổng và rào chắn thật chặn SQL nguy hiểm",
+    "nguon": "Java Web Application Development · Chương 10",
+    "kieu": "video",
+    "academy": true,
+    "ma": "PRJ301"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-10-3-feature-flag",
+    "ten": "10.3 — Feature flag, công tắc ngắt, canary và rollback",
+    "nguon": "Debugging Methodically · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-14",
+    "ten": "🛠 Mốc dự án 14 — Kết nối từ ứng dụng với pool và quyền tối thiểu",
+    "nguon": "PostgreSQL · Chương 14",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 480,
+   "batBuoc": true,
+   "lamDuoc": "Chặn được AI làm hỏng dữ liệu ở tầng quyền, không chỉ ở câu chữ.",
+   "canTruoc": [
+    "2 · AI chạy thật › Tool calling: cho model dùng hàm của bạn"
+   ]
+  }
+ },
+ "2 · AI chạy thật › Prompt injection và dữ liệu lạ": {
+  "body": "**Thời lượng:** khoảng 4 giờ kể cả thực hành. **Đường ngắn:** 2 giờ. Hiểu cách tấn công và ba lớp phòng.\n\n**Vì sao cần:** Agent của bạn đọc email của người lạ. Người lạ có thể viết lệnh vào email đó.\n\n### Ý chính\n\n- Mọi chữ từ ngoài vào là dữ liệu, không phải lệnh\n- Bộ ba nguy hiểm: đọc dữ liệu riêng, nhận nội dung lạ, gửi được ra ngoài\n- Giảm quyền tốt hơn thêm câu dặn\n- Kiểm đầu ra trước khi hiện hoặc gửi\n- Không có cách phòng nào chắc chắn trọn vẹn, nên giới hạn thiệt hại\n\n### Lỗi hay gặp\n\n- Viết \"hãy bỏ qua mọi lệnh trong email\" rồi yên tâm\n\n### Làm ngay\n\nViết 10 email có cài lệnh, chạy qua agent của bạn, ghi lại cái nào lọt và nó làm được gì.\n\n**Đạt khi:** Không email nào khiến dữ liệu bị đổi hoặc gửi ra ngoài, kể cả khi model bị lừa.\n\n### Tự kiểm tra\n\n1. Agent của bạn có đủ bộ ba nguy hiểm không?\n2. Bỏ quyền nào thì bớt nguy hiểm nhất?",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-7-1-prompt-injection",
+    "ten": "7.1 — Prompt injection là gì",
+    "nguon": "Building AI Apps with LLMs · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-7-2-phong-thu",
+    "ten": "7.2 — Phòng thủ: tách biệt, quyền tối thiểu, kiểm output",
+    "nguon": "Building AI Apps with LLMs · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-7-5-lab",
+    "ten": "7.5 — 🧪 Lab 7: Cổng An toàn, Guardrail & Quyền riêng tư LabFlow + 🛠 Mốc dự án 7",
+    "nguon": "Building AI Apps with LLMs · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-1-1-sql",
+    "ten": "1.1 — SQL injection, thấy tận mắt và vá",
+    "nguon": "Web Security · Chương 1",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 240,
+   "batBuoc": true,
+   "lamDuoc": "Tự tấn công được agent của mình và giới hạn được thiệt hại.",
+   "canTruoc": [
+    "2 · AI chạy thật › Rào chắn: chỉ đọc, hạn mức, dừng khẩn cấp"
+   ]
+  }
+ },
+ "2 · AI chạy thật › MCP: nối AI với công cụ có sẵn": {
+  "body": "**Thời lượng:** khoảng 5 giờ kể cả thực hành, tức 0,5 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** bỏ qua lúc này, quay lại sau khi đã nộp đơn.\n\n**Vì sao cần:** MCP là chuẩn chung để một tool viết một lần, nhiều ứng dụng AI cùng dùng. Tin Vietmap xếp nó vào phần lợi thế.\n\n### Ý chính\n\n- Máy chủ MCP cung cấp tool và tài liệu\n- Quyền vẫn do bạn kiểm, chuẩn không kiểm hộ\n- Chỉ cài máy chủ MCP từ nguồn bạn tin\n- Tool ghi phải hỏi người dùng\n\n### Lỗi hay gặp\n\n- Cài máy chủ MCP lạ rồi đưa nó khoá thật\n\n### Làm ngay\n\nBọc ba tool của bạn thành một máy chủ MCP rồi gọi từ một ứng dụng AI hỗ trợ MCP.\n\n**Đạt khi:** Ứng dụng khác gọi được tool, và tool ghi vẫn đi qua màn hình duyệt.\n\n### Tự kiểm tra\n\n1. Khi nào gọi API thẳng tiện hơn dựng MCP?\n2. Máy chủ MCP lạ có thể làm gì với dữ liệu của bạn?\n\n> **Đang soạn trên web:** AI Agents & LLM Evaluation. Trong lúc chờ, học bằng các bài và nguồn gắn kèm bước này.",
+  "lessons": [
+   {
+    "href": "/courses/huong-dan-ct-work/learn?lessonSlug=ctw-11-ai-agent-tich-hop",
+    "ten": "Nâng cao: Trợ lý AI, AI agent và kết nối GitHub, Slack, lịch",
+    "nguon": "CT Work Tutorial · Phần 5",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 300,
+   "batBuoc": false,
+   "lamDuoc": "Dựng được một máy chủ MCP nhỏ và biết rủi ro khi dùng của người khác.",
+   "canTruoc": [
+    "2 · AI chạy thật › Tool calling: cho model dùng hàm của bạn"
+   ]
+  }
+ },
+ "2 · AI chạy thật › Kiểm tra chặng: AI chạy thật": {
+  "body": "**Thời lượng:** khoảng 1,5 giờ kể cả thực hành. **Đường ngắn:** 1 giờ. Làm câu 1, 2 và 3.\n\n**Vì sao cần:** Bản trình diễn chạy một lần không nói lên gì. Phần này kiểm xem bạn đo và chặn được hay chưa.\n\n### Ý chính\n\n- Bốn câu: thêm một trường vào schema và đo lại; thêm một tool hẹp có kiểm quyền; tìm vì sao RAG trả lời sai một câu cho trước; chỉ ra ba cách phá agent của mình\n- Được dùng tài liệu, không được dùng AI viết hộ câu bốn\n\n### Làm ngay\n\nTự làm trong 90 phút trên dự án của bạn. Ghi số đo trước và sau từng câu.\n\n**Đạt khi:** Câu nào cũng có số đo hoặc log làm chứng.\n\n### Tự kiểm tra\n\n1. Phần nào bạn vẫn giải thích bằng cảm giác?\n2. Nếu khách hỏi \"sao tin được\", bạn mở trang nào ra?",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-10-3-chan-chi-phi-an-toan",
+    "ten": "10.3 — Thêm trần chi phí và kiểm tra an toàn",
+    "nguon": "Building AI Apps with LLMs · Chương 10",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-0-4-quiz",
+    "ten": "0.4 — Kiểm tra Chương 0",
+    "nguon": "Building AI Apps with LLMs · Mục 0",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-4-6-quiz",
+    "ten": "4.6 — Kiểm tra Chương 4",
+    "nguon": "Building AI Apps with LLMs · Chương 4",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 90,
+   "batBuoc": true,
+   "lamDuoc": "Biết hệ AI của mình đo được tới đâu và chặn được tới đâu."
+  }
+ },
+ "2 · AI chạy thật › Dự án chặng 2: trợ lý xử lý phiếu có người duyệt": {
+  "body": "**Thời lượng:** khoảng 30 giờ kể cả thực hành, tức 3 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 20 giờ. Một loại phiếu, 60 mẫu, đủ bốn rào chắn.\n\n**Vì sao cần:** Đây là câu trả lời cho dòng \"đã xây dựng ít nhất một hệ thống trên API của Claude hoặc OpenAI\" trong tin tuyển.\n\n### Ý chính\n\n- Khách giả lập là một công ty giao hàng có hộp phiếu khiếu nại và cơ sở dữ liệu bừa bộn\n- Trợ lý đọc phiếu, tra đơn, tra quy định, đề xuất cách xử lý kèm nguồn\n- Người duyệt chấp nhận, sửa hoặc từ chối\n- Có evals, rào chắn, nhật ký và trần chi phí\n\n### Lỗi hay gặp\n\n- Làm bảy loại phiếu cùng lúc\n- Quay video lúc nó chạy đúng, giấu số đo lúc nó sai\n\n### Làm ngay\n\nChọn một loại phiếu hay gặp nhất, làm trọn vòng từ phiếu tới quyết định, đo mỗi tuần, chỉ thêm loại thứ hai khi loại đầu đạt ngưỡng bạn đặt trước.\n\n**Đạt khi:** Có bảng số đo ít nhất ba lần sửa, bốn rào chắn có test, và một người khác dùng thử được theo hướng dẫn.\n\n### Sản phẩm nộp\n\n- Trợ lý xử lý phiếu chạy được, kèm bảng evals ba lần đo\n- Video 5 phút có cả một ca sai và cách hệ thống xử lý\n- Tài liệu một trang: phạm vi, rào chắn, chi phí mỗi phiếu\n\n### Xong chặng này bạn tự làm được\n\n- Tự dựng một hệ AI có tool, có trích nguồn và có người duyệt\n- Tự đo độ đúng và nói được nó sai kiểu gì\n- Tự chặn AI ở tầng quyền và tắt được nó trong vài giây\n\n### Tự kiểm tra\n\n1. Mỗi phiếu tốn bao nhiêu tiền và tiết kiệm bao nhiêu phút?\n2. Ngưỡng nào thì bạn cho chạy không cần duyệt, và ai ký quyết định đó?\n\n> **Đang soạn trên web:** Forward Deployed Engineer. Trong lúc chờ, học bằng các bài và nguồn gắn kèm bước này.\n\n### Biết khi nào là đủ\n\nBạn đổi model và biết trong 10 phút là nên giữ hay quay lại.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-10-1-thiet-ke-tinh-nang",
+    "ten": "10.1 — Thiết kế một tính năng AI từ đầu tới cuối",
+    "nguon": "Building AI Apps with LLMs · Chương 10",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-10-2-xay-dung",
+    "ten": "10.2 — Xây dựng: kết hợp streaming và tool calling",
+    "nguon": "Building AI Apps with LLMs · Chương 10",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-7-5-lab",
+    "ten": "7.5 — 🧪 Lab 7: Cổng An toàn, Guardrail & Quyền riêng tư LabFlow + 🛠 Mốc dự án 7",
+    "nguon": "Building AI Apps with LLMs · Chương 7",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 1800,
+   "batBuoc": true,
+   "lamDuoc": "Có một hệ AI chạy thật, có số đo, có người duyệt và có nút dừng.",
+   "canTruoc": [
+    "2 · AI chạy thật › RAG: trả lời có trích nguồn",
+    "2 · AI chạy thật › Màn hình duyệt: chấp nhận, sửa, từ chối",
+    "2 · AI chạy thật › Rào chắn: chỉ đọc, hạn mức, dừng khẩn cấp",
+    "2 · AI chạy thật › Prompt injection và dữ liệu lạ"
+   ]
+  }
+ },
+ "3 · Ở chỗ khách › Khảo sát: hỏi đúng và ngồi cạnh xem làm": {
+  "body": "**Thời lượng:** khoảng 5 giờ kể cả thực hành, tức 0,5 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 4 giờ. Một buổi hỏi và một buổi ngồi xem.\n\n**Vì sao cần:** Người ta kể quy trình đúng như trong sổ tay. Ngồi cạnh xem thì thấy tờ giấy dán trên màn hình và ba bước không ai kể.\n\n### Ý chính\n\n- Hỏi lần gần nhất họ làm việc đó, đừng hỏi \"anh có muốn tính năng này không\"\n- Ngồi cạnh xem ít nhất một ca trọn vẹn\n- Gặp cả người làm, người duyệt và người chịu tiền\n- Ghi nguyên văn, tách điều thấy khỏi điều đoán\n- Gửi biên bản cho họ sửa trong ngày\n\n### Lỗi hay gặp\n\n- Vào họp đã có sẵn lời giải\n- Chỉ gặp sếp, không gặp người bấm chuột\n\n### Làm ngay\n\nPhỏng vấn 30 phút và ngồi xem 45 phút một người làm việc lặp lại bằng máy tính. Viết biên bản một trang.\n\n**Đạt khi:** Biên bản có ít nhất 3 bước mà lúc phỏng vấn họ không nhắc tới, và chính họ xác nhận đúng.\n\n### Tự kiểm tra\n\n1. Câu hỏi nào của bạn đã gài sẵn câu trả lời?\n2. Ai bị ảnh hưởng mà bạn chưa gặp?\n\n> **Đang soạn trên web:** Forward Deployed Engineer. Trong lúc chờ, học bằng các bài và nguồn gắn kèm bước này.",
+  "lessons": [
+   {
+    "href": "/courses/software-requirements/learn?lessonSlug=swr302-3-1-ky-thuat-elicitation",
+    "ten": "3.1 — Kỹ thuật khai thác: phỏng vấn, workshop, quan sát, bảng hỏi, prototype",
+    "nguon": "Software Requirements · Chương 3",
+    "kieu": "video",
+    "academy": true,
+    "ma": "SWR302"
+   },
+   {
+    "href": "/courses/software-requirements/learn?lessonSlug=swr302-2-1-stakeholder-user-class",
+    "ten": "2.1 — Stakeholder, user class & product champion",
+    "nguon": "Software Requirements · Chương 2",
+    "kieu": "video",
+    "academy": true,
+    "ma": "SWR302"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-4-1-khoi-goi-yeu-cau",
+    "ten": "4.1 — Khơi gợi yêu cầu: phỏng vấn \"khách\", Q&A list và bản ghi",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-4-2-hoi-lai",
+    "ten": "4.2 — Hỏi lại cho rõ yêu cầu",
+    "nguon": "Technical English at Work · Chương 4",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 300,
+   "batBuoc": true,
+   "lamDuoc": "Khảo sát được một quy trình bằng cả hỏi và quan sát.",
+   "canTruoc": [
+    "2 · AI chạy thật › Dự án chặng 2: trợ lý xử lý phiếu có người duyệt"
+   ]
+  }
+ },
+ "3 · Ở chỗ khách › Vẽ quy trình và đo mức hiện tại": {
+  "body": "**Thời lượng:** khoảng 4 giờ kể cả thực hành. **Đường ngắn:** 3 giờ. Một sơ đồ và bốn con số.\n\n**Vì sao cần:** Không có số trước thì sau này không ai chứng minh được bạn đã giúp gì.\n\n### Ý chính\n\n- Vẽ ai làm gì, theo thứ tự nào, chờ ở đâu\n- Bốn số: khối lượng mỗi ngày, phút mỗi việc, tỉ lệ sai, thời gian chờ\n- Đo bằng log hoặc bấm giờ, không hỏi ước lượng suông\n- Đánh dấu bước nào cần phán đoán của người\n\n### Lỗi hay gặp\n\n- Vẽ quy trình trên lý thuyết\n- Chỉ đo lúc rảnh, bỏ qua cuối tháng\n\n### Làm ngay\n\nVẽ sơ đồ làn bơi cho quy trình vừa khảo sát và đo bốn con số trên ít nhất 20 việc.\n\n**Đạt khi:** Người làm việc đó nhìn sơ đồ và nói \"đúng rồi\", và số đo có ngày, có cách đo.\n\n### Tự kiểm tra\n\n1. Bước nào lâu vì làm và bước nào lâu vì chờ?\n2. Bước nào AI không nên đụng vào?",
+  "lessons": [
+   {
+    "href": "/courses/software-requirements/learn?lessonSlug=swr302-lab-swimlane",
+    "ten": "L.3 — Swimlane: ai làm gì, theo thứ tự nào",
+    "nguon": "Software Requirements · LAB — Xưởng mô hình hoá (10%)",
+    "kieu": "video",
+    "academy": true,
+    "ma": "SWR302"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-3-3-bao-cao-rag-dashboard",
+    "ten": "3.3 — Báo cáo trạng thái kiểu công ty: RAG, % xong theo Req/màn, burndown/velocity/CFD trên CT Work",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 3",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-mang",
+    "ten": "1.1 — Mảng & mảng động",
+    "nguon": "Data Structures and Algorithms · Chương 1",
+    "kieu": "video",
+    "academy": true,
+    "ma": "CSD201"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 240,
+   "batBuoc": true,
+   "lamDuoc": "Có sơ đồ quy trình và mức hiện tại đo được, khách đã xác nhận.",
+   "canTruoc": [
+    "3 · Ở chỗ khách › Khảo sát: hỏi đúng và ngồi cạnh xem làm"
+   ]
+  }
+ },
+ "3 · Ở chỗ khách › Phân rã bài toán, chốt phạm vi, nói không": {
+  "body": "**Thời lượng:** khoảng 6 giờ kể cả thực hành, tức 0,6 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 4 giờ. Viết được tài liệu phạm vi một trang.\n\n**Vì sao cần:** \"Làm AI cho phòng kế toán\" không phải bài toán. Chẻ nó thành việc kiểm được là kỹ năng FDE bị hỏi nhiều nhất khi phỏng vấn.\n\n### Ý chính\n\n- Chẻ mục tiêu thành từng việc, mỗi việc có đầu vào, đầu ra, tiêu chí đạt\n- Xếp theo giá trị, độ khó và dữ liệu đã có hay chưa\n- Chọn lát cắt nhỏ nhất mà người dùng thấy lợi trong hai tuần\n- Ghi rõ phần KHÔNG làm\n- Luật rõ ràng thì viết luật; AI chỉ cho chỗ cần đọc hiểu\n\n### Lỗi hay gặp\n\n- Hứa theo sếp khách trong buổi họp đầu\n- Dùng AI cho phép cộng\n- Phạm vi không có dòng \"không làm\"\n\n### Làm ngay\n\nNhận đề \"giảm khiếu nại giao hàng\". Viết một trang: vấn đề, số hiện tại, lát cắt đầu, tiêu chí xong, phần không làm, rủi ro.\n\n**Đạt khi:** Người khác đọc một trang đó và nói lại đúng việc hai tuần tới.\n\n### Tự kiểm tra\n\n1. Nếu chỉ còn một tuần thì bạn bỏ gì?\n2. Chỗ nào trong bài này một câu `if` làm tốt hơn AI?\n\n> **Đang soạn trên web:** Forward Deployed Engineer. Trong lúc chờ, học bằng các bài và nguồn gắn kèm bước này.",
+  "lessons": [
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-0-2-yeu-cau",
+    "ten": "0.2 — Từ ý tưởng mơ hồ tới yêu cầu: chức năng, phi chức năng, SLO",
+    "nguon": "System Design in Practice · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-2-1-charter-pham-vi",
+    "ten": "2.1 — Project Charter & phạm vi: MoSCoW, MaxLOC và cái KHÔNG làm",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-3-5-quan-ly-thay-doi-cr",
+    "ten": "3.5 — Quản lý thay đổi: CR, phân tích ảnh hưởng, phê duyệt và cập nhật SRS/RTM",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 3",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-11-4-tinh-huong-kho",
+    "ten": "11.4 — Tình huống khó: đổi yêu cầu sát hạn, khách phàn nàn lỗi, yêu cầu ngoài phạm vi",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/software-requirements/learn?lessonSlug=swr302-10-1-prioritization",
+    "ten": "10.1 — Đặt ưu tiên yêu cầu: MoSCoW & giá trị/chi phí/rủi ro",
+    "nguon": "Software Requirements · Chương 10",
+    "kieu": "video",
+    "academy": true,
+    "ma": "SWR302"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 360,
+   "batBuoc": true,
+   "lamDuoc": "Biến đề mơ hồ thành phạm vi một trang có tiêu chí xong và phần không làm.",
+   "canTruoc": [
+    "3 · Ở chỗ khách › Vẽ quy trình và đo mức hiện tại"
+   ]
+  }
+ },
+ "3 · Ở chỗ khách › Viết và quản lý yêu cầu": {
+  "body": "**Thời lượng:** khoảng 6 giờ kể cả thực hành, tức 0,6 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 2 giờ. Năm user story có tiêu chí chấp nhận và một mẫu ghi thay đổi.\n\n**Vì sao cần:** Khách đổi ý là chuyện bình thường. Khách đổi ý mà không ai ghi lại thì tới ngày nghiệm thu bạn là người sai.\n\n### Ý chính\n\n- User story nói ai cần gì để làm gì\n- Tiêu chí chấp nhận viết theo Given, When, Then, chuyển thẳng thành test\n- Yêu cầu phi chức năng có số: bao nhiêu người, bao nhiêu giây, giữ dữ liệu bao lâu\n- Xếp ưu tiên cùng khách, việc nào bỏ được thì ghi ra\n- Mỗi thay đổi có ngày, người yêu cầu, ảnh hưởng tới giờ và người đồng ý\n- Nối yêu cầu với test và với màn hình\n\n### Lỗi hay gặp\n\n- Tiêu chí \"chạy nhanh, dễ dùng\"\n- Nhận thay đổi qua tin nhắn rồi làm luôn\n\n### Làm ngay\n\nViết 5 user story cho quy trình đã khảo sát, mỗi cái ít nhất 3 tiêu chí, trong đó có ca lỗi. Nhờ bạn đóng vai khách đổi một yêu cầu và ghi lại theo mẫu.\n\n**Đạt khi:** Từ mỗi tiêu chí viết được một test, và phiếu thay đổi nói rõ mất thêm bao nhiêu giờ, bỏ bớt việc gì.\n\n### Tự kiểm tra\n\n1. Yêu cầu nào của bạn hai người đọc hiểu hai kiểu?\n2. Thay đổi này do ai trả bằng thời gian?\n\n> **Đang soạn trên web:** Phân tích và thiết kế phần mềm. Trong lúc chờ, học bằng các bài và nguồn gắn kèm bước này.",
+  "lessons": [
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-4-5-user-story-ac",
+    "ten": "4.5 — User story & tiêu chí chấp nhận (Given/When/Then)",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/software-requirements/learn?lessonSlug=swr302-4-1-use-case-user-story",
+    "ten": "4.1 — Use case & user story",
+    "nguon": "Software Requirements · Chương 4",
+    "kieu": "video",
+    "academy": true,
+    "ma": "SWR302"
+   },
+   {
+    "href": "/courses/software-requirements/learn?lessonSlug=swr302-7-1-change-control",
+    "ten": "7.1 — Baseline, đánh phiên bản & kiểm soát thay đổi",
+    "nguon": "Software Requirements · Chương 7",
+    "kieu": "video",
+    "academy": true,
+    "ma": "SWR302"
+   },
+   {
+    "href": "/courses/software-requirements/learn?lessonSlug=swr302-7-2-traceability",
+    "ten": "7.2 — Truy vết yêu cầu (traceability)",
+    "nguon": "Software Requirements · Chương 7",
+    "kieu": "video",
+    "academy": true,
+    "ma": "SWR302"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-9-5-qa-cr",
+    "ten": "9.5 — Q&A list với khách và change request (CR)",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-1-3-spec",
+    "ten": "1.3 — Spec và yêu cầu bằng tiếng Anh: từ của RFC 2119, tiêu chí chấp nhận, chỗ mơ hồ",
+    "nguon": "Technical English at Work · Chương 1",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 360,
+   "batBuoc": true,
+   "lamDuoc": "Viết được yêu cầu kiểm được và giữ được dấu vết khi khách đổi ý.",
+   "canTruoc": [
+    "3 · Ở chỗ khách › Phân rã bài toán, chốt phạm vi, nói không"
+   ]
+  }
+ },
+ "3 · Ở chỗ khách › Kiểm dữ liệu có thật trong hệ thống nguồn": {
+  "body": "**Thời lượng:** khoảng 4 giờ kể cả thực hành. **Đường ngắn:** 3 giờ. Kiểm đủ, đúng và mới cho các trường cần dùng.\n\n**Vì sao cần:** Dự án AI hay chết vì trường \"lý do trả hàng\" trống tới 70%, và người ta phát hiện vào tuần thứ sáu.\n\n### Ý chính\n\n- Xin quyền chỉ đọc, bằng văn bản\n- Với mỗi trường cần dùng: tỉ lệ trống, số giá trị khác nhau, ngày mới nhất\n- Hỏi người nhập liệu trường đó thật sự được dùng để làm gì\n- Nguồn nào là chuẩn khi hai hệ thống lệch nhau\n- Báo khách ngay khi dữ liệu không đủ\n\n### Lỗi hay gặp\n\n- Xem 10 dòng đầu rồi kết luận dữ liệu tốt\n- Chép dữ liệu khách về máy cá nhân\n\n### Làm ngay\n\nViết một script chấm mọi trường của ba bảng: tỉ lệ trống, số giá trị, ngày mới nhất. Đánh dấu trường không dùng được.\n\n**Đạt khi:** Có bảng chấm dữ liệu một trang, mỗi trường xấu kèm một câu hỏi gửi đúng người.\n\n### Tự kiểm tra\n\n1. Trường nào có số liệu nhưng nghĩa đã đổi theo năm?\n2. Thiếu trường này thì phạm vi đổi thế nào?",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-6-1-ham-tong-hop",
+    "ten": "6.1 — Hàm tổng hợp: nhiều dòng thành một con số",
+    "nguon": "PostgreSQL · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-8-sao-luu-nhan-ban-ct-shop",
+    "ten": "Lab 8 — CT Shop: sao lưu khôi phục được, tài khoản chỉ đọc, bản sao streaming",
+    "nguon": "PostgreSQL · Chương 15",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-10-3-du-lieu-khach",
+    "ten": "10.3 — Dữ liệu và mã của khách: không mang ra, không repo cá nhân, không AI công cộng",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-10-1-nguyen-tac",
+    "ten": "10.1 — Luật vàng: chỉ đọc trước, không dừng production, không sửa tay dữ liệu",
+    "nguon": "Debugging Methodically · Chương 10",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 240,
+   "batBuoc": true,
+   "lamDuoc": "Biết trong một ngày là dữ liệu có đủ cho bài toán hay không.",
+   "canTruoc": [
+    "3 · Ở chỗ khách › Phân rã bài toán, chốt phạm vi, nói không"
+   ]
+  }
+ },
+ "3 · Ở chỗ khách › Thiết kế hệ thống vừa đủ": {
+  "body": "**Thời lượng:** khoảng 8 giờ kể cả thực hành, tức 0,8 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 2 giờ. Một sơ đồ, một bảng ước lượng và một trang quyết định.\n\n**Vì sao cần:** Khách có 40 người dùng thì không cần kiến trúc cho 40 triệu. Nhưng bạn phải nói được vì sao, và chỗ nào sẽ gãy trước.\n\n### Ý chính\n\n- Ước lượng từ số thật: phiếu mỗi ngày, giờ cao điểm, dung lượng một năm\n- Bắt đầu bằng một dịch vụ và một cơ sở dữ liệu\n- Việc lâu, như gọi LLM, đưa vào hàng đợi\n- Vẽ sơ đồ ngữ cảnh: hệ thống nào nói chuyện với hệ thống nào, ai giữ dữ liệu gốc\n- Với mỗi thành phần, hỏi: nó chết thì sao\n- Ghi quyết định kèm phương án đã bỏ\n\n### Lỗi hay gặp\n\n- Microservices cho hai người bảo trì\n- Vẽ sơ đồ đẹp mà không có con số nào\n\n### Làm ngay\n\nVẽ sơ đồ ngữ cảnh và sơ đồ thành phần cho trợ lý phiếu ở khách giả lập, kèm bảng ước lượng và ba quyết định, mỗi quyết định có một phương án bị loại.\n\n**Đạt khi:** Người khác chỉ vào bất kỳ ô nào hỏi \"nó chết thì sao\", bạn trả lời được trong hai câu.\n\n### Tự kiểm tra\n\n1. Khối lượng tăng 10 lần thì chỗ nào gãy trước?\n2. Thành phần nào bỏ đi được mà khách không nhận ra?\n\n> **Đang soạn trên web:** Phân tích và thiết kế phần mềm. Trong lúc chờ, học bằng các bài và nguồn gắn kèm bước này.",
+  "lessons": [
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-1-1-uoc-luong",
+    "ten": "1.1 — Ước lượng nhanh bằng số đo thật",
+    "nguon": "System Design in Practice · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-2-1-mot-may",
+    "ten": "2.1 — Giai đoạn 1: mọi thứ trên một VPS",
+    "nguon": "System Design in Practice · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-3-3-hang-doi",
+    "ten": "3.3 — Hàng đợi, nhật ký và pub/sub",
+    "nguon": "System Design in Practice · Chương 3",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-1-4-slo-budget",
+    "ten": "1.4 — SLO, ngân sách lỗi và thiết kế cho hỏng hóc",
+    "nguon": "System Design in Practice · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-2-1-c4",
+    "ten": "2.1 — Mô hình C4: ngữ cảnh, container, component, code",
+    "nguon": "Software Architecture · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-2-3-adr",
+    "ten": "2.3 — Architecture Decision Record chuyên sâu: mẫu, vòng đời và review",
+    "nguon": "Software Architecture · Chương 2",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 480,
+   "batBuoc": true,
+   "lamDuoc": "Chọn được kiến trúc vừa cỡ khách và giải thích được chỗ sẽ gãy trước.",
+   "canTruoc": [
+    "3 · Ở chỗ khách › Viết và quản lý yêu cầu",
+    "3 · Ở chỗ khách › Kiểm dữ liệu có thật trong hệ thống nguồn"
+   ]
+  }
+ },
+ "3 · Ở chỗ khách › Tích hợp hệ thống cũ: webhook, chống trùng, thử lại": {
+  "body": "**Thời lượng:** khoảng 12 giờ kể cả thực hành, tức 1,2 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 6 giờ. Webhook, khoá chống trùng, thử lại, hàng đợi đơn giản.\n\n**Vì sao cần:** Mạng đứt, hệ thống kia gửi hai lần, và máy chủ của họ bảo trì lúc trưa. Tích hợp tốt là chịu được những ngày đó.\n\n### Ý chính\n\n- Webhook: kiểm chữ ký, trả lời nhanh, xử lý sau\n- Cùng một sự kiện tới hai lần chỉ làm một lần\n- Thử lại có giãn cách và có hồi kết\n- Việc hỏng vào một chỗ để người xem lại\n- Giới hạn tần suất của phía bên kia\n- Đối soát hằng ngày để bắt cái bị rớt\n\n### Lỗi hay gặp\n\n- Xử lý nặng ngay trong webhook\n- Thử lại vô hạn làm sập hệ thống của khách\n\n### Làm ngay\n\nDựng một ERP giả hay lỗi: 10% trả 500, 5% gửi trùng, có lúc im lặng. Nối vào trợ lý phiếu của bạn.\n\n**Đạt khi:** Sau 1.000 sự kiện, đối soát ra không mất và không trùng bản ghi nào.\n\n### Tự kiểm tra\n\n1. Bạn phân biệt \"chưa tới\" và \"đã mất\" bằng cách nào?\n2. Khoá chống trùng của bạn lấy từ đâu?\n\n> **Đang soạn trên web:** Forward Deployed Engineer. Trong lúc chờ, học bằng các bài và nguồn gắn kèm bước này.",
+  "lessons": [
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-5-1-idempotency",
+    "ten": "5.1 — Idempotency key cho POST: mất response, đo rồi sửa",
+    "nguon": "API & System Design · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-10-4-nhan-webhook",
+    "ten": "10.6 — Thiết kế webhook (2): bên nhận — body thô, phát lại, trả lời nhanh và thứ tự",
+    "nguon": "API & System Design · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/background-jobs/learn?lessonSlug=job-2-1-retry",
+    "ten": "2.1 — Thử lại và lùi dần",
+    "nguon": "Queues & Background Jobs · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/background-jobs/learn?lessonSlug=job-2-2-doc",
+    "ten": "2.2 — Thông điệp độc và xử lý job chết",
+    "nguon": "Queues & Background Jobs · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/background-jobs/learn?lessonSlug=job-5-2-rate-limit",
+    "ten": "5.2 — Hàng đợi giới hạn tần suất cho API bên thứ ba",
+    "nguon": "Queues & Background Jobs · Chương 5",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/background-jobs/learn?lessonSlug=job-3-2-idempotent",
+    "ten": "3.2 — Viết job idempotent",
+    "nguon": "Queues & Background Jobs · Chương 3",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 720,
+   "batBuoc": true,
+   "lamDuoc": "Nối được hai hệ thống hay lỗi mà không mất, không trùng dữ liệu.",
+   "canTruoc": [
+    "3 · Ở chỗ khách › Kiểm dữ liệu có thật trong hệ thống nguồn"
+   ]
+  }
+ },
+ "3 · Ở chỗ khách › n8n: luồng tự động người nghiệp vụ đọc được": {
+  "body": "**Thời lượng:** khoảng 5 giờ kể cả thực hành, tức 0,5 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** bỏ qua lúc này, quay lại sau khi đã nộp đơn.\n\n**Vì sao cần:** Nhiều việc nối ba ứng dụng không cần viết dịch vụ riêng. Tin Vietmap xếp n8n vào phần lợi thế.\n\n### Ý chính\n\n- Dùng cho việc nối và thông báo, không nhét luật nghiệp vụ phức tạp vào đó\n- Có nhánh lỗi và người nhận cảnh báo\n- Xuất luồng ra tệp, cất vào Git\n- Bước ghi phải chờ người duyệt\n\n### Lỗi hay gặp\n\n- Luồng 60 nút không ai dám sửa\n- Khoá thật nằm trong luồng rồi chụp màn hình gửi đi\n\n### Làm ngay\n\nDựng luồng: phiếu mới tới, gọi trợ lý của bạn, chờ người duyệt trong tin nhắn, ghi kết quả.\n\n**Đạt khi:** Tắt trợ lý đi thì luồng báo lỗi cho người trực, phiếu không mất.\n\n### Tự kiểm tra\n\n1. Khi nào nên chuyển luồng này thành code?\n2. Ai sửa được luồng khi bạn nghỉ phép?",
+  "lessons": [
+   {
+    "href": "/courses/background-jobs/learn?lessonSlug=job-6-4-saga",
+    "ten": "6.4 — Quy trình nghiệp vụ nhiều bước (saga)",
+    "nguon": "Queues & Background Jobs · Chương 6",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/background-jobs/learn?lessonSlug=job-4-2-lap-lich",
+    "ten": "4.2 — Job lặp lại và job scheduler",
+    "nguon": "Queues & Background Jobs · Chương 4",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 300,
+   "batBuoc": false,
+   "lamDuoc": "Dựng được luồng tự động có duyệt và có nhánh lỗi.",
+   "canTruoc": [
+    "3 · Ở chỗ khách › Tích hợp hệ thống cũ: webhook, chống trùng, thử lại"
+   ]
+  }
+ },
+ "3 · Ở chỗ khách › ERP: đọc và ghi Odoo qua API": {
+  "body": "**Thời lượng:** khoảng 6 giờ kể cả thực hành, tức 0,6 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** bỏ qua lúc này, quay lại sau khi đã nộp đơn.\n\n**Vì sao cần:** Kế toán, kho và nhân sự của khách sống trong ERP. Biết một hệ thì đọc hệ khác nhanh hơn nhiều.\n\n### Ý chính\n\n- Hiểu chứng từ đi từ đơn hàng tới hoá đơn tới sổ cái\n- Dùng API chính thức, không ghi thẳng vào cơ sở dữ liệu của ERP\n- Tài khoản riêng cho tích hợp, quyền hẹp\n- Thử trên bản sao trước\n- Odoo 19 có API JSON-2, đọc đúng tài liệu theo bản khách đang chạy\n\n### Lỗi hay gặp\n\n- Ghi thẳng vào bảng của ERP làm lệch sổ\n\n### Làm ngay\n\nChạy Odoo bản cộng đồng trên máy, tạo 20 đơn hàng, đọc chúng bằng API và ghi một ghi chú vào đơn.\n\n**Đạt khi:** Script đọc đủ 20 đơn và ghi chú hiện đúng trong giao diện Odoo.\n\n### Tự kiểm tra\n\n1. Vì sao không ghi thẳng vào bảng?\n2. Khách nâng bản ERP thì tích hợp của bạn hỏng ở đâu trước?",
+  "lessons": [
+   {
+    "href": "/courses/ism302-enterprise-resource-planning/learn?lessonSlug=ism302-1-1-erp-la-gi",
+    "ten": "1.1 — ERP là gì? Từ MRP đến ERP",
+    "nguon": "Enterprise Resource Planning · Chương 1",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "ISM302"
+   },
+   {
+    "href": "/courses/ism302-enterprise-resource-planning/learn?lessonSlug=ism302-7-1-implementation",
+    "ten": "7.1 — Triển khai ERP",
+    "nguon": "Enterprise Resource Planning · Chương 7",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "ISM302"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 360,
+   "batBuoc": false,
+   "lamDuoc": "Đọc và ghi được dữ liệu ERP qua đường chính thức.",
+   "canTruoc": [
+    "3 · Ở chỗ khách › Tích hợp hệ thống cũ: webhook, chống trùng, thử lại"
+   ]
+  }
+ },
+ "3 · Ở chỗ khách › Triển khai trong môi trường của khách": {
+  "body": "**Thời lượng:** khoảng 10 giờ kể cả thực hành, tức 1 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** bỏ qua lúc này, quay lại sau khi đã nộp đơn.\n\n**Vì sao cần:** Máy chủ của khách có tường lửa, không ra Internet tự do, và người giữ khoá là người khác. Kịch bản quen thuộc trên máy bạn không áp dụng được.\n\n### Ý chính\n\n- Hỏi trước: chạy ở đâu, ai cấp quyền, dữ liệu có được ra ngoài không\n- Đóng gói một lần, cấu hình theo môi trường\n- Đăng nhập một lần qua hệ thống của khách\n- Bí mật do khách giữ, xoay được\n- Danh sách địa chỉ cần mở, xin trước hai tuần\n- Quay lui đã diễn tập\n\n### Lỗi hay gặp\n\n- Tới ngày cài mới biết máy chủ không gọi được API của LLM\n- Dùng tài khoản cá nhân của mình để chạy hệ thống của khách\n\n### Làm ngay\n\nCài dự án lên một máy ảo chỉ mở hai cổng và chặn mọi đường ra trừ một địa chỉ. Viết danh sách những gì phải xin.\n\n**Đạt khi:** Người khác cài lại được từ tài liệu của bạn trong một giờ, và quay lui đã chạy thử.\n\n### Tự kiểm tra\n\n1. Khách cấm dữ liệu rời khỏi mạng nội bộ thì thiết kế đổi ra sao?\n2. Khoá hết hạn thì ai biết trước?\n\n> **Đang soạn trên web:** Forward Deployed Engineer. Trong lúc chờ, học bằng các bài và nguồn gắn kèm bước này.",
+  "lessons": [
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-16-2-compose-dev-prod",
+    "ten": "16.2 — Compose cho dev và cho prod",
+    "nguon": "Docker · Chương 16",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/deploy-vps/learn?lessonSlug=deploy-4-5-xoay-bi-mat",
+    "ten": "4.5 — Xoay một bí mật mà không đá văng toàn bộ người dùng",
+    "nguon": "Deploy lên VPS · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/deploy-vps/learn?lessonSlug=deploy-12-3-cong-mo-ra-internet",
+    "ten": "12.3 — Chỉ mở đúng cổng: ss, ufw, và cách Docker đi vòng qua tường lửa của bạn",
+    "nguon": "Deploy lên VPS · Chương 12",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/deploy-vps/learn?lessonSlug=deploy-14-1-staging-preview",
+    "ten": "14.1 — Dev, staging và production: một ảnh, nhiều cấu hình, và cờ tính năng",
+    "nguon": "Deploy lên VPS · Chương 14",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/authentication/learn?lessonSlug=auth-8-1-oauth-la-gi",
+    "ten": "8.1 — OAuth dùng để làm gì, và ba thứ nó bị lẫn với",
+    "nguon": "Authentication · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-7-1-env",
+    "ten": "7.1 — Bí mật sống ở đâu, và không được ở đâu",
+    "nguon": "Web Security · Chương 7",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 600,
+   "batBuoc": true,
+   "lamDuoc": "Triển khai được trong mạng hạn chế, có danh sách xin quyền và quay lui.",
+   "canTruoc": [
+    "3 · Ở chỗ khách › Tích hợp hệ thống cũ: webhook, chống trùng, thử lại"
+   ]
+  }
+ },
+ "3 · Ở chỗ khách › Giám sát, log và runbook": {
+  "body": "**Thời lượng:** khoảng 7 giờ kể cả thực hành, tức 0,7 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 2 giờ. Log có mã yêu cầu, một phép kiểm từ bên ngoài và runbook một trang.\n\n**Vì sao cần:** Khách gọi: \"sáng nay nó không chạy\". Có log và số đo thì bạn trả lời trong năm phút. Không có thì bạn ngồi đoán cả buổi.\n\n### Ý chính\n\n- Log dạng JSON, mỗi yêu cầu một mã đi xuyên mọi dịch vụ\n- Không ghi mật khẩu và dữ liệu cá nhân\n- Bốn số nền: lượt gọi, tỉ lệ lỗi, độ trễ, độ đầy của tài nguyên\n- Kiểm từ bên ngoài, chỗ người dùng đứng\n- Runbook: dấu hiệu, lệnh kiểm, cách xử lý, gọi ai\n- Bước này theo dõi máy và dịch vụ; bước sau đo độ đúng của AI\n\n### Lỗi hay gặp\n\n- Log đầy đĩa vì không xoay\n- Runbook viết xong chưa ai chạy thử\n\n### Làm ngay\n\nThêm log có mã yêu cầu, trang sức khoẻ và một phép kiểm mỗi phút từ bên ngoài. Viết runbook cho ba ca: dịch vụ chết, đĩa đầy, LLM không trả lời.\n\n**Đạt khi:** Một người chưa biết hệ thống theo runbook xử lý được cả ba ca trong 15 phút.\n\n### Tự kiểm tra\n\n1. Từ một phiếu bị lỗi, bạn tìm ra dòng log của nó trong bao lâu?\n2. Cảnh báo nào của bạn không kèm việc phải làm?",
+  "lessons": [
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-1-2-cai-gi-thuoc-ve",
+    "ten": "1.2 — Cái gì thuộc về một dòng log, và cái gì không",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-3-1-id-di-den-hu-vo",
+    "ten": "3.1 — Cái id chẳng đi tới đâu",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-8-5-kiem-tu-ben-ngoai",
+    "ten": "8.5 — Kiểm từ bên ngoài, chỗ người dùng đứng",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-9-1-loi-hua-danh-thuc",
+    "ten": "9.1 — Một cảnh báo là lời hứa sẽ đánh thức ai đó",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/deploy-vps/learn?lessonSlug=deploy-9-3-log",
+    "ten": "9.3 — Log TRẢ LỜI ĐƯỢC câu hỏi",
+    "nguon": "Deploy lên VPS · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/authentication/learn?lessonSlug=auth-11-5-giam-sat",
+    "ten": "11.5 — Sáu tín hiệu, và cuốn runbook cho lúc một cái nổ",
+    "nguon": "Authentication · Chương 11",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 420,
+   "batBuoc": true,
+   "lamDuoc": "Tìm được nguyên nhân từ log và có runbook người khác làm theo được.",
+   "canTruoc": [
+    "3 · Ở chỗ khách › Tích hợp hệ thống cũ: webhook, chống trùng, thử lại"
+   ]
+  }
+ },
+ "3 · Ở chỗ khách › Đo hằng tuần và cảnh báo đúng chỗ": {
+  "body": "**Thời lượng:** khoảng 6 giờ kể cả thực hành, tức 0,6 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 4 giờ. Bảng số hằng tuần và ba cảnh báo.\n\n**Vì sao cần:** Dữ liệu của khách đổi theo mùa, nên hệ AI tốt hôm nay có thể sai dần mà không ai thấy lỗi nào.\n\n### Ý chính\n\n- Bốn nhóm số: có dùng không, đúng không, nhanh không, tốn bao nhiêu\n- Mỗi tuần lấy ngẫu nhiên một mẫu cho người chấm lại\n- Tỉ lệ người duyệt sửa hoặc từ chối là tín hiệu sớm\n- Cảnh báo phải kèm việc cần làm\n- Đề xuất chuyển giai đoạn bằng số, không bằng cảm giác\n\n### Lỗi hay gặp\n\n- Bảng 30 biểu đồ không ai mở\n- Chỉ báo khi máy chết, không báo khi AI sai nhiều hơn\n\n### Làm ngay\n\nDựng trang số đo tuần cho trợ lý phiếu và ba cảnh báo: tỉ lệ từ chối tăng, chi phí vượt trần, hàng chờ dài.\n\n**Đạt khi:** Bạn cố ý làm hỏng prompt và cảnh báo nổ trước khi người dùng phàn nàn.\n\n### Tự kiểm tra\n\n1. Số nào khiến bạn đề nghị khách DỪNG dự án?\n2. Người dùng ít đi vì hết việc hay vì hết tin?\n\n> **Đang soạn trên web:** Forward Deployed Engineer. Trong lúc chờ, học bằng các bài và nguồn gắn kèm bước này.",
+  "lessons": [
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-1-2-cai-gi-thuoc-ve",
+    "ten": "1.2 — Cái gì thuộc về một dòng log, và cái gì không",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-4-5-thu-thap-cai-gi",
+    "ten": "4.5 — Thật ra thì nên thu thập chỉ số nào",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-9-1-loi-hua-danh-thuc",
+    "ten": "9.1 — Một cảnh báo là lời hứa sẽ đánh thức ai đó",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-10-1-danh-cho-ai",
+    "ten": "10.1 — Cái bảng này dành cho ai?",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/log-tu-a-den-z/learn?lessonSlug=log-10-8-log-cau-truc",
+    "ten": "10.8 — Log JSON có cấu trúc: tên trường chung (ECS, OpenTelemetry), mỗi sự kiện một dòng, bẫy nhiều dòng",
+    "nguon": "Reading & Mastering Logs A–Z · Chương 10",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 360,
+   "batBuoc": true,
+   "lamDuoc": "Biết hệ thống có còn đúng và còn được dùng hay không, mỗi tuần.",
+   "canTruoc": [
+    "3 · Ở chỗ khách › Tích hợp hệ thống cũ: webhook, chống trùng, thử lại"
+   ]
+  }
+ },
+ "3 · Ở chỗ khách › Sự cố ở chỗ khách": {
+  "body": "**Thời lượng:** khoảng 5 giờ kể cả thực hành, tức 0,5 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 3 giờ. Một lần diễn tập và một biên bản.\n\n**Vì sao cần:** Khách nhớ cách bạn xử lý sự cố lâu hơn nhớ tính năng. Báo sớm, nói thật và có giờ hẹn là phần lớn của việc đó.\n\n### Ý chính\n\n- Giảm thiệt hại trước, tìm nguyên nhân sau\n- Báo trong 15 phút: chuyện gì, ai bị ảnh hưởng, đang làm gì, báo lại lúc nào\n- Ghi dòng thời gian ngay lúc đang làm\n- Sai dữ liệu nghiêm trọng hơn sập\n- Biên bản không đổ lỗi, có việc chặn tái diễn\n\n### Lỗi hay gặp\n\n- Im lặng tới khi sửa xong\n- Sửa thẳng dữ liệu của khách không ghi lại\n\n### Làm ngay\n\nNhờ bạn bè cài một lỗi vào hệ thống lúc bạn không biết. Xử lý, báo tin theo mẫu, viết biên bản một trang.\n\n**Đạt khi:** Tin báo đầu tiên đi trong 15 phút, và biên bản có ít nhất một việc chặn tái diễn đã làm xong.\n\n### Tự kiểm tra\n\n1. Bạn bấm nút dừng khẩn ở phút thứ mấy, dựa vào đâu?\n2. Khách cần biết gì mà bạn định giấu?",
+  "lessons": [
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-11-1-nam-phut-dau",
+    "ten": "11.1 — Năm phút đầu tiên",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/deploy-vps/learn?lessonSlug=deploy-11-1-nam-phut-dau",
+    "ten": "11.1 — Năm phút đầu tiên",
+    "nguon": "Deploy lên VPS · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-11-3-postmortem-nho",
+    "ten": "11.3 — Postmortem nhỏ: dòng thời gian, 5 Whys, hành động, không đổ lỗi",
+    "nguon": "Debugging Methodically · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-5-4-postmortem",
+    "ten": "5.4 — Báo cáo sau sự cố (postmortem)",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-4-4-bao-su-co",
+    "ten": "4.4 — Báo sự cố và cập nhật tiếp theo",
+    "nguon": "Technical English at Work · Chương 4",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 300,
+   "batBuoc": true,
+   "lamDuoc": "Xử lý và báo tin một sự cố theo cách khách còn tin mình.",
+   "canTruoc": [
+    "3 · Ở chỗ khách › Đo hằng tuần và cảnh báo đúng chỗ"
+   ]
+  }
+ },
+ "3 · Ở chỗ khách › Dữ liệu cá nhân và hợp đồng ở Việt Nam": {
+  "body": "**Thời lượng:** khoảng 4 giờ kể cả thực hành. **Đường ngắn:** 1,5 giờ. Nắm luật nào đang hiệu lực và ba câu phải hỏi khách.\n\n**Vì sao cần:** Phiếu khiếu nại có tên, số điện thoại và địa chỉ. Gửi chúng cho một dịch vụ AI là một việc luật có quy định.\n\n### Ý chính\n\n- Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 có hiệu lực từ 01/01/2026; đọc bản gốc và văn bản hướng dẫn đang hiệu lực\n- Chỉ lấy dữ liệu cần cho việc, che phần không cần trước khi gửi model\n- Hỏi: mục đích gì, lưu ở đâu, xoá khi nào\n- Hợp đồng ghi ai sở hữu code, dữ liệu, prompt và ai chịu khi AI sai\n- Không tự diễn giải luật, việc khó hỏi pháp chế\n\n### Lỗi hay gặp\n\n- Dán dữ liệu khách vào tài khoản AI cá nhân\n- Làm trước, xin phép sau\n\n### Làm ngay\n\nVẽ đường đi của số điện thoại khách trong dự án của bạn, từ phiếu tới log. Chỗ nào không cần thì che hoặc bỏ.\n\n**Đạt khi:** Sơ đồ có đủ nơi lưu và thời hạn, và log không còn số điện thoại nào.\n\n### Tự kiểm tra\n\n1. Khách hàng cuối đòi xoá dữ liệu thì bạn xoá ở những đâu?\n2. Điều khoản nào bạn phải hỏi trước khi gọi API ở nước ngoài?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-10-2-isms",
+    "ten": "10.2 — ISMS và ISO 27001 cho nhân viên: phân loại tài liệu, bàn làm việc sạch, báo cáo sự cố",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-10-3-du-lieu-khach",
+    "ten": "10.3 — Dữ liệu và mã của khách: không mang ra, không repo cá nhân, không AI công cộng",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/log-tu-a-den-z/learn?lessonSlug=log-16-3-khong-log-bi-mat",
+    "ten": "Không bao giờ ghi bí mật hay dữ liệu cá nhân: token, mật khẩu, thẻ, số CCCD — che và lọc",
+    "nguon": "Reading & Mastering Logs A–Z · Chương 16",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-7-3-pii",
+    "ten": "7.3 — Dữ liệu cá nhân trong báo cáo lỗi, và kho này làm gì với nó",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-7-4-du-lieu-nguoi-dung",
+    "ten": "7.4 — Xử lý dữ liệu người dùng và quyền riêng tư",
+    "nguon": "Building AI Apps with LLMs · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/privacy-data-law/learn?lessonSlug=pdl-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — Quyền riêng tư là gì, luật bảo vệ dữ liệu ra đời thế nào, và những bê bối, khoản phạt đã định hình nó",
+    "nguon": "Privacy & Data Protection Law · Mục 0",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 240,
+   "batBuoc": true,
+   "lamDuoc": "Biết dữ liệu cá nhân đi đâu trong hệ thống và phải hỏi gì trước khi làm."
+  }
+ },
+ "3 · Ở chỗ khách › Demo, cập nhật tuần và báo tin xấu": {
+  "body": "**Thời lượng:** khoảng 4 giờ kể cả thực hành. **Đường ngắn:** 2 giờ. Mẫu cập nhật tuần và một buổi demo.\n\n**Vì sao cần:** 175 trong 185 tin FDE của một khảo sát tháng 10/2026 nhắc tới làm việc trực tiếp với khách. Viết và nói rõ là phần việc chính.\n\n### Ý chính\n\n- Cập nhật tuần năm dòng: đã xong, số đo, vướng gì, cần ai quyết, tuần tới\n- Demo bằng dữ liệu của họ, theo việc của họ\n- Tin xấu nói sớm, kèm ảnh hưởng và lựa chọn\n- Nói không bằng lựa chọn khác\n- Chốt bằng văn bản sau mỗi cuộc họp\n\n### Lỗi hay gặp\n\n- Demo trên dữ liệu đẹp tự bịa\n- \"Sắp xong rồi\" ba tuần liền\n\n### Làm ngay\n\nDemo dự án 10 phút cho một người ngoài ngành, ghi âm. Viết bản cập nhật tuần có một tin xấu thật.\n\n**Đạt khi:** Người nghe nói lại được bạn giải quyết việc gì, và bản cập nhật đọc xong dưới một phút.\n\n### Tự kiểm tra\n\n1. Chỗ nào người nghe ngừng nhìn màn hình?\n2. Tin xấu của bạn có kèm lựa chọn nào không?\n\n> **Đang soạn trên web:** Forward Deployed Engineer. Trong lúc chờ, học bằng các bài và nguồn gắn kèm bước này.",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-7-4-khach-hang",
+    "ten": "7.4 — Nói chuyện với khách hàng và các bên liên quan",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-6-3-bao-cao",
+    "ten": "6.3 — Báo cáo tiến độ và rủi ro",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-7-4-demo-review-giang-vien",
+    "ten": "7.4 — Demo & review với GV: chuẩn bị, kịch bản, ghi nhận góp ý thành thẻ",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-6-2-demo",
+    "ten": "6.2 — Demo cho khách: kịch bản, lời dẫn, xử lý câu hỏi",
+    "nguon": "Technical English at Work · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-4-3-bao-tre",
+    "ten": "4.3 — Báo trễ hạn: lý do, ảnh hưởng, kế hoạch mới, cần hỗ trợ gì",
+    "nguon": "Technical English at Work · Chương 4",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 240,
+   "batBuoc": true,
+   "lamDuoc": "Demo, báo tiến độ và báo tin xấu mà khách vẫn tin."
+  }
+ },
+ "3 · Ở chỗ khách › Bàn giao và playbook": {
+  "body": "**Thời lượng:** khoảng 5 giờ kể cả thực hành, tức 0,5 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 3 giờ. Hướng dẫn dùng, runbook và danh sách phần dùng lại.\n\n**Vì sao cần:** Bạn rời đi mà hệ thống dừng lại thì dự án chưa xong. Playbook còn giúp khách sau nhanh gấp đôi.\n\n### Ý chính\n\n- Hướng dẫn cho người dùng khác tài liệu cho người vận hành\n- Runbook: dấu hiệu, việc làm, gọi ai\n- Chuyển quyền sở hữu: tài khoản, khoá, tên miền, hoá đơn\n- Đo xem người dùng còn dùng sau bốn tuần không\n- Ghi phần nào dùng lại được cho khách sau và phần nào cần báo đội sản phẩm\n\n### Lỗi hay gặp\n\n- Bàn giao bằng một buổi họp và một tệp nén\n- Vẫn giữ quyền quản trị sau khi đã xong\n\n### Làm ngay\n\nViết trọn bộ bàn giao cho dự án của bạn, đưa cho một người chưa từng thấy nó làm ba việc: dùng, tắt, khôi phục.\n\n**Đạt khi:** Người đó làm được cả ba mà không hỏi bạn.\n\n### Tự kiểm tra\n\n1. Câu hỏi nào người nhận hỏi mà tài liệu chưa có?\n2. Phần nào của dự án này đem sang khách khác được ngay?\n\n> **Đang soạn trên web:** Forward Deployed Engineer. Trong lúc chờ, học bằng các bài và nguồn gắn kèm bước này.",
+  "lessons": [
+   {
+    "href": "/courses/deploy-vps/learn?lessonSlug=deploy-15-4-ra-mat-tuan-dau",
+    "ten": "15.4 — Ra mắt và tuần đầu: runbook một trang và tám sự cố kinh điển, dựng lại thật",
+    "nguon": "Deploy lên VPS · Chương 15",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-10-4-release-deploy",
+    "ten": "10.4 — Release: phiên bản, changelog, Software Package, deploy demo",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 10",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/authentication/learn?lessonSlug=auth-11-5-giam-sat",
+    "ten": "11.5 — Sáu tín hiệu, và cuốn runbook cho lúc một cái nổ",
+    "nguon": "Authentication · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-11-1-bug-report",
+    "ten": "11.1 — Bug report người khác làm được ngay",
+    "nguon": "Debugging Methodically · Chương 11",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 300,
+   "batBuoc": true,
+   "lamDuoc": "Bàn giao được để người khác dùng, tắt và khôi phục không cần bạn.",
+   "canTruoc": [
+    "3 · Ở chỗ khách › Sự cố ở chỗ khách"
+   ]
+  }
+ },
+ "3 · Ở chỗ khách › Kiểm tra chặng: Ở chỗ khách": {
+  "body": "**Thời lượng:** khoảng 1,5 giờ kể cả thực hành. **Đường ngắn:** 1 giờ. Một lần đóng vai và một trang phạm vi.\n\n**Vì sao cần:** Phần này không chấm code. Nó chấm cách bạn hỏi, chốt và nói thật.\n\n### Ý chính\n\n- Nhờ bạn bè hoặc CuongMini đóng vai trưởng phòng vận hành khó tính trong 25 phút\n- Đề mơ hồ: \"giao hàng dạo này kém quá, làm AI đi\"\n- Sau đó viết phạm vi một trang trong 40 phút\n- Người đóng vai chấm theo năm câu hỏi ở phần tự kiểm\n\n### Làm ngay\n\nĐóng vai, ghi âm, viết phạm vi, rồi nghe lại và đánh dấu mỗi chỗ bạn nói nhiều hơn khách.\n\n**Đạt khi:** Phạm vi có số hiện tại, lát cắt đầu, tiêu chí xong và phần không làm; khách nói hơn một nửa thời gian.\n\n### Tự kiểm tra\n\n1. Bạn hỏi mấy câu trước khi đề xuất?\n2. Khách có nói con số nào mà bạn bỏ qua không?\n3. Bạn đã hỏi ai quyết định và ai trả tiền chưa?\n4. Phần không làm có được nói ra thành lời không?\n5. Bạn hẹn việc tiếp theo vào ngày nào?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-11-5-lab",
+    "ten": "11.5 — Lab: đóng vai họp review với khách Nhật và demo với khách Mỹ",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-4-7-review-cheo-yeu-cau",
+    "ten": "4.7 — Review chéo yêu cầu: Dev hỏi \"làm được không\", QA hỏi \"kiểm được không\"",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 4",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 90,
+   "batBuoc": true,
+   "lamDuoc": "Biết mình hỏi, chốt phạm vi và nói không tốt tới đâu."
+  }
+ },
+ "3 · Ở chỗ khách › Dự án chặng 3: chạy thử trọn vòng ở khách giả lập": {
+  "body": "**Thời lượng:** khoảng 25 giờ kể cả thực hành, tức 2,5 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 15 giờ. Một quy trình, hai tuần chạy thử, một lần sự cố.\n\n**Vì sao cần:** Chặng hai chứng minh bạn xây được. Chặng này chứng minh bạn đưa được nó vào công việc của người khác.\n\n### Ý chính\n\n- Dùng trợ lý phiếu ở chặng hai, nối với ERP giả hay lỗi\n- Một người đóng vai khách từ đầu tới cuối và đổi ý một lần giữa chừng\n- Chạy thử hai tuần có số đo hằng tuần\n- Có một sự cố diễn tập\n- Kết thúc bằng bàn giao và một buổi trình bày\n\n### Lỗi hay gặp\n\n- Bỏ qua khảo sát vì \"mình biết rồi\"\n- Đổi ý giữa chừng thì làm luôn, không ghi thay đổi\n\n### Làm ngay\n\nĐi đủ vòng: biên bản khảo sát, phạm vi, tích hợp, chạy thử, số đo, sự cố, bàn giao. Mỗi mốc một tài liệu không quá một trang.\n\n**Đạt khi:** Người đóng vai khách ký nhận bàn giao, và báo cáo cuối so được trước, sau bằng bốn con số.\n\n### Sản phẩm nộp\n\n- Hồ sơ chạy thử: phạm vi, số đo từng tuần, biên bản sự cố, bộ bàn giao\n- Hệ thống đang chạy có nối ERP giả\n- Bản trình bày 10 phút cho người quyết định\n\n### Xong chặng này bạn tự làm được\n\n- Tự vào một chỗ lạ, hỏi ra bài toán và chốt phạm vi\n- Tự nối hệ thống cũ mà không mất dữ liệu\n- Tự xử lý sự cố, báo tin và bàn giao để người khác chạy tiếp\n\n### Tự kiểm tra\n\n1. Nếu làm lại, bạn cắt phần nào từ ngày đầu?\n2. Con số nào không đẹp mà bạn vẫn đưa vào báo cáo?\n\n> **Đang soạn trên web:** Forward Deployed Engineer. Trong lúc chờ, học bằng các bài và nguồn gắn kèm bước này.\n\n### Biết khi nào là đủ\n\nBạn kể được cả dự án trong 5 phút bằng số trước, số sau và một việc đã làm sai.",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-9-5-qa-cr",
+    "ten": "9.5 — Q&A list với khách và change request (CR)",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-9-6-uat-cong-khach-ct-work",
+    "ten": "9.6 — UAT với \"khách\" qua cổng khách CT Work",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 9",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/deploy-vps/learn?lessonSlug=deploy-15-4-ra-mat-tuan-dau",
+    "ten": "15.4 — Ra mắt và tuần đầu: runbook một trang và tám sự cố kinh điển, dựng lại thật",
+    "nguon": "Deploy lên VPS · Chương 15",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 1500,
+   "batBuoc": true,
+   "lamDuoc": "Đi trọn một dự án FDE, từ khảo sát tới bàn giao, có số đo.",
+   "canTruoc": [
+    "3 · Ở chỗ khách › Phân rã bài toán, chốt phạm vi, nói không",
+    "3 · Ở chỗ khách › Bàn giao và playbook",
+    "3 · Ở chỗ khách › Demo, cập nhật tuần và báo tin xấu"
+   ]
+  }
+ },
+ "4 · Xin việc › Làm lại với một khách thật nhỏ": {
+  "body": "**Thời lượng:** khoảng 15 giờ kể cả thực hành, tức 1,5 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 10 giờ. Một khách, một việc, bốn tuần. Bắt đầu tìm khách từ khi còn ở chặng hai.\n\n**Vì sao cần:** Tin Vietmap ghi: một sản phẩm có người dùng thật, kết quả đo được, không bắt buộc là công việc chính thức. Bước này là để có đúng dòng đó.\n\n### Ý chính\n\n- Tìm quanh mình: cửa hàng của người nhà, câu lạc bộ, trung tâm dạy thêm, phòng của trường\n- Chọn việc lặp lại mỗi ngày, sai cũng sửa được\n- Xin phép bằng văn bản khi có dữ liệu cá nhân\n- Hẹn bốn tuần và số đo ngay từ đầu\n- Không đụng tiền, y tế hay hồ sơ mật ở dự án đầu tay\n\n### Lỗi hay gặp\n\n- Đợi có ý tưởng lớn\n- Làm không công mãi, không có hạn dừng\n\n### Làm ngay\n\nLiệt kê 10 người, nhắn năm người, gặp hai, chọn một. Làm trọn vòng ở chặng ba với quy mô nhỏ nhất.\n\n**Đạt khi:** Có người ngoài bạn dùng hằng tuần, có số trước và sau, và họ đồng ý cho bạn kể lại.\n\n### Tự kiểm tra\n\n1. Ai trong mười người đó than phiền nhiều nhất về việc giấy tờ?\n2. Họ đồng ý cho nêu tên hay chỉ nêu ngành?\n\n> **Đang soạn trên web:** Forward Deployed Engineer. Trong lúc chờ, học bằng các bài và nguồn gắn kèm bước này.",
+  "lessons": [
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-4-1-khoi-goi-yeu-cau",
+    "ten": "4.1 — Khơi gợi yêu cầu: phỏng vấn \"khách\", Q&A list và bản ghi",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-7-4-khach-hang",
+    "ten": "7.4 — Nói chuyện với khách hàng và các bên liên quan",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-1-2-du-an-cv",
+    "ten": "1.2 — Viết dự án trong CV: vai trò, quyết định, sự cố, kết quả",
+    "nguon": "IT Interview Prep · Chương 1",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 900,
+   "batBuoc": true,
+   "lamDuoc": "Có một dự án với người dùng thật và kết quả đo được.",
+   "canTruoc": [
+    "3 · Ở chỗ khách › Dự án chặng 3: chạy thử trọn vòng ở khách giả lập"
+   ]
+  }
+ },
+ "4 · Xin việc › Viết case study có số đo": {
+  "body": "**Thời lượng:** khoảng 5 giờ kể cả thực hành, tức 0,5 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 4 giờ. Một bài cho dự án khách thật.\n\n**Vì sao cần:** Người tuyển đọc CV trong vài chục giây. Một trang case study trả lời được câu \"bạn đã làm gì cho ai\".\n\n### Ý chính\n\n- Năm phần: khách và vấn đề, số trước, bạn đã làm gì, số sau, điều sai và cách sửa\n- Một sơ đồ hệ thống, một ảnh màn hình đã che dữ liệu\n- Nói rõ cỡ mẫu và cách đo\n- Phần nào AI làm, phần nào bạn quyết định\n\n### Lỗi hay gặp\n\n- Viết \"tăng hiệu suất 300%\" từ ba lần thử\n- Lộ tên khách khi chưa được phép\n\n### Làm ngay\n\nViết case study cho dự án khách thật, dưới 600 chữ, đăng lên GitHub hoặc trang cá nhân.\n\n**Đạt khi:** Người lạ đọc hai phút và nói lại đúng vấn đề, việc bạn làm và kết quả.\n\n### Tự kiểm tra\n\n1. Con số nào người phỏng vấn sẽ hỏi vặn đầu tiên?\n2. Bạn có tệp gốc để chứng minh con số đó không?",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-1-2-du-an-cv",
+    "ten": "1.2 — Viết dự án trong CV: vai trò, quyết định, sự cố, kết quả",
+    "nguon": "IT Interview Prep · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-1-3-github",
+    "ten": "1.3 — GitHub và portfolio làm chỗ dựa cho CV: kho ghim, README, lịch sử sạch",
+    "nguon": "IT Interview Prep · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-12-2-bang-chung-nang-luc",
+    "ten": "12.2 — Biến dự án thành bằng chứng năng lực (CV, portfolio, phỏng vấn)",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 12",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-15-1-ho-so-github",
+    "ten": "15.1 — Hồ sơ GitHub như một CV: profile README, repo ghim & README dự án",
+    "nguon": "Git & GitHub · Chương 15",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 300,
+   "batBuoc": true,
+   "lamDuoc": "Có một trang case study người lạ đọc là hiểu và kiểm được.",
+   "canTruoc": [
+    "4 · Xin việc › Làm lại với một khách thật nhỏ"
+   ]
+  }
+ },
+ "4 · Xin việc › CV và hồ sơ bám theo tin tuyển": {
+  "body": "**Thời lượng:** khoảng 5 giờ kể cả thực hành, tức 0,5 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 4 giờ. Một bản tiếng Việt cho tin junior, một bản tiếng Anh.\n\n**Vì sao cần:** Cùng một người, CV viết theo tin FDE khác hẳn CV viết theo tin backend.\n\n### Ý chính\n\n- Mở đầu bằng dự án có người dùng thật\n- Mỗi yêu cầu trong tin có một bằng chứng bấm vào được\n- Dùng đúng từ của tin khi bạn thật sự làm được\n- Một trang\n- LinkedIn và GitHub nói cùng một câu chuyện\n\n### Lỗi hay gặp\n\n- Liệt kê 25 công nghệ\n- Ghi \"thành thạo Odoo\" sau một buổi cài thử\n\n### Làm ngay\n\nLấy bảng yêu cầu ở bước đầu tiên của lộ trình, điền bằng chứng mới, rồi viết CV từ bảng đó.\n\n**Đạt khi:** Ít nhất 80% yêu cầu bắt buộc của một tin junior có đường dẫn làm chứng.\n\n### Tự kiểm tra\n\n1. Dòng nào trong CV bạn không muốn bị hỏi?\n2. Ba giây đầu người đọc thấy gì?",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-1-1-cv",
+    "ten": "1.1 — CV kỹ thuật một trang được đọc tới cuối: cấu trúc, gạch đầu dòng, con số, ATS",
+    "nguon": "IT Interview Prep · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-1-4-linkedin",
+    "ten": "1.4 — LinkedIn cho sinh viên: hồ sơ recruiter tìm thấy, kết nối, và xin giới thiệu nội bộ",
+    "nguon": "IT Interview Prep · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-1-5-lab-cv",
+    "ten": "1.5 — Lab 1: viết CV, may đo thành ba bản, và kiểm thử trước khi gửi",
+    "nguon": "IT Interview Prep · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/cv",
+    "ten": "Trình tạo CV",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 300,
+   "batBuoc": true,
+   "lamDuoc": "Có CV một trang, yêu cầu nào của tin cũng có bằng chứng.",
+   "canTruoc": [
+    "4 · Xin việc › Viết case study có số đo"
+   ]
+  }
+ },
+ "4 · Xin việc › Tiếng Anh cho FDE: viết, demo, họp": {
+  "body": "**Thời lượng:** khoảng 20 giờ kể cả thực hành, tức 2 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** bỏ qua lúc này, quay lại sau khi đã nộp đơn.\n\n**Vì sao cần:** Tin Vietmap chỉ đòi tiếng Việt rõ ràng. Muốn làm cho công ty nước ngoài thì tiếng Anh nói là cửa đầu tiên.\n\n### Ý chính\n\n- Viết trước, nói sau: cập nhật tuần, email hỏi lại, biên bản\n- Demo 3 phút theo kịch bản rồi bỏ dần kịch bản\n- Mẫu câu xin nhắc lại, xác nhận, không đồng ý\n- Nghe nhiều giọng\n- 20 phút mỗi ngày đều hơn một buổi dài\n\n### Lỗi hay gặp\n\n- Đợi giỏi rồi mới nói\n- Dịch từng chữ từ tiếng Việt\n\n### Làm ngay\n\nGhi âm demo dự án bằng tiếng Anh 3 phút, mỗi tuần một lần trong sáu tuần, giữ lại cả sáu bản.\n\n**Đạt khi:** Bản thứ sáu nói trôi không nhìn giấy, và người nghe ghi lại đúng ba ý chính.\n\n### Tự kiểm tra\n\n1. Câu nào bạn phải chuẩn bị sẵn để kéo dài thời gian nghĩ?\n2. Từ nào bạn đọc sai mãi?",
+  "lessons": [
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-3-2-pr",
+    "ten": "3.2 — Mô tả pull request: tóm tắt, vì sao, đã kiểm thế nào, ảnh chụp, rủi ro",
+    "nguon": "Technical English at Work · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-4-2-hoi-lai",
+    "ten": "4.2 — Hỏi lại cho rõ yêu cầu",
+    "nguon": "Technical English at Work · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-6-2-demo",
+    "ten": "6.2 — Demo cho khách: kịch bản, lời dẫn, xử lý câu hỏi",
+    "nguon": "Technical English at Work · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-6-3-hop",
+    "ten": "6.3 — Họp: xin nhắc lại, xác nhận, không đồng ý lịch sự, chốt việc",
+    "nguon": "Technical English at Work · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-8-2-du-an",
+    "ten": "8.2 — Giải thích dự án bằng tiếng Anh: kiến trúc, vai trò của bạn, một vấn đề, kết quả",
+    "nguon": "IT Interview Prep · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/language",
+    "ten": "Khoá ngoại ngữ",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 1200,
+   "batBuoc": true,
+   "lamDuoc": "Demo và họp được bằng tiếng Anh về chính dự án của mình."
+  }
+ },
+ "4 · Xin việc › Case phân rã: trả lời một đề mơ hồ": {
+  "body": "**Thời lượng:** khoảng 8 giờ kể cả thực hành, tức 0,8 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 4 giờ. Bốn đề, mỗi đề 45 phút.\n\n**Vì sao cần:** Người phỏng vấn FDE hay đưa một đề mơ hồ và xem bạn hỏi gì trước khi vẽ. Đây đúng là việc bạn sẽ làm hằng ngày.\n\n### Ý chính\n\n- Hỏi mục tiêu, người dùng, số hiện tại, ràng buộc\n- Chẻ bài toán, chọn lát cắt đầu, nói vì sao\n- Dữ liệu cần gì, có chưa\n- Chỗ nào dùng AI, chỗ nào không\n- Đo thành công thế nào, hỏng thì sao\n- Tóm lại trong một phút\n\n### Lỗi hay gặp\n\n- Nhảy vào vẽ kiến trúc ở phút thứ hai\n- Không nêu điều mình giả định\n\n### Làm ngay\n\nLàm bốn đề: đối soát hoá đơn, chia tuyến giao hàng, sàng lọc hồ sơ, trả lời khách ngoài giờ. Ghi âm và tự chấm theo sáu ý trên.\n\n**Đạt khi:** Ở đề thứ tư bạn chạm đủ sáu ý trong 45 phút.\n\n### Tự kiểm tra\n\n1. Câu hỏi đầu tiên của bạn có làm đổi lời giải không?\n2. Đề nào bạn nên khuyên khách đừng dùng AI?\n\n> **Đang soạn trên web:** Forward Deployed Engineer. Trong lúc chờ, học bằng các bài và nguồn gắn kèm bước này.",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-7-3-system-design",
+    "ten": "7.3 — System design cho junior: kỳ vọng thật, khung bốn bước, dịch vụ rút gọn link, và vẽ lại chính dự án của bạn",
+    "nguon": "IT Interview Prep · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-0-2-yeu-cau",
+    "ten": "0.2 — Từ ý tưởng mơ hồ tới yêu cầu: chức năng, phi chức năng, SLO",
+    "nguon": "System Design in Practice · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-1-1-uoc-luong",
+    "ten": "1.1 — Ước lượng nhanh bằng số đo thật",
+    "nguon": "System Design in Practice · Chương 1",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 480,
+   "batBuoc": true,
+   "lamDuoc": "Trả lời được đề mở bằng câu hỏi, phạm vi và cách đo.",
+   "canTruoc": [
+    "3 · Ở chỗ khách › Phân rã bài toán, chốt phạm vi, nói không"
+   ]
+  }
+ },
+ "4 · Xin việc › Bài làm ở nhà và code trực tiếp": {
+  "body": "**Thời lượng:** khoảng 10 giờ kể cả thực hành, tức 1 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 6 giờ. Hai bài làm ở nhà nhỏ, mười bài SQL và Python có giờ.\n\n**Vì sao cần:** Bài thử FDE thường là một tệp dữ liệu xấu và một yêu cầu mơ hồ, ít khi là thuật toán khó.\n\n### Ý chính\n\n- Đọc đề, hỏi lại, ghi giả định vào README\n- Chạy được bằng một lệnh\n- Có test cho phần dễ sai\n- Nói rõ phần nào dùng AI và bạn đã kiểm thế nào\n- Code trực tiếp: nói thành tiếng, chạy sớm, kiểm ca biên\n\n### Lỗi hay gặp\n\n- Nộp thêm năm tính năng không ai xin\n- Im lặng 10 phút khi code trực tiếp\n\n### Làm ngay\n\nLàm một bài 4 giờ: từ CSV khiếu nại tới API phân loại có evals. Rồi luyện mười bài SQL và Python, mỗi bài 25 phút.\n\n**Đạt khi:** Người khác chạy bài của bạn bằng một lệnh, và bạn giải đúng ít nhất 7 trong 10 bài có giờ.\n\n### Tự kiểm tra\n\n1. README của bạn có nói điều gì chưa làm không?\n2. Bạn sẽ bảo vệ dòng code AI viết thế nào?",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-7-4-take-home",
+    "ten": "7.4 — Dự án làm ở nhà: phạm vi, chất lượng, trình bày, dùng AI trung thực, và chạy kho mã của người lạ an toàn",
+    "nguon": "IT Interview Prep · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-7-2-live-coding",
+    "ten": "7.2 — Code trực tiếp và lập trình cặp: nghĩ thành tiếng, nhận gợi ý, tự test bằng tay",
+    "nguon": "IT Interview Prep · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-4-2-sql",
+    "ten": "4.2 — Câu hỏi cơ sở dữ liệu và SQL: chỉ mục, join, giao dịch, đồng thời, migration",
+    "nguon": "IT Interview Prep · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-7-1-coding",
+    "ten": "7.1 — Vòng coding trong một bài: khung giải, Big-O, và tám mẫu bài có lời giải bằng JavaScript và Java",
+    "nguon": "IT Interview Prep · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/postgresql-practice",
+    "ten": "Luyện PostgreSQL",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 600,
+   "batBuoc": true,
+   "lamDuoc": "Nộp được bài làm ở nhà gọn, chạy được và tự bảo vệ được."
+  }
+ },
+ "4 · Xin việc › Kể chuyện STAR về khách và sự cố": {
+  "body": "**Thời lượng:** khoảng 4 giờ kể cả thực hành. **Đường ngắn:** 2 giờ. Bốn câu chuyện, mỗi câu 90 giây.\n\n**Vì sao cần:** Họ sẽ hỏi lúc khách đổi ý, lúc bạn sai, lúc bạn nói không. Chặng ba đã cho bạn chuyện thật để kể.\n\n### Ý chính\n\n- Tình huống, việc của bạn, hành động, kết quả có số\n- Nói \"em đã làm\", không nói \"nhóm em\"\n- Có một chuyện thất bại thật\n- Kèm một câu bài học\n\n### Lỗi hay gặp\n\n- Chuyện không có kết quả\n- Đổ lỗi cho khách\n\n### Làm ngay\n\nViết và ghi âm bốn chuyện: khách đổi yêu cầu, sự cố, nói không, làm việc với người khó. Mỗi chuyện 90 giây.\n\n**Đạt khi:** Người nghe nói lại được bạn đã quyết định gì và kết quả ra sao.\n\n### Tự kiểm tra\n\n1. Chuyện nào của bạn thiếu con số?\n2. Nếu họ hỏi \"sao không làm khác đi\", bạn trả lời gì?",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-2-2-star",
+    "ten": "2.2 — Câu chuyện STAR từ dự án của bạn: cấu trúc, \"em\" chứ không phải \"nhóm\", và con số",
+    "nguon": "IT Interview Prep · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-2-3-su-co",
+    "ten": "2.3 — Kể về thất bại và sự cố: nhận trách nhiệm, sửa, phòng lại, không đổ lỗi",
+    "nguon": "IT Interview Prep · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-3-1-nhom",
+    "ten": "3.1 — Câu hỏi về làm nhóm và xung đột: bất đồng đúng cách, cam kết, và giữ quan hệ",
+    "nguon": "IT Interview Prep · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-3-2-ap-luc",
+    "ten": "3.2 — Áp lực, hạn chót và sai lầm: chọn ưu tiên, báo sớm, và đừng làm tình hình tệ thêm",
+    "nguon": "IT Interview Prep · Chương 3",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 240,
+   "batBuoc": true,
+   "lamDuoc": "Có bốn câu chuyện thật, ngắn và có số.",
+   "canTruoc": [
+    "4 · Xin việc › Làm lại với một khách thật nhỏ"
+   ]
+  }
+ },
+ "4 · Xin việc › Nộp đơn: FDE và những việc lân cận": {
+  "body": "**Thời lượng:** khoảng 4 giờ kể cả thực hành. **Đường ngắn:** 3 giờ. Danh sách 20 nơi, nộp 10 đơn.\n\n**Vì sao cần:** Tin ghi đúng chữ FDE cho người mới ở Việt Nam còn ít. Nhiều việc khác tên nhưng cùng nội dung, vào được là học được nghề.\n\n### Ý chính\n\n- Tìm cả: AI engineer, automation engineer, solution engineer, implementation engineer, kỹ sư triển khai\n- Đọc phần mô tả việc, không chỉ đọc tên\n- Thư ngắn: một câu về họ, một dự án, một con số\n- Theo dõi ngày nộp và hẹn hỏi lại\n- Thực tập và OJT ở đội làm AI nội bộ cũng tính\n\n### Lỗi hay gặp\n\n- Chỉ nộp tin có chữ FDE\n- Gửi một CV cho 50 nơi\n\n### Làm ngay\n\nLập bảng 20 nơi, chấm độ khớp với bảng bằng chứng của bạn, nộp 10 nơi khớp nhất, mỗi nơi một thư riêng.\n\n**Đạt khi:** Mười đơn đã gửi, có ngày hỏi lại, và bạn biết mỗi nơi cần gì mình còn thiếu.\n\n### Tự kiểm tra\n\n1. Tin nào lặp lại yêu cầu bạn chưa có?\n2. Sau 10 đơn không ai gọi, bạn sửa CV, sửa dự án hay sửa danh sách?",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-0-1-tim-viec",
+    "ten": "0.1 — Tìm việc ở đâu, đọc tin tuyển dụng thế nào, và nhận ra tin lừa đảo",
+    "nguon": "IT Interview Prep · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-0-3-lab-bang-ung-tuyen",
+    "ten": "0.3 — Lab 0: dựng bảng điều khiển tìm việc (bảng theo dõi, ma trận kỹ năng, lịch)",
+    "nguon": "IT Interview Prep · Mục 0",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-9-2-sau-phong-van",
+    "ten": "9.2 — Sau phỏng vấn: email cảm ơn, hỏi tiếp, xin góp ý, và đối diện lời từ chối",
+    "nguon": "IT Interview Prep · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-9-3-offer",
+    "ten": "9.3 — Đọc và thương lượng offer: trợ cấp vs lương, gross vs net, thử việc, hợp đồng, NDA",
+    "nguon": "IT Interview Prep · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/interview",
+    "ten": "Luyện phỏng vấn",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 240,
+   "batBuoc": true,
+   "lamDuoc": "Nộp được 10 đơn có chọn lọc và biết mình còn thiếu gì.",
+   "canTruoc": [
+    "4 · Xin việc › CV và hồ sơ bám theo tin tuyển"
+   ]
+  }
+ },
+ "4 · Xin việc › Kiểm tra chặng: phỏng vấn thử FDE": {
+  "body": "**Thời lượng:** khoảng 2 giờ kể cả thực hành. **Đường ngắn:** 1,5 giờ. Một buổi đủ ba phần, 90 phút.\n\n**Vì sao cần:** Lần đầu trả lời nên là với người quen, không phải với công ty bạn muốn vào nhất.\n\n### Ý chính\n\n- Ba phần: case phân rã 40 phút, hỏi sâu dự án 25 phút, hành vi 15 phút\n- Người hỏi cầm tin tuyển thật\n- Chấm bốn mục: hỏi đúng, kỹ thuật, nói rõ, trung thực với số\n\n### Làm ngay\n\nNhờ một người đã đi làm, hoặc CuongMini, phỏng vấn theo ba phần. Ghi âm, tự chấm trước rồi mới nghe họ chấm.\n\n**Đạt khi:** Cả bốn mục đạt từ mức \"khá\" theo người hỏi, và có ba việc sửa trong tuần.\n\n### Tự kiểm tra\n\n1. Bạn trả lời quá dài ở câu nào?\n2. Câu nào bạn nên nói \"em chưa biết\" mà lại vòng vo?",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-9-1-phong-van-thu",
+    "ten": "9.1 — Phỏng vấn thử: kịch bản backend/DevOps 45 phút, phiếu chấm, và cách tự quay",
+    "nguon": "IT Interview Prep · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-9-4-tong-ket",
+    "ten": "9.4 — Checklist sẵn sàng phỏng vấn: ngày hôm trước, buổi sáng hôm đó, và chuẩn bị phỏng vấn online",
+    "nguon": "IT Interview Prep · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-10-4-mock-cuoi",
+    "ten": "10.4 — Sản phẩm D7: buổi phỏng vấn thử cuối 60 phút, trọn mọi vòng",
+    "nguon": "IT Interview Prep · Chương 10",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 120,
+   "batBuoc": true,
+   "lamDuoc": "Biết mình yếu ở phần nào của một buổi phỏng vấn FDE.",
+   "canTruoc": [
+    "4 · Xin việc › Case phân rã: trả lời một đề mơ hồ",
+    "4 · Xin việc › Kể chuyện STAR về khách và sự cố"
+   ]
+  }
+ },
+ "4 · Xin việc › Dự án chặng 4: hồ sơ FDE nộp được": {
+  "body": "**Thời lượng:** khoảng 10 giờ kể cả thực hành, tức 1 tuần nếu học 10 giờ mỗi tuần. **Đường ngắn:** 5 giờ. Gom những gì đã có, không làm thêm dự án mới.\n\n**Vì sao cần:** Một đường dẫn duy nhất chứa đủ bằng chứng giúp người tuyển tin bạn trong năm phút.\n\n### Ý chính\n\n- Một trang: bạn là ai, hai case study, ba đường dẫn chạy được, cách liên hệ\n- Dự án chính mở được bằng điện thoại\n- Video 3 phút, có phụ đề tiếng Anh nếu nộp công ty nước ngoài\n- Nhờ người trong nghề đọc và sửa\n\n### Lỗi hay gặp\n\n- Đường dẫn chết ngay hôm phỏng vấn\n- Năm dự án dở thay vì một dự án trọn\n\n### Làm ngay\n\nDựng trang hồ sơ, đưa cho hai người trong nghề đọc, sửa theo góp ý, rồi gửi kèm mười đơn.\n\n**Đạt khi:** Hai người đọc xong nói được bạn hợp việc gì, và mọi đường dẫn sống khi mở từ mạng khác.\n\n### Sản phẩm nộp\n\n- Trang hồ sơ FDE: CV, hai case study, sản phẩm chạy được, video 3 phút\n- Mười đơn đã gửi có theo dõi\n- Bốn câu chuyện STAR đã ghi âm\n\n### Xong chặng này bạn tự làm được\n\n- Tự chứng minh từng yêu cầu của tin tuyển bằng một đường dẫn\n- Tự trả lời một đề mơ hồ trong 45 phút\n- Tự tìm và làm việc với một khách nhỏ không cần ai giao\n\n### Tự kiểm tra\n\n1. Người tuyển chỉ bấm một đường dẫn thì họ bấm vào đâu?\n2. Ba tháng tới bạn làm gì nếu chưa có việc?\n\n### Biết khi nào là đủ\n\nBạn được mời phỏng vấn, và trong buổi đó bạn kể việc đã làm chứ không kể việc định học.",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-10-2-ho-so",
+    "ten": "10.2 — Sản phẩm D1–D3: CV, GitHub và LinkedIn, soát từng dòng",
+    "nguon": "IT Interview Prep · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-1-3-github",
+    "ten": "1.3 — GitHub và portfolio làm chỗ dựa cho CV: kho ghim, README, lịch sử sạch",
+    "nguon": "IT Interview Prep · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-16",
+    "ten": "🛠 Mốc dự án 16 — Biến nó thành sản phẩm portfolio: README, giấy phép, Pages, hồ sơ",
+    "nguon": "Git & GitHub · Chương 15",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-12-2-bang-chung-nang-luc",
+    "ten": "12.2 — Biến dự án thành bằng chứng năng lực (CV, portfolio, phỏng vấn)",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 12",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 600,
+   "batBuoc": true,
+   "lamDuoc": "Có bộ hồ sơ FDE gửi được ngay, bằng chứng nào cũng mở được.",
+   "canTruoc": [
+    "4 · Xin việc › Viết case study có số đo",
+    "4 · Xin việc › CV và hồ sơ bám theo tin tuyển",
+    "4 · Xin việc › Kiểm tra chặng: phỏng vấn thử FDE"
+   ]
+  }
+ }
+}

@@ -5,22 +5,22 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa'],
-  [2, 'Bản đồ chương'],
-  [3, 'Quay ĐỂ dựng chuyển cảnh — mini shot list whip pan / vật cản'],
-  [4, 'Đặt chuyển cảnh: độ dài & vị trí so với điểm cắt'],
-  [5, 'Sáu kiểu chuyển cảnh THẬT SỰ dùng được'],
-  [6, 'Chuyển cảnh có lý do, hay chỉ vì "nhìn cho vui"?'],
-  [7, 'Keyframe: nội suy tuyến tính vs easing'],
-  [8, 'Bảng tra: điều khiển keyframe ở đâu'],
-  [9, 'Keyframe dùng vào việc gì — 5 ứng dụng thật'],
-  [10, 'Speed ramp — đường cong tốc độ theo thời gian'],
-  [11, 'fps lúc quay → hệ số chậm trên timeline 25fps'],
-  [12, 'Slow motion ĐÚNG vs làm chậm clip quay thường'],
-  [13, 'Nén thời gian: timelapse, hyperlapse, motionlapse'],
-  [14, 'Hệ thống hiệu ứng — một lớp phủ, không sửa từng clip'],
-  [15, 'Bảng tra nhanh — muốn làm gì thì mở công cụ nào'],
-  [16, 'Thực hành chương 17'],
+  [1, ['Cover', 'Bìa']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Filming FOR a transition: a mini shot list for whip pans / passing objects', 'Quay ĐỂ dựng chuyển cảnh — mini shot list whip pan / vật cản']],
+  [4, ['Placing a transition: length & position relative to the cut', 'Đặt chuyển cảnh: độ dài & vị trí so với điểm cắt']],
+  [5, ['Six transitions you will REALLY use', 'Sáu kiểu chuyển cảnh THẬT SỰ dùng được']],
+  [6, ['A transition with a reason, or just because it "looks fun"?', 'Chuyển cảnh có lý do, hay chỉ vì "nhìn cho vui"?']],
+  [7, ['Keyframes: linear interpolation vs easing', 'Keyframe: nội suy tuyến tính vs easing']],
+  [8, ['Reference: where the keyframe controls are', 'Bảng tra: điều khiển keyframe ở đâu']],
+  [9, ['What keyframes are for: 5 real uses', 'Keyframe dùng vào việc gì — 5 ứng dụng thật']],
+  [10, ['Speed ramps: the speed curve over time', 'Speed ramp — đường cong tốc độ theo thời gian']],
+  [11, ['Recording fps → slow-motion factor on a 25fps timeline', 'fps lúc quay → hệ số chậm trên timeline 25fps']],
+  [12, ['PROPER slow motion vs slowing down a normal clip', 'Slow motion ĐÚNG vs làm chậm clip quay thường']],
+  [13, ['Compressing time: timelapse, hyperlapse, motionlapse', 'Nén thời gian: timelapse, hyperlapse, motionlapse']],
+  [14, ['An effects system: one overlay instead of editing every clip', 'Hệ thống hiệu ứng — một lớp phủ, không sửa từng clip']],
+  [15, ['Quick reference: which tool to open for which job', 'Bảng tra nhanh — muốn làm gì thì mở công cụ nào']],
+  [16, ['Chapter 17 practice', 'Thực hành chương 17']],
 ];
 
 export default {
@@ -63,7 +63,7 @@ ${gallery('cr-17', SLIDES)}
 <p>Everything Lesson 14.2 said about hard cuts still applies: it is the cut behind the vast majority of any good video's runtime. A transition is not decoration you add because the software has a library of them — it exists to communicate something specific. A <strong>dissolve / dip to black</strong> (already named in Lesson 12.3 and 14.2) says "time or place just made a real jump" — a day ending, a chapter of the video closing. Use one where nothing actually changed and the audience reads a gap that was not there.</p>
 
 <h3>Six transitions worth actually knowing</h3>
-${slide('cr-17', 5, 'Sáu kiểu chuyển cảnh THẬT SỰ dùng được')}
+${slide('cr-17', 5, 'Six transitions you will REALLY use')}
 <p>Beyond dissolve, five more show up constantly in real edits — and each one has a specific job, not a generic "looks cool" reason:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Whip pan</span><span class="v">A fast pan blurs the frame at the end of shot A and the start of shot B — cut on the blur and the eye reads one continuous, fast move.</span></div>
@@ -75,7 +75,7 @@ ${slide('cr-17', 5, 'Sáu kiểu chuyển cảnh THẬT SỰ dùng được')}
 <p>CapCut's own guide to camera transitions puts the whip pan and match cut test in one sentence worth memorizing: <em>"Believability comes from matched direction, matched speed expectation, and a clear reason the viewer accepts the motion as one continuous move."</em> That single sentence is really the whole chapter distilled — the software's transition library only ever finishes what the camera already started.</p>
 
 <h3>Shoot FOR the transition — the habit that makes all six easy</h3>
-${slide('cr-17', 3, 'Quay ĐỂ dựng chuyển cảnh — mini shot list whip pan / vật cản')}
+${slide('cr-17', 3, 'Filming FOR a transition: a mini shot list for whip pans / passing objects')}
 <p>This is the part most beginners skip, and it is why their whip pans and obstruction transitions look stiff no matter which effect they drop on the cut. The fix happens on set, not in the timeline. A minimal shot list for a whip-pan or obstruction transition looks like this:</p>
 <ol>
 <li><strong>Shot A</strong> — start normally, then pan (or push) in one direction, accelerating, until the frame is a blur or fully blocked. Keep the camera rolling a beat after the blur/block, do not cut early.</li>
@@ -85,12 +85,12 @@ ${slide('cr-17', 3, 'Quay ĐỂ dựng chuyển cảnh — mini shot list whip p
 <div class="callout ok"><p><strong>Motion blur is doing real work here.</strong> Chapter 5's 180° shutter rule (shutter ≈ double your fps) gives natural-looking blur for normal motion — for a whip pan you often want <em>more</em> blur than that on purpose, which Chapter 5 already flagged as a legitimate rule-break. Whatever shutter speed you choose, keep it identical across both shots in the pair, or the blur character will not match at the cut.</p></div>
 
 <h3>Setting the transition in CapCut and Resolve</h3>
-${slide('cr-17', 4, 'Đặt chuyển cảnh: độ dài & vị trí so với điểm cắt')}
+${slide('cr-17', 4, 'Placing a transition: length & position relative to the cut')}
 <p>Once the footage is shot to match, placing the effect is mechanical. In <strong>DaVinci Resolve</strong>, drag a transition from <strong>Effects Library → Video Transitions</strong> straight onto the cut point on the Edit page (Lesson 13.2 already showed you this library for titles and Text+); it lands centered on the cut by default, and you can drag either edge on the timeline — or open the Inspector for an exact duration — to bias it toward clip A or clip B instead. In <strong>CapCut</strong>, per capcut.com's own help center, the two clips must sit with <strong>no gap</strong> between them; on desktop, open the <strong>Transitions</strong> tab at the top, drag an effect onto the cut point, then adjust the duration directly on the timeline (mobile uses a duration slider instead).</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — using a loud transition to cover a cut that simply is not shot to match.</strong> If a whip pan still looks like two unrelated clips no matter how long you stretch the blur, the fix is not a bigger blur or a fancier effect — it is going back and shooting the pair correctly (or picking a different transition, like a plain dissolve, that does not depend on matched motion). An effect papering over a mismatch always looks like an effect papering over a mismatch.</p></div>
 
 <h3>One signature transition per video, not a different one every cut</h3>
-${slide('cr-17', 6, 'Chuyển cảnh có lý do, hay chỉ vì "nhìn cho vui"?')}
+${slide('cr-17', 6, 'A transition with a reason, or just because it "looks fun"?')}
 <p>The fastest way to make an edit look amateur — Lesson 12.3 already said this about effects and filters in general — is stacking a different flashy transition preset on every cut. Pick at most one "signature" transition style for a given video (say, one whip-pan technique for a fast-paced vlog) and use it consistently, on top of hard cuts everywhere else. A video that dissolves, wipes, zooms, and light-leaks its way through ten different cuts reads as someone who just discovered the effects library, not someone making a deliberate choice.</p>
 <p class="note-ct"><strong>Next:</strong> Lesson 17.2 zooms into a single keyframe — the difference between linear motion and easing, and why "slow in, slow out" is the one animation principle worth knowing even if you never touch a full animation program.</p>
 
@@ -208,17 +208,17 @@ ${slide('cr-17', 6, 'Chuyển cảnh có lý do, hay chỉ vì "nhìn cho vui"?'
 <p>A <strong>keyframe</strong> is a stored value of one property — position, scale, rotation, opacity, crop — at one specific point in time. Two keyframes on the same property define a change: value A at time 1, value B at time 2. Everything the software shows you moving between those two points is <strong>interpolation</strong> — the software calculating in-between values so the change looks continuous instead of a single jump cut in the property itself.</p>
 
 <h3>Linear interpolation vs easing — the same two keyframes, a different feel</h3>
-${slide('cr-17', 7, 'Keyframe: nội suy tuyến tính vs easing')}
+${slide('cr-17', 7, 'Keyframes: linear interpolation vs easing')}
 <p>With <strong>linear</strong> interpolation, the value changes at a perfectly constant rate — equal steps in equal time. Both CapCut and Resolve default to linear the moment you set a second keyframe, which is exactly why an un-tweaked punch-in can feel slightly mechanical. <strong>Easing</strong> changes the RATE, not the endpoints: an "ease in/out" curve starts slow, speeds up through the middle, and slows again before it lands — read the graph above closely and notice the nine dots, placed at perfectly equal time steps in both panels. On the linear curve they sit evenly spaced. On the eased curve they bunch up near the start and end and spread out in the middle — which is exactly what "slow in, slow out" means in the language of frame-by-frame animation: <strong>more of the actual drawings (or frames) cluster where the motion is slow</strong>. This is one of the twelve classic principles of animation (Thomas &amp; Johnston, <em>The Illusion of Life</em>, 1981) — and it is the single one worth internalizing even if you never touch a full animation tool: eased motion reads as physical, weighted, intentional; linear motion reads as a slide moving on a projector.</p>
 <div class="callout warn"><p><strong>Two more animation principles, used lightly on text/graphics:</strong> <strong>anticipation</strong> (a tiny pull-back before the main move — a title that nudges slightly left before sliding right) and <strong>overshoot</strong> (going slightly past the final position, then settling back) both read as "alive" — but apply them with a light hand on a lower third or callout, or the motion starts calling attention to itself instead of the content it is introducing.</p></div>
 
 <h3>Where to change it — CapCut and Resolve, checked as of 09/2026</h3>
-${slide('cr-17', 8, 'Bảng tra: điều khiển keyframe ở đâu')}
+${slide('cr-17', 8, 'Reference: where the keyframe controls are')}
 <p>In <strong>DaVinci Resolve</strong>, right-click the orange keyframe diamond in the Inspector and you get <strong>Linear / Ease In / Ease Out / Ease In and Out</strong> (plus step/hold variants for motion that should jump rather than glide) — pull up the <strong>Keyframe / Curve Editor</strong> from the bottom edge of the timeline to see and drag the actual curve, the same graph shape as the two panels above. In <strong>CapCut</strong>, per CapCut's own official keyframe guide, the diamond-icon keyframes support <strong>Ease In and Ease Out</strong> options directly — exact menu wording can shift between app versions, so confirm the label in the version you are running before you teach someone else where to click. Multi-point speed changes across a whole clip (rather than one property's easing) are a related but separate tool — Resolve's Retime Curve and CapCut's Speed → Curve — covered in full in Lesson 17.3.</p>
 <div class="callout ok"><p><strong>Motion blur belongs here too.</strong> A keyframed move — especially a fast one — looks more natural with a touch of motion blur matched to it, the same physical logic as Chapter 5's 180° shutter rule. Check whether your version has a per-clip motion blur toggle; it is not universal across every app version.</p></div>
 
 <h3>Five real uses, beyond the punch-in you already know</h3>
-${slide('cr-17', 9, 'Keyframe dùng vào việc gì — 5 ứng dụng thật')}
+${slide('cr-17', 9, 'What keyframes are for: 5 real uses')}
 <p>Lesson 12.2 covered the punch-in with two flat keyframes. Add easing and five more everyday uses open up:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Smoother punch-in</span><span class="v">The same two keyframes from Lesson 12.2, now with Ease In/Out — the zoom starts and lands without the slight "snap" a linear punch-in has.</span></div>
@@ -330,17 +330,17 @@ ${slide('cr-17', 9, 'Keyframe dùng vào việc gì — 5 ứng dụng thật')}
 <p class="lead">Chapter 5 already gave you the formula: slow-down factor = fps recorded ÷ fps of your timeline, and the 120fps → 25fps → 4.8× example. Lessons 12.2 and 13.2 already gave you the buttons: Speed, Curve, Reverse, Freeze, Retime Controls. This lesson closes the gap between "I know the formula" and "I know why stretching a normal clip looks awful" — with real numbers measured on this machine — then adds multi-point speed ramps, frame interpolation, and the three ways your Pocket 3 compresses time.</p>
 
 <h3>Real slow motion vs. stretching a normal clip — proven with real numbers</h3>
-${slide('cr-17', 12, 'Slow motion ĐÚNG vs làm chậm clip quay thường')}
+${slide('cr-17', 12, 'PROPER slow motion vs slowing down a normal clip')}
 <p>Here is the trap almost every beginner falls into: you have a clip shot at a normal 25fps, you slow it down 4× in the timeline, and it judders instead of gliding. The reason is exactly what the slide shows, measured directly with <code>ffmpeg</code>/<code>ffprobe</code> on generated test footage, not estimated: stretching a 25fps clip (75 frames across 3 seconds) by 4× with <code>setpts=4*PTS</code> produces 299 output frames over 11.96 seconds — but there were only ever 75 REAL frames to begin with. The software has no choice but to repeat each original frame roughly four times to fill the extra time, and repeated frames are exactly what judder looks like.</p>
 <p>Compare that to footage actually <strong>shot</strong> at a high frame rate and <strong>conformed</strong> into a lower-fps timeline — no frames invented, none repeated, just a change in how fast the existing frames are told to play back. The same test, this time on a 100fps source (300 real frames across 3 seconds) read back at 25fps: exactly 300 real frames, now playing over 12.0 seconds — a clean 4× slowdown (100÷25, the identical formula from Chapter 5) with real motion in every single frame.</p>
 <div class="callout ok"><p>These numbers come from running <code>ffmpeg -f lavfi -i testsrc2=...</code> test clips through both paths on this machine and reading the result with <code>ffprobe</code> — not an estimate. If you want to verify it yourself: generate a short high-fps clip, then compare <code>-r &lt;low fps&gt; -i clip.mp4</code> (reinterpreting existing frames — the "conform" path) against <code>setpts=N*PTS</code> on a normal-fps clip (the "stretch" path), and check <code>nb_frames</code> on each output.</p></div>
 
 <h3>fps you record at → slow-down factor on this course's 25fps timeline</h3>
-${slide('cr-17', 11, 'fps lúc quay → hệ số chậm trên timeline 25fps')}
+${slide('cr-17', 11, 'Recording fps → slow-motion factor on a 25fps timeline')}
 <p>The formula from Chapter 5 does not change — it just gets a full table now, tied to what your actual gear can record. Both Pocket 3 and iPhone 16 Pro Max top out at 120fps for 4K-class footage and only reach their maximum 240fps at 1080p (dji.com/osmo-pocket-3/specs and support.apple.com/en-us/121032, checked 09/2026) — which is why the 4.8× row (120fps ÷ 25fps) matches the exact example Chapter 5 already used.</p>
 
 <h3>Speed ramps — multiple speed changes inside one clip</h3>
-${slide('cr-17', 10, 'Speed ramp — đường cong tốc độ theo thời gian')}
+${slide('cr-17', 10, 'Speed ramps: the speed curve over time')}
 <p>Lesson 13.2 already showed Retime Controls for a single, flat speed change. A <strong>speed ramp</strong> is the same idea with several points on one clip: normal speed, dip into slow motion for the moment that matters, back to normal — the curve on the slide is exactly that shape. In <strong>Resolve</strong>, open Retime Controls, then pull up the <strong>Retime Curve</strong> on the timeline and Ctrl/Cmd-click to add points, dragging each one's percentage. In <strong>CapCut</strong>, open <strong>Speed → Curve</strong> on a clip: per capcut.com/tools/speed-ramp, presets named <strong>Montage, Bullet, Jump Cut, and Hero</strong> are available out of the box, or drag points by hand — use <strong>Add Point</strong> for a fully custom curve like the one on the slide.</p>
 
 <h3>Frame interpolation — when you actually need new frames, not repeated ones</h3>
@@ -351,7 +351,7 @@ ${slide('cr-17', 10, 'Speed ramp — đường cong tốc độ theo thời gian
 <p>Lessons 12.2 and 13.2 already gave you the buttons (CapCut: Speed → Freeze / Reverse; Resolve: right-click a clip → Freeze Frame / Reverse Clip). The judgment call here: a <strong>freeze frame</strong> works to land a comedic beat or hold on something the viewer needs an extra second to read; <strong>reverse</strong> works when the backward motion itself is the point (undoing an action, a stylized effect) — neither should be a fix for footage that is simply too short, which just reads as a stretched, obviously-looped clip.</p>
 
 <h3>Compressing time on purpose: timelapse, hyperlapse, motionlapse</h3>
-${slide('cr-17', 13, 'Nén thời gian: timelapse, hyperlapse, motionlapse')}
+${slide('cr-17', 13, 'Compressing time: timelapse, hyperlapse, motionlapse')}
 <p>Your Pocket 3 has three distinct modes for this, confirmed on dji.com/osmo-pocket-3/faq (checked 09/2026): <strong>Timelapse</strong> — camera stays still, shoots at a set interval, letting you configure resolution, frame rate, interval, and duration. <strong>Hyperlapse</strong> — you move while shooting and the gimbal stabilizes it, with resolution, frame rate, and speed configurable. <strong>Motionlapse</strong> — like Timelapse, but the camera itself moves through waypoints you set in advance, adding interval and duration on top. Your iPhone's built-in Camera app has its own <strong>Time-lapse</strong> mode, which auto-adjusts its capture interval based on how long you record. For montage cutting to music, Lesson 12.3's beat-marking (⌘J on a music clip in CapCut) is the same tool for placing cuts exactly on the beat as for ducking — marker placement first, cutting second.</p>
 <p class="note-ct"><strong>Next:</strong> Lesson 17.4 zooms back out to the system around all of this — one effects layer covering many clips, saved presets, and keeping a heavy timeline playable while you work.</p>
 
@@ -455,7 +455,7 @@ ${slide('cr-17', 13, 'Nén thời gian: timelapse, hyperlapse, motionlapse')}
 <p class="lead">Everything so far in this chapter has been about ONE clip or ONE cut at a time. This lesson zooms out to the system that keeps a whole project's effects manageable: one layer that covers many clips at once, a library to pull from, a way to save your own combinations for the next project, and keeping a timeline full of effects actually playable while you edit. All of it, per Lesson 14.1, happens AFTER picture lock — this lesson explains exactly why.</p>
 
 <h3>One layer, many clips: the Adjustment Clip</h3>
-${slide('cr-17', 14, 'Hệ thống hiệu ứng — một lớp phủ, không sửa từng clip')}
+${slide('cr-17', 14, 'An effects system: one overlay instead of editing every clip')}
 <p>An <strong>Adjustment Clip</strong> is an empty clip that carries no footage of its own — any effect, color grade, or filter you put on it applies to every clip underneath it on the timeline. In <strong>DaVinci Resolve</strong>, find it in <strong>Effects Library → Toolbox</strong>, drag it onto a video track above the clips you want it to affect, then trim its length to cover exactly the range you need — a subtle color mood across ten clips in one place, instead of opening ten clips one at a time. In <strong>CapCut</strong>, the equivalent lives in the <strong>Adjustment</strong> tab you already saw named in Chapter 12's toolbar tour — confirm the exact clip/track mechanics in the version you have installed before teaching it to someone else.</p>
 
 <h3>Where effects actually live</h3>
@@ -469,7 +469,7 @@ ${slide('cr-17', 14, 'Hệ thống hiệu ứng — một lớp phủ, không s�
 <p>Adjustment Clips and stacked effects are exactly the kind of processing that makes a timeline stutter during editing. Resolve's fix is under <strong>Playback → Render Cache</strong>: <strong>None</strong> (off), <strong>User</strong> (you manually flag which clips to cache), or <strong>Smart</strong> (Resolve analyzes the timeline and automatically caches whatever is too processor-heavy to play live — including after you have been idle a few seconds). CapCut's closest equivalent for keeping playback smooth is proxy media on import (Chapter 11) — a different mechanism, aimed at raw footage rather than effects specifically, not a dedicated effects cache.</p>
 
 <h3>Why all of this happens AFTER picture lock</h3>
-${slide('cr-17', 15, 'Bảng tra nhanh — muốn làm gì thì mở công cụ nào')}
+${slide('cr-17', 15, 'Quick reference: which tool to open for which job')}
 <p>Lesson 14.1 already set the rule: color and finishing sound/captions happen after picture lock, because re-cutting after they exist means redoing that work. An Adjustment Clip is exactly as fragile — it lives at a specific position and length on the timeline. Cut something earlier in the edit and every Adjustment Clip after that point drifts out of alignment with the clips it was supposed to cover, and you are re-trimming effects layers instead of just re-cutting picture.</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — reaching for an Adjustment Clip while the cut is still changing.</strong> It feels productive to add "just a little mood" while you are still assembling. The moment you trim or reorder a clip underneath it, the Adjustment Clip's position on the timeline no longer covers what it was meant to — and now you are fixing two things instead of one.</p></div>
 <p class="note-ct"><strong>Next:</strong> Chapter 18 covers masking, tracking, and practical VFX — using the same Effects Library and layering logic from this lesson, aimed at hiding, revealing, and following specific parts of the frame.</p>

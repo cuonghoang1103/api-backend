@@ -478,7 +478,7 @@ export default {
 <li><strong>Shifts lose information</strong> — unlike NOT and XOR, a shift throws a bit off the end and cannot be undone. Rotate is the exception: nothing is lost, so rotating right by 1 then left by 1 restores the original.</li>
 <li><strong>What the exam does with this section</strong> — it gives you one 8-bit pattern and asks for the result of each of the three shift kinds, then asks which of them you may legally use on a negative number. The answer to the last part is: only the arithmetic one.</li>
 </ul>
-<p class="meo">💡 Write this line at the top of your scratch paper in every bit-manipulation exam: <strong>AND-0 xoá · OR-1 bật · XOR-1 lật · shift để đưa bit vào đúng chỗ</strong>. Four fragments, and they cover every question slides 36–45 can produce.</p>`,
+<p class="meo">💡 Write this line at the top of your scratch paper in every bit-manipulation exam: <strong>AND-0 clears · OR-1 sets · XOR-1 flips · shift moves the bit to the right place</strong>. Four fragments, and they cover every question slides 36–45 can produce.</p>`,
         `<p class="y-chinh">🎯 Slide phân mục — và là lúc hợp lý để chốt lại phần mặt nạ trước khi deck đi tiếp, vì <strong>mặt nạ cộng với phép dịch</strong> mới là thứ bạn dùng chung với nhau trong mã thật.</p>
 <p class="nhan">Ba việc của mặt nạ, trên cùng một giá trị 8 bit, gom thành một khối ôn tập.</p>
 <pre>  Ban đầu           : 1 0 1 1 0 0 1 1     (0xB3 = 179)

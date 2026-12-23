@@ -27,7 +27,7 @@ ${G04_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 4 · Lesson 4.1</span>
 <h2>Naive presence: io.emit and why it is O(N²)</h2>
-<p class="lead">Every chat app wants to show &quot;X is online&quot;. The naive implementation seems obvious and works fine at 10 users. It falls apart at 10.000, and this repo has the comment to prove it: &quot;an O(N²) storm during deploy reconnects&quot;.</p>
+<p class="lead">Every chat app wants to show &quot;X is online&quot;. The naive implementation seems obvious and works fine at 10 users. It falls apart at 10,000, and this repo has the comment to prove it: &quot;an O(N²) storm during deploy reconnects&quot;.</p>
 
 <h3>The naive version</h3>
 <pre><code class="language-ts">io.on('connection', (socket) =&gt; {
@@ -231,8 +231,8 @@ process.exit(0);</code></pre>
 <ul><li>Naive <code>io.emit</code> presence is O(N²): everyone announces to everyone.</li><li>At N=10,000 a deploy reconnect storm is ~100 million packets in seconds — a dead server.</li><li>Targeting an audience (~30) with <code>emitPresenceTo</code> cuts that ~333× to ~300k packets.</li><li>The win is from shrinking the audience, not the payload.</li><li>Measured: one io.emit is serialised once; the cost is the per-socket write (~5.4 µs), on one core.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Broadcasting messages</span><span class="lc-sub">socket.io/docs/v4/broadcasting-events — chi tiết cost của io.emit vs io.to.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Lesson 4.2 — the friends table</span><span class="lc-sub">/courses/socket-io/learn${REF} — cách lấy audience nhanh (query cache).</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Broadcasting messages</span><span class="lc-sub">socket.io/docs/v4/broadcasting-events — the cost of io.emit vs io.to in detail.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Lesson 4.2 — the friends table</span><span class="lc-sub">/courses/socket-io/learn${REF} — how to get the audience quickly (query cache).</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 4 · Bài 4.1</span>
@@ -494,7 +494,7 @@ audience(X) = friends(X) &cup; threadPeers(X)
 <p><strong>Computing the audience on every connect is an O(N) DB query.</strong> In a deploy storm that is 10,000 queries in a few seconds — the Prisma pool drains and DB CPU hits 100%. You need a CACHE. <strong>Measured (local Postgres, pool 21 = Prisma&#39;s default on 10 cores):</strong> 10,000 at once took 3.1 s with up to 19,979 queries queued; a warm Redis served all 10,000 in 83 ms.</p>
 </div>
 
-<h3>Cache trong Redis</h3>
+<h3>Cache in Redis</h3>
 <pre><code class="language-ts">const AUD_TTL = 300; // 5 phut
 
 async function getAudienceCached(userId: number): Promise&lt;number[]&gt; {
@@ -653,8 +653,8 @@ await pool.query('DELETE FROM user_blocks'); await pool.end(); process.exit(0);<
 <ul><li>The audience is friends ∪ thread peers, not the whole user base.</li><li>Cache it in Redis for 5 minutes — once warm, a read is ~1ms.</li><li>Invalidate on friend/thread changes, with the TTL as a backstop.</li><li>Measured: a 10k-user storm takes 3.1 s from the database (pool-bound) vs 83 ms from a warm Redis.</li><li>The price is ≤5 minutes of presence staleness, which is acceptable here.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Redis — Caching patterns</span><span class="lc-sub">redis.io/docs/manual/patterns/twemproxy — cache-aside, đủ cho use case này.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">CuongThai's Redis keys</span><span class="lc-sub">/courses/redis/learn${REF} — pattern cache-aside chi tiết, kèm invalidation strategies.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Redis — Caching patterns</span><span class="lc-sub">redis.io/docs/manual/patterns/twemproxy — cache-aside, enough for this use case.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">CuongThai's Redis keys</span><span class="lc-sub">/courses/redis/learn${REF} — the cache-aside pattern in detail, with invalidation strategies.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 4 · Bài 4.2</span>
@@ -1124,8 +1124,8 @@ process.exit(0);</code></pre>
 <ul><li>Multi-tab presence needs reference counting: a <code>Set&lt;socketId&gt;</code> per <code>userId</code>.</li><li>Emit offline only when the set reaches 0 and no debounce has cancelled it.</li><li>Pair it with a <code>lastSeen</code> timestamp so the frontend can pick strict or broad display.</li><li>In a cluster the set must live in Redis (<code>SADD</code>/<code>SCARD</code>).</li><li>An in-process Set is per-worker and is not shared, so it fails at scale.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Redis — SADD, SCARD, SREM</span><span class="lc-sub">redis.io/commands/sadd — atomic set operations, đủ cho multi-instance socket counting.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Lesson 1.2 — disconnect reasons</span><span class="lc-sub">/courses/socket-io/learn${REF} — debounce cho &quot;transport close&quot; là chỗ multi-tab bug hay giấu.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Redis — SADD, SCARD, SREM</span><span class="lc-sub">redis.io/commands/sadd — atomic set operations, enough for counting sockets across several instances.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Lesson 1.2 — disconnect reasons</span><span class="lc-sub">/courses/socket-io/learn${REF} — debouncing &quot;transport close&quot; is where the multi-tab bug usually hides.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 4 · Bài 4.3</span>
@@ -1594,8 +1594,8 @@ process.exit(0);</code></pre>
 <ul><li>Typing indicators need a CLIENT-side debounce — at most one emit every 3s.</li><li>Plus an auto-clear on the RECEIVING client — a 3s timeout after the last event.</li><li>Plus a server rate limit as a backstop; the server stores no state.</li><li>This is the ephemeral pattern (1.5) in its proper use case, cutting cost ~15×.</li><li>Debounce is about cost and auto-clear about correctness — you need both.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">socket.io — Rate limiting</span><span class="lc-sub">socket.io/get-started/basic-crud-application/#rate-limiting — pattern chuẩn cho server-side.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Lesson 1.5 — state patterns</span><span class="lc-sub">/courses/socket-io/learn${REF} — typing là ví dụ tuyệt vời cho ephemeral pattern.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">socket.io — Rate limiting</span><span class="lc-sub">socket.io/get-started/basic-crud-application/#rate-limiting — the standard server-side pattern.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Lesson 1.5 — state patterns</span><span class="lc-sub">/courses/socket-io/learn${REF} — typing is a great example of the ephemeral pattern.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 4 · Bài 4.4</span>
@@ -1997,8 +1997,8 @@ process.exit(0);</code></pre>
 <ul><li>Read receipts have three distinct levels: SENT, DELIVERED, READ.</li><li>SENT is a server ack, DELIVERED a client ack plus a DB upsert, READ a visibility signal.</li><li>Each needs a different mechanism and a different UX signal (one, two, blue tick).</li><li>READ uses an <code>IntersectionObserver</code> plus batching to keep cost down.</li><li>The cost is high enough that many apps let users switch receipts off.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — IntersectionObserver</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API — API chuẩn để detect element vào viewport.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 6 — acks</span><span class="lc-sub">/courses/socket-io/learn${REF} — DELIVERED cần ack đúng cách để không mất khi client offline lúc receive.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — IntersectionObserver</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API — the standard API for detecting an element entering the viewport.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 6 — acks</span><span class="lc-sub">/courses/socket-io/learn${REF} — DELIVERED needs a proper ack so that it is not lost when the client is offline at receive time.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 4 · Bài 4.5</span>
@@ -2229,9 +2229,9 @@ process.exit(0);</code></pre>
         timeLimitSeconds: 600,
         questions: [
           {
-            question: 'Why does naive <code>io.emit(&quot;presence:update&quot;)</code> lead to O(N²) cost during deploy?|||Vì sao <code>io.emit(&quot;presence:update&quot;)</code> ngây thơ dẫn đến cost O(N²) khi deploy?',
+            question: 'Why does naive `io.emit("presence:update")` lead to O(N²) cost during deploy?|||Vì sao `io.emit("presence:update")` ngây thơ dẫn đến cost O(N²) khi deploy?',
             options: [
-              'Because during deploy, all N users disconnect + reconnect roughly simultaneously — each of the 2N events is broadcast to N sockets = 2N² packets in a few seconds, at N=10.000 that\'s 200M packets|||Vì khi deploy, cả N user disconnect + reconnect gần như đồng thời — mỗi trong 2N events broadcast đến N sockets = 2N² packets trong vài giây, ở N=10.000 là 200M packets',
+              'Because during deploy, all N users disconnect + reconnect roughly simultaneously — each of the 2N events is broadcast to N sockets = 2N² packets in a few seconds, at N=10,000 that\'s 200M packets|||Vì khi deploy, cả N user disconnect + reconnect gần như đồng thời — mỗi trong 2N events broadcast đến N sockets = 2N² packets trong vài giây, ở N=10.000 là 200M packets',
               'Because JSON.stringify is O(N)|||Vì JSON.stringify là O(N)',
               'Because socket.io uses recursion|||Vì socket.io dùng recursion',
               'Because Node.js is single-threaded|||Vì Node.js là single-threaded',
@@ -2240,7 +2240,7 @@ process.exit(0);</code></pre>
             points: 1,
           },
           {
-            question: 'What is <code>audience</code> in this repo\'s <code>emitPresenceTo(audience)</code>?|||<code>audience</code> trong <code>emitPresenceTo(audience)</code> của kho này là gì?',
+            question: 'What is `audience` in this repo\'s `emitPresenceTo(audience)`?|||`audience` trong `emitPresenceTo(audience)` của kho này là gì?',
             options: [
               'The union of user\'s friends and thread peers — the only users whose UI actually renders this user\'s presence. Cached in Redis 5min, invalidated on friend/thread changes|||Hợp của friends của user và thread peers — chỉ user nào UI thật sự render presence của user này. Cache Redis 5 phút, invalidate khi friend/thread đổi',
               'All online users|||Mọi user online',
@@ -2253,7 +2253,7 @@ process.exit(0);</code></pre>
           {
             question: 'User has 3 tabs open, closes 1. What should happen to their presence?|||User có 3 tab mở, đóng 1. Presence của họ thế nào?',
             options: [
-              'Nothing — still online. This requires reference counting: <code>Map&lt;userId, Set&lt;socketId&gt;&gt;</code>, emit offline only when the Set becomes empty|||Không gì — vẫn online. Cái này cần reference counting: <code>Map&lt;userId, Set&lt;socketId&gt;&gt;</code>, emit offline chỉ khi Set về rỗng',
+              'Nothing — still online. This requires reference counting: `Map<userId, Set<socketId>>`, emit offline only when the Set becomes empty|||Không gì — vẫn online. Cái này cần reference counting: `Map<userId, Set<socketId>>`, emit offline chỉ khi Set về rỗng',
               'Immediately offline — reset UI|||Ngay lập tức offline — reset UI',
               'Flicker between online and offline|||Nhấp nháy giữa online và offline',
               'Depends on which tab was primary|||Phụ thuộc tab nào là primary',
@@ -2275,7 +2275,7 @@ process.exit(0);</code></pre>
           {
             question: 'What is the difference between DELIVERED and READ in read receipts?|||Khác biệt giữa DELIVERED và READ trong read receipts?',
             options: [
-              'DELIVERED = client received the packet (double tick). READ = user actually viewed it (blue tick, needs IntersectionObserver + tab visible). Merging them shows &quot;seen&quot; even when user hasn\'t opened the tab|||DELIVERED = client nhận packet (tick đôi). READ = user thật sự xem (tick xanh, cần IntersectionObserver + tab visible). Gộp lại hiện &quot;đã xem&quot; ngay cả khi user chưa mở tab',
+              'DELIVERED = client received the packet (double tick). READ = user actually viewed it (blue tick, needs IntersectionObserver + tab visible). Merging them shows "seen" even when user hasn\'t opened the tab|||DELIVERED = client nhận packet (tick đôi). READ = user thật sự xem (tick xanh, cần IntersectionObserver + tab visible). Gộp lại hiện "đã xem" ngay cả khi user chưa mở tab',
               'They are the same thing|||Chúng là cùng một thứ',
               'DELIVERED is optional, READ is required|||DELIVERED optional, READ bắt buộc',
               'DELIVERED is client-side, READ is server-side|||DELIVERED phía client, READ phía server',

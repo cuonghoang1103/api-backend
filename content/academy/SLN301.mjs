@@ -31,7 +31,7 @@ const taiLieu = doc('sln301-0-0-tai-lieu', '📚 Course materials & references||
 </ul>
 <h3>🇻🇳 Vietnam market</h3>
 <ul>
-<li><a href="https://younetmedia.com/" target="_blank" rel="noopener">YouNet Media</a> — social listening cho thị trường Việt</li>
+<li><a href="https://younetmedia.com/" target="_blank" rel="noopener">YouNet Media</a> — social listening for the Vietnamese market</li>
 <li><a href="https://buzzmetrics.com/" target="_blank" rel="noopener">Buzzmetrics</a> — báo cáo ngành &amp; social index</li>
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>
@@ -148,9 +148,9 @@ Khủng hoảng-> buzz tiêu cực có tăng bất thường không?
 <div class="callout"><span class="badge">Ý chính</span> Listening biến hội thoại công khai thành nguồn dữ liệu bạn truy vấn được — như analytics cho cả internet, không chỉ kênh của bạn.</div>`,
   ]]);
 const c1q = quiz('sln301-quiz-1', 'Quiz 1 — What is listening|||Quiz 1 — Listening là gì', [
-  { id: 'q1', question: 'Điểm khác cốt lõi giữa listening và monitoring?|||The core difference between listening and monitoring?', options: ['Listening chỉ dùng cho quảng cáo', 'Listening tìm quy luật/insight xuyên nhiều hội thoại; monitoring bám từng bài lẻ', 'Monitoring đắt hơn listening', 'Chúng hoàn toàn giống nhau'], correctIndex: 1, explanation: 'Monitoring = dòng bài lẻ (chiến thuật); listening = quy luật xuyên suốt (chiến lược).' },
-  { id: 'q2', question: 'Vì sao listening là "cảnh báo sớm"?|||Why is listening an "early warning"?', options: ['Nó xoá bình luận xấu', 'Nó phát hiện đợt tăng phàn nàn trước khi thành khủng hoảng', 'Nó tự trả lời khách hàng', 'Nó chặn đối thủ'], correctIndex: 1, explanation: 'Phát hiện spike tiêu cực bất thường sớm giúp phản ứng kịp.' },
-  { id: 'q3', question: 'Đâu KHÔNG phải use case điển hình của social listening?|||Which is NOT a typical social listening use case?', options: ['Tìm tính năng bị chê nhiều nhất', 'Đo mức lan của hashtag chiến dịch', 'Tự động tính lương nhân viên', 'Hiểu khách của đối thủ ghét gì'], correctIndex: 2, explanation: 'Tính lương không liên quan hội thoại xã hội — không phải use case listening.' },
+  { id: 'q1', question: 'The core difference between listening and monitoring?|||Điểm khác cốt lõi giữa listening và monitoring?', options: ['Listening chỉ dùng cho quảng cáo', 'Listening tìm quy luật/insight xuyên nhiều hội thoại; monitoring bám từng bài lẻ', 'Monitoring đắt hơn listening', 'Chúng hoàn toàn giống nhau'], correctIndex: 1, explanation: 'Monitoring = dòng bài lẻ (chiến thuật); listening = quy luật xuyên suốt (chiến lược).' },
+  { id: 'q2', question: 'Why is listening an "early warning"?|||Vì sao listening là "cảnh báo sớm"?', options: ['Nó xoá bình luận xấu', 'Nó phát hiện đợt tăng phàn nàn trước khi thành khủng hoảng', 'Nó tự trả lời khách hàng', 'Nó chặn đối thủ'], correctIndex: 1, explanation: 'Phát hiện spike tiêu cực bất thường sớm giúp phản ứng kịp.' },
+  { id: 'q3', question: 'Which is NOT a typical social listening use case?|||Đâu KHÔNG phải use case điển hình của social listening?', options: ['Tìm tính năng bị chê nhiều nhất', 'Đo mức lan của hashtag chiến dịch', 'Tự động tính lương nhân viên', 'Hiểu khách của đối thủ ghét gì'], correctIndex: 2, explanation: 'Tính lương không liên quan hội thoại xã hội — không phải use case listening.' },
 ]);
 
 /* ── Ch2 ───────────────────────────────────────────────────────────────────*/
@@ -163,7 +163,7 @@ const c2 = doc('sln301-2-1-data-ecosystem', '2.1 — The social-data ecosystem||
 <ul>
 <li><strong>Social networks</strong> — Facebook, TikTok, Instagram, YouTube, X/Threads.</li>
 <li><strong>Forums &amp; communities</strong> — Reddit, Voz, Tinh tế, group Facebook.</li>
-<li><strong>News &amp; blogs</strong> — báo điện tử, bài PR, blog cá nhân.</li>
+<li><strong>News &amp; blogs</strong> — online newspapers, PR articles, personal blogs.</li>
 <li><strong>Reviews &amp; e-commerce</strong> — Shopee/Lazada reviews, Google Maps, app stores.</li>
 </ul>
 <h3>Two words you'll use daily</h3>
@@ -207,9 +207,9 @@ Crawl          -> đọc trang công khai như trình duyệt
 <div class="callout"><span class="badge">Độ phủ quyết định</span> Công cụ chỉ mạnh bằng nguồn nó với tới. Ở Việt Nam TikTok và group Facebook chiếm ưu thế — chọn nền tảng thật sự index được chúng.</div>`,
   ]]);
 const c2q = quiz('sln301-quiz-2', 'Quiz 2 — Data ecosystem|||Quiz 2 — Hệ sinh thái dữ liệu', [
-  { id: 'q1', question: '"Buzz spike" nghĩa là gì?|||What does a "buzz spike" mean?', options: ['Một bài bị xoá', 'Số lượng mention tăng đột ngột trong thời gian ngắn', 'Một tài khoản mới', 'Lỗi của API'], correctIndex: 1, explanation: 'Buzz spike = đợt tăng volume/mention đột biến.' },
-  { id: 'q2', question: 'Ưu điểm của lấy dữ liệu qua API chính thức so với crawl?|||Advantage of an official API over crawling?', options: ['Luôn miễn phí', 'Dữ liệu sạch & ổn định hơn, đúng điều khoản, nhưng bị giới hạn tần suất', 'Không cần khoá', 'Phủ mọi nguồn'], correctIndex: 1, explanation: 'API sạch/ổn định/đúng ToS nhưng rate-limit; crawl rộng nhưng dễ vỡ.' },
-  { id: 'q3', question: 'Vì sao "độ phủ nguồn" quan trọng khi chọn nền tảng ở VN?|||Why does source coverage matter for a VN platform?', options: ['Vì màu giao diện', 'Vì TikTok & group Facebook chiếm ưu thế, cần công cụ index được chúng', 'Vì giá rẻ nhất luôn tốt nhất', 'Vì càng ít nguồn càng chính xác'], correctIndex: 1, explanation: 'Công cụ chỉ mạnh bằng nguồn nó với tới; VN cần phủ TikTok/Facebook.' },
+  { id: 'q1', question: 'What does a "buzz spike" mean?|||"Buzz spike" nghĩa là gì?', options: ['Một bài bị xoá', 'Số lượng mention tăng đột ngột trong thời gian ngắn', 'Một tài khoản mới', 'Lỗi của API'], correctIndex: 1, explanation: 'Buzz spike = đợt tăng volume/mention đột biến.' },
+  { id: 'q2', question: 'Advantage of an official API over crawling?|||Ưu điểm của lấy dữ liệu qua API chính thức so với crawl?', options: ['Luôn miễn phí', 'Dữ liệu sạch & ổn định hơn, đúng điều khoản, nhưng bị giới hạn tần suất', 'Không cần khoá', 'Phủ mọi nguồn'], correctIndex: 1, explanation: 'API sạch/ổn định/đúng ToS nhưng rate-limit; crawl rộng nhưng dễ vỡ.' },
+  { id: 'q3', question: 'Why does source coverage matter for a VN platform?|||Vì sao "độ phủ nguồn" quan trọng khi chọn nền tảng ở VN?', options: ['Vì màu giao diện', 'Vì TikTok & group Facebook chiếm ưu thế, cần công cụ index được chúng', 'Vì giá rẻ nhất luôn tốt nhất', 'Vì càng ít nguồn càng chính xác'], correctIndex: 1, explanation: 'Công cụ chỉ mạnh bằng nguồn nó với tới; VN cần phủ TikTok/Facebook.' },
 ]);
 
 /* ── Ch3 ───────────────────────────────────────────────────────────────────*/
@@ -274,9 +274,9 @@ const c3 = doc('sln301-3-1-queries-filters', '3.1 — Queries & filters|||3.1 �
 <div class="callout"><span class="badge">Lặp để tinh</span> Dựng truy vấn, đọc một mẫu kết quả, thêm loại trừ, lặp lại. Truy vấn tốt được chỉnh qua nhiều ngày, không viết một lần xong.</div>`,
   ]]);
 const c3q = quiz('sln301-quiz-3', 'Quiz 3 — Queries|||Quiz 3 — Truy vấn', [
-  { id: 'q1', question: 'Toán tử nào loại trừ các mention chứa từ không mong muốn?|||Which operator excludes unwanted mentions?', options: ['AND', 'OR', 'NOT', 'NEAR'], correctIndex: 2, explanation: 'NOT loại trừ từ/cụm (vd NOT "tuyển dụng").' },
-  { id: 'q2', question: 'Với tên thương hiệu trùng một từ thông dụng, cách xử lý nhiễu tốt nhất?|||For a brand name that is also a common word, best way to cut noise?', options: ['Bỏ hẳn từ khoá đó', 'Thêm từ ngữ cảnh bằng AND để tách đúng nghĩa', 'Dùng nhiều OR hơn', 'Chỉ crawl một nguồn'], correctIndex: 1, explanation: 'AND thêm ngữ cảnh giúp tách nghĩa thương hiệu khỏi từ đồng âm.' },
-  { id: 'q3', question: 'Bẫy đặc thù tiếng Việt cần lường khi dựng truy vấn?|||A Vietnamese-specific trap when building a query?', options: ['Không có dấu câu', 'Người dùng bỏ dấu, dùng teencode và từ đồng âm', 'Chỉ viết hoa', 'Không dùng emoji'], correctIndex: 1, explanation: 'Bỏ dấu, teencode/lóng và đồng âm là ba bẫy tiếng Việt điển hình.' },
+  { id: 'q1', question: 'Which operator excludes unwanted mentions?|||Toán tử nào loại trừ các mention chứa từ không mong muốn?', options: ['AND', 'OR', 'NOT', 'NEAR'], correctIndex: 2, explanation: 'NOT loại trừ từ/cụm (vd NOT "tuyển dụng").' },
+  { id: 'q2', question: 'For a brand name that is also a common word, best way to cut noise?|||Với tên thương hiệu trùng một từ thông dụng, cách xử lý nhiễu tốt nhất?', options: ['Bỏ hẳn từ khoá đó', 'Thêm từ ngữ cảnh bằng AND để tách đúng nghĩa', 'Dùng nhiều OR hơn', 'Chỉ crawl một nguồn'], correctIndex: 1, explanation: 'AND thêm ngữ cảnh giúp tách nghĩa thương hiệu khỏi từ đồng âm.' },
+  { id: 'q3', question: 'A Vietnamese-specific trap when building a query?|||Bẫy đặc thù tiếng Việt cần lường khi dựng truy vấn?', options: ['Không có dấu câu', 'Người dùng bỏ dấu, dùng teencode và từ đồng âm', 'Chỉ viết hoa', 'Không dùng emoji'], correctIndex: 1, explanation: 'Bỏ dấu, teencode/lóng và đồng âm là ba bẫy tiếng Việt điển hình.' },
 ]);
 
 /* ── Ch4 ───────────────────────────────────────────────────────────────────*/
@@ -323,9 +323,9 @@ const c4 = doc('sln301-4-1-sentiment-topics', '4.1 — Sentiment & topic analysi
 <div class="callout"><span class="badge">Luôn lấy mẫu</span> Sentiment tự động chính xác nhất ~70–85%. Đọc tay một mẫu để tin xu hướng, và sửa các nhãn sai rõ ràng trước khi trình bày.</div>`,
   ]]);
 const c4q = quiz('sln301-quiz-4', 'Quiz 4 — Sentiment & topics|||Quiz 4 — Sentiment & chủ đề', [
-  { id: 'q1', question: 'Share of voice (SOV) đo điều gì?|||What does share of voice (SOV) measure?', options: ['Số nhân viên của hãng', 'Tỷ lệ mention của hãng trên tổng mention cả ngành hàng', 'Doanh thu theo quý', 'Số follower'], correctIndex: 1, explanation: 'SOV = mention của hãng / mention cả ngành — phần hội thoại bạn sở hữu.' },
-  { id: 'q2', question: 'Vì sao sentiment tự động cần được kiểm tay?|||Why should automated sentiment be sampled by hand?', options: ['Vì nó luôn đúng 100%', 'Vì mỉa mai, ngữ cảnh và emoji khiến máy gán nhầm', 'Vì nó chậm', 'Vì nó chỉ đọc tiếng Anh được'], correctIndex: 1, explanation: 'Độ chính xác ~70–85%; mỉa mai/ngữ cảnh dễ bị gán sai, cần đọc mẫu.' },
-  { id: 'q3', question: 'Topic/theme analysis giúp trả lời câu hỏi nào?|||Topic/theme analysis answers which question?', options: ['Ai đăng nhiều nhất', '"Vì sao" đằng sau con số — người ta bàn về khía cạnh nào', 'Bài đăng lúc mấy giờ', 'Giá cổ phiếu'], correctIndex: 1, explanation: 'Topic gom hội thoại theo khía cạnh (giá, vị, giao hàng...) — cái "vì sao".' },
+  { id: 'q1', question: 'What does share of voice (SOV) measure?|||Share of voice (SOV) đo điều gì?', options: ['Số nhân viên của hãng', 'Tỷ lệ mention của hãng trên tổng mention cả ngành hàng', 'Doanh thu theo quý', 'Số follower'], correctIndex: 1, explanation: 'SOV = mention của hãng / mention cả ngành — phần hội thoại bạn sở hữu.' },
+  { id: 'q2', question: 'Why should automated sentiment be sampled by hand?|||Vì sao sentiment tự động cần được kiểm tay?', options: ['Vì nó luôn đúng 100%', 'Vì mỉa mai, ngữ cảnh và emoji khiến máy gán nhầm', 'Vì nó chậm', 'Vì nó chỉ đọc tiếng Anh được'], correctIndex: 1, explanation: 'Độ chính xác ~70–85%; mỉa mai/ngữ cảnh dễ bị gán sai, cần đọc mẫu.' },
+  { id: 'q3', question: 'Topic/theme analysis answers which question?|||Topic/theme analysis giúp trả lời câu hỏi nào?', options: ['Ai đăng nhiều nhất', '"Vì sao" đằng sau con số — người ta bàn về khía cạnh nào', 'Bài đăng lúc mấy giờ', 'Giá cổ phiếu'], correctIndex: 1, explanation: 'Topic gom hội thoại theo khía cạnh (giá, vị, giao hàng...) — cái "vì sao".' },
 ]);
 
 /* ── Ch5 ───────────────────────────────────────────────────────────────────*/
@@ -378,9 +378,9 @@ const c5 = doc('sln301-5-1-brand-crisis', '5.1 — Brand health & crisis|||5.1 �
 <div class="callout"><span class="badge">Lưu ý</span> Mục tiêu của listening trong khủng hoảng không phải xoá bình luận — mà là <strong>thấy đợt tăng sớm, hiểu nguyên nhân, và phản hồi trung thực</strong> trước khi nó định nghĩa thương hiệu.</div>`,
   ]]);
 const c5q = quiz('sln301-quiz-5', 'Quiz 5 — Brand health & crisis|||Quiz 5 — Sức khỏe & khủng hoảng', [
-  { id: 'q1', question: 'Dấu hiệu sớm nhất của một khủng hoảng trong dữ liệu listening?|||Earliest signal of a crisis in listening data?', options: ['SOV tăng đều', 'Một đợt tăng tiêu cực bất thường (spike) vượt ngưỡng', 'Follower giảm nhẹ', 'Một bài quảng cáo mới'], correctIndex: 1, explanation: 'Khủng hoảng lộ ra bằng spike tiêu cực bất thường vượt ngưỡng cảnh báo.' },
-  { id: 'q2', question: 'Đâu KHÔNG phải chỉ số brand health điển hình?|||Which is NOT a typical brand-health metric?', options: ['Volume', 'Tỷ lệ sentiment', 'Share of voice', 'Số dòng code của website'], correctIndex: 3, explanation: 'Brand health gồm volume, sentiment, SOV, reach — không phải số dòng code.' },
-  { id: 'q3', question: 'Mục tiêu đúng của listening khi khủng hoảng là gì?|||The right goal of listening during a crisis?', options: ['Xoá mọi bình luận xấu', 'Thấy đợt tăng sớm, hiểu nguyên nhân và phản hồi trung thực', 'Mua thêm follower', 'Ẩn thương hiệu đi'], correctIndex: 1, explanation: 'Phát hiện sớm + hiểu driver + phản hồi trung thực, không phải xoá bình luận.' },
+  { id: 'q1', question: 'Earliest signal of a crisis in listening data?|||Dấu hiệu sớm nhất của một khủng hoảng trong dữ liệu listening?', options: ['SOV tăng đều', 'Một đợt tăng tiêu cực bất thường (spike) vượt ngưỡng', 'Follower giảm nhẹ', 'Một bài quảng cáo mới'], correctIndex: 1, explanation: 'Khủng hoảng lộ ra bằng spike tiêu cực bất thường vượt ngưỡng cảnh báo.' },
+  { id: 'q2', question: 'Which is NOT a typical brand-health metric?|||Đâu KHÔNG phải chỉ số brand health điển hình?', options: ['Volume', 'Tỷ lệ sentiment', 'Share of voice', 'Số dòng code của website'], correctIndex: 3, explanation: 'Brand health gồm volume, sentiment, SOV, reach — không phải số dòng code.' },
+  { id: 'q3', question: 'The right goal of listening during a crisis?|||Mục tiêu đúng của listening khi khủng hoảng là gì?', options: ['Xoá mọi bình luận xấu', 'Thấy đợt tăng sớm, hiểu nguyên nhân và phản hồi trung thực', 'Mua thêm follower', 'Ẩn thương hiệu đi'], correctIndex: 1, explanation: 'Phát hiện sớm + hiểu driver + phản hồi trung thực, không phải xoá bình luận.' },
 ]);
 
 /* ── Ch6 ───────────────────────────────────────────────────────────────────*/
@@ -429,9 +429,9 @@ Hành động định vị thương hiệu quanh sự kết nối, không phải
 <div class="callout"><span class="badge">Vậy thì sao</span> Luôn đẩy một phát hiện thêm một bước: "…nghĩa là khách hàng thật sự muốn ___." Câu đó chính là insight.</div>`,
   ]]);
 const c6q = quiz('sln301-quiz-6', 'Quiz 6 — Insight & trends|||Quiz 6 — Insight & xu hướng', [
-  { id: 'q1', question: 'Điều gì phân biệt một "insight" với một "con số"?|||What separates an insight from a number?', options: ['Insight có màu đẹp hơn', 'Insight là sự thật ngầm hiểu/nhu cầu hành động được đằng sau hành vi', 'Insight luôn lớn hơn', 'Không có gì khác'], correctIndex: 1, explanation: 'Insight = sự thật ngầm hiểu, nhu cầu chưa nói ra mà ta hành động được.' },
-  { id: 'q2', question: 'Khi bắt xu hướng, nên chú ý điều gì nhất?|||When trend spotting, what matters most?', options: ['Tổng số mention mọi thời điểm', 'Độ dốc — volume đang tăng nhanh trước khi đạt đỉnh', 'Màu của hashtag', 'Số ký tự bài đăng'], correctIndex: 1, explanation: 'Nhìn slope (tăng nhanh) để cưỡi xu hướng sớm, không chỉ tổng số.' },
-  { id: 'q3', question: 'Nên xếp hạng influencer chủ yếu theo gì?|||Influencers should be ranked mainly by?', options: ['Chỉ số follower', 'Reach, tương tác và độ liên quan tới chủ đề', 'Ngày tạo tài khoản', 'Số bài mỗi ngày'], correctIndex: 1, explanation: 'Reach + engagement + relevance quan trọng hơn con số follower đơn thuần.' },
+  { id: 'q1', question: 'What separates an insight from a number?|||Điều gì phân biệt một "insight" với một "con số"?', options: ['Insight có màu đẹp hơn', 'Insight là sự thật ngầm hiểu/nhu cầu hành động được đằng sau hành vi', 'Insight luôn lớn hơn', 'Không có gì khác'], correctIndex: 1, explanation: 'Insight = sự thật ngầm hiểu, nhu cầu chưa nói ra mà ta hành động được.' },
+  { id: 'q2', question: 'When trend spotting, what matters most?|||Khi bắt xu hướng, nên chú ý điều gì nhất?', options: ['Tổng số mention mọi thời điểm', 'Độ dốc — volume đang tăng nhanh trước khi đạt đỉnh', 'Màu của hashtag', 'Số ký tự bài đăng'], correctIndex: 1, explanation: 'Nhìn slope (tăng nhanh) để cưỡi xu hướng sớm, không chỉ tổng số.' },
+  { id: 'q3', question: 'Influencers should be ranked mainly by?|||Nên xếp hạng influencer chủ yếu theo gì?', options: ['Chỉ số follower', 'Reach, tương tác và độ liên quan tới chủ đề', 'Ngày tạo tài khoản', 'Số bài mỗi ngày'], correctIndex: 1, explanation: 'Reach + engagement + relevance quan trọng hơn con số follower đơn thuần.' },
 ]);
 
 /* ── Ch7 ───────────────────────────────────────────────────────────────────*/
@@ -474,9 +474,9 @@ const c7 = doc('sln301-7-1-competitor-category', '7.1 — Competitor & category 
 <div class="callout"><span class="badge">Định vị</span> Category listening trả lời "ta thắng ở đâu?" — chọn chủ đề đối thủ yếu mà thương hiệu bạn đáng tin, rồi sở hữu nó bằng nội dung và sản phẩm.</div>`,
   ]]);
 const c7q = quiz('sln301-quiz-7', 'Quiz 7 — Competitor & category|||Quiz 7 — Đối thủ & thị trường', [
-  { id: 'q1', question: 'Vì sao benchmarking đối thủ lại quan trọng?|||Why does competitive benchmarking matter?', options: ['Để sao chép nội dung đối thủ', 'Vì con số của bạn chỉ có nghĩa khi so cạnh đối thủ (SOV, sentiment)', 'Để tăng follower', 'Không thật sự cần'], correctIndex: 1, explanation: 'Chỉ số đứng một mình ít nghĩa; so cạnh đối thủ mới thấy vị thế thật.' },
-  { id: 'q2', question: '"White space" trong category listening là gì?|||What is "white space" in category listening?', options: ['Khoảng trắng trên dashboard', 'Chủ đề/nhu cầu chưa thương hiệu nào chiếm — cơ hội định vị', 'Bài đăng không có ảnh', 'Tài khoản chưa xác minh'], correctIndex: 1, explanation: 'White space = khoảng trống nhu cầu chưa ai sở hữu, cơ hội cho sản phẩm/định vị.' },
-  { id: 'q3', question: 'Category listening trả lời câu hỏi chiến lược nào?|||Category listening answers which strategic question?', options: ['"Đăng lúc mấy giờ?"', '"Ta có thể thắng ở đâu?"', '"Font nào đẹp?"', '"Ai like bài mới nhất?"'], correctIndex: 1, explanation: 'Nghe cả ngành giúp chọn nơi thương hiệu có thể thắng và sở hữu.' },
+  { id: 'q1', question: 'Why does competitive benchmarking matter?|||Vì sao benchmarking đối thủ lại quan trọng?', options: ['Để sao chép nội dung đối thủ', 'Vì con số của bạn chỉ có nghĩa khi so cạnh đối thủ (SOV, sentiment)', 'Để tăng follower', 'Không thật sự cần'], correctIndex: 1, explanation: 'Chỉ số đứng một mình ít nghĩa; so cạnh đối thủ mới thấy vị thế thật.' },
+  { id: 'q2', question: 'What is "white space" in category listening?|||"White space" trong category listening là gì?', options: ['Khoảng trắng trên dashboard', 'Chủ đề/nhu cầu chưa thương hiệu nào chiếm — cơ hội định vị', 'Bài đăng không có ảnh', 'Tài khoản chưa xác minh'], correctIndex: 1, explanation: 'White space = khoảng trống nhu cầu chưa ai sở hữu, cơ hội cho sản phẩm/định vị.' },
+  { id: 'q3', question: 'Category listening answers which strategic question?|||Category listening trả lời câu hỏi chiến lược nào?', options: ['"Đăng lúc mấy giờ?"', '"Ta có thể thắng ở đâu?"', '"Font nào đẹp?"', '"Ai like bài mới nhất?"'], correctIndex: 1, explanation: 'Nghe cả ngành giúp chọn nơi thương hiệu có thể thắng và sở hữu.' },
 ]);
 
 /* ── Ch8 ───────────────────────────────────────────────────────────────────*/
@@ -500,7 +500,7 @@ neg spike on delivery time -> add SLA + apology template -> Ops
 <h3>Ethics &amp; privacy</h3>
 <ul>
 <li><strong>Public ≠ free-for-all.</strong> Analyse aggregate patterns; don't build creepy profiles of named individuals.</li>
-<li><strong>Personal data law</strong> — Vietnam's <strong>Nghị định 13/2023/NĐ-CP (PDPD)</strong> and the EU <strong>GDPR</strong> govern how personal data is collected and used.</li>
+<li><strong>Personal data law</strong> — Vietnam's <strong>Decree 13/2023/NĐ-CP (PDPD)</strong> and the EU <strong>GDPR</strong> govern how personal data is collected and used.</li>
 <li><strong>Platform terms</strong> — respect each network's terms of service and rate limits.</li>
 <li><strong>No manipulation</strong> — listen to understand, not to astroturf or harass.</li>
 </ul>
@@ -529,9 +529,9 @@ white space "tiện học/làm" -> chiến dịch góc học bài  -> Marketing
 <div class="callout"><span class="badge">Khép vòng lặp</span> Listening chỉ sinh lời ở bước 4: <strong>hành động</strong>. Báo con số, gọi tên insight, khuyến nghị nước đi — rồi đo xem có hiệu quả, và nghe lại.</div>`,
   ]]);
 const c8q = quiz('sln301-quiz-8', 'Quiz 8 — Reporting & ethics|||Quiz 8 — Báo cáo & đạo đức', [
-  { id: 'q1', question: 'Điều làm một báo cáo listening thực sự hữu ích?|||What makes a listening report actually useful?', options: ['Càng nhiều biểu đồ càng tốt', 'Mỗi insight đi kèm một khuyến nghị hành động cụ thể', 'Chỉ hiển thị volume', 'Dùng nhiều màu'], correctIndex: 1, explanation: 'Chỉ số không kèm khuyến nghị là báo cáo hụt; phải có "so what → now what".' },
-  { id: 'q2', question: 'Văn bản luật nào ở Việt Nam chi phối dữ liệu cá nhân?|||Which Vietnamese law governs personal data?', options: ['Luật Giao thông', 'Nghị định 13/2023/NĐ-CP (PDPD)', 'Luật Doanh nghiệp', 'Không có luật nào'], correctIndex: 1, explanation: 'Nghị định 13/2023/NĐ-CP (PDPD) điều chỉnh bảo vệ dữ liệu cá nhân ở VN.' },
-  { id: 'q3', question: 'Nguyên tắc đạo đức đúng khi làm social listening?|||A correct ethics principle for social listening?', options: ['Dựng hồ sơ soi mói từng cá nhân', 'Phân tích quy luật tổng hợp, tôn trọng ToS & luật, không thao túng dư luận', 'Tạo tài khoản giả để tăng buzz', 'Bỏ qua quyền riêng tư vì dữ liệu công khai'], correctIndex: 1, explanation: 'Phân tích tổng hợp, đúng luật/ToS, không astroturf — đó là listening có đạo đức.' },
+  { id: 'q1', question: 'What makes a listening report actually useful?|||Điều làm một báo cáo listening thực sự hữu ích?', options: ['Càng nhiều biểu đồ càng tốt', 'Mỗi insight đi kèm một khuyến nghị hành động cụ thể', 'Chỉ hiển thị volume', 'Dùng nhiều màu'], correctIndex: 1, explanation: 'Chỉ số không kèm khuyến nghị là báo cáo hụt; phải có "so what → now what".' },
+  { id: 'q2', question: 'Which Vietnamese law governs personal data?|||Văn bản luật nào ở Việt Nam chi phối dữ liệu cá nhân?', options: ['Luật Giao thông', 'Nghị định 13/2023/NĐ-CP (PDPD)', 'Luật Doanh nghiệp', 'Không có luật nào'], correctIndex: 1, explanation: 'Nghị định 13/2023/NĐ-CP (PDPD) điều chỉnh bảo vệ dữ liệu cá nhân ở VN.' },
+  { id: 'q3', question: 'A correct ethics principle for social listening?|||Nguyên tắc đạo đức đúng khi làm social listening?', options: ['Dựng hồ sơ soi mói từng cá nhân', 'Phân tích quy luật tổng hợp, tôn trọng ToS & luật, không thao túng dư luận', 'Tạo tài khoản giả để tăng buzz', 'Bỏ qua quyền riêng tư vì dữ liệu công khai'], correctIndex: 1, explanation: 'Phân tích tổng hợp, đúng luật/ToS, không astroturf — đó là listening có đạo đức.' },
 ]);
 
 export default {
@@ -552,15 +552,15 @@ export default {
     requirements: 'Không cần nền kỹ thuật. Nên có tài khoản mạng xã hội để quan sát thực tế và, nếu có thể, bản dùng thử của một công cụ listening (Brandwatch/Sprout/Talkwalker) hoặc tham khảo báo cáo của YouNet Media/Buzzmetrics.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, academy nền tảng thật, sách, công cụ VN, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Social listening là gì, lộ trình 4 bước Nghe → Phân tích → Insight → Hành động.', lessons: [intro] },
-    { title: 'Chương 1 — Social listening là gì|||Chapter 1 — What is social listening', description: 'Listening vs monitoring, giá trị, use case.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Hệ sinh thái dữ liệu|||Chapter 2 — Social-data ecosystem', description: 'Nguồn dữ liệu, mention & buzz, API/crawl, nền tảng.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Truy vấn & bộ lọc|||Chapter 3 — Queries & filters', description: 'Keyword, boolean, loại nhiễu, tiếng Việt.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Sentiment & chủ đề|||Chapter 4 — Sentiment & topics', description: 'Sentiment, topic/theme, share of voice.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Thương hiệu & khủng hoảng|||Chapter 5 — Brand & crisis', description: 'Brand health, phát hiện khủng hoảng, cảnh báo sớm.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Insight & xu hướng|||Chapter 6 — Insight & trends', description: 'Consumer insight, trend spotting, influencer.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Đối thủ & thị trường|||Chapter 7 — Competitor & category', description: 'Benchmarking, category listening, white space.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Báo cáo & hành động|||Chapter 8 — Reporting & action', description: 'Dashboard, KPI, insight → chiến lược, đạo đức.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, academy nền tảng thật, sách, công cụ VN, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Social listening là gì, lộ trình 4 bước Nghe → Phân tích → Insight → Hành động.', lessons: [intro] },
+    { title: 'Chapter 1 — What is social listening|||Chương 1 — Social listening là gì', description: 'Listening vs monitoring, giá trị, use case.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Social-data ecosystem|||Chương 2 — Hệ sinh thái dữ liệu', description: 'Nguồn dữ liệu, mention & buzz, API/crawl, nền tảng.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Queries & filters|||Chương 3 — Truy vấn & bộ lọc', description: 'Keyword, boolean, loại nhiễu, tiếng Việt.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Sentiment & topics|||Chương 4 — Sentiment & chủ đề', description: 'Sentiment, topic/theme, share of voice.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Brand & crisis|||Chương 5 — Thương hiệu & khủng hoảng', description: 'Brand health, phát hiện khủng hoảng, cảnh báo sớm.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Insight & trends|||Chương 6 — Insight & xu hướng', description: 'Consumer insight, trend spotting, influencer.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Competitor & category|||Chương 7 — Đối thủ & thị trường', description: 'Benchmarking, category listening, white space.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Reporting & action|||Chương 8 — Báo cáo & hành động', description: 'Dashboard, KPI, insight → chiến lược, đạo đức.', lessons: [c8, c8q] },
   ],
 };

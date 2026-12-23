@@ -121,7 +121,7 @@ export async function taoTenDangNhapDep(o: { fullName?: string | null; email: st
   const lam = (x: string | null | undefined) => String(x ?? '')
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd')
     .toLowerCase().replace(/[^a-z0-9._]+/g, '').replace(/[._]{2,}/g, '.')
-    .replace(/^[._]+|[._]+$/g, '').slice(0, 24).replace(/[._]+$/g, '');
+    .replace(/^[._]+|[._]+$/g, '').slice(0, 24).replace(/(?<![._])[._]+$/g, '');
   const ungVien = [lam(o.goiY), lam(o.fullName), lam(o.email.split('@')[0])]
     .filter((t, i, a) => t.length >= 3 && a.indexOf(t) === i && !loiCuaTen(t));
   if (!ungVien.length) ungVien.push('ban.moi');

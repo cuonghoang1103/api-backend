@@ -340,7 +340,7 @@ export default {
         // q6 · đáp án 1
         mcq({
           prompt: B(
-            'The same 5.406-byte file served three ways on nginx/1.27.5, with a <code>.gz</code> built by <code>gzip -9</code> sitting beside it.' + code(
+            'The same 5,406-byte file served three ways on nginx/1.27.5, with a <code>.gz</code> built by <code>gzip -9</code> sitting beside it.' + code(
               'khong nen              Content-Length: 5406   ETag: "6aa20570-151e"\n' +
               'gzip TAI CHO (muc 5)   (khong co Content-Length)\n' +
               '                       ETag: W/"6aa20570-151e"   Content-Encoding: gzip\n' +
@@ -416,7 +416,7 @@ export default {
         // q8 · đáp án 0
         mcq({
           prompt: B(
-            'Two range requests against the same 200.000-byte file, measured on nginx/1.27.5.' + code(
+            'Two range requests against the same 200,000-byte file, measured on nginx/1.27.5.' + code(
               '$ curl -sI -H "Range: bytes=0-99" /lon.bin\n' +
               'HTTP/1.1 206 Partial Content\n' +
               'Content-Length: 100\n' +
@@ -504,7 +504,7 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'The zone holds the key index and metadata in shared memory — roughly 8.000 keys per megabyte — while the bodies live on disk under <code>max_size</code>. Running out of ZONE evicts entries even when there is disk to spare, so size the zone for your number of distinct URLs rather than for your content size. <code>inactive</code> is independent of freshness: an entry can be stale and still present because it is popular, or fresh and deleted because nobody wanted it. Freshness is <code>proxy_cache_valid</code>. And <code>levels=</code> exists purely because of the filesystem: without it every cached body lands in one directory, and a directory with a million entries is slow for everything, including the cleanup process.',
+            'The zone holds the key index and metadata in shared memory — roughly 8,000 keys per megabyte — while the bodies live on disk under <code>max_size</code>. Running out of ZONE evicts entries even when there is disk to spare, so size the zone for your number of distinct URLs rather than for your content size. <code>inactive</code> is independent of freshness: an entry can be stale and still present because it is popular, or fresh and deleted because nobody wanted it. Freshness is <code>proxy_cache_valid</code>. And <code>levels=</code> exists purely because of the filesystem: without it every cached body lands in one directory, and a directory with a million entries is slow for everything, including the cleanup process.',
             'Vùng zone giữ chỉ mục khoá và siêu dữ liệu trong bộ nhớ dùng chung — cỡ 8.000 khoá mỗi megabyte — còn phần thân nằm trên đĩa dưới trần <code>max_size</code>. Hết ZONE thì các mục bị đẩy đi kể cả khi đĩa còn thừa, nên hãy tính vùng zone theo SỐ URL khác nhau chứ đừng tính theo dung lượng nội dung. <code>inactive</code> độc lập với chuyện tươi hay cũ: một mục có thể đã cũ mà vẫn còn đó vì nó đắt khách, hoặc còn tươi mà bị xoá vì chẳng ai thèm. Tươi hay cũ là chuyện của <code>proxy_cache_valid</code>. Còn <code>levels=</code> tồn tại thuần vì hệ tệp: không có nó thì mọi thân phản hồi rơi vào MỘT thư mục, mà một thư mục cả triệu mục thì chậm với mọi thao tác, kể cả tiến trình dọn dẹp.',
           ),
         }),
@@ -947,10 +947,10 @@ export default {
         mcq({
           prompt: B(
             'Two measurements from the course, on the same machine and the same URL.' + code(
-              'Bat tay TLS, tach rieng (appconnect - connect) : trung vi 4,23 ms\n' +
+              'Bat tay TLS, tach rieng (appconnect - connect) : trung vi 4.23 ms\n' +
               '\n' +
-              '100 request qua MOT ket noi   :   30 ms tong  =  0,30 ms/request\n' +
-              '100 request qua 100 ket noi   : 1066 ms tong  = 10,66 ms/request',
+              '100 request qua MOT ket noi   :   30 ms tong  =  0.30 ms/request\n' +
+              '100 request qua 100 ket noi   : 1066 ms tong  = 10.66 ms/request',
             ) + 'What should you change first?',
             'Hai phép đo trong giáo trình, trên cùng một máy và cùng một URL.' + code(
               'Bat tay TLS, tach rieng (appconnect - connect) : trung vi 4,23 ms\n' +
@@ -965,7 +965,7 @@ export default {
               'Bất cứ thứ gì giữ kết nối MỞ — <code>keepalive_timeout</code> để nguyên mặc định, HTTP/2 bật thật, nối lại phiên, và keepalive lên upstream — vì một cú bắt tay tính theo KẾT NỐI chứ không theo request',
             ),
             B(
-              'The cipher list, because 4,23 ms of handshake is the dominant term and a cheaper suite reduces it directly',
+              'The cipher list, because 4.23 ms of handshake is the dominant term and a cheaper suite reduces it directly',
               'Danh sách bộ mã, vì 4,23 ms bắt tay là số hạng lớn nhất và một bộ mã rẻ hơn sẽ giảm thẳng nó',
             ),
             B(
@@ -1029,9 +1029,9 @@ export default {
               '  HTTP/2   : 28 ms\n' +
               '  HTTP/1.1 : 27 ms\n' +
               '\n' +
-              'Kich thuoc header gui di (curl bao cao), cookie 1,5KB, 20 request:\n' +
-              '  HTTP/2   : tong 31.951 byte\n' +
-              '  HTTP/1.1 : tong 31.991 byte',
+              'Kich thuoc header gui di (curl bao cao), cookie 1.5KB, 20 request:\n' +
+              '  HTTP/2   : tong 31,951 byte\n' +
+              '  HTTP/1.1 : tong 31,991 byte',
             ) + 'What is the honest conclusion?',
             'Có người bấm giờ HTTP/2 trên máy mình rồi đưa hai con số này ra làm bằng chứng rằng không đáng bật nó.' + code(
               '50 tai nguyen nho, mot lenh curl, cung mot may:\n' +
@@ -1199,7 +1199,7 @@ export default {
               '   -> 2 x 200,  4 x 429\n' +
               '   error.log: limiting connections by zone "ket"\n' +
               '\n' +
-              'B) 20 ket noi kieu slowloris (gui mot header moi 0,5 giay, KHONG BAO GIO\n' +
+              'B) 20 ket noi kieu slowloris (gui mot header moi 0.5 giay, KHONG BAO GIO\n' +
               '   ket thuc phan header)\n' +
               '   client_header_timeout 60s (mac dinh), CO limit_conn 2\n' +
               '     sau 8s: con song 20, bi dong 0\n' +
@@ -1252,10 +1252,10 @@ export default {
             'A 20 MB upload limit, probed two ways on nginx/1.27.5.' + code(
               'client_max_body_size 20m;\n' +
               '\n' +
-              '25MB, co Content-Length  -> 413, da GUI LEN          0 byte,  0,0003s\n' +
-              '19MB, co Content-Length  -> 200, da gui len 19.000.000 byte\n' +
+              '25MB, co Content-Length  -> 413, da GUI LEN          0 byte,  0.0003s\n' +
+              '19MB, co Content-Length  -> 200, da gui len 19,000,000 byte\n' +
               '25MB, CHUNKED (khong khai do dai)\n' +
-              '                         -> 413, da GUI LEN 25.003.061 byte',
+              '                         -> 413, da GUI LEN 25,003,061 byte',
             ) + 'What does the third row mean for the value of this limit?',
             'Một giới hạn tải lên 20 MB, dò theo hai cách trên nginx/1.27.5.' + code(
               'client_max_body_size 20m;\n' +
@@ -1377,7 +1377,7 @@ export default {
             'Ten rapid requests through three spellings of the same <code>rate=2r/s</code>, measured on nginx/1.27.5 against a real content handler.' + code(
               'A) limit_req zone=z;                 200 503 503 503 503 503 503 503 503 503\n' +
               'B) limit_req zone=z burst=5;         200 200 200 200 200 200 200 200 200 200\n' +
-              '   (moi request sau cai dau tien cach nhau ~0,5s)\n' +
+              '   (moi request sau cai dau tien cach nhau ~0.5s)\n' +
               'C) limit_req zone=z burst=5 nodelay; 200 200 200 200 200 503 503 503 503 503',
             ) + 'Which reading is correct?',
             'Mười request nhanh qua ba cách viết của cùng mức <code>rate=2r/s</code>, đo trên nginx/1.27.5 với một handler nội dung thật.' + code(

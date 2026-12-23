@@ -6,7 +6,7 @@
  * lần 3 (migrate + seed + kho:chuan-bi) 23/23. Phá thử N+1 trên bản clone ⇒ "5 bài/trang → 7, 50 bài/trang → 28" bị bắt;
  * checkpoint-4 cũng trượt vì oxlint bắt hàm demBinhLuan không còn dùng.
  */
-import { lienKet, spring } from '../_chung.mjs';
+import { lienKet, spring, ve } from '../_chung.mjs';
 
 const SCRIPT = `// Checkpoint 5 — tự chấm: feed phân trang cursor (không trùng, không sót — kể cả bài TRÙNG giờ tạo và bài mới chen vào giữa),
 // commentCount đúng với CSDL, số truy vấn mỗi trang KHÔNG tăng theo số bài (không N+1), bình luận + quyền xoá + cascade,
@@ -423,8 +423,8 @@ $ git tag
 ch1 ch2 ch3 ch4 ch5 `;
 
 const THE = [
-  lienKet({ khoa: 'testing', bai: 'tst-5-3-validation', title: 'Testing 5.3 — Kiểm dữ liệu vào và phản hồi lỗi', sub: 'Viết test cho 400/422 và một định dạng lỗi — Chương 8 của khoá này dùng lại.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'api-design', bai: 'api-3-5-lab', title: 'API Design 3.5 — Lab 3: danh sách bảo trì', sub: 'Thêm một lab phân trang con trỏ + lọc + sắp xếp để luyện tay.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-5-3-validation', title: 'Testing 5.3 — Validation and error responses: 400, 422 and one error format|||Testing 5.3 — Kiểm dữ liệu vào và phản hồi lỗi', sub: 'Writing tests for 400/422 and one error format; Chapter 8 of this course reuses them.|||Viết test cho 400/422 và một định dạng lỗi — Chương 8 của khoá này dùng lại.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-3-5-lab', title: 'API Design 3.5 — Lab 3: the maintenance list (cursor, filters, severity order, include — with rubric)|||API Design 3.5 — Lab 3: danh sách bảo trì', sub: 'One more lab on cursor pagination + filtering + sorting, for practice.|||Thêm một lab phân trang con trỏ + lọc + sắp xếp để luyện tay.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const BANG_EN = `<table>
@@ -510,7 +510,7 @@ ${BANG_EN}
 <div class="out">${OUT_GIT}</div>
 <p>Six commits on <code>ch5/binh-luan</code>, a README section "Quyết định Chương 5", merged with <code>--no-ff</code> so <code>main</code> reads one line per chapter, tagged <code>ch5</code>. Lab containers stopped and removed (with their volumes).</p>
 
-${spring(false, 'In a Spring project the same checkpoint is a <code>@SpringBootTest</code> with Testcontainers: insert the tie case with <code>JdbcTemplate</code>, walk your keyset endpoint with <code>TestRestTemplate</code>/<code>MockMvc</code>, count statements with Hibernate statistics (<code>getPrepareStatementCount()</code>) for 5 and 50 items, and assert every error body is a <code>ProblemDetail</code>.', [
+${spring(true, 'In a Spring project the same checkpoint is a <code>@SpringBootTest</code> with Testcontainers: insert the tie case with <code>JdbcTemplate</code>, walk your keyset endpoint with <code>TestRestTemplate</code>/<code>MockMvc</code> (Spring Boot 4 only creates them if you add <code>@AutoConfigureTestRestTemplate</code> or <code>@AutoConfigureMockMvc</code>; <code>TestRestTemplate</code> also needs the test dependencies <code>spring-boot-resttestclient</code> and <code>spring-boot-restclient</code>), count statements with Hibernate statistics (<code>getPrepareStatementCount()</code>) for 5 and 50 items, and assert every error body is a <code>ProblemDetail</code>.', [
   ['sb-11-4-testcontainers', 'Spring Boot 11.4 — Testcontainers: tests against a real database'],
   ['sb-7-1-n-cong-1', 'Spring Boot 7.1 — The N+1 problem: detect and fix'],
 ])}
@@ -553,7 +553,7 @@ ${spring(false, 'In a Spring project the same checkpoint is a <code>@SpringBootT
 <li>Every error seen during the run is validated against the contract.</li>
 <li>We watched it fail for real reasons and fixed two flaws in the checkpoint itself.</li>
 </ul>
-${THE}
+${ve(THE, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -608,7 +608,7 @@ ${BANG_VI}
 <div class="out">${OUT_GIT}</div>
 <p>Sáu commit trên <code>ch5/binh-luan</code>, một mục README "Quyết định Chương 5", merge bằng <code>--no-ff</code> để <code>main</code> đọc mỗi chương một dòng, gắn tag <code>ch5</code>. Container lab đã dừng và xoá (kèm volume).</p>
 
-${spring(false, 'Trong dự án Spring, checkpoint này là một <code>@SpringBootTest</code> với Testcontainers: chèn ca trùng giờ bằng <code>JdbcTemplate</code>, đi hết endpoint keyset bằng <code>TestRestTemplate</code>/<code>MockMvc</code>, đếm câu lệnh bằng Hibernate statistics (<code>getPrepareStatementCount()</code>) cho 5 và 50 phần tử, và khẳng định mọi thân lỗi là <code>ProblemDetail</code>.', [
+${spring(false, 'Trong dự án Spring, checkpoint này là một <code>@SpringBootTest</code> với Testcontainers: chèn ca trùng giờ bằng <code>JdbcTemplate</code>, đi hết endpoint keyset bằng <code>TestRestTemplate</code>/<code>MockMvc</code> (Spring Boot 4 chỉ tạo hai thứ này khi bạn thêm <code>@AutoConfigureTestRestTemplate</code> hoặc <code>@AutoConfigureMockMvc</code>; riêng <code>TestRestTemplate</code> còn cần hai dependency test <code>spring-boot-resttestclient</code> và <code>spring-boot-restclient</code>), đếm câu lệnh bằng Hibernate statistics (<code>getPrepareStatementCount()</code>) cho 5 và 50 phần tử, và khẳng định mọi thân lỗi là <code>ProblemDetail</code>.', [
   ['sb-11-4-testcontainers', 'Spring Boot 11.4 — Testcontainers: test với CSDL thật'],
   ['sb-7-1-n-cong-1', 'Spring Boot 7.1 — Vấn đề N+1: phát hiện và sửa'],
 ])}
@@ -651,7 +651,7 @@ ${spring(false, 'Trong dự án Spring, checkpoint này là một <code>@SpringB
 <li>Mọi lỗi gặp trong lượt chấm đều được soát theo hợp đồng.</li>
 <li>Ta đã thấy nó trượt vì lý do thật, và sửa hai lỗi trong chính checkpoint.</li>
 </ul>
-${THE}
+${ve(THE, 'vi')}
 </div>
 `,
 };

@@ -18,7 +18,7 @@ export default {
   lessons: [
 
     {
-      title: '9.1 — Why device.gateway.ts is 1.113 lines|||9.1 — Vì sao device.gateway.ts là 1.113 dòng',
+      title: '9.1 — Why device.gateway.ts is 1,113 lines|||9.1 — Vì sao device.gateway.ts là 1.113 dòng',
       slug: 'io-9-1-vi-sao',
       type: 'VIDEO',
       description: 'ESP32 firmware có ws.h (Arduino WebSocket) — không có socket.io-client. Phải tự viết reconnect, heartbeat, room fanout, auth. Đó là 1.113 dòng vs 668 của messaging (đo 14/11/2026) — nhưng chỉ ~8% là phần socket.io làm hộ được.',
@@ -26,7 +26,7 @@ export default {
 ${G09_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 9 · Lesson 9.1</span>
-<h2>Why device.gateway.ts is 1.035 lines <em>(measured 14/11/2026: 1,113)</em></h2>
+<h2>Why device.gateway.ts is 1,035 lines <em>(measured 14/11/2026: 1,113)</em></h2>
 <p class="lead">Chapter 8 showed why socket.io is wrong for CRDT (Yjs binary). This chapter shows why it&#39;s wrong for embedded devices — and what fallback pattern this repo uses.</p>
 
 <h3>Size comparison</h3>
@@ -208,8 +208,8 @@ node do91.mjs                               <span class="tok-comment">  # cùng 
 <ul><li><code>device.gateway.ts</code> is 1,035 lines against 518 for <code>messaging.socket.ts</code>.</li><li>It must hand-write everything socket.io gives for free: reconnect, heartbeat, room fanout, auth.</li><li>That is because ESP32 firmware has no socket.io-client.</li><li>The bridge pattern relays telemetry into socket.io on the dashboard tier.</li><li>So each side uses the right tool for its tier.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Arduino WebSocketsClient</span><span class="lc-sub">github.com/Links2004/arduinoWebSockets — thư viện WS phổ biến cho ESP32/Arduino.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MQTT — the IoT standard</span><span class="lc-sub">mqtt.org — protocol chuẩn cho IoT, alternative cho raw ws.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Arduino WebSocketsClient</span><span class="lc-sub">github.com/Links2004/arduinoWebSockets — a widely used WS library for ESP32/Arduino.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MQTT — the IoT standard</span><span class="lc-sub">mqtt.org — the standard IoT protocol, an alternative to raw ws.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Bài 9.1</span>
@@ -411,7 +411,7 @@ ${G09_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 9 · Lesson 9.2</span>
 <h2>Manual reconnect logic</h2>
-<p class="lead">Socket.io-client handles reconnect automatically (Chapter 1.3). Raw ws + Arduino needs you to write it yourself — and with 1.000 devices power-cycling together, the pattern MUST be jittered to avoid a reconnect storm.</p>
+<p class="lead">Socket.io-client handles reconnect automatically (Chapter 1.3). Raw ws + Arduino needs you to write it yourself — and with 1,000 devices power-cycling together, the pattern MUST be jittered to avoid a reconnect storm.</p>
 
 <h3>Simple exponential backoff (Arduino C++)</h3>
 <pre><code class="language-cpp">// ESP32 firmware
@@ -657,7 +657,7 @@ node tim92.mjs                      <span class="tok-comment">  # nhịp tim 30 
 <ul><li>Raw-ws reconnection on the device tier must be hand-written.</li><li>Use exponential backoff: 1s → 2s → 5s, capped at 30s.</li><li>Add ±20% jitter so 1,000 devices do not power-cycle in unison.</li><li>Add a heartbeat, native or application-level, to detect a dead link.</li><li>Log the gap between reconnects server-side to spot unhealthy devices.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 6455 — WebSocket ping/pong</span><span class="lc-sub">tools.ietf.org/html/rfc6455#section-5.5.2 — spec chính thức cho ping frames.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 6455 — WebSocket ping/pong</span><span class="lc-sub">tools.ietf.org/html/rfc6455#section-5.5.2 — the official spec for ping frames.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Bài 9.2</span>
@@ -951,7 +951,7 @@ socket.on('message', (data) =&gt; {
 });
 </code></pre>
 
-<h3>Custom binary — cho telemetry high-freq</h3>
+<h3>Custom binary — for high-frequency telemetry</h3>
 <pre><code class="language-cpp">// 8 byte: 2 float + 4 byte timestamp
 uint8_t buf[8];
 memcpy(buf,     &amp;temp, 4);
@@ -1104,8 +1104,8 @@ node gay93.mjs              <span class="tok-comment">  # khung không phải JS
 <ul><li>JSON framing is good enough at low frequency (~1/s per device) and easy to debug.</li><li>Custom binary or Protobuf at high frequency (&gt;10/s) cuts bandwidth ~6× and parse time ~50×.</li><li>The binary cost is debuggability and schema management.</li><li>The choice is a frequency threshold, not a universal rule.</li><li>This repo uses JSON because of its current scale (~10 devices).</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">ArduinoJson</span><span class="lc-sub">arduinojson.org — chuẩn cho JSON trên ESP32/Arduino.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MessagePack</span><span class="lc-sub">msgpack.org — binary JSON-compatible, có lib cho C++ và JS.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">ArduinoJson</span><span class="lc-sub">arduinojson.org — the standard library for JSON on ESP32/Arduino.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MessagePack</span><span class="lc-sub">msgpack.org — binary and JSON-compatible, with libraries for C++ and JS.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Bài 9.3</span>
@@ -1513,7 +1513,7 @@ node lenh94.mjs 3 0 ; node lenh94.mjs 3 2                         <span class="t
 <ul><li>The bridge relays from raw ws (device tier) into a socket.io room (dashboard tier).</li><li>It uses <code>io.to(&#96;device:XX&#96;).emit(...)</code> to reach the dashboard.</li><li>The loose coupling lets you swap either tier independently.</li><li>Permission checks are required in BOTH directions.</li><li>End-to-end latency is 20-100ms depending on the network.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Lesson 3.1 — Rooms</span><span class="lc-sub">/courses/socket-io/learn${REF} — pattern <code>device:XX</code> là instance của per-resource room.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Lesson 3.1 — Rooms</span><span class="lc-sub">/courses/socket-io/learn${REF} — pattern <code>device:XX</code> is an instance of a per-resource room.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Bài 9.4</span>
@@ -1739,7 +1739,7 @@ ${G09_5}
 <div class="ml-en">
 <span class="eyebrow">Chapter 9 · Lesson 9.5</span>
 <h2>When socket.io is enough after all</h2>
-<p class="lead">The 1.035-line device gateway is only necessary because ESP32 doesn&#39;t have socket.io-client. <em>(Measured 14/11/2026: 1,113 lines, ~8% of it protocol plumbing — and the ESP32 library this repo uses does ship a socket.io client; see below.)</em> If your &quot;device&quot; is anything else, socket.io still probably wins.</p>
+<p class="lead">The 1,035-line device gateway is only necessary because ESP32 doesn&#39;t have socket.io-client. <em>(Measured 14/11/2026: 1,113 lines, ~8% of it protocol plumbing — and the ESP32 library this repo uses does ship a socket.io client; see below.)</em> If your &quot;device&quot; is anything else, socket.io still probably wins.</p>
 
 <h3>The client-support table</h3>
 <div class="out">Platform                socket.io-client available?
@@ -1798,7 +1798,7 @@ Bridge benefit:
 <p><strong>Do not choose raw ws because it is &quot;lightweight&quot;.</strong> You save ~150 KB of library <em>(measured: socket.io-client 4.8.3 is 46,822 B minified, 14,717 B gzip)</em> and write 800 lines of code plus reconnect bugs plus heartbeat bugs. Choose it only when the client platform LEAVES YOU NO CHOICE (embedded).</p>
 </div>
 
-<h3>Alternative — HTTP polling cho device</h3>
+<h3>Alternative — HTTP polling for the device</h3>
 <pre><code class="language-cpp">// Neu WebSocket khong on dinh, device co the poll HTTP
 void loop() {
   if (millis() - lastPoll &gt; 5000) {
@@ -2094,7 +2094,7 @@ EIO3=1 npx tsx may9.ts &amp;  node tay95.mjs 3                   <span class="to
         timeLimitSeconds: 600,
         questions: [
           {
-            question: 'Why is device.gateway.ts (1.113 lines) larger than messaging.socket.ts (668 lines)?|||Vì sao device.gateway.ts (1.113 dòng) lớn hơn messaging.socket.ts (668 dòng)?',
+            question: 'Why is device.gateway.ts (1,113 lines) larger than messaging.socket.ts (668 lines)?|||Vì sao device.gateway.ts (1.113 dòng) lớn hơn messaging.socket.ts (668 dòng)?',
             options: [
               'Mostly the robot’s own work — streaming voice (~35% of the file), commands, logs, telemetry; only ~8% is protocol plumbing socket.io would give for free (heartbeat, event routing)|||Phần lớn là việc riêng của robot — bơm tiếng nói (~35% tệp), lệnh, log, telemetry; chỉ ~8% là ống nước giao thức socket.io cho không (heartbeat, chuyển sự kiện)',
               'Device gateway handles more traffic|||Device gateway handle nhiều traffic hơn',
@@ -2105,9 +2105,9 @@ EIO3=1 npx tsx may9.ts &amp;  node tay95.mjs 3                   <span class="to
             points: 1,
           },
           {
-            question: '1.000 ESP32 devices power-cycle simultaneously after outage. What must the reconnect logic do?|||1.000 ESP32 device power-cycle đồng thời sau outage. Reconnect logic phải làm gì?',
+            question: '1,000 ESP32 devices power-cycle simultaneously after outage. What must the reconnect logic do?|||1.000 ESP32 device power-cycle đồng thời sau outage. Reconnect logic phải làm gì?',
             options: [
-              'Exponential backoff with JITTER (±20%) — otherwise 1.000 devices all attempt at t=30s and server can be overwhelmed|||Exponential backoff với JITTER (±20%) — không thì 1.000 device đều thử ở t=30s và server có thể overload',
+              'Exponential backoff with JITTER (±20%) — otherwise 1,000 devices all attempt at t=30s and server can be overwhelmed|||Exponential backoff với JITTER (±20%) — không thì 1.000 device đều thử ở t=30s và server có thể overload',
               'Immediate retry every 100ms|||Thử lại ngay mỗi 100ms',
               'Wait 10 minutes before retry|||Đợi 10 phút mới retry',
               'Give up after first failure|||Bỏ cuộc sau lần fail đầu',
@@ -2118,7 +2118,7 @@ EIO3=1 npx tsx may9.ts &amp;  node tay95.mjs 3                   <span class="to
           {
             question: 'JSON parsing on ESP32 costs ~5ms and ~2 KB RAM per parse. When to switch to binary?|||Parse JSON trên ESP32 tốn ~5ms và ~2 KB RAM per parse. Khi nào chuyển binary?',
             options: [
-              'When telemetry frequency exceeds ~10 msg/s per device — JSON is fine for &lt;1/s; use MessagePack/CBOR for 1-10/s; use custom binary/Protobuf for &gt;10/s|||Khi tần suất telemetry vượt ~10 msg/s per device — JSON OK cho &lt;1/s; dùng MessagePack/CBOR cho 1-10/s; custom binary/Protobuf cho &gt;10/s',
+              'When telemetry frequency exceeds ~10 msg/s per device — JSON is fine for <1/s; use MessagePack/CBOR for 1-10/s; use custom binary/Protobuf for >10/s|||Khi tần suất telemetry vượt ~10 msg/s per device — JSON OK cho <1/s; dùng MessagePack/CBOR cho 1-10/s; custom binary/Protobuf cho >10/s',
               'Always immediately|||Luôn luôn ngay',
               'Never — JSON always wins|||Không bao giờ — JSON luôn thắng',
               'Only for security|||Chỉ vì bảo mật',
@@ -2129,7 +2129,7 @@ EIO3=1 npx tsx may9.ts &amp;  node tay95.mjs 3                   <span class="to
           {
             question: 'How does dashboard tier receive device telemetry?|||Dashboard tier nhận device telemetry thế nào?',
             options: [
-              'Bridge pattern: device sends via raw ws → gateway forwards to socket.io room <code>device:XX</code> → dashboard subscribes via socket.io <code>maker:device:join</code>. Loose coupling: swapping either tier does not affect the other|||Bridge pattern: device gửi qua raw ws → gateway forward vào socket.io room <code>device:XX</code> → dashboard subscribe qua socket.io <code>maker:device:join</code>. Loose coupling: swap tier nào cũng không affect tier kia',
+              'Bridge pattern: device sends via raw ws → gateway forwards to socket.io room `device:XX` → dashboard subscribes via socket.io `maker:device:join`. Loose coupling: swapping either tier does not affect the other|||Bridge pattern: device gửi qua raw ws → gateway forward vào socket.io room `device:XX` → dashboard subscribe qua socket.io `maker:device:join`. Loose coupling: swap tier nào cũng không affect tier kia',
               'Direct WebSocket connection to device|||WebSocket trực tiếp đến device',
               'HTTP polling|||HTTP polling',
               'MQTT broker|||MQTT broker',
@@ -2138,7 +2138,7 @@ EIO3=1 npx tsx may9.ts &amp;  node tay95.mjs 3                   <span class="to
             points: 1,
           },
           {
-            question: 'You&#39;re building a mobile chat app. Which client library?|||Bạn build mobile chat app. Client library nào?',
+            question: 'You\'re building a mobile chat app. Which client library?|||Bạn build mobile chat app. Client library nào?',
             options: [
               'socket.io-client-swift (iOS) or socket.io-client-java (Android) — native libraries exist for both platforms, API similar to web socket.io-client, no need for bridge or raw ws|||socket.io-client-swift (iOS) hoặc socket.io-client-java (Android) — native library có cho cả hai, API giống web socket.io-client, không cần bridge hay raw ws',
               'Raw WebSocket for lightweight|||Raw WebSocket cho lightweight',

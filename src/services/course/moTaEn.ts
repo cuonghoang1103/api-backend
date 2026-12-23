@@ -4,6 +4,8 @@
  * content/courses-en/<khoá>.json = { "<mã băm câu tiếng Việt>": "<EN>" }, dịch bằng scripts/khoa-hoc-dich-en.py.
  * Tra theo MÃ BĂM của chính câu tiếng Việt: ai sửa câu gốc thì bản EN cũ tự thôi hiện, không bao giờ lệch nghĩa.
  * API thêm trường MỚI (`descriptionEn`…), không đổi trường cũ: app iOS / desktop đang đọc `description` nguyên chuỗi.
+ * TÊN khoá / chương / bài nằm trong CSDL dạng "EN|||VI"; môn Academy lấy từ syllabus FLM có nửa EN còn tiếng Việt ("Session 1 — Tiết 1:").
+ * Tra bằng mã băm của CẢ chuỗi tên ⇒ thay nửa EN, giữ nguyên nửa VI (nguồn cụm từ: content/courses-en/_cum-ten.json).
  * Thiếu tệp hoặc thiếu câu ⇒ không có trường …En, client hiện tiếng Việt.
  */
 import { createHash } from 'node:crypto';
@@ -36,7 +38,14 @@ export const xoaDemMoTaEn = (): void => dem.clear();
 
 const TRUONG = ['shortDescription', 'description', 'requirements', 'whatYouLearn'] as const;
 type CoMoTa = { [K in (typeof TRUONG)[number]]?: string | null };
-type ThemEn = { [K in (typeof TRUONG)[number] as `${K}En`]?: string };
+type ThemEn = { [K in (typeof TRUONG)[number] as `${K}En`]?: string } & { title?: string };
+
+/** Tên "EN|||VI" có nửa EN đã dịch lại ⇒ tên mới; không có ⇒ undefined. */
+function tenEn(ten: unknown, tu: Tu): string | undefined {
+  if (typeof ten !== 'string' || !ten.includes('|||')) return undefined;
+  const e = tu[bamCau(ten)];
+  return e ? `${e}|||${ten.slice(ten.indexOf('|||') + 3)}` : undefined;
+}
 
 function them<T extends object>(o: T, tu: Tu): T & ThemEn {
   const en: ThemEn = {};
@@ -46,7 +55,14 @@ function them<T extends object>(o: T, tu: Tu): T & ThemEn {
     const e = tu[bamCau(v)];
     if (e) en[`${k}En`] = e;
   }
+  const ten = tenEn((o as { title?: unknown }).title, tu);
+  if (ten) en.title = ten;
   return Object.keys(en).length ? { ...o, ...en } : o;
+}
+
+/** Không xin EN của bài thì vẫn sửa TÊN bài: tên hiện ngay ở mục lục, gói không nặng thêm. */
+function tenBai<L extends object>(ds: L[], tu: Tu): L[] {
+  return ds.map((l) => { const t = tenEn((l as { title?: unknown }).title, tu); return t ? { ...l, title: t } : l; });
 }
 
 /**
@@ -59,13 +75,15 @@ export function themMoTaEn<L extends object, S extends { lessons: L[] }, C exten
   if (tu === TRONG) return baiHoc ? { ...khoa, coEnBai: true } : khoa;
   return {
     ...them(khoa, tu),
-    sections: khoa.sections.map((s) => ({ ...them(s, tu), lessons: baiHoc ? s.lessons.map((l) => them(l, tu)) : s.lessons })),
+    sections: khoa.sections.map((s) => ({ ...them(s, tu), lessons: baiHoc ? s.lessons.map((l) => them(l, tu)) : tenBai(s.lessons, tu) })),
     ...(baiHoc ? { coEnBai: true as const } : {}),
   };
 }
 
-/** Mô tả EN của MỘT bài (đường `/:courseId/lessons/:lessonId`). */
-export function moTaBaiEn(slug: string | null | undefined, moTa: string | null): { descriptionEn?: string } {
-  const e = slug && moTa && !moTa.includes('|||') ? tuDien(slug)[bamCau(moTa)] : undefined;
-  return e ? { descriptionEn: e } : {};
+/** Mô tả EN (và tên có nửa EN đã sửa) của MỘT bài (đường `/:courseId/lessons/:lessonId`). */
+export function moTaBaiEn(slug: string | null | undefined, moTa: string | null, ten?: string | null): { descriptionEn?: string; title?: string } {
+  const tu = slug ? tuDien(slug) : TRONG;
+  const e = moTa && !moTa.includes('|||') ? tu[bamCau(moTa)] : undefined;
+  const t = tenEn(ten, tu);
+  return { ...(e ? { descriptionEn: e } : {}), ...(t ? { title: t } : {}) };
 }

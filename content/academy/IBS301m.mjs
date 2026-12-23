@@ -38,8 +38,8 @@ const taiLieu = doc('ibs301m-0-0-tai-lieu', '📚 Course materials & references|
 </ul>
 <h3>🛠️ Tools</h3>
 <ul>
-<li><a href="https://www.hofstede-insights.com/country-comparison-tool" target="_blank" rel="noopener">Hofstede Country Comparison</a> — so sánh văn hoá quốc gia</li>
-<li><a href="https://tradingeconomics.com/" target="_blank" rel="noopener">Trading Economics</a> — dữ liệu PESTEL theo quốc gia</li>
+<li><a href="https://www.hofstede-insights.com/country-comparison-tool" target="_blank" rel="noopener">Hofstede Country Comparison</a> — compare national cultures</li>
+<li><a href="https://tradingeconomics.com/" target="_blank" rel="noopener">Trading Economics</a> — PESTEL data by country</li>
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>
 <ol>
@@ -493,15 +493,15 @@ export default {
     requirements: 'Kiến thức quản trị/kinh doanh nền tảng (chiến lược, marketing cơ bản). Nên đã học các môn đại cương về quản trị kinh doanh trước kỳ 5.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách Hill/Peng/Bartlett-Ghoshal, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Kinh doanh quốc tế, động cơ quốc tế hoá, lộ trình môn học.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan & chiến lược toàn cầu|||Chapter 1 — Overview & global strategy', description: 'Kinh doanh quốc tế, động cơ toàn cầu hoá, chiến lược toàn cầu.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Môi trường quốc tế: PESTEL & Hofstede|||Chapter 2 — International environment: PESTEL & Hofstede', description: 'PESTEL, 6 chiều văn hoá Hofstede.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Lợi thế cạnh tranh quốc gia: kim cương Porter|||Chapter 3 — National advantage: Porter\'s Diamond', description: 'Điều kiện nhân tố, cầu, ngành hỗ trợ, cạnh tranh doanh nghiệp.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Phương thức thâm nhập thị trường|||Chapter 4 — Market entry modes', description: 'Xuất khẩu, cấp phép, liên doanh, FDI.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Toàn cầu vs địa phương hoá|||Chapter 5 — Global vs local strategy', description: 'Lưới tích hợp-thích ứng (I-R), bốn chiến lược.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Cấu trúc & quản trị MNC|||Chapter 6 — MNC structure & governance', description: 'Cấu trúc tổ chức, tập trung hoá vs phân quyền.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Marketing & chuỗi giá trị toàn cầu|||Chapter 7 — Global marketing & value chain', description: 'Cấu hình chuỗi giá trị, chuẩn hoá vs thích ứng 4P.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Rủi ro, đạo đức & DN Việt Nam ra toàn cầu|||Chapter 8 — Risk, ethics & Vietnamese firms going global', description: 'Rủi ro chính trị/kinh tế/tỷ giá, đạo đức, case Việt Nam.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách Hill/Peng/Bartlett-Ghoshal, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Kinh doanh quốc tế, động cơ quốc tế hoá, lộ trình môn học.', lessons: [intro] },
+    { title: 'Chapter 1 — Overview & global strategy|||Chương 1 — Tổng quan & chiến lược toàn cầu', description: 'Kinh doanh quốc tế, động cơ toàn cầu hoá, chiến lược toàn cầu.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — International environment: PESTEL & Hofstede|||Chương 2 — Môi trường quốc tế: PESTEL & Hofstede', description: 'PESTEL, 6 chiều văn hoá Hofstede.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — National advantage: Porter\'s Diamond|||Chương 3 — Lợi thế cạnh tranh quốc gia: kim cương Porter', description: 'Điều kiện nhân tố, cầu, ngành hỗ trợ, cạnh tranh doanh nghiệp.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Market entry modes|||Chương 4 — Phương thức thâm nhập thị trường', description: 'Xuất khẩu, cấp phép, liên doanh, FDI.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Global vs local strategy|||Chương 5 — Toàn cầu vs địa phương hoá', description: 'Lưới tích hợp-thích ứng (I-R), bốn chiến lược.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — MNC structure & governance|||Chương 6 — Cấu trúc & quản trị MNC', description: 'Cấu trúc tổ chức, tập trung hoá vs phân quyền.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Global marketing & value chain|||Chương 7 — Marketing & chuỗi giá trị toàn cầu', description: 'Cấu hình chuỗi giá trị, chuẩn hoá vs thích ứng 4P.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Risk, ethics & Vietnamese firms going global|||Chương 8 — Rủi ro, đạo đức & DN Việt Nam ra toàn cầu', description: 'Rủi ro chính trị/kinh tế/tỷ giá, đạo đức, case Việt Nam.', lessons: [c8, c8q] },
   ],
 };

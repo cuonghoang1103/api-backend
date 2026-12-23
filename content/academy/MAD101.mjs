@@ -295,7 +295,7 @@ export default {
 <h3>Formulas · Truth values &amp; precedence</h3>
 <div class="formula"><span class="lbl">The five connectives at a glance</span>¬p true ⟺ p false    p∧q true ⟺ both true    p∨q false ⟺ both false<br>p→q false ⟺ (p true, q false)    p↔q true ⟺ p and q match</div>
 <div class="formula"><span class="lbl">Precedence (binds tightest → loosest)</span>¬   then   ∧   then   ∨   then   →   then   ↔</div>
-<h3>Ví dụ có lời giải · Worked example (build a truth table)</h3>
+<h3>Worked example (build a truth table)</h3>
 <div class="out"><b>Evaluate (p ∧ ¬q) → q for all inputs.</b><br>
 p=T, q=T: (T ∧ F)=F, F→T = <b>T</b><br>
 p=T, q=F: (T ∧ T)=T, T→F = <b>F</b>  ← only false row<br>
@@ -357,7 +357,7 @@ p=F, q=F: (F ∧ T)=F, F→F = <b>T</b></div>
 <div class="out"><b>Negating quantifiers (De Morgan for quantifiers):</b><br>¬∀x P(x) ≡ ∃x ¬P(x)  <small>("not all pass" = "someone fails")</small><br>¬∃x P(x) ≡ ∀x ¬P(x)</div>
 <h3>Formulas · The equivalence toolkit</h3>
 <div class="formula"><span class="lbl">Key logical equivalences</span>Identity: p∧T ≡ p, p∨F ≡ p    Domination: p∨T ≡ T, p∧F ≡ F<br>Idempotent: p∧p ≡ p    Double negation: ¬(¬p) ≡ p    Implication: p→q ≡ ¬p∨q<br>De Morgan: ¬(p∧q) ≡ ¬p∨¬q    Distributive: p∧(q∨r) ≡ (p∧q)∨(p∧r)</div>
-<h3>Ví dụ có lời giải · Worked example (simplify)</h3>
+<h3>Worked example (simplify)</h3>
 <div class="out"><b>Simplify ¬(p ∨ q) ∨ (¬p ∧ q).</b><br>
 De Morgan on the left: (¬p ∧ ¬q) ∨ (¬p ∧ q)<br>
 Factor out ¬p (distributive): ¬p ∧ (¬q ∨ q)<br>
@@ -438,7 +438,7 @@ De Morgan vế trái: (¬p ∧ ¬q) ∨ (¬p ∧ q)<br>
 <h3>Formulas · Set identities &amp; sizes</h3>
 <div class="formula"><span class="lbl">Set identities</span>De Morgan: (A∪B)ᶜ = Aᶜ∩Bᶜ, (A∩B)ᶜ = Aᶜ∪Bᶜ    Distributive: A∩(B∪C) = (A∩B)∪(A∩C)</div>
 <div class="formula"><span class="lbl">Counting sizes</span>|A∪B| = |A| + |B| − |A∩B|  (inclusion–exclusion)    |P(A)| = 2^|A|    |A×B| = |A|·|B|</div>
-<h3>Ví dụ có lời giải · Worked example</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Inclusion–exclusion.</b> In a class, 18 study Java, 15 study Python, 7 study both. How many study at least one?<br>
 |J ∪ P| = 18 + 15 − 7 = <b>26</b>. (Adding 18+15 double-counts the 7 who do both, so subtract them once.)</div>
 <div class="note-ct"><b>The Cartesian product builds tables</b> (Rosen 2.1, syllabus session 9). A×B is the set of all ordered pairs (a, b) with a∈A, b∈B, and |A×B| = |A|·|B|. A <em>relation</em> is just a subset of A×B — which is exactly what a database table is (rows drawn from a product of column domains). Set theory is the formal ground under DBI202's relational model.</div>
@@ -492,7 +492,7 @@ De Morgan vế trái: (¬p ∧ ¬q) ∨ (¬p ∧ q)<br>
 <p>Geometric sequences (each term times a ratio r) and their sums appear constantly in algorithm analysis — e.g. the total work in a divide-and-conquer algorithm.</p>
 <h3>Formulas · Summations you must know</h3>
 <div class="formula"><span class="lbl">Closed-form sums</span>Σ<sub>i=1</sub><sup>n</sup> i = n(n+1)/2    Σ<sub>i=1</sub><sup>n</sup> i² = n(n+1)(2n+1)/6    Σ<sub>i=0</sub><sup>n</sup> arⁱ = a(rⁿ⁺¹−1)/(r−1)  (r≠1)</div>
-<h3>Ví dụ có lời giải · Worked examples</h3>
+<h3>Worked examples</h3>
 <div class="out"><b>Example 1 — geometric sum.</b> 1 + 2 + 4 + … + 2¹⁰ (a=1, r=2, up to 2¹⁰) = (2¹¹ − 1)/(2 − 1) = <b>2047</b>.</div>
 <div class="out"><b>Example 2 — sum of squares.</b> 1² + 2² + … + 10² = 10·11·21/6 = 2310/6 = <b>385</b>.</div>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Some infinities are bigger than others.</b> A bijection means two sets have the same size — even infinite ones. The integers and the rationals are "countable" (they biject with ℕ), but Cantor proved the real numbers are <em>not</em>: no function ℕ → ℝ can be onto. That single result draws the line between what a computer can enumerate and what it fundamentally cannot.</div>
@@ -598,7 +598,7 @@ De Morgan vế trái: (¬p ∧ ¬q) ∨ (¬p ∧ q)<br>
 <h3>Formulas · Formal definitions &amp; rules</h3>
 <div class="formula"><span class="lbl">The three bounds</span>f = O(g): f ≤ c·g for large n (upper)    f = Ω(g): f ≥ c·g (lower)    f = Θ(g): both (tight)</div>
 <div class="formula"><span class="lbl">Simplification rules</span>drop constants: O(3n) = O(n)    keep the dominant term: O(n² + n) = O(n²)    O(f)·O(g) = O(f·g)</div>
-<h3>Ví dụ có lời giải · Worked example (analyse code)</h3>
+<h3>Worked example (analyse code)</h3>
 <div class="out"><b>Find the Big-O.</b><br>
 for i in 1..n:          ← runs n times<br>
 &nbsp;&nbsp;for j in 1..n:      ← n times each<br>
@@ -697,7 +697,7 @@ Tổng = n · n · O(1) = <b>O(n²)</b>. Một vòng lặp đơn trước đó (
 <h3>Formulas · Modular toolkit</h3>
 <div class="formula"><span class="lbl">Core facts</span>Division: a = qd + r, 0 ≤ r &lt; d    Congruence adds &amp; multiplies: if a≡b, c≡d (mod m) then a+c≡b+d and ac≡bd</div>
 <div class="formula"><span class="lbl">GCD &amp; LCM</span>gcd(a,b)·lcm(a,b) = a·b    Euclid: gcd(a,b) = gcd(b, a mod b), base gcd(a,0)=a</div>
-<h3>Ví dụ có lời giải · Worked examples</h3>
+<h3>Worked examples</h3>
 <div class="out"><b>Example 1 — lcm via gcd.</b> lcm(48, 18) = 48·18 / gcd(48,18) = 864 / 6 = <b>144</b>.</div>
 <div class="out"><b>Example 2 — modular multiply.</b> Compute (7 · 8) mod 5. Reduce first: 7≡2, 8≡3 (mod 5) → 2·3 = 6 ≡ <b>1</b> (mod 5). (Same as 56 mod 5 = 1.)</div>
 <div class="note-ct"><b>Fast modular exponentiation powers RSA</b> (integers &amp; algorithms — Rosen 4.2, syllabus sessions 26–28; a constructive question asks for 7³³³ mod 555 by square-and-multiply). Computing aᵏ mod m by multiplying a k times is hopeless when k has hundreds of digits. Square-and-multiply does it in O(log k) steps by squaring repeatedly and reducing mod m each time. Together with Fermat's little theorem (aᵖ⁻¹ ≡ 1 mod p for prime p), this is the arithmetic that makes public-key cryptography actually run.</div>
@@ -772,7 +772,7 @@ Tổng = n · n · O(1) = <b>O(n²)</b>. Một vòng lặp đơn trước đó (
 <h3>Formulas · Induction template &amp; recurrences</h3>
 <div class="formula"><span class="lbl">The proof template</span>1) Base: show P(1)    2) Hypothesis: assume P(k)    3) Step: prove P(k) → P(k+1)    ⟹ P(n) for all n ≥ 1</div>
 <div class="formula"><span class="lbl">Common recurrences</span>factorial: n! = n·(n−1)!, 0!=1    Fibonacci: F(n) = F(n−1) + F(n−2), F(0)=0, F(1)=1</div>
-<h3>Ví dụ có lời giải · Worked example (a full proof)</h3>
+<h3>Worked example (a full proof)</h3>
 <div class="out"><b>Prove: 1 + 3 + 5 + … + (2n−1) = n²</b> (sum of the first n odd numbers).<br>
 <b>Base (n=1):</b> 1 = 1² ✓.<br>
 <b>Step:</b> assume 1+3+…+(2k−1) = k². Then adding the next odd number (2k+1):<br>
@@ -881,7 +881,7 @@ k² + (2k+1) = (k+1)²  ✓ — đúng là P(k+1). Xong.</div>
 <h3>Formulas · Counting toolkit</h3>
 <div class="formula"><span class="lbl">Core counting formulas</span>Product: m·n    Sum: m+n    Permutation P(n,k) = n!/(n−k)!    Combination C(n,k) = n!/(k!(n−k)!)</div>
 <div class="formula"><span class="lbl">Useful identities</span>C(n,k) = C(n,n−k)    Pascal: C(n,k) = C(n−1,k−1) + C(n−1,k)    Σ<sub>k</sub> C(n,k) = 2ⁿ</div>
-<h3>Ví dụ có lời giải · Worked examples</h3>
+<h3>Worked examples</h3>
 <div class="out"><b>Example 1 — permutation.</b> Rank 3 of 5 runners (order matters): P(5,3) = 5!/2! = 120/2 = <b>60</b>.</div>
 <div class="out"><b>Example 2 — combination.</b> Choose 2 toppings from 5: C(5,2) = 5!/(2!·3!) = 120/12 = <b>10</b>.</div>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>The Pigeonhole Principle.</b> If n+1 items go into n boxes, some box holds at least two. Trivial to state, startling in use: among any 13 people two share a birth month; in any group two people know the same number of others. It also proves lossless compression cannot shrink <em>every</em> file — a deep limit hiding in a one-line idea.</div>
@@ -965,7 +965,7 @@ k² + (2k+1) = (k+1)²  ✓ — đúng là P(k+1). Xong.</div>
 <h3>Formulas · Graph facts</h3>
 <div class="formula"><span class="lbl">Handshaking lemma</span>Σ deg(v) = 2·(number of edges)    ⟹ the number of odd-degree vertices is always even</div>
 <div class="formula"><span class="lbl">Edge bounds (simple graph, n vertices)</span>max edges = C(n,2) = n(n−1)/2    a connected graph needs ≥ n−1 edges</div>
-<h3>Ví dụ có lời giải · Worked example</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Handshaking.</b> A graph has 5 vertices each of degree 4. How many edges?<br>
 Σ deg = 5·4 = 20 = 2E → <b>E = 10</b> edges. (This is exactly K₅, the complete graph on 5 vertices: C(5,2)=10.)</div>
 <div class="note-ct"><b>How you store a graph decides the speed</b> (representing graphs — Rosen 10.3, syllabus sessions 41–42; Euler &amp; Hamilton paths — Rosen 10.5, sessions 45–46). An <em>adjacency matrix</em> (n×n of 0/1) checks "is there an edge?" in O(1) but wastes O(n²) memory; an <em>adjacency list</em> uses O(n+E) memory and iterates neighbors faster — which is why Dijkstra on sparse road maps uses lists. Also famous: an <b>Euler path</b> (walk every edge once) exists iff at most two vertices have odd degree, while the <b>Hamiltonian path</b> (visit every vertex once) is NP-hard — two questions that sound alike but differ enormously in difficulty.</div>
@@ -1056,7 +1056,7 @@ k² + (2k+1) = (k+1)²  ✓ — đúng là P(k+1). Xong.</div>
 <h3>Formulas · Tree facts</h3>
 <div class="formula"><span class="lbl">Defining properties (n vertices)</span>a tree has exactly n − 1 edges    exactly one path between any two vertices    adding any edge creates exactly one cycle</div>
 <div class="formula"><span class="lbl">Binary trees</span>height h holds ≤ 2^(h+1) − 1 nodes    ⟹ n nodes need height ≥ log₂(n+1) − 1</div>
-<h3>Ví dụ có lời giải · Worked example</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Edge count &amp; height.</b> A tree connects 8 computers → it uses exactly 8 − 1 = <b>7 cables</b> (any more would make a cycle). A <em>balanced</em> binary tree of 7 nodes has height 2 (levels of 1, 2, 4 nodes) — so search visits only ~3 nodes, not 7.</div>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Why balance is everything.</b> Cayley's formula says there are nⁿ⁻² different labeled trees on n vertices — an astronomical number, so structure matters. A binary search tree gives O(log n) lookups only while it stays <em>balanced</em>; let it degrade into a chain and it becomes O(n) — a plain linked list. That is exactly why CSD201 spends so long on self-balancing trees (AVL, red-black): keeping height ≈ log n is what makes the data structure fast.</div>
 <div class="callout ok">MSTs solve real design problems: laying the least cable to connect a city, the least pipe for a water network, clustering data. Kruskal&#39;s and Prim&#39;s algorithms are elegant greedy solutions you will implement in CSD201.</div>

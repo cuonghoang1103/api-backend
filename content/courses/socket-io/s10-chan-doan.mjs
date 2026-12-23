@@ -692,7 +692,7 @@ Cac frame thuong thay:
   3                                   engine.io PONG (client -&gt; server)
 </code></pre>
 
-<h3>Ba scenario cho Q2</h3>
+<h3>Three scenarios for Q2</h3>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">a</span><span class="lz-t">The frame IS there, the handler does NOT run</span><span class="lz-d">The emit reached the client and the client did not handle it. The bug is on the receive side: a mismatched event name, an unregistered handler, or a handler registered on the wrong socket.</span></div>
 <div class="lz-step"><span class="lz-k">b</span><span class="lz-t">There is NO frame on the client side</span><span class="lz-d">The server believes it emitted, but the packet never arrived. Causes: the wrong room name, the client not being in the room, a Redis adapter blip (in a cluster), or a full transport buffer.</span></div>
@@ -839,7 +839,7 @@ docker exec sio-redis redis-cli PSUBSCRIBE 'socket.io#*' &amp;   node cum.mjs kh
 <ul><li>Q2 (is the event on the wire?) is answered by reading frames in the Messages tab.</li><li>A frame present but no handler running means a receive-side bug.</li><li>No frame at all means an emit-side bug (empty room, Redis blip, full buffer).</li><li>A frame with the wrong payload means a serialisation bug.</li><li>The tab tells you which side to debug before you touch any code.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Lesson 0.3 — packet format</span><span class="lc-sub">/courses/socket-io/learn — bảng packet types cho đọc DevTools.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Lesson 0.3 — packet format</span><span class="lc-sub">/courses/socket-io/learn — the packet-type table for reading DevTools.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 10 · Bài 10.3</span>
@@ -1645,8 +1645,8 @@ node stk.mjs                                     <span class="tok-comment">  # 2
 <ul><li>Three cluster-specific bugs recur.</li><li>A random 1/N of users receiving nothing means the Redis adapter never attached.</li><li>HTTP 400 &quot;sid unknown&quot; on polls means sticky sessions are missing.</li><li>Presence flapping means in-process state is not shared (fix: Redis <code>SADD</code>/<code>SCARD</code>).</li><li>The three tools are a per-worker health endpoint, Redis <code>PSUBSCRIBE</code>, and local cluster testing.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Lesson 5.1 — the Redis adapter</span><span class="lc-sub">/courses/socket-io/learn — cách attach adapter đúng.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Lesson 2.3 — sticky sessions</span><span class="lc-sub">/courses/socket-io/learn — cấu hình nginx cho polling.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Lesson 5.1 — the Redis adapter</span><span class="lc-sub">/courses/socket-io/learn — how to attach the adapter correctly.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Lesson 2.3 — sticky sessions</span><span class="lc-sub">/courses/socket-io/learn — the nginx configuration for polling.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 10 · Bài 10.5</span>
@@ -1891,7 +1891,7 @@ node stk.mjs                                     <span class="tok-comment">  # 2
         timeLimitSeconds: 600,
         questions: [
           {
-            question: 'A client complains &quot;chat not receiving new messages&quot;. Where do you start?|||Client than phiền &quot;chat không nhận tin mới&quot;. Bạn bắt đầu ở đâu?',
+            question: 'A client complains "chat not receiving new messages". Where do you start?|||Client than phiền "chat không nhận tin mới". Bạn bắt đầu ở đâu?',
             options: [
               'Q1: Is the client connected? Check DevTools Network → WS tab for 101 status. Without confirming connect, Q2-Q4 don\'t apply|||Q1: Client có connected không? Kiểm DevTools Network → WS tab status 101. Không confirm connect, Q2-Q4 không apply',
               'Add console.log everywhere and deploy|||Thêm console.log khắp nơi và deploy',
@@ -1902,7 +1902,7 @@ node stk.mjs                                     <span class="tok-comment">  # 2
             points: 1,
           },
           {
-            question: 'You see event <code>42[&quot;msg&quot;,...]</code> in DevTools Messages tab but no handler fires. Which Q are we at?|||Bạn thấy event <code>42[&quot;msg&quot;,...]</code> trong DevTools Messages tab nhưng handler không fire. Q nào?',
+            question: 'You see event `42["msg",...]` in DevTools Messages tab but no handler fires. Which Q are we at?|||Bạn thấy event `42["msg",...]` trong DevTools Messages tab nhưng handler không fire. Q nào?',
             options: [
               'Q3: handler running? Q2 passed (event on wire). Common causes: event name typo, wrong socket instance, wrong namespace, handler registered too late|||Q3: handler running? Q2 pass (event trên wire). Common causes: event name typo, sai socket instance, sai namespace, handler đăng ký muộn',
               'Q1: connection|||Q1: connection',
@@ -1913,9 +1913,9 @@ node stk.mjs                                     <span class="tok-comment">  # 2
             points: 1,
           },
           {
-            question: 'Cluster with 4 workers. Users report ~25% of chat messages arrive. What&#39;s the bug?|||Cluster 4 worker. User báo ~25% chat message đến. Bug là gì?',
+            question: 'Cluster with 4 workers. Users report ~25% of chat messages arrive. What\'s the bug?|||Cluster 4 worker. User báo ~25% chat message đến. Bug là gì?',
             options: [
-              'Redis adapter not attached — emit only reaches sockets on the emitting worker, others miss. Fix: verify REDIS_URL and check log for &quot;adapter attached&quot;|||Redis adapter chưa attach — emit chỉ đến socket trên emitting worker, others miss. Fix: verify REDIS_URL và check log &quot;adapter attached&quot;',
+              'Redis adapter not attached — emit only reaches sockets on the emitting worker, others miss. Fix: verify REDIS_URL and check log for "adapter attached"|||Redis adapter chưa attach — emit chỉ đến socket trên emitting worker, others miss. Fix: verify REDIS_URL và check log "adapter attached"',
               'Nginx cache is stale|||Nginx cache stale',
               'Prisma connection pool exhausted|||Prisma connection pool cạn',
               'JWT expired|||JWT expired',
@@ -1924,9 +1924,9 @@ node stk.mjs                                     <span class="tok-comment">  # 2
             points: 1,
           },
           {
-            question: 'Polling requests return HTTP 400 &quot;Session ID unknown&quot; intermittently. Cause?|||Polling request trả HTTP 400 &quot;Session ID unknown&quot; ngắt quãng. Nguyên nhân?',
+            question: 'Polling requests return HTTP 400 "Session ID unknown" intermittently. Cause?|||Polling request trả HTTP 400 "Session ID unknown" ngắt quãng. Nguyên nhân?',
             options: [
-              'No sticky sessions — client\'s first POST hits worker A (gets sid), follow-up GET hits worker B (doesn\'t know sid). Fix: nginx <code>ip_hash</code> (or sticky by sid, or WebSocket-only) — <code>hash $cookie_io</code> does not work: the handshake has no cookie yet (measured 7/20)|||Không có sticky sessions — POST đầu client hit worker A (nhận sid), GET tiếp theo hit worker B (không biết sid). Fix: nginx <code>ip_hash</code> (hoặc sticky theo sid, hoặc chỉ WebSocket) — <code>hash $cookie_io</code> KHÔNG chạy: lúc bắt tay chưa có cookie (đo 7/20)',
+              'No sticky sessions — client\'s first POST hits worker A (gets sid), follow-up GET hits worker B (doesn\'t know sid). Fix: nginx `ip_hash` (or sticky by sid, or WebSocket-only) — `hash $cookie_io` does not work: the handshake has no cookie yet (measured 7/20)|||Không có sticky sessions — POST đầu client hit worker A (nhận sid), GET tiếp theo hit worker B (không biết sid). Fix: nginx `ip_hash` (hoặc sticky theo sid, hoặc chỉ WebSocket) — `hash $cookie_io` KHÔNG chạy: lúc bắt tay chưa có cookie (đo 7/20)',
               'Client is missing cookies|||Client thiếu cookies',
               'CORS misconfigured|||CORS sai',
               'JWT expiration too short|||JWT expiration quá ngắn',
@@ -1935,7 +1935,7 @@ node stk.mjs                                     <span class="tok-comment">  # 2
             points: 1,
           },
           {
-            question: 'Handler runs and logs &quot;done&quot; but UI doesn\'t update. Where to look?|||Handler chạy và log &quot;done&quot; nhưng UI không update. Nhìn ở đâu?',
+            question: 'Handler runs and logs "done" but UI doesn\'t update. Where to look?|||Handler chạy và log "done" nhưng UI không update. Nhìn ở đâu?',
             options: [
               'Q4: check the actual side effect — DB row created? Room membership correct? emit fired to right room? FE state actually changed (React DevTools)?|||Q4: check side effect thực — DB row tạo chưa? Room membership đúng? emit fire đúng room? FE state đổi thực (React DevTools)?',
               'Increase log verbosity|||Tăng log verbosity',
@@ -1948,7 +1948,7 @@ node stk.mjs                                     <span class="tok-comment">  # 2
           {
             question: 'Best way to debug cluster pub/sub without deploying?|||Cách tốt nhất debug cluster pub/sub không cần deploy?',
             options: [
-              '<code>redis-cli PSUBSCRIBE &#39;socket.io#*&#39;</code> in one terminal, trigger emits in another. Frames appear on Redis = adapter publishing. Missing = adapter not attached|||<code>redis-cli PSUBSCRIBE &#39;socket.io#*&#39;</code> ở terminal, trigger emit ở terminal khác. Frame xuất hiện = adapter publishing. Missing = adapter chưa attach',
+              '`redis-cli PSUBSCRIBE \'socket.io#*\'` in one terminal, trigger emits in another. Frames appear on Redis = adapter publishing. Missing = adapter not attached|||`redis-cli PSUBSCRIBE \'socket.io#*\'` ở terminal, trigger emit ở terminal khác. Frame xuất hiện = adapter publishing. Missing = adapter chưa attach',
               'Grep server logs|||Grep server log',
               'Rely on error reports from users|||Dựa vào báo cáo lỗi từ user',
               'Restart Redis|||Restart Redis',

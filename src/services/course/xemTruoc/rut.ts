@@ -41,7 +41,7 @@ const boBieuTuong = (s: string) => s.replace(/^[\p{Extended_Pictographic}\u200d\
 
 const RE = {
   thuatNgu: /thuật ngữ|từ vựng (?:trong|của) bài|glossary|key terms|terms in this lesson/i,
-  tomTat: /^(?:tóm tắt|ghi nhớ|tổng kết|chốt lại|điều cần nhớ|summary|takeaways?|key takeaways?|recap|remember)/i,
+  tomTat: /^(?:tóm tắt|ghi nhớ|tổng kết|chốt lại|điều cần nhớ|summary|takeaways?|key takeaways?|recap|remember)|^(?:chapter|lab|cs)[\s.\d]*summary$/i,
   thucHanh: /^(?:thực hành|bài tập|tự làm|thử ngay|practice|exercises?|your turn|hands-on)/i,
   lienTuong: /liên tưởng|đời thường|hình dung|everyday|in real life|real-life (?:link|and)|\banalogy|^(?:[\d.\s]*)the .*(?:picture|metaphor)|^the picture:|think of it/i,
   hacker: /góc (?:hacker|kẻ xấu|kẻ tấn công|nhìn hacker)|hacker'?s? (?:corner|angle|view)|attacker(?:['’]?s?['’]?) (?:angle|view|corner|perspective)|sự cố (?:thật|có thật)|chuyện (?:có )?thật|real(?:-world)? (?:incidents?|cases?|stor(?:y|ies))|really happened|true stor/i,
@@ -139,6 +139,12 @@ export function rutXemTruoc(html: string, { so = null, ngonNgu = 'vi' }: { so?: 
     n.childNodes = n.childNodes.filter((c) => !('tagName' in c) || !bo(c));
     for (const c of conThe(n)) tia(c);
   };
+  // "“MongoDB không có giao dịch”": cả câu trong ngoặc kép là điều đang được đính chính, không phải tên khái niệm.
+  const cauTrich = (t: string) => /^["“«](?:\S+\s+){3}/.test(t);
+  const tenNgan = (t: string) => t.split(' ').length <= 4 && !cauTrich(t);
+  // Tính trên cả hai thứ tiếng để bản Việt và bản Anh của một bài luôn ra cùng một mục.
+  const tenKv = moiThe(cay, (e) => coLop(e, 'kv')).map((e) => chu(moiThe(e, (x) => coLop(x, 'k'))[0])).filter(Boolean);
+  const kvLaKhaiNiem = tenKv.filter(tenNgan).length * 2 >= tenKv.length || moiThe(cay, (e) => LA_DAU.has(e.tagName)).some((h) => RE.thuatNgu.test(chu(h)) && chu(h).length < 140);
   tia(cay);
 
   const dau = moiThe(cay, (e) => LA_DAU.has(e.tagName));
@@ -168,27 +174,34 @@ export function rutXemTruoc(html: string, { so = null, ngonNgu = 'vi' }: { so?: 
   let khaiNiem = kv(trong(phanTn, (e) => coLop(e, 'kv')));
   if (!khaiNiem.length) khaiNiem = trong(phanTn, (e) => e.tagName === 'tr').map((r) => conThe(r)).filter((c) => c.length > 1 && c[0]!.tagName !== 'th').map((c) => ({ ten: chu(c[0]), nghia: c.slice(1).map(chuMa).join('. ') }));
   if (!khaiNiem.length) khaiNiem = trong(phanTn, (e) => e.tagName === 'li').map((e) => tachHai(chuMa(e))).filter((x): x is KhaiNiem => !!x).map((x) => ({ ...x, ten: boNhay(x.ten) }));
-  // Không có mục Thuật ngữ: lưới .kv rời chỉ là khái niệm khi tên ngắn; tên là cả một câu thì đó là các điều cần nhớ.
-  let dieuNho: string[] = [];
-  if (!khaiNiem.length) {
-    const roi = kv(moiThe(cay, (e) => coLop(e, 'kv'))).filter((x) => x.ten && x.nghia);
-    const ngan = roi.filter((x) => x.ten.split(' ').length <= 4);
-    if (ngan.length * 2 >= roi.length) khaiNiem = ngan; else dieuNho = roi.map((x) => `${x.ten}: ${haiBaCau(x.nghia, 120)}`);
-  }
-  const thay = new Set<string>();
-  khaiNiem = khaiNiem.filter((k) => {
-    const id = k.ten.toLowerCase();
-    if (!k.ten || !k.nghia || k.ten.length >= 60 || thay.has(id)) return false;
-    thay.add(id);
-    return true;
-  }).slice(0, 24);
-
   // 2. Tóm tắt ⇒ "Học xong bạn nắm được". Khung đang soạn ⇒ "Bài sẽ dạy".
   const hSeDay = tim(RE.seDay);
   const dangSoan = !!hSeDay;
   const hTt = dangSoan ? hSeDay : dau.filter((h) => RE.tomTat.test(chuDau.get(h)!)).pop();
   const tomTat = dong(sau(hTt)).filter((s) => s.length > 8);
-  const namDuoc = (tomTat.length ? tomTat : dieuNho).slice(0, 6);
+
+  // Không có mục Thuật ngữ: lưới .kv rời chỉ là khái niệm khi tên ngắn; tên là cả một câu thì đó là các điều cần nhớ.
+  // Loại nào cũng giữ đủ mục: tên dài không phải lý do để bỏ.
+  let dieuNho: string[] = [];
+  if (!khaiNiem.length) {
+    // Dòng điểm của bài lab ("Đúng — 6 điểm", "1 pt") không phải kiến thức. Mục đánh số ("2 · 20 cùng lúc, một bản") là việc cần làm: giữ khi là điều cần nhớ, bỏ khi là khái niệm.
+    const dongCham = (t: string) => /(?:^|\s—\s)\d+(?:[.,]\d+)?\s*(?:điểm|pts?|points?)$/i.test(t) || /\s—\s\d$/.test(t);
+    const danhSo = (t: string) => /^\d+\s*·\s/.test(t);
+    const roi = kv(moiThe(cay, (e) => coLop(e, 'kv'))).filter((x) => x.ten && x.nghia && !dongCham(x.ten));
+    const nho = (x: KhaiNiem) => `${hoaDau(x.ten.replace(/^\d+\s*·\s/, ''))}: ${haiBaCau(x.nghia, 120)}`;
+    if (!kvLaKhaiNiem) dieuNho = roi.map(nho);
+    else if (tomTat.length) khaiNiem = roi.filter((x) => !danhSo(x.ten));
+    else { khaiNiem = roi.filter((x) => !cauTrich(x.ten) && !danhSo(x.ten)); dieuNho = roi.filter((x) => cauTrich(x.ten)).map(nho); }
+  }
+  const thay = new Set<string>();
+  khaiNiem = khaiNiem.filter((k) => {
+    const id = k.ten.toLowerCase();
+    if (!k.ten || !k.nghia || k.ten.length >= 90 || thay.has(id)) return false;
+    thay.add(id);
+    return true;
+  }).slice(0, 24);
+
+  const namDuoc = tomTat.length ? tomTat.slice(0, 6) : dieuNho.slice(0, 12);
 
   // 3. Thực hành: số phút, đề, tiêu chí đạt.
   // Bài có hai mục giống nhau ("Bài tập phỏng vấn", rồi "Thực hành (20 phút)") ⇒ lấy mục có ghi số phút.

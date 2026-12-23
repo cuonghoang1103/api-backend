@@ -144,8 +144,8 @@
       "tags": [
         "authentication"
       ],
-      "problemHtml": "<p>Each authenticator bumps a signature counter per use. The server stores the last value and expects the next to be strictly higher. Return <code>true</code> if the presented counter is acceptable (greater than the stored one), <code>false</code> if it stayed the same or went backwards — a sign of a cloned credential.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
-      "problemHtmlVi": "<p>Mỗi bộ xác thực tăng một bộ đếm chữ ký mỗi lần dùng. Máy chủ lưu giá trị cuối và mong cái kế cao hơn hẳn. Trả <code>true</code> nếu counter nhập được chấp nhận (lớn hơn cái đã lưu), <code>false</code> nếu nó giữ nguyên hoặc đi lùi — dấu hiệu một credential bị sao chép.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "problemHtml": "<p>Some authenticators raise a signature counter with each use. The server stores the last value and expects the next to be strictly higher. Return <code>true</code> if the presented counter is greater than the stored one, <code>false</code> if it stayed the same or went backwards: a sign of a copied credential.</p><p><b>One exception:</b> if both numbers are <code>0</code>, return <code>true</code>. The authenticator has no counter, as with most passkeys synced through iCloud or Google.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một số bộ xác thực tăng một bộ đếm chữ ký sau mỗi lần dùng. Máy chủ lưu giá trị cuối và mong số kế tiếp cao hơn hẳn. Trả <code>true</code> nếu số mới lớn hơn số đã lưu, <code>false</code> nếu nó giữ nguyên hoặc đi lùi: dấu hiệu credential bị sao chép.</p><p><b>Một ngoại lệ:</b> nếu cả hai số đều là <code>0</code> thì trả <code>true</code>. Bộ xác thực đó không có bộ đếm, như đa số passkey đồng bộ qua iCloud hay Google.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -158,7 +158,7 @@
       ],
       "hintsJson": [
         "Strictly greater, not greater-or-equal.|||Lớn hơn hẳn, không phải lớn-hơn-hoặc-bằng.",
-        "Equal means no increment happened — suspicious.|||Bằng nghĩa là không có tăng — đáng ngờ."
+        "Equal means no increment happened, which is suspicious, unless both are 0.|||Bằng nghĩa là không tăng, đáng ngờ, trừ khi cả hai đều là 0."
       ],
       "starterCodeJson": [
         {
@@ -171,11 +171,11 @@
         {
           "name": "answer.js",
           "language": "javascript",
-          "code": "// Reference solution\nfunction counterOk(stored, presented) {\n  // The signature counter must strictly increase; a value that does not is a cloned authenticator.\n  return presented > stored;\n}\n"
+          "code": "// Reference solution\nfunction counterOk(stored, presented) {\n  // 0 and 0: this authenticator has no counter (most synced passkeys), so there is nothing to compare.\n  if (stored === 0 && presented === 0) return true;\n  // Otherwise it must strictly increase; a value that does not is a sign of a copied credential.\n  return presented > stored;\n}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>A counter that does not strictly increase means two copies of the credential are in use — the WebAuthn clone-detection signal (7.5).</p>",
-      "solutionExplanationHtmlVi": "<p>Một counter không tăng hẳn nghĩa là hai bản của credential đang dùng — tín hiệu phát hiện sao chép của WebAuthn (7.5).</p>",
+      "solutionExplanationHtml": "<p>WebAuthn compares only when at least one number is not 0. Then a counter that does not strictly increase is a sign, not proof, that two copies of the credential are in use (7.5).</p>",
+      "solutionExplanationHtmlVi": "<p>WebAuthn chỉ so khi ít nhất một số khác 0. Khi đó, bộ đếm không tăng hẳn là dấu hiệu, chưa phải bằng chứng, rằng có hai bản của credential đang được dùng (7.5).</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -193,6 +193,32 @@
             },
             "goi": "counterOk(4, 5)",
             "mongDoi": true
+          },
+          {
+            "moTa": {
+              "en": "no counter (synced passkey) ⇒ ok",
+              "vi": "không có bộ đếm (passkey đồng bộ) ⇒ ok"
+            },
+            "goi": "counterOk(0, 0)",
+            "mongDoi": true
+          },
+          {
+            "moTa": {
+              "en": "first real count ⇒ ok",
+              "vi": "lần đếm thật đầu tiên ⇒ ok"
+            },
+            "goi": "counterOk(0, 1)",
+            "mongDoi": true,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "counted before, now 0 ⇒ suspicious",
+              "vi": "trước có đếm, giờ là 0 ⇒ đáng ngờ"
+            },
+            "goi": "counterOk(7, 0)",
+            "mongDoi": false,
+            "an": true
           },
           {
             "moTa": {
@@ -222,6 +248,12 @@
         },
         {
           "loi": "Accepting a backwards counter.|||Nhận một counter đi lùi."
+        },
+        {
+          "loi": "Rejecting 0 and 0, which locks out everyone with a synced passkey.|||Từ chối 0 và 0, tức là chặn mọi người dùng passkey đồng bộ."
+        },
+        {
+          "loi": "Skipping whenever the new number is 0: 7 then 0 is still suspicious.|||Bỏ qua mỗi khi số mới là 0: 7 rồi tới 0 vẫn đáng ngờ."
         }
       ],
       "glossaryJson": [
@@ -369,10 +401,10 @@
         {
           "name": "answers.md",
           "language": "text",
-          "code": "# 7.5-4 — Stored field → purpose — answer key\n\n1. Field → purposeTrường → công dụng\n   - r1.q: looked up at login\n   - r2.q: verifies the signature\n   - r3.q: clone detection\n   - r4.q: a UI hint\n   The id finds the row, the public key checks the signature, the counter catches clones, transports hint how to reach the authenticator — the private key is never stored (7.5).VI: id tìm dòng, khoá công khai kiểm chữ ký, counter bắt bản sao, transports gợi ý cách với tới bộ xác thực — khoá riêng không bao giờ lưu (7.5).\n"
+          "code": "# 7.5-4 — Stored field → purpose — answer key\n\n1. Field → purposeTrường → công dụng\n   - r1.q: looked up at login\n   - r2.q: verifies the signature\n   - r3.q: clone detection\n   - r4.q: a UI hint\n   The id finds the row, the public key checks the signature, the counter hints at copies, transports hint how to reach the authenticator — the private key is never stored (7.5).VI: id tìm dòng, khoá công khai kiểm chữ ký, bộ đếm báo dấu hiệu có bản sao, transports gợi ý cách với tới bộ xác thực — khoá riêng không bao giờ lưu (7.5).\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The id finds the row, the public key checks the signature, the counter catches clones, transports hint how to reach the authenticator — the private key is never stored (7.5).</p><p><i>VI: id tìm dòng, khoá công khai kiểm chữ ký, counter bắt bản sao, transports gợi ý cách với tới bộ xác thực — khoá riêng không bao giờ lưu (7.5).</i></p>",
+      "solutionExplanationHtml": "<p>The id finds the row, the public key checks the signature, the counter hints at copies, transports hint how to reach the authenticator — the private key is never stored (7.5).</p><p><i>VI: id tìm dòng, khoá công khai kiểm chữ ký, bộ đếm báo dấu hiệu có bản sao, transports gợi ý cách với tới bộ xác thực — khoá riêng không bao giờ lưu (7.5).</i></p>",
       "solutionExplanationHtmlVi": null,
       "diagramMermaid": null,
       "referenceUrl": null,
@@ -430,7 +462,7 @@
               "r3.q": "clone detection",
               "r4.q": "a UI hint"
             },
-            "giaiThich": "<p>The id finds the row, the public key checks the signature, the counter catches clones, transports hint how to reach the authenticator — the private key is never stored (7.5).</p><p><i>VI: id tìm dòng, khoá công khai kiểm chữ ký, counter bắt bản sao, transports gợi ý cách với tới bộ xác thực — khoá riêng không bao giờ lưu (7.5).</i></p>"
+            "giaiThich": "<p>The id finds the row, the public key checks the signature, the counter hints at copies, transports hint how to reach the authenticator — the private key is never stored (7.5).</p><p><i>VI: id tìm dòng, khoá công khai kiểm chữ ký, bộ đếm báo dấu hiệu có bản sao, transports gợi ý cách với tới bộ xác thực — khoá riêng không bao giờ lưu (7.5).</i></p>"
           }
         ]
       },

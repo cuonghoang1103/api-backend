@@ -1,0 +1,17 @@
+{
+"1259167205d13fa6": "Express + TypeScript + PostgreSQL/Prisma up and running with one live route.",
+"12ae8af0d6af7976": "Post CRUD and image uploads to object storage.",
+"2a7f4e73cb3f33c7": "Relational nested comments, paginated feeds, and consistent validation.",
+"471a77f85d60930f": "Real-time notifications and live updates with Socket.IO, without overcomplicating things.",
+"550f3ec0c5ee8381": "How to learn by building a project, and how to use checkpoints to verify your work without an instructor standing beside you.",
+"65865ce863471d57": "Design before coding: features, schema, and repo structure.",
+"6ea495128a111348": "You know basic JavaScript (variables, functions, arrays, objects, async/await), and you can use the terminal and Git at the commit/push level. Each lesson recaps ENOUGH of the concepts it needs right on the spot, then links to the in-depth lessons of the React, Node.js, PostgreSQL, Prisma ORM, Docker and GitHub Actions courses when you want to go deeper. You need a machine with Node 22, Git and Docker (Section 0 shows how to check).",
+"71f5d4541dca363b": "Sign-up, login, JWT with refresh tokens, and protected routes.",
+"914687294ca02a11": "Deploy the app to a real VPS with a domain and HTTPS.",
+"b45e8ec0d41bd0ee": "Automated checks on every push, blocking merges when red.",
+"d3c5aded81e4f7c9": "React calling the real API, signing in, and publishing posts from the UI.",
+"d6eb14493adb6967": "Backend, frontend, and database running with a single command.",
+"e56d864973b3c0ca": "This course has NO long theory lectures. It is a project you type 100% yourself, from the first command line until production answers on a real domain. The target application is a small post-sharing network: sign up/log in, posts with images (stored on Cloudflare R2/S3), comments, and light realtime notifications with Socket.IO, tested, packaged in Docker, run through CI on GitHub Actions and deployed to a VPS. Each chapter is a self-contained leg that ends with a checkpoint you can grade yourself (a curl command, a log line, a working page) before moving on to the next chapter. Sample solutions for each chapter will be added later, so you can do the work yourself before comparing.",
+"e707df01a9024068": "Unit tests, integration tests with a real DB, and API tests.",
+"eb8d800256e8ffdc": "Plan and design the schema of a small product before writing the first line of code; build an Express/TypeScript + PostgreSQL/Prisma backend from two init commands; implement JWT authentication with refresh, image upload to object storage, pagination and data validation to standard; connect a React frontend that calls the real API; add light realtime; write tests (unit, integration with a real DB, API); package both services in Docker; build a GitHub Actions pipeline that blocks merging when tests are red; and deploy yourself to a VPS with a domain + HTTPS, and know how to check each step with checkpoints instead of guessing."
+}

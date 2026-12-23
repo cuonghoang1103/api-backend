@@ -75,14 +75,14 @@ sec-websocket-accept: Upm+pYUvMCSMenoyLWVjZht5jas=</div>
 <div class="out">B) WEBSOCKET — bắt tay 1 lần rồi đẩy 20 tin THẬT xuống:
    client → server: 591 byte | server → client: 1.491 byte | tổng 2.082 byte
    payload gốc mỗi tin: 66 byte</div>
-<p>Twenty deliveries for 2.082 bytes, handshake included — a WebSocket frame carrying 66 bytes of JSON costs about 68–72 bytes on the wire, because the frame header is 2–6 bytes and there are no headers, no cookies, no URL. Compare like for like: polling spent 15.980 bytes to deliver <em>zero</em> messages; the socket spent 2.082 to deliver twenty.</p>
+<p>Twenty deliveries for 2,082 bytes, handshake included — a WebSocket frame carrying 66 bytes of JSON costs about 68–72 bytes on the wire, because the frame header is 2–6 bytes and there are no headers, no cookies, no URL. Compare like for like: polling spent 15,980 bytes to deliver <em>zero</em> messages; the socket spent 2,082 to deliver twenty.</p>
 
 <h3>Measurement 3 — multiply by your user count</h3>
 <p>The per-request numbers look small until you put a real audience behind them. Ten thousand people with the tab open, polling every 3 seconds, for one hour:</p>
 <div class="out">C) Quy đổi 1 GIỜ, 10.000 người dùng đang mở tab:
    polling 3 giây/lần: 8,93 GB, 12.000.000 request
    websocket rỗi     : chỉ bắt tay + ping/pong định kỳ, 0 request/giây</div>
-<p>Twelve million requests an hour, 8,93GB of traffic, to transmit nothing. Each of those requests also runs your auth middleware, hits the database for the session, and occupies an event-loop tick. This is the number that turns "realtime is complicated" into "polling is unaffordable" — and note it gets <em>worse</em> as you shorten the interval, which is exactly what people do when they want it to feel faster.</p>
+<p>Twelve million requests an hour, 8.93GB of traffic, to transmit nothing. Each of those requests also runs your auth middleware, hits the database for the session, and occupies an event-loop tick. This is the number that turns "realtime is complicated" into "polling is unaffordable" — and note it gets <em>worse</em> as you shorten the interval, which is exactly what people do when they want it to feel faster.</p>
 
 <div class="callout">
 <p>Polling is not always wrong. If an event happens once an hour and a minute of latency is fine, a one-minute poll is 60 requests an hour per user and needs no new infrastructure. The trap is using a 2-second poll to imitate realtime — that is where you pay socket-level cost for polling-level latency.</p>
@@ -117,11 +117,11 @@ server.listen(<span class="tok-num">3001</span>);</code></pre>
 
 <a class="link-card codelab" href="/code-lab/socket-io${REF}#module-936" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 936 — WebSockets &amp; Realtime Fundamentals</span><span class="lc-sub">10 bài tập: bắt tay, khung tin, và vòng đời một kết nối.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 936 — WebSockets &amp; Realtime Fundamentals</span><span class="lc-sub">10 exercises: the handshake, message frames, and the life of a connection.</span></span>
 </a>
 <a class="link-card codelab" href="/code-lab/nodejs-express${REF}#module-614" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 614 — WebSocket and Real-Time Communication</span><span class="lc-sub">10 bài tập: WebSocket trong một API Express thật.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 614 — WebSocket and Real-Time Communication</span><span class="lc-sub">10 exercises: WebSocket inside a real Express API.</span></span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/api-design/learn?lessonSlug=api-10-3-realtime" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -293,7 +293,7 @@ server.listen(<span class="tok-num">3001</span>);</code></pre>
 <div class="ml-en">
 <span class="eyebrow">Chapter 11 · Lesson 11.2</span>
 <h2>ws or Socket.IO: what convenience costs</h2>
-<p class="lead">Raw WebSocket gives you a pipe. Everything a real product needs on top of that pipe — reconnecting after a tunnel, knowing which sockets belong to which conversation, a fallback for the user behind a hostile proxy, waiting for an acknowledgement — you either write yourself or you adopt. Socket.IO is the common answer, and it is not free. This lesson measures the difference at 1.000 and 5.000 connections and then builds the abstraction that matters most: rooms.</p>
+<p class="lead">Raw WebSocket gives you a pipe. Everything a real product needs on top of that pipe — reconnecting after a tunnel, knowing which sockets belong to which conversation, a fallback for the user behind a hostile proxy, waiting for an acknowledgement — you either write yourself or you adopt. Socket.IO is the common answer, and it is not free. This lesson measures the difference at 1,000 and 5,000 connections and then builds the abstraction that matters most: rooms.</p>
 
 <h3>What Socket.IO is, precisely</h3>
 <p>It is a protocol <em>on top of</em> WebSocket, not a wrapper around it. That distinction is why a Socket.IO client cannot talk to a raw <code>ws</code> server, and vice versa. What you get for that incompatibility:</p>
@@ -312,14 +312,14 @@ ws (raw)             69,9MB    82,2MB (+12,3)  121,1MB (+51,2)
 socket.io              70,3MB   106,6MB (+36,3)  179,9MB (+109,6)
 
 thời gian mở 5.000 kết nối:  ws 1.107ms  |  socket.io 1.769ms</div>
-<p>Roughly <strong>10KB per connection for ws and 22KB for Socket.IO</strong>. Both are small — 5.000 concurrent users cost 51MB or 110MB, which any VPS can hold. Put that next to chapter 10's numbers for perspective: four people uploading 120MB videos into memory cost 729MB, seven times what 5.000 idle sockets cost. Connections are cheap; what flows through them is not.</p>
+<p>Roughly <strong>10KB per connection for ws and 22KB for Socket.IO</strong>. Both are small — 5,000 concurrent users cost 51MB or 110MB, which any VPS can hold. Put that next to chapter 10's numbers for perspective: four people uploading 120MB videos into memory cost 729MB, seven times what 5,000 idle sockets cost. Connections are cheap; what flows through them is not.</p>
 
 <h3>Measurement 2 — broadcasting to everyone</h3>
 <p>One message to every connected client, timed from the server's <code>emit()</code> call to the last client's receipt:</p>
 <div class="out">1.000 client:  ws emit 17,0ms   → tin đầu 4,9ms, tin cuối 25,3ms
 5.000 client:  ws emit 37,6ms   → tin đầu 4,0ms, tin cuối 55,1ms
 5.000 client:  io emit 49,9ms   → tin đầu 3,1ms, tin cuối 91,7ms</div>
-<p>Read the gap between "first" and "last". A broadcast is a loop: the server writes to socket 1, then socket 2, and the five-thousandth client waits for 4.999 writes ahead of it. <code>emit()</code> returning in 37ms does not mean delivery took 37ms — it means the <em>event loop was blocked for 37ms</em> doing the fan-out, which is 37ms during which no HTTP request is served either. This is the realtime version of chapter 2's lesson, and it is why the shape of your rooms is a performance decision.</p>
+<p>Read the gap between "first" and "last". A broadcast is a loop: the server writes to socket 1, then socket 2, and the five-thousandth client waits for 4,999 writes ahead of it. <code>emit()</code> returning in 37ms does not mean delivery took 37ms — it means the <em>event loop was blocked for 37ms</em> doing the fan-out, which is 37ms during which no HTTP request is served either. This is the realtime version of chapter 2's lesson, and it is why the shape of your rooms is a performance decision.</p>
 
 <h3>Rooms: the addressing model</h3>
 <p>A room is nothing more than a named set of sockets. Joining is a hash-set insert; emitting to a room iterates only that set. The design question is what you name them:</p>
@@ -360,7 +360,7 @@ socket.on(<span class="tok-str">'thread:join'</span>, (id, ack) =&gt; {
 </div>
 
 <div class="note-ct">
-<p><strong>How cuongthai.com does it.</strong> Socket.IO, with the room scheme above — <code>user:&lt;id&gt;</code>, <code>admin:&lt;id&gt;</code>, <code>thread:&lt;id&gt;</code>, <code>post:&lt;id&gt;</code> — and two decisions worth stealing. First, <strong>thread rooms are auto-joined at connect</strong>: on every connection the server queries the user's threads once and joins all of them. That was a bugfix, not a design flourish; the comment in <code>messaging.socket.ts</code> records the symptom — a user sitting on <code>/messages</code> who had not clicked into a conversation received nothing, so the unread badge froze until they refreshed. Second, <strong><code>post:reacted</code> used to be a global <code>io.emit</code></strong>: every like on any post woke up every connected socket on the site. It now goes only to <code>post:&lt;id&gt;</code>, which the feed subscribes to for the posts currently in view (capped at 500 ids per <code>post:subscribe</code> call — note: per CALL, not per socket. The counter resets on every call, so a client that simply calls again keeps joining: a copy of this handler, measured, let one socket sit in 100.000 rooms for +58,6MB of server RAM. A real per-socket cap counts what the socket holds: <code>if (socket.rooms.size &gt; 500) break;</code>). The measurement above explains why that mattered: a global emit is an O(all sockets) loop on the event loop for every single click of a like button. Presence went the same way — instead of broadcasting "user X is online" to everybody, the server computes an <em>audience</em> (friends ∪ chat peers) and emits only to those user rooms, because the old version was an O(N²) storm every time a deploy made everyone reconnect at once.</p>
+<p><strong>How cuongthai.com does it.</strong> Socket.IO, with the room scheme above — <code>user:&lt;id&gt;</code>, <code>admin:&lt;id&gt;</code>, <code>thread:&lt;id&gt;</code>, <code>post:&lt;id&gt;</code> — and two decisions worth stealing. First, <strong>thread rooms are auto-joined at connect</strong>: on every connection the server queries the user's threads once and joins all of them. That was a bugfix, not a design flourish; the comment in <code>messaging.socket.ts</code> records the symptom — a user sitting on <code>/messages</code> who had not clicked into a conversation received nothing, so the unread badge froze until they refreshed. Second, <strong><code>post:reacted</code> used to be a global <code>io.emit</code></strong>: every like on any post woke up every connected socket on the site. It now goes only to <code>post:&lt;id&gt;</code>, which the feed subscribes to for the posts currently in view (capped at 500 ids per <code>post:subscribe</code> call — note: per CALL, not per socket. The counter resets on every call, so a client that simply calls again keeps joining: a copy of this handler, measured, let one socket sit in 100,000 rooms for +58.6MB of server RAM. A real per-socket cap counts what the socket holds: <code>if (socket.rooms.size &gt; 500) break;</code>). The measurement above explains why that mattered: a global emit is an O(all sockets) loop on the event loop for every single click of a like button. Presence went the same way — instead of broadcasting "user X is online" to everybody, the server computes an <em>audience</em> (friends ∪ chat peers) and emits only to those user rooms, because the old version was an O(N²) storm every time a deploy made everyone reconnect at once.</p>
 </div>
 
 <div class="pitfall">
@@ -372,11 +372,11 @@ socket.on(<span class="tok-str">'thread:join'</span>, (id, ack) =&gt; {
 
 <a class="link-card codelab" href="/code-lab/socket-io${REF}#module-939" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 939 — Rooms &amp; Namespaces</span><span class="lc-sub">10 bài tập: mô hình địa chỉ của realtime.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 939 — Rooms &amp; Namespaces</span><span class="lc-sub">10 exercises: the addressing model of realtime.</span></span>
 </a>
 <a class="link-card codelab" href="/code-lab/socket-io${REF}#module-940" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 940 — Broadcasting &amp; Acknowledgements</span><span class="lc-sub">10 bài tập: phát tin đúng phạm vi và chờ xác nhận.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 940 — Broadcasting &amp; Acknowledgements</span><span class="lc-sub">10 exercises: broadcasting to the right scope and waiting for acknowledgements.</span></span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/socket-io/learn?lessonSlug=io-3-4-broadcast" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -590,7 +590,7 @@ socket.on(<span class="tok-str">'join:safe'</span>, (threadId) =&gt; {
 <h3>Measurement 3 — the connection that is dead and does not know it</h3>
 <p>A closed tab sends a TCP FIN and the server sees <code>disconnect</code> instantly. A phone that walks into a lift sends nothing at all. To measure the second case honestly you have to simulate a black hole — a TCP proxy that stops forwarding without closing anything. With <code>pingInterval: 1000, pingTimeout: 2000</code>:</p>
 <div class="out">máy chủ phát hiện chết sau 3010ms (disconnect: ping timeout)</div>
-<p>That is <code>pingInterval + pingTimeout</code> — the worst case: the server sends a ping on the interval, then waits the timeout for a pong. (Re-measured: if the lift starts right after a pong, 3.003ms; if it also swallows the pong already on its way, only <code>pingTimeout</code>: 2.000ms. Socket.IO defaults, worst case: 45.003ms; this site's 25.000 + 60.000: 85.003ms.) Socket.IO's defaults are <strong>25.000ms + 20.000ms = up to 45 seconds</strong> before a vanished client is noticed. Until then it counts as online, sits in every room, and receives messages into the void.</p>
+<p>That is <code>pingInterval + pingTimeout</code> — the worst case: the server sends a ping on the interval, then waits the timeout for a pong. (Re-measured: if the lift starts right after a pong, 3,003ms; if it also swallows the pong already on its way, only <code>pingTimeout</code>: 2,000ms. Socket.IO defaults, worst case: 45,003ms; this site's 25,000 + 60,000: 85,003ms.) Socket.IO's defaults are <strong>25,000ms + 20,000ms = up to 45 seconds</strong> before a vanished client is noticed. Until then it counts as online, sits in every room, and receives messages into the void.</p>
 
 <h3>Measurement 4 — what reconnecting does and does not restore</h3>
 <div class="out">kết nối, socket id: JBrWhg
@@ -615,11 +615,11 @@ tự kết nối lại sau 1.053ms | id MỚI: eUE1ya (cũ: JBrWhg)
 
 <a class="link-card codelab" href="/code-lab/socket-io${REF}#module-941" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 941 — Authentication &amp; Middleware</span><span class="lc-sub">10 bài tập: xác thực lúc bắt tay và kiểm quyền mỗi sự kiện.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 941 — Authentication &amp; Middleware</span><span class="lc-sub">10 exercises: authenticating at the handshake and checking permission on every event.</span></span>
 </a>
 <a class="link-card codelab" href="/code-lab/socket-io${REF}#module-944" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 944 — Reconnection &amp; Reliability</span><span class="lc-sub">10 bài tập: mất mạng, kết nối lại, và bù phần đã lỡ.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 944 — Reconnection &amp; Reliability</span><span class="lc-sub">10 exercises: losing the network, reconnecting, and recovering what was missed.</span></span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/socket-io/learn?lessonSlug=io-1-3-reconnect" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -799,7 +799,7 @@ tự kết nối lại sau 1.053ms | id MỚI: eUE1ya (cũ: JBrWhg)
   B /count: {"localConns":0,"socketsInRoomClusterWide":0}
   phát từ TIẾN TRÌNH B (:4311) → {"emitMs":0.42,"local":0}
   ❌ client (ở A) KHÔNG nhận được gì</div>
-<p>Look at process B: <code>emit</code> returned in 0,42ms and reported success. Rooms are an <strong>in-memory map inside one process</strong>, so B's room is genuinely empty — it fanned out to nobody, correctly and instantly. Nothing to log, nothing to alert on. Symptom in production: "messages arrive sometimes", which people blame on the network for weeks.</p>
+<p>Look at process B: <code>emit</code> returned in 0.42ms and reported success. Rooms are an <strong>in-memory map inside one process</strong>, so B's room is genuinely empty — it fanned out to nobody, correctly and instantly. Nothing to log, nothing to alert on. Symptom in production: "messages arrive sometimes", which people blame on the network for weeks.</p>
 
 <h3>Measurement 2 — the adapter</h3>
 <p>Same test, with <code>@socket.io/redis-adapter</code> attached on both processes. The adapter publishes every broadcast to a Redis channel and each process replays it to its own local sockets:</p>
@@ -812,7 +812,7 @@ io.adapter(createAdapter(pub, sub));</code></pre>
   B /count: {"localConns":0,"socketsInRoomClusterWide":1}   ← B giờ THẤY socket ở A
   phát từ TIẾN TRÌNH B (:4313) → {"emitMs":1.13,"local":0}
   ✅ client (ở A) NHẬN ĐƯỢC sau 5,02ms</div>
-<p>Cross-process delivery in 5,02ms, and <code>fetchSockets()</code> on B now reports the socket living on A — the adapter makes room membership a cluster-wide question. The cost is one Redis round trip per broadcast and two extra Redis connections per process.</p>
+<p>Cross-process delivery in 5.02ms, and <code>fetchSockets()</code> on B now reports the socket living on A — the adapter makes room membership a cluster-wide question. The cost is one Redis round trip per broadcast and two extra Redis connections per process.</p>
 
 <h3>Measurement 3 — sticky sessions, and why "websocket-only" is a real choice</h3>
 <p>Two processes behind a round-robin load balancer that sends each new TCP connection to the other process — no session affinity. Same client, two transport settings:</p>
@@ -857,11 +857,11 @@ ws.send(payload);</code></pre>
 
 <a class="link-card codelab" href="/code-lab/socket-io${REF}#module-942" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 942 — Scaling with the Redis Adapter</span><span class="lc-sub">10 bài tập: phát tin xuyên tiến trình và bài toán sticky session.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 942 — Scaling with the Redis Adapter</span><span class="lc-sub">10 exercises: broadcasting across processes and the sticky-session problem.</span></span>
 </a>
 <a class="link-card codelab" href="/code-lab/socket-io${REF}#module-947" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 947 — Production Patterns &amp; Security</span><span class="lc-sub">10 bài tập: chạy realtime thật trên nhiều tiến trình.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 947 — Production Patterns &amp; Security</span><span class="lc-sub">10 exercises: running realtime for real on several processes.</span></span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/socket-io/learn?lessonSlug=io-5-1-vi-sao" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -1038,102 +1038,111 @@ ws.send(payload);</code></pre>
         timeLimitSeconds: 720,
         questions: [
           {
-            question: 'A poll of an authenticated endpoint that answers {"unread":0} cost 799 bytes per request over keep-alive, while the JSON body is 47 bytes. Where did the rest go?|||Một lần polling tới endpoint có xác thực, trả về {"unread":0}, tốn 799 byte mỗi request trên kết nối keep-alive, trong khi thân JSON chỉ 47 byte. Chỗ còn lại đi đâu?',
+            question: 'A poll of an authenticated endpoint that answers with an unread count cost 799 bytes per request over keep-alive, while the JSON body is 47 bytes. Where did the rest go?|||Một lần polling tới endpoint có xác thực, trả về số tin chưa đọc, tốn 799 byte mỗi request trên kết nối keep-alive, trong khi thân JSON chỉ 47 byte. Chỗ còn lại đi đâu?',
             options: [
-              'TCP and TLS handshakes on every request|||Bắt tay TCP và TLS ở mỗi request',
-              'HTTP headers — cookie (~250B), User-Agent, Accept-Language and the response headers — which are re-sent in full on every single poll|||Header HTTP — cookie (~250B), User-Agent, Accept-Language và header phản hồi — bị gửi lại đầy đủ trong TỪNG lần hỏi',
-              'JSON serialization overhead in Express|||Chi phí tuần tự hoá JSON của Express',
-              'The socket buffer padding the payload to a fixed size|||Bộ đệm socket đệm thêm cho payload đủ một kích thước cố định',
+              'Repeated TCP and TLS handshakes negotiated on each polling request|||Các lượt bắt tay TCP và TLS phải lặp lại trên từng request polling',
+              'Request and response HTTP headers resent in full on every poll|||Header HTTP của request và phản hồi bị gửi lại ở mỗi lần hỏi',
+              'Extra metadata added by Express during JSON response serialization|||Phần dữ liệu phụ do Express chèn thêm khi tuần tự hoá phản hồi JSON',
+              'Socket buffer padding added to align each payload to a fixed size|||Phần đệm mà bộ đệm socket thêm vào để payload đạt kích thước cố định',
             ],
             correctIndex: 1,
+            explanation: 'With HTTP keep-alive, every poll still sends full request and response headers such as the auth cookie (~250 bytes), User-Agent, Accept-Language, and server headers, which easily exceed a small JSON body. Keep-alive reuses the existing TCP and TLS connection, so handshakes are not repeated per request. Express serializes JSON directly without injecting hidden metadata, and TCP sockets stream bytes rather than padding HTTP payloads to a fixed block size.|||Dù dùng HTTP keep-alive, mỗi lần polling vẫn gửi lại trọn bộ header request và phản hồi như cookie xác thực (~250 byte), User-Agent, Accept-Language và các header từ máy chủ, vượt xa thân JSON nhỏ. Keep-alive tái sử dụng kết nối TCP và TLS sẵn có nên không bắt tay lại mỗi request. Express tuần tự hoá JSON trực tiếp mà không chèn dữ liệu phụ, còn socket TCP truyền dòng byte chứ không đệm payload HTTP lên kích thước cố định.',
             points: 1,
           },
           {
-            question: 'ws held 5.000 connections in +51,2MB and Socket.IO in +109,6MB. Given chapter 10 measured 729MB for four concurrent 120MB uploads, what is the right conclusion?|||ws giữ 5.000 kết nối hết +51,2MB còn Socket.IO hết +109,6MB. Biết chương 10 đo được 729MB cho bốn lượt upload 120MB đồng thời, kết luận đúng là gì?',
+            question: 'ws held 5,000 connections in +51.2MB and Socket.IO in +109.6MB. Given chapter 10 measured 729MB for four concurrent 120MB uploads, what is the right conclusion?|||ws giữ 5.000 kết nối hết +51,2MB còn Socket.IO hết +109,6MB. Biết chương 10 đo được 729MB cho bốn lượt upload 120MB đồng thời, kết luận đúng là gì?',
             options: [
-              'Socket.IO is too heavy for production; use raw ws|||Socket.IO quá nặng cho production; hãy dùng ws thuần',
-              'Connections themselves are cheap (~10–22KB each) — what costs memory is what flows through them, so pick the library for its features, not its per-connection footprint|||Bản thân kết nối rất rẻ (~10–22KB mỗi cái) — thứ tốn bộ nhớ là cái CHẢY QUA nó, nên hãy chọn thư viện theo tính năng chứ không theo dung lượng mỗi kết nối',
-              'Memory scales quadratically with connection count|||Bộ nhớ tăng theo bình phương số kết nối',
-              '5.000 connections is near the limit of a Node process|||5.000 kết nối là gần tới giới hạn của một tiến trình Node',
+              'Socket.IO uses too much RAM for production, so prefer raw ws instead|||Socket.IO tốn quá nhiều RAM cho production nên cần đổi sang ws thuần',
+              'Idle connections are cheap, so choose a library for its features, not RAM|||Kết nối rỗi rất rẻ, nên chọn thư viện theo tính năng chứ không theo RAM',
+              'Server memory grows quadratically as open connections keep increasing|||Bộ nhớ máy chủ tăng theo bình phương khi số lượng kết nối mở tăng lên',
+              'Holding 5,000 connections puts a Node process near its memory limit|||Giữ 5.000 kết nối đã đưa một tiến trình Node tới gần giới hạn bộ nhớ',
             ],
             correctIndex: 1,
+            explanation: 'At roughly 10 to 22KB per socket, 5,000 idle connections use far less RAM than four concurrent 120MB uploads (729MB), showing that data flowing through sockets dominates memory usage; choose ws vs Socket.IO for features like reconnect, rooms, and fallback. Socket.IO\'s extra ~58MB at 5,000 sockets is modest on a production server, memory scales roughly linearly with connection count rather than quadratically, and 5,000 sockets is well below a Node process\'s capacity.|||Với khoảng 10 đến 22KB mỗi socket, 5.000 kết nối rỗi tốn ít RAM hơn nhiều so với bốn lượt upload 120MB đồng thời (729MB), cho thấy dữ liệu chảy qua kết nối mới là thứ tốn bộ nhớ; hãy chọn ws hay Socket.IO dựa trên tính năng như tự kết nối lại, room và fallback. Mức chênh khoảng 58MB của Socket.IO ở 5.000 kết nối là nhỏ trên máy chủ production, bộ nhớ tăng gần tuyến tính chứ không theo bình phương, và 5.000 socket còn rất xa giới hạn của tiến trình Node.',
             points: 1,
           },
           {
-            question: 'Broadcasting to 5.000 clients returned from emit() in 37,6ms while the last client received at 55,1ms. What does the 37,6ms actually represent?|||Phát tin cho 5.000 client thì emit() trả về sau 37,6ms trong khi client cuối cùng nhận lúc 55,1ms. Con số 37,6ms thật ra là gì?',
+            question: 'Broadcasting to 5,000 clients returned from emit() in 37.6ms while the last client received at 55.1ms. What does the 37.6ms actually represent?|||Phát tin cho 5.000 client thì emit() trả về sau 37,6ms trong khi client cuối cùng nhận lúc 55,1ms. Con số 37,6ms thật ra là gì?',
             options: [
-              'Network latency to the slowest client|||Độ trễ mạng tới client chậm nhất',
-              'Time the EVENT LOOP was blocked writing to 5.000 sockets in a loop — 37,6ms during which no HTTP request was served either|||Thời gian EVENT LOOP bị chặn để ghi lần lượt vào 5.000 socket — 37,6ms đó cũng không request HTTP nào được phục vụ',
-              'The time Socket.IO spent serializing the payload once|||Thời gian Socket.IO tuần tự hoá payload một lần',
-              'Redis adapter round-trip time|||Thời gian đi-về của adapter Redis',
+              'Network delivery latency from the server out to the slowest client|||Độ trễ đường truyền mạng từ máy chủ đến client nhận tin chậm nhất',
+              'Time the event loop stayed blocked writing to all 5,000 sockets|||Thời gian event loop bị chặn khi ghi lần lượt vào 5.000 socket',
+              'Time Socket.IO spent serializing the broadcast payload a single time|||Thời gian Socket.IO dùng để tuần tự hoá payload phát tin đúng một lần',
+              'Round-trip time for the Redis adapter to relay the broadcast|||Thời gian khứ hồi để adapter Redis chuyển tiếp tin phát đi',
             ],
             correctIndex: 1,
+            explanation: 'Broadcasting with `emit()` runs a synchronous JavaScript loop that writes to socket 1 through socket 5,000, blocking the event loop for 37.6ms during which no HTTP requests or timers are served. Network delivery to the slowest client is reflected in the 55.1ms end-to-end time, not the synchronous return time. Serializing one small payload takes microseconds rather than tens of milliseconds, and this single-process broadcast did not involve a Redis adapter.|||Phát tin bằng `emit()` chạy một vòng lặp JavaScript đồng bộ ghi lần lượt vào socket 1 đến 5.000, chặn event loop suốt 37,6ms khiến không request HTTP hay bộ hẹn giờ nào được phục vụ. Độ trễ mạng tới client chậm nhất nằm trong mốc nhận cuối 55,1ms chứ không phải thời gian trả về đồng bộ của `emit()`. Tuần tự hoá một payload nhỏ chỉ tốn cỡ micro giây, và phép đo một tiến trình này không dùng adapter Redis.',
             points: 1,
           },
           {
-            question: 'A logged-in user with a fully valid token emitted thread:join with a thread id belonging to two other people, and started receiving that conversation&#39;s messages live. What was missing?|||Một người dùng đã đăng nhập với token hoàn toàn hợp lệ emit thread:join kèm id cuộc trò chuyện của hai người khác, và bắt đầu nhận tin nhắn của cuộc đó theo thời gian thực. Thứ còn thiếu là gì?',
+            question: 'A logged-in user with a fully valid token emitted thread:join with a thread id belonging to two other people, and started receiving that conversation\'s messages live. What was missing?|||Một người dùng đã đăng nhập với token hoàn toàn hợp lệ emit thread:join kèm id cuộc trò chuyện của hai người khác, và bắt đầu nhận tin nhắn của cuộc đó theo thời gian thực. Thứ còn thiếu là gì?',
             options: [
-              'Token validation in the handshake middleware|||Việc kiểm token trong middleware bắt tay',
-              'Per-event AUTHORIZATION — the handshake proved WHO they are; each handler must still prove they may do THIS. A typeof check is not a permission check|||PHÂN QUYỀN theo từng sự kiện — cái bắt tay chứng minh họ LÀ AI; mỗi handler vẫn phải chứng minh họ ĐƯỢC PHÉP làm việc NÀY. Kiểm typeof không phải kiểm quyền',
-              'CORS configuration on the socket server|||Cấu hình CORS trên máy chủ socket',
-              'Rate limiting on the thread:join event|||Giới hạn tần suất cho sự kiện thread:join',
+              'Token validation inside the initial `io.use` handshake middleware|||Kiểm tra chữ ký token trong middleware bắt tay `io.use` lúc kết nối',
+              'Per-event authorization checks inside the `thread:join` handler|||Kiểm tra phân quyền cho từng sự kiện trong handler `thread:join`',
+              'Strict CORS origin rules configured on the Socket.IO server|||Cấu hình quy tắc nguồn CORS chặt chẽ trên máy chủ Socket.IO',
+              'Per-socket rate limiting applied to the `thread:join` event|||Giới hạn tần suất gọi sự kiện `thread:join` cho từng socket',
             ],
             correctIndex: 1,
+            explanation: 'Handshake middleware only handles authentication (proving who connected), so every event handler must still perform authorization to verify the user belongs to that thread; checking `typeof threadId === \'number\'` does not check permissions. Token validation already succeeded because the user held a valid token. CORS only restricts browser origins and cannot stop a logged-in user on the same site, while rate limiting only slows enumeration rather than blocking unauthorized room joins.|||Middleware bắt tay chỉ lo xác thực (chứng minh ai đang kết nối), nên mỗi handler sự kiện vẫn phải phân quyền để kiểm tra người dùng có thuộc cuộc trò chuyện đó không; kiểm `typeof threadId === \'number\'` không phải kiểm quyền. Kiểm tra token đã qua vì người dùng có token hợp lệ. CORS chỉ giới hạn nguồn trình duyệt nên không chặn được người dùng đã đăng nhập trên cùng trang, còn giới hạn tần suất chỉ làm chậm việc dò id chứ không ngăn vào phòng trái phép.',
             points: 1,
           },
           {
             question: 'With pingInterval 1000 and pingTimeout 2000, a client whose network black-holed was detected as gone after 3010ms. What follows for the Socket.IO defaults (25000 / 20000)?|||Với pingInterval 1000 và pingTimeout 2000, một client bị mất mạng kiểu hố đen được phát hiện là đã chết sau 3010ms. Từ đó suy ra gì cho cấu hình mặc định của Socket.IO (25000 / 20000)?',
             options: [
-              'Detection is immediate because TCP reports the broken connection|||Phát hiện là tức thì vì TCP báo kết nối đã đứt',
-              'Up to 45 seconds during which the user still counts as online, stays in every room, and receives messages into the void|||Có thể tới 45 giây mà người dùng vẫn được tính là đang online, vẫn nằm trong mọi phòng, và vẫn nhận tin vào hư không',
-              'The client detects it first and tells the server|||Client tự phát hiện trước rồi báo cho máy chủ',
-              'The connection is closed after 20 seconds regardless of pings|||Kết nối bị đóng sau 20 giây bất kể ping',
+              'TCP detects the silent drop immediately and fires disconnect right away|||TCP phát hiện kết nối đứt ngay lập tức và báo ngắt kết nối tức thì',
+              'The user can stay online in rooms for up to 45 seconds undetected|||Người dùng có thể vẫn hiện online trong các phòng tới 45 giây',
+              'The client detects the dead link first and notifies the server quickly|||Client tự phát hiện đường mạng đứt trước rồi chủ động báo cho máy chủ',
+              'The server closes the socket after 20 seconds without waiting for ping|||Máy chủ tự đóng kết nối sau 20 giây mà không chờ đến lượt gửi ping',
             ],
             correctIndex: 1,
+            explanation: 'In a network black hole, worst-case detection is `pingInterval + pingTimeout` (25,000 + 20,000 = 45,000ms), during which the user stays listed as online, remains in rooms, and has messages sent into the void. TCP does not signal an immediate disconnect when no FIN or RST packet arrives. A black-holed client cannot send packets to inform the server, and the 20-second `pingTimeout` only begins after the server waits up to 25 seconds for the next ping.|||Khi mạng rơi vào hố đen, thời gian phát hiện xấu nhất là `pingInterval + pingTimeout` (25.000 + 20.000 = 45.000ms); suốt lúc đó người dùng vẫn được tính là online, còn ở trong các phòng và nhận tin vào hư không. TCP không báo đứt ngay khi không có gói FIN hay RST nào gửi tới. Client bị mất mạng kiểu hố đen không thể gửi gói báo cho máy chủ, còn mốc `pingTimeout` 20 giây chỉ bắt đầu tính sau khi máy chủ đợi tới 25 giây để gửi ping kế tiếp.',
             points: 1,
           },
           {
             question: 'After a reconnect the client got a NEW socket id and received 0 of the 5 messages emitted while it was offline. What is the correct design response?|||Sau khi kết nối lại, client nhận một socket id MỚI và nhận 0 trong số 5 tin phát lúc nó offline. Phản ứng thiết kế đúng là gì?',
             options: [
-              'Increase the server-side buffer so messages are replayed on reconnect|||Tăng bộ đệm phía máy chủ để tin cũ được phát lại khi kết nối lại',
-              'Treat the socket as a SIGNAL and REST as the truth: re-join rooms inside the connect handler and fetch what was missed with GET …?since=&lt;last id&gt;, de-duplicating by id|||Coi socket là TÍN HIỆU còn REST là sự thật: vào lại phòng bên trong handler connect và lấy phần đã lỡ bằng GET …?since=&lt;id cuối&gt;, khử trùng lặp theo id',
-              'Key client state by socket.id so it resets cleanly on reconnect|||Đánh khoá trạng thái client theo socket.id để nó tự reset sạch khi kết nối lại',
-              'Disable reconnection and ask the user to refresh|||Tắt tính năng kết nối lại và bảo người dùng tải lại trang',
+              'Enlarge the server socket buffer so missed messages replay on reconnect|||Tăng bộ đệm phía máy chủ để các tin bị lỡ tự phát lại khi nối lại',
+              'Rejoin rooms on `connect`, fetch missed messages over REST, and dedupe by id|||Vào lại phòng ở `connect`, gọi REST lấy tin đã lỡ và khử trùng theo id',
+              'Key client state by `socket.id` so each reconnect resets state cleanly|||Gắn trạng thái client theo `socket.id` để mỗi lần nối lại tự làm mới',
+              'Disable automatic reconnect and ask users to reload the page manually|||Tắt tự động kết nối lại rồi nhắc người dùng tải lại trang thủ công',
             ],
             correctIndex: 1,
+            explanation: 'Treat the socket as a signal and REST as the source of truth: re-join rooms inside the `connect` handler, fetch missed items via `GET ...?since=<last id>`, and deduplicate by id. Socket.IO does not replay missed events by default (and `connectionStateRecovery` lives in single-process RAM and fails across restarts or the classic Redis adapter). Keying state by `socket.id` breaks because the id changes on reconnect, and disabling reconnection hurts UX without solving missed messages.|||Hãy coi socket là tín hiệu còn REST là sự thật: vào lại phòng trong handler `connect`, gọi `GET ...?since=<id cuối>` lấy tin đã lỡ và khử trùng theo id. Mặc định Socket.IO không đệm tin cho socket đã ngắt (ngay cả `connectionStateRecovery` cũng chỉ nằm trong RAM một tiến trình, mất khi khởi động lại và không chạy sau Redis adapter cổ điển). Gắn trạng thái theo `socket.id` bị gãy vì id đổi khi nối lại, còn tắt tự nối lại làm kém trải nghiệm mà không bù được tin lỡ.',
             points: 1,
           },
           {
-            question: 'Two Socket.IO processes, no adapter: a client on process A got nothing when process B emitted to its room, and B&#39;s emit() returned in 0,42ms reporting success. Why is this so dangerous?|||Hai tiến trình Socket.IO, không adapter: client ở tiến trình A không nhận được gì khi tiến trình B phát vào phòng của nó, và emit() của B trả về sau 0,42ms báo thành công. Vì sao chuyện này nguy hiểm đến thế?',
+            question: 'Two Socket.IO processes, no adapter: a client on process A got nothing when process B emitted to its room, and B\'s emit() returned in 0.42ms reporting success. Why is this so dangerous?|||Hai tiến trình Socket.IO, không adapter: client ở tiến trình A không nhận được gì khi tiến trình B phát vào phòng của nó, và emit() của B trả về sau 0,42ms báo thành công. Vì sao chuyện này nguy hiểm đến thế?',
             options: [
-              'Because Redis was down and nobody noticed|||Vì Redis chết mà không ai để ý',
-              'Because rooms are an in-memory map per process — B&#39;s room really was empty, so it fanned out correctly to nobody: no error, no log, nothing to alert on|||Vì room là bản đồ trong bộ nhớ của TỪNG tiến trình — phòng của B thật sự rỗng nên nó rải tin đúng đắn cho không ai cả: không lỗi, không log, không gì để cảnh báo',
-              'Because the client should have connected to both processes|||Vì client lẽ ra phải kết nối vào cả hai tiến trình',
-              'Because emit() is asynchronous and 0,42ms is too fast to have worked|||Vì emit() là bất đồng bộ và 0,42ms là quá nhanh để có thể đã chạy xong',
+              'Because Redis went down in the background without triggering an alert|||Vì dịch vụ Redis đã sập ngầm phía sau mà không phát ra cảnh báo nào',
+              'Because B\'s local room was empty, so `emit()` gave no log or error|||Vì phòng của B rỗng nên `emit()` im lặng không báo lỗi hay log',
+              'Because the client should have opened sockets to both server processes|||Vì lẽ ra client phải kết nối đồng thời tới cả hai tiến trình server',
+              'Because `emit()` is async and 0.42ms is too fast to have delivered it|||Vì `emit()` là bất đồng bộ nên 0,42ms quá nhanh để kịp gửi tin đi',
             ],
             correctIndex: 1,
+            explanation: 'Each Socket.IO process stores rooms in its own in-memory map, so B\'s room was genuinely empty; `emit()` succeeded in 0.42ms with no error, no log, and nothing to alert on, producing intermittent missing messages in production. No Redis adapter was configured here, so Redis downtime is irrelevant. Clients connect to one process at a time rather than every server, and 0.42ms was simply the real time to loop over zero local sockets.|||Mỗi tiến trình Socket.IO giữ danh sách room trong bộ nhớ riêng, nên phòng của B thật sự rỗng; `emit()` chạy xong sau 0,42ms mà không có lỗi, không log và không cảnh báo nào, tạo ra lỗi âm thầm "tin nhắn lúc tới lúc không" trên production. Tình huống này vốn không gắn adapter Redis nên không phải lỗi Redis sập. Client chỉ nối tới một tiến trình chứ không nối vào mọi máy chủ, và 0,42ms là thời gian thật để duyệt tập 0 socket cục bộ.',
             points: 1,
           },
           {
             question: 'Behind a round-robin load balancer, transport=polling failed with "xhr post error" while transport=websocket worked. Does the Redis adapter fix the polling case?|||Đứng sau một bộ cân bằng tải luân phiên, transport=polling hỏng với "xhr post error" còn transport=websocket thì chạy. Adapter Redis có sửa được trường hợp polling không?',
             options: [
-              'Yes — the adapter shares session state across processes|||Có — adapter chia sẻ trạng thái phiên giữa các tiến trình',
-              'No. The adapter fans BROADCASTS across processes; it does not make a session portable. Long-polling is many requests carrying one session id, so it needs sticky sessions — or drop the fallback and use websocket only|||Không. Adapter rải PHÁT TIN xuyên tiến trình; nó không làm phiên di chuyển được. Long-polling là nhiều request cùng mang một id phiên nên nó cần sticky session — hoặc bỏ đường lui và chỉ dùng websocket',
-              'Yes, provided both processes share the same Redis connection|||Có, miễn là hai tiến trình dùng chung một kết nối Redis',
-              'No, because polling is deprecated in Socket.IO 4|||Không, vì polling đã bị loại bỏ ở Socket.IO 4',
+              'Yes, because the adapter shares polling session state across processes|||Có, vì adapter tự đồng bộ trạng thái phiên polling giữa các tiến trình',
+              'No, because the adapter relays broadcasts rather than session state|||Không, vì adapter rải tin phát đi chứ không làm phiên di chuyển được',
+              'Yes, as long as both processes connect to the same Redis instance|||Có, miễn là hai tiến trình đều kết nối tới cùng một máy chủ Redis',
+              'No, because HTTP long-polling support was removed in Socket.IO 4|||Không, vì giao thức HTTP long-polling đã bị bỏ ở bản Socket.IO 4',
             ],
             correctIndex: 1,
+            explanation: 'The Redis adapter fans out broadcasts across processes, but it does not make an Engine.IO session portable across workers. HTTP long-polling sends multiple requests carrying one session id, so without sticky sessions a follow-up request hits another process that does not know that session; fix it with sticky sessions or by using `transports: [\'websocket\']` when fallback is not needed. Sharing one Redis server does not transfer polling sessions, and HTTP long-polling is still supported in Socket.IO 4.|||Adapter Redis dùng để rải tin phát xuyên tiến trình chứ không làm cho phiên Engine.IO di chuyển được giữa các worker. HTTP long-polling gửi nhiều request mang chung một id phiên, nên nếu thiếu sticky session thì request kế tiếp rơi sang tiến trình không biết phiên đó; cách sửa là bật sticky session hoặc dùng `transports: [\'websocket\']` khi không cần đường dự phòng. Dùng chung một máy chủ Redis không tự đồng bộ phiên polling, và HTTP long-polling vẫn được hỗ trợ trong Socket.IO 4.',
             points: 1,
           },
           {
-            question: 'A client stopped reading; the server kept calling send() and ws.bufferedAmount reached 187MB while RSS grew 192,4MB — with readyState still OPEN and no error. What is the fix?|||Một client ngừng đọc; máy chủ vẫn gọi send() và ws.bufferedAmount lên tới 187MB trong khi RSS tăng 192,4MB — readyState vẫn là OPEN và không lỗi nào. Cách sửa là gì?',
+            question: 'A client stopped reading; the server kept calling send() and ws.bufferedAmount reached 187MB while RSS grew 192.4MB — with readyState still OPEN and no error. What is the fix?|||Một client ngừng đọc; máy chủ vẫn gọi send() và ws.bufferedAmount lên tới 187MB trong khi RSS tăng 192,4MB — readyState vẫn là OPEN và không lỗi nào. Cách sửa là gì?',
             options: [
-              'Catch the error from send() and retry with backoff|||Bắt lỗi từ send() rồi thử lại với giãn cách tăng dần',
-              'Check bufferedAmount before writing and DROP frames (or close the socket) past a threshold — safe precisely because the socket is a signal and REST is the truth|||Kiểm bufferedAmount trước khi ghi và BỎ khung tin (hoặc đóng socket) khi vượt ngưỡng — an toàn chính vì socket là tín hiệu còn REST mới là sự thật',
-              'Enable permessage-deflate so the queue compresses|||Bật permessage-deflate để hàng đợi được nén lại',
-              'Move the send loop into a worker thread|||Chuyển vòng lặp gửi vào một worker thread',
+              'Catch errors from `send()` and retry writes with exponential backoff|||Bắt lỗi từ `send()` rồi thử gửi lại với thời gian giãn cách tăng dần',
+              'Check `bufferedAmount` first and drop or close past a threshold|||Kiểm `bufferedAmount` trước khi ghi rồi bỏ tin hoặc đóng socket',
+              'Enable `permessage-deflate` so `bufferedAmount` stays compressed|||Bật `permessage-deflate` để nén `bufferedAmount` ngay trong bộ nhớ',
+              'Move the socket `send()` loop into a dedicated worker thread|||Đưa vòng lặp gọi `send()` sang chạy ở một worker thread riêng',
             ],
             correctIndex: 1,
+            explanation: 'Check `ws.bufferedAmount` before writing and enforce a per-socket limit (such as 1MB): either terminate the socket so the client reconnects and catches up from REST, or drop frames when updates can be superseded or gaps are detected and resynced via REST. Catching errors from `send()` will not trigger because `send()` returns normally while `readyState` stays `OPEN`. Enabling `permessage-deflate` compresses payloads but does not cap an unread queue, and moving `send()` to a worker thread still accumulates unsent bytes in memory for a stalled client.|||Hãy kiểm `ws.bufferedAmount` trước khi ghi và đặt ngưỡng cho mỗi socket (chẳng hạn 1MB): đóng socket (`ws.terminate()`) để client kết nối lại rồi bù dữ liệu từ REST, hoặc bỏ khung tin khi dữ liệu có thể ghi đè hay có cơ chế phát hiện thiếu tin để đồng bộ lại qua REST. Bắt lỗi `send()` không kích hoạt vì `send()` vẫn trả về bình thường khi `readyState` còn `OPEN`. Bật `permessage-deflate` giúp nén payload nhưng không giới hạn hàng đợi chưa đọc, còn chuyển `send()` sang worker thread vẫn khiến byte chưa gửi dồn ứ trong RAM cho client ngừng đọc.',
             points: 1,
           },
         ],

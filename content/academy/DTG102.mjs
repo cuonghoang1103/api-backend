@@ -52,7 +52,9 @@
  * các thẻ sách và mọi bài khung (chương 2-9) dựng bằng nối chuỗi thường
  * (biến + "chuỗi"), không dùng template literal lồng.
  */
-const bi = (en, vi) => `<div class="ml-en">${en}</div>\n<div class="ml-vi">${vi}</div>`;
+/** Khối dùng chung cho hai thứ tiếng viết 'EN|||VI': mỗi vế lấy phần của mình. */
+const ve = (html, ngon) => html.replace(/(\s*)([^<>]*?)\|\|\|([^<>]*?)(\s*)(?=[<>]|$)/g, (_, truoc, en, vi, sau) => truoc + (ngon === 'en' ? en : vi) + sau);
+const bi = (en, vi) => `<div class="ml-en">${ve(en, 'en')}</div>\n<div class="ml-vi">${ve(vi, 'vi')}</div>`;
 const doc = (slug, title, desc, pairs) => ({ title, slug, type: 'DOCUMENT', description: desc, content: pairs.map(([e, v]) => bi(e, v)).join('\n') });
 const quiz = (slug, title, questions) => ({ title, slug, type: 'QUIZ', description: 'Kiểm tra nhanh kiến thức chương.', quiz: { timeLimitSeconds: 480, questions } });
 
@@ -67,7 +69,7 @@ const sachAdobeDesignBasics =
   '<span class="sach-than">' +
   '<span class="sach-ten">Adobe Design Basics</span>' +
   '<span class="sach-phu">Thomas Payne &middot; Adobe Education Exchange &middot; 2023</span>' +
-  '<span class="sach-nhan-nhom"><span class="sach-nhan chinh">Giáo trình chính</span><span class="sach-nhan mien-phi">Miễn phí (Creative Commons)</span></span>' +
+  '<span class="sach-nhan-nhom"><span class="sach-nhan chinh">Main textbook|||Giáo trình chính</span><span class="sach-nhan mien-phi">Free (Creative Commons)|||Miễn phí (Creative Commons)</span></span>' +
   '</span>' +
   '</div></div>';
 
@@ -76,11 +78,11 @@ const sachIllustratorPdf =
   '<a class="the-sach" href="https://helpx.adobe.com/content/dam/help/en/pdf/illustrator_reference.pdf" target="_blank" rel="noopener">' +
   '<span class="sach-ico">📘</span>' +
   '<span class="sach-than">' +
-  '<span class="sach-ten">Adobe Illustrator CC — hướng dẫn chính thức (PDF)</span>' +
+  '<span class="sach-ten">Adobe Illustrator CC — official guide (PDF)|||Adobe Illustrator CC — hướng dẫn chính thức (PDF)</span>' +
   '<span class="sach-phu">Adobe &middot; 2019</span>' +
-  '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Tham khảo</span><span class="sach-nhan mien-phi">Miễn phí</span></span>' +
+  '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Reference|||Tham khảo</span><span class="sach-nhan mien-phi">Free|||Miễn phí</span></span>' +
   '</span>' +
-  '<span class="sach-nut">Tải PDF →</span>' +
+  '<span class="sach-nut">Download PDF →|||Tải PDF →</span>' +
   '</a></div>';
 
 const sachInDesignPdf =
@@ -88,11 +90,11 @@ const sachInDesignPdf =
   '<a class="the-sach" href="https://helpx.adobe.com/content/dam/help/en/pdf/indesign_reference.pdf" target="_blank" rel="noopener">' +
   '<span class="sach-ico">📙</span>' +
   '<span class="sach-than">' +
-  '<span class="sach-ten">Adobe InDesign CC — hướng dẫn chính thức (PDF)</span>' +
+  '<span class="sach-ten">Adobe InDesign CC — official guide (PDF)|||Adobe InDesign CC — hướng dẫn chính thức (PDF)</span>' +
   '<span class="sach-phu">Adobe &middot; 2019</span>' +
-  '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Tham khảo</span><span class="sach-nhan mien-phi">Miễn phí</span></span>' +
+  '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Reference|||Tham khảo</span><span class="sach-nhan mien-phi">Free|||Miễn phí</span></span>' +
   '</span>' +
-  '<span class="sach-nut">Tải PDF →</span>' +
+  '<span class="sach-nut">Download PDF →|||Tải PDF →</span>' +
   '</a></div>';
 
 const sachPhotoshopPdf =
@@ -100,11 +102,11 @@ const sachPhotoshopPdf =
   '<a class="the-sach" href="https://helpx.adobe.com/pdf/photoshop_reference.pdf" target="_blank" rel="noopener">' +
   '<span class="sach-ico">📕</span>' +
   '<span class="sach-than">' +
-  '<span class="sach-ten">Adobe Photoshop CC — hướng dẫn chính thức (PDF)</span>' +
+  '<span class="sach-ten">Adobe Photoshop CC — official guide (PDF)|||Adobe Photoshop CC — hướng dẫn chính thức (PDF)</span>' +
   '<span class="sach-phu">Adobe &middot; 2019</span>' +
-  '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Tham khảo</span><span class="sach-nhan mien-phi">Miễn phí</span></span>' +
+  '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Reference|||Tham khảo</span><span class="sach-nhan mien-phi">Free|||Miễn phí</span></span>' +
   '</span>' +
-  '<span class="sach-nut">Tải PDF →</span>' +
+  '<span class="sach-nut">Download PDF →|||Tải PDF →</span>' +
   '</a></div>';
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -134,7 +136,7 @@ const m01 = doc('dtg102-0-1-overview', '0.1 — Course profile (FLM Syllabus 133
 </table>
 <div class="callout"><span class="badge">Self-check</span> Every figure above is taken verbatim from FLM — Syllabus ID <strong>13371</strong>, issued under Decision <strong>932/QĐ-ĐHFPT dated 08/22/2025</strong>. Original: <a href="https://flm.fpt.edu.vn/gui/role/student/SyllabusDetails?sylID=13371" target="_blank" rel="noopener">flm.fpt.edu.vn (SyllabusDetails?sylID=13371)</a>.</div>
 <p><em>Course description (FLM):</em> The course empowers students to master 3 most common Adobe 2D tools for graphic designers — Illustrator, Photoshop, and InDesign — so they can finalize their 2D designs better. Through practical assignments, students apply concepts learned in other courses (color, typography, shape creation, photography, composition and layout) using computers and design tools. <strong>Illustrator:</strong> professional-looking graphics for web or print, line art, logos, vector graphics. <strong>Photoshop:</strong> editing and enhancing raster images (photos) — retouching, compositing, digital painting. <strong>InDesign:</strong> layouts for print and digital media (magazines, brochures).</p>
-<p><em>Nguồn: FLM · Syllabus 13371 · QĐ 932/QĐ-ĐHFPT ngày 22/08/2025.</em></p>`,
+<p><em>Source: FLM · Syllabus 13371 · Decision 932/QĐ-ĐHFPT of 22/08/2025.</em></p>`,
     `<span class="eyebrow">DTG102 · Mục 0 · 0.1 · Hồ sơ môn</span>
 <h2>Hồ sơ môn — Công cụ thiết kế trực quan (DTG102)</h2>
 <p class="lead">Toàn bộ thông tin dưới đây lấy nguyên văn từ <strong>FLM</strong> (hệ thống syllabus của FPTU) để bạn tự đối chiếu.</p>
@@ -166,14 +168,14 @@ const m02 = doc('dtg102-0-2-cach-tinh-diem', '0.2 — Grading: NO final exam, 4 
 <div class="callout"><span class="badge">⚠️ Read this first</span> DTG102 has <strong>NO final exam</strong>. Your entire grade is <strong>on-going</strong>: Participation + three Progress tests. Failing one Progress test costs you <strong>30%</strong> of the total grade immediately — there is no big final exam left to compensate later, so treat every Progress test like a final.</div>
 <table>
 <tr><th>#</th><th>Category (FLM)</th><th>Type</th><th>Weight</th><th>Duration</th><th>Completion criteria</th><th>CLO</th></tr>
-<tr><td>1</td><td>Participation <span class="sach-phu">(Điểm chuyên cần)</span></td><td>on-going</td><td>10%</td><td>trường không công bố</td><td>trường không công bố</td><td>trường không công bố</td></tr>
-<tr><td>2</td><td>Progress test 1 <span class="sach-phu">(Kiểm tra tiến độ 1 — buổi 19-24)</span></td><td>on-going</td><td>30%</td><td>6 sessions</td><td>trường không công bố</td><td>trường không công bố</td></tr>
-<tr><td>3</td><td>Progress test 2 <span class="sach-phu">(Kiểm tra tiến độ 2 — buổi 36-42)</span></td><td>on-going</td><td>30%</td><td>3 sessions</td><td>trường không công bố</td><td>trường không công bố</td></tr>
-<tr><td>4</td><td>Progress test 3 <span class="sach-phu">(Kiểm tra tiến độ 3 — buổi 51-60)</span></td><td>on-going</td><td>30%</td><td>3 sessions</td><td>trường không công bố</td><td>trường không công bố</td></tr>
+<tr><td>1</td><td>Participation <span class="sach-phu">(Attendance)</span></td><td>on-going</td><td>10%</td><td>not published by the university</td><td>not published by the university</td><td>not published by the university</td></tr>
+<tr><td>2</td><td>Progress test 1 <span class="sach-phu">(Progress test 1, sessions 19-24)</span></td><td>on-going</td><td>30%</td><td>6 sessions</td><td>not published by the university</td><td>not published by the university</td></tr>
+<tr><td>3</td><td>Progress test 2 <span class="sach-phu">(Progress test 2, sessions 36-42)</span></td><td>on-going</td><td>30%</td><td>3 sessions</td><td>not published by the university</td><td>not published by the university</td></tr>
+<tr><td>4</td><td>Progress test 3 <span class="sach-phu">(Progress test 3, sessions 51-60)</span></td><td>on-going</td><td>30%</td><td>3 sessions</td><td>not published by the university</td><td>not published by the university</td></tr>
 </table>
 <p><strong>Total: 10% + 30% + 30% + 30% = 100%.</strong></p>
 <div class="callout"><span class="badge">⚠️ FLM data gap — kept as-is</span> The FLM grading table leaves the <strong>Completion Criteria</strong> and <strong>CLO</strong> columns empty for all four items, and gives no duration for Participation. We report this as published — <strong>we did not invent</strong> a pass bar, a CLO mapping or a duration where FLM did not publish one.</div>
-<p><em>Nguồn: FLM · Syllabus 13371 · QĐ 932/QĐ-ĐHFPT ngày 22/08/2025.</em></p>`,
+<p><em>Source: FLM · Syllabus 13371 · Decision 932/QĐ-ĐHFPT of 22/08/2025.</em></p>`,
     `<span class="eyebrow">DTG102 · Mục 0 · 0.2 · Cách tính điểm</span>
 <h2>Cách tính điểm — 4 đầu điểm, tổng 100%</h2>
 <div class="callout"><span class="badge">⚠️ Đọc kỹ trước tiên</span> DTG102 <strong>KHÔNG có thi cuối kỳ</strong>. Toàn bộ điểm là <strong>on-going</strong>: Participation + ba Progress test. Trượt một Progress test là mất ngay <strong>30%</strong> tổng điểm — không còn kỳ thi cuối lớn để "gỡ" lại, nên hãy coi mỗi Progress test quan trọng như một kỳ thi cuối kỳ.</div>
@@ -212,7 +214,7 @@ const m03 = doc('dtg102-0-3-clo', '0.3 — Course Learning Outcomes (6 CLO)|||0.
 <li><strong>CLO5</strong> — AI tools/literacy, tagged on specific sessions (18, 36-39, 58-60 — see the full plan in 0.5).</li>
 <li><strong>CLO6</strong> — professional attitude, tagged on assignment/project sessions.</li>
 </ul></div>
-<p><em>Nguồn: FLM · Syllabus 13371.</em></p>`,
+<p><em>Source: FLM · Syllabus 13371.</em></p>`,
     `<span class="eyebrow">DTG102 · Mục 0 · 0.3 · Chuẩn đầu ra</span>
 <h2>Chuẩn đầu ra môn học — 6 CLO</h2>
 <table>
@@ -257,7 +259,7 @@ const m04 = doc('dtg102-0-0-tai-lieu', '0.4 — Course materials & tools (4 item
 <li>Student prepares: notebook/sketchbook, pens and pencils; a laptop for graphic design with Adobe Photoshop, Illustrator and InDesign installed; a suitable Generative AI tool.</li>
 </ol>
 <div class="callout"><span class="badge">⚠️ Important — easy to miss</span> FLM states explicitly: <strong>"Students are required to use their personal account (not the university or organizational account) to register for an Adobe account."</strong> Registering Adobe Creative Cloud with your FPTU email/account is against this instruction — use a personal email.</div>
-<p><em>Nguồn: FLM · Syllabus 13371.</em></p>`,
+<p><em>Source: FLM · Syllabus 13371.</em></p>`,
     `<span class="eyebrow">DTG102 · Mục 0 · 0.4 · Giáo trình &amp; công cụ</span>
 <h2>Giáo trình &amp; công cụ</h2>
 <p class="lead">Đủ <strong>4</strong> tài liệu chính thức của FLM cho DTG102. Tài liệu <strong>chính</strong> (Is Main Material = True) là <em>Adobe Design Basics</em>; 3 tài liệu còn lại là PDF hướng dẫn chính thức của Adobe, dùng để tham khảo.</p>
@@ -342,7 +344,7 @@ const buoiData = [
   [59, "ASSIGNMENT 3 — Finalizing progress test 3 (developing and executing ideas using AI and digital tools)", "ASSIGNMENT 3 — Hoàn thiện progress test 3 (phát triển &amp; thực hiện ý tưởng bằng AI &amp; công cụ số)", "CLO1, CLO4, CLO5, CLO6", "9.1"],
   [60, "ASSIGNMENT 3 — Finalizing progress test 3. WRAP UP &amp; FOLLOW UP — Wrap Up Learning; Practice and Apply; Seek Feedback and Guidance; Explore Advanced Techniques; Stay Updated; Plan Next Steps", "ASSIGNMENT 3 — Hoàn thiện progress test 3. TỔNG KẾT &amp; BƯỚC TIẾP — Tổng kết việc học; Luyện tập &amp; áp dụng; Xin phản hồi &amp; hướng dẫn; Khám phá kỹ thuật nâng cao; Cập nhật xu hướng; Lên kế hoạch tiếp theo", "CLO1, CLO4, CLO5, CLO6", "9.1"],
 ];
-const rowHtml = (r) => '<tr><td>Buổi ' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td></tr>';
+const rowHtml = (r) => '<tr><td>Session ' + r[0] + '|||Buổi ' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td></tr>';
 const buoiRowsHtml = buoiData.map(rowHtml).join('');
 const buoiTableEn =
   '<table><tr><th>Session</th><th>Topic (English, verbatim FLM)</th><th>Chủ đề (Việt)</th><th>CLO</th><th>Lesson on site</th></tr>' +
@@ -359,7 +361,7 @@ const m05 = doc('dtg102-0-5-ke-hoach-60-buoi', '0.5 — Full 60-session plan|||0
     '<p class="lead">All 45 contact hours (60 sessions) exactly as scheduled by FLM. The last column shows which lesson on this site covers each session — Chapter 1 (sessions 1-10) is fully taught; Chapters 2-9 are a framework (skeleton) for now.</p>' +
     buoiTableEn +
     '<div class="callout"><span class="badge">⚠️ Kept as FLM published it</span><p>Sessions <strong>19 and 21</strong> are word-for-word identical ("Assignment 1: Part 1"), sessions <strong>22-23</strong> are identical ("Part 2"), and sessions <strong>40-41-42</strong> repeat verbatim ("Animation in Photoshop. Progress Test 2 — Q&amp;A"). This looks like a scheduling/typing quirk in FLM\'s own table — we report it exactly as published rather than silently merging or correcting it.</p></div>' +
-    '<p><em>Nguồn: FLM · Syllabus 13371 · thu thập 19/09/2026.</em></p>',
+    '<p><em>Source: FLM · Syllabus 13371 · collected 19/09/2026.</em></p>',
     '<span class="eyebrow">DTG102 · Mục 0 · 0.5 · Kế hoạch 60 buổi</span>' +
     '<h2>Kế hoạch đủ 60 buổi (nguyên văn chủ đề FLM)</h2>' +
     '<p class="lead">Đủ 45 giờ lên lớp (60 buổi) đúng như FLM xếp lịch. Cột cuối cho biết bài nào trên web phủ buổi đó — Chương 1 (buổi 1-10) dạy đầy đủ; Chương 2-9 hiện là khung, sẽ bổ sung chi tiết sau.</p>' +
@@ -383,7 +385,7 @@ const m06 = doc('dtg102-0-6-nhiem-vu-sinh-vien', '0.6 — Student tasks (8 items
 <li>No talking, surfing, chatting, gaming, facebooking, using phone etc. while the teacher giving instruction.</li>
 <li>Present at least 80% class attendance in order to pass the course.</li>
 </ul>
-<p><em>Nguồn: FLM · Syllabus 13371.</em></p>`,
+<p><em>Source: FLM · Syllabus 13371.</em></p>`,
     `<span class="eyebrow">DTG102 · Mục 0 · 0.6 · Nhiệm vụ sinh viên</span>
 <h2>Nhiệm vụ sinh viên (nguyên văn FLM, dịch)</h2>
 <ul>
@@ -931,52 +933,52 @@ export default {
   },
   sections: [
     {
-      title: 'Mục 0 — Khung chương trình theo FLM|||Section 0 — FLM program framework',
+      title: 'Section 0 — FLM program framework|||Mục 0 — Khung chương trình theo FLM',
       description: 'Hồ sơ môn, cách tính điểm (4 đầu điểm, KHÔNG thi cuối kỳ), 6 CLO, giáo trình &amp; công cụ, kế hoạch đủ 60 buổi, nhiệm vụ sinh viên — đối chiếu trực tiếp FLM Syllabus 13371.',
       lessons: [m01, m02, m03, m04, m05, m06],
     },
     {
-      title: 'Chương 1 — Nhập môn & Illustrator cơ bản (buổi 1-10)|||Chapter 1 — Getting started & Illustrator basics (sessions 1-10)',
+      title: 'Chapter 1 — Getting started & Illustrator basics (sessions 1-10)|||Chương 1 — Nhập môn & Illustrator cơ bản (buổi 1-10)',
       description: 'Buổi 1-10 · CLO1, CLO2 · Nhập môn Adobe/AI, giao diện Illustrator, chọn đối tượng & hình cơ bản, Pathfinder & Pen tool, màu CMYK/RGB, chữ, layer — ĐẦY ĐỦ, dạy được ngay, kết chương bằng quiz.',
       lessons: [l11, l12, l13, l14, c1quiz],
     },
     {
-      title: 'Chương 2 — Illustrator nâng cao (khung)|||Chapter 2 — Illustrator advanced (skeleton)',
+      title: 'Chapter 2 — Illustrator advanced (skeleton)|||Chương 2 — Illustrator nâng cao (khung)',
       description: 'Buổi 11-18 · CLO1, CLO2 · Brush, gradient/blend, symbol, mask, ảnh bitmap & pattern, effect, 3D, Gen AI — Khung.',
       lessons: [k21, k22, k23, k24, k25],
     },
     {
-      title: 'Chương 3 — Assignment 1 & Progress Test 1 (khung)|||Chapter 3 — Assignment 1 & Progress Test 1 (skeleton)',
+      title: 'Chapter 3 — Assignment 1 & Progress Test 1 (skeleton)|||Chương 3 — Assignment 1 & Progress Test 1 (khung)',
       description: 'Buổi 19-24 · CLO1, CLO2, CLO6 · Khung — buổi 19&21 và 22-23 giống hệt nhau trong bảng gốc FLM.',
       lessons: [k31, k32, k33, k34],
     },
     {
-      title: 'Chương 4 — Photoshop cơ bản (khung)|||Chapter 4 — Photoshop basics (skeleton)',
+      title: 'Chapter 4 — Photoshop basics (skeleton)|||Chương 4 — Photoshop cơ bản (khung)',
       description: 'Buổi 25-30 · CLO1, CLO3 · Giao diện, layer cơ bản, vẽ & chỉnh sửa, chữ, điều chỉnh ảnh — Khung.',
       lessons: [k41, k42, k43, k44],
     },
     {
-      title: 'Chương 5 — Photoshop nâng cao (khung)|||Chapter 5 — Photoshop advanced (skeleton)',
+      title: 'Chapter 5 — Photoshop advanced (skeleton)|||Chương 5 — Photoshop nâng cao (khung)',
       description: 'Buổi 31-35, 38 · CLO1, CLO3 · Layer nâng cao, blend mode, mask, retouch, Gen AI — Khung.',
       lessons: [k51, k52, k53, k54],
     },
     {
-      title: 'Chương 6 — Assignment 2 & Progress Test 2 (khung)|||Chapter 6 — Assignment 2 & Progress Test 2 (skeleton)',
+      title: 'Chapter 6 — Assignment 2 & Progress Test 2 (skeleton)|||Chương 6 — Assignment 2 & Progress Test 2 (khung)',
       description: 'Buổi 36-37, 39-42 · CLO1, CLO3, CLO5, CLO6 · Khung — buổi 40-41-42 lặp lại y nguyên trong bảng gốc FLM.',
       lessons: [k61, k62, k63],
     },
     {
-      title: 'Chương 7 — InDesign cơ bản (khung)|||Chapter 7 — InDesign basics (skeleton)',
+      title: 'Chapter 7 — InDesign basics (skeleton)|||Chương 7 — InDesign cơ bản (khung)',
       description: 'Buổi 43-48 · CLO1, CLO4 · Giao diện, shape & frame, ảnh, chữ, đoạn văn — Khung.',
       lessons: [k71, k72, k73],
     },
     {
-      title: 'Chương 8 — InDesign nâng cao (khung)|||Chapter 8 — InDesign advanced (skeleton)',
+      title: 'Chapter 8 — InDesign advanced (skeleton)|||Chương 8 — InDesign nâng cao (khung)',
       description: 'Buổi 49-58 · CLO1, CLO4 · Page panel, lưới/guideline, table, style, tài liệu tương tác, xuất bản nâng cao, Gen AI — Khung.',
       lessons: [k81, k82, k83, k84, k85],
     },
     {
-      title: 'Chương 9 — Assignment 3 & Tổng kết (khung)|||Chapter 9 — Assignment 3 & Wrap-up (skeleton)',
+      title: 'Chapter 9 — Assignment 3 & Wrap-up (skeleton)|||Chương 9 — Assignment 3 & Tổng kết (khung)',
       description: 'Buổi 59-60 · CLO1, CLO4, CLO5, CLO6 · Khung.',
       lessons: [k91],
     },

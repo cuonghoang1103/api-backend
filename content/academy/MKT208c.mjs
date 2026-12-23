@@ -37,9 +37,9 @@ const taiLieu = doc('mkt208c-0-0-tai-lieu', '📚 Course materials & references|
 <h3>🛠️ Tools</h3>
 <ul>
 <li><a href="https://business.facebook.com/" target="_blank" rel="noopener">Meta Business Suite</a> — quản lý Page/Instagram, Ads Manager, Insights</li>
-<li><a href="https://trends.google.com/" target="_blank" rel="noopener">Google Trends</a> — xu hướng tìm kiếm &amp; chủ đề</li>
-<li><a href="https://www.canva.com/" target="_blank" rel="noopener">Canva</a> — thiết kế hình ảnh/video social nhanh</li>
-<li><a href="https://buffer.com/" target="_blank" rel="noopener">Buffer</a> / <a href="https://hootsuite.com/" target="_blank" rel="noopener">Hootsuite</a> — lên lịch &amp; quản lý đa nền tảng</li>
+<li><a href="https://trends.google.com/" target="_blank" rel="noopener">Google Trends</a> — search trends &amp; topics</li>
+<li><a href="https://www.canva.com/" target="_blank" rel="noopener">Canva</a> — quick design of images/videos for social media</li>
+<li><a href="https://buffer.com/" target="_blank" rel="noopener">Buffer</a> / <a href="https://hootsuite.com/" target="_blank" rel="noopener">Hootsuite</a> — schedule &amp; manage several platforms</li>
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>
 <ol>
@@ -555,15 +555,15 @@ export default {
     requirements: 'Có tài khoản mạng xã hội cá nhân (Facebook/Instagram/TikTok) để quan sát ví dụ thực tế. Không cần kiến thức marketing trước.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình Tuten/Solomon & Ryan, tài liệu chính thức Meta/TikTok/Google, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Social media marketing là gì, vì sao quan trọng, lộ trình môn.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan & hệ sinh thái|||Chapter 1 — Overview & ecosystem', description: 'PESO, đặc điểm từng nền tảng, hành trình khách hàng.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Chiến lược & nội dung|||Chapter 2 — Strategy & content', description: 'Content pillar, tone of voice, lịch nội dung, tái sử dụng.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Facebook & Instagram|||Chapter 3 — Facebook & Instagram', description: 'Page/Group, định dạng Instagram, thuật toán, Meta Business Suite.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — TikTok, YouTube & video|||Chapter 4 — TikTok, YouTube & video', description: 'Thuật toán For You, SEO video, Hook-Body-CTA, thông số định dạng.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Influencer & KOL/KOC|||Chapter 5 — Influencer & KOL/KOC', description: 'KOL vs KOC, tầng influencer, khung 3R, rủi ro & minh bạch.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Quảng cáo trả phí|||Chapter 6 — Paid advertising', description: 'Cấu trúc campaign, targeting, ngân sách, CPM/CPC/CTR/CPA.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Cộng đồng & khủng hoảng|||Chapter 7 — Community & crisis', description: 'Community manager, nguyên tắc phản hồi, quy trình xử lý khủng hoảng.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Đo lường & xu hướng|||Chapter 8 — Measurement & trends', description: 'KPI, engagement rate, ROI/ROAS, social listening, xu hướng mới.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình Tuten/Solomon & Ryan, tài liệu chính thức Meta/TikTok/Google, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Social media marketing là gì, vì sao quan trọng, lộ trình môn.', lessons: [intro] },
+    { title: 'Chapter 1 — Overview & ecosystem|||Chương 1 — Tổng quan & hệ sinh thái', description: 'PESO, đặc điểm từng nền tảng, hành trình khách hàng.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Strategy & content|||Chương 2 — Chiến lược & nội dung', description: 'Content pillar, tone of voice, lịch nội dung, tái sử dụng.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Facebook & Instagram|||Chương 3 — Facebook & Instagram', description: 'Page/Group, định dạng Instagram, thuật toán, Meta Business Suite.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — TikTok, YouTube & video|||Chương 4 — TikTok, YouTube & video', description: 'Thuật toán For You, SEO video, Hook-Body-CTA, thông số định dạng.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Influencer & KOL/KOC|||Chương 5 — Influencer & KOL/KOC', description: 'KOL vs KOC, tầng influencer, khung 3R, rủi ro & minh bạch.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Paid advertising|||Chương 6 — Quảng cáo trả phí', description: 'Cấu trúc campaign, targeting, ngân sách, CPM/CPC/CTR/CPA.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Community & crisis|||Chương 7 — Cộng đồng & khủng hoảng', description: 'Community manager, nguyên tắc phản hồi, quy trình xử lý khủng hoảng.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Measurement & trends|||Chương 8 — Đo lường & xu hướng', description: 'KPI, engagement rate, ROI/ROAS, social listening, xu hướng mới.', lessons: [c8, c8q] },
   ],
 };

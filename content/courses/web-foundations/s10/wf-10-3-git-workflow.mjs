@@ -127,16 +127,16 @@ ${ra(OUT['_t10/out/git-resolved'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">remote / origin</span><span class="v">kho từ xa / tên mặc định của nó.</span></div>
-  <div class="kv"><span class="k">feature branch</span><span class="v">nhánh tính năng.</span></div>
-  <div class="kv"><span class="k">upstream (-u)</span><span class="v">nhánh theo dõi trên remote.</span></div>
-  <div class="kv"><span class="k">pull request (PR)</span><span class="v">yêu cầu gộp — đề nghị merge nhánh vào main.</span></div>
-  <div class="kv"><span class="k">code review</span><span class="v">duyệt mã.</span></div>
-  <div class="kv"><span class="k">merge commit</span><span class="v">commit gộp — có hai cha.</span></div>
-  <div class="kv"><span class="k">fast-forward / rejected</span><span class="v">tiến thẳng / bị từ chối.</span></div>
-  <div class="kv"><span class="k">merge conflict</span><span class="v">xung đột khi gộp.</span></div>
-  <div class="kv"><span class="k">ours / theirs</span><span class="v">phía ta / phía họ.</span></div>
-  <div class="kv"><span class="k">protected branch</span><span class="v">nhánh được bảo vệ — chỉ đổi qua PR.</span></div>
+  <div class="kv"><span class="k">remote / origin</span><span class="v">kho từ xa / tên mặc định của nó — the repository elsewhere / its default name.</span></div>
+  <div class="kv"><span class="k">feature branch</span><span class="v">nhánh tính năng — a branch for one feature.</span></div>
+  <div class="kv"><span class="k">upstream (-u)</span><span class="v">nhánh theo dõi trên remote — the branch on the remote that yours follows.</span></div>
+  <div class="kv"><span class="k">pull request (PR)</span><span class="v">yêu cầu gộp — a proposal to merge a branch into main.</span></div>
+  <div class="kv"><span class="k">code review</span><span class="v">duyệt mã — someone reads your code before it is merged.</span></div>
+  <div class="kv"><span class="k">merge commit</span><span class="v">commit gộp — has two parents.</span></div>
+  <div class="kv"><span class="k">fast-forward / rejected</span><span class="v">tiến thẳng / bị từ chối — moves straight ahead / refused.</span></div>
+  <div class="kv"><span class="k">merge conflict</span><span class="v">xung đột khi gộp — two changes to the same lines.</span></div>
+  <div class="kv"><span class="k">ours / theirs</span><span class="v">phía ta / phía họ — our side / their side.</span></div>
+  <div class="kv"><span class="k">protected branch</span><span class="v">nhánh được bảo vệ — changes only through a PR.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

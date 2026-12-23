@@ -1,0 +1,19 @@
+{
+"0405afbe4ddf7b1d": "Arrays, records and linked lists; stacks, queues, trees, BSTs and graphs.",
+"063bd78c1ee781cf": "Von Neumann, generations, subsystems, CPU/memory/I/O, architecture.",
+"2f344441f8b72e78": "2's complement, IEEE 754, text and media, logic, shift and arithmetic operations.",
+"2f5897a92e9451f5": "Positional systems, converting between decimal, binary, octal and hex.",
+"486de1b5063357ba": "No prior programming knowledge is needed. You only need high school math and curiosity about how computers work.",
+"7954a6211af6ed5b": "CIA, symmetric/asymmetric cryptography, hackers, professional ethics.",
+"9174d8bb4bdd1d04": "<strong>CSI106 — Introduction to Computer Science</strong> (Term 1) gives you <strong>the big picture of computer science</strong>, the foundation for every later course. It follows the main textbook <strong>Forouzan, \"Foundations of Computer Science\"</strong> (Cengage, 4th ed., ch. 1–16): <strong>computer organization &amp; von Neumann</strong> → <strong>number systems</strong> → <strong>data storage &amp; manipulation</strong> (2's complement, IEEE 754, logic/shift operations) → <strong>networks &amp; the Internet</strong> (TCP/IP, OSI) → <strong>operating systems</strong> → <strong>algorithms</strong> (Big-O) → <strong>programming</strong> (translation &amp; paradigms) → <strong>software engineering</strong> → <strong>data structures</strong> → <strong>file structures</strong> → <strong>databases</strong> → <strong>information security, cryptography &amp; ethics</strong> → <strong>introduction to AI</strong>. Bilingual, with examples, tables, diagrams, pseudocode and a quiz for each chapter.",
+"99ef88e1f04e0ac3": "Computer organization (CPU/memory/I/O), the von Neumann model, the generations, CISC/RISC/Harvard architectures; number systems (decimal/binary/octal/hex) and conversion; number storage (2's complement, IEEE 754 floating point), storing text, images, audio and video, logic, shift and arithmetic operations; LAN/WAN, TCP/IP and OSI, IP/DNS, TCP vs UDP; operating systems (interface, memory/file/device management, scheduling); algorithms, the three constructs, flowcharts/pseudocode, searching and Big-O; programming (compiled vs interpreted, paradigms); software engineering (life cycle, analysis/design, white-box/black-box testing); data structures (arrays/linked lists/stacks/queues/trees/BST/graphs); file structures (text/binary, sequential/indexed/hashed); relational databases and SQL, the three-level architecture, normalization; security (CIA), symmetric/asymmetric cryptography, professional ethics; and an introduction to AI/ML.",
+"a0286b82a8b5da74": "The three constructs, flowcharts/pseudocode, searching, Big-O.",
+"a8c0fd2bad82eafc": "What computer science is, the 13 CLOs, the grading structure, the 12-chapter roadmap plus AI.",
+"b82209c1887a1d23": "AI/ML/deep learning, the three kinds of learning, applications and limitations, AI For Everyone.",
+"cf344c4ccb16e979": "Text vs binary, sequential, indexed and hashed access.",
+"d8ce24a1c38a3108": "DBMS, the three-level architecture, the relational model, design and SQL.",
+"ea0549024df7f6e5": "Evolution, and the interface, memory, file and device managers, scheduling.",
+"f564571fba428bf7": "The life cycle, analysis/design, white-box and black-box testing.",
+"febf54f29576915a": "Language levels, compiled vs interpreted, paradigms.",
+"ffca774efc7be100": "The textbook and slides on FLM, the MAIN book by Forouzan, free resources, YouTube, tools, a roadmap."
+}

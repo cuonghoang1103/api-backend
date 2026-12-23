@@ -5,22 +5,22 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa'],
-  [2, 'Bản đồ chương'],
-  [3, '7 trang của DaVinci Resolve — đi từ trái sang phải'],
-  [4, 'Bắt đầu đúng: đặt Frame Rate TRƯỚC khi thêm media'],
-  [5, 'DaVinci Resolve miễn phí và Studio khác nhau ở đâu'],
-  [6, 'Trang Edit — 5 vùng làm việc chính'],
-  [7, 'Phím tắt cốt lõi trang Edit (bàn phím Mac)'],
-  [8, 'Tỉa cạnh: Ripple vs Roll'],
-  [9, 'Tỉa nội dung: Slip vs Slide'],
-  [10, 'Tỉa lệch hình/tiếng: J-cut và L-cut'],
-  [11, 'Công cụ dựng khác trong trang Edit'],
-  [12, 'Đồng bộ đa máy: Auto Sync Audio theo sóng âm'],
-  [13, 'Multicam Clip và bộ công cụ dựng nhanh của trang Cut'],
-  [14, 'Resolve trên ba máy của bạn'],
-  [15, 'Quy trình 10 bước — từ thẻ nhớ tới video YouTube'],
-  [16, 'Thực hành — dựng thô 3–5 phút đầu tiên'],
+  [1, ['Cover', 'Bìa']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['The 7 pages of DaVinci Resolve, from left to right', '7 trang của DaVinci Resolve — đi từ trái sang phải']],
+  [4, ['Start right: set the Frame Rate BEFORE adding media', 'Bắt đầu đúng: đặt Frame Rate TRƯỚC khi thêm media']],
+  [5, ['How free DaVinci Resolve and Studio differ', 'DaVinci Resolve miễn phí và Studio khác nhau ở đâu']],
+  [6, ['The Edit page: 5 main working areas', 'Trang Edit — 5 vùng làm việc chính']],
+  [7, ['Core shortcuts of the Edit page (Mac keyboard)', 'Phím tắt cốt lõi trang Edit (bàn phím Mac)']],
+  [8, ['Trimming edges: Ripple vs Roll', 'Tỉa cạnh: Ripple vs Roll']],
+  [9, ['Trimming content: Slip vs Slide', 'Tỉa nội dung: Slip vs Slide']],
+  [10, ['Offsetting picture and sound: J-cut and L-cut', 'Tỉa lệch hình/tiếng: J-cut và L-cut']],
+  [11, ['Other editing tools on the Edit page', 'Công cụ dựng khác trong trang Edit']],
+  [12, ['Multi-camera sync: Auto Sync Audio by waveform', 'Đồng bộ đa máy: Auto Sync Audio theo sóng âm']],
+  [13, ['Multicam Clips and the fast tools of the Cut page', 'Multicam Clip và bộ công cụ dựng nhanh của trang Cut']],
+  [14, ['Resolve on your three machines', 'Resolve trên ba máy của bạn']],
+  [15, ['A 10-step process, from memory card to YouTube video', 'Quy trình 10 bước — từ thẻ nhớ tới video YouTube']],
+  [16, ['Practice: rough-cut your first 3–5 minutes', 'Thực hành — dựng thô 3–5 phút đầu tiên']],
 ];
 
 export default {
@@ -59,7 +59,7 @@ ${gallery('cr-13', SLIDES)}
 <p class="lead">CapCut (Chapter 12) gets you a finished vertical video in twenty minutes. DaVinci Resolve is the tool for the video that needs to look and sound like it was actually cut on purpose — your long YouTube tutorials, your vlogs, anything you will be proud to put your name on. It looks intimidating because it is actually <em>seven programs stitched into one window</em>. This lesson gives you the map, and one rule that will save you a redone project: set your frame rate before you touch a single clip.</p>
 
 <h3>Seven pages, roughly in the order you use them</h3>
-${slide('cr-13', 3, '7 trang của DaVinci Resolve — đi từ trái sang phải')}
+${slide('cr-13', 3, 'The 7 pages of DaVinci Resolve, from left to right')}
 <p>Along the bottom of the Resolve window is a row of seven icons. Each one is a full <strong>page</strong> — its own complete workspace, built for one job in the pipeline. You do not use all seven on every video; for most of your YouTube tutorials and vlogs you will live almost entirely in one page (Edit) and pass briefly through two more (Color, Fairlight).</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Media</span><span class="v">Where footage arrives. Browse folders, organize clips into bins, add metadata. Chapter 11's file structure lives here.</span></div>
@@ -76,13 +76,13 @@ ${slide('cr-13', 3, '7 trang của DaVinci Resolve — đi từ trái sang phả
 <p>Launch Resolve and the first thing you see is the <strong>Project Manager</strong> — a grid of project thumbnails, like a home screen. Double-click a tile to open it, or click <strong>New Project</strong> to start one. Projects are saved automatically to Resolve's internal database as you work (no "Save" button to remember, though <code>Cmd+S</code> still exists for peace of mind). You can also right-click a project to <strong>Export</strong> it as a <code>.drp</code> file (references your media, does not embed it) or a <code>.dra</code> archive (bundles the project <em>and</em> every media file into one folder) — the archive is what you would hand to another editor or carry to another machine, since a bare <code>.drp</code> is useless without the original footage sitting at the exact same file paths.</p>
 
 <h3>The one rule that saves you a rebuilt project: frame rate first</h3>
-${slide('cr-13', 4, 'Bắt đầu đúng: đặt Frame Rate TRƯỚC khi thêm media')}
+${slide('cr-13', 4, 'Start right: set the Frame Rate BEFORE adding media')}
 <p>Every new project has a <strong>Timeline Frame Rate</strong> setting — how many frames per second your timeline plays at. This is not a footnote; it decides how Resolve interprets every clip's timing from the moment you drop it in. Open it via <strong>File → Project Settings</strong> (or the gear icon, bottom-right of the window) → <strong>Master Settings</strong> tab → <strong>Timeline frame rate</strong>. Set it to <strong>25</strong> — it matches both the Pocket 3 and the iPhone shooting at 25fps, which Chapter 5 already convinced you is the right default for Vietnam's 50Hz mains power.</p>
 <p>Here is the part that actually matters: <strong>do this before you drag a single clip into the Media Pool.</strong> Once media has been added to a project, Resolve's documentation is explicit that the normal path to changing the timeline frame rate closes — the field becomes effectively locked for that project, and the clean fix is to start a new project and set it correctly from the first click. Compare that to something like Proxy or Optimized Media settings, which you can freely turn on, off, or regenerate at any point — frame rate is a "decide once, at the start" setting; media handling is a "change it whenever" setting.</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — importing footage first because you were excited to see it in the timeline.</strong> You drag your Pocket 3 clips in, then go to Project Settings to "just double-check" the frame rate — and find it locked at a value you didn't choose, or import warnings about mismatched rates. The five extra seconds it takes to set Master Settings before import is cheaper than restarting the project.</p></div>
 
 <h3>Free or Studio — which one do you actually need?</h3>
-${slide('cr-13', 5, 'DaVinci Resolve miễn phí và Studio khác nhau ở đâu')}
+${slide('cr-13', 5, 'How free DaVinci Resolve and Studio differ')}
 <p>DaVinci Resolve is free — genuinely, not a trial. Blackmagic Design's own product page draws the line mainly around resolution, frame rate, bit depth, and a stack of AI-driven tools:</p>
 <table>
 <tr><th>What changes</th><th>Free</th><th>Studio (295 USD, one-time)</th></tr>
@@ -223,11 +223,11 @@ ${slide('cr-13', 5, 'DaVinci Resolve miễn phí và Studio khác nhau ở đâu
 <p class="lead">Everything you will do on the Edit page comes down to a small set of moves: mark what you want, put it somewhere, then trim its edges until the rhythm feels right. This lesson gives you the actual keys professionals use — muscle memory here is what separates "fighting the software" from "the software disappearing while you think about the cut."</p>
 
 <h3>Five zones, one page</h3>
-${slide('cr-13', 6, 'Trang Edit — 5 vùng làm việc chính')}
+${slide('cr-13', 6, 'The Edit page: 5 main working areas')}
 <p>Media Pool and Effects Library sit on the left — your clips and every draggable tool (transitions, titles, generators). The two viewers in the middle show your <strong>source</strong> clip (left) and your <strong>timeline</strong> (right) — you mark in/out points on the source viewer, then send that selection into the timeline. Inspector on the right shows the properties of whatever is currently selected: crop, position, retime speed, audio levels. Underneath the viewers is the trim toolbar — clickable icons for the same tools the keyboard shortcuts below trigger. The timeline fills the bottom third, tracks stacked with video (V1, V2…) above audio (A1, A2…).</p>
 
 <h3>The core keyboard shortcuts (Mac defaults)</h3>
-${slide('cr-13', 7, 'Phím tắt cốt lõi trang Edit (bàn phím Mac)')}
+${slide('cr-13', 7, 'Core shortcuts of the Edit page (Mac keyboard)')}
 <p>These are the <strong>default</strong> Mac shortcuts, cross-checked against several current cheat sheets and guides for DaVinci Resolve — the core editing keys (A/T/B, JKL, I/O, Ripple Delete) have stayed stable across many versions of Resolve. If your machine was ever switched to a Premiere- or FCP-style keyboard layout, or a key does not do what this lesson describes, open <strong>DaVinci Resolve → Keyboard Customization</strong> (<code>⌘⌥K</code>) to see exactly which set is active and search for the command by name.</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">A — Selection Mode</span><span class="v">The default arrow tool: click, drag, move clips. Press A any time you feel "stuck" in another mode.</span></div>
@@ -248,7 +248,7 @@ ${slide('cr-13', 7, 'Phím tắt cốt lõi trang Edit (bàn phím Mac)')}
 <p>F11 (<strong>Replace</strong>) swaps out a clip already on the timeline for your new source selection, matching duration automatically. F12 (<strong>Place on Top</strong>) drops the source onto whichever track sits above your current one — handy for stacking a quick B-roll cutaway without disturbing the track below. Which track actually receives the clip is controlled by <strong>track targeting</strong>: click a track's header (V1, V2, A1…) to make it the active destination — a highlighted header is where F9/F10/F11/F12 will land your clip.</p>
 
 <h3>Ripple vs Roll — the same drag, two very different results</h3>
-${slide('cr-13', 8, 'Tỉa cạnh: Ripple vs Roll')}
+${slide('cr-13', 8, 'Trimming edges: Ripple vs Roll')}
 <p>Press <strong>T</strong> to enter Trim Edit Mode, then drag a clip's left or right edge. What happens next depends on where exactly you grab and how many clips you touch:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Ripple trim</span><span class="v">Drag one clip's edge — its neighbor's timing does not move with it, so shortening a clip leaves a gap that everything downstream <em>ripples</em> to close. Total sequence duration changes.</span></div>
@@ -257,7 +257,7 @@ ${slide('cr-13', 8, 'Tỉa cạnh: Ripple vs Roll')}
 <p>Look at the two diagrams above: in the ripple example, clip B shrinks and clip C visibly shifts left, leaving empty space at the very end — the sequence got shorter. In the roll example, clip C simply starts earlier to fill exactly what clip B gave up — the end of the timeline lands on the same frame it started on. Use ripple when you are removing dead air and do not mind the whole video getting shorter (you usually do want this). Use roll when you are fine-tuning exactly where a cut happens without touching anything else's timing — for example, nudging a cut two frames earlier so it lands on a blink instead of an open eye.</p>
 
 <h3>Slip vs Slide — the pair almost nobody learns on purpose</h3>
-${slide('cr-13', 9, 'Tỉa nội dung: Slip vs Slide')}
+${slide('cr-13', 9, 'Trimming content: Slip vs Slide')}
 <p>These two are less common but solve a real problem: adjusting a clip <em>without disturbing the cut points around it</em> — useful once you have already locked a section's timing to music or a voiceover.</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Slip</span><span class="v">Hold the trim tool in the <em>middle</em> of a clip and drag — the clip's position and duration on the timeline stay exactly where they were; only <em>which portion of the source footage</em> plays changes. Perfect when a clip is the right length and in the right place, but you want a slightly different moment of action inside it (a better facial expression, a cleaner hand movement).</span></div>
@@ -266,7 +266,7 @@ ${slide('cr-13', 9, 'Tỉa nội dung: Slip vs Slide')}
 <p>The diagrams show why these are easy to miss: on a plain timeline, a slip looks <em>identical</em> before and after — the block does not move. The only way to see it happened is the label showing a different source timecode, or noticing the picture inside the viewer changed. That is exactly the point: slip changes what is inside the box, not the box itself.</p>
 
 <h3>J-cut and L-cut — trimming picture and sound separately</h3>
-${slide('cr-13', 10, 'Tỉa lệch hình/tiếng: J-cut và L-cut')}
+${slide('cr-13', 10, 'Offsetting picture and sound: J-cut and L-cut')}
 <p>So far every trim has moved video and audio together. Unlink them — right-click the clip and toggle <strong>Linked Selection</strong> off, or hold the trim tool on just the audio portion of a linked clip — and you can trim the audio edit point independently of the video edit point. Offsetting them on purpose is one of the simplest tricks that makes an edit feel human instead of mechanical:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">J-cut</span><span class="v">You hear the next shot before you see it — the audio cut happens earlier than the video cut. Named for the shape it draws on the timeline (the audio block juts out to the left, like the hook of a J). Great for reaction shots: a person starts laughing on the audio a beat before you cut to their face.</span></div>
@@ -275,7 +275,7 @@ ${slide('cr-13', 10, 'Tỉa lệch hình/tiếng: J-cut và L-cut')}
 <p>You do not need exotic tools for this — it is the same Trim Edit Mode (T) you already know, just dragging the audio edge of a clip instead of the whole clip. Chapter 14 goes deeper into <em>when</em> to reach for each one; this lesson is about knowing the mechanic exists.</p>
 
 <h3>The rest of the Edit-page toolkit</h3>
-${slide('cr-13', 11, 'Công cụ dựng khác trong trang Edit')}
+${slide('cr-13', 11, 'Other editing tools on the Edit page')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Text+</span><span class="v">The main titling tool. Drag it from the Effects Library onto a track above your footage, then type directly in the Inspector — font, size, color, position all live there.</span></div>
   <div class="kv"><span class="k">Keyframe</span><span class="v">Click the stopwatch icon next to any Inspector property (position, zoom, opacity) to start recording that value changing over time — the foundation of any animated title or moving zoom.</span></div>
@@ -440,7 +440,7 @@ ${slide('cr-13', 11, 'Công cụ dựng khác trong trang Edit')}
 <p>Neither the Pocket 3 nor the iPhone writes a shared, professional timecode the way expensive cinema cameras jam together before a shoot — so you cannot rely on matching timecodes between the two files. What both cameras <em>do</em> reliably capture is sound, and sound gives Resolve something precise to line up: a spike in the waveform (like a hand clap) happens at the exact same instant in both recordings, even if the files themselves started at different times.</p>
 
 <h3>Auto Sync Audio: let Resolve read the waveform</h3>
-${slide('cr-13', 12, 'Đồng bộ đa máy: Auto Sync Audio theo sóng âm')}
+${slide('cr-13', 12, 'Multi-camera sync: Auto Sync Audio by waveform')}
 <p>The workflow, step by step:</p>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Clap once</span><span class="lz-d">At the start of every take, clap your hands once, clearly, in view of and in range of both cameras' microphones — your shared audio landmark.</span></div>
@@ -457,7 +457,7 @@ ${slide('cr-13', 12, 'Đồng bộ đa máy: Auto Sync Audio theo sóng âm')}
 <p>Drop that multicam clip onto your timeline like any other clip, and open the multicam viewer (right-click the clip on the timeline → toggle multicam view) to see both angles side by side while it plays. Tap <strong>1</strong> or <strong>2</strong> on your keyboard during playback to cut live to that angle — Resolve records the cut as you go, the same way a live TV switcher works. You end up with a rough cut that already alternates between your two cameras, ready for the fine trims from Lesson 13.2.</p>
 
 <h3>The Cut page's three speed tools</h3>
-${slide('cr-13', 13, 'Multicam Clip và bộ công cụ dựng nhanh của trang Cut')}
+${slide('cr-13', 13, 'Multicam Clips and the fast tools of the Cut page')}
 <p>The Cut page (the second icon at the bottom of the window) trades some of Edit's depth for raw speed — useful when you just want a rough assembly down fast, before switching to Edit for the fine work from Lesson 13.2.</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Source Tape</span><span class="v">Click the Source Tape icon above the viewer and every clip in the current bin plays back-to-back as if it were one long tape — scrub through all of it with J/K/L instead of opening clips one at a time. The fastest way to "read" a folder of footage you have not looked at yet.</span></div>
@@ -581,11 +581,11 @@ ${slide('cr-13', 13, 'Multicam Clip và bộ công cụ dựng nhanh của trang
 <p class="lead">Your Mac M1 Max is the full studio. Your iPad Pro M5 and your Linux box at home can both run DaVinci Resolve too — but "runs DaVinci Resolve" means something different on each one, and the gap between what you expect and what actually works is exactly where a deploy-day-style surprise waits. This closing lesson maps the honest limits of each machine, then hands you the ten-step checklist that ties the whole chapter into one finished video.</p>
 
 <h3>Mac M1 Max — the one with no asterisks</h3>
-${slide('cr-13', 14, 'Resolve trên ba máy của bạn')}
+${slide('cr-13', 14, 'Resolve on your three machines')}
 <p>As of Resolve 21.1, Blackmagic Design's own requirements name <strong>Apple Silicon</strong> as the Mac baseline — Intel Macs are no longer in the supported line for this version. Your M1 Max clears that bar with room to spare; its media engine (dedicated hardware for encoding/decoding H.264, HEVC and ProRes) is exactly why 4K timelines from the Pocket 3 and iPhone play smoothly here without extra setup. Treat every fact in this lesson about macOS version numbers as worth a quick double-check inside Resolve's own System Requirements page when you install — Blackmagic tends to move that particular number with each update.</p>
 
 <h3>DaVinci Resolve for iPad — real, but not the full seven pages</h3>
-${slide('cr-13', 14, 'Resolve trên ba máy của bạn')}
+${slide('cr-13', 14, 'Resolve on your three machines')}
 <p>The app is literally called <strong>"DaVinci Resolve for iPad"</strong> on the App Store, published by Blackmagic Design, and — checked directly on the App Store listing — it requires <strong>iPadOS 18.0 or later and an A12 Bionic chip or newer</strong>, at roughly 3.8GB to download. Your iPad Pro M5 is nowhere near that floor, so device support is not the thing to worry about. The thing to actually plan around is which <em>pages</em> exist:</p>
 <table>
 <tr><th>Page</th><th>Available on iPad?</th></tr>
@@ -606,7 +606,7 @@ ${slide('cr-13', 14, 'Resolve trên ba máy của bạn')}
 <p>The fix is exactly the proxy/transcode workflow Chapter 11 already taught you: before editing on the Linux box, run your Pocket 3 and iPhone footage through <code>ffmpeg</code> and convert it to an edit-friendly codec Linux Resolve handles natively — ProRes or DNxHR video with PCM audio — the same command pattern you already used to build proxies. The Linux machine's real strength in this course stays what Chapter 11 already told you: backups, overnight transcodes, and Whisper-based subtitles (Chapter 16) — treat editing there as possible, not primary.</p>
 
 <h3>Your 10-step workflow — from memory card to a finished YouTube video</h3>
-${slide('cr-13', 15, 'Quy trình 10 bước — từ thẻ nhớ tới video YouTube')}
+${slide('cr-13', 15, 'A 10-step process, from memory card to YouTube video')}
 <p>This is the whole chapter, in order, the way you will actually run it on a real project:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">1–2 · Start clean</span><span class="v">New Project, set Timeline Frame Rate to 25fps <em>before</em> importing (Lesson 13.1); then import and bin your footage by scene (Chapter 11).</span></div>

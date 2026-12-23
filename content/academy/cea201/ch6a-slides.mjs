@@ -215,15 +215,15 @@ export default {
         `<p class="y-chinh">🎯 Two drawings of the same platter that answer: <strong>should every track hold the same number of sectors?</strong> (a) Constant angular velocity says yes — and wastes the outer half of the disk. (b) Multiple zone recording says no — and nearly doubles capacity.</p>
 <ul>
 <li><strong>(a) Constant angular velocity (CAV).</strong> The pie slices run straight from centre to rim, so every track has the <em>same number of sectors</em>. The disk spins at one constant speed and the electronics never change rate. Addressing is trivial: track number + sector number, and the bit rate is fixed.</li>
-<li><strong>The cost of CAV, and it is huge.</strong> An outer track is physically much longer than an inner one but stores the same bits, so the bits out there are stretched thin. Take a 3.5-inch platter with inner recording radius about 1,5 cm and outer about 4,4 cm. CAV can only use the <em>innermost</em> track's density everywhere.</li>
+<li><strong>The cost of CAV, and it is huge.</strong> An outer track is physically much longer than an inner one but stores the same bits, so the bits out there are stretched thin. Take a 3.5-inch platter with inner recording radius about 1.5 cm and outer about 4.4 cm. CAV can only use the <em>innermost</em> track's density everywhere.</li>
 </ul>
 <p class="nhan">📐 Worked estimate (verified with python3):</p>
 <table>
 <tr><th>Scheme</th><th>Bits per track</th><th>Total ∝</th><th>Relative capacity</th></tr>
 <tr><td>CAV</td><td>same on every track = <em>b</em>(inner)</td><td>tracks × <em>b</em>(r<sub>in</sub>)</td><td>1,000</td></tr>
-<tr><td>Zone recording</td><td>∝ circumference ⇒ average ∝ (r<sub>in</sub>+r<sub>out</sub>)/2</td><td>tracks × <em>b</em>((1,5+4,4)/2)</td><td><strong>1,967</strong></td></tr>
+<tr><td>Zone recording</td><td>∝ circumference ⇒ average ∝ (r<sub>in</sub>+r<sub>out</sub>)/2</td><td>tracks × <em>b</em>((1.5+4.4)/2)</td><td><strong>1,967</strong></td></tr>
 </table>
-<p class="dap-an">✅ Answer: with r<sub>in</sub> = 1,5 cm and r<sub>out</sub> = 4,4 cm, zone recording stores <strong>1,97× more</strong> than CAV on the same platter — meaning CAV throws away about <strong>49,2 %</strong> of the usable surface. That is why no modern hard disk uses pure CAV.</p>
+<p class="dap-an">✅ Answer: with r<sub>in</sub> = 1.5 cm and r<sub>out</sub> = 4.4 cm, zone recording stores <strong>1.97× more</strong> than CAV on the same platter — meaning CAV throws away about <strong>49.2 %</strong> of the usable surface. That is why no modern hard disk uses pure CAV.</p>
 <ul>
 <li><strong>(b) Multiple zone recording (MZR).</strong> The surface is divided into <em>zones</em> (the alternating green/grey bands). Within a zone the sector count is constant; outer zones get <em>more</em> sectors per track. Look at the figure: the outer band is cut into more pieces than the inner band.</li>
 <li><strong>What MZR costs you.</strong> More complex circuitry — the read/write rate must change from zone to zone — and the tidy "sector <em>s</em> of track <em>t</em>" address is gone, so the drive must translate logical block numbers itself. Modern drives hide all of this behind <strong>LBA (logical block addressing)</strong>; the OS just asks for block <em>n</em>.</li>
@@ -263,17 +263,17 @@ export default {
 <table>
 <tr><th>Step</th><th>(a) Legacy 512 B</th><th>(b) Advanced Format 4 kB</th></tr>
 <tr><td>Bytes on the medium</td><td>15 + 512 + 50 = <strong>577</strong></td><td>15 + 4096 + 100 = <strong>4211</strong></td></tr>
-<tr><td>Useful fraction</td><td>512 ÷ 577 = <strong>88,73 %</strong></td><td>4096 ÷ 4211 = <strong>97,27 %</strong></td></tr>
-<tr><td>Overhead</td><td>65 ÷ 577 = 11,27 %</td><td>115 ÷ 4211 = 2,73 %</td></tr>
+<tr><td>Useful fraction</td><td>512 ÷ 577 = <strong>88.73 %</strong></td><td>4096 ÷ 4211 = <strong>97.27 %</strong></td></tr>
+<tr><td>Overhead</td><td>65 ÷ 577 = 11.27 %</td><td>115 ÷ 4211 = 2.73 %</td></tr>
 <tr><td>Medium needed for 4096 B of data</td><td>8 × 577 = <strong>4616 B</strong></td><td>1 × 4211 = <strong>4211 B</strong></td></tr>
-<tr><td>ECC strength per byte of data</td><td>50 ÷ 512 = 9,77 %</td><td>100 ÷ 4096 = 2,44 %</td></tr>
+<tr><td>ECC strength per byte of data</td><td>50 ÷ 512 = 9.77 %</td><td>100 ÷ 4096 = 2.44 %</td></tr>
 </table>
-<p class="dap-an">✅ Answer: storing the same 4096 bytes costs <strong>4616 B in the legacy format versus 4211 B in Advanced Format</strong> — a saving of 405 B, i.e. <strong>8,77 % of the platter surface, for free</strong>. And note the second column of the last row: AF spends <em>less</em> ECC per byte in percentage terms yet protects better, because one 100-byte code guarding 4096 bytes is mathematically far stronger than eight separate 50-byte codes each guarding 512 bytes. That is the entire business case for Advanced Format.</p>
+<p class="dap-an">✅ Answer: storing the same 4096 bytes costs <strong>4616 B in the legacy format versus 4211 B in Advanced Format</strong> — a saving of 405 B, i.e. <strong>8.77 % of the platter surface, for free</strong>. And note the second column of the last row: AF spends <em>less</em> ECC per byte in percentage terms yet protects better, because one 100-byte code guarding 4096 bytes is mathematically far stronger than eight separate 50-byte codes each guarding 512 bytes. That is the entire business case for Advanced Format.</p>
 <ul>
 <li><strong>Why the gap and sync cannot simply be deleted.</strong> They are not data overhead, they are <em>timing</em> overhead. The read channel has no external clock; it recovers the clock from the bit stream itself, and it needs the sync field to lock on at the start of each sector. Remove it and the drive cannot tell where a byte begins.</li>
 <li><strong>Connect to Ch.5.</strong> This is the same block-size trade-off as a cache line, one level down. Bigger sector ⇒ less per-sector overhead, but a 1-byte update now forces a read-modify-write of 4096 bytes. That is exactly why <em>512e</em> drives (4 kB physically, 512 B logically) suffer if a file system's partitions are misaligned.</li>
 </ul>
-<p class="pitfall">⚠️ <strong>Error on the slide.</strong> Panel (b) is captioned "Advanced Format <strong>4k-byte</strong> sector", but the dimension label under its data field reads "<strong>512 bytes</strong>". Those contradict each other, and the caption is the one that is right — if the data field really were 512 B with 100 B of ECC the efficiency would be 512 ÷ 627 = 81,66 %, <em>worse</em> than the legacy format, which would make Advanced Format pointless. Read it as 4096 bytes. Do not silently copy the 512.</p>`,
+<p class="pitfall">⚠️ <strong>Error on the slide.</strong> Panel (b) is captioned "Advanced Format <strong>4k-byte</strong> sector", but the dimension label under its data field reads "<strong>512 bytes</strong>". Those contradict each other, and the caption is the one that is right — if the data field really were 512 B with 100 B of ECC the efficiency would be 512 ÷ 627 = 81.66 %, <em>worse</em> than the legacy format, which would make Advanced Format pointless. Read it as 4096 bytes. Do not silently copy the 512.</p>`,
         `<p class="y-chinh">🎯 Một sector THẬT SỰ trông thế nào trên mặt đĩa: <strong>dữ liệu là kẻ ở trọ thiểu số</strong>. Vây quanh nó là một khe trống, một trường đồng bộ, một dấu địa chỉ và một trường ECC — và slide này cho bạn tính ra chính xác chúng ăn mất bao nhiêu mặt đĩa.</p>
 <table>
 <tr><th>Trường (trái sang phải trên hình)</th><th>Làm việc gì</th></tr>
@@ -349,7 +349,7 @@ export default {
 <li><strong>Non-removable disk</strong> — "permanently mounted in the disk drive. The hard disk in a personal computer is a non-removable disk." The medium and the mechanism are sealed together, which is what makes the Winchester design of slide 10 possible: you cannot keep a drive contaminant-free if the user keeps opening it.</li>
 <li><strong>Removable disk</strong> — "can be removed and replaced with another disk". The slide gives two advantages, and they are different in kind: (1) <strong>unlimited amounts of data are available with a limited number of disk systems</strong> — capacity stops being bounded by the hardware you own; (2) <strong>a disk may be moved from one computer system to another</strong> — the medium becomes a transport, not just a store. Examples on the slide: floppy disks and ZIP cartridge disks.</li>
 <li><strong>Double sided disk</strong> — "magnetizable coating is applied to both sides of the platter". Doubling the surfaces doubles capacity <em>and</em> doubles tracks-per-cylinder, so it improves sequential throughput too (see the cylinder problem on slide 13). It is nearly free: one extra head, no extra motor, no extra seek.</li>
-<li><strong>Why fixed-head disks died, in one calculation.</strong> Table 7.2 lists a 12 TB drive. With 4096-byte sectors that is 12×10<sup>12</sup> ÷ 4096 ≈ <strong>2,93 billion sectors</strong>, spread over millions of tracks per surface. One head per track would mean millions of heads per surface. There is no version of that which is cheaper than waiting 8 ms.</li>
+<li><strong>Why fixed-head disks died, in one calculation.</strong> Table 7.2 lists a 12 TB drive. With 4096-byte sectors that is 12×10<sup>12</sup> ÷ 4096 ≈ <strong>2.93 billion sectors</strong>, spread over millions of tracks per surface. One head per track would mean millions of heads per surface. There is no version of that which is cheaper than waiting 8 ms.</li>
 <li><strong>Historical note worth knowing.</strong> Fixed-head disks were real — used as swap/paging devices on 1960s–70s mainframes precisely because they had no seek. They lost not on physics but on economics, when track density grew faster than anyone could build heads.</li>
 </ul>
 <p class="pitfall">⚠️ Exam trap: "movable head = one head" is true <em>per surface</em>. A drive with 8 surfaces has 8 heads, all on the same boom, all at the same track number at the same time. That is not a fixed-head disk — it is eight movable heads moving as one.</p>`,
@@ -420,31 +420,31 @@ export default {
 <p class="nhan">📐 Unit conversion, done once so you never do it again (verified with python3):</p>
 <table>
 <tr><th>Spindle speed</th><th>r (rev/s)</th><th>One revolution</th><th>Average latency = half a turn</th></tr>
-<tr><td>5400 rpm</td><td>90</td><td>11,1111 ms</td><td><strong>5,5556 ms</strong></td></tr>
-<tr><td>7200 rpm</td><td><strong>120</strong></td><td><strong>8,3333 ms</strong></td><td><strong>4,1667 ms</strong></td></tr>
-<tr><td>10 000 rpm</td><td>166,67</td><td>6,0 ms</td><td>3,0 ms</td></tr>
-<tr><td>15 030 rpm</td><td>250,5</td><td>3,992 ms</td><td>1,996 ms</td></tr>
+<tr><td>5400 rpm</td><td>90</td><td>11.1111 ms</td><td><strong>5.5556 ms</strong></td></tr>
+<tr><td>7200 rpm</td><td><strong>120</strong></td><td><strong>8.3333 ms</strong></td><td><strong>4.1667 ms</strong></td></tr>
+<tr><td>10 000 rpm</td><td>166.67</td><td>6.0 ms</td><td>3.0 ms</td></tr>
+<tr><td>15 030 rpm</td><td>250.5</td><td>3,992 ms</td><td>1,996 ms</td></tr>
 </table>
 <p class="nhan">📐 <strong>Problem 1 — read ONE sector.</strong> Drive: average seek 8 ms, 7200 rpm, 512 sectors of 512 B per track (so N = 262 144 B/track). Read one 512-byte sector.</p>
 <table>
 <tr><th>Step</th><th>Working</th><th>Result</th></tr>
 <tr><td>r</td><td>7200 ÷ 60</td><td>120 rev/s</td></tr>
 <tr><td>Peak media rate r×N</td><td>120 × 262 144</td><td>31 457 280 B/s = 31,457 MB/s</td></tr>
-<tr><td>t<sub>S</sub></td><td>given</td><td>8,0000 ms</td></tr>
-<tr><td>t<sub>L</sub></td><td>1/(2×120) s</td><td>4,1667 ms</td></tr>
-<tr><td>t<sub>T</sub></td><td>512 ÷ 31 457 280 s</td><td>0,0163 ms (16,3 µs)</td></tr>
-<tr><td><strong>t<sub>a</sub></strong></td><td>8 + 4,1667 + 0,0163</td><td><strong>12,183 ms</strong></td></tr>
+<tr><td>t<sub>S</sub></td><td>given</td><td>8.0000 ms</td></tr>
+<tr><td>t<sub>L</sub></td><td>1/(2×120) s</td><td>4.1667 ms</td></tr>
+<tr><td>t<sub>T</sub></td><td>512 ÷ 31 457 280 s</td><td>0.0163 ms (16.3 µs)</td></tr>
+<tr><td><strong>t<sub>a</sub></strong></td><td>8 + 4.1667 + 0.0163</td><td><strong>12,183 ms</strong></td></tr>
 </table>
-<p class="dap-an">✅ Answer: <strong>12,183 ms</strong> — of which the actual data transfer is <strong>0,13 %</strong>. Positioning (seek + rotation) is <strong>99,87 %</strong> of the cost. Say that sentence out loud: to move 512 bytes the drive spent 12,17 ms doing nothing but getting into position.</p>
+<p class="dap-an">✅ Answer: <strong>12,183 ms</strong> — of which the actual data transfer is <strong>0.13 %</strong>. Positioning (seek + rotation) is <strong>99.87 %</strong> of the cost. Say that sentence out loud: to move 512 bytes the drive spent 12.17 ms doing nothing but getting into position.</p>
 <p class="nhan">📐 <strong>Problem 2 — read a WHOLE track (262 144 B) from the same drive.</strong></p>
 <table>
 <tr><th>Step</th><th>Working</th><th>Result</th></tr>
-<tr><td>t<sub>S</sub> + t<sub>L</sub></td><td>unchanged</td><td>12,1667 ms</td></tr>
-<tr><td>t<sub>T</sub></td><td>262 144 ÷ 31 457 280 s = one full revolution</td><td>8,3333 ms</td></tr>
-<tr><td><strong>t<sub>a</sub></strong></td><td>8 + 4,1667 + 8,3333</td><td><strong>20,5 ms</strong></td></tr>
-<tr><td>Effective rate</td><td>262 144 B ÷ 0,0205 s</td><td>12,787 MB/s</td></tr>
+<tr><td>t<sub>S</sub> + t<sub>L</sub></td><td>unchanged</td><td>12.1667 ms</td></tr>
+<tr><td>t<sub>T</sub></td><td>262 144 ÷ 31 457 280 s = one full revolution</td><td>8.3333 ms</td></tr>
+<tr><td><strong>t<sub>a</sub></strong></td><td>8 + 4.1667 + 8.3333</td><td><strong>20.5 ms</strong></td></tr>
+<tr><td>Effective rate</td><td>262 144 B ÷ 0.0205 s</td><td>12,787 MB/s</td></tr>
 </table>
-<p class="dap-an">✅ Answer: <strong>20,5 ms for 256 kB = 12,787 MB/s effective</strong>, against a peak media rate of 31,457 MB/s — you achieve only <strong>40,65 %</strong> of what the surface can deliver. Compare with Problem 1: 512× more data cost only 1,68× more time. <strong>Asking for more data per request is nearly free; asking more often is not.</strong></p>
+<p class="dap-an">✅ Answer: <strong>20.5 ms for 256 kB = 12,787 MB/s effective</strong>, against a peak media rate of 31,457 MB/s — you achieve only <strong>40.65 %</strong> of what the surface can deliver. Compare with Problem 1: 512× more data cost only 1.68× more time. <strong>Asking for more data per request is nearly free; asking more often is not.</strong></p>
 <p class="meo">💡 Memorise the shape, not the numbers: <strong>t<sub>a</sub> = t<sub>S</sub> + half a turn + b/(r·N)</strong>. Under exam pressure, first write "rpm ÷ 60 = r", then "latency = 1/(2r)", then everything else falls out.</p>
 <p class="pitfall">⚠️ Three traps in one line. (1) Latency is <em>half</em> a revolution, not a whole one — the head lands at a random angle, so on average it waits half a turn. (2) t<sub>T</sub> uses <em>N = bytes per TRACK</em>, not bytes per sector and not drive capacity. (3) The formula assumes a constant N, i.e. CAV (slide 6); on a real zoned drive N varies by zone, which the exam ignores.</p>`,
         `<p class="y-chinh">🎯 <strong>Bức hình dễ ra đề thi nhất của cả chương.</strong> Một mâm đĩa, một cần, một khối được tô đậm, và ba cung có nhãn: cần dịch vào (<strong>seek time t<sub>S</sub></strong>), đĩa quay đưa khối tới chỗ đầu đọc (<strong>latency time t<sub>L</sub></strong>), rồi khối đi qua dưới đầu đọc (<strong>transfer time t<sub>T</sub></strong>). Cộng ba cái lại là thời gian truy cập khối.</p>
@@ -500,42 +500,42 @@ export default {
 <li><strong>The three sentences before the definitions set the stage.</strong> "When the drive is operating the disk is rotating at <em>constant speed</em>" — constant, so latency is predictable. "To read or write the head must be positioned at the desired track <em>and</em> at the beginning of the desired sector" — two conditions, hence two waits. "Track selection involves <em>moving</em> the head in a movable-head system or <em>electronically selecting</em> one head on a fixed-head system" — which is why fixed-head disks have no seek time.</li>
 <li><strong>Seek time is not one number.</strong> The figure quoted on spec sheets is an <em>average</em> over all possible arm movements. A track-to-track seek is a fraction of a millisecond; a full-stroke seek is two or three times the average. This is exactly why an OS bothers with disk-arm scheduling (SCAN, C-SCAN) — see CEA201 Ch.8 and any OS course.</li>
 </ul>
-<p class="nhan">📐 <strong>BÀI 3 — the classic sequential-versus-random comparison (this is the textbook's own example).</strong> Drive: average seek 4 ms, 7500 rpm, 500 sectors of 512 B per track. File: 2500 sectors = 1 280 000 B ≈ 1,22 MiB, occupying 5 adjacent tracks. Assume track-to-track seek ≈ 0.</p>
+<p class="nhan">📐 <strong>BÀI 3 — the classic sequential-versus-random comparison (this is the textbook's own example).</strong> Drive: average seek 4 ms, 7500 rpm, 500 sectors of 512 B per track. File: 2500 sectors = 1 280 000 B ≈ 1.22 MiB, occupying 5 adjacent tracks. Assume track-to-track seek ≈ 0.</p>
 <table>
 <tr><th>Step</th><th>Working</th><th>Result</th></tr>
-<tr><td>One revolution</td><td>60 ÷ 7500 s</td><td>8,0 ms</td></tr>
-<tr><td>Average latency</td><td>8,0 ÷ 2</td><td>4,0 ms</td></tr>
-<tr><td>Time for one sector to pass</td><td>8,0 ÷ 500</td><td>0,016 ms</td></tr>
+<tr><td>One revolution</td><td>60 ÷ 7500 s</td><td>8.0 ms</td></tr>
+<tr><td>Average latency</td><td>8.0 ÷ 2</td><td>4.0 ms</td></tr>
+<tr><td>Time for one sector to pass</td><td>8.0 ÷ 500</td><td>0.016 ms</td></tr>
 <tr><td><strong>Sequential</strong>: first track</td><td>4 (seek) + 4 (latency) + 8 (read all 500 sectors = one full turn)</td><td>16 ms</td></tr>
 <tr><td><strong>Sequential</strong>: each of the 4 remaining tracks</td><td>0 (no seek) + 4 (latency) + 8 (one full turn)</td><td>12 ms each</td></tr>
 <tr><td><strong>Sequential total</strong></td><td>16 + 4×12</td><td><strong>64 ms</strong></td></tr>
-<tr><td><strong>Random</strong>: per sector</td><td>4 + 4 + 0,016</td><td>8,016 ms</td></tr>
-<tr><td><strong>Random total</strong></td><td>2500 × 8,016</td><td><strong>20 040 ms = 20,04 s</strong></td></tr>
+<tr><td><strong>Random</strong>: per sector</td><td>4 + 4 + 0.016</td><td>8,016 ms</td></tr>
+<tr><td><strong>Random total</strong></td><td>2500 × 8,016</td><td><strong>20 040 ms = 20.04 s</strong></td></tr>
 </table>
-<p class="dap-an">✅ Answer: <strong>64 ms sequential versus 20,04 s random — a factor of 313,1.</strong> In throughput terms: <strong>20,0 MB/s</strong> against <strong>62,4 kB/s</strong>. Identical drive, identical bytes, identical total work for the CPU. The only difference is the <em>order</em> in which the blocks were asked for. This is the most important number in the chapter.</p>
+<p class="dap-an">✅ Answer: <strong>64 ms sequential versus 20.04 s random — a factor of 313.1.</strong> In throughput terms: <strong>20.0 MB/s</strong> against <strong>62.4 kB/s</strong>. Identical drive, identical bytes, identical total work for the CPU. The only difference is the <em>order</em> in which the blocks were asked for. This is the most important number in the chapter.</p>
 <p class="nhan">📐 <strong>BÀI 4 — the same comparison in modern units.</strong> Drive from Problem 1 (seek 8 ms, 7200 rpm, N = 262 144 B). Read 1 MiB = 1 048 576 B, (a) as 256 random 4 kB blocks, (b) as one contiguous run.</p>
 <table>
 <tr><th>Step</th><th>(a) 256 random 4 kB reads</th><th>(b) one sequential 1 MiB read</th></tr>
-<tr><td>t<sub>S</sub> + t<sub>L</sub> per request</td><td>12,1667 ms × 256</td><td>12,1667 ms × 1</td></tr>
-<tr><td>t<sub>T</sub></td><td>4096 ÷ 31 457 280 = 0,1302 ms, ×256</td><td>1 048 576 ÷ 31 457 280 = 33,3333 ms</td></tr>
-<tr><td>Per request</td><td>12,2969 ms</td><td>—</td></tr>
-<tr><td><strong>Total</strong></td><td><strong>3148,0 ms = 3,148 s</strong></td><td><strong>45,5 ms</strong></td></tr>
-<tr><td>Effective throughput</td><td>0,333 MB/s</td><td>23,05 MB/s</td></tr>
-<tr><td>IOPS</td><td>81,3 operations/s</td><td>—</td></tr>
+<tr><td>t<sub>S</sub> + t<sub>L</sub> per request</td><td>12.1667 ms × 256</td><td>12.1667 ms × 1</td></tr>
+<tr><td>t<sub>T</sub></td><td>4096 ÷ 31 457 280 = 0.1302 ms, ×256</td><td>1 048 576 ÷ 31 457 280 = 33.3333 ms</td></tr>
+<tr><td>Per request</td><td>12.2969 ms</td><td>—</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>3148.0 ms = 3,148 s</strong></td><td><strong>45.5 ms</strong></td></tr>
+<tr><td>Effective throughput</td><td>0.333 MB/s</td><td>23.05 MB/s</td></tr>
+<tr><td>IOPS</td><td>81.3 operations/s</td><td>—</td></tr>
 </table>
-<p class="dap-an">✅ Answer: <strong>3,148 s versus 45,5 ms — 69,2× slower</strong> for the very same megabyte. And note the ceiling this puts on a magnetic disk: <strong>about 81 random I/O operations per second, full stop.</strong> That number is not a benchmark, it is arithmetic — 1000 ÷ 12,3 — and no firmware, cable or file system can beat it, because it is the speed of a moving arm.</p>
-<p class="nhan">📐 <strong>BÀI 5 — how much better is an SSD?</strong> An NVMe SSD has no arm and no platter; a 4 kB read completes in roughly 0,02 ms (20 µs), and there is no seek term at all.</p>
+<p class="dap-an">✅ Answer: <strong>3,148 s versus 45.5 ms — 69.2× slower</strong> for the very same megabyte. And note the ceiling this puts on a magnetic disk: <strong>about 81 random I/O operations per second, full stop.</strong> That number is not a benchmark, it is arithmetic — 1000 ÷ 12.3 — and no firmware, cable or file system can beat it, because it is the speed of a moving arm.</p>
+<p class="nhan">📐 <strong>BÀI 5 — how much better is an SSD?</strong> An NVMe SSD has no arm and no platter; a 4 kB read completes in roughly 0.02 ms (20 µs), and there is no seek term at all.</p>
 <table>
 <tr><th>Operation</th><th>Magnetic disk</th><th>NVMe SSD</th><th>Ratio</th></tr>
-<tr><td>Read one 512 B sector (Problem 1)</td><td>12,183 ms</td><td>≈ 0,02 ms</td><td><strong>609×</strong></td></tr>
-<tr><td>One random 4 kB read (Problem 4)</td><td>12,297 ms</td><td>≈ 0,02 ms</td><td><strong>615×</strong></td></tr>
-<tr><td>Random IOPS, one request at a time</td><td>81,3</td><td>50 000</td><td><strong>615×</strong></td></tr>
+<tr><td>Read one 512 B sector (Problem 1)</td><td>12,183 ms</td><td>≈ 0.02 ms</td><td><strong>609×</strong></td></tr>
+<tr><td>One random 4 kB read (Problem 4)</td><td>12,297 ms</td><td>≈ 0.02 ms</td><td><strong>615×</strong></td></tr>
+<tr><td>Random IOPS, one request at a time</td><td>81.3</td><td>50 000</td><td><strong>615×</strong></td></tr>
 </table>
 <p class="dap-an">✅ Answer: on <em>random</em> work the SSD is roughly <strong>600 times faster</strong>, and that gap comes almost entirely from the two terms it does not have — seek and rotational delay. On <em>sequential</em> work the gap collapses to single digits, because there the disk is finally doing what it is good at. Slide 27 lists the SSD advantages qualitatively; this is the same claim with a number on it.</p>
 <ul>
 <li><strong>Connect to CSI106 chapter 10 (file access methods).</strong> That chapter divides file organisation into <em>sequential</em>, <em>indexed</em> and <em>direct/hashed</em> access and tells you sequential is cheap and random is expensive. Problem 3 is <em>why</em>: the cost is not in the software, it is 8 ms of arm movement per unpredictable jump. An indexed file is a bargain precisely because one index lookup replaces many random probes.</li>
-<li><strong>Connect to PRF192 chapter 10 (<code>fseek</code>).</strong> <code>fseek(fp, offset, SEEK_SET)</code> costs you nothing in the C library — it just sets a counter. The bill arrives on the next <code>fread</code>, when the OS discovers the block is not in its buffer cache and the arm must move. A loop that seeks and reads 4 kB at random 256 times is Problem 4a: <strong>3,1 seconds</strong>. The same loop reading forward is 45 ms. That is why "read the file in order and process it" beats "seek around the file" by two orders of magnitude, and why buffered I/O exists at all.</li>
-<li><strong>Connect back to Ch.4.</strong> Spatial locality was an <em>observation</em> about programs there; here it becomes a <em>business case</em>. Defragmentation, file-system extents, database clustered indexes, log-structured writes — all of them are attempts to turn the 20,04 s case into the 64 ms case.</li>
+<li><strong>Connect to PRF192 chapter 10 (<code>fseek</code>).</strong> <code>fseek(fp, offset, SEEK_SET)</code> costs you nothing in the C library — it just sets a counter. The bill arrives on the next <code>fread</code>, when the OS discovers the block is not in its buffer cache and the arm must move. A loop that seeks and reads 4 kB at random 256 times is Problem 4a: <strong>3.1 seconds</strong>. The same loop reading forward is 45 ms. That is why "read the file in order and process it" beats "seek around the file" by two orders of magnitude, and why buffered I/O exists at all.</li>
+<li><strong>Connect back to Ch.4.</strong> Spatial locality was an <em>observation</em> about programs there; here it becomes a <em>business case</em>. Defragmentation, file-system extents, database clustered indexes, log-structured writes — all of them are attempts to turn the 20.04 s case into the 64 ms case.</li>
 </ul>
 <p class="pitfall">⚠️ <strong>"Bloc access time" on the slide is a typo</strong> for <em>Block access time</em>, and the transfer-time bullet is split awkwardly across two lines ("the read or write operation is then / performed as the sector moves under the head"). Neither changes the meaning — do not read "Bloc" as a different quantity.</p>`,
         `<p class="y-chinh">🎯 Phần chữ đứng sau bức hình của slide 11, giữ nguyên cách diễn đạt của sách — rồi tới phép so sánh biện minh cho cả môn học này: <strong>đọc cùng một tệp theo thứ tự so với đọc ngẫu nhiên chênh nhau BA TRĂM LẦN</strong>.</p>
@@ -594,41 +594,41 @@ export default {
 <table>
 <tr><th>Characteristic</th><th>HGST Ultrastar HE<br/>(Enterprise)</th><th>HGST Ultrastar C15K600<br/>(Data Center)</th><th>Toshiba L200<br/>(Laptop)</th></tr>
 <tr><td>Capacity</td><td>12 TB</td><td>600 GB</td><td>500 GB</td></tr>
-<tr><td>Average seek time</td><td>8,0 ms read / 8,6 ms write</td><td>2,9 ms read / 3,1 ms write</td><td>11 ms</td></tr>
+<tr><td>Average seek time</td><td>8.0 ms read / 8.6 ms write</td><td>2.9 ms read / 3.1 ms write</td><td>11 ms</td></tr>
 <tr><td>Spindle speed</td><td>7200 rpm</td><td>15 030 rpm</td><td>5400 rpm</td></tr>
-<tr><td>Average latency</td><td>4.16 <em>(no unit printed)</em></td><td>&lt; 2 ms</td><td>5,6 ms</td></tr>
-<tr><td>Max sustained transfer rate</td><td>255 MB/s</td><td>1,2 GB/s <em>(see warning)</em></td><td>3 GB/s <em>(see warning)</em></td></tr>
+<tr><td>Average latency</td><td>4.16 <em>(no unit printed)</em></td><td>&lt; 2 ms</td><td>5.6 ms</td></tr>
+<tr><td>Max sustained transfer rate</td><td>255 MB/s</td><td>1.2 GB/s <em>(see warning)</em></td><td>3 GB/s <em>(see warning)</em></td></tr>
 <tr><td>Bytes per sector</td><td>512/4096</td><td>512/4096</td><td>4096</td></tr>
 <tr><td>Tracks per cylinder (platter surfaces)</td><td>8</td><td>6</td><td>4</td></tr>
 <tr><td>Cache</td><td>256 MB</td><td>128 MB</td><td>16 MB</td></tr>
-<tr><td>Diameter</td><td>3.5 in (8,89 cm)</td><td>2.5 in (6,35 cm)</td><td>2.5 in (6,35 cm)</td></tr>
+<tr><td>Diameter</td><td>3.5 in (8.89 cm)</td><td>2.5 in (6.35 cm)</td><td>2.5 in (6.35 cm)</td></tr>
 <tr><td>Max areal density (Gb/cm<sup>2</sup>)</td><td>134</td><td>82</td><td>66</td></tr>
 </table>
 <p class="nhan">📐 <strong>BÀI 6 — check the table against the formula.</strong> Average latency must be exactly half a revolution, so it is fully determined by the spindle speed. Compute it for all three drives and compare with the printed values:</p>
 <table>
 <tr><th>Drive</th><th>rpm</th><th>1/(2r) = 60 000 ÷ (2 × rpm)</th><th>Table says</th><th>Verdict</th></tr>
-<tr><td>Ultrastar HE</td><td>7200</td><td><strong>4,1667 ms</strong></td><td>4.16</td><td>✔ (rounded down; unit missing)</td></tr>
-<tr><td>Ultrastar C15K600</td><td>15 030</td><td><strong>1,9960 ms</strong></td><td>&lt; 2 ms</td><td>✔ exactly right</td></tr>
-<tr><td>Toshiba L200</td><td>5400</td><td><strong>5,5556 ms</strong></td><td>5,6 ms</td><td>✔ (rounded up)</td></tr>
+<tr><td>Ultrastar HE</td><td>7200</td><td><strong>4.1667 ms</strong></td><td>4.16</td><td>✔ (rounded down; unit missing)</td></tr>
+<tr><td>Ultrastar C15K600</td><td>15 030</td><td><strong>1.9960 ms</strong></td><td>&lt; 2 ms</td><td>✔ exactly right</td></tr>
+<tr><td>Toshiba L200</td><td>5400</td><td><strong>5.5556 ms</strong></td><td>5.6 ms</td><td>✔ (rounded up)</td></tr>
 </table>
-<p class="dap-an">✅ All three match. That is the useful lesson: <strong>you never have to memorise average latency — derive it.</strong> And it explains why data-centre drives spin at 15 000 rpm despite the noise, heat and power: it is the only way to cut the latency term, which halves from 4,17 ms to 2,00 ms.</p>
+<p class="dap-an">✅ All three match. That is the useful lesson: <strong>you never have to memorise average latency — derive it.</strong> And it explains why data-centre drives spin at 15 000 rpm despite the noise, heat and power: it is the only way to cut the latency term, which halves from 4.17 ms to 2.00 ms.</p>
 <p class="nhan">📐 <strong>BÀI 7 — what "8 tracks per cylinder" buys you.</strong> Ultrastar HE, 7200 rpm, take N = 262 144 B per track as in Problem 1. Read one whole cylinder (all 8 tracks) versus reading 8 tracks scattered over the disk.</p>
 <table>
 <tr><th>Step</th><th>One whole cylinder</th><th>8 scattered tracks</th></tr>
 <tr><td>Seeks needed</td><td>1 (head switching is electronic and instant)</td><td>8</td></tr>
 <tr><td>Rotational delays</td><td>1 (the next surface starts wherever the head happens to be)</td><td>8</td></tr>
-<tr><td>Revolutions of transfer</td><td>8 × 8,3333 = 66,667 ms</td><td>8 × 8,3333 = 66,667 ms</td></tr>
-<tr><td><strong>Total</strong></td><td>8 + 4,1667 + 66,667 = <strong>78,833 ms</strong></td><td>8 × 20,5 = <strong>164,0 ms</strong></td></tr>
+<tr><td>Revolutions of transfer</td><td>8 × 8.3333 = 66,667 ms</td><td>8 × 8.3333 = 66,667 ms</td></tr>
+<tr><td><strong>Total</strong></td><td>8 + 4.1667 + 66,667 = <strong>78,833 ms</strong></td><td>8 × 20.5 = <strong>164.0 ms</strong></td></tr>
 <tr><td>Effective rate for 2 MiB</td><td><strong>26,602 MB/s</strong></td><td>12,787 MB/s</td></tr>
 </table>
-<p class="dap-an">✅ Answer: laying data out cylinder-first delivers <strong>26,6 MB/s against 12,8 MB/s — 2,08× faster for the identical 2 MiB</strong>, because 8 seeks and 8 rotational waits collapse into one of each. This is exactly why file systems allocate by cylinder group, and why "tracks per cylinder" earns a row in a spec sheet at all.</p>
+<p class="dap-an">✅ Answer: laying data out cylinder-first delivers <strong>26.6 MB/s against 12.8 MB/s — 2.08× faster for the identical 2 MiB</strong>, because 8 seeks and 8 rotational waits collapse into one of each. This is exactly why file systems allocate by cylinder group, and why "tracks per cylinder" earns a row in a spec sheet at all.</p>
 <ul>
-<li><strong>Read the three columns as three different answers to the same trade-off.</strong> The laptop drive (5400 rpm, 11 ms seek, 16 MB cache) optimises for <em>power and quietness</em>. The data-centre drive (15 030 rpm, 2,9 ms seek, only 600 GB) optimises for <em>latency</em> — it buys speed by using small, fast platters and giving up capacity. The enterprise drive (12 TB, 7200 rpm, 256 MB cache) optimises for <em>bytes per rack</em>.</li>
-<li><strong>Seek and spindle speed move together, and that is not a coincidence.</strong> 15 030 rpm ⇒ 2,9 ms seek; 5400 rpm ⇒ 11 ms seek. A fast drive is built fast throughout — lighter arm, stiffer platters, more power — so you never get one without the other.</li>
+<li><strong>Read the three columns as three different answers to the same trade-off.</strong> The laptop drive (5400 rpm, 11 ms seek, 16 MB cache) optimises for <em>power and quietness</em>. The data-centre drive (15 030 rpm, 2.9 ms seek, only 600 GB) optimises for <em>latency</em> — it buys speed by using small, fast platters and giving up capacity. The enterprise drive (12 TB, 7200 rpm, 256 MB cache) optimises for <em>bytes per rack</em>.</li>
+<li><strong>Seek and spindle speed move together, and that is not a coincidence.</strong> 15 030 rpm ⇒ 2.9 ms seek; 5400 rpm ⇒ 11 ms seek. A fast drive is built fast throughout — lighter arm, stiffer platters, more power — so you never get one without the other.</li>
 <li><strong>Areal density explains the capacities.</strong> 134 Gb/cm<sup>2</sup> on a 3.5-inch platter gives 12 TB; 82 Gb/cm<sup>2</sup> on a 2.5-inch platter gives 600 GB. Bigger platter <em>and</em> denser recording, multiplied together.</li>
 <li><strong>The cache column is the fourth term nobody writes in the formula.</strong> 256 MB of DRAM in front of the platters means a re-read may cost microseconds instead of 12 ms. It does not change the disk's physics — it just lets you skip it sometimes, which is the Ch.4 hierarchy applied one more time, inside the drive itself.</li>
 </ul>
-<p class="pitfall">⚠️ <strong>Two genuine errors in this table — flagged, not silently copied, and not "fixed" either.</strong> (1) <strong>Maximum sustained transfer rate: 1,2 GB/s and 3 GB/s are impossible for a mechanical drive.</strong> A 5400 rpm platter turns 90 times a second, so 3 GB/s would need a single track holding ≈ 33 MB. Those numbers are <em>interface</em> speeds in bits (SAS 12 Gb/s, SATA 3 Gb/s), not sustained media rates; a real 5400 rpm laptop drive sustains roughly 100–130 MB/s. Only the first column (255 MB/s) is a plausible media figure. (2) The Ultrastar HE <strong>average latency cell reads "4.16" with no unit</strong> — it must be 4,16 ms — and the diameter cell reads "3.5 in (8.89 cm)s" with a stray trailing "s". None of this changes the physics; it does mean you should check a spec sheet before quoting the table in an assignment.</p>`,
+<p class="pitfall">⚠️ <strong>Two genuine errors in this table — flagged, not silently copied, and not "fixed" either.</strong> (1) <strong>Maximum sustained transfer rate: 1.2 GB/s and 3 GB/s are impossible for a mechanical drive.</strong> A 5400 rpm platter turns 90 times a second, so 3 GB/s would need a single track holding ≈ 33 MB. Those numbers are <em>interface</em> speeds in bits (SAS 12 Gb/s, SATA 3 Gb/s), not sustained media rates; a real 5400 rpm laptop drive sustains roughly 100–130 MB/s. Only the first column (255 MB/s) is a plausible media figure. (2) The Ultrastar HE <strong>average latency cell reads "4.16" with no unit</strong> — it must be 4.16 ms — and the diameter cell reads "3.5 in (8.89 cm)s" with a stray trailing "s". None of this changes the physics; it does mean you should check a spec sheet before quoting the table in an assignment.</p>`,
         `<p class="y-chinh">🎯 Ba ổ đĩa THẬT xếp cạnh nhau — <strong>doanh nghiệp, trung tâm dữ liệu, laptop</strong> — để bạn thấy công thức của slide 11 không phải chuyện hàn lâm: mọi ký hiệu trong đó đều có một dòng trong bảng này.</p>
 <table>
 <tr><th>Đặc tính</th><th>HGST Ultrastar HE<br/>(Doanh nghiệp)</th><th>HGST Ultrastar C15K600<br/>(Trung tâm dữ liệu)</th><th>Toshiba L200<br/>(Laptop)</th></tr>
@@ -720,11 +720,11 @@ export default {
 <tr><th>Level</th><th>Disks</th><th>Bought</th><th>Usable</th><th>Efficiency</th></tr>
 <tr><td>RAID 0</td><td>4</td><td>16 TB</td><td>16 TB</td><td><strong>100 %</strong></td></tr>
 <tr><td>RAID 1</td><td>8</td><td>32 TB</td><td>16 TB</td><td><strong>50 %</strong></td></tr>
-<tr><td>RAID 2</td><td>7</td><td>28 TB</td><td>16 TB</td><td>57,1 %</td></tr>
+<tr><td>RAID 2</td><td>7</td><td>28 TB</td><td>16 TB</td><td>57.1 %</td></tr>
 <tr><td>RAID 3 / 4 / 5</td><td>5</td><td>20 TB</td><td>16 TB</td><td><strong>80 %</strong></td></tr>
-<tr><td>RAID 6</td><td>6</td><td>24 TB</td><td>16 TB</td><td>66,7 %</td></tr>
+<tr><td>RAID 6</td><td>6</td><td>24 TB</td><td>16 TB</td><td>66.7 %</td></tr>
 </table>
-<p class="dap-an">✅ Answer: RAID 1 is the expensive one (you buy twice what you keep — Table 7.4 on slide 25 calls this "highest disk overhead of all RAID types (100 %) — inefficient"). RAID 3/4/5 are the efficient ones at 80 %. And RAID 2 gets <em>worse</em> the smaller the array: <strong>m grows like log N</strong>, so the redundancy fraction is 42,9 % at N = 4, 33,3 % at N = 8, 23,8 % at N = 16, and only 9,9 % at N = 64. That is exactly what the table's footnote means by "<em>m proportional to log N</em>" — and it is why RAID 2 is only conceivable for very large arrays, which is half the reason nobody built one.</p>
+<p class="dap-an">✅ Answer: RAID 1 is the expensive one (you buy twice what you keep — Table 7.4 on slide 25 calls this "highest disk overhead of all RAID types (100 %) — inefficient"). RAID 3/4/5 are the efficient ones at 80 %. And RAID 2 gets <em>worse</em> the smaller the array: <strong>m grows like log N</strong>, so the redundancy fraction is 42.9 % at N = 4, 33.3 % at N = 8, 23.8 % at N = 16, and only 9.9 % at N = 64. That is exactly what the table's footnote means by "<em>m proportional to log N</em>" — and it is why RAID 2 is only conceivable for very large arrays, which is half the reason nobody built one.</p>
 <ul>
 <li><strong>The Category column is the real structure, not the level numbers.</strong> <em>Striping</em> (0) — spread, no protection. <em>Mirroring</em> (1) — duplicate everything. <em>Parallel access</em> (2, 3) — all disks participate in <em>every</em> request, spindles synchronised, tiny strips. <em>Independent access</em> (4, 5, 6) — each disk serves separate requests, large strips. Knowing which category a level belongs to lets you predict both performance columns.</li>
 <li><strong>Read the last two columns as a single trade.</strong> <em>Large I/O transfer capacity</em> (throughput on big files) is highest for the parallel-access levels 2 and 3 — "highest of all listed alternatives". <em>Small I/O request rate</em> (transactions per second) is highest for RAID 0 and 1. No level wins both; parallel access is great at streaming and poor at transactions, independent access is the reverse.</li>
@@ -774,7 +774,7 @@ export default {
 <li><strong>Why (c) has exactly 3 grey disks for 4 green ones.</strong> A Hamming code protecting 4 data bits needs 3 check bits: you need 2<sup>m</sup> ≥ N + m + 1, and 2<sup>3</sup> = 8 ≥ 4 + 3 + 1 = 8. It just fits. Try m = 2: 2<sup>2</sup> = 4 &lt; 4 + 2 + 1 = 7 — not enough. The figure is not arbitrary; it is the smallest code that works.</li>
 <li><strong>Why (b) reads fast and (c) does not.</strong> In RAID 1 a read can be served by <em>either</em> copy, so two reads can proceed at once — Table 7.3 says "up to twice that of a single disk for read". In RAID 2 every disk holds one bit of every word, so <em>every</em> disk must participate in <em>every</em> read. One request occupies the whole array; you gain transfer rate but no request rate.</li>
 <li><strong>Look at (a) again and see the failure mode.</strong> A file living in strips 0–3 has one quarter of itself on each of four disks. Lose any single disk and every such file is damaged. That is why Table 7.3 rates RAID 0's availability as <em>lower than a single disk</em> — four chances to fail instead of one.</li>
-<li><strong>Grey-disk counting as an exam technique.</strong> (a) 0 grey of 4 = 0 % overhead. (b) 4 grey of 8 = 50 %. (c) 3 grey of 7 = 42,9 %. Compare with the table on slide 15 — identical numbers, obtained just by looking at the picture.</li>
+<li><strong>Grey-disk counting as an exam technique.</strong> (a) 0 grey of 4 = 0 % overhead. (b) 4 grey of 8 = 50 %. (c) 3 grey of 7 = 42.9 %. Compare with the table on slide 15 — identical numbers, obtained just by looking at the picture.</li>
 </ul>
 <p class="pitfall">⚠️ Do not read (b) as "RAID 1 needs striping". Slide 20 says RAID 1 <em>can</em> be implemented without data striping, "although this is less common". The figure happens to draw the striped version; mirroring and striping are independent ideas that are usually combined.</p>`,
         `<p class="y-chinh">🎯 Ba bức hình vẽ các ống trụ đĩa, và nhãn bên trong nói hết. Để ý mã màu: <strong>trụ XANH chứa dữ liệu, trụ XÁM chứa phần dư thừa</strong>. Đếm số trụ xám là ra chi phí của từng mức.</p>
@@ -884,9 +884,9 @@ export default {
 </table>
 <ul>
 <li><strong>The slide's two requirements for high transfer capacity, and why both are needed.</strong> (1) "A high transfer capacity must exist <strong>along the entire path</strong> between host memory and the individual disk drives" — the array is only as fast as its narrowest link, so controller, bus and memory must all keep up. (2) "The application must make I/O requests that <strong>drive the disk array efficiently</strong>" — i.e. large requests spanning many strips. A program issuing 512-byte reads gets no benefit from striping at all, no matter how many disks you bought.</li>
-<li><strong>The high-request-rate argument, read carefully.</strong> "For an individual I/O request for a small amount of data the I/O time is <strong>dominated by the seek time and rotational latency</strong>" — which is Problem 1 of slide 11 restated: 99,87 % positioning. "A disk array can provide high I/O execution rates by <strong>balancing the I/O load across multiple disks</strong>." You cannot make one seek faster, so you overlap several.</li>
+<li><strong>The high-request-rate argument, read carefully.</strong> "For an individual I/O request for a small amount of data the I/O time is <strong>dominated by the seek time and rotational latency</strong>" — which is Problem 1 of slide 11 restated: 99.87 % positioning. "A disk array can provide high I/O execution rates by <strong>balancing the I/O load across multiple disks</strong>." You cannot make one seek faster, so you overlap several.</li>
 <li><strong>The last bullet is the one students misread.</strong> "If the strip size is <strong>relatively large</strong>, multiple waiting I/O requests can be handled in parallel, <strong>reducing the queuing time</strong> for each request." Large strips are <em>good</em> here — because a small request then fits inside one strip, occupies exactly one disk, and leaves the other n−1 disks free for other requests. Small strips would make every request tie up the whole array.</li>
-<li><strong>Put a number on it, using slide 12.</strong> One disk ceilinged at <strong>81,3 random IOPS</strong>. A 4-disk RAID 0 with large strips serves four independent requests at once ⇒ roughly <strong>325 IOPS</strong>. The per-request latency is unchanged at 12,3 ms — striping buys <em>throughput</em>, never <em>latency</em>. That distinction is worth marks.</li>
+<li><strong>Put a number on it, using slide 12.</strong> One disk ceilinged at <strong>81.3 random IOPS</strong>. A 4-disk RAID 0 with large strips serves four independent requests at once ⇒ roughly <strong>325 IOPS</strong>. The per-request latency is unchanged at 12.3 ms — striping buys <em>throughput</em>, never <em>latency</em>. That distinction is worth marks.</li>
 <li><strong>"Impact of redundancy does not interfere with analysis" — why the slide says it.</strong> RAID 0 has no parity to compute and no mirror to update, so its performance analysis is clean. That makes it the baseline against which levels 1–6 are measured: every other level's write performance is described in Table 7.3 relative to RAID 0.</li>
 </ul>
 <p class="pitfall">⚠️ Two traps. (1) RAID 0 is <em>not</em> RAID — it has none of characteristic 3 from slide 14, and Table 7.3 rates its availability as <strong>lower than a single disk</strong>. Never call it "redundant". (2) Striping does not shorten a single request's latency: a 4 kB read still waits one seek plus one rotation. If a question asks "does RAID 0 reduce access time for one small read?", the answer is <strong>no</strong>.</p>`,
@@ -971,13 +971,13 @@ export default {
 <p class="nhan">📐 <strong>Worked problem — how many parity disks, and is it worth it?</strong> Solve 2<sup>m</sup> ≥ N + m + 1 for each array size (verified with python3):</p>
 <table>
 <tr><th>Data disks N</th><th>Redundant disks m</th><th>Total</th><th>Redundancy fraction</th></tr>
-<tr><td>4</td><td>3</td><td>7</td><td>42,9 %</td></tr>
-<tr><td>8</td><td>4</td><td>12</td><td>33,3 %</td></tr>
-<tr><td>16</td><td>5</td><td>21</td><td>23,8 %</td></tr>
-<tr><td>32</td><td>6</td><td>38</td><td>15,8 %</td></tr>
-<tr><td>64</td><td>7</td><td>71</td><td>9,9 %</td></tr>
+<tr><td>4</td><td>3</td><td>7</td><td>42.9 %</td></tr>
+<tr><td>8</td><td>4</td><td>12</td><td>33.3 %</td></tr>
+<tr><td>16</td><td>5</td><td>21</td><td>23.8 %</td></tr>
+<tr><td>32</td><td>6</td><td>38</td><td>15.8 %</td></tr>
+<tr><td>64</td><td>7</td><td>71</td><td>9.9 %</td></tr>
 </table>
-<p class="dap-an">✅ Answer: the log growth is genuinely favourable — at N = 64 you pay under 10 %. <strong>But RAID 3 pays ONE disk at every size</strong>: 1/5 = 20 % at N = 4, and only 1,5 % at N = 64. RAID 2 loses at every single array size. Table 7.4 (slide 25) states the verdict bluntly: "<strong>no commercial implementations exist / not commercially viable</strong>".</p>
+<p class="dap-an">✅ Answer: the log growth is genuinely favourable — at N = 64 you pay under 10 %. <strong>But RAID 3 pays ONE disk at every size</strong>: 1/5 = 20 % at N = 4, and only 1.5 % at N = 64. RAID 2 loses at every single array size. Table 7.4 (slide 25) states the verdict bluntly: "<strong>no commercial implementations exist / not commercially viable</strong>".</p>
 <ul>
 <li><strong>The reason RAID 2 loses, in one sentence — and it is the best question in this whole RAID block.</strong> A Hamming code spends its extra bits <em>identifying WHICH bit is wrong</em>. But a disk array never needs that: <strong>a failed drive announces itself</strong> — the controller knows exactly which disk is missing. Given the location for free, a single parity bit is enough to reconstruct the value. RAID 2 is paying, over and over, for information it already has.</li>
 <li><strong>Connect to Ch.6 (internal memory).</strong> There the Hamming/SEC-DED code was the right answer, because a DRAM bit flips <em>silently</em> — nothing tells you which one. Same code, same chapter of maths, opposite conclusion, purely because the failure model is different. If you can explain that difference you have understood both chapters.</li>

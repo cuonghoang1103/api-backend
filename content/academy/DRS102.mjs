@@ -59,7 +59,9 @@
  *
  * ⚠️ KHÔNG backtick lồng hay ${ } trong chuỗi nội dung.
  */
-const bi = (en, vi) => `<div class="ml-en">${en}</div>\n<div class="ml-vi">${vi}</div>`;
+/** Khối dùng chung cho hai thứ tiếng viết 'EN|||VI': mỗi vế lấy phần của mình. */
+const ve = (html, ngon) => html.replace(/(\s*)([^<>]*?)\|\|\|([^<>]*?)(\s*)(?=[<>]|$)/g, (_, truoc, en, vi, sau) => truoc + (ngon === 'en' ? en : vi) + sau);
+const bi = (en, vi) => `<div class="ml-en">${ve(en, 'en')}</div>\n<div class="ml-vi">${ve(vi, 'vi')}</div>`;
 const doc = (slug, title, desc, pairs) => ({ title, slug, type: 'DOCUMENT', description: desc, content: pairs.map(([e, v]) => bi(e, v)).join('\n') });
 const quiz = (slug, title, questions) => ({ title, slug, type: 'QUIZ', description: 'Kiểm tra nhanh kiến thức chương.', quiz: { timeLimitSeconds: 480, questions } });
 
@@ -74,7 +76,7 @@ const sachChinh =
   '<span class="sach-than">' +
   '<span class="sach-ten">The Art of Basic Drawing</span>' +
   '<span class="sach-phu">William F. Powell, Michael Butkus, Walter Foster, Mia Tavonatti &middot; Walter Foster Publishing &middot; 2020 &middot; 1st ed &middot; ISBN 978-1633228320</span>' +
-  '<span class="sach-nhan-nhom"><span class="sach-nhan chinh">Giáo trình chính</span><span class="sach-nhan giay">Sách giấy</span></span>' +
+  '<span class="sach-nhan-nhom"><span class="sach-nhan chinh">Main textbook|||Giáo trình chính</span><span class="sach-nhan giay">Printed book|||Sách giấy</span></span>' +
   '</span>' +
   '</div></div>';
 
@@ -85,7 +87,7 @@ const sachThamKhao1 =
   '<span class="sach-than">' +
   '<span class="sach-ten">Basics of Drawing: The Ultimate Guide for Beginners</span>' +
   '<span class="sach-phu">Leonardo Pereznieto &middot; Get Creative 6 &middot; 2020 &middot; 1st ed &middot; ISBN 978-1684620166</span>' +
-  '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Tham khảo</span><span class="sach-nhan giay">Sách giấy</span></span>' +
+  '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Reference|||Tham khảo</span><span class="sach-nhan giay">Printed book|||Sách giấy</span></span>' +
   '</span>' +
   '</div></div>';
 
@@ -96,7 +98,7 @@ const sachThamKhao2 =
   '<span class="sach-than">' +
   '<span class="sach-ten">Drawing Dimension &ndash; Shading Techniques</span>' +
   '<span class="sach-phu">Catherine V. Holmes &middot; Library Tales Publishing &middot; 2017 &middot; 1st ed &middot; ISBN-10 0692919848</span>' +
-  '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Tham khảo</span><span class="sach-nhan giay">Sách giấy</span></span>' +
+  '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Reference|||Tham khảo</span><span class="sach-nhan giay">Printed book|||Sách giấy</span></span>' +
   '</span>' +
   '</div></div>';
 
@@ -107,7 +109,7 @@ const sachThamKhao3 =
   '<span class="sach-than">' +
   '<span class="sach-ten">Exploring The Basics of Drawing</span>' +
   '<span class="sach-phu">Victoria Vebell &middot; Cengage Learning &middot; 2014 &middot; 2nd ed &middot; ISBN 9781285184593</span>' +
-  '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Tham khảo</span><span class="sach-nhan giay">Sách giấy</span></span>' +
+  '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Reference|||Tham khảo</span><span class="sach-nhan giay">Printed book|||Sách giấy</span></span>' +
   '</span>' +
   '</div></div>';
 
@@ -118,7 +120,7 @@ const sachThamKhao4 =
   '<span class="sach-than">' +
   '<span class="sach-ten">Fundamental of drawing Still-life</span>' +
   '<span class="sach-phu">Barrington Barber &middot; Arcturus Publishing &middot; 2017 &middot; 1st ed &middot; ISBN 9781788283205</span>' +
-  '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Tham khảo</span><span class="sach-nhan giay">Sách giấy</span></span>' +
+  '<span class="sach-nhan-nhom"><span class="sach-nhan tham-khao">Reference|||Tham khảo</span><span class="sach-nhan giay">Printed book|||Sách giấy</span></span>' +
   '</span>' +
   '</div></div>';
 
@@ -152,7 +154,7 @@ const m01 = doc('drs102-0-1-overview', '0.1 — Course profile (FLM Syllabus 133
 <div class="callout warn"><span class="badge">⚠️ Description cut off on FLM</span> FLM's own <em>Description</em> field is cut off mid-sentence on the web page: "...Students familiarize themselves with drawing tools and correct pencil holding style, the noti" — and then nothing. We cannot read the rest, so we are not guessing what follows.</div>
 <p><em>Course description (FLM, as far as it goes):</em> Drawing subject illustrates the basic content of the painting to give students the general concept for further studying of ratio, morphology, shape, characteristics, state of people and objects in relation to space and environment by dark-bright contrasts. Through the process of research, students will grasp the basic principles of descriptive geometry while enhancing the aesthetic awareness. Drawing is the knowledge basement for students to understand the structure, proportions, shapes to serve the art works. The subject will be carried out in the drawing studio with specific requirements on learning materials. Students familiarize themselves with drawing tools and correct pencil holding style, the noti<em>[cut off here in the FLM source]</em>.</p>
 <div class="callout"><span class="badge">Sequencing note</span> Pre-Requisite is <strong>None</strong> — DRS102 has no prerequisite, so it comes <strong>first</strong>. The follow-on course <strong>DRP101</strong> (head &amp; portrait drawing) lists its own Pre-Requisite as <strong>"DRS10x"</strong> (a wildcard meaning any DRS10* course, DRS102 under the current curriculum) — confirming DRS102 is meant to be taken before DRP101.</div>
-<p><em>Nguồn: FLM · Syllabus 13343 · QĐ 932/QĐ-ĐHFPT ngày 22/08/2025.</em></p>`,
+<p><em>Source: FLM · Syllabus 13343 · Decision 932/QĐ-ĐHFPT of 22/08/2025.</em></p>`,
     `<span class="eyebrow">DRS102 · Mục 0 · 0.1 · Hồ sơ môn</span>
 <h2>Hồ sơ môn — Hình hoạ: Khối &amp; Tĩnh vật (DRS102)</h2>
 <p class="lead">Toàn bộ thông tin dưới đây lấy nguyên văn từ <strong>FLM</strong> để bạn tự đối chiếu.</p>
@@ -203,7 +205,7 @@ const m02 = doc('drs102-0-2-cach-tinh-diem', '0.2 — Grading: NO final exam, 5 
 <li><strong>Extra padding spaces in two item names</strong>: the raw table has <code>"Lab7, Lab8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(practice 4)"</code> and <code>"Lab9, Lab10&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(practice 5)"</code> — visible column-alignment spaces left in from FLM's own table.</li>
 </ul></div>
 <div class="callout danger"><span class="badge">⚠️ Contradiction in the syllabus itself</span> Section 0.6 (Student Tasks) says: <em>"Class attendance is strongly encouraged. Attend at least 80% of class hours <strong>in order to be accepted to the final examination</strong>."</em> — but this table shows there IS no final exam; all six items above are on-going. This sentence looks like boilerplate copied from a syllabus template and never edited for a no-final-exam course. We report it as published; do not assume there secretly is a final exam.</div>
-<p><em>Nguồn: FLM · Syllabus 13343 · QĐ 932/QĐ-ĐHFPT ngày 22/08/2025.</em></p>`,
+<p><em>Source: FLM · Syllabus 13343 · Decision 932/QĐ-ĐHFPT of 22/08/2025.</em></p>`,
     `<span class="eyebrow">DRS102 · Mục 0 · 0.2 · Cách tính điểm</span>
 <h2>Cách tính điểm — 5 cặp Lab + Participation, tổng 100%</h2>
 <div class="callout warn"><span class="badge">⚠️ Đọc kỹ trước tiên</span> DRS102 <strong>KHÔNG có thi cuối kỳ</strong>. Toàn bộ 100% điểm đến từ <strong>5 cặp Lab xuyên suốt (on-going)</strong> cộng Participation. Trọng số <strong>tăng dần</strong> theo tiến độ môn — cặp cuối, Lab 9-10, một mình chiếm <strong>30%</strong>, nặng hơn bất kỳ đầu điểm đơn lẻ nào khác.</div>
@@ -253,7 +255,7 @@ const m03 = doc('drs102-0-3-clo', '0.3 — Course Learning Outcomes (6 CLO)|||0.
 <li><strong>CLO6</strong> — tagged ONLY on the three later Lab pairs: sessions 29-36 (Lab 5-6), 41-48 (Lab 7-8), 53-60 (Lab 9-10). Absent from Lab 1-2, Lab 3-4 and every theory session.</li>
 </ul>
 <p>This mapping is exactly what the "LO" column of the 60-session plan says (see 0.5) — we did not infer or round it.</p></div>
-<p><em>Nguồn: FLM · Syllabus 13343.</em></p>`,
+<p><em>Source: FLM · Syllabus 13343.</em></p>`,
     `<span class="eyebrow">DRS102 · Mục 0 · 0.3 · Chuẩn đầu ra</span>
 <h2>Chuẩn đầu ra môn học — 6 CLO</h2>
 <table>
@@ -286,7 +288,7 @@ const buoiData = [
   [3, 'CHAPTER 1: GETTING STARTED &middot; 4. Perspective &middot; 5. Warming Up &middot; 6. Sketching', 'CHƯƠNG 1: NHẬP MÔN &middot; 4. Phối cảnh &middot; 5. Khởi động &middot; 6. Ký hoạ', 'LO2, LO3', 'I, T', 'Bài 1.3 + 1.4'],
   [4, 'CHAPTER 1: GETTING STARTED &middot; 4. Perspective &middot; 5. Warming Up &middot; 6. Sketching', 'CHƯƠNG 1: NHẬP MÔN &middot; 4. Phối cảnh &middot; 5. Khởi động &middot; 6. Ký hoạ', 'LO2, LO3', 'IT', 'Bài 1.3 + 1.4'],
   [5, 'Lab 1. Students practice drawing the form of Cube and Sphere on A3 paper.', 'Lab 1. Sinh viên luyện vẽ khối Lập phương và Khối cầu trên giấy A3.', 'LO1, LO2, LO3, LO4', 'T,U', 'Bài 2.1 (Lab 1)'],
-  [6, 'Lab 1. Students practice drawing the form of Cube and Sphere on A3 paper.', 'Lab 1. Sinh viên luyện vẽ khối Lập phương và Khối cầu trên giấy A3.', 'LO1, LO2, LO3, LO4', '<em>(để trống trên FLM)</em>', 'Bài 2.1 (Lab 1)'],
+  [6, 'Lab 1. Students practice drawing the form of Cube and Sphere on A3 paper.', 'Lab 1. Sinh viên luyện vẽ khối Lập phương và Khối cầu trên giấy A3.', 'LO1, LO2, LO3, LO4', '<em>(left empty on FLM)|||(để trống trên FLM)</em>', 'Bài 2.1 (Lab 1)'],
   [7, 'Lab 2. Students practice drawing a set of 4 basic blocks: Cube, sphere, prism, cone,&hellip; on the fabric background on A3 paper.', 'Lab 2. Sinh viên luyện vẽ bộ 4 khối cơ bản: Lập phương, cầu, lăng trụ, nón&hellip; trên nền vải, giấy A3.', 'LO1, LO2, LO3, LO4', 'T, U', 'Bài 3.1 (Lab 2)'],
   [8, 'Lab 2. Students practice drawing a set of 4 basic blocks: Cube, sphere, prism, cone,&hellip; on the fabric background on A3 paper.', 'Lab 2. Sinh viên luyện vẽ bộ 4 khối cơ bản: Lập phương, cầu, lăng trụ, nón&hellip; trên nền vải, giấy A3.', 'LO1, LO2, LO3, LO4', 'TU', 'Bài 3.1 (Lab 2)'],
   [9, 'Lab 2. Students practice drawing a set of 4 basic blocks: Cube, sphere, prism, cone,&hellip; on the fabric background on A3 paper.', 'Lab 2. Sinh viên luyện vẽ bộ 4 khối cơ bản: Lập phương, cầu, lăng trụ, nón&hellip; trên nền vải, giấy A3.', 'LO1, LO2, LO3, LO4', 'T, U', 'Bài 3.1 (Lab 2)'],
@@ -317,10 +319,10 @@ const buoiData = [
   [34, 'Lab 6 (cont). Students observe the set of still life set by the teacher in class, on A3 paper. (The 2nd version with line and doodle style as option)', 'Lab 6 (tiếp). Sinh viên quan sát bộ tĩnh vật giảng viên sắp đặt trong lớp, trên giấy A3. (Bản 2, có thể chọn phong cách nét/doodle)', 'LO2, LO3, LO4, LO5, LO6', 'TU', 'Bài 7.2 (Lab 6)'],
   [35, 'Lab 6 (cont). Students observe the set of still life set by the teacher in class, on A3 paper. (The 2nd version with line and doodle style as option)', 'Lab 6 (tiếp). Sinh viên quan sát bộ tĩnh vật giảng viên sắp đặt trong lớp, trên giấy A3. (Bản 2, có thể chọn phong cách nét/doodle)', 'LO2, LO3, LO4, LO5, LO6', 'TU', 'Bài 7.2 (Lab 6)'],
   [36, 'Lab 6 (cont). Students observe the set of still life set by the teacher in class, on A3 paper. (The 2nd version with line and doodle style as option)', 'Lab 6 (tiếp). Sinh viên quan sát bộ tĩnh vật giảng viên sắp đặt trong lớp, trên giấy A3. (Bản 2, có thể chọn phong cách nét/doodle)', 'LO2, LO3, LO4, LO5, LO6', 'TU', 'Bài 7.2 (Lab 6)'],
-  [37, 'CHAPTER 4: LANDSCAPES<strong>Landscape</strong> &middot; Composition &middot; Perspective Tips &middot; Clouds &middot; Rocks &middot; Tree Shapes <em>(dính chữ nguyên văn FLM)</em>', 'CHƯƠNG 4: PHONG CẢNH — Landscape (nguyên văn FLM dính liền "LANDSCAPESLandscape") &middot; Bố cục &middot; Mẹo phối cảnh &middot; Mây &middot; Đá &middot; Hình dáng cây', 'LO1, LO2, LO3, LO4, LO5', 'I, T', 'Bài 8.1'],
-  [38, 'CHAPTER 4: LANDSCAPES<strong>Landscape</strong> &middot; Composition &middot; Perspective Tips &middot; Clouds &middot; Rocks &middot; Tree Shapes <em>(dính chữ nguyên văn FLM)</em>', 'CHƯƠNG 4: PHONG CẢNH — Landscape (nguyên văn FLM dính liền "LANDSCAPESLandscape") &middot; Bố cục &middot; Mẹo phối cảnh &middot; Mây &middot; Đá &middot; Hình dáng cây', 'LO1, LO2, LO3, LO4, LO5', 'IT', 'Bài 8.1'],
-  [39, 'CHAPTER 4: LANDSCAPES<strong>Structures</strong> &middot; Mountains &middot; Deserts &middot; Creek with Rocks &middot; Sycamore Lane &middot; Half Dome, Yosemite <em>(dính chữ nguyên văn FLM)</em>', 'CHƯƠNG 4: PHONG CẢNH — Structures (nguyên văn FLM dính liền "LANDSCAPESStructures") &middot; Núi &middot; Sa mạc &middot; Suối có đá &middot; Con đường cây tiêu huyền &middot; Half Dome (Yosemite)', 'LO1, LO2, LO3, LO4, LO5', 'I, T', 'Bài 8.2'],
-  [40, 'CHAPTER 4: LANDSCAPES<strong>Structures</strong> &middot; Mountains &middot; Deserts &middot; Creek with Rocks &middot; Sycamore Lane &middot; Half Dome, Yosemite <em>(dính chữ nguyên văn FLM)</em>', 'CHƯƠNG 4: PHONG CẢNH — Structures (nguyên văn FLM dính liền "LANDSCAPESStructures") &middot; Núi &middot; Sa mạc &middot; Suối có đá &middot; Con đường cây tiêu huyền &middot; Half Dome (Yosemite)', 'LO1, LO2, LO3, LO4, LO5', 'IT', 'Bài 8.2'],
+  [37, 'CHAPTER 4: LANDSCAPES<strong>Landscape</strong> &middot; Composition &middot; Perspective Tips &middot; Clouds &middot; Rocks &middot; Tree Shapes <em>(words run together, verbatim from FLM)|||(dính chữ nguyên văn FLM)</em>', 'CHƯƠNG 4: PHONG CẢNH — Landscape (nguyên văn FLM dính liền "LANDSCAPESLandscape") &middot; Bố cục &middot; Mẹo phối cảnh &middot; Mây &middot; Đá &middot; Hình dáng cây', 'LO1, LO2, LO3, LO4, LO5', 'I, T', 'Bài 8.1'],
+  [38, 'CHAPTER 4: LANDSCAPES<strong>Landscape</strong> &middot; Composition &middot; Perspective Tips &middot; Clouds &middot; Rocks &middot; Tree Shapes <em>(words run together, verbatim from FLM)|||(dính chữ nguyên văn FLM)</em>', 'CHƯƠNG 4: PHONG CẢNH — Landscape (nguyên văn FLM dính liền "LANDSCAPESLandscape") &middot; Bố cục &middot; Mẹo phối cảnh &middot; Mây &middot; Đá &middot; Hình dáng cây', 'LO1, LO2, LO3, LO4, LO5', 'IT', 'Bài 8.1'],
+  [39, 'CHAPTER 4: LANDSCAPES<strong>Structures</strong> &middot; Mountains &middot; Deserts &middot; Creek with Rocks &middot; Sycamore Lane &middot; Half Dome, Yosemite <em>(words run together, verbatim from FLM)|||(dính chữ nguyên văn FLM)</em>', 'CHƯƠNG 4: PHONG CẢNH — Structures (nguyên văn FLM dính liền "LANDSCAPESStructures") &middot; Núi &middot; Sa mạc &middot; Suối có đá &middot; Con đường cây tiêu huyền &middot; Half Dome (Yosemite)', 'LO1, LO2, LO3, LO4, LO5', 'I, T', 'Bài 8.2'],
+  [40, 'CHAPTER 4: LANDSCAPES<strong>Structures</strong> &middot; Mountains &middot; Deserts &middot; Creek with Rocks &middot; Sycamore Lane &middot; Half Dome, Yosemite <em>(words run together, verbatim from FLM)|||(dính chữ nguyên văn FLM)</em>', 'CHƯƠNG 4: PHONG CẢNH — Structures (nguyên văn FLM dính liền "LANDSCAPESStructures") &middot; Núi &middot; Sa mạc &middot; Suối có đá &middot; Con đường cây tiêu huyền &middot; Half Dome (Yosemite)', 'LO1, LO2, LO3, LO4, LO5', 'IT', 'Bài 8.2'],
   [41, 'Lab 7. Students observe the set of still life set by the teacher in class, get inspired, imagine and create a still life art work with cloth as background on A3 paper. (The 1st version)', 'Lab 7. Sinh viên quan sát bộ tĩnh vật giảng viên sắp đặt trong lớp, lấy cảm hứng, tưởng tượng và sáng tạo tác phẩm tĩnh vật CÓ NỀN VẢI trên giấy A3. (Bản 1)', 'LO2, LO3, LO4, LO5, LO6', 'TU', 'Bài 9.1 (Lab 7)'],
   [42, 'Lab 7. Students observe the set of still life set by the teacher in class, get inspired, imagine and create a still life art work with cloth as background on A3 paper. (The 1st version)', 'Lab 7. Sinh viên quan sát bộ tĩnh vật giảng viên sắp đặt trong lớp, lấy cảm hứng, tưởng tượng và sáng tạo tác phẩm tĩnh vật CÓ NỀN VẢI trên giấy A3. (Bản 1)', 'LO2, LO3, LO4, LO5, LO6', 'TU', 'Bài 9.1 (Lab 7)'],
   [43, 'Lab 8. Students observe the set of still life set by the teacher in class, get inspired, imagine and create a still life art work with cloth as background on A3 paper. (The 2nd version with line and doodle style as option)', 'Lab 8. Sinh viên quan sát bộ tĩnh vật giảng viên sắp đặt trong lớp, lấy cảm hứng, tưởng tượng và sáng tạo tác phẩm tĩnh vật CÓ NỀN VẢI trên giấy A3. (Bản 2, có thể chọn phong cách nét/doodle)', 'LO2, LO3, LO4, LO5, LO6', 'TU', 'Bài 9.2 (Lab 8)'],
@@ -342,7 +344,7 @@ const buoiData = [
   [59, 'Lab 10 (cont). Students observe the set of still life set by the teacher in class, get inspired, imagine and create a still life art work with masks on A3 paper. (The 2nd version with line and doodle style as option)', 'Lab 10 (tiếp). Sinh viên quan sát bộ tĩnh vật giảng viên sắp đặt trong lớp, lấy cảm hứng, tưởng tượng và sáng tạo tác phẩm tĩnh vật CÓ MẶT NẠ trên giấy A3. (Bản 2, có thể chọn phong cách nét/doodle)', 'LO2, LO3, LO4, LO5, LO6', 'TU', 'Bài 11.2 (Lab 10)'],
   [60, 'Lab 10 (cont). Students observe the set of still life set by the teacher in class, get inspired, imagine and create a still life art work with masks on A3 paper. (The 2nd version with line and doodle style as option)', 'Lab 10 (tiếp). Sinh viên quan sát bộ tĩnh vật giảng viên sắp đặt trong lớp, lấy cảm hứng, tưởng tượng và sáng tạo tác phẩm tĩnh vật CÓ MẶT NẠ trên giấy A3. (Bản 2, có thể chọn phong cách nét/doodle)', 'LO2, LO3, LO4, LO5, LO6', 'TU', 'Bài 11.2 (Lab 10)'],
 ];
-const rowHtml = (r) => '<tr><td>Buổi ' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td><td>' + r[5] + '</td></tr>';
+const rowHtml = (r) => '<tr><td>Session ' + r[0] + '|||Buổi ' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td><td>' + r[5] + '</td></tr>';
 const buoiRowsHtml = buoiData.map(rowHtml).join('');
 const buoiTableEn =
   '<table><tr><th>Session</th><th>Topic (English, verbatim FLM)</th><th>Chủ đề (Việt)</th><th>LO (FLM writes "LO", read as CLO)</th><th>ITU</th><th>Lesson on site</th></tr>' +
@@ -361,7 +363,7 @@ const m05 = doc('drs102-0-5-ke-hoach-60-buoi', '0.5 — Full 60-session plan|||0
     '<div class="callout warn"><span class="badge">⚠️ Chapter 1 is taught in two disconnected blocks</span><p>Items 1-6 of "CHAPTER 1: GETTING STARTED" run at sessions 1-4, then <strong>Lab 1 and Lab 2 are inserted</strong> at sessions 5-12, and only THEN does the plan return to items 7-9 of the SAME Chapter 1 at sessions 13-14. This is not an extraction error — FLM\'s own table is laid out this way.</p></div>' +
     '<div class="callout warn"><span class="badge">⚠️ Kept as FLM published it</span><p>The <strong>ITU</strong> column is highly inconsistent: the same idea is written as <code>IT</code>, <code>I, T</code>, <code>T,U</code>, <code>T, U</code> and <code>TU</code> across different rows, and <strong>session 6 is blank</strong>. Session 13-14 types "<strong>Begining</strong>" (should be "Beginning"). Sessions 37-40 run the chapter name into the first bullet with no separator: <strong>"LANDSCAPESLandscape"</strong> and <strong>"LANDSCAPESStructures"</strong>.</p></div>' +
     '<div class="callout danger"><span class="badge">⚠️⚠️ Biggest mismatch: theory vs. practice</span><p>Chapter 3 (sessions 25-28) teaches drawing <strong>ANIMALS</strong>, Chapter 4 (37-40) teaches <strong>LANDSCAPES</strong>, Chapter 5 (49-52) teaches <strong>PEOPLE</strong> — but ALL 10 Lab assignments (the only graded work in this course) are still <strong>cube/still-life drawings</strong>. Only Lab 5-6 add "with animals" and Lab 9-10 add "with masks" as a twist on a still-life; there is no Lab that is actually a landscape or a portrait. Even the course\'s own name is just "Form, Still-life". We report this gap exactly as FLM\'s table shows it — we do not invent a landscape or portrait Lab that does not exist.</p></div>' +
-    '<p><em>Nguồn: FLM · Syllabus 13343 · thu thập 20/09/2026.</em></p>',
+    '<p><em>Source: FLM · Syllabus 13343 · collected 20/09/2026.</em></p>',
     '<span class="eyebrow">DRS102 · Mục 0 · 0.5 · Kế hoạch 60 buổi</span>' +
     '<h2>Kế hoạch đủ 60 buổi (nguyên văn chủ đề FLM)</h2>' +
     '<p class="lead">Đủ 45 giờ lên lớp (60 buổi) đúng như FLM xếp lịch. Chương 1 (buổi 1-4 &amp; 13-14) dạy đầy đủ trên web; buổi 5-12 và 15-60 hiện là khung.</p>' +
@@ -388,7 +390,7 @@ const m06 = doc('drs102-0-6-nhiem-vu-sinh-vien', '0.6 — Student tasks (7 items
 </ol>
 <div class="callout danger"><span class="badge">⚠️ Same contradiction as 0.2</span> Item 1 says attendance is required "in order to be accepted to the <strong>final examination</strong>" even though this course has NO final exam (see 0.2) — leftover boilerplate wording, reported as published.</div>
 <div class="callout"><span class="badge">Easy to miss</span> Item 7 — the <strong>Portfolio</strong> — is a separate deliverable from the 5 graded Lab pairs: it is the FULL collection of your exercises across the course, due the <strong>week before the course ends</strong> (roughly around session 59-60). Start keeping every drawing from session 1 onward; do not discard early exercises.</div>
-<p><em>Nguồn: FLM · Syllabus 13343.</em></p>`,
+<p><em>Source: FLM · Syllabus 13343.</em></p>`,
     `<span class="eyebrow">DRS102 · Mục 0 · 0.6 · Nhiệm vụ sinh viên</span>
 <h2>Nhiệm vụ sinh viên (nguyên văn FLM, dịch)</h2>
 <ol>
@@ -424,7 +426,7 @@ const m07 = doc('drs102-0-7-cau-hoi-kien-tao', '0.7 — Constructive questions (
 <li><strong>Our source extract is itself incomplete</strong>: of those 20 questions, we could only capture <strong>4</strong> (session 2's two questions, and session 19-20's one question each). Questions for sessions 3 through 18 are simply not in the data we have — we are NOT inventing content for them.</li>
 </ul></div>
 <p><em>Note "propotions" in question 2 is FLM's own typo for "proportions" — kept verbatim.</em></p>
-<p><em>Nguồn: FLM · Syllabus 13343.</em></p>`,
+<p><em>Source: FLM · Syllabus 13343.</em></p>`,
     `<span class="eyebrow">DRS102 · Mục 0 · 0.7 · Câu hỏi kiến tạo</span>
 <h2>Bảng câu hỏi kiến tạo (FLM)</h2>
 <table>
@@ -466,7 +468,7 @@ const m04 = doc('drs102-0-0-tai-lieu', '0.4 — Course materials & tools (5 book
 <li>Drawing boad</li>
 </ul>
 <div class="callout warn"><span class="badge">⚠️ Typos in the raw FLM text — kept, not silently fixed</span> "<strong>Sketching papper sheet</strong>" (should be "paper"), "<strong>Drawing boad</strong>" (should be "board"), "<strong>back ink pen</strong>" (should be "black ink pen"). Shown exactly as FLM wrote them so you can match the original page; read them as paper, board and black ink pen.</div>
-<p><em>Nguồn: FLM · Syllabus 13343.</em></p>`,
+<p><em>Source: FLM · Syllabus 13343.</em></p>`,
     `<span class="eyebrow">DRS102 · Mục 0 · 0.4 · Giáo trình &amp; công cụ</span>
 <h2>Giáo trình &amp; công cụ</h2>
 <p class="lead">Đủ <strong>5</strong> tài liệu chính thức của FLM cho DRS102. Tài liệu <strong>chính</strong> (Is Main Material = True) là <em>The Art of Basic Drawing</em>; 4 tài liệu còn lại là sách tham khảo. <strong>Cả 5 đều Is Online = False, Is Hard Copy = True</strong> — FLM không cho link nào cả, nên mọi thẻ dưới đây là thẻ sách giấy, không có nút bấm.</p>
@@ -502,7 +504,7 @@ const c11 = doc('drs102-1-1-basics', '1.1 — Tools & materials|||1.1 — Dụng
     `<span class="eyebrow">DRS102 · Chapter 1 · Lesson 1.1 · Session 1-2 · CLO1, CLO2</span>
 <h2>Tools &amp; materials</h2>
 <p class="lead">FLM topic (sessions 1-2): <em>"CHAPTER 1: GETTING STARTED — 1. Tools and Materials"</em>. After this lesson you can walk into the studio with the right pencil in your hand for the right job, instead of using one pencil for everything.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13343 · buổi 1-2 — "CHAPTER 1: GETTING STARTED · 1. Tools and Materials".</p>
+<p class="nhan">Source: FLM · Syllabus 13343 · sessions 1-2 — "CHAPTER 1: GETTING STARTED · 1. Tools and Materials".</p>
 ` + sachChinh + `
 <h3>Graphite pencils: the H/B scale</h3>
 <p>A pencil's grade tells you two things at once: how <strong>hard</strong> the graphite is, and how <strong>dark/soft</strong> the mark it makes is. <strong>H</strong> stands for hard (light grey, holds a fine point, does not smudge) and <strong>B</strong> stands for black/soft (dark, rich, smudges easily). The number in front says how far along that scale: 2H is harder/lighter than H; 6B is softer/darker than 2B.</p>
@@ -524,8 +526,8 @@ const c11 = doc('drs102-1-1-basics', '1.1 — Tools & materials|||1.1 — Dụng
 </table>
 <h3>How to hold the pencil</h3>
 <p>Do not use the tight <strong>writing grip</strong> (the way you hold a pen to write words) for the whole drawing. For the early, loose stages, use the <strong>overhand grip</strong>: rest the pencil across your palm with your fingers loosely over the top, and move your whole arm from the shoulder, not just your fingers. This produces longer, looser, more consistent lines — exactly what construction lines need. Switch back to the writing grip only when you reach small, precise final details.</p>
-<div class="pitfall"><strong>⚠️ Bẫy thường gặp.</strong> Dùng đúng một cây HB từ đầu đến cuối bài — không có construction line mờ, không có nét đậm chốt, tranh phẳng lì. Cầm bút kiểu viết chữ ngay từ nét dựng đầu tiên — tay bị khoá ở cổ tay, nét ngắn, cứng, khó chỉnh tỉ lệ lớn. Dùng gôm nhựa cứng để "làm sáng nhẹ" một vùng — nó xoá trắng bệt một mảng thay vì làm sáng mềm mại như gôm dẻo.</div>
-<h3>Exercise — bài tự luyện</h3>
+<div class="pitfall"><strong>⚠️ Common pitfall.</strong> Using one HB pencil from start to finish — no faint construction lines, no dark final strokes, a flat drawing. Holding the pencil as if writing from the first construction line — the hand locks at the wrist, strokes are short and stiff, and large proportions are hard to fix. Using a hard plastic eraser to "lighten" an area — it wipes out a white patch instead of softening it the way a kneaded eraser does.</div>
+<h3>Exercise</h3>
 <p><strong>Task:</strong> On one A3 sheet, draw 4 boxes side by side, one per pencil grade you own (e.g. 2H, HB, 2B, 6B). In each box, fill a small square using the SAME light, even pressure. Compare how the four squares look — this is your personal reference for how each pencil behaves before you start drawing anything real.</p>
 <p><strong>Self-check:</strong> Your 2H square should look pale grey and even; your 6B square should look noticeably darker and richer even with light pressure. If your HB and 2B squares look almost identical, you are probably pressing too hard on the HB — ease off and let the grade do the work.</p>`,
     `<span class="eyebrow">DRS102 · Chương 1 · Bài 1.1 · Buổi 1-2 · CLO1, CLO2</span>
@@ -565,7 +567,7 @@ const c12 = doc('drs102-1-2-ky-thuat-chi-luyen-net', '1.2 — Basic pencil techn
     `<span class="eyebrow">DRS102 · Chapter 1 · Lesson 1.2 · Session 1-2 · CLO1, CLO2</span>
 <h2>Basic pencil techniques &amp; practicing lines</h2>
 <p class="lead">FLM topic (sessions 1-2): <em>"2. Basic Pencil Techniques"</em> and <em>"3. Practicing Lines"</em>. This is your "handwriting" as an artist — the four marks below are the entire vocabulary you will use to build every value in this course.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13343 · buổi 1-2 — "2. Basic Pencil Techniques · 3. Practicing Lines".</p>
+<p class="nhan">Source: FLM · Syllabus 13343 · sessions 1-2 — "2. Basic Pencil Techniques · 3. Practicing Lines".</p>
 <h3>The four basic marks</h3>
 <table>
 <tr><th>Technique</th><th>How</th><th>Result</th></tr>
@@ -581,7 +583,7 @@ const c12 = doc('drs102-1-2-ky-thuat-chi-luyen-net', '1.2 — Basic pencil techn
 <li><strong>Long curves</strong>: draw sweeping arcs and full circles the same way — from the shoulder, in one motion.</li>
 <li><strong>Value ladder</strong>: draw 5 boxes in a row; fill them from lightest to darkest using ONLY hatching (no blending) by changing line spacing and pressure, not pencil grade.</li>
 </ol>
-<div class="pitfall"><strong>⚠️ Bẫy thường gặp.</strong> Vẽ nét bằng nhiều đoạn ngắn, chồng lên nhau ("nét lông gà") thay vì một nét dài, tự tin. Blend mọi thứ ngay từ đầu — bài mất kết cấu, trông như ảnh mờ chứ không phải bản vẽ. Cross-hatch với góc quá gần với lớp đầu (gần như song song) — không tăng được độ đậm rõ rệt.</div>
+<div class="pitfall"><strong>⚠️ Common pitfall.</strong> Building a line from many short overlapping strokes ("hairy lines") instead of one long confident stroke. Blending everything from the start — the drawing loses its texture and looks like a blurry photo, not a drawing. Cross-hatching at an angle too close to the first layer (almost parallel) — the tone barely gets darker.</div>
 <h3>Exercise</h3>
 <p><strong>Task:</strong> Fill an A3 sheet with: 20 straight lines drawn from the shoulder (no ruler), 20 full circles, and a 5-box value ladder from lightest to darkest using hatching only. Then, on a second area, cross-hatch a single square as dark as you can without blending.</p>
 <p><strong>Self-check:</strong> Your 20 lines should look mostly straight and confident, not shaky or made of multiple overlapping strokes. Your value ladder's 5 boxes should be clearly distinguishable from each other when you squint at them from across the room — if two boxes look the same, widen the pressure/spacing gap between them.</p>`,
@@ -616,7 +618,7 @@ const c13 = doc('drs102-1-3-luat-xa-gan', '1.3 — Perspective|||1.3 — Luật 
     `<span class="eyebrow">DRS102 · Chapter 1 · Lesson 1.3 · Session 3-4 · CLO2, CLO3</span>
 <h2>Perspective</h2>
 <p class="lead">FLM topic (sessions 3-4): <em>"4. Perspective"</em>. This lesson gives you the two anchors that make any box, table or room look like it recedes into real space instead of floating flat on the page.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13343 · buổi 3-4 — "4. Perspective".</p>
+<p class="nhan">Source: FLM · Syllabus 13343 · sessions 3-4 — "4. Perspective".</p>
 <h3>The two anchors: horizon line &amp; vanishing point</h3>
 <p>The <strong>horizon line</strong> is always at your own <em>eye level</em> — not the middle of the page, your actual eye height relative to the object. Parallel edges that recede away from you appear to converge and meet at a <strong>vanishing point (VP)</strong> sitting on that horizon line.</p>
 <h3>One-point perspective — step by step</h3>
@@ -640,7 +642,7 @@ const c13 = doc('drs102-1-3-luat-xa-gan', '1.3 — Perspective|||1.3 — Luật 
 <li>Add a second vertical line on each side to close the two visible side faces, where each side "feels" right in depth.</li>
 </ol>
 <div class="callout"><span class="badge">1-point vs 2-point — when to use which</span> Use <strong>1-point</strong> when you (or the object) face something straight-on — a box seen dead ahead, a corridor. Use <strong>2-point</strong> when you see an object by its corner, at an angle — this is the default for most still-life set-ups in this course, since objects are rarely lined up dead square to your eye.</div>
-<div class="pitfall"><strong>⚠️ Bẫy thường gặp.</strong> Đặt VP quá gần vật thể — các cạnh hội tụ gấp khúc, khối trông méo như ống kính mắt cá. Quên rằng CẢ mọi vật trong cùng cảnh phải dùng chung MỘT đường tầm mắt — vẽ mỗi vật với đường chân trời riêng làm cả bố cục lệch pha. Vẽ cạnh sau to bằng cạnh trước — quên rằng vật càng xa càng nhỏ.</div>
+<div class="pitfall"><strong>⚠️ Common pitfall.</strong> Placing the VP too close to the object — the edges converge sharply and the solid looks distorted, like a fisheye lens. Forgetting that EVERY object in one scene must share ONE eye level — giving each object its own horizon throws the whole composition off. Drawing the far edge as large as the near edge — forgetting that things get smaller with distance.</div>
 <h3>Exercise</h3>
 <p><strong>Task:</strong> On one A3 sheet, draw a horizon line with one VP and build a cube in 1-point perspective following the steps above. On a second area, draw a horizon line with two VPs (left and right, spread wide) and build the same cube in 2-point perspective.</p>
 <p><strong>Self-check:</strong> Extend your depth-guide lines with a ruler (lightly) — they should all actually meet at your marked VP(s). If they cross each other at random points instead of converging at one spot, your perspective lines were not drawn toward the VP carefully enough.</p>`,
@@ -683,7 +685,7 @@ const c14 = doc('drs102-1-4-khoi-dong-ky-hoa', '1.4 — Warming up & sketching||
     `<span class="eyebrow">DRS102 · Chapter 1 · Lesson 1.4 · Session 3-4 · CLO2, CLO3</span>
 <h2>Warming up &amp; sketching</h2>
 <p class="lead">FLM topic (sessions 3-4): <em>"5. Warming Up"</em> and <em>"6. Sketching"</em>. A 5-minute warm-up before every studio session and a fast rough sketch before every finished drawing — together these two habits prevent the two most common failure modes: a stiff hand and a wrong overall shape discovered too late.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13343 · buổi 3-4 — "5. Warming Up · 6. Sketching".</p>
+<p class="nhan">Source: FLM · Syllabus 13343 · sessions 3-4 — "5. Warming Up · 6. Sketching".</p>
 <h3>Warming up — loosen the hand before you commit to a real drawing</h3>
 <ul>
 <li>1-2 minutes of large scribbles and loose circles, moving from the shoulder, no aim except loosening up.</li>
@@ -699,7 +701,7 @@ const c14 = doc('drs102-1-4-khoi-dong-ky-hoa', '1.4 — Warming up & sketching||
 <tr><td>Mistakes are cheap — redo it</td><td>Mistakes are expensive — build on a checked sketch</td></tr>
 </table>
 <div class="callout"><span class="badge">Why this matters for the Labs ahead</span> Every Lab in this course (Lab 1 onward, see Chapters 2+) is a timed studio session on real A3 paper. A student who sketches the composition small and fast BEFORE committing to the full-size drawing almost always finishes with a stronger, better-proportioned piece than one who starts full-size immediately.</div>
-<div class="pitfall"><strong>⚠️ Bẫy thường gặp.</strong> Bỏ qua khởi động, vào bài chính ngay khi tay còn "cứng" — nét đầu bài run, thiếu tự tin. Vẽ sketch quá lâu, quá chi tiết — mất hết lợi ích "nhanh, rẻ" của một bản phác. Không đối chiếu sketch với tỉ lệ thật của mẫu trước khi phóng to lên bài chính — sai từ sketch bị phóng to theo.</div>
+<div class="pitfall"><strong>⚠️ Common pitfall.</strong> Skipping the warm-up and starting the real drawing while the hand is still "stiff" — the first strokes shake and lack confidence. Sketching too long and in too much detail — losing the "fast and cheap" benefit of a sketch. Not checking the sketch against the real proportions of the model before enlarging it — the mistakes of the sketch are enlarged too.</div>
 <h3>Exercise</h3>
 <p><strong>Task:</strong> Do a 2-minute warm-up (scribbles + one gesture sketch), then do 4 separate 1-minute "thumbnail" sketches of the same object from your desk, changing where it sits on the small page each time (centered, off to one side, cropped close, small and distant).</p>
 <p><strong>Self-check:</strong> Look at your 4 thumbnails side by side — can you tell which one you'd want to develop into a full drawing, and say WHY in one sentence (better balance, more interesting crop)? If all 4 look identical, you were not varying the placement enough.</p>`,
@@ -734,7 +736,7 @@ const c15 = doc('drs102-1-5-hoc-cach-nhin-va-khoi', '1.5 — Learning to see, ba
     `<span class="eyebrow">DRS102 · Chapter 1 · Lesson 1.5 · Session 13-14 · CLO1, CLO2, CLO3</span>
 <h2>Learning to see, basic shapes &amp; developing form</h2>
 <p class="lead">FLM topic (sessions 13-14): <em>"7. Learning to See · 8. Begining with Basic Shapes · 9. Developing Form"</em> (FLM's own spelling: "Begining"). This closes Chapter 1 and is the hardest, most important idea in the whole course: turning a flat outline into something that reads as solid, lit form.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13343 · buổi 13-14 — "CHAPTER 1: GETTING STARTED · 7. Learning to See · 8. Begining with Basic Shapes · 9. Developing Form" (bản gốc gõ "Begining").</p>
+<p class="nhan">Source: FLM · Syllabus 13343 · sessions 13-14 — "CHAPTER 1: GETTING STARTED · 7. Learning to See · 8. Begining with Basic Shapes · 9. Developing Form" (the original is typed "Begining").</p>
 ` + sachChinh + `
 <h3>Part 1 — Learning to see: symbols vs. observation</h3>
 <p>Beginners draw <em>symbols</em> — mental shortcuts like "an apple is a circle" — instead of what is actually in front of them. The fix is a deliberate habit: look at the real object far more than you look at your paper, and draw the edge you are ACTUALLY seeing at that moment, not the edge you remember an object like this "should" have.</p>
@@ -757,7 +759,7 @@ const c15 = doc('drs102-1-5-hoc-cach-nhin-va-khoi', '1.5 — Learning to see, ba
 <li><strong>Cast shadow</strong> — the shadow the object throws ONTO the surface below it; darkest and sharpest right where the object touches the ground, softening as it moves away.</li>
 </ol>
 <div class="callout"><span class="badge">The relationship between object and light source (CLO3)</span> All 5 values above exist only because of ONE thing: where the light is relative to the object. Move the light and every value shifts position with it. This is why FLM's CLO3 specifically asks you to "analyze the relation between objects and light sources" — you are not memorizing 5 fixed zones, you are learning to read where they fall for THIS light, on THIS object, today.</div>
-<div class="pitfall"><strong>⚠️ Bẫy thường gặp (khó nhất của cả môn).</strong> Tô đều tay khắp bề mặt, không có chuyển độ — khối trông phẳng như dán decal. Vẽ bóng đổ (cast shadow) sai HƯỚNG so với nguồn sáng thật — hướng bóng đổ phải luôn ngược hướng ánh sáng chiếu tới. Quên ánh sáng phản chiếu (reflected light) trong vùng tối — thiếu nó, phía tối trông "chết", không có sự sống; nhưng vẽ nó quá sáng thì phá luôn cảm giác khối tối.</div>
+<div class="pitfall"><strong>⚠️ Common pitfall (the hardest in the whole course).</strong> Shading evenly over the whole surface with no gradation — the solid looks flat, like a sticker. Drawing the cast shadow in the wrong DIRECTION for the real light source — a cast shadow always points away from the incoming light. Forgetting the reflected light inside the shadow area — without it the dark side looks "dead"; but drawn too bright, it destroys the feeling of a dark side.</div>
 <h3>Exercise</h3>
 <p><strong>Task:</strong> Light a plain white ball or egg with a single lamp in an otherwise dim room. First draw it as a wireframe sphere (Part 2). Then render all 5 values from Part 3 as clean, separate bands — do NOT blend yet. Only once all 5 bands are placed correctly should you soften the transitions on the lit side, while keeping the core shadow crisp and dark.</p>
 <p><strong>Self-check:</strong> Squint at your drawing from across the room — you should still clearly see 3 large masses (light / core shadow / cast shadow), not an even grey blob. Check your reflected light specifically: cover it with your finger — does the shadow side look flatter and more "dead" without it? If yes, you placed it correctly.</p>
@@ -1017,62 +1019,62 @@ export default {
   },
   sections: [
     {
-      title: 'Mục 0 — Khung chương trình theo FLM|||Section 0 — FLM program framework',
+      title: 'Section 0 — FLM program framework|||Mục 0 — Khung chương trình theo FLM',
       description: 'Hồ sơ môn, cách tính điểm (5 cặp Lab + Participation, KHÔNG thi cuối kỳ), 6 CLO, giáo trình &amp; công cụ (5 sách không link), kế hoạch đủ 60 buổi, nhiệm vụ sinh viên, câu hỏi kiến tạo — đối chiếu trực tiếp FLM Syllabus 13343.',
       lessons: [m01, m02, m03, m04, m05, m06, m07],
     },
     {
-      title: 'Chương 1 — Nhập môn vẽ (buổi 1-4 & 13-14)|||Chapter 1 — Getting started (sessions 1-4 & 13-14)',
+      title: 'Chapter 1 — Getting started (sessions 1-4 & 13-14)|||Chương 1 — Nhập môn vẽ (buổi 1-4 & 13-14)',
       description: 'Buổi 1-4 & 13-14 · CLO1, CLO2, CLO3 · Dụng cụ & vật liệu, kỹ thuật chì & luyện nét, luật xa gần, khởi động & ký hoạ, học cách nhìn & khối/sáng-tối — ĐẦY ĐỦ, dạy được ngay, kết chương bằng quiz.',
       lessons: [c11, c12, c13, c14, c15, c1quiz],
     },
     {
-      title: 'Chương 2 — Lab 1: Khối lập phương & khối cầu (khung)|||Chapter 2 — Lab 1: Cube & Sphere (skeleton)',
+      title: 'Chapter 2 — Lab 1: Cube & Sphere (skeleton)|||Chương 2 — Lab 1: Khối lập phương & khối cầu (khung)',
       description: 'Buổi 5-6 · CLO1-4 · Đầu điểm 1 (10%, chung với Lab 2) — Khung.',
       lessons: [k21],
     },
     {
-      title: 'Chương 3 — Lab 2: Bộ 4 khối trên nền vải (khung)|||Chapter 3 — Lab 2: 4 blocks on fabric (skeleton)',
+      title: 'Chapter 3 — Lab 2: 4 blocks on fabric (skeleton)|||Chương 3 — Lab 2: Bộ 4 khối trên nền vải (khung)',
       description: 'Buổi 7-12 · CLO1-4 · Đầu điểm 1 (10%, chung với Lab 1) — Khung.',
       lessons: [k31],
     },
     {
-      title: 'Chương 4 — Vẽ tĩnh vật: lý thuyết (khung)|||Chapter 4 — Still-life: theory (skeleton)',
+      title: 'Chapter 4 — Still-life: theory (skeleton)|||Chương 4 — Vẽ tĩnh vật: lý thuyết (khung)',
       description: 'Buổi 15-16 · CLO1-5 · Chuẩn bị cho Lab 3 & 4 — Khung.',
       lessons: [k41],
     },
     {
-      title: 'Chương 5 — Lab 3 & Lab 4: Tĩnh vật cơ bản & vật khó (khung)|||Chapter 5 — Lab 3 & 4: Basic & difficult still-life (skeleton)',
+      title: 'Chapter 5 — Lab 3 & 4: Basic & difficult still-life (skeleton)|||Chương 5 — Lab 3 & Lab 4: Tĩnh vật cơ bản & vật khó (khung)',
       description: 'Buổi 17-24 · CLO2-5 · Đầu điểm 2 (15%) — Khung.',
       lessons: [k51, k52],
     },
     {
-      title: 'Chương 6 — Vẽ động vật: lý thuyết (khung)|||Chapter 6 — Animals: theory (skeleton)',
+      title: 'Chapter 6 — Animals: theory (skeleton)|||Chương 6 — Vẽ động vật: lý thuyết (khung)',
       description: 'Buổi 25-28 · CLO1-5 · Chuẩn bị cho Lab 5 & 6 — Khung.',
       lessons: [k61, k62],
     },
     {
-      title: 'Chương 7 — Lab 5 & Lab 6: Tĩnh vật có động vật, nét/doodle (khung)|||Chapter 7 — Lab 5 & 6: Still-life with animals, line/doodle (skeleton)',
+      title: 'Chapter 7 — Lab 5 & 6: Still-life with animals, line/doodle (skeleton)|||Chương 7 — Lab 5 & Lab 6: Tĩnh vật có động vật, nét/doodle (khung)',
       description: 'Buổi 29-36 · CLO2-6 · Đầu điểm 3 (15%) — Khung.',
       lessons: [k71, k72],
     },
     {
-      title: 'Chương 8 — Vẽ phong cảnh: lý thuyết (khung)|||Chapter 8 — Landscapes: theory (skeleton)',
+      title: 'Chapter 8 — Landscapes: theory (skeleton)|||Chương 8 — Vẽ phong cảnh: lý thuyết (khung)',
       description: 'Buổi 37-40 · CLO1-5 · Chuẩn bị cho Lab 7 & 8; ⚠️ LỆCH LỚN — không Lab nào thực sự là phong cảnh (xem 0.5) — Khung.',
       lessons: [k81, k82],
     },
     {
-      title: 'Chương 9 — Lab 7 & Lab 8: Tĩnh vật có nền vải (khung)|||Chapter 9 — Lab 7 & 8: Still-life with cloth background (skeleton)',
+      title: 'Chapter 9 — Lab 7 & 8: Still-life with cloth background (skeleton)|||Chương 9 — Lab 7 & Lab 8: Tĩnh vật có nền vải (khung)',
       description: 'Buổi 41-48 · CLO2-6 · Đầu điểm 4 (20%) — Khung.',
       lessons: [k91, k92],
     },
     {
-      title: 'Chương 10 — Vẽ người: lý thuyết (khung)|||Chapter 10 — People: theory (skeleton)',
+      title: 'Chapter 10 — People: theory (skeleton)|||Chương 10 — Vẽ người: lý thuyết (khung)',
       description: 'Buổi 49-52 · CLO1-5 · Chuẩn bị cho Lab 9 & 10; ⚠️ LỆCH LỚN — không Lab nào thực sự là chân dung (xem 0.5) — Khung.',
       lessons: [k101, k102],
     },
     {
-      title: 'Chương 11 — Lab 9 & Lab 10: Tĩnh vật có mặt nạ, 30% điểm (khung)|||Chapter 11 — Lab 9 & 10: Still-life with masks, 30% grade (skeleton)',
+      title: 'Chapter 11 — Lab 9 & 10: Still-life with masks, 30% grade (skeleton)|||Chương 11 — Lab 9 & Lab 10: Tĩnh vật có mặt nạ, 30% điểm (khung)',
       description: 'Buổi 53-60 · CLO2-6 · Đầu điểm 5 (30%, nặng nhất môn) + hạn nộp Portfolio cuối môn — Khung.',
       lessons: [k111, k112],
     },

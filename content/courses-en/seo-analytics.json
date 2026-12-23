@@ -1,0 +1,17 @@
+{
+"19b74efd29846ce6": "Explain crawling, rendering, indexing and ranking; diagnose why a page is not indexed; configure robots, sitemaps, canonicals, hreflang and structured data in Next.js; measure and improve LCP, INP and CLS from field data; use Search Console to find and fix errors; design a tracking plan and set up GA4 or Plausible/Umami; measure funnels and run A/B tests without fooling yourself; write content that gets found without spamming.",
+"1f9d62e21f6b4329": "Get seen first, get ranked second.",
+"1fbdede851ee9fdf": "Write what people search for, and what is worth linking to.",
+"4f01af0ae5a79a3a": "Measure from real users, not just your own machine.",
+"6252ce972bcf96df": "Basic HTML/CSS/JavaScript, and you have built a website (Next.js is a plus). Take Next.js first (especially Ch17–18); this course goes deeper into the SEO material covered there.",
+"72792a20f09032a7": "Measure enough to make decisions without tracking users.",
+"798974a6831e0b0b": "Keep your rankings through major changes.",
+"7bb6f72467e44038": "Google's dashboard for your website.",
+"92151f5600917b0c": "From numbers to decisions.",
+"ab5c1a08eb35135d": "Next.js App Router + Express + PostgreSQL + Cloudflare + nginx on a VPS — a real website with thousands of course pages.",
+"b34f9c5566efca04": "An SEO and analytics course for developers who run their own websites. You learn how search engines work (crawl → render → index → rank), then do technical SEO properly: robots.txt, sitemaps, status codes, canonicals, duplicate content, hreflang for bilingual pages, structured data (schema.org), Open Graph; SEO with the Next.js App Router (the metadata API, server-side rendering, soft 404s). Performance is measured by Core Web Vitals from real users (CrUX, RUM), not just Lighthouse. Google Search Console from A to Z. Analytics: tracking plans, GA4 and events, Google Tag Manager, privacy-respecting self-hosted analytics (Plausible, Umami), funnels, cohorts, UTM, and A/B tests with correct statistics. Finally, content and link SEO. Capstone project: audit and fix the SEO and set up analytics for cuongthai.com.",
+"bf7910b14f689129": "Tell search engines and social networks what a page is about.",
+"c55b22e258a09d74": "Measure the right things.",
+"cf31b6250534bd4f": "What SEO and analytics are in plain terms, their history, real incidents, and setting up your tools.",
+"eb54b6ce59f25c8e": "One piece of content, one canonical URL."
+}

@@ -6,21 +6,21 @@
  * bt.ts (kho Redis tự viết: 2 bản chung bộ đếm, 3 lọt). @nest-lab/throttler-storage-redis 1.2.0 ERESOLVE với Nest 12 (đo thật).
  * Sự cố: 23andMe 10/2023 (nhồi mật khẩu ~14.000 tài khoản ⇒ 6,9 triệu người) — Axios 04/12/2023.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-3-1-middleware', title: 'NestJS 3.1 — Middleware: helmet và CORS', sub: '12 header của helmet, CORS vẫn trả 200 — phần đó không dạy lại.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'authentication', bai: 'auth-10-1-nhoi-tin-vat', title: 'Authentication 10.1 — Nhồi tín vật', sub: 'Credential stuffing: cú tấn công đang diễn ra ngay lúc này.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'authentication', bai: 'auth-10-7-lab-chong-nhoi', title: 'Authentication Lab 10 — Chống nhồi mà không khoá người thật', sub: 'Giải bài toán "khoá theo tài khoản thì chủ thật cũng bị khoá".', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'authentication', bai: 'auth-11-3-gioi-han-tan-suat', title: 'Authentication 11.3 — Giới hạn tần suất với lưu lượng thật', sub: 'Thuật toán, NAT, và con số giới hạn chọn thế nào.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-3-1-middleware', title: 'NestJS 3.1 — Middleware: functional and class middleware, consumer.apply, and Express middleware reuse|||NestJS 3.1 — Middleware: helmet và CORS', sub: 'helmet\'s 12 headers, CORS still returning 200: not repeated here.|||12 header của helmet, CORS vẫn trả 200 — phần đó không dạy lại.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-10-1-nhoi-tin-vat', title: 'Authentication 10.1 — Credential stuffing, the attack that is happening right now|||Authentication 10.1 — Nhồi tín vật', sub: 'Credential stuffing: the attack happening right now.|||Credential stuffing: cú tấn công đang diễn ra ngay lúc này.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-10-7-lab-chong-nhoi', title: 'Authentication Lab 10 — Stopping credential stuffing without locking out real users|||Authentication Lab 10 — Chống nhồi mà không khoá người thật', sub: 'Solves "lock by account and the real owner is locked out too".|||Giải bài toán "khoá theo tài khoản thì chủ thật cũng bị khoá".', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-11-3-gioi-han-tan-suat', title: 'Authentication 11.3 — Rate limiting that survives real traffic|||Authentication 11.3 — Giới hạn tần suất với lưu lượng thật', sub: 'Algorithms, NAT, and how to choose the limit.|||Thuật toán, NAT, và con số giới hạn chọn thế nào.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
   nguon('📘', 'NestJS docs — Rate limiting', 'ThrottlerModule, @Throttle, @SkipThrottle, getTracker, trust proxy.', 'https://docs.nestjs.com/security/rate-limiting'),
-  nguon('📘', 'Express — Express behind proxies', 'trust proxy: true / số hop / địa chỉ, và req.ip lấy từ X-Forwarded-For thế nào.', 'https://expressjs.com/en/guide/behind-proxies.html'),
-  nguon('🕵️', 'Axios — 23andMe sees personal data on 6.9 million customers stolen by hackers (04/12/2023)', 'Nhồi mật khẩu vào ~14.000 tài khoản, lan qua tính năng DNA Relatives.', 'https://www.axios.com/2023/12/04/23andme-customers-stolen-data'),
+  nguon('📘', 'Express — Express behind proxies', 'trust proxy: true / hop count / addresses, and how req.ip is taken from X-Forwarded-For.|||trust proxy: true / số hop / địa chỉ, và req.ip lấy từ X-Forwarded-For thế nào.', 'https://expressjs.com/en/guide/behind-proxies.html'),
+  nguon('🕵️', 'Axios — 23andMe sees personal data on 6.9 million customers stolen by hackers (04/12/2023)', 'Credential stuffing into about 14,000 accounts, spreading through the DNA Relatives feature.|||Nhồi mật khẩu vào ~14.000 tài khoản, lan qua tính năng DNA Relatives.', 'https://www.axios.com/2023/12/04/23andme-customers-stolen-data'),
 ].join('\n');
 const MA_THR = "@Injectable()\nclass LoginThrottlerGuard extends ThrottlerGuard {             // đếm theo TÀI KHOẢN thay vì theo IP\n  protected async getTracker(req: Record<string, any>) { return `email:${String(req.body?.email ?? '').toLowerCase()}`; }\n}\n\n@Controller()\nclass AppController {\n  @Get('rooms') rooms() { return 'ok'; }\n  @Get('health') @SkipThrottle() health() { return 'ok'; }\n  @Post('login') @HttpCode(200) @Throttle({ default: { limit: 5, ttl: 15 * 60_000 } })\n  login(@Body() b: { email: string; password: string }) { if (b.password !== 'dung') throw new UnauthorizedException(); return 'ok'; }\n}\n// chỉ route đăng nhập có THÊM bộ đếm theo email (gắn toàn cục thì mọi GET không có email chung một xô)\nif (process.env.THEO === 'email') UseGuards(LoginThrottlerGuard)(AppController.prototype, 'login', Object.getOwnPropertyDescriptor(AppController.prototype, 'login')!);\n@Module({\n  imports: [ThrottlerModule.forRoot([{ name: 'default', ttl: 60_000, limit: Number(process.env.LIMIT ?? 3) }])],\n  controllers: [AppController],\n  providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],   // toàn cục: đếm theo IP\n})\nclass AppModule {}";
 const MA_TAO = "const tao = async (cong: number) => {\n  const app = await NestFactory.create<NestExpressApplication>(AppModule, { logger: false });\n  const tp = process.env.TRUST_PROXY;\n  if (tp) app.set('trust proxy', /^\\d+$/.test(tp) ? Number(tp) : tp === 'true');\n  await app.listen(cong, '127.0.0.1'); return app;\n};";
@@ -123,8 +123,8 @@ npm error peer @nestjs/common@"^7.0.0 || ^8.0.0 || ^9.0.0 || ^10.0.0 || ^11.0.0"
 <li>In-memory counters multiply with instances (6 instead of 3); share them in Redis.</li>
 <li>Per-email limits stop botnets on one account, at the cost of letting an attacker lock that account.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -211,8 +211,8 @@ npm error peer @nestjs/common@"^7.0.0 || ^8.0.0 || ^9.0.0 || ^10.0.0 || ^11.0.0"
 <li>Bộ đếm trong bộ nhớ nhân lên theo số bản (6 thay vì 3); dùng chung trong Redis.</li>
 <li>Giới hạn theo email chặn được botnet nhắm một tài khoản, đổi lại kẻ tấn công khoá được tài khoản đó.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

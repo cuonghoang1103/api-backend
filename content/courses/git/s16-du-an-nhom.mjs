@@ -40,12 +40,12 @@ export default {
 <p>Trục thời gian, đồ thị bốn làn, vụ xung đột, lịch sử sau squash merge (gộp-nén), các tag và bản hotfix (vá gấp) đều là output thật của Git 2.51: "cả nhóm" là bốn bản clone của một kho bare (kho trần, không có thư mục làm việc) trên máy, mỗi bản một <code>user.name</code>, ngày giờ cố định để mã băm tái lập được. Phần làm trên GitHub — tạo Organization (tổ chức), ruleset (bộ luật cho nhánh), CODEOWNERS, bảng Projects — được vẽ theo docs.github.com tính đến 09/2026, không bịa output của máy chủ. Mấy slide cuối là bảng tám sự cố, bảng tra nhanh, bản đồ "học gì tiếp" và một buổi thực hành.</p>
 </div>
 ${gallery('git-16', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Ba tuần của nhóm 5 — trục thời gian'], [4, 'Ngày 0: repo có gì'],
-  [5, 'Chủ repo quyết định luật nào bật được'], [6, 'Ruleset cho main: năm luật'], [7, 'Ba file khuôn: issue form, PR template, CODEOWNERS'],
-  [8, 'CI tối thiểu và bẫy “0 test vẫn xanh”'], [9, 'Vòng đời một việc: issue → PR → squash'], [10, 'Sprint 1: bốn người, bốn làn, một main'],
-  [11, 'Xung đột thật trong config.js'], [12, 'Bảng Projects chạy theo issue và PR'], [13, 'v1.0.0 → hotfix v1.0.1 → cherry-pick'],
-  [14, 'Tám sự cố kinh điển'], [15, '--force-with-lease và xung đột lockfile'], [16, 'Bảng tra nhanh'],
-  [17, 'Sau khoá này: học gì tiếp'], [18, 'Thực hành chương 16'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['Three weeks of team 5 on a timeline', 'Ba tuần của nhóm 5 — trục thời gian']], [4, ['Day 0: what the repo has before the first line of code', 'Ngày 0: repo có gì']],
+  [5, ['The repo owner decides which rules can be turned on', 'Chủ repo quyết định luật nào bật được']], [6, ['A ruleset for main: five rules', 'Ruleset cho main: năm luật']], [7, ['Three template files: issue form, PR template, CODEOWNERS', 'Ba file khuôn: issue form, PR template, CODEOWNERS']],
+  [8, ['Minimal CI, and the trap of “0 tests still green”', 'CI tối thiểu và bẫy “0 test vẫn xanh”']], [9, ['The life of a task: issue → PR → squash', 'Vòng đời một việc: issue → PR → squash']], [10, ['Sprint 1: four people, four lanes, one main', 'Sprint 1: bốn người, bốn làn, một main']],
+  [11, ['A real conflict in config.js', 'Xung đột thật trong config.js']], [12, ['A Projects board driven by issues and PRs', 'Bảng Projects chạy theo issue và PR']], [13, ['v1.0.0 → hotfix v1.0.1 → cherry-pick back to main', 'v1.0.0 → hotfix v1.0.1 → cherry-pick']],
+  [14, ['Eight classic accidents', 'Tám sự cố kinh điển']], [15, ['--force-with-lease and lockfile conflicts', '--force-with-lease và xung đột lockfile']], [16, ['Quick reference', 'Bảng tra nhanh']],
+  [17, ['After this course: what to learn next', 'Sau khoá này: học gì tiếp']], [18, ['Chapter 16 practice', 'Thực hành chương 16']],
 ])}
 `,
     },
@@ -67,7 +67,7 @@ ${gallery('git-16', [
 <p>Every Git command and every line of output in this chapter was run for real. The "team" is four clones of one local bare repository — <code>cuong/</code>, <code>huy/</code>, <code>linh/</code>, <code>trang/</code> — each with its own <code>user.name</code>, all with fixed dates so the hashes you see are reproducible. A fifth clone plays GitHub: when a pull request is merged, it runs <code>git merge --squash</code> and commits with the pull request author as author and "GitHub" as committer, which is what the <strong>Squash and merge</strong> button produces. Everything that only exists on github.com — organizations, rulesets, the Projects board — is described from docs.github.com as of 09/2026, without invented server output.</p>
 
 <h3>Step 1 — who owns the repository decides which rules exist</h3>
-${slide('git-16', 5, 'Chủ repo quyết định luật nào bật được')}
+${slide('git-16', 5, 'The repo owner decides which rules can be turned on')}
 <p>Branch protection, rulesets and CODEOWNERS are the features that make a team repository enforce itself. They are not available everywhere. docs.github.com (09/2026) states it plainly: rulesets "are available in public repositories with GitHub Free and GitHub Free for organizations, and in public and private repositories with GitHub Pro, GitHub Team, and GitHub Enterprise Cloud". Code owners follow the same pattern. That gives a student team three realistic options:</p>
 <table>
 <thead><tr><th>Owner</th><th>Rules available</th><th>When it fits</th></tr></thead>
@@ -80,7 +80,7 @@ ${slide('git-16', 5, 'Chủ repo quyết định luật nào bật được')}
 <p>An organization is worth it when you can use it: the project outlives any one member's account, the repository URL does not carry a student's name, and roles are explicit. Creating one takes a minute: profile picture → <strong>Settings</strong> → (Access) <strong>Organizations</strong> → <strong>New organization</strong>, then follow the prompts and pick the free plan. Invite the three teammates as members and give them <strong>Write</strong> on the repository; the lead keeps <strong>Admin</strong>. Nobody else needs Admin — Admin can change the very rules you are about to set.</p>
 
 <h3>Step 2 — the skeleton, before any feature</h3>
-${slide('git-16', 4, 'Ngày 0: repo có gì trước dòng code đầu tiên')}
+${slide('git-16', 4, 'Day 0: what the repo has before the first line of code')}
 <p>Cường creates the project locally and commits the skeleton in three commits: the project itself, the team conventions, then CI. The files that matter for teamwork:</p>
 <pre><code class="language-bash"><span class="tok-comment"># .gitignore — generated or secret things never enter a commit</span>
 # phụ thuộc và bản dựng — sinh lại được, không commit
@@ -253,7 +253,7 @@ Closes #
 <p>Three rules from docs.github.com: the file may live in <code>.github/</code>, the root or <code>docs/</code> (searched in that order, first one wins); within the file, "the last matching pattern takes the most precedence", which is why the catch-all <code>*</code> comes first; and every owner must have <strong>write</strong> permission, or the line is ignored. On its own, CODEOWNERS only requests reviews. It becomes a gate when the ruleset turns on "require review from Code Owners" — then a change under <code>/public/</code> cannot merge until Linh (any one of the listed owners) approves.</p>
 
 <h3>A minimal CI — and the trap of the green empty suite</h3>
-${slide('git-16', 8, 'CI tối thiểu và bẫy “0 test vẫn xanh”')}
+${slide('git-16', 8, 'Minimal CI, and the trap of “0 tests still green”')}
 <pre><code class="language-yaml"><span class="tok-comment"># .github/workflows/ci.yml</span>
 name: CI
 
@@ -313,7 +313,7 @@ git push -u origin main</code></pre>
 <div class="out">b10dacc ci: chạy lint + test cho mọi pull request
 a97c247 docs: quy ước làm việc nhóm — CONTRIBUTING, mẫu issue/PR, CODEOWNERS
 0fd7fe1 chore: khởi tạo dự án phong-kham</div>
-${slide('git-16', 6, 'Ruleset cho main: năm luật')}
+${slide('git-16', 6, 'A ruleset for main: five rules')}
 <p>Only after the skeleton is on GitHub does Cường protect <code>main</code> — otherwise every skeleton file would have to go through a pull request too. Repository → <strong>Settings</strong> → (Code and automation) <strong>Rulesets</strong> → <strong>New ruleset</strong> → <strong>New branch ruleset</strong>; name it, set enforcement to <strong>Active</strong>, target the default branch, and enable (rule names exactly as in "Available rules for rulesets"):</p>
 <ul>
 <li><strong>Restrict deletions</strong> — nobody deletes <code>main</code> by accident.</li>
@@ -741,7 +741,7 @@ git commit -m "docs: hướng dẫn cài và chạy thử"          <span class=
 <p>Cường's one line in <code>src/config.js</code> is <code>export const SO_LICH_TOI_DA = 3;</code> (at most three bookings per phone number) — appended at the end of the file. Huy appended his line at the very same place. Neither of them knows yet.</p>
 
 <h3>Review, CI, squash merge</h3>
-${slide('git-16', 9, 'Vòng đời một việc: issue → PR → squash')}
+${slide('git-16', 9, 'The life of a task: issue → PR → squash')}
 <p>On Thursday morning Cường approves #5, CI is green, and Huy presses <strong>Squash and merge</strong>. GitHub combines the two commits of the branch into one new commit on <code>main</code>, with Huy as author and GitHub as committer, closes issue #1 (the pull request targeted the default branch and said <code>Closes #1</code>) and moves the card to Done. In the simulation, the "GitHub" clone does exactly that:</p>
 <pre><code class="language-bash"><span class="tok-comment"># what the Squash and merge button does — done here by the "github" clone, not by you</span>
 git merge --squash origin/feat/1-khung-gio
@@ -775,12 +775,12 @@ CommitDate: Fri Sep 4 09:00:00 2026 +0700
     * fix(ui): ô số điện thoại kiểu tel, kiểm 10 số</div>
 
 <h3>The sprint as a graph</h3>
-${slide('git-16', 10, 'Sprint 1: bốn người, bốn làn, một main')}
+${slide('git-16', 10, 'Sprint 1: four people, four lanes, one main')}
 <p>Look at what squash did to the graph. The glowing commits on <code>main</code> each have exactly one parent — the previous commit on <code>main</code>. The branch commits (<code>119d551</code>, <code>81804c4</code>, <code>e6b5eb7</code>, <code>da49255</code>…) are never ancestors of <code>main</code>: their <em>content</em> was copied into a new commit, their <em>history</em> was not joined. Keep that in mind — it explains a message you will see at the end of this lesson.</p>
 
 <h3>Friday 10:00 — a real conflict</h3>
 <p>Pull request #7 now shows "This branch has conflicts that must be resolved". Cường updates his branch from <code>main</code> on his own laptop:</p>
-${slide('git-16', 11, 'Xung đột thật trong config.js')}
+${slide('git-16', 11, 'A real conflict in config.js')}
 <pre><code class="language-bash">git fetch origin
 git merge origin/main</code></pre>
 <div class="out">   b10dacc..23ba455  main       -&gt; origin/main
@@ -859,7 +859,7 @@ Deleted branch feat/3-api-dat-lich (was fbd3aaf).</div>
 <p>"Not fully merged" is correct and harmless here: after a squash, the branch's commits are not ancestors of <code>main</code> (the graph above). The safe routine is <code>git fetch --prune</code>, look for <code>: gone</code> in <code>git branch -vv</code>, check that the pull request says <strong>Merged</strong>, and only then <code>-D</code>. If you ever delete one too early, the <code>(was fbd3aaf)</code> hash and the reflog bring it back (Chapter 4.4).</p>
 
 <h3>The board, without anyone dragging cards</h3>
-${slide('git-16', 12, 'Bảng Projects chạy theo issue và PR')}
+${slide('git-16', 12, 'A Projects board driven by issues and PRs')}
 <p>At Thursday 15:00 the board already told the truth: #1 and #4 in Done (their pull requests merged), #2 and #3 in review — one with changes requested, one with a conflict. Nobody moved a card by hand; the only manual step was dragging an issue to In Progress when starting it, and many teams even skip that by opening a draft pull request early (Chapter 6.1).</p>
 
 <div class="pitfall co-tieu-de"><strong>How a sprint goes wrong in student teams.</strong> <b>Resolving the conflict on GitHub's web editor without running anything.</b> The markers disappear, the button turns green, and <code>main</code> gets a file that does not compile — the web editor does not run your tests. Resolve locally, run <code>npm test</code>, then push. <b>"Keep mine" by reflex.</b> In our conflict both lines were needed; choosing one side would have silently deleted Huy's lunch break. <b>A second pull request for review fixes.</b> Push to the same branch; the review, the CI history and the discussion stay in one place. <b>Deleting branches with <code>-D</code> before the pull request is merged</b> — do the <code>: gone</code> check first.</div>
@@ -1126,7 +1126,7 @@ ${slide('git-16', 12, 'Bảng Projects chạy theo issue và PR')}
 <p class="lead">On Friday 18 September team 5 submits. The lecturer will clone the repository and grade "the submitted version" — which only means something if that version has a name that never moves. Three days later a bug turns up, while <code>main</code> already contains a new feature nobody has reviewed for grading. This lesson is Chapter 7 (tags, releases, hotfixes) done for real.</p>
 
 <h3>Timeline of the release</h3>
-${slide('git-16', 3, 'Ba tuần của nhóm 5 — trục thời gian')}
+${slide('git-16', 3, 'Three weeks of team 5 on a timeline')}
 <p>After sprint 1, sprint 2 added two more squash-merged pull requests (#10, the "booked appointments" page, and #12, a test for the three-bookings limit). Before freezing, Cường checks that <code>main</code> is green and reads the whole history once:</p>
 <pre><code class="language-bash">git switch main &amp;&amp; git pull
 npm test 2&gt;&amp;1 | grep -E "^(#|ℹ) (tests|pass|fail)"
@@ -1198,7 +1198,7 @@ node -e 'import("./src/dat-lich.js").then(m =&gt; console.log(m.datLich([], {ten
 <div class="out">{ ten: 'An', sdt: '0901234567', ngay: '2026-09-20', gio: '09:00' }</div>
 
 <h3>Hotfix from the tag, not from main</h3>
-${slide('git-16', 13, 'v1.0.0 → hotfix v1.0.1 → cherry-pick về main')}
+${slide('git-16', 13, 'v1.0.0 → hotfix v1.0.1 → cherry-pick back to main')}
 <p>The fix must not be built on <code>main</code>: <code>main</code> now contains #14, which was never part of the graded version. <code>v1.0.1</code> must be <em>exactly</em> <code>v1.0.0</code> plus the fix. So the hotfix branch starts from the tag:</p>
 <pre><code class="language-bash">git switch -c hotfix/1.0.1 v1.0.0</code></pre>
 <div class="out">Switched to a new branch 'hotfix/1.0.1'</div>
@@ -1537,7 +1537,7 @@ d131916 chore: phát hành 1.0.1
 <h2>Eight incidents every student team meets — reproduced, diagnosed, fixed</h2>
 <p class="lead">Chapter 13 was a cookbook for one person's disasters. This lesson is the team edition: eight incidents that happen in almost every group project, each reproduced in a throw-away repository with real output. For each one: what you see, the one command that tells you what happened, the rescue, and the rule that stops it next time.</p>
 
-${slide('git-16', 14, 'Tám sự cố kinh điển')}
+${slide('git-16', 14, 'Eight classic accidents')}
 <p>Two questions decide every rescue below, as in Chapter 13.1: <strong>was it committed?</strong> (then it can almost always be recovered) and <strong>was it pushed?</strong> (then fixes must not rewrite shared history — use new commits). Run <code>git status</code> and <code>git reflog -10</code> before anything else.</p>
 
 <h3>1. A teammate force-pushed over your commit</h3>
@@ -1713,7 +1713,7 @@ Successfully rebased and updated refs/heads/feat/viec-cua-huy.
 <p>Nothing was lost: the five commits are now on a branch, <code>main</code> matches the team, and the rebase replayed cleanly (if it conflicts, resolve file by file as in Chapter 3.4). Two weeks of work is too big for one review — split it into several pull requests with <code>git cherry-pick</code> onto small branches. <strong>Prevention:</strong> the ruleset makes this fail on day 1 instead of day 14; <code>git status</code> prints the branch in its first line. Revisit: 3.4, 7.1.</p>
 
 <h3>8. A conflict in package-lock.json</h3>
-${slide('git-16', 15, '--force-with-lease và xung đột lockfile')}
+${slide('git-16', 15, '--force-with-lease and lockfile conflicts')}
 <p><strong>Symptom.</strong> Linh added <code>dayjs</code>, Huy added <code>zod</code>, Linh's pull request was merged first. Huy updates his branch:</p>
 <pre><code class="language-bash">git fetch &amp;&amp; git merge origin/main
 git diff --name-only --diff-filter=U</code></pre>
@@ -2176,8 +2176,8 @@ e26680949622aa8c4e8082dd342af372a4e1a5fe	refs/tags/v1.0.0^{}
 <li>I understand the object database well enough to explain why Git rarely loses anything (Ch 9), and I can handle big repositories, my tools, Windows teammates and my public profile (Ch 10, 14, 15).</li>
 </ul>
 <p><strong>Questions 21–30</strong> are in English, in the style of an FPT final exam (FE): short, precise, one best answer.</p>
-${slide('git-16', 16, 'Bảng tra nhanh Chương 16')}
-${slide('git-16', 17, 'Sau khoá này: học gì tiếp')}
+${slide('git-16', 16, 'Quick reference: Chapter 16')}
+${slide('git-16', 17, 'After this course: what to learn next')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 16 · Bài thi cuối khoá</span>

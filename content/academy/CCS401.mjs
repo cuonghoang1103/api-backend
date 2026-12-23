@@ -34,15 +34,15 @@ const taiLieu = doc('ccs401-0-0-materials', 'Course materials|||Tài liệu tham
 </ul>
 <h3>▶️ YouTube</h3>
 <ul>
-<li><a href="https://www.youtube.com/@AsianBossVN" target="_blank" rel="noopener">Asian Boss</a> — phỏng vấn đường phố về xã hội Trung Quốc đương đại</li>
-<li><a href="https://www.youtube.com/@CGTN" target="_blank" rel="noopener">CGTN</a> — truyền thông nhà nước Trung Quốc (đối chiếu với nguồn phương Tây để có góc nhìn cân bằng)</li>
+<li><a href="https://www.youtube.com/@AsianBossVN" target="_blank" rel="noopener">Asian Boss</a> — street interviews about contemporary Chinese society</li>
+<li><a href="https://www.youtube.com/@CGTN" target="_blank" rel="noopener">CGTN</a> — Chinese state media (compare with Western sources for a balanced view)</li>
 </ul>
 <h3>🛠️ Tools</h3>
 <ul>
-<li><a href="https://www.pleco.com/" target="_blank" rel="noopener">Pleco</a> — từ điển Hán-Anh có pinyin, tra thuật ngữ nhanh</li>
-<li><a href="https://www.mdbg.net/chinese/dictionary" target="_blank" rel="noopener">MDBG Chinese Dictionary</a> — tra chữ Hán &amp; pinyin trực tuyến</li>
+<li><a href="https://www.pleco.com/" target="_blank" rel="noopener">Pleco</a> — Chinese–English dictionary with pinyin, quick term look-up</li>
+<li><a href="https://www.mdbg.net/chinese/dictionary" target="_blank" rel="noopener">MDBG Chinese Dictionary</a> — look up Chinese characters &amp; pinyin online</li>
 </ul>
-<div class="callout"><span class="badge">Lưu ý</span> Đây là các nguồn để tự nghiên cứu thêm, không thay thế slide chính thức của FLM. Số liệu thống kê thay đổi theo năm — luôn đối chiếu với 国家统计局 (NBS) cho số mới nhất.</div>`,
+<div class="callout"><span class="badge">Note</span> These are sources for your own research; they do not replace the official FLM slides. Statistics change every year — always check 国家统计局 (NBS) for the latest figures.</div>`,
     `<span class="eyebrow">CCS401 · Tài liệu tham khảo</span>
 <h2>Tài liệu tham khảo</h2>
 <p class="lead">Môn này dựa trên ba nguồn tham khảo chính. Các nguồn được <strong>trích dẫn</strong>, không phát PDF — dùng slide chính thức của FLM (flm.fpt.edu.vn) làm nguồn chính, và các đường dẫn dưới đây để đọc thêm, cập nhật số liệu mới.</p>
@@ -496,13 +496,13 @@ export default {
   sections: [
     { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Ba nguồn tham khảo chính + tài liệu miễn phí, hợp pháp.', lessons: [taiLieu] },
     { title: 'Course introduction|||Giới thiệu môn học', description: 'Đất nước học khác văn hoá học & kinh doanh thế nào; lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Địa lý, lãnh thổ & điều kiện tự nhiên|||Chapter 1 — Geography & territory', description: '9,6 triệu km², 14 nước láng giềng, 34 đơn vị hành chính cấp tỉnh, "ba bậc thang" địa hình.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Dân số, dân tộc & ngôn ngữ|||Chapter 2 — Population, ethnicity & language', description: '~1,41 tỷ dân, 56 dân tộc, phổ thoại & các nhóm phương ngữ lớn.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Lịch sử CHND Trung Hoa hiện đại|||Chapter 3 — History of the modern PRC', description: '1949 lập quốc, Đại nhảy vọt, Cách mạng Văn hoá, cải cách mở cửa 1978.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Thể chế chính trị & hành chính|||Chapter 4 — Political system & administration', description: 'ĐCS Trung Quốc, Nhân đại, Quốc vụ viện, 5 cấp hành chính.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Kinh tế: cải cách mở cửa & phát triển|||Chapter 5 — Economy: reform & development', description: 'Đặc khu kinh tế, WTO 2001, 一带一路, thách thức hiện nay.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Giáo dục, KHCN & đô thị hoá|||Chapter 6 — Education, tech & urbanization', description: 'Cao khảo, đại học 双一流, tập đoàn công nghệ, hộ khẩu.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Vùng, thành phố lớn (北上广深) & đặc khu|||Chapter 7 — Major regions, cities & special zones', description: 'Bắc Kinh-Thượng Hải-Quảng Châu-Thâm Quyến, Vùng Vịnh Lớn.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Quan hệ quốc tế & Trung-Việt|||Chapter 8 — International relations & China-Vietnam', description: 'Vai trò toàn cầu, quan hệ Trung-Việt, Trung Quốc đương đại.', lessons: [c8, c8q] },
+    { title: 'Chapter 1 — Geography & territory|||Chương 1 — Địa lý, lãnh thổ & điều kiện tự nhiên', description: '9,6 triệu km², 14 nước láng giềng, 34 đơn vị hành chính cấp tỉnh, "ba bậc thang" địa hình.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Population, ethnicity & language|||Chương 2 — Dân số, dân tộc & ngôn ngữ', description: '~1,41 tỷ dân, 56 dân tộc, phổ thoại & các nhóm phương ngữ lớn.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — History of the modern PRC|||Chương 3 — Lịch sử CHND Trung Hoa hiện đại', description: '1949 lập quốc, Đại nhảy vọt, Cách mạng Văn hoá, cải cách mở cửa 1978.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Political system & administration|||Chương 4 — Thể chế chính trị & hành chính', description: 'ĐCS Trung Quốc, Nhân đại, Quốc vụ viện, 5 cấp hành chính.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Economy: reform & development|||Chương 5 — Kinh tế: cải cách mở cửa & phát triển', description: 'Đặc khu kinh tế, WTO 2001, 一带一路, thách thức hiện nay.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Education, tech & urbanization|||Chương 6 — Giáo dục, KHCN & đô thị hoá', description: 'Cao khảo, đại học 双一流, tập đoàn công nghệ, hộ khẩu.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Major regions, cities & special zones|||Chương 7 — Vùng, thành phố lớn (北上广深) & đặc khu', description: 'Bắc Kinh-Thượng Hải-Quảng Châu-Thâm Quyến, Vùng Vịnh Lớn.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — International relations & China-Vietnam|||Chương 8 — Quan hệ quốc tế & Trung-Việt', description: 'Vai trò toàn cầu, quan hệ Trung-Việt, Trung Quốc đương đại.', lessons: [c8, c8q] },
   ],
 };

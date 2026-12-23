@@ -1,4 +1,4 @@
-/** Giảng theo slide — bài 9.3 Beyond strict: extra safety flags (deck ts-09-3, 7 slide). */
+/** Giảng theo slide — bài 9.3 Beyond strict: extra safety flags (deck ts-09-3, 6 slide). */
 import { walkTs } from '../_slides.mjs';
 
 export default walkTs('ts-09-3', 'Beyond strict: extra safety flags', 'Vượt strict: các cờ an toàn thêm', [
@@ -15,12 +15,9 @@ export default walkTs('ts-09-3', 'Beyond strict: extra safety flags', 'Vượt s
     `<p>count is declared and never read; with noUnusedLocals that is TS6133. A dead local is usually a sign of a half-finished edit — a value you meant to use, a line you forgot to delete. Turning the warning into an error keeps the signal from piling up until nobody reads it. Its sibling noUnusedParameters does the same for arguments.</p>`,
     `<p>count được khai và không bao giờ đọc; với noUnusedLocals đó là TS6133. Một local chết thường là dấu một lần sửa làm dở — một giá trị bạn định dùng, một dòng bạn quên xoá. Biến cảnh báo thành lỗi giữ cho tín hiệu không chất đống tới khi không ai đọc. Người anh em noUnusedParameters làm điều tương tự cho đối số.</p>`],
   [5, 'Beyond strict — when to add each',
-    `<p>noUncheckedIndexedAccess whenever you read arrays or maps by key — the biggest payoff, a little friction. noImplicitReturns on any function with branches that compute a value. noUnusedLocals to keep edits clean. None of them is in strict because each adds friction most code can skip; on a long-lived codebase, each pays for it.</p>`,
-    `<p>noUncheckedIndexedAccess mỗi khi bạn đọc mảng hay map theo khoá — lợi nhất, một chút ma sát. noImplicitReturns trên mọi hàm có nhánh tính ra một giá trị. noUnusedLocals để giữ các lần sửa gọn. Không cái nào nằm trong strict vì mỗi cái thêm ma sát mà phần lớn code bỏ qua được; trên một mã nguồn sống lâu, mỗi cái đáng giá.</p>`],
-  [6, 'The flags beyond strict, at a glance',
-    `<p>These are configuration, not syntax — you turn them on in tsconfig and fix what appears, exactly what Lab 9 asks you to do. The lesson of the chapter repeats here: the compiler only protects you against the questions you let it ask, and these flags are three more questions worth asking.</p>`,
-    `<p>Đây là cấu hình, không phải cú pháp — bạn bật chúng trong tsconfig và sửa những gì hiện ra, đúng việc Lab 9 yêu cầu. Bài học của chương lặp lại ở đây: trình biên dịch chỉ bảo vệ bạn trước những câu hỏi bạn cho nó hỏi, và các cờ này là ba câu hỏi nữa đáng hỏi.</p>`],
-  [7, 'Practice &amp; what is next',
+    `<p>noUncheckedIndexedAccess whenever you read arrays or maps by key — the biggest payoff, a little friction. noImplicitReturns on any function with branches that compute a value. noUnusedLocals to keep edits clean. None of them is in strict because each adds friction most code can skip; on a long-lived codebase, each pays for it.</p><p>These are configuration, not syntax — you turn them on in tsconfig and fix what appears, exactly what Lab 9 asks you to do. The lesson of the chapter repeats here: the compiler only protects you against the questions you let it ask, and these flags are three more questions worth asking.</p>`,
+    `<p>noUncheckedIndexedAccess mỗi khi bạn đọc mảng hay map theo khoá — lợi nhất, một chút ma sát. noImplicitReturns trên mọi hàm có nhánh tính ra một giá trị. noUnusedLocals để giữ các lần sửa gọn. Không cái nào nằm trong strict vì mỗi cái thêm ma sát mà phần lớn code bỏ qua được; trên một mã nguồn sống lâu, mỗi cái đáng giá.</p><p>Đây là cấu hình, không phải cú pháp — bạn bật chúng trong tsconfig và sửa những gì hiện ra, đúng việc Lab 9 yêu cầu. Bài học của chương lặp lại ở đây: trình biên dịch chỉ bảo vệ bạn trước những câu hỏi bạn cho nó hỏi, và các cờ này là ba câu hỏi nữa đáng hỏi.</p>`],
+  [6, 'Practice &amp; what is next',
     `<p>Practice: a function that reads names[0] without a guard fails under noUncheckedIndexedAccess — guard it with ?? and it runs. Next, 9.4: the flags that describe the world your code runs in — target, lib and module — and noEmit, the one that makes tsc a pure checker and a CI gate.</p>`,
     `<p>Luyện tập: một hàm đọc names[0] không chặn trượt dưới noUncheckedIndexedAccess — chặn bằng ?? và nó chạy. Tiếp, 9.4: các cờ tả thế giới code bạn chạy trong đó — target, lib và module — và noEmit, cái làm tsc thành một bộ kiểm thuần và một cổng CI.</p>`],
 ]);

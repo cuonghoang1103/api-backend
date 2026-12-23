@@ -1749,7 +1749,7 @@ const L38_EN = `
 
 <h3>Setup</h3>
 <ul>
-  <li>Java 21, Maven, Docker. Start PostgreSQL: <code>docker run -d --name labflow-pg -e POSTGRES_PASSWORD=sb -e POSTGRES_DB=labflow -p 5432:5432 postgres:16</code>.</li>
+  <li>Java 21, Maven, Docker. Start PostgreSQL: <code>docker run -d --name labflow-pg -e POSTGRES_PASSWORD=sb -e POSTGRES_DB=labflow -p 127.0.0.1:5432:5432 postgres:16</code>.</li>
   <li>Create a Maven project with the parent <code>spring-boot-starter-parent</code> 4.1.2, the dependencies below, and the <code>spring-boot-maven-plugin</code>; package <code>labflow</code> under <code>src/main/java</code>.</li>
   <li>Run the grader: <code>mvn -q spring-boot:run -Dspring-boot.run.main-class=labflow.Check</code>. It recreates the <code>booking</code> table on every run.</li>
   <li>Item 1 is already done, as an example of the style expected. Items 2–6 are yours. Do not edit <code>Check.java</code>, <code>Support.java</code> or the test data.</li>
@@ -1841,7 +1841,7 @@ const L38_VI = `
 
 <h3>Chuẩn bị</h3>
 <ul>
-  <li>Java 21, Maven, Docker. Chạy PostgreSQL: <code>docker run -d --name labflow-pg -e POSTGRES_PASSWORD=sb -e POSTGRES_DB=labflow -p 5432:5432 postgres:16</code>.</li>
+  <li>Java 21, Maven, Docker. Chạy PostgreSQL: <code>docker run -d --name labflow-pg -e POSTGRES_PASSWORD=sb -e POSTGRES_DB=labflow -p 127.0.0.1:5432:5432 postgres:16</code>.</li>
   <li>Tạo dự án Maven với parent <code>spring-boot-starter-parent</code> 4.1.2, các dependency bên dưới, và <code>spring-boot-maven-plugin</code>; package <code>labflow</code> trong <code>src/main/java</code>.</li>
   <li>Chạy bộ chấm: <code>mvn -q spring-boot:run -Dspring-boot.run.main-class=labflow.Check</code>. Mỗi lần chạy nó tạo lại bảng <code>booking</code>.</li>
   <li>Mục 1 đã làm sẵn, làm mẫu cho cách viết mong đợi. Mục 2–6 là của bạn. Không sửa <code>Check.java</code>, <code>Support.java</code> hay dữ liệu thử.</li>

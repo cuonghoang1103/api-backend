@@ -28,7 +28,7 @@ import Link from 'next/link';
 import { useParams, usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
   ArrowLeft, Loader2, CheckCircle2, Save, Play, ChevronLeft, ChevronRight, FileText, KeyRound, Sparkles,
-  GraduationCap, Code2, X, Terminal, Lightbulb, Bug, History, Upload, MonitorPlay, ListChecks, Youtube, Lock, MessageCircle,
+  GraduationCap, Code2, X, Terminal, Lightbulb, Bug, History, Upload, MonitorPlay, ListChecks, Youtube, Lock, MessageCircle, Square,
 } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { codeLabApi } from '@/lib/code-lab-api';
@@ -53,7 +53,7 @@ import { TraLoiTinh } from '@/components/code-lab/TraLoiTinh';
 import { KhungAnToan } from '@/components/code-lab/KhungAnToan';
 import { chayJs } from '@/components/code-lab/chayJs';
 import {
-  chamBai, chamDuoc, chapNhan, moTruocTs, moTruocPython, coDaNgon, tinhDiem, LOAI_MAY_CHU, LOAI_TINH, TEN_LOAI,
+  chamBai, chamDuoc, chapNhan, moTruocTs, moTruocPython, dungPython, theoDoiPython, type TrangThaiPython, coDaNgon, tinhDiem, LOAI_MAY_CHU, LOAI_TINH, TEN_LOAI,
   type KetQuaKiem, type NgonLam, type TestsJson,
 } from '@/components/code-lab/cham';
 import { bienDichReact, dungTrangDom, dungTrangReact } from '@/components/code-lab/cham/chamKhung';
@@ -257,6 +257,11 @@ export default function ExerciseDetailPage() {
   // ts (01/11/2026): mở trước trình biên dịch TypeScript 6.0.3 (tự lưu ở /vendor/, ~2 MB nén) ngay khi trang MỘT đề `ts` mở,
   // để lần Chạy đầu không phải đợi tải — trang đề loại khác không bao giờ tải nó.
   useEffect(() => { if (loai === 'ts' && coMayCham) moTruocTs(); }, [loai, coMayCham]);
+  // py (23/12/2026): bài Python thuần ⇒ mở trước Pyodide như trên
+  useEffect(() => { if (loai === 'py' && coMayCham) moTruocPython(Array.isArray(tj?.goi) ? tj.goi.map(String) : []); }, [loai, coMayCham, tj]);
+  const dungPy = loai === 'py' || ngonDung === 'python';
+  const [ttPy, setTtPy] = useState<TrangThaiPython>('chua');
+  useEffect(() => (dungPy ? theoDoiPython(setTtPy) : undefined), [dungPy]);
 
   // "Chạy" console cũ cho bài JS không có bộ kiểm
   const jsFile = useMemo(
@@ -810,6 +815,11 @@ export default function ExerciseDetailPage() {
                 <button type="button" onClick={() => void nop()} disabled={!!cham.dang} className="cl-btn cl-btn-run" title={laTinh ? 'Chấm câu trả lời' : 'Chấm TOÀN BỘ kiểm, kể cả kiểm ẩn (Ctrl/⌘ + Shift + Enter)'}>
                   {cham.dang === 'nop' ? <Loader2 size={15} className="animate-spin" /> : <Upload size={15} />} Nộp
                 </button>
+                {dungPy && !!cham.dang && (
+                  <button type="button" onClick={dungPython} className="cl-btn cl-btn-ghost" title="Ngắt code Python đang chạy">
+                    <Square size={14} /> Dừng
+                  </button>
+                )}
                 {(loai === 'dom' || loai === 'react') && (
                   <button type="button" onClick={() => void moXemTruoc()} className="cl-btn cl-btn-ghost" title="Xem trang bạn đang làm">
                     <MonitorPlay size={15} /> Xem trang
@@ -875,6 +885,21 @@ export default function ExerciseDetailPage() {
               <summary>🟦 <b>Chấm bằng trình biên dịch TypeScript thật trong trình duyệt</b> · tsc (strict) + chạy test như Node 22</summary>
               <p className="mt-1">Mỗi kiểm là một phép của máy chấm khoá: <b>biên dịch sạch</b> với tsconfig của khoá (strict, noUncheckedIndexedAccess, nodenext), mỗi dòng <code>// expect TSxxxx</code> trong tệp <code>kiem/…</code> <b>phải bị tsc từ chối</b> đúng mã đó, và <code>node --test</code> / <code>node src/…</code> vẫn chạy đúng khi kiểu bị bỏ. Chỉ sửa tệp của bạn — test và tệp <code>kiem/</code> luôn lấy bản gốc của đề. Lần đầu tải TypeScript 6.0.3 (~2 MB, rồi trình duyệt giữ lại); khoá dùng tsc 7.0.2 — cùng ngôn ngữ, một đề lệch mã lỗi đã được tính sẵn.</p>
               <p className="mt-1 opacity-80">Graded by the real TypeScript compiler in your browser: the files must compile under the course tsconfig, every <code>// expect TSxxxx</code> line must be refused with that code, and the tests must pass when the types are stripped, as Node 22 runs them. Edit only your files; the first run downloads TypeScript 6.0.3 (~2 MB, cached afterwards).</p>
+            </details>
+          )}
+
+          {dungPy && (ttPy === 'tai' || ttPy === 'loi') && (
+            <p className="cl-note-sql flex items-center gap-2" role="status" aria-live="polite">
+              {ttPy === 'tai'
+                ? <><Loader2 size={14} className="animate-spin" /> Đang tải Python, lần đầu khoảng 10 MB. Bạn cứ viết code trong lúc chờ.</>
+                : <>Chưa tải được Python. Kiểm tra mạng rồi bấm Chạy thử để tải lại.</>}
+            </p>
+          )}
+          {loai === 'py' && (
+            <details className="cl-note-sql">
+              <summary>🐍 <b>Python thật chạy ngay trong trình duyệt</b> · CPython 3.14 (Pyodide)</summary>
+              <p className="mt-1">Mỗi kiểm nạp lại bài của bạn từ đầu trong một thư mục trống, rồi gọi hàm hoặc chạy cả chương trình và so kết quả. So cả <b>kiểu</b>: 3 khác 3.0, list khác tuple. Vòng lặp không dừng bị cắt sau 12 giây, hoặc ngay khi bạn bấm Dừng. Lần đầu tải khoảng 10 MB, sau đó trình duyệt giữ lại. Muốn chạy ở máy mình thì chép tệp ra và gõ <code>python3 tên_tệp.py</code>.</p>
+              <p className="mt-1 opacity-80">Every check loads your files into an empty folder, then calls a function or runs the whole program and compares the result, including its type: 3 is not 3.0, a list is not a tuple. Endless loops are stopped after 12 seconds. The first run downloads about 10 MB, cached afterwards.</p>
             </details>
           )}
 

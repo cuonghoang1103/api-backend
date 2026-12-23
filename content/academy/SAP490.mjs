@@ -16,7 +16,7 @@ const taiLieu = doc('sap490-0-0-tai-lieu', '📚 Project resources & references|
 <h2>Project resources &amp; reference hub</h2>
 <p class="lead">Everything you need to run an <strong>SAP implementation capstone</strong> end to end — methodology, official product docs, templates and community — in one place. The FPTU capstone regulations &amp; assessment rubric live on <strong>FLM</strong>; below are free, official SAP resources.</p>
 <h3>📘 FPTU capstone regulation &amp; rubric</h3>
-<p>Đề cương, quy định bảo vệ &amp; rubric chấm điểm SAP490 ở <a href="https://flm.fpt.edu.vn" target="_blank" rel="noopener">FLM (flm.fpt.edu.vn)</a> — đăng nhập bằng tài khoản FPTU.</p>
+<p>The SAP490 syllabus, defence rules &amp; marking rubric are on <a href="https://flm.fpt.edu.vn" target="_blank" rel="noopener">FLM (flm.fpt.edu.vn)</a> — log in with your FPTU account.</p>
 <h3>🧭 Methodology — SAP Activate</h3>
 <ul>
 <li><a href="https://help.sap.com/docs/SAP_ACTIVATE" target="_blank" rel="noopener">SAP Activate methodology (help.sap.com)</a> — Discover → Prepare → Explore → Realize → Deploy → Run.</li>
@@ -543,15 +543,15 @@ export default {
     requirements: 'Đã học các môn nền về SAP/ERP và quản trị nghiệp vụ; nên có tài khoản sandbox SAP (S/4HANA trial) để luyện cấu hình. Xem điều kiện tiên quyết và rubric đồ án trên FLM (flm.fpt.edu.vn).',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Project resources', description: 'Quy định đồ án FPTU, SAP Activate, SAP Help, SAP Press, cộng đồng, công cụ.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Đồ án triển khai SAP, SAP Activate, deliverable, rubric.', lessons: [intro] },
-    { title: 'Giai đoạn 1 — Khảo sát & phạm vi|||Stage 1 — Discover & scope', description: 'Discover/Prepare: bài toán, phạm vi, project charter.', lessons: [s1, s1q] },
-    { title: 'Giai đoạn 2 — Fit-gap|||Stage 2 — Explore & fit-gap', description: 'As-is, best practice, fit-gap, backlog.', lessons: [s2, s2q] },
-    { title: 'Giai đoạn 3 — Blueprint|||Stage 3 — Blueprint', description: 'Chọn FI/CO/MM/SD/PP, cấu trúc tổ chức, to-be.', lessons: [s3, s3q] },
-    { title: 'Giai đoạn 4 — Cấu hình|||Stage 4 — Configuration', description: 'Customizing IMG/SPRO, master data, transport.', lessons: [s4, s4q] },
-    { title: 'Giai đoạn 5 — Phát triển & tích hợp|||Stage 5 — Development', description: 'RICEFW, BAdI/user-exit, IDoc/API.', lessons: [s5, s5q] },
-    { title: 'Giai đoạn 6 — Kiểm thử & di trú|||Stage 6 — Testing & migration', description: 'Unit/integration/UAT, ETL di trú dữ liệu.', lessons: [s6, s6q] },
-    { title: 'Giai đoạn 7 — Go-live & hỗ trợ|||Stage 7 — Go-live', description: 'Đào tạo, cutover, go-live, hypercare.', lessons: [s7, s7q] },
-    { title: 'Giai đoạn 8 — Đánh giá & bảo vệ|||Stage 8 — Evaluation & defense', description: 'Đánh giá, ROI, báo cáo cuối, bảo vệ hội đồng.', lessons: [s8, s8q] },
+    { title: '📚 Project resources|||📚 Tài liệu tham khảo', description: 'Quy định đồ án FPTU, SAP Activate, SAP Help, SAP Press, cộng đồng, công cụ.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Đồ án triển khai SAP, SAP Activate, deliverable, rubric.', lessons: [intro] },
+    { title: 'Stage 1 — Discover & scope|||Giai đoạn 1 — Khảo sát & phạm vi', description: 'Discover/Prepare: bài toán, phạm vi, project charter.', lessons: [s1, s1q] },
+    { title: 'Stage 2 — Explore & fit-gap|||Giai đoạn 2 — Fit-gap', description: 'As-is, best practice, fit-gap, backlog.', lessons: [s2, s2q] },
+    { title: 'Stage 3 — Blueprint|||Giai đoạn 3 — Blueprint', description: 'Chọn FI/CO/MM/SD/PP, cấu trúc tổ chức, to-be.', lessons: [s3, s3q] },
+    { title: 'Stage 4 — Configuration|||Giai đoạn 4 — Cấu hình', description: 'Customizing IMG/SPRO, master data, transport.', lessons: [s4, s4q] },
+    { title: 'Stage 5 — Development|||Giai đoạn 5 — Phát triển & tích hợp', description: 'RICEFW, BAdI/user-exit, IDoc/API.', lessons: [s5, s5q] },
+    { title: 'Stage 6 — Testing & migration|||Giai đoạn 6 — Kiểm thử & di trú', description: 'Unit/integration/UAT, ETL di trú dữ liệu.', lessons: [s6, s6q] },
+    { title: 'Stage 7 — Go-live|||Giai đoạn 7 — Go-live & hỗ trợ', description: 'Đào tạo, cutover, go-live, hypercare.', lessons: [s7, s7q] },
+    { title: 'Stage 8 — Evaluation & defense|||Giai đoạn 8 — Đánh giá & bảo vệ', description: 'Đánh giá, ROI, báo cáo cuối, bảo vệ hội đồng.', lessons: [s8, s8q] },
   ],
 };

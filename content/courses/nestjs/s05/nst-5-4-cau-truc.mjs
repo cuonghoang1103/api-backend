@@ -6,20 +6,20 @@
  * npm install treo khi không mạng; builder tsc + rootDir "./src" ⇒ TS6059; sửa rootDir "." ⇒ dist/src/main.js, lệnh start:prod cũ hỏng),
  * kien-truc.spec.ts (test kiến trúc: luật phụ thuộc giữa thư mục, đỏ đúng 2 vi phạm cài thử). Vitest 4.1.12 trên máy nhà.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { ve, nguon, lienKet } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-18-2-to-chuc-ma-nguon', title: 'Node.js 18.2 — Tổ chức theo tính năng, và cái file 3.607 dòng', sub: 'Vì sao chia theo tính năng thay vì theo loại tệp — nền chung, bài này chỉ làm phần của Nest.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-2-3-module', title: 'NestJS 2.3 — Module: imports, exports, phụ thuộc vòng', sub: 'Ranh giới module và vòng import ESM — gốc của các luật trong bài này.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-18-2-to-chuc-ma-nguon', title: 'Node.js 18.2 — Organising by feature, and the 3,607-line file|||Node.js 18.2 — Tổ chức theo tính năng, và cái file 3.607 dòng', sub: 'Why split by feature instead of by file type — the common ground; this lesson only does the Nest part.|||Vì sao chia theo tính năng thay vì theo loại tệp — nền chung, bài này chỉ làm phần của Nest.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-2-3-module', title: 'NestJS 2.3 — Modules: imports, exports, circular dependencies|||NestJS 2.3 — Module: imports, exports, phụ thuộc vòng', sub: 'Module boundaries and ESM import cycles — where the rules in this lesson come from.|||Ranh giới module và vòng import ESM — gốc của các luật trong bài này.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'NestJS Docs — Workspaces (monorepo)', 'Chế độ standard và monorepo, nest g app, nest g library.', 'https://docs.nestjs.com/cli/monorepo'),
-  nguon('📘', 'NestJS Docs — Libraries', 'Thư viện trong monorepo, tiền tố đường dẫn, cách build.', 'https://docs.nestjs.com/cli/libraries'),
-  nguon('📘', 'Node.js — Subpath imports', 'Trường "imports" trong package.json: bí danh #… chạy được không cần công cụ.', 'https://nodejs.org/api/packages.html#subpath-imports'),
-  nguon('📘', 'TypeScript — paths', 'paths chỉ đổi cách TypeScript tìm kiểu; không viết lại đường dẫn khi xuất mã.', 'https://www.typescriptlang.org/tsconfig/#paths'),
+  nguon('📘', 'NestJS Docs — Workspaces (monorepo)', 'Standard and monorepo mode, nest g app, nest g library.|||Chế độ standard và monorepo, nest g app, nest g library.', 'https://docs.nestjs.com/cli/monorepo'),
+  nguon('📘', 'NestJS Docs — Libraries', 'Libraries in a monorepo, path prefixes, how they are built.|||Thư viện trong monorepo, tiền tố đường dẫn, cách build.', 'https://docs.nestjs.com/cli/libraries'),
+  nguon('📘', 'Node.js — Subpath imports', 'The "imports" field in package.json: #… aliases that work without any tooling.|||Trường "imports" trong package.json: bí danh #… chạy được không cần công cụ.', 'https://nodejs.org/api/packages.html#subpath-imports'),
+  nguon('📘', 'TypeScript — paths', 'paths only changes how TypeScript finds types; it does not rewrite the paths in the emitted code.|||paths chỉ đổi cách TypeScript tìm kiểu; không viết lại đường dẫn khi xuất mã.', 'https://www.typescriptlang.org/tsconfig/#paths'),
 ].join('\n');
 const OUT_CAY = "$ find src -type f | sort\nsrc/app.module.ts\nsrc/bookings/booking.entity.ts\nsrc/bookings/bookings.controller.ts\nsrc/bookings/bookings.module.ts\nsrc/bookings/bookings.service.spec.ts\nsrc/bookings/bookings.service.ts\nsrc/bookings/dto/booking.response.ts\nsrc/bookings/dto/create-booking.dto.ts\nsrc/common/api-key.guard.ts\nsrc/common/clock.module.ts\nsrc/common/moc4.e2e.spec.ts\nsrc/common/moc5.e2e.spec.ts\nsrc/common/pipeline.e2e.spec.ts\nsrc/common/problem.filter.ts\nsrc/config/app-config.module.ts\nsrc/config/env.schema.spec.ts\nsrc/config/env.schema.ts\nsrc/config/logger.config.ts\nsrc/main.ts\nsrc/rooms/dto/create-room.dto.ts\nsrc/rooms/dto/update-room.dto.ts\nsrc/rooms/entities/room.entity.ts\nsrc/rooms/rooms.controller.ts\nsrc/rooms/rooms.module.ts\nsrc/rooms/rooms.service.ts";
 const OUT_ALIAS = "$ tsc && node dist/main.js\ntsc exit=0\nError [ERR_MODULE_NOT_FOUND]: Cannot find package '@common/clock.js' imported from /app/c5/a54/dist/rooms/rooms.service.js\n$ grep import dist/rooms/rooms.service.js\nimport { now } from '@common/clock.js'; // alias khai trong tsconfig \"paths\"";
@@ -118,8 +118,8 @@ export default {
 <li><code>nest g library</code> switches to rspack and moves the build output — a decision, not a shortcut.</li>
 <li>Encode structure rules as a test so they survive deadlines.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -201,8 +201,8 @@ ${NGUON}
 <li><code>nest g library</code> đổi sang rspack và dời đầu ra build — đó là một quyết định, không phải lối tắt.</li>
 <li>Viết luật cấu trúc thành test để chúng sống sót qua deadline.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

@@ -12,6 +12,8 @@ import { Sparkles, Loader2, Send, X, Eye, Bot, BookOpen } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { examApi } from '@/lib/api';
 import { pickLang, giaiMaThucThe } from '@/lib/utils';
+import { cauQuaNhieu, docSseGiaSu, laQuaNhieuCau } from '@/lib/docSseGiaSu';
+import DangSoanCau from '@/components/academy/giaSu/DangSoanCau';
 import ChatMarkdown from '@/components/chat/ChatMarkdown';
 import ExamRichContent from '../ExamRichContent';
 
@@ -25,6 +27,8 @@ interface Turn {
   role: 'user' | 'assistant';
   content: string;
   streaming?: boolean;
+  /** Đang xếp hàng sau câu trước. */
+  cho?: boolean;
   cached?: boolean;
 }
 
@@ -73,6 +77,9 @@ export default function CuongMiniPanel({ examId, attemptId, questionId, question
   // undefined = chưa tải; null = câu này chưa được gán chương (ẩn thẻ).
   const [relatedLesson, setRelatedLesson] = useState<{ sectionTitle: string; courseTitle: string; lessonTitle: string; url: string } | null | undefined>(undefined);
   const endRef = useRef<HTMLDivElement>(null);
+  const dangHoi = useRef<AbortController | null>(null);
+  // Đổi câu là khung này bị gỡ và câu trả lời không còn chỗ hiện ⇒ dừng luôn, trả làn cho câu sau.
+  useEffect(() => () => dangHoi.current?.abort(), []);
 
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, [turns, asking]);
 
@@ -87,38 +94,15 @@ export default function CuongMiniPanel({ examId, attemptId, questionId, question
 
   const patch = (i: number, upd: Partial<Turn>) => setTurns((t) => t.map((x, idx) => (idx === i ? { ...x, ...upd } : x)));
 
-  const runStream = useCallback(async (aIdx: number, mode: Mode, q: string, history: Turn[]) => {
+  const runStream = useCallback(async (aIdx: number, mode: Mode, q: string, history: Turn[], signal: AbortSignal) => {
     const res = await fetch(`/api/v1/exams/attempts/${attemptId}/ai/ask-stream`, {
       method: 'POST',
+      signal,
       headers: { 'Content-Type': 'application/json', ...(getToken() ? { Authorization: `Bearer ${getToken()}` } : {}) },
       body: JSON.stringify({ questionId, mode, question: q, history: history.map(toMsg), provider }),
     });
-    if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`);
-    const reader = res.body.getReader();
-    const decoder = new TextDecoder();
-    let buffer = '';
-    let acc = '';
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      buffer += decoder.decode(value, { stream: true });
-      const frames = buffer.split('\n\n');
-      buffer = frames.pop() || '';
-      for (const frame of frames) {
-        for (const line of frame.split('\n')) {
-          if (!line.startsWith('data:')) continue;
-          const raw = line.slice(5).trim();
-          if (!raw) continue;
-          let evt: { type?: string; text?: string; answer?: string; error?: string; cached?: boolean };
-          try { evt = JSON.parse(raw); } catch { continue; }
-          if (evt.type === 'delta' && evt.text) { acc += evt.text; patch(aIdx, { content: acc }); }
-          else if (evt.type === 'done') { patch(aIdx, { content: evt.answer ?? acc, streaming: false, cached: !!evt.cached }); return; }
-          else if (evt.type === 'error') throw new Error(evt.error || 'AI lỗi');
-        }
-      }
-    }
-    if (!acc.trim()) throw new Error('empty stream');
-    patch(aIdx, { content: acc, streaming: false });
+    const kq = await docSseGiaSu(res, { onChu: (acc) => patch(aIdx, { content: acc, cho: false }), onCho: (cho) => patch(aIdx, { cho }) });
+    patch(aIdx, { content: kq.answer, streaming: false, cho: false, cached: kq.cached });
   }, [attemptId, questionId, provider]);
 
   const ask = useCallback(async (mode: Mode, text?: string) => {
@@ -134,16 +118,19 @@ export default function CuongMiniPanel({ examId, attemptId, questionId, question
       const base = showUser ? [...t, { role: 'user' as const, content: q }] : [...t];
       return [...base, { role: 'assistant' as const, content: '', streaming: true }];
     });
+    const goLuot = () => { setTurns((t) => t.slice(0, showUser ? -2 : -1)); if (showUser) setQuestion((cu) => (cu.trim() ? cu : q)); };
+    const dung = new AbortController(); dangHoi.current = dung;
     try {
-      await runStream(aIdx, mode, q, history);
-    } catch {
+      await runStream(aIdx, mode, q, history, dung.signal);
+    } catch (loi) {
+      if (dung.signal.aborted) { goLuot(); return; }
+      if (laQuaNhieuCau(loi)) { goLuot(); toast.error(cauQuaNhieu(loi, isVi ? 'vi' : 'en')); return; }
       try {
         const r = await examApi.aiAsk(attemptId, { questionId, mode, question: q, history: history.map(toMsg), provider });
         patch(aIdx, { content: r.data.data.answer, streaming: false, cached: r.data.data.cached });
       } catch (e: unknown) {
         const status = (e as { response?: { status?: number } })?.response?.status;
-        setTurns((t) => t.slice(0, showUser ? -2 : -1));
-        if (showUser) setQuestion(q);
+        goLuot();
         toast.error(status === 403 ? (isVi ? 'Hỏi CuongMini là tính năng Pro.' : 'Asking CuongMini is a Pro feature.') : (isVi ? 'CuongMini chưa trả lời được. Thử lại nhé.' : 'CuongMini could not answer. Please try again.'));
       }
     } finally { setAsking(false); }
@@ -223,7 +210,7 @@ export default function CuongMiniPanel({ examId, attemptId, questionId, question
                   {t.role === 'user'
                     ? <span className="whitespace-pre-wrap">{t.content}</span>
                     : (t.streaming && !t.content)
-                      ? <span className="inline-flex items-center gap-2 opacity-70"><Loader2 className="h-3.5 w-3.5 animate-spin" /> {isVi ? 'Đang soạn…' : 'Thinking…'}</span>
+                      ? <DangSoanCau cho={t.cho} onHuy={() => dangHoi.current?.abort()} ngon={isVi ? 'vi' : 'en'} dangSoan={isVi ? 'Đang soạn…' : 'Thinking…'} />
                       : (
                         <>
                           <ChatMarkdown content={t.content} renderMath={!t.streaming} />

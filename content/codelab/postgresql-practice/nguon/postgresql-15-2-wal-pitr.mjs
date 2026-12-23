@@ -20,7 +20,7 @@ replication_slots (slot_name, slot_type, active, restart_lsn pg_lsn)   -- 4 khe`
 
 const PITR = `# pitr.sh — archive WAL, take a base backup, "lose" a table, recover to the second before
 docker volume create pgpitr-wal
-docker run -d --name pgpitr -e POSTGRES_PASSWORD=postgres -p 5450:5432 \\
+docker run -d --name pgpitr -e POSTGRES_PASSWORD=postgres -p 127.0.0.1:5450:5432 \\
   -v pgpitr-wal:/mnt/wal postgres:17 \\
   -c wal_level=replica -c archive_mode=on \\
   -c "archive_command=test ! -f /mnt/wal/%f && cp %p /mnt/wal/%f"

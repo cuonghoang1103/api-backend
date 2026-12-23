@@ -275,7 +275,7 @@ const c3 = doc('ic-gra-ele-3-1-eda-flow', '3.1 — EDA tools & the design flow||
 const c3q = quiz('ic-gra-ele-quiz-3', 'Quiz 3 — EDA & flow|||Quiz 3 — EDA & luồng', [
   { id: 'q1', question: 'Trong luồng số, bước "Synthesis" (tổng hợp) làm gì?', options: ['Biến RTL thành netlist cổng logic', 'Vẽ schematic analog', 'Mô phỏng SPICE', 'Đóng gói chip vào vỏ'], correctIndex: 0, explanation: 'Synthesis biến mã RTL (Verilog/VHDL) thành netlist các cổng logic.' },
   { id: 'q2', question: 'Bộ công cụ mã nguồn mở nào cho luồng SỐ đầy đủ RTL-to-GDSII?', options: ['ngspice + Xschem', 'Yosys + OpenLane + Sky130', 'Cadence Virtuoso', 'Chỉ Verilator'], correctIndex: 1, explanation: 'Yosys (tổng hợp) + OpenLane (place-and-route) + PDK Sky130 tạo luồng số RTL-to-GDSII miễn phí.' },
-  { id: 'q3', question: 'DRC / LVS trong luồng analog dùng để?', options: ['Viết testbench UVM', 'Kiểm layout đúng luật &amp; khớp schematic', 'Tổng hợp RTL', 'Chọn chủ đề đồ án'], correctIndex: 1, explanation: 'DRC kiểm luật thiết kế của layout, LVS kiểm layout khớp với schematic (netlist).' },
+  { id: 'q3', question: 'DRC / LVS trong luồng analog dùng để?', options: ['Viết testbench UVM', 'Kiểm layout đúng luật & khớp schematic', 'Tổng hợp RTL', 'Chọn chủ đề đồ án'], correctIndex: 1, explanation: 'DRC kiểm luật thiết kế của layout, LVS kiểm layout khớp với schematic (netlist).' },
 ]);
 
 const c4 = doc('ic-gra-ele-4-1-learning-contract', '4.1 — Self-study method & the learning contract|||4.1 — Phương pháp tự học & lập learning contract',
@@ -555,15 +555,15 @@ export default {
     requirements: 'Đã học nền tảng thiết kế vi mạch/điện tử số &amp; analog trong ngành. Nên có tài khoản FPTU để xem quy định &amp; syllabus trên FLM, và một công cụ EDA truy cập được (thương mại hoặc mã nguồn mở như OpenLane/ngspice).',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Quy định FPTU, sách chuẩn ngành, IEEE/EDA, khoá VLSI, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Học phần tự chọn là gì, deliverable, rubric.', lessons: [intro] },
-    { title: 'Chương 1 — Chọn chủ đề theo nghề|||Chapter 1 — Choosing a topic', description: 'Tiêu chí chọn, ánh xạ chủ đề ↔ vai trò.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Bản đồ chủ đề nâng cao|||Chapter 2 — Topic map', description: 'Analog/RF, VLSI số, DFT, PD, low-power, SoC, fab.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Công cụ EDA & luồng|||Chapter 3 — EDA tools & flow', description: 'Cadence/Synopsys, mã nguồn mở, RTL-to-GDSII.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Tự học & learning contract|||Chapter 4 — Learning contract', description: 'Phương pháp tự học, mẫu cam kết học tập.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Nghiên cứu chuyên sâu|||Chapter 5 — Deep research', description: 'Đọc tài liệu, ghi chú, tổng quan, trích dẫn.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Mini-project|||Chapter 6 — Mini-project', description: 'Spec → thiết kế → mô phỏng → đo → lặp.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Viết báo cáo|||Chapter 7 — Report', description: 'Cấu trúc báo cáo kỹ thuật, trình bày số liệu.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Trình bày & nghề|||Chapter 8 — Defense & career', description: 'Bảo vệ, phản biện, chứng chỉ, định hướng nghề.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Quy định FPTU, sách chuẩn ngành, IEEE/EDA, khoá VLSI, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Học phần tự chọn là gì, deliverable, rubric.', lessons: [intro] },
+    { title: 'Chapter 1 — Choosing a topic|||Chương 1 — Chọn chủ đề theo nghề', description: 'Tiêu chí chọn, ánh xạ chủ đề ↔ vai trò.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Topic map|||Chương 2 — Bản đồ chủ đề nâng cao', description: 'Analog/RF, VLSI số, DFT, PD, low-power, SoC, fab.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — EDA tools & flow|||Chương 3 — Công cụ EDA & luồng', description: 'Cadence/Synopsys, mã nguồn mở, RTL-to-GDSII.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Learning contract|||Chương 4 — Tự học & learning contract', description: 'Phương pháp tự học, mẫu cam kết học tập.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Deep research|||Chương 5 — Nghiên cứu chuyên sâu', description: 'Đọc tài liệu, ghi chú, tổng quan, trích dẫn.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Mini-project|||Chương 6 — Mini-project', description: 'Spec → thiết kế → mô phỏng → đo → lặp.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Report|||Chương 7 — Viết báo cáo', description: 'Cấu trúc báo cáo kỹ thuật, trình bày số liệu.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Defense & career|||Chương 8 — Trình bày & nghề', description: 'Bảo vệ, phản biện, chứng chỉ, định hướng nghề.', lessons: [c8, c8q] },
   ],
 };

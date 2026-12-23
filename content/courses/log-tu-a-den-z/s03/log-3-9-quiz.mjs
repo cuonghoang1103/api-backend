@@ -84,7 +84,7 @@ export default {
         explanation: 'EN: Lesson 3.2: the 1074 event stores seven Data values; the sentence "The process %1 has initiated the %5 of computer %2…" lives in USER32\'s message resources.|||VI: Bài 3.2: sự kiện 1074 lưu bảy giá trị Data; câu "The process %1 has initiated the %5 of computer %2…" nằm trong tài nguyên thông điệp của USER32.',
       },
       {
-        question: 'In Filter Current Log › XML you see timediff(@SystemTime) &lt;= 604800000. What does it select?|||Trong Filter Current Log › XML bạn thấy timediff(@SystemTime) &lt;= 604800000. Nó chọn gì?',
+        question: 'In Filter Current Log › XML you see timediff(@SystemTime) <= 604800000. What does it select?|||Trong Filter Current Log › XML bạn thấy timediff(@SystemTime) <= 604800000. Nó chọn gì?',
         options: [
           'Events from the first 7 days of the log|||Sự kiện của 7 ngày đầu tiên trong log',
           'Events of the last 7 days, counted back from now (604 800 000 ms)|||Sự kiện của 7 ngày gần nhất, tính lùi từ bây giờ (604 800 000 ms)',

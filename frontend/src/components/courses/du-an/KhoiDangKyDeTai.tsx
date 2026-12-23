@@ -181,7 +181,7 @@ function FormTuChon({ data, locale, slug, onData }: { data: DuAnTraVe; locale: L
       onData(r.data.data);
       const v = r.data.data.vuaDuyet;
       if (v?.ketQua === 'DUYET') toast.success(v.daChot ? t.daChotTuChon : t.duyet);
-    } catch (e) { toast.error(loiCua(e, 'AI chưa duyệt được.')); } finally { setGui(false); }
+    } catch (e) { toast.error(loiCua(e, locale === 'en' ? 'AI could not review it.' : 'AI chưa duyệt được.')); } finally { setGui(false); }
   };
 
   return (
@@ -231,7 +231,7 @@ export default function KhoiDangKyDeTai({ slug, data, locale, onData }: { slug: 
     try {
       onData((await duAnApi.chon(slug, { deTaiSlug })).data.data);
       toast.success(`${t.deTaiCuaBan}: ${pickLang(duAn.deTai.find((d) => d.slug === deTaiSlug)?.ten ?? '', locale)}`);
-    } catch (e) { toast.error(loiCua(e, 'Không chọn được đề tài.')); } finally { setDangGui(null); }
+    } catch (e) { toast.error(loiCua(e, locale === 'en' ? 'Could not choose this topic.' : 'Không chọn được đề tài.')); } finally { setDangGui(null); }
   };
 
   return (

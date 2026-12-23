@@ -1130,7 +1130,7 @@ ${giai(en ? 'Answer to step 1' : 'Đáp án bước 1', `<p>${en ? '<strong>4.</
 ${tl('https://www.jetbrains.com/help/idea/run-debug-configuration.html', '▶️', 'IntelliJ IDEA Docs — Run/debug configurations', en ? 'Fields, templates, Store as project file' : 'Các ô, template, Store as project file')}
 ${tl('https://docs.spring.io/spring-boot/reference/features/external-config.html', '🌱', 'Spring Boot — Externalized Configuration', en ? 'The full ordered list of property sources' : 'Danh sách đầy đủ các nguồn cấu hình theo thứ tự')}
 ${tl('https://www.jetbrains.com/help/idea/code-coverage.html', '🟩', 'IntelliJ IDEA Docs — Code coverage', en ? 'Run with Coverage, gutter colours, reports' : 'Run with Coverage, màu lề, báo cáo')}
-${tl('https://global.toyota/jp/newsroom/corporate/38095972.html', '🚗', 'Toyota — Thông báo rò rỉ email khách hàng T-Connect (07/10/2022, tiếng Nhật)', en ? 'Official notice of the access-key leak' : 'Thông báo chính thức về vụ lộ khoá truy cập')}
+${tl('https://global.toyota/jp/newsroom/corporate/38095972.html', '🚗', 'Toyota — Notice of the T-Connect customer email leak (07/10/2022, in Japanese)|||Toyota — Thông báo rò rỉ email khách hàng T-Connect (07/10/2022, tiếng Nhật)', en ? 'Official notice of the access-key leak' : 'Thông báo chính thức về vụ lộ khoá truy cập')}
 </div>
 `;
 

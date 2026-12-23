@@ -160,7 +160,7 @@ cd HelloPrn
 dotnet run
 </code></pre>
 <p>Or in <strong>Visual Studio</strong>: File → New → Project → <em>Console App</em> → target <em>.NET 8.0</em> → F5 to run/debug. The <code>.csproj</code> file describes the project (target framework, package references); <code>dotnet build</code> restores NuGet packages and compiles.</p>
-<div class="pitfall"><b>Đừng nhầm SDK với Runtime.</b> <code>dotnet --list-sdks</code> cho SDK (để BUILD), <code>dotnet --list-runtimes</code> cho runtime (để CHẠY). Máy thi thường có SDK; máy người dùng cuối chỉ cần runtime (hoặc bạn publish self-contained kèm runtime).</div>`,
+<div class="pitfall"><b>Do not confuse the SDK with the Runtime.</b> <code>dotnet --list-sdks</code> cho SDK (để BUILD), <code>dotnet --list-runtimes</code> for the runtime (to RUN). Exam machines usually have the SDK; an end user's machine only needs the runtime (or you publish self-contained, runtime included).</div>`,
       `<h3>Chương trình .NET 8 đầu tiên (top-level statements)</h3>
 <p>Từ C# 9, chương trình console không cần <code>class</code> hay <code>Main</code> tường minh — trình biên dịch tự sinh:</p>
 <pre><code class="language-csharp">// Program.cs — cả một app console .NET 8
@@ -561,7 +561,7 @@ public static class ButtonFactory
 </code></pre>
 <h3>Observer / Strategy</h3>
 <p><strong>Observer</strong> — subjects notify subscribers of changes (C# <code>event</code> is built-in Observer; the WPF <code>INotifyPropertyChanged</code> in Chapter 7 is exactly this). <strong>Strategy</strong> — encapsulate interchangeable algorithms behind an interface and swap them at runtime (e.g. different sort/pricing strategies injected via a constructor — Dependency Inversion in action).</p>
-<div class="callout"><span class="badge">★ Ngoài giáo trình</span> Trong .NET thực tế bạn hiếm khi tự viết Singleton — dùng <b>Dependency Injection container</b> (<code>services.AddSingleton&lt;Config&gt;()</code>) để quản vòng đời, dễ test hơn. Nhưng đề PRN212 vẫn hỏi Singleton "cổ điển", nên nắm cả hai.</div>`,
+<div class="callout"><span class="badge">★ Beyond the textbook</span> In real .NET you rarely write a Singleton yourself — use a <b>Dependency Injection container</b> (<code>services.AddSingleton&lt;Config&gt;()</code>) to manage lifetimes, which is also easier to test. The PRN212 exam still asks about the "classic" Singleton, so know both.</div>`,
       `<h3>Factory Method — hoãn quyết định tạo class nào</h3>
 <pre><code class="language-csharp">public interface IButton { void Render(); }
 public class WinButton : IButton { public void Render() =&gt; Console.WriteLine("Win"); }
@@ -657,7 +657,7 @@ var byParity = nums.GroupBy(n =&gt; n % 2 == 0 ? "even" : "odd")
                    .Select(g =&gt; new { Kind = g.Key, Sum = g.Sum() });
 </code></pre>
 <p>Common operators: <code>Where</code> (filter), <code>Select</code> (project), <code>OrderBy</code>, <code>GroupBy</code>, <code>First/FirstOrDefault</code>, <code>Any/All</code>, <code>Count/Sum/Average/Max</code>. LINQ uses <strong>deferred execution</strong> — the query runs when you enumerate it (<code>foreach</code>, <code>ToList()</code>), not when you declare it.</p>
-<div class="pitfall"><b>Deferred execution bẫy người mới.</b> Nếu bạn đổi dữ liệu nguồn SAU khi khai báo query nhưng TRƯỚC khi enumerate, kết quả phản ánh dữ liệu mới. Gọi <code>.ToList()</code> để "chốt" kết quả ngay.</div>`,
+<div class="pitfall"><b>Deferred execution traps beginners.</b> If you change the source data AFTER declaring the query but BEFORE enumerating it, the result reflects the new data. Call <code>.ToList()</code> to "pin" the result right away.</div>`,
       `<h3>LINQ — truy vấn mọi collection</h3>
 <p>LINQ (Language-INtegrated Query) truy vấn collection, database (EF Core), XML… bằng cùng bộ toán tử. Hai cú pháp tương đương:</p>
 <pre><code class="language-csharp">var nums = new[] { 5, 2, 9, 1, 7, 4 };
@@ -836,7 +836,7 @@ db.SaveChanges();
 <pre><code class="language-bash">dotnet ef migrations add InitialCreate
 dotnet ef database update
 </code></pre>
-<div class="pitfall"><b>Đừng để chuỗi kết nối (mật khẩu DB) trong code khi nộp bài thật.</b> Đưa vào <code>appsettings.json</code> / biến môi trường. Trong Practical Exam thì theo yêu cầu đề, nhưng thói quen tốt là tách cấu hình khỏi code.</div>`,
+<div class="pitfall"><b>Do not leave the connection string (database password) in the code when you hand in real work.</b> Put it in <code>appsettings.json</code> / an environment variable. In the Practical Exam follow the paper, but separating configuration from code is the good habit.</div>`,
       `<h3>CRUD với LINQ-to-Entities</h3>
 <pre><code class="language-csharp">using var db = new ShopContext();
 
@@ -1023,7 +1023,7 @@ var tasks = urls.Select(DownloadAsync);
 string[] results = await Task.WhenAll(tasks);
 </code></pre>
 <p>An <code>async</code> method returns a <code>Task</code> (or <code>Task&lt;T&gt;</code>); <code>await</code> suspends until the awaited task finishes, then resumes — without blocking the thread. Use <code>Task.WhenAll</code> to run independent tasks concurrently.</p>
-<div class="pitfall"><b>ĐỪNG gọi <code>.Result</code> hay <code>.Wait()</code> trên UI thread</b> — nó block và có thể gây <em>deadlock</em>, làm app đơ. Luôn <code>await</code>. Quy tắc: "async all the way".</div>`,
+<div class="pitfall"><b>NEVER call <code>.Result</code> or <code>.Wait()</code> trên UI thread</b> — it blocks and can cause a <em>deadlock</em>, freezing the app. Always <code>await</code>. The rule: "async all the way".</div>`,
       `<span class="eyebrow">PRN212 · Chương 11 · Bài 11.1</span>
 <h2>Đồng thời: async/await &amp; Task</h2>
 <p class="lead">Thao tác dài (mạng, đĩa, database) không được làm đơ UI thread của WPF. <strong>async/await</strong> cho chạy chúng mà không block — UI vẫn mượt trong khi việc diễn ra.</p>
@@ -1106,18 +1106,18 @@ export default {
     requirements: 'Đã học PRO192 (OOP với Java) và DBI202 (cơ sở dữ liệu). Cần cài .NET 8 SDK + Visual Studio 2022 (hoặc VS Code + C# Dev Kit).',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Mục tiêu, CLO, cách đánh giá, lộ trình 11 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Nền tảng .NET & Visual Studio|||Chapter 1 — .NET platform & Visual Studio', description: '.NET Core vs Framework, CLR/IL, tạo & chạy project .NET 8.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Lập trình C#|||Chapter 2 — C# programming', description: 'Kiểu, chuyển kiểu, luồng điều khiển, xử lý ngoại lệ.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — OOP với C#|||Chapter 3 — OOP with C#', description: 'Class, property, kế thừa, đa hình, interface, record.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Collections & Generics|||Chapter 4 — Collections & Generics', description: 'List/Dictionary/HashSet, viết kiểu generic có ràng buộc.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Design Pattern trong .NET|||Chapter 5 — Design patterns', description: 'SOLID, Singleton, Factory, Observer/Strategy.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Delegate, Event & LINQ|||Chapter 6 — Delegates, events & LINQ', description: 'Func/Action, lambda, event, LINQ (method & query).', lessons: [c6, c6q] },
-    { title: 'Chương 7 — WPF|||Chapter 7 — WPF', description: 'XAML, layout, data binding, MVVM & INotifyPropertyChanged.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Entity Framework Core|||Chapter 8 — Entity Framework Core', description: 'ORM, DbContext, code-first, CRUD với LINQ, migration.', lessons: [c8, c8q] },
-    { title: 'Chương 9 — File & System.IO|||Chapter 9 — Files & System.IO', description: 'Đọc/ghi file, stream, using, Path.', lessons: [c9, c9q] },
-    { title: 'Chương 10 — XML & JSON|||Chapter 10 — XML & JSON', description: 'System.Text.Json, LINQ-to-XML.', lessons: [c10, c10q] },
-    { title: 'Chương 11 — Lập trình đồng thời|||Chapter 11 — Concurrency', description: 'async/await, Task, Task.WhenAll, bẫy .Result.', lessons: [c11, c11q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Mục tiêu, CLO, cách đánh giá, lộ trình 11 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — .NET platform & Visual Studio|||Chương 1 — Nền tảng .NET & Visual Studio', description: '.NET Core vs Framework, CLR/IL, tạo & chạy project .NET 8.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — C# programming|||Chương 2 — Lập trình C#', description: 'Kiểu, chuyển kiểu, luồng điều khiển, xử lý ngoại lệ.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — OOP with C#|||Chương 3 — OOP với C#', description: 'Class, property, kế thừa, đa hình, interface, record.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Collections & Generics|||Chương 4 — Collections & Generics', description: 'List/Dictionary/HashSet, viết kiểu generic có ràng buộc.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Design patterns|||Chương 5 — Design Pattern trong .NET', description: 'SOLID, Singleton, Factory, Observer/Strategy.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Delegates, events & LINQ|||Chương 6 — Delegate, Event & LINQ', description: 'Func/Action, lambda, event, LINQ (method & query).', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — WPF|||Chương 7 — WPF', description: 'XAML, layout, data binding, MVVM & INotifyPropertyChanged.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Entity Framework Core|||Chương 8 — Entity Framework Core', description: 'ORM, DbContext, code-first, CRUD với LINQ, migration.', lessons: [c8, c8q] },
+    { title: 'Chapter 9 — Files & System.IO|||Chương 9 — File & System.IO', description: 'Đọc/ghi file, stream, using, Path.', lessons: [c9, c9q] },
+    { title: 'Chapter 10 — XML & JSON|||Chương 10 — XML & JSON', description: 'System.Text.Json, LINQ-to-XML.', lessons: [c10, c10q] },
+    { title: 'Chapter 11 — Concurrency|||Chương 11 — Lập trình đồng thời', description: 'async/await, Task, Task.WhenAll, bẫy .Result.', lessons: [c11, c11q] },
   ],
 };

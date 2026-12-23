@@ -43,6 +43,8 @@ export const c = (s) => `<code>${esc(s)}</code>`;
 /** khối <pre> có escape. */
 export const pre = (s) => `<pre>${esc(String(s).replace(/^\n/, '').replace(/\s+$/, ''))}</pre>`;
 export const j = String.raw;
+/** Luật `need` đòi nhiều thứ nhưng KHÔNG đòi thứ tự khai báo (dùng kèm flags: 'g'). */
+export const caHai = (...res) => '^' + res.map((r) => `(?=[\\s\\S]*(?:${r}))`).join('');
 
 /** Bỏ dấu //>> … //<< ⇒ { giai, khoi }. */
 export function tachDau(src) {
@@ -94,7 +96,10 @@ function khoiChay(de, lang) {
  * spec: { id, tieuDe, doKho, phut, khaiNiem, the, moTa{en,vi}, yeuCau{en[],vi[]}, dauVao, dauRa, rangBuoc?,
  *         main ('Main' | 'main.Main' | lớp harness), tep { 'Main.java': lời giải có dấu //>> //<< } (dưới src/),
  *         khoiDau? { tệp: starter riêng }, harness? { 'KiemTra.java': … } (dưới cham/, kèm Kiem.java khi kiem: true),
- *         ca: [{ ten, vao | phien:[…], tepCa?:{}, an? }], quyTac?: [{ id, en, vi, re, flags?, file?, need? }], lab211?,
+ *         ca: [{ ten, vao | phien:[…], tepCa?:{}, an? }], quyTac?: [{ id, en, vi, re, flags?, file?, need?, chuoi? }], lab211?,
+ *           (luật soi mã đã bỏ chú thích và nội dung chuỗi; cần soi cả chữ trong "…" thì chuoi: true)
+ *         sai?: [{ ten, thay: [['Tệp.java', cũ, mới]] }] (lời giải cài lỗi: _dung.mjs chạy, máy chấm PHẢI bắt; không ghi vào JSON),
+ *         dung?: [{ ten, thay: [['Tệp.java', cũ, mới]] }] (bài ĐÚNG viết kiểu khác: máy chấm PHẢI cho đạt — chống luật chấm oan),
  *         java: 8 | 17 (bản javac --release để KIỂM — _dung.mjs), loose?, timeoutMs?, goiY, loiHayGap, giaiThich, thuatNgu?, dangBai? }
  */
 export function deJava(s) {
@@ -134,7 +139,7 @@ export function deJava(s) {
   const DE = {
     id: s.id, title: hai(s.tieuDe).en, src, extra: Object.keys(harness).length ? ['cham'] : [], main: s.main || 'Main', javaMin,
     timeoutMs: s.timeoutMs ?? 10000, loose: !!s.loose, lab211: !!s.lab211, ...(s.release ? { release: s.release } : {}), ...tuyChon,
-    rules: (s.quyTac || []).map((r) => ({ id: r.id, en: r.en, vi: r.vi, re: r.re, ...(r.flags ? { flags: r.flags } : {}), ...(r.file ? { file: r.file } : {}), ...(r.need ? { need: true } : {}) })),
+    rules: (s.quyTac || []).map((r) => ({ id: r.id, en: r.en, vi: r.vi, re: r.re, ...(r.flags ? { flags: r.flags } : {}), ...(r.file ? { file: r.file } : {}), ...(r.need ? { need: true } : {}), ...(r.chuoi ? { chuoi: true } : {}) })),
     cases,
     ...(Object.keys(shared).length ? { shared } : {}),
   };
@@ -148,7 +153,7 @@ export function deJava(s) {
     for (const [f, t] of Object.entries(x.tepCa || {})) mau[`tests/${i + 1}/${f}`] = t;
     if (ra[i] != null) mau[`tests/${i + 1}.out`] = ra[i];
   });
-  if (process.env.PRO192_DUNG) CAN_GHI.push({ id: s.id, bam: khoaBam, coKq, java: javaMin, src, giai, khoi, harness, cham, cases: caGoc });
+  if (process.env.PRO192_DUNG) CAN_GHI.push({ id: s.id, bam: khoaBam, coKq, java: javaMin, src, giai, khoi, harness, cham, cases: caGoc, sai: s.sai || [], dung: s.dung || [] });
 
   const moTa = hai(s.moTa), yc = s.yeuCau || { en: [], vi: [] };
   const viDu = s.ca.map((x, i) => [x, i]).filter(([x]) => !x.an).slice(0, s.soViDu ?? 2).map(([x, i]) => ({

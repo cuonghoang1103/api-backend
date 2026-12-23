@@ -16,6 +16,8 @@
  *   Quiz 2
  */
 import { walk, walkHead, bi, books } from './_slides.mjs';
+import { bangMoc1, checklistMoi, dinhChinh } from './deCuongMoi.mjs';
+import { vietUserStory } from './userStory.mjs';
 
 const R = 'g-req';
 const T = 't-srs';
@@ -500,7 +502,7 @@ const L22 = {
   title: '2.2 — Identifying, naming & documenting use cases|||2.2 — Tìm, đặt tên & đặc tả use case',
   slug: 'swp391-2-2-use-case-backlog',
   type: 'VIDEO',
-  description: 'Slide2 Software Requirement trang 13–19: tìm use case, tránh phân rã chức năng, đặt tên động từ + danh từ, ví dụ ATM và Online Shopping, các trường của đặc tả use case (trigger, pre/postcondition, normal/alternative flow, exception, business rule) — kèm đặc tả đầy đủ UC "Apply Job" của G5 và cách đưa use case vào Project Tracking.',
+  description: 'Slide2 Software Requirement trang 13–19: tìm use case, tránh phân rã chức năng, đặt tên động từ + danh từ, ví dụ ATM và Online Shopping, các trường của đặc tả use case (trigger, pre/postcondition, normal/alternative flow, exception, business rule) — kèm đặc tả đầy đủ UC "Apply Job" của G5 và cách đưa use case vào Project Tracking. Có mục viết user story: mẫu câu, tiêu chí Given/When/Then, ba ví dụ LabFlow, INVEST.',
   content: [
     bi(`<span class="eyebrow">Chapter 2 · Lesson 2.2 · Slide2 Software Requirement, pages 13–19</span>
 <h2>From actors to use cases you can specify, build and test</h2>
@@ -510,7 +512,8 @@ const L22 = {
 <li>find use cases with the four questions of page 14 and name them <strong>verb + object</strong>;</li>
 <li>avoid <strong>functional decomposition</strong> (too-small use cases);</li>
 <li>fill every field of a <strong>use-case specification</strong>: trigger, preconditions, postconditions, normal flow, alternative flows, exceptions, business rules;</li>
-<li>turn the use-case list into tracking rows with an owner and an iteration.</li>
+<li>turn the use-case list into tracking rows with an owner and an iteration;</li>
+<li>write <strong>user stories</strong> with acceptance criteria and check them with INVEST.</li>
 </ul></div>`,
     `<span class="eyebrow">Chương 2 · Bài 2.2 · Slide2 Software Requirement, trang 13–19</span>
 <h2>Từ actor tới những use case đặc tả được, xây được, test được</h2>
@@ -520,7 +523,8 @@ const L22 = {
 <li>tìm use case bằng bốn câu hỏi ở trang 14 và đặt tên <strong>động từ + danh từ</strong>;</li>
 <li>tránh <strong>phân rã chức năng</strong> (use case quá nhỏ);</li>
 <li>điền mọi trường của <strong>đặc tả use case</strong>: trigger, precondition, postcondition, normal flow, alternative flow, exception, business rule;</li>
-<li>biến danh sách use case thành các dòng tracking có người phụ trách và iteration.</li>
+<li>biến danh sách use case thành các dòng tracking có người phụ trách và iteration;</li>
+<li>viết <strong>user story</strong> kèm tiêu chí chấp nhận và tự kiểm bằng INVEST.</li>
 </ul></div>`),
     walkHead(R, 13, 19, 'Business rules (pages 20–25) and prototyping (26–32) follow in lesson 2.3.', 'Business rule (trang 20–25) và prototyping (26–32) học tiếp ở bài 2.3.'),
     walk(R, [
@@ -828,7 +832,7 @@ const L22 = {
 <p class="ghi-chu">The Student Guides grade LOC as Complex 240 / Medium 120 / Simple 60 × quality; the 2026 template counts in Levels 1–5 as above. Follow the version your teacher publishes on EduNext/CMS.</p>
 <div class="pitfall co-tieu-de"><strong>Use-case list and tracking file disagree.</strong> A UC in the RDS with no tracking row (or the reverse) is the first inconsistency a grader spots. Keep the same IDs and names in both.</div>
 <div class="pitfall co-tieu-de"><strong>Copy-pasted specs.</strong> Seven G5 specs share the same generic "System Failure / Database Connectivity" exceptions. Exceptions must be specific to the UC — which step, which message.</div>
-<div class="callout"><span class="badge">★ Beyond the syllabus</span> <strong>Use cases and user stories are not rivals.</strong> Cockburn's "goal levels" help here: a use case is a <em>user-goal</em> (sea-level) task — one sitting, one result. User stories (As a… I want… so that…) are smaller, negotiable slices you can put on the GitLab board. Template1 lets you write the UC <em>Description</em> as a user story — use one story per UC, and split the UC's alternative flows into extra stories when they don't fit in one iteration.</div>`,
+<div class="callout"><strong>Use cases and user stories are not rivals.</strong> Cockburn's "goal levels" help here: a use case is a <em>user-goal</em> (sea-level) task — one sitting, one result. User stories (As a… I want… so that…) are smaller, negotiable slices you can put on the GitLab board. Template1 lets you write the UC <em>Description</em> as a user story — use one story per UC, and split the UC's alternative flows into extra stories when they don't fit in one iteration. The next section shows how to write them.</div>`,
     `<h3>Từ danh sách use case sang file Project Tracking</h3>
 <p>Mẫu tracking có hai sheet sinh ra trực tiếp từ bài này. Thầy/cô đọc chúng ở mỗi iteration để biết ai làm gì và việc to cỡ nào.</p>
 <p class="nhan">Sheet "Use Cases" — mỗi use case một dòng</p>
@@ -859,7 +863,8 @@ const L22 = {
 <p class="ghi-chu">Student Guides chấm LOC theo Complex 240 / Medium 120 / Simple 60 × chất lượng; mẫu 2026 tính theo Level 1–5 như trên. Làm theo phiên bản thầy/cô công bố trên EduNext/CMS.</p>
 <div class="pitfall co-tieu-de"><strong>Danh sách use case và file tracking lệch nhau.</strong> Một UC có trong RDS mà không có dòng tracking (hay ngược lại) là điểm thiếu nhất quán đầu tiên người chấm thấy. Giữ cùng mã và cùng tên ở cả hai nơi.</div>
 <div class="pitfall co-tieu-de"><strong>Đặc tả chép dán.</strong> Bảy đặc tả của G5 dùng chung các exception chung chung "System Failure / Database Connectivity". Exception phải riêng cho từng UC — bước nào, message nào.</div>
-<div class="callout"><span class="badge">★ Ngoài giáo trình</span> <strong>Use case và user story không đối đầu nhau.</strong> "Mức mục tiêu" của Cockburn giúp phân biệt: use case là việc ở mức <em>user-goal</em> (mực nước biển) — một lần ngồi, một kết quả. User story (Là… tôi muốn… để…) là lát cắt nhỏ hơn, thương lượng được, đặt được lên board GitLab. Template1 cho phép viết <em>Description</em> của UC dưới dạng user story — mỗi UC một story, và tách các alternative flow thành story riêng nếu không vừa một iteration.</div>`),
+<div class="callout"><strong>Use case và user story không đối đầu nhau.</strong> "Mức mục tiêu" của Cockburn giúp phân biệt: use case là việc ở mức <em>user-goal</em> (mực nước biển) — một lần ngồi, một kết quả. User story (Là… tôi muốn… để…) là lát cắt nhỏ hơn, thương lượng được, đặt được lên board GitLab. Template1 cho phép viết <em>Description</em> của UC dưới dạng user story — mỗi UC một story, và tách các alternative flow thành story riêng nếu không vừa một iteration. Phần ngay dưới dạy cách viết.</div>`),
+    vietUserStory,
     books([
       ['wiegers', 'Ch. 8 — Understanding user requirements (use-case template fields)', 'Chương 8 — Understanding user requirements (các trường của mẫu use case)'],
       ['gomaa', 'Ch. 6 — Use case modeling (Withdraw Funds, Make Order Request)', 'Chương 6 — Use case modeling (Withdraw Funds, Make Order Request)'],
@@ -2118,11 +2123,15 @@ const LCK = {
   title: 'Iteration 1 — submission checklist (tracking, RDS/SRS, demo videos, tag)|||Iteration 1 — checklist nộp bài (tracking, RDS/SRS, video demo, tag)',
   slug: 'swp391-milestone-1-checklist',
   type: 'VIDEO',
-  description: 'Danh sách kiểm trước khi nộp Iteration 1 (15%): file Project Tracking (sheet Use Cases + Product), tài liệu RDS/SRS, video demo của từng thành viên, tag GitLab và script CSDL, AI Usage Report — kèm cách chấm LOC 70% + gói nộp 30%.',
+  description: 'Danh sách kiểm trước khi nộp Iteration 1 (15%): file Project Tracking (sheet Use Cases + Product), tài liệu RDS/SRS, video demo của từng thành viên, tag GitLab và script CSDL, AI Usage Report — kèm cách chấm LOC 70% + gói nộp 30%. Có thêm checklist mốc 1 theo đề cương 04/09/2026.',
   content: [
     bi(`<span class="eyebrow">Chapter 2 · Iteration 1 submission</span>
 <h2>Iteration 1 submission checklist (15% of the course grade)</h2>
-<p class="lead">This page used to be called "Milestone 1 — Week 3 — requirements and design". SWP391 does not work that way: Iteration 1 (6 slots of 135 minutes) is a <strong>full mini-project</strong> — each member specifies, designs and <strong>codes</strong> his/her first 3–4 screens. The requirement documents are one part of what you hand in.</p>
+${dinhChinh.en([['0:42 · 0:56', 'SWP391 does not have a milestone in week 3 for requirements and design, and a team that works that way loses the 70% for LOC.', 'that is true only when your class follows the lecturer\'s slides. The syllabus of 04/09/2026 does grade requirements and design in week 3, with no LOC. Use checklist B below.']])}
+<p class="lead"><strong>Ask your class teacher first which plan your class follows</strong>, because the first 15% is graded in two different ways. This page has a checklist for each.</p>
+${bangMoc1.en}
+<h2>Checklist A — by the lecturer's slides</h2>
+<p>Iteration 1 (6 slots of 135 minutes) is a <strong>full mini-project</strong> — each member specifies, designs and <strong>codes</strong> his/her first 3–4 screens. The requirement documents are one part of what you hand in.</p>
 <p class="nhan">How Iteration 1 is graded (Student Guides)</p>
 <ul>
 <li><strong>LOC 70%</strong> — converted LOC of the screens you finished: complexity (Complex 240 · Medium 120 · Simple 60) × quality (High 100% · Medium 75% · Low 50%); LOC grade = converted LOC × 10 / MaxLOC.</li>
@@ -2158,10 +2167,17 @@ const LCK = {
 <li>☐ Weekly Report (Template6) — as your teacher requires.</li>
 </ul>
 <div class="callout ok">Graded on <strong>consistency</strong>: the same UC IDs and screen names in the tracking file, the document, the GitLab issues and the running product. A reviewer opens a screen from your video and looks for it in all four places.</div>
-<div class="pitfall co-tieu-de"><strong>Leakage after submission.</strong> A bug the teacher finds after you submit is labelled <em>Leakage</em> and lowers the quality factor of that screen — test your screens against their own UC exceptions before tagging.</div>`,
+<div class="pitfall co-tieu-de"><strong>Leakage after submission.</strong> A bug the teacher finds after you submit is labelled <em>Leakage</em> and lowers the quality factor of that screen — test your screens against their own UC exceptions before tagging.</div>
+<h2>Checklist B — by the syllabus of 04/09/2026</h2>
+<p>Milestone 1 (week 3, 15%) is graded on the documents and the design. For weeks 8 and 10, see <a href="/courses/software-development-project/learn?lessonSlug=swp391-0-9-de-cuong-moi">lesson 0.9</a>.</p>
+${checklistMoi.en}`,
     `<span class="eyebrow">Chương 2 · Nộp Iteration 1</span>
 <h2>Checklist nộp Iteration 1 (15% điểm môn)</h2>
-<p class="lead">Trang này trước đây tên là "Milestone 1 — Tuần 3 — yêu cầu và thiết kế". SWP391 không chạy như vậy: Iteration 1 (6 slot 135 phút) là <strong>một dự án nhỏ trọn vẹn</strong> — mỗi thành viên đặc tả, thiết kế và <strong>code</strong> 3–4 màn đầu tiên của mình. Tài liệu yêu cầu chỉ là một phần của thứ bạn nộp.</p>
+${dinhChinh.vi([['0:42 · 0:56', 'SWP391 không có mốc tuần ba nộp yêu cầu và thiết kế, làm như vậy là mất bảy mươi phần trăm điểm LOC.', 'điều đó chỉ đúng khi lớp bạn theo slide giảng viên. Đề cương ngày 04/09/2026 chấm yêu cầu và thiết kế đúng ở tuần 3, và không tính LOC. Khi đó dùng checklist B bên dưới.']])}
+<p class="lead"><strong>Việc đầu tiên: hỏi giảng viên lớp bạn theo bản nào</strong>, vì 15% đầu tiên đang có hai cách chấm khác nhau. Trang này có checklist cho cả hai.</p>
+${bangMoc1.vi}
+<h2>Checklist A — theo slide giảng viên</h2>
+<p>Iteration 1 (6 slot 135 phút) là <strong>một dự án nhỏ trọn vẹn</strong> — mỗi thành viên đặc tả, thiết kế và <strong>code</strong> 3–4 màn đầu tiên của mình. Tài liệu yêu cầu chỉ là một phần của thứ bạn nộp.</p>
 <p class="nhan">Iteration 1 được chấm thế nào (Student Guides)</p>
 <ul>
 <li><strong>LOC 70%</strong> — LOC quy đổi của các màn đã xong: độ phức tạp (Complex 240 · Medium 120 · Simple 60) × chất lượng (High 100% · Medium 75% · Low 50%); điểm LOC = LOC quy đổi × 10 / MaxLOC.</li>
@@ -2197,7 +2213,10 @@ const LCK = {
 <li>☐ Weekly Report (Template6) — theo yêu cầu của thầy/cô.</li>
 </ul>
 <div class="callout ok">Chấm theo <strong>tính nhất quán</strong>: cùng mã UC và tên màn trong file tracking, trong tài liệu, trong issue GitLab và trong sản phẩm đang chạy. Người chấm mở một màn trong video của bạn và tìm nó ở cả bốn nơi.</div>
-<div class="pitfall co-tieu-de"><strong>Leakage sau khi nộp.</strong> Lỗi thầy/cô tìm ra sau khi bạn nộp bị gắn <em>Leakage</em> và làm giảm hệ số chất lượng của màn đó — hãy test các màn theo chính các exception trong UC của chúng trước khi gắn tag.</div>`),
+<div class="pitfall co-tieu-de"><strong>Leakage sau khi nộp.</strong> Lỗi thầy/cô tìm ra sau khi bạn nộp bị gắn <em>Leakage</em> và làm giảm hệ số chất lượng của màn đó — hãy test các màn theo chính các exception trong UC của chúng trước khi gắn tag.</div>
+<h2>Checklist B — theo đề cương 04/09/2026</h2>
+<p>Mốc 1 (tuần 3, 15%) chấm tài liệu và thiết kế. Việc của tuần 8 và tuần 10 nằm ở <a href="/courses/software-development-project/learn?lessonSlug=swp391-0-9-de-cuong-moi">bài 0.9</a>.</p>
+${checklistMoi.vi}`),
   ].join('\n'),
 };
 
@@ -2278,9 +2297,9 @@ const QZ = {
       { question: "Which SRS section lists batch/cron jobs, services and APIs that have no screen?|||Mục SRS nào liệt kê batch/cron job, service và API không có màn hình?",
         options: ["1.4.1 Screens Flow|||1.4.1 Screens Flow", "1.4.3 Non-UI Functions|||1.4.3 Non-UI Functions", "5.2 System Messages|||5.2 System Messages", "1.1 Context Diagram|||1.1 Context Diagram"],
         correctIndex: 1, explanation: "Section 1.4.3 describes the non-screen system functions: batch/cron jobs, services, APIs.|||Mục 1.4.3 mô tả các chức năng không có màn hình: batch/cron job, service, API." },
-      { question: "In SWP391, how often is requirement analysis done?|||Ở SWP391, phân tích yêu cầu được làm bao nhiêu lần?",
+      { question: "According to the Student Guides, how often is requirement analysis done in SWP391?|||Theo Student Guides, phân tích yêu cầu ở SWP391 được làm bao nhiêu lần?",
         options: ["Once in Iteration 1, with the team covering all the screens|||Một lần tại Iteration 1, cả nhóm làm chung cho mọi màn hình", "In every iteration, with each member covering their own screens|||Ở từng iteration, mỗi thành viên làm cho các màn của chính mình", "In Iterations 1 and 3, with the team reviewing all of the screens|||Ở Iteration 1 và Iteration 3, cả nhóm cùng rà soát tất cả các màn", "At the end of each iteration, with the leader covering all screens|||Vào cuối mỗi iteration, leader làm phần này cho tất cả các màn hình"],
-        correctIndex: 1, explanation: "The course has 3 iterations, and in each one every member analyses, specifies, designs and codes their own screens, while the document is extended and corrected. Iteration 1 does give the whole-system picture, but detailed requirements continue afterwards. Iteration 2 has its own specifications, so it is not skipped. Requirements come before coding in an iteration, and they are not the leader's job alone.|||Môn có 3 iteration, và ở mỗi iteration mọi thành viên đều phân tích, đặc tả, thiết kế và code các màn của mình, đồng thời tài liệu được viết tiếp và sửa lại. Iteration 1 có dựng bức tranh toàn hệ thống, nhưng yêu cầu chi tiết vẫn làm tiếp về sau. Iteration 2 cũng có đặc tả riêng nên không bị bỏ qua. Trong một iteration, yêu cầu được làm trước khi code và không phải việc riêng của leader." },
+        correctIndex: 1, explanation: "The course has 3 iterations, and in each one every member analyses, specifies, designs and codes their own screens, while the document is extended and corrected. Iteration 1 does give the whole-system picture, but detailed requirements continue afterwards. Iteration 2 has its own specifications, so it is not skipped. Requirements come before coding in an iteration, and they are not the leader's job alone. The FLM syllabus of September 2026 grades milestone 1 on requirements and design, milestone 2 on two workflows, and milestone 3 on the full system and testing. Ask your teacher which plan your class follows.|||Môn có 3 iteration, và ở mỗi iteration mọi thành viên đều phân tích, đặc tả, thiết kế và code các màn của mình, đồng thời tài liệu được viết tiếp và sửa lại. Iteration 1 có dựng bức tranh toàn hệ thống, nhưng yêu cầu chi tiết vẫn làm tiếp về sau. Iteration 2 cũng có đặc tả riêng nên không bị bỏ qua. Trong một iteration, yêu cầu được làm trước khi code và không phải việc riêng của leader. Đề cương FLM tháng 9/2026 chấm mốc 1 theo yêu cầu và thiết kế, mốc 2 theo hai workflow, mốc 3 theo cả hệ thống và kiểm thử. Hãy hỏi giảng viên lớp bạn theo kế hoạch nào." },
       { question: "In the AI Usage Report (Template5), what goes in 'Student's Validation / Modification'?|||Trong AI Usage Report (Template5), cột 'Student's Validation / Modification' ghi gì?",
         options: ["What the AI tool produced for your task, such as 18 use case specs|||Thứ công cụ AI đã tạo ra cho công việc, ví dụ 18 đặc tả UC", "How you checked or changed the AI output, such as keeping 6 UCs|||Cách bạn kiểm hoặc sửa đầu ra của AI, ví dụ giữ lại 6 UC", "Proof of the AI session, such as a screenshot or Drive link|||Bằng chứng về phiên dùng AI, ví dụ ảnh chụp hay link", "Mistakes or limits of the AI, such as a made-up cancel flow|||Điểm yếu hoặc rủi ro của AI, ví dụ tự bịa luồng huỷ đơn"],
         correctIndex: 1, explanation: "This column records your own work on the AI result: how you validated it and what you changed, for example keeping 6 use cases, merging small ones and rewriting exceptions. What the tool produced goes in AI Output. Screenshots and links go in Evidence / Link. Errors such as an invented flow that breaks a business rule go in Risks / Limitations.|||Cột này ghi phần việc của chính bạn trên kết quả AI: đã kiểm thế nào và sửa gì, ví dụ giữ 6 UC, gộp các UC vụn và viết lại exception. Thứ công cụ tạo ra được ghi ở cột AI Output. Ảnh chụp và link nằm ở cột Evidence / Link. Lỗi như tự bịa một luồng trái business rule được ghi ở cột Risks / Limitations." },

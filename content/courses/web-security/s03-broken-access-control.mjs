@@ -8456,8 +8456,7 @@ class AuthorizationMatrixTest {
   <li><strong>The handover inspection checklist (Authorisation Matrix — Lesson 3.4):</strong> CI only checks happy paths, so adding a new route without a policy or accidentally breaking an ownership filter still turns the build green.</li>
 </ol>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-3-5-lab-a1.webp" alt="Illustration of a four-layer Broken Access Control defence pipeline: token and role-version verification, deny-by-default RBAC permission turnstile, allowlist DTO input and output filter, and record-level ownership plus automated matrix verification."></p>
-<p><em>Above:</em> the four sequential access-control checkpoints you will build into LabFlow Portal API — cryptographic token plus live <code>role_version</code> verification, a deny-by-default RBAC permission gate, strict allowlist DTO input/output filtering, and atomic record/tenant scoping verified by an automated Role &times; Endpoint matrix.</p>
+<p><em>In short:</em> the four sequential access-control checkpoints you will build into LabFlow Portal API — cryptographic token plus live <code>role_version</code> verification, a deny-by-default RBAC permission gate, strict allowlist DTO input/output filtering, and atomic record/tenant scoping verified by an automated Role &times; Endpoint matrix.</p>
 
 <div class="lz-map">
   <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Object &amp; tenant ownership — IDOR / BOLA (<a href="/courses/web-security/learn?lessonSlug=sec-3-1-idor">Lesson 3.1</a>)</div><div class="lz-nsub"><code>GET /api/bookings/:id</code>, <code>POST /api/bookings/bulk-delete</code>, and <code>POST /api/uploads/complete</code> skip <code>owner_id</code>/<code>tenant_id</code> checks and key prefix checks, exposing cross-user PINs, cross-tenant records, and foreign file keys.</div></div></div>
@@ -9913,8 +9912,7 @@ describe('Lab 3 — Chapter 3 Broken Access Control &amp; Authz Matrix (10/10 Ru
   <li><strong>Sổ nghiệm thu bàn giao (Ma trận Phân quyền — Bài 3.4):</strong> CI chỉ test luồng đúng ý (happy path), nên thêm một tuyến mới quên gắn quyền hay lỡ tay làm hỏng bộ lọc chủ sở hữu thì bản dựng vẫn xanh rực.</li>
 </ol>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-3-5-lab-a1.webp" alt="Minh hoạ dây chuyền phòng thủ Phân quyền hỏng bốn lớp: chốt xác thực và kiểm tra phiên bản quyền, cửa xoay RBAC mặc định từ chối, bộ lọc danh sách trắng DTO chiều vào và chiều ra, cùng cổng kiểm quyền từng bản ghi và lưới kiểm thử ma trận tự động."></p>
-<p><em>Hình trên:</em> bốn chốt kiểm soát phân quyền nối tiếp nhau mà bạn sẽ lắp cho LabFlow Portal API — xác thực token mật mã kèm đối chiếu <code>role_version</code> trực tiếp, cổng quyền RBAC mặc định từ chối, bộ lọc danh sách trắng DTO cho cả chiều vào lẫn chiều ra, và lớp kiểm quyền từng bản ghi/tenant được khoá chặt bằng ma trận Vai trò &times; Endpoint tự động.</p>
+<p><em>Nói gọn:</em> bốn chốt kiểm soát phân quyền nối tiếp nhau mà bạn sẽ lắp cho LabFlow Portal API — xác thực token mật mã kèm đối chiếu <code>role_version</code> trực tiếp, cổng quyền RBAC mặc định từ chối, bộ lọc danh sách trắng DTO cho cả chiều vào lẫn chiều ra, và lớp kiểm quyền từng bản ghi/tenant được khoá chặt bằng ma trận Vai trò &times; Endpoint tự động.</p>
 
 <div class="lz-map">
   <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Quyền sở hữu bản ghi &amp; tenant — IDOR / BOLA (<a href="/courses/web-security/learn?lessonSlug=sec-3-1-idor">Bài 3.1</a>)</div><div class="lz-nsub"><code>GET /api/bookings/:id</code>, <code>POST /api/bookings/bulk-delete</code> và <code>POST /api/uploads/complete</code> bỏ qua kiểm tra <code>owner_id</code>/<code>tenant_id</code> và tiền tố khoá tệp, làm lộ mã PIN người khác, dữ liệu xuyên cơ sở và khoá lưu trữ của bạn khác.</div></div></div>

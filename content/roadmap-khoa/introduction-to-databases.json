@@ -986,7 +986,7 @@
   },
   "dbi202-on-ch6": {
    "hoc": "Lộ trình 5 bước giải đề PE 85 phút và 8 bài tập tăng dần trên FUHCompany phủ đủ lọc, nối 4 bảng, tự nối, phép chia, GROUP BY, TOP WITH TIES, đếm cả 0, kèm bảng T-SQL/PostgreSQL và 22 thuật ngữ.",
-   "canBiet": "Cần hoàn thành các bài lý thuyết 6.A–6.5 về JOIN, GROUP BY, truy vấn lồng và đã tạo sẵn CSDL FUHCompany từ bài 5.B trên SSMS hoặc Azure Data Studio.",
+   "canBiet": "Cần hoàn thành các bài lý thuyết 6.A–6.5 về JOIN, GROUP BY, truy vấn lồng và đã tạo sẵn CSDL FUHCompany từ bài 5.B trên SSMS hoặc VS Code (tiện ích SQL Server mssql).",
    "lamDuoc": "Tự viết và chạy ra đúng bộ kết quả 8 bài truy vấn kiểu đề PE trên FUHCompany, đối chiếu chính xác số dòng đầu ra và nhận diện sớm các bẫy mất điểm khi đi thi thực hành.",
    "ketHop": "Làm ngay Quiz 3 để chốt Chương 5–6, sau đó luyện tiếp cẩm nang thi thực hành ở bài 9.1, đề PE thật và đối chiếu cú pháp ở khoá PostgreSQL.",
    "canBietBai": [

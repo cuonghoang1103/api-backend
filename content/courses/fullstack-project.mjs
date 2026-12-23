@@ -25,12 +25,13 @@ import s08 from './fullstack-project/s08-test.mjs';
 import s09 from './fullstack-project/s09-docker.mjs';
 import s10 from './fullstack-project/s10-ci.mjs';
 import s11 from './fullstack-project/s11-deploy.mjs';
+import { veKhoa } from './_chung/hai-thu-tieng.mjs';
 
 /** Bài ĐÃ SOẠN (fullstack-project/sNN-*.mjs, cùng slug) thay bài khung; bài chưa soạn giữ khung. Tiêu đề chương giữ nguyên từ khung.
  *  Chương soạn xong được thêm bài quiz fp-N-5-quiz (slug mới, không trùng). Kế hoạch: fullstack-project/_KE-HOACH.md. */
 const DA_SOAN = [s00, s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11];
 
-export default {
+export default veKhoa({
   category: { slug: 'backend', name: 'Backend', icon: 'Server', sortOrder: 1 },
   course: {
     slug: 'fullstack-project',
@@ -121,4 +122,4 @@ export default {
       ['tong-ket', 'Capstone checklist: what "done" looks like', 'Checklist tổng kết: "xong" trông như thế nào', 'Danh sách năng lực đã có sau cả khoá · Việc tiếp theo nếu muốn mở rộng dự án · Nơi lời giải mẫu sẽ xuất hiện'],
     ]],
   ]).map((sec, i) => (DA_SOAN[i] ? ghep(sec, DA_SOAN[i]) : sec)),
-};
+});

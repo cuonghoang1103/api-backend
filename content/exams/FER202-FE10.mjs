@@ -40,7 +40,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Setting up Tailwind CSS requires installing the package via npm and running &lt;code&gt;npx tailwindcss init&lt;/code&gt; to generate the config file, then configuring content paths and the build pipeline.</p></div><div class=\"ml-vi\"><p>Thiết lập Tailwind CSS cần cài gói qua npm rồi chạy &lt;code&gt;npx tailwindcss init&lt;/code&gt; để tạo file cấu hình, sau đó khai báo đường dẫn nội dung và pipeline build.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Setting up Tailwind CSS requires installing the package via npm and running &lt;code&gt;npx tailwindcss init&lt;/code&gt; to generate the config file, then configuring content paths and the build pipeline. This is Tailwind 3, the version in the course; Tailwind 4 removed the init command.</p></div><div class=\"ml-vi\"><p>Thiết lập Tailwind CSS cần cài gói qua npm rồi chạy &lt;code&gt;npx tailwindcss init&lt;/code&gt; để tạo file cấu hình, sau đó khai báo đường dẫn nội dung và pipeline build. Đây là cách của Tailwind 3, bản môn học dùng; Tailwind 4 đã bỏ lệnh init.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -64,7 +64,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Same as the previous question with shuffled options: &lt;code&gt;npx tailwindcss init&lt;/code&gt; generates the required Tailwind config file after installing the package locally.</p></div><div class=\"ml-vi\"><p>Giống câu trước nhưng đảo thứ tự đáp án: &lt;code&gt;npx tailwindcss init&lt;/code&gt; tạo ra file cấu hình Tailwind cần thiết sau khi cài gói cục bộ.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Same as the previous question with shuffled options: &lt;code&gt;npx tailwindcss init&lt;/code&gt; generates the required Tailwind config file after installing the package locally. This is Tailwind 3, the version in the course; Tailwind 4 removed the init command.</p></div><div class=\"ml-vi\"><p>Giống câu trước nhưng đảo thứ tự đáp án: &lt;code&gt;npx tailwindcss init&lt;/code&gt; tạo ra file cấu hình Tailwind cần thiết sau khi cài gói cục bộ. Đây là cách của Tailwind 3, bản môn học dùng; Tailwind 4 đã bỏ lệnh init.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -641,7 +641,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>&lt;code&gt;Component.defaultProps&lt;/code&gt; is the standard mechanism for declaring default prop values in React, applicable to functional components as well.</p></div><div class=\"ml-vi\"><p>&lt;code&gt;Component.defaultProps&lt;/code&gt; là cơ chế chuẩn để khai báo giá trị mặc định cho prop trong React, áp dụng được cho cả functional component.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&lt;code&gt;Component.defaultProps&lt;/code&gt; is the standard mechanism for declaring default prop values in React, applicable to functional components as well in React 18, the version in the course. React 19 ignores it on function components.</p></div><div class=\"ml-vi\"><p>&lt;code&gt;Component.defaultProps&lt;/code&gt; là cơ chế chuẩn để khai báo giá trị mặc định cho prop trong React, áp dụng được cho cả functional component ở React 18, bản môn học dùng. React 19 thì lờ nó đi ở function component.</p></div>"
         },
         {
           "kind": "MCQ",

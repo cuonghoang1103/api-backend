@@ -129,16 +129,16 @@ ${ra(doan('_t7/out/session', 0, 1))}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">authentication (authn)</span><span class="v">xác thực — bạn là ai.</span></div>
-  <div class="kv"><span class="k">authorization (authz)</span><span class="v">phân quyền — bạn được làm gì.</span></div>
-  <div class="kv"><span class="k">credential</span><span class="v">thông tin xác thực — mật khẩu, token, khoá.</span></div>
-  <div class="kv"><span class="k">session</span><span class="v">phiên — máy chủ nhớ ai đã đăng nhập.</span></div>
-  <div class="kv"><span class="k">bearer token</span><span class="v">token mang theo — ai cầm là người đó.</span></div>
-  <div class="kv"><span class="k">HTTP Basic</span><span class="v">gửi tên:mật khẩu dạng base64 mỗi request.</span></div>
-  <div class="kv"><span class="k">API key</span><span class="v">khoá API — bí mật cho chương trình.</span></div>
+  <div class="kv"><span class="k">authentication (authn)</span><span class="v">xác thực — who you are.</span></div>
+  <div class="kv"><span class="k">authorization (authz)</span><span class="v">phân quyền — what you may do.</span></div>
+  <div class="kv"><span class="k">credential</span><span class="v">thông tin xác thực — a password, a token, a key.</span></div>
+  <div class="kv"><span class="k">session</span><span class="v">phiên — the server remembers who has logged in.</span></div>
+  <div class="kv"><span class="k">bearer token</span><span class="v">token mang theo — whoever holds it is that person.</span></div>
+  <div class="kv"><span class="k">HTTP Basic</span><span class="v">gửi tên:mật khẩu dạng base64 mỗi request — sends name:password in base64 with every request.</span></div>
+  <div class="kv"><span class="k">API key</span><span class="v">khoá API — a secret for programs.</span></div>
   <div class="kv"><span class="k">role</span><span class="v">vai trò — user, admin…</span></div>
-  <div class="kv"><span class="k">user enumeration</span><span class="v">dò tài khoản — đoán email nào đã đăng ký.</span></div>
-  <div class="kv"><span class="k">server-side check</span><span class="v">kiểm ở máy chủ — nơi duy nhất đáng tin.</span></div>
+  <div class="kv"><span class="k">user enumeration</span><span class="v">dò tài khoản — guessing which emails are registered.</span></div>
+  <div class="kv"><span class="k">server-side check</span><span class="v">kiểm ở máy chủ — the only place you can trust.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

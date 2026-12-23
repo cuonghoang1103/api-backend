@@ -281,12 +281,7 @@ html.theme-dark .exam-blob { opacity: .28; }
 .exam-root .rich-content .katex { font-size: 1.05em; }
 
 /* Mermaid diagram wrapper (post-rendered SVG) */
-.exam-mermaid {
-  display: flex; justify-content: center; overflow-x: auto;
-  border: 1px solid var(--border-color); border-radius: 12px;
-  background: #0d1117; padding: 14px; margin: 12px 0;
-}
-.exam-mermaid svg { max-width: 100%; height: auto; }
+.exam-mermaid { margin: 12px 0; }
 .exam-mermaid-fail {
   border: 1px dashed var(--border-color); border-radius: 10px;
   padding: 12px; text-align: center; font-size: 12px; color: var(--text-muted); margin: 12px 0;

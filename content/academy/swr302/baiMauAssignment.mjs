@@ -5,16 +5,24 @@
  */
 const R2 = 'https://media.cuongthai.com/files/exam-attachments/SWR302/mau-assignment-omfs';
 const TEP = [
-  ['D1', 'TP2_D1_Vision_and_Scope.docx', 'Vision & Scope', 'Tầm nhìn & phạm vi: bối cảnh, cơ hội kinh doanh, mục tiêu BO-1…BO-5, chỉ số thành công, rủi ro, giả định, tính năng FE-1…FE-10, những gì KHÔNG làm, hồ sơ stakeholder.'],
-  ['D2', 'D2_Use_Cases_OMFS.docx', 'Use Cases', '14 use case UC-01…UC-14 theo mẫu Wiegers: actor, trigger, tiền/hậu điều kiện, luồng chính, luồng thay thế, ngoại lệ, quy tắc nghiệp vụ liên quan, sơ đồ use case.'],
-  ['D3', 'D3_Business_Rules_OMFS.docx', 'Business Rules', 'Danh mục quy tắc nghiệp vụ BR-xx: loại quy tắc, nguồn, mức tĩnh/động, use case áp dụng.'],
-  ['D4', 'TP2_D4_SRS.docx', 'SRS', 'Đặc tả yêu cầu phần mềm đầy đủ theo mẫu Wiegers/IEEE: 71 yêu cầu chức năng, 22 yêu cầu chất lượng, giao diện ngoài, ràng buộc, phụ lục mô hình phân tích, TBD và ma trận truy vết.'],
-  ['D5', 'D5_Data_Dictionary_OMFS.docx', 'Data Dictionary', 'Từ điển dữ liệu: thực thể, thuộc tính, kiểu, miền giá trị, ràng buộc — một bộ từ vựng chung cho mọi tài liệu.'],
-  ['D6', 'D6_Mockups_OMFS.docx', 'Mockups', 'Wireframe/mock-up cho các use case chính, kèm bảng hiển thị – hành động – phản hồi.'],
-  ['D7', 'D7_Requirements_Prioritization_OMFS.xlsx', 'Prioritization', 'Bảng ưu tiên yêu cầu (giá trị / chi phí / rủi ro) — cách chọn cái làm trước cho bản phát hành 1.0.'],
-  ['D8', 'D8_Estimation_OMFS.xlsx', 'Estimation', 'Ước lượng công sức theo yêu cầu/tính năng — cách ra con số và giả định đằng sau.'],
+  ['D1', 'TP2_D1_Vision_and_Scope.docx', 'Vision & Scope', 'Vision & scope: background, business opportunity, objectives BO-1…BO-5, success metrics, risks, assumptions, features FE-1…FE-10, what will NOT be done, stakeholder profiles.',
+    'Tầm nhìn & phạm vi: bối cảnh, cơ hội kinh doanh, mục tiêu BO-1…BO-5, chỉ số thành công, rủi ro, giả định, tính năng FE-1…FE-10, những gì KHÔNG làm, hồ sơ stakeholder.'],
+  ['D2', 'D2_Use_Cases_OMFS.docx', 'Use Cases', '14 use cases UC-01…UC-14 in the Wiegers template: actor, trigger, pre/postconditions, normal flow, alternative flows, exceptions, related business rules, use case diagram.',
+    '14 use case UC-01…UC-14 theo mẫu Wiegers: actor, trigger, tiền/hậu điều kiện, luồng chính, luồng thay thế, ngoại lệ, quy tắc nghiệp vụ liên quan, sơ đồ use case.'],
+  ['D3', 'D3_Business_Rules_OMFS.docx', 'Business Rules', 'Business rule catalogue BR-xx: kind of rule, source, static/dynamic, use cases it applies to.',
+    'Danh mục quy tắc nghiệp vụ BR-xx: loại quy tắc, nguồn, mức tĩnh/động, use case áp dụng.'],
+  ['D4', 'TP2_D4_SRS.docx', 'SRS', 'The full software requirements specification in the Wiegers/IEEE template: 71 functional requirements, 22 quality requirements, external interfaces, constraints, an analysis-model appendix, TBDs and the traceability matrix.',
+    'Đặc tả yêu cầu phần mềm đầy đủ theo mẫu Wiegers/IEEE: 71 yêu cầu chức năng, 22 yêu cầu chất lượng, giao diện ngoài, ràng buộc, phụ lục mô hình phân tích, TBD và ma trận truy vết.'],
+  ['D5', 'D5_Data_Dictionary_OMFS.docx', 'Data Dictionary', 'Data dictionary: entities, attributes, types, value ranges, constraints — one shared vocabulary for every document.',
+    'Từ điển dữ liệu: thực thể, thuộc tính, kiểu, miền giá trị, ràng buộc — một bộ từ vựng chung cho mọi tài liệu.'],
+  ['D6', 'D6_Mockups_OMFS.docx', 'Mockups', 'Wireframes/mock-ups for the main use cases, with display – action – response tables.',
+    'Wireframe/mock-up cho các use case chính, kèm bảng hiển thị – hành động – phản hồi.'],
+  ['D7', 'D7_Requirements_Prioritization_OMFS.xlsx', 'Prioritization', 'Requirement prioritisation table (value / cost / risk) — how to choose what comes first in release 1.0.',
+    'Bảng ưu tiên yêu cầu (giá trị / chi phí / rủi ro) — cách chọn cái làm trước cho bản phát hành 1.0.'],
+  ['D8', 'D8_Estimation_OMFS.xlsx', 'Estimation', 'Effort estimates by requirement/feature — how the numbers are reached and the assumptions behind them.',
+    'Ước lượng công sức theo yêu cầu/tính năng — cách ra con số và giả định đằng sau.'],
 ];
-const bang = TEP.map(([d, f, en, vi]) => `<tr><td><strong>${d}</strong></td><td>${en}</td><td>${vi}</td><td><a href="${R2}/${f}" target="_blank" rel="noopener">Tải ${d}</a></td></tr>`).join('\n');
+const bang = (anh) => TEP.map(([d, f, en, ta, vi]) => `<tr><td><strong>${d}</strong></td><td>${en}</td><td>${anh ? ta : vi}</td><td><a href="${R2}/${f}" target="_blank" rel="noopener">${anh ? 'Download' : 'Tải'} ${d}</a></td></tr>`).join('\n');
 
 const NOI_DUNG = `
 <div class="ml-en">
@@ -23,7 +31,7 @@ const NOI_DUNG = `
 <p class="lead">This is a complete TP2 group assignment from a previous class: eight deliverables D1–D8 for one system, scored <strong>9.6/10</strong> at the oral defence. Member and lecturer names were removed. Use it to see what "good" looks like — then do your own project. Copying it is pointless: lecturers know this sample and every team gets a different brief.</p>
 <p><a href="${R2}/SWR302-Assignment-mau-OMFS.zip" target="_blank" rel="noopener"><strong>Download all 8 files (zip, 3.4 MB)</strong></a></p>
 <table><thead><tr><th>#</th><th>Deliverable</th><th>What it contains</th><th>File</th></tr></thead><tbody>
-${bang}
+${bang(true)}
 </tbody></table>
 <h3>Why it scored high</h3>
 <ul>
@@ -46,7 +54,7 @@ ${bang}
 <p class="lead">Đây là trọn bộ assignment TP2 của một nhóm khoá trước: tám deliverable D1–D8 cho một hệ thống, <strong>bảo vệ được 9,6/10</strong>. Tên thành viên và giảng viên đã được ẩn. Hãy dùng nó để thấy một bài "tốt" trông thế nào — rồi tự làm dự án của bạn. Chép lại là vô ích: giảng viên biết bài mẫu này và mỗi nhóm nhận một đề khác nhau.</p>
 <p><a href="${R2}/SWR302-Assignment-mau-OMFS.zip" target="_blank" rel="noopener"><strong>Tải cả 8 tệp (zip, 3,4 MB)</strong></a></p>
 <table><thead><tr><th>#</th><th>Deliverable</th><th>Nội dung</th><th>Tệp</th></tr></thead><tbody>
-${bang}
+${bang(false)}
 </tbody></table>
 <h3>Vì sao bài được điểm cao</h3>
 <ul>

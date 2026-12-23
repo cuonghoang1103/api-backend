@@ -318,7 +318,7 @@ NHÀ TUYỂN DỤNG đọc điểm ──▶ SHORTLISTED  hoặc  REJECTED   ←
 </tbody>
 </table>
 
-<div class="callout ok"><strong>Fastest Postgres:</strong> don&#39;t install it — run it in Docker. <code>docker run --name screen-db -e POSTGRES_PASSWORD=screen -e POSTGRES_DB=screen -p 5432:5432 -d postgres:16</code>. One command, throwaway, identical to production.</div>
+<div class="callout ok"><strong>Fastest Postgres:</strong> don&#39;t install it — run it in Docker. <code>docker run --name screen-db -e POSTGRES_PASSWORD=screen -e POSTGRES_DB=screen -p 127.0.0.1:5432:5432 -d postgres:16</code>. One command, throwaway, identical to production.</div>
 
 <a class="link-card dl" href="/exp-hub/int610-cai-dat-moi-truong?ref=%2Fcourses%2Fai-recruitment-screening%2Flearn&reflabel=INT610" target="_blank" rel="noopener">
   <span class="lc-ico">⬇️</span>
@@ -346,7 +346,7 @@ NHÀ TUYỂN DỤNG đọc điểm ──▶ SHORTLISTED  hoặc  REJECTED   ←
 </tbody>
 </table>
 
-<div class="callout ok"><strong>Postgres nhanh nhất:</strong> đừng cài — chạy trong Docker. <code>docker run --name screen-db -e POSTGRES_PASSWORD=screen -e POSTGRES_DB=screen -p 5432:5432 -d postgres:16</code>. Một lệnh, dùng xong xoá, giống hệt production.</div>
+<div class="callout ok"><strong>Postgres nhanh nhất:</strong> đừng cài — chạy trong Docker. <code>docker run --name screen-db -e POSTGRES_PASSWORD=screen -e POSTGRES_DB=screen -p 127.0.0.1:5432:5432 -d postgres:16</code>. Một lệnh, dùng xong xoá, giống hệt production.</div>
 
 <a class="link-card dl" href="/exp-hub/int610-cai-dat-moi-truong?ref=%2Fcourses%2Fai-recruitment-screening%2Flearn&reflabel=INT610" target="_blank" rel="noopener">
   <span class="lc-ico">⬇️</span>
@@ -818,7 +818,7 @@ Route Handler ──dto──▶ Service ──prisma──▶ PostgreSQL
 
 <div class="callout ok">Why layer at all? Because you can then <strong>unit-test the service without HTTP</strong> and <strong>reuse it from a Route Handler or a Server Action</strong>. Each layer depends only on the one below it.</div>
 
-<div class="callout"><span class="badge">â Beyond the syllabus</span> <b>Route Handlers run only on the server â that is the whole security model.</b> Code in <code>app/api/**/route.ts</code> never ships to the browser, so it can safely read <code>process.env.LLM_API_KEY</code>, hold DB credentials, and call the LLM. The moment you move that call into a client component, the key would leak. Knowing <em>where</em> code executes is the core mental model of Next.js. <em>Why beyond syllabus: the server/client boundary is Next.js’s defining idea, and the source of most beginner security bugs.</em></div>
+<div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Route Handlers run only on the server — that is the whole security model.</b> Code in <code>app/api/**/route.ts</code> never ships to the browser, so it can safely read <code>process.env.LLM_API_KEY</code>, hold DB credentials, and call the LLM. The moment you move that call into a client component, the key would leak. Knowing <em>where</em> code executes is the core mental model of Next.js. <em>Why beyond syllabus: the server/client boundary is Next.js’s defining idea, and the source of most beginner security bugs.</em></div>
 
 <a class="link-card codelab" href="/code-lab/nextjs?ref=%2Fcourses%2Fai-recruitment-screening%2Flearn&reflabel=INT610#module-379" target="_blank" rel="noopener">
   <span class="lc-ico">▲</span>
@@ -922,7 +922,7 @@ npx prisma studio</code></pre>
 
 <div class="pitfall"><strong>Trap:</strong> selecting the whole User (including <code>password</code>) when you only need a name. Always <code>select</code> the fields you return, or you will leak the bcrypt hash into an API response. Never spread a raw <code>User</code> row into JSON.</div>
 
-<div class="callout"><span class="badge">â Beyond the syllabus</span> <b><code>include</code> vs the N+1 problem.</b> Prisma’s <code>include</code> batches the related rows into a few <code>IN (...)</code> queries â not one query per parent. If you instead looped and fetched each candidate separately, you would fire one query per application (the classic N+1). One nested <code>include</code> is both cleaner and dramatically faster. <em>Why beyond syllabus: recognising and avoiding N+1 is a performance skill the syllabus rarely tests.</em></div>
+<div class="callout"><span class="badge">★ Beyond the syllabus</span> <b><code>include</code> vs the N+1 problem.</b> Prisma’s <code>include</code> batches the related rows into a few <code>IN (...)</code> queries — not one query per parent. If you instead looped and fetched each candidate separately, you would fire one query per application (the classic N+1). One nested <code>include</code> is both cleaner and dramatically faster. <em>Why beyond syllabus: recognising and avoiding N+1 is a performance skill the syllabus rarely tests.</em></div>
 
 <a class="link-card codelab" href="/code-lab/nextjs?ref=%2Fcourses%2Fai-recruitment-screening%2Flearn&reflabel=INT610#module-380" target="_blank" rel="noopener">
   <span class="lc-ico">▲</span>
@@ -986,7 +986,7 @@ npx prisma studio</code></pre>
 `,
         },
         {
-          title: '2.3 â Worked slice: GET a job’s applications|||2.3 â LÃ¡t cáº¯t cÃ³ lá»i giáº£i: GET cÃ¡c ÄÆ¡n cá»§a má»t vá» trÃ­',
+          title: '2.3 — Worked slice: GET a job’s applications|||2.3 — Lát cắt có lời giải: GET các đơn của một vị trí',
           slug: 'int610-slice-applications',
           type: 'VIDEO',
           description: 'Đi trọn một lát cắt dọc: zod input → service → Route Handler → thử bằng curl, có kết quả JSON thật.',
@@ -1797,7 +1797,7 @@ tìm thấy bên trong nó. Chấm chỉ dựa trên JOB bằng tiêu chí của
                 id: 'q2',
                 question: 'What does the "4/5ths rule" adverse-impact audit check?|||Kiểm tác động bất lợi "quy tắc 4/5" kiểm gì?',
                 options: [
-                  'Whether any group’s shortlist rate falls below 80% of the highest group’s rate|||Liá»u tá»· lá» vÃ o danh sÃ¡ch cá»§a nhÃ³m nÃ o rÆ¡i dÆ°á»i 80% tá»· lá» cá»§a nhÃ³m cao nháº¥t',
+                  'Whether any group’s shortlist rate falls below 80% of the highest group’s rate|||Liệu tỷ lệ vào danh sách của nhóm nào rơi dưới 80% tỷ lệ của nhóm cao nhất',
                   'Whether the model scores above 80|||Liệu mô hình chấm trên 80',
                   'Whether 4 of 5 recruiters agree|||Liệu 4 trên 5 nhà tuyển dụng đồng ý',
                   'Whether the CV is 5 pages|||Liệu CV dài 5 trang',

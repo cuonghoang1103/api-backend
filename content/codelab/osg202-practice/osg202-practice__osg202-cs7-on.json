@@ -1,0 +1,472 @@
+{
+  "trackSlug": "osg202-practice",
+  "moduleSlug": "osg202-cs7-on",
+  "lesson": {
+    "course": "operating-systems",
+    "slug": "osg202-cs7-on"
+  },
+  "exercises": [
+    {
+      "title": "One question, one tool",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 12,
+      "points": 10,
+      "concepts": [
+        "strace",
+        "perf",
+        "ss",
+        "load average"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>A 4-core server is slow. Choose the tool that answers the question directly.</p><p><i>This set has 5 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Máy chủ 4 nhân chạy chậm. Chọn công cụ trả lời thẳng câu hỏi.</p><p><i>Bộ này có 5 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Is the process on the CPU or waiting? That already divides the tools into two groups.|||Tiến trình đang trên CPU hay đang chờ? Câu đó đã chia công cụ thành hai nhóm.",
+        "Which states does the load average count?|||Load average đếm những trạng thái nào?"
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# One question, one tool\n\nAnswer in the answer panel (no code needed).\n\n1. The process hangs without using the CPU. In which system call does it sit?Tiến trình treo mà không dùng CPU. Nó đang nằm trong lời gọi hệ thống nào?\n2. Which function of the program burns the CPU?Hàm nào của chương trình đang đốt CPU?\n3. Who talks to the database on port 5432, and with how many connections?Ai đang nối tới cơ sở dữ liệu ở cổng 5432, và bao nhiêu kết nối?\n4. The load average is 12 on 4 cores, but us + sy is only 8%. What do you suspect?Load average là 12 trên 4 nhân, mà us + sy chỉ 8%. Bạn nghi điều gì?\n5. You have three ideas to make the service faster. How do you proceed?Bạn có ba ý tưởng để dịch vụ nhanh hơn. Làm thế nào?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# One question, one tool — answer key\n\n1. The process hangs without using the CPU. In which system call does it sit?Tiến trình treo mà không dùng CPU. Nó đang nằm trong lời gọi hệ thống nào?\n   Answer: b) strace -p PID\n   strace attaches to the running process and shows the call that does not return. perf samples only what runs on the CPU, and this process does not.VI: strace gắn vào tiến trình đang chạy và hiện lời gọi chưa trả về. perf chỉ lấy mẫu thứ đang chạy trên CPU, mà tiến trình này thì không.\n\n2. Which function of the program burns the CPU?Hàm nào của chương trình đang đốt CPU?\n   Answer: a) perf record -g\n   Sampling shows where the time goes, function by function. vmstat only says that the CPU is busy.VI: Lấy mẫu cho thấy thời gian đi đâu, theo từng hàm. vmstat chỉ nói CPU đang bận.\n\n3. Who talks to the database on port 5432, and with how many connections?Ai đang nối tới cơ sở dữ liệu ở cổng 5432, và bao nhiêu kết nối?\n   Answer: c) ss -tnp\n   ss lists the sockets with state, both addresses and the process.VI: ss liệt kê socket kèm trạng thái, hai địa chỉ và tiến trình.\n\n4. The load average is 12 on 4 cores, but us + sy is only 8%. What do you suspect?Load average là 12 trên 4 nhân, mà us + sy chỉ 8%. Bạn nghi điều gì?\n   Answer: c) Many tasks wait for the disk (state D)Nhiều tác vụ đang chờ đĩa (trạng thái D)\n   On Linux the load counts tasks that run or want to run (R) and tasks in uninterruptible sleep (D). A slow disk or network drive raises it without any CPU work.VI: Trên Linux, load đếm tác vụ đang hoặc muốn chạy (R) và tác vụ ngủ không ngắt được (D). Đĩa chậm hay ổ mạng chậm làm nó tăng mà không tốn CPU.\n\n5. You have three ideas to make the service faster. How do you proceed?Bạn có ba ý tưởng để dịch vụ nhanh hơn. Làm thế nào?\n   Answer: a) Change one thing, measure, then the next oneĐổi một thứ, đo lại, rồi mới tới thứ kế tiếp\n   After three changes at once nobody knows which one helped and which one did harm.VI: Đổi ba thứ cùng lúc thì không ai biết cái nào có ích, cái nào gây hại.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>b)</b> <code>strace -p PID</code></p><p>strace attaches to the running process and shows the call that does not return. perf samples only what runs on the CPU, and this process does not.</p><p><i>VI: strace gắn vào tiến trình đang chạy và hiện lời gọi chưa trả về. perf chỉ lấy mẫu thứ đang chạy trên CPU, mà tiến trình này thì không.</i></p></li><li><p><b>a)</b> <code>perf record -g</code></p><p>Sampling shows where the time goes, function by function. vmstat only says that the CPU is busy.</p><p><i>VI: Lấy mẫu cho thấy thời gian đi đâu, theo từng hàm. vmstat chỉ nói CPU đang bận.</i></p></li><li><p><b>c)</b> <code>ss -tnp</code></p><p>ss lists the sockets with state, both addresses and the process.</p><p><i>VI: ss liệt kê socket kèm trạng thái, hai địa chỉ và tiến trình.</i></p></li><li><p><b>c)</b> Many tasks wait for the disk (state D)<br><i style=\"opacity:.75\">Nhiều tác vụ đang chờ đĩa (trạng thái D)</i></p><p>On Linux the load counts tasks that run or want to run (R) and tasks in uninterruptible sleep (D). A slow disk or network drive raises it without any CPU work.</p><p><i>VI: Trên Linux, load đếm tác vụ đang hoặc muốn chạy (R) và tác vụ ngủ không ngắt được (D). Đĩa chậm hay ổ mạng chậm làm nó tăng mà không tốn CPU.</i></p></li><li><p><b>a)</b> Change one thing, measure, then the next one<br><i style=\"opacity:.75\">Đổi một thứ, đo lại, rồi mới tới thứ kế tiếp</i></p><p>After three changes at once nobody knows which one helped and which one did harm.</p><p><i>VI: Đổi ba thứ cùng lúc thì không ai biết cái nào có ích, cái nào gây hại.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>The process hangs without using the CPU. In which system call does it sit?</p><p style=\"opacity:.75;font-size:.92em\"><i>Tiến trình treo mà không dùng CPU. Nó đang nằm trong lời gọi hệ thống nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<code>df -h</code>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<code>strace -p PID</code>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<code>perf top</code>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<code>top</code>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>strace attaches to the running process and shows the call that does not return. perf samples only what runs on the CPU, and this process does not.</p><p><i>VI: strace gắn vào tiến trình đang chạy và hiện lời gọi chưa trả về. perf chỉ lấy mẫu thứ đang chạy trên CPU, mà tiến trình này thì không.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p>Which function of the program burns the CPU?</p><p style=\"opacity:.75;font-size:.92em\"><i>Hàm nào của chương trình đang đốt CPU?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<code>perf record -g</code>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<code>free -m</code>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<code>ss -s</code>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<code>vmstat 1</code>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Sampling shows where the time goes, function by function. vmstat only says that the CPU is busy.</p><p><i>VI: Lấy mẫu cho thấy thời gian đi đâu, theo từng hàm. vmstat chỉ nói CPU đang bận.</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p>Who talks to the database on port 5432, and with how many connections?</p><p style=\"opacity:.75;font-size:.92em\"><i>Ai đang nối tới cơ sở dữ liệu ở cổng 5432, và bao nhiêu kết nối?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<code>iostat -x 1</code>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<code>uptime</code>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<code>ss -tnp</code>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<code>ltrace</code>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>ss lists the sockets with state, both addresses and the process.</p><p><i>VI: ss liệt kê socket kèm trạng thái, hai địa chỉ và tiến trình.</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p>The load average is 12 on 4 cores, but us + sy is only 8%. What do you suspect?</p><p style=\"opacity:.75;font-size:.92em\"><i>Load average là 12 trên 4 nhân, mà us + sy chỉ 8%. Bạn nghi điều gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "There are twelve users on the machine<br><i style=\"opacity:.75\">Có mười hai người dùng trên máy</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The CPU has to do three times the work it can<br><i style=\"opacity:.75\">CPU phải làm gấp ba khối lượng nó kham nổi</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Many tasks wait for the disk (state D)<br><i style=\"opacity:.75\">Nhiều tác vụ đang chờ đĩa (trạng thái D)</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The clock of the server is wrong<br><i style=\"opacity:.75\">Đồng hồ máy chủ bị sai</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>On Linux the load counts tasks that run or want to run (R) and tasks in uninterruptible sleep (D). A slow disk or network drive raises it without any CPU work.</p><p><i>VI: Trên Linux, load đếm tác vụ đang hoặc muốn chạy (R) và tác vụ ngủ không ngắt được (D). Đĩa chậm hay ổ mạng chậm làm nó tăng mà không tốn CPU.</i></p>"
+          },
+          {
+            "ma": "c5",
+            "de": "<p>You have three ideas to make the service faster. How do you proceed?</p><p style=\"opacity:.75;font-size:.92em\"><i>Bạn có ba ý tưởng để dịch vụ nhanh hơn. Làm thế nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Change one thing, measure, then the next one<br><i style=\"opacity:.75\">Đổi một thứ, đo lại, rồi mới tới thứ kế tiếp</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Change nothing until the server fails<br><i style=\"opacity:.75\">Không đổi gì tới khi máy chủ hỏng</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Change all three, so that the users notice it at once<br><i style=\"opacity:.75\">Đổi cả ba để người dùng thấy khác ngay</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Choose the idea that is most popular on the internet<br><i style=\"opacity:.75\">Chọn ý tưởng được nhắc nhiều nhất trên mạng</i>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>After three changes at once nobody knows which one helped and which one did harm.</p><p><i>VI: Đổi ba thứ cùng lúc thì không ai biết cái nào có ích, cái nào gây hại.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Leaving strace attached to a busy production process: it slows it down a lot.|||Để strace bám mãi vào tiến trình bận rộn trên máy thật: nó làm chậm đi rất nhiều."
+        },
+        {
+          "loi": "Comparing the load with 1 instead of the number of cores.|||So load với 1 thay vì với số nhân."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Name the bottleneck",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 10,
+      "points": 20,
+      "concepts": [
+        "vmstat",
+        "saturation",
+        "iowait"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Excerpts from <code>vmstat 1</code> on a machine with 4 cores: r = running or ready, b = blocked, us/sy/id/wa in percent, si/so = swapped in/out in KB per second.</p><p><i>This set has 1 table. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trích từ <code>vmstat 1</code> trên máy 4 nhân: r = đang chạy hoặc sẵn sàng, b = bị chặn, us/sy/id/wa tính bằng phần trăm, si/so = swap vào/ra tính bằng KB mỗi giây.</p><p><i>Bộ này có 1 bảng. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Look at si and so first.|||Nhìn si và so trước.",
+        "Compare r with the number of cores.|||So r với số nhân."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Name the bottleneck\n\nAnswer in the answer panel (no code needed).\n\n1. What limits the machine?Cái gì đang giới hạn máy?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Name the bottleneck — answer key\n\n1. What limits the machine?Cái gì đang giới hạn máy?\n   - r1.k: CPU is the bottleneck\n   - r2.k: the disk is the bottleneck\n   - r3.k: memory is short\n   - r4.k: the program waits for others\n   - r5.k: CPU is the bottleneck\n   wa alone is not enough: in line three the disk is busy only because pages are swapped, so more disk would not help. In line four the machine is idle; look for a lock, a slow service or a database. In line five the kernel does the work, often because of far too many system calls or lock fights.VI: Chỉ nhìn wa thì chưa đủ: ở dòng ba, đĩa bận chỉ vì đang swap, nên đĩa nhanh hơn cũng không giúp. Ở dòng bốn máy đang rảnh; hãy tìm khoá, dịch vụ chậm hay cơ sở dữ liệu. Ở dòng năm kernel đang làm việc, thường do quá nhiều lời gọi hệ thống hoặc tranh khoá.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>wa alone is not enough: in line three the disk is busy only because pages are swapped, so more disk would not help. In line four the machine is idle; look for a lock, a slow service or a database. In line five the kernel does the work, often because of far too many system calls or lock fights.</p><p><i>VI: Chỉ nhìn wa thì chưa đủ: ở dòng ba, đĩa bận chỉ vì đang swap, nên đĩa nhanh hơn cũng không giúp. Ở dòng bốn máy đang rảnh; hãy tìm khoá, dịch vụ chậm hay cơ sở dữ liệu. Ở dòng năm kernel đang làm việc, thường do quá nhiều lời gọi hệ thống hoặc tranh khoá.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<p>What limits the machine?</p><p style=\"opacity:.75;font-size:.92em\"><i>Cái gì đang giới hạn máy?</i></p>",
+            "cot": [
+              {
+                "ma": "s",
+                "ten": "what you see"
+              },
+              {
+                "ma": "k",
+                "ten": "diagnosis",
+                "luaChon": [
+                  "CPU is the bottleneck",
+                  "the disk is the bottleneck",
+                  "memory is short",
+                  "the program waits for others"
+                ]
+              }
+            ],
+            "hang": [
+              {
+                "ma": "r1",
+                "o": {
+                  "s": "r 14, us 92, wa 0, si/so 0"
+                }
+              },
+              {
+                "ma": "r2",
+                "o": {
+                  "s": "r 1, b 9, us 4, wa 71, si/so 0"
+                }
+              },
+              {
+                "ma": "r3",
+                "o": {
+                  "s": "r 2, wa 40, si 5200, so 4800"
+                }
+              },
+              {
+                "ma": "r4",
+                "o": {
+                  "s": "r 0, us 2, id 97, latency 3 s"
+                }
+              },
+              {
+                "ma": "r5",
+                "o": {
+                  "s": "r 11, us 30, sy 64, wa 0, si/so 0"
+                }
+              }
+            ],
+            "dapAn": {
+              "r1.k": "CPU is the bottleneck",
+              "r2.k": "the disk is the bottleneck",
+              "r3.k": "memory is short",
+              "r4.k": "the program waits for others",
+              "r5.k": "CPU is the bottleneck"
+            },
+            "giaiThich": "<p>wa alone is not enough: in line three the disk is busy only because pages are swapped, so more disk would not help. In line four the machine is idle; look for a lock, a slow service or a database. In line five the kernel does the work, often because of far too many system calls or lock fights.</p><p><i>VI: Chỉ nhìn wa thì chưa đủ: ở dòng ba, đĩa bận chỉ vì đang swap, nên đĩa nhanh hơn cũng không giúp. Ở dòng bốn máy đang rảnh; hãy tìm khoá, dịch vụ chậm hay cơ sở dữ liệu. Ở dòng năm kernel đang làm việc, thường do quá nhiều lời gọi hệ thống hoặc tranh khoá.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Buying a faster disk while the machine is swapping.|||Mua đĩa nhanh hơn trong khi máy đang swap."
+        },
+        {
+          "loi": "Adding cores to a program that waits.|||Thêm nhân cho chương trình đang ngồi chờ."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Load average: a memory that fades",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "load average",
+        "exponential decay"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Every 5 seconds the kernel counts the active tasks (states R and D) and computes <code>load = load × e + active × (1 − e)</code> with <code>e = 1884 / 2048</code> for the 1-minute value and <code>e = 2037 / 2048</code> for the 15-minute value. (The kernel uses integers; here you use ordinary numbers.)</p><p>Write <code>loadAverage(phases)</code>. Both values start at 0. A phase <code>[active, seconds]</code> says how many tasks are active for how long; <code>seconds</code> is a multiple of 5. Return <code>{ load1, load15 }</code> at the end, rounded to two decimals.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Cứ 5 giây kernel đếm số tác vụ hoạt động (trạng thái R và D) rồi tính <code>load = load × e + active × (1 − e)</code> với <code>e = 1884 / 2048</code> cho số 1 phút và <code>e = 2037 / 2048</code> cho số 15 phút. (Kernel dùng số nguyên; ở đây bạn dùng số thường.)</p><p>Viết <code>loadAverage(phases)</code>. Cả hai giá trị bắt đầu từ 0. Một giai đoạn <code>[active, seconds]</code> cho biết bao nhiêu tác vụ hoạt động trong bao lâu; <code>seconds</code> là bội số của 5. Trả <code>{ load1, load15 }</code> ở cuối, làm tròn hai chữ số thập phân.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "loadAverage([[12, 60]])",
+          "output": "{\"load1\":7.59,\"load15\":0.75}",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "One loop over the phases, inside it one step per 5 seconds.|||Một vòng lặp qua các giai đoạn, bên trong mỗi 5 giây một bước.",
+        "The same function with another e gives the second value.|||Cùng hàm đó với e khác cho giá trị thứ hai."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function loadAverage(phases) {\n  // TODO: this is the plain average, the kernel does it differently\n  const seconds = phases.reduce((s, [, t]) => s + t, 0);\n  const sum = phases.reduce((s, [n, t]) => s + n * t, 0);\n  const load = Math.round((sum / seconds) * 100) / 100;\n  return { load1: load, load15: load };\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function loadAverage(phases) {\n  const run = (e) => {\n    let load = 0;\n    for (const [active, seconds] of phases) {\n      for (let t = 0; t < seconds; t += 5) load = load * e + active * (1 - e);\n    }\n    return Math.round(load * 100) / 100;\n  };\n  return { load1: run(1884 / 2048), load15: run(2037 / 2048) };\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Compare the two values: load1 above load15 means that it is getting worse, below means that the storm is over. In a container you see the load of the whole host.</p>",
+      "solutionExplanationHtmlVi": "<p>Hãy so hai số: load1 cao hơn load15 nghĩa là đang xấu đi, thấp hơn nghĩa là cơn bão đã qua. Trong container, bạn thấy load của cả máy chủ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "One minute with 12 tasks",
+              "vi": "Một phút với 12 tác vụ"
+            },
+            "goi": "loadAverage([[12, 60]])",
+            "mongDoi": {
+              "load1": 7.59,
+              "load15": 0.75
+            }
+          },
+          {
+            "moTa": {
+              "en": "A quarter of an hour",
+              "vi": "Mười lăm phút"
+            },
+            "goi": "loadAverage([[12, 900]])",
+            "mongDoi": {
+              "load1": 12,
+              "load15": 7.45
+            }
+          },
+          {
+            "moTa": {
+              "en": "Two minutes after the storm",
+              "vi": "Hai phút sau cơn bão"
+            },
+            "goi": "loadAverage([[12, 900], [0, 120]])",
+            "mongDoi": {
+              "load1": 1.62,
+              "load15": 6.55
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "loadAverage([])",
+            "mongDoi": {
+              "load1": 0,
+              "load15": 0
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "loadAverage([[4, 5]])",
+            "mongDoi": {
+              "load1": 0.32,
+              "load15": 0.02
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "loadAverage([[2, 300], [20, 30]])",
+            "mongDoi": {
+              "load1": 9.08,
+              "load15": 1.17
+            },
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Expecting load1 to be 12 after one minute: it has reached about 63%.|||Mong load1 bằng 12 sau một phút: nó mới tới khoảng 63%."
+        },
+        {
+          "loi": "Reading a high 15-minute value as a problem that exists now.|||Đọc số 15 phút cao rồi tưởng sự cố đang diễn ra."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -50,12 +50,12 @@ export function htmlSangChu(html: string): string {
   return html
     // Bỏ hẳn phần không phải nội dung TRƯỚC khi gỡ thẻ — gỡ thẻ trước thì mã
     // JS và CSS đổ hết vào chữ.
-    .replace(/<(script|style|noscript|svg|iframe)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<(script|style|noscript|svg|iframe)\b[^<>]*>[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<!--[\s\S]*?-->/g, ' ')
     // Xuống dòng ở những thẻ vốn là ngắt khối, để câu không dính vào nhau.
     .replace(/<\/(p|div|h[1-6]|li|tr|section|article|pre)>/gi, '\n')
     .replace(/<br\s*\/?>/gi, '\n')
-    .replace(/<[^>]+>/g, ' ')
+    .replace(/<[^<>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
     .replace(/[ \t]+/g, ' ')

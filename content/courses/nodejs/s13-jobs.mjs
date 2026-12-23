@@ -323,13 +323,13 @@ new Worker('email', async (job) =&gt; {
       priority     = 0
    kiểu của bull:t2:wait = list (danh sách chờ), id trong đó: ["1"]</div>
 <p>That is the entire magic trick. A job is a <strong>Redis hash</strong> holding your data plus bookkeeping, and its id sits in a <strong>list</strong> called <code>wait</code>. The worker does a blocking pop from that list, moves the id to <code>active</code>, takes a lock, runs your function, and moves it to <code>completed</code> or <code>failed</code>. Every step is one of the operations from chapter 12. There is no daemon, no broker process — <em>BullMQ is a library, not a server</em>, and the queue lives entirely in Redis.</p>
-<p>Which means the entire chapter-12 rulebook applies. In particular: <strong>never point BullMQ at a Redis configured with <code>allkeys-lru</code></strong>. Lesson 12.6 measured 162.616 keys evicted under memory pressure; if some of those are your jobs, the jobs are simply gone, and nothing will tell you. BullMQ needs a Redis with <code>maxmemory-policy noeviction</code> — the one setting that lesson called dangerous for a cache is the required setting for a queue. Measured for the video of this lesson: 20,000 jobs added to a 3 MB Redis set to <code>allkeys-lru</code> — BullMQ prints <code>IMPORTANT! Eviction policy is allkeys-lru. It should be "noeviction"</code>, <code>add()</code> never throws, and 18,118 of the 20,000 jobs can never run; even the id counter <code>bull:&lt;queue&gt;:id</code> was evicted, so ids restarted at 1 and new jobs overwrote old ones. This site's own Redis (<code>docker-compose.yml</code>) is a cache with <code>allkeys-lru</code> — a queue would need a second instance.</p>
+<p>Which means the entire chapter-12 rulebook applies. In particular: <strong>never point BullMQ at a Redis configured with <code>allkeys-lru</code></strong>. Lesson 12.6 measured 162,616 keys evicted under memory pressure; if some of those are your jobs, the jobs are simply gone, and nothing will tell you. BullMQ needs a Redis with <code>maxmemory-policy noeviction</code> — the one setting that lesson called dangerous for a cache is the required setting for a queue. Measured for the video of this lesson: 20,000 jobs added to a 3 MB Redis set to <code>allkeys-lru</code> — BullMQ prints <code>IMPORTANT! Eviction policy is allkeys-lru. It should be "noeviction"</code>, <code>add()</code> never throws, and 18,118 of the 20,000 jobs can never run; even the id counter <code>bull:&lt;queue&gt;:id</code> was evicted, so ids restarted at 1 and new jobs overwrote old ones. This site's own Redis (<code>docker-compose.yml</code>) is a cache with <code>allkeys-lru</code> — a queue would need a second instance.</p>
 
 <h3>Cost per job</h3>
 <div class="out">   add() từng cái  : 1000 job trong 286,6ms → 3.489 job/giây
    addBulk()       : 5000 job trong 134,2ms → 37.249 job/giây (nhanh hơn 11×)
    10.000 job đang chờ = 2,39MB → ~250 byte/job</div>
-<p>3.489 jobs/second from a single <code>add()</code> loop is the round-trip cost of lesson 12.1 showing up again, and <code>addBulk()</code> is the pipeline fix — <strong>11× faster</strong>. Any time you fan out ("email all 50.000 subscribers"), use <code>addBulk</code> in chunks.</p>
+<p>3,489 jobs/second from a single <code>add()</code> loop is the round-trip cost of lesson 12.1 showing up again, and <code>addBulk()</code> is the pipeline fix — <strong>11× faster</strong>. Any time you fan out ("email all 50,000 subscribers"), use <code>addBulk</code> in chunks.</p>
 <p>250 bytes per waiting job is the number to size with. A million-job backlog is 250 MB of Redis, which is more than the 256 MB ceiling on this site's production instance. Backlogs are not free storage.</p>
 
 <h3>Concurrency, and the measurement that decides your architecture</h3>
@@ -368,7 +368,7 @@ await emailQueue.add('password-reset', { userId: 42, token });</code></pre>
 </div>
 
 <div class="note-ct">
-<p><strong>How cuongthai.com does it.</strong> The site does <em>not</em> run BullMQ, and the reason is written in <code>src/services/embedQueue.service.ts</code>: one Node process, no horizontal scaling yet, and BullMQ brings a real dependency weight (the file says "50MB") — a fresh <code>npm i bullmq ioredis</code> measured here (BullMQ 6.7.2, November 2026) is <strong>19 packages and 16 MB</strong>, of which <code>luxon</code> alone is 4,5 MB (it is there for cron parsing). Instead there is a plain in-memory array with a <code>_processing</code> flag: effectively <code>concurrency: 1</code>. Reading this lesson against that file is the exercise: the in-process queue gets the latency win from 13.1 for free, and gives up every single thing measured above — no second worker, no restart survival, no <code>addBulk</code>, no priority.</p>
+<p><strong>How cuongthai.com does it.</strong> The site does <em>not</em> run BullMQ, and the reason is written in <code>src/services/embedQueue.service.ts</code>: one Node process, no horizontal scaling yet, and BullMQ brings a real dependency weight (the file says "50MB") — a fresh <code>npm i bullmq ioredis</code> measured here (BullMQ 6.7.2, November 2026) is <strong>19 packages and 16 MB</strong>, of which <code>luxon</code> alone is 4.5 MB (it is there for cron parsing). Instead there is a plain in-memory array with a <code>_processing</code> flag: effectively <code>concurrency: 1</code>. Reading this lesson against that file is the exercise: the in-process queue gets the latency win from 13.1 for free, and gives up every single thing measured above — no second worker, no restart survival, no <code>addBulk</code>, no priority.</p>
 </div>
 
 <div class="link-card codelab">
@@ -937,7 +937,7 @@ new Worker('cron', async () =&gt; {
     opts: { jobId: &#96;digest-\${u.id}-\${today}&#96;, attempts: 3 },
   })));
 });</code></pre>
-<p>The fan-out version gets everything from this chapter for free: each user's digest retries independently, a failure affects one person instead of fifty thousand, progress is visible as a shrinking queue, and <code>addBulk</code> makes the enqueue itself 11× cheaper (lesson 13.2). The monolithic version has none of that and fails 40.000 users deep with no record of where it stopped.</p>
+<p>The fan-out version gets everything from this chapter for free: each user's digest retries independently, a failure affects one person instead of fifty thousand, progress is visible as a shrinking queue, and <code>addBulk</code> makes the enqueue itself 11× cheaper (lesson 13.2). The monolithic version has none of that and fails 40,000 users deep with no record of where it stopped.</p>
 
 <div class="pitfall">
 <p><strong>Cron patterns run in a timezone, and servers run in UTC.</strong> <code>'0 3 * * *'</code> without a <code>tz</code> fires at 3am UTC, which is 10am in Vietnam — a "nightly cleanup" running in the middle of the working day. Always pass <code>tz</code> explicitly, and remember that a job scheduled for 2:30am will fire twice or zero times in countries with daylight saving. Also: if your process is down when a scheduled time passes, that occurrence is simply skipped. A scheduler is not a guarantee that something ran, only that something was <em>asked</em> to run.</p>
@@ -1132,7 +1132,7 @@ new Worker('cron', async () =&gt; {
 <div class="ml-en">
 <span class="eyebrow">Chapter 13 · Lesson 13.5</span>
 <h2>When the worker dies: stalled jobs, deploys and cleanup</h2>
-<p class="lead">Everything so far assumed the worker keeps running. It does not. It gets deployed over, OOM-killed, rescheduled by the orchestrator, or crashes on a bug in job 4.000 of 10.000. This lesson kills a worker on purpose, mid-job, and measures what survives.</p>
+<p class="lead">Everything so far assumed the worker keeps running. It does not. It gets deployed over, OOM-killed, rescheduled by the orchestrator, or crashes on a bug in job 4,000 of 10,000. This lesson kills a worker on purpose, mid-job, and measures what survives.</p>
 
 <h3>Measurement 1 — SIGKILL in the middle of a job</h3>
 <div class="out">--- SIGKILL worker giữa lúc job đang chạy ---
@@ -1189,7 +1189,7 @@ process.on('SIGINT', shutdown);    // Ctrl+C khi chạy máy cục bộ</code></
 <h3>Cleanup, or Redis fills up with your history</h3>
 <div class="out">   3000 job xong, KHÔNG dọn: giữ lại 3000 bản ghi, RAM +3,94MB
    3000 job xong, removeOnComplete:100: giữ lại 100 bản ghi, RAM +0,49MB</div>
-<p>Completed jobs are kept by default, forever. Three thousand trivial jobs cost 3,94 MB; at production volume that is how a queue quietly consumes the 256 MB from lesson 12.6 and starts refusing writes with <code>OOM command not allowed</code>. Set retention on every queue:</p>
+<p>Completed jobs are kept by default, forever. Three thousand trivial jobs cost 3.94 MB; at production volume that is how a queue quietly consumes the 256 MB from lesson 12.6 and starts refusing writes with <code>OOM command not allowed</code>. Set retention on every queue:</p>
 <pre><code class="language-javascript">const emailQueue = new Queue('email', {
   connection,
   defaultJobOptions: {
@@ -1242,7 +1242,7 @@ app.get('/health/queues', async (req, res) =&gt; {
   <a href="/code-lab/nodejs-express${REF}#module-617"><span class="lc-t">Code Lab · Message Queues and Event-Driven Architecture</span><span class="lc-d">Operating a queue: stuck jobs, graceful shutdown, cleanup</span></a>
 </div>
 <div class="link-card codelab">
-  <a href="/code-lab/observability-monitoring${REF}#module-990"><span class="lc-t">Code Lab · Metrics &amp; Dashboards</span><span class="lc-d">Đo và cảnh báo cho hàng đợi — nối tiếp chương 15</span></a>
+  <a href="/code-lab/observability-monitoring${REF}#module-990"><span class="lc-t">Code Lab · Metrics &amp; Dashboards</span><span class="lc-d">Measuring and alerting for the queue — follows on from chapter 15</span></a>
 </div>
 
 <a class="link-card lien-ket-cheo" href="/courses/api-design/learn?lessonSlug=api-10-1-worker" target="_blank" rel="noopener">
@@ -1455,111 +1455,121 @@ app.get('/health/queues', async (req, res) =&gt; {
           {
             question: 'With an SMTP server accepting only 5 concurrent connections, 100 simultaneous signups sending mail inline delivered 5 emails and returned HTTP 500 to 95 users; the queued version delivered 100 with peak SMTP concurrency also 5. What did the queue actually provide?|||Với một máy chủ SMTP chỉ nhận 5 kết nối đồng thời, 100 lượt đăng ký cùng lúc gửi thư ngay trong request giao được 5 email và trả HTTP 500 cho 95 người; bản dùng hàng đợi giao được 100 với đỉnh kết nối SMTP cũng là 5. Hàng đợi thật sự đã mang lại điều gì?',
             options: [
-              'It made SMTP faster by batching the messages together|||Nó làm SMTP nhanh hơn nhờ gộp các tin nhắn lại',
-              'It stopped the system asking for more than the downstream could give, and REMEMBERED the rest instead of dropping it — a correctness difference, not a performance one|||Nó khiến hệ thống thôi đòi hỏi nhiều hơn cái bên dưới có thể cho, và GHI NHỚ phần còn lại thay vì vứt đi — khác biệt về tính đúng đắn, không phải về hiệu năng',
-              'It moved the work to a different server with a higher connection limit|||Nó chuyển công việc sang một máy chủ khác có giới hạn kết nối cao hơn',
-              'It reduced user-visible latency, which is the only real benefit|||Nó giảm độ trễ người dùng thấy, và đó là lợi ích thật sự duy nhất',
+              'It made SMTP faster by combining multiple emails into fewer open connections|||Nó giúp máy chủ SMTP chạy nhanh hơn nhờ gộp nhiều email vào cùng một kết nối',
+              'It respected the downstream limit and stored remaining work to run later|||Nó giữ tải dưới ngưỡng chịu đựng rồi lưu tạm phần việc dư để xử lý về sau',
+              'It routed extra mail to a backup server with higher connection limits|||Nó chuyển lượng thư vượt mức sang máy chủ dự phòng có hạn mức cao hơn',
+              'It reduced user latency while keeping total delivery counts unchanged|||Nó giảm độ trễ phản hồi cho người dùng mà không đổi số thư giao được',
             ],
             correctIndex: 1,
+            explanation: 'The queue capped concurrent requests to match SMTP\'s 5-connection limit and buffered the remaining 95 jobs instead of dropping them, turning 5/100 into 100/100—a correctness gain, not just speed. It did not batch messages or make SMTP faster, as the worker still sent emails five at a time. Nor did it use another server, since both runs hit the same 5-connection SMTP limit. While latency also dropped, the decisive change was delivering all 100 emails rather than returning 95 HTTP 500 errors.|||Hàng đợi giới hạn số kết nối đồng thời khớp với mức chịu tải 5 kết nối của SMTP và lưu lại 95 việc còn lại thay vì vứt đi, biến 5/100 thành 100/100 — khác biệt về tính đúng đắn chứ không đơn thuần là tốc độ. Nó không gộp thư hay làm SMTP nhanh hơn, vì worker vẫn gửi từng đợt 5 thư. Cũng không có máy chủ dự phòng nào, vì đỉnh kết nối SMTP ở cả hai cách đều là 5. Dù độ trễ có giảm, điểm mấu chốt là giao đủ 100 thư thay vì trả 95 lỗi HTTP 500.',
             points: 1,
           },
           {
             question: 'Raising worker concurrency from 1 to 100 took I/O-bound jobs from 5 to 405 jobs/second, but CPU-bound jobs stayed at 16, 17 and 17 jobs/second for concurrency 1, 10 and 50. Why?|||Nâng concurrency của worker từ 1 lên 100 đưa job chờ I/O từ 5 lên 405 job/giây, nhưng job tốn CPU vẫn đứng ở 16, 17 và 17 job/giây với concurrency 1, 10 và 50. Vì sao?',
             options: [
-              'BullMQ caps CPU-bound jobs to protect the machine|||BullMQ giới hạn job tốn CPU để bảo vệ máy',
-              'concurrency means "how many jobs are IN FLIGHT", and in-flight is not parallel — it is still one event loop. CPU work needs separate processes, a sandboxed processor, or worker_threads|||concurrency nghĩa là "ôm bao nhiêu job CÙNG LÚC", mà ôm cùng lúc không phải chạy song song — vẫn chỉ một event loop. Việc tốn CPU cần tiến trình riêng, sandboxed processor, hoặc worker_threads',
-              'The Redis round trip becomes the bottleneck for CPU-bound jobs|||Vòng đi-về tới Redis trở thành nút thắt cổ chai với job tốn CPU',
-              'The jobs were too short for concurrency to have any measurable effect|||Các job quá ngắn nên concurrency không tạo ra khác biệt đo được',
+              'BullMQ throttles CPU-heavy handlers to keep the worker host from overloading|||BullMQ tự bóp tốc độ các job tốn CPU để tránh làm quá tải máy chủ chạy worker',
+              'In-flight jobs still share one event loop, so CPU work runs serially|||Các job ôm cùng lúc vẫn chung một event loop nên việc CPU chạy tuần tự',
+              'Redis round trips become the main bottleneck once jobs perform heavy compute|||Vòng đi-về tới Redis trở thành nút thắt chính khi job phải tính toán nặng CPU',
+              'The test jobs were too short for higher concurrency to show measurable gains|||Mỗi job chạy quá ngắn nên việc tăng concurrency không tạo ra mức tăng đo được',
             ],
             correctIndex: 1,
+            explanation: 'In BullMQ, `concurrency` controls how many jobs are in flight at once inside a single Node.js worker, not how many CPU cores run them. I/O-bound jobs yield the event loop while waiting, so higher concurrency scales throughput; CPU-bound work occupies the single event loop end to end and needs extra worker processes, a sandboxed processor, or `worker_threads`. BullMQ does not artificially cap CPU jobs, Redis latency is tiny compared to ~60 ms of hashing, and ~60 ms per job is plenty long enough to show gains if work ran in parallel.|||Trong BullMQ, `concurrency` quy định số job một worker ôm cùng lúc, không phải số nhân CPU chạy song song. Job chờ I/O nhường event loop trong lúc chờ nên tăng `concurrency` giúp tăng thông lượng mạnh; còn việc tốn CPU chiếm trọn một event loop và cần thêm tiến trình worker, sandboxed processor hoặc `worker_threads`. BullMQ không tự giới hạn job CPU, độ trễ Redis rất nhỏ so với khoảng 60 ms tính toán, và 60 ms mỗi job đủ dài để thấy cải thiện nếu chúng thật sự chạy song song.',
             points: 1,
           },
           {
             question: 'A job with attempts: 5 and exponential backoff retried at intervals of 288ms, 417ms, 826ms and 1674ms. Why is exponential preferred over a fixed interval?|||Một job đặt attempts: 5 với backoff luỹ thừa đã thử lại theo các khoảng 288ms, 417ms, 826ms và 1674ms. Vì sao backoff luỹ thừa được ưa dùng hơn khoảng cách cố định?',
             options: [
-              'Because it finishes all attempts sooner overall|||Vì nó hoàn tất toàn bộ các lần thử sớm hơn về tổng thể',
-              'Because the usual reason a job fails is that something downstream is OVERLOADED — fast fixed retries add load to a service that is already drowning, so the retries become the outage|||Vì lý do thường gặp nhất khiến job hỏng là có thứ ở phía dưới đang QUÁ TẢI — thử lại nhanh và đều đặn là cộng thêm tải cho một dịch vụ sắp chết đuối, khiến chính các lần thử lại trở thành sự cố',
-              'Because BullMQ cannot schedule fixed retries reliably|||Vì BullMQ không lập lịch thử lại theo khoảng cố định một cách đáng tin được',
-              'Because exponential backoff makes the handler idempotent automatically|||Vì backoff luỹ thừa tự động làm cho hàm xử lý trở nên idempotent',
+              'Because it completes all five retry attempts sooner overall than fixed delays|||Vì nó giúp hoàn tất cả năm lần thử lại nhanh hơn về tổng thể so với cố định',
+              'Because widening gaps lets an overloaded downstream service recover first|||Vì nới dần khoảng chờ cho dịch vụ quá tải phía dưới thời gian hồi phục',
+              'Because BullMQ cannot schedule fixed retry intervals reliably under high load|||Vì BullMQ không lập lịch thử lại khoảng cố định đáng tin cậy khi tải cao',
+              'Because increasing each retry delay makes the job handler idempotent|||Vì việc tăng dần khoảng chờ tự động biến hàm xử lý thành idempotent',
             ],
             correctIndex: 1,
+            explanation: 'Jobs most often fail because a downstream dependency is overloaded. Fast fixed retries keep hammering a struggling service and can turn retries into a second outage, whereas exponential backoff doubles the wait each time (ideally with jitter) to give it breathing room to recover. It actually takes longer overall than short fixed delays, BullMQ handles fixed backoff reliably when configured, and retry timing has no effect on whether a handler is idempotent.|||Nguyên nhân phổ biến nhất khiến job hỏng là dịch vụ phía dưới đang quá tải. Thử lại nhanh theo nhịp cố định sẽ tiếp tục dội tải vào bên đang kiệt sức và biến chính việc thử lại thành sự cố, còn backoff luỹ thừa nhân đôi khoảng chờ sau mỗi lần (và nên thêm jitter) để bên kia kịp hồi phục. Cách này thật ra tốn tổng thời gian lâu hơn nhịp cố định ngắn, BullMQ vẫn lập lịch cố định ổn định, và thời gian chờ không làm hàm xử lý trở nên idempotent.',
             points: 1,
           },
           {
-            question: 'A payment job that debited the card and then hit a network error was retried with attempts: 3, and the customer was charged 300.000đ instead of 100.000đ. What is the correct conclusion?|||Một job thanh toán trừ tiền thẻ rồi gặp lỗi mạng đã được thử lại với attempts: 3, và khách hàng bị trừ 300.000đ thay vì 100.000đ. Kết luận đúng là gì?',
+            question: 'A payment job that debited the card and then hit a network error was retried with attempts: 3, and the customer was charged 300,000đ instead of 100,000đ. What is the correct conclusion?|||Một job thanh toán trừ tiền thẻ rồi gặp lỗi mạng đã được thử lại với attempts: 3, và khách hàng bị trừ 300.000đ thay vì 100.000đ. Kết luận đúng là gì?',
             options: [
-              'Set attempts: 1 for anything involving money|||Hãy đặt attempts: 1 cho mọi thứ dính tới tiền',
-              'A queue guarantees AT-LEAST-ONCE delivery, never exactly-once. Exactly-once does not exist; what exists is idempotent handlers — for example a unique constraint on orderId that returns early on P2002|||Hàng đợi bảo đảm giao ÍT NHẤT MỘT LẦN, không bao giờ là đúng một lần. "Đúng một lần" không tồn tại; cái tồn tại là hàm xử lý idempotent — ví dụ một ràng buộc duy nhất trên orderId rồi thoát sớm khi gặp P2002',
-              'Wrap the handler in a database transaction so retries roll back|||Bọc hàm xử lý trong một transaction để các lần thử lại được cuộn ngược',
-              'Use a distributed lock so only one attempt can run at a time|||Dùng khoá phân tán để mỗi lúc chỉ một lần thử được chạy',
+              'Disable retries with attempts 1 so failed payment runs cannot charge again|||Đặt số lần thử bằng 1 cho job thanh toán để lỗi mạng không trừ tiền lặp',
+              'Queues guarantee at-least-once delivery, so payment handlers must be idempotent|||Hàng đợi bảo đảm giao ít nhất một lần, nên hàm xử lý bắt buộc phải idempotent',
+              'Wrap the handler in a database transaction so failed retries roll back|||Bọc hàm xử lý trong transaction cơ sở dữ liệu để các lần thử lại cuộn ngược',
+              'Use a distributed lock so concurrent retry attempts cannot overlap in time|||Dùng khoá phân tán để các lần thử lại không thể chạy chồng chéo lên nhau',
             ],
             correctIndex: 1,
+            explanation: 'Queues guarantee at-least-once delivery, not exactly-once. Retries, stalled-job recovery, or double clicks can run a handler more than once, so payment handlers must be idempotent—using a unique constraint on `orderId` (returning early on `P2002`/`23505`) or a payment provider\'s idempotency key. Setting `attempts: 1` still cannot prevent stalled-job re-runs or duplicate enqueues. A database transaction cannot roll back an external card charge already committed at the gateway. A distributed lock prevents overlap, not sequential retries from charging again.|||Hàng đợi bảo đảm giao ít nhất một lần chứ không phải đúng một lần. Thử lại, cứu job treo hay bấm đúp đều có thể chạy hàm nhiều lần, nên hàm thanh toán phải idempotent — ví dụ đặt khoá duy nhất trên `orderId` (thoát sớm khi gặp `P2002`/`23505`) hoặc dùng khoá idempotency của cổng thanh toán. Đặt `attempts: 1` vẫn không chặn được job treo chạy lại hay bấm trùng. Transaction cơ sở dữ liệu không cuộn ngược được giao dịch đã trừ thẻ ở cổng bên ngoài. Khoá phân tán chỉ chặn chạy đồng thời, không chặn lần thử kế tiếp trừ tiền lại.',
             points: 1,
           },
           {
             question: 'Calling queue.add() five times with the same jobId created only one waiting job, but adding it again later — after the first job had completed and been cleaned up — created a new one. What does this tell you about jobId?|||Gọi queue.add() năm lần với cùng một jobId chỉ tạo ra một job đang chờ, nhưng thêm lại lần nữa sau đó — khi job đầu đã hoàn tất và bị dọn đi — lại tạo ra một job mới. Điều đó nói lên gì về jobId?',
             options: [
-              'jobId is broken and should not be relied on at all|||jobId bị lỗi và không nên tin dùng chút nào',
-              'jobId deduplicates only against jobs that STILL EXIST in Redis — it is a cheap guard against double-submit in a short window, not a substitute for an idempotent handler. Use both|||jobId chỉ khử trùng lặp so với những job CÒN TỒN TẠI trong Redis — nó là lá chắn rẻ tiền chống bấm hai lần trong khoảng ngắn, không thay thế được hàm xử lý idempotent. Hãy dùng cả hai',
-              'jobId only works when removeOnComplete is disabled entirely|||jobId chỉ hoạt động khi tắt hẳn removeOnComplete',
-              'The second add succeeded because the jobId contained a hyphen instead of a colon|||Lần thêm thứ hai thành công vì jobId dùng dấu gạch ngang thay vì dấu hai chấm',
+              '`jobId` deduplication is unreliable and should not be used in production|||`jobId` khử trùng lặp không ổn định nên không nên dùng trong production',
+              '`jobId` deduplicates against jobs still in Redis and cannot replace idempotency|||`jobId` khử trùng theo các job còn trong Redis nên không thay được idempotent',
+              '`jobId` stops blocking duplicates once a job enters the completed set|||`jobId` ngừng chặn trùng ngay khi job vừa chuyển vào tập đã hoàn tất',
+              '`jobId` allowed the duplicate because it used a hyphen instead of a colon|||`jobId` cho thêm lần hai vì chuỗi mã dùng dấu gạch ngang thay vì hai chấm',
             ],
             correctIndex: 1,
+            explanation: '`jobId` checks for an existing job with that key in Redis, making it a cheap short-window guard against double-submits, not a replacement for an idempotent handler—use both. It works reliably for active, waiting, and retained completed jobs, so entering the completed set does not lift the guard until cleanup (such as `removeOnComplete`) deletes the record. Hyphens are actually recommended because BullMQ rejects colons in custom `jobId` values (`Custom Id cannot contain :`).|||`jobId` chỉ kiểm tra trùng với những job còn tồn tại trong Redis, nên nó là lá chắn rẻ chống bấm đúp trong khoảng ngắn chứ không thay thế được hàm xử lý idempotent — cần dùng cả hai. Cơ chế này hoạt động đáng tin và vẫn chặn khi job nằm trong tập completed; nó chỉ hết chặn sau khi việc dọn dẹp (như `removeOnComplete`) xoá bản ghi cũ. Dấu gạch ngang mới là cách viết đúng vì BullMQ cấm dấu hai chấm trong `jobId` (`Custom Id cannot contain :`).',
             points: 1,
           },
           {
-            question: 'Three separate processes each registered the same BullMQ job scheduler, and the job fired 5 times in 1,3 seconds — not 15. Why does this argue against in-process setInterval or node-cron?|||Ba tiến trình riêng biệt cùng đăng ký một job scheduler của BullMQ, và job nổ 5 lần trong 1,3 giây — không phải 15. Vì sao điều đó là lý lẽ chống lại setInterval hay node-cron chạy trong tiến trình?',
+            question: 'Three separate processes each registered the same BullMQ job scheduler, and the job fired 5 times in 1.3 seconds — not 15. Why does this argue against in-process setInterval or node-cron?|||Ba tiến trình riêng biệt cùng đăng ký một job scheduler của BullMQ, và job nổ 5 lần trong 1,3 giây — không phải 15. Vì sao điều đó là lý lẽ chống lại setInterval hay node-cron chạy trong tiến trình?',
             options: [
-              'Because BullMQ elects a leader process to own the schedule|||Vì BullMQ bầu ra một tiến trình chủ để sở hữu lịch chạy',
-              'Because the schedule is STATE in Redis, not a timer inside a process — whereas setInterval and in-process node-cron are timers per process, so three replicas means the nightly cleanup runs three times|||Vì lịch là TRẠNG THÁI nằm trong Redis, không phải một cái hẹn giờ trong tiến trình — trong khi setInterval và node-cron trong tiến trình là hẹn giờ của TỪNG tiến trình, nên ba bản sao nghĩa là lượt dọn dẹp ban đêm chạy ba lần',
-              'Because node-cron does not support timezones, unlike BullMQ|||Vì node-cron không hỗ trợ múi giờ, khác với BullMQ',
-              'Because Redis deduplicates identical jobs automatically regardless of scheduler|||Vì Redis tự khử trùng lặp các job giống nhau bất kể bộ lập lịch nào',
+              'Because BullMQ elects one leader process to hold and trigger the whole schedule|||Vì BullMQ bầu ra một tiến trình chủ để nắm giữ và kích hoạt toàn bộ lịch chạy',
+              'Because the schedule lives in Redis while in-process timers run per replica|||Vì lịch nằm chung trong Redis, còn hẹn giờ nội bộ nhân lên theo số bản sao',
+              'Because in-process cron libraries lack timezone support unlike BullMQ|||Vì các thư viện cron trong tiến trình không hỗ trợ múi giờ như BullMQ',
+              'Because Redis automatically deduplicates identical jobs from every scheduler|||Vì Redis tự động khử trùng lặp các job giống nhau từ nhiều bộ lập lịch riêng',
             ],
             correctIndex: 1,
+            explanation: 'BullMQ stores the schedule as shared state in Redis (`upsertJobScheduler` updates one schedule key), so three replicas share one schedule and fire 5 times total. In-process `setInterval` and `node-cron` keep independent timers per process, so three replicas run nightly jobs three times. BullMQ does not elect a leader process (any worker can pick up a fired job), `node-cron` does support timezones, and Redis does not deduplicate jobs automatically without explicit keys or scheduler state.|||BullMQ lưu lịch chạy như trạng thái dùng chung trong Redis (`upsertJobScheduler` cập nhật một lịch duy nhất), nên ba bản sao cùng chia sẻ một lịch và chỉ kích hoạt 5 lần. Ngược lại, `setInterval` và `node-cron` chạy trong tiến trình là đồng hồ riêng của từng tiến trình, nên ba bản sao sẽ chạy việc định kỳ ba lần. BullMQ không bầu tiến trình chủ (worker nào cũng nhận được job), `node-cron` vẫn hỗ trợ múi giờ, và Redis không tự khử trùng job nếu không có cơ chế khoá hay lịch dùng chung.',
             points: 1,
           },
           {
             question: 'A worker was SIGKILLed mid-job. The job sat in "active" with nobody working on it, then a new worker picked it up 2036ms later and completed it. What mechanism did that, and what does it imply?|||Một worker bị SIGKILL giữa lúc đang chạy job. Job nằm ở trạng thái "active" mà không ai làm, rồi một worker mới nhặt lại sau 2036ms và hoàn tất nó. Cơ chế nào làm việc đó, và nó hàm ý điều gì?',
             options: [
-              'BullMQ keeps a backup copy of every job and restores it on crash|||BullMQ giữ một bản sao lưu của mọi job và khôi phục khi có sự cố',
-              'A per-job distributed lock with a TTL that the worker renews while it runs — when nothing renews it, another worker reclaims the job. This is exactly why handlers must survive running twice|||Một khoá phân tán riêng cho từng job kèm TTL mà worker gia hạn trong lúc chạy — khi không còn ai gia hạn, một worker khác đòi lại job. Đây chính xác là lý do hàm xử lý phải sống sót khi bị chạy hai lần',
-              'Redis persistence replayed the job from the AOF log after the crash|||Cơ chế persistence của Redis phát lại job từ nhật ký AOF sau sự cố',
-              'The job was never actually started, so it simply stayed in the wait list|||Job thật ra chưa từng bắt đầu nên nó chỉ đơn giản nằm lại trong danh sách chờ',
+              'A backup copy restored the crashed job, so handlers can assume single execution|||Bản sao lưu khôi phục job khi worker sập, nên hàm xử lý xem như chạy một lần',
+              'A per-job lock TTL expired for reclaim, so handlers must tolerate re-runs|||Khoá TTL hết hạn để worker khác nhận lại, nên hàm phải chịu được chạy lặp',
+              'Redis AOF persistence replayed the job, so enabling disk logs keeps runs safe|||Nhật ký AOF của Redis phát lại job sau sự cố, nên bật ghi đĩa là đủ an toàn',
+              'The job remained unstarted in waiting, so reclaiming it avoids duplicate work|||Job thực chất chưa chạy mà còn ở hàng chờ, nên nhận lại không gây trùng việc',
             ],
             correctIndex: 1,
+            explanation: 'Each active job holds a per-job distributed lock with a TTL (`lockDuration`, default 30s) that the worker renews while running. After `SIGKILL`, renewals stop, the lock expires, and a stalled check (`stalledInterval`) moves the job back to `wait` for another worker. Because the killed worker may have finished side effects before acknowledging, handlers must be idempotent. BullMQ does not restore from crash backups, Redis AOF recovers Redis restarts rather than worker crashes, and the job was already running in `active`, not sitting in `wait`.|||Mỗi job đang chạy giữ một khoá phân tán có TTL (`lockDuration`, mặc định 30 giây) và worker tự gia hạn trong lúc làm. Khi bị `SIGKILL`, không còn ai gia hạn nên khoá hết hạn, rồi lượt kiểm tra `stalledInterval` đưa job về `wait` cho worker khác nhận. Vì worker chết có thể đã chạy xong tác vụ trước khi xác nhận, hàm xử lý phải idempotent. BullMQ không khôi phục từ bản sao lưu, AOF chỉ phục hồi khi Redis khởi động lại chứ không xử lý worker sập, và job lúc đó đã chạy ở trạng thái `active` chứ không nằm trong `wait`.',
             points: 1,
           },
           {
             question: 'With lockDuration 1s, a handler that awaited for 3 seconds completed normally, but a handler that burned 3 seconds in a while loop ran TWICE, emitted 2 stalled events and ended failed with "Missing lock for job 1. moveToFinished". What is the fix?|||Với lockDuration 1 giây, một hàm xử lý await 3 giây hoàn tất bình thường, nhưng một hàm xử lý đốt 3 giây trong vòng lặp while lại chạy HAI lần, phát ra 2 sự kiện stalled và kết thúc ở trạng thái failed kèm lỗi "Missing lock for job 1. moveToFinished". Cách sửa là gì?',
             options: [
-              'Increase lockDuration until it exceeds the longest job|||Tăng lockDuration lên cho tới khi nó vượt job dài nhất',
-              'Get the CPU work off the event loop — a sandboxed processor, worker_threads, or a separate process. Blocking prevents the lock-renewal timer from running, so the job is declared stalled and re-run|||Đưa việc tốn CPU ra khỏi event loop — sandboxed processor, worker_threads, hoặc một tiến trình riêng. Chặn event loop khiến timer gia hạn khoá không chạy được, nên job bị tuyên là treo và chạy lại',
-              'Set attempts: 1 so the job cannot be retried after stalling|||Đặt attempts: 1 để job không thể bị thử lại sau khi treo',
-              'Disable the stalled check by setting stalledInterval to 0|||Tắt cơ chế kiểm tra job treo bằng cách đặt stalledInterval bằng 0',
+              'Lower `lockDuration` so BullMQ renews job locks more often on the event loop|||Giảm `lockDuration` để BullMQ gia hạn khoá job thường xuyên hơn trên event loop',
+              'Move CPU work off the event loop to `worker_threads` or a separate process|||Đưa việc nặng CPU khỏi event loop sang `worker_threads` hoặc tiến trình riêng',
+              'Set `attempts` to 1 so BullMQ does not re-run a job after it is stalled|||Đặt `attempts` bằng 1 để BullMQ không chạy lại job đó sau khi nó bị treo',
+              'Set `stalledInterval` to 0 to disable stalled-job checks on the BullMQ worker|||Đặt `stalledInterval` bằng 0 để tắt kiểm tra job bị treo cho worker của BullMQ',
             ],
             correctIndex: 1,
+            explanation: 'The lock-renewal timer runs on the event loop, so `await` allows renewal while a `while` loop blocks it until the lock expires, causing stalled re-runs and `Missing lock for job 1. moveToFinished`. Offload CPU work to a sandboxed processor, `worker_threads`, or a separate process. Lowering `lockDuration` makes locks expire sooner while the loop still blocks renewal, and `attempts` controls failure retries rather than stalled re-runs (`maxStalledCount` does). BullMQ rejects `stalledInterval: 0` with an error (must be > 0); disabling checks needs `skipStalledCheck: true`, yet locks still expire and crashed jobs stay stuck.|||Timer gia hạn khoá chạy trên event loop nên `await` vẫn cho gia hạn, còn vòng lặp `while` chặn event loop khiến khoá hết hạn, gây chạy lại do treo và lỗi `Missing lock for job 1. moveToFinished`. Hãy chuyển việc nặng CPU sang sandboxed processor, `worker_threads` hoặc tiến trình riêng. Giảm `lockDuration` khiến khoá hết hạn sớm hơn khi vòng lặp vẫn chặn gia hạn, còn `attempts` chỉnh số lần thử lại khi lỗi chứ không kiểm soát job treo (đó là `maxStalledCount`). BullMQ báo lỗi với `stalledInterval: 0` (phải > 0); tắt kiểm tra treo cần `skipStalledCheck: true`, nhưng khoá vẫn hết hạn và job của worker sập sẽ bị kẹt.',
             points: 1,
           },
           {
             question: 'On SIGTERM, a worker with a shutdown handler exited after 1296ms having finished its job; one without exited after 5ms leaving the job in "active". Since the stalled mechanism eventually rescues it anyway, why does the handler matter?|||Khi nhận SIGTERM, worker có xử lý tắt êm thoát sau 1296ms và đã làm xong job; worker không có thì thoát sau 5ms, để lại job ở trạng thái "active". Vì cơ chế job treo đằng nào cũng cứu nó, vậy việc xử lý tín hiệu quan trọng ở chỗ nào?',
             options: [
-              'It does not matter much; the stalled mechanism makes it equivalent|||Không quan trọng lắm; cơ chế job treo khiến hai cách tương đương nhau',
-              '"Eventually" is up to lockDuration + stalledInterval away (about a minute with the defaults), during which the work has silently not happened — and then it runs a SECOND time, on every single deploy|||"Rồi sẽ" có thể là tận lockDuration + stalledInterval sau đó (khoảng một phút với mặc định), trong suốt quãng ấy công việc đã âm thầm KHÔNG diễn ra — rồi nó chạy thêm LẦN THỨ HAI, và điều đó lặp lại ở mỗi lần deploy',
-              'Without a handler the job data is deleted from Redis immediately|||Nếu không xử lý thì dữ liệu job bị xoá khỏi Redis ngay lập tức',
-              'The handler is needed only when running more than one worker process|||Việc xử lý tín hiệu chỉ cần khi chạy nhiều hơn một tiến trình worker',
+              'It barely matters because stalled recovery yields an equivalent result|||Không khác biệt đáng kể vì cơ chế cứu job treo cho kết quả tương đương',
+              'Stalled recovery can delay work for a minute and re-run it on each deploy|||Cơ chế job treo có thể trễ cả phút rồi chạy lại job đó sau mỗi lần deploy',
+              'Without a shutdown handler, Redis deletes the active job payload right away|||Nếu không có hàm xử lý tắt êm, dữ liệu job đang chạy bị xoá ngay khỏi Redis',
+              'Graceful shutdown applies to multi-worker setups rather than one worker|||Hàm xử lý tắt êm cần cho cụm nhiều worker thay vì khi chạy một worker',
             ],
             correctIndex: 1,
+            explanation: 'Stalled recovery takes up to `lockDuration` + `stalledInterval` (about 60 seconds with defaults), leaving work silently stalled and then executing the job a second time on every deploy. Calling `worker.close()` on `SIGTERM` finishes the in-flight job cleanly and stops taking new ones (paired with a sufficient `stop_grace_period`). The two approaches are therefore not equivalent, Redis does not delete active job data on abrupt exit, and even a single worker benefits on every restart or deploy.|||Cơ chế cứu job treo phải chờ tới `lockDuration` + `stalledInterval` (khoảng 60 giây với mặc định), khiến công việc âm thầm bị đình trệ rồi còn chạy lại lần hai ở mỗi lần deploy. Gọi `worker.close()` khi nhận `SIGTERM` giúp làm nốt job đang chạy và ngừng nhận việc mới (kết hợp `stop_grace_period` đủ dài). Vì vậy hai cách không tương đương, Redis không hề xoá dữ liệu job khi tiến trình thoát đột ngột, và ngay cả khi chạy một worker duy nhất vẫn cần tắt êm mỗi lần deploy.',
             points: 1,
           },
           {
-            question: '3000 completed jobs with no retention setting kept 3000 records and 3,94MB of Redis; with removeOnComplete: 100 they kept 100 records and 0,49MB. Combined with lesson 12.6, what configuration must a queue Redis have?|||3000 job hoàn tất mà không đặt thời hạn lưu giữ lại 3000 bản ghi và 3,94MB Redis; với removeOnComplete: 100 thì chỉ giữ 100 bản ghi và 0,49MB. Kết hợp với bài 12.6, một Redis dùng cho hàng đợi bắt buộc phải cấu hình thế nào?',
+            question: '3000 completed jobs with no retention setting kept 3000 records and 3.94MB of Redis; with removeOnComplete: 100 they kept 100 records and 0.49MB. Combined with lesson 12.6, what configuration must a queue Redis have?|||3000 job hoàn tất mà không đặt thời hạn lưu giữ lại 3000 bản ghi và 3,94MB Redis; với removeOnComplete: 100 thì chỉ giữ 100 bản ghi và 0,49MB. Kết hợp với bài 12.6, một Redis dùng cho hàng đợi bắt buộc phải cấu hình thế nào?',
             options: [
-              'allkeys-lru, so Redis can free space automatically when the queue grows|||allkeys-lru, để Redis tự giải phóng chỗ khi hàng đợi phình ra',
-              'noeviction plus explicit removeOnComplete/removeOnFail — eviction would silently delete jobs, and no retention setting fills memory until writes are rejected with OOM|||noeviction cộng với removeOnComplete/removeOnFail đặt tường minh — trục xuất sẽ âm thầm xoá mất job, còn không đặt thời hạn lưu thì bộ nhớ đầy tới lúc mọi lệnh ghi bị từ chối bằng lỗi OOM',
-              'volatile-lru, since every job already carries a TTL|||volatile-lru, vì mọi job vốn đã mang sẵn một TTL',
-              'Any policy works as long as maxmemory is set high enough|||Chính sách nào cũng được miễn là maxmemory đặt đủ cao',
+              '`allkeys-lru` instead of `removeOnComplete` so Redis frees older keys itself|||`allkeys-lru` thay cho `removeOnComplete` để Redis tự giải phóng khoá cũ',
+              '`noeviction` together with explicit `removeOnComplete` and `removeOnFail`|||`noeviction` cùng `removeOnComplete` và `removeOnFail` đặt tường minh',
+              '`volatile-lru` because every BullMQ job carries an expiration TTL key|||`volatile-lru` vì mọi job trong BullMQ đều mang sẵn một TTL hết hạn',
+              'Any eviction policy works as long as `maxmemory` is set high enough|||Chính sách trục xuất nào cũng ổn miễn là `maxmemory` được đặt đủ cao',
             ],
             correctIndex: 1,
+            explanation: 'A queue Redis must use `maxmemory-policy noeviction` alongside explicit `removeOnComplete` and `removeOnFail` retention limits. Under `allkeys-lru`, Redis silently evicts queued jobs and even the job ID counter without throwing errors. `volatile-lru` does not help because completed jobs are retained without a TTL by default. Relying on a large `maxmemory` with an eviction policy only delays silent job loss, while `noeviction` without cleanup eventually fills RAM until writes fail with OOM.|||Redis cho hàng đợi bắt buộc đặt `maxmemory-policy noeviction` kèm giới hạn lưu trữ `removeOnComplete` và `removeOnFail` tường minh. Với `allkeys-lru`, Redis sẽ âm thầm trục xuất cả job lẫn bộ đếm ID mà không báo lỗi. `volatile-lru` không có tác dụng vì job hoàn tất mặc định được giữ lại mà không có TTL. Chỉ tăng `maxmemory` với chính sách trục xuất chỉ trì hoãn việc mất job âm thầm, còn đặt `noeviction` mà không dọn dẹp thì bộ nhớ sẽ đầy tới lúc Redis từ chối ghi bằng lỗi OOM.',
             points: 1,
           },
         ],

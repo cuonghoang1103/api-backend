@@ -21,7 +21,7 @@ const VER = {
   'os-11-1': 'v3', // 29/10: 001 của v1 (và v2 — bị dò khi kiểm) bị Cloudflare giữ 404 ⇒ đẩy lại sang v3. ĐỪNG curl ảnh trước khi đẩy.
 };
 const pad = (n) => String(n).padStart(3, '0');
-const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&(?!(?:[a-z][a-z0-9]*|#x?[0-9a-f]+);)/gi, '&amp;').replace(/"/g, '&quot;');
 export const img = (deck, n) => `${CDN_ROOT}/${VER[deck] || 'v1'}/${deck}/${pad(n)}.webp`;
 const code = (deck) => deck.toUpperCase().replace(/^OS-0?(\d+)-([A-Z0-9]+)$/, 'OS $1.$2').replace(/^OS-LAB-(\d+)$/, 'OS LAB $1');
 

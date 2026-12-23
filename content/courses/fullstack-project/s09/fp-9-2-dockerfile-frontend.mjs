@@ -7,7 +7,7 @@
  * sau 147 ms, thiếu Upgrade/Connection ⇒ kẹt polling, KHÔNG báo lỗi.
  * Nguồn: Vite "Env Variables and Modes" (GET 200 25/11/2026).
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const DOCKERFILE = `# syntax=docker/dockerfile:1
 # Ảnh web ChiaSe (bài 9.2): Vite dựng ra tệp tĩnh ⇒ Nginx phục vụ + chuyển tiếp /api, /socket.io (một origin như lúc dev).
@@ -181,16 +181,16 @@ sau 3 s: polling`;
 
 
 const NGUON = [
-  nguon('⚡', 'Vite — Env Variables and Modes (mục "Protecting secrets")', 'vite.dev', 'https://vite.dev/guide/env-and-mode'),
-  nguon('🌐', 'nginx — location (thứ tự chọn: =, ^~, regex, tiền tố)', 'nginx.org', 'https://nginx.org/en/docs/http/ngx_http_core_module.html#location'),
+  nguon('⚡', 'Vite — Env Variables and Modes (the "Protecting secrets" section)|||Vite — Env Variables and Modes (mục "Protecting secrets")', 'vite.dev', 'https://vite.dev/guide/env-and-mode'),
+  nguon('🌐', 'nginx — location (selection order: =, ^~, regex, prefix)|||nginx — location (thứ tự chọn: =, ^~, regex, tiền tố)', 'nginx.org', 'https://nginx.org/en/docs/http/ngx_http_core_module.html#location'),
 ].join('\n');
 
 const THE = [
-  lienKet({ khoa: 'nginx', bai: 'nginx-3-5-websocket', title: 'Nginx 3.5 — WebSocket: cú nâng cấp mà Nginx CỐ Ý gỡ đi', sub: 'Vì sao Upgrade/Connection phải ghi tay.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nginx', bai: 'nginx-4-5-khoi-tinh-production', title: 'Nginx 4.5 — Một khối tĩnh cho production', sub: 'Cache, nén, ETag cho tệp có băm trong tên.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nginx', bai: 'nginx-3-1-proxy-pass', title: 'Nginx 3.1 — proxy_pass và dấu gạch chéo', sub: 'Dấu "/" cuối proxy_pass viết lại đường dẫn.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'docker', bai: 'dk-10-4-frontend', title: 'Docker 10.4 — Frontend trong container', sub: 'Cùng bài toán với Next.js (có máy chủ Node).', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'docker', bai: 'dk-10-5-nginx-lap-rap', title: 'Docker 10.5 — nginx đứng trước, và cả cái file', sub: 'Nginx trong compose, ráp cả stack.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nginx', bai: 'nginx-3-5-websocket', title: 'Nginx 3.5 — WebSocket: the upgrade Nginx removes on purpose|||Nginx 3.5 — WebSocket: cú nâng cấp mà Nginx CỐ Ý gỡ đi', sub: 'Why Upgrade/Connection must be written by hand.|||Vì sao Upgrade/Connection phải ghi tay.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nginx', bai: 'nginx-4-5-khoi-tinh-production', title: 'Nginx 4.5 — A production static block, assembled and measured|||Nginx 4.5 — Một khối tĩnh cho production', sub: 'Caching, compression and ETag for files with a hash in their name.|||Cache, nén, ETag cho tệp có băm trong tên.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nginx', bai: 'nginx-3-1-proxy-pass', title: 'Nginx 3.1 — proxy_pass, and the slash that rewrites the path|||Nginx 3.1 — proxy_pass và dấu gạch chéo', sub: 'The trailing "/" of proxy_pass rewrites the path.|||Dấu "/" cuối proxy_pass viết lại đường dẫn.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-10-4-frontend', title: 'Docker 10.4 — The frontend in a container|||Docker 10.4 — Frontend trong container', sub: 'The same problem with Next.js (which has a Node server).|||Cùng bài toán với Next.js (có máy chủ Node).', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-10-5-nginx-lap-rap', title: 'Docker 10.5 — nginx in front, and the whole file|||Docker 10.5 — nginx đứng trước, và cả cái file', sub: 'Nginx in compose, assembling the whole stack.|||Nginx trong compose, ráp cả stack.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const MERMAID = `flowchart LR
@@ -302,8 +302,8 @@ ${spring(true, 'In the SWP391 setup (React + Spring Boot) the frontend image is 
 <li>Without Upgrade/Connection, Socket.IO silently stays on polling.</li>
 <li>The bundle is public: no secrets in VITE_*.</li>
 </ul>
-${NGUON}
-${THE}
+${ve(NGUON, 'en')}
+${ve(THE, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -401,8 +401,8 @@ ${spring(false, 'Ở bộ SWP391 (React + Spring Boot), ảnh frontend y hệt: 
 <li>Thiếu Upgrade/Connection, Socket.IO âm thầm ở lại polling.</li>
 <li>Gói JS là công khai: không có bí mật trong VITE_*.</li>
 </ul>
-${NGUON}
-${THE}
+${ve(NGUON, 'vi')}
+${ve(THE, 'vi')}
 </div>
 `,
 };

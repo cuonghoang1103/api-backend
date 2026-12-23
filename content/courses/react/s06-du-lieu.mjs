@@ -382,35 +382,35 @@ const L0 = {
 <p>Slide 3–8 thuộc Bài 6.1 (state server, MSW, <code>res.ok</code>, cuộc đua đo trong Chromium, <code>AbortController</code>, những gì một <code>useFetch</code> tự viết vẫn thiếu), 9–14 thuộc 6.2 (<code>useQuery</code>, query key, <code>staleTime</code> và <code>gcTime</code>, <code>status</code> và <code>fetchStatus</code>, gộp request trùng, DevTools), 15–19 thuộc 6.3 (<code>useMutation</code>, invalidate, vì sao lỗi 409 cũng phải làm mới, huỷ lịch lạc quan có hoàn tác, màn hình nháy ngược khi thiếu <code>cancelQueries</code>), 20–25 thuộc 6.4 (skeleton, lỗi khác rỗng, thử lại đo thật, giữ dữ liệu cũ, ranh giới lỗi, thông báo nổi). Sau đó là app hoàn chỉnh, sai lầm hay gặp, bảng tra nhanh và danh sách "tự gõ tiếp dự án". Mọi con số và ảnh chụp là THẬT: đo ngày 25/09/2026 bằng React 19.3.0, TanStack Query 5.103.2, MSW 2.15.0, Vitest 5.0.1 và một Chromium thật do Playwright điều khiển.</p>
 </div>
 ${gallery('rx-06', [
-  [1, 'Bìa — Chương 6: Lấy dữ liệu'],
-  [2, 'Bản đồ chương'],
-  [3, 'State client và state server'],
-  [4, 'MSW trả lời thay máy chủ — trình duyệt và Node'],
-  [5, 'fetch không ném lỗi với 404: tự kiểm res.ok'],
-  [6, 'Cuộc đua đo trong Chromium: 18/30 lần sai người'],
-  [7, 'Dòng thời gian cuộc đua: câu trả lời về sau cùng thắng'],
-  [8, 'useFetch tự viết vẫn thiếu năm thứ · StrictMode'],
-  [9, 'useQuery: một key, một hàm tải'],
-  [10, 'Query key là địa chỉ trong cache'],
-  [11, 'Vòng đời một mục cache: tươi, cũ, xoá'],
-  [12, 'status và fetchStatus'],
-  [13, 'Gộp request trùng, staleTime, focus, gcTime — đo thật'],
-  [14, 'DevTools của TanStack Query — ảnh chụp thật'],
-  [15, 'Luồng một mutation và invalidate'],
-  [16, '409 nghĩa là lưới giờ đã cũ — onSettled'],
-  [17, 'Mutation không gộp trùng · mutate và mutateAsync'],
-  [18, 'Cập nhật lạc quan: onMutate, onError, onSettled'],
-  [19, 'Thiếu cancelQueries: màn hình nháy ngược'],
-  [20, 'Skeleton đúng hình — ảnh chụp thật'],
-  [21, 'Lỗi và rỗng — hai ảnh chụp thật'],
-  [22, 'Thử lại 3 lần: 1 s, 2 s, 4 s'],
-  [23, 'Làm mới lỗi thì giữ dữ liệu · keepPreviousData'],
-  [24, 'Ranh giới lỗi'],
-  [25, 'Thông báo nổi cho lỗi của mutation'],
-  [26, 'Sai lầm hay gặp ở Chương 6'],
-  [27, 'Bảng tra nhanh Chương 6'],
-  [28, 'Kết quả chương'],
-  [29, 'Tự gõ tiếp dự án'],
+  [1, ['Cover — Chapter 6: Fetching data', 'Bìa — Chương 6: Lấy dữ liệu']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Client state and server state', 'State client và state server']],
+  [4, ['MSW answers instead of the server, in the browser and in Node', 'MSW trả lời thay máy chủ — trình duyệt và Node']],
+  [5, ['fetch does not throw on a 404: check res.ok yourself', 'fetch không ném lỗi với 404: tự kiểm res.ok']],
+  [6, ['The race measured in Chromium: 18/30 times the wrong person', 'Cuộc đua đo trong Chromium: 18/30 lần sai người']],
+  [7, ['The race on a timeline: the answer that arrives last wins', 'Dòng thời gian cuộc đua: câu trả lời về sau cùng thắng']],
+  [8, ['A hand-written useFetch still lacks five things · StrictMode', 'useFetch tự viết vẫn thiếu năm thứ · StrictMode']],
+  [9, ['useQuery: one key, one fetching function', 'useQuery: một key, một hàm tải']],
+  [10, ['The query key is the address in the cache', 'Query key là địa chỉ trong cache']],
+  [11, ['The life of a cache entry: fresh, stale, deleted', 'Vòng đời một mục cache: tươi, cũ, xoá']],
+  [12, ['status and fetchStatus', 'status và fetchStatus']],
+  [13, ['Merging duplicate requests, staleTime, focus, gcTime (measured)', 'Gộp request trùng, staleTime, focus, gcTime — đo thật']],
+  [14, ['TanStack Query DevTools: a real screenshot', 'DevTools của TanStack Query — ảnh chụp thật']],
+  [15, ['The flow of a mutation, and invalidate', 'Luồng một mutation và invalidate']],
+  [16, ['409 means the time grid is out of date: onSettled', '409 nghĩa là lưới giờ đã cũ — onSettled']],
+  [17, ['Mutations are not deduplicated · mutate and mutateAsync', 'Mutation không gộp trùng · mutate và mutateAsync']],
+  [18, ['Optimistic updates: onMutate, onError, onSettled', 'Cập nhật lạc quan: onMutate, onError, onSettled']],
+  [19, ['Without cancelQueries the screen flickers back', 'Thiếu cancelQueries: màn hình nháy ngược']],
+  [20, ['A skeleton with the right shape: a real screenshot', 'Skeleton đúng hình — ảnh chụp thật']],
+  [21, ['Error and empty: two real screenshots', 'Lỗi và rỗng — hai ảnh chụp thật']],
+  [22, ['Retry 3 times: 1 s, 2 s, 4 s', 'Thử lại 3 lần: 1 s, 2 s, 4 s']],
+  [23, ['A failed refresh keeps the data · keepPreviousData', 'Làm mới lỗi thì giữ dữ liệu · keepPreviousData']],
+  [24, ['Error boundaries', 'Ranh giới lỗi']],
+  [25, ['Toasts for mutation errors', 'Thông báo nổi cho lỗi của mutation']],
+  [26, ['Common mistakes in Chapter 6', 'Sai lầm hay gặp ở Chương 6']],
+  [27, ['Quick reference: Chapter 6', 'Bảng tra nhanh Chương 6']],
+  [28, ['The result of the chapter', 'Kết quả chương']],
+  [29, ['Type the project further', 'Tự gõ tiếp dự án']],
 ])}
 `,
 };
@@ -431,7 +431,7 @@ const L1 = {
 <p>Starting point: the project after Chapter 5 (store, URL filters, four-step booking flow; 19 test files, 72 tests green). Nothing in this lesson touches the production components yet — Lesson 6.2 does that. Here you build the API and learn precisely what goes wrong without a data library, so that you can explain it in an interview and recognise it in an old codebase.</p>
 
 <h3>Server data is not your state — you only hold a snapshot</h3>
-${S6(3, 'State client và state server')}
+${S6(3, 'Client state and server state')}
 <p>Chapters 2–5 were about <strong>client state</strong>: which step of the booking flow you are on, which chip is selected, which doctors are favourites. Only this browser knows it, and your code is its owner. When you call <code>setBuoc(2)</code>, the step <em>is</em> 2.</p>
 <p>The list of doctors, the free time slots and the appointments are <strong>server state</strong>. The server owns them. What your component holds is a copy taken at some moment — and three things are true of every such copy:</p>
 <ul>
@@ -452,7 +452,7 @@ ${S6(3, 'State client và state server')}
 <div class="callout"><p><strong>JS quick reminder — Promise and async/await.</strong> <code>fetch(url)</code> does not return data; it returns a <em>Promise</em> — an object that will hold the result later. <code>await</code> (allowed inside an <code>async</code> function) pauses <em>that function</em> until the Promise settles and gives you the value; the rest of the page keeps running. If the Promise fails, <code>await</code> throws, so you catch it with <code>try/catch</code>. <code>.then(fn)</code> is the older way to say the same thing.</p></div>
 
 <h3>A fake API the app cannot tell apart from a real one: MSW</h3>
-${S6(4, 'MSW trả lời thay máy chủ — trình duyệt và Node')}
+${S6(4, 'MSW answers instead of the server, in the browser and in Node')}
 <p>Chapter 3 faked the server with a function that waited 800 ms (<code>guiYeuCauDatLich</code>). That was fine for one form, but the component called that function directly — it was not making a network request, so nothing about loading, errors, caching or cancelling was real. <strong>MSW (Mock Service Worker)</strong> fakes the API at the <em>network</em> level instead: your code calls <code>fetch('/api/bac-si')</code> exactly as it will in production, and MSW answers.</p>
 <ul>
 <li>In the <strong>browser</strong> it installs a Service Worker (a script the browser runs between the page and the network) that forwards each request to your handlers.</li>
@@ -478,7 +478,7 @@ ${pre('ts', SN.setupMsw)}
 ${SD.mswEn}
 
 <h3>fetch has two steps — and it does not throw on 404</h3>
-${S6(5, 'fetch không ném lỗi với 404: tự kiểm res.ok')}
+${S6(5, 'fetch does not throw on a 404: check res.ok yourself')}
 <p><code>fetch</code> resolves as soon as the server sends <em>headers</em>. The body comes later, through a second Promise: <code>res.json()</code>. And — the part that bites everyone once — <code>fetch</code> only rejects when the request could not be made at all (no network, DNS failure, blocked by CORS). A 404 or a 500 is, for <code>fetch</code>, a perfectly successful conversation: you get a <code>Response</code> with <code>ok: false</code>.</p>
 ${out(OUT.fetch404)}
 <p>So every app has one small function that turns "HTTP said no" into a thrown error, and every API call goes through it:</p>
@@ -493,11 +493,11 @@ ${pre('tsx', SN.bai1)}
 <p>The first component, <code>HoSoNgayThat</code>, looks fine and works on a fast Wi-Fi. The other two are the two standard fixes. Before reading them, watch the first one fail.</p>
 
 <h3>The race, measured in a real Chromium</h3>
-${S6(6, 'Cuộc đua đo trong Chromium: 18/30 lần sai người')}
+${S6(6, 'The race measured in Chromium: 18/30 times the wrong person')}
 <p>An example page puts four versions side by side, all showing the doctor with the same <code>id</code>: ① the first component, ② with an ignore flag, ③ with <code>AbortController</code>, ④ with <code>useQuery</code> from Lesson 6.2. The page is opened with <code>?tre=ngau-nhien</code>, so each answer takes a random 100–1500 ms — like a mobile network. A Playwright script clicks three doctors 60 ms apart, like a receptionist scrolling through the list, waits until every answer has arrived, and compares each box with the doctor actually selected. Thirty rounds:</p>
 ${out(OUT.duaChromium)}
 <p>Eighteen times out of thirty the first version showed a doctor the user was no longer looking at — with no error, no warning, nothing in the console. On the office Wi-Fi, where answers arrive quickly and in order, nobody can reproduce it. That is what makes it a classic bug report: "sometimes the profile shows the previous person".</p>
-${S6(7, 'Dòng thời gian cuộc đua: câu trả lời về sau cùng thắng')}
+${S6(7, 'The race on a timeline: the answer that arrives last wins')}
 <p>The mechanism is on the timeline. Opening <code>bs-1</code> starts a slow request (900 ms). 50 ms later the user switches to <code>bs-2</code>, whose request is fast (100 ms). The fast answer arrives first and the screen correctly shows Trần Thu Hà. Then the slow answer for <code>bs-1</code> arrives — and its <code>.then</code> still calls <code>setBacSi</code>, because nothing told it that it no longer matters. <strong>Whichever answer arrives last wins, even if it answers an old question.</strong> The test reproduces exactly that timeline with fixed delays (<code>server.use(…)</code> replaces the doctor handler for one test: <code>bs-1</code> waits 900 ms, everything else 100 ms), so it gives the same result every run:</p>
 ${out(OUT.duaTest)}
 
@@ -518,7 +518,7 @@ ${out(OUT.strict)}
 ${SD.strictEn}
 
 <h3>Doing it properly by hand: a useFetch hook — and what it still lacks</h3>
-${S6(8, 'useFetch tự viết vẫn thiếu năm thứ · StrictMode')}
+${S6(8, 'A hand-written useFetch still lacks five things · StrictMode')}
 <p>Chapter 4 taught you to move repeated effect logic into a custom hook. Here is a careful one: three mutually exclusive states in a tagged union (Lesson 2.4), reset to "loading" during render when the URL changes (Lesson 4.2), abort on cleanup, HTTP errors through <code>goiApi</code>:</p>
 ${pre('ts', SN.useFetch)}
 ${out(OUT.useFetch)}
@@ -796,7 +796,7 @@ ${out(OUT.noClient)}
 <p>The client's defaults (retry rules, a global error toast) come from <code>taoQueryClient()</code> in <code>src/query-client.ts</code>, which Lesson 6.4 builds.</p>
 
 <h3>useQuery: a key and a function</h3>
-${S6(9, 'useQuery: một key, một hàm tải')}
+${S6(9, 'useQuery: one key, one fetching function')}
 <p>Every query in the app lives in its own small hook, so components ask for data by meaning (<code>useBacSi()</code>), not by URL:</p>
 ${pre('ts', SN.useBacSi)}
 ${pre('ts', SN.api)}
@@ -814,7 +814,7 @@ ${out('[useQuery] t≈1200ms: "Hồ sơ: BS. Trần Thu Hà" · request: bs-1,bs
 <div class="callout"><p><strong>JS quick reminder — <code>as const</code> and <code>60_000</code>.</strong> <code>['bac-si'] as const</code> tells TypeScript "this exact, read-only array", so the key's type is <code>readonly ['bac-si']</code> rather than <code>string[]</code> — typos become type errors. <code>60_000</code> is just <code>60000</code>; the underscore is a digit separator for readability.</p></div>
 
 <h3>A query key is an address in the cache — from general to specific</h3>
-${S6(10, 'Query key là địa chỉ trong cache')}
+${S6(10, 'The query key is the address in the cache')}
 <p>Keys are arrays, and TanStack compares them <em>by prefix</em> when you invalidate. The clinic app arranges them like folders: everything about doctors starts with <code>'bac-si'</code>, a single doctor adds the id, their time slots add <code>'khung-gio'</code> and the date:</p>
 ${pre('ts', SN.khoa)}
 ${out(LOC(OUT.cacheLog, (d) => d.startsWith('$') || d.startsWith('[invalidate')))}
@@ -825,7 +825,7 @@ ${out(OUT.keyThieu)}
 <div class="pitfall co-tieu-de"><p><strong>Trap — every doctor shows the first doctor's time slots.</strong> A time-slot query written as <code>queryKey: ['khung-gio']</code> with <code>bacSiId</code> used only inside <code>queryFn</code>. The first doctor loads correctly. Switch to another doctor: the key did not change, so there is nothing to fetch — the measured test above still shows <code>bs-1</code>'s slots while viewing <code>bs-2</code>, with a single request in the log. The fix is the key <code>['bac-si', bacSiId, 'khung-gio', ngay]</code>. Keeping every key in one file (<code>api/khoa.ts</code>, a "query key factory") makes this mistake visible in review.</p></div>
 
 <h3>Fresh, stale, unused, gone: staleTime and gcTime</h3>
-${S6(11, 'Vòng đời một mục cache: tươi, cũ, xoá')}
+${S6(11, 'The life of a cache entry: fresh, stale, deleted')}
 <p>Each cache entry moves through a life cycle, and two numbers control it:</p>
 <ul>
 <li><strong><code>staleTime</code> — how long the data counts as fresh.</strong> Default: <code>0</code>, i.e. stale the moment it arrives. Fresh data is served from the cache without any request. Stale data is <em>still shown immediately</em>, but TanStack also refetches it in the background when a new component mounts with that key, when the window regains focus, or when the network reconnects (the official "important defaults" page).</li>
@@ -846,7 +846,7 @@ ${SD.vongDoiEn}
 </table>
 
 <h3>status says "do I have data?", fetchStatus says "am I on the network?"</h3>
-${S6(12, 'status và fetchStatus')}
+${S6(12, 'status and fetchStatus')}
 <p>A query has two separate states, and mixing them up is the source of most flickering spinners:</p>
 ${out(OUT.statusLog)}
 <ul>
@@ -860,14 +860,14 @@ ${pre('ts', SN.useKhungGio)}
 <div class="callout"><p><strong>JS quick reminder — the <code>!</code> after <code>bacSiId</code>.</strong> <code>bacSiId!</code> is TypeScript's <em>non-null assertion</em>: "trust me, this is not <code>null</code> here". It is safe only because <code>enabled</code> guarantees the function never runs while <code>bacSiId</code> is <code>null</code>. Use it sparingly: unlike <code>?.</code> it checks nothing at runtime.</p></div>
 
 <h3>Three components, one request</h3>
-${S6(13, 'Gộp request trùng, staleTime, focus, gcTime — đo thật')}
+${S6(13, 'Merging duplicate requests, staleTime, focus, gcTime (measured)')}
 <p>After this lesson, three places in the app need the doctors: the doctor area, step 1 of the booking flow and the appointments list (for names). They all call <code>useBacSi()</code>. Measured:</p>
 ${out(LOC(OUT.cacheLog, (d) => d.startsWith('[gộp')))}
 <p>This is <em>deduplication</em>: while a request for a key is in flight, every other component asking for that key joins it. It is also why the header's appointment counter and the "My appointments" list can both call <code>useLichHen()</code> without doubling traffic. Chapter 5 made the appointment list a Zustand store; now it is server data, so it moved to the cache, and the store keeps only favourites (a client preference). Two copies of the same server data — one in a store, one in the cache — is how you get "this screen says 2, that one says 3".</p>
 ${SD.gopEn}
 
 <h3>DevTools: look at the cache instead of guessing</h3>
-${S6(14, 'DevTools của TanStack Query — ảnh chụp thật')}
+${S6(14, 'TanStack Query DevTools: a real screenshot')}
 ${out(OUT.devtoolsInstall)}
 <p><code>&lt;ReactQueryDevtools initialIsOpen={false} /&gt;</code> inside the provider (see <code>main.tsx</code> above) adds a floating button in development; it renders nothing in a production build (the package checks <code>process.env.NODE_ENV</code>). The screenshot was taken after booking one appointment: four entries, the number on the left is how many components are watching each, green is fresh, yellow is stale (<code>["lich-hen"]</code>, <code>staleTime</code> 0), and the <em>disabled</em> entry is the booking flow's time-slot query before a doctor was chosen — a disabled query still has a cache entry. When a screen shows something unexpected, open this first: is the key what you think it is? Is the data stale? Is it fetching?</p>
 
@@ -1127,7 +1127,7 @@ const L3 = {
 <p class="lead">Reading is half of an app. The clinic's patients book appointments and cancel them — they <em>write</em> to the server. A write has its own states (sending, failed, done), it is never deduplicated, and after it succeeds some of your cached reads are wrong. This lesson turns booking into a mutation, makes the cache refresh the right things afterwards, then makes cancelling feel instant with an optimistic update — and measures what happens when one line is missing.</p>
 
 <h3>Reading is a query, writing is a mutation</h3>
-${S6(15, 'Luồng một mutation và invalidate')}
+${S6(15, 'The flow of a mutation, and invalidate')}
 <p>The fake API from Lesson 6.1 accepts a booking and marks the slot as taken — or refuses with 409 if it already was:</p>
 ${pre('ts', SN.handlersPost)}
 <p>On the client, a write is <code>useMutation</code>. Unlike <code>useQuery</code> it does not run by itself; it gives you a <code>mutate</code> function to call when the user acts:</p>
@@ -1150,13 +1150,13 @@ ${pre('tsx', SN.luongBuoc4)}
 <p><code>datLich.reset()</code> (called by "Đặt lịch khác" and by "← Quay lại") clears the previous attempt's result or error, so an old error message does not follow the user back to step 3.</p>
 
 <h3>A 409 is information: refresh on onSettled, not only onSuccess</h3>
-${S6(16, '409 nghĩa là lưới giờ đã cũ — onSettled')}
+${S6(16, '409 means the time grid is out of date: onSettled')}
 <p>The first version of <code>useDatLich</code> used <code>onSuccess</code> — the example in most tutorials. A test written from the user's point of view caught the problem: the patient picks 14:00, fills in the form; meanwhile someone else books 14:00; the patient confirms and gets 409 "Khung giờ này vừa có người đặt"; they go back to step 2 to choose another time… and 14:00 is still shown as free, because the slot grid was cached less than 30 seconds ago and nothing told the cache it was wrong.</p>
 ${out(OUT.bay409)}
 <div class="pitfall co-tieu-de"><p><strong>Trap — refreshing only on success.</strong> A 409 Conflict (or a 404 for something that was deleted, or a 412) literally means "the data you based this request on is out of date". It is the strongest possible reason to refetch. <code>onSettled</code> runs on both outcomes; use it for invalidation unless you have a reason not to. The test that caught it is in the project (<code>LuongDatLich.test.tsx</code>, "người khác đặt mất khung giờ…").</p></div>
 
 <h3>Mutations are not deduplicated — and mutate vs mutateAsync</h3>
-${S6(17, 'Mutation không gộp trùng · mutate và mutateAsync')}
+${S6(17, 'Mutations are not deduplicated · mutate and mutateAsync')}
 <p>Three components asking for the same query share one request. Two calls to <code>mutate</code> are two writes — the library cannot know whether you meant to book twice:</p>
 ${out(DAU(OUT.mutateLog, 3, 6))}
 <p>The fake server refused the second POST with 409, which is what a real booking API must do. On the screen, the button is <code>disabled={datLich.isPending}</code> and says "Đang gửi…" (Lesson 3.3 measured why a disabled button alone does not stop two submits in the same tick; the form step still has its ref guard).</p>
@@ -1171,7 +1171,7 @@ ${out(DAU(OUT.mutateLog, 3, 6))}
 <p>The log above shows both: <code>mutate</code> with an unknown slot did not throw, its message sat in <code>error.message</code>; <code>mutateAsync</code> with the same input threw. An un-caught <code>mutateAsync</code> is an unhandled Promise rejection — prefer <code>mutate</code> unless you need to await.</p>
 
 <h3>Optimistic update: change the cache first, send after, roll back on failure</h3>
-${S6(18, 'Cập nhật lạc quan: onMutate, onError, onSettled')}
+${S6(18, 'Optimistic updates: onMutate, onError, onSettled')}
 <p>Cancelling an appointment almost always succeeds, and the user wants to see it cancelled <em>now</em>, not after a round trip. An <strong>optimistic update</strong> writes the expected result into the cache immediately, sends the request, and puts the old value back if the server says no. The appointment list moved from the Chapter 5 store to the server (<code>GET /api/lich-hen</code>), so it lives in the query cache:</p>
 ${pre('ts', SN.useLichHen)}
 <p>The recipe has five steps, and each one is there for a reason:</p>
@@ -1190,7 +1190,7 @@ ${out(DAU(OUT.lacQuan, 0, 4))}
 <p>TanStack's documentation also describes a lighter form: do not touch the cache, just render <code>mutation.variables</code> as an extra, faded item while <code>isPending</code>. It needs no rollback and suits the case where the optimistic item appears in only one place. Here the header counter and the list both read <code>['lich-hen']</code>, so changing the cache updates both at once.</p>
 
 <h3>The missing line: without cancelQueries the screen flickers back</h3>
-${S6(19, 'Thiếu cancelQueries: màn hình nháy ngược')}
+${S6(19, 'Without cancelQueries the screen flickers back')}
 <p>To see why step 1 matters, the lesson has a copy of the hook without <code>cancelQueries</code>:</p>
 ${pre('ts', SN.bai3)}
 <p>The test starts a refetch of the list (as happens when the user returns to the tab), and 20 ms later clicks "Huỷ". The fake GET reads the database <em>when it receives the request</em> — before the cancel — and answers 300 ms later, like a real server. Recording every value the cache holds:</p>
@@ -1424,7 +1424,7 @@ ${pre('tsx', SN.khuBacSiTrangThai)}
 ${SD.thuTuEn}
 
 <h3>Loading: a skeleton in the right shape</h3>
-${S6(20, 'Skeleton đúng hình — ảnh chụp thật')}
+${S6(20, 'A skeleton with the right shape: a real screenshot')}
 ${pre('tsx', SN.khungXuong)}
 <ul>
 <li><strong>Same size as the real cards</strong>, so when the data arrives nothing jumps (no layout shift — a Core Web Vitals metric).</li>
@@ -1435,7 +1435,7 @@ ${pre('tsx', SN.khungXuong)}
 <p>The screenshot was taken with <code>?tre=vo-han</code>: the fake API never answers, so the skeleton stays on screen as long as you like.</p>
 
 <h3>Error and empty are two different things</h3>
-${S6(21, 'Lỗi và rỗng — hai ảnh chụp thật')}
+${S6(21, 'Error and empty: two real screenshots')}
 ${pre('tsx', SN.loiTaiDuLieu)}
 <p>An error message has three parts: <strong>what</strong> failed ("Không tải được danh sách bác sĩ"), <strong>why</strong> in the user's words (the server's message, or "check your network" when <code>fetch</code> itself threw — which is why <code>LoiApi</code> exists), and <strong>what to do</strong> (a "Thử lại" button that calls <code>refetch()</code> and disables itself while it runs). <code>role="alert"</code> makes screen readers announce it at once.</p>
 <p>An empty list is not a failure: the request worked and the answer was <code>[]</code>. It gets a calm sentence and no red. Mixing the two — showing "No doctors found" when the request actually failed — sends users away from a clinic that has six doctors.</p>
@@ -1444,7 +1444,7 @@ ${out(OUT.loiChromium)}
 <p>Seven and a half seconds. The three 500s in the console are three of the four attempts — which leads to retries.</p>
 
 <h3>Retries: three by default, 1 s → 2 s → 4 s</h3>
-${S6(22, 'Thử lại 3 lần: 1 s, 2 s, 4 s')}
+${S6(22, 'Retry 3 times: 1 s, 2 s, 4 s')}
 <p>TanStack Query retries a failed query three times, waiting 1 s, 2 s, then 4 s (the delay doubles, capped at 30 s). Measured with a plain <code>new QueryClient()</code> and an endpoint that always answers 500:</p>
 ${out(OUT.retryLog)}
 <p>Four calls at 31, 1042, 3047 and 7050 ms; <code>failureCount</code> climbed from 0 to 4; only then did the query become <code>error</code>. For a network blip that is exactly right — the user never sees an error. For a 404 it is seven seconds of pointless waiting: the doctor does not exist and will not exist on the fourth try. The project's client therefore retries only what can recover:</p>
@@ -1454,14 +1454,14 @@ ${SD.thuLaiEn}
 <div class="callout"><p><strong>JS quick reminder — <code>instanceof</code> with a class.</strong> <code>loi instanceof LoiApi</code> is <code>true</code> only for errors created with <code>new LoiApi(…)</code> — the ones that carry an HTTP status. A <code>TypeError</code> from a dropped connection is not a <code>LoiApi</code>, so it falls through to "retry". (The cross-realm trap of Lesson 6.1 does not apply here: <code>LoiApi</code> is your own class, defined once.)</p></div>
 
 <h3>A refresh failed? Keep the data you have</h3>
-${S6(23, 'Làm mới lỗi thì giữ dữ liệu · keepPreviousData')}
+${S6(23, 'A failed refresh keeps the data · keepPreviousData')}
 <p>When a query that already has data fails to refresh, TanStack sets <code>status</code> to <code>'error'</code> — <em>and keeps the data</em>:</p>
 ${out(OUT.trangThaiLog)}
 <div class="pitfall co-tieu-de"><p><strong>Trap — the list that vanishes when the Wi-Fi hiccups.</strong> <code>if (isError) return &lt;LoiTaiDuLieu … /&gt;;</code> placed before the list. The user has been reading six doctors for a minute, switches tabs and back, the background refetch fails once (after its retries) — and the six doctors are replaced by a red box, although the data is still in the cache and perfectly usable. Check <code>!data</code> for the error screen, and show a small "could not refresh — showing earlier data" strip when both data and error exist. The project test "đã có dữ liệu mà làm mới lỗi" keeps it that way.</p></div>
 <p>The same idea applies when the <em>key</em> changes. Choosing another date in step 2 is a new key with no data; without help, the grid would flash to a skeleton and back. <code>placeholderData: keepPreviousData</code> in <code>useKhungGio</code> keeps showing the previous date's slots while the new ones load, and <code>isPlaceholderData</code> tells the component to fade them and disable the buttons — the screenshot on the slide was taken with <code>?tre=1500</code>, 300 ms after clicking 02/10. The test log shows the timeline: right after the switch, <code>isPlaceholderData=true</code> with <code>isPending=false</code> and the first slot still from 01/10; then the 02/10 slots arrive.</p>
 
 <h3>Error boundaries: one broken area, not a white page</h3>
-${S6(24, 'Ranh giới lỗi')}
+${S6(24, 'Error boundaries')}
 <p>Everything so far handled <em>expected</em> failures — the network, the server. A bug is different: a component throws while rendering (reading a property of <code>undefined</code>, say), and without protection React unmounts the whole tree — a blank page. An <strong>error boundary</strong> catches errors thrown during rendering in its children and draws a fallback instead:</p>
 ${pre('tsx', SN.ranhGioiLoi)}
 <p>It has to be a class: React 19 still has no hook equivalent for <code>getDerivedStateFromError</code> / <code>componentDidCatch</code> — react.dev says so on the <code>Component</code> reference page and points to the <code>react-error-boundary</code> package, which wraps exactly this class for you. <code>getDerivedStateFromError</code> switches to the fallback on the next render; <code>componentDidCatch</code> is where a real app reports the error (Sentry and the like). The app wraps each area separately, so a bug in one leaves the others working:</p>
@@ -1472,7 +1472,7 @@ ${out(OUT.ranhGioiLog)}
 ${SD.ranhGioiEn}
 
 <h3>Toasts for failed writes — registered once for the whole app</h3>
-${S6(25, 'Thông báo nổi cho lỗi của mutation')}
+${S6(25, 'Toasts for mutation errors')}
 <p>A failed <em>read</em> belongs where the data would be. A failed <em>write</em> is different: the user just clicked something and may already be looking elsewhere, so it gets a toast. Rather than repeating <code>onError</code> in every mutation, the <code>MutationCache</code> in <code>taoQueryClient()</code> (above) handles all of them: each mutation can set <code>meta.thongBaoLoi</code> for its own sentence, or <code>meta.tuXuLyLoi</code> when it already shows the error in place (booking does, in step 4). The toast list itself is UI state, so it lives in a tiny Zustand store:</p>
 ${pre('ts', SN.thongBaoStore)}
 ${pre('tsx', SN.vungThongBao)}
@@ -1748,7 +1748,7 @@ const L5 = {
 <li>I can write a mutation that invalidates the right keys, and an optimistic update with rollback.</li>
 <li>I know what the default retries do and what an error boundary catches.</li>
 </ul>
-${S6(27, 'Bảng tra nhanh Chương 6')}
+${S6(27, 'Quick reference: Chapter 6')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 6 · Kiểm tra</span>

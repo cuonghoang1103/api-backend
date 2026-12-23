@@ -1,0 +1,18 @@
+{
+"1e9042e208433616": "Organize content and steps.",
+"2966762ef4b4ab42": "Design for everyone, including visually impaired, hearing impaired, and keyboard users.",
+"414792c565329bb2": "Interview and observe users to find real problems; draw flows, wireframes and clickable prototypes in Figma; choose type, color and spacing from a systematic scale; build a design system with tokens shared between Figma and code; design to WCAG 2.2 AA; build dark mode correctly; write labels, error messages and empty states that are easy to understand; run a usability test and fix things based on the results; hand a design off to React/Tailwind without drift.",
+"41dbff34ffe6b408": "From Figma to React without being off by a single important pixel.",
+"47f605284f71c199": "One design, multiple screens, multiple modes.",
+"4f6a53cd542d63be": "What UX/UI means in plain language, its history, real incidents, and setting up your tools.",
+"68c2b3c3a8786b00": "Interface copy is design, too.",
+"6d1c73a5e19de05e": "From rough sketches to a clickable prototype.",
+"75da26dab57415ac": "You know basic HTML/CSS and have built a web interface (React is a plus). No drawing talent is needed. You need a free Figma account. Take Web Foundations first; take React and Tailwind CSS alongside or after this course.",
+"8dbca74536806c8d": "Watch real people use it, then fix it.",
+"915273d346a25e44": "A flow from cuongthai.com (sign up → free trial → upgrade to Pro) or LabFlow (book a lab room), from research to code running in production.",
+"c0bcb0e72bacf1b2": "Make interfaces look polished through systems, not inspiration.",
+"d54ccc9894fefce1": "One source of truth for color, typography, and spacing — in both Figma and code.",
+"d808741169a11e48": "Understand your users before you draw.",
+"da2fac02207fff5f": "Why users do (or don't do) what you want them to.",
+"dcf4bb0aadcf496f": "A UX/UI course for developers who build interfaces themselves without a designer beside them. The UX part: principles (Norman, Nielsen's heuristics, the laws of UX), fast and cheap user research, personas, journeys, information architecture, user flows. The UI part: wireframe → prototype in Figma (Auto Layout, components, variants), typography, color and contrast, spacing and grids, visual hierarchy, icons and imagery, purposeful motion. The systems part: design systems, design tokens, dark mode, responsive and mobile-first design. Accessibility to WCAG 2.2 at the design level, writing UX copy in Vietnamese, empty/error/loading states, forms, usability testing and measuring with data. Capstone project: redesign a real flow of cuongthai.com or LabFlow from research to Figma to React + Tailwind code."
+}

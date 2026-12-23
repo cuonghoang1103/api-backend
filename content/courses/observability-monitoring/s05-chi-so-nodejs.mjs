@@ -1044,7 +1044,7 @@ command:
 
 <h3>The metric that resolves it</h3>
 <pre><code class="language-typescript">// Prisma exposes pool internals via its metrics feature
-// (schema.prisma: previewFeatures = ["metrics"])
+// (Prisma 5 and 6; schema.prisma: previewFeatures = ["metrics"])
 import { Gauge, Histogram } from 'prom-client';
 
 const poolWait = new Histogram({
@@ -1065,6 +1065,7 @@ new Gauge({
     this.set({ state: 'waiting' }, g('prisma_client_queries_wait'));  // ← the one
   },
 });</code></pre>
+<p><strong>On Prisma 7</strong> the <code>metrics</code> feature is gone (deprecated since 6.14). The pool is your own <code>pg.Pool</code>, so read it there: create <code>const pool = new Pool({ connectionString, max: 10 })</code>, hand it to <code>new PrismaPg(pool)</code>, and take <code>pool.totalCount</code>, <code>pool.idleCount</code> and <code>pool.waitingCount</code>.</p>
 <pre><code>The three numbers, and how to read them together:
 
   busy ≈ pool size, waiting &gt; 0    the pool is the bottleneck.
@@ -1102,6 +1103,7 @@ The real reason to raise it is BURSTINESS, not throughput:
 And the budget: 20 per backend instance, plus the frontend's
 connections, plus any worker, must stay well under 100. Write
 the arithmetic down next to max_connections when you set it.</code></pre>
+<div class="callout warn"><p><strong>Prisma 7 reads its pool settings somewhere else.</strong> The pool now belongs to the driver adapter, and node-postgres ignores <code>connection_limit</code> and <code>pool_timeout</code> in the URL without a word. Measured on 23 December 2026 with Prisma 7.10.1: the URL said <code>connection_limit=2</code>, yet 12 half-second queries finished in 1.0 second, so the pool was still the <code>pg</code> default of 10. On Prisma 7 set it in code: <code>new PrismaPg({ connectionString, max: 10, connectionTimeoutMillis: 10_000 })</code>. By default <code>connectionTimeoutMillis</code> waits for ever.</p></div>
 
 <h3>The other pool: outbound HTTP</h3>
 <pre><code class="language-typescript">// Node's global agent limits concurrent sockets PER HOST.
@@ -1227,7 +1229,7 @@ command:
 
 <h3>Cái chỉ số giải quyết được chuyện đó</h3>
 <pre><code class="language-typescript">// Prisma phơi phần bên trong của bể qua tính năng metrics
-// (schema.prisma: previewFeatures = ["metrics"])
+// (Prisma 5 và 6; schema.prisma: previewFeatures = ["metrics"])
 import { Gauge, Histogram } from 'prom-client';
 
 const poolWait = new Histogram({
@@ -1248,6 +1250,7 @@ new Gauge({
     this.set({ state: 'waiting' }, g('prisma_client_queries_wait'));  // ← cái này
   },
 });</code></pre>
+<p><strong>Trên Prisma 7</strong>, tính năng <code>metrics</code> đã bị gỡ (từ 6.14 đã báo sắp bỏ). Bể là <code>pg.Pool</code> của chính bạn, nên đọc thẳng ở đó: tạo <code>const pool = new Pool({ connectionString, max: 10 })</code>, truyền vào <code>new PrismaPg(pool)</code>, rồi lấy <code>pool.totalCount</code>, <code>pool.idleCount</code> và <code>pool.waitingCount</code>.</p>
 <pre><code>Ba con số, và cách đọc chúng cùng nhau:
 
   busy ≈ cỡ bể, waiting &gt; 0        cái bể là nút thắt cổ chai.
@@ -1287,6 +1290,7 @@ Và bài toán ngân sách: 20 cho mỗi thực thể backend, cộng số kết
 nối của frontend, cộng bất cứ worker nào, phải nằm thoải mái dưới
 100. Hãy viết phép tính đó ra ngay cạnh max_connections lúc bạn
 đặt nó.</code></pre>
+<div class="callout warn"><p><strong>Prisma 7 đọc cấu hình bể ở chỗ khác.</strong> Bể nay thuộc về driver adapter, và node-postgres lờ <code>connection_limit</code> lẫn <code>pool_timeout</code> trên URL mà không báo gì. Đo ngày 23/12/2026 với Prisma 7.10.1: URL ghi <code>connection_limit=2</code>, vậy mà 12 truy vấn nửa giây xong trong 1,0 giây, tức bể vẫn là 10 kết nối mặc định của <code>pg</code>. Ở Prisma 7 hãy đặt trong mã: <code>new PrismaPg({ connectionString, max: 10, connectionTimeoutMillis: 10_000 })</code>. Mặc định của <code>connectionTimeoutMillis</code> là chờ mãi.</p></div>
 
 <h3>Cái bể còn lại: HTTP gửi đi</h3>
 <pre><code class="language-typescript">// Agent toàn cục của Node giới hạn số socket đồng thời THEO TỪNG HOST.

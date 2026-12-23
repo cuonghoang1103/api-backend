@@ -1694,7 +1694,7 @@ ${tl('https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manag
 /* ═════ 4.8 — Kiểm tra Chương 4 + export ═════ */
 const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ4 = [
-  Q('In <code>t4g.micro</code>, what does the letter “g” after the generation number mean?|||Trong <code>t4g.micro</code>, chữ “g” sau số thế hệ nghĩa là gì?', [
+  Q('In `t4g.micro`, what does the letter “g” after the generation number mean?|||Trong `t4g.micro`, chữ “g” sau số thế hệ nghĩa là gì?', [
     'It has a GPU|||Máy có GPU',
     'It runs on AWS Graviton (ARM) processors|||Máy chạy bộ xử lý AWS Graviton (ARM)',
     'It is a general-purpose family|||Đây là họ đa dụng',
@@ -1706,7 +1706,7 @@ const QUIZ4 = [
     'Read the public SSM parameter /aws/service/ami-amazon-linux-latest/…|||Đọc tham số SSM công khai /aws/service/ami-amazon-linux-latest/…',
     'Pick the oldest image so nothing changes|||Chọn ảnh cũ nhất cho khỏi thay đổi',
   ], 2),
-  Q('Termination protection is on and you run <code>terminate-instances</code>. What happens?|||Đang bật chống xoá mà bạn chạy <code>terminate-instances</code>. Chuyện gì xảy ra?', [
+  Q('Termination protection is on and you run `terminate-instances`. What happens?|||Đang bật chống xoá mà bạn chạy `terminate-instances`. Chuyện gì xảy ra?', [
     'OperationNotPermitted — switch disableApiTermination off first|||OperationNotPermitted — phải tắt disableApiTermination trước',
     'The instance stops instead|||Máy bị stop thay vì terminate',
     'It is terminated after a 24-hour delay|||Máy bị terminate sau 24 giờ',

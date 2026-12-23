@@ -112,6 +112,17 @@ describe('chứng nhận (HTTP + CSDL)', { skip: !RUN ? 'không có CSDL' : fals
       assert.match(x.data.certificateNumber, /^CT-\d{4}-[2-9A-HJKMNP-Z]{8}$/); assert.ok([200, 409].includes(y.status)); assert.equal(await soTo(), 1, 'hai lời gọi song song vẫn một tờ');
       assert.equal((await goi(C, `/certificates/xin-cap/${c}`, { method: 'POST' })).data.certificateNumber, x.data.certificateNumber, 'gọi lại trả đúng tờ cũ');
     });
+    it('câu nâng cao không tính, chương toàn câu nâng cao không chặn', async () => {
+      const k = await prisma.course.create({ data: { title: `FER ${tag}`, slug: `${tag}-fer`, isPublished: true, isFree: true, accessType: 'FREE', status: 'PUBLISHED' } }); khoa.push(k.id);
+      const nc = (d: ReturnType<typeof DE>, tu: number) => ({ questions: d.questions.map((x, i) => (i < tu ? x : { ...x, question: `Beyond FER202: ${i}|||Nâng cao, ngoài đề FER202: ${i}` })) });
+      const taoQuiz = async (title: string, so: number, quizData: object) => (await prisma.lesson.create({ data: { sectionId: (await prisma.courseSection.create({ data: { courseId: k.id, title, sortOrder: so } })).id, title: 'Quiz', isPublished: true, lessonType: 'QUIZ', details: { create: { quizData } } } })).id;
+      const a = await taoQuiz('Ch12', 1, nc(DE(15), 11)); const b = await taoQuiz('A2', 2, nc(DE(5), 0));
+      for (const l of [a, b]) await xong(C, k.id, l);
+      const nop = (dung: number) => goi(C, `/courses/lessons/${a}/quiz/submit`, { method: 'POST', body: JSON.stringify({ answers: lam(15, dung) }) });
+      assert.equal((await nop(8)).data.certificateNumber, undefined, '8/11 = 72% câu trong môn');
+      const r = await nop(9); assert.deepEqual([r.data.correct, r.data.total], [9, 15], 'điểm hiện cho người học vẫn tính mọi câu'); assert.match(r.data.certificateNumber, /^CT-/);
+      assert.deepEqual((await goi(null, `/certificates/verify/${r.data.certificateNumber}`)).data.diemPhan, [{ ten: 'Ch12', phanTram: 81 }]);
+    });
     it('bản chụp: đổi tên khoá, tên người, làm lại quiz kém hơn ⇒ tờ không đổi', async () => {
       const ma = (await prisma.certificate.findFirstOrThrow({ where: { userId: C.id, courseId: c } })).certificateNumber;
       await prisma.course.update({ where: { id: c }, data: { title: 'Đã đổi tên' } }); await prisma.user.update({ where: { id: C.id }, data: { fullName: 'Tên Khác' } });

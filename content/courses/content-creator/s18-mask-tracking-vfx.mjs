@@ -5,22 +5,22 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa'],
-  [2, 'Bản đồ chương'],
-  [3, 'Mask: cứng, mềm (feather), và đảo'],
-  [4, 'Roto thủ công: animate mask theo keyframe'],
-  [5, 'Công cụ mask & tách chủ thể — CapCut vs Resolve'],
-  [6, '3 loại tracker — point / planar / camera'],
-  [7, 'Làm mờ mặt người lạ / biển số — quy trình 4 bước'],
-  [8, 'Ổn định hình (Stabilizer) — chế độ & mức'],
-  [9, 'Khi nào Stabilizer KHÔNG cứu được'],
-  [10, 'Phông xanh nhìn từ trên: khoảng cách người–phông'],
-  [11, 'Quay phông xanh — sai vs đúng'],
-  [12, 'Key & dọn viền (spill suppression)'],
-  [13, 'VFX thực tế khác creator hay cần'],
-  [14, 'Ví dụ từng bước: nhân bản chính mình'],
-  [15, 'Bảng tra nhanh cả chương'],
-  [16, 'Thực hành'],
+  [1, ['Cover', 'Bìa']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Masks: hard, soft (feather), and inverted', 'Mask: cứng, mềm (feather), và đảo']],
+  [4, ['Manual roto: animating a mask with keyframes', 'Roto thủ công: animate mask theo keyframe']],
+  [5, ['Mask & subject isolation tools: CapCut vs Resolve', 'Công cụ mask & tách chủ thể — CapCut vs Resolve']],
+  [6, ['3 kinds of tracker: point / planar / camera', '3 loại tracker — point / planar / camera']],
+  [7, ['Blurring strangers\' faces / licence plates in 4 steps', 'Làm mờ mặt người lạ / biển số — quy trình 4 bước']],
+  [8, ['Stabilizer: modes & strength', 'Ổn định hình (Stabilizer) — chế độ & mức']],
+  [9, ['When the Stabilizer CANNOT save the shot', 'Khi nào Stabilizer KHÔNG cứu được']],
+  [10, ['Green screen from above: the distance between person and screen', 'Phông xanh nhìn từ trên: khoảng cách người–phông']],
+  [11, ['Filming on green screen: wrong vs right', 'Quay phông xanh — sai vs đúng']],
+  [12, ['Keying & edge clean-up (spill suppression)', 'Key & dọn viền (spill suppression)']],
+  [13, ['Other practical VFX creators often need', 'VFX thực tế khác creator hay cần']],
+  [14, ['Step by step: cloning yourself', 'Ví dụ từng bước: nhân bản chính mình']],
+  [15, ['Quick reference for the whole chapter', 'Bảng tra nhanh cả chương']],
+  [16, ['Practice', 'Thực hành']],
 ];
 
 export default {
@@ -63,7 +63,7 @@ ${gallery('cr-18', SLIDES)}
 <p>A <strong>mask</strong> defines a shape on top of a layer — everything inside the shape is affected (shown, hidden, color-graded, blurred), everything outside is not. That is the whole idea. Every "advanced" masking feature in this lesson is one of three knobs on that same idea: how hard the edge is, whether inside or outside is the part that counts, and whether the shape itself moves over time.</p>
 
 <h3>Hard edge, feather, and invert</h3>
-${slide('cr-18', 3, 'Mask: cứng, mềm (feather), và đảo')}
+${slide('cr-18', 3, 'Masks: hard, soft (feather), and inverted')}
 <p>A mask with a perfectly crisp boundary is a <strong>hard edge</strong> — useful when you genuinely want a geometric shape to read as a shape (a circle frame, a comparison wipe), but on a real face or object it almost always looks like exactly what it is: a cutout pasted on top. <strong>Feather</strong> blurs that boundary into a gradient instead of a hard line, so the transition dissolves into the footage rather than sitting on top of it. Default to some feather; reach for zero only when the hard geometry is the point.</p>
 <p><strong>Invert</strong> swaps which side counts — instead of the shape itself being the visible/affected area, everything <em>outside</em> the shape becomes the one that is. CapCut's own control for this is literally named <strong>Invert Mask</strong>. It is the difference between "spotlight this one thing" and "hide this one thing, show everything else" using the exact same drawn shape.</p>
 <div class="callout ok"><p><strong>Default:</strong> turn feather on a little before you judge whether a mask "looks fake." A hard edge on skin or hair is one of the fastest tells that a video was edited by someone who has not done it much.</p></div>
@@ -72,7 +72,7 @@ ${slide('cr-18', 3, 'Mask: cứng, mềm (feather), và đảo')}
 <p>Select a clip or text layer → Properties panel → <strong>Video</strong> tab → <strong>Mask</strong> → add a mask and pick a shape. <strong>Circle</strong> is confirmed across every CapCut source that documents this panel; several guides also list Star, Rectangle and a horizontal/linear split — the exact shape list has moved between CapCut updates, so treat "several shapes including Circle" as the reliable part and check your own app's panel for the rest. What is solidly confirmed, by name, in CapCut's own material: <strong>Feather</strong> (softens the edge), <strong>Invert Mask</strong> (swaps inside/outside), and numeric Position/Rotation/Size fields — plus you can stack more than one mask on the same clip. The desktop app's numeric fields and keyframe curve editing are explicitly better here than on mobile, which matters for the next section.</p>
 
 <h3>Roto by hand: animating a mask with keyframes</h3>
-${slide('cr-18', 4, 'Roto thủ công: animate mask theo keyframe')}
+${slide('cr-18', 4, 'Manual roto: animating a mask with keyframes')}
 <p><strong>Rotoscoping</strong> — matching a mask's shape and position to a moving subject, frame by frame or keyframe by keyframe — sounds like a Hollywood word, but you already do a lightweight version of it any time you keyframe a mask to follow a hand or a face. The workflow is the same shape in every editor:</p>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Draw at frame one</span><span class="lz-d">Match the mask to the subject where the effect starts.</span></div>
@@ -87,7 +87,7 @@ ${slide('cr-18', 4, 'Roto thủ công: animate mask theo keyframe')}
 <p>Chapter 15 used Resolve's <strong>Power Window</strong> to isolate skin tone for color correction. It is the same tool here, just pointed at a different job: any shape (circle, square, polygon, curve) you can draw on the Color page, feather with its own Softness control, invert, and animate — corrections happen inside a Power Window, but so can any node-based effect you route through it. Fusion, the node-based compositing page, has its own — more powerful — mask and paint tools for hand-drawn rotoscoping; Chapter 13 told you to skip Fusion for now, and this chapter keeps that promise. What you are learning here (feather, invert, keyframe-driven shape) is the same concept Fusion's masks use, just accessed from the Color page instead of a node graph. Chapter 19 opens Fusion up properly.</p>
 
 <h3>Tools that draw the mask for you</h3>
-${slide('cr-18', 5, 'Công cụ mask & tách chủ thể — CapCut vs Resolve')}
+${slide('cr-18', 5, 'Mask & subject isolation tools: CapCut vs Resolve')}
 <p>Everything above assumes you draw the shape. Both apps also offer AI that finds the subject's outline on its own: CapCut's <strong>Remove BG → Auto removal</strong> (free, on both desktop and web, works without any green screen) and Resolve's <strong>Magic Mask</strong> (Studio only, tracks the selection across frames automatically). Both are genuinely useful and genuinely imperfect — thin details (flyaway hair, glasses frames, fast-moving fingers) are where AI segmentation still gets it wrong most often, which is exactly when you drop back to a hand-drawn, feathered, keyframed Power Window or CapCut mask instead of fighting the AI tool into submission.</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — trusting a still frame.</strong> A mask that looks perfectly fitted when you pause on one frame can be visibly off two frames later, especially anywhere the subject turns, blinks, or moves a hand across the edge. Chapter 4 already taught you to distrust a single frame when shot-listing; the same discipline applies here — always confirm a mask at real playback speed before moving on.</p></div>
 <p class="note-ct"><strong>Continuing into Lesson 18.2:</strong> a mask that follows a subject by itself, instead of you re-keyframing it by hand, is what a tracker does — three different kinds, depending on whether you are following a point, a flat surface, or the whole camera's motion through space.</p>
@@ -207,12 +207,12 @@ ${slide('cr-18', 5, 'Công cụ mask & tách chủ thể — CapCut vs Resolve')
 <p class="lead">Lesson 18.1 ended on the four-step loop of re-keyframing a mask by hand. A tracker automates exactly that loop, but the three kinds of tracker are not interchangeable — each one assumes a different kind of motion, and picking the wrong one wastes the time it was supposed to save. This lesson also covers the single most legally relevant technique in the whole chapter: blurring a stranger's face or a license plate correctly.</p>
 
 <h3>Three trackers, chosen by geometry, not by name</h3>
-${slide('cr-18', 6, '3 loại tracker — point / planar / camera')}
+${slide('cr-18', 6, '3 kinds of tracker: point / planar / camera')}
 <p>All three live on Resolve's Fusion page (Chapter 19 goes deeper into Fusion itself; this lesson only needs the tracking concept). <strong>Point tracker</strong> follows one high-contrast point — a mole, the corner of a sign, a screw head — useful when you need a label or arrow to stick to one moving spot and you don't care about the surface around it. <strong>Planar tracker</strong> follows a flat surface's four corners — a phone screen, a book cover, a laptop lid — and keeps working as that surface tilts or rotates in perspective, which a point tracker cannot do on its own. <strong>Camera tracker</strong> reconstructs the camera's own 3D motion through a scene, so you can place a 3D object that appears locked into real space as the camera moves around it — the heaviest of the three, and the one Chapter 19 will actually use.</p>
 <p>Point tracking and planar tracking work in the free version of Resolve; camera tracking is a Fusion Studio feature (confirmed on Blackmagic's Fusion product page) — meaning it needs DaVinci Resolve Studio to use inside Resolve. A concrete example for planar tracking: track a book's cover on a desk and stick a label reading "read this one" onto it for the whole shot, even as the book shifts slightly or the shot has a small camera move — the label rides the tracked plane instead of sitting at one fixed screen position.</p>
 
 <h3>Blurring a stranger's face or a license plate, correctly</h3>
-${slide('cr-18', 7, 'Làm mờ mặt người lạ / biển số — quy trình 4 bước')}
+${slide('cr-18', 7, 'Blurring strangers\' faces / licence plates in 4 steps')}
 <p>This combines Lesson 18.1's masking with this lesson's tracking into one specific, common job:</p>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Mask it</span><span class="lz-d">Circle around a face, rectangle around a plate, at the first frame that needs it.</span></div>
@@ -239,12 +239,12 @@ ${slide('cr-18', 7, 'Làm mờ mặt người lạ / biển số — quy trình 
 <p>That six-pixel gradient, moving frame by frame with the crop's own position formula, is the measurable proof that a "tracked blur" is really just a mask (the crop region) whose position is a function of time — a real tracker in Resolve or CapCut just computes that function from the footage instead of you typing it.</p>
 
 <h3>Stabilizing shaky footage</h3>
-${slide('cr-18', 8, 'Ổn định hình (Stabilizer) — chế độ & mức')}
+${slide('cr-18', 8, 'Stabilizer: modes & strength')}
 <p>Resolve's Stabilizer (Edit or Color page, Inspector) offers three analysis modes plus one strict mode. <strong>Translation</strong> analyzes pan and tilt only — the simplest, for mild shake. <strong>Similarity</strong> adds zoom and rotation — a reasonable default for most handheld footage. <strong>Perspective</strong> also analyzes perspective distortion, closer to what a heavier camera move needs. <strong>Camera Lock</strong> tries to remove all motion entirely, simulating a locked-off tripod shot — it looks unnatural on anything handheld and is rarely the right choice. CapCut's Stabilize (free on every platform, confirmed on capcut.com) is simpler on the surface: three levels — <strong>Recommended</strong>, <strong>Minimum cut</strong>, and <strong>Most stable</strong> — trading off how much of the frame gets cropped for how smooth the result looks.</p>
 <div class="callout warn"><p>Stabilization ALWAYS costs some crop — the software needs room to shift the frame around to cancel shake, and the shakier the source, the more it has to crop. A real gimbal (your Pocket 3) delivering stable footage at the moment of capture always beats fixing it afterward, because post-production stabilization is a crop-and-shift trick, not a way to add information that was never recorded.</p></div>
 
 <h3>When stabilization cannot save a shot</h3>
-${slide('cr-18', 9, 'Khi nào Stabilizer KHÔNG cứu được')}
+${slide('cr-18', 9, 'When the Stabilizer CANNOT save the shot')}
 <p>Two failure cases are worth recognizing before you reach for the Stabilizer out of habit. <strong>Motion blur</strong> from too slow a shutter speed (Chapter 5's 180° rule) is baked into each individual frame — a blurred hand is blurred forever in that frame; stabilization repositions frames relative to each other, it does not sharpen the content inside one. <strong>Rolling shutter skew</strong> — vertical lines bending into a slant during a fast whip pan, because the sensor scans line by line instead of capturing the whole frame at once — is also baked into each frame's own geometry; overall shake goes down, but that internal skew stays exactly as recorded. Recognizing these two in advance is more useful than discovering them after a stabilization pass "didn't work."</p>
 <p class="note-ct"><strong>Connects to next:</strong> Lesson 18.3 puts tracking and masking to work on the technique creators ask about most — green screen — starting with the shooting setup that decides whether the key is even possible.</p>
 
@@ -370,7 +370,7 @@ ${slide('cr-18', 9, 'Khi nào Stabilizer KHÔNG cứu được')}
 <p class="lead">Most "chroma key doesn't work" complaints are not software problems — they are shooting problems the keyer was never going to be able to fix. This lesson puts the shooting checklist first, on purpose, then shows the actual key and cleanup tools in CapCut and Resolve, backed by a real ffmpeg key you can inspect pixel by pixel.</p>
 
 <h3>Shoot it right, and the key becomes easy</h3>
-${slide('cr-18', 10, 'Phông xanh nhìn từ trên: khoảng cách người–phông')}
+${slide('cr-18', 10, 'Green screen from above: the distance between person and screen')}
 <p>Five things decide whether a key will be clean, and every one of them happens before you press record, not in the software afterward:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Flat screen</span><span class="v">No wrinkles or folds — a crease catches light unevenly and shows up as a patchy, half-keyed edge no keyer settings can fully fix</span></div>
@@ -380,7 +380,7 @@ ${slide('cr-18', 10, 'Phông xanh nhìn từ trên: khoảng cách người–ph
   <div class="kv"><span class="k">Fast enough shutter</span><span class="v">Chapter 5's 180° rule (1/50 at 25fps) is the baseline — hair and hands blurred by too slow a shutter produce a mushy, hard-to-key edge even before color is involved</span></div>
 </div>
 <p>Shoot in 10-bit if your camera supports it (Chapter 5 covered 8-bit vs. 10-bit banding) — a key that gets pushed hard in grading benefits from the extra color precision the same way any aggressive grade does.</p>
-${slide('cr-18', 11, 'Quay phông xanh — sai vs đúng')}
+${slide('cr-18', 11, 'Filming on green screen: wrong vs right')}
 <p>Every item on the right side of that comparison is one of the five habits above, restated as a checklist you can run through in the thirty seconds before you hit record.</p>
 
 <h3>Real ffmpeg: keying a synthetic green screen and proving the swap</h3>
@@ -401,7 +401,7 @@ Nền SAU key     → RGB(10,61,143)   — khớp nền mới 0x0B3D91 = RGB(11,
 <p>ffmpeg's other keying filter, <code>colorkey</code>, works in plain RGB distance instead of YUV — run with similar thresholds on the same clip it produced essentially the same result here <code>RGB(10,61,143)</code>. In a real editor, <strong>chromakey-style tools generally handle skin tones and fine edges (hair) better</strong> precisely because they separate luma from chroma before thresholding, which is why Resolve's actual keyers (below) work in that space too.</p>
 
 <h3>Keying and cleanup in CapCut and Resolve</h3>
-${slide('cr-18', 12, 'Key & dọn viền (spill suppression)')}
+${slide('cr-18', 12, 'Keying & edge clean-up (spill suppression)')}
 <p>CapCut: select the clip → <strong>Video → Remove BG → Chroma Key</strong>, enable it, use the color picker to sample the actual green from your footage, then raise <strong>Strength</strong> until the green disappears without eating into the subject, and <strong>Shadow</strong> to neutralize the leftover tint at the edges — both names confirmed directly on CapCut's own chroma-key guide. Resolve: the <strong>3D Keyer</strong> and <strong>Delta Keyer</strong> both live on the Color page and both work in the free version (confirmed on Blackmagic's product pages) — Delta Keyer generally produces a cleaner key with more parameters to tune; 3D Keyer is faster to reach for a quick preview. The <strong>Ultra Keyer</strong> lives on the Fusion page — Chapter 19 territory.</p>
 <p><strong>Spill suppression</strong> is the separate step that removes the leftover green tint clinging to hair and skin edges after the main key is otherwise clean — CapCut folds this into the <strong>Shadow</strong> slider in the same panel; Resolve gives each keyer its own dedicated spill-suppression control. The common beginner mistake is trying to fix spill by cranking the main key's strength higher instead — that erodes fine detail (hair strands especially) rather than fixing the actual problem.</p>
 
@@ -543,7 +543,7 @@ ${slide('cr-18', 12, 'Key & dọn viền (spill suppression)')}
 </div>
 
 <h3>Step by step: cloning yourself</h3>
-${slide('cr-18', 14, 'Ví dụ từng bước: nhân bản chính mình')}
+${slide('cr-18', 14, 'Step by step: cloning yourself')}
 <p>This is the classic "talking to yourself" trick, and it is entirely masking plus a locked camera — no tracking or keying required:</p>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Lock the camera</span><span class="lz-d">Tripod, no movement, for both takes — this is the step everything else depends on.</span></div>
@@ -563,9 +563,9 @@ ${slide('cr-18', 14, 'Ví dụ từng bước: nhân bản chính mình')}
 <p>The node-level detail of corner-pinning inside Fusion is Chapter 19 material — this lesson's job is understanding the workflow shape: shoot for tracking, track the plane, paste onto the tracked data.</p>
 
 <h3>The rest of the toolkit</h3>
-${slide('cr-18', 13, 'VFX thực tế khác creator hay cần')}
+${slide('cr-18', 13, 'Other practical VFX creators often need')}
 <p><strong>Sky replacement:</strong> mask the sky (often easy with a color/luma qualifier since sky reads as a distinct tone), track it to the camera's motion if there is any, swap in a new sky, and match its brightness/color to the rest of the shot. <strong>Removing an object or a stranger who wandered into frame:</strong> Resolve's <strong>Object Removal</strong> plug-in (Studio only, confirmed on Blackmagic's Color-page documentation) tracks a region and reconstructs it from data in nearby frames — it works best when the background behind the object shows up elsewhere in the shot (camera or subject moving) or is simple/repetitive. The free version has no equivalent tool; the manual fallback is a hand-painted clone-stamp approach, considerably slower. <strong>Dust, particles, light leaks:</strong> overlay a pre-made effects clip on Screen or Add blend mode — usually no tracking needed if the camera barely moves. <strong>Glitch and hologram looks</strong> for tech content: RGB channel-split presets and scan-line displacement, often combined with a mask so the effect only hits one region (a "virtual screen" inside the frame) instead of the whole image.</p>
-${slide('cr-18', 15, 'Bảng tra nhanh cả chương')}
+${slide('cr-18', 15, 'Quick reference for the whole chapter')}
 <p>That table is the whole chapter in one place — every tool from Lessons 18.1–18.3, lined up against which app has it and whether it costs a Studio license.</p>
 
 <h3>Knowing when to stop</h3>

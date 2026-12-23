@@ -163,9 +163,9 @@ B: 実際に 使って みないことには、分かりませんよ。
   ]]);
 
 const b1q = quiz('jpd346-quiz-1', 'Quiz 1 — Necessary condition|||Quiz 1 — Chỉ khi', [
-  { id: 'q1', question: '"Nếu không tự làm thử thì chẳng hiểu được gì" dùng mẫu nào?|||"Unless you try it yourself, you will not understand" uses which?', options: ['やってみないことには', 'やってみたとたん', 'やってみるものの', 'やってみたばかりに'], correctIndex: 0, explanation: '〜ないことには〜ない: gắn thể ない, nêu điều kiện tất yếu, vế sau phủ định.' },
-  { id: 'q2', question: 'Mẫu 〜てはじめて nhấn mạnh điều gì?|||What does 〜てはじめて emphasize?', options: ['phải đến khi trải qua ~ mới nhận ra|||realizing only after experiencing ~', 'một việc xảy ra bất ngờ|||a sudden event', 'điều trái với mong đợi|||something contrary to expectation', 'một nguyên nhân xấu|||a bad cause'], correctIndex: 0, explanation: '〜てはじめて gắn thể て, nhấn sự nhận ra chỉ có được sau khi trải nghiệm.' },
-  { id: 'q3', question: 'Vế sau của 〜ないことには luôn ở dạng nào?|||The second clause after 〜ないことには is always in what form?', options: ['phủ định|||negative', 'khẳng định|||affirmative', 'nghi vấn|||interrogative', 'mệnh lệnh|||imperative'], correctIndex: 0, explanation: 'Vì là điều kiện tất yếu, vế sau luôn phủ định / bất khả: 見ないことには 分からない.' },
+  { id: 'q1', question: '"Unless you try it yourself, you will not understand" uses which?|||"Nếu không tự làm thử thì chẳng hiểu được gì" dùng mẫu nào?', options: ['やってみないことには', 'やってみたとたん', 'やってみるものの', 'やってみたばかりに'], correctIndex: 0, explanation: '〜ないことには〜ない: gắn thể ない, nêu điều kiện tất yếu, vế sau phủ định.' },
+  { id: 'q2', question: 'What does 〜てはじめて emphasize?|||Mẫu 〜てはじめて nhấn mạnh điều gì?', options: ['realizing only after experiencing ~|||phải đến khi trải qua ~ mới nhận ra', 'a sudden event|||một việc xảy ra bất ngờ', 'something contrary to expectation|||điều trái với mong đợi', 'a bad cause|||một nguyên nhân xấu'], correctIndex: 0, explanation: '〜てはじめて gắn thể て, nhấn sự nhận ra chỉ có được sau khi trải nghiệm.' },
+  { id: 'q3', question: 'The second clause after 〜ないことには is always in what form?|||Vế sau của 〜ないことには luôn ở dạng nào?', options: ['negative|||phủ định', 'affirmative|||khẳng định', 'interrogative|||nghi vấn', 'imperative|||mệnh lệnh'], correctIndex: 0, explanation: 'Vì là điều kiện tất yếu, vế sau luôn phủ định / bất khả: 見ないことには 分からない.' },
 ]);
 
 const b2 = doc('jpd346-2-1-concession', 'Lesson 2 — Concession|||Bài 2 — Tuy nhưng: ものの, とはいえ',
@@ -234,9 +234,9 @@ B: 給料は いいものの、残業が 多くて 大変だよ。
   ]]);
 
 const b2q = quiz('jpd346-quiz-2', 'Quiz 2 — Concession|||Quiz 2 — Tuy nhưng', [
-  { id: 'q1', question: 'Mẫu nào nghĩa "tuy ~ nhưng", nêu điều trái mong đợi đã xảy ra?|||Which means "although ~", a result contrary to expectation?', options: ['〜ものの', '〜からこそ', '〜ばかりに', '〜次第'], correctIndex: 0, explanation: '〜ものの nêu việc điều suy ra được từ vế trước lại không thành.' },
-  { id: 'q2', question: '"Tuy nói là mùa xuân nhưng vẫn lạnh" dùng mẫu nào?|||"Although it is spring, it is still cold" uses which?', options: ['春とはいえ', '春だから', '春のあまり', '春かねない'], correctIndex: 0, explanation: '〜とはいえ thừa nhận tiền đề (mùa xuân) rồi phản bác (vẫn lạnh).' },
-  { id: 'q3', question: 'Danh từ đứng trước ものの thì gắn thế nào? (ví dụ 学生)|||How does a noun attach before ものの? (e.g. 学生)', options: ['学生であるものの', '学生ものの', '学生のものの', '学生だものの'], correctIndex: 0, explanation: 'Danh từ + である + ものの: 学生であるものの. (とはいえ thì gắn thẳng: 学生とはいえ.)' },
+  { id: 'q1', question: 'Which means "although ~", a result contrary to expectation?|||Mẫu nào nghĩa "tuy ~ nhưng", nêu điều trái mong đợi đã xảy ra?', options: ['〜ものの', '〜からこそ', '〜ばかりに', '〜次第'], correctIndex: 0, explanation: '〜ものの nêu việc điều suy ra được từ vế trước lại không thành.' },
+  { id: 'q2', question: '"Although it is spring, it is still cold" uses which?|||"Tuy nói là mùa xuân nhưng vẫn lạnh" dùng mẫu nào?', options: ['春とはいえ', '春だから', '春のあまり', '春かねない'], correctIndex: 0, explanation: '〜とはいえ thừa nhận tiền đề (mùa xuân) rồi phản bác (vẫn lạnh).' },
+  { id: 'q3', question: 'How does a noun attach before ものの? (e.g. 学生)|||Danh từ đứng trước ものの thì gắn thế nào? (ví dụ 学生)', options: ['学生であるものの', '学生ものの', '学生のものの', '学生だものの'], correctIndex: 0, explanation: 'Danh từ + である + ものの: 学生であるものの. (とはいえ thì gắn thẳng: 学生とはいえ.)' },
 ]);
 
 const b3 = doc('jpd346-3-1-single-cause-excess', 'Lesson 3 — Single cause & excess|||Bài 3 — Chỉ vì & quá nên: ばかりに, あまり',
@@ -305,9 +305,9 @@ B: 急いだ ばかりに、大事な 書類を 忘れたんだ。
   ]]);
 
 const b3q = quiz('jpd346-quiz-3', 'Quiz 3 — Single cause & excess|||Quiz 3 — Chỉ vì & quá nên', [
-  { id: 'q1', question: '"Chỉ vì không có tiền mà phải bỏ học" (một sơ suất → hậu quả xấu) dùng mẫu nào?|||"Just because I had no money, I gave up studying" uses which?', options: ['お金が なかったばかりに', 'お金が ないあまり', 'お金が ないものの', 'お金が ない次第'], correctIndex: 0, explanation: '〜ばかりに nhấn một nguyên nhân duy nhất dẫn tới kết quả xấu, kèm tiếc nuối.' },
-  { id: 'q2', question: '"Vì quá lo lắng nên không ngủ được" (mức độ quá cao) dùng mẫu nào?|||"So worried that I could not sleep" (excessive degree) uses which?', options: ['心配の あまり', '心配の ばかりに', '心配の おかげで', '心配の くせに'], correctIndex: 0, explanation: '〜あまり: mức độ (lo lắng) quá cao dẫn tới kết quả; danh từ + の + あまり.' },
-  { id: 'q3', question: 'Khác nhau chính giữa 〜ばかりに và 〜あまり là gì?|||Key difference between 〜ばかりに and 〜あまり?', options: ['ばかりに: tiếc một sơ suất → hậu quả xấu; あまり: nhấn mức độ thái quá|||ばかりに: regret over one cause; あまり: excessive degree', 'không khác gì|||no difference', 'cả hai đều chỉ tương lai|||both refer to the future', 'あまり chỉ dùng khi kết quả tốt|||あまり is only for good results'], correctIndex: 0, explanation: 'ばかりに đổ lỗi một nguyên nhân dẫn tới điều xấu; あまり nhấn "quá mức" sinh ra kết quả.' },
+  { id: 'q1', question: '"Just because I had no money, I gave up studying" uses which?|||"Chỉ vì không có tiền mà phải bỏ học" (một sơ suất → hậu quả xấu) dùng mẫu nào?', options: ['お金が なかったばかりに', 'お金が ないあまり', 'お金が ないものの', 'お金が ない次第'], correctIndex: 0, explanation: '〜ばかりに nhấn một nguyên nhân duy nhất dẫn tới kết quả xấu, kèm tiếc nuối.' },
+  { id: 'q2', question: '"So worried that I could not sleep" (excessive degree) uses which?|||"Vì quá lo lắng nên không ngủ được" (mức độ quá cao) dùng mẫu nào?', options: ['心配の あまり', '心配の ばかりに', '心配の おかげで', '心配の くせに'], correctIndex: 0, explanation: '〜あまり: mức độ (lo lắng) quá cao dẫn tới kết quả; danh từ + の + あまり.' },
+  { id: 'q3', question: 'Key difference between 〜ばかりに and 〜あまり?|||Khác nhau chính giữa 〜ばかりに và 〜あまり là gì?', options: ['ばかりに: regret over one cause; あまり: excessive degree|||ばかりに: tiếc một sơ suất → hậu quả xấu; あまり: nhấn mức độ thái quá', 'no difference|||không khác gì', 'both refer to the future|||cả hai đều chỉ tương lai', 'あまり is only for good results|||あまり chỉ dùng khi kết quả tốt'], correctIndex: 0, explanation: 'ばかりに đổ lỗi một nguyên nhân dẫn tới điều xấu; あまり nhấn "quá mức" sinh ra kết quả.' },
 ]);
 
 const b4 = doc('jpd346-4-1-inability-bad-possibility', 'Lesson 4 — Inability & bad possibility|||Bài 4 — Khó & có thể xấu: かねる, かねない',
@@ -376,9 +376,9 @@ B: 申し訳 ありませんが、その 条件では 引き受けかねます�
   ]]);
 
 const b4q = quiz('jpd346-quiz-4', 'Quiz 4 — Inability & bad possibility|||Quiz 4 — Khó & có thể xấu', [
-  { id: 'q1', question: 'Cách TỪ CHỐI lịch sự "khó lòng trả lời được" dùng mẫu nào?|||The polite refusal "I am unable to answer" uses which?', options: ['お答えしかねます', 'お答えしかねません', '答えるものの', '答えざるを得ません'], correctIndex: 0, explanation: '〜かねる (đuôi ます + かねる) là cách từ chối lịch sự: お答えしかねます.' },
-  { id: 'q2', question: '"Cứ làm quá sức thì có thể sinh bệnh" (khả năng xấu) dùng mẫu nào?|||"You could well get sick" (bad possibility) uses which?', options: ['病気に なりかねない', '病気に なりかねる', '病気に なるものの', '病気に なるあまり'], correctIndex: 0, explanation: '〜かねない (đuôi ます + かねない) chỉ một khả năng tiêu cực.' },
-  { id: 'q3', question: 'Nghĩa của 〜かねる và 〜かねない khác nhau thế nào?|||How do 〜かねる and 〜かねない differ?', options: ['かねる = không thể/khó làm; かねない = có thể xảy ra (điều xấu)|||かねる = cannot do; かねない = might happen (bad)', 'giống hệt nhau|||identical', 'cả hai đều là lời khuyên|||both are advice', 'かねない = không thể làm|||かねない = cannot do'], correctIndex: 0, explanation: 'かねる = bất khả (khó làm); かねない = có thể xảy ra điều xấu. Ngược nghĩa dù cùng gắn đuôi ます.' },
+  { id: 'q1', question: 'The polite refusal "I am unable to answer" uses which?|||Cách TỪ CHỐI lịch sự "khó lòng trả lời được" dùng mẫu nào?', options: ['お答えしかねます', 'お答えしかねません', '答えるものの', '答えざるを得ません'], correctIndex: 0, explanation: '〜かねる (đuôi ます + かねる) là cách từ chối lịch sự: お答えしかねます.' },
+  { id: 'q2', question: '"You could well get sick" (bad possibility) uses which?|||"Cứ làm quá sức thì có thể sinh bệnh" (khả năng xấu) dùng mẫu nào?', options: ['病気に なりかねない', '病気に なりかねる', '病気に なるものの', '病気に なるあまり'], correctIndex: 0, explanation: '〜かねない (đuôi ます + かねない) chỉ một khả năng tiêu cực.' },
+  { id: 'q3', question: 'How do 〜かねる and 〜かねない differ?|||Nghĩa của 〜かねる và 〜かねない khác nhau thế nào?', options: ['かねる = cannot do; かねない = might happen (bad)|||かねる = không thể/khó làm; かねない = có thể xảy ra (điều xấu)', 'identical|||giống hệt nhau', 'both are advice|||cả hai đều là lời khuyên', 'かねない = cannot do|||かねない = không thể làm'], correctIndex: 0, explanation: 'かねる = bất khả (khó làm); かねない = có thể xảy ra điều xấu. Ngược nghĩa dù cùng gắn đuôi ます.' },
 ]);
 
 const b5 = doc('jpd346-5-1-starting-point', 'Lesson 5 — Starting point|||Bài 5 — Nhân dịp: をきっかけに, を契機に',
@@ -447,9 +447,9 @@ B: アニメとの 出会いを きっかけに、始めました。
   ]]);
 
 const b5q = quiz('jpd346-quiz-5', 'Quiz 5 — Starting point|||Quiz 5 — Nhân dịp', [
-  { id: 'q1', question: 'Mẫu nào nghĩa "nhân dịp ~, lấy ~ làm động cơ" (trung tính, thường ngày)?|||Which means "taking ~ as a trigger" (neutral, everyday)?', options: ['〜をきっかけに', '〜を契機に', '〜に基づいて', '〜に沿って'], correctIndex: 0, explanation: '〜をきっかけに là cách trung tính, thường ngày; を契機に mới là bản trang trọng.' },
-  { id: 'q2', question: 'Bản TRANG TRỌNG, văn viết của 〜をきっかけに là mẫu nào?|||Which is the formal, written equivalent of 〜をきっかけに?', options: ['〜を契機に', '〜のあまり', '〜ものの', '〜つつも'], correctIndex: 0, explanation: '〜を契機に (けいき) trang trọng hơn, hay dùng với sự kiện lớn: 定年を 契機に.' },
-  { id: 'q3', question: '〜をきっかけに gắn với thành phần nào?|||〜をきっかけに attaches to what?', options: ['danh từ|||a noun', 'thể た|||the た-form', 'đuôi ます|||the ます-stem', 'thể ない|||the ない-form'], correctIndex: 0, explanation: 'Gắn thẳng vào danh từ: 留学を きっかけに, 事件を 契機に.' },
+  { id: 'q1', question: 'Which means "taking ~ as a trigger" (neutral, everyday)?|||Mẫu nào nghĩa "nhân dịp ~, lấy ~ làm động cơ" (trung tính, thường ngày)?', options: ['〜をきっかけに', '〜を契機に', '〜に基づいて', '〜に沿って'], correctIndex: 0, explanation: '〜をきっかけに là cách trung tính, thường ngày; を契機に mới là bản trang trọng.' },
+  { id: 'q2', question: 'Which is the formal, written equivalent of 〜をきっかけに?|||Bản TRANG TRỌNG, văn viết của 〜をきっかけに là mẫu nào?', options: ['〜を契機に', '〜のあまり', '〜ものの', '〜つつも'], correctIndex: 0, explanation: '〜を契機に (けいき) trang trọng hơn, hay dùng với sự kiện lớn: 定年を 契機に.' },
+  { id: 'q3', question: '〜をきっかけに attaches to what?|||〜をきっかけに gắn với thành phần nào?', options: ['a noun|||danh từ', 'the た-form|||thể た', 'the ます-stem|||đuôi ます', 'the ない-form|||thể ない'], correctIndex: 0, explanation: 'Gắn thẳng vào danh từ: 留学を きっかけに, 事件を 契機に.' },
 ]);
 
 const b6 = doc('jpd346-6-1-basis-guideline', 'Lesson 6 — Basis & guideline|||Bài 6 — Dựa trên & theo: に基づいて, に沿って',
@@ -518,9 +518,9 @@ B: 事実に 基づいて、正確に 書いて ください。
   ]]);
 
 const b6q = quiz('jpd346-quiz-6', 'Quiz 6 — Basis & guideline|||Quiz 6 — Dựa trên & theo', [
-  { id: 'q1', question: '"Viết báo cáo DỰA TRÊN sự thật (làm căn cứ)" dùng mẫu nào?|||"Write the report based on facts" uses which?', options: ['事実に 基づいて', '事実に 沿って', '事実を めぐって', '事実の あまり'], correctIndex: 0, explanation: '〜に基づいて: danh từ là căn cứ/nền tảng. 事実に 基づいて 書く.' },
-  { id: 'q2', question: '"Tiến hành công việc THEO đúng bản hướng dẫn (bám theo)" dùng mẫu nào?|||"Proceed in accordance with the manual" uses which?', options: ['マニュアルに 沿って', 'マニュアルに 基づいて', 'マニュアルを きっかけに', 'マニュアルとはいえ'], correctIndex: 0, explanation: '〜に沿って: bám theo một tuyến đã định (kế hoạch, đường lối, hướng dẫn).' },
-  { id: 'q3', question: 'Dạng bổ nghĩa danh từ của 〜に基づいて là gì?|||The noun-modifying form of 〜に基づいて is?', options: ['に基づく', 'に基づいで', 'に基づき', 'に基づけば'], correctIndex: 0, explanation: 'に基づいて → bổ nghĩa danh từ dùng に基づく / に基づいた: 事実に基づく判断.' },
+  { id: 'q1', question: '"Write the report based on facts" uses which?|||"Viết báo cáo DỰA TRÊN sự thật (làm căn cứ)" dùng mẫu nào?', options: ['事実に 基づいて', '事実に 沿って', '事実を めぐって', '事実の あまり'], correctIndex: 0, explanation: '〜に基づいて: danh từ là căn cứ/nền tảng. 事実に 基づいて 書く.' },
+  { id: 'q2', question: '"Proceed in accordance with the manual" uses which?|||"Tiến hành công việc THEO đúng bản hướng dẫn (bám theo)" dùng mẫu nào?', options: ['マニュアルに 沿って', 'マニュアルに 基づいて', 'マニュアルを きっかけに', 'マニュアルとはいえ'], correctIndex: 0, explanation: '〜に沿って: bám theo một tuyến đã định (kế hoạch, đường lối, hướng dẫn).' },
+  { id: 'q3', question: 'The noun-modifying form of 〜に基づいて is?|||Dạng bổ nghĩa danh từ của 〜に基づいて là gì?', options: ['に基づく', 'に基づいで', 'に基づき', 'に基づけば'], correctIndex: 0, explanation: 'に基づいて → bổ nghĩa danh từ dùng に基づく / に基づいた: 事実に基づく判断.' },
 ]);
 
 const b7 = doc('jpd346-7-1-process-contradiction', 'Lesson 7 — Process & contradiction|||Bài 7 — Đang dần & vừa vừa: つつある, つつも',
@@ -589,9 +589,9 @@ B: ええ、社会は 大きく 変化しつつ ありますね。
   ]]);
 
 const b7q = quiz('jpd346-quiz-7', 'Quiz 7 — Process & contradiction|||Quiz 7 — Đang dần & vừa vừa', [
-  { id: 'q1', question: '"Nền kinh tế đang dần hồi phục" (quá trình đang tiến triển) dùng mẫu nào?|||"The economy is gradually recovering" uses which?', options: ['回復しつつある', '回復しつつも', '回復するものの', '回復するあまり'], correctIndex: 0, explanation: '〜つつある: một quá trình biến đổi đang đều đặn tiến triển.' },
-  { id: 'q2', question: '"Biết là có hại mà vẫn không bỏ được" (dù ~ vẫn, mâu thuẫn) dùng mẫu nào?|||"Even though I know it is harmful, I cannot quit" uses which?', options: ['知りつつも', '知りつつある', '知るものの', '知る次第'], correctIndex: 0, explanation: '〜つつも nhấn mâu thuẫn: biết là sai nhưng vẫn làm; gần với ながらも.' },
-  { id: 'q3', question: '〜つつある và 〜つつも gắn vào phần nào của động từ?|||〜つつある and 〜つつも attach to which part of the verb?', options: ['đuôi ます (ます-stem)|||the ます-stem', 'thể た|||the た-form', 'thể từ điển|||the dictionary form', 'thể ない|||the ない-form'], correctIndex: 0, explanation: 'Gắn vào đuôi ます: 回復する → 回復しつつある, 知る → 知りつつも.' },
+  { id: 'q1', question: '"The economy is gradually recovering" uses which?|||"Nền kinh tế đang dần hồi phục" (quá trình đang tiến triển) dùng mẫu nào?', options: ['回復しつつある', '回復しつつも', '回復するものの', '回復するあまり'], correctIndex: 0, explanation: '〜つつある: một quá trình biến đổi đang đều đặn tiến triển.' },
+  { id: 'q2', question: '"Even though I know it is harmful, I cannot quit" uses which?|||"Biết là có hại mà vẫn không bỏ được" (dù ~ vẫn, mâu thuẫn) dùng mẫu nào?', options: ['知りつつも', '知りつつある', '知るものの', '知る次第'], correctIndex: 0, explanation: '〜つつも nhấn mâu thuẫn: biết là sai nhưng vẫn làm; gần với ながらも.' },
+  { id: 'q3', question: '〜つつある and 〜つつも attach to which part of the verb?|||〜つつある và 〜つつも gắn vào phần nào của động từ?', options: ['the ます-stem|||đuôi ます (ます-stem)', 'the た-form|||thể た', 'the dictionary form|||thể từ điển', 'the ない-form|||thể ない'], correctIndex: 0, explanation: 'Gắn vào đuôi ます: 回復する → 回復しつつある, 知る → 知りつつも.' },
 ]);
 
 const b8 = doc('jpd346-8-1-compulsion', 'Lesson 8 — Compulsion|||Bài 8 — Buộc phải & không thể không: ざるを得ない, ずにはいられない',
@@ -660,9 +660,9 @@ B: うん。締め切りが 近いから、やらざるを 得ないよ。
   ]]);
 
 const b8q = quiz('jpd346-quiz-8', 'Quiz 8 — Compulsion|||Quiz 8 — Buộc phải & không thể không', [
-  { id: 'q1', question: '"Là lệnh cấp trên nên BUỘC PHẢI tuân theo" (bị hoàn cảnh ép) dùng mẫu nào?|||"I have no choice but to obey" (forced by circumstance) uses which?', options: ['従わざるを得ない', '従わずにはいられない', '従うものの', '従いかねる'], correctIndex: 0, explanation: '〜ざるを得ない: bị hoàn cảnh bên ngoài ép, buộc phải làm dù không muốn.' },
-  { id: 'q2', question: '"Xúc động quá KHÔNG THỂ KHÔNG khóc" (thôi thúc từ bên trong) dùng mẫu nào?|||"I cannot help but cry" (inner impulse) uses which?', options: ['泣かずにはいられない', '泣かざるを得ない', '泣くものの', '泣きかねない'], correctIndex: 0, explanation: '〜ずにはいられない: thôi thúc bên trong không kìm được (khóc, cười).' },
-  { id: 'q3', question: 'Dạng đặc biệt của する với hai mẫu này là gì?|||What is the special する form for these patterns?', options: ['せざるを得ない / せずにはいられない', 'しざるを得ない / しずにはいられない', 'するざるを得ない / するずにはいられない', 'さざるを得ない / さずにはいられない'], correctIndex: 0, explanation: 'する chia bất quy tắc thành せ: せざるを得ない, せずにはいられない.' },
+  { id: 'q1', question: '"I have no choice but to obey" (forced by circumstance) uses which?|||"Là lệnh cấp trên nên BUỘC PHẢI tuân theo" (bị hoàn cảnh ép) dùng mẫu nào?', options: ['従わざるを得ない', '従わずにはいられない', '従うものの', '従いかねる'], correctIndex: 0, explanation: '〜ざるを得ない: bị hoàn cảnh bên ngoài ép, buộc phải làm dù không muốn.' },
+  { id: 'q2', question: '"I cannot help but cry" (inner impulse) uses which?|||"Xúc động quá KHÔNG THỂ KHÔNG khóc" (thôi thúc từ bên trong) dùng mẫu nào?', options: ['泣かずにはいられない', '泣かざるを得ない', '泣くものの', '泣きかねない'], correctIndex: 0, explanation: '〜ずにはいられない: thôi thúc bên trong không kìm được (khóc, cười).' },
+  { id: 'q3', question: 'What is the special する form for these patterns?|||Dạng đặc biệt của する với hai mẫu này là gì?', options: ['せざるを得ない / せずにはいられない', 'しざるを得ない / しずにはいられない', 'するざるを得ない / するずにはいられない', 'さざるを得ない / さずにはいられない'], correctIndex: 0, explanation: 'する chia bất quy tắc thành せ: せざるを得ない, せずにはいられない.' },
 ]);
 
 export default {
@@ -683,15 +683,15 @@ export default {
     requirements: 'Cần đã học <strong>JPD336 (Intermediate Japanese 2-B2.2)</strong> hoặc tương đương (JLPT N3 cuối - N2 đầu): dùng thành thạo các liên từ N2 đầu (について, おかげで, せいで, のに, 次第) và các thể động từ căn bản. Nên dùng app thẻ ghi nhớ (Anki) để luyện từ vựng N2 &amp; các cặp mẫu dễ nhầm mỗi ngày.',
   },
   sections: [
-    { title: '📚 Tài liệu & lộ trình|||📚 Materials & path', description: 'Giáo trình, app, từ điển, lộ trình 4 bước cho JLPT N2.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Nối tiếp JPD336, mục tiêu JLPT N2, trọng tâm chọn giữa các mẫu gần nghĩa.', lessons: [intro] },
-    { title: 'Bài 1 — Chỉ khi|||Lesson 1 — Necessary condition', description: '〜ないことには, 〜てはじめて.', lessons: [b1, b1q] },
-    { title: 'Bài 2 — Tuy nhưng|||Lesson 2 — Concession', description: '〜ものの, 〜とはいえ.', lessons: [b2, b2q] },
-    { title: 'Bài 3 — Chỉ vì & quá nên|||Lesson 3 — Single cause & excess', description: '〜ばかりに, 〜あまり.', lessons: [b3, b3q] },
-    { title: 'Bài 4 — Khó & có thể xấu|||Lesson 4 — Inability & bad possibility', description: '〜かねる, 〜かねない.', lessons: [b4, b4q] },
-    { title: 'Bài 5 — Nhân dịp|||Lesson 5 — Starting point', description: '〜をきっかけに, 〜を契機に.', lessons: [b5, b5q] },
-    { title: 'Bài 6 — Dựa trên & theo|||Lesson 6 — Basis & guideline', description: '〜に基づいて, 〜に沿って.', lessons: [b6, b6q] },
-    { title: 'Bài 7 — Đang dần & vừa vừa|||Lesson 7 — Process & contradiction', description: '〜つつある, 〜つつも.', lessons: [b7, b7q] },
-    { title: 'Bài 8 — Buộc phải & không thể không|||Lesson 8 — Compulsion', description: '〜ざるを得ない, 〜ずにはいられない.', lessons: [b8, b8q] },
+    { title: '📚 Materials & path|||📚 Tài liệu & lộ trình', description: 'Giáo trình, app, từ điển, lộ trình 4 bước cho JLPT N2.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Nối tiếp JPD336, mục tiêu JLPT N2, trọng tâm chọn giữa các mẫu gần nghĩa.', lessons: [intro] },
+    { title: 'Lesson 1 — Necessary condition|||Bài 1 — Chỉ khi', description: '〜ないことには, 〜てはじめて.', lessons: [b1, b1q] },
+    { title: 'Lesson 2 — Concession|||Bài 2 — Tuy nhưng', description: '〜ものの, 〜とはいえ.', lessons: [b2, b2q] },
+    { title: 'Lesson 3 — Single cause & excess|||Bài 3 — Chỉ vì & quá nên', description: '〜ばかりに, 〜あまり.', lessons: [b3, b3q] },
+    { title: 'Lesson 4 — Inability & bad possibility|||Bài 4 — Khó & có thể xấu', description: '〜かねる, 〜かねない.', lessons: [b4, b4q] },
+    { title: 'Lesson 5 — Starting point|||Bài 5 — Nhân dịp', description: '〜をきっかけに, 〜を契機に.', lessons: [b5, b5q] },
+    { title: 'Lesson 6 — Basis & guideline|||Bài 6 — Dựa trên & theo', description: '〜に基づいて, 〜に沿って.', lessons: [b6, b6q] },
+    { title: 'Lesson 7 — Process & contradiction|||Bài 7 — Đang dần & vừa vừa', description: '〜つつある, 〜つつも.', lessons: [b7, b7q] },
+    { title: 'Lesson 8 — Compulsion|||Bài 8 — Buộc phải & không thể không', description: '〜ざるを得ない, 〜ずにはいられない.', lessons: [b8, b8q] },
   ],
 };

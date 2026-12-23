@@ -549,7 +549,7 @@ Ch7 (十个成语 dùng như ẩn dụ có sẵn — xem Chương 7)
   ]]);
 
 const c8q = quiz('cic401-quiz-8', 'Quiz 8 — HSK6 review|||Quiz 8 — Ôn tập HSK6', [
-  { id: 'q1', question: 'Trong khung 5 đoạn của bài nghị luận (议论文), đoạn "让步与反驳" nằm ở vị trí nào?', options: ['Đoạn 3, sau luận chứng ủng hộ và trước phần đào sâu', 'Đoạn mở bài đầu tiên', 'Đoạn kết luận cuối cùng', 'Không thuộc cấu trúc bài nghị luận'], correctIndex: 0, explanation: 'Khung 5 đoạn: mở bài → luận chứng ủng hộ → nhượng bộ &amp; phản bác → đào sâu → kết luận.' },
+  { id: 'q1', question: 'Trong khung 5 đoạn của bài nghị luận (议论文), đoạn "让步与反驳" nằm ở vị trí nào?', options: ['Đoạn 3, sau luận chứng ủng hộ và trước phần đào sâu', 'Đoạn mở bài đầu tiên', 'Đoạn kết luận cuối cùng', 'Không thuộc cấu trúc bài nghị luận'], correctIndex: 0, explanation: 'Khung 5 đoạn: mở bài → luận chứng ủng hộ → nhượng bộ & phản bác → đào sâu → kết luận.' },
   { id: 'q2', question: 'Chiến thuật đọc hiểu HSK6 khuyên nên chú ý từ nào để tìm điểm "bản lề" của lập luận?', options: ['而/但是/然而/却', '的/了/吗/呢', '一/二/三/四', '很/太/非常/特别'], correctIndex: 0, explanation: 'Các từ chuyển ý như 而/但是/然而/却 đánh dấu chỗ lập luận đổi hướng — câu sau đó thường chứa ý chính.' },
   { id: 'q3', question: 'Vì sao nên thuộc sẵn MỘT khung kết luận (综上所述…归根结底…) thay vì ứng biến mỗi lần?', options: ['Vì một kết luận vững chắc, tái sử dụng được ăn điểm cao hơn ứng biến vội vàng dưới áp lực thời gian', 'Vì giám khảo chỉ chấm điểm đoạn kết luận', 'Vì đề thi không cho phép viết kết luận khác nhau giữa các bài', 'Vì từ vựng trong đoạn kết luận không được lặp lại ở đoạn khác'], correctIndex: 0, explanation: 'Một khung kết luận đã luyện kỹ giúp tránh lỗi cấu trúc/ngữ pháp khi viết vội trong thời gian thi có hạn.' },
 ]);
@@ -572,13 +572,13 @@ export default {
     requirements: 'Đã học xong CIC303 (hoặc đạt HSK5-6 tương đương): đọc hiểu 2.500+ từ vựng, nắm ngữ pháp trung-cao cấp. Đây là môn cuối cùng của chuỗi CIC, tiếp nối trực tiếp CIC303.',
   },
   sections: [
-    { title: 'Chương 1 — Vấn đề xã hội đương đại & bình luận|||Chapter 1 — Contemporary social issues & commentary', description: '内卷, 躺平, 信息茧房; 不仅仅是…更是…, 说到底.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Kinh tế, đổi mới & khởi nghiệp|||Chapter 2 — Economy, innovation & entrepreneurship', description: '独角兽企业, 颠覆式创新, 估值; 在…的背景下, 只有…才能….', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Khoa học, trí tuệ nhân tạo & đạo đức|||Chapter 3 — Science, AI & ethics', description: '算法偏见, 问责机制, 双刃剑; 与其说…不如说….', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Triết học & tư tưởng truyền thống Trung Hoa|||Chapter 4 — Philosophy & traditional Chinese thought', description: '中庸之道, 天人合一, 无为而治; 归根结底.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Văn học kinh điển & hiện đại|||Chapter 5 — Classic & modern Chinese literature', description: '乡土文学, 批判现实主义; 通过…表达了…, 字里行间.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Ngôn ngữ chính luận & phản biện|||Chapter 6 — Argumentative language & critical thinking', description: '逻辑漏洞, 以偏概全, 循环论证; 诚然…但是….', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Thành ngữ, điển cố & ẩn dụ văn hoá|||Chapter 7 — Idioms, allusions & cultural metaphor', description: '10 thành ngữ mới (画龙点睛, 破釜沉舟, 未雨绸缪…) kèm điển tích.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Ôn tập HSK6|||Chapter 8 — HSK6 review', description: 'Khung bài luận 议论文, chiến thuật đọc hiểu, bảng tổng hợp mẫu câu.', lessons: [c8, c8q] },
+    { title: 'Chapter 1 — Contemporary social issues & commentary|||Chương 1 — Vấn đề xã hội đương đại & bình luận', description: '内卷, 躺平, 信息茧房; 不仅仅是…更是…, 说到底.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Economy, innovation & entrepreneurship|||Chương 2 — Kinh tế, đổi mới & khởi nghiệp', description: '独角兽企业, 颠覆式创新, 估值; 在…的背景下, 只有…才能….', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Science, AI & ethics|||Chương 3 — Khoa học, trí tuệ nhân tạo & đạo đức', description: '算法偏见, 问责机制, 双刃剑; 与其说…不如说….', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Philosophy & traditional Chinese thought|||Chương 4 — Triết học & tư tưởng truyền thống Trung Hoa', description: '中庸之道, 天人合一, 无为而治; 归根结底.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Classic & modern Chinese literature|||Chương 5 — Văn học kinh điển & hiện đại', description: '乡土文学, 批判现实主义; 通过…表达了…, 字里行间.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Argumentative language & critical thinking|||Chương 6 — Ngôn ngữ chính luận & phản biện', description: '逻辑漏洞, 以偏概全, 循环论证; 诚然…但是….', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Idioms, allusions & cultural metaphor|||Chương 7 — Thành ngữ, điển cố & ẩn dụ văn hoá', description: '10 thành ngữ mới (画龙点睛, 破釜沉舟, 未雨绸缪…) kèm điển tích.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — HSK6 review|||Chương 8 — Ôn tập HSK6', description: 'Khung bài luận 议论文, chiến thuật đọc hiểu, bảng tổng hợp mẫu câu.', lessons: [c8, c8q] },
   ],
 };

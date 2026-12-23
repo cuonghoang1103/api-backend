@@ -354,7 +354,7 @@ for row in cur.fetchall():
     print(row)
 conn.commit(); conn.close()
 </code></pre>
-<div class="pitfall"><b>ĐỪNG ghép chuỗi vào câu SQL</b> (vd "... WHERE name='" + user + "'") — đó là lỗ hổng <b>SQL injection</b>. Luôn dùng tham số hoá với dấu <code>?</code> như trên.</div>`,
+<div class="pitfall"><b>NEVER build SQL by joining strings</b> (e.g. "... WHERE name='" + user + "'") — that is a <b>SQL injection</b> hole. Always use parameters with <code>?</code> as above.</div>`,
     `<span class="eyebrow">PRP201c · Chương 6 · Bài 6.1</span>
 <h2>SQL &amp; cơ sở dữ liệu</h2>
 <p class="lead">Cơ sở dữ liệu quan hệ lưu dữ liệu trong <strong>bảng</strong> (hàng &amp; cột có kiểu). <strong>Khoá chính</strong> định danh duy nhất một hàng; <strong>khoá ngoại</strong> liên kết tới bảng khác. <strong>SQL</strong> là ngôn ngữ truy vấn.</p>
@@ -525,13 +525,13 @@ export default {
     requirements: 'Không cần nền lập trình trước. Cần cài Python 3 (hoặc dùng Google Colab); gói requests qua pip.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Vì sao Python, 4 CLO, lộ trình.', lessons: [intro] },
-    { title: 'Chương 1 — Python cơ bản|||Chapter 1 — Basics', description: 'Biến, kiểu, nhập/xuất, thụt lề.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Điều khiển luồng|||Chapter 2 — Control flow', description: 'if/elif/else, for, while, break/continue.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Cấu trúc dữ liệu|||Chapter 3 — Data structures', description: 'list/tuple/dict/set, comprehension.', lessons: [c3, c3e, c3q] },
-    { title: 'Chương 4 — Hàm, module & file|||Chapter 4 — Functions, modules & files', description: 'Hàm, import, file với with, try/except.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Xử lý dữ liệu|||Chapter 5 — Data processing', description: 'CSV, JSON, API (requests).', lessons: [c5, c5q] },
-    { title: 'Chương 6 — SQL & cơ sở dữ liệu|||Chapter 6 — SQL & databases', description: 'Thiết kế bảng, SQL, sqlite3, chống injection.', lessons: [c6, c6e, c6q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Vì sao Python, 4 CLO, lộ trình.', lessons: [intro] },
+    { title: 'Chapter 1 — Basics|||Chương 1 — Python cơ bản', description: 'Biến, kiểu, nhập/xuất, thụt lề.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Control flow|||Chương 2 — Điều khiển luồng', description: 'if/elif/else, for, while, break/continue.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Data structures|||Chương 3 — Cấu trúc dữ liệu', description: 'list/tuple/dict/set, comprehension.', lessons: [c3, c3e, c3q] },
+    { title: 'Chapter 4 — Functions, modules & files|||Chương 4 — Hàm, module & file', description: 'Hàm, import, file với with, try/except.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Data processing|||Chương 5 — Xử lý dữ liệu', description: 'CSV, JSON, API (requests).', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — SQL & databases|||Chương 6 — SQL & cơ sở dữ liệu', description: 'Thiết kế bảng, SQL, sqlite3, chống injection.', lessons: [c6, c6e, c6q] },
   ],
 };

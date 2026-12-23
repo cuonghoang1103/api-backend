@@ -7,7 +7,7 @@
  * client bỏ đi thì res 'finish' không bắn ⇒ log bằng 'close'; lỗi kết nối Prisma 7 có message rỗng, nguyên nhân ở e.code (ECONNREFUSED).
  * Sự cố có nguồn (GET 200, 24/11/2026): The Verge 03/05/2018 — Twitter ghi mật khẩu chưa băm vào log nội bộ.
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const SCHEMA = `// Lược đồ ChiaSe — viết theo docs/schema-nhap.sql (Chương 1). Tên model/trường kiểu TypeScript (camelCase),
 // tên bảng/cột trong PostgreSQL kiểu SQL (snake_case) nhờ @@map/@map.
@@ -296,17 +296,17 @@ Nhận SIGINT, đang tắt…
 Đã đóng HTTP và kết nối CSDL.`;
 
 const THE = [
-  lienKet({ khoa: 'prisma-orm', bai: 'pr-2-2-thuoc-tinh-truong', title: 'Prisma ORM 2.2 — Thuộc tính trường: đủ mọi @', sub: '@id, @default, @unique, @map, @db.* — từng cái một.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'prisma-orm', bai: 'pr-6-3-viet-tay', title: 'Prisma ORM 6.3 — Migration viết tay', sub: '--create-only và những gì schema.prisma không nói được.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'prisma-orm', bai: 'pr-9-4-connection-pool', title: 'Prisma ORM 9.4 — Connection pool, tính bằng số học', sub: 'Chọn max của pool bằng con số, không đoán.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-15-6-health-check-canh-bao', title: 'Node.js 15.6 — Health check, cảnh báo, và chuyện bị gọi dậy lúc 3 giờ sáng', sub: 'Liveness vs readiness, cảnh báo đúng chỗ.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'prisma-orm', bai: 'pr-2-2-thuoc-tinh-truong', title: 'Prisma ORM 2.2 — Field attributes: every `@`|||Prisma ORM 2.2 — Thuộc tính trường: đủ mọi @', sub: '@id, @default, @unique, @map, @db.*, one by one.|||@id, @default, @unique, @map, @db.* — từng cái một.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'prisma-orm', bai: 'pr-6-3-viet-tay', title: 'Prisma ORM 6.3 — Hand-written migrations|||Prisma ORM 6.3 — Migration viết tay', sub: '--create-only, and what schema.prisma cannot express.|||--create-only và những gì schema.prisma không nói được.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'prisma-orm', bai: 'pr-9-4-connection-pool', title: 'Prisma ORM 9.4 — The connection pool, sized by arithmetic|||Prisma ORM 9.4 — Connection pool, tính bằng số học', sub: 'Choosing the pool max from numbers, not by guessing.|||Chọn max của pool bằng con số, không đoán.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-15-6-health-check-canh-bao', title: 'Node.js 15.6 — Health checks, alerts, and being woken at 3am|||Node.js 15.6 — Health check, cảnh báo, và chuyện bị gọi dậy lúc 3 giờ sáng', sub: 'Liveness vs readiness, alerting in the right place.|||Liveness vs readiness, cảnh báo đúng chỗ.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📰', 'The Verge (03/05/2018) — Twitter password bug', 'Lỗi khiến mật khẩu được ghi dạng chữ thường vào log nội bộ trước khi băm; Twitter khuyên cả 330 triệu người dùng đổi mật khẩu.', 'https://www.theverge.com/2018/5/3/17316684/twitter-password-bug-security-flaw-exposed-change-now'),
-  nguon('📘', 'Prisma Docs — Excluding fields (omit)', 'omit theo truy vấn và omit toàn cục khi tạo PrismaClient.', 'https://www.prisma.io/docs/orm/prisma-client/queries/excluding-fields'),
-  nguon('📘', 'Prisma Docs — Error reference', 'Bảng mã lỗi P2002, P2039…', 'https://www.prisma.io/docs/orm/reference/error-reference'),
-  nguon('📘', 'PostgreSQL 18 — UUID functions', 'uuidv7(): UUID có tiền tố thời gian, sắp xếp được.', 'https://www.postgresql.org/docs/18/functions-uuid.html'),
+  nguon('📰', 'The Verge (03/05/2018) — Twitter password bug', 'A bug wrote plain-text passwords to an internal log before hashing; Twitter advised all 330 million users to change their password.|||Lỗi khiến mật khẩu được ghi dạng chữ thường vào log nội bộ trước khi băm; Twitter khuyên cả 330 triệu người dùng đổi mật khẩu.', 'https://www.theverge.com/2018/5/3/17316684/twitter-password-bug-security-flaw-exposed-change-now'),
+  nguon('📘', 'Prisma Docs — Excluding fields (omit)', 'omit per query, and a global omit when creating PrismaClient.|||omit theo truy vấn và omit toàn cục khi tạo PrismaClient.', 'https://www.prisma.io/docs/orm/prisma-client/queries/excluding-fields'),
+  nguon('📘', 'Prisma Docs — Error reference', 'The error code table: P2002, P2039…|||Bảng mã lỗi P2002, P2039…', 'https://www.prisma.io/docs/orm/reference/error-reference'),
+  nguon('📘', 'PostgreSQL 18 — UUID functions', 'uuidv7(): a UUID with a time prefix, sortable.|||uuidv7(): UUID có tiền tố thời gian, sắp xếp được.', 'https://www.postgresql.org/docs/18/functions-uuid.html'),
 ].join('\n');
 
 const MERMAID = `sequenceDiagram
@@ -473,8 +473,8 @@ ${spring(true, 'Spring Boot Actuator gives you /actuator/health with a database 
 <li>Log on 'close', never bodies or headers (Twitter 2018); log <code>e.code</code> for Prisma connection errors.</li>
 <li>SIGINT/SIGTERM → close server → disconnect → exit.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · User & health</span>
@@ -618,8 +618,8 @@ ${spring(false, 'Spring Boot Actuator cho sẵn /actuator/health có chỉ báo 
 <li>Log khi 'close', không bao giờ ghi body hay header (Twitter 2018); ghi <code>e.code</code> với lỗi kết nối Prisma.</li>
 <li>SIGINT/SIGTERM → đóng server → ngắt CSDL → thoát.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

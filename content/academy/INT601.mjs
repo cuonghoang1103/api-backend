@@ -46,7 +46,7 @@ export default {
 
 <h3>The system in one picture — client / server / database</h3>
 <div class="lz-flow">
-  <div class="lz-step"><div class="lz-k">1</div><div class="lz-t">React SPA (browser)</div><div class="lz-d">Vite · axios · UI đặt lịch</div></div>
+  <div class="lz-step"><div class="lz-k">1</div><div class="lz-t">React SPA (browser)</div><div class="lz-d">Vite · axios · booking UI</div></div>
   <div class="lz-step"><div class="lz-k">2</div><div class="lz-t">Spring Boot REST API</div><div class="lz-d">Controller→Service→Repository · JWT</div></div>
   <div class="lz-step"><div class="lz-k">3</div><div class="lz-t">PostgreSQL</div><div class="lz-d">users · doctors · slots · appointments</div></div>
 </div>
@@ -303,7 +303,7 @@ LỄ TÂN xác nhận ──▶ trạng thái lịch: PENDING ──▶ CONFIRME
 </tbody>
 </table>
 
-<div class="callout ok"><strong>Fastest Postgres:</strong> don't install it — run it in Docker. <code>docker run --name clinic-db -e POSTGRES_PASSWORD=clinic -e POSTGRES_DB=clinic -p 5432:5432 -d postgres:16</code>. One command, throwaway, identical to production.</div>
+<div class="callout ok"><strong>Fastest Postgres:</strong> don't install it — run it in Docker. <code>docker run --name clinic-db -e POSTGRES_PASSWORD=clinic -e POSTGRES_DB=clinic -p 127.0.0.1:5432:5432 -d postgres:16</code>. One command, throwaway, identical to production.</div>
 
 <a class="link-card dl" href="/exp-hub/int601-cai-dat-moi-truong?ref=%2Fcourses%2Fclinic-appointment-booking-system%2Flearn&reflabel=INT601" target="_blank" rel="noopener">
   <span class="lc-ico">⬇️</span>
@@ -331,7 +331,7 @@ LỄ TÂN xác nhận ──▶ trạng thái lịch: PENDING ──▶ CONFIRME
 </tbody>
 </table>
 
-<div class="callout ok"><strong>Postgres nhanh nhất:</strong> đừng cài — chạy trong Docker. <code>docker run --name clinic-db -e POSTGRES_PASSWORD=clinic -e POSTGRES_DB=clinic -p 5432:5432 -d postgres:16</code>. Một lệnh, dùng xong xoá, giống hệt production.</div>
+<div class="callout ok"><strong>Postgres nhanh nhất:</strong> đừng cài — chạy trong Docker. <code>docker run --name clinic-db -e POSTGRES_PASSWORD=clinic -e POSTGRES_DB=clinic -p 127.0.0.1:5432:5432 -d postgres:16</code>. Một lệnh, dùng xong xoá, giống hệt production.</div>
 
 <a class="link-card dl" href="/exp-hub/int601-cai-dat-moi-truong?ref=%2Fcourses%2Fclinic-appointment-booking-system%2Flearn&reflabel=INT601" target="_blank" rel="noopener">
   <span class="lc-ico">⬇️</span>
@@ -1084,7 +1084,7 @@ Controller ──DTO──▶ Service ──entity──▶ Repository ──SQL
 <div class="out"><b>1.</b> POST /api/auth/register { "email":"an@mail.com", "password":"Secret123", "fullName":"An" }
    → 201 Created
 <b>2.</b> POST /api/auth/login    { "email":"an@mail.com", "password":"Secret123" }
-   → 200 { "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhbkBtYWlsLmNvbS...", "role":"PATIENT" }
+   → 200 { "token": "eyJhbG...", "role":"PATIENT" }
 <b>3.</b> GET /api/appointments/mine   Header: Authorization: Bearer eyJhbGciOiJIUzI1...
    → 200 [ ...An's appointments... ]
 <b>Wrong password?</b> step 2 → 401 Unauthorized (same message whether email or password is wrong — see pitfall).</div>
@@ -1142,7 +1142,7 @@ Controller ──DTO──▶ Service ──entity──▶ Repository ──SQL
 <div class="out"><b>1.</b> POST /api/auth/register { "email":"an@mail.com", "password":"Secret123", "fullName":"An" }
    → 201 Created
 <b>2.</b> POST /api/auth/login    { "email":"an@mail.com", "password":"Secret123" }
-   → 200 { "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhbkBtYWlsLmNvbS...", "role":"PATIENT" }
+   → 200 { "token": "eyJhbG...", "role":"PATIENT" }
 <b>3.</b> GET /api/appointments/mine   Header: Authorization: Bearer eyJhbGciOiJIUzI1...
    → 200 [ ...các lịch của An... ]
 <b>Sai mật khẩu?</b> bước 2 → 401 Unauthorized (cùng một thông báo dù email hay mật khẩu sai — xem bẫy).</div>

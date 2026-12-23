@@ -5,12 +5,12 @@
  * (JSON, /docs 404, x-api-key bị che), production sai (3 lỗi một lần, thoát mã 1, lỗi khởi động in dạng văn bản của ConsoleLogger);
  * env.schema.spec.ts 6/6 xanh (Vitest 4.1.12 trên máy nhà).
  */
-import { lienKet } from '../_chung.mjs';
+import { lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'docker', bai: 'dk-4-4-arg-env', title: 'Docker 4.4 — ARG và ENV: lúc dựng so với lúc chạy', sub: 'Chương 11 đóng gói đúng bản build này vào image và truyền biến bằng -e / --env-file.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-4-4-arg-env', title: 'Docker 4.4 — ARG and ENV: build time versus run time|||Docker 4.4 — ARG và ENV: lúc dựng so với lúc chạy', sub: 'Chapter 11 packs this same build into an image and passes variables with -e / --env-file.|||Chương 11 đóng gói đúng bản build này vào image và truyền biến bằng -e / --env-file.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 const MA_SCHEMA = "// env.schema.ts — MỘT nơi khai mọi biến môi trường của ứng dụng (kiểu + luật + mặc định)\nimport { z } from 'zod';\n\nconst coDung = z.enum(['true', 'false']).transform((v) => v === 'true');\n\nexport const EnvSchema = z.object({\n  NODE_ENV: z.enum(['development', 'test', 'production']),\n  PORT: z.coerce.number().int().min(1).max(65535).default(3000),\n  LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'silent']).default('info'),\n  API_KEYS: z.string().transform((s) => s.split(',').map((x) => x.trim()).filter(Boolean)).pipe(z.array(z.string().min(16)).min(1)),\n  SWAGGER: coDung.default(false),\n  CORS_ORIGINS: z.string().default('').transform((s) => s.split(',').map((x) => x.trim()).filter(Boolean)).pipe(z.array(z.url())),\n}).superRefine((e, ctx) => {                                          // luật GIỮA các biến: production chặt hơn\n  if (e.NODE_ENV === 'production' && e.SWAGGER) ctx.addIssue({ code: 'custom', path: ['SWAGGER'], message: 'không bật /docs ở production' });\n  if (e.NODE_ENV === 'production' && e.LOG_LEVEL === 'debug') ctx.addIssue({ code: 'custom', path: ['LOG_LEVEL'], message: 'debug ở production ghi quá nhiều (và dễ lộ dữ liệu)' });\n});\nexport type Env = z.infer<typeof EnvSchema>;";
 const MA_CFG = "// config.module.ts — production chỉ đọc biến THẬT của tiến trình; dev/test đọc thêm tệp .env.<môi trường>\nimport { Module } from '@nestjs/common';\nimport { ConfigModule } from '@nestjs/config';\nimport { EnvSchema } from './env.schema.js';\n\nconst moiTruong = process.env.NODE_ENV ?? 'development';   // đọc ở đây là CHỦ Ý: chọn tệp trước khi nạp\n@Module({\n  imports: [ConfigModule.forRoot({\n    isGlobal: true,\n    cache: true,\n    ignoreEnvFile: moiTruong === 'production',\n    envFilePath: [`.env.${moiTruong}.local`, `.env.${moiTruong}`],\n    validationSchema: EnvSchema,\n    skipProcessEnv: true,\n  })],\n})\nexport class AppConfigModule {}";
@@ -98,7 +98,7 @@ export default {
 <li><strong>Why should production ignore .env files?</strong> The platform (Docker, Kubernetes, CI) is the source of truth; a forgotten file on a server silently overriding nothing — or everything — is a classic incident.</li>
 <li><strong>How do you validate relations between variables?</strong> A refinement on the whole object (<code>superRefine</code>), tested like any business rule.</li>
 </ol>
-${THE}
+${ve(THE, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -170,7 +170,7 @@ ${THE}
 <li><strong>Vì sao production nên bỏ qua tệp .env?</strong> Nền tảng (Docker, Kubernetes, CI) là nguồn sự thật; một tệp bị quên trên máy chủ âm thầm ghi đè — hoặc không ghi đè — là một sự cố kinh điển.</li>
 <li><strong>Kiểm quan hệ giữa các biến thế nào?</strong> Một luật tinh chỉnh trên cả object (<code>superRefine</code>), được test như mọi luật nghiệp vụ.</li>
 </ol>
-${THE}
+${ve(THE, 'vi')}
 </div>
 `,
 };

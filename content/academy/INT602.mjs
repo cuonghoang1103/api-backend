@@ -46,7 +46,7 @@ export default {
 
 <h3>The system in one picture — client / server / database</h3>
 <div class="lz-flow">
-  <div class="lz-step"><div class="lz-k">1</div><div class="lz-t">React SPA (browser)</div><div class="lz-d">Vite · axios · UI mượn/trả/đặt trước</div></div>
+  <div class="lz-step"><div class="lz-k">1</div><div class="lz-t">React SPA (browser)</div><div class="lz-d">Vite · axios · borrow/return/reserve UI</div></div>
   <div class="lz-step"><div class="lz-k">2</div><div class="lz-t">Spring Boot REST API</div><div class="lz-d">Controller→Service→Repository · JWT</div></div>
   <div class="lz-step"><div class="lz-k">3</div><div class="lz-t">PostgreSQL</div><div class="lz-d">users · books · book_copies · loans · reservations</div></div>
 </div>
@@ -303,7 +303,7 @@ THÀNH VIÊN trả bản sách ──▶ lượt mượn RETURNED ──▶ bả
 </tbody>
 </table>
 
-<div class="callout ok"><strong>Fastest Postgres:</strong> don't install it — run it in Docker. <code>docker run --name library-db -e POSTGRES_PASSWORD=library -e POSTGRES_DB=library -p 5432:5432 -d postgres:16</code>. One command, throwaway, identical to production.</div>
+<div class="callout ok"><strong>Fastest Postgres:</strong> don't install it — run it in Docker. <code>docker run --name library-db -e POSTGRES_PASSWORD=library -e POSTGRES_DB=library -p 127.0.0.1:5432:5432 -d postgres:16</code>. One command, throwaway, identical to production.</div>
 
 <a class="link-card dl" href="/exp-hub/int602-cai-dat-moi-truong?ref=%2Fcourses%2Flibrary-management-system%2Flearn&reflabel=INT602" target="_blank" rel="noopener">
   <span class="lc-ico">⬇️</span>
@@ -331,7 +331,7 @@ THÀNH VIÊN trả bản sách ──▶ lượt mượn RETURNED ──▶ bả
 </tbody>
 </table>
 
-<div class="callout ok"><strong>Postgres nhanh nhất:</strong> đừng cài — chạy trong Docker. <code>docker run --name library-db -e POSTGRES_PASSWORD=library -e POSTGRES_DB=library -p 5432:5432 -d postgres:16</code>. Một lệnh, dùng xong xoá, giống hệt production.</div>
+<div class="callout ok"><strong>Postgres nhanh nhất:</strong> đừng cài — chạy trong Docker. <code>docker run --name library-db -e POSTGRES_PASSWORD=library -e POSTGRES_DB=library -p 127.0.0.1:5432:5432 -d postgres:16</code>. Một lệnh, dùng xong xoá, giống hệt production.</div>
 
 <a class="link-card dl" href="/exp-hub/int602-cai-dat-moi-truong?ref=%2Fcourses%2Flibrary-management-system%2Flearn&reflabel=INT602" target="_blank" rel="noopener">
   <span class="lc-ico">⬇️</span>
@@ -1152,7 +1152,7 @@ Controller ──DTO──▶ Service ──entity──▶ Repository ──SQL
 <div class="out"><b>1.</b> POST /api/auth/register { "email":"an@mail.com", "password":"Secret123", "fullName":"An" }
    → 201 Created
 <b>2.</b> POST /api/auth/login    { "email":"an@mail.com", "password":"Secret123" }
-   → 200 { "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhbkBtYWlsLmNvbS...", "role":"MEMBER" }
+   → 200 { "token": "eyJhbG...", "role":"MEMBER" }
 <b>3.</b> GET /api/loans/mine   Header: Authorization: Bearer eyJhbGciOiJIUzI1...
    → 200 [ ...An's loans... ]
 <b>Wrong password?</b> step 2 → 401 Unauthorized (same message whether email or password is wrong — see pitfall).</div>
@@ -1210,7 +1210,7 @@ Controller ──DTO──▶ Service ──entity──▶ Repository ──SQL
 <div class="out"><b>1.</b> POST /api/auth/register { "email":"an@mail.com", "password":"Secret123", "fullName":"An" }
    → 201 Created
 <b>2.</b> POST /api/auth/login    { "email":"an@mail.com", "password":"Secret123" }
-   → 200 { "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhbkBtYWlsLmNvbS...", "role":"MEMBER" }
+   → 200 { "token": "eyJhbG...", "role":"MEMBER" }
 <b>3.</b> GET /api/loans/mine   Header: Authorization: Bearer eyJhbGciOiJIUzI1...
    → 200 [ ...các lượt mượn của An... ]
 <b>Sai mật khẩu?</b> bước 2 → 401 Unauthorized (cùng một thông báo dù email hay mật khẩu sai — xem bẫy).</div>

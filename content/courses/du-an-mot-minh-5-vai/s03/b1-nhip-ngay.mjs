@@ -138,7 +138,7 @@ ${tomTat([
   t('Log truthful focus hours in 0.5h steps daily on CT Work so Project Tracking <code>TimeLogs</code> and Git history tell one consistent story.', 'Ghi giờ tập trung thật theo bậc 0,5h mỗi tối trên CT Work để <code>TimeLogs</code> và lịch sử Git kể cùng một câu chuyện nhất quán.'),
   t('Enforce the 2h/24h Blocker Protocol and redact all tokens/secrets before pasting logs into any ticket comment.', 'Áp quy tắc Blocker 2h/24h và luôn che sạch token/bí mật trước khi dán log vào bất kỳ bình luận thẻ nào.')
 ], en)}
-<p>${t('Cross-references: ', 'Đọc thêm: ')}${cs('agile-teamwork', 'agl-6-1-standup', 'Agile Teamwork 6.1 — Standup')} · ${cs('agile-teamwork', 'agl-1-3-kanban', '1.3 — Kanban & WIP')} · ${cs('huong-dan-ct-work', 'ctw-02-board-hang-ngay', 'Board CT Work')} · ${cs('huong-dan-ct-work', 'ctw-03-the-viec-chi-tiet', 'Thẻ việc CT Work')}. ${t('Next: ', 'Bài tiếp: ')}${dm('dm5-3-2-nhip-tuan-weekly-report', t('3.2 — Weekly Rhythm: Weekly Report, Tracking Sync & Lecturer Review', '3.2 — Nhịp tuần: Weekly Report, cập nhật Project Tracking và buổi review với giảng viên'))}.</p>
+<p>${t('Cross-references: ', 'Đọc thêm: ')}${cs('agile-teamwork', 'agl-6-1-standup', 'Agile Teamwork 6.1 — Standup')} · ${cs('agile-teamwork', 'agl-1-3-kanban', '1.3 — Kanban & WIP')} · ${cs('huong-dan-ct-work', 'ctw-02-board-hang-ngay', 'Board CT Work')} · ${cs('huong-dan-ct-work', 'ctw-03-the-viec-chi-tiet', t('CT Work issues', 'Thẻ việc CT Work'))}. ${t('Next: ', 'Bài tiếp: ')}${dm('dm5-3-2-nhip-tuan-weekly-report', t('3.2 — Weekly Rhythm: Weekly Report, Tracking Sync & Lecturer Review', '3.2 — Nhịp tuần: Weekly Report, cập nhật Project Tracking và buổi review với giảng viên'))}.</p>
 `);
 };
 

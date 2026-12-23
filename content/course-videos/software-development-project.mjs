@@ -77,5 +77,6 @@ export default {
     'swp391-chuan-dau-ra': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-development-project/00-gioi-thieu-mon-hoc/00-05-chuan-dau-ra-va-bo-nop-b0f9063b.mp4' }, defaultVideoTrack: 'VI'},
     'swp391-milestone-1-checklist': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-development-project/02-phan-tich-yeu-cau-srs/02-06-checklist-nop-iteration-1-d3f94ae6.mp4' }, defaultVideoTrack: 'VI'},
     'swp391-p-5-loi-mat-diem': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-development-project/12-du-an-nhom-that/12-05-nhom-mat-diem-o-dau-8e4ffc42.mp4' }, defaultVideoTrack: 'VI'},
+    'swp391-3-11-so-do-trang-thai': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-development-project/03-thiet-ke-he-thong-csdl/03-11-so-do-trang-thai-237ab276.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

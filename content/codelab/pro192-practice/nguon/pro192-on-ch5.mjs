@@ -494,7 +494,7 @@ const de4 = deJava({
   dauVao: { en: 'Lines S;name;monthly · H;name;hours;rate · I;supplier;qty;unit.', vi: 'Các dòng S;tên;lương tháng · H;tên;giờ;đơn giá · I;nhà cc;số lượng;đơn giá.' },
   dauRa: { en: 'Structure, then the pay run.', vi: 'Cấu trúc, rồi lượt trả tiền.' },
   main: 'KiemTra', kiem: true,
-  quyTac: [{ id: 'R1', en: 'PayRun only knows Payable', vi: 'PayRun chỉ biết Payable', re: String.raw`Salaried|Hourly|Invoice|Employee|instanceof`, file: 'PayRun' }],
+  quyTac: [{ id: 'R1', en: 'PayRun only knows Payable', vi: 'PayRun chỉ biết Payable', re: String.raw`\b(Salaried|Hourly|Invoice|Employee)\w*\b|\binstanceof\b`, file: 'PayRun' }],
   harness: {
     'KiemTra.java': j`
 import java.util.ArrayList;

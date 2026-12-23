@@ -31,13 +31,13 @@ const taiLieu = doc('ccb401-0-0-materials', 'Course materials|||Tài liệu tham
 </ul>
 <h3>▶️ YouTube</h3>
 <ul>
-<li><a href="https://www.youtube.com/@AsianBossVN" target="_blank" rel="noopener">Asian Boss</a> — phỏng vấn đường phố về văn hoá &amp; xã hội Trung Quốc</li>
-<li><a href="https://www.youtube.com/@ChinaBusinessInsider" target="_blank" rel="noopener">China Business Insider</a> — case study kinh doanh thực tế</li>
+<li><a href="https://www.youtube.com/@AsianBossVN" target="_blank" rel="noopener">Asian Boss</a> — street interviews about Chinese culture &amp; society</li>
+<li><a href="https://www.youtube.com/@ChinaBusinessInsider" target="_blank" rel="noopener">China Business Insider</a> — real business case studies</li>
 </ul>
 <h3>🛠️ Tools</h3>
 <ul>
-<li><a href="https://www.pleco.com/" target="_blank" rel="noopener">Pleco</a> — từ điển Hán-Anh có pinyin, tra thuật ngữ nhanh</li>
-<li><a href="https://www.mdbg.net/chinese/dictionary" target="_blank" rel="noopener">MDBG Chinese Dictionary</a> — tra chữ Hán &amp; pinyin trực tuyến</li>
+<li><a href="https://www.pleco.com/" target="_blank" rel="noopener">Pleco</a> — Chinese–English dictionary with pinyin, quick term look-up</li>
+<li><a href="https://www.mdbg.net/chinese/dictionary" target="_blank" rel="noopener">MDBG Chinese Dictionary</a> — look up Chinese characters &amp; pinyin online</li>
 </ul>
 <div class="callout"><span class="badge">Study path</span>
 <ol>
@@ -623,13 +623,13 @@ export default {
   sections: [
     { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Ba nguồn tham khảo chính + tài liệu miễn phí, hợp pháp.', lessons: [taiLieu] },
     { title: 'Course introduction|||Giới thiệu môn học', description: 'Vì sao văn hoá quyết định thành-bại thương vụ; lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan văn hoá & Nho giáo|||Chapter 1 — Overview & Confucian values', description: 'Tập thể, cấp bậc, hoà hợp, quan hệ dài hạn.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Quan hệ (关系 guanxi)|||Chapter 2 — Guanxi', description: 'Rénqíng, zhōngjiānrén, xây dựng mạng lưới.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Thể diện (面子 mianzi)|||Chapter 3 — Mianzi (face)', description: 'Cho/mất/giữ thể diện, khen công khai góp ý riêng tư.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Nghi thức & tiệc tùng (酒桌文化)|||Chapter 4 — Etiquette & banquets', description: 'Danh thiếp, chúc rượu, chỗ ngồi theo cấp bậc.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Phong cách đàm phán|||Chapter 5 — Negotiation style', description: 'Yībǎshǒu, quyết định tập thể, chiến thuật trì hoãn.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Giao tiếp ngữ cảnh cao|||Chapter 6 — High-context communication', description: 'Im lặng, gật đầu, hàm ý ngoài lời, từ chối gián tiếp.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Cấp bậc & văn hoá doanh nghiệp|||Chapter 7 — Hierarchy & corporate culture', description: 'Quyền uy, thâm niên, ra quyết định tập trung.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Đa văn hoá Trung-Việt|||Chapter 8 — China-Vietnam cross-cultural cases', description: 'Điểm chung, khác biệt cần kiểm chứng, tình huống thực tế.', lessons: [c8, c8q] },
+    { title: 'Chapter 1 — Overview & Confucian values|||Chương 1 — Tổng quan văn hoá & Nho giáo', description: 'Tập thể, cấp bậc, hoà hợp, quan hệ dài hạn.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Guanxi|||Chương 2 — Quan hệ (关系 guanxi)', description: 'Rénqíng, zhōngjiānrén, xây dựng mạng lưới.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Mianzi (face)|||Chương 3 — Thể diện (面子 mianzi)', description: 'Cho/mất/giữ thể diện, khen công khai góp ý riêng tư.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Etiquette & banquets|||Chương 4 — Nghi thức & tiệc tùng (酒桌文化)', description: 'Danh thiếp, chúc rượu, chỗ ngồi theo cấp bậc.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Negotiation style|||Chương 5 — Phong cách đàm phán', description: 'Yībǎshǒu, quyết định tập thể, chiến thuật trì hoãn.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — High-context communication|||Chương 6 — Giao tiếp ngữ cảnh cao', description: 'Im lặng, gật đầu, hàm ý ngoài lời, từ chối gián tiếp.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Hierarchy & corporate culture|||Chương 7 — Cấp bậc & văn hoá doanh nghiệp', description: 'Quyền uy, thâm niên, ra quyết định tập trung.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — China-Vietnam cross-cultural cases|||Chương 8 — Đa văn hoá Trung-Việt', description: 'Điểm chung, khác biệt cần kiểm chứng, tình huống thực tế.', lessons: [c8, c8q] },
   ],
 };

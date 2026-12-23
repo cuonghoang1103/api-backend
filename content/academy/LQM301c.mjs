@@ -191,7 +191,7 @@ S — Skills (bỏ sót năng lực)   nhân sự chưa được dùng đúng ý
 <div class="callout"><span class="badge">Ghi nhớ</span> TIMWOODS dễ đọc, nhưng kỹ năng thật là NHÌN THẤY lãng phí ngay tại hiện trường (gemba) — không phải học thuộc danh sách.</div>`,
   ]]);
 
-const c2q = quiz('lqm301c-quiz-2', 'Quiz 2 — Nguyên lý & muda|||Quiz 2 — Principles & muda', [
+const c2q = quiz('lqm301c-quiz-2', 'Quiz 2 — Principles & muda|||Quiz 2 — Nguyên lý & muda', [
   { id: 'q1', question: 'Nguyên lý Lean nào nói "chỉ sản xuất theo đúng yêu cầu thật của bước sau"?', options: ['Value', 'Flow', 'Pull', 'Perfection'], correctIndex: 2, explanation: 'Pull: sản xuất theo tín hiệu nhu cầu thật, không theo dự báo đẩy vào.' },
   { id: 'q2', question: 'Trong TIMWOODS, chữ "O" thứ hai (Overprocessing) nghĩa là gì?', options: ['Sản xuất dư số lượng', 'Làm nhiều công việc hơn mức khách hàng coi là giá trị', 'Tồn kho quá nhiều', 'Di chuyển vật liệu thừa'], correctIndex: 1, explanation: 'Overprocessing là làm thừa công việc/chi tiết mà khách hàng không cần và không trả tiền cho.' },
   { id: 'q3', question: '"Muri" trong hệ thống Toyota nghĩa là gì?', options: ['Bất ổn về khối lượng công việc', 'Quá tải người hoặc máy vượt mức bền vững', 'Lãng phí do lỗi sản phẩm', 'Thời gian chờ giữa các bước'], correctIndex: 1, explanation: 'Muri = quá tải; khác mura (bất ổn) và muda (lãng phí), nhưng ba khái niệm liên kết chặt với nhau.' },
@@ -234,7 +234,7 @@ Shitsuke   Sẵn sàng     kiểm tra và duy trì kỷ luật đó theo thời 
 <div class="callout"><span class="badge">Thứ tự quan trọng</span> 5S thường làm trước — khó thấy rõ lãng phí trong một khu vực lộn xộn, dơ bẩn. VSM làm sau, để nhìn toàn bộ dòng chảy trước khi chọn lãng phí nào để tấn công.</div>`,
   ]]);
 
-const c3q = quiz('lqm301c-quiz-3', 'Quiz 3 — Công cụ Lean|||Quiz 3 — Lean tools', [
+const c3q = quiz('lqm301c-quiz-3', 'Quiz 3 — Lean tools|||Quiz 3 — Công cụ Lean', [
   { id: 'q1', question: 'Trong 5S, "Seiketsu" (Standardize) nghĩa là gì?', options: ['Bỏ những gì không cần', 'Vệ sinh khu vực làm việc', 'Biến 3S đầu thành tiêu chuẩn lặp lại được', 'Kiểm tra duy trì kỷ luật theo thời gian'], correctIndex: 2, explanation: 'Seiketsu là bước biến Sort/Set/Shine thành một tiêu chuẩn có thể lặp lại; Shitsuke mới là duy trì.' },
   { id: 'q2', question: 'Kanban tạo ra hệ thống sản xuất kiểu gì?', options: ['Push — đẩy theo dự báo', 'Pull — kéo theo tiêu thụ thật', 'Batch cực lớn', 'Không liên quan tới tồn kho'], correctIndex: 1, explanation: 'Thẻ Kanban chỉ cho phép sản xuất/di chuyển khi bước sau thực sự tiêu thụ — đó là bản chất của "pull".' },
   { id: 'q3', question: 'Value Stream Mapping (VSM) dùng để làm gì?', options: ['Tính lương nhân viên', 'Vẽ toàn bộ các bước & thời gian một sản phẩm trải qua để lộ ra lãng phí', 'Kiểm tra chất lượng bằng thống kê', 'Chứng nhận ISO 9001'], correctIndex: 1, explanation: 'VSM vẽ bản đồ dòng giá trị hiện tại, so với bản đồ trạng thái tương lai để lập kế hoạch cải tiến.' },
@@ -275,7 +275,7 @@ Takt time = 480 / 240 = 2 phút/đơn vị
 <div class="callout"><span class="badge">Hai trụ cột của TPS</span> Toyota mô tả toàn bộ hệ thống của mình trên hai trụ cột: <strong>JIT</strong> (đúng lượng, đúng lúc) và <strong>Jidoka</strong> (không bao giờ chuyển lỗi cho bước sau). Mọi thứ trong chương này thuộc về một trong hai trụ.</div>`,
   ]]);
 
-const c4q = quiz('lqm301c-quiz-4', 'Quiz 4 — JIT & dòng chảy|||Quiz 4 — JIT & flow', [
+const c4q = quiz('lqm301c-quiz-4', 'Quiz 4 — JIT & flow|||Quiz 4 — JIT & dòng chảy', [
   { id: 'q1', question: 'Takt time được tính bằng công thức nào?', options: ['Thời gian sản xuất khả dụng × nhu cầu khách hàng', 'Thời gian sản xuất khả dụng / nhu cầu khách hàng', 'Nhu cầu khách hàng / thời gian sản xuất khả dụng', 'Số lỗi / tổng sản lượng'], correctIndex: 1, explanation: 'Takt time = thời gian khả dụng chia cho nhu cầu — nhịp mà khách hàng đang "kéo".' },
   { id: 'q2', question: '"Jidoka" trong TPS thể hiện nguyên tắc nào?', options: ['Tăng tốc chuyền bất kể chất lượng', 'Cho máy/người quyền dừng chuyền ngay khi phát hiện lỗi', 'San bằng sản lượng theo thời gian', 'Giới hạn WIP trên bảng Kanban'], correctIndex: 1, explanation: 'Jidoka = tự động hoá có trí tuệ: không bao giờ để lỗi trôi xuống bước sau, dừng ngay để xử lý.' },
   { id: 'q3', question: 'Heijunka giải quyết chủ yếu vấn đề gì để JIT chạy ổn định?', options: ['Muda (lãng phí)', 'Mura (bất ổn khối lượng công việc)', 'Chi phí chất lượng', 'Chứng nhận ISO'], correctIndex: 1, explanation: 'Heijunka san đều sản lượng/tổ hợp sản phẩm để hấp thụ dao động nhu cầu (mura).' },
@@ -439,7 +439,7 @@ Biến động nguyên nhân đặc biệt tín hiệu bất thường (điểm 
 <div class="callout"><span class="badge">Dữ liệu trước cảm tính</span> Cả 7 công cụ QC đều tồn tại để thay việc đoán bằng một hình ảnh dữ liệu thật — đây chính là nguyên tắc TQM số 7 (quyết định dựa trên dữ liệu) được cụ thể hoá thành công cụ.</div>`,
   ]]);
 
-const c7q = quiz('lqm301c-quiz-7', 'Quiz 7 — 7 công cụ QC & SPC|||Quiz 7 — QC tools & SPC', [
+const c7q = quiz('lqm301c-quiz-7', 'Quiz 7 — QC tools & SPC|||Quiz 7 — 7 công cụ QC & SPC', [
   { id: 'q1', question: 'Biểu đồ nào áp dụng "quy luật 80/20" để tìm ra ít nguyên nhân gây ra hầu hết lỗi?', options: ['Histogram', 'Biểu đồ Pareto', 'Biểu đồ phân tán', 'Lưu đồ'], correctIndex: 1, explanation: 'Biểu đồ Pareto xếp hạng nguyên nhân theo mức đóng góp vào lỗi, thường lộ ra 20% nguyên nhân gây 80% lỗi.' },
   { id: 'q2', question: 'Trong biểu đồ kiểm soát (SPC), một điểm vượt ra ngoài UCL/LCL báo hiệu điều gì?', options: ['Biến động nguyên nhân thường, bỏ qua được', 'Biến động nguyên nhân đặc biệt — cần điều tra', 'Quy trình đạt Six Sigma', 'Cần thêm tồn kho đệm'], correctIndex: 1, explanation: 'Điểm ngoài giới hạn kiểm soát là dấu hiệu biến động đặc biệt — quy trình đang ngoài kiểm soát, cần tìm nguyên nhân cụ thể.' },
   { id: 'q3', question: 'Biểu đồ "xương cá" (fishbone/Ishikawa) dùng để làm gì?', options: ['Đếm số lần lỗi xảy ra', 'Phân nhánh các nguyên nhân gốc có thể của một vấn đề', 'Vẽ quy trình theo thời gian', 'Kiểm tra tương quan giữa hai biến'], correctIndex: 1, explanation: 'Biểu đồ nhân quả/Ishikawa tổ chức các nguyên nhân gốc tiềm năng thành các nhánh quanh một vấn đề trung tâm.' },
@@ -484,7 +484,7 @@ const c8 = doc('lqm301c-8-1-iso9001-culture-vn', '8.1 — ISO 9001, continuous-i
 <div class="callout"><span class="badge">Khép lại vòng tròn môn học</span> PDCA của ISO 9001, cải tiến liên tục của TQM, thay đổi nhỏ hằng ngày của Kaizen, và DMAIC của Six Sigma đều là một ý tưởng nền, mang bốn cái tên khác nhau — không bao giờ ngừng kiểm tra, và không bao giờ ngừng hành động theo điều mình phát hiện.</div>`,
   ]]);
 
-const c8q = quiz('lqm301c-quiz-8', 'Quiz 8 — ISO 9001 & văn hoá cải tiến|||Quiz 8 — ISO 9001 & improvement culture', [
+const c8q = quiz('lqm301c-quiz-8', 'Quiz 8 — ISO 9001 & improvement culture|||Quiz 8 — ISO 9001 & văn hoá cải tiến', [
   { id: 'q1', question: 'ISO 9001 thực chất chứng nhận điều gì?', options: ['Một sản phẩm cụ thể đạt chất lượng cao', 'Tổ chức có hệ thống quản lý chất lượng vận hành theo PDCA', 'Nhà máy không có bất kỳ lỗi nào', 'Chi phí sản xuất thấp nhất trong ngành'], correctIndex: 1, explanation: 'ISO 9001 chứng nhận hệ thống quản lý (QMS), không chứng nhận trực tiếp một sản phẩm.' },
   { id: 'q2', question: '"Gemba" trong văn hoá Kaizen nghĩa là gì?', options: ['Bảng theo dõi KPI trên phần mềm', 'Nơi thực tế diễn ra công việc — quản lý phải đến tận nơi xem', 'Chứng nhận ISO cấp cao nhất', 'Một loại biểu đồ kiểm soát'], correctIndex: 1, explanation: 'Gemba nghĩa là "nơi thực tế" — quản lý cần đến hiện trường thay vì chỉ đọc báo cáo.' },
   { id: 'q3', question: 'Thách thức phổ biến khi doanh nghiệp Việt Nam áp dụng Lean được nêu trong bài là gì?', options: ['Thiếu nguyên liệu nhập khẩu', 'Tỷ lệ nghỉ việc cao làm mòn thói quen Kaizen; SME chỉ áp dụng công cụ bề mặt', 'Không có nhà máy nào áp dụng Lean', 'Chi phí chứng nhận ISO quá thấp'], correctIndex: 1, explanation: 'Bài nêu hai thách thức: nghỉ việc cao xoá mòn thói quen đã huấn luyện, và SME thường chỉ áp dụng bảng/thẻ mà thiếu kỷ luật PDCA sâu.' },
@@ -508,15 +508,15 @@ export default {
     requirements: 'Không yêu cầu kiến thức nền đặc biệt. Nên đã học qua các môn quản trị vận hành/nhập môn quản trị kinh doanh của khối BBA.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách nền, tài liệu ISO 9001, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Lean là gì, quản trị chất lượng là gì, vì sao đi cùng nhau.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan Lean & quản trị chất lượng|||Chapter 1 — Lean & quality overview', description: 'TPS, giá trị theo khách hàng, Deming/Juran/Crosby.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Nguyên lý Lean & 8 loại lãng phí (muda)|||Chapter 2 — Lean principles & the 8 wastes', description: '5 nguyên lý Lean, TIMWOODS, mura/muri.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Công cụ Lean|||Chapter 3 — Lean tools', description: '5S, Kaizen, Kanban, Value Stream Mapping.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Just-in-Time & dòng chảy liên tục|||Chapter 4 — JIT & continuous flow', description: 'Takt time, one-piece flow, Heijunka, Jidoka, Andon.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Tổng quan quản trị chất lượng toàn diện (TQM)|||Chapter 5 — TQM overview', description: '8 nguyên tắc TQM, 14 điểm Deming, chi phí chất lượng.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Six Sigma & DMAIC|||Chapter 6 — Six Sigma & DMAIC', description: 'DPMO, hệ thống đai, 5 bước DMAIC.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Công cụ kiểm soát chất lượng & SPC|||Chapter 7 — QC tools & SPC', description: '7 công cụ QC, Pareto, biểu đồ kiểm soát, UCL/LCL.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — ISO 9001, văn hoá cải tiến liên tục & thực tiễn Việt Nam|||Chapter 8 — ISO 9001, culture & Vietnam practice', description: 'PDCA của ISO 9001, gemba, Lean tại doanh nghiệp Việt Nam.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách nền, tài liệu ISO 9001, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Lean là gì, quản trị chất lượng là gì, vì sao đi cùng nhau.', lessons: [intro] },
+    { title: 'Chapter 1 — Lean & quality overview|||Chương 1 — Tổng quan Lean & quản trị chất lượng', description: 'TPS, giá trị theo khách hàng, Deming/Juran/Crosby.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Lean principles & the 8 wastes|||Chương 2 — Nguyên lý Lean & 8 loại lãng phí (muda)', description: '5 nguyên lý Lean, TIMWOODS, mura/muri.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Lean tools|||Chương 3 — Công cụ Lean', description: '5S, Kaizen, Kanban, Value Stream Mapping.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — JIT & continuous flow|||Chương 4 — Just-in-Time & dòng chảy liên tục', description: 'Takt time, one-piece flow, Heijunka, Jidoka, Andon.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — TQM overview|||Chương 5 — Tổng quan quản trị chất lượng toàn diện (TQM)', description: '8 nguyên tắc TQM, 14 điểm Deming, chi phí chất lượng.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Six Sigma & DMAIC|||Chương 6 — Six Sigma & DMAIC', description: 'DPMO, hệ thống đai, 5 bước DMAIC.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — QC tools & SPC|||Chương 7 — Công cụ kiểm soát chất lượng & SPC', description: '7 công cụ QC, Pareto, biểu đồ kiểm soát, UCL/LCL.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — ISO 9001, culture & Vietnam practice|||Chương 8 — ISO 9001, văn hoá cải tiến liên tục & thực tiễn Việt Nam', description: 'PDCA của ISO 9001, gemba, Lean tại doanh nghiệp Việt Nam.', lessons: [c8, c8q] },
   ],
 };

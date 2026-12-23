@@ -1,0 +1,465 @@
+{
+  "trackSlug": "osg202-practice",
+  "moduleSlug": "osg202-slide-osg9-1",
+  "lesson": {
+    "course": "operating-systems",
+    "slug": "osg202-slide-osg9-1"
+  },
+  "exercises": [
+    {
+      "title": "Who may do what, and how do you know who it is?",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "ACL",
+        "capability",
+        "salt",
+        "digital signature",
+        "covert channel"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Five questions from the design review of a document server.</p><p><i>This set has 5 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Năm câu hỏi trong buổi duyệt thiết kế một máy chủ tài liệu.</p><p><i>Bộ này có 5 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Rows of the matrix belong to processes, columns to objects.|||Hàng của ma trận thuộc về tiến trình, cột thuộc về đối tượng.",
+        "Signing uses the secret half of a key pair, checking the open half.|||Ký dùng nửa bí mật của cặp khoá, kiểm dùng nửa công khai."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Who may do what, and how do you know who it is?\n\nAnswer in the answer panel (no code needed).\n\n1. An employee leaves. You must find everybody who may read file F today. Which way of storing rights answers this with one look?Một nhân viên nghỉ việc. Bạn phải tìm mọi người đang được đọc tệp F. Cách lưu quyền nào trả lời được chỉ bằng một lần nhìn?\n2. Two users choose the same password. In the password file the stored values are different. What makes them different?Hai người dùng chọn cùng một mật khẩu. Trong tệp mật khẩu, giá trị lưu lại khác nhau. Điều gì làm chúng khác?\n3. You receive a program and a digital signature. Which key do you need to check it?Bạn nhận một chương trình kèm chữ ký số. Cần khoá nào để kiểm?\n4. A process may not send messages, but it can lock a file. A partner tests the lock every second and writes down 1 or 0. What is this called?Một tiến trình không được gửi tin, nhưng khoá được một tệp. Đồng bọn thử khoá mỗi giây rồi ghi 1 hoặc 0. Cái này gọi là gì?\n5. A login screen answers \"invalid login name\" at once and \"invalid password\" only later. Why is this a gift for an attacker?Màn hình đăng nhập báo ngay \"sai tên đăng nhập\", còn \"sai mật khẩu\" thì báo sau. Vì sao đó là món quà cho kẻ tấn công?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Who may do what, and how do you know who it is? — answer key\n\n1. An employee leaves. You must find everybody who may read file F today. Which way of storing rights answers this with one look?Một nhân viên nghỉ việc. Bạn phải tìm mọi người đang được đọc tệp F. Cách lưu quyền nào trả lời được chỉ bằng một lần nhìn?\n   Answer: c) An access control list, stored with the fileDanh sách kiểm soát truy cập (ACL), lưu cùng tệp\n   An ACL is the column of the matrix that belongs to the file. With capabilities you would have to search the list of every process.VI: ACL là cột của ma trận ứng với tệp đó. Dùng capability thì phải lục danh sách của mọi tiến trình.\n\n2. Two users choose the same password. In the password file the stored values are different. What makes them different?Hai người dùng chọn cùng một mật khẩu. Trong tệp mật khẩu, giá trị lưu lại khác nhau. Điều gì làm chúng khác?\n   Answer: a) A random salt that is hashed together with the passwordMột chuỗi muối ngẫu nhiên được băm cùng mật khẩu\n   The salt is stored in the open. It does not make one password stronger; it makes a table computed in advance useless.VI: Muối được lưu công khai. Nó không làm một mật khẩu mạnh hơn; nó làm bảng tính sẵn thành vô dụng.\n\n3. You receive a program and a digital signature. Which key do you need to check it?Bạn nhận một chương trình kèm chữ ký số. Cần khoá nào để kiểm?\n   Answer: d) The public key of the publisherKhoá công khai của nhà phát hành\n   Only the publisher can make the signature, everybody can check it. A matching hash shows that nothing was changed on the way.VI: Chỉ nhà phát hành tạo được chữ ký, ai cũng kiểm được. Hash khớp cho thấy không gì bị đổi trên đường đi.\n\n4. A process may not send messages, but it can lock a file. A partner tests the lock every second and writes down 1 or 0. What is this called?Một tiến trình không được gửi tin, nhưng khoá được một tệp. Đồng bọn thử khoá mỗi giây rồi ghi 1 hoặc 0. Cái này gọi là gì?\n   Answer: b) A covert channelKênh ngầm\n   Every shared, observable effect can carry bits. Forbidding \"messages\" is not enough to confine a program.VI: Mọi tác động chung quan sát được đều chở được bit. Cấm \"gửi tin\" là chưa đủ để giam một chương trình.\n\n5. A login screen answers \"invalid login name\" at once and \"invalid password\" only later. Why is this a gift for an attacker?Màn hình đăng nhập báo ngay \"sai tên đăng nhập\", còn \"sai mật khẩu\" thì báo sau. Vì sao đó là món quà cho kẻ tấn công?\n   Answer: c) He learns which names exist and only guesses passwords for thoseHắn biết tên nào có thật và chỉ đoán mật khẩu cho các tên đó\n   The same answer after both fields gives nothing away.VI: Trả cùng một câu sau khi nhập cả hai ô thì không lộ gì.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>c)</b> An access control list, stored with the file<br><i style=\"opacity:.75\">Danh sách kiểm soát truy cập (ACL), lưu cùng tệp</i></p><p>An ACL is the column of the matrix that belongs to the file. With capabilities you would have to search the list of every process.</p><p><i>VI: ACL là cột của ma trận ứng với tệp đó. Dùng capability thì phải lục danh sách của mọi tiến trình.</i></p></li><li><p><b>a)</b> A random salt that is hashed together with the password<br><i style=\"opacity:.75\">Một chuỗi muối ngẫu nhiên được băm cùng mật khẩu</i></p><p>The salt is stored in the open. It does not make one password stronger; it makes a table computed in advance useless.</p><p><i>VI: Muối được lưu công khai. Nó không làm một mật khẩu mạnh hơn; nó làm bảng tính sẵn thành vô dụng.</i></p></li><li><p><b>d)</b> The public key of the publisher<br><i style=\"opacity:.75\">Khoá công khai của nhà phát hành</i></p><p>Only the publisher can make the signature, everybody can check it. A matching hash shows that nothing was changed on the way.</p><p><i>VI: Chỉ nhà phát hành tạo được chữ ký, ai cũng kiểm được. Hash khớp cho thấy không gì bị đổi trên đường đi.</i></p></li><li><p><b>b)</b> A covert channel<br><i style=\"opacity:.75\">Kênh ngầm</i></p><p>Every shared, observable effect can carry bits. Forbidding \"messages\" is not enough to confine a program.</p><p><i>VI: Mọi tác động chung quan sát được đều chở được bit. Cấm \"gửi tin\" là chưa đủ để giam một chương trình.</i></p></li><li><p><b>c)</b> He learns which names exist and only guesses passwords for those<br><i style=\"opacity:.75\">Hắn biết tên nào có thật và chỉ đoán mật khẩu cho các tên đó</i></p><p>The same answer after both fields gives nothing away.</p><p><i>VI: Trả cùng một câu sau khi nhập cả hai ô thì không lộ gì.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>An employee leaves. You must find everybody who may read file F today. Which way of storing rights answers this with one look?</p><p style=\"opacity:.75;font-size:.92em\"><i>Một nhân viên nghỉ việc. Bạn phải tìm mọi người đang được đọc tệp F. Cách lưu quyền nào trả lời được chỉ bằng một lần nhìn?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The password file<br><i style=\"opacity:.75\">Tệp mật khẩu</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The list of running processes<br><i style=\"opacity:.75\">Danh sách tiến trình đang chạy</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "An access control list, stored with the file<br><i style=\"opacity:.75\">Danh sách kiểm soát truy cập (ACL), lưu cùng tệp</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "A list of capabilities, stored with each running process<br><i style=\"opacity:.75\">Danh sách capability, lưu cùng từng tiến trình đang chạy</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>An ACL is the column of the matrix that belongs to the file. With capabilities you would have to search the list of every process.</p><p><i>VI: ACL là cột của ma trận ứng với tệp đó. Dùng capability thì phải lục danh sách của mọi tiến trình.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p>Two users choose the same password. In the password file the stored values are different. What makes them different?</p><p style=\"opacity:.75;font-size:.92em\"><i>Hai người dùng chọn cùng một mật khẩu. Trong tệp mật khẩu, giá trị lưu lại khác nhau. Điều gì làm chúng khác?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "A random salt that is hashed together with the password<br><i style=\"opacity:.75\">Một chuỗi muối ngẫu nhiên được băm cùng mật khẩu</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The password is encrypted with the key of the user<br><i style=\"opacity:.75\">Mật khẩu được mã hoá bằng khoá của người dùng</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "The kernel stores the second one in reverse<br><i style=\"opacity:.75\">Kernel lưu mật khẩu thứ hai theo thứ tự ngược</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The hash function adds the time of day<br><i style=\"opacity:.75\">Hàm băm cộng thêm giờ trong ngày</i>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The salt is stored in the open. It does not make one password stronger; it makes a table computed in advance useless.</p><p><i>VI: Muối được lưu công khai. Nó không làm một mật khẩu mạnh hơn; nó làm bảng tính sẵn thành vô dụng.</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p>You receive a program and a digital signature. Which key do you need to check it?</p><p style=\"opacity:.75;font-size:.92em\"><i>Bạn nhận một chương trình kèm chữ ký số. Cần khoá nào để kiểm?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "A key that both sides agreed on by phone<br><i style=\"opacity:.75\">Một khoá hai bên thoả thuận qua điện thoại</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Your own private key<br><i style=\"opacity:.75\">Khoá riêng của chính bạn</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "The private key of the publisher<br><i style=\"opacity:.75\">Khoá riêng của nhà phát hành</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The public key of the publisher<br><i style=\"opacity:.75\">Khoá công khai của nhà phát hành</i>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Only the publisher can make the signature, everybody can check it. A matching hash shows that nothing was changed on the way.</p><p><i>VI: Chỉ nhà phát hành tạo được chữ ký, ai cũng kiểm được. Hash khớp cho thấy không gì bị đổi trên đường đi.</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p>A process may not send messages, but it can lock a file. A partner tests the lock every second and writes down 1 or 0. What is this called?</p><p style=\"opacity:.75;font-size:.92em\"><i>Một tiến trình không được gửi tin, nhưng khoá được một tệp. Đồng bọn thử khoá mỗi giây rồi ghi 1 hoặc 0. Cái này gọi là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "A boot-sector virus<br><i style=\"opacity:.75\">Virus boot sector</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "A covert channel<br><i style=\"opacity:.75\">Kênh ngầm</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "A capability<br><i style=\"opacity:.75\">Capability</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "A digital signature<br><i style=\"opacity:.75\">Chữ ký số</i>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Every shared, observable effect can carry bits. Forbidding \"messages\" is not enough to confine a program.</p><p><i>VI: Mọi tác động chung quan sát được đều chở được bit. Cấm \"gửi tin\" là chưa đủ để giam một chương trình.</i></p>"
+          },
+          {
+            "ma": "c5",
+            "de": "<p>A login screen answers \"invalid login name\" at once and \"invalid password\" only later. Why is this a gift for an attacker?</p><p style=\"opacity:.75;font-size:.92em\"><i>Màn hình đăng nhập báo ngay \"sai tên đăng nhập\", còn \"sai mật khẩu\" thì báo sau. Vì sao đó là món quà cho kẻ tấn công?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "He can delete accounts that do not exist<br><i style=\"opacity:.75\">Hắn xoá được các tài khoản không tồn tại</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "He can log in without a password<br><i style=\"opacity:.75\">Hắn đăng nhập được mà không cần mật khẩu</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "He learns which names exist and only guesses passwords for those<br><i style=\"opacity:.75\">Hắn biết tên nào có thật và chỉ đoán mật khẩu cho các tên đó</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "He can read the password of another user while it is being typed in<br><i style=\"opacity:.75\">Hắn đọc được mật khẩu của người khác ngay lúc họ đang gõ vào máy</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The same answer after both fields gives nothing away.</p><p><i>VI: Trả cùng một câu sau khi nhập cả hai ô thì không lộ gì.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Keeping the salt secret instead of the password safe.|||Giấu muối thay vì bảo vệ mật khẩu."
+        },
+        {
+          "loi": "Confusing encryption (nobody else can read) with a signature (nobody else could have written it).|||Lẫn mã hoá (người khác không đọc được) với chữ ký (người khác không thể viết ra)."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Bell–LaPadula and Biba: opposite answers",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 10,
+      "points": 20,
+      "concepts": [
+        "Bell–LaPadula",
+        "Biba"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Levels: 1 public, 2 internal, 3 secret. A process of level 2 makes five requests. Bell–LaPadula protects secrets, Biba protects correctness.</p><p><i>This set has 1 table. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Các mức: 1 công khai, 2 nội bộ, 3 mật. Một tiến trình mức 2 gửi năm yêu cầu. Bell–LaPadula bảo vệ bí mật, Biba bảo vệ tính đúng đắn.</p><p><i>Bộ này có 1 bảng. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Ask where a secret could flow: from the object to a reader, from a writer to the object.|||Hỏi bí mật có thể chảy đi đâu: từ đối tượng tới người đọc, từ người ghi tới đối tượng.",
+        "For Biba replace \"secret\" by \"wrong data\".|||Với Biba, thay \"bí mật\" bằng \"dữ liệu sai\"."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Bell–LaPadula and Biba: opposite answers\n\nAnswer in the answer panel (no code needed).\n\n1. Is each request allowed in each model?Mỗi yêu cầu có được phép trong từng mô hình không?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Bell–LaPadula and Biba: opposite answers — answer key\n\n1. Is each request allowed in each model?Mỗi yêu cầu có được phép trong từng mô hình không?\n   - r1.blp: allowed\n   - r1.biba: denied\n   - r2.blp: denied\n   - r2.biba: allowed\n   - r3.blp: denied\n   - r3.biba: allowed\n   - r4.blp: allowed\n   - r4.biba: denied\n   - r5.blp: allowed\n   - r5.biba: allowed\n   Bell–LaPadula: no read up, no write down. Biba is the mirror image: no read down, no write up. On its own level the process may do everything in both models.VI: Bell–LaPadula: không đọc lên, không ghi xuống. Biba là ảnh gương: không đọc xuống, không ghi lên. Ở đúng mức của mình thì cả hai mô hình đều cho làm mọi thứ.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Bell–LaPadula: no read up, no write down. Biba is the mirror image: no read down, no write up. On its own level the process may do everything in both models.</p><p><i>VI: Bell–LaPadula: không đọc lên, không ghi xuống. Biba là ảnh gương: không đọc xuống, không ghi lên. Ở đúng mức của mình thì cả hai mô hình đều cho làm mọi thứ.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<p>Is each request allowed in each model?</p><p style=\"opacity:.75;font-size:.92em\"><i>Mỗi yêu cầu có được phép trong từng mô hình không?</i></p>",
+            "cot": [
+              {
+                "ma": "op",
+                "ten": "operation"
+              },
+              {
+                "ma": "lv",
+                "ten": "level of the object"
+              },
+              {
+                "ma": "blp",
+                "ten": "Bell–LaPadula",
+                "luaChon": [
+                  "allowed",
+                  "denied"
+                ]
+              },
+              {
+                "ma": "biba",
+                "ten": "Biba",
+                "luaChon": [
+                  "allowed",
+                  "denied"
+                ]
+              }
+            ],
+            "hang": [
+              {
+                "ma": "r1",
+                "o": {
+                  "op": "read",
+                  "lv": "1"
+                }
+              },
+              {
+                "ma": "r2",
+                "o": {
+                  "op": "read",
+                  "lv": "3"
+                }
+              },
+              {
+                "ma": "r3",
+                "o": {
+                  "op": "write",
+                  "lv": "1"
+                }
+              },
+              {
+                "ma": "r4",
+                "o": {
+                  "op": "write",
+                  "lv": "3"
+                }
+              },
+              {
+                "ma": "r5",
+                "o": {
+                  "op": "read",
+                  "lv": "2"
+                }
+              }
+            ],
+            "dapAn": {
+              "r1.blp": "allowed",
+              "r1.biba": "denied",
+              "r2.blp": "denied",
+              "r2.biba": "allowed",
+              "r3.blp": "denied",
+              "r3.biba": "allowed",
+              "r4.blp": "allowed",
+              "r4.biba": "denied",
+              "r5.blp": "allowed",
+              "r5.biba": "allowed"
+            },
+            "giaiThich": "<p>Bell–LaPadula: no read up, no write down. Biba is the mirror image: no read down, no write up. On its own level the process may do everything in both models.</p><p><i>VI: Bell–LaPadula: không đọc lên, không ghi xuống. Biba là ảnh gương: không đọc xuống, không ghi lên. Ở đúng mức của mình thì cả hai mô hình đều cho làm mọi thứ.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Expecting that a higher level may do everything.|||Tưởng mức cao hơn thì làm được mọi thứ."
+        },
+        {
+          "loi": "Applying both models at the same time: then only the own level remains.|||Áp cả hai mô hình cùng lúc: khi đó chỉ còn đúng mức của mình."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The keyboard cipher of the book",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 15,
+      "points": 10,
+      "concepts": [
+        "substitution cipher",
+        "Kerckhoffs' principle"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>A substitution cipher replaces each letter by a fixed other one. The key <code>QWERTYUIOPASDFGHJKLZXCVBNM</code> means A becomes Q, B becomes W and so on. Write <code>crypt(text, key, decrypt)</code>: encrypt, or decrypt when the third argument is <code>true</code>. Upper and lower case are kept, everything that is not one of the 26 letters stays as it is.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mật mã thay thế đổi mỗi chữ cái thành một chữ cố định khác. Khoá <code>QWERTYUIOPASDFGHJKLZXCVBNM</code> nghĩa là A thành Q, B thành W, cứ thế. Viết <code>crypt(text, key, decrypt)</code>: mã hoá, hoặc giải mã khi đối số thứ ba là <code>true</code>. Giữ nguyên hoa thường, mọi thứ không thuộc 26 chữ cái thì để yên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "crypt('ATTACK', 'QWERTYUIOPASDFGHJKLZXCVBNM', false)",
+          "output": "\"QZZQEA\"",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Decryption is the same loop with the two alphabets exchanged.|||Giải mã là chính vòng lặp đó với hai bảng chữ đổi chỗ.",
+        "indexOf returns −1 for a character that is not in the alphabet.|||indexOf trả −1 với ký tự không có trong bảng chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function crypt(text, key, decrypt) {\n  const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';\n  // TODO: lower case, other characters, decryption\n  return [...text].map((ch) => key[ABC.indexOf(ch)]).join('');\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function crypt(text, key, decrypt) {\n  const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';\n  const from = decrypt ? key : ABC;\n  const to = decrypt ? ABC : key;\n  return [...text].map((ch) => {\n    const i = from.indexOf(ch.toUpperCase());\n    if (i < 0) return ch;                       // spaces, digits, accents\n    return ch === ch.toUpperCase() ? to[i] : to[i].toLowerCase();\n  }).join('');\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Key and algorithm are separate: anybody may know this function, only the 26-letter key must stay secret. That is Kerckhoffs’ principle, and it also holds for modern ciphers.</p>",
+      "solutionExplanationHtmlVi": "<p>Khoá và thuật toán tách rời: ai cũng được biết hàm này, chỉ khoá 26 chữ phải giữ kín. Đó là nguyên lý Kerckhoffs, và mật mã hiện đại cũng theo nó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: crypt('ATTACK', 'QWERTYUIOPASDFGHJKLZXCVBNM', false)",
+              "vi": "Ca 1"
+            },
+            "goi": "crypt('ATTACK', 'QWERTYUIOPASDFGHJKLZXCVBNM', false)",
+            "mongDoi": "QZZQEA"
+          },
+          {
+            "moTa": {
+              "en": "Case 2: crypt('Meet at 9:00, An!', 'QWERTYUIOPASDFGHJKLZXCVBNM', false)",
+              "vi": "Ca 2"
+            },
+            "goi": "crypt('Meet at 9:00, An!', 'QWERTYUIOPASDFGHJKLZXCVBNM', false)",
+            "mongDoi": "Dttz qz 9:00, Qf!"
+          },
+          {
+            "moTa": {
+              "en": "Decrypt",
+              "vi": "Giải mã"
+            },
+            "goi": "crypt('Dttz qz 9:00, Qf!', 'QWERTYUIOPASDFGHJKLZXCVBNM', true)",
+            "mongDoi": "Meet at 9:00, An!"
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "crypt(crypt('Operating Systems', 'ZYXWVUTSRQPONMLKJIHGFEDCBA', false), 'ZYXWVUTSRQPONMLKJIHGFEDCBA', true)",
+            "mongDoi": "Operating Systems",
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "crypt('Đại học 2026', 'QWERTYUIOPASDFGHJKLZXCVBNM', false)",
+            "mongDoi": "Đạo iọe 2026",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Believing that 26! keys make it safe: letter frequencies give it away within minutes.|||Tưởng có 26! khoá là an toàn: tần suất chữ cái làm lộ chỉ sau vài phút."
+        },
+        {
+          "loi": "Letting accented letters disappear.|||Để chữ có dấu biến mất."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

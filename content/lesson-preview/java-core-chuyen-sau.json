@@ -1585,11 +1585,11 @@
      {
       "hoi": "Log ghi `Could not initialize class`. Tệp class có thiếu không?",
       "dapAn": [
-       "Không, khối static của nó đã nổ từ trước",
        "Sai tên gói",
-       "Có, tệp jar thiếu mất lớp đó lúc đóng gói"
+       "Có, tệp jar thiếu mất lớp đó lúc đóng gói",
+       "Không, khối static của nó đã nổ từ trước"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Kéo log ngược lên tìm `ExceptionInInitializerError` đầu tiên."
      },
      {
@@ -1605,11 +1605,11 @@
      {
       "hoi": "Deploy lại nhiều lần thì `OutOfMemoryError: Metaspace`. Nghi gì trước?",
       "dapAn": [
-       "Có thứ còn giữ bộ nạp lớp cũ",
        "Heap nhỏ quá, tăng `-Xmx` lên là đủ",
+       "Có thứ còn giữ bộ nạp lớp cũ",
        "Quá nhiều String"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Lớp chỉ được dỡ khi bộ nạp của nó không còn ai giữ."
      }
     ]
@@ -1790,11 +1790,11 @@
      {
       "hoi": "The log says `Could not initialize class`. Is the class file missing?",
       "dapAn": [
-       "No, its static block blew up earlier",
        "The package name is wrong",
-       "Yes, the class was left out of the jar file"
+       "Yes, the class was left out of the jar file",
+       "No, its static block blew up earlier"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Scroll up and find the first `ExceptionInInitializerError`."
      },
      {
@@ -1810,11 +1810,11 @@
      {
       "hoi": "After many redeploys you get `OutOfMemoryError: Metaspace`. What do you suspect?",
       "dapAn": [
-       "Something still holds the old class loader",
        "The heap is too small, so just raise `-Xmx`",
+       "Something still holds the old class loader",
        "Too many strings"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Classes are unloaded only when nobody holds their loader."
      }
     ]
@@ -6922,20 +6922,20 @@
       "hoi": "Trong stack trace thấy `lambda$xuLyLoBangLambda$0` nghĩa là gì?",
       "dapAn": [
        "Một lớp lạ",
-       "Lỗi của JDK",
-       "Một lambda nằm trong hàm xuLyLoBangLambda"
+       "Một lambda nằm trong hàm xuLyLoBangLambda",
+       "Lỗi của JDK"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "Trên JDK 21 con số đếm theo cả lớp, nên hãy tin tên hàm và số dòng. Tách ra một hàm có tên thì log dễ đọc hơn."
      },
      {
       "hoi": "Lambda có `Serializable` bắt một khoá bí mật rồi được ghi ra ngoài. Chuyện gì xảy ra?",
       "dapAn": [
+       "Khoá nằm nguyên trong dữ liệu",
        "Khoá được mã hoá",
-       "Báo lỗi",
-       "Khoá nằm nguyên trong dữ liệu"
+       "Báo lỗi"
       ],
-      "dung": 2,
+      "dung": 0,
       "vi": "Truyền dữ liệu, đừng truyền hành vi."
      }
     ]
@@ -7058,20 +7058,20 @@
       "hoi": "A stack trace shows `lambda$xuLyLoBangLambda$0`. What is it?",
       "dapAn": [
        "A foreign class",
-       "A JDK bug",
-       "A lambda inside the method xuLyLoBangLambda"
+       "A lambda inside the method xuLyLoBangLambda",
+       "A JDK bug"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "On JDK 21 the number counts across the whole class, so trust the method name and the line. Move it to a named method and the log reads better."
      },
      {
       "hoi": "A serializable lambda captures a secret key and is written out. What happens?",
       "dapAn": [
+       "The key sits in the data as it is",
        "The key is encrypted",
-       "It fails",
-       "The key sits in the data as it is"
+       "It fails"
       ],
-      "dung": 2,
+      "dung": 0,
       "vi": "Send data, never behaviour."
      }
     ],
@@ -12104,21 +12104,21 @@
      {
       "hoi": "Vì sao nên dùng JMH thay cho tự viết vòng lặp?",
       "dapAn": [
-       "Vì tự viết vòng lặp thì JVM không cho phép đo thời gian",
        "Nó lo làm nóng, chống xoá mã và chạy JVM riêng",
+       "Vì tự viết vòng lặp thì JVM không cho phép đo thời gian",
        "Vì bắt buộc"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Mỗi thứ đó đều đã làm sai một phép đo trong bài này."
      },
      {
       "hoi": "Đồng nghiệp báo \"nhanh hơn 1%\". Hỏi gì?",
       "dapAn": [
        "Máy gì",
-       "Dao động giữa các lần đo là bao nhiêu",
-       "Bao giờ deploy"
+       "Bao giờ deploy",
+       "Dao động giữa các lần đo là bao nhiêu"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Chênh lệch nhỏ hơn độ dao động thì chưa nói lên gì."
      },
      {
@@ -12292,21 +12292,21 @@
      {
       "hoi": "Why JMH and not your own loop?",
       "dapAn": [
-       "The JVM does not allow timing in ordinary loops",
        "It handles warm-up, dead code and separate JVMs",
+       "The JVM does not allow timing in ordinary loops",
        "It is required"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Each of those spoiled a measurement in this lesson."
      },
      {
       "hoi": "A colleague reports \"1% faster\". What do you ask?",
       "dapAn": [
        "Which machine",
-       "How much the runs vary",
-       "When it ships"
+       "When it ships",
+       "How much the runs vary"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "A difference smaller than the noise says nothing."
      },
      {
@@ -12743,21 +12743,21 @@
      {
       "hoi": "Muốn chờ khoá tối đa một giây rồi bỏ. Dùng gì?",
       "dapAn": [
-       "`tryLock`",
        "`volatile`",
+       "`tryLock`",
        "`synchronized`"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Nó cũng là cách phá deadlock: không lấy được thì nhả cái đang giữ."
      },
      {
       "hoi": "Khi nào cứ dùng `synchronized`?",
       "dapAn": [
-       "Khối ngắn, không cần hạn giờ hay huỷ chờ",
        "Khi cần chờ khoá tối đa vài giây rồi thôi",
-       "Không bao giờ"
+       "Không bao giờ",
+       "Khối ngắn, không cần hạn giờ hay huỷ chờ"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Nó tự nhả khoá, không quên được."
      },
      {
@@ -12884,21 +12884,21 @@
      {
       "hoi": "You want to wait at most a second for a lock. What do you use?",
       "dapAn": [
-       "`tryLock`",
        "`volatile`",
+       "`tryLock`",
        "`synchronized`"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "It also breaks deadlocks: if you cannot get one, let go of the other."
      },
      {
       "hoi": "When is plain `synchronized` enough?",
       "dapAn": [
-       "A short block with no timeout or cancelling",
        "When you want to give up after a few seconds",
-       "Never"
+       "Never",
+       "A short block with no timeout or cancelling"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "It always releases by itself."
      },
      {
@@ -13769,6 +13769,2711 @@
       ],
       "dung": 1,
       "vi": "The JDK's `Flow` has it built in. It is called backpressure."
+     }
+    ]
+   }
+  },
+  "jvc-12-2-jfr-jmc": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Máy bay có hộp đen, JVM cũng có. Bật sẵn trên máy chủ thật, tốn thêm vài phần trăm, và khi có chuyện thì bạn đã có sẵn bản ghi. Chỉ cần nhớ rằng trong đó có cả mật khẩu.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đọc một bản ghi",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Bật",
+         "mau": [
+          {
+           "v": "",
+           "t": "=== JFR.check ===\nRecording 1: name=prod-diag "
+          },
+          {
+           "v": "ok",
+           "t": "maxsize=50.0MB"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "maxage=10m"
+          },
+          {
+           "v": "",
+           "t": " ("
+          },
+          {
+           "v": "ok",
+           "t": "running"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "maxsize=50.0MB",
+           "nghia": "Đầy thì bỏ đoạn cũ, không bao giờ làm đầy đĩa."
+          },
+          {
+           "v": "ok",
+           "t": "maxage=10m",
+           "nghia": "Giữ nhiều nhất mười phút gần đây. Nếu 50 MB đầy trước thì còn ít hơn, nên chọn hai số cho khớp nhau."
+          }
+         ]
+        },
+        {
+         "ten": "Sự kiện của bạn",
+         "mau": [
+          {
+           "v": "",
+           "t": "[LIVE STREAM ALERT] #6 "
+          },
+          {
+           "v": "tu",
+           "t": "GET"
+          },
+          {
+           "v": "",
+           "t": " key=report:monthly-2026 hit="
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          },
+          {
+           "v": "",
+           "t": " bytes="
+          },
+          {
+           "v": "gv",
+           "t": "32768"
+          },
+          {
+           "v": "",
+           "t": " duration="
+          },
+          {
+           "v": "gv",
+           "t": "29 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "GET",
+           "nghia": "Tự khai một loại sự kiện cho ứng dụng của mình."
+          },
+          {
+           "v": "gv",
+           "t": "29 ms",
+           "nghia": "Thời gian được đo sẵn."
+          }
+         ]
+        },
+        {
+         "ten": "Lộ bí mật",
+         "mau": [
+          {
+           "v": "",
+           "t": "jdk.InitialSystemProperty {\n  key = \""
+          },
+          {
+           "v": "xa",
+           "t": "db.password"
+          },
+          {
+           "v": "",
+           "t": "\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "db.password",
+           "nghia": "Tham số khởi động nằm nguyên trong tệp. `jfr scrub` phải kèm `--exclude-events` cho cả bốn loại: InitialEnvironmentVariable, InitialSystemProperty, JVMInformation, SystemProcess. Chạy trần thì không xoá gì. Xong mở ra kiểm lại."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Bật thì tốn bao nhiêu",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây trung bình",
+       "moTa": "Cùng một vòng lặp cấp phát, năm lần chạy.",
+       "nhom": [
+        {
+         "ten": "jfr-off",
+         "ghiChu": "tắt",
+         "so": 481
+        },
+        {
+         "ten": "jfr-default",
+         "ghiChu": "mặc định",
+         "so": 497.6
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Mở bản ghi ra, xem gì trước?",
+      "dapAn": [
+       "`jfr summary`",
+       "Từng sự kiện một",
+       "Mã nguồn"
+      ],
+      "dung": 0,
+      "vi": "Loại sự kiện nào nhiều bất thường thì đi tiếp vào đó."
+     },
+     {
+      "hoi": "Vì sao nên bật từ trước thay vì đợi có sự cố?",
+      "dapAn": [
+       "JVM chỉ cho bật JFR lúc khởi động, sau đó là không được",
+       "Lúc sự cố xảy ra thì khoảnh khắc đó đã qua",
+       "Đỡ gõ lệnh"
+      ],
+      "dung": 1,
+      "vi": "Bản ghi giữ lại những phút ngay trước đó."
+     },
+     {
+      "hoi": "Method đứng đầu danh sách nóng có chắc là thủ phạm không?",
+      "dapAn": [
+       "Chắc, danh sách đã xếp theo mức độ lỗi",
+       "Không bao giờ",
+       "Chưa, phải nhìn ai gọi nó"
+      ],
+      "dung": 2,
+      "vi": "Hàm của JDK nóng thường vì mã của bạn gọi nó quá nhiều."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Planes carry a black box and so does the JVM. Leave it on in production for a few percent of overhead, and when something goes wrong the recording is already there. Just remember that it holds your passwords too.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Reading a recording",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Start",
+         "mau": [
+          {
+           "v": "",
+           "t": "=== JFR.check ===\nRecording 1: name=prod-diag "
+          },
+          {
+           "v": "ok",
+           "t": "maxsize=50.0MB"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "maxage=10m"
+          },
+          {
+           "v": "",
+           "t": " ("
+          },
+          {
+           "v": "ok",
+           "t": "running"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "maxsize=50.0MB",
+           "nghia": "When full, the oldest part goes, so the disk never fills."
+          },
+          {
+           "v": "ok",
+           "t": "maxage=10m",
+           "nghia": "Keeps ten minutes at most. If the 50 MB fill up first you have less, so choose the two numbers together."
+          }
+         ]
+        },
+        {
+         "ten": "Your own events",
+         "mau": [
+          {
+           "v": "",
+           "t": "[LIVE STREAM ALERT] #6 "
+          },
+          {
+           "v": "tu",
+           "t": "GET"
+          },
+          {
+           "v": "",
+           "t": " key=report:monthly-2026 hit="
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          },
+          {
+           "v": "",
+           "t": " bytes="
+          },
+          {
+           "v": "gv",
+           "t": "32768"
+          },
+          {
+           "v": "",
+           "t": " duration="
+          },
+          {
+           "v": "gv",
+           "t": "29 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "GET",
+           "nghia": "You define an event type for your own app."
+          },
+          {
+           "v": "gv",
+           "t": "29 ms",
+           "nghia": "The duration is measured for you."
+          }
+         ]
+        },
+        {
+         "ten": "Leaked secrets",
+         "mau": [
+          {
+           "v": "",
+           "t": "jdk.InitialSystemProperty {\n  key = \""
+          },
+          {
+           "v": "xa",
+           "t": "db.password"
+          },
+          {
+           "v": "",
+           "t": "\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "db.password",
+           "nghia": "Startup settings sit in the file as they are. `jfr scrub` needs `--exclude-events` with all four: InitialEnvironmentVariable, InitialSystemProperty, JVMInformation, SystemProcess. On its own it removes nothing. Then check the result."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "What it costs",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Average milliseconds",
+       "moTa": "The same allocation loop, five runs.",
+       "nhom": [
+        {
+         "ten": "jfr-off",
+         "ghiChu": "off",
+         "so": 481
+        },
+        {
+         "ten": "jfr-default",
+         "ghiChu": "default",
+         "so": 497.6
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You open a recording. What do you look at first?",
+      "dapAn": [
+       "`jfr summary`",
+       "Every event in turn",
+       "The source code"
+      ],
+      "dung": 0,
+      "vi": "Whichever event count looks odd is where you go next."
+     },
+     {
+      "hoi": "Why switch it on beforehand rather than wait for trouble?",
+      "dapAn": [
+       "The JVM only allows JFR at start-up and never later",
+       "By the time you react, the moment is gone",
+       "Less typing"
+      ],
+      "dung": 1,
+      "vi": "The recording keeps the minutes just before."
+     },
+     {
+      "hoi": "Is the top hot method always the culprit?",
+      "dapAn": [
+       "Yes, the list is sorted by blame",
+       "Never",
+       "Not yet, look at who calls it"
+      ],
+      "dung": 2,
+      "vi": "A JDK method is usually hot because your code calls it too often."
+     }
+    ]
+   }
+  },
+  "jvc-12-3-thread-dump-cpu": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "CPU 100 %, hoặc ngược lại: CPU rảnh mà không ai được phục vụ. Cả hai đều đọc ra được từ vài tấm ảnh chụp các luồng, không cần tắt máy.",
+    "moXe": {
+     "nhan": "Đọc thread dump",
+     "tieuDe": "Ba sự cố, ba dấu vết",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "CPU cao",
+         "mau": [
+          {
+           "v": "",
+           "t": "\""
+          },
+          {
+           "v": "tu",
+           "t": "key-validator"
+          },
+          {
+           "v": "",
+           "t": "\" #21 ["
+          },
+          {
+           "v": "gv",
+           "t": "27"
+          },
+          {
+           "v": "",
+           "t": "] daemon prio=5 os_prio=0 cpu="
+          },
+          {
+           "v": "xa",
+           "t": "6406.36ms"
+          },
+          {
+           "v": "",
+           "t": " elapsed="
+          },
+          {
+           "v": "ca",
+           "t": "6.41s"
+          },
+          {
+           "v": "",
+           "t": "\n   java.lang.Thread.State: RUNNABLE\n\tat java.util.regex."
+          },
+          {
+           "v": "xa",
+           "t": "Pattern$Loop.match"
+          },
+          {
+           "v": "",
+           "t": "(java.base@21.0.13/Unknown Source)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "6406.36ms",
+           "nghia": "CPU đã dùng gần bằng cả đời luồng: nó chưa nghỉ giây nào."
+          },
+          {
+           "v": "ca",
+           "t": "6.41s",
+           "nghia": "Tuổi của luồng."
+          },
+          {
+           "v": "gv",
+           "t": "27",
+           "nghia": "Đúng con số `top -H` chỉ ra. JDK 21 in số thường, JDK 17 in hệ 16."
+          },
+          {
+           "v": "xa",
+           "t": "Pattern$Loop.match",
+           "nghia": "Một regex quay mãi."
+          }
+         ]
+        },
+        {
+         "ten": "Treo mà rảnh",
+         "mau": [
+          {
+           "v": "",
+           "t": "\"http-exec-1\" #29 [41731] daemon prio=5 os_prio=31 cpu="
+          },
+          {
+           "v": "gv",
+           "t": "1.13ms"
+          },
+          {
+           "v": "",
+           "t": " elapsed="
+          },
+          {
+           "v": "ca",
+           "t": "10.08s"
+          },
+          {
+           "v": "",
+           "t": "\nactive=4 queued="
+          },
+          {
+           "v": "xa",
+           "t": "16"
+          },
+          {
+           "v": "",
+           "t": " completed=0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "1.13ms",
+           "nghia": "Mười giây tuổi mà gần như chưa làm gì: đang chờ máy khác trả lời."
+          },
+          {
+           "v": "xa",
+           "t": "16",
+           "nghia": "Người dùng đang xếp hàng. Dump không cho thấy họ."
+          }
+         ]
+        },
+        {
+         "ten": "Giành khoá",
+         "mau": [
+          {
+           "v": "",
+           "t": "   java.lang.Thread.State: "
+          },
+          {
+           "v": "xa",
+           "t": "BLOCKED"
+          },
+          {
+           "v": "",
+           "t": " (on object monitor)\n\t- waiting to lock <"
+          },
+          {
+           "v": "ca",
+           "t": "0x000000701fd338d8"
+          },
+          {
+           "v": "",
+           "t": ">"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "BLOCKED",
+           "nghia": "Đứng ngoài cửa."
+          },
+          {
+           "v": "ca",
+           "t": "0x000000701fd338d8",
+           "nghia": "Tìm địa chỉ này sau chữ `locked` để biết ai đang ở trong."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vì sao chụp ba dump chứ không phải một?",
+      "dapAn": [
+       "JVM yêu cầu",
+       "Để thấy cái gì không đổi giữa các lần",
+       "Để lấy trung bình cộng của ba lần cho chính xác"
+      ],
+      "dung": 1,
+      "vi": "Một tấm ảnh không cho biết ai đang đứng yên."
+     },
+     {
+      "hoi": "Luồng ghi `RUNNABLE` thì chắc chắn đang chạy?",
+      "dapAn": [
+       "Chỉ trên Linux",
+       "Chắc, đang chờ thì phải ghi là `WAITING`",
+       "Không, chờ mạng cũng hiện như vậy"
+      ],
+      "dung": 2,
+      "vi": "Nhìn con số `cpu=` mới biết."
+     },
+     {
+      "hoi": "Dịch vụ treo vì máy kia im lặng. Sửa tận gốc thế nào?",
+      "dapAn": [
+       "Tăng số luồng lên gấp đôi",
+       "Khởi động lại",
+       "Đặt hạn chờ cho lời gọi"
+      ],
+      "dung": 2,
+      "vi": "Hạn chờ biến \"mãi mãi\" thành một lỗi xử lý được."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "CPU at 100 %, or the opposite: an idle CPU and nobody being served. Both can be read from a few snapshots of the threads, with nothing switched off.",
+    "moXe": {
+     "nhan": "Read the thread dump",
+     "tieuDe": "Three faults, three traces",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "High CPU",
+         "mau": [
+          {
+           "v": "",
+           "t": "\""
+          },
+          {
+           "v": "tu",
+           "t": "key-validator"
+          },
+          {
+           "v": "",
+           "t": "\" #21 ["
+          },
+          {
+           "v": "gv",
+           "t": "27"
+          },
+          {
+           "v": "",
+           "t": "] daemon prio=5 os_prio=0 cpu="
+          },
+          {
+           "v": "xa",
+           "t": "6406.36ms"
+          },
+          {
+           "v": "",
+           "t": " elapsed="
+          },
+          {
+           "v": "ca",
+           "t": "6.41s"
+          },
+          {
+           "v": "",
+           "t": "\n   java.lang.Thread.State: RUNNABLE\n\tat java.util.regex."
+          },
+          {
+           "v": "xa",
+           "t": "Pattern$Loop.match"
+          },
+          {
+           "v": "",
+           "t": "(java.base@21.0.13/Unknown Source)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "6406.36ms",
+           "nghia": "CPU used is almost its whole life: it never rested."
+          },
+          {
+           "v": "ca",
+           "t": "6.41s",
+           "nghia": "The age of the thread."
+          },
+          {
+           "v": "gv",
+           "t": "27",
+           "nghia": "The number `top -H` showed. JDK 21 prints decimal, JDK 17 hex."
+          },
+          {
+           "v": "xa",
+           "t": "Pattern$Loop.match",
+           "nghia": "A regex going round and round."
+          }
+         ]
+        },
+        {
+         "ten": "Hung but idle",
+         "mau": [
+          {
+           "v": "",
+           "t": "\"http-exec-1\" #29 [41731] daemon prio=5 os_prio=31 cpu="
+          },
+          {
+           "v": "gv",
+           "t": "1.13ms"
+          },
+          {
+           "v": "",
+           "t": " elapsed="
+          },
+          {
+           "v": "ca",
+           "t": "10.08s"
+          },
+          {
+           "v": "",
+           "t": "\nactive=4 queued="
+          },
+          {
+           "v": "xa",
+           "t": "16"
+          },
+          {
+           "v": "",
+           "t": " completed=0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "1.13ms",
+           "nghia": "Ten seconds old and it has done almost nothing: it is waiting for another machine."
+          },
+          {
+           "v": "xa",
+           "t": "16",
+           "nghia": "Users in the queue. The dump does not show them."
+          }
+         ]
+        },
+        {
+         "ten": "Fighting for a lock",
+         "mau": [
+          {
+           "v": "",
+           "t": "   java.lang.Thread.State: "
+          },
+          {
+           "v": "xa",
+           "t": "BLOCKED"
+          },
+          {
+           "v": "",
+           "t": " (on object monitor)\n\t- waiting to lock <"
+          },
+          {
+           "v": "ca",
+           "t": "0x000000701fd338d8"
+          },
+          {
+           "v": "",
+           "t": ">"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "BLOCKED",
+           "nghia": "Standing outside."
+          },
+          {
+           "v": "ca",
+           "t": "0x000000701fd338d8",
+           "nghia": "Look for this address after `locked` to see who is inside."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Why three dumps and not one?",
+      "dapAn": [
+       "The JVM requires it",
+       "To see what does not change between them",
+       "To take the average of the three numbers"
+      ],
+      "dung": 1,
+      "vi": "One photo cannot tell you who is standing still."
+     },
+     {
+      "hoi": "A thread says `RUNNABLE`. Is it certainly working?",
+      "dapAn": [
+       "Only on Linux",
+       "Yes, a waiting thread would say `WAITING`",
+       "No, waiting on the network looks the same"
+      ],
+      "dung": 2,
+      "vi": "The `cpu=` figure tells you."
+     },
+     {
+      "hoi": "A service hangs because the other side went quiet. What is the real fix?",
+      "dapAn": [
+       "Double the number of threads",
+       "Restart",
+       "Put a timeout on the call"
+      ],
+      "dung": 2,
+      "vi": "A timeout turns \"forever\" into an error you can handle."
+     }
+    ]
+   }
+  },
+  "jvc-12-4-heap-dump-ro-ri": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Java có bộ dọn rác, sao vẫn rò rỉ? Vì có người còn cầm đầu dây. Heap dump cho bạn đi ngược sợi dây ấy tới đúng tên biến.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Lần theo sợi dây",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Có rò không?",
+         "mau": [
+          {
+           "v": "",
+           "t": "round 1: entries=5000  used after GC="
+          },
+          {
+           "v": "ok",
+           "t": "14 MiB"
+          },
+          {
+           "v": "",
+           "t": "\nround 6: entries=30000  used after GC="
+          },
+          {
+           "v": "xa",
+           "t": "64 MiB"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "14 MiB",
+           "nghia": "Còn lại sau khi dọn, vòng đầu."
+          },
+          {
+           "v": "xa",
+           "t": "64 MiB",
+           "nghia": "Dọn rồi mà đáy vẫn dâng mãi, dù việc không tăng: nghi rò rỉ. Heap nhỏ thì đáy đứng yên."
+          }
+         ]
+        },
+        {
+         "ten": "Ai đang giữ?",
+         "mau": [
+          {
+           "v": "",
+           "t": "byte[2000]\nbody : ChainLeak$AuditRecord\nelementData : java.util.ArrayList Size: "
+          },
+          {
+           "v": "gv",
+           "t": "20000"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "AUDIT_LOG"
+          },
+          {
+           "v": "",
+           "t": " : java.lang.Class Class Name: "
+          },
+          {
+           "v": "ca",
+           "t": "ChainLeak"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "20000",
+           "nghia": "Danh sách đã có hai vạn phần tử."
+          },
+          {
+           "v": "xa",
+           "t": "AUDIT_LOG",
+           "nghia": "Thủ phạm: một biến static chỉ thêm mà không bớt."
+          },
+          {
+           "v": "ca",
+           "t": "ChainLeak",
+           "nghia": "Lớp chứa nó. Mở đúng tệp này."
+          }
+         ]
+        },
+        {
+         "ten": "Dump bị mất",
+         "mau": [
+          {
+           "v": "",
+           "t": "java.lang.OutOfMemoryError: Java heap space\nDumping heap to twice.hprof ...\n"
+          },
+          {
+           "v": "xa",
+           "t": "Unable to create twice.hprof: File exists"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "Unable to create twice.hprof: File exists",
+           "nghia": "Tệp cũ còn đó thì JVM không ghi đè. Trỏ `HeapDumpPath` vào một thư mục để tên có số PID. Trong container PID thường trùng nhau, nên phải dời tệp cũ đi trước khi khởi động lại."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Nhẹ mà giữ nặng",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Byte được giải phóng nếu bỏ nó đi",
+       "moTa": "Bản thân `cache` chỉ 48 byte. Đó là shallow. Con số dưới là retained.",
+       "nhom": [
+        {
+         "ten": "cache",
+         "ghiChu": "retained",
+         "so": 30112
+        },
+        {
+         "ten": "entryB",
+         "ghiChu": "retained",
+         "so": 20032
+        },
+        {
+         "ten": "entryA",
+         "ghiChu": "retained",
+         "so": 10032
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`OutOfMemoryError` rồi tăng heap lên gấp đôi, có hết rò rỉ không?",
+      "dapAn": [
+       "Hết",
+       "Không, chỉ chết muộn hơn",
+       "Tuỳ máy"
+      ],
+      "dung": 1,
+      "vi": "Nhìn đáy sau GC trước đã."
+     },
+     {
+      "hoi": "Vì sao không gửi heap dump lên nhóm chat?",
+      "dapAn": [
+       "Trong đó có mật khẩu và dữ liệu khách",
+       "Nhóm chat không mở được tệp nhị phân",
+       "Sai định dạng"
+      ],
+      "dung": 0,
+      "vi": "Nó là toàn bộ bộ nhớ ở dạng đọc được."
+     },
+     {
+      "hoi": "Dữ liệu của một người dùng cũ còn dính trong luồng của pool. Thiếu gì?",
+      "dapAn": [
+       "ThreadLocal.remove()",
+       "final",
+       "System.gc()"
+      ],
+      "dung": 0,
+      "vi": "Luồng của pool không chết, nên thứ dính vào nó cũng không."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Java collects its own garbage, so how can it leak? Because somebody still holds the string. A heap dump lets you follow that string back to a variable name.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Follow the string",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Is it leaking?",
+         "mau": [
+          {
+           "v": "",
+           "t": "round 1: entries=5000  used after GC="
+          },
+          {
+           "v": "ok",
+           "t": "14 MiB"
+          },
+          {
+           "v": "",
+           "t": "\nround 6: entries=30000  used after GC="
+          },
+          {
+           "v": "xa",
+           "t": "64 MiB"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "14 MiB",
+           "nghia": "What stays after a clean-up, first round."
+          },
+          {
+           "v": "xa",
+           "t": "64 MiB",
+           "nghia": "The floor keeps rising after every clean-up while the load stays the same: suspect a leak. A small heap has a flat floor."
+          }
+         ]
+        },
+        {
+         "ten": "Who holds it?",
+         "mau": [
+          {
+           "v": "",
+           "t": "byte[2000]\nbody : ChainLeak$AuditRecord\nelementData : java.util.ArrayList Size: "
+          },
+          {
+           "v": "gv",
+           "t": "20000"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "AUDIT_LOG"
+          },
+          {
+           "v": "",
+           "t": " : java.lang.Class Class Name: "
+          },
+          {
+           "v": "ca",
+           "t": "ChainLeak"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "20000",
+           "nghia": "The list has twenty thousand entries."
+          },
+          {
+           "v": "xa",
+           "t": "AUDIT_LOG",
+           "nghia": "The culprit: a static field that only grows."
+          },
+          {
+           "v": "ca",
+           "t": "ChainLeak",
+           "nghia": "The class it lives in. Open this file."
+          }
+         ]
+        },
+        {
+         "ten": "A lost dump",
+         "mau": [
+          {
+           "v": "",
+           "t": "java.lang.OutOfMemoryError: Java heap space\nDumping heap to twice.hprof ...\n"
+          },
+          {
+           "v": "xa",
+           "t": "Unable to create twice.hprof: File exists"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "Unable to create twice.hprof: File exists",
+           "nghia": "The JVM never overwrites. Point `HeapDumpPath` at a folder so the name carries the PID. In a container the PID is usually the same each time, so move the old file away before restarting."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Light but holding a lot",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Bytes freed if it goes",
+       "moTa": "The `cache` itself is only 48 bytes. That is shallow size. Below is retained size.",
+       "nhom": [
+        {
+         "ten": "cache",
+         "ghiChu": "retained",
+         "so": 30112
+        },
+        {
+         "ten": "entryB",
+         "ghiChu": "retained",
+         "so": 20032
+        },
+        {
+         "ten": "entryA",
+         "ghiChu": "retained",
+         "so": 10032
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`OutOfMemoryError`, so you double the heap. Is the leak gone?",
+      "dapAn": [
+       "Yes",
+       "No, it just dies later",
+       "It depends"
+      ],
+      "dung": 1,
+      "vi": "Look at the floor after GC first."
+     },
+     {
+      "hoi": "Why never post a heap dump in a group chat?",
+      "dapAn": [
+       "It holds passwords and customer data",
+       "A chat app cannot open a binary file",
+       "Wrong format"
+      ],
+      "dung": 0,
+      "vi": "It is all of memory in readable form."
+     },
+     {
+      "hoi": "Data from an old user is stuck to a pool thread. What was forgotten?",
+      "dapAn": [
+       "ThreadLocal.remove()",
+       "final",
+       "System.gc()"
+      ],
+      "dung": 0,
+      "vi": "Pool threads never die, and neither does what clings to them."
+     }
+    ]
+   }
+  },
+  "jvc-12-5-toi-uu-thuong-gap": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bạn tối ưu xong đoạn dựng chuỗi, nhanh gấp mười. Người dùng không thấy gì, vì đoạn đó chỉ chiếm 0,2 % thời gian. Tối ưu bắt đầu từ phép chia này.",
+    "moXe": {
+     "nhan": "Đọc số đo",
+     "tieuDe": "Đo rồi mới sửa",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Chỗ nào chiếm?",
+         "mau": [
+          {
+           "v": "",
+           "t": "query (waiting)    :  6.18 ms/request  "
+          },
+          {
+           "v": "xa",
+           "t": "99.8%"
+          },
+          {
+           "v": "",
+           "t": " of total\nbuild (50 formats) :  0.02 ms/request   "
+          },
+          {
+           "v": "gv",
+           "t": "0.2%"
+          },
+          {
+           "v": "",
+           "t": " of total"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "99.8%",
+           "nghia": "Sửa ở đây mới có ích."
+          },
+          {
+           "v": "gv",
+           "t": "0.2%",
+           "nghia": "Xoá hẳn đi cũng không ai biết."
+          }
+         ]
+        },
+        {
+         "ten": "Regex",
+         "mau": [
+          {
+           "v": "",
+           "t": "s.matches(regex)           result=750000  1680 bytes/op   "
+          },
+          {
+           "v": "xa",
+           "t": "133 ns/op"
+          },
+          {
+           "v": "",
+           "t": "\nKEY.matcher(s).matches()   result=750000   208 bytes/op    "
+          },
+          {
+           "v": "ok",
+           "t": "35 ns/op"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "133 ns/op",
+           "nghia": "Dịch lại mẫu ở mỗi lần gọi."
+          },
+          {
+           "v": "ok",
+           "t": "35 ns/op",
+           "nghia": "Dịch một lần, để trong `static final`. Đổi một dòng."
+          }
+         ]
+        },
+        {
+         "ten": "Log",
+         "mau": [
+          {
+           "v": "",
+           "t": "fine(\"put \" + E)               toString= "
+          },
+          {
+           "v": "xa",
+           "t": "500000"
+          },
+          {
+           "v": "",
+           "t": "    120 bytes/call     19 ns/call\nfine(() -> \"put \" + E)         toString=      "
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": "      0 bytes/call      4 ns/call"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "500000",
+           "nghia": "Log đang tắt mà chuỗi vẫn được ghép đủ nửa triệu lần."
+          },
+          {
+           "v": "ok",
+           "t": "0",
+           "nghia": "Đưa vào lambda thì chỉ ghép khi cần."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Dùng exception để kiểm dữ liệu người dùng gõ, khi nào đắt?",
+      "dapAn": [
+       "Khi dữ liệu đúng gần hết",
+       "Luôn luôn",
+       "Khi dữ liệu sai nhiều"
+      ],
+      "dung": 2,
+      "vi": "Và người quyết định tỉ lệ sai là người gửi, có thể là kẻ xấu."
+     },
+     {
+      "hoi": "`new ArrayList<>(1000)` \"cho chắc\" cho mười nghìn danh sách hai phần tử?",
+      "dapAn": [
+       "Tốn bộ nhớ gấp gần năm mươi lần",
+       "Không khác",
+       "Nhanh hơn vì không phải nới mảng lần nào"
+      ],
+      "dung": 0,
+      "vi": "Chỉ đặt trước khi biết số thật."
+     },
+     {
+      "hoi": "Viết lại cho nhanh, kết quả đo bằng nhau. Đã an toàn chưa?",
+      "dapAn": [
+       "Chỉ cần nhanh",
+       "Chưa, hãy thử cả đầu vào lạ",
+       "Rồi, đo giống nhau là đúng"
+      ],
+      "dung": 1,
+      "vi": "Trong bài, hai bản chỉ giống nhau ở một trong tám đầu vào."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You make the string building ten times faster. Nobody notices, because it was 0.2 % of the time. Tuning starts with this one division.",
+    "moXe": {
+     "nhan": "Read the numbers",
+     "tieuDe": "Measure, then change",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Where does it go?",
+         "mau": [
+          {
+           "v": "",
+           "t": "query (waiting)    :  6.18 ms/request  "
+          },
+          {
+           "v": "xa",
+           "t": "99.8%"
+          },
+          {
+           "v": "",
+           "t": " of total\nbuild (50 formats) :  0.02 ms/request   "
+          },
+          {
+           "v": "gv",
+           "t": "0.2%"
+          },
+          {
+           "v": "",
+           "t": " of total"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "99.8%",
+           "nghia": "Only a fix here matters."
+          },
+          {
+           "v": "gv",
+           "t": "0.2%",
+           "nghia": "Remove it entirely and nobody could tell."
+          }
+         ]
+        },
+        {
+         "ten": "Regex",
+         "mau": [
+          {
+           "v": "",
+           "t": "s.matches(regex)           result=750000  1680 bytes/op   "
+          },
+          {
+           "v": "xa",
+           "t": "133 ns/op"
+          },
+          {
+           "v": "",
+           "t": "\nKEY.matcher(s).matches()   result=750000   208 bytes/op    "
+          },
+          {
+           "v": "ok",
+           "t": "35 ns/op"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "133 ns/op",
+           "nghia": "Compiles the pattern every time."
+          },
+          {
+           "v": "ok",
+           "t": "35 ns/op",
+           "nghia": "Compile once into a `static final`. A one-line change."
+          }
+         ]
+        },
+        {
+         "ten": "Logging",
+         "mau": [
+          {
+           "v": "",
+           "t": "fine(\"put \" + E)               toString= "
+          },
+          {
+           "v": "xa",
+           "t": "500000"
+          },
+          {
+           "v": "",
+           "t": "    120 bytes/call     19 ns/call\nfine(() -> \"put \" + E)         toString=      "
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": "      0 bytes/call      4 ns/call"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "500000",
+           "nghia": "Logging is off, yet the text is built half a million times."
+          },
+          {
+           "v": "ok",
+           "t": "0",
+           "nghia": "Inside a lambda it is built only when needed."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Using exceptions to check what users type. When is it expensive?",
+      "dapAn": [
+       "When most of it is right",
+       "Always",
+       "When much of it is wrong"
+      ],
+      "dung": 2,
+      "vi": "And the sender decides how much is wrong, which may be an attacker."
+     },
+     {
+      "hoi": "`new ArrayList<>(1000)` \"to be safe\", for ten thousand lists of two items?",
+      "dapAn": [
+       "Almost fifty times the memory",
+       "No difference",
+       "Faster, because no array has to grow"
+      ],
+      "dung": 0,
+      "vi": "Presize only when you know the number."
+     },
+     {
+      "hoi": "You rewrite it for speed and the benchmark output matches. Safe?",
+      "dapAn": [
+       "Speed is all that counts",
+       "Not yet, try odd input too",
+       "Yes, equal results prove it"
+      ],
+      "dung": 1,
+      "vi": "In the lesson the two agree on one input out of eight."
+     }
+    ]
+   }
+  },
+  "jvc-13-1-cau-hoi-fresher": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Người phỏng vấn hỏi \"`==` khác `equals` thế nào\", bạn trả lời đúng định nghĩa, rồi họ hỏi tiếp \"vì sao\". Bài này luyện đúng chỗ đó: mỗi câu có một đoạn mã chạy thật để bạn nói bằng thứ mình đã thấy.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Ba câu hay làm người ta hụt",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Tra không ra",
+         "mau": [
+          {
+           "v": "",
+           "t": "users.get("
+          },
+          {
+           "v": "xa",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": ")     : "
+          },
+          {
+           "v": "xa",
+           "t": "null"
+          },
+          {
+           "v": "",
+           "t": "\nusers.get("
+          },
+          {
+           "v": "ok",
+           "t": "1L"
+          },
+          {
+           "v": "",
+           "t": ")    : "
+          },
+          {
+           "v": "ok",
+           "t": "Cuong"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "null",
+           "nghia": "Khoá của map là Long. Số 1 bị đóng thành Integer, và Integer không bao giờ bằng Long. Không có lỗi nào báo ra."
+          },
+          {
+           "v": "ok",
+           "t": "1L",
+           "nghia": "Đúng kiểu thì ra ngay."
+          }
+         ]
+        },
+        {
+         "ten": "Xoá khi đang duyệt",
+         "mau": [
+          {
+           "v": "",
+           "t": "remove A: "
+          },
+          {
+           "v": "xa",
+           "t": "ConcurrentModificationException"
+          },
+          {
+           "v": "",
+           "t": ", visited [A]\nremove B: "
+          },
+          {
+           "v": "gv",
+           "t": "no error"
+          },
+          {
+           "v": "",
+           "t": ", visited [A, B], list [A, C]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "ConcurrentModificationException",
+           "nghia": "Chỉ có một luồng mà vẫn bị."
+          },
+          {
+           "v": "gv",
+           "t": "no error",
+           "nghia": "Xoá đúng phần tử áp chót thì vòng lặp dừng sớm, không báo gì, và C không hề được xét tới. Tệ hơn cả lỗi."
+          }
+         ]
+        },
+        {
+         "ten": "Lỗi biến mất",
+         "mau": [
+          {
+           "v": "",
+           "t": "lost()     = "
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": "\nsnapshot() = "
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "0",
+           "nghia": "Trong hàm này có ném lỗi \"db down\". `return` trong `finally` nuốt mất nó."
+          },
+          {
+           "v": "gv",
+           "t": "1",
+           "nghia": "Giá trị trả về đã được cất trước khi `finally` đổi biến."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Java truyền đối tượng vào hàm theo kiểu gì?",
+      "dapAn": [
+       "Truyền theo tham chiếu, nên gán lại là đổi cả bên ngoài",
+       "Truyền một bản sao của tham chiếu",
+       "Chép cả đối tượng sang vùng nhớ mới rồi truyền"
+      ],
+      "dung": 1,
+      "vi": "Nên hàm sửa được bên trong đối tượng, mà không thay được biến của người gọi."
+     },
+     {
+      "hoi": "Danh sách khai báo `final` có thêm phần tử được không?",
+      "dapAn": [
+       "Không, `final` khoá luôn cả nội dung bên trong danh sách",
+       "Được, `final` chỉ cấm trỏ biến sang danh sách khác",
+       "Được, nhưng chỉ thêm một lần duy nhất"
+      ],
+      "dung": 1,
+      "vi": "Muốn khoá nội dung thì dùng `List.copyOf`."
+     },
+     {
+      "hoi": "Log chỉ thấy `NoClassDefFoundError` mà tệp jar vẫn đủ. Tìm gì tiếp?",
+      "dapAn": [
+       "Một bản JDK mới hơn để cài lại máy chủ",
+       "Tệp cấu hình bị sai quyền đọc",
+       "Dòng `ExceptionInInitializerError` xuất hiện trước đó"
+      ],
+      "dung": 2,
+      "vi": "Lớp đã hỏng ngay lần khởi tạo đầu, và JVM không thử lại."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The interviewer asks how `==` differs from `equals`. You give the right definition, and then comes \"why?\". This lesson trains that second question: every answer has code that was really run, so you speak from what you have seen.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Three that catch people out",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Not found",
+         "mau": [
+          {
+           "v": "",
+           "t": "users.get("
+          },
+          {
+           "v": "xa",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": ")     : "
+          },
+          {
+           "v": "xa",
+           "t": "null"
+          },
+          {
+           "v": "",
+           "t": "\nusers.get("
+          },
+          {
+           "v": "ok",
+           "t": "1L"
+          },
+          {
+           "v": "",
+           "t": ")    : "
+          },
+          {
+           "v": "ok",
+           "t": "Cuong"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "null",
+           "nghia": "The map's keys are Long. The 1 is boxed as an Integer, and an Integer never equals a Long. No error is shown."
+          },
+          {
+           "v": "ok",
+           "t": "1L",
+           "nghia": "The right type finds it at once."
+          }
+         ]
+        },
+        {
+         "ten": "Removing in a loop",
+         "mau": [
+          {
+           "v": "",
+           "t": "remove A: "
+          },
+          {
+           "v": "xa",
+           "t": "ConcurrentModificationException"
+          },
+          {
+           "v": "",
+           "t": ", visited [A]\nremove B: "
+          },
+          {
+           "v": "gv",
+           "t": "no error"
+          },
+          {
+           "v": "",
+           "t": ", visited [A, B], list [A, C]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "ConcurrentModificationException",
+           "nghia": "It happens with a single thread."
+          },
+          {
+           "v": "gv",
+           "t": "no error",
+           "nghia": "Remove the last but one and the loop ends early without a word, so C is never looked at. That is worse than an error."
+          }
+         ]
+        },
+        {
+         "ten": "A vanished error",
+         "mau": [
+          {
+           "v": "",
+           "t": "lost()     = "
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": "\nsnapshot() = "
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "0",
+           "nghia": "This method throws \"db down\". A `return` in `finally` swallows it."
+          },
+          {
+           "v": "gv",
+           "t": "1",
+           "nghia": "The value to return was put aside before `finally` changed the variable."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "How does Java pass an object to a method?",
+      "dapAn": [
+       "By reference, so assigning it again changes the caller's variable",
+       "It passes a copy of the reference",
+       "It copies the whole object to new memory"
+      ],
+      "dung": 1,
+      "vi": "So the method can change the object, but cannot replace the caller's variable."
+     },
+     {
+      "hoi": "Can you add to a list declared `final`?",
+      "dapAn": [
+       "No, `final` also locks everything inside the list",
+       "Yes, `final` only stops the variable pointing elsewhere",
+       "Yes, but only once"
+      ],
+      "dung": 1,
+      "vi": "To lock the contents, use `List.copyOf`."
+     },
+     {
+      "hoi": "The log shows `NoClassDefFoundError` but the jar is complete. What do you look for next?",
+      "dapAn": [
+       "A newer JDK to install on the server",
+       "A settings file with the wrong permissions",
+       "An earlier `ExceptionInInitializerError`"
+      ],
+      "dung": 2,
+      "vi": "The class failed when it was first set up, and the JVM does not try again."
+     }
+    ],
+    "dichTu": {
+     "Cuong": "Cuong"
+    }
+   }
+  },
+  "jvc-13-4-coding-dac-trung-java": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bốn dòng để viết một bộ giới hạn tốc độ, và nó từ chối mọi người mãi mãi. Chỉ vì phép chia số nguyên. Năm bài code hay gặp ở vòng Java chỉ khó ở vài dòng như vậy.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Dòng nào làm hỏng cả bài",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Đọc cũng là sửa",
+         "mau": [
+          {
+           "v": "",
+           "t": "get() inside for-each -> "
+          },
+          {
+           "v": "xa",
+           "t": "ConcurrentModificationException"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "ConcurrentModificationException",
+           "nghia": "Chỉ gọi `get` thôi. Với `LinkedHashMap` xếp theo thứ tự truy cập, mỗi lần đọc là một lần dời chỗ, nên `get` cũng phải khoá."
+          }
+         ]
+        },
+        {
+         "ten": "Gọi nhầm người",
+         "mau": [
+          {
+           "v": "",
+           "t": "after 500 ms: producer="
+          },
+          {
+           "v": "xa",
+           "t": "WAITING"
+          },
+          {
+           "v": "",
+           "t": " c1=TERMINATED c2="
+          },
+          {
+           "v": "xa",
+           "t": "WAITING"
+          },
+          {
+           "v": "",
+           "t": " size="
+          },
+          {
+           "v": "gv",
+           "t": "0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "0",
+           "nghia": "Hàng đợi rỗng, tức là còn chỗ."
+          },
+          {
+           "v": "xa",
+           "t": "WAITING",
+           "nghia": "Vậy mà người gửi vẫn ngủ: tiếng gọi \"còn chỗ\" rơi vào một người nhận. Hai loại người chờ thì cần hai hàng chờ."
+          }
+         ]
+        },
+        {
+         "ten": "Chia số nguyên",
+         "mau": [
+          {
+           "v": "",
+           "t": "truncating bucket, 1 call every 100 ms for 10 s: accepted="
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "0",
+           "nghia": "Mỗi 100 ms được nửa vé, bị cắt thành 0, mà mốc giờ thì vẫn dời đi. Giữ phần lẻ lại là xong."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Trong hàng đợi có giới hạn, vì sao phải viết `while` chứ không phải `if` trước khi chờ?",
+      "dapAn": [
+       "Vì lúc tỉnh dậy, thứ mình chờ có thể đã bị người khác lấy",
+       "Vì `if` làm luồng giữ luôn ổ khoá trong suốt lúc nó chờ",
+       "Vì `while` nhả khoá nhanh hơn trong lúc chờ"
+      ],
+      "dung": 0,
+      "vi": "Trong bài, bản dùng `if` lấy ra được một giá trị null."
+     },
+     {
+      "hoi": "Tính ngăn bằng `Math.abs(h) % n` có an toàn không?",
+      "dapAn": [
+       "An toàn, miễn n là một số chẵn",
+       "An toàn, trị tuyệt đối không bao giờ âm",
+       "Không, với số nhỏ nhất của int nó có thể âm"
+      ],
+      "dung": 2,
+      "vi": "Dùng `Math.floorMod`, hoặc phép `&` khi số ngăn là luỹ thừa của 2."
+     },
+     {
+      "hoi": "Đang code mà quên tên một hàm. Nên làm gì?",
+      "dapAn": [
+       "Nói ra, ghi một chú thích rồi viết tiếp",
+       "Im lặng cho tới khi nhớ ra, để khỏi lộ",
+       "Đổi sang ngôn ngữ khác cho quen tay"
+      ],
+      "dung": 0,
+      "vi": "Người phỏng vấn chỉ chấm được điều họ nghe và thấy."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Four lines for a rate limiter, and it turns everyone away for ever, all because of an integer division. The five coding tasks you meet in Java interviews are hard in just a few lines like that one.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "The line that ruins it",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Reading is writing",
+         "mau": [
+          {
+           "v": "",
+           "t": "get() inside for-each -> "
+          },
+          {
+           "v": "xa",
+           "t": "ConcurrentModificationException"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "ConcurrentModificationException",
+           "nghia": "Nothing but `get`. In a `LinkedHashMap` kept in access order, each read moves an entry, so `get` needs the lock too."
+          }
+         ]
+        },
+        {
+         "ten": "Waking the wrong one",
+         "mau": [
+          {
+           "v": "",
+           "t": "after 500 ms: producer="
+          },
+          {
+           "v": "xa",
+           "t": "WAITING"
+          },
+          {
+           "v": "",
+           "t": " c1=TERMINATED c2="
+          },
+          {
+           "v": "xa",
+           "t": "WAITING"
+          },
+          {
+           "v": "",
+           "t": " size="
+          },
+          {
+           "v": "gv",
+           "t": "0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "0",
+           "nghia": "The queue is empty, so there is room."
+          },
+          {
+           "v": "xa",
+           "t": "WAITING",
+           "nghia": "Yet the producer sleeps on: the call \"there is room\" went to a consumer. Two kinds of waiters need two waiting lines."
+          }
+         ]
+        },
+        {
+         "ten": "Integer division",
+         "mau": [
+          {
+           "v": "",
+           "t": "truncating bucket, 1 call every 100 ms for 10 s: accepted="
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "0",
+           "nghia": "Every 100 ms earns half a ticket, which is cut to 0, and the clock moves on all the same. Keep the fraction and it works."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "In a bounded queue, why `while` and not `if` before waiting?",
+      "dapAn": [
+       "By the time you wake, someone else may have taken what you waited for",
+       "An `if` makes the thread hold on to the lock the whole time it waits",
+       "A `while` lets go of the lock faster"
+      ],
+      "dung": 0,
+      "vi": "In the lesson the `if` version took out a null."
+     },
+     {
+      "hoi": "Is `Math.abs(h) % n` a safe way to pick a bucket?",
+      "dapAn": [
+       "Yes, as long as n is even",
+       "Yes, an absolute value is never negative",
+       "No, for the smallest int it can be negative"
+      ],
+      "dung": 2,
+      "vi": "Use `Math.floorMod`, or `&` when the number of buckets is a power of two."
+     },
+     {
+      "hoi": "You forget the name of a method while coding. What do you do?",
+      "dapAn": [
+       "Say so, leave a comment and carry on",
+       "Stay silent until it comes back, to hide it",
+       "Switch to a language you know better"
+      ],
+      "dung": 0,
+      "vi": "The interviewer can only judge what they hear and see."
+     }
+    ]
+   }
+  },
+  "jvc-13-2-cau-hoi-junior": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bốn luồng cùng đếm bằng một `ConcurrentHashMap`, lớp được làm ra cho nhiều luồng. Đếm xong thiếu mất hơn ba mươi nghìn. Ở vòng 1–2 năm, người ta hỏi đúng chỗ đó: bên trong chạy ra sao và hỏng khi nào.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Ba câu trả lời có bằng chứng",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Đếm bị hụt",
+         "mau": [
+          {
+           "v": "",
+           "t": "get + put : "
+          },
+          {
+           "v": "xa",
+           "t": "369835"
+          },
+          {
+           "v": "",
+           "t": " / 400000\nmerge     : "
+          },
+          {
+           "v": "ok",
+           "t": "400000"
+          },
+          {
+           "v": "",
+           "t": " / 400000"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "369835",
+           "nghia": "Từng lời gọi an toàn, nhưng đọc xong rồi mới ghi thì ở giữa có luồng khác chen vào. Mỗi lần chạy ra một số khác."
+          },
+          {
+           "v": "ok",
+           "t": "400000",
+           "nghia": "`merge` đọc, tính và ghi trong một bước, nên luôn đủ."
+          }
+         ]
+        },
+        {
+         "ten": "Thành cây",
+         "mau": [
+          {
+           "v": "",
+           "t": "size=9  table=32  node=Node\nsize=10  table=64  node=Node\nsize=11  table="
+          },
+          {
+           "v": "ca",
+           "t": "64"
+          },
+          {
+           "v": "",
+           "t": "  node="
+          },
+          {
+           "v": "ok",
+           "t": "TreeNode"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "64",
+           "nghia": "Ngăn đã dài từ trước, nhưng bảng phải đủ 64 ô thì mới dựng cây. Trước đó HashMap chỉ nở bảng."
+          },
+          {
+           "v": "ok",
+           "t": "TreeNode",
+           "nghia": "Câu \"quá 8 là thành cây\" mới đúng một nửa."
+          }
+         ]
+        },
+        {
+         "ten": "Bể luồng",
+         "mau": [
+          {
+           "v": "",
+           "t": "task 3: threads="
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": " queued=2\ntask 4: threads="
+          },
+          {
+           "v": "ca",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " queued=2\ntask 5: "
+          },
+          {
+           "v": "xa",
+           "t": "rejected"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "1",
+           "nghia": "Pool này cho tối đa 2 luồng, vậy mà vẫn chỉ có một: việc mới đi vào hàng đợi trước."
+          },
+          {
+           "v": "ca",
+           "t": "2",
+           "nghia": "Hàng đợi đầy rồi mới tạo thêm luồng."
+          },
+          {
+           "v": "xa",
+           "t": "rejected",
+           "nghia": "Hết luồng, hết chỗ chờ thì từ chối."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Gửi việc bằng `submit`, việc đó ném lỗi, và log không có gì. Lỗi đi đâu?",
+      "dapAn": [
+       "Pool tự chạy lại việc cho tới khi thành công",
+       "JVM bỏ qua vì đó không phải luồng chính",
+       "Nằm trong Future, chờ ai đó gọi `get()`"
+      ],
+      "dung": 2,
+      "vi": "Bỏ Future đi là bỏ luôn lỗi. Dùng `execute` thì lỗi tới bộ xử lý lỗi chưa bắt."
+     },
+     {
+      "hoi": "`future.get(100, ms)` hết giờ. Việc đang chạy thì sao?",
+      "dapAn": [
+       "Bị dừng ngay và trả luồng lại cho pool",
+       "Bị xếp lại xuống cuối hàng đợi của pool",
+       "Vẫn chạy tiếp, chỉ có người chờ là bỏ đi"
+      ],
+      "dung": 2,
+      "vi": "`cancel(true)` cũng chỉ gửi lời yêu cầu. Việc phải tự kiểm cờ thì mới dừng được."
+     },
+     {
+      "hoi": "Muốn chắc chắn không phải nở bảng khi chứa 1000 mục, viết thế nào trên JDK 21?",
+      "dapAn": [
+       "`new HashMap<>()`",
+       "`HashMap.newHashMap(1000)`",
+       "`new HashMap<>(1000)`"
+      ],
+      "dung": 1,
+      "vi": "Số trong `new HashMap<>(1000)` là cỡ bảng. Nó làm tròn lên 1024 và nở khi quá 768 mục."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Four threads count together in a `ConcurrentHashMap`, a class made for many threads. The total comes out more than thirty thousand short. With one or two years of experience, that is what you get asked: how it works inside, and when it breaks.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Three answers with proof",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "A short count",
+         "mau": [
+          {
+           "v": "",
+           "t": "get + put : "
+          },
+          {
+           "v": "xa",
+           "t": "369835"
+          },
+          {
+           "v": "",
+           "t": " / 400000\nmerge     : "
+          },
+          {
+           "v": "ok",
+           "t": "400000"
+          },
+          {
+           "v": "",
+           "t": " / 400000"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "369835",
+           "nghia": "Each call is safe, but between the read and the write another thread slips in. The number changes from run to run."
+          },
+          {
+           "v": "ok",
+           "t": "400000",
+           "nghia": "`merge` reads, adds and writes in one step, so nothing is lost."
+          }
+         ]
+        },
+        {
+         "ten": "Into a tree",
+         "mau": [
+          {
+           "v": "",
+           "t": "size=9  table=32  node=Node\nsize=10  table=64  node=Node\nsize=11  table="
+          },
+          {
+           "v": "ca",
+           "t": "64"
+          },
+          {
+           "v": "",
+           "t": "  node="
+          },
+          {
+           "v": "ok",
+           "t": "TreeNode"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "64",
+           "nghia": "The bucket was long before this, but the table needs 64 slots first. Until then HashMap only grows the table."
+          },
+          {
+           "v": "ok",
+           "t": "TreeNode",
+           "nghia": "\"More than 8 becomes a tree\" is only half the answer."
+          }
+         ]
+        },
+        {
+         "ten": "A thread pool",
+         "mau": [
+          {
+           "v": "",
+           "t": "task 3: threads="
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": " queued=2\ntask 4: threads="
+          },
+          {
+           "v": "ca",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " queued=2\ntask 5: "
+          },
+          {
+           "v": "xa",
+           "t": "rejected"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "1",
+           "nghia": "This pool may have 2 threads and still has one, because new work goes to the queue first."
+          },
+          {
+           "v": "ca",
+           "t": "2",
+           "nghia": "Only a full queue brings in another thread."
+          },
+          {
+           "v": "xa",
+           "t": "rejected",
+           "nghia": "No thread and no room to wait, so it is turned away."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You `submit` a task, it throws, and the log is empty. Where did the error go?",
+      "dapAn": [
+       "The pool runs the task again until it succeeds",
+       "The JVM ignores it, as it was not the main thread",
+       "Into the Future, waiting for someone to call `get()`"
+      ],
+      "dung": 2,
+      "vi": "Drop the Future and you drop the error. With `execute` it reaches the uncaught exception handler."
+     },
+     {
+      "hoi": "`future.get(100, ms)` times out. What happens to the running task?",
+      "dapAn": [
+       "It is stopped at once and the thread goes back to the pool",
+       "It is put back at the end of the pool's queue",
+       "It carries on, only the one waiting has left"
+      ],
+      "dung": 2,
+      "vi": "Even `cancel(true)` only sends a request. The task has to check the flag to stop."
+     },
+     {
+      "hoi": "On JDK 21, how do you hold 1000 entries and be sure the table never grows?",
+      "dapAn": [
+       "`new HashMap<>()`",
+       "`HashMap.newHashMap(1000)`",
+       "`new HashMap<>(1000)`"
+      ],
+      "dung": 1,
+      "vi": "The number in `new HashMap<>(1000)` is the table size. It rounds up to 1024 and grows past 768 entries."
+     }
+    ]
+   }
+  },
+  "jvc-13-3-cau-hoi-3-4-nam": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Hàm mua hàng đã có `synchronized`, vậy mà vẫn bán hai cái từ kho chỉ còn một. Ở mức 3–4 năm, trả lời đúng định nghĩa là chưa đủ. Người ta chờ bạn nói được: em chọn cách này, đây là bằng chứng, và đây là cái giá.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Bằng chứng để mang vào phòng",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Hai bản chạy",
+         "mau": [
+          {
+           "v": "",
+           "t": "synchronized per instance: sold "
+          },
+          {
+           "v": "xa",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " of 1 item\nconditional update:        sold "
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": " of 1 item"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "2",
+           "nghia": "Ổ khoá nằm trong một JVM. Bản thứ hai có ổ khoá riêng của nó. Đây là mô hình ép đúng lúc xấu, không phải cơ sở dữ liệu thật."
+          },
+          {
+           "v": "ok",
+           "t": "1",
+           "nghia": "Đặt điều kiện \"còn hàng\" ngay trong câu UPDATE, chỗ cả hai bản cùng đi qua."
+          }
+         ]
+        },
+        {
+         "ten": "Hết giờ",
+         "mau": [
+          {
+           "v": "",
+           "t": "caller got TimeoutException\npool active after timeout = "
+          },
+          {
+           "v": "xa",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": "\nnext request waited ~"
+          },
+          {
+           "v": "ca",
+           "t": "493"
+          },
+          {
+           "v": "",
+           "t": " ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "1",
+           "nghia": "Người gọi đã bỏ đi, việc thì vẫn chiếm luồng duy nhất."
+          },
+          {
+           "v": "ca",
+           "t": "493",
+           "nghia": "Người tới sau trả giá. Phải đặt hạn chờ ở chính lời gọi mạng."
+          }
+         ]
+        },
+        {
+         "ten": "Treo mà CPU thấp",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "8"
+          },
+          {
+           "v": "",
+           "t": " threads WAITING at "
+          },
+          {
+           "v": "ca",
+           "t": "Stuck.callPartner"
+          },
+          {
+           "v": "",
+           "t": "\nqueued = 12"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "8",
+           "nghia": "Cả tám luồng của pool cùng đứng."
+          },
+          {
+           "v": "ca",
+           "t": "Stuck.callPartner",
+           "nghia": "Cùng chờ một đối tác không trả lời. Lấy bản chụp luồng trước, khởi động lại sau."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Đối tác chậm kéo cả trang chậm theo",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Một lời gọi khoẻ mạnh, mili giây",
+       "moTa": "Mỗi đối tác một bể luồng riêng thì cái chậm không chiếm hết chỗ của cái nhanh. Giá phải trả là thêm bể để định cỡ và theo dõi.",
+       "nhom": [
+        {
+         "ten": "pool per dependency",
+         "ghiChu": "mỗi bên một bể",
+         "so": 11
+        },
+        {
+         "ten": "one shared pool",
+         "ghiChu": "dùng chung một bể",
+         "so": 515
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Dịch vụ có 200 luồng, 10 kết nối cơ sở dữ liệu, và request nào cũng cần cơ sở dữ liệu. Thêm luồng có nhanh hơn không?",
+      "dapAn": [
+       "Không, họ chỉ đứng xếp hàng chờ kết nối",
+       "Có, mỗi luồng mới xử lý thêm được một request",
+       "Có, miễn là máy còn thừa bộ nhớ và CPU"
+      ],
+      "dung": 0,
+      "vi": "Trong bài, 10 luồng và 200 luồng mất gần như cùng thời gian."
+     },
+     {
+      "hoi": "Trên JDK 21, luồng ảo ngủ bên trong `synchronized` thì sao?",
+      "dapAn": [
+       "JVM báo lỗi vì hai thứ không dùng chung được",
+       "Nó giữ luôn luồng hệ điều hành đang cõng nó",
+       "Nó tự nhả ổ khoá ra cho tới khi thức dậy"
+      ],
+      "dung": 1,
+      "vi": "Từ JDK 24 việc ghim này đã được bỏ. Trên 21 thì dùng `ReentrantLock`."
+     },
+     {
+      "hoi": "Container bị giết với mã 137, heap vẫn còn chỗ. Kết luận nào đúng?",
+      "dapAn": [
+       "Tiến trình nhận SIGKILL, chưa biết vì sao",
+       "Bộ thu gom rác đã tự tắt chương trình",
+       "Chương trình bị rò rỉ trong heap của Java"
+      ],
+      "dung": 0,
+      "vi": "Xem cả phần ngoài heap: luồng, Metaspace, bộ nhớ direct."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The buying method is `synchronized`, and it still sells two from a stock of one. At three or four years, the right definition is not enough. They want to hear what you chose, the proof, and what it costs.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Proof to bring with you",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Two copies",
+         "mau": [
+          {
+           "v": "",
+           "t": "synchronized per instance: sold "
+          },
+          {
+           "v": "xa",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " of 1 item\nconditional update:        sold "
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": " of 1 item"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "2",
+           "nghia": "The lock lives inside one JVM, and the second copy has its own. This is a model that forces the bad moment, not a real database."
+          },
+          {
+           "v": "ok",
+           "t": "1",
+           "nghia": "Put \"still in stock\" into the UPDATE itself, where both copies have to pass."
+          }
+         ]
+        },
+        {
+         "ten": "Timed out",
+         "mau": [
+          {
+           "v": "",
+           "t": "caller got TimeoutException\npool active after timeout = "
+          },
+          {
+           "v": "xa",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": "\nnext request waited ~"
+          },
+          {
+           "v": "ca",
+           "t": "493"
+          },
+          {
+           "v": "",
+           "t": " ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "1",
+           "nghia": "The caller has gone and the task still holds the only thread."
+          },
+          {
+           "v": "ca",
+           "t": "493",
+           "nghia": "The next one pays for it. The network call itself needs a time limit."
+          }
+         ]
+        },
+        {
+         "ten": "Stuck, CPU low",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "8"
+          },
+          {
+           "v": "",
+           "t": " threads WAITING at "
+          },
+          {
+           "v": "ca",
+           "t": "Stuck.callPartner"
+          },
+          {
+           "v": "",
+           "t": "\nqueued = 12"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "8",
+           "nghia": "All eight threads of the pool are standing still."
+          },
+          {
+           "v": "ca",
+           "t": "Stuck.callPartner",
+           "nghia": "All waiting for one partner that never answers. Take the thread dump first and restart afterwards."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "A slow partner slows everything",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "One healthy call, milliseconds",
+       "moTa": "Give each partner its own pool and the slow one cannot take the fast one's place. The price is more pools to size and watch.",
+       "nhom": [
+        {
+         "ten": "pool per dependency",
+         "ghiChu": "a pool each",
+         "so": 11
+        },
+        {
+         "ten": "one shared pool",
+         "ghiChu": "one shared pool",
+         "so": 515
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A service has 200 threads, 10 database connections, and every request needs the database. Do more threads help?",
+      "dapAn": [
+       "No, they only queue for a connection",
+       "Yes, each new thread handles one more request",
+       "Yes, while there is memory and CPU to spare"
+      ],
+      "dung": 0,
+      "vi": "In the lesson, 10 threads and 200 threads took almost the same time."
+     },
+     {
+      "hoi": "On JDK 21, what happens when a virtual thread sleeps inside `synchronized`?",
+      "dapAn": [
+       "The JVM throws, as the two cannot be combined",
+       "It holds on to the OS thread that carries it",
+       "It lets go of the lock until it wakes"
+      ],
+      "dung": 1,
+      "vi": "JDK 24 removed this kind of pinning. On 21, use `ReentrantLock`."
+     },
+     {
+      "hoi": "A container is killed with code 137 and the heap still had room. What can you conclude?",
+      "dapAn": [
+       "The process got SIGKILL, the reason is still open",
+       "The garbage collector shut the program down",
+       "The program has a leak in the Java heap"
+      ],
+      "dung": 0,
+      "vi": "Look outside the heap too: threads, Metaspace, direct memory."
      }
     ]
    }

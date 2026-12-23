@@ -164,18 +164,18 @@ ${ra(OUT['2-1/ky-tu-dac-biet'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">element</span><span class="v">phần tử — thẻ mở + nội dung + thẻ đóng.</span></div>
-  <div class="kv"><span class="k">tag</span><span class="v">thẻ — phần trong dấu ngoặc nhọn.</span></div>
-  <div class="kv"><span class="k">attribute</span><span class="v">thuộc tính — tên="giá trị" trong thẻ mở.</span></div>
-  <div class="kv"><span class="k">void element</span><span class="v">phần tử rỗng — không có nội dung, không có thẻ đóng.</span></div>
-  <div class="kv"><span class="k">boolean attribute</span><span class="v">thuộc tính boolean — có mặt là đúng.</span></div>
-  <div class="kv"><span class="k">nesting</span><span class="v">lồng nhau — mở sau, đóng trước.</span></div>
-  <div class="kv"><span class="k">parse</span><span class="v">phân tích cú pháp — đọc chữ thành cấu trúc.</span></div>
-  <div class="kv"><span class="k">DOM</span><span class="v">mô hình đối tượng tài liệu — cây các nút của trang.</span></div>
-  <div class="kv"><span class="k">quirks mode</span><span class="v">chế độ tương thích cũ — bắt chước lỗi trình duyệt xưa.</span></div>
+  <div class="kv"><span class="k">element</span><span class="v">phần tử — opening tag + content + closing tag.</span></div>
+  <div class="kv"><span class="k">tag</span><span class="v">thẻ — the part in angle brackets.</span></div>
+  <div class="kv"><span class="k">attribute</span><span class="v">thuộc tính — name="value" inside the opening tag.</span></div>
+  <div class="kv"><span class="k">void element</span><span class="v">phần tử rỗng — no content, no closing tag.</span></div>
+  <div class="kv"><span class="k">boolean attribute</span><span class="v">thuộc tính boolean — being present means true.</span></div>
+  <div class="kv"><span class="k">nesting</span><span class="v">lồng nhau — last opened, first closed.</span></div>
+  <div class="kv"><span class="k">parse</span><span class="v">phân tích cú pháp — reading text into a structure.</span></div>
+  <div class="kv"><span class="k">DOM</span><span class="v">mô hình đối tượng tài liệu — the tree of nodes of the page.</span></div>
+  <div class="kv"><span class="k">quirks mode</span><span class="v">chế độ tương thích cũ — imitates the bugs of old browsers.</span></div>
   <div class="kv"><span class="k">character entity</span><span class="v">thực thể ký tự — &amp;lt;, &amp;amp;…</span></div>
-  <div class="kv"><span class="k">UTF-8</span><span class="v">bảng mã chứa mọi ký tự, kể cả tiếng Việt.</span></div>
-  <div class="kv"><span class="k">validator</span><span class="v">trình kiểm tra — liệt kê lỗi HTML.</span></div>
+  <div class="kv"><span class="k">UTF-8</span><span class="v">bảng mã chứa mọi ký tự, kể cả tiếng Việt — an encoding for every character, Vietnamese included.</span></div>
+  <div class="kv"><span class="k">validator</span><span class="v">trình kiểm tra — lists HTML errors.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

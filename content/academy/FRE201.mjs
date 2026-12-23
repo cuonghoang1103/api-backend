@@ -24,9 +24,9 @@ const taiLieu = doc('fre201-0-0-tai-lieu', '📚 Course materials & references||
 </ul>
 <h3>🇻🇳 Official Vietnam documentation</h3>
 <ul>
-<li><a href="https://sbv.gov.vn/" target="_blank" rel="noopener">Ngân hàng Nhà nước Việt Nam (SBV) — official site</a></li>
-<li><a href="https://thuvienphapluat.vn/van-ban/Tien-te-Ngan-hang/Nghi-dinh-13-2023-ND-CP-bao-ve-du-lieu-ca-nhan-543619.aspx" target="_blank" rel="noopener">Nghị định 13/2023/NĐ-CP — bảo vệ dữ liệu cá nhân</a></li>
-<li><a href="https://thuvienphapluat.vn/" target="_blank" rel="noopener">Thư viện Pháp luật — văn bản pháp luật Việt Nam</a></li>
+<li><a href="https://sbv.gov.vn/" target="_blank" rel="noopener">State Bank of Vietnam (SBV) — official site</a></li>
+<li><a href="https://thuvienphapluat.vn/van-ban/Tien-te-Ngan-hang/Nghi-dinh-13-2023-ND-CP-bao-ve-du-lieu-ca-nhan-543619.aspx" target="_blank" rel="noopener">Decree 13/2023/NĐ-CP — personal data protection</a></li>
+<li><a href="https://thuvienphapluat.vn/" target="_blank" rel="noopener">thuvienphapluat.vn — Vietnamese legal documents</a></li>
 </ul>
 <h3>🌐 International / official documentation</h3>
 <ul>
@@ -574,15 +574,15 @@ export default {
     requirements: 'Không yêu cầu kiến thức pháp lý trước. Nên có hiểu biết cơ bản về dịch vụ tài chính/ngân hàng (đã học các môn nền BBA) và quan tâm tới công nghệ tài chính.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Sách tham khảo, tài liệu chính thức NHNN/quốc tế, lộ trình tự học.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Fintech là gì, vì sao cần quản lý, tam giác đổi mới–ổn định–bảo vệ.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan fintech & quản lý|||Chapter 1 — Fintech overview & regulation', description: 'Nhóm fintech, case ICO/Terra/FTX, ba mục tiêu quản lý.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Khung pháp lý & sandbox|||Chapter 2 — Legal framework & sandbox', description: 'NHNN, giấy phép trung gian thanh toán, cơ chế sandbox.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Bảo vệ người tiêu dùng tài chính|||Chapter 3 — Consumer protection', description: 'Minh bạch phí, công bằng hợp đồng, Luật BVQLNTD 2023.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Bảo mật dữ liệu & quyền riêng tư|||Chapter 4 — Data privacy', description: 'GDPR, Nghị định 13/2023, dữ liệu nhạy cảm.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — AML/KYC trong fintech|||Chapter 5 — AML/KYC', description: 'FATF, CDD/EDD, STR, Luật PCRT 2022.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Đạo đức AI/thuật toán tài chính|||Chapter 6 — AI ethics in finance', description: 'Thiên lệch chấm điểm tín dụng, case Apple Card, nguyên tắc FAT.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Quy định crypto & tài sản ảo|||Chapter 7 — Crypto & virtual assets', description: 'Định nghĩa, vị trí VN, EU MiCA.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — RegTech & xu hướng toàn cầu|||Chapter 8 — RegTech & global trends', description: 'eKYC, giám sát AI, Open Banking, sandbox quốc tế.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Sách tham khảo, tài liệu chính thức NHNN/quốc tế, lộ trình tự học.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Fintech là gì, vì sao cần quản lý, tam giác đổi mới–ổn định–bảo vệ.', lessons: [intro] },
+    { title: 'Chapter 1 — Fintech overview & regulation|||Chương 1 — Tổng quan fintech & quản lý', description: 'Nhóm fintech, case ICO/Terra/FTX, ba mục tiêu quản lý.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Legal framework & sandbox|||Chương 2 — Khung pháp lý & sandbox', description: 'NHNN, giấy phép trung gian thanh toán, cơ chế sandbox.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Consumer protection|||Chương 3 — Bảo vệ người tiêu dùng tài chính', description: 'Minh bạch phí, công bằng hợp đồng, Luật BVQLNTD 2023.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Data privacy|||Chương 4 — Bảo mật dữ liệu & quyền riêng tư', description: 'GDPR, Nghị định 13/2023, dữ liệu nhạy cảm.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — AML/KYC|||Chương 5 — AML/KYC trong fintech', description: 'FATF, CDD/EDD, STR, Luật PCRT 2022.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — AI ethics in finance|||Chương 6 — Đạo đức AI/thuật toán tài chính', description: 'Thiên lệch chấm điểm tín dụng, case Apple Card, nguyên tắc FAT.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Crypto & virtual assets|||Chương 7 — Quy định crypto & tài sản ảo', description: 'Định nghĩa, vị trí VN, EU MiCA.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — RegTech & global trends|||Chương 8 — RegTech & xu hướng toàn cầu', description: 'eKYC, giám sát AI, Open Banking, sandbox quốc tế.', lessons: [c8, c8q] },
   ],
 };

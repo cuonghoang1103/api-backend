@@ -5,20 +5,20 @@
  * Đã đọc mã terminus 12.2 (HealthCheckExecutor.beforeApplicationShutdown, getStatus SHUTTING_DOWN) và nest-application-context.js (thứ tự close()).
  * Ghép: gen.mjs rồi ghep.sh 112 nst-11-2-health.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-15-6-health-check-canh-bao', title: 'Node.js 15.6 — Health check, cảnh báo, và 3 giờ sáng', sub: 'Liveness/readiness nói chung, không gắn framework.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'docker', bai: 'dk-9-3-thu-tu-khoi-dong', title: 'Docker 9.3 — depends_on, healthcheck, thứ tự khởi động', sub: 'Nơi /health/ready của bài này được dùng.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-2-4-scope-lifecycle', title: 'NestJS 2.4 — Scope và lifecycle hook', sub: 'onModuleDestroy, beforeApplicationShutdown, onApplicationShutdown — bài này đo chúng lúc tắt thật.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-9-1-bullmq', title: 'NestJS 9.1 — BullMQ', sub: 'Vì sao PrismaService đóng ở onApplicationShutdown từ mốc 9.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-15-6-health-check-canh-bao', title: 'Node.js 15.6 — Health checks, alerts, and being woken at 3am|||Node.js 15.6 — Health check, cảnh báo, và 3 giờ sáng', sub: 'Liveness/readiness in general, tied to no framework.|||Liveness/readiness nói chung, không gắn framework.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-9-3-thu-tu-khoi-dong', title: 'Docker 9.3 — depends_on, healthchecks, start order|||Docker 9.3 — depends_on, healthcheck, thứ tự khởi động', sub: 'Where this lesson\'s /health/ready gets used.|||Nơi /health/ready của bài này được dùng.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-2-4-scope-lifecycle', title: 'NestJS 2.4 — Scopes and lifecycle hooks: singleton, request, transient, startup and shutdown|||NestJS 2.4 — Scope và lifecycle hook', sub: 'onModuleDestroy, beforeApplicationShutdown, onApplicationShutdown: measured here during a real shutdown.|||onModuleDestroy, beforeApplicationShutdown, onApplicationShutdown — bài này đo chúng lúc tắt thật.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-9-1-bullmq', title: 'NestJS 9.1 — BullMQ', sub: 'Why PrismaService closes in onApplicationShutdown since milestone 9.|||Vì sao PrismaService đóng ở onApplicationShutdown từ mốc 9.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
   nguon('📘', 'NestJS docs — Health checks (Terminus)', 'HealthCheckService, HealthIndicatorService, gracefulShutdownTimeoutMs.', 'https://docs.nestjs.com/recipes/terminus'),
-  nguon('📘', 'NestJS docs — Lifecycle events', 'Thứ tự hook khi khởi động và khi app.close().', 'https://docs.nestjs.com/fundamentals/lifecycle-events'),
+  nguon('📘', 'NestJS docs — Lifecycle events', 'The order of hooks on startup and on app.close().|||Thứ tự hook khi khởi động và khi app.close().', 'https://docs.nestjs.com/fundamentals/lifecycle-events'),
 ].join('\n');
 const MA_B_HC = "// health.controller.ts — liveness: tiến trình còn sống không (KHÔNG hỏi DB). readiness: có nhận request được không (DB + Redis)\nimport { Controller, Get } from '@nestjs/common';\nimport { HealthCheck, HealthCheckService, HealthIndicatorService } from '@nestjs/terminus';\nimport { Redis } from 'ioredis';\nimport { Db } from './db.js';\n\nconst HAN = process.env.TIMEOUT === '0' ? undefined : 1000;      // TIMEOUT=0 ⇒ thử bỏ withTimeout\n\n@Controller('health')\nexport class HealthController {\n  private readonly redis = new Redis(process.env.REDIS_URL!, { lazyConnect: false });\n  constructor(private readonly health: HealthCheckService, private readonly hi: HealthIndicatorService, private readonly db: Db) {}\n\n  @Get('live') @HealthCheck()\n  live() { return this.health.check([]); }\n\n  @Get('ready') @HealthCheck()\n  ready() {\n    const db = this.hi.check('db').attempt(async () => { await this.db.pool.query('SELECT 1'); })   // KHÔNG trả kết quả: terminus sẽ nhét nó vào phản hồi;\n    const redis = this.hi.check('redis').attempt(async () => { await this.redis.ping(); });\n    return this.health.check(HAN ? [db.withTimeout(HAN), redis.withTimeout(HAN)] : [db, redis]);\n  }\n}";
 const MA_B_DB = "// db.ts — một pg.Pool cho cả ứng dụng. DONG=destroy|shutdown chọn hook đóng pool (đo xem đóng sớm thì chuyện gì xảy ra)\nimport { Injectable, Logger, OnApplicationShutdown, OnModuleDestroy } from '@nestjs/common';\nimport pg from 'pg';\n\n@Injectable()\nexport class Db implements OnModuleDestroy, OnApplicationShutdown {\n  private readonly log = new Logger('Db');\n  readonly pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 5 });\n  async onModuleDestroy() { if (process.env.DONG === 'destroy') { await this.pool.end(); this.log.log('pool đã đóng (onModuleDestroy)'); } }\n  async onApplicationShutdown(sig?: string) {\n    if (process.env.DONG !== 'destroy') { await this.pool.end(); this.log.log(`pool đã đóng (onApplicationShutdown ${sig})`); }\n  }\n}";
@@ -154,8 +154,8 @@ ${BANG_EN}
 <li>Order: <code>onModuleDestroy</code> → <code>beforeApplicationShutdown</code> (grace) → HTTP close → <code>onApplicationShutdown</code> (close pools here).</li>
 <li>In lab-booking: <code>@Public() @SkipThrottle()</code>, quiet logs, <code>SHUTDOWN_GRACE_MS</code> from config.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -241,8 +241,8 @@ ${BANG_VI}
 <li>Thứ tự: <code>onModuleDestroy</code> → <code>beforeApplicationShutdown</code> (chờ) → đóng HTTP → <code>onApplicationShutdown</code> (đóng pool ở đây).</li>
 <li>Trong lab-booking: <code>@Public() @SkipThrottle()</code>, log yên lặng, <code>SHUTDOWN_GRACE_MS</code> từ cấu hình.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

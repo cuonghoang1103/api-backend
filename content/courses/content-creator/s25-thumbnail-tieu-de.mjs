@@ -5,22 +5,22 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa'],
-  [2, 'Bản đồ chương'],
-  [3, 'Đóng gói không dừng lại lúc bấm quay'],
-  [4, 'Lời hứa phải được video trả'],
-  [5, '6 công thức viết tiêu đề'],
-  [6, 'Độ dài hiển thị, và từ khoá vs tò mò'],
-  [7, 'Nguyên tắc thiết kế thumbnail đọc được ở cỡ nhỏ'],
-  [8, 'Thumbnail rối vs gọn — tự dựng để so'],
-  [9, 'Thu nhỏ xuống lưới gợi ý trên điện thoại'],
-  [10, 'Thumbnail tuỳ chỉnh — thông số thật của YouTube (đã kiểm 09/2026)'],
-  [11, 'Chạy thật — dựng ảnh mẫu rồi thu nhỏ, đo bằng số'],
-  [12, 'Công cụ thiết kế & giá (đã kiểm 09/2026)'],
-  [13, 'Chụp thumbnail ngay trong buổi quay dồn'],
-  [14, 'Test & Compare — YouTube tự thử giúp bạn'],
-  [15, 'CTR đọc trong ngữ cảnh impression'],
-  [16, 'Thực hành chương 25'],
+  [1, ['Cover', 'Bìa']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Packaging does not stop when you press record', 'Đóng gói không dừng lại lúc bấm quay']],
+  [4, ['The video has to keep the promise', 'Lời hứa phải được video trả']],
+  [5, ['6 title formulas', '6 công thức viết tiêu đề']],
+  [6, ['Visible length, and keywords vs curiosity', 'Độ dài hiển thị, và từ khoá vs tò mò']],
+  [7, ['Designing thumbnails that read at small sizes', 'Nguyên tắc thiết kế thumbnail đọc được ở cỡ nhỏ']],
+  [8, ['Cluttered vs clean thumbnails, built for comparison', 'Thumbnail rối vs gọn — tự dựng để so']],
+  [9, ['Shrunk down to the phone\'s suggestion grid', 'Thu nhỏ xuống lưới gợi ý trên điện thoại']],
+  [10, ['Custom thumbnails: YouTube\'s real specs (checked 09/2026)', 'Thumbnail tuỳ chỉnh — thông số thật của YouTube (đã kiểm 09/2026)']],
+  [11, ['A real run: build a sample image, shrink it, measure it', 'Chạy thật — dựng ảnh mẫu rồi thu nhỏ, đo bằng số']],
+  [12, ['Design tools & prices (checked 09/2026)', 'Công cụ thiết kế & giá (đã kiểm 09/2026)']],
+  [13, ['Shooting thumbnails during the batch session', 'Chụp thumbnail ngay trong buổi quay dồn']],
+  [14, ['Test & Compare: YouTube runs the test for you', 'Test & Compare — YouTube tự thử giúp bạn']],
+  [15, ['Reading CTR in the context of impressions', 'CTR đọc trong ngữ cảnh impression']],
+  [16, ['Chapter 25 practice', 'Thực hành chương 25']],
 ];
 
 export default {
@@ -59,11 +59,11 @@ ${gallery('cr-25', SLIDES)}
 <p class="lead">Lesson 1.2 already gave you the loop — impression, click-through rate (CTR), watch time, satisfaction — and told you the title and thumbnail win the click. Lesson 2.2 already gave you the test: write the title and sketch the thumbnail before you film, because if nothing makes you want to click, the idea is not ready. Both are still correct, and this lesson does not repeat them. What it adds is the part neither lesson could show you yet: what happens to that promise AFTER the click — and why "packaging" is a word this course will keep using all the way to Lesson 25.4, not just here.</p>
 
 <h3>The loop packaging actually lives in</h3>
-${slide('cr-25', 3, 'Đóng gói không dừng lại lúc bấm quay')}
+${slide('cr-25', 3, 'Packaging does not stop when you press record')}
 <p>Lesson 2.2 packaged an idea BEFORE filming. But a title and thumbnail are not a decision you make once and forget — they are a claim that keeps needing to be true. Trace the whole loop: an idea gets scored (Lesson 2.2), it gets packaged into a title and thumbnail (this lesson), the shoot and edit have to make that specific package true (not just "a good video" — THIS promise), it gets published with that exact title and thumbnail, its performance gets measured, and — this is the part Lessons 1.2 and 2.2 stopped short of — the package can be revised based on what the numbers actually say. Lesson 25.4 closes that last arrow. For now, notice what the loop implies: packaging is not finished when you hit upload.</p>
 
 <h3>The promise-payoff contract</h3>
-${slide('cr-25', 4, 'Lời hứa phải được video trả')}
+${slide('cr-25', 4, 'The video has to keep the promise')}
 <p>Here is the mechanism underneath "packaging," stated plainly: a title and thumbnail make a specific, falsifiable claim about what a viewer is about to get. The hook (Lesson 3.1) is the down payment — it has to start paying that claim back within the first seconds. The rest of the video is the full payment. And <strong>satisfaction</strong> — the signal Lesson 1.2 told you YouTube measures directly, through surveys and behaviour, separately from the click itself — is the receipt. A title can win the click and still lose on satisfaction, and Lesson 1.2 already named this trap: "winning the click, losing the viewer."</p>
 <p>Play it out on the running example from Lesson 2.2 — "Deploy Next.js to a VPS, start to finish," the idea that scored 17/20 on demand, edge, effort and packageability:</p>
 <table>
@@ -168,7 +168,7 @@ ${slide('cr-25', 4, 'Lời hứa phải được video trả')}
 <p class="lead">Lesson 25.1 defined the job a title has to do — make a specific promise the video can pay off. This lesson gives you six repeatable shapes for that promise, exactly where inside YouTube's character limit it has to sit, and why a tutorial and a vlog should NOT be titled the same way even when both ideas scored well in Lesson 2.2.</p>
 
 <h3>Six formulas, and when each one earns its place</h3>
-${slide('cr-25', 5, '6 công thức viết tiêu đề')}
+${slide('cr-25', 5, '6 title formulas')}
 <p>These are not arbitrary templates — each one works because it opens a specific kind of information gap or expectation, and each fits some video types better than others:</p>
 <table>
 <tr><th>Formula</th><th>Use it when</th><th>Example</th></tr>
@@ -182,7 +182,7 @@ ${slide('cr-25', 5, '6 công thức viết tiêu đề')}
 <p>Notice that none of these require exaggeration to work — the pull comes from a real, specific gap or claim, not from volume (ALL CAPS, exclamation marks) or vagueness. A title that only works when overstated is not a formula problem; it is a Lesson 25.1 problem — the idea itself may not have a real promise to make yet.</p>
 
 <h3>Where the promise has to live: the first ~60 characters</h3>
-${slide('cr-25', 6, 'Độ dài hiển thị, và từ khoá vs tò mò')}
+${slide('cr-25', 6, 'Visible length, and keywords vs curiosity')}
 <p>Lesson 24.2 already measured this: titles stay under roughly 100 characters, and whatever matters most needs to sit in the first ~60, because many devices and search results truncate past that point. This lesson adds the part Lesson 24.2 did not need yet: WHAT exactly goes in that front-loaded space depends on where the click is coming from.</p>
 <table>
 <tr><th></th><th>Optimizing for SEARCH</th><th>Optimizing for SUGGESTED / browse</th></tr>
@@ -293,15 +293,15 @@ ${slide('cr-25', 6, 'Độ dài hiển thị, và từ khoá vs tò mò')}
 <p class="lead">A thumbnail is never viewed at the size you designed it. On a phone's suggested list it might render at somewhere around 160–170 pixels wide — smaller than most of the design decisions you will be tempted to make. Every rule in this lesson is really one rule wearing five outfits: does it still read once it is small? This lesson proves that with a real image, rendered and shrunk on this machine, not asserted from memory — and then gives you YouTube's actual current upload spec, checked directly against its help page, because the number most guides still quote is out of date.</p>
 
 <h3>Five rules, one constraint</h3>
-${slide('cr-25', 7, 'Nguyên tắc thiết kế thumbnail đọc được ở cỡ nhỏ')}
+${slide('cr-25', 7, 'Designing thumbnails that read at small sizes')}
 <p>One focal point — a viewer's eye has to know where to land within half a second, and a thumbnail with two competing subjects loses to one with a single clear subject every time. A human face with real emotion — faces pull the eye faster than any other shape, which is exactly why Lesson 7.1's close-up framing logic applies here too. Strong contrast — your subject and text need to separate cleanly from the background, not blend into it, because contrast is one of the few things that still reads at 160 pixels wide when fine detail does not. At most 3 elements — a person, one line of text, one accent (a badge, an arrow, a number) is already a full thumbnail; a fourth element is competing for attention the first three already earned. At most 4 words of on-image text — a thumbnail is not the place to write a sentence; that is what the title (Lesson 25.2) is for.</p>
 
 <h3>A messy one and a clean one, built to be compared</h3>
-${slide('cr-25', 8, 'Thumbnail rối vs gọn — tự dựng để so')}
+${slide('cr-25', 8, 'Cluttered vs clean thumbnails, built for comparison')}
 <p>The messy version on the left breaks nearly every rule above at once: seven separate elements, four different fonts and colours fighting each other, a rainbow gradient background with no contrast zone anywhere, and a decorative arrow that points at nothing in particular. The clean version keeps exactly one promise ("VPS · 20 PHÚT" — 3 words), one accent badge, and a dark background that makes the yellow and white text jump out without any effort. Side by side, your eye does not need to be told which one reads faster — but "faster to read at full size" is not the same claim as "readable once it is small." That claim needs to be tested, not assumed.</p>
 
 <h3>Proving it: build, shrink, look — with real numbers</h3>
-${slide('cr-25', 9, 'Thu nhỏ xuống lưới gợi ý trên điện thoại')}
+${slide('cr-25', 9, 'Shrunk down to the phone\'s suggestion grid')}
 <p>Here is that test, run for real. A 1280×720 thumbnail was rendered from the "clean" design above and exported as JPEG, then shrunk to 168×94 pixels — roughly the width a compact list thumbnail (search results, Up next, a related-videos list) renders at on a phone, smaller than even a mobile home-feed card. Both steps used real tools, not estimates:</p>
 <pre><code class="language-bash">ffmpeg -i thumb-mau-1280x720.jpg -vf scale=168:94 -frames:v 1 -update 1 thumb-mau-168x94.jpg
 ls -la thumb-mau-1280x720.jpg thumb-mau-168x94.jpg</code></pre>
@@ -310,7 +310,7 @@ ls -la thumb-mau-1280x720.jpg thumb-mau-168x94.jpg</code></pre>
 <p>Real, measured numbers: the full-size file is <strong>50,006 bytes (48.8 KB)</strong> — nowhere near any of the limits in the table below — and the shrunk 168×94 copy is <strong>3,067 bytes (3.0 KB)</strong>. Looking at the shrunk copy directly (not guessing from the full-size one): "VPS" and the checkmark badge are still legible; a busier design with 7 fighting elements would not have survived this same shrink. That gap between "looks fine at full size" and "still reads at 168 pixels" is the entire reason Lesson 25.3's rules exist — they are not a style preference, they are what a thumbnail needs to clear a test exactly like this one. Do this same test yourself before publishing: preview your own export at roughly 160–170 pixels wide (Preview.app, Photos, or the same &#96;ffmpeg -vf scale=168:-1&#96; command) and look at the small copy, not the large one.</p>
 
 <h3>YouTube's actual upload spec — checked this month, not remembered from a year ago</h3>
-${slide('cr-25', 10, 'Thumbnail tuỳ chỉnh — thông số thật của YouTube (đã kiểm 09/2026)')}
+${slide('cr-25', 10, 'Custom thumbnails: YouTube\'s real specs (checked 09/2026)')}
 <p>Checked directly against YouTube's own "Add video thumbnails" help page:</p>
 <div class="kv-grid">
 <div class="kv"><span class="k">Recommended resolution</span><span class="v"><strong>3840×2160</strong>, minimum width 640px — YouTube's own wording. The 1280×720 number a lot of older guides still quote is the OLD recommendation; it has changed.</span></div>
@@ -332,7 +332,7 @@ ${slide('cr-25', 10, 'Thumbnail tuỳ chỉnh — thông số thật của YouTu
 <div class="callout warn"><p><strong>Prices change constantly and by region.</strong> These are USD numbers checked directly against each company's own pricing page this month — check again before paying, especially since Adobe and Canva's public pricing pages can vary by country.</p></div>
 
 <h3>Shooting the thumbnail while the lights are still up</h3>
-${slide('cr-25', 13, 'Chụp thumbnail ngay trong buổi quay dồn')}
+${slide('cr-25', 13, 'Shooting thumbnails during the batch session')}
 <p>Lesson 2.3's own batching-day example already put this on the schedule: 14:30–15:00, right after B-roll, "a thumbnail photo shoot with the iPhone's 48MP camera." Do not strike the lights first and remember afterward — the whole point of shooting it in the same session is that the lighting, background and your own energy are already dialled in.</p>
 <ol>
 <li>Keep the A-roll lighting and framing exactly as they are — do not tear down first.</li>
@@ -468,7 +468,7 @@ ${slide('cr-25', 13, 'Chụp thumbnail ngay trong buổi quay dồn')}
 <p class="lead">Lesson 25.1 opened with a loop that does not close at "publish." This lesson closes it: YouTube's own Test & Compare feature, checked directly against its help page, and how to read CTR without the panic most creators feel the first time a number drops — using a real example YouTube itself publishes, not a guess.</p>
 
 <h3>Test & Compare: what it actually does</h3>
-${slide('cr-25', 14, 'Test & Compare — YouTube tự thử giúp bạn')}
+${slide('cr-25', 14, 'Test & Compare: YouTube runs the test for you')}
 <p>Checked directly on YouTube's help page: you can test up to <strong>3 variants</strong> — different titles, different thumbnails, or both together — against each other on the same published video. It runs on desktop only, through YouTube Studio, and you need to turn on "advanced features" to be eligible. It does NOT work on everything: Shorts, scheduled Premieres (until the Premiere itself ends), and videos marked Made for Kids, age-restricted, or private are all excluded. A test typically finishes within about two weeks, depending on how many impressions the video gets. When it ends, YouTube reports one of three outcomes: a clear <strong>Winner</strong>, <strong>Performed the same</strong> (no meaningful difference), or <strong>Inconclusive</strong> (not enough signal either way, and the default option stays).</p>
 
 <h3>The counterintuitive part: it optimizes for watch time, not CTR</h3>
@@ -476,7 +476,7 @@ ${slide('cr-25', 14, 'Test & Compare — YouTube tự thử giúp bạn')}
 <div class="pitfall co-tieu-de"><p><strong>Trap — assuming Test & Compare exists to find your highest-CTR thumbnail.</strong> It does not. It is built, by YouTube's own stated design, to find the variant that keeps people watching — which is a direct, practical enforcement of the promise/payoff idea Lesson 25.1 opened with. If your instinct is to read a test result purely by which thumbnail "got more clicks," you are reading the wrong number; the platform itself already discarded that framing when it picked the winner.</p></div>
 
 <h3>Reading CTR without panicking</h3>
-${slide('cr-25', 15, 'CTR đọc trong ngữ cảnh impression')}
+${slide('cr-25', 15, 'Reading CTR in the context of impressions')}
 <p>Lesson 1.2 defined impression and CTR; this is the part neither Lesson 1.2 nor 24.2 needed yet — how to read a CTR NUMBER once it moves. YouTube's own analytics guidance is explicit: never read impressions or CTR in isolation, always with the traffic source as context. CTR genuinely varies by "surface" for a structural reason, not a quality reason — <strong>Search</strong> traffic tends to bring fewer impressions but a HIGHER CTR, because a viewer who typed a specific query already has clear intent; <strong>Home</strong> traffic tends to bring far more impressions but a LOWER CTR, because a browsing viewer has no specific intent yet and is comparing your thumbnail against everything else on the page.</p>
 <p>YouTube's own worked example, quoted directly from its help documentation: a video sitting at <strong>10,000 impressions and a 9% CTR</strong> can later reach <strong>100,000 impressions at a 3.5% CTR</strong> — and that CTR drop is explicitly framed as GOOD news, not bad: the video's reach expanded into Home/browse traffic, a broader audience with lower baseline intent, and still pulled in far more total viewers. Reading the 3.5% number alone, with no impression context, looks like a decline. Reading both numbers together shows genuine growth.</p>
 <div class="callout ok"><p><strong>Before reacting to a CTR change, ask one question first:</strong> did impressions also change, and from which traffic source? A falling CTR next to a big jump in impressions from Home is very likely reach, not a packaging failure. A falling CTR with FLAT or falling impressions is the one combination actually worth investigating.</p></div>

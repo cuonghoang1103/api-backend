@@ -4,7 +4,7 @@
  * Máy soạn không có phiên GUI ⇒ không có ảnh IntelliJ; mọi output debugger lấy từ jdb (JDK 25) gắn qua JDWP — đúng giao thức IntelliJ dùng.
  * Thao tác IntelliJ mô tả theo tài liệu JetBrains (IntelliJ IDEA 2025.x). Phiên: s41.txt, s41b.txt.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { POM, PROPS, DATCHO, HOADON, CONTROLLER, DULIEU, CHAY } from './_ma-4.mjs';
 
 const ma = (s, lang = 'java') => `<pre><code class="language-${lang}">${s}</code></pre>`;
@@ -89,21 +89,21 @@ const BANG_PHIM = `<table>
 <tr><td>Step over</td><td>F8</td><td>F8</td><td><code>next</code></td></tr>
 <tr><td>Step into</td><td>F7</td><td>F7</td><td><code>step</code></td></tr>
 <tr><td>Step out</td><td>Shift+F8</td><td>⇧F8</td><td><code>step up</code></td></tr>
-<tr><td>Run to cursor</td><td>Alt+F9</td><td>⌥F9</td><td>(breakpoint tạm + <code>cont</code>)</td></tr>
+<tr><td>Run to cursor</td><td>Alt+F9</td><td>⌥F9</td><td>(a temporary breakpoint +|||(breakpoint tạm + <code>cont</code>)</td></tr>
 <tr><td>Resume</td><td>F9</td><td>⌘⌥R</td><td><code>cont</code></td></tr>
 <tr><td>Evaluate Expression</td><td>Alt+F8</td><td>⌥F8</td><td><code>print</code> / <code>eval</code></td></tr>
-<tr><td>Set Value</td><td>F2 (trong Variables)</td><td>F2</td><td><code>set biến = giá trị</code></td></tr>
-<tr><td>View breakpoints</td><td>Ctrl+Shift+F8</td><td>⌘⇧F8</td><td><code>clear</code> (liệt kê)</td></tr>
+<tr><td>Set Value</td><td>F2 (in Variables)|||F2 (trong Variables)</td><td>F2</td><td><code>set biến = giá trị</code></td></tr>
+<tr><td>View breakpoints</td><td>Ctrl+Shift+F8</td><td>⌘⇧F8</td><td><code>clear</code> (list)|||(liệt kê)</td></tr>
 </tbody></table>`;
 
 const NGUON = [
   nguon('🧠', 'IntelliJ IDEA — Debug code (tutorial + reference)', 'Debug run configuration, Frames, Variables, Watches, Evaluate Expression, Set Value.', 'https://www.jetbrains.com/help/idea/debugging-code.html'),
-  nguon('⌨️', 'IntelliJ IDEA — Evaluate expressions', 'Alt+F8: biểu thức, gọi phương thức, code fragment nhiều dòng; side effect có thật.', 'https://www.jetbrains.com/help/idea/examining-suspended-program.html#evaluating-expressions'),
-  nguon('☕', 'Oracle — The jdb command (JDK 25)', 'stop at / where / locals / print / set / up / down — CLI trên cùng JDWP.', 'https://docs.oracle.com/en/java/javase/25/docs/specs/man/jdb.html'),
-  nguon('🔌', 'Oracle — JPDA architecture (JVM TI · JDWP · JDI)', 'Ba tầng mà mọi debugger Java đứng trên đó, kể cả IntelliJ.', 'https://docs.oracle.com/en/java/javase/25/docs/specs/jpda/architecture.html'),
-  nguon('🐱', 'Apache Tomcat — catalina.sh jpda start', 'Debug Tomcat cài ngoài (WAR, JSP — kiểu PRJ301): JPDA_ADDRESS, JPDA_SUSPEND.', 'https://tomcat.apache.org/tomcat-10.1-doc/RUNNING.txt'),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-2-2-java', title: 'Bài 2.2 — đọc stack trace Java và Spring', sub: 'Frame nào là của bạn trong 133 frame: kỹ năng đọc y hệt.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'spring-boot', bai: 'sb-3-1-ioc-container', title: 'Spring Boot 3.1 — IoC container và bean', sub: 'Vì sao datCho trong controller là một proxy do Spring tạo.', cta: 'Mở bài →' }),
+  nguon('⌨️', 'IntelliJ IDEA — Evaluate expressions', 'Alt+F8: expressions, method calls, multi-line code fragments; the side effects are real.|||Alt+F8: biểu thức, gọi phương thức, code fragment nhiều dòng; side effect có thật.', 'https://www.jetbrains.com/help/idea/examining-suspended-program.html#evaluating-expressions'),
+  nguon('☕', 'Oracle — The jdb command (JDK 25)', 'stop at / where / locals / print / set / up / down: a CLI on the same JDWP.|||stop at / where / locals / print / set / up / down — CLI trên cùng JDWP.', 'https://docs.oracle.com/en/java/javase/25/docs/specs/man/jdb.html'),
+  nguon('🔌', 'Oracle — JPDA architecture (JVM TI · JDWP · JDI)', 'The three layers every Java debugger stands on, IntelliJ included.|||Ba tầng mà mọi debugger Java đứng trên đó, kể cả IntelliJ.', 'https://docs.oracle.com/en/java/javase/25/docs/specs/jpda/architecture.html'),
+  nguon('🐱', 'Apache Tomcat — catalina.sh jpda start', 'Debugging an external Tomcat (WAR, JSP, PRJ301 style): JPDA_ADDRESS, JPDA_SUSPEND.|||Debug Tomcat cài ngoài (WAR, JSP — kiểu PRJ301): JPDA_ADDRESS, JPDA_SUSPEND.', 'https://tomcat.apache.org/tomcat-10.1-doc/RUNNING.txt'),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-2-2-java', title: 'Lesson 2.2 — Java: NullPointerException, "Caused by" chains and the Spring wall of text|||Bài 2.2 — đọc stack trace Java và Spring', sub: 'Which frames are yours out of 133: exactly the same reading skill.|||Frame nào là của bạn trong 133 frame: kỹ năng đọc y hệt.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'spring-boot', bai: 'sb-3-1-ioc-container', title: 'Spring Boot 3.1 — The IoC container and beans|||Spring Boot 3.1 — IoC container và bean', sub: 'Why datCho in the controller is a proxy created by Spring.|||Vì sao datCho trong controller là một proxy do Spring tạo.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -139,7 +139,7 @@ ${ma(DULIEU)}
 <p><strong>What IntelliJ actually does</strong> is start Java with the classpath of your modules and the JDWP agent. The script below does exactly that, so the jdb sessions in this chapter run against the same thing:</p>
 ${ma(CHAY, 'bash')}
 ${OUT_TRIEU_CHUNG}
-<p><strong>Tomcat installed separately (WAR/JSP projects, e.g. PRJ301):</strong> IntelliJ Community has no Tomcat run configuration. Start Tomcat with <code>catalina.sh jpda start</code> (<code>catalina.bat jpda start</code> on Windows); it opens JDWP on <code>JPDA_ADDRESS</code> (default <code>localhost:8000</code>). Then use <em>Remote JVM Debug</em> on port 8000 — the same attach as lesson 4.5. IntelliJ Ultimate has a Tomcat Local configuration that does this for you.</p>
+<p><strong>Tomcat installed separately (WAR/JSP projects, e.g. PRJ301):</strong> the free core of IntelliJ IDEA (the former Community Edition) has no Tomcat run configuration. Start Tomcat with <code>catalina.sh jpda start</code> (<code>catalina.bat jpda start</code> on Windows); it opens JDWP on <code>JPDA_ADDRESS</code> (default <code>localhost:8000</code>). Then use <em>Remote JVM Debug</em> on port 8000 — the same attach as lesson 4.5. An Ultimate licence (free for students) adds a Tomcat Local configuration that does this for you.</p>
 
 <h3>3. Frames: 133 lines, two of them yours</h3>
 <p>Set a breakpoint in <code>HoaDonService.tinh</code> (click the gutter, or Ctrl+F8 / ⌘F8) and call the invoice endpoint. IntelliJ's <em>Frames</em> panel lists the call stack; jdb's <code>where</code> prints it:</p>
@@ -192,7 +192,7 @@ ${BANG_PHIM}
 <li>Set Value tests "what if" without restarting; inside a transaction it may be saved.</li>
 <li>Money: multiply before dividing, or use BigDecimal.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 4 · Bài 4.1</span>
@@ -220,7 +220,7 @@ ${ma(DULIEU)}
 <p><strong>Thực chất IntelliJ làm gì:</strong> chạy Java với classpath các module của bạn kèm agent JDWP. Script dưới làm đúng việc đó, nên các phiên jdb trong chương chạy trên cùng một thứ:</p>
 ${ma(CHAY, 'bash')}
 ${OUT_TRIEU_CHUNG}
-<p><strong>Tomcat cài ngoài (dự án WAR/JSP, kiểu môn PRJ301):</strong> IntelliJ Community không có cấu hình chạy Tomcat. Khởi động Tomcat bằng <code>catalina.sh jpda start</code> (Windows: <code>catalina.bat jpda start</code>); nó mở JDWP ở <code>JPDA_ADDRESS</code> (mặc định <code>localhost:8000</code>). Rồi dùng <em>Remote JVM Debug</em> vào cổng 8000 — y như attach ở bài 4.5. IntelliJ Ultimate có cấu hình Tomcat Local làm sẵn việc này.</p>
+<p><strong>Tomcat cài ngoài (dự án WAR/JSP, kiểu môn PRJ301):</strong> phần miễn phí của IntelliJ IDEA (bản Community cũ) không có cấu hình chạy Tomcat. Khởi động Tomcat bằng <code>catalina.sh jpda start</code> (Windows: <code>catalina.bat jpda start</code>); nó mở JDWP ở <code>JPDA_ADDRESS</code> (mặc định <code>localhost:8000</code>). Rồi dùng <em>Remote JVM Debug</em> vào cổng 8000 — y như attach ở bài 4.5. Giấy phép Ultimate (miễn phí cho sinh viên) mở thêm cấu hình Tomcat Local làm sẵn việc này.</p>
 
 <h3>3. Frames: 133 dòng, hai dòng là của bạn</h3>
 <p>Đặt breakpoint trong <code>HoaDonService.tinh</code> (bấm vào lề trái, hoặc Ctrl+F8 / ⌘F8) rồi gọi endpoint hoá đơn. Bảng <em>Frames</em> của IntelliJ liệt kê call stack; lệnh <code>where</code> của jdb in ra:</p>
@@ -273,7 +273,7 @@ ${BANG_PHIM}
 <li>Set Value thử "nếu… thì" không cần khởi động lại; trong transaction có thể bị lưu.</li>
 <li>Tiền: nhân trước rồi chia, hoặc dùng BigDecimal.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

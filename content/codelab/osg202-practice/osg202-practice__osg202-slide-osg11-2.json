@@ -1,0 +1,485 @@
+{
+  "trackSlug": "osg202-practice",
+  "moduleSlug": "osg202-slide-osg11-2",
+  "lesson": {
+    "course": "operating-systems",
+    "slug": "osg202-slide-osg11-2"
+  },
+  "exercises": [
+    {
+      "title": "Threads, memory, files, rights: five short cases",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "job",
+        "priority inversion",
+        "reserve / commit",
+        "NTFS run",
+        "shared DLL"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Each case can be explained with one figure of the chapter.</p><p><i>This set has 5 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mỗi ca giải thích được bằng một hình của chương.</p><p><i>Bộ này có 5 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Reserve and commit are two steps.|||Reserve và commit là hai bước.",
+        "Write down which virtual blocks each run covers.|||Ghi ra mỗi run phủ những khối ảo nào."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Threads, memory, files, rights: five short cases\n\nAnswer in the answer panel (no code needed).\n\n1. A build starts twenty helper processes. You want one memory limit for all of them together. Which object do you use?Một lượt build mở hai mươi tiến trình phụ. Bạn muốn một giới hạn bộ nhớ chung cho tất cả. Dùng đối tượng nào?\n2. A thread of priority 12 waits for a semaphore. Its owner has priority 4 and is ready, but a thread of priority 8 computes without a break. What does Windows do so that the thread of priority 12 gets on?Luồng ưu tiên 12 chờ semaphore. Luồng đang giữ nó có ưu tiên 4 và sẵn sàng chạy, nhưng một luồng ưu tiên 8 tính toán không nghỉ. Windows làm gì để luồng ưu tiên 12 đi tiếp được?\n3. VirtualAlloc reserved 1 GB, but nothing was committed. The program writes to the first byte. What happens?VirtualAlloc đã giữ chỗ (reserve) 1 GB nhưng chưa cam kết (commit) phần nào. Chương trình ghi vào byte đầu tiên. Chuyện gì xảy ra?\n4. The data attribute of a file holds the runs (20, 4), (64, 2), (80, 3), each as first disk block and length. On which disk block is virtual block 5 (counted from 0)?Thuộc tính data của tệp giữ các run (20, 4), (64, 2), (80, 3), mỗi run gồm khối đĩa đầu và độ dài. Khối ảo số 5 (đếm từ 0) nằm ở khối đĩa nào?\n5. Two processes run the same DLL. How often are its code pages in RAM?Hai tiến trình cùng chạy một DLL. Các trang mã của nó nằm trong RAM mấy bản?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Threads, memory, files, rights: five short cases — answer key\n\n1. A build starts twenty helper processes. You want one memory limit for all of them together. Which object do you use?Một lượt build mở hai mươi tiến trình phụ. Bạn muốn một giới hạn bộ nhớ chung cho tất cả. Dùng đối tượng nào?\n   Answer: d) A jobJob\n   A job is a group of processes that share limits, like a cgroup on Linux. Fibers and thread pools live inside one process, a token carries identity.VI: Job là nhóm tiến trình dùng chung giới hạn, giống cgroup bên Linux. Fiber và thread pool nằm trong một tiến trình, token thì mang danh tính.\n\n2. A thread of priority 12 waits for a semaphore. Its owner has priority 4 and is ready, but a thread of priority 8 computes without a break. What does Windows do so that the thread of priority 12 gets on?Luồng ưu tiên 12 chờ semaphore. Luồng đang giữ nó có ưu tiên 4 và sẵn sàng chạy, nhưng một luồng ưu tiên 8 tính toán không nghỉ. Windows làm gì để luồng ưu tiên 12 đi tiếp được?\n   Answer: c) It boosts a ready thread that has waited too longNó nâng ưu tiên cho luồng sẵn sàng đã chờ quá lâu\n   The owner gets priority 15 for a short time, runs, and releases the semaphore. The boost does not know who waits for whom; it only cures starvation.VI: Luồng đang giữ được lên ưu tiên 15 trong chốc lát, chạy và nhả semaphore. Việc nâng này không biết ai chờ ai; nó chỉ chữa nạn đói CPU.\n\n3. VirtualAlloc reserved 1 GB, but nothing was committed. The program writes to the first byte. What happens?VirtualAlloc đã giữ chỗ (reserve) 1 GB nhưng chưa cam kết (commit) phần nào. Chương trình ghi vào byte đầu tiên. Chuyện gì xảy ra?\n   Answer: c) An access violationLỗi vi phạm truy cập\n   Reserve only keeps the addresses free. A page has to be committed before it may be used; after that the first touch is an ordinary page fault.VI: Reserve chỉ giữ riêng dải địa chỉ. Trang phải được commit rồi mới dùng được; sau đó lần chạm đầu tiên mới là lỗi trang bình thường.\n\n4. The data attribute of a file holds the runs (20, 4), (64, 2), (80, 3), each as first disk block and length. On which disk block is virtual block 5 (counted from 0)?Thuộc tính data của tệp giữ các run (20, 4), (64, 2), (80, 3), mỗi run gồm khối đĩa đầu và độ dài. Khối ảo số 5 (đếm từ 0) nằm ở khối đĩa nào?\n   Answer: a) 65\n   The first run holds virtual blocks 0 to 3, the second 4 and 5. Block 5 is the second one of that run: 64 + 1.VI: Run đầu giữ khối ảo 0 tới 3, run hai giữ 4 và 5. Khối 5 là khối thứ hai của run đó: 64 + 1.\n\n5. Two processes run the same DLL. How often are its code pages in RAM?Hai tiến trình cùng chạy một DLL. Các trang mã của nó nằm trong RAM mấy bản?\n   Answer: c) Once, mapped into both address spacesMột bản, ánh xạ vào cả hai không gian địa chỉ\n   Both regions are backed by the same file, so both page tables point to the same frames.VI: Hai vùng cùng dựa trên một tệp, nên hai bảng trang cùng trỏ tới những khung đó.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>d)</b> A job<br><i style=\"opacity:.75\">Job</i></p><p>A job is a group of processes that share limits, like a cgroup on Linux. Fibers and thread pools live inside one process, a token carries identity.</p><p><i>VI: Job là nhóm tiến trình dùng chung giới hạn, giống cgroup bên Linux. Fiber và thread pool nằm trong một tiến trình, token thì mang danh tính.</i></p></li><li><p><b>c)</b> It boosts a ready thread that has waited too long<br><i style=\"opacity:.75\">Nó nâng ưu tiên cho luồng sẵn sàng đã chờ quá lâu</i></p><p>The owner gets priority 15 for a short time, runs, and releases the semaphore. The boost does not know who waits for whom; it only cures starvation.</p><p><i>VI: Luồng đang giữ được lên ưu tiên 15 trong chốc lát, chạy và nhả semaphore. Việc nâng này không biết ai chờ ai; nó chỉ chữa nạn đói CPU.</i></p></li><li><p><b>c)</b> An access violation<br><i style=\"opacity:.75\">Lỗi vi phạm truy cập</i></p><p>Reserve only keeps the addresses free. A page has to be committed before it may be used; after that the first touch is an ordinary page fault.</p><p><i>VI: Reserve chỉ giữ riêng dải địa chỉ. Trang phải được commit rồi mới dùng được; sau đó lần chạm đầu tiên mới là lỗi trang bình thường.</i></p></li><li><p><b>a)</b> 65</p><p>The first run holds virtual blocks 0 to 3, the second 4 and 5. Block 5 is the second one of that run: 64 + 1.</p><p><i>VI: Run đầu giữ khối ảo 0 tới 3, run hai giữ 4 và 5. Khối 5 là khối thứ hai của run đó: 64 + 1.</i></p></li><li><p><b>c)</b> Once, mapped into both address spaces<br><i style=\"opacity:.75\">Một bản, ánh xạ vào cả hai không gian địa chỉ</i></p><p>Both regions are backed by the same file, so both page tables point to the same frames.</p><p><i>VI: Hai vùng cùng dựa trên một tệp, nên hai bảng trang cùng trỏ tới những khung đó.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>A build starts twenty helper processes. You want one memory limit for all of them together. Which object do you use?</p><p style=\"opacity:.75;font-size:.92em\"><i>Một lượt build mở hai mươi tiến trình phụ. Bạn muốn một giới hạn bộ nhớ chung cho tất cả. Dùng đối tượng nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "An access token<br><i style=\"opacity:.75\">Access token</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "A thread pool<br><i style=\"opacity:.75\">Thread pool</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "A fiber<br><i style=\"opacity:.75\">Fiber</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "A job<br><i style=\"opacity:.75\">Job</i>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>A job is a group of processes that share limits, like a cgroup on Linux. Fibers and thread pools live inside one process, a token carries identity.</p><p><i>VI: Job là nhóm tiến trình dùng chung giới hạn, giống cgroup bên Linux. Fiber và thread pool nằm trong một tiến trình, token thì mang danh tính.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p>A thread of priority 12 waits for a semaphore. Its owner has priority 4 and is ready, but a thread of priority 8 computes without a break. What does Windows do so that the thread of priority 12 gets on?</p><p style=\"opacity:.75;font-size:.92em\"><i>Luồng ưu tiên 12 chờ semaphore. Luồng đang giữ nó có ưu tiên 4 và sẵn sàng chạy, nhưng một luồng ưu tiên 8 tính toán không nghỉ. Windows làm gì để luồng ưu tiên 12 đi tiếp được?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "It stops the thread of priority 8 for good<br><i style=\"opacity:.75\">Nó dừng hẳn luồng ưu tiên 8</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "It gives all three threads the same priority from then on<br><i style=\"opacity:.75\">Từ đó về sau nó cho cả ba luồng cùng một ưu tiên</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "It boosts a ready thread that has waited too long<br><i style=\"opacity:.75\">Nó nâng ưu tiên cho luồng sẵn sàng đã chờ quá lâu</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "It takes the semaphore away from its owner<br><i style=\"opacity:.75\">Nó lấy lại semaphore từ luồng đang giữ</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The owner gets priority 15 for a short time, runs, and releases the semaphore. The boost does not know who waits for whom; it only cures starvation.</p><p><i>VI: Luồng đang giữ được lên ưu tiên 15 trong chốc lát, chạy và nhả semaphore. Việc nâng này không biết ai chờ ai; nó chỉ chữa nạn đói CPU.</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p>VirtualAlloc reserved 1 GB, but nothing was committed. The program writes to the first byte. What happens?</p><p style=\"opacity:.75;font-size:.92em\"><i>VirtualAlloc đã giữ chỗ (reserve) 1 GB nhưng chưa cam kết (commit) phần nào. Chương trình ghi vào byte đầu tiên. Chuyện gì xảy ra?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The page comes from the paging file<br><i style=\"opacity:.75\">Trang được lấy từ tệp phân trang</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "A soft page fault, then the write works<br><i style=\"opacity:.75\">Lỗi trang nhẹ, rồi ghi được</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "An access violation<br><i style=\"opacity:.75\">Lỗi vi phạm truy cập</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Windows commits the whole gigabyte<br><i style=\"opacity:.75\">Windows cam kết luôn cả gigabyte</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Reserve only keeps the addresses free. A page has to be committed before it may be used; after that the first touch is an ordinary page fault.</p><p><i>VI: Reserve chỉ giữ riêng dải địa chỉ. Trang phải được commit rồi mới dùng được; sau đó lần chạm đầu tiên mới là lỗi trang bình thường.</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p>The data attribute of a file holds the runs (20, 4), (64, 2), (80, 3), each as first disk block and length. On which disk block is virtual block 5 (counted from 0)?</p><p style=\"opacity:.75;font-size:.92em\"><i>Thuộc tính data của tệp giữ các run (20, 4), (64, 2), (80, 3), mỗi run gồm khối đĩa đầu và độ dài. Khối ảo số 5 (đếm từ 0) nằm ở khối đĩa nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "65"
+              },
+              {
+                "ma": "b",
+                "noiDung": "64"
+              },
+              {
+                "ma": "c",
+                "noiDung": "81"
+              },
+              {
+                "ma": "d",
+                "noiDung": "25"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The first run holds virtual blocks 0 to 3, the second 4 and 5. Block 5 is the second one of that run: 64 + 1.</p><p><i>VI: Run đầu giữ khối ảo 0 tới 3, run hai giữ 4 và 5. Khối 5 là khối thứ hai của run đó: 64 + 1.</i></p>"
+          },
+          {
+            "ma": "c5",
+            "de": "<p>Two processes run the same DLL. How often are its code pages in RAM?</p><p style=\"opacity:.75;font-size:.92em\"><i>Hai tiến trình cùng chạy một DLL. Các trang mã của nó nằm trong RAM mấy bản?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Never, code is always read from the disk<br><i style=\"opacity:.75\">Không bản nào, mã luôn đọc từ đĩa</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Twice, once for each process<br><i style=\"opacity:.75\">Hai bản, mỗi tiến trình một bản</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Once, mapped into both address spaces<br><i style=\"opacity:.75\">Một bản, ánh xạ vào cả hai không gian địa chỉ</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Once, but only the first process may use it<br><i style=\"opacity:.75\">Một bản, nhưng chỉ tiến trình đầu được dùng</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Both regions are backed by the same file, so both page tables point to the same frames.</p><p><i>VI: Hai vùng cùng dựa trên một tệp, nên hai bảng trang cùng trỏ tới những khung đó.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting the length of a run as its last block.|||Coi độ dài của run là khối cuối."
+        },
+        {
+          "loi": "Expecting the boost to repair a deadlock: it only gives CPU time.|||Mong việc nâng ưu tiên gỡ được deadlock: nó chỉ cho thời gian CPU."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Base priority from class and level",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "priority class",
+        "base priority"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>The middle of the classes: High 13, Above normal 10, Normal 8, Below normal 6, Idle 4. The levels add +2, +1, 0, −1, −2. Two levels ignore the class (below Real-time): Time critical is always 15, Idle always 1.</p><p><i>This set has 1 table. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mức giữa của các lớp: High 13, Above normal 10, Normal 8, Below normal 6, Idle 4. Các mức cộng thêm +2, +1, 0, −1, −2. Hai mức không phụ thuộc lớp (với các lớp dưới Real-time): Time critical luôn là 15, Idle luôn là 1.</p><p><i>Bộ này có 1 bảng. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Start with the number of the class, then add the level.|||Bắt đầu từ số của lớp, rồi cộng mức.",
+        "Look for the two levels that are fixed.|||Để ý hai mức có giá trị cố định."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Base priority from class and level\n\nAnswer in the answer panel (no code needed).\n\n1. Which base priority does the thread get?Luồng nhận ưu tiên cơ sở nào?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Base priority from class and level — answer key\n\n1. Which base priority does the thread get?Luồng nhận ưu tiên cơ sở nào?\n   - r1.p: 8\n   - r2.p: 11\n   - r3.p: 8\n   - r4.p: 15\n   - r5.p: 9\n   - r6.p: 1\n   The class is chosen for the process, the level for each thread. A time-critical thread of an Idle process (15) runs before every normal thread, which surprises many people.VI: Lớp được chọn cho tiến trình, mức cho từng luồng. Luồng time-critical của tiến trình lớp Idle (15) chạy trước mọi luồng thường, điều làm nhiều người bất ngờ.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The class is chosen for the process, the level for each thread. A time-critical thread of an Idle process (15) runs before every normal thread, which surprises many people.</p><p><i>VI: Lớp được chọn cho tiến trình, mức cho từng luồng. Luồng time-critical của tiến trình lớp Idle (15) chạy trước mọi luồng thường, điều làm nhiều người bất ngờ.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<p>Which base priority does the thread get?</p><p style=\"opacity:.75;font-size:.92em\"><i>Luồng nhận ưu tiên cơ sở nào?</i></p>",
+            "cot": [
+              {
+                "ma": "l",
+                "ten": "process class"
+              },
+              {
+                "ma": "m",
+                "ten": "thread level"
+              },
+              {
+                "ma": "p",
+                "ten": "base priority"
+              }
+            ],
+            "hang": [
+              {
+                "ma": "r1",
+                "o": {
+                  "l": "Normal",
+                  "m": "Normal"
+                }
+              },
+              {
+                "ma": "r2",
+                "o": {
+                  "l": "High",
+                  "m": "Lowest"
+                }
+              },
+              {
+                "ma": "r3",
+                "o": {
+                  "l": "Below normal",
+                  "m": "Highest"
+                }
+              },
+              {
+                "ma": "r4",
+                "o": {
+                  "l": "Idle",
+                  "m": "Time critical"
+                }
+              },
+              {
+                "ma": "r5",
+                "o": {
+                  "l": "Above normal",
+                  "m": "Below normal"
+                }
+              },
+              {
+                "ma": "r6",
+                "o": {
+                  "l": "High",
+                  "m": "Idle"
+                }
+              }
+            ],
+            "dapAn": {
+              "r1.p": "8",
+              "r2.p": "11",
+              "r3.p": "8",
+              "r4.p": "15",
+              "r5.p": "9",
+              "r6.p": "1"
+            },
+            "giaiThich": "<p>The class is chosen for the process, the level for each thread. A time-critical thread of an Idle process (15) runs before every normal thread, which surprises many people.</p><p><i>VI: Lớp được chọn cho tiến trình, mức cho từng luồng. Luồng time-critical của tiến trình lớp Idle (15) chạy trước mọi luồng thường, điều làm nhiều người bất ngờ.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Mixing up \"Idle\" as a class (4) and as a level (1).|||Lẫn \"Idle\" là lớp (4) với \"Idle\" là mức (1)."
+        },
+        {
+          "loi": "Reading a small number as important, as on UNIX: in Windows 31 is the highest.|||Đọc số nhỏ là quan trọng như bên UNIX: ở Windows, 31 mới là cao nhất."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "NTFS: from virtual block to disk block",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "NTFS run",
+        "sparse file"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>The data attribute of an NTFS file is a list of runs <code>[start, length]</code>. A run with <code>null</code> as start is a hole: it takes no disk space and reads as zeros. Write <code>diskBlocks(runs, first, count)</code> for a read of <code>count</code> blocks beginning at the virtual block <code>first</code> (counted from 0). Return the disk blocks in file order, <code>0</code> for a block inside a hole. The read ends at the end of the file.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Thuộc tính data của tệp NTFS là danh sách run <code>[start, length]</code>. Run có start là <code>null</code> là lỗ hổng: không chiếm đĩa và đọc ra số 0. Viết <code>diskBlocks(runs, first, count)</code> cho lượt đọc <code>count</code> khối bắt đầu từ khối ảo <code>first</code> (đếm từ 0). Trả các khối đĩa theo thứ tự trong tệp, khối nằm trong lỗ hổng thì ghi <code>0</code>. Lượt đọc dừng ở cuối tệp.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "diskBlocks([[20, 4], [64, 2], [80, 3]], 3, 4)",
+          "output": "[23,64,65,80]",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Keep the number of the first virtual block of each run while you walk through the list.|||Vừa đi qua danh sách vừa giữ số khối ảo đầu tiên của mỗi run.",
+        "The wanted blocks of a run are the overlap of two ranges.|||Các khối cần đọc của một run là phần giao của hai khoảng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function diskBlocks(runs, first, count) {\n  // TODO: works only when the file is one single run\n  const [start] = runs[0];\n  return Array.from({ length: count }, (_, i) => start + first + i);\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function diskBlocks(runs, first, count) {\n  const out = [];\n  let begin = 0;                                   // first virtual block of the current run\n  for (const [start, length] of runs) {\n    const from = Math.max(first, begin);\n    const to = Math.min(first + count, begin + length);\n    for (let v = from; v < to; v++) out.push(start === null ? 0 : start + (v - begin));\n    begin += length;\n  }\n  return out;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A file in one piece needs one run, however large it is; that is much shorter than one address per block as in ext2. The price: to find a block, the runs before it have to be added up.</p>",
+      "solutionExplanationHtmlVi": "<p>Tệp liền một mảnh chỉ cần một run, dù to đến đâu; ngắn hơn nhiều so với mỗi khối một địa chỉ như ext2. Cái giá: muốn tìm một khối thì phải cộng dồn các run đứng trước.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "The file of the figure, across three runs",
+              "vi": "Tệp trong hình, đi qua ba run"
+            },
+            "goi": "diskBlocks([[20, 4], [64, 2], [80, 3]], 3, 4)",
+            "mongDoi": [
+              23,
+              64,
+              65,
+              80
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Into a hole",
+              "vi": "Đi vào lỗ hổng"
+            },
+            "goi": "diskBlocks([[30, 8], [null, 8], [40, 4]], 6, 4)",
+            "mongDoi": [
+              36,
+              37,
+              0,
+              0
+            ]
+          },
+          {
+            "moTa": {
+              "en": "The read ends with the file",
+              "vi": "Lượt đọc dừng ở cuối tệp"
+            },
+            "goi": "diskBlocks([[20, 4], [64, 2]], 4, 100)",
+            "mongDoi": [
+              64,
+              65
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "diskBlocks([[null, 2], [7, 1]], 1, 2)",
+            "mongDoi": [
+              0,
+              7
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "diskBlocks([[5, 3]], 3, 2)",
+            "mongDoi": [],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "diskBlocks([[10, 1], [9, 1], [8, 1]], 0, 3)",
+            "mongDoi": [
+              10,
+              9,
+              8
+            ],
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Treating a hole as an error: sparse and compressed files are full of holes.|||Coi lỗ hổng là lỗi: tệp thưa và tệp nén có rất nhiều lỗ hổng."
+        },
+        {
+          "loi": "Expecting the runs to be sorted by disk block.|||Tưởng các run được sắp theo khối đĩa."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

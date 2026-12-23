@@ -302,7 +302,7 @@ CHỦ NHÀ xác nhận ──▶ trạng thái: PENDING ──▶ CONFIRMED</div
 </tbody>
 </table>
 
-<div class="callout ok"><strong>Fastest Postgres:</strong> don't install it — run it in Docker. <code>docker run --name homestay-db -e POSTGRES_PASSWORD=homestay -e POSTGRES_DB=homestay -p 5432:5432 -d postgres:16</code>. One command, throwaway, identical to production.</div>
+<div class="callout ok"><strong>Fastest Postgres:</strong> don't install it — run it in Docker. <code>docker run --name homestay-db -e POSTGRES_PASSWORD=homestay -e POSTGRES_DB=homestay -p 127.0.0.1:5432:5432 -d postgres:16</code>. One command, throwaway, identical to production.</div>
 
 <a class="link-card dl" href="/exp-hub/int603-cai-dat-moi-truong?ref=%2Fcourses%2Fhomestay-booking-api%2Flearn&reflabel=INT603" target="_blank" rel="noopener">
   <span class="lc-ico">⬇️</span>
@@ -330,7 +330,7 @@ CHỦ NHÀ xác nhận ──▶ trạng thái: PENDING ──▶ CONFIRMED</div
 </tbody>
 </table>
 
-<div class="callout ok"><strong>Postgres nhanh nhất:</strong> đừng cài — chạy trong Docker. <code>docker run --name homestay-db -e POSTGRES_PASSWORD=homestay -e POSTGRES_DB=homestay -p 5432:5432 -d postgres:16</code>. Một lệnh, dùng xong xoá, giống hệt production.</div>
+<div class="callout ok"><strong>Postgres nhanh nhất:</strong> đừng cài — chạy trong Docker. <code>docker run --name homestay-db -e POSTGRES_PASSWORD=homestay -e POSTGRES_DB=homestay -p 127.0.0.1:5432:5432 -d postgres:16</code>. Một lệnh, dùng xong xoá, giống hệt production.</div>
 
 <a class="link-card dl" href="/exp-hub/int603-cai-dat-moi-truong?ref=%2Fcourses%2Fhomestay-booking-api%2Flearn&reflabel=INT603" target="_blank" rel="noopener">
   <span class="lc-ico">⬇️</span>
@@ -1250,7 +1250,7 @@ r.get(<span class="tok-string">'/'</span>, list);        <span class="tok-commen
 <div class="out"><b>1.</b> POST /api/auth/register { "email":"an@mail.com", "password":"Secret123", "name":"An" }
    → 201 { "id":7, "email":"an@mail.com", "name":"An", "role":"GUEST" }
 <b>2.</b> POST /api/auth/login    { "email":"an@mail.com", "password":"Secret123" }
-   → 200 { "token":"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOjcsInJvbGUiOiJH...", "role":"GUEST" }
+   → 200 { "token":"eyJhbG...", "role":"GUEST" }
 <b>3.</b> GET /api/bookings/mine   Header: Authorization: Bearer eyJhbGciOiJIUzI1...
    → 200 [ ...An bookings... ]
 <b>Wrong password?</b> step 2 → 401 Unauthorized (same message whether email or password is wrong — see pitfall).</div>
@@ -1332,7 +1332,7 @@ r.get(<span class="tok-string">'/'</span>, list);        <span class="tok-commen
 <div class="out"><b>1.</b> POST /api/auth/register { "email":"an@mail.com", "password":"Secret123", "name":"An" }
    → 201 { "id":7, "email":"an@mail.com", "name":"An", "role":"GUEST" }
 <b>2.</b> POST /api/auth/login    { "email":"an@mail.com", "password":"Secret123" }
-   → 200 { "token":"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOjcsInJvbGUiOiJH...", "role":"GUEST" }
+   → 200 { "token":"eyJhbG...", "role":"GUEST" }
 <b>3.</b> GET /api/bookings/mine   Header: Authorization: Bearer eyJhbGciOiJIUzI1...
    → 200 [ ...các lượt đặt của An... ]
 <b>Sai mật khẩu?</b> bước 2 → 401 Unauthorized (cùng một thông báo dù email hay mật khẩu sai — xem bẫy).</div>

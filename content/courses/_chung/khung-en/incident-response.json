@@ -1,0 +1,3 @@
+{
+ "ir-9-2-sla": "The SLAs of Cloudflare, AWS and VPS providers · Your own SLA must be looser than your SLO · How many minutes a month 99.9% allows · Stacked dependencies pull the number down"
+}

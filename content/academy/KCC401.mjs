@@ -54,7 +54,7 @@ const c1 = doc('kcc401-1-1-overview-confucian', '1.1 — Overview & Confucian va
 const c1q = quiz('kcc401-quiz-1', 'Quiz 1 — Overview & Confucian values|||Quiz 1 — Tổng quan & Nho giáo', [
   { id: 'q1', question: 'Giá trị Nho giáo nào đặt sự gắn kết nhóm lên trên việc nổi bật cá nhân?', options: ['서열 (seoyeol) — tôn ti', '화합 (hwahap) — hoà hợp', '정 (jeong) — tình cảm', '명함 (myeongham) — danh thiếp'], correctIndex: 1, explanation: '화합 (hwahap) — hoà hợp — coi trọng gắn kết tập thể hơn nổi bật cá nhân.' },
   { id: 'q2', question: 'Trong văn hoá công sở Hàn, "정 (jeong)" gần nghĩa với điều gì?', options: ['Chức danh chính thức', 'Tình cảm gắn bó giữa người với người', 'Quy định giờ làm việc', 'Tên gọi tập đoàn'], correctIndex: 1, explanation: '정 (jeong) là sợi dây tình cảm gắn kết đồng nghiệp, vượt ngoài quan hệ công việc thuần tuý.' },
-  { id: 'q3', question: 'Một nhân viên nước ngoài bỏ qua quy tắc ứng xử ngầm ở công sở Hàn thường bị đánh giá thế nào?', options: ['Được khen là làm việc hiệu quả kiểu mới', 'Bị coi là thiếu tôn trọng, không phải là "khác biệt hiệu quả"', 'Không ảnh hưởng gì vì luật lao động bảo vệ', 'Được cấp trên châm chước ngay lập tức'], correctIndex: 1, explanation: 'Quy tắc ngầm gắn với tôn ti &amp; lễ nghĩa; bỏ qua chúng đọc thành thiếu tôn trọng, không phải "cách làm khác".' },
+  { id: 'q3', question: 'Một nhân viên nước ngoài bỏ qua quy tắc ứng xử ngầm ở công sở Hàn thường bị đánh giá thế nào?', options: ['Được khen là làm việc hiệu quả kiểu mới', 'Bị coi là thiếu tôn trọng, không phải là "khác biệt hiệu quả"', 'Không ảnh hưởng gì vì luật lao động bảo vệ', 'Được cấp trên châm chước ngay lập tức'], correctIndex: 1, explanation: 'Quy tắc ngầm gắn với tôn ti & lễ nghĩa; bỏ qua chúng đọc thành thiếu tôn trọng, không phải "cách làm khác".' },
 ]);
 
 const c2 = doc('kcc401-2-1-hierarchy-honorifics', '2.1 — Rank, hierarchy & honorific speech|||2.1 — Cấp bậc, tôn ti & kính ngữ',
@@ -396,13 +396,13 @@ export default {
     requirements: 'Không yêu cầu tiếng Hàn trước đó; nên có vốn tiếng Anh cơ bản để đọc song song. Tham khảo giáo trình chính thức trên FLM (flm.fpt.edu.vn) để biết chuẩn đầu ra đầy đủ.',
   },
   sections: [
-    { title: 'Chương 1 — Tổng quan & Nho giáo|||Chapter 1 — Overview & Confucian values', description: 'Ba trụ cột Nho giáo: tôn ti, hoà hợp, trung thành.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Cấp bậc & kính ngữ|||Chapter 2 — Hierarchy & honorifics', description: '직급, 존댓말/반말, tiền bối-hậu bối.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Chào hỏi & danh thiếp|||Chapter 3 — Greetings & business cards', description: '절, 악수, 명함 예절.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Tập thể, tăng ca & hội họp|||Chapter 4 — Group culture, overtime & meetings', description: '회식, 야근, 회의, 눈치.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Quan hệ & giữ thể diện|||Chapter 5 — Networking & saving face', description: '인맥, giao tiếp gián tiếp, 체면.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Chaebol|||Chapter 6 — Chaebol', description: '재벌, 총수, 계열사 so với 중소기업.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Work-life balance|||Chapter 7 — Work-life balance', description: '워라밸, luật 52 giờ, 꼰대, MZ세대.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Công ty Hàn tại Việt Nam|||Chapter 8 — Korean companies in Vietnam', description: '주재원, va chạm văn hoá, 갑질, mẹo thực tế.', lessons: [c8, c8q] },
+    { title: 'Chapter 1 — Overview & Confucian values|||Chương 1 — Tổng quan & Nho giáo', description: 'Ba trụ cột Nho giáo: tôn ti, hoà hợp, trung thành.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Hierarchy & honorifics|||Chương 2 — Cấp bậc & kính ngữ', description: '직급, 존댓말/반말, tiền bối-hậu bối.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Greetings & business cards|||Chương 3 — Chào hỏi & danh thiếp', description: '절, 악수, 명함 예절.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Group culture, overtime & meetings|||Chương 4 — Tập thể, tăng ca & hội họp', description: '회식, 야근, 회의, 눈치.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Networking & saving face|||Chương 5 — Quan hệ & giữ thể diện', description: '인맥, giao tiếp gián tiếp, 체면.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Chaebol|||Chương 6 — Chaebol', description: '재벌, 총수, 계열사 so với 중소기업.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Work-life balance|||Chương 7 — Work-life balance', description: '워라밸, luật 52 giờ, 꼰대, MZ세대.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Korean companies in Vietnam|||Chương 8 — Công ty Hàn tại Việt Nam', description: '주재원, va chạm văn hoá, 갑질, mẹo thực tế.', lessons: [c8, c8q] },
   ],
 };

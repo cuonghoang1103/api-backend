@@ -32,7 +32,7 @@ export default {
 <p>This lesson and the next are the front door of the course. The next one tells real stories of what goes wrong when people do not understand the command line — with sources — and then gives you a way to study that does not burn you out. After that, lessons 0.1–0.4 cover the course map, the layers behind the black window, installing a shell on any machine, and how never to be stuck.</p>
 
 <h3>An everyday picture first: a restaurant and its waiter</h3>
-${slide('lx-00', 3, 'Shell là người phục vụ: bạn gọi món, nó chuyển xuống bếp')}
+${slide('lx-00', 3, 'The shell is a waiter: you order, it passes the order to the kitchen')}
 <p>Forget the textbook for a minute. Picture a restaurant. You sit at the counter and order. You never walk into the kitchen yourself — you tell the <strong>waiter</strong>, who understands your order, translates it into what the kitchen needs, hands it to the right <strong>cook</strong> (one grills, one makes soup), and brings the result back to you. The <strong>kitchen</strong> itself — the fire, the knives, the fridge — belongs to nobody at the counter; only the cooks touch it, and only in the ways the kitchen allows.</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">🪟 The counter window</span><span class="v">The <strong>terminal</strong>: the app with the black window (Terminal on a Mac, Windows Terminal, the panel inside VS Code). It shows text and takes your keystrokes. It runs nothing by itself.</span></div>
@@ -44,7 +44,7 @@ ${slide('lx-00', 3, 'Shell là người phục vụ: bạn gọi món, nó chuy�
 <div class="callout ok"><strong>One sentence to keep:</strong> you type into a terminal; the shell reads what you typed and starts programs; the programs ask the kernel to do the real work. When something breaks, the first question is always "which of these four layers is complaining?"</div>
 
 <h3>Five things people call "Linux"</h3>
-${slide('lx-00', 4, 'Năm thứ hay bị gọi chung là “Linux”')}
+${slide('lx-00', 4, 'Five things people all call “Linux”')}
 <p>Much of the confusion beginners feel comes from one word covering five different things. When someone says "I use Linux" or "Linux is broken", ask which of these they mean:</p>
 <table>
   <tr><th>Name</th><th>What it really is</th><th>Examples</th><th>Check it on your machine</th></tr>
@@ -74,7 +74,7 @@ usage: ls [-@ABCFGHILOPRSTUWXabcdefghiklmnopqrstuvwxy1%,] [--color=when] [-D for
 </div>
 
 <h3>Half a century in one picture: 1969 → 2019</h3>
-${slide('lx-00', 5, 'Nửa thế kỷ trong một hình: 1969 → 2019')}
+${slide('lx-00', 5, 'Half a century in one picture: 1969 → 2019')}
 <p>Every date below was checked against its source in September 2026 (links at the end of the lesson). You do not need to remember them. Read it as a story, because the story explains why things are the way they are.</p>
 <p><strong>A failed giant, and a small replacement (1964–1971).</strong> In 1964 MIT, General Electric and Bell Labs started Multics, an ambitious time-sharing system. By 1969 Bell Labs had pulled out: it "would not deliver a working system in the short term". Two of its programmers, <strong>Ken Thompson</strong> and <strong>Dennis Ritchie</strong>, then built something much smaller on a spare PDP-7 — the system that became <strong>Unix</strong>. Thompson later said what he kept from Multics: "the hierarchical file system and the shell — a separate process that you can replace with some other process". That second idea is why you can choose between bash and zsh today. The first <em>UNIX Programmer's Manual</em> is dated 3 November 1971, already in the "man page" format you will use in lesson 0.4, and the first Unix shell — the Thompson shell — shipped with it.</p>
 <p><strong>C and the pipe (1972–1973).</strong> Ritchie created the C language between 1972 and 1973, and in 1973 Version 4 of Unix was rewritten in C — unusual at the time, and the reason Unix could later be carried to almost any computer. The same year Doug McIlroy finally got the idea he had proposed back in 1964: connecting programs like garden hoses. Thompson added pipes "in one feverish night", and McIlroy recalled "an unforgettable orgy of one-liners" the next day. The <code>|</code> you will use in Chapter 3 dates from then.</p>
@@ -84,7 +84,7 @@ ${slide('lx-00', 5, 'Nửa thế kỷ trong một hình: 1969 → 2019')}
 <p><strong>Everywhere (2008–2019).</strong> The first Android phone, the HTC Dream, was announced on 23 September 2008 — on a modified Linux kernel. Microsoft, once Linux's fiercest opponent, shipped the Windows Subsystem for Linux in the Windows 10 Anniversary Update (2 August 2016), announced WSL 2 — a real Linux kernel in a lightweight virtual machine — in May 2019, and shipped it with Windows 10 version 2004 in 2020. The same year, 2019, Apple made zsh the default shell in macOS Catalina, leaving the old bash 3.2 behind (lesson 0.3 explains why that matters for your scripts).</p>
 
 <h3>The family tree: macOS is a cousin, Linux is an adopted child</h3>
-${slide('lx-00', 6, 'Cây họ Unix: Mac là “anh em họ”, Linux là “con nuôi”')}
+${slide('lx-00', 6, 'The Unix family tree: the Mac is a “cousin”, Linux is “adopted”')}
 <p>Two lines come out of 1969. One carries real Unix code: Unix → BSD → FreeBSD → Darwin, the core of macOS and iOS ("based on 4.4BSD-Lite2 and FreeBSD"). That is why a Mac feels so familiar in a terminal. The other line shares <em>ideas</em> but no code: Andrew Tanenbaum wrote Minix (1987) as a Unix clone for teaching, Torvalds developed early Linux on a Minix machine, and wrote the kernel from scratch. Linux is therefore "Unix-like", not Unix. Combine the Linux kernel with the GNU tools and you get what people call Linux (the FSF prefers "GNU/Linux" — both names are in use). From that come the distributions you will meet: Debian and Ubuntu, Red Hat and Fedora, Alpine in Docker images, and the kernels inside Android and WSL 2.</p>
 
 <h3>Why it was born — the Unix philosophy</h3>
@@ -107,7 +107,7 @@ ${slide('lx-00', 6, 'Cây họ Unix: Mac là “anh em họ”, Linux là “con
 </table>
 
 <h3>Does it really matter? The numbers</h3>
-${slide('lx-00', 7, 'Linux chạy phần lớn Internet — con số có nguồn')}
+${slide('lx-00', 7, 'Linux runs most of the Internet: figures with sources')}
 <table>
   <tr><th>Number</th><th>What it measures</th><th>Source and date</th></tr>
   <tr><td><strong>92.1%</strong></td><td>Websites whose operating system is known that run a Unix-like system; 62.6% are identifiably Linux (the rest do not reveal which Unix-like system they run)</td><td>W3Techs, 28 September 2026</td></tr>
@@ -118,7 +118,7 @@ ${slide('lx-00', 7, 'Linux chạy phần lớn Internet — con số có nguồn
 <p>Read the last row carefully: half of professional developers work on Windows, a third on macOS — and they still need Linux, because what they build runs on it. That is why this course keeps saying "on macOS this differs" and "on WSL do this".</p>
 
 <h3>What it does for YOU</h3>
-${slide('lx-00', 8, 'Học Linux giúp gì cho BẠN — bốn chỗ dùng ngay')}
+${slide('lx-00', 8, 'What learning Linux gives YOU: four places to use it right away')}
 <div class="kv-grid">
   <div class="kv"><span class="k">🎓 Your group project</span><span class="v">SWP391-style projects end with "deploy it to a VPS". With this course you SSH in, read the logs, restart the service and see why the disk is full — instead of waiting for the one teammate who "knows Linux" at 2 a.m. before the demo.</span></div>
   <div class="kv"><span class="k">💼 Internships and interviews</span><span class="v">Common questions: what does <code>chmod 755</code> mean? How do you find what is holding port 3000? What is the difference between <code>df</code> and <code>du</code>? How do you find the errors in a 2 GB log? What is the difference between a process and a thread, and what does <code>kill -9</code> send? Each has a chapter.</span></div>
@@ -407,7 +407,7 @@ Shell: bash
 <p class="lead">The previous lesson told you what Linux and the shell are. This one shows what happens when people use them without understanding them. Every story below either comes with a public source you can read — a bug report, an official post-mortem, a CVE — or is a real incident from one student project, told as it happened. None of them is here to scare you. Each one ends with the same two questions: what one piece of knowledge would have prevented it, and in which chapter of this course do you learn it? The second half of the lesson is about you: why beginners quit the command line, and a way of studying that keeps you going.</p>
 
 <h3>Steam, 2015: one empty variable deleted a user's whole home</h3>
-${slide('lx-00', 9, 'Steam 2015: một biến RỖNG biến rm thành “xoá cả máy”')}
+${slide('lx-00', 9, 'Steam, 2015: one EMPTY variable turned rm into “delete the whole machine”')}
 <p>In January 2015 a Linux user moved Steam's folder (<code>~/.local/share/Steam</code>) to another drive and left a symlink behind. Steam failed to start, reinstalled itself — and then, in the reporter's words, "deleted everything owned by my user recursively from the root directory. Including my 3tb external drive I back everything up to that was mounted under /media." The bug report, <em>valvesoftware/steam-for-linux</em> issue #3671, is still public. Readers of Valve's script <code>steam.sh</code> quickly found the line, with a comment above it that became famous — <code># Scary!</code>:</p>
 <pre><code class="language-bash">rm -rf "$STEAMROOT/"*</code></pre>
 <p>The script had computed <code>STEAMROOT</code> from the location of the Steam folder. After the move, that computation produced an empty string. The shell does not care: it substitutes whatever the variable holds. With <code>STEAMROOT</code> empty, <code>"$STEAMROOT/"*</code> becomes <code>/*</code> — every top-level directory on the machine. You can watch this happen safely, with <code>echo</code> in front so nothing is deleted, in the course container:</p>
@@ -425,7 +425,7 @@ bash: line 1: STEAMROOT: chua dat STEAMROOT</div>
 <p>Read the middle line twice. In Steam's case the variable <em>was</em> set — to an empty string — so <code>set -u</code> alone would not have saved that user. <code>\${STEAMROOT:?}</code> would: it stops with an error before <code>rm</code> ever runs. That is the whole difference between a script that fails loudly and one that fails by destroying your files, and it is why Chapter 7 uses both.</p>
 
 <h3>Four more real incidents — checked against their sources</h3>
-${slide('lx-00', 10, 'Bốn sự cố thật — mỗi cái dạy một thói quen')}
+${slide('lx-00', 10, 'Four real incidents, each teaching one habit')}
 <p><strong>Bumblebee, 24 May 2011 — one extra space.</strong> The install script of Bumblebee, a Linux graphics-switching project, contained this line (issue #123 on GitHub):</p>
 <pre><code class="language-bash">rm -rf /usr /lib/nvidia-current/xorg/xorg</code></pre>
 <p>The author meant <code>/usr/lib/nvidia-current/xorg/xorg</code>. A single space turned one path into two, and the shell splits words on spaces before <code>rm</code> sees anything. Here is exactly what <code>rm</code> received — <code>printf</code> prints each argument in brackets:</p>
@@ -443,7 +443,7 @@ ${slide('lx-00', 10, 'Bốn sự cố thật — mỗi cái dạy một thói qu
 <p>That is the output on the course's Ubuntu 24.04 (bash 5.2.21). A vulnerable bash would print <code>vulnerable</code> first. Lesson: keep packages updated (<code>apt</code>, Chapter 10) — the tools you trust most are software too.</p>
 
 <h3>Real incidents from one student project</h3>
-${slide('lx-00', 11, 'Sự cố của một dự án sinh viên — chuyện thật, lệnh thật')}
+${slide('lx-00', 11, 'Incidents from a student project: true stories, real commands')}
 <p>The next stories come from one real student project: a Next.js + Express + PostgreSQL site running in Docker Compose on a single Ubuntu VPS, deployed by a long bash script. Nobody in them was careless; each time the knowledge was simply missing.</p>
 <table>
   <tr><th>What happened</th><th>Consequence</th><th>What knowing Linux changes</th><th>Chapter</th></tr>
@@ -471,7 +471,7 @@ crlf.sh: Bourne-Again shell script, ASCII text executable, with CRLF line termin
 <p><strong>"The deploy printed nothing and did nothing."</strong> A script line <code>cd /srv/app &amp;&amp; git pull &amp;&amp; npm run build</code> fails at the first step because the folder is <code>/srv/apps</code>. With <code>&amp;&amp;</code> every following step is skipped — which is what you want, but only if someone reads the error. With <code>;</code> instead, <code>git pull</code> would have run in whatever directory the script happened to be in. Chapter 6 covers exit codes and <code>&amp;&amp;</code>/<code>||</code>.</p>
 
 <h3>Why beginners give up on the command line</h3>
-${slide('lx-00', 12, 'Vì sao người mới bỏ cuộc — và cách chữa từng lý do')}
+${slide('lx-00', 12, 'Why beginners give up, and the cure for each reason')}
 <ul>
 <li><strong>The black screen is frightening.</strong> No buttons, no hints, and the fear that one wrong key will break the computer. <em>Cure:</em> a machine you are allowed to break. Lesson 0.3 gives you a Docker container: break it, type <code>exit</code>, and a fresh one starts in about a second and a half.</li>
 <li><strong>Every error is in English.</strong> <em>Cure:</em> errors in this course are explained word by word, each lesson has a 🗂 box with English terms and their Vietnamese meaning, and the table below covers the dozen error messages you will see most.</li>
@@ -481,7 +481,7 @@ ${slide('lx-00', 12, 'Vì sao người mới bỏ cuộc — và cách chữa t�
 </ul>
 
 <h3>Reading an error message — four parts</h3>
-${slide('lx-00', 13, 'Đọc thông báo lỗi: AI kêu · kêu về CÁI GÌ · VÌ SAO · mã thoát')}
+${slide('lx-00', 13, 'Reading an error message: WHO is complaining · about WHAT · WHY · exit code')}
 <p>Error messages on Linux follow a pattern: <strong>who is complaining</strong>, <strong>about what</strong>, <strong>why</strong> — and, invisibly, an exit code. Real output from the course container:</p>
 <pre><code class="language-bash">sl
 echo $?
@@ -528,7 +528,7 @@ bash: ./ghi-chu.txt: Permission denied
 </ul>
 
 <h3>A minimum route and a full route</h3>
-${slide('lx-00', 14, 'Lộ trình: 2 tuần để tự tin, 17 phần để thành thạo')}
+${slide('lx-00', 14, 'Road map: 2 weeks to feel confident, 17 parts to be fluent')}
 <table>
   <tr><th>Route</th><th>What to study</th><th>You can then…</th></tr>
   <tr><td><strong>Minimum — 2 weeks</strong>, about an hour a day</td><td>Section 0, Chapters 1–7</td><td>move around any machine, find and filter files and logs, fix "Permission denied", kill the right process, and write a script with <code>set -euo pipefail</code></td></tr>
@@ -824,19 +824,19 @@ ${slide('lx-00', 14, 'Lộ trình: 2 tuần để tự tin, 17 phần để thà
 <p>Slide 3–8 thuộc “Bắt đầu tại đây (1/2)”, 9–14 thuộc “Bắt đầu tại đây (2/2)”, 15–18 thuộc Bài 0.1, 19–24 thuộc 0.2, 25–30 thuộc 0.3 và 31–35 thuộc 0.4. Bốn slide cuối là những sai lầm hay gặp, bảng tra nhanh hai trang và một buổi thực hành 45 phút. Mọi terminal trên slide là output THẬT, ghi tháng 9/2026 trên Ubuntu 24.04 (container của khoá), Fedora 44 và macOS 27 trên Mac M1; mọi mốc thời gian và con số đều có nguồn ghi trong bài — con số trên máy bạn có thể khác, quy luật thì không.</p>
 </div>
 ${gallery('lx-00', [
-  [1, 'Bìa'], [2, 'Bản đồ Mục 0'],
-  [3, 'Shell là người phục vụ'], [4, 'Năm thứ hay bị gọi chung là “Linux”'], [5, 'Dòng thời gian 1969 → 2019'],
-  [6, 'Cây họ Unix'], [7, 'Linux chạy phần lớn Internet — con số có nguồn'], [8, 'Học Linux giúp gì cho bạn'],
-  [9, 'Steam 2015: một biến rỗng'], [10, 'Bốn sự cố thật'], [11, 'Sự cố của một dự án sinh viên'],
-  [12, 'Vì sao người mới bỏ cuộc'], [13, 'Đọc một thông báo lỗi'], [14, 'Lộ trình 2 tuần và 17 phần'],
-  [15, 'Terminal thắng khi việc lặp lại'], [16, 'Khoá này cho ai'], [17, 'Lộ trình 17 phần'], [18, 'Học xong đọc được gì'],
-  [19, 'Bốn lớp sau cửa sổ đen'], [20, 'cd là builtin, ls là file'], [21, 'Bấm Enter: shell khai triển trước'],
-  [22, 'Mọi thứ là một file'], [23, 'Triết lý Unix và ống dẫn'], [24, 'Distro khác nhau ở đâu'],
-  [25, 'Bốn đường có shell Linux'], [26, 'Windows: WSL2'], [27, 'macOS: zsh và bash 3.2'],
-  [28, 'bash 3.2 làm vỡ script'], [29, 'Docker làm sân tập'], [30, 'Kiểm đã sẵn sàng'],
-  [31, 'Sáu cách tra cứu'], [32, '--help | grep, help, tldr'], [33, 'Thoát khỏi mọi thứ'],
-  [34, 'Ba câu hỏi trước lệnh phá huỷ'], [35, 'Đọc lệnh lạ từng chặng'],
-  [36, 'Sai lầm hay gặp'], [37, 'Bảng tra nhanh (1/2)'], [38, 'Bảng tra nhanh (2/2)'], [39, 'Thực hành Mục 0'],
+  [1, ['Cover', 'Bìa']], [2, ['Section 0 map', 'Bản đồ Mục 0']],
+  [3, ['The shell is a waiter: you order, it passes the order to the kitchen', 'Shell là người phục vụ']], [4, ['Five things people all call “Linux”', 'Năm thứ hay bị gọi chung là “Linux”']], [5, ['Half a century in one picture: 1969 → 2019', 'Dòng thời gian 1969 → 2019']],
+  [6, ['The Unix family tree: the Mac is a “cousin”, Linux is “adopted”', 'Cây họ Unix']], [7, ['Linux runs most of the Internet: figures with sources', 'Linux chạy phần lớn Internet — con số có nguồn']], [8, ['What learning Linux gives YOU: four places to use it right away', 'Học Linux giúp gì cho bạn']],
+  [9, ['Steam, 2015: one EMPTY variable turned rm into “delete the whole machine”', 'Steam 2015: một biến rỗng']], [10, ['Four real incidents, each teaching one habit', 'Bốn sự cố thật']], [11, ['Incidents from a student project: true stories, real commands', 'Sự cố của một dự án sinh viên']],
+  [12, ['Why beginners give up, and the cure for each reason', 'Vì sao người mới bỏ cuộc']], [13, ['Reading an error message: WHO is complaining · about WHAT · WHY · exit code', 'Đọc một thông báo lỗi']], [14, ['Road map: 2 weeks to feel confident, 17 parts to be fluent', 'Lộ trình 2 tuần và 17 phần']],
+  [15, ['The terminal wins when the work repeats: 5 files or 4,000, still one line', 'Terminal thắng khi việc lặp lại']], [16, ['Who this course is for, and where to start', 'Khoá này cho ai']], [17, ['A 17-part road map: five stages from cd to running a server', 'Lộ trình 17 phần']], [18, ['After the course you can read these lines before pressing Enter', 'Học xong đọc được gì']],
+  [19, ['Four layers behind the black window: each error belongs to ONE of them', 'Bốn lớp sau cửa sổ đen']], [20, ['cd has to be a “builtin”, while ls is a file', 'cd là builtin, ls là file']], [21, ['You press Enter: the shell TRANSFORMS the command before running it', 'Bấm Enter: shell khai triển trước']],
+  [22, ['“Everything is a file”: disks, processes, even the kernel', 'Mọi thứ là một file']], [23, ['The Unix philosophy: each program does one job, pipes connect them', 'Triết lý Unix và ống dẫn']], [24, ['Distros differ only a little: packages, init, and the core commands', 'Distro khác nhau ở đâu']],
+  [25, ['Four ways to get a Linux shell: choose by the machine you have', 'Bốn đường có shell Linux']], [26, ['Windows: WSL2 is real Linux; do not keep code in /mnt/c', 'Windows: WSL2']], [27, ['macOS: zsh by default since 2019, while /bin/bash is stuck at 3.2 (2007)', 'macOS: zsh và bash 3.2']],
+  [28, ['Scripts written for bash 5 break on the Mac\'s bash 3.2, immediately', 'bash 3.2 làm vỡ script']], [29, ['Docker: an Ubuntu to break, rebuilt in 1.5 seconds', 'Docker làm sân tập']], [30, ['Checking “am I ready”: the plain Ubuntu image LACKS curl and even the man pages', 'Kiểm đã sẵn sàng']],
+  [31, ['Six ways to look things up: choose by the question you have', 'Sáu cách tra cứu']], [32, ['Find a flag in 10 seconds: --help | grep', '--help | grep, help, tldr']], [33, ['Getting out of anything: seven rescue keys', 'Thoát khỏi mọi thứ']],
+  [34, ['Three questions before ANY destructive command: what · where · as whom', 'Ba câu hỏi trước lệnh phá huỷ']], [35, ['Reading an unfamiliar command: add one stage at a time and watch the output change', 'Đọc lệnh lạ từng chặng']],
+  [36, ['Common mistakes', 'Sai lầm hay gặp']], [37, ['Quick reference: Section 0 (1/2)', 'Bảng tra nhanh (1/2)']], [38, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']], [39, ['Section 0 practice', 'Thực hành Mục 0']],
 ])}
 `,
     },
@@ -855,7 +855,7 @@ ${gallery('lx-00', [
 <p class="lead">Every few years someone declares the command line obsolete, and every year it becomes more central — because deployment, containers, CI, servers and half of modern development happen on machines with no screen attached. If you have ever followed a tutorial by pasting commands you did not understand and hoping, this course closes exactly that gap.</p>
 
 <h3>What the terminal is actually better at</h3>
-${slide('lx-00', 15, 'Terminal thắng khi việc lặp lại: 5 hay 4.000 file, một dòng')}
+${slide('lx-00', 15, 'The terminal wins when the work repeats: 5 files or 4,000, still one line')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Repetition</span><span class="v">Renaming 4,000 files by a pattern is one line. In a file manager it is an afternoon, and you will make mistakes.</span></div>
   <div class="kv"><span class="k">Composition</span><span class="v">Small tools joined by pipes solve problems nobody wrote a tool for. No GUI lets you connect two programs you did not plan to connect.</span></div>
@@ -901,7 +901,7 @@ mv -- logo.PNG logo.png
 </table>
 
 <h3>Who this is for</h3>
-${slide('lx-00', 16, 'Khoá này cho ai — và nên bắt đầu từ đâu')}
+${slide('lx-00', 16, 'Who this course is for, and where to start')}
 <div class="kv-grid">
   <div class="kv"><span class="k">The paster</span><span class="v">You copy commands from tutorials and they usually work. Start at 0.2 — after Chapter 6 you will read a command instead of trusting it.</span></div>
   <div class="kv"><span class="k">The developer who deploys</span><span class="v">You can code, but SSH-ing into a server makes you nervous. Chapters 4, 5, 9 and 11 are written for you.</span></div>
@@ -910,7 +910,7 @@ ${slide('lx-00', 16, 'Khoá này cho ai — và nên bắt đầu từ đâu')}
 </div>
 
 <h3>What you will be able to do at the end</h3>
-${slide('lx-00', 18, 'Học xong, bạn đọc được những dòng này trước khi bấm Enter')}
+${slide('lx-00', 18, 'After the course you can read these lines before pressing Enter')}
 <ul>
   <li>Read an unfamiliar command and predict what it does — including the ones with pipes, redirects and quoting.</li>
   <li>Find any file on a machine by name, size, age or content, and act on all of them in one line.</li>
@@ -922,7 +922,7 @@ ${slide('lx-00', 18, 'Học xong, bạn đọc được những dòng này trư�
 </ul>
 
 <h3>The 13-chapter roadmap</h3>
-${slide('lx-00', 17, 'Lộ trình 17 phần: năm chặng từ cd tới vận hành máy chủ')}
+${slide('lx-00', 17, 'A 17-part road map: five stages from cd to running a server')}
 <div class="callout ok"><strong>Update (September 2026): the course now has 17 parts.</strong> The thirteen parts below — Section 0 and Chapters 1–12 — are unchanged. Four chapters were added after them, for everyone who wants to go from "can run a server" to "understands it in depth": <strong>Chapter 13, Advanced Bash</strong> (arrays and associative arrays, process substitution, <code>coproc</code>, speed), <strong>Chapter 14, Linux in depth</strong> (the kernel, performance, storage, security), <strong>Chapter 15, your Linux skills on macOS and Windows</strong> (zsh, BSD tools, Homebrew, launchd, WSL and PowerShell), and <strong>Chapter 16, the capstone</strong>: build, automate and run a real server, ending with the final exam of the course. They are listed as Part 5 after the map below.</div>
 <div class="lz-map">
   <div class="lz-stage">Part 1 — Moving around (Ch 1–3)</div>
@@ -1183,7 +1183,7 @@ ${slide('lx-00', 17, 'Lộ trình 17 phần: năm chặng từ cd tới vận h�
 <span class="eyebrow">Section 0 · Lesson 0.2</span>
 <h2>The three layers behind that black window</h2>
 <p class="lead">People say "the terminal", "the shell", "the command line" and "Linux" as if they were one thing. They are four, they sit in layers, and knowing which is which explains half the confusing errors you will meet.</p>
-${slide('lx-00', 19, 'Bốn lớp sau cái cửa sổ đen: mỗi lỗi thuộc về MỘT lớp')}
+${slide('lx-00', 19, 'Four layers behind the black window: each error belongs to ONE of them')}
 
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">Terminal emulator</span><span class="lz-v">The <strong>window</strong>. iTerm, Windows Terminal, GNOME Terminal, the panel in VS Code. It draws characters and captures keystrokes. It runs no commands.</span></div>
@@ -1203,7 +1203,7 @@ cd is a shell builtin</div>
 <div class="callout ok">That last pair is the distinction made concrete. <code>ls</code> is a file on disk that the shell launches. <code>cd</code> cannot be — changing directory means changing the shell's <em>own</em> state, and a separate program could not do that. Every "why is <code>cd</code> special?" question has this answer.</div>
 
 <h3>Run it step by step: which layer am I talking to?</h3>
-${slide('lx-00', 20, 'cd bắt buộc là “builtin” — ls thì là một file')}
+${slide('lx-00', 20, 'cd has to be a “builtin”, while ls is a file')}
 <p><code>type</code> is the shell's own answer to "what is this word?". <code>type -t</code> prints just the kind, and <code>type -a</code> lists <em>every</em> match in the order the shell would try them. Real output from the course's Ubuntu 24.04 container (bash 5.2):</p>
 <pre><code class="language-bash">type -t cd ls if echo
 type -a pwd
@@ -1227,7 +1227,7 @@ coreutils: /usr/bin/ls</div>
 <div class="callout warn"><strong>On macOS this differs — and proves the point.</strong> In zsh the equivalent of <code>type -a</code> is <code>whence -a</code>, and on a Mac it reveals something odd: there is a file <code>/usr/bin/cd</code>. Its last line is <code>builtin &#96;echo \${0##*/} | tr \\[:upper:] \\[:lower:]&#96; \${1+"$@"}</code> — a tiny script that runs the builtin <code>cd</code> <em>in its own child process</em>. Running <code>/usr/bin/cd /tmp</code> on the course Mac returned exit code 0 and <code>pwd</code> had not changed at all. It exists only because POSIX asks for it. On WSL you are in real bash, so the Ubuntu output above applies.</div>
 
 <h3>The Unix philosophy, in one sentence</h3>
-${slide('lx-00', 23, 'Triết lý Unix: mỗi chương trình một việc, nối bằng ống')}
+${slide('lx-00', 23, 'The Unix philosophy: each program does one job, pipes connect them')}
 <div class="callout ok"><strong>Write programs that do one thing well, and that work together, on text streams.</strong> That is the entire design, from 1978, and it is why Chapter 3's pipes are the most important idea in this course.</div>
 <p>Compare the two worlds. A monolithic tool has a "search" feature, a "sort" feature and an "export" feature, and can only combine them in ways its author anticipated. Unix ships <code>grep</code>, <code>sort</code> and <code>tee</code> as separate programs — so you can combine them in ways nobody anticipated:</p>
 <pre><code class="language-bash"><span class="tok-comment"># Nobody wrote "top 5 IPs by 500-error count". You just did.</span>
@@ -1238,7 +1238,7 @@ grep <span class="tok-string">' 500 '</span> access.log | awk <span class="tok-s
 <p>Five programs, none of which knows the others exist. That composability is what a GUI structurally cannot offer.</p>
 
 <h3>"Everything is a file"</h3>
-${slide('lx-00', 22, '“Mọi thứ là một file”: ổ đĩa, tiến trình, cả nhân')}
+${slide('lx-00', 22, '“Everything is a file”: disks, processes, even the kernel')}
 <p>Unix exposes almost everything through the same interface — open, read, write, close — so the same tools work on all of it:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Ordinary files</span><span class="v"><code>/etc/hostname</code>, your source code. What you expect.</span></div>
@@ -1264,7 +1264,7 @@ sleep infinity</div>
 
 
 <h3>What happens when you press Enter</h3>
-${slide('lx-00', 21, 'Bấm Enter: shell BIẾN ĐỔI lệnh trước khi chạy')}
+${slide('lx-00', 21, 'You press Enter: the shell TRANSFORMS the command before running it')}
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">1</div><div class="lz-t">The terminal sends the line</div><div class="lz-d">Your keystrokes reach the shell as text.</div></div>
   <div class="lz-step"><div class="lz-k">2</div><div class="lz-t">The shell expands it</div><div class="lz-d">Variables, <code>*</code> globs, quotes, <code>\$(…)</code> — Chapter 6. The command that runs is often not what you typed.</div></div>
@@ -1290,7 +1290,7 @@ ghi-chu.txt
 <p>Read the <code>+</code> lines: <code>ls</code> never saw <code>*.txt</code>, it received three names; <code>echo</code> never saw <code>$HOME</code>, it received <code>/root</code>. <code>set +x</code> switches tracing off again (and is itself traced once).</p>
 
 <h3>Distributions: what actually differs</h3>
-${slide('lx-00', 24, 'Distro khác nhau hẹp: gói, init, và bộ lệnh lõi')}
+${slide('lx-00', 24, 'Distros differ only a little: packages, init, and the core commands')}
 <p>Ubuntu, Debian, Fedora, Alpine and Arch all run the Linux kernel and all give you a shell. For everything in this course, the differences are narrow:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Package manager</span><span class="v"><code>apt</code> (Debian/Ubuntu) · <code>dnf</code> (Fedora/RHEL) · <code>apk</code> (Alpine) · <code>pacman</code> (Arch). Chapter 10.</span></div>
@@ -1557,7 +1557,7 @@ source doi-thu-muc.sh; pwd</code></pre>
 <p class="lead">Everything in this course should be run, not read. That means a Linux shell you can break without consequence — and on every platform there is a good option that takes under ten minutes.</p>
 
 <h3>Windows — WSL2</h3>
-${slide('lx-00', 26, 'Windows: WSL2 là Linux thật — đừng để code ở /mnt/c')}
+${slide('lx-00', 26, 'Windows: WSL2 is real Linux; do not keep code in /mnt/c')}
 <pre><code><span class="tok-comment"># In PowerShell as Administrator, once:</span>
 wsl --install
 <span class="tok-comment"># Reboot, then set a username and password when Ubuntu first starts.</span>
@@ -1585,7 +1585,7 @@ systemd=true</code></pre>
 <p><strong>Line endings.</strong> A script edited with a Windows editor ends every line with <code>\\r\\n</code>. On Linux that shows up as <code>$'\\r': command not found</code> — lesson "Start here (2/2)" has the real output. Set VS Code to "LF" for shell scripts (bottom-right corner of the window).</p>
 
 <h3>macOS — close, but not Linux</h3>
-${slide('lx-00', 27, 'macOS: zsh mặc định từ 2019, còn /bin/bash kẹt ở 3.2 (2007)')}
+${slide('lx-00', 27, 'macOS: zsh by default since 2019, while /bin/bash is stuck at 3.2 (2007)')}
 <p>macOS is Unix, so the shape is the same and most of this course applies unchanged. The differences are worth knowing before they confuse you:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">BSD utilities, not GNU</span><span class="v"><code>sed -i</code> needs an argument on macOS (<code>sed -i '' …</code>), <code>ls</code> colours differ, some <code>find</code> flags are missing. Scripts written on macOS often break on a Linux server.</span></div>
@@ -1598,7 +1598,7 @@ brew install coreutils findutils gnu-sed grep gawk
 <span class="tok-comment"># or put the gnubin directories first in PATH (Chapter 8).</span></code></pre>
 
 <h3>macOS in depth: zsh by default, bash 3.2, and a newer bash from Homebrew</h3>
-${slide('lx-00', 28, 'Script viết cho bash 5 vỡ trên bash 3.2 của Mac — ngay lập tức')}
+${slide('lx-00', 28, 'Scripts written for bash 5 break on the Mac\'s bash 3.2, immediately')}
 <p>Everything in this section was run on the course Mac (macOS 27, Apple M1) in September 2026, using only read-only commands. First, which shells does this Mac have, and which one is yours?</p>
 <pre><code class="language-bash">echo $SHELL
 cat /etc/shells | grep '^/'
@@ -1661,7 +1661,7 @@ Linux 7.0.12-linuxkit aarch64</div>
 <p>That output is from the course container (Ubuntu 24.04 on Docker Desktop, Mac M1). Note the order: <code>/etc/os-release</code> on Ubuntu starts with <code>PRETTY_NAME</code>, then <code>NAME</code>. On an Ubuntu server or laptop the third line shows that machine's own kernel and architecture, for example a <code>-generic</code> kernel on <code>x86_64</code>; inside a container it is the kernel of the host running Docker — here Docker Desktop's <code>linuxkit</code> VM.</p>
 
 <h3>The disposable playground — Docker</h3>
-${slide('lx-00', 29, 'Docker: một Ubuntu để phá, dựng lại trong 1,5 giây')}
+${slide('lx-00', 29, 'Docker: an Ubuntu to break, rebuilt in 1.5 seconds')}
 <p>Even on Linux, a container is the right place to run the destructive parts of this course. It starts in a second and <code>exit</code> throws it away entirely:</p>
 <pre><code class="language-bash"><span class="tok-comment"># A clean Ubuntu shell. --rm deletes the container when you leave.</span>
 docker run --rm -it ubuntu:24.04 bash
@@ -1713,7 +1713,7 @@ tldr tar                        <span class="tok-comment"># the five tar command
 <div class="callout warn"><strong>Measured in September 2026 on Ubuntu 24.04:</strong> both tldr clients in the Ubuntu archive (<code>tldr</code> 0.9.2 and <code>tealdeer</code> 1.6.1) fail when they try to download the pages — "Could not find central directory end" — because the old archive address on tldr.sh no longer serves a zip file. The official Python client works: <code>sudo apt install -y pipx</code>, then <code>pipx install tldr</code> (it lands in <code>~/.local/bin</code>, version 3.4.4 at the time of writing). And on Ubuntu the <code>bat</code> package installs the command as <code>batcat</code>, because another package already used the name <code>bat</code>. In the minimal Docker image, <code>man</code> answers "This system has been minimized…" until you run <code>unminimize</code>.</div>
 
 <h3>Verify you are ready</h3>
-${slide('lx-00', 30, 'Kiểm “đã sẵn sàng”: ảnh Ubuntu gốc THIẾU curl và cả trang man')}
+${slide('lx-00', 30, 'Checking “am I ready”: the plain Ubuntu image LACKS curl and even the man pages')}
 <pre><code>uname -a &amp;&amp; <span class="tok-keyword">echo</span> <span class="tok-string">"---"</span> &amp;&amp; \\
 <span class="tok-keyword">for</span> c <span class="tok-keyword">in</span> bash ls grep sed awk find curl ps; <span class="tok-keyword">do</span>
   <span class="tok-keyword">command</span> -v <span class="tok-string">"\$c"</span> &gt;/dev/null &amp;&amp; <span class="tok-keyword">echo</span> <span class="tok-string">"ok   \$c"</span> || <span class="tok-keyword">echo</span> <span class="tok-string">"MISSING \$c"</span>
@@ -1731,7 +1731,7 @@ ok   ps</div>
 <p>You will not understand that loop yet — it is Chapter 6. Run it anyway; by the end of this course you will read it at a glance.</p>
 
 <h3>Four ways to get a shell, and what each one really is</h3>
-${slide('lx-00', 25, 'Bốn đường có một shell Linux — chọn theo máy bạn đang có')}
+${slide('lx-00', 25, 'Four ways to get a Linux shell: choose by the machine you have')}
 <div class="lz-map">
   <div class="lz-node"><span class="lz-k">WSL2</span><span class="lz-t">A real Linux kernel on Windows</span><span class="lz-d">Full syscall compatibility, and the filesystem boundary is the thing to watch — keep projects under <code>~</code>, not <code>/mnt/c</code>, or every file operation crosses a translation layer.</span></div>
   <div class="lz-node"><span class="lz-k">macOS Terminal</span><span class="lz-t">BSD userland, not Linux</span><span class="lz-d"><code>sed</code>, <code>date</code> and <code>xargs</code> take different flags. Scripts written here break on a server; install the GNU tools if you want them to match.</span></div>
@@ -2066,7 +2066,7 @@ ${slide('lx-00', 25, 'Bốn đường có một shell Linux — chọn theo máy
 <p class="lead">Nobody remembers the flags. What separates people who are comfortable in a terminal from people who are not is knowing how to look things up in five seconds and how to get out of anything. Both are learnable today.</p>
 
 <h3>The four ways to look something up</h3>
-${slide('lx-00', 31, 'Sáu cách tra cứu — chọn theo câu hỏi bạn đang có')}
+${slide('lx-00', 31, 'Six ways to look things up: choose by the question you have')}
 <pre><code class="language-bash">man tar                    <span class="tok-comment"># the full manual. Complete, dense, offline.</span>
 tar --help | head -20      <span class="tok-comment"># a summary. Faster, and usually enough.</span>
 tldr tar                   <span class="tok-comment"># the five commands people actually use.</span>
@@ -2084,7 +2084,7 @@ ls --help | grep -i <span class="tok-string">"sort"</span></code></pre>
   -t                         sort by time, newest first; see --time
   -S                         sort by file size, largest first</div>
 <h3>Run it step by step: find a flag in ten seconds — and when each method fails</h3>
-${slide('lx-00', 32, 'Tìm một cờ trong 10 giây: --help | grep')}
+${slide('lx-00', 32, 'Find a flag in 10 seconds: --help | grep')}
 <p>The output above is shortened: on Ubuntu 24.04 (GNU coreutils 9.4) <code>ls --help | grep -i sort</code> actually prints 18 lines, because the word "sort" appears in many descriptions. Narrow the search word and you get less noise:</p>
 <pre><code class="language-bash">ls --help | grep -i "sort by"
 help cd | head -2</code></pre>
@@ -2117,7 +2117,7 @@ cd: cd [-L|[-P [-e]] [-@]] [dir]
 
 
 <h3>Reading a command you did not write</h3>
-${slide('lx-00', 35, 'Đọc lệnh lạ: thêm từng chặng một, nhìn output đổi')}
+${slide('lx-00', 35, 'Reading an unfamiliar command: add one stage at a time and watch the output change')}
 <p>Manuals explain one command; a real line has five joined by pipes. Two habits handle that:</p>
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">1</div><div class="lz-t">Split at the pipes</div><div class="lz-d">Each <code>|</code> is a boundary. Read left to right: each stage takes the previous stage's output.</div></div>
@@ -2130,7 +2130,7 @@ ${slide('lx-00', 35, 'Đọc lệnh lạ: thêm từng chặng một, nhìn outp
 </a>
 
 <h3>Getting out of anything</h3>
-${slide('lx-00', 33, 'Thoát khỏi mọi thứ: bảy phím cứu hộ')}
+${slide('lx-00', 33, 'Getting out of anything: seven rescue keys')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Ctrl-C</span><span class="v">Interrupt the running program. The first thing to try, always.</span></div>
   <div class="kv"><span class="k">Ctrl-D</span><span class="v">End of input. Exits the shell, or ends a program reading from stdin (<code>cat</code>, <code>python</code>).</span></div>
@@ -2143,7 +2143,7 @@ ${slide('lx-00', 33, 'Thoát khỏi mọi thứ: bảy phím cứu hộ')}
 <div class="callout ok">Git and many other tools open <code>less</code> to show you output. If a command seems to have "frozen" with a <code>:</code> at the bottom of the screen, it has not — it is waiting for you. Press <kbd>q</kbd>.</div>
 
 <h3>Three questions before any destructive command</h3>
-${slide('lx-00', 34, 'Ba câu hỏi trước MỌI lệnh phá huỷ: cái gì · ở đâu · là ai')}
+${slide('lx-00', 34, 'Three questions before ANY destructive command: what · where · as whom')}
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">1</div><div class="lz-t">Which files will this actually hit?</div><div class="lz-d">The shell expands globs before the program sees them. Run <code>ls</code> with the same pattern first.</div></div>
   <div class="lz-step"><div class="lz-k">2</div><div class="lz-t">Where am I?</div><div class="lz-d"><code>pwd</code>. The same <code>rm -rf *</code> is harmless in <code>/tmp/lab</code> and catastrophic in <code>/</code>.</div></div>
@@ -2460,8 +2460,8 @@ logs/app-27.log</div>
 <li>I know where to keep code on WSL2, why Windows line endings break scripts, and how to fix them.</li>
 <li>I can look up a flag in seconds (<code>--help | grep</code>, <code>man</code> + <code>/</code>, <code>help</code>, <code>tldr</code>) and get out of <code>less</code>, <code>vim</code> and <code>nano</code>.</li>
 </ul>
-${slide('lx-00', 37, 'Bảng tra nhanh Mục 0 (1/2)')}
-${slide('lx-00', 38, 'Bảng tra nhanh Mục 0 (2/2)')}
+${slide('lx-00', 37, 'Quick reference: Section 0 (1/2)')}
+${slide('lx-00', 38, 'Quick reference: Section 0 (2/2)')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Mục 0 · Kiểm tra</span>

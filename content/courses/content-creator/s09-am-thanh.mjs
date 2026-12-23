@@ -32,22 +32,22 @@ export default {
 <p>Hình ảnh dễ tha thứ — hơi mất nét, sai cân bằng trắng một chút, chẳng ai bỏ đi vì thế. Âm thanh thì không. Một giọng nói rè, vang trong phòng trống, hay đấu tranh với tiếng điều hoà đang chạy sẽ khiến người xem thoát trong vài giây, và không có bao nhiêu công chỉnh màu ở Chương 15 cứu lại được. Đây chính là chương mà Mục 0 đã dặn bạn ưu tiên đầu tiên: âm thanh trước ánh sáng, ánh sáng trước lưu trữ, lưu trữ trước máy quay.</p>
 <p>Lướt qua 16 slide này trước khi đọc các bài dưới, rồi quay lại slide 5 (bảng 48kHz/24-bit/32-bit float) và slide 15 (bảng tra nhanh trước khi quay) mỗi khi quên số giữa buổi quay.</p></div>
 ${gallery('cr-09', [
-  [1, 'Bìa chương'],
-  [2, 'Bản đồ chương'],
-  [3, 'Vì sao tai khó tha thứ hơn mắt'],
-  [4, 'Thang dBFS — trần cứng và ba vùng'],
-  [5, '48kHz · 24-bit · 32-bit float'],
-  [6, 'Đo thật bằng ffmpeg — ba mức'],
-  [7, 'Năm loại micro bạn sẽ gặp'],
-  [8, 'Đặt lav mic trên người'],
-  [9, 'DJI Mic 2/3 khi dùng với Pocket 3'],
-  [10, 'iPhone 16 Pro Max — Audio Mix'],
-  [11, 'Tiếng vang phòng: cứng vs mềm'],
-  [12, 'Sàn ồn nền — vì sao phải tắt trước khi quay'],
-  [13, 'Chống gió & room tone 30 giây'],
-  [14, 'Thu hai hệ thống & đồng bộ'],
-  [15, 'Bảng tra nhanh trước khi quay'],
-  [16, 'Thực hành'],
+  [1, ['Chapter cover', 'Bìa chương']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Why ears forgive less than eyes', 'Vì sao tai khó tha thứ hơn mắt']],
+  [4, ['The dBFS scale: a hard ceiling and three zones', 'Thang dBFS — trần cứng và ba vùng']],
+  [5, ['48kHz · 24-bit · 32-bit float', '48kHz · 24-bit · 32-bit float']],
+  [6, ['Measured with ffmpeg: three levels', 'Đo thật bằng ffmpeg — ba mức']],
+  [7, ['Five kinds of microphone you will meet', 'Năm loại micro bạn sẽ gặp']],
+  [8, ['Placing a lav mic on a person', 'Đặt lav mic trên người']],
+  [9, ['DJI Mic 2/3 with the Pocket 3', 'DJI Mic 2/3 khi dùng với Pocket 3']],
+  [10, ['iPhone 16 Pro Max — Audio Mix', 'iPhone 16 Pro Max — Audio Mix']],
+  [11, ['Room echo: hard vs soft surfaces', 'Tiếng vang phòng: cứng vs mềm']],
+  [12, ['The noise floor: why to switch things off before filming', 'Sàn ồn nền — vì sao phải tắt trước khi quay']],
+  [13, ['Wind protection & 30 seconds of room tone', 'Chống gió & room tone 30 giây']],
+  [14, ['Dual-system sound & syncing', 'Thu hai hệ thống & đồng bộ']],
+  [15, ['Quick reference before you film', 'Bảng tra nhanh trước khi quay']],
+  [16, ['Practice', 'Thực hành']],
 ])}
 `,
     },
@@ -65,13 +65,13 @@ ${gallery('cr-09', [
 <h2>Why your viewer's ear forgives less than their eye</h2>
 <p class="lead">You can publish a slightly soft shot and nobody comments. Publish three minutes of crackling, room-echoing, air-conditioner-fighting audio and people leave before your hook even lands. This lesson gives you the four numbers that decide almost everything about how clean your sound is: dB, dBFS, sample rate, and bit depth — including the one about 32-bit float that most beginners get half right.</p>
 
-${slide('cr-09', 3, 'Vì sao tai khó tha thứ hơn mắt')}
+${slide('cr-09', 3, 'Why ears forgive less than eyes')}
 
 <h3>Decibels: not a fixed unit, always a ratio</h3>
 <p>A decibel (dB) never measures an absolute amount of anything — it measures a ratio between two levels, on a logarithmic scale. That is true whether people mean how loud a room is (dB SPL, sound pressure level, measured with a physical meter against a reference pressure in air) or how "full" a digital recording is (dBFS, decibels relative to Full Scale — the subject of this whole chapter). The two scales look similar and share three letters, but they measure completely different things: dB SPL is about the physical loudness of a source in a room; dBFS is about how close your digital recording sits to the hardest ceiling a digital system has.</p>
 
 <h3>dBFS: a ceiling you can never cross, and a floor you want distance from</h3>
-${slide('cr-09', 4, 'Thang dBFS — trần cứng và ba vùng')}
+${slide('cr-09', 4, 'The dBFS scale: a hard ceiling and three zones')}
 <p>Digital audio has a hard mathematical ceiling: <strong>0 dBFS</strong>. There is no headroom above it the way a physical microphone has a little more room before it truly saturates — cross 0 dBFS in a normal recording and the waveform gets chopped flat, which your ear hears as a harsh, gritty distortion called <strong>clipping</strong>. Everything you record lives somewhere below that ceiling, expressed as a negative number: −6 dBFS is closer to the ceiling (louder) than −40 dBFS (quieter, closer to the noise floor).</p>
 <p>The practical target this whole chapter builds toward: keep your voice's <strong>peaks</strong> (the loudest instantaneous moments, not the average level) between <strong>−12 and −6 dBFS</strong>. That leaves headroom above you for an unexpected loud word, and distance below you from your recorder's own self-noise and the room's background hum. Lesson 9.3 is where you actually measure this with ffmpeg instead of guessing from a meter you glance at once.</p>
 
@@ -87,11 +87,11 @@ ${slide('cr-09', 5, '48kHz · 24-bit · 32-bit float')}
 
 <h3>🗂 Terms in this lesson</h3>
 <div class="kv-grid">
-<div class="kv"><span class="k">dB / decibel</span><span class="v">Không đo một lượng cố định — đo TỈ LỆ giữa hai mức, theo thang logarit.</span></div>
-<div class="kv"><span class="k">dBFS</span><span class="v">Decibel Full Scale — mức so với "đầy" của hệ số digital; 0dBFS là trần cứng, mọi giá trị khác là số âm.</span></div>
-<div class="kv"><span class="k">Clipping</span><span class="v">Vỡ tiếng — sóng âm bị "cắt phẳng" khi vượt 0dBFS, nghe rè/gắt, không phục hồi được bằng phần mềm.</span></div>
-<div class="kv"><span class="k">Dynamic range</span><span class="v">Dải động — khoảng cách giữa âm nhỏ nhất và lớn nhất một hệ thống ghi lại được.</span></div>
-<div class="kv"><span class="k">32-bit float</span><span class="v">Định dạng dấu phẩy động — cứu được lỗi chỉnh gain SAU khi quay, không cứu được quá tải analog TRƯỚC khi số hoá.</span></div>
+<div class="kv"><span class="k">dB / decibel</span><span class="v">Does not measure a fixed amount — it measures the RATIO between two levels, on a logarithmic scale.</span></div>
+<div class="kv"><span class="k">dBFS</span><span class="v">Decibel Full Scale — the level relative to "full" in a digital system; 0dBFS is the hard ceiling, every other value is negative.</span></div>
+<div class="kv"><span class="k">Clipping</span><span class="v">The sound wave is "cut flat" when it goes past 0dBFS; it sounds harsh and crackly and no software can bring it back.</span></div>
+<div class="kv"><span class="k">Dynamic range</span><span class="v">The distance between the quietest and the loudest sound a system can record.</span></div>
+<div class="kv"><span class="k">32-bit float</span><span class="v">A floating-point format — it can rescue a gain mistake AFTER recording, but not an analog overload that happened BEFORE digitising.</span></div>
 </div>
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — trusting 32-bit float to replace gain-staging:</strong> a beginner who owns a DJI Mic 2 often stops watching input levels entirely because "32-bit float can't clip." True for the file — but the microphone capsule and its analog preamp can still overload before the signal ever reaches that 32-bit number. You will not notice until you play back a scene where someone got excited and leaned in close, and the audio is distorted in a way no editor can fix. Keep an eye on the meter even on a 32-bit float device; treat it as insurance, not a license to ignore levels.</p></div>
@@ -189,15 +189,15 @@ ${slide('cr-09', 5, '48kHz · 24-bit · 32-bit float')}
 <p class="lead">"Which mic should I buy" is the wrong first question — you likely already own three of the five types this lesson covers, built into gear you already have. The right question is which one fits the shot you are about to record, and where exactly to place it so the four numbers from Lesson 9.1 land where they should.</p>
 
 <h3>The five types, and when each one wins</h3>
-${slide('cr-09', 7, 'Năm loại micro bạn sẽ gặp')}
+${slide('cr-09', 7, 'Five kinds of microphone you will meet')}
 <p>Built-in mics (three on Pocket 3's body, four — a quad array — on iPhone 16 Pro Max) are genuinely good enough for casual vlogging in a quiet room; they are also the first thing to fail you the moment there is distance, wind, or background noise between you and the camera. A clip-on lavalier (lav) mic solves the "sitting still, talking to camera" case — interviews, talking-head lessons. A wireless system like DJI Mic 2/3 solves the same case when you need to walk around or stay several meters from camera. A shotgun mic, mounted on a hotshoe or held on a boom just out of frame, is what you reach for when you do not want a visible clip-on mic — group shots, narrated B-roll. A USB mic on your desk is for a fixed recording position: voiceover, screen recordings, podcasting.</p>
 
 <h3>Placing a lav mic: distance and fabric both matter</h3>
-${slide('cr-09', 8, 'Đặt lav mic trên người')}
+${slide('cr-09', 8, 'Placing a lav mic on a person')}
 <p>The standard placement is roughly <strong>one hand-span from the mouth (15–20cm)</strong>, clipped to a single layer of <strong>thick</strong> fabric — a shirt or jacket — with the capsule pointed up, not covered from above. Thin or doubled-over fabric muffles the sound and steals high frequencies (the consonant detail that makes speech intelligible), and rubbing against a loose scarf or tie shows up as sharp clicks on the recording. Get the capsule out from under a wind jacket, too — that hollow rustling sound is nearly impossible to remove afterward.</p>
 
 <h3>DJI Mic 2/3 with Pocket 3 — the setup you will use most</h3>
-${slide('cr-09', 9, 'DJI Mic 2/3 khi dùng với Pocket 3')}
+${slide('cr-09', 9, 'DJI Mic 2/3 with the Pocket 3')}
 <p>Pocket 3 links directly to a DJI Mic 2 or Mic 3 transmitter over Bluetooth through DJI's <strong>OsmoAudio</strong> ecosystem — no receiver required (Control Center → Wireless Microphone → TX1/TX2, exactly as Chapter 6 walked you through). Both mics record 32-bit float internally in addition to 24-bit; storage and recording time differ by generation — Mic 2 carries 8GB per transmitter (about 14 hours at 24-bit, roughly 11 at 32-bit float, per DJI's own FAQ), Mic 3 carries 32GB (about 57.3 hours at 24-bit, 43 at 32-bit float, in its default single-file mode). Mic 2 alone adds <strong>Safety Track</strong>: a second recording, 6dB quieter than the main one, saved alongside it — if the main track clips on a sudden shout, the quiet backup usually did not. One easy mistake: the 3.5mm headphone jack for live-monitoring the mic lives on the <strong>receiver</strong> only. Link a transmitter straight to Pocket 3 with no receiver in the chain, and there is nowhere to plug headphones in for that mic — monitor through Pocket 3's own screen and Wind Noise Reduction settings instead.</p>
 
 <h3>iPhone 16 Pro Max: Audio Mix, and the one setting it depends on</h3>
@@ -219,11 +219,11 @@ ${slide('cr-09', 10, 'iPhone 16 Pro Max — Audio Mix')}
 
 <h3>🗂 Terms in this lesson</h3>
 <div class="kv-grid">
-<div class="kv"><span class="k">Lavalier (lav)</span><span class="v">Mic cài áo — micro nhỏ kẹp lên quần áo, gần miệng người nói.</span></div>
-<div class="kv"><span class="k">Shotgun mic</span><span class="v">Mic thu hướng — thu mạnh phía trước, yếu hai bên, dùng khi không muốn thấy mic trong khung hình.</span></div>
-<div class="kv"><span class="k">OsmoAudio</span><span class="v">Hệ sinh thái kết nối không dây của DJI — cho phép Mic 2/3 link thẳng Bluetooth vào Pocket 3, không cần receiver.</span></div>
-<div class="kv"><span class="k">Safety Track</span><span class="v">Track dự phòng của DJI Mic 2, ghi thấp hơn track chính 6dB để không vỡ cùng lúc.</span></div>
-<div class="kv"><span class="k">Spatial Audio</span><span class="v">Chế độ thu âm không gian của iPhone 16+ — điều kiện bắt buộc để dùng Audio Mix sau khi quay.</span></div>
+<div class="kv"><span class="k">Lavalier (lav)</span><span class="v">A small microphone clipped to clothing, close to the speaker's mouth.</span></div>
+<div class="kv"><span class="k">Shotgun mic</span><span class="v">A directional microphone — picks up strongly from the front and weakly from the sides; used when you do not want a mic in the frame.</span></div>
+<div class="kv"><span class="k">OsmoAudio</span><span class="v">DJI's wireless ecosystem — lets a Mic 2/3 link straight to the Pocket 3 over Bluetooth, with no receiver.</span></div>
+<div class="kv"><span class="k">Safety Track</span><span class="v">The backup track of the DJI Mic 2, recorded 6dB lower than the main track so that both do not clip at once.</span></div>
+<div class="kv"><span class="k">Spatial Audio</span><span class="v">The spatial recording mode of iPhone 16+ — required if you want to use Audio Mix after filming.</span></div>
 </div>
 
 <h3>📌 Summary</h3>
@@ -308,7 +308,7 @@ ${slide('cr-09', 10, 'iPhone 16 Pro Max — Audio Mix')}
 <p class="lead">A meter you glance at once while recording tells you almost nothing reliable — you are watching a screen in bright sunlight, distracted by framing, or the meter itself is a tiny bar on a 2-inch touchscreen. This lesson replaces guessing with three things: an actual measured number from a real command, headphones instead of your eyes, and a room that has been made to cooperate before you press record.</p>
 
 <h3>Three real levels, measured, not estimated</h3>
-${slide('cr-09', 6, 'Đo thật bằng ffmpeg — ba mức')}
+${slide('cr-09', 6, 'Measured with ffmpeg: three levels')}
 <p>Every number on this slide came from actually running ffmpeg on a real test file, not from a spec sheet. Here is the exact command and its real output, so you can run the same thing on your own recordings:</p>
 <pre><code class="language-bash">ffmpeg -f lavfi -i "sine=frequency=440:duration=5:sample_rate=48000" -af "volume=-14dB" -ac 1 qua-nho.wav
 ffmpeg -i qua-nho.wav -af volumedetect -f null -</code></pre>
@@ -333,11 +333,11 @@ True peak:
 <p>A level meter cannot tell you that a lav mic is muffled under thick fabric, that there is a faint electrical hum, or that the room has an echo — only your ears catch those. Put on real headphones (not the camera's tiny speaker) for every test clip before a real take, every time you change a mic or a room.</p>
 
 <h3>Room acoustics: why a big room can sound worse than a small one</h3>
-${slide('cr-09', 11, 'Tiếng vang phòng: cứng vs mềm')}
+${slide('cr-09', 11, 'Room echo: hard vs soft surfaces')}
 <p>A room full of hard, flat, parallel surfaces — bare walls, windows, tile floors — bounces sound back and forth many times before it reaches the mic, which your ear hears as "echo" or a hollow, distant quality even when the speaker is close. Soft, irregular surfaces (curtains, a stacked closet of clothes, a rug, a couch) absorb those reflections instead of bouncing them. You do not need a treated studio — recording dialogue in front of an open closet or with curtains drawn noticeably tightens up the sound, and it is one of the fastest fixes available to you at home.</p>
 
 <h3>Why the AC has to go off (with real numbers, honestly labeled)</h3>
-${slide('cr-09', 12, 'Sàn ồn nền — vì sao phải tắt trước khi quay')}
+${slide('cr-09', 12, 'The noise floor: why to switch things off before filming')}
 <div class="callout warn"><p><strong>Honesty about what was actually measured:</strong> the numbers on this slide come from a synthetic signal generated with ffmpeg to illustrate the concept — not a field recording of a specific Vietnamese apartment. Real room noise varies by AC unit, building, and street. Treat these as an example of the gap between "noise running" and "quiet," not a number to expect in every room.</p></div>
 <pre><code class="language-bash">ffmpeg -f lavfi -i "anoisesrc=color=brown:amplitude=0.09:duration=10:sample_rate=48000" -ac 1 on-nen.wav
 ffmpeg -i on-nen.wav -af volumedetect -f null -</code></pre>
@@ -346,7 +346,7 @@ Phòng gần như yên tĩnh      — max_volume: -64.3 dB (mean: -69.2 dB)</div
 <p>The real lesson is not the exact numbers — it is the gap. A running air conditioner or fan sits close enough to your voice's -12…-6 dBFS target zone that it eats into the headroom meant to separate you from background noise. Before you record: turn off the AC and any fan, close windows facing the street, and if a neighbor is running karaoke, shoot at a different hour instead of fighting it in post.</p>
 
 <h3>Windscreens and room tone</h3>
-${slide('cr-09', 13, 'Chống gió & room tone 30 giây')}
+${slide('cr-09', 13, 'Wind protection & 30 seconds of room tone')}
 <p>Wind hitting a mic capsule directly creates a low-frequency "whoomph" that is nearly impossible to remove afterward — DJI Mic 2 ships with two foam-style windscreens in the box (one per transmitter), enough for light indoor wind; riding a motorbike or shooting outdoors in real wind calls for a thicker "deadcat" (furry) windscreen instead. Separately, record <strong>30 seconds of room tone</strong> right after every scene: everyone stays silent and still, and you capture 30 seconds of that exact room's "silence." Chapters 14 and 16 use this to fill the dead gap a mid-scene cut otherwise leaves — cutting to true digital silence sounds noticeably more wrong than cutting to the room's own quiet hum.</p>
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — trusting a level that reads "in target" while the AC is still running:</strong> your voice's peak can sit correctly at -8 dBFS while a continuous background hum sits at -22 dBFS underneath it the entire time, not just at the peak. That hum is present in literally every second of the recording, and heavy noise reduction in post to remove it usually costs you some clarity in the voice too. Fixing it before you record — turning the source off — costs nothing at all.</p></div>
@@ -362,10 +362,10 @@ ${slide('cr-09', 13, 'Chống gió & room tone 30 giây')}
 
 <h3>🗂 Terms in this lesson</h3>
 <div class="kv-grid">
-<div class="kv"><span class="k">volumedetect</span><span class="v">Bộ lọc ffmpeg đọc mức đỉnh (max_volume) và mức trung bình (mean_volume) của một file âm thanh, tính bằng dBFS.</span></div>
-<div class="kv"><span class="k">LUFS</span><span class="v">Thang đo độ lớn CẢM NHẬN theo chuẩn phát sóng (EBU R128) — khác dBFS, sẽ dùng kỹ ở Chương 16.</span></div>
-<div class="kv"><span class="k">Room tone</span><span class="v">30 giây "im lặng" đặc trưng của đúng căn phòng, thu ngay sau cảnh, dùng lấp chỗ cắt.</span></div>
-<div class="kv"><span class="k">Deadcat</span><span class="v">Lồng chống gió bằng lông dày, chắn gió mạnh tốt hơn lồng mút đi kèm máy.</span></div>
+<div class="kv"><span class="k">volumedetect</span><span class="v">An ffmpeg filter that reads the peak level (max_volume) and the average level (mean_volume) of an audio file, in dBFS.</span></div>
+<div class="kv"><span class="k">LUFS</span><span class="v">A scale of PERCEIVED loudness from the broadcast standard (EBU R128) — different from dBFS; Chapter 16 uses it in depth.</span></div>
+<div class="kv"><span class="k">Room tone</span><span class="v">30 seconds of the "silence" that belongs to that exact room, recorded right after the scene and used to fill the cuts.</span></div>
+<div class="kv"><span class="k">Deadcat</span><span class="v">A furry windshield that stops strong wind better than the foam cover that comes with the camera.</span></div>
 </div>
 
 <h3>📌 Summary</h3>
@@ -473,7 +473,7 @@ ${slide('cr-09', 13, 'Chống gió & room tone 30 giây')}
 <p class="lead">Once your mic and room are both clean, one more habit protects everything you just set up: record audio on two independent devices, not one. A dropped wireless connection, a full SD card, or an unnoticed clipped peak on one device does not have to cost you the whole take — as long as you can find the second recording and line it back up with picture in seconds, not minutes of manually dragging a waveform by eye.</p>
 
 <h3>Two systems, one moment they both share</h3>
-${slide('cr-09', 14, 'Thu hai hệ thống & đồng bộ')}
+${slide('cr-09', 14, 'Dual-system sound & syncing')}
 <p>The setup: Pocket 3 records its own built-in audio alongside picture, while a DJI Mic 2/3 transmitter simultaneously records a 32-bit float backup onto its own internal storage. Two completely independent files — if Pocket 3's built-in mic gets muffled by wind, or the DJI Mic's Bluetooth link drops for half a second, you likely still have one clean copy. The trade-off is that the two files start at slightly different moments (you press record on each device separately) — which is exactly what a one-clap slate solves.</p>
 
 <h3>One clap, at the start of every take</h3>
@@ -489,7 +489,7 @@ ${slide('cr-09', 14, 'Thu hai hệ thống & đồng bộ')}
 <h3>Name your files so they find each other</h3>
 <p>A backup recording is only useful if you can find the matching pair later. Keep the audio filename tied to the same scene code as the video clip — Chapter 11 covers the full folder and naming convention, but at minimum, note the scene name and date on both files the same day you shoot, while you still remember which take is which.</p>
 
-${slide('cr-09', 15, 'Bảng tra nhanh trước khi quay')}
+${slide('cr-09', 15, 'Quick reference before you film')}
 <p>That table is your whole chapter in one screen — worth screenshotting for the first several shoots until the numbers stop needing a lookup.</p>
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — forgetting the clap because "the software will figure it out":</strong> waveform-based sync works far better with an unmistakable spike to anchor on. Two clips of continuous talking with no sharp reference point can sync close but not frame-accurate, or fail to sync at all in CapCut's manual workflow. The clap costs one second per take; a failed sync costs you re-editing the whole scene by ear.</p></div>
@@ -505,9 +505,9 @@ ${slide('cr-09', 15, 'Bảng tra nhanh trước khi quay')}
 
 <h3>🗂 Terms in this lesson</h3>
 <div class="kv-grid">
-<div class="kv"><span class="k">Backup recording</span><span class="v">Ghi dự phòng — một bản ghi âm độc lập thứ hai, phòng khi bản ghi chính hỏng hoặc mất kết nối.</span></div>
-<div class="kv"><span class="k">Slate / clap</span><span class="v">Mốc vỗ tay đầu mỗi take — tạo một đỉnh nhọn chung trên mọi track âm thanh để đồng bộ theo.</span></div>
-<div class="kv"><span class="k">Auto Sync Audio</span><span class="v">Công cụ của DaVinci Resolve tự khớp clip hình và clip âm theo sóng âm hoặc theo timecode.</span></div>
+<div class="kv"><span class="k">Backup recording</span><span class="v">A second, independent audio recording, in case the main one fails or loses its connection.</span></div>
+<div class="kv"><span class="k">Slate / clap</span><span class="v">A clap at the start of each take — it puts one shared sharp peak on every audio track to sync against.</span></div>
+<div class="kv"><span class="k">Auto Sync Audio</span><span class="v">A DaVinci Resolve tool that matches picture clips to sound clips by waveform or by timecode.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

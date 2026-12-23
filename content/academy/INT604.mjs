@@ -312,7 +312,7 @@ AGENT bắt đầu ──▶ IN_PROGRESS ──▶ giải quyết ──▶ RESO
 </tbody>
 </table>
 
-<div class="callout ok"><strong>Fastest Postgres:</strong> don't install it — run it in Docker. <code>docker run --name helpdesk-db -e POSTGRES_PASSWORD=helpdesk -e POSTGRES_DB=helpdesk -p 5432:5432 -d postgres:16</code>. One command, throwaway, identical to production.</div>
+<div class="callout ok"><strong>Fastest Postgres:</strong> don't install it — run it in Docker. <code>docker run --name helpdesk-db -e POSTGRES_PASSWORD=helpdesk -e POSTGRES_DB=helpdesk -p 127.0.0.1:5432:5432 -d postgres:16</code>. One command, throwaway, identical to production.</div>
 
 <a class="link-card dl" href="/exp-hub/int604-cai-dat-moi-truong?ref=%2Fcourses%2Fhelpdesk-ticketing-api%2Flearn&reflabel=INT604" target="_blank" rel="noopener">
   <span class="lc-ico">⬇️</span>
@@ -341,7 +341,7 @@ AGENT bắt đầu ──▶ IN_PROGRESS ──▶ giải quyết ──▶ RESO
 </tbody>
 </table>
 
-<div class="callout ok"><strong>Postgres nhanh nhất:</strong> đừng cài — chạy trong Docker. <code>docker run --name helpdesk-db -e POSTGRES_PASSWORD=helpdesk -e POSTGRES_DB=helpdesk -p 5432:5432 -d postgres:16</code>. Một lệnh, dùng xong xoá, giống hệt production.</div>
+<div class="callout ok"><strong>Postgres nhanh nhất:</strong> đừng cài — chạy trong Docker. <code>docker run --name helpdesk-db -e POSTGRES_PASSWORD=helpdesk -e POSTGRES_DB=helpdesk -p 127.0.0.1:5432:5432 -d postgres:16</code>. Một lệnh, dùng xong xoá, giống hệt production.</div>
 
 <a class="link-card dl" href="/exp-hub/int604-cai-dat-moi-truong?ref=%2Fcourses%2Fhelpdesk-ticketing-api%2Flearn&reflabel=INT604" target="_blank" rel="noopener">
   <span class="lc-ico">⬇️</span>

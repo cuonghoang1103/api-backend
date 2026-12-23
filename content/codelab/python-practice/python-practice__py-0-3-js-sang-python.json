@@ -1,0 +1,400 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-0-3-js-sang-python",
+  "lesson": {
+    "course": "python",
+    "slug": "py-0-3-js-sang-python"
+  },
+  "exercises": [
+    {
+      "title": "Where your JavaScript reflexes are wrong",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "aliasing",
+        "truthiness",
+        "//"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Each line has an answer that a JavaScript programmer gets wrong at first.</p>\n<pre><code class=\"language-python\">a = [1, 2]\nb = a\nb.append(3)\norder = {\"city\": \"HN\"}</code></pre>\n<p>Type exactly what the Python prompt shows for each line. If the line fails, type only the name of the error, for example <code>ValueError</code>. The lines run one after the other in the same session.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Fill all 7 cells in the panel on the right, first in your head, then press Submit.</li>\n  <li>Texts carry their quotes, as in the real prompt: <code>'ab'</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Dòng nào cũng có một câu trả lời mà người viết JavaScript lần đầu hay đoán sai.</p>\n<pre><code class=\"language-python\">a = [1, 2]\nb = a\nb.append(3)\norder = {\"city\": \"HN\"}</code></pre>\n<p>Gõ đúng thứ mà dấu nhắc Python hiện ra cho từng dòng. Dòng nào lỗi thì chỉ gõ tên lỗi, ví dụ <code>ValueError</code>. Các dòng chạy lần lượt trong cùng một phiên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Điền đủ 7 ô ở khung bên phải, nghĩ trong đầu trước rồi mới bấm Nộp.</li>\n  <li>Chuỗi có kèm dấu nháy như dấu nhắc thật: <code>'ab'</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1",
+          "output": "2",
+          "explanation": "The prompt shows the value of the expression.|||Dấu nhắc hiện giá trị của biểu thức."
+        }
+      ],
+      "hintsJson": [
+        "<code>a</code> and <code>b</code>: one object or two?|||<code>a</code> và <code>b</code>: một đối tượng hay hai?",
+        "Round -3.5 down on a number line.|||Làm tròn xuống số -3,5 trên trục số."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Where your JavaScript reflexes are wrong\n\nAnswer in the panel on the right.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Where your JavaScript reflexes are wrong: answers\n\n1. a  ->  [1, 2, 3]\n2. [1, 2] == [1, 2]  ->  True\n3. 7 / 2  ->  3.5\n4. -7 // 2  ->  -4\n5. order.get(\"phone\") is None  ->  True\n6. order[\"phone\"]  ->  KeyError\n7. bool([])  ->  False\n\n(Python ran every line; the explanations are below.)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<ol><li><code>a</code> → <code>[1, 2, 3]</code>: <code>b = a</code> gives the same list a second name.</li><li><code>[1, 2] == [1, 2]</code> → <code>True</code>: <code>==</code> compares the content, also of lists and dicts.</li><li><code>7 / 2</code> → <code>3.5</code>: <code>/</code> always gives a float.</li><li><code>-7 // 2</code> → <code>-4</code>: <code>//</code> rounds down, not towards zero.</li><li><code>order.get(\"phone\") is None</code> → <code>True</code>: A missing key gives None with <code>get</code>.</li><li><code>order[\"phone\"]</code> → <code>KeyError</code>: Square brackets insist that the key exists.</li><li><code>bool([])</code> → <code>False</code>: An empty list is false in Python and true in JavaScript.</li></ol>",
+      "solutionExplanationHtmlVi": "<ol><li><code>a</code> → <code>[1, 2, 3]</code>: <code>b = a</code> chỉ đặt thêm một cái tên cho cùng một list.</li><li><code>[1, 2] == [1, 2]</code> → <code>True</code>: <code>==</code> so nội dung, kể cả với list và dict.</li><li><code>7 / 2</code> → <code>3.5</code>: <code>/</code> luôn cho số thực.</li><li><code>-7 // 2</code> → <code>-4</code>: <code>//</code> làm tròn xuống, không phải về 0.</li><li><code>order.get(\"phone\") is None</code> → <code>True</code>: Dùng <code>get</code> thì thiếu khoá cho None.</li><li><code>order[\"phone\"]</code> → <code>KeyError</code>: Dùng ngoặc vuông thì bắt buộc phải có khoá.</li><li><code>bool([])</code> → <code>False</code>: List rỗng là sai trong Python, còn trong JavaScript là đúng.</li></ol>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<pre><code class=\"language-python\">a = [1, 2]\nb = a\nb.append(3)\norder = {\"city\": \"HN\"}</code></pre>",
+            "cot": [
+              {
+                "ma": "g",
+                "ten": ">>>"
+              },
+              {
+                "ma": "r",
+                "ten": "Python",
+                "phanBietHoa": true
+              }
+            ],
+            "hang": [
+              {
+                "ma": "d1",
+                "o": {
+                  "g": "a"
+                }
+              },
+              {
+                "ma": "d2",
+                "o": {
+                  "g": "[1, 2] == [1, 2]"
+                }
+              },
+              {
+                "ma": "d3",
+                "o": {
+                  "g": "7 / 2"
+                }
+              },
+              {
+                "ma": "d4",
+                "o": {
+                  "g": "-7 // 2"
+                }
+              },
+              {
+                "ma": "d5",
+                "o": {
+                  "g": "order.get(\"phone\") is None"
+                }
+              },
+              {
+                "ma": "d6",
+                "o": {
+                  "g": "order[\"phone\"]"
+                }
+              },
+              {
+                "ma": "d7",
+                "o": {
+                  "g": "bool([])"
+                }
+              }
+            ],
+            "dapAn": {
+              "d1.r": [
+                "[1, 2, 3]",
+                "[1,2,3]"
+              ],
+              "d2.r": [
+                "True"
+              ],
+              "d3.r": [
+                "3.5"
+              ],
+              "d4.r": [
+                "-4"
+              ],
+              "d5.r": [
+                "True"
+              ],
+              "d6.r": [
+                "KeyError"
+              ],
+              "d7.r": [
+                "False"
+              ]
+            },
+            "giaiThich": "<div><ol><li><code>a</code> → <code>[1, 2, 3]</code>: <code>b = a</code> gives the same list a second name.</li><li><code>[1, 2] == [1, 2]</code> → <code>True</code>: <code>==</code> compares the content, also of lists and dicts.</li><li><code>7 / 2</code> → <code>3.5</code>: <code>/</code> always gives a float.</li><li><code>-7 // 2</code> → <code>-4</code>: <code>//</code> rounds down, not towards zero.</li><li><code>order.get(\"phone\") is None</code> → <code>True</code>: A missing key gives None with <code>get</code>.</li><li><code>order[\"phone\"]</code> → <code>KeyError</code>: Square brackets insist that the key exists.</li><li><code>bool([])</code> → <code>False</code>: An empty list is false in Python and true in JavaScript.</li></ol><p><i>VI</i></p><ol><li><code>a</code> → <code>[1, 2, 3]</code>: <code>b = a</code> chỉ đặt thêm một cái tên cho cùng một list.</li><li><code>[1, 2] == [1, 2]</code> → <code>True</code>: <code>==</code> so nội dung, kể cả với list và dict.</li><li><code>7 / 2</code> → <code>3.5</code>: <code>/</code> luôn cho số thực.</li><li><code>-7 // 2</code> → <code>-4</code>: <code>//</code> làm tròn xuống, không phải về 0.</li><li><code>order.get(\"phone\") is None</code> → <code>True</code>: Dùng <code>get</code> thì thiếu khoá cho None.</li><li><code>order[\"phone\"]</code> → <code>KeyError</code>: Dùng ngoặc vuông thì bắt buộc phải có khoá.</li><li><code>bool([])</code> → <code>False</code>: List rỗng là sai trong Python, còn trong JavaScript là đúng.</li></ol></div>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Writing <code>true</code> instead of <code>True</code>.|||Viết <code>true</code> thay vì <code>True</code>."
+        },
+        {
+          "loi": "Reading a missing key as if it gave <code>undefined</code>.|||Đọc khoá thiếu và tưởng sẽ được <code>undefined</code>."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Translate a JavaScript function",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "dict.get",
+        "sum",
+        "generator expression"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>This function comes from the old web shop. Write the same in Python.</p>\n<pre><code class=\"language-javascript\">function paidTotal(orders) {\n<p>  return orders</p>\n<p>    .filter((o) =&gt; o.paid)</p>\n<p>    .map((o) =&gt; o.amount * (o.count ?? 1))</p>\n<p>    .reduce((s, x) =&gt; s + x, 0);</p>\n<p>}&lt;/code&gt;&lt;/pre&gt;</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>paid_total(orders)</code> receives a list of dicts.</li>\n  <li><code>paid</code> may be missing: then the order is not paid.</li>\n  <li><code>count</code> may be missing: then it is 1. A count of 0 stays 0, exactly as with <code>??</code>.</li>\n  <li>No orders: the result is 0.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hàm này nằm trong cửa hàng web cũ. Hãy viết lại y như vậy bằng Python.</p>\n<pre><code class=\"language-javascript\">function paidTotal(orders) {\n<p>  return orders</p>\n<p>    .filter((o) =&gt; o.paid)</p>\n<p>    .map((o) =&gt; o.amount * (o.count ?? 1))</p>\n<p>    .reduce((s, x) =&gt; s + x, 0);</p>\n<p>}&lt;/code&gt;&lt;/pre&gt;</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>paid_total(orders)</code> nhận một list các dict.</li>\n  <li>Có thể thiếu <code>paid</code>: khi đó đơn chưa trả tiền.</li>\n  <li>Có thể thiếu <code>count</code>: khi đó là 1. Còn <code>count</code> bằng 0 thì vẫn là 0, đúng như <code>??</code>.</li>\n  <li>Không có đơn nào thì kết quả là 0.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "paid_total([{\"amount\": 50, \"paid\": True, \"count\": 2}, {\"amount\": 70, \"paid\": False}])",
+          "output": "100"
+        },
+        {
+          "input": "paid_total([{\"amount\": 50, \"paid\": True}, {\"amount\": 30, \"paid\": True}])",
+          "output": "80"
+        },
+        {
+          "input": "paid_total([{\"amount\": 50}, {\"amount\": 5, \"paid\": True}])",
+          "output": "5"
+        }
+      ],
+      "hintsJson": [
+        "<code>o.paid</code> on a missing field is <code>undefined</code> in JavaScript; in Python that is <code>o.get(\"paid\")</code>.|||<code>o.paid</code> khi thiếu trường là <code>undefined</code> trong JavaScript; trong Python đó là <code>o.get(\"paid\")</code>.",
+        "<code>sum(… for o in orders if …)</code> does filter, map and reduce at once.|||<code>sum(… for o in orders if …)</code> làm luôn cả filter, map và reduce."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def paid_total(orders):\n    return 0\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def paid_total(orders):\n    # filter + map + reduce become one readable line\n    return sum(o[\"amount\"] * o.get(\"count\", 1) for o in orders if o.get(\"paid\"))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><code>get</code> with a default corresponds to <code>??</code> only as long as the field is missing. If the value may be <code>None</code> as well, you have to check that separately.</p>",
+      "solutionExplanationHtmlVi": "<p><code>get</code> có mặc định chỉ tương ứng với <code>??</code> khi trường bị thiếu. Nếu giá trị còn có thể là <code>None</code> thì phải kiểm riêng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "paid_total([{\"amount\": 50, \"paid\": True, \"count\": 2}, {\"amount\": 70, \"paid\": False}])",
+            "goi": "paid_total([{\"amount\": 50, \"paid\": True, \"count\": 2}, {\"amount\": 70, \"paid\": False}])",
+            "mongDoi": "100"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "count is missing",
+              "vi": "Thiếu count"
+            },
+            "goi": "paid_total([{\"amount\": 50, \"paid\": True}, {\"amount\": 30, \"paid\": True}])",
+            "mongDoi": "80"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "paid is missing",
+              "vi": "Thiếu paid"
+            },
+            "goi": "paid_total([{\"amount\": 50}, {\"amount\": 5, \"paid\": True}])",
+            "mongDoi": "5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a count of 0",
+              "vi": "count bằng 0"
+            },
+            "goi": "paid_total([{\"amount\": 50, \"paid\": True, \"count\": 0}, {\"amount\": 1, \"paid\": True}])",
+            "an": true,
+            "mongDoi": "1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no orders",
+              "vi": "không có đơn nào"
+            },
+            "goi": "paid_total([])",
+            "an": true,
+            "mongDoi": "0"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>o[\"paid\"]</code>: KeyError as soon as the field is missing.|||<code>o[\"paid\"]</code>: thiếu trường là KeyError."
+        },
+        {
+          "loi": "<code>o.get(\"count\") or 1</code> turns a count of 0 into 1.|||<code>o.get(\"count\") or 1</code> biến số lượng 0 thành 1."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Do not change what you were given",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "copy",
+        "aliasing",
+        "list methods"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The dispatcher keeps the list of stops for the day. Your function plans a different order, and the original list must stay as it was.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>urgent_first(stops, urgent)</code> returns a <strong>new</strong> list: first the stop <code>urgent</code>, then all others in their old order.</li>\n  <li>If <code>urgent</code> is not in the list, the result is an equal copy, not the same object.</li>\n  <li>If <code>urgent</code> occurs several times, only the first one is moved.</li>\n  <li><code>stops</code> is unchanged after the call.</li>\n</ul>",
+      "problemHtmlVi": "<p>Người điều phối giữ danh sách điểm dừng trong ngày. Hàm của bạn xếp lại thứ tự khác, còn danh sách gốc phải giữ nguyên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>urgent_first(stops, urgent)</code> trả về một list <strong>mới</strong>: đầu tiên là điểm <code>urgent</code>, sau đó là các điểm khác theo thứ tự cũ.</li>\n  <li>Nếu <code>urgent</code> không có trong list thì trả về một bản chép giống hệt, không phải chính đối tượng đó.</li>\n  <li>Nếu <code>urgent</code> xuất hiện nhiều lần thì chỉ dời cái đầu tiên.</li>\n  <li>Sau lời gọi, <code>stops</code> không thay đổi.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "urgent_first([\"HN\", \"DN\", \"HCM\"], \"HCM\")",
+          "output": "['HCM', 'HN', 'DN']"
+        },
+        {
+          "input": "stops = [\"HN\", \"DN\"]\n(urgent_first(stops, \"DN\"), stops)",
+          "output": "(['DN', 'HN'], ['HN', 'DN'])"
+        },
+        {
+          "input": "urgent_first([\"HN\", \"DN\"], \"HP\")",
+          "output": "['HN', 'DN']"
+        }
+      ],
+      "hintsJson": [
+        "<code>stops[:]</code> or <code>stops.copy()</code> makes a new list.|||<code>stops[:]</code> hoặc <code>stops.copy()</code> tạo list mới.",
+        "<code>remove</code> raises an error when the value is missing; ask with <code>in</code> first.|||<code>remove</code> báo lỗi khi không có giá trị đó; hãy hỏi bằng <code>in</code> trước."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def urgent_first(stops, urgent):\n    stops.remove(urgent)\n    stops.insert(0, urgent)\n    return stops\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def urgent_first(stops, urgent):\n    result = stops[:]              # a copy: from here on nobody else is affected\n    if urgent in result:\n        result.remove(urgent)      # removes the first one only\n        result.insert(0, urgent)\n    return result\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A function that changes its argument surprises the caller, often much later and in another file. Copy first, then change the copy.</p>",
+      "solutionExplanationHtmlVi": "<p>Hàm sửa đối số sẽ làm nơi gọi bất ngờ, thường là mãi về sau và ở một tệp khác. Chép trước, rồi sửa trên bản chép.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "urgent_first([\"HN\", \"DN\", \"HCM\"], \"HCM\")",
+            "goi": "urgent_first([\"HN\", \"DN\", \"HCM\"], \"HCM\")",
+            "mongDoi": "['HCM', 'HN', 'DN']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the original list",
+              "vi": "list gốc"
+            },
+            "goi": "(urgent_first(stops, \"DN\"), stops)",
+            "truoc": "stops = [\"HN\", \"DN\"]",
+            "mongDoi": "(['DN', 'HN'], ['HN', 'DN'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "not in the list",
+              "vi": "không có trong list"
+            },
+            "goi": "urgent_first([\"HN\", \"DN\"], \"HP\")",
+            "mongDoi": "['HN', 'DN']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "twice in the list",
+              "vi": "có hai lần trong list"
+            },
+            "goi": "urgent_first([\"HN\", \"DN\", \"HP\", \"DN\"], \"DN\")",
+            "an": true,
+            "mongDoi": "['DN', 'HN', 'HP', 'DN']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a copy even when nothing changes",
+              "vi": "vẫn là bản chép khi không có gì đổi"
+            },
+            "goi": "(urgent_first(stops, \"HP\") is stops, stops)",
+            "truoc": "stops = [\"HN\"]",
+            "an": true,
+            "mongDoi": "(False, ['HN'])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>result = stops</code> is no copy, only a second name.|||<code>result = stops</code> không phải bản chép, chỉ là cái tên thứ hai."
+        },
+        {
+          "loi": "Filtering with <code>!=</code> loses all repeated stops.|||Lọc bằng <code>!=</code> thì mất luôn các điểm trùng."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

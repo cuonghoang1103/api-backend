@@ -5,7 +5,7 @@
  * Lần 1: 5/6 xanh — test 5 sai kỳ vọng (lịch huỷ ngay thì cả email duyệt cũng không đi — processor đúng); thử phá: bỏ khoá idempotency ⇒ test 3 đỏ.
  * Chạy: lab/c9/o9.sh 94-dat vitest.lab94.config.ts. Ghép: gen.mjs rồi ghep.sh 94 nst-9-4-lab.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -30,14 +30,14 @@ export class ThongBaoProcessor extends WorkerHost {
 }`;
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-9-1-bullmq', title: 'NestJS 9.1 — Hàng đợi với @nestjs/bullmq', sub: 'Bốn cách một lần duyệt thành hai email — lab này biến chúng thành test.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-8-3-e2e', title: 'NestJS 8.3 — Test e2e với DB thật', sub: 'Dọn dữ liệu giữa test, cấu hình giống production.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-13-5-worker-chet-va-van-hanh', title: 'Node.js 13.5 — Khi worker chết', sub: 'SIGKILL giữa job, job treo, deploy — đo bằng BullMQ trần.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-9-1-bullmq', title: 'NestJS 9.1 — Queues with @nestjs/bullmq: producers, processors, retries and idempotency|||NestJS 9.1 — Hàng đợi với @nestjs/bullmq', sub: 'Four ways one approval becomes two emails; this lab turns them into tests.|||Bốn cách một lần duyệt thành hai email — lab này biến chúng thành test.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-8-3-e2e', title: 'NestJS 8.3 — E2E tests: supertest, the same global setup as main.ts, a real PostgreSQL|||NestJS 8.3 — Test e2e với DB thật', sub: 'Cleaning data between tests, with production-like configuration.|||Dọn dữ liệu giữa test, cấu hình giống production.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-13-5-worker-chet-va-van-hanh', title: 'Node.js 13.5 — When the worker dies: stalled jobs, deploys and cleanup|||Node.js 13.5 — Khi worker chết', sub: 'SIGKILL in the middle of a job, stalled jobs, deploys: measured with plain BullMQ.|||SIGKILL giữa job, job treo, deploy — đo bằng BullMQ trần.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'BullMQ docs — Stalled jobs', 'lockDuration, stalledInterval, maxStalledCount: khi nào một job bị coi là treo.', 'https://docs.bullmq.io/guide/jobs/stalled'),
-  nguon('📘', 'Stripe docs — Idempotent requests', 'Khoá idempotency: cùng khoá ⇒ cùng kết quả, không làm lại tác dụng phụ.', 'https://docs.stripe.com/api/idempotent_requests'),
+  nguon('📘', 'BullMQ docs — Stalled jobs', 'lockDuration, stalledInterval, maxStalledCount: when a job counts as stalled.|||lockDuration, stalledInterval, maxStalledCount: khi nào một job bị coi là treo.', 'https://docs.bullmq.io/guide/jobs/stalled'),
+  nguon('📘', 'Stripe docs — Idempotent requests', 'Idempotency keys: same key ⇒ same result, side effects not repeated.|||Khoá idempotency: cùng khoá ⇒ cùng kết quả, không làm lại tác dụng phụ.', 'https://docs.stripe.com/api/idempotent_requests'),
 ].join('\n');
 const MA_PROC = "// thong-bao.processor.ts — LỜI GIẢI lab 9.4: email \"đã duyệt\" và email nhắc trước giờ vào lab\nimport { Inject, Logger } from '@nestjs/common';\nimport { OnWorkerEvent, Processor, WorkerHost } from '@nestjs/bullmq';\nimport type { Job } from 'bullmq';\nimport type pg from 'pg';\nimport { HopThu } from '../b91/hop-thu.js';\nimport { PG } from './db.js';\n\nexport type ThongBaoJob = { bookingId: number };\n\n@Processor('thong-bao', { concurrency: 5, lockDuration: 3000, stalledInterval: 1000 })\nexport class ThongBaoProcessor extends WorkerHost {\n  private log = new Logger('ThongBao');\n  constructor(@Inject(PG) private readonly db: pg.Pool, private readonly hopThu: HopThu) { super(); }\n\n  async process(job: Job<ThongBaoJob>) {\n    const { bookingId } = job.data;\n    // 1. Đọc trạng thái LÚC CHẠY, không tin dữ liệu lúc xếp hàng (lịch có thể đã bị huỷ)\n    const { rows: [b] } = await this.db.query('SELECT status, email FROM lab_bookings WHERE id = $1', [bookingId]);\n    if (!b || b.status !== 'APPROVED') return `bỏ qua: lịch đang ${b?.status ?? 'không tồn tại'}`;\n    // 2. Đã ghi nhận gửi rồi ⇒ không gửi lại (job chạy lần 2 sau khi lần 1 xong trọn)\n    const { rowCount } = await this.db.query('SELECT 1 FROM lab_email_log WHERE booking_id = $1 AND kind = $2', [bookingId, job.name]);\n    if (rowCount) return 'bỏ qua: đã gửi trước đó';\n    // 3. Gửi kèm khoá idempotency ⇒ chết giữa bước 3 và 4 thì lần chạy lại bị nhà cung cấp chặn trùng\n    const tieuDe = job.name === 'duyet' ? `Lịch #${bookingId} đã được duyệt` : `Nhắc: lịch #${bookingId} sắp bắt đầu`;\n    const kq = await this.hopThu.gui(b.email, tieuDe, `${job.name}:${bookingId}`);\n    await new Promise((ok) => setTimeout(ok, Number(process.env.SAU_GUI_MS ?? 0)));   // khe chết thử nghiệm\n    // 4. Ghi nhận; ràng buộc UNIQUE chặn hai worker cùng ghi\n    await this.db.query('INSERT INTO lab_email_log(booking_id, kind) VALUES ($1, $2) ON CONFLICT DO NOTHING', [bookingId, job.name]);\n    this.log.log(`job ${job.id} (lần chạy ${job.attemptsStarted}): ${kq}`);\n    return kq;\n  }\n\n  @OnWorkerEvent('failed')\n  onFailed(job: Job, err: Error) { this.log.warn(`job ${job.id} hỏng lần ${job.attemptsMade}/${job.opts.attempts}: ${err.message}`); }\n}";
 const MA_CTRL = "import { Controller, Delete, HttpCode, Inject, NotFoundException, Param, ParseIntPipe, Patch } from '@nestjs/common';\nimport { InjectQueue } from '@nestjs/bullmq';\nimport type { Queue } from 'bullmq';\nimport type pg from 'pg';\nimport { PG } from './db.js';\nimport type { ThongBaoJob } from './thong-bao.processor.js';\n\nconst NHAC_TRUOC_MS = Number(process.env.NHAC_TRUOC_MS ?? 30 * 60_000);   // nhắc trước 30 phút\n\n@Controller('bookings')\nexport class BookingsController {\n  constructor(@Inject(PG) private readonly db: pg.Pool, @InjectQueue('thong-bao') private readonly q: Queue<ThongBaoJob>) {}\n\n  @Patch(':id/approve')\n  async approve(@Param('id', ParseIntPipe) id: number) {\n    const { rows: [b] } = await this.db.query(\n      `UPDATE lab_bookings SET status = 'APPROVED' WHERE id = $1 AND status IN ('PENDING', 'APPROVED') RETURNING start_at`, [id]);\n    if (!b) throw new NotFoundException();\n    // Sau khi UPDATE đã commit (câu lệnh đơn tự commit) mới xếp hàng — không bao giờ ngược lại\n    await this.q.add('duyet', { bookingId: id }, { jobId: `duyet-${id}` });\n    const delay = new Date(b.start_at).getTime() - NHAC_TRUOC_MS - Date.now();\n    if (delay > 0) await this.q.add('nhac', { bookingId: id }, { jobId: `nhac-${id}`, delay });\n    return { id, status: 'APPROVED', nhacSauMs: Math.max(delay, 0) };\n  }\n\n  @Delete(':id') @HttpCode(200)\n  async cancel(@Param('id', ParseIntPipe) id: number) {\n    await this.db.query(`UPDATE lab_bookings SET status = 'CANCELLED' WHERE id = $1`, [id]);\n    const daGo = await this.q.remove(`nhac-${id}`);     // 1 = gỡ được; 0 = đã chạy/đang chạy ⇒ processor tự bỏ qua ở bước 1\n    return { id, status: 'CANCELLED', goNhac: daGo };\n  }\n}";
@@ -137,8 +137,8 @@ npm i @nestjs/bullmq bullmq pg ioredis</code></pre>
 <li>A red first run can mean a wrong test; decide from the requirement, then write the reason next to the expectation.</li>
 <li>Break the code on purpose to prove each test catches what it claims — and clean <code>dist</code> between breaks.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -220,8 +220,8 @@ npm i @nestjs/bullmq bullmq pg ioredis</code></pre>
 <li>Lần đầu đỏ có thể là test sai; quyết theo yêu cầu, rồi ghi lý do ngay cạnh kỳ vọng.</li>
 <li>Cố tình phá mã để chứng minh từng test bắt đúng thứ nó tuyên bố — và dọn <code>dist</code> giữa các lần phá.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

@@ -294,7 +294,7 @@ Nay    Nền kinh tế lớn thứ 10-13 thế giới; thành viên G20;
   ]]);
 
 const c4q = quiz('kos301-quiz-4', 'Quiz 4 — Kinh tế Hàn Quốc|||Quiz 4 — Kinh tế Hàn Quốc', [
-  { id: 'q1', question: '"Kỳ tích sông Hàn" (한강의 기적) chỉ điều gì?', options: ['Việc xây cầu qua sông Hàn', 'Sự công nghiệp hoá &amp; tăng trưởng kinh tế thần tốc từ thập niên 1960-1990', 'Khủng hoảng tài chính 1997', 'Làn sóng Hallyu'], correctIndex: 1, explanation: '"Kỳ tích sông Hàn" là tên gọi cho quá trình Hàn Quốc chuyển từ nước nghèo thành nền kinh tế công nghiệp hiện đại, bắt đầu dưới thời Park Chung-hee.' },
+  { id: 'q1', question: '"Kỳ tích sông Hàn" (한강의 기적) chỉ điều gì?', options: ['Việc xây cầu qua sông Hàn', 'Sự công nghiệp hoá & tăng trưởng kinh tế thần tốc từ thập niên 1960-1990', 'Khủng hoảng tài chính 1997', 'Làn sóng Hallyu'], correctIndex: 1, explanation: '"Kỳ tích sông Hàn" là tên gọi cho quá trình Hàn Quốc chuyển từ nước nghèo thành nền kinh tế công nghiệp hiện đại, bắt đầu dưới thời Park Chung-hee.' },
   { id: 'q2', question: 'Chaebol (재벌) là gì?', options: ['Cơ quan chính phủ quản lý xuất khẩu', 'Tập đoàn kinh doanh lớn do gia đình kiểm soát, đa ngành', 'Một loại thuế thu nhập', 'Tên gọi khác của Quốc hội'], correctIndex: 1, explanation: 'Chaebol là tập đoàn gia đình đa ngành như Samsung, Hyundai, LG, SK — trụ cột của nền kinh tế xuất khẩu Hàn Quốc.' },
   { id: 'q3', question: 'Sự kiện 1997 buộc Hàn Quốc phải nhận cứu trợ từ IMF được gọi là?', options: ['한강의 기적 (Kỳ tích sông Hàn)', '외환위기 (Khủng hoảng ngoại hối)', '저출산 (Tỷ lệ sinh thấp)', '한류 (Làn sóng Hallyu)'], correctIndex: 1, explanation: '외환위기 (oehwan wigi) là tên Hàn Quốc gọi Khủng hoảng tài chính châu Á 1997, dẫn tới gói cứu trợ và tái cơ cấu của IMF.' },
 ]);
@@ -443,15 +443,15 @@ export default {
     requirements: 'Không yêu cầu biết tiếng Hàn trước; phù hợp cho sinh viên năm nhất ngành Ngôn ngữ Hàn. Nên tra thêm trên FLM (flm.fpt.edu.vn) để đối chiếu đề cương chi tiết của trường.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Trích dẫn giáo trình 한국의 이해, Korea: A Religious History; nguồn chính thức KOCIS/Korea.net/Korea Tourism.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: '8 chương, cách đọc thuật ngữ Hàn (Hangeul + romaja).', lessons: [intro] },
-    { title: 'Chương 1 — Địa lý, lãnh thổ & khí hậu|||Chapter 1 — Geography & climate', description: 'Bán đảo, DMZ, 17 đơn vị hành chính, núi Halla/Baekdu, khí hậu.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Lịch sử Hàn Quốc|||Chapter 2 — History of Korea', description: 'Gojoseon, Tam Quốc, Goryeo, Joseon & Hangeul, Nhật thuộc, chia cắt.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Chính trị & thể chế|||Chapter 3 — Politics & institutions', description: 'Tổng thống chế, Quốc hội, Toà án Hiến pháp, phong trào dân chủ.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Kinh tế & kỳ tích sông Hàn|||Chapter 4 — Economy & Han River miracle', description: 'Kế hoạch 5 năm, chaebol, khủng hoảng 1997.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Xã hội, giáo dục & dân số|||Chapter 5 — Society, education & population', description: 'Suneung, hagwon, tỷ suất sinh thấp, nghĩa vụ quân sự.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Văn hoá truyền thống & lễ tết|||Chapter 6 — Traditional culture & festivals', description: 'Hanbok, Seollal, Chuseok, hanok, kimchi.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Hallyu, K-pop & văn hoá đại chúng|||Chapter 7 — Hallyu, K-pop & pop culture', description: 'K-drama, K-pop, Parasite, quyền lực mềm.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Quan hệ quốc tế & Hàn-Việt|||Chapter 8 — International relations & Korea-Vietnam', description: 'Quan hệ Hàn-Việt, liên minh Hàn-Mỹ, quan hệ liên Triều.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Trích dẫn giáo trình 한국의 이해, Korea: A Religious History; nguồn chính thức KOCIS/Korea.net/Korea Tourism.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: '8 chương, cách đọc thuật ngữ Hàn (Hangeul + romaja).', lessons: [intro] },
+    { title: 'Chapter 1 — Geography & climate|||Chương 1 — Địa lý, lãnh thổ & khí hậu', description: 'Bán đảo, DMZ, 17 đơn vị hành chính, núi Halla/Baekdu, khí hậu.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — History of Korea|||Chương 2 — Lịch sử Hàn Quốc', description: 'Gojoseon, Tam Quốc, Goryeo, Joseon & Hangeul, Nhật thuộc, chia cắt.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Politics & institutions|||Chương 3 — Chính trị & thể chế', description: 'Tổng thống chế, Quốc hội, Toà án Hiến pháp, phong trào dân chủ.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Economy & Han River miracle|||Chương 4 — Kinh tế & kỳ tích sông Hàn', description: 'Kế hoạch 5 năm, chaebol, khủng hoảng 1997.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Society, education & population|||Chương 5 — Xã hội, giáo dục & dân số', description: 'Suneung, hagwon, tỷ suất sinh thấp, nghĩa vụ quân sự.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Traditional culture & festivals|||Chương 6 — Văn hoá truyền thống & lễ tết', description: 'Hanbok, Seollal, Chuseok, hanok, kimchi.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Hallyu, K-pop & pop culture|||Chương 7 — Hallyu, K-pop & văn hoá đại chúng', description: 'K-drama, K-pop, Parasite, quyền lực mềm.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — International relations & Korea-Vietnam|||Chương 8 — Quan hệ quốc tế & Hàn-Việt', description: 'Quan hệ Hàn-Việt, liên minh Hàn-Mỹ, quan hệ liên Triều.', lessons: [c8, c8q] },
   ],
 };

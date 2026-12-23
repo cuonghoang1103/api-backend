@@ -225,7 +225,8 @@ export function sqlLint(source: string): { ok: boolean; kind: 'sql'; errors: Arr
 
 function checkSource(format: DiagramFormat, source: string): string {
   if (format === 'SQL') {
-    const s = String(source ?? '').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').replace(/\s+$/, '\n');
+    const tho = String(source ?? '').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n'); const gon = tho.trimEnd();
+    const s = gon.length === tho.length ? tho : `${gon}\n`;
     if (!s.trim()) throw new BadRequestError('The database design is empty', 'WORK_DIAGRAM_BAD_SOURCE');
     if (s.length > MAX_SOURCE) throw new BadRequestError(`The SQL is too long (max ${MAX_SOURCE} characters)`, 'WORK_DIAGRAM_BAD_SOURCE');
     return s;
@@ -782,7 +783,7 @@ async function buildFor(userId: number, projectId: number, ctx: DiagramCtx, inpu
       }
       const wf = await defaultWorkflow(projectId);
       const st = stateFromWorkflow(wf);
-      const lines = st.mermaid.replace('stateDiagram-v2', 'flowchart LR').replace(/^\s*direction LR\n?/m, '').split('\n')
+      const lines = st.mermaid.replace('stateDiagram-v2', 'flowchart LR').replace(/^[^\S\n]*direction LR\n?/m, '').split('\n')
         .map((l) => l.replace(/^\s*state "([^"]+)" as (\S+)$/, '  $2["$1"]').replace(/^\s*\[\*\] --> (\S+)$/, '  START(( )) --> $1').replace(/^\s*(\S+) --> \[\*\]$/, '  $1 --> FINISH(((End)))').replace(/^\s*(\S+) --> (\S+) : (.+)$/, '  $1 -->|"$3"| $2'));
       return plain({ ...st, type: 'ACTIVITY', title: `Workflow activity — ${wf.name}`, mermaid: lines.join('\n'), structural: [/^(START|FINISH)$/] });
     }

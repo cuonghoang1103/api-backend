@@ -128,11 +128,11 @@ export default {
 <li><strong>Spaces are characters too</strong> — indices 2, 7 and 10 in the table hold the blank character (ASCII 32). Beginners often forget this and count "My name is Arnold" as 14. It is 17.</li>
 <li><strong>So the n+1 rule applied here</strong> — 17 useful characters need <code>char name[18]</code> at minimum. The slide declares 31, which is fine: an array may be longer than the string inside it, never shorter.</li>
 </ul>
-<p class="nhan">Đo thật — the exact bytes of <code>char name[31] = "My name is Arnold";</code>:</p>
+<p class="nhan">Measured — the exact bytes of <code>char name[31] = "My name is Arnold";</code>:</p>
 <table>
-<tr><th>Chỉ số</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th></tr>
-<tr><th>Ký tự</th><td>M</td><td>y</td><td>(dấu cách)</td><td>n</td><td>a</td><td>m</td><td>e</td><td>(dấu cách)</td><td>i</td><td>s</td><td>(dấu cách)</td><td>A</td><td>r</td><td>n</td><td>o</td><td>l</td><td>d</td><td><strong>\\0</strong></td><td>?</td></tr>
-<tr><th>Mã ASCII</th><td>77</td><td>121</td><td>32</td><td>110</td><td>97</td><td>109</td><td>101</td><td>32</td><td>105</td><td>115</td><td>32</td><td>65</td><td>114</td><td>110</td><td>111</td><td>108</td><td>100</td><td><strong>0</strong></td><td>0</td></tr>
+<tr><th>Index</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th></tr>
+<tr><th>Character</th><td>M</td><td>y</td><td>(space)</td><td>n</td><td>a</td><td>m</td><td>e</td><td>(space)</td><td>i</td><td>s</td><td>(space)</td><td>A</td><td>r</td><td>n</td><td>o</td><td>l</td><td>d</td><td><strong>\\0</strong></td><td>?</td></tr>
+<tr><th>ASCII code</th><td>77</td><td>121</td><td>32</td><td>110</td><td>97</td><td>109</td><td>101</td><td>32</td><td>105</td><td>115</td><td>32</td><td>65</td><td>114</td><td>110</td><td>111</td><td>108</td><td>100</td><td><strong>0</strong></td><td>0</td></tr>
 </table>
 <pre><code class="language-c">#include &lt;stdio.h&gt;
 #include &lt;string.h&gt;
@@ -427,12 +427,12 @@ int main() {
 <li><strong>The consequence for <code>strlen</code></strong> — it counts characters before the first 0, so both strings have length 3 even though the arrays are 15. There is no stored length anywhere; it is recomputed by walking, every single call.</li>
 <li><strong>Link back to Slot 02–04</strong> — <code>char</code> has always been an integer type in C. <code>printf("%c", 65)</code> prints <code>A</code> and <code>printf("%d", 'A')</code> prints <code>65</code>; same byte, two ways of looking at it.</li>
 </ul>
-<p class="nhan">Đo thật — the 15 bytes of each array:</p>
+<p class="nhan">Measured — the 15 bytes of each array:</p>
 <table>
-<tr><th>Chỉ số</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>…</th><th>14</th></tr>
-<tr><th><code>s1</code> — ký tự</th><td>A</td><td>B</td><td>C</td><td><strong>\\0</strong></td><td>\\0</td><td>…</td><td>\\0</td></tr>
+<tr><th>Index</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>…</th><th>14</th></tr>
+<tr><th><code>s1</code> — character</th><td>A</td><td>B</td><td>C</td><td><strong>\\0</strong></td><td>\\0</td><td>…</td><td>\\0</td></tr>
 <tr><th><code>s1</code> — mã ASCII</th><td>65</td><td>66</td><td>67</td><td><strong>0</strong></td><td>0</td><td>…</td><td>0</td></tr>
-<tr><th><code>s2</code> — ký tự</th><td>a</td><td>b</td><td>c</td><td><strong>\\0</strong></td><td>\\0</td><td>…</td><td>\\0</td></tr>
+<tr><th><code>s2</code> — character</th><td>a</td><td>b</td><td>c</td><td><strong>\\0</strong></td><td>\\0</td><td>…</td><td>\\0</td></tr>
 <tr><th><code>s2</code> — mã ASCII</th><td>97</td><td>98</td><td>99</td><td><strong>0</strong></td><td>0</td><td>…</td><td>0</td></tr>
 </table>
 <pre><code class="language-c">#include &lt;stdio.h&gt;
@@ -539,13 +539,13 @@ int main(void)
 <li><strong>Read the console carefully</strong> — lines 1 and 3 start with leading blanks, lines 2 and 4 do not; lines 3 and 4 show <code>My name is</code>, the first 10 characters of <code>My name is Arnold</code> (the 10th character is the space before "Arnold", so the visible text ends at "is").</li>
 <li><strong>Same syntax as every other specifier</strong> — you already used <code>%5d</code> and <code>%8.2f</code> in Slot 02–04. Width and precision work the same way for <code>%s</code>; only the <em>meaning</em> of precision changes (decimal places for <code>%f</code>, maximum characters for <code>%s</code>).</li>
 </ul>
-<p class="nhan">Đo thật — pipes <code>|</code> added so you can count the columns:</p>
+<p class="nhan">Measured — pipes <code>|</code> added so you can count the columns:</p>
 <table>
-<tr><th>Lệnh</th><th>Kết quả (giữa hai dấu <code>|</code>)</th><th>Số cột</th></tr>
+<tr><th>Lệnh</th><th>Result (between two <code>|</code>)</th><th>Columns</th></tr>
 <tr><td><code>printf("|%s|", name)</code></td><td><code>|My name is Arnold|</code></td><td>17</td></tr>
-<tr><td><code>printf("|%20s|", name)</code></td><td><code>|&nbsp;&nbsp;&nbsp;My name is Arnold|</code></td><td>20 (3 dấu cách trái)</td></tr>
-<tr><td><code>printf("|%-20s|", name)</code></td><td><code>|My name is Arnold&nbsp;&nbsp;&nbsp;|</code></td><td>20 (3 dấu cách phải)</td></tr>
-<tr><td><code>printf("|%20.10s|", name)</code></td><td><code>|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;My name is|</code></td><td>20 (10 dấu cách + 10 ký tự)</td></tr>
+<tr><td><code>printf("|%20s|", name)</code></td><td><code>|&nbsp;&nbsp;&nbsp;My name is Arnold|</code></td><td>20 (3 spaces on the left)</td></tr>
+<tr><td><code>printf("|%-20s|", name)</code></td><td><code>|My name is Arnold&nbsp;&nbsp;&nbsp;|</code></td><td>20 (3 spaces on the right)</td></tr>
+<tr><td><code>printf("|%20.10s|", name)</code></td><td><code>|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;My name is|</code></td><td>20 (10 spaces + 10 characters)</td></tr>
 <tr><td><code>printf("|%-20.10s|", name)</code></td><td><code>|My name is&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|</code></td><td>20</td></tr>
 </table>
 <pre><code class="language-c">#include &lt;stdio.h&gt;
@@ -644,10 +644,10 @@ int main(void)
 <li><strong>What the example does</strong> — <code>char str[21];</code> then <code>scanf("%s", str);</code>, then prints the address and the text. Typing <code>Hello</code> makes it print <code>Address of str: 6684160</code> and <code>str = Hello</code>.</li>
 <li><strong>The declaration is <code>char str[21]</code>, and the format is bare <code>%s</code></strong> — those two facts together are the bug this whole section will spend slides 16 and 19 fixing. The array can hold 20 characters; the format promises nothing.</li>
 </ul>
-<p class="nhan">Đo thật — typing <code>Hello</code> then Enter:</p>
+<p class="nhan">Measured — typing <code>Hello</code> then Enter:</p>
 <table>
-<tr><th>Gõ vào</th><th>Biến <code>str</code> nhận</th><th>Còn lại trong bộ đệm</th></tr>
-<tr><td><code>Hello⏎</code></td><td><code>Hello</code> (5 ký tự + <code>\\0</code> ở ô 5)</td><td><code>\\n</code></td></tr>
+<tr><th>Typed</th><th>Biến <code>str</code> receives</th><th>Left in the buffer</th></tr>
+<tr><td><code>Hello⏎</code></td><td><code>Hello</code> (5 characters + <code>\\0</code> in cell 5)</td><td><code>\\n</code></td></tr>
 </table>
 <pre><code class="language-c">#include &lt;stdio.h&gt;
 
@@ -699,12 +699,12 @@ int main(void)
 <li><strong>Step 4 is the one that causes "my program skipped the input"</strong> — a later <code>scanf("%c")</code> or <code>%[^\\n]</code> immediately finds that leftover whitespace and returns with nothing. The input did not disappear; it was never cleared.</li>
 <li><strong>A useful extra <code>%s</code> does silently</strong> — it skips leading whitespace before it starts. So pressing Enter a few times before typing does not break it; the leftovers only hurt the <em>next</em> specifier.</li>
 </ul>
-<p class="nhan">Đo thật — one <code>scanf("%s", name)</code>, three different inputs:</p>
+<p class="nhan">Measured — one <code>scanf("%s", name)</code>, three different inputs:</p>
 <table>
-<tr><th>Gõ gì</th><th>Biến nhận gì</th><th>Còn gì trong bộ đệm</th></tr>
+<tr><th>Typed</th><th>What the variable gets</th><th>Left in the buffer</th></tr>
 <tr><td><code>Hello⏎</code></td><td><code>Hello</code></td><td><code>\\n</code></td></tr>
 <tr><td><code>My name is Arnold⏎</code></td><td><code>My</code></td><td><code>&nbsp;name is Arnold\\n</code></td></tr>
-<tr><td><code>&nbsp;&nbsp;&nbsp;FPT⏎</code></td><td><code>FPT</code></td><td><code>\\n</code> (3 dấu cách đầu bị bỏ qua)</td></tr>
+<tr><td><code>&nbsp;&nbsp;&nbsp;FPT⏎</code></td><td><code>FPT</code></td><td><code>\\n</code> (the 3 leading spaces are skipped)</td></tr>
 </table>
 <pre><code class="language-c">#include &lt;stdio.h&gt;
 #include &lt;string.h&gt;
@@ -764,15 +764,15 @@ int main(void) {
 <li><strong>"The characters ' name is Arnold' remain in the input buffer"</strong> — including the leading space. That is 15 characters plus the newline still queued up, and the program never looks at them.</li>
 <li><strong>This is the single most common beginner bug in the chapter</strong> — "I asked for a full name and only got the first word". <code>%s</code> is not broken; it is doing exactly what it is defined to do. The fix is slide 17's <code>%[^\\n]</code>, or <code>fgets</code>.</li>
 </ul>
-<p class="nhan">Đo thật — the exact bytes of <code>name</code> after <code>scanf("%s", name)</code> on input <code>My name is Arnold</code>:</p>
+<p class="nhan">Measured — the exact bytes of <code>name</code> after <code>scanf("%s", name)</code> on input <code>My name is Arnold</code>:</p>
 <table>
-<tr><th>Chỉ số</th><th>0</th><th>1</th><th>2</th><th>3 … 31</th></tr>
-<tr><th>Ký tự</th><td>M</td><td>y</td><td><strong>\\0</strong></td><td>(rác, không được đọc)</td></tr>
-<tr><th>Mã ASCII</th><td>77</td><td>121</td><td><strong>0</strong></td><td>?</td></tr>
+<tr><th>Index</th><th>0</th><th>1</th><th>2</th><th>3 … 31</th></tr>
+<tr><th>Character</th><td>M</td><td>y</td><td><strong>\\0</strong></td><td>(garbage, must not be read)</td></tr>
+<tr><th>ASCII code</th><td>77</td><td>121</td><td><strong>0</strong></td><td>?</td></tr>
 </table>
 <table>
-<tr><th>Gõ gì</th><th>Biến nhận gì</th><th>Còn gì trong bộ đệm</th></tr>
-<tr><td><code>My name is Arnold⏎</code></td><td><code>My</code> — <code>strlen</code> = 2</td><td><code>&nbsp;name is Arnold\\n</code> (16 ký tự)</td></tr>
+<tr><th>Typed</th><th>What the variable gets</th><th>Left in the buffer</th></tr>
+<tr><td><code>My name is Arnold⏎</code></td><td><code>My</code> — <code>strlen</code> = 2</td><td><code>&nbsp;name is Arnold\\n</code> (16 characters)</td></tr>
 </table>
 <pre><code class="language-c">#include &lt;stdio.h&gt;
 
@@ -824,12 +824,12 @@ int main(void)
 <li><strong>The width is a maximum, not a minimum</strong> — typing <code>FPT</code> under <code>%10s</code> still stores just <code>FPT</code>. It never pads. This is the mirror image of <code>printf</code>, where the width <em>is</em> a minimum and pads — a symmetry worth noticing so you do not mix them up.</li>
 <li><strong>Whitespace still wins over the width</strong> — <code>%10s</code> stops at a blank even if it has only taken 3 characters. Both rules apply; whichever fires first wins.</li>
 </ul>
-<p class="nhan">Đo thật — <code>char name[31]; scanf("%10s", name);</code>:</p>
+<p class="nhan">Measured — <code>char name[31]; scanf("%10s", name);</code>:</p>
 <table>
-<tr><th>Gõ gì</th><th>Biến nhận gì</th><th>Còn gì trong bộ đệm</th></tr>
-<tr><td><code>Schwartzenegger⏎</code></td><td><code>Schwartzen</code> (10 ký tự)</td><td><code>egger\\n</code></td></tr>
-<tr><td><code>FPT⏎</code></td><td><code>FPT</code> (3 ký tự, không đệm)</td><td><code>\\n</code></td></tr>
-<tr><td><code>My name is Arnold⏎</code></td><td><code>My</code> (dấu cách thắng độ rộng)</td><td><code>&nbsp;name is Arnold\\n</code></td></tr>
+<tr><th>Typed</th><th>What the variable gets</th><th>Left in the buffer</th></tr>
+<tr><td><code>Schwartzenegger⏎</code></td><td><code>Schwartzen</code> (10 characters)</td><td><code>egger\\n</code></td></tr>
+<tr><td><code>FPT⏎</code></td><td><code>FPT</code> (3 characters, no padding)</td><td><code>\\n</code></td></tr>
+<tr><td><code>My name is Arnold⏎</code></td><td><code>My</code> (the space wins over the width)</td><td><code>&nbsp;name is Arnold\\n</code></td></tr>
 </table>
 <pre><code class="language-c">#include &lt;stdio.h&gt;
 #include &lt;string.h&gt;
@@ -846,7 +846,7 @@ int main(void)
     printf("]\\n");
     return 0;
 }</code></pre>
-<p class="dap-an">✅ Đáp án — run with <code>Schwartzenegger</code>: <code>name=[Schwartzen] len=10</code>, matching the slide's console and its memory table exactly. <strong>But the leftover buffer measured <code>[egger^]</code>, not what the slide says.</strong> The slide's last line — <em>"The characters ' name is Arnold' remain in the input buffer"</em> — is copied verbatim from slide 15 and does not belong to this example: nobody typed "My name is Arnold" here. What actually remains is <code>egger</code> plus the newline. The slide is wrong on that one line; everything else on it is correct.</p>
+<p class="dap-an">✅ Answer — run with <code>Schwartzenegger</code>: <code>name=[Schwartzen] len=10</code>, matching the slide's console and its memory table exactly. <strong>But the leftover buffer measured <code>[egger^]</code>, not what the slide says.</strong> The slide's last line — <em>"The characters ' name is Arnold' remain in the input buffer"</em> — is copied verbatim from slide 15 and does not belong to this example: nobody typed "My name is Arnold" here. What actually remains is <code>egger</code> plus the newline. The slide is wrong on that one line; everything else on it is correct.</p>
 <p class="pitfall">⚠️ Note also that the slide's memory table writes the terminator as <code>/0</code> (forward slash) instead of <code>\\0</code> (backslash). That is a typo in the drawing, not a second kind of terminator — in C source the null character is always <code>'\\0'</code> with a backslash.</p>`,
         `<p class="y-chinh">🎯 Vẫn chương trình ấy, đổi một chỗ: <code>scanf("%10s", name)</code>. Con số <strong>10</strong> là trần cứng cho số ký tự mà <code>%s</code> chịu nhận — đây là hàng phòng thủ thật đầu tiên chống tràn bộ đệm trong cả bộ slide.</p>
 <ul>
@@ -891,12 +891,12 @@ int main(void)
 <li><strong>Two ways to clean the buffer</strong> — <code>while (getchar() != '\\n');</code> (simple, but loops forever on end-of-file), or put a space and a <code>%*c</code> in the next format. A third and cleaner option is not to use <code>scanf</code> for lines at all: <code>fgets</code> consumes the newline as part of the read.</li>
 <li><strong><code>%[^\\n]</code> does <em>not</em> skip leading whitespace</strong>, unlike <code>%s</code>. This is the reason the leftover newline hits it so hard: <code>%s</code> would have jumped over it silently.</li>
 </ul>
-<p class="nhan">Đo thật — two reads in a row, with and without cleaning the buffer:</p>
+<p class="nhan">Measured — two reads in a row, with and without cleaning the buffer:</p>
 <table>
-<tr><th>Chương trình</th><th>Gõ gì</th><th>Biến nhận gì</th><th>Còn gì trong bộ đệm</th></tr>
-<tr><td>một lần <code>%[^\\n]</code></td><td><code>My name is Arnold⏎</code></td><td><code>My name is Arnold</code> (17)</td><td><code>\\n</code></td></tr>
-<tr><td>hai lần <code>%[^\\n]</code>, KHÔNG dọn</td><td><code>dong mot⏎dong hai⏎</code></td><td>a = <code>dong mot</code>; b = <strong>không đổi</strong>, scanf trả về <strong>0</strong></td><td><code>\\ndong hai\\n</code></td></tr>
-<tr><td>hai lần, CÓ <code>while (getchar() != '\\n');</code></td><td><code>dong mot⏎dong hai⏎</code></td><td>a = <code>dong mot</code>; b = <code>dong hai</code></td><td><code>\\n</code></td></tr>
+<tr><th>Program</th><th>Typed</th><th>What the variable gets</th><th>Left in the buffer</th></tr>
+<tr><td>once <code>%[^\\n]</code></td><td><code>My name is Arnold⏎</code></td><td><code>My name is Arnold</code> (17)</td><td><code>\\n</code></td></tr>
+<tr><td>twice <code>%[^\\n]</code>, buffer NOT cleared</td><td><code>dong mot⏎dong hai⏎</code></td><td>a = <code>dong mot</code>; b = <strong>unchanged</strong>, scanf returns <strong>0</strong></td><td><code>\\ndong hai\\n</code></td></tr>
+<tr><td>twice, WITH <code>while (getchar() != '\\n');</code></td><td><code>dong mot⏎dong hai⏎</code></td><td>a = <code>dong mot</code>; b = <code>dong hai</code></td><td><code>\\n</code></td></tr>
 </table>
 <pre><code class="language-c">#include &lt;stdio.h&gt;
 
@@ -952,12 +952,12 @@ int main(void) {
 <li><strong>Both tables show 31 columns</strong> — 0 to 30, i.e. <code>char name[31]</code>. Example 1 uses 18 of them and Example 2 uses 11. The rest is untouched, which is exactly what a correctly sized array should look like.</li>
 <li><strong>What is <em>not</em> drawn on this slide</strong> — the input buffer. After Example 1 it still holds the newline; after Example 2 it holds <code>" Arnold"</code> and the newline. That invisible remainder is what bites the next read.</li>
 </ul>
-<p class="nhan">Đo thật — the same input line, two formats:</p>
+<p class="nhan">Measured — the same input line, two formats:</p>
 <table>
-<tr><th>Định dạng</th><th>Gõ gì</th><th>Biến nhận gì</th><th><code>\\0</code> ở ô</th><th>Còn gì trong bộ đệm</th></tr>
-<tr><td><code>%[^\\n]</code></td><td><code>My name is Arnold⏎</code></td><td><code>My name is Arnold</code> (17 ký tự)</td><td>17</td><td><code>\\n</code></td></tr>
-<tr><td><code>%10[^\\n]</code></td><td><code>My name is Arnold⏎</code></td><td><code>My name is</code> (10 ký tự)</td><td>10</td><td><code>&nbsp;Arnold\\n</code></td></tr>
-<tr><td><code>%s</code> (so sánh, slide 15)</td><td><code>My name is Arnold⏎</code></td><td><code>My</code> (2 ký tự)</td><td>2</td><td><code>&nbsp;name is Arnold\\n</code></td></tr>
+<tr><th>Format</th><th>Typed</th><th>What the variable gets</th><th><code>\\0</code> in cell</th><th>Left in the buffer</th></tr>
+<tr><td><code>%[^\\n]</code></td><td><code>My name is Arnold⏎</code></td><td><code>My name is Arnold</code> (17 characters)</td><td>17</td><td><code>\\n</code></td></tr>
+<tr><td><code>%10[^\\n]</code></td><td><code>My name is Arnold⏎</code></td><td><code>My name is</code> (10 characters)</td><td>10</td><td><code>&nbsp;Arnold\\n</code></td></tr>
+<tr><td><code>%s</code> (so sánh, slide 15)</td><td><code>My name is Arnold⏎</code></td><td><code>My</code> (2 characters)</td><td>2</td><td><code>&nbsp;name is Arnold\\n</code></td></tr>
 </table>
 <pre><code class="language-c">#include &lt;stdio.h&gt;
 #include &lt;string.h&gt;
@@ -1036,7 +1036,7 @@ int main(void)
 
     return 0;
 }</code></pre>
-<p class="dap-an">✅ Đáp án — all four runs compiled with <code>cc -Wall</code> and executed. <strong>Original code, test case 1</strong> (<code>FPT Uni</code>): <code>m=10, n=20, str=FPT</code> — matches the slide. <strong>Original code, test case 2</strong> (<code>abcdefghijklmnopq#123456</code>): on my 64-bit machine it did not print corrupted numbers, it <strong>aborted with exit code 134</strong> — the compiler's stack-protector caught the overflow before <code>main</code> could return (I measured the layout: here <code>m</code> and <code>n</code> sit 8 and 12 bytes <em>below</em> <code>s</code>, so the overflow ran into the guard instead of into them). <strong>After the replacement</strong>: test case 1 gives <code>m=10, n=20, str=FPT Uni</code> (the whole line, blank included) and test case 2 gives <code>m=10, n=20, str=abcdefghij</code> — truncated to 10 characters, nothing corrupted, no crash. The exercise's fix works on both.</p>
+<p class="dap-an">✅ Answer — all four runs compiled with <code>cc -Wall</code> and executed. <strong>Original code, test case 1</strong> (<code>FPT Uni</code>): <code>m=10, n=20, str=FPT</code> — matches the slide. <strong>Original code, test case 2</strong> (<code>abcdefghijklmnopq#123456</code>): on my 64-bit machine it did not print corrupted numbers, it <strong>aborted with exit code 134</strong> — the compiler's stack-protector caught the overflow before <code>main</code> could return (I measured the layout: here <code>m</code> and <code>n</code> sit 8 and 12 bytes <em>below</em> <code>s</code>, so the overflow ran into the guard instead of into them). <strong>After the replacement</strong>: test case 1 gives <code>m=10, n=20, str=FPT Uni</code> (the whole line, blank included) and test case 2 gives <code>m=10, n=20, str=abcdefghij</code> — truncated to 10 characters, nothing corrupted, no crash. The exercise's fix works on both.</p>
 <p class="pitfall">⚠️ Do not conclude "it is fine on my machine" from that abort. Undefined behaviour is allowed to look like anything: a wrong number on the slide's compiler, a crash on mine, and — worst of all — a program that appears to work for months. The corruption is real either way; only the symptom changed. The fix is the width, not the compiler.</p>`,
         `<p class="y-chinh">🎯 <em>"Biên dịch &amp; chạy chương trình. Giải thích kết quả của hai trường hợp thử."</em> Chương trình khai <code>int m = 10, n = 20;</code> và <code>char s[11] = "Hello";</code>, in cả ba, đọc bằng <code>scanf("%s", s)</code>, rồi in lại cả ba. Trường hợp 1 nhìn ổn; trường hợp 2 phá huỷ <code>m</code> và <code>n</code>. Bong bóng đỏ hỏi <strong>Why?</strong></p>
 <ul>
@@ -1074,13 +1074,13 @@ int main(void)
 <li><strong><code>%[A-FT-Z]</code></strong> — two non-adjacent ranges, A to F and T to Z. Ranges simply concatenate; there is no comma and no "or".</li>
 <li><strong>Every scanset shares the same four-step behaviour</strong> as <code>%s</code> and <code>%[^\\n]</code>: read while matching, store, append <code>'\\0'</code>, leave the first non-matching character in the buffer. And like them, it accepts a width.</li>
 </ul>
-<p class="nhan">Đo thật — one program, four scansets in a row, input <code>2026FPTuni,abcdxyz</code>:</p>
+<p class="nhan">Measured — one program, four scansets in a row, input <code>2026FPTuni,abcdxyz</code>:</p>
 <table>
-<tr><th>Bước</th><th>Định dạng</th><th>Biến nhận gì</th><th>Còn lại trong bộ đệm</th></tr>
+<tr><th>Bước</th><th>Format</th><th>What the variable gets</th><th>Left in the buffer</th></tr>
 <tr><td>1</td><td><code>%[0-9]</code></td><td><code>2026</code></td><td><code>FPTuni,abcdxyz\\n</code></td></tr>
 <tr><td>2</td><td><code>%[A-Z]</code></td><td><code>FPT</code></td><td><code>uni,abcdxyz\\n</code></td></tr>
 <tr><td>3</td><td><code>%[^,]</code></td><td><code>uni</code></td><td><code>,abcdxyz\\n</code></td></tr>
-<tr><td>4</td><td><code>%[abcd]</code> (sau khi ăn dấu phẩy)</td><td><code>abcd</code></td><td><code>xyz\\n</code></td></tr>
+<tr><td>4</td><td><code>%[abcd]</code> (after consuming the comma)</td><td><code>abcd</code></td><td><code>xyz\\n</code></td></tr>
 </table>
 <pre><code class="language-c">#include &lt;stdio.h&gt;
 
@@ -1144,11 +1144,11 @@ int main(void) {
 <li><strong>What the slide does not say: <code>gets</code> was removed from the C standard in C11</strong> (it was already deprecated in C99's 2007 amendment). It is not "bad practice" — it is no longer part of the language. Every compiler that still provides it does so only for old code.</li>
 <li><strong>The replacement is <code>fgets(s, sizeof s, stdin)</code></strong> — same job, plus the size. One difference to remember: <code>fgets</code> <em>keeps</em> the newline in the string, so you usually cut it with <code>s[strcspn(s, "\\n")] = '\\0';</code>.</li>
 </ul>
-<p class="nhan">Đo thật — <code>char str[10]</code>, two functions, the same 40-character input:</p>
+<p class="nhan">Measured — <code>char str[10]</code>, two functions, the same 40-character input:</p>
 <table>
-<tr><th>Hàm</th><th>Gõ gì</th><th>Biến nhận gì</th><th>Kết cục</th></tr>
-<tr><td><code>gets(str)</code></td><td>40 ký tự <code>A</code></td><td>— (ghi tràn ra ngoài)</td><td><strong>sập, mã thoát 134</strong></td></tr>
-<tr><td><code>fgets(str, sizeof str, stdin)</code></td><td>40 ký tự <code>A</code></td><td><code>AAAAAAAAA</code> (9 ký tự + <code>\\0</code>)</td><td>chạy tiếp, 31 ký tự còn trong bộ đệm</td></tr>
+<tr><th>Hàm</th><th>Typed</th><th>What the variable gets</th><th>Outcome</th></tr>
+<tr><td><code>gets(str)</code></td><td>40 characters <code>A</code></td><td>— (ghi tràn ra ngoài)</td><td><strong>crash, exit code 134</strong></td></tr>
+<tr><td><code>fgets(str, sizeof str, stdin)</code></td><td>40 characters <code>A</code></td><td><code>AAAAAAAAA</code> (9 characters + <code>\\0</code>)</td><td>keeps running, 31 characters left in the buffer</td></tr>
 </table>
 <pre><code class="language-c">#include &lt;stdio.h&gt;
 #include &lt;string.h&gt;
@@ -1207,12 +1207,12 @@ int main(void) {
 <li><strong>Look at the window title on the slide</strong> — <code>input_use_fget.exe</code>. Even the file name of the teacher's own demo says <em>fget</em>. Whoever built this example had already written the <code>fgets</code> version.</li>
 <li><strong>Note there is no newline problem here</strong> — <code>gets</code> ate the delimiter, so the string is <code>Hello World</code> with nothing trailing. With <code>fgets</code> you would need the trimming line from slide 21.</li>
 </ul>
-<p class="nhan">Đo thật — the slide's program, and the same program with <code>fgets</code>:</p>
+<p class="nhan">Measured — the slide's program, and the same program with <code>fgets</code>:</p>
 <table>
-<tr><th>Chương trình</th><th>Gõ gì</th><th>Biến nhận gì</th><th>Còn gì trong bộ đệm</th></tr>
-<tr><td><code>gets(str)</code>, <code>str[100]</code></td><td><code>Hello World⏎</code></td><td><code>Hello World</code> (11 ký tự)</td><td>rỗng (đã ăn <code>\\n</code>)</td></tr>
-<tr><td><code>fgets</code> không cắt</td><td><code>Hello World⏎</code></td><td><code>Hello World\\n</code> (12 ký tự)</td><td>rỗng</td></tr>
-<tr><td><code>fgets</code> + <code>strcspn</code></td><td><code>Hello World⏎</code></td><td><code>Hello World</code> (11 ký tự)</td><td>rỗng</td></tr>
+<tr><th>Program</th><th>Typed</th><th>What the variable gets</th><th>Left in the buffer</th></tr>
+<tr><td><code>gets(str)</code>, <code>str[100]</code></td><td><code>Hello World⏎</code></td><td><code>Hello World</code> (11 characters)</td><td>empty (consumed <code>\\n</code>)</td></tr>
+<tr><td><code>fgets</code> not trimmed</td><td><code>Hello World⏎</code></td><td><code>Hello World\\n</code> (12 characters)</td><td>empty</td></tr>
+<tr><td><code>fgets</code> + <code>strcspn</code></td><td><code>Hello World⏎</code></td><td><code>Hello World</code> (11 characters)</td><td>empty</td></tr>
 </table>
 <pre><code class="language-c">#include &lt;stdio.h&gt;
 #include &lt;string.h&gt;
@@ -1229,7 +1229,7 @@ int main() {
 
     return 0;
 }</code></pre>
-<p class="dap-an">✅ Đáp án — I ran the slide's version as written: with the input <code>Hello World</code> it printed <code>Enter a string: You entered: Hello World</code>, matching the slide's console exactly. <strong>But the runtime printed one extra line the slide does not show: <em>"warning: this program uses gets(), which is unsafe."</em></strong> That warning is not something I added — the C library of this machine emits it for every program containing <code>gets</code>. The slide teaches a function that the language removed in C11 and that the system actively complains about; the example is correct as history, and must not be copied into your own code. Use the <code>fgets</code> version above, which I ran on the same input and which printed the identical <code>You entered: Hello World</code>.</p>
+<p class="dap-an">✅ Answer — I ran the slide's version as written: with the input <code>Hello World</code> it printed <code>Enter a string: You entered: Hello World</code>, matching the slide's console exactly. <strong>But the runtime printed one extra line the slide does not show: <em>"warning: this program uses gets(), which is unsafe."</em></strong> That warning is not something I added — the C library of this machine emits it for every program containing <code>gets</code>. The slide teaches a function that the language removed in C11 and that the system actively complains about; the example is correct as history, and must not be copied into your own code. Use the <code>fgets</code> version above, which I ran on the same input and which printed the identical <code>You entered: Hello World</code>.</p>
 <p class="meo">💡 If an exam question asks you to "write a program that reads a line", writing <code>gets</code> may still be accepted because the slide teaches it — but adding one comment such as <em>"gets đã bị loại khỏi C11; bản an toàn là fgets(str, sizeof str, stdin)"</em> costs you one line and shows you understood the warning at the bottom of slide 21.</p>`,
         `<p class="y-chinh">🎯 Mười hai dòng có đánh số cho thấy <code>gets</code> ở dáng vẻ thuyết phục nhất: <code>char str[100];</code>, một lời nhắc, <code>gets(str);</code>, rồi <code>printf("You entered: %s\\n", str);</code>. Console hiện <code>Enter a string: Hello World</code> / <code>You entered: Hello World</code>. Nó chạy được — và đó đúng là lý do hàm này sống dai đến vậy.</p>
 <ul>
@@ -1297,7 +1297,7 @@ int main(void) {
     printf("You entered: [%s]\\n", s);
     return 0;
 }</code></pre>
-<p class="dap-an">✅ Đáp án — compiled with <code>cc -Wall</code> and run with three deliberate inputs. (1) <code>My name is Arnold</code> → <code>You entered: [My name is Arnold]</code>: all 17 characters including the three blanks, which is what <code>scanf("%s")</code> could not do. (2) Enter pressed immediately → <code>You entered: []</code>: a valid empty string, no crash. (3) <code>abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG</code>, 43 characters → <code>You entered: [abcdefghijklmnopqrstuvwxyz0123]</code>, exactly 30 characters, the other 13 read and thrown away. No overflow, no corruption, buffer left clean in every case.</p>
+<p class="dap-an">✅ Answer — compiled with <code>cc -Wall</code> and run with three deliberate inputs. (1) <code>My name is Arnold</code> → <code>You entered: [My name is Arnold]</code>: all 17 characters including the three blanks, which is what <code>scanf("%s")</code> could not do. (2) Enter pressed immediately → <code>You entered: []</code>: a valid empty string, no crash. (3) <code>abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG</code>, 43 characters → <code>You entered: [abcdefghijklmnopqrstuvwxyz0123]</code>, exactly 30 characters, the other 13 read and thrown away. No overflow, no corruption, buffer left clean in every case.</p>
 <p class="pitfall">⚠️ I then made the one mistake this function invites: calling <code>getstr(s, 31)</code> on <code>char s[31]</code>. With 31 characters typed, the loop fills indices 0…30 and then <code>s[i] = '\\0'</code> writes at index <strong>31</strong> — one byte past the array. Measured result: <strong>abort, exit code 134</strong>. The rule is the same n+1 rule as slide 4, and this is where it bites: <em>max must be the array size minus one</em>.</p>`,
         `<p class="y-chinh">🎯 <em>"Dùng gợi ý dưới đây, viết một chương trình nhận vào một chuỗi ký tự và in nó ra."</em> Gợi ý là một hàm hoàn chỉnh, <code>getstr(char s[], int max)</code>, tức là <code>gets</code> viết bằng tay — kèm đúng cái thứ mà <code>gets</code> thiếu: một kích thước.</p>
 <ul>
@@ -1359,7 +1359,7 @@ int main(void) {
     printf("d = [%s] len = %zu\\n", d, strlen(d));
     return 0;
 }</code></pre>
-<p class="dap-an">✅ Đáp án — measured. <code>a2 = a1;</code> was rejected by the compiler with <em>"array type 'char[5]' is not assignable"</em> (clang's wording for the slide's <em>"assignment to expression with array type"</em>) — the slide is right. Then, with two arrays holding the identical text <code>Hello</code>: <code>s1 == s2</code> evaluated to <strong>0</strong> (their addresses were <code>0x16efca3b0</code> and <code>0x16efca390</code>, 32 bytes apart) while <code>strcmp(s1, s2)</code> returned <strong>0</strong> meaning equal. Two zeros meaning opposite things, on the same pair of strings — that is the whole trap of this slide. <code>strcpy</code> + <code>strcat</code> then produced <code>d = [Hello World] len = 11</code>.</p>
+<p class="dap-an">✅ Answer — measured. <code>a2 = a1;</code> was rejected by the compiler with <em>"array type 'char[5]' is not assignable"</em> (clang's wording for the slide's <em>"assignment to expression with array type"</em>) — the slide is right. Then, with two arrays holding the identical text <code>Hello</code>: <code>s1 == s2</code> evaluated to <strong>0</strong> (their addresses were <code>0x16efca3b0</code> and <code>0x16efca390</code>, 32 bytes apart) while <code>strcmp(s1, s2)</code> returned <strong>0</strong> meaning equal. Two zeros meaning opposite things, on the same pair of strings — that is the whole trap of this slide. <code>strcpy</code> + <code>strcat</code> then produced <code>d = [Hello World] len = 11</code>.</p>
 <p class="pitfall">⚠️ <code>cc -Wall</code> does warn on <code>s1 == s2</code> (<em>"array comparison always evaluates to false"</em>), but only because both sides are arrays. Compare two <code>char *</code> variables and the warning disappears — the code is then perfectly legal, compares addresses, and is still wrong. Never let "it compiled without warnings" stand in for "it compares strings".</p>`,
         `<p class="y-chinh">🎯 Câu trả lời là <strong>không</strong>, và slide nói điều đó bằng bốn vòng tròn gạch chéo: <span class="nhan">=</span> <span class="nhan">+</span> <span class="nhan">&gt;</span> <span class="nhan">&lt;</span>. <em>"Toán tử của C chỉ tác dụng lên kiểu dữ liệu nguyên thuỷ (char, int, float, …). Không áp dụng được cho mảng tĩnh và chuỗi tĩnh."</em> Khung xanh rút ra kết luận: <em>"Chúng ta cần các HÀM để xử lý mảng và chuỗi."</em></p>
 <ul>

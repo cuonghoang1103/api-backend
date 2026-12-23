@@ -45,7 +45,7 @@ const L = (lang: 'vi' | 'en', b: Bi) => (lang === 'vi' ? b.vi : b.en);
 export function snakeCase(s: string): string {
   return s
     .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
-    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1_$2')
+    .replace(/[A-Z]+[a-z]?/g, (m) => (m.length > 2 && /[a-z]$/.test(m) ? `${m.slice(0, -2)}_${m.slice(-2)}` : m)) // HTTPServer ⇒ HTTP_Server
     .replace(/[\s-]+/g, '_')
     .replace(/_+/g, '_')
     .toLowerCase();

@@ -262,10 +262,10 @@ export default {
     requirements: 'Đã học phần lớn tiếng Nhật (khoảng N3) + có kiến thức phần mềm cơ bản (đã qua OJT là lý tưởng).',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Tiếng Nhật chuyên sâu ngành phần mềm.', lessons: [intro] },
-    { title: 'Chương 1 — Quy trình phát triển|||Chapter 1 — Development process', description: '要件定義→設計→実装→テスト.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Vai trò & tài liệu|||Chapter 2 — Roles & documents', description: 'PM/SE/PG/BrSE, 仕様書.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Giao tiếp dự án|||Chapter 3 — Project communication', description: 'Báo cáo, xác nhận, kính ngữ.', lessons: [c3, c3q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Tiếng Nhật chuyên sâu ngành phần mềm.', lessons: [intro] },
+    { title: 'Chapter 1 — Development process|||Chương 1 — Quy trình phát triển', description: '要件定義→設計→実装→テスト.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Roles & documents|||Chương 2 — Vai trò & tài liệu', description: 'PM/SE/PG/BrSE, 仕様書.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Project communication|||Chương 3 — Giao tiếp dự án', description: 'Báo cáo, xác nhận, kính ngữ.', lessons: [c3, c3q] },
   ],
 };

@@ -566,7 +566,7 @@ const L04 = {
 <tbody>
 <tr><td>JDK 17+ and an IDE (IntelliJ IDEA, NetBeans or VS Code)</td><td>writing and running Java and tests</td><td>Ch.5, Ch.8, Lab 2, Practice</td></tr>
 <tr><td>JUnit 4.13.2 + Hamcrest 1.3 (04.Samples) and JUnit 5</td><td>unit tests</td><td>Ch.8, Lab 2</td></tr>
-<tr><td>A static-analysis plug-in (e.g. SonarLint / PMD / Checkstyle — see Lab 1)</td><td>static analysis</td><td>Ch.3, Lab 1</td></tr>
+<tr><td>A static-analysis plug-in (e.g. SonarQube for IDE, formerly SonarLint / PMD / Checkstyle — see Lab 1)</td><td>static analysis</td><td>Ch.3, Lab 1</td></tr>
 <tr><td>Microsoft Excel / LibreOffice Calc</td><td>checklists, test-case templates, reports, the PE templates</td><td>Labs, PE</td></tr>
 <tr><td>Postman</td><td>API / component-integration tests</td><td>Ch.2 lesson 2.6, Lab 3</td></tr>
 <tr><td>Selenium WebDriver</td><td>UI automation</td><td>Ch.8</td></tr>
@@ -590,7 +590,7 @@ const L04 = {
 <tbody>
 <tr><td>JDK 17+ và một IDE (IntelliJ IDEA, NetBeans hoặc VS Code)</td><td>viết và chạy Java, chạy test</td><td>Ch.5, Ch.8, Lab 2, Dự án luyện tập</td></tr>
 <tr><td>JUnit 4.13.2 + Hamcrest 1.3 (04.Samples) và JUnit 5</td><td>unit test</td><td>Ch.8, Lab 2</td></tr>
-<tr><td>Plug-in phân tích tĩnh (vd SonarLint / PMD / Checkstyle — xem Lab 1)</td><td>phân tích tĩnh</td><td>Ch.3, Lab 1</td></tr>
+<tr><td>Plug-in phân tích tĩnh (vd SonarQube for IDE, tên cũ SonarLint / PMD / Checkstyle — xem Lab 1)</td><td>phân tích tĩnh</td><td>Ch.3, Lab 1</td></tr>
 <tr><td>Microsoft Excel / LibreOffice Calc</td><td>checklist, template test case, báo cáo, template đề PE</td><td>các Lab, PE</td></tr>
 <tr><td>Postman</td><td>test API / tích hợp thành phần</td><td>Ch.2 bài 2.6, Lab 3</td></tr>
 <tr><td>Selenium WebDriver</td><td>tự động hoá giao diện</td><td>Ch.8</td></tr>
@@ -771,7 +771,7 @@ const L05 = {
 </ul>
 <p class="meo">🧠 <strong>Mẹo nhớ:</strong> bản thân MoSCoW là một kỹ thuật ưu tiên — bạn sẽ gặp lại khi làm yêu cầu và rủi ro.</p>`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — using the tips on a real FE question</h3>
+    bi(`<h3>Worked example — using the tips on a real FE question</h3>
 <p><strong>Q.</strong> "Which of the following will be the best definition for Testing?" (FE paper 1, question 1)</p>
 <ul>
 <li><strong>a)</strong> the purpose is to demonstrate that the program works</li>

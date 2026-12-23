@@ -12,23 +12,33 @@
    },
    {
     "thuTu": 2,
+    "slug": "ide-va-do-nghe-dev",
+    "title": "IDE & Developer Toolbox"
+   },
+   {
+    "thuTu": 3,
     "slug": "linux-bash",
     "title": "Linux & Bash"
    },
    {
-    "thuTu": 3,
+    "thuTu": 4,
     "slug": "git",
     "title": "Git & GitHub"
    },
    {
-    "thuTu": 4,
+    "thuTu": 5,
     "slug": "networking-for-developers",
     "title": "Networking for Developers"
    },
    {
-    "thuTu": 5,
+    "thuTu": 6,
     "slug": "agile-teamwork",
     "title": "Software Teamwork: Agile, Scrum & Code Review"
+   },
+   {
+    "thuTu": 7,
+    "slug": "tieng-anh-ky-thuat-di-lam",
+    "title": "Technical English at Work"
    }
   ]
  },
@@ -60,6 +70,16 @@
    },
    {
     "thuTu": 5,
+    "slug": "debug-co-phuong-phap",
+    "title": "Debugging Methodically"
+   },
+   {
+    "thuTu": 6,
+    "slug": "doc-code-cu-va-refactor",
+    "title": "Legacy Code: Reading, Testing and Refactoring"
+   },
+   {
+    "thuTu": 7,
     "slug": "ai-coding",
     "title": "Coding with AI"
    }
@@ -116,18 +136,28 @@
    },
    {
     "thuTu": 3,
+    "slug": "mongodb",
+    "title": "MongoDB"
+   },
+   {
+    "thuTu": 4,
     "slug": "prisma-orm",
     "title": "Prisma ORM"
    },
    {
-    "thuTu": 4,
+    "thuTu": 5,
     "slug": "authentication",
     "title": "Authentication"
    },
    {
-    "thuTu": 5,
+    "thuTu": 6,
     "slug": "redis",
     "title": "Redis"
+   },
+   {
+    "thuTu": 7,
+    "slug": "nestjs",
+    "title": "NestJS: Structured Node.js Backends"
    }
   ]
  },
@@ -154,11 +184,21 @@
    },
    {
     "thuTu": 4,
+    "slug": "log-tu-a-den-z",
+    "title": "Reading & Mastering Logs A–Z"
+   },
+   {
+    "thuTu": 5,
     "slug": "github-actions",
     "title": "GitHub Actions"
    },
    {
-    "thuTu": 5,
+    "thuTu": 6,
+    "slug": "jenkins-gitlab-ci",
+    "title": "Jenkins & GitLab CI"
+   },
+   {
+    "thuTu": 7,
     "slug": "cloud-aws",
     "title": "Cloud Fundamentals (AWS)"
    }
@@ -194,6 +234,11 @@
     "thuTu": 5,
     "slug": "online-payments",
     "title": "Online Payments: VNPay, MoMo, Stripe & Secure Webhooks"
+   },
+   {
+    "thuTu": 6,
+    "slug": "du-an-mot-minh-5-vai",
+    "title": "Solo Team Project: Run a 5-Role Software Project like a Company"
    }
   ]
  },
@@ -205,26 +250,31 @@
   "mon": [
    {
     "thuTu": 1,
+    "slug": "java-core-chuyen-sau",
+    "title": "Java Core In Depth — JVM, Collections, Concurrency & Interviews"
+   },
+   {
+    "thuTu": 2,
     "slug": "spring-boot",
     "title": "Spring Boot"
    },
    {
-    "thuTu": 2,
+    "thuTu": 3,
     "slug": "fastapi",
     "title": "FastAPI"
    },
    {
-    "thuTu": 3,
+    "thuTu": 4,
     "slug": "api-design",
     "title": "API & System Design"
    },
    {
-    "thuTu": 4,
+    "thuTu": 5,
     "slug": "background-jobs",
     "title": "Queues & Background Jobs"
    },
    {
-    "thuTu": 5,
+    "thuTu": 6,
     "slug": "email-infrastructure",
     "title": "Email Infrastructure & Deliverability"
    }
@@ -253,11 +303,21 @@
    },
    {
     "thuTu": 4,
+    "slug": "kubernetes-admin-cka",
+    "title": "Kubernetes Cluster Administration (CKA scope)"
+   },
+   {
+    "thuTu": 5,
+    "slug": "azure-devops",
+    "title": "Azure & Azure DevOps for AWS learners"
+   },
+   {
+    "thuTu": 6,
     "slug": "performance-load-testing",
     "title": "Performance & Load Testing"
    },
    {
-    "thuTu": 5,
+    "thuTu": 7,
     "slug": "self-hosting",
     "title": "Self-Hosting & Home Lab"
    }
@@ -451,11 +511,16 @@
    },
    {
     "thuTu": 4,
+    "slug": "nhung-iot-chuyen-sau",
+    "title": "Electronics, Embedded Programming & IoT — In Depth"
+   },
+   {
+    "thuTu": 5,
     "slug": "blockchain-fundamentals",
     "title": "Blockchain Fundamentals"
    },
    {
-    "thuTu": 5,
+    "thuTu": 6,
     "slug": "smart-contracts-solidity",
     "title": "Smart Contracts with Solidity"
    }

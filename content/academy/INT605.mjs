@@ -313,7 +313,7 @@ nộp trùng / sửa đáp án ──▶ 409 hoặc điểm không đổi  (bị
 </tbody>
 </table>
 
-<div class="callout ok"><strong>Fastest Postgres:</strong> do not install it — run it in Docker. <code>docker run --name elearn-db -e POSTGRES_PASSWORD=elearn -e POSTGRES_DB=elearn -p 5432:5432 -d postgres:16</code>. One command, throwaway, identical to production.</div>
+<div class="callout ok"><strong>Fastest Postgres:</strong> do not install it — run it in Docker. <code>docker run --name elearn-db -e POSTGRES_PASSWORD=elearn -e POSTGRES_DB=elearn -p 127.0.0.1:5432:5432 -d postgres:16</code>. One command, throwaway, identical to production.</div>
 
 <a class="link-card dl" href="/exp-hub/int605-cai-dat-moi-truong?ref=%2Fcourses%2Fe-learning-mini-platform%2Flearn&reflabel=INT605" target="_blank" rel="noopener">
   <span class="lc-ico">⬇️</span>
@@ -341,7 +341,7 @@ nộp trùng / sửa đáp án ──▶ 409 hoặc điểm không đổi  (bị
 </tbody>
 </table>
 
-<div class="callout ok"><strong>Postgres nhanh nhất:</strong> đừng cài — chạy trong Docker. <code>docker run --name elearn-db -e POSTGRES_PASSWORD=elearn -e POSTGRES_DB=elearn -p 5432:5432 -d postgres:16</code>. Một lệnh, dùng xong xoá, giống hệt production.</div>
+<div class="callout ok"><strong>Postgres nhanh nhất:</strong> đừng cài — chạy trong Docker. <code>docker run --name elearn-db -e POSTGRES_PASSWORD=elearn -e POSTGRES_DB=elearn -p 127.0.0.1:5432:5432 -d postgres:16</code>. Một lệnh, dùng xong xoá, giống hệt production.</div>
 
 <a class="link-card dl" href="/exp-hub/int605-cai-dat-moi-truong?ref=%2Fcourses%2Fe-learning-mini-platform%2Flearn&reflabel=INT605" target="_blank" rel="noopener">
   <span class="lc-ico">⬇️</span>

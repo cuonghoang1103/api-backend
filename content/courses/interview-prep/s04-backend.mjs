@@ -446,7 +446,7 @@ ${bang(['Level', 'Prevents', 'Still possible', 'Note'], [
 ${bay('en', 'answering "use a transaction" to the double-booking question.', 'A transaction at the default READ COMMITTED level does not stop two transactions from both reading "1 available" and both writing. You need the atomic conditional update, a row lock, a version check or a constraint. Interviewers ask this exact follow-up because so many candidates stop at "transaction".')}
 ${keXau('en', 'SQL injection is still the classic: string-concatenating user input into SQL lets an attacker change the query (<code>\' OR 1=1 --</code>). Always use parameterised queries — Prisma, JPA and every driver do this when you use their placeholders — and never build ORDER BY or table names from raw input; map them through an allow-list.')}
 ${thucHanh('en', { phut: '40–50', steps: [
-  'In a local PostgreSQL (Docker: <code>docker run --rm -e POSTGRES_PASSWORD=pw -p 15432:5432 postgres:17</code>), create an <code>orders</code> table, insert 200,000 rows with <code>generate_series</code>, and run the slow query from the example with EXPLAIN ANALYZE before and after the index.',
+  'In a local PostgreSQL (Docker: <code>docker run --rm -e POSTGRES_PASSWORD=pw -p 127.0.0.1:15432:5432 postgres:17</code>), create an <code>orders</code> table, insert 200,000 rows with <code>generate_series</code>, and run the slow query from the example with EXPLAIN ANALYZE before and after the index.',
   'Reproduce the LEFT JOIN bug: three customers, one without orders. Show that the WHERE version loses them and the ON version keeps them.',
   'Open two psql sessions and reproduce the double booking with a read-then-write, then fix it with the atomic UPDATE.',
   'Answer 4.2-1, 4.2-5 and 4.2-8 out loud, recorded, under two minutes each.',
@@ -504,7 +504,7 @@ ${bang(['Mức', 'Chặn được', 'Vẫn có thể xảy ra', 'Ghi chú'], [
 ${bay('vi', 'trả lời "dùng transaction" cho câu đặt trùng.', 'Một giao dịch ở mức mặc định READ COMMITTED KHÔNG chặn được hai giao dịch cùng đọc "còn 1" rồi cùng ghi. Bạn cần cập nhật nguyên tử có điều kiện, khoá dòng, kiểm version hoặc một ràng buộc. Người phỏng vấn hỏi đúng câu đào sâu này vì rất nhiều ứng viên dừng ở chữ "transaction".')}
 ${keXau('vi', 'SQL injection vẫn là kinh điển: nối chuỗi đầu vào của người dùng vào SQL cho phép kẻ tấn công đổi luôn câu truy vấn (<code>\' OR 1=1 --</code>). Luôn dùng truy vấn tham số hoá — Prisma, JPA và mọi driver đều làm vậy khi bạn dùng chỗ giữ chỗ của chúng — và không bao giờ dựng ORDER BY hay tên bảng từ đầu vào thô; ánh xạ chúng qua một danh sách cho phép.')}
 ${thucHanh('vi', { phut: '40–50', steps: [
-  'Trên PostgreSQL cục bộ (Docker: <code>docker run --rm -e POSTGRES_PASSWORD=pw -p 15432:5432 postgres:17</code>), tạo bảng <code>orders</code>, chèn 200.000 dòng bằng <code>generate_series</code>, và chạy truy vấn chậm trong ví dụ với EXPLAIN ANALYZE trước và sau khi tạo chỉ mục.',
+  'Trên PostgreSQL cục bộ (Docker: <code>docker run --rm -e POSTGRES_PASSWORD=pw -p 127.0.0.1:15432:5432 postgres:17</code>), tạo bảng <code>orders</code>, chèn 200.000 dòng bằng <code>generate_series</code>, và chạy truy vấn chậm trong ví dụ với EXPLAIN ANALYZE trước và sau khi tạo chỉ mục.',
   'Tái hiện lỗi LEFT JOIN: ba khách, một khách chưa có đơn. Cho thấy bản WHERE làm mất họ còn bản ON giữ lại.',
   'Mở hai phiên psql và tái hiện đặt trùng bằng kiểu đọc-rồi-ghi, rồi sửa bằng UPDATE nguyên tử.',
   'Trả lời thành tiếng câu 4.2-1, 4.2-5 và 4.2-8, có ghi âm, mỗi câu dưới hai phút.',

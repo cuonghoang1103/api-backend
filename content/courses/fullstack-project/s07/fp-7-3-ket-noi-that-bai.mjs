@@ -11,7 +11,7 @@
  * Nguồn (GET 200, 24/11/2026): socket.io docs (connection state recovery, delivery guarantees, using multiple nodes, redis adapter);
  * Slack Engineering — "Real-time Messaging" (Sameera Thangudu, 11/04/2023).
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const KDL_V1 = `[ 1563 ms] trước: "Bình luận (3)", 3 dòng, thanh trạng thái: (không có)
 [ 1594 ms] đã tắt pid 460723 (tắt API)
@@ -287,16 +287,16 @@ const MERMAID2 = `flowchart LR
   I2 --> DB`;
 
 const THE = [
-  lienKet({ khoa: 'socket-io', bai: 'io-1-3-reconnect', title: 'Socket.IO 1.3 — Reconnect: cái thật sự xảy ra và cái KHÔNG', sub: 'Thời gian chờ tăng dần, socket mới, phòng cũ mất.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'socket-io', bai: 'io-1-5-state', title: 'Socket.IO 1.5 — Trạng thái sống sót qua reconnect: ba pattern', sub: 'Hỏi lại bằng HTTP, connection state recovery, log sự kiện có số thứ tự.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'socket-io', bai: 'io-6-1-at-most-once', title: 'Socket.IO 6.1 — Mặc định là at-most-once', sub: 'Cái Socket.IO KHÔNG hứa — và vì sao CSDL mới là nguồn sự thật.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'socket-io', bai: 'io-2-3-sticky', title: 'Socket.IO 2.3 — Sticky sessions', sub: 'Vì sao một client phải về đúng một worker khi còn long-polling.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'socket-io', bai: 'io-5-1-vi-sao', title: 'Socket.IO 5.1 — Vì sao Redis adapter', sub: 'Broadcast xuyên worker; 5.3 đo khi Redis chết.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-11-4-scale-adapter-backpressure', title: 'Node.js 11.4 — Nhiều hơn một tiến trình: adapter, sticky session', sub: 'Cùng chủ đề, góc nhìn Node.js.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'socket-io', bai: 'io-1-3-reconnect', title: 'Socket.IO 1.3 — Reconnect: what actually happens, and what does not|||Socket.IO 1.3 — Reconnect: cái thật sự xảy ra và cái KHÔNG', sub: 'Growing back-off, a new socket, old rooms lost.|||Thời gian chờ tăng dần, socket mới, phòng cũ mất.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'socket-io', bai: 'io-1-5-state', title: 'Socket.IO 1.5 — State that survives reconnect: three patterns|||Socket.IO 1.5 — Trạng thái sống sót qua reconnect: ba pattern', sub: 'Asking again over HTTP, connection state recovery, a numbered event log.|||Hỏi lại bằng HTTP, connection state recovery, log sự kiện có số thứ tự.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'socket-io', bai: 'io-6-1-at-most-once', title: 'Socket.IO 6.1 — Default is at-most-once: what socket.io does not promise|||Socket.IO 6.1 — Mặc định là at-most-once', sub: 'What Socket.IO does NOT promise, and why the database is the source of truth.|||Cái Socket.IO KHÔNG hứa — và vì sao CSDL mới là nguồn sự thật.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'socket-io', bai: 'io-2-3-sticky', title: 'Socket.IO 2.3 — Sticky sessions', sub: 'Why a client must always reach the same worker while long-polling is in use.|||Vì sao một client phải về đúng một worker khi còn long-polling.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'socket-io', bai: 'io-5-1-vi-sao', title: 'Socket.IO 5.1 — Why Redis adapter: cross-worker broadcast|||Socket.IO 5.1 — Vì sao Redis adapter', sub: 'Broadcasting across workers; 5.3 measures what happens when Redis dies.|||Broadcast xuyên worker; 5.3 đo khi Redis chết.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-11-4-scale-adapter-backpressure', title: 'Node.js 11.4 — More than one process: adapters, sticky sessions, backpressure|||Node.js 11.4 — Nhiều hơn một tiến trình: adapter, sticky session', sub: 'The same topic from the Node.js angle.|||Cùng chủ đề, góc nhìn Node.js.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('🔌', 'Socket.IO — Delivery guarantees (at most once theo mặc định)', 'socket.io/docs/v4', 'https://socket.io/docs/v4/delivery-guarantees'),
+  nguon('🔌', 'Socket.IO — Delivery guarantees (at most once by default)|||Socket.IO — Delivery guarantees (at most once theo mặc định)', 'socket.io/docs/v4', 'https://socket.io/docs/v4/delivery-guarantees'),
   nguon('🔌', 'Socket.IO — Connection state recovery', 'socket.io/docs/v4', 'https://socket.io/docs/v4/connection-state-recovery'),
   nguon('🔌', 'Socket.IO — Using multiple nodes (sticky session)', 'socket.io/docs/v4', 'https://socket.io/docs/v4/using-multiple-nodes/'),
   nguon('🔌', 'Socket.IO — Redis adapter', 'socket.io/docs/v4', 'https://socket.io/docs/v4/redis-adapter/'),
@@ -380,7 +380,7 @@ REDIS_URL=redis://localhost:41820 npm run dev -w apps/api      # và instance th
 <h3>On the job</h3>
 <p>"Users sometimes don't see new messages until they refresh" is a classic production ticket for realtime features, and it almost always means "no catch-up after reconnect" — it shows up right after deploys, which is why it is hard to reproduce on a developer machine. Reproduce it deliberately: restart the server while a tab is open and post during the gap. In a team that runs several replicas (Kubernetes, multiple containers behind a load balancer), ask on day one whether WebSocket traffic is sticky and which adapter is used.</p>
 
-${spring(false, 'In Spring, the multi-instance problem is solved by a <em>broker relay</em>: instead of the in-memory simple broker, <code>enableStompBrokerRelay()</code> forwards STOMP messages to RabbitMQ or ActiveMQ, which plays the role of our Redis adapter. The client side (reconnect, re-subscribe, catch up over REST) is the same as in this lesson. The Spring course teaches Redis (as a cache) if you want to know the tool itself.', [
+${spring(true, 'In Spring, the multi-instance problem is solved by a <em>broker relay</em>: instead of the in-memory simple broker, <code>enableStompBrokerRelay()</code> forwards STOMP messages to RabbitMQ or ActiveMQ, which plays the role of our Redis adapter. The client side (reconnect, re-subscribe, catch up over REST) is the same as in this lesson. The Spring course teaches Redis (as a cache) if you want to know the tool itself.', [
   ['sb-13-2-redis-cache', 'Spring Boot 13.2 — Redis as a cache: TTL and serialization'],
   ['sb-21-4-deploy-spa-api', 'Spring Boot 21.4 — Deploying the React app and the Spring API together'],
 ])}
@@ -427,8 +427,8 @@ ${spring(false, 'In Spring, the multi-instance problem is solved by a <em>broker
 <li>Handshake refusals stop auto-reconnect: handle <code>TOKEN_HET_HAN</code> by refreshing through the shared lock, then connecting; handle nothing else automatically.</li>
 <li>Several instances: rooms are per process (adapter needed), polling needs sticky sessions; Redis down ⇒ degraded, not broken.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -548,8 +548,8 @@ ${spring(false, 'Trong Spring, bài toán nhiều instance được giải bằn
 <li>Bắt tay bị từ chối thì thư viện ngừng tự nối lại: xử lý <code>TOKEN_HET_HAN</code> bằng refresh qua khoá dùng chung rồi nối; không tự động xử lý gì khác.</li>
 <li>Nhiều instance: phòng nằm theo tiến trình (cần adapter), polling cần sticky; Redis chết ⇒ xuống cấp, không sập.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

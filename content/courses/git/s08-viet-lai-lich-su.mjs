@@ -75,7 +75,9 @@ $ git filter-repo --path config.env --invert-paths
 NOTICE: Removing 'origin' remote; see 'Why is my origin removed?'
         in the manual if you want to push back there.
         (was /tmp/git-moc-9/an)
-Parsed 1 commitsParsed 5 commitsHEAD is now at d887c86 feat: footer
+
+Parsed 1 commits
+Parsed 5 commitsHEAD is now at d887c86 feat: footer
 
 New history written in 0.12 seconds; now repacking/cleaning...
 Repacking your repo and cleaning out old unneeded objects
@@ -112,12 +114,12 @@ export default {
 <p>Mọi output terminal là output thật từ hai kho thử có một "GitHub" giả dựng bằng <code>git init --bare</code> (git 2.51, git-filter-repo 2.47), nên mã băm khớp nhau từ slide này sang slide khác: commit <code>8342020</code> mà bạn cùng nhóm An push ở slide 6 chính là commit bị <code>--force</code> trần xoá khỏi nhánh ở slide 7 và được An cứu về ở slide 11. Hai slide cuối là bảng tra nhanh và một buổi thực hành 30 phút.</p>
 </div>
 ${gallery('git-08', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'amend thay commit bằng commit mới'], [4, 'amend --no-edit: thêm file quên'],
-  [5, 'Amend một commit đã push'], [6, 'Kịch bản hai máy, một nhánh'], [7, '--force so với --force-with-lease'],
-  [8, 'Bẫy IDE tự fetch nền'], [9, '--force-if-includes'], [10, 'Bị từ chối: đọc, tích hợp, push lại'],
-  [11, 'Bị force-push đè: cứu commit'], [12, 'Khoá bị lộ: sáu bước theo thứ tự'], [13, 'Xoá dòng rồi commit không xoá được gì'],
-  [14, 'git filter-repo: mã băm đổi từ chỗ bẩn trở đi'], [15, 'Quy trình --sensitive-data-removal'], [16, 'Force-push xong vẫn còn sót ở ba chỗ'],
-  [17, 'Bảng tra nhanh'], [18, 'Thực hành chương 8'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['amend replaces a commit with a new one; the old one becomes a ghost', 'amend thay commit bằng commit mới']], [4, ['amend --no-edit: add the forgotten file, keep the message', 'amend --no-edit: thêm file quên']],
+  [5, ['Amending a pushed commit: two diverging histories', 'Amend một commit đã push']], [6, ['The scenario: two machines, one branch', 'Kịch bản hai máy, một nhánh']], [7, ['--force overwrites blindly, --force-with-lease asks first', '--force so với --force-with-lease']],
+  [8, ['A trap: the IDE\'s background fetch makes the safety check nod', 'Bẫy IDE tự fetch nền']], [9, ['--force-if-includes closes the hole', '--force-if-includes']], [10, ['Rejected: read, integrate, push again', 'Bị từ chối: đọc, tích hợp, push lại']],
+  [11, ['Overwritten by a force-push: the commits still exist, find them and put them back', 'Bị force-push đè: cứu commit']], [12, ['A leaked key: six steps, change the key first', 'Khoá bị lộ: sáu bước theo thứ tự']], [13, ['Deleting the line and committing removes nothing; git grep needs -E', 'Xoá dòng rồi commit không xoá được gì']],
+  [14, ['git filter-repo: every commit from the dirty one on gets a new hash', 'git filter-repo: mã băm đổi từ chỗ bẩn trở đi']], [15, ['The --sensitive-data-removal process GitHub recommends', 'Quy trình --sensitive-data-removal']], [16, ['After the force-push, it still remains in three places', 'Force-push xong vẫn còn sót ở ba chỗ']],
+  [17, ['Quick reference', 'Bảng tra nhanh']], [18, ['Chapter 8 practice', 'Thực hành chương 8']],
 ])}
 `,
     },
@@ -142,8 +144,8 @@ git commit --amend -m <span class="tok-string">"feat(auth): add refresh token ro
 <div class="callout warn"><strong>Amend does not edit the commit.</strong> Commits are immutable (1.2). Git builds a <em>new</em> commit with the same parent and the corrected content, then moves the branch to it. The old commit still exists, unreferenced, findable in the reflog for 30 days — and its hash was <code>3f8a1c9</code> while the new one is <code>e8b4d92</code>. That hash change is the entire risk profile of this command.</div>
 
 <h3>The three everyday uses</h3>
-${slide('git-08', 3, 'amend thay commit bằng commit mới — commit cũ thành bóng ma')}
-${slide('git-08', 4, 'amend --no-edit: thêm file quên, giữ lời nhắn')}
+${slide('git-08', 3, 'amend replaces a commit with a new one; the old one becomes a ghost')}
+${slide('git-08', 4, 'amend --no-edit: add the forgotten file, keep the message')}
 <pre><code class="language-bash"><span class="tok-comment"># 1. Fix the message.</span>
 git commit --amend -m <span class="tok-string">"fix(auth): reject expired refresh tokens"</span>
 
@@ -172,7 +174,7 @@ git commit --amend --reset-author               <span class="tok-comment"># use 
 <pre><code class="language-bash">git log --oneline @{u}..HEAD    <span class="tok-comment"># is the commit still local? empty = already pushed</span></code></pre>
 
 <h3>What happens if you amend a pushed commit anyway</h3>
-${slide('git-08', 5, 'Amend một commit đã push: hai lịch sử phân nhánh')}
+${slide('git-08', 5, 'Amending a pushed commit: two diverging histories')}
 <pre><code class="language-bash">git commit --amend --no-edit
 git push</code></pre>
 <div class="out">! [rejected]        main -&gt; main (non-fast-forward)
@@ -351,13 +353,13 @@ b9e574e HEAD@{1}: commit: feat(auth): add refresh tokn rotation
 <p class="lead">Once you rewrite a commit that is already on the server, a normal push is refused (8.1). The way past that refusal is a force push — and there are two of them. One asks no questions; the other checks first. The check is free, and the difference is somebody's work.</p>
 
 <h3>What --force actually says</h3>
-${slide('git-08', 7, '--force ghi đè mù, --force-with-lease hỏi trước')}
+${slide('git-08', 7, '--force overwrites blindly, --force-with-lease asks first')}
 <pre><code class="language-bash">git push --force origin feature/login</code></pre>
 <p>Translated: <em>"Whatever <code>feature/login</code> points at on the server, discard it and make it point at my commit."</em> Git does not compare, does not warn, does not care what was there. If a colleague pushed three commits while you were rebasing, those commits are no longer reachable from any branch on the server.</p>
 <div class="callout danger">Their work is not <em>deleted</em> — the objects survive on the server until garbage collection — but nothing points at them, nobody can find them without a reflog on the server side, and if their laptop no longer has them, the practical answer is that the work is gone. This is the single most destructive thing an ordinary Git user can do.</div>
 
 <h3>What --force-with-lease adds</h3>
-${slide('git-08', 10, 'Bị từ chối: đọc, tích hợp, push lại')}
+${slide('git-08', 10, 'Rejected: read, integrate, push again')}
 <pre><code class="language-bash">git push --force-with-lease origin feature/login</code></pre>
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">1</div><div class="lz-t">Git remembers</div><div class="lz-d">Your <code>origin/feature/login</code> — where the branch was at your last fetch.</div></div>
@@ -379,8 +381,8 @@ git push --force-with-lease</code></pre>
 <p>There is no config setting that turns plain <code>--force</code> into the safe version, so an alias is the practical answer. Type <code>git pushf</code> and never type <code>--force</code> again.</p>
 
 <h3>The trap that breaks the lease</h3>
-${slide('git-08', 8, 'Bẫy: IDE tự fetch nền làm chốt an toàn gật đầu')}
-${slide('git-08', 9, '--force-if-includes bịt lỗ hổng')}
+${slide('git-08', 8, 'A trap: the IDE\'s background fetch makes the safety check nod')}
+${slide('git-08', 9, '--force-if-includes closes the hole')}
 <div class="callout warn"><code>--force-with-lease</code> compares against your <strong>remote-tracking ref</strong>, not against the server directly. Anything that silently runs <code>git fetch</code> for you — an IDE that polls, a <code>git fetch</code> in a shell prompt, a background sync — updates that ref <em>without you having seen the new commits</em>. The lease then compares "current server state" against "current server state", passes, and overwrites your colleague's work exactly as <code>--force</code> would.</div>
 <pre><code class="language-bash"><span class="tok-comment"># Git 2.30+ closes the hole: also require that your local branch</span>
 <span class="tok-comment"># actually CONTAINS everything you have fetched.</span>
@@ -409,7 +411,7 @@ git config --global alias.pushf <span class="tok-string">"push --force-with-leas
 </div>
 
 <h3>Recovering when someone force-pushed over you</h3>
-${slide('git-08', 11, 'Bị force-push đè: commit vẫn còn, tìm và đặt lại')}
+${slide('git-08', 11, 'Overwritten by a force-push: the commits still exist, find them and put them back')}
 <pre><code class="language-bash"><span class="tok-comment"># Your commits vanished from the server. If you still have them locally:</span>
 git reflog                              <span class="tok-comment"># find your last good commit</span>
 git switch -c rescue e8b4d92            <span class="tok-comment"># park them on a branch</span>
@@ -595,7 +597,7 @@ Updating 4b0bee8..9150435</code></pre>
 <div class="callout danger"><strong>Step one is not Git.</strong> Bots scrape public GitHub for credential patterns continuously and act on findings within <em>minutes</em>. By the time you have read this paragraph, a key pushed to a public repository should be assumed compromised. <strong>Rotate the credential first.</strong> Everything below is cleanup, and cleanup on a key that is still valid is theatre.</div>
 
 <h3>The six steps, in order</h3>
-${slide('git-08', 12, 'Khoá bị lộ: sáu bước, đổi khoá trước')}
+${slide('git-08', 12, 'A leaked key: six steps, change the key first')}
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">1</div><div class="lz-t">Rotate</div><div class="lz-d">Revoke the key at the provider and issue a new one. Minutes matter; nothing else does yet.</div></div>
   <div class="lz-step"><div class="lz-k">2</div><div class="lz-t">Assess</div><div class="lz-d">Public or private? How long was it live? Check the provider's audit log for use you did not make.</div></div>
@@ -606,7 +608,7 @@ ${slide('git-08', 12, 'Khoá bị lộ: sáu bước, đổi khoá trước')}
 </div>
 
 <h3>Finding what is actually in there</h3>
-${slide('git-08', 13, 'Xoá dòng rồi commit không xoá được gì; git grep cần -E')}
+${slide('git-08', 13, 'Deleting the line and committing removes nothing; git grep needs -E')}
 <pre><code class="language-bash">git log -S<span class="tok-string">"sk_live_"</span> --oneline --all      <span class="tok-comment"># the pickaxe from 2.3</span>
 git log --all --full-history -- .env      <span class="tok-comment"># every commit that touched the file</span>
 git grep -nE <span class="tok-string">"AKIA[0-9A-Z]{16}"</span> \$(git rev-list --all) 2&gt;/dev/null | head</code></pre>
@@ -614,8 +616,8 @@ git grep -nE <span class="tok-string">"AKIA[0-9A-Z]{16}"</span> \$(git rev-list 
 <div class="callout warn"><strong>Do not drop the <code>-E</code>.</strong> Without it <code>git grep</code> uses basic regular expressions, where <code>{16}</code> means the literal characters "{16}" — so the search finds nothing and looks like good news. In our test repository the version without <code>-E</code> printed nothing at all, while <code>git grep -lE</code> listed the key in three commits (<code>4e414d5</code>, <code>f0c7fc8</code>, <code>1dcc959</code>). Also note that <code>git log -S</code> lists the commit that <em>removed</em> the secret too: "fix: remove .env" still shows up, because the text changed there.</div>
 
 <h3>git filter-repo</h3>
-${slide('git-08', 14, 'git filter-repo: mọi commit từ chỗ bẩn trở đi đổi mã băm')}
-${slide('git-08', 15, 'Quy trình --sensitive-data-removal mà GitHub khuyên dùng')}
+${slide('git-08', 14, 'git filter-repo: every commit from the dirty one on gets a new hash')}
+${slide('git-08', 15, 'The --sensitive-data-removal process GitHub recommends')}
 <pre><code class="language-bash">pip install git-filter-repo        <span class="tok-comment"># or: brew install git-filter-repo</span></code></pre>
 <div class="callout warn">Use <code>git filter-repo</code>, not <code>git filter-branch</code>. The Git project itself now recommends against <code>filter-branch</code>: it is orders of magnitude slower, and it has documented failure modes that silently corrupt history. Any tutorial still recommending it predates 2019.</div>
 <pre><code class="language-bash"><span class="tok-comment"># Work on a FRESH clone — filter-repo refuses to run on a repo with</span>
@@ -661,7 +663,7 @@ git clone git@github.com:cuonghoang1103/api-backend.git   <span class="tok-comme
 <div class="pitfall co-tieu-de"><strong>The rescue that puts the key back.</strong> In our test, Bình's old clone had one unpushed commit. He saved it with a bundle, re-cloned, fetched the bundle into a branch <code>cuu-binh</code> and cherry-picked his commit — correct so far. But <code>git log -S"sk_live_" --oneline --all</code> in the <em>new</em> clone then printed <code>f0c7fc8</code> and <code>723ea29</code> again: the rescue branch carried the whole old history, key included. One <code>git push --all</code> and the cleanup is undone. Delete the rescue branch right after cherry-picking (<code>git branch -D cuu-binh</code>) and re-run the <code>-S</code> search before any push — it must print nothing.</div>
 
 <h3>The part force-pushing does not fix</h3>
-${slide('git-08', 16, 'Force-push xong vẫn còn sót ở ba chỗ')}
+${slide('git-08', 16, 'After the force-push, it still remains in three places')}
 <div class="callout warn">After a force push the old commits are unreferenced but <strong>not gone from GitHub</strong>. They remain reachable by full hash — <code>github.com/owner/repo/commit/3f8a1c9…</code> still renders — and forks keep their own copies indefinitely. To have them actually purged you must contact GitHub Support and ask, quoting the repository and the SHAs. This is precisely why step 1 is rotation: the cleanup is genuinely incomplete for a while, and only a revoked key is safe.</div>
 
 <h3>Making it not happen again</h3>
@@ -885,7 +887,7 @@ ${DEMO_MOC_9}
 <li>I have removed a fake <code>.env</code> from every commit with <code>git filter-repo</code> and confirmed it with <code>git log -S</code>.</li>
 </ul>
 <p><strong>Questions 11–20</strong> are in English, in the style of an FPT final exam (FE): short, precise, one best answer.</p>
-${slide('git-08', 17, 'Bảng tra nhanh Chương 8')}
+${slide('git-08', 17, 'Quick reference: Chapter 8')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 8 · Kiểm tra</span>

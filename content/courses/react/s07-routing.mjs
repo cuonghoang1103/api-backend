@@ -476,35 +476,35 @@ export default {
 <p>Slide 3–8 thuộc Bài 7.1 (router làm gì, <code>Link</code> so với <code>&lt;a href&gt;</code> đo trên Chromium, React Router 8 và cái bẫy <code>react-router-dom</code>, bảng route, <code>useSearchParams</code>, F5 trên máy chủ tĩnh), 9–14 thuộc 7.2 (layout route, route lồng, ErrorBoundary theo route, cổng đăng nhập, <code>replace</code>, middleware), 15–19 thuộc 7.3 (thư mục theo tính năng, phụ thuộc một chiều, luật lint, alias <code>@/</code>, barrel vòng tròn), 20–24 thuộc 7.4 (HTML rỗng của SPA so với HTML của Next.js, route thành thư mục, <code>next build</code>, Server Component, khi nào nên chuyển). Slide 25–26 là dự án hoàn chỉnh, rồi tới sai lầm hay gặp, bảng tra nhanh và danh sách "tự gõ tiếp dự án". Mọi con số, thông báo lỗi và ảnh chụp đều THẬT: đo ngày 25/09/2026 bằng React 19.3.0, react-router 8.4.0, Vite 8.3.1, Vitest 5.0.1, oxlint 1.85.0, Next.js 16.3.6 và một Chromium thật do Playwright điều khiển.</p>
 </div>
 ${gallery('rx-07', [
-  [1, 'Bìa — Chương 7: Định tuyến và cấu trúc'],
-  [2, 'Bản đồ chương: từ một trang dài thành bảy route có cấu trúc'],
-  [3, 'Router đọc URL rồi chọn component — không tải lại trang'],
-  [4, 'Link giữ app sống — a href tải lại từ đầu (đo trên Chromium)'],
-  [5, 'React Router 8 chỉ còn gói react-router — trộn bản 7 là sập'],
-  [6, 'Bảng route: mỗi mẫu URL một component, :id là tham số, * là 404'],
-  [7, 'useSearchParams: chip thì push, ô tìm thì replace'],
-  [8, 'F5 ở /bac-si/bs-2: máy chủ tĩnh trả 404 nếu không có fallback'],
-  [9, 'Layout route: khung vẽ một lần, Outlet đổi phần ruột'],
-  [10, 'Cây route lồng nhau = cây giao diện lồng nhau'],
-  [11, 'ErrorBoundary theo route: lỗi ở chi tiết, danh sách vẫn sống'],
-  [12, 'Chặn trang cần đăng nhập bằng một layout route gác cổng'],
-  [13, 'Quên replace: đăng nhập xong phải bấm Back ba lần'],
-  [14, 'Middleware chặn trước loader — cổng component thì không'],
-  [15, 'Xếp theo loại file → xếp theo tính năng'],
-  [16, 'Luật phụ thuộc một chiều: app → pages → features → shared'],
-  [17, 'Mỗi tính năng một cửa index.ts — lint chặn đi cửa sau'],
-  [18, 'Alias @/: build xanh chưa chắc dev và test xanh'],
-  [19, 'Barrel vòng tròn: tsc và Vitest không thấy, trình duyệt thì sập'],
-  [20, 'SPA gửi HTML rỗng — Next.js gửi HTML có sẵn nội dung'],
-  [21, 'Route của React Router ↔ thư mục app/ của Next.js'],
-  [22, 'next build dựng sẵn sáu trang bác sĩ'],
-  [23, "Server Component mặc định, 'use client' khi cần tương tác"],
-  [24, 'Khi nào cần Next.js — khi nào Vite SPA là đủ'],
-  [25, 'Dự án sau Chương 7: bảy trang dưới một layout'],
-  [26, 'Đặt lịch đi theo URL: chọn giờ → đăng nhập → form → lịch hẹn'],
-  [27, 'Sai lầm hay gặp ở Chương 7'],
-  [28, 'Bảng tra nhanh Chương 7'],
-  [29, 'Tự gõ tiếp dự án: route, layout, cổng và thư mục theo tính năng'],
+  [1, ['Cover — Chapter 7: Routing and structure', 'Bìa — Chương 7: Định tuyến và cấu trúc']],
+  [2, ['Chapter map: from one long page to seven structured routes', 'Bản đồ chương: từ một trang dài thành bảy route có cấu trúc']],
+  [3, ['The router reads the URL and picks a component, with no page reload', 'Router đọc URL rồi chọn component — không tải lại trang']],
+  [4, ['Link keeps the app alive; a href reloads everything (measured in Chromium)', 'Link giữ app sống — a href tải lại từ đầu (đo trên Chromium)']],
+  [5, ['React Router 8 has only the react-router package; mixing in v7 crashes', 'React Router 8 chỉ còn gói react-router — trộn bản 7 là sập']],
+  [6, ['The route table: one component per URL pattern, :id is a param, * is 404', 'Bảng route: mỗi mẫu URL một component, :id là tham số, * là 404']],
+  [7, ['useSearchParams: push for chips, replace for the search box', 'useSearchParams: chip thì push, ô tìm thì replace']],
+  [8, ['F5 on /bac-si/bs-2: a static server returns 404 without a fallback', 'F5 ở /bac-si/bs-2: máy chủ tĩnh trả 404 nếu không có fallback']],
+  [9, ['Layout routes: the frame renders once, Outlet changes the inside', 'Layout route: khung vẽ một lần, Outlet đổi phần ruột']],
+  [10, ['A nested route tree = a nested interface tree', 'Cây route lồng nhau = cây giao diện lồng nhau']],
+  [11, ['An ErrorBoundary per route: the detail page fails, the list stays alive', 'ErrorBoundary theo route: lỗi ở chi tiết, danh sách vẫn sống']],
+  [12, ['Guarding signed-in pages with one gatekeeping layout route', 'Chặn trang cần đăng nhập bằng một layout route gác cổng']],
+  [13, ['Forget replace: after signing in you must press Back three times', 'Quên replace: đăng nhập xong phải bấm Back ba lần']],
+  [14, ['Middleware blocks before the loader; a component guard does not', 'Middleware chặn trước loader — cổng component thì không']],
+  [15, ['From folders by file type → folders by feature', 'Xếp theo loại file → xếp theo tính năng']],
+  [16, ['The one-way dependency rule: app → pages → features → shared', 'Luật phụ thuộc một chiều: app → pages → features → shared']],
+  [17, ['One index.ts door per feature; lint blocks the back door', 'Mỗi tính năng một cửa index.ts — lint chặn đi cửa sau']],
+  [18, ['The @/ alias: a green build does not mean dev and tests are green', 'Alias @/: build xanh chưa chắc dev và test xanh']],
+  [19, ['A circular barrel: tsc and Vitest miss it, the browser crashes', 'Barrel vòng tròn: tsc và Vitest không thấy, trình duyệt thì sập']],
+  [20, ['An SPA sends empty HTML, Next.js sends HTML with the content in it', 'SPA gửi HTML rỗng — Next.js gửi HTML có sẵn nội dung']],
+  [21, ['React Router routes ↔ the Next.js app/ folder', 'Route của React Router ↔ thư mục app/ của Next.js']],
+  [22, ['next build prerenders six doctor pages', 'next build dựng sẵn sáu trang bác sĩ']],
+  [23, ["Server Components by default, 'use client' when you need interaction", "Server Component mặc định, 'use client' khi cần tương tác"]],
+  [24, ['When you need Next.js, and when a Vite SPA is enough', 'Khi nào cần Next.js — khi nào Vite SPA là đủ']],
+  [25, ['The project after Chapter 7: seven pages under one layout', 'Dự án sau Chương 7: bảy trang dưới một layout']],
+  [26, ['Booking follows the URL: choose a slot → sign in → form → appointment', 'Đặt lịch đi theo URL: chọn giờ → đăng nhập → form → lịch hẹn']],
+  [27, ['Common mistakes in Chapter 7', 'Sai lầm hay gặp ở Chương 7']],
+  [28, ['Quick reference: Chapter 7', 'Bảng tra nhanh Chương 7']],
+  [29, ['Type the project further: routes, layout, guard and folders by feature', 'Tự gõ tiếp dự án: route, layout, cổng và thư mục theo tính năng']],
 ])}
 `,
     },
@@ -524,7 +524,7 @@ ${gallery('rx-07', [
 <p>The examples live in <code>src/vi-du/bai1.tsx</code> and <code>src/vi-du/bai1.test.tsx</code> of the chapter's test project (React 19.3.0, <strong>react-router 8.4.0</strong>, Vitest 5.0.1). The browser measurements come from a small separate Vite project driven by Playwright in a real Chromium. One warning before we start: most tutorials online — and the FER202 slides — are written for React Router <strong>6</strong>. Version 8 (the current one, as of 09/2026) keeps the ideas but changed the package name and the recommended setup, and mixing the two is a crash you will see later in this lesson.</p>
 
 <h3>One page, many URLs: what a router actually does</h3>
-${slide('rx-07', 3, 'Router đọc URL rồi chọn component — không tải lại trang')}
+${slide('rx-07', 3, 'The router reads the URL and picks a component, with no page reload')}
 <p>A classic website has one HTML file per page. Click a link, the browser throws the current page away, asks the server for the next HTML file, and starts from zero: every JavaScript variable is gone, every <code>useState</code> is back to its initial value. An SPA does it differently. The server sends one almost-empty <code>index.html</code> and one JavaScript bundle; after that, "changing page" means <strong>changing the URL in the address bar without asking the server</strong>, and rendering a different component for the new URL.</p>
 <p>You already did half of this by hand in Lesson 5.4: <code>history.pushState</code> changes the URL without reloading, and the <code>popstate</code> event tells you when the user presses Back. A router is that code, finished and generalised:</p>
 <ul>
@@ -543,7 +543,7 @@ ${slide('rx-07', 3, 'Router đọc URL rồi chọn component — không tải l
 </ol>
 
 <h3>Installing it — and the package-name trap</h3>
-${slide('rx-07', 5, 'React Router 8 chỉ còn gói react-router — trộn bản 7 là sập')}
+${slide('rx-07', 5, 'React Router 8 has only the react-router package; mixing in v7 crashes')}
 <p>The test project already has the router installed. This is what npm says about it and about the package every older tutorial tells you to install:</p>
 ${out(OUT.npm)}
 <p>Read those four answers carefully, because they explain a lot of confused Stack Overflow questions:</p>
@@ -570,7 +570,7 @@ ${out(OUT.tronDom)}
 <p>This course uses <strong>Data Mode</strong>: it is plain React + Vite (no extra build plugin to learn), the route table is ordinary data you can test, and it unlocks error boundaries and middleware, which Lesson 7.2 needs. Framework Mode is the subject of the comparison in Lesson 7.4.</p>
 
 <h3>Your first route table</h3>
-${slide('rx-07', 6, 'Bảng route: mỗi mẫu URL một component, :id là tham số, * là 404')}
+${slide('rx-07', 6, 'The route table: one component per URL pattern, :id is a param, * is 404')}
 <p>In Data Mode the routes are an array of plain objects, created <strong>outside</strong> any component. Each object says "for this <code>path</code>, render this <code>Component</code>":</p>
 ${pre('tsx', SN.routesBai1)}
 <ul>
@@ -583,7 +583,7 @@ ${pre('tsx', SN.mainThu)}
 <div class="callout"><p><strong>JS quick reminder — why "outside any component"?</strong> A component function runs again on every render. If you wrote <code>const router = createBrowserRouter(…)</code> inside <code>App</code>, every render would build a brand-new router and throw away the old one's state (current location, pending navigations). Code at the top level of a module runs <strong>once</strong>, when the file is first imported. The docs say it directly: data routers "should not be held in React state… create your router once outside of the React tree".</p></div>
 
 <h3><code>Link</code>, not <code>&lt;a href&gt;</code> — measured</h3>
-${slide('rx-07', 4, 'Link giữ app sống — a href tải lại từ đầu (đo trên Chromium)')}
+${slide('rx-07', 4, 'Link keeps the app alive; a href reloads everything (measured in Chromium)')}
 <p>"Just use <code>Link</code>" is easy to say. Here is what the difference costs, measured. The browser project keeps a counter in <code>useState</code> in a component that stays on screen, and counts real page loads in <code>sessionStorage</code> (which survives a reload):</p>
 ${pre('tsx', SN.boDem)}
 <p>A Playwright script presses "Tăng bộ đếm" three times, then clicks the <code>Link</code>, comes back, and clicks the plain <code>&lt;a href&gt;</code>, recording every network request in between:</p>
@@ -635,7 +635,7 @@ ${out(OUT.navigate)}
 <p>Rule of thumb: if the user clicks something that <em>goes somewhere</em>, render a <code>Link</code> (it is a real link, keyboard and screen-reader friendly, openable in a new tab). Use <code>navigate</code> only <em>after</em> an action — a button that saves and then moves on.</p>
 
 <h3><code>useSearchParams</code>: goodbye, hand-written URL hook</h3>
-${slide('rx-07', 7, 'useSearchParams: chip thì push, ô tìm thì replace')}
+${slide('rx-07', 7, 'useSearchParams: push for chips, replace for the search box')}
 <p>In Lesson 5.4 you wrote <code>useBoLocUrl</code> yourself: <code>pushState</code>, <code>replaceState</code>, a <code>popstate</code> listener with cleanup, and a trap where <code>pushState</code> alone did not re-render. With a router, all of that is one hook. <code>useSearchParams</code> returns the current query string as a <code>URLSearchParams</code> and a setter that navigates:</p>
 ${pre('tsx', SN.danhSachLoc)}
 <div class="callout"><p><strong>JS quick reminder — two operators in this code.</strong> <code>sp.get('q') ?? ''</code> uses <em>nullish coalescing</em>: "if the left side is <code>null</code> or <code>undefined</code>, use the right side". (Unlike <code>||</code>, it does not replace <code>''</code> or <code>0</code>.) <code>setSp((prev) =&gt; …)</code> passes a function instead of a value — the same "updater" idea as <code>setState(x =&gt; x + 1)</code> in Chapter 2: you build the next params from the <em>current</em> ones, so setting <code>ck</code> keeps <code>q</code>.</p></div>
@@ -658,7 +658,7 @@ ${out(OUT.link)}
 ${out(OUT.bai1Tong)}
 
 <h3>F5 on a sub-page: the server must know the fallback</h3>
-${slide('rx-07', 8, 'F5 ở /bac-si/bs-2: máy chủ tĩnh trả 404 nếu không có fallback')}
+${slide('rx-07', 8, 'F5 on /bac-si/bs-2: a static server returns 404 without a fallback')}
 <p>Routing happens in the browser. But when the user presses F5 on <code>/bac-si/bs-2</code>, or opens that link from Zalo, the browser asks the <strong>server</strong> for <code>/bac-si/bs-2</code> — and after <code>vite build</code>, the server only has <code>index.html</code> and some files in <code>assets/</code>. What it answers depends on the server. Measured on the built browser project, first with <code>vite preview</code>, then with Python's plain static file server:</p>
 ${out(OUT.preview)}
 ${out(OUT.staticF5)}
@@ -925,7 +925,7 @@ ${LINK('https://react.dev/learn/build-a-react-app-from-scratch#routing', '📄',
 <p>The examples are in <code>src/vi-du/bai2.tsx</code> and <code>src/vi-du/bai2.test.tsx</code> (react-router 8.4.0, Zustand 5.0.15). Every number below is printed by those tests.</p>
 
 <h3>Layout routes: draw the frame once, swap the middle with <code>&lt;Outlet /&gt;</code></h3>
-${slide('rx-07', 9, 'Layout route: khung vẽ một lần, Outlet đổi phần ruột')}
+${slide('rx-07', 9, 'Layout routes: the frame renders once, Outlet changes the inside')}
 <p>A <strong>layout route</strong> is a route whose component renders the shared frame plus an <code>&lt;Outlet /&gt;</code> — a placeholder where the matching child route is drawn. The frame of the lesson counts how many times it gets mounted:</p>
 ${pre('tsx', SN.khungChinh)}
 <p>Then the routes become a tree: the layout at <code>/</code>, the pages as its <code>children</code>. Child paths are <em>relative</em> — <code>'bac-si'</code> under <code>'/'</code> means <code>/bac-si</code>:</p>
@@ -941,7 +941,7 @@ ${out(OUT.layout)}
 ${SD.cayEn}
 
 <h3>Nested routes = nested screens: list on the left, detail on the right</h3>
-${slide('rx-07', 10, 'Cây route lồng nhau = cây giao diện lồng nhau')}
+${slide('rx-07', 10, 'A nested route tree = a nested interface tree')}
 <p>Layouts are not only for the whole app. <code>/bac-si</code> can itself be a layout: the doctor list on the left and an <code>&lt;Outlet /&gt;</code> on the right for whichever doctor is selected:</p>
 ${pre('tsx', SN.khungBacSi)}
 <p><code>&lt;NavLink to={bs.id}&gt;</code> has no leading slash: it is a <strong>relative link</strong>, resolved against the route it is rendered in, so <code>bs-2</code> inside <code>/bac-si</code> becomes <code>/bac-si/bs-2</code>. Move the whole section to <code>/phong-kham/bac-si</code> one day and the links follow.</p>
@@ -955,7 +955,7 @@ ${out(OUT.long)}
 <p><code>router.state.matches</code> is that chain: <code>/</code> › <code>bac-si</code> › <code>:id</code>. Reading URL from left to right is reading the screen from outside in.</p>
 
 <h3>Loaders and route error boundaries: an error stays in its panel</h3>
-${slide('rx-07', 11, 'ErrorBoundary theo route: lỗi ở chi tiết, danh sách vẫn sống')}
+${slide('rx-07', 11, 'An ErrorBoundary per route: the detail page fails, the list stays alive')}
 <p>In Data Mode a route can have a <strong><code>loader</code></strong>: a function the router calls <em>before</em> rendering the route, with the URL params. What it returns is read in the component with <code>useLoaderData</code>. If it <strong>throws</strong>, the router does not render the component at all; it renders the nearest <strong><code>ErrorBoundary</code></strong> instead:</p>
 ${pre('tsx', SN.taiBacSi)}
 ${pre('tsx', SN.loiChiTiet)}
@@ -972,7 +972,7 @@ ${out(OUT.hydrate)}
 <div class="callout"><p><strong>Loaders or TanStack Query?</strong> Chapter 6 already gives you loading, error and caching states with TanStack Query inside components, and the project keeps doing that. Loaders shine when the data is needed <em>before</em> the page can render at all (the router can start fetching in parallel with loading the page's code). Companies that use both often call <code>queryClient.ensureQueryData(...)</code> inside the loader, so the router starts the fetch early and TanStack Query still owns the cache. Know that the pattern exists; you do not need it to build this project.</p></div>
 
 <h3>Pages that need a login: a layout route as a gatekeeper</h3>
-${slide('rx-07', 12, 'Chặn trang cần đăng nhập bằng một layout route gác cổng')}
+${slide('rx-07', 12, 'Guarding signed-in pages with one gatekeeping layout route')}
 <p>"My appointments" must not open for someone who is not logged in: it should send them to the login page and, once logged in, bring them back to where they were going. The lesson fakes the login state with a tiny Zustand store (real tokens come in Chapter 14):</p>
 ${pre('tsx', SN.storeDangNhap)}
 <p>The guard is a pathless layout route. Not logged in → render <code>&lt;Navigate&gt;</code>, which redirects as soon as it renders; logged in → render <code>&lt;Outlet /&gt;</code>, so the protected children appear as if the guard were not there:</p>
@@ -983,7 +983,7 @@ ${pre('tsx', SN.trangDangNhap)}
 ${SD.gacEn}
 
 <h3>The <code>replace</code> that saves the Back button — measured</h3>
-${slide('rx-07', 13, 'Quên replace: đăng nhập xong phải bấm Back ba lần')}
+${slide('rx-07', 13, 'Forget replace: after signing in you must press Back three times')}
 <p>Both redirects in the guard flow use <code>replace</code>. To see why, the test runs the same story with and without it: start at <code>/</code>, click "Lịch hẹn", get bounced to the login page, log in, arrive at "Lịch hẹn của tôi" — then press Back until the home page appears:</p>
 ${pre('tsx', SN.testBack)}
 ${out(OUT.chan)}
@@ -993,7 +993,7 @@ ${out(OUT.vong)}
 <p>The URL did change to <code>/dang-nhap</code> — but the page is an empty <code>&lt;div&gt;</code>: the guard sits above the login page too, sees "not logged in", and renders <code>&lt;Navigate&gt;</code> (which draws nothing) instead of the <code>&lt;Outlet /&gt;</code>. No error, no warning — a blank screen. The login page, the 404 page and every public page must live outside the guard. When a guard "blocks everything" or "does nothing", draw the route tree on paper and check which branch each page is in.</p>
 
 <h3>Middleware: stop the request before anything loads</h3>
-${slide('rx-07', 14, 'Middleware chặn trước loader — cổng component thì không')}
+${slide('rx-07', 14, 'Middleware blocks before the loader; a component guard does not')}
 <p>The component guard has a blind spot that only shows up once routes have loaders. The router runs <strong>all loaders of the matched branch before rendering anything</strong> — and the guard <em>is</em> rendering. So by the time <code>YeuCauDangNhap</code> decides to redirect, the loader of "Lịch hẹn" has already run. Data Mode in v8 has a tool that runs earlier: route <strong><code>middleware</code></strong>, functions that run in order before the loaders of a navigation. Throwing <code>redirect(...)</code> there cancels the navigation before any loader starts:</p>
 ${pre('tsx', SN.canDangNhap)}
 <p>The last test opens <code>/lich-hen</code> while logged out, once with each guard, and counts how often the (fake) appointments loader ran:</p>
@@ -1200,12 +1200,12 @@ ${LINK('https://reactrouter.com/how-to/middleware', '📄', 'React Router — Mi
 <p>Everything is done on the chapter's project (the one you will build in the project lesson). Commands: <code>npx tsc</code>, <code>npx vitest run</code>, <code>npx vite build</code>, the Vite dev server in a real Chromium, and <strong>oxlint 1.85.0</strong> (the linter the Vite template ships with).</p>
 
 <h3>By file type: fine while small, painful as it grows</h3>
-${slide('rx-07', 15, 'Xếp theo loại file → xếp theo tính năng')}
+${slide('rx-07', 15, 'From folders by file type → folders by feature')}
 <p>Before this chapter, the folders held: <code>components/</code> 24 files, <code>hooks/</code> 13, <code>logic/</code> 9, <code>store/</code> 3, plus <code>schema/</code>, <code>api/</code>, <code>dat-lich/</code>, <code>mocks/</code>. The "doctor" feature alone — card, list, filter chips, search box, detail, list page, two hooks, three logic files, the favourites store — was spread over <strong>four</strong> of them. Sorting by type answers "where are all the hooks?", a question nobody asks at work. The questions people ask are "where is everything about booking?" and "can I delete the reviews feature without breaking checkout?"</p>
 <p>Sorting by <strong>feature (tính năng)</strong> answers those. After this lesson the "doctor" feature is one folder, and deleting a feature is deleting one folder.</p>
 
 <h3>Four layers: <code>app/</code>, <code>pages/</code>, <code>features/</code>, <code>shared/</code></h3>
-${slide('rx-07', 16, 'Luật phụ thuộc một chiều: app → pages → features → shared')}
+${slide('rx-07', 16, 'The one-way dependency rule: app → pages → features → shared')}
 <table>
 <thead><tr><th>Folder</th><th>What lives there</th><th>May import</th></tr></thead>
 <tbody>
@@ -1236,7 +1236,7 @@ ${out(OUT.tscDon)}
 <p>Do not panic at 100. Read the codes: <strong>TS2307</strong> "Cannot find module" is every import whose target moved — that is the real list. <strong>TS7006</strong> "implicitly has an 'any' type" and <strong>TS2339</strong> are <em>consequences</em>: once a module cannot be found, TypeScript no longer knows the types of what it exported, so callbacks that use them lose their types too. Fix the 81 missing modules and the other 19 disappear by themselves. Two practical tips: VS Code updates imports automatically when you move a file <em>inside the editor</em> (not in a terminal), and <code>tsc</code> is the check that you did not miss one — run it until it prints nothing.</p>
 
 <h3>The <code>@/</code> alias: one source of truth — and a green build that lies</h3>
-${slide('rx-07', 18, 'Alias @/: build xanh chưa chắc dev và test xanh')}
+${slide('rx-07', 18, 'The @/ alias: a green build does not mean dev and tests are green')}
 <p>With deeper folders, relative imports turn into <code>'../../../du-lieu/chuyen-khoa'</code>. Everyone counts dots wrong, and moving a file breaks them again. An <strong>alias</strong> gives the <code>src/</code> folder a fixed name: <code>'@/du-lieu/chuyen-khoa'</code> works from any depth. It has to be declared where the tools can read it. The project declares it once, in TypeScript's config:</p>
 ${pre('json', SN.tsPaths)}
 <p>Now <code>tsc</code> understands <code>@/</code>. Here is what happened next, in order — the lesson is in the middle line:</p>
@@ -1249,7 +1249,7 @@ ${out(OUT.vitestSau)}
 <div class="pitfall co-tieu-de"><strong>Trap — "the build is green" is not "the project works".</strong> Here the CI step <code>vite build</code> would have passed while every developer's <code>npm run dev</code> showed a 500 and every test failed. The reverse also happens (tests green, build red). After changing configuration — aliases, plugins, environment variables — run all three: <code>npx tsc -b</code>, <code>npx vitest run</code>, <code>npx vite build</code>, and open the dev server once. Also resist the older fix of declaring the alias a second time in <code>resolve.alias</code>: two sources of truth drift apart the first time someone adds <code>@/assets</code> to only one of them.</div>
 
 <h3>One door per feature: <code>index.ts</code></h3>
-${slide('rx-07', 17, 'Mỗi tính năng một cửa index.ts — lint chặn đi cửa sau')}
+${slide('rx-07', 17, 'One index.ts door per feature; lint blocks the back door')}
 <p>Each feature exports what the outside may use from a single file — its <strong>public API</strong>. Everything else in the folder is private and can be renamed or moved freely:</p>
 ${pre('ts', SN.indexBacSi)}
 ${pre('ts', SN.indexDatLich)}
@@ -1267,7 +1267,7 @@ ${out(OUT.oxlintSaoMot)}
 <p>A single <code>*</code> matches <strong>one</strong> path segment, so <code>@/features/*/*</code> matched <code>@/features/bac-si/KhuBacSi</code> but not <code>@/features/bac-si/hooks/useBacSi</code> (three segments after <code>features</code>), and <code>../../*</code> missed <code>../../../du-lieu/chuyen-khoa</code>. <code>**</code> matches any number of segments. The general lesson is the one this course keeps repeating: <em>test the checker</em> — a lint rule that never fires looks exactly like a codebase that never breaks it.</p>
 
 <h3>Barrel cycles: <code>tsc</code> and Vitest say nothing, the browser goes blank</h3>
-${slide('rx-07', 19, 'Barrel vòng tròn: tsc và Vitest không thấy, trình duyệt thì sập')}
+${slide('rx-07', 19, 'A circular barrel: tsc and Vitest miss it, the browser crashes')}
 <p>Why forbid features importing each other, if TypeScript is happy? Here is the bug the rule prevents, reproduced on the real project and then removed. Someone adds a schema to the appointments feature that reuses the patient schema from the booking feature, and the booking hook starts reading appointments:</p>
 ${pre('ts', SN.vongSchema)}
 <p>Now <code>dat-lich</code> imports <code>lich-hen</code> and <code>lich-hen</code> imports <code>dat-lich</code>: an <strong>import cycle</strong>. Four tools, four answers:</p>
@@ -1490,7 +1490,7 @@ ${LINK('https://github.com/alan2207/bulletproof-react/blob/master/docs/project-s
 <p>The Next.js project is <code>ch07-next</code> (next 16.3.6, react 19.3.0, the same <code>du-lieu/bac-si.ts</code> and <code>types.ts</code> as the Vite app). The SPA it is compared with is the browser project from Lesson 7.1, built with <code>vite build</code> and served with <code>vite preview</code>.</p>
 
 <h3>The first difference: what the server sends</h3>
-${slide('rx-07', 20, 'SPA gửi HTML rỗng — Next.js gửi HTML có sẵn nội dung')}
+${slide('rx-07', 20, 'An SPA sends empty HTML, Next.js sends HTML with the content in it')}
 <p>Ask both apps for the page of BS. Trần Thu Hà the way a crawler, a link-preview bot or a slow phone first sees it: raw HTML, no JavaScript executed.</p>
 ${out(OUT.spaCurl)}
 ${out(OUT.nextCurl)}
@@ -1505,7 +1505,7 @@ ${SD.csrEn}
 <p>Why companies care: pages people find through search or share on social apps (a clinic's doctor profiles, a shop's products, a blog) want content in the HTML; phones on slow networks see text before the JavaScript arrives. Pages behind a login (a dashboard, "my appointments") mostly do not care — nobody searches for them.</p>
 
 <h3>Our routes, as folders</h3>
-${slide('rx-07', 21, 'Route của React Router ↔ thư mục app/ của Next.js')}
+${slide('rx-07', 21, 'React Router routes ↔ the Next.js app/ folder')}
 <p>Next.js has no route table. In its App Router, <strong>the folder structure under <code>app/</code> is the route table</strong>: each folder is a URL segment, a <code>page.tsx</code> inside makes it a page, and special file names play the roles Lesson 7.2 gave to route fields. The clinic's routes, translated:</p>
 <table>
 <thead><tr><th>React Router (this chapter)</th><th>Next.js App Router</th></tr></thead>
@@ -1529,7 +1529,7 @@ ${pre('tsx', SN.nextLayout)}
 ${pre('tsx', SN.nextDanhSach)}
 
 <h3><code>next build</code> pre-renders six doctor pages</h3>
-${slide('rx-07', 22, 'next build dựng sẵn sáu trang bác sĩ')}
+${slide('rx-07', 22, 'next build prerenders six doctor pages')}
 <p>The detail page is where the model differs most:</p>
 ${pre('tsx', SN.nextChiTiet)}
 <div class="callout"><p><strong>JS quick reminder — <code>async</code> / <code>await</code>.</strong> A function marked <code>async</code> always returns a Promise (a "value that arrives later"). Inside it, <code>await something</code> pauses that function until the Promise settles and gives you its value — without blocking anything else. In Next.js 15 and later, <code>params</code> is a Promise, so the page component is <code>async</code> and writes <code>const { id } = await params;</code>. Server Components are allowed to be async; components in a Vite SPA are not.</p></div>
@@ -1541,7 +1541,7 @@ ${out(OUT.nextBuild)}
 <p>The legend at the bottom is the point: <code>○</code> pages are static, <code>●</code> pages were generated from <code>generateStaticParams</code> — six HTML files, one per doctor, created at build time. A CDN can serve them like images. The Vite build, for comparison, produces one <code>index.html</code> for every URL.</p>
 
 <h3>Server Components by default, <code>'use client'</code> when you need interaction</h3>
-${slide('rx-07', 23, "Server Component mặc định, 'use client' khi cần tương tác")}
+${slide('rx-07', 23, "Server Components by default, 'use client' when you need interaction")}
 <p>Everything in <code>app/</code> is a <strong>Server Component</strong> unless you say otherwise: it runs on the server, its code is <em>not</em> sent to the browser, and it cannot use state, effects or event handlers — because there is no browser where it runs. Anything interactive goes into a file that starts with <code>'use client'</code>:</p>
 ${pre('tsx', SN.nextNut)}
 <p>The page stays a Server Component and simply renders <code>&lt;NutYeuThich /&gt;</code>; Next.js sends only the button's code to the browser. What happens when you forget — say you copy a component from the Vite app as it is:</p>
@@ -1551,7 +1551,7 @@ ${out(OUT.nextLoi)}
 ${SD.serverEn}
 
 <h3>When you need Next.js — and when a Vite SPA is enough</h3>
-${slide('rx-07', 24, 'Khi nào cần Next.js — khi nào Vite SPA là đủ')}
+${slide('rx-07', 24, 'When you need Next.js, and when a Vite SPA is enough')}
 <table>
 <thead><tr><th>Question</th><th>Vite SPA + React Router is fine</th><th>Reach for Next.js (or React Router Framework Mode)</th></tr></thead>
 <tbody>
@@ -1745,7 +1745,7 @@ ${LINK('https://react.dev/learn/creating-a-react-app', '📄', 'react.dev — Cr
 <p class="lead">Time to turn the one long page into an app with addresses. By the end of this lesson every screen of the clinic has its own URL, the booking flow survives F5 and a shared link at every step, "My appointments" asks for a login and brings you back afterwards, and the code lives in feature folders that a linter keeps apart. You type it; the tests below tell you when you are done.</p>
 
 <h3>What you will build</h3>
-${slide('rx-07', 25, 'Dự án sau Chương 7: bảy trang dưới một layout')}
+${slide('rx-07', 25, 'The project after Chapter 7: seven pages under one layout')}
 <table>
 <thead><tr><th>URL</th><th>Page</th><th>Login</th></tr></thead>
 <tbody>
@@ -1761,7 +1761,7 @@ ${slide('rx-07', 25, 'Dự án sau Chương 7: bảy trang dưới một layout'
 <p><strong>Starting point: the project after Chapter 6</strong> — in particular <code>src/api/</code> (<code>http.ts</code>, <code>khoa.ts</code>, <code>phong-kham.ts</code>), the hooks <code>useBacSi</code>, <code>useKhungGio</code>, <code>useDatLich</code>, <code>useLichHen</code>/<code>useHuyLichHen</code>, <code>src/mocks/</code> (MSW), <code>FormDatLich</code> + <code>schema/dat-lich.ts</code>, <code>KhuBacSi</code>, <code>LichHenCuaToi</code>, <code>useBoLocUrl</code> + <code>logic/bo-loc-url.ts</code>, <code>store/dat-lich-store.ts</code> and <code>src/test/render.tsx</code>. Measured on that starting point: 21 test files, 81 tests, all green. <code>react-router</code> 8.4.0 is already in <code>package.json</code> of the course template; if yours lacks it: <code>npm install react-router</code> — <strong>not</strong> <code>react-router-dom</code> (Lesson 7.1).</p>
 
 <h3>Plan before typing</h3>
-${slide('rx-07', 26, 'Đặt lịch đi theo URL: chọn giờ → đăng nhập → form → lịch hẹn')}
+${slide('rx-07', 26, 'Booking follows the URL: choose a slot → sign in → form → appointment')}
 <p>Three decisions, made on paper first:</p>
 <ol>
 <li><strong>Where does each piece of state live now?</strong> Chapter 5 kept the booking steps in a reducer. With routes, the steps <em>are</em> URLs: the doctor is <code>:id</code>, the day is <code>?ngay=</code>, the slot is <code>:khungGioId</code>. Everything the booking page needs is in its address, so F5, Back and "send this link to my mother" all work. The reducer and its <code>LuongDatLich</code> component are deleted (with their 13 tests). What stays out of the URL: favourites (Zustand, personal), server data (TanStack Query), "just booked lh-1" (<code>location.state</code> — nice to show once, not needed to work).</li>
@@ -1774,7 +1774,7 @@ ${out(OUT.chup)}
 ${SD.luongEn}
 
 <h3>🛠 Keep building the project</h3>
-${slide('rx-07', 29, 'Tự gõ tiếp dự án: route, layout, cổng và thư mục theo tính năng')}
+${slide('rx-07', 29, 'Type the project further: routes, layout, guard and folders by feature')}
 <div class="callout ok"><p><strong>Starting point:</strong> the project after Chapter 6 (files listed above). Do the steps in order; run <code>npx tsc -b</code> after each one.</p><ol>
 <li><strong>Move to feature folders</strong> (Lesson 7.3): create <code>app/</code>, <code>pages/</code>, <code>features/{bac-si,dat-lich,lich-hen,dang-nhap}/</code>, <code>shared/{api,ui,hooks,logic,store}/</code>; move the files; add <code>"paths": { "@/*": ["./src/*"] }</code> to <code>tsconfig.app.json</code> and <code>resolve: { tsconfigPaths: true }</code> to <code>vite.config.ts</code>; fix imports until <code>tsc</code> is silent. Delete <code>LuongDatLich</code>, <code>luong-dat-lich.ts</code>, <code>App.tsx</code> and their tests.</li>
 <li><strong><code>shared/duong-dan.ts</code></strong>: every URL of the app as a constant or a function.</li>
@@ -2043,7 +2043,7 @@ ${LINK('https://react.dev/learn/build-a-react-app-from-scratch#routing', '📄',
 <li>I can organise a project into <code>app/ · pages/ · features/ · shared/</code>, configure the <code>@/</code> alias, and enforce the rules with lint.</li>
 <li>I can say when a Vite SPA is enough and when a page should be server-rendered with Next.js.</li>
 </ul>
-${slide('rx-07', 28, 'Bảng tra nhanh Chương 7')}
+${slide('rx-07', 28, 'Quick reference: Chapter 7')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 7 · Kiểm tra</span>

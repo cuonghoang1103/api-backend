@@ -306,10 +306,10 @@ export default {
     requirements: 'Đã học PRO192 (OOP). Quen Java/C# giúp học Dart nhanh. Cần cài Flutter SDK + một emulator/thiết bị.',
   },
   sections: [
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Vì sao Flutter, Dart, cây widget.', lessons: [intro] },
-    { title: 'Chương 1 — Dart & widget|||Chapter 1 — Dart & widgets', description: 'Dart cơ bản, Stateless/Stateful, bố cục.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — State & điều hướng|||Chapter 2 — State & navigation', description: 'setState, Provider, Navigator.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Async & REST|||Chapter 3 — Async & REST', description: 'Future/async-await, http, FutureBuilder.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Lưu cục bộ & thông báo|||Chapter 4 — Storage & notifications', description: 'SharedPreferences/SQLite, local/push.', lessons: [c4, c4q] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Vì sao Flutter, Dart, cây widget.', lessons: [intro] },
+    { title: 'Chapter 1 — Dart & widgets|||Chương 1 — Dart & widget', description: 'Dart cơ bản, Stateless/Stateful, bố cục.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — State & navigation|||Chương 2 — State & điều hướng', description: 'setState, Provider, Navigator.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Async & REST|||Chương 3 — Async & REST', description: 'Future/async-await, http, FutureBuilder.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Storage & notifications|||Chương 4 — Lưu cục bộ & thông báo', description: 'SharedPreferences/SQLite, local/push.', lessons: [c4, c4q] },
   ],
 };

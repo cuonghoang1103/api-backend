@@ -64,12 +64,12 @@ export default {
 <p class="nhan">📐 Step 0 — how many check bits do you need? The rule is <code>2<sup>k</sup> &gt;= m + k + 1</code>, where <em>m</em> = data bits and <em>k</em> = check bits. Reasoning: the syndrome is a <em>k</em>-bit number, so it has 2<sup>k</sup> possible values; it must be able to say "no error" (1 value) or "bit number <em>i</em> is wrong" for each of the <em>m</em> + <em>k</em> bits of the stored word.</p>
 <table>
 <tr><th>Data bits m</th><th>Smallest k with 2<sup>k</sup> &gt;= m+k+1</th><th>Check</th><th>Total word</th><th>Overhead</th></tr>
-<tr><td>8</td><td><strong>4</strong></td><td>2<sup>4</sup> = 16 &gt;= 13 ✓ (k = 3 gives 8 &lt; 12 ✗)</td><td>12</td><td>50,0%</td></tr>
-<tr><td>16</td><td><strong>5</strong></td><td>32 &gt;= 22 ✓</td><td>21</td><td>31,25%</td></tr>
-<tr><td>32</td><td><strong>6</strong></td><td>64 &gt;= 39 ✓</td><td>38</td><td>18,75%</td></tr>
-<tr><td>64</td><td><strong>7</strong></td><td>128 &gt;= 72 ✓</td><td>71</td><td>10,94%</td></tr>
-<tr><td>128</td><td><strong>8</strong></td><td>256 &gt;= 137 ✓</td><td>136</td><td>6,25%</td></tr>
-<tr><td>256</td><td><strong>9</strong></td><td>512 &gt;= 266 ✓</td><td>265</td><td>3,52%</td></tr>
+<tr><td>8</td><td><strong>4</strong></td><td>2<sup>4</sup> = 16 &gt;= 13 ✓ (k = 3 gives 8 &lt; 12 ✗)</td><td>12</td><td>50.0%</td></tr>
+<tr><td>16</td><td><strong>5</strong></td><td>32 &gt;= 22 ✓</td><td>21</td><td>31.25%</td></tr>
+<tr><td>32</td><td><strong>6</strong></td><td>64 &gt;= 39 ✓</td><td>38</td><td>18.75%</td></tr>
+<tr><td>64</td><td><strong>7</strong></td><td>128 &gt;= 72 ✓</td><td>71</td><td>10.94%</td></tr>
+<tr><td>128</td><td><strong>8</strong></td><td>256 &gt;= 137 ✓</td><td>136</td><td>6.25%</td></tr>
+<tr><td>256</td><td><strong>9</strong></td><td>512 &gt;= 266 ✓</td><td>265</td><td>3.52%</td></tr>
 </table>
 <p class="nhan">📐 Step 1 — where the bits live (this is Figure 6.9, the previous slide, and the top three rows of this one). Check bits take the <strong>power-of-two positions 1, 2, 4, 8</strong>; data bits fill everything else. A bit at position <em>p</em> belongs to check group C<em>j</em> exactly when bit <em>j</em> is set in the binary of <em>p</em>:</p>
 <table>
@@ -166,7 +166,7 @@ C8' = 1 XOR 1 XOR 0 XOR 0       = 0</pre>
 <tr><td>0</td><td>disagrees</td><td>The overall parity bit itself is the damaged one</td><td>data is fine</td></tr>
 </table>
 <p class="dap-an">✅ Verified by exhaustive machine check on the 13-bit (8 data + 4 check + 1 overall) version of the code from slide 21: for all 256 data words, <strong>every single-bit error</strong> was classified as "single error at position <em>p</em>" with the right <em>p</em>, and <strong>every one of the 78 possible two-bit pairs</strong> was classified as "double error, detect only". 100% correct, no exceptions. Worked example: take the slide-21 codeword 0 0 1 1 0 1 0 0 1 1 1 1 whose overall parity bit is 1; flip positions 6 and 7 → syndrome = 0001 = 1, which <em>looks</em> like "bit 1 is broken", but the overall parity still agrees ⇒ SEC-DED refuses and reports an uncorrectable double error. Without the extra bit, the machine would have flipped bit 1 and handed the program silently corrupt data.</p>
-<p class="meo">💡 Remember it as a parity of parities. One bit-count tells you <em>how many</em> errors (odd or even); the syndrome tells you <em>where</em>. Odd + somewhere = fix it. Even + somewhere = two errors, give up honestly. The whole trick costs exactly <strong>one</strong> extra bit — look back at Table 6.2 (slide 19): for 64 data bits, SEC needs 7 check bits and SEC-DED needs 8, i.e. 10,94% overhead becomes 12,5%.</p>
+<p class="meo">💡 Remember it as a parity of parities. One bit-count tells you <em>how many</em> errors (odd or even); the syndrome tells you <em>where</em>. Odd + somewhere = fix it. Even + somewhere = two errors, give up honestly. The whole trick costs exactly <strong>one</strong> extra bit — look back at Table 6.2 (slide 19): for 64 data bits, SEC needs 7 check bits and SEC-DED needs 8, i.e. 10.94% overhead becomes 12.5%.</p>
 <p class="pitfall">⚠️ The classic exam error is to say "SEC-DED corrects two errors". It does not — it <strong>detects</strong> two and corrects one. Nor does it promise anything at all about three errors: with three flips the parity is odd again, so the machine believes it is a single error and corrupts the word. Real servers push that risk down with <strong>Chipkill / SDDC</strong>-class codes and with scrubbing, not by trusting SEC-DED further than it goes.</p>`,
         `<p class="y-chinh">🎯 Sáu hình Venn cho thấy, không cần một công thức nào, vì sao phải thêm <strong>MỘT bit kiểm tra nữa</strong> để đi từ "sửa được một lỗi" sang "sửa một lỗi <em>VÀ nhận ra hai lỗi</em>". Mỗi vòng tròn là một nhóm chẵn lẻ; bốn vùng giao bên trong chứa bit dữ liệu; ô vuông nhỏ bên dưới chứa <strong>bit chẵn lẻ TOÀN CỤC</strong> phủ cả từ.</p>
 <p class="pitfall">⚠️ Trước hết, một lỗi gõ ngay trên slide. Tiêu đề in "Hamming <strong>SEC-DEC</strong> Code". Tên chuẩn là <strong>SEC-DED</strong> — <em>Single-Error Correction, Double-Error Detection</em> — và chính slide 19 của deck này viết đúng "Single-Error Correction/Double-Error Detection". Đi thi cứ viết SEC-DED; "DEC" là lỡ tay, không phải một sơ đồ khác.</p>
@@ -344,9 +344,9 @@ Tổ chức thành 16 M địa chỉ x 16 bit = thiết bị 16M x 16
 <tr><td>Burst (this figure)</td><td>2 + 4 = <strong>6</strong></td><td>1</td></tr>
 <tr><td>Four separate reads, each paying its own latency (2 latency + 1 data)</td><td>4 × 3 = <strong>12</strong></td><td>4</td></tr>
 </table>
-<p class="dap-an">✅ Bursting is <strong>2× faster here (12 → 6 cycles, a 50% saving)</strong>, and the advantage grows with burst length: at B = 8 it is 2 + 8 = 10 versus 24, i.e. 2,4×. This is the hardware cashing in the <em>spatial locality</em> of Chapter 4 — and it is precisely why a cache line is fetched as a burst, not word by word.</p>
+<p class="dap-an">✅ Bursting is <strong>2× faster here (12 → 6 cycles, a 50% saving)</strong>, and the advantage grows with burst length: at B = 8 it is 2 + 8 = 10 versus 24, i.e. 2.4×. This is the hardware cashing in the <em>spatial locality</em> of Chapter 4 — and it is precisely why a cache line is fetched as a burst, not word by word.</p>
 <p class="pitfall">⚠️ Honest note about this particular rendering: the caption says CAS latency = 2, but on the slide as drawn the first data word <strong>DOUT A0 sits on the T3 tick</strong>, three ticks after READ A at T0. Go with the caption's definition (that is what is examined); the drawn offset is an artefact of the redrawn figure, not a different rule. This is a good habit generally: read the caption and the mechanism, don't count pixels.</p>
-<p class="meo">💡 Translate the numbers on a real stick: "DDR4-3200 CL16" = 3200 MT/s transfer rate, 1600 MHz I/O clock, so CL16 = 16 ÷ 1600 MHz = <strong>10 ns</strong> before the first byte. Compare "DDR3-1600 CL9" = 9 ÷ 800 MHz = <strong>11,25 ns</strong>. The bigger CL number is the faster stick — because the cycles are shorter.</p>`,
+<p class="meo">💡 Translate the numbers on a real stick: "DDR4-3200 CL16" = 3200 MT/s transfer rate, 1600 MHz I/O clock, so CL16 = 16 ÷ 1600 MHz = <strong>10 ns</strong> before the first byte. Compare "DDR3-1600 CL9" = 9 ÷ 800 MHz = <strong>11.25 ns</strong>. The bigger CL number is the faster stick — because the cycles are shorter.</p>`,
         `<p class="y-chinh">🎯 Một lần đọc, vẽ theo xung nhịp, và nó giải thích đúng hai con số in trên mọi thanh RAM bạn sẽ mua. <strong>MỘT</strong> lệnh READ trên đường COMMAND sinh ra <strong>BỐN</strong> từ dữ liệu trên đường DQ — và giữa chúng là độ trễ.</p>
 <ul>
 <li><strong>Đọc ba hàng như ba sợi dây.</strong> <code>CLK</code> là sóng vuông, có vạch T0…T8. <code>COMMAND</code> là thứ bộ điều khiển đặt lên các chân lệnh mỗi chu kỳ. <code>DQs</code> là bus dữ liệu dùng chung. Cả hình chỉ có thế.</li>
@@ -401,7 +401,7 @@ Tổ chức thành 16 M địa chỉ x 16 bit = thiết bị 16M x 16
 <table>
 <tr><th>From the slide</th><th>DDR1</th><th>DDR2</th><th>DDR3</th><th>DDR4</th></tr>
 <tr><td><strong>Prefetch buffer (bits)</strong></td><td>2</td><td>4</td><td>8</td><td>8</td></tr>
-<tr><td><strong>Voltage level (V)</strong></td><td>2,5</td><td>1,8</td><td>1,5</td><td>1,2</td></tr>
+<tr><td><strong>Voltage level (V)</strong></td><td>2.5</td><td>1.8</td><td>1.5</td><td>1.2</td></tr>
 <tr><td><strong>Front side bus data rates (Mbps)</strong></td><td>200—400</td><td>400—1066</td><td>800—2133</td><td>2133—4266</td></tr>
 </table>
 <p class="nhan">📐 Now the row the slide does not give you: <strong>bandwidth</strong>. A standard DIMM channel is <strong>64 bits = 8 bytes</strong> wide, so:</p>
@@ -409,22 +409,22 @@ Tổ chức thành 16 M địa chỉ x 16 bit = thiết bị 16M x 16
                   = tốc độ truyền (MT/s) x 8 byte</pre>
 <table>
 <tr><th>Module</th><th>I/O clock</th><th>×2 edges ⇒ transfer rate</th><th>Bandwidth, 1 channel</th><th>Array clock (= rate ÷ prefetch)</th></tr>
-<tr><td>PC133 SDRAM</td><td>133 MHz</td><td>133 MT/s (no doubling)</td><td>1,06 GB/s</td><td>133 MHz</td></tr>
-<tr><td>DDR-400</td><td>200 MHz</td><td>400 MT/s</td><td><strong>3,2 GB/s</strong></td><td>200 MHz (2n)</td></tr>
-<tr><td>DDR2-800</td><td>400 MHz</td><td>800 MT/s</td><td><strong>6,4 GB/s</strong></td><td>200 MHz (4n)</td></tr>
-<tr><td>DDR3-1600</td><td>800 MHz</td><td>1600 MT/s</td><td><strong>12,8 GB/s</strong></td><td>200 MHz (8n)</td></tr>
-<tr><td>DDR4-3200</td><td>1600 MHz</td><td>3200 MT/s</td><td><strong>25,6 GB/s</strong></td><td>400 MHz (8n)</td></tr>
-<tr><td>DDR5-4800 <em>(not on the slide)</em></td><td>2400 MHz</td><td>4800 MT/s</td><td><strong>38,4 GB/s</strong></td><td>300 MHz (16n)</td></tr>
-<tr><td>DDR5-6400 <em>(not on the slide)</em></td><td>3200 MHz</td><td>6400 MT/s</td><td><strong>51,2 GB/s</strong></td><td>400 MHz (16n)</td></tr>
+<tr><td>PC133 SDRAM</td><td>133 MHz</td><td>133 MT/s (no doubling)</td><td>1.06 GB/s</td><td>133 MHz</td></tr>
+<tr><td>DDR-400</td><td>200 MHz</td><td>400 MT/s</td><td><strong>3.2 GB/s</strong></td><td>200 MHz (2n)</td></tr>
+<tr><td>DDR2-800</td><td>400 MHz</td><td>800 MT/s</td><td><strong>6.4 GB/s</strong></td><td>200 MHz (4n)</td></tr>
+<tr><td>DDR3-1600</td><td>800 MHz</td><td>1600 MT/s</td><td><strong>12.8 GB/s</strong></td><td>200 MHz (8n)</td></tr>
+<tr><td>DDR4-3200</td><td>1600 MHz</td><td>3200 MT/s</td><td><strong>25.6 GB/s</strong></td><td>400 MHz (8n)</td></tr>
+<tr><td>DDR5-4800 <em>(not on the slide)</em></td><td>2400 MHz</td><td>4800 MT/s</td><td><strong>38.4 GB/s</strong></td><td>300 MHz (16n)</td></tr>
+<tr><td>DDR5-6400 <em>(not on the slide)</em></td><td>3200 MHz</td><td>6400 MT/s</td><td><strong>51.2 GB/s</strong></td><td>400 MHz (16n)</td></tr>
 </table>
-<p class="dap-an">✅ Worked example, the one an exam asks: <em>"DDR4-3200, dual channel, what is the theoretical peak bandwidth?"</em> → 3200 MT/s × 8 bytes = 25 600 MB/s = <strong>25,6 GB/s per channel</strong>, × 2 channels = <strong>51,2 GB/s</strong>. All rows above computed and checked with python3. Note the beautiful fact in the last column: the actual capacitor array has sat at 200–400 MHz for twenty years. Everything else is prefetch and signalling.</p>
+<p class="dap-an">✅ Worked example, the one an exam asks: <em>"DDR4-3200, dual channel, what is the theoretical peak bandwidth?"</em> → 3200 MT/s × 8 bytes = 25 600 MB/s = <strong>25.6 GB/s per channel</strong>, × 2 channels = <strong>51.2 GB/s</strong>. All rows above computed and checked with python3. Note the beautiful fact in the last column: the actual capacitor array has sat at 200–400 MHz for twenty years. Everything else is prefetch and signalling.</p>
 <ul>
-<li><strong>Why the voltage row matters as much as the speed row.</strong> Dynamic power scales roughly with <em>V</em><sup>2</sup>. From DDR1's 2,5 V to DDR5's 1,1 V, the same switching costs <strong>19,4% of the power — an 80,6% cut</strong>. That is what let memory capacity and speed grow without laptops catching fire.</li>
+<li><strong>Why the voltage row matters as much as the speed row.</strong> Dynamic power scales roughly with <em>V</em><sup>2</sup>. From DDR1's 2.5 V to DDR5's 1.1 V, the same switching costs <strong>19.4% of the power — an 80.6% cut</strong>. That is what let memory capacity and speed grow without laptops catching fire.</li>
 <li><strong>Why DDR4 keeps DDR3's 8n prefetch.</strong> Widening the prefetch to 16n would force the burst to fetch 16 × 8 = 128 bytes at once, which is bigger than a 64-byte cache line — you would be dragging in data nobody asked for. DDR4 instead raised the I/O clock and added bank groups. DDR5 finally went to 16n, but paid for it by splitting each DIMM into <em>two independent 32-bit sub-channels</em>, so a burst still moves 64 bytes.</li>
 <li><strong>"Front side bus" is dated terminology.</strong> The FSB disappeared from Intel designs around 2008 (Nehalem) when the memory controller moved onto the CPU die; AMD had done it in 2003. Read this row as "bus data rate" and you are fine — but do not go looking for an FSB in a modern block diagram.</li>
 </ul>
 <p class="pitfall">⚠️ <strong>The deck contradicts itself about DDR4.</strong> This table says 2133–4266 Mbps; Figure 6.14 on the very next slide draws DDR4 I/O at 667–1600 MHz, which doubles to 1333–3200 Mbps. Verified by calculation: the other three generations agree perfectly between table and figure (DDR1 200–400, DDR2 400–1066, DDR3 800–2133) — only DDR4 disagrees. Real JEDEC DDR4 speed bins run DDR4-1600 up to DDR4-3200, with 4266 existing only as overclocked XMP. Quote whichever the question quotes, and know that the figure is the more standard one.</p>
-<p class="meo">💡 Sanity check you can do in your head: <strong>divide the DDR number by 125 to get GB/s</strong>. DDR4-3200 ÷ 125 = 25,6 GB/s. DDR5-6400 ÷ 125 = 51,2 GB/s. (It works because 8 bytes ÷ 1000 = 1/125.)</p>`,
+<p class="meo">💡 Sanity check you can do in your head: <strong>divide the DDR number by 125 to get GB/s</strong>. DDR4-3200 ÷ 125 = 25.6 GB/s. DDR5-6400 ÷ 125 = 51.2 GB/s. (It works because 8 bytes ÷ 1000 = 1/125.)</p>`,
         `<p class="y-chinh">🎯 Bốn thế hệ, ba hàng, và mọi con số đều đi theo hướng ta mong: bộ đệm nạp trước to lên, điện áp tụt xuống, tốc độ dữ liệu leo lên. Đọc bảng <strong>THEO CỘT</strong> là bạn có nguyên lịch sử bộ nhớ PC trong một cái liếc.</p>
 <table>
 <tr><th>Lấy từ slide</th><th>DDR1</th><th>DDR2</th><th>DDR3</th><th>DDR4</th></tr>
@@ -814,7 +814,7 @@ Tổ chức thành 16 M địa chỉ x 16 bit = thiết bị 16M x 16
 <li><strong>Self-test before moving on.</strong> (1) Why does DRAM need refreshing and SRAM not? (2) Compute the check bits for any 8-bit word and locate a planted error. (3) State the three ways DDR goes faster. (4) Convert DDR4-3200 into GB/s. (5) Why can flash not overwrite one byte in place? (6) Which of NOR/NAND boots a device, and why? If any answer is shaky, the slide number is in the table above.</li>
 <li><strong>How this chapter connects outward.</strong> <em>Backwards:</em> Ch.4 said the hierarchy exists because of the speed/size/cost trade-off, and Ch.5 built the cache — this chapter supplies the actual technologies those chapters assumed. <em>Forwards:</em> Ch.7 External Memory takes flash (as SSD) and the hard disk and adds the controller logic; Ch.8 I/O connects them to the processor.</li>
 <li><strong>The exam-weight guess, stated honestly.</strong> Error correction is the only part of this chapter with a <em>calculable</em> answer, so it carries the most reliable marks. DDR terminology (MT/s versus MHz, prefetch, CL) is the second. The technology-comparison material (SRAM vs DRAM, NOR vs NAND, the new three) is descriptive and shows up as multiple choice.</li>
-<li><strong>Take it to your own machine.</strong> Open your system information: the RAM line says something like "16 GB DDR4-3200". You now know that 3200 is MT/s not MHz, that the DRAM array inside runs at 400 MHz, that one channel of it moves 25,6 GB/s, that it is refreshed thousands of times a second, that it forgets everything on power-off, and that if it is server ECC memory it carries 8 extra bits per 64 to run exactly the Hamming SEC-DED of slides 21–22.</li>
+<li><strong>Take it to your own machine.</strong> Open your system information: the RAM line says something like "16 GB DDR4-3200". You now know that 3200 is MT/s not MHz, that the DRAM array inside runs at 400 MHz, that one channel of it moves 25.6 GB/s, that it is refreshed thousands of times a second, that it forgets everything on power-off, and that if it is server ECC memory it carries 8 extra bits per 64 to run exactly the Hamming SEC-DED of slides 21–22.</li>
 </ul>
 <p class="meo">💡 Compress the whole chapter to one line each: <strong>SRAM fast · DRAM dense · ROM permanent · ECC honest · SDRAM scheduled · DDR doubled · eDRAM close · flash blocky · NVRAM resistive.</strong> Nine words, nine sections.</p>
 <p class="pitfall">⚠️ Note the numbering one final time: this deck is Chapter <strong>6</strong> of the 11th edition, but your syllabus (9th edition numbering) calls it Chapter <strong>5 — Internal Memory</strong>. Same content, different chapter number. Quote whichever your exam paper uses.</p>`,

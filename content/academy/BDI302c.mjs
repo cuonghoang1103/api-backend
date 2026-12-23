@@ -443,8 +443,8 @@ export default {
     requirements: 'Biết lập trình cơ bản (nên có Python) và cơ sở dữ liệu/SQL nhập môn. Nên cài Cloudera QuickStart VM (Hadoop + Spark) hoặc dùng PySpark cục bộ; KNIME để thực hành học máy trực quan.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'MOOC UCSD, tài liệu Hadoop & Spark, sách Tom White, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Big Data, 5V, 6 CLO, cơ cấu điểm, Hadoop & Spark.', lessons: [intro] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'MOOC UCSD, tài liệu Hadoop & Spark, sách Tom White, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Big Data, 5V, 6 CLO, cơ cấu điểm, Hadoop & Spark.', lessons: [intro] },
     { title: 'Module 1 — Introduction to Big Data|||Module 1 — Giới thiệu Big Data', description: '5V, scalability, HDFS & MapReduce, Hadoop.', lessons: [m1, m1q] },
     { title: 'Module 2 — Modeling & Management Systems|||Module 2 — Mô hình hoá & hệ quản trị', description: 'Mô hình dữ liệu, DBMS so với NoSQL, thiết kế hệ thống.', lessons: [m2, m2q] },
     { title: 'Module 3 — Integration & Processing|||Module 3 — Tích hợp & xử lý', description: 'Apache Spark, PySpark, MongoDB + Spark.', lessons: [m3, m3q] },

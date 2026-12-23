@@ -322,7 +322,7 @@ Quy tắc: giữ chỗ ở Redis trước (rẻ, nhanh), chốt bán ở Postgre
 </tbody>
 </table>
 
-<div class="callout ok"><strong>Fastest Postgres + Redis:</strong> don't install them — run both in Docker. <code>docker run --name tix-db -e POSTGRES_PASSWORD=tix -e POSTGRES_DB=tix -p 5432:5432 -d postgres:16</code> and <code>docker run --name tix-redis -p 6379:6379 -d redis:7</code>. Two commands, throwaway, identical to production.</div>
+<div class="callout ok"><strong>Fastest Postgres + Redis:</strong> don't install them — run both in Docker. <code>docker run --name tix-db -e POSTGRES_PASSWORD=tix -e POSTGRES_DB=tix -p 127.0.0.1:5432:5432 -d postgres:16</code> and <code>docker run --name tix-redis -p 127.0.0.1:6379:6379 -d redis:7</code>. Two commands, throwaway, identical to production.</div>
 
 <a class="link-card dl" href="/exp-hub/int606-cai-dat-moi-truong?ref=%2Fcourses%2Fevent-ticketing-system%2Flearn&reflabel=INT606" target="_blank" rel="noopener">
   <span class="lc-ico">⬇️</span>
@@ -350,7 +350,7 @@ Quy tắc: giữ chỗ ở Redis trước (rẻ, nhanh), chốt bán ở Postgre
 </tbody>
 </table>
 
-<div class="callout ok"><strong>Postgres + Redis nhanh nhất:</strong> đừng cài — chạy cả hai trong Docker. <code>docker run --name tix-db -e POSTGRES_PASSWORD=tix -e POSTGRES_DB=tix -p 5432:5432 -d postgres:16</code> và <code>docker run --name tix-redis -p 6379:6379 -d redis:7</code>. Hai lệnh, dùng xong xoá, giống hệt production.</div>
+<div class="callout ok"><strong>Postgres + Redis nhanh nhất:</strong> đừng cài — chạy cả hai trong Docker. <code>docker run --name tix-db -e POSTGRES_PASSWORD=tix -e POSTGRES_DB=tix -p 127.0.0.1:5432:5432 -d postgres:16</code> và <code>docker run --name tix-redis -p 127.0.0.1:6379:6379 -d redis:7</code>. Hai lệnh, dùng xong xoá, giống hệt production.</div>
 
 <a class="link-card dl" href="/exp-hub/int606-cai-dat-moi-truong?ref=%2Fcourses%2Fevent-ticketing-system%2Flearn&reflabel=INT606" target="_blank" rel="noopener">
   <span class="lc-ico">⬇️</span>

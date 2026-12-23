@@ -35,35 +35,35 @@ export default {
 <p>Slide 3–8 thuộc Bài 9.1, 9–14 thuộc 9.2, 15–19 thuộc 9.3, 20–23 thuộc 9.4 và 24–26 thuộc 9.5. Ba slide cuối là sai lầm hay gặp, bảng tra nhanh và một buổi thực hành 60 phút. Mọi thứ đều THẬT: các lần chạy của kho này đọc qua API ngày 24/09/2026, và các lần chạy mới trên runner của GitHub trong sân tập công khai <a href="https://github.com/cuonghoang1103/ga-san-tap/tree/ch09-deploy" target="_blank" rel="noopener">cuonghoang1103/ga-san-tap</a>, nhánh <code>ch09-deploy</code>, nơi không workflow nào chạm vào máy chủ thật. Bốn slide đính chính bản cũ của chương: câu báo lỗi ngày 06/07, khoảng giá trị của bộ hẹn chờ, mẫu tin thông báo, và nhận định rằng ở đây không có gì gửi tin.</p>
 </div>
 ${gallery('ga-09', [
-[1, "Bìa"],
-[2, "Bản đồ chương: deploy là một TRÌNH TỰ, không phải một nút"],
-[3, "Tháng 7: một cú push = bốn workflow, ba cái SSH vào VPS"],
-[4, "paths: trùng nhau ⇒ hai workflow deploy luôn chạy cùng lúc"],
-[5, "Sự cố 06/07/2026: 74 giây ba lần chạy cùng sửa container"],
-[6, "Log thật: lần chạy thứ ba vấp container mà lần khác đang dùng"],
-[7, "Sân tập chép cấu hình tháng 7: ảnh mới + schema cũ 79 giây"],
-[8, "Khoá chung chưa đủ: workflow có migration bị thay khi chờ"],
-[9, "Site bạn deploy bằng script tay — GitHub Actions chỉ làm CI"],
-[10, "Chọn cái nào: đếm người, đếm máy, đếm số lần deploy"],
-[11, "Ba nơi một bước có thể chạy — kho này đặt bước nào ở đâu"],
-[12, "deploy-ghcr.yml: runner dựng 4 phút, rồi mọi việc thật đi qua SSH"],
-[13, "Dựng MỘT lần, gửi ảnh dạng artifact, đích chỉ nạp và tráo"],
-[14, "Hai đường deploy, hai khoá không biết nhau"],
-[15, "Ba kiểu rollback — chỉ một kiểu nhanh, và chỉ khi ảnh cũ còn"],
-[16, "Sân tập: ảnh hỏng → 5 lần kiểm → tự rollback, sập 12,6 giây"],
-[17, "Log thật của rollback: nhánh else nằm NGAY trong workflow"],
-[18, "\"Bản trước\" không phải HEAD^ — hỏi production đang chạy gì"],
-[19, "Schema: mở rộng trước, thu hẹp sau — rollback bằng MÃ"],
-[20, "environment: biến một job thành cuộc deploy có cổng"],
-[21, "Một deployment đi qua bốn trạng thái — và API ghi lại cả bốn"],
-[22, "Ba lần cổng nói KHÔNG, ba câu báo lỗi khác nhau"],
-[23, "Luật environment tuỳ gói và kho công khai/riêng tư (09/2026)"],
-[24, "Thông báo rẻ nhất: tóm tắt job + một annotation lỗi"],
-[25, "Gửi gì, cho ai, qua đâu — xanh không phải tin tức"],
-[26, "Script của bạn đã có thông báo: ba chỗ gọi bao-tin.sh"],
-[27, "Sai lầm hay gặp ở Chương 9"],
-[28, "Bảng tra nhanh Chương 9"],
-[29, "Thực hành Chương 9 (60 phút) trên kho thử của chính bạn"]
+[1, ["Cover", "Bìa"]],
+[2, ["Chapter map: a deploy is a SEQUENCE, not a button", "Bản đồ chương: deploy là một TRÌNH TỰ, không phải một nút"]],
+[3, ["July: one push = four workflows, three of them SSH into the VPS", "Tháng 7: một cú push = bốn workflow, ba cái SSH vào VPS"]],
+[4, ["Overlapping paths: ⇒ two deploy workflows always run at the same time", "paths: trùng nhau ⇒ hai workflow deploy luôn chạy cùng lúc"]],
+[5, ["The incident of 06/07/2026: three runs edit containers within 74 seconds", "Sự cố 06/07/2026: 74 giây ba lần chạy cùng sửa container"]],
+[6, ["The real log: the third run hits a container another run is using", "Log thật: lần chạy thứ ba vấp container mà lần khác đang dùng"]],
+[7, ["The playground copies July's setup: new image + old schema for 79 seconds", "Sân tập chép cấu hình tháng 7: ảnh mới + schema cũ 79 giây"]],
+[8, ["One shared lock is not enough: the workflow with the migration is replaced while waiting", "Khoá chung chưa đủ: workflow có migration bị thay khi chờ"]],
+[9, ["This site is deployed by a script run by hand; GitHub Actions only does CI", "Site bạn deploy bằng script tay — GitHub Actions chỉ làm CI"]],
+[10, ["Which to choose: count the people, the machines, the deploys", "Chọn cái nào: đếm người, đếm máy, đếm số lần deploy"]],
+[11, ["Three places a step can run, and where this repo puts each one", "Ba nơi một bước có thể chạy — kho này đặt bước nào ở đâu"]],
+[12, ["deploy-ghcr.yml: the runner builds for 4 minutes, then all the real work goes through SSH", "deploy-ghcr.yml: runner dựng 4 phút, rồi mọi việc thật đi qua SSH"]],
+[13, ["Build ONCE, send the image as an artifact, the target only loads and swaps", "Dựng MỘT lần, gửi ảnh dạng artifact, đích chỉ nạp và tráo"]],
+[14, ["Two deploy paths, two locks that do not know each other", "Hai đường deploy, hai khoá không biết nhau"]],
+[15, ["Three kinds of rollback; only one is fast, and only while the old image exists", "Ba kiểu rollback — chỉ một kiểu nhanh, và chỉ khi ảnh cũ còn"]],
+[16, ["Practice ground: broken image → 5 checks → automatic rollback, 12.6 seconds down", "Sân tập: ảnh hỏng → 5 lần kiểm → tự rollback, sập 12,6 giây"]],
+[17, ["The real rollback log: the else branch is INSIDE the workflow", "Log thật của rollback: nhánh else nằm NGAY trong workflow"]],
+[18, ["\"The previous version\" is not HEAD^; ask production what it is running", "\"Bản trước\" không phải HEAD^ — hỏi production đang chạy gì"]],
+[19, ["Schema: expand first, contract later; roll back with CODE", "Schema: mở rộng trước, thu hẹp sau — rollback bằng MÃ"]],
+[20, ["environment: turns a job into a deployment with a gate", "environment: biến một job thành cuộc deploy có cổng"]],
+[21, ["A deployment goes through four states, and the API records all four", "Một deployment đi qua bốn trạng thái — và API ghi lại cả bốn"]],
+[22, ["Three times the gate says NO, with three different messages", "Ba lần cổng nói KHÔNG, ba câu báo lỗi khác nhau"]],
+[23, ["Environment rules depend on the plan and on public/private repos (09/2026)", "Luật environment tuỳ gói và kho công khai/riêng tư (09/2026)"]],
+[24, ["The cheapest notification: a job summary + one error annotation", "Thông báo rẻ nhất: tóm tắt job + một annotation lỗi"]],
+[25, ["What to send, to whom, by which channel; green is not news", "Gửi gì, cho ai, qua đâu — xanh không phải tin tức"]],
+[26, ["Your script already notifies: three places that call bao-tin.sh", "Script của bạn đã có thông báo: ba chỗ gọi bao-tin.sh"]],
+[27, ["Common mistakes in Chapter 9", "Sai lầm hay gặp ở Chương 9"]],
+[28, ["Quick reference: Chapter 9", "Bảng tra nhanh Chương 9"]],
+[29, ["Chapter 9 practice (60 minutes) on your own test repository", "Thực hành Chương 9 (60 phút) trên kho thử của chính bạn"]]
 ])}
 `,
     },
@@ -81,7 +81,7 @@ ${gallery('ga-09', [
 <p class="lead">Every guide to CI/CD ends with "push to main and it deploys". This repository&#39;s workflows have moved in the opposite direction: 10 of 11 are <code>workflow_dispatch</code> only. That is not conservatism — it is a decision made after two dated outages, both of which had the same shape.</p>
 
 <h3>The trigger inventory today</h3>
-${slide('ga-09', 3, 'Tháng 7: một cú push = bốn workflow, ba cái SSH vào VPS')}
+${slide('ga-09', 3, 'July: one push = four workflows, three of them SSH into the VPS')}
 <div class="out">backend-vps.yml           workflow_dispatch
 ci-lint.yml               pull_request, push        <- DUY NHAT chay tren push
 deploy-ghcr.yml           workflow_dispatch
@@ -105,7 +105,7 @@ vps-cleanup-weekly.yml    schedule, workflow_dispatch
 </div>
 
 <h3>Incident 1 · 2026-07-03 — feed 500 while schema lagged the image</h3>
-${slide('ga-09', 4, 'paths: trùng nhau ⇒ hai workflow deploy luôn chạy cùng lúc')}
+${slide('ga-09', 4, 'Overlapping paths: ⇒ two deploy workflows always run at the same time')}
 <p>Before reading the incident, read the triggers as they were. <code>git show 094db93b^:.github/workflows/deploy-ghcr.yml</code> prints the version of both files from the day before they were switched off. Each had <code>on: push</code> with a <code>paths:</code> filter, and the GHCR file carried a comment saying that commits outside its list "keep using backend-vps.yml". The lists were not disjoint: <code>src/**</code>, <code>prisma/**</code>, <code>frontend/**</code> and <code>nginx/**</code> appear in <em>both</em>. So every push that touched application code started both workflows at the same second. The comment described an intention; the YAML described the opposite. A <code>paths:</code> filter is a set, and two sets that overlap mean two runs.</p>
 <p>The run history of 3 July makes the consequence visible. There were nine pushes to <code>main</code> that day, and every one of them started four workflows: <code>CI - Lint &amp; Type Check</code>, <code>CI/CD Guard - Prevent duplicate frontend containers</code> (which SSHes into the VPS and stops duplicate containers), <code>Deploy via GHCR</code> and <code>Deploy Backend to VPS</code>. Three of the four touch the server.</p>
 <div class="out">gh api "repos/cuonghoang1103/api-backend/actions/runs?created=2026-07-03" ...
@@ -121,9 +121,9 @@ push e93c99fd  12:05:38   guard -&gt; 12:06:03   ghcr -&gt; 12:12:33   vps -&gt;
 </div>
 
 <h3>Incident 2 · 2026-07-06 — Exited(137) and orphan containers</h3>
-${slide('ga-09', 5, 'Sự cố 06/07/2026: 74 giây ba lần chạy cùng sửa container')}
+${slide('ga-09', 5, 'The incident of 06/07/2026: three runs edit containers within 74 seconds')}
 <p>This one can be timed to the second, because every step of every run is still in the API. Two pushes landed 19 seconds apart (<code>3a42ec18</code> at 10:26:49 UTC, <code>89a38611</code> at 10:27:08), which made four runs. The GHCR workflow&#39;s own <code>concurrency</code> group cancelled its first run after 23 seconds — the key did exactly what it says. The backend-vps workflow had no group, so both of its runs went on. From 10:35:03 to 10:36:17 three runs were changing the same two containers at once: two runs "injecting fresh dist" and then copying <code>.next/</code> into the frontend container, and the second GHCR run recreating both containers.</p>
-${slide('ga-09', 6, 'Log thật: lần chạy thứ ba vấp container mà lần khác đang dùng')}
+${slide('ga-09', 6, 'The real log: the third run hits a container another run is using')}
 <p>The red run is the honest one. Its <code>docker compose up -d --force-recreate</code> could not remove a container that another run was using, it exited 1, and every step after it was skipped — including <em>Apply Prisma migrations</em>. The two backend-vps runs finished green two seconds earlier. A reader of the Actions tab saw "two green, one red" and had no way to tell which image, which files and which schema production was left with. That is the general property of a deploy race: the per-run status is true for each run and says nothing about the server.</p>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">push to main</span><span class="lz-t">two workflows again, both mid-recreate</span><span class="lz-d">both called <code>docker compose up -d --force-recreate</code> against the same container names</span></div>
@@ -160,7 +160,7 @@ jobs:
           sleep 15
           ch09/ghi.sh schema "&#36;{GITHUB_SHA::7}" "ghcr run &#36;{GITHUB_RUN_ID}"</code></pre>
 <p>The twin, <code>ch09-dua-vps.yml</code>, has the same trigger, no <code>concurrency</code>, a 40-second "build", and writes only <code>anh=</code> — just as the real backend-vps workflow injected code but never migrated. Two pushes, 22 seconds apart:</p>
-${slide('ga-09', 7, 'Sân tập chép cấu hình tháng 7: ảnh mới + schema cũ 79 giây')}
+${slide('ga-09', 7, 'The playground copies July\'s setup: new image + old schema for 79 seconds')}
 <div class="out">cd ch09-prod &amp;&amp; git log --format='%s'      # oldest last
 15:04:20 ghcr run 36017208796: schema=383f043
 15:04:03 ghcr run 36017208796: anh=383f043
@@ -171,7 +171,7 @@ ch09: production gia lap (khoi dau)</div>
 
 <h3>The obvious fix, measured: one shared lock</h3>
 <p>The first fix everyone proposes is "give both workflows the same concurrency group". Chapter 7 (lesson 7.2) measured what that does for two plain workflows: they queue. Here it was measured on the deploy shape. <code>ch09-khoa-ghcr.yml</code> and <code>ch09-khoa-vps.yml</code> are the same two workflows with <code>group: ch09-prod-khoa</code> and <code>cancel-in-progress: false</code> in both, and the GHCR one now migrates <em>before</em> it swaps.</p>
-${slide('ga-09', 8, 'Khoá chung chưa đủ: workflow có migration bị thay khi chờ')}
+${slide('ga-09', 8, 'One shared lock is not enough: the workflow with the migration is replaced while waiting')}
 <p>The lock worked: no two runs touched production at the same time. And the result was still wrong. A group holds one running run and <strong>one</strong> pending run; a newer pending run replaces the older one. The backend-vps run of push 1 started first, so both GHCR runs waited — and both were replaced before they ever got a machine (0 jobs each, runs <a href="https://github.com/cuonghoang1103/ga-san-tap/actions/runs/36017502683" target="_blank" rel="noopener">36017502683</a> and <a href="https://github.com/cuonghoang1103/ga-san-tap/actions/runs/36017548107" target="_blank" rel="noopener">36017548107</a>). The only workflow that knew how to migrate never ran. Two commits reached "production" and the schema line did not move.</p>
 <div class="callout warn">
 <p><strong>This is why the chapter lists three properties, not one.</strong> A shared lock gives you "never two at once". It does not give you "the migration always runs", because which run survives the queue is decided by arrival order, not by which run carries the work. Only <em>one workflow that owns the whole sequence</em> — migrate, swap, check — gives you that. In this repository that single owner is now <code>deploy-nha.sh</code>, and it is a script, not a workflow.</p>
@@ -442,7 +442,7 @@ ${slide('ga-09', 8, 'Khoá chung chưa đủ: workflow có migration bị thay k
 
 <h3>Your question first: "my site deploys with deploy.sh, not GitHub Actions — right? What is the difference?"</h3>
 <p>Right — with one correction of name. The standard path since 18 August 2026 is <code>bash deploy-nha.sh</code>, run from your Mac; <code>deploy.sh</code> is the fallback it drops back to when the home machine is off or unreachable. GitHub Actions runs exactly one workflow on its own: <code>ci-lint.yml</code> (type check, tests, the two golden-set evals) on every push and pull request. The two deploy workflows, <code>deploy-ghcr.yml</code> and <code>backend-vps.yml</code>, still exist, but only a human pressing <em>Run workflow</em> can start them. So: CI lives on GitHub, CD lives in a script.</p>
-${slide('ga-09', 9, 'Site bạn deploy bằng script tay — GitHub Actions chỉ làm CI')}
+${slide('ga-09', 9, 'This site is deployed by a script run by hand; GitHub Actions only does CI')}
 <p>The table is the whole difference, row by row. The questions a deploy system must answer are the same in both columns — who starts it, where it builds, how it gets the code, what stops two deploys from overlapping, where the secrets are, who approves, what is recorded — only the answers live in different places.</p>
 <ul>
 <li><strong>Who starts it.</strong> The script starts when you decide, and you are watching the terminal while it runs. A pipeline starts on an event, including events nobody is watching (a merge at midnight, a tag pushed from a phone).</li>
@@ -451,14 +451,14 @@ ${slide('ga-09', 9, 'Site bạn deploy bằng script tay — GitHub Actions ch�
 <li><strong>What stops overlap.</strong> The script takes <code>flock /var/lock/cuongthai-deploy.lock</code> <em>on the VPS</em> before swapping. A pipeline uses <code>concurrency:</code> <em>on GitHub</em>. Neither knows about the other.</li>
 <li><strong>Pushing.</strong> The script pushes to <code>origin/main</code> itself at the very end — after re-running the checks <code>ci-lint.yml</code> marks as required — so "deploy" and "push" are one action here. In a pipeline the push comes first and the deploy follows.</li>
 </ul>
-${slide('ga-09', 10, 'Chọn cái nào: đếm người, đếm máy, đếm số lần deploy')}
+${slide('ga-09', 10, 'Which to choose: count the people, the machines, the deploys')}
 <p>When to choose which is a question of counts, not of fashion. One or two people, one server, a build heavy enough to want a strong machine, and the occasional need to deploy something not yet on GitHub: the script is the right tool, and <code>deploy.sh</code> exists precisely for that last case. A second or third person who deploys, a need for a record of who shipped what, an approver who is not the author, several deploys a day: that is when a pipeline with <code>environment:</code> starts paying for itself. Lessons 9.3 to 9.5 build that pipeline on the sandbox so you can see both sides with real logs.</p>
 <div class="callout">
 <p><strong>What actually happens when you type <code>bash deploy-nha.sh</code>.</strong> 0 — read <code>HEAD</code>, warn about uncommitted changes. 0a — ask the VPS which commit production runs and stop if <code>HEAD</code> does not contain it (the anti-rollback guard). 1 — is the home machine alive (LAN first, tunnel second). 1b — can we log in to GHCR, <em>before</em> six minutes of building. 2 — <code>git push</code> the committed code to the bare repository at home. 3 — build both images in parallel. 3b — does the backend image even start (musl/glibc vs the Prisma engine). 4 — push both images to GHCR. 5 — on the VPS: take the lock, pull, re-tag, <code>docker compose up -d --no-build</code>. 5b/5c — reload nginx and check from outside. 6 — <code>prisma migrate deploy</code>, health, smoke test. 6b — seed content. 6c — sync nginx.conf. 7 — delete old image tags on the VPS. 8 — rerun CI&#39;s required checks and <code>git push origin HEAD:main</code>. Last — compare the running container&#39;s image hash with the one recorded at swap time. Every numbered step is a comment block in the file, most of them with the date of the incident that created it.</p>
 </div>
 
 <h3>The three places a step can run</h3>
-${slide('ga-09', 11, 'Ba nơi một bước có thể chạy — kho này đặt bước nào ở đâu')}
+${slide('ga-09', 11, 'Three places a step can run, and where this repo puts each one')}
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">a CI runner</span><span class="lz-t">clean, disposable, standard</span><span class="lz-d">the machine 4.1 measured: 11.3% of step time is other people&#39;s code, and every job gets a fresh instance</span></div>
 <div class="lz-step"><span class="lz-k">a build server (or the developer’s machine)</span><span class="lz-t">specialised, warm caches, real hardware</span><span class="lz-d">this repository&#39;s "home machine": 12 cores, 31 GB. Kept because parallel builds on the VPS died from OOM</span></div>
@@ -505,13 +505,13 @@ deploy.sh (build tren VPS):
 </div>
 
 <h3>deploy-ghcr.yml, step by step: what the runner does and what SSH does</h3>
-${slide('ga-09', 12, 'deploy-ghcr.yml: runner dựng 4 phút, rồi mọi việc thật đi qua SSH')}
+${slide('ga-09', 12, 'deploy-ghcr.yml: the runner builds for 4 minutes, then all the real work goes through SSH')}
 <p>The pipeline version of the same recipe is worth reading as a timeline, because it shows where the work really happens. In run 28784932814 the runner spent four minutes on <code>npm ci</code>, the TypeScript build and <code>next build</code>, and about a minute and a half building and pushing two images. Everything after that — pulling the images, recreating the containers, running migrations, reloading nginx, checking health — is a step whose body is <code>ssh vps "…"</code>. The runner is a remote control. Its log shows what SSH printed and nothing else, and when two runs hold the remote control at the same time (lesson 9.1) nothing on the runner can see it.</p>
 <p>That is not a reason to avoid pipelines. It is the reason the <em>target</em> must hold the lock and keep the record — which is exactly what <code>deploy-nha.sh</code> moved to the VPS with <code>flock</code> and the image-hash check.</p>
 
 <h3>The three-place recipe</h3>
 <p>The sandbox pipeline <code>ch09-cd.yml</code> is this recipe with GitHub as the build place: build once, send the image as an artifact, and let the deploy job only load and swap.</p>
-${slide('ga-09', 13, 'Dựng MỘT lần, gửi ảnh dạng artifact, đích chỉ nạp và tráo')}
+${slide('ga-09', 13, 'Build ONCE, send the image as an artifact, the target only loads and swaps')}
 <pre><code class="language-yaml">  dung:                                   # build ONCE, tag by SHA
     steps:
       - run: |
@@ -548,7 +548,7 @@ curl -f https://api/health || rollback</code></pre>
 </div>
 
 <h3>Two deploy paths, two locks that do not know each other</h3>
-${slide('ga-09', 14, 'Hai đường deploy, hai khoá không biết nhau')}
+${slide('ga-09', 14, 'Two deploy paths, two locks that do not know each other')}
 <p>The July lesson was learned; a September incident shows it has a second half. On 10 September at 21:00 UTC, <code>deploy-nha.sh</code> finished swapping an image that contained a new route. At 21:02 another session pressed <em>Run workflow</em> on <code>deploy-ghcr.yml</code> (run 34529884942). That workflow built from <code>main</code> <em>on GitHub</em> — still an older commit, because the script pushes only at the end, after its checks — and recreated the containers. Production went backwards, both logs were green, and the new route answered 404 until someone looked by hand.</p>
 <p>The script had a lock. The workflow had a lock. They were different locks: <code>flock</code> lives in <code>/var/lock</code> on the VPS, <code>concurrency</code> lives on GitHub, and neither asks the other. The fix in the script is the last check it runs: compare the image hash of the running container with the hash recorded at swap time; if they differ, someone swapped over you, so say so loudly and send a message. The general rule: <strong>a lock protects only the paths that take it</strong>. As long as a second path exists, either give it the same lock or make the first path verify the result.</p>
 
@@ -803,7 +803,7 @@ ${slide('ga-09', 14, 'Hai đường deploy, hai khoá không biết nhau')}
 <p class="lead">Every deploy pipeline has a rollback path in its documentation, and most rollback paths have never been exercised. Lesson 8.2 said something adjacent about tests: a condition that has never been true is a condition you cannot claim works. For rollback the version is stronger, because it is the condition you invoke when everything else is on fire.</p>
 
 <h3>The three real rollback shapes</h3>
-${slide('ga-09', 15, 'Ba kiểu rollback — chỉ một kiểu nhanh, và chỉ khi ảnh cũ còn')}
+${slide('ga-09', 15, 'Three kinds of rollback; only one is fast, and only while the old image exists')}
 <div class="callout ok">
 <p><strong>Update, 24 September 2026 — where the old image lives now.</strong> The 40-second recovery below relied on the previous image still sitting on the VPS as an orphan. Since 13 September, step 7 of <code>deploy-nha.sh</code> deletes every <code>ghcr.io/…:&lt;old SHA&gt;</code> tag on the VPS after a deploy (tagged images had piled up to about 20 GB on the disk Postgres lives on and took the database down). So the fast path today is not "find the orphan" but "pull the old tag back from GHCR", which still holds every version — 1,647 of them for the backend image when read through the packages API. And the script has a named flag for a deliberate rollback: <code>bash deploy-nha.sh --cho-lui</code> from the older commit, which disables the anti-rollback guard (step 0a) for that one run.</p>
 </div>
@@ -834,7 +834,7 @@ ${slide('ga-09', 15, 'Ba kiểu rollback — chỉ một kiểu nhanh, và chỉ
 </div>
 
 <h3>The two-migration pattern for schema rollback</h3>
-${slide('ga-09', 19, 'Schema: mở rộng trước, thu hẹp sau — rollback bằng MÃ')}
+${slide('ga-09', 19, 'Schema: expand first, contract later; roll back with CODE')}
 <p>The pattern has a name, <em>expand and contract</em>, and one detail that matters for this repository: the order of swap and migrate. <code>deploy-nha.sh</code> swaps the image in step 5 and runs <code>npx prisma migrate deploy</code> in step 6, so for a few seconds new code runs on the old schema. That is safe only when every migration is an <em>expand</em> step the old schema can live with. The sandbox workflow <code>ch09-khoa-ghcr.yml</code> uses the opposite order (migrate, then swap), which is safe only when the old code can live with the new schema. Both orders work under expand and contract; neither works with a rename done in one deploy. Prisma Migrate does not generate "down" migrations for you, so going back on a schema means writing a new forward migration — another reason to make every step backward compatible.</p>
 <pre><code><span class="tok-comment"># DUNG</span>
 1. Add nullable column          -&gt; deploy code that writes it
@@ -851,9 +851,9 @@ ${slide('ga-09', 19, 'Schema: mở rộng trước, thu hẹp sau — rollback b
 
 <h3>Run it yourself: an automatic rollback on the sandbox</h3>
 <p>"Rollback is an <em>else</em> branch, not a document" is easy to say. Here is the branch, run for real. The sandbox pipeline <code>ch09-cd.yml</code> deploys a tiny image (busybox <code>httpd</code> serving its own version) to a container <em>inside the job</em> on port 19090 — no server, no SSH. The image can be built "broken" with <code>HONG=1</code>: it builds green, loads green, and the process exits at start with a message, the same shape as this repository&#39;s 18 August image whose Prisma engine did not match its libc.</p>
-${slide('ga-09', 16, 'Sân tập: ảnh hỏng → 5 lần kiểm → tự rollback, sập 12,6 giây')}
+${slide('ga-09', 16, 'Practice ground: broken image → 5 checks → automatic rollback, 12.6 seconds down')}
 <p>Commit <code>547a5ca</code> set <code>HONG=1</code>. Run <a href="https://github.com/cuonghoang1103/ga-san-tap/actions/runs/36017616624" target="_blank" rel="noopener">36017616624</a> did exactly what the YAML below says: the swap took a fraction of a second, the five health checks failed two seconds apart (<code>curl: (56)</code> on the first, then <code>curl: (7)</code> — nothing listening), the container log showed the reason, and the rollback step started the previous image and got <code>phien-ban=1b2d46bf</code> back. Production was not serving for <strong>12.6 seconds</strong>: 10 seconds of health-check budget plus 2.2 seconds of rollback.</p>
-${slide('ga-09', 17, 'Log thật của rollback: nhánh else nằm NGAY trong workflow')}<pre><code class="language-yaml">  trien-khai:
+${slide('ga-09', 17, 'The real rollback log: the else branch is INSIDE the workflow')}<pre><code class="language-yaml">  trien-khai:
     environment: { name: ch09-production }
     concurrency: { group: ch09-production, cancel-in-progress: false }
     steps:
@@ -889,7 +889,7 @@ ${slide('ga-09', 17, 'Log thật của rollback: nhánh else nằm NGAY trong wo
 </div>
 
 <h3>What is "the previous version"? Ask production, do not guess</h3>
-${slide('ga-09', 18, '"Bản trước" không phải HEAD^ — hỏi production đang chạy gì')}
+${slide('ga-09', 18, '"The previous version" is not HEAD^; ask production what it is running')}
 <p>The first version of this pipeline guessed. Its preparation step started "production" from the parent commit, <code>HEAD^</code>, on the reasoning that the previous commit is what was running. Right after the rollback above, the fix commit <code>b406a95</code> ran <a href="https://github.com/cuonghoang1103/ga-san-tap/actions/runs/36017879471" target="_blank" rel="noopener">36017879471</a> — and went red before deploying anything. Its parent was <code>547a5ca</code>, the broken image that had just been rolled back. Production was actually running <code>1b2d46bf</code>, older still. A rollback built on that guess would have "restored" the broken version.</p>
 <p>The fix is to ask the target. On the sandbox the "server" keeps a file <code>cd-dang-chay.txt</code> on branch <code>ch09-prod</code>, written only after a successful health check; the next run (<a href="https://github.com/cuonghoang1103/ga-san-tap/actions/runs/36018120566" target="_blank" rel="noopener">36018120566</a>) read <code>production dang chay: 1b2d46bf</code>, swapped to <code>ff166e70</code>, and recorded it. <code>deploy-nha.sh</code> does the same against the real server in step 0a: it reads the image hash of the running <code>cuonghoangdev_backend</code> container, maps it to a <code>ghcr.io/…:&lt;sha&gt;</code> tag, and uses <code>git merge-base --is-ancestor</code> to refuse any deploy that does not contain what production runs. That guard exists because on 13 September a deploy from a branch cut earlier silently removed a morning&#39;s work from production.</p>
 
@@ -1127,7 +1127,7 @@ ${slide('ga-09', 18, '"Bản trước" không phải HEAD^ — hỏi production 
 </div>
 
 <h3>What <code>environment:</code> actually adds</h3>
-${slide('ga-09', 20, 'environment: biến một job thành cuộc deploy có cổng')}
+${slide('ga-09', 20, 'environment: turns a job into a deployment with a gate')}
 <p>An environment is created in <em>Settings → Environments</em>, or through the API, which is how the sandbox one was made. Everything in the right-hand table of the slide is one of these three calls:</p>
 <pre><code class="language-bash"># 1. create the environment: one required reviewer (you), self-review allowed, only chosen branches
 gh api -X PUT repos/cuonghoang1103/ga-san-tap/environments/ch09-production --input - &lt;&lt;'EOF'
@@ -1167,9 +1167,9 @@ gh api -X POST repos/cuonghoang1103/ga-san-tap/actions/runs/&lt;run_id&gt;/pendi
 
 <h3>Run it yourself: approve, reject, and a branch that is not allowed</h3>
 <p>The sandbox pipeline&#39;s deploy job names <code>ch09-production</code>. Six runs went through that gate on 24 September 2026, and each one left a <em>deployment</em> record that the API can list afterwards — which is the audit trail a script run from a laptop does not produce.</p>
-${slide('ga-09', 21, 'Một deployment đi qua bốn trạng thái — và API ghi lại cả bốn')}
+${slide('ga-09', 21, 'A deployment goes through four states, and the API records all four')}
 <p>A deployment walks through <code>waiting</code> (the job is ready, the gate is closed), <code>queued</code> (approved, waiting for a runner and for the <code>ch09-production</code> concurrency group), <code>in_progress</code> (environment secrets become available here) and finally <code>success</code> or <code>failure</code>. In run <a href="https://github.com/cuonghoang1103/ga-san-tap/actions/runs/36018120566" target="_blank" rel="noopener">36018120566</a> the gate was open for 7 seconds because the approval came from a script; with a human it is as long as the human takes, up to the 30-day limit on gate approval.</p>
-${slide('ga-09', 22, 'Ba lần cổng nói KHÔNG, ba câu báo lỗi khác nhau')}
+${slide('ga-09', 22, 'Three times the gate says NO, with three different messages')}
 <p>The three "no" answers are different on purpose and produce different messages. A reviewer&#39;s rejection (<a href="https://github.com/cuonghoang1103/ga-san-tap/actions/runs/36018283303" target="_blank" rel="noopener">36018283303</a>, comment "dang gio cao diem, deploy sau 22h") ends the job with <em>The deployment was rejected or didn&#39;t satisfy other protection rules.</em> A push from a branch that is not in the policy (<a href="https://github.com/cuonghoang1103/ga-san-tap/actions/runs/36017890545" target="_blank" rel="noopener">36017890545</a>, branch <code>ch09-nhanh-la</code>) is refused before any human is asked: <em>Branch "ch09-nhanh-la" is not allowed to deploy to ch09-production due to environment protection rules.</em> The build job of that run still ran green — the gate protects the target, not the CI.</p>
 <div class="out">gh api "repos/cuonghoang1103/ga-san-tap/deployments?environment=ch09-production" + /statuses
 6641181764 edb5b3ed ch09-deploy   15:11:32  failure &lt;- waiting                          (rejected)
@@ -1213,7 +1213,7 @@ vps-cleanup-weekly.yml       KHONG (chi don dep)
 </div>
 
 <h3>What your plan allows (September 2026)</h3>
-${slide('ga-09', 23, 'Luật environment tuỳ gói và kho công khai/riêng tư (09/2026)')}
+${slide('ga-09', 23, 'Environment rules depend on the plan and on public/private repos (09/2026)')}
 <p>Environment protection is one of the features whose availability depends on both the plan and the repository&#39;s visibility. For public repositories every rule is available on every plan. For private repositories on GitHub Free there are no required reviewers, no wait timer, no branch rules and no environment secrets; GitHub Pro and Team add branch rules and environment secrets for private repositories, but still not required reviewers or wait timers; Enterprise has all of them. <code>api-backend</code> is public, so every rule in this lesson is available to it today.</p>
 
 <h3>The gate that is worth adding first</h3>
@@ -1481,7 +1481,7 @@ va do la CHUA phan biet xanh voi do.</div>
 </div>
 
 <h3>What earns a message</h3>
-${slide('ga-09', 25, 'Gửi gì, cho ai, qua đâu — xanh không phải tin tức')}
+${slide('ga-09', 25, 'What to send, to whom, by which channel; green is not news')}
 <div class="kv-grid">
 <div class="kv"><span class="k">a production deploy failed</span><span class="v">the only category that always earns a message. Include the run URL, the commit range, and the failing step&#39;s name — everything an on-call person needs to open the run</span></div>
 <div class="kv"><span class="k">a production deploy succeeded</span><span class="v">post to a low-priority channel, not a paging one. Useful for audit and for the developer who wants to see their commit land, harmful when it wakes anyone up</span></div>
@@ -1513,7 +1513,7 @@ ${slide('ga-09', 25, 'Gửi gì, cho ai, qua đâu — xanh không phải tin t�
 </div>
 
 <h3>A message that needs no external service: job summary and annotation</h3>
-${slide('ga-09', 24, 'Thông báo rẻ nhất: tóm tắt job + một annotation lỗi')}
+${slide('ga-09', 24, 'The cheapest notification: a job summary + one error annotation')}
 <p>Before a webhook, a bot or a paid integration, GitHub already gives you two channels that cost nothing and cannot leak a secret to a third party. The <strong>job summary</strong>: any Markdown a step appends to the file named in <code>$GITHUB_STEP_SUMMARY</code> is shown on the run&#39;s summary page, above the logs. The <strong>annotation</strong>: a line <code>::error title=…::message</code> printed to the log becomes a red box on the same page and in the checks of the commit, and it can be read back through the API. The sandbox deploy job writes both, and run <a href="https://github.com/cuonghoang1103/ga-san-tap/actions/runs/36017616624" target="_blank" rel="noopener">36017616624</a> — the one that rolled back — shows what a reader sees without opening a single log line: commit, image it tried, health check <code>failure</code>, image production actually runs, 13 seconds.</p>
 <div class="out">gh api repos/cuonghoang1103/ga-san-tap/check-runs/&lt;job_id&gt;/annotations --jq '.[]|[.annotation_level,.title,.message]|@tsv'
 warning             Node.js 20 is deprecated. The following actions target Node.js 20 but are being
@@ -1543,7 +1543,7 @@ failure             Process completed with exit code 1.</div>
 </div>
 
 <h3>What this repository does today</h3>
-${slide('ga-09', 26, 'Script của bạn đã có thông báo: ba chỗ gọi bao-tin.sh')}
+${slide('ga-09', 26, 'Your script already notifies: three places that call bao-tin.sh')}
 <div class="callout ok">
 <p><strong>Update, 24 September 2026 — the script does send messages.</strong> The <code>grep</code> below is still right about <code>.github/workflows/</code>: no workflow sends anything. But <code>deploy-nha.sh</code> sends a Telegram message through <code>$HOME/bin/bao-tin.sh</code> on the home machine in exactly three cases: step 5c finds the containers healthy but the site returns 502 from outside; step 8&#39;s CI checks fail, so production runs the new commit but GitHub was not updated; and the final hash check finds that someone swapped another image over this deploy. Every other outcome stays in the terminal the operator is watching. That is the "send less" rule of this lesson, already applied.</p>
 <p>The history behind it is the best argument for the rule. Until 6 September step 8 <em>asked</em> for approval over Telegram and waited 15 minutes. On one day four deploys in a row timed out, each logged "not pushing" and finished <strong>green</strong>, and 288 commits piled up on one machine. A message that waits for an answer is a gate; when a gate times out it must fail loudly, not quietly take the safe branch.</p>
@@ -1815,7 +1815,7 @@ CLAUDE.md quy dinh nguoi vien hanh chay &#96;bash deploy-nha.sh&#96; va CHO TAY 
 <li>I can design a failure notification that says what production runs now.</li>
 <li>I can rebuild an incident timeline from the API: <code>gh run view &lt;id&gt; --json jobs</code> gives every step&#39;s start and end.</li>
 </ul>
-${slide('ga-09', 28, 'Bảng tra nhanh Chương 9')}
+${slide('ga-09', 28, 'Quick reference: Chapter 9')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Kiểm tra</span>
@@ -1915,7 +1915,7 @@ ${slide('ga-09', 28, 'Bảng tra nhanh Chương 9')}
               "failure() is only true for the job's last step, so the extra condition is required for syntax|||failure() chỉ đúng với bước cuối của job, nên điều kiện thêm là bắt buộc về cú pháp",
               "outcome makes the rollback run even when the job is cancelled|||outcome khiến rollback chạy cả khi job bị huỷ",
               "failure() would also be true if an EARLIER step failed (e.g. the artifact download) — rolling back a swap that never happened is its own incident|||failure() cũng đúng khi một bước TRƯỚC hỏng (vd tải artifact) — rollback một cú tráo chưa từng xảy ra là một sự cố riêng",
-              "steps.&lt;id&gt;.outcome is faster to evaluate than failure()|||steps.&lt;id&gt;.outcome được tính nhanh hơn failure()",
+              "steps.<id>.outcome is faster to evaluate than failure()|||steps.<id>.outcome được tính nhanh hơn failure()",
             ],
             correctIndex: 2,
             points: 1,

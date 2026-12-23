@@ -41,13 +41,13 @@ export default {
 <p>Slide 3–6 thuộc Bài 5.1 (cửa sổ giữa lược đồ và mã), 7–11 thuộc 5.2 (mở rộng và thu hẹp, gồm một trigger đồng bộ lặng lẽ bỏ sót lệnh sửa), 12–18 thuộc 5.3 (khoá, đo trên một và năm triệu dòng), 19–23 thuộc 5.4 (migration áp dụng nửa chừng, <code>P3009</code>, shadow database) và 24–27 thuộc 5.5 (lấp dữ liệu, migration nằm ở đâu trong script deploy, và một bước seed báo thành công trong khi chẳng làm gì). Bốn slide cuối là những sai lầm hay gặp, bảng tra nhanh hai trang và một buổi thực hành 45 phút. Mọi terminal trên slide là output THẬT, ghi ngày 29/09/2026 trong một phòng thí nghiệm: PostgreSQL 16.14 trong một container có 1 GB bộ nhớ, một container Ubuntu 24.04 đóng vai VPS, và Prisma 5.22 — đúng phiên bản dự án này dùng — trên một chiếc Mac M1. VPS thật có đĩa chậm hơn nên số mili giây thường lớn hơn; hình dạng của mọi kết quả thì y như vậy.</p>
 </div>
 ${gallery('dv-05', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Đổi tên cột: 3 ms migration, 2 giây lỗi'], [4, 'Cửa sổ nằm giữa migration và mã mới'], [5, 'Thay đổi nào tự thân an toàn'], [6, 'Không thứ tự nào cứu được migration hỏng'],
-  [7, 'Bốn giai đoạn mở rộng–thu hẹp'], [8, 'Giai đoạn 2: cột mới, lấp, trigger'], [9, 'Trigger chỉ lấp NULL bỏ sót lệnh sửa'], [10, 'Đo thật bốn giai đoạn'], [11, 'Cùng khuôn cho NOT NULL, đổi kiểu, tách cột'],
-  [12, 'ADD COLUMN trên 1 và 5 triệu dòng'], [13, 'Trong 9,4 giây, đọc lẫn ghi đều đứng'], [14, 'Hàng đợi khoá'], [15, 'lock_timeout và statement_timeout'], [16, 'CREATE INDEX và CONCURRENTLY'], [17, 'NOT VALID rồi VALIDATE'], [18, 'Bảng mức khoá'],
-  [19, 'P3018 rồi P3009'], [20, 'resolve --applied bừa'], [21, 'Thoát kẹt năm bước'], [22, 'Shadow DB và SQL viết tay'], [23, 'CONCURRENTLY một mình một tệp'],
-  [24, 'Lấp một phát và theo lô'], [25, 'Vòng lặp lấp theo lô'], [26, 'Migration trước bước tráo'], [27, 'Seed báo OK giả'],
-  [28, 'Sai lầm hay gặp'], [29, 'Bảng tra nhanh (1/2): SQL an toàn'], [30, 'Bảng tra nhanh (2/2): Prisma'], [31, 'Thực hành chương 5'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Renaming a column: a 3 ms migration, and 2 seconds of errors from the old code', 'Đổi tên cột: 3 ms migration, 2 giây lỗi']], [4, ['Three migrate/swap orders, and where code and schema disagree', 'Cửa sổ nằm giữa migration và mã mới']], [5, ['Which changes are safe with the old code by themselves', 'Thay đổi nào tự thân an toàn']], [6, ['No order can save an unsafe migration', 'Không thứ tự nào cứu được migration hỏng']],
+  [7, ['Expand → migrate → contract: four deploys', 'Bốn giai đoạn mở rộng–thu hẹp']], [8, ['Phase 2: add the column, backfill, a sync trigger (corrected version)', 'Giai đoạn 2: cột mới, lấp, trigger']], [9, ['A trigger that only fills NULL misses UPDATEs: measured', 'Trigger chỉ lấp NULL bỏ sót lệnh sửa']], [10, ['Measured: the old code writes, the new code reads it at once, both ways', 'Đo thật bốn giai đoạn']], [11, ['The same pattern for NOT NULL, type changes, splitting a column, and when you do not need it', 'Cùng khuôn cho NOT NULL, đổi kiểu, tách cột']],
+  [12, ['ADD COLUMN on 1 and 5 million rows: a constant is instant, a function rewrites the table', 'ADD COLUMN trên 1 và 5 triệu dòng']], [13, ['For the 9.4 seconds ALTER runs, both reads and writes stand still', 'Trong 9,4 giây, đọc lẫn ghi đều đứng']], [14, ['The lock queue: one long SELECT stops the whole table', 'Hàng đợi khoá']], [15, ['lock_timeout: fail after 2 s instead of blocking the whole table', 'lock_timeout và statement_timeout']], [16, ['CREATE INDEX blocks writes, CONCURRENTLY does not (measured on 5 million rows)', 'CREATE INDEX và CONCURRENTLY']], [17, ['Constraints in two steps: NOT VALID then VALIDATE, and SET NOT NULL skips the scan', 'NOT VALID rồi VALIDATE']], [18, ['The lock level table: which operation blocks reads, which blocks writes', 'Bảng mức khoá']],
+  [19, ['P3018 then P3009: every later deploy is blocked', 'P3018 rồi P3009']], [20, ['A careless resolve --applied: status is green, the database lacks 3 things', 'resolve --applied bừa']], [21, ['Getting unstuck: STOP → inspect → fix → resolve → diff', 'Thoát kẹt năm bước']], [22, ['migrate dev fails because of the shadow DB: hand-write the SQL, then migrate deploy', 'Shadow DB và SQL viết tay']], [23, ['CONCURRENTLY must be alone in its file; if it fails it leaves an INVALID index', 'CONCURRENTLY một mình một tệp']],
+  [24, ['One big backfill holds the lock for 3.8 s; in batches, 0.15 s at most', 'Lấp một phát và theo lô']], [25, ['A backfill loop in batches that can run again, and the psql -q trap', 'Vòng lặp lấp theo lô']], [26, ['Migration goes BEFORE the swap, with a time limit', 'Migration trước bước tráo']], [27, ['The seed says OK although the backend was swapped: check the exit code', 'Seed báo OK giả']],
+  [28, ['Common mistakes', 'Sai lầm hay gặp']], [29, ['Quick reference: Chapter 5', 'Bảng tra nhanh (1/2): SQL an toàn']], [30, ['Quick reference (2/2): Prisma', 'Bảng tra nhanh (2/2): Prisma']], [31, ['Chapter 5 practice', 'Thực hành chương 5']],
 ])}
 `,
     },
@@ -65,7 +65,7 @@ ${gallery('dv-05', [
 <p class="lead">Chapter 3 got the swap down to zero dropped requests. That result assumed one thing quietly: that both versions of the application could run at the same time. Add a schema change and that assumption becomes a question — because the database is shared, and only one version of it exists.</p>
 
 <h3>The simplest possible schema change, measured</h3>
-${slide('dv-05', 3, 'Đổi tên cột: migration 3 ms, mã cũ lỗi suốt 2 giây')}
+${slide('dv-05', 3, 'Renaming a column: a 3 ms migration, and 2 seconds of errors from the old code')}
 <p>Renaming a column. Old code selects <code>email</code>; new code selects <code>dia_chi_email</code>:</p>
 <div class="out">── CACH NGAY THO: migration doi ten cot, roi moi deploy ma moi ──
   ── ngay sau migration, ma CU van dang chay: ──
@@ -78,7 +78,7 @@ ${slide('dv-05', 3, 'Đổi tên cột: migration 3 ms, mã cũ lỗi suốt 2 g
 <div class="callout warn"><strong>The rename succeeded in milliseconds and broke every request the old code was serving.</strong> Not some requests — every one that touches that table. The outage runs from the instant the migration commits until the last old process stops, and nothing about it is visible in the migration's own output: the migration reported success.</div>
 
 <h3>Zero-downtime deploys make this worse, not better</h3>
-${slide('dv-05', 4, 'Ba thứ tự migrate/tráo và chỗ mã lệch lược đồ')}
+${slide('dv-05', 4, 'Three migrate/swap orders, and where code and schema disagree')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">The naive swap has a short window</span><span class="lz-d">Stop old, migrate, start new. The old code is already dead when the schema changes, so nothing queries the old shape. You get the outage measured in Lesson 3.1 instead — 168 dropped requests — but no schema mismatch.</span></div>
   <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">The blue-green swap deliberately overlaps them</span><span class="lz-d">Chapter 3's whole technique is running both versions at once. That is exactly the condition under which a renamed column breaks the old one. The better deploy has a <em>longer</em> window of mixed versions, not a shorter one.</span></div>
@@ -88,7 +88,7 @@ ${slide('dv-05', 4, 'Ba thứ tự migrate/tráo và chỗ mã lệch lược đ
 <div class="callout ok"><strong>The rule the rest of this chapter follows.</strong> Every migration must leave the database in a state where the <em>previous</em> release still works. If that is impossible in one step, it takes more than one deploy — and that is normal, not a failure of planning.</div>
 
 <h3>Which changes are safe on their own</h3>
-${slide('dv-05', 5, 'Thay đổi nào tự thân an toàn với mã cũ')}
+${slide('dv-05', 5, 'Which changes are safe with the old code by themselves')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Safe: adding a nullable column</span><span class="v">Old code does not know it exists and does not select it. New code uses it. No version breaks.</span></div>
   <div class="kv"><span class="k">Safe: adding a new table, a new index</span><span class="v">Nothing that exists refers to it. The only cost is time and locks — Lesson 5.3.</span></div>
@@ -99,7 +99,7 @@ ${slide('dv-05', 5, 'Thay đổi nào tự thân an toàn với mã cũ')}
 </div>
 
 <h3>When the migration runs, relative to everything else</h3>
-${slide('dv-05', 6, 'Không thứ tự nào cứu được một migration không an toàn')}
+${slide('dv-05', 6, 'No order can save an unsafe migration')}
 <pre><code><span class="tok-comment"># thu tu trong mot script deploy — migration nam O DAU?</span>
 
 <span class="tok-comment"># A) TRUOC khi trao (pho bien nhat)</span>
@@ -391,7 +391,7 @@ ssh -i khoa -p 2222 -o UserKnownHostsFile=./known_hosts deploy@127.0.0.1 \\
 <p class="lead">Lesson 5.1 measured a column rename breaking every request. The fix is not a cleverer rename — it is refusing to rename at all, and instead going through a state where <em>both</em> names exist. Four phases, four deploys, and no moment where either version is broken.</p>
 
 <h3>The four phases, measured</h3>
-${slide('dv-05', 7, 'Mở rộng → chuyển → thu hẹp: bốn lần deploy')}
+${slide('dv-05', 7, 'Expand → migrate → contract: four deploys')}
 <div class="out">── GD1: truoc khi bat dau ──
     ma CU:  nd1|nd1@x.com
     ma MOI: ERROR:  column "dia_chi_email" does not exist
@@ -417,7 +417,7 @@ ${slide('dv-05', 7, 'Mở rộng → chuyển → thu hẹp: bốn lần deploy'
 </div>
 
 <h3>The migration for phase 2</h3>
-${slide('dv-05', 8, 'Giai đoạn 2: thêm cột, lấp, trigger đồng bộ (bản đã sửa)')}
+${slide('dv-05', 8, 'Phase 2: add the column, backfill, a sync trigger (corrected version)')}
 <pre><code class="language-sql"><span class="tok-comment">-- 1. them cot moi (cho NULL — an toan voi ma cu)</span>
 alter table nguoi_dung add column dia_chi_email text;
 
@@ -439,7 +439,7 @@ create trigger tg_sync_row before insert or update on nguoi_dung
 <div class="pitfall"><strong>Trap — step 2 is an <code>UPDATE</code> over the whole table, and on a large table it is not free.</strong> A single <code>update ... set x = y</code> across ten million rows takes a long lock and writes a new version of every row, which can bloat the table and stall writes. Batch it — a few thousand rows at a time, in a loop with a short pause — and let the trigger handle everything written while the backfill runs. Lesson 5.3 measures the timings that make this concrete.</div>
 
 <h3>The sync trigger, corrected: it has to handle UPDATE</h3>
-${slide('dv-05', 9, 'Trigger chỉ lấp NULL bỏ sót lệnh SỬA — đo thật')}
+${slide('dv-05', 9, 'A trigger that only fills NULL misses UPDATEs: measured')}
 <p>The phase-2 trigger printed above passed the insert test and fails the next obvious one. With it installed, the old code changes a user's address:</p>
 <div class="out">── trigger CU (chi lap o NULL): ma CU sua email cua nd1 ──
 email=doi@x.com  dia_chi_email=nd1@x.com</div>
@@ -469,7 +469,7 @@ email=lan3@x.com  dia_chi_email=lan3@x.com</div>
 <pre><code class="language-sql">select count(*) from nguoi_dung where email is distinct from dia_chi_email;</code></pre>
 
 <h3>Run the four phases yourself</h3>
-${slide('dv-05', 10, 'Đo thật: mã cũ ghi, mã mới đọc được ngay — cả hai chiều')}
+${slide('dv-05', 10, 'Measured: the old code writes, the new code reads it at once, both ways')}
 <p>The measurement at the top of this lesson was re-run on 29/09/2026 against PostgreSQL 16.14 in the lab, now also writing in the <em>other</em> direction: new code inserts through <code>dia_chi_email</code> only, and old code reads the value through <code>email</code>.</p>
 <div class="out">── GD2: THEM cot moi + trigger (chua doi ma) ──
     ma CU : nd1|nd1@x.com
@@ -502,7 +502,7 @@ ADD COLUMN     "ghi_chu" TEXT;</div>
 </table>
 
 <h3>The same shape, for other changes</h3>
-${slide('dv-05', 11, 'Cùng khuôn cho NOT NULL, đổi kiểu, tách cột — và khi nào không cần')}
+${slide('dv-05', 11, 'The same pattern for NOT NULL, type changes, splitting a column, and when you do not need it')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">Making a column NOT NULL</span><span class="lz-lnote">Expand: add a <code>DEFAULT</code> so old inserts get a value. Backfill the nulls. Deploy code that always supplies it. Contract: add the <code>NOT NULL</code>. In Postgres, add it as <code>NOT VALID</code> first and validate separately — Lesson 5.3.</span></div>
   <div class="lz-layer"><span class="lz-lname">Splitting one column into two</span><span class="lz-lnote">Add both new columns, backfill from the old, trigger to keep all three in sync, deploy code that reads the new pair, then drop the old. Three names alive at once, briefly.</span></div>
@@ -739,7 +739,7 @@ ${slide('dv-05', 11, 'Cùng khuôn cho NOT NULL, đổi kiểu, tách cột — 
 <p class="lead">A migration that is <em>safe</em> in the Lesson 5.1 sense can still take a production database down, for a completely different reason: it holds a lock, and everything else queues behind it. The difference between a harmless migration and an outage is often one word in the statement.</p>
 
 <h3>Three <code>ADD COLUMN</code> statements, one table</h3>
-${slide('dv-05', 12, 'ADD COLUMN trên 1 và 5 triệu dòng: hằng số tức thì, hàm ghi lại bảng')}
+${slide('dv-05', 12, 'ADD COLUMN on 1 and 5 million rows: a constant is instant, a function rewrites the table')}
 <p>A table with 400,000 rows, 101 MB on disk:</p>
 <div class="out">════ 1) ALTER TABLE ... ADD COLUMN (khong mac dinh) ════
     53 ms
@@ -773,7 +773,7 @@ ${slide('dv-05', 12, 'ADD COLUMN trên 1 và 5 triệu dòng: hằng số tức 
 </ul>
 
 <h3>What "holds a lock" means for your users</h3>
-${slide('dv-05', 13, 'Trong 9,4 giây ALTER chạy, cả đọc lẫn ghi đều đứng')}
+${slide('dv-05', 13, 'For the 9.4 seconds ALTER runs, both reads and writes stand still')}
 <p>The same 2.6-second migration, with writes running against the table throughout:</p>
 <div class="out">════ A) khong co migration nao chay — moc doi chieu ════
     ghi OK: 60   bi CHAN/het gio:  0   (trong 2179 ms)
@@ -790,7 +790,7 @@ ALTER TABLE lon ADD COLUMN moi text;
 SET statement_timeout = '30s';</code></pre>
 <div class="callout ok"><strong><code>lock_timeout</code> is the single most valuable line in a migration file.</strong> Without it, a migration that cannot get its lock waits indefinitely <em>while blocking every query behind it</em> — the classic "the site went down and the migration had not even started" incident. With it, the migration fails after three seconds, nothing is blocked for longer than that, and you retry when the long transaction has finished.</div>
 <h3>Measured: <code>lock_timeout</code> and <code>statement_timeout</code></h3>
-${slide('dv-05', 15, 'lock_timeout: thua sau 2 s thay vì làm nghẽn cả bảng')}
+${slide('dv-05', 15, 'lock_timeout: fail after 2 s instead of blocking the whole table')}
 <p>The same three sessions, with B's <code>lock_timeout</code> set to <code>2s</code>:</p>
 <div class="out">[B migration] bat dau 1015 ms, xong 3048 ms: ERROR:  canceling statement due to lock timeout
 [C request ] bat dau 2025 ms, xong 3048 ms: nd42</div>
@@ -823,7 +823,7 @@ Time: 3028.498 ms (00:03.028)
 <p>Note <code>loi: 0</code>: nothing failed. The requests simply waited — up to 9.6 seconds for a one-row <code>SELECT</code> by primary key. From a user's browser that is a frozen page, and behind nginx, whose <code>proxy_read_timeout</code> defaults to 60 seconds, a table a few times bigger turns the wait into a <code>504</code>. The earlier half-second probe showed the effect as failures because it had a timeout; this one shows what happens without one.</p>
 
 <h3>The lock queue, read from <code>pg_stat_activity</code></h3>
-${slide('dv-05', 14, 'Hàng đợi khoá: một SELECT dài làm cả bảng đứng')}
+${slide('dv-05', 14, 'The lock queue: one long SELECT stops the whole table')}
 <p>The pitfall above says a long transaction can turn an instant migration into a total stall. Here it is, measured. Three sessions against <code>nd1m</code>: A is a "report" that opens a transaction, reads the table and keeps the transaction open for 12 seconds; B is the migration, a metadata-only <code>ADD COLUMN</code>; C is an ordinary web request that arrives one second after B.</p>
 <pre><code class="language-bash"># queue.sh (rút gọn) — chạy trên VPS thí nghiệm
 psql -qAt -c "begin; select count(*) from nd1m where id &lt; 10; select pg_sleep(12); commit;" &amp;   # A
@@ -858,7 +858,7 @@ psql -c "select l.pid, l.mode, l.granted from pg_locks l where l.relation='nd1m'
 </div>
 
 <h3>The operations worth knowing the lock level of</h3>
-${slide('dv-05', 18, 'Bảng mức khoá: thao tác nào chặn đọc, chặn ghi')}
+${slide('dv-05', 18, 'The lock level table: which operation blocks reads, which blocks writes')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">Metadata only — instant at any size</span><span class="lz-lnote"><code>ADD COLUMN</code> without a default, or with a constant default (PG 11+). <code>DROP COLUMN</code> — the data stays on disk but the column is gone logically. Renames. All still take <code>ACCESS EXCLUSIVE</code>, so they still need <code>lock_timeout</code> — they just hold it briefly.</span></div>
   <div class="lz-layer"><span class="lz-lname">Rewrites the table — scales with rows</span><span class="lz-lnote"><code>ADD COLUMN</code> with a volatile default (measured: 2,606 ms), most <code>ALTER COLUMN TYPE</code>, <code>SET NOT NULL</code> on a large table. Assume minutes, not seconds, on real data.</span></div>
@@ -868,7 +868,7 @@ ${slide('dv-05', 18, 'Bảng mức khoá: thao tác nào chặn đọc, chặn g
 <div class="note-ct">An honest note about one measurement in this lesson: an attempt to show <code>CREATE INDEX</code> blocking writes found nothing — 25 of 25 writes succeeded under both the plain and the <code>CONCURRENTLY</code> form. The index built in about 600 ms, faster than the probe could sample meaningfully, so the test proved only that the operation was short. The blocking measurement above uses the 2.6-second <code>ALTER</code> instead, where the effect is large enough to see. A benchmark that finds nothing because the operation was too fast is not evidence that nothing happens.</div>
 
 <h3>CREATE INDEX at five million rows — the measurement that found nothing, repeated</h3>
-${slide('dv-05', 16, 'CREATE INDEX chặn ghi, CONCURRENTLY thì không — đo ở 5 triệu dòng')}
+${slide('dv-05', 16, 'CREATE INDEX blocks writes, CONCURRENTLY does not (measured on 5 million rows)')}
 <p>The honest note above reported that a 600 ms index build was too short to show anything. At five million rows the build takes long enough, and the same probe shows the difference clearly:</p>
 <div class="out">══ D) CREATE INDEX (thuong) — request GHI ══
   migration: bat dau 2007 ms, xong 7625 ms (5618 ms) OK
@@ -888,7 +888,7 @@ ${slide('dv-05', 16, 'CREATE INDEX chặn ghi, CONCURRENTLY thì không — đo 
 </ul>
 
 <h3>Constraints in two steps: <code>NOT VALID</code>, then <code>VALIDATE</code></h3>
-${slide('dv-05', 17, 'Ràng buộc hai bước: NOT VALID rồi VALIDATE, SET NOT NULL bỏ qua quét')}
+${slide('dv-05', 17, 'Constraints in two steps: NOT VALID then VALIDATE, and SET NOT NULL skips the scan')}
 <p>Adding a constraint normally scans every row under <code>ACCESS EXCLUSIVE</code>. Splitting it moves that scan under a lock that lets reads and writes continue. Measured on <code>nd5m</code>:</p>
 <div class="out">-- A) SET NOT NULL thang (quet 5 trieu dong duoi ACCESS EXCLUSIVE)
 Time: 1745.241 ms (00:01.745)
@@ -1211,7 +1211,7 @@ from pg_stat_activity where wait_event_type = 'Lock';</code></pre>
 <p class="lead">This is the state the project instructions warn about in capital letters. A migration fails partway, the tracking table says it started and did not finish, and every subsequent deploy refuses to run. This lesson reproduces it deliberately, so the recovery is a decision rather than a guess.</p>
 
 <h3>Producing the state</h3>
-${slide('dv-05', 19, 'P3018 rồi P3009: mọi deploy sau bị chặn')}
+${slide('dv-05', 19, 'P3018 then P3009: every later deploy is blocked')}
 <p>A three-statement migration whose third statement fails on data that already exists:</p>
 <pre><code class="language-sql">create table don_hang(id serial primary key, ma text);
 insert into don_hang(ma) values ('A'),('B'),('A');
@@ -1268,7 +1268,7 @@ The &#96;20260902000000_them_unique&#96; migration started at 2026-09-29 01:57:2
 </div>
 
 <h3>The prevention: one transaction</h3>
-${slide('dv-05', 23, 'CONCURRENTLY phải đứng một mình một tệp; hỏng thì để lại chỉ mục INVALID')}
+${slide('dv-05', 23, 'CONCURRENTLY must be alone in its file; if it fails it leaves an INVALID index')}
 <p>The identical migration, wrapped in <code>BEGIN</code>/<code>COMMIT</code>:</p>
 <div class="out">════ CUNG migration do, boc trong BEGIN/COMMIT ════
     ERROR:  could not create unique index "uq_ma"
@@ -1309,7 +1309,7 @@ DETAIL:  Key (ten)=(moi) is duplicated.
 
 
 <h3>Getting out of the stuck state</h3>
-${slide('dv-05', 21, 'Thoát kẹt: DỪNG → soi → sửa → resolve → diff')}
+${slide('dv-05', 21, 'Getting unstuck: STOP → inspect → fix → resolve → diff')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Find out exactly how far it got</span><span class="lz-d">Read the migration file statement by statement and check each one against the live schema — does the table exist, does the column exist, does the constraint exist, is the index valid. This is the step people skip, and it is the only one that makes the rest safe.</span></div>
   <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Decide: finish it, or undo it</span><span class="lz-d">If most of it applied and the remainder is safe, apply the remaining statements by hand and mark the migration applied. If little applied, undo those few statements by hand and mark it rolled back. Either is fine; guessing which state you are in is not.</span></div>
@@ -1334,7 +1334,7 @@ All migrations have been successfully applied.
 $ npx prisma migrate diff --from-migrations prisma/migrations --to-url "$DATABASE_URL" \\
     --shadow-database-url "$SHADOW" --script
 -- This is an empty migration.</div>
-${slide('dv-05', 20, 'resolve --applied bừa: status xanh, CSDL thiếu 3 thứ')}
+${slide('dv-05', 20, 'A careless resolve --applied: status is green, the database lacks 3 things')}
 <p>And the shortcut, on a second copy of the same stuck database: skip the looking and mark it applied.</p>
 <div class="out">$ npx prisma migrate resolve --applied 20260902000000_them_unique
 Migration 20260902000000_them_unique marked as applied.
@@ -1373,7 +1373,7 @@ DROP TABLE "nhat_ky";</div>
 </div>
 <div class="callout warn"><strong>This project cannot use <code>prisma migrate dev</code> at all.</strong> One deployed migration creates a unique constraint and then a plain index with the same name, so it can never replay on a shadow database — <code>P3006</code>, permanently. The instructions accept that: new migrations are hand-written SQL under <code>prisma/migrations/&lt;timestamp&gt;_&lt;name&gt;/migration.sql</code> and applied with <code>migrate deploy</code>, which does not use a shadow database. The migration cannot be edited because it is already deployed. It is a good example of the rule that migration history is append-only in practice, whatever the tooling claims.</div>
 <h3>Reproducing P3006, and the hand-written migration workflow</h3>
-${slide('dv-05', 22, 'migrate dev hỏng vì shadow DB: viết SQL tay rồi migrate deploy')}
+${slide('dv-05', 22, 'migrate dev fails because of the shadow DB: hand-write the SQL, then migrate deploy')}
 <p>The callout above describes this project's migration <code>20260706130000_add_music_and_profile</code>. Its two offending lines, copied into a lab project exactly as they are:</p>
 <pre><code class="language-sql">ALTER TABLE "post_music" ADD CONSTRAINT "post_music_post_id_key" UNIQUE ("post_id");
 CREATE INDEX "post_music_post_id_key" ON "post_music"("post_id");</code></pre>
@@ -1697,7 +1697,7 @@ All migrations have been successfully applied.</div></li>
 <p class="lead">Phase 2 of expand–contract copies data from the old column to the new one. On a small table that is one statement. On a real table it is the single most dangerous line in the migration, and the fix makes it slower on purpose.</p>
 
 <h3>One statement against thirty, measured</h3>
-${slide('dv-05', 24, 'Lấp một phát giữ khoá 3,8 s; theo lô lâu nhất 0,15 s')}
+${slide('dv-05', 24, 'One big backfill holds the lock for 3.8 s; in batches, 0.15 s at most')}
 <p>300,000 rows to backfill:</p>
 <div class="out">════ A) lap MOT PHAT ════
     1218 ms, mot giao dich duy nhat
@@ -1726,7 +1726,7 @@ returning 1;</code></pre>
 <div class="note-ct"><code>for update skip locked</code> is what makes the loop safe to run while the application is writing. Without it, a batch that hits a row locked by a user's transaction waits for that transaction — and the backfill stalls behind ordinary traffic. With it, the batch skips that row and picks it up on a later pass. The loop ends when a batch returns zero rows, which also makes it naturally resumable.</div>
 
 <h3>Re-measured at a million rows, with traffic running</h3>
-${slide('dv-05', 25, 'Vòng lặp lấp theo lô, chạy lại được — và cái bẫy psql -q')}
+${slide('dv-05', 25, 'A backfill loop in batches that can run again, and the psql -q trap')}
 <p>The numbers above were measured with no one else using the table. Re-run on 29/09/2026 on <code>nd1m</code> (1,000,000 rows, 89 MB before the update), with the probe from Lesson 5.3 sending an update of one random row every 250 ms:</p>
 <div class="out">══ UPDATE mot phat 1 trieu dong + request sua 1 dong ngau nhien ══
   migration: bat dau 2007 ms, xong 5839 ms (3832 ms) OK
@@ -1771,7 +1771,7 @@ $ psql -qAt -c "select count(*) from nd1m where email_lo is null"
 <div class="pitfall co-tieu-de"><strong>Trap — <code>psql -q</code> hides <code>UPDATE 0</code>, so a loop waiting for it never ends.</strong> The first version of the batched loop measured for this lesson stopped when a batch printed <code>UPDATE 0</code>. With <code>-q</code> that tag is never printed, the output is empty, the condition is never true, and the loop ran for five minutes after the last row was filled, until it was killed. Loop over a key range as above, or count with <code>RETURNING</code> (<code>with u as (update … returning 1) select count(*) from u</code>) and test that number.</div>
 
 <h3>Where the migration runs in the deploy</h3>
-${slide('dv-05', 26, 'Migration nằm TRƯỚC bước tráo, và có trần thời gian')}
+${slide('dv-05', 26, 'Migration goes BEFORE the swap, with a time limit')}
 <pre><code class="language-bash"><span class="tok-comment">#!/bin/bash — trao.sh, ban co migration</span>
 set -euo pipefail
 exec 9&gt;/var/lock/trao.lock; flock -w 30 9
@@ -1802,7 +1802,7 @@ fi
 </div>
 <div class="note-ct">The general lesson is broader than seeds: <em>a checklist only covers the files it can see</em>. Any directory excluded from the type checker, the linter or the test runner is a place where a schema change can hide. Worth spending ten minutes once on: list the <code>exclude</code> entries in every config and ask what checks those paths get instead.</div>
 <h3>The seed that says OK: measured</h3>
-${slide('dv-05', 27, 'Seed báo OK khi backend đã bị tráo — kiểm mã thoát')}
+${slide('dv-05', 27, 'The seed says OK although the backend was swapped: check the exit code')}
 <p>A second seed incident in this project, of a different kind. On 20/09 and again on 22/09, another session swapped the backend container while a deploy was halfway through its seed steps. Eleven steps then printed <code>service "backend" is not running</code> — and each one still printed <code>[✅ OK] … complete</code>, and the deploy exited 0. Only a final check ("is production running the image we just swapped in?") complained, and it complained about the swap, not about the empty seeds. Reproduced in the lab with a container stopped halfway through three steps:</p>
 <pre><code class="language-bash"># seed-sai.sh
 buoc() {
@@ -2124,7 +2124,7 @@ exit=1</div>
 <li>I can get out of <code>P3009</code> in five steps and prove it with <code>migrate diff</code> — without a blind <code>--applied</code>.</li>
 <li>I can place a migration and a backfill in a deploy script so that a failure stops the deploy before the swap.</li>
 </ul>
-${slide('dv-05', 29, 'Bảng tra nhanh Chương 5')}
+${slide('dv-05', 29, 'Quick reference: Chapter 5')}
 
 <div class="callout">
 <p><strong>What this chapter established.</strong> Renaming a column succeeded in milliseconds and broke every request the old code was serving — and blue-green deploys make that <em>worse</em>, because their whole technique is running both versions at once (5.1). Expand–contract fixes it in four phases, measured: after phase 2 a row written by <em>old</em> code was immediately readable by <em>new</em> code, because a <code>BEFORE</code> trigger kept both columns in sync (5.2). On a 400,000-row table, <code>ADD COLUMN</code> took 53 ms, with a constant default 37 ms, and with <code>gen_random_uuid()</code> <strong>2,606 ms</strong> — forty-nine times slower because a volatile default rewrites every row; and during that rewrite, 5 of 60 writes hit their timeout and the batch took 2.2× longer (5.3). A three-statement migration whose third statement failed left the table existing, the rows inserted, the constraint absent, and the ledger saying <code>xong=false</code> — with a re-run failing at statement one; wrapped in a transaction, the identical failure left <em>no trace at all</em>, though <code>CREATE INDEX CONCURRENTLY</code> and <code>CREATE DATABASE</code> both refuse to run inside one (5.4). And backfilling 300,000 rows took 1,218 ms in one statement or 3,065 ms in thirty batches — slower in total, with the longest lock down from 1,218 ms to 102 ms (5.5).</p>

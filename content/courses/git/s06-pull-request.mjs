@@ -105,12 +105,12 @@ export default {
 <p>Ba đồ thị merge / squash / rebase không phải hình minh hoạ: chúng là kết quả chạy thật ba chiến lược trên cùng một nhánh trong một kho thử, mọi mã băm và dòng terminal là output thật của lần chạy đó (Git 2.51). Phần GitHub làm trên máy chủ — trang PR, luật bảo vệ, CODEOWNERS — được vẽ bằng sơ đồ, và mọi tính năng GitHub đều đã kiểm trên docs.github.com (tính đến 09/2026). Hai slide cuối là bảng tra nhanh và một buổi thực hành 45 phút.</p>
 </div>
 ${gallery('git-06', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Vòng đời một pull request'], [4, 'PR nhỏ vs PR to — chẻ trước khi viết'],
-  [5, 'Một trang PR có gì'], [6, 'Mô tả PR, Closes #n, gh pr create'], [7, 'Ba loại verdict và vòng review'],
-  [8, 'Nhãn blocking / nit và khối suggestion'], [9, 'Nút 1: merge commit'], [10, 'Nút 2 và 3: squash và rebase'],
-  [11, 'So sánh ba nút merge'], [12, 'Hệ quả: revert -m 1 và branch -d bị từ chối'], [13, 'Nhánh bảo vệ và luật nên bật'],
-  [14, 'CODEOWNERS: luật khớp cuối cùng thắng'], [15, 'Kiểm tra bắt buộc, bẫy Pending, ruleset'],
-  [16, 'Bảng tra nhanh'], [17, 'Thực hành chương 6'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['The life cycle of a pull request', 'Vòng đời một pull request']], [4, ['Small PRs get a real review: split the work before you write', 'PR nhỏ vs PR to — chẻ trước khi viết']],
+  [5, ['What is on a PR page: title, description, checks, reviewers', 'Một trang PR có gì']], [6, ['The PR description, Closes #n and gh pr create', 'Mô tả PR, Closes #n, gh pr create']], [7, ['Three verdicts and the review loop', 'Ba loại verdict và vòng review']],
+  [8, ['blocking / nit labels and suggestion blocks', 'Nhãn blocking / nit và khối suggestion']], [9, ['Button 1: merge commit, the real graph', 'Nút 1: merge commit']], [10, ['Buttons 2 and 3: squash and rebase, the real graphs', 'Nút 2 và 3: squash và rebase']],
+  [11, ['The three merge buttons compared', 'So sánh ba nút merge']], [12, ['Consequences: revert -m 1, and branch -d refused after a squash', 'Hệ quả: revert -m 1 và branch -d bị từ chối']], [13, ['Protected branches and the rules worth turning on', 'Nhánh bảo vệ và luật nên bật']],
+  [14, ['CODEOWNERS: the last matching rule wins', 'CODEOWNERS: luật khớp cuối cùng thắng']], [15, ['Required checks, the Pending trap, rulesets', 'Kiểm tra bắt buộc, bẫy Pending, ruleset']],
+  [16, ['Quick reference', 'Bảng tra nhanh']], [17, ['Chapter 6 practice', 'Thực hành chương 6']],
 ])}
 `,
     },
@@ -133,11 +133,11 @@ ${gallery('git-06', [
   <div class="lz-step"><div class="lz-k">100–400</div><div class="lz-t">Reviewed unevenly</div><div class="lz-d">The first files get real attention; the last ones get skimmed.</div></div>
   <div class="lz-step"><div class="lz-k">&gt; 400</div><div class="lz-t">Approved, not reviewed</div><div class="lz-d">"LGTM" arrives, defects survive, and the PR sat for three days first.</div></div>
 </div>
-${slide('git-06', 4, 'PR nhỏ được review thật — chẻ việc trước khi viết')}
+${slide('git-06', 4, 'Small PRs get a real review: split the work before you write')}
 <div class="callout ok">The single highest-leverage habit in this whole chapter: <strong>split the work before you start writing it</strong>, not after. A refactor and the feature that needed it are two pull requests. A migration and the code that uses it are two pull requests. Each one is reviewable; the combination is not.</div>
 
 <h3>What goes in the description</h3>
-${slide('git-06', 5, 'Một trang PR có gì: tiêu đề, mô tả, checks, reviewers')}
+${slide('git-06', 5, 'What is on a PR page: title, description, checks, reviewers')}
 <p>The diff says <em>what</em> changed. The description exists to say everything the diff cannot:</p>
 <pre><code>## What
 Reject refresh tokens whose exp has passed on POST /auth/refresh.
@@ -175,7 +175,7 @@ Closes cuonghoang1103/api-backend#412   <span class="tok-comment"># cross-reposi
 <p>The keyword must be in the PR <em>description</em> or a commit message, not only in a comment. Multiple issues need the keyword repeated: <code>Closes #412, closes #413</code>.</p>
 
 <h3>A pull request template</h3>
-${slide('git-06', 6, 'Mô tả PR, Closes #n và gh pr create')}
+${slide('git-06', 6, 'The PR description, Closes #n and gh pr create')}
 <p>Put the skeleton in the repository and GitHub pre-fills every new pull request with it:</p>
 <pre><code><span class="tok-comment"># .github/pull_request_template.md</span>
 ## What
@@ -208,7 +208,7 @@ ${slide('git-06', 6, 'Mô tả PR, Closes #n và gh pr create')}
 </div>
 
 <h3>Draft pull requests</h3>
-${slide('git-06', 3, 'Vòng đời một pull request')}
+${slide('git-06', 3, 'The life cycle of a pull request')}
 <pre><code class="language-bash"><span class="tok-comment"># Open as a draft to get CI running and share direction early:</span>
 gh pr create --draft --title <span class="tok-string">"fix(auth): reject expired refresh tokens"</span> --body-file .github/pr.md</code></pre>
 <p>A draft cannot be merged and does not request review, but CI runs and colleagues can comment. It is the honest way to say "this is the direction, tell me now if it is wrong" without consuming a reviewer's full attention on unfinished code.</p>
@@ -407,7 +407,7 @@ e4b1e45 wip
 <p class="lead">Code review is where most teams either build trust or quietly destroy it. The mechanics take ten minutes to learn; the habits take longer and matter more. Both halves are here — how the buttons work, and what to actually write.</p>
 
 <h3>The three verdicts</h3>
-${slide('git-06', 7, 'Ba loại verdict và vòng review')}
+${slide('git-06', 7, 'Three verdicts and the review loop')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">Comment</span><span class="lz-v">Feedback with no verdict. For questions, or when you looked at part of it and are not the decision-maker.</span></div>
   <div class="lz-layer"><span class="lz-k">Approve</span><span class="lz-v">"I am comfortable with this shipping." Nits can accompany an approval — say they are optional and let the author decide.</span></div>
@@ -449,7 +449,7 @@ gh pr review 431 --request-changes --body <span class="tok-string">"The token co
 </div>
 
 <h3>Label the weight of each comment</h3>
-${slide('git-06', 8, 'Nhãn blocking / nit và khối suggestion')}
+${slide('git-06', 8, 'blocking / nit labels and suggestion blocks')}
 <p>The most common review failure is not harshness — it is <em>ambiguity</em>. The author cannot tell which comments block the merge. A one-word prefix fixes it:</p>
 <pre><code>blocking: this returns 200 on a failed payment — the client will
           mark the order paid. Needs to be a 402.
@@ -658,7 +658,7 @@ gh pr view 431 --comments        <span class="tok-comment"># mô tả + mọi b�
 <p class="lead">GitHub offers "Create a merge commit", "Squash and merge" and "Rebase and merge". They are not cosmetic variants — each produces a different <code>main</code>, with different consequences for <code>revert</code>, <code>bisect</code> and <code>blame</code> for years afterwards.</p>
 
 <h3>Merge commit — keep everything</h3>
-${slide('git-06', 9, 'Nút 1: merge commit — đồ thị thật')}
+${slide('git-06', 9, 'Button 1: merge commit, the real graph')}
 <pre><code class="language-bash">git switch main &amp;&amp; git merge --no-ff feature/login</code></pre>
 <div class="out">*   8c4f2a1 (main) Merge pull request #431 from feature/login
 |\\
@@ -674,7 +674,7 @@ ${slide('git-06', 9, 'Nút 1: merge commit — đồ thị thật')}
 </div>
 
 <h3>Squash and merge — one commit per pull request</h3>
-${slide('git-06', 10, 'Nút 2 và 3: squash và rebase — đồ thị thật')}
+${slide('git-06', 10, 'Buttons 2 and 3: squash and rebase, the real graphs')}
 <div class="out">* 8c4f2a1 (main) fix(auth): reject expired refresh tokens (#431)
 * 7b3e9d1 refactor(api): extract pagination</div>
 <div class="kv-grid">
@@ -699,7 +699,7 @@ ${slide('git-06', 10, 'Nút 2 và 3: squash và rebase — đồ thị thật')}
 <div class="callout warn">One more difference from the <code>git rebase</code> you run locally (GitHub Docs, 09/2026): GitHub's "Rebase and merge" <strong>always</strong> creates new commit hashes and updates the committer information — even when your branch was already sitting on top of <code>main</code> and a local rebase would have changed nothing. So after a rebase-merge, the commits on <code>main</code> are never the ones on your laptop, and <code>git branch -d</code> will not recognise your branch as merged (see the lifecycle below).</div>
 
 <h3>Choosing</h3>
-${slide('git-06', 11, 'So sánh ba nút merge')}
+${slide('git-06', 11, 'The three merge buttons compared')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">Squash — the default for most teams</span><span class="lz-v">Simple mental model: one PR, one commit, one revert. Contributors do not need to curate history. Choose this unless you have a reason not to.</span></div>
   <div class="lz-layer"><span class="lz-k">Merge commit — larger teams, long-lived branches</span><span class="lz-v">When the real history matters, when release branches exist, or when a feature is genuinely a series of related changes worth preserving.</span></div>
@@ -708,7 +708,7 @@ ${slide('git-06', 11, 'So sánh ba nút merge')}
 <p>Whichever you pick, <strong>pick one and turn the others off</strong> in Settings → General → Pull Requests. A repository where the three are mixed has a history that is hard to read and hard to script against.</p>
 
 <h3>The lifecycle around the merge</h3>
-${slide('git-06', 12, 'Hệ quả: revert -m 1 và branch -d bị từ chối sau squash')}
+${slide('git-06', 12, 'Consequences: revert -m 1, and branch -d refused after a squash')}
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">1</div><div class="lz-t">CI green + approved</div><div class="lz-d">Branch protection enforces both (6.4).</div></div>
   <div class="lz-step"><div class="lz-k">2</div><div class="lz-t">Update the branch</div><div class="lz-d">"Update branch" on GitHub, or <code>git rebase origin/main</code> — so CI runs against what will actually be on main.</div></div>
@@ -903,7 +903,7 @@ Deleted branch feature/three-ways (was 5d0873f).   <span class="tok-comment"># c
 <p class="lead">Every team agrees not to push straight to <code>main</code>, and every team does it anyway on the Friday when something is on fire. Branch protection turns the agreement into a mechanism, and the value is not distrust — it is removing the decision from a moment when nobody is thinking clearly.</p>
 
 <h3>The rules worth turning on</h3>
-${slide('git-06', 13, 'Nhánh bảo vệ và những luật nên bật')}
+${slide('git-06', 13, 'Protected branches and the rules worth turning on')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">Require a pull request</span><span class="lz-v">No direct pushes to <code>main</code>. The foundation everything else rests on.</span></div>
   <div class="lz-layer"><span class="lz-k">Require approvals (1 is usually enough)</span><span class="lz-v">Someone other than the author looked at it. Two is right for security-sensitive repositories and slows everything else down.</span></div>
@@ -924,7 +924,7 @@ remote: error: Changes must be made through a pull request.
 <p>Nothing broke. Make a branch, push that, open a pull request — which is what you meant to do.</p>
 
 <h3>CODEOWNERS — routing review automatically</h3>
-${slide('git-06', 14, 'CODEOWNERS: luật khớp cuối cùng thắng')}
+${slide('git-06', 14, 'CODEOWNERS: the last matching rule wins')}
 <pre><code><span class="tok-comment"># .github/CODEOWNERS — last matching rule wins, like .gitignore</span>
 
 <span class="tok-comment"># Default owners for everything</span>
@@ -943,7 +943,7 @@ ${slide('git-06', 14, 'CODEOWNERS: luật khớp cuối cùng thắng')}
 <div class="callout ok">Three details from GitHub Docs (09/2026) that explain most "why wasn't anyone requested?" moments: the file may live in <code>.github/</code>, the repository root or <code>docs/</code> — GitHub searches in that order and uses the first one it finds; every listed user or team needs <strong>explicit write access</strong> to the repository; and code owners are <strong>not</strong> requested on draft pull requests — they are notified when you mark the draft ready for review.</div>
 
 <h3>Required status checks</h3>
-${slide('git-06', 15, 'Kiểm tra bắt buộc, bẫy Pending, ruleset')}
+${slide('git-06', 15, 'Required checks, the Pending trap, rulesets')}
 <pre><code class="language-bash"><span class="tok-comment"># .github/workflows/ci.yml — the job name is what you require</span>
 name: CI
 on: [pull_request]
@@ -1186,7 +1186,7 @@ ${DEMO_MOC_7}
 <li>I can protect <code>main</code> with a ruleset, route review with CODEOWNERS, and explain why a skipped required check blocks a PR.</li>
 </ul>
 <p><strong>Questions 11–20</strong> are in English, in the style of an FPT final exam (FE): short, precise, one best answer.</p>
-${slide('git-06', 16, 'Bảng tra nhanh Chương 6')}
+${slide('git-06', 16, 'Quick reference: Chapter 6')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 6 · Kiểm tra</span>

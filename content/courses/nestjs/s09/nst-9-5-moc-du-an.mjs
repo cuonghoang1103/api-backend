@@ -6,19 +6,19 @@
  * Lần nối đầu: 4 test cấu hình đỏ (bộ mẫu thiếu REDIS_URL) + 1 tệp "Nest can't resolve … EventEmitter" — đã sửa test, ghi trong bài.
  * Ghép: web-tool/c9/gen.mjs rồi ghep.sh 95 nst-9-5-moc-du-an.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-8-6-moc-du-an', title: 'NestJS 8.6 — Mốc dự án 8', sub: 'Điểm xuất phát: 37 test, projects unit/db, mỗi worker một DB.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: 'NestJS 0.2 — Đề dự án lab-booking', sub: 'Yêu cầu "sinh viên được báo khi lịch được duyệt" và rubric.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-5-1-config', title: 'NestJS 5.1 — Cấu hình có kiểm', sub: 'Schema Zod của dự án — mốc này thêm ba biến.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-8-6-moc-du-an', title: 'NestJS 8.6 — Project milestone 8: tests that catch real bugs in the project|||NestJS 8.6 — Mốc dự án 8', sub: 'Starting point: 37 tests, unit/db projects, one DB per worker.|||Điểm xuất phát: 37 test, projects unit/db, mỗi worker một DB.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: 'NestJS 0.2 — The course project: pick a topic, and the lab-booking capstone|||NestJS 0.2 — Đề dự án lab-booking', sub: 'The requirement "students are notified when a booking is approved", and the rubric.|||Yêu cầu "sinh viên được báo khi lịch được duyệt" và rubric.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-5-1-config', title: 'NestJS 5.1 — @nestjs/config: .env, validated environment, namespaces and typed access|||NestJS 5.1 — Cấu hình có kiểm', sub: 'The project\'s Zod schema; this milestone adds three variables.|||Schema Zod của dự án — mốc này thêm ba biến.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'NestJS docs — Configuration: Conditional module configuration', 'ConditionalModule.registerWhen: nạp module theo biến môi trường sau khi cấu hình đã tải.', 'https://docs.nestjs.com/techniques/configuration#conditional-module-configuration'),
-  nguon('📘', 'BullMQ docs — Job Schedulers', 'upsertJobScheduler, getJobSchedulers — hai việc định kỳ của mốc này.', 'https://docs.bullmq.io/guide/job-schedulers'),
+  nguon('📘', 'NestJS docs — Configuration: Conditional module configuration', 'ConditionalModule.registerWhen: load a module by environment variable after configuration is loaded.|||ConditionalModule.registerWhen: nạp module theo biến môi trường sau khi cấu hình đã tải.', 'https://docs.nestjs.com/techniques/configuration#conditional-module-configuration'),
+  nguon('📘', 'BullMQ docs — Job Schedulers', 'upsertJobScheduler, getJobSchedulers: the two recurring jobs of this milestone.|||upsertJobScheduler, getJobSchedulers — hai việc định kỳ của mốc này.', 'https://docs.bullmq.io/guide/job-schedulers'),
 ].join('\n');
 const MA_ENV = "// env.schema.ts — mọi biến môi trường của lab-booking: kiểu, luật, mặc định. Thêm biến mới ⇒ thêm vào đây + .env.example\nimport { z } from 'zod';\n\nconst coDung = z.enum(['true', 'false']).transform((v) => v === 'true');\n\n// mốc 7: bỏ API_KEYS (khoá chung) — thay bằng tài khoản + JWT\nexport const EnvSchema = z.object({\n  NODE_ENV: z.enum(['development', 'test', 'production']),\n  PORT: z.coerce.number().int().min(1).max(65535).default(3000),\n  LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'silent']).default('info'),\n  JWT_SECRET: z.string().min(32, 'JWT_SECRET cần ≥ 32 ký tự (openssl rand -base64 32)'),\n  JWT_TTL_SECONDS: z.coerce.number().int().min(60).max(3600).default(900),     // access token: 15 phút\n  REFRESH_DAYS: z.coerce.number().int().min(1).max(90).default(14),\n  TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(0),               // số proxy đứng trước (nginx = 1)\n  SWAGGER: coDung.default(false),\n  BODY_LIMIT: z.string().regex(/^\\d+(kb|mb)$/).default('16kb'),\n  DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),\n  DB_POOL: z.coerce.number().int().min(1).max(50).default(10),\n  // mốc 9: hàng đợi\n  REDIS_URL: z.url({ protocol: /^rediss?$/ }),\n  APP_ROLE: z.enum(['all', 'api', 'worker']).default('all'),          // api: chỉ HTTP + xếp hàng; worker: chỉ chạy job\n  NHAC_TRUOC_PHUT: z.coerce.number().int().min(1).max(24 * 60).default(30),\n}).superRefine((e, ctx) => {\n  if (e.NODE_ENV !== 'production') return;\n  if (e.SWAGGER) ctx.addIssue({ code: 'custom', path: ['SWAGGER'], message: 'không bật /docs ở production' });\n  if (e.LOG_LEVEL === 'debug') ctx.addIssue({ code: 'custom', path: ['LOG_LEVEL'], message: 'không dùng debug ở production' });\n  if (/^(secret|changeme|test)/i.test(e.JWT_SECRET)) ctx.addIssue({ code: 'custom', path: ['JWT_SECRET'], message: 'khoá mẫu — sinh khoá thật cho production' });\n});\nexport type Env = z.infer<typeof EnvSchema>;";
 const MA_EV = "// booking.events.ts — sự kiện của module đặt lịch. Module khác nghe tên này, không import BookingsService.\nexport class BookingStatusChanged {\n  static readonly TEN = 'booking.status-changed';\n  constructor(readonly bookingId: number, readonly status: string, readonly start: Date) {}\n}";
@@ -127,8 +127,8 @@ export default {
 <li>Periodic work uses BullMQ job schedulers, so three API replicas do not mean three runs.</li>
 <li><code>APP_ROLE</code> + <code>ConditionalModule</code> + <code>createApplicationContext</code> give separate API and worker processes from one codebase.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -210,8 +210,8 @@ ${NGUON}
 <li>Việc định kỳ dùng job scheduler của BullMQ, nên ba bản API không có nghĩa là ba lần chạy.</li>
 <li><code>APP_ROLE</code> + <code>ConditionalModule</code> + <code>createApplicationContext</code> cho tiến trình API và worker riêng từ cùng một mã nguồn.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

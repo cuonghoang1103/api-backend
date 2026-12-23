@@ -32,7 +32,7 @@ const taiLieu = doc('gli202-0-0-materials', 'Course materials & references|||Tà
 <ul>
 <li><a href="https://www.wto.org/english/thewto_e/whatis_e/tif_e/tif_e.htm" target="_blank" rel="noopener">WTO — Trade topics</a> — official explainers on tariffs, FTAs, dispute settlement.</li>
 <li><a href="https://trungtamwto.vn/" target="_blank" rel="noopener">Trung tâm WTO (VCCI)</a> — CPTPP, EVFTA and Vietnam's FTA texts &amp; guides in Vietnamese.</li>
-<li><a href="https://www.customs.gov.vn/" target="_blank" rel="noopener">Tổng cục Hải quan Việt Nam</a> — customs procedures &amp; forms.</li>
+<li><a href="https://www.customs.gov.vn/" target="_blank" rel="noopener">General Department of Vietnam Customs</a> — customs procedures &amp; forms.</li>
 </ul>
 <h3>Tools</h3>
 <ul>
@@ -520,15 +520,15 @@ export default {
     requirements: 'Kiến thức kinh tế học đại cương (vi mô/vĩ mô cơ bản). Nên đọc trước syllabus GLI202 trên FLM (flm.fpt.edu.vn).',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình FLM, sách tham khảo, Incoterms 2020, UCP 600, nguồn miễn phí, công cụ.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Vì sao các nước giao thương; lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Lý thuyết thương mại|||Chapter 1 — Trade theory', description: 'Lợi thế tuyệt đối vs so sánh, lợi ích từ thương mại.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Chính sách thương mại|||Chapter 2 — Trade policy', description: 'Thuế quan, hạn ngạch, bảo hộ.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Định chế & hiệp định|||Chapter 3 — Institutions & agreements', description: 'WTO, FTA, CPTPP, EVFTA.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Quy trình & chứng từ XNK|||Chapter 4 — Export-import procedure', description: 'Quy trình, invoice, packing list, B/L, C/O.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Incoterms 2020|||Chapter 5 — Incoterms 2020', description: '11 điều kiện, 4 nhóm E/F/C/D, EXW/FOB/CIF/DDP.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Thanh toán quốc tế|||Chapter 6 — International payment', description: 'T/T, D/P, D/A, L/C, UCP 600.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Vận tải & bảo hiểm|||Chapter 7 — Transport & insurance', description: 'Biển, hàng không, đa phương thức, ICC A/B/C.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Rủi ro, tranh chấp & Việt Nam|||Chapter 8 — Risk, disputes & Vietnam', description: 'Rủi ro tỷ giá/tín dụng/quốc gia, trọng tài, thương mại VN.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình FLM, sách tham khảo, Incoterms 2020, UCP 600, nguồn miễn phí, công cụ.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Vì sao các nước giao thương; lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — Trade theory|||Chương 1 — Lý thuyết thương mại', description: 'Lợi thế tuyệt đối vs so sánh, lợi ích từ thương mại.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Trade policy|||Chương 2 — Chính sách thương mại', description: 'Thuế quan, hạn ngạch, bảo hộ.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Institutions & agreements|||Chương 3 — Định chế & hiệp định', description: 'WTO, FTA, CPTPP, EVFTA.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Export-import procedure|||Chương 4 — Quy trình & chứng từ XNK', description: 'Quy trình, invoice, packing list, B/L, C/O.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Incoterms 2020|||Chương 5 — Incoterms 2020', description: '11 điều kiện, 4 nhóm E/F/C/D, EXW/FOB/CIF/DDP.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — International payment|||Chương 6 — Thanh toán quốc tế', description: 'T/T, D/P, D/A, L/C, UCP 600.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Transport & insurance|||Chương 7 — Vận tải & bảo hiểm', description: 'Biển, hàng không, đa phương thức, ICC A/B/C.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Risk, disputes & Vietnam|||Chương 8 — Rủi ro, tranh chấp & Việt Nam', description: 'Rủi ro tỷ giá/tín dụng/quốc gia, trọng tài, thương mại VN.', lessons: [c8, c8q] },
   ],
 };

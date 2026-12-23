@@ -40,7 +40,7 @@ const taiLieu = doc('crm401-0-0-materials', 'Course materials & references|||Tà
 <li><a href="https://www.laurenceanthony.net/software/antconc/" target="_blank" rel="noopener">AntConc</a> — free concordance/corpus analysis tool, widely used in linguistics theses</li>
 <li><a href="https://www.mendeley.com/" target="_blank" rel="noopener">Mendeley</a> / <a href="https://www.zotero.org/" target="_blank" rel="noopener">Zotero</a> — free reference managers, auto-format APA citations</li>
 </ul>
-<div class="callout"><span class="badge">Lưu ý</span> Đây là nguồn để tự nghiên cứu thêm, không thay thế slide chính thức của FLM. Mọi ví dụ đề tài trong môn đều mang tính minh hoạ phương pháp, không phải đề tài bắt buộc phải làm.</div>`,
+<div class="callout"><span class="badge">Note</span> These are sources for your own research; they do not replace the official FLM slides. Every example topic in this course illustrates a method; none of them is a required topic.</div>`,
     `<span class="eyebrow">CRM401 · Tài liệu tham khảo</span>
 <h2>Tài liệu tham khảo</h2>
 <p class="lead">Môn này dựa trên ba nguồn tham khảo chính, được <strong>trích dẫn</strong>, không phát PDF. Dùng slide chính thức của FLM (flm.fpt.edu.vn) làm nguồn chính, và các đường dẫn dưới đây để đọc thêm.</p>
@@ -521,14 +521,14 @@ export default {
     requirements: 'Đã học các môn tiếng Trung cơ bản của ngành Ngôn ngữ Trung. Không cần kiến thức thống kê hay nghiên cứu khoa học trước đó.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Ba nguồn tham khảo chính (Litosseliti, Doing Applied Linguistics Research, 语言学研究方法) + kho ngữ liệu, công cụ miễn phí.', lessons: [taiLieu] },
-    { title: 'Chương 1 — Tổng quan nghiên cứu khoa học & ngôn ngữ|||Chapter 1 — Overview of scientific & linguistic research', description: 'Đặc điểm nghiên cứu khoa học, các nhánh ngôn ngữ học, chu trình nghiên cứu.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Vấn đề, câu hỏi nghiên cứu & tổng quan tài liệu|||Chapter 2 — Problem, questions & literature review', description: 'Chọn đề tài, viết câu hỏi nghiên cứu, tổng quan tài liệu, tránh đạo văn.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Thiết kế định tính vs định lượng|||Chapter 3 — Qualitative vs quantitative design', description: 'So sánh hai hướng tiếp cận, thành phần thiết kế, các loại thiết kế phổ biến.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Thu thập dữ liệu ngôn ngữ|||Chapter 4 — Collecting linguistic data', description: 'Khảo sát, phỏng vấn, ngữ liệu corpus (BCC/CCL), đạo đức thu thập dữ liệu.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Phân tích dữ liệu & công cụ|||Chapter 5 — Data analysis & tools', description: 'Thống kê mô tả, chi-square, phân tích chủ đề, SPSS/Excel/AntConc.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Đối chiếu, dịch thuật & văn hoá|||Chapter 6 — Contrastive, translation & cultural research', description: 'Ngôn ngữ học đối chiếu, phương pháp dịch thuật, nghiên cứu văn hoá qua thành ngữ.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Viết đề cương & báo cáo (APA)|||Chapter 7 — Proposal & thesis writing (APA)', description: 'Cấu trúc đề cương, khoá luận IMRaD, quy tắc trích dẫn APA.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Đạo đức nghiên cứu & bảo vệ khoá luận|||Chapter 8 — Research ethics & thesis defense', description: 'Nguyên tắc đạo đức, chuẩn bị trình bày, câu hỏi hội đồng thường gặp.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Ba nguồn tham khảo chính (Litosseliti, Doing Applied Linguistics Research, 语言学研究方法) + kho ngữ liệu, công cụ miễn phí.', lessons: [taiLieu] },
+    { title: 'Chapter 1 — Overview of scientific & linguistic research|||Chương 1 — Tổng quan nghiên cứu khoa học & ngôn ngữ', description: 'Đặc điểm nghiên cứu khoa học, các nhánh ngôn ngữ học, chu trình nghiên cứu.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Problem, questions & literature review|||Chương 2 — Vấn đề, câu hỏi nghiên cứu & tổng quan tài liệu', description: 'Chọn đề tài, viết câu hỏi nghiên cứu, tổng quan tài liệu, tránh đạo văn.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Qualitative vs quantitative design|||Chương 3 — Thiết kế định tính vs định lượng', description: 'So sánh hai hướng tiếp cận, thành phần thiết kế, các loại thiết kế phổ biến.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Collecting linguistic data|||Chương 4 — Thu thập dữ liệu ngôn ngữ', description: 'Khảo sát, phỏng vấn, ngữ liệu corpus (BCC/CCL), đạo đức thu thập dữ liệu.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Data analysis & tools|||Chương 5 — Phân tích dữ liệu & công cụ', description: 'Thống kê mô tả, chi-square, phân tích chủ đề, SPSS/Excel/AntConc.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Contrastive, translation & cultural research|||Chương 6 — Đối chiếu, dịch thuật & văn hoá', description: 'Ngôn ngữ học đối chiếu, phương pháp dịch thuật, nghiên cứu văn hoá qua thành ngữ.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Proposal & thesis writing (APA)|||Chương 7 — Viết đề cương & báo cáo (APA)', description: 'Cấu trúc đề cương, khoá luận IMRaD, quy tắc trích dẫn APA.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Research ethics & thesis defense|||Chương 8 — Đạo đức nghiên cứu & bảo vệ khoá luận', description: 'Nguyên tắc đạo đức, chuẩn bị trình bày, câu hỏi hội đồng thường gặp.', lessons: [c8, c8q] },
   ],
 };

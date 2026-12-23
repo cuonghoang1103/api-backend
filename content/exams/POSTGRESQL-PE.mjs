@@ -11,7 +11,7 @@
  * (Docker `postgres:16`) với đúng lược đồ + dữ liệu ghi trong `instructions`.
  * `expectedOutput` là NGUYÊN VĂN bảng psql in ra, không phải dự đoán. Dựng lại
  * môi trường để kiểm:
- *   docker run --rm -d --name pg-de -e POSTGRES_PASSWORD=x -p 55432:5432 postgres:16
+ *   docker run --rm -d --name pg-de -e POSTGRES_PASSWORD=x -p 127.0.0.1:55432:5432 postgres:16
  *   # nạp khối SQL trong INSTRUCTIONS, rồi chạy từng sampleSolution
  *
  * ⚠️ `node scripts/exam-check.mjs` chạy `sampleSolution` bằng **Node**, nên với
@@ -111,7 +111,7 @@ const INSTRUCTIONS =
   '<div class="ml-en">' +
   '<p><b>How to take this exam.</b></p>' +
   '<ol>' +
-  '<li>Start a scratch PostgreSQL 16 and load the schema below <b>exactly as written</b>. One command is enough: <code>docker run --rm -d --name pg-de -e POSTGRES_PASSWORD=x -p 55432:5432 postgres:16</code>, then pipe the block into <code>psql</code>. The reference answers were produced on <b>PostgreSQL 16.14</b> against this data.</li>' +
+  '<li>Start a scratch PostgreSQL 16 and load the schema below <b>exactly as written</b>. One command is enough: <code>docker run --rm -d --name pg-de -e POSTGRES_PASSWORD=x -p 127.0.0.1:55432:5432 postgres:16</code>, then pipe the block into <code>psql</code>. The reference answers were produced on <b>PostgreSQL 16.14</b> against this data.</li>' +
   '<li>Write five files named <code>Q1.sql … Q5.sql</code>, one query per question unless the question says otherwise. Every file may assume <code>SET search_path = pe, public;</code> has already run.</li>' +
   '<li>Run each file with <code>psql -f Q1.sql</code> and compare with the "expected output" block <b>line for line</b>, including the column names, the row order and the number of decimal places. The <code>ORDER BY</code> in each question is part of the specification.</li>' +
   '<li><b>No procedural code.</b> No PL/pgSQL, no temporary tables, no client-side loops — each answer is SQL the server can plan as one statement.</li>' +
@@ -124,7 +124,7 @@ const INSTRUCTIONS =
   '<div class="ml-vi">' +
   '<p><b>Cách làm bài thi.</b></p>' +
   '<ol>' +
-  '<li>Dựng một PostgreSQL 16 nháp rồi nạp lược đồ bên dưới <b>đúng nguyên văn</b>. Một lệnh là đủ: <code>docker run --rm -d --name pg-de -e POSTGRES_PASSWORD=x -p 55432:5432 postgres:16</code>, rồi đổ khối SQL đó vào <code>psql</code>. Đáp án mẫu được tạo ra trên <b>PostgreSQL 16.14</b> với đúng dữ liệu này.</li>' +
+  '<li>Dựng một PostgreSQL 16 nháp rồi nạp lược đồ bên dưới <b>đúng nguyên văn</b>. Một lệnh là đủ: <code>docker run --rm -d --name pg-de -e POSTGRES_PASSWORD=x -p 127.0.0.1:55432:5432 postgres:16</code>, rồi đổ khối SQL đó vào <code>psql</code>. Đáp án mẫu được tạo ra trên <b>PostgreSQL 16.14</b> với đúng dữ liệu này.</li>' +
   '<li>Viết năm file tên <code>Q1.sql … Q5.sql</code>, mỗi câu một truy vấn trừ khi đề nói khác. Mọi file được phép giả định <code>SET search_path = pe, public;</code> đã chạy trước đó.</li>' +
   '<li>Chạy từng file bằng <code>psql -f Q1.sql</code> rồi đối chiếu với khối "kết quả mong đợi" <b>từng dòng một</b>, kể cả tên cột, thứ tự dòng và số chữ số thập phân. Mệnh đề <code>ORDER BY</code> trong mỗi câu là một phần của đề bài.</li>' +
   '<li><b>Không dùng mã thủ tục.</b> Không PL/pgSQL, không bảng tạm, không vòng lặp phía client — mỗi lời giải là SQL mà máy chủ lập kế hoạch được trong một câu lệnh.</li>' +

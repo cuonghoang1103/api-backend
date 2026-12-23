@@ -135,16 +135,16 @@ ${ra(OUT['_t5/out/module-file'].split('\n').slice(0, 2).join('\n'))}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">module</span><span class="v">một tệp có phạm vi riêng, chia sẻ qua export.</span></div>
-  <div class="kv"><span class="k">named export</span><span class="v">export có tên — import đúng tên, trong ngoặc nhọn.</span></div>
-  <div class="kv"><span class="k">default export</span><span class="v">export mặc định — thứ chính của tệp.</span></div>
-  <div class="kv"><span class="k">import specifier</span><span class="v">đường dẫn trong lệnh import.</span></div>
-  <div class="kv"><span class="k">module scope</span><span class="v">phạm vi module — biến không thành toàn cục.</span></div>
-  <div class="kv"><span class="k">dynamic import</span><span class="v">import() — tải module khi cần.</span></div>
-  <div class="kv"><span class="k">module graph</span><span class="v">đồ thị các module import lẫn nhau.</span></div>
-  <div class="kv"><span class="k">CommonJS</span><span class="v">hệ module cũ của Node: require / module.exports.</span></div>
-  <div class="kv"><span class="k">bare specifier</span><span class="v">tên gói trần như 'react' — cần Node hoặc bundler.</span></div>
-  <div class="kv"><span class="k">bundler</span><span class="v">công cụ gom module thành tệp tối ưu (Vite).</span></div>
+  <div class="kv"><span class="k">module</span><span class="v">một tệp có phạm vi riêng, chia sẻ qua export — a file with its own scope that shares through export.</span></div>
+  <div class="kv"><span class="k">named export</span><span class="v">export có tên — import the exact name, in curly braces.</span></div>
+  <div class="kv"><span class="k">default export</span><span class="v">export mặc định — the main thing in the file.</span></div>
+  <div class="kv"><span class="k">import specifier</span><span class="v">đường dẫn trong lệnh import — the path in the import statement.</span></div>
+  <div class="kv"><span class="k">module scope</span><span class="v">phạm vi module — variables do not become global.</span></div>
+  <div class="kv"><span class="k">dynamic import</span><span class="v">import() — import() loads a module when needed.</span></div>
+  <div class="kv"><span class="k">module graph</span><span class="v">đồ thị các module import lẫn nhau — the graph of modules importing each other.</span></div>
+  <div class="kv"><span class="k">CommonJS</span><span class="v">Node's old module system: require / module.exports.</span></div>
+  <div class="kv"><span class="k">bare specifier</span><span class="v">tên gói trần như 'react' — a name like 'react'; needs Node or a bundler.</span></div>
+  <div class="kv"><span class="k">bundler</span><span class="v">công cụ gom module thành tệp tối ưu (Vite) — combines modules into optimised files (Vite).</span></div>
 </div>
 
 <h3>📌 Summary</h3>

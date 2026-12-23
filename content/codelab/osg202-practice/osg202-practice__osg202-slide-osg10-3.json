@@ -1,0 +1,441 @@
+{
+  "trackSlug": "osg202-practice",
+  "moduleSlug": "osg202-slide-osg10-3",
+  "lesson": {
+    "course": "operating-systems",
+    "slug": "osg202-slide-osg10-3"
+  },
+  "exercises": [
+    {
+      "title": "Why does Android do it this way?",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "zygote",
+        "Binder",
+        "activity",
+        "application sandbox"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Android runs on the Linux kernel, but its apps come from strangers and memory is short.</p><p><i>This set has 4 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Android chạy trên kernel Linux, nhưng ứng dụng đến từ người lạ và bộ nhớ thì ít.</p><p><i>Bộ này có 4 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Ask where the information lives: in the app, in the system server, in the kernel.|||Hỏi thông tin nằm ở đâu: trong ứng dụng, trong system server, hay trong kernel.",
+        "A file descriptor of another process is just as useless as a foreign handle.|||Descriptor của tiến trình khác cũng vô dụng y như handle của người khác."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Why does Android do it this way?\n\nAnswer in the answer panel (no code needed).\n\n1. A new app starts quickly although it needs a complete runtime. Which process makes this possible, and how?Ứng dụng mới khởi động nhanh dù nó cần trọn bộ runtime. Tiến trình nào làm được điều đó, bằng cách nào?\n2. App A sends the number 3, its handle for a Binder object, to app B as plain data. Can B use it?Ứng dụng A gửi số 3, handle của nó cho một đối tượng Binder, sang ứng dụng B như dữ liệu thường. B dùng được không?\n3. While the user is in the camera app, the e-mail process is killed to free memory. Later the e-mail app comes back as if nothing had happened. How?Trong lúc người dùng ở ứng dụng camera, tiến trình email bị giết để lấy bộ nhớ. Sau đó ứng dụng email quay lại như không có gì xảy ra. Bằng cách nào?\n4. Two apps from different companies want to read each other’s private files. What stops them, even without any check written for Android?Hai ứng dụng của hai công ty muốn đọc tệp riêng của nhau. Thứ gì ngăn chúng, dù không có phép kiểm nào viết riêng cho Android?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Why does Android do it this way? — answer key\n\n1. A new app starts quickly although it needs a complete runtime. Which process makes this possible, and how?Ứng dụng mới khởi động nhanh dù nó cần trọn bộ runtime. Tiến trình nào làm được điều đó, bằng cách nào?\n   Answer: d) zygote: the runtime is loaded already, and it forkszygote: runtime đã nạp sẵn, nó chỉ cần fork\n   After the fork the pages are shared until somebody writes to them, so the runtime is in RAM only once.VI: Sau khi fork, các trang được dùng chung tới khi có ai ghi vào, nên runtime chỉ chiếm RAM một lần.\n\n2. App A sends the number 3, its handle for a Binder object, to app B as plain data. Can B use it?Ứng dụng A gửi số 3, handle của nó cho một đối tượng Binder, sang ứng dụng B như dữ liệu thường. B dùng được không?\n   Answer: b) No: a handle only has a meaning in one processKhông: handle chỉ có nghĩa trong một tiến trình\n   The object has to travel inside a transaction as an object. Then the kernel creates an entry for B and translates the number.VI: Đối tượng phải đi trong giao dịch với tư cách đối tượng. Khi đó kernel tạo mục cho B và đổi số.\n\n3. While the user is in the camera app, the e-mail process is killed to free memory. Later the e-mail app comes back as if nothing had happened. How?Trong lúc người dùng ở ứng dụng camera, tiến trình email bị giết để lấy bộ nhớ. Sau đó ứng dụng email quay lại như không có gì xảy ra. Bằng cách nào?\n   Answer: b) The activity manager had kept the saved state of the activityActivity manager đã giữ trạng thái đã lưu của activity\n   The record lives in the system server, not in the app. A new process gets the saved state and builds the screen again.VI: Bản ghi nằm ở system server, không nằm trong ứng dụng. Tiến trình mới nhận trạng thái đã lưu và dựng lại màn hình.\n\n4. Two apps from different companies want to read each other’s private files. What stops them, even without any check written for Android?Hai ứng dụng của hai công ty muốn đọc tệp riêng của nhau. Thứ gì ngăn chúng, dù không có phép kiểm nào viết riêng cho Android?\n   Answer: c) Each app runs under its own Linux user idMỗi ứng dụng chạy dưới một user id Linux riêng\n   Permission bits made to protect people from each other protect apps from each other here.VI: Các bit quyền sinh ra để bảo vệ người này khỏi người kia, ở đây bảo vệ ứng dụng này khỏi ứng dụng kia.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>d)</b> zygote: the runtime is loaded already, and it forks<br><i style=\"opacity:.75\">zygote: runtime đã nạp sẵn, nó chỉ cần fork</i></p><p>After the fork the pages are shared until somebody writes to them, so the runtime is in RAM only once.</p><p><i>VI: Sau khi fork, các trang được dùng chung tới khi có ai ghi vào, nên runtime chỉ chiếm RAM một lần.</i></p></li><li><p><b>b)</b> No: a handle only has a meaning in one process<br><i style=\"opacity:.75\">Không: handle chỉ có nghĩa trong một tiến trình</i></p><p>The object has to travel inside a transaction as an object. Then the kernel creates an entry for B and translates the number.</p><p><i>VI: Đối tượng phải đi trong giao dịch với tư cách đối tượng. Khi đó kernel tạo mục cho B và đổi số.</i></p></li><li><p><b>b)</b> The activity manager had kept the saved state of the activity<br><i style=\"opacity:.75\">Activity manager đã giữ trạng thái đã lưu của activity</i></p><p>The record lives in the system server, not in the app. A new process gets the saved state and builds the screen again.</p><p><i>VI: Bản ghi nằm ở system server, không nằm trong ứng dụng. Tiến trình mới nhận trạng thái đã lưu và dựng lại màn hình.</i></p></li><li><p><b>c)</b> Each app runs under its own Linux user id<br><i style=\"opacity:.75\">Mỗi ứng dụng chạy dưới một user id Linux riêng</i></p><p>Permission bits made to protect people from each other protect apps from each other here.</p><p><i>VI: Các bit quyền sinh ra để bảo vệ người này khỏi người kia, ở đây bảo vệ ứng dụng này khỏi ứng dụng kia.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>A new app starts quickly although it needs a complete runtime. Which process makes this possible, and how?</p><p style=\"opacity:.75;font-size:.92em\"><i>Ứng dụng mới khởi động nhanh dù nó cần trọn bộ runtime. Tiến trình nào làm được điều đó, bằng cách nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "adbd: it sends the runtime to the app when it starts<br><i style=\"opacity:.75\">adbd: nó gửi runtime cho ứng dụng lúc khởi động</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The launcher: it runs all apps inside its own process<br><i style=\"opacity:.75\">Launcher: nó chạy mọi ứng dụng trong tiến trình của mình</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "init: it keeps a sleeping copy of every app in memory<br><i style=\"opacity:.75\">init: nó giữ bản sao đang ngủ của mọi ứng dụng trong bộ nhớ</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "zygote: the runtime is loaded already, and it forks<br><i style=\"opacity:.75\">zygote: runtime đã nạp sẵn, nó chỉ cần fork</i>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>After the fork the pages are shared until somebody writes to them, so the runtime is in RAM only once.</p><p><i>VI: Sau khi fork, các trang được dùng chung tới khi có ai ghi vào, nên runtime chỉ chiếm RAM một lần.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p>App A sends the number 3, its handle for a Binder object, to app B as plain data. Can B use it?</p><p style=\"opacity:.75;font-size:.92em\"><i>Ứng dụng A gửi số 3, handle của nó cho một đối tượng Binder, sang ứng dụng B như dữ liệu thường. B dùng được không?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Yes: handles are numbered for the whole phone<br><i style=\"opacity:.75\">Có: handle được đánh số chung cho cả máy</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "No: a handle only has a meaning in one process<br><i style=\"opacity:.75\">Không: handle chỉ có nghĩa trong một tiến trình</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "No: a transaction cannot contain numbers<br><i style=\"opacity:.75\">Không: giao dịch không chứa được số</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Yes, if both apps were installed by the same user<br><i style=\"opacity:.75\">Có, nếu hai ứng dụng do cùng một người dùng cài</i>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The object has to travel inside a transaction as an object. Then the kernel creates an entry for B and translates the number.</p><p><i>VI: Đối tượng phải đi trong giao dịch với tư cách đối tượng. Khi đó kernel tạo mục cho B và đổi số.</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p>While the user is in the camera app, the e-mail process is killed to free memory. Later the e-mail app comes back as if nothing had happened. How?</p><p style=\"opacity:.75;font-size:.92em\"><i>Trong lúc người dùng ở ứng dụng camera, tiến trình email bị giết để lấy bộ nhớ. Sau đó ứng dụng email quay lại như không có gì xảy ra. Bằng cách nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The kernel had written the whole process to the flash memory<br><i style=\"opacity:.75\">Kernel đã ghi cả tiến trình vào bộ nhớ flash</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The activity manager had kept the saved state of the activity<br><i style=\"opacity:.75\">Activity manager đã giữ trạng thái đã lưu của activity</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "The process had only been stopped by a signal, not killed<br><i style=\"opacity:.75\">Tiến trình chỉ bị tín hiệu dừng lại chứ không bị giết</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The camera app had kept a photo of the last screen<br><i style=\"opacity:.75\">Ứng dụng camera đã giữ ảnh chụp màn hình cuối</i>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The record lives in the system server, not in the app. A new process gets the saved state and builds the screen again.</p><p><i>VI: Bản ghi nằm ở system server, không nằm trong ứng dụng. Tiến trình mới nhận trạng thái đã lưu và dựng lại màn hình.</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p>Two apps from different companies want to read each other’s private files. What stops them, even without any check written for Android?</p><p style=\"opacity:.75;font-size:.92em\"><i>Hai ứng dụng của hai công ty muốn đọc tệp riêng của nhau. Thứ gì ngăn chúng, dù không có phép kiểm nào viết riêng cho Android?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Every app has its own kernel with its own disk<br><i style=\"opacity:.75\">Mỗi ứng dụng có kernel riêng với đĩa riêng</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Apps get their files over Binder and have no file system<br><i style=\"opacity:.75\">Ứng dụng nhận tệp qua Binder và không có hệ thống tệp</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Each app runs under its own Linux user id<br><i style=\"opacity:.75\">Mỗi ứng dụng chạy dưới một user id Linux riêng</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Only the launcher is allowed to open files<br><i style=\"opacity:.75\">Chỉ launcher được phép mở tệp</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Permission bits made to protect people from each other protect apps from each other here.</p><p><i>VI: Các bit quyền sinh ra để bảo vệ người này khỏi người kia, ở đây bảo vệ ứng dụng này khỏi ứng dụng kia.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Saving important data only when the app is closed: a killed process is never asked.|||Chỉ lưu dữ liệu quan trọng khi đóng ứng dụng: tiến trình bị giết thì không được hỏi câu nào."
+        },
+        {
+          "loi": "Thinking of an activity as a process.|||Coi activity là một tiến trình."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Allowed or denied? Permissions and one temporary grant",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "permission",
+        "content provider",
+        "URI grant"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>The pictures provider asks for <code>READ_PICTURES</code>. Email has this permission, Browser and Notes do not. The camera has just shared <code>content://pics/1</code> with Notes and granted read access to this one address.</p><p><i>This set has 1 table. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Provider ảnh đòi quyền <code>READ_PICTURES</code>. Email có quyền này, Browser và Notes thì không. Camera vừa chia sẻ <code>content://pics/1</code> cho Notes và cấp quyền đọc cho đúng địa chỉ đó.</p><p><i>Bộ này có 1 bảng. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Check the permission first, then look for a grant for exactly this address.|||Kiểm quyền trước, rồi tìm lần cấp cho đúng địa chỉ này.",
+        "Who received the grant?|||Ai là người nhận lần cấp đó?"
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Allowed or denied? Permissions and one temporary grant\n\nAnswer in the answer panel (no code needed).\n\n1. What does the provider answer when the app reads this address?Provider trả lời gì khi ứng dụng đọc địa chỉ này?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Allowed or denied? Permissions and one temporary grant — answer key\n\n1. What does the provider answer when the app reads this address?Provider trả lời gì khi ứng dụng đọc địa chỉ này?\n   - r1.kq: allowed\n   - r2.kq: allowed\n   - r3.kq: denied\n   - r4.kq: allowed\n   - r5.kq: denied\n   A permission belongs to the app and covers all pictures. A grant belongs to one app and one address: Notes may read picture 1 and nothing else, although the user never gave it access to all pictures.VI: Quyền thuộc về ứng dụng và phủ mọi ảnh. Lần cấp tạm thuộc về một ứng dụng và một địa chỉ: Notes đọc được ảnh 1 và không gì khác, dù người dùng chưa từng cho nó xem mọi ảnh.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A permission belongs to the app and covers all pictures. A grant belongs to one app and one address: Notes may read picture 1 and nothing else, although the user never gave it access to all pictures.</p><p><i>VI: Quyền thuộc về ứng dụng và phủ mọi ảnh. Lần cấp tạm thuộc về một ứng dụng và một địa chỉ: Notes đọc được ảnh 1 và không gì khác, dù người dùng chưa từng cho nó xem mọi ảnh.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<p>What does the provider answer when the app reads this address?</p><p style=\"opacity:.75;font-size:.92em\"><i>Provider trả lời gì khi ứng dụng đọc địa chỉ này?</i></p>",
+            "cot": [
+              {
+                "ma": "app",
+                "ten": "app"
+              },
+              {
+                "ma": "uri",
+                "ten": "reads"
+              },
+              {
+                "ma": "kq",
+                "ten": "answer",
+                "luaChon": [
+                  "allowed",
+                  "denied"
+                ]
+              }
+            ],
+            "hang": [
+              {
+                "ma": "r1",
+                "o": {
+                  "app": "Email",
+                  "uri": "content://pics/1"
+                }
+              },
+              {
+                "ma": "r2",
+                "o": {
+                  "app": "Email",
+                  "uri": "content://pics/2"
+                }
+              },
+              {
+                "ma": "r3",
+                "o": {
+                  "app": "Browser",
+                  "uri": "content://pics/1"
+                }
+              },
+              {
+                "ma": "r4",
+                "o": {
+                  "app": "Notes",
+                  "uri": "content://pics/1"
+                }
+              },
+              {
+                "ma": "r5",
+                "o": {
+                  "app": "Notes",
+                  "uri": "content://pics/2"
+                }
+              }
+            ],
+            "dapAn": {
+              "r1.kq": "allowed",
+              "r2.kq": "allowed",
+              "r3.kq": "denied",
+              "r4.kq": "allowed",
+              "r5.kq": "denied"
+            },
+            "giaiThich": "<p>A permission belongs to the app and covers all pictures. A grant belongs to one app and one address: Notes may read picture 1 and nothing else, although the user never gave it access to all pictures.</p><p><i>VI: Quyền thuộc về ứng dụng và phủ mọi ảnh. Lần cấp tạm thuộc về một ứng dụng và một địa chỉ: Notes đọc được ảnh 1 và không gì khác, dù người dùng chưa từng cho nó xem mọi ảnh.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Giving Notes all pictures because it got one.|||Cho Notes mọi ảnh vì nó được một ảnh."
+        },
+        {
+          "loi": "Letting any app use the address once it is known.|||Cho ứng dụng nào biết địa chỉ cũng dùng được."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Memory is short: which processes go first?",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "oom_adj",
+        "process importance"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Write <code>reclaim(processes, needMb)</code>. A process is <code>{ name, adj, mb, idle }</code>: <code>adj</code> is the importance (a <b>higher</b> number is less important), <code>mb</code> the memory it frees, <code>idle</code> the seconds since it was last used. Kill the least important processes first; with equal <code>adj</code> the one that has been idle longest. Processes with <code>adj</code> 0 or below (foreground and system) are never killed. Stop as soon as at least <code>needMb</code> are free. Return <code>{ killed, freed, enough }</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Viết <code>reclaim(processes, needMb)</code>. Tiến trình có dạng <code>{ name, adj, mb, idle }</code>: <code>adj</code> là độ quan trọng (số <b>lớn hơn</b> là kém quan trọng hơn), <code>mb</code> là bộ nhớ lấy lại được, <code>idle</code> là số giây kể từ lần dùng cuối. Giết tiến trình kém quan trọng nhất trước; <code>adj</code> bằng nhau thì cái nằm không lâu nhất. Tiến trình có <code>adj</code> từ 0 trở xuống (đang dùng và hệ thống) không bao giờ bị giết. Dừng ngay khi đã có ít nhất <code>needMb</code>. Trả <code>{ killed, freed, enough }</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "reclaim([{ name: 'phone', adj: -12, mb: 80, idle: 900 }, { name: 'maps', adj: 9, mb: 120, idle: 40 }, { name: 'notes', adj: 9, mb: 60, idle: 300 }, { name: 'music', adj: 2, mb: 70, idle: 0 }], 100)",
+          "output": "{\"killed\":[\"notes\",\"maps\"],\"freed\":180,\"enough\":true}",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "The order needs two keys: importance first, then idle time.|||Thứ tự cần hai khoá: độ quan trọng trước, rồi thời gian nằm không.",
+        "Check before each kill whether it is still necessary.|||Trước mỗi lần giết, kiểm xem còn cần nữa không."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function reclaim(processes, needMb) {\n  // TODO: this kills in list order and does not know when to stop\n  const killed = processes.map((p) => p.name);\n  return { killed, freed: processes.reduce((s, p) => s + p.mb, 0), enough: true };\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function reclaim(processes, needMb) {\n  const candidates = processes\n    .filter((p) => p.adj > 0)\n    .sort((a, b) => b.adj - a.adj || b.idle - a.idle);   // filter() made a copy, the argument is untouched\n  const killed = [];\n  let freed = 0;\n  for (const p of candidates) {\n    if (freed >= needMb) break;\n    killed.push(p.name);\n    freed += p.mb;\n  }\n  return { killed, freed, enough: freed >= needMb };\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The order protects what the user can see or hear. Because a cached app can vanish at any moment, Android apps save their state whenever they leave the screen.</p>",
+      "solutionExplanationHtmlVi": "<p>Thứ tự này bảo vệ những gì người dùng nhìn thấy hoặc nghe thấy. Vì ứng dụng nằm chờ có thể biến mất bất cứ lúc nào, ứng dụng Android lưu trạng thái mỗi khi rời màn hình.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Two cached apps",
+              "vi": "Hai ứng dụng nằm chờ"
+            },
+            "goi": "reclaim([{ name: 'phone', adj: -12, mb: 80, idle: 900 }, { name: 'maps', adj: 9, mb: 120, idle: 40 }, { name: 'notes', adj: 9, mb: 60, idle: 300 }, { name: 'music', adj: 2, mb: 70, idle: 0 }], 100)",
+            "mongDoi": {
+              "killed": [
+                "notes",
+                "maps"
+              ],
+              "freed": 180,
+              "enough": true
+            }
+          },
+          {
+            "moTa": {
+              "en": "Not enough without the foreground app",
+              "vi": "Không đủ nếu chừa ứng dụng đang dùng"
+            },
+            "goi": "reclaim([{ name: 'mail', adj: 0, mb: 200, idle: 0 }, { name: 'sync', adj: 5, mb: 50, idle: 10 }], 100)",
+            "mongDoi": {
+              "killed": [
+                "sync"
+              ],
+              "freed": 50,
+              "enough": false
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 3",
+              "vi": "Ca ẩn 3"
+            },
+            "goi": "reclaim([{ name: 'a', adj: 3, mb: 100, idle: 5 }, { name: 'b', adj: 7, mb: 100, idle: 1 }], 100)",
+            "mongDoi": {
+              "killed": [
+                "b"
+              ],
+              "freed": 100,
+              "enough": true
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "reclaim([{ name: 'a', adj: 3, mb: 100, idle: 5 }], 0)",
+            "mongDoi": {
+              "killed": [],
+              "freed": 0,
+              "enough": true
+            },
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Killing the biggest process first: often it is the one the user is looking at.|||Giết tiến trình lớn nhất trước: thường đó là cái người dùng đang xem."
+        },
+        {
+          "loi": "Changing the list of the caller with sort.|||Dùng sort làm đổi danh sách của nơi gọi."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

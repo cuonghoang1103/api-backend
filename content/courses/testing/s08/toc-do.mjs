@@ -155,7 +155,7 @@ ${ra(OUT['84-shard'])}
 
 <h3>A time budget with a guard</h3>
 <p>Speed slips back one slow test at a time: write a budget (unit in seconds, integration under a minute, e2e under ten minutes in CI) and let a low <code>--testTimeout</code> guard the unit suite — a unit test that needs half a second is almost always sleeping.</p>
-<p><strong>In Java and Spring Boot</strong> the knobs are the same: Surefire’s <code>forkCount</code> = workers, <code>reuseForks=false</code> = a fresh JVM per class. Spring adds one big cost: the <code>ApplicationContext</code> takes seconds, so it is cached per configuration — every different <code>@MockBean</code> set or <code>@DirtiesContext</code> builds a new one. And start Testcontainers once per run, as in Chapter 4.</p>
+<p><strong>In Java and Spring Boot</strong> the knobs are the same: Surefire’s <code>forkCount</code> = workers, <code>reuseForks=false</code> = a fresh JVM per class. Spring adds one big cost: the <code>ApplicationContext</code> takes seconds, so it is cached per configuration — every different <code>@MockitoBean</code> set (Spring Boot 3.4 and later; older projects write <code>@MockBean</code>, which Boot 4 removed) or <code>@DirtiesContext</code> builds a new one. And start Testcontainers once per run, as in Chapter 4.</p>
 
 <h3>🧪 Practice (15 minutes)</h3>
 <div class="callout ok">
@@ -250,7 +250,7 @@ ${ra(OUT['84-shard'])}
 
 <h3>Ngân sách thời gian, có người gác</h3>
 <p>Tốc độ tụt dần, mỗi lần một test chậm: ghi ngân sách ra (unit tính bằng giây, tích hợp dưới một phút, e2e dưới mười phút trong CI) và để một <code>--testTimeout</code> thấp gác bộ unit — unit test cần nửa giây thì gần như chắc chắn đang ngủ.</p>
-<p><strong>Trong Java và Spring Boot</strong> núm vặn y hệt: <code>forkCount</code> của Surefire = số worker, <code>reuseForks=false</code> = mỗi class một JVM mới. Spring thêm một chi phí lớn: <code>ApplicationContext</code> mất vài giây nên được lưu theo cấu hình — mỗi bộ <code>@MockBean</code> khác nhau hay <code>@DirtiesContext</code> lại dựng context mới. Và bật Testcontainers một lần mỗi lượt chạy, như Chương 4.</p>
+<p><strong>Trong Java và Spring Boot</strong> núm vặn y hệt: <code>forkCount</code> của Surefire = số worker, <code>reuseForks=false</code> = mỗi class một JVM mới. Spring thêm một chi phí lớn: <code>ApplicationContext</code> mất vài giây nên được lưu theo cấu hình — mỗi bộ <code>@MockitoBean</code> khác nhau (từ Spring Boot 3.4; dự án cũ viết <code>@MockBean</code>, thứ Boot 4 đã gỡ) hay <code>@DirtiesContext</code> lại dựng context mới. Và bật Testcontainers một lần mỗi lượt chạy, như Chương 4.</p>
 
 <h3>🧪 Thực hành (15 phút)</h3>
 <div class="callout ok">

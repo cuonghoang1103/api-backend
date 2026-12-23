@@ -40,18 +40,18 @@ export default {
 <p>Slide 3–7 thuộc Bài 7.1, 8–12 thuộc 7.2, 13–18 thuộc 7.3, 19–23 thuộc 7.4 và 24–29 thuộc 7.5. Ba slide cuối là những sai lầm hay gặp, bảng tra nhanh và một buổi thực hành 45 phút. Mọi terminal trên slide là output THẬT, ghi tháng 9/2026 trên Docker Desktop 4.91 (Mac M1, VirtioFS) và Docker Engine 29.6 (Fedora, amd64) — kể cả các phép đo: bind mount chậm hơn volume khoảng mười hai lần trên Mac, một CSDL Postgres 500 000 dòng dump trong 0,49 giây rồi khôi phục và đếm lại khớp, và một phép gắn file đơn vẫn phục vụ cấu hình nginx CŨ sau khi <code>sed -i</code>. Con số trên máy bạn có thể khác, quy luật thì không.</p>
 </div>
 ${gallery('dk-07', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Ba kiểu gắn = ba chỗ lưu khác nhau'], [4, 'Container quên: tầng ghi chết theo rm'], [5, 'Đọc -v theo hình dạng bên trái dấu hai chấm'],
-  [6, 'Volume rỗng được chép — bind mount thì che'], [7, 'Đặt tên volume: vô danh là mồ côi'],
-  [8, 'Volume là một thư mục — trên Mac nằm trong máy ảo'], [9, 'Nhãn và dangling'], [10, 'volume prune chỉ xoá volume vô danh'],
-  [11, 'Chia sẻ volume: một ghi, một đọc :ro'], [12, 'system df -v tìm volume 0 LINKS'],
-  [13, 'Bind mount: sửa trên máy, container thấy ngay'], [14, 'Bẫy 1: node_modules biến mất'], [15, 'Bẫy 2 và 3: file root, SELinux'],
-  [16, 'Sự cố thật: gắn một file là gắn theo inode'], [17, 'Cách sửa file nào container thấy'], [18, 'Bind mount trên Mac chậm ~12 lần'],
-  [19, 'tmpfs là RAM, không size thì bằng nửa RAM'], [20, 'tmpfs tính vào --memory'], [21, '--read-only: để nó chết rồi khoét lỗ'],
-  [22, 'Biến môi trường hiện nguyên trong inspect'], [23, 'docker cp vào tmpfs rơi xuống đĩa'],
-  [24, 'Mẫu container phụ'], [25, 'tar khác pg_dump — số đo thật'], [26, 'Khôi phục rồi đếm hàng'],
-  [27, 'docker exec -t làm hỏng bản dump'], [28, 'Chuyển volume sang máy khác'], [29, 'Script sao lưu hằng đêm'],
-  [30, 'Sai lầm hay gặp'], [31, 'Bảng tra nhanh'], [32, 'Thực hành chương 7'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Three kinds of mount = three different storage places on the host', 'Ba kiểu gắn = ba chỗ lưu khác nhau']], [4, ['A container forgets: the writable layer dies with docker rm', 'Container quên: tầng ghi chết theo rm']], [5, ['Reading -v by the shape of what is left of the colon', 'Đọc -v theo hình dạng bên trái dấu hai chấm']],
+  [6, ['An EMPTY volume gets the image\'s content copied in; a bind mount hides it', 'Volume rỗng được chép — bind mount thì che']], [7, ['Name your volumes: an anonymous volume = orphaned data', 'Đặt tên volume: vô danh là mồ côi']],
+  [8, ['A volume is just a folder; on a Mac it is inside the virtual machine', 'Volume là một thư mục — trên Mac nằm trong máy ảo']], [9, ['Labels help you find it again; dangling does not mean rubbish', 'Nhãn và dangling']], [10, ['docker volume prune deletes only ANONYMOUS volumes (since Docker 23)', 'volume prune chỉ xoá volume vô danh']],
+  [11, ['Sharing one volume: one side writes, the other reads with :ro', 'Chia sẻ volume: một ghi, một đọc :ro']], [12, ['system df -v shows the volumes with 0 LINKS', 'system df -v tìm volume 0 LINKS']],
+  [13, ['Bind mounts: edit on the host, the container sees it at once', 'Bind mount: sửa trên máy, container thấy ngay']], [14, ['Trap 1: a bind hides node_modules; a volume mounted DEEPER saves it', 'Bẫy 1: node_modules biến mất']], [15, ['Traps 2 &amp; 3: root-owned files on Linux, and SELinux', 'Bẫy 2 và 3: file root, SELinux']],
+  [16, ['Mounting ONE FILE mounts it by INODE: a real incident', 'Sự cố thật: gắn một file là gắn theo inode']], [17, ['Editing a file mounted on its own: which edits the container sees', 'Cách sửa file nào container thấy']], [18, ['Bind mounts on a Mac are ~12 times slower; on Linux there is no difference', 'Bind mount trên Mac chậm ~12 lần']],
+  [19, ['tmpfs is RAM; with no size, the limit = half of the machine\'s RAM', 'tmpfs là RAM, không size thì bằng nửa RAM']], [20, ['tmpfs counts towards --memory: no size ⇒ killed by OOM', 'tmpfs tính vào --memory']], [21, ['--read-only: turn it on, let it die, read the error, open exactly the right hole', '--read-only: để nó chết rồi khoét lỗ']],
+  [22, ['Secrets: environment variables show up IN FULL in docker inspect', 'Biến môi trường hiện nguyên trong inspect']], [23, ['docker cp into a tmpfs reports success, but the file lands on DISK', 'docker cp vào tmpfs rơi xuống đĩa']],
+  [24, ['The helper container pattern: volume :ro + host folder + tar', 'Mẫu container phụ']], [25, ['tar of the data folder ≠ pg_dump: real numbers', 'tar khác pg_dump — số đo thật']], [26, ['After a restore, COUNT: 500,000 = 500,000', 'Khôi phục rồi đếm hàng']],
+  [27, ['docker exec -t corrupts a binary dump', 'docker exec -t làm hỏng bản dump']], [28, ['Moving a volume to another machine: tar | ssh | tar, then compare md5', 'Chuyển volume sang máy khác']], [29, ['The nightly backup script: set -e + .part is what saves you', 'Script sao lưu hằng đêm']],
+  [30, ['Common mistakes', 'Sai lầm hay gặp']], [31, ['Quick reference', 'Bảng tra nhanh']], [32, ['Chapter 7 practice', 'Thực hành chương 7']],
 ])}
 `,
     },
@@ -69,7 +69,7 @@ ${gallery('dk-07', [
 <p class="lead">You met the writable layer in Lesson 1.4: every container gets a thin read-write layer on top of the image, and that layer dies with the container. That is the right default — it is what makes containers disposable. But a database is not disposable, and neither are uploaded files. This chapter is about the deliberate holes you cut in that model.</p>
 
 <h3>Watch a container forget</h3>
-${slide('dk-07', 4, 'Container quên: tầng ghi chết theo docker rm')}
+${slide('dk-07', 4, 'A container forgets: the writable layer dies with docker rm')}
 <pre><code class="language-bash">docker run --name forgetful -d alpine:3.20 sleep 300
 docker exec forgetful sh -c 'echo "important" &gt; /data.txt; cat /data.txt'
 docker rm -f forgetful &gt;/dev/null
@@ -79,7 +79,7 @@ cat: can't open '/data.txt': No such file or directory</div>
 <p>Nothing was lost by accident. The file lived in the writable layer of a container that no longer exists; a new container from the same image starts from the same clean image layers. If you want a file to outlive the container, it must not live inside the container.</p>
 
 <h3>The three mount types</h3>
-${slide('dk-07', 3, 'Ba kiểu gắn = ba chỗ lưu khác nhau trên máy chủ')}
+${slide('dk-07', 3, 'Three kinds of mount = three different storage places on the host')}
 <p>Read the picture from the top. The process inside the container sees one ordinary tree — <code>/var/lib/postgresql/data</code>, <code>/app/src</code>, <code>/tmp</code> and everything else look the same to it. Docker decides, path by path, where the bytes really go: a directory Docker manages (volume), a directory <em>you</em> chose (bind mount), memory (tmpfs), or — for every path you did not mention — the writable layer that is deleted with the container. On a Mac or Windows laptop the bottom half of the picture lives inside Docker Desktop's Linux virtual machine, which is why some things behave differently there (Lesson 7.3).</p>
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">volume</span><span class="lz-lnote">Docker owns the storage, in <code>/var/lib/docker/volumes/&lt;name&gt;/_data</code>. You refer to it by name, never by host path. The default choice for anything the application writes and must keep: databases, uploads, caches worth preserving.</span></div>
@@ -96,7 +96,7 @@ docker run --mount type=bind,src="$PWD/src",dst=/app/src,ro node:22-alpine</code
 <div class="callout"><strong><code>-v</code> versus <code>--mount</code>.</strong> They do the same thing; <code>--mount</code> is explicit and fails loudly, <code>-v</code> is short and guesses. The one behaviour difference that bites: with <code>-v</code>, a host path that does not exist is silently <em>created as an empty directory</em>, so a typo in a config path gives you an empty directory instead of an error. <code>--mount type=bind</code> refuses to start. Use <code>-v</code> interactively, <code>--mount</code> in anything committed to a repository.</div>
 
 <h3>Reading -v and --mount, part by part</h3>
-${slide('dk-07', 5, 'Đọc -v theo hình dạng bên trái dấu hai chấm')}
+${slide('dk-07', 5, 'Reading -v by the shape of what is left of the colon')}
 <p><code>-v</code> packs up to three fields into one string, separated by colons: <code>SOURCE:TARGET:OPTIONS</code>. TARGET is always a path <em>inside</em> the container. Docker guesses the mount type from the <em>shape</em> of SOURCE — there is no keyword — so it is worth reading slowly once:</p>
 <table>
 <tr><th>You write</th><th>Docker understands</th><th>Why</th></tr>
@@ -144,7 +144,7 @@ drwxr-xr-x  2 admin  wheel  64 Sep 24 01:19 app.conf</div>
 <p>Notice <code>/host_mnt/…</code> in the error: on Docker Desktop that is how your Mac's folder is named inside the Linux VM. On Linux the error shows the plain path. Clean up with <code>rm -rf khong-co</code>.</p>
 
 <h3>Named, anonymous, and the difference that matters</h3>
-${slide('dk-07', 7, 'Đặt tên volume: volume vô danh = dữ liệu mồ côi')}
+${slide('dk-07', 7, 'Name your volumes: an anonymous volume = orphaned data')}
 <pre><code class="language-bash">docker volume create app-uploads
 docker run -d --name a1 -v app-uploads:/uploads alpine:3.20 sleep 60   <span class="tok-comment"># named</span>
 docker run -d --name a2 -v /uploads alpine:3.20 sleep 60               <span class="tok-comment"># anonymous</span>
@@ -167,7 +167,7 @@ app-uploads</div>
 <div class="callout warn"><strong>Record the name before you remove the container.</strong> Once the container is gone, nothing links the random name to what it held. That is why the first line of the block above stores it in a variable — do the same whenever you experiment with images that declare <code>VOLUME</code> (postgres, mysql, mongo, redis).</div>
 
 <h3>What happens when you mount over an existing directory</h3>
-${slide('dk-07', 6, 'Volume RỖNG được chép nội dung ảnh — bind mount thì che')}
+${slide('dk-07', 6, 'An EMPTY volume gets the image\'s content copied in; a bind mount hides it')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Empty volume over a populated image directory</span><span class="lz-t">the image's files are COPIED into the volume — whenever the volume is empty at mount time</span><span class="lz-d">Only for volumes. In practice that happens once, because after the copy the volume is no longer empty. The copy includes the owner and permissions of the directory itself. (An earlier version of this lesson said this is what initialises a fresh <code>postgres</code> data directory — it is not: the postgres image's data directory is empty, so only its owner is copied; <code>initdb</code> is run by the image's entrypoint script when it finds no <code>PG_VERSION</code> file.)</span></div>
   <div class="lz-step"><span class="lz-k">Non-empty volume over an image directory</span><span class="lz-t">the volume wins; the image's files are hidden</span><span class="lz-d">Not deleted — still in the image layer, just shadowed by the mount. Restarting without the mount reveals them again, unchanged.</span></div>
@@ -558,7 +558,7 @@ docker run --rm -v thu-data:/data alpine:3.20 cat /data/note.txt   <span class="
 <p class="lead">A volume is a directory on the host that Docker manages for you, plus a name and some metadata. That is genuinely all it is — and knowing exactly where it lives and what <code>inspect</code> tells you turns "the data is somewhere in Docker" into an ordinary directory you can back up, copy and reason about.</p>
 
 <h3>Create, inspect, find on disk</h3>
-${slide('dk-07', 8, 'Volume chỉ là một thư mục — trên Mac nó nằm trong máy ảo')}
+${slide('dk-07', 8, 'A volume is just a folder; on a Mac it is inside the virtual machine')}
 <pre><code class="language-bash">docker volume create --label app=blog --label env=prod blog-uploads
 docker volume inspect blog-uploads</code></pre>
 <div class="out">[
@@ -614,7 +614,7 @@ drwx-----x    1 root     root            10 Sep 23 18:20 ..
 <p>That works the same on Linux, Mac and Windows, needs no path, and cannot damage the data because of <code>:ro</code>.</p>
 
 <h3>Labels are how you stay sane at 40 volumes</h3>
-${slide('dk-07', 9, 'Nhãn giúp tìm lại — dangling không có nghĩa là rác')}
+${slide('dk-07', 9, 'Labels help you find it again; dangling does not mean rubbish')}
 <pre><code class="language-bash">docker volume ls --filter label=env=prod
 docker volume ls --filter dangling=true --format '{{ .Name }}' | head -3
 docker volume ls --format 'table {{ .Name }}\\t{{ .Labels }}' | head -4</code></pre>
@@ -651,7 +651,7 @@ f23d3ceff2ac…      com.docker.volume.anonymous=,dkhoc=07</div>
 <p>The last line is an anonymous volume created with <code>--mount type=volume,dst=/scratch,volume-label=dkhoc=07</code>: even a nameless volume can carry your label, which is the easiest way to find — and safely clean — the volumes an experiment leaves behind.</p>
 
 <h3>Which volume is eating the disk</h3>
-${slide('dk-07', 12, 'system df -v chỉ ra volume 0 LINKS')}
+${slide('dk-07', 12, 'system df -v shows the volumes with 0 LINKS')}
 <pre><code class="language-bash">docker system df -v 2&gt;/dev/null | sed -n '/Local Volumes space usage/,+6p'</code></pre>
 <div class="out">Local Volumes space usage:
 
@@ -687,7 +687,7 @@ d6ca5185fd050830fdb750794b8e025d0e714ac01ca7e339f9eae4a423933e58   0         1.7
 <p>That 1.765GB volume with 0 links is exactly the pattern of this lesson: a real anonymous volume, left behind by some old experiment, that nobody can identify by name. Before deciding, look — without touching it: <code>docker volume inspect &lt;name&gt; --format '{{.CreatedAt}} {{json .Labels}}'</code> for its age and labels, and <code>docker run --rm -v &lt;name&gt;:/d:ro alpine ls -la /d</code> for its contents (a <code>PG_VERSION</code> file means it is a Postgres data directory). Only then remove it, by name. (The course did not remove it: it belongs to another project on that laptop.)</p>
 
 <h3>Sharing one volume between containers</h3>
-${slide('dk-07', 11, 'Chia sẻ một volume: một bên ghi, bên kia đọc :ro')}
+${slide('dk-07', 11, 'Sharing one volume: one side writes, the other reads with :ro')}
 <pre><code class="language-bash"><span class="tok-comment"># A writer and a reader on the same volume</span>
 docker run -d --name writer -v shared:/data alpine:3.20 \\
   sh -c 'while true; do date &gt;&gt; /data/log.txt; sleep 2; done'
@@ -727,7 +727,7 @@ docker: Error response from daemon: error while mounting volume '/var/lib/docker
 <p>Two and a half minutes before the error. In a compose stack that means a service "hangs on start" with nothing in its own logs — the problem is the volume, not the app. Test a network volume by hand with a throwaway container like this before you put it in a compose file.</p>
 
 <h3>Removing volumes, safely</h3>
-${slide('dk-07', 10, 'docker volume prune chỉ xoá volume VÔ DANH (từ Docker 23)')}
+${slide('dk-07', 10, 'docker volume prune deletes only ANONYMOUS volumes (since Docker 23)')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">docker volume rm &lt;name&gt;</span><span class="lz-t">refuses while a container still references it</span><span class="lz-d">Including stopped containers. <code>docker ps -a --filter volume=&lt;name&gt;</code> tells you who is holding it.</span></div>
   <div class="lz-step"><span class="lz-k">docker volume prune</span><span class="lz-t">removes ANONYMOUS volumes with no links, after confirmation</span><span class="lz-d">Since Docker 23 (API 1.42) named volumes are left alone unless you add <code>-a</code>/<code>--all</code>. Add <code>--filter label!=keep</code> or <code>--all</code> deliberately. This is a real delete with no undo — read the list it prints before typing y.</span></div>
@@ -1121,7 +1121,7 @@ docker rm thu-anon            <span class="tok-comment"># volume vô danh của 
 <p class="lead">A bind mount is the most useful mount during development and the most trouble-prone everywhere else. The mechanism is simple — a host directory appears at a path inside the container — but four consequences of that simplicity account for most of the questions people ask about Docker volumes.</p>
 
 <h3>The development loop it enables</h3>
-${slide('dk-07', 13, 'Bind mount: sửa trên máy, container thấy ngay')}
+${slide('dk-07', 13, 'Bind mounts: edit on the host, the container sees it at once')}
 <pre><code class="language-bash">docker run --rm -it \\
   -v "$PWD:/app" -w /app \\
   -p 3000:3000 \\
@@ -1184,7 +1184,7 @@ docker run --rm -v "$PWD:/app" -v /app/node_modules app-dev ls /app/node_modules
       - /app/node_modules      <span class="tok-comment"># keep the image's copy</span></code></pre>
 <p>The same pattern applies to <code>.next/</code>, <code>target/</code>, <code>__pycache__/</code>, <code>vendor/</code> — anything the image builds that the host should not overwrite.</p></div>
 <h3>Run it step by step: the trap on a real project, and its second half</h3>
-${slide('dk-07', 14, 'Bẫy 1: bind che node_modules — volume gắn SÂU hơn cứu nó')}
+${slide('dk-07', 14, 'Trap 1: a bind hides node_modules; a volume mounted DEEPER saves it')}
 <p>With the three files above (course's Mac, the image has 67 packages in <code>node_modules</code>):</p>
 <pre><code class="language-bash">docker run --rm app-dev ls node_modules | wc -l
 docker run --rm -v "$PWD:/app" app-dev ls /app/node_modules
@@ -1235,7 +1235,7 @@ ls -l out/mine.txt</code></pre>
   <div class="kv"><span class="k">Docker Desktop hides it</span><span class="v">On macOS and Windows the file-sharing layer rewrites ownership, so this trap does not appear — and then does appear the day the same compose file runs on a Linux CI runner.</span></div>
 </div>
 <h3>Run it step by step: the same command on Linux and on a Mac</h3>
-${slide('dk-07', 15, 'Bẫy 2 &amp; 3: file thuộc root trên Linux, và SELinux')}
+${slide('dk-07', 15, 'Traps 2 &amp; 3: root-owned files on Linux, and SELinux')}
 <p>On the Linux machine (Fedora, Docker Engine 29.6, no sudo), a build step that runs as root writes into your project:</p>
 <pre><code class="language-bash">docker run --rm -v "$PWD/out:/out" alpine sh -c "mkdir -p /out/build &amp;&amp; echo hi &gt; /out/build/app.js"
 ls -la out/build
@@ -1280,7 +1280,7 @@ listen = 0.0.0.0:8080</div>
 <div class="callout warn"><strong><code>:Z</code> relabels the host directory recursively and permanently.</strong> Point it at <code>$HOME</code> or <code>/usr</code> and you will spend an afternoon repairing SELinux labels on files other programs need. Use <code>:z</code> (lowercase, shared) on directories created for the container, and never on a directory that belongs to the system.</div>
 
 <h3>One more trap, from a real outage: a single file is mounted by inode</h3>
-${slide('dk-07', 16, 'Gắn MỘT FILE là gắn theo INODE — sự cố thật')}
+${slide('dk-07', 16, 'Mounting ONE FILE mounts it by INODE: a real incident')}
 <p>A student project ran nginx in Docker with one file bind-mounted: <code>./nginx/nginx.conf:/etc/nginx/nginx.conf:ro</code>. The deploy script updated that file on the server with <code>mv new.conf nginx.conf</code>, ran <code>nginx -t</code> and <code>nginx -s reload</code> — all green — and nothing changed. Twice. The config test even passed on a config that was never deployed. Here is why, rebuilt on the course's Linux machine:</p>
 <pre><code class="language-bash">cat &gt; nginx.conf &lt;&lt;'EOF'
 events {}
@@ -1298,7 +1298,7 @@ http { server { listen 80; location / { return 200 "phien ban 1\\n"; } } }
 2026/09/23 18:28:44 [notice] 37#37: signal process started
 phien ban 1</div>
 <p>The number before the file name is the <strong>inode</strong>: the file's identity on disk. A name in a folder is only a pointer to an inode. When Docker bind-mounts a <em>single file</em>, the kernel attaches that inode, at container start. <code>sed -i</code> (like <code>mv</code>, <code>rsync</code>, many editors' "safe save") does not modify the file: it writes a new file with a new inode (20269) and renames it over the old name. The folder now points to 20269; the container still holds 20266 — the old content, kept alive because something still has it open. Nginx reloads the old config perfectly.</p>
-${slide('dk-07', 17, 'Sửa file đã gắn đơn lẻ: cái nào container thấy')}
+${slide('dk-07', 17, 'Editing a file mounted on its own: which edits the container sees')}
 <p>Each way of editing, measured on both machines (the Mac uses Docker Desktop 4.91 with VirtioFS):</p>
 <table>
 <tr><th>How you change the host file</th><th>Inode</th><th>Linux: container sees</th><th>Mac: container sees</th></tr>
@@ -1328,7 +1328,7 @@ docker exec ftest sha256sum /f.txt; sha256sum f.txt</code></pre>
   <div class="lz-step"><span class="lz-k">Mitigation: VirtioFS</span><span class="lz-t">Docker Desktop → Settings → General</span><span class="lz-d">Several times faster than the older gRPC-FUSE. Enabled by default on recent versions; check it before concluding that Docker is slow.</span></div>
   <div class="lz-step"><span class="lz-k">Mitigation: keep dependencies off the bind</span><span class="lz-t">the anonymous-volume trick from Trap 1</span><span class="lz-d">Doubly worthwhile here: <code>node_modules</code> in a volume lives in the VM's own filesystem, at native speed, while your source stays live-editable.</span></div>
 </div>
-${slide('dk-07', 18, 'Bind mount trên Mac chậm ~12 lần — trên Linux thì như nhau')}
+${slide('dk-07', 18, 'Bind mounts on a Mac are ~12 times slower; on Linux there is no difference')}
 <h3>Measured: how slow, on which machine</h3>
 <p>A small Node script that writes, stats, reads and deletes 2,000 files of 4 KB in 100 folders — the shape of a small <code>node_modules</code> — run in <code>node:22-alpine</code> three times on each target (median shown, 09/2026):</p>
 <table>
@@ -1732,7 +1732,7 @@ console.log('ghi ' + w + ' ms · stat ' + s + ' ms · doc ' + r + ' ms · xoa ' 
 <p class="lead">Two ideas that pair naturally: make the container's filesystem read-only so nothing unexpected can be written, then punch small tmpfs holes exactly where the application genuinely needs to write. What you get is a container where an attacker cannot drop a binary, and where nothing sensitive touches a disk that outlives the process.</p>
 
 <h3>A tmpfs mount is memory pretending to be a directory</h3>
-${slide('dk-07', 19, 'tmpfs là RAM — không đặt size thì trần = nửa RAM máy')}
+${slide('dk-07', 19, 'tmpfs is RAM; with no size, the limit = half of the machine\'s RAM')}
 <pre><code class="language-bash">docker run --rm --tmpfs /scratch:rw,size=64m,mode=1777 alpine:3.20 \\
   sh -c 'df -h /scratch; dd if=/dev/zero of=/scratch/f bs=1M count=8 2&gt;&amp;1 | tail -1'</code></pre>
 <div class="out">Filesystem                Size      Used Available Use% Mounted on
@@ -1774,7 +1774,7 @@ drwxr-xr-x    2 root     root            40 Sep 23 18:31 .
 drwxr-xr-x    1 root     root          4096 Sep 23 18:31 ..
 x</div>
 <p>After <code>restart</code> the tmpfs is empty, while the file written to the writable layer (<code>/layer.txt</code>) is still there. A restart is a stop plus a start, and every start mounts a fresh tmpfs.</p>
-${slide('dk-07', 20, 'tmpfs tính vào trần --memory: không đặt size ⇒ bị giết OOM')}
+${slide('dk-07', 20, 'tmpfs counts towards --memory: no size ⇒ killed by OOM')}
 <pre><code class="language-bash"><span class="tok-comment"># 4. files in tmpfs are counted as the container's memory</span>
 docker run --name tmpoom --memory 128m --memory-swap 128m --tmpfs /scratch alpine:3.20 \\
   sh -c 'dd if=/dev/zero of=/scratch/big bs=1M count=200; echo "dd xong, exit=$?"; df -h /scratch | tail -1'
@@ -1796,7 +1796,7 @@ shell van song</div>
 </table>
 
 <h3>Read-only root plus writable holes</h3>
-${slide('dk-07', 21, '--read-only: bật lên, để nó chết, đọc lỗi, khoét đúng lỗ')}
+${slide('dk-07', 21, '--read-only: turn it on, let it die, read the error, open exactly the right hole')}
 <pre><code class="language-bash">docker run --rm --read-only alpine:3.20 sh -c 'touch /tmp/x'</code></pre>
 <div class="out">touch: /tmp/x: Read-only file system</div>
 <pre><code class="language-bash"><span class="tok-comment"># Give it back exactly what it needs, and nothing more</span>
@@ -1845,7 +1845,7 @@ shm                       1.0G         0      1.0G   0% /dev/shm</div>
 <p>Docker gives every container a 64MB <code>/dev/shm</code>. That is fine for most things and far too small for a headless browser — Chromium under Playwright or Puppeteer uses shared memory for renderer processes and dies with a confusing <code>Target closed</code> or a bare tab crash when it runs out. If you run browsers in containers, <code>--shm-size=1g</code> (or <code>shm_size: 1gb</code> in compose) is the fix, and the reason to know about it is that nothing in the error message mentions shared memory.</p>
 
 <h3>Four ways to get a secret into a container, worst to best</h3>
-${slide('dk-07', 22, 'Bí mật: biến môi trường hiện NGUYÊN trong docker inspect')}
+${slide('dk-07', 22, 'Secrets: environment variables show up IN FULL in docker inspect')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">❌ Baked into the image</span><span class="lz-lnote">An <code>ENV</code> or a copied <code>.env</code> in a layer. Anyone who can pull the image has the secret, forever, in a layer you cannot delete (Lesson 6.1). This is the one that ends up on a public registry.</span></div>
   <div class="lz-layer"><span class="lz-lname">⚠️ <code>-e SECRET=…</code> on the command line</span><span class="lz-lnote">Visible in <code>docker inspect</code>, in <code>ps</code> output on the host, and in your shell history. Workable for development, wrong for production.</span></div>
@@ -1868,7 +1868,7 @@ docker exec -i api sh -c 'cat &gt; /run/secrets/jwt.key' &lt; /opt/app/jwt.key  
 docker exec api sh -c 'df -h /run/secrets | tail -1'</code></pre>
 <div class="out">tmpfs                     1.0M      4.0K   1020.0K   0% /run/secrets</div>
 <h3>Why not docker cp? It writes under the tmpfs, onto the disk</h3>
-${slide('dk-07', 23, 'docker cp vào tmpfs báo thành công — nhưng file rơi xuống ĐĨA')}
+${slide('dk-07', 23, 'docker cp into a tmpfs reports success, but the file lands on DISK')}
 <p>An earlier version of this lesson copied the key with <code>docker cp jwt.key api:/run/secrets/jwt.key</code>. It looks right, returns 0 — and does the opposite of what the pattern is for. Measured on the Mac and repeated on the Linux machine with the same result:</p>
 <pre><code class="language-bash">docker run -d --name sec --tmpfs /run/secrets:rw,size=1m,mode=0700 alpine:3.20 sleep 600
 docker cp jwt.key sec:/run/secrets/jwt.key; echo "cp exit=$?"
@@ -2203,7 +2203,7 @@ A /run/secrets</div>
 <p class="lead">A volume you cannot restore is not a backup, it is a hope. This lesson covers the two genuinely different backup strategies — copy the files, or ask the application to export itself — when each is correct, and how to move a volume to another machine. The restore half gets more space than the backup half, because that is the half people skip.</p>
 
 <h3>The helper-container pattern</h3>
-${slide('dk-07', 24, 'Mẫu container phụ: volume :ro + thư mục máy + tar')}
+${slide('dk-07', 24, 'The helper container pattern: volume :ro + host folder + tar')}
 <pre><code class="language-bash"><span class="tok-comment"># Back a volume up to a tar file in the current directory</span>
 docker run --rm \\
   -v blog-uploads:/from:ro \\
@@ -2273,7 +2273,7 @@ docker exec -t cuonghoangdev_postgres \\
 <div class="callout warn"><strong>Corrected: no <code>-t</code> on <code>pg_dump</code>.</strong> An earlier version of these commands used <code>docker exec -t … pg_dump … &gt; file</code>. <code>-t</code> gives the command a terminal, and a terminal rewrites line endings — which silently corrupts a binary <code>--format=custom</code> dump (measured below). Use <code>docker exec</code> with no flag to take data <em>out</em>, <code>-i</code> to feed data <em>in</em>. Also note that <code>"$POSTGRES_USER"</code> in these commands is expanded by <em>your</em> shell on the host, not inside the container — export it on the host (or write the user name) or it silently becomes an empty string.</div>
 
 <h3>Run it step by step: back up a real Postgres, restore it, count</h3>
-${slide('dk-07', 26, 'Khôi phục xong thì ĐẾM — 500 000 = 500 000')}
+${slide('dk-07', 26, 'After a restore, COUNT: 500,000 = 500,000')}
 <p>Every number here is from the course's Mac (Postgres 16 Alpine, Docker 29.8, 09/2026). First a database worth backing up — a named volume, and half a million rows:</p>
 <pre><code class="language-bash">docker volume create pgdata
 docker run -d --name pg -e POSTGRES_PASSWORD=x -v pgdata:/var/lib/postgresql/data postgres:16-alpine
@@ -2317,7 +2317,7 @@ docker run --rm -v pgdata3:/d:ro alpine:3.20 cat /d/PG_VERSION</code></pre>
 
 PostgreSQL Database directory appears to contain a database; Skipping initialization
 16</div>
-${slide('dk-07', 25, 'tar thư mục data ≠ pg_dump — số đo thật')}
+${slide('dk-07', 25, 'tar of the data folder ≠ pg_dump: real numbers')}
 <table>
 <tr><th>Same 500,000 rows</th><th><code>pg_dump --format=custom</code></th><th><code>tar</code> of the stopped data directory</th></tr>
 <tr><td>Backup time</td><td>0.49 s, database stays up</td><td>5.1 s, database must be <strong>down</strong></td></tr>
@@ -2328,7 +2328,7 @@ ${slide('dk-07', 25, 'tar thư mục data ≠ pg_dump — số đo thật')}
 <p>At this size the dump wins on every row. The file copy starts to earn its place on very large databases, where replaying a dump takes hours — and at that size you want real snapshots or continuous archiving (the PostgreSQL link below), not a nightly tar.</p>
 
 <h3>docker exec -t corrupts a binary dump</h3>
-${slide('dk-07', 27, 'docker exec -t làm hỏng bản dump nhị phân')}
+${slide('dk-07', 27, 'docker exec -t corrupts a binary dump')}
 <pre><code class="language-bash">docker exec    pg pg_dump -U postgres -d postgres --format=custom &gt; db.dump
 docker exec -t pg pg_dump -U postgres -d postgres --format=custom &gt; db-tty.dump
 ls -l db.dump db-tty.dump | awk '{print $5, $9}'
@@ -2357,7 +2357,7 @@ ssh deploy@newhost 'docker run --rm -v blog-uploads:/d:ro alpine:3.20 sh -c "fin
 <div class="out">4127
 4127</div>
 <h3>Measured: a Postgres volume from a Mac (arm64) to a Linux box (amd64)</h3>
-${slide('dk-07', 28, 'Chuyển volume sang máy khác: tar | ssh | tar, rồi so md5')}
+${slide('dk-07', 28, 'Moving a volume to another machine: tar | ssh | tar, then compare md5')}
 <p>The stopped <code>pgdata</code> volume from above, streamed with exactly the command in this section (the Linux machine is reached through a jump host, so the network is slow):</p>
 <pre><code class="language-bash">time (docker run --rm -v pgdata:/from:ro alpine:3.20 tar -C /from -cf - . \\
   | ssh linux-nha 'docker volume create pgdata &gt;/dev/null; docker run --rm -i -v pgdata:/to alpine tar -C /to -xf -')
@@ -2383,7 +2383,7 @@ DETAIL:  The data directory was initialized by PostgreSQL version 16, which is n
 <p>(The first message is the image's own guard — from version 18 the image keeps data in <code>/var/lib/postgresql/18/docker</code> and expects the volume at <code>/var/lib/postgresql</code>; the second is Postgres itself, after forcing the old path with <code>-e PGDATA=…</code>.) The logical dump has no such limits: the same <code>db.dump</code>, piped over ssh into a fresh Postgres 18.6 on amd64, restored in 1.3 s and counted <code>500000|1250008591454</code>. To move a database across versions or machines, move a dump; move volume files only between identical versions.</p>
 
 <h3>A nightly backup that actually runs</h3>
-${slide('dk-07', 29, 'Script sao lưu hằng đêm: set -e + .part là thứ cứu bạn')}
+${slide('dk-07', 29, 'The nightly backup script: set -e + .part is what saves you')}
 <pre><code class="language-bash"><span class="tok-comment"># /opt/backup/nightly.sh — kept deliberately boring</span>
 #!/usr/bin/env bash
 set -Eeuo pipefail
@@ -2831,7 +2831,7 @@ exit=0
 <li>I can size a tmpfs so it fails with "No space left" instead of an OOM kill, and deliver a secret without <code>docker cp</code>.</li>
 <li>I can back up a Postgres volume two ways, restore it into a new container and prove it with a row count.</li>
 </ul>
-${slide('dk-07', 31, 'Bảng tra nhanh Chương 7')}
+${slide('dk-07', 31, 'Quick reference: Chapter 7')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 7 · Trắc nghiệm</span>

@@ -46,10 +46,10 @@ javac -version`,
   <span class="lc-body"><span class="lc-title">Eclipse IDE (chính chủ)</span><span class="lc-sub">eclipse.org · chọn "Eclipse IDE for Java Developers"</span></span>
   <span class="lc-cta">TẢI VỀ →</span>
 </a>
-<div class="note-ct">Thích IDE hiện đại hơn? IntelliJ IDEA Community (miễn phí) rất mạnh cho Java. Cấu trúc dữ liệu chạy giống nhau ở mọi IDE — chọn cái bạn thoải mái.</div>
+<div class="note-ct">Thích IDE hiện đại hơn? IntelliJ IDEA (từ bản 2025.3 chỉ còn một bản tải, phần lõi miễn phí) rất mạnh cho Java. Cấu trúc dữ liệu chạy giống nhau ở mọi IDE — chọn cái bạn thoải mái.</div>
 <a class="link-card dl" href="https://www.jetbrains.com/idea/download/" target="_blank" rel="noopener">
   <span class="lc-ico">⬇️</span>
-  <span class="lc-body"><span class="lc-title">IntelliJ IDEA Community (tùy chọn)</span><span class="lc-sub">jetbrains.com · bản Community miễn phí</span></span>
+  <span class="lc-body"><span class="lc-title">IntelliJ IDEA (tùy chọn)</span><span class="lc-sub">jetbrains.com · phần lõi miễn phí</span></span>
   <span class="lc-cta">TẢI VỀ →</span>
 </a>
 

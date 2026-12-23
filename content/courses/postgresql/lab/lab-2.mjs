@@ -593,9 +593,9 @@ ${details('Solution — S6', code(Q.S6) + out(O.S6))}
 <h3>5 · Ten questions</h3>
 <p>Write each query yourself, run it, then open the answer and compare. One table per query.</p>
 ${hoi('Q1', 'en', 'every Casio item, most expensive first', 'Case-insensitive search: <code>ILIKE</code>.', 'CT1001 already shows its new price from S6.')}
-${hoi('Q2', 'en', 'everything under 10.000 đ, cheapest first', 'Several products share a price — add a second sort key so the order never changes between runs.')}
+${hoi('Q2', 'en', 'everything under 10,000 đ, cheapest first', 'Several products share a price — add a second sort key so the order never changes between runs.')}
 ${hoi('Q3', 'en', 'low-stock alert: active products with fewer than 80 units', '', 'CT0806 is not here: the delivery of 200 in S6 lifted it from 71 to 271.')}
-${hoi('Q4', 'en', 'pens and pencils (categories 5, 6, 7) priced 20.000–50.000 đ', 'No JOIN yet: use the category ids you got from S2 with <code>IN</code>.')}
+${hoi('Q4', 'en', 'pens and pencils (categories 5, 6, 7) priced 20,000–50,000 đ', 'No JOIN yet: use the category ids you got from S2 with <code>IN</code>.')}
 ${hoi('Q5', 'en', 'customers in Đà Nẵng who left no phone number', 'Never <code>= NULL</code>.')}
 ${hoi('Q6', 'en', 'how many customers can the 09x SMS gateway NOT reach?', 'Customers without any phone cannot be reached either.', 'The first query gives 137 because <code>NULL NOT LIKE \'09%\'</code> is unknown, not true: the 42 customers with no phone silently disappear — exactly the ones the gateway cannot reach. 179 is the answer.')}
 ${hoi('Q7', 'en', 'how many orders were placed in September 2026?', 'On a timestamptz, what time is <code>\'2026-09-30\'</code>?', 'BETWEEN stops at 30/09 00:00 and misses the 4 orders placed later that day. For any period use <code>&gt;= first day AND &lt; first day of the next period</code>: 95.')}
@@ -607,7 +607,7 @@ ${hoi('Q10', 'en', 'page 3 of the newest orders, 10 per page — with OFFSET, th
 <p>The rule from lesson 4.4: <code>BEGIN</code> → run the change with <code>RETURNING</code> or check a count → <code>COMMIT</code> if it is what you expected, <code>ROLLBACK</code> if not. Inside a transaction the psql prompt shows <code>ctshop=*#</code>; after an error, <code>ctshop=!#</code>.</p>
 ${hoi('U1', 'en', 'rehearse a 5 % price rise on IT books, then throw it away', '')}
 ${hoi('U2', 'en', 'the forgotten WHERE — caught because we were inside a transaction', '', '<code>UPDATE 50</code> is the alarm: you meant a few rows, you touched all of them. ROLLBACK and the shelves are full again.')}
-${hoi('U3', 'en', 'lower every pen in category 5 by 5.000 đ', 'What happens to CT0501, which costs exactly 5.000 đ?', 'Lab 1’s CHECK (price &gt; 0) rejects CT0501 at 0 đ, and the whole statement is cancelled: the other pens keep their price too.')}
+${hoi('U3', 'en', 'lower every pen in category 5 by 5,000 đ', 'What happens to CT0501, which costs exactly 5,000 đ?', 'Lab 1’s CHECK (price &gt; 0) rejects CT0501 at 0 đ, and the whole statement is cancelled: the other pens keep their price too.')}
 ${hoi('U4', 'en', 'cancel the stale orders from Q8 — for real', '', '<code>UPDATE 170</code> equals Q8’s answer and 10 orders remain pending: safe to COMMIT.')}
 ${hoi('U5', 'en', 'delete customer 300, then customer 1, in one transaction', '', 'Customer 300 has no orders, so that delete works. Customer 1 has orders: the foreign key refuses, the transaction is aborted, every following command is refused until ROLLBACK — which also undoes the delete of customer 300.')}
 <h4>Self-check — these numbers must match</h4>

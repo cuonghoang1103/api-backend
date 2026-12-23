@@ -483,7 +483,7 @@ const L31 = {
 </ul>
 <p class="dap-an">✅ <strong>Đáp án: B — Tìm được defect mà kiểm thử động có thể bỏ sót.</strong></p>`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — static or dynamic, and what does "late" cost?</h3>
+    bi(`<h3>Worked example — static or dynamic, and what does "late" cost?</h3>
 <p><strong>Situation.</strong> A team builds an online-course checkout. Six defects were eventually found. For each: could static testing have found it, and by which family? Then price one of them with slide 8's multipliers.</p>
 <table>
 <thead><tr><th>#</th><th>Defect</th><th>Best found by</th><th>Why</th></tr></thead>
@@ -1199,7 +1199,7 @@ const L32 = {
 <li><strong>Luyện trên trang này</strong> — mục <em>Progress Test 1</em>; các slide 32–52 của bài này chính là dạng câu hỏi hay gặp trong đó.</li>
 </ul>`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — plan and decide a formal review of an SRS</h3>
+    bi(`<h3>Worked example — plan and decide a formal review of an SRS</h3>
 <p><strong>Situation.</strong> The 30-page SRS of a hospital appointment system must be reviewed before design starts. Management gives three reviewers two hours each for individual review. Exit criterion: <em>no more than 3 critical/major defects per page on average</em>.</p>
 <ol>
 <li><strong>Planning (review leader + management).</strong>
@@ -2124,7 +2124,7 @@ const L33 = {
 <li><strong>Informal</strong> — mục đích chính chỉ là tìm defect.</li>
 </ul></li>
 </ul>`),
-    bi(`<h3>Ví dụ có lời giải · Worked example — review a requirement and its code, and write the review log</h3>
+    bi(`<h3>Worked example — review a requirement and its code, and write the review log</h3>
 <p><strong>Work products under review.</strong> One requirement and the method that implements it (a technical review; you are one of the reviewers).</p>
 <div class="callout"><strong>REQ-DISC-01.</strong> Members who have been registered for at least 12 months receive a 10% discount on orders of 500,000 VND or more. VIP members receive 15%. The discount shall not exceed 200,000 VND. The final price is rounded to the nearest 1,000 VND.</div>
 <pre><code class="language-java">public class DiscountService {
@@ -2752,7 +2752,7 @@ ENDIF</code></pre>
 </ol>
 <p class="meo">🧠 <strong>Mẹo nhớ:</strong> nếu giải thích được mỗi ý bằng một ví dụ, bạn đã nắm được cả chương.</p>`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — data flow, control flow and V(G), checked by running the code</h3>
+    bi(`<h3>Worked example — data flow, control flow and V(G), checked by running the code</h3>
 <h4>Part A — slide 98 through a real compiler</h4>
 <p>Slide 98 written line for line in Java:</p>
 <pre><code class="language-java">int n = 0;                 // n defined ...
@@ -2769,7 +2769,7 @@ while (x &gt; y) {            // y used before it has been defined (ur)
         while (x &gt; y) {            // y used before it has been defined (ur) on the first pass
                    ^
 1 error</code></pre>
-<p>Java's "definite assignment" rule is a data-flow analysis built into the compiler (slide 96): the <em>ur</em> fault is rejected before the program can ever run. The <em>dd</em>-anomaly on n is legal Java, so javac stays silent; tools such as PMD or SonarLint report it as an unused assignment.</p>
+<p>Java's "definite assignment" rule is a data-flow analysis built into the compiler (slide 96): the <em>ur</em> fault is rejected before the program can ever run. The <em>dd</em>-anomaly on n is legal Java, so javac stays silent; tools such as PMD or SonarQube for IDE (formerly SonarLint) report it as an unused assignment.</p>
 <h4>Part B — the data-flow table by hand, then by script</h4>
 <table>
 <thead><tr><th>Line</th><th>Statement</th><th>n</th><th>x</th><th>y</th></tr></thead>
@@ -2853,7 +2853,7 @@ while (x &gt; y) {            // y used before it has been defined (ur)
         while (x &gt; y) {            // y used before it has been defined (ur) on the first pass
                    ^
 1 error</code></pre>
-<p>Quy tắc "definite assignment" của Java chính là một phép data-flow analysis cài sẵn trong compiler (slide 96): lỗi <em>ur</em> bị từ chối trước khi chương trình có cơ hội chạy. Còn dd-anomaly của n là Java hợp lệ nên javac im lặng; các công cụ như PMD hay SonarLint sẽ báo nó là phép gán không dùng tới.</p>
+<p>Quy tắc "definite assignment" của Java chính là một phép data-flow analysis cài sẵn trong compiler (slide 96): lỗi <em>ur</em> bị từ chối trước khi chương trình có cơ hội chạy. Còn dd-anomaly của n là Java hợp lệ nên javac im lặng; các công cụ như PMD hay SonarQube for IDE (tên cũ SonarLint) sẽ báo nó là phép gán không dùng tới.</p>
 <h4>Phần B — bảng luồng dữ liệu bằng tay, rồi bằng script</h4>
 <table>
 <thead><tr><th>Dòng</th><th>Lệnh</th><th>n</th><th>x</th><th>y</th></tr></thead>

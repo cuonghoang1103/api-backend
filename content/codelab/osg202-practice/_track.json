@@ -166,10 +166,100 @@
       "description": "Luyện: UMA, NUMA, spin locks and scheduling (concepts) · Speed-up and parallel efficiency · The omega network: stages and switches"
     },
     {
+      "slug": "osg202-slide-osg8-1",
+      "name": "8.2 Shared-memory machines: NUMA, SMP, locks, gang scheduling",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Many CPUs, one memory: five decisions of the kernel · Send four messages through an 8 × 8 omega network · Build the gang-scheduling table"
+    },
+    {
+      "slug": "osg202-slide-osg8-2",
+      "name": "8.3 Multicomputers and distributed systems: RPC, DSM, middleware",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: No shared memory any more: what goes wrong, and why? · Which tuple does the template take? · How much traffic crosses the network? Compare two placements"
+    },
+    {
+      "slug": "osg202-on-ch8",
+      "name": "8.4 Practice: cores, topologies and lost replies",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Buy more cores? Four measurements to interpret · Four networks for 16 nodes: links and diameter · A server that never charges twice"
+    },
+    {
       "slug": "osg202-9-security",
       "name": "9.1 Security: principles, entropy, ACLs and capabilities",
       "level": "BEGINNER",
       "description": "Luyện: Principles, attacks and defences (concepts) · Password entropy · From the access matrix to ACLs and capability lists"
+    },
+    {
+      "slug": "osg202-slide-osg9-1",
+      "name": "9.2 Protection, models, cryptography, authentication",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Who may do what, and how do you know who it is? · Bell–LaPadula and Biba: opposite answers · The keyboard cipher of the book"
+    },
+    {
+      "slug": "osg202-slide-osg9-2",
+      "name": "9.3 Attacks and layered defences",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Five lines of code, five ways in · Which defence is aimed at which attack? · A packet filter: the first matching rule decides"
+    },
+    {
+      "slug": "osg202-on-ch9",
+      "name": "9.4 Practice: umask, permission checks, injection, least privilege",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Fix it properly: four review comments · umask: which rights does a new file get? · May this user open the file? The UNIX check"
+    },
+    {
+      "slug": "osg202-slide-osg10-1",
+      "name": "10.1 Linux: processes, signals, threads, scheduling, booting",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Read five lines of a Linux log · You type ls and press Enter · A fair scheduler in twenty lines"
+    },
+    {
+      "slug": "osg202-slide-osg10-2",
+      "name": "10.2 Linux: memory, devices, ext2, links, NFS",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Files, names and devices: five puzzles from the shell · Where in the i-node is the address of this byte? · Byte-range locks: who stands in the way?"
+    },
+    {
+      "slug": "osg202-slide-osg10-3",
+      "name": "10.3 Android: Binder, app components, permissions, process importance",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Why does Android do it this way? · Allowed or denied? Permissions and one temporary grant · Memory is short: which processes go first?"
+    },
+    {
+      "slug": "osg202-on-ch10",
+      "name": "10.4 Practice: CPU shares, page-table indices, links, buddy",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Four incidents on a Linux server · Four tasks, one second, one CPU · Split a virtual address into its page-table indices"
+    },
+    {
+      "slug": "osg202-slide-osg11-1",
+      "name": "11.1 Windows: layers, registry, objects, handles",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Windows from the inside, for somebody who knows Linux · Follow a CreateFile call down and back up · Resolve a name: C: is only a symbolic link"
+    },
+    {
+      "slug": "osg202-slide-osg11-2",
+      "name": "11.2 Windows: jobs, priorities, memory, NTFS, access tokens",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Threads, memory, files, rights: five short cases · Base priority from class and level · NTFS: from virtual block to disk block"
+    },
+    {
+      "slug": "osg202-on-ch11",
+      "name": "11.3 Practice: AccessCheck, handle tables, CRLF, limits",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Between Windows and Linux: four everyday problems · How many handles fit into the table? · AccessCheck: read the DACL from top to bottom"
+    },
+    {
+      "slug": "osg202-slide-osg12-1",
+      "name": "12.1 Design: interfaces, structure, names, caches, teams",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Decide like a system designer · Looking up /usr/ast/mbox, one disk access at a time · What is the i-node cache worth?"
+    },
+    {
+      "slug": "osg202-on-ch12",
+      "name": "12.2 Practice: replacement, policy and mechanism, trade-offs",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Numbers that decide a design · FIFO, LRU, OPT: count the hits · One mechanism, any policy"
     },
     {
       "slug": "osg202-13-pe-fe-mock",
@@ -178,16 +268,82 @@
       "description": "Luyện: Introduction, processes, scheduling and memory (15 questions) · File systems, I/O and deadlock (15 questions) · Mixed paper with Linux, security and virtualization (15 questions)"
     },
     {
+      "slug": "osg202-cs1-on",
+      "name": "14.1 Practice: exit codes, fork trees, graceful shutdown",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Night shift: what do the processes tell you? · How many processes reach the next line? · A worker that stops in time, or is stopped"
+    },
+    {
+      "slug": "osg202-cs2-on",
+      "name": "14.2 Practice: descriptor numbers, redirection, leaks",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Descriptors in daily work: five cases · Which number does the kernel hand out? · Where do stdout and stderr go?"
+    },
+    {
       "slug": "osg202-14-cs3-pool-sizing",
       "name": "14.3 CS.3 Thread pools & Little’s law",
       "level": "INTERMEDIATE",
       "description": "Luyện: How many worker threads? · Little’s law and pool sizing in code"
     },
     {
+      "slug": "osg202-cs3-on",
+      "name": "14.3 Practice: event-loop order, blocked loops, shared balances",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Threads in Java and Node: which cure fits? · What is printed, and in which order? · One slow request, many victims"
+    },
+    {
+      "slug": "osg202-cs4-on",
+      "name": "14.4 Practice: epoll modes, backpressure, many connections",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Ten thousand connections, few threads · Level or edge: how often does epoll wake you? · Backpressure: how high does the buffer climb?"
+    },
+    {
       "slug": "osg202-14-cs5-memory-oom",
       "name": "14.5 CS.5 Memory on a real server: RSS, OOM and exit codes",
       "level": "INTERMEDIATE",
       "description": "Luyện: Resident memory, overcommit and the OOM killer · Decode the exit code 128 + n · Write an exit-code explainer"
+    },
+    {
+      "slug": "osg202-cs5-on",
+      "name": "14.5 Practice: oom_score, shared memory, heap sizes, leaks",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Is the memory really gone? · Whom does the OOM killer choose? · Four workers, one copy: RSS against PSS"
+    },
+    {
+      "slug": "osg202-cs6-on",
+      "name": "14.6 Practice: cgroup files, throttling, layers, namespaces",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: What a container is, and what it is not · From docker run to the files of the cgroup · Why a 30 ms request takes 110 ms"
+    },
+    {
+      "slug": "osg202-cs7-on",
+      "name": "14.7 Practice: load average, vmstat, choosing the tool",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: One question, one tool · Name the bottleneck · Load average: a memory that fades"
+    },
+    {
+      "slug": "osg202-cs8-on",
+      "name": "14.8 Practice: three tickets, evidence, a bounded cache",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Three tickets, and what the evidence says · The night of the incident: put your steps in order · Ticket 3: a cache with a ceiling"
+    },
+    {
+      "slug": "osg202-slide-osg7-1",
+      "name": "15.1 Virtualization: hypervisors, translation, virtual devices",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Inside the hypervisor: five why-questions · Green lane or X-ray? The decision of the monitor · One disk write, two worlds · Binary translation with a cache · Trap-and-emulate: the guest switches off its own interrupts"
+    },
+    {
+      "slug": "osg202-n1-1-cloud-container",
+      "name": "15.2 From OS ideas to the cloud: process, container, VM",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Process, container or virtual machine? · Count the kernels, then the victims · What do the walls cost? Three plans for one server"
+    },
+    {
+      "slug": "osg202-on-n1",
+      "name": "15.3 Practice: page walks, ballooning, live migration",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Measured, now explain it · Which instruction breaks trap-and-emulate? · Page tables in two dimensions · Promised too much: let the balloons rise · Live migration that slows the guest down"
     }
   ]
 }

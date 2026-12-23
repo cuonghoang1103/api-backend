@@ -51,7 +51,7 @@ const L_cs1_1 = {
 <p>Không lặp lại ở đây: vòng đời servlet ở <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-slide-prj1-2">2.A</a>, <code>web.xml</code> và WAR ở <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-slide-prj1-3">2.B</a>, app MVC <code>mvc-thiet-bi</code> ở <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-slide-prj4-1">6.A</a>. Coupling và DI nhìn từ phía thiết kế ở SWD392 <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-cs4-1">⭐ CS.4</a>.</p>`),
     walkHead('cs1', 1, 13),
     walk('cs1', [
-      [1, 'Bên trong Tomcat và con đường tới Spring',
+      [1, ['Inside Tomcat, and the road to Spring', 'Bên trong Tomcat và con đường tới Spring'],
         `<p class="y-chinh">🎯 Cover: from the servlets you wrote in PRJ301 to Spring Boot 4.1 — one container (Tomcat) you already know, one container (Spring) you are about to meet.</p>
 <p>Two ideas carry the whole deck. First: Tomcat is a program that does a lot of work around your servlet — it opens the port, owns the threads, parses HTTP, finds your app and your servlet, keeps sessions. Second: there is one job Tomcat never does — <em>building your objects and connecting them</em> — and that is what Spring adds.</p>
 <p>Spring Boot then packs both together: Spring plus a Tomcat <em>inside</em> your jar, started from <code>main()</code>.</p>
@@ -60,7 +60,7 @@ const L_cs1_1 = {
 <p>Hai ý chở cả deck. Một: Tomcat là một chương trình làm rất nhiều việc quanh servlet của bạn — mở cổng, giữ các luồng (thread), phân tích HTTP, tìm đúng app và đúng servlet, giữ session. Hai: có một việc Tomcat không bao giờ làm — <em>tạo các đối tượng của bạn và nối chúng với nhau</em> — và đó là phần Spring thêm vào.</p>
 <p>Spring Boot rồi gói cả hai làm một: Spring cộng một Tomcat <em>nằm bên trong</em> file jar của bạn, khởi động từ <code>main()</code>.</p>
 <p class="meo">🧠 Nhớ một câu: <em>Tomcat lo request, Spring lo đối tượng, Spring Boot khởi động cả hai giúp bạn</em>.</p>`],
-      [2, 'Bạn đang đứng ở đâu',
+      [2, ['Where you are standing', 'Bạn đang đứng ở đâu'],
         `<p class="y-chinh">🎯 The map: each row starts from something you already did in PRJ301 and names what this deck adds on top of it.</p>
 <p>Read the table from left to right: servlet and WAR → what Tomcat does before <code>doGet</code>; <code>new DeviceService()</code> inside a servlet → IoC/DI; <code>init()</code>/<code>destroy()</code> → bean life cycle; installing Tomcat → a Tomcat inside the jar; <code>context-param</code> and <code>server.xml</code> → <code>application.yml</code> and profiles.</p>
 <p>The section has seven decks. This one is the bridge; CS.2 turns your MVC front controller into Spring MVC, CS.3 your DAO into Spring Data JPA, CS.4 your filters into Spring Security, CS.5–CS.7 build a real project, test it, deploy it and port the clinic Assignment.</p>
@@ -71,7 +71,7 @@ const L_cs1_1 = {
 <p>Phần này có bảy deck. Deck này là cây cầu; CS.2 biến front controller MVC của bạn thành Spring MVC, CS.3 biến DAO thành Spring Data JPA, CS.4 biến filter thành Spring Security, CS.5–CS.7 dựng một dự án thật, kiểm thử, triển khai, và chuyển Assignment phòng khám sang Spring Boot.</p>
 <p class="meo">🧠 Không gì ở đây thay kiến thức PRJ301. Mọi tính năng Spring bạn sắp gặp đều nằm trên một servlet, một filter, một session hay một kết nối JDBC — khi có gì hỏng, tầng PRJ301 là nơi bạn gỡ lỗi.</p>
 <div class="callout">🧭 <strong>LabFlow</strong>: đồ án tốt nghiệp dùng Spring Boot + React + PostgreSQL; phần này dạy Boot <strong>4.1</strong>, dòng mà start.spring.io tạo ra hôm nay. Phần này được viết để mỗi deck kết thúc bằng một thứ bạn dán được vào LabFlow.</div>`],
-      [3, 'Tomcat có những gì bên trong',
+      [3, ['What Tomcat has inside', 'Tomcat có những gì bên trong'],
         `<p class="y-chinh">🎯 Tomcat is a tree of components — Server, Service, Connector, Engine, Host, Context, Wrapper — and it is exactly the tree written in <code>conf/server.xml</code>.</p>
 <p>The definitions on the slide are quoted from the Tomcat architecture overview (the same tree in Tomcat 10.1, which you installed for PRJ301, and in Tomcat 11.0, which Spring Boot 4 embeds). A <strong>Server</strong> is the whole container (one JVM). A <strong>Service</strong> ties one or more <strong>Connectors</strong> to exactly one <strong>Engine</strong>. The Connector talks to clients (it opens port 8080 and speaks HTTP). The Engine is the processing pipeline; inside it a <strong>Host</strong> stands for one network name (<code>localhost</code>), inside the Host each <strong>Context</strong> is one web application — one WAR, one context path such as <code>/xin-chao</code> — and inside a Context each <strong>Wrapper</strong> holds one servlet.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/PRJ301/uml/ae0602d2c1eb5deac69975ad584adf282b6df038.svg" alt="The tree of server.xml: a request is mapped Host → Context → Wrapper" loading="lazy" /><p class="chu-thich">🧩 The tree of server.xml: a request is mapped Host → Context → Wrapper</p></div>
@@ -122,7 +122,7 @@ C --&gt; W1 : mapped: Host → Context → Wrapper
 @enduml</code></pre></details>
 <p>Điều đó giải thích những thứ bạn gặp ở Chương 2: tên file WAR thành context path (chính là Context), hai app cùng có servlet <code>/hello</code> mà không đụng nhau (khác Context), và một URL không khớp Context nào thì không bao giờ tới được code của bạn.</p>
 <p class="meo">🧠 Ví như toà nhà: Server = cả toà nhà, Connector = cửa chính, Host = số nhà, Context = một cửa hàng, Wrapper = một quầy trong cửa hàng.</p>`],
-      [4, 'Connector: cổng, hàng đợi và thread pool',
+      [4, ['The Connector: port, queue and thread pool', 'Connector: cổng, hàng đợi và thread pool'],
         `<p class="y-chinh">🎯 The HTTP Connector accepts TCP connections, waits until one has data, and hands it to a thread from a pool; each request keeps that one thread from start to finish.</p>
 <p>Inside the default NIO connector: an <strong>Acceptor</strong> takes new connections, a <strong>Poller</strong> watches them without blocking a thread each, and when bytes arrive an <strong>Executor</strong> thread (named <code>http-nio-8080-exec-N</code>) runs the request — including your servlet. The four numbers on the slide are the documented defaults of Tomcat 10.1 and 11.0 alike: <code>maxThreads</code> 200, <code>minSpareThreads</code> 10, <code>acceptCount</code> 100 (the OS queue once the connector is full) and <code>maxConnections</code> 8192 for NIO.</p>
 <p>Spring Boot exposes the same knobs as <code>server.tomcat.*</code> properties. The JSON on the right was read from a running Boot 4.1 app through its <code>ServerProperties</code> and <code>TomcatServerProperties</code> beans — the defaults are the same:</p>
@@ -191,7 +191,7 @@ Content-Length: 261
   "server.shutdown" : "GRACEFUL"
 }</code></pre>
 <div class="pitfall">Bẫy phỏng vấn / đồ án: "một request = một luồng" còn servlet (hay bean Spring) là MỘT đối tượng dùng chung. Một field kiểu <code>private int count</code> hay <code>private User currentUser</code> trong servlet hoặc trong <code>@Service</code> bị nhiều luồng ghi cùng lúc — dữ liệu người này lọt sang người kia. Dữ liệu riêng của request để trong biến cục bộ, trong request, hoặc trong session (bài 2.A có ví dụ đua nhau trên một biến đếm).</div>`],
-      [5, 'Một request đi qua Tomcat như thế nào',
+      [5, ['How a request travels through Tomcat', 'Một request đi qua Tomcat như thế nào'],
         `<p class="y-chinh">🎯 Eight steps from bytes to bytes; only two of them — the filter chain and your servlet's <code>service()</code> — are your code.</p>
 <p>The Connector's processor reads the request line and headers; the CoyoteAdapter builds the <code>HttpServletRequest</code>/<code>HttpServletResponse</code> objects you use; the Mapper chooses the Host from the <code>Host:</code> header, the Context from the start of the path, the Wrapper from your <code>url-pattern</code>; the request then flows through the valves of Engine, Host and Context (access log, error pages), through your filters (Chapter 8) and finally into <code>service()</code> → <code>doGet</code>. Afterwards Tomcat writes the response and gives the thread back to the pool; the request object is recycled for the next request.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/PRJ301/uml/49aacf666a25b56a28fd3a65e29d924218545aeb.svg" alt="One request through Tomcat — the lifelines on the left are all container code" loading="lazy" /><p class="chu-thich">🧩 One request through Tomcat — the lifelines on the left are all container code</p></div>
@@ -248,7 +248,7 @@ T -&gt; T : back to the pool,\\nrequest/response recycled
 @enduml</code></pre></details>
 <p>➕ Đo được ở bài tập 2 của deck này: khi đường dẫn không khớp Context nào (<code>/inside</code> trong khi app nằm ở <code>/lab</code>), câu trả lời là trang "HTTP Status 404 – Not Found" của chính Tomcat — ứng dụng không hề thấy request đó.</p>
 <p class="meo">🧠 Chuyện tái chế là lý do không bao giờ được giữ tham chiếu tới request hay response sau khi request kết thúc (ví dụ lưu vào field, hay đưa sang luồng khác): Tomcat dùng lại đối tượng đó cho người khác.</p>`],
-      [6, 'Servlet container làm gì cho bạn',
+      [6, ['What the servlet container does for you', 'Servlet container làm gì cho bạn'],
         `<p class="y-chinh">🎯 A servlet container takes care of networking, threads, mapping, the servlet life cycle, sessions, JSP compilation and error pages — but nobody in it creates and wires your business objects.</p>
 <p>Each row of the table pairs a job with the Tomcat part that does it and the small part left to you. Networking and threads: the Connector and Executor. Finding your servlet: the Mapper, driven by your <code>url-pattern</code>. Calling <code>init()</code> and <code>destroy()</code>: the Wrapper. JSESSIONID, timeouts and URL rewriting: the session Manager (Chapter 4). Turning JSP into a servlet: Jasper (Chapter 3). Default UTF-8 and error pages: Tomcat's <code>conf/web.xml</code> and yours.</p>
 <p>The last row is different: <code>DeviceController</code> needs a <code>DeviceService</code>, which needs a <code>DeviceDAO</code> — and the only way PRJ301 code gets them is <code>new</code>. The container does not help at all.</p>
@@ -257,7 +257,7 @@ T -&gt; T : back to the pool,\\nrequest/response recycled
 <p>Mỗi dòng của bảng ghép một việc với bộ phận Tomcat làm việc đó và phần nhỏ còn lại cho bạn. Mạng và luồng: Connector và Executor. Tìm servlet: Mapper, theo <code>url-pattern</code> của bạn. Gọi <code>init()</code> và <code>destroy()</code>: Wrapper. JSESSIONID, hết hạn và viết lại URL: bộ quản lý session (Manager, Chương 4). Biến JSP thành servlet: Jasper (Chương 3). UTF-8 mặc định và trang lỗi: <code>conf/web.xml</code> của Tomcat và của bạn.</p>
 <p>Dòng cuối thì khác: <code>DeviceController</code> cần một <code>DeviceService</code>, cái đó lại cần một <code>DeviceDAO</code> — và cách duy nhất code PRJ301 có được chúng là <code>new</code>. Container không giúp gì cả.</p>
 <p class="meo">🧠 Khoảng trống đó là lý do Spring ra đời: một <em>IoC container</em> sống bên trong web app của bạn và quản lý những đối tượng mà Tomcat không biết tới.</p>`],
-      [7, 'Lịch sử: J2EE → Spring → Boot → Jakarta',
+      [7, ['History: J2EE → Spring → Boot → Jakarta', 'Lịch sử: J2EE → Spring → Boot → Jakarta'],
         `<p class="y-chinh">🎯 A timeline you can retell in an interview: heavy J2EE (1999) → Rod Johnson's book (2002) → Spring 1.0 (2004) → Spring Boot 1.0 (2014) → Java EE moves to Eclipse and becomes Jakarta EE (2017) → <code>javax</code> → <code>jakarta</code> (2020) → Spring Boot 3 (2022) → Boot 4.0 (2025) → Boot 4.1 (2026).</p>
 <p>J2EE (from 1.2 in 1999) standardised servlets and JSP, but business code was meant to live in Enterprise JavaBeans — heavy, tied to the application server, painful to test. In 2002 Rod Johnson published <em>Expert One-on-One J2EE Design and Development</em>; its sample framework grew into Spring, released as 1.0 on 24 March 2004: plain Java objects (POJOs) plus dependency injection, no EJB required. On 1 April 2014 Spring Boot 1.0 added starters, auto-configuration and an embedded server.</p>
 <p>In 2017 Oracle handed Java EE to the Eclipse Foundation, which could not keep the <code>javax</code> name; Jakarta EE 9 (December 2020) renamed the packages to <code>jakarta.*</code> — the reason Tomcat 10 needs <code>jakarta.servlet</code>. Spring Boot 3.0 (24 November 2022) moved to Java 17 and Jakarta EE 9+. Spring Boot 4.0.0 (20 November 2025) moved to Spring Framework 7, Jakarta EE 11 (Servlet 6.1, Tomcat 11) and Jackson 3, keeping Java 17 as the minimum; 4.1.0 followed in June 2026.</p>
@@ -266,7 +266,7 @@ T -&gt; T : back to the pool,\\nrequest/response recycled
 <p>J2EE (từ bản 1.2 năm 1999) chuẩn hoá servlet và JSP, nhưng code nghiệp vụ lẽ ra phải nằm trong Enterprise JavaBeans (EJB) — nặng, dính vào application server, khó kiểm thử. Năm 2002 Rod Johnson xuất bản <em>Expert One-on-One J2EE Design and Development</em>; framework mẫu trong sách lớn lên thành Spring, phát hành bản 1.0 ngày 24/03/2004: đối tượng Java thường (POJO) cộng tiêm phụ thuộc, không cần EJB. Ngày 01/04/2014 Spring Boot 1.0 thêm starter, auto-configuration và server nhúng.</p>
 <p>Năm 2017 Oracle giao Java EE cho Eclipse Foundation, tổ chức này không được giữ tên <code>javax</code>; Jakarta EE 9 (12/2020) đổi tên gói thành <code>jakarta.*</code> — lý do Tomcat 10 cần <code>jakarta.servlet</code>. Spring Boot 3.0 (24/11/2022) lên Java 17 và Jakarta EE 9+. Spring Boot 4.0.0 (20/11/2025) lên Spring Framework 7, Jakarta EE 11 (Servlet 6.1, Tomcat 11) và Jackson 3, vẫn giữ Java 17 là mức tối thiểu; 4.1.0 ra tháng 6/2026.</p>
 <div class="pitfall">Bẫy phiên bản cho đồ án: phần này ghim Spring Boot <strong>4.1.1</strong>, đúng bản start.spring.io mặc định đề nghị hôm nay. Dòng 3.x đã hết hỗ trợ miễn phí (mã nguồn mở) ngày 30/06/2026 (3.5.x là bản cuối); 4.0.x còn hỗ trợ tới 31/12/2026 và 4.1.x tới 31/07/2027 (bảng hỗ trợ trên spring.io). Không bao giờ tự chọn lẻ phiên bản từng starter — chỉ đổi phiên bản của parent, và đọc hướng dẫn migration chính thức khi lên một phiên bản lớn.</div>`],
-      [8, 'Jakarta EE và Spring: đặc tả và framework',
+      [8, ['Jakarta EE and Spring: a specification and a framework', 'Jakarta EE và Spring: đặc tả và framework'],
         `<p class="y-chinh">🎯 Jakarta EE is a set of <em>specifications</em> (rules many vendors implement); Spring is one <em>framework</em> (one concrete library) — and Spring is built on top of the Jakarta APIs, not instead of them.</p>
 <p>Servlet 6.1, Persistence (JPA) 3.2 and Bean Validation 3.1 — the versions of Jakarta EE 11 — are specifications; Tomcat, Hibernate and Hibernate Validator are implementations. Code written against a specification can move between implementations. Spring Framework 7.0 and Spring Boot 4.1 are a project with one code base on GitHub.</p>
 <p>The jars on the right come from the real apps of this section: Boot 4.1.1 uses <code>tomcat-embed-core</code> 11.0.24 (Servlet 6.1), <code>jakarta.annotation-api</code> 3.0 (where <code>@PostConstruct</code> lives), the JPA API and Hibernate Validator. What Spring adds — the DI container, auto-configuration, Spring MVC — is not in any Jakarta specification.</p>
@@ -275,7 +275,7 @@ T -&gt; T : back to the pool,\\nrequest/response recycled
 <p>Servlet 6.1, Persistence (JPA) 3.2 và Bean Validation 3.1 — các phiên bản thuộc Jakarta EE 11 — là đặc tả; Tomcat, Hibernate và Hibernate Validator là bản cài đặt. Code viết theo đặc tả chuyển được giữa các bản cài đặt. Spring Framework 7.0 và Spring Boot 4.1 là một dự án, một kho mã trên GitHub.</p>
 <p>Các jar bên phải lấy từ app thật của phần này: Boot 4.1.1 dùng <code>tomcat-embed-core</code> 11.0.24 (Servlet 6.1), <code>jakarta.annotation-api</code> 3.0 (nơi có <code>@PostConstruct</code>), API JPA và Hibernate Validator. Những gì Spring thêm — DI container, auto-configuration, Spring MVC — không có trong đặc tả Jakarta nào.</p>
 <p class="meo">🧠 Câu trả lời phỏng vấn: "Spring không thay Jakarta EE; nó dùng Servlet, JPA, Validation của Jakarta và thêm container cùng mô hình lập trình riêng lên trên."</p>`],
-      [9, 'Vấn đề của new: các lớp dính chặt vào nhau',
+      [9, ['The problem with new: classes stuck to each other', 'Vấn đề của new: các lớp dính chặt vào nhau'],
         `<p class="y-chinh">🎯 When each class creates its own dependencies with <code>new</code>, the classes are welded together: changing, sharing or testing one part means editing another.</p>
 <p>The code is the real <code>mvc-thiet-bi</code> app of Lesson 6.A: the servlet holds <code>new DeviceService()</code>, the service holds <code>new DeviceDAO()</code> and <code>new LabDAO()</code>. It works — and it was the right way to learn MVC. But look at what it costs. Switching the DAO from JDBC to JPA, or from SQL Server to PostgreSQL, means editing the service. Testing the paging rule in <code>DeviceService.list()</code> needs a real SQL Server, because nothing can hand the service a fake DAO. Two servlets that both write <code>new DeviceService()</code> get two copies.</p>
 <p class="ghi-chu">📄 <code>mvc-thiet-bi/src/main/java/service/DeviceService.java</code> (excerpt)</p>
@@ -302,7 +302,7 @@ T -&gt; T : back to the pool,\\nrequest/response recycled
 }</code></pre>
 <p><strong>Inversion of Control</strong> (IoC — đảo ngược điều khiển) lật ngược chuyện này: một lớp không tự tạo thứ nó cần mà <em>nhận</em> nó (thường qua constructor), và ai đó khác — một <strong>container</strong> — tạo các đối tượng và nối chúng. Kiểu nhận như vậy gọi là <strong>Dependency Injection</strong> (DI — tiêm phụ thuộc).</p>
 <p class="meo">🧠 Phép thử coupling (mức phụ thuộc): "tôi có kiểm thử được lớp này mà không cần CSDL, không cần Tomcat, không cần mạng không?" Nếu câu trả lời là không vì một chữ <code>new</code> bên trong, DI là cách chữa.</p>`],
-      [10, 'Tự viết một IoC container 40 dòng',
+      [10, ['Writing a 40-line IoC container yourself', 'Tự viết một IoC container 40 dòng'],
         `<p class="y-chinh">🎯 A container in plain Java: find the candidate classes, build each one through its only constructor after building its parameters first, keep one instance of each, refuse when the choice is ambiguous.</p>
 <p>The program below has no Spring on the classpath. <code>getBean(type)</code> first returns an existing singleton; otherwise it picks the one candidate class that implements the type, resolves every constructor parameter by calling itself (so dependencies are built <em>first</em>), calls the constructor and stores the result. Asking for the controller builds the whole graph from the bottom: repository, service, controller.</p>
 <pre class="trich"><code class="language-java">private final List&lt;Class&lt;?&gt;&gt; candidates = new ArrayList&lt;&gt;();       // = what @ComponentScan finds
@@ -445,7 +445,7 @@ ApplicationContext ..&gt; InMemoryDeviceRepository : creates
 @enduml</code></pre></details>
 <p>Phần 3 của output mới là phần thưởng thật: cùng <code>DeviceService</code> ấy, được đưa một repository giả, đếm ra 3 thiết bị — không CSDL, không container.</p>
 <p class="meo">🧠 <code>ApplicationContext</code> thật của Spring còn quét file jar, có thêm phạm vi (scope), proxy, sự kiện và nhiều thứ khác — nhưng lõi ý tưởng là 40 dòng này.</p>`],
-      [11, 'Spring làm đúng việc đó: @Component + constructor',
+      [11, ['Spring does exactly that: @Component + constructor', 'Spring làm đúng việc đó: @Component + constructor'],
         `<p class="y-chinh">🎯 In Spring you only mark the classes (<code>@Repository</code>, <code>@Service</code>, <code>@RestController</code> — all variants of <code>@Component</code>) and give each a constructor; Spring scans, creates and injects.</p>
 <p>A class with exactly one constructor gets it called with the right beans — no <code>@Autowired</code> needed. The fields are <code>final</code>, so an object can never exist half-built. The app <code>ioc-thiet-bi</code> prints, from inside the constructors and a <code>CommandLineRunner</code>, what Spring did at startup; look at the order: repository first (its <code>@PostConstruct</code> ran), then the service that needs it.</p>
 <p class="ghi-chu">📄 <code>ioc-thiet-bi/src/main/java/com/example/ioc/DeviceService.java</code></p>
@@ -606,7 +606,7 @@ Content-Length: 151
   "quantity" : 20
 } ]</code></pre>
 <div class="pitfall">Lỗi hay gặp: tiêm vào field (<code>@Autowired private DeviceService service;</code>). Nó chạy được, nhưng field không thể là <code>final</code>, lớp có thể bị tạo ra mà thiếu phụ thuộc, và unit test phải dùng reflection. Hãy dùng constructor injection — tài liệu Spring chính thức khuyên dùng cách này cho phụ thuộc bắt buộc.</div>`],
-      [12, 'Vòng đời bean ↔ vòng đời servlet',
+      [12, ['The bean lifecycle ↔ the servlet lifecycle', 'Vòng đời bean ↔ vòng đời servlet'],
         `<p class="y-chinh">🎯 A singleton bean lives like a servlet: created once, initialised once (<code>@PostConstruct</code> ≈ <code>init()</code>), used by many threads, destroyed once when the context closes (<code>@PreDestroy</code> ≈ <code>destroy()</code>).</p>
 <p>The table lines up the two life cycles you know from <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-slide-prj1-2">2.A</a>. <code>@PostConstruct</code> runs after the constructor <em>and</em> after injection — the place for work that needs the dependencies (loading a cache). <code>@PreDestroy</code> runs when the application shuts down normally.</p>
 <p class="ghi-chu">📄 <code>ioc-thiet-bi/src/main/java/com/example/ioc/InMemoryDeviceRepository.java</code></p>
@@ -681,7 +681,7 @@ public class InMemoryDeviceRepository implements DeviceRepository {
 <div class="out log">&nbsp;INFO --- [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: Commencing graceful shutdown. Waiting for active requests to complete<br>
 &nbsp;INFO --- [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: Graceful shutdown complete</div>
 <p class="meo">🧠 <code>kill -9</code> (hay rút điện) bỏ qua hết những thứ này: không <code>@PreDestroy</code>, không chờ êm. Đừng bao giờ đặt việc "bắt buộc phải xảy ra" vào <code>@PreDestroy</code> — hãy lưu từ trước.</p>`],
-      [13, 'Khi DI hỏng: đọc báo lỗi lúc khởi động',
+      [13, ['When DI fails: reading the error at startup', 'Khi DI hỏng: đọc báo lỗi lúc khởi động'],
         `<p class="y-chinh">🎯 Wiring errors stop the application at startup with an "APPLICATION FAILED TO START" report; read its Description (who needs what, what was found) and its Action (how to fix).</p>
 <p>Two real failures. In <code>di-loi</code> two classes implement <code>DeviceRepository</code> and the service's constructor asks for one — Spring will not guess:</p>
 <p class="ghi-chu">📄 <code>di-loi/src/main/java/com/example/diloi/DeviceService.java</code></p>
@@ -862,7 +862,7 @@ const L_cs1_2 = {
 </table>`),
     walkHead('cs1', 14, 25),
     walk('cs1', [
-      [14, 'Spring Boot = ba thứ ghép lại',
+      [14, ['Spring Boot = three things put together', 'Spring Boot = ba thứ ghép lại'],
         `<p class="y-chinh">🎯 Spring Boot = <strong>starters</strong> (curated dependency sets) + <strong>auto-configuration</strong> (conditional default beans) + an <strong>embedded server</strong> started from <code>main()</code> — all on top of the ordinary Spring Framework.</p>
 <p>A starter is one Maven dependency that brings a tested set of libraries whose versions fit together. Auto-configuration is a few hundred <code>@Configuration</code> classes — in Boot 4 shipped inside the module of each technology (<code>spring-boot-webmvc</code>, <code>spring-boot-jdbc</code>…), each guarded by conditions such as "if this class is on the classpath and you have not defined that bean yourself". The embedded server means Tomcat is a library inside your jar: <code>java -jar app.jar</code> starts it, no installed Tomcat, no WAR deployment.</p>
 <p>"Convention over configuration": sensible defaults first, and you override them with <code>application.yml</code> or with your own bean — your bean always wins over the auto-configured one (slide 16).</p>
@@ -871,7 +871,7 @@ const L_cs1_2 = {
 <p>Starter là một dependency Maven mang về một bộ thư viện đã được kiểm, phiên bản khớp nhau. Auto-configuration là vài trăm lớp <code>@Configuration</code> — ở Boot 4 đóng gói ngay trong module của từng công nghệ (<code>spring-boot-webmvc</code>, <code>spring-boot-jdbc</code>…), mỗi lớp có điều kiện canh như "nếu lớp này có trên classpath và bạn chưa tự khai bean kia". Server nhúng nghĩa là Tomcat là một thư viện nằm trong jar của bạn: <code>java -jar app.jar</code> khởi động nó, không cài Tomcat, không deploy WAR.</p>
 <p>"Convention over configuration" (quy ước hơn cấu hình): có mặc định hợp lý trước, bạn đè lên bằng <code>application.yml</code> hoặc bằng bean của chính bạn — bean của bạn luôn thắng bean tự cấu hình (slide 16).</p>
 <p class="meo">🧠 Trả lời phỏng vấn "Spring khác Spring Boot": Spring là framework (DI container, MVC, truy cập dữ liệu); Spring Boot là phần dựng sẵn có chủ kiến bao quanh nó — starter, auto-configuration, server nhúng, tính năng vận hành. Bạn vẫn viết code Spring.</p>`],
-      [15, 'Starter: một dòng trong pom, 34 jar',
+      [15, ['A starter: one line in the pom, 34 jars', 'Starter: một dòng trong pom, 34 jar'],
         `<p class="y-chinh">🎯 <code>spring-boot-starter-parent</code> pins every version, and one starter (<code>spring-boot-starter-webmvc</code>) pulls in thirty-four jars — Spring MVC, Jackson, logging, YAML, Tomcat itself and the Boot modules that configure them.</p>
 <p>The <code>&lt;parent&gt;</code> carries a bill of materials (BOM): a list of compatible versions for hundreds of libraries, so your dependencies have no <code>&lt;version&gt;</code>. The real pom of the first app:</p>
 <p class="ghi-chu">📄 <code>hello/pom.xml</code></p>
@@ -1026,7 +1026,7 @@ BOOT-INF/lib/tomcat-embed-websocket-11.0.24.jar</div>
 <p>Tìm <code>tomcat-embed-core-11.0.24.jar</code>: đó <em>chính là</em> Tomcat của phần 1 (mới hơn một phiên bản lớn), dưới dạng thư viện. <code>snakeyaml</code> có mặt để Boot đọc được <code>application.yml</code>; <code>spring-webmvc</code> chứa DispatcherServlet (CS.2); chín jar <code>spring-boot-*-4.1.1.jar</code> là chính Boot, chia theo công nghệ — <code>spring-boot-tomcat</code> khởi động Tomcat, <code>spring-boot-webmvc</code> cấu hình Spring MVC, <code>spring-boot-jackson</code> cấu hình JSON.</p>
 <div class="pitfall">Bẫy đồ án: thêm một thư viện có ghi <code>&lt;version&gt;</code> rõ ràng trong khi BOM đã quản lý nó (ví dụ một bản Jackson hay Hibernate khác) sẽ đè lên phiên bản đã kiểm và gây <code>NoSuchMethodError</code> lúc chạy. Để parent chọn; chỉ đè khi bạn biết rõ vì sao.</div>
 <div class="callout">🕰 <strong>Nếu dự án hay tài liệu bạn gặp dùng Spring Boot 3.x</strong> (nhiều video, sách và repo cũ vẫn vậy): ý tưởng của deck này y nguyên, chỉ một số tên khác. Starter web ở đó là <code>spring-boot-starter-web</code> (ở 4.x nó vẫn chạy nhưng đã deprecated — bị khuyên bỏ — để thay bằng <code>spring-boot-starter-webmvc</code>). JSON là Jackson 2 trong gói <code>com.fasterxml.jackson.*</code>; Boot 4 dùng Jackson 3 trong gói <code>tools.jackson.*</code> (chỉ các annotation như <code>@JsonProperty</code> giữ gói cũ <code>com.fasterxml.jackson.annotation</code>). Mọi auto-configuration nằm chung một jar <code>spring-boot-autoconfigure</code>; Boot 4 tách thành mỗi công nghệ một module (<code>spring-boot-webmvc</code>, <code>spring-boot-tomcat</code>, <code>spring-boot-jackson</code>…) — đo được: cùng app hello có 30 jar ở 3.5.16 và 34 jar ở 4.1.1. Server nhúng là Tomcat 10.1 / Servlet 6.0 thay vì Tomcat 11.0 / Servlet 6.1, và test dùng <code>@MockBean</code> ở chỗ Boot 4 dùng <code>@MockitoBean</code> (CS.6).</div>`],
-      [16, 'Auto-configuration là các @Conditional',
+      [16, ['Auto-configuration is a set of @Conditional classes', 'Auto-configuration là các @Conditional'],
         `<p class="y-chinh">🎯 Each auto-configuration class is guarded by conditions — <code>@ConditionalOnClass</code>, <code>@ConditionalOnMissingBean</code>, <code>@ConditionalOnProperty</code>, <code>@ConditionalOnWebApplication</code> — and creates its beans only when they all hold.</p>
 <p>The code on the slide is the shape of <code>DispatcherServletAutoConfiguration</code>, simplified: it applies only if Spring MVC is on the classpath and the app is a servlet web app, and its bean method backs off if you already defined a <code>DispatcherServlet</code>. That last rule is what "your bean wins" means.</p>
 <p>The decisions are recorded in a <code>ConditionEvaluationReport</code>, which code can read. The app <code>dieu-kien</code> prints the outcome for five auto-configurations from a <code>CommandLineRunner</code>:</p>
@@ -1075,7 +1075,7 @@ CommandLineRunner report(ConfigurableApplicationContext ctx) {
 }</code></pre>
 <p>Output thật: MVC và Jackson khớp vì starter web mang chúng về. DataSource, Thymeleaf và Security thậm chí không có trong báo cáo: ở Boot 4 mỗi auto-configuration nằm trong module của công nghệ đó (<code>spring-boot-jdbc</code>, <code>spring-boot-thymeleaf</code>, <code>spring-boot-security</code>), và module không có trên classpath thì chẳng còn gì để xét. Bài tập 6 thêm starter Thymeleaf và dấu <code>?</code> thành ✔. (Đo trên Boot 3.5.16 trước khi phần này chuyển sang 4.1: ba dòng đó là ✘ "@ConditionalOnClass did not find required class …", vì mọi auto-configuration nằm chung một jar và luôn được xét.)</p>
 <p class="meo">🧠 Auto-configuration không đọc được ý bạn — nó đọc <em>classpath</em> và <em>property</em> của bạn. Một dependency thêm "cho chắc" có thể bật cả một tính năng.</p>`],
-      [17, '--debug: báo cáo điều kiện và lỗi do auto-config',
+      [17, ['--debug: the conditions report, and errors from auto-config', '--debug: báo cáo điều kiện và lỗi do auto-config'],
         `<p class="y-chinh">🎯 Start any Boot app with <code>--debug</code> to print the CONDITIONS EVALUATION REPORT; and learn to recognise the most common auto-configuration failure: a starter that needs configuration you have not given.</p>
 <p>The same <code>dieu-kien</code> app started with <code>--debug</code>; the report has hundreds of lines, filtered here to a few real ones. "Positive matches" lists auto-configurations applied and why; "Negative matches" lists the rest with the condition that failed — here a part of Spring MVC's configuration that stays off until you set <code>spring.mvc.problemdetails.enabled</code> (CS.2 slide 21):</p>
 <p class="ghi-chu">▶️ <code>java -jar dieu-kien.jar</code> — the console while the app starts (the runner drops the time/PID columns):</p>
@@ -1232,7 +1232,7 @@ Consider the following:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;If you want an embedded database (H2, HSQL or Derby), please put it on the classpath.<br>
 &nbsp;&nbsp;&nbsp;&nbsp;If you have database settings to be loaded from a particular profile you may need to activate it (no profiles are currently active).</div>
 <div class="pitfall">Bẫy đồ án: trên start.spring.io sinh viên tích hết các ô hay hay (JPA, Security, Mail…) ngay ngày đầu. Mỗi starter bật auto-configuration đòi cấu hình — URL CSDL, máy chủ mail — hoặc đổi hành vi (Security khoá mọi URL sau một trang đăng nhập). Dùng tới đâu thêm starter tới đó.</div>`],
-      [18, 'Tomcat nhúng: chuyện gì xảy ra trong main()',
+      [18, ['Embedded Tomcat: what happens in main()', 'Tomcat nhúng: chuyện gì xảy ra trong main()'],
         `<p class="y-chinh">🎯 <code>SpringApplication.run()</code> reads the configuration, scans and evaluates conditions, creates an embedded Tomcat, starts the servlet context, creates the beans, opens the port, logs "Started", runs the runners — and DispatcherServlet itself initialises on the first request.</p>
 <p>The startup log of <code>hello</code> with every framework line shown (the runner only removed the time and PID columns):</p>
 <p class="ghi-chu">▶️ <code>java -jar hello.jar</code> — the console while the app starts (the runner drops the time/PID columns):</p>
@@ -1357,7 +1357,7 @@ Content-Length: 66
 &nbsp;INFO --- [nio-8080-exec-#] o.s.web.servlet.DispatcherServlet &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: Initializing Servlet 'dispatcherServlet'<br>
 &nbsp;INFO --- [nio-8080-exec-#] o.s.web.servlet.DispatcherServlet &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: Completed initialization in … ms<br>
 &nbsp;INFO --- [nio-8080-exec-#] com.example.hello.HelloController &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: hello name=Cuong thread=http-nio-8080-exec-#</div>`],
-      [19, 'Vẫn là Tomcat (11.0), vẫn là Servlet (6.1)',
+      [19, ['Still Tomcat (11.0), still Servlet (6.1)', 'Vẫn là Tomcat (11.0), vẫn là Servlet (6.1)'],
         `<p class="y-chinh">🎯 The embedded server is the same Tomcat — version 11.0 implementing Servlet 6.1, one step above the 10.1 / Servlet 6.0 of PRJ301; what changes is that there is one context at "/" and one servlet — DispatcherServlet mapped to "/" — in front of all your controllers.</p>
 <p>Asked from a controller with the same calls a PRJ301 servlet would use: <code>getServerInfo()</code> answers <code>Apache Tomcat/11.0.24</code>, the Servlet API is 6.1 (every Servlet 6.0 call you used in PRJ301 is still there). The second endpoint reads the registration of DispatcherServlet: its URL mapping is <code>"/"</code>, the context path is empty, and the servlet path is the whole URL — exactly what the default-servlet mapping <code>/</code> gives in Chapter 2.</p>
 <p class="ghi-chu">📄 <code>tomcat-nhung/src/main/java/com/example/tomcatnhung/InsideController.java</code></p>
@@ -1498,7 +1498,7 @@ Content-Length: 178
 }</code></pre>
 <p>Vậy mọi điều PRJ301 dạy về request, cookie, session và filter vẫn đúng y nguyên trong app Boot; Spring đứng sau một servlet duy nhất. Context path đổi được bằng <code>server.servlet.context-path</code> (bài tập 2).</p>
 <p class="meo">🧠 Khi app Boot chạy sai ở tầng HTTP (sai status, thiếu cookie), gỡ lỗi bằng đúng công cụ của PRJ301: request và response thô, mã session, thứ tự filter.</p>`],
-      [20, 'App Boot đầu tiên: so với servlet PRJ301',
+      [20, ['The first Boot app, compared with a PRJ301 servlet', 'App Boot đầu tiên: so với servlet PRJ301'],
         `<p class="y-chinh">🎯 The HelloServlet of PRJ301 slide 8 becomes a <code>@RestController</code> method: no <code>doGet</code>, no <code>getParameter</code>, no <code>getWriter</code> — Spring maps the URL, binds the parameter and writes the JSON.</p>
 <p>The PRJ301 servlet, run on Tomcat 10.1 in Chapter 2:</p>
 <p class="ghi-chu">📄 <code>xin-chao/src/main/java/demo/HelloServlet.java</code> (excerpt)</p>
@@ -1659,7 +1659,7 @@ Content-Type: application/json
   "path" : "/hello"
 }</code></pre>
 <div class="pitfall">Đo được khi dựng app này: trả về <code>Map.of("message", …, "framework", …)</code> cho ra thứ tự khoá JSON khác nhau giữa các lần chạy — <code>Map.of</code> không có thứ tự cố định. Hãy trả về <code>record</code> — Jackson 3 ghi các thành phần của nó theo thứ tự khai báo (đo được), còn một lớp thường có getter thì được ghi theo thứ tự <em>bảng chữ cái</em> (mặc định của Jackson 3: <code>SORT_PROPERTIES_ALPHABETICALLY</code> = true; Jackson 2: false). Test và front-end so sánh chuỗi JSON sẽ cảm ơn bạn.</div>`],
-      [21, 'Cấu trúc project Spring Boot (Maven)',
+      [21, ['The structure of a Spring Boot project (Maven)', 'Cấu trúc project Spring Boot (Maven)'],
         `<p class="y-chinh">🎯 A Boot project is a plain Maven project: <code>pom.xml</code>, Java under <code>src/main/java</code> with the <code>@SpringBootApplication</code> class in the root package, and <code>application.yml</code>, <code>templates/</code>, <code>static/</code> under <code>src/main/resources</code>.</p>
 <p>Compared with a NetBeans web application from PRJ301: there is no <code>src/main/webapp/WEB-INF/web.xml</code> (configuration is code plus YAML), no jars copied into <code>WEB-INF/lib</code> (the pom declares them, Maven downloads them), no JSPs (Thymeleaf templates live in <code>src/main/resources/templates</code>), and the build produces a runnable jar instead of a WAR.</p>
 <p class="ghi-chu">📄 <code>hello/src/main/java/com/example/hello/HelloApplication.java</code></p>
@@ -1692,7 +1692,7 @@ public class HelloApplication {
 }</code></pre>
 <p><code>@SpringBootApplication</code> là ba annotation gộp một: <code>@Configuration</code>, <code>@EnableAutoConfiguration</code> và <code>@ComponentScan</code> — và việc quét bắt đầu từ <em>package của chính lớp này</em>. Mọi lớp trong <code>com.example.hello</code> hoặc package con đều được tìm thấy; lớp ở <code>com.example.other</code> thì không.</p>
 <div class="pitfall">Bẫy đồ án: đặt lớp main trong package con (<code>vn.labflow.app</code>) còn controller ở <code>vn.labflow.web</code> — controller không bao giờ được quét và mọi URL trả 404 mà lúc khởi động chẳng có lỗi nào. Giữ lớp main ở package trên cùng.</div>`],
-      [22, 'application.yml và thứ tự ưu tiên cấu hình',
+      [22, ['application.yml and the order of configuration precedence', 'application.yml và thứ tự ưu tiên cấu hình'],
         `<p class="y-chinh">🎯 Configuration comes from layered sources; when the same key exists in several, the higher layer wins — measured here: <code>application.yml</code> &lt; <code>application-dev.yml</code> (active profile) &lt; an OS environment variable.</p>
 <p>The app <code>cau-hinh</code> binds <code>app.lab.*</code> to a typed, immutable record with <code>@ConfigurationProperties</code> — no <code>getProperty("…")</code> strings scattered in the code, and <code>2h</code> becomes a <code>Duration</code>. It runs with profile <code>dev</code> and the environment variable <code>APP_LAB_NAME</code> set:</p>
 <p class="ghi-chu">📄 <code>cau-hinh/src/main/resources/application.yml</code></p>
@@ -1833,7 +1833,7 @@ Content-Length: 380
   "app.lab.booking-window" : "2h  ← Config resource 'class path resource [application.yml]' via location 'optional:classpath:/'"
 }</code></pre>
 <p>Tài liệu Spring Boot liệt kê mười lăm nguồn theo thứ tự; những nguồn bạn sẽ dùng, từ thấp lên cao: file đóng gói trong jar, file theo profile, biến môi trường, system property của Java, tham số dòng lệnh. Tên biến môi trường là tên property viết hoa, đổi dấu chấm thành gạch dưới, bỏ dấu gạch ngang: <code>app.lab.name</code> → <code>APP_LAB_NAME</code>, <code>spring.datasource.url</code> → <code>SPRING_DATASOURCE_URL</code> — chính là cách runner của trang này trỏ mỗi app vào CSDL thử của nó mà không đụng tới <code>application.yml</code>.</p>`],
-      [23, 'Profile: cùng code, cấu hình dev và prod khác nhau',
+      [23, ['Profiles: the same code, different dev and prod configuration', 'Profile: cùng code, cấu hình dev và prod khác nhau'],
         `<p class="y-chinh">🎯 A profile is a named switch: <code>application-{profile}.yml</code> is loaded only when that profile is active, and <code>@Profile("…")</code> turns whole beans on or off — so one build runs differently on your laptop and on the server.</p>
 <p>The startup line of <code>cau-hinh</code> confirms which profile is active; with none, Boot says "No active profile set, falling back to 1 default profile: "default"" (the hello app above).</p>
 <p class="ghi-chu">▶️ <code>java -jar cau-hinh.jar</code> — the console while the app starts (the runner drops the time/PID columns):</p>
@@ -1848,7 +1848,7 @@ Content-Length: 380
 <p>Bài tập 5 (trong bài bài tập) đi thêm một bước: một interface <code>Notifier</code>, một cài đặt in ra console đánh dấu <code>@Profile("dev")</code> và một cài đặt gửi SMTP đánh dấu <code>@Profile("prod")</code>; khởi động với profile <code>prod</code> thì controller nhận <code>MailNotifier</code>. Bật profile bằng <code>SPRING_PROFILES_ACTIVE=prod</code> (biến môi trường — cách Docker và VPS dùng) hoặc <code>--spring.profiles.active=prod</code>.</p>
 <div class="pitfall">Bẫy bảo mật gặp trong rất nhiều repo sinh viên: mật khẩu CSDL, khoá bí mật JWT hay API key gõ thẳng vào <code>application.yml</code> rồi đẩy lên GitHub. Viết <code>password: &#36;{DB_PASSWORD}</code> và đặt biến trên máy (CS.6 chỉ file <code>.env</code> trên VPS). Bí mật nào đã từng bị đẩy lên thì phải đổi — xoá commit là không đủ.</div>
 <div class="callout">🧭 <strong>LabFlow</strong>: profile <code>dev</code> = PostgreSQL ở máy bạn, có log SQL; <code>prod</code> = CSDL trên VPS, log gọn, mọi bí mật lấy từ biến môi trường.</div>`],
-      [24, 'Jar chạy được: build, chạy, dừng',
+      [24, ['A runnable jar: build, run, stop', 'Jar chạy được: build, chạy, dừng'],
         `<p class="y-chinh">🎯 <code>mvn package</code> builds one executable jar (about 20 MB for the hello app, Tomcat included) that runs with <code>java -jar</code> and stops gracefully on Ctrl+C or <code>docker stop</code>.</p>
 <p>The commands on the slide are the ones this site's runner executes for every app (inside a Maven + JDK 17 container). Compared with a WAR: the WAR has no server inside and is copied into an installed Tomcat's <code>webapps/</code>, many WARs can share one Tomcat; the Boot jar carries its own Tomcat, one app per process — the shape Docker and cloud platforms expect (one image = one process).</p>
 <p>JSP is the casualty. The Spring Boot reference says it plainly: "JSPs are not supported when using an executable jar" and "If possible, JSPs should be avoided". That is why CS.2 rebuilds the PRJ301 views with Thymeleaf. Boot can still build a WAR if you must deploy into an existing Tomcat — not needed for LabFlow.</p>
@@ -1857,7 +1857,7 @@ Content-Length: 380
 <p>Các lệnh trên slide là đúng những lệnh runner của trang này chạy cho mọi app (trong một container Maven + JDK 17). So với WAR: WAR không có server bên trong và được chép vào thư mục <code>webapps/</code> của một Tomcat đã cài, nhiều WAR dùng chung một Tomcat; jar Boot mang theo Tomcat của riêng nó, mỗi app một tiến trình — đúng hình dạng Docker và các nền tảng cloud mong đợi (một image = một tiến trình).</p>
 <p>JSP là thứ bị hy sinh. Tài liệu Spring Boot nói thẳng: "JSPs are not supported when using an executable jar" (JSP không được hỗ trợ khi dùng jar chạy được) và "If possible, JSPs should be avoided" (nếu được, hãy tránh JSP). Đó là lý do CS.2 dựng lại các view PRJ301 bằng Thymeleaf. Boot vẫn build được WAR nếu buộc phải deploy vào một Tomcat có sẵn — LabFlow không cần.</p>
 <p class="meo">🧠 <code>-DskipTests</code> chỉ để build nhanh ở máy; CI của bạn phải chạy test (CS.6).</p>`],
-      [25, 'Tóm tắt: PRJ301 ↔ Spring Boot',
+      [25, ['Summary: PRJ301 ↔ Spring Boot', 'Tóm tắt: PRJ301 ↔ Spring Boot'],
         `<p class="y-chinh">🎯 Six pairs to remember, each one a PRJ301 habit and its Spring Boot replacement — plus two interview answers and the first LabFlow decisions.</p>
 <p>Installed Tomcat + WAR → embedded Tomcat + <code>java -jar</code>. <code>new</code> inside classes → constructor injection of singleton beans. <code>init()</code>/<code>destroy()</code> → <code>@PostConstruct</code>/<code>@PreDestroy</code>. <code>web.xml</code>, <code>server.xml</code>, <code>context-param</code> → <code>application.yml</code>, profiles and environment variables. Jars copied into <code>WEB-INF/lib</code> → starters with versions pinned by the parent's BOM. One servlet per URL → one DispatcherServlet in front of controllers (next deck).</p>
 <p>Before moving on, do the exercise lesson: port HelloServlet yourself, move <code>server.xml</code> settings to YAML, fix the two-bean error, make a configuration value fail fast, switch a bean with a profile, and watch a starter flip a condition.</p>
@@ -2886,7 +2886,7 @@ const L_cs2_1 = {
 <p>Phụ đề liệt kê những gì cuộc chuyển cần: Thymeleaf thay JSP (jar Boot không chạy JSP), một API REST/JSON bên cạnh các trang HTML, Bean Validation thay chuỗi <code>if</code> tự viết, Post/Redirect/Get kèm thông báo flash, và một chỗ duy nhất biến ngoại lệ thành response lỗi theo chuẩn (<code>ProblemDetail</code>).</p>
 <p>Mở bài 6.A ở một tab khác: gần như slide nào cũng có một dòng PRJ301 và dòng Spring thay nó.</p>
 <p class="meo">🧠 Câu cần nhớ: <em>DispatcherServlet là front controller bạn đã viết ở Chương 6, với bảng định tuyến được thay bằng annotation</em>.</p>`],
-      [2, 'Từ front controller tự viết tới DispatcherServlet',
+      [2, ['From a hand-written front controller to DispatcherServlet', 'Từ front controller tự viết tới DispatcherServlet'],
         `<p class="y-chinh">🎯 The PRJ301 front controller had a routing <code>Map</code>, a <code>service()</code> that looked up "METHOD /path" and answered 404/405 by hand; in Spring MVC each route is one annotated method and DispatcherServlet does the rest.</p>
 <p>The left side is the real servlet of lesson 6.A, run on Tomcat:</p>
 <p class="ghi-chu">📄 <code>mvc-thiet-bi/src/main/java/controller/DeviceController.java</code> (excerpt)</p>
@@ -3267,7 +3267,7 @@ Content-Type: text/html;charset=UTF-8
 … (9 more lines / còn 9 dòng)</code></pre>
 <p>Những thứ biến mất: cái map, phép tra, <code>getPathInfo()</code>, việc dựng header <code>Allow</code>, khối <code>try/catch</code> bọc <code>SQLException</code>, và <code>forward()</code>. DispatcherServlet làm hết — slide 4 chỉ ra làm thế nào.</p>
 <p class="meo">🧠 Tự viết front controller trước là đúng thứ tự: giờ bạn biết chính xác các annotation đang giấu những gì.</p>`],
-      [3, 'DispatcherServlet: front controller do Spring viết',
+      [3, ['DispatcherServlet: the front controller written by Spring', 'DispatcherServlet: front controller do Spring viết'],
         `<p class="y-chinh">🎯 Every request goes Tomcat → filters → DispatcherServlet (one HttpServlet mapped to "/") → your controller; the table maps each front-controller idea of Chapter 6 to its Spring MVC form.</p>
 <p>CS.1 measured the registration: DispatcherServlet is a real servlet, its URL mapping is <code>"/"</code>, created by Spring Boot's auto-configuration and initialised on the first request. Because it is "just" a servlet, everything Chapters 2–8 taught about requests, filters, sessions and cookies still holds; Spring lives behind it.</p>
 <p>Read the table row by row: one servlet for all URLs; a routing table becomes <code>@GetMapping</code>/<code>@PostMapping</code>; <code>getParameter</code> + parsing becomes a typed <code>@RequestParam</code>; choosing a view becomes returning a <em>view name</em>; the second, JSON "view" (<code>list-json.jsp</code>) becomes a <code>@RestController</code> serialised by Jackson.</p>
@@ -3344,7 +3344,7 @@ P7 --&gt; B7
 P8 --&gt; B8
 @enduml</code></pre></details>
 <p class="meo">🧠 Tên mẫu thiết kế không đổi: vẫn là mẫu <em>Front Controller</em> của Chương 6 — Spring chỉ viết sẵn cái controller đó.</p>`],
-      [4, 'Luồng xử lý một request trong Spring MVC',
+      [4, ['How Spring MVC handles a request', 'Luồng xử lý một request trong Spring MVC'],
         `<p class="y-chinh">🎯 Inside DispatcherServlet: HandlerMapping finds the controller method, interceptors may stop the request, a HandlerAdapter binds the arguments and calls the method, then a ViewResolver renders a view name — or an HttpMessageConverter writes the returned object as JSON.</p>
 <p>① <strong>HandlerMapping</strong> (mainly <code>RequestMappingHandlerMapping</code>) matches URL + HTTP method against every <code>@RequestMapping</code> and returns the method plus the interceptors that apply. ② each interceptor's <code>preHandle</code> runs; returning <code>false</code> ends the request. ③ the <strong>HandlerAdapter</strong> (<code>RequestMappingHandlerAdapter</code>) turns the request into method arguments — the binding of slide 11 — and calls ④ your method. ⑤ a returned <code>String</code> is a view name for the <strong>ViewResolver</strong>; ⑥ with <code>@ResponseBody</code> (implied by <code>@RestController</code>) an <strong>HttpMessageConverter</strong> such as Jackson writes the object to the body.</p>
 <p>If anything throws, a chain of <code>HandlerExceptionResolver</code>s takes over — <code>@ExceptionHandler</code>, <code>@ControllerAdvice</code>, <code>@ResponseStatus</code> (slides 16–21).</p>
@@ -3353,7 +3353,7 @@ P8 --&gt; B8
 <p>① <strong>HandlerMapping</strong> (chủ yếu là <code>RequestMappingHandlerMapping</code>) so URL + method HTTP với mọi <code>@RequestMapping</code> và trả về phương thức cùng các interceptor áp dụng. ② <code>preHandle</code> của từng interceptor chạy; trả <code>false</code> là kết thúc request. ③ <strong>HandlerAdapter</strong> (<code>RequestMappingHandlerAdapter</code>) biến request thành các tham số của phương thức — chuyện binding ở slide 11 — rồi gọi ④ phương thức của bạn. ⑤ giá trị trả về kiểu <code>String</code> là tên view cho <strong>ViewResolver</strong>; ⑥ với <code>@ResponseBody</code> (có sẵn trong <code>@RestController</code>) một <strong>HttpMessageConverter</strong> như Jackson ghi đối tượng vào body.</p>
 <p>Có gì ném ngoại lệ thì một chuỗi <code>HandlerExceptionResolver</code> tiếp quản — <code>@ExceptionHandler</code>, <code>@ControllerAdvice</code>, <code>@ResponseStatus</code> (slide 16–21).</p>
 <p class="meo">🧠 Mỗi ô đánh số là một interface có bean do Boot cấu hình đứng sau. Bạn hiếm khi đụng vào, nhưng biết tên chúng thì đọc được stack trace và log debug.</p>`],
-      [5, 'Các bean chiến lược thật trong app',
+      [5, ['The strategy beans really present in the app', 'Các bean chiến lược thật trong app'],
         `<p class="y-chinh">🎯 The strategies are ordinary beans in the context — the app <code>mvc-ben-trong</code> lists them by type: 4 HandlerAdapters, 6 HandlerMappings, 5 ViewResolvers, 2 exception resolvers.</p>
 <p>The endpoint asks the <code>ApplicationContext</code> for every bean of each strategy type and prints the class names, sorted. The real answer of Spring Boot 4.1.1 with the web and Thymeleaf starters:</p>
 <p class="ghi-chu">📄 <code>mvc-ben-trong/src/main/java/com/example/mvcbentrong/HelloController.java</code> (excerpt)</p>
@@ -3428,7 +3428,7 @@ DEBUG --- [nio-8080-exec-#] o.s.web.servlet.DispatcherServlet &nbsp;&nbsp;&nbsp;
 <p>Nhận ra vài cái: <code>RequestMappingHandlerMapping</code> đọc các <code>@RequestMapping</code> của bạn; <code>SimpleUrlHandlerMapping</code> phục vụ file tĩnh; <code>WelcomePageHandlerMapping</code> là trang chào ở bài tập 6 CS.1; <code>ThymeleafViewResolver</code> chỉ tồn tại vì có starter Thymeleaf (một điều kiện auto-configuration); <code>DefaultErrorAttributes</code> dựng body lỗi <code>{timestamp, status, error, path}</code>.</p>
 <p>Log cũng cho thấy hai tầng cùng làm việc: console in dòng <code>Filter</code> trước dòng "GET …" của DispatcherServlet và sau dòng "Completed 200 OK".</p>
 <p class="meo">🧠 "Một interface + nhiều cài đặt được chọn lúc chạy" là mẫu Strategy — Spring MVC dựng từ nó.</p>`],
-      [6, 'Thứ tự thật: Filter, Interceptor, Controller, View',
+      [6, ['The real order: Filter, Interceptor, Controller, View', 'Thứ tự thật: Filter, Interceptor, Controller, View'],
         `<p class="y-chinh">🎯 Measured order for one HTML request: Filter before → DispatcherServlet → interceptor <code>preHandle</code> → controller → <code>postHandle</code> → view renders → <code>afterCompletion</code> → Filter after.</p>
 <p>The app has a servlet <code>Filter</code> (a <code>@Component</code>, so Spring Boot registers it for <code>/*</code> — no <code>web.xml</code>), a Spring MVC <code>HandlerInterceptor</code> registered in a <code>WebMvcConfigurer</code>, and DispatcherServlet's DEBUG logging switched on in <code>application.yml</code>. Each prints a numbered line:</p>
 <p class="ghi-chu">📄 <code>mvc-ben-trong/src/main/java/com/example/mvcbentrong/LogFilter.java</code> (excerpt)</p>
@@ -3703,7 +3703,7 @@ F --&gt; T
 @enduml</code></pre></details>
 <p>Dòng 5 là chính view (trang in "5. View"). Với endpoint JSON ở slide 5, <code>postHandle</code> thấy <em>không có</em> view — body đã được Jackson ghi xong.</p>
 <div class="pitfall">Câu phỏng vấn: "Filter hay interceptor?" Filter là Servlet API (Chương 8): chạy cho mọi request, kể cả file tĩnh và lỗi, nhưng không biết gì về controller. Interceptor là của Spring MVC: biết <code>HandlerMethod</code> được chọn và <code>ModelAndView</code>, chỉ chạy cho request mà DispatcherServlet xử lý. Bảo mật, mã hoá ký tự, ghi log lưu lượng thô → filter (Spring Security là một chuỗi filter, CS.4); luật theo từng controller → interceptor.</div>`],
-      [7, 'Không có handler: 404 và lượt "ERROR" dispatch',
+      [7, ['No handler: a 404 and the "ERROR" dispatch', 'Không có handler: 404 và lượt "ERROR" dispatch'],
         `<p class="y-chinh">🎯 When no controller matches, DispatcherServlet tries static resources, answers 404, and Tomcat makes a second "ERROR" dispatch to <code>/error</code>, where Spring Boot's <code>BasicErrorController</code> renders the error.</p>
 <p>The same app, a URL nobody mapped, sent like a browser (<code>Accept: text/html</code>):</p>
 <p class="nhan">📤 Request sent to the Spring Boot app → 📥 the REAL response the app returned (embedded Tomcat)</p>
@@ -3762,7 +3762,7 @@ DEBUG --- [nio-8080-exec-#] o.s.web.servlet.DispatcherServlet &nbsp;&nbsp;&nbsp;
 <p>Đọc log. Handler tìm được cho <code>/khong-co</code> là <code>ResourceHttpRequestHandler</code> — bộ phục vụ file tĩnh — và nó không thấy file nào: "Completed 404 NOT_FOUND". Rồi một lượt thứ hai qua DispatcherServlet, ghi <code>"ERROR" dispatch for GET "/error"</code>: đó là cơ chế trang lỗi của container, đúng cái đứng sau <code>&lt;error-page&gt;</code> trong <code>web.xml</code> (Chương 2). Filter kế thừa <code>OncePerRequestFilter</code> nên chỉ chạy một lần; interceptor thấy cả hai lượt.</p>
 <p><code>BasicErrorController</code> có hai phương thức: <code>errorHtml</code> cho client nhận HTML (ở đây nó chọn view <code>error</code>, rơi về "Whitelabel Error Page" vì app không có <code>templates/error.html</code>), và một phương thức JSON cho mọi client khác — chính cái JSON bạn thấy ở CS.1.</p>
 <p class="meo">🧠 Muốn xem các dòng này trong app của bạn, đặt <code>logging.level.org.springframework.web.servlet.DispatcherServlet: DEBUG</code> — rồi bỏ đi trước khi triển khai.</p>`],
-      [8, 'Chuyển app mvc-thiet-bi sang Spring Boot',
+      [8, ['Moving the mvc-thiet-bi app to Spring Boot', 'Chuyển app mvc-thiet-bi sang Spring Boot'],
         `<p class="y-chinh">🎯 The port, file by file: servlet → <code>@Controller</code>, JSPs → Thymeleaf templates, string form + <code>if</code>s → annotated form + <code>@Valid</code>, hand-made flash → <code>RedirectAttributes</code>, <code>list-json.jsp</code> → <code>@RestController</code>, <code>new DeviceDAO()</code> → injected repositories, <code>setup.sql</code> → <code>schema.sql</code> + <code>data.sql</code>.</p>
 <p>Two parts of the Boot app are only skimmed here because CS.3 is about them: the data layer (two <code>JpaRepository</code> interfaces replace the JDBC DAOs — Spring Data writes the classes) and the database setup. For now, note the configuration that wires PostgreSQL and lets Boot run the SQL scripts at every start (fine for a demo, replaced by Flyway in a real project):</p>
 <p class="ghi-chu">📄 <code>thiet-bi-boot/src/main/resources/application.yml</code> (excerpt)</p>
@@ -3869,7 +3869,7 @@ CREATE TABLE device (
     lab_id    INT          NOT NULL REFERENCES lab(lab_id)
 );</code></pre>
 <div class="callout">🐘 <strong>PostgreSQL và SQL Server</strong>: <code>IDENTITY(1,1)</code> thành <code>GENERATED BY DEFAULT AS IDENTITY</code>; <code>NVARCHAR</code> thành <code>VARCHAR</code> (chữ trong PostgreSQL là UTF-8, không cần tiền tố N trước chuỗi). Runner trỏ app vào CSDL riêng của nó qua <code>SPRING_DATASOURCE_URL</code> (CS.1, slide 22).</div>`],
-      [9, '@Controller trả tên view, Model thay attribute',
+      [9, ['@Controller returns a view name, Model replaces attributes', '@Controller trả tên view, Model thay attribute'],
         `<p class="y-chinh">🎯 A <code>@Controller</code> method fills a <code>Model</code> (the request attributes of PRJ301) and returns a <em>view name</em>; the ViewResolver turns <code>"device/list"</code> into <code>templates/device/list.html</code>.</p>
 <p>The list method of the Boot app next to the PRJ301 one:</p>
 <p class="ghi-chu">📄 <code>mvc-thiet-bi/src/main/java/controller/DeviceController.java</code> (excerpt)</p>
@@ -4138,7 +4138,7 @@ Content-Type: text/html;charset=UTF-8
     &lt;td&gt;&lt;a href="/devices/edit?id=10"&gt;edit&lt;/a&gt;&lt;/td&gt;
 … (25 more lines / còn 25 dòng)</code></pre>
 <p class="meo">🧠 Service giờ trả <code>Page&lt;Device&gt;</code> của Spring Data (nội dung, số trang đếm từ 0, tổng số trang, tổng số phần tử) thay lớp <code>Page</code> tự viết ở 6.A; template cộng 1 vào số trang cho người đọc.</p>`],
-      [10, 'Thymeleaf thay JSP + JSTL',
+      [10, ['Thymeleaf replaces JSP + JSTL', 'Thymeleaf thay JSP + JSTL'],
         `<p class="y-chinh">🎯 Thymeleaf templates are plain HTML files with <code>th:*</code> attributes: <code>th:each</code> ≈ <code>c:forEach</code>, <code>th:text</code> ≈ <code>c:out</code> (escaped), <code>th:if</code> ≈ <code>c:if</code>, <code>@{…}</code> ≈ <code>c:url</code>, <code>th:field</code> binds a form input.</p>
 <p>The table of the list page in both technologies:</p>
 <p class="ghi-chu">📄 <code>mvc-thiet-bi/src/main/webapp/WEB-INF/views/device/list.jsp</code> (excerpt)</p>
@@ -4199,7 +4199,7 @@ Content-Type: text/html;charset=UTF-8
 &lt;/p&gt;</code></pre>
 <p>Sao không giữ JSP? Tài liệu Spring Boot: "JSPs are not supported when using an executable jar" (JSP không được hỗ trợ khi dùng jar chạy được) và "If possible, JSPs should be avoided" (nếu được, hãy tránh JSP). Thymeleaf, FreeMarker, Groovy templates và Mustache đều có auto-configuration của Boot.</p>
 <p class="meo">🧠 Chú thích: <code>&lt;!--/* … */--&gt;</code> bị Thymeleaf gỡ đi (như <code>&lt;%-- --%&gt;</code>); <code>&lt;!-- --&gt;</code> thường thì được gửi tới trình duyệt.</p>`],
-      [11, 'Gắn dữ liệu request vào tham số (binding)',
+      [11, ['Binding request data to parameters', 'Gắn dữ liệu request vào tham số (binding)'],
         `<p class="y-chinh">🎯 Four annotations cover almost every input: <code>@RequestParam</code> (query string or form field), <code>@PathVariable</code> (a piece of the URL), <code>@ModelAttribute</code> (many form fields into one object), <code>@RequestBody</code> (a JSON body) — plus <code>@RequestHeader</code> and the old Servlet objects when you need them.</p>
 <p>The right-hand column of the table was measured in the exercise apps. Wrong type in a path variable or parameter → 400 "Failed to convert 'labId' with value: 'abc'"; a path segment that does not match the variable's regex → no handler → 404; wrong <code>Content-Type</code> for a JSON body → 415. The edit page of the port binds the id from the query string, exactly like the 6.A URL <code>/devices/edit?id=5</code>:</p>
 <p class="nhan">📤 Request sent to the Spring Boot app → 📥 the REAL response the app returned (embedded Tomcat)</p>
@@ -4278,7 +4278,7 @@ Content-Type: text/html;charset=UTF-8
 &lt;/html&gt;</code></pre>
 <p>API JSON thì gắn nó từ đường dẫn (<code>/api/devices/5</code>, <code>@PathVariable int id</code>) — slide 17.</p>
 <div class="pitfall">Bẫy đồ án: <code>@RequestParam String email</code> trên một POST JSON luôn bị thiếu (400) — body JSON chỉ <code>@RequestBody</code> đọc. Ngược lại: form HTML cổ điển gửi <code>application/x-www-form-urlencoded</code>, mà <code>@RequestBody</code> từ chối với 415 (bài tập 1). Chọn annotation theo đúng cách client gửi dữ liệu.</div>`],
-      [12, 'Form + Bean Validation: @Valid và BindingResult',
+      [12, ['Forms + Bean Validation: @Valid and BindingResult', 'Form + Bean Validation: @Valid và BindingResult'],
         `<p class="y-chinh">🎯 Validation rules move from <code>if</code> statements into annotations on the form class; <code>@Valid</code> runs them during binding and puts every error into the <code>BindingResult</code> that must follow the form parameter.</p>
 <p>The PRJ301 service checked each field by hand and returned a map of messages; the Boot form declares the same rules:</p>
 <p class="ghi-chu">📄 <code>mvc-thiet-bi/src/main/java/service/DeviceService.java</code> (excerpt)</p>
@@ -4571,7 +4571,7 @@ const L_cs2_2 = {
 </table>`),
     walkHead('cs2', 13, 24),
     walk('cs2', [
-      [13, 'Luật mà annotation không nói được',
+      [13, ['The rules an annotation cannot express', 'Luật mà annotation không nói được'],
         `<p class="y-chinh">🎯 Annotations check one value at a time; rules that need the database or several objects — "this code already exists", "this lab exists" — belong in the service, which throws a meaningful exception that the controller turns into a field error.</p>
 <p>The service of the port normalises the code to upper case, refuses a duplicate with <code>DuplicateCodeException</code>, and loads the lab with <code>findById</code> (an unknown id throws <code>UnknownLabException</code>). It is <code>@Transactional</code>: the check and the insert happen in one database transaction.</p>
 <p class="ghi-chu">📄 <code>thiet-bi-boot/src/main/java/com/example/thietbi/service/DeviceService.java</code> (excerpt)</p>
@@ -4696,7 +4696,7 @@ Content-Type: text/html;charset=UTF-8
     &lt;option value=""&gt;-- choose --&lt;/option&gt;
 … (9 more lines / còn 9 dòng)</code></pre>
 <p class="meo">🧠 Ràng buộc <code>UNIQUE</code> trên <code>device.code</code> vẫn là tuyến chặn cuối: hai request có thể cùng qua phép kiểm <code>existsByCode</code> trong cùng một khoảnh khắc; chỉ CSDL từ chối được câu insert thứ hai. CS.3 chỉ cách biến lỗi vi phạm ràng buộc đó thành cùng một mã 409.</p>`],
-      [14, 'PRG với flash attribute',
+      [14, ['PRG with a flash attribute', 'PRG với flash attribute'],
         `<p class="y-chinh">🎯 A valid POST saves, puts a message into <code>RedirectAttributes.addFlashAttribute</code> and returns <code>"redirect:/devices"</code>: 302, then the browser GETs the list, which shows the message once.</p>
 <p>The three real requests: the POST answers 302; the next GET shows "Added OSC-02" (the new device is on page 3, now 12 devices); pressing F5 repeats the harmless GET — no message, and above all no second INSERT.</p>
 <p class="nhan">📤 Request sent to the Spring Boot app → 📥 the REAL response the app returned (embedded Tomcat)</p>
@@ -4903,7 +4903,7 @@ C --&gt; B : 200 list, no message — and NO second INSERT
 @enduml</code></pre></details>
 <p>So với 6.A, nơi flash là hai phương thức tự viết (<code>flash</code>, <code>moveFlash</code>) quanh session. <code>FlashMapManager</code> của Spring làm đúng việc đó — cất trước khi redirect, đọc và xoá ở request kế tiếp — gắn với đích của redirect.</p>
 <div class="pitfall">Bẫy FE/PE, ở Spring vẫn đúng: <code>model.addAttribute("msg", …)</code> rồi <code>return "redirect:…"</code> là mất thông báo (model thuộc về request POST). Redirect thì dùng <code>addFlashAttribute</code>, view dựng trong cùng request thì dùng <code>Model</code>.</div>`],
-      [15, 'Bất ngờ đo được: ;jsessionid= trong URL',
+      [15, ['A measured surprise: ;jsessionid= in the URL', 'Bất ngờ đo được: ;jsessionid= trong URL'],
         `<p class="y-chinh">🎯 Measured: the first redirect after the flash attribute created a session carried <code>;jsessionid=…</code> in its <code>Location</code> — Tomcat's URL rewriting; set <code>server.servlet.session.tracking-modes: cookie</code> to forbid it.</p>
 <p>Look again at the <code>create-ok</code> response above: <code>Location: http://localhost:8080/devices;jsessionid=…</code>. Storing the flash created the session <em>in that same request</em>; Tomcat cannot know yet whether the browser accepts cookies, so it sends the cookie <em>and</em> encodes the id into the redirect URL — URL rewriting from Chapter 4. The next responses no longer do it, because the browser has sent the cookie back. Notice also that <code>update-ok</code> and <code>delete-ok</code>, made with an existing session, have a clean <code>Location</code>:</p>
 <p class="nhan">📤 Request sent to the Spring Boot app → 📥 the REAL response the app returned (embedded Tomcat)</p>
@@ -4970,7 +4970,7 @@ lab=Lab+IoT&amp;score=5&amp;comment=Good+kits</code></pre>
 Set-Cookie: JSESSIONID=…; Path=/; HttpOnly
 Location: http://localhost:8080/feedback</code></pre>
 <p class="meo">🧠 Bật dòng này cho mọi app Boot có dùng session. API LabFlow bảo vệ bằng JWT (CS.4) thì không có session nào cả.</p>`],
-      [16, 'Lỗi trong controller HTML: trang lỗi của Boot',
+      [16, ['Errors in an HTML controller: Boot\'s error page', 'Lỗi trong controller HTML: trang lỗi của Boot'],
         `<p class="y-chinh">🎯 In an HTML controller, throw <code>ResponseStatusException(NOT_FOUND, …)</code> and add <code>templates/error/404.html</code>: Spring Boot picks the page by status code — the modern <code>&lt;error-page&gt;</code>; a status without a page gets the "Whitelabel Error Page".</p>
 <p>The edit page of a device that does not exist, and a GET on a POST-only URL — both sent like a browser:</p>
 <p class="nhan">📤 Request sent to the Spring Boot app → 📥 the REAL response the app returned (embedded Tomcat)</p>
@@ -5005,7 +5005,7 @@ Whitelabel Error Page
 This application has no explicit mapping for /error, so you are seeing this as a fallback.
 …
 There was an unexpected error (type=Method Not Allowed, status=405).</code></pre>
-<p>Compare with 6.A, which called <code>resp.sendError(404, "No device with this id")</code> and showed Tomcat's error page. Here the controller throws; <code>BasicErrorController</code> looks for <code>templates/error/404.html</code> (then <code>error/4xx.html</code>, then <code>error.html</code>) and passes it <code>status</code>, <code>error</code> and <code>path</code>. The exception message is <em>not</em> passed by default (<code>server.error.include-message</code> is <code>never</code>), which is safer — internal details stay on the server.</p>
+<p>Compare with 6.A, which called <code>resp.sendError(404, "No device with this id")</code> and showed Tomcat's error page. Here the controller throws; <code>BasicErrorController</code> looks for <code>templates/error/404.html</code> (then <code>error/4xx.html</code>, then <code>error.html</code>) and passes it <code>status</code>, <code>error</code> and <code>path</code>. The exception message is <em>not</em> passed by default (<code>spring.web.error.include-message</code> is <code>never</code>; Boot 3 called it <code>server.error.include-message</code>), which is safer — internal details stay on the server.</p>
 <p class="ghi-chu">📄 <code>thiet-bi-boot/src/main/resources/templates/error/404.html</code></p>
 <pre class="web-src"><code class="language-html">&lt;!DOCTYPE html&gt;
 &lt;!--/* Spring Boot picks templates/error/&lt;status&gt;.html by itself — the &lt;error-page&gt; of web.xml */--&gt;
@@ -5052,7 +5052,7 @@ Whitelabel Error Page
 This application has no explicit mapping for /error, so you are seeing this as a fallback.
 …
 There was an unexpected error (type=Method Not Allowed, status=405).</code></pre>
-<p>So với 6.A, nơi gọi <code>resp.sendError(404, "No device with this id")</code> và hiện trang lỗi của Tomcat. Ở đây controller ném ngoại lệ; <code>BasicErrorController</code> tìm <code>templates/error/404.html</code> (rồi <code>error/4xx.html</code>, rồi <code>error.html</code>) và đưa cho nó <code>status</code>, <code>error</code> và <code>path</code>. Thông báo của ngoại lệ mặc định <em>không</em> được đưa ra (<code>server.error.include-message</code> là <code>never</code>), an toàn hơn — chi tiết bên trong ở lại máy chủ.</p>
+<p>So với 6.A, nơi gọi <code>resp.sendError(404, "No device with this id")</code> và hiện trang lỗi của Tomcat. Ở đây controller ném ngoại lệ; <code>BasicErrorController</code> tìm <code>templates/error/404.html</code> (rồi <code>error/4xx.html</code>, rồi <code>error.html</code>) và đưa cho nó <code>status</code>, <code>error</code> và <code>path</code>. Thông báo của ngoại lệ mặc định <em>không</em> được đưa ra (<code>spring.web.error.include-message</code> là <code>never</code>; ở Boot 3 tên là <code>server.error.include-message</code>), an toàn hơn — chi tiết bên trong ở lại máy chủ.</p>
 <p class="ghi-chu">📄 <code>thiet-bi-boot/src/main/resources/templates/error/404.html</code></p>
 <pre class="web-src"><code class="language-html">&lt;!DOCTYPE html&gt;
 &lt;!--/* Spring Boot tự chọn templates/error/&lt;mã&gt;.html — chính là &lt;error-page&gt; của web.xml */--&gt;
@@ -5220,7 +5220,7 @@ Content-Length: 109
 }</code></pre>
 <p>"Router Cisco 4321" là tên mà form HTML đã sửa vài request trước — một CSDL, một service, hai giao diện. Danh sách trả một <code>PageDto</code> nhỏ thay cho <code>Page</code> của Spring Data, nên hình dạng JSON là của bạn và ổn định.</p>
 <div class="pitfall">Sao không trả entity <code>Device</code>? Nó lộ mọi cột (kể cả cột <code>password_hash</code> ngày mai thêm vào), nó có thể lặp vòng (Lab ↔ Device) và, với quan hệ lười cùng <code>open-in-view: false</code>, nó hỏng khi ra ngoài giao dịch — đo được khi viết app này, trước khi service đổi sang <code>findById</code>: <code>org.hibernate.LazyInitializationException: Could not initialize proxy [com.example.thietbi.domain.Lab#3] - no session</code> (lỗi 500). DTO được dựng trong service hoặc ngay sau nó, với đúng những trường client cần.</div>`],
-      [18, 'Mã trạng thái đúng chuẩn REST',
+      [18, ['Status codes the REST way', 'Mã trạng thái đúng chuẩn REST'],
         `<p class="y-chinh">🎯 Each outcome has its status code: 200 read, 201 + <code>Location</code> created, 204 deleted, 400 invalid input, 404 no such resource, 409 conflict with existing data, 405 wrong method, 415 wrong content type.</p>
 <p>Creating returns <code>ResponseEntity.created(uri).body(dto)</code> — status 201 and a <code>Location</code> header pointing at the new resource, so the client knows its id and URL without guessing:</p>
 <p class="ghi-chu">📄 <code>thiet-bi-boot/src/main/java/com/example/thietbi/api/DeviceApiController.java</code> (excerpt)</p>
@@ -5317,7 +5317,7 @@ Transfer-Encoding: chunked
 }</code></pre>
 <p>Xoá cùng một thiết bị hai lần: lần đầu 204 (xong, không có gì trả về), lần hai 404. Các mã theo RFC 9110 (HTTP Semantics), cùng chuẩn với Chương 1.</p>
 <div class="pitfall">API đồ án kinh điển trả <code>200 {"success": false, "message": "Not found"}</code> cho mọi thứ. Tab network của trình duyệt, công cụ giám sát, cơ chế thử lại và code React (<code>if (!res.ok)</code>) đều dựa vào mã trạng thái — một 200 mà bên trong là lỗi thì chúng không thấy. Dùng mã trạng thái, và đặt chi tiết vào Problem Detail (slide 20).</div>`],
-      [19, '@Valid @RequestBody → 400 có lỗi từng ô',
+      [19, ['@Valid @RequestBody → 400 with an error for each field', '@Valid @RequestBody → 400 có lỗi từng ô'],
         `<p class="y-chinh">🎯 Put Bean Validation annotations on the request record and <code>@Valid</code> on the <code>@RequestBody</code> parameter; an invalid body never reaches your method — Spring answers 400, and your advice can add one message per field.</p>
 <p>The request DTO repeats the form's rules for JSON clients:</p>
 <p class="ghi-chu">📄 <code>thiet-bi-boot/src/main/java/com/example/thietbi/api/DeviceRequest.java</code> (excerpt)</p>
@@ -5641,7 +5641,7 @@ stop
 <p><code>basePackageClasses = DeviceApiController.class</code> giới hạn advice trong package API, nên controller HTML vẫn giữ trang lỗi của nó (slide 16). Bài tập 5 đo xem ai thắng khi controller cũng có <code>@ExceptionHandler</code> riêng: cái cục bộ.</p>
 <div class="callout">🕰 <strong>Nếu dự án hay tài liệu bạn gặp dùng Spring Boot 3.x</strong> (Spring Framework 6, Jackson 2): cùng advice này in <code>"type" : "about:blank"</code> đứng đầu và các trường theo thứ tự <code>type, title, status, detail, instance</code> — đo trên 3.5.16 với chính app này. Spring Framework 7 không còn tự đặt <code>type</code> (Javadoc 7.0 của <code>ProblemDetail.setType</code>: "By default, this is not set"; RFC 9457 nói thiếu <code>type</code> thì hiểu là <code>about:blank</code>), và Jackson 3 ghi thuộc tính của bean theo bảng chữ cái: <code>detail, instance, status, title</code>, rồi tới các trường mở rộng như <code>errors</code>. Client đọc trường theo tên thì không sao; test so sánh chuỗi JSON thì có. Các lớp Jackson cũng đổi chỗ: <code>ObjectMapper</code> trong <code>com.fasterxml.jackson.databind</code> (3.x) → <code>JsonMapper</code> trong <code>tools.jackson.databind.json</code> (4.x), <code>Jackson2ObjectMapperBuilderCustomizer</code> → <code>JsonMapperBuilderCustomizer</code>, <code>@JsonComponent</code> → <code>@JacksonComponent</code>.</div>
 <div class="callout">🧭 <strong>LabFlow</strong>: một <code>GlobalApiErrors extends ResponseEntityExceptionHandler</code> cho cả API; vài ngoại lệ nghiệp vụ (<code>NotFoundException</code>, <code>ConflictException</code>, <code>ForbiddenException</code>); client React đọc <code>status</code> và <code>detail</code> (và <code>errors</code> cho form) — một định dạng ở mọi nơi.</div>`],
-      [21, 'problemdetails.enabled: khi nào có tác dụng',
+      [21, ['problemdetails.enabled: when it takes effect', 'problemdetails.enabled: khi nào có tác dụng'],
         `<p class="y-chinh">🎯 <code>spring.mvc.problemdetails.enabled=true</code> makes Spring's own errors (400, 404, 405, 415…) answer as <code>problem+json</code> — but only while the app has no <code>ResponseEntityExceptionHandler</code> bean of its own; and an advice limited to some controllers cannot catch errors that happen before a controller is chosen.</p>
 <p>Without any advice, the small app <code>loi-problem</code> switches the property on — every framework error becomes a Problem Detail:</p>
 <p class="ghi-chu">📄 <code>loi-problem/src/main/resources/application.yml</code> (excerpt)</p>
@@ -5796,7 +5796,7 @@ Content-Type: application/json
   "path" : "/api/devices/5"
 }</code></pre>
 <p class="meo">🧠 Chọn một thiết kế: chỉ property (app nhỏ), hoặc một advice <em>toàn cục</em> của bạn kế thừa <code>ResponseEntityExceptionHandler</code> không lọc package (khi đó nó định dạng cả 405/415/404), còn controller HTML để advice riêng hoặc trang lỗi.</p>`],
-      [22, 'Lỗi hay gặp khi làm Spring MVC trong đồ án',
+      [22, ['Common Spring MVC mistakes in student projects', 'Lỗi hay gặp khi làm Spring MVC trong đồ án'],
         `<p class="y-chinh">🎯 Seven mistakes that cost points in student projects, each with its cause and fix — the first was measured while writing this deck.</p>
 <p><strong>LazyInitializationException</strong>: a controller reads a lazy relation after the transaction closed (here <code>getReferenceById</code> + <code>open-in-view: false</code>) → load what you need in the service (<code>findById</code>, a fetch join) or build the DTO there; CS.3 explains open-in-view. <strong>Entity as JSON</strong> → record DTOs. <strong>No BindingResult after @Valid</strong> → error page instead of the form. <strong>Rendering a view after a successful POST</strong> → F5 saves twice; use PRG. <strong>Rules in the controller</strong> → untestable and duplicated between HTML and API; move them to the <code>@Service</code>. <strong>200 for errors</strong> → clients cannot react; use status codes + Problem Details. <strong><code>Map.of</code> as a JSON body</strong> → key order changes between runs (CS.1).</p>
 <p>Most of these are invisible in a demo with good data and appear the day a teacher types a wrong value, presses F5 or opens the network tab.</p>
@@ -5805,7 +5805,7 @@ Content-Type: application/json
 <p><strong>LazyInitializationException</strong>: controller đọc một quan hệ lười sau khi giao dịch đã đóng (ở đây là <code>getReferenceById</code> + <code>open-in-view: false</code>) → nạp đủ thứ cần trong service (<code>findById</code>, fetch join) hoặc dựng DTO ở đó; CS.3 giải thích open-in-view. <strong>Trả entity thành JSON</strong> → record DTO. <strong>Thiếu BindingResult sau @Valid</strong> → trang lỗi thay vì form. <strong>Hiện view sau POST thành công</strong> → F5 lưu hai lần; dùng PRG. <strong>Luật nằm trong controller</strong> → không test được và lặp giữa HTML với API; chuyển vào <code>@Service</code>. <strong>Trả 200 cho lỗi</strong> → client không phản ứng được; dùng mã trạng thái + Problem Details. <strong><code>Map.of</code> làm body JSON</strong> → thứ tự khoá đổi giữa các lần chạy (CS.1).</p>
 <p>Phần lớn các lỗi này vô hình trong một buổi demo với dữ liệu đẹp, và lộ ra đúng hôm thầy gõ một giá trị sai, bấm F5 hay mở tab network.</p>
 <div class="pitfall">Trước buổi demo: gửi mỗi form một lần để trống, một lần trùng mã, bấm F5 sau khi lưu, gọi một URL API với id sai và một lần với method sai, rồi đọc mã trạng thái trong tab network của trình duyệt.</div>`],
-      [23, 'PRJ301 ↔ Spring MVC: bảng đối chiếu',
+      [23, ['PRJ301 ↔ Spring MVC: a comparison table', 'PRJ301 ↔ Spring MVC: bảng đối chiếu'],
         `<p class="y-chinh">🎯 Nine PRJ301 idioms and their Spring MVC replacements — the vocabulary you need to read any Spring controller.</p>
 <p><code>@WebServlet</code> + <code>service()</code> → <code>@Controller</code> + <code>@RequestMapping</code>. <code>getParameter</code> → <code>@RequestParam</code>. <code>setAttribute</code> → <code>model.addAttribute</code>. <code>forward</code> to a JSP → return a view name. <code>sendRedirect</code> → <code>"redirect:…"</code>. Hand-made flash → <code>addFlashAttribute</code>. <code>sendError(404)</code> → <code>ResponseStatusException</code>. <code>&lt;error-page&gt;</code> → <code>templates/error/404.html</code> and <code>@ControllerAdvice</code>. A role filter → an interceptor (exercise 4) and, properly, Spring Security (CS.4).</p>
 <p>Nothing in the right column removes the left one: Spring MVC still runs on <code>HttpServletRequest</code>, sessions and filters, and you can inject <code>HttpServletRequest</code> or <code>HttpSession</code> into a controller method when you need them.</p>
@@ -5814,7 +5814,7 @@ Content-Type: application/json
 <p><code>@WebServlet</code> + <code>service()</code> → <code>@Controller</code> + <code>@RequestMapping</code>. <code>getParameter</code> → <code>@RequestParam</code>. <code>setAttribute</code> → <code>model.addAttribute</code>. <code>forward</code> tới JSP → trả tên view. <code>sendRedirect</code> → <code>"redirect:…"</code>. Flash tự viết → <code>addFlashAttribute</code>. <code>sendError(404)</code> → <code>ResponseStatusException</code>. <code>&lt;error-page&gt;</code> → <code>templates/error/404.html</code> và <code>@ControllerAdvice</code>. Filter phân quyền → interceptor (bài tập 4) và, đúng bài bản, Spring Security (CS.4).</p>
 <p>Không gì ở cột phải xoá cột trái: Spring MVC vẫn chạy trên <code>HttpServletRequest</code>, session và filter, và bạn vẫn tiêm được <code>HttpServletRequest</code> hay <code>HttpSession</code> vào phương thức controller khi cần.</p>
 <p class="meo">🧠 Câu trả lời phỏng vấn: "Spring MVC là một front controller (DispatcherServlet) ánh xạ request tới các phương thức xử lý có annotation, gắn và kiểm dữ liệu đầu vào, rồi dựng view hoặc ghi JSON."</p>`],
-      [24, 'Tóm tắt và nối sang LabFlow',
+      [24, ['Summary, and the link to LabFlow', 'Tóm tắt và nối sang LabFlow'],
         `<p class="y-chinh">🎯 The deck in five lines, plus the shape of LabFlow's controllers: <code>@RestController</code>s per feature, record DTOs with <code>@Valid</code>, one global Problem Details advice, 201 + <code>Location</code> on create.</p>
 <p>DispatcherServlet is the front controller; strategies (HandlerMapping, HandlerAdapter, ViewResolver, MessageConverter) do the work. <code>@Controller</code> returns view names for Thymeleaf; <code>@RestController</code> returns objects for Jackson. Binding annotations read the request; <code>@Valid</code> checks it. HTML: errors → same form; success → PRG with a flash. API: honest status codes and one error format.</p>
 <p>Next, CS.3 opens the part this deck skimmed: what <code>DeviceRepository</code> really does (JDBC → JdbcTemplate → Spring Data JPA), the SQL it sends, N+1, <code>@Transactional</code>, Flyway migrations and why <code>open-in-view</code> is switched off.</p>
@@ -6862,7 +6862,7 @@ Transfer-Encoding: chunked
 }</code></pre>
 <p class="ghi-chu">🖨 App console (System.out + logs) meanwhile:</p>
 <div class="out log">logged for developers: bug in our code</div>
-<p>The local handler wins ("handled by BookingController") — handlers in the controller are consulted before advices. <code>LabFullException</code> has no handler, so <code>@ResponseStatus</code> applies: 409 via the <code>/error</code> page, rendered as Boot's default JSON — and "Lab is full" is <em>not</em> shown, because Boot hides error messages by default (<code>server.error.include-message: never</code>). The crash becomes a 500 with a neutral detail, while the real message goes only to the log.</p>
+<p>The local handler wins ("handled by BookingController") — handlers in the controller are consulted before advices. <code>LabFullException</code> has no handler, so <code>@ResponseStatus</code> applies: 409 via the <code>/error</code> page, rendered as Boot's default JSON — and "Lab is full" is <em>not</em> shown, because Boot hides error messages by default (<code>spring.web.error.include-message: never</code>; in Boot 3, <code>server.error.include-message</code>). The crash becomes a 500 with a neutral detail, while the real message goes only to the log.</p>
 <p class="meo">🧠 Rule for projects: one global advice, few or no local handlers — otherwise the same error answers differently on different URLs.</p>`,
     `<h3>🧪 Bài tập 5 — Ai xử lý ngoại lệ?</h3>
 <p class="nhan">Đề</p>
@@ -6932,7 +6932,7 @@ Transfer-Encoding: chunked
 }</code></pre>
 <p class="ghi-chu">🖨 Console của app (System.out + log) trong lúc xử lý:</p>
 <div class="out log">logged for developers: bug in our code</div>
-<p>Handler cục bộ thắng ("handled by BookingController") — handler trong controller được xét trước advice. <code>LabFullException</code> không có handler nên <code>@ResponseStatus</code> có hiệu lực: 409 qua trang <code>/error</code>, ra dạng JSON mặc định của Boot — và "Lab is full" <em>không</em> hiện, vì Boot mặc định giấu thông báo lỗi (<code>server.error.include-message: never</code>). Cú crash thành 500 với câu chữ trung tính, còn thông báo thật chỉ vào log.</p>
+<p>Handler cục bộ thắng ("handled by BookingController") — handler trong controller được xét trước advice. <code>LabFullException</code> không có handler nên <code>@ResponseStatus</code> có hiệu lực: 409 qua trang <code>/error</code>, ra dạng JSON mặc định của Boot — và "Lab is full" <em>không</em> hiện, vì Boot mặc định giấu thông báo lỗi (<code>spring.web.error.include-message: never</code>; ở Boot 3 là <code>server.error.include-message</code>). Cú crash thành 500 với câu chữ trung tính, còn thông báo thật chỉ vào log.</p>
 <p class="meo">🧠 Luật cho đồ án: một advice toàn cục, rất ít hoặc không có handler cục bộ — không thì cùng một lỗi trả lời khác nhau ở các URL khác nhau.</p>`),
     bi(`<h3>🧪 Exercise 6 — Path variables with a type and a pattern</h3>
 <p class="nhan">Task</p>
@@ -7281,7 +7281,7 @@ const L_cs3_1 = {
 <p>Không lặp lại ở đây: bản thân JDBC ở <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-slide-prj2-2">5.B</a>, giao dịch và pool trên lý thuyết ở <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-transaction-pool">5.4</a>, JPA với EclipseLink ở <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-slide-prj8-1">7.A</a>. Bản port app Chương 6 ở <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-slide-cs2-2">⭐ CS.2</a> đã dùng repository — deck này giải thích nó. Ánh xạ sơ đồ lớp sang entity ở SWD392 <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-cs2-1">⭐ CS.2</a>.</p>`),
     walkHead('cs3', 1, 12),
     walk('cs3', [
-      [1, 'Dữ liệu: JDBC → JdbcTemplate → Spring Data JPA',
+      [1, ['Data: JDBC → JdbcTemplate → Spring Data JPA', 'Dữ liệu: JDBC → JdbcTemplate → Spring Data JPA'],
         `<p class="y-chinh">🎯 Cover: one DAO from PRJ301, three Spring ways to write it, and the measurements that tell you which to use and how to keep it fast.</p>
 <p>The thread of the deck is a single question asked again and again: <em>who writes what?</em> With plain JDBC you write everything; with JdbcTemplate you write the SQL and Spring writes the plumbing; with Spring Data JPA you write an entity and an interface and Hibernate writes the SQL. The less you write, the more you must <em>read</em> — the SQL log becomes your most important tool.</p>
 <p>The second half is about correctness: one transaction around a business operation, and the four ways it silently stops being one.</p>
@@ -7290,7 +7290,7 @@ const L_cs3_1 = {
 <p>Sợi chỉ của cả deck là một câu hỏi lặp đi lặp lại: <em>ai viết cái gì?</em> Với JDBC thuần bạn viết hết; với JdbcTemplate bạn viết SQL, Spring viết phần ống nước; với Spring Data JPA bạn viết một entity và một interface, Hibernate viết SQL. Bạn viết càng ít thì càng phải <em>đọc</em> nhiều — log SQL trở thành công cụ quan trọng nhất.</p>
 <p>Nửa sau nói về sự đúng đắn: một giao dịch (transaction) bao quanh một thao tác nghiệp vụ, và bốn cách nó lặng lẽ không còn là một giao dịch.</p>
 <p class="meo">🧠 Nhớ một câu: <em>mọi công cụ dữ liệu của Spring bên dưới đều là JDBC — phân vân thì nhìn câu SQL nó gửi đi</em>.</p>`],
-      [2, 'Bạn đang đứng ở đâu',
+      [2, ['Where you are standing', 'Bạn đang đứng ở đâu'],
         `<p class="y-chinh">🎯 The map: six things you did by hand in PRJ301 Chapters 5 and 7, and the Spring replacement this deck measures for each.</p>
 <p>Read the table row by row. The DAO's JDBC code becomes JdbcTemplate/JdbcClient (slides 6–8). <code>DBContext</code> with <code>DriverManager</code> — a brand-new TCP connection each call — becomes a HikariCP pool (slide 4). The <code>setup.sql</code> you ran by hand in SSMS becomes Flyway migrations that run at startup (slides 5 and 22). <code>persistence.xml</code> and a hand-written JPA DAO become a repository interface (slides 9–12). The N+1 you measured with EclipseLink in 7.A is measured again with Hibernate and fixed (slides 13–15). And <code>setAutoCommit(false)</code>/<code>commit</code>/<code>rollback</code> of the Chapter 5 practice become <code>@Transactional</code> (slides 16–20).</p>
 <p>The data is the one of lesson 5.B — 3 types, 8 people — moved to PostgreSQL, because LabFlow uses PostgreSQL. Only the column types changed (<code>BIT</code> → <code>BOOLEAN</code>, <code>IDENTITY(1,1)</code> → <code>GENERATED ALWAYS AS IDENTITY</code>).</p>
@@ -7299,7 +7299,7 @@ const L_cs3_1 = {
 <p>Đọc bảng từng dòng. Code JDBC trong DAO thành JdbcTemplate/JdbcClient (slide 6–8). <code>DBContext</code> với <code>DriverManager</code> — mỗi lần gọi là một kết nối TCP mới — thành pool HikariCP (slide 4). <code>setup.sql</code> bạn chạy tay trong SSMS thành các migration Flyway tự chạy lúc khởi động (slide 5 và 22). <code>persistence.xml</code> và DAO JPA tự viết thành một interface repository (slide 9–12). N+1 bạn đã đo với EclipseLink ở 7.A được đo lại với Hibernate và sửa (slide 13–15). Và <code>setAutoCommit(false)</code>/<code>commit</code>/<code>rollback</code> của bài thực hành Chương 5 thành <code>@Transactional</code> (slide 16–20).</p>
 <p>Dữ liệu là của bài 5.B — 3 loại, 8 người — chuyển sang PostgreSQL, vì LabFlow dùng PostgreSQL. Chỉ kiểu cột đổi (<code>BIT</code> → <code>BOOLEAN</code>, <code>IDENTITY(1,1)</code> → <code>GENERATED ALWAYS AS IDENTITY</code>).</p>
 <div class="callout">🧭 <strong>LabFlow</strong>: hết deck này bạn có tầng dữ liệu của dự án — migration Flyway, entity, repository, service có giao dịch, DTO cho API.</div>`],
-      [3, 'Ba cách tới cùng một CSDL: ai viết gì',
+      [3, ['Three ways to the same database: who writes what', 'Ba cách tới cùng một CSDL: ai viết gì'],
         `<p class="y-chinh">🎯 Plain JDBC, JdbcTemplate/JdbcClient and Spring Data JPA all borrow a connection from the same DataSource; they differ only in how much code is yours.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/PRJ301/uml/77376a7868e5bb86025fb6b4cd3fa3be20e02a39.svg" alt="Three ways to the same database: the less you write, the more Spring and Hibernate write for you" loading="lazy" /><p class="chu-thich">🧩 Three ways to the same database: the less you write, the more Spring and Hibernate write for you</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -7338,7 +7338,7 @@ P --&gt; DB : JDBC driver
 <p>Với JDBC thuần, mỗi truy vấn bắt bạn lo kết nối, câu lệnh, gắn tham số, vòng lặp qua result set, map từng cột, đóng hết mọi thứ và <code>SQLException</code> ở mọi chữ ký hàm. JdbcTemplate giữ lại cho bạn đúng một phần — câu SQL và cách một dòng thành một đối tượng — còn lại nó làm. Spring Data JPA đi xa hơn: bạn mô tả bảng bằng một <code>@Entity</code>, khai một interface, Spring Data sinh phần cài đặt còn Hibernate sinh câu SQL.</p>
 <p>JPA không thay JDBC: chính Hibernate gọi driver JDBC qua cùng một pool. Vì vậy cả hai sống chung được trong một dự án — một truy vấn báo cáo viết bằng SQL qua JdbcClient bên cạnh CRUD entity bằng repository là bình thường, không phải sai.</p>
 <p class="meo">🧠 Mẹo chọn: việc theo entity (tạo, đọc, sửa một đối tượng) ⇒ Spring Data JPA; việc theo tập hợp (báo cáo, cập nhật hàng loạt, join phức tạp) ⇒ SQL qua JdbcClient hoặc native query.</p>`],
-      [4, 'DataSource = pool HikariCP do Boot dựng',
+      [4, ['DataSource = a HikariCP pool built by Boot', 'DataSource = pool HikariCP do Boot dựng'],
         `<p class="y-chinh">🎯 From <code>spring.datasource.*</code> Boot builds a HikariCP connection pool: ten connections opened once and lent out, instead of a new TCP connection for every query as in PRJ301.</p>
 <p>PRJ301's <code>DBContext</code> opens a real connection on every call — a TCP handshake and a login to the database — and closes it after one query:</p>
 <p class="ghi-chu">📄 <code>jdbc-human/src/main/java/dal/DBContext.java</code> (excerpt)</p>
@@ -7441,7 +7441,7 @@ Content-Length: 192
   "autoCommit" : true
 }</code></pre>
 <div class="pitfall">Bẫy pool: <code>getConnection()</code> giờ là <em>mượn</em>, <code>close()</code> là <em>trả</em>. Kết nối không bao giờ đóng thì không bao giờ được trả; sau mười lần rò như vậy mọi request chờ 30 giây (<code>connectionTimeoutMs</code>) rồi lỗi — cùng kiểu rò như ở 5.4, nhưng giờ nó kéo sập cả app. JdbcTemplate và JPA tự đóng giúp bạn; chỉ code JDBC tự viết trên một <code>DataSource</code> mới rò được.</div>`],
-      [5, 'Flyway: lịch sử CSDL nằm trong mã nguồn',
+      [5, ['Flyway: the history of the database lives in the source code', 'Flyway: lịch sử CSDL nằm trong mã nguồn'],
         `<p class="y-chinh">🎯 Flyway runs the numbered SQL files in <code>db/migration</code> once each, in order, at startup, and records them in <code>flyway_schema_history</code> — so every machine's database is at the same version as the code.</p>
 <p>Two files replace PRJ301's <code>setup.sql</code>. V1 creates the tables, V2 inserts the data; the double underscore separates the version from a description:</p>
 <p class="ghi-chu">📄 <code>jdbc-template/src/main/resources/db/migration/V1__create_human.sql</code></p>
@@ -7630,7 +7630,7 @@ Content-Length: 3
 [ ]</code></pre>
 <p>App khởi động mà không có một dòng Flyway nào, và CSDL không có bảng nào cả: phần code chạy Flyway lúc khởi động nằm trong module <code>spring-boot-flyway</code>, mà chỉ starter mới mang về.</p>
 <div class="pitfall">Không bao giờ sửa một migration đã chạy ở bất kỳ đâu. Flyway lưu checksum của từng file; sửa V1 sau khi bạn cùng nhóm đã chạy nó thì app của họ không khởi động được vì checksum lệch. Thay đổi luôn là một file mới — V3, V4… (bài tập 4).</div>`],
-      [6, 'JdbcTemplate: cùng câu SQL, mất 2/3 số dòng',
+      [6, ['JdbcTemplate: the same SQL with 2/3 of the lines gone', 'JdbcTemplate: cùng câu SQL, mất 2/3 số dòng'],
         `<p class="y-chinh">🎯 JdbcTemplate keeps your SQL and your row mapping and removes everything else: no <code>Connection</code>, no <code>try</code>, no <code>throws SQLException</code>.</p>
 <p>The PRJ301 version — correct, with try-with-resources:</p>
 <p class="ghi-chu">📄 <code>jdbc-human/src/main/java/dal/HumanDAO.java</code> (excerpt)</p>
@@ -7861,7 +7861,7 @@ Transfer-Encoding: chunked
   "path" : "/humans/99"
 }</code></pre>
 <p class="meo">🧠 Các dấu <code>?</code> vẫn là tham số của <code>PreparedStatement</code>, nên chống SQL injection y như 5.B. Nối chuỗi dữ liệu người dùng vào SQL thì với JdbcTemplate vẫn nguy hiểm như không có nó.</p>`],
-      [7, 'JdbcClient: tham số có tên, đọc như một câu',
+      [7, ['JdbcClient: named parameters, reads like a sentence', 'JdbcClient: tham số có tên, đọc như một câu'],
         `<p class="y-chinh">🎯 JdbcClient (Spring Framework 6.1+) is the same JDBC work as one fluent chain — <code>sql → param → query/update</code> — with <code>:named</code> parameters and automatic mapping of columns to record components.</p>
 <p>Boot auto-configures a <code>JdbcClient</code> bean next to <code>JdbcTemplate</code> (Spring Boot reference, "Using JdbcClient"). <code>query(HumanType.class)</code> maps each column to the record component of the same name — the SQL aliases <code>AS id</code>, <code>AS name</code> are what make the columns <code>typeid</code>/<code>typename</code> fit the record <code>HumanType(int id, String name)</code>:</p>
 <p class="ghi-chu">📄 <code>jdbc-template/src/main/java/com/example/jdbctemplate/TypeDao.java</code> (excerpt)</p>
@@ -7988,7 +7988,7 @@ Content-Length: 19
   "deleted" : 0
 }</code></pre>
 <div class="pitfall">Bẫy API: "200 {"deleted": 0}" báo cho client là không có gì sai. Kiểm số dòng và trả 404 khi nó bằng 0 — bài tập 1 làm đúng việc đó cho sửa và xoá.</div>`],
-      [8, 'SQLException thành DataAccessException',
+      [8, ['SQLException becomes DataAccessException', 'SQLException thành DataAccessException'],
         `<p class="y-chinh">🎯 Spring translates every <code>SQLException</code> into a subclass of the unchecked <code>DataAccessException</code>, chosen from the standard SQLState — so error handling no longer depends on the database vendor or on <code>throws</code> clauses.</p>
 <p>The app maps any <code>DataAccessException</code> to a 409 Problem Detail that shows the class Spring chose, its superclasses and the SQLState of the original error:</p>
 <p class="ghi-chu">📄 <code>jdbc-template/src/main/java/com/example/jdbctemplate/HumanController.java</code> (excerpt)</p>
@@ -8081,7 +8081,7 @@ Transfer-Encoding: chunked
 }</code></pre>
 <p>SQLState là mã năm ký tự do chuẩn SQL quy định: lớp <code>23</code> nghĩa là "vi phạm ràng buộc toàn vẹn" trên mọi CSDL (<code>23505</code> trùng khoá duy nhất, <code>23503</code> khoá ngoại, <code>23514</code> CHECK). Bảng trên slide lấy từ chính <code>SQLStateSQLExceptionTranslator</code> của Spring (lớp <code>08</code>, lỗi kết nối, thành <code>DataAccessResourceFailureException</code>; riêng trùng khoá nó còn nhận mã lỗi riêng của SQL Server 2601/2627 và MySQL 1062, nên trên các CSDL đó cũng ra <code>DuplicateKeyException</code>). Trong API thật bạn bắt <code>DuplicateKeyException</code> để nói "mã này đã tồn tại" — không phải bóc câu tiếng Anh của PostgreSQL.</p>
 <p class="meo">🧠 Unchecked quan trọng ở chỗ: ở PRJ301 mọi phương thức DAO, service, servlet đều mang <code>throws SQLException</code>. Giờ ngoại lệ chỉ xuất hiện ở nơi bạn quyết định xử lý nó — thường là một <code>@RestControllerAdvice</code> (CS.2).</p>`],
-      [9, 'Entity + JpaRepository: DAO không có lớp cài đặt',
+      [9, ['Entity + JpaRepository: a DAO with no implementation class', 'Entity + JpaRepository: DAO không có lớp cài đặt'],
         `<p class="y-chinh">🎯 Spring Data JPA: you write the <code>@Entity</code> and an interface extending <code>JpaRepository&lt;Human, Integer&gt;</code>; at startup Spring Data generates the implementation and registers it as a bean.</p>
 <p>The entity is the one of PRJ301 7.A, with one deliberate change — <code>fetch = LAZY</code> on the <code>@ManyToOne</code> (slide 14 explains why):</p>
 <p class="ghi-chu">📄 <code>jpa-quan-he/src/main/java/model/Human.java</code> (excerpt)</p>
@@ -8214,7 +8214,7 @@ logging:
     org.hibernate.engine.internal.StatisticalLoggingSessionEventListener: WARN   # nhưng không in báo cáo thống kê mỗi session</code></pre>
 <p>Được thừa hưởng miễn phí: <code>findAll</code>, <code>findById</code> (một <code>Optional</code>), <code>save</code>, <code>deleteById</code>, <code>count</code>, <code>existsById</code>, cộng các biến thể phân trang và sắp xếp — cả <code>HumanDAO</code> của 5.B.</p>
 <div class="callout">🕰 <strong>Boot 3.x so với 4</strong>: code ở trên y hệt; chỉ các gói xung quanh đổi chỗ. Nếu dùng <code>@EntityScan</code>, giờ nó là <code>org.springframework.boot.persistence.autoconfigure.EntityScan</code>; property <code>spring.dao.exceptiontranslation.enabled</code> đổi thành <code>spring.persistence.exceptiontranslation.enabled</code> (Spring Boot 4.0 Migration Guide).</div>`],
-      [10, 'Derived query: tên phương thức thành SQL',
+      [10, ['Derived queries: a method name becomes SQL', 'Derived query: tên phương thức thành SQL'],
         `<p class="y-chinh">🎯 A repository method named after its query — <code>findBy</code> + property path + keywords — is turned into JPQL by Spring Data and into SQL by Hibernate; nested properties like <code>TypeName</code> become joins.</p>
 <p>Five methods, no implementation:</p>
 <p class="ghi-chu">📄 <code>human-jpa/src/main/java/com/example/humanjpa/HumanRepository.java</code> (excerpt)</p>
@@ -8419,7 +8419,7 @@ DEBUG --- [nio-8080-exec-#] org.hibernate.SQL &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs
 <div class="out log">ERROR --- [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;main] o.s.boot.SpringApplication &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: Application run failed<br>
 Caused by: org.springframework.data.core.PropertyReferenceException: No property 'nmae' found for type 'Human'; Did you mean 'name','male'</div>
 <p class="meo">🧠 Khi tên dài quá khoảng ba điều kiện thì không còn đọc nổi — chuyển sang <code>@Query</code> (slide sau). Người phỏng vấn thích hỏi Spring Data "biết" câu truy vấn bằng cách nào: nó phân tích tên phương thức lúc dựng proxy của repository.</p>`],
-      [11, '@Query: JPQL, SQL gốc và projection',
+      [11, ['@Query: JPQL, native SQL and projections', '@Query: JPQL, SQL gốc và projection'],
         `<p class="y-chinh">🎯 <code>@Query</code> takes JPQL (entities and fields) or, with <code>nativeQuery = true</code>, plain SQL (tables and columns); a constructor expression or an interface projection returns only the columns you need.</p>
 <p>The constructor expression <code>select new …HumanRow(h.name, t.name)</code> builds a record inside the query; <code>:before</code> is bound from the method parameter of the same name (the Boot parent compiles with <code>-parameters</code>, so no <code>@Param</code> is needed). The native query groups and counts in SQL, and an interface whose getters match the aliases receives each row:</p>
 <p class="ghi-chu">📄 <code>human-jpa/src/main/java/com/example/humanjpa/HumanRepository.java</code> (excerpt)</p>
@@ -8556,7 +8556,7 @@ Content-Length: 84
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;t.typename</div>
 <p>Nhìn log đầu: chỉ <code>humanname</code> và <code>typename</code> ra khỏi CSDL — không phải năm cột của <code>human</code> cộng thêm một câu nữa để lấy loại. Với danh sách, báo cáo và response API, cách này vừa nhanh vừa an toàn hơn nạp entity.</p>
 <div class="pitfall">Bẫy native query: câu SQL được gửi nguyên văn, nên nó dính vào cú pháp PostgreSQL và tên bảng/cột — đổi tên một cột là nó hỏng, và chỉ hỏng lúc chạy. JPQL diễn đạt được thì ưu tiên JPQL; để SQL gốc cho thứ JPQL không làm được (window function, tính năng riêng của CSDL).</div>`],
-      [12, 'Phân trang và sắp xếp: Pageable',
+      [12, ['Paging and sorting: Pageable', 'Phân trang và sắp xếp: Pageable'],
         `<p class="y-chinh">🎯 Add a <code>Pageable</code> parameter and return <code>Page&lt;T&gt;</code>: Spring Data adds <code>offset/fetch first</code> and <code>order by</code> to the query and runs a <code>count</code> to know the total — and the web support binds <code>?page=&amp;size=&amp;sort=</code> for you.</p>
 <p class="ghi-chu">📄 <code>human-jpa/src/main/java/com/example/humanjpa/HumanRepository.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">@EntityGraph(attributePaths = "type")
@@ -8844,7 +8844,7 @@ const L_cs3_2 = {
 </table>`),
     walkHead('cs3', 13, 24),
     walk('cs3', [
-      [13, 'N+1: đếm được bằng log SQL',
+      [13, ['N+1: you can count it in the SQL log', 'N+1: đếm được bằng log SQL'],
         `<p class="y-chinh">🎯 N+1 = one query for a list, then one more query for each related object you touch in a loop; the SQL log and Hibernate's statement count make it visible: 4 statements for 8 people.</p>
 <p>The service loads all humans, prints a marker line, then reads each human's type name. Because <code>type</code> is LAZY, each human holds a proxy; the first touch of each <em>different</em> type id sends a query:</p>
 <p class="ghi-chu">📄 <code>human-jpa/src/main/java/com/example/humanjpa/ReportService.java</code> (excerpt)</p>
@@ -9079,7 +9079,7 @@ Cường - student</code></pre>
 	bind =&gt; [3]<br>
 » query returned 8 humans; now printing h.getType().getName()</div>
 <div class="pitfall">Câu phỏng vấn gần như chắc chắn gặp: "N+1 là gì và phát hiện bằng cách nào?" Trả lời bằng phép đo: bật <code>logging.level.org.hibernate.SQL=DEBUG</code> (hoặc thống kê Hibernate) và đếm số câu mỗi request; mỗi dòng danh sách một câu nghĩa là N+1.</div>`],
-      [14, 'Sửa N+1: JOIN FETCH hoặc @EntityGraph',
+      [14, ['Fixing N+1: JOIN FETCH or @EntityGraph', 'Sửa N+1: JOIN FETCH hoặc @EntityGraph'],
         `<p class="y-chinh">🎯 Tell the query to load the relation with the rows: <code>join fetch</code> in JPQL or <code>@EntityGraph(attributePaths = "type")</code> on the repository method — one statement instead of four.</p>
 <p class="ghi-chu">📄 <code>human-jpa/src/main/java/com/example/humanjpa/HumanRepository.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">@Query("select h from Human h join fetch h.type order by h.id")         // JPQL: entities and fields, not tables and columns
@@ -9334,7 +9334,7 @@ DEBUG --- [nio-8080-exec-#] org.hibernate.SQL &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs
 » findAll returned 8 rows; type NOT touched yet</div>
 <p>Vẫn 4 câu — và các câu lấy loại giờ chạy ngay trong <code>findAll</code>, trước dòng đánh dấu, cho mọi màn hình nạp human dù nó chẳng bao giờ hiện loại. EAGER đẩy N câu lên sớm hơn; nó không bỏ chúng đi.</p>
 <p class="meo">🧠 Luật dự án: mọi <code>@ManyToOne</code> và <code>@OneToOne</code> đặt <code>fetch = FetchType.LAZY</code>; ca sử dụng nào cần quan hệ thì fetch nó trong câu truy vấn của mình (hoặc đọc DTO, slide 11).</p>`],
-      [15, 'N+1 trên collection — và Hibernate 6+ tự bỏ trùng',
+      [15, ['N+1 on a collection, and Hibernate 6+ removes duplicates itself', 'N+1 trên collection — và Hibernate 6+ tự bỏ trùng'],
         `<p class="y-chinh">🎯 A <code>@OneToMany</code> collection gives the same N+1 (one query per parent); <code>left join fetch</code> loads parents and children at once, and since Hibernate 6 the duplicate parents of that join are removed for you.</p>
 <p class="ghi-chu">📄 <code>human-jpa/src/main/java/com/example/humanjpa/ReportService.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">public Report typesNPlusOne() {
@@ -9595,7 +9595,7 @@ worker: 2 people</code></pre>
 » both queries done; now calling t.getHumans().size()</div>
 <p>Hibernate ORM 6.0 migration guide: "Starting with Hibernate ORM 6 it is no longer necessary to use distinct in JPQL and HQL to filter out the same parent entity references when join fetching a child collection." (từ Hibernate 6 không cần distinct trong JPQL/HQL để lọc bản cha lặp khi join fetch một collection con).</p>
 <div class="pitfall">Bẫy phân trang: <code>join fetch</code> một <em>collection</em> cùng với <code>Pageable</code> thì không phân trang bằng SQL được (một trang 10 đối tượng cha không phải 10 dòng đã join). Phân trang cha trước, rồi lấy con của đúng các id đó bằng câu thứ hai — hoặc trả DTO dựng bằng một câu GROUP BY.</div>`],
-      [16, '@Transactional: chuyển tiền của PRJ301, đo lại',
+      [16, ['@Transactional: PRJ301\'s money transfer, measured again', '@Transactional: chuyển tiền của PRJ301, đo lại'],
         `<p class="y-chinh">🎯 <code>@Transactional</code> on a service method makes Spring open a transaction before it, commit after it, and roll back if it throws a runtime exception — the <code>setAutoCommit(false)</code>/<code>commit</code>/<code>rollback</code> of Chapter 5, without one line of it in your code.</p>
 <p>The PRJ301 practice did it by hand on SQL Server:</p>
 <p class="ghi-chu">📄 <code>jdbc-transaction/src/main/java/controller/TransferServlet.java</code> (excerpt)</p>
@@ -9886,7 +9886,7 @@ S -&gt; DB : UPDATE Bình ⇒ CHECK fails
 S --&gt; C : exception ⇒ An = 20, Bình = 100 (80 lost)
 @enduml</code></pre></details>
 <p>Có annotation thì bước cộng hỏng hoàn tác luôn bước trừ (tổng 200); không có thì mỗi <code>UPDATE</code> được auto-commit ghi ngay khi chạy, và 80 biến mất (tổng 120) — đúng kết quả servlet PRJ301 đã in là "FAILED mid-way, NOT undone".</p>`],
-      [17, 'Rollback: RuntimeException có, checked thì KHÔNG',
+      [17, ['Rollback: yes for RuntimeException, NO for checked exceptions', 'Rollback: RuntimeException có, checked thì KHÔNG'],
         `<p class="y-chinh">🎯 By default Spring rolls back only for <code>RuntimeException</code> and <code>Error</code>; a checked exception leaving a <code>@Transactional</code> method is followed by a COMMIT of whatever ran before it.</p>
 <p>The Spring Framework 7.0 reference, "Using @Transactional": "Any RuntimeException or Error triggers rollback, and any checked Exception does not." Measured with a checked business exception thrown after the debit:</p>
 <p class="ghi-chu">📄 <code>chuyen-tien/src/main/java/com/example/chuyentien/LimitException.java</code></p>
@@ -10029,7 +10029,7 @@ Content-Length: 203
 DEBUG --- [nio-8080-exec-#] o.s.jdbc.support.JdbcTransactionManager &nbsp;: Initiating transaction rollback</div>
 <p>Request đầu trả ngoại lệ về cho bên gọi <em>và</em> commit bước trừ tiền — An 20, tổng 120, "Initiating transaction commit" trong log. Request thứ hai, với <code>rollbackFor = Exception.class</code>, thì rollback.</p>
 <div class="pitfall">Bẫy đồ án: nhiều sinh viên viết <code>class NotEnoughStockException extends Exception</code>, ném nó từ một service <code>@Transactional</code> và tin chắc đơn hàng đã rollback. Hoặc cho ngoại lệ nghiệp vụ kế thừa <code>RuntimeException</code> (phong cách Spring phổ biến), hoặc khai <code>rollbackFor</code> — và kiểm bằng cách đọc lại dữ liệu, như ở đây.</div>`],
-      [18, 'REQUIRED nhập vào, REQUIRES_NEW tách ra',
+      [18, ['REQUIRED joins, REQUIRES_NEW splits off', 'REQUIRED nhập vào, REQUIRES_NEW tách ra'],
         `<p class="y-chinh">🎯 Propagation decides what a <code>@Transactional</code> method does when a transaction already exists: <code>REQUIRED</code> (default) joins it, <code>REQUIRES_NEW</code> suspends it and runs in its own transaction that commits on its own.</p>
 <p>An audit line is written through another bean marked <code>REQUIRES_NEW</code>, then the transfer fails:</p>
 <p class="ghi-chu">📄 <code>chuyen-tien/src/main/java/com/example/chuyentien/AuditService.java</code> (excerpt)</p>
@@ -10118,7 +10118,7 @@ DEBUG --- [nio-8080-exec-#] o.s.jdbc.support.JdbcTransactionManager &nbsp;: Resu
 DEBUG --- [nio-8080-exec-#] o.s.jdbc.support.JdbcTransactionManager &nbsp;: Initiating transaction rollback</div>
 <p>Đọc log từ trên xuống: giao dịch ngoài được tạo; nó bị <em>treo</em> trong lúc một giao dịch mới chạy câu INSERT và commit; nó được <em>tiếp tục</em>; bước trừ và bước cộng hỏng chạy trong nó; nó rollback. Số dư về lại 100/100, nhưng bảng nhật ký vẫn giữ "transfer of 80 requested".</p>
 <p class="meo">🧠 Dùng REQUIRES_NEW cho thứ phải sống sót khi thao tác nghiệp vụ hỏng — nhật ký kiểm toán, đếm số lần đăng nhập sai, hàng đợi email gửi đi. Mỗi lần như vậy giữ thêm một kết nối thứ hai của pool trong khi kết nối thứ nhất bị treo, nên giữ nó thật ngắn.</p>`],
-      [19, 'Nuốt lỗi bên trong: UnexpectedRollbackException',
+      [19, ['Swallowing an inner error: UnexpectedRollbackException', 'Nuốt lỗi bên trong: UnexpectedRollbackException'],
         `<p class="y-chinh">🎯 When an inner <code>REQUIRED</code> method fails, it marks the <em>shared</em> transaction rollback-only; catching its exception outside does not undo that mark — at commit Spring rolls back and throws <code>UnexpectedRollbackException</code>.</p>
 <p class="ghi-chu">📄 <code>chuyen-tien/src/main/java/com/example/chuyentien/CreditService.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">@Transactional                                            // REQUIRED (default): JOINS the caller's transaction
@@ -10211,7 +10211,7 @@ DEBUG --- [nio-8080-exec-#] o.s.jdbc.support.JdbcTransactionManager &nbsp;: Glob
 DEBUG --- [nio-8080-exec-#] o.s.jdbc.support.JdbcTransactionManager &nbsp;: Initiating transaction rollback</div>
 <p>Log kể lại bằng chính lời của Spring: "Participating in existing transaction" (nhập vào giao dịch đang có), "Participating transaction failed - marking existing transaction as rollback-only" (phần tham gia hỏng — đánh dấu giao dịch là chỉ được rollback), bên gọi bắt lỗi và đi tiếp, rồi "Global transaction is marked as rollback-only but transactional code requested commit" — và rollback. Bên gọi, tưởng mọi thứ ổn, nhận về một ngoại lệ nó chưa từng ném.</p>
 <p class="meo">🧠 Hai thiết kế trung thực: để ngoại lệ lan lên (cả thao tác hỏng, thường đúng là điều nghiệp vụ muốn), hoặc nếu phần bên trong thật sự độc lập thì cho nó <code>REQUIRES_NEW</code> để lỗi của nó nằm gọn trong giao dịch riêng.</p>`],
-      [20, 'Tự gọi: this.method() không có giao dịch',
+      [20, ['Self-invocation: this.method() has no transaction', 'Tự gọi: this.method() không có giao dịch'],
         `<p class="y-chinh">🎯 <code>@Transactional</code> works through a proxy around the bean: only calls coming from outside pass through it, so a method calling <code>this.transfer()</code> of its own class runs it with no transaction at all.</p>
 <p class="ghi-chu">📄 <code>chuyen-tien/src/main/java/com/example/chuyentien/TransferService.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">public void transferViaThis(int amount) {                 // no @Transactional here…
@@ -10274,7 +10274,7 @@ Content-Length: 268
 <p>Mọi bước in <code>transaction active: false</code>, không có dòng "Creating new transaction" nào, và 80 mất y như khi không có annotation. Tài liệu Spring Framework: "In proxy mode (which is the default), only external method calls coming in through the proxy are intercepted. This means that self-invocation … does not lead to an actual transaction at runtime even if the invoked method is marked with @Transactional." (ở chế độ proxy, chỉ lời gọi từ ngoài đi qua proxy mới bị chặn; tự gọi không tạo ra giao dịch thật dù phương thức được gọi có @Transactional).</p>
 <p>Cách sửa, theo thứ tự nên dùng: chuyển phương thức có giao dịch sang một bean khác và gọi qua bean đó (bài tập 5 đo: ba lần chuyển, mỗi lần nguyên tử, tổng 200); đặt <code>@Transactional</code> lên phương thức được gọi từ ngoài; hoặc dùng <code>TransactionTemplate</code> để mở giao dịch bằng code.</p>
 <div class="pitfall">Cùng luật proxy áp cho <code>@Async</code>, <code>@Cacheable</code> và <code>@PreAuthorize</code> (CS.4) — tự gọi thì bỏ qua cả chúng. Và với proxy theo lớp, từ Spring 6.0 phương thức có giao dịch được là public, protected hay package — nhưng không bao giờ là <code>private</code>.</div>`],
-      [21, 'open-in-view: mặc định BẬT — và vì sao nên tắt',
+      [21, ['open-in-view: ON by default, and why to turn it off', 'open-in-view: mặc định BẬT — và vì sao nên tắt'],
         `<p class="y-chinh">🎯 Boot registers <code>OpenEntityManagerInViewInterceptor</code> unless <code>spring.jpa.open-in-view</code> is set: the persistence context stays open for the whole request, so lazy loading "works" in controllers and views — with SQL outside any transaction and a pooled connection held until the response is written.</p>
 <p>The Spring Boot reference: "If you are running a web application, Spring Boot by default registers OpenEntityManagerInViewInterceptor … If you do not want this behavior, you should set spring.jpa.open-in-view to false." The app <code>oiv-mac-dinh</code> leaves it unset; Boot warns at startup, and the controller's <code>h.getType().getName()</code> sends a query after the service has returned:</p>
 <p class="ghi-chu">▶️ <code>java -jar oiv-mac-dinh.jar</code> — the console while the app starts (the runner drops the time/PID columns):</p>
@@ -10481,7 +10481,7 @@ S --&gt; C : HumanView record — nothing lazy left
 @enduml</code></pre></details>
 <p>Tắt nó không tạo ra vấn đề — nó làm vấn đề lộ ra. Cách sửa là nạp cho xong bên trong service: một <code>join fetch</code>, hay tốt hơn là DTO do câu truy vấn dựng (bài tập 6 trả <code>HumanView</code> bằng một câu SQL ngay trong service).</p>
 <div class="callout">🧭 <strong>LabFlow</strong>: <code>spring.jpa.open-in-view: false</code> trong <code>application.yml</code> từ commit đầu tiên — hết cảnh báo, và mọi lỗi nạp lười hiện ra lúc phát triển thay vì thành những trang chậm trên production.</div>`],
-      [22, 'ddl-auto: ai được phép sửa bảng?',
+      [22, ['ddl-auto: who is allowed to change the tables?', 'ddl-auto: ai được phép sửa bảng?'],
         `<p class="y-chinh">🎯 <code>spring.jpa.hibernate.ddl-auto</code> decides whether Hibernate may change tables: with Flyway in the project, Flyway owns the schema and Hibernate only <code>validate</code>s that the entities match it — a mismatch stops the app at startup.</p>
 <p>The app <code>ddl-validate</code> adds a field to the entity but no migration:</p>
 <p class="ghi-chu">📄 <code>ddl-validate/src/main/java/com/example/ddlvalidate/Human.java</code> (excerpt)</p>
@@ -10518,14 +10518,14 @@ Caused by: org.hibernate.tool.schema.spi.SchemaManagementException: Schema valid
 <p>Flyway migrate trước (V1, V2), rồi Hibernate so và từ chối: "Schema validation: missing column [email] in table [human]". Không có <code>validate</code> thì cùng lỗi đó vẫn khởi động bình thường và hỏng ở truy vấn đầu tiên đọc <code>email</code>, thành một lỗi 500. Bài tập 4 thêm <code>V3__add_email.sql</code> và app lên.</p>
 <p>Các giá trị khác: <code>update</code> cho Hibernate phát <code>ALTER TABLE</code> lúc khởi động — không lịch sử, không ai duyệt, không bao giờ dùng trên CSDL dùng chung; <code>create</code>/<code>create-drop</code> dựng lại bảng (chỉ để demo và test). Tài liệu Spring Boot nói thêm: mặc định bảng chỉ được tự tạo với CSDL nhúng (H2, HSQL, Derby).</p>
 <p class="meo">🧠 Mỗi schema một chủ: Flyway viết, Hibernate kiểm. Hai công cụ cùng sửa bảng là cách "máy em chạy được" ra đời.</p>`],
-      [23, 'Lỗi hay gặp khi làm dữ liệu trong đồ án',
+      [23, ['Common data-layer mistakes in student projects', 'Lỗi hay gặp khi làm dữ liệu trong đồ án'],
         `<p class="y-chinh">🎯 Six symptoms you will meet in a Spring data layer, each with the cause measured in this deck and the fix.</p>
 <p>A list page that gets slower as data grows is N+1 (slides 13–15): count the statements. <code>LazyInitializationException … no session</code> is a lazy relation read outside the transaction (slide 21): load in the service — do not switch open-in-view back on to hide it. Half-written data after an error is a missing transaction: no annotation, a self-call or a checked exception (slides 16, 17, 20). <code>UnexpectedRollbackException</code> is a swallowed inner failure (slide 19). An app that will not start after adding a field is <code>validate</code> doing its job (slide 22). And an entity returned as JSON loops on bidirectional relations and exposes every column — return DTOs, never <code>Page</code> as-is (slide 12, CS.2).</p>
 <div class="pitfall">The common root: trusting short code without reading what it does. Two habits prevent all six — keep the SQL log on in the <code>dev</code> profile, and test data-changing services by reading the data back.</div>`,
         `<p class="y-chinh">🎯 Sáu triệu chứng bạn sẽ gặp ở tầng dữ liệu Spring, mỗi cái kèm nguyên nhân đã đo trong deck này và cách sửa.</p>
 <p>Trang danh sách chậm dần khi dữ liệu lớn lên là N+1 (slide 13–15): đếm số câu. <code>LazyInitializationException … no session</code> là đọc quan hệ lười ngoài giao dịch (slide 21): nạp trong service — đừng bật lại open-in-view để giấu nó. Dữ liệu ghi một nửa sau một lỗi là thiếu giao dịch: không có annotation, tự gọi, hoặc ngoại lệ checked (slide 16, 17, 20). <code>UnexpectedRollbackException</code> là lỗi bên trong bị nuốt (slide 19). App không khởi động sau khi thêm field là <code>validate</code> đang làm đúng việc (slide 22). Và entity trả thẳng ra JSON thì lặp vòng theo quan hệ hai chiều và lộ mọi cột — trả DTO, không bao giờ trả <code>Page</code> nguyên dạng (slide 12, CS.2).</p>
 <div class="pitfall">Gốc chung: tin vào code ngắn mà không đọc nó làm gì. Hai thói quen chặn được cả sáu — bật log SQL trong profile <code>dev</code>, và kiểm thử service ghi dữ liệu bằng cách đọc lại dữ liệu.</div>`],
-      [24, 'Tóm tắt: PRJ301 ↔ Spring Data',
+      [24, ['Summary: PRJ301 ↔ Spring Data', 'Tóm tắt: PRJ301 ↔ Spring Data'],
         `<p class="y-chinh">🎯 Six PRJ301 habits and their Spring Boot 4.1 replacements, two interview answers, and the data-layer rules for LabFlow.</p>
 <p><code>DBContext</code> + <code>DriverManager</code> → a HikariCP pool from <code>spring.datasource.*</code>. <code>setup.sql</code> by hand → Flyway migrations + <code>ddl-auto: validate</code>. A JDBC <code>HumanDAO</code> → JdbcTemplate/JdbcClient for your own SQL, or a <code>JpaRepository</code>. Checked <code>SQLException</code> → unchecked <code>DataAccessException</code> by SQLState. JPQL and <code>persistence.xml</code> → derived queries, <code>@Query</code>, <code>Pageable</code>, DTO projections. <code>setAutoCommit(false)</code> … <code>commit</code> → <code>@Transactional</code>, with its proxy rules.</p>
 <p>Before moving on, do the exercise lesson: finish the DAO with JdbcClient, write queries on the lab tables, fix an N+1, add a migration, fix a self-invocation, and return a DTO with open-in-view off.</p>
@@ -11894,7 +11894,7 @@ const L_cs4_1 = {
 <p>Kiến thức nền đã có: filter ở <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-slide-prj10-1">8.A</a> và filter phân quyền ở <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-on-ch8">8.3</a>, session ở <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-slide-prj5-1">4.A</a>, băm mật khẩu + chủ sở hữu ở <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-asm-4">ASM.4</a>, và proxy ở <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-slide-cs3-2">⭐ CS.3</a>.</p>`),
     walkHead('cs4', 1, 12),
     walk('cs4', [
-      [1, 'Bảo mật: Filter → Spring Security',
+      [1, ['Security: Filter → Spring Security', 'Bảo mật: Filter → Spring Security'],
         `<p class="y-chinh">🎯 Cover: Spring Security is the Chapter 8 filter idea taken all the way — this deck rebuilds the PRJ301 role filter with it, then goes where a React + Spring Boot project needs to go: BCrypt, roles, IDOR, CSRF, CORS, JWT, OAuth2.</p>
 <p>The subtitle is the plan. Part 1 (slides 1–12) stays with a classic server-side app and a session cookie, because that is what you already built in PRJ301. Part 2 (slides 13–26) moves to the shape of LabFlow: a stateless REST API that React calls with a JWT.</p>
 <p>Two habits run through the whole deck: every claim about Spring's behaviour is shown with a real request and response, and every Spring feature is placed next to the PRJ301 code that did the same job by hand.</p>
@@ -11903,7 +11903,7 @@ const L_cs4_1 = {
 <p>Phụ đề chính là kế hoạch. Phần 1 (slide 1–12) ở lại với app dựng HTML phía server và cookie phiên, vì đó là thứ bạn đã làm ở PRJ301. Phần 2 (slide 13–26) chuyển sang hình dạng của LabFlow: API REST không trạng thái (stateless) mà React gọi kèm JWT.</p>
 <p>Hai thói quen xuyên suốt deck: mọi khẳng định về hành vi của Spring đều kèm request và response thật, và mọi tính năng Spring đều đặt cạnh đoạn code PRJ301 đã tự làm việc đó bằng tay.</p>
 <p class="meo">🧠 Câu cần nhớ: <em>Spring Security là một chuỗi servlet filter đứng trước DispatcherServlet — bạn cấu hình nó, hiếm khi phải viết nó</em>.</p>`],
-      [2, 'Từ AuthorizationFilter tự viết tới SecurityFilterChain',
+      [2, ['From a hand-written AuthorizationFilter to SecurityFilterChain', 'Từ AuthorizationFilter tự viết tới SecurityFilterChain'],
         `<p class="y-chinh">🎯 The PRJ301 filter had three branches — public page, not logged in (redirect), wrong role (403); a Spring Security configuration states the same three rules as data and the framework runs them.</p>
 <p>The left side is the real filter of practice 8.3, run on Tomcat:</p>
 <p class="ghi-chu">📄 <code>phan-quyen/src/main/java/filter/AuthorizationFilter.java</code> (excerpt)</p>
@@ -12014,7 +12014,7 @@ SecurityFilterChain web(HttpSecurity http) throws Exception {
 }</code></pre>
 <p>Những thứ biến mất: đọc thuộc tính session <code>"account"</code>, dựng URL <code>next=</code>, <code>setStatus(403)</code> + forward, và nguy cơ quên một URL — luật cuối, <code>anyRequest().authenticated()</code>, khoá mọi thứ bạn không cố ý mở.</p>
 <p class="meo">🧠 Filter PRJ301 trộn hai câu hỏi: <em>bạn là ai?</em> (xác thực — authentication) và <em>bạn có được làm không?</em> (phân quyền — authorization). Spring Security tách chúng ra các filter khác nhau — đó là vốn từ của mọi slide sau.</p>`],
-      [3, 'Hai tầng filter: Tomcat thấy một, Spring Security có mười sáu',
+      [3, ['Two layers of filters: Tomcat sees one, Spring Security has sixteen', 'Hai tầng filter: Tomcat thấy một, Spring Security có mười sáu'],
         `<p class="y-chinh">🎯 Tomcat sees ONE security filter (<code>DelegatingFilterProxy</code>, named <code>springSecurityFilterChain</code>); it hands the request to the <code>FilterChainProxy</code> bean, which runs the first matching <code>SecurityFilterChain</code> — 16 filters in the default chain.</p>
 <p>The app <code>bao-mat-mac-dinh</code> prints both levels at startup: the servlet filters registered in Tomcat (<code>ServletContext.getFilterRegistrations()</code>), then the filters inside each security chain (<code>FilterChainProxy.getFilterChains()</code>):</p>
 <p class="ghi-chu">📄 <code>bao-mat-mac-dinh/src/main/java/com/example/macdinh/FilterReport.java</code> (excerpt)</p>
@@ -12155,7 +12155,7 @@ end note
 @enduml</code></pre></details>
 <p>Những cái tên cần nhận ra: <code>SecurityContextHolderFilter</code> nạp "ai đang đăng nhập" cho request này; <code>CsrfFilter</code> kiểm token; <code>UsernamePasswordAuthenticationFilter</code> xử lý <code>POST /login</code>; <code>ExceptionTranslationFilter</code> biến "chưa đăng nhập" thành chuyển hướng/401 và "không được phép" thành 403; <code>AuthorizationFilter</code> áp các luật URL của bạn. Vì sao cần proxy? Tomcat tự tạo filter, còn Spring dựng bean; <code>DelegatingFilterProxy</code> là cây cầu giữa hai thế giới đó.</p>
 <p class="meo">🧠 Câu trả lời phỏng vấn: "Spring Security cắm vào servlet container bằng một DelegatingFilterProxy duy nhất; sau nó FilterChainProxy chọn SecurityFilterChain theo URL và chạy các filter theo thứ tự."</p>`],
-      [4, 'Chỉ thêm starter, không viết dòng nào: Boot làm gì?',
+      [4, ['Add only the starter, write no code: what does Boot do?', 'Chỉ thêm starter, không viết dòng nào: Boot làm gì?'],
         `<p class="y-chinh">🎯 With only <code>spring-boot-starter-security</code> on the classpath, Boot locks every URL, creates a user <code>user</code> with a random password printed at startup, and answers a browser with a redirect to <code>/login</code> but curl with 401 + HTTP Basic.</p>
 <p class="ghi-chu">📄 <code>bao-mat-mac-dinh/pom.xml</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-xml">&lt;dependency&gt;
@@ -12264,7 +12264,7 @@ Cookie: JSESSIONID=…</code></pre>
 WWW-Authenticate: Basic realm="Realm", charset="UTF-8"</code></pre>
 <p>Mọi response đã mang sẵn các header bảo mật của <code>HeaderWriterFilter</code>: <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code> (không bị nhúng iframe để lừa bấm — clickjacking), <code>Cache-Control: no-store</code> cho trang cần đăng nhập. Ca trình duyệt còn được tạo session: request gốc được cất vào đó để đăng nhập xong đưa bạn quay lại.</p>
 <div class="pitfall">Mật khẩu sinh sẵn đổi mỗi lần khởi động và chỉ dành cho năm phút đầu. Có sinh viên đem nộp luôn — hoặc "sửa" lỗi 401 bằng cách loại bỏ auto-configuration của security. Hãy tự viết <code>SecurityFilterChain</code> và <code>UserDetailsService</code> (slide 5–7).</div>`],
-      [5, 'SecurityFilterChain: lambda DSL của Security 7',
+      [5, ['SecurityFilterChain: the lambda DSL of Security 7', 'SecurityFilterChain: lambda DSL của Security 7'],
         `<p class="y-chinh">🎯 You configure Spring Security by declaring a <code>@Bean SecurityFilterChain</code> built with the lambda DSL of <code>HttpSecurity</code>; Spring Security 7 removed the older styles, so much code found online no longer compiles.</p>
 <p>The URL rules are checked top-down and the first match wins — put specific rules first and <code>anyRequest()</code> last. <code>@EnableMethodSecurity</code> on the configuration class switches on annotations such as <code>@PreAuthorize</code> (slide 11), and the <code>PasswordEncoder</code> bean is slide 8:</p>
 <p class="ghi-chu">📄 <code>phong-lab-sec/src/main/java/com/example/phonglab/SecurityConfig.java</code> (excerpt)</p>
@@ -12287,7 +12287,7 @@ PasswordEncoder passwordEncoder() {
 <p>Bảng trên slide là bảng "dịch" tutorial cũ. <code>WebSecurityConfigurerAdapter</code> bị bỏ từ Spring Security 6.0 (Boot 3). Trang What's New của 7.0 ghi: "Removed <code>and()</code> from the HttpSecurity DSL in favor of using the lambda methods", "Removed <code>authorizeRequests</code> in favor of <code>authorizeHttpRequests</code>", "Removed <code>MvcRequestMatcher</code> and <code>AntPathRequestMatcher</code> in favor of <code>PathPatternRequestMatcher</code>".</p>
 <div class="callout">🕰 <strong>Ở Spring Boot 3.x</strong> (Spring Security 6.x) kiểu lambda ở đây chạy y nguyên, nhưng <code>.and()</code> vẫn biên dịch được (deprecated) và <code>authorizeRequests()</code> vẫn còn. Tutorial nào <code>extends WebSecurityConfigurerAdapter</code> là Boot 2 — đọc lấy ý, đừng chép.</div>
 <div class="pitfall">Lỗi thứ tự luật: <code>.anyRequest().authenticated()</code> rồi mới <code>.requestMatchers("/public/**").permitAll()</code> — luật thứ hai không bao giờ tới lượt, và Spring Security từ chối dựng chain như vậy ngay lúc khởi động. Cụ thể trước, chung sau.</div>`],
-      [6, 'Đăng nhập form: ai làm việc gì?',
+      [6, ['Form login: who does what?', 'Đăng nhập form: ai làm việc gì?'],
         `<p class="y-chinh">🎯 <code>POST /login</code> passes through eight collaborators: the filter reads the form, <code>ProviderManager</code> asks <code>DaoAuthenticationProvider</code>, which loads the user through YOUR <code>UserDetailsService</code> and compares the password with the <code>PasswordEncoder</code>; then the session id is changed, the context is stored in the session and you are redirected.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/PRJ301/uml/b60c23d8ac6fbbd4a170fe879e58ad3d4013d2d5.svg" alt="POST /login in Spring Security 7.1 — who does what" loading="lazy" /><p class="chu-thich">🧩 POST /login in Spring Security 7.1 — who does what</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -12456,7 +12456,7 @@ public class LoginController extends HttpServlet {
 }</code></pre>
 <p>Trong Spring Security chỉ có hai ô là của bạn: ④ cách tìm một người dùng, và việc chọn ⑤. Phần còn lại là code framework với hành vi đã biết, đã kiểm (so mật khẩu không lộ thời gian, băm "giả" khi người dùng không tồn tại, chống session fixation).</p>
 <p class="meo">🧠 <code>Authentication</code> là đối tượng đi qua các ô này: trước đăng nhập nó chứa tên và mật khẩu đã gõ; sau đăng nhập nó chứa <code>UserDetails</code> và các quyền (authorities), còn mật khẩu bị xoá đi.</p>`],
-      [7, 'UserDetailsService đọc tài khoản từ PostgreSQL',
+      [7, ['UserDetailsService reads accounts from PostgreSQL', 'UserDetailsService đọc tài khoản từ PostgreSQL'],
         `<p class="y-chinh">🎯 <code>UserDetailsService.loadUserByUsername</code> is a one-query DAO: find the row by username and return the hash, the role and the enabled flag — it never compares passwords.</p>
 <p class="ghi-chu">📄 <code>phong-lab-sec/src/main/java/com/example/phonglab/DbUserDetailsService.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">@Override
@@ -12525,7 +12525,7 @@ public UserDetails loadUserByUsername(String username) {
 <p>So với DAO PRJ301 của bài 8.3, vốn hỏi CSDL <code>WHERE username = ? AND password = ?</code> — chỉ chạy được với mật khẩu chữ thường. Với mã băm, CSDL không so được: mã băm có salt ngẫu nhiên, nên app phải nạp nó lên và để bộ mã hoá kiểm. <code>.roles("STUDENT")</code> lưu quyền <code>ROLE_STUDENT</code>; tên không có thì phải ném <code>UsernameNotFoundException</code> (Spring sau đó giấu nó thành "Bad credentials", slide 9).</p>
 <div class="callout">🐘 <strong>PostgreSQL</strong>: câu truy vấn vẫn dùng tham số (<code>?</code>), đúng luật PreparedStatement của Chương 5. Một <code>@Service</code> duy nhất cài đặt <code>UserDetailsService</code> được Boot nhận và gắn vào provider — không cần cấu hình thêm.</div>
 <div class="pitfall">Trả <code>null</code> từ <code>loadUserByUsername</code> thay vì ném ngoại lệ sẽ sinh <code>InternalAuthenticationServiceException</code>, bị ghi log như lỗi server — và một form đăng nhập "thỉnh thoảng sập".</div>`],
-      [8, 'PasswordEncoder: BCrypt và tiền tố {bcrypt}',
+      [8, ['PasswordEncoder: BCrypt and the {bcrypt} prefix', 'PasswordEncoder: BCrypt và tiền tố {bcrypt}'],
         `<p class="y-chinh">🎯 Store passwords as BCrypt hashes behind a <code>DelegatingPasswordEncoder</code>: the <code>{id}</code> prefix says which algorithm made each hash, so new hashes are BCrypt while older formats can still be checked and upgraded.</p>
 <p>Anatomy of a stored value: <code>{bcrypt}</code> (encoder id) · <code>$2a</code> (BCrypt version) · <code>$10</code> (cost: 2¹⁰ rounds) · 22 characters of salt · 31 characters of hash. The salt is random per call, so the same password never gives the same hash — that is why the database cannot compare passwords for you.</p>
 <p>ASM.4 did the same job with PBKDF2 written by hand — slow on purpose (600,000 iterations), a 16-byte salt, constant-time comparison:</p>
@@ -12550,7 +12550,7 @@ private static final SecureRandom RANDOM = new SecureRandom();</code></pre>
 <p>Trong Spring, <code>PasswordEncoderFactories.createDelegatingPasswordEncoder()</code> cho cùng những bảo đảm đó bằng một dòng (slide 5). Bảng của nó còn biết <code>{noop}</code> (chữ thường, chỉ để demo), <code>{pbkdf2…}</code>, <code>{scrypt…}</code>, <code>{argon2…}</code>; mã băm không có id thì đăng nhập hỏng (bài tập 1 đo câu báo lỗi).</p>
 <div class="pitfall">BCrypt chỉ nhìn 72 byte đầu, và Spring Security 7.1 từ chối băm mật khẩu dài hơn ("password cannot be more than 72 bytes", đọc trong mã nguồn 7.1.1). Chữ tiếng Việt có dấu chiếm 2–3 byte trong UTF-8 — giới hạn độ dài mật khẩu trong DTO đăng ký (bài tập 2 CS.2 đã dùng 8–72).</div>
 <p class="meo">🧠 Băm là một chiều: không có chức năng "giải mã mật khẩu", chỉ có <code>matches(raw, hash)</code>. Chức năng "quên mật khẩu" phải gửi link đặt lại, không bao giờ gửi mật khẩu cũ.</p>`],
-      [9, 'Đăng nhập, phiên, đăng xuất — đo thật',
+      [9, ['Login, session, logout: measured', 'Đăng nhập, phiên, đăng xuất — đo thật'],
         `<p class="y-chinh">🎯 Measured: a wrong password and an unknown user get the same answer, a disabled account is refused, a good login returns a NEW session id and sends you back to the page you first asked for; logout is a POST with a CSRF token.</p>
 <p>The browser asks for <code>/bookings</code> without a session, is sent to <code>/login</code>, and reads the generated login page (its hidden <code>_csrf</code> field is captured for the next requests):</p>
 <p class="nhan">📤 Request sent to the Spring Boot app → 📥 the REAL response the app returned (embedded Tomcat)</p>
@@ -12867,7 +12867,7 @@ Cookie: JSESSIONID=…(2)</code></pre>
 <pre class="http-res"><code class="language-http">HTTP/1.1 302
 Location: http://localhost:8080/login</code></pre>
 <div class="callout">🕰 <strong>Ở Spring Boot 3.x</strong> cùng <code>/me</code> đó chỉ liệt kê <code>ROLE_STUDENT</code> — quyền "yếu tố" (factor) không có trong Spring Security 6.</div>`],
-      [10, 'Phân quyền theo URL: 302, 403 và luật khớp đầu tiên',
+      [10, ['Authorization by URL: 302, 403 and the first matching rule', 'Phân quyền theo URL: 302, 403 và luật khớp đầu tiên'],
         `<p class="y-chinh">🎯 URL rules answer "may this request pass?": not logged in ⇒ the entry point (302 to login for a browser, 401 for an API); logged in with the wrong role ⇒ 403 — the same two branches as the PRJ301 filter.</p>
 <p>A permitted URL, then the student <code>an</code> on an admin URL, then the admin on the same URL (the list never contains <code>password_hash</code>, even for an admin):</p>
 <p class="nhan">📤 Request sent to the Spring Boot app → 📥 the REAL response the app returned (embedded Tomcat)</p>
@@ -13064,7 +13064,7 @@ Content-Length: 223
 <div class="out log">AuthorizationFilter: staff1 (STAFF) denied /admin/users</div>
 <p>Bên trong Spring, <code>AuthorizationFilter</code> ném ngoại lệ, và <code>ExceptionTranslationFilter</code> quyết định: <code>AuthenticationException</code> (hoặc người dùng vô danh) thì bắt đầu xác thực, <code>AccessDeniedException</code> với người đã biết thì thành 403. <code>hasRole("ADMIN")</code> kiểm quyền <code>ROLE_ADMIN</code>; <code>hasAuthority</code> kiểm đúng chuỗi — lẫn hai cái là bài tập 2.</p>
 <div class="pitfall">Chỉ "bảo vệ" menu: giấu link "Admin" khỏi trang không phải là bảo mật — URL vẫn trả lời. Mọi URL cần bảo vệ phải có luật (hoặc kiểm ở phương thức) trên server.</div>`],
-      [11, 'Phân quyền theo phương thức: @PreAuthorize',
+      [11, ['Authorization by method: @PreAuthorize', 'Phân quyền theo phương thức: @PreAuthorize'],
         `<p class="y-chinh">🎯 With <code>@EnableMethodSecurity</code>, <code>@PreAuthorize</code> checks a rule before a service method runs and <code>@PostAuthorize</code> checks the returned object — authorisation that stays with the business code, whichever controller calls it.</p>
 <p class="ghi-chu">📄 <code>phong-lab-sec/src/main/java/com/example/phonglab/BookingService.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">@PreAuthorize("hasRole('LECTURER')")                       // checked BEFORE the method body runs
@@ -13187,7 +13187,7 @@ Content-Length: 128
 }</code></pre>
 <p>Method security chạy qua một proxy bọc bean, y như <code>@Transactional</code> ở CS.3, nên cũng chung những điểm mù. Bài tập 2 đo chúng: lời gọi <code>this.adminReport()</code> trong cùng lớp chạy được với sinh viên (200), đối tượng tạo bằng <code>new</code> chạy được với sinh viên (200), và <code>hasAuthority('ADMIN')</code> từ chối chính admin (403) vì quyền là <code>ROLE_ADMIN</code>. Quên <code>@EnableMethodSecurity</code> cho kết quả như ca <code>new</code>: không có proxy, annotation bị bỏ qua mà không báo gì.</p>
 <p class="meo">🧠 Phân lớp: luật URL canh cửa (rẻ, thô), luật phương thức canh hành động (chính xác, dùng lại được khi gọi từ job định kỳ hay API thứ hai). Dùng cả hai.</p>`],
-      [12, 'IDOR: đổi số trong URL là xem được của người khác',
+      [12, ['IDOR: change the number in the URL and see someone else\'s data', 'IDOR: đổi số trong URL là xem được của người khác'],
         `<p class="y-chinh">🎯 IDOR (Insecure Direct Object Reference): a logged-in user with the right role changes an id in the URL and reaches someone else's record — roles cannot stop it, only an ownership check can.</p>
 <p>The student <code>an</code> owns bookings #1 and #2. The endpoint without a check happily returns <code>binh</code>'s booking #3; the checked endpoint refuses it (<code>@PostAuthorize</code> of slide 11):</p>
 <p class="nhan">📤 Request sent to the Spring Boot app → 📥 the REAL response the app returned (embedded Tomcat)</p>
@@ -13509,7 +13509,7 @@ const L_cs4_2 = {
 </table>`),
     walkHead('cs4', 13, 26),
     walk('cs4', [
-      [13, 'CSRF: trình duyệt tự gửi cookie — kể cả cho site khác',
+      [13, ['CSRF: the browser sends cookies by itself, even for another site', 'CSRF: trình duyệt tự gửi cookie — kể cả cho site khác'],
         `<p class="y-chinh">🎯 CSRF (Cross-Site Request Forgery): another site makes YOUR browser send a request to LabFlow, and the browser attaches LabFlow's session cookie by itself; a secret token that the other site cannot read is what tells the forged request apart.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/PRJ301/uml/6cacd3ff02ec6eb2beff66418c8317f90ea6483f.svg" alt="CSRF: the browser attaches the session cookie even to a request started by another site" loading="lazy" /><p class="chu-thich">🧩 CSRF: the browser attaches the session cookie even to a request started by another site</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -13690,7 +13690,7 @@ Content-Length: 118
 }</code></pre>
 <p>Chỉ các method đổi dữ liệu bị kiểm (POST, PUT, PATCH, DELETE) — thêm một lý do để GET không bao giờ đổi dữ liệu. Form Thymeleaf dùng <code>th:action</code> tự có ô ẩn <code>_csrf</code>; form HTML hay JSP tự viết thì phải tự thêm. Từ Spring Security 6, token được trộn với một giá trị ngẫu nhiên mỗi request (chống tấn công BREACH), nên chuỗi chữ đổi mà vẫn hợp lệ.</p>
 <p class="meo">🧠 PRJ301 không cần bài này chỉ vì mọi demo chạy trên một site. Một form ở tên miền khác POST tới servlet của bạn hồi đó vẫn chạy — đúng kiểu tấn công ở trên.</p>`],
-      [14, 'CSRF: khi nào cần, khi nào được tắt',
+      [14, ['CSRF: when you need it, when you may turn it off', 'CSRF: khi nào cần, khi nào được tắt'],
         `<p class="y-chinh">🎯 CSRF matters exactly when the browser sends your proof of identity by itself — a cookie; with a Bearer token in a header that JavaScript must add, there is nothing to forge, and CSRF can be disabled.</p>
 <p>Four situations from this deck, each measured: a server-rendered app with a session (keep the default); a React app that also uses the session cookie (keep CSRF, use <code>csrf.spa()</code> — exercise 6: the token travels in a readable cookie <code>XSRF-TOKEN</code> and comes back in the header <code>X-XSRF-TOKEN</code>); a JWT in the <code>Authorization</code> header (disable); a refresh token in a cookie (narrow it with <code>SameSite=Strict</code> and <code>Path=/api/auth</code>, slide 20).</p>
 <p class="ghi-chu">📄 <code>bt-csrf-spa/src/main/java/com/example/btcsrf/SecurityConfig.java</code> (excerpt)</p>
@@ -13761,7 +13761,7 @@ Content-Type: text/plain;charset=UTF-8
 booked by an</code></pre>
 <div class="callout">🕰 <strong>Ở Spring Boot 3.x</strong> (Spring Security 6.x) không có <code>csrf.spa()</code> — nó nằm trong What's New của 7.0 ("Added support for SPA-based CSRF configuration"). Tài liệu 6.x chỉ cách tự viết <code>SpaCsrfTokenRequestHandler</code> cộng một filter nạp token; chỉ chép cách đó khi làm dự án 3.x.</div>
 <div class="pitfall">"CSRF phiền quá, tắt đi" trong khi API vẫn nhận cookie phiên — đó là một lỗ CSRF thật. Slide 22 đo nó: một chain API bỏ STATELESS trả 200 cho request chỉ mang cookie.</div>`],
-      [15, 'CORS: React ở :5173 gọi API ở :8080',
+      [15, ['CORS: React on :5173 calls an API on :8080', 'CORS: React ở :5173 gọi API ở :8080'],
         `<p class="y-chinh">🎯 CORS is the browser asking the API "may a page from <code>http://localhost:5173</code> call you?" — a preflight <code>OPTIONS</code> request answered with <code>Access-Control-Allow-*</code> headers; Spring Security answers it from a <code>CorsConfigurationSource</code> bean.</p>
 <p class="ghi-chu">📄 <code>jwt-api/src/main/java/com/example/jwtapi/SecurityConfig.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">@Bean
@@ -13902,7 +13902,7 @@ Access-Control-Allow-Headers: authorization
 Access-Control-Max-Age: 3600</code></pre>
 <p>Các header <code>Vary</code> báo cho bộ nhớ đệm rằng câu trả lời phụ thuộc origin. <code>Access-Control-Max-Age: 3600</code> cho trình duyệt bỏ qua preflight trong một giờ. <code>http.cors(...)</code> phải có trong chain: preflight không mang token, thiếu xử lý CORS thì nó bị trả 401 trước khi logic CORS nào chạy.</p>
 <div class="pitfall">CORS bảo vệ trình duyệt của người dùng, không bảo vệ server: curl, Postman và các server khác không gửi <code>Origin</code> và bỏ qua CORS hoàn toàn (bài tập 4 đo). Xác thực vẫn là việc của security chain. Còn <code>allowedOrigins("*")</code> kèm credentials thì Spring từ chối lúc nhận request — 500 cho mọi preflight (bài tập 4).</div>`],
-      [16, 'Session hay JWT?',
+      [16, ['Session or JWT?', 'Session hay JWT?'],
         `<p class="y-chinh">🎯 A session keeps the login on the server and gives the browser a cookie; a JWT keeps nothing on the server and gives the client a signed token to send in a header — each choice moves a problem somewhere else.</p>
 <p>Read the table by rows. Revocation: a session dies when you invalidate it; a JWT lives until its <code>exp</code>, so access tokens are short and paired with a refresh token (slide 20). Scaling: a session needs a shared store (Redis, database) once there are two servers; any server with the key can check a JWT. CSRF follows the cookie (slide 14). XSS follows wherever JavaScript can read the token (slide 21).</p>
 <p>The rule of thumb: Thymeleaf pages and an internal admin tool → session and form login (part 1). A React or mobile client talking to a REST API → JWT. Many teams use both in one app: form login for <code>/admin</code>, JWT for <code>/api</code> — which is exactly where the trap of slide 22 lives.</p>
@@ -13913,7 +13913,7 @@ Access-Control-Max-Age: 3600</code></pre>
 <p>Quy tắc dễ nhớ: trang Thymeleaf và công cụ admin nội bộ → session và form login (phần 1). Client React hay mobile gọi API REST → JWT. Nhiều nhóm dùng cả hai trong một app: form login cho <code>/admin</code>, JWT cho <code>/api</code> — chính là chỗ cái bẫy ở slide 22 nằm.</p>
 <p class="meo">🧠 Câu trả lời phỏng vấn: "Stateless nghĩa là server không nhớ người dùng giữa các request; mỗi request tự mang bằng chứng, và server kiểm bằng khoá thay vì tra cứu."</p>
 <div class="callout">🧭 <strong>LabFlow</strong> (ví dụ minh hoạ): SPA React + REST ⇒ JWT access token (15 phút, trong bộ nhớ) + refresh token (7 ngày, cookie HttpOnly, xoay vòng) — đúng thiết kế của <code>jwt-api</code>.</div>`],
-      [17, 'JWT: ba phần, và ai cũng đọc được phần giữa',
+      [17, ['JWT: three parts, and anyone can read the middle one', 'JWT: ba phần, và ai cũng đọc được phần giữa'],
         `<p class="y-chinh">🎯 A JWT is <code>header.payload.signature</code> in Base64URL: anyone can read the payload, nobody can change it without the key — signing is not encryption.</p>
 <p>The token of <code>jwt-api</code> is issued with Spring's <code>JwtEncoder</code> (Nimbus underneath). Registered claims (RFC 7519): <code>iss</code> who issued it, <code>sub</code> who it is about, <code>iat</code>/<code>exp</code> issued and expiry times in seconds; <code>roles</code> is our own claim:</p>
 <p class="ghi-chu">📄 <code>jwt-api/src/main/java/com/example/jwtapi/TokenService.java</code> (excerpt)</p>
@@ -14044,7 +14044,7 @@ JwtDecoder jwtDecoder(SecretKey key, JwtProps props) {
     return decoder;
 }</code></pre>
 <div class="pitfall">Nhét dữ liệu cá nhân (số điện thoại, số CCCD, email) hay bất cứ gì bí mật vào payload: ai thấy token là đọc được — công cụ trình duyệt, log, proxy. Chỉ để id và vai trò.</div>`],
-      [18, 'Resource server: Spring kiểm JWT cho bạn',
+      [18, ['Resource server: Spring checks the JWT for you', 'Resource server: Spring kiểm JWT cho bạn'],
         `<p class="y-chinh">🎯 <code>oauth2ResourceServer(jwt)</code> adds <code>BearerTokenAuthenticationFilter</code>: it reads <code>Authorization: Bearer …</code>, verifies the token with your <code>JwtDecoder</code> and turns its claims into authorities — your controllers just receive a verified <code>Jwt</code>.</p>
 <p class="ghi-chu">📄 <code>jwt-api/src/main/java/com/example/jwtapi/SecurityConfig.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">@Bean
@@ -14187,7 +14187,7 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.…</code></pre>
 WWW-Authenticate: Bearer error="insufficient_scope", error_description="The request requires higher privileges than provided by the access token.", error_uri="https://tools.ietf.org/html/rfc6750#section-3.1"</code></pre>
 <p>Các câu trả lời lỗi theo RFC 6750: 401 kèm <code>WWW-Authenticate: Bearer</code>, 403 kèm <code>error="insufficient_scope"</code>. <code>FACTOR_BEARER</code> là quyền "yếu tố" của Spring Security 7 cho "đã xác thực bằng bearer token". Không có converter, Spring đọc claim chuẩn <code>scope</code> (quyền <code>SCOPE_…</code>) và bỏ qua <code>roles</code> — mọi <code>hasRole</code> khi đó trả 403 (bài tập 5 cho thấy quyền của một token như vậy).</p>
 <div class="callout">🕰 <strong>Ở Spring Boot 3.x</strong> starter tên là <code>spring-boot-starter-oauth2-resource-server</code> (Boot 4: <code>spring-boot-starter-security-oauth2-resource-server</code>), và header 401 không có tham số <code>resource_metadata</code> — metadata cho protected resource (RFC 9728) có từ Spring Security 7.0 (đã kiểm trong mã nguồn 6.5.11 và 7.0.0).</div>`],
-      [19, 'Token hết hạn, token bị sửa, token không ký',
+      [19, ['An expired token, a modified token, an unsigned token', 'Token hết hạn, token bị sửa, token không ký'],
         `<p class="y-chinh">🎯 The resource server rejects an expired token, a token whose payload was edited, an unsigned token and garbage — all with 401 <code>invalid_token</code>; but by default it ACCEPTS a correctly signed token that has no <code>exp</code> at all.</p>
 <p>A forged payload (<code>"roles":["ADMIN"]</code>, expiry in 2100) with the old signature, and a token that expired two minutes ago (issued by a demo-only endpoint that exists when <code>app.dev-tools=true</code>, so we need not wait 15 minutes):</p>
 <p class="nhan">📤 Request sent to the Spring Boot app → 📥 the REAL response the app returned (embedded Tomcat)</p>
@@ -14304,7 +14304,7 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.…</code></pre>
 <pre class="http-res"><code class="language-http">HTTP/1.1 401
 WWW-Authenticate: Bearer error="invalid_token", error_description="An error occurred while attempting to decode the Jwt: exp is required", error_uri="https://tools.ietf.org/html/rfc6750#section-3.1", resource_metadata="http://localhost:8080/.well-known/oauth-protected-resource"</code></pre>
 <p class="meo">🧠 Bộ kiểm mặc định còn nới 60 giây lệch đồng hồ giữa các server, kiểm <code>nbf</code> nếu có, và kiểm header <code>typ</code>, khi có, phải là <code>JWT</code> (có trong bộ mặc định 7.1.1; bộ mặc định 6.5.11 chưa kiểm <code>typ</code> — đều đọc trong mã nguồn). <code>createDefaultWithIssuer("labflow")</code> thêm phép kiểm <code>iss</code> mà <code>jwt-api</code> dùng.</p>`],
-      [20, 'Refresh token: xoay vòng và bắt kẻ dùng lại',
+      [20, ['Refresh tokens: rotation, and catching reuse', 'Refresh token: xoay vòng và bắt kẻ dùng lại'],
         `<p class="y-chinh">🎯 The refresh token is a long-lived random string in an HttpOnly cookie; each use returns a new one (rotation), and using an old one again proves it was stolen — the whole family is revoked.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/PRJ301/uml/afb59d5095c20fe998925663bcda809ae0954f4a.svg" alt="React + JWT: short access token in memory, rotating refresh token in an HttpOnly cookie" loading="lazy" /><p class="chu-thich">🧩 React + JWT: short access token in memory, rotating refresh token in an HttpOnly cookie</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -14633,7 +14633,7 @@ Content-Length: 150
   "authorities" : [ "ROLE_STUDENT", "FACTOR_BEARER" ]
 }</code></pre>
 <div class="pitfall">Đo được khi viết app này: bản đầu đánh dấu thu hồi cả họ rồi ném ngoại lệ trong cùng phương thức <code>@Transactional</code> — RuntimeException làm rollback lệnh thu hồi (luật rollback ở CS.3), và token "đã thu hồi" vẫn dùng được. <code>noRollbackFor = InvalidRefreshToken.class</code> sửa được.</div>`],
-      [21, 'Phía React: cất token ở đâu?',
+      [21, ['The React side: where to keep the token?', 'Phía React: cất token ở đâu?'],
         `<p class="y-chinh">🎯 Keep the access token in JavaScript memory and the refresh token in an HttpOnly cookie; avoid <code>localStorage</code>, which any script on the page — including one injected through an XSS bug — can read and send away.</p>
 <p>The trade-offs of the table: <code>localStorage</code> survives F5 but is readable by every script; memory is lost on F5, so the app calls <code>/api/auth/refresh</code> when it starts; the HttpOnly cookie cannot be read by scripts at all, but the browser sends it by itself — hence <code>SameSite=Strict</code> and the narrow path.</p>
 <pre><code class="language-javascript">let accessToken = null;                         // memory only, never localStorage
@@ -14668,7 +14668,7 @@ export async function api(url, opts = {}) {
 }</code></pre>
 <p>Khi dev server React ở <code>:5173</code> và API ở <code>:8080</code>, <code>credentials: "include"</code> cộng <code>setAllowCredentials(true)</code> (slide 15) cho cookie refresh đi kèm; trên production cả hai thường nằm sau một tên miền và nginx, CORS biến mất.</p>
 <div class="pitfall">Không chỗ cất nào chống XSS hoàn toàn: script độc vẫn gọi API thay bạn khi trang đang mở. Sửa XSS từ gốc — React mặc định thoát ký tự, tránh <code>dangerouslySetInnerHTML</code>, đặt header Content-Security-Policy.</div>`],
-      [22, 'Bí ẩn: chain STATELESS mà vẫn Set-Cookie: JSESSIONID',
+      [22, ['The mystery: a STATELESS chain that still sends Set-Cookie: JSESSIONID', 'Bí ẩn: chain STATELESS mà vẫn Set-Cookie: JSESSIONID'],
         `<p class="y-chinh">🎯 Solved: calling <code>sessionCreationPolicy(STATELESS)</code> re-enables <code>SessionManagementFilter</code>; with nothing stored, every Bearer request looks like a fresh login, and session-fixation protection changes the id of the session cookie the browser already had — hence a new <code>Set-Cookie: JSESSIONID</code> on each API call.</p>
 <p>The symptom was first seen in the runner's self-test app: a STATELESS JWT chain answering <code>Set-Cookie</code>. <code>hai-chuoi-cookie</code> reproduces it with one web chain (form login) and three API chains, a session listener (Ch.9) that prints which Spring class created a session or changed its id, and a report of which chains contain a <code>SessionManagementFilter</code>:</p>
 <p class="ghi-chu">📄 <code>hai-chuoi-cookie/src/main/java/com/example/haichuoi/SecurityConfig.java</code> (excerpt)</p>
@@ -14935,7 +14935,7 @@ Content-Type: application/json
   "authenticatedBy" : "UsernamePasswordAuthenticationToken"
 }</code></pre>
 <div class="pitfall">Tác hại trong app thật: React bắn hai lời gọi API cùng lúc với cùng cookie, lời gọi đầu đổi mã, lời gọi sau tới với mã đã chết — và phần admin "tự nhiên" đá người dùng ra. API thuần JWT không có form login thì không bao giờ có cookie phiên, nên lỗi không thể xuất hiện ở đó.</div>`],
-      [23, 'oauth2-resource-server hay tự viết "JwtFilter"?',
+      [23, ['oauth2-resource-server, or your own "JwtFilter"?', 'oauth2-resource-server hay tự viết "JwtFilter"?'],
         `<p class="y-chinh">🎯 Prefer the resource server: a hand-written "JwtFilter" must remember every check itself, and the classic version measured here accepts a hand-typed unsigned token as ADMIN.</p>
 <p>The filter below is the shape found in many tutorials, with three bugs: it parses instead of verifying, ignores <code>exp</code>, and swallows errors:</p>
 <p class="ghi-chu">📄 <code>bt-jwt-tu-viet/src/main/java/com/example/btjwt/NaiveJwtFilter.java</code> (excerpt)</p>
@@ -15038,7 +15038,7 @@ Content-Type: application/json
 <div class="out log">NaiveJwtFilter ignored a bad token: ParseException</div>
 <p>Bảng so sánh: resource server kiểm chữ ký và thuật toán, áp các bộ kiểm <code>exp</code>/<code>nbf</code>/<code>typ</code>/<code>iss</code>, trả 401 kèm <code>WWW-Authenticate</code> (lỗi bị nuốt thì thành người vô danh và 403 không lời giải thích), và chuyển sang RS256 hay Keycloak chỉ là đổi decoder. Phát hành token vẫn là code của bạn (<code>JwtEncoder</code>, slide 17).</p>
 <p class="meo">🧠 Câu hỏi phỏng vấn: "Decode và verify một JWT khác nhau thế nào?" — decode (<code>JWTParser.parse</code>, <code>JWT.decode</code> của java-jwt) chỉ đọc Base64; verify kiểm chữ ký bằng khoá và một thuật toán cố định, rồi mới kiểm claim.</p>`],
-      [24, 'Đăng nhập bằng Google (OAuth2 / OIDC): tổng quan',
+      [24, ['Signing in with Google (OAuth2 / OIDC): an overview', 'Đăng nhập bằng Google (OAuth2 / OIDC): tổng quan'],
         `<p class="y-chinh">🎯 "Sign in with Google" is OAuth 2.0 authorization code + OpenID Connect: Spring redirects the user to Google, Google redirects back with a one-time code, Spring exchanges it for tokens and verifies the ID token — four lines of yml and <code>oauth2Login()</code>.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/PRJ301/uml/e451c9fae525ae5b4093b45874ac504fe00f313d.svg" alt="&quot;Sign in with Google&quot;: authorization code + OpenID Connect + PKCE" loading="lazy" /><p class="chu-thich">🧩 "Sign in with Google": authorization code + OpenID Connect + PKCE</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -15151,7 +15151,7 @@ String me(@AuthenticationPrincipal OidcUser user) {   // sau Google: email, tên
 }</code></pre>
 <div class="callout">🕰 <strong>Ở Spring Boot 3.x</strong> starter tên <code>spring-boot-starter-oauth2-client</code> (nay deprecated, thay bằng <code>spring-boot-starter-security-oauth2-client</code>), và PKCE chỉ bật cho public client; ở Spring Security 7 <code>ClientSettings.requireProofKey</code> mặc định true (6.5.11: false, đều đọc trong mã nguồn) — nên mới có <code>code_challenge</code> ở trên.</div>
 <div class="callout">🧭 <strong>LabFlow</strong> (ví dụ minh hoạ): với front-end React, để backend làm phần đăng nhập Google, rồi phát JWT và cookie refresh của chính LabFlow y như <code>jwt-api</code>; app React không bao giờ thấy token của Google.</div>`],
-      [25, 'Lỗi bảo mật hay gặp trong đồ án',
+      [25, ['Common security mistakes in student projects', 'Lỗi bảo mật hay gặp trong đồ án'],
         `<p class="y-chinh">🎯 Eight mistakes that cost points in student projects — most of them measured in this deck, each with its fix.</p>
 <p><strong>Secret in Git</strong> → anyone who reads the repository can sign an ADMIN token; use an environment variable, and if it leaked, change the key (every token dies). <strong>Forgotten environment variable</strong> → measured in exercise 7: <code>app.jwt.secret</code> silently becomes the text <code>&#36;{APP_JWT_SECRET}</code>, the app starts, and login answers an empty 401 that is really a 500; validate at startup and permit <code>/error</code>.</p>
 <p class="ghi-chu">▶️ <code>java -jar quen-secret.jar</code> — the console while the app starts (the runner drops the time/PID columns):</p>
@@ -15164,7 +15164,7 @@ String me(@AuthenticationPrincipal OidcUser user) {   // sau Google: email, tên
 <div class="out log">app.jwt.secret = "&#36;{APP_JWT_SECRET}" (17 bytes)</div>
 <p><strong>Không <code>exp</code> / token sống 30 ngày</strong> → lộ một lần là dùng mãi; access 15 phút + refresh xoay vòng. <strong><code>"*"</code> + credentials</strong> → 500 cho mọi preflight; liệt kê origin. <strong>Kiểm vai trò mà không kiểm chủ sở hữu</strong> → IDOR. <strong>Mật khẩu chữ thường, MD5 hay SHA-1</strong> → CSDL bị lấy là thành danh sách mật khẩu; <code>{bcrypt}</code> và nâng cấp mã băm cũ khi đăng nhập (bài tập 1). <strong>Trả entity <code>User</code></strong> → <code>password_hash</code> nằm trong JSON; dùng DTO. <strong>"Sai mật khẩu" khác "không có tài khoản"</strong> → dò được tên đăng nhập; một câu chung (mặc định của Spring).</p>
 <div class="pitfall">Trước buổi demo, hãy thử phá chính app của mình: đổi một id, gọi URL admin bằng token sinh viên, gửi token sửa một chữ, gọi API từ trang ở cổng khác, rồi đọc mã trạng thái trả về.</div>`],
-      [26, 'Tóm tắt và nối sang LabFlow',
+      [26, ['Summary, and the link to LabFlow', 'Tóm tắt và nối sang LabFlow'],
         `<p class="y-chinh">🎯 The deck in five lines, plus the security shape of LabFlow: one stateless <code>/api/**</code> chain with a resource server, an auth controller for login/refresh/logout, roles in a claim, ownership checks in every service, CORS for the real origins.</p>
 <p>Spring Security is a filter chain; you write the user lookup and pick BCrypt; authorisation has three layers — URL, method, owner. CSRF follows cookies; CORS is a browser rule. A JWT API verifies signature, <code>exp</code> and <code>iss</code>, keeps access tokens short and refresh tokens rotating in an HttpOnly cookie.</p>
 <div class="callout">🧭 <strong>LabFlow</strong> (illustration): package <code>vn.labflow.auth</code> (<code>AuthController</code>, <code>TokenService</code>, <code>RefreshTokenStore</code>, <code>SecurityConfig</code>); <code>APP_JWT_SECRET</code> checked at startup; roles <code>STUDENT/LECTURER/ADMIN</code>; every booking query filtered by owner unless the caller is a lecturer; CORS for <code>http://localhost:5173</code> and the production domain.</div>
@@ -16775,7 +16775,7 @@ const L_cs5_1 = {
 <p>Không lặp lại ở đây: MVC, mã trạng thái và <code>ProblemDetail</code> đầu tiên ở <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-slide-cs2-2">⭐ CS.2</a>; repository, luật <code>@Transactional</code> và phân trang cơ bản ở <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-slide-cs3-1">⭐ CS.3</a>. Góc nhìn thiết kế của cùng các quyết định này — stereotype COMET ánh xạ sang lớp Spring, đo coupling và cohesion — ở SWD392 <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-cs4-1">⭐ CS.4</a>; kiến trúc ở quy mô lớn hơn (modular monolith, hexagonal, ArchUnit) là khoá <a href="/courses/software-architecture">Software Architecture</a>.</p>`),
     walkHead('cs5', 1, 12),
     walk('cs5', [
-      [1, 'Kiến trúc dự án Spring Boot thực chiến',
+      [1, ['Architecture of a real Spring Boot project', 'Kiến trúc dự án Spring Boot thực chiến'],
         `<p class="y-chinh">🎯 Cover: one small LabFlow application, built and measured the way a team would build the real one.</p>
 <p>The thread of the deck is a question you will be asked by your committee and by interviewers: <em>why is this class here, and what happens when it fails?</em> Each slide takes one decision — packages, DTOs, transactions, errors, configuration, logs, files, mail, jobs, cache, paging, REST — and shows it working and failing in a running app.</p>
 <p>The domain is deliberately the one of your graduation project: labs that own equipment, and students who reserve equipment for a time slot. Everything you see can be copied into LabFlow almost line by line.</p>
@@ -16784,7 +16784,7 @@ const L_cs5_1 = {
 <p>Sợi chỉ của deck là câu hỏi hội đồng và người phỏng vấn sẽ hỏi bạn: <em>vì sao lớp này nằm ở đây, và khi nó hỏng thì chuyện gì xảy ra?</em> Mỗi slide lấy một quyết định — gói, DTO, giao dịch, lỗi, cấu hình, log, file, mail, job, cache, phân trang, REST — và cho thấy nó chạy đúng lẫn chạy hỏng trong một app thật.</p>
 <p>Miền nghiệp vụ cố ý là của đồ án bạn: lab sở hữu thiết bị, sinh viên đặt thiết bị theo khung giờ. Mọi thứ bạn thấy gần như chép được từng dòng sang LabFlow.</p>
 <p class="meo">🧠 Nhớ một câu: <em>kiến trúc là tập quyết định đắt khi phải đổi về sau — hãy đưa ra chúng có chủ đích, ngay ngày đầu</em>.</p>`],
-      [2, 'Bạn đang đứng ở đâu',
+      [2, ['Where you are standing', 'Bạn đang đứng ở đâu'],
         `<p class="y-chinh">🎯 The map: eight habits of a PRJ301 project and the Spring Boot practice that replaces each, with the slides that measure it.</p>
 <p>In PRJ301 a project was three folders (<code>controller</code>, <code>dal</code>, <code>model</code>), the JSP read model objects straight from the DAO, the servlet committed, errors were <code>&lt;error-page&gt;</code>, validation was a row of <code>if</code>s, the database password sat in <code>DBContext</code> and logging was <code>System.out.println</code>. Each row of the table is replaced in this deck — and the last row lists what PRJ301 never had: OpenAPI documentation, uploads stored properly, e-mail, scheduled jobs, caching, a paging contract and REST conventions.</p>
 <p>All of it lives in a single app, <code>lf-tinh-nang</code>, whose first start looks like this — profile <code>dev</code>, Flyway migrations, the upload folder read from an environment variable:</p>
@@ -16805,7 +16805,7 @@ const L_cs5_1 = {
 &nbsp;INFO [] --- [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;main] o.s.boot.tomcat.TomcatWebServer &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: Tomcat started on port 8080 (http) with context path '/'<br>
 &nbsp;INFO [] --- [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;main] com.example.labflow.LabflowApplication &nbsp;&nbsp;: Started LabflowApplication in … seconds (process running for …)</div>
 <div class="callout">🧭 <strong>LabFlow</strong>: hết deck này bạn có bộ khung của dự án — mọi quyết định xuyên suốt đưa ra một lần, để các tính năng (gợi ý AI, báo cáo) chỉ còn là những gói mới.</div>`],
-      [3, 'Cùng một app, hai cách chia gói',
+      [3, ['One app, two ways to split the packages', 'Cùng một app, hai cách chia gói'],
         `<p class="y-chinh">🎯 Package-by-layer groups classes by technical role (controller, service, repository…); package-by-feature groups them by business capability (lab, equipment, reservation) — same behaviour, very different cost of change.</p>
 <p>The same three endpoints exist in both apps. In <code>lf-theo-tang</code> the reservation feature is spread over five folders; in <code>lf-tinh-nang</code> it is one folder. Requests and bodies are identical — measured with the layered app:</p>
 <p class="nhan">📤 Request sent to the Spring Boot app → 📥 the REAL response the app returned (embedded Tomcat)</p>
@@ -17002,7 +17002,7 @@ LR -[hidden]-&gt; CC
 @enduml</code></pre></details>
 <p>Tầng vẫn còn bên trong mỗi tính năng — controller, service, repository — nên không mất gì của CS.2/CS.3. Thứ đổi là cấp thư mục đầu tiên: giờ nó nói cho người đọc biết ứng dụng <em>làm gì</em>. Bỏ tính năng đặt chỗ thì sửa một gói thay vì năm; thêm "gợi ý AI" thì thêm một gói.</p>
 <p class="meo">🧠 App CRUD nhỏ chia theo tầng vẫn ổn. Đổi sang theo tính năng có lợi ngay khi có từ ba tính năng và từ hai người trở lên — đúng hình dạng một đồ án tốt nghiệp.</p>`],
-      [4, 'Ranh giới thật: package-private',
+      [4, ['The real boundary: package-private', 'Ranh giới thật: package-private'],
         `<p class="y-chinh">🎯 In package-by-feature, only the service of a feature is <code>public</code>; its repository and entity stay package-private, so the Java compiler itself forbids another feature from reaching them.</p>
 <p class="ghi-chu">📄 <code>lf-tinh-nang/src/main/java/com/example/labflow/equipment/EquipmentRepository.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">interface EquipmentRepository extends JpaRepository&lt;Equipment, Long&gt; {   // package-private
@@ -17103,7 +17103,7 @@ public class ReservationService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, e.getCode() + " is " + e.getStatus());</code></pre>
 <p>Để ý thêm <code>private Long labId</code> thay vì <code>@ManyToOne Lab</code>: các tính năng giữ ID của nhau, không giữ entity. Bảng vẫn có khoá ngoại; chỉ code Java không đi xuyên tính năng.</p>
 <div class="pitfall">Chia theo tính năng mà lớp nào cũng <code>public</code> chỉ là cách xếp thư mục, không phải ranh giới. Câu hỏi phỏng vấn nối tiếp: "làm sao ngăn bạn cùng nhóm gọi repository của em?" — package-private, và ở dự án lớn hơn là một test ArchUnit (khoá Software Architecture, Chương 5).</div>`],
-      [5, 'DTO: entity không ra khỏi service',
+      [5, ['DTO: entities do not leave the service', 'DTO: entity không ra khỏi service'],
         `<p class="y-chinh">🎯 The API speaks records made for it — a request record for what a client may send, a response record for what it may see — and entities stay inside the service.</p>
 <p class="ghi-chu">📄 <code>lf-tinh-nang/src/main/java/com/example/labflow/equipment/EquipmentDto.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">// What the API shows about one equipment: no manualKey (a server file name), a lab NAME instead of a lab entity.
@@ -17208,7 +17208,7 @@ Transfer-Encoding: chunked
 <p>201, id mới (4, không phải 99), trạng thái <code>PENDING</code>. Nếu controller bind JSON thẳng vào entity <code>Reservation</code>, Jackson đã gán cả hai ô — kiểu tấn công gọi là <em>mass assignment</em> (gán hàng loạt; OWASP API Security Top 10, "Broken Object Property Level Authorization").</p>
 <p>Hai lý do còn lại đã đo ở các deck trước: entity có quan hệ LAZY làm hỏng hoặc gây N+1 khi Jackson đi qua nó (CS.3 slide 21), và hình dạng JSON của nó đổi mỗi khi bảng đổi (CS.2).</p>
 <div class="pitfall">Lỗi kinh điển của đồ án: một entity <code>User</code> dùng làm form, làm bảng và làm JSON — mã băm mật khẩu lọt ra <code>GET /users</code>. Hai record cho mỗi tài nguyên (request, response) là bảo hiểm rẻ.</div>`],
-      [6, 'Mapper: viết tay hay MapStruct',
+      [6, ['Mappers: by hand or MapStruct', 'Mapper: viết tay hay MapStruct'],
         `<p class="y-chinh">🎯 Entity → DTO is either a few lines of plain Java or a MapStruct interface whose implementation is generated at compile time; both are plain method calls at run time.</p>
 <p>The hand-written mapper of the main app:</p>
 <p class="ghi-chu">📄 <code>lf-tinh-nang/src/main/java/com/example/labflow/equipment/EquipmentMapper.java</code> (excerpt)</p>
@@ -17437,7 +17437,7 @@ public class EquipmentMapperImpl implements EquipmentMapper {
 }</code></pre>
 <p>Thêm ô <code>room</code> vào DTO mà không khai ánh xạ thì build hỏng (đo bằng <code>mvn compile</code>): <code>EquipmentMapper.java:[15,18] Unmapped target property: "room".</code> — nhờ <code>unmappedTargetPolicy = ReportingPolicy.ERROR</code>; mặc định chỉ cảnh báo.</p>
 <p class="meo">🧠 Lựa chọn cho LabFlow: viết tay các hàm <code>of(...)</code> khi DTO còn ít; MapStruct với <code>ReportingPolicy.ERROR</code> khi code ánh xạ bắt đầu chiếm chỗ. Không bao giờ dùng mapper chép trường theo tên bằng reflection lúc chạy — sai sót khi đó chỉ lộ ra trên production.</p>`],
-      [7, 'Ranh giới service = ranh giới giao dịch',
+      [7, ['Service boundary = transaction boundary', 'Ranh giới service = ranh giới giao dịch'],
         `<p class="y-chinh">🎯 One use case = one public service method = one transaction: the controller only translates HTTP, the service holds the rules and the <code>@Transactional</code>, and it returns DTOs.</p>
 <p class="ghi-chu">📄 <code>lf-tinh-nang/src/main/java/com/example/labflow/reservation/ReservationController.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">@RestController
@@ -17774,7 +17774,7 @@ F -&gt; F : log "POST … → status"; MDC.remove
 @enduml</code></pre></details>
 <p><code>EquipmentService.requireReservable</code> (chỉ đọc) và <code>QuotaService</code> (SQL thuần qua <code>JdbcClient</code>) đều <em>nhập vào</em> giao dịch đang mở (propagation REQUIRED, CS.3 slide 18) — nên bước quota hỏng thì câu INSERT phía trên cũng bị huỷ (slide sau).</p>
 <div class="pitfall">Hai bẫy: đặt <code>@Transactional</code> trên controller (giao dịch khi đó bao luôn cả việc ghi JSON và dựng view), và controller gọi liền hai service — hai giao dịch, không còn nguyên tử. Một ca sử dụng, một phương thức service.</div>`],
-      [8, 'Việc sau commit: @TransactionalEventListener',
+      [8, ['Work after commit: @TransactionalEventListener', 'Việc sau commit: @TransactionalEventListener'],
         `<p class="y-chinh">🎯 <code>@EventListener</code> runs immediately inside the publisher's transaction; <code>@TransactionalEventListener</code> (default phase AFTER_COMMIT) runs only if that transaction really commits — the right place for e-mails and calls to the outside world.</p>
 <p class="ghi-chu">📄 <code>lf-tinh-nang/src/main/java/com/example/labflow/reservation/ReservationEvents.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">@Component
@@ -17881,7 +17881,7 @@ DEBUG [req-204] --- [nio-8080-exec-#] o.s.orm.jpa.JpaTransactionManager &nbsp;&n
 <p>Đọc log: listener thường đã đếm "reservation 3" vào thống kê, rồi giao dịch rollback — lượt đặt 3 chưa từng tồn tại, nhưng thống kê nói là có. Listener sau commit không chạy: không có dòng FAKE SMTP, nên không có email "đã nhận lượt đặt của bạn" cho một lượt đặt hỏng. Ở request thành công của slide 7, dòng mail đứng ngay sau "Committing JPA transaction".</p>
 <p>AFTER_COMMIT có một giới hạn thật: máy chủ chết đúng giữa lúc commit và lúc gửi thì mail mất. Dự án không được phép mất mail sẽ ghi một dòng <em>outbox</em> trong cùng giao dịch rồi để một job gửi (khoá Software Architecture; mẫu job ở slide 21).</p>
 <div class="pitfall">Gửi mail (hay gọi API thanh toán) giữa thân phương thức service chính là lỗi slide này đo: người dùng được báo "đã đặt" cho một lượt đặt đã bị rollback.</div>`],
-      [9, 'Một định dạng lỗi cho cả API: mã nghiệp vụ',
+      [9, ['One error format for the whole API: business codes', 'Một định dạng lỗi cho cả API: mã nghiệp vụ'],
         `<p class="y-chinh">🎯 Every error of the API is an RFC 9457 Problem Detail with two extra members: a stable business <code>code</code> the client can switch on, and the <code>requestId</code> that links the response to the log.</p>
 <p class="ghi-chu">📄 <code>lf-tinh-nang/src/main/java/com/example/labflow/common/ErrorCode.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">// One list of every error the API can return: the React client switches on {@code code}, never on the English text.
@@ -18180,7 +18180,7 @@ Transfer-Encoding: chunked
 <p>Status nói lỗi <em>loại gì</em> (client sai, xung đột, không tìm thấy); code nói <em>luật nào</em>; <code>detail</code> là để người đọc và có thể đổi câu chữ bất cứ lúc nào; <code>type</code> là một URI cho mỗi code (trang mô tả nó). Các thành viên ra theo thứ tự chữ cái — <code>detail, instance, status, title, type</code> — rồi tới phần mở rộng, vì Jackson 3 xếp thuộc tính bean theo ABC (CS.2 slide 20).</p>
 <p class="meo">🧠 Lỗi dự kiến ghi log mức WARN, một dòng, không stack trace — đó là chuyện của client, không phải bug.</p>
 <div class="callout">🧭 <strong>LabFlow</strong>: một enum <code>ErrorCode</code> dùng chung với nhóm React (một union TypeScript cùng các tên đó); React hiện thông báo theo <code>code</code> và lỗi từng ô từ <code>errors</code>.</div>`],
-      [10, 'Lỗi của framework cũng cùng định dạng',
+      [10, ['Framework errors in the same format too', 'Lỗi của framework cũng cùng định dạng'],
         `<p class="y-chinh">🎯 One global advice extending <code>ResponseEntityExceptionHandler</code>, without a package filter, gives Spring's own errors — unknown route, wrong method, broken JSON, too-large upload — the same body, code and request id.</p>
 <p class="ghi-chu">📄 <code>lf-tinh-nang/src/main/java/com/example/labflow/common/GlobalApiErrors.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">@Override        // 404 route, 405, 413, 415, broken JSON…: Spring already built a ProblemDetail — we only stamp code + requestId
@@ -18461,7 +18461,7 @@ java.lang.NullPointerException: Cannot invoke "String.toUpperCase()" because "ro
 … (49 more lines / còn 49 dòng)</div>
 <p>Đây là thiết kế CS.2 slide 21 đã khuyên: advice ở đó giới hạn trong một gói, nên 405 rơi về JSON mặc định của Boot. Ở đây mọi lỗi của ứng dụng đi qua một lớp. Để ý tiêu đề của Spring ("Not Found", "Bad Request") được giữ cho lỗi framework, còn lỗi nghiệp vụ dùng tiêu đề của enum — hợp đồng ổn định là <code>code</code>.</p>
 <div class="pitfall">Không bao giờ đưa <code>ex.getMessage()</code> của một ngoại lệ bất ngờ hay stack trace vào response: nó lộ tên lớp, câu SQL và đôi khi cả dữ liệu. Lỗi không lường trước nhận một câu chung; chi tiết ở lại trong log.</div>`],
-      [11, 'Validation groups: tạo khác sửa',
+      [11, ['Validation groups: create is not update', 'Validation groups: tạo khác sửa'],
         `<p class="y-chinh">🎯 One request record can carry different rules for create and update: give constraints a <code>groups</code> attribute and pick the group with <code>@Validated(OnCreate.class)</code> — and make the group interfaces extend <code>Default</code>.</p>
 <p>PRJ301 6.A checked every field by hand in the service, returning a map of messages:</p>
 <p class="ghi-chu">📄 <code>mvc-thiet-bi/src/main/java/service/DeviceService.java</code> (excerpt)</p>
@@ -18736,7 +18736,7 @@ Content-Length: 216
 <div class="out log">&nbsp;INFO [req-208] --- [nio-8080-exec-#] c.e.labflow.common.RequestIdFilter &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: PUT /api/v1/reservations/2 → 200</div>
 <p>Bốn thông báo trong một response, xếp theo tên ô để JSON ổn định; <code>startAt</code> năm 2020 trượt <code>@Future</code>; giờ kết thúc được báo dưới <code>endAt</code> bởi luật cấp lớp ở slide sau.</p>
 <div class="pitfall">Khi kiểm theo một nhóm, các ràng buộc <em>không</em> ghi nhóm thuộc nhóm <code>Default</code> và bị bỏ qua — trừ khi interface nhóm kế thừa <code>Default</code>. Bài tập 1 đo điều này: với <code>interface OnCreateBroken {}</code> một request thiếu <code>startAt</code> vẫn được nhận.</div>`],
-      [12, 'Validator tự viết + kiểm tham số đường dẫn',
+      [12, ['A custom validator + checking path variables', 'Validator tự viết + kiểm tham số đường dẫn'],
         `<p class="y-chinh">🎯 A rule that needs several fields becomes a class-level constraint with its own <code>ConstraintValidator</code> (a Spring bean, so it can read configuration); constraints on <code>@PathVariable</code>/<code>@RequestParam</code> are checked by Spring MVC itself since 6.1.</p>
 <p class="ghi-chu">📄 <code>lf-tinh-nang/src/main/java/com/example/labflow/reservation/ValidTimeRange.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">@Target(ElementType.TYPE)
@@ -18977,7 +18977,7 @@ const L_cs5_2 = {
 </table>`),
     walkHead('cs5', 13, 26),
     walk('cs5', [
-      [13, 'Cấu hình nhiều tầng: yml, profile, biến môi trường',
+      [13, ['Configuration in layers: yml, profile, environment variables', 'Cấu hình nhiều tầng: yml, profile, biến môi trường'],
         `<p class="y-chinh">🎯 Shared settings in <code>application.yml</code>, per-machine settings in <code>application-{profile}.yml</code>, and anything secret or server-specific from environment variables, which override both.</p>
 <p class="ghi-chu">📄 <code>lf-tinh-nang/src/main/resources/application.yml</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-yaml">labflow:                          # bound to the record LabflowProperties (validated at startup)
@@ -19052,7 +19052,7 @@ logging:
 <p>Thứ tự các nguồn cấu hình và luật đặt tên biến môi trường đã đo ở <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-slide-cs1-2">CS.1</a> slide 22–23; ở đây chúng gặp một bố cục thật. App chính chạy với profile <code>dev</code> và biến <code>LABFLOW_UPLOAD_DIR=/tmp/labflow-uploads</code>; yml của nó ghi <code>&#36;{user.home}/labflow-uploads</code> và không có placeholder nào cho biến đó — vậy mà log khởi động cho thấy biến thắng (slide 2): relaxed binding đã khớp <code>LABFLOW_UPLOAD_DIR</code> với <code>labflow.upload-dir</code>. Cách viết theo tài liệu là bỏ gạch ngang (<code>LABFLOW_UPLOADDIR</code>); ở đây cả hai đều chạy.</p>
 <p>Cái gì đặt ở đâu: giá trị giống nhau mọi nơi và không bí mật (giới hạn, tên người gửi mail) — <code>application.yml</code>; tiện cho lập trình viên (log SQL, JSON đẹp, bộ gửi mail giả) — <code>dev</code>; máy chủ và công tắc production (SMTP host, tắt tài liệu API) — <code>prod</code>; mật khẩu, khoá, đường dẫn trên máy chủ — biến môi trường, tham chiếu bằng <code>&#36;{TÊN}</code>.</p>
 <div class="callout">🧭 <strong>LabFlow</strong>: chỉ ba file (<code>application.yml</code>, <code>-dev.yml</code>, <code>-prod.yml</code>); VPS chạy container với <code>SPRING_PROFILES_ACTIVE=prod</code> và một <code>env_file</code> (CS.6).</div>`],
-      [14, '@ConfigurationProperties: thiếu là không lên',
+      [14, ['@ConfigurationProperties: missing values stop the startup', '@ConfigurationProperties: thiếu là không lên'],
         `<p class="y-chinh">🎯 Bind your settings to a record with <code>@ConfigurationProperties</code> and put Bean Validation on it with <code>@Validated</code>: a missing or wrong value stops the application at startup with the exact property name.</p>
 <p class="ghi-chu">📄 <code>lf-tinh-nang/src/main/java/com/example/labflow/common/LabflowProperties.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">@Validated                                   // checked at STARTUP: a wrong or missing value ⇒ the app does not start
@@ -19157,7 +19157,7 @@ Update your application's configuration</div>
 <p>Lần deploy hỏng sau vài giây với tên property, nguồn của nó (file và dòng) và luật bị vi phạm — thay vì khởi động bình thường rồi trả 500 ở lần đầu tiên có người đăng nhập. Dấu <code>:</code> không có gì phía sau trong <code>&#36;{LABFLOW_JWT_SECRET:}</code> là quan trọng: nó nghĩa là "rỗng nếu thiếu", và rỗng thì validation bắt được.</p>
 <div class="pitfall">Đo ở bài tập 5: viết <code>&#36;{LABFLOW_UPLOAD_DIR}</code> không có <code>:</code> thì biến thiếu không làm hỏng gì — Boot gắn nguyên chữ <code>"&#36;{LABFLOW_UPLOAD_DIR}"</code>, và <code>@NotBlank</code> vẫn hài lòng. App sẽ tạo một thư mục mang đúng cái tên đó.</div>
 <p class="meo">🧠 Property có kiểu còn thay cho các khoá dạng chuỗi rải khắp code: <code>props.reservation().maxHours()</code> được trình biên dịch kiểm, <code>@Value("&#36;{labflow.reservation.max-hours}")</code> thì không.</p>`],
-      [15, 'Secret: không bao giờ nằm trong Git',
+      [15, ['Secrets: never in Git', 'Secret: không bao giờ nằm trong Git'],
         `<p class="y-chinh">🎯 Secrets live in the environment of each machine — IDE run configuration, the server's <code>.env</code>, CI secrets — and the repository holds only their names.</p>
 <p>The PRJ301 connection class, written for the school PC, carries a default password in the code:</p>
 <p class="ghi-chu">📄 <code>kiem-ket-noi/src/main/java/dal/DBContext.java</code> (excerpt)</p>
@@ -19200,7 +19200,7 @@ public static Connection getConnection() throws SQLException, ClassNotFoundExcep
 <p>Ba luật ngoài Git: không bao giờ ghi secret vào log (slide 16), không bao giờ trả nó ra từ một endpoint — <code>/config</code> của bài tập 5 chỉ trả <code>"***(42 chars)"</code> — và khi đã lỡ push thì đổi nó: xoá commit không xoá được nó khỏi bản clone, fork hay cache.</p>
 <div class="pitfall">Rất hay gặp trong repo sinh viên: <code>spring.datasource.password</code>, khoá JWT hay khoá API AI nằm trong <code>application.yml</code> của repo công khai. Các bộ quét tự động liên tục tìm những khoá như vậy trên GitHub; hãy coi khoá đã push là đã bị biết.</div>
 <div class="callout">🧭 <strong>LabFlow</strong>: <code>.env.example</code> trong repo, <code>.env</code> chỉ trên VPS, secret của GitHub Actions cho CI (CS.6); quản lý khoá sâu hơn ở khoá Deploy VPS và DevSecOps.</div>`],
-      [16, 'Logging với SLF4J: mức, tham số, cái không được log',
+      [16, ['Logging with SLF4J: levels, parameters, what must not be logged', 'Logging với SLF4J: mức, tham số, cái không được log'],
         `<p class="y-chinh">🎯 Log through SLF4J with one logger per class, the right level (ERROR bug, WARN expected failure, INFO business event, DEBUG development detail) and <code>{}</code> placeholders — never secrets.</p>
 <p>The PRJ301 filter logged with <code>System.out</code> — no level, no class name, no way to switch it off per package:</p>
 <p class="ghi-chu">📄 <code>loc-bao-cao/src/main/java/TestFilter.java</code> (excerpt)</p>
@@ -19335,7 +19335,7 @@ Transfer-Encoding: chunked
 &nbsp;INFO [req-301] --- [nio-8080-exec-#] c.e.labflow.common.RequestIdFilter &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: POST /api/v1/reservations → 201</div>
 <p>Placeholder quan trọng: <code>log.debug("… {}", x)</code> không dựng chuỗi nào khi DEBUG đang tắt, còn <code>"…" + x</code> thì luôn dựng. Truyền ngoại lệ làm đối số cuối (<code>log.error("unexpected error", ex)</code>) để có stack trace. Mức log đặt theo gói trong yml (<code>logging.level.com.example.labflow: INFO</code>, <code>org.hibernate.SQL: DEBUG</code> chỉ ở <code>dev</code>).</p>
 <div class="pitfall">Không bao giờ log mật khẩu, token, JWT đầy đủ, số thẻ hay cả body request có thể chứa chúng. Log bị chép ra file, dashboard và ảnh chụp màn hình — secret trong log là secret đã công bố.</div>`],
-      [17, 'MDC: mỗi dòng log mang request id',
+      [17, ['MDC: every log line carries the request id', 'MDC: mỗi dòng log mang request id'],
         `<p class="y-chinh">🎯 A filter puts a request id into the MDC (a map attached to the current thread) and into the <code>X-Request-Id</code> response header; one pattern setting prints it on every log line, so one request can be followed through all layers.</p>
 <p class="ghi-chu">📄 <code>lf-tinh-nang/src/main/java/com/example/labflow/common/RequestIdFilter.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">@Component
@@ -19438,7 +19438,7 @@ Content-Length: 81
 <p>Id còn nằm trong mọi body lỗi (slide 9–10): người dùng gửi ảnh chụp có <code>req-404</code>, bạn tìm nó trong log và thấy đúng stack trace. Việc không phải request thì không có id — dòng của scheduler ở slide 21 hiện <code>[]</code>.</p>
 <p>Chỉ cần đúng dòng yml đó: mẫu log console mặc định của Boot ghi cột mức log bằng <code>&#36;{LOG_LEVEL_PATTERN:-%5p}</code>, và <code>logging.pattern.level</code> điền vào biến ấy — log trên trang này ra từ một mẫu dựng y như vậy, nên giống hệt thứ terminal của bạn in ra.</p>
 <div class="pitfall">Hai bẫy MDC, cùng gốc "MDC thuộc về một luồng": quên <code>MDC.remove</code> thì id rò sang request sau trên cùng luồng của pool; còn việc giao cho luồng khác (<code>@Async</code>, executor) thì mất id — bài tập 3 đo cả hai loại executor và sửa bằng <code>TaskDecorator</code>.</div>`],
-      [18, 'OpenAPI / Swagger với springdoc',
+      [18, ['OpenAPI / Swagger with springdoc', 'OpenAPI / Swagger với springdoc'],
         `<p class="y-chinh">🎯 springdoc-openapi reads your controllers and publishes an OpenAPI 3.1 document at <code>/v3/api-docs</code> and Swagger UI at <code>/swagger-ui.html</code>; on Spring Boot 4 you need the 3.x line.</p>
 <p>Compatibility, checked before use: springdoc.org states that v3 targets Spring Boot 4 and keeps v2.9.1 for Boot 3.x; the pom of springdoc-openapi 3.1.1 (released 09/2026) is built on spring-boot-starter-parent 4.1.0. Boot does not manage this version, so it is written in the pom:</p>
 <p class="ghi-chu">📄 <code>lf-tinh-nang/pom.xml</code> (excerpt)</p>
@@ -19921,7 +19921,7 @@ Content-Length: 4659
 <p>Đọc tài liệu sinh ra với con mắt phản biện — đo so với việc API thật sự làm: POST được ghi <code>"200"</code> (thật là 201 kèm <code>Location</code>), DELETE ghi <code>"200"</code> (thật 204), chỉ <code>endAt</code> và <code>startAt</code> là <code>required</code> (nhóm OnCreate của slide 11 vô hình với springdoc), không có response 400/409 nào, và content type là <code>*/*</code>. springdoc thấy chữ ký và annotation chuẩn, không thấy ý định của bạn; bài tập 2 sửa cả năm chỗ bằng <code>@ApiResponse</code>, <code>@ResponseStatus</code>, <code>@Schema(requiredMode = REQUIRED)</code> và <code>produces</code>.</p>
 <div class="callout">🕰 <strong>Nếu tutorial bạn theo dùng Spring Boot 3.x</strong>: cùng artifact <code>springdoc-openapi-starter-webmvc-ui</code>, số phiên bản <strong>2.x</strong> (2.9.1). Chép số 2.x vào project Boot 4 là lỗi hay gặp; chọn dòng khớp với dòng Boot của bạn.</div>
 <p class="meo">🧠 Production: <code>springdoc.api-docs.enabled: false</code> (yml prod ở slide 13) hoặc để tài liệu sau đăng nhập (CS.4) — một bản đồ công khai mọi endpoint giúp kẻ tấn công nhiều hơn giúp người dùng.</p>`],
-      [19, 'Upload file: multipart, giới hạn, lưu ngoài app',
+      [19, ['File upload: multipart, limits, storing outside the app', 'Upload file: multipart, giới hạn, lưu ngoài app'],
         `<p class="y-chinh">🎯 Accept files as multipart with size limits in configuration, check the bytes and not only the declared type, name the stored file yourself, and keep it in a configured folder outside the application.</p>
 <p>PRJ301 9.1 uploaded with <code>@MultipartConfig</code> on a servlet (<a href="/courses/java-web-application-development/learn?lessonSlug=prj301-upload">9.1</a>); in Boot the limits are properties — defaults 1MB per file and 10MB per request (Boot 4.1.1 configuration metadata). The demo sets 1KB so the test request stays small:</p>
 <p class="ghi-chu">📄 <code>lf-tinh-nang/src/main/resources/application.yml</code> (excerpt)</p>
@@ -20254,7 +20254,7 @@ Transfer-Encoding: chunked
 <div class="out log">&nbsp;INFO [req-604] --- [nio-8080-exec-#] c.e.labflow.common.RequestIdFilter &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: POST /api/v1/equipment/3/manual → 413</div>
 <p>Tên của client <code>../../rpi5-huong-dan.pdf</code> chỉ được giữ làm chữ hiển thị (đã bỏ phần đường dẫn); file trên đĩa là <code>manual-&lt;UUID&gt;.pdf</code> dưới thư mục gốc đã cấu hình, kiểm bằng <code>startsWith(root)</code>. Một chương trình Windows đổi đuôi thành <code>.pdf</code> và khai content type PDF bị từ chối vì không mở đầu bằng <code>%PDF-</code>. Quá lớn ⇒ 413 do chính Spring báo, theo định dạng lỗi của API (slide 10).</p>
 <div class="pitfall">Không bao giờ lưu vào <code>src/main/resources</code> hay cạnh file jar: jar chỉ đọc, deploy lại là thay nó, và hai máy chủ mỗi máy thấy một nửa số file. Không bao giờ trả file upload lại dưới dạng HTML hay SVG (stored XSS). Trong LabFlow: một volume Docker gắn vào <code>LABFLOW_UPLOAD_DIR</code>, hoặc object storage khi file nhiều lên.</div>`],
-      [20, 'Gửi email: cấu hình thật, gửi giả lập',
+      [20, ['Sending email: real configuration, simulated sending', 'Gửi email: cấu hình thật, gửi giả lập'],
         `<p class="y-chinh">🎯 Build mail with <code>JavaMailSender</code> + <code>MimeMessageHelper</code>; in production Boot creates the sender from <code>spring.mail.*</code>, in development a bean of your own replaces only the SMTP connection — nothing leaves the machine.</p>
 <p class="ghi-chu">📄 <code>lf-tinh-nang/src/main/java/com/example/labflow/mail/MailService.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">@Service
@@ -20421,7 +20421,7 @@ Transfer-Encoding: chunked
 &nbsp;INFO [req-301] --- [nio-8080-exec-#] c.e.labflow.common.RequestIdFilter &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: POST /api/v1/reservations → 201</div>
 <p>Cùng tài liệu đó cảnh báo một số timeout mặc định của Jakarta Mail là vô hạn và đưa ví dụ <code>mail.smtp.connectiontimeout</code>, <code>mail.smtp.timeout</code>, <code>mail.smtp.writetimeout</code> — hãy đặt chúng, không thì máy chủ SMTP treo sẽ treo luôn các luồng request của bạn. Gửi sau commit (slide 8), bất đồng bộ (<code>@Async</code>) khi chậm, qua outbox khi không bao giờ được mất.</p>
 <div class="pitfall">Thử bằng tài khoản Gmail thật từ laptop là gửi thư thật tới địa chỉ thật (hoặc bịa) và bị khoá tài khoản. Lúc phát triển dùng bộ gửi giả như thế này; test tích hợp dùng máy chủ SMTP trong tiến trình (GreenMail) hoặc Mailpit (CS.6).</div>`],
-      [21, '@Scheduled: việc chạy định kỳ',
+      [21, ['@Scheduled: recurring jobs', '@Scheduled: việc chạy định kỳ'],
         `<p class="y-chinh">🎯 <code>@EnableScheduling</code> + <code>@Scheduled</code> runs a bean method periodically on Boot's task scheduler — one thread by default, outside any request, on every instance of the app.</p>
 <p class="ghi-chu">📄 <code>lf-tinh-nang/src/main/java/com/example/labflow/LabflowApplication.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">@SpringBootApplication          // scans com.example.labflow and every feature package below it
@@ -20526,7 +20526,7 @@ Content-Length: 110
 <p>Dòng của job cho thấy luồng <code>scheduling-1</code> và request id rỗng <code>[]</code> — nó không thuộc request nào. <code>@Transactional</code> chạy được trên nó vì scheduler gọi phương thức qua proxy của Spring; câu UPDATE do dirty checking ghi lúc commit (CS.3).</p>
 <p>Tài liệu Spring Boot 4.1: "The ThreadPoolTaskScheduler uses one thread by default" (mặc định một luồng) — một job chậm làm trễ mọi job khác; có nhiều job thì tăng <code>spring.task.scheduling.pool.size</code>. <code>fixedDelay</code> chờ sau khi lần trước kết thúc, <code>fixedRate</code> tính từ lúc lần trước bắt đầu, <code>cron</code> có sáu trường (có giây) và thuộc tính <code>zone</code> — dùng <code>Asia/Ho_Chi_Minh</code> cho giờ hành chính, vì container thường chạy theo UTC.</p>
 <div class="pitfall">Hai instance của app chạy job hai lần. Có hai máy chủ thì hoặc chỉ cho một máy chạy job (công tắc bằng profile hay property), hoặc lấy khoá trong CSDL (ShedLock) trước khi chạy.</div>`],
-      [22, 'Cache: @Cacheable và đo số lần gọi',
+      [22, ['Cache: @Cacheable, with the number of calls measured', 'Cache: @Cacheable và đo số lần gọi'],
         `<p class="y-chinh">🎯 <code>@Cacheable</code> stores a method's result by its arguments and skips the method on the next call; <code>@CacheEvict</code> drops the entry when the data changes — measured by a log line that only the real method prints.</p>
 <p class="ghi-chu">📄 <code>lf-tinh-nang/src/main/java/com/example/labflow/lab/LabService.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">@Cacheable("labs")                                // key = id; a hit returns the stored LabDto WITHOUT running the method
@@ -20715,7 +20715,7 @@ Content-Length: 83
 <p>Lần đọc đầu: "cache miss" và một câu truy vấn. Lần hai: không có dòng nào — proxy trả lời từ cache. Lệnh sửa bỏ lab 1 khỏi cache, nên lần đọc sau lại xuống CSDL và trả tên mới. Có <code>spring-boot-starter-cache</code> mà không có thư viện cache nào thì Boot dùng một map đơn giản trong bộ nhớ: không hết hạn, không giới hạn kích thước, mỗi máy chủ một bản.</p>
 <p>Chỉ cache thứ đọc nhiều và ít đổi (danh sách lab, danh mục thiết bị) — không cache lượt đặt, nơi tình trạng còn trống phải chính xác. Cache record DTO, không cache entity: entity mang proxy lười và ai nhận được cũng sửa được nó.</p>
 <div class="pitfall"><code>@Cacheable</code> là proxy như <code>@Transactional</code>: quên <code>@EnableCaching</code> là nó bị lờ đi không báo gì; gọi nó bằng <code>this.get(id)</code> từ cùng lớp là lần nào cũng miss (bài tập 4). Cần hết hạn hay nhiều máy chủ ⇒ Caffeine hoặc Redis (khoá Redis).</div>`],
-      [23, 'Phân trang API chuẩn',
+      [23, ['Paginating an API properly', 'Phân trang API chuẩn'],
         `<p class="y-chinh">🎯 Every list endpoint takes <code>page</code>, <code>size</code>, <code>sort</code> through <code>Pageable</code> with a default and a maximum size, and returns one page record you own.</p>
 <p class="ghi-chu">📄 <code>lf-tinh-nang/src/main/java/com/example/labflow/common/PageResponse.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">// The page shape of the whole API — a record we own, not Spring's PageImpl (CS.3 slide 12).
@@ -20904,7 +20904,7 @@ Content-Length: 279
 <p>Số trang bắt đầu từ 0 (PRJ301 6.A bắt đầu từ 1; <code>spring.data.web.pageable.one-indexed-parameters</code> đổi được). Record là hợp đồng mà client React viết code theo; CS.3 đã đo vì sao trả thẳng <code>Page</code> của Spring thì không phải hợp đồng.</p>
 <p class="meo">🧠 Danh sách "xem thêm" không cần tổng: <code>Slice</code> xin <code>size + 1</code> dòng và bỏ <code>COUNT(*)</code> — bài tập 6 đo <code>fetch first ? rows only</code> gắn giá trị 3 cho size 2.</p>
 <div class="pitfall">Sắp xếp theo một cột không duy nhất (tên, ngày) mà không có khoá phụ thì dòng có thể nhảy giữa các trang khi dữ liệu đổi; thêm <code>id</code> làm khoá sắp xếp cuối.</div>`],
-      [24, 'Quy ước REST: tên, mã trạng thái, idempotency',
+      [24, ['REST conventions: names, status codes, idempotency', 'Quy ước REST: tên, mã trạng thái, idempotency'],
         `<p class="y-chinh">🎯 Resources are plural nouns under a versioned prefix, status codes say what happened, and because a client cannot know whether a timed-out POST succeeded, POST that creates something important accepts an <code>Idempotency-Key</code>.</p>
 <p>Names used in the app: <code>/api/v1/labs</code>, <code>/api/v1/equipment/{id}</code>, <code>/api/v1/equipment/{id}/manual</code> (a sub-resource that belongs to one equipment), <code>/api/v1/reservations/{id}</code>. No verbs in paths — the method is the verb. RFC 9110 §9.2.2 defines GET, PUT and DELETE as idempotent (repeating them has the same effect) and POST as not. Cancelling twice, measured:</p>
 <p class="ghi-chu">📄 <code>lf-tinh-nang/src/main/java/com/example/labflow/reservation/ReservationService.java</code> (excerpt)</p>
@@ -21205,7 +21205,7 @@ Transfer-Encoding: chunked
 &nbsp;INFO [req-304] --- [nio-8080-exec-#] c.e.labflow.common.RequestIdFilter &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: POST /api/v1/reservations → 409</div>
 <p>Tình trạng chuẩn: header <code>Idempotency-Key</code> là một Internet-Draft của IETF (draft-ietf-httpapi-idempotency-key-header-07, 10/2025), nay đã hết hạn và <strong>không phải RFC</strong>; các API thanh toán như Stripe dùng đúng header này từ nhiều năm. Key do client sinh (một UUID cho mỗi thao tác của người dùng) và máy chủ giữ cùng kết quả; bản thật còn cho key cũ hết hạn và dựa vào khoá chính của bảng key để phân xử hai request giống nhau tới cùng lúc.</p>
 <div class="pitfall">"Gì cũng 200", động từ trong URL (<code>/createReservation</code>) và bấm đúp đặt hai lần là ba lời phàn nàn REST hội đồng hay nêu nhất. Mã trạng thái (CS.2), danh từ, và idempotency key cho POST đặt chỗ trả lời cả ba.</div>`],
-      [25, 'Kiến trúc LabFlow: ghép mọi mảnh',
+      [25, ['The LabFlow architecture: putting every piece together', 'Kiến trúc LabFlow: ghép mọi mảnh'],
         `<p class="y-chinh">🎯 LabFlow is a modular monolith: one Spring Boot jar, one package per feature, and the cross-cutting pieces of this deck in one <code>common</code> package — each decision traceable to a slide and a measurement.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/PRJ301/uml/b3ca41215495ed92efc0767ec0db03e1405a639c.svg" alt="LabFlow as a modular monolith on the VPS: React → nginx → one Spring Boot jar → PostgreSQL, upload volume, SMTP" loading="lazy" /><p class="chu-thich">🧩 LabFlow as a modular monolith on the VPS: React → nginx → one Spring Boot jar → PostgreSQL, upload volume, SMTP</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -21286,7 +21286,7 @@ ENV ..&gt; CO : env variables
 <p>Bên trong jar: <code>auth</code> (Spring Security, CS.4), các tính năng nghiệp vụ (<code>lab</code>, <code>equipment</code>, <code>reservation</code>, sau này <code>ai</code> và <code>report</code>), <code>notification</code> (mail và outbox của nó), và <code>common</code> (mã lỗi và advice toàn cục, filter request id, record trang, property có kiểu, cấu hình OpenAPI). Xung quanh: nginx đứng trước (có thể tạo <code>X-Request-Id</code>), PostgreSQL với Flyway, một volume cho upload, secret lấy từ <code>.env</code> của máy chủ.</p>
 <p>Bảng trên slide ánh xạ mỗi quyết định tới chỗ nó được đo và deck nó dựa vào. Hai bài lân cận cho các góc nhìn khác: SWD392 <a href="/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-cs4-1">⭐ CS.4</a> đi từ sơ đồ COMET trong SRS của bạn tới đúng các lớp Spring này, và đo coupling (instability, LCOM) trên mô hình LabFlow; khoá <a href="/courses/software-architecture">Software Architecture</a> nói khi nào tách một modular monolith, kiến trúc hexagonal/clean và giữ ranh giới bằng ArchUnit.</p>
 <div class="callout">🧭 <strong>LabFlow</strong>: ghi các quyết định này thành ADR ngắn (mỗi cái một trang: bối cảnh, quyết định, hệ quả) trong repo — hội đồng sẽ hỏi "vì sao", và câu trả lời đã được viết sẵn.</div>`],
-      [26, 'Tóm tắt: PRJ301 ↔ Spring Boot thực chiến',
+      [26, ['Summary: PRJ301 ↔ real-world Spring Boot', 'Tóm tắt: PRJ301 ↔ Spring Boot thực chiến'],
         `<p class="y-chinh">🎯 Eight PRJ301 habits, the Spring Boot practice that replaces each, and the trap measured for each one in this deck.</p>
 <p>Packages by layer → packages by feature with package-private repositories (trap: reaching into another feature's repository). JSP reading the model → request/response records (trap: binding JSON into an entity). <code>commit()</code> in a servlet → <code>@Transactional</code> services and mail after commit (trap: mail before commit). <code>&lt;error-page&gt;</code> → one ProblemDetail format with <code>code</code> and <code>requestId</code> (trap: 200 with <code>"success": false</code>). Hand-written <code>if</code>s → groups and custom validators (trap: groups not extending <code>Default</code>). A password in <code>DBContext</code> → typed, validated properties and secrets from the environment (trap: <code>&#36;{VAR}</code> without <code>:</code>). <code>System.out</code> → SLF4J with MDC (trap: a lost request id on another thread). And the platform features — OpenAPI, uploads, mail, jobs, cache, paging, idempotent POST — each with its own measured trap.</p>
 <p>Before moving on, do the exercise lesson: fix a validation group, correct a generated OpenAPI document, keep the request id across <code>@Async</code>, fix a cache that never hits, catch a missing environment variable, and page with <code>Slice</code>.</p>
@@ -22777,7 +22777,7 @@ const L_cs6_1 = {
 <p>Không lặp lại ở đây: controller, validation và <code>ProblemDetail</code> được test là của <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-slide-cs2-2">⭐ CS.2</a>; Flyway, repository và giao dịch ở <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-slide-cs3-1">⭐ CS.3</a>; luật bảo mật ở <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-slide-cs4-1">⭐ CS.4</a>. Testcontainers và Docker sâu hơn: khoá Docker <a href="/courses/docker/learn?lessonSlug=dk-13-3-db-that-cho-test">13.3</a>.</p>`),
     walkHead('cs6', 1, 15),
     walk('cs6', [
-      [1, 'Test, đóng gói và triển khai',
+      [1, ['Testing, packaging and deployment', 'Test, đóng gói và triển khai'],
         `<p class="y-chinh">🎯 Cover: the last mile of a Spring Boot project — prove it works (tests), package it (jar, image), and run it somewhere else (compose, CI, VPS).</p>
 <p>Until now every deck ended with "the app answered correctly". That answer came from a request you sent by hand. This deck asks two harder questions: <em>will it still answer correctly after the next change?</em> — that is what automated tests are for — and <em>will it run on a machine that is not yours?</em> — that is what jars, Docker images, compose files and CI pipelines are for.</p>
 <p>Both halves use the same app, so you can follow one booking from a unit test to a container on a server.</p>
@@ -22786,7 +22786,7 @@ const L_cs6_1 = {
 <p>Tới giờ mỗi deck đều kết thúc bằng "app trả lời đúng". Câu trả lời đó tới từ một request bạn gửi bằng tay. Deck này hỏi hai câu khó hơn: <em>sau lần sửa tới nó còn trả lời đúng không?</em> — đó là việc của test tự động — và <em>nó có chạy được trên một máy không phải của bạn không?</em> — đó là việc của jar, image Docker, file compose và pipeline CI.</p>
 <p>Cả hai nửa dùng chung một app, nên bạn theo được một lượt mượn từ unit test tới container trên máy chủ.</p>
 <p class="meo">🧠 Nhớ một câu: <em>test chỉ đáng tiền khi bạn đã thấy nó đỏ</em> — mỗi loại test trong deck đều được cho xanh rồi cho đỏ.</p>`],
-      [2, 'Bạn đang đứng ở đâu',
+      [2, ['Where you are standing', 'Bạn đang đứng ở đâu'],
         `<p class="y-chinh">🎯 The map: six things PRJ301 did by hand — test, database, deploy, server setup, passwords, hand-in — and what replaces each in a Spring Boot project.</p>
 <p>Read the table row by row. Clicking through pages becomes JUnit tests that run in seconds (slides 3–15). "Try it on my SQL Server" becomes Testcontainers: a real PostgreSQL started for the tests and thrown away (12–14). NetBeans building a WAR for an installed Tomcat becomes a fat jar with its own Tomcat, wrapped in a Docker image (16–19). Installing a database by hand becomes a compose file (20). The password in <code>DBContext</code> becomes an environment variable (21). Handing in a zip becomes a pipeline that tests every push and builds the image (22–23).</p>
 <p>The app is a slice of LabFlow: the table <code>equipment</code> (oscilloscope, Raspberry Pi kit, switch), the table <code>booking</code>, an endpoint to book, and the business rule that two bookings of one item must not overlap. Small enough to read in full, real enough to have every kind of bug.</p>
@@ -22795,7 +22795,7 @@ const L_cs6_1 = {
 <p>Đọc bảng từng dòng. Bấm qua từng trang thành các test JUnit chạy trong vài giây (slide 3–15). "Thử trên SQL Server của em" thành Testcontainers: một PostgreSQL thật khởi động cho test rồi bỏ đi (12–14). NetBeans đóng WAR cho một Tomcat cài sẵn thành fat jar mang Tomcat của riêng nó, bọc trong một image Docker (16–19). Cài CSDL bằng tay thành một file compose (20). Mật khẩu trong <code>DBContext</code> thành biến môi trường (21). Nộp file zip thành một pipeline test mỗi lần push và dựng image (22–23).</p>
 <p>App là một lát cắt của LabFlow: bảng <code>equipment</code> (máy hiện sóng, bộ Raspberry Pi, switch), bảng <code>booking</code>, một endpoint để mượn, và luật nghiệp vụ: hai lượt mượn cùng một thiết bị không được chồng giờ. Đủ nhỏ để đọc hết, đủ thật để có đủ loại lỗi.</p>
 <div class="callout">🧭 <strong>LabFlow</strong>: hồ sơ SEP490 đòi báo cáo unit test và integration test (Report 5.1/5.2). Các test của deck này chính là thứ điền vào đó: mỗi test một dòng test case, output JUnit thật làm bằng chứng.</div>`],
-      [3, 'Bốn loại test — mỗi loại nạp bao nhiêu thứ',
+      [3, ['Four kinds of test, and how much each one loads', 'Bốn loại test — mỗi loại nạp bao nhiêu thứ'],
         `<p class="y-chinh">🎯 Four kinds of tests, from "one class, no Spring" to "the whole app on a real port"; the more a test loads, the more realistic, slower and vaguer it is.</p>
 <p>A <strong>unit test</strong> creates one class with <code>new</code>, replaces its collaborators by mocks and runs in milliseconds. A <strong>slice test</strong> starts only one layer of Spring: <code>@WebMvcTest</code> the web layer, <code>@DataJpaTest</code> the data layer. A <strong>full test</strong> (<code>@SpringBootTest</code>) starts everything, here even Tomcat on a random port. The diagram shows what each one loads in this app:</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/PRJ301/uml/e24f79d6b9442fdb76d98c5efbd1db556cb125a2.svg" alt="What each kind of test loads in muon-thiet-bi — 10 unit, 8 web slice, 3 data slice, 1 full" loading="lazy" /><p class="chu-thich">🧩 What each kind of test loads in muon-thiet-bi — 10 unit, 8 web slice, 3 data slice, 1 full</p></div>
@@ -22950,7 +22950,7 @@ web.SecurityConfig &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1
 TOTAL &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;67/81 &nbsp;&nbsp;83% &nbsp;&nbsp;&nbsp;&nbsp;10/12 &nbsp;&nbsp;83%</div>
 <p>Hình dạng — nhiều unit test, ít slice test hơn, rất ít test toàn app — là "kim tự tháp test" (test pyramid) kinh điển. Unit test đỏ chỉ thẳng vào một phương thức; test toàn app đỏ chỉ nói "có gì đó sai giữa request HTTP và CSDL".</p>
 <p class="meo">🧠 Runner thêm <code>-Dsurefire.runOrder=alphabetical</code> để thứ tự các lớp giống nhau mọi lần chạy; <code>mvn test</code> trên máy bạn có thể liệt kê theo thứ tự khác.</p>`],
-      [4, 'Boot 4: mỗi công nghệ một starter test, JUnit 6',
+      [4, ['Boot 4: one test starter per technology, JUnit 6', 'Boot 4: mỗi công nghệ một starter test, JUnit 6'],
         `<p class="y-chinh">🎯 Spring Boot 4 splits testing support per technology: you add <code>spring-boot-starter-&lt;tech&gt;-test</code> for each starter you test, and they bring JUnit 6, AssertJ and Mockito with them.</p>
 <p>The Spring Boot 4.0 Migration Guide: "All test 'starter' POMs are named <code>spring-boot-starter-&lt;technology&gt;-test</code>" and "Given that all test 'starter' POMs bring <code>spring-boot-starter-test</code> transitively, you don't need to define this starter anymore." This is the test part of the app's pom — exactly what start.spring.io 4.1.1 generates for Web, JPA, Security and Testcontainers (it also adds Flyway, validation and actuator test starters; they are not needed here):</p>
 <p class="ghi-chu">📄 <code>muon-thiet-bi/pom.xml</code> (excerpt)</p>
@@ -23011,7 +23011,7 @@ TOTAL &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n
 &lt;/dependency&gt;</code></pre>
 <p>Phiên bản lấy từ BOM của Boot 4.1.1 — bạn không ghi số nào. Để ý <strong>JUnit 6</strong>: JUnit 6.0 (tháng 9/2025) gộp số phiên bản của Platform và Jupiter làm một và nâng mức tối thiểu lên Java 17 ("Minimum required Java version is now 17", release notes). Các annotation bạn viết — <code>@Test</code>, <code>@ParameterizedTest</code>, <code>@BeforeEach</code> trong <code>org.junit.jupiter.api</code> — vẫn y như JUnit 5.</p>
 <div class="callout">🕰 <strong>Nếu tài liệu hay dự án bạn gặp dùng Spring Boot 3.x</strong>: một <code>spring-boot-starter-test</code> cho tất cả; mock trong context là <code>@MockBean</code> (deprecated từ 3.4, Boot 4 <strong>đã bỏ</strong> — dùng <code>@MockitoBean</code> của Spring Framework); <code>@SpringBootTest(webEnvironment = RANDOM_PORT)</code> tự cho sẵn <code>TestRestTemplate</code> (Boot 4: "will no longer provide any WebClient or TestRestTemplate beans" — phải thêm <code>@AutoConfigureRestTestClient</code> hoặc <code>@AutoConfigureTestRestTemplate</code>); annotation nằm ở gói <code>org.springframework.boot.test.autoconfigure.web.servlet</code> thay vì <code>org.springframework.boot.webmvc.test.autoconfigure</code>; JUnit là 5.x.</div>`],
-      [5, 'JUnit 6 + AssertJ: test đầu tiên',
+      [5, ['JUnit 6 + AssertJ: the first test', 'JUnit 6 + AssertJ: test đầu tiên'],
         `<p class="y-chinh">🎯 A unit test is a method annotated <code>@Test</code> written in three steps — Arrange, Act, Assert — and checked with AssertJ's <code>assertThat(…)</code>.</p>
 <p>The business rule lives in a plain class with no Spring and no database: a booking is a half-open interval <code>[start, end)</code>, so 08:00–10:00 and 10:00–12:00 do not overlap. Plain classes like this are the cheapest code to test:</p>
 <p class="ghi-chu">📄 <code>muon-thiet-bi/src/main/java/com/example/muonthietbi/domain/BookingRules.java</code> (excerpt)</p>
@@ -23082,7 +23082,7 @@ void exactlyFourHoursIsAllowedButNotOneMinuteMore() {
 }</code></pre>
 <p class="meo">🧠 Đặt tên test như một câu (<code>touchingSlotsDoNotOverlap</code> — hai khung chạm mép thì không chồng): khi đỏ, báo cáo đọc lên như một bản báo lỗi.</p>
 <div class="pitfall">Bẫy phỏng vấn: "JUnit hay AssertJ?" — cả hai. JUnit chạy test (tìm phương thức <code>@Test</code>, báo cáo); AssertJ là thư viện phép kiểm (assertion). <code>assertEquals(expected, actual)</code> của JUnit cũng dùng được, nhưng sinh viên đảo thứ tự hai đối số suốt và nhận thông báo sai lệch; <code>assertThat(actual).isEqualTo(expected)</code> thì không đảo được.</div>`],
-      [6, 'Bảng giá trị biên — và test ĐỎ khi code sai',
+      [6, ['A boundary value table, and a RED test when the code is wrong', 'Bảng giá trị biên — và test ĐỎ khi code sai'],
         `<p class="y-chinh">🎯 <code>@ParameterizedTest</code> + <code>@CsvSource</code> turns a table of cases into one test each; the row on the boundary is the one that catches the classic bug "&lt;" written as "&lt;=".</p>
 <p>Four rows: partly inside, fully inside, touching, far apart. The test also swaps the two slots, because "A overlaps B" must equal "B overlaps A":</p>
 <p class="ghi-chu">📄 <code>muon-thiet-bi/src/test/java/com/example/muonthietbi/domain/BookingRulesTest.java</code> (excerpt)</p>
@@ -23155,7 +23155,7 @@ Expecting value to be false but was true<br>
 [INFO] BUILD FAILURE</div>
 <p>Đúng hai test có cặp chạm mép bị đỏ; năm test kia vẫn xanh. Báo cáo cho lớp, phương thức và dòng (<code>overlapTable:42</code>), giá trị mong đợi và giá trị thật, và nhãn từ <code>.as(…)</code>. Trong app, lỗi này sẽ từ chối lượt mượn 10:00 ngay sau một lượt 08:00–10:00 — một phàn nàn mất rất lâu mới tái hiện được bằng cách bấm thử.</p>
 <div class="pitfall">Test chưa từng thấy đỏ có thể chẳng kiểm gì (gõ sai giá trị mong đợi, <code>assertThat(x)</code> mà quên <code>.isEqualTo</code>, phương thức thiếu <code>@Test</code>). Viết xong một test, cố ý làm hỏng code một lần và nhìn nó đỏ — đúng như trang này làm.</div>`],
-      [7, 'Mockito: thay repository bằng đồ giả',
+      [7, ['Mockito: replacing the repository with a fake', 'Mockito: thay repository bằng đồ giả'],
         `<p class="y-chinh">🎯 Mockito creates fake repositories for a service unit test: you say what they return (<code>when … thenReturn</code>) and afterwards check how they were called (<code>verify</code>, <code>never</code>).</p>
 <p>The service decides; the repositories only fetch and store. Its <code>book</code> method checks the equipment exists, validates the slot, refuses an overlap, and only then saves:</p>
 <p class="ghi-chu">📄 <code>muon-thiet-bi/src/main/java/com/example/muonthietbi/service/BookingService.java</code> (excerpt)</p>
@@ -23246,7 +23246,7 @@ void refusesATakenSlotAndSavesNothing() {
     verify(bookings, never()).save(any());                   // dòng quan trọng nhất
 }</code></pre>
 <p class="meo">🧠 Chỉ mock các <em>đường ra ngoài</em> của lớp đang test — repository, bộ gửi mail, client HTTP — không bao giờ mock chính lớp đó, cũng không mock dữ liệu thuần (record, DTO). <code>MockitoExtension</code> còn nghiêm: stub nào code không dùng tới thì test đỏ, giữ cho test trung thực.</p>`],
-      [8, 'Một lỗi, hai test đỏ: Mockito và test toàn app',
+      [8, ['One bug, two red tests: Mockito and the whole-app test', 'Một lỗi, hai test đỏ: Mockito và test toàn app'],
         `<p class="y-chinh">🎯 Save first, check later: one swapped pair of lines is caught by the Mockito test (it points at the line) and by the full-app test (it shows what the user would see).</p>
 <p>The buggy copy saves before checking. It still compiles, it still "works" for a single booking in a quick manual test with Mockito-free eyes:</p>
 <p class="ghi-chu">📄 <code>muon-thiet-bi/alt/BookingService-sai.java</code> (excerpt)</p>
@@ -23317,7 +23317,7 @@ But invoked here:<br>
 <p>Mockito báo <code>save</code> "never wanted" (không được phép gọi) nhưng đã bị gọi ở <code>BookingService.java:30</code> — đúng dòng. Test toàn app cho thấy hậu quả không ai đoán trước: ngay lượt mượn <em>đầu tiên</em> đã trả 409. Với id <code>IDENTITY</code>, Hibernate chạy INSERT ngay lúc <code>save</code>, nên câu kiểm trùng trong cùng giao dịch thấy chính dòng vừa chèn và lượt mượn nào cũng "trùng" với chính nó.</p>
 <p>Đó là lý do có nhiều loại test: tầng thấp chỉ ra chỗ sai, tầng cao chứng minh người dùng bị ảnh hưởng.</p>
 <div class="pitfall">Bẫy đồ án: "test service của em xanh, vậy là tính năng chạy". Test Mockito chứng minh service <em>gọi</em> đúng thứ tự; chỉ test trên CSDL thật mới chứng minh SQL và giao dịch đúng. Giữ một test đầu-cuối cho mỗi tính năng chính.</div>`],
-      [9, '@WebMvcTest + MockMvc: tầng web, không Tomcat',
+      [9, ['@WebMvcTest + MockMvc: the web layer without Tomcat', '@WebMvcTest + MockMvc: tầng web, không Tomcat'],
         `<p class="y-chinh">🎯 <code>@WebMvcTest</code> starts only the web layer; <code>MockMvc</code> sends requests through the real DispatcherServlet without a server; the service under it is a <code>@MockitoBean</code>.</p>
 <p>The Boot 4.1 reference: "<code>@WebMvcTest</code> auto-configures the Spring MVC infrastructure and limits scanned beans to <code>@Controller</code>, <code>@ControllerAdvice</code>, … <code>Filter</code>, <code>HandlerInterceptor</code>, <code>WebMvcConfigurer</code> … Regular <code>@Component</code> and <code>@ConfigurationProperties</code> beans are not scanned". So the service must be provided — as a mock — and our <code>SecurityFilterChain</code>, declared in a plain <code>@Configuration</code>, must be imported:</p>
 <p class="ghi-chu">📄 <code>muon-thiet-bi/src/test/java/com/example/muonthietbi/web/BookingControllerTest.java</code> (excerpt)</p>
@@ -23408,7 +23408,7 @@ Content-Type: application/json
 }</code></pre>
 <p class="meo">🧠 Spring lưu đệm context của test: <code>BookingSecurityTest</code> có cùng cấu hình với <code>BookingControllerTest</code> nên dùng lại context — log của lớp đó không có dòng "Started …" thứ hai.</p>
 <div class="pitfall">Quên mock thì gặp <code>NoSuchBeanDefinitionException: No qualifying bean of type '…BookingService'</code> và mọi test của lớp đều lỗi — bài tập 3 cho xem tận mắt.</div>`],
-      [10, 'Kiểm lỗi: 400 validation, 409 problem+json',
+      [10, ['Testing errors: 400 validation, 409 problem+json', 'Kiểm lỗi: 400 validation, 409 problem+json'],
         `<p class="y-chinh">🎯 The error paths deserve the most tests: a body that fails <code>@Valid</code> must give 400 with one message per field and never reach the service; a business conflict must give 409 as <code>application/problem+json</code>.</p>
 <p>The advice from CS.2 turns exceptions into RFC 9457 problem details; for validation it adds an <code>errors</code> map, sorted so the JSON is the same at every run:</p>
 <p class="ghi-chu">📄 <code>muon-thiet-bi/src/main/java/com/example/muonthietbi/web/ApiErrors.java</code></p>
@@ -23621,7 +23621,7 @@ Content-Type: application/problem+json
   "title" : "Conflict"
 }</code></pre>
 <p class="meo">🧠 Spring Framework 6.2+ có thêm <code>MockMvcTester</code>, cũng là MockMvc nhưng viết kiểu AssertJ (<code>assertThat(mvc.get().uri(…)).hasStatus(…)</code>); Boot tự cấu hình nó khi có AssertJ trên classpath. Bài tập 3 dùng nó.</p>`],
-      [11, 'Test bảo mật: @WithMockUser, 401 vs 403',
+      [11, ['Testing security: @WithMockUser, 401 vs 403', 'Test bảo mật: @WithMockUser, 401 vs 403'],
         `<p class="y-chinh">🎯 Every row of the access-rule table becomes one test: anonymous ⇒ 401, logged in without the role ⇒ 403, right role ⇒ success; <code>@WithMockUser</code> fakes the user, <code>httpBasic(…)</code> sends real credentials.</p>
 <p>The rules under test (CS.4), for a stateless JSON API with HTTP Basic:</p>
 <p class="ghi-chu">📄 <code>muon-thiet-bi/src/main/java/com/example/muonthietbi/web/SecurityConfig.java</code> (excerpt)</p>
@@ -23766,7 +23766,7 @@ Authorization: Basic YW46YW4xMjM=</code></pre>
   "path" : "/api/bookings/1"
 }</code></pre>
 <div class="pitfall">Câu phỏng vấn kinh điển: 401 Unauthorized là "tôi không biết bạn là ai" (hãy đăng nhập), 403 Forbidden là "tôi biết bạn là ai và câu trả lời là không". Lẫn hai mã trong test là che mất một luật hỏng. Và khi CSRF bật (app dùng session) thì POST trong test bị 403 dù có <code>@WithMockUser</code>, cho tới khi thêm <code>.with(csrf())</code> — bài tập 5.</div>`],
-      [12, '@DataJpaTest: tầng dữ liệu trên PostgreSQL thật',
+      [12, ['@DataJpaTest: the data layer on a real PostgreSQL', '@DataJpaTest: tầng dữ liệu trên PostgreSQL thật'],
         `<p class="y-chinh">🎯 <code>@DataJpaTest</code> starts entities, repositories, Flyway and a DataSource only; each test runs in a transaction rolled back at the end; <code>replace = NONE</code> keeps our PostgreSQL instead of an in-memory H2.</p>
 <p>The query under test is the overlap rule written in JPQL — the same condition as <code>BookingRules.overlaps</code>, evaluated by the database against every existing booking:</p>
 <p class="ghi-chu">📄 <code>muon-thiet-bi/src/main/java/com/example/muonthietbi/domain/BookingRepository.java</code> (excerpt)</p>
@@ -23908,7 +23908,7 @@ note over DK : Ryuk removes anything left\\nif the JVM dies
 @enduml</code></pre></details>
 <p>Lượt chạy xanh ở slide 3 giữ lại các dòng này của log test (<code>@grep</code>, che thời gian và cổng): <code>Testcontainers version: 2.0.5</code>, <code>Docker host IP address is host.docker.internal</code>, <code>Ryuk started - will monitor and terminate Testcontainers containers on JVM exit</code> (Ryuk là container dọn rác), rồi <code>Container postgres:16-alpine started</code> và <code>Container is started (JDBC URL: jdbc:postgresql://host.docker.internal:…/test…)</code> — <em>hai lần</em>: <code>BookingFlowTests</code> và <code>BookingRepositoryTest</code> có cấu hình Spring khác nhau, nên mỗi context được lưu đệm có container riêng. Cổng mỗi lần một khác — vì thế không ai viết tay URL đó.</p>
 <div class="callout">🧭 <strong>Trên máy bạn</strong>: Testcontainers chỉ cần Docker đang chạy (Docker Desktop trên Windows/macOS). Không gì khác — không cài PostgreSQL, không phải dọn CSDL test. Trên GitHub Actions <code>ubuntu-latest</code> đã có sẵn Docker. Generator của trang này chạy chính Maven bên trong một container, nên nó mount <code>/var/run/docker.sock</code> và đặt <code>TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal</code>; khi Maven chạy thẳng trên laptop thì bạn không cần cả hai.</div>`],
-      [14, '@SpringBootTest: cả app, HTTP thật',
+      [14, ['@SpringBootTest: the whole app over real HTTP', '@SpringBootTest: cả app, HTTP thật'],
         `<p class="y-chinh">🎯 <code>@SpringBootTest(webEnvironment = RANDOM_PORT)</code> starts the whole application on a real Tomcat; Spring Framework 7's <code>RestTestClient</code> sends real HTTP requests to it.</p>
 <p>One test walks the main flow through every layer: Basic authentication, the controller, the service, JPA, PostgreSQL — and back. A second student asking for the same slot gets 409 from the real overlap query:</p>
 <p class="ghi-chu">📄 <code>muon-thiet-bi/src/test/java/com/example/muonthietbi/BookingFlowTests.java</code> (excerpt)</p>
@@ -23975,7 +23975,7 @@ class BookingFlowTests {
 }</code></pre>
 <p>Ở Boot 4 không gì được cấu hình ngầm: Migration Guide ghi "<code>@SpringBootTest</code> annotation will no longer provide any MockMVC support" (không còn tự có MockMvc), cũng không còn <code>TestRestTemplate</code>; thêm <code>@AutoConfigureMockMvc</code> (môi trường <code>MOCK</code> mặc định) hoặc, như ở đây, <code>@AutoConfigureRestTestClient</code> với cổng thật. <code>RestTestClient</code> mới có từ Spring Framework 7; khi một phép kiểm hỏng nó in cả request lẫn response — response 409 ở slide 8 có được là nhờ nó.</p>
 <p class="meo">🧠 Test toàn app chậm và mơ hồ, nên giữ ít: mỗi tính năng chính của LabFlow (mượn, trả, duyệt) một test, phần chi tiết để test lát cắt lo.</p>`],
-      [15, 'JaCoCo: độ phủ — đọc đúng con số',
+      [15, ['JaCoCo: coverage, and reading the number correctly', 'JaCoCo: độ phủ — đọc đúng con số'],
         `<p class="y-chinh">🎯 JaCoCo measures which lines and branches the tests executed; it shows what nobody ran, not whether the tests are good.</p>
 <p>The plugin attaches an agent while Surefire runs the tests and writes the report at <code>mvn verify</code> (HTML in <code>target/site/jacoco/index.html</code>, plus a CSV that the runner turned into the table at the end of slide 3's output):</p>
 <p class="ghi-chu">📄 <code>muon-thiet-bi/pom.xml</code> (excerpt)</p>
@@ -24078,7 +24078,7 @@ const L_cs6_2 = {
 </table>`),
     walkHead('cs6', 16, 25),
     walk('cs6', [
-      [16, 'Đóng gói: fat jar và bốn lớp bên trong',
+      [16, ['Packaging: the fat jar and its four layers', 'Đóng gói: fat jar và bốn lớp bên trong'],
         `<p class="y-chinh">🎯 <code>mvn package</code> makes one executable "fat jar" with every library and the embedded Tomcat inside; Spring Boot also indexes its content into four layers, from "rarely changes" to "changes every commit".</p>
 <p>PRJ301 produced a WAR: your classes and JSPs only, to be dropped into a Tomcat someone installed. This is the WAR of the very first servlet of Chapter 1:</p>
 <p class="ghi-chu">📦 Inside the <code>FirstServlet.war</code> the generator built and deployed (<code>jar tf</code>, sorted)</p>
@@ -24119,7 +24119,7 @@ snapshot-dependencies<br>
 application</div>
 <p>Tài liệu Boot giải thích thứ tự: "Library code is less likely to change between builds, so it is placed in its own layers … Application code is more likely to change between builds so it is isolated in a separate layer" (thư viện ít đổi nên ở lớp riêng, code ứng dụng hay đổi nên tách ra lớp riêng). <code>java -Djarmode=tools -jar app.jar extract --layers</code> bung bốn thư mục — slide 17 chép mỗi thư mục vào một lớp image riêng.</p>
 <div class="callout">🕰 <strong>Nếu tài liệu bạn gặp dùng Spring Boot ≤ 3.2</strong> thì nó viết <code>java -Djarmode=layertools -jar app.jar extract</code>. Boot 3.3 thêm chế độ <code>tools</code> và đánh dấu deprecated <code>layertools</code>; trên Boot 4.1.1 lệnh cũ báo <code>Error: Unsupported jarmode 'layertools'</code> (đo trên chính image của deck này).</div>`],
-      [17, 'Dockerfile nhiều tầng: dựng bằng JDK, chạy bằng JRE',
+      [17, ['A multi-stage Dockerfile: build with a JDK, run with a JRE', 'Dockerfile nhiều tầng: dựng bằng JDK, chạy bằng JRE'],
         `<p class="y-chinh">🎯 A multi-stage Dockerfile builds with Maven + JDK in one stage and copies only the result into a small JRE image; measured, that halves the image compared with the naive single-stage file.</p>
 <p>The naive version, which many tutorials show — build and run in the Maven image:</p>
 <p class="ghi-chu">📄 <code>muon-thiet-bi/Dockerfile.mot-tang</code></p>
@@ -24274,7 +24274,7 @@ FROM eclipse-temurin:17-jre &nbsp;&nbsp;(16 history entries of the base image / 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0B &nbsp;ENTRYPOINT ["java" "-jar" "app.jar"]</div>
 <p>Image một tầng mang theo Maven, một JDK đầy đủ, nguyên kho <code>~/.m2</code> đã tải (riêng lớp <code>RUN mvn</code> đã 196 MB) và cả mã nguồn của bạn: phải tải 395 MB thay vì 165 MB, và là một hộp đồ nghề cho bất kỳ ai đột nhập được vào container. Hai image hai tầng nặng bằng nhau — khác biệt của chúng nằm ở slide sau.</p>
 <div class="pitfall">Ghim image nền theo digest (<code>@sha256:…</code>). Tag <code>17-jre</code> trôi theo mỗi bản vá bảo mật, nên cùng một Dockerfile tháng sau dựng ra image khác; có digest thì bạn nâng cấp có chủ ý, trong một commit.</div>`],
-      [18, 'Vì sao tách lớp: sửa MỘT dòng code',
+      [18, ['Why split the layers: changing ONE line of code', 'Vì sao tách lớp: sửa MỘT dòng code'],
         `<p class="y-chinh">🎯 Change one line of code and rebuild: with the four-layer image only the 32.8 kB <code>application</code> layer is new; with the fat-jar image the whole 59.8 MB jar layer is new — and that is what every deploy uploads and downloads.</p>
 <p>The experiment: the runner replaced <code>SlotTakenException.java</code> by a copy whose message says "time slot" instead of "slot", rebuilt both Dockerfiles and compared the image layers (their digests) with the images of slide 17:</p>
 <p class="ghi-chu">🐳 A REAL <code>docker build</code> (Docker 29, BuildKit) — sizes read from <code>docker images</code>:</p>
@@ -24323,7 +24323,7 @@ vs muon-thiet-bi:layered: 11/12 layers identical / lớp giống hệt — 1 cha
 &nbsp;&nbsp;32.8kB &nbsp;COPY /src/extracted/application/ ./</div>
 <p>Fat jar: 7 trên 8 lớp giống hệt, lớp đổi là lớp cuối — lệnh <code>COPY</code> cái jar 59.8 MB. Bốn lớp: 11 trên 12 giống hệt, lớp đổi là lớp cuối — <code>COPY /src/extracted/application/</code>, 32.8 kB theo lịch sử ở slide 17. Registry và máy chủ giữ lại các lớp đã có, nên deploy image bốn lớp chỉ chuyển vài chục kilobyte thay vì cả cái jar; qua một học kỳ deploy hằng ngày trên một VPS nhỏ, đó là khác biệt giữa vài giây và vài phút.</p>
 <p class="meo">🧠 Luật thứ tự cho mọi Dockerfile: thứ ít đổi để trước (image nền, user, thư viện), thứ đổi mỗi commit để sau cùng. Cùng ý đó làm cho <code>COPY pom.xml</code> trước <code>COPY src</code> có ích ở tầng build.</p>`],
-      [19, 'Chạy image: không root, healthcheck, actuator',
+      [19, ['Running the image: non-root, healthcheck, actuator', 'Chạy image: không root, healthcheck, actuator'],
         `<p class="y-chinh">🎯 The image runs the app as user 10001, Docker's HEALTHCHECK asks <code>/actuator/health/liveness</code> and reports <code>healthy</code>, and Boot 4 exposes liveness and readiness groups by default.</p>
 <p>The layered image started with the database settings as environment variables (the same mechanism as the runner's <code>java -jar</code>, CS.1); the runner waited for the HEALTHCHECK and ran two commands inside the container:</p>
 <p class="ghi-chu">🐳 Running the image just built (<code>docker run</code>) — console and checks:</p>
@@ -24529,7 +24529,7 @@ Content-Type: application/json
 ✓</div>
 <p class="meo">🧠 Cổng chỉ mở trên <code>127.0.0.1</code>: trên VPS, nginx cùng máy tới được, Internet thì không. PostgreSQL không mở cổng nào.</p>
 <div class="pitfall"><code>docker compose down -v</code> xoá cả volume — tức là xoá luôn CSDL. Trên máy chủ dùng <code>down</code> không có <code>-v</code>, và sao lưu trước mọi thứ (khoá Deploy VPS, Chương 10).</div>`],
-      [21, 'Cấu hình và secret khi deploy',
+      [21, ['Configuration and secrets at deploy time', 'Cấu hình và secret khi deploy'],
         `<p class="y-chinh">🎯 One image, many environments: the code reads its configuration from the environment, and every secret lives only where it is used — GitHub secrets for CI, a <code>chmod 600</code> <code>.env</code> on the server — never in git, never in the image.</p>
 <p>Boot's externalized configuration lets environment variables override <code>application.yml</code> (CS.1): <code>SPRING_DATASOURCE_PASSWORD</code> wins over <code>spring.datasource.password</code>. So the file in git can carry a harmless local default:</p>
 <p class="ghi-chu">📄 <code>muon-thiet-bi/src/main/resources/application.yml</code> (excerpt)</p>
@@ -24574,7 +24574,7 @@ public static Connection getConnection() throws SQLException {
 }</code></pre>
 <p>Mỗi secret nằm ở đâu: trên laptop là mặc định demo và Testcontainers; trên GitHub Actions là <strong>secrets</strong> của repo/environment, đưa vào một bước qua <code>env:</code> (GitHub tự che chúng trong log) và <code>GITHUB_TOKEN</code> cấp cho từng lượt chạy; trên VPS là một <code>.env</code> cạnh <code>compose.yaml</code>, chỉ chủ sở hữu đọc được; trong image thì không có gì — <code>docker history</code> cho ai kéo image về cũng thấy mọi <code>ENV</code>.</p>
 <div class="pitfall">Mật khẩu đã commit một lần là mật khẩu đã lộ, dù commit sau có xoá — lịch sử git vẫn giữ. Đổi mật khẩu ngay. Cho <code>.env</code>, <code>*.pem</code> và <code>application-local.yml</code> vào <code>.gitignore</code> từ commit đầu tiên, và commit một <code>.env.example</code> chỉ có tên biến. (Khoá Deploy VPS bài 4.4.)</div>`],
-      [22, 'GitHub Actions: CI chạy test mỗi lần push',
+      [22, ['GitHub Actions: CI runs the tests on every push', 'GitHub Actions: CI chạy test mỗi lần push'],
         `<p class="y-chinh">🎯 A workflow runs <code>mvn verify</code> on every push and pull request; only when it is green does a second job build the image and push it to GitHub's registry; <code>actionlint</code> catches workflow mistakes before you push.</p>
 <p class="ghi-chu">📄 <code>muon-thiet-bi/.github/workflows/ci.yml</code></p>
 <pre class="web-src"><code class="language-yaml"># CI for the LabFlow backend: test on every push / PR, publish an image from main
@@ -24781,7 +24781,7 @@ endif
 stop
 @enduml</code></pre></details>
 <p class="meo">🧠 Phiên bản action trong file (<code>checkout@v7</code>, <code>setup-java@v6</code>, <code>login-action@v4</code>, <code>metadata-action@v6</code>, <code>build-push-action@v7</code>, <code>upload-artifact@v7</code>) là bản chính mới nhất ngày 15/10/2026; khi chép về sau, xem lại trang releases.</p>`],
-      [23, 'Đưa lên VPS: image từ GHCR, compose, nginx',
+      [23, ['Onto a VPS: an image from GHCR, compose, nginx', 'Đưa lên VPS: image từ GHCR, compose, nginx'],
         `<p class="y-chinh">🎯 On the server: pull the image CI built, start it with compose and the server's <code>.env</code>, let Flyway migrate, check readiness — and keep the previous tag to roll back.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/PRJ301/uml/c741018842bb5e1b31d2449b01ca01e3b869eb26.svg" alt="LabFlow on one VPS: nginx with TLS in front, app and PostgreSQL in compose, secrets in .env" loading="lazy" /><p class="chu-thich">🧩 LabFlow on one VPS: nginx with TLS in front, app and PostgreSQL in compose, secrets in .env</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -24842,14 +24842,14 @@ IMG ..&gt; APP : docker compose pull
 <li>Deploy VPS: <a href="/courses/deploy-vps/learn?lessonSlug=deploy-4-1-cau-hinh-song-ngoai-tao-tac">4.1 Cấu hình sống ngoài tạo tác</a> · <a href="/courses/deploy-vps/learn?lessonSlug=deploy-4-4-bi-mat-trong-lich-su-git">4.4 Bí mật lỡ vào lịch sử git là bí mật ĐÃ LỘ</a> · <a href="/courses/deploy-vps/learn?lessonSlug=deploy-13-1-compose-tren-vps">13.1 Compose trên VPS</a> · <a href="/courses/deploy-vps/learn?lessonSlug=deploy-13-3-github-actions-deploy">13.3 Deploy từ GitHub Actions qua SSH</a></li>
 </ul>
 <div class="callout">🧭 <strong>LabFlow</strong>: bài tập 7 viết job thứ ba — <code>deploy</code> với <code>environment: production</code>, khoá SSH và host là secret, <code>docker compose pull &amp;&amp; up -d</code> trên máy chủ — và kiểm nó bằng actionlint.</div>`],
-      [24, 'Lỗi hay gặp: test và deploy trong đồ án',
+      [24, ['Common mistakes: testing and deploying in student projects', 'Lỗi hay gặp: test và deploy trong đồ án'],
         `<p class="y-chinh">🎯 Seven symptoms you will meet when testing and shipping a Spring Boot project, each with its cause measured in this deck and the fix.</p>
 <p>Green on your machine, red on CI: the test depends on today's date, on test order or on data left by another test — use fixed dates (this deck uses 2030), rely on the rollback of <code>@DataJpaTest</code>, share nothing. <code>No qualifying bean … BookingService</code> in a <code>@WebMvcTest</code>: the slice does not scan services — add <code>@MockitoBean</code> (exercise 3). A POST that is 403 in a test despite <code>@WithMockUser</code>: CSRF is on and no token was sent — <code>.with(csrf())</code> (exercise 5). Green on H2, red on PostgreSQL: test on the real database with Testcontainers. A 1 GB image that takes minutes to deploy: multi-stage, four layers, a JRE. A container running as root with a password in an <code>ENV</code> line: <code>USER app</code>, secrets only in <code>.env</code>/CI. An app that starts before its database is ready: <code>condition: service_healthy</code>.</p>
 <div class="pitfall">The common root: trusting that something works because it worked once on your laptop. Two habits prevent all seven — every change goes through CI with real tests, and every artifact (image, compose file, workflow) is built and run exactly the way the server will run it.</div>`,
         `<p class="y-chinh">🎯 Bảy triệu chứng bạn sẽ gặp khi test và đưa một dự án Spring Boot lên, mỗi cái kèm nguyên nhân đã đo trong deck này và cách sửa.</p>
 <p>Xanh trên máy, đỏ trên CI: test phụ thuộc ngày hôm nay, thứ tự chạy, hay dữ liệu test khác để lại — dùng ngày cố định (deck này dùng năm 2030), dựa vào rollback của <code>@DataJpaTest</code>, không dùng chung gì. <code>No qualifying bean … BookingService</code> trong <code>@WebMvcTest</code>: slice không quét service — thêm <code>@MockitoBean</code> (bài tập 3). POST trong test bị 403 dù có <code>@WithMockUser</code>: CSRF đang bật mà không gửi token — <code>.with(csrf())</code> (bài tập 5). Xanh trên H2, đỏ trên PostgreSQL: test trên CSDL thật bằng Testcontainers. Image 1 GB, deploy mất vài phút: nhiều tầng, bốn lớp, JRE. Container chạy bằng root với mật khẩu trong một dòng <code>ENV</code>: <code>USER app</code>, secret chỉ ở <code>.env</code>/CI. App khởi động trước khi CSDL sẵn sàng: <code>condition: service_healthy</code>.</p>
 <div class="pitfall">Gốc chung: tin rằng thứ gì đó chạy được vì nó từng chạy một lần trên laptop. Hai thói quen chặn được cả bảy — mọi thay đổi đi qua CI với test thật, và mọi tạo tác (image, file compose, workflow) được dựng và chạy đúng như máy chủ sẽ chạy nó.</div>`],
-      [25, 'Tóm tắt: PRJ301 ↔ Spring Boot, và checklist LabFlow',
+      [25, ['Summary: PRJ301 ↔ Spring Boot, and a LabFlow checklist', 'Tóm tắt: PRJ301 ↔ Spring Boot, và checklist LabFlow'],
         `<p class="y-chinh">🎯 Six PRJ301 habits and what replaces them in a Spring Boot 4.1 project, plus the first-week checklist for LabFlow.</p>
 <p>Clicking through pages → JUnit 6 + AssertJ for rules, Mockito for services, MockMvc for the API, Testcontainers for the database. Not knowing whether you tested enough → JaCoCo for untested code, and one test per rule, per access row, per error code. A WAR for an installed Tomcat → a fat jar in a multi-stage, four-layer, non-root image. Installing the database by hand → a compose file with healthchecks and a volume. A password in the code → environment variables, GitHub secrets, a server-side <code>.env</code>. Handing in a zip → a pipeline: tests, image on GHCR, server.</p>
 <p>Before moving on, do the exercise lesson: boundary tests, a Mockito order check, MockMvcTester, a repository on Testcontainers, an access matrix with CSRF, a production Dockerfile, and a deploy job fixed with actionlint.</p>
@@ -26073,7 +26073,7 @@ const QUIZ_CS6 = {
       points: 1,
       explanation: 'Spring Boot reference: "By default, data JPA tests are transactional and roll back at the end of each test." The container is indeed shared (it starts once and lives while the cached context lives), but the INSERT of test 2 is rolled back; eachTestStartsFromAnEmptyBookingTable (assertThat(bookings.count()).isZero()) is green in the real run. replace = NONE only means "keep my DataSource, do not swap in an embedded database".|||Tài liệu Spring Boot: "By default, data JPA tests are transactional and roll back at the end of each test." Container đúng là dùng chung (khởi động một lần, sống cùng context được lưu đệm), nhưng lệnh INSERT của test 2 đã bị rollback; eachTestStartsFromAnEmptyBookingTable (assertThat(bookings.count()).isZero()) xanh trong lượt chạy thật. replace = NONE chỉ có nghĩa "giữ DataSource của tôi, đừng thay bằng CSDL nhúng".' },
     { id: 'q6',
-      question: '(FE question type) How should a Spring Boot app be shipped to a server? The same app was built three ways: a single-stage Dockerfile on maven:3.9-eclipse-temurin-17 (COPY . ., mvn package, java -jar) and a two-stage Dockerfile that builds with Maven and runs on eclipse-temurin:17-jre. docker images showed CONTENT SIZE 395MB vs 165MB. Why is the second one so much smaller?|||(Dạng câu FE) Nên đưa một app Spring Boot lên máy chủ thế nào? Cùng một app được dựng hai kiểu: Dockerfile một tầng trên maven:3.9-eclipse-temurin-17 (COPY . ., mvn package, java -jar) và Dockerfile hai tầng dựng bằng Maven rồi chạy trên eclipse-temurin:17-jre. docker images cho CONTENT SIZE 395MB so với 165MB. Vì sao cái thứ hai nhỏ hơn nhiều?',
+      question: '(FE question type) How should a Spring Boot app be shipped to a server? The same app was built two ways: a single-stage Dockerfile on maven:3.9-eclipse-temurin-17 (COPY . ., mvn package, java -jar) and a two-stage Dockerfile that builds with Maven and runs on eclipse-temurin:17-jre. docker images showed CONTENT SIZE 395MB vs 165MB. Why is the second one so much smaller?|||(Dạng câu FE) Nên đưa một app Spring Boot lên máy chủ thế nào? Cùng một app được dựng hai kiểu: Dockerfile một tầng trên maven:3.9-eclipse-temurin-17 (COPY . ., mvn package, java -jar) và Dockerfile hai tầng dựng bằng Maven rồi chạy trên eclipse-temurin:17-jre. docker images cho CONTENT SIZE 395MB so với 165MB. Vì sao cái thứ hai nhỏ hơn nhiều?',
       options: ['Only the last stage becomes the image: Maven, the JDK, the downloaded ~/.m2 and the source code stay in the build stage; the final image is a JRE plus the app|||Chỉ tầng cuối thành image: Maven, JDK, kho ~/.m2 đã tải và mã nguồn ở lại tầng build; image cuối chỉ là JRE cộng app', 'Docker compresses multi-stage images better|||Docker nén image nhiều tầng tốt hơn', 'The jar is smaller because the second Dockerfile skips the tests|||Jar nhỏ hơn vì Dockerfile thứ hai bỏ qua test', 'The JRE image has no operating system inside|||Image JRE không có hệ điều hành bên trong'],
       correctIndex: 0,
       points: 1,
@@ -26150,7 +26150,7 @@ const L_cs7_1 = {
 <p>Kiến thức nền: trọn <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-asm-1">Assignment A–Z (ASM.1–ASM.6)</a>, và các deck <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-slide-cs3-1">⭐ CS.3</a> (JPA, giao dịch, Flyway), <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-slide-cs4-1">⭐ CS.4</a> (Spring Security, JWT, refresh token), <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-slide-cs5-1">⭐ CS.5</a> (gói theo tính năng, mã lỗi) và <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-slide-cs6-1">⭐ CS.6</a> (test, Docker, CI).</p>`),
     walkHead('cs7', 1, 12),
     walk('cs7', [
-      [1, 'Capstone: Assignment phòng khám → Spring Boot REST + React',
+      [1, ['Capstone: the clinic Assignment → Spring Boot REST + React', 'Capstone: Assignment phòng khám → Spring Boot REST + React'],
         `<p class="y-chinh">🎯 Cover: the final deck puts everything together — the clinic of the PRJ301 Assignment becomes a Spring Boot 4.1 REST API with JWT, double-booking protection, VNPay sandbox and reports, and a small React client calls it.</p>
 <p>Read the subtitle as a promise: <em>same data, same scenario</em>. Nothing is invented for the occasion — the business rules, the sample rows and the payment signatures all come from the Tomcat app you studied in ASM.1–ASM.6. What changes is the shape of the application: one server that renders HTML becomes an API that answers JSON plus a browser app that draws the screens.</p>
 <p>Part 1 (slides 1–12) builds the skeleton: structure, database, endpoints, security, input checks. Part 2 (slides 13–26) does the hard business parts (booking under concurrency, state machines, payment, report), then the React side, then the checklist you take to LabFlow.</p>
@@ -26159,7 +26159,7 @@ const L_cs7_1 = {
 <p>Hãy đọc phụ đề như một lời hứa: <em>cùng dữ liệu, cùng kịch bản</em>. Không có gì bịa ra cho dịp này — luật nghiệp vụ, các dòng dữ liệu mẫu và cả chữ ký thanh toán đều lấy từ app Tomcat bạn đã học ở ASM.1–ASM.6. Thứ thay đổi là hình dạng ứng dụng: một server dựng HTML trở thành một API trả JSON cộng một app trên trình duyệt tự vẽ giao diện.</p>
 <p>Phần 1 (slide 1–12) dựng bộ khung: cấu trúc, CSDL, endpoint, bảo mật, kiểm dữ liệu vào. Phần 2 (slide 13–26) làm phần nghiệp vụ khó (đặt lịch khi có tranh chấp đồng thời, máy trạng thái, thanh toán, báo cáo), rồi phía React, rồi checklist đem sang LabFlow.</p>
 <p class="meo">🧠 Vì sao cần capstone? Vì người phỏng vấn ít hỏi "@Transactional là gì"; họ hỏi "hai người đặt cùng một khung giờ cùng lúc — trong dự án CỦA BẠN chuyện gì xảy ra?". Deck này trả lời bằng request đo thật.</p>`],
-      [2, 'Bạn đang đứng ở đâu',
+      [2, ['Where you are standing', 'Bạn đang đứng ở đâu'],
         `<p class="y-chinh">🎯 CS.1–CS.6 gave you the pieces; CS.7 assembles them into one real application and adds a React client — three deliverables, all of them run for real.</p>
 <p>The left table is the road so far. The right table is what this deck delivers: <code>phong-kham-api</code> (8 feature packages, Flyway, JWT, 72 real requests), <code>phong-kham-web</code> (Vite + React + TypeScript; clean <code>npm ci</code>, build and 4 unit tests in Docker <code>node:22</code>; an end-to-end run in a real Chromium), and four small exercise apps that each isolate one trap of the capstone.</p>
 <p>Three things are kept on purpose: the business rules (slots of 30 minutes, booking from tomorrow up to 30 days, an invoice only for a DONE visit…), the sample data, and the VNPay signing algorithm. Three things change: packaging (one jar with an embedded Tomcat), authentication (a signed token instead of a server session) and the output (JSON instead of HTML).</p>
@@ -26168,7 +26168,7 @@ const L_cs7_1 = {
 <p>Bảng trái là chặng đường đã qua. Bảng phải là thứ deck này giao: <code>phong-kham-api</code> (8 gói tính năng, Flyway, JWT, 72 request thật), <code>phong-kham-web</code> (Vite + React + TypeScript; <code>npm ci</code>, build và 4 unit test đều xanh trong Docker <code>node:22</code>; một lượt chạy đầu-cuối trong Chromium thật), và bốn app bài tập nhỏ, mỗi app tách riêng một cái bẫy của capstone.</p>
 <p>Ba thứ cố ý giữ nguyên: luật nghiệp vụ (khung 30 phút, đặt từ ngày mai tới 30 ngày sau, chỉ lập hoá đơn cho lượt khám DONE…), dữ liệu mẫu, và thuật toán ký VNPay. Ba thứ đổi: cách đóng gói (một file jar có Tomcat nhúng), cách xác thực (token có chữ ký thay cho session phía server) và đầu ra (JSON thay vì HTML).</p>
 <div class="callout">🧭 <strong>Trong Spring Boot / LabFlow</strong> (ví dụ minh hoạ): LabFlow có đúng hình dạng này — tài khoản có vai trò, một tài nguyên được đặt theo khung giờ (phòng lab hay thiết bị thay cho bác sĩ), trạng thái (chờ → xác nhận → xong), báo cáo cho quản trị. Đọc mỗi slide với câu hỏi "với việc đặt phòng lab thì trông thế nào?".</div>`],
-      [3, 'Cùng một phòng khám, hai kiến trúc',
+      [3, ['One clinic, two architectures', 'Cùng một phòng khám, hai kiến trúc'],
         `<p class="y-chinh">🎯 PRJ301 renders HTML on the server and remembers you in a session; CS.7 splits the work — React draws the screens in the browser, Spring Boot answers JSON and recognises you by a Bearer token on every request.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/PRJ301/uml/4bfe021d93064134b58f0e5ae6fa5167beada727.svg" alt="The same clinic, two architectures" loading="lazy" /><p class="chu-thich">🧩 The same clinic, two architectures</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -26259,7 +26259,7 @@ G --&gt; F2 : IPN (server to server)
 <p>Hàng trên: trình duyệt gửi form, Tomcat chạy hai filter, servlet gọi DAO rồi forward sang JSP sinh HTML. Cookie <code>JSESSIONID</code> là sợi dây duy nhất nối hai request. Hàng dưới: trình duyệt tải app React một lần; sau đó chỉ trao đổi JSON với API. Chuỗi filter bảo mật đọc <code>Authorization: Bearer …</code>, controller mỏng, service giữ giao dịch, repository nói chuyện với PostgreSQL.</p>
 <p>API JSON không "hiện đại hơn" chỉ để cho có: cùng các endpoint phục vụ client web, app mobile sau này, Postman và test tự động (CS.6). Cái giá là client giờ phải tự làm những việc server từng làm miễn phí: giữ trạng thái đăng nhập, chuyển về trang đăng nhập, hiện lỗi của form.</p>
 <p class="meo">🧠 Mũi tên VNPay là mũi tên thú vị nhất: IPN là lời gọi từ SERVER của VNPay tới API của mình, không trình duyệt, không cookie, không token. Thứ xác thực nó phải nằm ngay trong request — chữ ký HMAC (slide 18).</p>`],
-      [4, '10 yêu cầu Assignment PRJ301 → Spring Boot',
+      [4, ['10 requirements of the PRJ301 Assignment → Spring Boot', '10 yêu cầu Assignment PRJ301 → Spring Boot'],
         `<p class="y-chinh">🎯 Each of the 10 requirements of the Assignment brief has a direct Spring Boot counterpart — the table is the map of this deck and the answer to "what did you change when you moved to Spring Boot?".</p>
 <p>Read it row by row with the brief (<a href="/courses/java-web-application-development/learn?lessonSlug=prj301-asm-1">ASM.1</a>) in mind. Requirements 1.3, 1.6 and 1.9 change the most: MVC loses its "V" on the server (the view is React, the server returns DTOs), JDBC DAOs become Spring Data repositories with Flyway migrations, and the hand-written filters become a declarative <code>SecurityFilterChain</code>. Requirement 1.10 changes the least: the VNPay contract is the same contract, signed by the same code.</p>
 <p>Two requirements leave the server entirely: 1.4/1.7 (Bootstrap, responsive) and 1.8 (JSTL, custom tags) are now front-end concerns. The custom tag <code>pk:pager</code> survives as data: <code>PageResponse</code> carries <code>page</code>, <code>size</code>, <code>totalItems</code>, <code>totalPages</code>, and any React pager can draw itself from them.</p>
@@ -26268,7 +26268,7 @@ G --&gt; F2 : IPN (server to server)
 <p>Đọc từng dòng cùng đề bài (<a href="/courses/java-web-application-development/learn?lessonSlug=prj301-asm-1">ASM.1</a>). Yêu cầu 1.3, 1.6 và 1.9 đổi nhiều nhất: MVC mất chữ "V" ở server (view là React, server trả DTO), DAO JDBC thành repository Spring Data cùng migration Flyway, còn các filter tự viết thành một <code>SecurityFilterChain</code> khai báo. Yêu cầu 1.10 đổi ít nhất: hợp đồng VNPay vẫn là hợp đồng đó, ký bằng đúng đoạn code đó.</p>
 <p>Hai yêu cầu rời khỏi server hẳn: 1.4/1.7 (Bootstrap, responsive) và 1.8 (JSTL, custom tag) giờ là việc của front-end. Custom tag <code>pk:pager</code> sống tiếp dưới dạng dữ liệu: <code>PageResponse</code> mang <code>page</code>, <code>size</code>, <code>totalItems</code>, <code>totalPages</code>, và component phân trang React nào cũng tự vẽ được từ đó.</p>
 <div class="pitfall">Nếu đồ án ở trường vẫn phải đúng đề PRJ301 (JSP, JSTL, custom tag) thì ĐỪNG nộp API này thay thế — đây là bước tiếp theo, cho LabFlow. Assignment được chấm trên công nghệ Servlet/JSP.</div>`],
-      [5, 'Cấu trúc project: theo tầng → theo tính năng',
+      [5, ['Project structure: by layer → by feature', 'Cấu trúc project: theo tầng → theo tính năng'],
         `<p class="y-chinh">🎯 The Tomcat app is organised by technical layer (controller/, dal/, model/…); the Spring Boot app is organised by business feature (auth/, booking/, invoice/, payment/…), each package holding its own entity, repository, service, controller and DTOs.</p>
 <p>In the PRJ301 layout, adding "doctor writes a result" touched five folders: a servlet, a DAO method, a model field, a service rule and a JSP. In the feature layout, the whole booking story lives in <code>booking/</code>; reading one folder tells you one feature. Packages talk to each other through public services and ids, as CS.5 slide 3 explains.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/PRJ301/uml/4a7f6b765c76ea787522d5514bd55c1dcfeceae1.svg" alt="phong-kham-api — one package per feature" loading="lazy" /><p class="chu-thich">🧩 phong-kham-api — one package per feature</p></div>
@@ -26484,7 +26484,7 @@ CREATE UNIQUE INDEX ux_appt_patient_slot ON appointment (patient_id, appt_date, 
 &nbsp;INFO --- [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;main] c.e.phongkham.PhongKhamApplication &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: Started PhongKhamApplication in … seconds (process running for …)</div>
 <div class="callout">🐘 <strong>PostgreSQL</strong>: <code>VARCHAR(n)</code> đếm ký tự, không đếm byte, và chữ luôn là Unicode — không có <code>NVARCHAR</code>, không có tiền tố <code>N'…'</code>. Giá trị identity mà một câu INSERT hỏng đã lấy sẽ không được trả lại: id có lỗ hổng là bình thường.</div>
 <div class="pitfall">Chuyển dữ liệu mẫu bằng một lệnh tìm-thay <code>N'</code> cẩu thả đã ăn luôn cuối chuỗi <code>'ADMIN'</code> → <code>'ADMI'</code>, và Flyway dừng với "violates check constraint ck_account_role" — đo được khi viết app này. Ràng buộc CHECK bắt lỗi kiểu này ngay lúc migration, không phải trên production.</div>`],
-      [7, 'Từ URL servlet tới endpoint REST',
+      [7, ['From servlet URLs to REST endpoints', 'Từ URL servlet tới endpoint REST'],
         `<p class="y-chinh">🎯 Servlet URLs put the action in the path (<code>/admin/services/delete</code>); REST URLs name a resource and let the HTTP method say the action (<code>DELETE /api/admin/services/13</code>) — and every outcome gets its own status code.</p>
 <p>The table maps the 15 servlets of the Tomcat app to the API. Patterns worth copying: creation answers <code>201 Created</code> with a <code>Location</code> header (the REST form of the PRG pattern of CS.2 slide 14; status codes: CS.2 slide 18); an action that only changes a state, like cancelling, is a <code>POST</code> on a sub-resource (<code>/{id}/cancel</code>) and answers <code>204 No Content</code>; a business conflict is <code>409</code>, never <code>200</code> with an error message inside.</p>
 <p>The patient controller shows how thin a REST controller becomes — it reads the account id from the verified token and delegates:</p>
@@ -26583,7 +26583,7 @@ class PatientAppointmentController {
     resp.sendRedirect(req.getContextPath() + "/patient/appointments");
 }</code></pre>
 <div class="callout">🧭 <strong>Trong Spring Boot / LabFlow</strong> (ví dụ minh hoạ): <code>/api/me/reservations</code> cho lượt đặt của chính sinh viên, <code>/api/lecturer/…</code> cho duyệt, <code>/api/admin/…</code> cho cấu hình — tiền tố URL khi đó kiêm luôn luật phân quyền (slide 8).</div>`],
-      [8, 'Bảo mật: hai filter tự viết → một SecurityFilterChain',
+      [8, ['Security: two hand-written filters → one SecurityFilterChain', 'Bảo mật: hai filter tự viết → một SecurityFilterChain'],
         `<p class="y-chinh">🎯 <code>AuthorizationFilter</code> (role by URL prefix) and the login session of PRJ301 become one stateless <code>SecurityFilterChain</code>: URL rules as data, a resource server that verifies a small HS256 JWT, and the refresh token of CS.4 in an HttpOnly cookie.</p>
 <p>The Tomcat rules, then the same rules in Spring Security 7:</p>
 <p class="ghi-chu">📄 <code>phong-kham/src/main/java/filter/AuthorizationFilter.java</code> (excerpt)</p>
@@ -26764,7 +26764,7 @@ Content-Type: application/json
 }</code></pre>
 <p>Để ý thứ tự luật: <code>/api/payments/vnpay/**</code> công khai vì server VNPay không có token — chữ ký HMAC bảo vệ nó. Hai đường dẫn chỉ dành cho demo cũng công khai, nhưng bean của chúng chỉ tồn tại ở profile <code>demo</code>, nên trên production các URL đó trả 401 như mọi đường dẫn lạ.</p>
 <div class="pitfall">Giữ token nhỏ. Runner của khoá học cắt các dòng response dài quá 200 ký tự, còn trình duyệt thật gửi token kèm MỌI request: một JWT nhồi họ tên, số điện thoại và cả danh sách quyền tốn băng thông ở mỗi lời gọi và lộ dữ liệu cá nhân cho bất kỳ ai giải mã nó.</div>`],
-      [9, 'Mật khẩu PBKDF2 của Assignment: giữ nguyên, nâng dần lên BCrypt',
+      [9, ['The Assignment\'s PBKDF2 passwords: keep them, upgrade gradually to BCrypt', 'Mật khẩu PBKDF2 của Assignment: giữ nguyên, nâng dần lên BCrypt'],
         `<p class="y-chinh">🎯 Old accounts keep their PBKDF2 hashes behind a <code>{prj301}</code> prefix; a <code>DelegatingPasswordEncoder</code> can still check them, and <code>UserDetailsPasswordService</code> silently re-hashes each one as BCrypt at its first good login — no forced password reset.</p>
 <p>This is CS.4 exercise 1 applied to the real data. The encoder map knows two ids: <code>bcrypt</code> (used for every new hash) and <code>prj301</code> (read-only, the <code>verify</code> of ASM.4's <code>PasswordHasher</code>):</p>
 <p class="ghi-chu">📄 <code>phong-kham-api/src/main/java/com/example/phongkham/auth/SecurityConfig.java</code> (excerpt)</p>
@@ -26903,7 +26903,7 @@ Content-Type: application/problem+json
 <p class="ghi-chu">🖨 Console của app (System.out + log) trong lúc xử lý:</p>
 <div class="out log">login failed: BadCredentialsException</div>
 <p class="meo">🧠 Câu phỏng vấn: "Phải chuyển từ MD5 sang BCrypt, hàng triệu người dùng, không được gửi mail đặt lại mật khẩu." Trả lời: gắn tiền tố id thuật toán cho mọi mã băm cũ, giao việc kiểm theo tiền tố, băm lại khi đăng nhập đúng, và sau vài tháng chỉ bắt đặt lại mật khẩu với những tài khoản vẫn còn định dạng cũ.</p>`],
-      [10, '401 và 403: cùng một định dạng lỗi cho React',
+      [10, ['401 and 403: one error format for React', '401 và 403: cùng một định dạng lỗi cho React'],
         `<p class="y-chinh">🎯 Authentication and authorisation failures happen in the filter chain, before any controller, so <code>@RestControllerAdvice</code> never sees them; a small entry point / access-denied handler writes the standard <code>WWW-Authenticate</code> header and then hands the exception to the MVC resolver, giving the same problem+json as every other error.</p>
 <p class="ghi-chu">📄 <code>phong-kham-api/src/main/java/com/example/phongkham/auth/ProblemAuthHandlers.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">// 401/403 happen in the FILTER chain, before any controller. Spring writes the WWW-Authenticate header, then we hand the exception
@@ -27064,7 +27064,7 @@ Content-Type: application/problem+json
 }</code></pre>
 <p><code>HandlerExceptionResolver</code> (bean tên <code>handlerExceptionResolver</code>) chính là bộ máy DispatcherServlet dùng cho ngoại lệ của controller; gọi nó từ filter với <code>handler = null</code> để advice toàn cục trả lời. Hai lớp Spring được giao việc trước giữ đúng RFC 6750: <code>insufficient_scope</code> cho 403, <code>resource_metadata</code> cho 401 (Spring Security 7).</p>
 <div class="pitfall">Chỉ bắt <code>AccessDeniedException</code> hay <code>AuthenticationException</code> trong controller hoặc advice thì không ăn thua với luật URL: chuỗi filter đã trả lời trước khi request tới DispatcherServlet. Cây cầu phải được gắn ngay trong chain (<code>exceptionHandling</code> và <code>oauth2ResourceServer</code>, như trên).</div>`],
-      [11, 'IDOR: OwnershipFilter (403) → chủ sở hữu trong câu truy vấn (404)',
+      [11, ['IDOR: OwnershipFilter (403) → the owner inside the query (404)', 'IDOR: OwnershipFilter (403) → chủ sở hữu trong câu truy vấn (404)'],
         `<p class="y-chinh">🎯 The PRJ301 app looked up the owner of <code>?id=</code> in a separate filter; the API puts the owner INTO the query (<code>findByIdAndPatientId</code>) with the id taken from the token — someone else's record simply does not exist for you, so the answer is 404.</p>
 <p class="ghi-chu">📄 <code>phong-kham/src/main/java/filter/OwnershipFilter.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">@Override
@@ -27241,7 +27241,7 @@ Content-Type: application/problem+json
 <div class="out log">&nbsp;WARN --- […] com.example.phongkham.common.ApiErrors &nbsp;&nbsp;: APPOINTMENT_NOT_FOUND: Không có lịch khám #6 của bạn</div>
 <p>Vì sao 404 chứ không 403? 403 xác nhận rằng id 5 có tồn tại; 404 không tiết lộ gì, nên dò id không dạy kẻ tấn công được gì. Cả hai đều chấp nhận được (OWASP chấp nhận cả hai) — điều quan trọng là "không có" và "không phải của bạn" trông giống hệt nhau.</p>
 <div class="callout">🧭 <strong>Trong Spring Boot / LabFlow</strong> (ví dụ minh hoạ): <code>reservations.findByIdAndStudentId(id, CurrentUser.id(jwt))</code> cho sinh viên, còn với giảng viên là câu truy vấn join lớp họ dạy. Đừng bao giờ <code>findById(id)</code> rồi "nếu không phải của tôi" rải rác trong controller — quên một endpoint là đủ hỏng.</div>`],
-      [12, 'DTO + validation: map "err" của form → 400 problem+json',
+      [12, ['DTO + validation: the form\'s "err" map → 400 problem+json', 'DTO + validation: map "err" của form → 400 problem+json'],
         `<p class="y-chinh">🎯 Input is checked in four layers — JSON-to-type conversion, Bean Validation on a record DTO, business rules in the service, constraints in the database — and all four end in the same problem+json, with an <code>errors</code> map per field exactly like the <code>err</code> map of the JSP forms.</p>
 <p class="ghi-chu">📄 <code>phong-kham-api/src/main/java/com/example/phongkham/auth/RegisterRequest.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">// The checks of RegisterController (if … err.put(…)) become annotations on a record
@@ -27540,7 +27540,7 @@ const L_cs7_2 = {
 </table>`),
     walkHead('cs7', 13, 26),
     walk('cs7', [
-      [13, 'Đặt lịch không trùng giờ: hai ổ khoá + một transaction',
+      [13, ['Booking without overlaps: two locks + one transaction', 'Đặt lịch không trùng giờ: hai ổ khoá + một transaction'],
         `<p class="y-chinh">🎯 Exactly as in ASM.3: lock 1 is a Java check that gives a friendly message in the normal case; lock 2 is the partial unique index in PostgreSQL, the only thing that sees two concurrent INSERTs — and the whole booking is one transaction.</p>
 <p class="ghi-chu">📄 <code>phong-kham-api/src/main/java/com/example/phongkham/booking/AppointmentRepository.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">// isDoctorBusy / isPatientBusy — derived queries: the method NAME is the SQL
@@ -27851,7 +27851,7 @@ Location: /api/me/appointments/14
 <p class="ghi-chu">🖨 Console của app (System.out + log) trong lúc xử lý:</p>
 <div class="out log">&nbsp;INFO --- […] c.e.phongkham.booking.BookingService &nbsp;&nbsp;&nbsp;&nbsp;: appointment 14 booked: doctor 3 2026-11-06 09:00</div>
 <div class="pitfall">Chỉ có ổ khoá 1 là lỗi đồ án kinh điển: nó qua mọi lần thử tay (bạn bấm từng nút một) và hỏng vào buổi sáng đông khách đầu tiên. "Kiểm rồi mới chèn" không bao giờ nguyên tử; chỉ CSDL mới bảo đảm được tính duy nhất. Sai không kém: <code>synchronized</code> trên phương thức service — nó không phủ được máy chủ thứ hai.</div>`],
-      [14, 'Ổ khoá 2 lên tiếng: bắt lỗi ràng buộc ở ĐÂU?',
+      [14, ['Lock 2 speaks up: WHERE to catch the constraint error?', 'Ổ khoá 2 lên tiếng: bắt lỗi ràng buộc ở ĐÂU?'],
         `<p class="y-chinh">🎯 Let the <code>DataIntegrityViolationException</code> leave the transactional method; translate it in <code>@RestControllerAdvice</code> by the NAME of the violated constraint into a business code and 409. Catching it inside the transaction is the trap.</p>
 <p class="ghi-chu">📄 <code>phong-kham-api/src/main/java/com/example/phongkham/common/ApiErrors.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">// Lock 2 speaks: constraint name in PostgreSQL ⇒ business code. The database is the last word, even under a race
@@ -28008,7 +28008,7 @@ Content-Type: application/problem+json
 <p>Cái bẫy (bài tập 1 đo nó): bắt ngoại lệ ngay trong phương thức <code>@Transactional</code> rồi trả về một giá trị "đẹp". Bản thân <code>saveAndFlush</code> cũng có giao dịch; khi ngoại lệ đi qua proxy CỦA NÓ, Spring đánh dấu giao dịch dùng chung là rollback-only — trước cả lúc <code>catch</code> của bạn chạy. Phương thức của bạn trả về bình thường, lúc commit phát hiện dấu đó, và client nhận 500 <code>UnexpectedRollbackException</code>. Dùng tiếp session còn tệ hơn: Hibernate 7 dừng với "has a null identifier (this can happen if the session is flushed after an exception occurs)", còn với JDBC thuần PostgreSQL trả "current transaction is aborted, commands ignored until end of transaction block".</p>
 <p class="meo">🧠 App Tomcat so mã lỗi SQL Server 2601/2627 trong DAO. Tên ràng buộc tốt hơn: do bạn đặt, ổn định khi đổi hệ CSDL, và đọc được trong log (<code>constraint uq_medical_service_name ⇒ SERVICE_NAME_TAKEN</code>).</p>
 <div class="pitfall">Đặt tên rõ cho mọi ràng buộc trong migration (<code>CONSTRAINT uq_… UNIQUE</code>). Ràng buộc không tên nhận tên tự sinh (<code>account_username_key</code>) có thể đổi khi bảng được dựng lại — và phần ánh xạ lỗi của bạn âm thầm rơi về 500.</div>`],
-      [15, 'Lễ tân: tìm, lọc, phân trang — WHERE 1=1 → Specification',
+      [15, ['Reception: search, filter, page; WHERE 1=1 → Specification', 'Lễ tân: tìm, lọc, phân trang — WHERE 1=1 → Specification'],
         `<p class="y-chinh">🎯 The reception search of PRJ301 grew a SQL string with optional "AND …" pieces; Spring Data JPA expresses each optional filter as a <code>Specification</code>, joins the names with <code>@EntityGraph</code> (one query, no N+1) and pages with <code>Pageable</code> into our own <code>PageResponse</code>.</p>
 <p class="ghi-chu">📄 <code>phong-kham/src/main/java/dal/AppointmentDAO.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">// Reception search: optional filters ⇒ the SQL grows, but ONLY with "?" placeholders, never with typed text
@@ -28507,7 +28507,7 @@ Content-Type: application/json
     "prescription" : "Omeprazole 20mg trước ăn sáng, 14 ngày"
 … (19 more lines / còn 19 dòng)</code></pre>
 <div class="pitfall"><code>?sort=</code> là dữ liệu người dùng nhập. Không có danh sách trắng, <code>sort=patient.account.passwordHash</code> là một đường dẫn Spring Data hợp lệ, và sắp xếp theo một cột người dùng không được xem vẫn làm lộ cột đó qua THỨ TỰ các dòng (bài tập 4); gõ sai tên thuộc tính thì thành 500. Cũng nhớ chặn <code>size</code> (<code>spring.data.web.pageable.max-page-size: 50</code>).</div>`],
-      [16, 'Ba máy trạng thái: lịch khám, hoá đơn, lần thanh toán',
+      [16, ['Three state machines: appointment, invoice, payment attempt', 'Ba máy trạng thái: lịch khám, hoá đơn, lần thanh toán'],
         `<p class="y-chinh">🎯 The clinic has three state machines — Appointment (BOOKED → DONE | CANCELLED), Invoice (UNPAID → PAID), PaymentTxn (PENDING → SUCCESS | FAILED); each transition is checked in ONE place and a wrong transition answers 409 Conflict.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/PRJ301/uml/87ff4d36d582d3a5b2f80fb5e7731e1d318b154d.svg" alt="Three state machines of the clinic" loading="lazy" /><p class="chu-thich">🧩 Three state machines of the clinic</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -28864,7 +28864,7 @@ Content-Type: application/problem+json
 <div class="out log">&nbsp;WARN --- […] com.example.phongkham.common.ApiErrors &nbsp;&nbsp;: INVOICE_EXISTS: Lịch #3 đã có hoá đơn</div>
 <p class="meo">🧠 RFC 9110 định nghĩa 409 là "request không hoàn tất được vì xung đột với trạng thái hiện tại của tài nguyên đích" — đúng là "không huỷ được thứ đã huỷ rồi". 400 dành cho request sai bất kể trạng thái.</p>
 <div class="callout">🧭 <strong>Trong Spring Boot / LabFlow</strong> (ví dụ minh hoạ): Reservation PENDING → CONFIRMED (giảng viên) → CHECKED_IN → DONE, hoặc → REJECTED / CANCELLED / NO_SHOW. Vẽ sơ đồ trước, rồi đặt mỗi mũi tên vào đúng một phương thức service.</div>`],
-      [17, 'Thanh toán VNPay với SPA: ai đi đường nào',
+      [17, ['VNPay payment with an SPA: who goes which way', 'Thanh toán VNPay với SPA: ai đi đường nào'],
         `<p class="y-chinh">🎯 With a React client the payment has eight steps: React asks the API for a signed gateway URL, the browser LEAVES the SPA for the gateway, the gateway calls the API's IPN server-to-server, then sends the browser back to a React page that asks the API what really happened.</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/PRJ301/uml/b1793b7b468cdab96a13287d4bcf79e3fda5c9f5.svg" alt="VNPay sandbox with a React SPA" loading="lazy" /><p class="chu-thich">🧩 VNPay sandbox with a React SPA</p></div>
 <details><summary>PlantUML source of this diagram — copy, edit and re-render</summary><pre><code class="language-plantuml">@startuml
@@ -29145,7 +29145,7 @@ Location: http://localhost:5173/payment/result?vnp_Amount=18000000&amp;vnp_BankC
 <div class="out log">IPN PK2 code=00 ⇒ 00 Confirm Success<br>
 VNPay GIẢ: GD 14600002 mã 00 ⇒ gọi IPN, cửa hàng trả {"RspCode":"00","Message":"Confirm Success"}</div>
 <div class="callout">🧭 <strong>Trong Spring Boot / LabFlow</strong> (ví dụ minh hoạ): nếu LabFlow thu phí thiết bị, đăng ký merchant sandbox VNPay, đặt <code>VNP_TMN_CODE</code>/<code>VNP_HASH_SECRET</code> vào biến môi trường (record <code>VnpayProps</code> từ chối khởi động nếu thiếu), trỏ return URL vào trang React và cho VNPay một URL IPN công khai (một đường hầm như ngrok khi chạy trên laptop).</div>`],
-      [18, 'Chữ ký HMAC-SHA512: giống từng ký tự app Tomcat',
+      [18, ['The HMAC-SHA512 signature: identical, character by character, to the Tomcat app', 'Chữ ký HMAC-SHA512: giống từng ký tự app Tomcat'],
         `<p class="y-chinh">🎯 The signing code is the one place you must port line by line — sort by name, skip empty values, URL-encode the values in US-ASCII, HMAC-SHA512 with the secret — and the proof that it is right: the Spring Boot gateway produced the very same 128-hex signatures as the Tomcat one.</p>
 <p class="ghi-chu">📄 <code>phong-kham-api/src/main/java/com/example/phongkham/payment/VnpaySigner.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">// payment.Vnpay of the Tomcat app, line for line (VNPay API 2.1.0): no framework can do this for you — it is the contract
@@ -29318,7 +29318,7 @@ Content-Type: text/html;charset=UTF-8
 <div class="out log">VNPay GIẢ: từ chối — Sai chữ ký (vnp_SecureHash)</div>
 <p class="meo">🧠 Ba chi tiết làm hỏng chữ ký trong dự án thật: dựng chuỗi từ một <code>HashMap</code> không xếp thứ tự; mã hoá bằng UTF-8 thay vì US-ASCII (hoặc không mã hoá); để chữ có dấu trong <code>vnp_OrderInfo</code> — US-ASCII biến mọi chữ tiếng Việt thành <code>%3F</code> (bài tập 6 cho thấy).</p>
 <div class="pitfall">So chữ ký bằng <code>MessageDigest.isEqual</code>, không bằng <code>equals</code>: thời gian của phép so chuỗi thông thường phụ thuộc số ký tự đầu trùng nhau, làm lộ thông tin cho kẻ tấn công đo được thời gian.</div>`],
-      [19, 'IPN: thứ tự kiểm và chống xử lý hai lần',
+      [19, ['IPN: the order of checks, and not processing it twice', 'IPN: thứ tự kiểm và chống xử lý hai lần'],
         `<p class="y-chinh">🎯 The IPN checks in the order of the VNPay docs — signature (97), order exists (01), amount (04), still pending (02) — then closes the attempt and marks the invoice PAID in ONE transaction, with conditional UPDATEs so a duplicate IPN changes nothing.</p>
 <p class="ghi-chu">📄 <code>phong-kham-api/src/main/java/com/example/phongkham/payment/PaymentService.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">// The order of the VNPay docs, as in PaymentService.ipn of PRJ301: checksum → order → amount → still pending → update
@@ -29515,7 +29515,7 @@ Content-Type: application/json
 <p class="ghi-chu">🖨 Console của app (System.out + log) trong lúc xử lý:</p>
 <div class="out log">IPN PK99 code=00 ⇒ 01 Order not Found</div>
 <div class="pitfall">"nếu status là PENDING thì cập nhật" bằng Java là chưa đủ khi VNPay gửi cùng một IPN hai lần cùng lúc — cả hai request đều đọc được PENDING. Bài tập 2 ép đúng thời điểm đó: bản ngây thơ đánh dấu hoá đơn đã trả 5 lần, câu <code>UPDATE … AND status = 'PENDING'</code> có điều kiện thì đúng một lần.</div>`],
-      [20, 'Báo cáo doanh thu: JPQL select new + khoảng nửa mở',
+      [20, ['The revenue report: JPQL select new + a half-open interval', 'Báo cáo doanh thu: JPQL select new + khoảng nửa mở'],
         `<p class="y-chinh">🎯 The revenue report of ASM.6 becomes one JPQL query that fills a record directly (<code>select new</code>), counts only PAID invoices on the day they were paid, and uses a half-open range <code>[from, to + 1 day)</code> so the whole last day is included.</p>
 <p class="ghi-chu">📄 <code>phong-kham/src/main/java/dal/ReportDAO.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">public List&lt;RevenueRow&gt; revenue(LocalDate from, LocalDate to) throws SQLException {
@@ -29694,7 +29694,7 @@ Content-Type: application/json
 }</code></pre>
 <p class="meo">🧠 <code>cast(i.paidAt as LocalDate)</code> là cú pháp HQL của Hibernate 6+ (kiểu được gọi bằng tên lớp Java). Record thay cho lớp <code>RevenueRow</code> có getter của Tomcat, vốn chỉ tồn tại vì EL 5.0 không đọc được record.</p>
 <div class="pitfall">Hai lỗi báo cáo kinh điển, đều đo ở bài tập 3: <code>BETWEEN :from AND :to</code> với ngày biến "to" thành nửa đêm và mất mọi khoản thu của ngày cuối; và "hôm nay" tính theo múi giờ của máy chủ (container chạy UTC) là hôm qua ở Hà Nội cho tới 07:00.</div>`],
-      [21, 'Khung React: token trong bộ nhớ, 401 ⇒ refresh ⇒ thử lại',
+      [21, ['The React frame: token in memory, 401 ⇒ refresh ⇒ retry', 'Khung React: token trong bộ nhớ, 401 ⇒ refresh ⇒ thử lại'],
         `<p class="y-chinh">🎯 One small module, <code>api.ts</code>, does all the HTTP work of the React app: the access token lives in a variable, every call adds the Bearer header, a 401 triggers ONE shared refresh (cookie, <code>credentials: "include"</code>) and ONE retry, and errors arrive as the API's problem+json.</p>
 <p class="ghi-chu">📄 <code>phong-kham-web/src/api.ts</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-typescript">const API = import.meta.env.VITE_API_URL ?? "http://localhost:8080";
@@ -29879,7 +29879,7 @@ function Only({ role, children }: { role: Role; children: ReactNode }) {
   return session.role === role ? children : &lt;p&gt;Trang này dành cho {role}.&lt;/p&gt;;
 }</code></pre>
 <div class="pitfall">Giấu một trang khỏi vai trò sai chỉ để người dùng đỡ rối. Phép kiểm thật là <code>SecurityFilterChain</code> và chủ sở hữu trong mọi câu truy vấn — ai cũng gọi được API bằng curl, chẳng cần app React của bạn.</div>`],
-      [22, 'React gọi API — chạy thật trong Chromium',
+      [22, ['React calls the API, really run in Chromium', 'React gọi API — chạy thật trong Chromium'],
         `<p class="y-chinh">🎯 The React client was really built (<code>npm ci</code>, <code>tsc</code>, <code>vite build</code>), unit-tested (Vitest, 4 tests) and driven end to end in a real Chromium against the real API: log in, book, pay through the fake gateway, come back to React, press F5 and stay logged in.</p>
 <p>Build and tests in a clean Docker <code>node:22-alpine</code> (measured 15/10/2026, Node 22.23.2, npm 10.9.8 — the course runner does not run front-ends):</p>
 <pre><code class="language-plaintext">$ npm ci &amp;&amp; npm run build &amp;&amp; npm test        # Docker node:22-alpine, Node 22.23.2, npm 10.9.8
@@ -29966,7 +29966,7 @@ console error: Failed to load resource: the server responded with a status of 40
 6. after logout + F5 → redirected to /login</code></pre>
 <p>Điều đáng để ý: sau F5 có đúng MỘT <code>POST /api/auth/refresh</code> dù <code>StrictMode</code> của React chạy mỗi effect hai lần khi phát triển — promise dùng chung đã làm đúng việc (còn danh sách hoá đơn thì đúng là được tải hai lần, vô hại). Cookie refresh là <code>httpOnly</code>, nên <code>document.cookie</code> của chính trang là chuỗi rỗng: không script nào trên trang, kể cả script bị chèn vào, đọc được nó.</p>
 <p class="meo">🧠 Dòng "401" đỏ trong console của trình duyệt ở lần vào đầu tiên là bình thường: chưa có cookie thì <code>/refresh</code> trả 401, và app hiểu là "chưa đăng nhập".</p>`],
-      [23, 'CORS và cookie giữa :5173 và :8080',
+      [23, ['CORS and cookies between :5173 and :8080', 'CORS và cookie giữa :5173 và :8080'],
         `<p class="y-chinh">🎯 <code>localhost:5173</code> and <code>localhost:8080</code> are different ORIGINS (the port counts), so the browser asks the API before every cross-origin JSON call (preflight) and sends cookies only with <code>credentials: "include"</code>; but they are the same SITE, so a <code>SameSite=Strict</code> cookie still travels.</p>
 <p class="ghi-chu">📄 <code>phong-kham-api/src/main/java/com/example/phongkham/auth/SecurityConfig.java</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-java">// AuthorizationFilter.isPublic + the role table of web.xml/ASM.4, as data. Rules are read top-down, first match wins
@@ -30119,7 +30119,7 @@ Content-Type: application/problem+json
 }</code></pre>
 <p>Trên production, đặt React và API dưới một tên miền sau nginx (<code>/</code> → file tĩnh, <code>/api</code> → Spring Boot): cùng origin, không preflight, không còn cấu hình CORS nào để làm sai (CS.6 slide 23).</p>
 <div class="pitfall">Proxy của dev server Vite (<code>server.proxy</code>) cũng giấu CORS trên laptop — tiện, nhưng rồi bạn chỉ phát hiện lỗi CORS khi lên server. Client này gọi thẳng API để luật thật của trình duyệt được thử ngay từ ngày đầu.</div>`],
-      [24, '🕰 Gặp dự án / tài liệu Boot 3.x: khác ở đâu?',
+      [24, ['🕰 Meeting a Boot 3.x project or document: what is different?', '🕰 Gặp dự án / tài liệu Boot 3.x: khác ở đâu?'],
         `<p class="y-chinh">🎯 Most tutorials and many existing projects are still Spring Boot 3.x; the capstone's code is Boot 4.1, and the table lists every place where the same project would look different on 3.x.</p>
 <p class="ghi-chu">📄 <code>phong-kham-api/pom.xml</code> (excerpt)</p>
 <pre class="web-src trich"><code class="language-xml">&lt;dependency&gt;  &lt;!-- REST controllers + Jackson 3 + Tomcat 11 (Boot 3: spring-boot-starter-web) --&gt;
@@ -30196,7 +30196,7 @@ Content-Type: application/problem+json
 <p>Ba starter là thứ cần soát đầu tiên: ở Boot 3.x starter web là <code>spring-boot-starter-web</code>, Flyway chạy chỉ với <code>flyway-core</code>, và starter resource server không có chữ "security" trong tên. Ở Boot 4, quên <code>spring-boot-starter-flyway</code> không làm hỏng gì — app vẫn chạy và lặng lẽ bỏ qua migration (đo ở CS.3), nên <code>ddl-auto: validate</code> mới là thứ cảnh báo bạn.</p>
 <p>Jackson 3 xếp thuộc tính POJO theo ABC, thêm một lý do để trả record (record giữ thứ tự). <code>ProblemDetail</code> của Spring Framework 7 không còn ghi <code>"type":"about:blank"</code>. Spring Security 7 chỉ nhận lambda DSL và thêm quyền <code>FACTOR_*</code> sau đăng nhập (CS.4).</p>
 <div class="callout">🕰 <strong>Đưa capstone này lùi về Boot 3.5</strong> nghĩa là: đổi tên hai starter, bỏ <code>spring-boot-starter-flyway</code>, đổi <code>org.springframework.data.core.PropertyReferenceException</code> thành <code>org.springframework.data.mapping</code>, và chờ thông báo của Hibernate 6 hơi khác chữ. Code nghiệp vụ, SQL và client React không đổi gì.</div>`],
-      [25, 'Checklist đem sang đồ án LabFlow',
+      [25, ['A checklist to take to your LabFlow project', 'Checklist đem sang đồ án LabFlow'],
         `<p class="y-chinh">🎯 Six boxes to tick when you start LabFlow — repository structure, environments, security, data and business rules, tests, CI and deployment — each one already demonstrated in CS.1–CS.7.</p>
 <p><strong>Repository</strong>: two projects (<code>labflow-api</code>, <code>labflow-web</code>) in one monorepo or two repos; package by feature plus <code>common/</code>; record DTOs; one <code>ErrorCode</code> enum and one <code>@RestControllerAdvice</code>. <strong>Environments</strong>: <code>application.yml</code> + <code>dev</code>/<code>prod</code> profiles; secrets only in environment variables with a committed <code>.env.example</code>; a <code>Clock</code> bean and an explicit time zone; Flyway + <code>ddl-auto: validate</code>.</p>
 <p><strong>Security</strong>: 15-minute JWT + rotating HttpOnly refresh cookie; URL rules plus the owner in every query; exact CORS origins; a white list for <code>?sort=</code> and a cap on <code>size</code>. <strong>Data</strong>: named constraints as the last lock, mapped to 409 codes; state machines in one place; idempotent callbacks (IPN), read-only return pages.</p>
@@ -30207,7 +30207,7 @@ Content-Type: application/problem+json
 <p><strong>Bảo mật</strong>: JWT 15 phút + cookie refresh HttpOnly xoay vòng; luật URL cộng chủ sở hữu trong mọi câu truy vấn; CORS đúng origin; danh sách trắng cho <code>?sort=</code> và giới hạn <code>size</code>. <strong>Dữ liệu</strong>: ràng buộc có tên làm ổ khoá cuối, ánh xạ sang mã 409; máy trạng thái ở một chỗ; callback (IPN) idempotent, trang return chỉ đọc.</p>
 <p><strong>Test</strong> (CS.6): unit test cho luật đặt lịch và bộ ký, <code>@WebMvcTest</code> cho 400/401/403/409, Testcontainers PostgreSQL cho partial index và cuộc đua, Vitest cho <code>api.ts</code>, Playwright cho một luồng chính. <strong>CI/deploy</strong> (CS.6): một job GitHub Actions chạy <code>mvn verify</code> và <code>npm ci &amp;&amp; npm run build &amp;&amp; npm test</code>; Dockerfile nhiều tầng; compose kèm PostgreSQL; nginx một tên miền có HTTPS; migration chạy trước khi bản mới nhận request.</p>
 <div class="callout">🧭 <strong>Trong Spring Boot / LabFlow</strong> (ví dụ minh hoạ): chép gói <code>common/</code> và <code>auth/</code> của <code>phong-kham-api</code> trước, đổi miền nghiệp vụ (bác sĩ → phòng lab, lịch khám → lượt đặt), giữ thói quen requests.txt — luật nào cũng có một request mà bạn đã thấy câu trả lời thật.</div>`],
-      [26, 'Tóm tắt: PRJ301 ↔ Spring Boot',
+      [26, ['Summary: PRJ301 ↔ Spring Boot', 'Tóm tắt: PRJ301 ↔ Spring Boot'],
         `<p class="y-chinh">🎯 Summary: every PRJ301 mechanism has a Spring Boot counterpart, and the new mechanisms come with new traps — the right column of the table and the red box are the two things to remember from this capstone.</p>
 <p>Read the table as nine sentences: "where I used to write X by hand, Spring Boot gives me Y — and the rule behind it stays the same". Filters became a declarative chain; ownership moved into the query; the error map became problem+json; the SQL Server error numbers became named constraints; manual commits became <code>@Transactional</code>; string-built WHERE clauses became Specifications; ResultSet loops became <code>select new</code>; the PBKDF2 hasher became a delegating encoder; web.xml parameters became profiles and typed properties.</p>
 <p>The red box lists the traps measured in this deck and its exercises. None of them is visible in a demo where one person clicks one button at a time — they appear with concurrency, with time zones, with a second tab, with a curious user editing a URL.</p>

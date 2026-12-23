@@ -394,7 +394,7 @@ ${OUT92_NODEJ}
 <ol>
   <li><strong>"Why not SHA-256 for passwords?"</strong> — It is designed to be fast: 14 million guesses per second per core here, against 16.8 for BCrypt cost 10. Password hashing must be slow, salted and tunable.</li>
   <li><strong>"Where is the salt stored?"</strong> — Inside the BCrypt string itself (22 characters after the cost), so no extra column is needed.</li>
-  <li><strong>"How do you change the algorithm without a password reset?"</strong> — <code>DelegatingPasswordEncoder</code> with <code>{id}</code> prefixes; check old hashes, re-hash on successful login when <code>upgradeEncoding</code> is true.</li>
+  <li><strong>"How do you change the algorithm without a password reset?"</strong> — <code>DelegatingPasswordEncoder</code> with <code>{id}</code> prefixes; check old hashes, re-hash on successful login when <code>upgradeEncoding</code> is true. Spring only does that last step if you provide a <code>UserDetailsPasswordService</code>; without one the old hash stays.</li>
   <li><strong>"How can a login endpoint leak which users exist?"</strong> — Different message, status or timing. Return one message and keep the timing equal (dummy hash for unknown users).</li>
 </ol>
 
@@ -504,7 +504,7 @@ ${OUT92_NODEJ}
 <ol>
   <li><strong>"Sao không dùng SHA-256 cho mật khẩu?"</strong> — Nó được thiết kế để nhanh: 14 triệu lần đoán mỗi giây mỗi nhân ở đây, so với 16,8 của BCrypt cost 10. Băm mật khẩu phải chậm, có muối và chỉnh được.</li>
   <li><strong>"Muối lưu ở đâu?"</strong> — Ngay trong chuỗi BCrypt (22 ký tự sau cost), nên không cần thêm cột.</li>
-  <li><strong>"Đổi thuật toán mà không bắt đặt lại mật khẩu thế nào?"</strong> — <code>DelegatingPasswordEncoder</code> với tiền tố <code>{id}</code>; kiểm hash cũ, băm lại khi đăng nhập thành công nếu <code>upgradeEncoding</code> là true.</li>
+  <li><strong>"Đổi thuật toán mà không bắt đặt lại mật khẩu thế nào?"</strong> — <code>DelegatingPasswordEncoder</code> với tiền tố <code>{id}</code>; kiểm hash cũ, băm lại khi đăng nhập thành công nếu <code>upgradeEncoding</code> là true. Spring chỉ tự làm bước cuối khi bạn khai một <code>UserDetailsPasswordService</code>; không khai thì hash cũ nằm nguyên.</li>
   <li><strong>"Endpoint đăng nhập có thể để lộ người dùng nào tồn tại ra sao?"</strong> — Khác câu báo, khác mã trạng thái hoặc khác thời gian. Trả một câu duy nhất và giữ thời gian bằng nhau (hash giả cho tên không có).</li>
 </ol>
 
@@ -1337,10 +1337,12 @@ ${OUT96_SCOPE}
 <p>The default reads the <code>scope</code>/<code>scp</code> claim, which our token does not have. The ADMIN's authentication ends up with only the factor authority, and every <code>hasRole('ADMIN')</code> says no. No error at startup, no warning — just 403 for the one user who should pass. If an ADMIN gets 403, print the authorities first (that is why our <code>/me</code> returns them).</p>
 
 <h3>Rules on the methods</h3>
+<p><strong>Turn them on first.</strong> <code>@PreAuthorize</code> does nothing until one configuration class carries <code>@EnableMethodSecurity</code>:</p>
+${java("@Configuration\n@EnableMethodSecurity          // without this line every @PreAuthorize is ignored\nclass MethodSecurityConfig { }")}
+<div class="pitfall"><strong>Trap — the lock that is drawn on the door.</strong> Forget <code>@EnableMethodSecurity</code> and the application starts normally, logs no warning, and a STUDENT calling an endpoint marked <code>@PreAuthorize("hasRole('ADMIN')")</code> gets <strong>200</strong>. Add it and the same call gets <strong>403</strong> (both run on 23/12/2026 with Spring Boot 4.1.2 and Spring Security 7.1.2). So never trust the annotation by reading it: call the endpoint once with an account that lacks the right, and keep that call as a test that expects 403.</div>
 ${MA96_API}
 ${MA96_QUYEN}
 <ul>
-  <li><code>@EnableMethodSecurity</code> (on the application class in 9.3) turns <code>@PreAuthorize</code> on. Without it the annotations are silently ignored.</li>
   <li>Spring wraps the controller in a proxy (Chapter 3.5) that evaluates the expression <em>before</em> the method runs. <code>#id</code> is the method parameter, <code>authentication</code> the current user, <code>@quyen</code> a bean by name.</li>
   <li><code>dat</code> takes the owner from <code>jwt.getSubject()</code>, never from the body. Whatever the client puts in <code>owner</code> is ignored.</li>
   <li><code>chuHoacAdmin</code> answers <code>false</code> when the booking does not exist, so a stranger cannot tell "not yours" from "does not exist" — both are 403.</li>
@@ -1391,6 +1393,7 @@ ${OUT96_Q}
   <li>Predict the status of each of the 10 requests in the experiment before running them.</li>
   <li>Start with the default converter (profile <code>scope</code>) and explain the ADMIN's 403 from the output of <code>/me</code>.</li>
   <li>Change <code>hasRole('ADMIN')</code> to <code>hasAuthority('ADMIN')</code> on approve and predict what <code>admin</code> gets.</li>
+  <li>Check the lock itself: call approve as <code>lan</code> (403), comment out <code>@EnableMethodSecurity</code>, restart and call again (200, with nothing in the log), then put it back.</li>
 </ol>
 <p><strong>Done when:</strong> all predictions match, you can point to the missing <code>ROLE_ADMIN</code> in the authorities list, and you predict 403 for <code>hasAuthority('ADMIN')</code> because the authority is <code>ROLE_ADMIN</code>.</p></div>
 ${giai('Show the answers', `<p>201, 403, 200, 200, 403, 200 (IDOR), 403, 200, 403, 200 — the experiment output (owner forced to <code>lan</code>). With the default converter the ADMIN holds only <code>FACTOR_BEARER</code>, so <code>hasRole('ADMIN')</code> is false (output of profile <code>scope</code>). <code>hasAuthority('ADMIN')</code> compares with the exact string <code>ADMIN</code>, which no one has — 403 for <code>admin</code> too (measured above: <code>/admin/a1</code>); use <code>hasRole('ADMIN')</code> or <code>hasAuthority('ROLE_ADMIN')</code>.</p>`)}
@@ -1408,7 +1411,7 @@ ${giai('Show the answers', `<p>201, 403, 200, 200, 403, 200 (IDOR), 403, 200, 40
 <h3>📌 Summary</h3>
 <ul>
   <li>The JWT converter decides the authorities: map <code>roles</code> → <code>ROLE_…</code>, or <code>hasRole</code> fails silently (ADMIN 403 measured).</li>
-  <li><code>@EnableMethodSecurity</code> + <code>@PreAuthorize</code>: rules next to the code, with parameters and beans.</li>
+  <li><code>@EnableMethodSecurity</code> + <code>@PreAuthorize</code>: rules next to the code, with parameters and beans. Without the first, the second is silently ignored: prove it with a call that must get 403.</li>
   <li>The owner comes from the token, never from the body.</li>
   <li>Every object endpoint needs an ownership check; without it, <code>binh</code> cancelled <code>lan</code>'s booking.</li>
   <li>Answer "not yours" and "does not exist" the same way.</li>
@@ -1452,10 +1455,12 @@ ${OUT96_SCOPE}
 <p>Mặc định đọc claim <code>scope</code>/<code>scp</code>, thứ token của ta không có. Đối tượng xác thực của ADMIN chỉ còn quyền yếu tố, và mọi <code>hasRole('ADMIN')</code> đều nói không. Không lỗi lúc khởi động, không cảnh báo — chỉ có 403 cho đúng người lẽ ra phải qua. ADMIN mà bị 403 thì việc đầu tiên là in danh sách quyền ra (đó là lý do <code>/me</code> của ta trả về chúng).</p>
 
 <h3>Luật đặt trên phương thức</h3>
+<p><strong>Phải bật trước đã.</strong> <code>@PreAuthorize</code> chưa có tác dụng gì cho tới khi một lớp cấu hình mang <code>@EnableMethodSecurity</code>:</p>
+${java("@Configuration\n@EnableMethodSecurity          // thiếu dòng này thì mọi @PreAuthorize bị bỏ qua\nclass MethodSecurityConfig { }")}
+<div class="pitfall"><strong>Bẫy — ổ khoá chỉ vẽ trên cửa.</strong> Quên <code>@EnableMethodSecurity</code> thì ứng dụng vẫn khởi động bình thường, log không cảnh báo gì, và một STUDENT gọi endpoint có <code>@PreAuthorize("hasRole('ADMIN')")</code> nhận <strong>200</strong>. Thêm vào thì đúng lời gọi đó nhận <strong>403</strong> (cả hai chạy thật ngày 23/12/2026 với Spring Boot 4.1.2 và Spring Security 7.1.2). Vì vậy đừng tin annotation chỉ vì đọc thấy nó: hãy gọi thử endpoint bằng một tài khoản không đủ quyền, và giữ lời gọi đó thành một test đòi 403.</div>
 ${MA96_API}
 ${MA96_QUYEN}
 <ul>
-  <li><code>@EnableMethodSecurity</code> (đặt trên lớp ứng dụng ở bài 9.3) bật <code>@PreAuthorize</code>. Thiếu nó, các annotation bị lặng lẽ bỏ qua.</li>
   <li>Spring bọc controller trong một proxy (Chương 3.5) để tính biểu thức <em>trước khi</em> phương thức chạy. <code>#id</code> là tham số của phương thức, <code>authentication</code> là người dùng hiện tại, <code>@quyen</code> là một bean theo tên.</li>
   <li><code>dat</code> lấy chủ lượt đặt từ <code>jwt.getSubject()</code>, không bao giờ từ thân request. Client điền gì vào <code>owner</code> cũng bị bỏ qua.</li>
   <li><code>chuHoacAdmin</code> trả <code>false</code> khi lượt đặt không tồn tại, nên người lạ không phân biệt được "không phải của bạn" với "không tồn tại" — cả hai đều 403.</li>
@@ -1506,6 +1511,7 @@ ${OUT96_Q}
   <li>Đoán mã trạng thái của từng request trong 10 request của thí nghiệm trước khi chạy.</li>
   <li>Khởi động với converter mặc định (profile <code>scope</code>) và giải thích lỗi 403 của ADMIN bằng output của <code>/me</code>.</li>
   <li>Đổi <code>hasRole('ADMIN')</code> thành <code>hasAuthority('ADMIN')</code> ở endpoint duyệt và đoán xem <code>admin</code> nhận gì.</li>
+  <li>Kiểm chính ổ khoá: gọi duyệt bằng <code>lan</code> (403), chú thích dòng <code>@EnableMethodSecurity</code>, khởi động lại rồi gọi lại (200, log không có gì), sau đó trả nó về chỗ cũ.</li>
 </ol>
 <p><strong>Đạt khi:</strong> mọi dự đoán đều khớp, bạn chỉ ra được <code>ROLE_ADMIN</code> bị thiếu trong danh sách quyền, và bạn đoán 403 cho <code>hasAuthority('ADMIN')</code> vì quyền thật là <code>ROLE_ADMIN</code>.</p></div>
 ${giai('Xem đáp án', `<p>201, 403, 200, 200, 403, 200 (IDOR), 403, 200, 403, 200 — output của thí nghiệm (chủ bị ép thành <code>lan</code>). Với converter mặc định, ADMIN chỉ có <code>FACTOR_BEARER</code>, nên <code>hasRole('ADMIN')</code> sai (output của profile <code>scope</code>). <code>hasAuthority('ADMIN')</code> so với đúng chuỗi <code>ADMIN</code>, thứ không ai có — <code>admin</code> cũng nhận 403 (đã đo ở trên: <code>/admin/a1</code>); hãy dùng <code>hasRole('ADMIN')</code> hoặc <code>hasAuthority('ROLE_ADMIN')</code>.</p>`)}
@@ -1523,7 +1529,7 @@ ${giai('Xem đáp án', `<p>201, 403, 200, 200, 403, 200 (IDOR), 403, 200, 403, 
 <h3>📌 Tóm tắt</h3>
 <ul>
   <li>Converter JWT quyết định danh sách quyền: đổi <code>roles</code> → <code>ROLE_…</code>, nếu không <code>hasRole</code> hỏng lặng lẽ (đã đo: ADMIN 403).</li>
-  <li><code>@EnableMethodSecurity</code> + <code>@PreAuthorize</code>: luật nằm cạnh mã, dùng được tham số và bean.</li>
+  <li><code>@EnableMethodSecurity</code> + <code>@PreAuthorize</code>: luật nằm cạnh mã, dùng được tham số và bean. Thiếu cái thứ nhất thì cái thứ hai bị lặng lẽ bỏ qua: chứng minh bằng một lời gọi phải ra 403.</li>
   <li>Chủ lượt đặt lấy từ token, không bao giờ từ thân request.</li>
   <li>Mọi endpoint đối tượng đều cần kiểm chủ; thiếu nó, <code>binh</code> đã huỷ lượt đặt của <code>lan</code>.</li>
   <li>Trả lời "không phải của bạn" và "không tồn tại" như nhau.</li>

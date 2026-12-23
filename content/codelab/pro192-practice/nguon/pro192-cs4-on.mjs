@@ -121,7 +121,7 @@ const de2 = deJava({
   dauVao: { en: 'Line 1: number;date (yyyy-MM-dd). Then lines name;quantity;unitPrice (possibly none).', vi: 'Dòng 1: số;ngày (yyyy-MM-dd). Rồi các dòng tên;số lượng;đơn giá (có thể không có).' },
   dauRa: { en: 'The invoice, then the result of each attack.', vi: 'Hoá đơn, rồi kết quả của từng lần tấn công.' },
   main: 'Main',
-  quyTac: [{ id: 'R1', en: 'Invoice is a final class with private final fields', vi: 'Invoice là lớp final với các trường private final', re: String.raw`public\s+final\s+class\s+Invoice`, file: '^Invoice\\.java$', need: true }],
+  quyTac: [{ id: 'R1', en: 'Invoice is a final class with private final fields', vi: 'Invoice là lớp final với các trường private final', re: String.raw`\b(public\s+final|final\s+public)\s+class\s+Invoice\b`, file: '^Invoice\\.java$', need: true }],
   tep: {
     'Main.java': j`
 import java.time.LocalDate;
@@ -236,6 +236,9 @@ public final class Invoice {
     { ten: { en: 'an invoice of three lines', vi: 'hoá đơn ba dòng' }, vao: 'HD-001;2026-11-01\nKeyboard;2;350000\nMouse;3;120000\nMonitor;1;2900000\n' },
     { ten: { en: 'an empty invoice is rejected', vi: 'hoá đơn rỗng bị từ chối' }, vao: 'HD-002;2026-12-31\n', an: true },
     { ten: { en: 'one line, a date at the end of a month', vi: 'một dòng, ngày cuối tháng' }, vao: 'HD-003;2026-01-31\nPen;10;5000\n', an: true },
+  ],
+  dung: [
+    { ten: "final public class", thay: [["Invoice.java", "public final class Invoice", "final public class Invoice"]] },
   ],
   goiY: [
     { en: 'Constructor: this.lines = Collections.unmodifiableList(new ArrayList<>(lines)) — the copy cuts the link with the caller, the view refuses add().', vi: 'Constructor: this.lines = Collections.unmodifiableList(new ArrayList<>(lines)) — bản sao cắt liên kết với nơi gọi, view từ chối add().' },

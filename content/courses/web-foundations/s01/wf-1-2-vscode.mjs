@@ -173,14 +173,14 @@ ${ma('json', CODE['_t1/vscode/.vscode/launch.json'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">workspace / open folder</span><span class="v">không gian làm việc / mở thư mục dự án.</span></div>
-  <div class="kv"><span class="k">Command Palette</span><span class="v">bảng lệnh — tìm mọi lệnh theo tên.</span></div>
-  <div class="kv"><span class="k">formatter (Prettier)</span><span class="v">bộ định dạng — chỉnh bố cục, không đổi ý nghĩa.</span></div>
-  <div class="kv"><span class="k">linter (ESLint)</span><span class="v">bộ soát lỗi tĩnh — đọc mã không chạy, báo mẫu hay sai.</span></div>
-  <div class="kv"><span class="k">rename symbol</span><span class="v">đổi tên ký hiệu — đổi đúng biến, hiểu phạm vi.</span></div>
-  <div class="kv"><span class="k">user / workspace settings</span><span class="v">cài đặt người dùng / cài đặt dự án.</span></div>
-  <div class="kv"><span class="k">breakpoint</span><span class="v">điểm dừng — chương trình tạm dừng tại dòng đó.</span></div>
-  <div class="kv"><span class="k">step over (F10)</span><span class="v">chạy qua một dòng khi đang gỡ lỗi.</span></div>
+  <div class="kv"><span class="k">workspace / open folder</span><span class="v">không gian làm việc / mở thư mục dự án — the folder VS Code works on.</span></div>
+  <div class="kv"><span class="k">Command Palette</span><span class="v">bảng lệnh — finds any command by name.</span></div>
+  <div class="kv"><span class="k">formatter (Prettier)</span><span class="v">bộ định dạng — fixes the layout, not the meaning.</span></div>
+  <div class="kv"><span class="k">linter (ESLint)</span><span class="v">bộ soát lỗi tĩnh — reads code without running it and reports patterns that often go wrong.</span></div>
+  <div class="kv"><span class="k">rename symbol</span><span class="v">đổi tên ký hiệu — renames exactly that variable, respecting scope.</span></div>
+  <div class="kv"><span class="k">user / workspace settings</span><span class="v">cài đặt người dùng / cài đặt dự án — apply to all your projects / to this project only.</span></div>
+  <div class="kv"><span class="k">breakpoint</span><span class="v">điểm dừng — the program pauses at that line.</span></div>
+  <div class="kv"><span class="k">step over (F10)</span><span class="v">chạy qua một dòng khi đang gỡ lỗi — runs one line while debugging.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

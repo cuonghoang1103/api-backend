@@ -13,7 +13,7 @@
  * KHÔNG dạy lại: SOLID/GoF (Academy SWD392 ch4), phím refactor IntelliJ (ide-va-do-nghe-dev 2.3), SonarLint cài đặt (ide 2.5),
  * cyclomatic lý thuyết kiểu đề thi (Academy SWT301 3.4), nợ kỹ thuật tầm kiến trúc (software-architecture 11.4) — chỉ dẫn liên kết.
  */
-import { java, xml, bash, js, out, giai, ml, lk, bai, thuatNgu, Q, MOI_TRUONG_3, ZIP_EXPRESS } from './_chung.mjs';
+import { java, xml, bash, js, out, giai, ml, lk, bai, thuatNgu, Q, MOI_TRUONG_3, ZIP_EXPRESS, taiLoiGiai } from './_chung.mjs';
 
 const moiTruong = (en) => `<p><em>${en ? 'Outputs run for real on:' : 'Output chạy thật trên:'} ${MOI_TRUONG_3} · PMD 7.7.0 (maven-pmd-plugin 3.26.0) · ESLint 8.57.1 · jscpd 3.5.10.</em></p>`;
 const academy = (mon, slug) => `/academy/courses/${mon}/learn?lessonSlug=${slug}`;
@@ -946,7 +946,7 @@ ${moiTruong(en)}
 <tr><th>${en ? 'Layer' : 'Lớp'}</th><th>Java</th><th>Node</th><th>${en ? 'When it runs' : 'Chạy khi nào'}</th></tr>
 <tr><td>${en ? 'In the editor' : 'Trong trình soạn'}</td><td>${en ? 'IntelliJ inspections; SonarLint (renamed “SonarQube for IDE” in 2024)' : 'Inspection của IntelliJ; SonarLint (đổi tên "SonarQube for IDE" từ 2024)'}</td><td>${en ? 'ESLint extension in VS Code; SonarLint' : 'Extension ESLint trong VS Code; SonarLint'}</td><td>${en ? 'as you type — only the file you have open' : 'khi bạn gõ — chỉ tệp đang mở'}</td></tr>
 <tr><td>${en ? 'In the build' : 'Trong bản build'}</td><td>PMD + CPD (maven-pmd-plugin), Checkstyle, SpotBugs</td><td>ESLint CLI, jscpd</td><td>${en ? 'every <code>mvn verify</code> / <code>npm run lint</code> — the whole project' : 'mỗi lần <code>mvn verify</code> / <code>npm run lint</code> — toàn dự án'}</td></tr>
-<tr><td>${en ? 'On a server' : 'Trên máy chủ'}</td><td colspan="2">${en ? 'SonarQube / SonarCloud: history, trends, “new code” quality gate' : 'SonarQube / SonarCloud: lịch sử, xu hướng, cổng chất lượng cho "code mới"'}</td><td>${en ? 'in CI on every push' : 'trong CI ở mỗi lần push'}</td></tr>
+<tr><td>${en ? 'On a server' : 'Trên máy chủ'}</td><td colspan="2">${en ? 'SonarQube Server / SonarQube Cloud (ex-SonarCloud): history, trends, “new code” quality gate' : 'SonarQube Server / SonarQube Cloud (ex-SonarCloud): lịch sử, xu hướng, cổng chất lượng cho "code mới"'}</td><td>${en ? 'in CI on every push' : 'trong CI ở mỗi lần push'}</td></tr>
 </table>
 <p>${en
   ? 'They detect the same catalogue under different rule names. The mapping you need for code review:'
@@ -1129,7 +1129,7 @@ ${giai(en ? 'Show a reference smell table (12 rows)' : 'Xem bảng smell tham kh
 <tbody>
 <tr><td>S1</td><td>BookServlet.java:73 doPost</td><td>Long Function</td><td>NCSS 111, cyclomatic 20, cognitive 36; hotspot 150</td><td>Extract Function ${en ? 'per action' : 'theo action'}</td><td>${en ? '1 — hottest file, net exists' : '1 — tệp nóng nhất, đã có lưới'}</td></tr>
 <tr><td>S2</td><td>BookServlet.java:102/122/153, phi.js:9, muon.js:37</td><td>Repeated Switches</td><td>${en ? '5 copies, already disagree (Java &gt; vs Node &gt;=)' : '5 bản, đã lệch nhau (Java &gt; với Node &gt;=)'}</td><td>Replace Conditional with Polymorphism / ${en ? 'rule table' : 'bảng luật'}</td><td>${en ? '1 — TV-95 (NCS) is in the backlog' : '1 — TV-95 (NCS) đang trong backlog'}</td></tr>
-<tr><td>S3</td><td>BookServlet:150, phi.js:6, sp_overdue_report</td><td>${en ? 'Duplicated knowledge (DRY)' : 'Trùng lặp tri thức (DRY)'}</td><td>18.000 / 20.000 / 2.000×${en ? 'days' : 'ngày'}</td><td>Move Function → Loan; ${en ? 'one source for fines' : 'một nguồn duy nhất cho phí'}</td><td>${en ? '2 — money, customer complaint likely' : '2 — tiền, dễ bị khách khiếu nại'}</td></tr>
+<tr><td>S3</td><td>BookServlet:150, phi.js:6, sp_overdue_report</td><td>${en ? 'Duplicated knowledge (DRY)' : 'Trùng lặp tri thức (DRY)'}</td><td>${en ? '18,000 / 20,000 / 2,000' : '18.000 / 20.000 / 2.000'}×${en ? 'days' : 'ngày'}</td><td>Move Function → Loan; ${en ? 'one source for fines' : 'một nguồn duy nhất cho phí'}</td><td>${en ? '2 — money, customer complaint likely' : '2 — tiền, dễ bị khách khiếu nại'}</td></tr>
 <tr><td>S4</td><td>BookServlet (${en ? 'return branch' : 'nhánh trả'})</td><td>Feature Envy + Data Class (Loan)</td><td>${en ? 'uses only due_date + type; PMD DataClass NOPA=9' : 'chỉ dùng due_date + type; PMD DataClass NOPA=9'}</td><td>Move Function, Encapsulate Record</td><td>${en ? '2 — goes with S3' : '2 — đi cùng S3'}</td></tr>
 <tr><td>S5</td><td>routes/muon.js:59</td><td>Insider Trading</td><td>${en ? '2 concurrent POSTs: same id, loan lost 4/5, file corrupt 1/5 ⇒ API 500' : '2 POST đồng thời: trùng id, mất phiếu 4/5, hỏng tệp 1/5 ⇒ API 500'}</td><td>${en ? 'Move writes into kho, serialise' : 'Chuyển ghi vào kho, xếp hàng'}</td><td>${en ? '1 — data loss in production' : '1 — mất dữ liệu trên production'}</td></tr>
 <tr><td>S6</td><td>${en ? '5 servlet methods + JSPs' : '5 hàm servlet + JSP'}</td><td>${en ? 'Duplicated Code (auth check)' : 'Duplicated Code (kiểm tra đăng nhập)'}</td><td>${en ? 'literal "user" ×5, ExportServlet none, report.jsp public (3.4)' : 'literal "user" ×5, ExportServlet không có, report.jsp công khai (3.4)'}</td><td>${en ? 'one Filter /*' : 'một Filter /*'}</td><td>${en ? 'SECURITY — separate list' : 'BẢO MẬT — danh sách riêng'}</td></tr>
@@ -1143,6 +1143,7 @@ ${giai(en ? 'Show a reference smell table (12 rows)' : 'Xem bảng smell tham kh
 <p>${en
   ? 'Top 3 for the sprint: <strong>S5</strong> (data loss, 1 day: move writes into <code>kho</code> + a concurrency test), <strong>S1+S2</strong> (BookServlet, 3 days, on the Chapter 3 net — this is Lab 5.6), <strong>S3+S4</strong> (one fine rule, 2 days + a decision from the BA on which number is right). S6 and S12 go to the leader as a security note, outside the refactoring sprint.'
   : 'Top 3 cho sprint: <strong>S5</strong> (mất dữ liệu, 1 ngày: chuyển ghi vào <code>kho</code> + một test đồng thời), <strong>S1+S2</strong> (BookServlet, 3 ngày, trên tấm lưới Chương 3 — chính là Lab 5.6), <strong>S3+S4</strong> (một luật phí duy nhất, 2 ngày + quyết định của BA xem con số nào đúng). S6 và S12 gửi riêng leader thành ghi chú bảo mật, ngoài sprint refactor.'}</p>
+${taiLoiGiai(en)}
 <p>${en ? 'Files: <code>lab/loi-giai/ch4/</code> — <code>diem-nong.py</code>, <code>smell-pmd.xml</code>, <code>do-phuc-tap.xml</code>, <code>eslintrc-smell.json</code>.' : 'Tệp: <code>lab/loi-giai/ch4/</code> — <code>diem-nong.py</code>, <code>smell-pmd.xml</code>, <code>do-phuc-tap.xml</code>, <code>eslintrc-smell.json</code>.'}</p>`)}
 
 <h3>${en ? 'Self-review rubric (10 points)' : 'Rubric tự chấm (10 điểm)'}</h3>

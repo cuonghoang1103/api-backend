@@ -39,16 +39,16 @@ export default {
 <p>Slide 3–8 thuộc Bài 5.1, 9–14 thuộc 5.2 (gồm phần mới về <code>nice</code> và <code>ulimit</code>), 15–20 thuộc 5.3 (gồm cách diệt theo cổng) và 21–25 thuộc 5.4. Năm slide cuối là những sai lầm hay gặp, bảng so sánh macOS/Fedora/WSL, bảng tra nhanh hai trang và một buổi thực hành 40 phút. Mọi terminal trên slide là output THẬT, ghi ngày 28/09/2026 trong container Ubuntu 24.04, trên máy Fedora 44 và trên Mac M1; các phím như <code>Ctrl-Z</code> được gõ vào một terminal giả (pty) thật — con số trên máy bạn sẽ khác, quy luật thì không.</p>
 </div>
 ${gallery('lx-05', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Cả máy là một cây tiến trình'], [4, 'fork → dup3 → exec → wait'], [5, 'ps aux: đọc từng cột'],
-  [6, 'Năm trạng thái R S D T Z'], [7, 'Xác sống và PID 1'], [8, '/proc/PID'],
-  [9, 'top: năm dòng đầu'], [10, 'Load average là hàng đợi'], [11, 'Dòng %Cpu và nice'],
-  [12, 'free: đọc available'], [13, 'OOM killer và mã 137'], [14, 'ulimit và Too many open files'],
-  [15, 'Bảng tín hiệu'], [16, 'Ctrl-C và 128+N'], [17, 'Leo thang TERM → KILL, docker stop'],
-  [18, 'trap và mặt nạ tín hiệu'], [19, 'pkill -f tự khớp chính nó'], [20, 'Diệt theo cổng: lsof -ti'],
-  [21, 'Ctrl-Z, bg, fg'], [22, '& , $! và wait từng PID'], [23, 'SIGHUP: ai sống sót'],
-  [24, 'nohup · disown · setsid · tmux · systemd'], [25, 'tmux'],
-  [26, 'Sai lầm hay gặp'], [27, 'Ubuntu · Fedora · macOS · WSL'], [28, 'Bảng tra nhanh (1/2)'], [29, 'Bảng tra nhanh (2/2)'], [30, 'Thực hành chương 5'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['The whole machine is one process tree, rooted at PID 1', 'Cả máy là một cây tiến trình']], [4, ['fork → dup3 → exec → wait, watched with strace', 'fork → dup3 → exec → wait']], [5, ['ps aux: reading it column by column', 'ps aux: đọc từng cột']],
+  [6, ['The life cycle of states R · S · D · T · Z', 'Năm trạng thái R S D T Z']], [7, ['Zombies under a PID 1 that does not clean up', 'Xác sống và PID 1']], [8, ['/proc/PID: the live file on a process', '/proc/PID']],
+  [9, ['top: the first five lines are the machine\'s health', 'top: năm dòng đầu']], [10, ['Load average is a queue: divide it by nproc', 'Load average là hàng đợi']], [11, ['The %Cpu line: wa and st, with nice/renice', 'Dòng %Cpu và nice']],
+  [12, ['free: read available, not free', 'free: đọc available']], [13, ['The OOM killer: SIGKILL and code 137, reproduced for real', 'OOM killer và mã 137']], [14, ['ulimit: soft limits, hard limits and Errno 24', 'ulimit và Too many open files']],
+  [15, ['The signal table: only KILL and STOP cannot be caught', 'Bảng tín hiệu']], [16, ['The path of Ctrl-C, and 128+N measured', 'Ctrl-C và 128+N']], [17, ['Escalation: TERM → wait → KILL; docker stop measured', 'Leo thang TERM → KILL, docker stop']],
+  [18, ['trap, and the SigIgn/SigCgt masks', 'trap và mặt nạ tín hiệu']], [19, ['pkill -f also matches your own command line', 'pkill -f tự khớp chính nó']], [20, ['A process renames itself and pkill misses it; kill by port instead', 'Diệt theo cổng: lsof -ti']],
+  [21, ['Ctrl-Z, bg, fg: real key presses in a pty', 'Ctrl-Z, bg, fg']], [22, ['&, $! and wait for each PID', '& , $! và wait từng PID']], [23, ['SIGHUP to the whole session: who survives', 'SIGHUP: ai sống sót']],
+  [24, ['nohup · disown · setsid · tmux · systemd: how long each one lives', 'nohup · disown · setsid · tmux · systemd']], [25, ['tmux: detach, then attach again', 'tmux']],
+  [26, ['Common mistakes', 'Sai lầm hay gặp']], [27, ['Ubuntu · Fedora · macOS · WSL', 'Ubuntu · Fedora · macOS · WSL']], [28, ['Quick reference: Chapter 5 (1/2)', 'Bảng tra nhanh (1/2)']], [29, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']], [30, ['Chapter 5 practice', 'Thực hành chương 5']],
 ])}
 `,
     },
@@ -66,7 +66,7 @@ ${gallery('lx-05', [
 <p class="lead">A program is a file on disk. A <em>process</em> is that program running: a copy of the code, its own memory, a set of open file descriptors (Lesson 3.1), a user identity (Chapter 4), a working directory, and a number. Everything in this chapter — killing, backgrounding, signalling — is an operation on that number.</p>
 
 <h3>Every process has a parent</h3>
-${slide('lx-05', 3, 'Cả máy là một cây tiến trình, gốc là PID 1')}
+${slide('lx-05', 3, 'The whole machine is one process tree, rooted at PID 1')}
 <pre><code>echo \$\$          <span class="tok-comment"># PID of your shell</span>
 echo \$PPID       <span class="tok-comment"># PID of whatever started your shell</span>
 ps -o pid,ppid,user,comm -p \$\$</code></pre>
@@ -86,7 +86,7 @@ ps -o pid,ppid,user,comm -p \$\$</code></pre>
 <p>Read the last branch: <code>sshd</code> accepted your connection, forked a child <code>sshd</code> for your session, which started <code>bash</code>, which started <code>pstree</code>. That is your entire login, and it explains why closing an SSH connection kills what you launched from it — a topic Lesson 5.4 returns to.</p>
 
 <h3>fork and exec: how a new process appears</h3>
-${slide('lx-05', 4, 'fork → dup3 → exec → wait, đo bằng strace')}
+${slide('lx-05', 4, 'fork → dup3 → exec → wait, watched with strace')}
 <p>Linux has no "run this program" call. It has two, and they do different halves of the job:</p>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1 · fork()</span><span class="lz-t">the shell clones ITSELF</span><span class="lz-d">An identical copy: same memory, same open file descriptors, same working directory. Only the PID differs. This is where redirections and pipes get set up — in the child, before the new program exists.</span></div>
@@ -108,7 +108,7 @@ ${slide('lx-05', 4, 'fork → dup3 → exec → wait, đo bằng strace')}
 xong</div>
 <p>Read it line by line: the parent (2922) <code>clone</code>s — Linux's modern form of <code>fork</code> — and immediately sleeps in <code>wait4</code>. The child (2923) is still bash: it opens <code>ds.txt</code> as fd 3, copies fd 3 onto fd 1 (<code>dup3(3, 1)</code> — "stdout now points at the file"), and only then calls <code>execve</code> to become <code>ls</code>, with the same PID. When <code>ls</code> exits, the parent wakes up with status 0, which becomes <code>\$?</code>. (Recorded in an Ubuntu 24.04 arm64 container; on x86-64 you will see <code>dup2</code> instead of <code>dup3</code>, and the dynamic-linker lines were filtered out.)</p>
 <h3>ps: two syntaxes, and which to use</h3>
-${slide('lx-05', 5, 'ps aux: đọc từng cột')}
+${slide('lx-05', 5, 'ps aux: reading it column by column')}
 <p><code>ps</code> carries thirty years of history and accepts both BSD-style flags (no dash) and UNIX-style flags (with dash), which behave differently. In practice you need two invocations:</p>
 <pre><code>ps aux                  <span class="tok-comment"># BSD: everything, with CPU/memory — the one to memorise</span>
 ps -ef                  <span class="tok-comment"># UNIX: everything, with PPID and start time</span>
@@ -130,7 +130,7 @@ depl 4821  0.0  0.0  10240  5104 pts/1 Ss  11:02   0:00 bash</div>
 <div class="callout warn">A process in state <code>D</code> — uninterruptible sleep — <strong>cannot be killed</strong>, not even with <code>kill -9</code>. It is blocked inside a system call waiting on hardware, usually a disk or a hung network filesystem, and the kernel will not interrupt it. Several <code>D</code> processes with a rising load average and no CPU use is the signature of failing storage or a dead NFS mount, not of a busy machine. Chapter 12 covers what to do; for now, recognising it saves you from typing <code>kill -9</code> twenty times.</div>
 
 <h3>The five states, and what moves a process between them</h3>
-${slide('lx-05', 6, 'Vòng đời trạng thái R · S · D · T · Z')}
+${slide('lx-05', 6, 'The life cycle of states R · S · D · T · Z')}
 <p>The <code>STAT</code> letter is not decoration; it tells you what the process is doing <em>right now</em> and which tools can still reach it. A process is born by <code>fork</code> into <code>R</code>, and from there it moves between states in response to events:</p>
 <table>
 <tr><th>State</th><th>Meaning</th><th>Gets there by</th><th>Leaves by</th></tr>
@@ -178,7 +178,7 @@ tcp LISTEN 0 511 0.0.0.0:3000 users:(("node",pid=5012,fd=21))</div>
 <div class="callout ok"><code>sudo ss -tulpn | grep :3000</code> is the answer to "address already in use" — it names the exact process holding the port, so you can decide whether to stop it rather than rebooting. Chapter 9 covers <code>ss</code> properly; this one line is worth learning now.</div>
 
 <h3>Orphans and zombies</h3>
-${slide('lx-05', 7, 'Xác sống dưới một PID 1 không biết dọn')}
+${slide('lx-05', 7, 'Zombies under a PID 1 that does not clean up')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Orphan</span><span class="v">Its parent died first. The kernel immediately re-parents it to PID 1, which will reap it correctly. Harmless — and it is exactly how daemons are traditionally created.</span></div>
   <div class="kv"><span class="k">Zombie (<code>Z</code>, <code>&lt;defunct&gt;</code>)</span><span class="v">It has <em>exited</em>, but its parent has not called <code>wait()</code> to collect the exit code, so the kernel keeps a small entry in the process table. It uses no CPU and no memory — only a PID slot.</span></div>
@@ -201,7 +201,7 @@ ps -eo stat | grep -c ^Z</code></pre>
 8</div>
 <p>The same experiment in a container started with <code>--init</code> leaves nothing behind: PID 1 becomes <code>/sbin/docker-init -- sleep infinity</code> (that is <code>tini</code>), which calls <code>wait()</code> on every orphan it inherits. That is the whole argument for <code>init: true</code> in a compose file, measured rather than asserted.</p>
 <h3>/proc: the kernel as a filesystem</h3>
-${slide('lx-05', 8, '/proc/PID: hồ sơ sống của tiến trình')}
+${slide('lx-05', 8, '/proc/PID: the live file on a process')}
 <p>Everything <code>ps</code> and <code>top</code> report comes from <code>/proc</code>, a virtual filesystem where each process is a directory named after its PID. You can read it directly:</p>
 <pre><code class="language-bash">ls /proc/812/
 cat /proc/812/cmdline | tr '\\0' ' '; echo    <span class="tok-comment"># NUL-separated arguments</span>
@@ -616,7 +616,7 @@ kill \$!; exit</code></pre>
 <p class="lead">Two numbers on a Linux server are almost universally misread: the load average, and free memory. Both look alarming when the machine is healthy and calm when it is not. This lesson is how to read them correctly — which is most of what "is this server in trouble?" actually requires.</p>
 
 <h3>top: the standard view</h3>
-${slide('lx-05', 9, 'top: năm dòng đầu là sức khoẻ của máy')}
+${slide('lx-05', 9, 'top: the first five lines are the machine\'s health')}
 <pre><code>top</code></pre>
 <div class="out">top - 12:41:03 up 41 days,  3:12,  2 users,  load average: 0.94, 1.20, 1.31
 Tasks: 214 total,   1 running, 213 sleeping,   0 stopped,   0 zombie
@@ -634,7 +634,7 @@ MiB Swap:   2048.0 total,   2048.0 free,      0.0 used.   5488.1 avail Mem
 <div class="callout ok"><code>htop</code> is the same information with colour, mouse support, per-core bars and a searchable tree view (<code>F5</code>). Install it (<code>apt install htop</code>) and use it interactively; keep <code>top -bn1</code> for scripts, because it is always present.</div>
 
 <h3>Load average: not a percentage</h3>
-${slide('lx-05', 10, 'Load average là hàng đợi — chia cho nproc')}
+${slide('lx-05', 10, 'Load average is a queue: divide it by nproc')}
 <pre><code class="language-bash">uptime
 cat /proc/loadavg
 nproc</code></pre>
@@ -651,7 +651,7 @@ nproc</code></pre>
 <div class="callout"><strong>Always divide by <code>nproc</code>.</strong> "Load is 6" means nothing until you know whether the machine has 2 cores or 32. And the trend across the three numbers is often more useful than any one of them: <code>0.94 1.20 1.31</code> is a load that has been falling for a quarter of an hour, while <code>4.10 1.30 0.90</code> is something that started going wrong about a minute ago.</div>
 
 <h3>The CPU line, and the two columns people skip</h3>
-${slide('lx-05', 11, 'Dòng %Cpu: wa và st, cùng nice/renice')}
+${slide('lx-05', 11, 'The %Cpu line: wa and st, with nice/renice')}
 <pre><code>%Cpu(s):  4.2 us,  1.1 sy,  0.0 ni, 93.9 id,  0.7 wa,  0.0 hi,  0.1 si,  0.0 st</code></pre>
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>us</code> user</span><span class="v">Running your application code. Where you want the time to go.</span></div>
@@ -674,7 +674,7 @@ renice -n 5 -p 3580                   <span class="tok-comment"># try to take it
 renice: failed to set priority for 3580 (process ID): Permission denied</div>
 <p>Two details are visible in that real output. The <code>N</code> in <code>SN</code> is the "low priority" flag from Lesson 5.1's STAT table. And an ordinary user may only move <em>towards</em> 19: lowering your own niceness again, or going below 0, needs root (<code>sudo renice -n -5 -p 3580</code>). In <code>top</code>, press <code>r</code> and type a PID to do the same thing interactively. For disk-heavy jobs, <code>ionice -c3</code> is the I/O equivalent — it matters when <code>wa</code>, not <code>us</code>, is the problem.</p>
 <h3>Memory: why "free" is almost zero, and that is correct</h3>
-${slide('lx-05', 12, 'free: đọc available, không đọc free')}
+${slide('lx-05', 12, 'free: read available, not free')}
 <pre><code>free -h</code></pre>
 <div class="out">               total        used        free      shared  buff/cache   available
 Mem:            7.8Gi       2.1Gi       182Mi        68Mi       5.5Gi       5.4Gi
@@ -699,7 +699,7 @@ procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----
 <p>Swap being <em>used</em> is not itself a problem — pages that nothing has touched for hours are better off on disk. Swap being <em>actively traded</em> is. The <code>si</code> and <code>so</code> columns of <code>vmstat</code> are swap-in and swap-out per second; sustained nonzero values mean the machine is thrashing, and you can see it here alongside 38% iowait. That combination is the signature of a machine with too little RAM for its workload, and it is far more predictive than any memory percentage.</p>
 
 <h3>The OOM killer</h3>
-${slide('lx-05', 13, 'OOM killer: SIGKILL và mã 137, dựng thật')}
+${slide('lx-05', 13, 'The OOM killer: SIGKILL and code 137, reproduced for real')}
 <pre><code class="language-bash">sudo dmesg -T | grep -i 'killed process'
 sudo journalctl -k | grep -i oom | tail -5</code></pre>
 <div class="out">[Fri Aug 22 03:14:52 2026] Out of memory: Killed process 5012 (node)
@@ -728,7 +728,7 @@ sudo smem -tk -c 'pid user pss rss command' | tail -6</code></pre>
 <p>Summing the <code>RSS</code> column overcounts badly, because shared libraries are counted once per process that maps them — add up RSS on a busy server and you will "find" more memory in use than the machine has. <code>smem</code>'s <code>PSS</code> (Proportional Set Size) divides each shared page among its users, so the column does sum correctly. It is not installed by default; on a machine where memory attribution matters, it is worth the <code>apt install smem</code>.</p>
 
 <h3>ulimit: every process has ceilings</h3>
-${slide('lx-05', 14, 'ulimit: trần mềm, trần cứng và Errno 24')}
+${slide('lx-05', 14, 'ulimit: soft limits, hard limits and Errno 24')}
 <p>Memory is not the only thing a process can run out of. The kernel keeps per-process <strong>resource limits</strong> — how many files it may have open, how many processes its user may run, how big its stack may grow — and <code>ulimit</code> is the bash builtin that shows and sets them for the current shell and everything started from it. The one you will actually hit is <strong>open files</strong>, because on Linux a network connection is a file descriptor too: a Node or Postgres server with 1,000 clients needs 1,000+ descriptors.</p>
 <pre><code>ulimit -n          <span class="tok-comment"># soft limit on open files</span>
 ulimit -Hn         <span class="tok-comment"># hard limit</span></code></pre>
@@ -1134,7 +1134,7 @@ Max open files            1048576              1048576              files</div>
 <p class="lead">A signal is a one-byte message the kernel delivers to a process: no payload, no reply, just a number. Pressing Ctrl-C sends one. So does <code>kill</code>, closing a terminal, a segmentation fault, and the OOM killer. Understanding the half-dozen that matter is what separates "stopping a service" from "corrupting its data".</p>
 
 <h3>The signals you will actually meet</h3>
-${slide('lx-05', 15, 'Bảng tín hiệu: chỉ KILL và STOP không bắt được')}
+${slide('lx-05', 15, 'The signal table: only KILL and STOP cannot be caught')}
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>SIGINT</code> · 2</span><span class="v"><strong>Ctrl-C.</strong> "Please stop." Catchable and ignorable. A well-written program cleans up and exits.</span></div>
   <div class="kv"><span class="k"><code>SIGTERM</code> · 15</span><span class="v"><strong>The default of <code>kill</code>.</strong> "Please terminate." Also catchable — this is how a service is asked to finish requests, flush buffers and close files before exiting.</span></div>
@@ -1149,7 +1149,7 @@ man 7 signal               <span class="tok-comment"># the full table with defau
 <div class="out">TERM</div>
 
 <h3>What happens when you press Ctrl-C</h3>
-${slide('lx-05', 16, 'Đường đi của Ctrl-C, và 128+N đo thật')}
+${slide('lx-05', 16, 'The path of Ctrl-C, and 128+N measured')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1 · Terminal driver</span><span class="lz-t">sees the 0x03 byte</span><span class="lz-d">The terminal, not the program, interprets Ctrl-C. That mapping is configurable: <code>stty -a</code> shows it as <code>intr = ^C</code>.</span></div>
   <div class="lz-step"><span class="lz-k">2 · Kernel</span><span class="lz-t">sends SIGINT to the FOREGROUND PROCESS GROUP</span><span class="lz-d">Not to one process — to the whole foreground group. That is why Ctrl-C on a pipeline stops every stage at once.</span></div>
@@ -1183,7 +1183,7 @@ sleep 100          <span class="tok-comment"># uses the default action — dies 
 <p>Both catching and ignoring are legitimate. A text editor with unsaved changes should not vanish because you fumbled a key; a package manager mid-unpack should not leave a broken system. When Ctrl-C does nothing, escalate deliberately rather than mashing it — Ctrl-Z to suspend and investigate (Lesson 5.4), then <code>kill</code>, and only then <code>kill -9</code>.</p>
 
 <h3>Sending signals: kill, pkill, killall</h3>
-${slide('lx-05', 19, 'pkill -f khớp cả dòng lệnh của chính bạn')}
+${slide('lx-05', 19, 'pkill -f also matches your own command line')}
 <pre><code>kill 5012                  <span class="tok-comment"># SIGTERM — the polite default</span>
 kill -TERM 5012            <span class="tok-comment"># identical, explicit</span>
 kill -15 5012              <span class="tok-comment"># identical again</span>
@@ -1214,7 +1214,7 @@ echo \$?</code></pre>
 </ul>
 
 <h3>When the name lies: find it by port</h3>
-${slide('lx-05', 20, 'Tiến trình đổi tên thì pkill hụt — diệt theo cổng')}
+${slide('lx-05', 20, 'A process renames itself and pkill misses it; kill by port instead')}
 <p>Programs may rename themselves. Node exposes <code>process.title</code>, and Next.js sets it to <code>next-server (vX.Y.Z)</code>, which rewrites what <code>ps</code> shows — so the pattern you would naturally type matches nothing. The same thing, reproduced on a Mac with a three-line <code>start.js</code> that sets that title and listens on port 19051:</p>
 <pre><code class="language-bash">node start.js --port 19051 &amp;
 pkill -f "next start"; echo "rc=\$?"
@@ -1239,7 +1239,7 @@ cổng trống</div>
 <tr><td><code>lsof -ti:PORT</code></td><td>PIDs holding a port</td><td><code>lsof -ti:3000 | xargs -r kill</code></td></tr>
 </table>
 <h3>The escalation ladder</h3>
-${slide('lx-05', 17, 'Leo thang TERM → chờ → KILL; docker stop đo thật')}
+${slide('lx-05', 17, 'Escalation: TERM → wait → KILL; docker stop measured')}
 <pre><code><span class="tok-comment"># 1. Ask politely, then wait — this is enough in the overwhelming majority of cases</span>
 kill 5012
 sleep 5
@@ -1259,7 +1259,7 @@ kill -9 5012</code></pre>
 </table>
 <p>Docker's documentation gives 10 seconds as the default grace period for Linux containers; on this Mac's Docker Desktop, a <code>docker stop</code> <em>without</em> <code>-t</code> killed after about 3 seconds. Do not build on the default — set <code>-t</code> or <code>stop_grace_period</code>, and make the program handle TERM.</p>
 <h3>Graceful shutdown, from the program's side</h3>
-${slide('lx-05', 18, 'trap và mặt nạ SigIgn/SigCgt')}
+${slide('lx-05', 18, 'trap, and the SigIgn/SigCgt masks')}
 <pre><code><span class="tok-comment"># In bash — Chapter 7 covers trap properly</span>
 trap 'echo "cleaning up"; rm -f /tmp/work.lock; exit 0' TERM INT
 trap 'rm -rf "\$TMPDIR"' EXIT     <span class="tok-comment"># EXIT runs on ANY exit, signal or not</span></code></pre>
@@ -1668,7 +1668,7 @@ ls: cannot access '/tmp/deploy.lock': No such file or directory</div>
 <p class="lead">You start a long build over SSH, your laptop sleeps, the connection drops — and the build is dead. Understanding why takes one concept, the <em>session</em>, and fixing it properly takes one tool, <code>tmux</code>. This lesson covers both, plus the job-control commands that make a single terminal behave like several.</p>
 
 <h3>Foreground, background, suspended</h3>
-${slide('lx-05', 21, 'Ctrl-Z, bg, fg — gõ phím thật vào một pty')}
+${slide('lx-05', 21, 'Ctrl-Z, bg, fg: real key presses in a pty')}
 <pre><code>./long-build.sh              <span class="tok-comment"># foreground: the shell waits, your terminal is busy</span>
 <span class="tok-comment"># press Ctrl-Z</span></code></pre>
 <div class="out">[1]+  Stopped                 ./long-build.sh</div>
@@ -1688,7 +1688,7 @@ kill %1                      <span class="tok-comment"># signal a JOB rather tha
 <div class="callout ok">Ctrl-Z is the most under-used key in the terminal. Stuck in <code>vim</code> and need one command? Ctrl-Z, run it, then <code>fg</code>. Started a huge <code>grep</code> and want your prompt back without losing it? Ctrl-Z then <code>bg</code>. It beats opening a second SSH connection, and it is two keystrokes.</div>
 
 <h3>Starting in the background, and \$!</h3>
-${slide('lx-05', 22, '&, $! và wait từng PID')}
+${slide('lx-05', 22, '&, $! and wait for each PID')}
 <pre><code class="language-bash">./build.sh &amp;                       <span class="tok-comment"># start in the background</span>
 echo \$!                            <span class="tok-comment"># PID of the most recent background job</span>
 wait \$!                            <span class="tok-comment"># block until it finishes</span>
@@ -1732,7 +1732,7 @@ PID 317 hỏng, mã 3
 tổng kết → 1</div>
 <p>A bare <code>wait</code> not only returns 0, it also makes bash <em>forget</em> the jobs it collected. The two builds that <em>succeeded</em> now come back as "not a child of this shell", status 127 — reported as failures, with their real status gone for good. Only the last PID still returns its 3, because bash keeps the status of the most recent background job (<code>\$!</code>) separately — which is exactly why this bug survives a quick test: the job you happen to check last looks right. Wait on each PID, and only on each PID. (Ubuntu 24.04 container, both versions run for real; PIDs and line order vary from run to run.)</p>
 <h3>Why closing the terminal kills it</h3>
-${slide('lx-05', 23, 'SIGHUP cho cả phiên: ai sống sót')}
+${slide('lx-05', 23, 'SIGHUP to the whole session: who survives')}
 <p>Background is not detached. The job is still a child of your shell, in your shell's <em>session</em>, attached to your terminal:</p>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1 · You disconnect</span><span class="lz-t">SSH connection drops, or you close the window</span><span class="lz-d">The terminal device goes away.</span></div>
@@ -1743,7 +1743,7 @@ ${slide('lx-05', 23, 'SIGHUP cho cả phiên: ai sống sót')}
 <p>So <code>&amp;</code> answers "can I keep using this terminal", not "will this survive me leaving". Those are different questions with different solutions.</p>
 
 <h3>Three ways to detach — and what each actually does</h3>
-${slide('lx-05', 24, 'nohup · disown · setsid · tmux · systemd sống tới đâu')}
+${slide('lx-05', 24, 'nohup · disown · setsid · tmux · systemd: how long each one lives')}
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>nohup cmd &amp;</code></span><span class="v">Makes the process <strong>ignore</strong> SIGHUP, and redirects output to <code>nohup.out</code> if you did not redirect it yourself. Decide before you start.</span></div>
   <div class="kv"><span class="k"><code>disown -h %1</code></span><span class="v">Removes the job from the shell's table so the shell <strong>never sends</strong> SIGHUP. Works on something already running — the rescue when you forgot <code>nohup</code>.</span></div>
@@ -1780,7 +1780,7 @@ kill -HUP \$\$</code></pre>
    3515       1    3515 ?        Ss   sleep 504</div>
 <p>The plain <code>&amp;</code> job died (it shows as a zombie only because this container's PID 1 does not reap — Lesson 5.1). The <code>nohup</code> and <code>disown -h</code> jobs survived <em>inside</em> the old session 3504; the <code>setsid</code> one survived in its own session 3515 — the <code>SID</code> column is the proof. Two small surprises from the same session: <code>jobs</code> reported the <code>setsid</code> job as <code>Done</code> immediately, because when <code>setsid</code> is already a process-group leader it forks and lets the original exit, so the shell loses track of the real <code>sleep</code>; and with <code>nohup … &gt; build.log 2&gt;&amp;1</code>, the <code>nohup: ignoring input</code> message lands in <code>build.log</code>, not on your screen.</p>
 <h3>tmux: the answer you should actually use</h3>
-${slide('lx-05', 25, 'tmux: tách ra rồi gắn lại')}
+${slide('lx-05', 25, 'tmux: detach, then attach again')}
 <p>All three tricks above share a flaw: once you disconnect, <strong>you cannot get back to the program</strong>. You can read its log file, but you cannot answer its prompt, scroll its output, or Ctrl-C it. A terminal multiplexer keeps a real terminal alive on the server, and lets you attach and detach from it at will.</p>
 <pre><code>tmux new -s deploy           <span class="tok-comment"># create a named session</span>
 <span class="tok-comment"># … run anything, however long …</span>
@@ -2187,8 +2187,8 @@ sleep 300
 <li>I can stop a server by its port when its name does not match.</li>
 <li>I know which of <code>&amp;</code>, <code>nohup</code>, <code>disown -h</code>, <code>setsid</code>, tmux and systemd survives a hang-up or a reboot.</li>
 </ul>
-${slide('lx-05', 28, 'Bảng tra nhanh Chương 5 (1/2)')}
-${slide('lx-05', 29, 'Bảng tra nhanh Chương 5 (2/2)')}
+${slide('lx-05', 28, 'Quick reference: Chapter 5 (1/2)')}
+${slide('lx-05', 29, 'Quick reference: Chapter 5 (2/2)')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 5 · Kiểm tra</span>

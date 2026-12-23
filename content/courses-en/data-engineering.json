@@ -1,0 +1,18 @@
+{
+"0948af075431dcc9": "Two workload types, two storage layouts.",
+"131e22cabb88c2b3": "Versioned, tested, documented SQL.",
+"22502a211fd9f078": "Move data from sources into the warehouse.",
+"254ee918b1023577": "Organize data so questions are easy to answer.",
+"395653211f1c9ffd": "Run in the right order, on schedule, and know when something breaks.",
+"3c19a51e16acb92a": "Store cheaply on object storage, query like a warehouse.",
+"4577f283134f02ad": "Design a star schema for a business question; build an ELT pipeline from PostgreSQL to ClickHouse using CDC or batch; write dbt models with tests and documentation; schedule pipelines with Airflow/Dagster; store data as Parquet on R2; check data quality automatically; build Metabase/Superset dashboards; estimate cost and choose tools by scale; answer data engineer interview questions.",
+"644b18fdedb86ada": "Wrong data is worse than no data.",
+"6b70ed6b8c0b32f6": "A data engineering course for backend developers who want to answer questions with data without bringing down the production database. Why you should not run heavy reports on the main PostgreSQL; OLTP vs OLAP and column storage; data modeling (Kimball, star schema, SCD); ETL vs ELT; batch loading, CDC with Debezium, and streaming; data warehousing with ClickHouse (and comparisons with BigQuery/Snowflake/DuckDB); lakehouse with Parquet and Iceberg/Delta on object storage (R2/S3); transformation with dbt; orchestration with Airflow or Dagster; data quality, testing and lineage; dashboards with Metabase/Superset; security and anonymization. Capstone project: a learning analytics platform for cuongthai.com (lesson progress, quizzes, completion rate, Pro funnel) running on Docker and a VPS.",
+"6c5dee35a9b7d59e": "Working as a data engineer in the real world.",
+"7208515840fad528": "Solid SQL (JOIN, GROUP BY, window functions), basic Python, Docker. Taking the PostgreSQL and Python courses first is recommended; knowing Kafka helps in the streaming chapter.",
+"a3085de8d2047e7c": "PostgreSQL → CDC/batch → ClickHouse + Parquet on R2 → dbt → Dagster → Metabase, running in Docker on a VPS or home machine.",
+"a3ff7f01e01d0a22": "Get numbers to decision-makers.",
+"d11f61589b7ac250": "Metrics computed in seconds.",
+"db87b642e7eaf74e": "A fast columnar analytics warehouse you can self-host on a VPS.",
+"fc3dde307094791f": "What analytical data is, its history, and setting up the lab."
+}

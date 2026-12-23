@@ -1,0 +1,163 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-3-5-lab",
+  "lesson": {
+    "course": "python",
+    "slug": "py-3-5-lab"
+  },
+  "exercises": [
+    {
+      "title": "Bank statement against invoices",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 45,
+      "points": 30,
+      "concepts": [
+        "normalise",
+        "defaultdict",
+        "reconcile"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Every morning somebody compares the bank statement with the open invoices. Customers write the invoice number into the message as they like: <code>HD-12</code>, <code>hd12</code>, <code>tt HD 12 cam on</code>. Some pay in two parts, some pay twice, some write nothing.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>match(invoices, payments)</code>: <code>invoices</code> is a dict code → amount, <code>payments</code> a list of <code>(text, amount)</code>.</li>\n  <li>A code is found regardless of upper and lower case, spaces and hyphens. If several codes fit, the longest one counts: <code>HD12</code> belongs to <code>HD-12</code> and not to <code>HD-1</code>.</li>\n  <li>Several payments for one invoice are added.</li>\n  <li>The result is a dict: <code>\"paid\"</code> list of codes paid exactly, <code>\"open\"</code> code → amount still missing, <code>\"too much\"</code> code → surplus, <code>\"unknown\"</code> the payments without a known code in their old order. Codes are in sorted order.</li>\n  <li>Neither argument is changed.</li>\n</ul>",
+      "problemHtmlVi": "<p>Sáng nào cũng có người ngồi dò sao kê ngân hàng với hoá đơn chưa trả. Khách ghi số hoá đơn vào nội dung chuyển khoản tuỳ hứng: <code>HD-12</code>, <code>hd12</code>, <code>tt HD 12 cam on</code>. Có người trả làm hai lần, có người trả thừa, có người không ghi gì.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>match(invoices, payments)</code>: <code>invoices</code> là dict mã → số tiền, <code>payments</code> là list các <code>(nội dung, số tiền)</code>.</li>\n  <li>Tìm mã không phân biệt hoa thường, dấu cách và gạch nối. Nhiều mã cùng khớp thì lấy mã dài nhất: <code>HD12</code> thuộc về <code>HD-12</code> chứ không phải <code>HD-1</code>.</li>\n  <li>Nhiều lần trả cho một hoá đơn thì cộng lại.</li>\n  <li>Kết quả là một dict: <code>\"paid\"</code> list mã trả vừa đủ, <code>\"open\"</code> mã → số còn thiếu, <code>\"too much\"</code> mã → số trả thừa, <code>\"unknown\"</code> các khoản không tìm ra mã, giữ thứ tự cũ. Mã xếp theo thứ tự.</li>\n  <li>Không sửa đối số nào.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "match({\"HD-1\": 100, \"HD-2\": 50}, [(\"HD-1\", 100), (\"tt hd 2 cam on\", 20)])",
+          "output": "{'paid': ['HD-1'], 'open': {'HD-2': 30}, 'too much': {}, 'unknown': []}"
+        },
+        {
+          "input": "match({\"HD-1\": 100}, [(\"hd1 lan 1\", 60), (\"HD 1 lan 2\", 40)])",
+          "output": "{'paid': ['HD-1'], 'open': {}, 'too much': {}, 'unknown': []}"
+        },
+        {
+          "input": "match({\"HD-1\": 10, \"HD-12\": 20}, [(\"hd12\", 20)])",
+          "output": "{'paid': ['HD-12'], 'open': {'HD-1': 10}, 'too much': {}, 'unknown': []}"
+        }
+      ],
+      "hintsJson": [
+        "Bring the message into one plain form (capital letters, no spaces, no hyphens) and search the plain codes in it.|||Đưa nội dung về một dạng trơn (viết hoa, không dấu cách, không gạch nối) rồi tìm mã dạng trơn trong đó.",
+        "<code>max(hits, key=len)</code> picks the longest code.|||<code>max(hits, key=len)</code> lấy mã dài nhất.",
+        "Add up all payments first, compare with the invoices afterwards.|||Cộng hết các khoản trước, so với hoá đơn sau."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def match(invoices, payments):\n    return {\"paid\": [], \"open\": {}, \"too much\": {}, \"unknown\": []}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from collections import defaultdict\n\n\ndef code_in(text, codes):\n    \"\"\"the invoice code that stands in the free text, or None\"\"\"\n    plain = text.upper().replace(\" \", \"\").replace(\"-\", \"\")\n    hits = [code for code in codes if code.replace(\"-\", \"\") in plain]\n    return max(hits, key=len) if hits else None      # HD-12 also contains HD-1\n\n\ndef match(invoices, payments):\n    paid, unknown = defaultdict(int), []\n    for text, amount in payments:\n        code = code_in(text, invoices)\n        if code is None:\n            unknown.append((text, amount))\n        else:\n            paid[code] += amount\n\n    result = {\"paid\": [], \"open\": {}, \"too much\": {}, \"unknown\": unknown}\n    for code, amount in sorted(invoices.items()):\n        difference = paid[code] - amount\n        if difference == 0:\n            result[\"paid\"].append(code)\n        elif difference < 0:\n            result[\"open\"][code] = -difference\n        else:\n            result[\"too much\"][code] = difference\n    return result\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Normalise, group, compare: the same three steps as in the lab of the lesson, now with free text. A message with two codes is a case for a human; the rule “the longest one” is simple and stated openly, so that the office can object.</p>",
+      "solutionExplanationHtmlVi": "<p>Chuẩn hoá, gom nhóm, so sánh: vẫn ba bước như lab trong bài, lần này với chữ gõ tự do. Nội dung có hai mã là ca nên để người xem; luật “lấy mã dài nhất” đơn giản và nói ra công khai, để văn phòng còn góp ý được.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "match({\"HD-1\": 100, \"HD-2\": 50}, [(\"HD-1\", 100), (\"tt hd 2 cam on\", 20)])",
+            "goi": "match({\"HD-1\": 100, \"HD-2\": 50}, [(\"HD-1\", 100), (\"tt hd 2 cam on\", 20)])",
+            "mongDoi": "{'paid': ['HD-1'], 'open': {'HD-2': 30}, 'too much': {}, 'unknown': []}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "paid in two parts",
+              "vi": "trả làm hai lần"
+            },
+            "goi": "match({\"HD-1\": 100}, [(\"hd1 lan 1\", 60), (\"HD 1 lan 2\", 40)])",
+            "mongDoi": "{'paid': ['HD-1'], 'open': {}, 'too much': {}, 'unknown': []}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "HD-12 is not HD-1",
+              "vi": "HD-12 không phải HD-1"
+            },
+            "goi": "match({\"HD-1\": 10, \"HD-12\": 20}, [(\"hd12\", 20)])",
+            "mongDoi": "{'paid': ['HD-12'], 'open': {'HD-1': 10}, 'too much': {}, 'unknown': []}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no code, too much, a foreign code",
+              "vi": "không có mã, trả thừa, mã lạ"
+            },
+            "goi": "match({\"HD-3\": 70}, [(\"chuyen tien\", 70), (\"HD-3\", 90), (\"HD-9\", 5)])",
+            "mongDoi": "{'paid': [], 'open': {}, 'too much': {'HD-3': 20}, 'unknown': [('chuyen tien', 70), ('HD-9', 5)]}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "sorted codes, and no payments",
+              "vi": "mã xếp thứ tự, và chưa ai trả"
+            },
+            "goi": "[match({\"HD-2\": 5, \"HD-1\": 5}, [(\"HD-2\", 5), (\"HD-1\", 5)])[\"paid\"], match({\"HD-2\": 5}, [])]",
+            "an": true,
+            "mongDoi": "[['HD-1', 'HD-2'], {'paid': [], 'open': {'HD-2': 5}, 'too much': {}, 'unknown': []}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an invoice over 0",
+              "vi": "hoá đơn 0 đồng"
+            },
+            "goi": "match({\"HD-5\": 0}, [])",
+            "an": true,
+            "mongDoi": "{'paid': ['HD-5'], 'open': {}, 'too much': {}, 'unknown': []}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the arguments stay as they were",
+              "vi": "đối số giữ nguyên"
+            },
+            "goi": "(match(i, p)[\"paid\"], i, p)",
+            "truoc": "i = {\"HD-1\": 1}\np = [(\"x\", 2), (\"HD-1\", 1)]",
+            "an": true,
+            "mongDoi": "(['HD-1'], {'HD-1': 1}, [('x', 2), ('HD-1', 1)])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two codes in one message",
+              "vi": "hai mã trong một nội dung"
+            },
+            "goi": "match({\"HD-1\": 10, \"HD-12\": 20}, [(\"HD-1 HD-12\", 30)])",
+            "an": true,
+            "mongDoi": "{'paid': [], 'open': {'HD-1': 10}, 'too much': {'HD-12': 10}, 'unknown': []}"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "lab",
+      "mistakesJson": [
+        {
+          "loi": "Deciding “paid” payment by payment: two halves then look like two wrong payments.|||Xét “đã trả” theo từng khoản: hai nửa sẽ trông như hai khoản sai."
+        },
+        {
+          "loi": "Taking the first code that fits: <code>HD12</code> goes to <code>HD-1</code>.|||Lấy mã khớp đầu tiên: <code>HD12</code> bị tính cho <code>HD-1</code>."
+        },
+        {
+          "loi": "Forgetting invoices without any payment.|||Quên những hoá đơn chưa có khoản nào."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

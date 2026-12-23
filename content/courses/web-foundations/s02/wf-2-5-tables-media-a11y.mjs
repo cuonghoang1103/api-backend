@@ -144,17 +144,17 @@ ${ra(OUT['_t2/out/tab-thu-tu'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">table / row / cell</span><span class="v">bảng / hàng / ô.</span></div>
-  <div class="kv"><span class="k">header cell</span><span class="v">ô tiêu đề — <code>th</code>, có <code>scope</code>.</span></div>
-  <div class="kv"><span class="k">caption</span><span class="v">chú thích của bảng; cũng là phụ đề trên video.</span></div>
-  <div class="kv"><span class="k">colspan / rowspan</span><span class="v">ô trải qua nhiều cột / hàng.</span></div>
-  <div class="kv"><span class="k">WebVTT</span><span class="v">định dạng tệp phụ đề cho web.</span></div>
-  <div class="kv"><span class="k">autoplay</span><span class="v">tự phát — chỉ được phép khi tắt tiếng.</span></div>
-  <div class="kv"><span class="k">a11y</span><span class="v">accessibility — khả năng tiếp cận.</span></div>
-  <div class="kv"><span class="k">WCAG</span><span class="v">bộ hướng dẫn tiếp cận nội dung web.</span></div>
-  <div class="kv"><span class="k">contrast ratio</span><span class="v">tỉ số tương phản — AA cần 4,5:1.</span></div>
-  <div class="kv"><span class="k">tabindex</span><span class="v">thứ tự nhận tiêu điểm bằng Tab.</span></div>
-  <div class="kv"><span class="k">focus ring</span><span class="v">viền tiêu điểm — cho biết đang ở đâu.</span></div>
+  <div class="kv"><span class="k">table / row / cell</span><span class="v">bảng / hàng / ô — the grid, a line of it, one box of it.</span></div>
+  <div class="kv"><span class="k">header cell</span><span class="v">ô tiêu đề — <code>th</code>, with <code>scope</code>.</span></div>
+  <div class="kv"><span class="k">caption</span><span class="v">The title of a table; also the subtitles of a video.</span></div>
+  <div class="kv"><span class="k">colspan / rowspan</span><span class="v">ô trải qua nhiều cột / hàng — a cell that spans several columns / rows.</span></div>
+  <div class="kv"><span class="k">WebVTT</span><span class="v">định dạng tệp phụ đề cho web — the subtitle file format of the web.</span></div>
+  <div class="kv"><span class="k">autoplay</span><span class="v">tự phát — only allowed when muted.</span></div>
+  <div class="kv"><span class="k">a11y</span><span class="v">khả năng tiếp cận — short for accessibility.</span></div>
+  <div class="kv"><span class="k">WCAG</span><span class="v">bộ hướng dẫn tiếp cận nội dung web — the guidelines for accessible web content.</span></div>
+  <div class="kv"><span class="k">contrast ratio</span><span class="v">tỉ số tương phản — AA requires 4.5:1.</span></div>
+  <div class="kv"><span class="k">tabindex</span><span class="v">thứ tự nhận tiêu điểm bằng Tab — the order in which Tab moves the focus.</span></div>
+  <div class="kv"><span class="k">focus ring</span><span class="v">viền tiêu điểm — shows where you are.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

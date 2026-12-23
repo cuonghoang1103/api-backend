@@ -352,11 +352,15 @@ const PHAT_AM = [
   ['develop', '/dɪˈveləp/', 'đi-<strong>VE</strong>-lợp', '"đề-vơ-LỐP"', '"DEV-e-lop"'],
   ['environment', '/ɪnˈvaɪrənmənt/', 'in-<strong>VAI</strong>-rơn-mơnt', '"en-vi-rôn-MEN"', '"en-vee-RON-ment"'],
 ];
+/** Cột "Say it like" của bản tiếng Anh: giữ cách viết kiểu Việt (đó là thứ người học Việt đọc được), chỉ dịch chữ nối và lời dặn. */
+const NOI_EN = [['như chữ', 'like the letter'], ['như tên', 'like the name'], ['âm "gi" mềm như "measure"', 'soft sound as in "measure"'], ['nhiều người nói', 'many people say'], ['đều được hiểu', 'all are understood'], ['tiền mặt', 'money'],
+  ['vần với', 'rhymes with'], ['nhấn đầu', 'stress the first syllable'], ['nhấn sau', 'stress the last syllable'], ['đầu lưỡi giữa răng', 'tongue tip between the teeth'], ['hoặc', 'or'], [' hay ', ' or '], ['như', 'like'], ['Mỹ', 'US'], ['Anh', 'UK']];
+const noiEn = (s) => NOI_EN.reduce((t, [v, e]) => t.replaceAll(v, e), s);
 const bangPhatAm = (en, tu) => `
 <table>
-<thead><tr><th>${en ? 'Term' : 'Thuật ngữ'}</th><th>${en ? 'Standard (dictionary, US / maker’s docs)' : 'Chuẩn (từ điển Mỹ / tài liệu của hãng)'}</th><th>${en ? 'eSpeak NG (machine)' : 'eSpeak NG (máy)'}</th><th>${en ? 'Say it like' : 'Đọc gần như'}</th><th>${en ? 'Common mistake' : 'Hay đọc sai'}</th></tr></thead>
+<thead><tr><th>${en ? 'Term' : 'Thuật ngữ'}</th><th>${en ? 'Standard (dictionary, US / maker’s docs)' : 'Chuẩn (từ điển Mỹ / tài liệu của hãng)'}</th><th>${en ? 'eSpeak NG (machine)' : 'eSpeak NG (máy)'}</th><th>${en ? 'Say it like (Vietnamese spelling)' : 'Đọc gần như'}</th><th>${en ? 'Common mistake' : 'Hay đọc sai'}</th></tr></thead>
 <tbody>
-${PHAT_AM.filter((r) => tu.includes(r[0])).map(([w, ipa, goiY, saiVi, saiEn]) => `<tr><td><strong>${w}</strong></td><td>${ipa}</td><td><code>${esc(IPA(w))}</code></td><td>${goiY}</td><td>${en ? saiEn : saiVi}</td></tr>`).join('\n')}
+${PHAT_AM.filter((r) => tu.includes(r[0])).map(([w, ipa, goiY, saiVi, saiEn]) => `<tr><td><strong>${w}</strong></td><td>${en ? noiEn(ipa) : ipa}</td><td><code>${esc(IPA(w))}</code></td><td>${en ? noiEn(goiY) : goiY}</td><td>${en ? saiEn : saiVi}</td></tr>`).join('\n')}
 </tbody>
 </table>`;
 const TU_LAB = ['cache', 'suite', 'queue', 'data', 'Linux', 'nginx', 'SQL', 'GUI', 'char', 'enum', 'Azure', 'sudo', 'Kubernetes', 'GitHub', 'width', 'height', 'deploy', 'schema', 'archive', 'integer'];
@@ -775,7 +779,7 @@ ${mau(OUT['74-them-ipa'], en ? 'How eSpeak NG pronounced the four failures (espe
     : 'Phát âm bạn sửa hôm nay sẽ mất sau một tuần nếu không gặp lại. Ôn tập ngắt quãng (spaced repetition) cho thẻ hiện ra đúng lúc bạn sắp quên: sau 1 ngày, rồi 6 ngày, rồi khoảng 15, 38, 95 ngày nếu lần nào cũng chấm "được" — mỗi lần nhớ được thì khoảng cách nhân lên, quên thì quay về 1 ngày (phương pháp SM-2, nền của Anki và sổ tay CT Language; mỗi ứng dụng chỉnh lại vài bước đầu).'}</p>
 <p><strong>${en ? 'Option A — CT Language (app).' : 'Cách A — CT Language (ứng dụng).'}</strong></p>
 <ol>
-<li>${en ? 'Open <strong>Notebook (Sổ tay)</strong> → <strong>Industry notebooks (Sổ tay chuyên ngành)</strong> → English → <strong>CNTT – phần mềm</strong>: 96 work words in six groups, each with IPA, audio and an example sentence. "Add the whole set" puts them in a notebook; "Study cards now" starts a review.' : 'Mở <strong>Sổ tay</strong> → <strong>Sổ tay chuyên ngành</strong> → tiếng Anh → <strong>CNTT – phần mềm</strong>: 96 từ nghề chia sáu nhóm, mỗi từ có IPA, âm thanh và câu ví dụ. "Thêm cả bộ" đưa cả bộ vào một sổ; "Học thẻ ngay" bắt đầu ôn.'}</li>
+<li>${en ? 'Open <strong>Notebook (Sổ tay)</strong> → <strong>Industry notebooks (Sổ tay chuyên ngành)</strong> → English → <strong>IT – software (CNTT – phần mềm)</strong>: 96 work words in six groups, each with IPA, audio and an example sentence. "Add the whole set" puts them in a notebook; "Study cards now" starts a review.' : 'Mở <strong>Sổ tay</strong> → <strong>Sổ tay chuyên ngành</strong> → tiếng Anh → <strong>CNTT – phần mềm</strong>: 96 từ nghề chia sáu nhóm, mỗi từ có IPA, âm thanh và câu ví dụ. "Thêm cả bộ" đưa cả bộ vào một sổ; "Học thẻ ngay" bắt đầu ôn.'}</li>
 <li>${en ? 'Create your own notebook <strong>"TAK – 20 thuật ngữ"</strong>, look up each term of your list in the dictionary tab and save it to that notebook (a word can be in several notebooks).' : 'Tạo sổ riêng <strong>"TAK – 20 thuật ngữ"</strong>, tra từng thuật ngữ trong danh sách ở tab Từ điển và lưu vào sổ đó (một từ nằm được trong nhiều sổ).'}</li>
 <li>${en ? 'Where the app offers <strong>pronunciation practice</strong> on a word or example sentence, record yourself there too: it scores each sound (accuracy, fluency) and gives tips written for Vietnamese speakers.' : 'Ở từ hoặc câu ví dụ nào ứng dụng có nút <strong>Luyện phát âm</strong>, ghi âm luôn ở đó: nó chấm từng âm (độ chính xác, độ trôi chảy) và gợi ý sửa viết riêng cho người Việt.'}</li>
 <li>${en ? 'Turn on the review reminder (Me › settings) for a time you are free every day — 10 minutes on the bus is enough.' : 'Bật nhắc ôn (Tôi › cài đặt) vào một giờ bạn rảnh mỗi ngày — 10 phút trên xe buýt là đủ.'}</li>

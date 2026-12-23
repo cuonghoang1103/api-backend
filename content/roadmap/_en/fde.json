@@ -1,0 +1,248 @@
+{
+ "_": {
+  "ten": "Forward Deployed Engineer (FDE)",
+  "moTa": "The engineer who sits with the customer: finds the right problem, builds software with AI on real data, puts it into operation and hands it over. It covers testing, DevOps, requirements, security and operations. Four stages for final-year students, each with one thing to hand in, plus the shortest route to a junior job ad in Vietnam."
+ },
+ "_chang": {
+  "1 · Nền: xây được sản phẩm": {
+   "ten": "1 · Foundations: build a product",
+   "tenNgan": "Foundations: build it"
+  },
+  "2 · AI chạy thật": {
+   "ten": "2 · AI that really runs",
+   "tenNgan": "AI that really runs"
+  },
+  "3 · Ở chỗ khách": {
+   "ten": "3 · At the customer's site",
+   "tenNgan": "At the customer's site"
+  },
+  "4 · Xin việc": {
+   "ten": "4 · Getting hired",
+   "tenNgan": "Getting hired"
+  }
+ },
+ "1 · Nền: xây được sản phẩm › Đọc tin tuyển FDE thật và chọn đường đi": {
+  "ten": "Read real FDE job ads and pick a route",
+  "moTa": "You can say what an FDE does, what the ads ask for and what you still lack."
+ },
+ "1 · Nền: xây được sản phẩm › Python: tệp, dữ liệu, hàm và lỗi": {
+  "ten": "Python: files, data, functions and errors",
+  "moTa": "You can write a tested Python script that reads, checks and writes data."
+ },
+ "1 · Nền: xây được sản phẩm › Python gọi API và làm sạch bảng tính": {
+  "ten": "Python for APIs and messy spreadsheets",
+  "moTa": "You can join spreadsheet and API data and know exactly which rows do not match."
+ },
+ "1 · Nền: xây được sản phẩm › JavaScript cho màn hình người dùng": {
+  "ten": "JavaScript for user-facing screens",
+  "moTa": "You can build a screen that reads and writes through an API, with proper error states."
+ },
+ "1 · Nền: xây được sản phẩm › TypeScript ở chỗ dữ liệu vào và ra": {
+  "ten": "TypeScript at the data boundary",
+  "moTa": "You can stop badly shaped data at the door."
+ },
+ "1 · Nền: xây được sản phẩm › SQL: JOIN, gộp nhóm và câu hỏi nhiều bước": {
+  "ten": "SQL: joins, grouping and multi-step questions",
+  "moTa": "You can answer multi-step business questions in SQL and check your own results."
+ },
+ "1 · Nền: xây được sản phẩm › SQL kiểm số: NULL, trùng dòng, lệch tổng": {
+  "ten": "SQL checks: NULLs, duplicates, wrong totals",
+  "moTa": "You can find and explain the gap between two numbers."
+ },
+ "1 · Nền: xây được sản phẩm › API: gọi, dựng và đọc tài liệu người khác": {
+  "ten": "APIs: call, build and read someone else's docs",
+  "moTa": "You can build a small documented API and call an unfamiliar one."
+ },
+ "1 · Nền: xây được sản phẩm › Git và pull request": {
+  "ten": "Git and pull requests",
+  "moTa": "You can work in branches and pull requests that others can pick up."
+ },
+ "1 · Nền: xây được sản phẩm › Kiểm thử phần mềm: unit, tích hợp, end-to-end, dữ liệu": {
+  "ten": "Software testing: unit, integration, end-to-end, data",
+  "moTa": "You have a test suite that catches faults in rules, data, the API and the main flow."
+ },
+ "1 · Nền: xây được sản phẩm › Đưa một dịch vụ nhỏ lên mạng": {
+  "ten": "Put a small service online",
+  "moTa": "You can put a service online and roll it back."
+ },
+ "1 · Nền: xây được sản phẩm › CI/CD, môi trường thử và môi trường thật": {
+  "ten": "CI/CD, test and live environments",
+  "moTa": "You can release through a test environment, with approval and rollback."
+ },
+ "1 · Nền: xây được sản phẩm › Đăng nhập, phân quyền và bảo mật ứng dụng": {
+  "ten": "Login, permissions and application security",
+  "moTa": "You can stop users from seeing or changing what is not theirs."
+ },
+ "1 · Nền: xây được sản phẩm › Kiểm tra chặng: Nền xây sản phẩm": {
+  "ten": "Stage check: building foundations",
+  "moTa": "You know which foundations are solid and which need another pass."
+ },
+ "1 · Nền: xây được sản phẩm › Dự án chặng 1: công cụ nội bộ cho một người dùng thật": {
+  "ten": "Stage 1 project: an internal tool for one real user",
+  "moTa": "You have an internal tool that a real person uses."
+ },
+ "2 · AI chạy thật › Gọi API của LLM: tin nhắn, lỗi, token, chi phí": {
+  "ten": "Call an LLM API: messages, errors, tokens, cost",
+  "moTa": "You can call an LLM from code, survive errors and know what it costs."
+ },
+ "2 · AI chạy thật › Đầu ra có cấu trúc": {
+  "ten": "Structured output",
+  "moTa": "You can get structured data out of text and know which fields not to trust."
+ },
+ "2 · AI chạy thật › Tool calling: cho model dùng hàm của bạn": {
+  "ten": "Tool calling: let the model use your functions",
+  "moTa": "You can design narrow, permission-checked tools that the model uses correctly."
+ },
+ "2 · AI chạy thật › RAG: trả lời có trích nguồn": {
+  "ten": "RAG: answers with citations",
+  "moTa": "You can build question answering over customer documents where every answer shows its source."
+ },
+ "2 · AI chạy thật › Evals: bộ mẫu có đáp án và đo mỗi lần sửa": {
+  "ten": "Evals: a labelled set, measured on every change",
+  "moTa": "You can measure AI quality with one command and say where it fails."
+ },
+ "2 · AI chạy thật › Chấm bằng LLM và cái bẫy của nó": {
+  "ten": "LLM as a judge, and its trap",
+  "moTa": "You can use an LLM to grade and know how far to trust it."
+ },
+ "2 · AI chạy thật › Agent: vòng lặp, giới hạn, và lúc không cần": {
+  "ten": "Agents: the loop, the limits, when not to",
+  "moTa": "You can build a bounded agent and know when not to use one."
+ },
+ "2 · AI chạy thật › Màn hình duyệt: chấp nhận, sửa, từ chối": {
+  "ten": "A review screen: accept, edit, reject",
+  "moTa": "You can build a review screen with evidence and a decision log."
+ },
+ "2 · AI chạy thật › Rào chắn: chỉ đọc, hạn mức, dừng khẩn cấp": {
+  "ten": "Guardrails: read-only, limits, a kill switch",
+  "moTa": "You can stop AI from damaging data through permissions, not just wording."
+ },
+ "2 · AI chạy thật › Prompt injection và dữ liệu lạ": {
+  "ten": "Prompt injection and untrusted data",
+  "moTa": "You can attack your own agent and limit the damage."
+ },
+ "2 · AI chạy thật › MCP: nối AI với công cụ có sẵn": {
+  "ten": "MCP: connect AI to existing tools",
+  "moTa": "You can build a small MCP server and know the risks of using someone else's."
+ },
+ "2 · AI chạy thật › Kiểm tra chặng: AI chạy thật": {
+  "ten": "Stage check: AI that runs",
+  "moTa": "You know how well you can measure your AI system and how well you can contain it."
+ },
+ "2 · AI chạy thật › Dự án chặng 2: trợ lý xử lý phiếu có người duyệt": {
+  "ten": "Stage 2 project: a ticket assistant with human review",
+  "moTa": "You have a running AI system with numbers, a reviewer and an off switch."
+ },
+ "3 · Ở chỗ khách › Khảo sát: hỏi đúng và ngồi cạnh xem làm": {
+  "ten": "Discovery: ask well, then watch the work",
+  "moTa": "You can study a process by both asking and watching."
+ },
+ "3 · Ở chỗ khách › Vẽ quy trình và đo mức hiện tại": {
+  "ten": "Map the process, measure the baseline",
+  "moTa": "You have a process map and a measured baseline that the customer confirmed."
+ },
+ "3 · Ở chỗ khách › Phân rã bài toán, chốt phạm vi, nói không": {
+  "ten": "Break down the problem, set scope, say no",
+  "moTa": "You can turn a vague brief into a one-page scope with done criteria and exclusions."
+ },
+ "3 · Ở chỗ khách › Viết và quản lý yêu cầu": {
+  "ten": "Write and manage requirements",
+  "moTa": "You can write testable requirements and keep a trail when the customer changes their mind."
+ },
+ "3 · Ở chỗ khách › Kiểm dữ liệu có thật trong hệ thống nguồn": {
+  "ten": "Check that the data really exists",
+  "moTa": "You can tell within a day whether the data is enough for the problem."
+ },
+ "3 · Ở chỗ khách › Thiết kế hệ thống vừa đủ": {
+  "ten": "Just enough system design",
+  "moTa": "You can choose an architecture that fits the customer and say what will break first."
+ },
+ "3 · Ở chỗ khách › Tích hợp hệ thống cũ: webhook, chống trùng, thử lại": {
+  "ten": "Legacy integration: webhooks, deduplication, retries",
+  "moTa": "You can connect two unreliable systems without losing or duplicating data."
+ },
+ "3 · Ở chỗ khách › n8n: luồng tự động người nghiệp vụ đọc được": {
+  "ten": "n8n: automation that business users can read",
+  "moTa": "You can build a workflow with approval and an error branch."
+ },
+ "3 · Ở chỗ khách › ERP: đọc và ghi Odoo qua API": {
+  "ten": "ERP: read and write Odoo over its API",
+  "moTa": "You can read and write ERP data through the official route."
+ },
+ "3 · Ở chỗ khách › Triển khai trong môi trường của khách": {
+  "ten": "Deploy inside the customer's environment",
+  "moTa": "You can deploy into a restricted network with an access list and a rollback."
+ },
+ "3 · Ở chỗ khách › Giám sát, log và runbook": {
+  "ten": "Monitoring, logs and runbooks",
+  "moTa": "You can find a cause from the logs and have a runbook others can follow."
+ },
+ "3 · Ở chỗ khách › Đo hằng tuần và cảnh báo đúng chỗ": {
+  "ten": "Weekly measurement and useful alerts",
+  "moTa": "You know every week whether the system is still right and still used."
+ },
+ "3 · Ở chỗ khách › Sự cố ở chỗ khách": {
+  "ten": "Incidents at the customer's site",
+  "moTa": "You can handle and report an incident in a way that keeps the customer's trust."
+ },
+ "3 · Ở chỗ khách › Dữ liệu cá nhân và hợp đồng ở Việt Nam": {
+  "ten": "Personal data and contracts in Vietnam",
+  "moTa": "You know where personal data goes in your system and what to ask before you start."
+ },
+ "3 · Ở chỗ khách › Demo, cập nhật tuần và báo tin xấu": {
+  "ten": "Demos, weekly updates and bad news",
+  "moTa": "You can demo, report progress and give bad news without losing trust."
+ },
+ "3 · Ở chỗ khách › Bàn giao và playbook": {
+  "ten": "Handover and the playbook",
+  "moTa": "You can hand over so others can use, stop and restore the system without you."
+ },
+ "3 · Ở chỗ khách › Kiểm tra chặng: Ở chỗ khách": {
+  "ten": "Stage check: at the customer's site",
+  "moTa": "You know how well you ask, agree on scope and say no."
+ },
+ "3 · Ở chỗ khách › Dự án chặng 3: chạy thử trọn vòng ở khách giả lập": {
+  "ten": "Stage 3 project: a full pilot at a mock customer",
+  "moTa": "You have run a full FDE project, from discovery to handover, with numbers."
+ },
+ "4 · Xin việc › Làm lại với một khách thật nhỏ": {
+  "ten": "Repeat it with one small real customer",
+  "moTa": "You have a project with real users and measured results."
+ },
+ "4 · Xin việc › Viết case study có số đo": {
+  "ten": "Write a case study with numbers",
+  "moTa": "You have a one-page case study that a stranger can understand and check."
+ },
+ "4 · Xin việc › CV và hồ sơ bám theo tin tuyển": {
+  "ten": "A CV that matches the ad",
+  "moTa": "You have a one-page CV with evidence for every requirement in the ad."
+ },
+ "4 · Xin việc › Tiếng Anh cho FDE: viết, demo, họp": {
+  "ten": "English for FDEs: writing, demos, meetings",
+  "moTa": "You can demo and discuss your own project in English."
+ },
+ "4 · Xin việc › Case phân rã: trả lời một đề mơ hồ": {
+  "ten": "Decomposition case: answer a vague prompt",
+  "moTa": "You can answer an open prompt with questions, a scope and a way to measure."
+ },
+ "4 · Xin việc › Bài làm ở nhà và code trực tiếp": {
+  "ten": "Take-homes and live coding",
+  "moTa": "You can submit a tidy take-home that runs and that you can defend."
+ },
+ "4 · Xin việc › Kể chuyện STAR về khách và sự cố": {
+  "ten": "STAR stories about customers and incidents",
+  "moTa": "You have four true, short stories with numbers."
+ },
+ "4 · Xin việc › Nộp đơn: FDE và những việc lân cận": {
+  "ten": "Apply: FDE and its neighbours",
+  "moTa": "You can send 10 well-chosen applications and know what you still lack."
+ },
+ "4 · Xin việc › Kiểm tra chặng: phỏng vấn thử FDE": {
+  "ten": "Stage check: a mock FDE interview",
+  "moTa": "You know which part of an FDE interview is your weakest."
+ },
+ "4 · Xin việc › Dự án chặng 4: hồ sơ FDE nộp được": {
+  "ten": "Stage 4 project: an FDE portfolio you can send",
+  "moTa": "You have an FDE portfolio ready to send, with evidence that opens."
+ }
+}

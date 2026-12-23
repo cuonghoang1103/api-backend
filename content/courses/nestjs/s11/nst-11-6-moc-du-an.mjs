@@ -4,18 +4,18 @@
  * PostgreSQL 16.16 nst-pg, Redis 7.4 nst-redis, Vitest 4.1.12): scratchpad/nst/lab/c11/moc11 (sao từ c10/moc10, 47 test xanh trước khi sửa)
  * ⇒ ../o11db.sh; lab/c11/o/moc11-*.txt. Cuối: 52/52 xanh; CI cục bộ ba job xanh (bài 11.3). Ghép: gen.mjs rồi ghep.sh 116 nst-11-6-moc-du-an.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-10-6-moc-du-an', title: 'NestJS 10.6 — Mốc dự án 10', sub: 'Điểm xuất phát: 47 test, gateway realtime, hai bản API qua Redis adapter.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-11-5-lab', title: 'NestJS 11.5 — Lab: stack compose', sub: 'Nơi phát hiện throttler nhân đôi, nginx giữ IP cũ, keep-alive giữ tắt.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: 'NestJS 0.2 — Đề dự án lab-booking', sub: 'Yêu cầu "chạy được bằng một lệnh, CI xanh" của rubric.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-10-6-moc-du-an', title: 'NestJS 10.6 — Project milestone 10: one real-time feature in your project|||NestJS 10.6 — Mốc dự án 10', sub: 'Starting point: 47 tests, the realtime gateway, two API instances through the Redis adapter.|||Điểm xuất phát: 47 test, gateway realtime, hai bản API qua Redis adapter.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-11-5-lab', title: 'NestJS 11.5 — Lab: stack compose', sub: 'Where we found the throttler doubling, nginx keeping an old IP, and keep-alive holding up shutdown.|||Nơi phát hiện throttler nhân đôi, nginx giữ IP cũ, keep-alive giữ tắt.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: 'NestJS 0.2 — The course project: pick a topic, and the lab-booking capstone|||NestJS 0.2 — Đề dự án lab-booking', sub: 'The rubric requirement "runs with one command, CI green".|||Yêu cầu "chạy được bằng một lệnh, CI xanh" của rubric.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'GitHub Docs — Adding a workflow status badge', 'Badge CI trong README.', 'https://docs.github.com/en/actions/monitoring-and-troubleshooting-workflows/monitoring-workflows/adding-a-workflow-status-badge'),
+  nguon('📘', 'GitHub Docs — Adding a workflow status badge', 'The CI badge in the README.|||Badge CI trong README.', 'https://docs.github.com/en/actions/monitoring-and-troubleshooting-workflows/monitoring-workflows/adding-a-workflow-status-badge'),
 ].join('\n');
 const MA_THR = "// redis-throttler.storage.ts — mốc 11: bộ đếm throttler dùng CHUNG giữa mọi bản API (mặc định đếm trong RAM từng tiến trình:\n// 2 bản ⇒ mỗi IP được 2 × limit). Cửa sổ cố định: INCR + PEXPIRE NX; vượt ⇒ khoá chặn riêng sống blockDuration ms.\n// (@nest-lab/throttler-storage-redis 1.2.0 chưa nhận Nest 12 — bài 7.7 — nên tự viết; ~25 dòng)\nimport { Injectable, Module, OnApplicationShutdown } from '@nestjs/common';\nimport { ConfigService } from '@nestjs/config';\nimport type { ThrottlerStorage } from '@nestjs/throttler';\nimport { Redis } from 'ioredis';\nimport type { Env } from '../config/env.schema.js';\n\n@Injectable()\nexport class RedisThrottlerStorage implements ThrottlerStorage, OnApplicationShutdown {\n  readonly redis: Redis;\n  constructor(c: ConfigService<Env, true>) { this.redis = new Redis(c.get('REDIS_URL', { infer: true }), { maxRetriesPerRequest: 2 }); }\n\n  async increment(key: string, ttl: number, limit: number, blockDuration: number, name: string) {\n    const k = `thr:${name}:${key}`, kChan = `${k}:chan`;\n    const kq = await this.redis.multi().incr(k).pexpire(k, ttl, 'NX').pttl(k).pttl(kChan).exec();\n    const [hits, , conLai, conChan] = kq!.map(([loi, v]) => { if (loi) throw loi; return Number(v); });\n    let chanMs = conChan;\n    if (chanMs <= 0 && hits > limit) { await this.redis.set(kChan, '1', 'PX', blockDuration); chanMs = blockDuration; }\n    return { totalHits: hits, timeToExpire: Math.ceil(conLai / 1000), isBlocked: chanMs > 0, timeToBlockExpire: chanMs > 0 ? Math.ceil(chanMs / 1000) : 0 };\n  }\n  // instance này đăng ký dưới HAI token (lớp này + ThrottlerStorage của throttler) ⇒ Nest gọi hook HAI lần, song song.\n  // quit() hai lần ⇒ lần sau lỗi \"Connection is closed\" ⇒ nhớ promise, gọi bao nhiêu lần cũng chỉ quit một lần.\n  private dong?: Promise<unknown>;\n  onApplicationShutdown() { return (this.dong ??= this.redis.quit()); }\n}\n\n@Module({ providers: [RedisThrottlerStorage], exports: [RedisThrottlerStorage] })\nexport class ThrottlerStorageModule {}";
 const MA_APPM = "import { throttlers } from './auth/login-throttle.js';\nimport { RedisThrottlerStorage, ThrottlerStorageModule } from './auth/redis-throttler.storage.js';\n  // …\nimport { HealthModule } from './health/health.module.js';\n  // …\n    // mốc 11: bộ đếm chung trong Redis — nhiều bản API vẫn là MỘT giới hạn\n    ThrottlerModule.forRootAsync({\n      imports: [ThrottlerStorageModule], inject: [ConfigService, RedisThrottlerStorage],\n      useFactory: (c: ConfigService<Env, true>, storage: RedisThrottlerStorage) => ({ throttlers: throttlers(c.get('RATE_LIMIT_PER_MIN', { infer: true })), storage }),\n    }),\n  // …\n    HealthModule,                        // mốc 11: /health/live + /health/ready (terminus)";
@@ -96,7 +96,7 @@ export default {
 <li>First run: one old test red for the right reason (new env default). Final: 52/52; three deliberate breaks each caught.</li>
 <li>Found while doing it: a shutdown hook called twice for one instance registered under two tokens — make hooks idempotent.</li>
 </ul>
-${THE}
+${ve(THE, 'en')}
 ${NGUON}
 </div>
 
@@ -160,7 +160,7 @@ ${NGUON}
 <li>Lần chạy đầu: một test cũ đỏ đúng lý do (mặc định môi trường mới). Cuối: 52/52; ba lần cố tình phá đều bị bắt.</li>
 <li>Phát hiện khi làm: hook tắt bị gọi hai lần cho một instance đăng ký dưới hai token — viết hook gọi lại cũng không sao.</li>
 </ul>
-${THE}
+${ve(THE, 'vi')}
 ${NGUON}
 </div>
 `,

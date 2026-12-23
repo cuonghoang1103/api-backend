@@ -24,6 +24,7 @@
 import { prisma } from '../../../config/database.js';
 import { logger } from '../../../utils/logger.js';
 import { budgetMessage, checkBudget } from '../../llm/budget.js';
+import { batDauLuot, datCho, laAdminMien, QuaNhieuLuot, uocToken } from '../../llm/giuCho.js';
 import {
   chatCompletionsUrl,
   chatUrlOf,
@@ -248,6 +249,14 @@ export async function cvLlmComplete(opts: {
   maxRetries?: number;
   timeoutMs?: number;
 }): Promise<LLMResult> {
+  if (opts.userId == null) return goiCv(opts);
+  const nha = await batDauLuot(opts.userId, uocToken(opts.system, opts.messages, opts.maxTokens), {
+    kho: 'cv', gioiHan: tranCv() > 0, mien: laAdminMien(opts.userId),
+  }).catch((e: unknown) => { throw e instanceof QuaNhieuLuot ? new LLMError(e.message, false) : e; });
+  try { return await goiCv(opts); } finally { nha(); }
+}
+
+async function goiCv(opts: Parameters<typeof cvLlmComplete>[0]): Promise<LLMResult> {
   const congProvider = resolveProvider(opts.task); // throws (non-retryable) if PII-ineligible
   const maxRetries = opts.maxRetries ?? (Number(process.env.LLM_MAX_RETRIES) || 3);
   let lastErr: unknown;
@@ -344,13 +353,23 @@ function deterministicJitter(n: number): number {
  * remembering to set an env var. Set CV_DAILY_TOKEN_CAP=0 to disable.
  */
 const DEFAULT_DAILY_TOKEN_CAP = 300_000;
-export async function checkTokenQuota(userId: number): Promise<boolean> {
+/** Trần token/ngày của CV; 0 = không trần (đặt 0 hoặc đặt sai số). */
+function tranCv(): number {
   const raw = process.env.CV_DAILY_TOKEN_CAP;
   const cap = raw !== undefined && raw !== '' ? Number(raw) : DEFAULT_DAILY_TOKEN_CAP;
-  if (!Number.isFinite(cap) || cap <= 0) return true; // explicit 0/invalid = unlimited
-  const start = new Date(); start.setHours(0, 0, 0, 0);
-  const agg = await prisma.cvLLMCallLog.aggregate({ where: { userId, createdAt: { gte: start }, success: true }, _sum: { inputTokens: true, outputTokens: true } });
-  return (agg._sum.inputTokens ?? 0) + (agg._sum.outputTokens ?? 0) < cap;
+  return Number.isFinite(cap) && cap > 0 ? cap : 0;
+}
+export async function checkTokenQuota(userId: number): Promise<boolean> {
+  const cap = tranCv();
+  if (!cap) return true;
+  const cho = datCho(userId, Date.now(), 'cv'); // trước khi đọc sổ: các lượt gửi cùng lúc thấy nhau
+  try {
+    const start = new Date(); start.setHours(0, 0, 0, 0);
+    const agg = await prisma.cvLLMCallLog.aggregate({ where: { userId, createdAt: { gte: start }, success: true }, _sum: { inputTokens: true, outputTokens: true } });
+    if ((agg._sum.inputTokens ?? 0) + (agg._sum.outputTokens ?? 0) + cho.truoc < cap) return true;
+    cho.huy();
+    return false;
+  } catch (e) { cho.huy(); throw e; }
 }
 
 /** Admin cost dashboard data. */

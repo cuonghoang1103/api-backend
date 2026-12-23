@@ -947,7 +947,7 @@ dong   565           .unlayered  &lt;- CSS khong-layer, DUNG CHO BAN VIET
         timeLimitSeconds: 720,
         questions: [
           {
-            question: 'You run <code>grep -c "@layer" out.css</code> on a Tailwind 3.4 build. What comes back, and why?|||Bạn chạy <code>grep -c "@layer" out.css</code> trên một bản dựng Tailwind 3.4. Kết quả là gì, và vì sao?',
+            question: 'You run `grep -c "@layer" out.css` on a Tailwind 3.4 build. What comes back, and why?|||Bạn chạy `grep -c "@layer" out.css` trên một bản dựng Tailwind 3.4. Kết quả là gì, và vì sao?',
             options: [
               'Zero — Tailwind 3 uses @layer as a BUILD-TIME relocation instruction and discards it, so the output is flat CSS with no cascade layers at all|||KHÔNG — Tailwind 3 dùng @layer như một chỉ thị DI DỜI LÚC DỰNG rồi vứt nó đi, nên đầu ra là CSS PHẲNG không có cascade layer nào',
               'Three — one for each of base, components and utilities|||Ba — mỗi cái cho base, components và utilities',
@@ -969,7 +969,7 @@ dong   565           .unlayered  &lt;- CSS khong-layer, DUNG CHO BAN VIET
             points: 1,
           },
           {
-            question: 'Wrapping a rule in <code>@layer utilities</code> makes its position in your source file irrelevant. Why?|||Bọc một quy tắc trong <code>@layer utilities</code> làm vị trí của nó trong file nguồn trở nên vô nghĩa. Vì sao?',
+            question: 'Wrapping a rule in `@layer utilities` makes its position in your source file irrelevant. Why?|||Bọc một quy tắc trong `@layer utilities` làm vị trí của nó trong file nguồn trở nên vô nghĩa. Vì sao?',
             options: [
               'Because the directive RELOCATES the rule into the generated utilities block — that relocation is the entire feature in Tailwind 3|||Vì chỉ thị ấy DI DỜI quy tắc vào khối utilities được phát sinh — cú di dời ấy CHÍNH LÀ toàn bộ tính năng trong Tailwind 3',
               'Because CSS cascade layers override source order|||Vì cascade layer của CSS đè lên thứ tự nguồn',
@@ -991,7 +991,7 @@ dong   565           .unlayered  &lt;- CSS khong-layer, DUNG CHO BAN VIET
             points: 1,
           },
           {
-            question: 'Does moving a <code>0,2,0</code> descendant rule into <code>@layer components</code> let a <code>0,1,0</code> utility override it?|||Dời một quy tắc con cháu <code>0,2,0</code> vào <code>@layer components</code> có cho một tiện ích <code>0,1,0</code> đè được nó không?',
+            question: 'Does moving a `0,2,0` descendant rule into `@layer components` let a `0,1,0` utility override it?|||Dời một quy tắc con cháu `0,2,0` vào `@layer components` có cho một tiện ích `0,1,0` đè được nó không?',
             options: [
               'No — layering does NOT change specificity. The descendant rule still wins; layers only decide the outcome when specificity ties|||KHÔNG — layer KHÔNG đổi độ đặc hiệu. Quy tắc con cháu VẪN thắng; layer chỉ quyết định kết quả khi độ đặc hiệu HOÀ',
               'Yes — the components layer is emitted before utilities, so utilities win|||CÓ — layer components phát sinh trước utilities, nên tiện ích thắng',
@@ -1002,7 +1002,7 @@ dong   565           .unlayered  &lt;- CSS khong-layer, DUNG CHO BAN VIET
             points: 1,
           },
           {
-            question: 'Why does this repo need 135 hand-written <code>.rich-content</code> rules?|||Vì sao kho này cần 135 quy tắc <code>.rich-content</code> viết tay?',
+            question: 'Why does this repo need 135 hand-written `.rich-content` rules?|||Vì sao kho này cần 135 quy tắc `.rich-content` viết tay?',
             options: [
               'Preflight strips heading sizes, list markers and button appearance, and the TipTap editor emits class-less semantic HTML — so something must restore the styling that Preflight removed|||Preflight lột cỡ tiêu đề, dấu danh sách và diện mạo nút, còn trình soạn TipTap phát ra HTML ngữ nghĩa KHÔNG lớp — nên phải có thứ gì đó ĐẶT LẠI kiểu dáng mà Preflight đã gỡ',
               'Because @apply is forbidden in this codebase|||Vì @apply bị cấm trong kho mã này',
@@ -1013,10 +1013,10 @@ dong   565           .unlayered  &lt;- CSS khong-layer, DUNG CHO BAN VIET
             points: 1,
           },
           {
-            question: '<code>.text-3xl</code> sits at line 2412 and <code>.rich-content h2</code> at line 1893. Which wins on an editor heading?|||<code>.text-3xl</code> ở dòng 2412 và <code>.rich-content h2</code> ở dòng 1893. Cái nào thắng trên một tiêu đề của trình soạn?',
+            question: '`.text-3xl` sits at line 2412 and `.rich-content h2` at line 1893. Which wins on an editor heading?|||`.text-3xl` ở dòng 2412 và `.rich-content h2` ở dòng 1893. Cái nào thắng trên một tiêu đề của trình soạn?',
             options: [
-              '<code>.rich-content h2</code> — it scores 0,1,1 against 0,1,0, and specificity is compared BEFORE source order, so being emitted later does not save <code>.text-3xl</code>|||<code>.rich-content h2</code> — nó đạt 0,1,1 đối lập 0,1,0, và độ đặc hiệu được so TRƯỚC thứ tự nguồn, nên việc được phát sinh SAU không cứu được <code>.text-3xl</code>',
-              '<code>.text-3xl</code> — it comes later in the file|||<code>.text-3xl</code> — nó đứng sau trong file',
+              '`.rich-content h2` — it scores 0,1,1 against 0,1,0, and specificity is compared BEFORE source order, so being emitted later does not save `.text-3xl`|||`.rich-content h2` — nó đạt 0,1,1 đối lập 0,1,0, và độ đặc hiệu được so TRƯỚC thứ tự nguồn, nên việc được phát sinh SAU không cứu được `.text-3xl`',
+              '`.text-3xl` — it comes later in the file|||`.text-3xl` — nó đứng sau trong file',
               'Neither; they set different properties|||Không cái nào; chúng đặt hai thuộc tính khác nhau',
               'Whichever appears first in the class attribute|||Cái nào xuất hiện trước trong thuộc tính lớp',
             ],

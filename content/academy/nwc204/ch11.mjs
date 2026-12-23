@@ -49,7 +49,7 @@ const L1 = {
       `<span class="eyebrow">NWC204 · Chapter 11 · Lesson 11.1 · FLM session 35 of 60 · CLO5, CLO9 · Cisco Module 12</span>
 <h2>The address that never runs out</h2>
 <p class="lead">After this lesson you can compress and expand any IPv6 address by the two rules, name its type from the leading hextet alone, and explain why a prefix longer than /64 on a LAN quietly breaks everything.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 14520 · buổi 35 — "11. IPv6 Addressing · 11.1 IPv6 Addressing · 11.2 IPv4 Issues · 11.3 IPv6 Addressing · 11.4 IPv6 Address Types"</p>
+<p class="nhan">Source: FLM · Syllabus 14520 · session 35 — "11. IPv6 Addressing · 11.1 IPv6 Addressing · 11.2 IPv4 Issues · 11.3 IPv6 Addressing · 11.4 IPv6 Address Types"</p>
 <p><strong>Opening question.</strong> Run <code>ip -6 -br addr</code> on any Linux machine you own and you will see an address beginning <code>fe80::</code> on every single interface — including ones you have never configured, on a server whose provider gave you no IPv6 at all. Where did those addresses come from, who assigned them, and why can you not reach any of them from another machine on the Internet?</p>
 <p>By the end of this lesson all three parts have answers, and the answers are the design of IPv6 rather than an accident of Linux.</p>
 <div class="callout warn"><strong>Prerequisite.</strong> This chapter needs hexadecimal, from <strong>Chapter 4B — Number Systems</strong>. FPT schedules no session for Cisco Module 5, which is where hex is taught, so 4B exists on this site to fill that gap. Chapter 10 needed 4B for binary; this one needs it for hex.</div>
@@ -286,7 +286,7 @@ const L1 = {
     ),
 
     bi(
-      `<h3>🔍 Cách tự kiểm — on your own machine, right now</h3>
+      `<h3>🔍 Check it yourself — on your own machine, right now</h3>
 <p>Every claim in this lesson is measurable in one line. Start with your own interfaces.</p>
 <pre><code class="language-bash">ip -6 -br addr                 # Linux: every interface and its IPv6 addresses
 ifconfig | grep inet6          # macOS equivalent</code></pre>
@@ -412,7 +412,7 @@ const L2 = {
       `<span class="eyebrow">NWC204 · Chapter 11 · Lesson 11.2 · FLM session 36 of 60 · CLO5, CLO9 · Cisco Module 12</span>
 <h2>Putting IPv6 onto interfaces</h2>
 <p class="lead">After this lesson you can configure a global and a link-local address on IOS, derive an EUI-64 interface ID from a MAC and check it against a real machine, explain how a host gets its address from a Router Advertisement, and subnet a /48 without doing any arithmetic at all.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 14520 · buổi 36 — "11.5 GUA and LLA Static Configuration · 11.6 Dynamic Addressing for IPv6 GUAs · 11.7 Dynamic Addressing for IPv6 LLAs · 11.8 IPv6 Multicast Addresses · 11.9 Subnet an IPv6 Network · 11.10 Integrate AI Tools for Explaining Concepts (Self Learning)"</p>
+<p class="nhan">Source: FLM · Syllabus 14520 · session 36 — "11.5 GUA and LLA Static Configuration · 11.6 Dynamic Addressing for IPv6 GUAs · 11.7 Dynamic Addressing for IPv6 LLAs · 11.8 IPv6 Multicast Addresses · 11.9 Subnet an IPv6 Network · 11.10 Integrate AI Tools for Explaining Concepts (Self Learning)"</p>
 <p><strong>Opening question.</strong> A developer reports that their application "cannot connect to the database". <code>curl 127.0.0.1:5432</code> succeeds. <code>curl localhost:5432</code> is refused. Nothing in the application changed, nothing in the database changed, and the machine was only rebooted. What single fact explains it, and which one command proves you are right?</p>
 <div class="callout warn">⚠️ <strong>Session 36 has no constructive question.</strong> The school's table leaves it blank — one of eight blank sessions (6, 9, 15, 16, 22, 30, 36, 56). Reported as published; we add two of our own at the end and mark them ★.</div>
 <p class="note">★ marks material added by cuongthai.com beyond Cisco Module 12.</p>`,

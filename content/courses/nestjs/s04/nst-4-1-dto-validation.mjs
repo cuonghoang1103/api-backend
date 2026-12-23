@@ -5,19 +5,19 @@
  * stopAtFirstError; exceptionFactory theo trường; Zod qua @Body({ schema, pipes })), b41b/thutu.ts (thứ tự decorator với stopAtFirstError),
  * bt.ts (validator tự viết SauTruong).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'typescript', bai: 'typescript-13-1-boundary-zod', title: 'TypeScript 13.1 — Vấn đề tại biên & Zod', sub: 'Vì sao kiểu TypeScript không bảo vệ dữ liệu từ mạng; Zod từ số 0.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'api-design', bai: 'api-2-2-validation', title: 'API Design 2.2 — Kiểm dữ liệu vào ngay cửa', sub: 'Schema, object strict, 415 và 413 — nguyên tắc chung cho mọi framework.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'typescript', bai: 'typescript-13-1-boundary-zod', title: 'TypeScript 13.1 — The boundary problem & Zod|||TypeScript 13.1 — Vấn đề tại biên & Zod', sub: 'Why TypeScript types do not protect data from the network; Zod from scratch.|||Vì sao kiểu TypeScript không bảo vệ dữ liệu từ mạng; Zod từ số 0.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-2-2-validation', title: 'API Design 2.2 — Validating input at the edge: schemas, strict objects, 415 and 413|||API Design 2.2 — Kiểm dữ liệu vào ngay cửa', sub: 'Schemas, strict objects, 415 and 413: principles that hold for every framework.|||Schema, object strict, 415 và 413 — nguyên tắc chung cho mọi framework.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'NestJS Docs — Validation', 'ValidationPipe, tuỳ chọn whitelist/transform, Standard Schema.', 'https://docs.nestjs.com/techniques/validation'),
-  nguon('📘', 'class-validator (GitHub)', 'Danh sách decorator, thông báo lỗi, $value/$constraint1, validator tự viết.', 'https://github.com/typestack/class-validator'),
-  nguon('📘', 'Standard Schema', 'Giao diện chung mà Zod, Valibot, ArkType cùng cài — Nest 12 nhận thẳng.', 'https://standardschema.dev'),
+  nguon('📘', 'NestJS Docs — Validation', 'ValidationPipe, the whitelist/transform options, Standard Schema.|||ValidationPipe, tuỳ chọn whitelist/transform, Standard Schema.', 'https://docs.nestjs.com/techniques/validation'),
+  nguon('📘', 'class-validator (GitHub)', 'The decorator list, error messages, $value/$constraint1, custom validators.|||Danh sách decorator, thông báo lỗi, $value/$constraint1, validator tự viết.', 'https://github.com/typestack/class-validator'),
+  nguon('📘', 'Standard Schema', 'The common interface that Zod, Valibot and ArkType all implement; Nest 12 accepts it directly.|||Giao diện chung mà Zod, Valibot, ArkType cùng cài — Nest 12 nhận thẳng.', 'https://standardschema.dev'),
 ].join('\n');
 
 const MA_DTO = "import { IsEmail, IsEnum, IsInt, IsOptional, IsString, Length, Matches, Max, Min } from 'class-validator';\n\nexport enum Loai { hoc = 'hoc', thi = 'thi', clb = 'clb' }\n\n// DTO = class: sau khi biên dịch vẫn còn, decorator của class-validator gắn luật lên từng thuộc tính\nexport class CreateBookingDto {\n  @IsInt() @Min(1) roomId: number;\n  @Matches(/^SE\\d{6}$/, { message: 'studentId phải dạng SE + 6 chữ số, ví dụ SE170001' }) studentId: string;\n  @IsEmail({}, { message: 'email không hợp lệ' }) email: string;\n  @IsString() @Length(5, 200) purpose: string;\n  @IsInt() @Min(1) @Max(40, { message: 'phòng lab tối đa $constraint1 người, bạn ghi $value' }) attendees: number;\n  @IsEnum(Loai) loai: Loai;\n  @IsOptional() @IsString() note?: string;\n}";
@@ -120,8 +120,8 @@ export default {
 <li>With <code>stopAtFirstError</code>, put the type check closest to the property name.</li>
 <li>Nest 12 also validates with Zod (Standard Schema) through <code>@Body({ schema })</code>.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -209,8 +209,8 @@ ${NGUON}
 <li>Với <code>stopAtFirstError</code>, đặt kiểm kiểu sát tên thuộc tính nhất.</li>
 <li>Nest 12 kiểm được cả bằng Zod (Standard Schema) qua <code>@Body({ schema })</code>.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

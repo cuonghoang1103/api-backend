@@ -1046,9 +1046,9 @@ export default {
             'Three checkout strategies, measured three times each on this repository (2,515 commits, a 440 MB working tree):' + code(
               'cach                        TB      .git   ca cay  commit\n' +
               '--------------------------------------------------------\n' +
-              '--depth 1  (MAC DINH)      8,8s    131M    440M       1\n' +
-              'day du (fetch-depth: 0)   10,7s    171M    480M    2515\n' +
-              '--filter=blob:none         9,8s    135M    444M    2515',
+              '--depth 1  (MAC DINH)      8.8s    131M    440M       1\n' +
+              'day du (fetch-depth: 0)   10.7s    171M    480M    2515\n' +
+              '--filter=blob:none         9.8s    135M    444M    2515',
             ) + 'A job needs the base branch for <code>git diff origin/main...HEAD</code>. What do these numbers argue for?',
             'Ba cách checkout, mỗi cách đo ba lượt trên kho này (2.515 commit, cây làm việc 440 MB):' + code(
               'cach                        TB      .git   ca cay  commit\n' +
@@ -1163,8 +1163,8 @@ export default {
         mcq({
           prompt: B(
             'Measured on this repository\'s real lockfile — 898 packages, a <code>node_modules</code> of 667 MB across 38,909 files:' + code(
-              'npm ci, ~/.npm LANH (khong cache gi)       31.409 ms\n' +
-              'npm ci, ~/.npm AM   (= cache: npm)         18.757 ms',
+              'npm ci, ~/.npm LANH (khong cache gi)       31,409 ms\n' +
+              'npm ci, ~/.npm AM   (= cache: npm)         18,757 ms',
             ) + 'What does the one-line <code>cache: \'npm\'</code> on <code>setup-node</code> actually buy?',
             'Đo trên tệp khoá THẬT của kho này — 898 gói, một <code>node_modules</code> nặng 667 MB gồm 38.909 tệp:' + code(
               'npm ci, ~/.npm LANH (khong cache gi)       31.409 ms\n' +
@@ -1309,11 +1309,11 @@ export default {
         mcq({
           prompt: B(
             'The same byte count was packed two ways with the zip that <code>upload-artifact</code> uses. The first attempt used 5,000 identical copies and reported a 64× size ratio; the measurement was redone with partially-similar content:' + code(
-              '--- luot 2: noi dung GIONG MOT PHAN, 31,44 MB ---\n' +
+              '--- luot 2: noi dung GIONG MOT PHAN, 31.44 MB ---\n' +
               'dang          nen (zip -1)   kich thuoc     giai nen\n' +
-              '5.000 file          539 ms       7,7 MB       476 ms\n' +
-              '1 file              233 ms       6,2 MB       163 ms\n' +
-              'ti le                 2,3x        1,24x         2,9x',
+              '5,000 file          539 ms       7.7 MB       476 ms\n' +
+              '1 file              233 ms       6.2 MB       163 ms\n' +
+              'ti le                 2.3x        1.24x         2.9x',
             ) + 'What are the two lessons here?',
             'Cùng một số byte được đóng gói theo hai cách bằng đúng loại zip mà <code>upload-artifact</code> dùng. Lượt đo đầu dùng 5.000 bản chép giống hệt nhau và báo tỉ lệ kích thước 64 lần; phép đo được làm lại với nội dung giống nhau MỘT PHẦN:' + code(
               '--- luot 2: noi dung GIONG MOT PHAN, 31,44 MB ---\n' +
@@ -1543,7 +1543,7 @@ export default {
         mcq({
           prompt: B(
             'One run of this repository\'s release workflow:' + code(
-              'tong MAY-GIAY:      72 + 241 + 437 + 323 + 34 = 1.107 s\n' +
+              'tong MAY-GIAY:      72 + 241 + 437 + 323 + 34 = 1,107 s\n' +
               'thoi gian DONG HO:                              555 s\n' +
               'duong TOI HAN:      72 + 437 + 34             = 543 s\n' +
               '\n' +
@@ -1685,7 +1685,7 @@ export default {
               '135  155  140  160  144  144  100  144  141  145\n' +
               '\n' +
               'TB 141 s · trung vi 144 s · min 100 · max 160\n' +
-              'do lech 15,2 s · bien do max/min = 1,60x',
+              'do lech 15.2 s · bien do max/min = 1.60x',
             ) + 'What follows for measuring an optimisation on this workflow?',
             'Mười lần chạy liên tiếp của <code>ci-lint.yml</code> trên cùng một nhánh, không có thay đổi nào giữa chúng:' + code(
               '135  155  140  160  144  144  100  144  141  145\n' +

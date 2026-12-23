@@ -91,7 +91,7 @@ const bad = (m: string) => new BadRequestError(m, 'VALIDATION_ERROR');
 const need = <T>(v: T | undefined | null, what: string): T => { if (v === undefined || v === null) throw bad(`This action needs ${what}`); return v; };
 
 function numOf(ref: number | string, what: string): number {
-  const n = typeof ref === 'number' ? ref : Number(/(\d+)\s*$/.exec(ref)?.[1] ?? NaN);
+  const n = typeof ref === 'number' ? ref : Number(/(?<!\d)(\d+)\s*$/.exec(ref)?.[1] ?? NaN);
   if (!Number.isInteger(n) || n <= 0) throw bad(`"${String(ref)}" is not a ${what}`);
   return n;
 }

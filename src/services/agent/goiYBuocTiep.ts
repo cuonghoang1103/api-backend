@@ -114,7 +114,7 @@ export class LocLuongGoiY {
         if (nl >= 0) { const tam = this.dong + truoc.slice(0, nl + 1); let d = ''; for (const c of tam) { if (c === '\n') { if (RAO.test(d)) raoTai = !raoTai; d = ''; } else d += c; } }
         const laKhoi = !raoTai && (/^\s*$/.test(dongHienTai) || sau === '\n' || sau === '\r' || sau === undefined);
         if (laKhoi) {
-          ra += this.nha(truoc.replace(/\s+$/, ''));
+          ra += this.nha(truoc.replace(/(?<!\s)\s+$/, ''));
           this.dong = '';
           this.giu = this.giu.slice(i + THE_MO.length);
           this.trongKhoi = true;
@@ -159,5 +159,5 @@ export function tachGoiY(text: string): { chu: string; goiY: string[] } {
   const l = new LocLuongGoiY();
   const chu = l.day(text) + l.xong();
   if (!l.coKhoi) return { chu: text, goiY: [] };
-  return { chu: chu.replace(/\s+$/, ''), goiY: l.goiY };
+  return { chu: chu.replace(/(?<!\s)\s+$/, ''), goiY: l.goiY };
 }

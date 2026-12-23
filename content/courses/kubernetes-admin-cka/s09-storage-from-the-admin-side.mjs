@@ -523,7 +523,7 @@ TRƯỢT  bước 2 (apply Pod): PVC chuyển Bound chỉ SAU khi Pod tồn tạ
 </a>
 <a class="link-card" href="https://kubernetes-csi.github.io/docs/" target="_blank" rel="noopener">
   <span class="lc-ico">🔌</span>
-  <span class="lc-body"><span class="lc-title">Kubernetes CSI documentation</span><span class="lc-sub">Driver architecture, sidecars and the spec's RPC list — the base of section 4.</span></span>
+  <span class="lc-body"><span class="lc-title">Kubernetes CSI documentation</span><span class="lc-sub">Driver architecture, sidecars and the spec's RPC list — background for section 4.</span></span>
 </a>
 <a class="link-card" href="https://kubernetes.io/docs/concepts/storage/persistent-volumes/" target="_blank" rel="noopener">
   <span class="lc-ico">💾</span>

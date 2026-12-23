@@ -2,7 +2,7 @@
  * 1.1 — Vòng lặp gỡ lỗi (soạn 22/11/2026). Output chạy THẬT /tmp/dbg-lab/ch1/1-1 (Node v26.8.1, node:test).
  * Không trùng web-foundations 10.2 (vòng lặp nhập môn) — ở đây đi đủ 6 bước có nhật ký + test chặn tái phát.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const MA = `<pre><code class="language-js">// Order total with a discount code (0.1 = 10%)
 function tongDon(gioHang, giamGia) {
@@ -79,9 +79,9 @@ const NHAT_KY = `<pre><code class="language-markdown">## Lỗi: đơn nhiều m�
 - Sửa + test: đưa phép giảm ra sau vòng lặp; gio-hang.test.js đỏ trước, xanh sau</code></pre>`;
 
 const NGUON = [
-  nguon('📘', 'Google SRE Book — Effective Troubleshooting', 'Cùng vòng lặp, ở quy mô hệ thống: report → triage → examine → diagnose → test/treat.', 'https://sre.google/sre-book/effective-troubleshooting/'),
-  nguon('🟢', 'Node.js — Test runner (node:test)', 'Bộ chạy test có sẵn trong Node, không cần cài gì.', 'https://nodejs.org/api/test.html'),
-  lienKet({ khoa: 'web-foundations', bai: 'wf-10-2-reading-errors-debugging', title: 'Web Foundations 10.2 — vòng lặp gỡ lỗi nhập môn', sub: 'Bản giới thiệu ngắn của vòng lặp; bài này là bản đầy đủ có nhật ký và test.', cta: 'Mở bài →' }),
+  nguon('📘', 'Google SRE Book — Effective Troubleshooting', 'The same loop at system scale: report → triage → examine → diagnose → test/treat.|||Cùng vòng lặp, ở quy mô hệ thống: report → triage → examine → diagnose → test/treat.', 'https://sre.google/sre-book/effective-troubleshooting/'),
+  nguon('🟢', 'Node.js — Test runner (node:test)', 'The test runner built into Node, nothing to install.|||Bộ chạy test có sẵn trong Node, không cần cài gì.', 'https://nodejs.org/api/test.html'),
+  lienKet({ khoa: 'web-foundations', bai: 'wf-10-2-reading-errors-debugging', title: 'Web Foundations 10.2 — Reading errors & the debugging loop|||Web Foundations 10.2 — vòng lặp gỡ lỗi nhập môn', sub: 'A short introduction to the loop; this lesson is the full version with a journal and a test.|||Bản giới thiệu ngắn của vòng lặp; bài này là bản đầy đủ có nhật ký và test.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -167,7 +167,7 @@ ${NHAT_KY}
 <li>Write the test before the fix and check it fails for the predicted reason.</li>
 <li>A root-cause fix can be explained in one sentence and removes that cause; keep the test forever.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 1 · Bài 1.1</span>
@@ -245,7 +245,7 @@ ${NHAT_KY}
 <li>Viết test trước khi sửa và kiểm nó đỏ đúng lý do đã đoán.</li>
 <li>Bản sửa gốc giải thích được bằng một câu và gỡ đúng nguyên nhân đó; test giữ mãi.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

@@ -58,7 +58,7 @@ export const b1l2 = [
        <li><span class="nhan">Defect</span> (not cooperate) — maximise <strong>your individual</strong> reward.</li>
      </ul>
      <p>Your choice and the other player's produce one of three outcomes: both cooperate (good for both), one defects (great for the defector, bad for the other), both defect (bad for both).</p>
-     <p class="pitfall co-tieu-de"><strong>Cốt lõi:</strong> defecting is the better move whatever the other person does — and if both reason that way, both end up worse off than if both had cooperated. That is the dilemma, and it is a structural fact, not a character flaw.</p>`,
+     <p class="pitfall co-tieu-de"><strong>The core idea:</strong> defecting is the better move whatever the other person does — and if both reason that way, both end up worse off than if both had cooperated. That is the dilemma, and it is a structural fact, not a character flaw.</p>`,
     `<p class="y-chinh">🎯 Lựa chọn, nêu đúng như trên slide.</p>
      <ul>
        <li><span class="nhan">Hợp tác</span> — tối đa hoá phần thưởng <strong>chung</strong>.</li>
@@ -90,7 +90,7 @@ export const b1l2 = [
        <li><span class="nhan">Individualistic orientation</span> — less concerned about others' outcomes (not hostile — simply indifferent).</li>
        <li><span class="nhan">Competitive orientation</span> — seeks to <em>undermine</em> others in order to get ahead.</li>
      </ol>
-     <p class="pitfall co-tieu-de"><strong>Bẫy thi:</strong> individualistic ≠ competitive. The individualist ignores your result; the competitor wants your result to be worse. Mixing these two is the most common error on this topic.</p>`,
+     <p class="pitfall co-tieu-de"><strong>Exam trap:</strong> individualistic ≠ competitive. The individualist ignores your result; the competitor wants your result to be worse. Mixing these two is the most common error on this topic.</p>`,
     `<p class="y-chinh">🎯 Con người khác nhau ở chỗ cân kết quả của mình với kết quả của người khác ra sao. Môn học gọi tên ba kiểu.</p>
      <ol>
        <li><span class="nhan">Định hướng hợp tác</span> — muốn kết quả tốt cho <em>tất cả</em>.</li>
@@ -168,7 +168,7 @@ export const b1l2 = [
      </ol>`),
 
   books([
-    ['piercy', 'chương về cooperation & social dilemmas', 'chương về hợp tác và thế lưỡng nan xã hội'],
+    ['piercy', 'the chapter on cooperation &amp; social dilemmas', 'chương về hợp tác và thế lưỡng nan xã hội'],
     ['wig', 'Chapter 2 — group membership and cohesion', 'Chương 2 — tư cách thành viên và sự gắn kết nhóm'],
   ]),
 

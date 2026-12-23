@@ -1,0 +1,19 @@
+{
+"00bbd0185de971f1": "Serve predictions fast and reliably, and swap models without disrupting users.",
+"03cea30749bd9296": "Turn a notebook into a pipeline that can re-run every week.",
+"0ac5bec035f7985e": "See the big picture before building each piece.",
+"0b553ff54c60bfe9": "An approved model is a versioned, signed, documented artifact.",
+"1363e2365733d744": "Every production model must answer: which data, which code, which config.",
+"308cd1ccabfb37a0": "Build vs. rent, and how to keep GPU bills from costing you sleep.",
+"33856b27c19d84de": "Self-hosting large language models: memory, batching, measurement, and cost.",
+"5a359198258d2c98": "A course for people who have trained a model (Machine Learning / Deep Learning) and called an LLM in an application (LLM Apps) and now need to operate them for real. It opens with the \"hidden technical debt in ML systems\" (Google, NeurIPS 2015) and named incidents: Zillow Offers 2021, the Air Canada chatbot 2024, Microsoft Tay 2016. Contents: the MLOps lifecycle and maturity levels; reproducibility (DVC, MLflow tracking, Hydra, Docker); feature stores and training pipelines; registries, model formats (ONNX, safetensors) and model supply chain safety; serving classical models (FastAPI, BentoML, KServe, Triton; canary/shadow); serving LLMs (vLLM, PagedAttention, continuous batching, KV cache, AWQ/GPTQ/FP8 quantization, the LiteLLM gateway, fallback, cache); fine-tuning pipelines (data cleaning, LoRA/QLoRA, DPO, multi-LoRA serving); drift monitoring (PSI, KS, Evidently); LLMOps (tracing with Langfuse/OpenTelemetry GenAI, online evals, prompt version management, cost per feature); governance & compliance (OWASP Top 10 for LLM, EU AI Act, NIST AI RMF, model cards); ML platforms and GPU FinOps. The capstone project puts LabFlow AI's assistant and anomaly detection model into production.",
+"6821c63cb3cee57b": "An AI assistant and a sensor anomaly detection model, complete with pipelines, a registry, monitoring, and runbooks.",
+"6a54c53f804542dc": "What the law and users require when AI runs in production.",
+"6f6e2317c94dfa55": "Prepare for MLOps / ML platform / AI engineer roles.",
+"752d0d86b2f56beb": "Operating LLM apps when answers don't have a clear right or wrong.",
+"87b31928bcdc0597": "Turn fine-tuning from a one-off manual run into a repeatable process.",
+"a478f0527f9b1c25": "Models don't throw errors as they degrade — you have to measure.",
+"a9b84de679b30ff9": "Solid Python, you have trained a model (the Machine Learning course /courses/machine-learning and the Deep Learning course /courses/deep-learning), and you have called an LLM in an application (LLM Apps /courses/llm-apps). Docker (/courses/docker) is required; Kubernetes (/courses/kubernetes) and Observability (/courses/observability-monitoring) should be taken before Chapters 5, 8 and 9. Knowing RAG (/courses/rag-vector-search) and AI Agents (/courses/ai-agents) is an advantage. An NVIDIA GPU (a home machine) helps with the LLM labs; without one, use an hourly rented GPU or a small model on CPU.",
+"eb284499582225a1": "What MLOps/LLMOps are, real incidents, and setting up the lab.",
+"efe2d17b74182407": "Make every training run reproducible and traceable; set up MLflow tracking + registry; package and serve a model with FastAPI/BentoML/KServe with canary and rollback; self-host an LLM with vLLM, measure TTFT/TPOT/throughput and choose a GPU; put an LLM gateway with fallback and cache in place; build a LoRA fine-tuning pipeline from data through evaluation to serving; monitor data drift and model quality when there are no labels; trace and evaluate LLMs in production and regression-test prompts in CI; apply the OWASP LLM Top 10 and write a model card; estimate and cut GPU cost; answer ML system design questions in interviews."
+}

@@ -3,17 +3,17 @@
  * Output + mã chạy THẬT: _out-2-5.mjs (Express 4.22.2 mặc định lộ stack khi NODE_ENV khác production; script lam-sach.sh che bí mật).
  * Token trong log mẫu là giả rõ ràng (FAKE-TOKEN-0000, FAKE.JWT.TOKEN) để gitleaks sạch.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { P } from './_out-2-5.mjs';
 
 const O = (k) => `<div class="out">${P[k]}</div>`;
 const C = (k, lang) => `<pre><code class="language-${lang}">${P[k]}</code></pre>`;
 
 const NGUON = [
-  nguon('🛡️', 'OWASP — Error Handling Cheat Sheet', 'Không trả chi tiết lỗi cho client; ghi chi tiết ở server, trả mã tham chiếu.', 'https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html'),
-  nguon('🚂', 'Express — Production best practices: security', 'Đặt NODE_ENV=production, tắt X-Powered-By, xử lý lỗi đúng cách.', 'https://expressjs.com/en/advanced/best-practice-security.html'),
-  nguon('🐙', 'GitHub Docs — Searching issues and pull requests', 'Cú pháp is:issue, repo:, in:title để tìm đúng lỗi trong kho của thư viện.', 'https://docs.github.com/en/search-github/searching-on-github/searching-issues-and-pull-requests'),
-  lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-10-8-log-cau-truc', title: 'Log từ A đến Z — Log có cấu trúc', sub: 'Ghi log sao cho dễ tìm và không chứa bí mật ngay từ đầu.', cta: 'Mở bài →' }),
+  nguon('🛡️', 'OWASP — Error Handling Cheat Sheet', 'Do not return error details to the client; log them on the server and return a reference id.|||Không trả chi tiết lỗi cho client; ghi chi tiết ở server, trả mã tham chiếu.', 'https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html'),
+  nguon('🚂', 'Express — Production best practices: security', 'Set NODE_ENV=production, turn off X-Powered-By, handle errors properly.|||Đặt NODE_ENV=production, tắt X-Powered-By, xử lý lỗi đúng cách.', 'https://expressjs.com/en/advanced/best-practice-security.html'),
+  nguon('🐙', 'GitHub Docs — Searching issues and pull requests', 'The is:issue, repo:, in:title syntax for finding the right issue in a library\'s repository.|||Cú pháp is:issue, repo:, in:title để tìm đúng lỗi trong kho của thư viện.', 'https://docs.github.com/en/search-github/searching-on-github/searching-issues-and-pull-requests'),
+  lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-10-8-log-cau-truc', title: 'Log from A to Z — Structured logs|||Log từ A đến Z — Log có cấu trúc', sub: 'Writing logs that are easy to search and free of secrets from the start.|||Ghi log sao cho dễ tìm và không chứa bí mật ngay từ đầu.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -64,7 +64,7 @@ ${C('LO', 'js')}
 ${O('E1')}
 <p>A stranger sending one request now knows your framework, the absolute folder layout on the server, that you use Express 4 (<code>lib/router/layer.js</code>) and the line of your code that crashed — useful for finding known vulnerabilities or guessing other files. This happens because Express's built-in error handler prints the stack whenever <code>NODE_ENV</code> is not <code>production</code>. The same app started with <code>NODE_ENV=production</code>:</p>
 ${O('E2')}
-<p>Only <code>Internal Server Error</code>. Notice one remaining leak: <code>X-Powered-By: Express</code> still announces the framework — <code>app.disable('x-powered-by')</code> removes it. <strong>How to defend:</strong> always set <code>NODE_ENV=production</code> in production; have your own error handler that logs the details on the server and returns a generic message plus a reference id (as in lesson 2.3); in Spring Boot keep <code>server.error.include-stacktrace</code> at its default <code>never</code>; never forward <code>err.message</code> from the database to the client.</p>
+<p>Only <code>Internal Server Error</code>. Notice one remaining leak: <code>X-Powered-By: Express</code> still announces the framework — <code>app.disable('x-powered-by')</code> removes it. <strong>How to defend:</strong> always set <code>NODE_ENV=production</code> in production; have your own error handler that logs the details on the server and returns a generic message plus a reference id (as in lesson 2.3); in Spring Boot 4 keep <code>spring.web.error.include-stacktrace</code> (Boot 3: <code>server.error.include-stacktrace</code>) at its default <code>never</code>; never forward <code>err.message</code> from the database to the client.</p>
 <p>The second leak is you: pasting an uncleaned log into a public forum or a public AI tool can publish tokens, customer emails and internal hostnames. Run the cleaning script first, and follow your company's rules about which AI tools are allowed.</p>
 
 <h3>🧪 Practice (15 min)</h3>
@@ -96,7 +96,7 @@ ${O('E2')}
 <li>Express 4 shows stack traces to anyone unless <code>NODE_ENV=production</code>; return a generic message + reference id.</li>
 <li>Clean logs before pasting them anywhere outside your team.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Bài 2.5</span>
@@ -139,7 +139,7 @@ ${C('LO', 'js')}
 ${O('E1')}
 <p>Một người lạ gửi đúng một request giờ đã biết framework của bạn, cấu trúc thư mục tuyệt đối trên server, rằng bạn dùng Express 4 (<code>lib/router/layer.js</code>) và dòng code nào của bạn bị sập — đủ để đi tìm lỗ hổng đã biết hoặc đoán các tệp khác. Chuyện này xảy ra vì error handler có sẵn của Express in stack bất cứ khi nào <code>NODE_ENV</code> không phải <code>production</code>. Cùng ứng dụng đó chạy với <code>NODE_ENV=production</code>:</p>
 ${O('E2')}
-<p>Chỉ còn <code>Internal Server Error</code>. Để ý vẫn còn một chỗ lộ: <code>X-Powered-By: Express</code> vẫn khai tên framework — <code>app.disable('x-powered-by')</code> gỡ nó đi. <strong>Cách phòng:</strong> luôn đặt <code>NODE_ENV=production</code> trên production; có error handler riêng ghi chi tiết ở server và trả về thông điệp chung kèm mã tham chiếu (như bài 2.3); với Spring Boot, giữ <code>server.error.include-stacktrace</code> ở mặc định <code>never</code>; không bao giờ chuyển nguyên <code>err.message</code> của CSDL về cho client.</p>
+<p>Chỉ còn <code>Internal Server Error</code>. Để ý vẫn còn một chỗ lộ: <code>X-Powered-By: Express</code> vẫn khai tên framework — <code>app.disable('x-powered-by')</code> gỡ nó đi. <strong>Cách phòng:</strong> luôn đặt <code>NODE_ENV=production</code> trên production; có error handler riêng ghi chi tiết ở server và trả về thông điệp chung kèm mã tham chiếu (như bài 2.3); với Spring Boot 4, giữ <code>spring.web.error.include-stacktrace</code> (Boot 3: <code>server.error.include-stacktrace</code>) ở mặc định <code>never</code>; không bao giờ chuyển nguyên <code>err.message</code> của CSDL về cho client.</p>
 <p>Chỗ lộ thứ hai là chính bạn: dán một đoạn log chưa làm sạch lên diễn đàn công khai hay công cụ AI công cộng có thể công bố token, email khách hàng và tên máy nội bộ. Chạy script làm sạch trước, và theo quy định của công ty về công cụ AI nào được dùng.</p>
 
 <h3>🧪 Thực hành (15 phút)</h3>
@@ -171,7 +171,7 @@ ${O('E2')}
 <li>Express 4 cho mọi người xem stack trace trừ khi <code>NODE_ENV=production</code>; trả thông điệp chung + mã tham chiếu.</li>
 <li>Làm sạch log trước khi dán ra bất cứ đâu ngoài nhóm.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

@@ -1,0 +1,14 @@
+{
+"04327d089c6c241f": "Final exam review in the exact format of the papers: a map of the 60-question TE, how to approach the 120-minute PE, and mock papers with solutions.",
+"42266fcceeb860b8": "Combining HTML + CSS + JS + responsive design into one complete site, the wrap-up project.",
+"45f0536cbad56892": "Tags, semantic elements and the DOM, the skeleton of every web page.",
+"5f941a368a2c0964": "FE = (TE + PE)/2. TE 50%: 60 multiple-choice questions in 60 minutes; PE 50%: 01 practical task in 120 minutes. This section has the outline and sample questions; real papers will be added once the exam room page is ready.",
+"76cabca3a21be531": "Variables, events and DOM manipulation: making a page respond to the user.",
+"857b9b68cff591a0": "Media queries, mobile-first and the viewport: one page, every screen.",
+"94243483ee3f0022": "Using an existing framework (MOOC 4 M3, session 9, core content of the curriculum), plus modern CSS and performance. Accessibility and putting a site online are in lesson 1.4 (MOOC 1 M3, session 3).",
+"99e762e55fa4b204": "Prerequisite: none. You need a modern browser (Chrome/Firefox/Edge), a code editor (VS Code recommended), an Internet connection, and a Coursera account for the required MOOCs.",
+"a436c7b11e335b8f": "HTML5: page structure, semantic elements, the DOM; CSS3: selectors, the box model, color/fonts, Flexbox and Grid layout; JavaScript: variables, events, DOM manipulation, adding interactivity; responsive design: media queries, mobile-first, the viewport; and building a complete responsive website as the capstone.",
+"b30b6188ff9907f7": "Read this first: what the subject is, how grading works (MOOC + exam), and how to study through Coursera.",
+"bd7f7a60dd590e73": "Selectors, the box model, color/fonts, and modern layout with Flexbox and Grid.",
+"d8dd84849b5ef440": "An introductory course on front-end web design and programming: HTML5 (page structure), CSS3 (styling, layout), JavaScript (adding interactivity, DOM manipulation) and responsive design (pages that display well on every device). The course is based on the University of Michigan MOOC series \"Web Design for Everybody\" on Coursera; the grade consists of completing the MOOCs plus a theory exam and a practical exam. Prerequisite: none."
+}

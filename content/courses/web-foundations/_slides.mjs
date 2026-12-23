@@ -14,6 +14,7 @@
  * .chu-thich) và cặp .ml-en / .ml-vi của khoá — không phải sửa frontend.
  */
 import { GIANG } from './_giang/index.mjs';
+import { altCuaChuThich, dongChuThich } from '../_chung/chu-thich-slide.mjs';
 
 export const CDN = 'https://media.cuongthai.com/images/academy/WF/v1';
 
@@ -38,7 +39,7 @@ export const DECKS = {
 };
 
 const pad = (n) => String(n).padStart(3, '0');
-const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&(?!(?:[a-z][a-z0-9]*|#x?[0-9a-f]+);)/gi, '&amp;').replace(/"/g, '&quot;');
 
 export const img = (deck, n) => `${CDN}/${deck}/${pad(n)}.webp`;
 
@@ -54,8 +55,8 @@ export function slide(deck, n, caption) {
   const d = DECKS[deck];
   if (!d) throw new Error(`deck lạ: ${deck}`);
   if (n < 1 || n > d.total) throw new Error(`${deck} có ${d.total} slide, nhận ${n}`);
-  return `<div class="anh-slide"><img src="${img(deck, n)}" alt="${attr(`${d.code} slide ${n}: ${caption}`)}" loading="lazy" width="${d.w}" height="${d.h}" />` +
-    `<p class="chu-thich">📑 slide ${n}/${d.total} — ${caption}</p></div>`;
+  return `<div class="anh-slide"><img src="${img(deck, n)}" alt="${attr(`${d.code} slide ${n}: ${altCuaChuThich(caption, `${deck} ${n}`)}`)}" loading="lazy" width="${d.w}" height="${d.h}" />` +
+    `${dongChuThich(`📑 slide ${n}/${d.total} — `, caption, `${deck} ${n}`)}</div>`;
 }
 
 /** Cả bộ: rows = [[n, caption], …] */

@@ -63,13 +63,6 @@ export function chonNguonPhuDe<R extends { videoUrl: string }, Y>(
   return youtube ? { loai: 'youtube', du: youtube } : null;
 }
 
-/** Khoá cache chip theo track: câu "Tóm tắt video" của video YouTube và của
- *  video tiếng Việt là hai câu trả lời KHÁC NHAU cho cùng một bài. */
-export function khoaCacheTheoTrack(cacheKey: string, track: TrackVideo | undefined, phongVideo?: boolean): string {
-  if (!phongVideo || !laTrackRieng(track)) return cacheKey;
-  return `${cacheKey}@${track.toLowerCase()}`;
-}
-
 export const moc = (g: number): string =>
   `${Math.floor(g / 60)}:${String(Math.floor(g % 60)).padStart(2, '0')}`;
 

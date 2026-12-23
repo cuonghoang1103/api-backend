@@ -35,17 +35,17 @@ export default {
 <p>Slide 3–8 thuộc Bài 4.1, 9–14 thuộc 4.2, 15–19 thuộc 4.3, 20–24 thuộc 4.4 và 25–28 thuộc 4.5. Ba slide cuối là những sai lầm hay gặp của chương, bảng tra nhanh và một buổi thực hành 45 phút. Mọi log mới trên slide là THẬT: ghi ngày 24/09/2026 trên runner <code>ubuntu-24.04</code> và <code>macos-15</code> của GitHub (runner 2.337.0), trong kho sân tập công khai <a href="https://github.com/cuonghoang1103/ga-san-tap" target="_blank" rel="noopener">cuonghoang1103/ga-san-tap</a>, nhánh <code>ch04-action</code>, cộng actionlint 1.7.12 chạy trong container và API của GitHub cho thẻ và advisory. Hai slide đính chính bản cũ của chương: action KHÔNG thấy <code>GITHUB_TOKEN</code> trong môi trường, và khoá cache của <code>setup-node</code> TÁI LẬP ĐƯỢC — con số trên máy bạn có thể khác, quy luật thì không.</p>
 </div>
 ${gallery('ga-04', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Một dòng uses: đi qua 5 chặng'], [4, 'Log Set up job: tải về đâu, thành SHA nào'], [5, 'Ba loại action'],
-  [6, 'Cây quyền của một action'], [7, 'with: thành INPUT_*, gõ sai chỉ bị cảnh báo'], [8, 'pre → main → post, dọn ngược'],
-  [9, 'api-backend: 21/21 ghim thẻ major'], [10, '@v4: 15 bản dưới một chữ'], [11, 'tj-actions 03/2025'],
-  [12, 'Bốn cách ghim'], [13, 'SHA ngắn bị từ chối'], [14, 'Dependabot cho github-actions'],
-  [15, 'checkout mặc định: 1 commit, 0 thẻ'], [16, 'Các chặng của một lần checkout'], [17, 'Khoá của checkout: v4 và v6+'],
-  [18, 'Bước sau đọc được khoá — push 403'], [19, 'Tuỳ chọn của checkout'],
-  [20, 'setup-node: có sẵn 1 giây, tải 4–5 giây'], [21, 'Khoá cache = hashFiles(lockfile)'], [22, 'Tái lập khoá cũ: Windows khác vì CRLF'],
-  [23, 'Trượt → lưu, trúng → bỏ qua, npm ci vẫn chạy'], [24, 'Họ setup-*'],
-  [25, 'Bốn cách thôi chép'], [26, 'Composite action trong repo'], [27, 'Action cục bộ chỉ có sau checkout'], [28, 'Chín bản chép trôi thành hai'],
-  [29, 'Sai lầm hay gặp'], [30, 'Bảng tra nhanh'], [31, 'Thực hành chương 4'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['One uses: line goes through five stages before it runs', 'Một dòng uses: đi qua 5 chặng']], [4, ['The Set up job log: where the action was downloaded, and which SHA it became', 'Log Set up job: tải về đâu, thành SHA nào']], [5, ['Three kinds of action: JS runs everywhere, Docker only on Linux, composite is just steps', 'Ba loại action']],
+  [6, ['The permission tree: an action reaches exactly what the job reaches', 'Cây quyền của một action']], [7, ['with: becomes INPUT_*; a misspelled input earns only a yellow warning', 'with: thành INPUT_*, gõ sai chỉ bị cảnh báo']], [8, ['pre → main → post: set up forwards, tear down in reverse', 'pre → main → post, dọn ngược']],
+  [9, ['api-backend: 21 uses, 21 on major tags, 0 on SHAs', 'api-backend: 21/21 ghim thẻ major']], [10, ['@v4 is a pointer: 15 different releases under one word', '@v4: 15 bản dưới một chữ']], [11, ['tj-actions 03/2025: moving tags was enough — over 23,000 repositories impacted', 'tj-actions 03/2025']],
+  [12, ['Four ways to pin: who decides when your CI changes?', 'Bốn cách ghim']], [13, ['A SHA must be all 40 characters — a short SHA is rejected at Set up job', 'SHA ngắn bị từ chối']], [14, ['SHA pins only last with Dependabot updating them', 'Dependabot cho github-actions']],
+  [15, ['Default checkout: 1 commit, 0 tags — history must be requested', 'checkout mặc định: 1 commit, 0 thẻ']], [16, ['The stages of one checkout, read from the log', 'Các chặng của một lần checkout']], [17, ['The checkout credential: v4 writes it into .git/config, v6+ into a separate file', 'Khoá của checkout: v4 và v6+']],
+  [18, ['A later step can read the credential — permissions: is its ceiling', 'Bước sau đọc được khoá — push 403']], [19, ['Checkout options worth knowing by heart', 'Tuỳ chọn của checkout']],
+  [20, ['setup-node: a preinstalled version takes 1 second, a downloaded one 4–5', 'setup-node: có sẵn 1 giây, tải 4–5 giây']], [21, ['The setup-node cache key = hashFiles(lockfile) — computable', 'Khoá cache = hashFiles(lockfile)']], [22, ['Reproducing the old api-backend key: Windows differs because of CRLF', 'Tái lập khoá cũ: Windows khác vì CRLF']],
+  [23, ['A miss saves in Post, a hit skips saving — and npm ci STILL runs', 'Trượt → lưu, trúng → bỏ qua, npm ci vẫn chạy']], [24, ['The setup-* family: version → tool cache → dependency cache', 'Họ setup-*']],
+  [25, ['Four ways to stop copying, four sizes', 'Bốn cách thôi chép']], [26, ['A composite action in the same repository: input in, output out', 'Composite action trong repo']], [27, ['A local action only exists AFTER checkout', 'Action cục bộ chỉ có sau checkout']], [28, ['Nine copies of one SSH block have drifted into two versions', 'Chín bản chép trôi thành hai']],
+  [29, ['Common mistakes', 'Sai lầm hay gặp']], [30, ['Quick reference', 'Bảng tra nhanh']], [31, ['Chapter 4 practice', 'Thực hành chương 4']],
 ])}
 `,
     },

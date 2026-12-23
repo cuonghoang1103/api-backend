@@ -7,22 +7,22 @@
  * Không trùng: nodejs (Express/REST nền), typescript 14.4 (decorator), SDN302 8.1 (Nest nhập môn) — chỉ dẫn link.
  */
 import G08 from '../giang/nst-00-8.mjs';
-import { nguon, lienKet, lienKetAcademy } from '../_chung.mjs';
+import { nguon, lienKet, lienKetAcademy, ve } from '../_chung.mjs';
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-0-0-start-here-1', title: 'Node.js — Bắt đầu tại đây', sub: 'Chưa viết API Express nào? Học khoá Node.js chương 1–8 trước: Nest chạy trên chính Express đó.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-1-tu-http-toi-express', title: 'Node.js 5.1 — Từ http thuần tới Express', sub: 'Route, middleware, xử lý lỗi bằng Express — phần nền mà Nest đóng khung lại.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'typescript', bai: 'typescript-14-4-decorators', title: 'TypeScript 14.4 — Decorator', sub: 'Cú pháp @ mà Nest dùng ở mọi tệp. Chương 1 khoá này đào thêm phần metadata.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'spring-boot', bai: 'sb-0-8-bat-dau-tai-day', title: 'Spring Boot — Bắt đầu tại đây', sub: 'Học cả hai? Chương 2 khoá này có bảng dịch Nest ↔ Spring IoC từng khái niệm.', cta: 'Mở bài →' }),
-  lienKetAcademy({ mon: 'server-side-development-nodejs-express-mongodb', bai: 'sdn302-8-1-nestjs-hono', title: 'SDN302 — Chuyên sâu 8.1: NestJS, Hono đo thật', sub: 'Môn SDN302 ở trường giới thiệu Nest trong một buổi (CLO2). Khoá này là bản đầy đủ để đi làm.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-0-0-start-here-1', title: 'Node.js — Start here|||Node.js — Bắt đầu tại đây', sub: 'Never written an Express API? Take Node.js chapters 1–8 first: Nest runs on that same Express.|||Chưa viết API Express nào? Học khoá Node.js chương 1–8 trước: Nest chạy trên chính Express đó.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-1-tu-http-toi-express', title: 'Node.js 5.1 — From raw http to Express|||Node.js 5.1 — Từ http thuần tới Express', sub: 'Routes, middleware and error handling in Express: the base that Nest puts a frame around.|||Route, middleware, xử lý lỗi bằng Express — phần nền mà Nest đóng khung lại.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'typescript', bai: 'typescript-14-4-decorators', title: 'TypeScript 14.4 — Decorator', sub: 'The @ syntax Nest uses in every file. Chapter 1 of this course adds the metadata side.|||Cú pháp @ mà Nest dùng ở mọi tệp. Chương 1 khoá này đào thêm phần metadata.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'spring-boot', bai: 'sb-0-8-bat-dau-tai-day', title: 'Spring Boot — Start here|||Spring Boot — Bắt đầu tại đây', sub: 'Learning both? Chapter 2 of this course has a Nest ↔ Spring IoC translation table, concept by concept.|||Học cả hai? Chương 2 khoá này có bảng dịch Nest ↔ Spring IoC từng khái niệm.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKetAcademy({ mon: 'server-side-development-nodejs-express-mongodb', bai: 'sdn302-8-1-nestjs-hono', title: 'SDN302 — In depth 8.1: NestJS and Hono, really measured|||SDN302 — Chuyên sâu 8.1: NestJS, Hono đo thật', sub: 'SDN302 at the university introduces Nest in one session (CLO2). This course is the full version for work.|||Môn SDN302 ở trường giới thiệu Nest trong một buổi (CLO2). Khoá này là bản đầy đủ để đi làm.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'NestJS Docs — Introduction & Philosophy', '"The architecture is heavily inspired by Angular." — vì sao Nest ra đời.', 'https://docs.nestjs.com/'),
-  nguon('🏢', 'nestjs.com — "Trusted by thousands of leading companies"', 'Dải logo trên trang chủ: IBM, Adidas, Sanofi, Mercedes, BMW, Capgemini, GitLab, Decathlon, Roche, Société Générale.', 'https://nestjs.com/'),
-  nguon('🏷️', 'NestJS v12.0.0 release notes (27/08/2026)', 'ESM, Standard Schema, CLI mới, Vitest mặc định cho dự án ESM, yêu cầu Node 20.19+/22.12+.', 'https://github.com/nestjs/nest/releases/tag/v12.0.0'),
-  nguon('⭐', 'GitHub — nestjs/nest', 'Mã nguồn MIT, kho tạo 02/2017.', 'https://github.com/nestjs/nest'),
-  nguon('📦', 'npm — @nestjs/core', 'Lượt tải hằng tuần và lịch sử phiên bản.', 'https://www.npmjs.com/package/@nestjs/core'),
+  nguon('📘', 'NestJS Docs — Introduction & Philosophy', '"The architecture is heavily inspired by Angular." — why Nest was created.|||"The architecture is heavily inspired by Angular." — vì sao Nest ra đời.', 'https://docs.nestjs.com/'),
+  nguon('🏢', 'nestjs.com — "Trusted by thousands of leading companies"', 'The logo strip on the home page: IBM, Adidas, Sanofi, Mercedes, BMW, Capgemini, GitLab, Decathlon, Roche, Société Générale.|||Dải logo trên trang chủ: IBM, Adidas, Sanofi, Mercedes, BMW, Capgemini, GitLab, Decathlon, Roche, Société Générale.', 'https://nestjs.com/'),
+  nguon('🏷️', 'NestJS v12.0.0 release notes (27/08/2026)', 'ESM, Standard Schema, the new CLI, Vitest by default for ESM projects, Node 20.19+/22.12+ required.|||ESM, Standard Schema, CLI mới, Vitest mặc định cho dự án ESM, yêu cầu Node 20.19+/22.12+.', 'https://github.com/nestjs/nest/releases/tag/v12.0.0'),
+  nguon('⭐', 'GitHub — nestjs/nest', 'MIT-licensed source, repository created 02/2017.|||Mã nguồn MIT, kho tạo 02/2017.', 'https://github.com/nestjs/nest'),
+  nguon('📦', 'npm — @nestjs/core', 'Weekly downloads and version history.|||Lượt tải hằng tuần và lịch sử phiên bản.', 'https://www.npmjs.com/package/@nestjs/core'),
 ].join('\n');
 
 const MA_NEST = `import { Controller, Get, Injectable, Module, Param } from '@nestjs/common';
@@ -187,8 +187,8 @@ export default {
 <li>Choose Express/Hono for small and fast, Nest for teams and long-lived codebases; Spring Boot is the same idea in Java.</li>
 <li>Logos on nestjs.com (IBM, Adidas, BMW, GitLab, Roche…) are evidence of use, not proof of scale — read sources like an engineer.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Mục 0 · Bắt đầu tại đây</span>
@@ -292,8 +292,8 @@ ${NGUON}
 <li>Nhỏ và nhanh thì chọn Express/Hono; đội đông, mã sống lâu thì chọn Nest; Spring Boot là cùng ý tưởng bằng Java.</li>
 <li>Logo trên nestjs.com (IBM, Adidas, BMW, GitLab, Roche…) là bằng chứng có dùng, không phải bằng chứng về quy mô — đọc nguồn như một kỹ sư.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

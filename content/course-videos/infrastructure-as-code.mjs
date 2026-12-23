@@ -19,6 +19,7 @@ export default {
     'iac-2-1-neu-da-hoc-aws': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/infrastructure-as-code/02-terraform-can-ban/02-01-neu-da-hoc-aws-7d3ca254.mp4' }, defaultVideoTrack: 'VI'},
     'iac-2-3-provider': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/infrastructure-as-code/02-terraform-co-ban/02-03-provider-74231c2e.mp4' }, defaultVideoTrack: 'VI'},
     'iac-2-4-vong-doi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/infrastructure-as-code/02-vong-doi-va-provider/02-04-vong-doi-b11ac354.mp4' }, defaultVideoTrack: 'VI'},
-    'iac-0-2-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/infrastructure-as-code/00-bat-dau-tu-ha-tang-dung-tay/00-02-lab-kiem-ke-6665616d.mp4' }, defaultVideoTrack: 'VI' },
+    'iac-0-2-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/infrastructure-as-code/00-bat-dau-tu-ha-tang-dung-tay/00-02-lab-kiem-ke-6665616d.mp4' }, defaultVideoTrack: 'VI'},
+    'iac-10-3-bao-mat': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/infrastructure-as-code/10-kiem-thu-bao-mat-chinh-sach/10-03-quet-bao-mat-db14b42f.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

@@ -5,22 +5,22 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa'],
-  [2, 'Bản đồ chương'],
-  [3, 'Hệ thống nhận diện chuyển động — các thành phần'],
-  [4, 'End screen: vùng phần tử & thời lượng (YouTube)'],
-  [5, 'Công cụ dựng motion graphics — chọn cái nào'],
-  [6, 'Xuất đồ hoạ có nền trong suốt — đo thật trên máy này'],
-  [7, 'Tư duy NODE của Fusion — khác layer của CapCut/After Effects'],
-  [8, 'Công cụ trang Fusion — free hay chỉ Studio'],
-  [9, 'Làm mẫu từng bước: lower third trong Fusion'],
-  [10, 'Không gian 3D của Fusion: 4 node hội tụ về MỘT cảnh'],
-  [11, 'Fusion 3D: đủ dùng cho creator, KHÔNG thay phần mềm 3D thật'],
-  [12, 'Blender cho creator — quy trình logo/chữ 3D → ghép Resolve'],
-  [13, 'Render chữ 3D THẬT trên máy này (Mac M1 Max)'],
-  [14, 'Render trên máy Linux (RTX 3060) — cú pháp CHƯA chạy ở đây'],
-  [15, 'Bảng tra nhanh cả chương'],
-  [16, 'Thực hành'],
+  [1, ['Cover', 'Bìa']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['A motion identity system: its parts', 'Hệ thống nhận diện chuyển động — các thành phần']],
+  [4, ['End screens: element areas & length (YouTube)', 'End screen: vùng phần tử & thời lượng (YouTube)']],
+  [5, ['Motion graphics tools: which one to choose', 'Công cụ dựng motion graphics — chọn cái nào']],
+  [6, ['Exporting graphics with a transparent background, measured on this machine', 'Xuất đồ hoạ có nền trong suốt — đo thật trên máy này']],
+  [7, ['Thinking in NODES in Fusion, unlike the layers of CapCut/After Effects', 'Tư duy NODE của Fusion — khác layer của CapCut/After Effects']],
+  [8, ['Tools on the Fusion page: free or Studio only', 'Công cụ trang Fusion — free hay chỉ Studio']],
+  [9, ['Step by step: a lower third in Fusion', 'Làm mẫu từng bước: lower third trong Fusion']],
+  [10, ['Fusion\'s 3D space: 4 nodes meet in ONE scene', 'Không gian 3D của Fusion: 4 node hội tụ về MỘT cảnh']],
+  [11, ['Fusion 3D: enough for creators, NOT a replacement for real 3D software', 'Fusion 3D: đủ dùng cho creator, KHÔNG thay phần mềm 3D thật']],
+  [12, ['Blender for creators: 3D logo/text → composited in Resolve', 'Blender cho creator — quy trình logo/chữ 3D → ghép Resolve']],
+  [13, ['A REAL 3D text render on this machine (Mac M1 Max)', 'Render chữ 3D THẬT trên máy này (Mac M1 Max)']],
+  [14, ['Rendering on the Linux machine (RTX 3060): syntax NOT run here', 'Render trên máy Linux (RTX 3060) — cú pháp CHƯA chạy ở đây']],
+  [15, ['Quick reference for the whole chapter', 'Bảng tra nhanh cả chương']],
+  [16, ['Practice', 'Thực hành']],
 ];
 
 export default {
@@ -60,15 +60,15 @@ ${gallery('cr-19', SLIDES)}
 <p class="lead">Lesson 16.2 already made you pick one font and reuse it so a viewer could tell it was your channel "from the graphics alone, before they even process what the video is about." That was about text. This lesson takes the same idea and applies it to everything that moves on screen — and adds the one piece Lesson 16.2 never covered: the screen YouTube itself reserves for you at the very end of a video.</p>
 
 <h3>Six components, one system</h3>
-${slide('cr-19', 3, 'Hệ thống nhận diện chuyển động — các thành phần')}
+${slide('cr-19', 3, 'A motion identity system: its parts')}
 <p>A <strong>motion identity</strong> is not one graphic — it is six recurring jobs, each solved once and reused: an <strong>intro/logo</strong> (3–5 seconds, opening every video — no longer, or it becomes the part viewers skip), a <strong>lower third</strong> (Lesson 16.2's name/title card), a <strong>chapter title</strong> (breaking a long video into named sections), a <strong>code callout</strong> (the arrow/box/zoom from Lesson 17.2, now treated as part of the same visual language), a <strong>progress bar or chapter indicator</strong>, and an <strong>end screen</strong> (this lesson's new piece, below). Treat all six as one job, not six separate ones: same font (Lesson 16.2's Be Vietnam Pro / Inter / Roboto — pick one), same small color palette, same easing curve (Lesson 17.2's ease in/out), same rough duration for anything that slides or fades. A channel that reuses these five decisions across every video is recognizable in about a second, scrolling a feed — exactly the shortcut Lesson 16.2 described, now scaled up.</p>
 
 <h3>The end screen: YouTube's own reserved real estate</h3>
-${slide('cr-19', 4, 'End screen: vùng phần tử & thời lượng (YouTube)')}
+${slide('cr-19', 4, 'End screens: element areas & length (YouTube)')}
 <p>An <strong>end screen</strong> occupies the <strong>last 5–20 seconds</strong> of a video and can hold up to <strong>four elements</strong> on a standard 16:9 video — a video or playlist recommendation, a subscribe button, and a channel or external link, arranged in the corners and lower-right the platform itself lays out for you. The video has to be <strong>at least 25 seconds long</strong> to get one at all (support.google.com/youtube/answer/6388789, checked 09/2026). The practical consequence for your motion graphics: whatever chapter-title or lower-third design you build in this lesson, keep it OUT of the bottom-right and corner zones during your last 20 seconds, or design your ending shot to leave that area clean on purpose. Fighting YouTube's own end-screen layout for screen space is a fight the platform always wins — it draws its own elements on top of yours.</p>
 
 <h3>Which tool actually builds this</h3>
-${slide('cr-19', 5, 'Công cụ dựng motion graphics — chọn cái nào')}
+${slide('cr-19', 5, 'Motion graphics tools: which one to choose')}
 <table>
 <tr><th>Tool</th><th>Platform</th><th>Price</th><th>Best for</th></tr>
 <tr><td>Resolve Titles + Fusion Titles</td><td>Mac/Win/Linux — not on iPad (Lesson 13.4)</td><td>Free, already in Resolve</td><td>Everything in this chapter</td></tr>
@@ -79,7 +79,7 @@ ${slide('cr-19', 5, 'Công cụ dựng motion graphics — chọn cái nào')}
 <p>This course stays inside Resolve's Fusion page for one concrete reason: it is <strong>free</strong>, already installed, and — unlike After Effects or Apple Motion — the only one of the four that actually runs on <em>both</em> of your non-phone machines (Mac and, per Lesson 19.4, your home Linux box). After Effects pricing is genuinely unstable to quote as a fixed number: adobe.com showed a running promotional rate the day this was checked, alongside a commonly-reported standard single-app rate closer to US$23–35/month depending on whether you commit to a year — check the live price before you commit to a subscription, do not trust a number printed here.</p>
 
 <h3>Exporting a graphic you can reuse — proven with real files, not a screenshot</h3>
-${slide('cr-19', 6, 'Xuất đồ hoạ có nền trong suốt — đo thật trên máy này')}
+${slide('cr-19', 6, 'Exporting graphics with a transparent background, measured on this machine')}
 <p>A motion graphic is only reusable if its background stays transparent when it leaves Resolve. The mechanism is an <strong>alpha channel</strong> — a fourth value per pixel (beyond red/green/blue) recording how see-through that pixel is. On Resolve's Deliver page, per Blackmagic's own user forum cross-checked against several independent tutorials: set Format to QuickTime, Codec to Apple ProRes 4444, and check <strong>Export Alpha</strong> — that checkbox only appears when the render is set to <strong>Individual Clips</strong> mode, not Single Clip, and you then choose between straight or premultiplied alpha.</p>
 <p>This is not theoretical on this machine. A Blender text render (Lesson 19.4) was exported two ways with ffmpeg and measured with <code>ffprobe</code>: the same 2-second graphic as <strong>ProRes 422 HQ without alpha</strong> came out to <strong>11.76 MB</strong> (&#96;codec_tag apch&#96;, &#96;pix_fmt yuv422p10le&#96;); as <strong>ProRes 4444 with alpha</strong> it came out to <strong>19.31 MB</strong> (&#96;codec_tag ap4h&#96;, &#96;pix_fmt yuva444p12le&#96;) — about <strong>64% larger</strong> for the same two seconds, a real, measured cost of carrying transparency. Pulling a single frame back OUT of that alpha .mov file and sampling it confirmed the background pixel is still &#96;(0,0,0,0)&#96; and a letter pixel is still fully opaque — the alpha survived the round trip, not just claimed by a format tag.</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — mistaking a composited preview for a reusable export.</strong> Overlaying your PNG onto a background clip with ffmpeg's &#96;overlay&#96; filter (or dragging a graphic onto a video track and watching it look right) produces an OPAQUE result — the alpha channel is gone, baked into whatever was behind it at that moment. That file is fine to preview or upload once, but it is not the reusable asset. The reusable one is the graphic exported ALONE, with Export Alpha checked, its background still &#96;(0,0,0,0)&#96; — confirmed by measurement on this machine, not by how it looks when placed once over one background.</p></div>
@@ -185,17 +185,17 @@ ${slide('cr-19', 6, 'Xuất đồ hoạ có nền trong suốt — đo thật tr
 <p class="lead">Chapter 13 told you to skip Fusion "for now." Chapter 18 borrowed its masking and tracking ideas from the Color page instead, and kept promising "Chapter 19 opens Fusion up properly." This is that chapter. The one idea that makes everything else click: a layer stack asks "what's on top of what," a node graph asks "what feeds into what" — and once that clicks, Text+, Merge, and Transform stop being mysterious buttons and become three answers to one question each.</p>
 
 <h3>MediaIn to MediaOut — the chain, not the stack</h3>
-${slide('cr-19', 7, 'Tư duy NODE của Fusion — khác layer của CapCut/After Effects')}
+${slide('cr-19', 7, 'Thinking in NODES in Fusion, unlike the layers of CapCut/After Effects')}
 <p>Every Fusion composite starts at a <strong>MediaIn</strong> node (your footage, piped in from the Edit timeline) and ends at a <strong>MediaOut</strong> node (what gets handed back to that timeline). Everything between is a chain of small, single-purpose tools connected by visible lines: <strong>Background</strong> generates a flat color or gradient (often set fully transparent — the base a title sits on), <strong>Text+</strong> is Fusion's text generator — far more capable than a caption, with its own 3D extrude controls covered in Lesson 19.3, <strong>Transform</strong> moves/scales/rotates whatever feeds into it, and <strong>Merge</strong> is where two separate chains actually combine — one plugged into its Background input, another into its Foreground input.</p>
 <p>Compare that to <strong>layers</strong> in CapCut or After Effects: stacking is TOP-TO-BOTTOM and fixed — whatever sits above covers whatever sits below, and an effect lives attached to one specific layer. In a node graph, the exact same Text+ node can feed into two different Merge nodes for two different outputs, and the visual result depends entirely on how the wires are drawn, not on some invisible vertical order. This is genuinely a different way of thinking, not a re-skin of the same idea — expect the first composite to feel slower than a CapCut edit, and expect it to get faster once "what feeds into what" replaces "what's on top."</p>
 
 <h3>What is free, what needs Studio</h3>
-${slide('cr-19', 8, 'Công cụ trang Fusion — free hay chỉ Studio')}
+${slide('cr-19', 8, 'Tools on the Fusion page: free or Studio only')}
 <p>The entire Fusion PAGE — the node graph itself — ships in the free edition of Resolve, at up to 16K×16K resolution, with Metal/CUDA/OpenCL GPU acceleration. Text+, Background, Merge, Transform, the mask tools from Lesson 18.1, the Tracker and Planar Tracker from Lesson 18.2 and 18.4's screen-swap technique, Delta Keyer and Ultra Keyer from Lesson 18.3, and even the basic 3D nodes covered in Lesson 19.3 are all free. What stays Studio-only inside Fusion: <strong>Camera Tracker</strong> (solving the camera's own 3D motion through a scene — already flagged in Lesson 18.2), <strong>Primatte 5</strong> keying, network rendering across multiple machines, and resolution above 16K. Saving a node cluster as a reusable <strong>Macro</strong> or Title template is free too — the payoff for everything you build this lesson.</p>
 <div class="callout warn"><p>⚠️ One dead end worth naming: blackmagicdesign.com/products/fusion/compare looks like exactly the page that should answer "what's free," and it is not — it compares Fusion bundled inside <strong>Resolve Studio</strong> against the standalone <strong>Fusion Studio</strong> app, both of which cost money. The actual free-vs-Studio split above came from Fusion's own product page cross-checked against independent searches, not that comparison table.</p></div>
 
 <h3>Worked example: a lower third with real keyframes, saved once</h3>
-${slide('cr-19', 9, 'Làm mẫu từng bước: lower third trong Fusion')}
+${slide('cr-19', 9, 'Step by step: a lower third in Fusion')}
 <ol>
 <li>Add a <strong>Background</strong> node (fully transparent) and a <strong>Text+</strong> node — type the name/title using the font already locked in at Lesson 16.2. Text+ connects into Background's Foreground input.</li>
 <li>Add a <strong>Merge</strong> node — plug your footage (MediaIn) into its Background input, and the Text+/Background cluster into its Foreground input. This is the exact point where the two chains combine into one image.</li>
@@ -304,12 +304,12 @@ ${slide('cr-19', 9, 'Làm mẫu từng bước: lower third trong Fusion')}
 <p class="lead">Lesson 19.2's Merge node combines two flat, 2D chains. Fusion's 3D space runs the exact same logic one dimension up: several 3D things converge into one 3D scene, which then gets flattened back to 2D for the Merge node you already know how to use. This lesson is short on purpose — Fusion 3D solves one specific job well (simple 3D text and logos) and Lesson 19.4 exists precisely because it does not try to solve every job.</p>
 
 <h3>Five node types, one convergence point</h3>
-${slide('cr-19', 10, 'Không gian 3D của Fusion: 4 node hội tụ về MỘT cảnh')}
+${slide('cr-19', 10, 'Fusion\'s 3D space: 4 nodes meet in ONE scene')}
 <p><strong>Text3D</strong> generates actual 3D text geometry — not Text+'s flat text pushed toward the camera, but real depth, with its own extrude and bevel controls. <strong>Shape3D</strong> generates basic 3D geometry: cubes, spheres, cylinders, image planes — useful as a simple animated backdrop behind a title. <strong>Camera3D</strong> defines a viewpoint that can move through the scene, the same "camera" concept from every shooting chapter, just virtual. A light (Spot, Point, or Directional) shapes how everything else looks. All of these feed into <strong>Merge3D</strong>, which — exactly like the 2D Merge node — is where separate pieces actually combine, here accepting unlimited objects, lights, and cameras into one scene. <strong>Renderer3D</strong> is the last step: it flattens that 3D scene back into a normal 2D image, which then plugs into an ordinary 2D Merge node to sit on top of your footage.</p>
 <p>All five node types — Text3D, Shape3D, Camera3D, Merge3D, Renderer3D — are free in every edition of Resolve, same as the rest of the Fusion page (Lesson 19.2). A minimal 3D logo: Text3D with extrude, one light, one Camera3D given a slow keyframed rotation around the text, both feeding Merge3D, then Renderer3D, then an ordinary Merge over your footage — the same five-node shape covered in Lesson 19.2's worked example, just with 3D nodes standing in for Background and Text+.</p>
 
 <h3>Where this genuinely stops being enough</h3>
-${slide('cr-19', 11, 'Fusion 3D: đủ dùng cho creator, KHÔNG thay phần mềm 3D thật')}
+${slide('cr-19', 11, 'Fusion 3D: enough for creators, NOT a replacement for real 3D software')}
 <p>Fusion's 3D space is real 3D — not a trick — but it was built for compositing simple elements into footage, not for building a 3D world from scratch. It does not model detailed objects (characters, complex products), does not do deep physically-based lighting (full path tracing, global illumination), has no rigging or character animation, and has none of the add-on/model ecosystem a dedicated 3D tool has. What it IS genuinely good for: a text or logo with light and a moving camera, running for 3–5 seconds, without leaving the software you are already editing in — no export, no import, no second app to learn just for an intro. On a Mac M1 Max, this stays smooth thanks to the same GPU acceleration (Lesson 19.2) the rest of Fusion uses.</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — pushing Fusion 3D past what it is for.</strong> The moment a project needs a rigged character, a physically accurate material, or genuine global illumination, more time fighting Fusion's 3D tools toward that goal is time not spent recognizing the actual answer: a dedicated 3D tool. Lesson 19.4 is that tool — free, and built for exactly the jobs this lesson's Fusion 3D space was never meant to do.</p></div>
 <p class="note-ct"><strong>Next:</strong> Lesson 19.4 opens Blender — free, open source, and the tool to reach for the moment "simple 3D text with a light and a moving camera" stops being enough.</p>
@@ -402,18 +402,18 @@ ${slide('cr-19', 11, 'Fusion 3D: đủ dùng cho creator, KHÔNG thay phần m�
 <p>On <strong>macOS</strong>, Blender accelerates with <strong>Metal</strong> on Apple Silicon. On <strong>Linux</strong> with an NVIDIA GPU, it accelerates with <strong>CUDA</strong> (compute capability 5.0 or higher) or <strong>OptiX</strong> (same 5.0+ requirement, plus a driver version of at least 575, using the RTX hardware ray-tracing your home machine's card has). Your Mac M1 Max and your home Linux box with an RTX 3060 both qualify (blender.org/download/requirements, checked 09/2026 — the page itself sits behind a Cloudflare "Verify you are human" challenge that was not clicked through; these figures come from search results that quote the page directly, not a guess).</p>
 
 <h3>The workflow: logo in Blender, alpha out, composited in Resolve</h3>
-${slide('cr-19', 12, 'Blender cho creator — quy trình logo/chữ 3D → ghép Resolve')}
+${slide('cr-19', 12, 'Blender for creators: 3D logo/text → composited in Resolve')}
 <p>Build the text/logo (Text object → Extrude + Bevel, a material, a light, a camera) — this is genuinely the same idea as Lesson 19.3's Fusion recipe, just with Blender's much deeper material and lighting system behind it. If the 3D element needs to sit convincingly inside real footage (not just as a floating title), Blender's <strong>Movie Clip Editor</strong> can track your footage's own camera motion and hand that motion to a virtual Blender camera — at a process level for this course, the same idea as Lesson 18.2's Camera Tracker, just running in a different application. Then render, with <strong>Film Transparent</strong> switched on, to PNG or EXR — a single frame or a full sequence — and bring that into Resolve exactly like Lesson 19.1's alpha-export workflow: as a layer on its own track, composited over real footage.</p>
 
 <h3>A real render on this machine — not a description</h3>
-${slide('cr-19', 13, 'Render chữ 3D THẬT trên máy này (Mac M1 Max)')}
+${slide('cr-19', 13, 'A REAL 3D text render on this machine (Mac M1 Max)')}
 <p>A small Python script built the scene from scratch — no pre-made file — using Blender's own API: a Text object reading "cuongthai" with &#96;extrude=0.06&#96; and &#96;bevel_depth=0.015&#96;, a gold Principled BSDF material, exactly ONE Area light, exactly ONE camera, and &#96;film_transparent = True&#96;. Run as:</p>
 <pre><code class="language-bash">blender -b -P tao-chu-3d.py -- out.png</code></pre>
 <p>Blender auto-detected and used <strong>GPU (Metal)</strong> for Cycles, at 128 samples, 1280×720. Timed with &#96;/usr/bin/time -p&#96;: <strong>real 4.67 seconds</strong> — that number includes Blender's own startup, not just the render itself. The output file: <strong>356,728 bytes</strong> (~349 KB), confirmed as a genuine RGBA PNG by reading its own header bytes (PNG color type 6). Sampling actual pixels with Pillow proved the transparency is real, not assumed: the background corner is &#96;(0, 0, 0, 0)&#96;, a pixel deep inside a letter is &#96;(171, 128, 46, 255)&#96; — fully opaque — and a pixel right on a letter's edge came back &#96;(184, 145, 81, 207)&#96; — a genuine partial-alpha antialiasing gradient, not a hard on/off mask.</p>
 <div class="callout ok"><p>This is exactly the file measured in Lesson 19.1's alpha-export comparison — the same PNG, held for 2 seconds and exported both with and without an alpha channel to produce the 19.31 MB vs 11.76 MB ProRes numbers there.</p></div>
 
 <h3>The same job on the Linux machine — syntax only, not run here</h3>
-${slide('cr-19', 14, 'Render trên máy Linux (RTX 3060) — cú pháp CHƯA chạy ở đây')}
+${slide('cr-19', 14, 'Rendering on the Linux machine (RTX 3060): syntax NOT run here')}
 <p>Per the Blender Manual's Command Line Arguments and Command Line Rendering pages (checked twice independently, both agreeing): background mode is &#96;-b&#96; (or &#96;--background&#96;), running a Python script is &#96;-P&#96; (or &#96;--python&#96;) followed by the file, output path is &#96;-o&#96;, format is &#96;-F&#96;, and a single frame is &#96;-f &lt;n&gt;&#96; while a full animation is &#96;-a&#96;. Choosing the render device is &#96;--cycles-device&#96; with one of &#96;CPU&#96;/&#96;CUDA&#96;/&#96;OPTIX&#96;/&#96;HIP&#96;/&#96;ONEAPI&#96;/&#96;METAL&#96; — and per the manual, Cycles-specific options like this one must come <strong>after a &#96;--&#96; separator at the very end of the command line</strong>, not mixed in with Blender's own arguments. On the RTX 3060, OptiX is the right first choice:</p>
 <pre><code class="language-bash">nvidia-smi --query-gpu=memory.used,memory.total --format=csv
 blender -b logo-3d.blend -o //render/khung_##### -F PNG -f 1 -- --cycles-device OPTIX</code></pre>
@@ -541,79 +541,79 @@ blender -b logo-3d.blend -o //render/khung_##### -F PNG -f 1 -- --cycles-device 
         timeLimitSeconds: 900,
         questions: [
           {
-            question: 'Bạn dựng xong 6 thành phần chuyển động cho kênh (intro, lower third, tiêu đề chương, callout, thanh tiến độ, end screen) nhưng mỗi cái một font khác, một tông màu khác. Vì sao đây vẫn là một vấn đề dù từng thành phần riêng lẻ đều đẹp?|||You finish all 6 motion components (intro, lower third, chapter title, callout, progress bar, end screen) but each uses a different font and color tone. Why is this still a problem even though each one looks good on its own?',
+            question: 'You finish all 6 motion components (intro, lower third, chapter title, callout, progress bar, end screen) but each uses a different font and color tone. Why is this still a problem even though each one looks good on its own?|||Bạn dựng xong 6 thành phần chuyển động cho kênh (intro, lower third, tiêu đề chương, callout, thanh tiến độ, end screen) nhưng mỗi cái một font khác, một tông màu khác. Vì sao đây vẫn là một vấn đề dù từng thành phần riêng lẻ đều đẹp?',
             options: [
-              'Vì hệ nhận diện chuyển động là NHẬN RA kênh trong một giây từ đồ hoạ — dùng font/màu khác nhau phá đúng đường tắt đó, dù từng cái riêng lẻ vẫn đẹp|||Because a motion identity is about recognizing the channel in one second from the graphics — using different fonts/colors breaks exactly that shortcut, even if each piece looks fine alone',
-              'Không sao cả — YouTube sẽ tự đồng bộ style|||No problem — YouTube automatically syncs the style',
-              'Vì phần mềm dựng sẽ báo lỗi khi font không khớp|||Because the editing software will throw an error when fonts do not match',
-              'Vì chỉ có đúng một font được phép dùng trên toàn bộ YouTube|||Because only one font is allowed to be used on all of YouTube',
+              'Because a motion identity is about recognizing the channel in one second from the graphics — using different fonts/colors breaks exactly that shortcut, even if each piece looks fine alone|||Vì hệ nhận diện chuyển động là NHẬN RA kênh trong một giây từ đồ hoạ — dùng font/màu khác nhau phá đúng đường tắt đó, dù từng cái riêng lẻ vẫn đẹp',
+              'No problem — YouTube automatically syncs the style|||Không sao cả — YouTube sẽ tự đồng bộ style',
+              'Because the editing software will throw an error when fonts do not match|||Vì phần mềm dựng sẽ báo lỗi khi font không khớp',
+              'Because only one font is allowed to be used on all of YouTube|||Vì chỉ có đúng một font được phép dùng trên toàn bộ YouTube',
             ],
             correctIndex: 0,
             points: 1,
             explanation: 'EN: Lesson 19.1 builds directly on Lesson 16.2: a viewer recognizes a channel "from the graphics alone, in about a second" only when the same font/palette/easing repeats across every component. Each piece looking good individually does not create that recognition shortcut — consistency does.|||VI: Bài 19.1 dựng thẳng trên Bài 16.2: người xem nhận ra một kênh "chỉ từ đồ hoạ, trong khoảng một giây" CHỈ KHI cùng font/bảng màu/easing lặp lại xuyên suốt mọi thành phần. Từng thành phần đẹp riêng lẻ không tạo ra đường tắt nhận diện đó — sự NHẤT QUÁN mới tạo ra.',
           },
           {
-            question: 'Video của bạn dài 22 giây. Bạn muốn thêm end screen giới thiệu video khác ở 5 giây cuối. Điều gì xảy ra?|||Your video is 22 seconds long. You want to add an end screen promoting another video in the last 5 seconds. What happens?',
+            question: 'Your video is 22 seconds long. You want to add an end screen promoting another video in the last 5 seconds. What happens?|||Video của bạn dài 22 giây. Bạn muốn thêm end screen giới thiệu video khác ở 5 giây cuối. Điều gì xảy ra?',
             options: [
-              'Bình thường, end screen luôn thêm được ở 5 giây cuối bất kể video dài bao lâu|||Works fine — an end screen can always be added in the last 5 seconds regardless of video length',
-              'Không thêm được — video phải dài ÍT NHẤT 25 giây mới bật được end screen|||Cannot be added — the video must be AT LEAST 25 seconds long to enable an end screen',
-              'Thêm được nhưng chỉ hiện được 1 phần tử thay vì 4|||Can be added but only 1 element will show instead of 4',
-              'Thêm được, chỉ cần đổi tỉ lệ khung sang 9:16|||Can be added, just need to switch the aspect ratio to 9:16',
+              'Works fine — an end screen can always be added in the last 5 seconds regardless of video length|||Bình thường, end screen luôn thêm được ở 5 giây cuối bất kể video dài bao lâu',
+              'Cannot be added — the video must be AT LEAST 25 seconds long to enable an end screen|||Không thêm được — video phải dài ÍT NHẤT 25 giây mới bật được end screen',
+              'Can be added but only 1 element will show instead of 4|||Thêm được nhưng chỉ hiện được 1 phần tử thay vì 4',
+              'Can be added, just need to switch the aspect ratio to 9:16|||Thêm được, chỉ cần đổi tỉ lệ khung sang 9:16',
             ],
             correctIndex: 1,
             points: 1,
             explanation: 'EN: support.google.com/youtube/answer/6388789 (checked 09/2026) states a video must be at least 25 seconds long to have an end screen at all — a 22-second video falls short by 3 seconds, so the feature is unavailable, not limited.|||VI: support.google.com/youtube/answer/6388789 (kiểm 09/2026) nói rõ video phải dài ÍT NHẤT 25 giây mới bật được end screen. Video 22 giây thiếu đúng 3 giây, nên tính năng này KHÔNG DÙNG ĐƯỢC, chứ không phải bị giới hạn bớt.',
           },
           {
-            question: 'Trong Fusion, bạn thấy MỘT node Text+ có dây nối ra HAI node Merge khác nhau. Điều gì đang xảy ra?|||In Fusion you see ONE Text+ node with wires connecting to TWO different Merge nodes. What is happening?',
+            question: 'In Fusion you see ONE Text+ node with wires connecting to TWO different Merge nodes. What is happening?|||Trong Fusion, bạn thấy MỘT node Text+ có dây nối ra HAI node Merge khác nhau. Điều gì đang xảy ra?',
             options: [
-              'Đây là lỗi — một node chỉ được nối ra đúng một chỗ, giống layer trong CapCut|||This is a bug — a node can only connect to one place, like a layer in CapCut',
-              'Fusion sẽ tự động xoá một trong hai dây nối khi render|||Fusion will automatically delete one of the two wires when rendering',
-              'Bình thường — trong tư duy node, đúng một Text+ nối được vào nhiều Merge cho nhiều kết quả khác nhau, khác hẳn layer TRÊN-DƯỚI cố định|||Normal — in node thinking, the same Text+ can feed into multiple Merges for different results, unlike a fixed top-to-bottom layer stack',
-              'Chỉ có ở bản Fusion Studio, bản miễn phí không cho phép một node nối ra nhiều nơi|||Only available in Fusion Studio — the free version does not allow one node to connect to multiple places',
+              'This is a bug — a node can only connect to one place, like a layer in CapCut|||Đây là lỗi — một node chỉ được nối ra đúng một chỗ, giống layer trong CapCut',
+              'Fusion will automatically delete one of the two wires when rendering|||Fusion sẽ tự động xoá một trong hai dây nối khi render',
+              'Normal — in node thinking, the same Text+ can feed into multiple Merges for different results, unlike a fixed top-to-bottom layer stack|||Bình thường — trong tư duy node, đúng một Text+ nối được vào nhiều Merge cho nhiều kết quả khác nhau, khác hẳn layer TRÊN-DƯỚI cố định',
+              'Only available in Fusion Studio — the free version does not allow one node to connect to multiple places|||Chỉ có ở bản Fusion Studio, bản miễn phí không cho phép một node nối ra nhiều nơi',
             ],
             correctIndex: 2,
             points: 1,
             explanation: 'EN: Lesson 19.2\'s core idea: a node graph asks "what feeds into what," not "what sits on top." The exact same Text+ node can legitimately feed multiple Merge nodes — this is the defining difference from a fixed layer stack, not an error or a Studio-only feature.|||VI: Ý chính của Bài 19.2: cây node hỏi "cái gì chảy vào cái gì," không phải "cái gì nằm trên." Đúng một node Text+ hoàn toàn hợp lệ khi nối vào nhiều Merge — đây chính là khác biệt định nghĩa so với một chồng layer cố định, không phải lỗi hay tính năng riêng của Studio.',
           },
           {
-            question: 'Bạn đọc blackmagicdesign.com/products/fusion/compare để tìm xem Camera Tracker có miễn phí không, và thấy bảng ghi "Fusion 21 in DaVinci Resolve Studio 21: YES" cho hầu hết mọi dòng. Kết luận nào ĐÚNG?|||You read blackmagicdesign.com/products/fusion/compare to check if Camera Tracker is free, and see the table marking "Fusion 21 in DaVinci Resolve Studio 21: YES" for almost every row. Which conclusion is CORRECT?',
+            question: 'You read blackmagicdesign.com/products/fusion/compare to check if Camera Tracker is free, and see the table marking "Fusion 21 in DaVinci Resolve Studio 21: YES" for almost every row. Which conclusion is CORRECT?|||Bạn đọc blackmagicdesign.com/products/fusion/compare để tìm xem Camera Tracker có miễn phí không, và thấy bảng ghi "Fusion 21 in DaVinci Resolve Studio 21: YES" cho hầu hết mọi dòng. Kết luận nào ĐÚNG?',
             options: [
-              'Kết luận được ngay: hầu hết công cụ Fusion đều miễn phí, vì cột đó ghi YES|||Can conclude right away: most Fusion tools are free, since that column says YES',
-              'Trang này đáng tin tuyệt đối vì là trang chính thức của Blackmagic|||This page is absolutely trustworthy because it is Blackmagic\'s own official page',
-              'Cần bỏ qua trang này hoàn toàn, không có thông tin gì hữu ích|||This page should be ignored entirely — it has no useful information',
-              'Trang này so sánh SAI đối tượng cho câu hỏi "free vs Studio" — nó so Fusion-trong-Resolve-STUDIO với Fusion Studio rời, CẢ HAI đều trả phí, nên không dùng được để kết luận cái gì miễn phí|||This page compares the WRONG thing for a "free vs Studio" question — it compares Fusion-inside-Resolve-STUDIO against standalone Fusion Studio, BOTH paid, so it cannot be used to conclude what is free',
+              'Can conclude right away: most Fusion tools are free, since that column says YES|||Kết luận được ngay: hầu hết công cụ Fusion đều miễn phí, vì cột đó ghi YES',
+              'This page is absolutely trustworthy because it is Blackmagic\'s own official page|||Trang này đáng tin tuyệt đối vì là trang chính thức của Blackmagic',
+              'This page should be ignored entirely — it has no useful information|||Cần bỏ qua trang này hoàn toàn, không có thông tin gì hữu ích',
+              'This page compares the WRONG thing for a "free vs Studio" question — it compares Fusion-inside-Resolve-STUDIO against standalone Fusion Studio, BOTH paid, so it cannot be used to conclude what is free|||Trang này so sánh SAI đối tượng cho câu hỏi "free vs Studio" — nó so Fusion-trong-Resolve-STUDIO với Fusion Studio rời, CẢ HAI đều trả phí, nên không dùng được để kết luận cái gì miễn phí',
             ],
             correctIndex: 3,
             points: 1,
             explanation: 'EN: The lesson content explicitly names this trap: the compare page\'s two columns are "Fusion in DaVinci Resolve STUDIO" vs "Fusion Studio" — both paid tiers of Fusion, not free vs. Studio. A YES in both columns just means both paid products include that feature; it says nothing about the free edition. The correct free-vs-Studio facts came from Fusion\'s product page cross-checked elsewhere.|||VI: Nội dung bài học nêu tên rõ cái bẫy này: hai cột của trang compare là "Fusion trong Resolve STUDIO" và "Fusion Studio" — cả hai đều là bản TRẢ PHÍ của Fusion, không phải free-vs-Studio. Một YES ở cả hai cột chỉ có nghĩa cả hai sản phẩm trả phí đều có tính năng đó; nó không nói gì về bản miễn phí. Sự thật free-vs-Studio đúng đến từ trang sản phẩm Fusion kiểm chéo ở nơi khác.',
           },
           {
-            question: 'Bạn muốn đặt một chữ 3D "dính" vào một cảnh quay có máy quay lia nhẹ khi đi quanh phòng. Công cụ nào trong Fusion làm được việc này, và nó thuộc bản nào?|||You want to place 3D text that stays "locked" into footage where the camera pans slightly while walking around a room. Which Fusion tool does this, and which edition is it in?',
+            question: 'You want to place 3D text that stays "locked" into footage where the camera pans slightly while walking around a room. Which Fusion tool does this, and which edition is it in?|||Bạn muốn đặt một chữ 3D "dính" vào một cảnh quay có máy quay lia nhẹ khi đi quanh phòng. Công cụ nào trong Fusion làm được việc này, và nó thuộc bản nào?',
             options: [
-              'Camera Tracker — CHỈ có ở Fusion Studio|||Camera Tracker — Fusion Studio ONLY',
-              'Planar Tracker — miễn phí ở mọi bản|||Planar Tracker — free in every edition',
-              'Point Tracker — miễn phí ở mọi bản|||Point Tracker — free in every edition',
-              'Delta Keyer — miễn phí ở mọi bản|||Delta Keyer — free in every edition',
+              'Camera Tracker — Fusion Studio ONLY|||Camera Tracker — CHỈ có ở Fusion Studio',
+              'Planar Tracker — free in every edition|||Planar Tracker — miễn phí ở mọi bản',
+              'Point Tracker — free in every edition|||Point Tracker — miễn phí ở mọi bản',
+              'Delta Keyer — free in every edition|||Delta Keyer — miễn phí ở mọi bản',
             ],
             correctIndex: 0,
             points: 1,
             explanation: 'EN: Placing a 3D object that appears locked into real 3D space as the camera itself moves needs the camera\'s own 3D motion solved — that is exactly Camera Tracker\'s job (Lesson 18.2, reconfirmed in Lesson 19.2), and it is Fusion Studio only. Planar Tracker only follows a flat surface, not the camera\'s own movement through space.|||VI: Đặt một vật 3D trông như "dính" vào không gian 3D thật khi CHÍNH máy quay di chuyển cần dựng lại chuyển động 3D của máy quay — đúng việc Camera Tracker làm (Bài 18.2, xác nhận lại ở Bài 19.2), và nó chỉ có ở Fusion Studio. Planar Tracker chỉ bám theo một mặt phẳng, không bám chuyển động của chính máy quay trong không gian.',
           },
           {
-            question: 'Bạn đang ở trên iPad Pro M5, muốn nhanh dựng một lower third bằng Fusion trước khi về nhà. Điều gì xảy ra?|||You are on your iPad Pro M5 and want to quickly build a lower third using Fusion before heading home. What happens?',
+            question: 'You are on your iPad Pro M5 and want to quickly build a lower third using Fusion before heading home. What happens?|||Bạn đang ở trên iPad Pro M5, muốn nhanh dựng một lower third bằng Fusion trước khi về nhà. Điều gì xảy ra?',
             options: [
-              'Bình thường — Fusion có trên mọi bản DaVinci Resolve for iPad|||Works fine — Fusion is on every edition of DaVinci Resolve for iPad',
-              'Không làm được — DaVinci Resolve for iPad chính thức chỉ có Cut, Color, Deliver, Photo; KHÔNG có Fusion|||Cannot be done — DaVinci Resolve for iPad officially only has Cut, Color, Deliver, Photo; NOT Fusion',
-              'Làm được nhưng phải mua gói Studio trong app trước|||Can be done, but only after buying the in-app Studio upgrade first',
-              'Làm được, chỉ là giao diện Fusion trên iPad khác trên Mac|||Can be done, the Fusion interface just looks different on iPad than on Mac',
+              'Works fine — Fusion is on every edition of DaVinci Resolve for iPad|||Bình thường — Fusion có trên mọi bản DaVinci Resolve for iPad',
+              'Cannot be done — DaVinci Resolve for iPad officially only has Cut, Color, Deliver, Photo; NOT Fusion|||Không làm được — DaVinci Resolve for iPad chính thức chỉ có Cut, Color, Deliver, Photo; KHÔNG có Fusion',
+              'Can be done, but only after buying the in-app Studio upgrade first|||Làm được nhưng phải mua gói Studio trong app trước',
+              'Can be done, the Fusion interface just looks different on iPad than on Mac|||Làm được, chỉ là giao diện Fusion trên iPad khác trên Mac',
             ],
             correctIndex: 1,
             points: 1,
             explanation: 'EN: Already established in Lesson 13.4 and repeated as this lesson\'s pitfall: DaVinci Resolve for iPad officially ships Cut, Color, Deliver, and Photo — Fusion is not among them, on any tier. The Fusion work in this chapter is Mac-only.|||VI: Đã xác lập ở Bài 13.4 và nhắc lại làm bẫy của bài này: DaVinci Resolve for iPad chính thức chỉ có Cut, Color, Deliver, và Photo — Fusion không nằm trong đó, ở bất kỳ bản nào. Việc dùng Fusion trong chương này chỉ làm được trên Mac.',
           },
           {
-            question: 'Trong không gian 3D của Fusion, node nào là nơi Text3D, Camera3D và một đèn THẬT SỰ hội tụ thành một cảnh duy nhất?|||In Fusion\'s 3D space, which node is where Text3D, Camera3D, and a light ACTUALLY converge into a single scene?',
+            question: 'In Fusion\'s 3D space, which node is where Text3D, Camera3D, and a light ACTUALLY converge into a single scene?|||Trong không gian 3D của Fusion, node nào là nơi Text3D, Camera3D và một đèn THẬT SỰ hội tụ thành một cảnh duy nhất?',
             options: [
               'Renderer3D|||Renderer3D',
               'Shape3D|||Shape3D',
@@ -625,36 +625,36 @@ blender -b logo-3d.blend -o //render/khung_##### -F PNG -f 1 -- --cycles-device 
             explanation: 'EN: Merge3D is the 3D counterpart of the 2D Merge node — it accepts unlimited 3D objects, lights, and cameras and combines them into one scene. Renderer3D comes AFTER Merge3D and does a different job: flattening that already-combined 3D scene back into a 2D image.|||VI: Merge3D là phiên bản 3D của node Merge 2D — nó nhận không giới hạn vật thể, đèn, camera 3D và gộp chúng thành MỘT cảnh. Renderer3D đứng SAU Merge3D và làm một việc khác: làm phẳng cảnh 3D đã gộp đó trở lại thành một ảnh 2D.',
           },
           {
-            question: 'Bạn cần dựng một nhân vật 3D có rig để hoạt hình, với vật liệu da/vải chính xác về vật lý. Đây có phải việc hợp để làm trong không gian 3D của Fusion không?|||You need to build a rigged 3D character for animation, with physically accurate skin/fabric materials. Is this a good fit for Fusion\'s 3D space?',
+            question: 'You need to build a rigged 3D character for animation, with physically accurate skin/fabric materials. Is this a good fit for Fusion\'s 3D space?|||Bạn cần dựng một nhân vật 3D có rig để hoạt hình, với vật liệu da/vải chính xác về vật lý. Đây có phải việc hợp để làm trong không gian 3D của Fusion không?',
             options: [
-              'Có — Fusion 3D làm được mọi việc một phần mềm 3D chuyên dụng làm được|||Yes — Fusion 3D can do everything a dedicated 3D tool can',
-              'Có, nhưng chỉ trên bản Fusion Studio trả phí|||Yes, but only on the paid Fusion Studio edition',
-              'Không thể trả lời vì Fusion không có node vật liệu|||Cannot answer — Fusion has no material nodes at all',
-              'Không — Fusion 3D được dựng cho chữ/logo 3D đơn giản có ánh sáng/camera; rigging, hoạt hình nhân vật và vật liệu vật lý sâu là đúng việc Blender làm, không phải Fusion|||No — Fusion 3D is built for simple 3D text/logos with light/camera; rigging, character animation, and deep physical materials are exactly Blender\'s job, not Fusion\'s',
+              'Yes — Fusion 3D can do everything a dedicated 3D tool can|||Có — Fusion 3D làm được mọi việc một phần mềm 3D chuyên dụng làm được',
+              'Yes, but only on the paid Fusion Studio edition|||Có, nhưng chỉ trên bản Fusion Studio trả phí',
+              'Cannot answer — Fusion has no material nodes at all|||Không thể trả lời vì Fusion không có node vật liệu',
+              'No — Fusion 3D is built for simple 3D text/logos with light/camera; rigging, character animation, and deep physical materials are exactly Blender\'s job, not Fusion\'s|||Không — Fusion 3D được dựng cho chữ/logo 3D đơn giản có ánh sáng/camera; rigging, hoạt hình nhân vật và vật liệu vật lý sâu là đúng việc Blender làm, không phải Fusion',
             ],
             correctIndex: 3,
             points: 1,
             explanation: 'EN: Lesson 19.3 is explicit about the boundary: Fusion 3D does not model detailed objects, does not do deep physically-based lighting, and has no rigging or character animation — pushing it toward that job is the lesson\'s named pitfall. Blender (Lesson 19.4) is the honest tool for this, and it is free regardless of which Resolve edition you run.|||VI: Bài 19.3 nói rõ ranh giới: Fusion 3D không mô hình hoá vật thể chi tiết, không có ánh sáng vật lý sâu, và không có rigging hay hoạt hình nhân vật — ép nó làm việc đó chính là cái bẫy được nêu tên trong bài. Blender (Bài 19.4) mới là công cụ trung thực cho việc này, và nó miễn phí bất kể bạn chạy bản Resolve nào.',
           },
           {
-            question: 'Bạn ghép một PNG có alpha lên một clip nền bằng filter overlay của ffmpeg, xuất ra một file .mp4 duy nhất, rồi coi file .mp4 đó là "đồ hoạ dùng lại được." Vấn đề ở đây là gì?|||You overlay an alpha PNG onto a background clip with ffmpeg\'s overlay filter, export a single .mp4, and treat that .mp4 as the "reusable graphic." What is the problem?',
+            question: 'You overlay an alpha PNG onto a background clip with ffmpeg\'s overlay filter, export a single .mp4, and treat that .mp4 as the "reusable graphic." What is the problem?|||Bạn ghép một PNG có alpha lên một clip nền bằng filter overlay của ffmpeg, xuất ra một file .mp4 duy nhất, rồi coi file .mp4 đó là "đồ hoạ dùng lại được." Vấn đề ở đây là gì?',
             options: [
-              'File .mp4 đó đã ĐẶC (mất kênh alpha) vì đã ghép vào đúng nền cụ thể đó — muốn dùng lại phải xuất đồ hoạ RIÊNG với Export Alpha, không phải bản đã ghép|||That .mp4 is now OPAQUE (alpha is gone) because it was baked onto that specific background — the reusable version must be the graphic exported ALONE with Export Alpha, not the composited result',
-              'Không có vấn đề gì — file đó dùng lại hoàn hảo trên video khác|||No problem — that file reuses perfectly on other videos',
-              'Vấn đề duy nhất là định dạng .mp4 không hỗ trợ độ phân giải cao|||The only problem is .mp4 does not support high resolution',
-              'Vấn đề là overlay filter của ffmpeg bị lỗi, không ghép đúng vị trí|||The problem is ffmpeg\'s overlay filter is buggy and does not composite in the right position',
+              'That .mp4 is now OPAQUE (alpha is gone) because it was baked onto that specific background — the reusable version must be the graphic exported ALONE with Export Alpha, not the composited result|||File .mp4 đó đã ĐẶC (mất kênh alpha) vì đã ghép vào đúng nền cụ thể đó — muốn dùng lại phải xuất đồ hoạ RIÊNG với Export Alpha, không phải bản đã ghép',
+              'No problem — that file reuses perfectly on other videos|||Không có vấn đề gì — file đó dùng lại hoàn hảo trên video khác',
+              'The only problem is .mp4 does not support high resolution|||Vấn đề duy nhất là định dạng .mp4 không hỗ trợ độ phân giải cao',
+              'The problem is ffmpeg\'s overlay filter is buggy and does not composite in the right position|||Vấn đề là overlay filter của ffmpeg bị lỗi, không ghép đúng vị trí',
             ],
             correctIndex: 0,
             points: 1,
             explanation: 'EN: This is Lesson 19.1\'s named pitfall, proven with real files on this machine: compositing onto a background bakes the result opaque — the alpha is gone the moment it merges with whatever was behind it. The reusable asset is the graphic exported alone (ProRes 4444, Export Alpha checked), verified transparent by sampling pixels, not the one-time composited preview.|||VI: Đây chính là bẫy được nêu tên ở Bài 19.1, chứng minh bằng file thật trên máy này: ghép lên một nền "nướng" kết quả thành đặc — alpha biến mất ngay khi nó hợp nhất với bất cứ thứ gì phía sau. Tài sản dùng lại được là đồ hoạ xuất RIÊNG (ProRes 4444, bật Export Alpha), xác nhận trong suốt bằng cách đo điểm ảnh, không phải bản xem trước đã ghép một lần.',
           },
           {
-            question: 'Bạn gõ lệnh &#96;blender -b canh.blend --cycles-device OPTIX -o //render/ -f 1&#96; trên máy Linux (đặt --cycles-device NGAY SAU -b, trước các cờ khác). Theo Blender Manual, điều gì nhiều khả năng xảy ra?|||You type &#96;blender -b canh.blend --cycles-device OPTIX -o //render/ -f 1&#96; on the Linux machine (placing --cycles-device RIGHT AFTER -b, before the other flags). Per the Blender Manual, what most likely happens?',
+            question: 'You type `blender -b canh.blend --cycles-device OPTIX -o //render/ -f 1` on the Linux machine (placing --cycles-device RIGHT AFTER -b, before the other flags). Per the Blender Manual, what most likely happens?|||Bạn gõ lệnh `blender -b canh.blend --cycles-device OPTIX -o //render/ -f 1` trên máy Linux (đặt --cycles-device NGAY SAU -b, trước các cờ khác). Theo Blender Manual, điều gì nhiều khả năng xảy ra?',
             options: [
-              'Chạy hoàn toàn bình thường — thứ tự tham số trong dòng lệnh Blender không quan trọng|||Runs completely fine — argument order in a Blender command line does not matter',
-              'Lệnh có thể không chọn đúng thiết bị OptiX như mong đợi — tham số riêng của Cycles như --cycles-device phải đứng SAU dấu -- ở cuối dòng, không đặt xen giữa các cờ khác của Blender|||The command may not correctly select the OptiX device as intended — Cycles-specific options like --cycles-device must come AFTER a -- separator at the end, not mixed in with Blender\'s own flags',
-              'Blender sẽ tự động sửa lại đúng thứ tự tham số|||Blender will automatically fix the argument order',
-              'Lệnh chỉ lỗi khi chạy trên macOS, trên Linux thì luôn đúng|||The command only fails on macOS — on Linux it always works correctly',
+              'Runs completely fine — argument order in a Blender command line does not matter|||Chạy hoàn toàn bình thường — thứ tự tham số trong dòng lệnh Blender không quan trọng',
+              'The command may not correctly select the OptiX device as intended — Cycles-specific options like --cycles-device must come AFTER a -- separator at the end, not mixed in with Blender\'s own flags|||Lệnh có thể không chọn đúng thiết bị OptiX như mong đợi — tham số riêng của Cycles như --cycles-device phải đứng SAU dấu -- ở cuối dòng, không đặt xen giữa các cờ khác của Blender',
+              'Blender will automatically fix the argument order|||Blender sẽ tự động sửa lại đúng thứ tự tham số',
+              'The command only fails on macOS — on Linux it always works correctly|||Lệnh chỉ lỗi khi chạy trên macOS, trên Linux thì luôn đúng',
             ],
             correctIndex: 1,
             points: 1,

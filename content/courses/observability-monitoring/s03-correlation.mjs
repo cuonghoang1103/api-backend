@@ -685,26 +685,32 @@ location /api/ {
 
 <h3>Boundary 2: making a slow query traceable</h3>
 <pre><code class="language-typescript">// Postgres logs slow queries, but only the SQL — no request context.
-// SQL comments survive into pg_stat_statements and the slow-query log.
+// A comment inside the statement survives into the slow-query log.
 
-prisma.$use(async (params, next) =&gt; {
+import { queryTags, withQueryTags } from '@prisma/sqlcommenter-query-tags';
+
+export const prisma = new PrismaClient({ adapter, comments: [queryTags()] });
+
+// Prisma 7. Mount this right after the middleware that opens the request context.
+app.use((req, res, next) =&gt; {
   const ctx = currentContext();
-  if (!ctx) return next(params);
-  // sqlcommenter format: /*key='value'*/ appended to the statement
-  return prisma.$queryRawUnsafe(
-    &#96;/*requestId='\${ctx.requestId}',route='\${ctx.route}'*/ &#96; + sql);
+  void withQueryTags(
+    { requestId: ctx?.requestId, route: ctx?.route },
+    async () =&gt; next(),
+  );
 });</code></pre>
+<p>This needs Prisma 7 with a driver adapter. Prisma 5 and 6 have no built-in way to add a comment to the SQL they generate: the old <code>prisma.$use</code> only saw the arguments, and it was removed (on 7.10.1 <code>typeof prisma.$use</code> is <code>undefined</code>). There you can only write the comment yourself inside <code>$queryRaw</code>.</p>
 <pre><code class="language-sql">Without it, the slow-query log says:
 
   duration: 4821.332 ms  execute: SELECT ... FROM "Note" WHERE ...
 
 With it:
 
-  duration: 4821.332 ms  execute: /*requestId='V1StGXR8_Z5j',
-  route='/api/v1/notes'*/ SELECT ... FROM "Note" WHERE ...
-                          ▲
-                          now searchable in Loki alongside every
-                          application log line for that request</code></pre>
+  duration: 4821.332 ms  execute: SELECT ... FROM "Note" WHERE ...
+  /*requestId='V1StGXR8_Z5j',route='%2Fapi%2Fv1%2Fnotes'*/
+     ▲
+     now searchable in Loki alongside every application log
+     line for that request (the values are URL-encoded)</code></pre>
 <p>This is the boundary people give up on, and it is the one that pays best: &quot;the API was slow&quot; and &quot;this query took 4.8 seconds&quot; are two facts that are nearly useless apart and conclusive together.</p>
 
 <h3>Boundary 3: the queue, where context genuinely cannot follow</h3>
@@ -826,26 +832,32 @@ location /api/ {
 
 <h3>Ranh giới 2: làm cho một truy vấn chậm lần theo được</h3>
 <pre><code class="language-typescript">// Postgres có log truy vấn chậm, nhưng chỉ có SQL — không ngữ cảnh request.
-// Chú thích SQL sống sót được vào pg_stat_statements và log truy vấn chậm.
+// Chú thích nằm trong câu lệnh thì còn nguyên trong log truy vấn chậm.
 
-prisma.$use(async (params, next) =&gt; {
+import { queryTags, withQueryTags } from '@prisma/sqlcommenter-query-tags';
+
+export const prisma = new PrismaClient({ adapter, comments: [queryTags()] });
+
+// Prisma 7. Gắn ngay sau middleware mở ngữ cảnh request.
+app.use((req, res, next) =&gt; {
   const ctx = currentContext();
-  if (!ctx) return next(params);
-  // định dạng sqlcommenter: /*key='value'*/ nối vào câu lệnh
-  return prisma.$queryRawUnsafe(
-    &#96;/*requestId='\${ctx.requestId}',route='\${ctx.route}'*/ &#96; + sql);
+  void withQueryTags(
+    { requestId: ctx?.requestId, route: ctx?.route },
+    async () =&gt; next(),
+  );
 });</code></pre>
+<p>Cách này cần Prisma 7 kèm driver adapter. Prisma 5 và 6 không có sẵn cách thêm chú thích vào câu SQL chúng sinh ra: <code>prisma.$use</code> cũ chỉ thấy tham số, và nay đã bị gỡ (ở 7.10.1, <code>typeof prisma.$use</code> là <code>undefined</code>). Ở hai bản đó bạn chỉ tự viết được chú thích bên trong <code>$queryRaw</code>.</p>
 <pre><code class="language-sql">Không có nó, log truy vấn chậm nói:
 
   duration: 4821.332 ms  execute: SELECT ... FROM "Note" WHERE ...
 
 Có nó:
 
-  duration: 4821.332 ms  execute: /*requestId='V1StGXR8_Z5j',
-  route='/api/v1/notes'*/ SELECT ... FROM "Note" WHERE ...
-                          ▲
-                          giờ tìm được trong Loki, nằm cạnh mọi dòng
-                          log ứng dụng của đúng request đó</code></pre>
+  duration: 4821.332 ms  execute: SELECT ... FROM "Note" WHERE ...
+  /*requestId='V1StGXR8_Z5j',route='%2Fapi%2Fv1%2Fnotes'*/
+     ▲
+     giờ tìm được trong Loki, nằm cạnh mọi dòng log ứng dụng
+     của đúng request đó (giá trị được mã hoá kiểu URL)</code></pre>
 <p>Đây là cái ranh giới người ta bỏ cuộc, và nó lại là cái trả công hậu nhất: &quot;API chậm&quot; và &quot;truy vấn này mất 4,8 giây&quot; là hai sự thật gần như vô dụng khi tách rời và mang tính kết luận khi ghép lại.</p>
 
 <h3>Ranh giới 3: hàng đợi, chỗ ngữ cảnh thật sự không theo được</h3>
@@ -1567,7 +1579,7 @@ là 20 byte đã làm cho chẩn đoán kia khả thi.</code></pre>
             points: 1,
           },
           {
-            question: 'Why is a module-level &#96;let currentId&#96; worse than having no correlation at all?|||Vì sao một biến &#96;let currentId&#96; ở cấp module còn tệ hơn là không có correlation gì cả?',
+            question: 'Why is a module-level `let currentId` worse than having no correlation at all?|||Vì sao một biến `let currentId` ở cấp module còn tệ hơn là không có correlation gì cả?',
             options: [
               'Because Node handles requests concurrently: request B overwrites the variable while A awaits the database, so A\'s next log line carries B\'s id. It appears to work in development where requests never overlap, and in production it produces lines that look normal and point at the wrong request.|||Vì Node xử lý nhiều request đồng thời: request B ghi đè cái biến trong lúc A đang await cơ sở dữ liệu, nên dòng log kế tiếp của A mang id của B. Nó có vẻ chạy được lúc phát triển khi request không bao giờ chồng lấn, và trên production nó sinh ra những dòng trông bình thường mà trỏ vào sai request.',
               'Because module-level variables are slower than AsyncLocalStorage|||Vì biến cấp module chậm hơn AsyncLocalStorage',
@@ -1589,7 +1601,7 @@ là 20 byte đã làm cho chẩn đoán kia khả thi.</code></pre>
             points: 1,
           },
           {
-            question: 'You register &#96;emitter.on(\'done\', () => logger.info(\'finished\'))&#96; inside a request handler. What goes wrong?|||Bạn đăng ký &#96;emitter.on(\'done\', () => logger.info(\'finished\'))&#96; bên trong một handler request. Chuyện gì hỏng?',
+            question: 'You register `emitter.on(\'done\', () => logger.info(\'finished\'))` inside a request handler. What goes wrong?|||Bạn đăng ký `emitter.on(\'done\', () => logger.info(\'finished\'))` bên trong một handler request. Chuyện gì hỏng?',
             options: [
               'The listener captures request A\'s context at registration time and keeps it forever, so every later firing logs A\'s id regardless of which request actually triggered it. Missing context is visible in your logs; borrowed context is not — the line looks perfectly normal.|||Cái listener chộp lấy ngữ cảnh của request A ngay lúc đăng ký và giữ nó mãi mãi, nên mọi lần kích hoạt sau này đều log id của A bất kể request nào thật sự kích hoạt. Ngữ cảnh THIẾU thì nhìn thấy trong log; ngữ cảnh MƯỢN thì không — dòng log trông hoàn toàn bình thường.',
               'The listener loses the context entirely and logs no id|||Cái listener mất sạch ngữ cảnh và không log id nào',

@@ -3,17 +3,17 @@
  * Output THẬT (máy nhà, Nest 12.6.0, @nestjs/jwt 12.0.5, @casl/ability 7.1.3, Vitest 4.1.12 + supertest): scratchpad/nst/lab/c7/app/src/lab76 —
  * 33 test xanh (8 thao tác × 4 người + token giả); thử phá PHA=quen ⇒ 1 đỏ (admin 403 vì mặc định đóng), PHA=mo ⇒ 2 đỏ (sv/gv đọc báo cáo).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'authentication', bai: 'auth-9-7-lab-can', title: 'Authentication Lab 9 — Cổng phân quyền duy nhất', sub: 'Cùng ý tưởng một cổng cho mọi phép kiểm, viết không cần framework.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-0-8-bat-dau-tai-day', title: 'Testing — Bắt đầu tại đây', sub: 'Test bảng (table-driven) và vì sao test phải đỏ được.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-9-7-lab-can', title: 'Authentication Lab 9 — One authorization gate|||Authentication Lab 9 — Cổng phân quyền duy nhất', sub: 'The same idea of one gate for every check, written without a framework.|||Cùng ý tưởng một cổng cho mọi phép kiểm, viết không cần framework.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-0-8-bat-dau-tai-day', title: 'Testing — Start here|||Testing — Bắt đầu tại đây', sub: 'Table-driven tests, and why a test must be able to go red.|||Test bảng (table-driven) và vì sao test phải đỏ được.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'OWASP — Authorization Testing Automation Cheat Sheet', 'Ý tưởng ma trận quyền: liệt kê vai trò × tài nguyên, test tự động từng ô.', 'https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Testing_Automation_Cheat_Sheet.html'),
+  nguon('📘', 'OWASP — Authorization Testing Automation Cheat Sheet', 'The permission matrix idea: list roles × resources and test every cell automatically.|||Ý tưởng ma trận quyền: liệt kê vai trò × tài nguyên, test tự động từng ô.', 'https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Testing_Automation_Cheat_Sheet.html'),
 ].join('\n');
 const MA_APP = "type Perm = 'room:read' | 'room:write' | 'booking:create' | 'report:read';\nconst QUYEN: Record<User['role'], Perm[]> = {\n  student: ['room:read', 'booking:create'],\n  lecturer: ['room:read', 'booking:create'],\n  admin: ['room:read', 'room:write', 'booking:create', 'report:read'],\n};\nexport const Public = Reflector.createDecorator<boolean>({ transform: () => true });\nexport const CanPerm = Reflector.createDecorator<Perm>();\nexport const DuocDung = Reflector.createDecorator<boolean>({ transform: () => true });   // \"mọi người đã đăng nhập\" — phải khai rõ\nconst CurrentUser = createParamDecorator((_: unknown, c: ExecutionContext): User => c.switchToHttp().getRequest().user);\n\n@Injectable()\nclass JwtAuthGuard implements CanActivate {\n  constructor(private readonly jwt: JwtService, private readonly reflector: Reflector) {}\n  async canActivate(ctx: ExecutionContext) {\n    if (this.reflector.getAllAndOverride(Public, [ctx.getHandler(), ctx.getClass()])) return true;\n    const req = ctx.switchToHttp().getRequest();\n    const token = /^Bearer (.+)$/.exec(req.headers.authorization ?? '')?.[1];\n    const p = token && (await this.jwt.verifyAsync(token).catch(() => null));\n    if (!p) throw new UnauthorizedException();\n    req.user = { id: Number(p.sub), role: p.role };\n    return true;\n  }\n}\n@Injectable()\nclass PermGuard implements CanActivate {\n  constructor(private readonly reflector: Reflector) {}\n  canActivate(ctx: ExecutionContext) {\n    const dich = [ctx.getHandler(), ctx.getClass()];\n    if (this.reflector.getAllAndOverride(Public, dich) || this.reflector.getAllAndOverride(DuocDung, dich)) return true;\n    const perm = this.reflector.getAllAndOverride(CanPerm, dich);\n    if (!perm && process.env.PHA === 'mo') return true;                    // thử phá: mặc định MỞ\n    if (!perm) throw new ForbiddenException('Route chưa khai quyền');          // mặc định ĐÓNG\n    const u: User = ctx.switchToHttp().getRequest().user;\n    if (!QUYEN[u.role].includes(perm)) throw new ForbiddenException();\n    return true;\n  }\n}";
 const MA_CTRL = "@Controller()\nclass AppController {\n  constructor(private readonly s: Store) {}\n  private bk(u: User, id: number, act: 'read' | 'cancel' | 'approve') {\n    const b = this.s.bookings.find((x) => x.id === id);\n    const a = abilityFor(u);\n    if (!b || !a.can('read', subject('Booking', b))) throw new NotFoundException();\n    if (!a.can(act, subject('Booking', b))) throw new ForbiddenException();\n    return b;\n  }\n  @Get('rooms') @Public() rooms() { return this.s.rooms; }\n  @Post('rooms') @CanPerm('room:write') taoPhong(@Body() b: { code: string }) { const r = { id: this.s.rooms.length + 1, code: b.code }; this.s.rooms.push(r); return r; }\n  @Delete('rooms/:id') @HttpCode(204) @CanPerm('room:write') xoaPhong(@Param('id', ParseIntPipe) id: number) { this.s.rooms = this.s.rooms.filter((r) => r.id !== id); }\n  @Post('bookings') @CanPerm('booking:create') dat(@CurrentUser() u: User, @Body() b: { roomId: number }) {\n    const x: Booking = { id: 200 + this.s.bookings.length, ownerId: u.id, roomId: b.roomId, status: 'PENDING', phone: '-' }; this.s.bookings.push(x); return x;\n  }\n  @Get('bookings/:id') @DuocDung() xem(@CurrentUser() u: User, @Param('id', ParseIntPipe) id: number) { return this.bk(u, id, 'read'); }\n  @Delete('bookings/:id') @DuocDung() huy(@CurrentUser() u: User, @Param('id', ParseIntPipe) id: number) { const b = this.bk(u, id, 'cancel'); b.status = 'CANCELLED'; return b; }\n  @Patch('bookings/:id/approve') @DuocDung() duyet(@CurrentUser() u: User, @Param('id', ParseIntPipe) id: number) { const b = this.bk(u, id, 'approve'); b.status = 'APPROVED'; return b; }\n  @Get('reports/usage') @QuyenBaoCao bao() { return { dat: this.s.bookings.length }; }\n}";
@@ -97,8 +97,8 @@ export default {
 
 <h3>💼 On the job</h3>
 <p>Attach the matrix table to the pull request description. Business analysts and the client's QA can review it without reading TypeScript, and when the client says "lecturers should also cancel bookings in their rooms", the change is one cell in the table, one line in the policy, and one test that turns from red to green.</p>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -170,8 +170,8 @@ ${NGUON}
 
 <h3>💼 Tình huống đi làm</h3>
 <p>Đính bảng ma trận vào mô tả pull request. BA và QA của khách hàng review được mà không cần đọc TypeScript, và khi khách nói "giảng viên cũng được huỷ lịch trong phòng của mình", thay đổi là một ô trong bảng, một dòng trong policy, và một test chuyển từ đỏ sang xanh.</p>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

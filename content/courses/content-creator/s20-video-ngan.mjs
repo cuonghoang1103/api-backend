@@ -5,21 +5,21 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa'],
-  [2, 'Bản đồ chương'],
-  [3, 'Giải phẫu một video ngắn — ba đoạn, không hơn'],
-  [4, 'Độ dài & tỉ lệ — số liệu đã kiểm ở Chương 1'],
-  [5, 'Vùng an toàn 9:16 — ba nền tảng, cùng một ước lượng'],
-  [6, 'Quay dọc: Pocket 3 xoay màn hình, iPhone chỉ xoay máy'],
-  [7, 'Sáu khung cho một video ngắn — "1 dòng CSS đổi cả giao diện"'],
-  [8, 'Ba kiểu video ngắn bạn sẽ quay nhiều nhất'],
-  [9, 'Quay dồn 10 video ngắn — một buổi, không phải mười buổi'],
-  [10, 'Dựng giữ chân — bảng tra: đã học ở đâu, thêm gì cho video ngắn'],
-  [11, 'Nhạc thịnh hành — có giới hạn cho tài khoản doanh nghiệp'],
-  [12, 'Đăng chéo — một bản gốc, nhiều bản riêng'],
-  [13, 'Đọc đúng số liệu của video ngắn'],
-  [14, 'Checklist trước khi đăng'],
-  [15, 'Thực hành chương 20'],
+  [1, ['Cover', 'Bìa']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Anatomy of a short video: three parts, no more', 'Giải phẫu một video ngắn — ba đoạn, không hơn']],
+  [4, ['Length & aspect ratio: the figures checked in Chapter 1', 'Độ dài & tỉ lệ — số liệu đã kiểm ở Chương 1']],
+  [5, ['The 9:16 safe area: three platforms, one shared estimate', 'Vùng an toàn 9:16 — ba nền tảng, cùng một ước lượng']],
+  [6, ['Filming vertically: turn the Pocket 3\'s screen, or simply turn the iPhone', 'Quay dọc: Pocket 3 xoay màn hình, iPhone chỉ xoay máy']],
+  [7, ['Six frames for one short: "1 line of CSS changes the whole interface"', 'Sáu khung cho một video ngắn — "1 dòng CSS đổi cả giao diện"']],
+  [8, ['The three kinds of short you will film most', 'Ba kiểu video ngắn bạn sẽ quay nhiều nhất']],
+  [9, ['Batch filming 10 shorts: one session, not ten', 'Quay dồn 10 video ngắn — một buổi, không phải mười buổi']],
+  [10, ['Editing for retention: where you learned it, what shorts add', 'Dựng giữ chân — bảng tra: đã học ở đâu, thêm gì cho video ngắn']],
+  [11, ['Trending music has limits for business accounts', 'Nhạc thịnh hành — có giới hạn cho tài khoản doanh nghiệp']],
+  [12, ['Cross-posting: one master, several versions', 'Đăng chéo — một bản gốc, nhiều bản riêng']],
+  [13, ['Reading short-video numbers correctly', 'Đọc đúng số liệu của video ngắn']],
+  [14, ['Checklist before posting', 'Checklist trước khi đăng']],
+  [15, ['Chapter 20 practice', 'Thực hành chương 20']],
 ];
 
 export default {
@@ -58,7 +58,7 @@ ${gallery('cr-20', SLIDES)}
 <p class="lead">The instinct when you first try a short is to take a piece of a longer video, trim it, and post it. That almost never works, because a short is not a smaller long video — it is a different machine with exactly three moving parts, built to survive the first three seconds and the swipe reflex that follows. This lesson gives you that shape, the length limits you almost never have to worry about, and the one number in this chapter you should not trust blindly.</p>
 
 <h3>Three parts, no more</h3>
-${slide('cr-20', 3, 'Giải phẫu một video ngắn — ba đoạn, không hơn')}
+${slide('cr-20', 3, 'Anatomy of a short video: three parts, no more')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Hook (0–3s)</span><span class="v">Picture, on-screen text and the first spoken sentence firing together — the same three layers Lesson 3.1 already taught you, now compressed into the opening beat of every single short.</span></div>
   <div class="kv"><span class="k">One idea only</span><span class="v">No "by the way" digressions, no second topic squeezed in because it fit. A short earns the right to wander nowhere — that space belongs to the long-form videos in later chapters.</span></div>
@@ -67,16 +67,16 @@ ${slide('cr-20', 3, 'Giải phẫu một video ngắn — ba đoạn, không hơ
 <p>The middle section is where beginners lose the format without realizing it. A long-form video can afford a tangent — a related story, a caveat, a joke — because the viewer has already committed to minutes of your time. A short has committed a viewer for seconds, and every sentence that is not the promised idea is a place for them to swipe away. Audience retention (Lesson 3.1) drops fastest right at the point a video stops delivering what its hook promised; in a 30-second video that point arrives almost immediately.</p>
 
 <h3>How long is "short," on each platform</h3>
-${slide('cr-20', 4, 'Độ dài & tỉ lệ — số liệu đã kiểm ở Chương 1')}
+${slide('cr-20', 4, 'Length & aspect ratio: the figures checked in Chapter 1')}
 <p>This table is the same data Lesson 1.1 already verified, reused here because it answers a question every beginner asks first: "how long can my short be?" YouTube Shorts allows up to 3 minutes since 15 October 2024, Instagram Reels the same since Adam Mosseri announced it in January 2025, TikTok's ordinary uploads run well past 10 minutes, and Facebook Reels carries no length limit at all since every video there became a Reel in June 2025. The videos in this chapter target <strong>20 to 60 seconds</strong> — a fraction of any of those caps. Length is essentially never your real constraint; holding attention for the seconds you actually use is.</p>
 
 <h3>The vertical 9:16 safe zone — the one number here you should not trust blindly</h3>
-${slide('cr-20', 5, 'Vùng an toàn 9:16 — ba nền tảng, cùng một ước lượng')}
+${slide('cr-20', 5, 'The 9:16 safe area: three platforms, one shared estimate')}
 <p>Lesson 7.3 already warned you about this, and it is worth repeating with three platforms side by side: none of TikTok, Reels or Shorts publishes an official pixel or percentage spec for where their own UI (username, caption, action buttons) will sit on top of your video, and every one of those interfaces changes over time. The green zone on the slide is one shared estimate drawn for all three, not three separately measured numbers. Treat any specific figure — including this one — as a starting guess, then verify it the only reliable way: export a test clip with a grid overlay and open it in the real app on a real phone.</p>
 <div class="callout ok"><p><strong>Tip:</strong> since so many people scroll shorts with the sound off, test your hook muted before anything else — the same trick Lesson 3.1 taught you for long-form openings, just more urgent here because the swipe happens faster than the audio has time to matter.</p></div>
 
 <h3>A full example: the loop from slide 3, in six shots</h3>
-${slide('cr-20', 7, 'Sáu khung cho một video ngắn — "1 dòng CSS đổi cả giao diện"')}
+${slide('cr-20', 7, 'Six frames for one short: "1 line of CSS changes the whole interface"')}
 <p>Lesson 4.3's full worked example — "3 Git mistakes new developers make," an 8-shot, 60-second vertical short — already promised you this chapter would cover shooting and posting shorts in depth. Add the durations in that table (3+3+8+5+8+5+8+5) and you get 45 seconds of planned footage, squarely inside the 20–60-second target above. This chapter's own six-shot example works the same way, but makes the loop mechanic visible: <strong>shot 1</strong> is a hook delivered straight to camera, MCU, and <strong>shot 6</strong> closes on the exact same shot size and body position, delivering the CTA. Nothing about the footage announces "this is where it loops" — the loop lives entirely in matching the frame and the line, which is precisely the pitfall below.</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — treating the loop as an editing trick.</strong> Crossfading the last frame into the first, or adding a whoosh transition at the very end, does not create a loop; it creates a visible seam a viewer notices as "oh, it restarted." A real loop is a writing and directing decision made before you press record: the closing line finishes the sentence the opening line started, or the closing gesture mirrors the opening one, so the cut from frame 999 back to frame 1 reads as continuous rather than repeated.</p></div>
 <p class="note-ct"><strong>Next:</strong> Lesson 20.2 puts a camera in your hand and turns this three-part shape into something you can actually shoot — vertical setup on the Pocket 3 and iPhone, the three kinds of short you will make most often, and a batching routine for shooting ten of them in one sitting.</p>
@@ -175,7 +175,7 @@ ${slide('cr-20', 7, 'Sáu khung cho một video ngắn — "1 dòng CSS đổi c
 <p class="lead">Both of your main cameras handle 9:16 natively — no third-party app, no cropping guesswork. This lesson sets up the Pocket 3 and iPhone for vertical shooting, names the three kinds of short you will make over and over, and gives you a batching routine so ten scripts turn into ten finished clips in one sitting instead of ten separate outings.</p>
 
 <h3>Pocket 3 rotates its screen, iPhone rotates the whole body</h3>
-${slide('cr-20', 6, 'Quay dọc: Pocket 3 xoay màn hình, iPhone chỉ xoay máy')}
+${slide('cr-20', 6, 'Filming vertically: turn the Pocket 3\'s screen, or simply turn the iPhone')}
 <p>Per DJI's own spec page, rotating the Pocket 3's 2-inch touchscreen 90° reframes the gimbal into 9:16 without cropping anything later, and it is not limited to one resolution: <strong>3K vertical is 1728×3072</strong>, <strong>2.7K vertical is 1512×2688</strong>, and <strong>1080p vertical is 1080×1920</strong> — all available at 24, 25, 30, 48, 50 and 60 fps, the same frame-rate range as shooting horizontal. The iPhone 16 Pro Max has no equivalent screen-rotation trick; you physically turn the phone 90° and it records vertical 4K or 1080p directly.</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Shoot 1080p vertical when…</span><span class="v">You plan to post the clip close to straight, with no further crop or zoom — lighter files, faster export, less to manage across a batch of ten.</span></div>
@@ -185,11 +185,11 @@ ${slide('cr-20', 6, 'Quay dọc: Pocket 3 xoay màn hình, iPhone chỉ xoay má
 <p>Resolution is also a storage decision, not just a punch-in decision — the GB-per-minute table from Lesson 6.4 applies here exactly as it does to any other footage: 3K vertical eats through a memory card noticeably faster than 1080p vertical at the same frame rate. For a batch of ten shorts in one sitting (the next section), that difference is the gap between finishing the day on one card and stopping halfway through to swap cards — worth deciding before you start, not after card 1 fills up.</p>
 
 <h3>Three shapes of short you will shoot most</h3>
-${slide('cr-20', 8, 'Ba kiểu video ngắn bạn sẽ quay nhiều nhất')}
+${slide('cr-20', 8, 'The three kinds of short you will film most')}
 <p>Almost every short you make will be one of three shapes, and each one leans on a skill from an earlier chapter. <strong>Talking head</strong> — straight to camera, one idea, 20–40 seconds — is the Pocket 3 on a mini tripod or handheld with ActiveTrack doing the framing work for you (Lesson 10.3). <strong>Screen-plus-face tutorials</strong> cut between a face frame for the opening and closing lines and a screen recording for the demo in between (Lesson 22.2 covers screen recording itself) — one code trick, one keyboard shortcut, nothing more. <strong>B-roll montage with voiceover</strong> has no shot of you talking to camera at all; it is cut to audio recorded separately (Lesson 9.4), which suits a journey or behind-the-scenes short better than a talking head does.</p>
 
 <h3>Batch ten shorts in one sitting, not ten sittings</h3>
-${slide('cr-20', 9, 'Quay dồn 10 video ngắn — một buổi, không phải mười buổi')}
+${slide('cr-20', 9, 'Batch filming 10 shorts: one session, not ten')}
 <p>The six steps on the slide are not a shortcut invented for this chapter — they are Chapters 2, 3, 4 and 11 applied at short-form speed. Write the ten hooks and scripts before you touch a camera (Lessons 3.1/3.3): improvising on the spot burns memory-card space and energy in equal amounts. Group scripts that share a topic or setting so you are not re-lighting and re-mic'ing between every clip, since gear setup is the biggest real cost of a shoot (Lesson 2.3). Shoot in order, 1–3 takes per hook, and rename and back up the footage the same day using the naming convention from Lesson 11.1 — six months from now, a filename with the hook's first few words in it is the only thing that will still make sense.</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — "batching" as an excuse to shoot one continuous roll.</strong> Batching ten shorts means one setup session, not one unbroken take. Recording all ten scripts back to back without stopping the camera recreates exactly the "shoot a 20–30-minute roll, sort it out later" problem Chapter 4 spent a whole lesson fixing — it just wears a more efficient-sounding name. Stop the camera between videos, even when the setup does not change.</p></div>
 <p class="note-ct"><strong>Next:</strong> Lesson 20.3 turns this pile of short, labelled clips into an edit that actually holds attention — tighter pacing, word-by-word captions, and the trending-music limits that show up the moment you switch to a Business account.</p>
@@ -282,12 +282,12 @@ ${slide('cr-20', 9, 'Quay dồn 10 video ngắn — một buổi, không phải 
 <p class="lead">This lesson does not introduce a new editing tool. It takes techniques you already have from Chapters 12, 14, 16 and 17 and tells you exactly how much harder to lean on each one when the whole video is 20 to 60 seconds long — plus one trap that only appears once you switch a social account to Business.</p>
 
 <h3>Everything you already know, turned up</h3>
-${slide('cr-20', 10, 'Dựng giữ chân — bảng tra: đã học ở đâu, thêm gì cho video ngắn')}
+${slide('cr-20', 10, 'Editing for retention: where you learned it, what shorts add')}
 <p>Pacing and dead air (Lesson 14.3) get cut even tighter here — a short has no room for a single wasted second the way a longer video occasionally can. Captions (Lesson 16.3) move from "helpful for sound-off viewers" to "the main event": a word-by-word, karaoke-style caption that highlights in sync with the voice reads faster than a static subtitle block and matches how people actually scroll shorts muted. Punch-in and easing (Lessons 12.2/17.2) work best used sparingly here — one or two deliberate zooms, right at the hook and right at the main point, not scattered across every cut the way a longer explainer might use them. A whoosh or click (Lesson 14.4) earns its place marking the one transition that matters: hook into the main idea. On-screen text (Lesson 16.2) is most valuable in the opening beat specifically, since that is the moment a muted scroller decides whether to stop.</p>
 <p>Put that into a concrete habit: hold the frame steady through the hook — zooming right when you are trying to earn attention competes with the words doing that job — then place your one punch-in as the main idea lands, a modest push rather than a dramatic one, so the frame still reads as the same shot instead of a new angle. Pull sound effects from CapCut's own built-in library (Lesson 14.4) rather than hunting for something more elaborate; a single clean whoosh or click does the job, and layering several effects onto one 30-second video tires a viewer who is still deciding whether to keep watching — the opposite of what a short needs.</p>
 
 <h3>Trending music has limits once you flip to a Business account</h3>
-${slide('cr-20', 11, 'Nhạc thịnh hành — có giới hạn cho tài khoản doanh nghiệp')}
+${slide('cr-20', 11, 'Trending music has limits for business accounts')}
 <p>TikTok's own help documentation confirms this directly: a Business account's <strong>Add Sound</strong> picker shows only the <strong>Commercial Music Library (CML)</strong> — roughly a million tracks TikTok calls free for businesses — and the ordinary trending-sound catalog simply is not there anymore. Instagram runs the same pattern on the other side: a Business account is limited to its own separate, commercially-cleared music library (Sound Collection), distinct from the fuller catalog a personal or creator account sees. This is a genuinely different library from CapCut's own "Commercial Music" collection covered in Lesson 12.3, but it carries the identical caveat: cleared specifically for use on TikTok itself, with no stated guarantee for anywhere else.</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — assuming CML-cleared music travels with the file.</strong> A track from TikTok's Commercial Music Library is confirmed safe on TikTok. Export that same file and post it to YouTube, and it can still trigger a Content ID claim there — the same lesson Lesson 12.3 already taught about CapCut's bundled library, just for a second, separate music source. If a short is going to more than one platform, pick music you have separately confirmed is cleared for each one.</p></div>
 <p>The trade-off is real and worth knowing before you build a whole posting habit around trending sounds: Business and Creator accounts unlock the detailed analytics Lesson 20.4 reads (watch time, completion rate), but they narrow which music you can tap "Add Sound" and use. Neither choice is wrong — just decide with the trade-off in view, not after you have already committed a month of content to a trending track. For a course channel built around cuongthai.com, the analytics side of that trade-off usually wins: reading real watch-time and completion numbers (Lesson 20.4) tells you which hooks and topics actually work, which matters more over a semester than access to whatever sound is trending this particular week.</p>
@@ -373,12 +373,12 @@ ${slide('cr-20', 11, 'Nhạc thịnh hành — có giới hạn cho tài khoản
 <p class="lead">The edit is done. What is left decides whether it gets seen at all: exporting once cleanly instead of re-uploading a watermarked file everywhere, and reading analytics that changed meaning partway through this year without you necessarily noticing.</p>
 
 <h3>Cross-posting without the tells</h3>
-${slide('cr-20', 12, 'Đăng chéo — một bản gốc, nhiều bản riêng')}
+${slide('cr-20', 12, 'Cross-posting: one master, several versions')}
 <p>Start from one clean master export with Watermark set to Remove (Lesson 12.4's per-export setting, not a saved preference) and write a separate description for each destination — copying one caption into all four apps is the single fastest way to look like an automated repost. Re-uploading a TikTok export straight to Reels, watermark and all, still reaches your existing followers there just fine; what actually gets throttled is the wider <strong>algorithmic distribution</strong> to people who do not already follow you, a policy Instagram confirmed back in February 2021 and Lesson 2.4 already covered. Re-exporting a clean version from CapCut for each platform costs a few extra minutes and avoids that ceiling entirely.</p>
 <p>"Separate description" means more than swapping a sentence — it means writing for how each platform actually gets found, the same split Lesson 1.1 drew between the four platforms. TikTok and Reels are discovery feeds shown to strangers who do not follow you yet, so relevant hashtags earn their place in the caption. YouTube is closer to a search engine (Lesson 1.1 again), so the title and description carry more weight when they contain the words someone would actually type looking for this exact tip. The same ten words copy-pasted everywhere serves neither goal well.</p>
 
 <h3>Reading the right numbers</h3>
-${slide('cr-20', 13, 'Đọc đúng số liệu của video ngắn')}
+${slide('cr-20', 13, 'Reading short-video numbers correctly')}
 <p>Each platform names its short-form retention signal differently, and knowing the right name is most of the battle. On <strong>TikTok Studio</strong> (<strong>Profile → menu → TikTok Studio → Analytics → Content → tap a video</strong>), the two figures that matter are <strong>Average Watch Time</strong> and <strong>Completion Rate</strong> — how long people watch and what share finish the whole clip. On <strong>YouTube</strong>, Studio's Shorts tab reports <strong>"Viewed vs. Swiped Away"</strong>, the percentage of people who chose to watch instead of scrolling past in the feed — the single strongest signal for whether a hook is working, since it measures a decision made before your one idea even starts.</p>
 <p>YouTube also gives Shorts a direct, creator-controlled bridge to a longer video: the <strong>"Related video"</strong> link, set up in <strong>YouTube Studio → Content → open the Short → Related video → Save</strong>. It needs <strong>advanced feature access</strong>, and the target video must be public or unlisted — miss either condition and the option will not show up. Done right, viewers see a clickable link sitting just below your channel handle inside the Short player itself, pointing straight at the long-form video, live stream or second Short you chose.</p>
 <div class="callout warn"><p><strong>"View" changed meaning on 24 August 2026:</strong> every format — long-form, Shorts, live — now counts a view the instant playback starts, with no minimum watch-time threshold, extending what already applied to Shorts alone since March 2025. YouTube states this does not affect creator earnings or Partner Program eligibility, and the old, stricter number survives in Analytics under a new name: <strong>"Engaged views."</strong> A raw view count going up after that date does not by itself mean retention improved — Engaged views, Completion Rate and Viewed vs. Swiped Away are the numbers that still mean what you think they mean.</p></div>

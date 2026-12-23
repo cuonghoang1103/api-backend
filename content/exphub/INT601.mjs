@@ -38,7 +38,7 @@ git --version`,
 docker run --name clinic-db \\
   -e POSTGRES_PASSWORD=clinic \\
   -e POSTGRES_DB=clinic \\
-  -p 5432:5432 -d postgres:16
+  -p 127.0.0.1:5432:5432 -d postgres:16
 
 # Kiem tra da chay
 docker ps
@@ -84,11 +84,11 @@ cd web && npm install && npm install axios react-router-dom
   <span class="lc-cta">TẢI VỀ →</span>
 </a>
 
-<h3>🅑 IntelliJ IDEA Community — IDE cho backend</h3>
-<p>Bản Community miễn phí là đủ cho đồ án này. Nó hiểu Maven, Spring, Lombok và có debugger tốt. Mở thư mục dự án Spring Boot bạn tải từ start.spring.io.</p>
+<h3>🅑 IntelliJ IDEA — IDE cho backend</h3>
+<p>Từ bản 2025.3 chỉ còn một bản tải; phần lõi miễn phí (bản Community cũ) là đủ cho đồ án này. Nó hiểu Maven, Spring, Lombok và có debugger tốt. Mở thư mục dự án Spring Boot bạn tải từ start.spring.io.</p>
 <a class="link-card dl" href="https://www.jetbrains.com/idea/download/" target="_blank" rel="noopener">
   <span class="lc-ico">⬇️</span>
-  <span class="lc-body"><span class="lc-title">Tải IntelliJ IDEA (Community)</span><span class="lc-sub">jetbrains.com — kéo xuống mục "Community Edition" (miễn phí).</span></span>
+  <span class="lc-body"><span class="lc-title">Tải IntelliJ IDEA</span><span class="lc-sub">jetbrains.com — một bản tải duy nhất, dùng phần lõi miễn phí.</span></span>
   <span class="lc-cta">TẢI VỀ →</span>
 </a>
 

@@ -14,6 +14,11 @@ export function theoNgonNgu<T extends Muc>(r: T, lang: 'vi' | 'en'): T {
   return { ...r, title: r.titleEn, description: r.descriptionEn ?? r.description, titleEn: r.title, descriptionEn: r.description };
 }
 
+/** Bài đọc của bước theo ngôn ngữ đang xem; chưa có bản tiếng Anh ⇒ bài tiếng Việt (khung bước tự ghi chú). */
+export function baiDocTheoNgu(d: { body?: string | null; bodyEn?: string | null } | null | undefined, lang: 'vi' | 'en'): string {
+  return (lang === 'en' ? d?.bodyEn?.trim() : '') || d?.body?.trim() || '';
+}
+
 export const nhomCua = (r: Pick<Muc, 'type' | 'nhom'>): RoadmapNhomT => r.nhom ?? (r.type === 'role' ? 'nghe' : 'ky-nang');
 
 /** Bỏ dấu tiếng Việt (kể cả đ), chữ thường, gộp khoảng trắng. */
@@ -29,6 +34,7 @@ const TU_KHAC: Record<string, string> = {
   'data-engineer': 'ky su du lieu',
   'data-scientist': 'khoa hoc du lieu',
   'ai-engineer': 'tri tue nhan tao ky su ai llm rag agent',
+  fde: 'fde ky su trien khai tai khach hang trien khai ai solution engineer implementation automation agent n8n',
   devops: 'trien khai van hanh ci cd ha tang',
   dsa: 'cau truc du lieu giai thuat thuat toan',
   leetcode: 'phong van code giai thuat thuat toan',

@@ -503,7 +503,7 @@ export default {
 <p>Exchange-value (the ratio at which goods trade) is just the <em>outward form</em> of value. Two very different use-values (a coat and 20m of cloth) exchange because they contain equal amounts of the same thing: human labor.</p>
 
 <h3>The magnitude of value — the key formula</h3>
-<div class="formula"><span class="lbl">Lượng giá trị của hàng hóa</span> Value = Socially-Necessary Labor Time (SNLT)</div>
+<div class="formula"><span class="lbl">Magnitude of the value of a commodity (Lượng giá trị của hàng hóa)</span> Value = Socially-Necessary Labor Time (SNLT)</div>
 <p>Not the time <em>you personally</em> take, but the time required <strong>on average</strong> under normal conditions and average skill/intensity. A lazy worker's extra hours don't add value.</p>
 
 <h3>Worked example — why faster production lowers value</h3>
@@ -565,7 +565,7 @@ export default {
 
 <h3>The law of value — the invisible regulator</h3>
 <p>The <strong>law of value</strong> says production and exchange must be based on socially-necessary labor time. It regulates the market through price fluctuating around value:</p>
-<div class="formula"><span class="lbl">Cơ chế</span> Price oscillates around Value; supply &amp; demand push it above/below, competition pulls it back</div>
+<div class="formula"><span class="lbl">Mechanism (Cơ chế)</span> Price oscillates around Value; supply &amp; demand push it above/below, competition pulls it back</div>
 <ul>
 <li><strong>Regulates production</strong> — capital flows to where price &gt; value (profitable), away from where price &lt; value.</li>
 <li><strong>Stimulates technology</strong> — those who beat SNLT win extra profit, so everyone innovates.</li>
@@ -680,11 +680,11 @@ export default {
 
 <h3>The trick of labor-power</h3>
 <p>The capitalist buys labor-power at its <strong>value</strong> (what it costs to keep the worker alive & able — say, 4 hours of labor). But labor-power can <em>work</em> longer than 4 hours — say 8. In the extra 4 hours the worker creates value the capitalist keeps for free. That unpaid, extra value is <strong>surplus value (m)</strong>.</p>
-<div class="formula"><span class="lbl">Giá trị hàng hóa</span> W = c + v + m</div>
+<div class="formula"><span class="lbl">Value of a commodity (Giá trị hàng hóa)</span> W = c + v + m</div>
 <p>where <strong>c</strong> = constant capital (machines, materials — value transferred, not created), <strong>v</strong> = variable capital (wages, buys labor-power), <strong>m</strong> = surplus value (created by labor beyond v).</p>
 
 <h3>The rate of surplus value — the degree of exploitation</h3>
-<div class="formula"><span class="lbl">Tỷ suất giá trị thặng dư</span> m&#39; = (m / v) × 100%</div>
+<div class="formula"><span class="lbl">Rate of surplus value (Tỷ suất giá trị thặng dư)</span> m&#39; = (m / v) × 100%</div>
 <p>It measures how much surplus the worker produces relative to their own wage — i.e. the <em>degree of exploitation</em>.</p>
 
 <h3>Worked example — compute m and m&#39;</h3>
@@ -739,7 +739,7 @@ export default {
 
 <h3>Capital accumulation & organic composition</h3>
 <p><strong>Accumulation</strong> = converting part of surplus value back into capital (buying more c and v to expand). As it proceeds, capitalists invest more in machines (c) relative to labor (v), raising the <strong>organic composition of capital</strong>:</p>
-<div class="formula"><span class="lbl">Cấu tạo hữu cơ của tư bản</span> OCC = c / v (tends to rise over time)</div>
+<div class="formula"><span class="lbl">Organic composition of capital (Cấu tạo hữu cơ của tư bản)</span> OCC = c / v (tends to rise over time)</div>
 <p>A rising c/v means more machinery per worker. It boosts productivity but, since only living labor (v) creates surplus, it also drives the long-run tendency of the profit rate to fall — a key Marxian idea.</p>
 
 <h3>The disguised forms of surplus value</h3>
@@ -748,7 +748,7 @@ export default {
 <div class="lz-layer"><span class="lz-lk">Interest (lợi tức)</span> The share of surplus paid to money-capital lenders.</div>
 <div class="lz-layer"><span class="lz-lk">Rent (địa tô)</span> The share of surplus captured by landowners.</div>
 </div>
-<div class="formula"><span class="lbl">Tỷ suất lợi nhuận</span> p&#39; = m / (c + v) × 100%</div>
+<div class="formula"><span class="lbl">Rate of profit (Tỷ suất lợi nhuận)</span> p&#39; = m / (c + v) × 100%</div>
 
 <h3>Worked example — profit rate vs surplus-value rate</h3>
 <div class="out"><strong>Given:</strong> c = 80, v = 20, m = 20.

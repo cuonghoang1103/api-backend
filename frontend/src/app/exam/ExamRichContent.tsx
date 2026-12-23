@@ -117,42 +117,28 @@ function ExamRichContent({ html, L, className = '', inline = false, loiGiai = fa
     // Đề thi có bài đọc code; trước đây hiện ra trắng trơn như bài học.
     void toMauTrong(el);
 
-    // ── Diagrams (mermaid) — only when a diagram block exists ──
-    const blocks = Array.from(el.querySelectorAll('pre.mermaid, code.language-mermaid, .language-mermaid'));
-    if (blocks.length) {
-      (async () => {
-        try {
-          const mermaid = (await import('mermaid')).default;
-          mermaid.initialize({
-            startOnLoad: false, theme: 'dark', securityLevel: 'strict',
-            suppressErrorRendering: true, fontFamily: 'ui-sans-serif, system-ui, sans-serif',
-          });
-          let i = 0;
-          for (const b of blocks) {
-            if (cancelled) return;
-            const src = (b.textContent || '').trim();
-            if (!src) continue;
-            const target = (b.closest('pre') as Element) || b;
-            try {
-              const { svg } = await mermaid.render(`exam-mmd-${idBase}-${i++}`, src);
-              if (cancelled) return;
-              const wrap = document.createElement('div');
-              wrap.className = 'exam-mermaid';
-              wrap.innerHTML = svg;
-              target.replaceWith(wrap);
-            } catch {
-              document.getElementById(`dexam-mmd-${idBase}-${i - 1}`)?.remove();
-              const note = document.createElement('div');
-              note.className = 'exam-mermaid-fail';
-              note.textContent = L === 'vi' ? 'Sơ đồ tạm thời không hiển thị được.' : 'Diagram could not be rendered.';
-              target.replaceWith(note);
-            }
-          }
-        } catch { /* mermaid failed to load — leave source text */ }
-      })();
+    // ── Diagrams (mermaid) — chung bộ vẽ với bài học (lib/soDo/soDo.ts): theo sáng/tối, cuộn ngang, xem toàn màn hình ──
+    const go: Array<() => void> = [];
+    const blocks = new Set([...el.querySelectorAll('pre.mermaid, code.language-mermaid, .language-mermaid')].map((b) => b.closest('pre') ?? b));
+    if (blocks.size) {
+      void import('@/lib/soDo/soDo').then(({ chuSoDo, thayBangSoDo }) => {
+        if (cancelled) return;
+        for (const b of blocks) {
+          const src = (b.textContent || '').trim();
+          if (!src) continue;
+          const wrap = document.createElement('div');
+          wrap.className = 'exam-mermaid';
+          go.push(thayBangSoDo(b, wrap, src, { hong: () => {
+            const note = document.createElement('div');
+            note.className = 'exam-mermaid-fail';
+            note.textContent = chuSoDo(b).hong;
+            b.replaceWith(note);
+          } }));
+        }
+      }).catch(() => { /* chưa tải được bộ vẽ: để nguyên chữ nguồn */ });
     }
 
-    return () => { cancelled = true; };
+    return () => { cancelled = true; go.forEach((f) => f()); };
   }, [content, idBase, L]);
 
   const cls = `rich-content max-w-none ${className}`;

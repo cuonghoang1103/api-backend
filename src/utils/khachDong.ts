@@ -26,3 +26,10 @@ export function khiKhachDong(res: Pick<Response, 'on' | 'writableFinished'>, onD
     onDong();
   });
 }
+
+/** Tín hiệu huỷ bắn khi khách đóng kết nối giữa chừng — truyền thẳng cho lời gọi AI. */
+export function tinHieuKhachDong(res: Pick<Response, 'on' | 'writableFinished'>): AbortSignal {
+  const c = new AbortController();
+  khiKhachDong(res, () => c.abort());
+  return c.signal;
+}

@@ -30,13 +30,13 @@ const taiLieu = doc('cci401-0-0-materials', 'Course materials|||Tài liệu tham
 <h3>🌐 Free, legitimate resources</h3>
 <ul>
 <li><a href="https://www.hofstede-insights.com/country-comparison-tool" target="_blank" rel="noopener">Hofstede Insights — Country Comparison Tool</a> (China vs Vietnam vs your home country)</li>
-<li><a href="https://www.mdbg.net/chinese/dictionary" target="_blank" rel="noopener">MDBG Chinese Dictionary</a> — tra chữ Hán &amp; pinyin trực tuyến</li>
-<li><a href="https://www.pleco.com/" target="_blank" rel="noopener">Pleco</a> — từ điển Hán-Anh có pinyin, tra thuật ngữ nhanh</li>
+<li><a href="https://www.mdbg.net/chinese/dictionary" target="_blank" rel="noopener">MDBG Chinese Dictionary</a> — look up Chinese characters &amp; pinyin online</li>
+<li><a href="https://www.pleco.com/" target="_blank" rel="noopener">Pleco</a> — Chinese–English dictionary with pinyin, quick term look-up</li>
 </ul>
 <h3>▶️ YouTube</h3>
 <ul>
-<li><a href="https://www.youtube.com/@AsianBossVN" target="_blank" rel="noopener">Asian Boss</a> — phỏng vấn đường phố về nhận thức văn hoá châu Á</li>
-<li><a href="https://www.youtube.com/@geerthofstede" target="_blank" rel="noopener">Hofstede Insights channel</a> — giải thích trực quan các chiều văn hoá</li>
+<li><a href="https://www.youtube.com/@AsianBossVN" target="_blank" rel="noopener">Asian Boss</a> — street interviews about cultural awareness in Asia</li>
+<li><a href="https://www.youtube.com/@geerthofstede" target="_blank" rel="noopener">Hofstede Insights channel</a> — visual explanations of the cultural dimensions</li>
 </ul>
 <div class="callout"><span class="badge">Study path</span>
 <ol>
@@ -559,13 +559,13 @@ export default {
   sections: [
     { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Ba nguồn tham khảo chính + tài liệu miễn phí, hợp pháp.', lessons: [taiLieu] },
     { title: 'Course introduction|||Giới thiệu môn học', description: 'Vì sao lý thuyết giao tiếp liên văn hoá quan trọng; lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan & khái niệm văn hoá|||Chapter 1 — Overview & the concept of culture', description: 'Mô hình tảng băng, thế giới quan, dân tộc-trung-tâm, thuyết tương đối văn hoá.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Chiều văn hoá Hofstede áp dụng cho TQ|||Chapter 2 — Hofstede\'s dimensions applied to China', description: 'Tập thể vs cá nhân, khoảng cách quyền lực, định hướng dài hạn.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Ngữ cảnh cao vs thấp (Hall)|||Chapter 3 — High- vs low-context (Hall)', description: 'Hàm ý ngoài lời, nói tránh, quan sát sắc mặt.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Phi ngôn ngữ & im lặng|||Chapter 4 — Nonverbal communication & silence', description: 'Ánh mắt, không gian cá nhân, ý nghĩa của im lặng.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Bản sắc, định kiến & cú sốc văn hoá|||Chapter 5 — Identity, stereotypes & culture shock', description: 'Định kiến, thiên kiến, mô hình chữ U.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Rào cản & hiểu lầm liên văn hoá|||Chapter 6 — Communication barriers & misunderstanding', description: 'Giả định tương đồng, khái quát hoá quá mức, lo âu liên văn hoá.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Năng lực giao tiếp liên văn hoá & thích nghi|||Chapter 7 — Intercultural competence & adaptation', description: 'Kiến thức-thái độ-kỹ năng, sự tỉnh thức, chiến lược hoà nhập Berry.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Tình huống Trung-Việt & ứng dụng|||Chapter 8 — China-Vietnam cases & application', description: 'Bẫy giả định tương đồng, nhập gia tuỳ tục, ba tình huống thực tế.', lessons: [c8, c8q] },
+    { title: 'Chapter 1 — Overview & the concept of culture|||Chương 1 — Tổng quan & khái niệm văn hoá', description: 'Mô hình tảng băng, thế giới quan, dân tộc-trung-tâm, thuyết tương đối văn hoá.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Hofstede\'s dimensions applied to China|||Chương 2 — Chiều văn hoá Hofstede áp dụng cho TQ', description: 'Tập thể vs cá nhân, khoảng cách quyền lực, định hướng dài hạn.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — High- vs low-context (Hall)|||Chương 3 — Ngữ cảnh cao vs thấp (Hall)', description: 'Hàm ý ngoài lời, nói tránh, quan sát sắc mặt.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Nonverbal communication & silence|||Chương 4 — Phi ngôn ngữ & im lặng', description: 'Ánh mắt, không gian cá nhân, ý nghĩa của im lặng.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Identity, stereotypes & culture shock|||Chương 5 — Bản sắc, định kiến & cú sốc văn hoá', description: 'Định kiến, thiên kiến, mô hình chữ U.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Communication barriers & misunderstanding|||Chương 6 — Rào cản & hiểu lầm liên văn hoá', description: 'Giả định tương đồng, khái quát hoá quá mức, lo âu liên văn hoá.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Intercultural competence & adaptation|||Chương 7 — Năng lực giao tiếp liên văn hoá & thích nghi', description: 'Kiến thức-thái độ-kỹ năng, sự tỉnh thức, chiến lược hoà nhập Berry.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — China-Vietnam cases & application|||Chương 8 — Tình huống Trung-Việt & ứng dụng', description: 'Bẫy giả định tương đồng, nhập gia tuỳ tục, ba tình huống thực tế.', lessons: [c8, c8q] },
   ],
 };

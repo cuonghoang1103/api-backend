@@ -22,7 +22,7 @@ const L127 = (en) => {
 
 <h3>${t('Exam Rules &amp; Time Allocation (120 Minutes · 100 Points)', 'Quy chế làm bài &amp; Phân bổ thời gian (120 phút · 100 điểm)')}</h3>
 <ul>
-<li>${t('<strong>Allowed tools:</strong> Blank Markdown/Word/Excel files or a blank sandbox project in CT Work, plus the blank <strong>Take-Home Toolkit</strong> from ', '<strong>Công cụ được phép dùng:</strong> Tệp Markdown/Word/Excel trắng hoặc một dự án thử trống trên CT Work, cộng thêm trang <strong>Bộ công cụ mang theo</strong> dạng trống ở ')}${dm('dm5-12-5-bo-cong-cu-mang-theo', 'Bài 12.5')}${t('. <strong>NOT allowed:</strong> Asking AI to draft your answers — write every answer by hand first, then open the Model Answer below to score yourself.', '. <strong>KHÔNG được phép:</strong> Nhờ AI viết hộ đáp án — hãy tự gõ toàn bộ câu trả lời bằng tay trước rồi mới mở Đáp án mẫu bên dưới để tự chấm.')}</li>
+<li>${t('<strong>Allowed tools:</strong> Blank Markdown/Word/Excel files or a blank sandbox project in CT Work, plus the blank <strong>Take-Home Toolkit</strong> from ', '<strong>Công cụ được phép dùng:</strong> Tệp Markdown/Word/Excel trắng hoặc một dự án thử trống trên CT Work, cộng thêm trang <strong>Bộ công cụ mang theo</strong> dạng trống ở ')}${dm('dm5-12-5-bo-cong-cu-mang-theo', t('Lesson 12.5', 'Bài 12.5'))}${t('. <strong>NOT allowed:</strong> Asking AI to draft your answers — write every answer by hand first, then open the Model Answer below to score yourself.', '. <strong>KHÔNG được phép:</strong> Nhờ AI viết hộ đáp án — hãy tự gõ toàn bộ câu trả lời bằng tay trước rồi mới mở Đáp án mẫu bên dưới để tự chấm.')}</li>
 <li>${t('<strong>Recommended pacing:</strong> Read Brief (5 min) → Q1 C1 PM (25 min) → Q2 C2 BA (25 min) → Q3 C3/C4 Design (25 min) → Q4 C5 QA/RTM (20 min) → Q5 Defense &amp; Scale (15 min) → Self-Review (5 min).', '<strong>Nhịp chia giờ gợi ý:</strong> Đọc đề (5 phút) → Câu 1 C1 PM (25 phút) → Câu 2 C2 BA (25 phút) → Câu 3 C3/C4 Thiết kế (25 phút) → Câu 4 C5 QA/RTM (20 phút) → Câu 5 Bảo vệ &amp; Doanh nghiệp (15 phút) → Soát bài (5 phút).')}</li>
 </ul>
 
@@ -160,7 +160,7 @@ ${tomTat([
   t('Final step of the entire course: complete the 15-question Comprehensive Course Quiz (12.8)!', 'Bước cuối cùng của toàn khoá: hoàn thành bài Kiểm tra tổng kết khoá 15 câu (12.8)!')
 ], en)}
 
-<p>${t('Cross-references: ', 'Đọc thêm: ')}${ac('software-architecture-and-design', 'swd392-luyen-pe', 'SWD392 — Đề mô phỏng PE 85 phút (Phòng khám)')} · ${ac('software-requirements', 'swr302-pe1-sp26-chua-tron-de', 'SWR302 — Luyện thi PE')} · ${ac('software-testing', 'swt301-pe-how-it-works', 'SWT301 — Cách làm đề thi PE')} · ${dm('dm5-12-5-bo-cong-cu-mang-theo', '12.5 — Bộ công cụ mang theo')}. ${t('Next: ', 'Bài tiếp: ')}${dm('dm5-12-quiz', t('12.8 — Final Course Comprehensive Quiz (15 Questions)', '12.8 — Kiểm tra tổng kết khoá (15 câu)'))}.</p>
+<p>${t('Cross-references: ', 'Đọc thêm: ')}${ac('software-architecture-and-design', 'swd392-luyen-pe', t('SWD392 — 85-minute mock PE (Clinic)', 'SWD392 — Đề mô phỏng PE 85 phút (Phòng khám)'))} · ${ac('software-requirements', 'swr302-pe1-sp26-chua-tron-de', t('SWR302 — PE practice', 'SWR302 — Luyện thi PE'))} · ${ac('software-testing', 'swt301-pe-how-it-works', t('SWT301 — How to do the PE', 'SWT301 — Cách làm đề thi PE'))} · ${dm('dm5-12-5-bo-cong-cu-mang-theo', t('12.5 — The take-home toolkit', '12.5 — Bộ công cụ mang theo'))}. ${t('Next: ', 'Bài tiếp: ')}${dm('dm5-12-quiz', t('12.8 — Final Course Comprehensive Quiz (15 Questions)', '12.8 — Kiểm tra tổng kết khoá (15 câu)'))}.</p>
 `);
 };
 

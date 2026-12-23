@@ -435,7 +435,7 @@ Quy tắc quyết định: NPV &gt; 0 -> CHẤP NHẬN dự án (tạo ra giá t
   ]]);
 
 const c6q = quiz('rmi301-quiz-6', 'Quiz 6 — NPV, IRR & real options|||Quiz 6 — NPV, IRR & real options', [
-  { id: 'q1', question: 'Theo quy tắc NPV, một dự án nên được chấp nhận khi nào?', options: ['NPV = 0', 'NPV &gt; 0', 'NPV &lt; 0', 'IRR = 0'], correctIndex: 1, explanation: 'NPV dương nghĩa là dự án tạo ra giá trị vượt vốn đầu tư ban đầu sau khi chiết khấu, nên nên được chấp nhận.' },
+  { id: 'q1', question: 'Theo quy tắc NPV, một dự án nên được chấp nhận khi nào?', options: ['NPV = 0', 'NPV > 0', 'NPV < 0', 'IRR = 0'], correctIndex: 1, explanation: 'NPV dương nghĩa là dự án tạo ra giá trị vượt vốn đầu tư ban đầu sau khi chiết khấu, nên nên được chấp nhận.' },
   { id: 'q2', question: 'IRR (Internal Rate of Return) được định nghĩa là gì?', options: ['Lãi suất phi rủi ro của thị trường', 'Tỷ lệ chiết khấu làm NPV của dự án bằng đúng 0', 'Tổng dòng tiền của dự án', 'Tỷ lệ lạm phát dự kiến'], correctIndex: 1, explanation: 'IRR là mức tỷ lệ chiết khấu mà tại đó NPV = 0 — tỷ suất sinh lời hoà vốn của chính dự án.' },
   { id: 'q3', question: 'Real option "quyền mở rộng" (option to expand) làm gì với giá trị một dự án?', options: ['Luôn làm giảm giá trị dự án', 'Có thể làm tăng giá trị tổng của dự án so với NPV tĩnh', 'Không ảnh hưởng gì đến giá trị dự án', 'Chỉ áp dụng cho dự án đã lỗ'], correctIndex: 1, explanation: 'Giá trị tổng = NPV tĩnh + giá trị các real option; quyền mở rộng khi dự án thành công làm tăng thêm giá trị này.' },
 ]);
@@ -559,15 +559,15 @@ export default {
     requirements: 'Kiến thức nền tài chính doanh nghiệp & xác suất thống kê cơ bản. Không cần công cụ đặc biệt — bảng tính (Excel/Google Sheets) là đủ cho các ví dụ tính toán trong môn.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Sách tham khảo (Jorion, Hull, Bodie/Kane/Marcus), tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Rủi ro tài chính là gì, vì sao phải quản trị, lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan & ERM|||Chapter 1 — Overview & ERM', description: 'Bốn loại rủi ro, quy trình quản trị rủi ro, risk appetite, ERM.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Đo lường rủi ro: VaR & ES|||Chapter 2 — Risk measurement: VaR & ES', description: 'Volatility, VaR (parametric/historical/Monte Carlo), Expected Shortfall.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Rủi ro thị trường & hedging|||Chapter 3 — Market risk & hedging', description: 'Bốn yếu tố rủi ro thị trường, hedge ratio, ví dụ forward FX.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Rủi ro tín dụng & thanh khoản|||Chapter 4 — Credit & liquidity risk', description: 'PD/LGD/EAD, Expected Loss, credit spread, LCR.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Danh mục & CAPM|||Chapter 5 — Portfolio theory & CAPM', description: 'Đa dạng hoá, biên hiệu quả Markowitz, CAPM & beta.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Định giá & đầu tư|||Chapter 6 — Valuation & investment', description: 'NPV, IRR, real options (trì hoãn/mở rộng/từ bỏ).', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Công cụ phái sinh|||Chapter 7 — Derivatives', description: 'Forward/futures, options (call/put), swaps, hedging vs đầu cơ.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — ERM tích hợp & Basel|||Chapter 8 — Integrated ERM & Basel', description: 'Ba trụ cột Basel, COSO ERM, quản trị & văn hoá rủi ro.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Sách tham khảo (Jorion, Hull, Bodie/Kane/Marcus), tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Rủi ro tài chính là gì, vì sao phải quản trị, lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — Overview & ERM|||Chương 1 — Tổng quan & ERM', description: 'Bốn loại rủi ro, quy trình quản trị rủi ro, risk appetite, ERM.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Risk measurement: VaR & ES|||Chương 2 — Đo lường rủi ro: VaR & ES', description: 'Volatility, VaR (parametric/historical/Monte Carlo), Expected Shortfall.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Market risk & hedging|||Chương 3 — Rủi ro thị trường & hedging', description: 'Bốn yếu tố rủi ro thị trường, hedge ratio, ví dụ forward FX.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Credit & liquidity risk|||Chương 4 — Rủi ro tín dụng & thanh khoản', description: 'PD/LGD/EAD, Expected Loss, credit spread, LCR.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Portfolio theory & CAPM|||Chương 5 — Danh mục & CAPM', description: 'Đa dạng hoá, biên hiệu quả Markowitz, CAPM & beta.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Valuation & investment|||Chương 6 — Định giá & đầu tư', description: 'NPV, IRR, real options (trì hoãn/mở rộng/từ bỏ).', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Derivatives|||Chương 7 — Công cụ phái sinh', description: 'Forward/futures, options (call/put), swaps, hedging vs đầu cơ.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Integrated ERM & Basel|||Chương 8 — ERM tích hợp & Basel', description: 'Ba trụ cột Basel, COSO ERM, quản trị & văn hoá rủi ro.', lessons: [c8, c8q] },
   ],
 };

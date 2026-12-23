@@ -1,0 +1,4 @@
+{
+ "dataeng-7-2-airflow": "Writing a DAG in Python · The execution date and its time trap · Sensors · Running it in Docker",
+ "dataeng-12-2-pipeline": "CDC from the lesson progress table · A star schema for learning data · dbt tests · An hourly Dagster schedule"
+}

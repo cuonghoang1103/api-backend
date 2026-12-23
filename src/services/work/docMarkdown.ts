@@ -19,6 +19,8 @@
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
 import remarkGfm from 'remark-gfm';
+import { BadRequestError } from '../../middleware/errorHandler.js';
+import { coHan, QuaHan } from '../../utils/coHan.js';
 
 export interface PmMark { type: string; attrs?: Record<string, unknown> }
 export interface PmNode {
@@ -46,6 +48,9 @@ interface Md {
   children?: Md[];
 }
 
+/** Thư viện đọc Markdown chậm theo bình phương với số ô bảng, dấu nhấn và danh sách lồng dở dang. Trang thật nặng nhất trong repo
+ * (155 KB, nhiều bảng) và 1 MB văn bản thường đều mất khoảng một giây trên máy rảnh; máy chủ thật chậm hơn nên hạn để rộng. */
+const HAN_DOC_MS = 8_000;
 const parser = unified().use(remarkParse).use(remarkGfm);
 
 /**
@@ -222,7 +227,15 @@ export interface ConvertedDoc {
  * Markdown ⇒ TipTap. `dropTitle`: bỏ tiêu đề mức 1 ĐẦU TIÊN khỏi nội dung (trang
  * có ô tiêu đề riêng, giữ lại thì thấy hai lần).
  */
-export function markdownToTiptap(md: string, opts: { dropTitle?: boolean } = {}): ConvertedDoc {
+export function markdownToTiptap(md: string, opts: { dropTitle?: boolean; hanMs?: number } = {}): ConvertedDoc {
+  try { return coHan(opts.hanMs ?? HAN_DOC_MS, () => chuyen(md, opts)); } catch (e) {
+    // `RangeError`: danh sách hay trích dẫn lồng hàng nghìn tầng làm tràn ngăn xếp.
+    if (e instanceof QuaHan || e instanceof RangeError) throw new BadRequestError('This Markdown took too long to convert. Split it into smaller pages and try again.', 'MARKDOWN_TOO_COMPLEX');
+    throw e;
+  }
+}
+
+function chuyen(md: string, opts: { dropTitle?: boolean }): ConvertedDoc {
   const tree = parser.parse(md.replace(/\r\n?/g, '\n')) as unknown as Md;
   const content = blocks(tree.children);
   const firstH1 = content.findIndex((b) => b.type === 'heading' && b.attrs?.level === 1);

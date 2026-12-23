@@ -27,10 +27,11 @@ import type { PaperFe } from './exam/moPhong.js';
 import { giaiMaThucThe, RE_THE_HTML } from '../utils/boTheHtml.js';
 import { prisma } from '../config/database.js';
 import { AppError } from '../middleware/errorHandler.js';
-import { llmComplete, checkTokenQuota, isAiAvailable, aiOffReason, circuitReopensInMs } from './interview/llm/index.js';
+import { llmComplete, checkTokenQuota, isAiAvailable, aiOffReason, circuitReopensInMs, HUY_NOI_BO, tatTranToken } from './interview/llm/index.js';
 import { isProEffective } from './pro.service.js';
 import { logger } from '../utils/logger.js';
-import { postAiAnswerComment, findCachedAiAnswer, buildAskedLabel } from './examComment.service.js';
+import { batDauLuot, laAdminMien, uocToken } from './llm/giuCho.js';
+import { postAiAnswerComment, findCachedAiAnswer, khoaDungLai } from './examComment.service.js';
 
 const MAX_QUESTION = 1500;
 const MAX_HISTORY = 12;
@@ -78,6 +79,10 @@ export interface ExamTutorAskOpts {
    * thì chạy model cao chính hãng tương đương, không thì CuongMini Free.
    */
   congAnthropicVe?: unknown;
+  /** Người hỏi đóng trang ⇒ dừng gọi AI, trả làn cho câu hỏi sau. */
+  signal?: AbortSignal;
+  /** Phải xếp hàng sau câu trước (`true`), rồi tới lượt (`false`). */
+  onCho?: (dangCho: boolean) => void;
 }
 
 async function assertPro(userId: number) {
@@ -161,9 +166,10 @@ export async function loadPracticeContext(questionId: number) {
   if (!Number.isInteger(questionId) || questionId <= 0) throw new AppError('Không tìm thấy câu hỏi.', 404);
   const question = await prisma.examQuestion.findUnique({
     where: { id: questionId },
-    include: { exam: { select: { title: true, course: { select: { courseCode: true } } } } },
+    include: { exam: { select: { title: true, isPublished: true, course: { select: { courseCode: true } } } } },
   });
-  if (!question || question.sectionId == null) throw new AppError('Không tìm thấy câu hỏi.', 404);
+  // Đề chưa công bố: câu đã gán chương cũng chưa được đưa ra luyện.
+  if (!question || question.sectionId == null || !question.exam.isPublished) throw new AppError('Không tìm thấy câu hỏi.', 404);
   return { question, courseLabel: question.exam.course?.courseCode || question.exam.title };
 }
 
@@ -344,14 +350,13 @@ async function napNguCanh(opts: ExamTutorAskOpts) {
     : loadPracticeContext(opts.questionId);
 }
 
-async function buildTutorCall(opts: ExamTutorAskOpts): Promise<{ system: string; messages: TutorMessage[] }> {
+function buildTutorCall(opts: ExamTutorAskOpts, { question, courseLabel }: Awaited<ReturnType<typeof napNguCanh>>): { system: string; messages: TutorMessage[] } {
   if (opts.mode === 'free_qa') {
     const q = (opts.question || '').trim();
     if (!q) throw new AppError('Hãy nhập câu hỏi.', 400);
     if (q.length > MAX_QUESTION) throw new AppError('Câu hỏi dài quá.', 400);
   }
   const luyen = opts.attemptId == null;
-  const { question, courseLabel } = await napNguCanh(opts);
   const questionBlock = buildQuestionBlock(question, luyen, opts.mode !== 'translate' && opts.mode !== 'hint');
   const userTurn = opts.mode === 'free_qa' ? (opts.question || '').trim() : MODE_INSTRUCTION[opts.mode];
 
@@ -383,25 +388,27 @@ export class DeadlineError extends Error {}
  * treo thật thì nó vẫn kêu.
  */
 export function withFirstTokenDeadline<T>(
-  chay: (onTok?: (d: string) => void) => Promise<T>,
+  chay: (onTok: ((d: string) => void) | undefined, dangCho: (cho: boolean) => void) => Promise<T>,
   ms: number,
   onToken?: (delta: string) => void,
 ): Promise<T> {
   return new Promise((resolve, reject) => {
-    let dongHo: ReturnType<typeof setTimeout> | null = setTimeout(
-      () => reject(new DeadlineError(`quá ${ms}ms mà chưa có chữ nào`)),
-      ms,
-    );
+    let dongHo: ReturnType<typeof setTimeout> | null = null;
+    let coChu = false;
     const tatDongHo = () => {
       if (dongHo) { clearTimeout(dongHo); dongHo = null; }
     };
+    const batDongHo = () => { tatDongHo(); dongHo = setTimeout(() => reject(new DeadlineError(`quá ${ms}ms mà chưa có chữ nào`)), ms); };
+    batDongHo();
+    // Xếp hàng sau câu khác của chính người hỏi không phải lỗi của cổng ⇒ chỉ tính giờ từ lúc được chạy.
+    const dangCho = (cho: boolean) => { if (coChu) return; if (cho) tatDongHo(); else batDongHo(); };
     // Chữ đầu tiên tới là tắt trần — từ đây model đã chứng minh nó sống.
     const boc = onToken
-      ? (d: string) => { tatDongHo(); onToken(d); }
+      ? (d: string) => { coChu = true; tatDongHo(); onToken(d); }
       : undefined;
-    chay(boc).then(
-      (v) => { tatDongHo(); resolve(v); },
-      (e) => { tatDongHo(); reject(e); },
+    chay(boc, dangCho).then(
+      (v) => { coChu = true; tatDongHo(); resolve(v); },
+      (e) => { coChu = true; tatDongHo(); reject(e); },
     );
   });
 }
@@ -419,7 +426,8 @@ async function goiTutorChinhHang(
   userId: number,
   ve: unknown,
   onToken?: (delta: string) => void,
-): Promise<{ text: string; biCat?: boolean } | null> {
+  signal?: AbortSignal,
+): Promise<{ text: string; biCat?: boolean; thieuKet?: boolean } | null> {
   const ch = await import('./agent/anthropicChinhHang/dinhTuyen.js');
   const { coKeyKhaDung } = await import('./agent/anthropicChinhHang/khoKey.js');
   const { xemHanMucChinhHang } = await import('./agent/anthropicChinhHang/hanMuc.js');
@@ -443,16 +451,16 @@ async function goiTutorChinhHang(
       const kq = await withFirstTokenDeadline(
         (tok) => ch.goiVanBanChinhHang({
           system, messages, model: m.model, hang: m.hang, maxTokens: 6000, userId, viec: 'exam_tutor',
-          ...(tok ? { onToken: tok } : {}), signal: ctl.signal,
+          ...(tok ? { onToken: tok } : {}), signal: signal ? AbortSignal.any([signal, ctl.signal]) : ctl.signal,
         }),
-        40_000,
+        choChuDau(),
         onToken ? (d) => { coChu = true; onToken(d); } : undefined,
       );
       logger.info('exam_tutor: rambo hỏng — đã trả lời bằng cổng Claude chính hãng', { model: m.model, hang: m.hang });
       return kq;
     } catch (err) {
       ctl.abort();
-      if (coChu) throw err;
+      if (coChu || signal?.aborted) throw err;
       logger.warn('exam_tutor: cổng chính hãng lỗi', { model: m.model, error: (err as Error).message });
       /* Hết key thì Free cũng hỏng y hệt — dừng; lỗi khác ⇒ thử ứng viên kế. */
       if ((err as { code?: string }).code === 'CONG_ANTHROPIC_HET_KEY') return null;
@@ -461,6 +469,9 @@ async function goiTutorChinhHang(
   return null;
 }
 
+/** Chờ chữ đầu tối đa bao lâu rồi chuyển cổng. */
+const choChuDau = (): number => Number(process.env.EXAM_TUTOR_CHO_CHU_MS) || 40_000;
+
 async function callTutor(
   system: string,
   messages: TutorMessage[],
@@ -468,8 +479,10 @@ async function callTutor(
   provider: TutorProvider | undefined,
   onToken?: (delta: string) => void,
   congAnthropicVe?: unknown,
-): Promise<{ text: string; biCat?: boolean }> {
-  const call = (purpose: 'exam_tutor' | 'chat_max', timeoutMs: number, onTok?: (delta: string) => void) => llmComplete({
+  signal?: AbortSignal,
+  onCho?: (dangCho: boolean) => void,
+): Promise<{ text: string; biCat?: boolean; thieuKet?: boolean }> {
+  const call = (purpose: 'exam_tutor' | 'chat_max', timeoutMs: number, onTok?: (delta: string) => void, huy = signal, khiCho = onCho) => llmComplete({
     step: 'generation',
     feature: 'exam',
     purpose,
@@ -482,6 +495,8 @@ async function callTutor(
     timeoutMs,
     userId,
     onToken: onTok,
+    signal: huy,
+    onCho: khiCho,
   });
 
   // Người dùng tự chọn tay — gọi thẳng, đợi đủ lâu (180s/lượt), không lùi
@@ -496,71 +511,81 @@ async function callTutor(
   // phút. Nếu ĐÃ có chữ rồi mới hỏng giữa chừng thì KHÔNG lùi — trộn output
   // của 2 model khác nhau vào cùng một câu trả lời còn tệ hơn báo lỗi.
   let gotDelta = false;
+  // Bỏ cuộc thì phải huỷ hẳn lời gọi: để nó chạy tiếp là một câu hỏi giữ hai làn (và tốn hai lần tiền).
+  const boCuoc = new AbortController();
   const ghiNhan = onToken ? (d: string) => { gotDelta = true; onToken(d); } : undefined;
   try {
     // Trần 40s chỉ áp cho quãng CHỜ CHỮ ĐẦU. Có chữ rồi thì để nó chảy hết,
     // dù câu trả lời dài tới đâu.
     return await withFirstTokenDeadline(
-      (tok) => call('exam_tutor', 60_000, tok),
-      40_000,
+      (tok, dangCho) => call('exam_tutor', 60_000, tok, signal ? AbortSignal.any([signal, boCuoc.signal]) : boCuoc.signal, (cho) => { dangCho(cho); onCho?.(cho); }),
+      choChuDau(),
       ghiNhan,
     );
   } catch (e) {
-    if (gotDelta) throw e;
+    boCuoc.abort(HUY_NOI_BO);
+    // Hàng chờ đầy hoặc chờ quá lâu: đổi cổng cũng phải xếp lại đúng hàng đó.
+    if (gotDelta || signal?.aborted || (e as { code?: string }).code === 'AI_QUA_NHIEU_LUOT') throw e;
     logger.warn('exam_tutor: rambo/opus lỗi hoặc quá 40s, thử cổng Claude chính hãng rồi mới tới chat_max', {
       error: e instanceof Error ? e.message : String(e),
       isDeadline: e instanceof DeadlineError,
     });
     /* Chỉ ném khi cổng chính hãng ĐÃ nhả chữ rồi mới gãy; còn lại trả null. */
-    const ch = await goiTutorChinhHang(system, messages, userId, congAnthropicVe, onToken);
+    const nha = await batDauLuot(userId, uocToken(system, messages, 6000), { gioiHan: !tatTranToken(), signal, mien: laAdminMien(userId), khiCho: onCho }).catch((e: unknown) => { throw new AppError((e as Error).message, 429, 'AI_QUA_NHIEU_LUOT'); });
+    const ch = await goiTutorChinhHang(system, messages, userId, congAnthropicVe, onToken, signal).finally(nha);
     if (ch) return ch;
     return call('chat_max', 180_000, onToken);
   }
 }
 
 /**
- * Luyện chương: kiểm câu hỏi TRƯỚC khi tra cache.
+ * Chuẩn bị một lượt hỏi, TRƯỚC khi tra câu trả lời có sẵn.
  *
- * Ở lối Phòng thi, cache được tra trước rồi mới nạp lượt thi. Lối luyện chương
- * không có lượt thi nào để chặn, nên phải tự chặn ở đây — không thì một
- * questionId bất kỳ (kể cả câu chưa gán chương) cũng trả được câu trả lời đã
- * cache của nó.
+ *  1. Kiểm quyền trên lượt thi / câu luyện trước tiên. Trước 23/12/2026 lối Phòng thi tra câu có sẵn rồi mới kiểm, nên gửi mã lượt thi
+ *     bất kỳ cũng lấy được lời giải kèm đáp án của một câu.
+ *  2. Nút bấm là câu hỏi đứng một mình ⇒ bỏ lịch sử và chữ client gửi kèm.
+ *  3. Câu gõ tay có lịch sử ⇒ không có `khoa`: không đọc, không ghi câu dùng chung — người sau chỉ thấy câu hỏi, không thấy lịch sử đã
+ *     dẫn tới câu trả lời đó.
  */
-async function chanCauLuyen(opts: ExamTutorAskOpts): Promise<void> {
-  if (opts.attemptId == null) await loadPracticeContext(opts.questionId);
+export function chuanBiDungLai(goc: ExamTutorAskOpts, question: Parameters<typeof khoaDungLai>[0]): { opts: ExamTutorAskOpts; khoa?: string } {
+  const opts = goc.mode === 'free_qa' ? goc : { ...goc, history: [], question: undefined };
+  if (opts.history?.length || (opts.mode === 'free_qa' && !opts.question?.trim())) return { opts };
+  return { opts, khoa: khoaDungLai(question, { mode: opts.mode, question: opts.question, noi: opts.attemptId != null ? 'chua-nop' : 'luyen' }) };
 }
 
-export async function askExamTutorStream(opts: ExamTutorAskOpts, onToken: (delta: string) => void): Promise<{ answer: string; cached: boolean }> {
-  await assertPro(opts.userId);
-  await chanCauLuyen(opts);
+export async function askExamTutorStream(goc: ExamTutorAskOpts, onToken: (delta: string) => void): Promise<{ answer: string; cached: boolean }> {
+  await assertPro(goc.userId);
+  const nguCanh = await napNguCanh(goc);
+  const { opts, khoa } = chuanBiDungLai(goc, nguCanh.question);
   // "Tiết kiệm" — câu hỏi này (chip cố định hoặc y hệt chữ tự do) đã có
   // CuongMini trả lời rồi thì trả lại NGAY, khỏi gọi AI + khỏi đăng trùng
   // bình luận. Cache HIT: không có delta nào, route gửi thẳng khung 'done'.
-  const cached = await findCachedAiAnswer(opts.questionId, buildAskedLabel(opts.mode, opts.question));
+  const cached = khoa ? await findCachedAiAnswer(opts.questionId, khoa) : null;
   if (cached) return { answer: cached, cached: true };
 
   await assertAiReady(opts.userId);
-  const { system, messages } = await buildTutorCall(opts);
-  const res = await callTutor(system, messages, opts.userId, opts.provider, onToken, opts.congAnthropicVe);
+  const { system, messages } = buildTutorCall(opts, nguCanh);
+  const res = await callTutor(system, messages, opts.userId, opts.provider, onToken, opts.congAnthropicVe, opts.signal, opts.onCho);
   /* Cắt giữa chừng thì PHẢI NÓI RA — xem `LLMResult.biCat`. */
   const answer = ((res.text || '').trim() + (res.biCat ? '\n\n> ⚠️ *Câu trả lời chạm trần độ dài nên bị cắt ở đây. Hỏi tiếp “nói tiếp phần còn lại” để nghe nốt.*' : '')).trim();
   if (!answer) throw new AppError('CuongMini chưa trả lời được. Thử lại nhé.', 400);
-  void postAiAnswerComment(opts.questionId, opts.mode, opts.question, answer);
+  if (khoa) void postAiAnswerComment(opts.questionId, opts.mode, opts.question, answer, res.biCat || res.thieuKet ? undefined : khoa);
   return { answer, cached: false };
 }
 
-export async function askExamTutor(opts: ExamTutorAskOpts): Promise<{ answer: string; cached: boolean }> {
-  await assertPro(opts.userId);
-  await chanCauLuyen(opts);
-  const cached = await findCachedAiAnswer(opts.questionId, buildAskedLabel(opts.mode, opts.question));
+export async function askExamTutor(goc: ExamTutorAskOpts): Promise<{ answer: string; cached: boolean }> {
+  await assertPro(goc.userId);
+  const nguCanh = await napNguCanh(goc);
+  const { opts, khoa } = chuanBiDungLai(goc, nguCanh.question);
+  const cached = khoa ? await findCachedAiAnswer(opts.questionId, khoa) : null;
   if (cached) return { answer: cached, cached: true };
 
   await assertAiReady(opts.userId);
-  const { system, messages } = await buildTutorCall(opts);
-  const res = await callTutor(system, messages, opts.userId, opts.provider, undefined, opts.congAnthropicVe);
+  const { system, messages } = buildTutorCall(opts, nguCanh);
+  const res = await callTutor(system, messages, opts.userId, opts.provider, undefined, opts.congAnthropicVe, opts.signal);
   /* Cắt giữa chừng thì PHẢI NÓI RA — xem `LLMResult.biCat`. */
   const answer = ((res.text || '').trim() + (res.biCat ? '\n\n> ⚠️ *Câu trả lời chạm trần độ dài nên bị cắt ở đây. Hỏi tiếp “nói tiếp phần còn lại” để nghe nốt.*' : '')).trim();
   if (!answer) throw new AppError('CuongMini chưa trả lời được. Thử lại nhé.', 400);
-  void postAiAnswerComment(opts.questionId, opts.mode, opts.question, answer);
+  if (khoa) void postAiAnswerComment(opts.questionId, opts.mode, opts.question, answer, res.biCat || res.thieuKet ? undefined : khoa);
   return { answer, cached: false };
 }

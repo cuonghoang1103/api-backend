@@ -106,14 +106,14 @@ ${ra(OUT['_t14/out/headers'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">deploy</span><span class="v">triển khai — đưa bản dựng lên nơi người dùng truy cập được.</span></div>
-  <div class="kv"><span class="k">static host / PaaS / VPS</span><span class="v">máy chủ tĩnh / nền tảng dịch vụ / máy chủ ảo riêng.</span></div>
-  <div class="kv"><span class="k">SPA fallback (rewrite)</span><span class="v">lùi về index.html — cho đường dẫn của ứng dụng một trang.</span></div>
-  <div class="kv"><span class="k">client-side route</span><span class="v">đường dẫn phía client — do JavaScript xử lý, không phải file.</span></div>
+  <div class="kv"><span class="k">deploy</span><span class="v">triển khai — puts the build where users can reach it.</span></div>
+  <div class="kv"><span class="k">static host / PaaS / VPS</span><span class="v">Files only / a managed platform / a virtual server of your own.</span></div>
+  <div class="kv"><span class="k">SPA fallback (rewrite)</span><span class="v">lùi về index.html — sends the paths of a single-page app to index.html.</span></div>
+  <div class="kv"><span class="k">client-side route</span><span class="v">đường dẫn phía client — handled by JavaScript, not a file.</span></div>
   <div class="kv"><span class="k">Cache-Control</span><span class="v">header lưu đệm — no-cache, max-age, immutable.</span></div>
-  <div class="kv"><span class="k">smoke test</span><span class="v">kiểm khói — vài request nhanh xác nhận trang thật sự chạy.</span></div>
-  <div class="kv"><span class="k">TLS certificate</span><span class="v">chứng chỉ TLS — cho phép HTTPS.</span></div>
-  <div class="kv"><span class="k">DNS record</span><span class="v">bản ghi DNS — trỏ tên miền tới máy chủ.</span></div>
+  <div class="kv"><span class="k">smoke test</span><span class="v">kiểm khói — a few quick requests confirming that the real site works.</span></div>
+  <div class="kv"><span class="k">TLS certificate</span><span class="v">chứng chỉ TLS — makes HTTPS possible.</span></div>
+  <div class="kv"><span class="k">DNS record</span><span class="v">bản ghi DNS — points a domain name to a server.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

@@ -1957,9 +1957,9 @@ export const examApi = {
     } }>(`/exams/attempts/${attemptId}/ai/reveal`, { questionId }),
   aiRelatedLesson: (attemptId: number, questionId: number) =>
     api.post<{ data: { sectionTitle: string; courseTitle: string; lessonId: number; lessonTitle: string; url: string } | null }>(`/exams/attempts/${attemptId}/ai/related-lesson`, { questionId }),
-  // Bình luận theo câu hỏi — mở cho mọi tài khoản.
+  // Bình luận theo câu hỏi — mở cho mọi tài khoản, trừ lúc đang thi chính câu đó (`dangThi`, danh sách rỗng).
   listQuestionComments: (questionId: number) =>
-    api.get<{ data: ExamQuestionComment[] }>(`/exams/questions/${questionId}/comments`),
+    api.get<{ data: ExamQuestionComment[]; dangThi?: boolean; soBinhLuan?: number }>(`/exams/questions/${questionId}/comments`),
   addQuestionComment: (questionId: number, content: string, parentId?: number | null) =>
     api.post<{ data: ExamQuestionComment }>(`/exams/questions/${questionId}/comments`, { content, parentId }),
   editQuestionComment: (commentId: number, content: string) =>

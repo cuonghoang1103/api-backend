@@ -33,6 +33,7 @@ import type {
   VideoTrackKey,
 } from '@/types';
 import { coursesApi } from '@/lib/api';
+import { altAnhSlide } from '@/lib/altAnhSlide';
 import { cn, pickLang, sanitizeHtml, stripInlineColors } from '@/lib/utils';
 import { isYouTubeUrl } from '@/lib/youtube-player';
 import { moTaTheoNgonNgu } from '@/lib/moTaBai';
@@ -748,7 +749,7 @@ export function NoiDungBaiV2({
           className={cn('rich-content', s.baiDoc, 'mt-8')}
           dangerouslySetInnerHTML={{
             __html: withLessonRef(
-              sanitizeHtml(stripInlineColors(currentLesson.content || '')),
+              altAnhSlide(sanitizeHtml(stripInlineColors(currentLesson.content || '')), locale),
               currentLesson.id,
             ),
           }}
@@ -801,7 +802,8 @@ export function NoiDungBaiV2({
           courseCode={course.courseCode ?? undefined}
           courseTitle={giaiMa(pickLang(course.title, locale))}
           lessonTitle={tenBai}
-          noiDungHtml={currentLesson.content ?? ''}
+          noiDungHtml={altAnhSlide(currentLesson.content ?? '', locale)}
+          locale={locale}
         />
       </div>}
 

@@ -18,7 +18,7 @@
  * KHÔNG dạy lại: record/pattern matching (spring-boot 1.1/1.2), SecurityFilterChain (spring-boot 9.1), CommonJS/ESM (nodejs 1.5),
  * semver/lockfile (nodejs 4.2), ma trận CI (github-actions 2.5), strangler fig (software-architecture 10.4).
  */
-import { java, xml, bash, js, props, out, tl, giai, ml, lk, bai, thuatNgu, Q, MOI_TRUONG_3 } from './_chung.mjs';
+import { java, xml, bash, js, props, out, tl, giai, ml, lk, bai, thuatNgu, Q, MOI_TRUONG_3, ZIP_LOI_GIAI, taiLoiGiai } from './_chung.mjs';
 
 const moiTruong = (en) => `<p><em>${en ? 'Outputs run for real on:' : 'Output chạy thật trên:'} ${MOI_TRUONG_3} · Temurin JDK 11.0.33 / 17.0.21 / 21.0.13 / 25.0.5 · Tomcat 10.1.62 · Node 14.21.3 → 26.13.1 · OpenRewrite (rewrite-maven-plugin 6.46.1).</em></p>`;
 const ZIP_SPRING = 'https://media.cuongthai.com/files/courses/doc-code-cu-va-refactor/legacy-spring-api-v1.zip';
@@ -774,8 +774,8 @@ Rủi ro: Hibernate 6 sinh SQL khác — chưa có test hiệu năng; theo dõi 
 
 <h3>✍️ ${en ? 'Exercise' : 'Bài tập'}</h3>
 <p>${en
-  ? 'Clone <code>legacy-spring-api</code>, run <code>tools/goi-api.sh</code> from the first commit of <code>lab/loi-giai/ch7/spring/nang-cap/</code>, and walk the five stones yourself. Extra: add a ninth test that would have caught the empty 401 body, and decide what it should assert after the upgrade.'
-  : 'Clone <code>legacy-spring-api</code>, chạy <code>tools/goi-api.sh</code> lấy từ commit đầu trong <code>lab/loi-giai/ch7/spring/nang-cap/</code>, rồi tự bước qua năm hòn đá. Thêm: viết test thứ chín lẽ ra đã bắt được thân 401 rỗng, và quyết định sau khi nâng nó nên khẳng định điều gì.'}</p>
+  ? 'Clone <code>legacy-spring-api</code>, run <code>tools/goi-api.sh</code> from the first commit of <code>lab/loi-giai/ch7/spring/nang-cap/</code> (<a href="' + ZIP_LOI_GIAI + '">download the solutions</a>), and walk the five stones yourself. Extra: add a ninth test that would have caught the empty 401 body, and decide what it should assert after the upgrade.'
+  : 'Clone <code>legacy-spring-api</code>, chạy <code>tools/goi-api.sh</code> lấy từ commit đầu trong <code>lab/loi-giai/ch7/spring/nang-cap/</code> (<a href="' + ZIP_LOI_GIAI + '">tải lời giải</a>), rồi tự bước qua năm hòn đá. Thêm: viết test thứ chín lẽ ra đã bắt được thân 401 rỗng, và quyết định sau khi nâng nó nên khẳng định điều gì.'}</p>
 ${giai(en ? '🔑 Hint for the ninth test' : '🔑 Gợi ý test thứ chín', `<p>${en
   ? 'MockMvc cannot see it (no error dispatch). Use <code>@SpringBootTest(webEnvironment = RANDOM_PORT)</code> + <code>TestRestTemplate</code>, POST without credentials and assert the status <em>and</em> the body. After the upgrade, assert status 401 and that clients do not need the body — and record the decision in the test name, e.g. <code>chuaDangNhap_401_thanRong_tuBoot26</code>.'
   : 'MockMvc không thấy được (không có error dispatch). Dùng <code>@SpringBootTest(webEnvironment = RANDOM_PORT)</code> + <code>TestRestTemplate</code>, POST không kèm tài khoản rồi khẳng định mã trạng thái <em>và</em> thân. Sau khi nâng, khẳng định 401 và client không cần thân — ghi luôn quyết định vào tên test, ví dụ <code>chuaDangNhap_401_thanRong_tuBoot26</code>.'}</p>`)}
@@ -1530,6 +1530,7 @@ ${C75_NANGCAP}
   : 'Cùng luật trên <code>legacy-express</code>: ba commit của bài 7.4 (nới test câu lỗi V8 khi còn Node 14; Node 24 + lockfile v3; Jest 30 kèm cập nhật snapshot đã đọc diff), 21 test trên Node 22, 24 và 26, và bốn dòng thêm vào ghi chú nâng cấp (bản Node cho máy chủ và CI, lockfile v3, npm audit trước/sau, Express 5 để sau kèm kết quả grep).'}</p>
 
 ${giai(en ? '🔑 Model solution and PR descriptions (open after you try)' : '🔑 Lời giải mẫu và mô tả PR (mở sau khi đã thử)', `
+${taiLoiGiai(en)}
 <p>${en ? 'Patches: <code>lab/loi-giai/ch7/java/ch7/</code> (7 commits, apply with <code>git am</code> on <code>ch6</code>), the raw-machine-output variant <code>java/ch7-rewrite/</code>, Node <code>node/ch7/</code> (3 commits). PR 3 description:' : 'Patch: <code>lab/loi-giai/ch7/java/ch7/</code> (7 commit, áp bằng <code>git am</code> lên <code>ch6</code>), bản giữ nguyên output máy ở <code>java/ch7-rewrite/</code>, Node <code>node/ch7/</code> (3 commit). Mô tả PR 3:'}</p>
 ${out(`
 [LIB-115] Mốc 3/3 — Tomcat 10.1 + Jakarta EE 10

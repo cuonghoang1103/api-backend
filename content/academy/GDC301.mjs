@@ -283,10 +283,10 @@ export default {
     requirements: 'Không cần lập trình. Thích chơi &amp; phân tích game là đủ.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Thiết kế vs lập trình game.', lessons: [intro] },
-    { title: 'Chương 1 — MDA, loop & pillar|||Chapter 1 — MDA, loops & pillars', description: 'Khung phân tích & định hướng.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Hệ thống, kinh tế & GDD|||Chapter 2 — Systems, economy & GDD', description: 'Progression, source/sink, balance, GDD.', lessons: [c2, c2e, c2q] },
-    { title: 'Chương 3 — Màn chơi, nhân vật & narrative|||Chapter 3 — Level, character & narrative', description: 'Dẫn dắt qua không gian, readability, kể chuyện.', lessons: [c3, c3q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Thiết kế vs lập trình game.', lessons: [intro] },
+    { title: 'Chapter 1 — MDA, loops & pillars|||Chương 1 — MDA, loop & pillar', description: 'Khung phân tích & định hướng.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Systems, economy & GDD|||Chương 2 — Hệ thống, kinh tế & GDD', description: 'Progression, source/sink, balance, GDD.', lessons: [c2, c2e, c2q] },
+    { title: 'Chapter 3 — Level, character & narrative|||Chương 3 — Màn chơi, nhân vật & narrative', description: 'Dẫn dắt qua không gian, readability, kể chuyện.', lessons: [c3, c3q] },
   ],
 };

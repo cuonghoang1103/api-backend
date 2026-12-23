@@ -8,20 +8,20 @@ import { gallery, slide } from './_slides.mjs';
 import BAT_DAU from './s00-bat-dau.mjs';   // 21/12/2026: bài "Bắt đầu tại đây" đứng đầu Mục 0
 
 const SLIDES = [
-  [1, 'Bìa'],
-  [2, 'Bản đồ Mục 0'],
-  [3, '20 năm video trực tuyến'],
-  [4, 'Vì sao video xây được thương hiệu cá nhân'],
-  [5, 'Người Việt đang xem ở đâu'],
-  [6, 'Đồ nghề bạn đang có'],
-  [7, 'Mua gì trước — thứ tự của người làm nghề'],
-  [8, 'Quy trình sản xuất: 10 bước'],
-  [9, 'Bạn đang ở đâu trong quy trình'],
-  [10, 'Lộ trình 28 phần — 5 giai đoạn'],
-  [11, 'Mỗi chương học thế nào'],
-  [12, 'Công cụ đi cùng khoá: /creator'],
-  [13, 'Ba luồng video trong mỗi bài học'],
-  [14, 'Thực hành Mục 0 — video "trước khi học"'],
+  [1, ['Cover', 'Bìa']],
+  [2, ['Section 0 map', 'Bản đồ Mục 0']],
+  [3, ['20 years of online video', '20 năm video trực tuyến']],
+  [4, ['Why video can build a personal brand', 'Vì sao video xây được thương hiệu cá nhân']],
+  [5, ['Where Vietnamese people watch', 'Người Việt đang xem ở đâu']],
+  [6, ['The gear you already have', 'Đồ nghề bạn đang có']],
+  [7, ['What to buy first, in the order professionals do it', 'Mua gì trước — thứ tự của người làm nghề']],
+  [8, ['The production process: 10 steps', 'Quy trình sản xuất: 10 bước']],
+  [9, ['Where you are in the process', 'Bạn đang ở đâu trong quy trình']],
+  [10, ['A 28-part road map in 5 phases', 'Lộ trình 28 phần — 5 giai đoạn']],
+  [11, ['How each chapter works', 'Mỗi chương học thế nào']],
+  [12, ['The tool that comes with the course: /creator', 'Công cụ đi cùng khoá: /creator']],
+  [13, ['Three video streams in every lesson', 'Ba luồng video trong mỗi bài học']],
+  [14, ['Section 0 practice: a "before the course" video', 'Thực hành Mục 0 — video "trước khi học"']],
 ];
 
 export default {
@@ -70,7 +70,7 @@ ${gallery('cr-00', SLIDES)}
 <p>For you the goal is clear: <strong>a personal brand</strong> as a developer and teacher, and <strong>traffic back to cuongthai.com</strong>. That is a creator goal, not an influencer goal — which is good news, because it rewards being useful more than being loud.</p>
 
 <h3>Twenty years of online video in one timeline</h3>
-${slide('cr-00', 3, '20 năm video trực tuyến')}
+${slide('cr-00', 3, '20 years of online video')}
 <ul>
   <li><strong>2005 — YouTube.</strong> Founded by three former PayPal employees: Chad Hurley, Steve Chen and Jawed Karim. The first video, <em>"Me at the zoo"</em>, was uploaded by Karim on 23 April 2005: <strong>19 seconds</strong> of him standing in front of the elephants at San Diego Zoo. No lights, no script, no edit.</li>
   <li><strong>2006 — Google buys YouTube</strong> for 1.65 billion US dollars in stock. Online video becomes a serious business.</li>
@@ -83,7 +83,7 @@ ${slide('cr-00', 3, '20 năm video trực tuyến')}
 <p>The lesson hidden in that timeline: the tools got better every year, but <em>the first video on the biggest video site in the world was 19 unedited seconds</em>. What made YouTube grow was not production quality — it was people showing up with something to say. Everyone now has a 4K camera in their pocket. What is scarce is <strong>skill</strong>: planning, shooting on purpose, editing so that people stay. That is what this course teaches.</p>
 
 <h3>Where Vietnamese audiences are</h3>
-${slide('cr-00', 5, 'Người Việt đang xem ở đâu')}
+${slide('cr-00', 5, 'Where Vietnamese people watch')}
 <table>
   <tr><th>Platform</th><th>Advertising reach in Vietnam (Oct 2025)</th><th>What it is best at</th></tr>
   <tr><td>Facebook</td><td>79.0 million</td><td>Still the largest in Vietnam. Pages, groups, Reels. Where your classmates and their parents already are.</td></tr>
@@ -94,7 +94,7 @@ ${slide('cr-00', 5, 'Người Việt đang xem ở đâu')}
 <p class="note-ct"><strong>How to read these numbers:</strong> the source is DataReportal, <em>Digital 2026: Vietnam</em> (data from October 2025). They are <em>advertising reach</em> — how many accounts an advertiser could target — not unique people. That is why TikTok's figure equals 102.9% of Vietnamese adults: one person can have several accounts. Use them to compare platforms, not as exact head-counts.</p>
 
 <h3>What video can do for a developer</h3>
-${slide('cr-00', 4, 'Vì sao video xây được thương hiệu cá nhân')}
+${slide('cr-00', 4, 'Why video can build a personal brand')}
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-k">Trust</span><span class="lz-t">People see you work</span><span class="lz-d">A CV says "knows Next.js". A video of you building a feature and fixing a real bug <em>shows</em> it. Employers, clients and students trust what they can watch.</span></div>
 <div class="lz-layer"><span class="lz-k">Compounding</span><span class="lz-t">One video, years of views</span><span class="lz-d">A good tutorial is found through search long after you publish it. The work you do today keeps working while you sleep.</span></div>
@@ -231,7 +231,7 @@ ${slide('cr-00', 4, 'Vì sao video xây được thương hiệu cá nhân')}
 <p class="lead">Many creators started with a single phone. You have a gimbal camera, a flagship phone, a tablet with a pencil, a laptop built for video and a Linux box with a graphics card. This lesson gives each device a job, tells you the one or two things still missing, and — most important — the order in which gear actually matters.</p>
 
 <h3>The rule professionals follow: the camera matters least</h3>
-${slide('cr-00', 7, 'Mua gì trước — thứ tự của người làm nghề')}
+${slide('cr-00', 7, 'What to buy first, in the order professionals do it')}
 <p>Ask people who make videos for a living what to buy first and you get the same order almost every time:</p>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Sound</span><span class="lz-d">Viewers put up with an image that is a bit soft. They leave within seconds when the voice is echoey, too quiet or full of wind. A small wireless microphone changes a video more than a new camera does.</span></div>
@@ -241,7 +241,7 @@ ${slide('cr-00', 7, 'Mua gì trước — thứ tự của người làm nghề'
 </div>
 
 <h3>Your five devices and their jobs</h3>
-${slide('cr-00', 6, 'Đồ nghề bạn đang có')}
+${slide('cr-00', 6, 'The gear you already have')}
 <p><strong>DJI Osmo Pocket 3 — the vlog and B-roll camera.</strong> A 1-inch sensor behind a 20 mm-equivalent f/2.0 lens, on a three-axis <em>gimbal</em> (a motorised stabiliser that keeps the camera level while your hand moves). According to DJI's spec sheet it records 4K up to 120 fps, vertical 3K (1728×3072) when you rotate the screen, H.264 or HEVC at up to 130 Mbps, and runs about 166 minutes on a charge (measured at 1080p/24 fps). Best at: walking vlogs, selfie shots, smooth moving <em>B-roll</em> (the extra shots that illustrate what you are saying), quick talking-head clips anywhere. Weak at: long 4K high-frame-rate shoots in heat, and wind noise on the built-in microphones.</p>
 <p><strong>iPhone 16 Pro Max — the main camera ("A-cam").</strong> Apple's tech-spec page lists three rear cameras: a 48 MP Fusion camera (24 mm, ƒ/1.78), a 48 MP Ultra Wide (13 mm) and a 12 MP 5× Telephoto (120 mm); 4K Dolby Vision recording at 24, 25, 30, 60, 100 and 120 fps; ProRes and Log recording; four studio-quality microphones with Audio Mix and wind-noise reduction. Best at: the main talking-head angle on a tripod, 48 MP thumbnail photos, telephoto B-roll that makes backgrounds look compressed and clean, and working as a high-quality webcam for your Mac. Weak at: its best formats are huge (ProRes at high frame rates needs external recording), and its default HDR video can look too bright or washed out once posted — Chapters 5 and 6 fix that.</p>
 <p><strong>iPad Pro M5 — the planning desk.</strong> Draw storyboards with the Pencil (Chapter 4), run a teleprompter while you record (the Teleprompter on <code>/creator</code> works in the browser), review footage on a big screen, and edit on the move in CapCut or DaVinci Resolve for iPad. It is also the best way to check how a thumbnail looks at real phone size.</p>
@@ -406,7 +406,7 @@ r_frame_rate=25/1</div>
 <p class="lead">Right now your workflow is: press record on the Pocket 3, talk for 20–30 minutes, go home, and try to find a video inside the footage. That is not laziness; it is what anyone does before they learn the workflow professionals use. This lesson lays out that workflow step by step, shows what each step produces, and proves with numbers why the missing steps cost you hours and gigabytes.</p>
 
 <h3>Three stages, like cooking a meal</h3>
-${slide('cr-00', 8, 'Quy trình sản xuất: 10 bước')}
+${slide('cr-00', 8, 'The production process: 10 steps')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Pre-production</span><span class="v">Deciding the menu and buying the ingredients. Idea, script, shot list. Nothing is filmed yet — and it is where most of the quality is decided.</span></div>
   <div class="kv"><span class="k">Production</span><span class="v">Cooking. You film exactly what the plan says, plus a little extra. Short, labelled clips.</span></div>
@@ -436,7 +436,7 @@ ${slide('cr-00', 8, 'Quy trình sản xuất: 10 bước')}
 <p>Notice the arrow at the end. Step 10 feeds step 1. A creator does not make one video; they run this loop dozens of times, and every lap makes the next one easier.</p>
 
 <h3>The numbers behind "record 30 minutes and cut later"</h3>
-${slide('cr-00', 9, 'Bạn đang ở đâu trong quy trình')}
+${slide('cr-00', 9, 'Where you are in the process')}
 <p>The Pocket 3 records at up to 130 megabits per second. One minute is 130 × 60 = 7,800 megabits, divided by 8 bits per byte = <strong>975 MB per minute</strong>. So:</p>
 <table>
   <tr><th></th><th>Record-everything habit</th><th>With a shot list</th></tr>
@@ -593,7 +593,7 @@ ${slide('cr-00', 9, 'Bạn đang ở đâu trong quy trình')}
 <p class="lead">This course is long on purpose: it follows the real workflow from the first idea to reading your analytics. But you do not have to finish it before publishing anything. This lesson shows the map, three shortcuts depending on what you want to post first, and the learning habits that turn chapters into actual videos.</p>
 
 <h3>The map</h3>
-${slide('cr-00', 10, 'Lộ trình 28 phần — 5 giai đoạn')}
+${slide('cr-00', 10, 'A 28-part road map in 5 phases')}
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-k">Phase 1</span><span class="lz-t">Pre-production · Ch 1–4</span><span class="lz-d">Platforms and audience, ideas and strategy, scripts and storytelling, <strong>shot lists and storyboards</strong> (the chapter that ends the 30-minute-take habit).</span></div>
 <div class="lz-layer"><span class="lz-k">Phase 2</span><span class="lz-t">Shooting · Ch 5–10</span><span class="lz-d">How cameras work, setting up your Pocket 3 / iPhone / iPad / Mac, composition, light, sound, and shooting alone like a pro.</span></div>
@@ -612,7 +612,7 @@ ${slide('cr-00', 10, 'Lộ trình 28 phần — 5 giai đoạn')}
 <p>Shortcuts are for momentum, not for skipping forever. The chapters you jump over are exactly where your next improvement will come from.</p>
 
 <h3>How to learn so that you actually make videos</h3>
-${slide('cr-00', 11, 'Mỗi chương học thế nào')}
+${slide('cr-00', 11, 'How each chapter works')}
 <ol>
   <li><strong>Picture first.</strong> Skim the chapter's slides (lesson N.0) before reading. Your brain files the details better when it already has the outline.</li>
   <li><strong>Read, then watch.</strong> Each lesson has a video at the top. Read the lesson, then watch the video to see the same idea done by someone else.</li>
@@ -623,14 +623,14 @@ ${slide('cr-00', 11, 'Mỗi chương học thế nào')}
 <p>Keep a <strong>creator log</strong> — one note per video with three lines: what worked, what did not, what you will change next time. After ten videos this log is worth more than any tutorial, because it is about <em>your</em> mistakes.</p>
 
 <h3>Your tools inside the course</h3>
-${slide('cr-00', 12, 'Công cụ đi cùng khoá: /creator')}
+${slide('cr-00', 12, 'The tool that comes with the course: /creator')}
 <div class="kv-grid">
   <div class="kv"><span class="k">/creator/ideas</span><span class="v">Your idea bank. Chapter 2 teaches how to score ideas before filming.</span></div>
   <div class="kv"><span class="k">/creator/calendar</span><span class="v">The publishing calendar. A realistic rhythm beats an ambitious one you abandon.</span></div>
   <div class="kv"><span class="k">/creator/pipeline</span><span class="v">Every video as a card moving from Idea to Published.</span></div>
   <div class="kv"><span class="k">/creator/projects</span><span class="v">Scripts with nine ready-made templates (lecture, tutorial, story vlog, one-idea short…), saved versions, and a built-in teleprompter.</span></div>
 </div>
-${slide('cr-00', 13, 'Ba luồng video trong mỗi bài học')}
+${slide('cr-00', 13, 'Three video streams in every lesson')}
 <p>Each lesson on cuongthai.com has three video tracks: <strong>VI</strong> and <strong>EN</strong> (recorded by you) and <strong>YT</strong> (a hand-picked video from an experienced creator, shown until your own recordings exist). By the end of this course you will be able to fill the VI and EN tracks of your other courses yourself — Chapter 22 shows exactly how.</p>
 <div class="callout ok"><p><strong>Most of the best video tutorials are in English.</strong> On YouTube (web) click the ⚙️ <em>Settings</em> gear → <em>Subtitles/CC</em> → <em>Auto-translate</em> → <em>Vietnamese</em>; in the app, open the ⋯ menu → <em>Captions</em>. Add <em>Playback speed 0.75</em> when a presenter talks fast. Auto-translated captions are imperfect, but combined with the Vietnamese lesson above the video they are more than enough — and you pick up the English terms along the way.</p></div>
 

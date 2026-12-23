@@ -3821,27 +3821,27 @@ real current = 9.09 mA</div>
 
 <a class="link-card" href="https://learn.sparkfun.com/tutorials/diodes" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
-  <span class="lc-body"><span class="lc-title">SparkFun — Diodes</span><span class="lc-sub">Bài hướng dẫn có hình về diode, đường cong dòng–áp và các loại diode thường gặp.</span></span>
+  <span class="lc-body"><span class="lc-title">SparkFun — Diodes</span><span class="lc-sub">An illustrated guide to diodes, the current–voltage curve and the common kinds of diode.</span></span>
 </a>
 <a class="link-card" href="https://learn.sparkfun.com/tutorials/light-emitting-diodes-leds" target="_blank" rel="noopener">
   <span class="lc-ico">💡</span>
-  <span class="lc-body"><span class="lc-title">SparkFun — Light-Emitting Diodes (LEDs)</span><span class="lc-sub">LED là gì, màu và Vf, cách tính điện trở, LED RGB và LED trong thực tế.</span></span>
+  <span class="lc-body"><span class="lc-title">SparkFun — Light-Emitting Diodes (LEDs)</span><span class="lc-sub">What an LED is, colours and Vf, how to calculate the resistor, RGB LEDs, and LEDs in practice.</span></span>
 </a>
 <a class="link-card" href="https://docs.wokwi.com/parts/wokwi-rgb-led" target="_blank" rel="noopener">
   <span class="lc-ico">🎛</span>
-  <span class="lc-body"><span class="lc-title">Wokwi docs — RGB LED</span><span class="lc-sub">Tên chân R, G, B, COM và thuộc tính common (anode hay cathode) của LED RGB trong mô phỏng.</span></span>
+  <span class="lc-body"><span class="lc-title">Wokwi docs — RGB LED</span><span class="lc-sub">The pin names R, G, B, COM and the common property (anode or cathode) of the simulated RGB LED.</span></span>
 </a>
 <a class="link-card" href="https://www.falstad.com/circuit/" target="_blank" rel="noopener">
   <span class="lc-ico">🔬</span>
-  <span class="lc-body"><span class="lc-title">Falstad Circuit Simulator</span><span class="lc-sub">Mô phỏng dòng và áp qua diode, LED và mạch chống cắm ngược ngay trên trình duyệt.</span></span>
+  <span class="lc-body"><span class="lc-title">Falstad Circuit Simulator</span><span class="lc-sub">Simulate current and voltage through a diode, an LED and a reverse-polarity protection circuit right in the browser.</span></span>
 </a>
 <a class="link-card" href="https://www.nobelprize.org/prizes/physics/2014/press-release/" target="_blank" rel="noopener">
   <span class="lc-ico">🏅</span>
-  <span class="lc-body"><span class="lc-title">Nobel Prize in Physics 2014 — Press release</span><span class="lc-sub">Vì sao LED xanh dương hiệu suất cao là phát minh then chốt cho đèn LED trắng.</span></span>
+  <span class="lc-body"><span class="lc-title">Nobel Prize in Physics 2014 — Press release</span><span class="lc-sub">Why the efficient blue LED was the key invention for white LED lamps.</span></span>
 </a>
 <a class="link-card" href="https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet.pdf" target="_blank" rel="noopener">
   <span class="lc-ico">📘</span>
-  <span class="lc-body"><span class="lc-title">Datasheet ATmega328P (Microchip)</span><span class="lc-sub">Tra giới hạn dòng mỗi chân, giới hạn tổng và bảng DC Characteristics (VOH/VOL).</span></span>
+  <span class="lc-body"><span class="lc-title">Datasheet ATmega328P (Microchip)</span><span class="lc-sub">Look up the current limit per pin, the total limit and the DC Characteristics table (VOH/VOL).</span></span>
 </a>
 </div>
 <div class="ml-vi">
@@ -4909,7 +4909,7 @@ cc -std=c11 -Wall -O2 -o 03-kep-chan 03-kep-chan.c
 
 <h3>Related knowledge: links to other lessons</h3>
 <ul>
-<li><a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-2-4-diode-led">Lesson 2.4 Diodes and LEDs</a>: LED current, worst case and protection diodes, the base of sections 6 and 7.</li>
+<li><a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-2-4-diode-led">Lesson 2.4 Diodes and LEDs</a>: LED current, worst case and protection diodes, background for sections 6 and 7.</li>
 <li><a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-2-2-tu-dien">Lesson 2.2 Capacitors</a>: why a 100 nF capacitor sits next to the supply pins (section 8).</li>
 <li><a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-4-1-so-do-nguyen-ly">Lesson 4.1 Schematics</a> and <a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-4-4-muc-logic">lesson 4.4 Logic levels</a>: reading symbols and looking up VIH, VIL when joining a 5 V chip with a 3.3 V chip.</li>
 <li><a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-5-2-thanh-ghi">Lesson 5.2 Registers</a>: why writing a variable changes a real pin; <a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-5-1-cau-truc-mcu">lesson 5.1</a> reads the chip's block diagram.</li>

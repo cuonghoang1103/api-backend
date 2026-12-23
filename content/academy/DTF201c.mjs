@@ -181,7 +181,7 @@ const c3 = doc('dtf201c-3-1-so-hoa-kenh-trai-nghiem', '3.1 — Digitizing channe
   ]]);
 
 const c3q = quiz('dtf201c-quiz-3', 'Quiz 3 — Channels & customer experience|||Quiz 3 — Kênh số & trải nghiệm KH', [
-  { id: 'q1', question: 'Điểm khác biệt cốt lõi giữa omni-channel và multi-channel là?', options: ['Omni-channel có nhiều kênh hơn về số lượng', 'Omni-channel dùng chung một hồ sơ/lịch sử khách hàng xuyên các kênh, multi-channel thì mỗi kênh tách biệt', 'Multi-channel chỉ có trên mobile', 'Không có khác biệt, hai từ đồng nghĩa'], correctIndex: 1, explanation: 'Omni-channel hợp nhất dữ liệu &amp; hội thoại xuyên kênh; multi-channel mỗi kênh giữ riêng.' },
+  { id: 'q1', question: 'Điểm khác biệt cốt lõi giữa omni-channel và multi-channel là?', options: ['Omni-channel có nhiều kênh hơn về số lượng', 'Omni-channel dùng chung một hồ sơ/lịch sử khách hàng xuyên các kênh, multi-channel thì mỗi kênh tách biệt', 'Multi-channel chỉ có trên mobile', 'Không có khác biệt, hai từ đồng nghĩa'], correctIndex: 1, explanation: 'Omni-channel hợp nhất dữ liệu & hội thoại xuyên kênh; multi-channel mỗi kênh giữ riêng.' },
   { id: 'q2', question: 'eKYC giúp gì trong mở tài khoản?', options: ['Bắt buộc khách phải đến chi nhánh nhiều lần hơn', 'Xác thực danh tính qua ảnh giấy tờ + sinh trắc học, rút thời gian mở tài khoản xuống vài phút', 'Chỉ dùng cho vay, không dùng để mở tài khoản', 'Thay thế hoàn toàn quy định pháp luật về KYC'], correctIndex: 1, explanation: 'eKYC số hoá bước xác thực danh tính, không xoá yêu cầu pháp lý mà làm nó nhanh hơn.' },
   { id: 'q3', question: '"Điểm đau" (pain point) trong bản đồ hành trình khách hàng là gì?', options: ['Bước khách hàng thấy khó chịu/mất thời gian trong hành trình', 'Tên gọi khác của KPI doanh thu', 'Một loại lỗi bảo mật', 'Chỉ áp dụng cho kênh chi nhánh'], correctIndex: 0, explanation: 'Pain point là bước gây khó chịu/ma sát mà đội CĐS ưu tiên loại bỏ trước.' },
 ]);
@@ -484,15 +484,15 @@ export default {
     requirements: 'Kiến thức nhập môn tài chính/ngân hàng hoặc quản trị kinh doanh cơ bản. Không cần biết lập trình.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Sách tham khảo (Skinner, Chishti & Barberis, King), báo cáo McKinsey/Deloitte, tài liệu chính thức FPTU, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Digitization vs digitalization vs transformation; ba làn sóng ngân hàng King.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan & động lực CĐS|||Chapter 1 — Overview & drivers', description: 'Bốn lực đẩy CĐS; Bank 1.0-4.0.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Fintech & disruption|||Chapter 2 — Fintech & disruption', description: 'Phân loại fintech, unbundling, BaaS.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Số hoá kênh & trải nghiệm KH|||Chapter 3 — Channels & CX', description: 'Omni-channel, eKYC, journey mapping.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Open Banking, API & nền tảng|||Chapter 4 — Open Banking & APIs', description: 'PSD2, API, BaaP vs BaaS.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Dữ liệu, AI & tự động hoá|||Chapter 5 — Data, AI & automation', description: 'Credit scoring, fraud detection, RPA, bias.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Blockchain & tài sản số|||Chapter 6 — Blockchain & digital assets', description: 'Smart contract, CBDC, stablecoin, tokenization.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — An ninh, RegTech & tuân thủ|||Chapter 7 — Security, RegTech & compliance', description: 'Phishing/ransomware, AML/KYC, bảo vệ dữ liệu.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Chiến lược CĐS & quản trị thay đổi|||Chapter 8 — DX strategy & change management', description: 'Roadmap CĐS, văn hoá số, đo hiệu quả, xu hướng tương lai.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Sách tham khảo (Skinner, Chishti & Barberis, King), báo cáo McKinsey/Deloitte, tài liệu chính thức FPTU, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Digitization vs digitalization vs transformation; ba làn sóng ngân hàng King.', lessons: [intro] },
+    { title: 'Chapter 1 — Overview & drivers|||Chương 1 — Tổng quan & động lực CĐS', description: 'Bốn lực đẩy CĐS; Bank 1.0-4.0.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Fintech & disruption|||Chương 2 — Fintech & disruption', description: 'Phân loại fintech, unbundling, BaaS.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Channels & CX|||Chương 3 — Số hoá kênh & trải nghiệm KH', description: 'Omni-channel, eKYC, journey mapping.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Open Banking & APIs|||Chương 4 — Open Banking, API & nền tảng', description: 'PSD2, API, BaaP vs BaaS.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Data, AI & automation|||Chương 5 — Dữ liệu, AI & tự động hoá', description: 'Credit scoring, fraud detection, RPA, bias.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Blockchain & digital assets|||Chương 6 — Blockchain & tài sản số', description: 'Smart contract, CBDC, stablecoin, tokenization.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Security, RegTech & compliance|||Chương 7 — An ninh, RegTech & tuân thủ', description: 'Phishing/ransomware, AML/KYC, bảo vệ dữ liệu.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — DX strategy & change management|||Chương 8 — Chiến lược CĐS & quản trị thay đổi', description: 'Roadmap CĐS, văn hoá số, đo hiệu quả, xu hướng tương lai.', lessons: [c8, c8q] },
   ],
 };

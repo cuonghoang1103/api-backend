@@ -8,6 +8,11 @@ bin
 .git
 *.log
 .env
+# Mẫu không có **/ chỉ khớp ở GỐC ngữ cảnh, nên tệp trong thư mục con phải viết riêng (DOCKERGOC2312).
+**/.env
+**/.env.local
+**/.env.*.local
+**/node_modules
 postgres
 redis
 uploads

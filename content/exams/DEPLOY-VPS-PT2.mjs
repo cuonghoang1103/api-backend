@@ -1059,7 +1059,7 @@ export default {
         mcq({
           prompt: B(
             'Measured on PostgreSQL 16.14, a 200,000-row table with real data in it:' +
-            code("alter table kh drop column dien_thoai;   → 0,624 ms\n" +
+            code("alter table kh drop column dien_thoai;   → 0.624 ms\n" +
                  'pg_total_relation_size truoc: 19 MB\n' +
                  'pg_total_relation_size sau  : 19 MB\n\n' +
                  'pg_attribute:\n' +

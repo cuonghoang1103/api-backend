@@ -22,7 +22,7 @@ export const CDN_ROOT = 'https://media.cuongthai.com/images/academy/NODE';
 const VER = { 'node-18-6': 'v2' };   // v1/node-18-6/018 bị GET qua CDN trước khi lên R2 ⇒ 404 bị Cloudflare cache (08/11) ⇒ đẩy lại cả deck sang v2
 
 const pad = (n) => String(n).padStart(3, '0');
-const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&(?!(?:[a-z][a-z0-9]*|#x?[0-9a-f]+);)/gi, '&amp;').replace(/"/g, '&quot;');
 export const img = (deck, n) => `${CDN_ROOT}/${VER[deck] || 'v1'}/${deck}/${pad(n)}.webp`;
 const code = (deck) => deck.replace(/^node-0?(\d+)-(\d+)$/, 'Node.js $1.$2');
 

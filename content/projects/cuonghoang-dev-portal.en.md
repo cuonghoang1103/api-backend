@@ -110,9 +110,9 @@ On the frontend side, `frontend/.env.local`'s most important variables are `AUTH
 ```bash
 docker run -d --name cuonghoangdev_pg \
   -e POSTGRES_DB=cuonghoangdev_db -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=123456 \
-  -p 5432:5432 postgis/postgis:16-3.4
+  -p 127.0.0.1:5432:5432 postgis/postgis:16-3.4
 
-docker run -d --name cuonghoangdev_redis -p 6379:6379 redis:7-alpine
+docker run -d --name cuonghoangdev_redis -p 127.0.0.1:6379:6379 redis:7-alpine
 ```
 
 The `docker-compose.yml` at the root is the full production stack for the VPS (backend, frontend and nginx on one network), not a "Postgres and Redis for development" file — it demands mandatory secrets declared as `${VAR:?...}` (a missing one stops `docker compose up` immediately with a clear error) and builds both images, which is heavy work just to obtain a local database. Running the two containers individually, as above, is far more practical for development.

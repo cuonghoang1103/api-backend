@@ -34,12 +34,12 @@ export default {
 <p>Mọi output terminal là output thật, từ một kho thử có máy chủ dựng bằng <code>git init --bare</code> (git 2.51, OpenSSH 10.3, gitleaks 8.30, husky 9, lint-staged 16, commitlint 21). Khoá ký được tạo riêng cho kho thử trong một thư mục home tạm, nên mã băm khớp từ slide này sang slide khác: commit <code>f7659bb</code> được ký ở slide 12 chính là chữ <strong>G</strong> ở slide 13, và quay lại với đúng mã băm cũ sau một lần rebase có ký ở slide 15 (kho thử cố định đồng hồ; rebase thật ghi giờ người commit mới nên mã băm đổi). Hai slide cuối là bảng tra nhanh và một buổi thực hành 40 phút.</p>
 </div>
 ${gallery('git-12', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Dòng thời gian các hook'], [4, 'Hook là một file: tên đúng + chmod +x'],
-  [5, 'pre-commit chặn ký hiệu xung đột và file lớn'], [6, 'pre-commit bắt bí mật bằng gitleaks'], [7, '.git/hooks không được clone → core.hooksPath'],
-  [8, 'husky + lint-staged + commitlint'], [9, 'pre-push canh main, post-merge nhắc npm install'], [10, '--no-verify và vì sao CI kiểm lại'],
-  [11, 'Trường tác giả chỉ là chữ tự khai'], [12, 'Ký bằng khoá SSH và allowedSignersFile'], [13, 'Đọc %G? và ký tag'],
-  [14, 'Khoá Signing, Verified, vigilant mode'], [15, 'Rebase và chữ ký'], [16, 'Máy chủ từ chối: pre-receive'],
-  [17, 'Bảng tra nhanh'], [18, 'Thực hành chương 12'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['Timeline: which hook Git calls, and when', 'Dòng thời gian các hook']], [4, ['A hook is a file: the right name + chmod +x', 'Hook là một file: tên đúng + chmod +x']],
+  [5, ['pre-commit blocks conflict markers and large files', 'pre-commit chặn ký hiệu xung đột và file lớn']], [6, ['pre-commit catches secrets; gitleaks scans only what is staged', 'pre-commit bắt bí mật bằng gitleaks']], [7, ['.git/hooks does not travel with a clone → core.hooksPath', '.git/hooks không được clone → core.hooksPath']],
+  [8, ['A Node project: husky + lint-staged + commitlint', 'husky + lint-staged + commitlint']], [9, ['pre-push guards main · post-merge reminds you to npm install', 'pre-push canh main, post-merge nhắc npm install']], [10, ['--no-verify: why CI must check again', '--no-verify và vì sao CI kiểm lại']],
+  [11, ['The author field is only what someone typed', 'Trường tác giả chỉ là chữ tự khai']], [12, ['Signing with an SSH key, and verifying locally', 'Ký bằng khoá SSH và allowedSignersFile']], [13, ['Reading %G? and signing a release tag', 'Đọc %G? và ký tag']],
+  [14, ['The Signing key, the Verified badge, vigilant mode', 'Khoá Signing, Verified, vigilant mode']], [15, ['Rebase creates new commits; old signatures do not follow', 'Rebase và chữ ký']], [16, ['The server refuses: the pre-receive hook', 'Máy chủ từ chối: pre-receive']],
+  [17, ['Quick reference', 'Bảng tra nhanh']], [18, ['Chapter 12 practice', 'Thực hành chương 12']],
 ])}
 `,
     },
@@ -64,8 +64,8 @@ post-update.sample        pre-receive.sample     update.sample</div>
 <div class="callout warn">Every one ends in <code>.sample</code> and is therefore inert. A hook activates when the file has the exact hook name and the executable bit: <code>mv pre-commit.sample pre-commit &amp;&amp; chmod +x pre-commit</code>. Forgetting <code>chmod +x</code> is the most common reason a hook "does nothing": Git prints only a <code>hint:</code> (two lines in git 2.51: the warning, plus how to silence it) — not an error — and lets the commit through, so the warning scrolls past unnoticed.</div>
 
 <h3>The hooks worth knowing</h3>
-${slide('git-12', 3, 'Dòng thời gian: Git gọi hook nào, lúc nào')}
-${slide('git-12', 4, 'Hook là một file: đúng tên + chmod +x')}
+${slide('git-12', 3, 'Timeline: which hook Git calls, and when')}
+${slide('git-12', 4, 'A hook is a file: the right name + chmod +x')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">pre-commit</span><span class="lz-v">Before the commit is created. Lint, format, run fast tests, scan for secrets. Non-zero → the commit is refused.</span></div>
   <div class="lz-layer"><span class="lz-k">commit-msg</span><span class="lz-v">Receives the message file. Enforce Conventional Commits (1.4) or an issue reference.</span></div>
@@ -76,7 +76,7 @@ ${slide('git-12', 4, 'Hook là một file: đúng tên + chmod +x')}
 </div>
 
 <h3>A pre-commit hook that stops the worst mistake</h3>
-${slide('git-12', 5, 'pre-commit chặn ký hiệu xung đột và file lớn')}
+${slide('git-12', 5, 'pre-commit blocks conflict markers and large files')}
 <pre><code class="language-bash"><span class="tok-comment">#!/usr/bin/env bash</span>
 <span class="tok-comment"># .git/hooks/pre-commit — refuse obvious secrets and leftover markers</span>
 <span class="tok-keyword">set</span> -euo pipefail
@@ -97,7 +97,7 @@ files=\$(git diff --cached --name-only --diff-filter=ACM)
 <div class="callout ok">Two details make this hook correct rather than annoying. It checks <code>--cached</code>, so it judges what you are actually committing rather than unrelated edits in your tree. And <code>git diff --cached --check</code> is a built-in that reports leftover conflict markers (3.3) and trailing whitespace — one command instead of a regex you would get wrong.</div>
 
 <h3>The problem: .git/hooks is not shared</h3>
-${slide('git-12', 7, '.git/hooks không đi theo bản clone → core.hooksPath')}
+${slide('git-12', 7, '.git/hooks does not travel with a clone → core.hooksPath')}
 <p><code>.git/</code> is not part of the repository, so hooks are never cloned. Your colleague has none, and a rule only you enforce is not a rule. Two fixes:</p>
 <pre><code class="language-bash"><span class="tok-comment"># A. Commit a hooks directory and point Git at it (Git 2.9+):</span>
 mkdir -p .githooks &amp;&amp; mv .git/hooks/pre-commit .githooks/
@@ -107,7 +107,7 @@ git config core.hooksPath .githooks</code></pre>
 <p>The commands are committed; the <code>core.hooksPath</code> setting still has to be run once per clone. Put it in your <code>npm run prepare</code> or a setup script so it happens automatically.</p>
 
 <h3>B. husky + lint-staged, the Node ecosystem answer</h3>
-${slide('git-12', 8, 'Dự án Node: husky + lint-staged + commitlint')}
+${slide('git-12', 8, 'A Node project: husky + lint-staged + commitlint')}
 <pre><code class="language-bash">npm install --save-dev husky lint-staged
 npx husky init                      <span class="tok-comment"># creates .husky/ and adds "prepare": "husky"</span>
 <span class="tok-keyword">echo</span> <span class="tok-string">"npx lint-staged"</span> &gt; .husky/pre-commit</code></pre>
@@ -342,8 +342,8 @@ git log -1 --format=<span class="tok-string">'%an &lt;%ae&gt;'</span></code></pr
 <div class="callout danger">Push that to a repository where he is a contributor and GitHub will even show his avatar, because it matches on email address. Nothing about a commit's authorship is evidence — until it is <strong>signed</strong>. A signature is a cryptographic proof that the holder of a specific private key produced that exact commit content.</div>
 
 <h3>Signing with SSH — the easy path</h3>
-${slide('git-12', 11, 'Trường tác giả chỉ là chữ tự khai')}
-${slide('git-12', 12, 'Ký bằng khoá SSH và xác minh ở máy mình')}
+${slide('git-12', 11, 'The author field is only what someone typed')}
+${slide('git-12', 12, 'Signing with an SSH key, and verifying locally')}
 <p>Git 2.34+ can sign with the SSH key you already made in 0.3. No GPG, no keyring, no expiry management:</p>
 <pre><code class="language-bash">git config --global gpg.format ssh
 git config --global user.signingkey ~/.ssh/id_ed25519.pub
@@ -357,7 +357,7 @@ Author: Nguyen Van An &lt;an@example.com&gt;</div>
 <p>Then add the <em>same public key</em> to GitHub a second time — Settings → SSH and GPG keys → New SSH key, with key type <strong>Signing Key</strong> rather than Authentication Key. One key file, two registrations, two purposes.</p>
 
 <h3>Verifying locally</h3>
-${slide('git-12', 13, 'Đọc %G? và ký tag phát hành')}
+${slide('git-12', 13, 'Reading %G? and signing a release tag')}
 <pre><code class="language-bash"><span class="tok-comment"># Tell Git which keys you trust, and for which identity:</span>
 <span class="tok-keyword">echo</span> <span class="tok-string">"an@example.com \$(cat ~/.ssh/id_ed25519.pub)"</span> &gt;&gt; ~/.git-allowed-signers
 git config --global gpg.ssh.allowedSignersFile ~/.git-allowed-signers
@@ -385,7 +385,7 @@ gpg --armor --export 3AA5C34371567BD2       <span class="tok-comment"># paste th
 <div class="callout warn">GPG is more work than SSH signing for the same result: a passphrase agent to configure, an expiry to renew, and a key to move between machines. Choose it when a policy or an existing web of trust requires it; otherwise SSH signing gives the same GitHub badge with one line of config.</div>
 
 <h3>The Verified badge — what it does and does not mean</h3>
-${slide('git-12', 14, 'Khoá Signing, nhãn Verified, vigilant mode')}
+${slide('git-12', 14, 'The Signing key, the Verified badge, vigilant mode')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">Verified</span><span class="lz-v">The signature is valid and the key is registered to a GitHub account whose verified email matches the commit's committer (the person who created the commit object — usually also the author). Real evidence.</span></div>
   <div class="lz-layer"><span class="lz-k">Unverified</span><span class="lz-v">There is a signature, but GitHub cannot match the key — usually because you forgot to add it as a <em>Signing</em> key.</span></div>
@@ -405,7 +405,7 @@ git push origin v1.5.0</code></pre>
 <div class="callout warn">Turn this on only after everyone's setup works. GitHub rejects unsigned pushes with a message that does not explain the cause, and an outside contributor with no signing key simply cannot contribute. On an open-source repository this is usually the wrong trade; on a release branch in a regulated environment it is exactly right.</div>
 
 <h3>What signing does not solve</h3>
-${slide('git-12', 15, 'Rebase tạo commit mới — chữ ký cũ không đi theo')}
+${slide('git-12', 15, 'Rebase creates new commits; old signatures do not follow')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Rebase and squash break signatures</span><span class="v">They create new commits (8.1), so the original signature no longer applies. Squash-merge on GitHub re-signs with GitHub's own key — the badge stays, the author's signature does not survive.</span></div>
   <div class="kv"><span class="k">A stolen key signs happily</span><span class="v">Signing proves possession of a key, not that the right person holds it. Protect the private key with a passphrase; revoke it the moment a machine is lost.</span></div>
@@ -603,7 +603,7 @@ f7659bb G Nguyen Van An feat(auth): them xoay vong refresh token
 <p class="lead">Everything in 12.1 runs on a laptop you do not control. A teammate can pass <code>--no-verify</code>, clone without running <code>npm install</code>, or edit a file in the GitHub web editor where no hook exists at all. A rule is only guaranteed at the place every change must pass through: the server that receives the push, and the CI job that guards the merge button. This lesson builds both in your playground and maps each one to what github.com gives you.</p>
 
 <h3>Three places a check can run</h3>
-${slide('git-12', 10, '--no-verify: vì sao CI vẫn phải kiểm lại')}
+${slide('git-12', 10, '--no-verify: why CI must check again')}
 <p>The same check — "no leftover conflict markers" — can live in three places, and each place has a different price and a different guarantee. In the pre-commit hook it costs nothing and catches the mistake before the commit exists, but it can be skipped. In CI it runs on every commit of the pull request and cannot be skipped once it is a required check, but you only hear about it minutes later. On the server it is checked at the moment of the push, for everyone, with no way around it.</p>
 <pre><code class="language-bash">git commit --no-verify -m <span class="tok-string">"wip: do dang"</span>      <span class="tok-comment"># lich.js still contains &lt;&lt;&lt;&lt;&lt;&lt;&lt;</span></code></pre>
 <div class="out">[main a32d775] wip: do dang
@@ -623,7 +623,7 @@ exit=2</div>
 </div>
 
 <h3>How a server refuses a push: pre-receive</h3>
-${slide('git-12', 16, 'Máy chủ từ chối: hook pre-receive')}
+${slide('git-12', 16, 'The server refuses: the pre-receive hook')}
 <p>When you push, the server first receives the objects, and <em>before</em> moving any branch it runs the <code>pre-receive</code> hook. The hook reads one line per ref on standard input — <code>&lt;old sha&gt; &lt;new sha&gt; &lt;ref name&gt;</code> — and if it exits non-zero, <strong>the whole push is refused</strong>: no ref moves, and the new objects are thrown away (Git keeps them in a quarantine area until the hook says yes). Whatever the hook prints to its output reaches the pusher prefixed with <code>remote:</code>. Two relatives: <code>update</code> runs once per ref and can refuse just that ref; <code>post-receive</code> runs after everything is accepted and cannot refuse anything — it is where servers send notifications or trigger deploys.</p>
 <p>Your playground already has a server: the bare repository <code>thu-git-server.git</code>, created in Lesson 4.1 and used throughout Chapter 5. A bare repository has a <code>hooks/</code> directory of its own, and a hook placed there runs for every push from every clone. Here is one that accepts only signed commits on <code>main</code>, and no conflict markers:</p>
 <pre><code class="language-bash"><span class="tok-comment">#!/bin/sh</span>
@@ -698,7 +698,7 @@ jobs:
 <p>Two details decide whether this works. <code>fetch-depth: 0</code> — the default checkout has a single commit, so there is no <code>origin/main</code> to compare with and the range fails. And <code>...</code> (three dots) compares from the point where the branch left <code>main</code>, so the check judges only the pull request’s own changes, not whatever landed on <code>main</code> meanwhile. (We checked the file with actionlint 1.7.12: no findings.)</p>
 
 <h3>Secrets: the one check you want at every layer</h3>
-${slide('git-12', 6, 'pre-commit bắt bí mật — gitleaks chỉ quét phần đã staging')}
+${slide('git-12', 6, 'pre-commit catches secrets; gitleaks scans only what is staged')}
 <p>Most checks can wait for CI. A secret cannot: by the time CI sees it, the key is already in a commit on GitHub, and the fix becomes rotation plus a history rewrite (8.3). So secrets get a check at every layer — <code>gitleaks git --pre-commit --staged --redact</code> in the pre-commit hook (<code>brew install gitleaks</code> on a Mac; builds for Linux and Windows are on its GitHub page), push protection on GitHub, and a scan in CI for whatever slipped through.</p>
 <pre><code class="language-bash">git add config.js &amp;&amp; git commit -m <span class="tok-string">"feat(upload): ket noi S3"</span></code></pre>
 <div class="out">Finding:     REDACTED
@@ -711,7 +711,7 @@ Line:        1
 <p>Real output from the test repository, with a made-up key in the AWS format. <code>--redact</code> matters: without it the tool prints the secret into your terminal — and into CI logs, which other people can read.</p>
 
 <h3>pre-push: a local mirror of branch protection</h3>
-${slide('git-12', 9, 'pre-push canh main · post-merge nhắc npm install')}
+${slide('git-12', 9, 'pre-push guards main · post-merge reminds you to npm install')}
 <p>A pre-push hook receives the refs being pushed on standard input (<code>&lt;local ref&gt; &lt;local sha&gt; &lt;remote ref&gt; &lt;remote sha&gt;</code>), so it can refuse a push to <code>main</code> before it leaves your laptop — the same rule branch protection enforces, but with a friendlier message and no round trip:</p>
 <div class="out">✋ Không push thẳng lên main — đẩy nhánh rồi mở pull request (bài 6.4).
 error: failed to push some refs to '../thu-git-server.git'</div>
@@ -1059,7 +1059,7 @@ Date:   Sat Nov 21 16:49:26 2026 +0700
 <li>I know why GitHub needs my key a second time as a Signing Key, and what vigilant mode changes.</li>
 </ul>
 <p><strong>Questions 11–20</strong> are in English, in the style of an FPT final exam (FE): short, precise, one best answer.</p>
-${slide('git-12', 17, 'Bảng tra nhanh Chương 12')}
+${slide('git-12', 17, 'Quick reference: Chapter 12')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 12 · Kiểm tra</span>

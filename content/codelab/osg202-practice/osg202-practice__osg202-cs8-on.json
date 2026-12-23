@@ -1,0 +1,448 @@
+{
+  "trackSlug": "osg202-practice",
+  "moduleSlug": "osg202-cs8-on",
+  "lesson": {
+    "course": "operating-systems",
+    "slug": "osg202-cs8-on"
+  },
+  "exercises": [
+    {
+      "title": "Three tickets, and what the evidence says",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "fd leak",
+        "blocked event loop",
+        "exit 137"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>The order service of the lesson, seen from the outside.</p><p><i>This set has 4 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Dịch vụ đặt hàng trong bài, nhìn từ bên ngoài.</p><p><i>Bộ này có 4 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Which number grows together with the requests?|||Số nào tăng cùng với số request?",
+        "Computing or waiting: CPU time decides.|||Đang tính hay đang chờ: thời gian CPU trả lời."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Three tickets, and what the evidence says\n\nAnswer in the answer panel (no code needed).\n\n1. After 100 orders ls /proc/PID/fd | wc -l went from 22 to 122. Nearly all links lead to /tmp/audit.log. What is the cause?Sau 100 đơn hàng, ls /proc/PID/fd | wc -l từ 22 lên 122. Gần như mọi liên kết đều dẫn tới /tmp/audit.log. Nguyên nhân là gì?\n2. Which repair of this leak would only move the problem?Cách chữa nào cho lỗi rò này chỉ là dời vấn đề đi?\n3. During a report all requests freeze for 3 s. The user CPU time of the main thread grows by 3 s, and strace shows almost no system calls of it. What is going on?Khi tạo báo cáo, mọi request đứng 3 giây. Thời gian CPU của luồng chính tăng đúng 3 giây, và strace hầu như không thấy nó gọi hệ thống. Chuyện gì đang diễn ra?\n4. The container ends with 137 every few hours. RSS grows by 1 MB per search, the JavaScript heap stays small. Why did the message \"JavaScript heap out of memory\" never appear?Cứ vài giờ container kết thúc với mã 137. RSS tăng 1 MB mỗi lần tìm kiếm, heap JavaScript vẫn nhỏ. Vì sao không thấy dòng \"JavaScript heap out of memory\"?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Three tickets, and what the evidence says — answer key\n\n1. After 100 orders ls /proc/PID/fd | wc -l went from 22 to 122. Nearly all links lead to /tmp/audit.log. What is the cause?Sau 100 đơn hàng, ls /proc/PID/fd | wc -l từ 22 lên 122. Gần như mọi liên kết đều dẫn tới /tmp/audit.log. Nguyên nhân là gì?\n   Answer: c) Each order opens the log and never closes itMỗi đơn hàng mở tệp log mà không đóng\n   Exactly one descriptor per order, always the same target: that is an open without a close. Clients would show up as sockets.VI: Đúng một descriptor cho mỗi đơn, luôn cùng một đích: đó là open thiếu close. Nếu là client thì phải thấy socket.\n\n2. Which repair of this leak would only move the problem?Cách chữa nào cho lỗi rò này chỉ là dời vấn đề đi?\n   Answer: c) Raising the limit from 128 to 65,536Nâng giới hạn từ 128 lên 65.536\n   The service would fail later, at a worse moment. The other three all make the number of descriptors independent of the number of orders.VI: Dịch vụ sẽ hỏng muộn hơn, vào lúc tệ hơn. Ba cách còn lại đều làm số descriptor không phụ thuộc số đơn hàng.\n\n3. During a report all requests freeze for 3 s. The user CPU time of the main thread grows by 3 s, and strace shows almost no system calls of it. What is going on?Khi tạo báo cáo, mọi request đứng 3 giây. Thời gian CPU của luồng chính tăng đúng 3 giây, và strace hầu như không thấy nó gọi hệ thống. Chuyện gì đang diễn ra?\n   Answer: b) The main thread computes and blocks the event loopLuồng chính đang tính toán và chặn vòng lặp sự kiện\n   A waiting thread uses no CPU time and sits in a system call. This one does the opposite, so the synchronous calculation has to leave the main thread.VI: Luồng đang chờ thì không tốn CPU và nằm trong một lời gọi hệ thống. Luồng này ngược lại, nên phép tính đồng bộ phải rời luồng chính.\n\n4. The container ends with 137 every few hours. RSS grows by 1 MB per search, the JavaScript heap stays small. Why did the message \"JavaScript heap out of memory\" never appear?Cứ vài giờ container kết thúc với mã 137. RSS tăng 1 MB mỗi lần tìm kiếm, heap JavaScript vẫn nhỏ. Vì sao không thấy dòng \"JavaScript heap out of memory\"?\n   Answer: c) The Buffers lie outside the heap, so the kernel stopped it firstCác Buffer nằm ngoài heap nên kernel dừng nó trước\n   V8 watches only its own heap and would end with 134. The cgroup counts all pages; at memory.max the kernel sends SIGKILL, which leaves no message.VI: V8 chỉ canh heap của nó và sẽ kết thúc với 134. Cgroup đếm mọi trang; chạm memory.max thì kernel gửi SIGKILL, không để lại dòng nào.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>c)</b> Each order opens the log and never closes it<br><i style=\"opacity:.75\">Mỗi đơn hàng mở tệp log mà không đóng</i></p><p>Exactly one descriptor per order, always the same target: that is an open without a close. Clients would show up as sockets.</p><p><i>VI: Đúng một descriptor cho mỗi đơn, luôn cùng một đích: đó là open thiếu close. Nếu là client thì phải thấy socket.</i></p></li><li><p><b>c)</b> Raising the limit from 128 to 65,536<br><i style=\"opacity:.75\">Nâng giới hạn từ 128 lên 65.536</i></p><p>The service would fail later, at a worse moment. The other three all make the number of descriptors independent of the number of orders.</p><p><i>VI: Dịch vụ sẽ hỏng muộn hơn, vào lúc tệ hơn. Ba cách còn lại đều làm số descriptor không phụ thuộc số đơn hàng.</i></p></li><li><p><b>b)</b> The main thread computes and blocks the event loop<br><i style=\"opacity:.75\">Luồng chính đang tính toán và chặn vòng lặp sự kiện</i></p><p>A waiting thread uses no CPU time and sits in a system call. This one does the opposite, so the synchronous calculation has to leave the main thread.</p><p><i>VI: Luồng đang chờ thì không tốn CPU và nằm trong một lời gọi hệ thống. Luồng này ngược lại, nên phép tính đồng bộ phải rời luồng chính.</i></p></li><li><p><b>c)</b> The Buffers lie outside the heap, so the kernel stopped it first<br><i style=\"opacity:.75\">Các Buffer nằm ngoài heap nên kernel dừng nó trước</i></p><p>V8 watches only its own heap and would end with 134. The cgroup counts all pages; at memory.max the kernel sends SIGKILL, which leaves no message.</p><p><i>VI: V8 chỉ canh heap của nó và sẽ kết thúc với 134. Cgroup đếm mọi trang; chạm memory.max thì kernel gửi SIGKILL, không để lại dòng nào.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>After 100 orders <code>ls /proc/PID/fd | wc -l</code> went from 22 to 122. Nearly all links lead to <code>/tmp/audit.log</code>. What is the cause?</p><p style=\"opacity:.75;font-size:.92em\"><i>Sau 100 đơn hàng, <code>ls /proc/PID/fd | wc -l</code> từ 22 lên 122. Gần như mọi liên kết đều dẫn tới <code>/tmp/audit.log</code>. Nguyên nhân là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "One hundred clients are still connected to the service<br><i style=\"opacity:.75\">Một trăm client vẫn đang giữ kết nối tới dịch vụ</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The log file has become too large<br><i style=\"opacity:.75\">Tệp log đã quá lớn</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Each order opens the log and never closes it<br><i style=\"opacity:.75\">Mỗi đơn hàng mở tệp log mà không đóng</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The disk is slow, so files stay open longer<br><i style=\"opacity:.75\">Đĩa chậm nên tệp mở lâu hơn</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Exactly one descriptor per order, always the same target: that is an open without a close. Clients would show up as sockets.</p><p><i>VI: Đúng một descriptor cho mỗi đơn, luôn cùng một đích: đó là open thiếu close. Nếu là client thì phải thấy socket.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p>Which repair of this leak would only move the problem?</p><p style=\"opacity:.75;font-size:.92em\"><i>Cách chữa nào cho lỗi rò này chỉ là dời vấn đề đi?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Using a logging library that keeps one descriptor<br><i style=\"opacity:.75\">Dùng thư viện log chỉ giữ một descriptor</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Closing the file in a finally block<br><i style=\"opacity:.75\">Đóng tệp trong khối finally</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Raising the limit from 128 to 65,536<br><i style=\"opacity:.75\">Nâng giới hạn từ 128 lên 65.536</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Opening the file once when the service starts<br><i style=\"opacity:.75\">Mở tệp một lần khi dịch vụ khởi động</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The service would fail later, at a worse moment. The other three all make the number of descriptors independent of the number of orders.</p><p><i>VI: Dịch vụ sẽ hỏng muộn hơn, vào lúc tệ hơn. Ba cách còn lại đều làm số descriptor không phụ thuộc số đơn hàng.</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p>During a report all requests freeze for 3 s. The user CPU time of the main thread grows by 3 s, and strace shows almost no system calls of it. What is going on?</p><p style=\"opacity:.75;font-size:.92em\"><i>Khi tạo báo cáo, mọi request đứng 3 giây. Thời gian CPU của luồng chính tăng đúng 3 giây, và strace hầu như không thấy nó gọi hệ thống. Chuyện gì đang diễn ra?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The machine is swapping<br><i style=\"opacity:.75\">Máy đang swap</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The main thread computes and blocks the event loop<br><i style=\"opacity:.75\">Luồng chính đang tính toán và chặn vòng lặp sự kiện</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "The main thread waits for an answer of the slow database<br><i style=\"opacity:.75\">Luồng chính đang chờ câu trả lời của cơ sở dữ liệu chậm</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The network drops the requests<br><i style=\"opacity:.75\">Mạng làm rơi request</i>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>A waiting thread uses no CPU time and sits in a system call. This one does the opposite, so the synchronous calculation has to leave the main thread.</p><p><i>VI: Luồng đang chờ thì không tốn CPU và nằm trong một lời gọi hệ thống. Luồng này ngược lại, nên phép tính đồng bộ phải rời luồng chính.</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p>The container ends with 137 every few hours. RSS grows by 1 MB per search, the JavaScript heap stays small. Why did the message \"JavaScript heap out of memory\" never appear?</p><p style=\"opacity:.75;font-size:.92em\"><i>Cứ vài giờ container kết thúc với mã 137. RSS tăng 1 MB mỗi lần tìm kiếm, heap JavaScript vẫn nhỏ. Vì sao không thấy dòng \"JavaScript heap out of memory\"?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The message was lost with the terminal<br><i style=\"opacity:.75\">Dòng đó mất cùng với terminal</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "137 is the exit code that V8 uses when its heap is full<br><i style=\"opacity:.75\">137 là mã thoát mà V8 dùng khi heap của nó bị đầy</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "The Buffers lie outside the heap, so the kernel stopped it first<br><i style=\"opacity:.75\">Các Buffer nằm ngoài heap nên kernel dừng nó trước</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Node prints this message only in development mode<br><i style=\"opacity:.75\">Node chỉ in dòng đó ở chế độ phát triển</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>V8 watches only its own heap and would end with 134. The cgroup counts all pages; at memory.max the kernel sends SIGKILL, which leaves no message.</p><p><i>VI: V8 chỉ canh heap của nó và sẽ kết thúc với 134. Cgroup đếm mọi trang; chạm memory.max thì kernel gửi SIGKILL, không để lại dòng nào.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Restarting first and losing all evidence.|||Khởi động lại ngay và mất hết bằng chứng."
+        },
+        {
+          "loi": "Calling a higher limit a repair.|||Gọi việc nâng giới hạn là sửa lỗi."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The night of the incident: put your steps in order",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "incident response",
+        "evidence",
+        "verification"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>The service fails again and again. You are alone on duty.</p><p><i>This set has 1 question. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Dịch vụ hỏng liên tục. Bạn trực một mình.</p><p><i>Bộ này có 1 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "What does a restart destroy?|||Khởi động lại làm mất gì?",
+        "When do you know that the repair works?|||Khi nào bạn biết là đã sửa được?"
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# The night of the incident: put your steps in order\n\nAnswer in the answer panel (no code needed).\n\n1. Order the steps.Xếp thứ tự các bước.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# The night of the incident: put your steps in order — answer key\n\n1. Order the steps.Xếp thứ tự các bước.\n   Answer: m2) Write down the symptom with numbers: what, how often, since whenGhi triệu chứng kèm số liệu: cái gì, bao lâu một lần, từ khi nào  →  m1) Save the evidence: descriptor list, memory, logsGiữ bằng chứng: danh sách descriptor, bộ nhớ, log  →  m7) Restart the service so that the users can work againKhởi động lại dịch vụ để người dùng làm việc được  →  m6) Reproduce the failure on a test machine with the same limitsTái hiện lỗi trên máy thử với cùng giới hạn  →  m4) Change one thing in the codeSửa một chỗ trong code  →  m3) Repeat the load that broke it, three times as longChạy lại mức tải từng làm hỏng, lâu gấp ba  →  m5) Write the report: cause, evidence, repair, alarm for next timeViết báo cáo: nguyên nhân, bằng chứng, cách sửa, cảnh báo cho lần sau\n   A minute for the evidence before the restart saves hours, because a restart wipes the process. The test under the old load is what turns \"I changed something\" into \"it is repaired\".VI: Bỏ một phút lấy bằng chứng trước khi khởi động lại sẽ đỡ được nhiều giờ, vì khởi động lại là xoá sạch tiến trình. Thử lại dưới mức tải cũ mới biến \"tôi đã sửa gì đó\" thành \"đã sửa xong\".\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A minute for the evidence before the restart saves hours, because a restart wipes the process. The test under the old load is what turns \"I changed something\" into \"it is repaired\".</p><p><i>VI: Bỏ một phút lấy bằng chứng trước khi khởi động lại sẽ đỡ được nhiều giờ, vì khởi động lại là xoá sạch tiến trình. Thử lại dưới mức tải cũ mới biến \"tôi đã sửa gì đó\" thành \"đã sửa xong\".</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "order",
+        "cauHoi": [
+          {
+            "ma": "o1",
+            "de": "<p>Order the steps.</p><p style=\"opacity:.75;font-size:.92em\"><i>Xếp thứ tự các bước.</i></p>",
+            "muc": [
+              {
+                "ma": "m1",
+                "noiDung": "Save the evidence: descriptor list, memory, logs<br><i style=\"opacity:.75\">Giữ bằng chứng: danh sách descriptor, bộ nhớ, log</i>"
+              },
+              {
+                "ma": "m2",
+                "noiDung": "Write down the symptom with numbers: what, how often, since when<br><i style=\"opacity:.75\">Ghi triệu chứng kèm số liệu: cái gì, bao lâu một lần, từ khi nào</i>"
+              },
+              {
+                "ma": "m3",
+                "noiDung": "Repeat the load that broke it, three times as long<br><i style=\"opacity:.75\">Chạy lại mức tải từng làm hỏng, lâu gấp ba</i>"
+              },
+              {
+                "ma": "m4",
+                "noiDung": "Change one thing in the code<br><i style=\"opacity:.75\">Sửa một chỗ trong code</i>"
+              },
+              {
+                "ma": "m5",
+                "noiDung": "Write the report: cause, evidence, repair, alarm for next time<br><i style=\"opacity:.75\">Viết báo cáo: nguyên nhân, bằng chứng, cách sửa, cảnh báo cho lần sau</i>"
+              },
+              {
+                "ma": "m6",
+                "noiDung": "Reproduce the failure on a test machine with the same limits<br><i style=\"opacity:.75\">Tái hiện lỗi trên máy thử với cùng giới hạn</i>"
+              },
+              {
+                "ma": "m7",
+                "noiDung": "Restart the service so that the users can work again<br><i style=\"opacity:.75\">Khởi động lại dịch vụ để người dùng làm việc được</i>"
+              }
+            ],
+            "dapAn": [
+              "m2",
+              "m1",
+              "m7",
+              "m6",
+              "m4",
+              "m3",
+              "m5"
+            ],
+            "giaiThich": "<p>A minute for the evidence before the restart saves hours, because a restart wipes the process. The test under the old load is what turns \"I changed something\" into \"it is repaired\".</p><p><i>VI: Bỏ một phút lấy bằng chứng trước khi khởi động lại sẽ đỡ được nhiều giờ, vì khởi động lại là xoá sạch tiến trình. Thử lại dưới mức tải cũ mới biến \"tôi đã sửa gì đó\" thành \"đã sửa xong\".</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "order",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Changing the code before the failure can be reproduced.|||Sửa code khi chưa tái hiện được lỗi."
+        },
+        {
+          "loi": "Writing the report from memory a week later.|||Một tuần sau mới viết báo cáo theo trí nhớ."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Ticket 3: a cache with a ceiling",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "LRU cache",
+        "bounded memory"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>The search cache grew without a limit. Write <code>search(queries, capacity)</code>: it answers the queries one after the other with a cache for at most <code>capacity</code> results. A query that is in the cache is a hit and counts as used just now. Otherwise the result is computed and stored; if there are then too many, the entry that has not been used for the longest time is removed. Return <code>{ hits, computed, cached }</code>, with <code>cached</code> ordered from the entry used longest ago to the newest. With capacity 0 nothing is kept.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Cache tìm kiếm đã phình không giới hạn. Viết <code>search(queries, capacity)</code>: trả lời lần lượt các truy vấn với một cache giữ tối đa <code>capacity</code> kết quả. Truy vấn có trong cache là lượt trúng và được tính là vừa dùng. Không có thì tính kết quả rồi cất vào; nếu khi đó quá nhiều thì bỏ mục lâu không dùng nhất. Trả <code>{ hits, computed, cached }</code>, trong đó <code>cached</code> xếp từ mục lâu không dùng nhất tới mục mới nhất. Sức chứa 0 thì không giữ gì.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "search(['tea', 'tea', 'milk', 'tea'], 2)",
+          "output": "{\"hits\":2,\"computed\":2,\"cached\":[\"milk\",\"tea\"]}",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "A Map gives its keys in the order in which they were inserted.|||Map trả các khoá theo thứ tự được thêm vào.",
+        "What do you have to do with an entry at a hit, so that it moves to the end?|||Khi trúng, phải làm gì với mục đó để nó chuyển xuống cuối?"
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "const cache = new Map();   // the bug of ticket 3: it lives forever and never forgets\nfunction search(queries, capacity) {\n  let hits = 0;\n  for (const q of queries) {\n    if (cache.has(q)) hits++;\n    else cache.set(q, 'result of ' + q);\n  }\n  return { hits, computed: queries.length - hits, cached: [...cache.keys()] };\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function search(queries, capacity) {\n  const cache = new Map();                                   // a Map remembers the order of insertion\n  let hits = 0;\n  for (const q of queries) {\n    if (cache.has(q)) {\n      hits += 1;\n      const value = cache.get(q);\n      cache.delete(q);                                       // take it out and put it back: now it is the newest\n      cache.set(q, value);\n    } else {\n      cache.set(q, 'result of ' + q);\n      if (cache.size > capacity) cache.delete(cache.keys().next().value);\n    }\n  }\n  return { hits, computed: queries.length - hits, cached: [...cache.keys()] };\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>With a ceiling the memory of the service no longer depends on the number of different searches. RSS may still look high after the repair, because freed memory does not go back to the kernel at once; what counts is that it stops growing.</p>",
+      "solutionExplanationHtmlVi": "<p>Có trần thì bộ nhớ của dịch vụ không còn phụ thuộc số truy vấn khác nhau. Sau khi sửa, RSS có thể vẫn trông cao vì bộ nhớ đã giải phóng chưa trả ngay cho kernel; điều quan trọng là nó thôi tăng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: search(['tea', 'tea', 'milk', 'tea'], 2)",
+              "vi": "Ca 1"
+            },
+            "goi": "search(['tea', 'tea', 'milk', 'tea'], 2)",
+            "mongDoi": {
+              "hits": 2,
+              "computed": 2,
+              "cached": [
+                "milk",
+                "tea"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "A hit protects the entry",
+              "vi": "Lượt trúng bảo vệ mục đó"
+            },
+            "goi": "search(['a', 'b', 'a', 'c', 'a', 'b'], 2)",
+            "mongDoi": {
+              "hits": 2,
+              "computed": 4,
+              "cached": [
+                "a",
+                "b"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "A loop larger than the cache",
+              "vi": "Vòng lặp lớn hơn cache"
+            },
+            "goi": "search(['a', 'b', 'c', 'a', 'b', 'c'], 2)",
+            "mongDoi": {
+              "hits": 0,
+              "computed": 6,
+              "cached": [
+                "b",
+                "c"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "search(['a', 'a'], 0)",
+            "mongDoi": {
+              "hits": 0,
+              "computed": 2,
+              "cached": []
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "search(['x', 'y', 'z', 'x', 'w', 'y'], 3)",
+            "mongDoi": {
+              "hits": 1,
+              "computed": 5,
+              "cached": [
+                "x",
+                "w",
+                "y"
+              ]
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "search([], 5)",
+            "mongDoi": {
+              "hits": 0,
+              "computed": 0,
+              "cached": []
+            },
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Limiting the number of entries when their sizes differ widely: then count bytes.|||Giới hạn theo số mục trong khi kích thước chênh nhau nhiều: lúc đó phải đếm byte."
+        },
+        {
+          "loi": "Keeping the cache in a global variable without a ceiling: that is a leak with a friendly name.|||Để cache trong biến toàn cục mà không có trần: đó là rò bộ nhớ mang cái tên dễ nghe."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -787,9 +787,9 @@ xuất hiện 100+ lần. Nếu có, hoặc:
         timeLimitSeconds: 400,
         questions: [
           {
-            question: 'R2 returns 403 with body <code>&lt;Code&gt;SignatureDoesNotMatch&lt;/Code&gt;</code>. First diagnostic step?|||R2 trả 403 với body <code>&lt;Code&gt;SignatureDoesNotMatch&lt;/Code&gt;</code>. Bước chẩn đoán đầu?',
+            question: 'R2 returns 403 with body `<Code>SignatureDoesNotMatch</Code>`. First diagnostic step?|||R2 trả 403 với body `<Code>SignatureDoesNotMatch</Code>`. Bước chẩn đoán đầu?',
             options: [
-              'Check clock skew — run <code>date -u</code> and compare to <code>curl -sI &lt;endpoint&gt; | grep -i date</code>. SigV4 rejects timestamps &gt; 15 min off. Container / CI clocks drifting is the single most common cause of intermittent signature failures, and no bucket-policy or IAM change fixes it.|||Check clock skew — chạy <code>date -u</code> và so <code>curl -sI &lt;endpoint&gt; | grep -i date</code>. SigV4 reject timestamp &gt; 15 phút lệch. Clock container / CI drift là nguyên nhân phổ biến nhất của fail signature intermittent, và không thay đổi bucket-policy hay IAM nào vá được.',
+              'Check clock skew — run `date -u` and compare to `curl -sI <endpoint> | grep -i date`. SigV4 rejects timestamps > 15 min off. Container / CI clocks drifting is the single most common cause of intermittent signature failures, and no bucket-policy or IAM change fixes it.|||Check clock skew — chạy `date -u` và so `curl -sI <endpoint> | grep -i date`. SigV4 reject timestamp > 15 phút lệch. Clock container / CI drift là nguyên nhân phổ biến nhất của fail signature intermittent, và không thay đổi bucket-policy hay IAM nào vá được.',
               'Restart the app|||Restart app',
               'Change bucket policy|||Đổi bucket policy',
               'Delete the bucket|||Xoá bucket',
@@ -807,7 +807,7 @@ xuất hiện 100+ lần. Nếu có, hoặc:
             correctIndex: 0, points: 1,
           },
           {
-            question: 'A serverless function has &quot;first request 200ms, subsequent 30ms&quot; latency. Best fix?|||Function serverless có latency &quot;request đầu 200ms, sau 30ms&quot;. Vá tốt nhất?',
+            question: 'A serverless function has "first request 200ms, subsequent 30ms" latency. Best fix?|||Function serverless có latency "request đầu 200ms, sau 30ms". Vá tốt nhất?',
             options: [
               'Move the S3Client construction to module scope so it survives across warm invocations, and ensure the underlying HTTP agent has keepAlive: true. Cold-start cost is paid only when the runtime is cold; warm invocations reuse the TCP+TLS connection. AWS SDK v3 defaults to keep-alive; v2 requires explicit config.|||Chuyển construct S3Client sang module scope để nó sống qua invocation warm, và đảm HTTP agent nền có keepAlive: true. Cost cold-start trả chỉ khi runtime cold; invocation warm reuse connection TCP+TLS. AWS SDK v3 mặc định keep-alive; v2 cần config explicit.',
               'Set higher timeout|||Set timeout cao hơn',
@@ -817,9 +817,9 @@ xuất hiện 100+ lần. Nếu có, hoặc:
             correctIndex: 0, points: 1,
           },
           {
-            question: '403 body says <code>&lt;Code&gt;AccessDenied&lt;/Code&gt;</code>. Signature is valid. Where do you look?|||Body 403 nói <code>&lt;Code&gt;AccessDenied&lt;/Code&gt;</code>. Signature hợp lệ. Nhìn đâu?',
+            question: '403 body says `<Code>AccessDenied</Code>`. Signature is valid. Where do you look?|||Body 403 nói `<Code>AccessDenied</Code>`. Signature hợp lệ. Nhìn đâu?',
             options: [
-              'IAM policy on the token/role (S3: <code>aws iam simulate-principal-policy</code>; R2: token permission scope in dashboard). If those allow the action, next check bucket policy for an explicit Deny — bucket-policy Deny overrides IAM Allow. Signature-level fixes (clock, region, key) are irrelevant since the signature verified.|||IAM policy trên token/role (S3: <code>aws iam simulate-principal-policy</code>; R2: scope permission token trong dashboard). Nếu chúng allow action, kế check bucket policy Deny explicit — Deny bucket-policy override IAM Allow. Vá signature-level (clock, region, key) không liên quan vì signature đã verify.',
+              'IAM policy on the token/role (S3: `aws iam simulate-principal-policy`; R2: token permission scope in dashboard). If those allow the action, next check bucket policy for an explicit Deny — bucket-policy Deny overrides IAM Allow. Signature-level fixes (clock, region, key) are irrelevant since the signature verified.|||IAM policy trên token/role (S3: `aws iam simulate-principal-policy`; R2: scope permission token trong dashboard). Nếu chúng allow action, kế check bucket policy Deny explicit — Deny bucket-policy override IAM Allow. Vá signature-level (clock, region, key) không liên quan vì signature đã verify.',
               'Clock sync|||Sync clock',
               'Rotate the key|||Xoay key',
               'Change endpoint|||Đổi endpoint',

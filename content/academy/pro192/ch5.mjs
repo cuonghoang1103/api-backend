@@ -4771,7 +4771,7 @@ Tuan le doc sach (mien phi) -&gt; 0 &nbsp;&nbsp;[LabChinhSach$1]</div>`),
 <tr><td><code>implements IBookRepository</code> + <code>@Override</code> (5.2)</td><td>2</td><td>read + javac</td></tr>
 <tr><td>Controller field typed by the interface (5.3)</td><td>1</td><td>read</td></tr>
 <tr><td>Student and staff fee rules (5.4, 5.5)</td><td>3</td><td>grader lines 33, 47, 61, 76, 103</td></tr>
-<tr><td><code>lint.py</code> ✓ sạch</td><td>1</td><td><code>lint.py</code></td></tr>
+<tr><td><code>lint.py</code> ✓ clean</td><td>1</td><td><code>lint.py</code></td></tr>
 <tr><td>Oral: "abstract class or interface?"</td><td>1</td><td>one question</td></tr>
 </tbody>
 </table>

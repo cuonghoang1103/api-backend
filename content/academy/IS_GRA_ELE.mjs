@@ -263,7 +263,7 @@ Phù hợp   Đúng trình độ, đúng phạm vi chủ đề của tôi?</code
 const c3q = quiz('is-gra-ele-quiz-3', 'Quiz 3 — Self-study|||Quiz 3 — Tự học', [
   { id: 'q1', question: 'Kỹ thuật "active recall" nghĩa là?', options: ['Đọc lại nhiều lần', 'Đóng tài liệu và tự giải thích lại bằng lời của mình', 'Xem video tua nhanh', 'Chép lại nguyên văn'], correctIndex: 1, explanation: 'Active recall là chủ động gợi lại và tự diễn đạt kiến thức, hiệu quả hơn đọc thụ động.' },
   { id: 'q2', question: 'Khi đánh giá độ tin cậy của một nguồn, yếu tố "Currency" (cập nhật) đặc biệt quan trọng với?', options: ['Toán thuần', 'Lịch sử', 'Cloud/DevOps (lỗi thời nhanh ~2 năm)', 'Ngữ pháp'], correctIndex: 2, explanation: 'Công nghệ cloud/DevOps thay đổi nhanh, tài liệu cũ dễ sai; cần kiểm ngày cập nhật.' },
-  { id: 'q3', question: 'Nên dùng nguồn nào làm "xương sống" khi tự học một chủ đề kỹ thuật?', options: ['Bình luận mạng xã hội', 'Tài liệu chính thức &amp; khoá học uy tín', 'Một blog vô danh', 'Quảng cáo của hãng'], correctIndex: 1, explanation: 'Tài liệu chính thức và khoá học uy tín làm nền; blog/video chỉ để gỡ bí và cần đối chiếu.' },
+  { id: 'q3', question: 'Nên dùng nguồn nào làm "xương sống" khi tự học một chủ đề kỹ thuật?', options: ['Bình luận mạng xã hội', 'Tài liệu chính thức & khoá học uy tín', 'Một blog vô danh', 'Quảng cáo của hãng'], correctIndex: 1, explanation: 'Tài liệu chính thức và khoá học uy tín làm nền; blog/video chỉ để gỡ bí và cần đối chiếu.' },
 ]);
 
 const c4 = doc('is-gra-ele-4-1-learning-contract', '4.1 — Study plan & the learning contract|||4.1 — Kế hoạch học & learning contract',
@@ -527,15 +527,15 @@ export default {
     requirements: 'Đã học phần lớn khung ngành Hệ thống thông tin (gần tốt nghiệp). Xem quy định học phần tự chọn &amp; điều kiện tiên quyết trên FLM (flm.fpt.edu.vn).',
   },
   sections: [
-    { title: '📚 Tài liệu & nguồn học|||📚 Materials & references', description: 'Quy định FLM, Coursera/edX, tài liệu ERP/BI/Cloud/Security, YouTube, công cụ.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Học phần tự chọn là gì, deliverable, rubric, vòng học 8 bước.', lessons: [intro] },
-    { title: 'Chương 1 — Chọn chủ đề|||Chapter 1 — Choosing a topic', description: 'Tự chọn vs bắt buộc; ba bộ lọc; thu hẹp phạm vi.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Bản đồ chủ đề|||Chapter 2 — Topic map', description: 'ERP, BI/DW, Analytics, Cloud, DevOps, InfoSec.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Phương pháp tự học|||Chapter 3 — Self-study', description: 'Active recall, spaced, học theo dự án; đánh giá nguồn.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Learning contract|||Chapter 4 — Learning contract', description: 'Mục tiêu SMART, phạm vi, kế hoạch tuần, tiêu chí xong.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Nghiên cứu sâu|||Chapter 5 — Deep research', description: 'Vòng đào sâu, study log, khoảng trống kiến thức.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Mini-project|||Chapter 6 — Mini-project', description: 'MVP, kiến trúc đơn giản, tăng dần, kiểm thử.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Viết báo cáo|||Chapter 7 — Report', description: 'Cấu trúc báo cáo, trích dẫn, tái lập, trung thực.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Trình bày & nghề|||Chapter 8 — Present & career', description: 'Kể chuyện + demo, phản biện, portfolio &amp; chứng chỉ.', lessons: [c8, c8q] },
+    { title: '📚 Materials & references|||📚 Tài liệu & nguồn học', description: 'Quy định FLM, Coursera/edX, tài liệu ERP/BI/Cloud/Security, YouTube, công cụ.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Học phần tự chọn là gì, deliverable, rubric, vòng học 8 bước.', lessons: [intro] },
+    { title: 'Chapter 1 — Choosing a topic|||Chương 1 — Chọn chủ đề', description: 'Tự chọn vs bắt buộc; ba bộ lọc; thu hẹp phạm vi.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Topic map|||Chương 2 — Bản đồ chủ đề', description: 'ERP, BI/DW, Analytics, Cloud, DevOps, InfoSec.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Self-study|||Chương 3 — Phương pháp tự học', description: 'Active recall, spaced, học theo dự án; đánh giá nguồn.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Learning contract|||Chương 4 — Learning contract', description: 'Mục tiêu SMART, phạm vi, kế hoạch tuần, tiêu chí xong.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Deep research|||Chương 5 — Nghiên cứu sâu', description: 'Vòng đào sâu, study log, khoảng trống kiến thức.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Mini-project|||Chương 6 — Mini-project', description: 'MVP, kiến trúc đơn giản, tăng dần, kiểm thử.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Report|||Chương 7 — Viết báo cáo', description: 'Cấu trúc báo cáo, trích dẫn, tái lập, trung thực.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Present & career|||Chương 8 — Trình bày & nghề', description: 'Kể chuyện + demo, phản biện, portfolio &amp; chứng chỉ.', lessons: [c8, c8q] },
   ],
 };

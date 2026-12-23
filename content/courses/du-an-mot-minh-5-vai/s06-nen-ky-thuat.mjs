@@ -43,7 +43,7 @@ const QUIZ6 = [
       'Only write README.md the night before Final Presentation so it reflects final code|||Chỉ viết README.md vào đêm trước ngày bảo vệ cuối kỳ để khớp code cuối',
     ],
     1,
-    'The Clean-Machine Test exposes every missing prerequisite, env var, or undocumented command immediately. Lesson 6.1 &amp; Lab 6.6.|||Bài test Máy Sạch làm lộ ngay mọi công cụ thiếu, biến môi trường sót hoặc lệnh chưa ghi. Bài 6.1 &amp; Lab 6.6.'),
+    'The Clean-Machine Test exposes every missing prerequisite, env var, or undocumented command immediately. Lesson 6.1 & Lab 6.6.|||Bài test Máy Sạch làm lộ ngay mọi công cụ thiếu, biến môi trường sót hoặc lệnh chưa ghi. Bài 6.1 & Lab 6.6.'),
 
   Q('dm5-6-q4',
     'When practicing "Solo Git Flow like a 5-person team" on LabFlow, which setup obeys BOTH enterprise discipline AND Academic Honesty?|||Khi chạy "Git flow một người mà như năm người" trên LabFlow, cách thiết lập nào tuân thủ CẢ kỷ luật doanh nghiệp LẪN Trung thực học thuật?',
@@ -65,7 +65,7 @@ const QUIZ6 = [
       'You need to install Docker Desktop before GitHub enforces branch rules|||Bạn phải cài Docker Desktop trước khi GitHub bật luật nhánh',
     ],
     1,
-    'Two real causes let direct pushes slip through solo: leaving admin bypass enabled, or using a private repo on GitHub Free (activate GitHub Student Pack/Pro, use a lecturer-approved public repo, or log the Free-plan fallback in an ADR). Lesson 6.2 &amp; Lab 6.6.|||Có hai nguyên nhân thật khiến push thẳng vẫn lọt khi làm một mình: để hở quyền admin vượt luật, hoặc dùng repo private trên tài khoản GitHub Free (hãy kích hoạt GitHub Student Pack/Pro, mở public nếu GV cho phép, hoặc ghi phương án dự phòng vào ADR). Bài 6.2 &amp; Lab 6.6.'),
+    'Two real causes let direct pushes slip through solo: leaving admin bypass enabled, or using a private repo on GitHub Free (activate GitHub Student Pack/Pro, use a lecturer-approved public repo, or log the Free-plan fallback in an ADR). Lesson 6.2 & Lab 6.6.|||Có hai nguyên nhân thật khiến push thẳng vẫn lọt khi làm một mình: để hở quyền admin vượt luật, hoặc dùng repo private trên tài khoản GitHub Free (hãy kích hoạt GitHub Student Pack/Pro, mở public nếu GV cho phép, hoặc ghi phương án dự phòng vào ADR). Bài 6.2 & Lab 6.6.'),
 
   Q('dm5-6-q6',
     'What crucial CI lesson does the July 2024 CrowdStrike Falcon Sensor outage (CrowdStrike RCA, Aug 2024) teach you when setting up Minimal CI?|||Sự cố CrowdStrike Falcon Sensor tháng 7/2024 (Báo cáo RCA CrowdStrike tháng 8/2024) dạy bài học CI cốt lõi nào khi bạn dựng CI tối thiểu?',
@@ -87,7 +87,7 @@ const QUIZ6 = [
       'Because H2 automatically deletes Flyway files|||Vì H2 tự động xoá tệp Flyway',
     ],
     1,
-    'Dev/Test/Prod parity (Twelve-Factor Factor X) requires testing PostgreSQL constraints on real PostgreSQL via Testcontainers. Lesson 6.3 &amp; 6.4.|||Nguyên tắc tương đồng môi trường (Twelve-Factor X) đòi hỏi test ràng buộc PostgreSQL trên đúng PostgreSQL thật qua Testcontainers. Bài 6.3 &amp; 6.4.'),
+    'Dev/Test/Prod parity (Twelve-Factor Factor X) requires testing PostgreSQL constraints on real PostgreSQL via Testcontainers. Lesson 6.3 & 6.4.|||Nguyên tắc tương đồng môi trường (Twelve-Factor X) đòi hỏi test ràng buộc PostgreSQL trên đúng PostgreSQL thật qua Testcontainers. Bài 6.3 & 6.4.'),
 
   Q('dm5-6-q8',
     'Why should Minimal CI run "npm ci" instead of "npm install", and declare "permissions: { contents: read }"?|||Vì sao CI tối thiểu nên chạy "npm ci" thay vì "npm install", và khai báo "permissions: { contents: read }"?',
@@ -101,7 +101,7 @@ const QUIZ6 = [
     'Reproducible locked installs (npm ci / ./mvnw -B) plus least-privilege token scopes are standard CI hygiene. Lesson 6.3.|||Cài đặt khoá phiên bản tái lập được (npm ci / ./mvnw -B) cùng quyền token tối thiểu là chuẩn vệ sinh CI. Bài 6.3.'),
 
   Q('dm5-6-q9',
-    'Which Docker Compose + Hibernate + Seed configuration follows Twelve-Factor best practices and avoids security &amp; demo-day failures?|||Cấu hình Docker Compose + Hibernate + Seed nào đúng chuẩn Twelve-Factor và tránh được sự cố bảo mật lẫn sập ngày demo?',
+    'Which Docker Compose + Hibernate + Seed configuration follows Twelve-Factor best practices and avoids security & demo-day failures?|||Cấu hình Docker Compose + Hibernate + Seed nào đúng chuẩn Twelve-Factor và tránh được sự cố bảo mật lẫn sập ngày demo?',
     [
       'Bind 0.0.0.0:5432:5432, set ddl-auto=update, and put classmates\' real emails in V1__init.sql|||Gắn 0.0.0.0:5432:5432, đặt ddl-auto=update và đưa email thật của bạn học vào V1__init.sql',
       'Bind 127.0.0.1:5432:5432 with pg_isready healthcheck, lock ddl-auto=validate with Flyway, keep reference roles in Flyway, and put synthetic @demo.local records with relative CURRENT_DATE dates in an idempotent dev-seed.sql|||Gắn 127.0.0.1:5432:5432 có healthcheck pg_isready, khoá ddl-auto=validate dùng Flyway, để dữ liệu tham chiếu (roles) trong Flyway, và đặt tài khoản giả @demo.local kèm mốc ngày tương đối CURRENT_DATE trong dev-seed.sql idempotent',

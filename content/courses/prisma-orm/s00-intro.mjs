@@ -314,7 +314,7 @@ docker run -d --name pg-hoc \\
   -e POSTGRES_PASSWORD=matkhau \\
   -e POSTGRES_USER=student \\
   -e POSTGRES_DB=hocprisma \\
-  -p 5432:5432 \\
+  -p 127.0.0.1:5432:5432 \\
   -v pg-hoc-data:/var/lib/postgresql/data \\
   postgres:16-alpine
 
@@ -550,7 +550,7 @@ docker run -d --name pg-hoc \\
   -e POSTGRES_PASSWORD=matkhau \\
   -e POSTGRES_USER=student \\
   -e POSTGRES_DB=hocprisma \\
-  -p 5432:5432 \\
+  -p 127.0.0.1:5432:5432 \\
   -v pg-hoc-data:/var/lib/postgresql/data \\
   postgres:16-alpine
 

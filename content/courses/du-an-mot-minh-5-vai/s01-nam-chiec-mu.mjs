@@ -16,7 +16,7 @@ const QUIZ1 = [
     'What most clearly distinguishes a real Leader/PM (hat C1) from a "slide-collector" student team leader?|||Điều gì phân biệt rõ nhất một Leader/PM thật (mũ C1) với kiểu "nhóm trưởng gom bài"?',
     [
       'A real Leader/PM writes 90% of the team\'s code alone in the last two nights|||Leader/PM thật tự thức hai đêm cuối viết hộ 90% code của cả nhóm',
-      'A real Leader/PM locks scope (P0/P1/P2), tracks gates &amp; WIP early, maintains a live RAID log, guards main/DoD, and reports with evidence (RAG + metrics)|||Leader/PM thật khoá phạm vi (P0/P1/P2), theo dõi gate &amp; WIP từ sớm, giữ sổ RAID sống, bảo vệ main/DoD và báo cáo bằng số liệu (RAG + chỉ số)',
+      'A real Leader/PM locks scope (P0/P1/P2), tracks gates & WIP early, maintains a live RAID log, guards main/DoD, and reports with evidence (RAG + metrics)|||Leader/PM thật khoá phạm vi (P0/P1/P2), theo dõi gate & WIP từ sớm, giữ sổ RAID sống, bảo vệ main/DoD và báo cáo bằng số liệu (RAG + chỉ số)',
       'A real Leader/PM never codes any screens and spends 100% of time formatting Jira boards|||Leader/PM thật không code màn hình nào mà dành 100% thời gian trang trí bảng Jira',
       'A real Leader/PM hides mid-sprint delays from the lecturer until demo day so nobody worries|||Leader/PM thật giấu việc trễ giữa sprint với giảng viên tới tận ngày demo để đỡ lo',
     ],
@@ -35,15 +35,15 @@ const QUIZ1 = [
     'Unfrozen scope, unrealistic scheduling ignoring technical risks, and late integration caused a roughly 16-month delay and hundreds of millions of dollars in cost overruns (exact figures vary by source) despite strong engineers. Lesson 1.1.|||Phạm vi không khoá, lịch bất khả thi phớt lờ rủi ro kỹ thuật và tích hợp muộn gây trễ khoảng 16 tháng và vượt ngân sách hàng trăm triệu USD (số liệu khác nhau tuỳ nguồn) dù có kỹ sư giỏi. Bài 1.1.'),
 
   Q('dm5-1-q3',
-    'Under hat C2 (BA), which requirement sentence is unambiguous and ready for development &amp; QA?|||Dưới mũ C2 (BA), câu yêu cầu nào KHÔNG mơ hồ và sẵn sàng để Dev code và QA test?',
+    'Under hat C2 (BA), which requirement sentence is unambiguous and ready for development & QA?|||Dưới mũ C2 (BA), câu yêu cầu nào KHÔNG mơ hồ và sẵn sàng để Dev code và QA test?',
     [
       'Students should be able to cancel bookings easily and reasonably quickly|||Sinh viên có thể huỷ lịch đặt một cách dễ dàng và khá nhanh',
       'System uses Redis to cache cancellations so it is user-friendly, etc.|||Hệ thống dùng Redis để cache lệnh huỷ cho thân thiện người dùng, v.v.',
-      'LabFlow shall allow the reservation owner or Lab Manager to cancel a CONFIRMED booking ≥ 2 hours before start_at (BR-07); cancelling &lt; 2 hours before start_at returns 422 with SM-12, and another Student calling the endpoint receives 403|||LabFlow cho phép chủ lượt đặt hoặc Lab Manager huỷ lượt CONFIRMED trước giờ bắt đầu ≥ 2 giờ (BR-07); huỷ khi còn &lt; 2 giờ trả 422 kèm SM-12, và Student khác gọi endpoint nhận 403',
+      'LabFlow shall allow the reservation owner or Lab Manager to cancel a CONFIRMED booking ≥ 2 hours before start_at (BR-07); cancelling < 2 hours before start_at returns 422 with SM-12, and another Student calling the endpoint receives 403|||LabFlow cho phép chủ lượt đặt hoặc Lab Manager huỷ lượt CONFIRMED trước giờ bắt đầu ≥ 2 giờ (BR-07); huỷ khi còn < 2 giờ trả 422 kèm SM-12, và Student khác gọi endpoint nhận 403',
       'Everyone can cancel any reservation whenever they want unless there is a bug|||Ai cũng huỷ được bất kỳ lượt đặt nào khi muốn trừ khi có lỗi',
     ],
     2,
-    'It names the exact system ("LabFlow"), exact allowed &amp; forbidden actors (Abuse Case preventing BOLA), exact numbered threshold (BR-07), and exact error behaviour (422 SM-12 / 403). Lesson 1.2.|||Câu này nêu rõ tên hệ thống ("LabFlow"), actor được phép &amp; bị cấm (Abuse Case chặn BOLA), con số cụ thể (BR-07) và hành vi lỗi chính xác (422 SM-12 / 403). Bài 1.2.'),
+    'It names the exact system ("LabFlow"), exact allowed & forbidden actors (Abuse Case preventing BOLA), exact numbered threshold (BR-07), and exact error behaviour (422 SM-12 / 403). Lesson 1.2.|||Câu này nêu rõ tên hệ thống ("LabFlow"), actor được phép & bị cấm (Abuse Case chặn BOLA), con số cụ thể (BR-07) và hành vi lỗi chính xác (422 SM-12 / 403). Bài 1.2.'),
 
   Q('dm5-1-q4',
     'How does forgetting to specify negative ownership rules ("ONLY the booking owner can view/cancel this ID") under hat C2 create a top OWASP vulnerability?|||Việc quên ghi luật sở hữu phủ định ("CHỈ chủ lượt đặt mới được xem/huỷ ID này") dưới mũ C2 dẫn thẳng tới lỗ hổng OWASP hàng đầu nào?',
@@ -60,7 +60,7 @@ const QUIZ1 = [
     'Why does splitting a 5-person SWP391 team horizontally ("2 BE, 2 FE, 1 DB/Docs") fail compared to vertical slicing by business domain?|||Vì sao chia ngang nhóm SWP391 5 người ("2 BE, 2 FE, 1 DB/Docs") thất bại so với chia dọc theo miền nghiệp vụ?',
     [
       'Because Spring Boot cannot talk to React when built by different people|||Vì Spring Boot không nói chuyện được với React nếu hai người khác nhau viết',
-      'Horizontal silos create waiting queues &amp; late integration (Conway\'s Law), yield zero demoable flows at Iteration 1, and break SWP391 per-screen individual LOC grading|||Các ốc đảo ngang tạo hàng chờ &amp; tích hợp muộn (Định luật Conway), không có luồng demo được ở Iteration 1, và làm hỏng cách chấm LOC cá nhân theo màn hình của SWP391',
+      'Horizontal silos create waiting queues & late integration (Conway\'s Law), yield zero demoable flows at Iteration 1, and break SWP391 per-screen individual LOC grading|||Các ốc đảo ngang tạo hàng chờ & tích hợp muộn (Định luật Conway), không có luồng demo được ở Iteration 1, và làm hỏng cách chấm LOC cá nhân theo màn hình của SWP391',
       'Vertical slicing eliminates the need to design a database or write tests|||Chia dọc giúp không cần thiết kế CSDL hay viết test nữa',
       'Vertical slicing means nobody needs to agree on API contracts|||Chia dọc nghĩa là không ai cần thống nhất hợp đồng API nữa',
     ],
@@ -72,7 +72,7 @@ const QUIZ1 = [
     [
       'Yes — if the button is not rendered in React, no Student can trigger the action|||Rồi — nút không render trên React thì không Student nào gọi được',
       'Yes — as long as CORS is set to wildcard *|||Rồi — miễn là bật CORS ký tự đại diện *',
-      'No — frontend guards are UX politeness only; an attacker can copy their Student JWT and call the API via curl unless C3 enforces @PreAuthorize / role &amp; ownership checks on the backend (OWASP A01)|||Chưa — chặn ở frontend chỉ là lịch sự về UX; kẻ tấn công vẫn lấy JWT của Student bắn thẳng API bằng curl trừ khi C3 ép @PreAuthorize / kiểm quyền &amp; sở hữu ở backend (OWASP A01)',
+      'No — frontend guards are UX politeness only; an attacker can copy their Student JWT and call the API via curl unless C3 enforces @PreAuthorize / role & ownership checks on the backend (OWASP A01)|||Chưa — chặn ở frontend chỉ là lịch sự về UX; kẻ tấn công vẫn lấy JWT của Student bắn thẳng API bằng curl trừ khi C3 ép @PreAuthorize / kiểm quyền & sở hữu ở backend (OWASP A01)',
       'Only if you minify the JavaScript bundle with Vite|||Chỉ an toàn nếu bạn nén gọn mã JavaScript bằng Vite',
     ],
     2,
@@ -116,7 +116,7 @@ const QUIZ1 = [
     [
       'Ask AI to inspect your git diff or spec as a strict QA/security reviewer and output ONLY a numbered defect/question list (forbidding it from writing replacement code), then hand-code every fix yourself|||Nhờ AI soi git diff hoặc spec với vai reviewer QA/bảo mật khó tính và CHỈ xuất danh sách lỗi/câu hỏi đánh số (cấm viết code sửa hộ), rồi chính bạn tự gõ tay mọi bản vá',
       'Paste your whole Req card and ask AI to generate the complete Controller, Service, Repository, and React form so you finish faster|||Dán cả thẻ Req nhờ AI sinh trọn Controller, Service, Repository và form React cho nhanh xong',
-      'Never use AI even to review specs or practice defense Q&amp;A|||Không bao giờ dùng AI kể cả để soi spec hay luyện hỏi đáp bảo vệ',
+      'Never use AI even to review specs or practice defense Q&A|||Không bao giờ dùng AI kể cả để soi spec hay luyện hỏi đáp bảo vệ',
       'Let AI rewrite your code, then rename two variables so it looks hand-coded|||Để AI viết lại code, rồi đổi tên hai biến cho giống tự viết',
     ],
     0,
@@ -142,7 +142,7 @@ const QUIZ1 = [
       'Spend 80% of the week under C1 PM updating charts and 20% coding|||Dành 80% tuần dưới mũ C1 PM vẽ biểu đồ và 20% để code',
     ],
     1,
-    'Single-hat time-boxing minimizes Attention Residue, builds natural cooling-off intervals for objective QA, protects Sunday rest, and feeds honest numbers directly into Weekly Reports. Lesson 1.6 &amp; Lab 1.7.|||Time-box một mũ giảm Tàn dư chú ý, tạo sẵn khoảng nghỉ cho QA khách quan, bảo vệ ngày nghỉ Chủ nhật và đổ số liệu trung thực thẳng sang Weekly Report. Bài 1.6 &amp; Lab 1.7.'),
+    'Single-hat time-boxing minimizes Attention Residue, builds natural cooling-off intervals for objective QA, protects Sunday rest, and feeds honest numbers directly into Weekly Reports. Lesson 1.6 & Lab 1.7.|||Time-box một mũ giảm Tàn dư chú ý, tạo sẵn khoảng nghỉ cho QA khách quan, bảo vệ ngày nghỉ Chủ nhật và đổ số liệu trung thực thẳng sang Weekly Report. Bài 1.6 & Lab 1.7.'),
 ];
 
 export default {

@@ -27,7 +27,7 @@ git --version`,
         language: 'bash',
         code: `docker run --name hiring-db \\
   -e POSTGRES_PASSWORD=hiring -e POSTGRES_DB=hiring \\
-  -p 5432:5432 -d postgres:16
+  -p 127.0.0.1:5432:5432 -d postgres:16
 
 docker ps
 docker exec -it hiring-db psql -U postgres -d hiring -c "\\l"`,

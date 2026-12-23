@@ -5,20 +5,20 @@
  * transform; bỏ undefined tường minh; null lọt @IsOptional; object lồng không @Type ⇒ bị lột thành {} và không kiểm; ArrayMaxSize;
  * 10.000 phần tử ⇒ 413; enableImplicitConversion biến "false" thành true), b42b/q.ts (query DTO ép kiểu tường minh), bt.ts (chặn null).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-0-9-bat-dau-khi-khong-co', title: 'NestJS 0.9 — Express không khuôn khổ lớn lên thành gì', sub: 'Mass assignment chạy thật và vụ GitHub 04/03/2012.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'api-design', bai: 'api-6-3-owasp-api', title: 'API Design 6.3 — OWASP API Security Top 10 (2023)', sub: 'API3: phân quyền ở mức thuộc tính — gồm mass assignment.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-0-9-bat-dau-khi-khong-co', title: 'NestJS 0.9 — What Express without a framework grows into|||NestJS 0.9 — Express không khuôn khổ lớn lên thành gì', sub: 'Mass assignment run for real, and the GitHub case of 04/03/2012.|||Mass assignment chạy thật và vụ GitHub 04/03/2012.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-6-3-owasp-api', title: 'API Design 6.3 — OWASP API Security Top 10 (2023)', sub: 'API3: authorization at property level, including mass assignment.|||API3: phân quyền ở mức thuộc tính — gồm mass assignment.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
   nguon('📘', 'NestJS Docs — Validation: stripping properties, transformation', 'whitelist, forbidNonWhitelisted, transform, enableImplicitConversion.', 'https://docs.nestjs.com/techniques/validation#stripping-properties'),
-  nguon('📘', 'OWASP API3:2023 — Broken Object Property Level Authorization', 'Gộp "mass assignment" và "lộ dữ liệu thừa" của bản 2019.', 'https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/'),
-  nguon('📘', 'Prisma Docs — Null and undefined', 'undefined nghĩa là "không động vào trường này", null là ghi null.', 'https://www.prisma.io/docs/orm/prisma-client/special-fields-and-types/null-and-undefined'),
-  nguon('📘', 'TypeScript — useDefineForClassFields', 'Từ target ES2022 trở lên, trường khai báo trong class thành thuộc tính thật mang undefined.', 'https://www.typescriptlang.org/tsconfig/#useDefineForClassFields'),
+  nguon('📘', 'OWASP API3:2023 — Broken Object Property Level Authorization', 'Merges "mass assignment" and "excessive data exposure" from the 2019 edition.|||Gộp "mass assignment" và "lộ dữ liệu thừa" của bản 2019.', 'https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/'),
+  nguon('📘', 'Prisma Docs — Null and undefined', 'undefined means "do not touch this field"; null means write null.|||undefined nghĩa là "không động vào trường này", null là ghi null.', 'https://www.prisma.io/docs/orm/prisma-client/special-fields-and-types/null-and-undefined'),
+  nguon('📘', 'TypeScript — useDefineForClassFields', 'From target ES2022 up, fields declared in a class become real properties holding undefined.|||Từ target ES2022 trở lên, trường khai báo trong class thành thuộc tính thật mang undefined.', 'https://www.typescriptlang.org/tsconfig/#useDefineForClassFields'),
 ].join('\n');
 
 const MA_42 = "import 'reflect-metadata';\nimport { Body, Controller, Get, Module, Patch, Post, Query, ValidationPipe } from '@nestjs/common';\nimport { NestFactory } from '@nestjs/core';\nimport { Type } from 'class-transformer';\nimport { ArrayMaxSize, IsBoolean, IsEmail, IsInt, IsOptional, IsString, Length, Max, Min, ValidateNested } from 'class-validator';\nimport { goi } from '../goi.js';\n\nclass UpdateMeDto {\n  @IsOptional() @IsString() @Length(2, 50) name?: string;\n  @IsOptional() @IsEmail() email?: string;\n}\nconst goc = () => ({ id: 7, name: 'An', email: 'an@fpt.edu.vn', role: 'STUDENT' });\nlet user = goc();\nconst sua = (dto: object) => { user = goc(); Object.assign(user, dto); return { keys: Object.keys(dto), user }; };   // kiểu \"sửa nhanh\" hay gặp\n\nclass ThietBiDto { @IsString() @Length(1, 30) ten: string; @IsInt() @Min(1) @Max(5) soLuong: number; }\nclass DatKhongTypeDto { @IsInt() roomId: number; @ValidateNested({ each: true }) thietBi: ThietBiDto[]; }\nclass DatCoTypeDto {\n  @IsInt() roomId: number;\n  @ValidateNested({ each: true }) @Type(() => ThietBiDto) @ArrayMaxSize(5) thietBi: ThietBiDto[];\n}\nclass TimDto {\n  @IsOptional() @IsInt() @Min(1) page?: number;\n  @IsOptional() @IsBoolean() conTrong?: boolean;\n}\n\n// Chỉ giữ trường client THỰC SỰ gửi (undefined = không gửi; null = xoá có chủ đích)\nconst boUndefined = <T extends object>(d: T) => Object.fromEntries(Object.entries(d).filter(([, v]) => v !== undefined)) as Partial<T>;\nconst vp = (o: object = {}) => new ValidationPipe(o);\n@Controller()\nclass C {\n  @Patch('khong') a(@Body(vp()) d: UpdateMeDto) { return sua(d); }\n  @Patch('whitelist') b(@Body(vp({ whitelist: true })) d: UpdateMeDto) { return sua(d); }\n  @Patch('forbid') c(@Body(vp({ whitelist: true, forbidNonWhitelisted: true })) d: UpdateMeDto) { return sua(d); }\n  @Patch('transform') e(@Body(vp({ whitelist: true, transform: true })) d: UpdateMeDto) { return sua(d); }\n  @Patch('wl-expose') w(@Body(vp({ whitelist: true, transformOptions: { exposeUnsetFields: false } })) d: UpdateMeDto) { return sua(d); }\n  @Patch('tf-expose') f(@Body(vp({ whitelist: true, transform: true, transformOptions: { exposeUnsetFields: false } })) d: UpdateMeDto) { return sua(d); }\n  @Patch('map') m(@Body(vp({ whitelist: true, transform: true })) d: UpdateMeDto) { return sua(boUndefined(d)); }\n  @Post('dat-khong-type') g(@Body(vp({ whitelist: true })) d: DatKhongTypeDto) { return d; }\n  @Post('dat-co-type') h(@Body(vp({ whitelist: true, transform: true })) d: DatCoTypeDto) { return d; }\n  @Get('tim-tho') i(@Query(vp({ transform: true })) q: TimDto) { return q; }\n  @Get('tim-ngam') j(@Query(vp({ transform: true, transformOptions: { enableImplicitConversion: true } })) q: TimDto) { return { q, kieu: typeof q.page }; }\n}\n@Module({ controllers: [C] }) class AppModule {}\nconst app = await NestFactory.create(AppModule, { logger: false });\nawait app.listen(3000);\nconst hack = { name: 'Bình', role: 'ADMIN' };\nconst tb = (n: number) => Array.from({ length: n }, () => ({ ten: 'Arduino', soLuong: 1 }));\nawait goi([\n  ['PATCH', '/khong', hack],\n  ['PATCH', '/whitelist', hack],\n  ['PATCH', '/forbid', hack],\n  ['PATCH', '/whitelist', { name: 'Bình' }],\n  ['PATCH', '/transform', { name: 'Bình' }],\n  ['PATCH', '/wl-expose', { name: 'Bình' }],\n  ['PATCH', '/tf-expose', { name: 'Bình' }],\n  ['PATCH', '/map', { name: 'Bình' }],\n  ['PATCH', '/map', { name: 'Bình', email: null }],\n  ['POST', '/dat-khong-type', { roomId: 1, thietBi: [{ ten: '', soLuong: 999, admin: true }] }],\n  ['POST', '/dat-co-type', { roomId: 1, thietBi: [{ ten: '', soLuong: 999, admin: true }] }],\n  ['POST', '/dat-co-type', { roomId: 1, thietBi: [{ ten: 'Arduino', soLuong: 2, admin: true }] }],\n  ['POST', '/dat-co-type', { roomId: 1, thietBi: tb(10000) }],\n  ['POST', '/dat-co-type', { roomId: 1, thietBi: tb(6) }],\n  ['GET', '/tim-tho?page=2&conTrong=true'],\n  ['GET', '/tim-ngam?page=2&conTrong=true'],\n  ['GET', '/tim-ngam?page=2&conTrong=false'],\n], 22);\nawait app.close();";
@@ -109,8 +109,8 @@ export default {
 <li>Nested DTOs need <code>@ValidateNested</code> <em>and</em> <code>@Type</code>; <code>forbidUnknownValues</code> catches the forgotten <code>@Type</code>.</li>
 <li>Limit arrays and body size; convert query fields explicitly instead of implicit conversion.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -187,8 +187,8 @@ ${NGUON}
 <li>DTO lồng cần <code>@ValidateNested</code> <em>và</em> <code>@Type</code>; <code>forbidUnknownValues</code> bắt lỗi quên <code>@Type</code>.</li>
 <li>Giới hạn mảng và kích thước thân request; chuyển kiểu query tường minh thay vì chuyển ngầm.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

@@ -3,6 +3,7 @@
   python3 scripts/khoa-hoc-dich-en.py lay  --du-lieu <thư mục>                 # tải mô tả đang có trên web (API công khai)
   python3 scripts/khoa-hoc-dich-en.py tach --du-lieu <thư mục> --ra <thư mục lô> [--slug a,b]
   python3 scripts/khoa-hoc-dich-en.py chay|kiem|ghep|mau --ra <thư mục lô> …   # như roadmap-dich-bai-doc.py
+  python3 scripts/khoa-hoc-dich-en.py ten  --du-lieu <thư mục>                 # sửa nửa EN còn tiếng Việt của TÊN chương/bài (môn Academy)
 
 Tệp dịch: { "<mã băm 16 ký tự của câu tiếng Việt đã chuẩn hoá>": "<EN>" }. Chuẩn hoá = NFC + gộp khoảng trắng + cắt đầu đuôi, PHẢI khớp
 src/services/course/moTaEn.ts. Sửa câu tiếng Việt ⇒ mã băm đổi ⇒ bản EN cũ tự thôi hiện, chạy lại `tach` là gom câu mới.
@@ -42,7 +43,7 @@ def che(s):
     n = len(g2)
     return re.sub(r'⟦H(\d+)⟧', lambda m: f'⟦{n + int(m[1])}⟧', c), g2 + giu
 
-SO_CACH = re.compile(r'(?<![\d.,])(?<!\d )\d{1,3}(?: \d{3}){1,2}(?! ?\d|[.,]\d)')  # không ăn dãy mã "200 201 204 …"
+SO_CACH = re.compile(r'(?<![\w.,])(?<!\d )\d{1,3}(?: \d{3}){1,2}(?! ?\d|[.,]\d)')  # không ăn dãy mã "200 201 204 …"
 def so_phay(s, vi):
     """Nguồn viết "10 000" ⇒ "10,000". Chỉ đổi con số có đúng dạng đó trong câu gốc."""
     for x in sorted(set(SO_CACH.findall(vi)), key=len, reverse=True): s = s.replace(x, x.replace(' ', ','))
@@ -53,6 +54,9 @@ TU_SO_0 = re.compile(r'\bfrom 0(?=[ ,.;:)](?!to \d))')
 
 def soat(vi, en):
     vi = so_phay(vi, vi)
+    if 'from scratch' in en: vi = re.sub(r'(?<=số )0(?![\d.,]\d)', '', vi)  # "từ số 0" ⇒ "from scratch"
+    ten = [w for w in set(re.findall(r'(?<=[\wà-ỹ,(] )[A-ZĐÀ-Ỹ][a-zà-ỹ]+', vi)) if D.VIET.search(w)]  # tên người giữa câu ("của Bình") được giữ nguyên
+    en = re.sub(r'\b(?:%s)\b' % '|'.join(ten), 'Name', en) if ten else en
     loi = [x for x in D.soat(vi, en, [], []) if not x.startswith(('gạch đầu', 'dòng đánh', 'độ dài'))]
     if '|||' in en: loi.append('có dấu |||')
     if vi.count(';') > 2 and vi.count(';') != en.count(';'): loi.append(f"dấu ; {vi.count(';')} → {en.count(';')}")
@@ -63,7 +67,7 @@ def soat(vi, en):
 def lay(a):
     os.makedirs(a.du_lieu, exist_ok=True)
     def goi(u): return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=90))['data']
-    ks = a.slug.split(',') if a.slug else [k['slug'] for k in goi(API + '?gon=1&size=1000') if not k.get('academyType') or k['academyType'] == 'NONE']
+    ks = a.slug.split(',') if a.slug else [k['slug'] for k in goi(API + '?gon=1&size=1000') if k.get('academyType') != 'FPT']
     for k in ks:
         f = os.path.join(a.du_lieu, k + '.json')
         if os.path.exists(f): continue
@@ -77,8 +81,8 @@ def cau(d):
     t = lambda s: s.split('|||')[-1]
     for x in ('shortDescription', 'description', 'requirements', 'whatYouLearn'): yield 0, x, t(d['title']), d.get(x)
     for s in d['sections']:
-        yield 0, 'chapter', f"{t(d['title'])} / {t(s['title'])}", s['description']
-        for l in s['lessons']: yield 1, 'lesson', f"{t(d['title'])} / {t(l['title'])}", l['description']
+        yield 1, 'chapter', f"{t(d['title'])} / {t(s['title'])}", s['description']
+        for l in s['lessons']: yield 2, 'lesson', f"{t(d['title'])} / {t(l['title'])}", l['description']
 
 def tach(a):
     os.makedirs(a.ra, exist_ok=True)
@@ -91,10 +95,9 @@ def tach(a):
         if not lo: return
         sl += 1; t = os.path.join(a.ra, f'{sl:04d}'); json.dump(lo, open(t + '.lo.json', 'w'), ensure_ascii=False)
         open(t + '.vao.txt', 'w').write(LOI_NHAC + '\n' + '\n\n'.join(f"<<<ARTICLE {i}>>>\n[context: {m['truong']}, {m['cho']}]\n{m['che']}" for i, m in enumerate(lo, 1)) + '\n<<<END>>>\n'); lo = []
-    # khoá đang học: đủ cả khoá trước; các khoá khác: mô tả khoá + chương trước, mô tả bài sau cùng
-    hoc = [k for k in ks if k in UU_TIEN]; con = [k for k in ks if k not in UU_TIEN]
-    for uu, nhom in ((0, hoc), (1, hoc), (0, con), (1, con)):
-        for k in nhom:
+    # thứ người xem thấy trước dịch trước: mô tả khoá + yêu cầu + mục tiêu, rồi chương, rồi từng bài; trong mỗi lớp, khoá đang học đứng đầu
+    for uu in map(int, a.lop.split(',')):
+        for k in ks:
             f = os.path.join(KHO, k + '.json'); da = json.load(open(f)) if os.path.exists(f) else {}
             for u, truong, cho, s in cau(json.load(open(os.path.join(a.du_lieu, k + '.json')))):
                 if u != uu or not s or '|||' in s or not D.VIET.search(s): continue
@@ -105,6 +108,26 @@ def tach(a):
                 if sum(len(m['che']) + 60 for m in lo) > a.ky_tu: day()
         day()
     print(f'{n} câu · tới lô {sl} ở {a.ra}')
+
+LA_VIET = re.compile('[ăđơưạảãầấẩẫậằắẳẵặẹẻẽềếểễệỉĩịọỏõồốổỗộờớởỡợụủũừứửữựỳỷỹỵ]|[àáâèéêìíòóôùúý]', re.I)
+TEN_RIENG = re.compile('Pólya|Résumés?|résumés?|[Cc]afé|naïve', re.I)
+def ten(a):
+    """Tên "EN|||VI" có nửa EN còn tiếng Việt: thay từng cụm theo content/courses-en/_cum-ten.json, ghi { băm(cả tên): EN } vào tệp của khoá."""
+    cum = json.load(open(os.path.join(KHO, '_cum-ten.json'))); con, n, sk = collections.Counter(), 0, 0
+    for f in sorted(glob.glob(a.du_lieu + '/*.json')):
+        k = os.path.basename(f)[:-5]; d = json.load(open(f)); them = {}
+        if a.slug and k not in a.slug.split(','): continue
+        for t in [d['title']] + [x for s in d['sections'] for x in [s['title']] + [l['title'] for l in s['lessons']]]:
+            if '|||' not in t or not LA_VIET.search(TEN_RIENG.sub('', t.split('|||')[0])): continue
+            e = t.split('|||')[0].strip()
+            m = re.match(r'^(FLM \d+ · |[^\w(]*(?:Session [\d–, -]+ — )?)(.*?)( \(sessions [^)]*\))?$', e); g = m[2].strip(); g = re.sub(r'^Tiết (\d+)(:?)$', r'Period \1', g)
+            g = cum.get(g, g)
+            if LA_VIET.search(TEN_RIENG.sub('', g)): con[g] += 1; continue
+            them[bam(t)] = m[1] + g + (m[3] or '')
+        if them:
+            p = os.path.join(KHO, k + '.json'); cu = json.load(open(p)) if os.path.exists(p) else {}; cu.update(them); n += len(them); sk += 1
+            json.dump(dict(sorted(cu.items())), open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    print(f'{n} tên ở {sk} khoá; còn {len(con)} cụm chưa dịch ({sum(con.values())} tên)'); print('\n'.join(f'{v}\t{x}' for x, v in con.most_common(60)))
 
 def duyet(a):
     # <lô>/tay.json: { "<mã băm>": "<EN>" } — câu người soát sửa tay, thắng bản máy và không qua bộ kiểm (vd. câu phải trích chữ "Đặng")
@@ -140,8 +163,8 @@ def mau(a):
     ds = [(m, en) for _, _, m, en, loi in duyet(a) if en and not loi]; random.seed(a.hat)
     for m, en in random.sample(ds, min(a.so, len(ds))): print(f"[{m['khoa']} · {m['cho'][-60:]}]\n  VI {D.mo(m['che'], m['giu'], [])}\n  EN {D.mo(en, m['giu'], [])}")
 
-p = argparse.ArgumentParser(); p.add_argument('viec', choices=['lay', 'tach', 'chay', 'kiem', 'ghep', 'mau'])
+p = argparse.ArgumentParser(); p.add_argument('viec', choices=['lay', 'tach', 'chay', 'kiem', 'ghep', 'mau', 'ten'])
 p.add_argument('--du-lieu'); p.add_argument('--ra'); p.add_argument('--slug'); p.add_argument('--ky-tu', type=int, default=10000)
-p.add_argument('--lenh'); p.add_argument('--so', type=int, default=5); p.add_argument('--hat', type=int, default=1)
+p.add_argument('--lop', default='0,1,2', help='0 = đầu trang, 1 = chương, 2 = bài'); p.add_argument('--lenh'); p.add_argument('--so', type=int, default=5); p.add_argument('--hat', type=int, default=1)
 if __name__ == '__main__':
     a = p.parse_args(); sys.exit((D.chay if a.viec == 'chay' else globals()[a.viec])(a) or 0)

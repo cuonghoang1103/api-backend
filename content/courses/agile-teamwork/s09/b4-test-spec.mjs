@@ -6,6 +6,7 @@
  */
 import { bang, cl, note, phongVan, thuatNgu, tomTat, giai, out, bash, ac, ag, cs, vo, taiMau } from '../_chung.mjs';
 import { TS, LOI, bangHtml, tsv } from '../_mau.mjs';
+import { ngu } from '../_mau-en.mjs';
 
 const LAN1 = out(`$ npm test
 > agl-dang-ky@1.0.0 test
@@ -127,15 +128,15 @@ ${bang([t('DD rule', 'Quy tắc trong DD'), t('Cases', 'Các case')], [
 
 <h3>${t('The sample test specification', 'Test spec mẫu')}</h3>
 ${taiMau('TestSpec-mau_SCR-PAT-REG-01.xlsx', en)}
-${bangHtml(TS, { chiCot: [1, 2, 3, 6, 7, 9, 10, 13, 14] })}
+${bangHtml(ngu(TS, en), { chiCot: [1, 2, 3, 6, 7, 9, 10, 13, 14] })}
 <p>${t('Copy the full sheet (all 15 columns) into Excel or Google Sheets: select the block, copy, click cell A1, paste — each tab becomes a column.', 'Chép nguyên sheet (đủ 15 cột) vào Excel hoặc Google Sheets: bôi đen khối dưới, chép, bấm ô A1, dán — mỗi dấu tab thành một cột.')}</p>
-${tsv(TS)}
+${tsv(ngu(TS, en))}
 
 <h3>${t('Running it for real: first round', 'Chạy thật: vòng 1')}</h3>
 <p>${t('The 20 automatable cases are also written as automated tests whose names start with the TC ID, so the runner\'s output maps 1:1 onto the sheet. First round, 24/11:', '20 case tự động hoá được cũng được viết thành test tự động, tên bắt đầu bằng mã TC, nên output của trình chạy khớp 1:1 với sheet. Vòng 1, ngày 24/11:')}</p>
 ${LAN1}
 <p>${t('TC-REG-019 fails: the API accepted <code>An.Nguyen@Example.com</code> although <code>an.nguyen@example.com</code> exists — exactly what QA-001 (answered by the customer) said must be rejected. The tester does three things: status Fail, actual result "201, a second patient was created", and a new row in the defect list:', 'TC-REG-019 hỏng: API nhận <code>An.Nguyen@Example.com</code> dù đã có <code>an.nguyen@example.com</code> — đúng thứ mà QA-001 (khách đã trả lời) nói phải từ chối. Người test làm ba việc: trạng thái Fail, kết quả thực tế "201, tạo thêm bệnh nhân thứ hai", và thêm một dòng vào danh sách lỗi:')}</p>
-${bangHtml(LOI)}
+${bangHtml(ngu(LOI, en))}
 
 <h3>${t('Fix, retest, and update the sheet', 'Sửa, test lại, cập nhật sheet')}</h3>
 ${SUA}
@@ -186,13 +187,13 @@ ${DEM_DONG}
 <li>${t('"The password is safe."', '"Mật khẩu an toàn."')}</li>
 </ol>
 ${giai(t('Suggested answers', 'Đáp án gợi ý'), `<ol>
-<li>${t('"MSG-E004 \'Số điện thoại phải gồm 10 chữ số và bắt đầu bằng 0.\' is shown in red under ITM-03; other fields keep their values; no row is added to patient."', '"Hiện MSG-E004 \'Số điện thoại phải gồm 10 chữ số và bắt đầu bằng 0.\' màu đỏ dưới ITM-03; các mục khác giữ giá trị; bảng patient không thêm dòng."')}</li>
+<li>${t('"MSG-E004 \'The phone number must have 10 digits and start with 0.\' is shown in red under ITM-03; other fields keep their values; no row is added to patient."', '"Hiện MSG-E004 \'Số điện thoại phải gồm 10 chữ số và bắt đầu bằng 0.\' màu đỏ dưới ITM-03; các mục khác giữ giá trị; bảng patient không thêm dòng."')}</li>
 <li>${t('"HTTP 201; screen moves to SCR-PAT-REG-02 showing MSG-I001; patient has exactly one new row with status = 0 and the entered e-mail."', '"HTTP 201; chuyển SCR-PAT-REG-02 hiện MSG-I001; bảng patient có đúng một dòng mới, status = 0, email đúng như đã nhập."')}</li>
 <li>${t('"password_hash matches scrypt$&lt;32 hex&gt;$&lt;64 hex&gt; and does not contain the plain password."', '"password_hash khớp mẫu scrypt$&lt;32 hex&gt;$&lt;64 hex&gt; và không chứa mật khẩu gốc."')}</li>
 </ol>`)}
 
 <h3>${t('Lab: write and run 15 cases yourself', 'Lab: tự viết và chạy 15 case')}</h3>
-<p>${t('Take the screen "Change password" (SCR-PAT-PWD-01): items current password, new password (same rule as ITM-05), confirm; messages E001, E006, E007, plus a new MSG-E010 "Mật khẩu hiện tại không đúng." and MSG-E011 "Mật khẩu mới phải khác mật khẩu hiện tại." Write 15 cases in the sheet format, then (optional) automate them like the sample.', 'Lấy màn hình "Đổi mật khẩu" (SCR-PAT-PWD-01): mục mật khẩu hiện tại, mật khẩu mới (cùng quy tắc ITM-05), nhập lại; thông báo E001, E006, E007, thêm MSG-E010 "Mật khẩu hiện tại không đúng." và MSG-E011 "Mật khẩu mới phải khác mật khẩu hiện tại." Viết 15 case theo đúng mẫu sheet, rồi (tuỳ chọn) tự động hoá như bài mẫu.')}</p>
+<p>${t('Take the screen "Change password" (SCR-PAT-PWD-01): items current password, new password (same rule as ITM-05), confirm; messages E001, E006, E007, plus a new MSG-E010 "The current password is wrong." and MSG-E011 "The new password must differ from the current one." Write 15 cases in the sheet format, then (optional) automate them like the sample.', 'Lấy màn hình "Đổi mật khẩu" (SCR-PAT-PWD-01): mục mật khẩu hiện tại, mật khẩu mới (cùng quy tắc ITM-05), nhập lại; thông báo E001, E006, E007, thêm MSG-E010 "Mật khẩu hiện tại không đúng." và MSG-E011 "Mật khẩu mới phải khác mật khẩu hiện tại." Viết 15 case theo đúng mẫu sheet, rồi (tuỳ chọn) tự động hoá như bài mẫu.')}</p>
 ${giai(t('Checklist for grading your 15 cases', 'Checklist chấm 15 case của bạn'), `<ul>
 <li>${t('Empty × 3 fields (or one case with all empty asserting three E001)', 'Rỗng × 3 mục (hoặc một case rỗng cả ba kiểm ba E001)')}</li>
 <li>${t('New password: 7, 8, 64, 65 characters; letters only; digits only', 'Mật khẩu mới: 7, 8, 64, 65 ký tự; toàn chữ; toàn số')}</li>

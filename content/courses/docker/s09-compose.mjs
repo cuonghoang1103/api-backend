@@ -40,19 +40,19 @@ export default {
 <p>Slide 3–7 thuộc Bài 9.1, 8–12 thuộc 9.2, 13–18 thuộc 9.3, 19–24 thuộc 9.4 và 25–29 thuộc 9.5. Ba slide cuối là những sai lầm hay gặp của chương, bảng tra nhanh và một buổi thực hành 45 phút. Mọi terminal trên slide là output THẬT, ghi ngày 24/09/2026 trên Docker Desktop 4.91 / Engine 29.8 với Docker Compose v5.5.1 (Mac M1); tên dự án mang tiền tố <code>dk09-</code> của khoá. Con số thời gian trên máy bạn sẽ khác — quy luật thì không.</p>
 </div>
 ${gallery('dk-09', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Giải phẫu compose.yaml'], [4, 'Một lệnh up tạo ra những gì'], [5, 'Đổi tên thư mục ⇒ stack thứ hai'],
-  [6, '✔ Started không có nghĩa là đang chạy'], [7, 'Lệnh hằng ngày và down -v'],
-  [8, 'Cờ docker run ⇒ khoá YAML'], [9, 'image, build hay cả hai'], [10, 'YAML tự đổi kiểu dữ liệu'],
-  [11, 'deploy.resources và restart'], [12, 'docker compose config'],
-  [13, 'Cuộc đua depends_on tính bằng mili giây'], [14, 'healthcheck + service_healthy, có và không có start_interval'],
-  [15, 'Năm con số của healthcheck'], [16, 'pg_isready qua socket báo sẵn sàng quá sớm'],
-  [17, 'Job migrate và service_completed_successfully'], [18, 'Ứng dụng vẫn phải tự thử lại'],
-  [19, 'Hai cái .env'], [20, 'Sáu dạng nội suy'], [21, 'Thứ tự ưu tiên của nội suy'],
-  [22, 'Năm tầng biến vào container'], [23, 'Profile và cái bẫy của down'], [24, 'secrets là file, không lộ ra inspect'],
-  [25, 'override tự nạp, -f tắt nó'], [26, 'Luật hợp nhất'], [27, '!reset và !override'],
-  [28, 'include và extends'], [29, 'Bố cục nền + dev + prod'],
-  [30, 'Sai lầm hay gặp'], [31, 'Bảng tra nhanh'], [32, 'Thực hành chương 9'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Anatomy of compose.yaml: each line is a docker run flag', 'Giải phẫu compose.yaml']], [4, ['One up creates 2 networks, 1 volume, 3 containers, all with the project prefix', 'Một lệnh up tạo ra những gì']], [5, ['Rename the folder ⇒ the project name changes ⇒ a second stack with empty volumes', 'Đổi tên thư mục ⇒ stack thứ hai']],
+  [6, ['“✔ Started” only means it was started, not that it is running', '✔ Started không có nghĩa là đang chạy']], [7, ['The everyday commands, and how one -v loses the database', 'Lệnh hằng ngày và down -v']],
+  [8, ['Most service keys = one docker run flag written in YAML', 'Cờ docker run ⇒ khoá YAML']], [9, ['image, build or both, and always write dockerfile: explicitly', 'image, build hay cả hai']], [10, ['YAML changes data types: 0755 becomes 493, 1.10 becomes 1.1', 'YAML tự đổi kiểu dữ liệu']],
+  [11, ['deploy.resources and restart really take effect with compose up', 'deploy.resources và restart']], [12, ['docker compose config: see the file exactly as compose will use it', 'docker compose config']],
+  [13, ['A bare depends_on: the api dies before Postgres is ready (measured in milliseconds)', 'Cuộc đua depends_on tính bằng mili giây']], [14, ['healthcheck + service_healthy: with and without start_interval', 'healthcheck + service_healthy, có và không có start_interval']],
+  [15, ['The five numbers of a healthcheck; start_period is the one people forget', 'Năm con số của healthcheck']], [16, ['pg_isready over the socket says “ready” while initdb is still running', 'pg_isready qua socket báo sẵn sàng quá sớm']],
+  [17, ['The migrate job must exit 0 before the api may start', 'Job migrate và service_completed_successfully']], [18, ['Startup order holds only once; the app must still retry by itself', 'Ứng dụng vẫn phải tự thử lại']],
+  [19, ['Two .env files, read by two different readers', 'Hai cái .env']], [20, ['Six forms of interpolation; :- and - differ only for an empty variable', 'Sáu dạng nội suy']], [21, ['Interpolation: shell > --env-file > .env > the default in the YAML', 'Thứ tự ưu tiên của nội suy']],
+  [22, ['Five layers of variables entering a container', 'Năm tầng biến vào container']], [23, ['Profiles: off until called, and down has to call them too', 'Profile và cái bẫy của down']], [24, ['secrets: the secret is a file and does not show in docker inspect', 'secrets là file, không lộ ra inspect']],
+  [25, ['compose.override.yaml loads by itself; writing -f turns it off', 'override tự nạp, -f tắt nó']], [26, ['Merge rules: REPLACE, MERGE by key, or APPEND', 'Luật hợp nhất']], [27, ['!reset removes what was inherited, !override replaces it all', '!reset và !override']],
+  [28, ['include brings in a whole file, extends inherits one service', 'include và extends']], [29, ['Base + dev + prod, and reading config before a deploy', 'Bố cục nền + dev + prod']],
+  [30, ['Common mistakes', 'Sai lầm hay gặp']], [31, ['Quick reference', 'Bảng tra nhanh']], [32, ['Chapter 9 practice', 'Thực hành chương 9']],
 ])}
 `,
     },
@@ -82,8 +82,8 @@ docker run -d --name proxy --network public -p 80:80 -v ./nginx.conf:/etc/nginx/
 <p>Seven commands, and none of them is written down anywhere. The next person — including you in three months — has to reconstruct the flags from shell history, and one forgotten <code>--network</code> produces a stack that starts cleanly and does not work. The file below is the same thing, in a form you can commit.</p>
 
 <h3>The same stack, as compose.yaml</h3>
-${slide('dk-09', 3, 'Giải phẫu compose.yaml: mỗi dòng là một cờ docker run')}
-${slide('dk-09', 4, 'Một lệnh up tạo 2 mạng, 1 volume, 3 container — đều mang tiền tố dự án')}
+${slide('dk-09', 3, 'Anatomy of compose.yaml: each line is a docker run flag')}
+${slide('dk-09', 4, 'One up creates 2 networks, 1 volume, 3 containers, all with the project prefix')}
 <pre><code>services:
   db:
     image: postgres:16-alpine
@@ -127,7 +127,7 @@ networks:
 <div class="callout ok"><strong>Read that output carefully — it tells you what compose did for you.</strong> It created both networks, created the volume, and started the containers in dependency order. It also <em>named</em> everything with a <code>blog_</code> / <code>blog-</code> prefix: that is the project name, and it is what makes two stacks on one machine not collide.</div>
 
 <h3>The project name decides everything's name</h3>
-${slide('dk-09', 5, 'Đổi tên thư mục ⇒ tên dự án đổi ⇒ stack thứ hai, volume rỗng')}
+${slide('dk-09', 5, 'Rename the folder ⇒ the project name changes ⇒ a second stack with empty volumes')}
 <pre><code class="language-bash">docker compose ls
 docker compose ps --format 'table {{.Name}}\\t{{.Service}}\\t{{.Status}}'</code></pre>
 <div class="out">NAME    STATUS      CONFIG FILES
@@ -145,7 +145,7 @@ blog-proxy-1   proxy     Up 2 minutes</div>
 </div>
 
 <h3>The commands you will use every day</h3>
-${slide('dk-09', 7, 'Lệnh hằng ngày — và một chữ -v là mất cơ sở dữ liệu')}
+${slide('dk-09', 7, 'The everyday commands, and how one -v loses the database')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">up -d --build</span><span class="lz-t">create or update everything, rebuild images that changed</span><span class="lz-d">Compose diffs the running state against the file and only recreates what differs. Running it twice in a row does almost nothing the second time — that idempotence is the point.</span></div>
   <div class="lz-step"><span class="lz-k">ps · logs -f · logs --tail 50 api</span><span class="lz-t">what is running, and what is it saying</span><span class="lz-d"><code>logs -f</code> with no service follows every service at once, colour-coded. Add a service name to narrow it. This is where you live during development.</span></div>
@@ -178,7 +178,7 @@ blog-db-1  | 2026-08-22 11:03:15.114 UTC [67] LOG:  checkpoint complete
 </table>
 
 <h3>Run it step by step: bring the stack up, then check what REALLY happened</h3>
-${slide('dk-09', 6, '“✔ Started” chỉ nghĩa là đã khởi động — không phải đang chạy')}
+${slide('dk-09', 6, '“✔ Started” only means it was started, not that it is running')}
 <p>This is the file above, run for real on the course Mac (Docker Desktop 4.91, Compose v5.5.1) with <code>name: dk09-blog</code> and the proxy moved to port 18090 so it cannot clash with anything else. The API is a twelve-line Node server that connects to <code>db:5432</code> once at startup. Type along in <code>~/thu-docker</code>; your project name and timings will differ, the pattern will not.</p>
 <pre><code class="language-bash">docker compose up -d
 docker compose ps -a --format 'table {{.Name}}\\t{{.Status}}'</code></pre>
@@ -525,7 +525,7 @@ it will be ignored, please remove it to avoid potential confusion</div>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-17-5-deploy-khong-gian-doan" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 17.5 — Zero downtime: 1,5% lost, or 0%</span><span class="lc-sub">A real Node API in compose: swapping the container without losing a request.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 17.5 — Zero downtime: 1.5% lost, or 0%</span><span class="lc-sub">A real Node API in compose: swapping the container without losing a request.</span></span>
   <span class="lc-cta">OPEN LESSON →</span>
 </a>
 </div>
@@ -557,8 +557,8 @@ it will be ignored, please remove it to avoid potential confusion</div>
 <p class="lead">Almost every key under a service is a <code>docker run</code> flag you already know, spelled in YAML. This lesson is the mapping, organised by what you are trying to do — and the handful of keys that have no CLI equivalent and are worth knowing exist.</p>
 
 <h3>Where the image comes from</h3>
-${slide('dk-09', 8, 'Hầu hết khoá dịch vụ = một cờ docker run viết bằng YAML')}
-${slide('dk-09', 9, 'image, build hay cả hai — và luôn ghi rõ dockerfile:')}
+${slide('dk-09', 8, 'Most service keys = one docker run flag written in YAML')}
+${slide('dk-09', 9, 'image, build or both, and always write dockerfile: explicitly')}
 <pre><code>services:
   api:
     build:
@@ -580,7 +580,7 @@ ${slide('dk-09', 9, 'image, build hay cả hai — và luôn ghi rõ dockerfile:
 </div>
 
 <h3>Ports, environment, and the two spellings of each</h3>
-${slide('dk-09', 10, 'YAML tự đổi kiểu dữ liệu: 0755 thành 493, 1.10 thành 1.1')}
+${slide('dk-09', 10, 'YAML changes data types: 0755 becomes 493, 1.10 becomes 1.1')}
 <pre><code class="language-bash">services:
   api:
     ports:
@@ -663,7 +663,7 @@ volumes:
 <p>Relative bind paths resolve against the directory of the compose file, not your shell's working directory — so <code>docker compose -f ops/compose.yaml up</code> from the repository root still mounts the right thing. That is one of compose's quiet conveniences and one of the reasons paths in a compose file behave differently from the same paths in a <code>docker run</code>.</p>
 
 <h3>What runs, and what happens when it stops</h3>
-${slide('dk-09', 11, 'deploy.resources và restart có hiệu lực thật với compose up')}
+${slide('dk-09', 11, 'deploy.resources and restart really take effect with compose up')}
 <pre><code class="language-bash">services:
   worker:
     image: ghcr.io/me/api:1.4.2
@@ -702,7 +702,7 @@ docker inspect dk09-ref-web-1 -f 'Memory={{.HostConfig.Memory}} NanoCpus={{.Host
 </table>
 
 <h3>Read the file the way compose reads it</h3>
-${slide('dk-09', 12, 'docker compose config: xem file đúng như compose sẽ làm')}
+${slide('dk-09', 12, 'docker compose config: see the file exactly as compose will use it')}
 <pre><code class="language-bash">docker compose config --services
 docker compose config | head -18</code></pre>
 <div class="out">db
@@ -1072,7 +1072,7 @@ services:
 <p class="lead">The classic compose failure: <code>depends_on: [db]</code> is set, the stack starts, and the API crashes immediately because Postgres is not accepting connections yet. Plain <code>depends_on</code> orders the <em>starts</em>, not the readiness — and the gap between "container started" and "service ready" is where this lesson lives.</p>
 
 <h3>The failure, reproduced</h3>
-${slide('dk-09', 13, 'depends_on trần: api chết trước khi Postgres sẵn sàng (đo bằng mili giây)')}
+${slide('dk-09', 13, 'A bare depends_on: the api dies before Postgres is ready (measured in milliseconds)')}
 <pre><code class="language-bash">services:
   db:
     image: postgres:16-alpine
@@ -1113,7 +1113,7 @@ db-1  | 2026-09-23T18:38:15.406250593Z … database system is ready to accept co
 <p>On the course Mac, a fresh Postgres was ready in under a second. On a small VPS or a busy CI runner the same steps take several seconds (the original text of this lesson said two to eight). The exact number does not matter: any non-zero gap is a race, and "start" is never "ready".</p>
 
 <h3>A healthcheck turns "started" into "ready"</h3>
-${slide('dk-09', 14, 'healthcheck + service_healthy: có và không có start_interval')}
+${slide('dk-09', 14, 'healthcheck + service_healthy: with and without start_interval')}
 <pre><code class="language-bash">services:
   db:
     image: postgres:16-alpine
@@ -1164,7 +1164,7 @@ db        Up 18 seconds (healthy)</div>
 <p>Notice the <code>-h 127.0.0.1</code> in the test. It is not decoration; the section after next explains why the lesson's original <code>pg_isready -U postgres -d blog</code> can lie.</p>
 
 <h3>The four fields, and the one people get wrong</h3>
-${slide('dk-09', 15, 'Năm con số của healthcheck — hay quên nhất là start_period')}
+${slide('dk-09', 15, 'The five numbers of a healthcheck; start_period is the one people forget')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">interval</span><span class="lz-t">how often to run the check</span><span class="lz-d">5–30s. Too frequent wastes CPU on a check that runs forever; too slow means a dead service stays "healthy" for a minute.</span></div>
   <div class="lz-step"><span class="lz-k">timeout</span><span class="lz-t">how long one check may take before counting as a failure</span><span class="lz-d">Must be shorter than <code>interval</code>. A check that can hang without a timeout is worse than no check.</span></div>
@@ -1179,7 +1179,7 @@ docker inspect -f '{{ range .State.Health.Log }}{{ .ExitCode }} {{ .Output }}{{ 
 0 /var/run/postgresql:5432 - accepting connections</div>
 
 <h3>Healthchecks for the services you actually run</h3>
-${slide('dk-09', 16, 'pg_isready qua socket báo “sẵn sàng” khi còn đang initdb')}
+${slide('dk-09', 16, 'pg_isready over the socket says “ready” while initdb is still running')}
 <pre><code>  db:
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U &#36;{POSTGRES_USER} -d &#36;{POSTGRES_DB}"]
@@ -1226,7 +1226,7 @@ exit=0
 <div class="out">dependency failed to start: container dk09-nohc-db-1 has no healthcheck configured</div>
 
 <h3>Waiting for a job to finish, not a service to be ready</h3>
-${slide('dk-09', 17, 'Job migrate phải thoát 0 thì api mới được start')}
+${slide('dk-09', 17, 'The migrate job must exit 0 before the api may start')}
 <pre><code class="language-bash">services:
   migrate:
     image: ghcr.io/me/api:1.4.2
@@ -1305,7 +1305,7 @@ migrate-1  | 2026-09-23T18:40:13.980091051Z CREATE TABLE</div>
 <p>So migrations must be safe to repeat — <code>CREATE TABLE IF NOT EXISTS</code>, or a tool like <code>prisma migrate deploy</code> that records what it already applied and does nothing the second time.</p>
 
 <h3>And the application still has to retry</h3>
-${slide('dk-09', 18, 'Thứ tự khởi động chỉ đúng một lần — app vẫn phải tự thử lại')}
+${slide('dk-09', 18, 'Startup order holds only once; the app must still retry by itself')}
 <p>Healthchecks fix start-up ordering. They do not fix the database restarting at 3am, a network blip, or a failover — at which point your API has been running for three days and its connection pool suddenly fails. Compose's ordering guarantees apply once, at start; resilience is the application's job for the rest of the time.</p>
 <pre><code class="language-javascript"><span class="tok-comment"># The five lines that make ordering a convenience rather than a requirement</span>
 async function connectWithRetry(attempt = 1) {
@@ -1711,7 +1711,7 @@ db not ready (P1001), retry 2 in 400ms
 <p class="lead">There are two completely different things called <code>.env</code> in compose, and confusing them is the source of most "the variable is empty" reports. One is read by compose itself to substitute <code>&#36;{VAR}</code> in the YAML; the other is handed to the container as environment. This lesson separates them, then covers profiles — the switch that turns services on and off without editing the file.</p>
 
 <h3>The two .env files</h3>
-${slide('dk-09', 19, 'Hai cái .env, hai người đọc khác nhau')}
+${slide('dk-09', 19, 'Two .env files, read by two different readers')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">The project .env</span><span class="lz-lnote">Sits next to the compose file, read <strong>by compose</strong>, and its values are substituted into <code>&#36;{...}</code> anywhere in the YAML — image tags, ports, paths, anything. The container never sees these unless you also pass them through <code>environment:</code>.</span></div>
   <div class="lz-layer"><span class="lz-lname">A service's env_file</span><span class="lz-lnote">Named explicitly under a service, read <strong>by the container</strong>. Its values become environment variables inside that container and are <em>not</em> available for <code>&#36;{...}</code> substitution in the YAML.</span></div>
@@ -1752,7 +1752,7 @@ time="2026-09-24T01:41:27+07:00" level=warning msg="The \\"HTTP_PORT\\" variable
 <p>Three facts in five lines. Compose warns that <code>HTTP_PORT</code> is not set — even though the file is right there — because <code>env_file</code> is not a source for interpolation. The value <em>did</em> reach the container (<code>HTTP_PORT: "18096"</code> sits in its environment). And the port mapping collapsed to <code>":80"</code>, which Docker reads as "any free host port": 58721 this time, something else next time. Nothing failed; the service is simply not where anyone will look for it. The fix is to move <code>HTTP_PORT</code> into the project <code>.env</code> — or to write <code>&#36;{HTTP_PORT:?set HTTP_PORT in .env}</code> so the mistake stops <code>up</code> instead.</p>
 
 <h3>The full interpolation syntax</h3>
-${slide('dk-09', 20, 'Sáu dạng nội suy — :- và - khác nhau đúng ở biến rỗng')}
+${slide('dk-09', 20, 'Six forms of interpolation; :- and - differ only for an empty variable')}
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>&#36;{VAR}</code></span><span class="v">Substitute, or empty string with a warning if unset. Fine for optional values, dangerous for required ones.</span></div>
   <div class="kv"><span class="k"><code>&#36;{VAR:-default}</code></span><span class="v">Use <code>default</code> if unset <em>or empty</em>. The one you want most of the time — <code>&#36;{TAG:-latest}</code>, <code>&#36;{HTTP_PORT:-8080}</code>.</span></div>
@@ -1807,7 +1807,7 @@ exit=1</div>
 <div class="pitfall"><strong>Pitfall (met for real while preparing this lesson):</strong> the <code>db</code> service sat in a profile that was <em>not</em> enabled, and its password used <code>:?</code>. Running only <code>docker compose run --rm api</code> — which never touches <code>db</code> — still failed with <code>error while interpolating services.db.environment.POSTGRES_PASSWORD: required variable DB_PASS is missing a value</code>. Compose interpolates the whole file before it filters by profile, so a required variable must be present even when the service that uses it is switched off. Keep a <code>.env.example</code> that lists every key.</div>
 
 <h3>Precedence, from strongest to weakest</h3>
-${slide('dk-09', 21, 'Nội suy: shell > --env-file > .env > mặc định trong YAML')}
+${slide('dk-09', 21, 'Interpolation: shell > --env-file > .env > the default in the YAML')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1 · Shell environment</span><span class="lz-t">TAG=1.5.0 docker compose up -d</span><span class="lz-d">Beats everything. This is how CI passes a commit SHA as the image tag without touching any file, and how you override one value for one command.</span></div>
   <div class="lz-step"><span class="lz-k">2 · --env-file on the CLI</span><span class="lz-t">docker compose --env-file .env.prod up -d</span><span class="lz-d">Replaces the default <code>.env</code> entirely — it is not merged with it. The clean way to keep <code>.env.dev</code> and <code>.env.prod</code> side by side.</span></div>
@@ -1862,7 +1862,7 @@ LEVEL=1-run-e</div>
 <div class="callout"><strong>The practical rule.</strong> Put defaults in the image (<code>ENV</code>), per-service settings in <code>environment</code> or <code>env_file</code>, anything that differs per machine as <code>&#36;{VAR}</code> fed from <code>.env</code>, and one-off experiments on the command line. When a value surprises you, <code>docker compose config</code> answers levels 2–4 and <code>docker compose exec api env</code> answers what the process really sees.</div>
 
 <h3>Profiles: services that are off unless asked for</h3>
-${slide('dk-09', 23, 'Profile: tắt cho tới khi được gọi — down cũng phải gọi nó')}
+${slide('dk-09', 23, 'Profiles: off until called, and down has to call them too')}
 <pre><code class="language-bash">services:
   api:   { build: ., ports: ["3000:3000"] }
   db:    { image: postgres:16-alpine }
@@ -1921,7 +1921,7 @@ dk09-prof-adminer-1 Up 7 seconds</div>
 <p>And the dependency rule from the list above, measured: a service without a profile that <code>depends_on</code> a service that is only in the <code>tools</code> profile makes the whole project invalid — <code>service "api" depends on undefined service "mail": invalid compose project</code> — until you write <code>mail: { condition: service_started, required: false }</code>, after which <code>up</code> starts api alone.</p>
 
 <h3>Secrets: what compose can and cannot do</h3>
-${slide('dk-09', 24, 'secrets: bí mật là file, không lộ ra docker inspect')}
+${slide('dk-09', 24, 'secrets: the secret is a file and does not show in docker inspect')}
 <pre><code>services:
   api:
     secrets: [jwt_key]                     <span class="tok-comment"># appears at /run/secrets/jwt_key</span>
@@ -2316,7 +2316,7 @@ bind /run/secrets/jwt_key RW=false
 <p class="lead">Development wants source bind-mounted, ports exposed and a debugger attached. Production wants none of that. The wrong answer is two files that slowly drift apart; the right one is a base file plus a small override that says only what differs.</p>
 
 <h3>The automatic override</h3>
-${slide('dk-09', 25, 'compose.override.yaml tự nạp — viết -f là tắt nó')}
+${slide('dk-09', 25, 'compose.override.yaml loads by itself; writing -f turns it off')}
 <pre><code class="language-bash"><span class="tok-comment"># compose.yaml — the base, and what production runs</span>
 services:
   api:
@@ -2376,8 +2376,8 @@ docker compose up -d</code></pre>
 <div class="callout warn"><strong>Passing <code>-f</code> disables the automatic override.</strong> The moment you write <code>-f compose.yaml</code>, <code>compose.override.yaml</code> is no longer loaded — you now list every file you want, explicitly. This is exactly what you want in a deploy script: no chance of a developer's local override reaching the server.</div>
 
 <h3>The merge rules, which are not obvious</h3>
-${slide('dk-09', 26, 'Luật hợp nhất: THAY, GỘP theo khoá, hay NỐI thêm')}
-${slide('dk-09', 27, '!reset xoá cái thừa kế, !override thay trọn')}
+${slide('dk-09', 26, 'Merge rules: REPLACE, MERGE by key, or APPEND')}
+${slide('dk-09', 27, '!reset removes what was inherited, !override replaces it all')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Scalars: replaced</span><span class="lz-t">image, command, restart, user, working_dir</span><span class="lz-d">The later file's value wins outright. A <code>command</code> in an override completely replaces the base one; there is no appending.</span></div>
   <div class="lz-step"><span class="lz-k">Maps: merged key by key</span><span class="lz-t">environment, labels, extra_hosts</span><span class="lz-d">Keys present in both take the later value; keys present in only one survive. This is why an override can change <code>NODE_ENV</code> without repeating every other variable.</span></div>
@@ -2430,7 +2430,7 @@ docker compose -f compose.yaml -f o.yaml config | grep -E "LOG_LEVEL|NODE_ENV|DB
 <p><code>!override</code> on <code>ports</code> left exactly one, loopback-only mapping; <code>!reset</code> removed every port and one environment key while the other keys stayed; <code>!override</code> on <code>environment</code> threw away <em>all</em> inherited keys, leaving only <code>NODE_ENV: staging</code> — powerful, and easy to overdo. <code>COMPOSE_FILE</code> behaves exactly like the <code>-f</code> list: <code>COMPOSE_FILE=compose.yaml:compose.prod.yaml docker compose config</code> printed <code>NODE_ENV: production</code> and <code>host_ip: 127.0.0.1</code> (on Windows the separator is <code>;</code>).</p>
 
 <h3>include and extends</h3>
-${slide('dk-09', 28, 'include ghép nguyên file, extends thừa kế một dịch vụ')}
+${slide('dk-09', 28, 'include brings in a whole file, extends inherits one service')}
 <pre><code class="language-bash"><span class="tok-comment"># include: pull in a whole other compose file as-is (Compose 2.20+)</span>
 include:
   - path: ./monitoring/compose.yaml
@@ -2487,7 +2487,7 @@ docker compose -f c2.yaml config</code></pre>
 <div class="out">service "worker" depends on undefined service "db": invalid compose project</div>
 
 <h3>A layout that holds up</h3>
-${slide('dk-09', 29, 'Nền + dev + prod, và đọc config trước khi deploy')}
+${slide('dk-09', 29, 'Base + dev + prod, and reading config before a deploy')}
 <pre><code>blog/
 ├── compose.yaml              <span class="tok-comment"># base: images, networks, volumes, healthchecks</span>
 ├── compose.override.yaml     <span class="tok-comment"># dev: build, bind mounts, ports, hot reload</span>
@@ -2880,7 +2880,7 @@ services:
 <li>I can predict what a base file plus an override produces — and I verify it with <code>docker compose config</code> anyway.</li>
 <li>I tear down profiled services with <code>--profile "*" down</code> and never type <code>down -v</code> out of habit.</li>
 </ul>
-${slide('dk-09', 31, 'Bảng tra nhanh Chương 9')}
+${slide('dk-09', 31, 'Quick reference: Chapter 9')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Trắc nghiệm</span>

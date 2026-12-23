@@ -16,7 +16,7 @@ const de1 = deJava({
   dauVao: { en: 'Lines "date …", "int …", "set …", "lab …" followed by values (possibly none).', vi: 'Các dòng "date …", "int …", "set …", "lab …" theo sau là các giá trị (có thể không có).' },
   dauRa: { en: 'One line per input line.', vi: 'Mỗi dòng input một dòng.' },
   main: 'Main',
-  quyTac: [{ id: 'R1', en: 'no Collections.max / stream max — write the loop', vi: 'không Collections.max / stream max — tự viết vòng lặp', re: String.raw`Collections\s*\.\s*max|\.max\s*\(`, file: '^Util\\.java$' }],
+  quyTac: [{ id: 'R1', en: 'no Collections.max / stream max — write the loop', vi: 'không Collections.max / stream max — tự viết vòng lặp', re: String.raw`Collections\s*\.\s*max|(?<!\bMath\s*)\.\s*max\s*\(`, file: '^Util\\.java$' }],
   tep: {
     'Main.java': j`
 import java.time.LocalDate;

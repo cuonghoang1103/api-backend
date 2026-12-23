@@ -165,17 +165,17 @@ ${ra(OUT['0-1/bi-mat'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">web page</span><span class="v">trang web — một tài liệu HTML trình duyệt hiển thị.</span></div>
-  <div class="kv"><span class="k">browser / client</span><span class="v">trình duyệt / máy khách — bên hỏi và hiển thị.</span></div>
-  <div class="kv"><span class="k">server</span><span class="v">máy chủ — bên trả lời request, giữ bí mật.</span></div>
-  <div class="kv"><span class="k">HTML</span><span class="v">ngôn ngữ đánh dấu — cấu trúc của trang.</span></div>
-  <div class="kv"><span class="k">CSS</span><span class="v">bảng định kiểu — giao diện của trang.</span></div>
-  <div class="kv"><span class="k">JavaScript</span><span class="v">ngôn ngữ lập trình của trình duyệt — hành vi của trang.</span></div>
-  <div class="kv"><span class="k">frontend / backend</span><span class="v">phần chạy ở trình duyệt / phần chạy ở máy chủ (+ cơ sở dữ liệu).</span></div>
-  <div class="kv"><span class="k">full-stack</span><span class="v">làm được cả frontend lẫn backend.</span></div>
-  <div class="kv"><span class="k">database</span><span class="v">cơ sở dữ liệu — tầng duy nhất ghi nhớ lâu dài.</span></div>
-  <div class="kv"><span class="k">DevTools / Console</span><span class="v">công cụ nhà phát triển của trình duyệt / thẻ hiện thông điệp và lỗi JavaScript.</span></div>
-  <div class="kv"><span class="k">framework</span><span class="v">khung làm việc — thư viện lớn quy định cách viết app (React, Next.js).</span></div>
+  <div class="kv"><span class="k">web page</span><span class="v">trang web — an HTML document the browser displays.</span></div>
+  <div class="kv"><span class="k">browser / client</span><span class="v">trình duyệt / máy khách — the side that asks and displays.</span></div>
+  <div class="kv"><span class="k">server</span><span class="v">máy chủ — the side that answers requests and keeps secrets.</span></div>
+  <div class="kv"><span class="k">HTML</span><span class="v">ngôn ngữ đánh dấu — the structure of the page.</span></div>
+  <div class="kv"><span class="k">CSS</span><span class="v">bảng định kiểu — the look of the page.</span></div>
+  <div class="kv"><span class="k">JavaScript</span><span class="v">ngôn ngữ lập trình của trình duyệt — the behaviour of the page.</span></div>
+  <div class="kv"><span class="k">frontend / backend</span><span class="v">The part that runs in the browser / the part that runs on the server (+ database).</span></div>
+  <div class="kv"><span class="k">full-stack</span><span class="v">làm được cả frontend lẫn backend — able to build both the frontend and the backend.</span></div>
+  <div class="kv"><span class="k">database</span><span class="v">cơ sở dữ liệu — the only layer that remembers things long term.</span></div>
+  <div class="kv"><span class="k">DevTools / Console</span><span class="v">The browser's developer tools / the tab showing messages and JavaScript errors.</span></div>
+  <div class="kv"><span class="k">framework</span><span class="v">khung làm việc — a large library that dictates how you write the app (React, Next.js).</span></div>
 </div>
 
 <h3>📌 Summary</h3>

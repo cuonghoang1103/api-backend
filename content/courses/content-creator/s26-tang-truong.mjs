@@ -6,22 +6,22 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa'],
-  [2, 'Bản đồ chương'],
-  [3, 'Đã học ở đâu — Chương 26 thêm gì'],
-  [4, 'Năm chỉ số cốt lõi của YouTube Studio'],
-  [5, 'Đọc đồ thị giữ chân: bốn tín hiệu'],
-  [6, 'Audience retention theo phân khúc'],
-  [7, 'YouTube, TikTok, Meta — cùng việc khác tên'],
-  [8, 'Buổi xem số liệu hằng tuần'],
-  [9, 'Vòng lặp giả thuyết → thử nghiệm'],
-  [10, 'Nhân đôi video vượt trội trên chính kênh bạn'],
-  [11, 'Giữ người đã tới — tương tác trực tiếp'],
-  [12, 'Mở rộng ra ngoài kênh — và tự bảo vệ mình'],
-  [13, 'YouTube Partner Program — hai mức'],
-  [14, 'TikTok & Facebook kiếm tiền ở Việt Nam — kiểm 09/2026'],
-  [15, 'Phễu: từ video ngắn tới gói Pro'],
-  [16, 'Thực hành chương 26'],
+  [1, ['Cover', 'Bìa']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Where you learned it, and what Chapter 26 adds', 'Đã học ở đâu — Chương 26 thêm gì']],
+  [4, ['Five core metrics of YouTube Studio', 'Năm chỉ số cốt lõi của YouTube Studio']],
+  [5, ['Reading the retention graph: four signals', 'Đọc đồ thị giữ chân: bốn tín hiệu']],
+  [6, ['Audience retention by segment', 'Audience retention theo phân khúc']],
+  [7, ['YouTube, TikTok, Meta: the same thing under different names', 'YouTube, TikTok, Meta — cùng việc khác tên']],
+  [8, ['The weekly numbers session', 'Buổi xem số liệu hằng tuần']],
+  [9, ['The hypothesis → experiment loop', 'Vòng lặp giả thuyết → thử nghiệm']],
+  [10, ['Repeating the outliers on your own channel', 'Nhân đôi video vượt trội trên chính kênh bạn']],
+  [11, ['Keeping people who came: direct interaction', 'Giữ người đã tới — tương tác trực tiếp']],
+  [12, ['Growing beyond the channel, and protecting yourself', 'Mở rộng ra ngoài kênh — và tự bảo vệ mình']],
+  [13, ['YouTube Partner Program: two levels', 'YouTube Partner Program — hai mức']],
+  [14, ['Earning from TikTok & Facebook in Vietnam', 'TikTok & Facebook kiếm tiền ở Việt Nam — kiểm 09/2026']],
+  [15, ['The funnel: from short videos to the Pro plan', 'Phễu: từ video ngắn tới gói Pro']],
+  [16, ['Chapter 26 practice', 'Thực hành chương 26']],
 ];
 
 export default {
@@ -60,11 +60,11 @@ ${gallery('cr-26', SLIDES)}
 <p class="lead">Impressions and CTR showed up in Lesson 1.2. The retention graph and "intro drop" showed up in Lesson 3.2. Reading the shape of that curve to fix your edit showed up in Lesson 14.3. Engaged views and Viewed vs. Swiped Away showed up in Lesson 20.4. Nobody made you open the actual report and see where each of those lives, or told you the two pieces nobody mentioned yet: retention segments, and what your other platforms call the same things. That is this lesson.</p>
 
 <h3>What you already know, finally in one place</h3>
-${slide('cr-26', 3, 'Đã học ở đâu — Chương 26 thêm gì')}
+${slide('cr-26', 3, 'Where you learned it, and what Chapter 26 adds')}
 <p>Every number in this lesson is something a platform has published, not something reverse-engineered from a blog post. Keep that distinction — it matters again in Lesson 26.4, where a wrong number costs you a planning decision, not just a wrong slide.</p>
 
 <h3>Five numbers, defined exactly the way YouTube defines them</h3>
-${slide('cr-26', 4, 'Năm chỉ số cốt lõi của YouTube Studio')}
+${slide('cr-26', 4, 'Five core metrics of YouTube Studio')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Impressions</span><span class="v">How many times your thumbnail was shown to viewers on YouTube. Counted only if the thumbnail was visible for more than 1 second and at least 50% of it was on screen.</span></div>
   <div class="kv"><span class="k">CTR (click-through rate)</span><span class="v">How often viewers watched a video after seeing a thumbnail — the number that isolates packaging (title + thumbnail) from everything else.</span></div>
@@ -75,15 +75,15 @@ ${slide('cr-26', 4, 'Năm chỉ số cốt lõi của YouTube Studio')}
 <p>Where an impression counts is oddly specific and worth knowing exactly: YouTube counts it on the homepage (including autoplay), YouTube search, your feeds (subscriptions, trending, history, watch later) and the "Up Next" panel — across computers, TVs, consoles, Android, iPhone and iPad. It does <strong>not</strong> count an impression from an external embed, the mobile website, YouTube Kids, an in-player card or end screen, an email, or a thumbnail visible for under a second or under 50%. That is why an embedded video on a blog post can rack up views without ever moving your impressions number.</p>
 
 <h3>Four signals live inside one retention graph</h3>
-${slide('cr-26', 5, 'Đọc đồ thị giữ chân: bốn tín hiệu')}
+${slide('cr-26', 5, 'Reading the retention graph: four signals')}
 <p>Lesson 3.2 named the graph and the intro drop. Lesson 14.3 taught you to read a sudden dip versus the normal opening slope. YouTube's own help article groups everything your eye is doing into exactly four named moments: a <strong>flat</strong> stretch means viewers are watching that part start to finish; a <strong>gradual decline</strong> is videos normally "tapering off" over their length — expected, not alarming; a <strong>spike</strong> means people are rewatching, rewinding or sharing that instant; a <strong>dip</strong> means people are abandoning or skipping right there. The report only highlights these automatically on videos at least 60 seconds long with at least 100 views — shorter or newer videos will not show them yet.</p>
 
 <h3>Same graph, split by who is actually watching: Segments</h3>
-${slide('cr-26', 6, 'Audience retention theo phân khúc')}
+${slide('cr-26', 6, 'Audience retention by segment')}
 <p>Underneath the graph sits a "Segments" tab (you may need Advanced Mode turned on) that splits the exact same curve three ways: <strong>new viewers vs. returning viewers</strong> tells you whether a video is pulling in strangers or only your existing fans are clicking it; <strong>subscriber vs. non-subscriber</strong> tells you whether the content is escaping the circle of people who already know you; <strong>organic vs. paid traffic</strong> separates anything an ad campaign pulled in from what happened on its own. One counter-intuitive detail worth knowing before it confuses you: the absolute view count for a single segment of a video can exceed the video's total view count, because one viewer can rewatch that exact segment more than once inside a single view.</p>
 
 <h3>YouTube, TikTok, Meta — same question, different name</h3>
-${slide('cr-26', 7, 'YouTube, TikTok, Meta — cùng việc khác tên')}
+${slide('cr-26', 7, 'YouTube, TikTok, Meta: the same thing under different names')}
 <p>If you are also posting to TikTok or Instagram/Facebook, the good news is you are not learning a second system — you are learning a translation. TikTok Studio (Lesson 20.4 already walked you to <strong>Profile → menu → TikTok Studio → Analytics → Content</strong>) reports <strong>Average Watch Time</strong> and <strong>Completion Rate</strong> where YouTube reports average view duration and the retention graph. Meta's equivalent — <strong>Professional dashboard → Insights</strong>, which requires a Business or Creator account — reports <strong>Reach</strong> (accounts a post was shown to), <strong>accounts engaged</strong> and follower growth, per post rather than as one running graph. There is no Meta metric that maps directly onto "percent of the video watched" the way YouTube's retention graph or TikTok's Completion Rate do.</p>
 <p>Where you were found also has a name on YouTube, even though this course has not needed it until now: the <strong>traffic source</strong> report. Beyond the Shorts feed already covered in Lesson 20.4, the main ones for long-form video are <strong>YouTube search</strong> (someone typed the exact words), <strong>Suggested videos</strong> (placed next to something they just watched), <strong>Browse features</strong> (the homepage and subscription feed — YouTube actively pushing your channel outward), <strong>External sources</strong> (a link from outside YouTube), and <strong>Direct or unknown</strong> (typed the URL directly — usually someone who already knows you). There is no "normal" split between them to chase; the point is noticing when one source's share moves.</p>
 
@@ -197,17 +197,17 @@ ${slide('cr-26', 7, 'YouTube, TikTok, Meta — cùng việc khác tên')}
 <p class="lead">Every metric from the last lesson is useless sitting in a browser tab you open once and forget. This lesson gives that vocabulary a fixed appointment, a repeatable loop for turning an observation into a real test, and the one move — reapplying Lesson 2.1's outlier method to your own channel — most beginners never think to try.</p>
 
 <h3>Put it on the calendar, not on "whenever I remember"</h3>
-${slide('cr-26', 8, 'Buổi xem số liệu hằng tuần')}
+${slide('cr-26', 8, 'The weekly numbers session')}
 <p>Lesson 2.3 already gave you a realistic weekly rhythm for a student: batch-shoot once, post one long video, post two to three shorts. Add exactly one fixed slot to that rhythm — 30 to 45 minutes, on the same day every week, <strong>after</strong> that week's posting is done, not squeezed in beforehand. The point is not to admire the view counter. It is to walk in with three specific questions and walk out with an answer to each: is CTR holding up, where exactly is the graph dropping, and did any traffic source's share move?</p>
 
 <h3>The loop: observation → hypothesis → one change → new video → compare</h3>
-${slide('cr-26', 9, 'Vòng lặp giả thuyết → thử nghiệm')}
+${slide('cr-26', 9, 'The hypothesis → experiment loop')}
 <p>This is the actual mechanism behind "reading analytics." You <strong>observe</strong> using exactly the numbers from Lesson 26.1 — a CTR that dropped, a dip at a specific point, a traffic source that shrank. You write <strong>one</strong> sentence of hypothesis for why, not a list of five possible causes. You change <strong>exactly one variable</strong> in the next video — the hook, the thumbnail, the length, nothing else. You make that video keeping everything else the same as your normal upload. Then you compare: did the number move in the direction your hypothesis predicted?</p>
 <p>A worked example, illustrative rather than a real recorded case: Cường's weekly review shows CTR sitting at 3% this week against a usual 6%, while average view duration is unchanged. <strong>Observation:</strong> the click problem is new, the watch problem is not — so the cause is almost certainly packaging, not content. <strong>Hypothesis (one sentence):</strong> "the thumbnail looks too similar to the last three uploads, so it no longer stands out in a subscriber's feed." <strong>The one variable changed:</strong> a new thumbnail style for the next video — same title format, same upload day, same length as always. <strong>Compare next week:</strong> if CTR climbs back toward 6%, the hypothesis held; if it does not move, the real cause is still out there, and the next hypothesis has to be a different one sentence, not a second simultaneous change layered on top of the first.</p>
 <div class="callout warn"><p><strong>Change two things at once — a new thumbnail and a shorter runtime, say — and the experiment is dead on arrival.</strong> A view increase tells you nothing about which change caused it, or whether both did, or neither. This is not a minor shortcut; it is the difference between an experiment and a guess wearing a lab coat. Slow and certain beats fast and blind — and growing slowly but consistently is the <strong>normal</strong> outcome of running this loop, not a sign it is failing.</p></div>
 
-<h3>Nhân đôi video vượt trội — the same method as Lesson 2.1, aimed at yourself</h3>
-${slide('cr-26', 10, 'Nhân đôi video vượt trội trên chính kênh bạn')}
+<h3>Double down on the video that outperformed — the same method as Lesson 2.1, aimed at yourself</h3>
+${slide('cr-26', 10, 'Repeating the outliers on your own channel')}
 <p>Lesson 2.1 taught the outlier method for finding ideas on someone else's channel: sort their Videos tab by most popular, notice the one that sits far above the channel's normal range, then ask <em>why</em> before copying anything. Run the exact same method on your own channel during the weekly review. Sort your own Videos tab by most popular. When one video sits well above your usual 3,000-ish views, do not assume you know why — ask whether it was the topic, the title, a specific angle, or timing, the same four questions Lesson 2.1 taught. Only then plan the next video in that direction. An outlier on your own channel is proof of demand you have already earned once; wasting it by copying the surface (just the thumbnail style, say) instead of the reason is the same mistake Lesson 2.1 already warned about, just turned inward.</p>
 
 <p class="note-ct"><strong>Connects to next:</strong> Lesson 26.3 covers the side of growth this loop does not measure directly — comments, community posts, collaborations — the relationships that decide whether a one-time viewer becomes the "returning viewer" segment from Lesson 26.1.</p>
@@ -294,7 +294,7 @@ ${slide('cr-26', 10, 'Nhân đôi video vượt trội trên chính kênh bạn'
 <p class="lead">Lesson 26.1's "returning viewers" segment and Lesson 26.2's weekly loop both measure what already happened. This lesson is about the six ordinary actions that quietly decide whether a stranger who watched once becomes that returning-viewer number next month, or never sees your name again.</p>
 
 <h3>Keeping people who just arrived — right now, not eventually</h3>
-${slide('cr-26', 11, 'Giữ người đã tới — tương tác trực tiếp')}
+${slide('cr-26', 11, 'Keeping people who came: direct interaction')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Reply and pin comments</span><span class="v">Answer real questions in the first hour, not whenever you get around to it. Lesson 1.2 already established that likes, shares and — by the same logic — replies are satisfaction signals platforms read.</span></div>
   <div class="kv"><span class="k">Community posts</span><span class="v">A poll, a behind-the-scenes photo, a teaser for the next video — keeps a channel feeling alive in the gap between uploads instead of going silent for a week.</span></div>
@@ -303,7 +303,7 @@ ${slide('cr-26', 11, 'Giữ người đã tới — tương tác trực tiếp')
 <p>None of these three shows up as a number in Lesson 26.1's dashboards. That is precisely why a weekly review that only checks CTR and retention will systematically ignore them — put a reminder for these three next to the calendar slot from Lesson 26.2, not inside it.</p>
 
 <h3>Growing outside the channel — and protecting yourself while you do</h3>
-${slide('cr-26', 12, 'Mở rộng ra ngoài kênh — và tự bảo vệ mình')}
+${slide('cr-26', 12, 'Growing beyond the channel, and protecting yourself')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Creator collaborations</span><span class="v">A joint video with a channel in your niche — a fair, two-way borrowing of each other's audience, not a one-sided favor.</span></div>
   <div class="kv"><span class="k">Email list or group</span><span class="v">The one channel that does not depend on any algorithm at all. Link it from every video description, the same "hub" logic Lesson 1.4 already built around cuongthai.com.</span></div>
@@ -405,11 +405,11 @@ ${slide('cr-26', 12, 'Mở rộng ra ngoài kênh — và tự bảo vệ mình'
 <p class="lead">Monetization is where wrong information costs the most, because it changes what you plan your next six months around. This lesson checked YouTube, TikTok and Facebook directly against their own official pages as of September 2026, states plainly where a program is not yet available in Vietnam instead of staying silent about it, and closes with the funnel this entire chapter has been building toward — and the one thing you must set up before you can measure it at all.</p>
 
 <h3>YouTube Partner Program: two tiers, not one gate</h3>
-${slide('cr-26', 13, 'YouTube Partner Program — hai mức')}
+${slide('cr-26', 13, 'YouTube Partner Program: two levels')}
 <p>YouTube's expanded Partner Program splits into two tiers. <strong>Tier 1</strong> unlocks fan funding (channel memberships, Super Chat/Stickers, Super Thanks, gifts) and Shopping, at <strong>500 subscribers</strong>, 3 valid public uploads in the last 90 days, and either 3,000 qualified watch hours in the last 12 months or 3 million qualified Shorts views in the last 90 days. <strong>Tier 2</strong> adds ad revenue sharing and YouTube Premium revenue, at <strong>1,000 subscribers</strong> with either 4,000 qualified watch hours in 12 months or 10 million qualified Shorts views in 90 days. Both tiers additionally require following YouTube's monetization policies, a channel based in an eligible country/region, 2-Step Verification turned on, and one active AdSense for YouTube account linked to the channel. Checked directly on 23 September 2026: <strong>Vietnam is on the list of eligible countries/regions.</strong></p>
 
 <h3>TikTok and Facebook: checked against 09/2026, not against a blog post</h3>
-${slide('cr-26', 14, 'TikTok & Facebook kiếm tiền ở Việt Nam')}
+${slide('cr-26', 14, 'Earning from TikTok & Facebook in Vietnam')}
 <p>TikTok's own Creator Academy page — updated 11 September 2026 — states plainly: "the program is currently open to creators in the United States, United Kingdom, Germany, Japan, South Korea, France, Mexico, and Brazil." <strong>Vietnam is not on that list.</strong> Meeting the follower and view thresholds (10,000 followers, 100,000 views in 30 days) does not matter if your account is not registered in one of those eight countries — the geography is a hard gate, independent of every other number.</p>
 <p>Facebook's own Business Help Center is, if anything, more direct: in-stream ads, ads on Reels and the Performance bonus program all ended on 31 August 2025. The program that replaced them, <strong>Facebook content monetisation</strong>, is stated as <strong>invitation-only</strong> — no published follower count, no published watch-time threshold, no published country list. Creators without an invitation can submit an interest form, which the page explicitly says "does not guarantee" anything.</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — trusting a blog's specific numbers over the platform's own page.</strong> Plenty of articles online will confidently state a follower count for Facebook's new program or claim Vietnam already has TikTok's Creator Rewards Program. Both official sources checked for this lesson directly contradict those claims. When a program is genuinely invite-only with nothing published, the honest thing to say is exactly that — not a number that sounds precise but is not sourced.</p></div>
@@ -418,7 +418,7 @@ ${slide('cr-26', 14, 'TikTok & Facebook kiếm tiền ở Việt Nam')}
 <p>None of the country or threshold rules above apply to two other income sources: <strong>sponsorships/affiliate links</strong>, negotiated directly with a brand or program rather than through a platform's monetization gate, and <strong>selling your own product</strong> — your courses and the Pro plan on cuongthai.com, where you set the terms entirely. For a channel built around driving people to your own website, this second source is not a fallback for when platform monetization is unavailable — it is usually the bigger, steadier target from day one.</p>
 
 <h3>The funnel this whole chapter has been building toward</h3>
-${slide('cr-26', 15, 'Phễu: từ video ngắn tới gói Pro')}
+${slide('cr-26', 15, 'The funnel: from short videos to the Pro plan')}
 <p>Lesson 1.4 already put cuongthai.com at the centre of your channels, and Lesson 24.3 already taught you to tag every outbound link with UTM parameters. Put them together and you get an actual funnel: a <strong>short video</strong> earns a stranger's attention with a hook (Lesson 20.1), a <strong>long video</strong> turns that attention into trust by solving a real problem in full, a link in the description — tagged with UTM — sends the interested ones to <strong>cuongthai.com</strong>, and from there some become <strong>Pro</strong> subscribers, the actual destination of everything in this chapter.</p>
 <p>The one piece that makes this funnel measurable instead of a hopeful diagram: without a separate UTM-tagged link per platform, every visit to cuongthai.com looks identical in Google Analytics — direct traffic, no source attached. With them, Lesson 24.3's tagged links feed directly into GA4's <strong>Traffic acquisition</strong> report (Reports → Acquisition → Traffic acquisition), filterable by <strong>Session source/medium</strong> or <strong>Session campaign</strong> — the exact place that finally answers, in numbers, whether TikTok or YouTube sends more people who go on to look at a course.</p>
 

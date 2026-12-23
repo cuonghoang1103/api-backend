@@ -157,7 +157,7 @@ function getProcessor(): AnyProcessor {
 // captured body keeps its inner structure; we strip the
 // leading `> ` per-line before indenting.
 
-const CALLOUT_OPEN_RE = /^[ \t]*(?:>[ \t]*)?:::(tip|note|warning|danger)(?:\[([^\]]+)\])?[ \t]*\n([\s\S]*?)\n[ \t]*(?:>[ \t]*)?:::[ \t]*(?=\n|$)/gm;
+const CALLOUT_OPEN_RE = /^[ \t]*(?:>[ \t]*)?:::(tip|note|warning|danger)(?:\[([^[\]]+)\])?[ \t]*\n([\s\S]*?)\n[ \t]*(?:>[ \t]*)?:::[ \t]*(?=\n|$)/gm;
 
 function preprocessCallouts(mdx: string): string {
  return mdx.replace(CALLOUT_OPEN_RE, (_match, variant: string, title: string | undefined, body: string) => {

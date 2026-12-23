@@ -133,7 +133,7 @@ export default {
         ],
         correctIndex: 3,
         points: 1,
-        explanation: 'EN: The kid is attacker input. A verifier that reads keys/&lt;kid&gt; from disk lets the attacker point it at a file they control (4.4). LabFlow ID looks kid up in a plain object; an unknown kid is UNKNOWN_KID, so path traversal has no surface. VI: kid là dữ liệu của kẻ tấn công. Một bộ xác minh đọc keys/&lt;kid&gt; từ đĩa cho kẻ tấn công trỏ vào một tệp họ kiểm soát (4.4). LabFlow ID tra kid trong một object trơn; một kid lạ là UNKNOWN_KID, nên path traversal không có bề mặt.',
+        explanation: 'EN: The kid is attacker input. A verifier that reads keys/<kid> from disk lets the attacker point it at a file they control (4.4). LabFlow ID looks kid up in a plain object; an unknown kid is UNKNOWN_KID, so path traversal has no surface. VI: kid là dữ liệu của kẻ tấn công. Một bộ xác minh đọc keys/<kid> từ đĩa cho kẻ tấn công trỏ vào một tệp họ kiểm soát (4.4). LabFlow ID tra kid trong một object trơn; một kid lạ là UNKNOWN_KID, nên path traversal không có bề mặt.',
       },
       {
         question: 'LabFlow’s front end keeps its access token in localStorage. An XSS runs one line of script on the page. In the Chromium 156 demo, what could that script reach?|||Front end của LabFlow giữ access token trong localStorage. Một XSS chạy một dòng script trên trang. Trong demo Chromium 156, script đó với tới được gì?',

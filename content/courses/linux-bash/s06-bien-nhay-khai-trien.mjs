@@ -40,17 +40,17 @@ export default {
 <p>Slide 3–7 thuộc Bài 6.1 (gán biến, <code>$( )</code>, số học, <code>export</code>, biến đặc biệt), 8–13 thuộc 6.2 (thứ tự khai triển, cắt từ, các loại nháy, <code>"$@"</code>, mảng, IFS và zsh), 14–18 thuộc 6.3 (giá trị mặc định, xén, thay thế, cắt lát, tốc độ và bash 3.2), 19–23 thuộc 6.4 (mã thoát, <code>&amp;&amp;</code>/<code>||</code>, <code>[</code> so với <code>[[</code>, chuỗi so với số, phép thử file và <code>case</code>) và 24–28 thuộc 6.5 (vòng lặp, <code>$(ls)</code>, <code>while read</code>, shell con và CRLF, hàm). Bốn slide cuối là những sai lầm hay gặp, bảng tra nhanh hai trang và một buổi thực hành 40 phút. Mọi terminal là output THẬT, ghi ngày 28/09/2026 trong container Ubuntu 24.04 (bash 5.2), và trên Mac M1 với <code>/bin/bash</code> 3.2 cùng zsh 5.9.</p>
 </div>
 ${gallery('lx-06', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Dấu cách quanh ='],
-  [4, '$(lệnh) và shell con'], [5, 'Số học nguyên, 08 là hệ tám'], [6, 'export sang tiến trình con'],
-  [7, 'Biến đặc biệt'], [8, 'Thứ tự khai triển của bash'], [9, 'Một biến thành bốn tham số'],
-  [10, 'Ba loại nháy'], [11, '"$@" so với $@ và "$*"'], [12, 'Mảng và "${a[@]}"'],
-  [13, 'IFS và zsh'], [14, 'Toán tử mặc định'], [15, '# ## % %%'],
-  [16, '/ // và dấu &amp;'], [17, 'Độ dài, cắt lát, hoa thường'], [18, 'Tốc độ và bash 3.2'],
-  [19, 'Mã thoát'], [20, 'a &amp;&amp; b || c'], [21, '[ và [['],
-  [22, 'So chuỗi, so số'], [23, 'Phép thử file và case'], [24, 'for và khoảng ngoặc nhọn'],
-  [25, 'Đừng lặp trên $(ls)'], [26, 'while IFS= read -r'], [27, 'Shell con và CRLF'],
-  [28, 'Hàm'], [29, 'Sai lầm hay gặp'], [30, 'Bảng tra nhanh (1/2)'],
-  [31, 'Bảng tra nhanh (2/2)'], [32, 'Thực hành chương 6'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['Spaces around = turn an assignment into a command', 'Dấu cách quanh =']],
+  [4, ['$(command) runs a subshell, captures stdout and drops the final \\n', '$(lệnh) và shell con']], [5, ['Arithmetic is integers only, and 08 is octal', 'Số học nguyên, 08 là hệ tám']], [6, ['Only exported variables reach a child process', 'export sang tiến trình con']],
+  [7, ['Special variables the shell fills in', 'Biến đặc biệt']], [8, ['The order of bash expansions', 'Thứ tự khai triển của bash']], [9, ['No quotes: one variable becomes four arguments', 'Một biến thành bốn tham số']],
+  [10, ['Three kinds of quotes, inspected with printf "[%s]"', 'Ba loại nháy']], [11, ['"$@" keeps each argument intact', '"$@" so với $@ và "$*"']], [12, ['Arrays: "${a[@]}" is the only right way to expand', 'Mảng và "${a[@]}"']],
+  [13, ['IFS decides where to split; zsh does not split $var', 'IFS và zsh']], [14, ['Four default operators: unset is not the same as empty', 'Toán tử mặc định']], [15, ['# trims from the left, % trims from the right', '# ## % %%']],
+  [16, ['/ and //, and the &amp; of bash 5.2', '/ // và dấu &amp;']], [17, ['Length, slices, upper and lower case', 'Độ dài, cắt lát, hoa thường']], [18, ['No fork is hundreds of times faster (≈200× on the slide, 126× in the lesson); the Mac\'s bash 3.2', 'Tốc độ và bash 3.2']],
+  [19, ['Exit codes: 0 is success, any other number is a kind of failure', 'Mã thoát']], [20, ['a &amp;&amp; b || c is not if/else', 'a &amp;&amp; b || c']], [21, ['[ is a command, [[ is syntax', '[ và [[']],
+  [22, ['&gt; compares strings in [[ ]] and creates a file in [ ]', 'So chuỗi, so số']], [23, ['File tests and case', 'Phép thử file và case']], [24, ['for over globs, arrays, ranges; {1..$n} does not work', 'for và khoảng ngoặc nhọn']],
+  [25, ['Do not loop over $(ls)', 'Đừng lặp trên $(ls)']], [26, ['while IFS= read -r: keeps indentation, \\ and the last line', 'while IFS= read -r']], [27, ['A pipe runs the loop in a subshell; the Windows \\r character', 'Shell con và CRLF']],
+  [28, ['Functions: local, return is an exit code, data goes through stdout', 'Hàm']], [29, ['Common mistakes', 'Sai lầm hay gặp']], [30, ['Quick reference: Chapter 6', 'Bảng tra nhanh (1/2)']],
+  [31, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']], [32, ['Chapter 6 practice', 'Thực hành chương 6']],
 ])}
 `,
     },
@@ -68,7 +68,7 @@ ${gallery('lx-06', [
 <p class="lead">This chapter is where the shell stops being a command launcher and becomes a programming language. It is also where most people's scripts start breaking on filenames with spaces — so the goal is not just "how do I store a value", but "why does <em>this</em> exact syntax matter". Everything here is one idea: the shell rewrites your command line before running it, and you are choosing what it rewrites.</p>
 
 <h3>Assignment: no spaces</h3>
-${slide('lx-06', 3, 'Dấu cách quanh = biến phép gán thành một lệnh')}
+${slide('lx-06', 3, 'Spaces around = turn an assignment into a command')}
 <pre><code>name="Binh"              <span class="tok-comment"># correct</span>
 name = "Binh"            <span class="tok-comment"># WRONG</span>
 name= "Binh"             <span class="tok-comment"># WRONG, differently</span></code></pre>
@@ -95,7 +95,7 @@ Binh_backup.txt
 <div class="callout ok"><strong>Use <code>"\${var}"</code> — braces and double quotes — as your default.</strong> The braces prevent the boundary problem above; the quotes prevent word splitting and glob expansion (Lesson 6.2). Neither costs anything, both prevent a whole class of bug, and consistency means you never have to stop and decide.</div>
 
 <h3>Command substitution: capturing output</h3>
-${slide('lx-06', 4, '$(lệnh) chạy shell con, bắt stdout, bỏ \\n cuối')}
+${slide('lx-06', 4, '$(command) runs a subshell, captures stdout and drops the final \\n')}
 <pre><code class="language-bash">today=\$(date +%F)
 files=\$(ls | wc -l)
 branch=\$(git rev-parse --abbrev-ref HEAD)
@@ -120,7 +120,7 @@ fi</code></pre>
 <div class="callout warn"><strong>Always quote a command substitution: <code>"\$(cmd)"</code>.</strong> Unquoted, its output goes through word splitting and globbing like any other expansion. <code>rm \$(cat filelist.txt)</code> breaks the moment a filename contains a space — and <code>files=\$(ls)</code> then <code>for f in \$files</code> is the classic broken pattern that Lesson 6.5 replaces properly.</div>
 
 <h3>Arithmetic</h3>
-${slide('lx-06', 5, 'Số học chỉ số nguyên, 08 là hệ tám')}
+${slide('lx-06', 5, 'Arithmetic is integers only, and 08 is octal')}
 <pre><code>count=5
 echo \$((count + 1))
 echo \$((count * 2))
@@ -142,7 +142,7 @@ big</div>
 <div class="callout">One more sharp edge: a leading zero means <strong>octal</strong>. <code>\$((08))</code> is a syntax error ("value too great for base") because 8 is not a valid octal digit — which bites when you build a number from a zero-padded date field like <code>08</code> for August. Force base 10 with <code>\$((10#\$month))</code>.</div>
 
 <h3>Shell variables versus environment variables</h3>
-${slide('lx-06', 6, 'Chỉ biến đã export mới sang tiến trình con')}
+${slide('lx-06', 6, 'Only exported variables reach a child process')}
 <pre><code class="language-bash">myvar="local value"        <span class="tok-comment"># shell variable: this shell only</span>
 export MYVAR="exported"    <span class="tok-comment"># environment variable: inherited by children</span>
 
@@ -170,7 +170,7 @@ declare -p myvar           <span class="tok-comment"># show one variable with it
   </div>
 </div>
 <h3>The built-in variables worth knowing</h3>
-${slide('lx-06', 7, 'Biến đặc biệt shell tự điền')}
+${slide('lx-06', 7, 'Special variables the shell fills in')}
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>\$?</code></span><span class="v">Exit code of the last command. 0 = success. Lesson 6.4.</span></div>
   <div class="kv"><span class="k"><code>\$0</code></span><span class="v">The script's own name, as invoked.</span></div>
@@ -578,7 +578,7 @@ rc=2 y=[]
 <p class="lead">If you take one thing from this entire course, take this: <strong>put double quotes around every variable expansion.</strong> Not for style — because without them the shell splits the value into words and expands globs in it, and that is the single largest source of bugs in shell scripts. This lesson explains exactly what happens so the rule stops feeling arbitrary.</p>
 
 <h3>The mechanism: word splitting</h3>
-${slide('lx-06', 9, 'Không nháy: một biến thành bốn tham số')}
+${slide('lx-06', 9, 'No quotes: one variable becomes four arguments')}
 <pre><code class="language-bash">file="my report.txt"
 touch "\$file"
 ls -l \$file          <span class="tok-comment"># unquoted</span>
@@ -596,7 +596,7 @@ ls: cannot access 'report.txt': No such file or directory
 <div class="callout warn">Step 4 is the dangerous one. A variable containing <code>*</code> — from user input, a config file, an API response — expands to every file in the current directory when unquoted. <code>rm \$userinput</code> with <code>userinput="*"</code> deletes everything, and the script looks completely innocent in review.</div>
 
 <h3>The full expansion order — the one picture behind this chapter</h3>
-${slide('lx-06', 8, 'Thứ tự khai triển của bash')}
+${slide('lx-06', 8, 'The order of bash expansions')}
 <p>The four steps above are a simplification. The bash manual (bash(1), section EXPANSION) gives the real order: <em>"brace expansion; tilde expansion, parameter and variable expansion, arithmetic expansion, and command substitution (done in a left-to-right fashion); word splitting; pathname expansion; and quote removal."</em> Every surprising thing in this chapter falls out of that sentence. Here is one command line going through all of it, run for real (<code>ext=txt</code>, <code>v='x *.md'</code>, a directory holding <code>README.md</code> and <code>notes.md</code>):</p>
 <pre><code>ext=txt; v='x *.md'
 printf '[%s]\\n' {a,b}.$ext ~ $((6*7)) $v '*'</code></pre>
@@ -619,7 +619,7 @@ printf '[%s]\\n' {a,b}.$ext ~ $((6*7)) $v '*'</code></pre>
 </table>
 <p>Process substitution <code>&lt;(…)</code> happens at the same time as step 3 (Chapter 13). To see the result of all six steps for any line, turn on tracing: <code>set -x</code> printed <code>+ printf '[%s]\\n' a.txt b.txt /home/an 42 x README.md notes.md '*'</code> for the example — xtrace adds quotes back only so that you can read it. The other tool you will use all chapter is <code>printf '[%s]\\n' …</code>: it prints each argument it received on its own line inside brackets, so you can count arguments and see leading or trailing spaces.</p>
 <h3>The three kinds of quoting</h3>
-${slide('lx-06', 10, 'Ba loại nháy soi bằng printf "[%s]"')}
+${slide('lx-06', 10, 'Three kinds of quotes, inspected with printf "[%s]"')}
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>"double"</code></span><span class="v">Expands <code>\$var</code>, <code>\$(cmd)</code> and <code>\$((math))</code>; suppresses word splitting and globbing. <strong>Your default.</strong></span></div>
   <div class="kv"><span class="k"><code>'single'</code></span><span class="v">Expands <strong>nothing</strong> — every character is literal, including <code>\$</code> and <code>\\</code>. The only thing it cannot contain is another single quote. Use for awk/sed programs, regexes, and anything with a literal <code>\$</code>.</span></div>
@@ -639,7 +639,7 @@ awk -v n="\$name" '{print n, \$1}' file.txt    <span class="tok-comment"># singl
 <div class="callout ok">Adjacent quoted strings join with no separator, which is how you build a string that is partly literal and partly expanded. This is also the answer to "how do I put a single quote inside single quotes": you cannot, so you close, add <code>"'"</code>, and reopen — <code>'it'"'"'s'</code>. Ugly, and the reason to reach for a double-quoted string with an escaped <code>\$</code> instead when you can.</div>
 
 <h3>"\$@" versus "\$*" versus \$@</h3>
-${slide('lx-06', 11, '"$@" giữ nguyên từng tham số')}
+${slide('lx-06', 11, '"$@" keeps each argument intact')}
 <p>Three spellings, three different behaviours, and only one of them is usually right:</p>
 <pre><code><span class="tok-comment"># show-args.sh</span>
 for arg in "\$@"; do echo "[\$arg]"; done
@@ -657,7 +657,7 @@ exec docker run --rm -v "\$PWD:/work" myimage "\$@"</code></pre>
 <p>That line forwards every argument exactly as received, including ones with spaces and quotes. Written as <code>\$@</code> or <code>"\$*"</code> it would corrupt them, and the failure would only appear for the one user who passes a path with a space in it.</p>
 
 <h3>Arrays: the right way to hold a list</h3>
-${slide('lx-06', 12, 'Mảng: "${a[@]}" là cách mở đúng duy nhất')}
+${slide('lx-06', 12, 'Arrays: "${a[@]}" is the only right way to expand')}
 <pre><code class="language-bash">files=("report one.txt" "report two.txt" "notes.md")
 echo "\${#files[@]}"           <span class="tok-comment"># how many elements: 3</span>
 echo "\${files[0]}"            <span class="tok-comment"># first element (index from 0)</span>
@@ -681,7 +681,7 @@ mycommand "\${args[@]}"</code></pre>
 <p>The alternative — building a command in a plain string and hoping the shell re-splits it correctly — is the classic mistake this replaces. A string cannot represent "an argument containing a space"; an array can.</p>
 
 <h3>IFS: what "whitespace" actually means</h3>
-${slide('lx-06', 13, 'IFS quyết định cắt ở đâu — zsh không cắt $var')}
+${slide('lx-06', 13, 'IFS decides where to split; zsh does not split $var')}
 <pre><code class="language-bash">echo "\$IFS" | cat -A          <span class="tok-comment"># default: space, tab, newline</span>
 
 line="alice:x:1001:1001::/home/alice:/bin/bash"
@@ -1070,7 +1070,7 @@ a[1]=x a[0]=[]</div>
 <p class="lead">Bash can slice, trim, substitute and default a string entirely inside <code>\${…}</code>, with no external program and no subshell. The syntax is dense and looks like line noise the first time — but there are only six forms, they compose, and each one replaces a <code>sed</code> or <code>basename</code> call that costs a process launch.</p>
 
 <h3>Defaults, and the one that fails loudly</h3>
-${slide('lx-06', 14, 'Bốn toán tử mặc định: chưa đặt khác rỗng')}
+${slide('lx-06', 14, 'Four default operators: unset is not the same as empty')}
 <pre><code class="language-bash">name=""
 unset colour
 
@@ -1116,7 +1116,7 @@ port="\${PORT:-\${DEFAULT_PORT:-3000}}"</code></pre>
   <div class="lz-layer"><span class="lz-lname">Indirect</span><span class="lz-lnote"><code>\${!name}</code> read by variable name · <code>\${!prefix@}</code> list matching names</span></div>
 </div>
 <h3>Trimming: # from the left, % from the right</h3>
-${slide('lx-06', 15, '# xén từ trái, % xén từ phải')}
+${slide('lx-06', 15, '# trims from the left, % trims from the right')}
 <p>Two operators remove a matching pattern from one end. The mnemonic is the keyboard: <code>#</code> is left of <code>%</code> on a US layout, and it trims from the left.</p>
 <pre><code class="language-bash">path="/srv/app/config/db.yml"
 
@@ -1154,7 +1154,7 @@ feature/login</div>
 <div class="callout">The patterns here are <strong>globs, not regexes</strong> (Lesson 2.2): <code>*</code>, <code>?</code> and <code>[…]</code> work; <code>+</code>, <code>|</code> and <code>\\d</code> do not. That is why <code>\${path##*/}</code> means "remove everything up to and including the last slash" — the greedy <code>*</code> eats as much as it can while still leaving a <code>/</code> to match.</div>
 
 <h3>Substitution</h3>
-${slide('lx-06', 16, '/ và //, và dấu &amp; của bash 5.2')}
+${slide('lx-06', 16, '/ and //, and the &amp; of bash 5.2')}
 <pre><code class="language-bash">s="hello world world"
 
 echo "\${s/world/there}"      <span class="tok-comment"># FIRST occurrence</span>
@@ -1174,7 +1174,7 @@ echo "myapp:\${tag}"</code></pre>
 <div class="out">myapp:feature-user-login</div>
 
 <h3>Length, slicing, and case</h3>
-${slide('lx-06', 17, 'Độ dài, cắt lát, hoa thường')}
+${slide('lx-06', 17, 'Length, slices, upper and lower case')}
 <pre><code class="language-bash">s="deployment"
 echo "\${#s}"              <span class="tok-comment"># length: 10</span>
 echo "\${s:0:6}"           <span class="tok-comment"># from index 0, 6 chars</span>
@@ -1194,7 +1194,7 @@ Deployment</div>
 <div class="callout warn">The space in <code>\${s: -4}</code> is required. Without it, <code>\${s:-4}</code> is the <em>default-value</em> operator from the top of this lesson and means "use 4 if <code>s</code> is empty" — a completely different result that will not error. Two syntaxes, one character apart, and only a space distinguishes them.</div>
 
 <h3>Replacing external commands</h3>
-${slide('lx-06', 18, 'Không fork thì nhanh gấp hàng trăm lần (slide đo ≈200×, thân bài 126×); bash 3.2 của Mac')}
+${slide('lx-06', 18, 'No fork is hundreds of times faster (≈200× on the slide, 126× in the lesson); the Mac\'s bash 3.2')}
 <pre><code class="language-bash">path="/srv/app/config/db.yml"
 
 <span class="tok-comment"># Each of these launches a process — ~1-3 ms and a fork</span>
@@ -1684,7 +1684,7 @@ DEPLOY DEPLOY</div>
 <p class="lead">Every command returns a number when it finishes. The shell's entire notion of "did that work" is built on it, and so are <code>&amp;&amp;</code>, <code>||</code>, <code>if</code> and <code>while</code>. Once you see that <code>if</code> does not test a boolean but simply runs a command and looks at its exit code, the syntax stops being arbitrary.</p>
 
 <h3>Zero is success</h3>
-${slide('lx-06', 19, 'Mã thoát: 0 là thành công, số khác là kiểu hỏng')}
+${slide('lx-06', 19, 'Exit codes: 0 is success, any other number is a kind of failure')}
 <pre><code class="language-bash">ls /etc &gt;/dev/null; echo \$?
 ls /nonexistent 2&gt;/dev/null; echo \$?
 grep -q root /etc/passwd; echo \$?
@@ -1708,7 +1708,7 @@ exit 2        <span class="tok-comment"># bad usage — conventional for "you ca
 <div class="callout warn"><code>\$?</code> holds the exit code of the <strong>immediately preceding</strong> command, and it is overwritten by everything — including <code>echo</code>. <code>cmd; echo "done"; if [ \$? -ne 0 ]</code> tests the exit code of <code>echo</code>, which always succeeds. Capture it at once (<code>rc=\$?</code>) or, better, test the command directly with <code>if</code>.</div>
 
 <h3>&amp;&amp; and ||: conditionals without if</h3>
-${slide('lx-06', 20, 'a &amp;&amp; b || c không phải if/else')}
+${slide('lx-06', 20, 'a &amp;&amp; b || c is not if/else')}
 <pre><code class="language-bash">mkdir -p build &amp;&amp; cd build           <span class="tok-comment"># cd only if mkdir succeeded</span>
 grep -q ERROR log || echo "clean"    <span class="tok-comment"># echo only if grep FAILED</span>
 command -v jq &gt;/dev/null || { echo "jq required" &gt;&amp;2; exit 1; }
@@ -1739,7 +1739,7 @@ fi</code></pre>
   <div class="lz-step"><span class="lz-k">4 · [ and [[ are just commands</span><span class="lz-t">[ "\$a" = "\$b" ] exits 0 or 1</span><span class="lz-d">/usr/bin/[ is a real file. That is why every token needs a space around it — they are arguments.</span></div>
 </div>
 <h3>[ ] versus [[ ]]</h3>
-${slide('lx-06', 21, '[ là một lệnh, [[ là cú pháp')}
+${slide('lx-06', 21, '[ is a command, [[ is syntax')}
 <pre><code><span class="tok-comment"># [ ] — POSIX, works in sh, is a real command</span>
 if [ "\$name" = "Binh" ]; then echo yes; fi
 
@@ -1755,7 +1755,7 @@ if [[ -f \$f &amp;&amp; -r \$f ]]; then echo "readable"; fi    <span class="tok-
 <div class="callout ok"><strong>Use <code>[[ ]]</code> in anything with a bash shebang.</strong> Inside it, an empty variable cannot break the syntax — <code>[ \$x = y ]</code> with <code>x</code> empty becomes <code>[ = y ]</code> and errors, while <code>[[ \$x == y ]]</code> is simply false. That one difference removes a classic source of scripts that work in testing and fail on real data.</div>
 
 <h3>String versus numeric comparison</h3>
-${slide('lx-06', 22, '&gt; trong [[ ]] so chuỗi, trong [ ] tạo file')}
+${slide('lx-06', 22, '&gt; compares strings in [[ ]] and creates a file in [ ]')}
 <pre><code><span class="tok-comment"># Strings</span>
 [[ \$a == \$b ]]      [[ \$a != \$b ]]
 [[ -z \$a ]]          <span class="tok-comment"># zero length (empty)</span>
@@ -1773,7 +1773,7 @@ $ (( a &gt; b )) &amp;&amp; echo "10 &gt; 9"
 <div class="callout warn">This is the classic silent bug. With <code>&gt;</code> inside <code>[[ ]]</code> you get a <strong>string</strong> comparison, so <code>"10"</code> sorts before <code>"9"</code> — exactly the <code>sort</code> problem from Lesson 3.4, in a new place. Use <code>-gt</code> or, better, <code>(( ))</code> for anything numeric. And inside <code>[ ]</code>, a bare <code>&gt;</code> is worse still: it is a <em>redirection</em>, so <code>[ \$a &gt; \$b ]</code> silently creates a file named after <code>\$b</code>.</div>
 
 <h3>File tests</h3>
-${slide('lx-06', 23, 'Phép thử file và case')}
+${slide('lx-06', 23, 'File tests and case')}
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>-e</code> · <code>-f</code> · <code>-d</code></span><span class="v">Exists (anything) · is a regular file · is a directory.</span></div>
   <div class="kv"><span class="k"><code>-r</code> · <code>-w</code> · <code>-x</code></span><span class="v">Readable · writable · executable <strong>by the current user</strong> — which is exactly the Chapter 4 question, answered correctly.</span></div>
@@ -2252,7 +2252,7 @@ a*
 <p class="lead">Loops are where all of this chapter's quoting rules get exercised, and where the classic shell bugs live. There is one correct way to loop over files, one correct way to loop over lines, and both look slightly odd until you know what they are defending against.</p>
 
 <h3>for: over a list</h3>
-${slide('lx-06', 24, 'for qua glob, mảng, khoảng — {1..$n} không chạy')}
+${slide('lx-06', 24, 'for over globs, arrays, ranges; {1..$n} does not work')}
 <pre><code class="language-bash"><span class="tok-comment"># Over a glob — the shell expands it into words for you (Lesson 2.2)</span>
 for f in *.log; do
   [[ -e \$f ]] || continue          <span class="tok-comment"># guard: unmatched glob passes through literally</span>
@@ -2278,7 +2278,7 @@ processing db.log
 <div class="callout warn">Brace ranges are expanded before variables, so <code>for i in {1..\$n}</code> does <strong>not</strong> work — it produces the literal string <code>{1..5}</code>. Use the C-style form <code>for ((i=1; i&lt;=n; i++))</code> when the bound is a variable, or <code>seq</code>. This trips people up because the fixed-number version works perfectly.</div>
 
 <h3>The one rule: do not parse ls</h3>
-${slide('lx-06', 25, 'Đừng lặp trên $(ls)')}
+${slide('lx-06', 25, 'Do not loop over $(ls)')}
 <pre><code class="language-bash"><span class="tok-comment"># WRONG — breaks on any filename with a space or a glob character</span>
 for f in \$(ls *.txt); do rm "\$f"; done
 
@@ -2300,7 +2300,7 @@ done</code></pre>
   <div class="lz-layer"><span class="lz-lname">Never</span><span class="lz-lnote"><code>for f in \$(ls)</code> — word splitting turns one filename into several and expands any glob characters in it.</span></div>
 </div>
 <h3>while read: over lines</h3>
-${slide('lx-06', 26, 'while IFS= read -r: giữ thụt lề, \\ và dòng cuối')}
+${slide('lx-06', 26, 'while IFS= read -r: keeps indentation, \\ and the last line')}
 <pre><code class="language-bash">while IFS= read -r line; do
   echo "[\$line]"
 done &lt; input.txt</code></pre>
@@ -2326,7 +2326,7 @@ An &lt;an@example.com&gt; is editor
 <div class="callout ok">That <code>&lt; &lt;(command)</code> is process substitution (Lesson 3.2), and it is the fix for the subshell trap: <code>cmd | while read …</code> runs the loop in a child, so <code>count</code> is lost. Reading from <code>&lt;(cmd)</code> keeps the loop in the current shell. Two extra characters, and the variable survives.</div>
 
 <h3>Three ways a line-reading loop silently loses data</h3>
-${slide('lx-06', 27, 'Ống dẫn chạy vòng lặp trong shell con; ký tự \\r của Windows')}
+${slide('lx-06', 27, 'A pipe runs the loop in a subshell; the Windows \\r character')}
 <p>All three were reproduced in the Ubuntu container; each one prints no error.</p>
 <pre><code class="language-bash"><span class="tok-comment"># 1 · a pipe runs the loop in a subshell — the counter dies with it</span>
 count=0; printf 'ERROR a\\nok\\nERROR b\\n' | while IFS= read -r l; do [[ $l == ERROR* ]] &amp;&amp; ((count++)); done; echo "pipe: $count"
@@ -2379,7 +2379,7 @@ done &gt; summary.txt</code></pre>
 <p>Putting the redirection after <code>done</code> opens the file once for the entire loop. Writing <code>&gt;&gt; summary.txt</code> inside the body instead reopens it on every iteration — correct, but measurably slower and easy to get wrong by using <code>&gt;</code> and truncating each time.</p>
 
 <h3>Functions</h3>
-${slide('lx-06', 28, 'Hàm: local, return là mã thoát, dữ liệu qua stdout')}
+${slide('lx-06', 28, 'Functions: local, return is an exit code, data goes through stdout')}
 <pre><code class="language-bash">log() {
   echo "[\$(date +%T)] \$*" &gt;&amp;2      <span class="tok-comment"># diagnostics go to stderr</span>
 }
@@ -2857,7 +2857,7 @@ zsh:1: no matches found: *.csv</div>
 <li>I can write a <code>while IFS= read -r</code> loop that keeps its variables and survives Windows line endings.</li>
 <li>I know which of these features the Mac's <code>/bin/bash</code> 3.2 and zsh do differently.</li>
 </ul>
-${slide('lx-06', 30, 'Bảng tra nhanh Chương 6')}
+${slide('lx-06', 30, 'Quick reference: Chapter 6')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 6 · Kiểm tra</span>

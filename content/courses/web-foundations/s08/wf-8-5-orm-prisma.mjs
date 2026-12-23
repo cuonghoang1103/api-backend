@@ -142,16 +142,16 @@ ${ra(buoc(5, 6))}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">ORM</span><span class="v">ánh xạ đối tượng–quan hệ — dòng ↔ object.</span></div>
-  <div class="kv"><span class="k">model</span><span class="v">mô hình — một bảng trong lược đồ Prisma.</span></div>
+  <div class="kv"><span class="k">ORM</span><span class="v">ánh xạ đối tượng–quan hệ — row ↔ object.</span></div>
+  <div class="kv"><span class="k">model</span><span class="v">mô hình — one table in the Prisma schema.</span></div>
   <div class="kv"><span class="k">relation field</span><span class="v">trường quan hệ — posts Post[], author User?.</span></div>
-  <div class="kv"><span class="k">generated client</span><span class="v">client được sinh — có kiểu theo lược đồ.</span></div>
-  <div class="kv"><span class="k">include / select</span><span class="v">kèm quan hệ / chọn trường.</span></div>
-  <div class="kv"><span class="k">db push vs migrate</span><span class="v">đẩy thẳng lược đồ / tạo tệp migration để review.</span></div>
-  <div class="kv"><span class="k">P2002 / P2025</span><span class="v">vi phạm unique / không tìm thấy bản ghi.</span></div>
-  <div class="kv"><span class="k">$transaction</span><span class="v">gom nhiều thao tác thành một giao dịch.</span></div>
-  <div class="kv"><span class="k">$queryRaw vs $queryRawUnsafe</span><span class="v">SQL thô có tham số / SQL thô ghép chuỗi.</span></div>
-  <div class="kv"><span class="k">over-fetching</span><span class="v">lấy thừa — trả về cột không cần (vd hash mật khẩu).</span></div>
+  <div class="kv"><span class="k">generated client</span><span class="v">client được sinh — typed from the schema.</span></div>
+  <div class="kv"><span class="k">include / select</span><span class="v">kèm quan hệ / chọn trường — bring relations along / choose fields.</span></div>
+  <div class="kv"><span class="k">db push vs migrate</span><span class="v">Pushes the schema directly / creates a migration file to review.</span></div>
+  <div class="kv"><span class="k">P2002 / P2025</span><span class="v">vi phạm unique / không tìm thấy bản ghi — unique violation / record not found.</span></div>
+  <div class="kv"><span class="k">$transaction</span><span class="v">gom nhiều thao tác thành một giao dịch — groups several operations into one transaction.</span></div>
+  <div class="kv"><span class="k">$queryRaw vs $queryRawUnsafe</span><span class="v">SQL thô có tham số / SQL thô ghép chuỗi — raw SQL with parameters / raw SQL built from strings.</span></div>
+  <div class="kv"><span class="k">over-fetching</span><span class="v">lấy thừa — returns columns nobody needs (e.g. the password hash).</span></div>
 </div>
 
 <h3>📌 Summary</h3>

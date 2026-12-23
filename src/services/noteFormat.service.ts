@@ -28,6 +28,7 @@
  * Thống kê trong khối Tóm tắt (số mục, số khối code…) do MÃ đếm, không để
  * model tự đếm — model đếm sai mà nói rất tự tin.
  */
+import { boCuoi } from '../utils/chuTuyenTinh.js';
 import { Lexer, type Token, type Tokens } from 'marked';
 import { AppError, BadRequestError } from '../middleware/errorHandler.js';
 import { llmComplete, checkTokenQuota, isAiAvailable } from './interview/llm/index.js';
@@ -125,9 +126,10 @@ function laKhoiDonGian(n: PmNode): boolean {
 
 function boc(text: string, trai: string, phai = trai): string {
   // Markdown không nhận `** chữ**` — dời khoảng trắng hai đầu ra ngoài dấu.
-  const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(text)!;
-  if (!m[2]) return text;
-  return `${m[1]}${trai}${m[2]}${phai}${m[3]}`;
+  const giua = text.trim();
+  if (!giua) return text;
+  const i = text.length - text.trimStart().length;
+  return `${text.slice(0, i)}${trai}${giua}${phai}${text.slice(i + giua.length)}`;
 }
 
 export function docToMarkdown(doc: PmNode): BanDi {
@@ -371,7 +373,7 @@ function khoiVe(tokens: Token[], ctx: NguCanhVe): PmNode[] {
       }
       case 'code': {
         const c = t as Tokens.Code;
-        const text = c.text.replace(/\n+$/, '');
+        const text = boCuoi(c.text, '\n');
         // Mã giữ chỗ lọt vào trong khối code thì đó vẫn là khối gốc — đưa nó ra ngoài.
         const chiMa = /^\s*(⟦K\d+⟧\s*)+$/.test(text);
         if (chiMa) { out.push(...tachDoan(chuVoiMaGiuCho(text, [], ctx), (x) => ({ type: 'paragraph', content: x }), ctx)); break; }

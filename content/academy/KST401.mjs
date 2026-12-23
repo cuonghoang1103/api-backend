@@ -123,7 +123,7 @@ const c1 = doc('kst401-1-1-skills-criteria', '1.1 — Reading skills & translati
 <li><strong>꼼꼼히 읽기 (kkomkkomhi ilgi — close reading)</strong> — read every sentence carefully; required before translating, since a mistranslation often starts with a misread detail.</li>
 </ul>
 <p>When a word is unknown, infer its meaning from <strong>context (문맥, munmaek)</strong> — surrounding words, Sino-Korean roots, or sentence structure — before reaching for a dictionary.</p>
-<h3>Translation criteria: tín - đạt - nhã</h3>
+<h3>Translation criteria: faithfulness - fluency - elegance (tín - đạt - nhã)</h3>
 <p>Korean-Vietnamese translation is commonly judged by three classic criteria (also used across East Asian translation studies):</p>
 <ul>
 <li><strong>Tín / 충실성 (chungsilseong — faithfulness)</strong> — the translation must carry the source's exact meaning, omitting and adding nothing.</li>
@@ -171,7 +171,7 @@ Dịch tự nhiên (tín + đạt + nhã):
 const c1q = quiz('kst401-quiz-1', 'Quiz 1 — Kỹ năng đọc & tiêu chí dịch|||Quiz 1 — Kỹ năng đọc & tiêu chí dịch', [
   { id: 'q1', question: 'Cách đọc dùng để tìm một chi tiết cụ thể (ngày, số liệu) mà không cần đọc hết văn bản gọi là?', options: ['훑어읽기 (đọc lướt)', '찾아읽기 (đọc quét)', '꼼꼼히 읽기 (đọc kỹ)', '문맥 추론 (suy luận ngữ cảnh)'], correctIndex: 1, explanation: '찾아읽기 (chaja-ilgi) là đọc quét/tìm kiếm thông tin cụ thể, khác với đọc lướt lấy ý chung.' },
   { id: 'q2', question: 'Trong ba tiêu chí tín-đạt-nhã, tiêu chí nào yêu cầu câu tiếng Việt đọc lên tự nhiên, không như bản sao ngữ pháp tiếng Hàn?', options: ['Tín', 'Đạt', 'Nhã', 'Tương đương hình thức'], correctIndex: 1, explanation: 'Đạt (자연스러움) là tiêu chí về sự trôi chảy, tự nhiên của bản dịch.' },
-  { id: 'q3', question: 'Bản dịch "Ngày mai là trên phạm vi toàn quốc mưa sẽ đến" (dịch từng chữ) mắc lỗi gì so với bản dịch tự nhiên "Ngày mai, trời sẽ có mưa trên cả nước"?', options: ['Sai nghĩa gốc (mất tín)', 'Trật tự &amp; cách diễn đạt không tự nhiên (mất đạt)', 'Sai văn phong trang trọng (mất nhã)', 'Không liên quan gì đến bản gốc'], correctIndex: 1, explanation: 'Nghĩa vẫn đúng (còn tín) nhưng trật tự từ rập khuôn theo tiếng Hàn khiến câu tiếng Việt không tự nhiên — mất tiêu chí đạt.' },
+  { id: 'q3', question: 'Bản dịch "Ngày mai là trên phạm vi toàn quốc mưa sẽ đến" (dịch từng chữ) mắc lỗi gì so với bản dịch tự nhiên "Ngày mai, trời sẽ có mưa trên cả nước"?', options: ['Sai nghĩa gốc (mất tín)', 'Trật tự & cách diễn đạt không tự nhiên (mất đạt)', 'Sai văn phong trang trọng (mất nhã)', 'Không liên quan gì đến bản gốc'], correctIndex: 1, explanation: 'Nghĩa vẫn đúng (còn tín) nhưng trật tự từ rập khuôn theo tiếng Hàn khiến câu tiếng Việt không tự nhiên — mất tiêu chí đạt.' },
 ]);
 
 const c2 = doc('kst401-2-1-structure', '2.1 — Structural differences & reordering|||2.1 — Khác biệt cấu trúc & điều chỉnh trật tự',
@@ -605,15 +605,15 @@ export default {
     requirements: 'Đã hoàn thành các môn tiếng Hàn trình độ trung-cao cấp (tương đương TOPIK 4 trở lên), đọc thông thạo Hangeul.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình trích dẫn, tài liệu chính thức, YouTube, lộ trình tự học.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'TOPIK 5-6, 8 chương, cách trình bày Hangeul + romaja + dịch.', lessons: [intro] },
-    { title: 'Chương 1 — Kỹ năng đọc & tiêu chí dịch|||Chapter 1 — Reading skills & criteria', description: 'Đọc lướt/quét/kỹ, tín-đạt-nhã.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Khác biệt cấu trúc & trật tự|||Chapter 2 — Structure & reordering', description: 'SOV/SVO, định ngữ, bị động, kính ngữ.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Từ Hán-Hàn & Hán-Việt|||Chapter 3 — Sino-Korean & Sino-Vietnamese', description: 'Từ tương ứng & bẫy "bạn giả".', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Văn bản đời sống & thông tin|||Chapter 4 — Everyday & informational texts', description: 'Thông báo, quảng cáo.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Văn bản báo chí & tin tức|||Chapter 5 — News & journalistic texts', description: 'Tiêu đề, tường thuật, số liệu.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Kinh tế - thương mại - hành chính|||Chapter 6 — Economic, business & admin texts', description: 'Hợp đồng, công văn, thuật ngữ.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Văn học & thành ngữ tục ngữ|||Chapter 7 — Literature & idioms/proverbs', description: 'Nhịp điệu, hình ảnh, 속담.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Ôn tập: đoạn dài & lỗi thường gặp|||Chapter 8 — Review: long passages & errors', description: 'Thực hành tổng hợp, 5 lỗi thường gặp.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình trích dẫn, tài liệu chính thức, YouTube, lộ trình tự học.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'TOPIK 5-6, 8 chương, cách trình bày Hangeul + romaja + dịch.', lessons: [intro] },
+    { title: 'Chapter 1 — Reading skills & criteria|||Chương 1 — Kỹ năng đọc & tiêu chí dịch', description: 'Đọc lướt/quét/kỹ, tín-đạt-nhã.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Structure & reordering|||Chương 2 — Khác biệt cấu trúc & trật tự', description: 'SOV/SVO, định ngữ, bị động, kính ngữ.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Sino-Korean & Sino-Vietnamese|||Chương 3 — Từ Hán-Hàn & Hán-Việt', description: 'Từ tương ứng & bẫy "bạn giả".', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Everyday & informational texts|||Chương 4 — Văn bản đời sống & thông tin', description: 'Thông báo, quảng cáo.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — News & journalistic texts|||Chương 5 — Văn bản báo chí & tin tức', description: 'Tiêu đề, tường thuật, số liệu.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Economic, business & admin texts|||Chương 6 — Kinh tế - thương mại - hành chính', description: 'Hợp đồng, công văn, thuật ngữ.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Literature & idioms/proverbs|||Chương 7 — Văn học & thành ngữ tục ngữ', description: 'Nhịp điệu, hình ảnh, 속담.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Review: long passages & errors|||Chương 8 — Ôn tập: đoạn dài & lỗi thường gặp', description: 'Thực hành tổng hợp, 5 lỗi thường gặp.', lessons: [c8, c8q] },
   ],
 };

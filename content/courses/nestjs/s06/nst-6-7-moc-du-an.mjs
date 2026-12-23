@@ -6,14 +6,14 @@
  * Vitest 21/21 xanh (globalSetup migrate deploy, setupFiles TRUNCATE + 2 phòng, fileParallelism false); bẫy thật: rm -rf dist mà để
  * tsconfig.build.tsbuildinfo ⇒ tsc không phát tệp, "Cannot find module dist/main.js"; xem.sh: booking sống qua lần khởi động lại.
  */
-import { lienKet } from '../_chung.mjs';
+import { lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-5-6-moc-du-an', title: 'NestJS 5.6 — Mốc dự án 5', sub: 'Điểm xuất phát của mốc này: cấu hình có schema, log JSON.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: 'NestJS 0.2 — Dự án xuyên suốt', sub: 'Đề tài, 11 mốc và thang điểm 100.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'api-design', bai: 'api-4-1-thay-doi', title: 'API Design 4.1 — Thay đổi phá vỡ và không phá vỡ', sub: 'start/end đổi từ "+07:00" sang "Z" là loại thay đổi nào?', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-5-6-moc-du-an', title: 'NestJS 5.6 — Project milestone 5: config, logs and structure of your project|||NestJS 5.6 — Mốc dự án 5', sub: 'Where this milestone starts: schema-checked configuration, JSON logs.|||Điểm xuất phát của mốc này: cấu hình có schema, log JSON.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: 'NestJS 0.2 — The course project: pick a topic, and the lab-booking capstone|||NestJS 0.2 — Dự án xuyên suốt', sub: 'The topic, the 11 milestones and the 100-point scale.|||Đề tài, 11 mốc và thang điểm 100.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-4-1-thay-doi', title: 'API Design 4.1 — Breaking vs non-breaking changes: one old client, five changes, measured|||API Design 4.1 — Thay đổi phá vỡ và không phá vỡ', sub: 'start/end change from "+07:00" to "Z": what kind of change is that?|||start/end đổi từ "+07:00" sang "Z" là loại thay đổi nào?', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 const MA_SCHEMA = "// schema.prisma — lab-booking mốc 6\ngenerator client {\n  provider     = \"prisma-client\"\n  output       = \"../src/generated/prisma\"\n  moduleFormat = \"esm\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n\nmodel Room {\n  id       Int       @id @default(autoincrement())\n  code     String    @unique @db.VarChar(6)\n  building String    @db.VarChar(10)\n  capacity Int\n  bookings Booking[]\n\n  @@map(\"rooms\")\n}\n\nmodel Booking {\n  id        Int      @id @default(autoincrement())\n  roomId    Int      @map(\"room_id\")\n  room      Room     @relation(fields: [roomId], references: [id], onDelete: Restrict)\n  studentId String   @map(\"student_id\") @db.VarChar(20)\n  start     DateTime @db.Timestamptz(0)\n  end       DateTime @db.Timestamptz(0)\n  attendees Int\n  note      String?  @db.VarChar(200)\n  status    String   @default(\"PENDING\") @db.VarChar(10)\n  createdBy String   @map(\"created_by\") @db.VarChar(40)\n  version   Int      @default(1)\n  createdAt DateTime @default(now()) @map(\"created_at\") @db.Timestamptz(3)\n\n  @@index([roomId, start])\n  @@map(\"bookings\")\n}";
 const MA_MIG = "-- Viết tay (Prisma Schema không diễn tả được EXCLUDE / CHECK): luật \"không đặt trùng\" do PostgreSQL giữ\nCREATE EXTENSION IF NOT EXISTS btree_gist;\n\nALTER TABLE \"bookings\" ADD CONSTRAINT \"bookings_khong_trung\"\n  EXCLUDE USING gist (room_id WITH =, tstzrange(\"start\", \"end\", '[)') WITH &&)\n  WHERE (status <> 'REJECTED');\n\nALTER TABLE \"bookings\" ADD CONSTRAINT \"bookings_start_truoc_end\" CHECK (\"start\" < \"end\");\nALTER TABLE \"bookings\" ADD CONSTRAINT \"bookings_attendees_duong\" CHECK (attendees > 0);";
@@ -93,7 +93,7 @@ export default {
 <tr><td>Re-runnable seed; README explains migrate, seed and test commands</td><td>1</td></tr>
 </tbody>
 </table>
-${THE}
+${ve(THE, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -151,7 +151,7 @@ ${THE}
 <tr><td>Seed chạy lại được; README ghi lệnh migrate, seed và test</td><td>1</td></tr>
 </tbody>
 </table>
-${THE}
+${ve(THE, 'vi')}
 </div>
 `,
 };

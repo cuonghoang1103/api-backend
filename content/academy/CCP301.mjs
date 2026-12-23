@@ -20,10 +20,10 @@ const taiLieu = doc('ccp301-0-0-tai-lieu', '📚 Course materials & references||
 <p>Official giáo trình &amp; lecture slides for CCP301 are on <a href="https://flm.fpt.edu.vn" target="_blank" rel="noopener">FLM (flm.fpt.edu.vn)</a> — sign in with your FPTU account.</p>
 <h3>⚖️ Primary Vietnamese law (must-read)</h3>
 <ul>
-<li><strong>Luật Cạnh tranh 2018</strong> (Law on Competition No. 23/2018/QH14, in force 01/07/2019).</li>
-<li><strong>Luật Bảo vệ quyền lợi người tiêu dùng 2023</strong> (Law No. 19/2023/QH15, in force 01/07/2024).</li>
-<li><strong>Luật Quảng cáo 2012</strong> (Law on Advertising No. 16/2012/QH13) &amp; guiding decrees.</li>
-<li><strong>Nghị định 13/2023/NĐ-CP</strong> — bảo vệ dữ liệu cá nhân (personal data protection).</li>
+<li><strong>Competition Law 2018</strong> (Law on Competition No. 23/2018/QH14, in force 01/07/2019).</li>
+<li><strong>Law on Protection of Consumer Rights 2023</strong> (Law No. 19/2023/QH15, in force 01/07/2024).</li>
+<li><strong>Law on Advertising 2012</strong> (Law on Advertising No. 16/2012/QH13) &amp; guiding decrees.</li>
+<li><strong>Decree 13/2023/NĐ-CP</strong> — personal data protection.</li>
 </ul>
 <h3>🏛️ Regulators &amp; guidance</h3>
 <ul>
@@ -101,8 +101,8 @@ const c1 = doc('ccp301-1-1-foundations', '1.1 — Foundations & regulators|||1.1
 <p>A market economy works only when competition is <strong>fair</strong> and buyers can <strong>trust</strong> what they're told. Without rules, powerful firms fix prices or crush rivals, and sellers mislead buyers. Two bodies of law answer this: <strong>competition law</strong> (protects the competitive process) and <strong>consumer-protection law</strong> (protects the weaker buyer).</p>
 <h3>Vietnam's two pillars</h3>
 <ul>
-<li><strong>Luật Cạnh tranh 2018</strong> — replaced the 2004 law; covers anti-competitive agreements, abuse of dominance/monopoly, economic concentration (M&amp;A control) and unfair competition. Applies even to firms abroad whose conduct harms competition in Vietnam.</li>
-<li><strong>Luật Bảo vệ quyền lợi người tiêu dùng 2023</strong> — replaced the 2010 law; strengthens rights, seller duties, product recall, standard-form contracts and digital transactions.</li>
+<li><strong>Competition Law 2018</strong> — replaced the 2004 law; covers anti-competitive agreements, abuse of dominance/monopoly, economic concentration (M&amp;A control) and unfair competition. Applies even to firms abroad whose conduct harms competition in Vietnam.</li>
+<li><strong>Law on Protection of Consumer Rights 2023</strong> — replaced the 2010 law; strengthens rights, seller duties, product recall, standard-form contracts and digital transactions.</li>
 </ul>
 <h3>Who enforces it</h3>
 <p>The <strong>Uỷ ban Cạnh tranh Quốc gia (National Competition Commission)</strong>, under the Ministry of Industry and Trade, investigates competition cases and consumer complaints. It merged the roles of the former VCCA and Competition Council.</p>
@@ -122,9 +122,9 @@ const c1 = doc('ccp301-1-1-foundations', '1.1 — Foundations & regulators|||1.1
   ]]);
 
 const c1q = quiz('ccp301-quiz-1', 'Quiz 1 — Foundations|||Quiz 1 — Nền tảng', [
-  { id: 'q1', question: 'Cơ quan nào thực thi luật cạnh tranh và xử lý vụ việc tại Việt Nam?|||Which body enforces competition law in Vietnam?', options: ['Toà án nhân dân tối cao|||Supreme court', 'Uỷ ban Cạnh tranh Quốc gia (Bộ Công Thương)|||National Competition Commission', 'Ngân hàng Nhà nước|||Central bank', 'Bộ Tư pháp|||Ministry of Justice'], correctIndex: 1, explanation: 'Uỷ ban Cạnh tranh Quốc gia thuộc Bộ Công Thương, hợp nhất VCCA và Hội đồng Cạnh tranh.' },
-  { id: 'q2', question: 'Luật Cạnh tranh hiện hành của Việt Nam là năm nào?|||Vietnam\'s current Law on Competition is from?', options: ['2004', '2010', '2018', '2023'], correctIndex: 2, explanation: 'Luật Cạnh tranh 2018 (hiệu lực 01/07/2019) thay cho Luật 2004.' },
-  { id: 'q3', question: 'Hai nhánh luật của môn học bảo vệ điều gì?|||The two axes protect what?', options: ['Quá trình cạnh tranh và người mua yếu thế|||The competitive process and the weaker buyer', 'Chỉ lợi nhuận doanh nghiệp|||Only business profit', 'Chỉ ngân sách nhà nước|||Only state budget', 'Chỉ nhà quảng cáo|||Only advertisers'], correctIndex: 0, explanation: 'Luật cạnh tranh bảo vệ quá trình cạnh tranh; luật bảo vệ NTD bảo vệ người mua.' },
+  { id: 'q1', question: 'Which body enforces competition law in Vietnam?|||Cơ quan nào thực thi luật cạnh tranh và xử lý vụ việc tại Việt Nam?', options: ['Supreme court|||Toà án nhân dân tối cao', 'National Competition Commission|||Uỷ ban Cạnh tranh Quốc gia (Bộ Công Thương)', 'Central bank|||Ngân hàng Nhà nước', 'Ministry of Justice|||Bộ Tư pháp'], correctIndex: 1, explanation: 'Uỷ ban Cạnh tranh Quốc gia thuộc Bộ Công Thương, hợp nhất VCCA và Hội đồng Cạnh tranh.' },
+  { id: 'q2', question: 'Vietnam\'s current Law on Competition is from?|||Luật Cạnh tranh hiện hành của Việt Nam là năm nào?', options: ['2004', '2010', '2018', '2023'], correctIndex: 2, explanation: 'Luật Cạnh tranh 2018 (hiệu lực 01/07/2019) thay cho Luật 2004.' },
+  { id: 'q3', question: 'The two axes protect what?|||Hai nhánh luật của môn học bảo vệ điều gì?', options: ['The competitive process and the weaker buyer|||Quá trình cạnh tranh và người mua yếu thế', 'Only business profit|||Chỉ lợi nhuận doanh nghiệp', 'Only state budget|||Chỉ ngân sách nhà nước', 'Only advertisers|||Chỉ nhà quảng cáo'], correctIndex: 0, explanation: 'Luật cạnh tranh bảo vệ quá trình cạnh tranh; luật bảo vệ NTD bảo vệ người mua.' },
 ]);
 
 const c2 = doc('ccp301-2-1-restrictive', '2.1 — Anti-competitive practices|||2.1 — Hành vi hạn chế cạnh tranh',
@@ -132,12 +132,12 @@ const c2 = doc('ccp301-2-1-restrictive', '2.1 — Anti-competitive practices|||2
   [[
     `<span class="eyebrow">CCP301 · Chapter 2 · Lesson 2.1</span>
 <h2>Anti-competitive practices</h2>
-<p>Luật Cạnh tranh 2018 targets three ways firms can damage the market itself:</p>
-<h3>1. Anti-competitive agreements (Điều 11–12)</h3>
+<p>Competition Law 2018 targets three ways firms can damage the market itself:</p>
+<h3>1. Anti-competitive agreements (Articles 11–12)</h3>
 <p>Rivals secretly <strong>agree</strong> instead of competing — fixing prices, sharing markets, limiting output, or rigging bids (a <strong>cartel</strong>). The hard-core ones (price fixing, bid rigging, market allocation) are prohibited outright.</p>
-<h3>2. Abuse of dominance / monopoly (Điều 24–27)</h3>
+<h3>2. Abuse of dominance / monopoly (Articles 24–27)</h3>
 <p>A firm is presumed <strong>dominant</strong> at roughly <strong>30%+ market share</strong> (or with real market power). Being dominant is legal — <em>abusing</em> it is not: predatory below-cost pricing, imposing unfair terms, or refusing to deal to exclude rivals.</p>
-<h3>3. Economic concentration (Điều 28–36)</h3>
+<h3>3. Economic concentration (Articles 28–36)</h3>
 <p>Mergers, acquisitions and joint ventures that would <strong>significantly restrict competition</strong> must be notified and can be blocked or conditioned.</p>
 <pre><code>Rule of thumb:
   Agree with a rival    -> agreement (cartel) risk
@@ -163,9 +163,9 @@ const c2 = doc('ccp301-2-1-restrictive', '2.1 — Anti-competitive practices|||2
   ]]);
 
 const c2q = quiz('ccp301-quiz-2', 'Quiz 2 — Restrictive practices|||Quiz 2 — Hạn chế cạnh tranh', [
-  { id: 'q1', question: 'Ngưỡng thị phần thường dùng để coi một doanh nghiệp là "thống lĩnh"?|||Usual share threshold for "dominant"?', options: ['5%', 'Từ 30% trở lên|||30% or more', '80%', '100%'], correctIndex: 1, explanation: 'Luật 2018 lấy mốc khoảng 30% thị phần (hoặc sức mạnh thị trường đáng kể).' },
-  { id: 'q2', question: 'Các đối thủ ngầm ấn định giá với nhau tạo thành?|||Rivals secretly fixing prices form a?', options: ['Tập trung kinh tế|||Economic concentration', 'Thoả thuận hạn chế cạnh tranh (cartel)|||Anti-competitive agreement (cartel)', 'Quảng cáo so sánh|||Comparative ad', 'Hợp đồng mẫu|||Standard contract'], correctIndex: 1, explanation: 'Ấn định giá giữa đối thủ là thoả thuận hạn chế cạnh tranh bị cấm.' },
-  { id: 'q3', question: 'Vụ Vinapco 2008 nổi tiếng vì điều gì?|||The Vinapco 2008 case is known for?', options: ['Quảng cáo gian dối|||False advertising', 'Vụ lạm dụng vị trí độc quyền đầu tiên ở VN|||First abuse-of-dominance ruling in VN', 'Rò rỉ dữ liệu|||Data breach', 'Hàng giả|||Counterfeit goods'], correctIndex: 1, explanation: 'Vinapco ngừng cung cấp xăng dầu cho Jetstar Pacific — vụ lạm dụng độc quyền đầu tiên.' },
+  { id: 'q1', question: 'Usual share threshold for "dominant"?|||Ngưỡng thị phần thường dùng để coi một doanh nghiệp là "thống lĩnh"?', options: ['5%', '30% or more|||Từ 30% trở lên', '80%', '100%'], correctIndex: 1, explanation: 'Luật 2018 lấy mốc khoảng 30% thị phần (hoặc sức mạnh thị trường đáng kể).' },
+  { id: 'q2', question: 'Rivals secretly fixing prices form a?|||Các đối thủ ngầm ấn định giá với nhau tạo thành?', options: ['Economic concentration|||Tập trung kinh tế', 'Anti-competitive agreement (cartel)|||Thoả thuận hạn chế cạnh tranh (cartel)', 'Comparative ad|||Quảng cáo so sánh', 'Standard contract|||Hợp đồng mẫu'], correctIndex: 1, explanation: 'Ấn định giá giữa đối thủ là thoả thuận hạn chế cạnh tranh bị cấm.' },
+  { id: 'q3', question: 'The Vinapco 2008 case is known for?|||Vụ Vinapco 2008 nổi tiếng vì điều gì?', options: ['False advertising|||Quảng cáo gian dối', 'First abuse-of-dominance ruling in VN|||Vụ lạm dụng vị trí độc quyền đầu tiên ở VN', 'Data breach|||Rò rỉ dữ liệu', 'Counterfeit goods|||Hàng giả'], correctIndex: 1, explanation: 'Vinapco ngừng cung cấp xăng dầu cho Jetstar Pacific — vụ lạm dụng độc quyền đầu tiên.' },
 ]);
 
 const c3 = doc('ccp301-3-1-unfair', '3.1 — Unfair competition|||3.1 — Cạnh tranh không lành mạnh',
@@ -173,7 +173,7 @@ const c3 = doc('ccp301-3-1-unfair', '3.1 — Unfair competition|||3.1 — Cạnh
   [[
     `<span class="eyebrow">CCP301 · Chapter 3 · Lesson 3.1</span>
 <h2>Unfair competition</h2>
-<p>Chapter 2 was about harming the <em>market</em>. <strong>Unfair competition (Điều 45, Luật Cạnh tranh 2018)</strong> is about dishonest tactics that harm a <em>specific rival</em> or mislead customers. Key prohibited acts:</p>
+<p>Chapter 2 was about harming the <em>market</em>. <strong>Unfair competition (Article 45, Competition Law 2018)</strong> is about dishonest tactics that harm a <em>specific rival</em> or mislead customers. Key prohibited acts:</p>
 <ul>
 <li><strong>Misleading indications</strong> — trade dress, packaging or names that make buyers confuse your product with a rival's (free-riding on their reputation).</li>
 <li><strong>Denigration</strong> — spreading untrue information that damages a competitor's reputation or products.</li>
@@ -206,9 +206,9 @@ const c3 = doc('ccp301-3-1-unfair', '3.1 — Unfair competition|||3.1 — Cạnh
   ]]);
 
 const c3q = quiz('ccp301-quiz-3', 'Quiz 3 — Unfair competition|||Quiz 3 — Cạnh tranh không lành mạnh', [
-  { id: 'q1', question: 'Tung thông tin sai làm hại uy tín đối thủ là hành vi?|||Spreading false info harming a rival is?', options: ['Gièm pha|||Denigration', 'Tập trung kinh tế|||Concentration', 'Bảo hành|||Warranty', 'Khuyến mại|||Promotion'], correctIndex: 0, explanation: 'Gièm pha doanh nghiệp khác là một hành vi cạnh tranh không lành mạnh (Điều 45).' },
-  { id: 'q2', question: 'Bao bì nhái làm người mua nhầm với thương hiệu khác là?|||Lookalike packaging causing confusion is?', options: ['Chỉ dẫn gây nhầm lẫn|||Misleading indication', 'Quảng cáo so sánh hợp pháp|||Lawful comparative ad', 'Thu hồi sản phẩm|||Product recall', 'Hợp đồng mẫu|||Standard contract'], correctIndex: 0, explanation: 'Gây nhầm lẫn để ăn theo uy tín đối thủ là chỉ dẫn gây nhầm lẫn.' },
-  { id: 'q3', question: 'Cạnh tranh không lành mạnh khác hành vi hạn chế cạnh tranh ở chỗ?|||Unfair competition differs from restrictive practices in?', options: ['Nhắm vào đối thủ/khách hàng cụ thể bằng gian dối|||Targets a specific rival/customer by dishonesty', 'Luôn hợp pháp|||Always legal', 'Chỉ áp dụng cho nhà nước|||Only applies to the state', 'Không có chế tài|||Has no penalty'], correctIndex: 0, explanation: 'Hạn chế cạnh tranh hại cả thị trường; cạnh tranh không lành mạnh dùng gian dối hại đối thủ/khách cụ thể.' },
+  { id: 'q1', question: 'Spreading false info harming a rival is?|||Tung thông tin sai làm hại uy tín đối thủ là hành vi?', options: ['Denigration|||Gièm pha', 'Concentration|||Tập trung kinh tế', 'Warranty|||Bảo hành', 'Promotion|||Khuyến mại'], correctIndex: 0, explanation: 'Gièm pha doanh nghiệp khác là một hành vi cạnh tranh không lành mạnh (Điều 45).' },
+  { id: 'q2', question: 'Lookalike packaging causing confusion is?|||Bao bì nhái làm người mua nhầm với thương hiệu khác là?', options: ['Misleading indication|||Chỉ dẫn gây nhầm lẫn', 'Lawful comparative ad|||Quảng cáo so sánh hợp pháp', 'Product recall|||Thu hồi sản phẩm', 'Standard contract|||Hợp đồng mẫu'], correctIndex: 0, explanation: 'Gây nhầm lẫn để ăn theo uy tín đối thủ là chỉ dẫn gây nhầm lẫn.' },
+  { id: 'q3', question: 'Unfair competition differs from restrictive practices in?|||Cạnh tranh không lành mạnh khác hành vi hạn chế cạnh tranh ở chỗ?', options: ['Targets a specific rival/customer by dishonesty|||Nhắm vào đối thủ/khách hàng cụ thể bằng gian dối', 'Always legal|||Luôn hợp pháp', 'Only applies to the state|||Chỉ áp dụng cho nhà nước', 'Has no penalty|||Không có chế tài'], correctIndex: 0, explanation: 'Hạn chế cạnh tranh hại cả thị trường; cạnh tranh không lành mạnh dùng gian dối hại đối thủ/khách cụ thể.' },
 ]);
 
 const c4 = doc('ccp301-4-1-advertising', '4.1 — Advertising & competition|||4.1 — Quảng cáo & cạnh tranh',
@@ -216,9 +216,9 @@ const c4 = doc('ccp301-4-1-advertising', '4.1 — Advertising & competition|||4.
   [[
     `<span class="eyebrow">CCP301 · Chapter 4 · Lesson 4.1</span>
 <h2>Advertising &amp; competition</h2>
-<p>Advertising is where competition law and consumer law meet marketing head-on. The core rules sit in <strong>Luật Quảng cáo 2012 (Điều 8)</strong> plus the competition and consumer laws.</p>
+<p>Advertising is where competition law and consumer law meet marketing head-on. The core rules sit in <strong>the Law on Advertising 2012 (Article 8)</strong> plus the competition and consumer laws.</p>
 <h3>Comparative advertising</h3>
-<p>Vietnam <strong>prohibits directly comparing</strong> your product with a named competitor's like product (Điều 8, Luật Quảng cáo). You may say your product is good — you may not run "better than Brand X" ads that name or clearly identify a rival.</p>
+<p>Vietnam <strong>prohibits directly comparing</strong> your product with a named competitor's like product (Article 8, Law on Advertising). You may say your product is good — you may not run "better than Brand X" ads that name or clearly identify a rival.</p>
 <h3>False &amp; misleading advertising</h3>
 <p>Ads must not be <strong>untrue or misleading</strong> about origin, quality, features, price or use. Overstated "cures", fake "No. 1" claims and invented statistics are all caught — and also breach the consumer's right to accurate information.</p>
 <h3>Promotions as unfair competition</h3>
@@ -237,9 +237,9 @@ const c4 = doc('ccp301-4-1-advertising', '4.1 — Advertising & competition|||4.
   ]]);
 
 const c4q = quiz('ccp301-quiz-4', 'Quiz 4 — Advertising|||Quiz 4 — Quảng cáo', [
-  { id: 'q1', question: 'Theo Luật Quảng cáo 2012, quảng cáo so sánh trực tiếp với sản phẩm cùng loại của đối thủ được nêu tên là?|||Directly comparing with a named rival\'s like product is?', options: ['Được khuyến khích|||Encouraged', 'Bị cấm|||Prohibited', 'Bắt buộc|||Mandatory', 'Chỉ cần xin phép|||Just needs a permit'], correctIndex: 1, explanation: 'Điều 8 Luật Quảng cáo cấm quảng cáo so sánh trực tiếp với sản phẩm cùng loại của bên khác.' },
-  { id: 'q2', question: 'Câu "sản phẩm số 1" bịa đặt trong quảng cáo vi phạm điều gì?|||A fake "No.1" claim breaches?', options: ['Không vi phạm gì|||Nothing', 'Quảng cáo gian dối & quyền được thông tin của NTD|||False advertising & consumer\'s right to information', 'Luật lao động|||Labour law', 'Luật đất đai|||Land law'], correctIndex: 1, explanation: 'Quảng cáo sai sự thật vừa vi phạm Luật Quảng cáo vừa xâm phạm quyền được thông tin chính xác.' },
-  { id: 'q3', question: 'Một khuyến mại dựng để bán phá giá loại đối thủ có thể bị coi là?|||A promotion used to dump below cost may be?', options: ['Cạnh tranh không lành mạnh|||Unfair competition', 'Bảo hành|||Warranty', 'Hợp đồng mẫu|||Standard contract', 'Quyền của NTD|||A consumer right'], correctIndex: 0, explanation: 'Khuyến mại nhằm hại cạnh tranh bất chính (vd phá giá) bị cấm.' },
+  { id: 'q1', question: 'Directly comparing with a named rival\'s like product is?|||Theo Luật Quảng cáo 2012, quảng cáo so sánh trực tiếp với sản phẩm cùng loại của đối thủ được nêu tên là?', options: ['Encouraged|||Được khuyến khích', 'Prohibited|||Bị cấm', 'Mandatory|||Bắt buộc', 'Just needs a permit|||Chỉ cần xin phép'], correctIndex: 1, explanation: 'Điều 8 Luật Quảng cáo cấm quảng cáo so sánh trực tiếp với sản phẩm cùng loại của bên khác.' },
+  { id: 'q2', question: 'A fake "No.1" claim breaches?|||Câu "sản phẩm số 1" bịa đặt trong quảng cáo vi phạm điều gì?', options: ['Nothing|||Không vi phạm gì', 'False advertising & consumer\'s right to information|||Quảng cáo gian dối & quyền được thông tin của NTD', 'Labour law|||Luật lao động', 'Land law|||Luật đất đai'], correctIndex: 1, explanation: 'Quảng cáo sai sự thật vừa vi phạm Luật Quảng cáo vừa xâm phạm quyền được thông tin chính xác.' },
+  { id: 'q3', question: 'A promotion used to dump below cost may be?|||Một khuyến mại dựng để bán phá giá loại đối thủ có thể bị coi là?', options: ['Unfair competition|||Cạnh tranh không lành mạnh', 'Warranty|||Bảo hành', 'Standard contract|||Hợp đồng mẫu', 'A consumer right|||Quyền của NTD'], correctIndex: 0, explanation: 'Khuyến mại nhằm hại cạnh tranh bất chính (vd phá giá) bị cấm.' },
 ]);
 
 const c5 = doc('ccp301-5-1-consumer-rights', '5.1 — Consumer rights|||5.1 — Quyền của người tiêu dùng',
@@ -247,7 +247,7 @@ const c5 = doc('ccp301-5-1-consumer-rights', '5.1 — Consumer rights|||5.1 — 
   [[
     `<span class="eyebrow">CCP301 · Chapter 5 · Lesson 5.1</span>
 <h2>Consumer rights</h2>
-<p><strong>Luật Bảo vệ quyền lợi người tiêu dùng 2023 (Điều 4)</strong> guarantees consumers a set of core rights. The eight essentials:</p>
+<p><strong>The Law on Protection of Consumer Rights 2023 (Article 4)</strong> guarantees consumers a set of core rights. The eight essentials:</p>
 <ol>
 <li><strong>Safety</strong> — of life, health, property when using goods/services.</li>
 <li><strong>Accurate information</strong> — truthful, sufficient information about goods, services and the seller.</li>
@@ -258,7 +258,7 @@ const c5 = doc('ccp301-5-1-consumer-rights', '5.1 — Consumer rights|||5.1 — 
 <li><strong>Complaint, denunciation, litigation</strong> — to defend their interests.</li>
 <li><strong>Advice &amp; support</strong> — including protection of their personal information.</li>
 </ol>
-<h3>Consumers also have duties (Điều 5)</h3>
+<h3>Consumers also have duties (Article 5)</h3>
 <p>Check goods, follow usage instructions, and inform authorities of unsafe products or violations — protection is a two-way street.</p>
 <div class="callout"><span class="badge">Marketing lens</span> The right to accurate information is the one marketers touch daily: labels, product pages and ad claims must be truthful and complete, or they breach it directly.</div>`,
     `<span class="eyebrow">CCP301 · Chương 5 · Bài 5.1</span>
@@ -280,9 +280,9 @@ const c5 = doc('ccp301-5-1-consumer-rights', '5.1 — Consumer rights|||5.1 — 
   ]]);
 
 const c5q = quiz('ccp301-quiz-5', 'Quiz 5 — Consumer rights|||Quiz 5 — Quyền NTD', [
-  { id: 'q1', question: 'Quyền nào của NTD mà marketer chạm tới hằng ngày qua nhãn & quảng cáo?|||Which right do marketers touch daily?', options: ['Quyền được thông tin chính xác|||Right to accurate information', 'Quyền bầu cử|||Right to vote', 'Quyền sở hữu đất|||Right to own land', 'Quyền tác giả|||Copyright'], correctIndex: 0, explanation: 'Nhãn, trang sản phẩm, câu quảng cáo phải trung thực — đó là quyền được thông tin chính xác.' },
-  { id: 'q2', question: 'Luật Bảo vệ quyền lợi người tiêu dùng hiện hành là năm nào?|||Current consumer-protection law year?', options: ['1999', '2010', '2018', '2023'], correctIndex: 3, explanation: 'Luật BVQLNTD 2023 (hiệu lực 01/07/2024) thay Luật 2010.' },
-  { id: 'q3', question: 'Người tiêu dùng có nghĩa vụ nào sau đây?|||Which is a consumer duty?', options: ['Kiểm tra hàng & báo sản phẩm không an toàn|||Check goods & report unsafe products', 'Đặt giá bán|||Set the selling price', 'Cấp phép quảng cáo|||License advertisements', 'Điều tra cartel|||Investigate cartels'], correctIndex: 0, explanation: 'Điều 5 quy định NTD kiểm tra hàng, làm theo hướng dẫn, báo sản phẩm không an toàn/vi phạm.' },
+  { id: 'q1', question: 'Which right do marketers touch daily?|||Quyền nào của NTD mà marketer chạm tới hằng ngày qua nhãn & quảng cáo?', options: ['Right to accurate information|||Quyền được thông tin chính xác', 'Right to vote|||Quyền bầu cử', 'Right to own land|||Quyền sở hữu đất', 'Copyright|||Quyền tác giả'], correctIndex: 0, explanation: 'Nhãn, trang sản phẩm, câu quảng cáo phải trung thực — đó là quyền được thông tin chính xác.' },
+  { id: 'q2', question: 'Current consumer-protection law year?|||Luật Bảo vệ quyền lợi người tiêu dùng hiện hành là năm nào?', options: ['1999', '2010', '2018', '2023'], correctIndex: 3, explanation: 'Luật BVQLNTD 2023 (hiệu lực 01/07/2024) thay Luật 2010.' },
+  { id: 'q3', question: 'Which is a consumer duty?|||Người tiêu dùng có nghĩa vụ nào sau đây?', options: ['Check goods & report unsafe products|||Kiểm tra hàng & báo sản phẩm không an toàn', 'Set the selling price|||Đặt giá bán', 'License advertisements|||Cấp phép quảng cáo', 'Investigate cartels|||Điều tra cartel'], correctIndex: 0, explanation: 'Điều 5 quy định NTD kiểm tra hàng, làm theo hướng dẫn, báo sản phẩm không an toàn/vi phạm.' },
 ]);
 
 const c6 = doc('ccp301-6-1-seller-duties', '6.1 — Duties of businesses|||6.1 — Trách nhiệm của bên kinh doanh',
@@ -315,9 +315,9 @@ const c6 = doc('ccp301-6-1-seller-duties', '6.1 — Duties of businesses|||6.1 �
   ]]);
 
 const c6q = quiz('ccp301-quiz-6', 'Quiz 6 — Seller duties|||Quiz 6 — Trách nhiệm bên bán', [
-  { id: 'q1', question: 'Khi sản phẩm có khuyết tật gây hại, bên kinh doanh phải?|||With a harmful defect, the business must?', options: ['Im lặng|||Stay silent', 'Công khai thu hồi và chịu chi phí|||Publicly recall & bear the cost', 'Đổ lỗi người mua|||Blame the buyer', 'Tăng giá|||Raise the price'], correctIndex: 1, explanation: 'Luật BVQLNTD 2023 buộc thu hồi công khai sản phẩm khuyết tật và chịu chi phí.' },
-  { id: 'q2', question: 'Điều khoản hợp đồng mẫu loại trừ hoàn toàn trách nhiệm bên bán thì?|||A clause fully excluding seller liability is?', options: ['Có hiệu lực nếu đã ký|||Valid if signed', 'Không có hiệu lực (vô hiệu)|||Void / no legal effect', 'Chỉ áp dụng ban đêm|||Only applies at night', 'Bắt buộc mọi hợp đồng|||Mandatory'], correctIndex: 1, explanation: 'Điều khoản bất lợi kiểu loại trừ trách nhiệm không có hiệu lực dù đã ký.' },
-  { id: 'q3', question: 'Hợp đồng theo mẫu mập mờ được giải thích theo hướng?|||Ambiguous standard contracts are read?', options: ['Có lợi cho NTD|||In the consumer\'s favour', 'Có lợi cho bên bán|||In the seller\'s favour', 'Bỏ qua|||Ignored', 'Do toà tự viết lại|||Rewritten by the court'], correctIndex: 0, explanation: 'Khi mập mờ, hợp đồng mẫu giải thích theo hướng có lợi cho người tiêu dùng.' },
+  { id: 'q1', question: 'With a harmful defect, the business must?|||Khi sản phẩm có khuyết tật gây hại, bên kinh doanh phải?', options: ['Stay silent|||Im lặng', 'Publicly recall & bear the cost|||Công khai thu hồi và chịu chi phí', 'Blame the buyer|||Đổ lỗi người mua', 'Raise the price|||Tăng giá'], correctIndex: 1, explanation: 'Luật BVQLNTD 2023 buộc thu hồi công khai sản phẩm khuyết tật và chịu chi phí.' },
+  { id: 'q2', question: 'A clause fully excluding seller liability is?|||Điều khoản hợp đồng mẫu loại trừ hoàn toàn trách nhiệm bên bán thì?', options: ['Valid if signed|||Có hiệu lực nếu đã ký', 'Void / no legal effect|||Không có hiệu lực (vô hiệu)', 'Only applies at night|||Chỉ áp dụng ban đêm', 'Mandatory|||Bắt buộc mọi hợp đồng'], correctIndex: 1, explanation: 'Điều khoản bất lợi kiểu loại trừ trách nhiệm không có hiệu lực dù đã ký.' },
+  { id: 'q3', question: 'Ambiguous standard contracts are read?|||Hợp đồng theo mẫu mập mờ được giải thích theo hướng?', options: ['In the consumer\'s favour|||Có lợi cho NTD', 'In the seller\'s favour|||Có lợi cho bên bán', 'Ignored|||Bỏ qua', 'Rewritten by the court|||Do toà tự viết lại'], correctIndex: 0, explanation: 'Khi mập mờ, hợp đồng mẫu giải thích theo hướng có lợi cho người tiêu dùng.' },
 ]);
 
 const c7 = doc('ccp301-7-1-digital', '7.1 — Consumer protection in the digital space|||7.1 — Bảo vệ NTD trên môi trường số',
@@ -330,7 +330,7 @@ const c7 = doc('ccp301-7-1-digital', '7.1 — Consumer protection in the digital
 <p>For <strong>distance transactions</strong> (online, app, phone), the seller must give clear pre-contract information, the total price, and terms <em>before</em> the buyer commits — and must confirm the order. Dark patterns that hide costs or trap subscriptions breach this.</p>
 <h3>Digital intermediary platforms</h3>
 <p>Marketplaces and platforms carry <strong>their own duties</strong>: publish rules, let consumers rate/report, and cooperate in resolving disputes — they can't hide behind "we're just the platform".</p>
-<h3>Personal data — Nghị định 13/2023/NĐ-CP</h3>
+<h3>Personal data — Decree 13/2023/NĐ-CP</h3>
 <p>Vietnam's <strong>Personal Data Protection Decree</strong> requires a lawful basis and, generally, the data subject's <strong>consent</strong> before processing personal data. Marketing databases, retargeting pixels and email lists all fall under it.</p>
 <div class="callout"><span class="badge">Marketing lens</span> A "free trial" that silently auto-charges, or an email list built without consent, is now a legal violation — not a growth hack.</div>`,
     `<span class="eyebrow">CCP301 · Chương 7 · Bài 7.1</span>
@@ -346,9 +346,9 @@ const c7 = doc('ccp301-7-1-digital', '7.1 — Consumer protection in the digital
   ]]);
 
 const c7q = quiz('ccp301-quiz-7', 'Quiz 7 — Digital protection|||Quiz 7 — Bảo vệ trên môi trường số', [
-  { id: 'q1', question: 'Nghị định 13/2023/NĐ-CP điều chỉnh vấn đề gì?|||What does Decree 13/2023 govern?', options: ['Bảo vệ dữ liệu cá nhân|||Personal data protection', 'Thuế thu nhập|||Income tax', 'Giao thông|||Traffic', 'Bản quyền âm nhạc|||Music copyright'], correctIndex: 0, explanation: 'Nghị định 13/2023/NĐ-CP là nghị định bảo vệ dữ liệu cá nhân của Việt Nam.' },
-  { id: 'q2', question: 'Trong giao dịch từ xa, bên bán phải cung cấp giá & điều khoản khi nào?|||In distance sales, terms must be given when?', options: ['Sau khi thu tiền|||After charging', 'Trước khi người mua cam kết|||Before the buyer commits', 'Không cần|||Not required', 'Chỉ khi có tranh chấp|||Only in a dispute'], correctIndex: 1, explanation: 'Thông tin, tổng giá, điều khoản phải rõ ràng trước khi người mua cam kết.' },
-  { id: 'q3', question: 'Sàn thương mại điện tử trung gian có thể chối bỏ trách nhiệm bằng "chúng tôi chỉ là nền tảng"?|||Can a marketplace hide behind "just a platform"?', options: ['Có, luôn được|||Yes, always', 'Không — nền tảng có nghĩa vụ riêng|||No — platforms carry their own duties', 'Chỉ ngày lễ|||Only on holidays', 'Tuỳ đối thủ|||Depends on rivals'], correctIndex: 1, explanation: 'Nền tảng số trung gian có nghĩa vụ công bố quy tắc, xử lý phản ánh và phối hợp giải quyết tranh chấp.' },
+  { id: 'q1', question: 'What does Decree 13/2023 govern?|||Nghị định 13/2023/NĐ-CP điều chỉnh vấn đề gì?', options: ['Personal data protection|||Bảo vệ dữ liệu cá nhân', 'Income tax|||Thuế thu nhập', 'Traffic|||Giao thông', 'Music copyright|||Bản quyền âm nhạc'], correctIndex: 0, explanation: 'Nghị định 13/2023/NĐ-CP là nghị định bảo vệ dữ liệu cá nhân của Việt Nam.' },
+  { id: 'q2', question: 'In distance sales, terms must be given when?|||Trong giao dịch từ xa, bên bán phải cung cấp giá & điều khoản khi nào?', options: ['After charging|||Sau khi thu tiền', 'Before the buyer commits|||Trước khi người mua cam kết', 'Not required|||Không cần', 'Only in a dispute|||Chỉ khi có tranh chấp'], correctIndex: 1, explanation: 'Thông tin, tổng giá, điều khoản phải rõ ràng trước khi người mua cam kết.' },
+  { id: 'q3', question: 'Can a marketplace hide behind "just a platform"?|||Sàn thương mại điện tử trung gian có thể chối bỏ trách nhiệm bằng "chúng tôi chỉ là nền tảng"?', options: ['Yes, always|||Có, luôn được', 'No — platforms carry their own duties|||Không — nền tảng có nghĩa vụ riêng', 'Only on holidays|||Chỉ ngày lễ', 'Depends on rivals|||Tuỳ đối thủ'], correctIndex: 1, explanation: 'Nền tảng số trung gian có nghĩa vụ công bố quy tắc, xử lý phản ánh và phối hợp giải quyết tranh chấp.' },
 ]);
 
 const c8 = doc('ccp301-8-1-disputes', '8.1 — Dispute resolution & penalties|||8.1 — Giải quyết tranh chấp & chế tài',
@@ -387,9 +387,9 @@ const c8 = doc('ccp301-8-1-disputes', '8.1 — Dispute resolution & penalties|||
   ]]);
 
 const c8q = quiz('ccp301-quiz-8', 'Quiz 8 — Disputes & penalties|||Quiz 8 — Tranh chấp & chế tài', [
-  { id: 'q1', question: 'Phương thức nào KHÔNG nằm trong bốn cách giải quyết tranh chấp NTD?|||Which is NOT one of the four dispute methods?', options: ['Thương lượng|||Negotiation', 'Hoà giải|||Mediation', 'Trọng tài|||Arbitration', 'Đấu giá|||Auction'], correctIndex: 3, explanation: 'Bốn cách là thương lượng, hoà giải, trọng tài, toà án — không có đấu giá.' },
-  { id: 'q2', question: 'Với vi phạm cạnh tranh nghiêm trọng, mức phạt tiền có thể tính theo?|||Serious competition fines can be based on?', options: ['Số nhân viên|||Headcount', 'Tỷ lệ phần trăm doanh thu liên quan|||A percentage of relevant turnover', 'Diện tích văn phòng|||Office size', 'Tuổi doanh nghiệp|||Company age'], correctIndex: 1, explanation: 'Phạt vi phạm cạnh tranh nghiêm trọng có thể tính theo tỷ lệ phần trăm doanh thu liên quan.' },
-  { id: 'q3', question: 'Ngoài bị phạt, doanh nghiệp gây thiệt hại cho NTD còn phải?|||Beyond fines, a harming business must also?', options: ['Bồi thường thiệt hại|||Compensate for damage', 'Không làm gì thêm|||Do nothing more', 'Đổi tên|||Rename itself', 'Tăng quảng cáo|||Advertise more'], correctIndex: 0, explanation: 'Doanh nghiệp phải bồi thường thiệt hại do hàng khuyết tật hoặc thông tin sai gây ra.' },
+  { id: 'q1', question: 'Which is NOT one of the four dispute methods?|||Phương thức nào KHÔNG nằm trong bốn cách giải quyết tranh chấp NTD?', options: ['Negotiation|||Thương lượng', 'Mediation|||Hoà giải', 'Arbitration|||Trọng tài', 'Auction|||Đấu giá'], correctIndex: 3, explanation: 'Bốn cách là thương lượng, hoà giải, trọng tài, toà án — không có đấu giá.' },
+  { id: 'q2', question: 'Serious competition fines can be based on?|||Với vi phạm cạnh tranh nghiêm trọng, mức phạt tiền có thể tính theo?', options: ['Headcount|||Số nhân viên', 'A percentage of relevant turnover|||Tỷ lệ phần trăm doanh thu liên quan', 'Office size|||Diện tích văn phòng', 'Company age|||Tuổi doanh nghiệp'], correctIndex: 1, explanation: 'Phạt vi phạm cạnh tranh nghiêm trọng có thể tính theo tỷ lệ phần trăm doanh thu liên quan.' },
+  { id: 'q3', question: 'Beyond fines, a harming business must also?|||Ngoài bị phạt, doanh nghiệp gây thiệt hại cho NTD còn phải?', options: ['Compensate for damage|||Bồi thường thiệt hại', 'Do nothing more|||Không làm gì thêm', 'Rename itself|||Đổi tên', 'Advertise more|||Tăng quảng cáo'], correctIndex: 0, explanation: 'Doanh nghiệp phải bồi thường thiệt hại do hàng khuyết tật hoặc thông tin sai gây ra.' },
 ]);
 
 export default {
@@ -410,15 +410,15 @@ export default {
     requirements: 'Không cần kiến thức pháp lý trước. Nên đọc song song văn bản gốc: Luật Cạnh tranh 2018, Luật BVQLNTD 2023, Luật Quảng cáo 2012 trên FLM / cổng pháp luật.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Luật gốc VN, cơ quan quản lý, hướng dẫn quốc tế, giáo trình FLM, lộ trình 4 bước.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Hai trục luật & vì sao gắn với marketing.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan & cơ quan|||Chapter 1 — Foundations & regulators', description: 'Vì sao cần luật; hai đạo luật trụ cột; Uỷ ban Cạnh tranh Quốc gia.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Hạn chế cạnh tranh|||Chapter 2 — Anti-competitive practices', description: 'Cartel, lạm dụng thống lĩnh, tập trung kinh tế.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Cạnh tranh không lành mạnh|||Chapter 3 — Unfair competition', description: 'Chỉ dẫn gây nhầm lẫn, gièm pha, gây rối, bí mật kinh doanh.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Quảng cáo & cạnh tranh|||Chapter 4 — Advertising & competition', description: 'Quảng cáo so sánh, gian dối, khuyến mại cạnh tranh.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Quyền của NTD|||Chapter 5 — Consumer rights', description: '8 quyền cơ bản, nghĩa vụ, thông tin minh bạch.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Trách nhiệm bên bán|||Chapter 6 — Duties of businesses', description: 'Thông tin, bảo hành, thu hồi, hợp đồng mẫu, điều khoản vô hiệu.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Môi trường số|||Chapter 7 — Digital space', description: 'TMĐT, giao dịch từ xa, dữ liệu cá nhân (NĐ 13/2023).', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Tranh chấp & chế tài|||Chapter 8 — Disputes & penalties', description: 'Thương lượng, hoà giải, trọng tài, toà án, xử phạt, bồi thường.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Luật gốc VN, cơ quan quản lý, hướng dẫn quốc tế, giáo trình FLM, lộ trình 4 bước.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Hai trục luật & vì sao gắn với marketing.', lessons: [intro] },
+    { title: 'Chapter 1 — Foundations & regulators|||Chương 1 — Tổng quan & cơ quan', description: 'Vì sao cần luật; hai đạo luật trụ cột; Uỷ ban Cạnh tranh Quốc gia.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Anti-competitive practices|||Chương 2 — Hạn chế cạnh tranh', description: 'Cartel, lạm dụng thống lĩnh, tập trung kinh tế.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Unfair competition|||Chương 3 — Cạnh tranh không lành mạnh', description: 'Chỉ dẫn gây nhầm lẫn, gièm pha, gây rối, bí mật kinh doanh.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Advertising & competition|||Chương 4 — Quảng cáo & cạnh tranh', description: 'Quảng cáo so sánh, gian dối, khuyến mại cạnh tranh.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Consumer rights|||Chương 5 — Quyền của NTD', description: '8 quyền cơ bản, nghĩa vụ, thông tin minh bạch.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Duties of businesses|||Chương 6 — Trách nhiệm bên bán', description: 'Thông tin, bảo hành, thu hồi, hợp đồng mẫu, điều khoản vô hiệu.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Digital space|||Chương 7 — Môi trường số', description: 'TMĐT, giao dịch từ xa, dữ liệu cá nhân (NĐ 13/2023).', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Disputes & penalties|||Chương 8 — Tranh chấp & chế tài', description: 'Thương lượng, hoà giải, trọng tài, toà án, xử phạt, bồi thường.', lessons: [c8, c8q] },
   ],
 };

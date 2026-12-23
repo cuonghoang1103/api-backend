@@ -51,14 +51,14 @@ export default {
 <p>Slide 3–7 thuộc Bài 10.1 (ba định dạng và zstd, ảnh chụp, script sao lưu, <code>docker exec -t</code>), 8–12 thuộc 10.2 (phục hồi sang máy thứ hai, bấm giờ trọn cú phục hồi, <code>ANALYZE</code>, RPO và RTO, cứu một bảng sau một lần seed xoá dây chuyền), 13–15 thuộc 10.3 (tệp cụt, và mã thoát nói gì, không nói gì), 16–20 thuộc 10.4 (kiểm ở máy khác với bản kê, ảnh đúng và ảnh sai, bộ kiểm thật đã in ✅, kiểm cái bộ kiểm, báo động khi vắng mặt), 21–23 thuộc 10.5 (vai trò, volume Docker, trạng thái và cấu hình) và 24–28 thuộc bài mới 10.7 (3-2-1, kéo thay vì đẩy, rsync và rclone, <code>age</code>, xoay vòng và cái bẫy của nó). Bốn slide cuối là những sai lầm hay gặp, bảng tra nhanh hai trang và một buổi thực hành 45 phút. Mọi terminal là output THẬT ghi ngày 29/09/2026 trên Docker Desktop của một Mac M1: một container PostgreSQL 16.15 từ ảnh <code>pgvector/pgvector:pg16</code> chứa cơ sở dữ liệu 191 MB, một VPS thí nghiệm Ubuntu 24.04 vào bằng SSH, một máy kho riêng, và các container mới tinh cho mỗi lần bấm giờ phục hồi. VPS thật có đĩa chậm hơn nên số giây thường dài hơn; hình dạng của mọi kết quả thì y như vậy.</p>
 </div>
 ${gallery('dv-10', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Ba định dạng: nhanh, nhỏ, hay song song'], [4, 'zstd: nhỏ hơn và nhanh hơn gzip'], [5, 'Bản dump là ảnh chụp lúc bắt đầu'], [6, 'Script sao lưu: mỗi dòng một việc'], [7, 'docker exec -t làm hỏng bản dump'],
-  [8, 'Phục hồi chậm hơn dump; -j4 gỡ lại'], [9, 'Bấm giờ trọn cú phục hồi sang máy mới'], [10, 'Thiếu ANALYZE: kế hoạch dựng trên đoán mò'], [11, 'RPO và RTO trên một trục thời gian'], [12, 'Seed lại xoá tiến độ — cứu một bảng'],
-  [13, 'Tệp cụt: psql thoát 0, dữ liệu sai'], [14, '-Fc phát hiện được; --list thì không'], [15, 'Mã thoát nói gì — và không nói gì'],
-  [16, 'Kiểm ở máy khác: mang theo bản kê'], [17, 'Đúng ảnh prod thì ✓; ảnh thường thì ✗'], [18, 'Chuyện thật: bộ kiểm sai ảnh vẫn in ✅'], [19, 'Bộ kiểm cũng phải được kiểm'], [20, 'Báo động khi vắng mặt: tuổi bản mới nhất'],
-  [21, 'pg_dump có GRANT, không có CREATE ROLE'], [22, 'Volume Docker: sao lưu bằng container vứt đi'], [23, 'Trạng thái thì sao lưu, cấu hình thì vào git'],
-  [24, '3-2-1: ba bản, hai nơi, một ngoài máy'], [25, 'Kéo, đừng đẩy: khoá chỉ-đọc cho máy kho'], [26, 'rsync, rclone sang máy thứ ba — rồi kiểm'], [27, 'age: máy chủ mã hoá, không giải mã được'], [28, 'Xoay vòng: ngày, tuần, tháng — và cái bẫy'],
-  [29, 'Sai lầm hay gặp'], [30, 'Bảng tra nhanh (1/2): làm và phục hồi'], [31, 'Bảng tra nhanh (2/2): kiểm và đưa đi'], [32, 'Thực hành chương 10'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Three formats: fast, small, or parallel, measured again on pgvector:pg16', 'Ba định dạng: nhanh, nhỏ, hay song song']], [4, ['zstd: smaller AND faster than gzip', 'zstd: nhỏ hơn và nhanh hơn gzip']], [5, ['A dump is a snapshot of the START, measured with a row written halfway', 'Bản dump là ảnh chụp lúc bắt đầu']], [6, ['The chapter\'s backup script: one job per line', 'Script sao lưu: mỗi dòng một việc']], [7, ['docker exec -t corrupts the dump: 47,828 extra bytes, pg_restore segfaults (139)', 'docker exec -t làm hỏng bản dump']],
+  [8, ['Restore is slower than dump; -j4 wins time back (measured onto a second machine)', 'Phục hồi chậm hơn dump; -j4 gỡ lại']], [9, ['A full restore onto a NEW machine, timed: 9.6 seconds', 'Bấm giờ trọn cú phục hồi sang máy mới']], [10, ['Without ANALYZE the query plan is built on guesses', 'Thiếu ANALYZE: kế hoạch dựng trên đoán mò']], [11, ['RPO and RTO on one time axis', 'RPO và RTO trên một trục thời gian']], [12, ['Reseeding deletes progress through CASCADE: rescuing ONE table', 'Seed lại xoá tiến độ — cứu một bảng']],
+  [13, ['Measured again: a file cut exactly at a line boundary; psql exits 0 even with ON_ERROR_STOP', 'Tệp cụt: psql thoát 0, dữ liệu sai']], [14, ['-Fc detects it; --list does not', '-Fc phát hiện được; --list thì không']], [15, ['What the exit code says, and what it does not', 'Mã thoát nói gì — và không nói gì']],
+  [16, ['Check it on another machine: bring the manifest along', 'Kiểm ở máy khác: mang theo bản kê']], [17, ['The same file: ✓ with the pgvector image, ✗ with plain postgres:16', 'Đúng ảnh prod thì ✓; ảnh thường thì ✗']], [18, ['A true story: the checker used the wrong image and still printed ✅', 'Chuyện thật: bộ kiểm sai ảnh vẫn in ✅']], [19, ['The checker needs checking too: a missing script, an anonymous volume, the wrong version', 'Bộ kiểm cũng phải được kiểm']], [20, ['Alert on ABSENCE: the age of the newest backup', 'Báo động khi vắng mặt: tuổi bản mới nhất']],
+  [21, ['pg_dump has the GRANTs but no CREATE ROLE, measured again on a new machine', 'pg_dump có GRANT, không có CREATE ROLE']], [22, ['Docker volumes: back up with a throw-away container, restore into a new volume, compare hashes', 'Volume Docker: sao lưu bằng container vứt đi']], [23, ['State goes into backups, configuration goes into git', 'Trạng thái thì sao lưu, cấu hình thì vào git']],
+  [24, ['3-2-1: three copies, two kinds of storage, one copy off the machine', '3-2-1: ba bản, hai nơi, một ngoài máy']], [25, ['Pull, do not push: a read-only key for the storage machine', 'Kéo, đừng đẩy: khoá chỉ-đọc cho máy kho']], [26, ['rsync and rclone to a third machine, then compare hashes', 'rsync, rclone sang máy thứ ba — rồi kiểm']], [27, ['age: the server encrypts with a public key and cannot decrypt', 'age: máy chủ mã hoá, không giải mã được']], [28, ['GFS rotation, and the trap of "keep the newest N"', 'Xoay vòng: ngày, tuần, tháng — và cái bẫy']],
+  [29, ['Common mistakes', 'Sai lầm hay gặp']], [30, ['Quick reference: Chapter 10', 'Bảng tra nhanh (1/2): làm và phục hồi']], [31, ['Quick reference (2/2): checking and shipping copies away', 'Bảng tra nhanh (2/2): kiểm và đưa đi']], [32, ['Chapter 10 practice', 'Thực hành chương 10']],
 ])}
 `,
     },
@@ -86,7 +86,7 @@ ${gallery('dv-10', [
   don         |    240 dong |  64 kB</div>
 
 <h3>Three formats, measured</h3>
-${slide('dv-10', 3, 'Ba định dạng: nhanh, nhỏ, hay song song — đo lại trên pgvector:pg16')}
+${slide('dv-10', 3, 'Three formats: fast, small, or parallel, measured again on pgvector:pg16')}
 <div class="out">  plain        1165 ms     128.9 MB
   custom       2379 ms      21.0 MB
   directory    1954 ms      21.0 MB</div>
@@ -101,7 +101,7 @@ ${slide('dv-10', 3, 'Ba định dạng: nhanh, nhỏ, hay song song — đo lạ
 </div>
 
 <h3>Compressing plain afterwards</h3>
-${slide('dv-10', 4, 'zstd: nhỏ hơn VÀ nhanh hơn gzip')}
+${slide('dv-10', 4, 'zstd: smaller AND faster than gzip')}
 <div class="out">  gzip -6: 128.9 MB → 21.1 MB (ti le 6.1x) trong 2433 ms</div>
 
 <p>Identical final size to <code>-Fc</code>, and slower overall: 1,165 + 2,433 = 3,598 ms against 2,379. If you want a compressed backup, let <code>pg_dump</code> do it. The reason to keep plain SQL is that you can read it — genuinely useful when you need one table, or one row, or to see exactly what the schema was on some date.</p>
@@ -111,7 +111,7 @@ ${slide('dv-10', 4, 'zstd: nhỏ hơn VÀ nhanh hơn gzip')}
 </div>
 
 <h3>What the dump is and is not consistent with</h3>
-${slide('dv-10', 5, 'Bản dump là ảnh chụp lúc BẮT ĐẦU — đo bằng một dòng ghi giữa chừng')}
+${slide('dv-10', 5, 'A dump is a snapshot of the START, measured with a row written halfway')}
 <p><code>pg_dump</code> runs inside a single repeatable-read transaction, so the output is a consistent snapshot of the moment it started — not of the moment it finished. Writes during those 2.4 seconds are simply not in it, which is correct and is exactly what you want.</p>
 
 <div class="pitfall">
@@ -144,7 +144,7 @@ ${slide('dv-10', 5, 'Bản dump là ảnh chụp lúc BẮT ĐẦU — đo bằn
 </div>
 
 <h3>The cron entry, with the parts people leave out</h3>
-${slide('dv-10', 6, 'Script sao lưu của chương: mỗi dòng một việc')}
+${slide('dv-10', 6, 'The chapter\'s backup script: one job per line')}
 <pre><code>15 3 * * * /usr/local/bin/sao-luu.sh >> /var/log/sao-luu.log 2>&amp;1</code></pre>
 
 <pre><code class="language-bash">#!/bin/bash
@@ -261,7 +261,7 @@ echo "\$(date -Is) OK \$TEN.tar.age \$(stat -c%s "\$DICH/\$TEN.tar.age")" &gt;&g
 <p>Measured on the lab VPS: <code>real 0m2.743s</code> for the whole script, and a 10,396,328-byte <code>.tar.age</code> file both in <code>~/sao-luu</code> and on the storage machine.</p>
 
 <h3>The flag that silently corrupts a dump: <code>docker exec -t</code></h3>
-${slide('dv-10', 7, 'docker exec -t làm hỏng bản dump: to thêm 47.828 byte, pg_restore segfault 139')}
+${slide('dv-10', 7, 'docker exec -t corrupts the dump: 47,828 extra bytes, pg_restore segfaults (139)')}
 <p>When PostgreSQL runs in a container, the backup is usually <code>docker exec &lt;container&gt; pg_dump … &gt; file</code> on the host. People copy that line from an interactive session where they typed <code>docker exec -it</code>, and that one letter matters. Measured on the Docker host with the same database:</p>
 <pre><code class="language-bash">docker exec    dv10-pg pg_dump -U postgres -Fc thu &gt; khong-t.dump; echo "khong -t: exit=\$?"
 docker exec -t dv10-pg pg_dump -U postgres -Fc thu &gt; co-t.dump;    echo "co -t: exit=\$?"
@@ -650,7 +650,7 @@ ma thoat 1</div>
 <p class="lead">Nobody is ever waiting on a backup. Everybody is waiting on a restore, usually while the site is down, usually without having any idea how long it takes — because nobody has ever run one.</p>
 
 <h3>Restoring the same data three ways</h3>
-${slide('dv-10', 8, 'Phục hồi chậm hơn dump; -j4 gỡ lại — đo sang máy thứ hai')}
+${slide('dv-10', 8, 'Restore is slower than dump; -j4 wins time back (measured onto a second machine)')}
 <div class="out">=== PHUC HOI tu plain SQL ===
   psql -f sl.sql : 3431 ms      lon=400170  bf=300000
 
@@ -671,7 +671,7 @@ ${slide('dv-10', 8, 'Phục hồi chậm hơn dump; -j4 gỡ lại — đo sang 
 </div>
 
 <h3>The whole pipeline, timed</h3>
-${slide('dv-10', 9, 'Bấm giờ trọn cú phục hồi sang một máy MỚI: 9,6 giây')}
+${slide('dv-10', 9, 'A full restore onto a NEW machine, timed: 9.6 seconds')}
 <p>What an actual recovery looks like — decompress, restore, and the step everybody forgets:</p>
 
 <div class="out">  giai nen : 868 ms
@@ -680,7 +680,7 @@ ${slide('dv-10', 9, 'Bấm giờ trọn cú phục hồi sang một máy MỚI: 
   TONG     : 4437 ms</div>
 
 <h3>Proving the ANALYZE claim</h3>
-${slide('dv-10', 10, 'Thiếu ANALYZE: kế hoạch dựng trên đoán mò')}
+${slide('dv-10', 10, 'Without ANALYZE the query plan is built on guesses')}
 <p>That comment is a strong assertion, so here it is measured rather than asserted. A join query, run immediately after restore and then again after <code>ANALYZE</code>:</p>
 
 <div class="out">=== CHUA analyze — ke hoach truy van ===
@@ -700,7 +700,7 @@ ${slide('dv-10', 10, 'Thiếu ANALYZE: kế hoạch dựng trên đoán mò')}
 <p>The reason this bites specifically after a restore is that <code>pg_restore</code> does not run <code>ANALYZE</code> and autovacuum has not had time to. Your database comes back up, serves traffic, and is quietly several times slower than it was — until autovacuum eventually gets round to it, which on a large table under load can be a long time.</p>
 
 <h3>RTO and RPO, as numbers you can actually state</h3>
-${slide('dv-10', 11, 'RPO và RTO trên một trục thời gian')}
+${slide('dv-10', 11, 'RPO and RTO on one time axis')}
 <div class="kv-grid">
 <div class="kv"><span class="k">RTO — recovery time objective</span><span class="v">how long from "it is gone" to "it is serving". Measured above: 4.4 s of database work, plus everything in 10.5</span></div>
 <div class="kv"><span class="k">RPO — recovery point objective</span><span class="v">how much data you accept losing. With a nightly dump it is <strong>up to 24 hours</strong>, and the number is decided by your cron schedule, not by your intentions</span></div>
@@ -713,7 +713,7 @@ ${slide('dv-10', 11, 'RPO và RTO trên một trục thời gian')}
 </div>
 
 <h3>Restoring one table instead of everything</h3>
-${slide('dv-10', 12, 'Seed lại xoá tiến độ qua CASCADE — cứu MỘT bảng')}
+${slide('dv-10', 12, 'Reseeding deletes progress through CASCADE: rescuing ONE table')}
 <p>The most common real recovery is not "the server burned down" — it is "somebody ran a DELETE without a WHERE at 14:20". You do not want last night&#39;s whole database back; you want one table as of 03:15, next to the current one:</p>
 
 <pre><code class="language-sql"><span class="tok-comment"># chi mot bang, vao mot CSDL TAM — KHONG de len production</span>
@@ -1241,7 +1241,7 @@ pg_dump: error: could not write to file: No space left on device
 <p><code>pg_dump</code> did everything right: it reported the error clearly and exited non-zero. If your backup script has <code>set -euo pipefail</code> and checks its exit code, you find out here — which is exactly why Chapter 7 spent a lesson on that. But suppose the cron line was <code>pg_dump … 2>/dev/null || true</code>, or the log nobody reads scrolled past it. What is left on disk is a 51 MB file with a plausible name and a recent timestamp.</p>
 
 <h3>Restoring it</h3>
-${slide('dv-10', 13, 'Đo lại: tệp cụt đúng ranh giới dòng — psql thoát 0 kể cả với ON_ERROR_STOP')}
+${slide('dv-10', 13, 'Measured again: a file cut exactly at a line boundary; psql exits 0 even with ON_ERROR_STOP')}
 <div class="out">=== ban sao luu do co phuc hoi duoc khong? ===
   psql ma thoat: 0
   loi cuoi: CONTEXT:  COPY lon, line 122140: "122140	xxxxxxxxxx…"
@@ -1277,7 +1277,7 @@ lon=0  bf=300000</div>
 <p><code>pg_restore</code> detects the truncation and exits 1 — better than <code>psql</code>&#39;s default. Note it still left a partial database behind: <code>bf</code> full, <code>lon</code> empty. Detecting the problem is not the same as leaving nothing behind.</p>
 
 <h3>The trap that is worse than both</h3>
-${slide('dv-10', 14, '-Fc phát hiện được; --list thì không')}
+${slide('dv-10', 14, '-Fc detects it; --list does not')}
 <p>The natural way to check a backup without a full restore is to list its contents. On the same truncated file:</p>
 
 <div class="out">=== pg_restore --list: doc muc luc thi sao? ===
@@ -1291,7 +1291,7 @@ ${slide('dv-10', 14, '-Fc phát hiện được; --list thì không')}
 </div>
 
 <h3>The general shape</h3>
-${slide('dv-10', 15, 'Mã thoát nói gì — và không nói gì')}
+${slide('dv-10', 15, 'What the exit code says, and what it does not')}
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">pg_dump</span><span class="lz-t">exit 1, error printed</span><span class="lz-d">honest. Caught only if somebody checks</span></div>
 <div class="lz-step"><span class="lz-k">the file on disk</span><span class="lz-t">51 MB, recent, plausible</span><span class="lz-d">indistinguishable from a good one by name, size or date</span></div>
@@ -1743,7 +1743,7 @@ echo "  ✓ moi bang khop"</code></pre>
 </div>
 
 <h3>The schedule that makes this real</h3>
-${slide('dv-10', 20, 'Báo động khi VẮNG MẶT: tuổi bản sao lưu mới nhất')}
+${slide('dv-10', 20, 'Alert on ABSENCE: the age of the newest backup')}
 <div class="kv-grid">
 <div class="kv"><span class="k">after every backup</span><span class="v">the verify script. 4.7 s here — if it is minutes on your database, run it daily instead</span></div>
 <div class="kv"><span class="k">weekly</span><span class="v">restore from the <em>off-site</em> copy, decrypting it, so the key and the transfer are tested too</span></div>
@@ -1754,7 +1754,7 @@ ${slide('dv-10', 20, 'Báo động khi VẮNG MẶT: tuổi bản sao lưu mới
 <p>That last row is the one people miss. Every check in this lesson fires on failure. Nothing fires when the cron job stops running altogether — the log stays quiet, the exit codes stay 0, because nothing ran. Alerting on the <em>absence</em> of a success is what covers that, and it is the same shape as the dead-man&#39;s-switch check on your alerting pipeline in 9.4.</p>
 
 <h3>Checking on another machine: carry a manifest</h3>
-${slide('dv-10', 16, 'Kiểm ở máy khác: mang theo bản kê')}
+${slide('dv-10', 16, 'Check it on another machine: bring the manifest along')}
 <p>The script above compares the restored copy with the <em>source</em> database, which only works on a machine that can reach production. The most valuable place to run the check is the opposite: a separate machine — the one you would actually restore on — that holds the encrypted backups and the decryption key, and has no access to production at all. There is no source to ask. So the backup script from 10.1 writes the answer down at backup time: <code>ban-ke.txt</code>, one line per table with the number of rows <em>inside the dump</em>. The check on the other machine restores and compares against that:</p>
 <pre><code class="language-bash">#!/bin/bash
 <span class="tok-comment"># kiem-may-khac.sh &lt;ban.tar.age&gt; &lt;may-dich&gt; — phuc hoi thu tren MAY KHAC, doi chieu ban ke</span>
@@ -1794,7 +1794,7 @@ moc "doi chieu xong"
 <p>Two design choices matter. The target is a <strong>fresh</strong> PostgreSQL every time, started from the production image, so the check also proves you can build the environment. And the verdict line is printed only if both flags are still 0 — it cannot be reached by falling off the end of the script.</p>
 
 <h3>The wrong image: a check that fails for the right reason</h3>
-${slide('dv-10', 17, 'Cùng một tệp: đúng ảnh pgvector thì ✓, ảnh postgres:16 thường thì ✗')}
+${slide('dv-10', 17, 'The same file: ✓ with the pgvector image, ✗ with plain postgres:16')}
 <p>The same encrypted backup, checked on two fresh machines: <code>may2</code> from the production image <code>pgvector/pgvector:pg16</code>, and <code>sai</code> from plain <code>postgres:16</code> — "also PostgreSQL 16", which is exactly the reasoning that leads people to it.</p>
 <div class="out">$ kiem-may-khac.sh thu-20260929-1359.tar.age may2
   [85 ms] giai ma + sha256 khop
@@ -1834,7 +1834,7 @@ ma thoat 3</div>
 <p>On the plain image, <code>CREATE EXTENSION vector</code> failed, so the table with a <code>vector</code> column could not be created, and everything else restored normally. Seven of eight tables match. A checker that only asked "did <code>pg_restore</code> finish?" or "are there tables?" would pass this. The manifest caught the missing table and the sample query caught it a second time.</p>
 
 <h3>The real story: the checker printed ✅ over two missing tables</h3>
-${slide('dv-10', 18, 'Chuyện thật: bộ kiểm dùng sai ảnh vẫn in ✅')}
+${slide('dv-10', 18, 'A true story: the checker used the wrong image and still printed ✅')}
 <p>On the site this course follows, a home machine pulls the production backup every night at 03:00 and test-restores it into a temporary PostgreSQL container. For weeks the container came from a PostGIS image that did not contain <code>pgvector</code>, while production ran a custom image with both. Measured on 20/09/2026, the same backup file:</p>
 <table><thead><tr><th></th><th>image without pgvector</th><th>production&#39;s image</th></tr></thead><tbody>
 <tr><td>psql errors</td><td>44</td><td>0</td></tr>
@@ -1845,7 +1845,7 @@ ${slide('dv-10', 18, 'Chuyện thật: bộ kiểm dùng sai ảnh vẫn in ✅'
 <p>Two tables of document embeddings — 26,778 rows — silently did not come back, every night, and the checker's last line was a fixed "✅ restorable". The backup itself was fine; the <em>test environment</em> was broken, and the check could not tell the two apart. The fix has two halves: restore into the image production actually runs (read it from the <code>image:</code> line of the compose file, do not type it from memory), and compute the verdict from comparisons so that a checker which prints 44 errors cannot also print ✅.</p>
 
 <h3>Checking the checker</h3>
-${slide('dv-10', 19, 'Bộ kiểm cũng phải được kiểm: script không tồn tại, volume vô danh, sai phiên bản')}
+${slide('dv-10', 19, 'The checker needs checking too: a missing script, an anonymous volume, the wrong version')}
 <p>Every backup disaster in this chapter so far was a checker that looked fine. Three more, all real:</p>
 <div class="kv-grid">
 <div class="kv"><span class="k">the script that was never there</span><span class="v">the VPS had a cron line at 02:05 calling <code>verify-backup.sh</code>. The file did not exist; the real script had a different name and had never been called. The log held 62 lines of "not found", one per night, and until 18/08/2026 no backup had ever been test-restored. Cron does not report a missing command anywhere you look.</span></div>
@@ -2253,7 +2253,7 @@ ma thoat 2</div>
 <p class="lead">Lesson 10.4 verified that a backup restores every row of every table. That is a complete answer to a narrower question than the one you actually have, which is: can I rebuild the service?</p>
 
 <h3>The one inside PostgreSQL itself</h3>
-${slide('dv-10', 21, 'pg_dump có GRANT, không có CREATE ROLE — đo lại trên máy mới')}
+${slide('dv-10', 21, 'pg_dump has the GRANTs but no CREATE ROLE, measured again on a new machine')}
 <p>A role the application logs in as, with a password and a grant. What does <code>pg_dump</code> capture?</p>
 
 <div class="out">  so dong nhac toi vai tro trong pg_dump: 1
@@ -2285,7 +2285,7 @@ ${slide('dv-10', 21, 'pg_dump có GRANT, không có CREATE ROLE — đo lại tr
 </div>
 
 <h3>Everything else outside the dump</h3>
-${slide('dv-10', 23, 'Trạng thái thì sao lưu, cấu hình thì vào git')}
+${slide('dv-10', 23, 'State goes into backups, configuration goes into git')}
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-lname">uploaded files</span><span class="lz-lnote">the database holds a path or a key; the bytes live on disk or in object storage. Restoring the database gives you 40,000 rows pointing at nothing</span></div>
 <div class="lz-layer"><span class="lz-lname">the .env file</span><span class="lz-lnote">Chapter 4 put it deliberately outside the artifact and outside every deploy. It is therefore outside the backup too, unless you did something about it</span></div>
@@ -2359,7 +2359,7 @@ ALTER ROLE ung_dung WITH NOSUPERUSER INHERIT NOCREATEROLE NOCREATEDB LOGIN NOREP
 <p>Note the first line. A fresh official container already has a <code>postgres</code> role, so replaying this file with <code>ON_ERROR_STOP=1</code> stops at <code>role "postgres" already exists</code> before it creates anything useful. That is why the checker in 10.4 filters it out: <code>grep -vE '^(CREATE|ALTER) ROLE postgres' vai-tro.sql | psql -v ON_ERROR_STOP=1 -f -</code>. The alternative, <code>pg_dumpall --globals-only</code>, also includes tablespaces; on a single-disk VPS the roles are what matters.</p>
 
 <h3>Uploaded files in a Docker volume: backed up and restored, measured</h3>
-${slide('dv-10', 22, 'Volume Docker: sao lưu bằng container dùng một lần, phục hồi vào volume mới, so băm')}
+${slide('dv-10', 22, 'Docker volumes: back up with a throw-away container, restore into a new volume, compare hashes')}
 <p>When uploads live in a named Docker volume rather than in object storage, the volume is state and needs its own backup. You cannot reliably copy it from the host by path on every setup, and you do not need to: start a throwaway container that mounts the volume read-only and a host directory, and let <code>tar</code> do the work. Measured with a volume of 400 image-like files (15.8 MB of random bytes):</p>
 <pre><code class="language-bash">docker run --rm \\
   -v dv10-tai-len:/du-lieu:ro \\
@@ -2673,7 +2673,7 @@ dv10-tai-len-moi   400 tep, tong bam bda5e1e41d8feafe</div>
 <p class="lead">Lessons 10.1–10.5 made a backup that is complete and proven to restore. It still sits on the server it protects. This lesson moves it somewhere the server's disk, the server's attacker and the server's provider cannot reach — and keeps the right number of copies there.</p>
 
 <h3>Why two copies on one VPS are one place to lose</h3>
-${slide('dv-10', 24, '3-2-1: ba bản, hai loại nơi, một bản ngoài máy')}
+${slide('dv-10', 24, '3-2-1: three copies, two kinds of storage, one copy off the machine')}
 <p>The rule most people quote is <strong>3-2-1</strong>: "keep three copies of your data on two different media with one copy off-site" (Backblaze&#39;s wording; US-CERT recommended it in a 2012 paper). Written for tapes and office servers, it translates directly to a VPS:</p>
 <div class="kv-grid">
 <div class="kv"><span class="k">3 copies</span><span class="v">the live database plus two backups. The live database is not a backup: a <code>DELETE</code> without <code>WHERE</code> reaches it instantly.</span></div>
@@ -2683,7 +2683,7 @@ ${slide('dv-10', 24, '3-2-1: ba bản, hai loại nơi, một bản ngoài máy'
 <p>The site this course follows does this with two off-machine copies: the VPS uploads each night's dump to an object-storage bucket (a full copy each time — a 353 MB database becomes a 68.5 MB gzip dump; forty nights made 1.8 GB, so the bucket has a lifecycle rule deleting objects after 90 days), and a machine at home <em>pulls</em> the same backups every night and test-restores them. The rest of this lesson builds the second half in the lab: a storage machine <code>dv10-kho</code> on the same Docker network as the lab VPS, reachable only over SSH.</p>
 
 <h3>Push or pull: who holds the keys</h3>
-${slide('dv-10', 25, 'Kéo, đừng đẩy: khoá chỉ-đọc cho máy kho')}
+${slide('dv-10', 25, 'Pull, do not push: a read-only key for the storage machine')}
 <p>If the VPS <em>pushes</em> backups to storage, the VPS holds credentials that can write to that storage — and usually delete from it. Whoever takes over the VPS inherits them and can erase your off-site copies before erasing the database. If the storage machine <em>pulls</em>, the VPS holds nothing that reaches the storage machine at all. The pulling side needs a key that can log in to the VPS, so that key must be unable to do anything except hand over backups. OpenSSH does this in <code>authorized_keys</code>:</p>
 <pre><code class="language-bash">command="/usr/local/bin/chi-doc-backup",restrict ssh-ed25519 AAAA… kho-keo</code></pre>
 <table><thead><tr><th>Option</th><th>Effect</th></tr></thead><tbody>
@@ -2730,7 +2730,7 @@ channel 2: open failed: administratively prohibited: open failed</div>
 <div class="callout ok"><p><strong>The same idea with object storage.</strong> When the VPS must push (to R2 or S3), give it a key that can only <em>write objects</em> — no delete, no bucket configuration — and set the lifecycle rule in the provider&#39;s dashboard. On the real site the backup key cannot even read the bucket&#39;s lifecycle configuration (<code>AccessDenied</code>), which is exactly right: a stolen key can add backups, not remove them.</p></div>
 
 <h3>Copying: rsync and rclone, and checking after the copy</h3>
-${slide('dv-10', 26, 'rsync, rclone sang máy thứ ba — rồi so băm')}
+${slide('dv-10', 26, 'rsync and rclone to a third machine, then compare hashes')}
 <p>For pushing to a machine you own, <code>rsync</code> over SSH is enough; for object storage and cloud drives, <code>rclone</code> speaks some seventy back-ends through one interface. In the lab, rclone was configured with an SFTP remote pointing at the storage machine (<code>~/.config/rclone/rclone.conf</code>, mode 600):</p>
 <pre><code class="language-ini">[kho]
 type = sftp
@@ -2755,7 +2755,7 @@ NOTICE: sftp://deploy@kho:22/kho: 2 matching files</div>
 <p>The check is not decoration. A network copy cut off at 97% leaves a 97% file; an upload still running when the next job reads the directory looks complete. <code>rclone check</code> compares hashes, and the verification script of 10.4 checks <code>sha256.txt</code> after decrypting — two independent confirmations that the bytes that left are the bytes that arrived.</p>
 
 <h3>Encrypting with a public key: age</h3>
-${slide('dv-10', 27, 'age: máy chủ mã hoá bằng khoá công khai, không giải mã được')}
+${slide('dv-10', 27, 'age: the server encrypts with a public key and cannot decrypt')}
 <p>Lesson 10.4 encrypted with <code>openssl enc</code> and a passphrase. That works, but the passphrase must be on the server for the nightly job to use it — so whoever reads the server&#39;s disk can also decrypt every backup. <strong>age</strong> encrypts to a <em>recipient</em>, a public key; only the matching identity (private key) can decrypt. The identity is generated on the storage machine and never leaves it; the VPS gets only the public half:</p>
 <pre><code class="language-bash"><span class="tok-comment"># tren MAY KHO — khoa bi mat o day, khong in ra</span>
 age-keygen -o ~/.config/age/khoa.txt; chmod 600 ~/.config/age/khoa.txt
@@ -2783,7 +2783,7 @@ ef152030525ed945</div>
 <div class="pitfall co-tieu-de"><p><strong>The identity is now the single most important file you own.</strong> Lose it and every backup is random bytes. Keep it in at least two places that are not the VPS — a password manager and an offline copy — and prove it works every week by decrypting the <em>off-site</em> copy with it (10.4&#39;s schedule). Never paste it into a chat, a ticket or a slide; the lab above printed only the first characters of the public key.</p></div>
 
 <h3>Rotation: keep by day, week and month — and the trap in "keep the newest N"</h3>
-${slide('dv-10', 28, 'Xoay vòng GFS và cái bẫy "giữ N bản mới nhất"')}
+${slide('dv-10', 28, 'GFS rotation, and the trap of "keep the newest N"')}
 <p>Keeping every nightly backup forever fills the disk; keeping only the last seven means a mistake noticed after a week is unrecoverable. The usual compromise keeps recent copies densely and old ones sparsely — daily, weekly and monthly ("grandfather-father-son"):</p>
 <pre><code class="language-bash">#!/bin/bash
 <span class="tok-comment"># xoay-vong.sh &lt;thu-muc&gt; — giu 7 ban ngay + 4 ban Chu nhat + 6 ban mung 1; xoa phan con lai</span>
@@ -3134,7 +3134,7 @@ $ ls -l --time-style=+%d/%m | awk "NR&gt;1{print \\$5, \\$6, \\$7}"
 <li>I can list what a database dump does not contain and back up roles and Docker volumes.</li>
 <li>I can keep an encrypted copy off the machine that the server cannot delete, and rotate it safely.</li>
 </ul>
-${slide('dv-10', 30, 'Bảng tra nhanh Chương 10')}
+${slide('dv-10', 30, 'Quick reference: Chapter 10')}
 </div>
 
 <div class="ml-vi">

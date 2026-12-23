@@ -40,18 +40,18 @@ export default {
 <p>Slide 3–7 thuộc Bài 4.1 (Dockerfile đầu tiên, và ngữ cảnh dựng đo bằng megabyte thật), 8–13 thuộc 4.2 (các chỉ thị và cái giá của từng cái), 14–18 thuộc 4.3 (ENTRYPOINT + CMD, dạng shell so với dạng exec, script entrypoint), 19–23 thuộc 4.4 (ARG so với ENV, phạm vi stage, bí mật) và 24–29 thuộc 4.5 (năm công thức đã DỰNG và CHẠY thật). Ba slide cuối là những sai lầm hay gặp của chương, bảng tra nhanh và một buổi thực hành 45 phút. Mọi terminal và mọi con số là output THẬT, ghi tháng 9/2026 trên Docker Desktop 4.91 (Mac M1) và Docker Engine 29.6 (Linux) — vài con số trong đó ngược với điều bản cũ của chương này từng khẳng định, và bài giảng nói rõ ở chỗ cần nói.</p>
 </div>
 ${gallery('dk-04', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Dockerfile đầu tiên, đọc từng dòng'], [4, 'Dấu chấm là ngữ cảnh dựng'], [5, 'Không có .dockerignore: 398 MB bị gửi'],
-  [6, '.dockerignore'], [7, 'BuildKit chỉ gửi thứ COPY cần'],
-  [8, '18 chỉ thị theo cái giá'], [9, 'RUN: shell mới, lỗi bị nuốt'], [10, 'COPY so với ADD'],
-  [11, 'RUN chown -R nhân đôi ảnh'], [12, 'VOLUME và volume vô danh'], [13, 'Chỉ thị siêu dữ liệu'],
-  [14, 'ENTRYPOINT + CMD = lệnh cuối'], [15, 'Bảng CMD × ENTRYPOINT'], [16, 'Dạng shell: Alpine khác Debian'],
-  [17, 'Nháy đơn không phải JSON'], [18, 'Script entrypoint và exec "$@"'],
-  [19, 'ARG lúc dựng, ENV lúc chạy'], [20, 'ARG trước FROM'], [21, 'Bí mật: secret mount'],
-  [22, 'Bẫy NODE_ENV'], [23, 'ARG có sẵn và --build-arg gõ sai'],
-  [24, 'Năm công thức: kích thước thật'], [25, 'Công thức Node + TypeScript'], [26, 'Công thức Next.js standalone'],
-  [27, 'Ba cái bẫy Next.js'], [28, 'Công thức Python'], [29, 'Công thức Go và trang tĩnh'],
-  [30, 'Sai lầm hay gặp'], [31, 'Bảng tra nhanh'], [32, 'Thực hành chương 4'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Your first Dockerfile: one step per line, with a note beside each', 'Dockerfile đầu tiên, đọc từng dòng']], [4, ['The dot at the end of the command is the context, not the Dockerfile', 'Dấu chấm là ngữ cảnh dựng']], [5, ['No .dockerignore: 398 MB sent, .env and .git included', 'Không có .dockerignore: 398 MB bị gửi']],
+  [6, ['.dockerignore: the list of what must not get on board', '.dockerignore']], [7, ['BuildKit sends only what COPY needs, and only the part that changed', 'BuildKit chỉ gửi thứ COPY cần']],
+  [8, ['18 instructions, grouped by what each one costs', '18 chỉ thị theo cái giá']], [9, ['RUN: a new shell for each line, and errors inside a pipe are swallowed', 'RUN: shell mới, lỗi bị nuốt']], [10, ['COPY does exactly what you say; ADD does two extra surprising things', 'COPY so với ADD']],
+  [11, ['RUN chown -R after COPY = 160 MB doubled just to change ownership', 'RUN chown -R nhân đôi ảnh']], [12, ['VOLUME in an image: every run creates an anonymous volume', 'VOLUME và volume vô danh']], [13, ['Metadata instructions: 0 bytes, yet they decide what happens at run time', 'Chỉ thị siêu dữ liệu']],
+  [14, ['The final command = ENTRYPOINT + CMD; typed arguments replace CMD', 'ENTRYPOINT + CMD = lệnh cuối']], [15, ['The CMD × ENTRYPOINT table: which command really runs', 'Bảng CMD × ENTRYPOINT']], [16, ['Shell form: Alpine execs for you, Debian does NOT', 'Dạng shell: Alpine khác Debian']],
+  [17, ['Single quotes are not JSON ⇒ it silently becomes shell form', 'Nháy đơn không phải JSON']], [18, ['The entrypoint: prepare, then exec "$@", and the app becomes PID 1', 'Script entrypoint và exec "$@"']],
+  [19, ['ARG lives only during the build; ENV travels with the image to every container', 'ARG lúc dựng, ENV lúc chạy']], [20, ['An ARG before FROM can be used only in the FROM line', 'ARG trước FROM']], [21, ['A secret passed with --build-arg stays in the image; use a secret mount', 'Bí mật: secret mount']],
+  [22, ['ENV NODE_ENV=production set too early ⇒ tsc: not found', 'Bẫy NODE_ENV']], [23, ['Predefined ARGs come free, and BuildKit says nothing about a mistyped --build-arg', 'ARG có sẵn và --build-arg gõ sai']],
+  [24, ['5 real build recipes: the final image is 3–27 times lighter than the build stage', 'Năm công thức: kích thước thật']], [25, ['Recipe 1 · Node + TypeScript API, read line by line', 'Công thức Node + TypeScript']], [26, ['Recipe 2 · Next.js with output: standalone', 'Công thức Next.js standalone']],
+  [27, ['Three Next.js traps in containers, each tried by hand', 'Ba cái bẫy Next.js']], [28, ['Recipe 3 · Python: slim, two stages, PYTHONUNBUFFERED', 'Công thức Python']], [29, ['Recipes 4 &amp; 5 · Go at 13.6 MB and a static site behind nginx', 'Công thức Go và trang tĩnh']],
+  [30, ['Common mistakes', 'Sai lầm hay gặp']], [31, ['Quick reference', 'Bảng tra nhanh']], [32, ['Chapter 4 practice', 'Thực hành chương 4']],
 ])}
 `,
     },
@@ -69,7 +69,7 @@ ${gallery('dk-04', [
 <p class="lead">A Dockerfile is a script that produces an image. Every instruction runs in order, most of them create a layer (Lesson 1.2), and the result is a filesystem plus the metadata to start a process in it. This lesson builds a real application and then explains the part of <code>docker build</code> that nobody explains: the dot at the end.</p>
 
 <h3>A real application</h3>
-${slide('dk-04', 3, 'Dockerfile đầu tiên — mỗi dòng một bước, ghi chú bên lề từng dòng')}
+${slide('dk-04', 3, 'Your first Dockerfile: one step per line, with a note beside each')}
 <pre><code class="language-javascript">mkdir -p demo/src &amp;&amp; cd demo
 cat &gt; package.json &lt;&lt;'EOF'
 { "name": "demo", "version": "1.0.0", "type": "module",
@@ -157,7 +157,7 @@ demo:1.0        b2e6c98cd711        240MB         60.1MB</div>
 <div class="callout"><strong>Mac, Linux and Windows differ only in where the daemon lives.</strong> On Linux the CLI talks to <code>dockerd</code> on the same machine; on a Mac or on Windows with WSL2, <code>dockerd</code> runs inside Docker Desktop's Linux VM. Every command in this lesson is identical on all three. The one thing to watch on Windows is line endings: a Dockerfile or a <code>.sh</code> file saved with CRLF endings breaks in confusing ways (Lesson 4.3) — set your editor to LF for these files.</div>
 
 <h3>The dot at the end: the build context</h3>
-${slide('dk-04', 4, 'Dấu chấm cuối lệnh là ngữ cảnh — không phải Dockerfile')}
+${slide('dk-04', 4, 'The dot at the end of the command is the context, not the Dockerfile')}
 <pre><code class="language-bash"><span class="tok-comment"># These are three different things, and only one is the Dockerfile</span>
 docker build -t demo:1.0 .
 <span class="tok-comment">#                        ^ the BUILD CONTEXT — a directory that gets uploaded</span>
@@ -176,8 +176,8 @@ docker build -t demo:1.0 . 2&gt;&amp;1 | grep -E 'transferring context|FINISHED'
 <p>So with <em>this</em> Dockerfile (which copies <code>package.json</code>, <code>package-lock.json</code> and <code>src</code> by name), the <code>node_modules</code> on your disk is never sent: 29.59kB is the lockfile plus the source. The cost appears the moment a Dockerfile says <code>COPY . .</code> — which most real Dockerfiles do, including several later in this chapter. Then everything in the directory is sent, and everything that is sent ends up <strong>inside the image</strong>: your host's <code>node_modules</code>, your <code>.env</code>, your <code>.git</code>. The next section measures exactly that on a real project.</p>
 
 <h3>Measure your build context: what is really being sent</h3>
-${slide('dk-04', 5, 'Không có .dockerignore: 398 MB bị gửi đi — kèm cả .env và .git')}
-${slide('dk-04', 7, 'BuildKit chỉ gửi thứ COPY cần — và chỉ gửi phần đã đổi')}
+${slide('dk-04', 5, 'No .dockerignore: 398 MB sent, .env and .git included')}
+${slide('dk-04', 7, 'BuildKit sends only what COPY needs, and only the part that changed')}
 <p>You cannot see the build context directly — it lives inside the builder. But you can build a throwaway image whose only job is to copy the whole context and list it. The Dockerfile comes from standard input (<code>-f-</code>), so nothing is written to your project:</p>
 <pre><code class="language-bash">docker build --no-cache --progress=plain -t ctx-check -f- . &lt;&lt;'EOF'
 FROM busybox
@@ -213,13 +213,14 @@ public</div>
 <div class="callout warn"><strong>"It is fast on my machine" does not mean the context is fine.</strong> The incremental upload hides the size from you after the first build, but CI starts from nothing on every run, and — much worse — whatever <code>COPY . .</code> sends is inside the image you push. The quick test above is the honest one: if <code>ls -A /ctx</code> shows <code>.env</code>, <code>.git</code> or <code>node_modules</code>, your image contains them too.</div>
 
 <h3>.dockerignore fixes it</h3>
-${slide('dk-04', 6, '.dockerignore — danh sách những thứ không được lên xe')}
+${slide('dk-04', 6, '.dockerignore: the list of what must not get on board')}
 <pre><code class="language-bash">cat &gt; .dockerignore &lt;&lt;'EOF'
 # Never send these to the daemon
 node_modules
 .git
 .env
 .env.*
+.next
 dist
 build
 coverage
@@ -240,9 +241,9 @@ docker build -t demo:1.0 . 2&gt;&amp;1 | grep -E 'transferring context|FINISHED'
   <div class="kv"><span class="k">Security</span><span class="v">Excluding <code>.env</code> and <code>.git</code> means a careless <code>COPY . .</code> cannot bake your credentials or your entire commit history into a published image. This is the reason <code>.dockerignore</code> is not optional.</span></div>
   <div class="kv"><span class="k">Cache stability</span><span class="v">Files in the context that change constantly — logs, editor state, build output — invalidate the <code>COPY</code> layer even when your source did not change. Excluding them keeps the cache warm (Chapter 5).</span></div>
   <div class="kv"><span class="k">Correctness</span><span class="v">A host <code>node_modules</code> built on macOS contains macOS-native binaries. If it leaked into a Linux image, you would get the <code>sharp</code> error from Lesson 0.1 — inside the container this time.</span></div>
-  <div class="kv"><span class="k">Syntax</span><span class="v">Same pattern rules as <code>.gitignore</code>, with one addition: <code>!pattern</code> re-includes something excluded by an earlier line, so <code>*</code> then <code>!src</code> is a valid allow-list strategy.</span></div>
+  <div class="kv"><span class="k">Syntax</span><span class="v">Looks like <code>.gitignore</code>, with one difference that bites: a pattern is matched from the root of the context. <code>node_modules</code> or <code>.env</code> excludes only the one at the root. In a repository with sub-projects write <code>**/node_modules</code> and <code>**/.env</code>. <code>!pattern</code> re-includes something excluded by an earlier line, so <code>*</code> then <code>!src</code> is a valid allow-list strategy.</span></div>
 </div>
-<div class="callout ok"><strong>Write <code>.dockerignore</code> before you write the Dockerfile.</strong> It is a two-minute file that speeds up every build you will ever run in that repository and closes the most common accidental-secret leak. Start from your <code>.gitignore</code> and add <code>.git</code> itself — which <code>.gitignore</code> obviously never mentions and which is often the biggest single directory in the context.</div>
+<div class="callout ok"><strong>Write <code>.dockerignore</code> before you write the Dockerfile.</strong> It is a two-minute file that speeds up every build you will ever run in that repository and closes the most common accidental-secret leak. Start from your <code>.gitignore</code>, put <code>**/</code> in front of anything that also lives in subfolders, and add <code>.git</code> itself — which <code>.gitignore</code> obviously never mentions and which is often the biggest single directory in the context.</div>
 
 <h3>Reading the build output</h3>
 <pre><code class="language-bash">docker build -t demo:1.1 --progress=plain . 2&gt;&amp;1 | head -14</code></pre>
@@ -290,7 +291,7 @@ src</div>
   <div class="kv"><span class="k">Dockerfile</span><span class="v">A text file of instructions, read top to bottom, that describes how to build an image.</span></div>
   <div class="kv"><span class="k">Instruction</span><span class="v">One line keyword such as <code>FROM</code>, <code>RUN</code>, <code>COPY</code>; the file-changing ones produce a layer.</span></div>
   <div class="kv"><span class="k">Build context</span><span class="v">The directory given as the last argument of <code>docker build</code>; the only files <code>COPY</code> and <code>ADD</code> can read.</span></div>
-  <div class="kv"><span class="k">.dockerignore</span><span class="v">Patterns of files that are never sent to the builder, with the same syntax as <code>.gitignore</code>.</span></div>
+  <div class="kv"><span class="k">.dockerignore</span><span class="v">Patterns of files that are never sent to the builder. Similar to <code>.gitignore</code>, but matched from the root of the context.</span></div>
   <div class="kv"><span class="k">BuildKit</span><span class="v">The builder inside Docker that runs the steps, caches them and requests context files; the default since Engine 23.</span></div>
   <div class="kv"><span class="k">Tag</span><span class="v">The human name of an image, <code>name:version</code>, set with <code>-t</code>.</span></div>
   <div class="kv"><span class="k">Base image</span><span class="v">The image named in <code>FROM</code>: the starting filesystem your instructions build on.</span></div>
@@ -483,6 +484,7 @@ node_modules
 .git
 .env
 .env.*
+.next
 dist
 build
 coverage
@@ -503,9 +505,9 @@ docker build -t demo:1.0 . 2&gt;&amp;1 | grep -E 'transferring context|FINISHED'
   <div class="kv"><span class="k">An ninh</span><span class="v">Loại trừ <code>.env</code> và <code>.git</code> nghĩa là một lệnh <code>COPY . .</code> cẩu thả KHÔNG THỂ nướng thông tin đăng nhập hay toàn bộ lịch sử commit của bạn vào một cái ảnh đã công bố. Đây là lý do <code>.dockerignore</code> không phải tuỳ chọn.</span></div>
   <div class="kv"><span class="k">Cache ổn định</span><span class="v">Những file trong ngữ cảnh mà đổi liên tục — log, trạng thái trình soạn thảo, kết quả build — sẽ vô hiệu hoá tầng <code>COPY</code> ngay cả khi mã nguồn không đổi. Loại chúng ra giữ cho cache còn ấm (Chương 5).</span></div>
   <div class="kv"><span class="k">Tính đúng đắn</span><span class="v">Một <code>node_modules</code> của máy chủ được dựng trên macOS thì chứa các chương trình native của macOS. Nếu nó rò vào một cái ảnh Linux thì bạn sẽ nhận đúng cái lỗi <code>sharp</code> của Bài 0.1 — lần này là BÊN TRONG container.</span></div>
-  <div class="kv"><span class="k">Cú pháp</span><span class="v">Cùng luật mẫu với <code>.gitignore</code>, cộng một điểm: <code>!mẫu</code> nhận lại thứ đã bị một dòng trước loại ra, nên <code>*</code> rồi <code>!src</code> là một chiến lược danh-sách-cho-phép hợp lệ.</span></div>
+  <div class="kv"><span class="k">Cú pháp</span><span class="v">Trông giống <code>.gitignore</code>, nhưng khác một điểm dễ dính: mẫu được so từ gốc của ngữ cảnh. <code>node_modules</code> hay <code>.env</code> chỉ loại cái nằm ngay ở gốc. Kho mã có nhiều dự án con thì viết <code>**/node_modules</code> và <code>**/.env</code>. <code>!mẫu</code> nhận lại thứ đã bị một dòng trước loại ra, nên <code>*</code> rồi <code>!src</code> là một chiến lược danh-sách-cho-phép hợp lệ.</span></div>
 </div>
-<div class="callout ok"><strong>Hãy viết <code>.dockerignore</code> TRƯỚC khi viết Dockerfile.</strong> Nó là một cái file hai phút, làm nhanh mọi lượt dựng bạn sẽ chạy trong kho mã đó và bịt lại chỗ rò bí mật vô tình phổ biến nhất. Hãy bắt đầu từ <code>.gitignore</code> của bạn rồi thêm chính <code>.git</code> vào — thứ mà <code>.gitignore</code> hiển nhiên không bao giờ nhắc tới và thường là thư mục đơn lẻ lớn nhất trong ngữ cảnh.</div>
+<div class="callout ok"><strong>Hãy viết <code>.dockerignore</code> TRƯỚC khi viết Dockerfile.</strong> Nó là một cái file hai phút, làm nhanh mọi lượt dựng bạn sẽ chạy trong kho mã đó và bịt lại chỗ rò bí mật vô tình phổ biến nhất. Hãy bắt đầu từ <code>.gitignore</code> của bạn, thêm <code>**/</code> trước những thứ còn nằm cả trong thư mục con, rồi thêm chính <code>.git</code> vào — thứ mà <code>.gitignore</code> hiển nhiên không bao giờ nhắc tới và thường là thư mục đơn lẻ lớn nhất trong ngữ cảnh.</div>
 
 <h3>Đọc output lúc dựng</h3>
 <pre><code class="language-bash">docker build -t demo:1.1 --progress=plain . 2&gt;&amp;1 | head -14</code></pre>
@@ -553,7 +555,7 @@ src</div>
   <div class="kv"><span class="k">Dockerfile (công thức dựng ảnh)</span><span class="v">File chữ chứa các chỉ thị, đọc từ trên xuống, mô tả cách dựng ra một ảnh.</span></div>
   <div class="kv"><span class="k">Instruction (chỉ thị)</span><span class="v">Từ khoá đầu dòng như <code>FROM</code>, <code>RUN</code>, <code>COPY</code>; những cái làm đổi file thì sinh ra một tầng.</span></div>
   <div class="kv"><span class="k">Build context (ngữ cảnh dựng)</span><span class="v">Thư mục ở tham số cuối của <code>docker build</code>; là những file DUY NHẤT mà <code>COPY</code> và <code>ADD</code> đọc được.</span></div>
-  <div class="kv"><span class="k">.dockerignore (danh sách bỏ qua)</span><span class="v">Các mẫu file không bao giờ được gửi tới bộ dựng, cú pháp giống <code>.gitignore</code>.</span></div>
+  <div class="kv"><span class="k">.dockerignore (danh sách bỏ qua)</span><span class="v">Các mẫu file không bao giờ được gửi tới bộ dựng. Gần giống <code>.gitignore</code>, nhưng so từ gốc của ngữ cảnh.</span></div>
   <div class="kv"><span class="k">BuildKit (bộ dựng)</span><span class="v">Phần bên trong Docker chạy các bước, lưu đệm chúng và xin file ngữ cảnh; mặc định từ Engine 23.</span></div>
   <div class="kv"><span class="k">Tag (nhãn ảnh)</span><span class="v">Tên người đọc được của một ảnh, dạng <code>tên:phiên-bản</code>, đặt bằng <code>-t</code>.</span></div>
   <div class="kv"><span class="k">Base image (ảnh nền)</span><span class="v">Ảnh ghi ở dòng <code>FROM</code>: hệ thống file khởi điểm mà các chỉ thị của bạn xây lên trên.</span></div>
@@ -593,7 +595,7 @@ src</div>
 <h3>🔗 Connected lessons</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-17-1-anh-docker" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 17.1 — The image: 440MB down to 58,8MB</span><span class="lc-sub">A Dockerfile for a real API, taking the image from 440 MB to 58.8 MB.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 17.1 — The image: 440MB down to 58.8MB</span><span class="lc-sub">A Dockerfile for a real API, taking the image from 440 MB to 58.8 MB.</span></span>
   <span class="lc-cta">OPEN LESSON →</span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-4-2-semver-lockfile" target="_blank" rel="noopener">
@@ -630,7 +632,7 @@ src</div>
 <p class="lead">There are eighteen Dockerfile instructions (seventeen if you skip the deprecated <code>MAINTAINER</code> — an earlier version of this lesson said seventeen). You will use nine of them constantly, four occasionally, and the rest almost never — but several of the ones you use daily have behaviour that is not obvious, and two of them are actively dangerous in your own images.</p>
 
 <h3>Start with the syntax line</h3>
-${slide('dk-04', 8, '18 chỉ thị — nhóm theo cái giá mỗi chỉ thị phải trả')}
+${slide('dk-04', 8, '18 instructions, grouped by what each one costs')}
 <pre><code># syntax=docker/dockerfile:1
 FROM node:22-alpine
 …</code></pre>
@@ -650,7 +652,7 @@ FROM scratch                           <span class="tok-comment"># completely em
 </div>
 
 <h3>RUN — the one that costs money</h3>
-${slide('dk-04', 9, 'RUN: mỗi dòng một shell mới — và lỗi giữa ống dẫn bị nuốt')}
+${slide('dk-04', 9, 'RUN: a new shell for each line, and errors inside a pipe are swallowed')}
 <pre><code><span class="tok-comment"># Shell form: runs via /bin/sh -c, so &amp;&amp; || | \$VAR all work</span>
 RUN apk add --no-cache curl &amp;&amp; rm -rf /var/cache/apk/*
 
@@ -707,7 +709,7 @@ RUN wget -qO- http://host.docker.internal:18041/install.sh | sh</code></pre>
 <p><strong>③ The failure at the start of a pipe is swallowed.</strong> The install script URL returned 404 (a local test server stood in for a real one), <code>sh</code> received empty input, executed nothing and exited 0 — so the step is green and nothing was installed. The exit status of a pipe is that of its last command. <code>SHELL [… "-o", "pipefail" …]</code> makes the whole pipe fail if any part fails, for every <code>RUN</code> after it. Alpine's busybox <code>sh</code> supports it, so you do not need bash for this.</p>
 
 <h3>COPY versus ADD</h3>
-${slide('dk-04', 10, 'COPY làm đúng điều bạn nói — ADD làm thêm hai việc bất ngờ')}
+${slide('dk-04', 10, 'COPY does exactly what you say; ADD does two extra surprising things')}
 <pre><code>COPY package.json ./                        <span class="tok-comment"># the one you want, 95% of the time</span>
 COPY --chown=node:node src ./src            <span class="tok-comment"># set ownership as you copy</span>
 COPY --chmod=755 entrypoint.sh /usr/local/bin/
@@ -756,7 +758,7 @@ RUN cat /v.txt</code></pre>
 </table>
 
 <h3>The metadata instructions</h3>
-${slide('dk-04', 13, 'Chỉ thị siêu dữ liệu: 0 byte nhưng quyết định lúc chạy')}
+${slide('dk-04', 13, 'Metadata instructions: 0 bytes, yet they decide what happens at run time')}
 <pre><code>WORKDIR /app                              <span class="tok-comment"># stateful; creates the dir; use absolute paths</span>
 ENV NODE_ENV=production PORT=3000         <span class="tok-comment"># available at build AND run time</span>
 EXPOSE 3000/tcp                           <span class="tok-comment"># documentation + a hint for -P</span>
@@ -786,7 +788,7 @@ SHELL ["/bin/bash", "-eo", "pipefail", "-c"]   <span class="tok-comment"># chang
 </table>
 
 <h3>Measured: what RUN chown -R really costs</h3>
-${slide('dk-04', 11, 'RUN chown -R sau COPY = nhân đôi 160 MB chỉ để đổi quyền')}
+${slide('dk-04', 11, 'RUN chown -R after COPY = 160 MB doubled just to change ownership')}
 <p>The pitfall at the end of this lesson says <code>RUN chown -R</code> duplicates files. Here is the measurement, on the course's Mac: a <code>node_modules</code> of 4,467 files (TypeScript and Prisma), copied into <code>node:22-alpine</code> two ways.</p>
 <pre><code class="language-dockerfile"># A — copy, then change the owner
 COPY --from=deps /app/node_modules ./node_modules
@@ -804,7 +806,7 @@ chown:b    a15c96f73d3e        433MB          103MB</div>
 <p>The <code>chown</code> layer is exactly as big as the <code>COPY</code> layer, because changing a file's owner is a write and every written file is copied up whole into the new layer (Lesson 1.2). Version B is 205MB lighter on disk and 44MB lighter to download, for the same result.</p>
 
 <h3>VOLUME — usually a mistake in your own image</h3>
-${slide('dk-04', 12, 'VOLUME trong ảnh: mỗi lần run đẻ một volume vô danh')}
+${slide('dk-04', 12, 'VOLUME in an image: every run creates an anonymous volume')}
 <pre><code class="language-bash">docker build -t voltest - &lt;&lt;'EOF'
 FROM alpine
 VOLUME /data
@@ -1209,7 +1211,7 @@ volume 6fb8fab50e078a21308a967271fab7ecd6813b625a9eddaece85168e52345b60 -&gt; /d
 <p class="lead">These two instructions decide what actually runs, and the relationship between them is the single most misunderstood thing in a Dockerfile. The rule is one sentence: <strong>ENTRYPOINT is the program, CMD is its default arguments, and the final command is the two concatenated.</strong> Everything else follows.</p>
 
 <h3>The truth table</h3>
-${slide('dk-04', 14, 'Lệnh cuối = ENTRYPOINT + CMD — tham số gõ thêm thay CMD')}
+${slide('dk-04', 14, 'The final command = ENTRYPOINT + CMD; typed arguments replace CMD')}
 <pre><code class="language-bash">demo() { docker build -q -t tt - &gt;/dev/null; docker run --rm tt \$@; }
 
 <span class="tok-comment"># 1. CMD alone, exec form</span>
@@ -1242,7 +1244,7 @@ goodbye</div>
 </div>
 
 <h3>The full grid: what actually runs</h3>
-${slide('dk-04', 15, 'Bảng CMD × ENTRYPOINT: lệnh nào thật sự chạy')}
+${slide('dk-04', 15, 'The CMD × ENTRYPOINT table: which command really runs')}
 <p>The Dockerfile reference has a table of every combination. Read each cell as "the command line that PID 1 is started with":</p>
 <table>
 <tr><th></th><th>No ENTRYPOINT</th><th><code>ENTRYPOINT exec_entry p1_entry</code> (shell form)</th><th><code>ENTRYPOINT ["exec_entry", "p1_entry"]</code> (exec form)</th></tr>
@@ -1272,7 +1274,7 @@ E=["echo","E:"] C=null</div>
 </table>
 
 <h3>Shell form versus exec form, again</h3>
-${slide('dk-04', 16, 'Dạng shell: Alpine tự exec giùm — Debian thì KHÔNG')}
+${slide('dk-04', 16, 'Shell form: Alpine execs for you, Debian does NOT')}
 <pre><code class="language-bash">docker build -q -t sf - &lt;&lt;'EOF' &gt;/dev/null
 FROM alpine
 CMD sleep 600
@@ -1318,7 +1320,7 @@ hi \$NAME</div>
 <p>Exec form does not invoke a shell, so there is nothing to expand <code>\$NAME</code>. When you genuinely need shell features — a variable, a pipe, a conditional — be explicit about it: <code>CMD ["sh", "-c", "exec node server.js --port \$PORT"]</code>. Note the <code>exec</code>: it replaces the shell with your process, so you get variable expansion <em>and</em> correct signal handling.</p>
 
 <h3>Proof: single quotes quietly turn exec form into shell form</h3>
-${slide('dk-04', 17, 'Nháy đơn không phải JSON ⇒ lặng lẽ thành dạng shell')}
+${slide('dk-04', 17, 'Single quotes are not JSON ⇒ it silently becomes shell form')}
 <pre><code class="language-bash">printf "FROM alpine\\nCMD ['echo', 'hi']\\n" | docker build -t sq -
 docker run --rm sq; echo "exit=\$?"
 docker image inspect sq --format '{{json .Config.Cmd}}'</code></pre>
@@ -1329,7 +1331,7 @@ exit=127
 <p>Real output on the course's Mac. Read the three lines together: the builder warns (in yellow, once), the container runs <code>/bin/sh -c "['echo', 'hi']"</code>, the shell looks for a program literally called <code>[echo,</code>, and exit code 127 means "command not found" (Lesson 1.3). <code>docker image inspect … {{json .Config.Cmd}}</code> is the ten-second check that settles any doubt: an exec-form image shows <code>["echo","hi"]</code>.</p>
 
 <h3>The entrypoint script pattern</h3>
-${slide('dk-04', 18, 'Entrypoint: chuẩn bị xong, exec "$@" — app thành PID 1')}
+${slide('dk-04', 18, 'The entrypoint: prepare, then exec "$@", and the app becomes PID 1')}
 <pre><code class="language-bash">cat &gt; entrypoint.sh &lt;&lt;'EOF'
 #!/bin/sh
 set -e
@@ -1816,7 +1818,7 @@ docker rmi sf ef ep noexp tt &gt;/dev/null 2&gt;&amp;1; rm -f entrypoint.sh</cod
 <p class="lead">Both set a variable. One exists only while the image is being built and then vanishes; the other is baked into the image and is there for every container that ever runs it. Confusing them produces two very specific failures: a variable that is mysteriously empty at run time, and a secret published to everyone who pulls your image.</p>
 
 <h3>The difference, demonstrated</h3>
-${slide('dk-04', 19, 'ARG chỉ sống lúc dựng — ENV đi theo ảnh tới mọi container')}
+${slide('dk-04', 19, 'ARG lives only during the build; ENV travels with the image to every container')}
 <pre><code class="language-bash">docker build -q -t argenv - &lt;&lt;'EOF' &gt;/dev/null
 FROM alpine
 ARG BUILD_ONLY=from-arg
@@ -1888,7 +1890,7 @@ https://api.example.com</div>
 </div>
 
 <h3>Scope: the rule that catches everyone</h3>
-${slide('dk-04', 20, 'ARG trước FROM chỉ dùng được trong dòng FROM')}
+${slide('dk-04', 20, 'An ARG before FROM can be used only in the FROM line')}
 <pre><code># syntax=docker/dockerfile:1
 ARG NODE_VERSION=22                      <span class="tok-comment"># before FROM: only usable IN FROM lines</span>
 
@@ -1915,7 +1917,7 @@ RUN echo "stage cuối thấy: '&#36;{ALPINE_VERSION}'"</code></pre>
 <div class="callout warn"><strong>An <code>ARG</code> declared before the first <code>FROM</code> is outside every stage.</strong> It can be used in <code>FROM</code> lines and nowhere else. To use it inside a stage you must write <code>ARG NAME</code> again in that stage — with no value, which inherits the outer one. This is documented and still surprises everyone once, because the symptom is a silently empty variable rather than an error. The same applies per stage in a multi-stage build: each stage needs its own re-declaration.</div>
 
 <h3>The build args Docker gives you for free</h3>
-${slide('dk-04', 23, 'ARG có sẵn miễn phí — và --build-arg gõ sai thì BuildKit im lặng')}
+${slide('dk-04', 23, 'Predefined ARGs come free, and BuildKit says nothing about a mistyped --build-arg')}
 <pre><code># syntax=docker/dockerfile:1
 FROM --platform=\$BUILDPLATFORM alpine
 ARG TARGETPLATFORM TARGETOS TARGETARCH BUILDPLATFORM
@@ -1933,7 +1935,7 @@ building on linux/arm64 for linux/amd64 (linux/amd64)</div>
 </div>
 
 <h3>ARG is not a secret</h3>
-${slide('dk-04', 21, 'Bí mật qua --build-arg ở lại trong ảnh — dùng secret mount')}
+${slide('dk-04', 21, 'A secret passed with --build-arg stays in the image; use a secret mount')}
 <pre><code class="language-bash">docker build --build-arg NPM_TOKEN=npm_SuperSecret123 -q -t leaky - &lt;&lt;'EOF' &gt;/dev/null
 FROM alpine
 ARG NPM_TOKEN
@@ -1958,7 +1960,7 @@ docker history safe --no-trunc --format '{{.CreatedBy}}' | grep -ci token</code>
 <p class="note-ct">The leak above is re-run on Docker 29 (course's Mac). An earlier version showed a single line; the full picture is worse. Build it without <code>-q</code> and BuildKit warns — <code>WARN: SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ARG "NPM_TOKEN")</code> — but still builds, and the step line of the log prints the command with the token already substituted (<code>RUN echo "//registry.npmjs.org/:_authToken=npm_SuperSecret123" …</code>), in a log CI keeps for months. And <code>docker history</code> records it twice: in the <code>ARG</code> line and in the <code>RUN |1 NPM_TOKEN=…</code> line, because BuildKit writes every build argument a <code>RUN</code> used into that step's history. With the secret mount, checked the same way: <code>grep -ci token</code> prints <code>0</code>, and <code>docker run --rm safe ls /root/.npmrc</code> answers <code>No such file or directory</code> — the file existed only during that one <code>RUN</code>.</p>
 
 <h3>The NODE_ENV trap</h3>
-${slide('dk-04', 22, 'ENV NODE_ENV=production đặt quá sớm ⇒ tsc: not found')}
+${slide('dk-04', 22, 'ENV NODE_ENV=production set too early ⇒ tsc: not found')}
 <pre><code><span class="tok-comment"># Looks reasonable, breaks the build</span>
 FROM node:22-alpine
 ENV NODE_ENV=production          <span class="tok-comment"># ← set too early</span>
@@ -2301,7 +2303,7 @@ ERROR: process "/bin/sh -c npm run build" did not complete successfully: exit co
 <p class="lead">Five Dockerfiles you can copy and adapt today. Each is the shape the ecosystem has converged on, with the reasoning next to each decision — and each has one trap that is specific to that language and that costs an afternoon if you meet it fresh.</p>
 
 <h3>1 · A Node API (Express, Fastify, NestJS)</h3>
-${slide('dk-04', 25, 'Công thức 1 · API Node + TypeScript — đọc từng dòng')}
+${slide('dk-04', 25, 'Recipe 1 · Node + TypeScript API, read line by line')}
 <pre><code># syntax=docker/dockerfile:1
 FROM node:22-alpine AS deps
 WORKDIR /app
@@ -2351,7 +2353,7 @@ api Up 3 hours (healthy)</div>
 <p>Four things to read in that output: the image is 240MB, of which 229MB is <code>node:22-alpine</code> — the recipe added 11MB of production dependencies and compiled JavaScript, and no TypeScript; PID 1 is <code>node</code> itself (exec form), running as the <code>node</code> user, not root; and the <code>HEALTHCHECK</code> turned the status into <code>(healthy)</code> once its first check passed. The first image the old <code>ENV NODE_ENV=production</code> version of this app produced never got that far — it failed at <code>tsc: not found</code> (Lesson 4.4).</p>
 
 <h3>2 · Next.js, with standalone output</h3>
-${slide('dk-04', 26, 'Công thức 2 · Next.js với output: standalone')}
+${slide('dk-04', 26, 'Recipe 2 · Next.js with output: standalone')}
 <pre><code class="language-javascript"><span class="tok-comment">// next.config.js — this line is what makes the image small</span>
 module.exports = { output: 'standalone' };</code></pre>
 <pre><code class="language-bash"># syntax=docker/dockerfile:1
@@ -2387,7 +2389,7 @@ CMD ["node", "server.js"]</code></pre>
 </div>
 
 <h3>Built and run for real: three Next.js traps, reproduced</h3>
-${slide('dk-04', 27, 'Ba cái bẫy Next.js trong container — đã thử tận tay')}
+${slide('dk-04', 27, 'Three Next.js traps in containers, each tried by hand')}
 <p>A minimal App Router project on Next.js 16.3.6 (one page that prints <code>process.env.NEXT_PUBLIC_API_URL</code>, a stylesheet, and <code>public/logo.svg</code>), built with the recipe above in 68 seconds:</p>
 <pre><code class="language-bash">docker build --build-arg NEXT_PUBLIC_API_URL=https://api.vidu.vn -t web:1.0 .
 docker build --target build --build-arg NEXT_PUBLIC_API_URL=https://api.vidu.vn -t web:fat .
@@ -2419,7 +2421,7 @@ API: &lt;!-- --&gt;https://api.vidu.vn&lt;/p&gt;&lt;img src="/logo.svg" alt="log
 <p>The build-time value wins, even though the page is server-rendered on every request (<code>dynamic = 'force-dynamic'</code>): Next replaces <code>process.env.NEXT_PUBLIC_*</code> with a string literal at build time in server code too. One image per environment, or read a non-<code>NEXT_PUBLIC_</code> variable on the server.</p>
 
 <h3>3 · Python (FastAPI, Django)</h3>
-${slide('dk-04', 28, 'Công thức 3 · Python: slim, hai stage, PYTHONUNBUFFERED')}
+${slide('dk-04', 28, 'Recipe 3 · Python: slim, two stages, PYTHONUNBUFFERED')}
 <pre><code># syntax=docker/dockerfile:1
 FROM python:3.12-slim AS build
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_CACHE_DIR=1
@@ -2472,7 +2474,7 @@ INFO:     Started server process [1]
 <p>The <code>print()</code> line is simply missing in the second container — it is sitting in stdout's buffer, while uvicorn's own log lines (written to stderr) still appear. That half-working state is what makes the bug so confusing.</p>
 
 <h3>4 · Go (or Rust) — a static binary</h3>
-${slide('dk-04', 29, 'Công thức 4 &amp; 5 · Go 13,6 MB và trang tĩnh sau nginx')}
+${slide('dk-04', 29, 'Recipes 4 &amp; 5 · Go at 13.6 MB and a static site behind nginx')}
 <pre><code># syntax=docker/dockerfile:1
 FROM --platform=\$BUILDPLATFORM golang:1.23-alpine AS build
 WORKDIR /src
@@ -2550,7 +2552,7 @@ Cache-Control: public, immutable</div>
 </table>
 
 <h3>What all five have in common</h3>
-${slide('dk-04', 24, '5 công thức dựng thật: ảnh cuối nhẹ hơn stage dựng 3–27 lần')}
+${slide('dk-04', 24, '5 real build recipes: the final image is 3–27 times lighter than the build stage')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Dependencies before source</span><span class="lz-t">COPY package.json → install → COPY .</span><span class="lz-d">The single most valuable ordering decision. Chapter 5 measures exactly what it saves.</span></div>
   <div class="lz-step"><span class="lz-k">Build tools stay in the build stage</span><span class="lz-t">compilers, dev dependencies, source</span><span class="lz-d">Nothing that only the build needed appears in the final image. Chapter 6 pushes this further.</span></div>
@@ -2927,7 +2929,7 @@ ${slide('dk-04', 24, '5 công thức dựng thật: ảnh cuối nhẹ hơn stag
 <h3>🔗 Connected lessons</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-17-1-anh-docker" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 17.1 — The image: 440MB down to 58,8MB</span><span class="lc-sub">Recipe one applied to a real API: 440 MB down to 58.8 MB.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 17.1 — The image: 440MB down to 58.8MB</span><span class="lc-sub">Recipe one applied to a real API: 440 MB down to 58.8 MB.</span></span>
   <span class="lc-cta">OPEN LESSON →</span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/nextjs/learn?lessonSlug=nextjs-20-3-docker" target="_blank" rel="noopener">
@@ -2981,7 +2983,7 @@ ${slide('dk-04', 24, '5 công thức dựng thật: ảnh cuối nhẹ hơn stag
 <li>I can tell which values live at build time (<code>ARG</code>) and which at run time (<code>ENV</code>, <code>-e</code>), and pass a secret without leaving it in <code>docker history</code>.</li>
 <li>I can containerise a Next.js app with <code>output: 'standalone'</code> and avoid its three traps.</li>
 </ul>
-${slide('dk-04', 31, 'Bảng tra nhanh Chương 4')}
+${slide('dk-04', 31, 'Quick reference: Chapter 4')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 4 · Kiểm tra</span>

@@ -36,8 +36,8 @@ const taiLieu = doc('ite303c-0-0-tai-lieu', '📚 Course materials & references|
 </ul>
 <h3>🇻🇳 Vietnam legal texts</h3>
 <ul>
-<li>Luật An ninh mạng 2018 · Luật An toàn thông tin mạng 2015</li>
-<li>Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân · Luật Sở hữu trí tuệ</li>
+<li>Law on Cybersecurity 2018 (Luật An ninh mạng) · Law on Cyberinformation Security 2015 (Luật An toàn thông tin mạng)</li>
+<li>Decree 13/2023 on personal data protection · Law on Intellectual Property (Luật Sở hữu trí tuệ)</li>
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>
 <ol>
@@ -496,7 +496,7 @@ const c8 = doc('ite303c-8-1-professional-responsibility', '8.1 — Professional 
 6. Reflect         - what would prevent this next time?
 </code></pre>
 <h3>The Vietnam legal context</h3>
-<p>Key laws frame IT work in Vietnam: <strong>Luật An toàn thông tin mạng (2015)</strong>, <strong>Luật An ninh mạng (2018)</strong>, <strong>Nghị định 13/2023</strong> on personal data, and the <strong>Luật Sở hữu trí tuệ</strong>. Ethics and law overlap but are not identical — aim to satisfy both.</p>
+<p>Key laws frame IT work in Vietnam: <strong>Law on Cyberinformation Security (2015)</strong>, <strong>Law on Cybersecurity (2018)</strong>, <strong>Decree 13/2023</strong> on personal data, and the <strong>Law on Intellectual Property</strong>. Ethics and law overlap but are not identical — aim to satisfy both.</p>
 <div class="callout"><span class="badge">Document your reasoning</span> The best protection — professionally and legally — is a clear, dated record of the facts you saw, the options you weighed and why you chose as you did.</div>`,
     `<span class="eyebrow">ITE303c · Chương 8 · Bài 8.1</span>
 <h2>Trách nhiệm nghề nghiệp, tố giác &amp; bối cảnh pháp lý Việt Nam</h2>
@@ -545,15 +545,15 @@ export default {
     requirements: 'Không cần nền kỹ thuật sâu. Nên có hiểu biết cơ bản về cách hệ thống phần mềm và dữ liệu vận hành để soi các tình huống thực tế.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách Quinn/Tavani/Reynolds, ACM/IEEE Code, luật Việt Nam.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Đạo đức CNTT là gì, khác luật ra sao, lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Lý thuyết đạo đức|||Chapter 1 — Moral theories', description: 'Vị lợi, nghĩa vụ luận, đức hạnh; soi một tình huống.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Quy tắc nghề nghiệp|||Chapter 2 — Professional codes', description: 'Bộ Quy tắc ACM & tám nguyên tắc IEEE/ACM.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Quyền riêng tư & dữ liệu|||Chapter 3 — Privacy & data', description: 'Nguyên tắc bảo vệ dữ liệu, GDPR, NĐ 13/2023.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Sở hữu trí tuệ|||Chapter 4 — Intellectual property', description: 'Bản quyền, sáng chế, giấy phép mã nguồn mở.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — An ninh & tội phạm|||Chapter 5 — Security & crime', description: 'Tam giác CIA, tội phạm máy tính, tiết lộ có trách nhiệm.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Ngôn luận & kiểm duyệt|||Chapter 6 — Speech & moderation', description: 'Tự do ngôn luận, kiểm duyệt, thuật toán khuếch đại.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Đạo đức AI|||Chapter 7 — AI ethics', description: 'Thiên lệch thuật toán, minh bạch, giải trình, tự động hoá.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Trách nhiệm & pháp lý|||Chapter 8 — Responsibility & law', description: 'Tố giác, khung ra quyết định, pháp luật CNTT Việt Nam.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách Quinn/Tavani/Reynolds, ACM/IEEE Code, luật Việt Nam.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Đạo đức CNTT là gì, khác luật ra sao, lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — Moral theories|||Chương 1 — Lý thuyết đạo đức', description: 'Vị lợi, nghĩa vụ luận, đức hạnh; soi một tình huống.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Professional codes|||Chương 2 — Quy tắc nghề nghiệp', description: 'Bộ Quy tắc ACM & tám nguyên tắc IEEE/ACM.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Privacy & data|||Chương 3 — Quyền riêng tư & dữ liệu', description: 'Nguyên tắc bảo vệ dữ liệu, GDPR, NĐ 13/2023.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Intellectual property|||Chương 4 — Sở hữu trí tuệ', description: 'Bản quyền, sáng chế, giấy phép mã nguồn mở.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Security & crime|||Chương 5 — An ninh & tội phạm', description: 'Tam giác CIA, tội phạm máy tính, tiết lộ có trách nhiệm.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Speech & moderation|||Chương 6 — Ngôn luận & kiểm duyệt', description: 'Tự do ngôn luận, kiểm duyệt, thuật toán khuếch đại.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — AI ethics|||Chương 7 — Đạo đức AI', description: 'Thiên lệch thuật toán, minh bạch, giải trình, tự động hoá.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Responsibility & law|||Chương 8 — Trách nhiệm & pháp lý', description: 'Tố giác, khung ra quyết định, pháp luật CNTT Việt Nam.', lessons: [c8, c8q] },
   ],
 };

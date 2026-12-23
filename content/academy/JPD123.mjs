@@ -73,23 +73,23 @@ const SPEC = {
 </div>
 <a class="link-card dl" href="https://quizlet.com/vn/952402606/tu-vung-jpd123-minthep-flash-cards/" target="_blank" rel="noopener">
   <span class="lc-ico">🃏</span>
-  <span class="lc-body"><span class="lc-title">Quizlet — Từ vựng JPD123</span><span class="lc-sub">Bộ thẻ từ vựng cả học phần</span></span>
-  <span class="lc-cta">MỞ QUIZLET →</span>
+  <span class="lc-body"><span class="lc-title">Quizlet — JPD123 vocabulary</span><span class="lc-sub">Vocabulary cards for the whole course</span></span>
+  <span class="lc-cta">OPEN QUIZLET →</span>
 </a>
 <a class="link-card dl" href="https://quizlet.com/vn/956075868/kanji-jpd123-flash-cards/" target="_blank" rel="noopener">
   <span class="lc-ico">🈶</span>
-  <span class="lc-body"><span class="lc-title">Quizlet — Kanji JPD123</span><span class="lc-sub">Bộ thẻ Hán tự của học phần</span></span>
-  <span class="lc-cta">MỞ QUIZLET →</span>
+  <span class="lc-body"><span class="lc-title">Quizlet — Kanji JPD123</span><span class="lc-sub">Kanji cards for the course</span></span>
+  <span class="lc-cta">OPEN QUIZLET →</span>
 </a>
 <a class="link-card dl" href="https://thepkz.github.io/minthep-portfolio/blog/textblog-2.html" target="_blank" rel="noopener">
   <span class="lc-ico">📝</span>
-  <span class="lc-body"><span class="lc-title">Blog tham khảo — Min Thep, JPD123</span><span class="lc-sub">Tính từ い/な, thể て và so sánh, một trang</span></span>
-  <span class="lc-cta">ĐỌC BLOG →</span>
+  <span class="lc-body"><span class="lc-title">Blog tham khảo — Min Thep, JPD123</span><span class="lc-sub">い/な adjectives, the て form and comparisons on one page</span></span>
+  <span class="lc-cta">READ THE BLOG →</span>
 </a>
 <a class="link-card dl" href="https://drive.google.com/file/d/1MLvq1RWvAXTsVs8m36yyN4lOaRkJu9L4/view?usp=sharing" target="_blank" rel="noopener">
   <span class="lc-ico">📘</span>
-  <span class="lc-body"><span class="lc-title">Dekiru Nihongo — Sơ cấp (PDF)</span><span class="lc-sub">Giáo trình dùng chung với JPD113</span></span>
-  <span class="lc-cta">TẢI VỀ →</span>
+  <span class="lc-body"><span class="lc-title">Dekiru Nihongo — Beginner (PDF)</span><span class="lc-sub">The textbook shared with JPD113</span></span>
+  <span class="lc-cta">DOWNLOAD →</span>
 </a>
 </div>
 <div class="ml-vi">
@@ -171,14 +171,14 @@ const SPEC = {
   <thead><tr><th>Component</th><th>Parts</th><th>Weight</th><th>Completion criterion</th></tr></thead>
   <tbody>
     <tr><td>Kiểm tra nhỏ — small tests</td><td>2</td><td><b>40%</b></td><td>&gt; 0</td></tr>
-    <tr><td>Tham gia giờ học tại giảng đường — classroom participation</td><td>1</td><td><b>15%</b></td><td>&gt; 0</td></tr>
-    <tr><td><b>Thi cuối kỳ — final exam</b></td><td>2</td><td><b>45%</b></td><td><b>4</b></td></tr>
-    <tr><td>&nbsp;&nbsp;↳ Thi cuối kỳ: Nói — <b>speaking</b></td><td>1</td><td>30%</td><td>&gt; 0</td></tr>
-    <tr><td>&nbsp;&nbsp;↳ Thi cuối kỳ: Từ vựng, ngữ pháp, chữ Hán, đọc hiểu — <b>written</b> (vocabulary, grammar, kanji, reading)</td><td>1</td><td>15%</td><td>&gt; 0</td></tr>
+    <tr><td>Classroom participation (Tham gia giờ học tại giảng đường)</td><td>1</td><td><b>15%</b></td><td>&gt; 0</td></tr>
+    <tr><td><b>Final exam (Thi cuối kỳ)</b></td><td>2</td><td><b>45%</b></td><td><b>4</b></td></tr>
+    <tr><td>&nbsp;&nbsp;↳ Final exam: speaking (Thi cuối kỳ: Nói) — <b>speaking</b></td><td>1</td><td>30%</td><td>&gt; 0</td></tr>
+    <tr><td>&nbsp;&nbsp;↳ Final exam: vocabulary, grammar, kanji, reading — <b>written</b> (vocabulary, grammar, kanji, reading)</td><td>1</td><td>15%</td><td>&gt; 0</td></tr>
   </tbody>
 </table>
 <p>The two small tests are the ones scheduled in the syllabus as <em>Test 1</em> (session 31 — multiple choice on vocabulary, kanji and grammar of lessons 4–5) and <em>Test 2</em> (session 58 — same format for lessons 6–7).</p>
-<div class="callout warn">Two hard rules. <strong>Attendance:</strong> &quot;Tham dự tối thiểu 80% số giờ học trên lớp mới đủ điều kiện tham gia thi kì thi cuối môn&quot; — under 80% of class hours and you are not allowed to sit the final at all. <strong>The final exam has completion criterion 4</strong>: the combined 45% final must reach 4, and every on-going component must be above 0, on top of the overall average of 5.0.</div>
+<div class="callout warn">Two hard rules. <strong>Attendance:</strong> you must attend at least 80% of class hours to be allowed into the final exam — under 80% and you are not allowed to sit it at all. <strong>The final exam has completion criterion 4</strong>: the combined 45% final must reach 4, and every on-going component must be above 0, on top of the overall average of 5.0.</div>
 <div class="note-ct">Where the marks really are: <strong>speaking alone is 30%</strong> — twice the written final. Rehearsing the conversations out loud is not extra practice in this subject, it is the single biggest component after the two small tests.</div>
 <h3>How to learn grammar (the A1.2 shift)</h3>
 <div class="lz-stack">
@@ -261,7 +261,7 @@ const SPEC = {
 </table>
 <div class="out"><b>Object particle を:</b> the thing the verb acts on is marked with を (written を, read "o"). わたしは ごはん<b>を</b> たべます = I eat rice.</div>
 
-<h3>Ví dụ có lời giải · Worked example</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Say "I did not drink coffee yesterday":</b><br>
 1) Time: きのう (yesterday) · 2) Topic: わたしは · 3) Object: コーヒーを · 4) Verb "drink" past-negative: のみませんでした<br>
 → <b>きのう わたしは コーヒーを のみませんでした。</b><br>
@@ -270,7 +270,7 @@ Notice the verb (holding tense &amp; negation) sits at the very end.</div>
 <h3>Formulas · The polite conjugation &amp; asking questions</h3>
 <div class="formula"><span class="lbl">One stem, four endings</span>[stem] + ます / ません / ました / ませんでした    たべ → たべます / たべません / たべました / たべませんでした</div>
 <div class="formula"><span class="lbl">Turn any statement into a question</span>add か to the end    たべますか。= "Do you eat?"    答え: はい、たべます。/ いいえ、たべません。</div>
-<h3>Ví dụ có lời giải · Q&amp;A worked example</h3>
+<h3>Q&amp;A worked example</h3>
 <div class="out"><b>Q:</b> まいにち にほんごを べんきょうしますか。 ("Do you study Japanese every day?")<br>
 <b>A (yes):</b> はい、べんきょうします。   <b>A (no):</b> いいえ、べんきょうしません。<br>
 Note: the answer simply reuses the verb in the matching form — there is no "do/does" helper like in English.</div>
@@ -420,7 +420,7 @@ Chú ý: câu trả lời chỉ dùng lại động từ ở thể tương ứng
   </tbody>
 </table>
 
-<h3>Ví dụ có lời giải · Describe your hometown</h3>
+<h3>Describe your hometown</h3>
 <div class="out"><b>"My hometown is small but very beautiful":</b><br>
 わたしの まちは ちいさいですが、とても きれいです。<br>
 1) ちいさい = small (い-adj) · 2) が = "but" · 3) とても = very · 4) きれいです = is beautiful (な-adj at sentence end drops な).</div>
@@ -621,7 +621,7 @@ Dùng しずか (yên tĩnh) cũng ba cách đó:<br>
   </tbody>
 </table>
 <div class="note-ct">Think of あまり and ぜんぜん as <em>half</em> of the meaning: あまり alone means nothing — it only produces "not very" when the negative arrives at the end of the sentence. The intensity scale runs: ぜんぜん…ない (0%) → あまり…ない (a little, ~20%) → すこし (a bit, ~30%) → とても (very, ~90%).</div>
-<h3>Ví dụ có lời giải</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Q:</b> ベトナムの ふゆは さむいですか。(Is winter in Vietnam cold?)<br>
 <b>A (not very):</b> いいえ、あまり さむくないです。= No, it is not very cold.<br>
 <b>A (not at all):</b> いいえ、ぜんぜん さむくないです。= No, it is not cold at all.<br>
@@ -774,7 +774,7 @@ Dùng しずか (yên tĩnh) cũng ba cách đó:<br>
     <tr><td>Connectives starting a sentence</td><td>しかし (formal but), でも (casual but), そして (and), それから (and then)</td><td>come after 。at the head of the next sentence</td></tr>
   </tbody>
 </table>
-<h3>Ví dụ có lời giải · Everything at once</h3>
+<h3>Everything at once</h3>
 <div class="out">わたしの まちは ちいさいですが、とても きれいです。ふゆは あまり さむくなかったです。でも、なつは とても あついです。<br>
 = My town is small but very beautiful. The winter was not very cold. But the summer is very hot.<br>
 Spot each piece: ちいさいです<b>が</b> (connective inside the sentence) · <b>とても</b> きれいです (degree + な-adj at sentence end) · <b>あまり</b> さむ<b>くなかった</b>です (negative-only degree word + い-adj past negative) · <b>でも</b> (connective starting a new sentence).</div>
@@ -914,7 +914,7 @@ B: いいですね。見<b>ましょう</b>。(Hay đấy. Cùng xem nào!)</div
 <div class="formula"><span class="lbl">Irregular hours (時)</span>4時 <b>よじ</b>    7時 <b>しちじ</b>    9時 <b>くじ</b>    (all others regular: 1 いちじ, 2 にじ, 3 さんじ…)</div>
 <div class="formula"><span class="lbl">Minutes (分) — small-tsu &amp; rendaku</span>1 いっぷん  3 さんぷん  4 よんぷん  6 ろっぷん  8 はっぷん  10 じゅっぷん<br>(2 にふん, 5 ごふん, 7 ななふん stay plain · はん = "half past")</div>
 
-<h3>Ví dụ có lời giải · Worked examples (with Q&amp;A)</h3>
+<h3>Worked examples (with Q&amp;A)</h3>
 <div class="out"><b>Q&amp;A — how many?</b><br>
 Q: ペンが なん<b>ぼん</b> ありますか。 ("How many pens are there?")<br>
 A: さん<b>ぼん</b> あります。 ("There are three.")  — 3 + 本 = さんぼん (rendaku).</div>
@@ -1155,7 +1155,7 @@ Hỏi: なんじに はじまりますか。 ("Mấy giờ bắt đầu?")  Đá
   </tbody>
 </table>
 <div class="note-ct">All four are な-adjectives, so they conjugate with the な-adjective rules from Chapter 3: すきです → すきじゃありません → すきでした → すきじゃありませんでした. And すき has an intensified form: <b>だいすき</b> (love, like very much) — にほんの アニメが だいすきです.</div>
-<h3>Ví dụ có lời giải</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Q:</b> どんな たべものが すきですか。(What kind of food do you like?)<br>
 <b>A:</b> すし<b>が</b> すきです。でも、なっとうは あまり すきじゃありません。<br>
 = I like sushi. But I don't much like nattō.<br>
@@ -1591,7 +1591,7 @@ Note the shape: both items get と, and どちら is used even for things (not j
   <div class="lz-layer"><b>2. The winner takes が, never は.</b> 八月<b>が</b> いちばん…, にほんご<b>のほうが</b>… — comparison picks one out of a set, and that is が's job.</div>
   <div class="lz-layer"><b>3. どちら for exactly two; なに/いつ/どこ/だれ for three or more.</b> Count the options first.</div>
 </div>
-<h3>Ví dụ có lời giải · A full comparison conversation</h3>
+<h3>A full comparison conversation</h3>
 <div class="out"><b>Q:</b> すしと ラーメンと どちらが すきですか。(Which do you like more, sushi or ramen?)<br>
 <b>A:</b> すしのほうが すきです。ラーメンは すしほど すきじゃありません。(I like sushi more. I don't like ramen as much as sushi.)<br>
 <b>Q:</b> 日本のりょうりで なにが いちばん すきですか。(Of Japanese dishes, what do you like most?)<br>
@@ -1966,7 +1966,7 @@ Khi từ để hỏi làm chủ ngữ, nó đi với が — không bao giờ v�
 <div class="ml-en">
 <span class="eyebrow">Chapter 8 · Lesson 8.1</span>
 <h2>Kanji for actions &amp; time</h2>
-<p class="lead">The syllabus target for JPD123 is &quot;cách viết và đọc của khoảng hơn 40 chữ Hán&quot; — <strong>reading and writing about 40+ kanji</strong>, many of them inside the verbs and time words you just learned. Seeing 行きます written 行きます (not just いきます) is the goal — real Japanese mixes kanji and kana.</p>
+<p class="lead">The syllabus target for JPD123 is <strong>reading and writing about 40+ kanji</strong>, many of them inside the verbs and time words you just learned. Seeing 行きます written 行きます (not just いきます) is the goal — real Japanese mixes kanji and kana.</p>
 <div class="callout warn">This lesson shows <strong>five representative kanji</strong>, not the full 40. The complete lists are the 第4課–第7課 kanji sections of <em>漢字たまご</em> (the course kanji book) and the kanji in lessons 4–7 of the main textbook — the same range the two small tests (sessions 31 and 58) and the written final draw from. Work through those lists alongside this lesson.</div>
 <table>
   <thead><tr><th>Kanji</th><th>Meaning</th><th>In a word</th></tr></thead>
@@ -2101,7 +2101,7 @@ Khi từ để hỏi làm chủ ngữ, nó đi với が — không bao giờ v�
           "slug": "jpd123-final-exam-pe",
           "type": "article",
           "description": "Môn KHÔNG có \"PE\": đây là cột \"Thi cuối kỳ: Nói\" — 30% điểm, nửa phần nói của bài thi cuối 45%. Cách chuẩn bị. Đề thật thêm sau.",
-          "content": "\n<div class=\"ml-en\">\n<span class=\"eyebrow\">Final Exam · speaking part (30%)</span>\n<h2>Thi cuối kỳ: Nói — the speaking half of the final (30%)</h2>\n<p class=\"lead\">JPD123 has <strong>no component called &quot;PE&quot;</strong>. What this page prepares you for is the syllabus component <strong>&quot;Thi cuối kỳ: Nói&quot; — the speaking part of the final exam, weight 30%</strong>, one of the two parts that make up the 45% final (the other is the written paper: vocabulary, grammar, kanji, reading — 15%).</p>\n<div class=\"callout warn\"><b>It is the single biggest exam component in the subject</b> — twice the written paper. The combined final (45%) carries completion criterion <strong>4</strong>, so a weak speaking score can fail you on its own.</div>\n<h3>What the speaking test asks of you</h3>\n<p>The course objectives say it directly: introduce your home town (food, climate, people), talk with a friend about plans and routines, invite someone to an activity and agree on details, describe a situation around you and make a simple request or suggestion. Those are the tasks the conversation is built from — all of them from lessons 4–7 of the textbook.</p>\n<h3>How to prepare</h3>\n<ul>\n<li>Practise speaking aloud daily; record yourself and check pronunciation and pitch.</li>\n<li>Memorise set phrases for greeting, self-introduction, inviting (&#12414;&#12379;&#12435;&#12363;/&#12414;&#12375;&#12423;&#12358;), and asking/answering.</li>\n<li>Prepare 3&ndash;5 of the course topics and be able to speak ~1 minute on each: your home town, your daily routine, what you want to do, comparing two things.</li>\n<li>Drill the &#12390;-form and &#12390;&#12356;&#12414;&#12377; out loud (Chapter 7) &mdash; they carry most of what you will need to say about ongoing actions.</li>\n<li>When you do not understand, ask politely to repeat (&laquo;&#12418;&#12358;&#19968;&#24230;&#12362;&#39000;&#12356;&#12375;&#12414;&#12377;&raquo;) &mdash; do not freeze; responsiveness is graded.</li>\n</ul>\n<div class=\"callout\"><span class=\"badge\">Format</span> According to the JPD123 speaking guide for students: <b>Reading 45 points</b> (draw a passage code A-1, A-2…, 20 seconds to prepare, read about 150 characters aloud with at least 5–7 kanji and 2–4 katakana words) + <b>Q&amp;A 45 points</b> (3 questions from a code B-x: 1 with a picture, 2 without) + <b>10 points</b> for manner, fluency, pronunciation and greeting. Each question may be asked at most 3 times; think no longer than 10 seconds each time. The full question bank, 20 reading passages and 10 mock tests are linked below.</div>\n</div>\n<div class=\"ml-vi\">\n<span class=\"eyebrow\">Thi cuối kỳ · phần Nói (30%)</span>\n<h2>Thi cuối kỳ: Nói — nửa phần nói của bài thi cuối (30%)</h2>\n<p class=\"lead\">JPD123 <strong>không có cột điểm nào tên là &quot;PE&quot;</strong>. Thứ trang này luyện cho bạn là cột <strong>&quot;Thi cuối kỳ: Nói&quot; — phần nói của bài thi cuối kỳ, trọng số 30%</strong>, một trong hai phần hợp thành bài thi cuối 45% (phần kia là bài viết: từ vựng, ngữ pháp, chữ Hán, đọc hiểu — 15%).</p>\n<div class=\"callout warn\"><b>Đây là cột điểm thi lớn nhất của môn</b> — gấp đôi bài viết. Bài thi cuối gộp (45%) có điều kiện hoàn thành <strong>4</strong>, nên riêng phần nói yếu cũng đủ làm trượt.</div>\n<h3>Phần thi nói hỏi gì</h3>\n<p>Mục tiêu môn học nói thẳng: giới thiệu quê hương mình (món ăn, khí hậu, con người), nói chuyện với bạn về dự định và việc thường làm, mời/rủ bạn tham gia một hoạt động rồi trao đổi thống nhất, mô tả tình hình xung quanh và nhờ vả/đề xuất đơn giản. Đó chính là các nhiệm vụ dựng nên đoạn hội thoại — tất cả đều từ bài 4–7 của giáo trình.</p>\n<h3>Cách chuẩn bị</h3>\n<ul>\n<li>Luyện nói to mỗi ngày; tự ghi âm và kiểm phát âm, trọng âm cao thấp.</li>\n<li>Thuộc mẫu câu chào hỏi, tự giới thiệu, rủ rê (&#12414;&#12379;&#12435;&#12363;/&#12414;&#12375;&#12423;&#12358;), và hỏi/đáp.</li>\n<li>Chuẩn bị 3&ndash;5 chủ đề của môn và nói được ~1 phút mỗi chủ đề: quê hương, một ngày của bạn, điều bạn muốn làm, so sánh hai thứ.</li>\n<li>Luyện thể &#12390; và &#12390;&#12356;&#12414;&#12377; thành tiếng (Chương 7) &mdash; chúng gánh phần lớn những gì bạn cần nói về hành động đang diễn ra.</li>\n<li>Khi không hiểu, lịch sự xin nhắc lại (&laquo;&#12418;&#12358;&#19968;&#24230;&#12362;&#39000;&#12356;&#12375;&#12414;&#12377;&raquo;) &mdash; đừng đơ; khả năng phản hồi cũng được chấm.</li>\n</ul>\n<div class=\"callout\"><span class=\"badge\">Form đề</span> Theo &quot;JPD123 HD thi nói (Dành cho SV)&quot;: <b>Reading 45 điểm</b> (bốc mã đề đọc A-1, A-2…, chuẩn bị 20 giây, đọc to đoạn khoảng 150 chữ, ngoài hiragana có tối thiểu 5–7 chữ Hán và 2–4 từ katakana) + <b>Q&amp;A 45 điểm</b> (3 câu hỏi theo mã B-x: 1 câu có tranh, 2 câu không tranh) + <b>10 điểm</b> tác phong, độ trôi chảy, phát âm, chào hỏi. Mỗi câu được hỏi tối đa 3 lần, mỗi lần không suy nghĩ quá 10 giây. Ngân hàng câu hỏi đầy đủ, 20 đoạn Reading và 10 đề thi thử: xem các thẻ bên dưới.</div>\n</div>"
+          "content": "\n<div class=\"ml-en\">\n<span class=\"eyebrow\">Final Exam · speaking part (30%)</span>\n<h2>Final exam: Speaking (Thi cuối kỳ: Nói) — the speaking half of the final (30%)</h2>\n<p class=\"lead\">JPD123 has <strong>no component called &quot;PE&quot;</strong>. What this page prepares you for is the syllabus component <strong>&quot;Thi cuối kỳ: Nói&quot; — the speaking part of the final exam, weight 30%</strong>, one of the two parts that make up the 45% final (the other is the written paper: vocabulary, grammar, kanji, reading — 15%).</p>\n<div class=\"callout warn\"><b>It is the single biggest exam component in the subject</b> — twice the written paper. The combined final (45%) carries completion criterion <strong>4</strong>, so a weak speaking score can fail you on its own.</div>\n<h3>What the speaking test asks of you</h3>\n<p>The course objectives say it directly: introduce your home town (food, climate, people), talk with a friend about plans and routines, invite someone to an activity and agree on details, describe a situation around you and make a simple request or suggestion. Those are the tasks the conversation is built from — all of them from lessons 4–7 of the textbook.</p>\n<h3>How to prepare</h3>\n<ul>\n<li>Practise speaking aloud daily; record yourself and check pronunciation and pitch.</li>\n<li>Memorise set phrases for greeting, self-introduction, inviting (&#12414;&#12379;&#12435;&#12363;/&#12414;&#12375;&#12423;&#12358;), and asking/answering.</li>\n<li>Prepare 3&ndash;5 of the course topics and be able to speak ~1 minute on each: your home town, your daily routine, what you want to do, comparing two things.</li>\n<li>Drill the &#12390;-form and &#12390;&#12356;&#12414;&#12377; out loud (Chapter 7) &mdash; they carry most of what you will need to say about ongoing actions.</li>\n<li>When you do not understand, ask politely to repeat (&laquo;&#12418;&#12358;&#19968;&#24230;&#12362;&#39000;&#12356;&#12375;&#12414;&#12377;&raquo;) &mdash; do not freeze; responsiveness is graded.</li>\n</ul>\n<div class=\"callout\"><span class=\"badge\">Format</span> According to the JPD123 speaking guide for students: <b>Reading 45 points</b> (draw a passage code A-1, A-2…, 20 seconds to prepare, read about 150 characters aloud with at least 5–7 kanji and 2–4 katakana words) + <b>Q&amp;A 45 points</b> (3 questions from a code B-x: 1 with a picture, 2 without) + <b>10 points</b> for manner, fluency, pronunciation and greeting. Each question may be asked at most 3 times; think no longer than 10 seconds each time. The full question bank, 20 reading passages and 10 mock tests are linked below.</div>\n</div>\n<div class=\"ml-vi\">\n<span class=\"eyebrow\">Thi cuối kỳ · phần Nói (30%)</span>\n<h2>Thi cuối kỳ: Nói — nửa phần nói của bài thi cuối (30%)</h2>\n<p class=\"lead\">JPD123 <strong>không có cột điểm nào tên là &quot;PE&quot;</strong>. Thứ trang này luyện cho bạn là cột <strong>&quot;Thi cuối kỳ: Nói&quot; — phần nói của bài thi cuối kỳ, trọng số 30%</strong>, một trong hai phần hợp thành bài thi cuối 45% (phần kia là bài viết: từ vựng, ngữ pháp, chữ Hán, đọc hiểu — 15%).</p>\n<div class=\"callout warn\"><b>Đây là cột điểm thi lớn nhất của môn</b> — gấp đôi bài viết. Bài thi cuối gộp (45%) có điều kiện hoàn thành <strong>4</strong>, nên riêng phần nói yếu cũng đủ làm trượt.</div>\n<h3>Phần thi nói hỏi gì</h3>\n<p>Mục tiêu môn học nói thẳng: giới thiệu quê hương mình (món ăn, khí hậu, con người), nói chuyện với bạn về dự định và việc thường làm, mời/rủ bạn tham gia một hoạt động rồi trao đổi thống nhất, mô tả tình hình xung quanh và nhờ vả/đề xuất đơn giản. Đó chính là các nhiệm vụ dựng nên đoạn hội thoại — tất cả đều từ bài 4–7 của giáo trình.</p>\n<h3>Cách chuẩn bị</h3>\n<ul>\n<li>Luyện nói to mỗi ngày; tự ghi âm và kiểm phát âm, trọng âm cao thấp.</li>\n<li>Thuộc mẫu câu chào hỏi, tự giới thiệu, rủ rê (&#12414;&#12379;&#12435;&#12363;/&#12414;&#12375;&#12423;&#12358;), và hỏi/đáp.</li>\n<li>Chuẩn bị 3&ndash;5 chủ đề của môn và nói được ~1 phút mỗi chủ đề: quê hương, một ngày của bạn, điều bạn muốn làm, so sánh hai thứ.</li>\n<li>Luyện thể &#12390; và &#12390;&#12356;&#12414;&#12377; thành tiếng (Chương 7) &mdash; chúng gánh phần lớn những gì bạn cần nói về hành động đang diễn ra.</li>\n<li>Khi không hiểu, lịch sự xin nhắc lại (&laquo;&#12418;&#12358;&#19968;&#24230;&#12362;&#39000;&#12356;&#12375;&#12414;&#12377;&raquo;) &mdash; đừng đơ; khả năng phản hồi cũng được chấm.</li>\n</ul>\n<div class=\"callout\"><span class=\"badge\">Form đề</span> Theo &quot;JPD123 HD thi nói (Dành cho SV)&quot;: <b>Reading 45 điểm</b> (bốc mã đề đọc A-1, A-2…, chuẩn bị 20 giây, đọc to đoạn khoảng 150 chữ, ngoài hiragana có tối thiểu 5–7 chữ Hán và 2–4 từ katakana) + <b>Q&amp;A 45 điểm</b> (3 câu hỏi theo mã B-x: 1 câu có tranh, 2 câu không tranh) + <b>10 điểm</b> tác phong, độ trôi chảy, phát âm, chào hỏi. Mỗi câu được hỏi tối đa 3 lần, mỗi lần không suy nghĩ quá 10 giây. Ngân hàng câu hỏi đầy đủ, 20 đoạn Reading và 10 đề thi thử: xem các thẻ bên dưới.</div>\n</div>"
         },
         {
           "title": "Thi cuối kỳ: Từ vựng, ngữ pháp, chữ Hán, đọc hiểu (15%)|||Thi cuối kỳ: Từ vựng, ngữ pháp, chữ Hán, đọc hiểu (15%)",

@@ -35,11 +35,14 @@
  * ⚠️ MỌI phép tính trong Chương 1 đã tự kiểm lại bằng python3.
  * Seed: node scripts/academy-seed-course.mjs --file ./content/academy/EEI101.mjs --apply
  */
-const bi = (en, vi) => `<div class="ml-en">${en}</div>\n<div class="ml-vi">${vi}</div>`;
+/** Khối dùng chung cho hai thứ tiếng viết 'EN|||VI': mỗi vế lấy phần của mình. */
+const ve = (html, ngon) => html.replace(/(\s*)([^<>]*?)\|\|\|([^<>]*?)(\s*)(?=[<>]|$)/g, (_, truoc, en, vi, sau) => truoc + (ngon === 'en' ? en : vi) + sau);
+const bi = (en, vi) => `<div class="ml-en">${ve(en, 'en')}</div>\n<div class="ml-vi">${ve(vi, 'vi')}</div>`;
 const doc = (slug, title, desc, pairs) => ({ title, slug, type: 'DOCUMENT', description: desc, content: pairs.map(([e, v]) => bi(e, v)).join('\n') });
 const quiz = (slug, title, questions, timeLimitSeconds = 480) => ({ title, slug, type: 'QUIZ', description: 'Kiểm tra nhanh kiến thức chương.', quiz: { timeLimitSeconds, questions } });
 
-const NGUON = 'Nguồn: FLM · Syllabus 14452 · QĐ 1028/QĐ-ĐHFPT ngày 21/08/2026';
+const NGUON_EN = 'Source: FLM · Syllabus 14452 · Decision 1028/QĐ-ĐHFPT of 21/08/2026';
+const NGUON_VI = 'Nguồn: FLM · Syllabus 14452 · QĐ 1028/QĐ-ĐHFPT ngày 21/08/2026';
 
 /**
  * Bài KHUNG (chương 2 → hết). m = {
@@ -55,7 +58,7 @@ const khung = (slug, title, desc, m) => doc(slug, title, desc, [[
   '<span class="eyebrow">EEI101 · Session ' + m.s + ' · ' + m.clo + '</span>\n'
   + '<h2>' + m.hEn + '</h2>\n'
   + '<p class="lead">Framework page. The session number, the outcome and the textbook sections below are fixed from the FLM syllabus; the full teaching text, worked calculations and exercises are being written.</p>\n'
-  + '<p class="nhan">' + NGUON + ' · session ' + m.s + ' — "' + m.flm + '"</p>\n'
+  + '<p class="nhan">' + NGUON_EN + ' · session ' + m.s + ' — "' + m.flm + '"</p>\n'
   + '<ul>\n'
   + '<li><strong>Session</strong> ' + m.s + ' · <strong>' + m.clo + '</strong> — as published by FLM.</li>\n'
   + '<li><strong>Textbook</strong> — Tooley, <em>Electronic Circuits: Fundamentals and Applications</em> (3rd ed, 2006), ' + m.sach + '.</li>\n'
@@ -66,7 +69,7 @@ const khung = (slug, title, desc, m) => doc(slug, title, desc, [[
   '<span class="eyebrow">EEI101 · Buổi ' + m.s + ' · ' + m.clo + '</span>\n'
   + '<h2>' + m.hVi + '</h2>\n'
   + '<p class="lead">Bài khung. Số buổi, chuẩn đầu ra và mục giáo trình dưới đây đã chốt theo syllabus FLM; phần giảng chi tiết, phép tính mẫu và bài tập sẽ bổ sung sau.</p>\n'
-  + '<p class="nhan">' + NGUON + ' · buổi ' + m.s + ' — "' + m.flm + '"</p>\n'
+  + '<p class="nhan">' + NGUON_VI + ' · buổi ' + m.s + ' — "' + m.flm + '"</p>\n'
   + '<ul>\n'
   + '<li><strong>Buổi</strong> ' + m.s + ' · <strong>' + m.clo + '</strong> — theo đúng bản trường công bố.</li>\n'
   + '<li><strong>Giáo trình</strong> — Tooley, <em>Electronic Circuits: Fundamentals and Applications</em> (bản 3rd, 2006), ' + m.sach + '.</li>\n'
@@ -88,7 +91,7 @@ const BUOI_A = [
   ['3', '1.7 Practical investigation &amp; Problems', '1.7 Thực hành khảo sát &amp; Bài tập', 'CLO1', '1.3'],
   ['4', 'Chapter 2: Circuit simulation — 2.1 Types of analysis; 2.2 Netlists and component models', 'Chương 2: Mô phỏng mạch — 2.1 Các loại phân tích; 2.2 Netlist và mô hình linh kiện', 'CLO6', '1.4'],
   ['5', '2.3 Logic simulation; 2.4 Practical Investigation &amp; Problems', '2.3 Mô phỏng logic; 2.4 Thực hành khảo sát &amp; Bài tập', 'CLO6', '1.5'],
-  ['6', 'Introduction to presentation', 'Giới thiệu về thuyết trình', '(trống — trường không công bố)', '1.6'],
+  ['6', 'Introduction to presentation', 'Giới thiệu về thuyết trình', '(blank — not published by the university)|||(trống — trường không công bố)', '1.6'],
   ['7', 'Chapter 3: Test equipment and measurements — 3.1 Multi-range meters; 3.2 Digital multi-range meters', 'Chương 3: Thiết bị đo và phép đo — 3.1 Đồng hồ đa thang đo (kim); 3.2 Đồng hồ đa thang đo số', 'CLO7', '1.7'],
   ['8', '3.3 The oscilloscope', '3.3 Dao động ký (oscilloscope)', 'CLO7', '1.8'],
   ['9', '3.4 Practical investigation &amp; Problems', '3.4 Thực hành khảo sát &amp; Bài tập', 'CLO7', '1.9'],
@@ -198,7 +201,7 @@ const taiLieu = doc('eei101-0-0-tai-lieu', '📚 Resource hub: free electronics 
 <h2>Everything you need for EEI101, in one page</h2>
 <p class="lead">Start here. Read one warning first: <strong>the main textbook is NOT free</strong> — the syllabus link goes to a paid library. The three simulation tools, on the other hand, are free and run in a browser with nothing to install.</p>
 ${KHOI_SACH(true)}
-<p class="nhan">${NGUON} — the four rows of the Materials table, verbatim. The official list with every field is in lesson 0.4.</p>
+<p class="nhan">${NGUON_EN} — the four rows of the Materials table, verbatim. The official list with every field is in lesson 0.4.</p>
 <div class="callout warn"><strong>Buy or borrow the RIGHT edition.</strong> The main material is the <strong>3rd edition (2006)</strong>. The 5th edition (2019), same title and same author, is listed only as "reference 1". Section numbers moved between editions, so if your lecturer says "section 8.5" and you are holding the 5th, you may be on the wrong page.</div>
 <div class="note-ct">Everything below this line is added by CuongThai and is <strong>not</strong> part of the FLM syllabus. Use it to get better, not to replace what your lecturer asks for.</div>
 <h3>The three simulators the syllabus names — all free, all in a browser</h3>
@@ -232,7 +235,7 @@ ${KHOI_SACH(true)}
 <h2>Mọi thứ cho EEI101, gom về một trang</h2>
 <p class="lead">Bắt đầu ở đây. Đọc trước một cảnh báo: <strong>giáo trình chính KHÔNG miễn phí</strong> — link trong syllabus dẫn vào một thư viện trả phí. Ngược lại, ba công cụ mô phỏng đều miễn phí và chạy thẳng trên trình duyệt, không phải cài gì.</p>
 ${KHOI_SACH(false)}
-<p class="nhan">${NGUON} — bốn dòng của bảng Materials, nguyên văn. Danh sách chính thức đủ từng trường ở bài 0.4.</p>
+<p class="nhan">${NGUON_VI} — bốn dòng của bảng Materials, nguyên văn. Danh sách chính thức đủ từng trường ở bài 0.4.</p>
 <div class="callout warn"><strong>Mua/mượn ĐÚNG BẢN.</strong> Giáo trình chính là <strong>bản 3rd (2006)</strong>. Bản 5th (2019) — cùng tên, cùng tác giả Mike Tooley — chỉ được xếp là "reference 1". Số mục giữa hai bản có xê dịch, nên nếu giảng viên nói "mục 8.5" mà bạn đang cầm bản 5th thì rất dễ mở sai trang.</div>
 <div class="note-ct">Mọi thứ dưới vạch này do CuongThai thêm vào và <strong>không</strong> thuộc syllabus FLM. Dùng để giỏi hơn, không dùng thay cho thứ giảng viên yêu cầu.</div>
 <h3>Ba công cụ mô phỏng trường chỉ định — đều miễn phí, đều chạy trên trình duyệt</h3>
@@ -276,10 +279,10 @@ const l01 = { ...doc('eei101-0-1-overview',
     `<span class="eyebrow">EEI101 · Section 0 · Lesson 0.1</span>
 <h2>Course profile — straight from the FLM syllabus</h2>
 <p class="lead">This page is the part of the course you can check line by line against the paper your university hands you. Every number below is copied from FLM syllabus 14452; nothing here is our interpretation.</p>
-<p class="nhan">${NGUON}</p>
+<p class="nhan">${NGUON_EN}</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Subject code</span><span class="v">EEI101</span></div>
-  <div class="kv"><span class="k">Syllabus name</span><span class="v">Introduction to Electrical-Electronics Engineering_Nhập môn kỹ thuật điện - điện tử</span></div>
+  <div class="kv"><span class="k">Syllabus name</span><span class="v">Introduction to Electrical-Electronics Engineering (Nhập môn kỹ thuật điện - điện tử)</span></div>
   <div class="kv"><span class="k">Course name (English)</span><span class="v">Introduction to Electrical-Electronics Engineering</span></div>
   <div class="kv"><span class="k">Credits</span><span class="v">3</span></div>
   <div class="kv"><span class="k">Degree level</span><span class="v">Bachelor</span></div>
@@ -327,7 +330,7 @@ const l01 = { ...doc('eei101-0-1-overview',
     `<span class="eyebrow">EEI101 · Mục 0 · Bài 0.1</span>
 <h2>Hồ sơ môn học — lấy thẳng từ syllabus FLM</h2>
 <p class="lead">Đây là phần bạn đối chiếu được từng dòng với bản syllabus trường phát. Mọi con số dưới đây chép từ syllabus FLM 14452; không chỗ nào là suy diễn của web.</p>
-<p class="nhan">${NGUON}</p>
+<p class="nhan">${NGUON_VI}</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Mã môn</span><span class="v">EEI101</span></div>
   <div class="kv"><span class="k">Tên syllabus</span><span class="v">Introduction to Electrical-Electronics Engineering_Nhập môn kỹ thuật điện - điện tử</span></div>
@@ -385,7 +388,7 @@ const l02 = doc('eei101-0-2-danh-gia',
     `<span class="eyebrow">EEI101 · Section 0 · Lesson 0.2</span>
 <h2>Your grade, mark by mark</h2>
 <p class="lead">Five marks, five weights, and they add up to exactly 100%. Read this before session 2 — <strong>60% of your grade is decided before the final exam</strong>, and the <em>format</em> of that 60% depends on your lecturer.</p>
-<p class="nhan">${NGUON} — Assessments table, verbatim</p>
+<p class="nhan">${NGUON_EN} — Assessments table, verbatim</p>
 <table>
   <thead><tr><th>Mark</th><th>Category</th><th>Parts</th><th>Weight</th><th>Completion criteria</th><th>Duration</th><th>CLOs</th><th>No. of questions</th></tr></thead>
   <tbody>
@@ -417,7 +420,7 @@ So the <em>format</em> of 60% of your grade — where you do it, how long it tak
     `<span class="eyebrow">EEI101 · Mục 0 · Bài 0.2</span>
 <h2>Điểm môn của bạn, từng đầu điểm một</h2>
 <p class="lead">Năm đầu điểm, năm trọng số, cộng lại đúng 100%. Đọc bài này trước buổi 2 — <strong>60% điểm môn đã chốt trước kỳ thi cuối</strong>, và <em>hình thức</em> của 60% đó phụ thuộc vào giảng viên của bạn.</p>
-<p class="nhan">${NGUON} — bảng Assessments, nguyên văn</p>
+<p class="nhan">${NGUON_VI} — bảng Assessments, nguyên văn</p>
 <table>
   <thead><tr><th>Đầu điểm</th><th>Loại</th><th>Số phần</th><th>Trọng số</th><th>Tiêu chí đạt</th><th>Thời lượng / nơi làm</th><th>CLO</th><th>Số câu</th></tr></thead>
   <tbody>
@@ -456,7 +459,7 @@ const l03 = doc('eei101-0-3-clo',
     `<span class="eyebrow">EEI101 · Section 0 · Lesson 0.3</span>
 <h2>The eight course learning outcomes</h2>
 <p class="lead">Exams are written against these eight sentences, not against a lecture. The final exam and three of the four on-going marks are tagged <strong>All CLOs</strong>, so there is no outcome you can skip.</p>
-<p class="nhan">${NGUON} — CLO table, verbatim</p>
+<p class="nhan">${NGUON_EN} — CLO table, verbatim</p>
 <table>
   <thead><tr><th>CLO</th><th>Verbatim (FLM)</th><th>Translation</th></tr></thead>
   <tbody>
@@ -503,7 +506,7 @@ const l03 = doc('eei101-0-3-clo',
     `<span class="eyebrow">EEI101 · Mục 0 · Bài 0.3</span>
 <h2>Tám chuẩn đầu ra của môn</h2>
 <p class="lead">Đề thi được viết theo tám câu này, không theo bài giảng. Thi cuối kỳ và ba trong bốn đầu điểm on-going đều gắn <strong>All CLOs</strong>, nên không có chuẩn đầu ra nào bỏ qua được.</p>
-<p class="nhan">${NGUON} — bảng CLO, nguyên văn</p>
+<p class="nhan">${NGUON_VI} — bảng CLO, nguyên văn</p>
 <table>
   <thead><tr><th>CLO</th><th>Nguyên văn (FLM)</th><th>Dịch</th></tr></thead>
   <tbody>
@@ -557,7 +560,7 @@ const l04 = doc('eei101-0-4-giao-trinh-cong-cu',
     `<span class="eyebrow">EEI101 · Section 0 · Lesson 0.4</span>
 <h2>Materials &amp; tools — the university's own list</h2>
 <p class="lead">The Materials table has four rows. Row 1 is marked <em>Is Main Material = True</em>. Two things about it matter more than the title: it is the <strong>2006, 3rd edition</strong>, and its link goes to a <strong>paid library</strong>.</p>
-<p class="nhan">${NGUON} — Materials table, verbatim (author, publisher, year, edition, ISBN, URL)</p>
+<p class="nhan">${NGUON_EN} — Materials table, verbatim (author, publisher, year, edition, ISBN, URL)</p>
 ${KHOI_SACH(true)}
 <h3>The same four rows, field by field</h3>
 <table>
@@ -601,7 +604,7 @@ ${KHOI_SACH(true)}
     `<span class="eyebrow">EEI101 · Mục 0 · Bài 0.4</span>
 <h2>Giáo trình &amp; công cụ — danh sách của chính trường</h2>
 <p class="lead">Bảng Materials có bốn dòng. Dòng 1 được đánh dấu <em>Is Main Material = True</em>. Hai điều về nó quan trọng hơn cả cái tên sách: đó là bản <strong>3rd, năm 2006</strong>, và link của nó dẫn vào một <strong>thư viện trả phí</strong>.</p>
-<p class="nhan">${NGUON} — bảng Materials, nguyên văn (tác giả, NXB, năm, bản, ISBN, URL)</p>
+<p class="nhan">${NGUON_VI} — bảng Materials, nguyên văn (tác giả, NXB, năm, bản, ISBN, URL)</p>
 ${KHOI_SACH(false)}
 <h3>Vẫn bốn dòng đó, đủ từng trường</h3>
 <table>
@@ -652,7 +655,7 @@ const l05 = doc('eei101-0-5-ke-hoach-60-buoi',
     `<span class="eyebrow">EEI101 · Section 0 · Lesson 0.5</span>
 <h2>The 60-session plan</h2>
 <p class="lead">This is the university's schedule, row for row, so you can match any page on this site to the paper you were given. The last column is <strong>our</strong> mapping to the lessons here — it is not part of the syllabus.</p>
-<p class="nhan">${NGUON} — Session plan, all 60 rows, topics and CLO column verbatim</p>
+<p class="nhan">${NGUON_EN} — Session plan, all 60 rows, topics and CLO column verbatim</p>
 <table>
   <thead><tr><th>#</th><th>Topic (FLM, verbatim)</th><th>CLO</th><th>Page here</th></tr></thead>
   <tbody>
@@ -666,7 +669,7 @@ ${hangBuoi(false)}
     `<span class="eyebrow">EEI101 · Mục 0 · Bài 0.5</span>
 <h2>Kế hoạch 60 buổi</h2>
 <p class="lead">Đây là lịch của trường, từng dòng một, để bạn đối chiếu được mọi trang trên web này với bản trường phát. Cột cuối là ánh xạ <strong>của web</strong> sang các bài ở đây — không thuộc syllabus.</p>
-<p class="nhan">${NGUON} — bảng kế hoạch, đủ 60 dòng, chủ đề và cột CLO giữ nguyên văn</p>
+<p class="nhan">${NGUON_VI} — bảng kế hoạch, đủ 60 dòng, chủ đề và cột CLO giữ nguyên văn</p>
 <table>
   <thead><tr><th>#</th><th>Chủ đề (FLM, nguyên văn)</th><th>Dịch tiếng Việt</th><th>CLO</th><th>Bài trên web</th></tr></thead>
   <tbody>
@@ -687,7 +690,7 @@ const l06 = doc('eei101-0-6-nhiem-vu-sinh-vien',
     `<span class="eyebrow">EEI101 · Section 0 · Lesson 0.6</span>
 <h2>What the syllabus requires of you</h2>
 <p class="lead">Three lines in the StudentTasks field. The first one can end your semester, so read it first.</p>
-<p class="nhan">${NGUON} — StudentTasks, verbatim (three bullets, nothing omitted)</p>
+<p class="nhan">${NGUON_EN} — StudentTasks, verbatim (three bullets, nothing omitted)</p>
 <table>
   <thead><tr><th>#</th><th>Verbatim (FLM)</th><th>What it means day to day</th></tr></thead>
   <tbody>
@@ -701,7 +704,7 @@ const l06 = doc('eei101-0-6-nhiem-vu-sinh-vien',
     `<span class="eyebrow">EEI101 · Mục 0 · Bài 0.6</span>
 <h2>Trường yêu cầu gì ở bạn</h2>
 <p class="lead">Ba dòng trong ô StudentTasks. Dòng đầu có thể kết thúc cả học kỳ của bạn, nên đọc nó trước.</p>
-<p class="nhan">${NGUON} — ô StudentTasks, nguyên văn (ba gạch đầu dòng, không lược bỏ)</p>
+<p class="nhan">${NGUON_VI} — ô StudentTasks, nguyên văn (ba gạch đầu dòng, không lược bỏ)</p>
 <table>
   <thead><tr><th>#</th><th>Nguyên văn (FLM)</th><th>Nghĩa thực tế hằng ngày</th></tr></thead>
   <tbody>
@@ -772,7 +775,7 @@ const l11 = doc('eei101-1-1-don-vi-si',
     `<span class="eyebrow">EEI101 · Session 1 · CLO1</span>
 <h2>Course overview, and the units everything else is built on</h2>
 <p class="lead">After this session you can name the seven SI base units, say which electrical units are <em>derived</em> from them, and convert between pA and A without losing a decimal point. That last skill decides more exam marks than any theory in the course.</p>
-<p class="nhan">${NGUON} · session 1 — "Course overview. Chapter 1: Electrical fundamentals — 1.1 Fundamental units (SI)"</p>
+<p class="nhan">${NGUON_EN} · session 1 — "Course overview. Chapter 1: Electrical fundamentals — 1.1 Fundamental units (SI)"</p>
 <h3>What this course is, in one paragraph</h3>
 <p>Fourteen chapters of one book across 60 sessions: what electricity <em>is</em> (chapter 1), how to simulate a circuit (2) and measure one (3), the three passive components (4), how to analyse D.C. (5) and A.C. circuits (6), what a semiconductor is (7), how to build a power supply (8), how to amplify a signal (9, 10), how to make a circuit oscillate (11), how to make it think in 1s and 0s (12), how to attach it to the physical world (13) and how to send its signal somewhere (14). Nothing is skipped, so nothing can be postponed.</p>
 <div class="note-ct">If you have never touched electronics: that list is not a warning, it is a promise. Every chapter reuses the same handful of ideas — voltage pushes, current flows, resistance opposes, power is the product. A student who is fluent with those four in week one finds the rest of the course to be variations.</div>
@@ -854,7 +857,7 @@ const l11 = doc('eei101-1-1-don-vi-si',
     `<span class="eyebrow">EEI101 · Buổi 1 · CLO1</span>
 <h2>Tổng quan môn học, và những đơn vị mà tất cả phần sau dựng lên từ đó</h2>
 <p class="lead">Học xong buổi này bạn kể được bảy đơn vị cơ bản SI, nói được đơn vị điện nào là <em>dẫn xuất</em>, và đổi từ pA sang A mà không mất dấu phẩy nào. Riêng kỹ năng cuối cùng đó quyết định nhiều điểm thi hơn bất kỳ phần lý thuyết nào của môn.</p>
-<p class="nhan">${NGUON} · buổi 1 — "Course overview. Chapter 1: Electrical fundamentals — 1.1 Fundamental units (SI)"</p>
+<p class="nhan">${NGUON_VI} · buổi 1 — "Course overview. Chapter 1: Electrical fundamentals — 1.1 Fundamental units (SI)"</p>
 <h3>Môn này là gì, trong một đoạn</h3>
 <p>Mười bốn chương của một cuốn sách trải trên 60 buổi: điện <em>là gì</em> (chương 1), mô phỏng một mạch (2) và đo một mạch (3), ba linh kiện thụ động (4), phân tích mạch một chiều D.C. (5) và mạch xoay chiều A.C. (6), bán dẫn là gì (7), dựng một bộ nguồn (8), khuếch đại một tín hiệu (9, 10), làm mạch dao động (11), làm mạch "nghĩ" bằng 1 và 0 (12), gắn mạch vào thế giới vật lý (13) và gửi tín hiệu của nó đi đâu đó (14). Không chương nào bị bỏ, nên cũng không chương nào hoãn được.</p>
 <div class="note-ct">Nếu bạn chưa từng chạm vào điện tử: danh sách trên không phải lời cảnh báo, nó là một lời hứa. Mọi chương đều dùng lại đúng một nhóm nhỏ ý niệm — điện áp đẩy, dòng điện chảy, điện trở cản, công suất là tích của hai cái đầu. Ai thành thạo bốn thứ đó ngay tuần đầu thì phần còn lại của môn chỉ là các biến thể.</div>
@@ -943,7 +946,7 @@ const l12 = doc('eei101-1-1-quantities-laws',
     `<span class="eyebrow">EEI101 · Session 2 · CLO1</span>
 <h2>The four quantities, one law, and how to read a circuit diagram</h2>
 <p class="lead">This is the most important session of the course. After it you can calculate any one of voltage, current and resistance from the other two, work out the power a component must survive, and read a schematic well enough to build it in a simulator.</p>
-<p class="nhan">${NGUON} · session 2 — "1.2 Conductors, insulators, voltage and resistance; 1.3 Ohm's Law; 1.4 Electric fields; 1.5 Magnetic fields; 1.6 Circuit diagrams"</p>
+<p class="nhan">${NGUON_EN} · session 2 — "1.2 Conductors, insulators, voltage and resistance; 1.3 Ohm's Law; 1.4 Electric fields; 1.5 Magnetic fields; 1.6 Circuit diagrams"</p>
 <h3>1.2 Conductors and insulators</h3>
 <p>In some materials the outer electrons of each atom are barely held and can drift freely; apply a voltage and you get a current. Those are <strong>conductors</strong> — copper, aluminium, silver, and the carbon in a pencil. In others every electron is locked into a bond, so almost nothing moves: <strong>insulators</strong> — plastic, glass, rubber, dry air. In between sit the <strong>semiconductors</strong> (silicon, germanium), which conduct only a little until you do something to them; that "something" is chapter 7 and the entire electronics industry.</p>
 <table>
@@ -1054,7 +1057,7 @@ Rule of thumb (ours): pick at least twice the calculated power
     `<span class="eyebrow">EEI101 · Buổi 2 · CLO1</span>
 <h2>Bốn đại lượng, một định luật, và cách đọc sơ đồ mạch</h2>
 <p class="lead">Đây là buổi quan trọng nhất của cả môn. Học xong bạn tính được bất kỳ một trong ba đại lượng áp/dòng/trở từ hai cái còn lại, tính được công suất mà linh kiện phải chịu, và đọc được sơ đồ đủ để dựng lại nó trong phần mềm mô phỏng.</p>
-<p class="nhan">${NGUON} · buổi 2 — "1.2 Conductors, insulators, voltage and resistance; 1.3 Ohm's Law; 1.4 Electric fields; 1.5 Magnetic fields; 1.6 Circuit diagrams"</p>
+<p class="nhan">${NGUON_VI} · buổi 2 — "1.2 Conductors, insulators, voltage and resistance; 1.3 Ohm's Law; 1.4 Electric fields; 1.5 Magnetic fields; 1.6 Circuit diagrams"</p>
 <h3>1.2 Vật dẫn và vật cách điện</h3>
 <p>Ở một số vật liệu, các electron ngoài cùng của mỗi nguyên tử bị giữ rất lỏng và trôi tự do được; đặt vào một điện áp là có dòng. Đó là <strong>vật dẫn (conductor)</strong> — đồng, nhôm, bạc, và cả than chì trong ruột bút chì. Ở vật liệu khác, mọi electron đều bị khoá vào liên kết nên gần như không gì dịch chuyển: <strong>vật cách điện (insulator)</strong> — nhựa, thuỷ tinh, cao su, không khí khô. Giữa hai loại đó là <strong>bán dẫn (semiconductor)</strong> (silic, germani), dẫn rất ít cho tới khi ta làm gì đó với nó; "làm gì đó" ấy là chương 7 và là cả ngành công nghiệp điện tử.</p>
 <table>
@@ -1172,7 +1175,7 @@ const l13 = doc('eei101-1-3-khao-sat-va-bai-tap-dien-co-ban',
     `<span class="eyebrow">EEI101 · Session 3 · CLO1</span>
 <h2>Practical investigation: does Ohm's Law actually hold?</h2>
 <p class="lead">After this session you can run the classic V–I experiment, get a resistance out of a table of measurements instead of a single reading, and explain why the same experiment on a lamp gives a curve rather than a straight line.</p>
-<p class="nhan">${NGUON} · session 3 — "1.7 Practical investigation &amp; Problems"</p>
+<p class="nhan">${NGUON_EN} · session 3 — "1.7 Practical investigation &amp; Problems"</p>
 <h3>The experiment</h3>
 <p>Wire a variable supply to a resistor with an <strong>ammeter in series</strong> and a <strong>voltmeter across</strong> the resistor. Raise the supply in steps and record both readings. You can do this on a bench or in Tinkercad in about ten minutes; the point is the <em>table</em>, not any one reading.</p>
 <div class="diagram"><pre>  variable      (A)  ammeter IN SERIES
@@ -1258,7 +1261,7 @@ Check by adding the drops:
     `<span class="eyebrow">EEI101 · Buổi 3 · CLO1</span>
 <h2>Thực hành khảo sát: định luật Ohm có đúng thật không?</h2>
 <p class="lead">Học xong buổi này bạn chạy được thí nghiệm V–I kinh điển, suy ra điện trở từ một bảng số đo thay vì từ một lần đọc, và giải thích được vì sao cùng thí nghiệm đó làm trên bóng đèn lại ra đường cong chứ không ra đường thẳng.</p>
-<p class="nhan">${NGUON} · buổi 3 — "1.7 Practical investigation &amp; Problems"</p>
+<p class="nhan">${NGUON_VI} · buổi 3 — "1.7 Practical investigation &amp; Problems"</p>
 <h3>Thí nghiệm</h3>
 <p>Nối một nguồn điều chỉnh được vào một điện trở, với <strong>ampe kế mắc nối tiếp</strong> và <strong>vôn kế mắc ngang qua</strong> điện trở. Tăng nguồn theo từng bước và ghi lại cả hai số đọc. Việc này làm trên bàn thí nghiệm hay trong Tinkercad đều mất khoảng mười phút; điều quan trọng là cái <em>bảng</em>, không phải một lần đọc nào.</p>
 <div class="diagram"><pre>  nguon dieu     (A)  ampe ke NOI TIEP
@@ -1351,7 +1354,7 @@ const l14 = doc('eei101-1-4-mo-phong-mach',
     `<span class="eyebrow">EEI101 · Session 4 · CLO6</span>
 <h2>Circuit simulation — and your first circuit, built in a browser tab</h2>
 <p class="lead">After this session you can name the three analyses every simulator offers and say which question each one answers, read a SPICE netlist line by line, and build a working voltage divider in MultisimLive or Tinkercad without installing anything.</p>
-<p class="nhan">${NGUON} · session 4 — "Chapter 2: Circuit simulation — 2.1 Types of analysis; 2.2 Netlists and component models"</p>
+<p class="nhan">${NGUON_EN} · session 4 — "Chapter 2: Circuit simulation — 2.1 Types of analysis; 2.2 Netlists and component models"</p>
 <h3>Why simulate at all</h3>
 <p>A simulator answers a question in ten seconds that a breadboard answers in twenty minutes, and it cannot burn a component or a finger. It also tells you things a bench cannot: the current in the middle of a track, the waveform at a node you have no probe for, the response at 500 frequencies. What it cannot do is notice that your <em>model</em> is wrong — so the last section of this lesson matters more than the first two.</p>
 <div class="callout ok"><strong>Nothing to install.</strong> All three tools the syllabus names run in a browser: <a href="https://www.multisim.com" target="_blank" rel="noopener">MultisimLive</a>, <a href="https://www.tinkercad.com/circuits" target="_blank" rel="noopener">Tinkercad Circuits</a>, and TINACloud. CLO6 — "use simulation software to design, test and optimize basic electronic circuits" — is examined in every Lab, so get an account before session 10.</div>
@@ -1444,7 +1447,7 @@ check by ratio: 9 x 470 / 1470 = 2.878 V  (agrees)</code></pre>
     `<span class="eyebrow">EEI101 · Buổi 4 · CLO6</span>
 <h2>Mô phỏng mạch — và mạch đầu tiên của bạn, dựng trong một tab trình duyệt</h2>
 <p class="lead">Học xong buổi này bạn kể được ba loại phân tích mà mọi phần mềm mô phỏng đều có và nói được mỗi loại trả lời câu hỏi nào, đọc được một netlist SPICE từng dòng, và dựng được một bộ chia áp chạy thật trong MultisimLive hoặc Tinkercad mà không cài gì cả.</p>
-<p class="nhan">${NGUON} · buổi 4 — "Chapter 2: Circuit simulation — 2.1 Types of analysis; 2.2 Netlists and component models"</p>
+<p class="nhan">${NGUON_VI} · buổi 4 — "Chapter 2: Circuit simulation — 2.1 Types of analysis; 2.2 Netlists and component models"</p>
 <h3>Vì sao phải mô phỏng</h3>
 <p>Phần mềm mô phỏng trả lời trong mười giây một câu hỏi mà breadboard phải mất hai mươi phút, và nó không làm cháy linh kiện hay cháy tay. Nó còn cho bạn những thứ bàn thí nghiệm không cho được: dòng ở giữa một đường mạch, dạng sóng tại một nút bạn không có que đo, đáp ứng tại 500 tần số khác nhau. Điều nó KHÔNG làm được là nhận ra rằng <em>mô hình</em> của bạn sai — nên mục cuối của bài này quan trọng hơn hai mục đầu.</p>
 <div class="callout ok"><strong>Không phải cài gì.</strong> Cả ba công cụ syllabus nêu đều chạy trên trình duyệt: <a href="https://www.multisim.com" target="_blank" rel="noopener">MultisimLive</a>, <a href="https://www.tinkercad.com/circuits" target="_blank" rel="noopener">Tinkercad Circuits</a> và TINACloud. CLO6 — "dùng phần mềm mô phỏng để thiết kế, kiểm thử và tối ưu mạch điện tử cơ bản" — bị kiểm ở mọi bài Lab, nên hãy tạo tài khoản trước buổi 10.</div>
@@ -1544,7 +1547,7 @@ const l15 = doc('eei101-1-5-mo-phong-logic',
     `<span class="eyebrow">EEI101 · Session 5 · CLO6</span>
 <h2>Logic simulation, and a practical investigation of your own</h2>
 <p class="lead">After this session you can say why a logic simulator is faster than an analogue one and what it throws away to get there, read a timing diagram, and run a transient and a frequency sweep on an R–C circuit and compare both with your own calculation.</p>
-<p class="nhan">${NGUON} · session 5 — "2.3 Logic simulation; 2.4 Practical Investigation &amp; Problems"</p>
+<p class="nhan">${NGUON_EN} · session 5 — "2.3 Logic simulation; 2.4 Practical Investigation &amp; Problems"</p>
 <h3>2.3 Logic simulation — a different kind of pretending</h3>
 <p>An analogue simulator solves equations for voltages and currents at thousands of time steps. A <strong>logic simulator</strong> refuses to do that. It says: this wire is either <strong>0</strong> or <strong>1</strong>, and a gate's output is a table lookup. That is thousands of times faster, which is the only reason simulating a circuit with a million gates is possible at all.</p>
 <table>
@@ -1614,7 +1617,7 @@ Output is high from 50 ns to 110 ns  (60 ns wide)</code></pre>
     `<span class="eyebrow">EEI101 · Buổi 5 · CLO6</span>
 <h2>Mô phỏng logic, và một bài khảo sát thực hành của chính bạn</h2>
 <p class="lead">Học xong buổi này bạn nói được vì sao mô phỏng logic nhanh hơn mô phỏng tương tự và nó phải bỏ đi cái gì để nhanh được như vậy, đọc được biểu đồ thời gian, và chạy được cả transient lẫn quét tần số trên một mạch R–C rồi đối chiếu cả hai với phép tính của mình.</p>
-<p class="nhan">${NGUON} · buổi 5 — "2.3 Logic simulation; 2.4 Practical Investigation &amp; Problems"</p>
+<p class="nhan">${NGUON_VI} · buổi 5 — "2.3 Logic simulation; 2.4 Practical Investigation &amp; Problems"</p>
 <h3>2.3 Mô phỏng logic — một kiểu "giả lập" khác hẳn</h3>
 <p>Phần mềm mô phỏng tương tự giải hệ phương trình cho điện áp và dòng điện tại hàng nghìn bước thời gian. Phần mềm <strong>mô phỏng logic</strong> từ chối làm việc đó. Nó nói: sợi dây này hoặc là <strong>0</strong> hoặc là <strong>1</strong>, và đầu ra của một cổng là một phép tra bảng. Cách đó nhanh hơn hàng nghìn lần, và đó là lý do duy nhất khiến việc mô phỏng một mạch có một triệu cổng là khả thi.</p>
 <table>
@@ -1691,7 +1694,7 @@ const l16 = doc('eei101-1-6-gioi-thieu-thuyet-trinh',
     `<span class="eyebrow">EEI101 · Session 6 · CLO: not published</span>
 <h2>Introduction to presentation — the mark nobody revises for</h2>
 <p class="lead">After this session you know what the Group presentation is worth, when you give it, and how to structure fifteen minutes of technical talk so that the measurements you worked hard for actually land.</p>
-<p class="nhan">${NGUON} · session 6 — "Introduction to presentation"</p>
+<p class="nhan">${NGUON_EN} · session 6 — "Introduction to presentation"</p>
 <div class="callout warn"><strong>This is the only session in the whole plan with an EMPTY CLO cell.</strong> Every other row names an outcome; row 6 names none. We therefore do not tell you which CLO it serves. Reading the paper as a whole, it clearly prepares the Group presentation, which is tagged "All CLOs" and is the only mark that can reach CLO8 (soft skills) — but that is our <em>reading</em>, not something the university published.</div>
 <h3>The facts the syllabus does give you</h3>
 <table>
@@ -1743,7 +1746,7 @@ const l16 = doc('eei101-1-6-gioi-thieu-thuyet-trinh',
     `<span class="eyebrow">EEI101 · Buổi 6 · CLO: trường không công bố</span>
 <h2>Giới thiệu về thuyết trình — đầu điểm không ai ôn</h2>
 <p class="lead">Học xong buổi này bạn biết Group presentation nặng bao nhiêu điểm, trình bày vào buổi nào, và cách bố cục mười lăm phút nói kỹ thuật sao cho những số đo bạn làm cực khổ mới có được thật sự tới được người nghe.</p>
-<p class="nhan">${NGUON} · buổi 6 — "Introduction to presentation"</p>
+<p class="nhan">${NGUON_VI} · buổi 6 — "Introduction to presentation"</p>
 <div class="callout warn"><strong>Đây là buổi DUY NHẤT trong cả kế hoạch có ô CLO TRỐNG.</strong> Mọi dòng khác đều gọi tên một chuẩn đầu ra; riêng dòng 6 không gọi tên cái nào. Vì thế web không nói với bạn buổi này phục vụ CLO nào. Đọc cả bản giấy thì rõ ràng nó chuẩn bị cho Group presentation — đầu điểm gắn "All CLOs" và là đầu điểm duy nhất chạm tới được CLO8 (kỹ năng mềm) — nhưng đó là <em>cách đọc</em> của web, không phải điều trường công bố.</div>
 <h3>Những dữ kiện syllabus có cho bạn</h3>
 <table>
@@ -1802,7 +1805,7 @@ const l17 = doc('eei101-1-7-dong-ho-van-nang',
     `<span class="eyebrow">EEI101 · Session 7 · CLO7</span>
 <h2>The multimeter: how to connect it, and how it lies to you</h2>
 <p class="lead">After this session you can connect a meter three different ways without damaging it, read the sensitivity spec on an analogue meter, and calculate exactly how much a meter changes the circuit it is measuring — a 20% error, in the worked example below.</p>
-<p class="nhan">${NGUON} · session 7 — "Chapter 3: Test equipment and measurements — 3.1 Multi-range meters; 3.2 Digital multi-range meters"</p>
+<p class="nhan">${NGUON_EN} · session 7 — "Chapter 3: Test equipment and measurements — 3.1 Multi-range meters; 3.2 Digital multi-range meters"</p>
 <h3>The three connections — get this wrong and something breaks</h3>
 <table>
   <thead><tr><th>Measuring</th><th>Connect the meter</th><th>Ideal meter resistance</th><th>If you get it wrong</th></tr></thead>
@@ -1880,7 +1883,7 @@ I = V / R = 3.06 / 220 = 0.01391 A = 13.9 mA</code></pre>
     `<span class="eyebrow">EEI101 · Buổi 7 · CLO7</span>
 <h2>Đồng hồ vạn năng: mắc thế nào, và nó "nói dối" bạn ra sao</h2>
 <p class="lead">Học xong buổi này bạn mắc được đồng hồ theo ba cách khác nhau mà không làm hỏng nó, đọc được thông số độ nhạy của đồng hồ kim, và tính được chính xác đồng hồ làm sai lệch cái mạch nó đang đo bao nhiêu — 20% trong ví dụ dưới đây.</p>
-<p class="nhan">${NGUON} · buổi 7 — "Chapter 3: Test equipment and measurements — 3.1 Multi-range meters; 3.2 Digital multi-range meters"</p>
+<p class="nhan">${NGUON_VI} · buổi 7 — "Chapter 3: Test equipment and measurements — 3.1 Multi-range meters; 3.2 Digital multi-range meters"</p>
 <h3>Ba cách mắc — sai là hỏng đồ</h3>
 <table>
   <thead><tr><th>Đo cái gì</th><th>Mắc đồng hồ thế nào</th><th>Điện trở lý tưởng của đồng hồ</th><th>Mắc sai thì sao</th></tr></thead>
@@ -1965,7 +1968,7 @@ const l18 = doc('eei101-1-8-dao-dong-ky',
     `<span class="eyebrow">EEI101 · Session 8 · CLO7</span>
 <h2>The oscilloscope — a voltmeter with a time axis</h2>
 <p class="lead">After this session you can set up a scope from cold, count divisions to get peak-to-peak voltage, period and frequency, convert those to RMS, and avoid the two mistakes that make a scope reading wrong by exactly a factor of ten.</p>
-<p class="nhan">${NGUON} · session 8 — "3.3 The oscilloscope"</p>
+<p class="nhan">${NGUON_EN} · session 8 — "3.3 The oscilloscope"</p>
 <h3>What it is for</h3>
 <p>A multimeter gives you one number per measurement. An oscilloscope draws <strong>voltage against time</strong>, so it answers questions a meter cannot: what shape is this signal, how fast is it, is there ripple on my supply, is that digital edge clean or rounded, are these two signals in step?</p>
 <h3>Three controls, and what each one does</h3>
@@ -2023,7 +2026,7 @@ f = 1 / 0.00016 = 6250 Hz = 6.25 kHz</code></pre>
     `<span class="eyebrow">EEI101 · Buổi 8 · CLO7</span>
 <h2>Dao động ký — một chiếc vôn kế có trục thời gian</h2>
 <p class="lead">Học xong buổi này bạn tự dựng được một phép đo trên dao động ký từ đầu, đếm ô để ra điện áp đỉnh-đỉnh, chu kỳ và tần số, đổi chúng sang giá trị hiệu dụng, và tránh được hai lỗi làm số đọc sai đúng mười lần.</p>
-<p class="nhan">${NGUON} · buổi 8 — "3.3 The oscilloscope"</p>
+<p class="nhan">${NGUON_VI} · buổi 8 — "3.3 The oscilloscope"</p>
 <h3>Nó dùng để làm gì</h3>
 <p>Đồng hồ vạn năng cho bạn một con số mỗi lần đo. Dao động ký vẽ <strong>điện áp theo thời gian</strong>, nên nó trả lời được những câu hỏi mà đồng hồ không trả lời được: tín hiệu này có dạng gì, nhanh cỡ nào, đường nguồn của tôi có gợn không, cạnh số kia có sắc hay bị tròn, hai tín hiệu này có đi cùng nhịp không?</p>
 <h3>Ba núm điều khiển, mỗi núm làm gì</h3>
@@ -2088,7 +2091,7 @@ const l19 = doc('eei101-1-9-khao-sat-va-bai-tap-do-luong',
     `<span class="eyebrow">EEI101 · Session 9 · CLO7</span>
 <h2>Practical investigation: how wrong is your reading?</h2>
 <p class="lead">After this session you can turn a meter's accuracy specification into an actual "the true value lies between X and Y", tell a systematic error from a random one, and write a measurement in your Lab report that an examiner cannot pick holes in.</p>
-<p class="nhan">${NGUON} · session 9 — "3.4 Practical investigation &amp; Problems"</p>
+<p class="nhan">${NGUON_EN} · session 9 — "3.4 Practical investigation &amp; Problems"</p>
 <h3>Turning the accuracy spec into a range</h3>
 <p>A typical digital meter is specified as <strong>±(0.5% of reading + 2 digits)</strong>. Both terms matter: the percentage grows with the reading, the "digits" term is fixed and dominates at the bottom of a range.</p>
 <pre><code class="language-text">Meter on the 20 V range, 3.5 digits -&gt; resolution 20/2000 = 0.01 V
@@ -2171,7 +2174,7 @@ widen the range far more than the meter does.</code></pre>
     `<span class="eyebrow">EEI101 · Buổi 9 · CLO7</span>
 <h2>Thực hành khảo sát: số bạn đọc được sai cỡ nào?</h2>
 <p class="lead">Học xong buổi này bạn biến được thông số độ chính xác của đồng hồ thành một câu "giá trị thật nằm giữa X và Y", phân biệt được sai số hệ thống với sai số ngẫu nhiên, và viết được một phép đo trong báo cáo Lab mà người chấm không bắt lỗi được.</p>
-<p class="nhan">${NGUON} · buổi 9 — "3.4 Practical investigation &amp; Problems"</p>
+<p class="nhan">${NGUON_VI} · buổi 9 — "3.4 Practical investigation &amp; Problems"</p>
 <h3>Biến thông số độ chính xác thành một khoảng</h3>
 <p>Một đồng hồ số thông thường ghi <strong>±(0,5% số đọc + 2 chữ số)</strong>. Cả hai thành phần đều quan trọng: phần trăm lớn lên theo số đọc, còn phần "chữ số" là cố định và nó chiếm ưu thế khi số đọc nằm ở đáy thang.</p>
 <pre><code class="language-text">Dong ho o thang 20 V, 3.5 chu so -&gt; do phan giai 20/2000 = 0.01 V

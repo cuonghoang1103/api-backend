@@ -27,7 +27,7 @@ import * as moPhong from '../exam/moPhong.service.js';
 import { htmlSangMd, baiSachSangMd, phuDeSangVanBan, catTrang, chuanTim, chuNoiTuyen } from './veMarkdown.js';
 import { SACH, khoaHopLe, mucLuc, timBuoi, noiDungBuoi, linkBuoi, nhomDekiru, TEN_NHOM, THU_TU_NHOM } from './sachHoc.js';
 
-const WEB = () => (config.frontendUrl || 'https://cuongthai.com').replace(/\/+$/, '');
+const WEB = () => (config.frontendUrl || 'https://cuongthai.com').replace(/(?<!\/)\/+$/, '');
 const viTieuDe = (t: string | null | undefined) => {
   const s = String(t || '');
   const i = s.indexOf('|||');

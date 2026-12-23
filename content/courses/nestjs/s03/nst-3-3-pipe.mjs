@@ -5,17 +5,17 @@
  * DefaultValuePipe đặt sai thứ tự ⇒ 400; UUID v4, enum, bool chặt, mảng; ParseDatePipe từ chối 30/02, ngày trần ⇒ nửa đêm UTC;
  * KhungGioPipe tự viết + trích input có giới hạn 20 ký tự; RoomByIdPipe có DI ⇒ 404), bt.ts (ParseIdPipe: số nguyên dương an toàn).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'api-design', bai: 'api-6-2-phan-quyen', title: 'API Design 6.2 — Phân quyền theo đối tượng (BOLA)', sub: 'Tải bản ghi theo id mà không kiểm chủ sở hữu — lỗ hổng số 1 của API.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-6-2-phan-quyen', title: 'API Design 6.2 — Authorisation and object-level access (BOLA): exploit, fix, matrix|||API Design 6.2 — Phân quyền theo đối tượng (BOLA)', sub: 'Loading a record by id without checking its owner: the number 1 API flaw.|||Tải bản ghi theo id mà không kiểm chủ sở hữu — lỗ hổng số 1 của API.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'NestJS Docs — Pipes', 'Pipe dựng sẵn, gắn ở tham số/route/toàn cục, pipe tự viết, ArgumentMetadata.', 'https://docs.nestjs.com/pipes'),
-  nguon('📘', 'MDN — Number.MAX_SAFE_INTEGER', 'Vì sao 9007199254740993 không biểu diễn được bằng number.', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER'),
+  nguon('📘', 'NestJS Docs — Pipes', 'Built-in pipes, attached at param/route/global level, custom pipes, ArgumentMetadata.|||Pipe dựng sẵn, gắn ở tham số/route/toàn cục, pipe tự viết, ArgumentMetadata.', 'https://docs.nestjs.com/pipes'),
+  nguon('📘', 'MDN — Number.MAX_SAFE_INTEGER', 'Why 9007199254740993 cannot be represented as a number.|||Vì sao 9007199254740993 không biểu diễn được bằng number.', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER'),
 ].join('\n');
 
 const GAN = `@Get(':id') one(@Param('id', ParseIntPipe) id: number)        // một tham số
@@ -101,8 +101,8 @@ export default {
 <li>Pipes on one parameter run left to right; <code>DefaultValuePipe</code> goes first.</li>
 <li>Custom pipes for format rules; business rules that change belong in services; a pipe that loads records does not check ownership.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -172,8 +172,8 @@ ${NGUON}
 <li>Pipe trên một tham số chạy trái sang phải; <code>DefaultValuePipe</code> đứng đầu.</li>
 <li>Pipe tự viết cho luật định dạng; luật nghiệp vụ hay đổi thuộc service; pipe tải bản ghi không kiểm chủ sở hữu.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

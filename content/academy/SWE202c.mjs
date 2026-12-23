@@ -83,7 +83,7 @@ const m1b = doc('swe202c-1-2-genai', 'M1.2 — Generative AI across the SDLC|||M
 <li><strong>Security</strong> — don't paste secrets/credentials into prompts; scan generated code for vulnerabilities.</li>
 <li><strong>Intellectual property &amp; ethics</strong> — respect licenses, disclose AI use per your team/course policy, and stay accountable for what you ship.</li>
 </ul>
-<div class="callout"><span class="badge">★ Nguyên tắc</span> AI là "pair programmer" tăng tốc bạn, nhưng <b>bạn</b> chịu trách nhiệm về đúng/sai, bảo mật và bản quyền của mã cuối cùng.</div>`,
+<div class="callout"><span class="badge">★ Principle</span> AI is a "pair programmer" that speeds you up, but <b>you</b> are responsible for the correctness, security and copyright of the final code.</div>`,
     `<span class="eyebrow">SWE202c · Module 1 · Bài 1.2</span>
 <h2>Generative AI trong phát triển phần mềm</h2>
 <p class="lead">Kỹ sư hiện đại dùng <strong>trợ lý GenAI</strong> (Copilot, ChatGPT, Claude) xuyên vòng đời — nhưng như một <em>công cụ bạn giám sát</em>, không thay phán đoán của bạn.</p>
@@ -247,7 +247,7 @@ const m3b = doc('swe202c-3-2-design-pm', 'M3.2 — Design principles & project m
 </ul>
 <h3>Project management</h3>
 <p>Balance the <strong>triple constraint</strong> — scope, time, cost — at a target quality. Break work down (WBS/backlog), <strong>estimate</strong> (story points, planning poker), <strong>track</strong> progress (burndown, standups), manage <strong>risk</strong>, and coordinate the <strong>team</strong> (roles, communication, reviews). Deliver in increments so problems surface early.</p>
-<div class="callout"><span class="badge">★ Đồ án cuối</span> Module 3 kết bằng một <b>đồ án nhóm</b>: áp cả vòng — yêu cầu → UML → code theo chuẩn + test → quản lý &amp; trình bày. Bắt đầu sớm, chia việc, tích hợp liên tục.</div>`,
+<div class="callout"><span class="badge">★ Final project</span> Module 3 ends with a <b>group project</b>: go through the whole cycle — requirements → UML → code to standard + tests → management &amp; presentation. Start early, split the work, integrate continuously.</div>`,
     `<span class="eyebrow">SWE202c · Module 3 · Bài 3.2</span>
 <h2>Nguyên tắc thiết kế &amp; quản lý dự án</h2>
 <h3>Nguyên tắc thiết kế</h3>
@@ -370,10 +370,10 @@ export default {
     requirements: 'Nên biết lập trình cơ bản (một ngôn ngữ bất kỳ). Không cần nền kỹ thuật phần mềm trước.',
   },
   sections: daSoan([
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Vì sao "kỹ thuật", 4 CLO, lộ trình 3 module.', lessons: [intro] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Vì sao "kỹ thuật", 4 CLO, lộ trình 3 module.', lessons: [intro] },
     { title: 'Module 1 — SDLC & GenAI|||Module 1 — SDLC & GenAI', description: 'Vòng đời, waterfall/Scrum, GenAI xuyên SDLC.', lessons: [m1, m1b, m1q] },
-    { title: 'Module 2 — Mô hình hoá UML|||Module 2 — UML modeling', description: 'Use case, class, sequence, state machine.', lessons: [m2, m2b, m2e, m2q] },
-    { title: 'Module 3 — Chất lượng, thiết kế & PM|||Module 3 — Quality, design & PM', description: 'Test/debug, design principles, quản lý dự án.', lessons: [m3, m3b, m3q] },
+    { title: 'Module 2 — UML modeling|||Module 2 — Mô hình hoá UML', description: 'Use case, class, sequence, state machine.', lessons: [m2, m2b, m2e, m2q] },
+    { title: 'Module 3 — Quality, design & PM|||Module 3 — Chất lượng, thiết kế & PM', description: 'Test/debug, design principles, quản lý dự án.', lessons: [m3, m3b, m3q] },
   ]),
 };

@@ -195,8 +195,8 @@ feed of instant thumbnails feels fast even though nothing has loaded.
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — HTTP Range requests</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/HTTP/Range_requests — 206, Content-Range, Accept-Ranges.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — video element attributes</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/HTML/Element/video — preload, poster, playsinline.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Apple — HLS overview</span><span class="lc-sub">developer.apple.com/streaming — cái mà HLS được thiết kế để giải quyết.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Object Storage course — Chapter 3</span><span class="lc-sub">Cache-Control, immutable, và vì sao key có timestamp làm cho cache vĩnh viễn an toàn.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Apple — HLS overview</span><span class="lc-sub">developer.apple.com/streaming — what HLS was designed to solve.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Object Storage course — Chapter 3</span><span class="lc-sub">Cache-Control, immutable, and why a key with a timestamp makes caching forever safe.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 7 · Bài 7.1</span>
@@ -604,10 +604,10 @@ and 369 of 370 segments returned 200.
 <ul><li>HLS is just a text playlist pointing at short segments fetched over plain HTTP.</li><li>No special server or protocol — ordinary GETs, cacheable on a CDN.</li><li>Reading one manifest removes the mystique and shows where ops problems live.</li><li>Segment length trades startup latency against request overhead.</li><li>Correct cache headers on the manifest vs the segments are where live HLS usually breaks.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 8216 — HTTP Live Streaming</span><span class="lc-sub">datatracker.ietf.org/doc/html/rfc8216 — mọi thẻ EXT-X, viết dễ đọc bất ngờ.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 8216 — HTTP Live Streaming</span><span class="lc-sub">datatracker.ietf.org/doc/html/rfc8216 — every EXT-X tag, surprisingly readable.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">FFmpeg — HLS muxer</span><span class="lc-sub">ffmpeg.org/ffmpeg-formats.html#hls-2 — hls_time, hls_flags, var_stream_map.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">hls.js</span><span class="lc-sub">github.com/video-dev/hls.js — MSE cho mọi trình duyệt không phải Safari.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 6381 — codecs parameter</span><span class="lc-sub">datatracker.ietf.org/doc/html/rfc6381 — chuỗi avc1.640028 nghĩa là gì.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">hls.js</span><span class="lc-sub">github.com/video-dev/hls.js — MSE for every browser that is not Safari.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 6381 — codecs parameter</span><span class="lc-sub">datatracker.ietf.org/doc/html/rfc6381 — what the string avc1.640028 means.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 7 · Bài 7.2</span>
@@ -848,7 +848,7 @@ không có gì trong hệ giám sát trông sai cả, vì manifest và 369 trong
           {
             question: 'Your HLS video plays but has no duration and no seek bar, and the player keeps re-requesting the manifest. Cause?|||Video HLS của bạn phát được nhưng không có thời lượng và không có thanh tua, và trình phát cứ xin lại manifest. Nguyên nhân?',
             options: [
-              'Missing <code>-hls_playlist_type vod</code>, so the playlist has no #EXT-X-ENDLIST and players treat a finished file as a LIVE stream — refusing to show duration, refusing seeks past the buffer, and polling forever for segments that will never arrive. It looks like a player bug; it is a one-flag encode bug.|||Thiếu <code>-hls_playlist_type vod</code>, nên playlist không có #EXT-X-ENDLIST và trình phát coi một file đã hoàn tất là luồng TRỰC TIẾP — từ chối hiện thời lượng, từ chối tua quá bộ đệm, và poll mãi để chờ những segment sẽ không bao giờ tới. Nó trông như bug trình phát; nó là bug encode thiếu một cờ.',
+              'Missing `-hls_playlist_type vod`, so the playlist has no #EXT-X-ENDLIST and players treat a finished file as a LIVE stream — refusing to show duration, refusing seeks past the buffer, and polling forever for segments that will never arrive. It looks like a player bug; it is a one-flag encode bug.|||Thiếu `-hls_playlist_type vod`, nên playlist không có #EXT-X-ENDLIST và trình phát coi một file đã hoàn tất là luồng TRỰC TIẾP — từ chối hiện thời lượng, từ chối tua quá bộ đệm, và poll mãi để chờ những segment sẽ không bao giờ tới. Nó trông như bug trình phát; nó là bug encode thiếu một cờ.',
               'The segments are too long — lower hls_time|||Segment quá dài — hãy hạ hls_time',
               'hls.js is not loaded|||hls.js chưa được nạp',
               'The master playlist is missing BANDWIDTH|||Master playlist thiếu BANDWIDTH',
@@ -858,7 +858,7 @@ không có gì trong hệ giám sát trông sai cả, vì manifest và 369 trong
           {
             question: 'HLS renditions glitch when switching on real mobile networks, but never in your testing. Why, and what fixes it?|||Các bản HLS bị giật khi chuyển đổi trên mạng di động thật, nhưng không bao giờ giật khi bạn kiểm thử. Vì sao, và cái gì vá được?',
             options: [
-              'The encoder chose keyframe positions freely, so segment boundaries drift between renditions and a switch lands mid-GOP. Pin them with <code>-g 180 -keyint_min 180 -sc_threshold 0</code> (for 30 fps × 6 s) so every rendition has identical boundaries. It never appears in testing because a fast connection never triggers a rendition switch.|||Bộ encode chọn vị trí keyframe tuỳ ý, nên ranh giới segment trôi lệch giữa các bản và một lần chuyển rơi vào giữa GOP. Hãy ghim chúng bằng <code>-g 180 -keyint_min 180 -sc_threshold 0</code> (cho 30 fps × 6 s) để mọi bản có ranh giới giống hệt nhau. Nó không bao giờ hiện ra khi kiểm thử vì đường truyền nhanh không bao giờ kích hoạt một lần chuyển bản.',
+              'The encoder chose keyframe positions freely, so segment boundaries drift between renditions and a switch lands mid-GOP. Pin them with `-g 180 -keyint_min 180 -sc_threshold 0` (for 30 fps × 6 s) so every rendition has identical boundaries. It never appears in testing because a fast connection never triggers a rendition switch.|||Bộ encode chọn vị trí keyframe tuỳ ý, nên ranh giới segment trôi lệch giữa các bản và một lần chuyển rơi vào giữa GOP. Hãy ghim chúng bằng `-g 180 -keyint_min 180 -sc_threshold 0` (cho 30 fps × 6 s) để mọi bản có ranh giới giống hệt nhau. Nó không bao giờ hiện ra khi kiểm thử vì đường truyền nhanh không bao giờ kích hoạt một lần chuyển bản.',
               'Mobile networks corrupt segments — add retries|||Mạng di động làm hỏng segment — hãy thêm retry',
               'The bitrate ladder has too many rungs|||Bậc thang bitrate có quá nhiều bậc',
               'Safari does not support rendition switching|||Safari không hỗ trợ chuyển bản',

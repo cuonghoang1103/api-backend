@@ -5,7 +5,7 @@
  * Test JUnit 5 (HoaDonServiceTest + DatChoTichHopTest với PostgreSQL thật): 5 test đỏ trên mã lỗi, 5 xanh sau bản sửa (mvn test chạy thật).
  * Đáp án: phiên jdb s46a/s46b/s46c (output thật), sua.diff. Đáp án nằm cuối bài.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { TRULUOT, LOI, TEST_HOADON, TEST_TICHHOP, SUA_DIFF } from './_ma-4.mjs';
 
 const ma = (s, lang = 'java') => `<pre><code class="language-${lang}">${s}</code></pre>`;
@@ -106,11 +106,11 @@ $ docker exec dbg-java ls -l /etc/localtime
 lrwxrwxrwx+ 1 root root 27 Nov 20 17:43 /etc/localtime -&gt; /usr/share/zoneinfo/Etc/UTC</div>`;
 
 const NGUON = [
-  nguon('🧪', 'JUnit 5 User Guide', 'Assertions, cấu trúc test; chạy bằng mvn test / IntelliJ.', 'https://junit.org/junit5/docs/current/user-guide/'),
-  nguon('🕰️', 'Oracle — java.time ZoneId.systemDefault()', 'Múi giờ mặc định lấy từ máy/JVM (TZ, /etc/localtime, -Duser.timezone).', 'https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/ZoneId.html#systemDefault()'),
-  nguon('📣', 'Spring Framework — Application events (@EventListener)', 'Listener đồng bộ chạy trong cùng luồng và cùng transaction với nơi publish.', 'https://docs.spring.io/spring-framework/reference/core/beans/context-introduction.html#context-functionality-events'),
-  lienKet({ khoa: 'spring-boot', bai: 'sb-11-4-testcontainers', title: 'Spring Boot 11.4 — test tích hợp với Testcontainers', sub: 'Lab này dùng container dbg-pg dựng tay; dự án thật để Testcontainers dựng hộ.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-1-5-lab', title: 'Bài 1.5 — mẫu nhật ký gỡ lỗi', sub: 'Dùng lại đúng mẫu 4 mục cho từng lỗi của lab này.', cta: 'Mở bài →' }),
+  nguon('🧪', 'JUnit 5 User Guide', 'Assertions, test structure; run with mvn test / IntelliJ.|||Assertions, cấu trúc test; chạy bằng mvn test / IntelliJ.', 'https://junit.org/junit5/docs/current/user-guide/'),
+  nguon('🕰️', 'Oracle — java.time ZoneId.systemDefault()', 'The default time zone comes from the machine/JVM (TZ, /etc/localtime, -Duser.timezone).|||Múi giờ mặc định lấy từ máy/JVM (TZ, /etc/localtime, -Duser.timezone).', 'https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/ZoneId.html#systemDefault()'),
+  nguon('📣', 'Spring Framework — Application events (@EventListener)', 'A synchronous listener runs in the same thread and the same transaction as the publisher.|||Listener đồng bộ chạy trong cùng luồng và cùng transaction với nơi publish.', 'https://docs.spring.io/spring-framework/reference/core/beans/context-introduction.html#context-functionality-events'),
+  lienKet({ khoa: 'spring-boot', bai: 'sb-11-4-testcontainers', title: 'Spring Boot 11.4 — Integration tests with Testcontainers|||Spring Boot 11.4 — test tích hợp với Testcontainers', sub: 'This lab uses a hand-started dbg-pg container; in a real project let Testcontainers do it.|||Lab này dùng container dbg-pg dựng tay; dự án thật để Testcontainers dựng hộ.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-1-5-lab', title: 'Lesson 1.5 — Lab: Five small bugs with a written debugging log|||Bài 1.5 — mẫu nhật ký gỡ lỗi', sub: 'Reuse the same 4-part template for every bug in this lab.|||Dùng lại đúng mẫu 4 mục cho từng lỗi của lab này.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -197,7 +197,7 @@ ${DA4}
 ${ma(SUA_DIFF, 'diff')}
 ${XANH}
 </div>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 4 · Lab</span>
@@ -276,7 +276,7 @@ ${DA4}
 ${ma(SUA_DIFF, 'diff')}
 ${XANH}
 </div>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

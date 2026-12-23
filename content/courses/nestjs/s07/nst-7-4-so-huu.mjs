@@ -5,21 +5,21 @@
  * CACH=casl (đúng cả 9, 403 "Lịch đã huỷ rồi"); policy.spec.ts 15 ca xanh.
  * Sự cố: First American Financial 2019 (~885 triệu hồ sơ qua URL đoán được) — KrebsOnSecurity 24/05/2019, SEC 15/06/2021 phạt 487.616 USD.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'authentication', bai: 'auth-9-3-abac-rebac', title: 'Authentication 9.3 — Thuộc tính và quan hệ', sub: 'ABAC, ReBAC: phần phân quyền mà RBAC không diễn đạt nổi.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'authentication', bai: 'auth-9-4-nhieu-tenant', title: 'Authentication 9.4 — Nhiều tenant', sub: 'Cùng ý "lọc theo chủ" nhưng ở cấp tổ chức.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-3-3-pipe', title: 'NestJS 3.3 — Pipe', sub: 'Pipe chuyển id thành bản ghi — và cảnh báo BOLA khi pipe không biết ai đang gọi.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-9-3-abac-rebac', title: 'Authentication 9.3 — Attributes and relationships: authorization RBAC cannot express|||Authentication 9.3 — Thuộc tính và quan hệ', sub: 'ABAC, ReBAC: the authorization rules RBAC cannot express.|||ABAC, ReBAC: phần phân quyền mà RBAC không diễn đạt nổi.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-9-4-nhieu-tenant', title: 'Authentication 9.4 — Multi-tenancy: the boundary that must never leak|||Authentication 9.4 — Nhiều tenant', sub: 'The same "filter by owner" idea, at organisation level.|||Cùng ý "lọc theo chủ" nhưng ở cấp tổ chức.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-3-3-pipe', title: 'NestJS 3.3 — Pipe', sub: 'A pipe that turns an id into a record, and the BOLA warning when the pipe does not know who is calling.|||Pipe chuyển id thành bản ghi — và cảnh báo BOLA khi pipe không biết ai đang gọi.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('🕵️', 'KrebsOnSecurity — First American Financial Corp. leaked hundreds of millions of title insurance records (24/05/2019)', '~885 triệu tài liệu từ 2003, đọc được chỉ bằng cách đổi số trong URL.', 'https://krebsonsecurity.com/2019/05/first-american-financial-corp-leaked-hundreds-of-millions-of-title-insurance-records/'),
-  nguon('🕵️', 'KrebsOnSecurity — First American Financial pays farcical $500K fine (18/06/2021)', 'SEC phạt 487.616 USD; nội bộ đã biết lỗ hổng từ 01/2019.', 'https://krebsonsecurity.com/2021/06/first-american-financial-pays-farcical-500k-fine/'),
-  nguon('📘', 'OWASP API Security Top 10 2023 — API1: Broken Object Level Authorization', 'Lỗi số 1 của API: không kiểm người gọi có quyền với ĐÚNG bản ghi đó.', 'https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/'),
-  nguon('📘', 'CASL — tài liệu chính thức', 'AbilityBuilder, can/cannot với điều kiện kiểu MongoDB, because(), subject().', 'https://casl.js.org/'),
+  nguon('🕵️', 'KrebsOnSecurity — First American Financial Corp. leaked hundreds of millions of title insurance records (24/05/2019)', 'About 885 million documents since 2003, readable just by changing a number in the URL.|||~885 triệu tài liệu từ 2003, đọc được chỉ bằng cách đổi số trong URL.', 'https://krebsonsecurity.com/2019/05/first-american-financial-corp-leaked-hundreds-of-millions-of-title-insurance-records/'),
+  nguon('🕵️', 'KrebsOnSecurity — First American Financial pays farcical $500K fine (18/06/2021)', 'The SEC fined it 487,616 USD; the flaw had been known internally since 01/2019.|||SEC phạt 487.616 USD; nội bộ đã biết lỗ hổng từ 01/2019.', 'https://krebsonsecurity.com/2021/06/first-american-financial-pays-farcical-500k-fine/'),
+  nguon('📘', 'OWASP API Security Top 10 2023 — API1: Broken Object Level Authorization', 'The number 1 API flaw: not checking that the caller has rights to THAT record.|||Lỗi số 1 của API: không kiểm người gọi có quyền với ĐÚNG bản ghi đó.', 'https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/'),
+  nguon('📘', 'CASL — official documentation|||CASL — tài liệu chính thức', 'AbilityBuilder, can/cannot with MongoDB-style conditions, because(), subject().|||AbilityBuilder, can/cannot với điều kiện kiểu MongoDB, because(), subject().', 'https://casl.js.org/'),
 ].join('\n');
 const MA_SVC = "@Injectable()\nclass BookingsService {\n  readonly ds: Booking[] = [\n    { id: 101, ownerId: 3, roomId: 1, status: 'PENDING', phone: '0912 000 003' },\n    { id: 102, ownerId: 4, roomId: 1, status: 'PENDING', phone: '0912 000 004' },\n    { id: 103, ownerId: 4, roomId: 2, status: 'APPROVED', phone: '0912 000 004' },\n  ];\n  private find(id: number) { const b = this.ds.find((x) => x.id === id); if (!b) throw new NotFoundException(); return b; }\n\n  // ✗ cách 1 (CACH=ngay-tho): chỉ biết \"đã đăng nhập\"\n  // ✓ cách 2 (CACH=where):   lọc theo chủ ngay trong truy vấn ⇒ không phải của bạn = 404\n  // ✓ cách 3 (CACH=casl):    luật CASL, nói được vì sao bị từ chối\n  get(u: User, id: number) {\n    const b = this.find(id);\n    if (CACH === 'where' && u.role === 'student' && b.ownerId !== u.id) throw new NotFoundException();\n    if (CACH === 'casl') this.kiem(u, 'read', b);\n    return b;\n  }\n  cancel(u: User, id: number) {\n    const b = this.find(id);\n    if (CACH === 'where' && b.ownerId !== u.id) throw new NotFoundException();\n    if (CACH === 'casl') this.kiem(u, 'cancel', b);\n    b.status = 'CANCELLED'; return b;\n  }\n  approve(u: User, id: number) {\n    const b = this.find(id);\n    if (CACH === 'where' && !(u.role === 'lecturer' && ROOMS.some((r) => r.id === b.roomId && r.managerId === u.id))) throw new NotFoundException();\n    if (CACH === 'casl') this.kiem(u, 'approve', b);\n    b.status = 'APPROVED'; return b;\n  }\n  list(u: User, studentId?: number) {\n    if (CACH === 'ngay-tho') return this.ds.filter((b) => !studentId || b.ownerId === studentId);   // tin tham số của client\n    if (CACH === 'where') return this.ds.filter((b) => u.role !== 'student' || b.ownerId === u.id);    // bỏ qua studentId của sinh viên\n    const a = abilityFor(u);\n    return this.ds.filter((b) => a.can('read', subject('Booking', b)));                               // chỉ trả thứ được đọc\n  }\n  private kiem(u: User, act: 'read' | 'cancel' | 'approve', b: Booking) {\n    const a = abilityFor(u);\n    if (a.can(act, subject('Booking', b))) return;\n    if (act !== 'read' && a.can('read', subject('Booking', b))) {\n      const ly = a.relevantRuleFor(act, subject('Booking', b))?.reason;\n      throw new ForbiddenException(ly ?? `Không được ${act} lịch này`);                                // thấy được ⇒ 403 có lý do\n    }\n    throw new NotFoundException();                                                                     // không được thấy ⇒ 404\n  }\n}";
 const MA_POL = "import { AbilityBuilder, createMongoAbility, type MongoAbility } from '@casl/ability';\n\nexport type User = { id: number; role: 'student' | 'lecturer' | 'admin' };\nexport type Booking = { id: number; ownerId: number; roomId: number; status: 'PENDING' | 'APPROVED' | 'CANCELLED'; phone: string };\nexport const ROOMS = [{ id: 1, managerId: 20 }, { id: 2, managerId: 21 }];   // giảng viên #20 quản lý phòng 1\n\n// —— luật quyền viết MỘT chỗ, bằng CASL ——\nexport type Ability = MongoAbility<[ 'read' | 'cancel' | 'approve' | 'manage', 'Booking' | (Booking & { __caslSubjectType__?: 'Booking' }) | 'all' ]>;\nexport function abilityFor(u: User): Ability {\n  const { can, cannot, build } = new AbilityBuilder<Ability>(createMongoAbility);\n  if (u.role === 'admin') can('manage', 'all');\n  if (u.role === 'student') {\n    can('read', 'Booking', { ownerId: u.id });\n    can('cancel', 'Booking', { ownerId: u.id, status: 'PENDING' });       // đã duyệt thì sinh viên không tự huỷ\n  }\n  if (u.role === 'lecturer') {\n    const phong = ROOMS.filter((r) => r.managerId === u.id).map((r) => r.id);\n    can('read', 'Booking', { roomId: { $in: phong } });\n    can('approve', 'Booking', { roomId: { $in: phong }, status: 'PENDING' });\n  }\n  cannot('cancel', 'Booking', { status: 'CANCELLED' }).because('Lịch đã huỷ rồi');\n  return build();\n}";
@@ -106,8 +106,8 @@ export default {
 <li>Never trust owner ids from the client (<code>?studentId=</code>, body fields); take the owner from the token.</li>
 <li>Test the policy as a table; push list filters into the query.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -182,8 +182,8 @@ ${NGUON}
 <li>Không bao giờ tin id chủ sở hữu từ client (<code>?studentId=</code>, trường trong body); lấy chủ từ token.</li>
 <li>Test policy dạng bảng; đẩy bộ lọc danh sách vào truy vấn.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

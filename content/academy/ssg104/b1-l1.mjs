@@ -56,7 +56,7 @@ export const b1l1 = [
        <li>No personal activities during class.</li>
        <li>Right attitude.</li>
      </ol>
-     <p class="pitfall co-tieu-de"><strong>Bẫy:</strong> ≥80% attendance is a condition in the syllabus. Miss more than 20% of sessions and the mark you earned elsewhere no longer saves you.</p>`,
+     <p class="pitfall co-tieu-de"><strong>Trap:</strong> ≥80% attendance is a condition in the syllabus. Miss more than 20% of sessions and the mark you earned elsewhere no longer saves you.</p>`,
     `<p class="y-chinh">🎯 Năm quy tắc; hai trong số đó có thể khiến bạn trượt thẳng.</p>
      <ol>
        <li>Điểm danh sau khi bắt đầu 10 phút.</li>
@@ -261,7 +261,7 @@ export const b1l1 = [
        <li><span class="nhan">Sustainability</span> — the team periodically reviews its own effectiveness.</li>
        <li><span class="nhan">An ability to act together</span>.</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Bẫy:</strong> "Interdependence" is the single characteristic most often missing in student answers, and it is the one that does the real separating work.</p>`,
+     <p class="pitfall co-tieu-de"><strong>Trap:</strong> "Interdependence" is the single characteristic most often missing in student answers, and it is the one that does the real separating work.</p>`,
     `<p class="y-chinh">🎯 Bốn đặc điểm còn lại nói về hành vi — đây mới là chỗ chữ "đội" thôi là cái nhãn.</p>
      <ul>
        <li><span class="nhan">Phụ thuộc lẫn nhau</span> — cần nhau mới đạt được mục đích.</li>
@@ -490,7 +490,7 @@ export const b1l1 = [
        <li>Some inside a matrix arrangement.</li>
        <li>Some inside a functional hierarchy.</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Bẫy:</strong> in a mixed team, "everyone is in the meeting" is false by construction — the part-timers are not. Decide in writing, not only in the room.</p>`,
+     <p class="pitfall co-tieu-de"><strong>Trap:</strong> in a mixed team, "everyone is in the meeting" is false by construction — the part-timers are not. Decide in writing, not only in the room.</p>`,
     `<p class="y-chinh">🎯 Mô hình 5 — cái mà tổ chức thật ngoài đời thực sự có.</p>
      <ul>
        <li>Một số thành viên toàn thời gian, số khác bán thời gian.</li>

@@ -52,7 +52,7 @@ const L1 = {
       `<span class="eyebrow">NWC204 · Chapter 14 · Lesson 14.1 · FLM session 45 of 60 · CLO1, CLO4, CLO9 · Cisco Module 15</span>
 <h2>The layer everything you use actually lives in</h2>
 <p class="lead">After this lesson you can say what the application, presentation and session layers each answer, explain why TCP/IP collapses all three into one, describe the client-server model precisely enough to say where it stops scaling, and tell a peer-to-peer network apart from a peer-to-peer application.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 14520 · buổi 45 — "14. Application Layer · 14.1 Application, Presentation, and Session · 14.2 Peer-to-Peer"; LO: CLO1, CLO4, CLO9; ITU: T; tài liệu "Module 15: Application Layer"</p>
+<p class="nhan">Source: FLM · Syllabus 14520 · session 45 — "14. Application Layer · 14.1 Application, Presentation, and Session · 14.2 Peer-to-Peer"; LO: CLO1, CLO4, CLO9; ITU: T; material "Module 15: Application Layer"</p>
 <p><strong>Opening question.</strong> You open a browser and type one address. Before a single pixel appears, your machine has already spoken at least four protocols. Here is a real capture of the moment, trimmed:</p>
 <pre><code class="language-plaintext">* Host cuongthai.com:443 was resolved.
 * IPv4: 198.51.100.208
@@ -267,7 +267,7 @@ const L1 = {
     ),
 
     bi(
-      `<h3>🔍 Cách tự kiểm — see the three layers yourself</h3>
+      `<h3>🔍 Check it yourself — see the three layers yourself</h3>
 <p>Run these against any site you control. Three commands, under ten seconds.</p>
 <pre><code class="language-bash">curl -v https://your-site/ 2&gt;&amp;1 | head -30   # the whole stack above layer 4
 curl -sI https://your-site/                     # headers only — layer 7 alone
@@ -366,7 +366,7 @@ const L2 = {
       `<span class="eyebrow">NWC204 · Chapter 14 · Lesson 14.2 · FLM session 46 of 60 · CLO1, CLO4, CLO9 · Cisco Module 15</span>
 <h2>Five services you will run yourself</h2>
 <p class="lead">After this lesson you can read an HTTP exchange line by line, name the port of every mail protocol and say why 587 exists, walk a DNS resolution from the root, explain the four DHCP steps and why they force the server onto your subnet, and choose between FTP, SFTP and SMB for a real transfer.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 14520 · buổi 46 — "14.3 Web and Email Protocols · 14.4 IP Addressing Services · 14.5 File Sharing Services · 14.6 Integrate AI Tools for Explaining Concepts (Self Learning)"; LO: CLO1, CLO4, CLO9; ITU: T; tài liệu "Module 15: Application Layer"</p>
+<p class="nhan">Source: FLM · Syllabus 14520 · session 46 — "14.3 Web and Email Protocols · 14.4 IP Addressing Services · 14.5 File Sharing Services · 14.6 Integrate AI Tools for Explaining Concepts (Self Learning)"; LO: CLO1, CLO4, CLO9; ITU: T; material "Module 15: Application Layer"</p>
 <p><strong>Opening question.</strong> Three different names resolve to the same address:</p>
 <pre><code class="language-plaintext">cuongthai.com.       50  IN  A  198.51.100.208
 www.cuongthai.com.  300  IN  A  198.51.100.208
@@ -740,7 +740,7 @@ api.cuongthai.com.      IN  A  198.51.100.208</code></pre>
     ),
 
     bi(
-      `<h3>🔍 Cách tự kiểm — one command per service</h3>
+      `<h3>🔍 Check it yourself — one command per service</h3>
 <p>Five services, five commands. Run them against something you own.</p>
 <pre><code class="language-bash">dig +short A your-domain            # DNS: does the name resolve, and to what
 dig TXT your-domain                 # DNS: how many v=spf1 records are there

@@ -24,23 +24,23 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa chương'],
-  [2, 'Bản đồ chương'],
-  [3, 'Độ phân giải & tỉ lệ khung hình'],
-  [4, 'Frame rate — chọn theo việc'],
-  [5, 'Điện Việt Nam 50Hz → 25/50fps'],
-  [6, 'Tam giác phơi sáng'],
-  [7, 'Khẩu độ & độ sâu trường ảnh'],
-  [8, 'Màn trập & quy tắc 180°'],
-  [9, 'ISO, nhiễu, và kính lọc ND'],
-  [10, 'Đọc sáng: zebra · histogram · false color'],
-  [11, 'Cân bằng trắng — thang Kelvin'],
-  [12, 'Lấy nét: tự động, khoá, và tay'],
-  [13, 'Codec: H.264 · HEVC · ProRes — đo thật'],
-  [14, 'Bitrate & bit depth — đo thật bằng ffmpeg'],
-  [15, 'Normal · HLG · Log — và HDR khi đăng lên mạng'],
-  [16, 'Bảng tra nhanh cả chương'],
-  [17, 'Thực hành'],
+  [1, ['Chapter cover', 'Bìa chương']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Resolution & aspect ratio', 'Độ phân giải & tỉ lệ khung hình']],
+  [4, ['Frame rate: choose by the job', 'Frame rate — chọn theo việc']],
+  [5, ['Vietnam\'s 50Hz power → 25/50fps', 'Điện Việt Nam 50Hz → 25/50fps']],
+  [6, ['The exposure triangle', 'Tam giác phơi sáng']],
+  [7, ['Aperture & depth of field', 'Khẩu độ & độ sâu trường ảnh']],
+  [8, ['Shutter & the 180° rule', 'Màn trập & quy tắc 180°']],
+  [9, ['ISO, noise, and ND filters', 'ISO, nhiễu, và kính lọc ND']],
+  [10, ['Reading exposure: zebra · histogram · false color', 'Đọc sáng: zebra · histogram · false color']],
+  [11, ['White balance: the Kelvin scale', 'Cân bằng trắng — thang Kelvin']],
+  [12, ['Focus: automatic, locked, and manual', 'Lấy nét: tự động, khoá, và tay']],
+  [13, ['Codecs: H.264 · HEVC · ProRes, measured', 'Codec: H.264 · HEVC · ProRes — đo thật']],
+  [14, ['Bitrate & bit depth, measured with ffmpeg', 'Bitrate & bit depth — đo thật bằng ffmpeg']],
+  [15, ['Normal · HLG · Log, and HDR when you post online', 'Normal · HLG · Log — và HDR khi đăng lên mạng']],
+  [16, ['Quick reference for the whole chapter', 'Bảng tra nhanh cả chương']],
+  [17, ['Practice', 'Thực hành']],
 ];
 
 export default {
@@ -80,7 +80,7 @@ ${gallery('cr-05', SLIDES)}
 
 <h3>A pixel, and what "resolution" actually counts</h3>
 <p>A <strong>pixel</strong> (điểm ảnh) is the smallest single-colour square a screen or sensor can show — like one tile in a mosaic. <strong>Resolution</strong> is just the count of those tiles: width × height. <strong>1080p</strong> means 1920×1080 = 2,073,600 pixels, about 2.1 million. <strong>4K</strong> (more precisely UHD, 3840×2160) means 8,294,400 pixels, about 8.3 million.</p>
-${slide('cr-05', 3, 'Độ phân giải & tỉ lệ khung hình')}
+${slide('cr-05', 3, 'Resolution & aspect ratio')}
 <div class="callout warn"><p><strong>The doubling trap:</strong> 4K doubles EACH dimension compared to 1080p (3840 is 2× 1920, 2160 is 2× 1080) — so the total pixel count is 2×2 = <strong>4 times</strong> bigger, not 2 times. This is why a 4K file is roughly four times heavier than the same clip in 1080p, not twice.</p></div>
 <p>Why shoot 4K if you are going to publish at 1080p anyway? Two real reasons: you can <strong>crop and reframe</strong> in the edit (zoom into a face, fix a slightly wrong composition) without losing sharpness, and you can apply <strong>digital stabilisation</strong> — which works by cropping in slightly and tracking motion — while still delivering a clean 1080p. The cost is size: Lesson 5.4 turns that into an exact number of gigabytes per minute.</p>
 
@@ -89,13 +89,13 @@ ${slide('cr-05', 3, 'Độ phân giải & tỉ lệ khung hình')}
 <p>Pocket 3 rotates its own touchscreen 90° and reframes live to 9:16 for vertical shooting — no cropping needed afterward. iPhone has no such switch: you physically turn the phone, and the Camera app records the rotation into the file's metadata.</p>
 
 <h3>Frame rate — how many pictures per second</h3>
-${slide('cr-05', 4, 'Frame rate — chọn theo việc')}
+${slide('cr-05', 4, 'Frame rate: choose by the job')}
 <p><strong>Frame rate</strong> (fps, tốc độ khung hình) is how many still pictures the camera captures every second. <strong>24 fps</strong> is cinema's historic standard — just fast enough that the eye reads continuous motion, and cheap on physical film stock. <strong>25 fps</strong> and its double, <strong>50 fps</strong>, are the broadcast standard everywhere mains power runs at 50 Hz — including Vietnam. <strong>30/60 fps</strong> are the equivalent pair for 60 Hz countries (the US, Japan, South Korea). Higher rates — <strong>100/120 fps and beyond</strong> — exist for one purpose: recording material you intend to slow down.</p>
 <p><strong>Slow motion</strong> is simple arithmetic once you see it this way: you record at a high fps, then play that footage back at your timeline's normal fps. The slow-down factor is (fps recorded) ÷ (fps of your project). Record at 120 fps, edit on a 25 fps timeline, and that clip plays <strong>4.8× slower</strong> than it happened.</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — mixing frame rates between two cameras.</strong> Shoot Pocket 3 at 30 fps and iPhone at 25 fps for the same scene, and the edit will not just look "slightly off" — clips will stutter or judder when cut together, and any attempt to sync two angles breaks. Before an A/B shoot, set every camera to the exact same fps. This is also why Chapter 0 told you to standardise on 25 fps across your whole kit.</p></div>
 
 <h3>Vietnam's mains power runs at 50 Hz — the single most useful number in this chapter</h3>
-${slide('cr-05', 5, 'Điện Việt Nam 50Hz → 25/50fps')}
+${slide('cr-05', 5, 'Vietnam\'s 50Hz power → 25/50fps')}
 <p>Vietnam's electrical grid runs at 220V/50Hz (worldstandards.eu's country reference confirms this, and it is the same figure used throughout Southeast Asia and Europe — the US and much of the Americas, South Korea, Taiwan and the Philippines are the notable 60Hz exceptions, and Japan is split: 50Hz in the east around Tokyo, 60Hz in the west around Osaka). Ordinary LED and fluorescent lights do not glow at a constant brightness; they flicker at <strong>twice the mains frequency</strong> — 100 times a second here — fast enough that your eyes never notice, but slow enough that a camera's shutter can catch it mid-flicker.</p>
 <p>When your shutter speed is not a clean multiple of that 100 Hz rhythm, the mismatch shows up as dark rolling bands scrolling through the footage — worse on some frames than others, maddening to reproduce on demand. The fix has nothing to do with buying better gear: shoot at <strong>25 or 50 fps</strong>, not 24/30/60, so the shutter speed you will set in Lesson 5.2 (1/50 or 1/100) lines up exactly.</p>
 <div class="callout warn"><p><strong>Why so many YouTube tutorials get this wrong for you:</strong> most camera tutorials are filmed in the US or target a 60 Hz-default audience, so they default to 24/30/60 fps without a second thought. That default is correct there and a quiet source of flicker here. Vietnam's 50 Hz is the reason this whole course defaults to 25/50 fps.</p></div>
@@ -225,17 +225,17 @@ r_frame_rate=25/1</div>
 
 <h3>The exposure triangle — three dials, one goal</h3>
 <p><strong>Exposure</strong> is simply how much light the sensor collects for one frame. Three settings control it, and they trade off against each other like three taps filling the same bucket: open one wider and you can close another. Think of it as filling a glass with water through a funnel: <strong>aperture</strong> is how wide the funnel opens, <strong>shutter speed</strong> is how long you hold it open, and <strong>ISO</strong> is how sensitive the glass itself is to registering what lands in it.</p>
-${slide('cr-05', 6, 'Tam giác phơi sáng')}
+${slide('cr-05', 6, 'The exposure triangle')}
 <p>Move any one dial and the image gets brighter or darker — but each dial ALSO changes something besides brightness: aperture changes how much of the scene is in focus, shutter speed changes how motion blurs, and ISO changes how much grain appears. That side effect is the real reason you cannot just leave everything on Auto and call it done.</p>
 
 <h3>Aperture & depth of field</h3>
 <p><strong>Aperture</strong> is the size of the opening light passes through, written as an <strong>f-number</strong> (f/1.8, f/2.8, f/11…). The number is confusing on purpose the first time you see it: it is a ratio, so a SMALLER f-number means a WIDER opening and MORE light — f/1.8 lets in far more light than f/11.</p>
-${slide('cr-05', 7, 'Khẩu độ & độ sâu trường ảnh')}
+${slide('cr-05', 7, 'Aperture & depth of field')}
 <p>The side effect is <strong>depth of field</strong> (độ sâu trường ảnh) — how much of the scene, front to back, looks sharp. A wide aperture (small f-number) keeps your subject sharp and blurs the background into soft shapes (often called "bokeh"); a narrow aperture (large f-number) keeps almost everything sharp, front to back.</p>
 <p>Here is the part generic tutorials skip: Pocket 3 and iPhone's main lens both have a <strong>fixed aperture</strong> — f/2.0 on Pocket 3, f/1.78 on the iPhone's main lens (per DJI's and Apple's own spec pages). There is no ring or menu to change it; you cannot stop it down to f/11 to get everything sharp. Your depth of field on these two cameras is set by physics the moment you bought them — the only levers left are distance to subject and focal length, both covered in Chapter 7.</p>
 
 <h3>Shutter speed & the 180° rule</h3>
-${slide('cr-05', 8, 'Màn trập & quy tắc 180°')}
+${slide('cr-05', 8, 'Shutter & the 180° rule')}
 <p><strong>Shutter speed</strong> is how long the sensor collects light for each single frame — written as a fraction of a second (1/50, 1/1000…). Longer exposure per frame means more light AND more motion blur; shorter means less light and crisper, more "stuttery" motion.</p>
 <p>Cinematographers converged on a rule of thumb generations ago, now called the <strong>180° rule</strong>: set your shutter speed to roughly double your frame rate. At 25 fps, that is <strong>1/50</strong>; at 50 fps, <strong>1/100</strong>; at 24 fps, the nearest common value is also 1/50 (StudioBinder's breakdown of the rule walks through why — it traces back to mechanical rotating shutters that physically opened for exactly half of each frame interval). That ratio happens to produce motion blur that reads as natural to the human eye — not the harsh stutter of a too-fast shutter, not the smeared blur of a too-slow one.</p>
 <div class="callout ok"><p><strong>Breaking the rule on purpose:</strong> a much faster shutter (1/1000+) gives the crisp, staccato look used in some action and war films — <em>Saving Private Ryan</em>'s battle scenes are the textbook example. A much slower shutter adds heavier blur, sometimes used for a dreamy or extra-smooth look, or simply to let in more light in dim rooms. Both are legitimate choices — just make them on purpose, not by accident.</p></div>
@@ -245,12 +245,12 @@ ${slide('cr-05', 8, 'Màn trập & quy tắc 180°')}
 <p><strong>ISO</strong> is how strongly the camera electronically amplifies the signal it received — it does not capture more real light, it turns up the volume on what is already there. Low ISO (100–400) stays clean but needs genuinely bright conditions. High ISO (1600 and up) brightens a dim scene but adds visible <strong>noise</strong> — a grainy, speckled texture, worst in shadows.</p>
 
 <h3>Fixed aperture, sunny days, and why you need an ND filter</h3>
-${slide('cr-05', 9, 'ISO, nhiễu, và kính lọc ND')}
+${slide('cr-05', 9, 'ISO, noise, and ND filters')}
 <p>Here is where the fixed-aperture fact from earlier bites: outdoors on a bright day, the 180° rule says keep your shutter at 1/50. On a camera with an adjustable aperture, you would simply close the aperture down (a bigger f-number) to cut the light. Pocket 3 and iPhone cannot do that — their aperture never changes. Push ISO down to its minimum and the image can still be badly overexposed in direct sunlight.</p>
 <p>The fix is a piece of glass, not a menu setting: an <strong>ND filter</strong> (Neutral Density — kính lọc trung tính) mounts in front of the lens and blocks a fixed portion of incoming light evenly across all colours — like sunglasses for your camera. It lets you keep the "correct" shutter speed and ISO for natural motion and a clean image, even in harsh sun. ND filters are labelled by how much light they block (ND8, ND16, ND32…) or come as a single variable filter (VND) you twist to adjust.</p>
 
 <h3>Reading exposure by numbers, not by eye</h3>
-${slide('cr-05', 10, 'Đọc sáng: zebra · histogram · false color')}
+${slide('cr-05', 10, 'Reading exposure: zebra · histogram · false color')}
 <p>A camera's own screen is a bad judge of exposure — it auto-brightens itself so you can see it outdoors, which quietly lies to you about how the actual file looks. Professionals read exposure with tools that show real numbers instead: a <strong>waveform</strong> (the three graphs above) plots brightness from 0 to 100 across the width of the frame — a well-exposed shot spreads out in the middle without slamming into either edge. <strong>Zebra</strong> stripes animate over any area crossing a brightness threshold you set. <strong>False colour</strong> paints the whole image in flat colour bands, each colour meaning a specific exposure level. All three do the same job by different means: replace guessing with a number. Blackmagic Camera (Chapter 6) exposes all of these on an iPhone.</p>
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — trusting the camera's own display outdoors.</strong> A small screen at full brightness in direct sun looks acceptable for almost any exposure — you genuinely cannot tell "slightly overexposed" from "badly overexposed" by eye alone in that condition. This is exactly why the waveform/zebra/false colour tools exist: bring the file back to a real screen and it can be a very different, unpleasant surprise.</p></div>
@@ -270,7 +270,7 @@ ${slide('cr-05', 10, 'Đọc sáng: zebra · histogram · false color')}
 <div class="kv"><span class="k">Exposure</span><span class="v">Phơi sáng — the total amount of light the sensor collects for one frame.</span></div>
 <div class="kv"><span class="k">Aperture / f-number</span><span class="v">Khẩu độ — the size of the lens opening; a SMALLER f-number means a WIDER opening.</span></div>
 <div class="kv"><span class="k">Depth of field</span><span class="v">Độ sâu trường ảnh — how much of the scene, front to back, appears in focus.</span></div>
-<div class="kv"><span class="k">Shutter speed</span><span class="v">Tốc độ màn trập — how long the sensor collects light for each frame.</span></div>
+<div class="kv"><span class="k">Shutter speed</span><span class="v">— how long the sensor collects light for each frame.</span></div>
 <div class="kv"><span class="k">180° rule</span><span class="v">Set shutter speed to roughly double your frame rate for natural-looking motion blur.</span></div>
 <div class="kv"><span class="k">ISO</span><span class="v">How strongly the camera electronically amplifies the signal it received.</span></div>
 <div class="kv"><span class="k">Noise / grain</span><span class="v">Nhiễu hạt — a speckled texture that appears at high ISO, worst in shadows.</span></div>
@@ -378,7 +378,7 @@ ${slide('cr-05', 10, 'Đọc sáng: zebra · histogram · false color')}
 
 <h3>Colour temperature — why light has a colour at all</h3>
 <p>Light is not colourless. A candle flame, an incandescent bulb, daylight and open shade in blue sky all cast noticeably different colours onto whatever they light — this is <strong>colour temperature</strong>, measured in <strong>Kelvin (K)</strong>. Your eyes and brain correct for this automatically and continuously: a white page looks white to you whether you are reading it under a warm lamp or cool daylight, because your brain silently recalibrates. A camera has no brain to do that for you — it records the actual colour of the light, which is why it needs to be told (or guess) what "white" should look like.</p>
-${slide('cr-05', 11, 'Cân bằng trắng — thang Kelvin')}
+${slide('cr-05', 11, 'White balance: the Kelvin scale')}
 <p>The lower the Kelvin number, the more orange/yellow the light (candlelight ~1900K, incandescent bulbs/sunset ~3200K); the higher the number, the more blue (open shade ~9000K, overcast sky higher still). Ordinary daylight sits around 5600K, and most LED panels aimed at "neutral" sit near 5000K.</p>
 
 <h3>Why you must LOCK white balance for video</h3>
@@ -389,7 +389,7 @@ ${slide('cr-05', 11, 'Cân bằng trắng — thang Kelvin')}
 <p>Real rooms often have more than one light source with different colour temperatures at once — daylight through a window (around 5600K) alongside a warm desk lamp (around 3200K) in the same shot. No single white balance setting makes both sources look correct simultaneously; you either pick the value that matches your <strong>key light</strong> (the main light on your face, Chapter 8 names this properly) and let the other source render with a colour cast, or add a coloured gel to one light so both sources match before you ever press record. Chapter 8 goes deep on that fix — for now, just recognise the symptom: one part of the frame looks orange, another looks blue, and no single white balance number in the menu fixes both at once.</p>
 
 <h3>Focus: subject-tracking AF, focus lock, and manual focus</h3>
-${slide('cr-05', 12, 'Lấy nét: tự động, khoá, và tay')}
+${slide('cr-05', 12, 'Focus: automatic, locked, and manual')}
 <p>Modern <strong>autofocus (AF)</strong> on both Pocket 3 and iPhone detects faces and subjects and tracks them as they move — a reasonable default for most of what this course shoots. <strong>Focus lock</strong> (sometimes AF/AE Lock) freezes whatever point the camera already focused on, so it does not suddenly re-focus onto something else — a hand passing in front of the lens, or the background, the moment your subject briefly steps out of frame. <strong>Manual focus (MF)</strong> hands you full control and removes any risk of AF "hunting" mid-take, at the cost of needing practice judging distance — often paired with a focus-assist tool like focus peaking (mentioned in Lesson 5.2).</p>
 <p>This connects straight back to depth of field from Lesson 5.2: the wider the aperture (the smaller the f-number), the THINNER the zone that is actually in focus — miss it by a small margin and the shot is visibly soft. Pocket 3 and iPhone's fairly wide fixed apertures (f/1.78–f/2.0) mean this thin zone is a real, everyday concern, not a rare edge case.</p>
 
@@ -501,7 +501,7 @@ ${slide('cr-05', 12, 'Lấy nét: tự động, khoá, và tay')}
 <p>A <strong>container</strong> (định dạng chứa — .mp4, .mov) is just the box: a structure that bundles video, audio, subtitles and metadata together so software knows how to read it back. A <strong>codec</strong> (COder/DECoder) is the actual compression method used for the video INSIDE that box. Two .mp4 files can hold completely different codecs — the file extension alone never tells you the whole story. Think of it like a gift box: the box (container) says nothing about what's inside (codec) until you open it — or, more reliably, ask <code>ffprobe</code>.</p>
 
 <h3>H.264, HEVC, ProRes — measured for real, not read off a spec sheet</h3>
-${slide('cr-05', 13, 'Codec: H.264 · HEVC · ProRes — đo thật')}
+${slide('cr-05', 13, 'Codecs: H.264 · HEVC · ProRes, measured')}
 <p><strong>H.264</strong> (also called AVC) is a <strong>long-GOP</strong> codec: only some frames are complete images (<em>keyframes</em>), and the rest only record what CHANGED since the last one. That makes it efficient and, crucially, playable on almost anything — the safe default. <strong>HEVC/H.265</strong> is H.264's successor, using the same long-GOP idea with better compression math — usually a noticeably smaller file for the same visual quality, at the cost of needing newer hardware to decode smoothly (both Pocket 3 and iPhone record it — Chapter 6). <strong>ProRes</strong> is Apple's editing-focused codec, and it works completely differently: it is <strong>intra-frame</strong> — every single frame is a complete image, none of them depend on their neighbours. That is exactly why it scrubs and plays back so smoothly in an editor (nothing to reconstruct from surrounding frames), and exactly why the files are dramatically larger.</p>
 <p>Here is where I ran into a real trap worth showing you directly. My first instinct was to encode the same 6-second, 1080p/25fps test clip with both codecs at "CRF 20" — a quality setting where a lower number means higher quality/bigger file — assuming the number would mean the same thing for both:</p>
 <pre><code class="language-bash">ffmpeg -f lavfi -i "testsrc2=size=1920x1080:rate=25:duration=6" \\
@@ -523,7 +523,7 @@ hevc_crf20.mp4  7,20 MB  (bitrate đo được ≈ 9,60 Mbps)  — TO HƠN H.264
 
 <h3>Bitrate → file size: a formula you can run yourself</h3>
 <p><strong>Bitrate</strong> is how much data gets written per second, in Mbps (megabits per second). The formula: <strong>file size (MB) = bitrate (Mbps) × duration (seconds) ÷ 8</strong> — dividing by 8 converts bits to bytes.</p>
-${slide('cr-05', 14, 'Bitrate & bit depth — đo thật bằng ffmpeg')}
+${slide('cr-05', 14, 'Bitrate & bit depth, measured with ffmpeg')}
 <p>Worked example with a real, documented number — Pocket 3's declared maximum bitrate of 130 Mbps: 130 × 60 ÷ 8 = <strong>975 MB per minute</strong>, or 58.5 GB per hour. That is a THEORETICAL CEILING. I tested it directly by forcing a 4K/25fps test clip to that exact 130 Mbps cap:</p>
 <pre><code class="language-bash">ffmpeg -f lavfi -i "testsrc2=size=3840x2160:rate=25:duration=6" \\
   -c:v libx264 -preset fast -b:v 130M -minrate 130M -maxrate 130M -bufsize 32M \\
@@ -542,7 +542,7 @@ HEVC 10-bit (yuv420p10le) 3,53 MB   (+4,7%)</div>
 <p>The storage cost of 10-bit is much smaller than most beginners assume — under 5% here. The real trade-off is not disk space; it's that both D-Log M and Apple Log require 10-bit AND a genuine colour-grading pass afterward (next section, and Chapter 15) — shooting 10-bit without grading buys you nothing you can see.</p>
 
 <h3>Normal, HLG, Log — three ways the sensor "sees" light</h3>
-${slide('cr-05', 15, 'Normal · HLG · Log — và HDR khi đăng lên mạng')}
+${slide('cr-05', 15, 'Normal · HLG · Log, and HDR when you post online')}
 <p><strong>Normal/SDR</strong> (Rec.709): the sensor's wide range of real-world brightness gets compressed into a narrower range, with contrast and colour already applied for you — it looks good straight away, ready to publish, no grading needed. <strong>Log</strong> (D-Log M on Pocket 3, Apple Log on iPhone): captures the WIDEST dynamic range the sensor can see, but deliberately applies NO contrast or saturation — the result looks flat and grey (this is intentional, called "flat" footage), and is <strong>raw material for grading</strong>, not a finished look. Only shoot Log when you are genuinely going to grade it in Chapter 15; otherwise Normal looks better to literally everyone who is not you. <strong>HLG</strong> (Hybrid Log-Gamma) sits between the two: a wider range than Normal, but built to look acceptable straight out of camera on an HDR-capable screen, unlike Log's deliberately flat image. Pocket 3 supports 10-bit HLG (dji.com/osmo-pocket-3).</p>
 
 <h3>HDR and the wrinkle when you publish</h3>

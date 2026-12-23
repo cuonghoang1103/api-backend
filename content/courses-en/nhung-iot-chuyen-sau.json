@@ -1,0 +1,23 @@
+{
+"18e78ed3f5522cb1": "An in-depth course that follows the IOT102 subject. It starts from the question \"what are chips made of, how are they made, and why can they do useful work\", then moves from basic electronics ⇒ components ⇒ circuits ⇒ semiconductors (diode, transistor, MOSFET, logic gates) ⇒ inside a microcontroller (registers, memory, clock, flashing programs) ⇒ professional embedded C ⇒ GPIO/timers/interrupts/ADC/PWM ⇒ sensors and motors ⇒ UART/I2C/SPI/CAN ⇒ ESP32 + FreeRTOS + Wi-Fi/BLE ⇒ STM32 + HAL/registers + DMA + SWD debugging ⇒ IoT cloud (MQTT, Node.js, PostgreSQL, dashboards) ⇒ device security and reliability ⇒ a ladder of projects: traffic light, mini elevator, smart home, weather station, obstacle-avoiding car, self-balancing robot, mini self-driving car, an IoT system with OTA updates. You can practice right away even without hardware, thanks to Wokwi, Tinkercad and Falstad.",
+"28dcca671a2132c6": "From doped silicon to transistors, MOSFETs, and logic gates.",
+"2afc5b934acc62b9": "PID, line-following car, obstacle-avoiding car, self-balancing robot, camera-guided autonomous car, IoT system with OTA.",
+"326823b0ade1a0b8": "Measuring environment, motion, and distance, and controlling motors, relays, and displays.",
+"3f7b9785f17b27d6": "CPU, memory, peripherals, registers, and how a program gets onto the chip.",
+"71c47c58acbce198": "Wi-Fi, BLE, FreeRTOS, OTA, and deep sleep on the ESP32.",
+"72601cbaff376428": "How a chip is made, why it can compute, and how to take this course before you have hardware.",
+"91390a9fda0488cb": "Voltage, current, resistance, power, and safe measurement.",
+"96167673ba29dadd": "Sending device data to a server, storing and charting it, and sending control commands back.",
+"a3bff3d2678020b1": "UART, I2C, SPI, 1-Wire, and CAN — seeing every bit on the wire.",
+"b8cede55e2f909f2": "ADC, sampling, digital filtering, calibration, and DAC.",
+"ba297b815208729c": "Embedded/IoT careers, embedded Linux, edge AI, and interviews.",
+"bd0a1fc55fe10cf5": "Schematics, breadboards, simulation, logic levels, and PCBs.",
+"c24329023198e64e": "You do not need to know electronics. Take Academy IOT102 — Internet of Things first (or alongside this course), and have basic C (PRF192). Without hardware you can still learn through the Wokwi/Tinkercad/Falstad simulators in the browser; with hardware, an Arduino UNO kit plus one ESP32 board is enough for most of the course.",
+"c4ce7a85377af51c": "Reading, choosing, and calculating values for every component in the kit.",
+"ca01957433ffa399": "Traffic light, mini elevator, door lock, weather station, smart home.",
+"cd36f8c2df32c582": "Writing correct, compact, memory-safe, testable firmware.",
+"dd5439a01c72ab0a": "Keeping accurate timing, reacting immediately, and running on battery for months.",
+"f0cf9d6390a6cc72": "Explain how chips are manufactured (sand ⇒ wafer ⇒ photolithography ⇒ packaging) and why transistors combine into a computer; calculate and build circuits safely (Ohm's law, voltage dividers, current-limiting resistors, transistors as switches, 3.3 V/5 V logic levels); read datasheets; program microcontrollers in C/C++ at both the library level and the register level; use timers, interrupts, ADC, PWM, UART/I2C/SPI; control sensors, motors and relays; connect an ESP32 over Wi-Fi/BLE with FreeRTOS; write STM32 firmware with HAL and debug it over SWD; send device data to the cloud through MQTT + Node.js + PostgreSQL; secure devices (TLS, signed OTA updates, secure boot); and build a series of projects on your own, from a traffic light to a mini self-driving car.",
+"f2da1d6c06be2f27": "How devices get attacked and how to keep them running reliably for years.",
+"fc14182caf005edd": "ARM Cortex-M, HAL and registers, clock tree, DMA, and SWD debugging."
+}

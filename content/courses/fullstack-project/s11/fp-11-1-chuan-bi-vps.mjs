@@ -5,7 +5,7 @@
  * container khác. Mọi lệnh và output dưới đây chạy THẬT trên máy nhà; Docker cài từ kho apt chính thức theo docs.docker.com.
  * KHÔNG đụng VPS thật nào; không IP/tên miền/bí mật thật.
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const KEYGEN = `$ ssh-keygen -t ed25519 -C ban-cua-toi@laptop -f ~/.ssh/id_ed25519 -N ""
 Generating public/private ed25519 key pair.
@@ -177,18 +177,18 @@ CMD ["/usr/local/sbin/khoi-dong.sh"]`;
 
 const NGUON = [
   nguon('🐳', 'Docker Docs — Install Docker Engine on Ubuntu', 'docs.docker.com', 'https://docs.docker.com/engine/install/ubuntu/'),
-  nguon('🧱', 'Docker Docs — Packet filtering and firewalls (cổng công bố đi vòng ufw)', 'docs.docker.com', 'https://docs.docker.com/engine/network/packet-filtering-firewalls/'),
+  nguon('🧱', 'Docker Docs — Packet filtering and firewalls (published ports bypass ufw)|||Docker Docs — Packet filtering and firewalls (cổng công bố đi vòng ufw)', 'docs.docker.com', 'https://docs.docker.com/engine/network/packet-filtering-firewalls/'),
   nguon('🔐', 'Docker Docs — Docker security: Docker daemon attack surface', 'docs.docker.com', 'https://docs.docker.com/engine/security/'),
   nguon('🕵️', 'Unit 42 — PGMiner: New Cryptocurrency Mining Botnet Delivered via PostgreSQL (10/12/2020)', 'unit42.paloaltonetworks.com', 'https://unit42.paloaltonetworks.com/pgminer-postgresql-cryptocurrency-mining-botnet/'),
   nguon('📕', 'sshd_config(5) — "the first obtained value will be used"', 'man.openbsd.org', 'https://man.openbsd.org/sshd_config'),
 ].join('\n');
 
 const THE = [
-  lienKet({ khoa: 'deploy-vps', bai: 'deploy-0-2-may-nhan', title: 'Deploy VPS 0.2 — Cái máy nhận lần deploy', sub: 'Đọc trước nếu "VPS" còn mơ hồ: CPU, RAM, đĩa, ai giữ cái gì.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'deploy-vps', bai: 'deploy-12-3-cong-mo-ra-internet', title: 'Deploy VPS 12.3 — Chỉ mở đúng cổng: ss, ufw, và cách Docker đi vòng qua', sub: 'Đào sâu đúng cái bẫy bài này đo.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'deploy-vps', bai: 'deploy-8-3-swap', title: 'Deploy VPS 8.3 — Swap: mua được gì và trả giá gì', sub: 'VPS 1–2 GB RAM: bật swap trước khi kéo ảnh lớn.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'deploy-vps', bai: 'deploy-14-3-paas-vps-kubernetes', title: 'Deploy VPS 14.3 — VPS, PaaS, serverless hay Kubernetes', sub: 'Khi nào KHÔNG nên thuê VPS.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'docker', bai: 'dk-11-3-log', title: 'Docker 11.3 — Log, xoay log, và cái đĩa đầy', sub: 'Vì sao daemon.json phải có max-size ngay ngày đầu.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'deploy-vps', bai: 'deploy-0-2-may-nhan', title: 'Deploy VPS 0.2 — The machine that receives the deploy|||Deploy VPS 0.2 — Cái máy nhận lần deploy', sub: 'Read first if "VPS" is still vague: CPU, RAM, disk, and who holds what.|||Đọc trước nếu "VPS" còn mơ hồ: CPU, RAM, đĩa, ai giữ cái gì.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'deploy-vps', bai: 'deploy-12-3-cong-mo-ra-internet', title: 'Deploy VPS 12.3 — Open only the right ports: ss, ufw, and how Docker walks around your firewall|||Deploy VPS 12.3 — Chỉ mở đúng cổng: ss, ufw, và cách Docker đi vòng qua', sub: 'Digging into the very trap this lesson measures.|||Đào sâu đúng cái bẫy bài này đo.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'deploy-vps', bai: 'deploy-8-3-swap', title: 'Deploy VPS 8.3 — Swap: what it buys and what it costs|||Deploy VPS 8.3 — Swap: mua được gì và trả giá gì', sub: 'A VPS with 1–2 GB of RAM: turn on swap before pulling large images.|||VPS 1–2 GB RAM: bật swap trước khi kéo ảnh lớn.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'deploy-vps', bai: 'deploy-14-3-paas-vps-kubernetes', title: 'Deploy VPS 14.3 — VPS, PaaS, serverless or Kubernetes|||Deploy VPS 14.3 — VPS, PaaS, serverless hay Kubernetes', sub: 'When you should NOT rent a VPS.|||Khi nào KHÔNG nên thuê VPS.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-11-3-log', title: 'Docker 11.3 — Logs, rotation, and the disk that fills|||Docker 11.3 — Log, xoay log, và cái đĩa đầy', sub: 'Why daemon.json needs max-size from day one.|||Vì sao daemon.json phải có max-size ngay ngày đầu.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -342,8 +342,8 @@ ${spring(true, 'Nothing here is Node-specific: the same VPS, user, SSH and firew
 <li>Docker from its own repo, with a log limit from day one; the docker group equals root.</li>
 <li>Published ports bypass ufw: publish nothing but the reverse proxy, and probe from outside.</li>
 </ul>
-${NGUON}
-${THE}
+${ve(NGUON, 'en')}
+${ve(THE, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 11 · Deploy</span>
@@ -489,8 +489,8 @@ ${spring(false, 'Không có gì ở đây riêng cho Node: cùng VPS, người d
 <li>Docker từ kho của Docker, có trần log từ ngày đầu; nhóm docker ngang root.</li>
 <li>Cổng công bố đi vòng ufw: chỉ công bố reverse proxy, và dò cổng từ bên ngoài.</li>
 </ul>
-${NGUON}
-${THE}
+${ve(NGUON, 'vi')}
+${ve(THE, 'vi')}
 </div>
 `,
 };

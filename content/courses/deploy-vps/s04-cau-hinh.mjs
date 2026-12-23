@@ -43,15 +43,15 @@ export default {
 <p>Slide 3–8 thuộc Bài 4.1 (cấu hình ngoài tạo tác, <code>/opt/&lt;app&gt;/.env</code>, luật loại trừ của rsync, biến thêm giữa lúc deploy, hỏng sớm, thứ tự ưu tiên của Compose), 9–13 thuộc 4.2 (lúc dựng và lúc chạy, khoá GIPHY, tham số dựng và <code>/proc/PID/environ</code>), 14–18 thuộc 4.3 (năm bộ nạp, <code>#</code> và <code>$</code>, CRLF, Docker và systemd, bộ luật), 19–23 thuộc 4.4 (lịch sử, gitleaks, xoay trước, ba lớp chặn, quyền tệp) và 24–28 thuộc 4.5 (bốn giai đoạn, <code>kid</code>, mật khẩu PostgreSQL, chứng minh lần xoay, bí mật nào xoay thế nào). Bốn slide cuối là những sai lầm hay gặp, bảng tra nhanh hai trang và một buổi thực hành 45 phút. Mọi terminal trên slide là output THẬT, ghi ngày 29/09/2026: một VPS thí nghiệm Ubuntu 24.04 chạy systemd 255, Docker 29.8 cùng Compose v5.5 và Node 22.21 trên Mac M1, một bản dựng Next.js 15.5 thật, gitleaks 8.30.1, và PostgreSQL 16 trong container.</p>
 </div>
 ${gallery('dv-04', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Một tạo tác, nhiều môi trường'], [4, 'Deploy, đổi cấu hình, lùi bản'], [5, 'Loại .env* khỏi rsync'],
-  [6, 'Thêm biến giữa lúc deploy'], [7, 'Thiếu biến thì dừng; so .env.example'], [8, 'Cái gì là cấu hình, ai thắng khi trùng'],
-  [9, 'Lúc dựng và lúc chạy'], [10, 'NEXT_PUBLIC_* trên Next.js thật'], [11, 'Khoá bên thứ ba qua backend'],
-  [12, 'ARG trong docker history'], [13, '/proc/PID/environ'],
-  [14, 'Một tệp .env, năm bộ nạp'], [15, 'Dấu # và dấu $'], [16, 'CRLF'], [17, 'docker --env-file và systemd'], [18, 'Luật viết .env'],
-  [19, 'Xoá tệp không xoá lịch sử'], [20, 'gitleaks trên lịch sử'], [21, 'Xoay trước, dọn sau'], [22, 'Ba lớp chặn'], [23, 'chmod 600'],
-  [24, 'Xoay khoá bốn giai đoạn'], [25, 'Ký bằng khoá đầu, kiểm theo kid'], [26, 'Mật khẩu CSDL: hai user'], [27, 'Token cũ phải 401'], [28, 'Bí mật nào xoay thế nào'],
-  [29, 'Sai lầm hay gặp'], [30, 'Bảng tra nhanh (1/2): cấu hình'], [31, 'Bảng tra nhanh (2/2): bí mật'], [32, 'Thực hành chương 4'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['One artifact, many environments: configuration stays outside', 'Một tạo tác, nhiều môi trường']], [4, ['Deploy, change configuration, roll back: all three measured', 'Deploy, đổi cấu hình, lùi bản']], [5, ['Exclude .env* from rsync: the production .env survives every deploy', 'Loại .env* khỏi rsync']],
+  [6, ['A variable added during a deploy: the container does not see it', 'Thêm biến giữa lúc deploy']], [7, ['A missing variable means STOP; compare .env.example with the server', 'Thiếu biến thì dừng; so .env.example']], [8, ['What counts as configuration, and who wins on a clash', 'Cái gì là cấu hình, ai thắng khi trùng']],
+  [9, ['Two moments: BUILD time and RUN time', 'Lúc dựng và lúc chạy']], [10, ['Change NEXT_PUBLIC_* and restart: the browser still sees the old key', 'NEXT_PUBLIC_* trên Next.js thật']], [11, ['Third-party keys go through the backend, not the browser', 'Khoá bên thứ ba qua backend']],
+  [12, ['ARG leaks in docker history, a secret mount does not', 'ARG trong docker history']], [13, ['/proc/PID/environ: what the process really sees', '/proc/PID/environ']],
+  [14, ['One .env file, five loaders, five readings', 'Một tệp .env, năm bộ nạp']], [15, ['A wrong VALUE and no error: # and $', 'Dấu # và dấu $']], [16, ['CRLF: an invisible \\r at the end of the value', 'CRLF']], [17, ['docker --env-file: no quotes, no export; systemd drops odd lines', 'docker --env-file và systemd']], [18, ['Rules for an .env that survives every loader', 'Luật viết .env']],
+  [19, ['Deleting a file does not delete the history', 'Xoá tệp không xoá lịch sử']], [20, ['gitleaks: the working tree is clean, the history is not', 'gitleaks trên lịch sử']], [21, ['A leaked key: ROTATE first, clean the history later', 'Xoay trước, dọn sau']], [22, ['Three barriers: your machine, GitHub, CI', 'Ba lớp chặn']], [23, ['Secrets on the server: chmod 600, then try to read them', 'chmod 600']],
+  [24, ['Rotating a signing key in four phases, with nobody logged out', 'Xoay khoá bốn giai đoạn']], [25, ['Sign with the first key, verify by kid', 'Ký bằng khoá đầu, kiểm theo kid']], [26, ['Database password: add a new user, do not change the old one', 'Mật khẩu CSDL: hai user']], [27, ['Checking a rotation: the old token MUST give 401', 'Token cũ phải 401']], [28, ['How to rotate each kind of secret', 'Bí mật nào xoay thế nào']],
+  [29, ['Common mistakes', 'Sai lầm hay gặp']], [30, ['Quick reference: Chapter 4 (1/2): configuration', 'Bảng tra nhanh (1/2): cấu hình']], [31, ['Quick reference: Chapter 4 (2/2): secrets', 'Bảng tra nhanh (2/2): bí mật']], [32, ['Chapter 4 practice', 'Thực hành chương 4']],
 ])}
 `,
     },
@@ -69,7 +69,7 @@ ${gallery('dv-04', [
 <p class="lead">Lesson 0.3 measured the deploy that passed three of four checks while every request returned 500, because one environment variable was missing. Lesson 1.1 measured the opposite failure: a <code>.env</code> shipped <em>inside</em> the artifact, carrying a live database password and overwriting the server's own settings. This lesson is the arrangement that avoids both.</p>
 
 <h3>The rule, and the reason</h3>
-${slide('dv-04', 3, 'Một tạo tác, nhiều môi trường: cấu hình đứng ngoài')}
+${slide('dv-04', 3, 'One artifact, many environments: configuration stays outside')}
 <div class="callout ok"><strong>Configuration is not part of the artifact.</strong> The same artifact must be deployable to staging and production without rebuilding — which is only true if everything that differs between them lives outside it. That is factor III of the twelve-factor list, and it is the whole of this chapter in one sentence.</div>
 <pre><code>/srv/app/
 ├── phat-hanh/
@@ -90,7 +90,7 @@ ${slide('dv-04', 3, 'Một tạo tác, nhiều môi trường: cấu hình đứ
 <div class="callout warn"><strong>"We only have one server" is not a reason to skip this.</strong> You still have your laptop (development), you will soon have a teammate's machine or a second VPS, and on the day you roll back (Chapter 6) you will want the old <em>code</em> running with today's <em>configuration</em> — yesterday's database password may no longer exist. That combination is only possible when the two are separate things with separate lifetimes.</div>
 
 <h3>Measured across a deploy, a config change, and a rollback</h3>
-${slide('dv-04', 4, 'Deploy, đổi cấu hình, lùi bản: đo cả ba')}
+${slide('dv-04', 4, 'Deploy, change configuration, roll back: all three measured')}
 <div class="out">  v1 doc duoc: DATABASE_URL=postgres://prod
   --- deploy v2 (doi symlink) ---
   v2 doc duoc: DATABASE_URL=postgres://prod
@@ -117,7 +117,7 @@ ln -sfn /srv/app/chung/log        "\$BAN/log"
 <div class="note-ct">The systemd form is cleaner where it applies: the application never sees a <code>.env</code> file at all, it just has environment variables, and there is one fewer symlink to get wrong. The symlink form is what you need when a framework insists on reading <code>.env</code> itself, or when the same directory has to work under Docker, systemd and a developer running it by hand.</div>
 
 <h3>The real arrangement: <code>/opt/&lt;app&gt;/.env</code> and an rsync exclude</h3>
-${slide('dv-04', 5, 'Loại .env* khỏi rsync: .env production sống qua mọi deploy')}
+${slide('dv-04', 5, 'Exclude .env* from rsync: the production .env survives every deploy')}
 <p>The symlink layout above is one way to keep configuration outside the release. The project behind this course uses a simpler one that works just as well with Docker Compose: the production <code>.env</code> lives at <code>/opt/&lt;app&gt;/.env</code> on the VPS, <em>outside</em> the directory the code is copied into. The deploy script loads it on every run, and the rsync that copies the repository excludes <code>.env*</code>. Nothing a deploy does can touch that file, so a value written there once survives every deploy after it. Here is what the exclude is actually protecting you from, measured on the lab VPS with a laptop whose <code>.env</code> points at its own development database:</p>
 <pre><code class="language-bash"># VPS thi nghiem: /opt/datlich/repo/.env = ban production
 # laptop:         repo/.env             = ban dev (localhost)
@@ -141,7 +141,7 @@ $ rsync -a --delete --delete-excluded --exclude='.env*' ./ vps:/opt/datlich/repo
 <div class="callout ok"><strong>How the real project does it.</strong> Production runtime environment lives in <code>/opt/cuonghoangdev/.env</code>. The rsync-based <code>deploy.sh</code> excludes <code>.env*</code> and loads that file on every deploy, and <code>deploy-nha.sh</code> never copies configuration at all — it ships images, and the VPS starts them with the file it already has. The consequence the project wrote down in its own notes: <em>values there survive deploys permanently</em>, which is exactly the property this lesson is about. The file is edited by hand, on the server, and nowhere else.</div>
 
 <h3>Adding a variable while a deploy is running</h3>
-${slide('dv-04', 6, 'Thêm biến giữa lúc deploy: container không thấy')}
+${slide('dv-04', 6, 'A variable added during a deploy: the container does not see it')}
 <p>That arrangement has one sharp edge, and the project hit it. A deploy script loads <code>/opt/&lt;app&gt;/.env</code> <em>once, at the start</em>. If you append a new variable to the file while that deploy is still building, the deploy has already read the old file — and the container it creates a few minutes later is created without your variable. Reproduced on Docker Desktop with a script that loads the file, "builds" for four seconds, then runs <code>docker compose up -d</code>:</p>
 <pre><code class="language-bash"># compose.yaml:   environment:  GIPHY_API_KEY: \${GIPHY_API_KEY-}
 # deploy.sh:      set -a; . ./app.env; set +a;  sleep 4;  docker compose up -d
@@ -168,7 +168,7 @@ $ set -a; . ./app.env; set +a; docker compose up -d web
 </table>
 <div class="pitfall co-tieu-de"><strong>Trap — "I added it to the .env, so it is set".</strong> Writing the file and the process <em>reading</em> it are two events, and only the second one counts. The project's own rule after this happened: if a variable is appended while a deploy is already running, that deploy loaded the environment before the change, so recreate the one container afterwards with the environment loaded (<code>docker compose -p &lt;project&gt; up -d --no-build &lt;service&gt;</code>) or deploy again. Then check from the inside — <code>docker exec &lt;container&gt; sh -c 'echo \${#GIPHY_API_KEY}'</code> prints the <em>length</em>, which proves the value arrived without printing it.</div>
 <h3>What belongs in configuration, and what does not</h3>
-${slide('dv-04', 8, 'Cái gì là cấu hình — và ai thắng khi trùng')}
+${slide('dv-04', 8, 'What counts as configuration, and who wins on a clash')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">✓</span><span class="lz-t">Anything that differs between environments</span><span class="lz-d">Database URLs, API endpoints, bucket names, log levels, feature flags, worker counts. If staging and production disagree about it, it is configuration by definition.</span></div>
   <div class="lz-step"><span class="lz-k">✓</span><span class="lz-t">Anything secret</span><span class="lz-d">Passwords, tokens, signing keys, private keys. Secrets are a subset of configuration with stricter handling — Lesson 4.4.</span></div>
@@ -186,7 +186,7 @@ if (thieu.length) {
 }</code></pre>
 
 <h3>Keeping the list honest</h3>
-${slide('dv-04', 7, 'Thiếu biến thì DỪNG; so .env.example với máy chủ')}
+${slide('dv-04', 7, 'A missing variable means STOP; compare .env.example with the server')}
 <p>A <code>.env.example</code> committed to the repository is the documentation, and it is the only part of configuration that belongs in git — names and dummy values, never real ones. The measurement that keeps it true is a diff:</p>
 <pre><code><span class="tok-comment"># bien nao co trong .env.example ma THIEU tren may chu?</span>
 comm -23 &lt;(grep -oE '^[A-Z_]+' .env.example | sort -u) \\
@@ -471,7 +471,7 @@ OLD_SMTP_PASS</div>
 <p class="lead">Some configuration is read when the process starts. Some is written into the files during the build and cannot change afterwards. They look identical in the source, and confusing them produces a change that appears to have no effect at all.</p>
 
 <h3>Two variables, one file, measured</h3>
-${slide('dv-04', 9, 'Hai thời điểm: lúc DỰNG và lúc CHẠY')}
+${slide('dv-04', 9, 'Two moments: BUILD time and RUN time')}
 <pre><code class="language-javascript"><span class="tok-comment">// gia tri nay duoc DOC luc CHAY</span>
 const luc_chay = process.env.API_URL;
 
@@ -495,7 +495,7 @@ const luc_dung = "__API_URL__";</code></pre>
 </div>
 
 <h3>Where this bites in practice</h3>
-${slide('dv-04', 11, 'Khoá bên thứ ba đi qua backend, không qua trình duyệt')}
+${slide('dv-04', 11, 'Third-party keys go through the backend, not the browser')}
 <div class="callout warn"><strong>Anything a browser runs is baked at build time.</strong> A front-end bundle is a static file downloaded by a browser — there is no server-side environment for it to read. So every framework has a mechanism for inlining values during the build, and every one of them has this property: <code>NEXT_PUBLIC_*</code> in Next.js, <code>VITE_*</code> in Vite, <code>REACT_APP_*</code> in Create React App. Change one on the server and restart, and nothing whatsoever happens. The value is in a JavaScript file that was written weeks ago.</div>
 <p>This project has the incident on record. A GIF picker called a third-party API directly from the browser using a key baked in at build time. The key was absent when the bundle was built, so the library fell back to its own public demo key — which had been revoked — and every request returned 403. Nothing in the deploy was wrong: the environment variable existed on the server, the container had it, the restart worked. It just was not the moment that mattered.</p>
 <div class="lz-flow">
@@ -506,7 +506,7 @@ ${slide('dv-04', 11, 'Khoá bên thứ ba đi qua backend, không qua trình duy
 </div>
 
 <h3>Measured on a real Next.js build</h3>
-${slide('dv-04', 10, 'Đổi NEXT_PUBLIC_* rồi restart: trình duyệt vẫn thấy khoá cũ')}
+${slide('dv-04', 10, 'Change NEXT_PUBLIC_* and restart: the browser still sees the old key')}
 <p>The measurement above used a stand-in for a bundler. Here is the same thing with the real tool: a two-component Next.js 15.5 app built on the Mac. The server component prints <code>process.env.API_URL</code> on every request (<code>dynamic = 'force-dynamic'</code>); the client component — the GIF button — prints <code>process.env.NEXT_PUBLIC_GIPHY_KEY</code>. Built once with the "old" key, then started with <em>both</em> variables changed:</p>
 <pre><code class="language-bash">NEXT_PUBLIC_GIPHY_KEY=khoa-CU-12345 npx next build
 grep -rl "khoa-CU-12345" .next/static                     # gia tri nam o dau?
@@ -535,7 +535,7 @@ khoa-MOI-12345</div>
 </div>
 <div class="callout warn"><strong>On Windows the build command itself differs.</strong> <code>NEXT_PUBLIC_X=abc npm run build</code> is shell syntax: it works in bash, zsh and WSL, and fails in PowerShell and <code>cmd.exe</code>. PowerShell needs <code>$env:NEXT_PUBLIC_X="abc"; npm run build</code>; many projects use the <code>cross-env</code> package so one <code>package.json</code> script works everywhere. A teammate who builds on Windows without setting it produces a bundle with <code>undefined</code> in it — no error, just a broken feature.</div>
 <h3>Telling them apart</h3>
-${slide('dv-04', 13, '/proc/PID/environ: tiến trình thật sự thấy gì')}
+${slide('dv-04', 13, '/proc/PID/environ: what the process really sees')}
 <pre><code class="language-bash"><span class="tok-comment"># gia tri co nam TRONG goi da dung khong? (⇒ luc DUNG, va CONG KHAI)</span>
 grep -r "api.cu.com" dist/ .next/ build/ 2&gt;/dev/null
 
@@ -564,7 +564,7 @@ cat: /proc/462/environ: Permission denied</div>
 <p>Three facts in five lines. The environment a process holds is a <em>copy made when it started</em>: editing the file afterwards changed nothing inside the process. Printing a secret's <em>length</em> answers "did the whole value arrive?" without putting the secret in your terminal history. And the file is readable only by the process's owner and root — another user on the machine gets <code>Permission denied</code>, which is one reason environment variables are an acceptable place for secrets on a server you control. Inside a container the equivalent is <code>docker exec &lt;container&gt; printenv X</code>.</p>
 <div class="pitfall co-tieu-de"><strong>Corrected — the third command in the block above used to be <code>curl -s …/_next/static/chunks/main-*.js</code>.</strong> That never worked: curl does not expand <code>*</code>. Measured against a local Next.js server, zsh refuses to run it at all (<code>zsh: no matches found: …/main-*.js</code>) and bash sends the asterisk literally and gets <code>404</code>. The value was not in <code>main-*.js</code> anyway — it lives in the page's own chunk. The version now in the block first reads the list of script files from the HTML, then fetches each one; run against the local build it printed <code>/_next/static/chunks/app/page-58311785cffc528f.js: khoa-MOI-12345</code>.</div>
 <h3>A third moment: image build time</h3>
-${slide('dv-04', 12, 'ARG lộ trong docker history, secret mount thì không')}
+${slide('dv-04', 12, 'ARG leaks in docker history, a secret mount does not')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">Dockerfile <code>ARG</code> — available while building the image</span><span class="lz-lnote">Passed with <code>--build-arg</code>, visible to <code>RUN</code> steps, and gone once the image exists. This is the moment a front-end bundle is produced, so build-time front-end variables have to arrive here.</span></div>
   <div class="lz-layer"><span class="lz-lname">Dockerfile <code>ENV</code> — baked into the image, visible at run time</span><span class="lz-lnote">Part of the image, so the same for every container from it — and readable by anyone who can pull the image. Fine for <code>NODE_ENV=production</code>, wrong for anything secret.</span></div>
@@ -840,7 +840,7 @@ NOI_CHUOI=\${DON_GIAN}-them
 CO_BANG=key=value=extra</div>
 
 <h3>Two loaders, same file</h3>
-${slide('dv-04', 15, 'Sai GIÁ TRỊ chứ không báo lỗi: # và $')}
+${slide('dv-04', 15, 'A wrong VALUE and no error: # and $')}
 <div class="out">════ 1) shell 'source' doc ra gi ════
 ./.env: line 2: chao: command not found
   DON_GIAN           = [abc]
@@ -868,7 +868,7 @@ ${slide('dv-04', 15, 'Sai GIÁ TRỊ chứ không báo lỗi: # và $')}
 <div class="pitfall"><strong>Trap — the two dangerous cases produce a wrong value, not an error.</strong> A truncated <code>#</code> password and an expanded <code>\$</code> password both give you a perfectly valid-looking string that is not the one you set. The application starts, connects, and is rejected — so the investigation goes to the database, the user, the network, and eventually to the password, which <em>looks right in the file</em>. Base64 and random generators emit <code>#</code> and <code>\$</code> regularly, so this is not exotic; it is the reason "the password works when I paste it manually" is a recognisable sentence.</div>
 
 <h3>Five loaders, one file: the full measurement</h3>
-${slide('dv-04', 14, 'Một tệp .env, năm bộ nạp, năm cách đọc')}
+${slide('dv-04', 14, 'One .env file, five loaders, five readings')}
 <p>Two loaders is not the whole story, because a production <code>.env</code> is rarely read by <code>node --env-file</code>. On a VPS it is read by systemd (<code>EnvironmentFile=</code>, Lesson 3.4), by Docker (<code>docker run --env-file</code>), by Compose (<code>env_file:</code>), or by a deploy script that <code>source</code>s it. So the file was extended to nine lines — adding a single-quoted value, an <code>export</code> line of the kind people copy from shell tutorials, and a line saved with Windows line endings — and fed to all five. bash and systemd ran on the lab VPS; Docker, Compose and Node on the Mac. Every loader printed its values through the same script, which shows a carriage return as <code>\\r</code> and an unset variable as <code>(KHONG CO)</code>:</p>
 <div class="out">$ cat -A test.env          # cat -A: $ = cuoi dong, ^M = \\r
 DON_GIAN=abc$
@@ -944,12 +944,12 @@ docker: --env-file: invalid env file (env/test.env): variable 'export CO_EXPORT'
 </div>
 
 <h3>Docker and systemd: stricter, and differently strict</h3>
-${slide('dv-04', 17, 'docker --env-file: không nháy, không export; systemd bỏ dòng lạ')}
+${slide('dv-04', 17, 'docker --env-file: no quotes, no export; systemd drops odd lines')}
 <p>The two loaders you are most likely to meet on a server are also the two that are least like a shell. <strong><code>docker run --env-file</code></strong> reads each line as <code>NAME=everything after the first =</code>, literally: no quote removal, no <code>$</code> expansion, no inline comments — and a line it cannot parse is a fatal error for the whole file, which at least fails loudly. <strong>systemd's <code>EnvironmentFile=</code></strong> does remove quotes and does not expand anything, but when it meets a line it cannot use, it <em>ignores that line</em> and starts the service anyway; the only trace is one line in <code>journalctl</code>. A missing variable there is found by the application, not by systemd — which is one more reason for the fail-fast check in Lesson 4.1.</p>
 <div class="callout warn"><strong>Compose's <code>env_file:</code> is not <code>docker run --env-file</code>.</strong> They sound identical and parse differently: Compose strips quotes, accepts <code>export</code>, keeps <code>#</code> that is not preceded by a space, and interpolates <code>\${…}</code> and <code>$HOME</code>. A file that works under <code>docker compose up</code> can break under a one-off <code>docker run --env-file</code> during an incident, at exactly the moment you are least able to debug a parser.</div>
 
 <h3>CRLF: the invisible character from Windows</h3>
-${slide('dv-04', 16, 'CRLF: ký tự \\r vô hình ở cuối giá trị')}
+${slide('dv-04', 16, 'CRLF: an invisible \\r at the end of the value')}
 <p>Windows ends lines with two bytes, <code>\\r\\n</code> (CRLF); Linux uses one, <code>\\n</code>. A <code>.env</code> written in Notepad, or checked out by Git for Windows with <code>core.autocrlf=true</code>, carries a <code>\\r</code> at the end of every line. Measured on the lab VPS with a two-line file:</p>
 <div class="out">$ file win.env
 win.env: ASCII text, with CRLF line terminators
@@ -970,7 +970,7 @@ khop, do dai 7</div>
 <tr><td>The repository</td><td><code>.gitattributes</code> with <code>*.env* text eol=lf</code>, so every clone gets LF no matter the client settings</td></tr>
 </table>
 <h3>The rules that survive every loader</h3>
-${slide('dv-04', 18, 'Luật viết .env sống qua mọi bộ nạp')}
+${slide('dv-04', 18, 'Rules for an .env that survives every loader')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Quote every value, always</span><span class="lz-d"><code>KEY="value"</code>. Not just the ones with spaces — every one. Double quotes are handled compatibly by all the loaders in this measurement, and the habit removes the entire class of problem rather than the instances you noticed.</span></div>
   <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Never rely on interpolation</span><span class="lz-d">Write the full value out. <code>\${OTHER}</code> works in some loaders and is literal in others, and which one you get depends on how the service happens to be started that day.</span></div>
@@ -1355,7 +1355,7 @@ $ ./so-hai-bo-nap.sh xau.env          # DB_PASS=mat#khau, DUONG=$HOME/x
 <p class="lead">Committing a <code>.env</code> is a mistake everyone makes once. The instinct afterwards is to delete it and add a <code>.gitignore</code>, and that instinct produces a repository that <em>looks</em> clean and is not. The measurement takes ten seconds.</p>
 
 <h3>Delete it and check</h3>
-${slide('dv-04', 19, 'Xoá tệp không xoá lịch sử')}
+${slide('dv-04', 19, 'Deleting a file does not delete the history')}
 <div class="out">  commit 1: .env da vao kho
   commit 2: da xoa .env va them .gitignore
 
@@ -1381,7 +1381,7 @@ ${slide('dv-04', 19, 'Xoá tệp không xoá lịch sử')}
 <div class="note-ct">Re-measured on 29/09/2026 in a scratch repository on the Mac (git 2.51). The sample key was changed from an earlier run to <code>sk_live_12345xxxx</code>, because the realistic-looking one tripped the Stripe rule of the repository's own secret scanner — which is this lesson happening to the lesson.</div>
 
 <h3>Finding it: <code>git log -S</code>, and gitleaks across the whole history</h3>
-${slide('dv-04', 20, 'gitleaks: cây làm việc sạch, lịch sử thì không')}
+${slide('dv-04', 20, 'gitleaks: the working tree is clean, the history is not')}
 <p>The commands above answer "is <em>this</em> file in history?". Two tools answer the more useful question, "what secrets are anywhere in history?" — the first when you know a string, the second when you do not.</p>
 <pre><code class="language-bash"># 1) biet CHUOI: commit nao da THEM hoac BO no? (-S = "pickaxe")
 git log -p -S "MatKhauThatSu" --format="%h %s" | grep -E "^[0-9a-f]{7} |DATABASE"
@@ -1411,7 +1411,7 @@ WRN leaks found: 1</div>
   <div class="kv"><span class="k">Scanners have blind spots</span><span class="v">The same <code>.env</code> contained <code>postgres://app:MatKhauThatSu123@…</code>, and gitleaks' default rules did <strong>not</strong> report it. A clean scan means "no rule matched", not "no secret".</span></div>
 </div>
 <h3>The only response that works</h3>
-${slide('dv-04', 21, 'Lộ khoá: XOAY trước, dọn lịch sử sau')}
+${slide('dv-04', 21, 'A leaked key: ROTATE first, clean the history later')}
 <div class="callout ok"><strong>Rotate the secret. Immediately, before anything else.</strong> A leaked credential stops being dangerous when it stops being valid — not when it stops being visible. Everything else is tidying. Revoke the old key at the provider, issue a new one, put it on the server, restart, and confirm the old one no longer works. Cleaning history afterwards is worth doing so the next person does not find a credential and wonder whether it is live, but the clock that matters stops at rotation, not at rewriting.</div>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Rotate, and verify the old value fails</span><span class="lz-d">Issue the new credential, deploy it, then <em>test the old one</em> and confirm it is rejected. A rotation you did not verify is a rotation you hope happened — and some providers keep an old key alive for a grace period.</span></div>
@@ -1445,7 +1445,7 @@ DATABASE_URL=postgres://app:MatKhauThatSu123@db:5432/prod</div>
 <p>The rewrite worked exactly as advertised: <code>.env</code> is gone from every commit, the commit that only added it disappeared entirely, and every hash after the first changed (<code>08fe263</code> → <code>7ec3d00</code>; the untouched <code>35bf8af</code> kept its hash). And the old clone still printed the password in one command. That is why the order is rotate first: rewriting history cleans <em>your</em> copy; the credential is only harmless once it no longer works anywhere.</p>
 
 <h3>Stopping it before it happens</h3>
-${slide('dv-04', 22, 'Ba lớp chặn: máy bạn, GitHub, CI')}
+${slide('dv-04', 22, 'Three barriers: your machine, GitHub, CI')}
 <pre><code class="language-bash"><span class="tok-comment"># .git/hooks/pre-commit — chan truoc khi no thanh lich su</span>
 #!/bin/bash
 if git diff --cached --name-only | grep -qE '(^|/)\\.env(\\.|\$)'; then
@@ -1480,7 +1480,7 @@ jobs:
         run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest git /repo --redact --no-banner</code></pre>
 <div class="note-ct"><code>fetch-depth: 0</code> is the line people forget. By default the checkout action fetches only the latest commit, and a history scan of one commit finds nothing — a green check that proves nothing, like the clean <code>gitleaks dir</code> above.</div>
 <h3>Where secrets should live instead</h3>
-${slide('dv-04', 23, 'Bí mật trên máy chủ: chmod 600, và thử đọc')}
+${slide('dv-04', 23, 'Secrets on the server: chmod 600, then try to read them')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">A file on the server, outside the artifact — the baseline</span><span class="lz-lnote">The shared directory from Lesson 4.1, mode <code>0600</code>, owned by the service user. Simple, auditable, and enough for most single-server deployments. Its weakness is that it is plaintext on disk and nothing rotates it for you.</span></div>
   <div class="lz-layer"><span class="lz-lname">Your CI provider's secret store — for deploy-time values</span><span class="lz-lnote">GitHub Actions secrets and equivalents. Right for things the deploy itself needs — an SSH key, a registry token. Note they are readable by any workflow that runs, so a pull request from a fork is a threat model worth understanding.</span></div>
@@ -1792,13 +1792,13 @@ cat: /opt/datlich/.env: Permission denied</div>
 <p class="lead">Lesson 4.4 ended with "rotate it, immediately". That is easy for a database password and hard for a signing key, because a signing key is not just used at start-up — it is baked into every token your users are currently holding. Changing it in one step invalidates all of them.</p>
 
 <h3>The naive rotation, measured</h3>
-${slide('dv-04', 24, 'Xoay khoá ký bốn giai đoạn, không ai bị đá ra')}
+${slide('dv-04', 24, 'Rotating a signing key in four phases, with nobody logged out')}
 <div class="out">════ neu DOI THANG tu cu sang moi ════
   token cu cap 1 phut truoc: TU CHOI  ← MOI nguoi dung bi dang xuat</div>
 <p>One environment variable changed, one restart, and every session issued before that moment is rejected. On a busy site that is thousands of people logged out simultaneously, all retrying at once — which is also a load spike at the exact moment you were doing something delicate.</p>
 
 <h3>Two keys at once</h3>
-${slide('dv-04', 25, 'Ký bằng khoá đầu, kiểm theo kid')}
+${slide('dv-04', 25, 'Sign with the first key, verify by kid')}
 <p>The mechanism is one line of design: <strong>sign with one key, accept a list</strong>.</p>
 <pre><code class="language-javascript"><span class="tok-comment">// KY bang khoa dau tien; CHAP NHAN bat ky khoa nao trong danh sach</span>
 const KHOA = (process.env.SIGNING_KEYS || '').split(',').filter(Boolean);
@@ -1862,7 +1862,7 @@ DOI THANG (ngay tho): SIGNING_KEYS=k0929:…
   token cu: TU CHOI (khong biet kid=k0801)</div>
 <p>The rejection now says <em>why</em>: "unknown kid k0801" means "signed by a key we retired", which is a normal event after phase 4 and very different from "bad signature", which means someone is forging tokens. Name keys by date (<code>k0929</code>) and the log tells you how old the rejected token is. <code>timingSafeEqual</code> compares signatures in constant time, so an attacker cannot learn a correct signature byte by byte from response times.</p>
 <h3>Which secrets rotate cleanly, and which do not</h3>
-${slide('dv-04', 28, 'Bí mật nào xoay thế nào')}
+${slide('dv-04', 28, 'How to rotate each kind of secret')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">✓</span><span class="lz-t">Database passwords — rotate in one step</span><span class="lz-d">Nothing outside the application holds one. Create a second user or change the password, deploy the new value, restart. The only care needed is ordering: with the blue-green swap from Chapter 3 both versions run briefly, so the database must accept both values during that window — which usually means adding a second user rather than changing one password.</span></div>
   <div class="lz-step"><span class="lz-k">✓</span><span class="lz-t">Third-party API keys — usually two-key capable</span><span class="lz-d">Most providers let you have two live keys precisely so you can rotate. Issue the second, deploy, verify traffic is using it, revoke the first. Verify before revoking — a background job that only runs nightly may still be holding the old one.</span></div>
@@ -1871,7 +1871,7 @@ ${slide('dv-04', 28, 'Bí mật nào xoay thế nào')}
 </div>
 
 <h3>Measured: a database password, changed directly vs two users</h3>
-${slide('dv-04', 26, 'Mật khẩu CSDL: thêm user mới, đừng đổi user cũ')}
+${slide('dv-04', 26, 'Database password: add a new user, do not change the old one')}
 <p>The table above says database passwords rotate "in one step", with a caveat about the blue-green window. Here is that caveat measured, on PostgreSQL 16 in a container (times are UTC). First, a session is opened with the old password and kept busy for five seconds; one second in, the password is changed:</p>
 <div class="out">════ 1) doi THANG mat khau cua user dang dung ════
   02:01:34 ALTER ROLE app_0801 PASSWORD 'mk-moi-…'
@@ -1898,7 +1898,7 @@ ${slide('dv-04', 26, 'Mật khẩu CSDL: thêm user mới, đừng đổi user c
   <div class="kv"><span class="k">To cut the survivors off</span><span class="v"><code>SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE usename = 'app_0801';</code> — needed if the password leaked, because a password change alone does not evict anyone.</span></div>
 </div>
 <h3>A rotation is a deploy, so it is measurable</h3>
-${slide('dv-04', 27, 'Kiểm lần xoay: token cũ PHẢI ra 401')}
+${slide('dv-04', 27, 'Checking a rotation: the old token MUST give 401')}
 <pre><code class="language-bash"><span class="tok-comment"># tien trinh dang chay CO THAT SU nhan khoa moi khong? (Bai 4.2)</span>
 tr '\\0' '\\n' &lt; /proc/\$(pgrep -f 'node src/server.js')/environ \\
   | awk -F= '/^SIGNING_KEYS/{print "so khoa dang chap nhan:", split(\$2, a, ",")}'
@@ -2248,8 +2248,8 @@ $ grep -rlF "$GIA_TRI_CU" /opt/datlich /home/deploy/bin       # tim theo GIA TRI
 <li>I can rotate a signing key in four phases with a <code>kid</code>, and a database password with two roles, without logging anyone out or dropping connections.</li>
 <li>I can prove a rotation finished: a token saved from before must return <code>401</code> on every machine.</li>
 </ul>
-${slide('dv-04', 30, 'Bảng tra nhanh Chương 4 (1/2): cấu hình')}
-${slide('dv-04', 31, 'Bảng tra nhanh Chương 4 (2/2): bí mật')}
+${slide('dv-04', 30, 'Quick reference: Chapter 4 (1/2): configuration')}
+${slide('dv-04', 31, 'Quick reference: Chapter 4 (2/2): secrets')}
 </div>
 
 <div class="ml-vi">

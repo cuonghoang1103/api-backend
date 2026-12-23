@@ -30,6 +30,7 @@ import { docDoKy, docTenKho, layKhoMa } from '../services/chatKhoMa.js';
 import { chayTacVu, kiemDauVao, tinhLanToi, TOI_DA_MOI_NGUOI } from '../services/chatTacVu.js';
 import { optionalAuth, authenticate, requireAdmin, extractToken } from '../middleware/auth.js';
 import { quotaMiddleware } from '../services/quota.service.js';
+import { batDauLuot, laAdminMien, TOKEN_TAM } from '../services/llm/giuCho.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { logger } from '../utils/logger.js';
 import type { ApiResponse } from '../types/index.js';
@@ -573,7 +574,10 @@ router.post('/chat', optionalAuth, quotaMiddleware(), async (req: any, res: Resp
     catch (e) { logger.warn('Không lưu được phần trả lời dở', { lyDo, sessionId, error: e instanceof Error ? e.message : String(e) }); }
   };
 
+  let nhaLuot = (): void => {};
   try {
+    // Mỗi người vài cuộc chat chảy cùng lúc; nhóm riêng vì chat gọi thêm lượt AI phụ bên trong (llm/giuCho.ts).
+    if (req.userId) nhaLuot = await batDauLuot(req.userId, TOKEN_TAM, { nhom: 'chat', choMs: 20_000, mien: laAdminMien(req.userId) });
     // async generator: yields each text chunk from Gemini stream
     for await (const part of aiService.streamChat(chatContext, modelMeta)) {
       /*
@@ -714,6 +718,8 @@ router.post('/chat', optionalAuth, quotaMiddleware(), async (req: any, res: Resp
       );
       res.end();
     }
+  } finally {
+    nhaLuot();
   }
 });
 
@@ -813,13 +819,15 @@ router.get('/chat/kho-ma', authenticate, async (req: any, res: Response<ApiRespo
 // POST /api/v1/ai/chat/sync
 // Non-streaming fallback
 // ════════════════════════════════════════════════════════════════
-router.post('/chat/sync', optionalAuth, async (req: any, res: Response<ApiResponse>, next) => {
+router.post('/chat/sync', optionalAuth, quotaMiddleware(), async (req: any, res: Response<ApiResponse>, next) => {
   try {
     const { message, sessionId, documentType, topK } = req.body as ChatMessageDto;
 
-    if (!message?.trim()) {
+    if (typeof message !== 'string' || !message.trim()) {
       throw new AppError('Message is required', 400, 'MISSING_MESSAGE');
     }
+    // Cùng trần và cùng hạn mức (khách tính theo IP) với `/chat`.
+    if (message.length > 10000) throw new AppError('Tin nhắn quá dài — tối đa 10.000 ký tự.', 400, 'MESSAGE_TOO_LONG');
 
     const result = await aiService.sendChat({
       userId: req.userId,

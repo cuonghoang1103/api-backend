@@ -1,0 +1,17 @@
+{
+"052a7a9cc38cb56e": "Know when to trust a number, and when a model is just memorizing.",
+"0a3cdcae0d37f826": "Unsupervised learning: finding structure without labels.",
+"14ef34c10579e6bd": "Arrays and vectorized operations — the foundation of every ML library.",
+"1e36311cc111e01f": "Enough to make sense of data and evaluate models properly.",
+"32e469bd3d4d1b14": "Train/test split, pipelines, and avoiding data leakage.",
+"41e91d16a88f24bc": "Predicting a continuous numeric value.",
+"45a794228ab0081d": "From a single tree to forests and boosting.",
+"5eb5480ca1254000": "Intuition, not proofs — enough to understand what the model is doing.",
+"5ffb2d209e3a0166": "Improve models with better data, then assemble the entire workflow.",
+"66fc71f05660c643": "You know Python at the level of the \"Python for Backend & AI\" course on this site (functions, lists/dicts, especially numpy/pandas in Chapter 10 of that course). You do not need prior knowledge of probability/statistics or linear algebra: Chapters 1–2 teach the parts you need.",
+"70f01064340c551d": "Predicting a discrete label.",
+"b0babccc3d1f421a": "A foundational Machine Learning course that teaches enough to understand what ML does and to build a correctly working model yourself, without sinking into academic math you do not need. It goes from just enough math (vectors, matrices, derivatives at an intuitive level, basic probability and statistics), numpy and pandas for data, the standard scikit-learn workflow (train/test split, pipelines), the main models: linear/logistic regression, decision trees and ensembles (random forest, gradient boosting), clustering (k-means) and dimensionality reduction (PCA), how to evaluate models correctly (cross-validation, metrics for each kind of problem), overfitting/underfitting and regularization, feature engineering, to a small project applying the whole workflow to real data. It is the foundation for going on to Deep Learning.",
+"c932b96de2c9d758": "Enough math to understand why ML algorithms work (vectors, derivatives, probability) without academic proofs; handle data confidently with numpy and pandas; follow the proper scikit-learn workflow (train/test split, pipelines, avoiding data leakage); choose and train the model that fits the problem (regression, classification, trees, ensembles, clustering); evaluate models with the right metric for the right problem, not just accuracy; recognize and handle overfitting with cross-validation and regularization; and do feature engineering to improve a model on solid grounds.",
+"d6831c55eb40948e": "Load, clean, and explore data before feeding it into a model.",
+"d8ce72b48cec43ab": "How ML differs from rule-based programming, and when it's the right tool."
+}

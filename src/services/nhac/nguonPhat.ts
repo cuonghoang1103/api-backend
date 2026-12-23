@@ -21,7 +21,7 @@ export type NguonPhat =
 const laHttp = (s: string) => /^https?:\/\//i.test(s);
 
 export function maYouTube(url: string | null | undefined): string | null {
-  return /(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/.exec(url ?? '')?.[1] ?? null;
+  return /(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/.exec((url ?? '').slice(0, 2000))?.[1] ?? null;
 }
 
 export function nguonPhat(t: { localPath?: string | null; audioUrl?: string | null }): NguonPhat {

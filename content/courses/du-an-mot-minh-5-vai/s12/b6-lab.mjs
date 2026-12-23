@@ -123,7 +123,7 @@ ${tomTat([
   t('Next up: put yourself under real exam pressure in the <strong>120-Minute Final Practical Exam (PE Format)</strong>!', 'Tiếp theo: thử bản lĩnh dưới áp lực phòng thi thật với <strong>Đề thực hành cuối khoá kiểu PE (120 phút)</strong>!')
 ], en)}
 
-<p>${t('Cross-references: ', 'Đọc thêm: ')}${dm('dm5-12-1-sang-doi-that', '12.1 — Từ 5 vai sang đội thật')} · ${dm('dm5-12-2-bang-chung-nang-luc', '12.2 — Bằng chứng năng lực')} · ${dm('dm5-12-3-doi-de-tai-tmdt', '12.3 — Đổi đề tài sang Sàn TMĐT')} · ${dm('dm5-12-5-bo-cong-cu-mang-theo', '12.5 — Bộ công cụ mang theo')}. ${t('Next: ', 'Bài tiếp: ')}${dm('dm5-12-de-cuoi', t('12.7 — Final Practical Exam (PE Format, 120 Min): Run a Brand-New Project Across All 5 Hats', '12.7 — Đề thực hành cuối khoá kiểu PE (120 phút): vận hành dự án mới trọn 5 vai'))}.</p>
+<p>${t('Cross-references: ', 'Đọc thêm: ')}${dm('dm5-12-1-sang-doi-that', t('12.1 — From 5 roles to a real team', '12.1 — Từ 5 vai sang đội thật'))} · ${dm('dm5-12-2-bang-chung-nang-luc', t('12.2 — Proof of competence', '12.2 — Bằng chứng năng lực'))} · ${dm('dm5-12-3-doi-de-tai-tmdt', t('12.3 — Switching the topic to an e-commerce marketplace', '12.3 — Đổi đề tài sang Sàn TMĐT'))} · ${dm('dm5-12-5-bo-cong-cu-mang-theo', t('12.5 — The take-home toolkit', '12.5 — Bộ công cụ mang theo'))}. ${t('Next: ', 'Bài tiếp: ')}${dm('dm5-12-de-cuoi', t('12.7 — Final Practical Exam (PE Format, 120 Min): Run a Brand-New Project Across All 5 Hats', '12.7 — Đề thực hành cuối khoá kiểu PE (120 phút): vận hành dự án mới trọn 5 vai'))}.</p>
 `);
 };
 

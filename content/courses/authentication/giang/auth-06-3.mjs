@@ -1,11 +1,11 @@
-/** Giảng theo slide — bài 6.3 Đặt lại mật khẩu, luồng bị tấn công nhiều nhất (deck auth-06-3, 11 slide). */
+/** Giảng theo slide — bài 6.3 Đặt lại mật khẩu, luồng bị tấn công nhiều nhất (deck auth-06-3, 10 slide). */
 import { walkAuth } from '../_slides.mjs';
 
 export default walkAuth('auth-06-3', 'Password reset, the most attacked flow you own', 'Đặt lại mật khẩu, luồng bị tấn công nhiều nhất bạn có', [
   [1, 'Password reset, the most attacked flow you own',
     `<p>A reset is a way around the password — a second front door, attacked more than the login box, because a flaw here gives the account away without the password at all.</p>`,
     `<p>Reset là một đường vòng quanh mật khẩu — một cửa trước thứ hai, bị tấn công nhiều hơn ô đăng nhập, vì một lỗ hổng ở đây trao cả tài khoản mà chẳng cần mật khẩu.</p>`],
-  [2, 'What you will take away',
+  [2, 'What you will take away from this lesson',
     `<p>Build a /forgot-password with one fixed response; a /reset-password that consumes a single-use short-lived token; and end every session and refresh family on reset.</p>`,
     `<p>Dựng /forgot-password cho một phản hồi cố định; /reset-password tiêu một token dùng một lần có hạn ngắn; và kết thúc mọi phiên và họ refresh khi reset.</p>`],
   [3, 'The spare key under the mat',
@@ -20,19 +20,16 @@ export default walkAuth('auth-06-3', 'Password reset, the most attacked flow you
   [6, 'Reset: consume, re-hash, end everything',
     `<p>consumeToken('reset_password', t) once; re-check the new password against Chapter 2's policy; update the hash; then endAll sessions and revokeAll refresh families.</p>`,
     `<p>consumeToken('reset_password', t) một lần; kiểm lại mật khẩu mới theo chính sách Chương 2; đổi hash; rồi endAll phiên và revokeAll họ refresh.</p>`],
-  [7, 'The step everyone skips',
+  [7, 'Why reset MUST end every session',
     `<p>An attacker phishes a password and signs in. The victim "recovers" by resetting. If reset only changes the hash, the attacker's session and refresh token still work — the victim locked the door with the burglar inside.</p>`,
     `<p>Kẻ tấn công lừa lấy mật khẩu và đăng nhập. Nạn nhân "khôi phục" bằng reset. Nếu reset chỉ đổi hash, phiên và refresh token của kẻ tấn công vẫn chạy — nạn nhân khoá cửa với tên trộm ở bên trong.</p>`],
   [8, 'The measured proof',
     `<p>demo6/reset.sh: An is signed in; after the reset her old refresh cookie returns REVOKED, and the reset link used a second time returns USED. Recovery that does not revoke is not recovery.</p>`,
     `<p>demo6/reset.sh: An đang đăng nhập; sau khi reset cookie refresh cũ trả REVOKED, và đường dẫn reset dùng lần hai trả USED. Khôi phục mà không thu hồi thì không phải khôi phục.</p>`],
   [9, 'Do not log them in from the link',
-    `<p>A reset proves mailbox access, not intent to sign in on this device. Land the user on the login page to type the new password — one more step for a takeover to fail on.</p>`,
-    `<p>Reset chứng minh quyền đọc hộp thư, không phải ý muốn đăng nhập trên thiết bị này. Đưa người dùng tới trang đăng nhập để gõ mật khẩu mới — thêm một bước cho một cú chiếm tài khoản hỏng.</p>`],
-  [10, 'At work',
-    `<p>"Reset done, attacker still in" ⇒ you forgot revokeAll. Link life in minutes, not days. Rate-limit the request endpoint per account and per IP against mail-bombing and enumeration by volume.</p>`,
-    `<p>"Reset xong, kẻ tấn công vẫn còn" ⇒ bạn quên revokeAll. Đời đường dẫn tính phút, không ngày. Giới hạn tần suất tuyến yêu cầu theo tài khoản và IP chống dội thư và dò theo lượng.</p>`],
-  [11, 'Summary',
+    `<p>A reset proves mailbox access, not intent to sign in on this device. Land the user on the login page to type the new password — one more step for a takeover to fail on.</p><p>"Reset done, attacker still in" ⇒ you forgot revokeAll. Link life in minutes, not days. Rate-limit the request endpoint per account and per IP against mail-bombing and enumeration by volume.</p>`,
+    `<p>Reset chứng minh quyền đọc hộp thư, không phải ý muốn đăng nhập trên thiết bị này. Đưa người dùng tới trang đăng nhập để gõ mật khẩu mới — thêm một bước cho một cú chiếm tài khoản hỏng.</p><p>"Reset xong, kẻ tấn công vẫn còn" ⇒ bạn quên revokeAll. Đời đường dẫn tính phút, không ngày. Giới hạn tần suất tuyến yêu cầu theo tài khoản và IP chống dội thư và dò theo lượng.</p>`],
+  [10, 'Summary',
     `<p>Second front door. One fixed response. Single-use, purpose-bound, 15-minute token. End every session + refresh family on reset. Next, 6.4: enumeration, and the leak no wording change can close.</p>`,
     `<p>Cửa trước thứ hai. Một phản hồi cố định. Token dùng một lần, ràng mục đích, 15 phút. Kết thúc mọi phiên + họ refresh khi reset. Tiếp theo, 6.4: dò tài khoản, và cái rò không câu chữ nào đóng được.</p>`],
 ]);

@@ -1,6 +1,7 @@
 /**
  * _render-slides.mjs — render một bộ slide (dữ liệu .mjs) thành ảnh webp 1280x720.
  *   node scripts/_render-slides.mjs --deck scripts/slides-src/mae101-ch1.mjs --out /tmp/mae101-slides
+ *   … --ngon-ngu vi   bản tiếng Việt của deck hai thứ tiếng ⇒ <out>/<deck.key>-vi/
  * Ra: <out>/<deck.key>/001.webp, 002.webp, ...  (đúng chuẩn upload-academy-slides.mjs)
  */
 import { chromium } from 'playwright';
@@ -8,6 +9,7 @@ import sharp from 'sharp';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { doBia } from './_do-bia.mjs';
 
 const args = process.argv.slice(2);
 const val = (f) => { const i = args.indexOf(f); return i >= 0 ? args[i + 1] : undefined; };
@@ -15,7 +17,10 @@ const DECK_PATH = val('--deck'); const OUT = val('--out') || '/tmp/slides';
 if (!DECK_PATH) { console.error('cần --deck <file.mjs>'); process.exit(1); }
 
 const mod = await import(pathToFileURL(path.resolve(DECK_PATH)).href);
-const { deck, slides } = mod;
+// --ngon-ngu vi: deck hai thứ tiếng (khuôn _fde-chung.mjs) có thêm slidesVi ⇒ ra thư mục <key>-vi
+const VI = val('--ngon-ngu') === 'vi';
+if (VI && !mod.slidesVi) { console.error(`✗ ${DECK_PATH} không có slidesVi`); process.exit(1); }
+const deck = VI ? { ...mod.deck, key: `${mod.deck.key}-vi` } : mod.deck, slides = VI ? mod.slidesVi : mod.slides;
 const W = 1280, H = 720;
 const katexCss = fs.readFileSync('node_modules/katex/dist/katex.min.css', 'utf8');
 const katexJs = fs.readFileSync('node_modules/katex/dist/katex.min.js', 'utf8');
@@ -119,6 +124,10 @@ let n = 0;
 for (const [i, s] of slides.entries()) {
   await page.setContent(page_html(s, i), { waitUntil: 'load' });
   await page.waitForTimeout(120);
+  if (i === 0) {
+    const { de, ra } = await page.evaluate(doBia);
+    if (de.length || ra.length) { console.error(`\n✗ bìa ${deck.key}: ${[...de, ...ra.map((t) => `«${t}» lọt ra ngoài khung`)].join(' ; ')}. Rút tiêu đề hoặc xem scripts/slides-src/_bia-voi.mjs`); process.exitCode = 1; }
+  }
   const png = await page.screenshot({ type: 'png' });
   const file = path.join(outDir, String(i + 1).padStart(3, '0') + '.webp');
   await sharp(png).resize(W, H).webp({ quality: 92 }).toFile(file);

@@ -4,20 +4,20 @@
  * Nguồn kiểm GET 200 ngày 24/11/2026: Wikipedia LAMP (Kunze, c't 12/1998), Wikipedia MEAN (Karpov 2013),
  * Stack Overflow Developer Survey 2025 (technology), Notion blog 06/10/2021, Figma blog (sharding Postgres).
  */
-import { nguon, lienKet, spring } from '../_chung.mjs';
+import { nguon, lienKet, spring, ve } from '../_chung.mjs';
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-0-0-start-here-1', title: 'Node.js — Bắt đầu tại đây', sub: 'Nền backend JavaScript. Khoá này dùng Node làm backend; khái niệm sâu nằm bên đó.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'react', bai: 'rx-0-8-bat-dau-tai-day', title: 'React — Bắt đầu tại đây', sub: 'Nền frontend. Chương 6 của khoá này dựng giao diện bằng React.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'spring-boot', bai: 'sb-0-8-bat-dau-tai-day', title: 'Spring Boot — Bắt đầu tại đây', sub: 'Đồ án SWP391 dùng React + Spring Boot + PostgreSQL: mỗi chương ở đây có hộp chỉ đúng bài Spring tương ứng.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-0-0-start-here-1', title: 'Node.js — Start here|||Node.js — Bắt đầu tại đây', sub: 'JavaScript backend basics. This course uses Node as its backend; the deep concepts live there.|||Nền backend JavaScript. Khoá này dùng Node làm backend; khái niệm sâu nằm bên đó.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'react', bai: 'rx-0-8-bat-dau-tai-day', title: 'React — Start here|||React — Bắt đầu tại đây', sub: 'Frontend basics. Chapter 6 of this course builds the interface with React.|||Nền frontend. Chương 6 của khoá này dựng giao diện bằng React.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'spring-boot', bai: 'sb-0-8-bat-dau-tai-day', title: 'Spring Boot — Start here|||Spring Boot — Bắt đầu tại đây', sub: 'The SWP391 project uses React + Spring Boot + PostgreSQL: every chapter here has a box pointing to the matching Spring lesson.|||Đồ án SWP391 dùng React + Spring Boot + PostgreSQL: mỗi chương ở đây có hộp chỉ đúng bài Spring tương ứng.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📖', 'Wikipedia — LAMP (software bundle)', 'Chữ LAMP do Michael Kunze đặt trong số tháng 12/1998 của tạp chí c\'t (Đức).', 'https://en.wikipedia.org/wiki/LAMP_(software_bundle)'),
-  nguon('📖', 'Wikipedia — MEAN (solution stack)', 'Chữ MEAN do Valeri Karpov đặt trong một bài blog năm 2013.', 'https://en.wikipedia.org/wiki/MEAN_(solution_stack)'),
-  nguon('📊', 'Stack Overflow Developer Survey 2025 — Technology', 'Tỷ lệ lập trình viên chuyên nghiệp dùng Node.js, React, PostgreSQL, Docker.', 'https://survey.stackoverflow.co/2025/technology'),
-  nguon('🐘', 'Notion — Herding elephants: Lessons learned from sharding Postgres at Notion (06/10/2021)', 'Notion chạy trên PostgreSQL và phải chia nhỏ (shard) khi lớn.', 'https://www.notion.com/blog/sharding-postgres-at-notion'),
-  nguon('🐘', 'Figma — How Figma’s databases team lived to tell the scale', 'Năm 2020 Figma chạy MỘT cơ sở dữ liệu Postgres; tới nay tăng gần 100 lần.', 'https://www.figma.com/blog/how-figmas-databases-team-lived-to-tell-the-scale/'),
+  nguon('📖', 'Wikipedia — LAMP (software bundle)', 'The name LAMP was coined by Michael Kunze in the 12/1998 issue of the German magazine c\'t.|||Chữ LAMP do Michael Kunze đặt trong số tháng 12/1998 của tạp chí c\'t (Đức).', 'https://en.wikipedia.org/wiki/LAMP_(software_bundle)'),
+  nguon('📖', 'Wikipedia — MEAN (solution stack)', 'The name MEAN was coined by Valeri Karpov in a 2013 blog post.|||Chữ MEAN do Valeri Karpov đặt trong một bài blog năm 2013.', 'https://en.wikipedia.org/wiki/MEAN_(solution_stack)'),
+  nguon('📊', 'Stack Overflow Developer Survey 2025 — Technology', 'The share of professional developers using Node.js, React, PostgreSQL, Docker.|||Tỷ lệ lập trình viên chuyên nghiệp dùng Node.js, React, PostgreSQL, Docker.', 'https://survey.stackoverflow.co/2025/technology'),
+  nguon('🐘', 'Notion — Herding elephants: Lessons learned from sharding Postgres at Notion (06/10/2021)', 'Notion runs on PostgreSQL and had to shard as it grew.|||Notion chạy trên PostgreSQL và phải chia nhỏ (shard) khi lớn.', 'https://www.notion.com/blog/sharding-postgres-at-notion'),
+  nguon('🐘', 'Figma — How Figma’s databases team lived to tell the scale', 'In 2020 Figma ran ONE Postgres database; it has grown almost 100 times since.|||Năm 2020 Figma chạy MỘT cơ sở dữ liệu Postgres; tới nay tăng gần 100 lần.', 'https://www.figma.com/blog/how-figmas-databases-team-lived-to-tell-the-scale/'),
 ].join('\n');
 
 export default {
@@ -142,8 +142,8 @@ Docker Compose version v5.3.1</div>
 <li>The hard part of a project is the joins between layers and finishing; checkpoints make progress measurable.</li>
 <li>Node.js, React, PostgreSQL and Docker are each the most-used in their category among professional developers (SO Survey 2025).</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Mục 0 · Bắt đầu tại đây</span>
@@ -260,8 +260,8 @@ Docker Compose version v5.3.1</div>
 <li>Chỗ khó của dự án là mối nối giữa các tầng và làm cho xong; checkpoint biến tiến độ thành thứ đo được.</li>
 <li>Node.js, React, PostgreSQL và Docker đều đứng đầu nhóm của mình trong khảo sát lập trình viên chuyên nghiệp (Stack Overflow 2025).</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

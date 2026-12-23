@@ -42,17 +42,17 @@ export default {
 <p>Slide 3–8 thuộc Bài 14.1 (cổng chất lượng), 9–15 thuộc 14.2 (bảo mật chuỗi cung ứng), 16–21 thuộc 14.3 (phát hành, GHCR và attestation), 22–26 thuộc 14.4 (CI cho monorepo). Ba slide cuối là sai lầm hay gặp, bảng tra nhanh và một buổi thực hành 60 phút. Mọi log đều THẬT: ghi ngày 24/09/2026 trên runner của GitHub (runner 2.337.0, <code>ubuntu-24.04</code>) trong kho sân tập công khai <a href="https://github.com/cuonghoang1103/ga-san-tap/tree/ch14-chat-luong" target="_blank" rel="noopener">cuonghoang1103/ga-san-tap</a>, các nhánh <code>ch14-chat-luong</code>, <code>ch14-phat-hanh</code>, <code>ch14-mono</code>, cùng năm pull request (#5–#9). Có bốn kết quả làm bất ngờ hầu hết những ai mới chỉ đọc về các tính năng này — một job "tổng hợp" bị skip ngay cả khi mọi thứ xanh, một action rất phổ biến so sánh với nhầm nhánh, release notes tự sinh so với thẻ của một công cụ khác, và sửa đúng một byte là một sản phẩm đã ký trở thành không kiểm chứng được — slide nào cũng ghi run chứng minh. Có ba thứ phiên dựng bài không bật được (ruleset, dependency graph, Dependabot ở nhánh mặc định); bài học nói thẳng điều đó và đưa bạn đúng các bước để tự chạy.</p>
 </div>
 ${gallery('ga-14', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Check bắt buộc là tên job'], [4, 'Job tổng hợp thiếu always() bị skip'], [5, 'cong-tong đọc needs'],
-  [6, 'paths làm check bắt buộc treo'], [7, 'Branch protection, ruleset, merge queue'], [8, 'Ba tầng kiểm'],
-  [9, 'pull_request vs pull_request_target'], [10, 'Tiêm lệnh qua tiêu đề PR'], [11, 'Ba máy quét tĩnh'],
-  [12, 'SARIF và code scanning'], [13, 'Dependabot và dependency review'], [14, 'Secret scanning và push protection'],
-  [15, 'Phòng thủ nhiều lớp'],
-  [16, 'Hai cách đánh số bản'], [17, 'semantic-release từ trong log'], [18, 'Notes tự sinh so với thẻ dòng khác'],
-  [19, 'GHCR bằng GITHUB_TOKEN'], [20, 'Attestation đi qua đâu'], [21, 'Sửa một byte, và gói npm'],
-  [22, 'api-backend là monorepo'], [23, 'paths-filter so với git diff'], [24, 'Ma trận động và mảng rỗng'],
-  [25, 'Một check bắt buộc cho monorepo'], [26, 'Áp vào ci-lint.yml'],
-  [27, 'Sai lầm hay gặp'], [28, 'Bảng tra nhanh'], [29, 'Thực hành chương 14'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['A required check is matched by job name — PR #6 had two checks called “zizmor”', 'Check bắt buộc là tên job']], [4, ['A summary job without always() is skipped — and skipped counts as passing', 'Job tổng hợp thiếu always() bị skip']], [5, ['cong-tong always runs, reads needs, and fails only on failure or cancelled', 'cong-tong đọc needs']],
+  [6, ['paths on a workflow: no run means no report, and a required check waits forever', 'paths làm check bắt buộc treo']], [7, ['Branch protection, rulesets and merge queues — availability in 09/2026', 'Branch protection, ruleset, merge queue']], [8, ['Three tiers: the PR tier blocks, the queue tier blocks, the nightly tier reports', 'Ba tầng kiểm']],
+  [9, ['pull_request_target runs the default branch’s workflow, with secrets', 'pull_request vs pull_request_target']], [10, ['Injection through a PR title — a harmless reconstruction with permissions: {}', 'Tiêm lệnh qua tiêu đề PR']], [11, ['Three static scanners, each catching a different kind of problem', 'Ba máy quét tĩnh']],
+  [12, ['SARIF: scan results become alerts, and a check on the pull request', 'SARIF và code scanning']], [13, ['Dependabot fixes old dependencies; dependency review blocks new ones', 'Dependabot và dependency review']], [14, ['Secret scanning blocks the push instead of reporting the leak', 'Secret scanning và push protection']],
+  [15, ['Supply-chain defence in depth — each layer has its place', 'Phòng thủ nhiều lớp']],
+  [16, ['Two numbering schemes: by run, or by what the commits say', 'Hai cách đánh số bản']], [17, ['semantic-release reads the commits, picks the number, creates the tag and release', 'semantic-release từ trong log']], [18, ['Auto-generated notes compare with the “latest” tag, even one from another release line', 'Notes tự sinh so với thẻ dòng khác']],
+  [19, ['Pushing to GHCR with GITHUB_TOKEN alone — no personal access token', 'GHCR bằng GITHUB_TOKEN']], [20, ['An attestation: signed proof of which workflow and commit built the image', 'Attestation đi qua đâu']], [21, ['Change one byte and the attestation no longer matches — plus the npm package', 'Sửa một byte, và gói npm']],
+  [22, ['api-backend is a monorepo: three packages, one CI workflow that runs everything', 'api-backend là monorepo']], [23, ['Five pushes: paths-filter says “everything”, git diff names the right package', 'paths-filter so với git diff']], [24, ['A dynamic matrix from JSON — and an empty array breaks the job', 'Ma trận động và mảng rỗng']],
+  [25, ['A monorepo needs only one required check: ket-luan', 'Một check bắt buộc cho monorepo']], [26, ['Applying the chapter to ci-lint.yml: five changes, in order', 'Áp vào ci-lint.yml']],
+  [27, ['Common mistakes', 'Sai lầm hay gặp']], [28, ['Quick reference', 'Bảng tra nhanh']], [29, ['Chapter 14 practice', 'Thực hành chương 14']],
 ])}
 `,
     },

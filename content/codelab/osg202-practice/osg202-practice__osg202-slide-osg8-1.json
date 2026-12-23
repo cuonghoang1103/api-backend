@@ -1,0 +1,508 @@
+{
+  "trackSlug": "osg202-practice",
+  "moduleSlug": "osg202-slide-osg8-1",
+  "lesson": {
+    "course": "operating-systems",
+    "slug": "osg202-slide-osg8-1"
+  },
+  "exercises": [
+    {
+      "title": "Many CPUs, one memory: five decisions of the kernel",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "NUMA",
+        "SMP",
+        "TSL",
+        "gang scheduling"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>A server with 64 cores runs one Linux kernel. Choose the statement that explains each observation.</p><p><i>This set has 5 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một máy chủ 64 nhân chạy một kernel Linux. Chọn câu giải thích đúng từng hiện tượng.</p><p><i>Bộ này có 5 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Ask what the other CPUs do while one CPU executes the instruction.|||Hỏi: trong lúc một CPU chạy lệnh đó thì các CPU khác làm gì?",
+        "Shared address space does not mean equal speed.|||Chung không gian địa chỉ không có nghĩa là nhanh như nhau."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Many CPUs, one memory: five decisions of the kernel\n\nAnswer in the answer panel (no code needed).\n\n1. On one CPU the kernel protected a short table update by switching interrupts off. Why is that not enough now?Trên một CPU, kernel bảo vệ đoạn sửa bảng ngắn bằng cách tắt ngắt. Vì sao giờ không đủ?\n2. TSL reads a word and writes it back. What must the hardware guarantee so that two CPUs never both get the lock?TSL đọc một từ rồi ghi lại. Phần cứng phải bảo đảm gì để hai CPU không cùng lấy được khoá?\n3. A program runs slower when its thread is moved to another socket, although nothing else changed. Which property of the machine shows here?Chương trình chạy chậm hơn khi luồng của nó bị chuyển sang socket khác, dù không gì khác đổi. Đặc tính nào của máy lộ ra?\n4. What limits the master-slave design when more CPUs are added?Thiết kế chủ-tớ bị giới hạn bởi điều gì khi thêm CPU?\n5. Two threads of one job answer each other all the time, but run in different time slices. What does gang scheduling change?Hai luồng của một việc trả lời nhau liên tục nhưng chạy ở các lát thời gian khác nhau. Gang scheduling thay đổi gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Many CPUs, one memory: five decisions of the kernel — answer key\n\n1. On one CPU the kernel protected a short table update by switching interrupts off. Why is that not enough now?Trên một CPU, kernel bảo vệ đoạn sửa bảng ngắn bằng cách tắt ngắt. Vì sao giờ không đủ?\n   Answer: d) The other CPUs keep running and can enter the same codeCác CPU khác vẫn chạy và có thể vào cùng đoạn mã\n   Disabling interrupts silences one CPU only. With several CPUs in the kernel a lock in shared memory is needed.VI: Tắt ngắt chỉ làm im một CPU. Nhiều CPU cùng ở trong kernel thì cần một khoá nằm trong bộ nhớ chung.\n\n2. TSL reads a word and writes it back. What must the hardware guarantee so that two CPUs never both get the lock?TSL đọc một từ rồi ghi lại. Phần cứng phải bảo đảm gì để hai CPU không cùng lấy được khoá?\n   Answer: d) No other CPU can access the word between the read and the writeKhông CPU nào khác chạm được vào từ đó giữa lần đọc và lần ghi\n   The bus (or the cache line) is locked for both steps. Otherwise both CPUs can read 0 before either writes 1.VI: Bus (hoặc dòng cache) bị khoá suốt cả hai bước. Không thế thì cả hai CPU cùng đọc được 0 trước khi có ai ghi 1.\n\n3. A program runs slower when its thread is moved to another socket, although nothing else changed. Which property of the machine shows here?Chương trình chạy chậm hơn khi luồng của nó bị chuyển sang socket khác, dù không gì khác đổi. Đặc tính nào của máy lộ ra?\n   Answer: c) NUMA: remote memory has the same addresses but takes longerNUMA: bộ nhớ ở xa dùng cùng kiểu địa chỉ nhưng chậm hơn\n   The data stayed in the memory of the first socket. LOAD and STORE still work, only slower; that is why schedulers try to keep a thread near its memory.VI: Dữ liệu vẫn nằm ở bộ nhớ của socket đầu. LOAD và STORE vẫn chạy, chỉ chậm hơn; vì thế bộ lập lịch cố giữ luồng gần bộ nhớ của nó.\n\n4. What limits the master-slave design when more CPUs are added?Thiết kế chủ-tớ bị giới hạn bởi điều gì khi thêm CPU?\n   Answer: b) Every system call has to go through the one masterMọi lời gọi hệ thống đều phải qua một CPU chủ\n   If 10% of the time goes to system calls, ten CPUs already keep the master fully busy. SMP lets any CPU run the kernel.VI: Nếu 10% thời gian dành cho lời gọi hệ thống thì mười CPU đã làm CPU chủ bận hoàn toàn. SMP cho CPU nào cũng chạy được kernel.\n\n5. Two threads of one job answer each other all the time, but run in different time slices. What does gang scheduling change?Hai luồng của một việc trả lời nhau liên tục nhưng chạy ở các lát thời gian khác nhau. Gang scheduling thay đổi gì?\n   Answer: c) Both run at the same time on two CPUs, slice after sliceCả hai chạy cùng lúc trên hai CPU, lát này qua lát khác\n   Out of phase each question waits a whole slice for its answer. Scheduled as a unit, they talk within one slice.VI: Lệch pha thì mỗi câu hỏi phải chờ trọn một lát mới có trả lời. Được xếp cùng nhau, chúng nói chuyện trong một lát.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>d)</b> The other CPUs keep running and can enter the same code<br><i style=\"opacity:.75\">Các CPU khác vẫn chạy và có thể vào cùng đoạn mã</i></p><p>Disabling interrupts silences one CPU only. With several CPUs in the kernel a lock in shared memory is needed.</p><p><i>VI: Tắt ngắt chỉ làm im một CPU. Nhiều CPU cùng ở trong kernel thì cần một khoá nằm trong bộ nhớ chung.</i></p></li><li><p><b>d)</b> No other CPU can access the word between the read and the write<br><i style=\"opacity:.75\">Không CPU nào khác chạm được vào từ đó giữa lần đọc và lần ghi</i></p><p>The bus (or the cache line) is locked for both steps. Otherwise both CPUs can read 0 before either writes 1.</p><p><i>VI: Bus (hoặc dòng cache) bị khoá suốt cả hai bước. Không thế thì cả hai CPU cùng đọc được 0 trước khi có ai ghi 1.</i></p></li><li><p><b>c)</b> NUMA: remote memory has the same addresses but takes longer<br><i style=\"opacity:.75\">NUMA: bộ nhớ ở xa dùng cùng kiểu địa chỉ nhưng chậm hơn</i></p><p>The data stayed in the memory of the first socket. LOAD and STORE still work, only slower; that is why schedulers try to keep a thread near its memory.</p><p><i>VI: Dữ liệu vẫn nằm ở bộ nhớ của socket đầu. LOAD và STORE vẫn chạy, chỉ chậm hơn; vì thế bộ lập lịch cố giữ luồng gần bộ nhớ của nó.</i></p></li><li><p><b>b)</b> Every system call has to go through the one master<br><i style=\"opacity:.75\">Mọi lời gọi hệ thống đều phải qua một CPU chủ</i></p><p>If 10% of the time goes to system calls, ten CPUs already keep the master fully busy. SMP lets any CPU run the kernel.</p><p><i>VI: Nếu 10% thời gian dành cho lời gọi hệ thống thì mười CPU đã làm CPU chủ bận hoàn toàn. SMP cho CPU nào cũng chạy được kernel.</i></p></li><li><p><b>c)</b> Both run at the same time on two CPUs, slice after slice<br><i style=\"opacity:.75\">Cả hai chạy cùng lúc trên hai CPU, lát này qua lát khác</i></p><p>Out of phase each question waits a whole slice for its answer. Scheduled as a unit, they talk within one slice.</p><p><i>VI: Lệch pha thì mỗi câu hỏi phải chờ trọn một lát mới có trả lời. Được xếp cùng nhau, chúng nói chuyện trong một lát.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>On one CPU the kernel protected a short table update by switching interrupts off. Why is that not enough now?</p><p style=\"opacity:.75;font-size:.92em\"><i>Trên một CPU, kernel bảo vệ đoạn sửa bảng ngắn bằng cách tắt ngắt. Vì sao giờ không đủ?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The table is copied to the memory of each CPU<br><i style=\"opacity:.75\">Bảng được chép vào bộ nhớ của từng CPU</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Interrupts cannot be switched off on a server<br><i style=\"opacity:.75\">Trên máy chủ không tắt được ngắt</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Switching interrupts off also stops the other CPUs for too long<br><i style=\"opacity:.75\">Tắt ngắt cũng làm các CPU khác dừng quá lâu</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The other CPUs keep running and can enter the same code<br><i style=\"opacity:.75\">Các CPU khác vẫn chạy và có thể vào cùng đoạn mã</i>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Disabling interrupts silences one CPU only. With several CPUs in the kernel a lock in shared memory is needed.</p><p><i>VI: Tắt ngắt chỉ làm im một CPU. Nhiều CPU cùng ở trong kernel thì cần một khoá nằm trong bộ nhớ chung.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p>TSL reads a word and writes it back. What must the hardware guarantee so that two CPUs never both get the lock?</p><p style=\"opacity:.75;font-size:.92em\"><i>TSL đọc một từ rồi ghi lại. Phần cứng phải bảo đảm gì để hai CPU không cùng lấy được khoá?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The read and the write take exactly the same time on every CPU of the machine<br><i style=\"opacity:.75\">Lần đọc và lần ghi mất đúng bằng nhau trên mọi CPU của máy</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The CPU with the lower number always goes first<br><i style=\"opacity:.75\">CPU có số nhỏ hơn luôn đi trước</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "The word is stored in the registers of both CPUs<br><i style=\"opacity:.75\">Từ đó nằm trong thanh ghi của cả hai CPU</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "No other CPU can access the word between the read and the write<br><i style=\"opacity:.75\">Không CPU nào khác chạm được vào từ đó giữa lần đọc và lần ghi</i>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The bus (or the cache line) is locked for both steps. Otherwise both CPUs can read 0 before either writes 1.</p><p><i>VI: Bus (hoặc dòng cache) bị khoá suốt cả hai bước. Không thế thì cả hai CPU cùng đọc được 0 trước khi có ai ghi 1.</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p>A program runs slower when its thread is moved to another socket, although nothing else changed. Which property of the machine shows here?</p><p style=\"opacity:.75;font-size:.92em\"><i>Chương trình chạy chậm hơn khi luồng của nó bị chuyển sang socket khác, dù không gì khác đổi. Đặc tính nào của máy lộ ra?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Master and slave: programs on the new socket may not make system calls<br><i style=\"opacity:.75\">Chủ và tớ: chương trình ở socket mới không được gọi hệ thống</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "A crossbar: only one CPU can use the memory at a time<br><i style=\"opacity:.75\">Crossbar: mỗi lúc chỉ một CPU dùng được bộ nhớ</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "NUMA: remote memory has the same addresses but takes longer<br><i style=\"opacity:.75\">NUMA: bộ nhớ ở xa dùng cùng kiểu địa chỉ nhưng chậm hơn</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "UMA: every word takes the same time from every CPU<br><i style=\"opacity:.75\">UMA: từ nhớ nào cũng mất thời gian như nhau từ mọi CPU</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The data stayed in the memory of the first socket. LOAD and STORE still work, only slower; that is why schedulers try to keep a thread near its memory.</p><p><i>VI: Dữ liệu vẫn nằm ở bộ nhớ của socket đầu. LOAD và STORE vẫn chạy, chỉ chậm hơn; vì thế bộ lập lịch cố giữ luồng gần bộ nhớ của nó.</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p>What limits the master-slave design when more CPUs are added?</p><p style=\"opacity:.75;font-size:.92em\"><i>Thiết kế chủ-tớ bị giới hạn bởi điều gì khi thêm CPU?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Locks must be taken for every user instruction<br><i style=\"opacity:.75\">Phải lấy khoá cho từng lệnh của người dùng</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Every system call has to go through the one master<br><i style=\"opacity:.75\">Mọi lời gọi hệ thống đều phải qua một CPU chủ</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Slaves cannot read the shared memory<br><i style=\"opacity:.75\">CPU tớ không đọc được bộ nhớ chung</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Each CPU needs its own copy of all user programs<br><i style=\"opacity:.75\">Mỗi CPU cần bản sao riêng của mọi chương trình</i>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>If 10% of the time goes to system calls, ten CPUs already keep the master fully busy. SMP lets any CPU run the kernel.</p><p><i>VI: Nếu 10% thời gian dành cho lời gọi hệ thống thì mười CPU đã làm CPU chủ bận hoàn toàn. SMP cho CPU nào cũng chạy được kernel.</i></p>"
+          },
+          {
+            "ma": "c5",
+            "de": "<p>Two threads of one job answer each other all the time, but run in different time slices. What does gang scheduling change?</p><p style=\"opacity:.75;font-size:.92em\"><i>Hai luồng của một việc trả lời nhau liên tục nhưng chạy ở các lát thời gian khác nhau. Gang scheduling thay đổi gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Each gets a time slice that is twice as long<br><i style=\"opacity:.75\">Mỗi luồng được lát thời gian dài gấp đôi</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The first thread waits until the second has finished<br><i style=\"opacity:.75\">Luồng đầu chờ tới khi luồng hai xong hẳn</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Both run at the same time on two CPUs, slice after slice<br><i style=\"opacity:.75\">Cả hai chạy cùng lúc trên hai CPU, lát này qua lát khác</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Both run on the same CPU, one directly after the other, without a pause<br><i style=\"opacity:.75\">Cả hai chạy trên cùng CPU, cái này ngay sau cái kia, không nghỉ</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Out of phase each question waits a whole slice for its answer. Scheduled as a unit, they talk within one slice.</p><p><i>VI: Lệch pha thì mỗi câu hỏi phải chờ trọn một lát mới có trả lời. Được xếp cùng nhau, chúng nói chuyện trong một lát.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Calling every multi-core machine UMA. Two sockets already make it NUMA.|||Gọi mọi máy nhiều nhân là UMA. Có hai socket là đã thành NUMA."
+        },
+        {
+          "loi": "Using a spin lock for a long wait: the CPU works hard and does nothing.|||Dùng spin lock cho lần chờ dài: CPU làm hết sức mà chẳng được việc gì."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Send four messages through an 8 × 8 omega network",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 10,
+      "points": 20,
+      "concepts": [
+        "omega network",
+        "multistage switching"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Three stages of 2 × 2 switches join 8 CPUs to 8 memories. At stage 1 a switch looks at the first (highest) bit of the module number, at stage 2 at the second, at stage 3 at the third: 0 leaves through the upper output, 1 through the lower.</p><p><i>This set has 1 table. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ba tầng công tắc 2 × 2 nối 8 CPU với 8 bộ nhớ. Ở tầng 1 công tắc nhìn bit đầu (cao nhất) của số module, tầng 2 nhìn bit thứ hai, tầng 3 nhìn bit thứ ba: 0 thì ra cửa trên, 1 thì ra cửa dưới.</p><p><i>Bộ này có 1 bảng. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Three bits, three stages, from left to right.|||Ba bit, ba tầng, từ trái sang phải.",
+        "5 is 101 and 4 is 100.|||5 là 101 và 4 là 100."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Send four messages through an 8 × 8 omega network\n\nAnswer in the answer panel (no code needed).\n\n1. Which output does the message take at each stage?Ở mỗi tầng tin nhắn đi ra cửa nào?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Send four messages through an 8 × 8 omega network — answer key\n\n1. Which output does the message take at each stage?Ở mỗi tầng tin nhắn đi ra cửa nào?\n   - r1.s1: lower\n   - r1.s2: lower\n   - r1.s3: upper\n   - r2.s1: upper\n   - r2.s2: upper\n   - r2.s3: lower\n   - r3.s1: lower\n   - r3.s2: upper\n   - r3.s3: lower\n   - r4.s1: lower\n   - r4.s2: upper\n   - r4.s3: upper\n   Write the memory number in binary: 6 = 110 is lower, lower, upper. The number of the CPU does not matter for the outputs; it only decides where the message enters.VI: Viết số bộ nhớ dạng nhị phân: 6 = 110 là dưới, dưới, trên. Số của CPU không ảnh hưởng cửa ra; nó chỉ quyết định tin nhắn vào ở đâu.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Write the memory number in binary: 6 = 110 is lower, lower, upper. The number of the CPU does not matter for the outputs; it only decides where the message enters.</p><p><i>VI: Viết số bộ nhớ dạng nhị phân: 6 = 110 là dưới, dưới, trên. Số của CPU không ảnh hưởng cửa ra; nó chỉ quyết định tin nhắn vào ở đâu.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<p>Which output does the message take at each stage?</p><p style=\"opacity:.75;font-size:.92em\"><i>Ở mỗi tầng tin nhắn đi ra cửa nào?</i></p>",
+            "cot": [
+              {
+                "ma": "cpu",
+                "ten": "from CPU"
+              },
+              {
+                "ma": "mem",
+                "ten": "to memory"
+              },
+              {
+                "ma": "s1",
+                "ten": "stage 1",
+                "luaChon": [
+                  "upper",
+                  "lower"
+                ]
+              },
+              {
+                "ma": "s2",
+                "ten": "stage 2",
+                "luaChon": [
+                  "upper",
+                  "lower"
+                ]
+              },
+              {
+                "ma": "s3",
+                "ten": "stage 3",
+                "luaChon": [
+                  "upper",
+                  "lower"
+                ]
+              }
+            ],
+            "hang": [
+              {
+                "ma": "r1",
+                "o": {
+                  "cpu": "3 (011)",
+                  "mem": "6"
+                }
+              },
+              {
+                "ma": "r2",
+                "o": {
+                  "cpu": "1 (001)",
+                  "mem": "1"
+                }
+              },
+              {
+                "ma": "r3",
+                "o": {
+                  "cpu": "7 (111)",
+                  "mem": "5"
+                }
+              },
+              {
+                "ma": "r4",
+                "o": {
+                  "cpu": "0 (000)",
+                  "mem": "4"
+                }
+              }
+            ],
+            "dapAn": {
+              "r1.s1": "lower",
+              "r1.s2": "lower",
+              "r1.s3": "upper",
+              "r2.s1": "upper",
+              "r2.s2": "upper",
+              "r2.s3": "lower",
+              "r3.s1": "lower",
+              "r3.s2": "upper",
+              "r3.s3": "lower",
+              "r4.s1": "lower",
+              "r4.s2": "upper",
+              "r4.s3": "upper"
+            },
+            "giaiThich": "<p>Write the memory number in binary: 6 = 110 is lower, lower, upper. The number of the CPU does not matter for the outputs; it only decides where the message enters.</p><p><i>VI: Viết số bộ nhớ dạng nhị phân: 6 = 110 là dưới, dưới, trên. Số của CPU không ảnh hưởng cửa ra; nó chỉ quyết định tin nhắn vào ở đâu.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Routing by the number of the CPU.|||Định tuyến theo số của CPU."
+        },
+        {
+          "loi": "Starting with the lowest bit.|||Bắt đầu từ bit thấp nhất."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Build the gang-scheduling table",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "gang scheduling",
+        "first fit"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Write <code>gangTable(cpus, jobs)</code>. <code>jobs</code> is a list of <code>[name, threads]</code> in arrival order. Rows of the table are time slots. A gang goes into the <b>first</b> slot in which all its threads still find a CPU; if there is none, a new slot is opened. Return <code>{ slots, idle }</code>: the names per slot, and the number of empty cells of the whole table. A job with more threads than CPUs can never run: return <code>null</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Viết <code>gangTable(cpus, jobs)</code>. <code>jobs</code> là danh sách <code>[tên, số luồng]</code> theo thứ tự tới. Mỗi hàng của bảng là một lát thời gian. Một gang vào lát <b>đầu tiên</b> mà mọi luồng của nó còn CPU; không có thì mở lát mới. Trả <code>{ slots, idle }</code>: tên việc ở từng lát, và số ô trống của cả bảng. Việc có nhiều luồng hơn số CPU thì không bao giờ chạy được: trả <code>null</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "gangTable(6, [['A', 4], ['B', 3], ['C', 2], ['D', 3]])",
+          "output": "{\"slots\":[[\"A\",\"C\"],[\"B\",\"D\"]],\"idle\":0}",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Keep the number of free CPUs next to the names of each slot.|||Giữ số CPU trống bên cạnh danh sách tên của mỗi lát.",
+        "Array.prototype.find returns the first slot that fits or undefined.|||Array.prototype.find trả lát đầu tiên vừa, hoặc undefined."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function gangTable(cpus, jobs) {\n  // TODO: every job gets its own slot, that wastes CPUs\n  return { slots: jobs.map(([name]) => [name]), idle: 0 };\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function gangTable(cpus, jobs) {\n  const slots = [];   // { names, free }\n  for (const [name, threads] of jobs) {\n    if (threads > cpus) return null;\n    let slot = slots.find((s) => s.free >= threads);   // all threads together, or not at all\n    if (!slot) { slot = { names: [], free: cpus }; slots.push(slot); }\n    slot.names.push(name);\n    slot.free -= threads;\n  }\n  return { slots: slots.map((s) => s.names), idle: slots.reduce((sum, s) => sum + s.free, 0) };\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>This is first-fit bin packing. It is quick, not always the best: finding the table with the fewest slots is a hard problem, so real schedulers use such simple rules.</p>",
+      "solutionExplanationHtmlVi": "<p>Đây là bài xếp thùng kiểu first-fit. Nó nhanh nhưng không phải lúc nào cũng tối ưu: tìm bảng ít lát nhất là bài khó, nên bộ lập lịch thật dùng những luật đơn giản như vậy.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: gangTable(6, [['A', 4], ['B', 3], ['C', 2], ['D', 3]])",
+              "vi": "Ca 1"
+            },
+            "goi": "gangTable(6, [['A', 4], ['B', 3], ['C', 2], ['D', 3]])",
+            "mongDoi": {
+              "slots": [
+                [
+                  "A",
+                  "C"
+                ],
+                [
+                  "B",
+                  "D"
+                ]
+              ],
+              "idle": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: gangTable(4, [['A', 4], ['B', 1], ['C', 3]])",
+              "vi": "Ca 2"
+            },
+            "goi": "gangTable(4, [['A', 4], ['B', 1], ['C', 3]])",
+            "mongDoi": {
+              "slots": [
+                [
+                  "A"
+                ],
+                [
+                  "B",
+                  "C"
+                ]
+              ],
+              "idle": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Too big for the machine",
+              "vi": "Lớn hơn cả máy"
+            },
+            "goi": "gangTable(4, [['A', 5]])",
+            "mongDoi": null
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "gangTable(8, [['A', 5], ['B', 5], ['C', 3], ['D', 3], ['E', 1]])",
+            "mongDoi": {
+              "slots": [
+                [
+                  "A",
+                  "C"
+                ],
+                [
+                  "B",
+                  "D"
+                ],
+                [
+                  "E"
+                ]
+              ],
+              "idle": 7
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "gangTable(2, [])",
+            "mongDoi": {
+              "slots": [],
+              "idle": 0
+            },
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Filling the last holes with half a gang: then the threads run out of phase again.|||Nhét nửa gang vào chỗ trống: các luồng lại chạy lệch pha."
+        },
+        {
+          "loi": "Looking only at the newest slot: earlier rows may still have room.|||Chỉ nhìn lát mới nhất: các hàng trước có thể còn chỗ."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

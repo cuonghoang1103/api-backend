@@ -5,20 +5,20 @@
  * ProblemFilter 404/500), override.e2e.spec (APP_GUARD useClass: overrideGuard & overrideProvider đều 401; useExisting: overrideProvider 200,
  * overrideGuard vẫn 401 — đã đọc testing-module.builder.js: overrideGuard chỉ thay "injectable" khai bằng @UseGuards), bt.spec (JwtAuthGuard 6 ca).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-3-6-thu-tu', title: 'NestJS 3.6 — Thứ tự trong dây chuyền', sub: 'Guard, interceptor, pipe, filter chạy theo thứ tự nào — biết rồi mới test riêng từng khâu.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-2-2-thoi-gian', title: 'Testing 2.2 — Test thời gian', sub: 'Đồng hồ giả của Vitest: advanceTimersByTime, Date, và cái giá khi quên useRealTimers.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-5-2-xac-thuc', title: 'Testing 5.2 — Test xác thực API', sub: 'Token thật, token giả, token hết hạn — cùng bộ ca ở mức HTTP.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-3-6-thu-tu', title: 'NestJS 3.6 — Binding scope and execution order: global, controller, route — a full experiment|||NestJS 3.6 — Thứ tự trong dây chuyền', sub: 'The order in which guards, interceptors, pipes and filters run: know it before testing each stage alone.|||Guard, interceptor, pipe, filter chạy theo thứ tự nào — biết rồi mới test riêng từng khâu.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-2-2-thoi-gian', title: 'Testing 2.2 — Controlling time: fake timers, frozen dates and the UTC+7 trap|||Testing 2.2 — Test thời gian', sub: 'Vitest fake timers: advanceTimersByTime, Date, and the price of forgetting useRealTimers.|||Đồng hồ giả của Vitest: advanceTimersByTime, Date, và cái giá khi quên useRealTimers.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-5-2-xac-thuc', title: 'Testing 5.2 — Testing authentication and authorisation: 401, 403, 404|||Testing 5.2 — Test xác thực API', sub: 'Real, fake and expired tokens: the same set of cases at HTTP level.|||Token thật, token giả, token hết hạn — cùng bộ ca ở mức HTTP.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'NestJS docs — Testing: overriding globally registered enhancers', 'Guard/pipe toàn cục khai bằng APP_GUARD nên dùng useExisting để test thay được.', 'https://docs.nestjs.com/fundamentals/testing#overriding-globally-registered-enhancers'),
-  nguon('📘', 'NestJS docs — Execution context', 'ExecutionContext, ArgumentsHost, switchToHttp — những thứ test phải làm giả.', 'https://docs.nestjs.com/fundamentals/execution-context'),
-  nguon('📘', 'Vitest — Fake timers (vi.useFakeTimers)', 'advanceTimersByTimeAsync; mặc định giả cả Date và performance.', 'https://vitest.dev/api/vi.html#vi-usefaketimers'),
+  nguon('📘', 'NestJS docs — Testing: overriding globally registered enhancers', 'Global guards/pipes declared through APP_GUARD need useExisting so tests can replace them.|||Guard/pipe toàn cục khai bằng APP_GUARD nên dùng useExisting để test thay được.', 'https://docs.nestjs.com/fundamentals/testing#overriding-globally-registered-enhancers'),
+  nguon('📘', 'NestJS docs — Execution context', 'ExecutionContext, ArgumentsHost, switchToHttp: what a test has to fake.|||ExecutionContext, ArgumentsHost, switchToHttp — những thứ test phải làm giả.', 'https://docs.nestjs.com/fundamentals/execution-context'),
+  nguon('📘', 'Vitest — Fake timers (vi.useFakeTimers)', 'advanceTimersByTimeAsync; Date and performance are faked by default too.|||advanceTimersByTimeAsync; mặc định giả cả Date và performance.', 'https://vitest.dev/api/vi.html#vi-usefaketimers'),
 ].join('\n');
 const MA_GUARD = "// —— 1. Guard: một ExecutionContext giả + Reflector THẬT đọc metadata của handler thật\nclass Thu {\n  @Public() mo() {}\n  @AnyUser() aiCungDuoc() {}\n  @CanPerm('room:write') taoPhong() {}\n  quenKhai() {}\n}\nconst ctx = (handler: keyof Thu, role?: string) => createMock<ExecutionContext>({\n  getHandler: () => Thu.prototype[handler], getClass: () => Thu,\n  switchToHttp: () => ({ getRequest: () => ({ user: role && { id: 1, role } }) }),\n});\ndescribe('PermGuard', () => {\n  const guard = new PermGuard(new Reflector());\n  it.each([\n    ['mo', undefined, 'cho qua'], ['aiCungDuoc', 'STUDENT', 'cho qua'], ['taoPhong', 'ADMIN', 'cho qua'],\n    ['taoPhong', 'STUDENT', 'Cần quyền room:write'], ['quenKhai', 'ADMIN', 'Route chưa khai quyền'],\n  ] as const)('%s + %s ⇒ %s', (h, role, mong) => {\n    let kq: string; try { guard.canActivate(ctx(h, role)); kq = 'cho qua'; } catch (e) { kq = (e as Error).message; }\n    expect(kq).toBe(mong);\n  });\n});";
 const MA_PIPE = "// —— 2. Pipe: gọi ValidationPipe.transform như Nest gọi, với metatype là DTO thật\ndescribe('ValidationPipe + CreateBookingDto', () => {\n  const pipe = new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true, stopAtFirstError: true });\n  const hop = { roomId: 1, start: '2027-01-05T07:30:00+07:00', end: '2027-01-05T09:30:00+07:00', attendees: 5 };\n  const thu = (body: object) => pipe.transform(body, { type: 'body', metatype: CreateBookingDto }).then(\n    (v) => `OK ${v.constructor.name}`, (e: BadRequestException) => (e.getResponse() as { message: string[] }).message.join(' | '));\n  it.each([\n    ['hợp lệ', {}],\n    ['ngày 30/02', { start: '2027-02-30T07:30:00+07:00' }],\n    ['thiếu múi giờ', { start: '2027-01-05T07:30:00' }],\n    ['07:15 lệch bước 30 phút', { start: '2027-01-05T07:15:00+07:00' }],\n    ['roomId chuỗi \"1\"', { roomId: '1' }],\n    ['thêm studentId', { studentId: 'SE170002' }],\n  ])('%s', async (ten, sua) => { console.log(`${ten.padEnd(24)} → ${await thu({ ...hop, ...sua })}`); });\n});";
@@ -121,8 +121,8 @@ export default {
 <li>Fake timers make timeouts instant — and fake <code>performance.now()</code> too.</li>
 <li>Global guards: <code>useExisting</code> + <code>overrideProvider</code>. With <code>useClass</code>, neither override method has any effect (measured: 401 both times).</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -206,8 +206,8 @@ ${NGUON}
 <li>Đồng hồ giả làm timeout nổ tức thì — và giả luôn <code>performance.now()</code>.</li>
 <li>Guard toàn cục: <code>useExisting</code> + <code>overrideProvider</code>. Với <code>useClass</code>, cả hai cách override đều vô tác dụng (đo thật: 401 cả hai lần).</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

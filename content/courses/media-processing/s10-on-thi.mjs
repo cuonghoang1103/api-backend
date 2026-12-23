@@ -201,10 +201,10 @@ that compared the OUTPUT to the intent.
 <ul><li>Ten chapters reduce to a handful of numbers and rules that survived checking.</li><li>Keep the wrap-up page open while building a real pipeline.</li><li>Distinguish measured figures from reasoned ones — the course is honest about which.</li><li>Reproduce at least one number yourself to trust the rest.</li><li>Your own baseline matters more than any copied table.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Sharp</span><span class="lc-sub">sharp.pixelplumbing.com — API, performance, và mọi option encoder.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Sharp</span><span class="lc-sub">sharp.pixelplumbing.com — the API, performance, and every encoder option.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">FFmpeg documentation</span><span class="lc-sub">ffmpeg.org/documentation.html — filter, muxer, protocol, ffprobe.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/storage/imageOptimizer.ts + uploadService.ts + keys.ts</span><span class="lc-sub">Đường ảnh đầy đủ, từ chốt chặn pixel tới dựng key.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/services/video.service.ts + ffmpeg.service.ts + makerlab/audio.ts</span><span class="lc-sub">Đường video và âm thanh, kèm cả hai bug đã vá trong phiên viết khoá này.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/storage/imageOptimizer.ts + uploadService.ts + keys.ts</span><span class="lc-sub">The full image path, from the pixel gate to building the key.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/services/video.service.ts + ffmpeg.service.ts + makerlab/audio.ts</span><span class="lc-sub">The video and audio paths, with both bugs that were fixed while this course was being written.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 10 · Bài 10.1</span>
@@ -454,7 +454,7 @@ nào có một bài test so OUTPUT với ý định.
             correctIndex: 0, points: 1,
           },
           {
-            question: 'Uploading a file named <code>clip.mp4";id;#</code> executes commands on your server. Root cause and fix?|||Upload một file tên <code>clip.mp4";id;#</code> thực thi lệnh trên server bạn. Nguyên nhân gốc và cách vá?',
+            question: 'Uploading a file named `clip.mp4";id;#` executes commands on your server. Root cause and fix?|||Upload một file tên `clip.mp4";id;#` thực thi lệnh trên server bạn. Nguyên nhân gốc và cách vá?',
             options: [
               'A shell string was built with path.extname(originalName) and run through exec(). A slash-free name survives extname intact, closes the quoted argument, and runs arbitrary commands. Fix with execFile/spawn and an argv array so no shell exists — quoting is never the fix. Better still, never derive a filesystem path from a user filename; use randomUUID().|||Một chuỗi shell được dựng bằng path.extname(originalName) rồi chạy qua exec(). Một cái tên không có dấu gạch chéo sống sót nguyên qua extname, đóng tham số có nháy, và chạy lệnh tuỳ ý. Hãy vá bằng execFile/spawn với mảng argv để không tồn tại shell — đặt nháy không bao giờ là cách vá. Tốt hơn nữa, đừng bao giờ suy một đường dẫn từ tên file người dùng; hãy dùng randomUUID().',
               'Add more shell escaping around the path|||Thêm escaping shell quanh đường dẫn',

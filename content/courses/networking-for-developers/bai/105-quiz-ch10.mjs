@@ -125,7 +125,7 @@ export default {
           'The backend — is it up and listening? (a 502 means the proxy got a bad/no reply from it)|||Backend — nó có đang chạy và nghe không? (một 502 nghĩa là proxy nhận một trả lời tồi/không từ nó)',
         ],
         correctIndex: 3, points: 1,
-        explanation: '502 means the proxy reached the backend but got a broken or no reply, so the backend is the place to look — is the process up and listening? The real cuongthai outage was a backend crash loop (Exited 137) while the proxy was fine. DNS, the certificate and the browser cache are not what a 502 points at.|||502 nghĩa là proxy tới được backend nhưng nhận một trả lời hỏng hay không, nên backend là chỗ nhìn — tiến trình có đang chạy và nghe không? Sự cố cuongthai thật là một vòng lặp sập backend (Exited 137) trong khi proxy ổn. DNS, chứng chỉ và cache trình duyệt không phải cái một 502 chỉ tới.',
+        explanation: '502 means the proxy could not connect to the backend or got a broken reply, so the backend is the place to look — is the process up and listening? The real cuongthai outage was a backend crash loop (Exited 137) while the proxy was fine. DNS, the certificate and the browser cache are not what a 502 points at.|||502 nghĩa là proxy không nối được tới backend hoặc nhận một trả lời hỏng, nên backend là chỗ nhìn — tiến trình có đang chạy và nghe không? Sự cố cuongthai thật là một vòng lặp sập backend (Exited 137) trong khi proxy ổn. DNS, chứng chỉ và cache trình duyệt không phải cái một 502 chỉ tới.',
       },
       {
         question: 'Which status means "the backend is up but did not answer within the proxy\'s read timeout"?|||Mã nào nghĩa "backend đang chạy nhưng không trả lời trong timeout đọc của proxy"?',

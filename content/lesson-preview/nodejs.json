@@ -401,6 +401,1571 @@
      }
     ]
    }
+  },
+  "nodejs-1-4-bat-dong-bo": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "API trả về `{}` ở chỗ đáng lẽ là một cái tên, và không có lỗi nào. Thiếu đúng một chữ `await`. Cũng trong bài này, một lời hứa hỏng mà không ai bắt làm tắt cả máy chủ.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Ba lỗi, ba dấu hiệu",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Quên await",
+         "mau": [
+          {
+           "v": "",
+           "t": "không await: Promise { <"
+          },
+          {
+           "v": "xa",
+           "t": "pending"
+          },
+          {
+           "v": "",
+           "t": "> }\ncó await   : "
+          },
+          {
+           "v": "ok",
+           "t": "An"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "pending",
+           "nghia": "Hàm `async` luôn trả về một lời hứa. Đem nó đổi sang JSON thì chỉ còn `{}`."
+          },
+          {
+           "v": "ok",
+           "t": "An",
+           "nghia": "Có `await` thì lấy được giá trị bên trong."
+          }
+         ]
+        },
+        {
+         "ten": "Xếp hàng",
+         "mau": [
+          {
+           "v": "",
+           "t": "tuần tự  : "
+          },
+          {
+           "v": "xa",
+           "t": "903 ms"
+          },
+          {
+           "v": "",
+           "t": "\nsong song: "
+          },
+          {
+           "v": "ok",
+           "t": "302 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "903 ms",
+           "nghia": "Ba lần chờ nối đuôi nhau, mỗi lần 300 ms."
+          },
+          {
+           "v": "ok",
+           "t": "302 ms",
+           "nghia": "Khởi động cả ba rồi chờ cái chậm nhất. Chỉ làm vậy khi việc sau không cần kết quả của việc trước."
+          }
+         ]
+        },
+        {
+         "ten": "Không ai bắt",
+         "mau": [
+          {
+           "v": "",
+           "t": "Error: không ai bắt\nNode.js v22.21.0\n[tiến trình thoát với "
+          },
+          {
+           "v": "xa",
+           "t": "mã 1"
+          },
+          {
+           "v": "",
+           "t": " — \"dòng này có chạy không?\" KHÔNG bao giờ in ra]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "mã 1",
+           "nghia": "Cả tiến trình dừng, kéo theo mọi yêu cầu đang chạy dở. Đây là mặc định của Node hiện đại, bản rất cũ thì chỉ cảnh báo."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Chờ một nhóm việc",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "try { await Promise.all([sleep(10), failing()]); }\ncatch (e) { console.log('Promise.all   → ném ngay:', e.message); }",
+       "ketQua": [
+        [
+         "Promise.all   → ném ngay: DB mất kết nối"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Cần đủ mọi kết quả",
+       "giaiThich": "Một việc hỏng là ném lỗi ngay. Những việc còn lại vẫn chạy tiếp, chỉ là không ai nhận kết quả nữa."
+      },
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "const result = await Promise.allSettled([sleep(10), failing()]);",
+       "ketQua": [
+        [
+         "allSettled    → [ 'fulfilled', 'rejected' ]"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Vài việc hỏng cũng được",
+       "giaiThich": "Chờ hết rồi báo kết cục từng việc. Hợp với việc gửi mười thông báo."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`arr.forEach(async …)` chạy xong thì các việc bên trong đã xong chưa?",
+      "dapAn": [
+       "Rồi, `forEach` chờ xong từng phần tử một",
+       "Chưa, `forEach` bỏ qua lời hứa trả về",
+       "Chưa, phải đợi thêm một lệnh `setTimeout` nữa"
+      ],
+      "dung": 1,
+      "vi": "Dùng `for…of` kèm `await`, hoặc `map` rồi `Promise.all`."
+     },
+     {
+      "hoi": "Bạn đặt `setTimeout` có `throw` bên trong một khối `try/catch`. `catch` có bắt được không?",
+      "dapAn": [
+       "Không, `catch` chỉ bắt được lỗi của `await`",
+       "Có, vì hàm đó được viết ngay bên trong khối `try`",
+       "Không, lúc nó ném thì khối `try` đã chạy xong"
+      ],
+      "dung": 2,
+      "vi": "`try/catch` chỉ bắt thứ xảy ra trong lúc khối đó đang chạy, kể cả những gì bạn `await` ở trong."
+     },
+     {
+      "hoi": "Trang tổng quan cần người dùng, ghi chú và thẻ, ba thứ không phụ thuộc nhau. Nạp thế nào?",
+      "dapAn": [
+       "Một `Promise.all` cho cả ba",
+       "Ba lệnh `await` nối nhau cho dễ đọc",
+       "`Promise.race` để lấy cái nhanh nhất"
+      ],
+      "dung": 0,
+      "vi": "Nhưng đừng bắn 5.000 truy vấn một lúc: song song nghĩa là vài cái một lần."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "An API answers `{}` where a name should be, with no error anywhere. One missing `await` did it. Later in the same lesson, one failed promise that nobody catches shuts the whole server down.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Three mistakes, three signs",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "No await",
+         "mau": [
+          {
+           "v": "",
+           "t": "without await: Promise { <"
+          },
+          {
+           "v": "xa",
+           "t": "pending"
+          },
+          {
+           "v": "",
+           "t": "> }\nwith await   : "
+          },
+          {
+           "v": "ok",
+           "t": "An"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "pending",
+           "nghia": "An `async` function always hands back a promise. Turn that into JSON and only `{}` is left."
+          },
+          {
+           "v": "ok",
+           "t": "An",
+           "nghia": "With `await` you get the value inside."
+          }
+         ]
+        },
+        {
+         "ten": "One by one",
+         "mau": [
+          {
+           "v": "",
+           "t": "sequential: "
+          },
+          {
+           "v": "xa",
+           "t": "903 ms"
+          },
+          {
+           "v": "",
+           "t": "\nparallel  : "
+          },
+          {
+           "v": "ok",
+           "t": "302 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "903 ms",
+           "nghia": "Three waits of 300 ms, end to end."
+          },
+          {
+           "v": "ok",
+           "t": "302 ms",
+           "nghia": "Start all three, then wait for the slowest. Only do this when no task needs the result of another."
+          }
+         ]
+        },
+        {
+         "ten": "Nobody catches",
+         "mau": [
+          {
+           "v": "",
+           "t": "Error: nobody catches me\nNode.js v22.21.0\n[process exits with "
+          },
+          {
+           "v": "xa",
+           "t": "code 1"
+          },
+          {
+           "v": "",
+           "t": " — \"does this line run?\" never prints]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "code 1",
+           "nghia": "The whole process stops, along with every request in flight. That is the default in modern Node. Very old versions only printed a warning."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Waiting for a group",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "try { await Promise.all([sleep(10), failing()]); }\ncatch (e) { console.log('Promise.all   → throws immediately:', e.message); }",
+       "ketQua": [
+        [
+         "Promise.all   → throws immediately: DB connection lost"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "You need every result",
+       "giaiThich": "One failure and it throws at once. The other tasks keep running, but nobody collects their results."
+      },
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "const results = await Promise.allSettled([sleep(10), failing()]);",
+       "ketQua": [
+        [
+         "allSettled    → [ 'fulfilled', 'rejected' ]"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "A few failures are fine",
+       "giaiThich": "It waits for all of them and reports each outcome. Good for sending ten notifications."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`arr.forEach(async …)` has returned. Is the work inside finished?",
+      "dapAn": [
+       "Yes, `forEach` waits for each item in turn",
+       "No, `forEach` ignores the returned promises",
+       "No, it needs one more `setTimeout` first"
+      ],
+      "dung": 1,
+      "vi": "Use `for…of` with `await`, or `map` followed by `Promise.all`."
+     },
+     {
+      "hoi": "You put a `setTimeout` whose callback throws inside `try/catch`. Does `catch` see it?",
+      "dapAn": [
+       "No, `catch` only works together with `await`",
+       "Yes, because the callback is written right there inside `try`",
+       "No, by the time it throws, the `try` block is done"
+      ],
+      "dung": 2,
+      "vi": "`try/catch` only sees what happens while the block is running, including anything you `await` in there."
+     },
+     {
+      "hoi": "A dashboard needs the user, the notes and the tags, none of which depends on another. How do you load them?",
+      "dapAn": [
+       "One `Promise.all` for all three",
+       "Three `await` lines in a row, easy to read",
+       "`Promise.race`, to take the fastest"
+      ],
+      "dung": 0,
+      "vi": "But do not fire 5,000 queries at once. Parallel means a handful at a time."
+     }
+    ]
+   }
+  },
+  "nodejs-2-1-runtime-la-gi": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Ai cũng bảo Node chạy một luồng. Vậy sao một tiến trình giữ được hàng chục nghìn kết nối, và sao băm mật khẩu lúc đăng nhập lại làm việc đọc tệp chậm đi?",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Hai động cơ trong một chương trình",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "node -p",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "12.4.254.21-node.33"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "gv",
+           "t": "1.51.0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "12.4.254.21-node.33",
+           "nghia": "V8, máy chạy JavaScript lấy từ Chrome. Nó không biết gì về tệp hay mạng."
+          },
+          {
+           "v": "gv",
+           "t": "1.51.0",
+           "nghia": "libuv, thư viện lo vòng lặp sự kiện và việc chờ. Hai số này là của Node trên máy khoá học, máy bạn có thể khác."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Một yêu cầu đi qua Node",
+     "gioiThieu": "Để ý lúc luồng JavaScript được thả ra.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "m",
+         "ten": "Mạng",
+         "phu": "socket"
+        },
+        {
+         "id": "u",
+         "ten": "libuv",
+         "phu": "chờ hộ"
+        },
+        {
+         "id": "j",
+         "ten": "Luồng JS",
+         "phu": "V8"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "m",
+         "den": "u",
+         "nhan": "tới",
+         "dong": "libuv thấy socket có dữ liệu đọc được"
+        },
+        {
+         "tu": "u",
+         "den": "j",
+         "nhan": "gọi hàm",
+         "dong": "trên luồng JS duy nhất, bên trong V8"
+        },
+        {
+         "tu": "j",
+         "den": "u",
+         "nhan": "await",
+         "ketQua": "duoc",
+         "dong": "handler tạm dừng, luồng RẢNH cho request khác"
+        },
+        {
+         "tu": "u",
+         "den": "j",
+         "nhan": "có kết quả",
+         "dong": "libuv xếp phần tiếp theo của bạn vào hàng đợi"
+        },
+        {
+         "tu": "j",
+         "den": "m",
+         "nhan": "trả lời",
+         "ketQua": "duoc",
+         "dong": "handler chạy tiếp và kết thúc"
+        }
+       ],
+       "trong": "Bấm Chạy để theo một yêu cầu.",
+       "ketLuan": "Chờ thì gần như miễn phí. Tính toán thì chiếm luồng, và cả tiến trình đứng lại."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "\"Node đơn luồng\" nghĩa chính xác là gì?",
+      "dapAn": [
+       "Mỗi yêu cầu được cấp một luồng riêng",
+       "Cả tiến trình Node chỉ có đúng một luồng",
+       "JavaScript của bạn chạy trên một luồng"
+      ],
+      "dung": 2,
+      "vi": "Bên dưới, libuv còn một nhóm luồng, mặc định 4, lo việc tệp và một số phép mã hoá."
+     },
+     {
+      "hoi": "Giờ cao điểm, đăng nhập nhiều thì việc đọc tệp cũng chậm, dù ổ đĩa bình thường. Nghi gì trước?",
+      "dapAn": [
+       "Hệ điều hành hết cổng mạng",
+       "Các phép băm chiếm hết nhóm luồng của libuv",
+       "V8 phải thu gom rác quá thường xuyên vì có nhiều chuỗi"
+      ],
+      "dung": 1,
+      "vi": "Băm mật khẩu và đọc tệp dùng chung nhóm luồng đó. Số luồng đặt ở `UV_THREADPOOL_SIZE`."
+     },
+     {
+      "hoi": "Việc nào hợp với một tiến trình Node nhất?",
+      "dapAn": [
+       "API chủ yếu chờ cơ sở dữ liệu",
+       "Thay kích thước hàng nghìn ảnh trong một vòng lặp",
+       "Mã hoá video người dùng tải lên"
+      ],
+      "dung": 0,
+      "vi": "Hai việc kia vẫn làm được, nhưng phải đẩy ra khỏi luồng chính."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Everybody says Node runs on one thread. Then how does one process hold tens of thousands of connections, and why can hashing passwords at login slow down reading files?",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Two engines in one program",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "node -p",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "12.4.254.21-node.33"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "gv",
+           "t": "1.51.0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "12.4.254.21-node.33",
+           "nghia": "V8, the JavaScript engine from Chrome. It knows nothing about files or networks."
+          },
+          {
+           "v": "gv",
+           "t": "1.51.0",
+           "nghia": "libuv, the library behind the event loop and all the waiting. These two numbers come from the course machine, and yours may differ."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "One request through Node",
+     "gioiThieu": "Watch for the moment the JavaScript thread is let go.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "m",
+         "ten": "Network",
+         "phu": "socket"
+        },
+        {
+         "id": "u",
+         "ten": "libuv",
+         "phu": "does the waiting"
+        },
+        {
+         "id": "j",
+         "ten": "JS thread",
+         "phu": "V8"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "m",
+         "den": "u",
+         "nhan": "arrives",
+         "dong": "libuv sees the socket become readable"
+        },
+        {
+         "tu": "u",
+         "den": "j",
+         "nhan": "calls you",
+         "dong": "on the single JS thread, in V8"
+        },
+        {
+         "tu": "j",
+         "den": "u",
+         "nhan": "await",
+         "ketQua": "duoc",
+         "dong": "handler pauses, thread is FREE for others"
+        },
+        {
+         "tu": "u",
+         "den": "j",
+         "nhan": "result",
+         "dong": "libuv queues your continuation"
+        },
+        {
+         "tu": "j",
+         "den": "m",
+         "nhan": "answers",
+         "ketQua": "duoc",
+         "dong": "handler resumes and finishes"
+        }
+       ],
+       "trong": "Press Run to follow one request.",
+       "ketLuan": "Waiting is nearly free. Computing holds the thread, and the whole process stands still."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What does \"Node is single-threaded\" really mean?",
+      "dapAn": [
+       "Each request gets a thread of its own",
+       "The Node process has exactly one thread",
+       "Your JavaScript runs on one thread"
+      ],
+      "dung": 2,
+      "vi": "Underneath, libuv keeps a pool of threads, 4 by default, for files and some crypto."
+     },
+     {
+      "hoi": "At peak time heavy logins make file reads slow too, though the disk is fine. What do you suspect first?",
+      "dapAn": [
+       "The operating system ran out of ports",
+       "The hashes are using up the libuv thread pool",
+       "V8 has to collect garbage too often because of all the strings"
+      ],
+      "dung": 1,
+      "vi": "Password hashing and file reads share that pool. Its size is set by `UV_THREADPOOL_SIZE`."
+     },
+     {
+      "hoi": "Which job suits a single Node process best?",
+      "dapAn": [
+       "An API that mostly waits for a database",
+       "Resizing thousands of images in a loop",
+       "Encoding all the videos that users upload"
+      ],
+      "dung": 0,
+      "vi": "The other two can be done as well, once they are moved off the main thread."
+     }
+    ]
+   }
+  },
+  "nodejs-2-3-microtask": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Hẹn giờ 0 mili giây, vậy mà một triệu việc khác chen lên trước. Nếu những việc đó cứ tự gọi lại mình mãi, đồng hồ không bao giờ tới lượt, và máy chủ treo mà không có lỗi nào.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Một triệu việc chen hàng",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Kết quả",
+         "mau": [
+          {
+           "v": "",
+           "t": "đã xếp 1 triệu nextTick vào hàng đợi\n"
+          },
+          {
+           "v": "ca",
+           "t": "setTimeout còn chạy được không?"
+          },
+          {
+           "v": "",
+           "t": "\nnextTick đã chạy: "
+          },
+          {
+           "v": "xa",
+           "t": "1000000"
+          },
+          {
+           "v": "",
+           "t": " lần"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "1000000",
+           "nghia": "Chạy hết rồi mới tới đồng hồ. Kể cả việc được thêm vào trong lúc đang chạy cũng được chen lên."
+          },
+          {
+           "v": "ca",
+           "t": "setTimeout còn chạy được không?",
+           "nghia": "Được, vì chuỗi này có điểm dừng. Bỏ điểm dừng thì dòng này không bao giờ hiện."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Ai được chạy trước",
+     "gioiThieu": "Thứ tự trong một tệp CommonJS. Ở cấp cao nhất của ES module thì lời hứa có thể chạy trước nextTick.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "d",
+         "ten": "Mã thường",
+         "phu": "đồng bộ"
+        },
+        {
+         "id": "n",
+         "ten": "nextTick",
+         "phu": "chen đầu"
+        },
+        {
+         "id": "p",
+         "ten": "Promise",
+         "phu": "microtask"
+        },
+        {
+         "id": "l",
+         "ten": "Vòng lặp",
+         "phu": "timers",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "d",
+         "den": "n",
+         "nhan": "hết mã",
+         "dong": "chạy tới hết, luôn luôn"
+        },
+        {
+         "tu": "n",
+         "den": "p",
+         "nhan": "hết sạch",
+         "dong": "xả CẠN HOÀN TOÀN"
+        },
+        {
+         "tu": "p",
+         "den": "l",
+         "nhan": "hết sạch",
+         "dong": "Promise — cũng xả cạn hoàn toàn"
+        },
+        {
+         "tu": "l",
+         "den": "d",
+         "nhan": "tới lượt",
+         "ketQua": "duoc",
+         "dong": "timers / poll / check…"
+        }
+       ],
+       "trong": "Bấm Chạy để xem thứ tự.",
+       "ketLuan": "Hai hàng ở giữa phải rỗng thì vòng lặp mới đi tiếp. Nạp mãi vào đó là bỏ đói mọi thứ phía sau."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Bạn muốn chia một việc dài thành từng đoạn, để các yêu cầu khác vẫn được trả lời xen giữa. Dùng gì để nhường lượt?",
+      "dapAn": [
+       "`setImmediate`",
+       "`queueMicrotask`",
+       "`process.nextTick`"
+      ],
+      "dung": 0,
+      "vi": "Hai cái kia chạy trước khi vòng lặp đi tiếp, nên không nhường cho ai cả."
+     },
+     {
+      "hoi": "Một `.then()` cứ tự xếp lại chính nó, không có điểm dừng. Chuyện gì xảy ra với các đồng hồ?",
+      "dapAn": [
+       "Node báo lỗi tràn ngăn xếp rồi thoát",
+       "Chúng vẫn chạy, chỉ trễ đi vài mili giây",
+       "Chúng không bao giờ được chạy"
+      ],
+      "dung": 2,
+      "vi": "Mỗi lần là một lượt gọi mới nên ngăn xếp không đầy. CPU chạy hết cỡ, còn máy chủ thì câm lặng."
+     },
+     {
+      "hoi": "Viết mã ứng dụng hằng ngày, nên chọn cách hoãn nào?",
+      "dapAn": [
+       "`setTimeout` với số 0",
+       "Lời hứa và `await`",
+       "`process.nextTick`, vì nó chạy sớm nhất"
+      ],
+      "dung": 1,
+      "vi": "`process.nextTick` chủ yếu dành cho người viết thư viện."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A timer is set for 0 milliseconds, and a million other jobs still go first. Let those jobs keep calling themselves and the timer never gets a turn: the server hangs, without a single error.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "A million jobs jump the queue",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "The output",
+         "mau": [
+          {
+           "v": "",
+           "t": "queued a million nextTicks\n"
+          },
+          {
+           "v": "ca",
+           "t": "does setTimeout still get to run?"
+          },
+          {
+           "v": "",
+           "t": "\nnextTick ran: "
+          },
+          {
+           "v": "xa",
+           "t": "1000000"
+          },
+          {
+           "v": "",
+           "t": " times"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "1000000",
+           "nghia": "All of them ran before the timer. Even jobs added along the way got to go first."
+          },
+          {
+           "v": "ca",
+           "t": "does setTimeout still get to run?",
+           "nghia": "Yes, because this chain has an end. Take the end away and this line never appears."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Who goes first",
+     "gioiThieu": "The order in a CommonJS file. At the top level of an ES module, promises can run before nextTick.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "d",
+         "ten": "Plain code",
+         "phu": "sync"
+        },
+        {
+         "id": "n",
+         "ten": "nextTick",
+         "phu": "jumps in"
+        },
+        {
+         "id": "p",
+         "ten": "Promise",
+         "phu": "microtask"
+        },
+        {
+         "id": "l",
+         "ten": "Event loop",
+         "phu": "timers",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "d",
+         "den": "n",
+         "nhan": "code done",
+         "dong": "runs to completion, always"
+        },
+        {
+         "tu": "n",
+         "den": "p",
+         "nhan": "emptied",
+         "dong": "drained COMPLETELY"
+        },
+        {
+         "tu": "p",
+         "den": "l",
+         "nhan": "emptied",
+         "dong": "Promises — also drained completely"
+        },
+        {
+         "tu": "l",
+         "den": "d",
+         "nhan": "their turn",
+         "ketQua": "duoc",
+         "dong": "timers / poll / check…"
+        }
+       ],
+       "trong": "Press Run to see the order.",
+       "ketLuan": "The loop moves on only when the two middle queues are empty. Keep filling them and everything behind starves."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You split a long job into pieces so that other requests can be answered in between. What do you use to give way?",
+      "dapAn": [
+       "`setImmediate`",
+       "`queueMicrotask`",
+       "`process.nextTick`"
+      ],
+      "dung": 0,
+      "vi": "The other two run before the loop moves on, so they give way to nobody."
+     },
+     {
+      "hoi": "A `.then()` keeps scheduling itself, with no end. What happens to timers?",
+      "dapAn": [
+       "Node reports a stack overflow and exits",
+       "They still run, a few milliseconds late",
+       "They never get to run"
+      ],
+      "dung": 2,
+      "vi": "Each round is a fresh call, so the stack never fills up. The CPU runs flat out while the server says nothing."
+     },
+     {
+      "hoi": "For everyday application code, which way of deferring do you pick?",
+      "dapAn": [
+       "`setTimeout` with a 0",
+       "Promises and `await`",
+       "`process.nextTick`, because it runs soonest"
+      ],
+      "dung": 1,
+      "vi": "`process.nextTick` is mostly for library authors."
+     }
+    ]
+   }
+  },
+  "nodejs-2-4-chan-event-loop": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Một phép tính 2,9 giây, và trong 2,9 giây đó không ai được trả lời, kể cả bộ kiểm tra sức khoẻ. Một tin nhắn chừng 30 ký tự cũng làm được chuyện tương tự.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Nghe nhịp tim của máy chủ",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Bị chặn",
+         "mau": [
+          {
+           "v": "",
+           "t": "→ tính xong sau "
+          },
+          {
+           "v": "gv",
+           "t": "2871 ms"
+          },
+          {
+           "v": "",
+           "t": "\n→ nhịp tim bị trễ TỐI ĐA: "
+          },
+          {
+           "v": "xa",
+           "t": "2873 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "2871 ms",
+           "nghia": "Một vòng lặp thuần tính toán."
+          },
+          {
+           "v": "xa",
+           "t": "2873 ms",
+           "nghia": "Đồng hồ đáng lẽ gõ mỗi 100 ms, nay trễ đúng bấy lâu. Yêu cầu của người dùng cũng vậy."
+          }
+         ]
+        },
+        {
+         "ten": "Bốn người thợ",
+         "mau": [
+          {
+           "v": "",
+           "t": "  tác vụ 4 xong sau 61 ms\n  tác vụ 2 xong sau "
+          },
+          {
+           "v": "ok",
+           "t": "63 ms"
+          },
+          {
+           "v": "",
+           "t": "\n  tác vụ 5 xong sau "
+          },
+          {
+           "v": "xa",
+           "t": "100 ms"
+          },
+          {
+           "v": "",
+           "t": "\n  tác vụ 6 xong sau 113 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "63 ms",
+           "nghia": "Việc cuối của đợt đầu. Nhóm luồng của libuv mặc định có 4."
+          },
+          {
+           "v": "xa",
+           "t": "100 ms",
+           "nghia": "Việc thứ năm phải đợi một luồng rảnh. Vòng lặp không bị chặn, nhưng việc vẫn xếp hàng."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Đo trên máy chủ của bạn",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "const h = monitorEventLoopDelay({ resolution: 20 });\nh.enable();",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "Có sẵn trong Node, ở `node:perf_hooks`. Con số nó báo tính luôn khoảng lấy mẫu 20 ms, nên phải trừ đi rồi mới so."
+      },
+      {
+       "kieu": "truong",
+       "muc": [
+        {
+         "v": "ok",
+         "t": "dưới 10 ms",
+         "nghia": "Khoẻ."
+        },
+        {
+         "v": "gv",
+         "t": "50–100 ms",
+         "nghia": "Có việc nặng trên luồng chính, nên đi tìm."
+        },
+        {
+         "v": "xa",
+         "t": "trên 500 ms",
+         "nghia": "Người dùng đã thấy chậm."
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Dòng nào làm cả máy chủ đứng lại khi có người gọi?",
+      "dapAn": [
+       "`readFileSync`",
+       "`await db.query(sql)`",
+       "`await fetch(url)`"
+      ],
+      "dung": 0,
+      "vi": "Tên có đuôi `Sync` là làm xong mới trả luồng. Dùng trong script thì ổn."
+     },
+     {
+      "hoi": "Máy có 4 nhân. Đặt `UV_THREADPOOL_SIZE` lên 64 cho việc băm mật khẩu thì sao?",
+      "dapAn": [
+       "Nhanh hơn hẳn, vì có tới 64 việc được băm cùng một lúc",
+       "Node từ chối khởi động",
+       "Gần như không nhanh hơn, vì vẫn chỉ có 4 nhân"
+      ],
+      "dung": 2,
+      "vi": "Thêm luồng có ích khi luồng chỉ ngồi chờ, chẳng hạn chờ ổ đĩa. Băm thì tính liên tục."
+     },
+     {
+      "hoi": "Biểu thức `/^(a+)+$/` chạy trên chữ người dùng gõ. Vì sao nguy hiểm?",
+      "dapAn": [
+       "Nó đọc nhầm những chữ có dấu",
+       "Thêm một ký tự có thể tốn thời gian gấp đôi",
+       "Kẻ xấu có thể chèn lệnh của mình vào rồi chạy trên máy chủ"
+      ],
+      "dung": 1,
+      "vi": "Chữ dài chừng 30 ký tự mà gần khớp là đủ treo vòng lặp, từ vài giây tới hơn một phút tuỳ máy."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "One calculation takes 2.9 seconds, and for 2.9 seconds nobody gets an answer, not even the health check. A message of about 30 characters can do the same.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Listening to the heartbeat",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Blocked",
+         "mau": [
+          {
+           "v": "",
+           "t": "→ finished after "
+          },
+          {
+           "v": "gv",
+           "t": "2871 ms"
+          },
+          {
+           "v": "",
+           "t": "\n→ heartbeat was LATE by up to: "
+          },
+          {
+           "v": "xa",
+           "t": "2873 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "2871 ms",
+           "nghia": "A loop that only computes."
+          },
+          {
+           "v": "xa",
+           "t": "2873 ms",
+           "nghia": "A timer that should tick every 100 ms is late by just as much. So is every user's request."
+          }
+         ]
+        },
+        {
+         "ten": "Four workers",
+         "mau": [
+          {
+           "v": "",
+           "t": "  task 4 done after 61 ms\n  task 2 done after "
+          },
+          {
+           "v": "ok",
+           "t": "63 ms"
+          },
+          {
+           "v": "",
+           "t": "\n  task 5 done after "
+          },
+          {
+           "v": "xa",
+           "t": "100 ms"
+          },
+          {
+           "v": "",
+           "t": "\n  task 6 done after 113 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "63 ms",
+           "nghia": "The last job of the first batch. The libuv pool has 4 threads by default."
+          },
+          {
+           "v": "xa",
+           "t": "100 ms",
+           "nghia": "The fifth had to wait for a free thread. The loop is not blocked, and jobs still queue."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Measure your own server",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "const h = monitorEventLoopDelay({ resolution: 20 });\nh.enable();",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "Built into Node, in `node:perf_hooks`. Its figure includes the 20 ms sampling interval, so subtract that before comparing."
+      },
+      {
+       "kieu": "truong",
+       "muc": [
+        {
+         "v": "ok",
+         "t": "under 10 ms",
+         "nghia": "Healthy."
+        },
+        {
+         "v": "gv",
+         "t": "50–100 ms",
+         "nghia": "Something heavy is on the main thread. Go and look."
+        },
+        {
+         "v": "xa",
+         "t": "over 500 ms",
+         "nghia": "Users already feel it."
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Which line makes the whole server stand still when somebody calls it?",
+      "dapAn": [
+       "`readFileSync`",
+       "`await db.query(sql)`",
+       "`await fetch(url)`"
+      ],
+      "dung": 0,
+      "vi": "A name ending in `Sync` keeps the thread until it is done. That is fine in a script."
+     },
+     {
+      "hoi": "The machine has 4 cores. What does raising `UV_THREADPOOL_SIZE` to 64 do for password hashing?",
+      "dapAn": [
+       "Much faster, since 64 hashes can now run at the same moment",
+       "Node refuses to start",
+       "Barely faster, there are still only 4 cores"
+      ],
+      "dung": 2,
+      "vi": "More threads help when threads sit and wait, for a disk say. Hashing computes all the time."
+     },
+     {
+      "hoi": "The pattern `/^(a+)+$/` runs on text from users. Why is that dangerous?",
+      "dapAn": [
+       "It misreads letters with accents",
+       "Each extra character can double the running time",
+       "An attacker can slip in a command of their own and run it on the server"
+      ],
+      "dung": 1,
+      "vi": "About 30 characters that almost match are enough to hold the loop, from seconds to over a minute depending on the machine."
+     }
+    ]
+   }
+  },
+  "nodejs-5-3-middleware": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Gọi `/hang` thì chờ mãi. Không lỗi, không sập, các trang khác vẫn chạy tốt. Một hàm ở giữa đường đã quên nói \"đi tiếp\".",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Thứ tự trong tệp là thứ tự chạy",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "/api/notes",
+         "mau": [
+          {
+           "v": "",
+           "t": "1. logger toàn cục\n2. chỉ chạy với /api/*\n3. middleware riêng của route\n"
+          },
+          {
+           "v": "ok",
+           "t": "4. handler cuối"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "4. handler cuối",
+           "nghia": "Trả lời xong thì dừng. Bước X nằm dưới nên không bao giờ tới lượt."
+          }
+         ]
+        },
+        {
+         "ten": "/notes/new",
+         "mau": [
+          {
+           "v": "",
+           "t": "1. logger toàn cục\n"
+          },
+          {
+           "v": "ca",
+           "t": "X. sau các route"
+          },
+          {
+           "v": "",
+           "t": "\n{\"handler\":\"new\"}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "X. sau các route",
+           "nghia": "Lần này X chạy, vì nó nằm trên route này trong tệp. Bước 2 thì không, vì địa chỉ không bắt đầu bằng /api."
+          }
+         ]
+        },
+        {
+         "ten": "/hang",
+         "mau": [
+          {
+           "v": "",
+           "t": "server: middleware chạy, nhưng không bao giờ gọi next()\ncurl "
+          },
+          {
+           "v": "xa",
+           "t": "exit=28"
+          },
+          {
+           "v": "",
+           "t": "   ← Operation timed out"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "exit=28",
+           "nghia": "Người gọi bỏ cuộc sau 3 giây. Máy chủ thì không thấy có gì sai."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Người gác cổng",
+     "gioiThieu": "Một middleware đứng trước đúng một route, và gửi thẳng câu trả lời khi không cho qua.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "c",
+         "ten": "Client",
+         "phu": "curl"
+        },
+        {
+         "id": "g",
+         "ten": "Admin?",
+         "phu": "kiểm header"
+        },
+        {
+         "id": "h",
+         "ten": "Handler",
+         "phu": "làm việc",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "c",
+         "den": "g",
+         "nhan": "không header",
+         "dong": "app.get('/admin/stats', requireAdmin, (req, res) => res.json({ users: 128 }));"
+        },
+        {
+         "tu": "g",
+         "den": "c",
+         "nhan": "403",
+         "ketQua": "hong",
+         "dong": "không header    → {\"error\":\"Forbidden\"}   [403]"
+        },
+        {
+         "tu": "c",
+         "den": "g",
+         "nhan": "admin",
+         "dong": "if (req.headers['x-role'] !== 'admin') return res.status(403).json({ error: 'Forbidden' });"
+        },
+        {
+         "tu": "g",
+         "den": "h",
+         "nhan": "next()",
+         "ketQua": "duoc",
+         "dong": "next();"
+        },
+        {
+         "tu": "h",
+         "den": "c",
+         "nhan": "200",
+         "ketQua": "duoc",
+         "dong": "x-role: admin   → {\"users\":128}           [200]"
+        }
+       ],
+       "trong": "Bấm Chạy để gửi hai yêu cầu.",
+       "ketLuan": "Header này ai cũng gửi được, nên đây chỉ là hình mẫu. Kiểm tra thật thì phải dựa vào token hoặc phiên đăng nhập."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`req.body` là `undefined`, dù client gửi JSON có đủ `Content-Type`. Nguyên nhân hay gặp nhất?",
+      "dapAn": [
+       "Route được khai báo phía trên `express.json()`",
+       "Handler không phải hàm `async`",
+       "Client gửi JSON quá lớn, vượt giới hạn 100kb của bộ đọc"
+      ],
+      "dung": 0,
+      "vi": "Vượt giới hạn hay sai cú pháp thì bị trả lỗi ngay, handler không được chạy."
+     },
+     {
+      "hoi": "Muốn ghi log cả thời gian xử lý. Đo lúc nào?",
+      "dapAn": [
+       "Ngay sau dòng gọi `next()`",
+       "Ngay trước dòng gọi `next()`",
+       "Khi response báo sự kiện `finish`"
+      ],
+      "dung": 2,
+      "vi": "`next()` không đợi handler bất đồng bộ. Đo ngay sau nó thì gần như lúc nào cũng ra 0."
+     },
+     {
+      "hoi": "Người gác trả 403 nhưng quên chữ `return`, rồi chạy xuống `next()`. Hậu quả?",
+      "dapAn": [
+       "Không sao cả, vì câu trả lời đã được gửi đi trước đó rồi",
+       "Handler vẫn chạy cho một yêu cầu đã bị từ chối",
+       "Yêu cầu treo cho tới khi hết giờ"
+      ],
+      "dung": 1,
+      "vi": "Client thấy 403, nhưng việc bên trong handler, chẳng hạn xoá dữ liệu, thì đã làm."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You call `/hang` and wait forever. No error, no crash, and every other page is fine. One function along the way forgot to say \"carry on\".",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "The order in the file is the order it runs",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "/api/notes",
+         "mau": [
+          {
+           "v": "",
+           "t": "1. global logger\n2. only for /api/*\n3. route-level middleware\n"
+          },
+          {
+           "v": "ok",
+           "t": "4. final handler"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "4. final handler",
+           "nghia": "It answers, so the chain stops here. Step X sits below and never gets a turn."
+          }
+         ]
+        },
+        {
+         "ten": "/notes/new",
+         "mau": [
+          {
+           "v": "",
+           "t": "1. global logger\n"
+          },
+          {
+           "v": "ca",
+           "t": "X. after the routes"
+          },
+          {
+           "v": "",
+           "t": "\n{\"handler\":\"new\"}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "X. after the routes",
+           "nghia": "This time X runs, since it sits above this route in the file. Step 2 does not, because the address is not under /api."
+          }
+         ]
+        },
+        {
+         "ten": "/hang",
+         "mau": [
+          {
+           "v": "",
+           "t": "server: middleware ran, but never calls next()\ncurl "
+          },
+          {
+           "v": "xa",
+           "t": "exit=28"
+          },
+          {
+           "v": "",
+           "t": "   ← Operation timed out"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "exit=28",
+           "nghia": "The caller gave up after 3 seconds. The server noticed nothing wrong."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "The gatekeeper",
+     "gioiThieu": "A middleware in front of a single route. When it says no, it answers right there.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "c",
+         "ten": "Client",
+         "phu": "curl"
+        },
+        {
+         "id": "g",
+         "ten": "Admin?",
+         "phu": "checks header"
+        },
+        {
+         "id": "h",
+         "ten": "Handler",
+         "phu": "the work",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "c",
+         "den": "g",
+         "nhan": "no header",
+         "dong": "app.get('/admin/stats', requireAdmin, (req, res) => res.json({ users: 128 }));"
+        },
+        {
+         "tu": "g",
+         "den": "c",
+         "nhan": "403",
+         "ketQua": "hong",
+         "dong": "no header      → {\"error\":\"Forbidden\"}   [403]"
+        },
+        {
+         "tu": "c",
+         "den": "g",
+         "nhan": "admin",
+         "dong": "if (req.headers['x-role'] !== 'admin') return res.status(403).json({ error: 'Forbidden' });"
+        },
+        {
+         "tu": "g",
+         "den": "h",
+         "nhan": "next()",
+         "ketQua": "duoc",
+         "dong": "next();"
+        },
+        {
+         "tu": "h",
+         "den": "c",
+         "nhan": "200",
+         "ketQua": "duoc",
+         "dong": "x-role: admin  → {\"users\":128}           [200]"
+        }
+       ],
+       "trong": "Press Run to send two requests.",
+       "ketLuan": "Anyone can send this header, so treat it as a pattern only. A real check needs a token or a session."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`req.body` is `undefined`, although the client sends JSON with the right `Content-Type`. The usual cause?",
+      "dapAn": [
+       "The route is declared above `express.json()`",
+       "The handler is not an `async` function",
+       "The client's JSON is over the parser's 100kb limit"
+      ],
+      "dung": 0,
+      "vi": "Too large or badly formed, and the caller gets an error before your handler ever runs."
+     },
+     {
+      "hoi": "You want your log to include how long each request took. When do you stop the clock?",
+      "dapAn": [
+       "On the line right after `next()`",
+       "On the line just before `next()`",
+       "When the response emits `finish`"
+      ],
+      "dung": 2,
+      "vi": "`next()` does not wait for an async handler. Stop there and you nearly always read 0."
+     },
+     {
+      "hoi": "The gatekeeper sends a 403 but forgets `return`, and runs on into `next()`. What happens?",
+      "dapAn": [
+       "Nothing at all, because the answer has already been sent to the client",
+       "The handler still runs for a request that was refused",
+       "The request hangs until it times out"
+      ],
+      "dung": 1,
+      "vi": "The client sees a 403, yet whatever the handler does, deleting data for instance, has been done."
+     }
+    ]
+   }
   }
  }
 }

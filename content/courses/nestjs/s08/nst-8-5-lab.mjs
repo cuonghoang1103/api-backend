@@ -6,20 +6,20 @@
  * ⇒ bộ test đỏ sẵn ⇒ "8/8" giả — vì vậy script kiểm mã gốc phải xanh trước.
  * Sự cố: CrowdStrike Channel File 291, 19/07/2024 — RCA 06/08/2024 (Content Validator có lỗi logic nên cho qua mẫu thiếu trường thứ 21).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'testing', bai: 'tst-8-2-mutation', title: 'Testing 8.2 — Mutation testing', sub: 'Lý thuyết và Stryker: đo chất lượng test bằng lỗi cài sẵn — lab này làm tay với 8 lỗi.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-8-1-do-phu', title: 'Testing 8.1 — Độ phủ', sub: 'Độ phủ dòng, nhánh, và vì sao 100% vẫn chưa chứng minh gì.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-7-6-lab', title: 'NestJS 7.6 — Lab ma trận quyền', sub: 'Lab trước cũng "thử phá" — ở đây phá có hệ thống, 8 lần.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-8-2-mutation', title: 'Testing 8.2 — Mutation testing', sub: 'The theory and Stryker: measuring test quality with planted bugs; this lab does it by hand with 8 bugs.|||Lý thuyết và Stryker: đo chất lượng test bằng lỗi cài sẵn — lab này làm tay với 8 lỗi.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-8-1-do-phu', title: 'Testing 8.1 — Coverage: what it measures and what it cannot|||Testing 8.1 — Độ phủ', sub: 'Line and branch coverage, and why 100% still proves nothing.|||Độ phủ dòng, nhánh, và vì sao 100% vẫn chưa chứng minh gì.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-7-6-lab', title: 'NestJS 7.6 — Lab: Students, lecturers, admins — who may do what|||NestJS 7.6 — Lab ma trận quyền', sub: 'The previous lab also "tried to break it"; here we break it systematically, 8 times.|||Lab trước cũng "thử phá" — ở đây phá có hệ thống, 8 lần.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('🕵️', 'CrowdStrike — Channel File 291 Incident Root Cause Analysis (06/08/2024)', 'Mẫu nội dung có 21 trường nhưng mã gọi chỉ cấp 20; Content Validator có lỗi nên cho qua; đọc ngoài mảng ⇒ máy Windows sập.', 'https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf'),
+  nguon('🕵️', 'CrowdStrike — Channel File 291 Incident Root Cause Analysis (06/08/2024)', 'The content template had 21 fields but the calling code supplied only 20; a bug in the Content Validator let it through; an out-of-bounds read ⇒ Windows machines crashed.|||Mẫu nội dung có 21 trường nhưng mã gọi chỉ cấp 20; Content Validator có lỗi nên cho qua; đọc ngoài mảng ⇒ máy Windows sập.', 'https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf'),
   nguon('🕵️', 'CrowdStrike — Preliminary Post Incident Review (24/07/2024)', '"Due to a bug in the Content Validator, one of the two Template Instances passed validation despite containing problematic content data."', 'https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/'),
-  nguon('🕵️', 'TechTarget — CrowdStrike: Content validation bug led to global outage', 'Tóm tắt báo cáo sơ bộ và các thay đổi quy trình kiểm thử sau sự cố.', 'https://www.techtarget.com/cybersecurity/news/366596579/CrowdStrike-Content-validation-bug-led-to-global-outage'),
+  nguon('🕵️', 'TechTarget — CrowdStrike: Content validation bug led to global outage', 'Summary of the preliminary report and the testing changes made after the incident.|||Tóm tắt báo cáo sơ bộ và các thay đổi quy trình kiểm thử sau sự cố.', 'https://www.techtarget.com/cybersecurity/news/366596579/CrowdStrike-Content-validation-bug-led-to-global-outage'),
 ].join('\n');
 const MA_DB = "#!/usr/bin/env python3\n# dot-bien.py — cài từng lỗi (đột biến) vào mã moc8, chạy cả bộ test, gỡ lỗi; in đột biến nào bị test BẮT (đỏ) hay SỐNG SÓT (xanh)\nimport subprocess, sys, pathlib, os\nos.environ.setdefault('DATABASE_URL_TEST', 'postgresql://nst:nst@127.0.0.1:41601/moc8_test')\nGOC = pathlib.Path(os.path.abspath('.'))\nDB = [\n  ('M1', 'src/bookings/bookings.service.ts', 's <= this.clock.now()', 's < this.clock.now()', 'cho đặt lịch bắt đầu ĐÚNG lúc này'),\n  ('M2', 'src/bookings/bookings.service.ts', 'b.attendees > room.capacity', 'b.attendees >= room.capacity', 'đủ 30/30 chỗ cũng bị từ chối'),\n  ('M3', 'src/bookings/bookings.service.ts', \"notIn: ['CANCELLED', 'REJECTED']\", \"notIn: ['CANCELLED']\", 'lịch bị từ chối vẫn hiện là \"bận\"'),\n  ('M4', 'src/bookings/bookings.service.ts', 'where: { id, version: b.version }', 'where: { id }', 'mất khoá lạc quan (hai người cùng duyệt)'),\n  ('M5', 'src/auth/perm.guard.ts', \"if (!perm) throw new ForbiddenException('Route chưa khai quyền', { errorCode: 'ROUTE_NOT_DECLARED' });\", 'if (!perm) return true;', 'route quên khai quyền thì MỞ'),\n  ('M6', 'src/auth/booking.policy.ts', \"can(['approve', 'reject'], 'Booking', { managerId: u.id, status: 'PENDING' });\", \"can(['approve', 'reject'], 'Booking', { managerId: u.id });\", 'duyệt lại lịch đã duyệt/đã từ chối'),\n  ('M7', 'src/common/problem.filter.ts', 'status >= 500 ?', 'status > 500 ?', 'lỗi 500 lộ thông điệp gốc'),\n  ('M8', 'src/auth/auth.service.ts', \"findUnique({ where: { email: d.email.toLowerCase() } })\", \"findUnique({ where: { email: d.email } })\", 'đăng nhập phân biệt hoa/thường email'),\n]\nchon = sys.argv[1:]\nchay = lambda: subprocess.run(['npx', 'vitest', 'run', '--reporter=dot'], cwd=GOC, capture_output=True, text=True, env={**os.environ, 'NO_COLOR': '1'}, timeout=300)\ngoc = chay()   # bộ test PHẢI xanh trên mã gốc — đỏ sẵn thì mọi đột biến đều \"bị bắt\" giả\nif goc.returncode != 0: sys.exit('Bộ test đang ĐỎ trên mã gốc — sửa test trước:\\n' + goc.stdout[-1500:])\nprint('mã gốc:', [l.strip() for l in goc.stdout.splitlines() if l.strip().startswith('Tests')][-1])\nkq = []\nfor ma, tep, cu, moi, mota in DB:\n    if chon and ma not in chon: continue\n    p = GOC / tep; s = p.read_text()\n    assert s.count(cu) == 1, f'{ma}: không thấy đúng 1 chỗ \"{cu}\" trong {tep}'\n    p.write_text(s.replace(cu, moi))\n    try:\n        r = chay()\n    finally:\n        p.write_text(s)\n    do = r.returncode != 0\n    dong = [l for l in r.stdout.splitlines() if l.strip().startswith('Tests')]\n    kq.append(do)\n    print(f'{ma} {\"BẮT ✔\" if do else \"SỐNG ✘\"}  {mota:42s} {dong[-1].strip() if dong else \"\"}', flush=True)\nprint(f'— bắt {sum(kq)}/{len(kq)} đột biến')";
 const OUT_TRUOC = "$ python3 dot-bien.py      # bộ test của mốc 7: 31 test\nmã gốc: Tests  31 passed (31)\nM1 SỐNG ✘  cho đặt lịch bắt đầu ĐÚNG lúc này          Tests  31 passed (31)\nM2 SỐNG ✘  đủ 30/30 chỗ cũng bị từ chối               Tests  31 passed (31)\nM3 SỐNG ✘  lịch bị từ chối vẫn hiện là \"bận\"          Tests  31 passed (31)\nM4 SỐNG ✘  mất khoá lạc quan (hai người cùng duyệt)   Tests  31 passed (31)\nM5 SỐNG ✘  route quên khai quyền thì MỞ               Tests  31 passed (31)\nM6 SỐNG ✘  duyệt lại lịch đã duyệt/đã từ chối         Tests  31 passed (31)\nM7 SỐNG ✘  lỗi 500 lộ thông điệp gốc                  Tests  31 passed (31)\nM8 SỐNG ✘  đăng nhập phân biệt hoa/thường email       Tests  31 passed (31)\n— bắt 0/8 đột biến";
@@ -123,8 +123,8 @@ export default {
 <li>Pick the cheapest level that can see the bug: unit for rules and pure policies, e2e for what only the DB decides.</li>
 <li>Check the checker: the suite must be green on correct code before any red means something (CrowdStrike 2024).</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -214,8 +214,8 @@ ${NGUON}
 <li>Chọn mức rẻ nhất nhìn thấy được lỗi: đơn vị cho luật và policy thuần, e2e cho thứ chỉ DB quyết định.</li>
 <li>Kiểm cả bộ kiểm: bộ test phải xanh trên mã đúng thì màu đỏ mới có nghĩa (CrowdStrike 2024).</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

@@ -118,8 +118,11 @@ test('chú giải theo ngôn ngữ của khối bao quanh', async () => {
 test('không có mã thì trả nguyên chuỗi; bài thứ hai lấy từ bộ đệm', async () => {
   assert.equal(await toMauBai('<p>chữ</p>'), '<p>chữ</p>');
   assert.equal(await toMauBai(null), null);
-  const a = await toMauBai(BAI); const t = performance.now(); const b = await toMauBai(BAI);
-  assert.equal(a, b); assert.ok(performance.now() - t < 5);
+  const a = await toMauBai(BAI);
+  // Lấy lần NHANH NHẤT trong 20 lần: máy đang tải nặng thì một lần đo lẻ vượt 5 ms dù bộ đệm vẫn chạy (TAIMAY2312).
+  let nhanh = Infinity;
+  for (let i = 0; i < 20; i += 1) { const t = performance.now(); assert.equal(await toMauBai(BAI), a); nhanh = Math.min(nhanh, performance.now() - t); }
+  assert.ok(nhanh < 5, `bộ đệm nhanh nhất ${nhanh.toFixed(1)} ms`);
 });
 
 test('dấu nhắc của từng vỏ lệnh; dòng kết quả trông giống dấu nhắc thì không', () => {

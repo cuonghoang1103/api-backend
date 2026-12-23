@@ -124,16 +124,16 @@ export default {
 <p>Đọc lướt bộ slide một lần trước khi cả nhóm ngồi lại với nhau, rồi để mở hai slide "bảng lỗi thật" (30–31) trong lúc làm: lệnh nào in ra chữ đỏ, tra mấy chữ đầu ở đó. Mọi lệnh và mọi thông báo lỗi trên slide là đúng nguyên văn Git in ra. Hai slide cuối là bảng tra nhanh và một buổi thực hành 60 phút cả nhóm làm cùng nhau.</p>
 </div>
 ${gallery(D, [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Chuyện thật 16–17/10: bảy cái bẫy'], [4, 'Git Bash, CMD, PowerShell hay Terminal'],
-  [5, 'Sáu màn hình đáng dừng lại trong trình cài Git for Windows'], [6, 'Mở terminal đúng thư mục'], [7, 'Email commit lấy từ GitHub'],
-  [8, 'Lỗi key does not contain a section'], [9, 'Cấu hình một lần cho mỗi máy'], [10, 'Đăng nhập GitHub qua HTTPS'],
-  [11, 'Cửa sổ Git Credential Manager'], [12, 'gh trên Windows và winpty'], [13, 'Push bị 403 vì nhớ tài khoản khác'],
-  [14, 'Trưởng nhóm tạo repo — hai cách'], [15, 'README + git init = hai lịch sử'], [16, '.gitignore NetBeans/Maven và db.properties'],
-  [17, 'Git không lưu thư mục rỗng'], [18, 'master hay main'], [19, 'Mời thành viên'], [20, 'Quyền của collaborator'],
-  [21, 'Clone, đừng tải ZIP'], [22, 'Sau khi clone'], [23, 'Một lần hay mỗi ngày'], [24, 'Sổ chung, tờ nháp, thư viện'],
-  [25, 'Vòng lặp của một thẻ việc'], [26, 'origin, -u, upstream'], [27, 'Lấy code của bạn vào nhánh mình'],
-  [28, 'Pull rồi mà NetBeans vẫn cũ'], [29, 'Xung đột đầu tiên'], [30, 'Bảng lỗi thật (1/2)'], [31, 'Bảng lỗi thật (2/2)'],
-  [32, 'Nối GitHub với CT Work'], [33, 'Mã thẻ trong tên nhánh, commit, PR'], [34, 'Bảng tra nhanh'], [35, 'Thực hành cả nhóm'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['A true story from 16–17/10: seven traps', 'Chuyện thật 16–17/10: bảy cái bẫy']], [4, ['Three terminals on Windows: choose Git Bash', 'Git Bash, CMD, PowerShell hay Terminal']],
+  [5, ['Six screens worth stopping at in the Git for Windows installer', 'Sáu màn hình đáng dừng lại trong trình cài Git for Windows']], [6, ['Open the terminal in the right folder', 'Mở terminal đúng thư mục']], [7, ['Take your commit email from GitHub', 'Email commit lấy từ GitHub']],
+  [8, ['The error key does not contain a section', 'Lỗi key does not contain a section']], [9, ['Configure once per machine', 'Cấu hình một lần cho mỗi máy']], [10, ['Signing in to GitHub over HTTPS', 'Đăng nhập GitHub qua HTTPS']],
+  [11, ['The Git Credential Manager window', 'Cửa sổ Git Credential Manager']], [12, ['gh on Windows, and winpty', 'gh trên Windows và winpty']], [13, ['Push gives 403 because another account is remembered', 'Push bị 403 vì nhớ tài khoản khác']],
+  [14, ['The team leader creates the repo: two ways', 'Trưởng nhóm tạo repo — hai cách']], [15, ['README + git init = two histories', 'README + git init = hai lịch sử']], [16, ['.gitignore for NetBeans/Maven, and db.properties', '.gitignore NetBeans/Maven và db.properties']],
+  [17, ['Git does not store empty folders', 'Git không lưu thư mục rỗng']], [18, ['master or main', 'master hay main']], [19, ['Inviting members', 'Mời thành viên']], [20, ['A collaborator\'s rights', 'Quyền của collaborator']],
+  [21, ['Clone, do not download the ZIP', 'Clone, đừng tải ZIP']], [22, ['After cloning', 'Sau khi clone']], [23, ['Once, or every day', 'Một lần hay mỗi ngày']], [24, ['The shared notebook, the draft sheet, the library', 'Sổ chung, tờ nháp, thư viện']],
+  [25, ['The loop for one issue', 'Vòng lặp của một thẻ việc']], [26, ['origin, -u, upstream', 'origin, -u, upstream']], [27, ['Bringing teammates\' code into your branch', 'Lấy code của bạn vào nhánh mình']],
+  [28, ['You pulled and NetBeans still shows old code', 'Pull rồi mà NetBeans vẫn cũ']], [29, ['The first conflict', 'Xung đột đầu tiên']], [30, ['Real error table (1/2)', 'Bảng lỗi thật (1/2)']], [31, ['Real error table (2/2)', 'Bảng lỗi thật (2/2)']],
+  [32, ['Connecting GitHub to CT Work', 'Nối GitHub với CT Work']], [33, ['Issue keys in branch names, commits, PRs', 'Mã thẻ trong tên nhánh, commit, PR']], [34, ['Quick reference', 'Bảng tra nhanh']], [35, ['Team practice', 'Thực hành cả nhóm']],
 ])}
 `,
     },
@@ -150,13 +150,13 @@ ${gallery(D, [
 <span class="eyebrow">Quick start · Lesson KĐ.1</span>
 <h2>Before Git can help the team, every laptop must answer "git --version"</h2>
 <p class="lead">Half of what went wrong on the PRJ301 team's first evening had nothing to do with Git itself: a command typed into the wrong window, a terminal opened in <code>C:\\Users\\Lenovo</code> instead of the project, a program that was never installed. This lesson removes that half. By the end, each of you — on Windows or Mac — has Git installed, knows which window to type into, and can always answer the question "where am I standing right now?".</p>
-${slide(D, 3, 'Chuyện thật 16–17/10: bảy cái bẫy của một buổi tối')}
+${slide(D, 3, 'A true story from 16–17/10: seven traps in one evening')}
 
 <h3>What you are installing (and what you are not)</h3>
 <p><strong>Git</strong> is a program on your laptop. It keeps the history of a folder and can send that history to, and fetch it from, another copy. <strong>GitHub</strong> is a website that stores one shared copy for the team. You install Git; you only create an account on GitHub. A third thing, the <strong>GitHub CLI</strong> (<code>gh</code>), is an optional extra program — it is <em>not</em> part of Git, which is exactly why Khoa's <code>gh auth login</code> failed in KĐ.3. Mục 0 lesson 0.3 covers installation briefly; here we go through the screens that matter for a team.</p>
 
 <h3>Windows: Git for Windows, six screens worth reading</h3>
-${slide(D, 5, 'Sáu màn hình đáng dừng lại trong trình cài Git for Windows')}
+${slide(D, 5, 'Six screens worth stopping at in the Git for Windows installer')}
 <p>Download the installer from <code>git-scm.com/install/windows</code> (as of 10/2026 it offers Git for Windows 2.56.0(2), x64 and ARM64, plus a "portable" edition). The installer asks about fifteen questions. Pressing <strong>Next</strong> everywhere is almost fine; these six are where a team gets hurt:</p>
 <table>
 <thead><tr><th>Screen</th><th>Choose</th><th>Why it matters for the team</th></tr></thead>
@@ -185,7 +185,7 @@ brew install git</code></pre>
 <p>That is the Mac (Homebrew) answer on Cường's machine. On Windows the number ends with <code>.windows.N</code>, for example <code>git version 2.56.0.windows.2</code>; Apple's own build adds <code>(Apple Git-…)</code>. Any version from 2.30 up is fine. If you see <code>'git' is not recognized as an internal or external command, operable program or batch file.</code> (CMD) or <code>bash: git: command not found</code>, either Git is not installed or the window was opened <em>before</em> the installation finished — close it and open a new one.</p>
 
 <h3>Which window do I type into?</h3>
-${slide(D, 4, 'Git Bash, CMD, PowerShell hay Terminal')}
+${slide(D, 4, 'Three terminals on Windows: choose Git Bash')}
 <p>A Windows laptop has three command windows, and they do not speak the same language. <strong>Git Bash</strong> (installed with Git) understands the same commands as the Mac Terminal, so every command in this course runs in it word for word. <strong>CMD</strong> does not know <code>ls</code>, <code>pwd</code>, <code>~</code> or paths like <code>/c/Code</code>. <strong>PowerShell</strong> knows most of them as aliases but differs in details. Rule for the team: <strong>Windows → Git Bash, Mac → Terminal</strong>. The one exception is <code>gh auth login</code>, whose arrow-key menus can freeze in Git Bash (KĐ.3).</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Git Bash path</span><span class="v"><code>/c/Code/prj301-nhom</code> — drive letter becomes a folder, slashes go forward.</span></div>
@@ -194,7 +194,7 @@ ${slide(D, 4, 'Git Bash, CMD, PowerShell hay Terminal')}
 </div>
 
 <h3>Five commands to always know where you are</h3>
-${slide(D, 6, 'Mở terminal đúng thư mục')}
+${slide(D, 6, 'Open the terminal in the right folder')}
 <pre><code class="language-bash">pwd                  <span class="tok-comment"># print working directory — where am I?</span>
 ls                   <span class="tok-comment"># what is here? (CMD: dir)   ls -a also shows hidden .git</span>
 cd /c/Code           <span class="tok-comment"># go into a folder (Mac: cd ~/Code)</span>
@@ -347,7 +347,7 @@ ${LT('git-0-3-cai-dat-cau-hinh', '↩️', 'Bài 0.3 — Cài đặt và cấu h
 </div>
 
 <h3>Why "key does not contain a section"</h3>
-${slide(D, 8, 'Lỗi key does not contain a section')}
+${slide(D, 8, 'The error key does not contain a section')}
 <p><code>git config</code> always takes a <em>key</em> and a <em>value</em>. A key has two parts joined by a dot: <code>section.name</code>, such as <code>user.name</code> or <code>core.autocrlf</code>. Long gave only one word, so Git read <code>longbh2006</code> as a key and could not find the dot. The variant with a space instead of a dot fails the same way:</p>
 <pre><code class="language-bash">git config --global longbh2006
 git config --global user name <span class="tok-string">"Bui Hoang Long"</span></code></pre>
@@ -359,7 +359,7 @@ git config --global user.name          <span class="tok-comment"># no value = re
 <div class="out">Bui Hoang Long</div>
 
 <h3>Where the email comes from: GitHub → Settings → Emails</h3>
-${slide(D, 7, 'Email commit lấy từ GitHub Settings → Emails')}
+${slide(D, 7, 'Take your commit email from GitHub Settings → Emails')}
 <p>Do not invent an email and do not use your school one by habit. Open GitHub, click your avatar → <strong>Settings</strong> → <strong>Emails</strong>. You will see:</p>
 <ol>
 <li>Your primary email (the Gmail you signed up with).</li>
@@ -377,7 +377,7 @@ error: failed to push some refs to 'https://github.com/longbh2006/prj301-nhom.gi
 Fixing the config is not enough — the commit already has the old email in it. For your last commit, set the noreply email and rewrite just that commit with <code>--reset-author</code> (KĐ.9 shows it on real output).</div>
 
 <h3>The settings to make once per machine</h3>
-${slide(D, 9, 'Cấu hình một lần cho mỗi máy — Windows và Mac')}
+${slide(D, 9, 'Configure once per machine, Windows and Mac')}
 <p>These go into your <em>global</em> config file (<code>C:\\Users\\&lt;you&gt;\\.gitconfig</code> on Windows, <code>~/.gitconfig</code> on Mac), so they apply to every project on that laptop. You run them once; on a new laptop, once again.</p>
 <pre><code class="language-bash"><span class="tok-comment"># Both systems</span>
 git config --global user.name  <span class="tok-string">"Nguyen Dang Khoa"</span>
@@ -598,14 +598,14 @@ ${LT('git-14-4-windows-crlf', '↔️', 'Bài 14.4 — Làm nhóm với bạn d�
 <p class="lead">Khoa followed a tutorial that said "run <code>gh auth login</code>". On his Windows laptop Git Bash answered <code>bash: gh: command not found</code>; after installing it, the menu appeared and froze. When he finally pushed, GitHub said 403: Windows still remembered a different GitHub account from an old course. Three problems, one root: nobody had told him how logging in actually works. Here is the whole picture, for Windows and Mac. (SSH keys are the other way to log in; they are covered in lesson 5.2 — HTTPS is simpler for a first team project.)</p>
 
 <h3>Your GitHub password does not work in the terminal</h3>
-${slide(D, 10, 'Đăng nhập GitHub qua HTTPS — mật khẩu không còn dùng được')}
+${slide(D, 10, 'Signing in to GitHub over HTTPS: passwords no longer work')}
 <p>Since 13 August 2021 GitHub refuses account passwords for Git operations. If Git ever prints <code>Username for 'https://github.com':</code> and you type your password, the answer is:</p>
 <div class="out">remote: Invalid username or token. Password authentication is not supported for Git operations.
 fatal: Authentication failed for 'https://github.com/longbh2006/prj301-nhom.git/'</div>
 <p>Instead, a small helper program signs you in <strong>through the browser</strong>, receives a token from GitHub, and stores it in the operating system's safe: <strong>Windows Credential Manager</strong> or the <strong>macOS Keychain</strong>. Git asks the helper every time it talks to github.com. You sign in once per machine; after that, push and pull just work.</p>
 
 <h3>Windows: Git Credential Manager does it on your first push</h3>
-${slide(D, 11, 'Cửa sổ Git Credential Manager ở lần push đầu')}
+${slide(D, 11, 'The Git Credential Manager window on the first push')}
 <p>Git for Windows ships Git Credential Manager (GCM) and the installer turns it on (<code>credential.helper=manager</code> in the system config you saw in KĐ.2). So on Windows <strong>you do not need to run any login command</strong>. The first time you push (or clone a private repository), a window titled GitHub → <strong>Sign in</strong> appears:</p>
 <ol>
 <li>Click <strong>Sign in with your browser</strong>. (The other options — <em>Sign in with a code</em> and a <em>Token</em> tab — are for machines without a browser.)</li>
@@ -618,7 +618,7 @@ ${slide(D, 11, 'Cửa sổ Git Credential Manager ở lần push đầu')}
 git credential-manager github logout khoa-cu   <span class="tok-comment"># forget one of them</span></code></pre>
 
 <h3>gh on Windows: not included, and its menus can freeze in Git Bash</h3>
-${slide(D, 12, 'gh trên Windows: cài riêng, menu treo trong Git Bash, winpty')}
+${slide(D, 12, 'gh on Windows: a separate install, menus that hang in Git Bash, winpty')}
 <p><code>gh</code> (GitHub CLI) is useful — it can create repositories and pull requests from the terminal — but it is a <strong>separate program</strong>. Git for Windows does not include it, hence <code>bash: gh: command not found</code>. Install it with <code>winget install --id GitHub.cli</code> in PowerShell, or the <code>.msi</code> from <code>cli.github.com</code>, then <strong>close and reopen</strong> Git Bash.</p>
 <p>The second surprise: Git Bash runs in a terminal called <strong>MinTTY</strong>, and the gh manual itself says MinTTY has known issues with gh's prompts. <code>gh auth login</code> prints <code>? Where do you use GitHub?</code> and then ignores the arrow keys and Enter. Three ways out, from the gh manual:</p>
 <pre><code class="language-bash">winpty gh auth login        <span class="tok-comment"># 1. wrap it (may show small display glitches)</span>
@@ -653,7 +653,7 @@ Press Enter to open https://github.com/login/device in your browser...
 <p>Not logged in yet, it prints <code>You are not logged into any GitHub hosts. To log in, run: gh auth login</code> (real output from a fresh profile).</p>
 
 <h3>403: the machine remembers someone else</h3>
-${slide(D, 13, 'Push bị 403 — xoá mục github.com trong Credential Manager / Keychain')}
+${slide(D, 13, 'Push gives 403: delete the github.com entry in Credential Manager / Keychain')}
 <p>Khoa's push failed like this (the message names the account Git actually used):</p>
 <div class="out">remote: Permission to longbh2006/prj301-nhom.git denied to khoa-cu.
 fatal: unable to access 'https://github.com/longbh2006/prj301-nhom.git/': The requested URL returned error: 403</div>
@@ -808,7 +808,7 @@ ${LX('https://github.com/git-ecosystem/git-credential-manager', '🗝️', 'Git 
 <p class="lead">Only the team leader does this lesson; everyone else watches, because the choices made here — private or public, README or not, what goes into <code>.gitignore</code> — are inherited by every clone for the rest of the term. Long already had a NetBeans project on his laptop. This lesson follows exactly what he ran, on real output, and the two mistakes that cost the team half an hour: a folder that never reached GitHub, and a branch called <code>master</code>.</p>
 
 <h3>Two ways — pick one</h3>
-${slide(D, 14, 'Trưởng nhóm tạo repo — hai cách, chọn một')}
+${slide(D, 14, 'The team leader creates the repo: two ways, choose one')}
 <p><strong>Way 1 — on github.com.</strong> Click <strong>+</strong> (top right) → <strong>New repository</strong>. Owner: your account. Repository name: <code>prj301-nhom</code>. Visibility: <strong>Private</strong> (graded coursework should not be public unless the lecturer says so). Then the one question that matters: <strong>Add README</strong>.</p>
 <ul>
 <li><strong>README on</strong> → the repository is created with one commit ("Initial commit"). Correct next step: <em>clone</em> it (KĐ.6), copy your project files into the clone, commit, push. Right when the code does not exist yet.</li>
@@ -826,7 +826,7 @@ git push -u origin main</code></pre>
 <p>The last three lines are literally what GitHub's Quick setup page shows for an empty repository. With gh installed and logged in (KĐ.3), one command replaces "create on the web + remote add + push": <code>gh repo create prj301-nhom --private --source . --push</code> (from <code>gh repo create --help</code>: <code>--source</code> = an existing local repository, <code>--push</code> = push its commits).</p>
 
 <h3>The mixed path that breaks: README on the web and git init at home</h3>
-${slide(D, 15, 'Tích README rồi lại git init ở máy = hai lịch sử không chung gốc')}
+${slide(D, 15, 'Tick README, then git init locally = two histories with no common root')}
 <p>If you tick README on the web <em>and</em> run <code>git init</code> + commit on your laptop, you now have two histories with no common ancestor. The push is refused, and a plain pull refuses too (real output, git 2.51.1):</p>
 <pre><code class="language-bash">git push -u origin main</code></pre>
 <div class="out">To https://github.com/longbh2006/prj301-readme.git
@@ -853,7 +853,7 @@ branch 'main' set up to track 'origin/main'.</div>
 <p>(Without <code>pull.rebase false</code> from KĐ.2 the pull would first stop with <code>fatal: Need to specify how to reconcile divergent branches.</code> — that is why <code>--no-rebase</code> is written out here.) Use <code>--allow-unrelated-histories</code> only for this first-day situation; seeing it later means something else is wrong.</p>
 
 <h3>.gitignore for a NetBeans + Maven web project — before the first add</h3>
-${slide(D, 16, '.gitignore cho NetBeans + Maven và db.properties')}
+${slide(D, 16, '.gitignore for NetBeans + Maven, and db.properties')}
 <p>Right after <code>git init</code>, <code>git status</code> on Long's project showed four things to add, two of which must never be committed:</p>
 <div class="out">On branch main
 
@@ -896,7 +896,7 @@ A  src/main/webapp/index.jsp
 <p>No <code>target/</code>, no <code>nbproject/private/</code>, no <code>db.properties</code> — and <code>check-ignore</code> names the exact line that protects the password file.</p>
 
 <h3>Empty folders do not exist for Git</h3>
-${slide(D, 17, 'Package mới không hiện — Git không lưu thư mục rỗng')}
+${slide(D, 17, 'A new package does not show up: Git does not store empty folders')}
 <p>Look again at the list above: Long had created packages <code>dao</code> and <code>model</code> in NetBeans, yet neither appears. A Java package with no class yet is an <em>empty folder</em>, and Git stores files, not folders. Khoa and Tú cloned and asked "where are the packages?". Real output:</p>
 <pre><code class="language-bash">ls src/main/java/com/nhom/
 git ls-files</code></pre>
@@ -1131,7 +1131,7 @@ ${LT('git-16-1-khoi-tao-repo-nhom', '🏗️', 'Bài 16.1 — Ngày 0 của mộ
 <p>Ask each member for their GitHub <strong>username</strong> — the name in their profile URL, <code>github.com/khoa-nd</code> — not their Gmail, not their student ID. Also check each one is logged into the right account (KĐ.3); inviting <code>khoa-cu</code> when Khoa now uses <code>khoa-nd</code> is how the 403 story started. Do not forget the mentor or lecturer if they should see the code: Cường was invited as <code>cuonghoang1103</code>.</p>
 
 <h3>The leader: Settings → Collaborators → Add people</h3>
-${slide(D, 19, 'Mời thành viên — năm bước, hai người')}
+${slide(D, 19, 'Inviting members: five steps, two people')}
 <ol>
 <li>Open the repository page (<code>github.com/longbh2006/prj301-nhom</code>) and click <strong>Settings</strong> — the last tab under the repository name. If it is not there, open the <strong>…</strong> menu; if it is not in that menu either, you are not the owner.</li>
 <li>In the left sidebar, section <strong>Access</strong>, click <strong>Collaborators</strong>. GitHub may ask for your password or a 2FA code again (sudo mode) — that is normal.</li>
@@ -1167,7 +1167,7 @@ fatal: repository 'https://github.com/longbh2006/prj301-nhom.git/' not found</di
 </table>
 
 <h3>What a collaborator can and cannot do</h3>
-${slide(D, 20, 'Collaborator làm được gì, chủ repo giữ quyền gì')}
+${slide(D, 20, 'What a collaborator can do, what stays with the owner')}
 <p>On a repository owned by a <em>personal</em> account there is only one level: collaborators can read <strong>and write</strong> — GitHub's docs say collaborators cannot have read-only access there. They can push branches, open, review and merge pull requests, and manage issues. Only the owner can invite people, manage <strong>webhooks</strong> (which is why Long, not Khoa, does the CT Work step in KĐ.10), change visibility, rename the default branch, or delete the repository.</p>
 <div class="callout warn"><strong>Protecting main.</strong> Because every collaborator can push, nothing technically stops someone from pushing straight to <code>main</code>. On a <em>private</em> repository, branch protection is part of GitHub Pro (GitHub's plans page lists "Protected branches" under Pro for private repositories). The GitHub Student Developer Pack includes Pro while you are a student (lesson 15.3), so a leader who claims it can require pull requests on <code>main</code>. Without it, the team relies on one agreed rule: <strong>nobody pushes to main; everything goes through a pull request</strong> (KĐ.7). Lesson 16.1 compares this with a GitHub Organization.</div>
 
@@ -1284,7 +1284,7 @@ ${LT('git-15-3-student-pack-codespaces', '🎓', 'Bài 15.3 — Student Develope
 <p class="lead">On the second evening Tú said: "I ran <code>git pull</code>, it worked, but NetBeans still shows yesterday's code." It took twenty minutes to find out why. The day before, he had clicked GitHub's <strong>Code → Download ZIP</strong>, unzipped it in Downloads and opened <em>that</em> folder in NetBeans. Separately, following the team chat, he had also run <code>git clone</code> in <code>C:\\Users\\Lenovo</code>. His pulls updated the clone; NetBeans kept showing the ZIP. Two copies, and he was editing the one Git did not know about.</p>
 
 <h3>Clone vs Download ZIP</h3>
-${slide(D, 21, 'Clone một lần — đừng tải ZIP')}
+${slide(D, 21, 'Clone once, do not download the ZIP')}
 <table>
 <thead><tr><th></th><th><code>git clone &lt;URL&gt;</code></th><th>Code → Download ZIP</th></tr></thead>
 <tbody>
@@ -1317,7 +1317,7 @@ Resolving deltas: 100% (2/2), done.</div>
 <p>A Windows member who has never signed in sees the Git Credential Manager window here (KĐ.3) — the repository is private, so even reading it needs a login. One clone does three things at once: downloads every file of <code>main</code>, downloads the complete history, and records the URL under the nickname <code>origin</code>. You never clone the same project again on that laptop; from tomorrow you <code>pull</code>.</p>
 
 <h3>cd into it — the step everyone forgets</h3>
-${slide(D, 22, 'Sau khi clone: ba lệnh kiểm, một file tự tạo')}
+${slide(D, 22, 'After cloning: three checks, one file you create yourself')}
 <p>After cloning you are still standing <em>outside</em> the project. Every Git command typed now goes to the wrong place:</p>
 <pre><code class="language-bash">git status</code></pre>
 <div class="out">fatal: not a git repository (or any of the parent directories): .git</div>
@@ -1494,7 +1494,7 @@ ${LT('git-5-1-remote-fetch-pull', '🔁', 'Bài 5.1 — Remote, fetch và pull',
 <p class="lead">"Do I have to run <code>git clone</code> every morning?" "Is <code>-u</code> every time?" "Why do I <code>cd</code> first?" — these were the questions the PRJ301 team asked most, and they all come from not seeing which steps are one-time and which are daily. This lesson draws that line, then walks through one complete task card, NT-34 "login form", exactly as Khoa ran it, with every command explained in plain words.</p>
 
 <h3>What you do once, and what you do every day</h3>
-${slide(D, 23, 'Việc nào làm một lần, việc nào làm mỗi ngày')}
+${slide(D, 23, 'What you do once, what you do every day')}
 <table>
 <thead><tr><th>Layer</th><th>What</th><th>Who</th><th>How often</th></tr></thead>
 <tbody>
@@ -1508,7 +1508,7 @@ ${slide(D, 23, 'Việc nào làm một lần, việc nào làm mỗi ngày')}
 <p>So: <code>clone</code> never again; <code>-u</code> once per new branch; <code>cd</code> every time you open a new terminal, because a fresh terminal starts in your home folder, not in the project.</p>
 
 <h3>Three pictures to keep in your head</h3>
-${slide(D, 24, 'Sổ chung, tờ nháp, thư viện')}
+${slide(D, 24, 'The shared notebook, the draft sheet, the library')}
 <div class="kv-grid">
   <div class="kv"><span class="k">📒 The shared notebook = main</span><span class="v">The version everyone agrees on. Nobody scribbles in it directly; changes are copied in only after someone else has read them.</span></div>
   <div class="kv"><span class="k">📝 A draft sheet = a branch</span><span class="v">One per task card. Write freely, cross out, try again — the notebook is untouched until the draft is approved.</span></div>
@@ -1517,7 +1517,7 @@ ${slide(D, 24, 'Sổ chung, tờ nháp, thư viện')}
 </div>
 
 <h3>The loop for one card, on real output</h3>
-${slide(D, 25, 'Vòng lặp của một thẻ việc')}
+${slide(D, 25, 'The loop for one issue')}
 <p><strong>1. Stand on the notebook and copy the latest version.</strong> Commands are identical in Git Bash and Mac Terminal.</p>
 <pre><code class="language-bash">cd /c/Code/prj301-nhom        <span class="tok-comment"># Mac: cd ~/Code/prj301-nhom</span>
 git switch main               <span class="tok-comment"># stand on the shared notebook</span>
@@ -1778,7 +1778,7 @@ ${LT('git-16-2-sprint-mo-phong', '🏃', 'Bài 16.2 — Một sprint trọn vẹ
 <p class="lead">On Thursday Khoa's login form and Long's home page were both merged into <code>main</code> on GitHub. Tú was halfway through card NT-40, which also touched the home page. He needed their code, without losing his. This lesson replays exactly what happened on his laptop, including the three red messages he hit and the conflict at the end — every output below is real.</p>
 
 <h3>The two-step rule</h3>
-${slide(D, 27, 'Pull trên main, rồi merge main vào nhánh mình')}
+${slide(D, 27, 'Pull on main, then merge main into your branch')}
 <ol>
 <li><strong>Update your copy of the notebook:</strong> <code>git switch main</code> → <code>git pull</code>. On main you have no commits of your own, so this is always a fast-forward — it cannot conflict.</li>
 <li><strong>Bring the notebook into your draft:</strong> <code>git switch nt-40-trang-chu</code> → <code>git merge main</code>. If you and a teammate touched the same lines, the conflict happens <em>here, on your laptop</em>, where you can test the result — not in the pull request.</li>
@@ -1848,7 +1848,7 @@ CONFLICT (content): Merge conflict in src/main/webapp/index.jsp
 Automatic merge failed; fix conflicts and then commit the result.</div>
 
 <h3>The first conflict, calmly</h3>
-${slide(D, 29, 'Xung đột đầu tiên: hai người sửa cùng một dòng')}
+${slide(D, 29, 'The first conflict: two people edit the same line')}
 <p>Long and Tú both rewrote the <code>&lt;h1&gt;</code> line. Git merged everything else (the new <code>setup.sql</code>, <code>pom.xml</code>, the login files) and stopped on that one line:</p>
 <pre><code class="language-bash">git status</code></pre>
 <div class="out">On branch nt-40-trang-chu
@@ -1886,7 +1886,7 @@ branch 'nt-40-trang-chu' set up to track 'origin/nt-40-trang-chu'.</div>
 <p>Panicking is optional: <code>git merge --abort</code> puts everything back as it was before <code>git merge main</code>. Chapter 3.3 goes deeper into conflicts, and Chapter 14.1 shows VS Code's three-pane merge editor.</p>
 
 <h3>"Already up to date" — but the IDE shows old code</h3>
-${slide(D, 28, 'Pull rồi mà NetBeans vẫn cũ — kiểm sáu bước')}
+${slide(D, 28, 'You pulled and NetBeans still shows old code: six checks')}
 <p>Git only changes files in the folder you are standing in. Everything else is your job. Check in this order:</p>
 <table>
 <thead><tr><th>#</th><th>Check</th><th>How</th></tr></thead>
@@ -2092,7 +2092,7 @@ ${LX('https://git-scm.com/docs/git-pull', '📖', 'git pull — tra cứu', 'Mer
 <p class="lead">Every error in this lesson was either hit by the PRJ301 team on 16–17 October or reproduced on real Git 2.51.1 output. Git's messages look frightening but are usually precise: the first line says what went wrong, and the <code>hint:</code> lines often say what to do. Search this page for the first few words of what you see. The rule before any fix: <strong>run <code>pwd</code>, <code>git status</code> and <code>git branch</code></strong> — half of these errors are "wrong folder" or "wrong branch".</p>
 
 <h3>Before you even start</h3>
-${slide(D, 30, 'Bảng lỗi thật (1/2)')}
+${slide(D, 30, 'Real error table (1/2)')}
 <table>
 <thead><tr><th>You see</th><th>It means</th><th>Fix — Windows</th><th>Fix — Mac</th></tr></thead>
 <tbody>
@@ -2125,7 +2125,7 @@ git log -1 --format=<span class="tok-string">"%h %an &lt;%ae&gt;"</span></code><
 801dcf9 Hoang Cuong &lt;45678901+cuonghoang1103@users.noreply.github.com&gt;</div>
 
 <h3>Branches: master, main and "invalid reference"</h3>
-${slide(D, 18, 'master hay main — hỏi Git trước khi đổi')}
+${slide(D, 18, 'master or main: ask Git before you rename')}
 <p>Long's repository was created on a laptop without <code>init.defaultBranch</code>, so his branch was <code>master</code>. Replayed on real output:</p>
 <pre><code class="language-bash">git switch main
 git branch
@@ -2139,7 +2139,7 @@ fatal: no branch named 'master'</div>
 <p><code>invalid reference: main</code> = there is no branch called main (here: it is called master; in an empty repository with no commit yet, no branch exists at all). The second rename fails harmlessly because the branch is already <code>main</code> — exactly what confused Long when he ran a tutorial's command after someone had already fixed it. Always <code>git branch</code> first; and set <code>git config --global init.defaultBranch main</code> so it never happens again.</p>
 
 <h3>The daily loop</h3>
-${slide(D, 31, 'Bảng lỗi thật (2/2)')}
+${slide(D, 31, 'Real error table (2/2)')}
 <table>
 <thead><tr><th>You see</th><th>It means</th><th>Fix</th></tr></thead>
 <tbody>
@@ -2342,7 +2342,7 @@ ${LX('https://docs.github.com/en/get-started/using-git/dealing-with-non-fast-for
 <p class="lead">The PRJ301 team plans its work as cards in CT Work (<code>cuongthai.com/work</code>): NT-21 "home page", NT-34 "login form", NT-40 "home page title". Until this step, CT Work and GitHub knew nothing of each other — Cường had to ask "is NT-34 actually done?". After it, each card shows its own branches, commits and pull requests, and the Contributions report counts every member's commits. It takes two people ten minutes, once per project.</p>
 
 <h3>How the connection works</h3>
-${slide(D, 32, 'Nối GitHub với CT Work: một webhook cho mỗi dự án')}
+${slide(D, 32, 'Connecting GitHub to CT Work: one webhook per project')}
 <p>A <strong>webhook</strong> is GitHub calling a URL every time something happens in the repository. CT Work gives the project a <strong>Payload URL</strong> (of the form <code>https://cuongthai.com/api/v1/work/github/webhook/&lt;project id&gt;</code>) and a <strong>Secret</strong>. GitHub signs every delivery with that secret; CT Work rejects anything whose signature does not match, so nobody can fake events. No GitHub app, no personal token. Two people are involved because of permissions:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">CT Work project admin</span><span class="v">Only a project admin can press <strong>Connect GitHub</strong> and see the Secret. In this team: Cường.</span></div>
@@ -2379,7 +2379,7 @@ ${slide(D, 32, 'Nối GitHub với CT Work: một webhook cho mỗi dự án')}
 </table>
 
 <h3>Card keys in names — the only thing CT Work looks for</h3>
-${slide(D, 33, 'Mã thẻ trong tên nhánh, commit, PR')}
+${slide(D, 33, 'Issue keys in branch names, commits, PRs')}
 <p>CT Work links an event to a card when the card key appears in it — upper or lower case both work:</p>
 <table>
 <thead><tr><th>Where</th><th>Example</th><th>Appears on card NT-21 as</th></tr></thead>
@@ -2570,7 +2570,7 @@ ${MOC_1[3]}
 <li>I can connect the repository to CT Work and name branches, commits and PRs with the card key.</li>
 </ul>
 <p><strong>Questions 11–20</strong> are in English, in the style of an FPT final exam (FE): short, precise, one best answer.</p>
-${slide(D, 34, 'Bảng tra nhanh Khởi động nhanh')}
+${slide(D, 34, 'Quick reference: Quick start')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Khởi động nhanh · Kiểm tra</span>

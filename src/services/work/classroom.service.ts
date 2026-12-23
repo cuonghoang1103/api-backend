@@ -24,7 +24,7 @@ import { assertHumanActor, requireProject } from './permissions.js';
 import { createProject, projectMembers } from './projects.service.js';
 import { createWorkspace } from './workspaces.service.js';
 import { deliverWorkEmail, renderWorkEmail } from './workEmail.js';
-import { readXlsx } from './xlsxStyled.js';
+import { loiDocXlsx, readXlsx } from './xlsxStyled.js';
 import { validTz } from './projectTime.js';
 import {
   CLASS_SUBJECTS, INVITE_LIMITS, MAX_CLASS_STUDENTS, MAX_GROUP_SIZE, SUBJECT_KEY, SUBJECT_TEMPLATE, canResendInvite, formatJoinCode,
@@ -444,7 +444,7 @@ function tableOf(src: RosterSource): string[][] {
     const buf = Buffer.from(src.xlsxBase64, 'base64');
     if (buf.length > WORK_LIMITS.importBytes) throw new BadRequestError(`The file is too large (max ${mbText(WORK_LIMITS.importBytes)})`, 'WORK_ROSTER_BAD');
     let sheets;
-    try { sheets = readXlsx(buf); } catch { throw new BadRequestError('This is not an .xlsx file', 'WORK_ROSTER_BAD'); }
+    try { sheets = readXlsx(buf); } catch (e) { throw new BadRequestError(loiDocXlsx(e, 'This is not an .xlsx file'), 'WORK_ROSTER_BAD'); }
     const first = sheets.find((s) => s.maxRow > 0 && s.maxCol > 0);
     if (!first) return [];
     const out: string[][] = [];

@@ -98,8 +98,8 @@ const SLIDES = {
         `<p>Hand-off to <strong>Exercise 2</strong> — creating your first app with Create React App. Full walkthrough in the lesson "Exercise 2 — Your first React app".</p>`,
         `<p>Chuyển sang <strong>Exercise 2</strong> — tạo app đầu tiên bằng Create React App. Hướng dẫn đầy đủ ở bài "Exercise 2 — App React đầu tiên".</p>`],
       [24, 'Demo — Create React App',
-        `<p>The command: <code>npx create-react-app my-new-app</code> then <code>cd my-new-app</code>. <code>npx</code> runs the CRA generator without a global install; it scaffolds a folder with the project structure and files. The slide flags two things — naming your app and making your first app. (Modern note: the React team now recommends <strong>Vite</strong> or a framework over CRA, but the generated structure and mental model are the same, which is why the course still demos CRA.)</p>`,
-        `<p>Lệnh: <code>npx create-react-app my-new-app</code> rồi <code>cd my-new-app</code>. <code>npx</code> chạy trình sinh CRA mà không cần cài toàn cục; nó dựng một thư mục với cấu trúc dự án và các file. Slide lưu hai điều — đặt tên app và tạo app đầu tiên. (Ghi chú hiện đại: đội React nay khuyến nghị <strong>Vite</strong> hoặc một framework thay cho CRA, nhưng cấu trúc sinh ra và mô hình tư duy vẫn như nhau, nên môn học vẫn demo CRA.)</p>`],
+        `<p>The command: <code>npx create-react-app my-new-app</code> then <code>cd my-new-app</code>. <code>npx</code> runs the CRA generator without a global install; it scaffolds a folder with the project structure and files. The slide flags two things — naming your app and making your first app. (Modern note: the React team now recommends <strong>Vite</strong> or a framework over CRA, but the generated structure and mental model are the same, which is why the course still demos CRA.)</p><div class="callout"><b>Exams follow the slides:</b> choose Create React App, as on this slide. Some papers print the command as <code>npm create-react-app my-app</code>; pick that option there, but type <code>npx</code> on a real machine.</div>`,
+        `<p>Lệnh: <code>npx create-react-app my-new-app</code> rồi <code>cd my-new-app</code>. <code>npx</code> chạy trình sinh CRA mà không cần cài toàn cục; nó dựng một thư mục với cấu trúc dự án và các file. Slide lưu hai điều — đặt tên app và tạo app đầu tiên. (Ghi chú hiện đại: đội React nay khuyến nghị <strong>Vite</strong> hoặc một framework thay cho CRA, nhưng cấu trúc sinh ra và mô hình tư duy vẫn như nhau, nên môn học vẫn demo CRA.)</p><div class="callout"><b>Đề thi hỏi theo slide:</b> chọn Create React App như slide này. Vài đề in lệnh là <code>npm create-react-app my-app</code>; gặp thì chọn phương án đó, còn trên máy thật hãy gõ <code>npx</code>.</div>`],
       [25, 'Run the React app',
         `<p><code>npm start</code> starts the dev server and opens <code>http://localhost:3000</code> with hot-reload — edit a file, the browser updates instantly. <code>Ctrl+C</code> stops it. This edit-save-see loop is how you will work for the rest of the course.</p>`,
         `<p><code>npm start</code> khởi động dev server và mở <code>http://localhost:3000</code> với hot-reload — sửa file, trình duyệt cập nhật ngay. <code>Ctrl+C</code> để dừng. Vòng lặp sửa–lưu–xem này là cách bạn làm việc suốt phần còn lại của môn.</p>`],
@@ -214,7 +214,8 @@ const EX2 = {
 <ol>
   <li>Create the app (no global install needed thanks to <code>npx</code>):
 <pre><code class="language-bash">npx create-react-app my-app
-cd my-app</code></pre></li>
+cd my-app
+npm i react@18 react-dom@18</code></pre>The last line matters: the generator now installs React 19, while this course uses React 18.</li>
   <li>Start the dev server:
 <pre><code class="language-bash">npm start</code></pre>
   It opens <code>http://localhost:3000</code> with the spinning-logo starter page and hot-reload.</li>
@@ -254,7 +255,8 @@ root.<span class="hljs-title function_">render</span>(<span class="language-xml"
 <ol>
   <li>Tạo app (không cần cài toàn cục nhờ <code>npx</code>):
 <pre><code class="language-bash">npx create-react-app my-app
-cd my-app</code></pre></li>
+cd my-app
+npm i react@18 react-dom@18</code></pre>Dòng cuối là cần thiết: trình sinh nay cài React 19, còn môn học dùng React 18.</li>
   <li>Khởi động dev server:
 <pre><code class="language-bash">npm start</code></pre>
   Nó mở <code>http://localhost:3000</code> với trang mẫu logo xoay và hot-reload.</li>

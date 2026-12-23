@@ -598,7 +598,7 @@ services:
     image: mysql:8.0                      # khớp với bản production, KHÔNG phải "latest"
     environment:
       MYSQL_ROOT_PASSWORD: "123456"       # mật khẩu LAB — không bao giờ dùng mật khẩu thật ở đây
-    ports: ["18306:3306"]
+    ports: ["127.0.0.1:18306:3306"]        # chỉ máy bạn vào được
     volumes:
       - ./db/thuvien.sql:/docker-entrypoint-initdb.d/01-thuvien.sql:ro   # chạy MỘT lần, khi volume còn rỗng
       - mysql-data:/var/lib/mysql
@@ -608,7 +608,7 @@ services:
     build: .
     environment:
       DB_URL: "jdbc:mysql://db:3306/thuvien?…&useSSL=false&allowPublicKeyRetrieval=true"   # "db" = tên service
-    ports: ["18080:8080"]
+    ports: ["127.0.0.1:18080:8080"]
     depends_on:
       db: { condition: service_healthy }  # chờ MySQL nhận kết nối thật, không chỉ "đã khởi động"
 volumes:

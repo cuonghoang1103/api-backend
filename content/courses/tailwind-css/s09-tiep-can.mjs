@@ -78,7 +78,7 @@ dark   muted       surface #303031    3,95  FAIL       PASS
 </div>
 
 <div class="callout warn">
-<p><strong>All three failures are the same token.</strong> <code>--text-muted</code> fails on the light card (3,33), fails on the light surface (2,97), and fails on the dark surface (3,95). It passes in exactly one of its four placements. And the worst case, 2,97 on the light surface, is below even the 3,0 threshold that large text is allowed — so there is no font size at which that pairing conforms.</p>
+<p><strong>All three failures are the same token.</strong> <code>--text-muted</code> fails on the light card (3.33), fails on the light surface (2.97), and fails on the dark surface (3.95). It passes in exactly one of its four placements. And the worst case, 2.97 on the light surface, is below even the 3.0 threshold that large text is allowed — so there is no font size at which that pairing conforms.</p>
 </div>
 
 <h3>Confirming it in a browser, not just in Python</h3>
@@ -117,11 +117,11 @@ primary sm      rgb(228, 230, 235)  on rgb(48, 48, 49)     14px  ratio=10,56 PAS
 </div>
 
 <div class="callout warn">
-<p><strong>The large-text exemption does not apply here.</strong> WCAG relaxes the threshold from 4,5 to 3,0 for text at 24px, or 18,66px when bold. The two sizes this token is actually paired with are <strong>12px and 14px</strong> — 1.170 of the 1.169+ measured co-occurrences. Every one of those is normal text by the standard&#39;s own definition, so 4,5 is the number that applies.</p>
+<p><strong>The large-text exemption does not apply here.</strong> WCAG relaxes the threshold from 4.5 to 3.0 for text at 24px, or 18.66px when bold. The two sizes this token is actually paired with are <strong>12px and 14px</strong> — 1,170 of the 1,169+ measured co-occurrences. Every one of those is normal text by the standard&#39;s own definition, so 4.5 is the number that applies.</p>
 </div>
 
 <h3>What value would pass</h3>
-<p>Rather than guess a replacement, search the neutral greys for the closest one that clears 4,5 against each real background:</p>
+<p>Rather than guess a replacement, search the neutral greys for the closest one that clears 4.5 against each real background:</p>
 
 <pre><code class="language-python">for v in range(256):
     h = '#%02x%02x%02x' % (v, v, v)
@@ -136,9 +136,9 @@ current #8a8d91:  on #f0f2f5 = 2,97      on #303031 = 3,95
 </div>
 
 <div class="lz-flow">
-<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">light theme: <code>#8a8d91</code> → <code>#6e6e6e</code></span><span class="lz-d">Chosen against the <em>surface</em>, not the card, because surface is the harder background — the same value then scores 5,4 on white. One value covers both placements.</span></div>
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">light theme: <code>#8a8d91</code> → <code>#6e6e6e</code></span><span class="lz-d">Chosen against the <em>surface</em>, not the card, because surface is the harder background — the same value then scores 5.4 on white. One value covers both placements.</span></div>
 <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">dark theme: <code>#8a8d91</code> → <code>#979797</code></span><span class="lz-d">The token stops being theme-independent, which is the actual defect. Its lightness has to move in opposite directions for the two backgrounds; one hex cannot do both.</span></div>
-<div class="lz-step"><span class="lz-k">✓</span><span class="lz-t">2.537 call sites, zero touched</span><span class="lz-d">This is Chapter 6&#39;s mechanism collecting its dividend: because every one of those uses reads <code>var(--text-muted)</code>, two lines in <code>globals.css</code> fix all of them, and no <code>.tsx</code> file changes.</span></div>
+<div class="lz-step"><span class="lz-k">✓</span><span class="lz-t">2,537 call sites, zero touched</span><span class="lz-d">This is Chapter 6&#39;s mechanism collecting its dividend: because every one of those uses reads <code>var(--text-muted)</code>, two lines in <code>globals.css</code> fix all of them, and no <code>.tsx</code> file changes.</span></div>
 </div>
 
 <div class="pitfall">
@@ -146,14 +146,14 @@ current #8a8d91:  on #f0f2f5 = 2,97      on #303031 = 3,95
 </div>
 
 <div class="callout">
-<p><strong>One sentence.</strong> Of twelve real text-on-background combinations in this palette, nine pass AA and the three that fail are all <code>--text-muted</code> — the only text token holding the same hex in both themes — which is used 2.537 times, 1.169 of them at 12px or 14px, and is fixed by changing two lines rather than 2.537 call sites.</p>
+<p><strong>One sentence.</strong> Of twelve real text-on-background combinations in this palette, nine pass AA and the three that fail are all <code>--text-muted</code> — the only text token holding the same hex in both themes — which is used 2,537 times, 1,169 of them at 12px or 14px, and is fixed by changing two lines rather than 2,537 call sites.</p>
 </div>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WCAG 2.2 — Contrast (Minimum), 1.4.3</span><span class="lc-sub">w3.org/WAI/WCAG22/Understanding/contrast-minimum — the 4,5 and 3,0 thresholds, the definition of &quot;large&quot; text, and exactly which text is exempt.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WCAG — relative luminance</span><span class="lc-sub">w3.org/WAI/GL/wiki/Relative_luminance — the formula implemented above, including why the 0,03928 branch exists.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WCAG 2.2 — Contrast (Minimum), 1.4.3</span><span class="lc-sub">w3.org/WAI/WCAG22/Understanding/contrast-minimum — the 4.5 and 3.0 thresholds, the definition of &quot;large&quot; text, and exactly which text is exempt.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WCAG — relative luminance</span><span class="lc-sub">w3.org/WAI/GL/wiki/Relative_luminance — the formula implemented above, including why the 0.03928 branch exists.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — color contrast</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/Accessibility/Understanding_WCAG/Perceivable/Color_contrast — the practical version, with the failure modes.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 6 — variables as the theme mechanism</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — why the two-line fix reaches 2.537 call sites, and what it costs when only half of it ships.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 6 — variables as the theme mechanism</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — why the two-line fix reaches 2,537 call sites, and what it costs when only half of it ships.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Bài 9.1</span>
@@ -315,8 +315,8 @@ hien tai #8a8d91:  tren #f0f2f5 = 2,97      tren #303031 = 3,95
 <span class="lz-nbody">The text inside them uses <code>text-text-primary</code>, which Chapter 6 established maps to <code>var(--text-primary)</code> — a value that <em>changes with the theme</em>. Also perfectly reasonable, and in fact the rule the rest of the codebase is supposed to follow.</span>
 </div>
 <div class="lz-stage lz-badge">
-<span class="lz-node"><span class="lz-ntitle">the combination</span><span class="lz-nsub">1,16 in the light theme</span></span>
-<span class="lz-nbody">Under the light theme <code>--text-primary</code> resolves to <code>#050505</code>. Near-black text on a <code>#18191a</code> surface. Measured on <code>/repos</code> before the fix: <strong>rgb(5,5,5) on rgb(24,25,26), ratio 1,16</strong>, against an AA minimum of 4,5.</span>
+<span class="lz-node"><span class="lz-ntitle">the combination</span><span class="lz-nsub">1.16 in the light theme</span></span>
+<span class="lz-nbody">Under the light theme <code>--text-primary</code> resolves to <code>#050505</code>. Near-black text on a <code>#18191a</code> surface. Measured on <code>/repos</code> before the fix: <strong>rgb(5,5,5) on rgb(24,25,26), ratio 1.16</strong>, against an AA minimum of 4.5.</span>
 </div>
 </div>
 
@@ -372,7 +372,7 @@ hex duoc chan nhung khong con dung nua : 0
 </div>
 
 <div class="callout ok">
-<p><strong>The guard is still complete.</strong> Zero gaps and zero stale entries, sixteen days after it was written. The one guarded hex that is not below 1,5 is <code>#1c2f52</code> at 1,53 — just over the line, and harmless to include. This is what a maintained snapshot looks like, and it is worth stating plainly: <em>the audit went looking for a hole and did not find one.</em></p>
+<p><strong>The guard is still complete.</strong> Zero gaps and zero stale entries, sixteen days after it was written. The one guarded hex that is not below 1.5 is <code>#1c2f52</code> at 1.53 — just over the line, and harmless to include. This is what a maintained snapshot looks like, and it is worth stating plainly: <em>the audit went looking for a hole and did not find one.</em></p>
 </div>
 
 <h3>Where it can still leak</h3>
@@ -391,12 +391,12 @@ hex duoc chan nhung khong con dung nua : 0
 </div>
 
 <div class="callout">
-<p><strong>One sentence.</strong> A dark background from one file plus a theme-aware text token from another produced a 1,16 contrast ratio across 142 files, and the fix was not to edit those files but to re-declare the theme variables on the dark surfaces themselves — a self-enforcing rule that today still covers all 51 arbitrary dark hexes with zero gaps, leaking only where a variant prefix creates a class name the guard selector cannot match.</p>
+<p><strong>One sentence.</strong> A dark background from one file plus a theme-aware text token from another produced a 1.16 contrast ratio across 142 files, and the fix was not to edit those files but to re-declare the theme variables on the dark surfaces themselves — a self-enforcing rule that today still covers all 51 arbitrary dark hexes with zero gaps, leaking only where a variant prefix creates a class name the guard selector cannot match.</p>
 </div>
 
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — using CSS custom properties</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties — the inheritance behaviour that makes re-declaring on a container reach every descendant.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WCAG 2.2 — 1.4.3 Contrast (Minimum)</span><span class="lc-sub">w3.org/WAI/WCAG22/Understanding/contrast-minimum — the 4,5 threshold that 1,16 misses by a factor of nearly four.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WCAG 2.2 — 1.4.3 Contrast (Minimum)</span><span class="lc-sub">w3.org/WAI/WCAG22/Understanding/contrast-minimum — the 4.5 threshold that 1.16 misses by a factor of nearly four.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">globals.css, the comment above <code>.dark-surface</code></span><span class="lc-sub">The primary source for this lesson: the incident, the measurement, the two candidate fixes and why the second was chosen — written at the time, in the file it fixes.</span></span></div>
 <div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 5 — extending the config</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — the naming argument whose absence produced a 51-entry hand-maintained list.</span></span></div>
 </div>
@@ -614,10 +614,10 @@ placeholder:text-text-muted/60     7  &lt;- variant placeholder: chay chuong 6
 </div>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">eslint-plugin-tailwindcss</span><span class="lc-sub">github.com/francoismassart/eslint-plugin-tailwindcss — rule <code>no-custom-classname</code> bắt A/B/D/E ở IDE, cùng vài rule differs from đáng bật như <code>classnames-order</code>.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind — Detecting classes in source files</span><span class="lc-sub">tailwindcss.com/docs/detecting-classes-in-source-files — tài liệu chính thức về khi nào one lớp KHÔNG được phát sinh, kể cả trường hợp template literal chẻ chuỗi ngang mà bài 0.1 đã đo.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">CSS Escapes — CSS Syntax Module Level 3</span><span class="lc-sub">w3.org/TR/css-syntax-3/#escaping — quy tắc thoát chuỗi mà bài này must cài để NOT báo động giả về mọi shadow tuỳ ý.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 6 — CSS variables and the alpha trap</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — nguồn gốc của nhóm A và bản vá hai file cho nó.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">eslint-plugin-tailwindcss</span><span class="lc-sub">github.com/francoismassart/eslint-plugin-tailwindcss — the rule <code>no-custom-classname</code> catches A/B/D/E in the IDE, along with a few other rules worth turning on, such as <code>classnames-order</code>.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind — Detecting classes in source files</span><span class="lc-sub">tailwindcss.com/docs/detecting-classes-in-source-files — the official page on when a class is NOT generated, including the split template-literal case measured in lesson 0.1.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">CSS Escapes — CSS Syntax Module Level 3</span><span class="lc-sub">w3.org/TR/css-syntax-3/#escaping — the escaping rules this lesson has to implement so that it does not raise false alarms on every arbitrary shadow.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 6 — CSS variables and the alpha trap</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — where group A comes from, and the two-file patch for it.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Bài 9.3</span>
@@ -819,10 +819,10 @@ focus-visible:    211 luot   (chi hien khi vao BANG BAN PHIM)
 </div>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WCAG 2.2 — 2.4.7 Focus Visible</span><span class="lc-sub">w3.org/WAI/WCAG22/Understanding/focus-visible — mỗi thao tác focus được with bàn phím must để lại one chỉ báo THẤY được. Tiêu chuẩn nói chính xác 72 where trên là trượt.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — <code>:focus-visible</code></span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible — cách nó differs from <code>:focus</code>, và vì sao heuristic của trình duyệt bỏ ring cho click chuột lại là hành vi ĐÚNG.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind — <code>ring</code> utilities</span><span class="lc-sub">tailwindcss.com/docs/ring-width — <code>ring-2</code>, <code>ring-offset-*</code>, <code>ring-inset</code> — mọi thứ cần biết để vẽ lại exactly phần bị <code>outline-none</code> gỡ.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 4 — <code>cn()</code> and shared mixins</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — cấu trúc để chèn <code>inputFocus</code> vào 58 ô nhập mà NOT sao chép chuỗi bảy lần.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WCAG 2.2 — 2.4.7 Focus Visible</span><span class="lc-sub">w3.org/WAI/WCAG22/Understanding/focus-visible — everything focusable by keyboard must show a VISIBLE indicator. By the exact wording, the 72 places above fail.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — <code>:focus-visible</code></span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible — how it differs from <code>:focus</code>, and why the browser heuristic that skips the ring on a mouse click is the RIGHT behaviour.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind — <code>ring</code> utilities</span><span class="lc-sub">tailwindcss.com/docs/ring-width — <code>ring-2</code>, <code>ring-offset-*</code>, <code>ring-inset</code> — everything you need to redraw exactly the part that <code>outline-none</code> removes.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 4 — <code>cn()</code> and shared mixins</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — the structure for inserting <code>inputFocus</code> into 58 input fields WITHOUT copying the string seven times.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Bài 9.4</span>
@@ -1024,10 +1024,10 @@ grep -c 'framer-motion' src/**/*.tsx     : 34   (34 file dung, khong ai kiem tra
 </div>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WCAG 2.2 — 2.3.3 Animation from Interactions</span><span class="lc-sub">w3.org/WAI/WCAG22/Understanding/animation-from-interactions — người dùng must tắt được animation phi thiết yếu. Bảy animation ambient của kho này rơi vào định nghĩa &quot;phi thiết yếu&quot;.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — prefers-reduced-motion</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion — cách trình duyệt phơi sở thích, và cả <code>reduce</code> lẫn <code>no-preference</code> là gì.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Framer Motion — useReducedMotion</span><span class="lc-sub">framer.com/motion/use-reduced-motion — hook cần gọi ở 34 file để đóng lỗ hổng còn lại.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 2 — variants and the Notes region</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — cấu trúc CSS lồng nhau ở vùng Notes, và vì sao nó là where duy nhất mà lưới chắn ambient KHÔNG tự động phủ.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WCAG 2.2 — 2.3.3 Animation from Interactions</span><span class="lc-sub">w3.org/WAI/WCAG22/Understanding/animation-from-interactions — users must be able to turn off non-essential animation. The seven ambient animations of this repository fall under &quot;non-essential&quot;.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — prefers-reduced-motion</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion — how the browser exposes the preference, and what both <code>reduce</code> and <code>no-preference</code> mean.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Framer Motion — useReducedMotion</span><span class="lc-sub">framer.com/motion/use-reduced-motion — the hook to call in 34 files to close the remaining gap.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 2 — variants and the Notes region</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — the nested CSS structure of the Notes area, and why it is the only place the ambient guard does NOT cover automatically.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Bài 9.5</span>
@@ -1152,9 +1152,9 @@ grep -c 'framer-motion' src/**/*.tsx     : 34   (34 file dung, khong ai kiem tra
 <h2>What Chapter 9 measured</h2>
 <p class="lead">Eight questions, twelve minutes. Every number here comes straight from THIS repo — not from the documentation, and not from a sample project.</p>
 <div class="lz-stack">
-<div class="lz-layer"><span class="lz-lname">9.1 — the failure that fits in one token</span><span class="lz-lnote">of 12 real text-on-background pairs, 3 fail AA. All three are <code>--text-muted</code> — the ONLY text token holding the same hex in both themes. 2.537 uses, fixed by changing 2 lines</span></div>
-<div class="lz-layer"><span class="lz-lname">9.2 — the 1,16 incident</span><span class="lz-lnote">near-black text on a fixed dark surface, 142 files / 622 uses. The fix re-declares the theme variables on the dark surfaces themselves — self-enforcing, blast radius zero</span></div>
-<div class="lz-layer"><span class="lz-lname">9.3 — the wider hunt</span><span class="lz-lnote">326 static class tokens (0,28%) resolve to nothing. 90% concentrate in three buckets: dead alpha (81), a token that never existed (76), missing plugin (13)</span></div>
+<div class="lz-layer"><span class="lz-lname">9.1 — the failure that fits in one token</span><span class="lz-lnote">of 12 real text-on-background pairs, 3 fail AA. All three are <code>--text-muted</code> — the ONLY text token holding the same hex in both themes. 2,537 uses, fixed by changing 2 lines</span></div>
+<div class="lz-layer"><span class="lz-lname">9.2 — the 1.16 incident</span><span class="lz-lnote">near-black text on a fixed dark surface, 142 files / 622 uses. The fix re-declares the theme variables on the dark surfaces themselves — self-enforcing, blast radius zero</span></div>
+<div class="lz-layer"><span class="lz-lname">9.3 — the wider hunt</span><span class="lz-lnote">326 static class tokens (0.28%) resolve to nothing. 90% concentrate in three buckets: dead alpha (81), a token that never existed (76), missing plugin (13)</span></div>
 <div class="lz-layer"><span class="lz-lname">9.4 — focus rings</span><span class="lz-lnote">526 outline-none uses, 86% replace the ring. 72 do not, and 58 of those are input/textarea/select — the places keyboard users need it</span></div>
 <div class="lz-layer"><span class="lz-lname">9.5 — motion, corrected</span><span class="lz-lnote">7 ambient animations all guarded, in 9 <code>@media (prefers-reduced-motion: reduce)</code> blocks. My element-level grep reported NO GUARDS — false alarm, and worth keeping in the record</span></div>
 </div>
@@ -1178,7 +1178,7 @@ grep -c 'framer-motion' src/**/*.tsx     : 34   (34 file dung, khong ai kiem tra
           {
             question: 'Of twelve tested text-on-background combinations in this palette, three fail WCAG AA. Which pattern do they share?|||Trong mười hai tổ hợp chữ-trên-nền đã kiểm của bảng màu này, ba cái trượt AA. Chúng có ĐIỂM CHUNG gì?',
             options: [
-              'They are all uses of <code>--text-muted</code>, the ONE text token holding the same hex in both themes — so it cannot have been tuned for both, and it fails on the harder background of each|||Tất cả đều là <code>--text-muted</code>, TOKEN CHỮ duy nhất giữ cùng mã hex ở cả hai theme — nên nó không thể đã được tinh chỉnh cho cả hai, và trượt trên nền khó hơn của mỗi bên',
+              'They are all uses of `--text-muted`, the ONE text token holding the same hex in both themes — so it cannot have been tuned for both, and it fails on the harder background of each|||Tất cả đều là `--text-muted`, TOKEN CHỮ duy nhất giữ cùng mã hex ở cả hai theme — nên nó không thể đã được tinh chỉnh cho cả hai, và trượt trên nền khó hơn của mỗi bên',
               'They are all in the dark theme, because dark backgrounds always fail contrast|||Tất cả đều ở theme tối, vì nền tối luôn trượt tương phản',
               'They all involve arbitrary hex colours, not tokens|||Tất cả đều dùng mã hex tuỳ ý, không phải token',
               'They are all under 12px, and WCAG never grants small text a pass|||Tất cả đều dưới 12px, và WCAG không bao giờ cho chữ nhỏ đạt',
@@ -1187,10 +1187,10 @@ grep -c 'framer-motion' src/**/*.tsx     : 34   (34 file dung, khong ai kiem tra
             points: 1,
           },
           {
-            question: 'The fix for the failing <code>--text-muted</code> touches how many <code>.tsx</code> files, and why?|||Bản vá cho <code>--text-muted</code> trượt chuẩn đụng bao nhiêu file <code>.tsx</code>, và vì sao?',
+            question: 'The fix for the failing `--text-muted` touches how many `.tsx` files, and why?|||Bản vá cho `--text-muted` trượt chuẩn đụng bao nhiêu file `.tsx`, và vì sao?',
             options: [
-              'Zero — every one of the 2.537 call sites reads <code>var(--text-muted)</code>, so changing two lines in <code>globals.css</code> reaches all of them. Chapter 6&#39;s variable mechanism collecting its dividend|||KHÔNG — mỗi trong 2.537 chỗ gọi đều đọc <code>var(--text-muted)</code>, nên đổi hai dòng trong <code>globals.css</code> tới hết. Cơ chế biến của Chương 6 thu lãi',
-              '2.537 — every call site needs a new class name|||2.537 — mỗi chỗ gọi cần một tên lớp mới',
+              'Zero — every one of the 2,537 call sites reads `var(--text-muted)`, so changing two lines in `globals.css` reaches all of them. Chapter 6\'s variable mechanism collecting its dividend|||KHÔNG — mỗi trong 2.537 chỗ gọi đều đọc `var(--text-muted)`, nên đổi hai dòng trong `globals.css` tới hết. Cơ chế biến của Chương 6 thu lãi',
+              '2,537 — every call site needs a new class name|||2.537 — mỗi chỗ gọi cần một tên lớp mới',
               '48 — one per file that uses the token|||48 — mỗi file dùng token cần một sửa',
               'Only the config file needs to change|||Chỉ file config phải đổi',
             ],
@@ -1198,55 +1198,55 @@ grep -c 'framer-motion' src/**/*.tsx     : 34   (34 file dung, khong ai kiem tra
             points: 1,
           },
           {
-            question: 'The 08/08/2026 &quot;1,16 incident&quot; put near-black text on a fixed dark surface across 142 files. Why is the fix NOT &quot;edit 142 files&quot;?|||Sự cố &quot;1,16&quot; ngày 08/08/2026 đặt chữ gần-đen trên nền tối cố định trải 142 file. Vì sao bản vá KHÔNG phải &quot;sửa 142 file&quot;?',
+            question: 'The 08/08/2026 "1.16 incident" put near-black text on a fixed dark surface across 142 files. Why is the fix NOT "edit 142 files"?|||Sự cố "1,16" ngày 08/08/2026 đặt chữ gần-đen trên nền tối cố định trải 142 file. Vì sao bản vá KHÔNG phải "sửa 142 file"?',
             options: [
-              'Because the fix RE-DECLARES the theme variables on the dark-surface selectors themselves — so any future use of <code>bg-darkbg</code> automatically gets a readable palette, with zero blast radius on the working dark theme|||Vì bản vá KHAI LẠI các biến theme ngay trên chính các selector bề mặt tối — nên mọi lượt dùng <code>bg-darkbg</code> tương lai tự có bảng màu đọc được, không ảnh hưởng gì lên theme tối đang chạy',
+              'Because the fix RE-DECLARES the theme variables on the dark-surface selectors themselves — so any future use of `bg-darkbg` automatically gets a readable palette, with zero blast radius on the working dark theme|||Vì bản vá KHAI LẠI các biến theme ngay trên chính các selector bề mặt tối — nên mọi lượt dùng `bg-darkbg` tương lai tự có bảng màu đọc được, không ảnh hưởng gì lên theme tối đang chạy',
               'Because ESLint enforces the rule at commit time|||Vì ESLint áp quy tắc lúc commit',
               'Because Prisma migrates 142 files atomically|||Vì Prisma di trú 142 file như một khối',
-              'Because <code>!important</code> was added to the text colour utility|||Vì <code>!important</code> đã được thêm vào tiện ích màu chữ',
+              'Because `!important` was added to the text colour utility|||Vì `!important` đã được thêm vào tiện ích màu chữ',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'The wider audit found 326 static tokens with no matching rule — 0,28% of all class tokens. Why does the small percentage still matter?|||Cuộc soát rộng tìm được 326 token tĩnh không có quy tắc khớp — 0,28% tổng số. Vì sao con số nhỏ vẫn đáng quan tâm?',
+            question: 'The wider audit found 326 static tokens with no matching rule — 0.28% of all class tokens. Why does the small percentage still matter?|||Cuộc soát rộng tìm được 326 token tĩnh không có quy tắc khớp — 0,28% tổng số. Vì sao con số nhỏ vẫn đáng quan tâm?',
             options: [
               'Because 90% concentrate in three buckets — dead alpha modifiers, a token that never existed, missing plugin classes — each a defect spread across many files with NO signal to respond to|||Vì 90% tập trung ở ba nhóm — bổ từ độ mờ chết, một token chưa bao giờ tồn tại, các lớp cần plugin không cài — mỗi cái là một khiếm khuyết trải nhiều file mà KHÔNG có tín hiệu nào để đáp lại',
-              'Because 0,28% means 300+ TypeScript compile errors|||Vì 0,28% có nghĩa là 300+ lỗi biên dịch TypeScript',
-              'Because Tailwind cannot generate more than 3.683 utilities|||Vì Tailwind không sinh nổi quá 3.683 tiện ích',
-              'Because ESLint blocks any push over 0,1%|||Vì ESLint chặn mọi push vượt 0,1%',
+              'Because 0.28% means 300+ TypeScript compile errors|||Vì 0,28% có nghĩa là 300+ lỗi biên dịch TypeScript',
+              'Because Tailwind cannot generate more than 3,683 utilities|||Vì Tailwind không sinh nổi quá 3.683 tiện ích',
+              'Because ESLint blocks any push over 0.1%|||Vì ESLint chặn mọi push vượt 0,1%',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'A first audit missed <code>shadow-[0_24px_80px_rgba(0,0,0,0.6)]</code> — it was actually built. What did the audit script get wrong?|||Lượt soát đầu bỏ qua <code>shadow-[0_24px_80px_rgba(0,0,0,0.6)]</code> — thật ra nó CÓ được dựng. Script đã sai chỗ nào?',
+            question: 'A first audit missed `shadow-[0_24px_80px_rgba(0,0,0,0.6)]` — it was actually built. What did the audit script get wrong?|||Lượt soát đầu bỏ qua `shadow-[0_24px_80px_rgba(0,0,0,0.6)]` — thật ra nó CÓ được dựng. Script đã sai chỗ nào?',
             options: [
-              'It read the selector <em>escaped</em> — Tailwind writes <code>\\2c </code> (six characters) for a comma, so an audit that does not unescape those thinks every arbitrary shadow is missing|||Nó đọc selector đang <em>thoát</em> — Tailwind ghi <code>\\2c </code> (sáu ký tự) cho một dấu phẩy, nên phép soát nào không gỡ thoát sẽ tưởng mọi shadow tuỳ ý đều thiếu',
-              'It searched only <code>.tsx</code> files, not <code>.ts</code>|||Nó chỉ tìm file <code>.tsx</code>, không tìm <code>.ts</code>',
+              'It read the selector escaped — Tailwind writes `\\2c ` (six characters) for a comma, so an audit that does not unescape those thinks every arbitrary shadow is missing|||Nó đọc selector đang thoát — Tailwind ghi `\\2c ` (sáu ký tự) cho một dấu phẩy, nên phép soát nào không gỡ thoát sẽ tưởng mọi shadow tuỳ ý đều thiếu',
+              'It searched only `.tsx` files, not `.ts`|||Nó chỉ tìm file `.tsx`, không tìm `.ts`',
               'It missed dynamic className strings|||Nó bỏ qua các chuỗi className động',
-              'It ran against a stale build of <code>out.css</code>|||Nó chạy trên một bản dựng cũ của <code>out.css</code>',
+              'It ran against a stale build of `out.css`|||Nó chạy trên một bản dựng cũ của `out.css`',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'Of 526 <code>outline-none</code> uses, 86% replace the ring and 72 do not. Which type of element is the concentration of the 72?|||Trong 526 lượt <code>outline-none</code>, 86% có vẽ lại vòng và 72 không. Nhóm 72 tập trung ở LOẠI phần tử nào?',
+            question: 'Of 526 `outline-none` uses, 86% replace the ring and 72 do not. Which type of element is the concentration of the 72?|||Trong 526 lượt `outline-none`, 86% có vẽ lại vòng và 72 không. Nhóm 72 tập trung ở LOẠI phần tử nào?',
             options: [
-              'Input elements — 39 <code>input</code>, 13 <code>textarea</code>, 6 <code>select</code>, one Command.Input. 58 of 72 are exactly the places keyboard users need to see focus|||Ô nhập — 39 <code>input</code>, 13 <code>textarea</code>, 6 <code>select</code>, một Command.Input. 58 trên 72 đúng chỗ người dùng bàn phím cần thấy vòng focus',
-              'Buttons — because designers dislike the browser&#39;s default ring on buttons|||Nút — vì thiết kế không thích vòng mặc định của trình duyệt trên nút',
-              'Icons and decorative <code>div</code>s|||Icon và <code>div</code> trang trí',
+              'Input elements — 39 `input`, 13 `textarea`, 6 `select`, one Command.Input. 58 of 72 are exactly the places keyboard users need to see focus|||Ô nhập — 39 `input`, 13 `textarea`, 6 `select`, một Command.Input. 58 trên 72 đúng chỗ người dùng bàn phím cần thấy vòng focus',
+              'Buttons — because designers dislike the browser\'s default ring on buttons|||Nút — vì thiết kế không thích vòng mặc định của trình duyệt trên nút',
+              'Icons and decorative `div`s|||Icon và `div` trang trí',
               'Modal wrappers — because modals steal focus programmatically|||Wrapper modal — vì modal đoạt focus bằng mã',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'A grep for <code>motion-reduce:</code> on <code>.tsx</code> files returned only 10 uses. Why is that not evidence the repo ignores reduced-motion?|||Grep <code>motion-reduce:</code> trên file <code>.tsx</code> chỉ ra 10 lượt. Vì sao đó KHÔNG là bằng chứng kho này bỏ qua chuyển động giảm?',
+            question: 'A grep for `motion-reduce:` on `.tsx` files returned only 10 uses. Why is that not evidence the repo ignores reduced-motion?|||Grep `motion-reduce:` trên file `.tsx` chỉ ra 10 lượt. Vì sao đó KHÔNG là bằng chứng kho này bỏ qua chuyển động giảm?',
             options: [
-              'Because the guard lives in CSS — 9 <code>@media (prefers-reduced-motion: reduce)</code> blocks in <code>globals.css</code> that together cover every ambient animation. Centralised guarding is auditable in one read, unlike utilities scattered across .tsx|||Vì lưới chắn nằm ở CSS — 9 khối <code>@media (prefers-reduced-motion: reduce)</code> trong <code>globals.css</code> phủ hết mọi animation ambient. Chắn tập trung soát được trong một lượt đọc, không như utility rải khắp .tsx',
+              'Because the guard lives in CSS — 9 `@media (prefers-reduced-motion: reduce)` blocks in `globals.css` that together cover every ambient animation. Centralised guarding is auditable in one read, unlike utilities scattered across .tsx|||Vì lưới chắn nằm ở CSS — 9 khối `@media (prefers-reduced-motion: reduce)` trong `globals.css` phủ hết mọi animation ambient. Chắn tập trung soát được trong một lượt đọc, không như utility rải khắp .tsx',
               'Because Tailwind auto-injects the guards at build time|||Vì Tailwind tự chèn lưới chắn lúc dựng',
-              'Because <code>animate-spin</code> and <code>animate-pulse</code> are the only animations that matter|||Vì <code>animate-spin</code> và <code>animate-pulse</code> là animation duy nhất đáng kể',
+              'Because `animate-spin` and `animate-pulse` are the only animations that matter|||Vì `animate-spin` và `animate-pulse` là animation duy nhất đáng kể',
               'Because the browser respects the preference regardless of code|||Vì trình duyệt tôn trọng sở thích bất kể mã nào',
             ],
             correctIndex: 0,
@@ -1255,9 +1255,9 @@ grep -c 'framer-motion' src/**/*.tsx     : 34   (34 file dung, khong ai kiem tra
           {
             question: 'Which of these accessibility measures is HARDEST to audit statically in this codebase?|||Trong các phép đo trợ năng dưới đây, cái nào KHÓ soát tĩnh nhất trong kho này?',
             options: [
-              'Whether <code>framer-motion</code> callers respect reduced motion — 34 files import it but <code>useReducedMotion</code> is never called, and a static grep cannot tell whether any given <code>motion.div</code> is infinite or one-shot|||Người gọi <code>framer-motion</code> có tôn trọng chuyển động giảm không — 34 file import nó nhưng <code>useReducedMotion</code> không được gọi, và grep tĩnh không phân biệt được một <code>motion.div</code> là vô hạn hay một-lần',
-              'Whether <code>--text-muted</code> passes AA — that&#39;s just arithmetic on hex values|||<code>--text-muted</code> có đạt AA không — chỉ là số học trên hex',
-              'Whether <code>bg-bg-elevated</code> exists — grep for <code>--bg-elevated</code>|||<code>bg-bg-elevated</code> có tồn tại không — grep <code>--bg-elevated</code>',
+              'Whether `framer-motion` callers respect reduced motion — 34 files import it but `useReducedMotion` is never called, and a static grep cannot tell whether any given `motion.div` is infinite or one-shot|||Người gọi `framer-motion` có tôn trọng chuyển động giảm không — 34 file import nó nhưng `useReducedMotion` không được gọi, và grep tĩnh không phân biệt được một `motion.div` là vô hạn hay một-lần',
+              'Whether `--text-muted` passes AA — that\'s just arithmetic on hex values|||`--text-muted` có đạt AA không — chỉ là số học trên hex',
+              'Whether `bg-bg-elevated` exists — grep for `--bg-elevated`|||`bg-bg-elevated` có tồn tại không — grep `--bg-elevated`',
               'Whether the dark-hex guard list is complete — the audit is a simple set difference|||Danh sách chắn hex tối có đầy đủ không — phép soát là một hiệu tập hợp đơn',
             ],
             correctIndex: 0,

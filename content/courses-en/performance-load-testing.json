@@ -1,0 +1,20 @@
+{
+"0429b1d6b2cf77f3": "A performance course for people who run their own web stack (Cloudflare + nginx + VPS + Docker + Node.js/Spring Boot + PostgreSQL + Redis). Why \"it runs fast on my machine\" tells you nothing; history and named incidents: healthcare.gov in 2013 going down on launch day, Pokémon Go in 2016 exceeding load forecasts many times over, Ticketmaster in 2022 during the Eras Tour ticket sale; measuring correctly (percentiles, throughput, saturation, Little's law, coordinated omission, USE/RED/the four golden signals); the kinds of tests (smoke, load, stress, spike, soak, breakpoint) and open vs closed workload models; k6 from the basics to scenarios, thresholds, ramps and running in CI; JMeter, Gatling and other tools; safe and legitimate load testing; profiling Node.js (--cpu-prof, clinic, flame graphs, heap snapshots) and Java (JFR, async-profiler, GC, thread pools, virtual threads); databases under load (pg_stat_statements, EXPLAIN, indexes, N+1, pool size); cache and CDN; the server and container layer; an introduction to Core Web Vitals; capacity planning and preventing performance regressions; capstone project: load test and optimize an API like LabFlow/cuongthai.com, with before-and-after numbers.",
+"06adca29f31e4812": "The fastest request is the one that never hits the backend.",
+"1a6172f6b2804d38": "Each question calls for its own kind of test.",
+"1b66c86261142c1c": "What performance is, load-induced outages, what you'll be able to do after finishing, how this connects to earlier courses, and setting up the benchmarking lab.",
+"1c4a79941b6fb243": "Write load scripts in JavaScript, read the results, and set thresholds.",
+"1d9f31a1614b0da7": "Users feel performance in the browser, not in your API's p95.",
+"6009da2790f6d3c2": "Answer \"can it survive peak season?\" with numbers, and keep that true across every deploy.",
+"673dd94ff64c7433": "Same method, different tools: the JVM gives you more metrics if you know how to ask.",
+"6b93d4cdb586c247": "Accurate load models, multiple concurrent streams, automated runs.",
+"704c4334c945829a": "From baseline to a before-and-after report with numbers, on production-like infrastructure.",
+"911a8c6b7cccb358": "When your code and queries are solid and it's still slow: look at the layers below.",
+"93cc169798d1fe3e": "Pick the right numbers before trying to make them look better.",
+"9a8cb16665e967c3": "Know enough to read other people's projects and pick the right tool.",
+"d232fce0c3d73ac0": "Set performance goals with SLOs and percentiles instead of \"faster\"; write k6 scripts with scenarios, thresholds and realistic data, and run them in CI; choose the right test type and workload model; read flame graphs to find hot functions in Node.js and Java; find slow queries with pg_stat_statements, fix N+1 and tune the pool size from measurements; put cache/CDN in the right place and measure the hit rate; analyze CPU/memory/disk/network saturation and container limits; estimate capacity for peak season; write an optimization report with before-and-after numbers.",
+"db1bce28515066a3": "Talk through what you measured and fixed, with numbers.",
+"de72b7e7174bc656": "You have written and deployed an API (Node.js/Express or Spring Boot) with PostgreSQL, and you know Docker and the basic Linux command line. Take these first: /courses/observability-monitoring (Ch4, Ch5), /courses/postgresql (Ch9, Ch10, Ch14); /courses/redis (Ch6), /courses/nodejs and /courses/testing are also recommended. JavaScript at a level where you can read a k6 script is enough.",
+"e608013d9580a5aa": "A load test tells you it's slow. A profiler tells you which line.",
+"fe9be1d0959aca4b": "The most common bottleneck in a small web app is PostgreSQL, and it's usually because of how you call it."
+}

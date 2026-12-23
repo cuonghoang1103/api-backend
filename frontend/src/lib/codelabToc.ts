@@ -34,6 +34,7 @@ export const KHOA_CUA_TRACK: Readonly<Record<string, string>> = Object.freeze({
   'mad101-practice': 'discrete-mathematics',
   'pro192-practice': 'object-oriented-programming',
   'csd201-practice': 'data-structures-and-algorithms',
+  'python-practice': 'python',
 });
 
 /**
@@ -122,8 +123,12 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     7: 'Linux & shell',
     8: 'Hệ thống nhiều bộ xử lý',
     9: 'Bảo mật',
+    10: 'UNIX, Linux & Android',
+    11: 'Windows 8',
+    12: 'Thiết kế hệ điều hành',
     13: 'Luyện FE — đề thi thử có đồng hồ',
-    14: 'Chuyên sâu cho backend: luồng, bộ nhớ trên máy chủ',
+    14: 'Chuyên sâu cho backend: hệ điều hành trên máy chủ thật',
+    15: 'Nâng cao 1: ảo hoá & đám mây',
   },
   // CEA201 (30/10/2026) — số chương theo khoá computer-organization-and-architecture (content/academy/CEA201.mjs); 16–18 = các bài nâng cao N1–N3.
   'cea201-practice': {
@@ -196,6 +201,24 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     11: '⭐ Chuyên sâu: Java 17, JVM, thiết kế, đa luồng',
     12: 'Dự án cuối khoá — CT Library 1.0',
     13: 'Luyện PE — đề thi thực hành',
+    14: 'Nâng cao 1: Generics, lambda & Stream API',
+    15: 'Nâng cao 2: Nguyên tắc thiết kế, từ PRO192 tới dự án thật',
+  },
+  // Python (23/12/2026) — số chương theo khoá /courses/python (content/courses/python.mjs).
+  'python-practice': {
+    0: 'Vì sao Python, và từ JavaScript sang Python',
+    1: 'Kiểu dữ liệu và điều khiển luồng',
+    2: 'Hàm, module và package',
+    3: 'Cấu trúc dữ liệu và comprehension',
+    4: 'Lập trình hướng đối tượng',
+    5: 'Lỗi, context manager và file',
+    6: 'Công cụ hiện đại',
+    7: 'Test với pytest',
+    8: 'Gọi HTTP API',
+    9: 'Python bất đồng bộ',
+    10: 'Dữ liệu: numpy, pandas và SQL',
+    11: 'Dự án: công cụ dữ liệu bất đồng bộ',
+    12: 'Dự án cuối: tự động hoá việc văn phòng',
   },
   // CSD201 (01/11/2026) — số chương theo khoá data-structures-and-algorithms (content/academy/CSD201.mjs); 9 = Nâng cao,
   // 10 = ⭐ Chuyên sâu, 11 = Luyện PE bằng đề thật (tên module "N.M …" do content/codelab/csd201-practice đặt).
@@ -242,15 +265,15 @@ export interface ModuleToc {
 }
 
 /**
- * Số chương của một module. Ưu tiên tên "N.M …" (vd "2.1 HTML là gì" ⇒ 2); track
+ * Số chương của một module. Ưu tiên tên "N.M …" (vd "2.1 HTML là gì" ⇒ 2; chương chèn "10B.1 …" ⇒ 10); track
  * luyện tập (`*-practice`) còn được đọc từ slug `wf-3-3-flexbox` / `fer202-6-ex16-…`.
  * Không xác định ⇒ null.
  */
 export function soChuongCuaModule(m: Pick<ModuleToc, 'name' | 'slug'>, trackSlug = ''): number | null {
-  const ten = /^\s*(\d{1,2})\.(\d{1,2})\b/.exec(m.name || '');
+  const ten = /^\s*(\d{1,2})[A-Z]?\.(\d{1,2})\b/.exec(m.name || '');
   if (ten) return Number(ten[1]);
   if (trackSlug.endsWith('-practice')) {
-    const s = /^[a-z][a-z0-9]*-(\d{1,2})-/.exec(m.slug || '');
+    const s = /^[a-z][a-z0-9]*-(\d{1,2})[a-z]?-/.exec(m.slug || '');
     if (s) return Number(s[1]);
   }
   return null;
@@ -258,18 +281,18 @@ export function soChuongCuaModule(m: Pick<ModuleToc, 'name' | 'slug'>, trackSlug
 
 /** Số chương của một slug bài học/module (`wf-3-0-slides` ⇒ 3) — dùng cho bộ "cả chương". */
 export function soChuongTuSlug(slug: string): number | null {
-  const s = /^[a-z][a-z0-9]*-(\d{1,2})-/.exec(slug || '');
+  const s = /^[a-z][a-z0-9]*-(\d{1,2})[a-z]?-/.exec(slug || '');
   return s ? Number(s[1]) : null;
 }
 
 /** "3.3 Flexbox: …" ⇒ "Flexbox: …" (số thứ tự hiện riêng ở cột trái). Không có số ⇒ giữ nguyên. */
 export function tenBoSo(name: string): string {
-  return (name || '').replace(/^\s*\d{1,2}\.\d{1,2}\s*[—–:.-]?\s*/, '') || name;
+  return (name || '').replace(/^\s*\d{1,2}[A-Z]?\.\d{1,2}\s*[—–:.-]?\s*/, '') || name;
 }
 
 /** "3.3" của "3.3 Flexbox" — null nếu tên không đánh số. */
 export function soBaiTrongTen(name: string): string | null {
-  const m = /^\s*(\d{1,2}\.\d{1,2})\b/.exec(name || '');
+  const m = /^\s*(\d{1,2}[A-Z]?\.\d{1,2})\b/.exec(name || '');
   return m ? m[1] : null;
 }
 

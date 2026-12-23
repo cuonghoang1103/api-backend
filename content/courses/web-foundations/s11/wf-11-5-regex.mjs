@@ -148,15 +148,15 @@ ${ra(OUT['11-5/redos'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">regular expression (regex)</span><span class="v">biểu thức chính quy — mẫu mô tả chữ.</span></div>
-  <div class="kv"><span class="k">character class</span><span class="v">lớp ký tự — <code>\\d</code>, <code>[a-z]</code>: một ký tự thuộc nhóm nào.</span></div>
-  <div class="kv"><span class="k">anchor</span><span class="v">neo — <code>^</code> đầu chuỗi, <code>$</code> cuối chuỗi.</span></div>
-  <div class="kv"><span class="k">quantifier</span><span class="v">lượng từ — <code>* + ? {n,m}</code>: lặp bao nhiêu lần.</span></div>
-  <div class="kv"><span class="k">capture group</span><span class="v">nhóm bắt — phần trong <code>( )</code> được giữ lại để dùng.</span></div>
-  <div class="kv"><span class="k">flag</span><span class="v">cờ — <code>i</code> bỏ qua hoa/thường, <code>g</code> toàn cục, <code>u</code> Unicode.</span></div>
-  <div class="kv"><span class="k">greedy / lazy</span><span class="v">tham lam / lười — lấy nhiều nhất / ít nhất có thể.</span></div>
-  <div class="kv"><span class="k">Unicode normalization (NFC/NFD)</span><span class="v">chuẩn hoá Unicode — dạng dựng sẵn / dạng tách dấu.</span></div>
-  <div class="kv"><span class="k">ReDoS</span><span class="v">từ chối dịch vụ bằng regex — mẫu chạy lâu theo cấp số nhân.</span></div>
+  <div class="kv"><span class="k">regular expression (regex)</span><span class="v">biểu thức chính quy — a pattern describing text.</span></div>
+  <div class="kv"><span class="k">character class</span><span class="v">lớp ký tự — <code>\\d</code>, <code>[a-z]</code>: one character from a group.</span></div>
+  <div class="kv"><span class="k">anchor</span><span class="v">neo — <code>^</code> start of the string, <code>$</code> end of the string.</span></div>
+  <div class="kv"><span class="k">quantifier</span><span class="v">lượng từ — <code>* + ? {n,m}</code>: how many times to repeat.</span></div>
+  <div class="kv"><span class="k">capture group</span><span class="v">nhóm bắt — the part in <code>( )</code> kept for later use.</span></div>
+  <div class="kv"><span class="k">flag</span><span class="v">cờ — <code>i</code> ignores case, <code>g</code> is global, <code>u</code> is Unicode.</span></div>
+  <div class="kv"><span class="k">greedy / lazy</span><span class="v">tham lam / lười — takes as much / as little as possible.</span></div>
+  <div class="kv"><span class="k">Unicode normalization (NFC/NFD)</span><span class="v">chuẩn hoá Unicode — precomposed / decomposed accents.</span></div>
+  <div class="kv"><span class="k">ReDoS</span><span class="v">từ chối dịch vụ bằng regex — a pattern whose running time grows exponentially.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

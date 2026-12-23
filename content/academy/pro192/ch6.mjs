@@ -5287,7 +5287,7 @@ nguyen nhan: java.lang.NumberFormatException: For input string: "ba"</div>`),
 <tr><td>Two "not found" in the repositories (6.2, 6.3)</td><td>2</td><td>grader lines 45, 121</td></tr>
 <tr><td>No empty catch, no generic Exception anywhere (6.4)</td><td>2</td><td>grader line 61 + a search for <code>catch (Exception</code> / <code>throws Exception</code></td></tr>
 <tr><td>InvalidInputException with cause, try-with-resources (6.5)</td><td>2</td><td>read</td></tr>
-<tr><td><code>lint.py</code> ✓ sạch</td><td>1</td><td><code>lint.py</code></td></tr>
+<tr><td><code>lint.py</code> ✓ clean</td><td>1</td><td><code>lint.py</code></td></tr>
 <tr><td>Oral: "checked or unchecked, and where do you catch it?"</td><td>1</td><td>one question</td></tr>
 </tbody>
 </table>

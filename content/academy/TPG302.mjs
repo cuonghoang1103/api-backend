@@ -517,7 +517,7 @@ Kiểm tra  -> chạy EPUBCheck trước khi phát hành
 
 const c8q = quiz('tpg302-quiz-8', 'Quiz 8 — E-publishing|||Quiz 8 — Xuất bản điện tử', [
   { id: 'q1', question: 'Định dạng nào để chữ CHẢY LẠI theo mọi màn hình, người đọc chỉnh được cỡ chữ?', options: ['PDF cố định', 'EPUB reflowable (tái dòng)', 'EPUB fixed-layout', 'JPEG'], correctIndex: 1, explanation: 'EPUB reflowable tái dòng theo màn hình; fixed-layout thì giữ nguyên trang.' },
-  { id: 'q2', question: 'Trong InDesign, thứ trở thành "CSS" của EPUB xuất ra là?', options: ['Master pages', 'Paragraph &amp; Character Styles', 'Số trang', 'Màu nền'], correctIndex: 1, explanation: 'Style đoạn/ký tự ánh xạ thành CSS khi xuất EPUB; dùng style nhất quán cho e-book sạch.' },
+  { id: 'q2', question: 'Trong InDesign, thứ trở thành "CSS" của EPUB xuất ra là?', options: ['Master pages', 'Paragraph & Character Styles', 'Số trang', 'Màu nền'], correctIndex: 1, explanation: 'Style đoạn/ký tự ánh xạ thành CSS khi xuất EPUB; dùng style nhất quán cho e-book sạch.' },
   { id: 'q3', question: 'Công cụ kiểm tính hợp lệ của tệp EPUB trước khi phát hành là?', options: ['EPUBCheck', 'EPUBCheck không tồn tại', 'Photoshop', 'WCAG'], correctIndex: 0, explanation: 'EPUBCheck xác nhận EPUB hợp lệ; cửa hàng từ chối file không đạt.' },
 ]);
 
@@ -539,15 +539,15 @@ export default {
     requirements: 'Không cần nền tảng thiết kế trước. Nên có Adobe InDesign (hoặc bản dùng thử) để thực hành xuất bản; biết chút HTML/CSS giúp phần chữ cho web.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide FLM, sách kinh điển, InDesign, web font, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Typography là gì, vì sao quan trọng, lộ trình.', lessons: [intro] },
-    { title: 'Chương 1 — Lịch sử & giải phẫu chữ|||Chapter 1 — History & anatomy', description: 'Gutenberg→số hoá; baseline, x-height, serif, counter.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Phân loại kiểu chữ|||Chapter 2 — Classification', description: 'Serif/sans/script/monospace; ghép font.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Đo lường typographic|||Chapter 3 — Measurement', description: 'Point, leading, kerning, tracking, em/en.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Hệ lưới & bố cục|||Chapter 4 — Grid & layout', description: 'Cột, gutter, module, lưới 12 cột.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Phân cấp & tương phản|||Chapter 5 — Hierarchy & contrast', description: 'Type scale, weight, hoa/thường, màu.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Màu, không gian âm & khả năng đọc|||Chapter 6 — Readability', description: 'Measure, WCAG, không gian âm, căn lề.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Chữ cho màn hình & web|||Chapter 7 — Screen & web', description: 'Web font, WOFF2, rem/em, clamp responsive.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Xuất bản điện tử & InDesign|||Chapter 8 — E-publishing', description: 'EPUB, PDF tương tác, quy trình InDesign, EPUBCheck.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide FLM, sách kinh điển, InDesign, web font, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Typography là gì, vì sao quan trọng, lộ trình.', lessons: [intro] },
+    { title: 'Chapter 1 — History & anatomy|||Chương 1 — Lịch sử & giải phẫu chữ', description: 'Gutenberg→số hoá; baseline, x-height, serif, counter.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Classification|||Chương 2 — Phân loại kiểu chữ', description: 'Serif/sans/script/monospace; ghép font.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Measurement|||Chương 3 — Đo lường typographic', description: 'Point, leading, kerning, tracking, em/en.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Grid & layout|||Chương 4 — Hệ lưới & bố cục', description: 'Cột, gutter, module, lưới 12 cột.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Hierarchy & contrast|||Chương 5 — Phân cấp & tương phản', description: 'Type scale, weight, hoa/thường, màu.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Readability|||Chương 6 — Màu, không gian âm & khả năng đọc', description: 'Measure, WCAG, không gian âm, căn lề.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Screen & web|||Chương 7 — Chữ cho màn hình & web', description: 'Web font, WOFF2, rem/em, clamp responsive.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — E-publishing|||Chương 8 — Xuất bản điện tử & InDesign', description: 'EPUB, PDF tương tác, quy trình InDesign, EPUBCheck.', lessons: [c8, c8q] },
   ],
 };

@@ -612,10 +612,10 @@ a.disconnect(); b.disconnect(); io.close(); process.exit(0);</code></pre>
 <ul><li>Socket.IO is two libraries on two transports: engine.io (layer 2) wrapped by socket.io (layer 3).</li><li>Layer 1 is the wire (poll or WS); layer 4 is your named-event code in <code>src/socket/*.ts</code>.</li><li>Every surprise maps to one layer: ping timeout = layer 2, wrong room = layer 3, blocked upgrade = layer 1.</li><li>Rooms and namespaces are layer-3 abstractions; they do not exist at layer 2.</li><li>A broadcast reaches other cluster workers only through the Redis adapter.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — How it works</span><span class="lc-sub">socket.io/docs/v4/how-it-works — tài liệu chính thức mô tả bốn tầng, ngắn hơn bài này nhưng dùng làm nguồn thứ hai.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Engine.IO protocol</span><span class="lc-sub">github.com/socketio/engine.io-protocol — đặc tả wire packet của layer 2, đọc xong hiểu bài 0.3 nói gì.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — WebSocket API</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/API/WebSockets_API — layer 1, thứ mà socket.io ngồi lên trên. Nhỏ nhưng đủ để hiểu &quot;WebSocket&quot; thật ra là gì.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">The Socket.IO track on Code Lab</span><span class="lc-sub">/code-lab/tracks/socket-io${REF} — mười thử thách thực hành song song mỗi chương của khoá.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — How it works</span><span class="lc-sub">socket.io/docs/v4/how-it-works — the official page describing the four layers; shorter than this lesson, good as a second source.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Engine.IO protocol</span><span class="lc-sub">github.com/socketio/engine.io-protocol — the wire packet specification of layer 2; read it and lesson 0.3 makes sense.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — WebSocket API</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/API/WebSockets_API — layer 1, the thing socket.io sits on. Small, but enough to understand what &quot;WebSocket&quot; really is.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">The Socket.IO track on Code Lab</span><span class="lc-sub">/code-lab/tracks/socket-io${REF} — ten practice challenges, in parallel with the chapters of this course.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Mục 0 · Bài 0.1</span>
@@ -848,7 +848,7 @@ io = new IOServer(httpServer, {
 </div>
 </div>
 
-<h3>Đo cost — long-polling nặng hơn WebSocket bao nhiêu?</h3>
+<h3>Measure the cost — how much heavier is long-polling than WebSocket?</h3>
 <pre><code class="language-python"># mo phong: 100 tin nhan nho, mot huong, 5 phut
 # polling  : moi tin phai keo mot HTTP request + response header (~800 byte overhead)
 # websocket: moi tin la 2-14 byte frame overhead
@@ -1002,10 +1002,10 @@ process.exit(0);</code></pre>
 <ul><li>The client ALWAYS starts on polling and upgrades to WebSocket; the array only lists allowed transports, not an order.</li><li>About 3-5% of real users stay on polling — proxies that strip the upgrade, or weak mobile NAT.</li><li>Polling costs ~133× the per-message overhead but keeps those users connected at all.</li><li>A misconfigured nginx silently keeps everyone on polling — the two <code>proxy_set_header</code> upgrade lines are mandatory.</li><li>Turn polling off only after measuring <code>transport.name</code> over time, never on advice alone.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Transports</span><span class="lc-sub">socket.io/docs/v4/how-it-works/#transports — hai transport được hỗ trợ, các chỉnh option client-side.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — WebSocket handshake</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/HTTP/Protocol_upgrade_mechanism — chi tiết cái <code>Upgrade: websocket</code> header mà proxy có thể strip.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Nginx WebSocket proxying</span><span class="lc-sub">nginx.org/en/docs/http/websocket.html — hai dòng <code>proxy_set_header Upgrade</code> bắt buộc, kèm ví dụ và giải thích.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 3 — nginx as the proxy</span><span class="lc-sub">/courses/nginx/learn${REF} — nếu bạn quên hai dòng ở link trên, mọi upgrade sẽ 400 và bài này là bằng chứng vì sao có polling thì bạn không thấy hỏng.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Transports</span><span class="lc-sub">socket.io/docs/v4/how-it-works/#transports — the two supported transports and the client-side options to tune them.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — WebSocket handshake</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/HTTP/Protocol_upgrade_mechanism — the details of the <code>Upgrade: websocket</code> header that a proxy may strip.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Nginx WebSocket proxying</span><span class="lc-sub">nginx.org/en/docs/http/websocket.html — the two lines <code>proxy_set_header Upgrade</code> are required, with an example and an explanation.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 3 — nginx as the proxy</span><span class="lc-sub">/courses/nginx/learn${REF} — forget the two lines in the link above and every upgrade returns 400; this lesson is the proof of why, with polling there, you never see it break.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Mục 0 · Bài 0.2</span>
@@ -1268,7 +1268,7 @@ WIRE: "42[\\"hello\\",{\\"world\\":42}]"
 </code></pre>
 
 <div class="callout warn">
-<p><strong>This is where there are TWO sids.</strong> The engine.io sid in frame 1 (<code>sF7e3x9ZpVJa0IwhAAAA</code>) is different from the socket.io sid in frame 2 (<code>2f1OJR736nRPGKluAAAB</code>). One engine.io connection can carry several namespaces, and each namespace issues its OWN sid. In the debugger you will see <code>socket.id</code> và <code>socket.conn.id</code> — the first is the layer-3 sid, the second the layer-2 one. It is baffling the first time you meet it.</p>
+<p><strong>This is where there are TWO sids.</strong> The engine.io sid in frame 1 (<code>sF7e3x9ZpVJa0IwhAAAA</code>) is different from the socket.io sid in frame 2 (<code>2f1OJR736nRPGKluAAAB</code>). One engine.io connection can carry several namespaces, and each namespace issues its OWN sid. In the debugger you will see <code>socket.id</code> and <code>socket.conn.id</code> — the first is the layer-3 sid, the second the layer-2 one. It is baffling the first time you meet it.</p>
 </div>
 
 <h3>Frame 3 — socket.io EVENT packet</h3>
@@ -1328,7 +1328,7 @@ Client → Server:  430["vẫn ở đây"]
 <p>Only when you <code>emit</code> with a callback does an ack id get assigned. No callback → no ack id → no &quot;at-least-once&quot; guarantee — Chapter 6 measures exactly this.</p>
 
 <div class="pitfall">
-<p><strong>Trap — thinking <code>2</code> and <code>3</code> are &quot;ping&quot; and &quot;pong&quot; at LAYER 3.</strong> NO. <code>2</code> và <code>3</code> are packet types at LAYER 2 (engine.io). At LAYER 3 (socket.io, once engine.io has said 4), <code>2</code> is EVENT and <code>3</code> is ACK. Same digits, different layer, different meaning. Confusing the two is the number-one source of muddled logs when debugging the protocol.</p>
+<p><strong>Trap — thinking <code>2</code> and <code>3</code> are &quot;ping&quot; and &quot;pong&quot; at LAYER 3.</strong> NO. <code>2</code> and <code>3</code> are packet types at LAYER 2 (engine.io). At LAYER 3 (socket.io, once engine.io has said 4), <code>2</code> is EVENT and <code>3</code> is ACK. Same digits, different layer, different meaning. Confusing the two is the number-one source of muddled logs when debugging the protocol.</p>
 </div>
 
 <div class="callout">
@@ -1403,10 +1403,10 @@ setTimeout(() =&gt; { ws.close(); io.close(); process.exit(0); }, 500);</code></
 <ul><li>The first three frames of any connection are always OPEN, CONNECT, EVENT.</li><li>The first digit is engine.io; the second (after a <code>4</code>) is socket.io.</li><li>One connection carries two sids: engine.io (<code>conn.id</code>) and socket.io (<code>socket.id</code>).</li><li><code>42[&quot;name&quot;,args]</code> is your emit on the wire — its absence in the WS tab answers &quot;did it send?&quot;.</li><li>ping/pong are <code>2</code>/<code>3</code> at layer 2; at layer 3 those same digits mean EVENT/ACK.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Engine.IO protocol spec</span><span class="lc-sub">github.com/socketio/engine.io-protocol — nguồn cho bảng packet type ở layer 2. Ngắn (dưới 300 dòng markdown) và bắt buộc đọc một lần.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO protocol spec</span><span class="lc-sub">github.com/socketio/socket.io-protocol — nguồn cho bảng packet type ở layer 3, kèm định nghĩa ack và binary attachments.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Chrome DevTools — WebSocket frame inspection</span><span class="lc-sub">developer.chrome.com/docs/devtools/network#websocket — cách mở tab WS, lọc frame, và xem payload trong bảng.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 10 — diagnosing realtime bugs</span><span class="lc-sub">/courses/socket-io/learn${REF} — cây quyết định dùng chính bảng packet của bài này ở bước một: có frame <code>42[...]</code> trên dây không?</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Engine.IO protocol spec</span><span class="lc-sub">github.com/socketio/engine.io-protocol — the source of the packet-type table of layer 2. Short (under 300 lines of markdown) and a must-read once.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO protocol spec</span><span class="lc-sub">github.com/socketio/socket.io-protocol — the source of the packet-type table of layer 3, with the definitions of ack and binary attachments.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Chrome DevTools — WebSocket frame inspection</span><span class="lc-sub">developer.chrome.com/docs/devtools/network#websocket — how to open the WS tab, filter frames, and read payloads in the table.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 10 — diagnosing realtime bugs</span><span class="lc-sub">/courses/socket-io/learn${REF} — the decision tree uses this lesson's packet table in step one: is there a <code>42[...]</code> frame on the wire?</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Mục 0 · Bài 0.3</span>
@@ -1635,31 +1635,31 @@ setTimeout(() =&gt; { ws.close(); io.close(); process.exit(0); }, 500);</code></
         timeLimitSeconds: 540,
         questions: [
           {
-            question: 'You see a raw wire frame <code>42[&quot;chat:message&quot;,{&quot;text&quot;:&quot;hi&quot;}]</code>. Which layer is emitting each digit?|||Bạn thấy một frame thô <code>42[&quot;chat:message&quot;,{&quot;text&quot;:&quot;hi&quot;}]</code>. Mỗi chữ số do tầng nào phát ra?',
+            question: 'You see a raw wire frame `42["chat:message",{"text":"hi"}]`. Which layer is emitting each digit?|||Bạn thấy một frame thô `42["chat:message",{"text":"hi"}]`. Mỗi chữ số do tầng nào phát ra?',
             options: [
-              'The first &quot;4&quot; is engine.io MESSAGE (layer 2), the second &quot;2&quot; is socket.io EVENT (layer 3), and the JSON array is the layer-4 event name + args|||Số &quot;4&quot; đầu là engine.io MESSAGE (tầng 2), số &quot;2&quot; sau là socket.io EVENT (tầng 3), và mảng JSON là tên event + args ở tầng 4',
-              '&quot;42&quot; is a single engine.io packet type meaning &quot;event&quot;|||&quot;42&quot; là một packet type engine.io đơn nghĩa là &quot;event&quot;',
-              '&quot;4&quot; is HTTP status meaning success|||&quot;4&quot; là status HTTP nghĩa là thành công',
-              '&quot;42&quot; is a socket.io message ID counter|||&quot;42&quot; là bộ đếm ID tin nhắn socket.io',
+              'The first "4" is engine.io MESSAGE (layer 2), the second "2" is socket.io EVENT (layer 3), and the JSON array is the layer-4 event name + args|||Số "4" đầu là engine.io MESSAGE (tầng 2), số "2" sau là socket.io EVENT (tầng 3), và mảng JSON là tên event + args ở tầng 4',
+              '"42" is a single engine.io packet type meaning "event"|||"42" là một packet type engine.io đơn nghĩa là "event"',
+              '"4" is HTTP status meaning success|||"4" là status HTTP nghĩa là thành công',
+              '"42" is a socket.io message ID counter|||"42" là bộ đếm ID tin nhắn socket.io',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'Config says <code>transports: [&quot;websocket&quot;, &quot;polling&quot;]</code>. Which transport does the client actually try FIRST?|||Config có <code>transports: [&quot;websocket&quot;, &quot;polling&quot;]</code>. Client thật sự thử transport nào TRƯỚC?',
+            question: 'Config says `transports: ["websocket", "polling"]`. Which transport does the client actually try FIRST?|||Config có `transports: ["websocket", "polling"]`. Client thật sự thử transport nào TRƯỚC?',
             options: [
               'Polling — client always starts with polling regardless of array order, then upgrades to WebSocket if the network allows. The array declares what is PERMITTED, not the order|||Polling — client luôn bắt đầu bằng polling bất kể thứ tự mảng, rồi upgrade lên WebSocket nếu mạng cho phép. Mảng khai báo cái nào ĐƯỢC PHÉP, không phải thứ tự',
               'WebSocket — because it is listed first|||WebSocket — vì nó được liệt kê đầu',
               'Both simultaneously and takes whichever connects first|||Cả hai đồng thời và lấy cái nào kết nối trước',
-              'Depends on <code>navigator.connection.type</code>|||Phụ thuộc <code>navigator.connection.type</code>',
+              'Depends on `navigator.connection.type`|||Phụ thuộc `navigator.connection.type`',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'You see <code>socket.id</code> and <code>socket.conn.id</code> are different values. Which is which?|||Bạn thấy <code>socket.id</code> và <code>socket.conn.id</code> khác giá trị. Cái nào là cái nào?',
+            question: 'You see `socket.id` and `socket.conn.id` are different values. Which is which?|||Bạn thấy `socket.id` và `socket.conn.id` khác giá trị. Cái nào là cái nào?',
             options: [
-              '<code>socket.id</code> is the socket.io namespace sid (layer 3), <code>socket.conn.id</code> is the engine.io connection sid (layer 2) — one engine.io connection can host multiple namespaces each with their own sid|||<code>socket.id</code> là sid của namespace socket.io (tầng 3), <code>socket.conn.id</code> là sid của connection engine.io (tầng 2) — một engine.io connection có thể nuôi nhiều namespace, mỗi cái có sid riêng',
+              '`socket.id` is the socket.io namespace sid (layer 3), `socket.conn.id` is the engine.io connection sid (layer 2) — one engine.io connection can host multiple namespaces each with their own sid|||`socket.id` là sid của namespace socket.io (tầng 3), `socket.conn.id` là sid của connection engine.io (tầng 2) — một engine.io connection có thể nuôi nhiều namespace, mỗi cái có sid riêng',
               'A bug — they should be equal|||Bug — chúng phải bằng nhau',
               'Both engine.io sids at different points in time|||Cả hai là engine.io sid ở thời điểm khác nhau',
               'Both random UUIDs with no meaning|||Cả hai là UUID ngẫu nhiên không mang nghĩa',
@@ -1670,7 +1670,7 @@ setTimeout(() =&gt; { ws.close(); io.close(); process.exit(0); }, 500);</code></
           {
             question: 'Why does this repo keep long-polling ENABLED in 2026?|||Vì sao kho này giữ long-polling BẬT trong năm 2026?',
             options: [
-              'Because 3-5% of users sit behind corporate proxies that strip <code>Upgrade: websocket</code> headers, and without polling their socket would be dead — a trade of 133× overhead for those users against zero connection for them|||Vì 3-5% người dùng ngồi sau proxy văn phòng strip header <code>Upgrade: websocket</code>, và không có polling thì socket của họ chết — đánh đổi 133× overhead cho những người đó, so với không có kết nối nào',
+              'Because 3-5% of users sit behind corporate proxies that strip `Upgrade: websocket` headers, and without polling their socket would be dead — a trade of 133× overhead for those users against zero connection for them|||Vì 3-5% người dùng ngồi sau proxy văn phòng strip header `Upgrade: websocket`, và không có polling thì socket của họ chết — đánh đổi 133× overhead cho những người đó, so với không có kết nối nào',
               'Because WebSocket is deprecated in modern browsers|||Vì WebSocket bị deprecated ở trình duyệt hiện đại',
               'For backward compatibility with old Node.js|||Vì tương thích ngược với Node.js cũ',
               'Because polling is faster than WebSocket in practice|||Vì polling nhanh hơn WebSocket trong thực tế',
@@ -1681,21 +1681,21 @@ setTimeout(() =&gt; { ws.close(); io.close(); process.exit(0); }, 500);</code></
           {
             question: 'A client disconnects. Why does the server think they are still connected for up to 60 seconds?|||Một client mất kết nối. Vì sao server tưởng họ vẫn còn kết nối tới 60 giây?',
             options: [
-              'Because engine.io ping/pong is at layer 2 — the server only KNOWS the client is gone when a ping goes unanswered for <code>pingTimeout</code>. This repo sets it to 60s to survive mobile network hiccups; lowering it makes disconnect faster but false-disconnects more|||Vì ping/pong engine.io ở tầng 2 — server chỉ BIẾT client mất khi một ping không được trả lời trong <code>pingTimeout</code>. Kho này đặt 60s để chịu chập chờn 3G/4G; hạ xuống thì disconnect nhanh hơn nhưng false-disconnect nhiều hơn',
+              'Because engine.io ping/pong is at layer 2 — the server only KNOWS the client is gone when a ping goes unanswered for `pingTimeout`. This repo sets it to 60s to survive mobile network hiccups; lowering it makes disconnect faster but false-disconnects more|||Vì ping/pong engine.io ở tầng 2 — server chỉ BIẾT client mất khi một ping không được trả lời trong `pingTimeout`. Kho này đặt 60s để chịu chập chờn 3G/4G; hạ xuống thì disconnect nhanh hơn nhưng false-disconnect nhiều hơn',
               'Because socket.io caches disconnect events|||Vì socket.io cache disconnect events',
               'Because TCP RST takes 60s to propagate|||Vì TCP RST cần 60s để lan',
-              'Because the browser sends a delayed disconnect on <code>beforeunload</code>|||Vì trình duyệt gửi disconnect delay trên <code>beforeunload</code>',
+              'Because the browser sends a delayed disconnect on `beforeunload`|||Vì trình duyệt gửi disconnect delay trên `beforeunload`',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'You want to debug &quot;server emitted an event but client never received it&quot;. Where do you look FIRST?|||Bạn muốn debug &quot;server đã emit event nhưng client không bao giờ nhận được&quot;. Bạn nhìn ở đâu TRƯỚC?',
+            question: 'You want to debug "server emitted an event but client never received it". Where do you look FIRST?|||Bạn muốn debug "server đã emit event nhưng client không bao giờ nhận được". Bạn nhìn ở đâu TRƯỚC?',
             options: [
-              'DevTools → Network → WS tab → click the socket.io connection → Messages. Look for a frame starting <code>42[&quot;event-name&quot;,...]</code>. Present but no handler ran → layer-4 bug. Absent → server never sent it or Redis adapter dropped it in cluster|||DevTools → Network → WS tab → click connection socket.io → Messages. Tìm frame bắt đầu bằng <code>42[&quot;event-name&quot;,...]</code>. Có mà không có handler chạy → bug tầng 4. Không có → server không gửi hoặc Redis adapter bỏ trong cluster',
-              'Add <code>console.log</code> in every event handler on both sides|||Thêm <code>console.log</code> vào mọi event handler ở cả hai phía',
+              'DevTools → Network → WS tab → click the socket.io connection → Messages. Look for a frame starting `42["event-name",...]`. Present but no handler ran → layer-4 bug. Absent → server never sent it or Redis adapter dropped it in cluster|||DevTools → Network → WS tab → click connection socket.io → Messages. Tìm frame bắt đầu bằng `42["event-name",...]`. Có mà không có handler chạy → bug tầng 4. Không có → server không gửi hoặc Redis adapter bỏ trong cluster',
+              'Add `console.log` in every event handler on both sides|||Thêm `console.log` vào mọi event handler ở cả hai phía',
               'Restart the dev server|||Khởi động lại dev server',
-              'Check <code>navigator.onLine</code>|||Kiểm <code>navigator.onLine</code>',
+              'Check `navigator.onLine`|||Kiểm `navigator.onLine`',
             ],
             correctIndex: 0,
             points: 1,

@@ -607,7 +607,7 @@ const L11 = {
 <li><strong>d</strong> — sai: testing không ngăn failure; debugging gỡ nguyên nhân, không gỡ "failure".</li>
 </ul>` + AV('b — Kiểm thử động làm lộ failure do defect; debugging tìm, phân tích và gỡ nguyên nhân', '')],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — classify six activities</h3>
+    bi(`<h3>Worked example — classify six activities</h3>
 <p>For each activity decide: static or dynamic? verification or validation? testing or debugging?</p>
 <table>
 <thead><tr><th>#</th><th>Activity</th><th>Answer</th></tr></thead>
@@ -1135,7 +1135,7 @@ const L12 = {
 <li><strong>Kiểm thử đo chất lượng</strong> — gỡ các lỗi nó tìm được thì chất lượng (và có thể cả độ tin cậy) tăng.</li>
 <li><strong>Chức năng và thuộc tính phi chức năng</strong> — độ tin cậy, khả dụng, khả năng bảo trì, tái sử dụng, khả năng kiểm thử.</li>
 </ul>`),
-    bi(`<h3>Ví dụ có lời giải · Worked example — classify and cost it</h3>
+    bi(`<h3>Worked example — classify and cost it</h3>
 <p><strong>Situation.</strong> The spec says "users aged 18 or older may register". The developer, rushing before a demo, writes <code>if (age &gt; 18)</code>. In production an 18-year-old is rejected; she posts about it and 40 sign-ups are lost that day.</p>
 <ol>
 <li><strong>Root cause:</strong> time pressure + no review of boundary rules (a process gap).</li>
@@ -1562,7 +1562,7 @@ const L13 = {
 <li><strong>Nên</strong> — code phức tạp nhiều khả năng chứa nhiều defect hơn và cần test nhiều hơn.</li>
 </ul>` + AV('b — Defect clustering', '')],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — name the principle</h3>
+    bi(`<h3>Worked example — name the principle</h3>
 <table>
 <thead><tr><th>Situation</th><th>Principle</th></tr></thead>
 <tbody>
@@ -2225,7 +2225,7 @@ const L14 = {
 <li><strong>Blocked</strong> — không chạy được test vì điều kiện tiên quyết hỏng hoặc defect khác chặn không cho tới bước đó (vd trang đăng nhập không mở được).</li>
 </ul>`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — from requirement to traceability matrix</h3>
+    bi(`<h3>Worked example — from requirement to traceability matrix</h3>
 <p><strong>Requirement R3</strong> (test basis): "A withdrawal is allowed only if the amount ≤ balance and the amount is a positive multiple of 50,000₫."</p>
 <ol>
 <li><strong>Analysis → test conditions</strong> (what):
@@ -2622,7 +2622,7 @@ const L15 = {
 <p class="meo">🧠 <strong>Mẹo nhớ tám mục:</strong> <em>Công chúng – Khách hàng – Sản phẩm – Phán đoán – Quản lý – Nghề – Đồng nghiệp – Bản thân</em>.</p>
 <p class="ghi-chu">Chuyển thể từ bộ quy tắc đạo đức kỹ nghệ phần mềm ACM/IEEE.</p>`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — which ethics principle?</h3>
+    bi(`<h3>Worked example — which ethics principle?</h3>
 <table>
 <thead><tr><th>Situation</th><th>Principle at stake</th></tr></thead>
 <tbody>

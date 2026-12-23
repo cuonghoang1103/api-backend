@@ -1,0 +1,435 @@
+{
+  "trackSlug": "osg202-practice",
+  "moduleSlug": "osg202-on-ch8",
+  "lesson": {
+    "course": "operating-systems",
+    "slug": "osg202-on-ch8"
+  },
+  "exercises": [
+    {
+      "title": "Buy more cores? Four measurements to interpret",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 10,
+      "points": 20,
+      "concepts": [
+        "Amdahl's law",
+        "false sharing",
+        "idempotency",
+        "CPU quota"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>You are responsible for a payment service on a 16-core machine.</p><p><i>This set has 4 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn phụ trách dịch vụ thanh toán trên máy 16 nhân.</p><p><i>Bộ này có 4 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "In the limit the parallel part takes no time at all; what is left?|||Tới giới hạn thì phần song song mất 0 giây; còn lại gì?",
+        "Ask in which unit the hardware moves memory.|||Hỏi phần cứng chuyển bộ nhớ theo đơn vị nào."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Buy more cores? Four measurements to interpret\n\nAnswer in the answer panel (no code needed).\n\n1. 20% of each job is strictly serial. The manager wants to buy a 1,000-core machine. What is the best possible speed-up?20% mỗi việc là tuần tự hoàn toàn. Sếp muốn mua máy 1.000 nhân. Tăng tốc tối đa là bao nhiêu?\n2. Two threads increment two different counters. Side by side in memory they are 8 times slower than 128 bytes apart. What is the cause?Hai luồng tăng hai bộ đếm khác nhau. Đặt cạnh nhau trong bộ nhớ thì chậm gấp 8 lần so với cách 128 byte. Nguyên nhân là gì?\n3. The payment server charges the card and crashes before it can answer. The client retries. What prevents a second charge?Máy chủ thu tiền rồi sập trước khi kịp trả lời. Client gửi lại. Thứ gì ngăn thu tiền lần hai?\n4. A container has --cpus=0.5. A job that needs 200 ms of CPU runs alone in it. What do you observe?Container có --cpus=0.5. Một việc cần 200 ms CPU chạy một mình trong đó. Bạn thấy gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Buy more cores? Four measurements to interpret — answer key\n\n1. 20% of each job is strictly serial. The manager wants to buy a 1,000-core machine. What is the best possible speed-up?20% mỗi việc là tuần tự hoàn toàn. Sếp muốn mua máy 1.000 nhân. Tăng tốc tối đa là bao nhiêu?\n   Answer: d) 5 times5 lần\n   Amdahl: 1 ÷ 0.2 = 5, however many cores there are. Making the serial part shorter is worth more than hardware.VI: Amdahl: 1 ÷ 0,2 = 5, bao nhiêu nhân cũng vậy. Rút ngắn phần tuần tự đáng giá hơn mua phần cứng.\n\n2. Two threads increment two different counters. Side by side in memory they are 8 times slower than 128 bytes apart. What is the cause?Hai luồng tăng hai bộ đếm khác nhau. Đặt cạnh nhau trong bộ nhớ thì chậm gấp 8 lần so với cách 128 byte. Nguyên nhân là gì?\n   Answer: c) Both counters share one cache line, which moves between the coresHai bộ đếm nằm chung một dòng cache, dòng đó chạy qua lại giữa hai nhân\n   False sharing gives correct results and bad speed, so no test fails. Padding or per-thread counters repair it.VI: False sharing cho kết quả đúng nhưng chậm, nên không test nào đỏ. Đệm thêm khoảng trống hoặc dùng bộ đếm riêng từng luồng là xong.\n\n3. The payment server charges the card and crashes before it can answer. The client retries. What prevents a second charge?Máy chủ thu tiền rồi sập trước khi kịp trả lời. Client gửi lại. Thứ gì ngăn thu tiền lần hai?\n   Answer: a) A key sent with both attempts, stored together with the chargeMột khoá gửi kèm cả hai lần, được lưu cùng khoản thu\n   The client cannot know whether the work was done. The key lets the server recognise the repeated wish and answer with the first result.VI: Client không thể biết việc đã làm chưa. Khoá giúp máy chủ nhận ra mong muốn lặp lại và trả đúng kết quả lần đầu.\n\n4. A container has --cpus=0.5. A job that needs 200 ms of CPU runs alone in it. What do you observe?Container có --cpus=0.5. Một việc cần 200 ms CPU chạy một mình trong đó. Bạn thấy gì?\n   Answer: d) It runs at full speed in bursts and pauses, for about 350 to 400 msNó chạy hết tốc lực từng đợt rồi dừng, khoảng 350 tới 400 ms\n   The quota is 50 ms of CPU in each period of 100 ms. When it is used up, the task waits for the next period.VI: Hạn mức là 50 ms CPU trong mỗi chu kỳ 100 ms. Dùng hết thì phải chờ chu kỳ sau.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>d)</b> 5 times<br><i style=\"opacity:.75\">5 lần</i></p><p>Amdahl: 1 ÷ 0.2 = 5, however many cores there are. Making the serial part shorter is worth more than hardware.</p><p><i>VI: Amdahl: 1 ÷ 0,2 = 5, bao nhiêu nhân cũng vậy. Rút ngắn phần tuần tự đáng giá hơn mua phần cứng.</i></p></li><li><p><b>c)</b> Both counters share one cache line, which moves between the cores<br><i style=\"opacity:.75\">Hai bộ đếm nằm chung một dòng cache, dòng đó chạy qua lại giữa hai nhân</i></p><p>False sharing gives correct results and bad speed, so no test fails. Padding or per-thread counters repair it.</p><p><i>VI: False sharing cho kết quả đúng nhưng chậm, nên không test nào đỏ. Đệm thêm khoảng trống hoặc dùng bộ đếm riêng từng luồng là xong.</i></p></li><li><p><b>a)</b> A key sent with both attempts, stored together with the charge<br><i style=\"opacity:.75\">Một khoá gửi kèm cả hai lần, được lưu cùng khoản thu</i></p><p>The client cannot know whether the work was done. The key lets the server recognise the repeated wish and answer with the first result.</p><p><i>VI: Client không thể biết việc đã làm chưa. Khoá giúp máy chủ nhận ra mong muốn lặp lại và trả đúng kết quả lần đầu.</i></p></li><li><p><b>d)</b> It runs at full speed in bursts and pauses, for about 350 to 400 ms<br><i style=\"opacity:.75\">Nó chạy hết tốc lực từng đợt rồi dừng, khoảng 350 tới 400 ms</i></p><p>The quota is 50 ms of CPU in each period of 100 ms. When it is used up, the task waits for the next period.</p><p><i>VI: Hạn mức là 50 ms CPU trong mỗi chu kỳ 100 ms. Dùng hết thì phải chờ chu kỳ sau.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>20% of each job is strictly serial. The manager wants to buy a 1,000-core machine. What is the best possible speed-up?</p><p style=\"opacity:.75;font-size:.92em\"><i>20% mỗi việc là tuần tự hoàn toàn. Sếp muốn mua máy 1.000 nhân. Tăng tốc tối đa là bao nhiêu?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "20 times<br><i style=\"opacity:.75\">20 lần</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "1,000 times<br><i style=\"opacity:.75\">1.000 lần</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "800 times<br><i style=\"opacity:.75\">800 lần</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "5 times<br><i style=\"opacity:.75\">5 lần</i>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Amdahl: 1 ÷ 0.2 = 5, however many cores there are. Making the serial part shorter is worth more than hardware.</p><p><i>VI: Amdahl: 1 ÷ 0,2 = 5, bao nhiêu nhân cũng vậy. Rút ngắn phần tuần tự đáng giá hơn mua phần cứng.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p>Two threads increment two different counters. Side by side in memory they are 8 times slower than 128 bytes apart. What is the cause?</p><p style=\"opacity:.75;font-size:.92em\"><i>Hai luồng tăng hai bộ đếm khác nhau. Đặt cạnh nhau trong bộ nhớ thì chậm gấp 8 lần so với cách 128 byte. Nguyên nhân là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Two threads may not write to one page<br><i style=\"opacity:.75\">Hai luồng không được ghi vào cùng một trang</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The page of the counters is written to disk<br><i style=\"opacity:.75\">Trang chứa bộ đếm bị ghi ra đĩa</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Both counters share one cache line, which moves between the cores<br><i style=\"opacity:.75\">Hai bộ đếm nằm chung một dòng cache, dòng đó chạy qua lại giữa hai nhân</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The compiler puts a hidden lock around variables that are neighbours in memory<br><i style=\"opacity:.75\">Trình biên dịch đặt khoá ngầm quanh các biến nằm cạnh nhau trong bộ nhớ</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>False sharing gives correct results and bad speed, so no test fails. Padding or per-thread counters repair it.</p><p><i>VI: False sharing cho kết quả đúng nhưng chậm, nên không test nào đỏ. Đệm thêm khoảng trống hoặc dùng bộ đếm riêng từng luồng là xong.</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p>The payment server charges the card and crashes before it can answer. The client retries. What prevents a second charge?</p><p style=\"opacity:.75;font-size:.92em\"><i>Máy chủ thu tiền rồi sập trước khi kịp trả lời. Client gửi lại. Thứ gì ngăn thu tiền lần hai?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "A key sent with both attempts, stored together with the charge<br><i style=\"opacity:.75\">Một khoá gửi kèm cả hai lần, được lưu cùng khoản thu</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "A second server that answers instead<br><i style=\"opacity:.75\">Một máy chủ thứ hai trả lời thay</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "A faster network between the two<br><i style=\"opacity:.75\">Mạng nhanh hơn giữa hai bên</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "A longer timeout in the client, so that it never has to send twice<br><i style=\"opacity:.75\">Thời gian chờ dài hơn ở client, để không bao giờ phải gửi hai lần</i>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The client cannot know whether the work was done. The key lets the server recognise the repeated wish and answer with the first result.</p><p><i>VI: Client không thể biết việc đã làm chưa. Khoá giúp máy chủ nhận ra mong muốn lặp lại và trả đúng kết quả lần đầu.</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p>A container has <code>--cpus=0.5</code>. A job that needs 200 ms of CPU runs alone in it. What do you observe?</p><p style=\"opacity:.75;font-size:.92em\"><i>Container có <code>--cpus=0.5</code>. Một việc cần 200 ms CPU chạy một mình trong đó. Bạn thấy gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "It runs evenly at half the clock speed for 200 ms<br><i style=\"opacity:.75\">Nó chạy đều ở nửa xung nhịp trong 200 ms</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "It runs on half of the cores for 200 ms<br><i style=\"opacity:.75\">Nó chạy trên một nửa số nhân trong 200 ms</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "It is killed after 100 ms<br><i style=\"opacity:.75\">Nó bị giết sau 100 ms</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "It runs at full speed in bursts and pauses, for about 350 to 400 ms<br><i style=\"opacity:.75\">Nó chạy hết tốc lực từng đợt rồi dừng, khoảng 350 tới 400 ms</i>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The quota is 50 ms of CPU in each period of 100 ms. When it is used up, the task waits for the next period.</p><p><i>VI: Hạn mức là 50 ms CPU trong mỗi chu kỳ 100 ms. Dùng hết thì phải chờ chu kỳ sau.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Dividing the whole job by the number of cores.|||Chia cả công việc cho số nhân."
+        },
+        {
+          "loi": "Retrying a payment without a key.|||Gửi lại lệnh thanh toán mà không có khoá."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Four networks for 16 nodes: links and diameter",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "topology",
+        "diameter",
+        "hypercube"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Sixteen nodes are joined as a ring, a 4 × 4 grid, a 4 × 4 torus (grid with wrap-around in both directions) and a 4-dimensional hypercube. The diameter is the largest number of hops between two nodes.</p><p><i>This set has 1 table. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mười sáu nút nối thành vòng, lưới 4 × 4, torus 4 × 4 (lưới có nối vòng cả hai chiều) và hypercube 4 chiều. Đường kính là số chặng lớn nhất giữa hai nút.</p><p><i>Bộ này có 1 bảng. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Links = sum of the links of all nodes ÷ 2.|||Số liên kết = tổng liên kết của mọi nút ÷ 2.",
+        "In a hypercube two nodes are neighbours when their binary numbers differ in one bit.|||Trong hypercube, hai nút kề nhau khi số nhị phân khác nhau đúng một bit."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Four networks for 16 nodes: links and diameter\n\nAnswer in the answer panel (no code needed).\n\n1. Count the links and find the diameter.Đếm số liên kết và tìm đường kính.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Four networks for 16 nodes: links and diameter — answer key\n\n1. Count the links and find the diameter.Đếm số liên kết và tìm đường kính.\n   - r1.links: 16\n   - r1.dia: 8\n   - r2.links: 24\n   - r2.dia: 6\n   - r3.links: 32\n   - r3.dia: 4\n   - r4.links: 32\n   - r4.dia: 4\n   Ring: 16 links, half way round is 8. Grid: 2 × 4 × 3 = 24 links, corner to corner 3 + 3 = 6. Torus: every node has 4 links, 16 × 4 ÷ 2 = 32, at most 2 + 2 = 4 hops. The 4-cube has exactly the same numbers; for larger machines the hypercube wins on diameter and pays with more links per node.VI: Vòng: 16 liên kết, xa nhất là nửa vòng 8. Lưới: 2 × 4 × 3 = 24 liên kết, góc tới góc 3 + 3 = 6. Torus: mỗi nút 4 liên kết, 16 × 4 ÷ 2 = 32, xa nhất 2 + 2 = 4 chặng. Hypercube 4 chiều cho đúng các số đó; máy lớn hơn thì hypercube thắng về đường kính và trả giá bằng nhiều liên kết hơn mỗi nút.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Ring: 16 links, half way round is 8. Grid: 2 × 4 × 3 = 24 links, corner to corner 3 + 3 = 6. Torus: every node has 4 links, 16 × 4 ÷ 2 = 32, at most 2 + 2 = 4 hops. The 4-cube has exactly the same numbers; for larger machines the hypercube wins on diameter and pays with more links per node.</p><p><i>VI: Vòng: 16 liên kết, xa nhất là nửa vòng 8. Lưới: 2 × 4 × 3 = 24 liên kết, góc tới góc 3 + 3 = 6. Torus: mỗi nút 4 liên kết, 16 × 4 ÷ 2 = 32, xa nhất 2 + 2 = 4 chặng. Hypercube 4 chiều cho đúng các số đó; máy lớn hơn thì hypercube thắng về đường kính và trả giá bằng nhiều liên kết hơn mỗi nút.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<p>Count the links and find the diameter.</p><p style=\"opacity:.75;font-size:.92em\"><i>Đếm số liên kết và tìm đường kính.</i></p>",
+            "cot": [
+              {
+                "ma": "k",
+                "ten": "topology"
+              },
+              {
+                "ma": "links",
+                "ten": "links"
+              },
+              {
+                "ma": "dia",
+                "ten": "diameter"
+              }
+            ],
+            "hang": [
+              {
+                "ma": "r1",
+                "o": {
+                  "k": "ring"
+                }
+              },
+              {
+                "ma": "r2",
+                "o": {
+                  "k": "grid"
+                }
+              },
+              {
+                "ma": "r3",
+                "o": {
+                  "k": "torus"
+                }
+              },
+              {
+                "ma": "r4",
+                "o": {
+                  "k": "hypercube"
+                }
+              }
+            ],
+            "dapAn": {
+              "r1.links": "16",
+              "r1.dia": "8",
+              "r2.links": "24",
+              "r2.dia": "6",
+              "r3.links": "32",
+              "r3.dia": "4",
+              "r4.links": "32",
+              "r4.dia": "4"
+            },
+            "giaiThich": "<p>Ring: 16 links, half way round is 8. Grid: 2 × 4 × 3 = 24 links, corner to corner 3 + 3 = 6. Torus: every node has 4 links, 16 × 4 ÷ 2 = 32, at most 2 + 2 = 4 hops. The 4-cube has exactly the same numbers; for larger machines the hypercube wins on diameter and pays with more links per node.</p><p><i>VI: Vòng: 16 liên kết, xa nhất là nửa vòng 8. Lưới: 2 × 4 × 3 = 24 liên kết, góc tới góc 3 + 3 = 6. Torus: mỗi nút 4 liên kết, 16 × 4 ÷ 2 = 32, xa nhất 2 + 2 = 4 chặng. Hypercube 4 chiều cho đúng các số đó; máy lớn hơn thì hypercube thắng về đường kính và trả giá bằng nhiều liên kết hơn mỗi nút.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Giving the border nodes of the grid four links.|||Cho nút ở rìa lưới bốn liên kết."
+        },
+        {
+          "loi": "Counting each link twice.|||Đếm mỗi liên kết hai lần."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A server that never charges twice",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "RPC retry",
+        "idempotency key"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Write <code>serve(calls)</code>. Each call is <code>{ key, name, amount }</code>; retries repeat the same <code>key</code>. Return <code>{ replies, balance }</code>. A new key charges the amount and answers <code>\"charged &lt;amount&gt;\"</code>. A repeated key charges nothing and answers exactly what was answered the first time. The same key with another name or amount is a mistake of the client: <code>\"error: key reused\"</code>. <code>balance</code> holds the total per name.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Viết <code>serve(calls)</code>. Mỗi lời gọi là <code>{ key, name, amount }</code>; gửi lại thì lặp đúng <code>key</code>. Trả <code>{ replies, balance }</code>. Khoá mới thì thu tiền và trả lời <code>\"charged &lt;amount&gt;\"</code>. Khoá lặp lại thì không thu gì và trả đúng câu đã trả lần đầu. Cùng khoá mà khác tên hoặc số tiền là lỗi của client: <code>\"error: key reused\"</code>. <code>balance</code> giữ tổng theo từng tên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "serve([{ key: 'k1', name: 'ann', amount: 100 }, { key: 'k1', name: 'ann', amount: 100 }, { key: 'k2', name: 'ann', amount: 100 }])",
+          "output": "{\"replies\":[\"charged 100\",\"charged 100\",\"charged 100\"],\"balance\":{\"ann\":200}}",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Remember for each key what was asked and what was answered.|||Với mỗi khoá, nhớ đã hỏi gì và đã trả lời gì.",
+        "Two purchases of the same amount have different keys; that is how they are told apart.|||Hai lần mua cùng số tiền có hai khoá khác nhau; nhờ vậy mới phân biệt được."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function serve(calls) {\n  const balance = {};\n  const replies = calls.map(({ name, amount }) => {\n    balance[name] = (balance[name] || 0) + amount;   // TODO: a retry charges again\n    return 'charged ' + amount;\n  });\n  return { replies, balance };\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function serve(calls) {\n  const balance = {};\n  const seen = new Map();\n  const replies = calls.map(({ key, name, amount }) => {\n    const old = seen.get(key);\n    if (old) return old.name === name && old.amount === amount ? old.reply : 'error: key reused';\n    balance[name] = (balance[name] || 0) + amount;\n    const reply = 'charged ' + amount;\n    seen.set(key, { name, amount, reply });   // stored together with the effect\n    return reply;\n  });\n  return { replies, balance };\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>With at-least-once delivery the network may repeat a request; the key turns the operation into an idempotent one. In a real system charge and key are written in one database transaction.</p>",
+      "solutionExplanationHtmlVi": "<p>Mạng kiểu gửi ít nhất một lần có thể lặp request; khoá biến thao tác thành idempotent. Ở hệ thống thật, khoản thu và khoá được ghi trong cùng một transaction.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "A retry, then a second purchase",
+              "vi": "Một lần gửi lại, rồi một lần mua thứ hai"
+            },
+            "goi": "serve([{ key: 'k1', name: 'ann', amount: 100 }, { key: 'k1', name: 'ann', amount: 100 }, { key: 'k2', name: 'ann', amount: 100 }])",
+            "mongDoi": {
+              "replies": [
+                "charged 100",
+                "charged 100",
+                "charged 100"
+              ],
+              "balance": {
+                "ann": 200
+              }
+            }
+          },
+          {
+            "moTa": {
+              "en": "Same key, other amount",
+              "vi": "Cùng khoá, khác số tiền"
+            },
+            "goi": "serve([{ key: 'k1', name: 'ann', amount: 100 }, { key: 'k1', name: 'ann', amount: 50 }, { key: 'k1', name: 'ann', amount: 100 }])",
+            "mongDoi": {
+              "replies": [
+                "charged 100",
+                "error: key reused",
+                "charged 100"
+              ],
+              "balance": {
+                "ann": 100
+              }
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 3",
+              "vi": "Ca ẩn 3"
+            },
+            "goi": "serve([{ key: 'a', name: 'bo', amount: 5 }, { key: 'a', name: 'cy', amount: 5 }])",
+            "mongDoi": {
+              "replies": [
+                "charged 5",
+                "error: key reused"
+              ],
+              "balance": {
+                "bo": 5
+              }
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "serve([])",
+            "mongDoi": {
+              "replies": [],
+              "balance": {}
+            },
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Recognising a repeat by name and amount: Ann may buy the same thing twice.|||Nhận ra lần lặp bằng tên và số tiền: Ann có thể mua cùng món hai lần."
+        },
+        {
+          "loi": "Storing the key after the answer was sent: a crash in between loses it.|||Lưu khoá sau khi đã gửi trả lời: sập ở giữa là mất."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -23,7 +23,7 @@ const taiLieu = doc('exe401-0-0-tai-lieu', '📚 Course materials & references||
 <ul>
 <li><a href="https://theleanstartup.com/" target="_blank" rel="noopener"><em>The Lean Startup</em> — Eric Ries</a> (build-measure-learn, MVP, validated learning)</li>
 <li><a href="https://www.strategyzer.com/library/the-business-model-canvas" target="_blank" rel="noopener"><em>Business Model Generation</em> — Osterwalder &amp; Pigneur</a> (Business Model Canvas)</li>
-<li><a href="https://en.wikipedia.org/wiki/Zero_to_One" target="_blank" rel="noopener"><em>Zero to One</em> — Peter Thiel</a> (từ 0 tới 1, lợi thế độc quyền)</li>
+<li><a href="https://en.wikipedia.org/wiki/Zero_to_One" target="_blank" rel="noopener"><em>Zero to One</em> — Peter Thiel</a> (from 0 to 1, the advantage of a monopoly)</li>
 </ul>
 <h3>🌐 Free courses &amp; docs</h3>
 <ul>
@@ -529,15 +529,15 @@ export default {
     requirements: 'Đã hoàn thành các môn EXE/nền tảng theo khung ngành Hệ thống thông tin. Nên có một ý tưởng khởi nghiệp ban đầu và sẵn sàng nói chuyện với người dùng thật. Xem điều kiện tiên quyết chính thức trên FLM.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & rubric trên FLM, sách khởi nghiệp, YC Startup School, công cụ, deliverable.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Đồ án khởi nghiệp là gì, deliverable, rubric, lộ trình 8 giai đoạn.', lessons: [intro] },
-    { title: 'Giai đoạn 1 — Ý tưởng & vấn đề|||Stage 1 — Idea & problem', description: 'Problem-solution fit, phỏng vấn vấn đề.', lessons: [c1, c1q] },
-    { title: 'Giai đoạn 2 — Thị trường & khách hàng|||Stage 2 — Market & customers', description: 'Customer discovery, TAM/SAM/SOM, đối thủ.', lessons: [c2, c2q] },
-    { title: 'Giai đoạn 3 — Business Model Canvas|||Stage 3 — Business Model Canvas', description: 'BMC 9 khối, đề xuất giá trị, doanh thu/chi phí.', lessons: [c3, c3q] },
-    { title: 'Giai đoạn 4 — MVP & sản phẩm|||Stage 4 — MVP & product', description: 'Các loại MVP, Build-Measure-Learn, ưu tiên.', lessons: [c4, c4q] },
-    { title: 'Giai đoạn 5 — Kiểm chứng & PMF|||Stage 5 — Validation & PMF', description: 'AARRR, metric ảo, pivot, product-market fit.', lessons: [c5, c5q] },
-    { title: 'Giai đoạn 6 — Go-to-market|||Stage 6 — Go-to-market', description: 'Kênh, phễu bán hàng, CAC/LTV, tăng trưởng.', lessons: [c6, c6q] },
-    { title: 'Giai đoạn 7 — Tài chính & gọi vốn|||Stage 7 — Finance & fundraising', description: 'Mô hình tài chính, runway, gọi vốn, pitch deck.', lessons: [c7, c7q] },
-    { title: 'Giai đoạn 8 — Vận hành, pháp lý & bảo vệ|||Stage 8 — Ops, legal & defense', description: 'Vận hành, pháp lý, sở hữu trí tuệ, mở rộng, bảo vệ.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & rubric trên FLM, sách khởi nghiệp, YC Startup School, công cụ, deliverable.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Đồ án khởi nghiệp là gì, deliverable, rubric, lộ trình 8 giai đoạn.', lessons: [intro] },
+    { title: 'Stage 1 — Idea & problem|||Giai đoạn 1 — Ý tưởng & vấn đề', description: 'Problem-solution fit, phỏng vấn vấn đề.', lessons: [c1, c1q] },
+    { title: 'Stage 2 — Market & customers|||Giai đoạn 2 — Thị trường & khách hàng', description: 'Customer discovery, TAM/SAM/SOM, đối thủ.', lessons: [c2, c2q] },
+    { title: 'Stage 3 — Business Model Canvas|||Giai đoạn 3 — Business Model Canvas', description: 'BMC 9 khối, đề xuất giá trị, doanh thu/chi phí.', lessons: [c3, c3q] },
+    { title: 'Stage 4 — MVP & product|||Giai đoạn 4 — MVP & sản phẩm', description: 'Các loại MVP, Build-Measure-Learn, ưu tiên.', lessons: [c4, c4q] },
+    { title: 'Stage 5 — Validation & PMF|||Giai đoạn 5 — Kiểm chứng & PMF', description: 'AARRR, metric ảo, pivot, product-market fit.', lessons: [c5, c5q] },
+    { title: 'Stage 6 — Go-to-market|||Giai đoạn 6 — Go-to-market', description: 'Kênh, phễu bán hàng, CAC/LTV, tăng trưởng.', lessons: [c6, c6q] },
+    { title: 'Stage 7 — Finance & fundraising|||Giai đoạn 7 — Tài chính & gọi vốn', description: 'Mô hình tài chính, runway, gọi vốn, pitch deck.', lessons: [c7, c7q] },
+    { title: 'Stage 8 — Ops, legal & defense|||Giai đoạn 8 — Vận hành, pháp lý & bảo vệ', description: 'Vận hành, pháp lý, sở hữu trí tuệ, mở rộng, bảo vệ.', lessons: [c8, c8q] },
   ],
 };

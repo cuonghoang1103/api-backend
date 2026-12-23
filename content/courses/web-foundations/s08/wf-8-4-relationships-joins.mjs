@@ -114,16 +114,16 @@ ${ra(OUT['_t8/out/n-plus-1'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">primary / foreign key</span><span class="v">khoá chính / khoá ngoại.</span></div>
-  <div class="kv"><span class="k">one-to-many</span><span class="v">một-nhiều — khoá ngoại nằm ở phía "nhiều".</span></div>
-  <div class="kv"><span class="k">many-to-many</span><span class="v">nhiều-nhiều — cần bảng nối.</span></div>
+  <div class="kv"><span class="k">primary / foreign key</span><span class="v">khoá chính / khoá ngoại — identifies a row / points to a row elsewhere.</span></div>
+  <div class="kv"><span class="k">one-to-many</span><span class="v">một-nhiều — the foreign key sits on the "many" side.</span></div>
+  <div class="kv"><span class="k">many-to-many</span><span class="v">nhiều-nhiều — needs a join table.</span></div>
   <div class="kv"><span class="k">join table</span><span class="v">bảng nối — post_tags.</span></div>
-  <div class="kv"><span class="k">INNER JOIN</span><span class="v">chỉ giữ cặp khớp.</span></div>
-  <div class="kv"><span class="k">LEFT JOIN</span><span class="v">giữ mọi dòng bên trái, thiếu thì NULL.</span></div>
-  <div class="kv"><span class="k">composite key</span><span class="v">khoá ghép — nhiều cột cùng làm khoá.</span></div>
-  <div class="kv"><span class="k">ON DELETE CASCADE</span><span class="v">xoá cha thì xoá theo con.</span></div>
-  <div class="kv"><span class="k">soft delete</span><span class="v">xoá mềm — đánh dấu thay vì xoá.</span></div>
-  <div class="kv"><span class="k">N+1 queries</span><span class="v">một truy vấn danh sách + một truy vấn mỗi dòng.</span></div>
+  <div class="kv"><span class="k">INNER JOIN</span><span class="v">chỉ giữ cặp khớp — keeps only matching pairs.</span></div>
+  <div class="kv"><span class="k">LEFT JOIN</span><span class="v">giữ mọi dòng bên trái, thiếu thì NULL — keeps every row on the left, NULL where there is no match.</span></div>
+  <div class="kv"><span class="k">composite key</span><span class="v">khoá ghép — several columns form the key together.</span></div>
+  <div class="kv"><span class="k">ON DELETE CASCADE</span><span class="v">xoá cha thì xoá theo con — deleting the parent deletes its children.</span></div>
+  <div class="kv"><span class="k">soft delete</span><span class="v">xoá mềm — marks the row instead of deleting it.</span></div>
+  <div class="kv"><span class="k">N+1 queries</span><span class="v">One query for the list + one query per row.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

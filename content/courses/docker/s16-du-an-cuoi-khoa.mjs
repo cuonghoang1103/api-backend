@@ -40,16 +40,16 @@ export default {
 <p>Slide 3–8 thuộc Bài 16.1 (đóng gói API và web), 9–13 thuộc 16.2 (Compose cho dev và prod), 14–18 thuộc 16.3 (CI, registry và script deploy), 19–25 thuộc 16.4 (tuần đầu trên production: sao lưu và tám sự cố kinh điển). Slide 26 là bản đồ cả khoá cho bài thi cuối; ba slide cuối là những sai lầm hay gặp, bảng tra nhanh và một buổi thực hành 45 phút. Mọi terminal trên slide là output THẬT ghi ngày 24/09/2026 trên một bản thu nhỏ nhưng chạy được của app (Docker Desktop 4.91 trên Mac M1, và Docker Engine 29.6 trên máy Linux cho thí nghiệm bind mount). "GHCR" trong phần diễn tập là một <code>registry:2</code> cục bộ có mật khẩu; workflow GitHub Actions viết đầy đủ và qua bộ soát lỗi nhưng không đẩy lên GitHub — slide nào liên quan đều ghi rõ.</p>
 </div>
 ${gallery('dk-16', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Sáu dịch vụ, hai mạng, một cổng'], [4, 'Ngày 0: Dockerfile nặng 2,2 GB'], [5, 'Quên .dockerignore: engine Prisma của Mac lọt vào'],
-  [6, 'Ba stage: cài → dựng → mang phần chạy đi'], [7, 'Engine Prisma đi theo nơi chạy prisma generate'], [8, 'Trước và sau, không root, dừng 0,14 s'],
-  [9, 'Ba file compose: nền, dev, prod'], [10, 'Hai mạng front/back'], [11, 'Thứ tự khởi động do healthcheck quyết định'],
-  [12, 'Dev: watch 1,8 s và Mailpit'], [13, 'Prod: viết trong YAML, kiểm bằng inspect'],
-  [14, 'Một commit qua sáu trạm'], [15, 'Workflow GitHub Actions'], [16, 'Tag theo commit, một tag hai kiến trúc'],
-  [17, 'deploy.sh: kéo → lên → kiểm → quay lui'], [18, 'Bản hỏng lên, 20 giây sau đã quay lui'],
-  [19, 'Sao lưu có khôi phục thử'], [20, 'Tám sự cố kinh điển'], [21, 'Hai kiểu chết: 137 và 1'],
-  [22, 'Sửa cấu hình bằng mv'], [23, 'ports: và mạng internal'], [24, '.env và múi giờ UTC'], [25, 'Đĩa đầy: đo trước khi dọn'],
-  [26, 'Cả khoá trong sáu cụm'], [27, 'Sai lầm hay gặp'], [28, 'Bảng tra nhanh'], [29, 'Thực hành chương 16'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Six services, two networks, exactly ONE port open to the outside', 'Sáu dịch vụ, hai mạng, một cổng']], [4, ['Day 0: a “just make it run” Dockerfile weighs 2.2 GB', 'Ngày 0: Dockerfile nặng 2,2 GB']], [5, ['No .dockerignore: the Mac\'s Prisma engine gets into the container', 'Quên .dockerignore: engine Prisma của Mac lọt vào']],
+  [6, ['Three stages: install → build → take only what runs', 'Ba stage: cài → dựng → mang phần chạy đi']], [7, ['The Prisma engine depends on where prisma generate ran', 'Engine Prisma đi theo nơi chạy prisma generate']], [8, ['Before and after: 3–8 times smaller, no root, stops in 0.14 s', 'Trước và sau, không root, dừng 0,14 s']],
+  [9, ['Three compose files: a shared base, dev loads itself, prod is called by name', 'Ba file compose: nền, dev, prod']], [10, ['Two networks: nginx cannot see db, db cannot reach the Internet', 'Hai mạng front/back']], [11, ['Healthchecks decide the startup order, not the order in the file', 'Thứ tự khởi động do healthcheck quyết định']],
+  [12, ['Dev: save a file → the API runs the new code after 1.8 seconds; mail goes to Mailpit', 'Dev: watch 1,8 s và Mailpit']], [13, ['Prod: write it once in compose.prod.yaml, verify with docker inspect', 'Prod: viết trong YAML, kiểm bằng inspect']],
+  [14, ['A commit reaches production through six stations', 'Một commit qua sáu trạm']], [15, ['The workflow: build two architectures with cache, then call exactly one script on the VPS', 'Workflow GitHub Actions']], [16, ['Tag by commit: one tag, two architectures, and always a way back', 'Tag theo commit, một tag hai kiến trúc']],
+  [17, ['deploy.sh: pull → up → check → on failure return to the old tag', 'deploy.sh: kéo → lên → kiểm → quay lui']], [18, ['A broken version goes up; less than 20 seconds later the old one is running again', 'Bản hỏng lên, 20 giây sau đã quay lui']],
+  [19, ['A backup is worth something only after a successful test restore', 'Sao lưu có khôi phục thử']], [20, ['Eight classic incidents: which symptom, and which command to type first', 'Tám sự cố kinh điển']], [21, ['Two ways to die: 137 was KILLED, 1 exited by itself', 'Hai kiểu chết: 137 và 1']],
+  [22, ['Editing a config file with mv: reload “succeeds” and nothing changes', 'Sửa cấu hình bằng mv']], [23, ['ports: with no IP opens to EVERY network, unless the service is only on an internal one', 'ports: và mạng internal']], [24, ['.env is only for Compose to interpolate; containers live on UTC by default', '.env và múi giờ UTC']], [25, ['Disk full: measure first, clean selectively, and never -a on a server in a panic', 'Đĩa đầy: đo trước khi dọn']],
+  [26, ['The whole course in six groups; the final exam covers all six evenly', 'Cả khoá trong sáu cụm']], [27, ['Common mistakes', 'Sai lầm hay gặp']], [28, ['Quick reference', 'Bảng tra nhanh']], [29, ['Chapter 16 practice', 'Thực hành chương 16']],
 ])}
 `,
     },
@@ -68,7 +68,7 @@ ${gallery('dk-16', [
 <p>Nothing in this chapter is new in isolation. Every technique was taught somewhere between Chapter 4 and Chapter 12. What is new is doing all of them at once, on one app, in the right order — and seeing how a mistake in one place (a missing <code>.dockerignore</code>) surfaces somewhere completely different (a Prisma error at start-up).</p>
 
 <h3>The project: a clinic appointment app</h3>
-${slide('dk-16', 3, 'Sáu dịch vụ, hai mạng, đúng MỘT cổng mở ra ngoài')}
+${slide('dk-16', 3, 'Six services, two networks, exactly ONE port open to the outside')}
 <p>The app is deliberately small but real, and every number in this chapter was measured on it: patients see the free slots for a day, book one, and get a confirmation e-mail; booking the same doctor at the same time twice returns <code>409</code>; the list of free slots is cached in Redis for 30 seconds. Six services:</p>
 <table>
 <tr><th>Service</th><th>What it is</th><th>Image</th></tr>
@@ -89,7 +89,7 @@ ${slide('dk-16', 3, 'Sáu dịch vụ, hai mạng, đúng MỘT cổng mở ra n
 └── .env           <span class="tok-comment"># in .gitignore, never committed</span></code></pre>
 
 <h3>Day 0: the Dockerfile that "just works"</h3>
-${slide('dk-16', 4, 'Ngày 0: Dockerfile “cho chạy được” nặng 2,2 GB')}
+${slide('dk-16', 4, 'Day 0: a “just make it run” Dockerfile weighs 2.2 GB')}
 <p>This is the Dockerfile most teams write first, copied from a tutorial. It is not stupid — every line does something reasonable — and both images build green:</p>
 <pre><code class="language-dockerfile">FROM node:22.23-bookworm
 WORKDIR /app
@@ -107,7 +107,7 @@ CMD ["npm", "start"]</code></pre>
 <p>Three separate costs are hiding in there. The base <code>node:22.23-bookworm</code> alone is 1.63 GB because it carries compilers and hundreds of Debian packages the app never calls (Lesson 6.2). <code>COPY . .</code> ships every file in the folder, including the 352 MB <code>node_modules</code> on your Mac (Lesson 4.1). And <code>npm start</code> makes npm, not your app, the PID 1 that receives <code>docker stop</code> (Lesson 1.3). The web image builds and even runs. The API does not.</p>
 
 <h3>Forget .dockerignore and your Mac's Prisma engine ends up in the image</h3>
-${slide('dk-16', 5, 'Quên .dockerignore: engine Prisma của Mac lọt vào container')}
+${slide('dk-16', 5, 'No .dockerignore: the Mac\'s Prisma engine gets into the container')}
 <pre><code class="language-bash">docker build -f Dockerfile.ngay0 -t api:ngay0 ./api
 docker run --rm --network thu -e DATABASE_URL=… api:ngay0</code></pre>
 <div class="out">#4 transferring context: 346.98MB 3.7s done
@@ -122,7 +122,7 @@ The following locations have been searched:
   /app/node_modules/@prisma/client
   /private/tmp/…/phongkham/api/node_modules/@prisma/client</div>
 <p>Read it in order. <code>COPY . .</code> carried the Mac's <code>node_modules</code> into the image. <code>npm install</code> looked at it, found every package already present, printed <code>up to date</code> in four seconds and installed nothing. So the Prisma client inside the image is the one generated on macOS, with a query engine compiled for <code>darwin-arm64</code> — a macOS library that a Linux process cannot load. The last line even leaks the absolute path on the laptop that built it.</p>
-<p>The fix is a <code>.dockerignore</code> next to the Dockerfile. It works like <code>.gitignore</code> but for the build context — the files Docker sends to the builder:</p>
+<p>The fix is a <code>.dockerignore</code> next to the Dockerfile. It looks like <code>.gitignore</code> but applies to the build context, the files Docker sends to the builder. Patterns are matched from the root of that folder, which is enough here because each app is built from its own folder:</p>
 <pre><code>node_modules      <span class="tok-comment"># installed INSIDE the image, for the image's OS</span>
 dist              <span class="tok-comment"># built INSIDE the image</span>
 .env*             <span class="tok-comment"># secrets never go into a layer (Lesson 1.2)</span>
@@ -133,7 +133,7 @@ Dockerfile*       <span class="tok-comment"># editing the Dockerfile should not 
 <p>Rebuilt from a fresh copy of the folder (so BuildKit could not reuse an earlier transfer), the context dropped from <strong>346.98 MB to 59.94 kB</strong>. And now <code>npm ci</code> inside the image installs everything from scratch, for Linux.</p>
 
 <h3>Three stages: install, build, ship only what runs</h3>
-${slide('dk-16', 6, 'Ba stage: cài → dựng → chỉ mang phần chạy đi')}
+${slide('dk-16', 6, 'Three stages: install → build → take only what runs')}
 <pre><code class="language-dockerfile"><span class="tok-comment"># syntax=docker/dockerfile:1</span>
 FROM node:22.23-alpine3.24 AS deps
 WORKDIR /app
@@ -180,7 +180,7 @@ CMD ["node", "dist/index.js"]</code></pre>
 <p>Build only the stage you ship with <code>--target runtime</code>. Without it, the builder still stops at the LAST stage in the file — which here happens to be <code>runtime</code> — but naming it makes the intent explicit and survives someone adding a stage at the bottom.</p>
 
 <h3>Prisma and libc: the engine follows where prisma generate ran</h3>
-${slide('dk-16', 7, 'Engine Prisma đi theo nơi chạy prisma generate')}
+${slide('dk-16', 7, 'The Prisma engine depends on where prisma generate ran')}
 <p>Prisma 5 and 6 (the versions most student projects use; this chapter uses 6.19.3) ship a native query engine: a compiled library, one file per operating system, C library and OpenSSL version. <code>prisma generate</code> — which <code>npm ci</code> runs for you through Prisma's postinstall — downloads the engine for the machine it runs on, plus any extra targets listed in <code>binaryTargets</code>. Three real outcomes, all measured for this chapter:</p>
 <table>
 <tr><th>Where <code>prisma generate</code> ran</th><th>Engine produced</th><th>Runs on</th><th>Result</th></tr>
@@ -226,7 +226,7 @@ CMD ["node", "server.js"]</code></pre>
 <div class="callout warn"><strong>The web runtime has no tini, on purpose — and that is fine here.</strong> Measured: <code>docker stop</code> on the web container returned after 0.121 s with exit code <code>143</code> (128 + 15: ended by SIGTERM, which is normal). The Next.js server reacts to SIGTERM itself. If your own server did not, <code>docker stop</code> would wait the full grace period and end with <code>137</code> — then add tini like the API.</div>
 
 <h3>Non-root, a real init, and a quick stop</h3>
-${slide('dk-16', 8, 'Trước và sau: nhỏ hơn 3–8 lần, không root, dừng trong 0,14 s')}
+${slide('dk-16', 8, 'Before and after: 3–8 times smaller, no root, stops in 0.14 s')}
 <pre><code class="language-bash">docker exec api sh -c 'id; touch /app/x'
 docker top api -o pid,user,args
 time docker stop api
@@ -273,7 +273,7 @@ SIGTERM — đóng server</div>
 <h3>🗂 Key terms</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">Build context</span><span class="v">The files Docker sends to the builder; <code>COPY</code> can only see these.</span></div>
-  <div class="kv"><span class="k">.dockerignore</span><span class="v">Patterns excluded from the build context, like <code>.gitignore</code> for images.</span></div>
+  <div class="kv"><span class="k">.dockerignore</span><span class="v">Patterns excluded from the build context, matched from its root (<code>**/</code> covers subfolders).</span></div>
   <div class="kv"><span class="k">Multi-stage build</span><span class="v">Several <code>FROM</code>s in one Dockerfile; only the last (or <code>--target</code>) stage becomes the image you ship.</span></div>
   <div class="kv"><span class="k">Query engine / binaryTargets</span><span class="v">Prisma's native library, compiled per OS, libc and OpenSSL; the list of extra platforms to download it for.</span></div>
   <div class="kv"><span class="k">libc (musl / glibc)</span><span class="v">The C library every native program links against; Alpine uses musl, Debian and Ubuntu use glibc.</span></div>
@@ -374,7 +374,7 @@ The following locations have been searched:
   /app/node_modules/@prisma/client
   /private/tmp/…/phongkham/api/node_modules/@prisma/client</div>
 <p>Đọc theo thứ tự. <code>COPY . .</code> chở <code>node_modules</code> của máy Mac vào ảnh. <code>npm install</code> nhìn vào đó, thấy gói nào cũng có sẵn, in <code>up to date</code> sau bốn giây và không cài gì cả. Nên Prisma client bên trong ảnh là bản đã sinh trên macOS, với query engine (bộ máy truy vấn) biên dịch cho <code>darwin-arm64</code> — một thư viện của macOS mà tiến trình Linux không nạp được. Dòng cuối còn để lộ cả đường dẫn tuyệt đối trên chiếc laptop đã build nó.</p>
-<p>Cách chữa là một file <code>.dockerignore</code> đặt cạnh Dockerfile. Nó giống <code>.gitignore</code> nhưng áp cho build context (ngữ cảnh dựng) — tập file Docker gửi sang cho bộ dựng:</p>
+<p>Cách chữa là một file <code>.dockerignore</code> đặt cạnh Dockerfile. Nó trông giống <code>.gitignore</code> nhưng áp cho build context (ngữ cảnh dựng), tức tập file Docker gửi sang cho bộ dựng. Mẫu được so từ gốc của thư mục đó, và ở đây vậy là đủ vì mỗi app được dựng từ thư mục riêng:</p>
 <pre><code>node_modules      <span class="tok-comment"># cài BÊN TRONG ảnh, cho đúng hệ điều hành của ảnh</span>
 dist              <span class="tok-comment"># dựng BÊN TRONG ảnh</span>
 .env*             <span class="tok-comment"># bí mật không bao giờ được vào một tầng ảnh (Bài 1.2)</span>
@@ -525,7 +525,7 @@ SIGTERM — đóng server</div>
 <h3>🗂 Thuật ngữ trong bài</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">Build context (ngữ cảnh dựng)</span><span class="v">Tập file Docker gửi cho bộ dựng; <code>COPY</code> chỉ nhìn thấy những file này.</span></div>
-  <div class="kv"><span class="k">.dockerignore (file bỏ qua)</span><span class="v">Các mẫu tên bị loại khỏi ngữ cảnh dựng, như <code>.gitignore</code> nhưng cho ảnh.</span></div>
+  <div class="kv"><span class="k">.dockerignore (file bỏ qua)</span><span class="v">Các mẫu tên bị loại khỏi ngữ cảnh dựng, so từ gốc của nó (<code>**/</code> là tính cả thư mục con).</span></div>
   <div class="kv"><span class="k">Multi-stage build (dựng nhiều stage)</span><span class="v">Nhiều <code>FROM</code> trong một Dockerfile; chỉ stage cuối (hoặc stage chọn bằng <code>--target</code>) thành ảnh đem đi.</span></div>
   <div class="kv"><span class="k">Query engine / binaryTargets (bộ máy truy vấn / các đích nhị phân)</span><span class="v">Thư viện mã máy của Prisma, biên dịch riêng theo hệ điều hành, libc và OpenSSL; danh sách nền tảng tải thêm engine.</span></div>
   <div class="kv"><span class="k">libc — musl / glibc (thư viện C)</span><span class="v">Thư viện C mọi chương trình mã máy đều liên kết tới; Alpine dùng musl, Debian và Ubuntu dùng glibc.</span></div>
@@ -607,7 +607,7 @@ SIGTERM — đóng server</div>
 <p class="lead">You now have two images. The same six services must run in two very different places: on your laptop, where you want to save a file and see the change in two seconds and read every e-mail the app sends; and on a 2 GB VPS, where nothing may be rebuilt, nothing may listen on a port it does not need, and a container that dies must come back on its own. This lesson writes that as three Compose files and proves each promise with a command.</p>
 
 <h3>Three files, one stack</h3>
-${slide('dk-16', 9, 'Ba file compose: nền dùng chung, dev tự nạp, prod gọi tên')}
+${slide('dk-16', 9, 'Three compose files: a shared base, dev loads itself, prod is called by name')}
 <p>The layout is the one from Lesson 9.5, applied to a real app:</p>
 <table>
 <tr><th>File</th><th>Holds</th><th>Loaded by</th></tr>
@@ -735,7 +735,7 @@ volumes:
 </table>
 
 <h3>Two networks: nginx cannot see the database, the database cannot see the Internet</h3>
-${slide('dk-16', 10, 'Hai mạng: nginx không thấy db, db không ra được Internet')}
+${slide('dk-16', 10, 'Two networks: nginx cannot see db, db cannot reach the Internet')}
 <p>A service name resolves only on a network both containers share (Lesson 8.3). So splitting the stack into <code>front</code> (nginx, web, api) and <code>back</code> (api, migrate, db, cache) writes your security policy as something Docker enforces, not something you promise. <code>internal: true</code> on <code>back</code> goes one step further: that network has no route out at all.</p>
 <pre><code class="language-bash">docker compose exec nginx wget -qO- -T 3 http://db:5432
 docker compose exec db wget -qO- -T 3 http://example.com
@@ -748,7 +748,7 @@ internal=true</div>
 <p>nginx cannot even resolve <code>db</code>. The database cannot resolve anything outside, so a compromised Postgres extension cannot phone home. The API, sitting on both networks, is the only bridge — and it reports itself healthy with its version.</p>
 
 <h3>Start-up order is decided by healthchecks, not by the order in the file</h3>
-${slide('dk-16', 11, 'Thứ tự khởi động do healthcheck quyết định, không do thứ tự trong file')}
+${slide('dk-16', 11, 'Healthchecks decide the startup order, not the order in the file')}
 <p><code>docker compose up -d --wait</code> starts everything that can start, then waits until every service is healthy (or, for one-shot services, has exited successfully), and returns a non-zero exit code if any is not. The chain for this stack, as <code>--wait</code> printed it on the laptop (the <code>Waiting</code>/<code>Running</code> lines are left out):</p>
 <div class="out"> Container dk16-phongkham-db-1 Healthy
  Container dk16-phongkham-migrate-1 Starting
@@ -776,7 +776,7 @@ dependency failed to start: container dk16-phongkham-api-1 has no healthcheck co
 <p>The Dockerfile HAS a <code>HEALTHCHECK</code> — in the <code>runtime</code> stage. The development override builds <code>target: dev</code>, which stops before that line, so the dev image has no healthcheck and <code>web</code>'s <code>condition: service_healthy</code> can never be satisfied. Moving the healthcheck into <code>compose.yaml</code> fixed it for every target at once. Rule: a healthcheck that other services depend on belongs in the Compose file.</p></div>
 
 <h3>Development: save a file, see the change; every e-mail goes to Mailpit</h3>
-${slide('dk-16', 12, 'Dev: Lưu file → API chạy mã mới sau 1,8 giây; thư đi vào Mailpit')}
+${slide('dk-16', 12, 'Dev: save a file → the API runs the new code after 1.8 seconds; mail goes to Mailpit')}
 <pre><code class="language-yaml"><span class="tok-comment"># compose.override.yaml — loaded automatically by plain "docker compose"</span>
 services:
   api:
@@ -833,7 +833,7 @@ api-1  | api dev nghe cổng 3000
 Mailpit is not in the production files, so Compose leaves it running rather than guess. Add <code>--remove-orphans</code>, or give dev and prod different project names (<code>-p phongkham-dev</code>).</div>
 
 <h3>Production: write it once, then check that Docker applied it</h3>
-${slide('dk-16', 13, 'Prod: viết một lần trong compose.prod.yaml, kiểm lại bằng docker inspect')}
+${slide('dk-16', 13, 'Prod: write it once in compose.prod.yaml, verify with docker inspect')}
 <pre><code class="language-yaml"><span class="tok-comment"># compose.prod.yaml — docker compose -f compose.yaml -f compose.prod.yaml …</span>
 x-log: &amp;log
   driver: json-file
@@ -1356,7 +1356,7 @@ TAG=dev</code></pre>
 <p>Two courses on this site go deeper into the tools themselves — <a href="/courses/github-actions">GitHub Actions</a> and <a href="/courses/deploy-vps">deploying to a VPS</a>. Here we stay on the Docker side: which image, with which tag, pulled and started in which order, checked how.</p>
 
 <h3>One commit, six stations</h3>
-${slide('dk-16', 14, 'Một commit đi tới production qua sáu trạm')}
+${slide('dk-16', 14, 'A commit reaches production through six stations')}
 <ol>
 <li><strong>git push</strong> to <code>main</code>.</li>
 <li><strong>GitHub Actions</strong> builds the <code>runtime</code> stage of both images for <code>linux/amd64</code> and <code>linux/arm64</code>, with a build cache stored in GitHub.</li>
@@ -1368,7 +1368,7 @@ ${slide('dk-16', 14, 'Một commit đi tới production qua sáu trạm')}
 <p>Everything except the GitHub part was run for real for this chapter. A password-protected <code>registry:2</code> on the laptop played GHCR, and a folder containing only the deploy files played the VPS. The workflow file is complete and passes <code>actionlint</code> 1.7.12, but it was not pushed to GitHub.</p>
 
 <h3>Tag by commit, not only latest</h3>
-${slide('dk-16', 16, 'Tag theo commit: một tag, hai kiến trúc, và luôn có đường quay lui')}
+${slide('dk-16', 16, 'Tag by commit: one tag, two architectures, and always a way back')}
 <pre><code class="language-bash">git log --oneline</code></pre>
 <div class="out">03c9ee3 nginx: gan thu muc; deploy.sh + smoke.sh
 12c9b80 compose: dua JWT_SECRET vao api
@@ -1379,7 +1379,7 @@ c2f59c1 api: them GET /api/doctors
 <p>Use the same length everywhere. <code>git rev-parse --short HEAD</code> usually prints 7 characters but prints more when 7 would be ambiguous in a big repository; the workflow below uses <code>&#36;{GITHUB_SHA::7}</code> (the first seven characters of the full hash) so CI and the server always agree.</p>
 
 <h3>The workflow, block by block</h3>
-${slide('dk-16', 15, 'Workflow: build hai kiến trúc có cache, rồi gọi đúng một script trên VPS')}
+${slide('dk-16', 15, 'The workflow: build two architectures with cache, then call exactly one script on the VPS')}
 <pre><code class="language-yaml"><span class="tok-comment"># .github/workflows/deploy.yml</span>
 name: build-and-deploy
 
@@ -1516,7 +1516,7 @@ Login Succeeded</div>
 <p>This second behaviour is what you will see on a Linux VPS or CI runner without a helper: the password, base64-encoded (not encrypted), inside <code>~/.docker/config.json</code>. That is why the VPS gets a token that can ONLY read packages, and why the file must stay <code>chmod 600</code>.</p>
 
 <h3>The server side: a folder, a script, a smoke test</h3>
-${slide('dk-16', 17, 'deploy.sh: kéo → lên → kiểm → hỏng thì tự quay về tag cũ')}
+${slide('dk-16', 17, 'deploy.sh: pull → up → check → on failure return to the old tag')}
 <p>On the server there is no source code — only what <code>git checkout … --</code> brought and the secrets:</p>
 <pre><code class="language-bash">ls -A /srv/phongkham</code></pre>
 <div class="out">.env
@@ -1569,7 +1569,7 @@ exit $fail</code></pre>
 </table>
 
 <h3>A bad release, rolled back by itself</h3>
-${slide('dk-16', 18, 'Bản hỏng lên, chưa tới 20 giây sau bản cũ đã chạy lại')}
+${slide('dk-16', 18, 'A broken version goes up; less than 20 seconds later the old one is running again')}
 <p>Commit <code>0fa642f</code> made the API refuse to start without a new <code>JWT_SECRET</code> variable, and nobody had wired that variable into the Compose file yet — a very ordinary mistake. First, what a hand-deploy without checks looks like once that image is up:</p>
 <pre><code class="language-bash">docker ps --filter name=phongkham-api --format '{{.Names}} {{.Status}}'
 ./smoke.sh; echo smoke=$?</code></pre>
@@ -2047,7 +2047,7 @@ nginx-1  | 2026-09-24T01:31:02.167226418Z 127.0.0.1 - - [24/Sep/2026:01:31:02 +0
 <p>Everything a container writes to stdout and stderr is what <code>docker logs</code> shows; the files behind it are capped by the <code>max-size</code>/<code>max-file</code> of Lesson 16.2 (Lesson 11.3 explains where they live). All timestamps are UTC — incident 8.</p>
 
 <h3>Backups you have restored at least once</h3>
-${slide('dk-16', 19, 'Sao lưu chỉ có giá trị khi đã khôi phục thử thành công')}
+${slide('dk-16', 19, 'A backup is worth something only after a successful test restore')}
 <pre><code class="language-bash">docker compose exec -T db pg_dump -U phongkham -Fc phongkham &gt; backup/phongkham-2026-09-24.dump
 ls -l backup/
 <span class="tok-comment"># restore into a throw-away Postgres — never into production to "test"</span>
@@ -2090,11 +2090,11 @@ total 16
 <p>"2 tables with data" are <code>bookings</code> and Prisma's <code>_prisma_migrations</code>. Run it from cron (<code>0 3 * * * cd /srv/phongkham &amp;&amp; ./sao-luu.sh</code>), and — this is the step people skip — copy the file OFF the server (your home machine, an S3-compatible bucket). A backup on the same disk as the database dies with the disk.</p>
 
 <h3>Eight classic incidents: where to look first</h3>
-${slide('dk-16', 20, 'Tám sự cố kinh điển: triệu chứng nào, gõ lệnh gì trước')}
+${slide('dk-16', 20, 'Eight classic incidents: which symptom, and which command to type first')}
 <p>Each incident below follows the same pattern: <strong>symptom</strong> (what you see) → <strong>diagnose</strong> (the first command) → <strong>rescue</strong> (get service back now) → <strong>prevent</strong> (so it never comes back) → <strong>chapter</strong> (where the mechanism is explained). The general method is Lesson 12.1: read <code>STATUS</code> before logs, then the exit code, then the logs, then <code>inspect</code>.</p>
 
 <h3>Incident 1 — exit 137: killed for memory</h3>
-${slide('dk-16', 21, 'Hai kiểu chết: 137 là bị GIẾT, 1 là tự thoát')}
+${slide('dk-16', 21, 'Two ways to die: 137 was KILLED, 1 exited by itself')}
 <pre><code class="language-bash">docker run --name oom --memory 128m --memory-swap 128m --entrypoint node &lt;api-image&gt; \\
   -e 'const a=[];let i=0;setInterval(()=&gt;{a.push(Buffer.alloc(20e6,1));console.log("đã giữ",(++i)*20,"MB")},100)'
 docker inspect oom -f 'ExitCode={{.State.ExitCode}} OOMKilled={{.State.OOMKilled}}'</code></pre>
@@ -2138,7 +2138,7 @@ RestartCount=12</div>
 <p>The two nginx lines are two different moments of the loop: <code>111: Connection refused</code> — the container existed but nothing listened yet; <code>113: Host is unreachable</code> — the container was between restarts and its address was gone. Note also the order in the API log: the server printed "listening" first and died a moment later, when Prisma loaded its engine. A healthcheck that only asks "is the port open?" could have said healthy in between; one that runs <code>SELECT 1</code> could not. A student project lost its API for seven minutes to this exact mix — an Alpine image carrying a <code>debian-openssl-3.0.x</code> engine because a build used the default <code>Dockerfile</code> instead of the right one.</p>
 
 <h3>Incident 3 — "no space left on device": the disk is full</h3>
-${slide('dk-16', 25, 'Đĩa đầy: đo trước, dọn có chọn lọc, và đừng bao giờ -a trên máy chủ lúc hoảng')}
+${slide('dk-16', 25, 'Disk full: measure first, clean selectively, and never -a on a server in a panic')}
 <p>This one was NOT reproduced — filling a real disk is exactly the kind of experiment this course forbids. What can be done safely is to measure. The laptop used to write this course:</p>
 <pre><code class="language-bash">docker system df</code></pre>
 <div class="out">TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
@@ -2180,7 +2180,7 @@ thiếu biến môi trường JWT_SECRET — dừng
 </table>
 
 <h3>Incident 5 — the database port open to the Internet</h3>
-${slide('dk-16', 23, 'ports: không ghi IP là mở cho MỌI mạng — trừ khi dịch vụ chỉ ở mạng internal')}
+${slide('dk-16', 23, 'ports: with no IP opens to EVERY network, unless the service is only on an internal one')}
 <p>Not reproduced with a public port — the rehearsal only ever bound <code>127.0.0.1</code>. Reading the merged configuration shows the difference without opening anything:</p>
 <pre><code class="language-bash"><span class="tok-comment"># lo-cong.yaml: ports: ["18166:5432"] — config only, NOT started</span>
 docker compose -f compose.yaml -f compose.prod.yaml -f lo-cong.yaml config db | grep -A4 ' ports:'
@@ -2209,7 +2209,7 @@ nc -z -w 3 127.0.0.1 18166 || echo đóng</code></pre>
 </table>
 
 <h3>Incident 6 — edited the config with mv; reload said OK; nothing changed</h3>
-${slide('dk-16', 22, 'Sửa file cấu hình bằng mv: reload “thành công”, không gì thay đổi')}
+${slide('dk-16', 22, 'Editing a config file with mv: reload “succeeds” and nothing changes')}
 <p>Reproduced on the Linux machine (Docker Engine 29.6), with a single file bind-mounted into nginx:</p>
 <pre><code class="language-bash">docker run -d --name ng -p 127.0.0.1:18167:80 -v $PWD/default.conf:/etc/nginx/conf.d/default.conf:ro nginx:1.27-alpine
 sleep 2; curl -s 127.0.0.1:18167
@@ -2241,7 +2241,7 @@ phien-ban-3</div>
 <p>A student project lived this twice in a row: its deploy script replaced <code>nginx.conf</code> with <code>mv</code>, <code>nginx -t</code> and <code>reload</code> passed, the script printed OK, and HTTP/2 stayed off and every cache header stayed wrong — until someone compared the hash from inside the container.</p>
 
 <h3>Incident 7 — the variable is in .env, but not in the container</h3>
-${slide('dk-16', 24, '.env chỉ để Compose nội suy; container mặc định sống ở UTC')}
+${slide('dk-16', 24, '.env is only for Compose to interpolate; containers live on UTC by default')}
 <pre><code class="language-bash"><span class="tok-comment"># .env on the server already contains JWT_SECRET=…</span>
 docker compose -f compose.yaml -f compose.prod.yaml config | grep -c JWT
 docker compose -f compose.yaml -f compose.prod.yaml config --environment | grep JWT
@@ -2752,7 +2752,7 @@ UTC
 <h2>The whole course in 20 situations</h2>
 <p class="lead">This is the last page of the course. Twenty questions, thirty minutes, spread evenly from "what a container is" to "the deploy that rolled itself back". None of them asks for a definition. Each describes something that went wrong — most of them things that really went wrong while this course was being written — and asks what you would do.</p>
 <p>How to take it: do it once without notes, in one sitting. Then read every explanation, including those of the questions you got right; the explanation says why the most tempting wrong answer is wrong, and that is where most of the learning is. If you score below 15, the checklist below tells you which part of the course to reread — use the "Chapter" column of the cheat sheet in slide 28 as your map.</p>
-${slide('dk-16', 26, 'Cả khoá trong sáu cụm — bài thi cuối khoá phủ đều cả sáu')}
+${slide('dk-16', 26, 'The whole course in six groups; the final exam covers all six evenly')}
 <h3>Self-check before you start</h3>
 <p>Tick what you can do WITHOUT looking anything up. Every line is a skill the course built, grouped the way slide 26 groups the chapters.</p>
 <ul>
@@ -2763,7 +2763,7 @@ ${slide('dk-16', 26, 'Cả khoá trong sáu cụm — bài thi cuối khoá ph�
 <li><strong>Beyond (13–15).</strong> I can give my team a Dev Container or a <code>watch</code> loop, run a throw-away database for tests, borrow a tool with <code>docker run --rm -v "$PWD":/w</code>, and explain why the <code>docker</code> group is effectively root.</li>
 <li><strong>The capstone (16).</strong> I can take an app from its first Dockerfile to a server that deploys by tag, checks itself and rolls back — and name the eight classic incidents with their first command.</li>
 </ul>
-${slide('dk-16', 28, 'Bảng tra nhanh Chương 16')}
+${slide('dk-16', 28, 'Quick reference: Chapter 16')}
 <p class="note-ct">Thank you for coming this far. Docker is now a tool you can reason about, not a list of commands to copy — and the proof is in the next thirty minutes.</p>
 </div>
 <div class="ml-vi">

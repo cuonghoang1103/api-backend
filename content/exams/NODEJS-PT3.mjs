@@ -73,7 +73,7 @@ export default {
 
         mcq({
           prompt: B(
-            'A payment job with <code>attempts: 3</code> and exponential backoff ended up charging the customer 300.000đ instead of 100.000đ. What is the actual defect?',
+            'A payment job with <code>attempts: 3</code> and exponential backoff ended up charging the customer 300,000đ instead of 100,000đ. What is the actual defect?',
             'Một job thanh toán đặt <code>attempts: 3</code> kèm backoff luỹ thừa cuối cùng trừ của khách 300.000đ thay vì 100.000đ. Khiếm khuyết THẬT SỰ nằm ở đâu?',
           ),
           options: [
@@ -102,14 +102,14 @@ export default {
           ],
           correct: 3,
           explanation: EX(
-            'A job is a Redis hash plus an id in a list — BullMQ is a library, not a broker, and the queue lives entirely in Redis, so the whole chapter-12 rulebook applies. Chapter 12 measured 162.616 keys evicted under pressure; if some are jobs, the work is gone and nothing tells you. A queue needs <code>noeviction</code> — the setting that lesson called dangerous for a cache is the required setting for a queue. Size it too: a waiting job is ~250 bytes, so a million-job backlog is 250MB.',
+            'A job is a Redis hash plus an id in a list — BullMQ is a library, not a broker, and the queue lives entirely in Redis, so the whole chapter-12 rulebook applies. Chapter 12 measured 162,616 keys evicted under pressure; if some are jobs, the work is gone and nothing tells you. A queue needs <code>noeviction</code> — the setting that lesson called dangerous for a cache is the required setting for a queue. Size it too: a waiting job is ~250 bytes, so a million-job backlog is 250MB.',
             'Một job là một hash Redis cộng với một id nằm trong list — BullMQ là thư viện chứ không phải một máy chủ môi giới, và hàng đợi nằm hoàn toàn trong Redis, nên toàn bộ luật của chương 12 đều áp dụng. Chương 12 đo được 162.616 khoá bị loại bỏ khi thiếu bộ nhớ; nếu vài khoá trong đó là job thì công việc biến mất và không ai báo bạn. Hàng đợi cần <code>noeviction</code> — cấu hình mà bài học kia gọi là nguy hiểm với một cache lại chính là cấu hình bắt buộc với một hàng đợi. Cũng nhớ tính dung lượng: một job đang chờ tốn ~250 byte, nên tồn đọng một triệu job là 250MB.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'Three processes all register the same recurring job at startup. With BullMQ\'s <code>upsertJobScheduler</code> the job fired 5 times in 1,3 seconds — not 15. With in-process <code>node-cron</code> or <code>setInterval</code>, what happens instead?',
+            'Three processes all register the same recurring job at startup. With BullMQ\'s <code>upsertJobScheduler</code> the job fired 5 times in 1.3 seconds — not 15. With in-process <code>node-cron</code> or <code>setInterval</code>, what happens instead?',
             'Ba tiến trình cùng đăng ký một job định kỳ lúc khởi động. Với <code>upsertJobScheduler</code> của BullMQ, job chạy 5 lần trong 1,3 giây — không phải 15. Với <code>node-cron</code> hay <code>setInterval</code> chạy trong tiến trình thì sao?',
           ),
           options: [
@@ -120,7 +120,7 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'The BullMQ schedule is state in Redis; a <code>node-cron</code> schedule is a timer inside a process. An in-process guard like <code>let _started = false</code> correctly prevents double-scheduling within one process and does absolutely nothing across three — which is why this bug is silent and arrives on the day someone adds a second container. Two more traps from the same lesson: cron patterns need an explicit <code>tz</code> (servers run UTC, so <code>&#x27;0 3 * * *&#x27;</code> fires at 10am in Vietnam), and a scheduled job should FAN OUT work (<code>addBulk</code>, one job per user) rather than do all 50.000 users itself.',
+            'The BullMQ schedule is state in Redis; a <code>node-cron</code> schedule is a timer inside a process. An in-process guard like <code>let _started = false</code> correctly prevents double-scheduling within one process and does absolutely nothing across three — which is why this bug is silent and arrives on the day someone adds a second container. Two more traps from the same lesson: cron patterns need an explicit <code>tz</code> (servers run UTC, so <code>&#x27;0 3 * * *&#x27;</code> fires at 10am in Vietnam), and a scheduled job should FAN OUT work (<code>addBulk</code>, one job per user) rather than do all 50,000 users itself.',
             'Lịch của BullMQ là trạng thái nằm trong Redis; lịch của <code>node-cron</code> là một bộ hẹn giờ nằm trong tiến trình. Một lá chắn kiểu <code>let _started = false</code> chặn đúng việc đăng ký trùng TRONG một tiến trình và hoàn toàn vô dụng khi có ba — nên lỗi này im lặng và bùng ra đúng ngày ai đó thêm container thứ hai. Thêm hai cái bẫy trong cùng bài: mẫu cron phải ghi rõ <code>tz</code> (máy chủ chạy giờ UTC, nên <code>&#x27;0 3 * * *&#x27;</code> nổ vào 10 giờ sáng giờ Việt Nam), và job định kỳ nên RẢI việc ra (<code>addBulk</code>, mỗi người dùng một job) chứ đừng tự ôm hết 50.000 người.',
           ),
         }),
@@ -128,7 +128,7 @@ export default {
         // ── Chương 14 — Kiểm thử ────────────────────────────────────────
         mcq({
           prompt: B(
-            'The same assertion measured three ways: unit with a fake repo 0,0006ms, integration through the app + a real database 5,5ms, e2e over real HTTP 3,3ms. How should you read that?',
+            'The same assertion measured three ways: unit with a fake repo 0.0006ms, integration through the app + a real database 5.5ms, e2e over real HTTP 3.3ms. How should you read that?',
             'Cùng một khẳng định đo theo ba cách: unit với repo giả 0,0006ms, tích hợp qua app + cơ sở dữ liệu thật 5,5ms, e2e qua HTTP thật 3,3ms. Nên đọc con số đó thế nào?',
           ),
           options: [
@@ -214,12 +214,12 @@ export default {
           options: [
             B('Add <code>retry: 3</code> to the config', 'Thêm <code>retry: 3</code> vào cấu hình'),
             B('One schema per test file — correct, and costs nothing (258ms against 260ms)', 'Mỗi file test một schema riêng — đúng, và gần như không tốn gì (258ms so với 260ms)'),
-            B('Turn off file parallelism — correct, and it costs 2,8× the test time', 'Tắt chạy song song — đúng, và tốn gấp 2,8 lần thời gian test'),
+            B('Turn off file parallelism — correct, and it costs 2.8× the test time', 'Tắt chạy song song — đúng, và tốn gấp 2,8 lần thời gian test'),
             B('Give each file its own table name inside the same schema', 'Cho mỗi file một tên bảng riêng trong cùng schema'),
           ],
           correct: 1,
           explanation: EX(
-            'Sequential runs convert your test time from O(max) to O(sum) forever — four files took 731ms sequentially against 260ms in parallel, and the gap widens with every file. <code>retry: 3</code> is not a fix at all: it turns a test that fails 30% of the time into one that fails 2,7% of the time and hides the shared state until it causes a production incident. For a single file, transaction + ROLLBACK is the fastest correct isolation — as long as the app is built around the same client that holds the transaction, not around the pool.',
+            'Sequential runs convert your test time from O(max) to O(sum) forever — four files took 731ms sequentially against 260ms in parallel, and the gap widens with every file. <code>retry: 3</code> is not a fix at all: it turns a test that fails 30% of the time into one that fails 2.7% of the time and hides the shared state until it causes a production incident. For a single file, transaction + ROLLBACK is the fastest correct isolation — as long as the app is built around the same client that holds the transaction, not around the pool.',
             'Chạy tuần tự biến thời gian test từ O(max) thành O(tổng) vĩnh viễn — bốn file mất 731ms khi tuần tự so với 260ms khi song song, và khoảng cách nới ra theo từng file thêm vào. <code>retry: 3</code> hoàn toàn không phải cách sửa: nó biến một bài đỏ 30% số lần thành đỏ 2,7% số lần và giấu luôn cái trạng thái dùng chung cho tới khi nó gây sự cố trên production. Với một file riêng lẻ thì transaction + ROLLBACK là cách cô lập đúng và nhanh nhất — miễn là app được dựng quanh CHÍNH client đang giữ transaction, chứ không phải quanh cái pool.',
           ),
         }),
@@ -227,7 +227,7 @@ export default {
         // ── Chương 15 — Quan sát hệ thống ───────────────────────────────
         mcq({
           prompt: B(
-            'Writing 100.000 log lines: <code>console.log</code> 408ms (245.102 lines/s) and a 20ms heartbeat late by up to 349ms; pino to a buffered file 190ms (525.407 lines/s) with the heartbeat late by 135ms. But pino with <code>sync: true</code> was 407,8ms. What is the real variable?',
+            'Writing 100,000 log lines: <code>console.log</code> 408ms (245,102 lines/s) and a 20ms heartbeat late by up to 349ms; pino to a buffered file 190ms (525,407 lines/s) with the heartbeat late by 135ms. But pino with <code>sync: true</code> was 407.8ms. What is the real variable?',
             'Ghi 100.000 dòng log: <code>console.log</code> mất 408ms (245.102 dòng/giây) và nhịp tim 20ms trễ tới 349ms; pino ghi file có đệm mất 190ms (525.407 dòng/giây), nhịp tim trễ 135ms. Nhưng pino đặt <code>sync: true</code> lại mất 407,8ms. Biến số THẬT là gì?',
           ),
           options: [
@@ -238,7 +238,7 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Structured logging is not slower — pino wrote MORE bytes (17,8MB against 10,9MB) in half the time. For 349ms nothing else ran: no request parsed, no promise resolved, no timer fired, and the thing that would log that spike is the thing being blocked. One container caveat that flips the sign: under Docker stdout is a pipe, so Node writes asynchronously and the blocking does not reproduce — instead bytes queue in memory and a stalled log consumer becomes a memory leak. Buffered-with-a-bound is the only answer that is neither.',
+            'Structured logging is not slower — pino wrote MORE bytes (17.8MB against 10.9MB) in half the time. For 349ms nothing else ran: no request parsed, no promise resolved, no timer fired, and the thing that would log that spike is the thing being blocked. One container caveat that flips the sign: under Docker stdout is a pipe, so Node writes asynchronously and the blocking does not reproduce — instead bytes queue in memory and a stalled log consumer becomes a memory leak. Buffered-with-a-bound is the only answer that is neither.',
             'Log có cấu trúc không hề chậm hơn — pino ghi NHIỀU byte hơn (17,8MB so với 10,9MB) trong nửa thời gian. Suốt 349ms đó không gì khác chạy: không request nào được phân tích, không promise nào giải quyết, không timer nào nổ, và thứ đáng lẽ ghi log về cú vọt đó chính là thứ đang bị chặn. Một lưu ý về container làm đảo dấu: trong Docker, stdout là ống nên Node ghi bất đồng bộ và hiện tượng chặn không tái hiện — bù lại byte dồn trong bộ nhớ, và một bên tiêu thụ log bị nghẹn sẽ thành rò rỉ bộ nhớ. Đệm CÓ GIỚI HẠN mới là câu trả lời không rơi vào cả hai.',
           ),
         }),
@@ -274,14 +274,14 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'The runtime is the only thing that knows which async chain you are currently on. And the cost objection is out of date: measured at 13.687 req/s baseline, AsyncLocalStorage with a child logger ran at 12.910 — the entire 6% was the extra middleware and the extra field, with the async-context machinery adding nothing measurable. Two operational details: honour an inbound <code>X-Request-ID</code> (with a length cap — an unbounded header is attacker-controlled) and echo it back, listing it in <code>Access-Control-Expose-Headers</code> so the front end can actually read it.',
+            'The runtime is the only thing that knows which async chain you are currently on. And the cost objection is out of date: measured at 13,687 req/s baseline, AsyncLocalStorage with a child logger ran at 12,910 — the entire 6% was the extra middleware and the extra field, with the async-context machinery adding nothing measurable. Two operational details: honour an inbound <code>X-Request-ID</code> (with a length cap — an unbounded header is attacker-controlled) and echo it back, listing it in <code>Access-Control-Expose-Headers</code> so the front end can actually read it.',
             'Chỉ có bản thân runtime mới biết bạn đang ở nhánh bất đồng bộ nào. Còn lời chê về chi phí thì đã lạc hậu: đo được mốc 13.687 req/giây, dùng AsyncLocalStorage kèm child logger vẫn 12.910 — toàn bộ 6% chênh lệch là do thêm middleware và thêm một trường trong dòng log, phần máy móc giữ ngữ cảnh bất đồng bộ gần như không tốn gì. Hai chi tiết vận hành: hãy tôn trọng <code>X-Request-ID</code> gửi tới (kèm chặn độ dài — header không giới hạn là thứ kẻ tấn công điều khiển được) và dội ngược nó lại, đồng thời liệt kê trong <code>Access-Control-Expose-Headers</code> để front-end thật sự đọc được.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'The same counter and histogram labelled by <code>user_id</code>, at 100.000 distinct users: process RSS 178 → 939MB, <code>/metrics</code> 74,52MB, 1.381ms to generate, 1.400.000 series. What rule prevents this?',
+            'The same counter and histogram labelled by <code>user_id</code>, at 100,000 distinct users: process RSS 178 → 939MB, <code>/metrics</code> 74.52MB, 1,381ms to generate, 1,400,000 series. What rule prevents this?',
             'Cùng bộ counter và histogram nhưng gắn nhãn <code>user_id</code>, với 100.000 người dùng khác nhau: RSS tiến trình 178 → 939MB, <code>/metrics</code> nặng 74,52MB, mất 1.381ms để sinh, 1.400.000 chuỗi. Quy tắc nào ngăn được chuyện đó?',
           ),
           options: [
@@ -292,14 +292,14 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'Method, route template, status code, environment, region — all writable. User id, request id, email, raw URL, error message — all unbounded, all forbidden. The histogram is the amplifier: each new label value creates twelve bucket series plus a sum and a count, so one careless id multiplies by fourteen. And note the incident shape: each scrape blocks the event loop for 1,4 seconds, then times out, then Prometheus marks the target down and pages you for an outage your monitoring caused. The genuinely dangerous version is not <code>user_id</code> (caught in review) but <code>error_message</code>, which looks bounded until one interpolates "note 8412 not found".',
+            'Method, route template, status code, environment, region — all writable. User id, request id, email, raw URL, error message — all unbounded, all forbidden. The histogram is the amplifier: each new label value creates twelve bucket series plus a sum and a count, so one careless id multiplies by fourteen. And note the incident shape: each scrape blocks the event loop for 1.4 seconds, then times out, then Prometheus marks the target down and pages you for an outage your monitoring caused. The genuinely dangerous version is not <code>user_id</code> (caught in review) but <code>error_message</code>, which looks bounded until one interpolates "note 8412 not found".',
             'Phương thức, mẫu route, mã trạng thái, môi trường, vùng — đều viết ra giấy được. Id người dùng, mã request, email, URL thô, thông điệp lỗi — đều vô hạn, đều bị cấm. Histogram là bộ khuếch đại: mỗi giá trị nhãn mới đẻ ra mười hai chuỗi khoảng cộng với một sum và một count, nên một cái id vô ý được nhân lên mười bốn lần. Và để ý hình dạng sự cố: mỗi lần thu thập chặn event loop 1,4 giây, rồi quá hạn, rồi Prometheus đánh dấu mục tiêu là chết và gọi bạn dậy vì một sự cố do chính hệ giám sát gây ra. Phiên bản thật sự nguy hiểm không phải <code>user_id</code> (cái đó bị bắt lúc review) mà là <code>error_message</code>, nhìn tưởng hữu hạn cho tới khi một cái nội suy ra "note 8412 not found".',
           ),
         }),
 
         mcq({
           prompt: B(
-            'A log sampler keeps 100% of 5xx and of anything slower than 1000ms, plus 1% of the rest — cutting 229,3MB to 2,3MB with no loss of incident data. Why must the 1% be chosen by a stable HASH of the request id rather than by <code>Math.random()</code>?',
+            'A log sampler keeps 100% of 5xx and of anything slower than 1000ms, plus 1% of the rest — cutting 229.3MB to 2.3MB with no loss of incident data. Why must the 1% be chosen by a stable HASH of the request id rather than by <code>Math.random()</code>?',
             'Một bộ lấy mẫu log giữ 100% lỗi 5xx và mọi request chậm hơn 1000ms, cộng 1% phần còn lại — cắt 229,3MB xuống 2,3MB mà không mất dữ liệu sự cố. Vì sao 1% đó phải chọn bằng HÀM BĂM ổn định trên mã request chứ không phải <code>Math.random()</code>?',
           ),
           options: [
@@ -318,25 +318,25 @@ export default {
         // ── Chương 16 — Hiệu năng ───────────────────────────────────────
         mcq({
           prompt: B(
-            'A CPU profile of a slow listing route reports: stringify 16,9%, renderNote 15,9%, crypto hash 14,5%, garbage collector 3,7%, and <code>RegExp: [^a-z0-9]+</code> 0,5%. Most developers would have rewritten the regex. What does the profile say to do?',
+            'A CPU profile of a slow listing route reports: stringify 16.9%, renderNote 15.9%, crypto hash 14.5%, garbage collector 3.7%, and <code>RegExp: [^a-z0-9]+</code> 0.5%. Most developers would have rewritten the regex. What does the profile say to do?',
             'Ảnh chụp CPU của một route liệt kê chậm cho thấy: stringify 16,9%, renderNote 15,9%, băm crypto 14,5%, bộ dọn rác 3,7%, và <code>RegExp: [^a-z0-9]+</code> 0,5%. Phần lớn lập trình viên sẽ đi viết lại regex. Ảnh chụp bảo phải làm gì?',
           ),
           options: [
-            B('Rewrite the regex — 0,5% compounds across requests', 'Viết lại regex — 0,5% sẽ cộng dồn qua các request'),
-            B('Stop redoing work that never changes: precompute, pre-serialise, and send fewer fields (285 → 3.550 req/s)', 'Thôi làm đi làm lại phần không hề đổi: tính sẵn, tuần tự hoá sẵn, và gửi ít trường hơn (285 → 3.550 req/giây)'),
+            B('Rewrite the regex — 0.5% compounds across requests', 'Viết lại regex — 0,5% sẽ cộng dồn qua các request'),
+            B('Stop redoing work that never changes: precompute, pre-serialise, and send fewer fields (285 → 3,550 req/s)', 'Thôi làm đi làm lại phần không hề đổi: tính sẵn, tuần tự hoá sẵn, và gửi ít trường hơn (285 → 3.550 req/giây)'),
             B('Reduce garbage collection by switching to object pools', 'Giảm dọn rác bằng cách dùng bể object'),
             B('Add more CPU cores; the route is compute-bound', 'Thêm nhân CPU; route này nghẽn tính toán'),
           ],
           correct: 1,
           explanation: EX(
-            'The four steps measured, one at a time: precompute (2,2×), pre-serialise (1,9× more), send only the fields the client renders — 365KB down to 86KB (2,8× more). 11,6× total, zero libraries changed. The GC line is a consequence, not a cause: 500 garbage objects per request means somebody has to clean them. Two profiling traps: profile UNDER LOAD (an idle profile is all "(idle)"), and let the process exit normally — <code>--cpu-prof</code> writes nothing on SIGKILL, which looks exactly like "profiling did not work".',
+            'The four steps measured, one at a time: precompute (2.2×), pre-serialise (1.9× more), send only the fields the client renders — 365KB down to 86KB (2.8× more). 11.6× total, zero libraries changed. The GC line is a consequence, not a cause: 500 garbage objects per request means somebody has to clean them. Two profiling traps: profile UNDER LOAD (an idle profile is all "(idle)"), and let the process exit normally — <code>--cpu-prof</code> writes nothing on SIGKILL, which looks exactly like "profiling did not work".',
             'Bốn bước đã đo, từng bước một: tính sẵn (2,2×), tuần tự hoá sẵn (thêm 1,9×), chỉ gửi những trường client thật sự hiển thị — 365KB còn 86KB (thêm 2,8×). Tổng 11,6 lần, không đổi một thư viện nào. Dòng bộ dọn rác là hệ quả chứ không phải nguyên nhân: mỗi request đẻ 500 object rác thì phải có ai đó đi dọn. Hai cái bẫy khi chụp profile: phải chụp DƯỚI TẢI (chụp lúc rảnh thì toàn "(idle)"), và phải để tiến trình thoát bình thường — <code>--cpu-prof</code> không ghi gì khi bị SIGKILL, nhìn y hệt "chụp profile không chạy".',
           ),
         }),
 
         mcq({
           prompt: B(
-            'A route spends 97,8% of its time in the database call. <code>EXPLAIN ANALYZE</code> says the query itself takes 0,030ms, while the application measures 5,107ms. Raising the pool from 10 to 50 dropped throughput from 2.935 to 2.747 req/s. What is going on?',
+            'A route spends 97.8% of its time in the database call. <code>EXPLAIN ANALYZE</code> says the query itself takes 0.030ms, while the application measures 5,107ms. Raising the pool from 10 to 50 dropped throughput from 2,935 to 2,747 req/s. What is going on?',
             'Một route tiêu 97,8% thời gian trong lời gọi cơ sở dữ liệu. <code>EXPLAIN ANALYZE</code> nói bản thân câu truy vấn mất 0,030ms, còn ứng dụng đo được 5,107ms. Nâng pool từ 10 lên 50 làm thông lượng tụt từ 2.935 xuống 2.747 req/giây. Chuyện gì đang xảy ra?',
           ),
           options: [
@@ -347,14 +347,14 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'With a pool of 1, the split was 16,125ms waiting for a connection against 0,741ms querying — the database was never busy; twenty requests were standing in line for one door. As the pool grows the wait collapses (16,1 → 0,07ms) and the query time rises (0,74 → 3,66ms): Little\'s Law, concurrency = throughput × latency. So EXPLAIN being fast means the PLAN is good, not that the query is fast. Instrument <code>pool.connect()</code> separately or export <code>pool.waitingCount</code> — a rising waitingCount says "raise the pool"; a flat one with rising query time says "the database is the limit, stop".',
+            'With a pool of 1, the split was 16,125ms waiting for a connection against 0.741ms querying — the database was never busy; twenty requests were standing in line for one door. As the pool grows the wait collapses (16.1 → 0.07ms) and the query time rises (0.74 → 3.66ms): Little\'s Law, concurrency = throughput × latency. So EXPLAIN being fast means the PLAN is good, not that the query is fast. Instrument <code>pool.connect()</code> separately or export <code>pool.waitingCount</code> — a rising waitingCount says "raise the pool"; a flat one with rising query time says "the database is the limit, stop".',
             'Với pool bằng 1, tỉ lệ là 16,125ms chờ kết nối so với 0,741ms thật sự truy vấn — cơ sở dữ liệu chưa bao giờ bận; hai mươi request đang xếp hàng trước một cánh cửa. Pool càng to thì phần chờ càng sụp (16,1 → 0,07ms) và thời gian truy vấn càng tăng (0,74 → 3,66ms): định luật Little, đồng thời = thông lượng × độ trễ. Vậy EXPLAIN nhanh nghĩa là KẾ HOẠCH tốt, chứ không có nghĩa câu truy vấn nhanh. Hãy đo riêng <code>pool.connect()</code> hoặc phát ra <code>pool.waitingCount</code> — waitingCount tăng nghĩa là "nâng pool"; waitingCount phẳng mà thời gian truy vấn tăng nghĩa là "cơ sở dữ liệu đã tới giới hạn, dừng lại".',
           ),
         }),
 
         mcq({
           prompt: B(
-            'Compressing an 87KB JSON response: brotli quality 4 gives 1.691 bytes in 0,31ms; brotli quality 11 gives 1.918 bytes in 151,99ms and drops a live server to 22 req/s. What is the correct reading?',
+            'Compressing an 87KB JSON response: brotli quality 4 gives 1,691 bytes in 0.31ms; brotli quality 11 gives 1,918 bytes in 151.99ms and drops a live server to 22 req/s. What is the correct reading?',
             'Nén một phản hồi JSON 87KB: brotli quality 4 cho 1.691 byte trong 0,31ms; brotli quality 11 cho 1.918 byte trong 151,99ms và kéo một máy chủ thật xuống còn 22 req/giây. Đọc thế nào cho đúng?',
           ),
           options: [
@@ -365,14 +365,14 @@ export default {
           ],
           correct: 3,
           explanation: EX(
-            'At quality 11 brotli switches to a much larger window and a far more aggressive search, and on small repetitive data that search settles on a worse partition than the cheap heuristic finds. "Higher is better" is an assumption, not a property. Decompression is free and identical for both algorithms (0,08ms), which is why the client side of this decision does not matter and the server side does. And if you have nginx or a CDN in front, compress there: it uses different CPU, in optimised C, and can cache the compressed result.',
+            'At quality 11 brotli switches to a much larger window and a far more aggressive search, and on small repetitive data that search settles on a worse partition than the cheap heuristic finds. "Higher is better" is an assumption, not a property. Decompression is free and identical for both algorithms (0.08ms), which is why the client side of this decision does not matter and the server side does. And if you have nginx or a CDN in front, compress there: it uses different CPU, in optimised C, and can cache the compressed result.',
             'Ở quality 11, brotli chuyển sang cửa sổ lớn hơn nhiều và một phép tìm kiếm hung hăng hơn hẳn, và với dữ liệu nhỏ lặp lại thì phép tìm ấy dừng ở một cách chia tệ hơn cả cách rẻ tiền. "Càng cao càng tốt" là một giả định, không phải một tính chất. Giải nén thì miễn phí và như nhau ở cả hai thuật toán (0,08ms), nên phía client của quyết định này không quan trọng còn phía máy chủ thì có. Và nếu đã có nginx hay CDN đứng trước thì hãy nén ở đó: nó dùng CPU khác, viết bằng C tối ưu, và cache được kết quả đã nén.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'Forking one Node process per core took a CPU-bound route from 8.708 to 29.542 req/s (3,4×) and an I/O-bound route from 1.253 to 1.325 (5,7%). Before reaching for <code>cluster</code>, what should you check — and what breaks when you fork?',
+            'Forking one Node process per core took a CPU-bound route from 8,708 to 29,542 req/s (3.4×) and an I/O-bound route from 1,253 to 1,325 (5.7%). Before reaching for <code>cluster</code>, what should you check — and what breaks when you fork?',
             'Fork mỗi nhân CPU một tiến trình Node đưa route nặng CPU từ 8.708 lên 29.542 req/giây (3,4 lần) và route nghẽn I/O từ 1.253 lên 1.325 (5,7%). Trước khi với tay tới <code>cluster</code>, cần kiểm tra gì — và fork thì hỏng cái gì?',
           ),
           options: [
@@ -383,14 +383,14 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'High idle (&gt;60%) means you are I/O-bound and cluster will not help; low idle (&lt;30%) means it will, roughly up to the core count. And even for CPU work more is not better: on a ten-core machine throughput peaked at FOUR workers (29.542) and fell to 25.112 at ten, because the load generator, nginx, the log shipper and context switching all want cores too. The silent breakage is cron: a nightly billing job written for one process starts sending four invoices the day someone sets WORKERS=4, and nothing errors.',
+            'High idle (&gt;60%) means you are I/O-bound and cluster will not help; low idle (&lt;30%) means it will, roughly up to the core count. And even for CPU work more is not better: on a ten-core machine throughput peaked at FOUR workers (29,542) and fell to 25,112 at ten, because the load generator, nginx, the log shipper and context switching all want cores too. The silent breakage is cron: a nightly billing job written for one process starts sending four invoices the day someone sets WORKERS=4, and nothing errors.',
             'Idle cao (&gt;60%) nghĩa là bạn nghẽn I/O và cluster sẽ không giúp gì; idle thấp (&lt;30%) nghĩa là có giúp, gần như tuyến tính tới khoảng số nhân. Mà ngay cả với việc nặng CPU thì nhiều hơn cũng không tốt hơn: trên máy mười nhân, thông lượng đạt đỉnh ở BỐN worker (29.542) rồi tụt còn 25.112 ở mười, vì bộ tạo tải, nginx, bộ gom log và việc chuyển ngữ cảnh cũng đều đòi nhân. Chỗ hỏng âm thầm nhất là cron: một job tính tiền ban đêm viết cho một tiến trình sẽ gửi bốn hoá đơn đúng ngày ai đó đặt WORKERS=4, và không có lỗi nào cả.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'A healthy Node app went from 56,6MB to 122,5MB RSS and then stopped (123,3 → 123,4MB). A leaking one went 57 → 162 → 232 → 351,5MB. What distinguishes them, and what is the fix for the leaking <code>Map</code> cache?',
+            'A healthy Node app went from 56.6MB to 122.5MB RSS and then stopped (123.3 → 123.4MB). A leaking one went 57 → 162 → 232 → 351.5MB. What distinguishes them, and what is the fix for the leaking <code>Map</code> cache?',
             'Một app Node khoẻ mạnh đi từ 56,6MB lên 122,5MB RSS rồi dừng (123,3 → 123,4MB). Một app rò rỉ đi 57 → 162 → 232 → 351,5MB. Phân biệt bằng gì, và sửa cái cache <code>Map</code> rò rỉ thế nào?',
           ),
           options: [
@@ -401,25 +401,25 @@ export default {
           ],
           correct: 3,
           explanation: EX(
-            'The first doubling is V8 growing its heap to a working size — which is why "RSS is 120MB, is that bad?" is unanswerable and "RSS rose 90MB over 100.000 requests and has not stopped" is a diagnosis. A five-word LRU (<code>if (cache.size &gt;= 1000) cache.delete(cache.keys().next().value)</code>) kept the whole benefit at 2,3MB instead of 295MB and unbounded. Two related traps: the <code>MaxListenersExceededWarning</code> suggests raising the limit — do not, that silences the alarm and keeps the leak; and Buffers live OUTSIDE the V8 heap, so a process at 200MB heap and 1,5GB RSS dies by container limit with exit 137 and no stack trace.',
+            'The first doubling is V8 growing its heap to a working size — which is why "RSS is 120MB, is that bad?" is unanswerable and "RSS rose 90MB over 100,000 requests and has not stopped" is a diagnosis. A five-word LRU (<code>if (cache.size &gt;= 1000) cache.delete(cache.keys().next().value)</code>) kept the whole benefit at 2.3MB instead of 295MB and unbounded. Two related traps: the <code>MaxListenersExceededWarning</code> suggests raising the limit — do not, that silences the alarm and keeps the leak; and Buffers live OUTSIDE the V8 heap, so a process at 200MB heap and 1.5GB RSS dies by container limit with exit 137 and no stack trace.',
             'Cú tăng gấp đôi đầu tiên là V8 mở heap tới kích thước làm việc — vì thế câu "RSS 120MB, có tệ không?" là câu không trả lời được, còn "RSS tăng 90MB qua 100.000 request và chưa dừng" mới là một chẩn đoán. Một cái LRU dài đúng một dòng (<code>if (cache.size &gt;= 1000) cache.delete(cache.keys().next().value)</code>) giữ nguyên toàn bộ lợi ích của cache mà chỉ tốn 2,3MB thay vì 295MB và không giới hạn. Hai cái bẫy liên quan: cảnh báo <code>MaxListenersExceededWarning</code> khuyên nâng giới hạn — đừng, làm thế là tắt chuông báo mà vẫn giữ nguyên chỗ rò; và Buffer nằm NGOÀI heap của V8, nên một tiến trình heap 200MB mà RSS 1,5GB sẽ chết vì giới hạn container với mã thoát 137 và không có stack trace nào.',
           ),
         }),
 
         mcq({
           prompt: B(
-            '<code>fast-json-stringify</code> really is 1,39× faster than <code>JSON.stringify</code> on a 112KB payload. On the route from chapter 16.2, where serialisation is 0,8% of request time, what does adopting it buy?',
+            '<code>fast-json-stringify</code> really is 1.39× faster than <code>JSON.stringify</code> on a 112KB payload. On the route from chapter 16.2, where serialisation is 0.8% of request time, what does adopting it buy?',
             '<code>fast-json-stringify</code> đúng là nhanh hơn <code>JSON.stringify</code> 1,39 lần với payload 112KB. Trên route ở bài 16.2, nơi tuần tự hoá chiếm 0,8% thời gian mỗi request, việc áp dụng nó mua được gì?',
           ),
           options: [
-            B('About 39%, since the library is 1,39× faster', 'Khoảng 39%, vì thư viện nhanh hơn 1,39 lần'),
+            B('About 39%, since the library is 1.39× faster', 'Khoảng 39%, vì thư viện nhanh hơn 1,39 lần'),
             B('It doubles throughput once the schema is compiled', 'Nó gấp đôi thông lượng khi lược đồ đã được biên dịch'),
-            B('About 0,23% — a day of work, a schema to maintain and a new dependency', 'Khoảng 0,23% — một ngày công, một lược đồ phải nuôi và một phụ thuộc mới'),
+            B('About 0.23% — a day of work, a schema to maintain and a new dependency', 'Khoảng 0,23% — một ngày công, một lược đồ phải nuôi và một phụ thuộc mới'),
             B('Nothing measurable, because it is slower on small objects', 'Không đo được gì, vì nó chậm hơn với object nhỏ'),
           ],
           correct: 2,
           explanation: EX(
-            'A speed-up in isolation means nothing until you know what fraction of the total it touches. Compare: pre-serialising made the same work 22.000× faster by NOT DOING it. The chapter\'s ranking is the takeaway — (1) do less work: cache 120×, index 222×, fewer fields 2,8×, keep-alive 9,4×; (2) do it once: precompute, batch; (3) do it elsewhere: queue, CDN, nginx; (4) add hardware: cluster 3,4×; (5) make it faster: 1,0–1,4×, LAST. Every large win removes work; every small win makes the same work faster.',
+            'A speed-up in isolation means nothing until you know what fraction of the total it touches. Compare: pre-serialising made the same work 22,000× faster by NOT DOING it. The chapter\'s ranking is the takeaway — (1) do less work: cache 120×, index 222×, fewer fields 2.8×, keep-alive 9.4×; (2) do it once: precompute, batch; (3) do it elsewhere: queue, CDN, nginx; (4) add hardware: cluster 3.4×; (5) make it faster: 1.0–1.4×, LAST. Every large win removes work; every small win makes the same work faster.',
             'Một con số nhanh hơn khi đứng riêng chẳng có nghĩa gì cho tới khi bạn biết nó chạm vào bao nhiêu phần trăm tổng thể. So sánh xem: tuần tự hoá sẵn làm đúng công việc đó nhanh hơn 22.000 lần bằng cách KHÔNG LÀM nó. Bảng xếp hạng của chương mới là thứ đáng mang theo — (1) bớt việc: cache 120×, chỉ mục 222×, ít trường hơn 2,8×, keep-alive 9,4×; (2) làm một lần: tính sẵn, gom lô; (3) làm chỗ khác: hàng đợi, CDN, nginx; (4) thêm phần cứng: cluster 3,4×; (5) làm nhanh hơn: 1,0–1,4×, LÀM SAU CÙNG. Mọi thắng lợi lớn đều đến từ bỏ bớt việc; mọi thắng lợi nhỏ đều đến từ làm cùng công việc ấy nhanh hơn.',
           ),
         }),
@@ -427,7 +427,7 @@ export default {
         // ── Chương 17 — Docker & triển khai ─────────────────────────────
         mcq({
           prompt: B(
-            'The same app: <code>FROM node:22</code> + <code>COPY . .</code> + <code>npm install</code> gives 440MB; <code>node:22-alpine</code> + <code>npm ci --omit=dev</code> gives 58,8MB. Your app uses <code>sharp</code>. Which base do you pick?',
+            'The same app: <code>FROM node:22</code> + <code>COPY . .</code> + <code>npm install</code> gives 440MB; <code>node:22-alpine</code> + <code>npm ci --omit=dev</code> gives 58.8MB. Your app uses <code>sharp</code>. Which base do you pick?',
             'Cùng một ứng dụng: <code>FROM node:22</code> + <code>COPY . .</code> + <code>npm install</code> ra 440MB; <code>node:22-alpine</code> + <code>npm ci --omit=dev</code> ra 58,8MB. Ứng dụng của bạn có dùng <code>sharp</code>. Chọn ảnh nền nào?',
           ),
           options: [
@@ -438,14 +438,14 @@ export default {
           ],
           correct: 3,
           explanation: EX(
-            'Pure-JavaScript packages do not care; anything with a <code>.node</code> binary does — sharp, bcrypt, canvas. They either fail to install, silently fall back to a slower pure-JS path, or crash at runtime on a code path you did not test. Multi-stage is what recovers most of the size anyway: build with the toolchain and devDependencies in a stage you throw away, copy only <code>node_modules</code> (production) and <code>dist</code> into the runner — 77,5MB, and the compiler never ships. Three runner lines earn their place regardless of size: <code>ENV NODE_ENV=production</code>, <code>USER node</code> (containers default to ROOT), and <code>npm ci</code> rather than <code>npm install</code>.',
+            'Pure-JavaScript packages do not care; anything with a <code>.node</code> binary does — sharp, bcrypt, canvas. They either fail to install, silently fall back to a slower pure-JS path, or crash at runtime on a code path you did not test. Multi-stage is what recovers most of the size anyway: build with the toolchain and devDependencies in a stage you throw away, copy only <code>node_modules</code> (production) and <code>dist</code> into the runner — 77.5MB, and the compiler never ships. Three runner lines earn their place regardless of size: <code>ENV NODE_ENV=production</code>, <code>USER node</code> (containers default to ROOT), and <code>npm ci</code> rather than <code>npm install</code>.',
             'Gói thuần JavaScript thì không quan tâm; thứ gì có nhị phân <code>.node</code> mới quan tâm — sharp, bcrypt, canvas. Chúng hoặc cài không nổi, hoặc âm thầm rơi về nhánh JS thuần chậm hơn, hoặc cài xong rồi sập lúc chạy ở một nhánh mã bạn chưa test. Dù sao thì multi-stage mới là thứ lấy lại phần lớn dung lượng: build kèm bộ công cụ và devDependencies trong một giai đoạn rồi vứt đi, chỉ chép <code>node_modules</code> (bản production) và <code>dist</code> sang giai đoạn chạy — 77,5MB, và trình biên dịch không bao giờ lên máy chủ. Ba dòng trong giai đoạn chạy đáng giá bất kể dung lượng: <code>ENV NODE_ENV=production</code>, <code>USER node</code> (container mặc định chạy bằng ROOT), và <code>npm ci</code> chứ không phải <code>npm install</code>.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'Swapping two lines made every rebuild 5,6× slower (0,54s → 3,00s) after a one-line source change:' + code(
+            'Swapping two lines made every rebuild 5.6× slower (0.54s → 3.00s) after a one-line source change:' + code(
               '# A\n' +
               'COPY package*.json ./\n' +
               'RUN npm ci --omit=dev\n' +
@@ -472,7 +472,7 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Put what rarely changes at the top and what changes every commit at the bottom. The 5,6× here is on a three-package project; on a real backend with native modules and a sharp binary download, that reinstall is minutes on every deploy, forever, purely because of line order. Pair it with a four-line <code>.dockerignore</code> (<code>node_modules</code>, <code>.git</code>, <code>.env</code>, <code>dist</code>): it took the build context from 64,27MB to 235 bytes, the build from 6,33s to 3,06s, and removed 17,6MB of the HOST\'s node_modules — compiled for the wrong architecture — from the image.',
+            'Put what rarely changes at the top and what changes every commit at the bottom. The 5.6× here is on a three-package project; on a real backend with native modules and a sharp binary download, that reinstall is minutes on every deploy, forever, purely because of line order. Pair it with a four-line <code>.dockerignore</code> (<code>node_modules</code>, <code>.git</code>, <code>.env</code>, <code>dist</code>): it took the build context from 64.27MB to 235 bytes, the build from 6.33s to 3.06s, and removed 17.6MB of the HOST\'s node_modules — compiled for the wrong architecture — from the image.',
             'Hãy đặt thứ ít đổi lên trên và thứ đổi mỗi commit xuống dưới. Con số 5,6 lần ở đây là trên dự án ba gói; với một backend thật có module native và một lần tải nhị phân sharp thì lần cài lại ấy tính bằng phút, ở mọi lần deploy, mãi mãi, chỉ vì thứ tự dòng. Đi kèm là một file <code>.dockerignore</code> bốn dòng (<code>node_modules</code>, <code>.git</code>, <code>.env</code>, <code>dist</code>): nó đưa ngữ cảnh build từ 64,27MB xuống 235 byte, build từ 6,33s còn 3,06s, và gỡ 17,6MB node_modules của MÁY BẠN — biên dịch cho sai kiến trúc — ra khỏi ảnh.',
           ),
         }),
@@ -493,12 +493,12 @@ export default {
           options: [
             B('They need a longer <code>stop_grace_period</code>', 'Chúng cần <code>stop_grace_period</code> dài hơn'),
             B('Only the exec form of CMD supports HEALTHCHECK', 'Chỉ dạng exec của CMD mới hỗ trợ HEALTHCHECK'),
-            B('SIGTERM goes to PID 1: npm killed its child and <code>sh</code> forwards nothing', 'SIGTERM đi tới PID 1: npm giết tiến trình con, còn <code>sh</code> không chuyển tiếp gì'),
+            B('SIGTERM goes to PID 1, and with npm or <code>sh</code> in front it never reaches node', 'SIGTERM đi tới PID 1, mà có npm hay <code>sh</code> đứng trước thì node không nhận được'),
             B('They did run the handler, but their log output was lost', 'Chúng có chạy hàm xử lý, chỉ là phần log bị mất'),
           ],
           correct: 2,
           explanation: EX(
-            'The shutdown handler exists in the source, is correct, and has never once executed in production — the client of a 3-second request simply gets a dropped connection on every deploy. Getting the signal is necessary and not sufficient: on Docker 29.5.3 a bare <code>docker stop</code> killed the container after ~1,26s (exit 137 = 128+9 = SIGKILL) while the request needed 3 seconds, so set <code>stop_grace_period</code> explicitly. If the entrypoint must run a script (migrations), end it with <code>exec node dist/index.js</code> — <code>exec</code> replaces the shell so node becomes PID 1.',
+            'The shutdown handler exists in the source, is correct, and has never once executed in production — the client of a 3-second request simply gets a dropped connection on every deploy. Getting the signal is necessary and not sufficient: on Docker 29.5.3 a bare <code>docker stop</code> killed the container after ~1.26s (exit 137 = 128+9 = SIGKILL) while the request needed 3 seconds, so set <code>stop_grace_period</code> explicitly. If the entrypoint must run a script (migrations), end it with <code>exec node dist/index.js</code> — <code>exec</code> replaces the shell so node becomes PID 1.',
             'Hàm tắt êm có trong mã nguồn, viết đúng, và chưa từng chạy lấy một lần trên production — người dùng có request kéo dài 3 giây chỉ đơn giản là bị cắt kết nối ở mọi lần deploy. Nhận được tín hiệu là điều kiện cần chứ chưa đủ: trên Docker 29.5.3, lệnh <code>docker stop</code> trần giết container sau ~1,26 giây (mã thoát 137 = 128+9 = SIGKILL) trong khi request cần 3 giây, nên phải đặt rõ <code>stop_grace_period</code>. Nếu entrypoint bắt buộc phải chạy script (chạy migration) thì hãy kết thúc bằng <code>exec node dist/index.js</code> — <code>exec</code> thay thế shell nên node trở thành PID 1.',
           ),
         }),
@@ -590,12 +590,12 @@ export default {
           options: [
             B('It makes the system easier to test', 'Nó làm hệ thống dễ kiểm thử hơn'),
             B('Teams are stepping on each other: conflicts, deploy queues, fear of the file', 'Các đội đang giẫm chân nhau: xung đột, xếp hàng chờ deploy, ngại đụng vào file'),
-            B('The codebase has grown past 80.000 lines of TypeScript', 'Mã nguồn đã vượt quá 80.000 dòng TypeScript'),
+            B('The codebase has grown past 80,000 lines of TypeScript', 'Mã nguồn đã vượt quá 80.000 dòng TypeScript'),
             B('Microservices scale better once the load gets real', 'Microservice mở rộng tốt hơn khi tải thật sự lớn'),
           ],
           correct: 1,
           explanation: EX(
-            'A service boundary that does not match a team boundary is pure cost — one person maintaining six services has all the failure modes and none of the benefit. The scaling argument is already refuted by measurement: chapter 16 got 3,4× from clustering a CPU-bound route and 5,7% from an I/O-bound one, and 97,8% of this system\'s request time is inside a database call. What splitting definitely costs: every function call can now fail (timeout, retry, partial success), JOINs become three network calls plus an in-memory merge, and transactions disappear — payment succeeded, inventory failed, and now you need idempotency keys, compensating actions and a reconciliation job. The default that is right more often than it is chosen: a modular monolith, split later when a specific measured pain arrives.',
+            'A service boundary that does not match a team boundary is pure cost — one person maintaining six services has all the failure modes and none of the benefit. The scaling argument is already refuted by measurement: chapter 16 got 3.4× from clustering a CPU-bound route and 5.7% from an I/O-bound one, and 97.8% of this system\'s request time is inside a database call. What splitting definitely costs: every function call can now fail (timeout, retry, partial success), JOINs become three network calls plus an in-memory merge, and transactions disappear — payment succeeded, inventory failed, and now you need idempotency keys, compensating actions and a reconciliation job. The default that is right more often than it is chosen: a modular monolith, split later when a specific measured pain arrives.',
             'Một ranh giới dịch vụ không trùng với ranh giới đội ngũ thì thuần tuý là chi phí — một người nuôi sáu dịch vụ thì hứng đủ mọi kiểu hỏng mà chẳng được lợi ích nào. Lý lẽ về mở rộng đã bị chính phép đo bác bỏ: chương 16 lời 3,4 lần khi cluster một route nặng CPU và chỉ 5,7% với route nghẽn I/O, mà 97,8% thời gian mỗi request của hệ thống này nằm trong một lời gọi cơ sở dữ liệu. Còn tách ra thì chắc chắn phải trả: mọi lời gọi hàm giờ đều hỏng được (quá hạn, thử lại, thành công một phần), JOIN biến thành ba lời gọi mạng cộng một phép gộp trong bộ nhớ, và transaction biến mất — trừ tiền xong, trừ kho hỏng, và giờ bạn cần idempotency key, hành động bù trừ, cùng một job đối soát. Lựa chọn mặc định đúng nhiều hơn số lần được chọn: một khối nguyên có mô-đun rõ ràng, tách sau khi một nỗi đau cụ thể đã đo được thật sự xuất hiện.',
           ),
         }),

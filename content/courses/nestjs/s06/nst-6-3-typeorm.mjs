@@ -6,19 +6,19 @@
  * migration:generate sinh đúng DROP + ADD, sửa tay thành ALTER COLUMN TYPE, migration:run ⇒ dữ liệu giữ 3,2. repo.ts: thiếu
  * forFeature ⇒ "argument BookingRepository"; transaction bằng EntityManager; relations ⇒ JOIN.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'spring-boot', bai: 'sb-6-3-quan-he-jpa', title: 'Spring Boot 6.3 — Quan hệ JPA', sub: 'Để so: @ManyToOne/@OneToMany, LAZY/EAGER ở Hibernate.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'spring-boot', bai: 'sb-8-1-vi-sao-flyway', title: 'Spring Boot 8.1 — Vì sao cần Flyway', sub: 'ddl-auto=update là synchronize:true của Hibernate — cùng một bài học.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'prisma-orm', bai: 'pr-6-5-tren-production', title: 'Prisma ORM 6.5 — Migration trên production', sub: 'Quy trình migration an toàn — áp dụng y nguyên cho TypeORM.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'spring-boot', bai: 'sb-6-3-quan-he-jpa', title: 'Spring Boot 6.3 — Relationships: @ManyToOne, @OneToMany, @ManyToMany|||Spring Boot 6.3 — Quan hệ JPA', sub: 'For comparison: @ManyToOne/@OneToMany, LAZY/EAGER in Hibernate.|||Để so: @ManyToOne/@OneToMany, LAZY/EAGER ở Hibernate.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'spring-boot', bai: 'sb-8-1-vi-sao-flyway', title: 'Spring Boot 8.1 — Why not rely on Hibernate ddl-auto|||Spring Boot 8.1 — Vì sao cần Flyway', sub: 'ddl-auto=update is Hibernate\'s synchronize:true: the same lesson.|||ddl-auto=update là synchronize:true của Hibernate — cùng một bài học.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'prisma-orm', bai: 'pr-6-5-tren-production', title: 'Prisma ORM 6.5 — Migrations in production|||Prisma ORM 6.5 — Migration trên production', sub: 'A safe migration process; it applies unchanged to TypeORM.|||Quy trình migration an toàn — áp dụng y nguyên cho TypeORM.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
   nguon('📘', 'NestJS — Database (TypeORM)', 'TypeOrmModule.forRoot/forRootAsync, forFeature, @InjectRepository.', 'https://docs.nestjs.com/techniques/database'),
-  nguon('🧯', 'GitLab — Postmortem of database outage of January 31 (2017)', 'Mất ~6 giờ dữ liệu; 5 cơ chế sao lưu không cái nào dùng được ngay.', 'https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/'),
+  nguon('🧯', 'GitLab — Postmortem of database outage of January 31 (2017)', 'About 6 hours of data lost; of 5 backup mechanisms, none was usable right away.|||Mất ~6 giờ dữ liệu; 5 cơ chế sao lưu không cái nào dùng được ngay.', 'https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/'),
 ].join('\n');
 const MA_ENT = "// entities.ts — giống JPA: lớp + decorator ⇒ bảng\nimport { Column, CreateDateColumn, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn, VersionColumn } from 'typeorm';\n\n@Entity('rooms')\nexport class Room {\n  @PrimaryGeneratedColumn() id: number;\n  @Column({ unique: true }) code: string;\n  @Column(process.env.DOI_TEN ? { name: 'seats' } : {}) capacity: number;   // DOI_TEN=1: \"chỉ đổi tên cột cho đẹp\"\n  @Column({ type: process.env.DOI_KIEU ? 'smallint' : 'integer', default: 0 }) floor: number;   // DOI_KIEU=1: \"int phí chỗ, đổi smallint\"\n  @OneToMany(() => Booking, (b) => b.room) bookings: Booking[];\n}\n\n@Entity('bookings')\nexport class Booking {\n  @PrimaryGeneratedColumn() id: number;\n  @ManyToOne(() => Room, (r) => r.bookings, { nullable: false }) room: Room;\n  @Column() studentId: string;\n  @Column({ type: 'timestamptz' }) start: Date;\n  @Column({ type: 'timestamptz' }) end: Date;\n  @Column({ default: 'PENDING' }) status: string;\n  @VersionColumn() version: number;\n  @CreateDateColumn({ type: 'timestamptz' }) createdAt: Date;\n}";
 const MA_SYNC = "@Injectable()\nclass RoomsService {\n  constructor(@InjectRepository(Room) private readonly rooms: Repository<Room>) {}\n  async seedNeuRong() { if (!(await this.rooms.count())) await this.rooms.save([{ code: 'AL-301', capacity: 30, floor: 3 }, { code: 'BE-205', capacity: 24, floor: 2 }]); }\n  list() { return this.rooms.find({ order: { id: 'ASC' } }); }\n}\n@Module({ imports: [TypeOrmModule.forFeature([Room, Booking])], providers: [RoomsService] })\nclass RoomsModule {}\n\n@Module({ imports: [\n  TypeOrmModule.forRootAsync({ useFactory: () => ({\n    type: 'postgres', url: process.env.TYPEORM_URL, entities: [Room, Booking],\n    synchronize: true,                                   // ⚠ so lược đồ với entity rồi ALTER ngay khi khởi động\n    logging: process.env.SQL ? ['schema', 'query'] : ['schema'],\n  }) }),\n  RoomsModule,\n] })\nclass AppModule {}";
@@ -132,8 +132,8 @@ export default {
 <li>synchronize silently destroyed data on a type change; migrations make the same change reviewable — and fixable.</li>
 <li>Refuse to start when migrations are pending; run migrations as a deliberate deploy step.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -227,8 +227,8 @@ ${NGUON}
 <li>synchronize xoá dữ liệu trong im lặng khi đổi kiểu; migration biến cùng thay đổi đó thành thứ review được — và sửa được.</li>
 <li>Từ chối khởi động khi còn migration chờ; chạy migration như một bước triển khai có chủ đích.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

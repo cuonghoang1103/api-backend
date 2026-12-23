@@ -164,7 +164,7 @@ export const b4l14 = [
        <li>They should reflect the tone and emotion of your verbal communication.</li>
        <li><span class="nhan">Eye contact</span> — <strong>the single most important facial gesture</strong>: the speaker's gaze that engages audience members.</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Khi lời và mặt mâu thuẫn:</strong> the audience believes the face. Saying "we are confident about this timeline" while grimacing tells them the opposite, and they will act on what they saw.</p>`,
+     <p class="pitfall co-tieu-de"><strong>When words and face disagree:</strong> the audience believes the face. Saying "we are confident about this timeline" while grimacing tells them the opposite, and they will act on what they saw.</p>`,
     `<p class="y-chinh">🎯 Cử chỉ khuôn mặt là việc dùng nét mặt để bộc lộ cảm xúc và thái độ mà không cần lời.</p>
      <ul>
        <li>Chúng có thể <strong>củng cố hoặc mâu thuẫn</strong> với lời nói, và sức tác động thì không thể xem nhẹ.</li>
@@ -241,7 +241,7 @@ export const b4l14 = [
        <li><span class="nhan">Simple</span> — they should <em>simplify</em> the concepts they illustrate.</li>
        <li><span class="nhan">Consistent</span> — reinforce continuity by using the same visual style.</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Bẫy phổ biến nhất:</strong> a slide that is correct but dense fails "clear" and "simple" at once. Cutting content is the fix; shrinking the font is not.</p>`,
+     <p class="pitfall co-tieu-de"><strong>The most common trap:</strong> a slide that is correct but dense fails "clear" and "simple" at once. Cutting content is the fix; shrinking the font is not.</p>`,
     `<p class="y-chinh">🎯 Bốn tiêu chí, và đó chính là phiếu chấm cho slide của bạn.</p>
      <ul>
        <li><span class="nhan">To</span> — ai cũng đọc được; đạt chuẩn "nhìn từ hàng ghế cuối".</li>
@@ -303,7 +303,7 @@ export const b4l14 = [
        <li>Handouts of your visuals afterwards</li>
        <li>Check the room beforehand · have a backup plan</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Hai mục cuối là bảo hiểm:</strong> checking the room and having a backup are the only two items that protect you when the projector fails five minutes before a graded presentation.</p>`,
+     <p class="pitfall co-tieu-de"><strong>The last two items are insurance:</strong> checking the room and having a backup are the only two items that protect you when the projector fails five minutes before a graded presentation.</p>`,
     `<p class="y-chinh">🎯 Mười một quy tắc thực dụng (cột trái sáu, cột phải năm).</p>
      <ul class="hai-cot">
        <li>Giữ slide đơn giản</li>

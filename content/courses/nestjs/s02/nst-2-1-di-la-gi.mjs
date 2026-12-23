@@ -5,20 +5,20 @@
  * vong-tdz.ts (vòng giữa hai class ESM ⇒ ReferenceError lúc nạp), bài tập container2.ts + baitap.ts (useExisting, transient).
  */
 import G21 from '../giang/nst-02-1.mjs';
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'typescript', bai: 'typescript-14-4-decorators', title: 'TypeScript 14.4 — Decorator', sub: 'Cú pháp decorator từ đầu — bài này dùng nó để đọc kiểu tham số constructor.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'spring-boot', bai: 'sb-3-1-ioc-container', title: 'Spring Boot 3.1 — IoC container và bean', sub: 'Cùng ý tưởng ở Java: ApplicationContext là container của Spring.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-3-1-phan-loai', title: 'Testing 3.1 — Stub, mock, spy, fake', sub: 'DI cho bạn chỗ để cắm bản giả; bài này phân loại các bản giả.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'typescript', bai: 'typescript-14-4-decorators', title: 'TypeScript 14.4 — Decorator', sub: 'Decorator syntax from scratch: this lesson uses it to read constructor parameter types.|||Cú pháp decorator từ đầu — bài này dùng nó để đọc kiểu tham số constructor.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'spring-boot', bai: 'sb-3-1-ioc-container', title: 'Spring Boot 3.1 — The IoC container and beans|||Spring Boot 3.1 — IoC container và bean', sub: 'The same idea in Java: ApplicationContext is the Spring container.|||Cùng ý tưởng ở Java: ApplicationContext là container của Spring.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-3-1-phan-loai', title: 'Testing 3.1 — Stub, mock, spy, fake', sub: 'DI gives you the place to plug in a double; this lesson classifies the doubles.|||DI cho bạn chỗ để cắm bản giả; bài này phân loại các bản giả.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📄', 'Martin Fowler — Inversion of Control Containers and the Dependency Injection pattern (2004)', 'Bài gốc đặt tên "dependency injection", phân biệt constructor/setter injection và service locator.', 'https://martinfowler.com/articles/injection.html'),
-  nguon('📘', 'NestJS Docs — Providers', 'Nest đọc kiểu tham số constructor để tiêm phụ thuộc — đúng điều bạn tự viết trong bài.', 'https://docs.nestjs.com/providers'),
-  nguon('📘', 'TypeScript Handbook — Decorators: Metadata', 'emitDecoratorMetadata ghi design:paramtypes; interface bị xoá thành Object.', 'https://www.typescriptlang.org/docs/handbook/decorators.html#metadata'),
+  nguon('📄', 'Martin Fowler — Inversion of Control Containers and the Dependency Injection pattern (2004)', 'The article that named "dependency injection" and separated constructor/setter injection from the service locator.|||Bài gốc đặt tên "dependency injection", phân biệt constructor/setter injection và service locator.', 'https://martinfowler.com/articles/injection.html'),
+  nguon('📘', 'NestJS Docs — Providers', 'Nest reads constructor parameter types to inject dependencies: exactly what you write by hand in this lesson.|||Nest đọc kiểu tham số constructor để tiêm phụ thuộc — đúng điều bạn tự viết trong bài.', 'https://docs.nestjs.com/providers'),
+  nguon('📘', 'TypeScript Handbook — Decorators: Metadata', 'emitDecoratorMetadata writes design:paramtypes; interfaces are erased to Object.|||emitDecoratorMetadata ghi design:paramtypes; interface bị xoá thành Object.', 'https://www.typescriptlang.org/docs/handbook/decorators.html#metadata'),
 ].join('\n');
 
 const DO_THI = `BookingsService
@@ -137,8 +137,8 @@ export default {
 <li>Interfaces become <code>Object</code> in metadata ⇒ use a class, an abstract class or an explicit token.</li>
 <li>Two classes depending on each other in ESM crash at load time, before Nest runs.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Bài 2.1</span>
@@ -229,8 +229,8 @@ ${NGUON}
 <li>Interface thành <code>Object</code> trong metadata ⇒ dùng class, abstract class hoặc token tường minh.</li>
 <li>Hai class phụ thuộc lẫn nhau trong ESM sập ngay lúc nạp, trước khi Nest kịp chạy.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

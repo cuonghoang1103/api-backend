@@ -237,7 +237,7 @@ const L81 = {
 </ol>
 <div class="callout ok"><strong>Cách nhớ:</strong> <em>công cụ</em> thì xâm lấn; <em>ảnh hưởng</em> lên SUT là probe effect. Tên gọi lấy từ vật lý (đo một thứ là làm xáo trộn nó); "Heisenbug" là chơi chữ từ tên Heisenberg.</div>`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — classify twelve real tools</h3>
+    bi(`<h3>Worked example — classify twelve real tools</h3>
 <p>For each tool name the ISTQB group, whether it is a (D) tool, and whether it is intrusive. Try it yourself before reading the answer column.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>Tool</th><th>ISTQB group → tool type</th><th>(D)?</th><th>Intrusive?</th></tr></thead>
@@ -888,7 +888,7 @@ const L82 = {
 </ul>
 <p class="nhan">Examples</p>
 <ul>
-<li><strong>OWASP ZAP, Burp Suite</strong> — web attacks such as SQL injection, XSS.</li>
+<li><strong>ZAP (formerly OWASP ZAP), Burp Suite</strong> — web attacks such as SQL injection, XSS.</li>
 <li><strong>Nmap</strong> — ports.</li>
 <li><strong>John the Ripper, Hashcat</strong> — password strength.</li>
 <li><strong>Dependency scanners</strong> — Snyk, OWASP Dependency-Check.</li>
@@ -906,7 +906,7 @@ const L82 = {
 </ul>
 <p class="nhan">Ví dụ</p>
 <ul>
-<li><strong>OWASP ZAP, Burp Suite</strong> — tấn công web như SQL injection, XSS.</li>
+<li><strong>ZAP (tên cũ OWASP ZAP), Burp Suite</strong> — tấn công web như SQL injection, XSS.</li>
 <li><strong>Nmap</strong> — cổng.</li>
 <li><strong>John the Ripper, Hashcat</strong> — độ mạnh mật khẩu.</li>
 <li><strong>Công cụ quét thư viện phụ thuộc</strong> — Snyk, OWASP Dependency-Check.</li>
@@ -967,7 +967,7 @@ const L82 = {
 </ul>
 <p class="ghi-chu">Hình này lấy từ syllabus cũ: chưa có CI, BDD hay công cụ giám sát, và "debug" là hoạt động phát triển được debugger hỗ trợ chứ không phải công cụ test. Logic vẫn đúng: công cụ của developer nằm thấp trên chữ V, công cụ hướng nghiệp vụ nằm cao.</p>`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — a tool chain for an online shop</h3>
+    bi(`<h3>Worked example — a tool chain for an online shop</h3>
 <p><strong>Situation.</strong> A team of 6 developers and 2 testers builds a Java/Spring online shop with a React front end, two-week sprints, and a legal requirement to protect customer data. For each need, pick the tool <em>type</em> (that is what the exam asks) and an example product.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Need</th><th>ISTQB tool type (group)</th><th>Example</th></tr></thead>
@@ -1404,7 +1404,7 @@ const L83 = {
 </ol>
 <p class="ghi-chu">Lỗi đánh máy trên slide: "mangers" → managers.</p>`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — the same login feature, data-driven vs keyword-driven</h3>
+    bi(`<h3>Worked example — the same login feature, data-driven vs keyword-driven</h3>
 <p><strong>SUT.</strong> A login service: user <code>alice</code> / password <code>secret</code>; blank username → "Username required"; unknown user → "Unknown user"; wrong password → "Invalid password", and the <strong>3rd</strong> consecutive wrong password locks the account ("Account locked"). The code below was compiled and run with JDK 21 (<code>javac DdtKdtDemo.java &amp;&amp; java DdtKdtDemo</code>).</p>
 <p><strong>Data-driven.</strong> A tester fills a table — inputs and expected result — and never touches Java:</p>
 <pre><code>user,password,expected
@@ -1721,7 +1721,7 @@ const L84 = {
 <p class="nhan">Syllabus thêm một ý</p>
 <p>Đảm bảo công cụ được <strong>tích hợp cả về kỹ thuật lẫn tổ chức</strong> vào vòng đời phát triển phần mềm, có thể liên quan tới các tổ chức riêng phụ trách vận hành hoặc nhà cung cấp bên thứ ba.</p>`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — choosing a UI-automation tool and checking the business case</h3>
+    bi(`<h3>Worked example — choosing a UI-automation tool and checking the business case</h3>
 <p><strong>Situation.</strong> The online-shop team of lesson 8.2 (Java back end, React front end, GitHub Actions, testers who know Java) spends <strong>40 hours</strong> of manual regression testing before every release. It short-lists three tools.</p>
 <p><strong>Step 1 — objective criteria with weights</strong> (slide 50, last bullet). Score 1–5, multiply by the weight, add up:</p>
 <div class="table-wrap"><table>
@@ -2327,7 +2327,7 @@ ${BUILD_XML}
 </tbody>
 </table>
 <p>Máy dùng để soạn trang này <strong>không cài Ant</strong> (máy sinh viên ngoài NetBeans cũng thường không có), nên dưới đây là các lệnh <code>javac</code>/<code>java</code> thuần tương đương, đã chạy thật với hai jar chép vào <code>lib/</code>. Chúng làm đúng việc của <code>compile</code>, <code>compile-tests</code> và phần chạy test của <code>test-with-jacoco</code> (không đo coverage). Trên Windows, đổi dấu phân cách classpath <code>:</code> thành <code>;</code>.</p>`),
-    bi(`<h3>4 · Ví dụ có lời giải · Worked example — JUnit 4.13.2 from the command line</h3>
+    bi(`<h3>4 · Worked example — JUnit 4.13.2 from the command line</h3>
 <p>The class under test has three methods. <code>average</code> hides a real defect: <code>a + b</code> overflows for large values. We apply boundary value analysis (Chapter 4) and put <code>Integer.MAX_VALUE</code> in a test.</p>
 ${CALC_J4}
 ${TEST_J4}
@@ -2685,7 +2685,7 @@ ${GHA}
 <li><strong>Test độc lập</strong>: mỗi test tự chuẩn bị dữ liệu và tự đóng trình duyệt (<code>driver.quit()</code>).</li>
 </ul>
 ${SEL}`),
-    bi(`<h3>Ví dụ có lời giải · Worked example — place the tests, then count the cost</h3>
+    bi(`<h3>Worked example — place the tests, then count the cost</h3>
 <p><strong>Part 1 — where does each test live?</strong> For the shop's discount rule ("orders ≥ 200 get 5&nbsp;% off"):</p>
 <ul>
 <li>"discount(200) == 190", "discount(199.99) == 199.99" and every other boundary → <strong>unit (JUnit)</strong>, dozens of them, milliseconds each.</li>
@@ -3489,7 +3489,7 @@ const L87 = {
 <tr><td>Coverage measurement</td><td>Coverage tools (D)</td><td>Execution &amp; logging</td><td>22</td></tr>
 </tbody>
 </table></div>
-<h3>Ví dụ có lời giải · Worked example — one question, two vocabularies</h3>
+<h3>Worked example — one question, two vocabularies</h3>
 <p><strong>Q.</strong> "A tool captures screens and compares them with stored bitmaps, masking the date field. It is a…" a) comparison tool · b) dynamic analysis tool · c) test harness · d) debugging tool.</p>
 <ol>
 <li><strong>Old list</strong> — page 11: actual vs expected, bitmaps, masking → <strong>a) comparison tool</strong>.</li>

@@ -98,9 +98,10 @@ describe('khoaCacheSlide', () => {
     expect(a).not.toBe(b);
   });
 
-  it('KHÔNG vượt 40 ký tự — máy chủ cắt ở đó', () => {
-    // Vượt là hai slide khác nhau bị cắt thành cùng một khoá, và người học
-    // nhận nhầm lời giảng của slide khác.
+  it('bộ tên dài: vừa 40 ký tự mà hai slide vẫn khác khoá', () => {
+    // Số đứng trước bộ, nên cắt đuôi không làm mất số slide.
+    const dai = 'ACC101 · FAP 3e 2021 PPT Ch 1 Accounting in Business';
+    expect(khoaCacheSlide({ so: 1, tong: 40, bo: dai, ten: '' })).not.toBe(khoaCacheSlide({ so: 12, tong: 40, bo: dai, ten: '' }));
     const k = khoaCacheSlide({ so: 999, tong: 999, bo: 'BO-SLIDE-TEN-RAT-DAI-QUA-MUC-BINH-THUONG', ten: 'z' });
     expect(k.length).toBeLessThanOrEqual(40);
   });

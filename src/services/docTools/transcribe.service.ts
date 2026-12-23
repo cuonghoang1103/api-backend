@@ -297,7 +297,7 @@ async function svgSangPng(svgRaw: string): Promise<HinhVeLai> {
   const svg = svgRaw
     .replace(/<script[\s\S]*?<\/script>/gi, '')
     .replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, '')
-    .replace(/<image\b[^>]*>/gi, '')
+    .replace(/<image\b[^<>]*>/gi, '')
     .replace(/\son\w+\s*=\s*"[^"]*"/gi, '')
     .replace(/\son\w+\s*=\s*'[^']*'/gi, '')
     .replace(/(href|xlink:href)\s*=\s*("|')(?!#)[^"']*\2/gi, '');

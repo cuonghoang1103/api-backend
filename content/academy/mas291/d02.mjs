@@ -111,7 +111,6 @@ export default {
 
 <h4>Venn diagrams and the four-region table</h4>
 <p>A Venn diagram draws S as a rectangle and each event as a circle inside it. Two overlapping circles A and B split S into <strong>4 non-overlapping regions</strong>:</p>
-<p><img src="https://media.cuongthai.com/images/academy/MAS291/mas291-d2-3-khong-gian-mau-bien-co-a1.webp" alt="Venn diagram: rectangle S containing two overlapping circles, split into four regions"></p>
 <table>
 <thead><tr><th></th><th>In B</th><th>Not in B (B&#39;)</th></tr></thead>
 <tbody>
@@ -810,7 +809,6 @@ Bài 4: |S| = 8 | ít nhất 1 lần fail = 7 | P = 0.875</div>
 
 <h4>Sơ đồ Venn và bảng bốn vùng</h4>
 <p>Sơ đồ Venn vẽ S là một hình chữ nhật, mỗi biến cố là một vòng tròn bên trong. Hai vòng tròn A, B giao nhau chia S thành <strong>4 vùng không chồng lên nhau</strong>:</p>
-<p><img src="https://media.cuongthai.com/images/academy/MAS291/mas291-d2-3-khong-gian-mau-bien-co-a1.webp" alt="Sơ đồ Venn: hình chữ nhật S chứa hai vòng tròn giao nhau, chia thành bốn vùng"></p>
 <table>
 <thead><tr><th></th><th>Thuộc B</th><th>Không thuộc B (B&#39;)</th></tr></thead>
 <tbody>

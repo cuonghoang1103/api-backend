@@ -35,36 +35,36 @@ export default {
 <p>Slide 3–8 thuộc Bài 7.1, 9–15 thuộc 7.2, 16–20 thuộc 7.3, 21–24 thuộc 7.4 và 25–27 thuộc 7.5. Ba slide cuối là những sai lầm hay gặp của chương, bảng tra nhanh và một buổi thực hành 45 phút. Mọi log và con số mới đều THẬT: ghi ngày 24/09/2026 trên runner của GitHub trong kho sân tập công khai <a href="https://github.com/cuonghoang1103/ga-san-tap/tree/ch07-toc-do" target="_blank" rel="noopener">cuonghoang1103/ga-san-tap</a>, nhánh <code>ch07-toc-do</code>, cộng lần chạy phát hành 32662461744 của chính kho này đọc qua API. Bốn slide đính chính bản cũ của chương: cú hỏng hết bộ nhớ trên macOS là run 32399243354 (không phải 32400097927), số cache của Chương 5 giờ là số đo trên runner, tiền được tính theo giá mỗi phút chứ không còn theo hệ số, và kho giờ có 3 trên 14 workflow khai nhóm concurrency.</p>
 </div>
 ${gallery('ga-07', [
-[1, "Bìa"],
-[2, "Bản đồ chương: đo trước, tối ưu sau, và biết giá"],
-[3, "Đường tới hạn: 3 trong 5 job quyết định cả lần chạy"],
-[4, "Dòng thời gian: Linux và Windows xong sớm rồi ngồi chờ"],
-[5, "Một script đọc đường tới hạn từ API — không cần mở giao diện"],
-[6, "Sân tập: dời MỘT cạnh needs: — trung vị 124 s → 95 s"],
-[7, "Hai workflow khác nhau đúng một dòng"],
-[8, "Bốn hình dạng đồ thị, bốn công thức cho cái sàn"],
-[9, "Ba cú push, ba cách xử lý: huỷ · xếp · xếp hàng dài"],
-[10, "Huỷ là dừng GIỮA bước — và bước dọn dẹp vẫn chạy"],
-[11, "Huỷ không tức thời: tiến trình có 10 giây để dọn"],
-[12, "Chọn group và cancel-in-progress theo việc, không theo khuôn"],
-[13, "Hai workflow, hai group = KHÔNG có khoá — cơ chế sự cố 06/07"],
-[14, "concurrency xếp hàng — nó không làm việc thành bất biến"],
-[15, "queue: max mới có — và actionlint chưa biết tới nó"],
-[16, "14 lần chạy CÙNG commit: 37 s tới 77 s"],
-[17, "Phân rã: ba lần chậm nhất chậm vì ba lý do khác nhau"],
-[18, "Ở mức bước, phương sai nhỏ hơn — trừ bước dùng mạng"],
-[19, "Quy tắc đo: trung vị của nhiều lần, so từng bước"],
-[20, "Thời lượng là tín hiệu phân loại, trước khi mở log"],
-[21, "Tách ba việc ra ba job: đồng hồ −13%, máy-giây ×2"],
-[22, "Bảng xếp hạng: phép tăng tốc nào rơi TRÊN đường tới hạn"],
-[23, "Nhân với tần suất: workflow chạy nhiều mới là workflow đắt"],
-[24, "Thứ tự làm việc khi ai đó nói \"CI chậm quá\""],
-[25, "Giá mỗi phút (09/2026): macOS đắt gấp ~10 lần Linux"],
-[26, "Nếu kho riêng tư: 76% tiền nằm ở workflow phát hành"],
-[27, "Phía bên kia cán cân: cú hỏng chỉ CI thấy"],
-[28, "Sai lầm hay gặp ở Chương 7"],
-[29, "Bảng tra nhanh Chương 7"],
-[30, "Thực hành Chương 7 (45 phút) trên kho của chính bạn"]
+[1, ["Cover", "Bìa"]],
+[2, ["Chapter map: measure first, optimise second, and know the price", "Bản đồ chương: đo trước, tối ưu sau, và biết giá"]],
+[3, ["The critical path: 3 of 5 jobs decide the whole run", "Đường tới hạn: 3 trong 5 job quyết định cả lần chạy"]],
+[4, ["Timeline: Linux and Windows finish early, then sit and wait", "Dòng thời gian: Linux và Windows xong sớm rồi ngồi chờ"]],
+[5, ["A script that reads the critical path from the API, without opening the web page", "Một script đọc đường tới hạn từ API — không cần mở giao diện"]],
+[6, ["The playground: move ONE needs: edge, and the median goes 124 s → 95 s", "Sân tập: dời MỘT cạnh needs: — trung vị 124 s → 95 s"]],
+[7, ["Two workflows that differ in exactly one line", "Hai workflow khác nhau đúng một dòng"]],
+[8, ["Four graph shapes, four formulas for the floor", "Bốn hình dạng đồ thị, bốn công thức cho cái sàn"]],
+[9, ["Three pushes, three treatments: cancel · queue · long queue", "Ba cú push, ba cách xử lý: huỷ · xếp · xếp hàng dài"]],
+[10, ["Cancelling stops in the MIDDLE of a step, and the clean-up steps still run", "Huỷ là dừng GIỮA bước — và bước dọn dẹp vẫn chạy"]],
+[11, ["Cancelling is not instant: a process gets 10 seconds to clean up", "Huỷ không tức thời: tiến trình có 10 giây để dọn"]],
+[12, ["Choose group and cancel-in-progress by the job, not from a template", "Chọn group và cancel-in-progress theo việc, không theo khuôn"]],
+[13, ["Two workflows, two groups = NO lock: the mechanism of the 06/07 incident", "Hai workflow, hai group = KHÔNG có khoá — cơ chế sự cố 06/07"]],
+[14, ["concurrency queues; it does not make a job idempotent", "concurrency xếp hàng — nó không làm việc thành bất biến"]],
+[15, ["queue: max is new, and actionlint does not know it yet", "queue: max mới có — và actionlint chưa biết tới nó"]],
+[16, ["14 runs of the SAME commit: 37 s to 77 s", "14 lần chạy CÙNG commit: 37 s tới 77 s"]],
+[17, ["Broken down: the three slowest runs are slow for three different reasons", "Phân rã: ba lần chậm nhất chậm vì ba lý do khác nhau"]],
+[18, ["At step level the variance is smaller, except for steps that use the network", "Ở mức bước, phương sai nhỏ hơn — trừ bước dùng mạng"]],
+[19, ["The measuring rule: the median of many runs, compared step by step", "Quy tắc đo: trung vị của nhiều lần, so từng bước"]],
+[20, ["Duration is a triage signal, before you open the log", "Thời lượng là tín hiệu phân loại, trước khi mở log"]],
+[21, ["Splitting three tasks into three jobs: clock −13%, machine-seconds ×2", "Tách ba việc ra ba job: đồng hồ −13%, máy-giây ×2"]],
+[22, ["The ranking: which speed-ups land ON the critical path", "Bảng xếp hạng: phép tăng tốc nào rơi TRÊN đường tới hạn"]],
+[23, ["Multiply by frequency: the workflow that runs often is the expensive one", "Nhân với tần suất: workflow chạy nhiều mới là workflow đắt"]],
+[24, ["What to do, in order, when someone says \"CI is so slow\"", "Thứ tự làm việc khi ai đó nói \"CI chậm quá\""]],
+[25, ["Price per minute (09/2026): macOS costs ~10 times as much as Linux", "Giá mỗi phút (09/2026): macOS đắt gấp ~10 lần Linux"]],
+[26, ["If the repo were private: 76% of the money is in the release workflow", "Nếu kho riêng tư: 76% tiền nằm ở workflow phát hành"]],
+[27, ["The other side of the scale: failures only CI can see", "Phía bên kia cán cân: cú hỏng chỉ CI thấy"]],
+[28, ["Common mistakes in Chapter 7", "Sai lầm hay gặp ở Chương 7"]],
+[29, ["Quick reference: Chapter 7", "Bảng tra nhanh Chương 7"]],
+[30, ["Chapter 7 practice (45 minutes) on your own repository", "Thực hành Chương 7 (45 phút) trên kho của chính bạn"]]
 ])}
 `,
     },
@@ -82,7 +82,7 @@ ${gallery('ga-07', [
 <p class="lead">"Make CI faster" is usually attempted by finding the slowest step and speeding it up. That works about half the time, and the other half is spent optimising something that was not on the path. The distinction is arithmetic and takes one reading of a run.</p>
 
 <h3>The two numbers a run has</h3>
-${slide('ga-07', 3, 'Đường tới hạn: 3 trong 5 job quyết định cả lần chạy')}
+${slide('ga-07', 3, 'The critical path: 3 of 5 jobs decide the whole run')}
 <div class="out">run 32662461744
 
 tong MAY-GIAY:      72 + 241 + 437 + 323 + 34 = 1.107 s
@@ -100,7 +100,7 @@ duong TOI HAN:      72 + 437 + 34             = 543 s</div>
 </div>
 
 <h3>Which jobs are on it, and which are not</h3>
-${slide('ga-07', 4, 'Dòng thời gian: Linux và Windows xong sớm rồi ngồi chờ')}
+${slide('ga-07', 4, 'Timeline: Linux and Windows finish early, then sit and wait')}
 <div class="out">Kiem tra ma   72s   ubuntu    <- TREN duong toi han (moi thu doi no)
 Dung macOS   437s   macos     <- TREN duong toi han (cham nhat cua ba)
 Cong bo       34s   ubuntu    <- TREN duong toi han (doi ca ba)
@@ -125,7 +125,7 @@ Dung Windows 323s   windows   <- NGOAI. Xong luc 19:56:11, cho 1m55s</div>
 </div>
 
 <h3>Computing it for your own workflow</h3>
-${slide('ga-07', 8, 'Bốn hình dạng đồ thị, bốn công thức cho cái sàn')}
+${slide('ga-07', 8, 'Four graph shapes, four formulas for the floor')}
 <p>The API gives every job&#39;s start and end. The critical path is the longest chain through the <code>needs:</code> graph, and for the shapes that occur in practice you can read it off:</p>
 
 <div class="kv-grid">
@@ -153,7 +153,7 @@ ${slide('ga-07', 8, 'Bốn hình dạng đồ thị, bốn công thức cho cái
 <p>Machine-seconds can only go down by doing less work. Wall-clock can go down in two ways: doing less work <em>on the critical path</em>, or changing the shape of the graph so the critical path itself is shorter. Those are different activities, and this lesson is about telling them apart.</p>
 
 <h3>Step by step: reading the critical path from the API</h3>
-${slide('ga-07', 5, 'Một script đọc đường tới hạn từ API — không cần mở giao diện')}
+${slide('ga-07', 5, 'A script that reads the critical path from the API, without opening the web page')}
 <p>The run page draws the graph, but it does not tell you which chain is the longest. You can compute it from two API calls. The sandbox repository has a small script that does exactly that, <a href="https://github.com/cuonghoang1103/ga-san-tap/blob/ch07-toc-do/ch07/duong-toi-han.mjs" target="_blank" rel="noopener"><code>ch07/duong-toi-han.mjs</code></a>, and pointed at this repository&#39;s release run it reproduces the chapter&#39;s numbers to within two seconds:</p>
 <pre><code class="language-bash">node ch07/duong-toi-han.mjs 32662461744 cuonghoang1103/api-backend</code></pre>
 <div class="out">job                         cho may  chay   xong luc
@@ -184,9 +184,9 @@ phan con lai = cho runner + ban giao giua job: 10 s</div>
 </div>
 
 <h3>Measured on the sandbox: move one <code>needs:</code> edge</h3>
-${slide('ga-07', 6, 'Sân tập: dời MỘT cạnh needs: — trung vị 124 s → 95 s')}
+${slide('ga-07', 6, 'The playground: move ONE needs: edge, and the median goes 124 s → 95 s')}
 <p>The api-backend numbers come from one historical run. To see the lever work, the sandbox has two workflows with the same jobs as the release: a check job (type-check plus a CPU-bound test suite), a build on <code>ubuntu-24.04</code>, <code>windows-2025</code> and <code>macos-15</code>, and a publish job. They differ in one line.</p>
-${slide('ga-07', 7, 'Hai workflow khác nhau đúng một dòng')}
+${slide('ga-07', 7, 'Two workflows that differ in exactly one line')}
 <p>Both were started together five times, so each pair ran under the same network and runner conditions. Wall-clock in seconds:</p>
 <table>
 <thead><tr><th>Pair</th><th>check GATES the build</th><th>check runs ALONGSIDE</th></tr></thead>
@@ -510,7 +510,7 @@ ${slide('ga-07', 7, 'Hai workflow khác nhau đúng một dòng')}
 <p class="lead">Two of this repository&#39;s eleven workflows declare a concurrency group. They set the same key to opposite values, and reading why is the fastest way to understand what the key is actually for.</p>
 
 <h3>The two declarations</h3>
-${slide('ga-07', 9, 'Ba cú push, ba cách xử lý: huỷ · xếp · xếp hàng dài')}
+${slide('ga-07', 9, 'Three pushes, three treatments: cancel · queue · long queue')}
 <pre><code><span class="tok-comment"># deploy-ghcr.yml</span>
 concurrency:
   group: deploy-ghcr
@@ -538,7 +538,7 @@ concurrency:
 <p>That is the whole case for <code>true</code>: without it, pushing three commits in ten minutes queues three deploys, each waiting for the last, and the third — the only one anybody wants — starts twenty minutes late. With it, the first two die as soon as they are superseded.</p>
 
 <h3>Where the group name matters</h3>
-${slide('ga-07', 12, 'Chọn group và cancel-in-progress theo việc, không theo khuôn')}
+${slide('ga-07', 12, 'Choose group and cancel-in-progress by the job, not from a template')}
 <div class="kv-grid">
 <div class="kv"><span class="k">a constant, as here</span><span class="v"><code>group: deploy-ghcr</code> — one run at a time across the whole repository. Correct when the workflow touches something singular: a production server, a registry tag, a release</span></div>
 <div class="kv"><span class="k">per branch</span><span class="v"><code>group: ci-&#36;{{ github.ref }}</code> — the standard for PR checks. Pushing twice to one PR cancels the first run; two different PRs do not interfere</span></div>
@@ -551,7 +551,7 @@ ${slide('ga-07', 12, 'Chọn group và cancel-in-progress theo việc, không th
 </div>
 
 <h3>The thing <code>concurrency</code> does not do</h3>
-${slide('ga-07', 14, 'concurrency xếp hàng — nó không làm việc thành bất biến')}
+${slide('ga-07', 14, 'concurrency queues; it does not make a job idempotent')}
 <p>It queues. It does not prevent two runs from producing conflicting output — it only ensures they do not overlap in time. This repository has a dated incident that shows the difference, recorded in its own operations notes:</p>
 
 <div class="out">v0.5.40 bi dung HAI luot (19-20/08/2026)
@@ -592,7 +592,7 @@ Luot B cho luot A xong roi moi chay — roi ghi de.</div>
 <p>Each row is right for some workflow and wrong for another. <code>true</code> delivers the newest commit fastest and wastes the least machine time — but two runs were cut off halfway through "pushing an image". <code>false</code> never cuts anything off, but commit 2 was silently skipped: its run shows as cancelled with zero jobs. <code>queue: max</code> deploys every commit in order, and the last one lands two minutes later than with <code>true</code>.</p>
 
 <h3>What a cancelled run looks like from the inside</h3>
-${slide('ga-07', 10, 'Huỷ là dừng GIỮA bước — và bước dọn dẹp vẫn chạy')}
+${slide('ga-07', 10, 'Cancelling stops in the MIDDLE of a step, and the clean-up steps still run')}
 <div class="out">2 · day anh (gia lap 40 giay)
 day anh ... 20 s  (14:03:14)
 ##[error]The operation was canceled.
@@ -609,7 +609,7 @@ run nay bi huy giua chung luc 14:03:19</div>
 </ul>
 
 <h3>Cancellation is not instant — it has a ladder</h3>
-${slide('ga-07', 11, 'Huỷ không tức thời: tiến trình có 10 giây để dọn')}
+${slide('ga-07', 11, 'Cancelling is not instant: a process gets 10 seconds to clean up')}
 <p>The documentation describes what the runner does when a job is cancelled: it re-evaluates <code>if:</code> conditions (which is why <code>always()</code> steps run), sends <strong>SIGINT</strong> to the step&#39;s process, waits 7.5 seconds, sends <strong>SIGTERM</strong>, waits 2.5 seconds, and then kills the process tree. After five minutes the server force-terminates anything still running.</p>
 <p>The sandbox shows exactly that ten-second budget being used. In both cancelled runs the new run was created and the old step ended ten seconds later (14:03:09 → 14:03:19, and 14:03:31 → 14:03:41). The step was a bash loop around <code>sleep</code>, which does not stop on the first signal, so it rode the ladder to the end. Two consequences:</p>
 <ul>
@@ -622,12 +622,12 @@ trap 'echo "cancelled — marking release as incomplete"; touch .deploy-aborted;
 ./run-migrations.sh</code></pre>
 
 <h3><code>queue: max</code> — new, and ahead of the linter</h3>
-${slide('ga-07', 15, 'queue: max mới có — và actionlint chưa biết tới nó')}
+${slide('ga-07', 15, 'queue: max is new, and actionlint does not know it yet')}
 <p>For years the only choices were "cancel the running one" or "keep one waiting and drop the rest". <code>queue: max</code> adds a third: keep up to 100 waiting runs and process them in the order they started waiting. It is the right setting when every commit must be deployed in order — a migration chain, for example, where skipping commit 2 would skip a migration that commit 3 assumes.</p>
 <p>It is new enough that <code>actionlint</code> (the linter from Chapter 4) rejected it on the day of the experiment: <code>unexpected key "queue" for "concurrency" section</code>. GitHub accepted and ran the same file — three runs, none cancelled. A linter is a model of the platform, and models lag. When the linter and a real run disagree, the real run wins, and the right response is to note it and pin the linter version rather than to delete the setting.</p>
 
 <h3>Two workflows, one server — why the group is named after the resource</h3>
-${slide('ga-07', 13, 'Hai workflow, hai group = KHÔNG có khoá — cơ chế sự cố 06/07')}
+${slide('ga-07', 13, 'Two workflows, two groups = NO lock: the mechanism of the 06/07 incident')}
 <p>This repository&#39;s own outages came from exactly this gap. Until 6 July 2026, <code>deploy-ghcr.yml</code> and <code>backend-vps.yml</code> both ran on pushes to <code>main</code> that touched <code>src/**</code>. The first had <code>group: deploy-ghcr</code>; the second had no concurrency block at all. So one push started two deploys to the same server, and neither knew about the other. On 6 July the two recreated the backend container at the same time, one killed the other&#39;s container (<code>Exited(137)</code>) and orphan containers were left behind. Chapter 9 dissects that incident; the mechanism is all you need here:</p>
 <div class="callout warn">
 <p><strong>A concurrency group protects only what shares its name.</strong> Two workflows with two different group names — or one with a group and one without — are not serialised against each other at all. If several workflows touch one server, they need <em>one</em> group name, chosen after the server (<code>group: prod-vps</code>), not after the file.</p>
@@ -951,7 +951,7 @@ ${slide('ga-07', 13, 'Hai workflow, hai group = KHÔNG có khoá — cơ chế s
 </div>
 
 <h3>What that does to the usual optimisation claims</h3>
-${slide('ga-07', 19, 'Quy tắc đo: trung vị của nhiều lần, so từng bước')}
+${slide('ga-07', 19, 'The measuring rule: the median of many runs, compared step by step')}
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-lname">"caching saved 15 seconds"</span><span class="lz-lnote">one standard deviation. Indistinguishable from a lucky run. Chapter 5 measured the real npm cache saving at 12.6 seconds — which is inside the noise of this workflow and therefore has to be measured on the <em>step</em>, not on the run</span></div>
 <div class="lz-layer"><span class="lz-lname">"the new runner image is slower"</span><span class="lz-lnote">needs several runs on each. A single 160-second run after an upgrade proves nothing; the previous ten had a 160 in them</span></div>
@@ -977,7 +977,7 @@ cac lan HONG:  80 s  va  334 s   -> TB 207 s</div>
 </div>
 
 <h3>The failure rows, read as a signal</h3>
-${slide('ga-07', 20, 'Thời lượng là tín hiệu phân loại, trước khi mở log')}
+${slide('ga-07', 20, 'Duration is a triage signal, before you open the log')}
 <p>The two failed runs took 80 and 334 seconds against a 458-second success average — failures are <strong>2.2× faster</strong> than successes here. Chapter 2 introduced this as a reading habit; the numbers make it a usable one:</p>
 
 <div class="lz-flow">
@@ -991,7 +991,7 @@ ${slide('ga-07', 20, 'Thời lượng là tín hiệu phân loại, trước khi
 </div>
 
 <h3>Reproduced on the sandbox: 14 runs of one commit</h3>
-${slide('ga-07', 16, '14 lần chạy CÙNG commit: 37 s tới 77 s')}
+${slide('ga-07', 16, '14 runs of the SAME commit: 37 s to 77 s')}
 <p>The numbers above are this repository&#39;s history, where commits differed between runs. To remove every excuse, the sandbox workflow <code>ch07-phuong-sai.yml</code> runs one job — checkout, <code>setup-node</code> with the npm cache, <code>npm ci</code> of 681 packages, <code>tsc --noEmit</code> over 600 files, six CPU-bound test groups, <code>tsc</code> build — and it was run 14 times on the <strong>same commit</strong> within 25 minutes on 24 September 2026.</p>
 <div class="out">ch07-phuong-sai, 14 lan, CUNG commit (giay):
   77  72  62  51  47  42  47  37  49  50  51  55  46  51
@@ -1004,7 +1004,7 @@ ${slide('ga-07', 16, '14 lần chạy CÙNG commit: 37 s tới 77 s')}
 <p>A 2.08× spread on identical input — wider than the 1.60× in this repository&#39;s own history, because this workflow is shorter (the previous lesson&#39;s rule: short workflows are proportionally noisier). Queueing was 3–4 seconds every time, exactly as Chapter 2 measured; it is not where the variance lives.</p>
 
 <h3>Decomposing the slow runs: three runs, three different causes</h3>
-${slide('ga-07', 17, 'Phân rã: ba lần chậm nhất chậm vì ba lý do khác nhau')}
+${slide('ga-07', 17, 'Broken down: the three slowest runs are slow for three different reasons')}
 <p>The per-step timestamps from <code>gh api …/jobs</code> say where each run spent its time. The three slow runs were slow for three unrelated reasons, and none of them is in your code:</p>
 <table>
 <thead><tr><th>#</th><th>Run</th><th>Wall-clock</th><th>What was unusual</th><th>CPU reported by the runner</th></tr></thead>
@@ -1024,7 +1024,7 @@ ${slide('ga-07', 17, 'Phân rã: ba lần chậm nhất chậm vì ba lý do kh�
 <p>So a "slow run" is often a run that got a slow <em>machine start</em>, <em>teardown</em> or <em>download</em>. If you want to know whether your change made things faster, measure the span from the first step to the last — or the specific step — not the run.</p>
 
 <h3>At the step level the noise is much smaller — except for network steps</h3>
-${slide('ga-07', 18, 'Ở mức bước, phương sai nhỏ hơn — trừ bước dùng mạng')}
+${slide('ga-07', 18, 'At step level the variance is smaller, except for steps that use the network')}
 <table>
 <thead><tr><th>Measured over 14 runs</th><th>min</th><th>median</th><th>max</th><th>max/min</th></tr></thead>
 <tbody>
@@ -1314,7 +1314,7 @@ done | sort -n | awk '{a[NR]=$1} END {print "trung vi:", (NR%2 ? a[(NR+1)/2] : (
 <p class="lead">Six chapters have produced numbers. This lesson puts all of them in one table, applies them to a real run&#39;s critical path, and reports what each one is actually worth in wall-clock.</p>
 
 <h3>The table</h3>
-${slide('ga-07', 22, 'Bảng xếp hạng: phép tăng tốc nào rơi TRÊN đường tới hạn')}
+${slide('ga-07', 22, 'The ranking: which speed-ups land ON the critical path')}
 <div class="out">phep                                     giay   cong        ghi chu
 -------------------------------------------------------------------------------
 go job kiem ra khoi chuoi needs:           72   co cau truc  khong doi ma
@@ -1336,7 +1336,7 @@ toi uu ban dung macOS  (437s): giam 20%  ->  tiet kiem 87s dong ho</div>
 </div>
 
 <h3>The order to work in</h3>
-${slide('ga-07', 24, 'Thứ tự làm việc khi ai đó nói "CI chậm quá"')}
+${slide('ga-07', 24, 'What to do, in order, when someone says "CI is so slow"')}
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-lname">0 — read the per-job timings first</span><span class="lz-lnote">two API calls, or the run page. Establishes the critical path before any change is considered. Skipping this step is what produces the 50%-for-nothing outcome above</span></div>
 <div class="lz-layer"><span class="lz-lname">1 — remove <code>needs:</code> edges that are not data dependencies</span><span class="lz-lnote">the largest measured win here, at 72 seconds, and it costs no machine-seconds. Test: would the downstream job still be <em>correct</em> if the upstream one failed? If yes, the edge is preference</span></div>
@@ -1350,7 +1350,7 @@ ${slide('ga-07', 24, 'Thứ tự làm việc khi ai đó nói "CI chậm quá"')
 </div>
 
 <h3>Measured: splitting one job into three parallel jobs</h3>
-${slide('ga-07', 21, 'Tách ba việc ra ba job: đồng hồ −13%, máy-giây ×2')}
+${slide('ga-07', 21, 'Splitting three tasks into three jobs: clock −13%, machine-seconds ×2')}
 <p>"Run things in parallel" is the other reflex, and it has a price that is easy to miss. The sandbox runs the same three tasks — type-check, a CPU-bound test suite, build — two ways:</p>
 <ul>
 <li><code>ch07-phuong-sai.yml</code>: <strong>one job</strong> doing checkout → <code>setup-node</code> → <code>npm ci</code> → check → test → build, in sequence. 14 runs.</li>
@@ -1413,7 +1413,7 @@ ${slide('ga-07', 21, 'Tách ba việc ra ba job: đồng hồ −13%, máy-giây
 </div>
 
 <h3>What the frequency-weighted ranking looks like</h3>
-${slide('ga-07', 23, 'Nhân với tần suất: workflow chạy nhiều mới là workflow đắt')}
+${slide('ga-07', 23, 'Multiply by frequency: the workflow that runs often is the expensive one')}
 <div class="out">workflow             lan chay   thoi luong TB   tong may-phut (uoc luong)
 --------------------------------------------------------------------------
 ci-lint                  526          141 s        ~1.236 phut
@@ -1638,13 +1638,13 @@ tong ca kho            2.343              —               —</div>
 <p class="lead">Speed is one axis and money is another, and this repository sits at an unusual point on both: it pays nothing, because it is public. That makes it a good place to compute the counterfactual honestly, and then to ask the harder question underneath.</p>
 
 <h3>What it actually costs</h3>
-${slide('ga-07', 25, 'Giá mỗi phút (09/2026): macOS đắt gấp ~10 lần Linux')}
+${slide('ga-07', 25, 'Price per minute (09/2026): macOS costs ~10 times as much as Linux')}
 <div class="out">billable: MACOS 0ms · UBUNTU 0ms · WINDOWS 0ms</div>
 
 <p>Zero. Public repositories get GitHub-hosted standard runners free, with no minute allowance and no overage. Every timing in this course was measured on infrastructure that cost nothing.</p>
 
 <h3>The counterfactual, computed from the same measurements</h3>
-${slide('ga-07', 26, 'Nếu kho riêng tư: 76% tiền nằm ở workflow phát hành')}
+${slide('ga-07', 26, 'If the repo were private: 76% of the money is in the release workflow')}
 <div class="out">neu la kho RIENG TU:
 
   ci-lint            526 lan  x    5 phut-tinh-tien  =   2.630 phut
@@ -1725,7 +1725,7 @@ gh run list --limit 200 --json databaseId,attempt --jq '[.[] | select(.attempt &
 </div>
 
 <h3>The other side of the ledger</h3>
-${slide('ga-07', 27, 'Phía bên kia cán cân: cú hỏng chỉ CI thấy')}
+${slide('ga-07', 27, 'The other side of the scale: failures only CI can see')}
 <p>Against all of that sits one measured event. Run <strong>32399243354</strong>: <code>vite build</code> exited 134 with <code>Reached heap limit</code> on the macOS leg. The developer&#39;s own machine had built the same commit green in twenty seconds.</p>
 
 <div class="lz-flow">
@@ -1985,7 +1985,7 @@ cu hong 32399243354 nam TRON trong tap 147 commit ay</div>
 <li>I can explain why two runs of one commit differ and measure a change with paired runs and medians.</li>
 <li>I can estimate what a run would cost on a private repository, including per-job rounding.</li>
 </ul>
-${slide('ga-07', 29, 'Bảng tra nhanh Chương 7')}
+${slide('ga-07', 29, 'Quick reference: Chapter 7')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 7 · Kiểm tra</span>

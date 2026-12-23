@@ -32,7 +32,7 @@ const taiLieu = doc('ftp301-0-0-tai-lieu', '📚 Course materials & references||
 <ul>
 <li><a href="https://www.bis.org/cpmi/index.htm" target="_blank" rel="noopener">BIS Committee on Payments and Market Infrastructures (CPMI)</a></li>
 <li><a href="https://napas.com.vn" target="_blank" rel="noopener">NAPAS — National Payment Corporation of Vietnam</a></li>
-<li><a href="https://sbv.gov.vn" target="_blank" rel="noopener">Ngân hàng Nhà nước Việt Nam (SBV)</a> — legal stance on cryptocurrency in Vietnam</li>
+<li><a href="https://sbv.gov.vn" target="_blank" rel="noopener">State Bank of Vietnam (SBV)</a> — legal stance on cryptocurrency in Vietnam</li>
 </ul>
 <h3>▶️ YouTube channels</h3>
 <ul>
@@ -511,15 +511,15 @@ export default {
     requirements: 'Kiến thức nền về tài chính/kinh doanh cơ bản (Kỳ 5, khối Quản trị Kinh doanh). Không yêu cầu lập trình. Nên đã học hoặc song song với EPT301/BDF201 để có nền kỹ thuật, tuy không bắt buộc.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Mastering Bitcoin, The Book of Payments, báo cáo BIS/IMF về CBDC, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Vì sao khác BDF201/EPT301, góc nhìn kinh doanh & hạ tầng, lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Tiến hoá hệ thống thanh toán|||Chapter 1 — Evolution of payment systems', description: 'Từ tiền mặt tới thanh toán thời gian thực; mô hình bốn bên; ai kiếm tiền ở đâu.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Hạ tầng thanh toán|||Chapter 2 — Payment infrastructure', description: 'Card network, RTGS vs ACH, vai trò NAPAS, hệ thống quan trọng hệ thống (SIPS).', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Nền tảng blockchain & sổ cái phân tán|||Chapter 3 — Blockchain & distributed ledgers', description: 'DLT có cấp phép cho quyết toán liên ngân hàng; JPM Coin, R3 Corda; đối soát.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Bitcoin & cơ chế đồng thuận|||Chapter 4 — Bitcoin & consensus', description: 'Bitcoin như mạng thanh toán; finality xác suất; Lightning Network.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Tiền mã hoá, stablecoin & token|||Chapter 5 — Cryptocurrencies, stablecoins & tokens', description: 'Stablecoin như công cụ dòng tiền doanh nghiệp; rủi ro dự trữ/bank run.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Thanh toán crypto & xuyên biên giới|||Chapter 6 — Crypto payments & cross-border', description: 'So sánh SWIFT với crypto rail; bộ xử lý thanh toán; kế toán & thuế.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — CBDC & tương lai tiền tệ số|||Chapter 7 — CBDC & the future of money', description: 'Bán buôn vs bán lẻ, thiết kế tài khoản/token, thử nghiệm toàn cầu.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Rủi ro, quy định & tác động hệ thống|||Chapter 8 — Risks, regulation & systemic impact', description: 'Liên thông crypto-truyền thống; Terra/Luna & FTX; VASP/Travel Rule; pháp lý Việt Nam.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Mastering Bitcoin, The Book of Payments, báo cáo BIS/IMF về CBDC, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Vì sao khác BDF201/EPT301, góc nhìn kinh doanh & hạ tầng, lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — Evolution of payment systems|||Chương 1 — Tiến hoá hệ thống thanh toán', description: 'Từ tiền mặt tới thanh toán thời gian thực; mô hình bốn bên; ai kiếm tiền ở đâu.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Payment infrastructure|||Chương 2 — Hạ tầng thanh toán', description: 'Card network, RTGS vs ACH, vai trò NAPAS, hệ thống quan trọng hệ thống (SIPS).', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Blockchain & distributed ledgers|||Chương 3 — Nền tảng blockchain & sổ cái phân tán', description: 'DLT có cấp phép cho quyết toán liên ngân hàng; JPM Coin, R3 Corda; đối soát.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Bitcoin & consensus|||Chương 4 — Bitcoin & cơ chế đồng thuận', description: 'Bitcoin như mạng thanh toán; finality xác suất; Lightning Network.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Cryptocurrencies, stablecoins & tokens|||Chương 5 — Tiền mã hoá, stablecoin & token', description: 'Stablecoin như công cụ dòng tiền doanh nghiệp; rủi ro dự trữ/bank run.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Crypto payments & cross-border|||Chương 6 — Thanh toán crypto & xuyên biên giới', description: 'So sánh SWIFT với crypto rail; bộ xử lý thanh toán; kế toán & thuế.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — CBDC & the future of money|||Chương 7 — CBDC & tương lai tiền tệ số', description: 'Bán buôn vs bán lẻ, thiết kế tài khoản/token, thử nghiệm toàn cầu.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Risks, regulation & systemic impact|||Chương 8 — Rủi ro, quy định & tác động hệ thống', description: 'Liên thông crypto-truyền thống; Terra/Luna & FTX; VASP/Travel Rule; pháp lý Việt Nam.', lessons: [c8, c8q] },
   ],
 };

@@ -274,7 +274,7 @@ Lưu ý Σ xᵢ² ≠ (Σ xᵢ)² — khác biệt này quan trọng trong công
   <div class="lz-layer">Question says <b>"not / at least one"</b> → complement is usually the shortcut.</div>
 </div>
 
-<h3>Ví dụ có lời giải · Worked examples</h3>
+<h3>Worked examples</h3>
 <div class="out"><b>Example 1 (addition).</b> Draw one card from 52. P(King or Heart)?<br>
 P(King) = 4/52, P(Heart) = 13/52, P(King ∩ Heart) = 1/52 (the King of Hearts).<br>
 P(King ∪ Heart) = 4/52 + 13/52 − 1/52 = 16/52 = <b>4/13 ≈ 0.308</b>. Subtract the overlap once so it is not double-counted.</div>
@@ -372,7 +372,7 @@ Vd khả năng trúng một vé xổ số 6 số cụ thể là 1 / C(45,6). T�
   <div class="lz-step">3 · Plug into Bayes to get P(A|B)</div>
 </div>
 
-<h3>Ví dụ có lời giải · The medical-test example (do this by hand)</h3>
+<h3>The medical-test example (do this by hand)</h3>
 <div class="out"><b>Setup:</b> A disease affects 1% of people: P(D) = 0.01, so P(D′) = 0.99. A test is 99% accurate: P(+|D) = 0.99 (true positive), and P(+|D′) = 0.05 (5% false positive). You test positive. What is P(D | +)?<br><br>
 <b>Step 2 — total probability of a positive:</b><br>
 P(+) = P(+|D)·P(D) + P(+|D′)·P(D′) = 0.99·0.01 + 0.05·0.99 = 0.0099 + 0.0495 = 0.0594<br><br>
@@ -475,7 +475,7 @@ Vậy dù dương tính trên một xét nghiệm "chính xác 99%", bạn chỉ
   </tbody>
 </table>
 
-<h3>Ví dụ có lời giải · Worked examples</h3>
+<h3>Worked examples</h3>
 <div class="out"><b>Example 1 (binomial).</b> A machine makes 5% defective parts. In a box of n = 10, P(exactly 2 defective)? Here p = 0.05, k = 2.<br>
 P(X=2) = C(10,2) · 0.05² · 0.95⁸ = 45 · 0.0025 · 0.6634 ≈ <b>0.0746</b>.<br>
 Mean defects: μ = n·p = 10 · 0.05 = <b>0.5</b>; σ² = 10·0.05·0.95 = 0.475.</div>
@@ -676,7 +676,7 @@ Lưu ý phân phối hình học chính là nhị thức âm với r = 1 — cù
   <div class="lz-step">3 · Combine: P(a&lt;X&lt;b) = Φ(z_b) − Φ(z_a); P(X&gt;x) = 1 − Φ(z)</div>
 </div>
 
-<h3>Ví dụ có lời giải · Worked example</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Setup:</b> IQ ~ Normal(μ = 100, σ = 15).<br><br>
 <b>(a) P(X &lt; 130)?</b> z = (130 − 100)/15 = 2.0 → Φ(2.0) = <b>0.9772</b>. So 97.72% score below 130.<br><br>
 <b>(b) P(X &gt; 115)?</b> z = (115 − 100)/15 = 1.0 → P = 1 − Φ(1.0) = 1 − 0.8413 = <b>0.1587</b>.<br><br>
@@ -838,7 +838,7 @@ Thời gian chờ trung bình E(X) = 1/3 giờ = <b>20 phút</b>.</div>
 </table>
 <div class="note-ct">The logic: "X ≤ 40" includes the whole block for 40, which stretches to 40.5 on a continuous scale — so the boundary moves <em>outward</em>. "X &lt; 40" excludes 40 entirely, so the boundary moves <em>inward</em> to 39.5. Ask yourself whether k itself is included; if yes push the boundary away from k, if no pull it towards k.</div>
 
-<h3>Ví dụ có lời giải · Worked example</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Problem.</b> X ~ B(100, 0.5). Estimate P(X ≤ 45).<br>
 <b>Step 1 — check the condition.</b> np = 50 &gt; 5 and n(1−p) = 50 &gt; 5 ✓ approximation allowed.<br>
 <b>Step 2 — parameters.</b> μ = np = 50, σ² = np(1−p) = 25, so σ = 5.<br>
@@ -958,7 +958,7 @@ z = (19.5 − 16)/4 = 0.875 → P = 1 − Φ(0.875) ≈ 1 − 0.8092 = <b>0.1908
 <p><b>Q1</b> (25th percentile), <b>Q2</b> = median (50th), <b>Q3</b> (75th). The middle 50% of the data sits between Q1 and Q3.</p>
 <div class="formula"><span class="lbl">Interquartile range</span>IQR = Q3 − Q1</div>
 
-<h3>Ví dụ có lời giải · One dataset, all measures</h3>
+<h3>One dataset, all measures</h3>
 <div class="out"><b>Data (sorted):</b> 2, 4, 4, 6, 9  (n = 5)<br>
 • Mean: x̄ = (2+4+4+6+9)/5 = 25/5 = <b>5</b><br>
 • Median: middle value = <b>4</b> · Mode = <b>4</b><br>
@@ -1203,7 +1203,7 @@ Không giá trị nào nằm ngoài [43,75; 97,75] → <b>không có ngoại lai
 <div class="formula"><span class="lbl">For large n (rule of thumb n ≥ 30)</span>x̄ ≈ Normal( μ, σ/√n )   — regardless of the population's shape</div>
 <p>This is remarkable: even if the population is skewed or weird, the distribution of <em>sample means</em> becomes normal. This is <em>why</em> the normal appears everywhere and why the whole inference toolkit (Chapters 7–8) works with one formula.</p>
 
-<h3>Ví dụ có lời giải · Worked example</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Setup:</b> a population with μ = 100, σ = 15. Take samples of n = 25.<br>
 Standard error: SE = σ/√n = 15/√25 = 15/5 = <b>3</b>. So x̄ ~ Normal(100, 3).<br><br>
 <b>P(x̄ &gt; 106)?</b> z = (106 − 100)/3 = 2.0 → P = 1 − Φ(2.0) = 1 − 0.9772 = <b>0.0228</b> (about 2.3%).<br>
@@ -1380,7 +1380,7 @@ SE = √(0.5×0.5/100 + 0.4×0.6/150) = √(0.0025 + 0.0016) = √0.0041 ≈ <b>
   <div class="lz-layer">Asked "how large a sample for margin E?" → rearrange to the <b>n = (z·σ/E)²</b> formula (round up).</div>
 </div>
 
-<h3>Ví dụ có lời giải · Worked examples</h3>
+<h3>Worked examples</h3>
 <div class="out"><b>Example 1 (mean, σ known).</b> n = 36, x̄ = 50, σ = 6. Build a 95% CI for μ.<br>
 SE = 6/√36 = 1 · Margin = 1.96 × 1 = 1.96 → CI = 50 ± 1.96 = <b>(48.04, 51.96)</b>.<br>
 Interpretation: we are 95% confident μ lies between 48.04 and 51.96.</div>
@@ -1455,7 +1455,7 @@ n = (1.96 · 6 / 1)² = (11.76)² = 138.3 → làm tròn lên <b>n = 139</b>.</d
 </table>
 <div class="note-ct">A two-sided interval splits the risk α into two tails of α/2 each; a one-sided bound puts the entire α in one tail. Since all the risk sits on one side, the critical value is smaller — so a one-sided bound is <b>tighter</b> at the same confidence level. Notice that the one-sided 95% value (1.645) equals the two-sided 90% value: same tail area, 5% in one tail.</div>
 
-<h3>Ví dụ có lời giải · Worked example</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Problem.</b> n = 25, x̄ = 120 MPa, σ = 10 MPa. Find a 95% lower confidence bound for mean strength.<br>
 SE = 10/√25 = 2 · one-sided z<sub>0.05</sub> = 1.645<br>
 μ ≥ 120 − 1.645 × 2 = 120 − 3.29 = <b>116.71 MPa</b><br>
@@ -1552,7 +1552,7 @@ Kết luận: ta tin cậy 95% rằng độ bền trung bình thật ít nhất 
   </tbody>
 </table>
 
-<h3>Ví dụ có lời giải · Worked example</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Claim:</b> a machine fills bottles to μ₀ = 500ml. Sample n = 25, x̄ = 496, σ = 10. Test at α = 0.05 (two-tailed).<br>
 <b>Step 1:</b> H₀: μ = 500 · H₁: μ ≠ 500.<br>
 <b>Step 3:</b> z = (496 − 500) / (10/√25) = −4 / 2 = <b>−2.0</b>.<br>
@@ -1667,7 +1667,7 @@ Kết luận: có bằng chứng ý nghĩa rằng máy không rót đúng 500ml.
 <h3>Hypothesis test on the difference</h3>
 <div class="formula"><span class="lbl">Test statistic</span>t (or z) = [ (x̄₁ − x̄₂) − Δ₀ ] / SE<br>usually Δ₀ = 0, testing H₀: μ₁ = μ₂</div>
 
-<h3>Ví dụ có lời giải · Worked example (pooled)</h3>
+<h3>Worked example (pooled)</h3>
 <div class="out"><b>Problem.</b> Method A: n₁ = 10, x̄₁ = 85, s₁ = 4. Method B: n₂ = 12, x̄₂ = 81, s₂ = 5. Assume equal variances. Build a 95% CI for μ₁ − μ₂ and test H₀: μ₁ = μ₂ at α = 0.05.<br><br>
 <b>Step 1 — pooled variance.</b> s<sub>p</sub>² = [9×16 + 11×25]/(10+12−2) = (144 + 275)/20 = 419/20 = 20.95 → s<sub>p</sub> = 4.577<br>
 <b>Step 2 — SE.</b> SE = 4.577 × √(1/10 + 1/12) = 4.577 × √0.18333 = 4.577 × 0.4282 = 1.960<br>
@@ -1758,7 +1758,7 @@ Hai con đường cho cùng kết luận — tất yếu phải vậy, vì kho�
 <div class="formula"><span class="lbl">Test statistic for H₀: p₁ = p₂</span>z = (p̂₁ − p̂₂) / √( p̂(1 − p̂) · (1/n₁ + 1/n₂) )</div>
 <div class="note-ct"><b>Why the difference?</b> Under H₀ the two proportions are <em>assumed equal</em>, so the best estimate of that single common value is all the successes pooled together. A confidence interval makes no such assumption — it lets each sample speak for itself. This mirrors Lesson 8.1, where the test for one proportion also uses p₀ from H₀ in the denominator rather than p̂.</div>
 
-<h3>Ví dụ có lời giải · Worked example</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Problem.</b> Machine 1: 30 defects out of n₁ = 200. Machine 2: 20 defects out of n₂ = 250. Test H₀: p₁ = p₂ at α = 0.05, and build a 95% CI.<br><br>
 p̂₁ = 30/200 = 0.15 · p̂₂ = 20/250 = 0.08 · difference = 0.07<br><br>
 <b>Test (pooled).</b> p̂ = (30 + 20)/(200 + 250) = 50/450 = 0.1111<br>
@@ -1827,7 +1827,7 @@ Khoảng không chứa 0, khớp với kết luận bác bỏ ở trên.</div>
 <div class="formula"><span class="lbl">Confidence interval for the mean difference</span>d̄ ± t<sub>α/2, n−1</sub> · ( s<sub>d</sub>/√n )</div>
 <div class="note-ct">Once the d column exists, everything is Chapter 7 and 8 material applied to a single sample. There is no pooled variance, no Welch, no n₁ + n₂ − 2 — just n − 1 where n counts pairs.</div>
 
-<h3>Ví dụ có lời giải · Worked example</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Problem.</b> Five workers are timed before and after training. Did training reduce the time? α = 0.05.<br><br>
 <table>
   <thead><tr><th>Worker</th><th>Before</th><th>After</th><th>d = Before − After</th></tr></thead>
@@ -1964,7 +1964,7 @@ CI 95% cho mức giảm trung bình: 3 ± 2.776 × 0.5477 = 3 ± 1.52 = <b>(1.48
 <div class="formula"><span class="lbl">Coefficient of determination</span>R² = r²   (fraction of y-variation explained by x)</div>
 <p><b>r</b> ranges from −1 to +1: near +1 = strong positive, near −1 = strong negative, near 0 = no linear relationship. The line is chosen by <em>least squares</em> (minimising the total squared vertical distance from points to line).</p>
 
-<h3>Ví dụ có lời giải · Worked example</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Fitted model:</b> ŷ = 30 + 5x, where x = hours studied, y = exam score, with r = 0.9.<br>
 • <b>Predict</b> a student who studies x = 6 hours: ŷ = 30 + 5(6) = <b>60</b>.<br>
 • <b>Slope</b> b₁ = 5: each extra hour of study is associated with +5 points.<br>
@@ -2052,7 +2052,7 @@ CI 95% cho mức giảm trung bình: 3 ± 2.776 × 0.5477 = 3 ± 1.52 = <b>(1.48
 <div class="formula"><span class="lbl">Test H₀: ρ = 0</span>t = r·√(n − 2) / √(1 − r²)     df = n − 2</div>
 <div class="callout"><span class="badge">★ A neat identity</span> This t is <b>numerically identical</b> to the t from testing H₀: β₁ = 0. That is not a coincidence — in simple linear regression, "the slope is non-zero" and "the correlation is non-zero" are literally the same statement. If an exam asks you to test both, you may compute one and cite the equality.</div>
 
-<h3>Ví dụ có lời giải · Worked example</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Problem.</b> n = 12 points give S<sub>xx</sub> = 100, S<sub>xy</sub> = 60, S<sub>yy</sub> = 50. Test whether the slope is significant at α = 0.05.<br><br>
 <b>Step 1 — slope.</b> β̂₁ = S<sub>xy</sub>/S<sub>xx</sub> = 60/100 = <b>0.6</b><br>
 <b>Step 2 — sums of squares.</b> SSR = β̂₁ · S<sub>xy</sub> = 0.6 × 60 = 36 · SST = S<sub>yy</sub> = 50 · SSE = 50 − 36 = <b>14</b><br>

@@ -130,16 +130,16 @@ ${ra(OUT['_t9/out/kinds'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">interface</span><span class="v">giao diện — tên cho hình dạng object.</span></div>
+  <div class="kv"><span class="k">interface</span><span class="v">giao diện — a name for the shape of an object.</span></div>
   <div class="kv"><span class="k">type alias</span><span class="v">bí danh kiểu — <code>type X = …</code>.</span></div>
   <div class="kv"><span class="k">optional property</span><span class="v">thuộc tính tuỳ chọn — <code>?</code>.</span></div>
-  <div class="kv"><span class="k">readonly</span><span class="v">chỉ đọc — gán một lần.</span></div>
-  <div class="kv"><span class="k">structural typing</span><span class="v">kiểu theo cấu trúc — đúng trường là đúng kiểu.</span></div>
-  <div class="kv"><span class="k">excess property check</span><span class="v">kiểm thuộc tính thừa trong object literal.</span></div>
+  <div class="kv"><span class="k">readonly</span><span class="v">chỉ đọc — assigned once.</span></div>
+  <div class="kv"><span class="k">structural typing</span><span class="v">kiểu theo cấu trúc — the right fields make the right type.</span></div>
+  <div class="kv"><span class="k">excess property check</span><span class="v">kiểm thuộc tính thừa trong object literal — catches extra properties in an object literal.</span></div>
   <div class="kv"><span class="k">utility types</span><span class="v">Omit, Partial, Pick, Record…</span></div>
   <div class="kv"><span class="k">intersection</span><span class="v">giao — <code>A &amp; B</code>.</span></div>
-  <div class="kv"><span class="k">discriminated union</span><span class="v">union phân biệt bằng một trường (kind).</span></div>
-  <div class="kv"><span class="k">exhaustiveness check</span><span class="v">kiểm đủ nhánh — dùng never.</span></div>
+  <div class="kv"><span class="k">discriminated union</span><span class="v">union phân biệt bằng một trường (kind) — members told apart by one field (kind).</span></div>
+  <div class="kv"><span class="k">exhaustiveness check</span><span class="v">kiểm đủ nhánh — uses never to make sure every case is handled.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

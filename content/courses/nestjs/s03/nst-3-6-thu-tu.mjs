@@ -6,15 +6,15 @@
  * di.ts (CACH=app-guard | new [useGlobalGuards(new X()) không DI ⇒ TypeError ⇒ 500] | get [app.get(Reflector)]; createParamDecorator + applyDecorators).
  * Ghi chú: pipe của hai tham số xen kẽ vì Nest phân giải các tham số song song (Promise.all) — mỗi tham số vẫn đúng thứ tự toàn cục → controller → route → tham số.
  */
-import { nguon } from '../_chung.mjs';
+import { nguon, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = '';
 
 const NGUON = [
-  nguon('📘', 'NestJS Docs — Request lifecycle (FAQ)', 'Thứ tự chính thức: middleware → guard → interceptor → pipe → handler → interceptor → filter.', 'https://docs.nestjs.com/faq/request-lifecycle'),
-  nguon('📘', 'NestJS Docs — Custom decorators', 'createParamDecorator, applyDecorators, decorator cho pipe.', 'https://docs.nestjs.com/custom-decorators'),
+  nguon('📘', 'NestJS Docs — Request lifecycle (FAQ)', 'The official order: middleware → guard → interceptor → pipe → handler → interceptor → filter.|||Thứ tự chính thức: middleware → guard → interceptor → pipe → handler → interceptor → filter.', 'https://docs.nestjs.com/faq/request-lifecycle'),
+  nguon('📘', 'NestJS Docs — Custom decorators', 'createParamDecorator, applyDecorators, decorators for pipes.|||createParamDecorator, applyDecorators, decorator cho pipe.', 'https://docs.nestjs.com/custom-decorators'),
 ].join('\n');
 
 const BANG = `Lớp          Gắn toàn cục (nên dùng)              Gắn ở controller/route
@@ -106,7 +106,7 @@ export default {
 <li>Prefer <code>APP_*</code> providers over <code>useGlobal*(new …)</code>.</li>
 <li>Custom param decorators and <code>applyDecorators</code> keep handlers short and intention-revealing.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -173,7 +173,7 @@ ${NGUON}
 <li>Ưu tiên provider <code>APP_*</code> hơn <code>useGlobal*(new …)</code>.</li>
 <li>Decorator tham số tự viết và <code>applyDecorators</code> giữ handler ngắn, đọc là hiểu ý.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

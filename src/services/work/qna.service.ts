@@ -13,6 +13,7 @@
  * (TEACHER) xem được và TRẢ LỜI được (chỉ câu trả lời + trạng thái); khách/GUEST không thấy.
  */
 
+import { maNgan } from '../../utils/chuTuyenTinh.js';
 import type { Prisma } from '@prisma/client';
 import { z } from 'zod';
 import { prisma } from '../../config/database.js';
@@ -54,7 +55,7 @@ export type QuestionInput = z.infer<typeof questionInput>;
 
 /** "br3" / "BR-03" / "uc 5" ⇒ "BR-03" / "UC-05"; "FE-2"; "KEY-12" giữ. Không đúng mẫu ⇒ null. */
 export function normalizeTargetRef(ref: string, projectKey: string): string | null {
-  const v = ref.trim().toUpperCase();
+  const v = maNgan(ref).toUpperCase();
   let m = /^(BR|UC|SM)\s*-?\s*0*(\d{1,4})$/.exec(v);
   if (m) return `${m[1]}-${m[2].padStart(2, '0')}`;
   m = /^FE\s*-?\s*0*(\d{1,5})$/.exec(v);
@@ -71,7 +72,7 @@ async function checkTarget(projectId: number, ref: string | null | undefined): P
   const p = await prisma.workProject.findUniqueOrThrow({ where: { id: projectId }, select: { key: true } });
   const k = normalizeTargetRef(ref, p.key);
   if (!k) throw new BadRequestError('Target must be a code like BR-03, UC-05, SM-02, FE-1 or an issue key', 'WORK_QNA_BAD_TARGET');
-  const n = Number(/(\d+)$/.exec(k)![1]);
+  const n = Number(/(?<!\d)(\d+)$/.exec(k)![1]);
   const found = k.startsWith('BR-') ? await prisma.workBusinessRule.count({ where: { projectId, number: n } })
     : k.startsWith('UC-') ? await prisma.workUseCase.count({ where: { projectId, number: n } })
       : k.startsWith('SM-') ? await prisma.workSystemMessage.count({ where: { projectId, number: n } })

@@ -51,7 +51,7 @@ ${box('', 'HTTP/2 removed HTTP-layer head-of-line blocking; HTTP/3 removes the <
 
   { t: 'QPACK: HPACK for out-of-order streams', giua: true, body: `
 ${box('The problem', 'HTTP/2’s HPACK assumes headers arrive <b>in order</b> — fine over TCP. Over QUIC, streams arrive <b>independently</b>, so a shared header table that could block on a missing update would re-introduce head-of-line blocking.', 'do2')}
-${box('QPACK', 'HTTP/3 uses <b>QPACK</b>: the same idea (a shared table so repeated headers are tiny indices), redesigned so that header decoding never blocks on another stream. Same saving, no new stall.', 'xanh')}` },
+${box('QPACK', 'HTTP/3 uses <b>QPACK</b>: the same idea (a shared table so repeated headers are tiny indices), redesigned so that most headers decode without waiting for another stream. The receiver caps how many streams may wait (0 by default). Same saving, far fewer stalls.', 'xanh')}` },
 
   { t: 'Reading HTTP/3: mostly from logs', body: `
 ${box('Server side (real)', 'A UDP listener on 443 + an <code class="i">Alt-Svc: h3</code> header — both measured above and on real sites.', 'lam')}
@@ -71,7 +71,7 @@ ${bang(['Piece', 'What it is'], [
 <li>HTTP/3 is <b>HTTP semantics over QUIC</b> (RFC 9114) — same methods, status, streams; new transport</li>
 <li>A browser reaches it via <b>Alt-Svc</b>: TCP first, then HTTP/3 next time — opt-in and reversible</li>
 <li>It removes <b>TCP head-of-line blocking</b> (each QUIC stream ordered on its own) and saves a handshake RTT</li>
-<li><b>QPACK</b> gives HPACK’s header saving without re-introducing blocking over out-of-order streams</li>
+<li><b>QPACK</b> gives HPACK’s header saving while avoiding most of the blocking on out-of-order streams</li>
 <li>Server proof = a <b>UDP listener</b> + <code class="i">Alt-Svc</code>; read the protocol from the browser, not tcpdump</li>
 </ul>
 <p style="margin:0">${kw('HTTP/3', 'HTTP trên QUIC')} ${kw('Alt-Svc', 'nâng cấp')} ${kw('QPACK', 'nén header')} ${kw('no HoL', 'hết nghẽn đầu hàng')} ${kw('UDP 443', 'cổng QUIC')}</p>` },

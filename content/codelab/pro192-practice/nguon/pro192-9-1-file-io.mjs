@@ -101,7 +101,7 @@ average: 7.50</pre>
   dauVao: { en: 'Lines name;mark.', vi: 'Các dòng tên;điểm.' },
   dauRa: { en: 'The content of report.txt and its line count.', vi: 'Nội dung report.txt và số dòng.' },
   main: 'Main',
-  quyTac: [{ id: 'R1', en: 'explicit UTF-8 when writing', vi: 'chỉ rõ UTF-8 khi ghi', re: String.raw`UTF_8|"UTF-8"`, need: true }],
+  quyTac: [{ id: 'R1', en: 'explicit UTF-8 when writing', vi: 'chỉ rõ UTF-8 khi ghi', re: String.raw`UTF_8|"(?:UTF-?8|utf-?8)"`, chuoi: true, need: true }],
   tep: {
     'Main.java': j`
 import java.io.BufferedReader;
@@ -169,6 +169,12 @@ public class Main {
     { ten: { en: 'invalid lines are skipped', vi: 'dòng sai bị bỏ' }, vao: 'Dung;7.25\nEm;eleven\nGiang;11\n;5\nHa\nKhoa;5\n' },
     { ten: { en: 'a skipped line and a Vietnamese name', vi: 'một dòng bị bỏ và một tên tiếng Việt' }, vao: 'x;-1\nNguyễn Ánh;9\n', an: true },
     { ten: { en: 'nobody valid', vi: 'không ai hợp lệ' }, vao: 'Lan;-0.5\n', an: true },
+  ],
+  dung: [
+    { ten: "bảng mã viết bằng chuỗi \"UTF-8\"", thay: [["Main.java", "StandardCharsets.UTF_8", "\"UTF-8\""], ["Main.java", "StandardCharsets.UTF_8", "\"UTF-8\""]] },
+  ],
+  sai: [
+    { ten: "không ghi rõ bảng mã", thay: [["Main.java", ", StandardCharsets.UTF_8", ""], ["Main.java", ", StandardCharsets.UTF_8", ""]] },
   ],
   goiY: [
     { en: 'new PrintWriter(new OutputStreamWriter(new FileOutputStream("report.txt"), StandardCharsets.UTF_8)) inside try-with-resources; the closing of the try flushes and closes the file.', vi: 'new PrintWriter(new OutputStreamWriter(new FileOutputStream("report.txt"), StandardCharsets.UTF_8)) trong try-with-resources; cuối khối try sẽ flush và đóng tệp.' },
@@ -328,7 +334,7 @@ const de4 = deJava({
   dauVao: { en: 'Member ids (session 1, then session 2).', vi: 'Mã thành viên (lần 1, rồi lần 2).' },
   dauRa: { en: 'Both runs, separated by the grader’s RESTART line.', vi: 'Cả hai lần chạy, ngăn bởi dòng RESTART của máy chấm.' },
   main: 'Main',
-  quyTac: [{ id: 'R1', en: 'append mode: FileWriter(…, true)', vi: 'chế độ nối: FileWriter(…, true)', re: String.raw`FileWriter\s*\([^)]*,\s*true\s*\)|StandardOpenOption\s*\.\s*APPEND`, need: true }],
+  quyTac: [{ id: 'R1', en: 'append mode: FileWriter(…, true)', vi: 'chế độ nối: FileWriter(…, true)', re: String.raw`(FileWriter|FileOutputStream)\s*\([^;]*?,\s*true\s*\)|\bAPPEND\b`, need: true }],
   tep: {
     'Main.java': j`
 import java.io.BufferedReader;
@@ -393,6 +399,9 @@ public class Main {
     { ten: { en: 'two runs: the second sees the first', vi: 'hai lần chạy: lần sau thấy lần trước' }, phien: ['m001\nM002\nX9\n', 'M007\nm010\n\nm1\n'] },
     { ten: { en: 'the log already has visits', vi: 'nhật ký đã có lượt ghé' }, phien: ['M100\n', ''], tepCa: { 'visits.log': 'M050\nM051\n' }, an: true },
     { ten: { en: 'nothing valid in either run', vi: 'cả hai lần không có mã hợp lệ' }, phien: ['abc\n', 'M12\n'], an: true },
+  ],
+  dung: [
+    { ten: "FileWriter nhận File", thay: [["Main.java", "new FileWriter(LOG, true)", "new FileWriter(new java.io.File(LOG), true)"]] },
   ],
   goiY: [
     { en: 'new FileWriter("visits.log", true) — the second argument true means append; without it every run erases the previous visits.', vi: 'new FileWriter("visits.log", true) — đối số thứ hai true nghĩa là ghi nối; thiếu nó thì mỗi lần chạy xoá lượt ghé trước.' },

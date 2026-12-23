@@ -5,7 +5,7 @@
  * chiase.test; CA của Pebble được nạp vào kho tin cậy của các container mô phỏng (đời thật: Let's Encrypt đã được tin sẵn).
  * Ảnh: dựng từ bản chép chiase + thay đổi Ch11 (REVISION), đẩy vào registry:2 cục bộ đóng vai GHCR, VPS kéo theo mã commit.
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const DNS = `$ getent hosts chiase.test www.chiase.test
 172.27.0.4      chiase.test
@@ -592,21 +592,21 @@ Build Cache     0         0         0B        0B
 
 
 const NGUON = [
-  nguon('🔏', 'Pebble — máy chủ ACME thu nhỏ để thử, của Let’s Encrypt', 'github.com/letsencrypt/pebble', 'https://github.com/letsencrypt/pebble'),
+  nguon('🔏', 'Pebble — a miniature ACME test server from Let’s Encrypt|||Pebble — máy chủ ACME thu nhỏ để thử, của Let’s Encrypt', 'github.com/letsencrypt/pebble', 'https://github.com/letsencrypt/pebble'),
   nguon('📜', 'Certbot — User Guide (webroot, renew, --dry-run)', 'eff-certbot.readthedocs.io', 'https://eff-certbot.readthedocs.io/en/stable/using.html'),
-  nguon('🧭', 'nginx — add_header (chỉ kế thừa khi khối hiện tại KHÔNG khai add_header nào)', 'nginx.org', 'https://nginx.org/en/docs/http/ngx_http_headers_module.html#add_header'),
+  nguon('🧭', 'nginx — add_header (inherited only when the current block declares NO add_header)|||nginx — add_header (chỉ kế thừa khi khối hiện tại KHÔNG khai add_header nào)', 'nginx.org', 'https://nginx.org/en/docs/http/ngx_http_headers_module.html#add_header'),
   nguon('🕵️', 'Unit 42 — Leaked Environment Variables Allow Large-Scale Extortion Operation in Cloud Environments (15/08/2024)', 'unit42.paloaltonetworks.com', 'https://unit42.paloaltonetworks.com/large-scale-cloud-extortion-operation/'),
-  nguon('⚙️', 'Express — Express behind proxies (trust proxy là SỐ lớp)', 'expressjs.com', 'https://expressjs.com/en/guide/behind-proxies.html'),
+  nguon('⚙️', 'Express — Express behind proxies (trust proxy is the NUMBER of layers)|||Express — Express behind proxies (trust proxy là SỐ lớp)', 'expressjs.com', 'https://expressjs.com/en/guide/behind-proxies.html'),
 ].join('\n');
 
 const THE = [
-  lienKet({ khoa: 'deploy-vps', bai: 'deploy-12-1-ten-mien-dns', title: 'Deploy VPS 12.1 — Tên miền và DNS: ai giữ cái gì, và vì sao đổi IP rồi vẫn thấy máy cũ', sub: 'Bản ghi A, TTL, bộ đệm DNS.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'deploy-vps', bai: 'deploy-12-2-reverse-proxy-tls', title: 'Deploy VPS 12.2 — Reverse proxy và HTTPS: chứng chỉ từ ACME, gia hạn', sub: 'ACME từng bước, http-01 và dns-01.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'deploy-vps', bai: 'deploy-13-1-compose-tren-vps', title: 'Deploy VPS 13.1 — Compose trên VPS: một tệp mô tả cả cái máy', sub: 'Cùng hình dạng compose.prod.yaml của bài này.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'deploy-vps', bai: 'deploy-4-1-cau-hinh-song-ngoai-tao-tac', title: 'Deploy VPS 4.1 — Cấu hình sống ngoài tạo tác', sub: 'Vì sao .env nằm trên máy chủ, không nằm trong ảnh.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nginx', bai: 'nginx-6-5-chuyen-huong-va-hsts', title: 'Nginx 6.5 — Chuyển hướng sang HTTPS, HSTS, và việc gia hạn nó', sub: 'Vì sao max-age bắt đầu nhỏ.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nginx', bai: 'nginx-7-1-limit-req', title: 'Nginx 7.1 — limit_req: ba chế độ burst', sub: 'Đào sâu con số 45/15 đo ở mục 9.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nginx', bai: 'nginx-3-5-websocket', title: 'Nginx 3.5 — WebSocket: cú nâng cấp mà Nginx CỐ Ý gỡ đi', sub: 'Vì sao khối /socket.io/ phải tự khai lại Upgrade.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'deploy-vps', bai: 'deploy-12-1-ten-mien-dns', title: 'Deploy VPS 12.1 — Domain names and DNS: who holds what, and why a changed IP “has not taken effect”|||Deploy VPS 12.1 — Tên miền và DNS: ai giữ cái gì, và vì sao đổi IP rồi vẫn thấy máy cũ', sub: 'A records, TTL, DNS caching.|||Bản ghi A, TTL, bộ đệm DNS.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'deploy-vps', bai: 'deploy-12-2-reverse-proxy-tls', title: 'Deploy VPS 12.2 — A reverse proxy and HTTPS: certificates from ACME, renewed forever|||Deploy VPS 12.2 — Reverse proxy và HTTPS: chứng chỉ từ ACME, gia hạn', sub: 'ACME step by step, http-01 and dns-01.|||ACME từng bước, http-01 và dns-01.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'deploy-vps', bai: 'deploy-13-1-compose-tren-vps', title: 'Deploy VPS 13.1 — Compose on the VPS: one file that describes the whole machine|||Deploy VPS 13.1 — Compose trên VPS: một tệp mô tả cả cái máy', sub: 'The same shape as this lesson\'s compose.prod.yaml.|||Cùng hình dạng compose.prod.yaml của bài này.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'deploy-vps', bai: 'deploy-4-1-cau-hinh-song-ngoai-tao-tac', title: 'Deploy VPS 4.1 — Configuration lives outside the artifact|||Deploy VPS 4.1 — Cấu hình sống ngoài tạo tác', sub: 'Why .env stays on the server and not in the image.|||Vì sao .env nằm trên máy chủ, không nằm trong ảnh.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nginx', bai: 'nginx-6-5-chuyen-huong-va-hsts', title: 'Nginx 6.5 — The redirect to HTTPS, HSTS, and the renewal it silently breaks|||Nginx 6.5 — Chuyển hướng sang HTTPS, HSTS, và việc gia hạn nó', sub: 'Why max-age starts small.|||Vì sao max-age bắt đầu nhỏ.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nginx', bai: 'nginx-7-1-limit-req', title: 'Nginx 7.1 — limit_req: three burst modes, three different sites|||Nginx 7.1 — limit_req: ba chế độ burst', sub: 'Digging into the 45/15 figures measured in section 9.|||Đào sâu con số 45/15 đo ở mục 9.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nginx', bai: 'nginx-3-5-websocket', title: 'Nginx 3.5 — WebSocket: the upgrade Nginx removes on purpose|||Nginx 3.5 — WebSocket: cú nâng cấp mà Nginx CỐ Ý gỡ đi', sub: 'Why the /socket.io/ block must declare Upgrade again.|||Vì sao khối /socket.io/ phải tự khai lại Upgrade.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -775,8 +775,8 @@ ${spring(true, 'The VPS side is identical. In Spring Boot the "trust proxy" sett
 <li>CSP and HSTS live in one place; any <code>add_header</code> in a location drops them.</li>
 <li>TRUST_PROXY is a count you prove with a stranger and a victim.</li>
 </ul>
-${NGUON}
-${THE}
+${ve(NGUON, 'en')}
+${ve(THE, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 11 · Deploy</span>
@@ -937,8 +937,8 @@ ${spring(false, 'Phía VPS giống hệt. Với Spring Boot, "trust proxy" là s
 <li>CSP và HSTS ở một chỗ; một <code>add_header</code> trong location là đánh rơi chúng.</li>
 <li>TRUST_PROXY là con số phải chứng minh bằng một người lạ và một nạn nhân.</li>
 </ul>
-${NGUON}
-${THE}
+${ve(NGUON, 'vi')}
+${ve(THE, 'vi')}
 </div>
 `,
 };

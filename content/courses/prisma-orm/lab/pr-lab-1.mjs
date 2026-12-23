@@ -61,7 +61,7 @@ export default {
 <pre><code class="language-bash"># 1. Start a local PostgreSQL 16 container (if you do not already have Postgres running)
 docker run -d --name pg-lab1 &#92;
   -e POSTGRES_USER=student -e POSTGRES_PASSWORD=matkhau -e POSTGRES_DB=labflow &#92;
-  -p 5432:5432 postgres:16-alpine
+  -p 127.0.0.1:5432:5432 postgres:16-alpine
 
 # 2. Initialize a project pinned to the course version (Prisma 6.19.3)
 mkdir labflow-ch1 &amp;&amp; cd labflow-ch1
@@ -1348,7 +1348,7 @@ ALTER TABLE "lab_rooms" DROP COLUMN "notes";</div>
 <pre><code class="language-bash"># 1. Bật một container PostgreSQL 16 cục bộ (nếu máy bạn chưa có Postgres đang chạy)
 docker run -d --name pg-lab1 &#92;
   -e POSTGRES_USER=student -e POSTGRES_PASSWORD=matkhau -e POSTGRES_DB=labflow &#92;
-  -p 5432:5432 postgres:16-alpine
+  -p 127.0.0.1:5432:5432 postgres:16-alpine
 
 # 2. Tạo thư mục dự án và ghim đúng bản Prisma 6.19.3 của khoá học
 mkdir labflow-ch1 &amp;&amp; cd labflow-ch1

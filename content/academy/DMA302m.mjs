@@ -303,7 +303,7 @@ CPA (chi phí trên mỗi khách) = Chi tiêu QC / Số lượt chuyển đổi
   ]]);
 
 const c3q = quiz('dma302m-quiz-3', 'Quiz 3 — Ad campaign measurement|||Quiz 3 — Đo lường chiến dịch quảng cáo', [
-  { id: 'q1', question: 'Công thức tính ROAS là gì?', options: ['Doanh thu từ QC / Chi tiêu QC', 'Chi tiêu QC / Số click', 'Số click / Impressions', 'Impressions / Chi tiêu QC'], correctIndex: 0, explanation: 'ROAS = Doanh thu từ quảng cáo chia cho chi tiêu quảng cáo; ROAS &lt; 1 nghĩa là lỗ.' },
+  { id: 'q1', question: 'Công thức tính ROAS là gì?', options: ['Doanh thu từ QC / Chi tiêu QC', 'Chi tiêu QC / Số click', 'Số click / Impressions', 'Impressions / Chi tiêu QC'], correctIndex: 0, explanation: 'ROAS = Doanh thu từ quảng cáo chia cho chi tiêu quảng cáo; ROAS < 1 nghĩa là lỗ.' },
   { id: 'q2', question: 'Tham số UTM trong URL quảng cáo dùng để làm gì?', options: ['Tăng CTR tự động', 'Giúp GA4 gán đúng traffic về nguồn/chiến dịch', 'Giảm CPM', 'Thay thế Meta Pixel'], correctIndex: 1, explanation: 'UTM (utm_source, utm_medium, utm_campaign,...) giúp công cụ phân tích biết traffic đến từ chiến dịch nào.' },
   { id: 'q3', question: 'Vì sao số chuyển đổi trên Meta Ads Manager thường khác số trên GA4?', options: ['Meta Ads không đo được gì', 'Khung thời gian attribution và cách đo (Pixel/CAPI vs GA4) khác nhau', 'GA4 không hỗ trợ quảng cáo', 'Vì CPM luôn sai'], correctIndex: 1, explanation: 'Mỗi nền tảng dùng cửa sổ attribution và phương thức đo riêng, nên số "chuyển đổi" tự báo cáo thường không khớp GA4.' },
 ]);
@@ -580,7 +580,7 @@ const c8 = doc('dma302m-8-1-dashboards-looker-studio-decisions', '8.1 — Dashbo
 const c8q = quiz('dma302m-quiz-8', 'Quiz 8 — Dashboards & data-driven decisions|||Quiz 8 — Dashboard & ra quyết định dựa trên dữ liệu', [
   { id: 'q1', question: 'Nguyên tắc nào KHÔNG nên áp dụng khi thiết kế dashboard?', options: ['KPI quan trọng đặt trước, chi tiết đào sâu sau', 'Nhồi mọi chỉ số có thể lên cùng một màn hình đầu tiên', 'Gắn ngữ cảnh (mục tiêu/benchmark) cho mỗi KPI', 'Thiết kế theo đúng đối tượng xem'], correctIndex: 1, explanation: 'Nhồi hết mọi chỉ số ngay từ đầu làm người xem chìm trong dữ liệu — nên dẫn bằng vài KPI quan trọng, cho đào sâu khi cần.' },
   { id: 'q2', question: 'Trong Looker Studio, việc "blend" (trộn) nguồn dữ liệu dùng để làm gì?', options: ['Xoá dữ liệu cũ', 'Kết hợp nhiều nguồn theo một khoá chung (vd ngày, campaign) để xem đa kênh', 'Chỉ hoạt động với Google Ads', 'Thay thế GA4 hoàn toàn'], correctIndex: 1, explanation: 'Blend cho phép ghép các nguồn khác nhau (GA4, Ads, Sheets...) theo khoá chung để có góc nhìn tổng hợp.' },
-  { id: 'q3', question: 'Vòng khép "Dữ liệu → Insight → Quyết định → Hành động → Đo kết quả" nhấn mạnh điều gì?', options: ['Dashboard chỉ cần đẹp là đủ', 'Mỗi chỉ số nên dẫn tới một quyết định và hành động thật, rồi đo lại kết quả', 'Chỉ cần đo một lần là xong', 'Insight quan trọng hơn hành động'], correctIndex: 1, explanation: 'Một dashboard không dẫn tới hành động chỉ là trang trí — mục tiêu là khép vòng: đo -&gt; hiểu -&gt; quyết định -&gt; hành động -&gt; đo lại.' },
+  { id: 'q3', question: 'Vòng khép "Dữ liệu → Insight → Quyết định → Hành động → Đo kết quả" nhấn mạnh điều gì?', options: ['Dashboard chỉ cần đẹp là đủ', 'Mỗi chỉ số nên dẫn tới một quyết định và hành động thật, rồi đo lại kết quả', 'Chỉ cần đo một lần là xong', 'Insight quan trọng hơn hành động'], correctIndex: 1, explanation: 'Một dashboard không dẫn tới hành động chỉ là trang trí — mục tiêu là khép vòng: đo -> hiểu -> quyết định -> hành động -> đo lại.' },
 ]);
 
 export default {
@@ -601,15 +601,15 @@ export default {
     requirements: 'Kiến thức marketing căn bản (kênh, chiến dịch); có tài khoản Google để thực hành GA4/Looker Studio (miễn phí, dùng GA4 Demo Account nếu chưa có site riêng).',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách Hemann/Burbary & Kaushik, tài liệu GA4, Skillshop/Digital Garage, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Vai trò của phân tích số liệu trong marketing, lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — KPI & kế hoạch đo lường|||Chapter 1 — KPIs & measurement plan', description: 'Metric vs KPI, SMART, measurement plan, nhóm KPI theo funnel.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Web analytics & GA4|||Chapter 2 — Web analytics & GA4', description: 'Sự kiện, funnel exploration, segment & audience.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Đo lường quảng cáo|||Chapter 3 — Ad campaign measurement', description: 'ROAS, CPA, UTM, Google Ads vs Meta Ads.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — SEO & content analytics|||Chapter 4 — SEO & content analytics', description: 'Search Console, on/off-page, chỉ số content.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Social media analytics|||Chapter 5 — Social media analytics', description: 'Reach/impressions/engagement, social listening.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Email & marketing automation|||Chapter 6 — Email & marketing automation', description: 'Open rate/CTR/CTOR, deliverability, lead scoring.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Attribution & hành trình khách hàng|||Chapter 7 — Attribution & customer journey', description: 'Last-click, linear, time-decay, data-driven.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Dashboard & ra quyết định|||Chapter 8 — Dashboards & decisions', description: 'Looker Studio, nhịp báo cáo, insight → hành động.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách Hemann/Burbary & Kaushik, tài liệu GA4, Skillshop/Digital Garage, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Vai trò của phân tích số liệu trong marketing, lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — KPIs & measurement plan|||Chương 1 — KPI & kế hoạch đo lường', description: 'Metric vs KPI, SMART, measurement plan, nhóm KPI theo funnel.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Web analytics & GA4|||Chương 2 — Web analytics & GA4', description: 'Sự kiện, funnel exploration, segment & audience.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Ad campaign measurement|||Chương 3 — Đo lường quảng cáo', description: 'ROAS, CPA, UTM, Google Ads vs Meta Ads.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — SEO & content analytics|||Chương 4 — SEO & content analytics', description: 'Search Console, on/off-page, chỉ số content.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Social media analytics|||Chương 5 — Social media analytics', description: 'Reach/impressions/engagement, social listening.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Email & marketing automation|||Chương 6 — Email & marketing automation', description: 'Open rate/CTR/CTOR, deliverability, lead scoring.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Attribution & customer journey|||Chương 7 — Attribution & hành trình khách hàng', description: 'Last-click, linear, time-decay, data-driven.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Dashboards & decisions|||Chương 8 — Dashboard & ra quyết định', description: 'Looker Studio, nhịp báo cáo, insight → hành động.', lessons: [c8, c8q] },
   ],
 };

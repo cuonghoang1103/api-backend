@@ -573,7 +573,7 @@ EOF
 
 <p><strong>Step 2 — Start MongoDB, install dependencies, configure <code>.env</code>, seed data, and boot the starter server:</strong></p>
 <pre><code class="language-bash"># 1. Start MongoDB 7 via Docker (skip if local mongod or Atlas is ready)
-docker run -d --name sdn-mongo -p 27017:27017 mongo:7
+docker run -d --name sdn-mongo -p 127.0.0.1:27017:27017 mongo:7
 
 # 2. Install packages, copy env file, seed data, and start server on port 9999
 cd labflow-lab4
@@ -2096,7 +2096,7 @@ EOF
 
 <p><strong>Bước 2 — Bật MongoDB, cài gói npm, tạo <code>.env</code>, nạp dữ liệu mẫu và chạy server khởi đầu:</strong></p>
 <pre><code class="language-bash"># 1. Start MongoDB 7 via Docker (skip if local mongod or Atlas is ready)
-docker run -d --name sdn-mongo -p 27017:27017 mongo:7
+docker run -d --name sdn-mongo -p 127.0.0.1:27017:27017 mongo:7
 
 # 2. Install packages, copy env file, seed data, and start server on port 9999
 cd labflow-lab4

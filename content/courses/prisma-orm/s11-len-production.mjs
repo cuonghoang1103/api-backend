@@ -706,7 +706,7 @@ ERROR: CREATE INDEX CONCURRENTLY cannot run inside a transaction block
   <div class="lz-layer"><span class="lz-lname">On a small table — just take the lock</span><span class="lz-lnote">A plain <code>CREATE INDEX</code> on a few hundred thousand rows finishes in under a second and blocks writes for that long. Below roughly a million rows this is the simple, honest answer, and it keeps the index in migration history where it belongs.</span></div>
   <div class="lz-layer"><span class="lz-lname">On a large table — out of band, deliberately</span><span class="lz-lnote">Run the <code>CONCURRENTLY</code> statement by hand against production, verify it with <code>\\d+</code>, then add the matching migration and mark it applied. That is a <em>planned</em> use of <code>migrate resolve --applied</code>, written in the runbook beforehand — the opposite of auto-resolving a migration that failed, which hides a partially-applied change.</span></div>
   <div class="lz-layer"><span class="lz-lname">Never leave the index only in production</span><span class="lz-lnote">An index that exists on the server but not in <code>prisma/migrations/</code> is drift. Every fresh environment — CI, a new developer, a restored staging database — gets a different query plan from production, and the difference surfaces as "it is only slow on prod".</span></div>
-  <div class="lz-layer"><span class="lz-lname">Check for drift, always</span><span class="lz-lnote"><code>npx prisma migrate diff --from-url "$DATABASE_URL" --to-schema-datamodel prisma/schema.prisma --script</code> (Prisma 6.19.3 has no <code>--to-database-url</code> — measured: "unknown or unexpected option"). Empty output means the migration history and the live database agree. Anything else is a list of the differences, and it is much better to read it now than during an incident.</span></div>
+  <div class="lz-layer"><span class="lz-lname">Check for drift, always</span><span class="lz-lnote"><code>npx prisma migrate diff --from-url "$DATABASE_URL" --to-schema-datamodel prisma/schema.prisma --script</code> (Prisma 7 replaces <code>--from-url</code> with <code>--from-config-datasource</code>; Prisma 6.19.3 has no <code>--to-database-url</code> — measured: "unknown or unexpected option"). Empty output means the migration history and the live database agree. Anything else is a list of the differences, and it is much better to read it now than during an incident.</span></div>
 </div>
 <div class="note-ct">
 <p><strong>Why <code>migrate dev</code> is not part of any of this.</strong> <code>migrate dev</code> needs a shadow database and may reset it; it belongs on a developer's machine and nowhere else. On this codebase it does not even run locally: migration <code>20260706130000_add_music_and_profile</code> creates a unique constraint and a plain index with the same name, so replaying it on a shadow database fails with <code>P3006</code> forever. Migrations here are hand-written SQL under <code>prisma/migrations/&lt;timestamp&gt;_&lt;name&gt;/migration.sql</code> and applied with <code>migrate deploy</code>, which takes no shadow database — a constraint that turned out to enforce good habits.</p>
@@ -835,7 +835,7 @@ ERROR: CREATE INDEX CONCURRENTLY cannot run inside a transaction block
   <div class="lz-layer"><span class="lz-lname">Bảng nhỏ — cứ nhận lấy cái khoá</span><span class="lz-lnote">Một <code>CREATE INDEX</code> thường trên vài trăm nghìn hàng xong dưới một giây và chặn ghi đúng chừng đó. Dưới cỡ một triệu hàng, đây là câu trả lời đơn giản và trung thực, và nó giữ cái chỉ mục nằm trong lịch sử migration — đúng chỗ của nó.</span></div>
   <div class="lz-layer"><span class="lz-lname">Bảng lớn — làm ngoài luồng, CÓ CHỦ Ý</span><span class="lz-lnote">Chạy câu <code>CONCURRENTLY</code> bằng tay lên production, xác minh bằng <code>\\d+</code>, rồi thêm migration tương ứng và đánh dấu là đã áp. Đó là một lần dùng <em>CÓ KẾ HOẠCH</em> của <code>migrate resolve --applied</code>, viết sẵn trong sổ tay vận hành — ngược hẳn với việc tự động resolve một migration ĐÃ THẤT BẠI, thứ che giấu một thay đổi áp dở dang.</span></div>
   <div class="lz-layer"><span class="lz-lname">ĐỪNG BAO GIỜ để chỉ mục chỉ tồn tại trên production</span><span class="lz-lnote">Một chỉ mục có trên máy chủ mà không có trong <code>prisma/migrations/</code> là TRÔI DẠT. Mọi môi trường mới — CI, một lập trình viên mới, một bản staging khôi phục từ sao lưu — sẽ nhận một kế hoạch truy vấn khác với production, và khác biệt đó hiện ra dưới dạng "chỉ chậm trên prod thôi".</span></div>
-  <div class="lz-layer"><span class="lz-lname">Kiểm trôi dạt, luôn luôn</span><span class="lz-lnote"><code>npx prisma migrate diff --from-url "$DATABASE_URL" --to-schema-datamodel prisma/schema.prisma --script</code> (Prisma 6.19.3 KHÔNG có <code>--to-database-url</code> — đo thật: "unknown or unexpected option"). Đầu ra rỗng nghĩa là lịch sử migration và cơ sở dữ liệu đang chạy khớp nhau. Bất cứ thứ gì khác là một danh sách khác biệt, và đọc nó BÂY GIỜ thì tốt hơn nhiều so với đọc lúc đang có sự cố.</span></div>
+  <div class="lz-layer"><span class="lz-lname">Kiểm trôi dạt, luôn luôn</span><span class="lz-lnote"><code>npx prisma migrate diff --from-url "$DATABASE_URL" --to-schema-datamodel prisma/schema.prisma --script</code> (Prisma 7 thay <code>--from-url</code> bằng <code>--from-config-datasource</code>; Prisma 6.19.3 KHÔNG có <code>--to-database-url</code> — đo thật: "unknown or unexpected option"). Đầu ra rỗng nghĩa là lịch sử migration và cơ sở dữ liệu đang chạy khớp nhau. Bất cứ thứ gì khác là một danh sách khác biệt, và đọc nó BÂY GIỜ thì tốt hơn nhiều so với đọc lúc đang có sự cố.</span></div>
 </div>
 <div class="note-ct">
 <p><strong>Vì sao <code>migrate dev</code> không dính gì tới tất cả những chuyện này.</strong> <code>migrate dev</code> cần một shadow database và có thể reset nó; nó thuộc về máy của lập trình viên và không thuộc về đâu khác. Trên kho mã này, nó thậm chí không chạy nổi ở máy: migration <code>20260706130000_add_music_and_profile</code> tạo một ràng buộc duy nhất và một chỉ mục thường TRÙNG TÊN, nên phát lại nó trên shadow database hỏng với <code>P3006</code> mãi mãi. Migration ở đây là SQL viết tay dưới <code>prisma/migrations/&lt;timestamp&gt;_&lt;tên&gt;/migration.sql</code> và áp bằng <code>migrate deploy</code>, thứ không cần shadow database — một ràng buộc hoá ra lại cưỡng chế những thói quen tốt.</p>
@@ -883,10 +883,17 @@ ${G11_4}
 </div>
 
 <h3>The seed: <code>upsert</code>, and nothing else</h3>
-<pre><code class="language-typescript"><span class="tok-comment">// package.json — this is where Prisma looks</span>
-"prisma": {
-  "seed": "tsx prisma/seed.ts"
-}</code></pre>
+<pre><code class="language-typescript"><span class="tok-comment">// prisma.config.ts — this is where Prisma looks: add only the seed line to the file from lesson 1.1</span>
+import 'dotenv/config';
+import { defineConfig, env } from 'prisma/config';
+
+export default defineConfig({
+  schema: 'prisma/schema.prisma',
+  migrations: { path: 'prisma/migrations', seed: 'tsx prisma/seed.ts' },
+  engine: 'classic',              <span class="tok-comment">// Prisma 6 only; delete this line on Prisma 7</span>
+  datasource: { url: env('DATABASE_URL') },
+});</code></pre>
+<p>Older projects keep the command in <code>package.json</code> under <code>"prisma": { "seed": … }</code>. Prisma 6.19.3 still runs it and prints a deprecation warning. Prisma 7.10.1 does not: <code>prisma db seed</code> says “No seed command configured” and exits with code 0, so a pipeline stays green while the table stays empty. Prisma 7 also no longer seeds after <code>migrate reset</code>; run the seed yourself.</p>
 <pre><code class="language-typescript"><span class="tok-comment">// ❌ Runs once. The second run is a P2002 or a duplicate row.</span>
 await prisma.category.create({ data: { slug: 'databases', name: 'Cơ sở dữ liệu' } });
 
@@ -1048,10 +1055,17 @@ xong: 190000 hàng lần này · còn null: 0</div>
 </div>
 
 <h3>Seed: <code>upsert</code>, và không gì khác</h3>
-<pre><code class="language-typescript"><span class="tok-comment">// package.json — đây là chỗ Prisma tìm</span>
-"prisma": {
-  "seed": "tsx prisma/seed.ts"
-}</code></pre>
+<pre><code class="language-typescript"><span class="tok-comment">// prisma.config.ts — đây là chỗ Prisma tìm: chỉ thêm dòng seed vào tệp ở bài 1.1</span>
+import 'dotenv/config';
+import { defineConfig, env } from 'prisma/config';
+
+export default defineConfig({
+  schema: 'prisma/schema.prisma',
+  migrations: { path: 'prisma/migrations', seed: 'tsx prisma/seed.ts' },
+  engine: 'classic',              <span class="tok-comment">// chỉ Prisma 6; lên Prisma 7 thì xoá dòng này</span>
+  datasource: { url: env('DATABASE_URL') },
+});</code></pre>
+<p>Dự án cũ để lệnh này trong <code>package.json</code>, ở <code>"prisma": { "seed": … }</code>. Prisma 6.19.3 vẫn chạy và in cảnh báo sắp bỏ. Prisma 7.10.1 thì không: <code>prisma db seed</code> ghi “No seed command configured” rồi thoát với mã 0, nên pipeline vẫn xanh trong khi bảng vẫn trống. Prisma 7 cũng không còn tự seed sau <code>migrate reset</code>, bạn phải tự chạy.</p>
 <pre><code class="language-typescript"><span class="tok-comment">// ❌ Chạy được MỘT lần. Lần hai là P2002 hoặc một hàng trùng.</span>
 await prisma.category.create({ data: { slug: 'databases', name: 'Cơ sở dữ liệu' } });
 

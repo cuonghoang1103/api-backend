@@ -156,12 +156,12 @@ export default {
 <p>Mọi terminal, vùng xung đột và mã băm trên slide đều là output thật của Git 2.51, chạy trong một kho thử. Hai slide cuối là bảng tra nhanh và một buổi thực hành 40 phút: tự tạo một xung đột rồi giải, và gộp bốn commit lộn xộn thành hai.</p>
 </div>
 ${gallery('git-03', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Một nhánh = một file 41 byte'], [4, 'Commit mới chỉ dời nhánh HEAD đang trỏ'],
-  [5, 'Detached HEAD'], [6, 'Fast-forward: trước và sau'], [7, 'Hợp nhất ba chiều: commit hai cha'],
-  [8, 'Đọc git log --graph, chọn kiểu merge'], [9, 'Đọc vùng xung đột zdiff3'], [10, 'Bốn bước giải xung đột'],
-  [11, 'Rebase sao chép commit'], [12, 'Merge vs rebase và luật vàng'], [13, 'Xung đột khi rebase: nhãn bị đảo'],
-  [14, 'Danh sách việc của rebase -i'], [15, '5 commit thành 2'], [16, 'Cứu rebase hỏng bằng reflog'],
-  [17, 'Bảng tra nhanh'], [18, 'Thực hành chương 3'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['A branch = a 41-byte file', 'Một nhánh = một file 41 byte']], [4, ['A new commit moves only the branch HEAD points to', 'Commit mới chỉ dời nhánh HEAD đang trỏ']],
+  [5, ['Detached HEAD and abandoned commits', 'Detached HEAD']], [6, ['Fast-forward: before and after', 'Fast-forward: trước và sau']], [7, ['A three-way merge: the merge commit has two parents', 'Hợp nhất ba chiều: commit hai cha']],
+  [8, ['Reading git log --graph and choosing a merge style', 'Đọc git log --graph, chọn kiểu merge']], [9, ['Reading a zdiff3-style conflict', 'Đọc vùng xung đột zdiff3']], [10, ['Four steps to resolve a conflict', 'Bốn bước giải xung đột']],
+  [11, ['Rebase copies commits and gives new hashes', 'Rebase sao chép commit']], [12, ['Merge vs rebase, and the golden rule', 'Merge vs rebase và luật vàng']], [13, ['Conflicts during a rebase: the labels are swapped', 'Xung đột khi rebase: nhãn bị đảo']],
+  [14, ['The to-do list of rebase -i', 'Danh sách việc của rebase -i']], [15, ['5 messy commits become 2', '5 commit thành 2']], [16, ['Rescuing a failed rebase with reflog', 'Cứu rebase hỏng bằng reflog']],
+  [17, ['Quick reference', 'Bảng tra nhanh']], [18, ['Chapter 3 practice', 'Thực hành chương 3']],
 ])}
 `,
     },
@@ -183,11 +183,11 @@ ${gallery('git-03', [
 git branch feature/login
 cat .git/refs/heads/feature/login</code></pre>
 <div class="out">3f8a1c9d2e5b7a4c6f8e0a2b4d6c8e0f2a4b6c8d</div>
-<p>That is the entire branch: a file containing one commit hash — 40 characters plus a newline, 41 bytes. Creating it copied nothing, and took under a millisecond. Deleting it deletes 41 bytes.</p>
+<p>That is the entire branch: a file containing one commit hash — 40 characters plus a newline, 41 bytes. Creating it copied nothing, and took under a millisecond. Deleting it deletes 41 bytes. (After <code>git gc</code> or <code>git pack-refs</code> the small file is gone: the same hash sits on one line of <code>.git/packed-refs</code>. The branch still works, and <code>git show-ref</code> shows it either way.)</p>
 <div class="callout ok">This is the single most freeing fact in Git. Branches are so cheap that the correct instinct is to make one for <em>everything</em> — an experiment you will probably throw away, a spike, a "let me just try something". You are not committing to anything by branching. You are creating a 41-byte bookmark.</div>
 
 <h3>Where you are: HEAD</h3>
-${slide('git-03', 3, 'Một nhánh = một file 41 byte')}
+${slide('git-03', 3, 'A branch = a 41-byte file')}
 <pre><code class="language-bash">cat .git/HEAD</code></pre>
 <div class="out">ref: refs/heads/main</div>
 <p><code>HEAD</code> is a pointer to a <em>pointer</em>. It does not name a commit directly; it names the branch you are on, and the branch names the commit. That indirection is what makes committing work:</p>
@@ -199,7 +199,7 @@ ${slide('git-03', 3, 'Một nhánh = một file 41 byte')}
 <p>"Being on a branch" means exactly this: <strong>new commits move that pointer forward</strong>. Nothing more mystical is happening.</p>
 
 <h3>Creating and switching</h3>
-${slide('git-03', 4, 'Commit mới chỉ dời nhánh mà HEAD đang trỏ')}
+${slide('git-03', 4, 'A new commit moves only the branch HEAD points to')}
 <pre><code class="language-bash">git branch feature/login          <span class="tok-comment"># create, stay where you are</span>
 git switch feature/login          <span class="tok-comment"># move onto it</span>
 git switch -c feature/login       <span class="tok-comment"># create AND switch — what you normally want</span>
@@ -240,7 +240,7 @@ git branch -m old-name new-name   <span class="tok-comment"># rename</span></cod
 <div class="callout ok">Use <code>-d</code>, never <code>-D</code>, as your default. Lowercase <code>-d</code> is a safety check: it refuses when the branch holds commits that exist nowhere else. When it refuses, that is information — either merge the work or deliberately choose <code>-D</code>. And even after <code>-D</code>, the commits survive in the reflog for 30 days (Chapter 4.4), so this is recoverable.</div>
 
 <h3>Detached HEAD — not an error, just a state</h3>
-${slide('git-03', 5, 'Detached HEAD và commit bị bỏ rơi')}
+${slide('git-03', 5, 'Detached HEAD and abandoned commits')}
 <pre><code class="language-bash">git switch --detach HEAD~3
 cat .git/HEAD</code></pre>
 <div class="out">3f8a1c9d2e5b7a4c6f8e0a2b4d6c8e0f2a4b6c8d</div>
@@ -300,7 +300,7 @@ hint: If you are sure you want to delete it, run 'git branch -D thu/nhanh'</code
 git branch feature/login
 cat .git/refs/heads/feature/login</code></pre>
 <div class="out">3f8a1c9d2e5b7a4c6f8e0a2b4d6c8e0f2a4b6c8d</div>
-<p>Đó là TOÀN BỘ cái nhánh: một file chứa một mã băm commit — 40 ký tự cộng một dấu xuống dòng, 41 byte. Tạo nó không chép gì cả, và mất chưa tới một phần nghìn giây. Xoá nó là xoá 41 byte.</p>
+<p>Đó là TOÀN BỘ cái nhánh: một file chứa một mã băm commit — 40 ký tự cộng một dấu xuống dòng, 41 byte. Tạo nó không chép gì cả, và mất chưa tới một phần nghìn giây. Xoá nó là xoá 41 byte. (Sau <code>git gc</code> hay <code>git pack-refs</code> thì file nhỏ đó biến mất: mã băm nằm thành một dòng trong <code>.git/packed-refs</code>. Nhánh vẫn chạy bình thường, và <code>git show-ref</code> hiện nó trong cả hai trường hợp.)</p>
 <div class="callout ok">Đây là sự thật giải phóng nhất trong Git. Nhánh rẻ tới mức bản năng đúng là tạo một cái cho <em>mọi thứ</em> — một thí nghiệm chắc sẽ vứt đi, một lần thử nhanh, một cái "để tôi thử cái này xem". Bạn không cam kết với điều gì khi tạo nhánh. Bạn đang tạo một cái đánh dấu trang 41 byte.</div>
 
 <h3>Bạn đang ở đâu: HEAD</h3>
@@ -423,7 +423,7 @@ hint: If you are sure you want to delete it, run 'git branch -D thu/nhanh'</code
 <p class="lead"><code>git merge</code> does one of two things depending on the shape of history, and they are not variations of each other. Confusing them is why "why is there a merge commit sometimes and not others?" is such a common question.</p>
 
 <h3>Case 1 — Fast-forward: nothing to merge, just move the pointer</h3>
-${slide('git-03', 6, 'Fast-forward: trước và sau')}
+${slide('git-03', 6, 'Fast-forward: before and after')}
 <p>You branched off <code>main</code>, made two commits, and <code>main</code> has not moved since:</p>
 <div class="lz-map">
   <div class="lz-stage">Before the merge</div>
@@ -441,7 +441,7 @@ Fast-forward
 <p>No new commit was created. <code>main</code> now points at <code>1a2b3c4</code>, and history is a straight line — you cannot tell afterwards that a branch ever existed.</p>
 
 <h3>Case 2 — Three-way merge: both sides moved</h3>
-${slide('git-03', 7, 'Hợp nhất ba chiều: commit merge có hai cha')}
+${slide('git-03', 7, 'A three-way merge: the merge commit has two parents')}
 <p>The realistic case. While you worked, someone merged something else into <code>main</code>:</p>
 <div class="lz-map">
   <div class="lz-stage">Two lines of history that both moved</div>
@@ -463,7 +463,7 @@ ${slide('git-03', 7, 'Hợp nhất ba chiều: commit merge có hai cha')}
 <div class="callout ok">Step 2 is why Git merges so much better than a plain "compare two files" tool. Knowing the common ancestor lets Git distinguish "you added this line" from "they deleted it" — a two-way comparison cannot tell those apart, which is why merging in older systems was so painful. (<code>ort</code> is the name of the modern merge strategy, default since Git 2.34.)</div>
 
 <h3>Seeing the two shapes</h3>
-${slide('git-03', 8, 'Đọc git log --graph và chọn kiểu merge')}
+${slide('git-03', 8, 'Reading git log --graph and choosing a merge style')}
 <pre><code class="language-bash">git log --oneline --graph -6</code></pre>
 <div class="out">*   8c4f2a1 (HEAD -&gt; main) Merge branch 'feature/login'
 |\\
@@ -691,7 +691,7 @@ Automatic merge failed; fix conflicts and then commit the result.</div>
 <div class="callout warn">During a <code>merge</code>, <code>HEAD</code> is your branch. During a <code>rebase</code> the labels <strong>swap</strong>, because rebase replays your commits on top of theirs — so <code>HEAD</code> is the branch you are rebasing <em>onto</em>. This inversion is the single most common cause of resolving a conflict backwards. Read the branch name after <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>, never assume.</div>
 
 <h3>diff3 — see what the line looked like BEFORE either side touched it</h3>
-${slide('git-03', 9, 'Đọc một vùng xung đột kiểu zdiff3')}
+${slide('git-03', 9, 'Reading a zdiff3-style conflict')}
 <pre><code class="language-bash">git config --global merge.conflictStyle zdiff3</code></pre>
 <pre><code class="language-javascript">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
   const ttl = 60 * 60;          <span class="tok-comment">// 1 hour</span>
@@ -704,7 +704,7 @@ ${slide('git-03', 9, 'Đọc một vùng xung đột kiểu zdiff3')}
 <div class="callout ok">The line after <code>|||||||</code> names the base: in a merge Git prints the merge base’s short hash (here <code>7b3e9d1</code>, commit A from lesson 3.2); during a rebase it prints <code>parent of &lt;hash&gt; (&lt;message&gt;)</code> instead. Either way, the lines under it are the text <em>before</em> both sides touched it.</div>
 
 <h3>The four-step resolution</h3>
-${slide('git-03', 10, 'Bốn bước giải xung đột')}
+${slide('git-03', 10, 'Four steps to resolve a conflict')}
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">1</div><div class="lz-t">See the damage</div><div class="lz-d"><code>git status</code> lists every conflicted file under "Unmerged paths".</div></div>
   <div class="lz-step"><div class="lz-k">2</div><div class="lz-t">Edit each one</div><div class="lz-d">Decide the correct result. Delete ALL markers — including <code>=======</code>.</div></div>
@@ -958,7 +958,7 @@ config.txt:7: leftover conflict marker</code></pre>
 <p class="lead">Your branch is three commits old and <code>main</code> has moved on. You need those changes. <code>merge</code> ties the two histories together with a knot; <code>rebase</code> pretends you started later and replays your work on top. Both are correct; they produce different history and have different risks.</p>
 
 <h3>What rebase actually does</h3>
-${slide('git-03', 11, 'Rebase sao chép commit, mã băm mới')}
+${slide('git-03', 11, 'Rebase copies commits and gives new hashes')}
 <pre><code class="language-bash">git switch feature/login
 git rebase main</code></pre>
 <div class="out">Successfully rebased and updated refs/heads/feature/login.</div>
@@ -971,7 +971,7 @@ git rebase main</code></pre>
 <div class="callout warn">Step 4 is the whole story. Rebase does not "move" commits — it <strong>copies</strong> them. Your original commits still exist (the reflog can find them), but the branch now points at new ones with different hashes. Everything else about rebase follows from this single fact.</div>
 
 <h3>The two shapes, side by side</h3>
-${slide('git-03', 12, 'Merge vs rebase và luật vàng')}
+${slide('git-03', 12, 'Merge vs rebase, and the golden rule')}
 <pre><code class="language-bash"><span class="tok-comment"># After merge — the fork is visible forever</span>
 git log --oneline --graph -5</code></pre>
 <div class="out">*   8c4f2a1 (HEAD -&gt; feature/login) Merge branch 'main' into feature/login
@@ -1004,7 +1004,7 @@ git log --oneline --graph -5</code></pre>
 <p>Most teams land on: <strong>rebase to update your own branch, merge to integrate it.</strong> You rebase while working so your branch stays a clean line on top of the latest main, then the pull request is merged so the fact that it was a feature stays visible.</p>
 
 <h3>Conflicts during a rebase</h3>
-${slide('git-03', 13, 'Xung đột khi rebase: nhãn bị đảo')}
+${slide('git-03', 13, 'Conflicts during a rebase: the labels are swapped')}
 <p>The mechanics differ from a merge: rebase replays commits one at a time, so it can stop several times.</p>
 <pre><code class="language-bash">git rebase main</code></pre>
 <div class="out">CONFLICT (content): Merge conflict in src/services/auth.service.ts
@@ -1236,7 +1236,7 @@ pick b2c6a91 add tests
 <div class="callout ok">Recent Git (2.51 on the author’s Mac) prints each line as <code>pick 9e2d4b7 # feat(auth): add refresh…</code> — with a <code>#</code> before the message. It is harmless: Git reads only the command and the hash; the message is there for you. The worked lists in this lesson keep the older form without <code>#</code>; the 🧪 practice at the end shows the real 2.51 output. Both forms work.</div>
 
 <h3>The seven commands</h3>
-${slide('git-03', 14, 'Danh sách việc của rebase -i')}
+${slide('git-03', 14, 'The to-do list of rebase -i')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">pick</span><span class="lz-v">Keep it as is. The default for every line.</span></div>
   <div class="lz-layer"><span class="lz-k">reword</span><span class="lz-v">Keep the changes, edit the message. Git opens your editor for that commit alone.</span></div>
@@ -1249,7 +1249,7 @@ ${slide('git-03', 14, 'Danh sách việc của rebase -i')}
 <p>Reordering is available too: move the lines. Git replays them in the order you leave them, which is how you group related commits that were made hours apart.</p>
 
 <h3>The cleanup, worked through</h3>
-${slide('git-03', 15, '5 commit lộn xộn thành 2 commit')}
+${slide('git-03', 15, '5 messy commits become 2')}
 <pre><code>pick   9e2d4b7 feat(auth): add refresh token rotation
 fixup  1a2b3c4 wip
 fixup  5f7a9c2 fix typo
@@ -1284,7 +1284,7 @@ git rebase -i --autosquash main</code></pre>
 <div class="callout ok">This is the workflow that makes "commit small" and "clean history" compatible instead of opposed. Commit whenever anything works, mark corrections with <code>--fixup</code>, and one <code>rebase -i --autosquash</code> before the pull request produces a history that looks planned.</div>
 
 <h3>When it goes wrong</h3>
-${slide('git-03', 16, 'Cứu một lần rebase hỏng bằng reflog')}
+${slide('git-03', 16, 'Rescuing a failed rebase with reflog')}
 <pre><code class="language-bash">git rebase --abort             <span class="tok-comment"># mid-rebase: back to exactly before you started</span>
 git rebase --continue          <span class="tok-comment"># after resolving a conflict or an edit stop</span>
 git rebase --skip              <span class="tok-comment"># drop the commit currently being applied</span></code></pre>
@@ -1540,7 +1540,7 @@ ${MOC_4[4]}
 <li>I can squash messy commits with <code>git rebase -i</code> and undo a bad rebase with <code>git reflog</code>.</li>
 </ul>
 <p><strong>Questions 11–20</strong> are in English, in the style of an FPT final exam (FE): short, precise, one best answer.</p>
-${slide('git-03', 17, 'Bảng tra nhanh Chương 3')}
+${slide('git-03', 17, 'Quick reference: Chapter 3')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 3 · Kiểm tra</span>

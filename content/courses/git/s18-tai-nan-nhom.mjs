@@ -33,12 +33,12 @@ export default {
 <p>Các dòng terminal và đồ thị trên slide lấy từ các lần chạy thật của lab (git 2.51.1); tên người và mật khẩu trong dự án mẫu là bịa. Lab là một script, <code>lab18/tao-nhom.sh</code>; bài 18.7 dán một bản khởi động hai mươi dòng đủ để tự làm mọi bài tập bằng tay, và giải thích vì sao không dán nguyên script đầy đủ.</p>
 </div>
 ${gallery('git-18', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Ba loại tệp trong dự án NetBeans'], [4, 'Đã theo dõi rồi thì .gitignore vô tác dụng'],
-  [5, 'Tệp đã xoá vẫn nằm trong lịch sử — xoay vòng mật khẩu'], [6, 'Hai người cùng chèn vào web.xml'], [7, 'Xoá dấu hiệu xung đột làm hỏng XML'],
-  [8, 'PR để lâu: main đi xa dần'], [9, 'git pull = fetch + merge, và ba chỗ nó vấp'], [10, 'Hai người cùng đẩy lên main: lịch sử rẽ đôi'],
-  [11, 'main ahead 2: dời việc sang nhánh rồi đưa main về origin/main'], [12, 'reset hay revert: hỏi một câu — commit đã rời máy chưa?'],
-  [13, 'Merge không qua PR và merge có rào chắn'], [14, 'Hoàn tác merge: ORIG_HEAD, revert -m 1, và revert cái revert'],
-  [15, 'Chẩn đoán năm lệnh, rồi sửa từng lớp'], [16, 'Bảng tra nhanh: triệu chứng → chẩn đoán → cách sửa → cách phòng'], [17, 'Thực hành cả chương'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['Three kinds of file in a NetBeans project', 'Ba loại tệp trong dự án NetBeans']], [4, ['Once a file is tracked, .gitignore has no effect', 'Đã theo dõi rồi thì .gitignore vô tác dụng']],
+  [5, ['A deleted file is still in the history', 'Tệp đã xoá vẫn nằm trong lịch sử — xoay vòng mật khẩu']], [6, ['Two people insert into web.xml at once', 'Hai người cùng chèn vào web.xml']], [7, ['Removing the conflict markers breaks the XML', 'Xoá dấu hiệu xung đột làm hỏng XML']],
+  [8, ['A PR left waiting: main drifts away', 'PR để lâu: main đi xa dần']], [9, ['git pull = fetch + merge, and three places it trips', 'git pull = fetch + merge, và ba chỗ nó vấp']], [10, ['Two people push to main: the history forks', 'Hai người cùng đẩy lên main: lịch sử rẽ đôi']],
+  [11, ['main ahead 2: move the work to a branch, then bring main back to origin/main', 'main ahead 2: dời việc sang nhánh rồi đưa main về origin/main']], [12, ['reset or revert: ask one question, has the commit left your machine?', 'reset hay revert: hỏi một câu — commit đã rời máy chưa?']],
+  [13, ['A merge without a PR, and a merge with guard rails', 'Merge không qua PR và merge có rào chắn']], [14, ['Undoing a merge: ORIG_HEAD, revert -m 1, and reverting the revert', 'Hoàn tác merge: ORIG_HEAD, revert -m 1, và revert cái revert']],
+  [15, ['A five-command diagnosis, then fix layer by layer', 'Chẩn đoán năm lệnh, rồi sửa từng lớp']], [16, ['Quick reference: symptom → diagnosis → fix → prevention', 'Bảng tra nhanh: triệu chứng → chẩn đoán → cách sửa → cách phòng']], [17, ['Practice for the whole chapter', 'Thực hành cả chương']],
 ])}
 `,
     },
@@ -58,7 +58,7 @@ ${gallery('git-18', [
 <p>Everything below was run for real in this chapter's lab (<code>lab18/tao-nhom.sh</code>) with <strong>git version 2.51.1</strong>. The remote is a local bare repository, so <code>/tmp/lab18/github.git</code> stands where you would see <code>https://github.com/…</code>. The people are An, Bình and Chi; the passwords in the sample project are invented. Setting up the team is Quick start's job and general rescue tools are in Chapter 13 — this lesson covers only this one accident.</p>
 
 <h3>The accident, step by step</h3>
-${slide('git-18', 3, 'Ba loại tệp trong dự án NetBeans')}
+${slide('git-18', 3, 'Three kinds of file in a NetBeans project')}
 <p>An adds a servlet, presses <em>Clean and Build</em> in NetBeans and runs <code>git status</code>. Three folders appear as untracked. The project's <code>.gitignore</code> only mentions <code>*.log</code> and <code>*.tmp</code>, so nothing stops <code>git add .</code>:</p>
 <pre><code class="language-bash"><span class="tok-comment"># — An —</span>
 git status --short</code></pre>
@@ -121,7 +121,7 @@ Updating d0decdb..27d21c7</div>
 <p><code>git add .</code> stages everything that is not ignored. Git cannot know which folder is "output"; <code>.gitignore</code> is how the team tells it.</p>
 
 <h3>Fix 1 — and the trap: .gitignore alone does nothing</h3>
-${slide('git-18', 4, 'Đã theo dõi rồi thì .gitignore vô tác dụng')}
+${slide('git-18', 4, 'Once a file is tracked, .gitignore has no effect')}
 <p>The instinct is to add the three folders to <code>.gitignore</code>. An does that, builds again, and looks:</p>
 <pre><code class="language-bash"><span class="tok-comment"># — An —</span>
 git status --short</code></pre>
@@ -209,7 +209,7 @@ Fast-forward
 <p>Look at the last <code>ls nbproject</code>: <code>private/</code> is gone from Bình's disk. NetBeans will recreate it, but his registered Tomcat server was stored there, so NetBeans may ask him to choose the server again. To keep it, copy <code>nbproject/private</code> somewhere outside the project <em>before</em> pulling, and put it back afterwards — it is ignored now, so Git will not mind.</p>
 
 <h3>It is already on GitHub. Now what?</h3>
-${slide('git-18', 5, 'Tệp đã xoá vẫn nằm trong lịch sử')}
+${slide('git-18', 5, 'A deleted file is still in the history')}
 <p>The fix commit stops the problem from <em>growing</em>. It does not remove the old commits: the files are still in history, and anyone with a clone can read them.</p>
 <pre><code class="language-bash"><span class="tok-comment"># — An —</span>
 git log --oneline --all -- nbproject/private/private.properties</code></pre>
@@ -524,7 +524,7 @@ d0decdb Them DatLichServlet</div>
 <p>Outputs are from this chapter's lab (<code>lab18/tao-nhom.sh</code>), <strong>git version 2.51.1</strong>, remote at <code>/tmp/lab18/github.git</code>. Chapter 3 teaches the mechanics of conflicts and Chapter 6 the pull request itself; here we only deal with the shared-file accident.</p>
 
 <h3>The setup: two branches, two servlets, one file</h3>
-${slide('git-18', 6, 'Hai người cùng chèn vào web.xml')}
+${slide('git-18', 6, 'Two people insert into web.xml at once')}
 <p>An and Bình branch from the same <code>main</code>. An adds <code>DatLichServlet</code> and registers it in <code>web.xml</code>; Bình adds <code>TraCuuServlet</code> and registers it in the same file, in the same place — just before <code>&lt;session-config&gt;</code>, where everybody pastes. Both push their branches and open pull requests:</p>
 <pre><code class="language-bash"><span class="tok-comment"># — An —</span>
 git switch -c feature/dat-lich</code></pre>
@@ -566,7 +566,7 @@ Your branch is up to date with 'origin/main'.</div>
    935c46b..78bd742  main -&gt; main</div>
 
 <h3>See it coming, before it hurts</h3>
-${slide('git-18', 8, 'PR để lâu: main đi xa dần')}
+${slide('git-18', 8, 'A PR left waiting: main drifts away')}
 <p>A few read-only commands tell Bình how far his branch has drifted and whether the merge will conflict — without touching his working folder:</p>
 <pre><code class="language-bash"><span class="tok-comment"># — Bình —</span>
 git fetch origin</code></pre>
@@ -634,7 +634,7 @@ index c4ab960,019b86a..0000000
 
 <h3>The trap: delete the three marker lines and keep everything</h3>
 <p>The obvious fix is to delete the lines starting with <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> (in an editor, or with <code>sed -e '/^&lt;&lt;&lt;&lt;&lt;&lt;&lt; /d' -e '/^=======$/d' -e '/^&gt;&gt;&gt;&gt;&gt;&gt;&gt; /d'</code>). Git is satisfied — no markers left, so <code>git add</code> and <code>git commit</code> succeed. The file is not:</p>
-${slide('git-18', 7, 'Xoá dấu hiệu xung đột làm hỏng XML')}
+${slide('git-18', 7, 'Removing the conflict markers breaks the XML')}
 <pre><code class="language-bash"><span class="tok-comment"># — Bình —</span>
 xmllint --noout web/WEB-INF/web.xml</code></pre>
 <div class="out">web/WEB-INF/web.xml:28: parser error : Opening and ending tag mismatch: servlet-mapping line 23 and servlet
@@ -931,7 +931,7 @@ web/WEB-INF/web.xml:33:        &lt;url-pattern&gt;/tra-cuu&lt;/url-pattern&gt;</
 <p>Outputs: this chapter's lab, <strong>git version 2.51.1</strong>, remote <code>/tmp/lab18/github.git</code>. How <code>fetch</code>, <code>pull</code> and tracking work in general is Chapter 5; merge versus rebase is Chapter 3. Here: the four accidents.</p>
 
 <h3>The mental model: a pull is a fetch plus a merge</h3>
-${slide('git-18', 9, 'git pull = fetch + merge, và ba chỗ nó vấp')}
+${slide('git-18', 9, 'git pull = fetch + merge, and three places it trips')}
 <p><code>git pull</code> does two things: <code>git fetch</code> (download the remote's new commits into <code>origin/…</code>, touching nothing of yours) and then a merge (or rebase) of that into the branch you are on. Every error below comes from the second half. The first half is always safe, which is why the habit that prevents most accidents is: <strong>fetch first, look, then merge</strong>.</p>
 
 <h3>Accident A — you have unsaved work and pull main</h3>
@@ -1004,7 +1004,7 @@ git log --oneline --graph</code></pre>
 <div class="callout warn"><code>git stash</code> is the other safe option when you are not ready to commit: <code>git stash</code>, then pull, then <code>git stash pop</code>. It can conflict at the <code>pop</code> step too — the cure is the same, and your stashed work stays in the stash until the pop succeeds (Chapter 4).</div>
 
 <h3>Accident B — "rejected", then "divergent branches"</h3>
-${slide('git-18', 10, 'Hai người cùng đẩy lên main: lịch sử rẽ đôi')}
+${slide('git-18', 10, 'Two people push to main: the history forks')}
 <p>An and Bình both commit on <code>main</code> (a bad habit — see 18.4 — but it is what happens before a team has a rule). An pushes first. Bình pushes second and is refused; he types the <code>git pull</code> the message suggested and gets a second error:</p>
 <pre><code class="language-bash"><span class="tok-comment"># — An —</span>
 git commit -qam "index.jsp: them menu"
@@ -1373,7 +1373,7 @@ git fetch</code></pre>
 <p>Outputs: this chapter's lab, <strong>git version 2.51.1</strong>, remote <code>/tmp/lab18/github.git</code>. <code>reset</code>, <code>revert</code> and <code>reflog</code> are taught in Chapter 4 and Chapter 13; this lesson is the "which one, today, in a team" decision.</p>
 
 <h3>First, find out where you are</h3>
-${slide('git-18', 11, 'main ahead 2: dời việc sang nhánh rồi đưa main về origin/main')}
+${slide('git-18', 11, 'main ahead 2: move the work to a branch, then bring main back to origin/main')}
 <p>Chi forgot to create a branch and made two commits right on <code>main</code>. Before touching anything she asks Git:</p>
 <pre><code class="language-bash"><span class="tok-comment"># — Chi —</span>
 git commit -qam "Login bang email"
@@ -1464,7 +1464,7 @@ a9576f4 Khoi tao du an NetBeans: Login, Home, web.xml</div>
 <div class="callout warn">There is a catch for the <em>next</em> step: when Chi later merges her branch, Git sees that those two commits are already part of <code>main</code> (reverted, but present) and will not bring them back. The way out is described in 18.6 — revert the revert.</div>
 
 <h3>Which one — reset or revert?</h3>
-${slide('git-18', 12, 'reset hay revert: hỏi một câu — commit đã rời máy chưa?')}
+${slide('git-18', 12, 'reset or revert: ask one question, has the commit left your machine?')}
 <table>
 <thead><tr><th>Situation</th><th>Use</th><th>Why</th></tr></thead>
 <tbody>
@@ -1691,7 +1691,7 @@ ${slide('git-18', 12, 'reset hay revert: hỏi một câu — commit đã rời 
 <p>Outputs: this chapter's lab, <strong>git version 2.51.1</strong>, remote <code>/tmp/lab18/github.git</code>. Pull request mechanics and the "author cannot approve" rule are Chapter 6; project setup with protection and CODEOWNERS is Chapter 16.1 — this lesson is the accident and its prevention.</p>
 
 <h3>The accident</h3>
-${slide('git-18', 13, 'Merge không qua PR và merge có rào chắn')}
+${slide('git-18', 13, 'A merge without a PR, and a merge with guard rails')}
 <p>Bình adds <code>TrangChuServlet</code> and maps it to <code>/home</code> in <code>web.xml</code> — a URL that <code>HomeServlet</code> already owns. Instead of opening a pull request he merges his branch into <code>main</code> locally and pushes. No pull request, no review, no build on anybody else's machine:</p>
 <pre><code class="language-bash"><span class="tok-comment"># — Bình —</span>
 git switch -c feature/trang-chu-moi</code></pre>
@@ -1983,7 +1983,7 @@ done</code></pre>
 <p>Outputs: this chapter's lab, <strong>git version 2.51.1</strong>, remote <code>/tmp/lab18/github.git</code>. Reverting an ordinary commit is Chapter 4.3 and the reset-or-revert table is in 18.4; here we deal with a <em>merge</em> commit, which has two parents and needs one extra option.</p>
 
 <h3>Situation 1 — merged locally, not pushed yet</h3>
-${slide('git-18', 14, 'Hoàn tác merge: ORIG_HEAD, revert -m 1, và revert cái revert')}
+${slide('git-18', 14, 'Undoing a merge: ORIG_HEAD, revert -m 1, and reverting the revert')}
 <p>Bình merges his branch into <code>main</code> and, before pushing, remembers the URL mapping is wrong:</p>
 <pre><code class="language-bash"><span class="tok-comment"># — Bình —</span>
 git switch -c feature/trang-chu-moi</code></pre>
@@ -2343,7 +2343,7 @@ web/WEB-INF/web.xml:25:        &lt;url-pattern&gt;/trang-chu&lt;/url-pattern&gt;
 <p>Outputs: this chapter's lab (accident <code>tong-hop</code>), <strong>git version 2.51.1</strong>, remote <code>/tmp/lab18/github.git</code>. No new command is taught: every move below was explained in 18.1–18.6.</p>
 
 <h3>The night</h3>
-${slide('git-18', 15, 'Chẩn đoán năm lệnh, rồi sửa từng lớp')}
+${slide('git-18', 15, 'A five-command diagnosis, then fix layer by layer')}
 <p>An merges a pull request that adds <code>DatLichServlet</code> and edits <code>web.xml</code>. At the same time Chi, who forgot to branch, built <code>TraCuuServlet</code> directly on <code>main</code>, pressed Build, and ran <code>git add .</code>:</p>
 <pre><code class="language-bash"><span class="tok-comment"># — An —</span>
 git switch -c feature/dat-lich</code></pre>
@@ -2465,7 +2465,7 @@ git log --oneline --graph --all</code></pre>
 <div class="callout ok"><strong>The order matters.</strong> (1) Abort anything half-done. (2) Save the work on a branch. (3) Only then move <code>main</code> or rewrite anything. (4) Clean the contents (ignore, un-track). (5) Integrate with <code>main</code> on your branch. (6) Push the branch; <code>main</code> changes only through a pull request.</div>
 
 <h3>The whole chapter in one table</h3>
-${slide('git-18', 16, 'Bảng tra nhanh: triệu chứng → chẩn đoán → cách sửa → cách phòng')}
+${slide('git-18', 16, 'Quick reference: symptom → diagnosis → fix → prevention')}
 <table>
 <thead><tr><th>You see</th><th>It means</th><th>Fix</th><th>Prevent</th><th>Lesson</th></tr></thead>
 <tbody>
@@ -2856,7 +2856,7 @@ c44e4ad Merge branch feat/report</div>
 <li>I know why re-merging a branch after <code>revert -m 1</code> says "Already up to date".</li>
 </ul>
 <p><strong>Questions 11–20</strong> are in English, in the style of an FPT final exam (FE): short, precise, one best answer.</p>
-${slide('git-18', 16, 'Bảng tra nhanh Chương 18')}
+${slide('git-18', 16, 'Quick reference: Chapter 18')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 18 · Kiểm tra</span>

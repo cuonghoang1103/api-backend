@@ -738,7 +738,7 @@ CREATE TABLE Appointment (
 );</code></pre>
 <ul>
 <li><code>NVARCHAR</code> for every text a human types in Vietnamese; <code>VARCHAR</code> only for codes you control (username, role, status).</li>
-<li><code>DECIMAL(12,0)</code> for đồng — never <code>FLOAT</code>/<code>REAL</code> for money (0.1 + 0.2 is not 0.3 in binary floating point).</li>
+<li><code>DECIMAL(12,0)</code> for dong amounts — never <code>FLOAT</code>/<code>REAL</code> for money (0.1 + 0.2 is not 0.3 in binary floating point).</li>
 <li><code>TIME(0)</code>: a time without fractions of a second; slots are compared with <code>=</code>, so <code>08:30:00.0000001</code> must not exist.</li>
 <li><code>CK_Appointment_result</code>: a DONE appointment without a diagnosis is impossible — even if a bug in Java tries.</li>
 </ul>
@@ -1706,7 +1706,7 @@ css/app.css</div>`),
 <ol>
 <li>Apply the five rules of section 1 to your actor and function tables; draw the ERD (copy the PlantUML above).</li>
 <li>Write <code>setup.sql</code>: named constraints, NVARCHAR + <code>N'…'</code>, a status CHECK, your "never break" rule as a UNIQUE (filtered if cancellation exists) index, 10+ rows of Vietnamese sample data.</li>
-<li>Run it twice in SSMS/Azure Data Studio — the second run must succeed too.</li>
+<li>Run it twice in SSMS or VS Code ("SQL Server (mssql)" extension) — the second run must succeed too.</li>
 <li>Create the packages of section 4 and make your home page show one table from the database.</li>
 </ol>
 <p class="dap-an">✅ Topic 10 (sports pitches), the rule as an index: <code>CREATE UNIQUE INDEX UX_Booking_Pitch_Slot ON Booking(pitchId, playDate, startTime) WHERE status &lt;&gt; 'CANCELLED';</code>. Topic 1 (car rental) cannot use an index — "overlapping date ranges" is not an equality — so the check is <code>SELECT COUNT(*) FROM Rental WHERE carId = ? AND status &lt;&gt; 'CANCELLED' AND startDate &lt;= ? AND endDate &gt;= ?</code> run inside a SERIALIZABLE transaction together with the INSERT (lesson <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-transaction-pool">5.4 transactions</a>).</p>`,
@@ -1714,7 +1714,7 @@ css/app.css</div>`),
 <ol>
 <li>Áp năm quy tắc ở mục 1 vào bảng tác nhân và bảng chức năng của bạn; vẽ ERD (chép mã PlantUML ở trên).</li>
 <li>Viết <code>setup.sql</code>: ràng buộc có tên, NVARCHAR + <code>N'…'</code>, CHECK cho trạng thái, luật "không bao giờ phá" thành chỉ mục UNIQUE (có lọc nếu có huỷ), 10+ dòng dữ liệu mẫu tiếng Việt.</li>
-<li>Chạy hai lần trong SSMS/Azure Data Studio — lần thứ hai cũng phải thành công.</li>
+<li>Chạy hai lần trong SSMS hoặc VS Code (tiện ích "SQL Server (mssql)") — lần thứ hai cũng phải thành công.</li>
 <li>Tạo các gói ở mục 4 và làm trang chủ hiện một bảng lấy từ CSDL.</li>
 </ol>
 <p class="dap-an">✅ Đề tài 10 (sân thể thao), luật thành chỉ mục: <code>CREATE UNIQUE INDEX UX_Booking_Pitch_Slot ON Booking(pitchId, playDate, startTime) WHERE status &lt;&gt; 'CANCELLED';</code>. Đề tài 1 (cho thuê xe) không dùng chỉ mục được — "khoảng ngày chồng nhau" không phải phép so bằng — nên phép kiểm là <code>SELECT COUNT(*) FROM Rental WHERE carId = ? AND status &lt;&gt; 'CANCELLED' AND startDate &lt;= ? AND endDate &gt;= ?</code> chạy trong một transaction SERIALIZABLE cùng với lệnh INSERT (bài <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-transaction-pool">5.4 giao dịch</a>).</p>`),
@@ -8291,7 +8291,7 @@ public class PatientPaymentController extends HttpServlet {
 <tbody>
 <tr><td>vnp_Version / vnp_Command</td><td>2.1.0 / pay</td><td>current API version; "pay" = payment</td></tr>
 <tr><td>vnp_TmnCode</td><td>DEMO0001 (fake)</td><td>your website code</td></tr>
-<tr><td>vnp_Amount</td><td>18000000</td><td>amount × 100, no separators: 180.000 đ ⇒ 18000000</td></tr>
+<tr><td>vnp_Amount</td><td>18000000</td><td>amount × 100, no separators: 180,000 đ ⇒ 18000000</td></tr>
 <tr><td>vnp_CurrCode</td><td>VND</td><td>only VND is supported</td></tr>
 <tr><td>vnp_TxnRef</td><td>PK1, PK2…</td><td>your reference, unique within the day</td></tr>
 <tr><td>vnp_OrderInfo</td><td>Thanh toan hoa don HD3</td><td>Vietnamese WITHOUT accents, no special characters</td></tr>
@@ -9044,7 +9044,7 @@ Content-Type: application/json;charset=UTF-8
 {"RspCode":"97","Message":"Invalid Checksum"}</code></pre>
 <p class="ghi-chu">🖨 Tomcat console (System.out) meanwhile:</p>
 <div class="out log">IPN PK1 code=00 ⇒ {"RspCode":"97","Message":"Invalid Checksum"}</div>
-<p>A <em>correctly signed</em> IPN whose amount is 100.000 đ instead of 180.000 đ (we signed it by hand with the demo secret — only someone holding the secret can do this, so in real life this branch catches <em>your own</em> bug, such as forgetting ×100, or a leaked secret):</p>
+<p>A <em>correctly signed</em> IPN whose amount is 100,000 đ instead of 180,000 đ (we signed it by hand with the demo secret — only someone holding the secret can do this, so in real life this branch catches <em>your own</em> bug, such as forgetting ×100, or a leaked secret):</p>
 <p class="nhan">📤 Request sent to Tomcat → 📥 the REAL response Tomcat 10.1 returned</p>
 <pre class="http-req"><code class="language-http">GET /phong-kham/vnpay/ipn?vnp_Amount=10000000&amp;vnp_BankCode=NCB&amp;vnp_BankTranNo=VNP14600002&amp;vnp_CardType=ATM&amp;vnp_OrderInfo=Thanh+toan+hoa+don+HD3&amp;vnp_PayDate=20261105101500&amp;vnp_ResponseCode=00&amp;vnp_TmnCode=DEMO0001&amp;vnp_TransactionNo=14600002&amp;vnp_TransactionStatus=00&amp;vnp_TxnRef=PK2&amp;vnp_SecureHash=f3fe5f8d90821b86d193f5046d908b029fe83447dc189173bccc382198c3c68ff32afb68f484fe449b37ab025e04ff8d67f957d54ef3084c677a5c6fa95b807e HTTP/1.1
 Host: localhost:8080</code></pre>
@@ -10307,7 +10307,7 @@ Content-Type: text/html;charset=UTF-8
 <tr><td>TC-07-1</td><td>UC07 pay</td><td>HD2 of another patient</td><td>403</td><td>as expected (tt-cua-nguoi-khac, ASM.5)</td></tr>
 <tr><td>TC-07-4</td><td>UC07 pay</td><td>same IPN twice</td><td>02, invoice paid once</td><td>as expected (ipn-lan-2, ASM.5)</td></tr>
 <tr><td>TC-07-5</td><td>UC07 pay</td><td>IPN with edited code, old checksum</td><td>97</td><td>as expected (ipn-sai-chu-ky, ASM.5)</td></tr>
-<tr><td>TC-14-1</td><td>UC14 report</td><td>01/10–05/11</td><td>2 invoices, 380.000 đ</td><td>as expected (bao-cao, ASM.6)</td></tr>
+<tr><td>TC-14-1</td><td>UC14 report</td><td>01/10–05/11</td><td>2 invoices, 380,000 VND</td><td>as expected (bao-cao, ASM.6)</td></tr>
 </tbody>
 </table>
 <div class="pitfall">The two most common analysis mistakes: a "use case" list that is really a list of screens ("trang đăng nhập", "trang danh sách"), and an ERD that does not match <code>setup.sql</code> (a column renamed in week 4, never in the diagram). Generate the ERD from the final script, the use-case table from the final URL map — the day before submitting, not week 1.</div>`,
@@ -10813,7 +10813,7 @@ css/app.css</div>
 <p>The manager wants two columns: cash and VNPay. The data is already there. How?</p>
 <p class="dap-an">✅ <code>Invoice.paymentRef</code> starts with <code>CASH-</code> or <code>VNPAY-</code>: <code>SUM(CASE WHEN i.paymentRef LIKE 'VNPAY-%' THEN i.amount ELSE 0 END) AS vnpay</code> and the same for cash, in the same GROUP BY. With the sample data: 28/10 cash 200.000, 05/11 VNPay 180.000. (Cleaner long-term: a <code>paymentMethod</code> column — say so in the report's "future work".)</p>
 <h3>🧪 Exercise 2 — predict the report after one more payment (~5 min)</h3>
-<p>bn.khang pays HD2 (350.000 đ, Siêu âm ổ bụng — Nội tổng quát) through the sandbox at 05/11 10:15. What does <code>bao-cao</code> show?</p>
+<p>bn.khang pays HD2 (350,000 đ, Siêu âm ổ bụng — Nội tổng quát) through the sandbox at 05/11 10:15. What does <code>bao-cao</code> show?</p>
 <p class="dap-an">✅ Three lines would become: 28/10 Nội tổng quát 1 · 200.000; 05/11 Nhi 1 · 180.000; 05/11 Nội tổng quát 1 · 350.000 — sorted by day then specialty name: with the default server collation <code>SQL_Latin1_General_CP1_CI_AS</code> (measured on our SQL Server) "Nhi" comes before "Nội…" — the collation decides, so check yours in SSMS rather than guessing. Total 3 invoices, 730.000.</p>
 <h3>🧪 Exercise 3 — your own report, chapter 6 (~60 min)</h3>
 <p>Write 15–20 test cases for YOUR topic in the table format of section 2 — at least one success and one refusal per use case, plus the four security cases (wrong role, other owner, empty form, F5 after POST) and the three payment cases (success, cancel, edited signature).</p>

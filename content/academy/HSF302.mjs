@@ -23,7 +23,7 @@ const intro = doc('hsf302-0-1-overview', 'Course overview: Working with Spring F
 <li><strong>CLO5</strong> — cross-platform CRUD apps (incl. JavaFX)</li>
 <li><strong>CLO6</strong> — teamwork &amp; communication (presentation) skills</li>
 </ul>
-<div class="callout"><span class="badge">★ Nền</span> Cần Java (PRO192/CSD201) và SQL (DBI202). Spring giấu rất nhiều "ống nước" (boilerplate) để bạn tập trung vào nghiệp vụ.</div>`,
+<div class="callout"><span class="badge">★ Background</span> You need Java (PRO192/CSD201) and SQL (DBI202). Spring hides a lot of "plumbing" (boilerplate) so you can focus on the business logic.</div>`,
     `<span class="eyebrow">HSF302 · Bài 0.1 · Tổng quan</span>
 <h2>Làm việc với Spring Framework</h2>
 <p class="lead">Spring là framework thống trị để xây back-end Java. Môn này đi từ <strong>JPA/ORM</strong> (ánh xạ đối tượng ↔ bảng) → lõi <strong>Spring Framework</strong> (IoC/DI) → <strong>Spring Boot</strong> (quy ước hơn cấu hình) → <strong>Spring Data JPA</strong> (repository) → <strong>Spring MVC &amp; Thymeleaf</strong> (web) — kết bằng một ứng dụng hướng dữ liệu chạy được.</p>
@@ -491,13 +491,13 @@ export default {
     requirements: 'Đã học Java (PRO192/CSD201) và SQL/CSDL (DBI202). Cần JDK 17+, Maven/Gradle, một IDE (IntelliJ IDEA / Eclipse / VS Code) và một database (MySQL/H2).',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, lộ trình tự học.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Vì sao Spring, CLO, lộ trình.', lessons: [intro] },
-    { title: 'Chương 1 — JPA & ORM|||Chapter 1 — JPA & ORM', description: 'Entity mapping, quan hệ.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — IoC & DI|||Chapter 2 — IoC & DI', description: 'Bean, stereotype, constructor injection.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Spring Boot|||Chapter 3 — Spring Boot', description: 'Auto-config, starter, properties.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Spring Data JPA|||Chapter 4 — Spring Data JPA', description: 'JpaRepository, derived query, @Query.', lessons: [c4, c4e, c4q] },
-    { title: 'Chương 5 — Spring MVC & REST|||Chapter 5 — Spring MVC & REST', description: '@RestController, mapping, ResponseEntity.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Thymeleaf|||Chapter 6 — Thymeleaf', description: 'View server-side, th:each/th:text, form.', lessons: [c6, c6q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, lộ trình tự học.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Vì sao Spring, CLO, lộ trình.', lessons: [intro] },
+    { title: 'Chapter 1 — JPA & ORM|||Chương 1 — JPA & ORM', description: 'Entity mapping, quan hệ.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — IoC & DI|||Chương 2 — IoC & DI', description: 'Bean, stereotype, constructor injection.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Spring Boot|||Chương 3 — Spring Boot', description: 'Auto-config, starter, properties.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Spring Data JPA|||Chương 4 — Spring Data JPA', description: 'JpaRepository, derived query, @Query.', lessons: [c4, c4e, c4q] },
+    { title: 'Chapter 5 — Spring MVC & REST|||Chương 5 — Spring MVC & REST', description: '@RestController, mapping, ResponseEntity.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Thymeleaf|||Chương 6 — Thymeleaf', description: 'View server-side, th:each/th:text, form.', lessons: [c6, c6q] },
   ],
 };

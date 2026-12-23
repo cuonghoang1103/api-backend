@@ -44,12 +44,15 @@ export default function ExamQuestionComments({ questionId, vi = true }: { questi
   const [posting, setPosting] = useState(false);
   const [draft, setDraft] = useState('');
   const [open, setOpen] = useState(false);
+  // Đang có lượt thi chưa nộp chứa câu này ⇒ máy chủ chỉ trả số bình luận.
+  const [khoa, setKhoa] = useState<number | null>(null);
 
   const load = useCallback(async () => {
     try {
       setLoading(true);
       const r = await examApi.listQuestionComments(questionId);
       setComments(r.data.data);
+      setKhoa(r.data.dangThi ? r.data.soBinhLuan ?? 0 : null);
     } catch { /* leave empty */ } finally { setLoading(false); }
   }, [questionId]);
 
@@ -80,7 +83,7 @@ export default function ExamQuestionComments({ questionId, vi = true }: { questi
 
       {open && (
         <div className="border-t px-4 py-4" style={{ borderColor: 'var(--border-color)' }}>
-          {isAuthed ? (
+          {khoa != null ? null : isAuthed ? (
             <div className="mb-5 flex gap-2">
               <textarea value={draft} onChange={(e) => setDraft(e.target.value)} rows={2}
                 placeholder={vi ? 'Bình luận, hỏi, hoặc chia sẻ cách bạn hiểu câu này…' : 'Comment, ask, or share how you read this question…'}
@@ -100,6 +103,10 @@ export default function ExamQuestionComments({ questionId, vi = true }: { questi
 
           {loading ? (
             <div className="flex items-center gap-2 text-sm" style={{ color: 'var(--text-muted)' }}><Loader2 className="h-4 w-4 animate-spin" /> {vi ? 'Đang tải…' : 'Loading…'}</div>
+          ) : khoa != null ? (
+            <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
+              {vi ? `Bình luận mở sau khi nộp bài${khoa ? ` (${khoa} bình luận)` : ''}.` : `Comments open after you submit${khoa ? ` (${khoa} ${khoa === 1 ? 'comment' : 'comments'})` : ''}.`}
+            </p>
           ) : comments.length === 0 ? (
             <p className="text-sm" style={{ color: 'var(--text-muted)' }}>{vi ? 'Chưa có bình luận nào cho câu này. Hãy là người đầu tiên!' : 'No comments on this question yet. Be the first!'}</p>
           ) : (

@@ -91,9 +91,9 @@ int main(void) {
   ]]);
 
 const c1q = quiz('spf291-quiz-1', 'Quiz 1 — Foundations|||Quiz 1 — Nền tảng', [
-  { id: 'q1', question: 'Điểm khác nhau chính giữa system call và hàm thư viện?|||Main difference between a system call and a library function?', options: ['Không có khác biệt|||There is no difference', 'System call yêu cầu nhân (kernel) làm việc; hàm thư viện chạy ở user space|||A system call asks the kernel; a library function runs in user space', 'Hàm thư viện nhanh hơn luôn|||A library function is always faster', 'System call chỉ dùng trong C++|||System calls are only for C++'], correctIndex: 1, explanation: 'System call vượt ranh giới sang kernel space; hàm thư viện là mã user space.' },
-  { id: 'q2', question: 'Khi gọi system call, CPU chuyển sang?|||On a system call, the CPU switches to?', options: ['User space', 'Kernel space (mode switch)|||Kernel space (mode switch)', 'Swap space', 'Không chuyển gì|||No switch happens'], correctIndex: 1, explanation: 'System call gây mode switch vào kernel space rồi trả về.' },
-  { id: 'q3', question: 'Hàm nào là system call thô ghi thẳng ra file descriptor?|||Which is a raw system call writing straight to a file descriptor?', options: ['printf', 'write', 'cout', 'sprintf'], correctIndex: 1, explanation: 'write() ghi trực tiếp qua fd; printf() đệm rồi mới gọi write().' },
+  { id: 'q1', question: 'Main difference between a system call and a library function?|||Điểm khác nhau chính giữa system call và hàm thư viện?', options: ['There is no difference|||Không có khác biệt', 'A system call asks the kernel; a library function runs in user space|||System call yêu cầu nhân (kernel) làm việc; hàm thư viện chạy ở user space', 'A library function is always faster|||Hàm thư viện nhanh hơn luôn', 'System calls are only for C++|||System call chỉ dùng trong C++'], correctIndex: 1, explanation: 'System call vượt ranh giới sang kernel space; hàm thư viện là mã user space.' },
+  { id: 'q2', question: 'On a system call, the CPU switches to?|||Khi gọi system call, CPU chuyển sang?', options: ['User space', 'Kernel space (mode switch)|||Kernel space (mode switch)', 'Swap space', 'No switch happens|||Không chuyển gì'], correctIndex: 1, explanation: 'System call gây mode switch vào kernel space rồi trả về.' },
+  { id: 'q3', question: 'Which is a raw system call writing straight to a file descriptor?|||Hàm nào là system call thô ghi thẳng ra file descriptor?', options: ['printf', 'write', 'cout', 'sprintf'], correctIndex: 1, explanation: 'write() ghi trực tiếp qua fd; printf() đệm rồi mới gọi write().' },
 ]);
 
 const c2 = doc('spf291-2-1-processes', '2.1 — Process management|||2.1 — Quản lý tiến trình',
@@ -156,9 +156,9 @@ int main(void) {
   ]]);
 
 const c2q = quiz('spf291-quiz-2', 'Quiz 2 — Processes|||Quiz 2 — Tiến trình', [
-  { id: 'q1', question: 'fork() trả về gì trong tiến trình con?|||What does fork() return in the child?', options: ['PID của con|||The child PID', '0', 'PID của cha|||The parent PID', '-1'], correctIndex: 1, explanation: 'fork() trả 0 ở con, và PID của con ở cha.' },
-  { id: 'q2', question: 'System call nào thay ảnh tiến trình bằng chương trình mới?|||Which call replaces the process image with a new program?', options: ['fork()', 'exec()', 'wait()', 'exit()'], correctIndex: 1, explanation: 'exec() nạp chương trình mới, giữ nguyên PID.' },
-  { id: 'q3', question: 'Cha dùng gì để chờ và thu trạng thái của con?|||What does a parent use to wait for and reap a child?', options: ['sleep()', 'wait()', 'kill()', 'pipe()'], correctIndex: 1, explanation: 'wait() chặn cha tới khi con kết thúc và lấy exit status.' },
+  { id: 'q1', question: 'What does fork() return in the child?|||fork() trả về gì trong tiến trình con?', options: ['The child PID|||PID của con', '0', 'The parent PID|||PID của cha', '-1'], correctIndex: 1, explanation: 'fork() trả 0 ở con, và PID của con ở cha.' },
+  { id: 'q2', question: 'Which call replaces the process image with a new program?|||System call nào thay ảnh tiến trình bằng chương trình mới?', options: ['fork()', 'exec()', 'wait()', 'exit()'], correctIndex: 1, explanation: 'exec() nạp chương trình mới, giữ nguyên PID.' },
+  { id: 'q3', question: 'What does a parent use to wait for and reap a child?|||Cha dùng gì để chờ và thu trạng thái của con?', options: ['sleep()', 'wait()', 'kill()', 'pipe()'], correctIndex: 1, explanation: 'wait() chặn cha tới khi con kết thúc và lấy exit status.' },
 ]);
 
 const c3 = doc('spf291-3-1-file-io', '3.1 — Low-level file I/O|||3.1 — Vào/ra file cấp thấp',
@@ -217,9 +217,9 @@ int main(void) {
   ]]);
 
 const c3q = quiz('spf291-quiz-3', 'Quiz 3 — File I/O|||Quiz 3 — Vào/ra file', [
-  { id: 'q1', question: 'File descriptor 1 mặc định là?|||File descriptor 1 is by default?', options: ['stdin', 'stdout', 'stderr', 'một file bất kỳ|||any file'], correctIndex: 1, explanation: '0 = stdin, 1 = stdout, 2 = stderr.' },
-  { id: 'q2', question: 'System call nào dời con trỏ vị trí trong file?|||Which call moves the file offset?', options: ['read()', 'lseek()', 'close()', 'fork()'], correctIndex: 1, explanation: 'lseek() cho phép truy cập ngẫu nhiên bằng cách dời offset.' },
-  { id: 'q3', question: 'So với stdio (fread), read()/write() cấp thấp thì?|||Compared with stdio, low-level read()/write() are?', options: ['Có đệm ở user space|||Buffered in user space', 'Không đệm — gọi thẳng nhân|||Unbuffered — call the kernel directly', 'Chỉ đọc text|||Text only', 'Chậm hơn luôn|||Always slower'], correctIndex: 1, explanation: 'read/write là lời gọi nhân không đệm; stdio đệm ở user space.' },
+  { id: 'q1', question: 'File descriptor 1 is by default?|||File descriptor 1 mặc định là?', options: ['stdin', 'stdout', 'stderr', 'any file|||một file bất kỳ'], correctIndex: 1, explanation: '0 = stdin, 1 = stdout, 2 = stderr.' },
+  { id: 'q2', question: 'Which call moves the file offset?|||System call nào dời con trỏ vị trí trong file?', options: ['read()', 'lseek()', 'close()', 'fork()'], correctIndex: 1, explanation: 'lseek() cho phép truy cập ngẫu nhiên bằng cách dời offset.' },
+  { id: 'q3', question: 'Compared with stdio, low-level read()/write() are?|||So với stdio (fread), read()/write() cấp thấp thì?', options: ['Buffered in user space|||Có đệm ở user space', 'Unbuffered — call the kernel directly|||Không đệm — gọi thẳng nhân', 'Text only|||Chỉ đọc text', 'Always slower|||Chậm hơn luôn'], correctIndex: 1, explanation: 'read/write là lời gọi nhân không đệm; stdio đệm ở user space.' },
 ]);
 
 const c4 = doc('spf291-4-1-signals', '4.1 — Signals|||4.1 — Tín hiệu',
@@ -276,9 +276,9 @@ int main(void) {
   ]]);
 
 const c4q = quiz('spf291-quiz-4', 'Quiz 4 — Signals|||Quiz 4 — Tín hiệu', [
-  { id: 'q1', question: 'Tín hiệu nào KHÔNG thể bắt hay bỏ qua?|||Which signal cannot be caught or ignored?', options: ['SIGINT', 'SIGTERM', 'SIGKILL', 'SIGUSR1'], correctIndex: 2, explanation: 'SIGKILL (và SIGSTOP) luôn buộc thi hành, không thể bắt.' },
-  { id: 'q2', question: 'Ctrl-C trên terminal gửi tín hiệu nào?|||Ctrl-C at the terminal sends which signal?', options: ['SIGINT', 'SIGKILL', 'SIGSEGV', 'SIGCHLD'], correctIndex: 0, explanation: 'Ctrl-C gửi SIGINT, mặc định kết thúc tiến trình nhưng bắt được.' },
-  { id: 'q3', question: 'Trong signal handler nên làm gì là an toàn nhất?|||Safest thing to do inside a signal handler?', options: ['Gọi printf phức tạp|||Call a complex printf', 'Cấp phát bộ nhớ lớn|||Allocate a large buffer', 'Chỉ đặt một cờ sig_atomic_t|||Just set a sig_atomic_t flag', 'Mở file mạng|||Open a network file'], correctIndex: 2, explanation: 'Handler phải cực ngắn; đặt cờ và xử lý ở vòng lặp chính.' },
+  { id: 'q1', question: 'Which signal cannot be caught or ignored?|||Tín hiệu nào KHÔNG thể bắt hay bỏ qua?', options: ['SIGINT', 'SIGTERM', 'SIGKILL', 'SIGUSR1'], correctIndex: 2, explanation: 'SIGKILL (và SIGSTOP) luôn buộc thi hành, không thể bắt.' },
+  { id: 'q2', question: 'Ctrl-C at the terminal sends which signal?|||Ctrl-C trên terminal gửi tín hiệu nào?', options: ['SIGINT', 'SIGKILL', 'SIGSEGV', 'SIGCHLD'], correctIndex: 0, explanation: 'Ctrl-C gửi SIGINT, mặc định kết thúc tiến trình nhưng bắt được.' },
+  { id: 'q3', question: 'Safest thing to do inside a signal handler?|||Trong signal handler nên làm gì là an toàn nhất?', options: ['Call a complex printf|||Gọi printf phức tạp', 'Allocate a large buffer|||Cấp phát bộ nhớ lớn', 'Just set a sig_atomic_t flag|||Chỉ đặt một cờ sig_atomic_t', 'Open a network file|||Mở file mạng'], correctIndex: 2, explanation: 'Handler phải cực ngắn; đặt cờ và xử lý ở vòng lặp chính.' },
 ]);
 
 const c5 = doc('spf291-5-1-ipc', '5.1 — Inter-process communication (IPC)|||5.1 — Giao tiếp liên tiến trình (IPC)',
@@ -341,9 +341,9 @@ int main(void) {
   ]]);
 
 const c5q = quiz('spf291-quiz-5', 'Quiz 5 — IPC|||Quiz 5 — IPC', [
-  { id: 'q1', question: 'pipe() trả về hai fd dùng để?|||pipe() returns two fds used for?', options: ['Hai file trên đĩa|||Two files on disk', 'Đầu đọc và đầu ghi của luồng byte|||The read end and write end of a byte stream', 'Hai socket mạng|||Two network sockets', 'Hai tín hiệu|||Two signals'], correctIndex: 1, explanation: 'fd[0] là đầu đọc, fd[1] là đầu ghi của pipe một chiều.' },
-  { id: 'q2', question: 'Cơ chế IPC nào cho tiến trình KHÔNG họ hàng gặp nhau qua một tên trong hệ thống file?|||Which IPC lets unrelated processes meet via a filesystem name?', options: ['Anonymous pipe', 'FIFO (named pipe)', 'Thanh ghi CPU', 'Signal'], correctIndex: 1, explanation: 'FIFO có tên trên hệ thống file nên tiến trình không họ hàng dùng chung được.' },
-  { id: 'q3', question: 'IPC nào nhanh nhất nhưng buộc bạn tự đồng bộ?|||Which IPC is fastest but forces you to synchronise yourself?', options: ['Pipe', 'Message queue', 'Shared memory', 'Signal'], correctIndex: 2, explanation: 'Shared memory không sao chép dữ liệu nên nhanh nhất, nhưng cần mutex/semaphore.' },
+  { id: 'q1', question: 'pipe() returns two fds used for?|||pipe() trả về hai fd dùng để?', options: ['Two files on disk|||Hai file trên đĩa', 'The read end and write end of a byte stream|||Đầu đọc và đầu ghi của luồng byte', 'Two network sockets|||Hai socket mạng', 'Two signals|||Hai tín hiệu'], correctIndex: 1, explanation: 'fd[0] là đầu đọc, fd[1] là đầu ghi của pipe một chiều.' },
+  { id: 'q2', question: 'Which IPC lets unrelated processes meet via a filesystem name?|||Cơ chế IPC nào cho tiến trình KHÔNG họ hàng gặp nhau qua một tên trong hệ thống file?', options: ['Anonymous pipe', 'FIFO (named pipe)', 'Thanh ghi CPU', 'Signal'], correctIndex: 1, explanation: 'FIFO có tên trên hệ thống file nên tiến trình không họ hàng dùng chung được.' },
+  { id: 'q3', question: 'Which IPC is fastest but forces you to synchronise yourself?|||IPC nào nhanh nhất nhưng buộc bạn tự đồng bộ?', options: ['Pipe', 'Message queue', 'Shared memory', 'Signal'], correctIndex: 2, explanation: 'Shared memory không sao chép dữ liệu nên nhanh nhất, nhưng cần mutex/semaphore.' },
 ]);
 
 const c6 = doc('spf291-6-1-threads', '6.1 — POSIX threads|||6.1 — Luồng POSIX',
@@ -416,9 +416,9 @@ int main(void) {
   ]]);
 
 const c6q = quiz('spf291-quiz-6', 'Quiz 6 — Threads|||Quiz 6 — Luồng', [
-  { id: 'q1', question: 'Khác biệt chính giữa thread và process?|||Main difference between a thread and a process?', options: ['Thread luôn chậm hơn|||Threads are always slower', 'Các thread trong một tiến trình dùng chung bộ nhớ|||Threads in one process share memory', 'Process không có PID|||A process has no PID', 'Thread không chạy song song|||Threads never run in parallel'], correctIndex: 1, explanation: 'Thread chia sẻ không gian địa chỉ; process thì mỗi cái có bộ nhớ riêng.' },
-  { id: 'q2', question: 'Mutex dùng để?|||A mutex is used to?', options: ['Tăng tốc CPU|||Speed up the CPU', 'Chỉ cho một luồng vào vùng găng tại một thời điểm|||Allow only one thread in a critical section at a time', 'Cấp phát bộ nhớ|||Allocate memory', 'Gửi tín hiệu|||Send a signal'], correctIndex: 1, explanation: 'Mutex bảo vệ vùng găng, ngăn race condition.' },
-  { id: 'q3', question: 'Hàm nào chờ một luồng kết thúc?|||Which call waits for a thread to finish?', options: ['pthread_create()', 'pthread_join()', 'pthread_exit()', 'fork()'], correctIndex: 1, explanation: 'pthread_join() chặn tới khi luồng đích hoàn thành.' },
+  { id: 'q1', question: 'Main difference between a thread and a process?|||Khác biệt chính giữa thread và process?', options: ['Threads are always slower|||Thread luôn chậm hơn', 'Threads in one process share memory|||Các thread trong một tiến trình dùng chung bộ nhớ', 'A process has no PID|||Process không có PID', 'Threads never run in parallel|||Thread không chạy song song'], correctIndex: 1, explanation: 'Thread chia sẻ không gian địa chỉ; process thì mỗi cái có bộ nhớ riêng.' },
+  { id: 'q2', question: 'A mutex is used to?|||Mutex dùng để?', options: ['Speed up the CPU|||Tăng tốc CPU', 'Allow only one thread in a critical section at a time|||Chỉ cho một luồng vào vùng găng tại một thời điểm', 'Allocate memory|||Cấp phát bộ nhớ', 'Send a signal|||Gửi tín hiệu'], correctIndex: 1, explanation: 'Mutex bảo vệ vùng găng, ngăn race condition.' },
+  { id: 'q3', question: 'Which call waits for a thread to finish?|||Hàm nào chờ một luồng kết thúc?', options: ['pthread_create()', 'pthread_join()', 'pthread_exit()', 'fork()'], correctIndex: 1, explanation: 'pthread_join() chặn tới khi luồng đích hoàn thành.' },
 ]);
 
 const c7 = doc('spf291-7-1-sockets', '7.1 — Network programming with sockets|||7.1 — Lập trình mạng với socket',
@@ -479,9 +479,9 @@ int main(void) {
   ]]);
 
 const c7q = quiz('spf291-quiz-7', 'Quiz 7 — Sockets|||Quiz 7 — Socket', [
-  { id: 'q1', question: 'Giao thức nào tin cậy, có thứ tự, hướng kết nối?|||Which protocol is reliable, ordered, connection-oriented?', options: ['UDP', 'TCP', 'ICMP', 'ARP'], correctIndex: 1, explanation: 'TCP cho dòng byte tin cậy, có thứ tự; UDP thì không.' },
-  { id: 'q2', question: 'Trình tự đúng của một TCP server?|||Correct sequence for a TCP server?', options: ['connect → listen → bind', 'socket → bind → listen → accept', 'accept → socket → bind', 'listen → connect → read'], correctIndex: 1, explanation: 'Server: socket → bind → listen → accept; client dùng connect.' },
-  { id: 'q3', question: 'Sau khi kết nối, đọc/ghi dữ liệu trên socket bằng?|||After connecting, you read/write socket data with?', options: ['printf/scanf', 'read()/write() như một fd|||read()/write() like an fd', 'malloc/free', 'fork/exec'], correctIndex: 1, explanation: 'Socket dùng như file descriptor: read()/write() giống I/O file.' },
+  { id: 'q1', question: 'Which protocol is reliable, ordered, connection-oriented?|||Giao thức nào tin cậy, có thứ tự, hướng kết nối?', options: ['UDP', 'TCP', 'ICMP', 'ARP'], correctIndex: 1, explanation: 'TCP cho dòng byte tin cậy, có thứ tự; UDP thì không.' },
+  { id: 'q2', question: 'Correct sequence for a TCP server?|||Trình tự đúng của một TCP server?', options: ['connect → listen → bind', 'socket → bind → listen → accept', 'accept → socket → bind', 'listen → connect → read'], correctIndex: 1, explanation: 'Server: socket → bind → listen → accept; client dùng connect.' },
+  { id: 'q3', question: 'After connecting, you read/write socket data with?|||Sau khi kết nối, đọc/ghi dữ liệu trên socket bằng?', options: ['printf/scanf', 'read()/write() like an fd|||read()/write() như một fd', 'malloc/free', 'fork/exec'], correctIndex: 1, explanation: 'Socket dùng như file descriptor: read()/write() giống I/O file.' },
 ]);
 
 const c8 = doc('spf291-8-1-memory-tools', '8.1 — Memory management & tools|||8.1 — Quản lý bộ nhớ & công cụ',
@@ -540,9 +540,9 @@ int main(void) {
   ]]);
 
 const c8q = quiz('spf291-quiz-8', 'Quiz 8 — Memory & tools|||Quiz 8 — Bộ nhớ & công cụ', [
-  { id: 'q1', question: 'Vùng nhớ nào lớn dần lên khi bạn gọi malloc()?|||Which memory region grows as you call malloc()?', options: ['Stack', 'Text', 'Heap', 'BSS'], correctIndex: 2, explanation: 'malloc() cấp phát trên heap; stack dùng cho lời gọi hàm và biến cục bộ.' },
-  { id: 'q2', question: 'Mỗi malloc() cần bao nhiêu free() để không rò rỉ?|||How many free() calls does each malloc() need?', options: ['Không cần|||None needed', 'Đúng một|||Exactly one', 'Hai', 'Tuỳ hệ điều hành|||Depends on the OS'], correctIndex: 1, explanation: 'Mỗi vùng cấp phát cần đúng một free(); thiếu là rò rỉ, thừa là double-free.' },
-  { id: 'q3', question: 'Công cụ nào phát hiện rò rỉ và truy cập bộ nhớ sai?|||Which tool finds leaks and invalid memory access?', options: ['make', 'valgrind', 'htop', 'grep'], correctIndex: 1, explanation: 'valgrind báo rò rỉ và truy cập ngoài vùng; gdb để gỡ lỗi từng bước.' },
+  { id: 'q1', question: 'Which memory region grows as you call malloc()?|||Vùng nhớ nào lớn dần lên khi bạn gọi malloc()?', options: ['Stack', 'Text', 'Heap', 'BSS'], correctIndex: 2, explanation: 'malloc() cấp phát trên heap; stack dùng cho lời gọi hàm và biến cục bộ.' },
+  { id: 'q2', question: 'How many free() calls does each malloc() need?|||Mỗi malloc() cần bao nhiêu free() để không rò rỉ?', options: ['None needed|||Không cần', 'Exactly one|||Đúng một', 'Hai', 'Depends on the OS|||Tuỳ hệ điều hành'], correctIndex: 1, explanation: 'Mỗi vùng cấp phát cần đúng một free(); thiếu là rò rỉ, thừa là double-free.' },
+  { id: 'q3', question: 'Which tool finds leaks and invalid memory access?|||Công cụ nào phát hiện rò rỉ và truy cập bộ nhớ sai?', options: ['make', 'valgrind', 'htop', 'grep'], correctIndex: 1, explanation: 'valgrind báo rò rỉ và truy cập ngoài vùng; gdb để gỡ lỗi từng bước.' },
 ]);
 
 const taiLieu = doc('spf291-0-0-tai-lieu', '📚 Course materials & references|||📚 Tài liệu tham khảo môn học',
@@ -634,15 +634,15 @@ export default {
     requirements: 'Biết lập trình C cơ bản (con trỏ, struct, mảng) và dùng terminal Linux. Xem điều kiện tiên quyết trong khung chương trình ngành Khoa học Máy tính trên FLM.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình FLM, Kerrisk & Stevens, man pages, CMU 15-213, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Lập trình hệ thống, C + Linux, lộ trình 4 bước.', lessons: [intro] },
-    { title: 'Chương 1 — Lập trình hệ thống là gì|||Chapter 1 — What is systems programming', description: 'System call vs thư viện, kernel/user space.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Quản lý tiến trình|||Chapter 2 — Process management', description: 'fork/exec/wait, PID, exit.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Vào/ra file cấp thấp|||Chapter 3 — Low-level file I/O', description: 'fd, open/read/write/close, lseek.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Tín hiệu|||Chapter 4 — Signals', description: 'Handler, SIGINT/SIGKILL, kill.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — IPC|||Chapter 5 — IPC', description: 'Pipe, FIFO, shared memory, message queue.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Luồng POSIX|||Chapter 6 — POSIX threads', description: 'pthread, mutex, đồng bộ.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Lập trình mạng socket|||Chapter 7 — Socket programming', description: 'socket, TCP/UDP, client-server.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Bộ nhớ & công cụ|||Chapter 8 — Memory & tools', description: 'malloc/mmap, gdb/valgrind/make.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình FLM, Kerrisk & Stevens, man pages, CMU 15-213, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Lập trình hệ thống, C + Linux, lộ trình 4 bước.', lessons: [intro] },
+    { title: 'Chapter 1 — What is systems programming|||Chương 1 — Lập trình hệ thống là gì', description: 'System call vs thư viện, kernel/user space.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Process management|||Chương 2 — Quản lý tiến trình', description: 'fork/exec/wait, PID, exit.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Low-level file I/O|||Chương 3 — Vào/ra file cấp thấp', description: 'fd, open/read/write/close, lseek.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Signals|||Chương 4 — Tín hiệu', description: 'Handler, SIGINT/SIGKILL, kill.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — IPC|||Chương 5 — IPC', description: 'Pipe, FIFO, shared memory, message queue.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — POSIX threads|||Chương 6 — Luồng POSIX', description: 'pthread, mutex, đồng bộ.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Socket programming|||Chương 7 — Lập trình mạng socket', description: 'socket, TCP/UDP, client-server.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Memory & tools|||Chương 8 — Bộ nhớ & công cụ', description: 'malloc/mmap, gdb/valgrind/make.', lessons: [c8, c8q] },
   ],
 };

@@ -1,0 +1,1446 @@
+{
+ "ghiChu": "Hình bài học dự định vẽ nhưng chưa có. Thẻ ảnh đã gỡ khỏi bài 23/12/2026 (sổ lỗi LINKHONG2312). Vẽ bằng thành phần \"hình để học\", không sinh ảnh bằng AI. Chèn lại ở mục `muc`, ngay sau đoạn kết thúc bằng `saoDoan`. `y` là ý cần vẽ.",
+ "so": 90,
+ "hinh": [
+  {
+   "hinh": "mas291-d2-3-khong-gian-mau-bien-co-a1",
+   "khoa": "academy/MAS291",
+   "bai": "mas291-d2-3-khong-gian-mau-bien-co",
+   "tep": "content/academy/mas291/d02.mjs",
+   "en": {
+    "y": "Venn diagram: rectangle S containing two overlapping circles, split into four regions",
+    "muc": "3. Events, their operations and De Morgan&#39;s laws",
+    "saoDoan": "diagram draws S as a rectangle and each event as a circle inside it. Two overlapping circles A and B split S into 4 non-overlapping regions:"
+   },
+   "vi": {
+    "y": "Sơ đồ Venn: hình chữ nhật S chứa hai vòng tròn giao nhau, chia thành bốn vùng",
+    "muc": "3. Biến cố (event), các phép toán và luật De Morgan",
+    "saoDoan": "nn vẽ S là một hình chữ nhật, mỗi biến cố là một vòng tròn bên trong. Hai vòng tròn A, B giao nhau chia S thành 4 vùng không chồng lên nhau:"
+   }
+  },
+  {
+   "hinh": "mma301-d0-7-bat-dau-tai-day-a1",
+   "khoa": "academy/MMA301",
+   "bai": "mma301-d0-7-bat-dau-tai-day",
+   "tep": "content/academy/mma301/d00.mjs",
+   "en": {
+    "y": "One JavaScript and React Native codebase branching into native mobile screens on both iOS and Android devices",
+    "muc": "1. What multiplatform mobile development is — and how we got here",
+    "saoDoan": "ide a mini-browser, React Native renders real native UI views (UIView on iOS, android.view.View on Android) driven by your JavaScript logic."
+   },
+   "vi": {
+    "y": "Một bộ mã nguồn React Native duy nhất phân nhánh thành giao diện native thật trên cả điện thoại iOS và Android",
+    "muc": "1. Phát triển di động đa nền tảng là gì — và lịch sử ra đời",
+    "saoDoan": "hành phần giao diện native thật của hệ điều hành (UIView trên iOS, android.view.View trên Android) được điều khiển từ mã JavaScript của bạn."
+   }
+  },
+  {
+   "hinh": "mma301-d1-3-react-native-chay-the-nao-a1",
+   "khoa": "academy/MMA301",
+   "bai": "mma301-d1-3-react-native-chay-the-nao",
+   "tep": "content/academy/mma301/d01.mjs",
+   "en": {
+    "y": "Side-by-side diagram contrasting the congested Legacy Bridge message queue on the left with direct high-speed JSI connections in the React Native New Architecture on the right",
+    "muc": "4. From the Legacy Bridge to the New Architecture: JSI, Fabric, TurboModules and Hermes",
+    "saoDoan": "uizzes and legacy projects still ask about the Bridge, while modern Expo/RN apps and job interviews expect you to know the New Architecture."
+   },
+   "vi": {
+    "y": "Sơ đồ so sánh trực quan giữa hàng đợi gói tin ùn tắc trên Bridge cũ bên trái và kết nối trực tiếp tốc độ cao qua JSI trong Kiến trúc mới của React Native bên phải",
+    "muc": "4. Từ Bridge cũ đến Kiến trúc mới: JSI, Fabric, TurboModules và Hermes",
+    "saoDoan": "rúc mới: đề thi ở trường và mã nguồn cũ vẫn hỏi về Bridge, còn dự án Expo/RN hiện đại và phỏng vấn đi làm đòi hỏi bạn hiểu rõ Kiến trúc mới."
+   }
+  },
+  {
+   "hinh": "mma301-d1-4-moi-truong-expo-a1",
+   "khoa": "academy/MMA301",
+   "bai": "mma301-d1-4-moi-truong-expo",
+   "tep": "content/academy/mma301/d01.mjs",
+   "en": {
+    "y": "Diagram showing a central developer laptop connecting via wireless QR link to a real smartphone on the left, via local connection to virtual emulators in the center, and via cloud to a browser-based sandbox on the right",
+    "muc": "1. The big picture: four layers of a React Native & Expo environment",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "Sơ đồ minh hoạ laptop lập trình viên ở trung tâm kết nối qua sóng Wi-Fi và mã QR tới điện thoại thật bên trái, qua kết nối cục bộ tới hai máy ảo di động ở giữa, và qua đám mây tới trình duyệt chạy thử trên web bên phải",
+    "muc": "1. Toàn cảnh 4 tầng của môi trường React Native & Expo",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "mma301-d1-6-component-cot-loi-sau-a1",
+   "khoa": "academy/MMA301",
+   "bai": "mma301-d1-6-component-cot-loi-sau",
+   "tep": "content/academy/mma301/d01.mjs",
+   "en": {
+    "y": "Comparison illustration: on the left, a ScrollView mounts every card in a tall stack into memory at once; on the right, a FlatList mounts only the cards inside the phone viewport plus a small buffer while leaving off-screen slots unmounted",
+    "muc": "6. ScrollView vs FlatList: rendering everything vs virtualization",
+    "saoDoan": "ew recycling is what libraries like Shopify&#39;s FlashList add on top.) That sliding-window mechanism is called virtualization (windowing)."
+   },
+   "vi": {
+    "y": "Hình minh hoạ so sánh: bên trái ScrollView dựng sẵn toàn bộ các thẻ thành một chồng cao trong bộ nhớ ngay lập tức; bên phải FlatList chỉ dựng các thẻ nằm trong khung nhìn điện thoại cùng một vùng đệm nhỏ, để trống các vị trí ngoài màn hình",
+    "muc": "6. ScrollView vs FlatList: dựng tất cả một lần vs ảo hoá (virtualization)",
+    "saoDoan": "ơ chế tái chế view là đặc trưng của thư viện như FlashList của Shopify.) Kỹ thuật cửa sổ trượt này gọi là virtualization (ảo hoá danh sách)."
+   }
+  },
+  {
+   "hinh": "mma301-d1-7-stylesheet-flexbox-a1",
+   "khoa": "academy/MMA301",
+   "bai": "mma301-d1-7-stylesheet-flexbox",
+   "tep": "content/academy/mma301/d01.mjs",
+   "en": {
+    "y": "Side-by-side comparison of default Flexbox axes: on the left, web CSS defaults to a horizontal row main axis inside a browser window; on the right, React Native defaults to a vertical column main axis inside a smartphone frame",
+    "muc": "3. Flexbox in React Native (Yoga engine): why column is default and how every axis works",
+    "saoDoan": " directly on the C++ Shadow Tree (an in-memory mirror tree of your UI nodes where coordinates are calculated before native views are drawn)."
+   },
+   "vi": {
+    "y": "Minh hoạ so sánh trục Flexbox mặc định: bên trái CSS trên web mặc định trục chính nằm ngang (row) trong cửa sổ trình duyệt; bên phải React Native mặc định trục chính đi dọc từ trên xuống (column) trong khung điện thoại",
+    "muc": "3. Flexbox trong React Native (engine Yoga): vì sao mặc định là cột và cách trục hoạt động",
+    "saoDoan": "oga tính trực tiếp trên C++ Shadow Tree (cây mô phỏng cấu trúc giao diện trong bộ nhớ C++ nơi tính xong toạ độ rồi mới vẽ view native thật)."
+   }
+  },
+  {
+   "hinh": "mma301-d1-8-styled-components-theme-a1",
+   "khoa": "academy/MMA301",
+   "bai": "mma301-d1-8-styled-components-theme",
+   "tep": "content/academy/mma301/d01.mjs",
+   "en": {
+    "y": "Illustration of a single Design Token theme hub driving two smartphone screens: Light Mode on the left with white cards and dark ink, and Dark Mode on the right with deep navy surfaces and light ink",
+    "muc": "3. Organizing themes into Design Tokens: colors, spacing, typography, and contrast",
+    "saoDoan": "u heading with textPrimary\". When the chain switches to a night-lounge theme, you swap one token sheet and every branch updates in lockstep."
+   },
+   "vi": {
+    "y": "Minh hoạ một bảng Design Token trung tâm điều khiển hai màn hình điện thoại: bên trái là Chế độ Sáng với thẻ trắng và chữ đậm, bên phải là Chế độ Tối với nền xanh đậm và chữ sáng dịu",
+    "muc": "3. Tổ chức theme thành Design Token: màu sắc, khoảng cách, cỡ chữ và độ tương phản",
+    "saoDoan": "imary\". Khi chuỗi quán mở phiên bản ban đêm, bạn chỉ cần đổi đúng 1 tờ bảng mã token là toàn bộ cửa hàng đổi đồng bộ không lệch một góc nào."
+   }
+  },
+  {
+   "hinh": "mma301-d1-9-lab-a1",
+   "khoa": "academy/MMA301",
+   "bai": "mma301-d1-9-lab",
+   "tep": "content/academy/mma301/d01.mjs",
+   "en": {
+    "y": "Diagram showing Design Tokens, pure JavaScript logic, and Flexbox layout blocks combining into a responsive mobile catalog screen rendered in both Light Mode and Dark Mode",
+    "muc": "1. Real-world brief: fix and ship DeskGear Catalog",
+    "saoDoan": " outside the six suggested capstone topics in Lesson 0.7 — so you master every move on a realistic sample without spoiling your own project."
+   },
+   "vi": {
+    "y": "Minh hoạ ba khối Design Token, mô-đun logic thuần và bố cục Flexbox ghép thành một màn hình danh mục di động responsive chạy đồng thời Chế độ Sáng và Chế độ Tối",
+    "muc": "1. Bối cảnh và đề bài thực tế: sửa và hoàn thiện DeskGear Catalog",
+    "saoDoan": "ar Catalog cố ý nằm ngoài 6 đề tài gợi ý ở Bài 0.7 để bạn luyện trọn tay nghề trước rồi tự áp dụng sang đề tài riêng của mình ở Mốc dự án 1."
+   }
+  },
+  {
+   "hinh": "mma301-d2-3-stack-tab-drawer-a1",
+   "khoa": "academy/MMA301",
+   "bai": "mma301-d2-3-stack-tab-drawer",
+   "tep": "content/academy/mma301/d02.mjs",
+   "en": {
+    "y": "Illustration of the three React Navigation patterns: a side Drawer sliding from the left edge, a Bottom Tabs screen with three icons (home, heart, compass), and a Detail screen pushed on top of the root Stack covering the bottom tab bar",
+    "muc": "1. Why mobile navigation is not browser routing — and the three core navigators",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "Minh hoạ ba kiểu điều hướng của React Navigation: ngăn kéo Drawer trượt từ cạnh trái, màn hình Bottom Tabs với ba biểu tượng (nhà, tim, la bàn), và màn hình Chi tiết đẩy lên đỉnh Stack che phủ thanh tab bên dưới",
+    "muc": "1. Vì sao điều hướng di động không giống định tuyến web — và ba bộ điều hướng cốt lõi",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "mma301-d2-4-textinput-form-a1",
+   "khoa": "academy/MMA301",
+   "bai": "mma301-d2-4-textinput-form",
+   "tep": "content/academy/mma301/d02.mjs",
+   "en": {
+    "y": "Side-by-side comparison of two smartphones: on the left, the virtual keyboard covers the bottom form input and submit button; on the right, KeyboardAvoidingView lifts the form and submit button cleanly above the keyboard",
+    "muc": "3. Taming the on-screen keyboard: KeyboardAvoidingView, ScrollView, and Keyboard.dismiss",
+    "saoDoan": "our lower inputs and Save button — your user literally types blind without seeing what they entered or any red validation errors underneath."
+   },
+   "vi": {
+    "y": "So sánh hai chiếc điện thoại đặt cạnh nhau: bên trái bàn phím ảo che khuất ô nhập liệu dưới cùng và nút gửi; bên phải KeyboardAvoidingView đẩy gọn các ô nhập liệu và nút gửi lên phía trên bàn phím",
+    "muc": "3. Thuần hoá bàn phím ảo: KeyboardAvoidingView, ScrollView và Keyboard.dismiss",
+    "saoDoan": "n phím sẽ đè thẳng lên các ô nhập bên dưới và nút Lưu — người dùng phải gõ mù, chẳng nhìn thấy mình đang gõ gì lẫn dòng báo lỗi đỏ bên dưới."
+   }
+  },
+  {
+   "hinh": "mma301-d2-5-formik-yup-a1",
+   "khoa": "academy/MMA301",
+   "bai": "mma301-d2-5-formik-yup",
+   "tep": "content/academy/mma301/d02.mjs",
+   "en": {
+    "y": "Side-by-side comparison of two smartphones: on the left, showing errors without touched turns every empty field red at once; on the right, using touched highlights only the field the user left with invalid input while untouched fields stay calm",
+    "muc": "4. Showing errors at the right time: touched, handleBlur and the anti-double-submit guard",
+    "saoDoan": "ve to the next question (onBlur) or hand in the paper (onSubmit). That polite behavior is literally what Formik's touched object implements."
+   },
+   "vi": {
+    "y": "So sánh hai chiếc điện thoại đặt cạnh nhau: bên trái hiện lỗi không kiểm tra touched làm cả năm ô trống đỏ rực cùng lúc; bên phải dùng touched chỉ báo lỗi ở đúng ô người dùng vừa rời đi có dữ liệu sai, còn các ô chưa chạm giữ nguyên màu trung tính",
+    "muc": "4. Hiện lỗi đúng lúc: touched, handleBlur và khoá chống bấm đúp isSubmitting",
+    "saoDoan": " theo (onBlur — rời ô) hoặc lúc bạn nộp bài (onSubmit) rồi mới chấm. Hành vi lịch sự đó chính là ý nghĩa của đối tượng touched trong Formik."
+   }
+  },
+  {
+   "hinh": "mma301-d2-6-lab-a1",
+   "khoa": "academy/MMA301",
+   "bai": "mma301-d2-6-lab",
+   "tep": "content/academy/mma301/d02.mjs",
+   "en": {
+    "y": "Diagram showing a three-tab mobile catalog screen flowing into a stack detail screen and a keyboard-safe validated form screen with a security shield",
+    "muc": "1. Real-world brief: upgrade DeskGear Catalog into a multi-screen app with validated forms",
+    "saoDoan": "ly outside the six suggested capstone topics from Lesson 0.7 so you master every move here before building Milestone 2 for your own project."
+   },
+   "vi": {
+    "y": "Minh hoạ kiến trúc app di động 3 tab ở đáy nối sang màn hình chi tiết trên ngăn xếp và màn hình form tránh bàn phím có kiểm tra hợp lệ kèm lá chắn bảo mật",
+    "muc": "1. Bối cảnh và đề bài thực tế: nâng cấp DeskGear Catalog thành app nhiều màn hình có form chuẩn",
+    "saoDoan": "g Lab 1, DeskGear Catalog cố ý nằm ngoài 6 đề tài gợi ý ở Bài 0.7 để bạn luyện chắc tay nghề rồi tự áp dụng sang đề tài riêng ở Mốc dự án 2."
+   }
+  },
+  {
+   "hinh": "mma301-d3-3-usestate-usereducer-a1",
+   "khoa": "academy/MMA301",
+   "bai": "mma301-d3-3-usestate-usereducer",
+   "tep": "content/academy/mma301/d03.mjs",
+   "en": {
+    "y": "Comparison of mutating an array in place versus creating an immutable copy: on the left, old and new pointers target the same memory box so the phone screen stays frozen; on the right, a new pointer targets a brand-new memory box so the phone UI refreshes immediately",
+    "muc": "2. Immutable updates, the array-mutation trap, functional updaters and batching",
+    "saoDoan": "React checks state the exact same way: Object.is(prev, next) compares the memory reference for objects and arrays, not their inner contents."
+   },
+   "vi": {
+    "y": "So sánh sửa mảng tại chỗ với cập nhật bất biến: bên trái con trỏ cũ và mới cùng trỏ về một hộp bộ nhớ nên màn hình điện thoại đứng im; bên phải con trỏ mới trỏ sang hộp bộ nhớ hoàn toàn mới khiến giao diện điện thoại sáng đèn cập nhật ngay lập tức",
+    "muc": "2. Cập nhật bất biến (immutability), bẫy mutate mảng và hàm cập nhật dạng callback + batching",
+    "saoDoan": "state y hệt như vậy: với object và mảng, Object.is(prev, next) chỉ so sánh địa chỉ ô nhớ (reference) chứ không đi so từng phần tử bên trong."
+   }
+  },
+  {
+   "hinh": "mma301-d3-3-usestate-usereducer-a2",
+   "khoa": "academy/MMA301",
+   "bai": "mma301-d3-3-usestate-usereducer",
+   "tep": "content/academy/mma301/d03.mjs",
+   "en": {
+    "y": "One-way useReducer cycle: tapping the phone dispatches an action envelope into a pure central machine together with an untouched previous state snapshot, producing a brand-new state snapshot that refreshes the phone screen",
+    "muc": "4. useReducer: state + action + pure reducer — when to choose it over useState",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "Vòng lặp một chiều của useReducer: chạm vào màn hình điện thoại gửi phong bì hành động vào cỗ máy xử lý thuần ở giữa cùng bản chụp state cũ nguyên vẹn, sinh ra bản chụp state mới hoàn toàn rồi làm mới màn hình điện thoại",
+    "muc": "4. useReducer: state + action + reducer thuần — khi nào chọn thay useState",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "mma301-d3-4-context-api-a1",
+   "khoa": "academy/MMA301",
+   "bai": "mma301-d3-4-context-api",
+   "tep": "content/academy/mma301/d03.mjs",
+   "en": {
+    "y": "Comparison of prop drilling versus Context API: on the left, a data parcel passes through three unrelated intermediate layers before reaching a deep card; on the right, a top-level Provider broadcasts directly to deep consumer cards while skipping intermediate layers",
+    "muc": "1. What prop drilling is — and when you actually need the Context API",
+    "saoDoan": "nent broadcasts a value through a Provider, and any descendant at any depth tunes straight in with useContext — skipping every middle layer."
+   },
+   "vi": {
+    "y": "So sánh prop drilling với Context API: bên trái gói dữ liệu phải chuyền tay qua ba tầng trung gian không dùng tới mới xuống được thẻ sâu bên dưới; bên phải Provider ở trên cùng phát trực tiếp tới đúng các thẻ cần dữ liệu, bỏ qua hoàn toàn các tầng giữa",
+    "muc": "1. Prop drilling là gì — và khi nào bạn thật sự cần Context API?",
+    "saoDoan": "p), còn bất kỳ component con cháu nào sâu bao nhiêu tầng cũng bắt sóng trực tiếp bằng useContext — nhảy cóc qua toàn bộ các tầng trung gian."
+   }
+  },
+  {
+   "hinh": "mma301-d3-4-context-api-a2",
+   "khoa": "academy/MMA301",
+   "bai": "mma301-d3-4-context-api",
+   "tep": "content/academy/mma301/d03.mjs",
+   "en": {
+    "y": "Comparison of a single God Context versus split contexts: on the left, one combined provider triggers a shockwave that re-renders all four consumer cards when only one slice changes; on the right, three separate context channels isolate updates so only the emerald-connected cards refresh",
+    "muc": "4. When Context causes unnecessary re-renders — and how to split contexts for smooth mobile UI",
+    "saoDoan": " get interrupted every five seconds. The fix is obvious: separate noticeboards per topic so each room hears only the updates it cares about."
+   },
+   "vi": {
+    "y": "So sánh một God Context khổng lồ với các Context tách riêng: bên trái một Provider gộp chung làm cả bốn thẻ giao diện bên dưới nhấp nháy render lại đồng loạt dù chỉ một mảnh dữ liệu đổi; bên phải ba đường ống Context tách biệt cô lập cập nhật để chỉ đúng hai thẻ nối dây xanh lục làm mới",
+    "muc": "4. Khi Context gây render lại thừa — và cách tách Context cho mượt trên điện thoại",
+    "saoDoan": "g bị làm phiền liên tục. Cách chữa cực kỳ trực quan: tách riêng từng bảng thông báo theo chủ đề để phòng nào chỉ nghe đúng tin của phòng ấy."
+   }
+  },
+  {
+   "hinh": "mma301-d3-5-redux-toolkit-a1",
+   "khoa": "academy/MMA301",
+   "bai": "mma301-d3-5-redux-toolkit",
+   "tep": "content/academy/mma301/d03.mjs",
+   "en": {
+    "y": "Redux unidirectional data flow loop: a user tap on a smartphone sends an action envelope to the central store vault, a reducer gear produces a fresh immutable state snapshot, and a selector magnifying glass updates only the matching card on screen",
+    "muc": "1. Why Redux exists — and the 5 core concepts (store, action, reducer, dispatch, selector)",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "Vòng lặp luồng dữ liệu một chiều Redux: cú chạm trên điện thoại gửi phong bì action vào két sắt store trung tâm, bánh răng reducer tạo bản chụp state mới bất biến, và kính lúp selector chỉ cập nhật đúng thẻ khớp dữ liệu trên màn hình",
+    "muc": "1. Vì sao cần Redux — và 5 khái niệm cốt lõi (store, action, reducer, dispatch, selector)",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "mma301-d3-5-redux-toolkit-a2",
+   "khoa": "academy/MMA301",
+   "bai": "mma301-d3-5-redux-toolkit",
+   "tep": "content/academy/mma301/d03.mjs",
+   "en": {
+    "y": "Three-stage lifecycle of createAsyncThunk: a dispatched request enters a pending hourglass state toward a remote server, then returns along either the emerald fulfilled branch with data cards or the coral rejected branch with an error retry badge",
+    "muc": "3. Redux Toolkit (RTK): configureStore, createSlice (Immer), and createAsyncThunk",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "Vòng đời ba trạng thái của createAsyncThunk: yêu cầu đi qua đồng hồ cát đang tải (pending) tới máy chủ từ xa, rồi rẽ về hai nhánh rõ ràng — nhánh xanh lục thành công (fulfilled) mang dữ liệu về kho hoặc nhánh đỏ san hô lỗi (rejected) kèm nút thử lại",
+    "muc": "3. Redux Toolkit (RTK): configureStore, createSlice (Immer) và createAsyncThunk",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "mma301-d3-6-flatlist-sectionlist-a1",
+   "khoa": "academy/MMA301",
+   "bai": "mma301-d3-6-flatlist-sectionlist",
+   "tep": "content/academy/mma301/d03.mjs",
+   "en": {
+    "y": "Comparison of ScrollView versus FlatList virtualization: ScrollView mounts every card above and below the screen causing high memory load, while FlatList mounts only cards inside the visible viewport and nearby buffer window and leaves distant rows as lightweight placeholders",
+    "muc": "4. Performance under the hood: virtualization, windowSize, getItemLayout, and memoized rows",
+    "saoDoan": "that window are unmounted and replaced by a lightweight empty spacer view so the scrollbar length stays accurate while memory stays bounded."
+   },
+   "vi": {
+    "y": "So sánh ScrollView với cơ chế ảo hoá của FlatList: ScrollView dựng toàn bộ mọi thẻ trên và dưới màn hình làm tràn bộ nhớ, còn FlatList chỉ giữ các thẻ trong khung nhìn thấy được và vùng đệm kề cận, phần xa để trống dạng khung nhẹ",
+    "muc": "4. Hiệu năng bên dưới nắp ca-pô: ảo hoá, windowSize, getItemLayout và memo hoá từng hàng",
+    "saoDoan": "ngoài cửa sổ đó bị gỡ bỏ (unmount) và thay bằng một khoảng trống cực nhẹ để thanh cuộn vẫn đúng độ dài trong khi RAM không bao giờ phình to."
+   }
+  },
+  {
+   "hinh": "mma301-d3-6-flatlist-sectionlist-a2",
+   "khoa": "academy/MMA301",
+   "bai": "mma301-d3-6-flatlist-sectionlist",
+   "tep": "content/academy/mma301/d03.mjs",
+   "en": {
+    "y": "SectionList data pipeline and sticky header behavior: unsorted items are grouped into color-coded sections with header bars, and on the phone screen the active section header stays pinned at the top edge as cards scroll underneath",
+    "muc": "2. SectionList: grouped data, sticky headers, and building sections in Node.js",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "Đường ống gom nhóm SectionList và tiêu đề dính: các mục rời được phân vào từng nhóm theo màu kèm thanh tiêu đề, và trên màn hình điện thoại thanh tiêu đề nhóm hiện tại ghim cố định ở mép trên khi các thẻ trượt lên bên dưới",
+    "muc": "2. SectionList: dữ liệu gom nhóm, tiêu đề dính và viết hàm gom nhóm chạy Node",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "mma301-d3-7-pull-refresh-infinite-a1",
+   "khoa": "academy/MMA301",
+   "bai": "mma301-d3-7-pull-refresh-infinite",
+   "tep": "content/academy/mma301/d03.mjs",
+   "en": {
+    "y": "Mobile feed lifecycle showing pull-to-refresh at the top edge replacing data from page one with a top loading spinner, and infinite scrolling near the bottom viewport threshold band triggering a footer loading spinner that appends incoming cards",
+    "muc": "2. Infinite scrolling: onEndReached, onEndReachedThreshold, and ListFooterComponent",
+    "saoDoan": "eyes reach the lower half of the current page and lays the next printed sheet seamlessly below it before you even finish the last paragraph."
+   },
+   "vi": {
+    "y": "Vòng đời danh sách di động gồm kéo để làm mới ở mép trên kèm vòng xoay thay thế dữ liệu từ trang một, và vùng đệm kích hoạt cuộn vô hạn gần đáy màn hình hiện vòng xoay ở chân danh sách để nối thêm các thẻ mới",
+    "muc": "2. Cuộn vô hạn (Infinite Scrolling): onEndReached, onEndReachedThreshold và ListFooterComponent",
+    "saoDoan": "cạnh: vừa thấy mắt bạn đọc tới nửa dưới của trang hiện tại, họ đặt êm trang tiếp theo nối ngay bên dưới trước cả khi bạn đọc xong dòng cuối."
+   }
+  },
+  {
+   "hinh": "mma301-d3-7-pull-refresh-infinite-a2",
+   "khoa": "academy/MMA301",
+   "bai": "mma301-d3-7-pull-refresh-infinite",
+   "tep": "content/academy/mma301/d03.mjs",
+   "en": {
+    "y": "Comparison of offset pagination versus cursor pagination when a new item is inserted at the top: offset shifts items downward causing a boundary card to duplicate in the next page, whereas a cursor anchor stays pinned to the last seen card so the next page resumes cleanly with zero duplicates",
+    "muc": "3. Offset (page/limit) vs cursor pagination and deduplicating pages by ID",
+    "saoDoan": "er p-111.\" Even if ten new students cut in at the front, the marker pinned to p-111 never drifts, so nobody is ever called twice or skipped."
+   },
+   "vi": {
+    "y": "So sánh phân trang theo vị trí trang (offset) với phân trang theo con trỏ (cursor) khi có mục mới chèn vào đỉnh: offset làm các thẻ trượt xuống gây lặp lại thẻ ranh giới ở trang hai, còn cursor ghim chặt vào thẻ cuối đã xem nên trang kế tiếp nối liền mạch không trùng",
+    "muc": "3. Phân trang page/limit vs cursor và gộp trang không trùng ID",
+    "saoDoan": "ay sau bạn p-111.\" Dù có mười người mới chen lên đầu hàng, mốc ghim vào p-111 không hề dịch chuyển, nên không ai bị gọi trùng hay bị bỏ sót."
+   }
+  },
+  {
+   "hinh": "mma301-d3-8-lab-a1",
+   "khoa": "academy/MMA301",
+   "bai": "mma301-d3-8-lab",
+   "tep": "content/academy/mma301/d03.mjs",
+   "en": {
+    "y": "Diagram showing a central unidirectional state store feeding three mobile screens: a paginated pull-to-refresh list, a grouped section list, and a filtered sorted explore screen with a security lock shield",
+    "muc": "1. Real-world brief: Assignment 1 upgrade from a 4-item in-memory prototype to DeskGear Catalog v3",
+    "saoDoan": "iberately outside the six suggested capstone topics from Lesson 0.7 so you practice every pattern cleanly before applying it in Milestone 3."
+   },
+   "vi": {
+    "y": "Minh hoạ kiến trúc state một chiều ở trung tâm cấp dữ liệu cho ba màn hình điện thoại: danh sách kéo làm mới và cuộn vô hạn, danh sách gom nhóm theo mục, và màn hình khám phá lọc sắp xếp kèm khiên bảo vệ",
+    "muc": "1. Bối cảnh như đi làm thật: nâng cấp chuẩn Assignment 1 từ bản thử 4 món lên DeskGear Catalog v3",
+    "saoDoan": ", DeskGear Catalog cố ý nằm ngoài 6 đề tài gợi ý của Bài 0.7 để bạn luyện chắc tay mọi thao tác trước khi áp vào Mốc dự án 3 của riêng mình."
+   }
+  },
+  {
+   "hinh": "swe202c-d0-2-bat-dau-tai-day-a1",
+   "khoa": "academy/SWE202c",
+   "bai": "swe202c-d0-2-bat-dau-tai-day",
+   "tep": "content/academy/swe202c/d00.mjs",
+   "en": {
+    "y": "Split illustration comparing building a wobbly wooden shed alone without a plan versus a team of engineers constructing a sturdy multi-story building from blueprints and quality checks",
+    "muc": "What software engineering is — an everyday picture first, then history",
+    "saoDoan": "prints, load calculations, safety standards, or inspections, the building collapses — or costs three times the budget and is never finished."
+   },
+   "vi": {
+    "y": "Minh hoạ so sánh việc một người tự dựng vội căn lều gỗ xiêu vẹo không bản vẽ với đội kỹ sư cùng xem bản vẽ thiết kế và xây toà nhà nhiều tầng vững chắc có kiểm định",
+    "muc": "Kỹ thuật phần mềm là gì — liên tưởng đời thường trước, lịch sử sau",
+    "saoDoan": "g tính tải trọng, không có tiêu chuẩn an toàn và không nghiệm thu từng tầng, toà nhà sẽ sập — hoặc đội vốn gấp ba mà mãi không bàn giao nổi."
+   }
+  },
+  {
+   "hinh": "swe202c-d1-3-sdlc-tu-so-0-a1",
+   "khoa": "academy/SWE202c",
+   "bai": "swe202c-d1-3-sdlc-tu-so-0",
+   "tep": "content/academy/swe202c/d01.mjs",
+   "en": {
+    "y": "Four-panel flat vector diagram showing geometric metaphors for Waterfall cascading steps, V-Model symmetric bridge, Spiral expanding loops, and Agile repeating sprint circles",
+    "muc": "3. Software process models: five ways to arrange the 6 SDLC phases",
+    "saoDoan": " is whether you do them once in a straight line, in paired verification tiers, in chunks, around risk spirals, or in short feedback sprints."
+   },
+   "vi": {
+    "y": "Minh hoạ bốn khung hình học trực quan so sánh hình dáng quy trình của Waterfall bậc thang đi xuống, V-Model chữ V đối xứng, Spiral vòng xoắn mở rộng và Agile các vòng lặp liên tục",
+    "muc": "3. Các mô hình quy trình (Process Models): 5 cách sắp xếp 6 pha SDLC",
+    "saoDoan": "— cái khác nhau là bạn đi một mạch từ trên xuống, đi chữ V đối xứng, chia lát tăng trưởng, xoay theo rủi ro, hay chạy từng vòng sprint ngắn."
+   }
+  },
+  {
+   "hinh": "wdp301-d0-7-bat-dau-tai-day-a1",
+   "khoa": "academy/WDP301",
+   "bai": "wdp301-d0-7-bat-dau-tai-day",
+   "tep": "content/academy/wdp301/d00.mjs",
+   "en": {
+    "y": "Five software engineers collaborating across roles to build one shared web and mobile system",
+    "muc": "Before you write one line of code, see the whole WDP301 game: how a real web project runs, how it is graded, and how your team survives",
+    "saoDoan": "ch deeper into the history, exact grading mechanics, LOC rules, team/solo role playbooks, real-world stack usage, and capstone registration."
+   },
+   "vi": {
+    "y": "Năm kỹ sư phần mềm phối hợp nhiều vai trò để cùng xây một hệ thống web và di động chung",
+    "muc": "Trước khi viết dòng code đầu tiên, hãy nhìn trọn bức tranh WDP301: một đồ án web chạy ra sao, chấm thế nào và nhóm bạn làm việc kiểu gì",
+    "saoDoan": "điểm &amp; LOC thật, bảng phân vai cho cả nhóm lẫn người tự học một mình, hệ thống thực tế ngoài đời và bước đăng ký đề tài xuyên suốt khoá."
+   }
+  },
+  {
+   "hinh": "wdp301-d1-3-lap-nhom-moi-truong-a1",
+   "khoa": "academy/WDP301",
+   "bai": "wdp301-d1-3-lap-nhom-moi-truong",
+   "tep": "content/academy/wdp301/d01.mjs",
+   "en": {
+    "y": "Five software engineering students connected around a unified project workspace combining a protected Git repository, a Kanban issue board, and an organized cloud document tree",
+    "muc": "Set up your team&#39;s digital workshop on Day 1: roles, RACI, GitLab, OneDrive, working agreement, and a clean MERN monorepo",
+    "saoDoan": "ls &amp; Setup). For basic Git commands from scratch, see Git Course KĐ.1 and KĐ.2; here we focus on running a real WDP301 team environment."
+   },
+   "vi": {
+    "y": "Năm sinh viên kỹ thuật phần mềm kết nối quanh không gian làm việc dự án thống nhất gồm kho mã Git có nhánh bảo vệ, bảng quản lý issue kiểu Kanban và cây thư mục tài liệu đám mây gọn gàng",
+    "muc": "Dựng \"xưởng làm việc số\" cho nhóm ngay Ngày 1: vai trò, RACI, GitLab, OneDrive, thoả thuận nhóm và monorepo MERN sạch",
+    "saoDoan": "Phần lệnh Git cơ bản từ số 0 đã có ở Khoá Git bài KĐ.1 và KĐ.2; ở đây ta dồn toàn lực vào cách dựng và vận hành môi trường nhóm WDP301 thật."
+   }
+  },
+  {
+   "hinh": "wdp301-d1-4-thu-thap-yeu-cau-a1",
+   "khoa": "academy/WDP301",
+   "bai": "wdp301-d1-4-thu-thap-yeu-cau",
+   "tep": "content/academy/wdp301/d01.mjs",
+   "en": {
+    "y": "Four-stage software requirements pipeline from stakeholder interviews to system actors, prioritized checklist cards, and an interconnected screen wireframe flow with role padlocks",
+    "muc": "Turn a vague project idea into testable requirements: actors, user stories, acceptance criteria, MoSCoW, and a verified screen flow",
+    "saoDoan": "quirements engineering, pair this with SWR302 (Software Requirements); for real-company BA/PO collaboration, see Agile Teamwork 7.2 and 7.4."
+   },
+   "vi": {
+    "y": "Quy trình thu thập yêu cầu phần mềm bốn giai đoạn từ phỏng vấn khách hàng sang xác định các vai trò người dùng, danh sách tiêu chí ưu tiên và sơ đồ luồng màn hình có biểu tượng phân quyền",
+    "muc": "Biến ý tưởng mơ hồ thành yêu cầu kiểm chứng được: actor, user story, tiêu chí chấp nhận, MoSCoW và luồng màn hình đã soát lỗi",
+    "saoDoan": "ôn SWR302 (Software Requirements); còn cách phối hợp BA/PO và nói chuyện khách hàng khi đi làm, xem sâu ở Agile Teamwork bài 7.2 và bài 7.4."
+   }
+  },
+  {
+   "hinh": "wdp301-d1-5-viet-srs-a1",
+   "khoa": "academy/WDP301",
+   "bai": "wdp301-d1-5-viet-srs",
+   "tep": "content/academy/wdp301/d01.mjs",
+   "en": {
+    "y": "Five-stage SRS traceability blueprint connecting user role silhouettes to use case ovals, business rule shields, screen wireframe field panels, and an automated verification matrix grid",
+    "muc": "Write an SRS your lecturer actually grades: use cases, BR-xx rules, screen specs, traceability, and automated Node audits",
+    "saoDoan": "actors and use cases, see Lesson 1.1. For deeper academic theory on requirements engineering, pair this with SWR302 (Software Requirements)."
+   },
+   "vi": {
+    "y": "Sơ đồ chuỗi truy vết SRS năm bước nối từ các vai trò người dùng sang nút use case, huy hiệu luật nghiệp vụ, khung màn hình cùng các trường nhập liệu và lưới ma trận kiểm tra tự động",
+    "muc": "Viết SRS đúng thứ giảng viên chấm: Use Case, luật BR-xx, đặc tả màn hình, truy vết và script Node tự kiểm",
+    "saoDoan": "actor và use case, xem lại Bài 1.1. Muốn đào sâu lý thuyết học thuật về kỹ nghệ yêu cầu, học kèm môn Academy SWR302 (Software Requirements)."
+   }
+  },
+  {
+   "hinh": "wdp301-d1-6-lap-ke-hoach-iteration-a1",
+   "khoa": "academy/WDP301",
+   "bai": "wdp301-d1-6-lap-ke-hoach-iteration",
+   "tep": "content/academy/wdp301/d01.mjs",
+   "en": {
+    "y": "Four-stage agile iteration planning illustration showing stacked backlog cards filtered by value, dependency, and risk into a sprint box, sliced into small uniform task cards, and evenly distributed across five team members on a balanced scale",
+    "muc": "Plan Iteration 1 like a real engineering team: backlog, estimation, 1-day GitLab tasks, the 180 LOC rule, and automated load balancing",
+    "saoDoan": "remonies and estimation across industry teams, explore Agile Teamwork Lesson 1.2 (Scrum) and Lesson 2.3 (Story Points &amp; Planning Poker)."
+   },
+   "vi": {
+    "y": "Minh họa quy trình lập kế hoạch iteration gồm bốn chặng: cột thẻ backlog được lọc theo giá trị, phụ thuộc và rủi ro vào khung iteration, chẻ nhỏ thành các thẻ task đồng đều và phân bổ cân bằng cho năm thành viên trên cân đĩa cân đối",
+    "muc": "Lập kế hoạch Iteration 1 như một đội phần mềm thật: backlog, ước lượng, chia task ≤ 1 ngày, luật 180 LOC và cân tải bằng Node.js",
+    "saoDoan": " và kỹ thuật ước lượng ngoài doanh nghiệp, bạn học tiếp ở khoá Agile Teamwork Bài 1.2 (Scrum) và Bài 2.3 (Story Point &amp; Planning Poker)."
+   }
+  },
+  {
+   "hinh": "wdp301-d1-7-lab-a1",
+   "khoa": "academy/WDP301",
+   "bai": "wdp301-d1-7-lab",
+   "tep": "content/academy/wdp301/d01.mjs",
+   "en": {
+    "y": "Four-pillar initiation package audit illustration showing team governance, screen flow, traceability specification, and balanced iteration tasks converging through an automated quality check into a verified Project Milestone 1 dossier",
+    "muc": "Rescue a broken initiation package — then assemble a submission-ready Project Milestone 1 for your own topic",
+    "saoDoan": "n package using real Git and Node.js checks, then build the complete Initiation Package for the capstone topic you registered in Lesson 0.7."
+   },
+   "vi": {
+    "y": "Minh họa bộ hồ sơ khởi tạo bốn trụ cột gồm quản trị nhóm, luồng màn hình, đặc tả truy vết và kế hoạch iteration cân tải đi qua cổng kiểm toán tự động để đóng gói thành Mốc dự án 1 đạt chuẩn",
+    "muc": "Cứu một bộ hồ sơ khởi tạo lỗi — rồi đóng gói Mốc dự án 1 đạt chuẩn cho đề tài của chính bạn",
+    "saoDoan": "lỗi của một nhóm 5 người, rồi đóng gói trọn vẹn Bộ hồ sơ khởi tạo (Initiation Package) cho chính đề tài xuyên suốt bạn đã đăng ký ở Bài 0.7."
+   }
+  },
+  {
+   "hinh": "wdp301-d2-2-thiet-ke-sds-csdl-a1",
+   "khoa": "academy/WDP301",
+   "bai": "wdp301-d2-2-thiet-ke-sds-csdl",
+   "tep": "content/academy/wdp301/d02.mjs",
+   "en": {
+    "y": "Architectural blueprint showing UI wireframes on the left flowing through four layered MERN backend tiers into five interconnected MongoDB document collections on the right",
+    "muc": "Design the SDS before writing a single route: layered MERN architecture, UI-derived MongoDB schemas, and an audited CRUD matrix",
+    "saoDoan": "architecture patterns, see SWD392 and Software Architecture; for deep MongoDB modeling beyond WDP301, see MongoDB Lesson 3.1 and Lesson 3.2."
+   },
+   "vi": {
+    "y": "Sơ đồ kiến trúc tổng quan từ các khung giao diện bên trái đi qua bốn tầng backend MERN phân lớp tới năm collection tài liệu MongoDB liên kết bên phải",
+    "muc": "Thiết kế SDS trước khi viết một dòng route nào: kiến trúc MERN phân lớp, schema MongoDB suy ra từ giao diện và ma trận CRUD kiểm tự động",
+    "saoDoan": "hống, xem SWD392 và khoá Software Architecture; muốn đi thật sâu về mô hình dữ liệu MongoDB khi đi làm, học tiếp MongoDB Bài 3.1 và Bài 3.2."
+   }
+  },
+  {
+   "hinh": "wdp301-d2-4-mongoose-sau-a1",
+   "khoa": "academy/WDP301",
+   "bai": "wdp301-d2-4-mongoose-sau",
+   "tep": "content/academy/wdp301/d02.mjs",
+   "en": {
+    "y": "Illustration of the Repository pattern: a business service module on the left plugging cleanly through one shared interface into either a production MongoDB database or a fast in-memory test store on the right",
+    "muc": "Make Mongoose safe for a 5-person codebase: strict schemas, indexes, lean queries, stable pagination, soft delete, and a testable repository layer",
+    "saoDoan": "4.1 (Indexes). Here, we focus on the exact Mongoose patterns that keep a 3–5 person WDP301 codebase fast, bug-resistant, and easy to review."
+   },
+   "vi": {
+    "y": "Minh hoạ mẫu tầng Repository: khối Service nghiệp vụ bên trái cắm qua một cổng giao diện chung vào cơ sở dữ liệu MongoDB chạy thật hoặc kho bộ nhớ chạy test nhanh bên phải",
+    "muc": "Làm Mongoose an toàn cho mã nguồn nhóm 5 người: validate schema chặt, index, truy vấn lean, phân trang ổn định, soft delete và tầng repository dễ test",
+    "saoDoan": "ndex hoạt động thế nào). Ở đây, ta tập trung đúng những kỹ thuật Mongoose giúp mã nguồn nhóm 3–5 người chạy nhanh, ít lỗi ngầm và dễ review."
+   }
+  },
+  {
+   "hinh": "wdp301-d2-5-lab-a1",
+   "khoa": "academy/WDP301",
+   "bai": "wdp301-d2-5-lab",
+   "tep": "content/academy/wdp301/d02.mjs",
+   "en": {
+    "y": "Three-pillar Chapter 2 backend audit diagram showing SDS blueprint, REST API contract shield, and MongoDB schema indexes passing through an automated verifier into a ready Project Milestone 2 package",
+    "muc": "Rescue a broken SDS and Express 5 / Mongoose 9 backend — then package Project Milestone 2 for your own topic",
+    "saoDoan": "ode.js verifier, then assemble the complete SDS &amp; Iteration 1 Backend API Milestone for the capstone topic you registered in Lesson 0.7."
+   },
+   "vi": {
+    "y": "Minh hoạ ba trụ cột kiểm toán Chương 2 gồm bản vẽ SDS, lớp khiên hợp đồng REST API và chỉ mục cơ sở dữ liệu MongoDB đi qua cổng kiểm tự động để ra gói Mốc dự án 2 đạt chuẩn",
+    "muc": "Giải cứu bộ SDS và API backend Express 5 / Mongoose 9 lỗi — rồi đóng gói Mốc dự án 2 cho đề tài của chính bạn",
+    "saoDoan": " Mongoose 9 và script kiểm toán Node.js, sau đó đóng gói trọn bộ SDS &amp; API backend Iteration 1 cho đúng đề tài bạn đã đăng ký ở Bài 0.7."
+   }
+  },
+  {
+   "hinh": "wdp301-d3-2-bao-mat-api-a1",
+   "khoa": "academy/WDP301",
+   "bai": "wdp301-d3-2-bao-mat-api",
+   "tep": "content/academy/wdp301/d03.mjs",
+   "en": {
+    "y": "Illustration of layered API security: a client holding a short-lived access key and a vault-protected refresh cookie passes sequentially through authentication, role check, and ownership verification gates that allow access to one's own record while blocking IDOR attempts on another user's record",
+    "muc": "4. Access token + Refresh token: session lifecycle and where to store them on the client",
+    "saoDoan": ", and/or (2) on the server, allow a brief grace period (e.g. 5–10 seconds after rotation) before treating a replayed rotated token as theft."
+   },
+   "vi": {
+    "y": "Minh hoạ bảo mật API nhiều lớp: trình duyệt mang chìa khoá access ngắn hạn và cookie refresh trong két sắt đi lần lượt qua ba cổng xác thực, kiểm vai trò và kiểm quyền sở hữu — cho phép mở hồ sơ của chính mình và chặn tay kẻ cố chạm vào hồ sơ người khác (IDOR)",
+    "muc": "4. Access Token + Refresh Token: vòng đời phiên đăng nhập và bài toán lưu ở cookie HttpOnly hay localStorage",
+    "saoDoan": "erver, cho một khoảng ân hạn (grace period) ngắn khoảng 5–10 giây sau khi xoay vòng trước khi coi việc gửi lại token cũ là hành vi đánh cắp."
+   }
+  },
+  {
+   "hinh": "wdp301-d3-3-tinh-nang-chung-a1",
+   "khoa": "academy/WDP301",
+   "bai": "wdp301-d3-3-tinh-nang-chung",
+   "tep": "content/academy/wdp301/d03.mjs",
+   "en": {
+    "y": "Illustration of three shared backend pipelines in a team MERN project: safe query filtering and pagination, three-layer image upload verification to cloud storage that deflects spoofed files, and non-blocking in-app bell notifications paired with an email adapter",
+    "muc": "1. Why every team project needs these four features — and why copy-pasting hurts your LOC",
+    "saoDoan": "eammate own high-quality, tested infrastructure while everyone else plugs in a three-line configuration and focuses on genuine domain logic."
+   },
+   "vi": {
+    "y": "Minh hoạ ba đường ống tiện ích dùng chung trong đồ án MERN nhóm: bộ lọc tìm kiếm và phân trang an toàn, chốt kiểm upload ảnh ba lớp đẩy lên kho đám mây đồng thời chặn tệp giả mạo, và nhánh chuông thông báo trong app song song với bộ chuyển đổi gửi email không chặn luồng chính",
+    "muc": "1. Vì sao đồ án nào cũng cần 4 tính năng này — và vì sao chép-dán làm hại điểm LOC của bạn",
+    "saoDoan": " tầng chất lượng cao có test bài bản, còn các bạn khác chỉ cần gắn 3 dòng cấu hình whitelist để dồn sức vào nghiệp vụ lõi của từng màn hình."
+   }
+  },
+  {
+   "hinh": "wdp301-d3-4-lab-a1",
+   "khoa": "academy/WDP301",
+   "bai": "wdp301-d3-4-lab",
+   "tep": "content/academy/wdp301/d03.mjs",
+   "en": {
+    "y": "Two-pillar Chapter 3 audit diagram showing API security guards and shared backend utilities passing through an automated verification gate into a sealed Project Milestone 3 package",
+    "muc": "Harden a leaky JWT API and shared backend utilities — then package Project Milestone 3 for your own topic",
+    "saoDoan": "rtBook API, repair every single flaw in Express 5, and then package Project Milestone 3 for the capstone topic you registered in Lesson 0.7."
+   },
+   "vi": {
+    "y": "Minh hoạ hai trụ cột kiểm toán Chương 3 gồm lớp khiên bảo mật API và cụm tiện ích dùng chung đi qua cổng kiểm toán tự động để đóng gói Mốc dự án 3 đạt chuẩn",
+    "muc": "Vá một API JWT rò rỉ cùng cụm tiện ích backend dùng chung — rồi đóng gói Mốc dự án 3 cho đề tài của bạn",
+    "saoDoan": " Nhóm G07, tự tay vá sạch mọi lỗ hổng bằng Express 5, rồi đóng gói trọn bộ Mốc dự án 3 cho chính đề tài xuyên suốt bạn đã đăng ký ở Bài 0.7."
+   }
+  },
+  {
+   "hinh": "wdp301-d4-2-cau-truc-frontend-a1",
+   "khoa": "academy/WDP301",
+   "bai": "wdp301-d4-2-cau-truc-frontend",
+   "tep": "content/academy/wdp301/d04.mjs",
+   "en": {
+    "y": "Illustration of a team React front-end architecture: shared theme tokens and four reusable UI building blocks feeding three browser layout shells, followed by a role-based route guard gate that redirects guests to login, blocks unauthorized roles, and opens authorized views",
+    "muc": "1. Why a 5-person React front end turns into a flea market after two weeks",
+    "saoDoan": "s and five confirmation dialogs is likely to be rated poorly on design quality, multiplies bugs, and is hard to defend when answering CQ4.1."
+   },
+   "vi": {
+    "y": "Minh hoạ kiến trúc front end React cho cả nhóm: bộ biến màu theme và bốn component dùng chung cấp cho ba khung vỏ Layout, đi qua cổng bảo vệ route theo vai trò để đẩy khách chưa đăng nhập về trang đăng nhập, chặn vai trò sai quyền và mở đúng màn hình cho vai trò hợp lệ",
+    "muc": "1. Vì sao front end nhóm 5 người hay biến thành \"chợ trời\" sau 2 tuần?",
+    "saoDoan": "ăm cái bảng và năm hộp thoại xác nhận rất dễ bị đánh giá thấp về chất lượng thiết kế, dễ phát sinh lỗi và khó thuyết phục khi trả lời CQ4.1."
+   }
+  },
+  {
+   "hinh": "wdp301-d4-3-state-goi-api-a1",
+   "khoa": "academy/WDP301",
+   "bai": "wdp301-d4-3-state-goi-api",
+   "tep": "content/academy/wdp301/d04.mjs",
+   "en": {
+    "y": "Illustration of a centralized front-end API client handling three concurrent requests when an access key expires by queuing them behind a single refresh cycle before retrying, paired with four UI state cards for loading, empty, error with retry, and populated success",
+    "muc": "1. Why calling raw fetch() inside every page breaks a 5-person project",
+    "saoDoan": "r React pages should never care about HTTP headers or refresh cookies — they just call appointmentApi.create(payload) and render the result."
+   },
+   "vi": {
+    "y": "Minh hoạ lớp API client tập trung ở front end xử lý ba yêu cầu chạy song song khi khoá truy cập hết hạn bằng cách xếp hàng chờ một lượt làm mới duy nhất rồi thử lại, đi kèm bốn thẻ trạng thái giao diện: đang tải, rỗng, lỗi có nút thử lại và thành công có dữ liệu",
+    "muc": "1. Vì sao rải fetch() trần khắp 11 màn hình sẽ phá hỏng đồ án nhóm 5 người",
+    "saoDoan": " trang React của bạn không cần biết chi tiết header HTTP hay cookie làm mới — trang chỉ gọi appointmentApi.create(payload) rồi vẽ giao diện."
+   }
+  },
+  {
+   "hinh": "wdp301-d4-4-lab-a1",
+   "khoa": "academy/WDP301",
+   "bai": "wdp301-d4-4-lab",
+   "tep": "content/academy/wdp301/d04.mjs",
+   "en": {
+    "y": "Two-pillar Chapter 4 frontend audit diagram showing modular UI routing architecture and the shared API client with single-flight refresh passing through an automated verification gate into a sealed Project Milestone 4 package",
+    "muc": "1. Real-world scenario: 48 hours before the Iteration 1–2 Front End integration review",
+    "saoDoan": "ing quickly in the search box overwrites fresh results with stale data, and submitting a court photo breaks Express with a JSON parse error."
+   },
+   "vi": {
+    "y": "Minh hoạ hai trụ cột kiểm toán Chương 4 gồm kiến trúc giao diện định tuyến theo vai trò và lớp API client có làm mới token một lần đi qua cổng kiểm toán tự động để đóng gói Mốc dự án 4 đạt chuẩn",
+    "muc": "1. Bối cảnh thực chiến: 48 giờ trước buổi review tích hợp Front End Iteration 1–2",
+    "saoDoan": "3 lệnh refresh tranh nhau, gõ tìm kiếm nhanh thì kết quả cũ chậm hơn đè mất kết quả mới, còn tải ảnh sân lên thì Express báo lỗi parse JSON."
+   }
+  },
+  {
+   "hinh": "wdp301-d5-2-tu-kiem-tich-hop-a1",
+   "khoa": "academy/WDP301",
+   "bai": "wdp301-d5-2-tu-kiem-tich-hop",
+   "tep": "content/academy/wdp301/d05.mjs",
+   "en": {
+    "y": "Illustration contrasting a three-tier testing pyramid (wide fast unit tests at the base, API integration tests in the middle, focused browser checks at the top) with daily small-branch integration into a green main branch instead of a chaotic late merge",
+    "muc": "1. Why \"I clicked it once on localhost\" fails every On-going Assessment (CQ7.3)",
+    "saoDoan": "are teams do the exact same thing — and they assemble parts every single day instead of dumping a pile of metal together on the final night."
+   },
+   "vi": {
+    "y": "Minh hoạ kết hợp kim tự tháp kiểm thử ba tầng (đáy rộng gồm các unit test nhanh, tầng giữa kiểm API và bảo mật, đỉnh nhỏ kiểm giao diện trình duyệt) cùng mạch tích hợp các nhánh nhỏ hằng ngày vào nhánh chính xanh mượt thay cho mớ rối gộp dồn cuối kỳ",
+    "muc": "1. Vì sao \"em bấm thử một lần trên localhost thấy chạy\" luôn gãy ở buổi On-going (CQ7.3)",
+    "saoDoan": " thử đầu-cuối trên giao diện). Đội phần mềm làm y hệt như vậy — và họ lắp ghép từng cụm nhỏ mỗi ngày thay vì đổ đống linh kiện vào đêm cuối."
+   }
+  },
+  {
+   "hinh": "wdp301-d5-3-client-react-native-a1",
+   "khoa": "academy/WDP301",
+   "bai": "wdp301-d5-3-client-react-native",
+   "tep": "content/academy/wdp301/d05.mjs",
+   "en": {
+    "y": "Illustration of a laptop web client and a smartphone mobile client sharing one central reusable logic module that connects to a single protected backend API server and database",
+    "muc": "1. When a WDP301 project should add React Native — and when NOT to overreach",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "Minh hoạ client web trên máy tính và client di động trên điện thoại cùng dùng chung một mô-đun logic lõi ở giữa rồi nối vào một máy chủ API và cơ sở dữ liệu được bảo vệ duy nhất",
+    "muc": "1. Khi nào đồ án WDP301 nên có app React Native — và khi nào KHÔNG nên ôm đồm",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "wdp301-d5-4-lab-a1",
+   "khoa": "academy/WDP301",
+   "bai": "wdp301-d5-4-lab",
+   "tep": "content/academy/wdp301/d05.mjs",
+   "en": {
+    "y": "Three-pillar Chapter 5 lab overview diagram connecting the concurrency-safe core feature gem, automated testing with traceability and Git integration, and the shared Web and React Native client package through an automated verification gate into Project Milestone 5",
+    "muc": "1. Real-world scenario: 48 hours before the Iteration 3 Core Feature & Testing review",
+    "saoDoan": "elf-close GitLab bugs before QA retests, and the React Native client breaks on Android Emulator and creates duplicate errors on flaky Wi-Fi."
+   },
+   "vi": {
+    "y": "Minh hoạ ba trụ cột Lab Chương 5 nối tính năng lõi viên ngọc an toàn tương tranh, bộ kiểm thử tự động kèm ma trận truy vết và tích hợp Git, cùng gói mã dùng chung cho Web và React Native đi qua cổng kiểm toán tự động để đóng gói Mốc dự án 5",
+    "muc": "1. Bối cảnh thực chiến: 48 giờ trước buổi review Tính năng lõi & Kiểm thử Iteration 3",
+    "saoDoan": "Lab trước khi người kiểm thử (QA) kiểm lại, còn bản React Native vừa chết cứng trên máy ảo Android vừa trả lỗi giả khi mạng Wi-Fi chập chờn."
+   }
+  },
+  {
+   "hinh": "wdp301-d6-2-git-flow-nhom-a1",
+   "khoa": "academy/WDP301",
+   "bai": "wdp301-d6-2-git-flow-nhom",
+   "tep": "content/academy/wdp301/d06.mjs",
+   "en": {
+    "y": "Visual comparison of three Git branching models: a multi-track five-lane GitFlow topology at top, a streamlined single main track with short feature loops and milestone stars for GitHub Flow in the middle, and a single trunk with short micro-branches for Trunk-Based Development at bottom",
+    "muc": "2. Choosing a branching model for a one-semester project: GitFlow vs GitHub Flow vs Trunk-Based",
+    "saoDoan": " for scheduled, explicitly versioned software releases — whereas continuously delivered web applications often benefit from a simpler model."
+   },
+   "vi": {
+    "y": "Minh hoạ so sánh ba mô hình nhánh Git: phía trên là sơ đồ năm làn song song phức tạp của GitFlow, ở giữa là mô hình gọn nhẹ một trục chính với các nhánh tính năng ngắn và mốc sao của GitHub Flow, phía dưới là trục chính duy nhất với các nhánh siêu ngắn của Trunk-Based Development",
+    "muc": "2. Chọn mô hình nhánh cho đồ án 1 học kỳ: GitFlow vs GitHub Flow vs Trunk-Based",
+    "saoDoan": "ng gói phát hành theo chu kỳ nhiều phiên bản song song — còn với các ứng dụng web giao liên tục, nhóm nên cân nhắc một mô hình đơn giản hơn."
+   }
+  },
+  {
+   "hinh": "wdp301-d6-2-git-flow-nhom-a2",
+   "khoa": "academy/WDP301",
+   "bai": "wdp301-d6-2-git-flow-nhom",
+   "tep": "content/academy/wdp301/d06.mjs",
+   "en": {
+    "y": "Side-by-side comparison of three Git integration histories: a diamond merge commit preserving parallel branches on the left, a single straight re-stamped commit chain from rebase in the center, and multiple commits compressed into one clean commit via squash merge on the right",
+    "muc": "4. Merge vs Rebase vs Squash: seeing all three commit histories side by side",
+    "saoDoan": "ting at a junction. How do we bring Dev A's work back into main? Git gives us three distinct ways, and each leaves a very different history:"
+   },
+   "vi": {
+    "y": "So sánh ba dạng lịch sử tích hợp Git đặt cạnh nhau: bên trái là nút thoi merge giữ nguyên hai nhánh song song, ở giữa là chuỗi thẳng một đường sau khi rebase đóng mã mới, bên phải là phễu nén nhiều commit nhỏ thành một commit gọn duy nhất sau squash merge",
+    "muc": "4. Merge vs Rebase vs Squash: nhìn tận mắt 3 kiểu lịch sử khác nhau thế nào",
+    "saoDoan": "ành hai ngả rẽ như hai đường ray tàu. Khi Dev A làm xong, có ba cách gộp vào main — và mỗi cách để lại một hình dáng lịch sử hoàn toàn khác:"
+   }
+  },
+  {
+   "hinh": "wdp301-d6-3-merge-request-review-a1",
+   "khoa": "academy/WDP301",
+   "bai": "wdp301-d6-3-merge-request-review",
+   "tep": "content/academy/wdp301/d06.mjs",
+   "en": {
+    "y": "Illustration of a Merge Request passing through two parallel quality gates before joining the protected main branch: an automated CI scanner checkpoint on top and a two-developer peer code review checkpoint below",
+    "muc": "1. The Merge Request lifecycle on GitLab: from issue branch to green merge",
+    "saoDoan": "ything prints, it must pass two gates in parallel: an automated spell-and-fact machine (the CI pipeline) and a human editor (your reviewer)."
+   },
+   "vi": {
+    "y": "Minh hoạ một Merge Request đi qua hai cổng kiểm soát song song trước khi nhập vào nhánh chính được bảo vệ: cổng quét tự động của pipeline CI ở phía trên và cổng hai lập trình viên cùng soi bản thiết kế code review ở phía dưới",
+    "muc": "1. Vòng đời một Merge Request trên GitLab: từ nhánh Issue đến nút Merge xanh",
+    "saoDoan": " một máy soát lỗi tự động (CI pipeline — đường ống tích hợp liên tục) và một biên tập viên bằng xương bằng thịt (Reviewer — người duyệt mã)."
+   }
+  },
+  {
+   "hinh": "wdp301-d6-3-merge-request-review-a2",
+   "khoa": "academy/WDP301",
+   "bai": "wdp301-d6-3-merge-request-review",
+   "tep": "content/academy/wdp301/d06.mjs",
+   "en": {
+    "y": "Side-by-side illustration contrasting constructive code review on the left, where two developers stand together inspecting the code board, against personal conflict on the right, where two people point fingers at each other while ignoring the code",
+    "muc": "3. Writing polite, specific review comments — and receiving feedback like a pro",
+    "saoDoan": "defense mode. Arguments spill into the group chat, people stop opening MRs altogether, and the team silently breaks down before Iteration 2."
+   },
+   "vi": {
+    "y": "Minh hoạ đối chiếu hai phong cách code review: bên trái hai lập trình viên đứng cùng một phía bàn cùng soi bảng mã nguồn trong bầu không khí hợp tác, còn bên phải hai người đối đầu chỉ tay vào nhau trong khi bảng mã bị bỏ mặc phía sau",
+    "muc": "3. Cách nhận xét lịch sự, cụ thể — và cách đón nhận góp ý như người đi làm",
+    "saoDoan": "Lập tức cái tôi nổi lên, bạn quay sang cãi nhau trong nhóm Zalo, và từ tuần sau chẳng ai muốn mở MR nữa — nhóm vỡ vụn ngay giữa Iteration 2."
+   }
+  },
+  {
+   "hinh": "wdp301-d6-4-sprint-va-nhom-a1",
+   "khoa": "academy/WDP301",
+   "bai": "wdp301-d6-4-sprint-va-nhom",
+   "tep": "content/academy/wdp301/d06.mjs",
+   "en": {
+    "y": "Illustration of the five-stage iteration rhythm: a quick stand-up huddle, a task board moving cards to done, a downward burndown slope chart, a live demo presentation, and a Start-Stop-Continue retrospective loop",
+    "muc": "1. The rhythm of an iteration & the 3-question stand-up (CQ3.1)",
+    "saoDoan": "n is called a Sprint; FLM WDP301 calls the same timebox an Iteration), it is the heartbeat that keeps a 4–6 person team from drifting apart."
+   },
+   "vi": {
+    "y": "Minh hoạ nhịp vận hành iteration gồm năm chặng khép kín: họp đứng nhanh, bảng task kéo thẻ sang hoàn thành, đường biểu đồ burndown đi xuống, buổi trình diễn sản phẩm trực tiếp và vòng lặp cải tiến Start-Stop-Continue",
+    "muc": "1. Nhịp vận hành một Iteration & Họp đứng 3 câu hỏi (CQ3.1)",
+    "saoDoan": "0 gọi một vòng lặp là Sprint, còn FLM WDP301 dùng từ tương ứng là Iteration), đây là nhịp tim giữ cho nhóm 4–6 người không mạnh ai nấy chạy."
+   }
+  },
+  {
+   "hinh": "wdp301-d6-4-sprint-va-nhom-a2",
+   "khoa": "academy/WDP301",
+   "bai": "wdp301-d6-4-sprint-va-nhom",
+   "tep": "content/academy/wdp301/d06.mjs",
+   "en": {
+    "y": "Illustration showing an unbalanced rowing boat with one empty seat on the left, and a team leader calmly reviewing transparent timeline evidence and a balance scale with a mentor on the right",
+    "muc": "6. Handling non-contributing teammates, fair contribution, individual LOC & the \"Git gaming\" angle",
+    "saoDoan": "turer (4–6 members), you cannot simply kick someone out on Zalo — and pretending the problem does not exist will sink the rest of the group."
+   },
+   "vi": {
+    "y": "Minh hoạ đối chiếu tình huống nhóm mất cân bằng đóng góp với một chỗ trống trên thuyền bên trái và cảnh trưởng nhóm bình tĩnh trình bày bằng chứng lịch sử công việc minh bạch với giảng viên hướng dẫn bên phải",
+    "muc": "6. Xử lý đồng đội không đóng góp, đóng góp công bằng, LOC cá nhân & góc \"gian lận Git\"",
+    "saoDoan": "ảng viên xếp, bạn không thể tự ý \"kick khỏi nhóm Zalo\" — nhưng im lặng chịu trận sẽ kéo tụt điểm và tinh thần của cả bốn thành viên còn lại."
+   }
+  },
+  {
+   "hinh": "wdp301-d6-5-lab-a1",
+   "khoa": "academy/WDP301",
+   "bai": "wdp301-d6-5-lab",
+   "tep": "content/academy/wdp301/d06.mjs",
+   "en": {
+    "y": "Three-pillar Chapter 6 lab overview diagram connecting team Git branching and recovery, Merge Request review with CI and branch protection, and Iteration burndown with fair contribution audit into Project Milestone 6",
+    "muc": "1. Real-world scenario: 48 hours before On-going Assessment 3 (45-minute team review)",
+    "saoDoan": "ested git reset --hard &amp;&amp; git push --force on shared main, and the board still counts unmerged In Review work as completed Velocity."
+   },
+   "vi": {
+    "y": "Minh họa ba trụ cột Lab Chương 6 nối luồng nhánh Git và cứu hộ, Merge Request kết hợp CI và bảo vệ nhánh, cùng biểu đồ Burndown và kiểm toán đóng góp Iteration hội tụ thành gói hồ sơ Mốc dự án 6",
+    "muc": "1. Bối cảnh thực chiến: 48 giờ trước buổi On-going Assessment 3 (chấm nhóm 45 phút)",
+    "saoDoan": "i chạy git reset --hard &amp;&amp; git push --force lên main chung, còn bảng tiến độ vẫn đếm cả phần đang In Review chưa merge vào Velocity."
+   }
+  },
+  {
+   "hinh": "wed201c-d0-4-bat-dau-tai-day-a1",
+   "khoa": "academy/WED201c",
+   "bai": "wed201c-d0-4-bat-dau-tai-day",
+   "tep": "content/academy/wed201c/d00.mjs",
+   "en": {
+    "y": "Three cutaway views of a house representing HTML structure, CSS visual styling, and JavaScript interactivity",
+    "muc": "What web design really is — and the three languages behind every web page",
+    "saoDoan": " Every web page you have ever opened — from a simple personal profile to a banking portal — rests on the same three layers working together:"
+   },
+   "vi": {
+    "y": "Ba mặt cắt ngôi nhà minh hoạ cấu trúc HTML, trang trí CSS và tương tác JavaScript",
+    "muc": "Thiết kế web là gì — và 3 ngôn ngữ làm nên mọi trang web",
+    "saoDoan": "c. Mọi trang web bạn từng mở — từ một trang giới thiệu cá nhân tới cổng dịch vụ ngân hàng — đều đứng trên đúng 3 lớp này làm việc cùng nhau:"
+   }
+  },
+  {
+   "hinh": "wed201c-d1-5-web-chay-the-nao-a1",
+   "khoa": "academy/WED201c",
+   "bai": "wed201c-d1-5-web-chay-the-nao",
+   "tep": "content/academy/wed201c/d01.mjs",
+   "en": {
+    "y": "Flat vector diagram showing a browser on a laptop looking up an address via a directory icon, requesting a document from a server rack, and transforming the returned markup into a branching tree and rendered webpage layout",
+    "muc": "From typing a URL to seeing a webpage: how the web, HTTP, browsers and HTML actually work",
+    "saoDoan": "with University of Michigan's MOOC 1 – Module 1. After this lesson, Lesson 1.6 will zoom into the DOM tree and semantic tags in full detail."
+   },
+   "vi": {
+    "y": "Minh hoạ phẳng mô tả trình duyệt trên laptop tra cứu địa chỉ qua biểu tượng danh bạ DNS, gửi yêu cầu tới máy chủ, nhận tài liệu HTML rồi dựng thành cây DOM và trang web hoàn chỉnh",
+    "muc": "Từ lúc gõ URL tới khi trang web hiện ra: web, HTTP, trình duyệt và lịch sử HTML vận hành thế nào",
+    "saoDoan": "ụ kiểm chứng thật và xoáy thẳng vào các bẫy hay gặp trong đề thi. Học xong bài này, Bài 1.6 sẽ mổ xẻ sâu cây DOM và các thẻ ngữ nghĩa HTML5."
+   }
+  },
+  {
+   "hinh": "sec-3-5-lab-a1",
+   "khoa": "courses/web-security",
+   "bai": "sec-3-5-lab",
+   "tep": "content/courses/web-security/s03-broken-access-control.mjs",
+   "en": {
+    "y": "Illustration of a four-layer Broken Access Control defence pipeline: token and role-version verification, deny-by-default RBAC permission turnstile, allowlist DTO input and output filter, and record-level ownership plus automated matrix verification.",
+    "muc": "Scenario & sprint ticket: hardening LabFlow Portal API before multi-campus rollout",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "Minh hoạ dây chuyền phòng thủ Phân quyền hỏng bốn lớp: chốt xác thực và kiểm tra phiên bản quyền, cửa xoay RBAC mặc định từ chối, bộ lọc danh sách trắng DTO chiều vào và chiều ra, cùng cổng kiểm quyền từng bản ghi và lưới kiểm thử ma trận tự động.",
+    "muc": "Bối cảnh & phiếu việc thật: tăng cứng LabFlow Portal API trước ngày mở rộng nhiều cơ sở",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-4-1-mat-khau-a1",
+   "khoa": "courses/web-security",
+   "bai": "sec-4-1-mat-khau",
+   "tep": "content/courses/web-security/s04-authentication-and-sessions.mjs",
+   "en": {
+    "y": "Three-tier comparison of a leaked password database: unsalted hashes crack together instantly, fast salted hashes still fall to parallel GPU hardware, while unique per-user salts combined with memory-hard Argon2id or scrypt block offline cracking behind heavy RAM and compute walls.",
+    "muc": "Encoding, encryption, and hashing: why you never want to decrypt a password",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "So sánh ba cấp độ bảo vệ khi cơ sở dữ liệu mật khẩu bị rò rỉ: băm không salt bị phá đồng loạt ngay lập tức, băm nhanh có salt vẫn gục trước giàn GPU chạy song song, còn salt riêng kết hợp Argon2id hoặc scrypt ngốn RAM chặn đứng việc dò mật khẩu ngoại tuyến.",
+    "muc": "Mã hoá ký tự, mã hoá hai chiều và băm một chiều: vì sao không bao giờ được phép \"giải mã\" mật khẩu",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-4-1-mat-khau-a2",
+   "khoa": "courses/web-security",
+   "bai": "sec-4-1-mat-khau",
+   "tep": "content/courses/web-security/s04-authentication-and-sessions.mjs",
+   "en": {
+    "y": "Secure login verification pipeline showing maximum length gating, equal-time real and dummy hash verification to stop timing leaks, constant-time comparison, and transparent lazy rehashing to a stronger cost level.",
+    "muc": "Building a production-grade password service: constant-time compare, dummy hash, lazy rehash, and pepper",
+    "saoDoan": "the v1$ prefix to select PEPPERS.v1; once login succeeds, needsRehash sees version !== 'v2' and silently upgrades the row to v2$$scrypt$...."
+   },
+   "vi": {
+    "y": "Luồng xác thực đăng nhập an toàn gồm cổng chặn mật khẩu quá dài, hai nhánh kiểm tra cân bằng thời gian giữa tài khoản thật và hash giả để chống rò rỉ độ trễ, bộ so sánh hằng thời gian, và cơ chế tự động nâng cấp chuỗi băm cũ sang chuẩn mạnh hơn.",
+    "muc": "Xây dịch vụ mật khẩu chuẩn thực chiến: so sánh hằng thời gian, dummy hash, tự nâng cấp chi phí và pepper",
+    "saoDoan": "$ để xác thực bằng PEPPERS.v1; sau khi khớp đúng, needsRehash thấy phiên bản khác v2 sẽ âm thầm băm lại thành v2$$scrypt$... rồi lưu vào DB."
+   }
+  },
+  {
+   "hinh": "sec-4-2-phien-a1",
+   "khoa": "courses/web-security",
+   "bai": "sec-4-2-phien",
+   "tep": "content/courses/web-security/s04-authentication-and-sessions.mjs",
+   "en": {
+    "y": "Four-layer protection around a session cookie traveling from browser to server: blocking JavaScript reads, enforcing an encrypted HTTPS tunnel against Wi-Fi sniffing, filtering cross-site requests at the browser bridge, and enforcing server-side expiration and shredding.",
+    "muc": "Why HTTP needs sessions — and why a cookie is a claim ticket, not a name tag",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "Bốn lớp bảo vệ quanh cookie phiên trên đường từ trình duyệt tới server: chặn JavaScript đọc trộm, ép đi trong đường hầm HTTPS chống nghe lén Wi-Fi, lọc request liên trang ngay tại trình duyệt, và kiểm soát hết hạn cùng huỷ phiên trên server.",
+    "muc": "Vì sao HTTP cần phiên đăng nhập — và vì sao Cookie là \"vé giữ xe\" chứ không phải thẻ tên",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-4-2-phien-a2",
+   "khoa": "courses/web-security",
+   "bai": "sec-4-2-phien",
+   "tep": "content/courses/web-security/s04-authentication-and-sessions.mjs",
+   "en": {
+    "y": "Comparison between fake client-only logout, where a stolen copied cookie still opens the server vault, and real server-side logout plus multi-device revocation, where deleting the server record immediately blocks every replayed copy.",
+    "muc": "Production session lifecycle: 256-bit IDs, hashed storage, rotation, dual timeouts, and real logout",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "So sánh đăng xuất giả chỉ xoá cookie ở trình duyệt khiến bản sao cookie trộm được vẫn vào được server, với đăng xuất thật và thu hồi đa thiết bị bằng cách xoá bản ghi trên server khiến mọi bản sao bị chặn đứng ngay lập tức.",
+    "muc": "Vòng đời phiên chuẩn production: Session ID 256-bit, lưu băm SHA-256, xoay ID, hai mốc hết hạn và đăng xuất thật",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-4-3-jwt-a1",
+   "khoa": "courses/web-security",
+   "bai": "sec-4-3-jwt",
+   "tep": "content/courses/web-security/s04-authentication-and-sessions.mjs",
+   "en": {
+    "y": "Three-row visual breakdown of JWT traps: anyone can read the translucent Base64URL payload without a key, stripping the signature fools a verifier that trusts alg none, and misusing a public RSA key as an HMAC secret lets an attacker forge valid-looking tokens unless the server pins the algorithm.",
+    "muc": "See it with your own eyes: dissecting a JWT and exploiting alg: none, RS256 → HS256 confusion, and a weak secret",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "Minh hoạ ba cái bẫy cốt lõi của JWT: ai cũng đọc xuyên qua phần payload Base64URL mà không cần khoá, xoá sạch con dấu chữ ký đánh lừa bộ xác thực tin vào alg none, và dùng nhầm khoá công khai RSA làm bí mật đối xứng cho phép kẻ xấu tự ký vé giả nếu server không ghim cứng thuật toán.",
+    "muc": "Thấy tận mắt trên máy bạn: giải phẫu JWT và khai thác alg: none, nhầm lẫn thuật toán RS256 → HS256, cùng secret yếu",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-4-3-jwt-a2",
+   "khoa": "courses/web-security",
+   "bai": "sec-4-3-jwt",
+   "tep": "content/courses/web-security/s04-authentication-and-sessions.mjs",
+   "en": {
+    "y": "Safe JWT storage and revocation architecture: keeping long-lived refresh tokens out of script-accessible storage inside a sealed HttpOnly cookie while holding short-lived access tokens in memory, backed by server-side version checks, a short-TTL denylist, and refresh token rotation with reuse detection.",
+    "muc": "Where to store JWTs: localStorage, sessionStorage, RAM, or HttpOnly cookies — and when NOT to use JWT at all",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "Kiến trúc lưu trữ và thu hồi JWT an toàn: đưa refresh token ra khỏi vùng JavaScript đọc được vào cookie HttpOnly khoá kín còn access token ngắn hạn giữ trong bộ nhớ tạm, kết hợp cổng kiểm tra số phiên bản trên server, danh sách chặn ngắn hạn và xoay vòng refresh token phát hiện dùng lại.",
+    "muc": "Lưu JWT ở đâu: localStorage, sessionStorage, RAM hay HttpOnly cookie — và khi nào KHÔNG nên dùng JWT",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-4-4-brute-force-a1",
+   "khoa": "courses/web-security",
+   "bai": "sec-4-4-brute-force",
+   "tep": "content/courses/web-security/s04-authentication-and-sessions.mjs",
+   "en": {
+    "y": "Visual comparison of online login attacks versus layered defense: brute force tries many keys on one door, password spraying tests one common key across many doors, and credential stuffing feeds leaked keys from another breach into bots, while a multi-dimensional rate limiter and progressive timer gate stop attacks without blocking legitimate users.",
+    "muc": "Brute force, password spraying, and credential stuffing: three completely different attacks on the same front door",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "So sánh trực quan ba kiểu tấn công đăng nhập trực tuyến và hàng rào phòng thủ: brute force thử cả chùm chìa lên một cửa, password spraying thử đúng một chìa phổ thông qua nhiều cửa, còn credential stuffing lấy chìa rò rỉ từ nơi khác nạp cho bot, trong khi cổng giới hạn tốc độ đa chiều và đồng hồ khoá mềm chặn kẻ xấu mà vẫn mở cho người dùng thật.",
+    "muc": "Brute force, password spraying và credential stuffing: ba kiểu tấn công khác hẳn nhau trên cùng một cánh cửa",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-4-4-brute-force-a2",
+   "khoa": "courses/web-security",
+   "bai": "sec-4-4-brute-force",
+   "tep": "content/courses/web-security/s04-authentication-and-sessions.mjs",
+   "en": {
+    "y": "Why Passkeys resist phishing while one-time codes can be relayed: a phishing proxy can forward a user's six-digit code to the real site in real time, whereas a Passkey cryptographically binds its signature to the real site's domain origin and automatically rejects a lookalike fake site.",
+    "muc": "Multi-Factor Authentication (MFA): making a stolen password useless with TOTP and Passkeys",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "Vì sao Passkey chống được lừa đảo giả mạo còn mã một lần vẫn có thể bị chuyển tiếp: trang giả mạo có thể chuyển ngay mã 6 chữ số của nạn nhân sang trang thật theo thời gian thực, trong khi Passkey gắn chặt chữ ký mật mã với tên miền thật nên tự động từ chối trang nhái.",
+    "muc": "Xác thực đa yếu tố (MFA): biến mật khẩu bị lộ thành vô dụng với TOTP và Passkey",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-4-5-lab-a1",
+   "khoa": "courses/web-security",
+   "bai": "sec-4-5-lab",
+   "tep": "content/courses/web-security/s04-authentication-and-sessions.mjs",
+   "en": {
+    "y": "Illustration of a four-pillar Authentication and Sessions fortress: salted memory-hard password vault, hardened HttpOnly/Secure/SameSite cookie envelope with timeouts, RS256-pinned JWT and refresh-token rotation wheel with reuse shredding, and multi-dimensional rate limiter paired with TOTP/Passkey MFA.",
+    "muc": "Scenario & sprint ticket: hardening LabFlow Auth API before public launch",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "Minh hoạ pháo đài Xác thực và Phiên đăng nhập bốn trụ cột: két băm mật khẩu ngốn RAM kèm salt ngẫu nhiên, phong bì cookie gắn đầy đủ lá chắn và đồng hồ hết hạn, vòng xoay JWT ghim thuật toán RS256 cùng cơ chế huỷ gia đình refresh token khi bị dùng lại, và cổng giới hạn tốc độ đa chiều kết hợp khiên MFA/Passkey.",
+    "muc": "Bối cảnh & phiếu việc thật: gia cố LabFlow Auth API trước ngày mở cửa cho sinh viên",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-5-1-csrf-a1",
+   "khoa": "courses/web-security",
+   "bai": "sec-5-1-csrf",
+   "tep": "content/courses/web-security/s05-csrf-cors-and-clickjacking.mjs",
+   "en": {
+    "y": "How CSRF works: a malicious webpage submits a hidden order toward the target server, the user's browser automatically stamps the genuine session cookie onto that request, and the server obeys because the cookie is valid.",
+    "muc": "What is CSRF — and why your browser accidentally helps the attacker",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "Cơ chế tấn công CSRF: trang web độc âm thầm gửi một đơn lệnh ẩn về server đích, trình duyệt của người dùng tự động dán con dấu cookie phiên thật lên request đó, và server tin tưởng thực thi vì thấy cookie hợp lệ.",
+    "muc": "CSRF là gì — và vì sao chính trình duyệt của bạn lại \"tiếp tay\" cho kẻ xấu",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-5-1-csrf-a2",
+   "khoa": "courses/web-security",
+   "bai": "sec-5-1-csrf",
+   "tep": "content/courses/web-security/s05-csrf-cors-and-clickjacking.mjs",
+   "en": {
+    "y": "Comparison between relying on SameSite=Lax alone, where sibling-subdomain requests and state-changing top-level GET links still slip through, versus defense in depth combining SameSite=Lax, Fetch Metadata plus Origin checks, and per-session CSRF tokens.",
+    "muc": "Why SameSite=Lax changed the game — and the five blind spots it still leaves open",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "So sánh giữa việc chỉ trông cậy vào SameSite=Lax khiến request từ subdomain cùng site và link GET đổi trạng thái vẫn lọt qua, với phòng thủ đa lớp kết hợp SameSite=Lax, kiểm tra Fetch Metadata cùng Origin và token CSRF gắn theo phiên.",
+    "muc": "Vì sao SameSite=Lax đổi cuộc chơi — và 5 điểm mù nó vẫn để hở",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-5-2-cors-a1",
+   "khoa": "courses/web-security",
+   "bai": "sec-5-2-cors",
+   "tep": "content/courses/web-security/s05-csrf-cors-and-clickjacking.mjs",
+   "en": {
+    "y": "How arbitrary Origin reflection breaks Same-Origin Policy: the vulnerable server mirrors the malicious page's Origin onto Access-Control-Allow-Origin together with Access-Control-Allow-Credentials, causing the user's browser to unlock the private response for the attacker's JavaScript.",
+    "muc": "Origin * with credentials, arbitrary Origin reflection, and Origin: null — live exploit on LabFlow",
+    "saoDoan": "tantly, the red console error vanishes, the project demo works, and the developer unknowingly ships a total breakdown of Same-Origin Policy."
+   },
+   "vi": {
+    "y": "Cơ chế lỗ hổng phản chiếu Origin tuỳ ý phá vỡ Same-Origin Policy: server bản lỗi chép nguyên Origin của trang độc vào Access-Control-Allow-Origin kèm Access-Control-Allow-Credentials, khiến trình duyệt mở khoá và trao dữ liệu riêng tư cho JavaScript của kẻ tấn công.",
+    "muc": "Origin * kèm credentials, phản chiếu Origin tuỳ ý và Origin: null — thấy tận mắt trên LabFlow",
+    "saoDoan": " tức, bài demo đồ án chạy mượt, nhưng đồng thời backend vừa tự tay phá sập hoàn toàn tấm kính Same-Origin Policy trước cả thế giới internet!"
+   }
+  },
+  {
+   "hinh": "sec-5-2-cors-a2",
+   "khoa": "courses/web-security",
+   "bai": "sec-5-2-cors",
+   "tep": "content/courses/web-security/s05-csrf-cors-and-clickjacking.mjs",
+   "en": {
+    "y": "Comparison between misconfigured CORS (wildcard with credentials collision, loose pattern checks letting lookalike origins through, and trusted null sandbox origins) versus hardened production CORS (strict exact-match allowlist, OPTIONS preflight verification, and Vary: Origin cache isolation).",
+    "muc": "Production-grade CORS: exact allowlist, Vary: Origin, and strict preflight handling",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "So sánh giữa cấu hình CORS sai (dấu sao xung đột với credentials, kiểm tra mẫu lỏng để tên miền giả mạo lọt qua, tin Origin null từ sandbox) với cấu hình CORS chuẩn production (danh sách trắng khớp chính xác từng ký tự, kiểm soát Preflight OPTIONS và tách cache bằng Vary: Origin).",
+    "muc": "Cấu hình CORS chuẩn production: danh sách trắng chính xác, Vary: Origin và kiểm soát Preflight",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-5-3-clickjacking-a1",
+   "khoa": "courses/web-security",
+   "bai": "sec-5-3-clickjacking",
+   "tep": "content/courses/web-security/s05-csrf-cors-and-clickjacking.mjs",
+   "en": {
+    "y": "How clickjacking works: a nearly transparent iframe holding a sensitive red delete button floats directly over a visible green decoy prize button, hijacking the user's click onto the hidden layer.",
+    "muc": "1. What is Clickjacking — and why CSRF tokens do not stop it",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "Cơ chế tấn công Clickjacking: một khung iframe gần như trong suốt chứa nút xoá màu đỏ nhạy cảm được chồng khít ngay phía trên nút nhận thưởng màu xanh, khiến cú bấm chuột của người dùng rơi vào nút ẩn bên trên.",
+    "muc": "1. Clickjacking là gì — và vì sao token CSRF không chặn được nó",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-5-3-clickjacking-a2",
+   "khoa": "courses/web-security",
+   "bai": "sec-5-3-clickjacking",
+   "tep": "content/courses/web-security/s05-csrf-cors-and-clickjacking.mjs",
+   "en": {
+    "y": "Comparison between fragile JavaScript frame-busting bypassed by an iframe sandbox attribute and nested frames versus defense in depth using CSP frame-ancestors across the full ancestor chain, X-Frame-Options fallback, and SameSite cookies.",
+    "muc": "3. The real browser shields: X-Frame-Options vs. CSP frame-ancestors",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "So sánh giữa đoạn mã JavaScript chống nhúng khung dễ bị vô hiệu hoá bởi thuộc tính sandbox và nhúng khung lồng nhau, với phòng thủ đa lớp dùng CSP frame-ancestors kiểm tra toàn bộ chuỗi khung cha, X-Frame-Options dự phòng và cookie SameSite.",
+    "muc": "3. Lá chắn thật ở tầng trình duyệt: X-Frame-Options và CSP frame-ancestors",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-5-4-header-a1",
+   "khoa": "courses/web-security",
+   "bai": "sec-5-4-header",
+   "tep": "content/courses/web-security/s05-csrf-cors-and-clickjacking.mjs",
+   "en": {
+    "y": "Comparison of an SSL stripping attack on public Wi-Fi without HSTS versus HSTS browser protection, where the browser upgrades HTTP to an encrypted HTTPS tunnel before any packet leaves the device.",
+    "muc": "3. Deep dive into the three core pillars: HSTS, X-Content-Type-Options: nosniff, and Referrer-Policy",
+    "saoDoan": "e browser removes the \"Advanced -&gt; Proceed anyway\" bypass button completely — users cannot accidentally click past a certificate warning."
+   },
+   "vi": {
+    "y": "So sánh tấn công SSL stripping trên Wi-Fi công cộng khi chưa có HSTS với cơ chế bảo vệ HSTS: trình duyệt tự nâng cấp yêu cầu lên đường hầm HTTPS mã hoá ngay trước khi gói tin rời khỏi máy tính.",
+    "muc": "3. Mổ xẻ 3 trụ cột trong đề cương: HSTS, X-Content-Type-Options: nosniff và Referrer-Policy",
+    "saoDoan": "ình duyệt sẽ xoá hẳn nút \"Nâng cao -&gt; Vẫn tiếp tục truy cập\" — người dùng không thể lỡ tay bấm liều vượt qua cảnh báo chứng chỉ được nữa."
+   }
+  },
+  {
+   "hinh": "sec-5-4-header-a2",
+   "khoa": "courses/web-security",
+   "bai": "sec-5-4-header",
+   "tep": "content/courses/web-security/s05-csrf-cors-and-clickjacking.mjs",
+   "en": {
+    "y": "Layered HTTP security headers traveling from reverse proxy and application server to the browser, where each response header activates a built-in browser defense mechanism.",
+    "muc": "4. The complete production Security Headers checklist (and deprecated headers to avoid)",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "Các lớp HTTP response header bảo mật đi từ reverse proxy và máy chủ ứng dụng tới trình duyệt, nơi mỗi header kích hoạt một cơ chế phòng vệ tích hợp sẵn của trình duyệt.",
+    "muc": "4. Hoàn thiện Checklist header bảo mật chuẩn production (và những header ĐÃ LỖI THỜI cần tránh)",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-5-5-lab-a1",
+   "khoa": "courses/web-security",
+   "bai": "sec-5-5-lab",
+   "tep": "content/courses/web-security/s05-csrf-cors-and-clickjacking.mjs",
+   "en": {
+    "y": "Illustration of the four-pillar Chapter 5 Browser Shield fortress: multi-layer CSRF token checkpoint, exact-match CORS origin gate blocking reflections and null origins, route-aware clickjacking shutter blocking invisible overlays while opening a narrow trusted partner slot, and an armored HTTP security headers canopy.",
+    "muc": "Context & real-world ticket: hardening LabFlow Browser Shield API before student launch",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "Minh hoạ pháo đài phòng thủ tầng trình duyệt bốn trụ cột của Chương 5: trạm kiểm soát token CSRF đa lớp chặn form giả, cổng danh sách trắng CORS chính xác chặn phản chiếu Origin và Origin null, cửa chớp chống Clickjacking phân tách theo route mở khe nhỏ duy nhất cho đối tác tin cậy, và mái vòm header bảo mật chặn hạ cấp giao thức, đoán MIME và rò rỉ Referer.",
+    "muc": "Bối cảnh & phiếu việc thật: tăng cứng LabFlow Browser Shield API trước ngày mở cửa cho sinh viên",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-6-1-ssrf-a1",
+   "khoa": "courses/web-security",
+   "bai": "sec-6-1-ssrf",
+   "tep": "content/courses/web-security/s06-server-side-request-forgery-and-file-upl.mjs",
+   "en": {
+    "y": "How SSRF bypasses network firewalls: the attacker outside the perimeter cannot reach the cloud metadata vault or internal database directly, so they send a crafted URL to the web server inside the firewall, which fetches the internal secrets and returns them to the attacker.",
+    "muc": "1. What is SSRF — from zero with an everyday picture",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "Cơ chế SSRF vượt qua tường lửa mạng: kẻ tấn công bên ngoài không thể chạm trực tiếp vào kho Cloud Metadata hay cơ sở dữ liệu nội bộ, nên gửi URL giăng bẫy tới web server nằm bên trong tường lửa để server đi lấy bí mật nội bộ hộ rồi trả ra ngoài.",
+    "muc": "1. SSRF là gì — học từ con số 0 qua hình ảnh đời thường",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-6-1-ssrf-a2",
+   "khoa": "courses/web-security",
+   "bai": "sec-6-1-ssrf",
+   "tep": "content/courses/web-security/s06-server-side-request-forgery-and-file-upl.mjs",
+   "en": {
+    "y": "Comparison between fragile SSRF denylists (bypassed by IP encodings, HTTP redirects, and DNS rebinding) versus defense-in-depth SSRF protection (strict allowlist, DNS resolution with IP pinning, blocked redirects, IMDSv2 session tokens, and egress firewall isolation).",
+    "muc": "4. Production-grade SSRF defense: Allowlist, IP pinning, and 5 layers of protection",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "So sánh giữa phòng thủ SSRF bằng danh sách đen mong manh (bị vượt qua bởi IP biến thể, chuyển hướng HTTP 302 và DNS rebinding) với phòng thủ nhiều lớp chuẩn production (danh sách trắng nghiêm ngặt, phân giải DNS kèm ghim IP, chặn redirect, bắt buộc IMDSv2 và tường lửa chiều đi egress).",
+    "muc": "4. Phòng thủ SSRF chuẩn production: Danh sách trắng, ghim IP và 5 lớp bảo vệ",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-6-2-upload-a1",
+   "khoa": "courses/web-security",
+   "bai": "sec-6-2-upload",
+   "tep": "content/courses/web-security/s06-server-side-request-forgery-and-file-upl.mjs",
+   "en": {
+    "y": "Comparison between unsafe upload checks that only inspect the outer filename or MIME header versus a secure X-ray magic-byte validator and image re-encoder storing verified files in an isolated cloud vault.",
+    "muc": "1. Why file upload is a goldmine for attackers — from zero with an everyday picture",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "So sánh giữa cách kiểm tra tải file lỏng lẻo chỉ nhìn tên vỏ hay header MIME bên ngoài với máy quét X-quang kiểm tra magic bytes thật, tái mã hoá ảnh và lưu tệp đã xác thực vào kho lưu trữ đám mây cô lập.",
+    "muc": "1. Vì sao tính năng tải file lên là mỏ vàng của kẻ tấn công — học từ số 0 qua hình ảnh đời thường",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-6-2-upload-a2",
+   "khoa": "courses/web-security",
+   "bai": "sec-6-2-upload",
+   "tep": "content/courses/web-security/s06-server-side-request-forgery-and-file-upl.mjs",
+   "en": {
+    "y": "Production-grade Presigned URL upload architecture: backend issues a signed time-limited upload ticket, client uploads directly to isolated R2/S3 object storage under size limits, backend verifies ownership and downgrades active types, and files are served from a separate sandboxed island domain.",
+    "muc": "5. Storing on Cloudflare R2 / AWS S3 and never executing uploaded files",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "Kiến trúc tải file chuẩn production bằng Presigned URL: backend cấp vé tải lên có chữ ký và giới hạn thời gian, client tải thẳng lên kho lưu trữ đối tượng R2/S3 cô lập có kiểm soát kích thước, backend xác minh quyền sở hữu và hạ cấp nội dung chủ động, rồi phân phát tệp tải về từ một tên miền cát cô lập hoàn toàn tách biệt với ứng dụng chính.",
+    "muc": "5. Lưu trên Cloudflare R2 / AWS S3 và quy tắc tuyệt đối không chạy file tải lên",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-6-3-xml-deser-a1",
+   "khoa": "courses/web-security",
+   "bai": "sec-6-3-xml-deser",
+   "tep": "content/courses/web-security/s06-server-side-request-forgery-and-file-upl.mjs",
+   "en": {
+    "y": "How XXE turns an XML parser into a local file reader and SSRF proxy: a crafted external entity instruction hidden inside an uploaded XML document tricks the parser into reading private server files and fetching internal cloud metadata, returning both in the parsed output.",
+    "muc": "2. XXE (XML External Entity) & XML Bomb — when an XML file reads your disk and triggers SSRF",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "Cơ chế XXE biến bộ phân tích XML thành công cụ đọc tệp nội bộ và gọi SSRF: chỉ thị thực thể ngoài giấu trong tài liệu XML đánh lừa trình phân tích đọc tệp bí mật trên ổ cứng máy chủ và gọi vào kho metadata nội bộ, rồi trả cả hai ra trong kết quả phân tích.",
+    "muc": "2. XXE (XML External Entity) & XML Bomb — khi tệp XML tự đi đọc ổ cứng và gọi SSRF",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-6-3-xml-deser-a2",
+   "khoa": "courses/web-security",
+   "bai": "sec-6-3-xml-deser",
+   "tep": "content/courses/web-security/s06-server-side-request-forgery-and-file-upl.mjs",
+   "en": {
+    "y": "How JavaScript Prototype Pollution poisons every object in memory versus safe merging: on the left, an unguarded deep merge lets a malicious key climb upward and mutate the shared Object.prototype blueprint so every separate user object inherits a privileged flag; on the right, blocking dangerous keys and using null-prototype objects keeps the shared blueprint spotless.",
+    "muc": "4. Prototype Pollution — the JavaScript & Node.js nightmare",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "Cơ chế Prototype Pollution trong JavaScript so với gộp đối tượng an toàn: bên trái, hàm gộp sâu thiếu chốt chặn để khoá độc leo ngược lên sửa bản mẫu chung Object.prototype khiến mọi đối tượng người dùng tách biệt đều tự động kế thừa cờ quyền quản trị; bên phải, chốt chặn khoá nguy hiểm và đối tượng nguyên mẫu null giữ bản mẫu chung hoàn toàn sạch sẽ.",
+    "muc": "4. Prototype Pollution (Ô nhiễm nguyên mẫu) — cơn ác mộng đặc trưng của JavaScript & Node.js",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-6-4-redos-a1",
+   "khoa": "courses/web-security",
+   "bai": "sec-6-4-redos",
+   "tep": "content/courses/web-security/s06-server-side-request-forgery-and-file-upl.mjs",
+   "en": {
+    "y": "Comparison of ReDoS catastrophic backtracking blocking a single-threaded Event Loop versus linear-time validation: on the left, one tiny malicious payload traps the single worker in an exponentially branching maze and freezes every waiting user behind it; on the right, a length cap and linear pattern reject the bad input instantly so legitimate traffic keeps moving.",
+    "muc": "2. ReDoS (Regular Expression Denial of Service) — the backtracking maze that freezes the Event Loop",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "So sánh ReDoS quay lui bùng nổ làm đóng băng Event Loop đơn luồng với kiểm tra tuyến tính an toàn: bên trái, một gói tin độc nhỏ xíu nhốt nhân viên xử lý duy nhất vào mê cung rẽ nhánh theo cấp số nhân khiến toàn bộ hàng chờ người dùng phía sau bị đóng băng; bên phải, giới hạn độ dài và mẫu tuyến tính từ chối chuỗi độc ngay lập tức để dòng người dùng hợp lệ tiếp tục lưu thông.",
+    "muc": "2. ReDoS (Regular Expression Denial of Service) — mê cung quay lui đóng băng Event Loop",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-6-4-redos-a2",
+   "khoa": "courses/web-security",
+   "bai": "sec-6-4-redos",
+   "tep": "content/courses/web-security/s06-server-side-request-forgery-and-file-upl.mjs",
+   "en": {
+    "y": "Decompression bomb and oversized payload exhaustion versus layered size enforcement: on the left, a tiny compressed request expands unchecked inside RAM and crashes the server; on the right, layered checkpoints (proxy limit, streaming byte counter, decompression cap, and JSON depth guard) abort expansion early and keep server memory stable.",
+    "muc": "3. Giant payloads, deeply nested JSON, and Decompression Bombs",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "Bom giải nén và payload khổng lồ làm nổ bộ nhớ so với phòng thủ giới hạn kích thước đa tầng: bên trái, một gói nén nhỏ xíu đi qua cửa không chốt chặn rồi bung phồng khổng lồ làm vỡ thanh RAM máy chủ; bên phải, bốn chốt kiểm liên tiếp (cổng proxy, bộ đếm byte luồng, van chặn giải nén và thước đo độ sâu) ngắt kết nối sớm để RAM máy chủ luôn xanh ổn định.",
+    "muc": "3. Payload khổng lồ, JSON lồng sâu và Bom giải nén (Decompression Bomb)",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-6-5-lab-a1",
+   "khoa": "courses/web-security",
+   "bai": "sec-6-5-lab",
+   "tep": "content/courses/web-security/s06-server-side-request-forgery-and-file-upl.mjs",
+   "en": {
+    "y": "Illustration of the four-pillar Chapter 6 Server-Side Ingestion Gateway: an outbound SSRF allowlist and IP-pinning gate blocking boomerang arrows toward internal metadata, an X-ray file-upload scanner checking real binary signatures before isolated object storage, a safe parser blocking external entities and prototype blueprint tampering, and a resource pressure valve stopping backtracking mazes and decompression bombs.",
+    "muc": "Context & real work ticket: hardening the LabFlow Import & Media Gateway before launch",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "Minh hoạ cổng phòng thủ nhập liệu phía máy chủ bốn trụ cột của Chương 6: cổng danh sách trắng và ghim IP chống SSRF chặn mũi tên quay ngược vào kho metadata nội bộ, máy soi X-quang kiểm tra chữ ký nhị phân thật trước khi đưa tệp vào kho lưu trữ tách biệt, bộ phân tích an toàn chặn thực thể ngoài và bảo vệ bản thiết kế gốc nguyên mẫu, cùng van áp suất chặn mê cung quay lui ReDoS và bom giải nén làm nghẽn băng chuyền máy chủ.",
+    "muc": "Bối cảnh & phiếu việc thật: tăng cứng LabFlow Import & Media Gateway trước ngày mở cửa",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-7-1-env-a1",
+   "khoa": "courses/web-security",
+   "bai": "sec-7-1-env",
+   "tep": "content/courses/web-security/s07-secrets-and-configuration.mjs",
+   "en": {
+    "y": "Unsafe secret sprawl versus clean separation of code and secrets: on the left, golden keys stuck in source files, browser windows, chat bubbles, and public folders are grabbed by attackers; on the right, source code stays completely free of keys while a locked vault injects credentials only into the backend server at runtime.",
+    "muc": "1. How a secret differs from ordinary config — and why it must never live in code (from zero)",
+    "saoDoan": "nstead of crypto.timingSafeEqual — reminding us that keeping a secret on the server is step one, and handling it safely in code is step two."
+   },
+   "vi": {
+    "y": "So sánh rải bí mật không an toàn với tách bạch sạch giữa mã nguồn và bí mật: bên trái, chìa khoá vàng gắn trong tệp mã nguồn, cửa sổ trình duyệt, bong bóng chat và thư mục công khai bị kẻ xấu dễ dàng lấy mất; bên phải, mã nguồn hoàn toàn sạch không chứa khoá còn két sắt khoá chặt chỉ bơm khoá vào máy chủ backend lúc chạy.",
+    "muc": "1. Bí mật (Secret) khác gì cấu hình thường — và vì sao không được nhét vào code? (Học từ con số 0)",
+    "saoDoan": "có thể làm lộ dần khoá qua thời gian phản hồi) — nhắc ta rằng giữ bí mật ở server mới là bước một, xử lý nó cẩn thận trong code là bước hai."
+   }
+  },
+  {
+   "hinh": "sec-7-1-env-a2",
+   "khoa": "courses/web-security",
+   "bai": "sec-7-1-env",
+   "tep": "content/courses/web-security/s07-secrets-and-configuration.mjs",
+   "en": {
+    "y": "How a Secret Manager delivers short-lived credentials without writing secrets to disk: the backend server authenticates with a machine identity badge, the vault checks least-privilege rules and logs an audit entry, then decrypts and streams a time-limited key directly into server RAM while keeping the hard drive clean.",
+    "muc": "4. When .env and environment variables are not enough: how a Secret Manager works",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "Cách Secret Manager cấp bí mật ngắn hạn mà không ghi ra ổ đĩa: máy chủ backend xác thực bằng thẻ định danh máy, két kiểm tra quyền tối thiểu và ghi dấu vào sổ kiểm toán, rồi giải mã và đưa chìa khoá có hạn giờ thẳng vào thanh RAM của máy chủ trong khi ổ cứng bên dưới hoàn toàn sạch.",
+    "muc": "4. Khi .env và biến môi trường chưa đủ: Secret Manager hoạt động ra sao?",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-7-2-git-a1",
+   "khoa": "courses/web-security",
+   "bai": "sec-7-2-git",
+   "tep": "content/courses/web-security/s07-secrets-and-configuration.mjs",
+   "en": {
+    "y": "Why deleting a secret file in a later Git commit does not erase it: above ground the latest commit looks clean after tossing the file into the trash, while underground the chained Git object history still preserves glowing copies of the golden key that branch out to forks, teammate laptops, and automated scraper bots.",
+    "muc": "1. Why deleting .env in the next commit does NOT erase a secret (looking inside .git)",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "Vì sao xoá tệp bí mật ở commit sau không xoá được khoá trong Git: phía trên mặt đất commit mới nhất trông sạch sẽ sau khi bỏ tệp vào thùng rác, nhưng bên dưới tầng lịch sử đối tượng Git vẫn giữ nguyên bản sao phát sáng của chìa khoá vàng và lan ra các bản fork, máy đồng đội và bot quét tự động.",
+    "muc": "1. Vì sao xoá .env trong commit sau KHÔNG xoá được bí mật? (Nhìn tận mắt bên trong .git)",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-7-2-git-a2",
+   "khoa": "courses/web-security",
+   "bai": "sec-7-2-git",
+   "tep": "content/courses/web-security/s07-secrets-and-configuration.mjs",
+   "en": {
+    "y": "Incident response order when a secret leaks to Git: in the wrong top lane, scrubbing Git history while leaving the old key active still lets an attacker unlock the cloud server; in the right bottom lane, rotating and revoking the key first immediately blocks the stolen key, followed by scrubbing Git history and installing a scanner gate.",
+    "muc": "2. The golden rule when a secret leaks to Git: ROTATE FIRST, REWRITE HISTORY SECOND",
+    "saoDoan": "git log -S'AKIA' --all -p"
+   },
+   "vi": {
+    "y": "Thứ tự ứng phó khi lộ bí mật lên Git: ở làn sai phía trên, dọn lịch sử Git mà chưa đổi khoá vẫn để kẻ xấu mở cửa máy chủ bằng chìa khoá đã sao chép; ở làn đúng phía dưới, đổi ổ khoá và thu hồi chìa cũ trước khiến chìa bị đánh cắp bật ra ngay lập tức, sau đó mới dọn lịch sử Git và đặt cổng quét chặn ở đầu vào.",
+    "muc": "2. Nguyên tắc vàng khi phát hiện lộ khoá trên Git: XOAY KHOÁ TRƯỚC, DỌN LỊCH SỬ SAU",
+    "saoDoan": "git log -S'AKIA' --all -p"
+   }
+  },
+  {
+   "hinh": "sec-7-3-docker-ci-a1",
+   "khoa": "courses/web-security",
+   "bai": "sec-7-3-docker-ci",
+   "tep": "content/courses/web-security/s07-secrets-and-configuration.mjs",
+   "en": {
+    "y": "Docker image layer leak versus BuildKit ephemeral secret mount: on the left, stacked translucent layers keep a golden key permanently inside the middle layer even when covered by a patch on the top layer, easily seen from the side; on the right, a secret slides in temporarily during assembly and is withdrawn completely before the final container image is sealed.",
+    "muc": "1. Why Docker images keep deleted secrets forever (image layers from zero)",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "So sánh rò bí mật qua tầng ảnh Docker với cơ chế gắn bí mật tạm thời BuildKit: bên trái, các tầng kính chồng lên nhau vẫn giữ nguyên chìa khoá vàng ở tầng giữa dù tầng trên dán miếng che, dễ dàng bị nhìn thấy khi soi ngang; bên phải, chìa khoá chỉ trượt vào tạm thời lúc đóng gói rồi rút ra hoàn toàn trước khi niêm phong ảnh cuối.",
+    "muc": "1. Vì sao ảnh Docker giữ mãi bí mật dù bạn đã xoá? (Tầng ảnh từ con số 0)",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-7-3-docker-ci-a2",
+   "khoa": "courses/web-security",
+   "bai": "sec-7-3-docker-ci",
+   "tep": "content/courses/web-security/s07-secrets-and-configuration.mjs",
+   "en": {
+    "y": "Naive CI log masking versus hardened CI log protection: on top, an exact-match scanner hides plain keys but lets transformed or multi-piece keys slip through onto a public log monitor; on the bottom, a multi-layer gate catches plain, encoded, and split secrets so the log monitor stays completely clean.",
+    "muc": "3. Secrets in CI logs: how masking (***) works, and 4 classic CI log leak patterns",
+    "saoDoan": "ic black marker scanning a printed newspaper for one exact word (say, \"SECRET123\"). Look at what happens the moment that word changes shape:"
+   },
+   "vi": {
+    "y": "So sánh bộ che log CI ngây thơ với cơ chế bảo vệ nhiều lớp: ở trên, cổng quét khớp chuỗi nguyên bản chỉ che được chìa khoá thẳng nhưng để lọt chìa khoá đã gấp dạng khác và chìa khoá tách mảnh lên màn hình log công khai; ở dưới, cổng bảo vệ nhiều lớp chặn cả dạng gốc, dạng mã hoá lẫn dạng nhiều dòng để màn hình log hoàn toàn sạch.",
+    "muc": "3. Bí mật trong log CI: cơ chế che (***) hoạt động ra sao, và 4 kiểu lọt log kinh điển",
+    "saoDoan": "ây bút xoá đen tự động chỉ biết dò đúng một từ nguyên mẫu trên tờ báo (ví dụ từ \"SECRET123\"). Chuyện gì xảy ra ngay khi từ đó đổi hình dạng?"
+   }
+  },
+  {
+   "hinh": "sec-7-4-frontend-a1",
+   "khoa": "courses/web-security",
+   "bai": "sec-7-4-frontend",
+   "tep": "content/courses/web-security/s07-secrets-and-configuration.mjs",
+   "en": {
+    "y": "Build-time secret baking into a browser bundle versus keeping secrets server-side: on the left, a build step seals a golden key inside a transparent bundle shipped to the user's browser where anyone with a magnifying glass copies it effortlessly; on the right, the golden key stays locked inside the server vault while only clean UI code ships to the browser.",
+    "muc": "2. How NEXT_PUBLIC_* (and VITE_*, REACT_APP_*) actually work at build time",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "So sánh đóng cứng bí mật vào bundle trình duyệt với việc giữ bí mật trên máy chủ: bên trái, bước build niêm phong chìa khoá vàng vào gói trong suốt gửi xuống trình duyệt khiến ai soi kính lúp cũng sao chép được; bên phải, chìa khoá vàng ở yên trong két máy chủ, chỉ có mã giao diện sạch đi xuống trình duyệt.",
+    "muc": "2. NEXT_PUBLIC_* (và VITE_*, REACT_APP_*) thật sự hoạt động ra sao lúc build?",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-7-4-frontend-a2",
+   "khoa": "courses/web-security",
+   "bai": "sec-7-4-frontend",
+   "tep": "content/courses/web-security/s07-secrets-and-configuration.mjs",
+   "en": {
+    "y": "Direct browser call to a third-party API versus a hardened backend proxy: on top, the browser carries an exposed API key directly to the external API and breaks when the key rotates; on the bottom, the browser calls a backend proxy that validates, rate-limits, caches, attaches the runtime key from the server vault, and rotates keys seamlessly without rebuilding the frontend.",
+    "muc": "3. Backend proxy (BFF) for third-party APIs: server-side keys, caching, rate limiting, and zero-rebuild rotation",
+    "saoDoan": "-side runtime secret). If the card ever gets replaced, the hotel swaps the card in the drawer behind the desk — guests never notice a thing!"
+   },
+   "vi": {
+    "y": "So sánh trình duyệt gọi thẳng API bên thứ ba với mô hình proxy backend: ở trên, trình duyệt mang theo khoá API lộ thiên gọi thẳng ra ngoài và hỏng khi xoay khoá; ở dưới, trình duyệt gọi qua cổng proxy backend kiểm tra, giới hạn tần suất, lưu cache, gắn khoá runtime từ két máy chủ và đổi khoá mượt mà không cần build lại frontend.",
+    "muc": "3. Proxy backend (BFF) cho API bên thứ ba: giữ khoá trên server, cache, rate limit và xoay khoá không cần rebuild",
+    "saoDoan": "xe (bí mật lúc chạy trên server). Hôm nào đổi thẻ VIP mới, khách sạn chỉ việc thay thẻ trong ngăn kéo — khách lưu trú chẳng hề bị gián đoạn!"
+   }
+  },
+  {
+   "hinh": "sec-7-5-lab-a1",
+   "khoa": "courses/web-security",
+   "bai": "sec-7-5-lab",
+   "tep": "content/courses/web-security/s07-secrets-and-configuration.mjs",
+   "en": {
+    "y": "Illustration of the four-pillar Chapter 7 Secret Lifecycle Fortress: a sealed runtime vault filtering static routes and child processes, a Git commit-chain scanner paired with two-phase key rotation, stacked transparent Docker image layers using temporary build secret conduits alongside automated CI log masking, and a fortress wall keeping third-party API keys behind a guarded backend proxy instead of shipping them to the browser.",
+    "muc": "Context & real work ticket: hardening the LabFlow Release & Configuration Pipeline before launch",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "Minh hoạ Pháo đài Vòng đời Bí mật bốn trụ cột của Chương 7: két sắt cấu hình lúc chạy lọc đường dẫn tĩnh và tiến trình con, kính lúp quét chuỗi commit Git kết hợp ổ khoá xoay hai pha, các tầng kính ảnh Docker trong suốt dùng ống truyền bí mật tạm lúc build cùng con lăn che log CI tự động, và bức tường ranh giới giữ khoá API bên thứ ba sau quầy proxy backend thay vì gửi ra trình duyệt công khai.",
+    "muc": "Bối cảnh & phiếu việc thật: tăng cứng dây chuyền LabFlow Release & Configuration Pipeline trước ngày ra mắt",
+    "saoDoan": ""
+   }
+  },
+  {
+   "hinh": "sec-10-2-cong-cu-a1",
+   "khoa": "courses/web-security",
+   "bai": "sec-10-2-cong-cu",
+   "tep": "content/courses/web-security/s10-security-review-for-your-project.mjs",
+   "en": {
+    "y": "Three engineers inspecting one building from different angles: blueprint pattern check (Semgrep), cross-floor pipe tracing through a filter (CodeQL), and outside lock and door testing (ZAP)",
+    "muc": "1. Three inspectors for one building: ZAP vs. Semgrep vs. CodeQL",
+    "saoDoan": ""
+   },
+   "vi": {
+    "y": "Ba kỹ sư kiểm tra cùng một toà nhà từ ba góc nhìn: soi mẫu bản vẽ (Semgrep), lần theo đường ống nước qua nhiều tầng và bộ lọc (CodeQL), và thử khoá cửa từ bên ngoài (ZAP)",
+    "muc": "1. Ba thanh tra cho cùng một toà nhà: ZAP, Semgrep và CodeQL khác nhau ở đâu?",
+    "saoDoan": ""
+   }
+  }
+ ]
+}

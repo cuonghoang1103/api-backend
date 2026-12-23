@@ -44,22 +44,22 @@ export default {
 <p>Mỗi máy bạn đã dùng từ Chương 5 nhận thêm một việc mới ở đây: Mac trở thành phòng thu bài giảng, iPhone trở thành webcam, iPad trở thành bảng trắng. Không có máy mới nào cả — vẫn là năm thiết bị từ Bài 0.2, chỉ trỏ vào một kiểu video khác.</p>
 <p>Hai slide đáng xem lại sau khi đọc xong bốn bài dưới: <strong>slide 4</strong> (nghiên cứu về độ dài video — nó chứng minh cho một thói quen Chương 4 đã bảo bạn phải tập) và <strong>slide 14</strong> (đường đi thật của một file đã dựng xong, tới tận nút chuyển VN/EN trên một trang học thật).</p></div>
 ${gallery('cr-22', [
-  [1, 'Bìa'],
-  [2, 'Bản đồ chương'],
-  [3, 'Nguyên lý đa phương tiện của Mayer'],
-  [4, 'Nghiên cứu độ dài video (Guo, Kim & Rubin 2014)'],
-  [5, 'Cấu trúc một bài giảng — chia đoạn'],
-  [6, 'Quay nhanh hay dựng cảnh — chọn công cụ nào'],
-  [7, 'Bố cục scene OBS cho một bài giảng code'],
-  [8, 'iPhone làm webcam qua Continuity Camera'],
-  [9, 'Bảng cài đặt quay màn hình'],
-  [10, 'Dọn bàn làm việc số trước khi bấm quay'],
-  [11, 'Presenter Overlay — khi bạn dạy trực tiếp qua video call'],
-  [12, 'iPad làm bảng trắng — luồng ghép vào cảnh quay'],
-  [13, 'Ba app viết tay trên iPad'],
-  [14, 'Từ file dựng xong tới 3 luồng VI/EN/YT'],
-  [15, 'Bảng tra nhanh chương 22'],
-  [16, 'Thực hành'],
+  [1, ['Cover', 'Bìa']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Mayer\'s multimedia principles', 'Nguyên lý đa phương tiện của Mayer']],
+  [4, ['Research on video length (Guo, Kim & Rubin 2014)', 'Nghiên cứu độ dài video (Guo, Kim & Rubin 2014)']],
+  [5, ['The structure of a lecture: splitting it into segments', 'Cấu trúc một bài giảng — chia đoạn']],
+  [6, ['Quick recording or staged scenes: which tool', 'Quay nhanh hay dựng cảnh — chọn công cụ nào']],
+  [7, ['OBS scene layouts for a coding lecture', 'Bố cục scene OBS cho một bài giảng code']],
+  [8, ['iPhone as a webcam through Continuity Camera', 'iPhone làm webcam qua Continuity Camera']],
+  [9, ['Screen recording settings', 'Bảng cài đặt quay màn hình']],
+  [10, ['Tidy your digital desk before you press record', 'Dọn bàn làm việc số trước khi bấm quay']],
+  [11, ['Presenter Overlay: for teaching live on a video call', 'Presenter Overlay — khi bạn dạy trực tiếp qua video call']],
+  [12, ['iPad as a whiteboard: getting it into the scene', 'iPad làm bảng trắng — luồng ghép vào cảnh quay']],
+  [13, ['Three handwriting apps for iPad', 'Ba app viết tay trên iPad']],
+  [14, ['From the finished file to 3 streams VI/EN/YT', 'Từ file dựng xong tới 3 luồng VI/EN/YT']],
+  [15, ['Quick reference: Chapter 22', 'Bảng tra nhanh chương 22']],
+  [16, ['Practice', 'Thực hành']],
 ])}
 `,
     },
@@ -79,7 +79,7 @@ ${gallery('cr-22', [
 
 <h3>A shape for every lecture segment</h3>
 <p>A tutorial is not a vlog with code on screen. It has a job: someone should be able to do something after watching that they could not do before. Six moves, in order, make that reliable — and because they map onto how people actually process instruction, skipping straight to "let me show you the code" is the single most common reason a technically correct lecture still confuses people.</p>
-${slide('cr-22', 5, 'Cấu trúc một bài giảng — chia đoạn')}
+${slide('cr-22', 5, 'The structure of a lecture: splitting it into segments')}
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Goal</span><span class="lz-d">One sentence: what the viewer can DO after this segment.</span></div>
 <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Why</span><span class="lz-d">A real problem this solves, before the definition — motivation before mechanism.</span></div>
@@ -88,11 +88,11 @@ ${slide('cr-22', 5, 'Cấu trúc một bài giảng — chia đoạn')}
 <div class="lz-step"><span class="lz-k">5</span><span class="lz-t">Practice</span><span class="lz-d">A small task the viewer can attempt alone, sized to fit in a few minutes.</span></div>
 <div class="lz-step"><span class="lz-k">6</span><span class="lz-t">Recap</span><span class="lz-d">Three bullet points, then a sentence bridging to the next segment.</span></div>
 </div>
-<p>This is the same shape you already use without naming it: it is "why before how" from this course's own <em>Giọng văn</em> guideline, applied to a single ten-minute chunk instead of a whole chapter. Write the script for one segment on this shape before you touch OBS — Lesson 3.3's two-column script format works here too, with the six steps as your left-hand column headings.</p>
+<p>This is the same shape you already use without naming it: it is "why before how" from this course's own <em>writing voice (Giọng văn)</em> guideline, applied to a single ten-minute chunk instead of a whole chapter. Write the script for one segment on this shape before you touch OBS — Lesson 3.3's two-column script format works here too, with the six steps as your left-hand column headings.</p>
 
 <h3>Five rules for what belongs on screen, from research on multimedia learning</h3>
 <p>Richard E. Mayer, a professor at UC Santa Barbara, has spent decades running controlled experiments on exactly this question: given the same information, which arrangement of pictures, text and narration actually produces better test scores afterward? Five of his findings apply directly to a screen-recorded lecture.</p>
-${slide('cr-22', 3, 'Nguyên lý đa phương tiện của Mayer')}
+${slide('cr-22', 3, 'Mayer\'s multimedia principles')}
 <div class="kv-grid">
 <div class="kv"><span class="k">Signaling</span><span class="v">People learn better when cues point at what matters. <small>An arrow or a highlighted box around the exact line of code you are discussing, not just "look at line 14".</small></span></div>
 <div class="kv"><span class="k">Segmenting</span><span class="v">People learn better from bite-sized, learner-paced chunks than one continuous stream. <small>The six-step shape above, repeated every 3–8 minutes.</small></span></div>
@@ -104,7 +104,7 @@ ${slide('cr-22', 3, 'Nguyên lý đa phương tiện của Mayer')}
 
 <h3>The six-minute number, and what it is really telling you</h3>
 <p>In 2014, researchers Philip J. Guo, Juho Kim and Rob Rubin published the largest engagement study of its kind at the time, at the ACM Learning @ Scale conference: 6.9 million video-watching sessions across four courses on the edX platform. They measured two things — how long students actually watched, and whether they attempted the problem that followed the video.</p>
-${slide('cr-22', 4, 'Nghiên cứu độ dài video (Guo, Kim & Rubin 2014)')}
+${slide('cr-22', 4, 'Research on video length (Guo, Kim & Rubin 2014)')}
 <p>Three findings matter for you specifically. First, shorter videos are much more engaging, and engagement drops off sharply after roughly six minutes — regardless of how long the whole video runs. Second, informal talking-head videos are more engaging than polished, pre-recorded classroom lectures; the paper's own phrasing is blunt about it — "high-quality pre-recorded classroom lectures might not make for engaging online videos." Third, Khan-style tablet drawing — someone drawing an explanation by hand while narrating — is more engaging than static slides. Hold onto that third finding; it is exactly why Lesson 22.3 is worth building around your iPad.</p>
 <div class="callout warn"><p><strong>Read the six minutes correctly:</strong> this is not "never make a video longer than six minutes." A 30-minute lecture built from five clearly-labeled six-minute segments, each with its own recap and bridge, keeps people moving from segment to segment. A 30-minute lecture recorded as one continuous take does not — there is no natural place for attention to reset.</p></div>
 
@@ -227,18 +227,18 @@ ${slide('cr-22', 4, 'Nghiên cứu độ dài video (Guo, Kim & Rubin 2014)')}
 <p class="lead">Chapter 5 spent an entire chapter on exposure, shutter angle and mains flicker because a camera sensor is at the mercy of real light. A screen recording skips almost all of that — it copies pixels straight out of the frame buffer. What replaces it is a different, smaller list: which tool, which resolution, which webcam, and whether your desktop is fit to be seen. This lesson gives you all four.</p>
 
 <h3>Two tools, and when the simple one is enough</h3>
-${slide('cr-22', 6, 'Quay nhanh hay dựng cảnh — chọn công cụ nào')}
+${slide('cr-22', 6, 'Quick recording or staged scenes: which tool')}
 <p>macOS's own Screenshot app, opened with <strong>Shift-Command-5</strong>, gives you Record Entire Screen or Record Selected Portion straight away, with an Options menu for choosing a microphone, showing mouse clicks, a start delay and a save location. It is genuinely enough for a quick 90-second clip with no webcam. What it cannot do is combine more than one source — no picture-in-picture webcam, no separate audio levels per source, and no way to switch from "screen" to "just your face" without stopping and starting a new recording.</p>
 <p><strong>OBS Studio</strong> (free, open source, from obsproject.com) is built around two ideas the Screenshot app does not have: a <strong>Scene</strong> is a saved layout, and a <strong>Source</strong> is one input inside it — your screen, your webcam, your mic — stacked and positioned however you like. Reach for OBS the moment a recording needs more than one source at once, or you want to switch between "full screen" and "just my face" mid-lecture with a single hotkey.</p>
 
 <h3>Building the scene: screen, webcam, and a mixer that actually shows you the levels</h3>
-${slide('cr-22', 7, 'Bố cục scene OBS cho một bài giảng code')}
+${slide('cr-22', 7, 'OBS scene layouts for a coding lecture')}
 <p>Your main source is <strong>macOS Screen Capture</strong>, built on Apple's ScreenCaptureKit — add it from the Sources panel's + button, and it lets you capture a whole Display, a single Window, or every visible window of one Application. Audio capture from this source needs macOS 13 or later; on macOS 12.3–12.6 it captures video only. macOS will ask for Screen Recording permission the first time — grant it in System Settings › Privacy & Security › Screen Recording, and restart OBS if the picker still looks empty afterward.</p>
 <p>Your second source is <strong>Video Capture Device</strong> — this is how a webcam, including your iPhone acting as one (next section), gets into the scene. On macOS, right-click the source › Properties › Configure Video opens the underlying AVFoundation panel for that camera. One macOS-level limit is worth knowing before you troubleshoot it as an OBS bug: <strong>the OS allows only one app to use a given camera at a time</strong> — if FaceTime, Photo Booth or a video-call app already has your webcam open, OBS will not see it until you close the other app.</p>
 <p>Your third source, or really a panel that appears automatically, is the <strong>Audio Mixer</strong> — one fader per audio source, each with its own level meter. This is the thing the Screenshot app genuinely cannot give you: confirmation, while you are still recording, that your USB mic (Lesson 9.2) is actually the input being captured and that it is not clipping.</p>
 
 <h3>Resolution: recording bigger than you deliver</h3>
-${slide('cr-22', 9, 'Bảng cài đặt quay màn hình')}
+${slide('cr-22', 9, 'Screen recording settings')}
 <p>OBS separates two numbers under Settings › Video: <strong>Base (Canvas) Resolution</strong>, matched to your screen's real resolution, and <strong>Output (Scaled) Resolution</strong>, what actually gets written to the file. Set the base resolution to your Mac's native resolution (for example 2560×1440 on many MacBook Pro panels) and the output to 1920×1080, with <strong>Downscale Filter</strong> set to Lanczos — the sharpest of OBS's scaling algorithms, which keeps small monospace text legible after the resize. This is the exact same logic Lesson 5.1 taught you for camera footage: shoot at a resolution higher than what you deliver, so a later crop or zoom (Lesson 17.2's cursor-following keyframe technique) still has real pixels to work with instead of a blown-up, mushy enlargement.</p>
 <p>Frame rate is simpler here than for a camera. Screen capture reads frames straight from the display buffer through ScreenCaptureKit — there is no light sensor involved, so the 50 Hz mains-flicker problem from Lesson 5.1 and the "camera filming a monitor's own refresh rate" problem from Lesson 10.2 both simply do not apply. 30fps is enough for content that is mostly static text and the occasional cursor move; save 50/60fps for footage that actually needs smooth motion, like a camera-recorded demo.</p>
 <p>Audio stays what Lesson 9.2 already told you it should be for this exact situation — a fixed desk position calls for a <strong>USB mic</strong> at 48kHz. One new detail worth checking: confirm OBS's audio input is actually your USB mic and not the Mac's built-in microphone, which macOS often keeps as the system default. And make sure the mic is far enough from your keyboard that typing does not become a rhythm track under your narration.</p>
@@ -247,12 +247,12 @@ ${slide('cr-22', 9, 'Bảng cài đặt quay màn hình')}
 <p>Bump your editor's font size before you record, not after someone complains in the comments. In VS Code, <strong>Cmd-=</strong> zooms the whole interface (Cmd-0 resets it), or open Settings and search "editor.fontSize" to enlarge only the code text and keep the sidebar compact — either way, aim for roughly 150–200% of your everyday size. Make your cursor easier to track with System Settings › Accessibility › Display › <strong>Pointer size</strong>, and turn on captions of your own keystrokes with <strong>KeyCastr</strong>, a free, open-source tool (<code>brew install --cask keycastr</code>) that needs Input Monitoring permission the first time it runs.</p>
 
 <h3>iPhone as a webcam, framed correctly</h3>
-${slide('cr-22', 8, 'iPhone làm webcam qua Continuity Camera')}
+${slide('cr-22', 8, 'iPhone as a webcam through Continuity Camera')}
 <p>Continuity Camera turns your iPhone's rear camera into a Mac webcam over Wi-Fi or a cable. Apple's requirements: macOS Ventura 13 or later and iOS 16 or later at minimum (macOS 14 / iOS 17 unlocks every option), an iPhone XR or newer, both devices signed into the same Apple Account with two-factor authentication, Bluetooth and Wi-Fi on for both, and the phone within about 10 meters of the Mac. Mount it steady, rear cameras facing you and unobstructed — the phone can stay locked while mounted, since Continuity Camera uses the camera hardware directly, not the screen.</p>
 <p>Once it is set up, select it the same way as any webcam: add a <strong>Video Capture Device</strong> source in OBS and pick your iPhone's name from the device list. If it does not appear, confirm macOS's camera permission prompt was accepted and restart OBS. Frame it like any close talking-head shot — the correct-framing example in the slide shows what you are aiming for: enough headroom, eyes roughly on the upper third line, not a tiny far-away face or a cropped forehead.</p>
 
 <h3>A clean desk before you press record</h3>
-${slide('cr-22', 10, 'Dọn bàn làm việc số trước khi bấm quay')}
+${slide('cr-22', 10, 'Tidy your digital desk before you press record')}
 <p>Coherence is not only about what you say — Lesson 22.1's coherence principle applies just as much to what is sitting on your screen. Turn on the <strong>Do Not Disturb</strong> Focus from Control Center (or System Settings › Focus) so a message notification does not slide across your code mid-sentence. Close tabs and apps that are not part of the lecture, and hide anything personal on the desktop before you share it with strangers.</p>
 
 <h3>Presenter Overlay: a different tool, for a different situation</h3>
@@ -386,12 +386,12 @@ ${slide('cr-22', 10, 'Dọn bàn làm việc số trước khi bấm quay')}
 <p>iPadOS records its own screen the same way iPhone does: open Control Center, press and hold the grey Record button (or tap it and wait through the three-second countdown), and add Screen Recording to Control Center first if you don't see it there. Tap the <strong>Microphone</strong> button in that same menu before you start if you want your narration captured along with the drawing — otherwise it records silently. Stop from Control Center or by tapping the red status bar at the top; the clip lands in the Photos app, ready to hand to DaVinci Resolve or CapCut like any other footage.</p>
 
 <h3>Mirroring the iPad into the same OBS scene as your face</h3>
-${slide('cr-22', 12, 'iPad làm bảng trắng — luồng ghép vào cảnh quay')}
+${slide('cr-22', 12, 'iPad as a whiteboard: getting it into the scene')}
 <p>AirPlay is what carries the iPad's screen to the Mac. On the Mac first: System Settings › General › AirDrop & Continuity, turn on <strong>AirPlay Receiver</strong>, and choose who is allowed to stream to it under "Allow AirPlay for" — everyone, or just your own Apple Account, depending on where you are working. On the iPad: open Control Center, tap Screen Mirroring, and pick your Mac from the list. Once it is mirroring, the iPad's screen shows up as a window on the Mac — capture that window with a second <strong>macOS Screen Capture</strong> source in OBS (Lesson 22.2), set to Window rather than Display, sitting in the same scene as your webcam source.</p>
 <p>Both devices need to be on the same Wi-Fi network (or signed into the same Apple Account) for this to work at all, and a crowded network — a classroom, a shared apartment router at peak hours — is the most common reason mirroring lags or drops mid-lecture. If wireless is unreliable where you are, connecting the iPad by cable and treating it as an external display is the steadier fallback, at the cost of one more cable on your desk.</p>
 
 <h3>Three apps to actually draw in</h3>
-${slide('cr-22', 13, 'Ba app viết tay trên iPad')}
+${slide('cr-22', 13, 'Three handwriting apps for iPad')}
 <p><strong>Freeform</strong> is Apple's own app, free and already installed on iPadOS — an infinite canvas where the Pencil draws or writes by default, with no fixed page to run out of. It is genuinely enough for most lecture diagrams: a quick sketch of how a request flows through your backend, or a data structure drawn as you explain it. <strong>GoodNotes</strong> and <strong>Notability</strong> are paid third-party apps (each with a free tier and paid plans that change over time — check current pricing in the App Store before buying) built around fixed pages, PDF annotation and nicer handwriting rendering; reach for one of them when you want the drawing saved as a page you will reuse, like an annotated PDF handed out after the lecture. Notability adds synced audio recording to its notes, which suits a "draw while narrating" lecture particularly well. <strong>Keynote</strong>, Apple's free presentation app, is worth keeping in the rotation too — for diagrams you have partly prepared in advance and then annotate live with the Pencil, rather than drawing from a blank canvas every time.</p>
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — starting to record before checking the Pencil's current page size and tool settings:</strong> discovering mid-explanation that the canvas is zoomed to a tiny corner, or that the last session left the pen on a thin red line instead of your usual marker, forces an awkward on-camera fumble. Open the app and glance at the canvas and tool state before you hit record, the same way you would check camera settings in Chapter 6 before a shoot.</p></div>
@@ -500,7 +500,7 @@ ${slide('cr-22', 13, 'Ba app viết tay trên iPad')}
 <div class="kv"><span class="k">Zooming into a detail</span><span class="v">A keyframed scale-and-position move that pushes in on a small error message or a specific parameter — Lesson 17.2's cursor-following keyframe technique, applied to code instead of a UI.</span></div>
 </div>
 <p>The one genuinely new habit is dropping a marker at the start of every segment as you edit — DaVinci Resolve's marker tool (M, already covered in Lesson 13.2) works well here, because those marker timestamps are exactly what you will type into YouTube's chapter list in a moment.</p>
-${slide('cr-22', 5, 'Cấu trúc một bài giảng — chia đoạn')}
+${slide('cr-22', 5, 'The structure of a lecture: splitting it into segments')}
 <p>This is why Lesson 22.1's six-step shape was worth designing before you ever recorded: a script built from labeled segments turns into edit markers for free, and those markers turn into a chapter list for free. Skip the planning step and you end up reverse-engineering chapter boundaries from a timeline that never had any — a much slower way to arrive at the same list.</p>
 
 <h3>YouTube chapters have a real, strict format — get it wrong and none of them show</h3>
@@ -515,7 +515,7 @@ ${slide('cr-22', 5, 'Cấu trúc một bài giảng — chia đoạn')}
 <p>Lesson 2.4 already gave you the shape for this: one long video becomes several short ones becomes a written post. A 20-minute lecture rarely needs a new shoot to feed your short-form channel — the moment your webcam reacts to a bug finally getting fixed, or the 90 seconds where you explain the one idea the whole lecture hinges on, is often a complete short on its own. Pull it, reframe it vertically per Chapter 20, and it costs you editing time, not a new recording session.</p>
 
 <h3>What actually happens when a video reaches your lesson page</h3>
-${slide('cr-22', 14, 'Từ file dựng xong tới 3 luồng VI/EN/YT')}
+${slide('cr-22', 14, 'From the finished file to 3 streams VI/EN/YT')}
 <p>Lesson 0.1 told you cuongthai.com carries up to three recordings of the same lesson — VN, EN, and a curated YouTube video — with a switcher above the video frame. Here is exactly how a finished file becomes one of those three, described accurately rather than guessed at, since this is the one part of this chapter that lives in your own site's code instead of in Apple's or OBS's documentation.</p>
 <p>Each lesson stores three independent video slots in the database, plus one setting for which track opens first: a <strong>VI</strong> slot, an <strong>EN</strong> slot, and a <strong>YT</strong> slot, each with its own URL and a platform flag — <strong>EMBED</strong> for a YouTube link, or <strong>DIRECT</strong> for a file served straight from the site's own storage (Cloudflare R2) through a short-lived signed URL. There are two realistic ways an exported file gets into one of these slots:</p>
 <div class="lz-flow">

@@ -3,7 +3,7 @@
  * Output THẬT: PostgreSQL 16.16 (dbg-pg, log_lock_waits=on, deadlock_timeout=1s), nhiều phiên psql song song lái qua FIFO
  * (tools/phien.sh), API Express 5 + Prisma 6.19.3 — scratchpad/dbg/lab/ch7 (tools/c74-treo.sh, c74-chan.sh, c74-deadlock.sh, c74-sua.sh; o-74-*.txt).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { PHIEN } from './_ma-7.mjs';
 import { TREO, TREO_GO, CHAN_1, CHAN_2, HANG_DOI, MIGRATE, APPNAME, DEADLOCK_PSQL, DEADLOCK_API, DEADLOCK_SUA } from './_ra-7.mjs';
 
@@ -60,15 +60,15 @@ const BANG_KHOA_VI = `<table>
 </tbody></table>`;
 
 const NGUON = [
-  nguon('🐘', 'PostgreSQL 16 — Explicit Locking', 'Bảng xung đột giữa các kiểu khoá bảng, khoá dòng, deadlock, advisory lock.', 'https://www.postgresql.org/docs/16/explicit-locking.html'),
+  nguon('🐘', 'PostgreSQL 16 — Explicit Locking', 'The conflict table between table locks, row locks, deadlocks, advisory locks.|||Bảng xung đột giữa các kiểu khoá bảng, khoá dòng, deadlock, advisory lock.', 'https://www.postgresql.org/docs/16/explicit-locking.html'),
   nguon('🐘', 'PostgreSQL 16 — Client Connection Defaults', 'lock_timeout, statement_timeout, idle_in_transaction_session_timeout.', 'https://www.postgresql.org/docs/16/runtime-config-client.html'),
-  nguon('🐘', 'PostgreSQL 16 — pg_stat_activity, pg_locks', 'Các cột state, wait_event, xact_start; hàm pg_blocking_pids().', 'https://www.postgresql.org/docs/16/monitoring-stats.html'),
-  nguon('📘', 'Prisma ORM — Transactions', 'Interactive transaction: timeout (mặc định 5000 ms), maxWait (2000 ms), isolationLevel.', 'https://www.prisma.io/docs/orm/prisma-client/queries/transactions'),
-  nguon('🧯', 'Sentry — Transaction ID Wraparound in Postgres (2015)', 'Sự cố thật: vacuum không theo kịp, Postgres dừng nhận ghi để tự bảo vệ — nhiều giờ gián đoạn.', 'https://blog.sentry.io/transaction-id-wraparound-in-postgres/'),
-  lienKet({ khoa: 'postgresql', bai: 'postgresql-11-4-khoa-deadlock', title: 'PostgreSQL 11.4 — Khoá dòng, lost update và deadlock', sub: 'Lý thuyết khoá và mức cô lập đầy đủ — bài này chỉ dạy cách tìm và gỡ.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'prisma-orm', bai: 'pr-7-3-khoa', title: 'Prisma ORM 7.3 — Khoá: bi quan, lạc quan, advisory', sub: 'FOR UPDATE qua $queryRaw, cột version, advisory lock trong Prisma.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'spring-boot', bai: 'sb-7-5-khoa-lac-quan', title: 'Spring Boot 7.5 — Khoá lạc quan và bi quan', sub: '@Version, @Lock(PESSIMISTIC_WRITE) và cách xử lý khi xung đột.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-8-1-race', title: 'Bài 8.1 — Race condition: đặt trùng, mất cập nhật', sub: 'Khi KHÔNG khoá: hai người cùng đặt một phòng.', cta: 'Mở bài →' }),
+  nguon('🐘', 'PostgreSQL 16 — pg_stat_activity, pg_locks', 'The state, wait_event and xact_start columns; the pg_blocking_pids() function.|||Các cột state, wait_event, xact_start; hàm pg_blocking_pids().', 'https://www.postgresql.org/docs/16/monitoring-stats.html'),
+  nguon('📘', 'Prisma ORM — Transactions', 'Interactive transactions: timeout (5000 ms by default), maxWait (2000 ms), isolationLevel.|||Interactive transaction: timeout (mặc định 5000 ms), maxWait (2000 ms), isolationLevel.', 'https://www.prisma.io/docs/orm/prisma-client/queries/transactions'),
+  nguon('🧯', 'Sentry — Transaction ID Wraparound in Postgres (2015)', 'A real incident: vacuum could not keep up and Postgres stopped accepting writes to protect itself, hours of disruption.|||Sự cố thật: vacuum không theo kịp, Postgres dừng nhận ghi để tự bảo vệ — nhiều giờ gián đoạn.', 'https://blog.sentry.io/transaction-id-wraparound-in-postgres/'),
+  lienKet({ khoa: 'postgresql', bai: 'postgresql-11-4-khoa-deadlock', title: 'PostgreSQL 11.4 — Row locks, lost updates and deadlocks|||PostgreSQL 11.4 — Khoá dòng, lost update và deadlock', sub: 'The full theory of locks and isolation levels; this lesson only teaches finding and releasing them.|||Lý thuyết khoá và mức cô lập đầy đủ — bài này chỉ dạy cách tìm và gỡ.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'prisma-orm', bai: 'pr-7-3-khoa', title: 'Prisma ORM 7.3 — Locking: pessimistic, optimistic, advisory|||Prisma ORM 7.3 — Khoá: bi quan, lạc quan, advisory', sub: 'FOR UPDATE through $queryRaw, a version column, advisory locks in Prisma.|||FOR UPDATE qua $queryRaw, cột version, advisory lock trong Prisma.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'spring-boot', bai: 'sb-7-5-khoa-lac-quan', title: 'Spring Boot 7.5 — Optimistic and pessimistic locking|||Spring Boot 7.5 — Khoá lạc quan và bi quan', sub: '@Version, @Lock(PESSIMISTIC_WRITE) and how to handle conflicts.|||@Version, @Lock(PESSIMISTIC_WRITE) và cách xử lý khi xung đột.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-8-1-race', title: 'Lesson 8.1 — Race conditions: double booking, lost updates, check-then-act|||Bài 8.1 — Race condition: đặt trùng, mất cập nhật', sub: 'When nothing is LOCKED: two people book the same room.|||Khi KHÔNG khoá: hai người cùng đặt một phòng.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -158,7 +158,7 @@ ${MA_JAVA_KHOA}
 <li>DDL waits create a queue that blocks reads; run migrations with a short <code>lock_timeout</code>.</li>
 <li>Deadlocks: read the server log; lock rows in one fixed order.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -241,7 +241,7 @@ ${MA_JAVA_KHOA}
 <li>DDL phải chờ sẽ tạo hàng đợi chặn cả lệnh đọc; chạy migration với <code>lock_timeout</code> ngắn.</li>
 <li>Deadlock: đọc log server; khoá các dòng theo một thứ tự cố định.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

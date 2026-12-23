@@ -16,6 +16,7 @@
  * The whole module DEGRADES to STATIC when no key / forced / circuit open — so
  * the product works with the AI turned off (see isAiAvailable()).
  */
+import { batDauLuot, DaHuyLuot, datCho, laAdminMien, QuaNhieuLuot, uocToken } from '../../llm/giuCho.js';
 import { prisma } from '../../../config/database.js';
 import { logger } from '../../../utils/logger.js';
 import { budgetMessage, checkBudget } from '../../llm/budget.js';
@@ -78,6 +79,11 @@ export interface LLMResult {
    */
   biCat?: boolean;
   /**
+   * Luồng đóng êm mà KHÔNG có dấu kết thúc (`finish_reason` / `stop_reason` / `message_stop` / `[DONE]`): nhiều khả năng cổng đứt giữa câu. Chữ đã nhận vẫn
+   * dùng được cho người đang hỏi, nhưng đừng lưu cho người khác. Không ném lỗi, vì có cổng không gửi dấu này.
+   */
+  thieuKet?: boolean;
+  /**
    * Tool gốc của cổng mà model gọi trong lượt này (22/10/2026 — trợ lý CT Work xin ĐỌC dữ liệu bằng tool thay vì JSON
    * nhét trong chữ). Chỉ có khi nơi gọi truyền `tools`. Lượt có tool call thì `text` có thể rỗng — không phải lỗi.
    */
@@ -121,7 +127,7 @@ export type LLMStep = 'interview' | 'report' | 'generation';
  */
 export interface LLMProvider {
   name: string;
-  complete(model: string, system: string, messages: LLMMessage[], opts: { maxTokens?: number; timeoutMs?: number; ep?: LlmEndpoint; onToken?: (t: string) => void; reasoningEffort?: string | null; tools?: LLMTool[]; dinhDangJson?: Record<string, unknown> }): Promise<LLMResult>;
+  complete(model: string, system: string, messages: LLMMessage[], opts: { maxTokens?: number; timeoutMs?: number; ep?: LlmEndpoint; onToken?: (t: string) => void; reasoningEffort?: string | null; tools?: LLMTool[]; dinhDangJson?: Record<string, unknown>; signal?: AbortSignal }): Promise<LLMResult>;
 }
 
 // ── Pricing lives in ONE place now: src/services/llm/gateway.ts. The table
@@ -167,6 +173,15 @@ export function httpStatusCua(e: unknown): number | undefined {
 // Tuyến `/v1/messages` của cổng. Lõi này chỉ gửi văn bản nên tuyến OpenAI bên
 // dưới phục vụ được hết; giữ tuyến này để ép bằng `LLM_PROVIDER=anthropic` khi
 // cần so sánh hai đường, và vì AI Chat (ảnh + PDF) vẫn phải đi lối này.
+/** Nối tín hiệu huỷ của nơi gọi vào một lượt fetch. Trả hàm gỡ, vì tín hiệu sống lâu hơn lượt fetch. */
+function noiHuy(signal: AbortSignal | undefined, ctrl: AbortController): () => void {
+  if (!signal) return () => {};
+  if (signal.aborted) { ctrl.abort(); return () => {}; }
+  const f = () => ctrl.abort();
+  signal.addEventListener('abort', f, { once: true });
+  return () => signal.removeEventListener('abort', f);
+}
+
 const anthropicProvider: LLMProvider = {
   name: 'anthropic',
   async complete(model, system, messages, opts) {
@@ -180,6 +195,7 @@ const anthropicProvider: LLMProvider = {
     const timeoutMs = opts.timeoutMs ?? (Number(process.env.LLM_TIMEOUT_MS) || 60_000);
     const ctrl = new AbortController();
     let timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    const boNghe = noiHuy(opts.signal, ctrl);
     const url = epAnthropic ? chatUrlOf(epAnthropic) : messagesUrl();
 
     // A big answer has to STREAM, or it never arrives.
@@ -248,9 +264,11 @@ const anthropicProvider: LLMProvider = {
         ...(toolCalls.length ? { toolCalls } : {}),
       };
     } catch (e) {
+      if (opts.signal?.aborted) throw loiHuy();
       if ((e as Error).name === 'AbortError') throw new LLMError('LLM timeout', true);
       throw e;
     } finally {
+      boNghe();
       clearTimeout(timer);
     }
   },
@@ -276,6 +294,7 @@ const openAiCompatProvider: LLMProvider = {
     const timeoutMs = opts.timeoutMs ?? (Number(process.env.LLM_TIMEOUT_MS) || 60_000);
     const ctrl = new AbortController();
     let timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    const boNghe = noiHuy(opts.signal, ctrl);
 
     // Cùng lý do với tuyến Anthropic: câu trả lời dài mà không stream thì
     // proxy nào đó trên đường đi sẽ bỏ cuộc trước khi model viết xong.
@@ -325,9 +344,11 @@ const openAiCompatProvider: LLMProvider = {
         ...(toolCalls.length ? { toolCalls } : {}),
       };
     } catch (e) {
+      if (opts.signal?.aborted) throw loiHuy();
       if ((e as Error).name === 'AbortError') throw new LLMError('LLM timeout', true);
       throw e;
     } finally {
+      boNghe();
       clearTimeout(timer);
     }
   },
@@ -357,6 +378,7 @@ async function readOpenAiStream(
   let inputTokens = 0;
   let outputTokens = 0;
   let biCat = false;
+  let daKet = false;
   /** Tool call gom theo `index` (tên đến ở mẩu đầu, tham số đến từng mẩu). */
   const tools = new Map<number, { name: string; args: string }>();
 
@@ -372,6 +394,7 @@ async function readOpenAiStream(
       for (const line of frame.split('\n')) {
         if (!line.startsWith('data:')) continue;
         const payload = line.slice(5).trim();
+        if (payload === '[DONE]') daKet = true;
         if (!payload || payload === '[DONE]') continue;
         let evt: {
           choices?: Array<{ delta?: { content?: string; tool_calls?: Array<{ index?: number; function?: { name?: string; arguments?: string } }> }; finish_reason?: string }>;
@@ -395,7 +418,7 @@ async function readOpenAiStream(
         }
         // Mẩu CUỐI mang `finish_reason`. 'length' = model bị cắt vì chạm trần,
         // không phải nó nói xong — đọc ở đây mới phân biệt được hai thứ đó.
-        if (evt.choices?.[0]?.finish_reason) biCat = laCat(evt.choices[0].finish_reason);
+        if (evt.choices?.[0]?.finish_reason) { daKet = true; biCat = laCat(evt.choices[0].finish_reason); }
         if (evt.usage) {
           inputTokens = evt.usage.prompt_tokens ?? inputTokens;
           outputTokens = evt.usage.completion_tokens ?? outputTokens;
@@ -406,7 +429,7 @@ async function readOpenAiStream(
 
   const toolCalls = [...tools.entries()].sort((a, b) => a[0] - b[0]).filter(([, t]) => t.name).map(([, t]) => docThamSoTool(t.name, t.args));
   if (!text.trim() && !toolCalls.length) throw new LLMError('openai_compat stream produced no text', true);
-  return { text, inputTokens, outputTokens, model, biCat, ...(toolCalls.length ? { toolCalls } : {}) };
+  return { text, inputTokens, outputTokens, model, biCat, ...(daKet ? {} : { thieuKet: true }), ...(toolCalls.length ? { toolCalls } : {}) };
 }
 
 
@@ -436,6 +459,7 @@ async function readStream(
   let inputTokens = 0;
   let outputTokens = 0;
   let biCat = false;
+  let daKet = false;
   /** Khối tool_use theo `index` của content block: tên ở `content_block_start`, tham số ở `input_json_delta`. */
   const tools = new Map<number, { name: string; args: string }>();
 
@@ -454,6 +478,7 @@ async function readStream(
       for (const line of frame.split('\n')) {
         if (!line.startsWith('data:')) continue;
         const payload = line.slice(5).trim();
+        if (payload === '[DONE]') daKet = true;
         if (!payload || payload === '[DONE]') continue;
         let evt: {
           type?: string;
@@ -485,7 +510,9 @@ async function readStream(
           inputTokens = (u.input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0);
         } else if (evt.type === 'message_delta') {
           outputTokens = evt.usage?.output_tokens ?? outputTokens;
-          if (evt.delta?.stop_reason) biCat = laCat(evt.delta.stop_reason);
+          if (evt.delta?.stop_reason) { daKet = true; biCat = laCat(evt.delta.stop_reason); }
+        } else if (evt.type === 'message_stop') {
+          daKet = true;
         }
       }
     }
@@ -493,7 +520,7 @@ async function readStream(
 
   const toolCalls = [...tools.entries()].sort((a, b) => a[0] - b[0]).filter(([, t]) => t.name).map(([, t]) => docThamSoTool(t.name, t.args));
   if (!text.trim() && !toolCalls.length) throw new LLMError('anthropic stream produced no text', true);
-  return { text, inputTokens, outputTokens, model, biCat, ...(toolCalls.length ? { toolCalls } : {}) };
+  return { text, inputTokens, outputTokens, model, biCat, ...(daKet ? {} : { thieuKet: true }), ...(toolCalls.length ? { toolCalls } : {}) };
 }
 
 /**
@@ -768,11 +795,28 @@ export async function ghiSoLlm(d: Parameters<typeof logLlmCall>[0]): Promise<voi
   await logLlmCall(d);
 }
 
+/** Lý do huỷ của chính máy chủ (quá hạn chờ chữ đầu, chuyển cổng khác) ⇒ không tính token cho người hỏi. */
+export const HUY_NOI_BO = 'noi-bo';
+const loiHuy = () => new LLMError('Đã huỷ lượt hỏi', false, 499, 'LLM_DA_HUY');
+
 /**
  * Run one LLM completion with retry/backoff + circuit breaker + cost logging.
  * Throws on terminal failure — the caller degrades to STATIC.
+ *
+ * Lớp ngoài: mỗi người chạy tối đa vài lượt cùng lúc và giữ chỗ hạn mức trong lúc chạy (`llm/giuCho.ts`). Việc nền và CT Work (có luật
+ * chống spam riêng, cả nhóm dùng chung một người trả) chỉ giữ chỗ, không xếp hàng.
  */
-export async function llmComplete(opts: {
+export async function llmComplete(opts: LlmCompleteOpts): Promise<LLMResult> {
+  if (opts.userId == null) return chayLlm(opts);
+  const purpose = opts.purpose ?? purposeFor(opts.step, opts.feature);
+  const tra = await batDauLuot(opts.userId, uocToken(opts.system, opts.messages, opts.maxTokens), {
+    gioiHan: !tatTranToken() && !isBackgroundFeature(opts.feature) && opts.feature !== 'work' && uuTienCua(purpose) !== 'nen' && !purpose.startsWith('work_'),
+    signal: opts.signal, mien: laAdminMien(opts.userId), khiCho: opts.onCho,
+  }).catch((e: unknown) => { throw e instanceof QuaNhieuLuot ? new LLMError(e.message, false, 429, 'AI_QUA_NHIEU_LUOT') : e instanceof DaHuyLuot ? loiHuy() : e; });
+  try { return await chayLlm(opts); } finally { tra(); }
+}
+
+export interface LlmCompleteOpts {
   step: LLMStep;
   system: string;
   messages: LLMMessage[];
@@ -793,6 +837,13 @@ export async function llmComplete(opts: {
    *  ⇒ buộc stream. Không đổi hành vi caller cũ (không truyền ⇒ như trước). */
   onToken?: (delta: string) => void;
   /**
+   * Huỷ từ nơi gọi, thường là `tinHieuKhachDong(res)`: người hỏi đóng trang thì dừng gọi cổng và trả làn ngay. Phần đã tiêu vẫn được
+   * ghi sổ theo ước lượng, không thì hỏi rồi đóng trang là dùng AI không tốn hạn mức.
+   */
+  signal?: AbortSignal;
+  /** Lượt này phải xếp hàng sau các câu khác của cùng người (`true`), rồi tới lượt (`false`). Xem `khiCho` ở `llm/giuCho.ts`. */
+  onCho?: (dangCho: boolean) => void;
+  /**
    * 22/10/2026 (chuỗi cổng CT Work) — ÉP điểm cuối + model cho lượt này (bỏ qua `endpointFor`/`modelFor`). Dùng cùng
    * `khongLui: true` để KHÔNG tự lùi rambo → modelapi bên trong: nơi gọi tự đi chuỗi lùi của nó (rambo → chính hãng →
    * modelapi).
@@ -812,7 +863,9 @@ export async function llmComplete(opts: {
    * (nơi gọi vẫn phải tự kiểm JSON). Cổng không nhận tham số này ⇒ 400 ⇒ nơi gọi tự gửi lại không kèm.
    */
   dinhDangJson?: Record<string, unknown>;
-}): Promise<LLMResult> {
+}
+
+async function chayLlm(opts: LlmCompleteOpts): Promise<LLMResult> {
   const maxRetries = opts.maxRetries ?? (Number(process.env.LLM_MAX_RETRIES) || 3);
   let lastErr: unknown;
 
@@ -851,6 +904,8 @@ export async function llmComplete(opts: {
   let ep = xin.ep;
   let model = opts.model ?? modelForStep(opts.step, opts.feature, opts.purpose, ep);
   let daGoi = false;
+  let chuRa = 0;
+  const onToken = opts.onToken && ((t: string) => { chuRa += t.length; opts.onToken!(t); });
 
   try {
     // Cầu dao ngân sách. Việc chạy nền bị cắt trước, ở mức thấp hơn — nó là thứ
@@ -880,6 +935,7 @@ export async function llmComplete(opts: {
 
     let daThuLaiRambo = false;
     for (let attempt = 0; attempt <= maxRetries; attempt++) {
+      if (opts.signal?.aborted) throw loiHuy();
       try {
         // Tuyến Anthropic (`/v1/messages`) KHÔNG tồn tại trên máy nhà —
         // llama.cpp chỉ mở tuyến OpenAI. Ép đúng adapter, nếu không thì đặt
@@ -907,7 +963,7 @@ export async function llmComplete(opts: {
         const maxTokens = suyLuan ? tranRaCho(opts.maxTokens ?? 1500, suyLuan) : opts.maxTokens;
         if (daGoi) opts.onRestart?.();
         daGoi = true;
-        const result = await provider.complete(model, opts.system, opts.messages, { maxTokens, timeoutMs: opts.timeoutMs, ep, onToken: opts.onToken, reasoningEffort: suyLuan, ...(opts.tools?.length && !ep.local ? { tools: opts.tools } : {}), ...(opts.dinhDangJson ? { dinhDangJson: opts.dinhDangJson } : {}) });
+        const result = await provider.complete(model, opts.system, opts.messages, { maxTokens, timeoutMs: opts.timeoutMs, ep, onToken, signal: opts.signal, reasoningEffort: suyLuan, ...(opts.tools?.length && !ep.local ? { tools: opts.tools } : {}), ...(opts.dinhDangJson ? { dinhDangJson: opts.dinhDangJson } : {}) });
         if (ep.label === 'cong-agent') baoRamboOk();
         /* Chạm trần độ dài — ghi WARN để CÒN LẦN RA ĐƯỢC. Trước đây không chỗ
            nào đọc `finish_reason`, nên một câu trả lời cụt giữa chừng trông y
@@ -927,6 +983,16 @@ export async function llmComplete(opts: {
         return result;
       } catch (e) {
         lastErr = e;
+        // Huỷ không phải lỗi của cổng: không thử lại, không mở cầu dao, không báo hỏng.
+        if (opts.signal?.aborted) {
+          const tinh = opts.signal.reason !== HUY_NOI_BO;
+          await logLlmCall({
+            userId: opts.userId, sessionId: opts.sessionId, feature: opts.feature, step: opts.step, model, purpose, success: tinh,
+            inputTokens: tinh ? uocToken(opts.system, opts.messages, 0) : 0, outputTokens: tinh ? Math.ceil(chuRa / 3) : 0,
+            ...(ep.label === 'cong-agent' ? { costUsd: 0, provider: 'rambo' } : {}),
+          }).catch(() => {});
+          throw loiHuy();
+        }
 
         // ⭐ MÁY NHÀ HỎNG THÌ TỤT XUỐNG CỔNG NGAY, ĐỪNG THỬ LẠI NÓ.
         //
@@ -1040,10 +1106,13 @@ export async function llmComplete(opts: {
 const DEFAULT_DAILY_TOKEN_CAP = 300_000;
 const DEFAULT_DAILY_TOKEN_CAP_PRO = 1_000_000;
 
+const tranDatTay = (): number => { const v = process.env.INTERVIEW_DAILY_TOKEN_CAP; return v !== undefined && v !== '' ? Number(v) : NaN; };
+/** Chủ web đặt trần = 0: không trần token, và cũng không xếp hàng. */
+export const tatTranToken = (): boolean => { const n = tranDatTay(); return Number.isFinite(n) && n <= 0; };
+
 export async function checkTokenQuota(userId: number): Promise<boolean> {
-  const raw = process.env.INTERVIEW_DAILY_TOKEN_CAP;
-  const explicit = raw !== undefined && raw !== '' ? Number(raw) : NaN;
-  if (Number.isFinite(explicit) && explicit <= 0) return true;   // 0 = tắt trần, có chủ ý
+  const explicit = tranDatTay();
+  if (tatTranToken()) return true;   // 0 = tắt trần, có chủ ý
 
   // ── ADMIN KHÔNG BỊ TRẦN TOKEN (21/08/2026) ───────────────────────
   //
@@ -1070,14 +1139,20 @@ export async function checkTokenQuota(userId: number): Promise<boolean> {
     if (await isProEffective(userId).catch(() => false)) cap = DEFAULT_DAILY_TOKEN_CAP_PRO;
   }
 
-  const start = new Date();
-  start.setHours(0, 0, 0, 0);
-  const agg = await prisma.interviewLLMCallLog.aggregate({
-    where: { userId, createdAt: { gte: start }, success: true },
-    _sum: { inputTokens: true, outputTokens: true },
-  });
-  const used = (agg._sum.inputTokens ?? 0) + (agg._sum.outputTokens ?? 0);
-  return used < cap;
+  // Đặt chỗ TRƯỚC khi đọc sổ: lượt gửi song song thấy nhau dù chưa lượt nào kịp ghi sổ (llm/giuCho.ts).
+  const cho = datCho(userId);
+  try {
+    const start = new Date();
+    start.setHours(0, 0, 0, 0);
+    const agg = await prisma.interviewLLMCallLog.aggregate({
+      where: { userId, createdAt: { gte: start }, success: true },
+      _sum: { inputTokens: true, outputTokens: true },
+    });
+    const used = (agg._sum.inputTokens ?? 0) + (agg._sum.outputTokens ?? 0);
+    if (used + cho.truoc < cap) return true;
+    cho.huy();
+    return false;
+  } catch (e) { cho.huy(); throw e; }
 }
 
 /** Admin cost dashboard data: spend + token totals + per-model breakdown. */

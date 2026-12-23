@@ -191,9 +191,9 @@ const result = await uploadImage(input, 'images/thumbnails', { userId })
 <ul><li>Guards only help if no route can skip them — funnel every upload through one module.</li><li>Scattered Sharp calls each forget a different guard; centralize them.</li><li>The module is the choke point for pixel budget, EXIF, SVG, and typing.</li><li>Enforce the discipline with a check that fails on a new bypass.</li><li>One door makes future hardening a one-file change, not a repo-wide hunt.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/storage/uploadService.ts</span><span class="lc-sub">Ba mối quan tâm, sáu hàm công khai, và thứ tự chốt chặn rẻ-trước.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/storage/StorageProvider.ts</span><span class="lc-sub">Lớp trừu tượng khiến R2 và local dùng chung một API.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">multer — limits</span><span class="lc-sub">github.com/expressjs/multer#limits — chốt chặn ở tầng HTTP, và vì sao nó chưa đủ.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/storage/uploadService.ts</span><span class="lc-sub">Three concerns, six public functions, and the cheapest-check-first order.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/storage/StorageProvider.ts</span><span class="lc-sub">The abstraction that lets R2 and local storage share one API.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">multer — limits</span><span class="lc-sub">github.com/expressjs/multer#limits — the gate at the HTTP layer, and why it is not enough on its own.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 5 · Bài 5.1</span>
@@ -574,10 +574,10 @@ category first and you must scan every category to find one tenant.
 <ul><li>A key is closer to a composite index than a filename.</li><li>Encode what you must query: owner, variant, and a uniqueness component.</li><li>A random segment prevents concurrent-upload collisions.</li><li>Prefixes drive listing and lifecycle — design them deliberately.</li><li>You cannot ALTER a key scheme; changing it rewrites every URL you have shared.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/storage/keys.ts</span><span class="lc-sub">Năm luật key, <code>buildKey()</code>, và comment SECURITY về đoạn <code>u&lt;id&gt;</code>.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 5987 — Content-Disposition filename*</span><span class="lc-sub">datatracker.ietf.org/doc/html/rfc5987 — cách tên file non-ASCII sống sót.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">AWS — Object key naming guidelines</span><span class="lc-sub">docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html — ký tự an toàn và ký tự nên tránh.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">OWASP — Insecure Direct Object Reference</span><span class="lc-sub">owasp.org — vì sao thiếu phép kiểm quyền sở hữu là một lỗ hổng, không phải một thiếu sót nhỏ.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/storage/keys.ts</span><span class="lc-sub">Five key rules, <code>buildKey()</code>, and the SECURITY comment about the segment <code>u&lt;id&gt;</code>.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 5987 — Content-Disposition filename*</span><span class="lc-sub">datatracker.ietf.org/doc/html/rfc5987 — how a non-ASCII file name survives.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">AWS — Object key naming guidelines</span><span class="lc-sub">docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html — safe characters and characters to avoid.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">OWASP — Insecure Direct Object Reference</span><span class="lc-sub">owasp.org — why a missing ownership check is a vulnerability, not a small oversight.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 5 · Bài 5.2</span>
@@ -981,10 +981,10 @@ wrong — pass -threads explicitly and size it as cores ÷ workers.
 <ul><li>Moving work to a background job owes three things: progress, idempotent retries, and cleanup.</li><li>Store status so the client can poll or subscribe to progress.</li><li>Retries are inevitable; make the worker idempotent with deterministic output keys.</li><li>Abandoned or half-done uploads become orphans — sweep them on a schedule.</li><li>Return a placeholder immediately; fill in the real URL when the job completes.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/routes/upload.routes.ts</span><span class="lc-sub">Bảng <code>pending_uploads</code> với hạn 24 giờ và cron dọn mồ côi.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">BullMQ — retries and backoff</span><span class="lc-sub">docs.bullmq.io/guide/retrying-failing-jobs — chính sách retry và job chết.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — Server-Sent Events</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/API/Server-sent_events — thay cho polling khi lượng poll thành vấn đề.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Object Storage course — Chapter 6.3</span><span class="lc-sub">Reconciliation hai chiều cho object mồ côi, và vì sao cần hai lượt trước khi xoá.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/routes/upload.routes.ts</span><span class="lc-sub">The table <code>pending_uploads</code> with a 24-hour expiry and the orphan clean-up cron.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">BullMQ — retries and backoff</span><span class="lc-sub">docs.bullmq.io/guide/retrying-failing-jobs — the retry policy and dead jobs.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — Server-Sent Events</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/API/Server-sent_events — a replacement for polling once the number of polls becomes a problem.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Object Storage course — Chapter 6.3</span><span class="lc-sub">Two-way reconciliation for orphan objects, and why two passes are needed before deleting.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 5 · Bài 5.3</span>
@@ -1208,9 +1208,9 @@ là sai — hãy truyền -threads tường minh và đặt bằng số nhân ÷
         timeLimitSeconds: 400,
         questions: [
           {
-            question: 'A new route calls <code>sharp()</code> and <code>provider.put()</code> directly instead of <code>uploadImage()</code>. What breaks — and only on that route?|||Một route mới gọi thẳng <code>sharp()</code> và <code>provider.put()</code> thay vì <code>uploadImage()</code>. Cái gì hỏng — và chỉ hỏng trên route đó?',
+            question: 'A new route calls `sharp()` and `provider.put()` directly instead of `uploadImage()`. What breaks — and only on that route?|||Một route mới gọi thẳng `sharp()` và `provider.put()` thay vì `uploadImage()`. Cái gì hỏng — và chỉ hỏng trên route đó?',
             options: [
-              'The pixel budget and concurrency gate (so the decompression bomb works again), EXIF rotation, the SVG rejection, the u&lt;id&gt; ownership segment, and the output-format key rule. Each is a bug that exists only on the bypassing route, which is what makes them hard to find — the feature works everywhere you tested. Enforce with a CI grep, not a review convention.|||Ngân sách pixel và cổng concurrency (nên decompression bomb chạy lại được), xoay EXIF, việc từ chối SVG, đoạn quyền sở hữu u&lt;id&gt;, và luật key theo format output. Mỗi cái là một bug chỉ tồn tại trên route đi vòng, đó là điều khiến chúng khó tìm — tính năng chạy tốt ở mọi chỗ bạn đã thử. Hãy thi hành bằng grep trong CI, không phải bằng quy ước review.',
+              'The pixel budget and concurrency gate (so the decompression bomb works again), EXIF rotation, the SVG rejection, the u<id> ownership segment, and the output-format key rule. Each is a bug that exists only on the bypassing route, which is what makes them hard to find — the feature works everywhere you tested. Enforce with a CI grep, not a review convention.|||Ngân sách pixel và cổng concurrency (nên decompression bomb chạy lại được), xoay EXIF, việc từ chối SVG, đoạn quyền sở hữu u<id>, và luật key theo format output. Mỗi cái là một bug chỉ tồn tại trên route đi vòng, đó là điều khiến chúng khó tìm — tính năng chạy tốt ở mọi chỗ bạn đã thử. Hãy thi hành bằng grep trong CI, không phải bằng quy ước review.',
               'Nothing — Sharp applies its own defaults|||Không gì — Sharp tự áp mặc định của nó',
               'Only the logging line is lost|||Chỉ mất dòng log',
               'The route will fail to compile|||Route sẽ không biên dịch được',
@@ -1218,7 +1218,7 @@ là sai — hãy truyền -threads tường minh và đặt bằng số nhân ÷
             correctIndex: 0, points: 1,
           },
           {
-            question: 'Why does <code>buildKey()</code> throw away the user\'s original filename and keep only the extension?|||Vì sao <code>buildKey()</code> vứt bỏ tên file gốc của người dùng và chỉ giữ extension?',
+            question: 'Why does `buildKey()` throw away the user\'s original filename and keep only the extension?|||Vì sao `buildKey()` vứt bỏ tên file gốc của người dùng và chỉ giữ extension?',
             options: [
               'Four reasons: no shell/path metacharacters ever reach a key (the Chapter 3 injection travelled exactly that path), no NFC-vs-NFD unicode lookup problems, no information disclosure through public URLs, and no collisions between users uploading "avatar.png". Store the original name in a DB column and apply it at download time via Content-Disposition with the RFC 5987 filename*=UTF-8\'\' form.|||Bốn lý do: không ký tự đặc biệt shell/đường dẫn nào chạm tới key (vụ injection Chương 3 đi đúng con đường đó), không có vấn đề tra cứu unicode NFC-vs-NFD, không rò rỉ thông tin qua URL công khai, và không đụng độ giữa những người cùng upload "avatar.png". Lưu tên gốc vào một cột DB và áp lúc tải xuống qua Content-Disposition với dạng RFC 5987 filename*=UTF-8\'\'.',
               'Only to keep keys short|||Chỉ để key ngắn gọn',
@@ -1228,7 +1228,7 @@ là sai — hãy truyền -threads tường minh và đặt bằng số nhân ÷
             correctIndex: 0, points: 1,
           },
           {
-            question: 'A transcode worker calls <code>buildKey()</code> to name its output variants. The queue redelivers the job. What happens?|||Một worker transcode gọi <code>buildKey()</code> để đặt tên cho variant output. Hàng đợi giao lại job đó. Chuyện gì xảy ra?',
+            question: 'A transcode worker calls `buildKey()` to name its output variants. The queue redelivers the job. What happens?|||Một worker transcode gọi `buildKey()` để đặt tên cho variant output. Hàng đợi giao lại job đó. Chuyện gì xảy ra?',
             options: [
               'buildKey() embeds Date.now() and random bytes, so the retry writes a SECOND complete set of variants under fresh keys. The DB points at the newest set; the first set becomes orphans no cleanup job knows about. Derive worker output keys deterministically from the input key so a retry overwrites rather than duplicates.|||buildKey() nhúng Date.now() và byte ngẫu nhiên, nên lần retry ghi ra nguyên một bộ variant THỨ HAI dưới key mới. DB trỏ vào bộ mới nhất; bộ đầu thành mồ côi mà không job dọn dẹp nào biết. Hãy suy key output của worker một cách tất định từ key input để lần retry ghi đè chứ không nhân đôi.',
               'Nothing — the queue guarantees exactly-once delivery|||Không gì — hàng đợi bảo đảm giao đúng một lần',

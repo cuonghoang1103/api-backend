@@ -5,7 +5,7 @@
  * Sự cố có nguồn: CVE-2018-7160 (DNS rebinding vào inspector, sửa trong bản bảo mật Node tháng 3/2018: 6.14.0, 8.11.0, 9.10.0).
  * Mã: scratchpad/dbg/lab/ch3/3-4 + tools/ke-xau.mjs.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const OUT_USR1 = `<div class="out">$ node dist/app.js &amp;                     # started WITHOUT --inspect (like most production-style runs)
 LabFlow API: http://127.0.0.1:43000
@@ -94,11 +94,11 @@ ws.send(JSON.stringify({ id: 1, method: 'Runtime.evaluate', params: {
 ws.addEventListener('message', (e) =&gt; { const m = JSON.parse(e.data); if (m.id === 1) { console.log(m.result.result.value); ws.close(); } });</code></pre>`;
 
 const NGUON = [
-  nguon('🟢', 'Node.js — Debugging guide: Security implications', 'Cổng inspector cho toàn quyền thực thi; không bind IP công khai; dùng SSH tunnel.', 'https://nodejs.org/en/learn/getting-started/debugging#security-implications'),
-  nguon('🛡️', 'Node.js — March 2018 security releases (CVE-2018-7160)', 'DNS rebinding: trang web độc hại gắn được vào inspector trên máy lập trình viên; bản sửa kiểm Host header.', 'https://nodejs.org/en/blog/vulnerability/march-2018-security-releases/'),
-  nguon('📋', 'NVD — CVE-2018-7160', 'CVSS v3 8.8; sửa ở Node 6.14.0, 8.11.0, 9.10.0.', 'https://nvd.nist.gov/vuln/detail/CVE-2018-7160'),
-  nguon('🟦', 'VS Code — Remote debugging / attach (localRoot, remoteRoot)', 'Ánh xạ đường dẫn khi code chạy ở máy khác hoặc trong container.', 'https://code.visualstudio.com/docs/nodejs/nodejs-debugging#_remote-debugging'),
-  lienKet({ khoa: 'docker', bai: 'dk-13-2-hot-reload-debug', title: 'Docker 13.2 — hot reload và debugger trong container', sub: 'Compose, volume và nodemon trong container; bài này chỉ phần attach + bảo mật.', cta: 'Mở bài →' }),
+  nguon('🟢', 'Node.js — Debugging guide: Security implications', 'The inspector port gives full code execution; do not bind it to a public IP; use an SSH tunnel.|||Cổng inspector cho toàn quyền thực thi; không bind IP công khai; dùng SSH tunnel.', 'https://nodejs.org/en/learn/getting-started/debugging#security-implications'),
+  nguon('🛡️', 'Node.js — March 2018 security releases (CVE-2018-7160)', 'DNS rebinding: a malicious website could attach to the inspector on a developer\'s machine; the fix checks the Host header.|||DNS rebinding: trang web độc hại gắn được vào inspector trên máy lập trình viên; bản sửa kiểm Host header.', 'https://nodejs.org/en/blog/vulnerability/march-2018-security-releases/'),
+  nguon('📋', 'NVD — CVE-2018-7160', 'CVSS v3 8.8; fixed in Node 6.14.0, 8.11.0, 9.10.0.|||CVSS v3 8.8; sửa ở Node 6.14.0, 8.11.0, 9.10.0.', 'https://nvd.nist.gov/vuln/detail/CVE-2018-7160'),
+  nguon('🟦', 'VS Code — Remote debugging / attach (localRoot, remoteRoot)', 'Mapping paths when code runs on another machine or in a container.|||Ánh xạ đường dẫn khi code chạy ở máy khác hoặc trong container.', 'https://code.visualstudio.com/docs/nodejs/nodejs-debugging#_remote-debugging'),
+  lienKet({ khoa: 'docker', bai: 'dk-13-2-hot-reload-debug', title: 'Docker 13.2 — Edit and see it: hot reload, compose watch and a debugger in the container|||Docker 13.2 — hot reload và debugger trong container', sub: 'Compose, volumes and nodemon in a container; this lesson only covers attach + security.|||Compose, volume và nodemon trong container; bài này chỉ phần attach + bảo mật.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -181,7 +181,7 @@ ${OUT_KEXAU}
 <li>Remote machines: SSH tunnel, never a public inspector.</li>
 <li>Inspector access = run any code as that process (shown live; CVE-2018-7160).</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 3 · Bài 3.4</span>
@@ -256,7 +256,7 @@ ${OUT_KEXAU}
 <li>Máy ở xa: đường hầm SSH, không bao giờ để inspector công khai.</li>
 <li>Với tới inspector = chạy mã tuỳ ý dưới quyền tiến trình đó (đã chạy thật; CVE-2018-7160).</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

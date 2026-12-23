@@ -1793,7 +1793,7 @@ getComputedStyle($0).color + ' on ' + getComputedStyle($0).backgroundColor</code
             points: 1,
           },
           {
-            question: 'Building <code>.btn-lg { @apply btn px-8 }</code>, the output duplicates 7 of <code>.btn</code>\'s 9 declarations. Why does that matter?|||Dựng <code>.btn-lg { @apply btn px-8 }</code>, đầu ra trùng lặp 7 trên 9 khai báo của <code>.btn</code>. Vì sao chuyện đó quan trọng?',
+            question: 'Building `.btn-lg { @apply btn px-8 }`, the output duplicates 7 of `.btn`\'s 9 declarations. Why does that matter?|||Dựng `.btn-lg { @apply btn px-8 }`, đầu ra trùng lặp 7 trên 9 khai báo của `.btn`. Vì sao chuyện đó quan trọng?',
             options: [
               'It reverses the deduplication that was the whole economic case for utility CSS — stylesheet size goes back to tracking the number of component classes, like hand-written CSS|||Nó ĐẢO NGƯỢC khả năng khử trùng lặp vốn là toàn bộ luận điểm kinh tế của CSS tiện ích — kích thước bảng kiểu quay lại bám theo SỐ lớp component, y như CSS viết tay',
               'It causes a build warning that must be suppressed|||Nó gây một cảnh báo lúc dựng phải tắt đi',
@@ -1804,9 +1804,9 @@ getComputedStyle($0).color + ' on ' + getComputedStyle($0).backgroundColor</code
             points: 1,
           },
           {
-            question: 'Besides duplication, what else does <code>@apply</code> cost you in a React codebase?|||Ngoài trùng lặp, <code>@apply</code> còn làm bạn mất gì trong một kho mã React?',
+            question: 'Besides duplication, what else does `@apply` cost you in a React codebase?|||Ngoài trùng lặp, `@apply` còn làm bạn mất gì trong một kho mã React?',
             options: [
-              'tailwind-merge knows nothing about <code>.btn</code>, so <code>cn("btn", "px-8")</code> cannot resolve the conflict — Chapter 3\'s entire solution stops working for your custom classes|||tailwind-merge không biết gì về <code>.btn</code>, nên <code>cn("btn", "px-8")</code> KHÔNG phân giải được xung đột — toàn bộ lời giải của Chương 3 ngừng chạy với các lớp tuỳ biến của bạn',
+              'tailwind-merge knows nothing about `.btn`, so `cn("btn", "px-8")` cannot resolve the conflict — Chapter 3\'s entire solution stops working for your custom classes|||tailwind-merge không biết gì về `.btn`, nên `cn("btn", "px-8")` KHÔNG phân giải được xung đột — toàn bộ lời giải của Chương 3 ngừng chạy với các lớp tuỳ biến của bạn',
               'It disables dark mode variants|||Nó tắt các biến thể chế độ tối',
               'It prevents the content scanner from finding your files|||Nó ngăn bộ quét content tìm thấy file của bạn',
               'It requires ejecting from the PostCSS pipeline|||Nó đòi phải thoát khỏi đường ống PostCSS',
@@ -1815,7 +1815,7 @@ getComputedStyle($0).color + ' on ' + getComputedStyle($0).backgroundColor</code
             points: 1,
           },
           {
-            question: 'What are the four mechanical requirements once a component accepts <code>className</code>?|||Bốn yêu cầu MÁY MÓC khi một component đã nhận <code>className</code> là gì?',
+            question: 'What are the four mechanical requirements once a component accepts `className`?|||Bốn yêu cầu MÁY MÓC khi một component đã nhận `className` là gì?',
             options: [
               'Merge it LAST via cn(), spread the remaining props, forward the ref if it wraps a DOM element, and document which element it lands on|||Hợp nhất nó CUỐI qua cn(), trải các prop còn lại, chuyển tiếp ref nếu nó bọc một thẻ DOM, và ghi tài liệu nó rơi lên thẻ nào',
               'Type it as string, default it to empty, validate it, and memoize it|||Khai kiểu string, mặc định rỗng, kiểm tra hợp lệ, và ghi nhớ nó',
@@ -1826,9 +1826,9 @@ getComputedStyle($0).color + ' on ' + getComputedStyle($0).backgroundColor</code
             points: 1,
           },
           {
-            question: 'Why is "no <code>className</code> prop at all" sometimes the RIGHT choice?|||Vì sao "KHÔNG có prop <code>className</code>" đôi khi là lựa chọn ĐÚNG?',
+            question: 'Why is "no `className` prop at all" sometimes the RIGHT choice?|||Vì sao "KHÔNG có prop `className`" đôi khi là lựa chọn ĐÚNG?',
             options: [
-              'It is what makes a design system actually constrain anything — an open className prop is the path of least resistance, and ends with eleven visually distinct buttons all rendered by &lt;Button&gt;|||Nó là thứ khiến một hệ thiết kế THẬT SỰ ràng buộc được gì đó — một prop className mở là con đường ít kháng cự nhất, và kết thúc bằng mười một cái nút khác nhau về thị giác đều dựng bởi &lt;Button&gt;',
+              'It is what makes a design system actually constrain anything — an open className prop is the path of least resistance, and ends with eleven visually distinct buttons all rendered by <Button>|||Nó là thứ khiến một hệ thiết kế THẬT SỰ ràng buộc được gì đó — một prop className mở là con đường ít kháng cự nhất, và kết thúc bằng mười một cái nút khác nhau về thị giác đều dựng bởi <Button>',
               'It improves runtime performance measurably|||Nó cải thiện hiệu năng lúc chạy một cách đo được',
               'TypeScript cannot type optional string props safely|||TypeScript không khai kiểu an toàn được cho prop string tuỳ chọn',
               'It is required for server components|||Nó là bắt buộc với server component',
@@ -1837,7 +1837,7 @@ getComputedStyle($0).color + ' on ' + getComputedStyle($0).backgroundColor</code
             points: 1,
           },
           {
-            question: 'This repo uses <code>cva</code> zero times across 1,678 component files. What is the right reading?|||Kho này dùng <code>cva</code> không lần nào trên 1.678 tệp component. Cách đọc đúng là gì?',
+            question: 'This repo uses `cva` zero times across 1,678 component files. What is the right reading?|||Kho này dùng `cva` không lần nào trên 1.678 tệp component. Cách đọc đúng là gì?',
             options: [
               'Most components are single-axis or no-axis, so an if-chain expresses them fine — the signal to adopt cva is the first COMPOUND case (a rule depending on two axes at once), not the number of variants|||Phần lớn component là một-trục hoặc không-trục, nên một chuỗi if diễn đạt chúng ổn — tín hiệu để nhận cva là ca GHÉP đầu tiên (một quy tắc phụ thuộc hai trục cùng lúc), không phải SỐ biến thể',
               'The team was unaware of cva and should migrate every one of them|||Đội ngũ không biết tới cva và nên di trú tất cả',

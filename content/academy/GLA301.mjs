@@ -38,10 +38,10 @@ const taiLieu = doc('gla301-0-0-tai-lieu', '📚 Course materials & references||
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>
 <ol>
-<li><strong>Foundation / exam core</strong> — vai trò vận tải hàng không, cấu trúc ngành, IATA/ICAO.</li>
-<li><strong>Practice</strong> — đọc mẫu AWB thật, tính trọng lượng tính cước cho vài lô hàng giả định.</li>
-<li><strong>Go deeper</strong> — hàng nguy hiểm (DGR), an ninh hàng không, đại lý giao nhận &amp; đa phương thức.</li>
-<li><strong>Job-ready</strong> — theo dõi xu hướng e-freight, SAF, và thị trường hàng không Việt Nam (Long Thành).</li>
+<li><strong>Foundation / exam core</strong> — the role of air transport, the structure of the industry, IATA/ICAO.</li>
+<li><strong>Practice</strong> — read a real AWB form and work out the chargeable weight of a few made-up shipments.</li>
+<li><strong>Go deeper</strong> — dangerous goods (DGR), aviation security, freight forwarders &amp; multimodal transport.</li>
+<li><strong>Job-ready</strong> — follow the trends in e-freight, SAF and the Vietnamese aviation market (Long Thành).</li>
 </ol></div>`,
     `<span class="eyebrow">GLA301 · Tài liệu</span>
 <h2>Trung tâm tài liệu tham khảo</h2>
@@ -505,15 +505,15 @@ export default {
     requirements: 'Kiến thức nền về logistics/chuỗi cung ứng (tương đương môn nhập môn logistics). Nên đọc trước tài liệu IATA cơ bản về AWB.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình (Wittmer/Bieger, Mangan), tài liệu IATA/ICAO, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Vận tải hàng không trong logistics, lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan & vai trò|||Chapter 1 — Overview & role', description: 'Đặc điểm vận tải hàng không, hàng phù hợp, belly cargo/freighter.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Cấu trúc ngành|||Chapter 2 — Industry structure', description: 'Hãng bay, sân bay, hub-and-spoke, IATA vs ICAO.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Vận tải hàng hoá & quy trình|||Chapter 3 — Air cargo & process', description: 'Quy trình air cargo, ULD, forwarder, GSA.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Chứng từ & hải quan|||Chapter 4 — Documents & customs', description: 'Air Waybill (Master/House), chứng từ kèm, thủ tục hải quan.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Giá cước & phụ phí|||Chapter 5 — Rates & surcharges', description: 'Trọng lượng tính cước, cơ cấu giá, phụ phí, ví dụ tính toán.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — An ninh, an toàn & hàng nguy hiểm|||Chapter 6 — Security, safety & DGR', description: 'Khung an ninh, weight & balance, 9 nhóm DGR.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Đại lý giao nhận & đa phương thức|||Chapter 7 — Forwarders & multimodal', description: 'Forwarder, GSA/GSSA, Road Feeder Service.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Xu hướng & Việt Nam|||Chapter 8 — Trends & Vietnam', description: 'e-freight, SAF/CORSIA, vận tải hàng không Việt Nam.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình (Wittmer/Bieger, Mangan), tài liệu IATA/ICAO, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Vận tải hàng không trong logistics, lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — Overview & role|||Chương 1 — Tổng quan & vai trò', description: 'Đặc điểm vận tải hàng không, hàng phù hợp, belly cargo/freighter.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Industry structure|||Chương 2 — Cấu trúc ngành', description: 'Hãng bay, sân bay, hub-and-spoke, IATA vs ICAO.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Air cargo & process|||Chương 3 — Vận tải hàng hoá & quy trình', description: 'Quy trình air cargo, ULD, forwarder, GSA.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Documents & customs|||Chương 4 — Chứng từ & hải quan', description: 'Air Waybill (Master/House), chứng từ kèm, thủ tục hải quan.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Rates & surcharges|||Chương 5 — Giá cước & phụ phí', description: 'Trọng lượng tính cước, cơ cấu giá, phụ phí, ví dụ tính toán.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Security, safety & DGR|||Chương 6 — An ninh, an toàn & hàng nguy hiểm', description: 'Khung an ninh, weight & balance, 9 nhóm DGR.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Forwarders & multimodal|||Chương 7 — Đại lý giao nhận & đa phương thức', description: 'Forwarder, GSA/GSSA, Road Feeder Service.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Trends & Vietnam|||Chương 8 — Xu hướng & Việt Nam', description: 'e-freight, SAF/CORSIA, vận tải hàng không Việt Nam.', lessons: [c8, c8q] },
   ],
 };

@@ -399,7 +399,7 @@ total: 6 students, 3 family names</pre>
   dauVao: { en: 'names.txt.', vi: 'names.txt.' },
   dauRa: { en: 'One line per family name, then the total.', vi: 'Mỗi họ một dòng, rồi tổng.' },
   main: 'Main',
-  quyTac: [{ id: 'R1', en: 'explicit UTF-8 when reading', vi: 'chỉ rõ UTF-8 khi đọc', re: String.raw`UTF_8|"UTF-8"`, need: true }],
+  quyTac: [{ id: 'R1', en: 'explicit UTF-8 when reading', vi: 'chỉ rõ UTF-8 khi đọc', re: String.raw`UTF_8|"(?:UTF-?8|utf-?8)"`, chuoi: true, need: true }],
   tep: {
     'Main.java': j`
 import java.io.BufferedReader;
@@ -454,6 +454,9 @@ public class Main {
     { ten: { en: 'the example', vi: 'ví dụ' }, vao: '', tepCa: { 'names.txt': 'Nguyễn Văn An\nTrần Thị Bình\n\nLê Hoa\n  Nguyễn   Thị Chi \nTrần Minh\nNguyễn Đức Duy\n' } },
     { ten: { en: 'ties between families, accents', vi: 'hoà giữa các họ, dấu' }, vao: '', tepCa: { 'names.txt': 'Đỗ An\nĐặng Bình\nĐỗ Chi\nĐặng Dung\nPhạm Em\n' }, an: true },
     { ten: { en: 'an empty file', vi: 'tệp rỗng' }, vao: '', tepCa: { 'names.txt': '' }, an: true },
+  ],
+  dung: [
+    { ten: "bảng mã viết bằng chuỗi \"UTF-8\"", thay: [["Main.java", "StandardCharsets.UTF_8", "\"UTF-8\""]] },
   ],
   goiY: [
     { en: 'new InputStreamReader(new FileInputStream("names.txt"), StandardCharsets.UTF_8) — FileReader on JDK 8–17 Windows would read the accents as garbage.', vi: 'new InputStreamReader(new FileInputStream("names.txt"), StandardCharsets.UTF_8) — FileReader trên Windows với JDK 8–17 đọc dấu thành ký tự rác.' },

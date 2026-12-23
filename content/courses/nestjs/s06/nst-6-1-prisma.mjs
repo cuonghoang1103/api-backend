@@ -5,20 +5,20 @@
  * generate, env() đòi DATABASE_URL cả khi generate, .env không tự nạp), b61/nhieu-pool.ts (PrismaService khai ở 3 module ⇒ 3 bản, 15 kết
  * nối vs 5), b61/khoi-dong.ts (lazy: nghe cổng rồi 500 P1001; eager: thoát mã 1), b61/rooms (repository + test đơn vị/tích hợp, Vitest 4.1.12).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'prisma-orm', bai: 'pr-0-2-cai-dat', title: 'Prisma ORM 0.2 — Cho Prisma chạy lên', sub: 'Prisma từ số 0: schema, generate, migrate — phần nền bài này không dạy lại.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'prisma-orm', bai: 'pr-9-4-connection-pool', title: 'Prisma ORM 9.4 — Connection pool, tính bằng số học', sub: 'Vì sao 15 kết nối thay vì 5 là chuyện lớn: max_connections và cách tính pool.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'prisma-orm', bai: 'pr-11-5-vong-doi-client', title: 'Prisma ORM 11.5 — Một client, và nó nên chết như thế nào', sub: 'Vòng đời PrismaClient ngoài Nest: một bản, đóng đúng lúc.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-2-4-scope-lifecycle', title: 'NestJS 2.4 — Scope và lifecycle hook', sub: 'onModuleInit/onModuleDestroy và enableShutdownHooks mà PrismaService dựa vào.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'prisma-orm', bai: 'pr-0-2-cai-dat', title: 'Prisma ORM 0.2 — Getting Prisma running|||Prisma ORM 0.2 — Cho Prisma chạy lên', sub: 'Prisma from scratch: schema, generate, migrate; the base this lesson does not repeat.|||Prisma từ số 0: schema, generate, migrate — phần nền bài này không dạy lại.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'prisma-orm', bai: 'pr-9-4-connection-pool', title: 'Prisma ORM 9.4 — The connection pool, sized by arithmetic|||Prisma ORM 9.4 — Connection pool, tính bằng số học', sub: 'Why 15 connections instead of 5 is a big deal: max_connections and how to size the pool.|||Vì sao 15 kết nối thay vì 5 là chuyện lớn: max_connections và cách tính pool.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'prisma-orm', bai: 'pr-11-5-vong-doi-client', title: 'Prisma ORM 11.5 — One client, and how it should die|||Prisma ORM 11.5 — Một client, và nó nên chết như thế nào', sub: 'The PrismaClient lifecycle outside Nest: one instance, closed at the right time.|||Vòng đời PrismaClient ngoài Nest: một bản, đóng đúng lúc.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-2-4-scope-lifecycle', title: 'NestJS 2.4 — Scopes and lifecycle hooks: singleton, request, transient, startup and shutdown|||NestJS 2.4 — Scope và lifecycle hook', sub: 'onModuleInit/onModuleDestroy and enableShutdownHooks, which PrismaService relies on.|||onModuleInit/onModuleDestroy và enableShutdownHooks mà PrismaService dựa vào.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'NestJS — Prisma recipe', 'Cách tài liệu chính thức nối PrismaClient vào Nest.', 'https://docs.nestjs.com/recipes/prisma'),
-  nguon('📘', 'Prisma — Editing a migration', 'migrate dev --create-only, sửa SQL rồi mới áp.', 'https://www.prisma.io/docs/orm/prisma-migrate/workflows/customizing-migrations'),
+  nguon('📘', 'NestJS — Prisma recipe', 'How the official docs connect PrismaClient to Nest.|||Cách tài liệu chính thức nối PrismaClient vào Nest.', 'https://docs.nestjs.com/recipes/prisma'),
+  nguon('📘', 'Prisma — Editing a migration', 'migrate dev --create-only, edit the SQL, then apply it.|||migrate dev --create-only, sửa SQL rồi mới áp.', 'https://www.prisma.io/docs/orm/prisma-migrate/workflows/customizing-migrations'),
 ].join('\n');
 const OUT_BAY = "$ npm i -D prisma && npm i @prisma/client\n$ npm ls\nbay@1.0.0 /home/sv/bay\n+-- @prisma/client@7.10.1\n`-- prisma@8.0.0-rc.35\n\n$ npx prisma --version\n8.0.0-rc.35\n$ npm view prisma dist-tags.latest\n8.0.0-rc.35\n$ npm view @prisma/client dist-tags.latest\n7.10.1";
 const MA_SCHEMA = "generator client {\n  provider     = \"prisma-client\"\n  output       = \"../src/generated/prisma\"\n  moduleFormat = \"esm\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n\nmodel Room {\n  id       Int       @id @default(autoincrement())\n  code     String    @unique\n  capacity Int\n  bookings Booking[]\n}\n\nmodel Booking {\n  id        Int      @id @default(autoincrement())\n  roomId    Int\n  room      Room     @relation(fields: [roomId], references: [id])\n  studentId String\n  start     DateTime @db.Timestamptz(3)\n  end       DateTime @db.Timestamptz(3)\n  status    String   @default(\"PENDING\")\n  version   Int      @default(1)\n  createdAt DateTime @default(now()) @db.Timestamptz(3)\n\n  @@index([roomId, start])\n}\n\nmodel AuditLog {\n  id     Int    @id @default(autoincrement())\n  action String @db.VarChar(20)\n  detail String\n}";
@@ -140,8 +140,8 @@ constructor(c: ConfigService&lt;Env, true&gt;) {
 <li>Connect in <code>onModuleInit</code> so a bad database fails the start (exit 1), and disconnect in <code>onModuleDestroy</code>.</li>
 <li>A repository layer is optional; when used, an abstract class is the token and an in-memory implementation makes unit tests database-free.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -241,8 +241,8 @@ constructor(c: ConfigService&lt;Env, true&gt;) {
 <li>Kết nối trong <code>onModuleInit</code> để DB hỏng thì khởi động hỏng (mã 1), ngắt trong <code>onModuleDestroy</code>.</li>
 <li>Tầng repository là tuỳ chọn; khi dùng, lớp trừu tượng làm token và bản trong bộ nhớ giúp test đơn vị không cần DB.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

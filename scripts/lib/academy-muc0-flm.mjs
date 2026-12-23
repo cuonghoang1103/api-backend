@@ -34,14 +34,19 @@ export async function ganMuc0Flm(spec, specFile) {
   const dir = path.dirname(path.resolve(specFile));
   const trongCourse = !spec.sections && Array.isArray(spec.course.sections);
   const secs = (trongCourse ? spec.course.sections : spec.sections) || [];
-  const daCo = new Set(secs.map((s) => s.title));
-  const muc0 = (await napNeuCo(path.join(dir, '_muc0-flm', `${ma}.mjs`))).filter((s) => !daCo.has(s.title));
+  // "Đã có" = trùng tên VÀ chung ít nhất một bài. Chỉ so tên thì chương tự soạn trùng tên chương cũ ("Chapter 4 — Normalization")
+  // bị bỏ cả chương (23/12/2026: 12 môn, lộ ra khi đảo lại tên VI|||EN cho đúng EN|||VI).
+  const slugBai = new Map();
+  for (const s of secs) for (const l of s.lessons || []) if (l.slug) slugBai.set(`${s.title}\n${l.slug}`, true);
+  const tenCu = new Set(secs.map((s) => s.title));
+  const daCo = (s) => tenCu.has(s.title) && (!s.lessons?.length || s.lessons.some((l) => slugBai.has(`${s.title}\n${l.slug}`)));
+  const muc0 = (await napNeuCo(path.join(dir, '_muc0-flm', `${ma}.mjs`))).filter((s) => !daCo(s));
   // KHOÁ FLM trọn (chương ↔ buổi, slide đặt đúng buổi, thi, tài liệu) — academy-khoa-flm.mjs — thắng
   // chương slide rời (academy-slide-flm.mjs, chỉ dùng cho môn có Mục 0 làm tay).
   const khoa = await napNeuCo(path.join(dir, '_khoa-flm', `${ma}.mjs`));
   // Môn trường KHÔNG công bố syllabus ⇒ khoá TỰ SOẠN (agent, theo content/academy/_HOP-DONG-TU-SOAN.md) ở _tu-soan/.
   const tuSoan = khoa.length ? [] : await napNeuCo(path.join(dir, '_tu-soan', `${ma}.mjs`));
-  const slide = (khoa.length ? khoa : tuSoan.length ? tuSoan : await napNeuCo(path.join(dir, '_slide-flm', `${ma}.mjs`))).filter((s) => !daCo.has(s.title));
+  const slide = (khoa.length ? khoa : tuSoan.length ? tuSoan : await napNeuCo(path.join(dir, '_slide-flm', `${ma}.mjs`))).filter((s) => !daCo(s));
   if (!muc0.length && !slide.length) return spec;
   // Môn đã có Mục 0 / tài liệu / giới thiệu làm tay ở đầu ⇒ chương slide đứng SAU khối mở đầu đó, trước nội dung.
   let mo = 0;

@@ -34,15 +34,15 @@ const taiLieu = doc('mkg101-0-0-tai-lieu', '📚 Course materials & references||
 </ul>
 <h3>🛠️ Tools</h3>
 <ul>
-<li><a href="https://www.canva.com/" target="_blank" rel="noopener">Canva</a> — dựng bảng SWOT, sơ đồ tổ chức, moodboard thương hiệu</li>
-<li><a href="https://miro.com/" target="_blank" rel="noopener">Miro</a> — bảng trắng cộng tác cho hoạch định &amp; brainstorm</li>
+<li><a href="https://www.canva.com/" target="_blank" rel="noopener">Canva</a> — build SWOT tables, organisation charts and brand moodboards</li>
+<li><a href="https://miro.com/" target="_blank" rel="noopener">Miro</a> — a collaborative whiteboard for planning &amp; brainstorming</li>
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>
 <ol>
-<li><strong>Foundation / exam core</strong> — bốn chức năng quản trị (POLC), vai trò nhà quản trị, khái niệm marketing cốt lõi.</li>
-<li><strong>Practice</strong> — phân tích một doanh nghiệp thật qua lăng kính SWOT + 4P.</li>
-<li><strong>Go deeper</strong> — STP, hành vi người tiêu dùng, thương hiệu &amp; marketing số.</li>
-<li><strong>Job-ready</strong> — viết một bản kế hoạch marketing ngắn cho một sản phẩm cụ thể.</li>
+<li><strong>Foundation / exam core</strong> — the four management functions (POLC), the roles of a manager, core marketing concepts.</li>
+<li><strong>Practice</strong> — analyse a real company through SWOT + 4P.</li>
+<li><strong>Go deeper</strong> — STP, consumer behaviour, branding &amp; digital marketing.</li>
+<li><strong>Job-ready</strong> — write a short marketing plan for one specific product.</li>
 </ol></div>`,
     `<span class="eyebrow">MKG101 · Tài liệu</span>
 <h2>Trung tâm tài liệu tham khảo</h2>
@@ -540,15 +540,15 @@ export default {
     requirements: 'Không yêu cầu kiến thức nền — môn nhập môn kỳ 1 khối Quản trị Kinh doanh (BBA).',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Quản trị là gì, marketing là gì, lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan quản trị & vai trò nhà quản trị|||Chapter 1 — Management overview & roles', description: 'POLC, ba cấp quản trị, vai trò Mintzberg.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Hoạch định & ra quyết định|||Chapter 2 — Planning & decision making', description: 'Sứ mệnh/mục tiêu, SWOT, quy trình ra quyết định.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Tổ chức & lãnh đạo|||Chapter 3 — Organizing & leading', description: 'Cấu trúc tổ chức, lãnh đạo vs quản trị, động viên.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Kiểm soát & quản trị hiện đại|||Chapter 4 — Controlling & modern management', description: 'Quy trình kiểm soát, KPI, xu hướng hiện đại.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Tổng quan marketing & định hướng khách hàng|||Chapter 5 — Marketing overview & customer orientation', description: 'Định nghĩa marketing, 5 quan điểm quản trị marketing.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Môi trường marketing & hành vi tiêu dùng|||Chapter 6 — Environment & consumer behavior', description: 'PESTEL, quy trình quyết định mua.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Marketing mix (4P/7P) & STP|||Chapter 7 — Marketing mix & STP', description: '4P/7P, phân khúc-mục tiêu-định vị.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Thương hiệu, marketing số & tích hợp|||Chapter 8 — Branding, digital & integration', description: 'Brand equity, marketing số, nối lại quản trị-marketing.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Quản trị là gì, marketing là gì, lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — Management overview & roles|||Chương 1 — Tổng quan quản trị & vai trò nhà quản trị', description: 'POLC, ba cấp quản trị, vai trò Mintzberg.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Planning & decision making|||Chương 2 — Hoạch định & ra quyết định', description: 'Sứ mệnh/mục tiêu, SWOT, quy trình ra quyết định.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Organizing & leading|||Chương 3 — Tổ chức & lãnh đạo', description: 'Cấu trúc tổ chức, lãnh đạo vs quản trị, động viên.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Controlling & modern management|||Chương 4 — Kiểm soát & quản trị hiện đại', description: 'Quy trình kiểm soát, KPI, xu hướng hiện đại.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Marketing overview & customer orientation|||Chương 5 — Tổng quan marketing & định hướng khách hàng', description: 'Định nghĩa marketing, 5 quan điểm quản trị marketing.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Environment & consumer behavior|||Chương 6 — Môi trường marketing & hành vi tiêu dùng', description: 'PESTEL, quy trình quyết định mua.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Marketing mix & STP|||Chương 7 — Marketing mix (4P/7P) & STP', description: '4P/7P, phân khúc-mục tiêu-định vị.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Branding, digital & integration|||Chương 8 — Thương hiệu, marketing số & tích hợp', description: 'Brand equity, marketing số, nối lại quản trị-marketing.', lessons: [c8, c8q] },
   ],
 };

@@ -142,15 +142,15 @@ ${ra(OUT['11-4/fake-react'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">Map</span><span class="v">bảng ánh xạ — cặp khoá/giá trị, khoá giữ đúng kiểu.</span></div>
-  <div class="kv"><span class="k">Set</span><span class="v">tập hợp — mỗi giá trị xuất hiện một lần.</span></div>
-  <div class="kv"><span class="k">reference</span><span class="v">tham chiếu — "bảng tên" trỏ tới một object.</span></div>
-  <div class="kv"><span class="k">primitive value</span><span class="v">giá trị nguyên thuỷ — số, chuỗi, boolean… chép là chép giá trị.</span></div>
-  <div class="kv"><span class="k">mutate</span><span class="v">sửa tại chỗ — thay đổi chính object/mảng đang có.</span></div>
-  <div class="kv"><span class="k">immutable update</span><span class="v">cập nhật bất biến — tạo bản mới chứa thay đổi, giữ nguyên bản cũ.</span></div>
-  <div class="kv"><span class="k">shallow / deep copy</span><span class="v">chép nông / chép sâu — chỉ tầng đầu / mọi tầng.</span></div>
-  <div class="kv"><span class="k">spread (...)</span><span class="v">toán tử trải — chép các phần tử/thuộc tính vào mảng/object mới.</span></div>
-  <div class="kv"><span class="k">nullish (??)</span><span class="v">toán tử "rỗng" — lấy vế phải khi vế trái là null/undefined.</span></div>
+  <div class="kv"><span class="k">Map</span><span class="v">bảng ánh xạ — key/value pairs; keys keep their type.</span></div>
+  <div class="kv"><span class="k">Set</span><span class="v">tập hợp — each value appears once.</span></div>
+  <div class="kv"><span class="k">reference</span><span class="v">tham chiếu — a "name tag" pointing to an object.</span></div>
+  <div class="kv"><span class="k">primitive value</span><span class="v">giá trị nguyên thuỷ — numbers, strings, booleans…; copying copies the value.</span></div>
+  <div class="kv"><span class="k">mutate</span><span class="v">sửa tại chỗ — changes the existing object/array itself.</span></div>
+  <div class="kv"><span class="k">immutable update</span><span class="v">cập nhật bất biến — makes a new version with the change and keeps the old one.</span></div>
+  <div class="kv"><span class="k">shallow / deep copy</span><span class="v">chép nông / chép sâu — only the top level / every level.</span></div>
+  <div class="kv"><span class="k">spread (...)</span><span class="v">toán tử trải — copies elements/properties into a new array/object.</span></div>
+  <div class="kv"><span class="k">nullish (??)</span><span class="v">toán tử "rỗng" — takes the right side when the left is null/undefined.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

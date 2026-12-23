@@ -10,7 +10,7 @@
  * Nguồn (GET 200, 24/11/2026): RFC 9457; body-parser README (entity.too.large 413…); node-postgres Client (query_timeout);
  * Zod docs error-customization (locales); Wikipedia Twitter (05/08/2022, 5,4 triệu tài khoản).
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { ve, lienKet, spring, nguon } from '../_chung.mjs';
 
 const SOAT_CA = `const ca = [
   ['JSON hỏng', 'POST', '/posts', { headers: J, body: '{"title":' }],
@@ -303,19 +303,19 @@ const CP3_DIFF = `+// Từ bài 5.3 mỗi lỗi có requestId RIÊNG (khác nhau
 +  saiMk.ma === 401 &amp;&amp; boMa(saiMk) === boMa(khongCo),`;
 
 const THE = [
-  lienKet({ khoa: 'api-design', bai: 'api-2-1-problem-details', title: 'API Design 2.1 — Problem Details (RFC 9457)', sub: 'Định dạng lỗi chuẩn của IETF — so với hình dạng gọn của ChiaSe.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'api-design', bai: 'api-2-2-validation', title: 'API Design 2.2 — Kiểm dữ liệu vào ngay cửa', sub: 'Schema, object strict, 415 và 422.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-4-xu-ly-loi', title: 'Node.js 5.4 — Xử lý lỗi tập trung', sub: 'Middleware lỗi của Express, bài khái niệm gốc.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-15-2-request-id', title: 'Node.js 15.2 — Một mã số xuyên qua mọi tầng', sub: 'Request id, AsyncLocalStorage, log có ngữ cảnh.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'prisma-orm', bai: 'pr-7-4-timeout', title: 'Prisma ORM 7.4 — Timeout, thử lại và tính idempotent', sub: 'Mọi loại timeout của Prisma + pg, chuyên sâu.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-2-1-problem-details', title: 'API Design 2.1 — Problem Details (RFC 9457)', sub: 'The IETF standard error format — compared with the compact shape ChiaSe uses.|||Định dạng lỗi chuẩn của IETF — so với hình dạng gọn của ChiaSe.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-2-2-validation', title: 'API Design 2.2 — Validating input at the edge|||API Design 2.2 — Kiểm dữ liệu vào ngay cửa', sub: 'Schemas, strict objects, 415 and 422.|||Schema, object strict, 415 và 422.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-4-xu-ly-loi', title: 'Node.js 5.4 — Centralised error handling|||Node.js 5.4 — Xử lý lỗi tập trung', sub: 'Express error middleware, the original concept lesson.|||Middleware lỗi của Express, bài khái niệm gốc.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-15-2-request-id', title: 'Node.js 15.2 — One id through every layer|||Node.js 15.2 — Một mã số xuyên qua mọi tầng', sub: 'Request ids, AsyncLocalStorage, logs with context.|||Request id, AsyncLocalStorage, log có ngữ cảnh.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'prisma-orm', bai: 'pr-7-4-timeout', title: 'Prisma ORM 7.4 — Timeouts, retries and idempotency|||Prisma ORM 7.4 — Timeout, thử lại và tính idempotent', sub: 'Every kind of timeout in Prisma + pg, in depth.|||Mọi loại timeout của Prisma + pg, chuyên sâu.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'RFC 9457 — Problem Details for HTTP APIs (2023)', 'Chuẩn IETF cho thân lỗi: type, title, status, detail, instance.', 'https://www.rfc-editor.org/rfc/rfc9457'),
-  nguon('📘', 'body-parser — Errors', 'Danh sách lỗi có status + type: entity.parse.failed, entity.too.large (413), charset.unsupported, encoding.unsupported (415)…', 'https://github.com/expressjs/body-parser'),
-  nguon('📘', 'node-postgres — Client config', 'statement_timeout, query_timeout, lock_timeout — mặc định đều là "không giới hạn".', 'https://node-postgres.com/apis/client'),
-  nguon('📘', 'Zod — Customizing errors / Internationalization', 'z.config(z.locales.vi()) và thứ tự ưu tiên câu báo lỗi.', 'https://zod.dev/error-customization'),
-  nguon('📘', 'Wikipedia — Twitter (mục an ninh, 05/08/2022)', 'Lỗi từ bản cập nhật 06/2021 cho phép gắn email/số điện thoại với tài khoản ⇒ 5,4 triệu hồ sơ bị gom và rao bán.', 'https://en.wikipedia.org/wiki/Twitter'),
+  nguon('📘', 'RFC 9457 — Problem Details for HTTP APIs (2023)', 'The IETF standard for error bodies: type, title, status, detail, instance.|||Chuẩn IETF cho thân lỗi: type, title, status, detail, instance.', 'https://www.rfc-editor.org/rfc/rfc9457'),
+  nguon('📘', 'body-parser — Errors', 'The list of errors with status + type: entity.parse.failed, entity.too.large (413), charset.unsupported, encoding.unsupported (415)…|||Danh sách lỗi có status + type: entity.parse.failed, entity.too.large (413), charset.unsupported, encoding.unsupported (415)…', 'https://github.com/expressjs/body-parser'),
+  nguon('📘', 'node-postgres — Client config', 'statement_timeout, query_timeout, lock_timeout — all default to "no limit".|||statement_timeout, query_timeout, lock_timeout — mặc định đều là "không giới hạn".', 'https://node-postgres.com/apis/client'),
+  nguon('📘', 'Zod — Customizing errors / Internationalization', 'z.config(z.locales.vi()) and the order in which error messages take priority.|||z.config(z.locales.vi()) và thứ tự ưu tiên câu báo lỗi.', 'https://zod.dev/error-customization'),
+  nguon('📘', 'Wikipedia — Twitter (security section, 5 August 2022)|||Wikipedia — Twitter (mục an ninh, 05/08/2022)', 'A bug from a June 2021 update let anyone link an email or phone number to an account ⇒ 5.4 million profiles were collected and put up for sale.|||Lỗi từ bản cập nhật 06/2021 cho phép gắn email/số điện thoại với tài khoản ⇒ 5,4 triệu hồ sơ bị gom và rao bán.', 'https://en.wikipedia.org/wiki/Twitter'),
 ].join('\n');
 
 const MERMAID = `flowchart LR
@@ -414,7 +414,7 @@ export default {
 <h3>On a real job</h3>
 <p>In an outsourcing project, the client's frontend team and your backend team are often in different countries. The error contract is what they code against; changing a <code>code</code> string is a breaking change, so it goes in the API document and the changelog. Second scene: a customer reports "the app said error at 3 p.m." — support asks for the code on the screen, you grep the log, and you know in one minute whether it was their bad input (4xx, one line) or your bug (500, stack). Third: on-call alerts fire on 5xx rate. If client mistakes become 500s, the alert is noise; fix the classification before tuning the alert.</p>
 
-${spring(false, 'Spring Boot gives you most of this for free: Bean Validation on the DTO (<code>@Valid</code>), a <code>@RestControllerAdvice</code> with <code>@ExceptionHandler</code> methods that return <code>ProblemDetail</code> (RFC 9457), and <code>spring.mvc.problemdetails.enabled</code> for framework errors such as 415. The same rules apply: one advice class writes every error, add <code>errors</code> per field, add a request id (Micrometer tracing puts a traceId in the log), and set JDBC/Hikari timeouts.', [
+${spring(true, 'Spring Boot gives you most of this for free: Bean Validation on the DTO (<code>@Valid</code>), a <code>@RestControllerAdvice</code> with <code>@ExceptionHandler</code> methods that return <code>ProblemDetail</code> (RFC 9457), and <code>spring.mvc.problemdetails.enabled</code> for framework errors such as 415. The same rules apply: one advice class writes every error, add <code>errors</code> per field, add a request id (Micrometer tracing puts a traceId in the log), and set JDBC/Hikari timeouts.', [
   ['sb-5-1-bean-validation', 'Spring Boot 5.1 — Jakarta Bean Validation'],
   ['sb-5-2-exception-handler-spring', 'Spring Boot 5.2 — Centralized error handling with ProblemDetail'],
   ['sb-21-3-cors-loi', 'Spring Boot 21.3 — Errors and CORS end to end: ProblemDetail in a React form'],
@@ -464,8 +464,8 @@ ${spring(false, 'Spring Boot gives you most of this for free: Bean Validation on
 <li>A frozen database held a request for 65 s: every external call needs a deadline.</li>
 <li>When a change breaks a security test, keep the property, fix the comparison.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -591,8 +591,8 @@ ${spring(false, 'Spring Boot cho sẵn phần lớn việc này: Bean Validation
 <li>CSDL đóng băng giữ một request 65 giây: mọi lời gọi ra ngoài cần hạn chót.</li>
 <li>Thay đổi làm vỡ phép kiểm bảo mật: giữ tính chất, sửa phép so.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

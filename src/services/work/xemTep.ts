@@ -123,6 +123,7 @@ export function kiemZip(buf: Buffer, max = OFFICE_UNZIP_MAX, boQuaAnh = false): 
 export function bangXlsx(buf: Buffer): Extract<XemTruocOffice, { kind: 'xlsx' }> {
   let sheets;
   try { sheets = readXlsx(buf); } catch (err) {
+    if ((err as Error)?.message === 'XLSX_TOO_SLOW') throw new AppError('This document took too long to read. Try again, or download it instead', 413, 'WORK_PREVIEW_TOO_LARGE');
     if ((err as Error)?.message === 'XLSX_TOO_BIG') throw new AppError('This document is too large to preview', 413, 'WORK_PREVIEW_TOO_LARGE');
     throw new AppError('This file is damaged or not an Excel workbook', 422, 'WORK_PREVIEW_BAD_FILE');
   }

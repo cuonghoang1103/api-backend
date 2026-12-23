@@ -202,7 +202,7 @@ const L21 = {
 <tr><td>帳票</td><td>chōhyō</td><td>biểu mẫu nghiệp vụ / báo cáo in</td></tr>
 <tr><td>社外秘</td><td>shagaihi</td><td>“mật — không mang ra ngoài công ty”</td></tr>
 </tbody></table></div>`),
-    bi(`<h3>Ví dụ có lời giải · Worked example — how big must my white-box submission be?</h3>
+    bi(`<h3>Worked example — how big must my white-box submission be?</h3>
 <p>You pick <code>OrderService</code> from your SWP391 project: three methods with 62, 71 and 55 lines of code (188 LOC in total).</p>
 <ol>
 <li><strong>Score band.</strong> 188 LOC falls in “101–200 LOC → 5 points”; a method with nested loops and exception handling can add up to 2 difficulty points, so the ceiling is 7. Adding one more 60-LOC method would move you to 248 LOC → band 6 (+ difficulty).</li>
@@ -1054,7 +1054,7 @@ ${JV(35)}
 </ul>
 <p class="ghi-chu">Liên hệ đề thi: LO-5.2.3 — exit criteria thường gồm coverage, số defect chưa giải quyết và số test đã hoàn thành.</p>`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — which step of the programming process?</h3>
+    bi(`<h3>Worked example — which step of the programming process?</h3>
 <p>Put each event of a real week on the right step (numbers as on slide 21) and say what the guide requires.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>Event</th><th>Step · rule</th></tr></thead>
@@ -1062,7 +1062,7 @@ ${JV(35)}
 <tr><td>1</td><td>Monday: you read the DD of <code>updateStatus</code> and write 9 UTCID columns.</td><td>1 Create PCL · before coding, reviewed by expert + leader</td></tr>
 <tr><td>2</td><td>You insert 3 rows into a test schema and write a <code>main</code>/JUnit class that calls the method.</td><td>2 Prepare · test data + test driver</td></tr>
 <tr><td>3</td><td>While coding you notice the DD has a branch “status = 9” you forgot in the PCL.</td><td>3 Code · add the case to the PCL, re-review with the leader</td></tr>
-<tr><td>4</td><td>SonarLint flags an unclosed <code>ResultSet</code>.</td><td>4 Static testing · fix, look for similar leaks, report evidence</td></tr>
+<tr><td>4</td><td>SonarQube for IDE (formerly SonarLint) flags an unclosed <code>ResultSet</code>.</td><td>4 Static testing · fix, look for similar leaks, report evidence</td></tr>
 <tr><td>5</td><td>UTCID04 fails: the method returns 1 instead of 0.</td><td>5 Dynamic testing · record in the Bug List, debug, re-run related cases</td></tr>
 <tr><td>6</td><td>After the fix you re-run all 10 cases; JaCoCo shows 100 % lines, 95 % branches.</td><td>5 Dynamic · regression done, but C1 &lt; 100 % → add a case</td></tr>
 <tr><td>7</td><td>Coverage 100 %, 0 open bugs, 0 high-priority violations: you send the report.</td><td>6 Evaluation · exit criteria (a)–(d) met, leader judges counts</td></tr>
@@ -1084,7 +1084,7 @@ ${JV(35)}
 <tr><td>1</td><td>Thứ Hai: bạn đọc DD của <code>updateStatus</code> và viết 9 cột UTCID.</td><td>1 Tạo PCL · trước khi code, được chuyên gia + leader review</td></tr>
 <tr><td>2</td><td>Bạn chèn 3 dòng vào schema test và viết một lớp <code>main</code>/JUnit để gọi method.</td><td>2 Chuẩn bị · dữ liệu test + test driver</td></tr>
 <tr><td>3</td><td>Đang code thì thấy DD có nhánh “status = 9” mà PCL quên mất.</td><td>3 Code · thêm ca vào PCL, cho leader review lại</td></tr>
-<tr><td>4</td><td>SonarLint báo một <code>ResultSet</code> không được đóng.</td><td>4 Test tĩnh · sửa, tìm các chỗ rò rỉ tương tự, nộp bằng chứng</td></tr>
+<tr><td>4</td><td>SonarQube for IDE (tên cũ SonarLint) báo một <code>ResultSet</code> không được đóng.</td><td>4 Test tĩnh · sửa, tìm các chỗ rò rỉ tương tự, nộp bằng chứng</td></tr>
 <tr><td>5</td><td>UTCID04 fail: method trả về 1 thay vì 0.</td><td>5 Test động · ghi vào Bug List, debug, chạy lại các ca liên quan</td></tr>
 <tr><td>6</td><td>Sửa xong bạn chạy lại cả 10 ca; JaCoCo báo 100 % dòng, 95 % nhánh.</td><td>5 Test động · đã regression, nhưng C1 &lt; 100 % → thêm ca</td></tr>
 <tr><td>7</td><td>Coverage 100 %, 0 bug mở, 0 vi phạm mức cao: bạn gửi báo cáo.</td><td>6 Đánh giá · đạt exit criteria (a)–(d), leader xét các con số</td></tr>
@@ -2027,7 +2027,7 @@ ${JV(67)}
 <p>Mô tả: “year blank / year boundary ×3 / year length ×2”.</p>
 <p class="meo">🧠 <strong>Mẹo nhớ:</strong> đây là dạng cấp unit của quy tắc OWASP “mọi kiểm tra đầu vào phải làm ở server”.</p>`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — the guide's matrix, run for real</h3>
+    bi(`<h3>Worked example — the guide's matrix, run for real</h3>
 <p>The five columns of slide 39 describe a function that returns b ÷ a and requires a &gt; 0 and b ≥ 0. Written in Java with the flowchart's statement blocks marked:</p>
 <pre><code class="language-java">public static int divide(int a, int b) {
     int result;
@@ -2625,7 +2625,7 @@ ${JV(87)}`],
         `<p class="y-chinh">🎯 Logo kết “HITACHI Inspire the Next”.</p>
 <p class="ghi-chu">Ghi chú của người trình bày bằng tiếng Nhật, 本日は有難うございました, nghĩa là “cảm ơn mọi người hôm nay”.</p>`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — categories and RC0 for a maintenance change</h3>
+    bi(`<h3>Worked example — categories and RC0 for a maintenance change</h3>
 <p>A customer asks to change <code>divide(a, b)</code> of L2.3: when b is negative the method must now return −1 instead of throwing. You change 2 statements (the <code>else</code> of condition 2 now contains <code>result = -1;</code>, and a new <code>log.warn(...)</code> line). The method now has 8 executable statements.</p>
 <ol>
 <li><strong>Which coverage applies?</strong> A modified unit → RC0 (slide 33). RC0 = executed revised statements / 2 revised statements.</li>
@@ -3184,7 +3184,7 @@ const L25 = {
 <li><strong>Code coverage tool</strong> — djUnit.</li>
 <li><strong>Static checking tools</strong> — CheckStyle, FindBugs, SonarLint.</li>
 </ul>
-<p class="ghi-chu">Today's equivalents: JaCoCo or IntelliJ coverage, SpotBugs (successor of FindBugs), SonarLint.</p>`,
+<p class="ghi-chu">Today's equivalents: JaCoCo or IntelliJ coverage, SpotBugs (successor of FindBugs), SonarQube for IDE (the new name of SonarLint).</p>`,
         `<p class="y-chinh">🎯 Đầu vào của pha UT: thiết kế, bộ quan điểm của Hitachi, các checklist, coding convention và công cụ.</p>
 <ul>
 <li><strong>Tài liệu detailed design.</strong></li>
@@ -3195,7 +3195,7 @@ const L25 = {
 <li><strong>Công cụ coverage</strong> — djUnit.</li>
 <li><strong>Công cụ kiểm tĩnh</strong> — CheckStyle, FindBugs, SonarLint.</li>
 </ul>
-<p class="ghi-chu">Tương đương ngày nay: JaCoCo hoặc coverage của IntelliJ, SpotBugs (kế thừa FindBugs), SonarLint.</p>`],
+<p class="ghi-chu">Tương đương ngày nay: JaCoCo hoặc coverage của IntelliJ, SpotBugs (kế thừa FindBugs), SonarQube for IDE (tên mới của SonarLint).</p>`],
       [27, 'Unit test flow — output',
         `<p class="y-chinh">🎯 Outputs of the UT phase = the ISTQB “test work products” (LO-1.4.3) for one level.</p>
 <ol class="hai-cot">
@@ -3273,7 +3273,7 @@ const L25 = {
         `<p class="y-chinh">🎯 Logo page with the confidentiality footer.</p>`,
         `<p class="y-chinh">🎯 Trang logo kèm chân trang bảo mật.</p>`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — reading (and reviewing) the PCL of slide 17</h3>
+    bi(`<h3>Worked example — reading (and reviewing) the PCL of slide 17</h3>
 <p>The eight columns of the filled PCL for <code>getAccountTransferSummaryList</code>, read from the full-size slide (log = DEBUG in every case):</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Case</th><th>Class.</th><th>recordsLimit</th><th>DB data</th><th>Expected</th></tr></thead>
@@ -3720,7 +3720,7 @@ const L26 = {
 <li><strong>Giá trị đặc biệt</strong> (hay gây bug): số — null, 0, −1; chuỗi — null, "" , "    " (khoảng trắng); ngày — 1/1, 12/31, 2/29, 2/28, 3/1, 1989/1/7 (Shōwa 64), 1989/1/8 (Heisei 1), 0:00:00, 23:59:59; file — 0 byte, có hay không.</li>
 <li><strong>Giá trị giới hạn (limit)</strong> = giới hạn của miền dữ liệu do ngôn ngữ hay nền tảng đặt ra (ví dụ <code>Integer.MAX_VALUE</code>); test theo cùng cách, trừ những giá trị vượt giới hạn không thể tạo ra.</li>
 </ul>`),
-    bi(`<h3>Ví dụ có lời giải · Worked example — a SWP391-style method to C0 = C1 = 100 % with JUnit + JaCoCo</h3>
+    bi(`<h3>Worked example — a SWP391-style method to C0 = C1 = 100 % with JUnit + JaCoCo</h3>
 <pre><code class="language-java">public static String classify(double weightKg, double heightM) {
     if (weightKg &lt;= 0 || heightM &lt;= 0) {
         throw new IllegalArgumentException("weight and height must be positive");
@@ -4143,7 +4143,7 @@ const L27 = {
 <tr><td>71–73 Test data</td><td>đủ dữ liệu, đúng điều kiện từng ca, insert không lỗi</td></tr>
 </tbody></table></div>
 <p>Cả hai file còn có sheet <strong>BoundaryLimitValue</strong> giống checklist white-box (bài L2.6): cận dưới − 1, cận dưới, cận trên, cận trên + 1, và các giá trị đặc biệt theo kiểu dữ liệu.</p>`),
-    bi(`<h3>Ví dụ có lời giải · Worked example — test analysis (EP + BVA) for JNAP001B from its DD</h3>
+    bi(`<h3>Worked example — test analysis (EP + BVA) for JNAP001B from its DD</h3>
 <p><code>SvrJNAP001BAction</code> (BT usage-detail creation) receives three start-up parameters, validated by <code>ParameterConfig</code> before <code>execute</code> runs (Javadoc of the fields):</p>
 <ol>
 <li><strong>yearMonthProcess</strong> — required, date pattern yyyyMM.</li>
@@ -4385,7 +4385,7 @@ const L28 = {
 <li><strong>fncPersonalIncomeTax</strong> — 15 tiêu đề UTCID nhưng chỉ điền 2; 20 LOC → thiếu 2 − 15 = −13.</li>
 <li><strong>Function2/Function3</strong> — 300 LOC → thiếu 30 − 15 = 15.</li>
 </ul>`),
-    bi(`<h3>Ví dụ có lời giải 1 · Worked sheet — <code>SvrJNAP001BAction.execute</code> from the Detail Design (black-box)</h3>
+    bi(`<h3>Worked example 1 · Worked sheet — <code>SvrJNAP001BAction.execute</code> from the Detail Design (black-box)</h3>
 <p class="nhan">Header</p>
 <ul>
 <li><strong>Function Code</strong> — JNAP001B.</li>
@@ -4441,7 +4441,7 @@ PASSED UTCID02 N  SQL ok, flag=0 -&gt; 1-&gt;2, no mail
 Tests run: 5, passed: 5, failed: 0
 Method execute: lines 16/16, branches 10/10</code></pre>
 <p>Vậy năm cột black-box rút từ DD cũng cho C0/C1 100 % trên một bản cài đặt trung thành — dấu hiệu tốt rằng các bước của DD đã được phủ hết. (UTCID09, SQL lỗi với cờ “0”, là tổ hợp bất thường thêm, không cần cho coverage.)</p>`),
-    bi(`<h3>Ví dụ có lời giải 2 · Worked sheet — FA23 PE Question 2: <code>countCharacters(String)</code></h3>
+    bi(`<h3>Worked example 2 · Worked sheet — FA23 PE Question 2: <code>countCharacters(String)</code></h3>
 <p>The exam asks: “design and create the <strong>minimum</strong> component test cases needed to achieve <strong>100 % statement coverage and 100 % decision coverage</strong>” for:</p>
 <pre><code class="language-java">public static HashMap&lt;String, Integer&gt; countCharacters(String input) {
     int upperCaseCount = 0;
@@ -4848,7 +4848,7 @@ const L29 = {
 <li>Output: số chữ số tối đa — 1</li>
 <li>Output: điều kiện hiển thị — 1</li>
 </ol>`),
-    bi(`<h3>Ví dụ có lời giải · Worked example — the sheet's own <code>mySum</code>, run and corrected</h3>
+    bi(`<h3>Worked example — the sheet's own <code>mySum</code>, run and corrected</h3>
 <p>3.WB_Other gives this example (as printed, the <code>if</code>/<code>else if</code> blocks lack their closing braces and would not compile):</p>
 <pre><code class="language-java">public int mySum(int a, int b) {
     if (a &lt; 0) {

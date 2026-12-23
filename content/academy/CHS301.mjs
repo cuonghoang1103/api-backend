@@ -168,8 +168,8 @@ B: 你说得有道理。不过我认为，与其每天加班，不如找一个�
 
 const b1q = quiz('chs301-quiz-1', 'Quiz 1 — Work & careers|||Quiz 1 — Công việc & sự nghiệp', [
   { id: 'q1', question: 'Cụm nào mở đầu một quan điểm cá nhân? / Which phrase opens a personal opinion?', options: ['在我看来…', '多少钱？', '怎么走？', '再见'], correctIndex: 0, explanation: '在我看来 zài wǒ kànlái = theo tôi thấy / in my view — mở đầu một ý kiến.' },
-  { id: 'q2', question: '"与其每天加班，不如找一个更有前途的工作" nghĩa là gì? / What does 与其…不如… express here?', options: ['Thay vì làm thêm mỗi ngày, chi bằng tìm việc triển vọng hơn|||Rather than overtime daily, better find a job with prospects', 'Vừa làm thêm vừa tìm việc|||Do overtime and job-hunt at once', 'Không làm thêm cũng không tìm việc|||Neither overtime nor job-hunt', 'Làm thêm để được thăng chức|||Overtime to get promoted'], correctIndex: 0, explanation: '与其 A 不如 B = thay vì A, chi bằng B — cân nhắc rồi ngả về B.' },
-  { id: 'q3', question: '"跳槽" (tiàocáo) nghĩa là gì? / What does 跳槽 mean?', options: ['Nhảy việc, đổi việc|||To change jobs', 'Làm thêm giờ|||To work overtime', 'Thăng chức|||To be promoted', 'Nghỉ hưu|||To retire'], correctIndex: 0, explanation: '跳槽 tiàocáo = nhảy việc, chuyển sang công ty khác.' },
+  { id: 'q2', question: '"与其每天加班，不如找一个更有前途的工作" nghĩa là gì? / What does 与其…不如… express here?', options: ['Rather than overtime daily, better find a job with prospects|||Thay vì làm thêm mỗi ngày, chi bằng tìm việc triển vọng hơn', 'Do overtime and job-hunt at once|||Vừa làm thêm vừa tìm việc', 'Neither overtime nor job-hunt|||Không làm thêm cũng không tìm việc', 'Overtime to get promoted|||Làm thêm để được thăng chức'], correctIndex: 0, explanation: '与其 A 不如 B = thay vì A, chi bằng B — cân nhắc rồi ngả về B.' },
+  { id: 'q3', question: '"跳槽" (tiàocáo) nghĩa là gì? / What does 跳槽 mean?', options: ['To change jobs|||Nhảy việc, đổi việc', 'To work overtime|||Làm thêm giờ', 'To be promoted|||Thăng chức', 'To retire|||Nghỉ hưu'], correctIndex: 0, explanation: '跳槽 tiàocáo = nhảy việc, chuyển sang công ty khác.' },
 ]);
 
 const b2 = doc('chs301-2-1-education', 'Lesson 2 — Discussing education|||Bài 2 — Thảo luận giáo dục',
@@ -238,9 +238,9 @@ B: 我完全同意。我认为教育不但要看成绩，而且要培养孩子�
   ]]);
 
 const b2q = quiz('chs301-quiz-2', 'Quiz 2 — Discussing education|||Quiz 2 — Thảo luận giáo dục', [
-  { id: 'q1', question: '"从家长的角度来看" nghĩa là gì? / What does 从家长的角度来看 mean?', options: ['Nhìn từ góc độ phụ huynh|||From a parent perspective', 'Học sinh về nhà|||Students go home', 'Thi lại lần nữa|||Retake the exam', 'Giáo viên nghỉ dạy|||Teacher off work'], correctIndex: 0, explanation: '从 … 的角度来看 = nhìn từ góc độ của …; 家长 = phụ huynh.' },
-  { id: 'q2', question: 'Cặp từ "不但…而且…" diễn tả điều gì? / What does 不但…而且… express?', options: ['Không những … mà còn …|||Not only … but also …', 'Nếu … thì không|||If … not', 'Càng … càng ít|||The more … the less', 'Vừa … đã xong|||As soon as … done'], correctIndex: 0, explanation: '不但 A 而且 B = không những A mà còn B — thêm ý thứ hai mạnh hơn.' },
-  { id: 'q3', question: '"减负" (jiǎnfù) nghĩa là gì? / What does 减负 mean?', options: ['Giảm tải học tập|||Reduce the study burden', 'Tăng học phí|||Raise tuition', 'Thi cuối kỳ|||Final exam', 'Nghỉ hè|||Summer break'], correctIndex: 0, explanation: '减负 = giảm gánh nặng học hành cho học sinh.' },
+  { id: 'q1', question: '"从家长的角度来看" nghĩa là gì? / What does 从家长的角度来看 mean?', options: ['From a parent perspective|||Nhìn từ góc độ phụ huynh', 'Students go home|||Học sinh về nhà', 'Retake the exam|||Thi lại lần nữa', 'Teacher off work|||Giáo viên nghỉ dạy'], correctIndex: 0, explanation: '从 … 的角度来看 = nhìn từ góc độ của …; 家长 = phụ huynh.' },
+  { id: 'q2', question: 'Cặp từ "不但…而且…" diễn tả điều gì? / What does 不但…而且… express?', options: ['Not only … but also …|||Không những … mà còn …', 'If … not|||Nếu … thì không', 'The more … the less|||Càng … càng ít', 'As soon as … done|||Vừa … đã xong'], correctIndex: 0, explanation: '不但 A 而且 B = không những A mà còn B — thêm ý thứ hai mạnh hơn.' },
+  { id: 'q3', question: '"减负" (jiǎnfù) nghĩa là gì? / What does 减负 mean?', options: ['Reduce the study burden|||Giảm tải học tập', 'Raise tuition|||Tăng học phí', 'Final exam|||Thi cuối kỳ', 'Summer break|||Nghỉ hè'], correctIndex: 0, explanation: '减负 = giảm gánh nặng học hành cho học sinh.' },
 ]);
 
 const b3 = doc('chs301-3-1-technology', 'Lesson 3 — Views on technology|||Bài 3 — Quan điểm về công nghệ',
@@ -309,9 +309,9 @@ B: 你说得对。我担心的是隐私问题，我们的个人信息很难得�
   ]]);
 
 const b3q = quiz('chs301-quiz-3', 'Quiz 3 — Views on technology|||Quiz 3 — Quan điểm về công nghệ', [
-  { id: 'q1', question: '"凡事都有两面性" nghĩa là gì? / What does 凡事都有两面性 mean?', options: ['Việc gì cũng có hai mặt|||Everything has two sides', 'Mọi thứ đều tốt|||Everything is good', 'Không có gì thay đổi|||Nothing changes', 'Ai cũng bận|||Everyone is busy'], correctIndex: 0, explanation: '凡事 (mọi việc) + 都有两面性 (đều có tính hai mặt) — câu cố định để nêu cái nhìn cân bằng.' },
-  { id: 'q2', question: 'Cụm "随着…的发展" dùng để làm gì? / What is 随着…的发展 used for?', options: ['Nối một xu hướng với hệ quả|||Link a trend to its effect', 'Hỏi giá tiền|||Ask a price', 'Từ chối lời mời|||Decline an invite', 'Chào hỏi|||Greeting'], correctIndex: 0, explanation: '随着科技的发展 = cùng với sự phát triển của công nghệ … — mở một chủ đề lớn.' },
-  { id: 'q3', question: '"我担心的是隐私问题" nghĩa là gì? / What does 我担心的是隐私问题 mean?', options: ['Điều tôi lo là vấn đề riêng tư|||What I worry about is privacy', 'Tôi thích công nghệ|||I like technology', 'Tôi không có mạng|||I have no internet', 'Tôi rất bận|||I am very busy'], correctIndex: 0, explanation: '我担心的是 … = điều tôi lo là …; 隐私 = quyền riêng tư.' },
+  { id: 'q1', question: '"凡事都有两面性" nghĩa là gì? / What does 凡事都有两面性 mean?', options: ['Everything has two sides|||Việc gì cũng có hai mặt', 'Everything is good|||Mọi thứ đều tốt', 'Nothing changes|||Không có gì thay đổi', 'Everyone is busy|||Ai cũng bận'], correctIndex: 0, explanation: '凡事 (mọi việc) + 都有两面性 (đều có tính hai mặt) — câu cố định để nêu cái nhìn cân bằng.' },
+  { id: 'q2', question: 'Cụm "随着…的发展" dùng để làm gì? / What is 随着…的发展 used for?', options: ['Link a trend to its effect|||Nối một xu hướng với hệ quả', 'Ask a price|||Hỏi giá tiền', 'Decline an invite|||Từ chối lời mời', 'Greeting|||Chào hỏi'], correctIndex: 0, explanation: '随着科技的发展 = cùng với sự phát triển của công nghệ … — mở một chủ đề lớn.' },
+  { id: 'q3', question: '"我担心的是隐私问题" nghĩa là gì? / What does 我担心的是隐私问题 mean?', options: ['What I worry about is privacy|||Điều tôi lo là vấn đề riêng tư', 'I like technology|||Tôi thích công nghệ', 'I have no internet|||Tôi không có mạng', 'I am very busy|||Tôi rất bận'], correctIndex: 0, explanation: '我担心的是 … = điều tôi lo là …; 隐私 = quyền riêng tư.' },
 ]);
 
 const b4 = doc('chs301-4-1-environment', 'Lesson 4 — Environment & lifestyle|||Bài 4 — Môi trường & lối sống',
@@ -380,9 +380,9 @@ B: 我不这么看。只有每个人都行动，才能实现可持续发展。 W
   ]]);
 
 const b4q = quiz('chs301-quiz-4', 'Quiz 4 — Environment & lifestyle|||Quiz 4 — Môi trường & lối sống', [
-  { id: 'q1', question: 'Cấu trúc "只有…才能…" diễn tả điều gì? / What does 只有…才能… express?', options: ['Chỉ khi … mới có thể …|||Only if … can …', 'Vừa … thì …|||As soon as …', 'Không những … mà còn …|||Not only … but also', 'Nếu … thì không|||If … not'], correctIndex: 0, explanation: '只有 A 才能 B = chỉ khi A mới có thể B — nêu điều kiện cần.' },
-  { id: 'q2', question: '"我不这么看" dùng khi nào? / When do you use 我不这么看?', options: ['Khi phản đối một cách lịch sự|||To disagree politely', 'Khi đồng ý hoàn toàn|||To fully agree', 'Khi cảm ơn|||To say thanks', 'Khi xin lỗi|||To apologize'], correctIndex: 0, explanation: '我不这么看 = tôi không nghĩ như vậy — cách nêu ý phản đối nhẹ nhàng.' },
-  { id: 'q3', question: '"垃圾分类" (lājī fēnlèi) nghĩa là gì? / What does 垃圾分类 mean?', options: ['Phân loại rác|||To sort garbage', 'Tiết kiệm điện|||Save power', 'Trồng cây|||Plant trees', 'Đổ nước|||Pour water'], correctIndex: 0, explanation: '垃圾 (rác) + 分类 (phân loại) = phân loại rác.' },
+  { id: 'q1', question: 'Cấu trúc "只有…才能…" diễn tả điều gì? / What does 只有…才能… express?', options: ['Only if … can …|||Chỉ khi … mới có thể …', 'As soon as …|||Vừa … thì …', 'Not only … but also|||Không những … mà còn …', 'If … not|||Nếu … thì không'], correctIndex: 0, explanation: '只有 A 才能 B = chỉ khi A mới có thể B — nêu điều kiện cần.' },
+  { id: 'q2', question: '"我不这么看" dùng khi nào? / When do you use 我不这么看?', options: ['To disagree politely|||Khi phản đối một cách lịch sự', 'To fully agree|||Khi đồng ý hoàn toàn', 'To say thanks|||Khi cảm ơn', 'To apologize|||Khi xin lỗi'], correctIndex: 0, explanation: '我不这么看 = tôi không nghĩ như vậy — cách nêu ý phản đối nhẹ nhàng.' },
+  { id: 'q3', question: '"垃圾分类" (lājī fēnlèi) nghĩa là gì? / What does 垃圾分类 mean?', options: ['To sort garbage|||Phân loại rác', 'Save power|||Tiết kiệm điện', 'Plant trees|||Trồng cây', 'Pour water|||Đổ nước'], correctIndex: 0, explanation: '垃圾 (rác) + 分类 (phân loại) = phân loại rác.' },
 ]);
 
 const b5 = doc('chs301-5-1-culture-travel', 'Lesson 5 — Culture & travel|||Bài 5 — Văn hoá & du lịch',
@@ -451,9 +451,9 @@ B: 我觉得应该入乡随俗，尊重当地的习惯，这样也能开阔眼�
   ]]);
 
 const b5q = quiz('chs301-quiz-5', 'Quiz 5 — Culture & travel|||Quiz 5 — Văn hoá & du lịch', [
-  { id: 'q1', question: '"入乡随俗" nghĩa là gì? / What does 入乡随俗 mean?', options: ['Nhập gia tuỳ tục|||When in Rome, do as Romans', 'Đi du lịch một mình|||Travel alone', 'Ở nhà nghỉ ngơi|||Stay home and rest', 'Học một ngoại ngữ|||Learn a language'], correctIndex: 0, explanation: '入乡随俗 = vào làng theo tục của làng — nhập gia tuỳ tục.' },
-  { id: 'q2', question: '"我印象最深的是文化差异" nghĩa là gì? / What does the sentence mean?', options: ['Điều tôi ấn tượng nhất là sự khác biệt văn hoá|||What impressed me most is the cultural difference', 'Tôi quên mất đường|||I forgot the way', 'Tôi thích ăn cay|||I like spicy food', 'Tôi đến muộn|||I was late'], correctIndex: 0, explanation: '我印象最深的是 … = điều tôi ấn tượng nhất là …; 文化差异 = khác biệt văn hoá.' },
-  { id: 'q3', question: 'Cặp "虽然…但是…" diễn tả điều gì? / What does 虽然…但是… express?', options: ['Tuy … nhưng …|||Although … but …', 'Vì … nên …|||Because … so …', 'Chỉ khi … mới …|||Only if … then', 'Vừa … đã …|||As soon as …'], correctIndex: 0, explanation: '虽然 A 但是 B = tuy A nhưng B — nêu điều tương phản.' },
+  { id: 'q1', question: '"入乡随俗" nghĩa là gì? / What does 入乡随俗 mean?', options: ['When in Rome, do as Romans|||Nhập gia tuỳ tục', 'Travel alone|||Đi du lịch một mình', 'Stay home and rest|||Ở nhà nghỉ ngơi', 'Learn a language|||Học một ngoại ngữ'], correctIndex: 0, explanation: '入乡随俗 = vào làng theo tục của làng — nhập gia tuỳ tục.' },
+  { id: 'q2', question: '"我印象最深的是文化差异" nghĩa là gì? / What does the sentence mean?', options: ['What impressed me most is the cultural difference|||Điều tôi ấn tượng nhất là sự khác biệt văn hoá', 'I forgot the way|||Tôi quên mất đường', 'I like spicy food|||Tôi thích ăn cay', 'I was late|||Tôi đến muộn'], correctIndex: 0, explanation: '我印象最深的是 … = điều tôi ấn tượng nhất là …; 文化差异 = khác biệt văn hoá.' },
+  { id: 'q3', question: 'Cặp "虽然…但是…" diễn tả điều gì? / What does 虽然…但是… express?', options: ['Although … but …|||Tuy … nhưng …', 'Because … so …|||Vì … nên …', 'Only if … then|||Chỉ khi … mới …', 'As soon as …|||Vừa … đã …'], correctIndex: 0, explanation: '虽然 A 但是 B = tuy A nhưng B — nêu điều tương phản.' },
 ]);
 
 const b6 = doc('chs301-6-1-mental-health', 'Lesson 6 — Health & the mind|||Bài 6 — Sức khoẻ & tâm lý',
@@ -522,9 +522,9 @@ B: 如果心情不好的话，可以去锻炼，或者跟朋友聊聊。保持�
   ]]);
 
 const b6q = quiz('chs301-quiz-6', 'Quiz 6 — Health & the mind|||Quiz 6 — Sức khoẻ & tâm lý', [
-  { id: 'q1', question: '"别把什么事都放在心上" nghĩa là gì? / What does 别把什么事都放在心上 mean?', options: ['Đừng để chuyện gì cũng canh cánh trong lòng|||Do not take everything to heart', 'Đừng đi làm hôm nay|||Do not go to work today', 'Đừng ăn đồ lạnh|||Do not eat cold food', 'Đừng nói chuyện|||Do not talk'], correctIndex: 0, explanation: '把 … 放在心上 = để bụng; 别 … = đừng — đừng để mọi chuyện canh cánh.' },
-  { id: 'q2', question: 'Cụm "如果…的话，可以…" dùng để làm gì? / What is 如果…的话，可以… used for?', options: ['Đưa lời khuyên có điều kiện|||Give conditional advice', 'Hỏi đường|||Ask for directions', 'Từ chối|||Decline', 'Khen ngợi|||Praise'], correctIndex: 0, explanation: '如果 … 的话，可以 … = nếu … thì có thể … — đưa gợi ý theo điều kiện.' },
-  { id: 'q3', question: '"保持积极的心态" nghĩa là gì? / What does 保持积极的心态 mean?', options: ['Giữ tâm thế tích cực|||Keep a positive mindset', 'Uống nhiều nước|||Drink more water', 'Ngủ sớm|||Sleep early', 'Ăn ít lại|||Eat less'], correctIndex: 0, explanation: '保持 (giữ) + 积极的 (tích cực) + 心态 (tâm thế) = giữ tâm thế tích cực.' },
+  { id: 'q1', question: '"别把什么事都放在心上" nghĩa là gì? / What does 别把什么事都放在心上 mean?', options: ['Do not take everything to heart|||Đừng để chuyện gì cũng canh cánh trong lòng', 'Do not go to work today|||Đừng đi làm hôm nay', 'Do not eat cold food|||Đừng ăn đồ lạnh', 'Do not talk|||Đừng nói chuyện'], correctIndex: 0, explanation: '把 … 放在心上 = để bụng; 别 … = đừng — đừng để mọi chuyện canh cánh.' },
+  { id: 'q2', question: 'Cụm "如果…的话，可以…" dùng để làm gì? / What is 如果…的话，可以… used for?', options: ['Give conditional advice|||Đưa lời khuyên có điều kiện', 'Ask for directions|||Hỏi đường', 'Decline|||Từ chối', 'Praise|||Khen ngợi'], correctIndex: 0, explanation: '如果 … 的话，可以 … = nếu … thì có thể … — đưa gợi ý theo điều kiện.' },
+  { id: 'q3', question: '"保持积极的心态" nghĩa là gì? / What does 保持积极的心态 mean?', options: ['Keep a positive mindset|||Giữ tâm thế tích cực', 'Drink more water|||Uống nhiều nước', 'Sleep early|||Ngủ sớm', 'Eat less|||Ăn ít lại'], correctIndex: 0, explanation: '保持 (giữ) + 积极的 (tích cực) + 心态 (tâm thế) = giữ tâm thế tích cực.' },
 ]);
 
 const b7 = doc('chs301-7-1-debate', 'Lesson 7 — Debate with rebuttal|||Bài 7 — Tranh luận có phản biện',
@@ -593,8 +593,8 @@ B: 首先，学历更高；其次，机会更多；最后，也能提高能力�
   ]]);
 
 const b7q = quiz('chs301-quiz-7', 'Quiz 7 — Debate with rebuttal|||Quiz 7 — Tranh luận có phản biện', [
-  { id: 'q1', question: '"我不完全同意" nghĩa là gì? / What does 我不完全同意 mean?', options: ['Tôi không hoàn toàn đồng ý|||I do not entirely agree', 'Tôi rất đồng ý|||I strongly agree', 'Tôi không hiểu|||I do not understand', 'Tôi không quan tâm|||I do not care'], correctIndex: 0, explanation: '不完全 (không hoàn toàn) + 同意 (đồng ý) — cách phản biện nhẹ nhàng.' },
-  { id: 'q2', question: '"换个角度看" dùng để làm gì? / What is 换个角度看 for?', options: ['Đưa ra một góc nhìn khác|||Offer a different angle', 'Kết thúc buổi nói|||End the talk', 'Hỏi giờ|||Ask the time', 'Xin lỗi|||Apologize'], correctIndex: 0, explanation: '换个角度看 = đổi một góc mà nhìn — mời người nghe xét theo hướng khác.' },
+  { id: 'q1', question: '"我不完全同意" nghĩa là gì? / What does 我不完全同意 mean?', options: ['I do not entirely agree|||Tôi không hoàn toàn đồng ý', 'I strongly agree|||Tôi rất đồng ý', 'I do not understand|||Tôi không hiểu', 'I do not care|||Tôi không quan tâm'], correctIndex: 0, explanation: '不完全 (không hoàn toàn) + 同意 (đồng ý) — cách phản biện nhẹ nhàng.' },
+  { id: 'q2', question: '"换个角度看" dùng để làm gì? / What is 换个角度看 for?', options: ['Offer a different angle|||Đưa ra một góc nhìn khác', 'End the talk|||Kết thúc buổi nói', 'Ask the time|||Hỏi giờ', 'Apologize|||Xin lỗi'], correctIndex: 0, explanation: '换个角度看 = đổi một góc mà nhìn — mời người nghe xét theo hướng khác.' },
   { id: 'q3', question: 'Bộ từ nào xếp lý lẽ "trước hết… tiếp theo… cuối cùng"? / Which set orders reasons?', options: ['首先…其次…最后…', '因为…所以…', '虽然…但是…', '一…就…'], correctIndex: 0, explanation: '首先 (trước hết) … 其次 (tiếp theo) … 最后 (cuối cùng) — khung liệt kê lý lẽ.' },
 ]);
 
@@ -665,7 +665,7 @@ B: 我的主要论点是保护环境要从小事做起，比如说垃圾分类�
 
 const b8q = quiz('chs301-quiz-8', 'Quiz 8 — Giving a short speech|||Quiz 8 — Thuyết trình chủ đề', [
   { id: 'q1', question: 'Câu nào mở đầu một bài thuyết trình? / Which sentence opens a speech?', options: ['今天我想跟大家谈谈…', '多少钱？', '你打错了', '我要投诉'], correctIndex: 0, explanation: '今天我想跟大家谈谈 … = hôm nay tôi muốn cùng mọi người bàn về … — câu mở đầu quen thuộc.' },
-  { id: 'q2', question: '"综上所述" nghĩa là gì? / What does 综上所述 mean?', options: ['Tóm lại|||In summary', 'Ví dụ như|||For example', 'Trước hết|||Firstly', 'Ngược lại|||On the contrary'], correctIndex: 0, explanation: '综上所述 = tóm lại / in summary — báo hiệu phần kết luận, khá trang trọng.' },
+  { id: 'q2', question: '"综上所述" nghĩa là gì? / What does 综上所述 mean?', options: ['In summary|||Tóm lại', 'For example|||Ví dụ như', 'Firstly|||Trước hết', 'On the contrary|||Ngược lại'], correctIndex: 0, explanation: '综上所述 = tóm lại / in summary — báo hiệu phần kết luận, khá trang trọng.' },
   { id: 'q3', question: 'Bốn phần của một bài thuyết trình theo đúng thứ tự là? / The four parts of a speech in order are?', options: ['开头 → 论点 → 举例 → 总结', '总结 → 举例 → 开头 → 论点', '论点 → 开头 → 总结 → 举例', '举例 → 总结 → 论点 → 开头'], correctIndex: 0, explanation: 'Mở đầu (开头) → luận điểm (论点) → ví dụ (举例) → tổng kết (总结).' },
 ]);
 
@@ -687,15 +687,15 @@ export default {
     requirements: 'Nên học xong CHS201 &amp; CHS211 (giao tiếp HSK3: bản thân, lời khuyên, ý kiến, kể chuyện, nhà hàng, du lịch, phỏng vấn, so sánh) trước khi vào môn này. Cài Pleco hoặc HelloChinese để nghe audio bản ngữ &amp; luyện nói theo; hãy nói to và tự thu âm để so với mẫu, tập diễn đạt trọn một ý dài chứ không chỉ một câu.',
   },
   sections: [
-    { title: '📚 Tài liệu & lộ trình luyện nói|||📚 Course materials', description: 'Giáo trình khẩu ngữ 汉语口语速成 中级篇, app luyện nói, lộ trình 4 bước: nghe → bắt chước → luyện cặp → ứng dụng.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Nối tiếp CHS201/CHS211: mục tiêu giao tiếp HSK4, cách nêu &amp; bảo vệ quan điểm về chủ đề trừu tượng.', lessons: [intro] },
-    { title: 'Bài 1 — Bàn về công việc & sự nghiệp|||Lesson 1 — Work & careers', description: '在我看来, 一方面…另一方面, 与其…不如, 跳槽, 平衡.', lessons: [b1, b1q] },
-    { title: 'Bài 2 — Thảo luận giáo dục|||Lesson 2 — Discussing education', description: '从…的角度来看, 不但…而且, 我完全同意, 补习班, 减负.', lessons: [b2, b2q] },
-    { title: 'Bài 3 — Quan điểm về công nghệ|||Lesson 3 — Views on technology', description: '随着…的发展, 凡事都有两面性, 我担心的是, 人工智能, 隐私.', lessons: [b3, b3q] },
-    { title: 'Bài 4 — Môi trường & lối sống|||Lesson 4 — Environment & lifestyle', description: '为了…我们应该, 只有…才能, 我不这么看, 低碳, 可持续.', lessons: [b4, b4q] },
-    { title: 'Bài 5 — Văn hoá & du lịch|||Lesson 5 — Culture & travel', description: '每个地方都有自己的, 我印象最深的是, 入乡随俗, 风俗, 尊重.', lessons: [b5, b5q] },
-    { title: 'Bài 6 — Sức khoẻ & tâm lý|||Lesson 6 — Health & the mind', description: '最近我感到, 保持积极的心态, 别把…放在心上, 情绪, 调整.', lessons: [b6, b6q] },
-    { title: 'Bài 7 — Tranh luận có phản biện|||Lesson 7 — Debate with rebuttal', description: '我不完全同意, 换个角度看, 首先…其次…最后, 理由, 立场.', lessons: [b7, b7q] },
-    { title: 'Bài 8 — Thuyết trình chủ đề|||Lesson 8 — Giving a short speech', description: '今天我想跟大家谈谈, 我的主要论点是, 比如说, 综上所述, 总结.', lessons: [b8, b8q] },
+    { title: '📚 Course materials|||📚 Tài liệu & lộ trình luyện nói', description: 'Giáo trình khẩu ngữ 汉语口语速成 中级篇, app luyện nói, lộ trình 4 bước: nghe → bắt chước → luyện cặp → ứng dụng.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Nối tiếp CHS201/CHS211: mục tiêu giao tiếp HSK4, cách nêu &amp; bảo vệ quan điểm về chủ đề trừu tượng.', lessons: [intro] },
+    { title: 'Lesson 1 — Work & careers|||Bài 1 — Bàn về công việc & sự nghiệp', description: '在我看来, 一方面…另一方面, 与其…不如, 跳槽, 平衡.', lessons: [b1, b1q] },
+    { title: 'Lesson 2 — Discussing education|||Bài 2 — Thảo luận giáo dục', description: '从…的角度来看, 不但…而且, 我完全同意, 补习班, 减负.', lessons: [b2, b2q] },
+    { title: 'Lesson 3 — Views on technology|||Bài 3 — Quan điểm về công nghệ', description: '随着…的发展, 凡事都有两面性, 我担心的是, 人工智能, 隐私.', lessons: [b3, b3q] },
+    { title: 'Lesson 4 — Environment & lifestyle|||Bài 4 — Môi trường & lối sống', description: '为了…我们应该, 只有…才能, 我不这么看, 低碳, 可持续.', lessons: [b4, b4q] },
+    { title: 'Lesson 5 — Culture & travel|||Bài 5 — Văn hoá & du lịch', description: '每个地方都有自己的, 我印象最深的是, 入乡随俗, 风俗, 尊重.', lessons: [b5, b5q] },
+    { title: 'Lesson 6 — Health & the mind|||Bài 6 — Sức khoẻ & tâm lý', description: '最近我感到, 保持积极的心态, 别把…放在心上, 情绪, 调整.', lessons: [b6, b6q] },
+    { title: 'Lesson 7 — Debate with rebuttal|||Bài 7 — Tranh luận có phản biện', description: '我不完全同意, 换个角度看, 首先…其次…最后, 理由, 立场.', lessons: [b7, b7q] },
+    { title: 'Lesson 8 — Giving a short speech|||Bài 8 — Thuyết trình chủ đề', description: '今天我想跟大家谈谈, 我的主要论点是, 比如说, 综上所述, 总结.', lessons: [b8, b8q] },
   ],
 };

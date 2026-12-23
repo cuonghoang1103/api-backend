@@ -42,14 +42,14 @@ export default {
 <p>Slide 3–8 thuộc Bài 11.1 (unit và dịch vụ), 9–15 thuộc 11.2 (cron và timer), 16–21 thuộc 11.3 (gia cố máy chủ). Năm slide cuối là những sai lầm hay gặp, bảng so sánh Ubuntu/Fedora/macOS/WSL, bảng tra nhanh hai trang và một buổi thực hành 45 phút. Mọi terminal trên slide là output THẬT, ghi ngày 28/09/2026 trong một container Ubuntu 24.04 chạy systemd 255 thật, trên máy Fedora 44 và trên Mac — con số trên máy bạn sẽ khác, quy luật thì không.</p>
 </div>
 ${gallery('lx-11', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Từ SysV init tới systemd'], [4, 'Một unit = một file INI ba mục'], [5, 'Wants, Requires, After đo thật'],
-  [6, 'Vòng đời Restart= và giới hạn tần suất'], [7, 'Mã 203/200/217 trong status và journal'], [8, 'Drop-in, hộp cát, security'],
-  [9, 'Một dòng cron: 5 trường'], [10, 'cron ⇄ OnCalendar, systemd-analyze calendar'], [11, 'Môi trường của cron, tên có dấu chấm'],
-  [12, 'Máy UTC, bạn +07'], [13, 'Timer = .timer + .service'], [14, 'cron hay timer'], [15, 'flock'],
-  [16, 'Sáu lớp phòng thủ'], [17, 'sshd: giá trị đầu tiên thắng'], [18, 'ssh.socket giữ cổng'], [19, 'fail2ban'],
-  [20, 'unattended-upgrades'], [21, 'Giờ đầu tiên: 8 việc'],
-  [22, 'Sai lầm hay gặp'], [23, 'Ubuntu · Fedora · macOS · WSL'], [24, 'Bảng tra nhanh (1/2)'], [25, 'Bảng tra nhanh (2/2)'], [26, 'Thực hành chương 11'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['From SysV init to systemd: who looks after the services', 'Từ SysV init tới systemd']], [4, ['A unit = an INI file with three sections', 'Một unit = một file INI ba mục']], [5, ['Wants, Requires, After: four situations measured', 'Wants, Requires, After đo thật']],
+  [6, ['The Restart= life cycle and rate limiting', 'Vòng đời Restart= và giới hạn tần suất']], [7, ['status and the journal: read the code after the /', 'Mã 203/200/217 trong status và journal']], [8, ['Drop-ins, sandboxing and the systemd-analyze security score', 'Drop-in, hộp cát, security']],
+  [9, ['A cron line: 5 fields + the command', 'Một dòng cron: 5 trường']], [10, ['Translating cron to OnCalendar, checked with systemd-analyze calendar', 'cron ⇄ OnCalendar, systemd-analyze calendar']], [11, ['cron\'s environment, and filenames that contain a dot', 'Môi trường của cron, tên có dấu chấm']],
+  [12, ['The server is on UTC, you are on +07: cron is 7 hours off', 'Máy UTC, bạn +07']], [13, ['A timer = .timer (when) + .service (what)', 'Timer = .timer + .service']], [14, ['cron or a timer: a comparison table', 'cron hay timer']], [15, ['flock: the second copy steps back by itself', 'flock']],
+  [16, ['Six layers of defence for a public VPS', 'Sáu lớp phòng thủ']], [17, ['sshd: the FIRST value wins; 01- beats 50-cloud-init', 'sshd: giá trị đầu tiên thắng']], [18, ['Ubuntu 24.04: ssh.socket holds the SSH port', 'ssh.socket giữ cổng']], [19, ['fail2ban: count the failures, ban the IP with nftables', 'fail2ban']],
+  [20, ['unattended-upgrades runs from a timer at 6 o\'clock', 'unattended-upgrades']], [21, ['The first hour with a new VPS: 8 jobs', 'Giờ đầu tiên: 8 việc']],
+  [22, ['Common mistakes', 'Sai lầm hay gặp']], [23, ['Ubuntu · Fedora · macOS · WSL', 'Ubuntu · Fedora · macOS · WSL']], [24, ['Quick reference: Chapter 11 (1/2)', 'Bảng tra nhanh (1/2)']], [25, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']], [26, ['Chapter 11 practice', 'Thực hành chương 11']],
 ])}
 `,
     },
@@ -67,7 +67,7 @@ ${gallery('lx-11', [
 <p class="lead">Lesson 5.4 ended with a rule: <code>nohup</code> and <code>tmux</code> survive a dropped connection but not a reboot, and anything that matters belongs in a service manager. This is that lesson. A twelve-line file gets you automatic start at boot, restart on crash, logs in the journal, a dedicated user, and a documented way for the next person to stop it.</p>
 
 <h3>Why a service manager — a little history</h3>
-${slide('lx-11', 3, 'Từ SysV init tới systemd: ai trông các dịch vụ')}
+${slide('lx-11', 3, 'From SysV init to systemd: who looks after the services')}
 <p>Every process on Linux has a parent (Lesson 5.1). The first process the kernel starts — <strong>PID 1</strong>, generically called <em>init</em> — is the ancestor of everything else, and it decides which services run at boot, in what order, and who brings them back when they die. Linux has been through three generations of init:</p>
 <table>
 <tr><th>Generation</th><th>Born</th><th>How it works</th><th>Weak spot</th></tr>
@@ -128,7 +128,7 @@ systemctl list-units --failed          <span class="tok-comment"># everything cu
 <div class="callout ok"><code>systemctl list-units --failed</code> is the first command to run on a server you have just been handed. It takes one second and lists every service that tried to start and could not — often including something nobody noticed was broken weeks ago. <code>systemctl is-active</code> and friends exit 0 or non-zero without printing, which makes them usable directly in the conditionals from Lesson 6.4.</div>
 
 <h3>Writing a service unit</h3>
-${slide('lx-11', 4, 'Một unit = một file INI ba mục')}
+${slide('lx-11', 4, 'A unit = an INI file with three sections')}
 <pre><code><span class="tok-comment"># /etc/systemd/system/myapp.service</span>
 [Unit]
 Description=My application
@@ -167,7 +167,7 @@ $ sudo systemctl daemon-reload; systemctl show myapp -p RestartUSec
 RestartUSec=3s</div>
 
 <h3>Wants, Requires, After — the three most-confused words (measured)</h3>
-${slide('lx-11', 5, 'Wants, Requires, After: bốn tình huống đo thật')}
+${slide('lx-11', 5, 'Wants, Requires, After: four situations measured')}
 <p>The <code>[Unit]</code> section holds two completely different kinds of relationship, and beginners tend to think one line does both:</p>
 <ul>
 <li><strong>Pulling in</strong> (requirement — "start me, start it too"): <code>Wants=</code> (soft) and <code>Requires=</code> (hard), with <code>BindsTo=</code> the strongest.</li>
@@ -212,7 +212,7 @@ ExecStartPre=/usr/bin/npx prisma migrate deploy
 ExecStopPost=/usr/local/bin/notify-deploy-stopped</code></pre>
 
 <h3>Restart policy, and the crash loop</h3>
-${slide('lx-11', 6, 'Vòng đời Restart= và giới hạn tần suất')}
+${slide('lx-11', 6, 'The Restart= life cycle and rate limiting')}
 <pre><code>Restart=on-failure          <span class="tok-comment"># restart on non-zero exit or a signal. The usual choice.</span>
 Restart=always              <span class="tok-comment"># restart even after a clean exit 0</span>
 Restart=no                  <span class="tok-comment"># the default — do NOT restart</span>
@@ -283,7 +283,7 @@ Sep 28 15:24:51 vps-1 systemd[1]: leak.service: A process of this unit has been 
 <p><code>systemd-run</code> is the fastest way to try a directive without writing a file: it builds a TRANSIENT unit with exactly the <code>-p</code> properties you pass, runs the command inside it, and disappears. <code>leak.py</code> here asks for another 10 MB every 50 ms; with a 64M ceiling it dies at about 60 MB — and only it dies, not the database next to it.</p>
 
 <h3>Drop-ins: overriding without editing</h3>
-${slide('lx-11', 8, 'Drop-in, hộp cát và điểm systemd-analyze security')}
+${slide('lx-11', 8, 'Drop-ins, sandboxing and the systemd-analyze security score')}
 <pre><code class="language-bash">sudo systemctl edit nginx              <span class="tok-comment"># creates a drop-in and opens it</span></code></pre>
 <pre><code><span class="tok-comment"># /etc/systemd/system/nginx.service.d/override.conf</span>
 [Service]
@@ -299,7 +299,7 @@ ExecStart=/usr/bin/node /srv/app/dist/index.js --flag</code></pre>
 <p>An empty assignment clears the inherited value. Without it, <code>ExecStart=</code> in a drop-in is <em>added</em> to the original for some directive types and rejected for others — and the resulting error message is unhelpful. Reset, then set.</p>
 
 <h3>When it will not start</h3>
-${slide('lx-11', 7, 'status và journal: đọc mã sau dấu /')}
+${slide('lx-11', 7, 'status and the journal: read the code after the /')}
 <pre><code class="language-bash">systemctl status myapp                 <span class="tok-comment"># 1. the summary and last few log lines</span>
 journalctl -u myapp -n 50 --no-pager   <span class="tok-comment"># 2. the actual output (Lesson 10.3)</span>
 journalctl -u myapp -p err --since '10 min ago'
@@ -1026,7 +1026,7 @@ NRestarts=1</div>
 <p>They fail the same way, and it is almost never the schedule. It is the environment.</p>
 
 <h3>The five fields</h3>
-${slide('lx-11', 9, 'Một dòng cron: 5 trường + câu lệnh')}
+${slide('lx-11', 9, 'A cron line: 5 fields + the command')}
 <p>A crontab line is five time fields and then everything else is the command.</p>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1 · minute</span><span class="lz-t">0–59</span><span class="lz-d">The only field with no "every day" escape hatch — a job with <code>*</code> here runs sixty times an hour. This is the field people get wrong at 3am.</span></div>
@@ -1127,7 +1127,7 @@ Sep 28 15:27:01 vps-1 CRON[864]: (root) CMD (touch /tmp/khong-cham)</div>
 <p><code>app.cleanup</code> does not get a single log line — cron does not consider it a file at all, so there is no error to report either.</p>
 
 <h3>The environment trap</h3>
-${slide('lx-11', 11, 'Môi trường của cron và tên file có dấu chấm')}
+${slide('lx-11', 11, 'cron\'s environment, and filenames that contain a dot')}
 <p>This is the lesson. Nine out of ten broken cron jobs are broken here, and the symptom is always the same sentence: <em>"it works when I run it by hand"</em>.</p>
 <p>When cron runs your command it does <strong>not</strong> read <code>~/.bashrc</code>, <code>~/.profile</code>, or <code>/etc/profile</code> (Lesson 8.2). It gives you a very thin environment: <code>HOME</code>, <code>LOGNAME</code>, <code>SHELL=/bin/sh</code>, a default <code>PATH</code>, and almost nothing else. No <code>nvm</code>, no <code>pyenv</code>, no <code>rbenv</code>, no <code>~/.local/bin</code>, none of your exports. <strong>That default PATH differs between cron implementations</strong> (corrected from a real measurement on 28/09/2026 — an earlier version of this lesson said <code>PATH=/usr/bin:/bin</code> and "no <code>LANG</code>", which is WRONG on Ubuntu): Ubuntu/Debian cron loads <code>/etc/environment</code> and <code>/etc/default/locale</code> through PAM (<code>pam_env</code> in <code>/etc/pam.d/cron</code>), so PATH is as long as the system one and <code>LANG=C.UTF-8</code> is set; Fedora/RHEL cronie defaults to <code>/usr/bin:/bin:/usr/sbin:/sbin</code> (per the cronie source). None of them has the directories that <code>~/.bashrc</code>/<code>~/.profile</code> add — and that is exactly where nvm's node lives.</p>
 <pre><code class="language-bash"><span class="tok-comment"># Prove it: dump cron's real environment for one minute</span>
@@ -1198,7 +1198,7 @@ Aug 22 17:41:09 vps-1 backup[41233]: test line</div>
 <div class="pitfall"><strong>Pitfall:</strong> <code>@reboot</code> looks like the easy way to start your app at boot. It is not. It runs when <em>cron</em> starts, with no ordering relative to the network, the database, or the filesystems being mounted — so a job that needs any of those wins a race it did not know it was in. It also has no restart-on-crash and no supervision: if the process dies at 4am, nothing brings it back. Starting a long-running program is a <strong>systemd service</strong> (Lesson 11.1), not a cron line. <code>@reboot</code> is for one-shot chores like clearing a scratch directory.</div>
 
 <h3>systemd timers: the pair</h3>
-${slide('lx-11', 13, 'Timer = .timer (lúc nào) + .service (làm gì)')}
+${slide('lx-11', 13, 'A timer = .timer (when) + .service (what)')}
 <p>A timer is <strong>two units</strong>: a <code>.service</code> that says what to do, and a <code>.timer</code> with the same base name that says when. The timer starts the service; the service runs once and exits.</p>
 <div class="lz-map">
   <div class="lz-stage">
@@ -1258,7 +1258,7 @@ Mon 2026-09-28 15:32:00 UTC 1min 30s -         - lx-demo.timer lx-demo.service</
 <p>The transient unit disappears when you <code>systemctl stop lx-demo.timer</code> or when the machine reboots — handy for trying calendar syntax on a real box without leaving litter behind.</p>
 
 <h3>OnCalendar, and a calculator that removes the guesswork</h3>
-${slide('lx-11', 10, 'Dịch cron sang OnCalendar, hỏi systemd-analyze calendar')}
+${slide('lx-11', 10, 'Translating cron to OnCalendar, checked with systemd-analyze calendar')}
 <p>The format is <code>DayOfWeek Year-Month-Day Hour:Minute:Second</code>, with <code>*</code> as a wildcard, <code>/</code> for steps, and <code>,</code> for lists. The genuinely useful part is that systemd will tell you what your expression means before you ship it.</p>
 <pre><code>systemd-analyze calendar '*-*-* 03:30:00'
 systemd-analyze calendar 'Mon..Fri 09:00' --iterations=3
@@ -1287,7 +1287,7 @@ Normalized form: Mon..Fri *-*-* 09:00:00
 <p>Two directives have no cron equivalent at all and are the reason to prefer timers. <code>Persistent=true</code> remembers the last run on disk: if the machine was powered off at 03:30, the job fires shortly after the next boot instead of being silently skipped — which is what cron does, and it is how a "daily" backup quietly misses the three days a laptop was closed. <code>RandomizedDelaySec=</code> jitters the start, so fifty servers with the same timer do not hit your database in the same second.</p>
 
 <h3>UTC and +07: why the backup ran at 9 in the morning</h3>
-${slide('lx-11', 12, 'Máy chủ UTC, bạn +07: cron lệch 7 tiếng')}
+${slide('lx-11', 12, 'The server is on UTC, you are on +07: cron is 7 hours off')}
 <p>A true story from this course's project: the containers and the VPS run on <strong>UTC</strong>, while the person writing the schedule lives on Vietnam time (<strong>+07</strong>). The line <code>0 2 * * * backup.sh</code> was written to mean "2am, when nobody is using it" — and it ran at exactly 02:00… UTC, which is <strong>09:00 in Vietnam</strong>, at peak hour, competing for the disk with real users. There was no error line, because as far as cron was concerned nothing was wrong.</p>
 <div class="out">$ date; TZ=Asia/Ho_Chi_Minh date
 Mon Sep 28 15:26:06 UTC 2026
@@ -1317,7 +1317,7 @@ CRON_TZ=Asia/Ho_Chi_Minh</div>
 <p>The last line is the proof: <code>CRON_TZ</code> just becomes a variable in the job's environment. The schedule is still computed in UTC — the job will run at 22:28 UTC (05:28 the next morning in Vietnam).</p>
 
 <h3>Which one should you use?</h3>
-${slide('lx-11', 14, 'cron hay timer: bảng so sánh')}
+${slide('lx-11', 14, 'cron or a timer: a comparison table')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Use cron when…</span><span class="v">The job is trivial, the machine may not be systemd (containers, Alpine, BSD), or you are editing someone else's server and one line is the whole change. Also: cron is the only one of the two that a non-root user can set up with zero permissions beyond their own account.</span></div>
   <div class="kv"><span class="k">Use a timer when…</span><span class="v">You want logs in the journal, an exit code you can query, a dependency on another unit (<code>After=postgresql.service</code>), a resource limit, catch-up after downtime, or the same sandboxing you gave the service in Lesson 11.1.</span></div>
@@ -1342,7 +1342,7 @@ Aug 22 03:39:14 vps-1 CRON[40112]: (deploy) MAIL (mailed 1 byte of output; but g
 Aug 22 04:17:01 vps-1 CRON[40255]: (root) CMD (cd / &amp;&amp; run-parts --report /etc/cron.hourly)</div>
 
 <h3>Never let two copies run</h3>
-${slide('lx-11', 15, 'flock: bản thứ hai tự lui')}
+${slide('lx-11', 15, 'flock: the second copy steps back by itself')}
 <p>A backup that normally takes four minutes will one day take seventy, and cron will start the next one on schedule regardless. Now two <code>pg_dump</code>s are competing for the same disk, each making the other slower, and the queue grows until the machine falls over. The fix is one word (Lesson 7.3):</p>
 <pre><code><span class="tok-comment"># Skip this run entirely if the last one is still going</span>
 30 3 * * * /usr/bin/flock -n /var/lock/backup.lock /usr/local/bin/backup.sh
@@ -2048,7 +2048,7 @@ Sep 28 15:25:48 vps-1 systemd[1]: Finished backup.service - Nightly backup.</div
 <p>This lesson is those five things, plus the small number of chores that keep a server healthy afterwards. It is deliberately short on theory. Everything here you will type on a real machine within your first hour of owning it.</p>
 
 <h3>What the internet is already doing to your box</h3>
-${slide('lx-11', 16, 'Sáu lớp phòng thủ cho một VPS công khai')}
+${slide('lx-11', 16, 'Six layers of defence for a public VPS')}
 <pre><code class="language-bash"><span class="tok-comment"># Failed SSH logins — on a fresh public VPS, run this after an hour</span>
 sudo journalctl -u ssh --since '1 hour ago' | grep -c 'Failed password'
 sudo journalctl -u ssh --since '1 hour ago' | grep 'Invalid user' | tail -5
@@ -2064,7 +2064,7 @@ Aug 22 17:14:20 vps-1 sshd[9950]: Invalid user oracle from 141.98.11.29 port 621
 <p>Fourteen hundred attempts in one hour, on a machine nobody knows exists. This is background radiation on the public internet, and it is why "nobody will find my little server" is not a plan. The good news: every single one of those is a <em>password</em> attempt, and step one below makes passwords impossible.</p>
 
 <h3>Step 1 — SSH keys only, and prove it before you disconnect</h3>
-${slide('lx-11', 17, 'sshd: giá trị ĐẦU TIÊN thắng — 01- thắng 50-cloud-init')}
+${slide('lx-11', 17, 'sshd: the FIRST value wins; 01- beats 50-cloud-init')}
 <p>Chapter 9 covered generating a key and copying it up. Now you turn passwords off. The danger is obvious: get this wrong, close your terminal, and the machine is gone — VPS providers sell you a console, but not every provider's console works well, and some don't have one at all.</p>
 <pre><code class="language-bash"><span class="tok-comment"># On your laptop, if you have not already</span>
 ssh-keygen -t ed25519 -C "you@laptop"
@@ -2137,7 +2137,7 @@ $ sudo sshd -T -C user=deploy,host=laptop,addr=203.0.113.5 | grep ^passwordauth
 passwordauthentication yes</div>
 
 <h3>Changing the SSH port on Ubuntu 24.04: ssh.socket owns the port</h3>
-${slide('lx-11', 18, 'Ubuntu 24.04: ssh.socket giữ cổng SSH')}
+${slide('lx-11', 18, 'Ubuntu 24.04: ssh.socket holds the SSH port')}
 <p>Since Ubuntu 22.10, <code>sshd</code> is <strong>socket-activated</strong>: systemd itself listens on port 22 through the <code>ssh.socket</code> unit and only starts <code>sshd</code> when a connection arrives (Chapter 9 met this with port 993). The consequence when hardening: change <code>Port</code>, <code>restart ssh</code>, and <code>sshd -T</code> reports the new port while the real port is still 22. Re-measured in an Ubuntu 24.04 container running real systemd:</p>
 <div class="out">$ systemctl is-enabled ssh.socket ssh.service
 enabled
@@ -2193,7 +2193,7 @@ To                         Action      From
 <div class="callout warn"><strong>Docker publishes past ufw.</strong> A container started with <code>-p 5432:5432</code> writes its own rule directly into the <code>DOCKER</code> iptables chain, which is consulted <em>before</em> ufw's — so your database is on the public internet and <code>ufw status</code> shows nothing wrong. Bind to localhost instead: <code>-p 127.0.0.1:5432:5432</code>. Verify what is genuinely listening on a public interface with <code>sudo ss -tlnp</code> and look at the Address column — <code>0.0.0.0:5432</code> is exposed, <code>127.0.0.1:5432</code> is not.</div>
 
 <h3>Step 3b — fail2ban, the basics</h3>
-${slide('lx-11', 19, 'fail2ban: đếm lần hỏng, cấm IP bằng nftables')}
+${slide('lx-11', 19, 'fail2ban: count the failures, ban the IP with nftables')}
 <p><strong>fail2ban</strong> reads logs, counts failed logins per IP address, and when an IP crosses a threshold within a time window it adds a firewall rule banning it for a while. It does NOT replace Step 1 (once passwords are off, those attempts could never succeed anyway — see "What is NOT worth your time" at the end), but it cuts log noise and slows down persistent probers. This lesson covers the basics; Chapter 14.4 goes deeper (nginx jails, custom filters).</p>
 <pre><code class="language-bash">sudo apt install -y fail2ban
 cat /etc/fail2ban/jail.d/defaults-debian.conf       <span class="tok-comment"># Ubuntu's defaults</span>
@@ -2242,7 +2242,7 @@ $ sudo fail2ban-client set sshd unbanip 127.0.0.1
 <div class="pitfall co-tieu-de"><strong>Always set <code>ignoreip</code> for your own IP, and edit <code>jail.local</code>, never <code>jail.conf</code>.</strong> Mistype your SSH key three times from the school network and you have banned yourself for an hour — from exactly the place you need to get in from. <code>jail.conf</code> is overwritten on package upgrades; <code>jail.local</code> (and <code>jail.d/*.local</code>) are not. And remember the ban rule is tied to a port (<code>tcp dport 22</code>): move SSH without setting <code>port =</code> in the jail and fail2ban bans the wrong port.</div>
 
 <h3>Step 4 — automatic security updates</h3>
-${slide('lx-11', 20, 'unattended-upgrades chạy bằng timer lúc 6 giờ')}
+${slide('lx-11', 20, 'unattended-upgrades runs from a timer at 6 o\'clock')}
 <p>Measured on a fresh Ubuntu 24.04 with the package installed: it is already enabled, and it runs from a systemd <strong>timer</strong> (Lesson 11.2) — at 6am MACHINE time, jittered by up to 60 minutes, with catch-up:</p>
 <div class="out">$ systemctl is-enabled unattended-upgrades apt-daily-upgrade.timer
 enabled
@@ -2329,7 +2329,7 @@ System clock synchronized: yes
 <div class="callout ok"><strong>Leave servers on UTC.</strong> It costs you one mental conversion when reading logs and saves you every ambiguity that daylight-saving creates — including one hour that happens twice a year, during which timestamps genuinely go backwards and "ORDER BY created_at" stops meaning what you think. Set the timezone on the <em>display</em> side, in your app or your log viewer, not on the machine.</div>
 
 <h3>The first hour, as a checklist</h3>
-${slide('lx-11', 21, 'Giờ đầu tiên với một VPS mới: 8 việc')}
+${slide('lx-11', 21, 'The first hour with a new VPS: 8 jobs')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1 · Update everything</span><span class="lz-t">apt update &amp;&amp; apt full-upgrade -y &amp;&amp; reboot</span><span class="lz-d">Do it before you build anything on top, while a reboot costs nothing. A fresh image is usually weeks behind.</span></div>
   <div class="lz-step"><span class="lz-k">2 · Non-root user + key</span><span class="lz-t">adduser · usermod -aG sudo · authorized_keys 600</span><span class="lz-d">Test the key login from a second terminal before going further.</span></div>
@@ -2942,8 +2942,8 @@ passwordauthentication no</div>
 <li>I can write a timer, ask <code>systemd-analyze calendar</code> when it fires, and account for UTC vs +07.</li>
 <li>I can prove password login is off with <code>sshd -T</code> and change the SSH port on Ubuntu 24.04 without locking myself out.</li>
 </ul>
-${slide('lx-11', 24, 'Bảng tra nhanh Chương 11 (1/2)')}
-${slide('lx-11', 25, 'Bảng tra nhanh Chương 11 (2/2)')}
+${slide('lx-11', 24, 'Quick reference: Chapter 11 (1/2)')}
+${slide('lx-11', 25, 'Quick reference: Chapter 11 (2/2)')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 11 · Kiểm tra</span>

@@ -386,11 +386,11 @@ export default {
     requirements: 'Đã biết Python cơ bản (PRF/PRP). Cần Python 3 (hoặc Google Colab).',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Vì sao DSA, chủ đề, lộ trình.', lessons: [intro] },
-    { title: 'Chương 1 — Big-O & list|||Chapter 1 — Big-O & lists', description: 'Big-O, list/dict/set & chi phí.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Stack, queue & đệ quy|||Chapter 2 — Stacks, queues & recursion', description: 'list/deque, LIFO/FIFO, đệ quy.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Sắp xếp & tìm kiếm|||Chapter 3 — Sorting & searching', description: 'Timsort, các thuật toán, binary search.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Cây, đồ thị & hashing|||Chapter 4 — Trees, graphs & hashing', description: 'BST, BFS/DFS, dict/set, two-sum.', lessons: [c4, c4e, c4q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Vì sao DSA, chủ đề, lộ trình.', lessons: [intro] },
+    { title: 'Chapter 1 — Big-O & lists|||Chương 1 — Big-O & list', description: 'Big-O, list/dict/set & chi phí.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Stacks, queues & recursion|||Chương 2 — Stack, queue & đệ quy', description: 'list/deque, LIFO/FIFO, đệ quy.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Sorting & searching|||Chương 3 — Sắp xếp & tìm kiếm', description: 'Timsort, các thuật toán, binary search.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Trees, graphs & hashing|||Chương 4 — Cây, đồ thị & hashing', description: 'BST, BFS/DFS, dict/set, two-sum.', lessons: [c4, c4e, c4q] },
   ],
 };

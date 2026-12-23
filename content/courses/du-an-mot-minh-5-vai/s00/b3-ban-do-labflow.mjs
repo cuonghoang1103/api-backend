@@ -120,7 +120,7 @@ ${bang(
 <p>${t(
     'Two sections at the bottom of ',
     'Hai mục gần cuối trang ')}${lf('/projects/labflow-ai')}${t(
-    ' — <em>Bảo mật (Security)</em> and <em>Những cái bẫy đã được ghi lại (Recorded traps)</em> — are the ones tired students skip first, and the exact ones examiners and attackers exploit first. Suppose you skip them (hypothetical student example):',
+    ' — <em>Security (Bảo mật)</em> and <em>Recorded traps (Những cái bẫy đã được ghi lại)</em> — are the ones tired students skip first, and the exact ones examiners and attackers exploit first. Suppose you skip them (hypothetical student example):',
     ' — <em>Bảo mật</em> và <em>Những cái bẫy đã được ghi lại</em> — là hai mục sinh viên mệt hay lướt qua nhất, và lại là đúng chỗ hội đồng cùng kẻ tấn công đánh trúng đầu tiên. Giả sử bạn bỏ qua chúng (ví dụ giả định):')}</p>
 <ul>
 <li>${t('<strong>Trap 1 (UI-only security):</strong> You hide the "Approve" button from Students in React, feeling safe. During defense, the examiner opens DevTools or sends <code>POST /api/v1/reservations/12/approve</code> with a Student JWT — and your Spring Boot controller approves it! Because you skipped the Security table, you forgot <code>@PreAuthorize</code> on the backend.', '<strong>Bẫy 1 (Bảo mật chỉ ẩn nút):</strong> Bạn ẩn nút "Duyệt" khỏi màn hình Student trong React và yên tâm. Khi bảo vệ, giám khảo mở DevTools hoặc gửi thẳng <code>POST /api/v1/reservations/12/approve</code> kèm JWT của Student — và controller Spring Boot duyệt thật! Vì bỏ qua bảng Bảo mật, bạn đã quên <code>@PreAuthorize</code> ở backend.')}</li>
@@ -153,7 +153,7 @@ ${giai(t('Open answer key after completing all 8 lookups', 'Mở đáp án sau k
 <li>${t('Medium = 120 LOC base: <strong>L1 (50%) = 60 LOC</strong> · <strong>L2 (75%) = 90 LOC</strong> — skipping unhappy cases costs 30 LOC on just one screen!', 'Medium = 120 LOC gốc: <strong>L1 (50%) = 60 LOC</strong> · <strong>L2 (75%) = 90 LOC</strong> — bỏ qua unhappy case mất ngay 30 LOC chỉ trên một màn!')}</li>
 <li>${t('CT Work Done rules (Settings › Details, required field <em>Evidence</em>) automatically block moving the card to <code>Done</code> until Evidence (PR link / test report / video) is attached.', 'Done rules của CT Work (Cài đặt › Chi tiết, trường bắt buộc <em>Evidence</em>) tự chặn kéo sang <code>Done</code> cho tới khi có Evidence (link PR / báo cáo test / video).')}</li>
 <li>${t('<strong>36 questions</strong> with model answers in the epic "Chuẩn bị bảo vệ hội đồng", plus <strong>AI panel › Practice defence</strong> (40-second timer, PREP answers with "Evidence to show" links).', '<strong>36 câu hỏi</strong> kèm đáp án mẫu trong epic "Chuẩn bị bảo vệ hội đồng", cộng <strong>khung AI › Practice defence</strong> (đồng hồ 40 giây, đáp án PREP kèm link "Evidence to show").')}</li>
-<li>${t('<strong>Tra cứu nhanh (Quick lookup)</strong> → points to <em>Cấu trúc repo → luật một chiều</em>: <code>reservation</code> may call <code>catalog</code>, never the reverse.', '<strong>Tra cứu nhanh</strong> → trỏ thẳng tới <em>Cấu trúc repo → luật một chiều</em>: <code>reservation</code> được gọi <code>catalog</code>, tuyệt đối không ngược lại.')}</li>
+<li>${t('<strong>Tra cứu nhanh (Quick lookup)</strong> → points to <em>Repository structure → the one-way rule (Cấu trúc repo → luật một chiều)</em>: <code>reservation</code> may call <code>catalog</code>, never the reverse.', '<strong>Tra cứu nhanh</strong> → trỏ thẳng tới <em>Cấu trúc repo → luật một chiều</em>: <code>reservation</code> được gọi <code>catalog</code>, tuyệt đối không ngược lại.')}</li>
 </ol>
 `)}
 
@@ -163,7 +163,7 @@ ${viecLabflow([
     t('All 8 answers match the answer key and you have listed 1–3 personal questions to look up in Week 1.', 'Đủ 8 câu khớp đáp án và bạn ghi ra được 1–3 câu hỏi riêng cần tìm hiểu ở Tuần 1.')
   ],
   [
-    t('Open <strong>Sprint 1</strong> in CT Work <code>LF #2</code> and open Day 1\'s card. Bookmark the <strong>Tra cứu nhanh</strong> section of <code>/projects/labflow-ai</code> in your browser toolbar.', 'Mở <strong>Sprint 1</strong> trong <code>LF #2</code> trên CT Work và đọc thẻ Ngày 1. Ghim mục <strong>Tra cứu nhanh</strong> của <code>/projects/labflow-ai</code> lên thanh bookmark trình duyệt.'),
+    t('Open <strong>Sprint 1</strong> in CT Work <code>LF #2</code> and open Day 1\'s card. Bookmark the <strong>Quick lookup (Tra cứu nhanh)</strong> section of <code>/projects/labflow-ai</code> in your browser toolbar.', 'Mở <strong>Sprint 1</strong> trong <code>LF #2</code> trên CT Work và đọc thẻ Ngày 1. Ghim mục <strong>Tra cứu nhanh</strong> của <code>/projects/labflow-ai</code> lên thanh bookmark trình duyệt.'),
     t('You can explain in 30 seconds what Sprint 1 finishes by Sunday and where Gate <code>G0 Foundation</code> sits.', 'Bạn nói lại được trong 30 giây cuối Sprint 1 phải xong gì và cổng <code>G0 Foundation</code> nằm ở ngày nào.')
   ]
 ], en)}

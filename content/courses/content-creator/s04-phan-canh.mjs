@@ -23,20 +23,20 @@ export default {
 <p>Slide 3–4 (toán dung lượng) và slide 12 (kỷ luật một take) là hai slide thật sự đổi cách bạn quay. Phần còn lại dựng từ vựng và giấy tờ xung quanh hai cái đó.</p>
 <p>Lướt trước khi vào chương để thấy hình dạng cả chương, rồi quay lại sau mỗi bài để ôn. Slide nào chưa hiểu thì bài dạy nó nằm ngay bên dưới.</p></div>
 ${gallery('cr-04', [
-  [1, 'Bìa'],
-  [2, 'Bản đồ chương'],
-  [3, '"Một lèo 30 phút" đấu với "25 clip ngắn"'],
-  [4, 'Toán dung lượng thẻ nhớ — Pocket 3'],
-  [5, 'Từ vựng: Scene · Sequence · Shot · Take · Setup'],
-  [6, 'A-roll và B-roll'],
-  [7, 'Coverage — một hành động, 5 cỡ cảnh'],
-  [8, 'Các cột của một shot list'],
-  [9, 'Shot list thật — Vlog "Một ngày code ở FPTU"'],
-  [10, 'Từ kịch bản ra shot list'],
-  [11, 'Quay theo bối cảnh, không theo kịch bản'],
-  [12, 'Kỷ luật MỘT take'],
-  [13, 'Checklist ngày quay'],
-  [14, 'Thực hành 15–30 phút'],
+  [1, ['Cover', 'Bìa']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['"One 30-minute take" against "25 short clips"', '"Một lèo 30 phút" đấu với "25 clip ngắn"']],
+  [4, ['Memory card maths for the Pocket 3', 'Toán dung lượng thẻ nhớ — Pocket 3']],
+  [5, ['Vocabulary: Scene · Sequence · Shot · Take · Setup', 'Từ vựng: Scene · Sequence · Shot · Take · Setup']],
+  [6, ['A-roll and B-roll', 'A-roll và B-roll']],
+  [7, ['Coverage: one action, 5 shot sizes', 'Coverage — một hành động, 5 cỡ cảnh']],
+  [8, ['The columns of a shot list', 'Các cột của một shot list']],
+  [9, ['A real shot list: the vlog "A day of coding at FPTU"', 'Shot list thật — Vlog "Một ngày code ở FPTU"']],
+  [10, ['From script to shot list', 'Từ kịch bản ra shot list']],
+  [11, ['Film by setup, not in script order', 'Quay theo bối cảnh, không theo kịch bản']],
+  [12, ['The discipline of ONE take', 'Kỷ luật MỘT take']],
+  [13, ['Shoot day checklist', 'Checklist ngày quay']],
+  [14, ['15–30 minutes of practice', 'Thực hành 15–30 phút']],
 ])}
 `,
     },
@@ -63,12 +63,12 @@ ${gallery('cr-04', [
   <div class="kv"><span class="k">A 128 GB card</span><span class="v">fills in ≈ 131 minutes (≈ 2h11) at max bitrate</span></div>
   <div class="kv"><span class="k">A 256 GB card</span><span class="v">fills in ≈ 262 minutes (≈ 4h23) at max bitrate</span></div>
 </div>
-${slide('cr-04', 4, 'Toán dung lượng thẻ nhớ — Pocket 3')}
+${slide('cr-04', 4, 'Memory card maths for the Pocket 3')}
 <p>That 130 Mbps is a <em>maximum</em> — DJI's bitrate is variable, so a static shot of a wall costs less than a busy street. Treat 0.975 GB/minute as your safe planning number, not a promise.</p>
 
 <h3>"I will figure it out in the edit" is a fantasy — do the arithmetic</h3>
 <p>Reviewing footage takes roughly as long as the footage itself, often longer the first time, because you are watching for something you have not defined yet. Thirty minutes of undirected footage means thirty-plus minutes just to find out what you have, before you have cut a single frame. Do that after every shoot and editing stops being the fun part — it becomes the punishment for not planning.</p>
-${slide('cr-04', 3, '"Một lèo 30 phút" đấu với "25 clip ngắn"')}
+${slide('cr-04', 3, '"One 30-minute take" against "25 short clips"')}
 <p>Compare the two bars above. The one long take is a single file with no internal markers — "the good part" is somewhere between minute 4 and minute 22, and the only way to find it is to scrub. Twenty-five short clips is twenty-five decision points: each time you hit stop, you already know roughly what that clip is for. You are not editing faster because you have magic software — you are editing faster because you already did half the editing decisions <em>while shooting</em>.</p>
 
 <div class="callout warn"><p><strong>Heat and battery are real limits, not excuses.</strong> The Pocket 3's battery is rated by DJI at about 166 minutes of continuous recording — but that number is measured at 1080p/24fps, room temperature, with Wi-Fi and the screen both off. Real shooting keeps the screen on so you can frame the shot, often in direct sun, at 4K — expect noticeably less. A gimbal camera that has been recording non-stop for 20 minutes is also a gimbal camera that is warmer than when you started, and DJI's stated operating range tops out at 40°C (104°F). None of this is a reason to panic; it is a reason to stop treating "just keep it rolling" as free.</p></div>
@@ -211,12 +211,12 @@ ${slide('cr-04', 3, '"Một lèo 30 phút" đấu với "25 clip ngắn"')}
   <div class="kv"><span class="k">Take (lần quay)</span><span class="v">One attempt AT the same shot. "Shot 7, take 3" means you have tried this exact shot three times.</span></div>
   <div class="kv"><span class="k">Setup (vị trí máy)</span><span class="v">One physical camera position that can capture several different shots without moving the tripod/gimbal.</span></div>
 </div>
-${slide('cr-04', 5, 'Từ vựng: Scene · Sequence · Shot · Take · Setup')}
+${slide('cr-04', 5, 'Vocabulary: Scene · Sequence · Shot · Take · Setup')}
 <p>A concrete example ties them together: the scene "Vào lớp" (walking into class) might be covered by 3 shots — a wide shot of the door, a medium shot of you walking in, a close-up of you sitting down. Shot 2 (the walk-in) might take 2 takes before your bag strap stops sliding off your shoulder on camera. All three shots might be filmed from the same setup near the doorway before you move the gimbal anywhere else — that is the efficient way to shoot, and Lesson 4.4 builds your shooting order around exactly this idea.</p>
 
 <h3>Coverage: shooting so you always have an option in the edit</h3>
 <p><strong>Coverage</strong> means: for one action, you have shot it from more than one angle or distance, so that in the edit you are never stuck with only one option. Documentary and run-and-gun shooters lean on a simple pattern for this — often called the <strong>five-shot sequence</strong> — five different shot sizes of the same action:</p>
-${slide('cr-04', 7, 'Coverage — một hành động, 5 cỡ cảnh')}
+${slide('cr-04', 7, 'Coverage: one action, 5 shot sizes')}
 <ol>
 <li><strong>Close-up on hands</strong> — typing, holding a cup, the physical action itself.</li>
 <li><strong>Close-up on the face</strong> — the reaction, the "aha" moment.</li>
@@ -227,7 +227,7 @@ ${slide('cr-04', 7, 'Coverage — một hành động, 5 cỡ cảnh')}
 <p>The reason this works is almost entirely about editing, not about looking fancy. When two shots of the same subject are too similar in size, cutting between them produces a <strong>jump cut</strong> — a small, distracting pop where the subject seems to jump in place. Five clearly different shot sizes means every cut you make is a big enough size change that it reads as a deliberate edit, not a mistake. Coverage is what makes a scene <em>editable</em> — without it, you are locked into playing the one shot you have, in the one order you shot it.</p>
 
 <h3>A-roll and B-roll</h3>
-${slide('cr-04', 6, 'A-roll và B-roll')}
+${slide('cr-04', 6, 'A-roll and B-roll')}
 <p><strong>A-roll</strong> is your main track — usually you, talking, driving the story forward. <strong>B-roll</strong> is everything else: hands on a keyboard, a wide shot of the room, a phone screen, a street outside. Two more words describe how B-roll gets used:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Cutaway</span><span class="v">A shot away from the main action — a reaction shot, a detail in the room — inserted between two A-roll moments.</span></div>
@@ -345,11 +345,11 @@ ${slide('cr-04', 6, 'A-roll và B-roll')}
 <p class="lead">You already know how to write a two-column script (Lesson 3.3): a Video column and an Audio column. A shot list is the next translation step — turning each beat of that script into a row you can literally check off during the shoot. This lesson gives you the columns, the process, and two complete examples you can copy.</p>
 
 <h3>The columns of a shot list</h3>
-${slide('cr-04', 8, 'Các cột của một shot list')}
+${slide('cr-04', 8, 'The columns of a shot list')}
 <p>Not every column is needed every time, but these eight cover almost everything you will shoot in this course: a running number, which scene it belongs to, the shot size (ECU/CU/MCU/MS/MWS/WS from Lesson 4.2's vocabulary), a one-line description of the action, which camera and rough position, what audio is happening, an estimated duration in seconds, and a status you check off on the day.</p>
 
 <h3>From script to shot list</h3>
-${slide('cr-04', 10, 'Từ kịch bản ra shot list')}
+${slide('cr-04', 10, 'From script to shot list')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Two-column script</span><span class="lz-d">Video column / Audio column, from Lesson 3.3</span></div>
   <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Beat</span><span class="lz-d">Split the script into small ideas — one sentence, one moment each</span></div>
@@ -359,7 +359,7 @@ ${slide('cr-04', 10, 'Từ kịch bản ra shot list')}
 <p>In practice: read your script beat by beat. For each beat, ask "what does the viewer SEE while this is said or happens" — that answer is your shot. A single beat like "I opened my laptop and started debugging" might become two shots (an insert of the laptop opening, a medium shot of you starting to type) rather than one, because that gives you coverage to cut with later.</p>
 
 <h3>Full example 1 — 90-second vlog: "A day of coding at FPTU"</h3>
-${slide('cr-04', 9, 'Shot list thật — Vlog "Một ngày code ở FPTU"')}
+${slide('cr-04', 9, 'A real shot list: the vlog "A day of coding at FPTU"')}
 <p>Twenty shots, mixing Pocket 3 (wide/B-roll/gimbal moves) and iPhone (handheld inserts, screen recording) — realistic for a short 90-second vlog built almost entirely from short, planned clips instead of one long recording.</p>
 <table>
 <tr><th>#</th><th>Scene</th><th>Size</th><th>Description</th><th>Camera</th><th>Sec</th></tr>
@@ -548,11 +548,11 @@ ${slide('cr-04', 9, 'Shot list thật — Vlog "Một ngày code ở FPTU"')}
 <p>For almost everything in this course — solo vlogs, tutorials, shorts — your shot list from Lesson 4.3 is enough on its own. Reach for a storyboard when a shot is too complex to hold in your head from a one-line description alone.</p>
 
 <h3>Order your shooting by location and light, not by script order</h3>
-${slide('cr-04', 11, 'Quay theo bối cảnh, không theo kịch bản')}
+${slide('cr-04', 11, 'Film by setup, not in script order')}
 <p>Your script might jump: scene 1 indoors, scene 2 outdoors, scene 3 back indoors. Shooting in THAT order means setting up indoor lighting, tearing it down to go outside, then setting it back up again — twice the work for no reason. Instead, group every shot by <strong>setup</strong> (Lesson 4.2): shoot every indoor shot first (1, 3, 5), regardless of where they land in the final video, then move outside and shoot 2 and 4. You will reorder the clips into script order later, in the edit — that costs nothing. Re-lighting a room twice costs real time.</p>
 
 <h3>One-take discipline</h3>
-${slide('cr-04', 12, 'Kỷ luật MỘT take')}
+${slide('cr-04', 12, 'The discipline of ONE take')}
 <p>Every take follows the same five-part rhythm: <strong>press record → 2 seconds of silence, holding still → the actual action or line → 2 more seconds holding still → stop.</strong> The padding on both ends is not wasted time — it gives you a clean handle to fade in/out or cut cleanly, and it survives the small shake that happens right when you press the button.</p>
 <p>When a take goes wrong mid-way, say <strong>"cut, again"</strong> out loud and record a brand-new take from the top — do not try to keep talking and "fix it" inside the same recording. A take that is half good and half re-explained is genuinely harder to use than two clean, separate takes, because the good half now has your mistake's audio bleeding right next to it.</p>
 
@@ -576,7 +576,7 @@ ${slide('cr-04', 12, 'Kỷ luật MỘT take')}
 <tr><td>09:00–09:30</td><td>All outdoor shots</td></tr>
 <tr><td>09:30–09:45</td><td>Final on-site review + copy the card / back up footage</td></tr>
 </table>
-${slide('cr-04', 13, 'Checklist ngày quay')}
+${slide('cr-04', 13, 'Shoot day checklist')}
 
 <div class="callout tip"><p><strong>Tip:</strong> keep a running note (Notes app, or a line in your shot list's Status column) of which take number was the good one per shot — "shot 9: take 2 ✅" — while it is fresh. This alone saves more editing time than almost anything else in this lesson.</p></div>
 

@@ -112,6 +112,13 @@ function cspTuTep(ten) {
   // eslint-disable-next-line no-new-func
   return new Function(`return [${m[1]}].join('; ')`)();
 }
+/** Dựng CSP của worker Python từ chính hàm trong security.ts (đổi origin app sang máy thử). */
+function cspHopCatPython(goc) {
+  const m = /const cspHopCatPython = \(\): string => \{([\s\S]*?)\n\};/.exec(fs.readFileSync(path.join(GOC, 'desktop/src/main/security.ts'), 'utf8'));
+  if (!m) throw new Error('không đọc được cspHopCatPython trong security.ts');
+  // eslint-disable-next-line no-new-func
+  return new Function('IS_DEV', 'APP_ORIGIN', 'DEV_SERVER_URL', m[1])(false, goc, '');
+}
 // ts (01/11/2026): TypeScript 6.0.3 tự lưu ở frontend/public/vendor/ — phục vụ như Next (+ CORS * như nginx cho app)
 function vendor(u, res) {
   if (!u.pathname.startsWith('/vendor/')) return false;
@@ -132,6 +139,14 @@ if (APP) {
     if (vendor(u, res)) return;
     if (u.pathname === '/goi.js') { res.writeHead(200, { 'content-type': 'text/javascript' }); return res.end(maGoi); }
     if (u.pathname === '/hop-cat-worker.js') { res.writeHead(200, { 'content-type': 'text/javascript', 'content-security-policy': cspWorker }); return res.end(tepPub('hop-cat-worker.js')); }
+    // py (23/12/2026): worker Python của app + Pyodide đi kèm bản cài, dưới CSP riêng của nó
+    if (u.pathname === '/hop-cat-python.js') { res.writeHead(200, { 'content-type': 'text/javascript', 'content-security-policy': cspHopCatPython(goc) }); return res.end(tepPub('hop-cat-python.js')); }
+    if (u.pathname.startsWith('/pyodide/')) {
+      const f = path.join(GOC, 'desktop/src/renderer/public/pyodide', path.basename(u.pathname));
+      if (!fs.existsSync(f)) { res.writeHead(404); return res.end(); }
+      res.writeHead(200, { 'content-type': /\.m?js$/.test(f) ? 'text/javascript' : f.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream' });
+      return fs.createReadStream(f).pipe(res);
+    }
     if (u.pathname === '/hop-cat-khung.html') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': cspKhung }); return res.end(tepPub('hop-cat-khung.html')); }
     // CSP renderer của app bản đóng gói (rút gọn đúng các chỉ thị liên quan): KHÔNG inline, KHÔNG eval
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-src ${goc}/hop-cat-khung.html; object-src 'none'; base-uri 'none'` });
@@ -269,6 +284,51 @@ if (de.some((d) => d.tj.loai === 'ts')) {
   const ok = r.x[0].dat && !r.x[1].dat && /still running after 1.5s/.test(r.x[1].thay) && r.y.every((k) => k.dat) && r.msY < 1500;
   console.log(`${ok ? '  ✓' : '  ✗'} [tự kiểm ts] vòng lặp vô hạn bị dừng (${r.msX} ms gồm cả kiểm kiểu) · lượt sau chấm ngay (${r.msY} ms, không nạp lại tsc): ${r.y.map((k) => (k.dat ? '✓' : '✗')).join('')}`);
   if (!ok) { hong++; console.log(`      ${JSON.stringify(r).slice(0, 500)}`); }
+}
+
+// ─── PY (23/12/2026): vòng lặp vô hạn bị cắt và kiểm sau vẫn chạy · nút Dừng · mã người học không với tới mạng/kho dữ liệu ───
+if (de.some((d) => d.tj.loai === 'py')) {
+  const goi = (goi, them = {}) => ({ kiem: 'goi', moTa: goi, goi, ...them });
+  const r = await page.evaluate(async ({ tj, tjKhoa, ma, maKhoa }) => {
+    localStorage.setItem('token', 'bi-mat'); document.cookie = 'thu=bi-mat';
+    const t0 = performance.now();
+    const x = await window.ClCham.chamBai({ exerciseId: 0, tj, files: { 'solution.py': ma } });
+    const msX = Math.round(performance.now() - t0);
+    const t1 = performance.now();
+    const cho = window.ClCham.chamBai({ exerciseId: 0, tj: { ...tj, kiem: [tj.kiem[0]] }, files: { 'solution.py': ma } }).then(() => 'xong', (e) => e.message);
+    setTimeout(() => window.ClCham.dungPython(), 1500);
+    const dung = await cho; const msDung = Math.round(performance.now() - t1);
+    const y = await window.ClCham.chamBai({ exerciseId: 0, tj: tjKhoa, files: { 'solution.py': maKhoa } });
+    return { x: x.ketQua.map((k) => ({ dat: k.dat, thay: k.thay })), msX, dung, msDung, y: y.ketQua.map((k) => ({ dat: k.dat, moTa: k.moTa, thay: k.thay })) };
+  }, {
+    ma: 'def f(n):\n    while n:\n        pass\n    return "ok"\n',
+    tj: { loai: 'py', tepChinh: 'solution.py', kiem: [{ i: 0, ...goi('f(1)', { mongDoi: "'ok'" }) }, { i: 1, ...goi('f(0)', { mongDoi: "'ok'" }) }] },
+    maKhoa: `import js
+
+def co(ten):
+    return getattr(js, ten, None) is not None
+
+def thu_mang():
+    try:
+        from pyodide.http import open_url
+        open_url("/api/v1/auth/me")
+        return "ra duoc mang"
+    except BaseException:
+        return "bi chan"
+
+def qua_new():
+    try:
+        return str(js.eval("typeof (new Function('return fetch'))()"))
+    except BaseException:
+        return "undefined"
+`,
+    tjKhoa: { loai: 'py', tepChinh: 'solution.py', kiem: [...['fetch', 'XMLHttpRequest', 'WebSocket', 'indexedDB', 'caches', 'importScripts', 'Worker', 'BroadcastChannel', 'localStorage', 'document'].map((t, i) => ({ i, ...goi(`co("${t}")`, { mongDoi: 'False' }) })), { i: 10, ...goi('thu_mang()', { mongDoi: "'bi chan'" }) }, { i: 11, ...goi('qua_new()', { mongDoi: "'undefined'" }) }] },
+  });
+  const okX = !r.x[0].dat && /quá giờ/.test(r.x[0].thay) && r.x[1].dat && r.msX < 40000;
+  const okD = /Đã dừng/.test(r.dung) && r.msDung < 4000;
+  const okY = r.y.every((k) => k.dat);
+  console.log(`${okX ? '  ✓' : '  ✗'} [tự kiểm py] vòng lặp vô hạn bị cắt, kiểm sau vẫn chạy (${r.msX} ms) ${okD ? '✓' : '✗'} nút Dừng cắt sau ${r.msDung} ms (${r.dung}) ${okY ? '✓' : '✗'} mạng, cookie, kho dữ liệu ngoài tầm với (${r.y.filter((k) => k.dat).length}/${r.y.length})`);
+  if (!okX || !okD || !okY) { hong++; console.log(`      ${JSON.stringify({ x: r.x, y: r.y.filter((k) => !k.dat) }).slice(0, 700)}`); }
 }
 
 // ─── --do-sql: đo PGlite (tải nén + khởi động lần đầu / lần sau) cho từng chế độ ───

@@ -186,8 +186,8 @@ sau (sai thu tu):      list -&gt; 102 -&gt; 132 -&gt; 156 -&gt; 156 -&gt; 156 -&
 <p class="nhan">Before leaving lists behind — the measured comparison the chapter keeps implying. All figures from <code>bench.c</code> and <code>bench2.c</code>, <code>cc -Wall -O2</code>, N = 100 000 <code>int</code>:</p>
 <table>
 <tr><th>Operation</th><th>Array</th><th>Linked list</th><th>Measured</th></tr>
-<tr><td>Read element <em>i</em></td><td>O(1)</td><td>O(n)</td><td>20 000 random reads: <strong>0,000009 s</strong> vs <strong>0,66–0,71 s</strong> (~74 000×)</td></tr>
-<tr><td>Insert at the front</td><td>O(n)</td><td>O(1)</td><td>100 000 inserts: <strong>0,42–0,44 s</strong> vs <strong>0,00087 s</strong> (~490×)</td></tr>
+<tr><td>Read element <em>i</em></td><td>O(1)</td><td>O(n)</td><td>20 000 random reads: <strong>0.000009 s</strong> vs <strong>0.66–0.71 s</strong> (~74 000×)</td></tr>
+<tr><td>Insert at the front</td><td>O(n)</td><td>O(1)</td><td>100 000 inserts: <strong>0.42–0.44 s</strong> vs <strong>0.00087 s</strong> (~490×)</td></tr>
 <tr><td>Insert at the back</td><td>O(1) amortised</td><td>O(n) without a tail pointer</td><td>—</td></tr>
 <tr><td>Delete in the middle (position known)</td><td>O(n) — must shift</td><td>O(1) — one assignment</td><td>—</td></tr>
 <tr><td>Search by value (unsorted)</td><td>O(n)</td><td>O(n)</td><td>equal</td></tr>
@@ -373,7 +373,7 @@ can bang "int f(int a[10]) { return a[0]; }" -&gt; CAN</pre>
 <tr><td>Effect on order</td><td>reverses</td><td>preserves</td></tr>
 <tr><td>Typical use</td><td>call stack, Undo, brackets, postfix</td><td>print spooler, CPU ready queue, BFS on a tree or graph</td></tr>
 </table>
-<p class="meo">💡 Vietnamese mnemonic that sticks: a stack is <em>chồng đĩa</em> — you take from the top; a queue is <em>xếp hàng mua vé</em> — whoever came first gets the ticket first. If a question is about fairness, it is a queue; if it is about undoing or reversing, it is a stack.</p>
+<p class="meo">💡 Vietnamese mnemonic that sticks: a stack is <em>a pile of plates</em> — you take from the top; a queue is <em>a ticket queue</em> — whoever came first gets the ticket first. If a question is about fairness, it is a queue; if it is about undoing or reversing, it is a stack.</p>
 <p class="pitfall">⚠️ Careful with the word "front". In a queue, <code>front</code> is the <em>oldest</em> element — the one that has waited longest — not the newest. Students who picture "front of the line = just arrived" get every dequeue answer backwards.</p>`,
         `<p class="y-chinh">🎯 Ảnh soi gương của stack: queue là danh sách tuyến tính chỉ được chèn vào <strong>đuôi (rear)</strong> và chỉ được xoá ở <strong>đầu (front)</strong> — nên các phần tử rời đi theo đúng thứ tự chúng đã đến. <strong>Vào trước, ra trước</strong>.</p>
 <ul>
@@ -545,7 +545,7 @@ while (!queue_empty()) printf("%d ", dequeue());</code></pre>
 <tr><td><code>dequeue</code></td><td><code>dequeue (queueName, dataItem)</code></td><td>deletes from the front, returns it</td><td><code>front</code> only</td><td>O(1)</td></tr>
 <tr><td><code>empty</code></td><td><code>empty (queueName)</code></td><td>checks the status</td><td><strong>nothing</strong></td><td>O(1)</td></tr>
 </table>
-<p class="dap-an">✅ Answer to CQ14.2 in one paragraph: an ADT is the pair <em>(definition, operations)</em> stated without any reference to implementation. This box is that pair for a queue. Its value is measurable: slide 30 builds the same box four different ways whose running times span from 0,000048 s to 0,45 s for the same 200 000 operations, and not one line of calling code has to change between them. The specification stayed fixed while the performance moved by a factor of over 9 000.</p>
+<p class="dap-an">✅ Answer to CQ14.2 in one paragraph: an ADT is the pair <em>(definition, operations)</em> stated without any reference to implementation. This box is that pair for a queue. Its value is measurable: slide 30 builds the same box four different ways whose running times span from 0.000048 s to 0.45 s for the same 200 000 operations, and not one line of calling code has to change between them. The specification stayed fixed while the performance moved by a factor of over 9 000.</p>
 <p class="meo">💡 Notice that all four operations are O(1) — none of them may depend on how many items the queue holds. That is not an accident of this slide; it is part of the contract. If your implementation makes <code>dequeue</code> cost O(n), you have implemented something that is not a queue in the sense this box means.</p>
 <p class="pitfall">⚠️ A queue ADT does <em>not</em> promise a maximum size, and does <em>not</em> promise the items are sorted. Two frequent wrong answers: "a queue orders items by priority" (that is a <em>priority queue</em>, a different ADT — see slide 22's tree) and "a queue has a fixed capacity" (only the array implementation does, and that is an implementation detail the ADT deliberately does not mention).</p>`,
         `<p class="y-chinh">🎯 Khung đặc tả hình thức: một phần <strong>Definition</strong> (queue <em>là</em> cái gì) cộng phần <strong>Operations</strong> (bạn được <em>làm</em> gì). Không một chữ nào về mảng, con trỏ hay bộ nhớ — và chính sự vắng mặt ấy mới là điểm mấu chốt. Slide này là câu trả lời trực tiếp cho CQ14.2.</p>
@@ -580,10 +580,10 @@ while (!queue_empty()) printf("%d ", dequeue());</code></pre>
 <p class="nhan">Four implementations of the <em>same</em> Queue ADT, 100 000 enqueues + 100 000 dequeues each, <code>queueimpl.c</code>, <code>cc -Wall -O2</code>. All four produced the identical checksum 4 999 950 000:</p>
 <table>
 <tr><th>Implementation</th><th>Measured time</th><th>Memory for 100 000 <code>int</code></th><th>Problem</th></tr>
-<tr><td>(a) Array, shift left on every dequeue</td><td><strong>0,451 s</strong></td><td>400 KB</td><td>dequeue is O(n) — wrong design</td></tr>
-<tr><td>(b) Array, front/rear only increase</td><td><strong>0,000048 s</strong></td><td>800 KB (double!)</td><td>"false full": needs 200 000 slots for 100 000 items</td></tr>
-<tr><td>(c) <strong>Circular array</strong></td><td><strong>0,000356 s</strong></td><td>400 KB</td><td>none — <code>front == rear</code> now ambiguous, needs <code>count</code></td></tr>
-<tr><td>(d) Linked list</td><td><strong>0,001815 s</strong></td><td>1 600 KB</td><td>100 000 <code>malloc</code> calls; 4× the memory</td></tr>
+<tr><td>(a) Array, shift left on every dequeue</td><td><strong>0.451 s</strong></td><td>400 KB</td><td>dequeue is O(n) — wrong design</td></tr>
+<tr><td>(b) Array, front/rear only increase</td><td><strong>0.000048 s</strong></td><td>800 KB (double!)</td><td>"false full": needs 200 000 slots for 100 000 items</td></tr>
+<tr><td>(c) <strong>Circular array</strong></td><td><strong>0.000356 s</strong></td><td>400 KB</td><td>none — <code>front == rear</code> now ambiguous, needs <code>count</code></td></tr>
+<tr><td>(d) Linked list</td><td><strong>0.001815 s</strong></td><td>1 600 KB</td><td>100 000 <code>malloc</code> calls; 4× the memory</td></tr>
 </table>
 <p class="nhan">The "false full" problem, demonstrated on a 5-slot array:</p>
 <pre>"Day gia": mang 5 o, da bo 3 phan tu, con 2 phan tu that,
@@ -786,7 +786,7 @@ inorder THO (khong ngoac): a x b + c + d = 15   &lt;== KHAC!</pre>
 <tr><td>V</td><td>1</td><td><code>0010</code></td><td>4</td></tr>
 <tr><td>M</td><td>1</td><td><code>0011</code></td><td>4</td></tr>
 </table>
-<p class="dap-an">✅ Measured result: fixed-width ASCII needs 17 × 8 = <strong>136 bits</strong>; the Huffman code needs <strong>46 bits</strong> — a saving of <strong>66,2 %</strong>. Notice the tree did the work: I appears 5 times and got 2 bits, M appears once and got 4. No symbol's code is a prefix of another (<code>11</code>, <code>10</code>, <code>011</code>, <code>010</code>, <code>0000</code>…), which is why "1110100011" decodes back to exactly one string. This is the compression of Chapter 3 built out of the tree of Chapter 9.</p>
+<p class="dap-an">✅ Measured result: fixed-width ASCII needs 17 × 8 = <strong>136 bits</strong>; the Huffman code needs <strong>46 bits</strong> — a saving of <strong>66.2 %</strong>. Notice the tree did the work: I appears 5 times and got 2 bits, M appears once and got 4. No symbol's code is a prefix of another (<code>11</code>, <code>10</code>, <code>011</code>, <code>010</code>, <code>0000</code>…), which is why "1110100011" decodes back to exactly one string. This is the compression of Chapter 3 built out of the tree of Chapter 9.</p>
 <p class="meo">💡 To convert infix to postfix by hand, do not rewrite the string — <em>draw the tree first</em>, then read it postorder. Building the tree forces you to resolve precedence and parentheses once, and after that all three notations fall out for free.</p>
 <p class="pitfall">⚠️ Getting prefix and postfix backwards costs an easy mark. Anchor them on the two-operand case the slide gives: <strong>prefix <code>+ A B</code></strong> (operator first) versus <strong>postfix <code>A B +</code></strong> (operator last). "Pre" and "post" refer to the <em>operator's</em> position relative to its operands, not to the order of A and B — the operands stay in the same left-to-right order in all three notations.</p>`,
         `<p class="y-chinh">🎯 Hai ứng dụng thật biện minh cho cả mục: <strong>mã Huffman</strong> (nén bằng mã có độ dài thay đổi) và <strong>cây biểu thức</strong> (cùng một biểu thức số học viết theo ba cách — trung tố, hậu tố, tiền tố — chính là ba phép duyệt của một cái cây).</p>
@@ -906,12 +906,12 @@ chieu cao = 3
 <p class="nhan">The two standard representations, with the memory cost computed for real (<code>graphmem.c</code>, V = 1000 vertices, E = 5000 undirected edges, 64-bit machine):</p>
 <table>
 <tr><th>Representation</th><th>How it stores an edge</th><th>Memory measured</th><th>"Is A–B an edge?"</th><th>"List A's neighbours"</th></tr>
-<tr><td>Adjacency matrix, <code>int</code></td><td><code>M[i][j] = 1</code></td><td>1 000 000 cells = <strong>3,81 MiB</strong></td><td><strong>O(1)</strong></td><td>O(V) = 1 000 reads</td></tr>
-<tr><td>Adjacency matrix, <code>char</code></td><td>one byte per cell</td><td><strong>976,6 KiB</strong></td><td>O(1)</td><td>O(V)</td></tr>
-<tr><td>Adjacency matrix, bits</td><td>one bit per cell</td><td><strong>122,1 KiB</strong></td><td>O(1)</td><td>O(V)</td></tr>
-<tr><td><strong>Adjacency list</strong></td><td>a linked node per direction</td><td>10 000 nodes × 16 B + 1000 heads × 8 B = <strong>164,1 KiB</strong></td><td>O(degree)</td><td><strong>O(degree)</strong></td></tr>
+<tr><td>Adjacency matrix, <code>int</code></td><td><code>M[i][j] = 1</code></td><td>1 000 000 cells = <strong>3.81 MiB</strong></td><td><strong>O(1)</strong></td><td>O(V) = 1 000 reads</td></tr>
+<tr><td>Adjacency matrix, <code>char</code></td><td>one byte per cell</td><td><strong>976.6 KiB</strong></td><td>O(1)</td><td>O(V)</td></tr>
+<tr><td>Adjacency matrix, bits</td><td>one bit per cell</td><td><strong>122.1 KiB</strong></td><td>O(1)</td><td>O(V)</td></tr>
+<tr><td><strong>Adjacency list</strong></td><td>a linked node per direction</td><td>10 000 nodes × 16 B + 1000 heads × 8 B = <strong>164.1 KiB</strong></td><td>O(degree)</td><td><strong>O(degree)</strong></td></tr>
 </table>
-<p class="dap-an">✅ Answer to "which representation should I choose?" — measured, not guessed. For this graph the <code>int</code> matrix costs <strong>23,8×</strong> the adjacency list, and even the one-byte matrix costs <strong>5,95×</strong>. Traversing every vertex's neighbours costs V² = 1 000 000 reads with the matrix versus V + 2E = 11 000 with the list — <strong>91× faster</strong>. The break-even measured by the program is at about <strong>31 000 edges</strong>, i.e. a density of roughly <strong>6,2 %</strong> of the 499 500 possible edges. Rule: <strong>sparse graph (E ≪ V²) → adjacency list; dense graph (E close to V²/2) → adjacency matrix</strong>. A road network, a social network and the web are all extremely sparse, so lists win in practice almost always; the matrix wins when you need constant-time "is there an edge?" answers.</p>
+<p class="dap-an">✅ Answer to "which representation should I choose?" — measured, not guessed. For this graph the <code>int</code> matrix costs <strong>23.8×</strong> the adjacency list, and even the one-byte matrix costs <strong>5.95×</strong>. Traversing every vertex's neighbours costs V² = 1 000 000 reads with the matrix versus V + 2E = 11 000 with the list — <strong>91× faster</strong>. The break-even measured by the program is at about <strong>31 000 edges</strong>, i.e. a density of roughly <strong>6.2 %</strong> of the 499 500 possible edges. Rule: <strong>sparse graph (E ≪ V²) → adjacency list; dense graph (E close to V²/2) → adjacency matrix</strong>. A road network, a social network and the web are all extremely sparse, so lists win in practice almost always; the matrix wins when you need constant-time "is there an edge?" answers.</p>
 <p class="meo">💡 The 5000-edge graph above stores 10 000 list nodes, not 5000 — an undirected edge appears in the list of <em>both</em> its endpoints. Forgetting that halves every memory estimate you make. A directed graph stores each edge once.</p>
 <p class="pitfall">⚠️ Body text says "Figure 12.32" while the caption says "Figure 9.25" — the same leftover numbering as slides 32 and 35. And a conceptual trap: "each node in a graph can have one or more parents" is the slide's phrasing, but a graph has no parents at all in the tree sense — there is no root to measure from. Read that sentence as "the one-parent restriction is lifted", not as "graphs have parents".</p>`,
         `<p class="y-chinh">🎯 Cấu trúc tổng quát nhất của chương, định nghĩa bằng cách GỠ BỎ ràng buộc của cây: <strong>đồ thị</strong> là một ADT gồm các <strong>đỉnh</strong> và các <strong>cạnh</strong>, mà — khác với cây — <strong>mỗi nút có thể có một hoặc nhiều cha</strong>. Đồ thị có thể <strong>có hướng</strong> (mỗi cạnh mang một đầu mũi tên) hoặc <strong>vô hướng</strong>.</p>

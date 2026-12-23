@@ -114,7 +114,7 @@ export default {
           'Move the endpoint to a different domain|||Chuyển điểm cuối sang một tên miền khác',
         ],
         correctIndex: 0, points: 1,
-        explanation: '524 means the edge (Cloudflare) gave up waiting (~100 s). Any single request held longer is doomed, so change the shape: return 202 with a status URL, do the work in a background worker, and let the client poll. Raising the origin timeout cannot help past the edge’s own limit; retrying or moving domains does not change the duration.|||524 nghĩa là biên (Cloudflare) bỏ cuộc chờ (~100 giây). Bất kỳ yêu cầu đơn nào giữ lâu hơn đều chết, nên đổi dáng: trả 202 với một URL trạng thái, làm việc trong một worker nền, và để client hỏi lại. Tăng timeout origin không giúp được quá giới hạn của chính biên; thử lại hay đổi tên miền không đổi thời lượng.',
+        explanation: '524 means the edge (Cloudflare) gave up waiting (125 s by default). Any single request held longer is doomed, so change the shape: return 202 with a status URL, do the work in a background worker, and let the client poll. Raising the origin timeout cannot help past the edge’s own limit; retrying or moving domains does not change the duration.|||524 nghĩa là biên (Cloudflare) bỏ cuộc chờ (mặc định 125 giây). Bất kỳ yêu cầu đơn nào giữ lâu hơn đều chết, nên đổi dáng: trả 202 với một URL trạng thái, làm việc trong một worker nền, và để client hỏi lại. Tăng timeout origin không giúp được quá giới hạn của chính biên; thử lại hay đổi tên miền không đổi thời lượng.',
       },
       {
         question: 'A 2 MB upload through the CDN returns 413. The durable fix is:|||Một upload 2 MB qua CDN trả 413. Cách sửa bền là:',

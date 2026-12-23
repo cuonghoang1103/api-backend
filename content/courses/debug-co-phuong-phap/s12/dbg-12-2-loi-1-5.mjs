@@ -14,12 +14,12 @@ const goiY = (t, a, b, c) => [
 ].join('\n');
 
 const LIEN_KET = [
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-2-2-java', title: 'Bài 2.2 — NullPointerException và "Caused by"', sub: 'Đọc thông điệp NPE kiểu JEP 358 trước khi mở debugger.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-4-2-breakpoint-nang-cao', title: 'Bài 4.2 — Breakpoint nâng cao trong IntelliJ', sub: 'Exception breakpoint: Caught và Uncaught khác nhau thế nào.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-5-2-network', title: 'Bài 5.2 — Network: CORS, preflight, Copy as cURL', sub: 'Nền của lỗi 3.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-8-2-thoi-gian', title: 'Bài 8.2 — Lỗi thời gian', sub: 'Nền của lỗi 4: múi giờ, toISOString, giờ máy.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-7-1-sql-that', title: 'Bài 7.1 — Nhìn thấy SQL thật', sub: 'Nền của lỗi 2 và 5: log Hibernate, pg_stat_statements.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'spring-boot', bai: 'sb-7-1-n-cong-1', title: 'Spring Boot 7.1 — N+1', sub: 'Các cách sửa N+1 khác: fetch join, @EntityGraph, batch size.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-2-2-java', title: 'Lesson 2.2 — Java: NullPointerException, "Caused by" chains and the Spring wall of text|||Bài 2.2 — NullPointerException và "Caused by"', sub: 'Read a JEP 358-style NPE message before opening the debugger.|||Đọc thông điệp NPE kiểu JEP 358 trước khi mở debugger.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-4-2-breakpoint-nang-cao', title: 'Lesson 4.2 — Advanced breakpoints: conditions, suspend policy, log-only, exceptions, watchpoints|||Bài 4.2 — Breakpoint nâng cao trong IntelliJ', sub: 'Exception breakpoints: how Caught and Uncaught differ.|||Exception breakpoint: Caught và Uncaught khác nhau thế nào.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-5-2-network', title: 'Lesson 5.2 — Network: status, headers, CORS errors, cache, throttling, HAR|||Bài 5.2 — Network: CORS, preflight, Copy as cURL', sub: 'Background for bug 3.|||Nền của lỗi 3.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-8-2-thoi-gian', title: 'Lesson 8.2 — Time bugs: time zones, DST, month index 0, clock skew|||Bài 8.2 — Lỗi thời gian', sub: 'Background for bug 4: time zones, toISOString, machine time.|||Nền của lỗi 4: múi giờ, toISOString, giờ máy.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-7-1-sql-that', title: 'Lesson 7.1 — Seeing the real SQL: Prisma and Hibernate query logs, pg_stat_statements|||Bài 7.1 — Nhìn thấy SQL thật', sub: 'Background for bugs 2 and 5: Hibernate logs, pg_stat_statements.|||Nền của lỗi 2 và 5: log Hibernate, pg_stat_statements.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'spring-boot', bai: 'sb-7-1-n-cong-1', title: 'Spring Boot 7.1 — N+1', sub: 'Other N+1 fixes: fetch join, @EntityGraph, batch size.|||Các cách sửa N+1 khác: fetch join, @EntityGraph, batch size.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const noiDung = song((t) => `
@@ -138,7 +138,7 @@ ${ds(t, [
 ], 'ol')}
 
 ${LIEN_KET}
-${nguon('📘', 'JEP 358 — Helpful NullPointerExceptions', 'Vì sao thông điệp NPE nêu được đúng biểu thức bị null.', 'https://openjdk.org/jeps/358')}
+${nguon('📘', 'JEP 358 — Helpful NullPointerExceptions', 'Why an NPE message can name the exact expression that was null.|||Vì sao thông điệp NPE nêu được đúng biểu thức bị null.', 'https://openjdk.org/jeps/358')}
 ${nguon('📘', 'MDN — Cross-Origin Resource Sharing (CORS)', 'Preflight, CORS-safelisted request headers.', 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS')}
 ${nguon('📘', 'PostgreSQL 16 — pg_stat_statements', 'calls, rows, pg_stat_statements_reset().', 'https://www.postgresql.org/docs/16/pgstatstatements.html')}
 `);

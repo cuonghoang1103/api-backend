@@ -2,9 +2,10 @@
  * Điều kiện nhận tờ "Hoàn thành" — chỉ tính ở MÁY CHỦ, từ dữ liệu máy chủ tự ghi (CC-02):
  *   học đủ mọi bài đã xuất bản của khoá VÀ quiz mỗi chương từ 80%. Chương không có quiz thì bỏ qua.
  * Điểm quiz một chương = tổng câu đúng ở lần làm tốt nhất của từng bài quiz / tổng câu hiện có. Quiz chưa nộp tính 0.
+ * Câu có nhãn "Nâng cao, ngoài đề" không tính vào cả hai vế; chương chỉ toàn câu nâng cao thì bỏ qua như chương không có quiz.
  */
 import { prisma } from '../../config/database.js';
-import { chamBaiNop } from '../course/nopQuiz.js';
+import { diemXet, type LuotLam } from '../course/cauNangCao.js';
 
 export const NGUONG_QUIZ = 80;
 export interface ChuongQuiz { id: number; ten: string; phanTram: number; dat: boolean; /** Bài quiz điểm thấp nhất của chương, để dẫn thẳng tới chỗ cần làm lại. */ baiYeu: number }
@@ -37,12 +38,12 @@ export async function tinhTinhTrang(userId: number, courseId: number, chiKhiDuBa
   if (chiKhiDuBai && (!bai.length || xong < bai.length)) return { tongBai: bai.length, xongBai: xong, chuong: [], quizTrungBinh: null, duBai: false, duQuiz: false, du: false };
   const [de, lam] = await Promise.all([
     maQuiz.length ? prisma.lessonDetail.findMany({ where: { lessonId: { in: maQuiz } }, select: { lessonId: true, quizData: true } }) : [],
-    maQuiz.length ? prisma.lessonQuizAttempt.findMany({ where: { userId, lessonId: { in: maQuiz }, submittedAt: { not: null }, total: { gt: 0 } }, select: { lessonId: true, correct: true, total: true } }) : [],
+    maQuiz.length ? prisma.lessonQuizAttempt.findMany({ where: { userId, lessonId: { in: maQuiz }, submittedAt: { not: null }, total: { gt: 0 } }, select: { lessonId: true, deHash: true, answers: true, correct: true, total: true } }) : [],
   ]);
-  const tot = new Map<number, number>();
-  for (const l of lam) tot.set(l.lessonId, Math.max(tot.get(l.lessonId) ?? 0, (l.correct ?? 0) / (l.total || 1)));
-  const soCau = new Map(de.map((d) => [d.lessonId, chamBaiNop(d.quizData, {}).total]));
-  const g = gopChuong(bai.filter((b) => b.lessonType === 'QUIZ').map((b) => ({ lessonId: b.id, chuongId: b.sectionId, tenChuong: b.section.title, soCau: soCau.get(b.id) ?? 0 })), tot);
+  const luot = new Map<number, LuotLam[]>();
+  for (const l of lam) luot.set(l.lessonId, [...(luot.get(l.lessonId) ?? []), l]);
+  const diem = new Map(de.map((d) => [d.lessonId, diemXet(d.quizData, luot.get(d.lessonId) ?? [])]));
+  const g = gopChuong(bai.filter((b) => b.lessonType === 'QUIZ').map((b) => ({ lessonId: b.id, chuongId: b.sectionId, tenChuong: b.section.title, soCau: diem.get(b.id)?.soCau ?? 0 })), new Map([...diem].map(([id, x]) => [id, x.tot])));
   const duBai = bai.length > 0 && xong >= bai.length; const duQuiz = g.chuong.every((c) => c.dat);
   return { tongBai: bai.length, xongBai: Math.min(xong, bai.length), chuong: g.chuong, quizTrungBinh: g.trungBinh, duBai, duQuiz, du: duBai && duQuiz };
 }

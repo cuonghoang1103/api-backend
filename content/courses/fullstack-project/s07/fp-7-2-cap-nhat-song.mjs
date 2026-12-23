@@ -11,7 +11,7 @@
  * Nguồn (GET 200, 24/11/2026): Snyk Security Labs — Elliot Ward 27/02/2023 (Gitpod CVE-2023-0957, WebSocket hijacking);
  * PortSwigger Web Security Academy — Cross-site WebSocket hijacking; socket.io docs (rooms, middlewares, handling CORS).
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const IO_EMIT = `tab xem bài 0a97 nhận binh-luan:moi của bài …9f6c: "Bình gửi bài …9f6c" — 254 byte
 tab xem bài 0a97 nhận binh-luan:moi của bài …6e31: "Bình gửi bài …6e31" — 254 byte
@@ -476,11 +476,11 @@ const MERMAID = `sequenceDiagram
   S-->>B: binh-luan:moi { postId, binhLuan }`;
 
 const THE = [
-  lienKet({ khoa: 'socket-io', bai: 'io-3-1-room', title: 'Socket.IO 3.1 — Room: abstraction bạn THẬT SỰ cần', sub: 'join, to(), except() — và vì sao không cần namespace cho bài toán này.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'socket-io', bai: 'io-1-4-auth', title: 'Socket.IO 1.4 — Xác thực: middleware chạy TRƯỚC connection', sub: 'io.use, handshake.auth, lỗi connect_error mang data.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-11-3-xac-thuc-phan-quyen-socket', title: 'Node.js 11.3 — Xác thực một lần, phân quyền mọi lần', sub: 'Danh tính chốt lúc bắt tay, quyền kiểm mỗi sự kiện.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'socket-io', bai: 'io-4-3-multi-tab', title: 'Socket.IO 4.3 — Nhiều tab: một user, nhiều socket', sub: 'Vì sao người gửi cũng nhận lại sự kiện của chính mình.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'socket-io', bai: 'io-6-3-exactly-once', title: 'Socket.IO 6.3 — Exactly-once: chỉ có với lớp chống trùng', sub: 'Gộp theo id ở client chính là lớp chống trùng nhỏ nhất.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'socket-io', bai: 'io-3-1-room', title: 'Socket.IO 3.1 — Rooms: the abstraction you actually want|||Socket.IO 3.1 — Room: abstraction bạn THẬT SỰ cần', sub: 'join, to(), except(), and why this problem does not need a namespace.|||join, to(), except() — và vì sao không cần namespace cho bài toán này.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'socket-io', bai: 'io-1-4-auth', title: 'Socket.IO 1.4 — Authentication: middleware runs before connection|||Socket.IO 1.4 — Xác thực: middleware chạy TRƯỚC connection', sub: 'io.use, handshake.auth, and connect_error carrying data.|||io.use, handshake.auth, lỗi connect_error mang data.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-11-3-xac-thuc-phan-quyen-socket', title: 'Node.js 11.3 — Authenticate once, authorize every time|||Node.js 11.3 — Xác thực một lần, phân quyền mọi lần', sub: 'Identity is fixed at the handshake, permission is checked on every event.|||Danh tính chốt lúc bắt tay, quyền kiểm mỗi sự kiện.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'socket-io', bai: 'io-4-3-multi-tab', title: 'Socket.IO 4.3 — Multi-tab: one user, many sockets|||Socket.IO 4.3 — Nhiều tab: một user, nhiều socket', sub: 'Why the sender also receives their own event.|||Vì sao người gửi cũng nhận lại sự kiện của chính mình.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'socket-io', bai: 'io-6-3-exactly-once', title: 'Socket.IO 6.3 — Exactly-once: only with dedupe layer|||Socket.IO 6.3 — Exactly-once: chỉ có với lớp chống trùng', sub: 'Merging by id on the client is the smallest deduplication layer.|||Gộp theo id ở client chính là lớp chống trùng nhỏ nhất.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
@@ -488,7 +488,7 @@ const NGUON = [
   nguon('🛡️', 'PortSwigger Web Security Academy — Cross-site WebSocket hijacking', 'portswigger.net', 'https://portswigger.net/web-security/websockets/cross-site-websocket-hijacking'),
   nguon('🔌', 'Socket.IO — Rooms', 'socket.io/docs/v4', 'https://socket.io/docs/v4/rooms/'),
   nguon('🔌', 'Socket.IO — Middlewares (io.use, connect_error)', 'socket.io/docs/v4', 'https://socket.io/docs/v4/middlewares/'),
-  nguon('🔌', 'Socket.IO — Handling CORS (và allowRequest)', 'socket.io/docs/v4', 'https://socket.io/docs/v4/handling-cors/'),
+  nguon('🔌', 'Socket.IO — Handling CORS (and allowRequest)|||Socket.IO — Handling CORS (và allowRequest)', 'socket.io/docs/v4', 'https://socket.io/docs/v4/handling-cors/'),
 ].join('\n');
 
 export default {
@@ -591,7 +591,7 @@ export default {
 <h3>On the job</h3>
 <p>In code review, read every <code>socket.on(…)</code> handler as if it were a public HTTP route: what does the client control, what is validated, which database call can it trigger, how often. Security testers for outsourcing projects routinely open the browser's WebSocket tab and replay frames with modified ids; a room join without a permission check is a standard finding in their reports.</p>
 
-${spring(false, 'With Spring WebSocket + STOMP, the same three checks live in different places: authenticate on <code>CONNECT</code> in a <code>ChannelInterceptor</code> (read the JWT from the STOMP header, not a cookie), authorize each <code>SUBSCRIBE</code> to <code>/topic/posts/{id}</code> with the same rule as the REST controller, and restrict origins with <code>setAllowedOriginPatterns</code>. The Spring course covers the JWT filter and method-level authorization that you would reuse.', [
+${spring(true, 'With Spring WebSocket + STOMP, the same three checks live in different places: authenticate on <code>CONNECT</code> in a <code>ChannelInterceptor</code> (read the JWT from the STOMP header, not a cookie), authorize each <code>SUBSCRIBE</code> to <code>/topic/posts/{id}</code> with the same rule as the REST controller, and restrict origins with <code>setAllowedOriginPatterns</code>. The Spring course covers the JWT filter and method-level authorization that you would reuse.', [
   ['sb-9-4-jwt-filter', 'Spring Boot 9.4 — Checking the JWT on every request'],
   ['sb-9-6-phan-quyen-role', 'Spring Boot 9.6 — Roles and method-level authorization'],
   ['sb-12-3-cors-spring', 'Spring Boot 12.3 — Configuring CORS correctly'],
@@ -641,8 +641,8 @@ ${spring(false, 'With Spring WebSocket + STOMP, the same three checks live in di
 <li>Likes are PUT/DELETE; counts are absolute and coalesced — 40 concurrent clicks became 1 correct event instead of 40 that went backwards.</li>
 <li>On the client, one function de-duplicates by id; pages whose data depends on the viewer wait for the identity.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -788,8 +788,8 @@ ${spring(false, 'Với Spring WebSocket + STOMP, ba phép kiểm này nằm ở 
 <li>Lượt thích là PUT/DELETE; số đếm tuyệt đối và được gộp — 40 lần bấm đồng thời thành 1 sự kiện đúng thay vì 40 sự kiện đi ngược.</li>
 <li>Ở client, một hàm gộp theo id; trang có dữ liệu phụ thuộc người xem phải chờ biết danh tính.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

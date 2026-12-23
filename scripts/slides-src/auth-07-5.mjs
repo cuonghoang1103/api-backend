@@ -6,7 +6,8 @@ import { lamDeck, js, sql, two, box, cards, c } from './_auth-chung.mjs';
 import { CODE } from '../../content/courses/authentication/s07/_ma.mjs';
 
 const S = CODE.sql005.split('\n');
-const TBL = S.slice(S.findIndex((l) => l.includes('CREATE TABLE passkeys')), S.findIndex((l) => l.includes('created_at   timestamptz')) + 1).join('\n') + '\n  …\n);';
+const TU = S.findIndex((l) => l.includes('CREATE TABLE passkeys'));   // tìm dấu ); từ ĐÂY trở đi: bảng totp_secrets đứng trước cũng có
+const TBL = S.slice(TU, S.findIndex((l, i) => i > TU && l.startsWith(');')) + 1).join('\n').replace(/ *--.*$/gm, '');
 export const deck = { key: 'auth-07-5', code: 'AUTH 7.5', title: 'Shipping passkeys: the tables, the two ceremonies, the migration', sub: 'One row per authenticator · four routes · a counter · a gradual migration' };
 
 export const slides = lamDeck({ chuong: 'Chapter 7 — The second factor, and passkeys', bai: '7.5' }, [
@@ -32,22 +33,22 @@ export const slides = lamDeck({ chuong: 'Chapter 7 — The second factor, and pa
       box('Never client-chosen or reused', 'either lets an attacker prepare a signature in advance — freshness is half the security of the whole ceremony.', 'do2')) +
       box('Do not leak at the door', 'auth/options returns the same shape whether or not the email has passkeys — the Chapter 6 enumeration rule, applied at the login door (6.4).', 'lam') },
   { t: 'The signature counter: clone detection', giua: true, body: two(
-      box('Incremented per signature', 'each authenticator bumps a counter; the server stores the last value and expects the next to be higher.', 'xanh'),
-      box('A counter that goes backwards', 'means a cloned credential — bumpCounter stores the new value and the library flags a regression.', 'do2')) +
-      box('The private key is never yours', 'you store a public key and a counter; even a full dump leaves an attacker unable to produce one valid signature.', 'lam') },
+      box('Raised per signature', 'hardware keys bump a counter; the server stores the last value and expects the next to be higher.', 'xanh'),
+      box('It did not grow', 'a sign of a copied credential, not proof: refuse or look closer, and log it. The library throws an error here.', 'do2')) +
+      box('Both numbers are 0? Skip the comparison', 'synced passkeys (iCloud, Google) usually always report 0. Insisting on “higher” would lock real users out.', 'lam') },
   { t: 'Trap: the device-loss cliff', giua: true, body: box('A single passkey on a single device', 'is one dropped phone from a lockout — delete the password, enroll one passkey, lose the phone, and the account is gone.', 'do2') +
       box('So migrate gradually', 'offer passkeys ALONGSIDE the password; prompt enrollment after a successful login; encourage a second authenticator; drop the password only once a user has TWO working passkeys.', 'xanh') +
       box('Keep recovery alive throughout', 'the recovery codes from 7.3 stay valid the whole way. "Passwordless" is a destination you walk to, not a switch you flip.', 'lam') },
   { t: 'At work', to: true, giua: true, body: `<ul>
     <li><b>Store:</b> credential id, public key, counter, transports — never the private key</li>
     <li><b>Challenge:</b> server-made, one-shot; a client-chosen one can be pre-signed</li>
-    <li><b>Clone detection:</b> a counter that goes backwards is a cloned authenticator</li>
+    <li><b>Clone detection:</b> a counter that does not grow is a warning sign; 0 and 0 means no counter</li>
     <li><b>Enumeration:</b> auth/options must not reveal who has passkeys (6.4)</li>
     <li><b>Passwordless:</b> gradual, with a recovery path at every step</li></ul>` },
   { t: 'Summary', to: true, giua: true, body: `<ul>
     <li>One row per authenticator: credential id, public key, counter, transports — never the private key</li>
     <li>Two ceremonies become four routes; the library parses CBOR, you own challenge + origin</li>
-    <li>The challenge must be server-made and one-shot; the counter catches clones</li>
+    <li>The challenge must be server-made and one-shot; a counter that fails to grow hints at a copy</li>
     <li>auth/options must not reveal who has passkeys — the Chapter 6 rule at the door</li>
     <li>Migrate gradually and always keep a recovery path — next, Lab 7</li></ul>` },
 ]);

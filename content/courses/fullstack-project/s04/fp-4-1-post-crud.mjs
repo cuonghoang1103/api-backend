@@ -7,7 +7,7 @@
  * Nguồn (GET 200, 24/11/2026): Wired 12/01/2021 (Parler); KrebsOnSecurity 24/05/2019 (First American, 885 triệu tệp);
  * OWASP API Security Top 10 2023 — API1 Broken Object Level Authorization.
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const SCHEMA = `/// Bài nháp chỉ tác giả thấy; bài đã đăng ai cũng đọc được.
 enum PostStatus {
@@ -256,17 +256,17 @@ export async function suaBai(id: string, nguoiLam: string, du: SuaBai) {
 }`;
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-8-3-requireauth-phan-quyen', title: 'Node.js 8.3 — requireAuth, phân quyền, và xoá bỏ AUTHOR_ID = 1', sub: 'Bài khái niệm gốc: tác giả lấy từ token, không từ body.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-7-3-crud-transaction', title: 'Node.js 7.3 — CRUD, transaction…', sub: 'CRUD với PostgreSQL và transaction, chuyên sâu.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'api-design', bai: 'api-6-2-phan-quyen', title: 'API Design 6.2 — Phân quyền và truy cập theo đối tượng (BOLA)', sub: 'Khai thác và vá BOLA/IDOR bằng số đo thật.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-6-3-validate-schema', title: 'Node.js 6.3 — Kiểm tra dữ liệu bằng lược đồ', sub: 'Zod, strict và vì sao không tin body.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-8-3-requireauth-phan-quyen', title: 'Node.js 8.3 — requireAuth, roles, and deleting AUTHOR_ID = 1|||Node.js 8.3 — requireAuth, phân quyền, và xoá bỏ AUTHOR_ID = 1', sub: 'The original concept lesson: the author comes from the token, not from the body.|||Bài khái niệm gốc: tác giả lấy từ token, không từ body.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-7-3-crud-transaction', title: 'Node.js 7.3 — CRUD, transaction…', sub: 'CRUD with PostgreSQL and transactions, in depth.|||CRUD với PostgreSQL và transaction, chuyên sâu.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-6-2-phan-quyen', title: 'API Design 6.2 — Authorisation and object-level access (BOLA): exploit, fix, matrix|||API Design 6.2 — Phân quyền và truy cập theo đối tượng (BOLA)', sub: 'Exploiting and fixing BOLA/IDOR, with real measurements.|||Khai thác và vá BOLA/IDOR bằng số đo thật.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-6-3-validate-schema', title: 'Node.js 6.3 — Validation with a schema|||Node.js 6.3 — Kiểm tra dữ liệu bằng lược đồ', sub: 'Zod, strict, and why the body cannot be trusted.|||Zod, strict và vì sao không tin body.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📰', 'Wired — An Absurdly Basic Bug Let Anyone Grab All of Parler\'s Data (12/01/2021)', 'ID bài tăng dần, xem bài không cần đăng nhập, không giới hạn tần suất ⇒ cào gần như toàn bộ bài công khai.', 'https://www.wired.com/story/parler-hack-data-public-posts-images-video/'),
-  nguon('📰', 'KrebsOnSecurity — First American Financial Corp. leaked hundreds of millions of title insurance records (24/05/2019)', 'Đổi một chữ số trong đường dẫn là xem được tài liệu của người khác: ~885 triệu tệp, không cần xác thực.', 'https://krebsonsecurity.com/2019/05/first-american-financial-corp-leaked-hundreds-of-millions-of-title-insurance-records/'),
-  nguon('📘', 'OWASP API Security Top 10 (2023) — API1 Broken Object Level Authorization', 'Lỗi số 1 của API: kiểm "đã đăng nhập" nhưng quên kiểm "đối tượng này có phải của bạn".', 'https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/'),
-  nguon('📘', 'Wikipedia — Parler', 'Bối cảnh vụ cào dữ liệu 01/2021.', 'https://en.wikipedia.org/wiki/Parler'),
+  nguon('📰', 'Wired — An Absurdly Basic Bug Let Anyone Grab All of Parler\'s Data (12/01/2021)', 'Sequential post IDs, posts readable without login, no rate limit ⇒ almost every public post was scraped.|||ID bài tăng dần, xem bài không cần đăng nhập, không giới hạn tần suất ⇒ cào gần như toàn bộ bài công khai.', 'https://www.wired.com/story/parler-hack-data-public-posts-images-video/'),
+  nguon('📰', 'KrebsOnSecurity — First American Financial Corp. leaked hundreds of millions of title insurance records (24/05/2019)', 'Change one digit in the path and you see someone else\'s document: about 885 million files, no authentication needed.|||Đổi một chữ số trong đường dẫn là xem được tài liệu của người khác: ~885 triệu tệp, không cần xác thực.', 'https://krebsonsecurity.com/2019/05/first-american-financial-corp-leaked-hundreds-of-millions-of-title-insurance-records/'),
+  nguon('📘', 'OWASP API Security Top 10 (2023) — API1 Broken Object Level Authorization', 'The number 1 API flaw: checking "is logged in" but forgetting to check "does this object belong to you".|||Lỗi số 1 của API: kiểm "đã đăng nhập" nhưng quên kiểm "đối tượng này có phải của bạn".', 'https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/'),
+  nguon('📘', 'Wikipedia — Parler', 'The background to the data scraping of 01/2021.|||Bối cảnh vụ cào dữ liệu 01/2021.', 'https://en.wikipedia.org/wiki/Parler'),
 ].join('\n');
 
 const MERMAID = `flowchart TD
@@ -358,7 +358,7 @@ export default {
 <h3>On a real job</h3>
 <p>In outsourcing projects, IDOR is the finding that most often comes back from the client's penetration test, usually on an endpoint like <code>/api/orders/:id</code> that "only the mobile app calls". The ticket says "user A can view user B's order by changing the id". With this lesson you know the fix (ownership in the query, not in the controller), the status code question (404 vs 403, and why), and how to prove it: a test where user B calls user A's resource — Checkpoint 4 has exactly that.</p>
 
-${spring(false, 'In Spring Boot the same rules apply: the author comes from <code>SecurityContext</code>, never from the request DTO; ownership is checked in the service (or in the query: <code>findByIdAndAuthorId</code>); and the request DTO lists only allowed fields.', [
+${spring(true, 'In Spring Boot the same rules apply: the author comes from <code>SecurityContext</code>, never from the request DTO; ownership is checked in the service (or in the query: <code>findByIdAndAuthorId</code>); and the request DTO lists only allowed fields.', [
   ['sb-10-2-idor', 'Spring Boot 10.2 — IDOR and object-level authorization'],
   ['sb-10-1-mass-assignment', 'Spring Boot 10.1 — Mass assignment'],
   ['sb-4-2-dto', 'Spring Boot 4.2 — DTOs: why not return the entity'],
@@ -408,8 +408,8 @@ ${spring(false, 'In Spring Boot the same rules apply: the author comes from <cod
 <li>Ownership lives inside <code>UPDATE/DELETE … WHERE id AND author_id</code>; the naive version is IDOR.</li>
 <li>Invalid ids are rejected before the database; no typed URL may produce a 500.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -531,8 +531,8 @@ ${spring(false, 'Trong Spring Boot luật y hệt: tác giả lấy từ <code>S
 <li>Quyền sở hữu nằm trong <code>UPDATE/DELETE … WHERE id AND author_id</code>; bản ngây thơ là IDOR.</li>
 <li>Id sai bị chặn trước CSDL; không URL gõ tay nào được sinh ra 500.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

@@ -137,7 +137,7 @@ export function chu(s: string | null | undefined, ngonNgu: 'vi' | 'en' = 'vi'): 
   if (!s) return '';
   const parts = String(s).split('|||');
   const raw = parts.length >= 2 ? (ngonNgu === 'en' ? parts[0] : parts[1]) : parts[0];
-  return raw.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+  return raw.replace(/<[^<>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
     .replace(/\s+/g, ' ').trim();
 }
 

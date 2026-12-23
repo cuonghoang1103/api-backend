@@ -37,12 +37,12 @@ export default {
 <p>Ở đây không có ảnh chụp màn hình: panel Source Control (quản lý mã nguồn) của VS Code, merge editor (trình gộp) ba khung và màn hình lazygit được vẽ lại thành wireframe (bản phác giao diện), dùng đúng tên gọi trên trang chính thức (code.visualstudio.com, docs.github.com, VS Code Marketplace và README của lazygit) tính đến 09/2026. Mọi dòng terminal — vụ xung đột, <code>git config --list --show-origin</code>, hai cái bẫy của <code>includeIf</code>, <code>git ls-files --eol</code>, commit chuẩn hoá xuống dòng và vụ đổi tên chỉ khác hoa/thường — đều là output thật của Git 2.51 trong một kho thử với thư mục HOME tạm (in tắt thành <code>~</code>). Hai slide cuối là bảng tra nhanh và một buổi thực hành 45 phút.</p>
 </div>
 ${gallery('git-14', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Panel Source Control của VS Code'], [4, 'Mỗi nút bấm là một lệnh Git'],
-  [5, 'Merge editor 3 cột: Incoming · Current · Result'], [6, 'Năm cách nhìn lịch sử — bảng so'],
-  [7, 'lazygit trong terminal'], [8, 'GUI để nhìn, terminal để hiểu và cứu hộ'], [9, 'Các tầng cấu hình và --show-origin'],
-  [10, 'Alias và sáu thiết lập đáng bật'], [11, 'includeIf: hai danh tính'], [12, 'Hai cái bẫy includeIf'],
-  [13, 'CRLF và LF'], [14, 'core.autocrlf và .gitattributes'], [15, 'Chuẩn hoá bằng renormalize'],
-  [16, 'Đổi tên hoa/thường và quyền chạy file'], [17, 'Bảng tra nhanh'], [18, 'Thực hành chương 14'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['VS Code\'s Source Control panel (redrawn)', 'Panel Source Control của VS Code']], [4, ['Every button is a Git command', 'Mỗi nút bấm là một lệnh Git']],
+  [5, ['The 3-column merge editor: Incoming · Current · Result', 'Merge editor 3 cột: Incoming · Current · Result']], [6, ['Five ways to look at history, and which fits what', 'Năm cách nhìn lịch sử — bảng so']],
+  [7, ['lazygit: Git by keyboard, inside the terminal (redrawn)', 'lazygit trong terminal']], [8, ['A GUI to LOOK, the terminal to UNDERSTAND and rescue', 'GUI để nhìn, terminal để hiểu và cứu hộ']], [9, ['Configuration has layers; the value read LAST wins', 'Các tầng cấu hình và --show-origin']],
+  [10, ['Aliases and six settings worth turning on', 'Alias và sáu thiết lập đáng bật']], [11, ['includeIf: two identities, never the wrong email', 'includeIf: hai danh tính']], [12, ['Two includeIf traps, both SILENT', 'Hai cái bẫy includeIf']],
+  [13, ['CRLF and LF: one invisible character turns the whole file red in a diff', 'CRLF và LF']], [14, ['autocrlf is a habit of each MACHINE, .gitattributes is the rule of the REPO', 'core.autocrlf và .gitattributes']], [15, ['Normalising a repo that already mixes CRLF: renormalize', 'Chuẩn hoá bằng renormalize']],
+  [16, ['Two more traps: upper/lower case and the executable bit', 'Đổi tên hoa/thường và quyền chạy file']], [17, ['Quick reference', 'Bảng tra nhanh']], [18, ['Chapter 14 practice', 'Thực hành chương 14']],
 ])}
 `,
     },
@@ -61,7 +61,7 @@ ${gallery('git-14', [
 <p class="lead">You already know the commands: <code>add</code>, <code>add -p</code>, <code>commit</code>, <code>restore</code>, <code>pull</code>, <code>push</code>, <code>merge</code>. VS Code does not replace them — it runs them for you. That is a real speed-up, as long as you can still say, for every button, which command it is and what that command can destroy.</p>
 
 <h3>The Source Control view</h3>
-${slide('git-14', 3, 'Panel Source Control của VS Code (vẽ lại)')}
+${slide('git-14', 3, 'VS Code\'s Source Control panel (redrawn)')}
 <p>Open it with <code>Ctrl+Shift+G</code> (<code>⌃⇧G</code> on a Mac — yes, Control, not Command). From top to bottom it is a picture of the three trees from Chapter 1:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Message box + Commit</span><span class="v">What you type becomes the commit message. The sparkle icon in the box asks an AI model to draft it — read what it wrote before accepting; it describes the diff, not your reason.</span></div>
@@ -80,7 +80,7 @@ git diff --staged       <span class="tok-comment"># what the commit will contain
 git diff                <span class="tok-comment"># what stays behind</span></code></pre>
 
 <h3>Every button is a command</h3>
-${slide('git-14', 4, 'Mỗi nút bấm là một lệnh Git')}
+${slide('git-14', 4, 'Every button is a Git command')}
 <table>
 <thead><tr><th>In VS Code</th><th>Roughly equivalent to</th><th>Watch out</th></tr></thead>
 <tbody>
@@ -98,7 +98,7 @@ ${slide('git-14', 4, 'Mỗi nút bấm là một lệnh Git')}
 <div class="pitfall co-tieu-de"><strong>How this goes wrong in a student team project.</strong> <b>"Commit" with nothing staged.</b> VS Code offers to stage all changes and commit them directly; you click yes at 1 a.m., and the <code>.env</code> with the database password travels to GitHub with the fix. <b>Discard to "clean up".</b> You meant to throw away one debug line and discarded the whole file — including two hours of work that was never committed and therefore never in the reflog. <b>Sync on the wrong branch.</b> The status bar said <code>main</code>, not your feature branch; Sync pushed your half-finished commit straight to the branch the whole team pulls from.</div>
 
 <h3>Resolving conflicts in the three-pane merge editor</h3>
-${slide('git-14', 5, 'Merge editor 3 cột: Incoming · Current · Result')}
+${slide('git-14', 5, 'The 3-column merge editor: Incoming · Current · Result')}
 <p>Here is a real conflict from the test repository — the doctor wanted the clinic to open at 07:00, a teammate's branch says 07:30:</p>
 <pre><code class="language-bash">git merge feature/gio-sang</code></pre>
 <div class="out">Auto-merging lich.js
@@ -329,7 +329,7 @@ All conflicts fixed but you are still merging.
 <p class="lead">History is a graph, and graphs are easier to read as pictures. That is the whole case for a graphical Git tool. The case against is just as short: a picture shows you the state, it rarely explains how you got there, and when something is half-broken it is the last place that tells you. This lesson sorts five popular viewers by what they are good at.</p>
 
 <h3>Five ways to look at the same history</h3>
-${slide('git-14', 6, 'Năm cách nhìn lịch sử — cái nào hợp việc gì')}
+${slide('git-14', 6, 'Five ways to look at history, and which fits what')}
 <table>
 <thead><tr><th></th><th>What it is</th><th>Best at</th><th>Limits (as of 09/2026)</th></tr></thead>
 <tbody>
@@ -364,7 +364,7 @@ ${slide('git-14', 6, 'Năm cách nhìn lịch sử — cái nào hợp việc g�
 <p>Two limits matter for a mixed team. It runs on macOS 12 or later and Windows 10 64-bit or later — GitHub's own docs say Linux is not supported yet. And it has no terminal inside: when a rebase stops half-way, the teammate needs someone who can open one.</p>
 
 <h3>lazygit — the whole thing on the keyboard, inside a terminal</h3>
-${slide('git-14', 7, 'lazygit: Git bằng bàn phím, ngay trong terminal (vẽ lại)')}
+${slide('git-14', 7, 'lazygit: Git by keyboard, inside the terminal (redrawn)')}
 <p>lazygit is a terminal user interface: panels for Status, Files, Branches, Commits and Stash on the left, the diff on the right, and single keys for everything. Because it lives in a terminal, it is the one graphical tool you can use on the VPS over SSH or on the Linux machine without a desktop.</p>
 <pre><code class="language-bash">brew install lazygit                               <span class="tok-comment"># macOS</span>
 winget install -e --id=JesseDuffield.lazygit       <span class="tok-comment"># Windows (or: scoop install lazygit)</span>
@@ -373,7 +373,7 @@ lazygit                                            <span class="tok-comment"># r
 <div class="callout warn">lazygit's <code>z</code> undo works by walking the reflog, like your own rescue in Chapter 13. It does not bring back uncommitted work you discarded — no tool can, because Git never stored it.</div>
 
 <h3>The rule: GUI to <em>see</em>, terminal to <em>understand</em> and to rescue</h3>
-${slide('git-14', 8, 'GUI để NHÌN — terminal để HIỂU và cứu hộ')}
+${slide('git-14', 8, 'A GUI to LOOK, the terminal to UNDERSTAND and rescue')}
 <p>The same history, twice. The picture on the left makes the fork and the merge obvious; the text on the right is what you get on any machine with Git, and you can paste it into a chat when you ask for help:</p>
 <pre><code class="language-bash">git lg          <span class="tok-comment"># the alias from lesson 14.3: log --oneline --graph --all --decorate -20</span></code></pre>
 <div class="out">*   640154e (HEAD -&gt; main) Merge branch 'feature/gio-sang'
@@ -562,7 +562,7 @@ git log --format='%h %p %s' -1 640154e
 <p class="lead">In the introduction you set a name and an email. That was the minimum. A few more lines in <code>~/.gitconfig</code> give you shorter commands, safer defaults, and — the one that saves real embarrassment — the right email in every repository automatically: your FPT address in school projects, your personal one everywhere else.</p>
 
 <h3>Where configuration lives, and who wins</h3>
-${slide('git-14', 9, 'Cấu hình có nhiều tầng — giá trị đọc SAU thắng')}
+${slide('git-14', 9, 'Configuration has layers; the value read LAST wins')}
 <p>Git reads configuration from several files, in a fixed order, and when the same key appears twice <strong>the value read last wins</strong>:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">system</span><span class="v"><code>/etc/gitconfig</code> (or inside the Git for Windows install) — every user of the machine. <code>git config --system</code>.</span></div>
@@ -590,7 +590,7 @@ global	file:~/.gitconfig-fpt	cuonghse180000@fpt.edu.vn</div>
 <p>Notice also what <code>git init</code> put in <code>.git/config</code> on a Mac: <code>core.ignorecase=true</code>. That line becomes important in lesson 14.4.</p>
 
 <h3>Aliases: your own short commands</h3>
-${slide('git-14', 10, 'Alias và sáu thiết lập đáng bật')}
+${slide('git-14', 10, 'Aliases and six settings worth turning on')}
 <pre><code class="language-bash">git config --global alias.st <span class="tok-string">"status -sb"</span>
 git config --global alias.lg <span class="tok-string">"log --oneline --graph --all --decorate -20"</span>
 git config --global alias.undo <span class="tok-string">"reset --soft HEAD~1"</span>
@@ -636,7 +636,7 @@ Automatic merge failed; fix conflicts and then commit the result.</div>
 Run 'status' instead [y/N]? y</div>
 
 <h3>Two identities with <code>includeIf</code></h3>
-${slide('git-14', 11, 'includeIf: hai danh tính, không bao giờ nhầm email')}
+${slide('git-14', 11, 'includeIf: two identities, never the wrong email')}
 <p>The problem: your SWP391 lecturer checks that every commit in the team repository comes from an <code>@fpt.edu.vn</code> address, and your personal blog should not show your student number. Setting <code>user.email</code> by hand in each repository works until the one time you forget. Instead, keep all school repositories under one folder, <code>~/fpt/</code>, and let Git choose:</p>
 <pre><code class="language-bash"><span class="tok-comment"># ~/.gitconfig — the [includeIf] block goes AFTER [user]</span>
 [user]
@@ -665,7 +665,7 @@ ${slide('git-14', 11, 'includeIf: hai danh tính, không bao giờ nhầm email'
 </ul>
 
 <h3>The two silent traps</h3>
-${slide('git-14', 12, 'Hai cái bẫy includeIf — đều IM LẶNG')}
+${slide('git-14', 12, 'Two includeIf traps, both SILENT')}
 <p><strong>Trap 1 — no trailing slash.</strong> <code>gitdir:~/fpt</code> (without <code>/</code>) does not mean "everything under <code>~/fpt</code>"; it matches only a <code>.git</code> directory with exactly that path. Nothing matches, nothing is included, and Git says nothing — in the test, <code>git config --show-origin user.email</code> printed no line at all and exited with 1 (the key was not set anywhere). If your <code>[user]</code> block already has a personal email, the same command prints that personal email from <code>~/.gitconfig</code> instead — still silent, still wrong. With the trailing <code>/</code>, Git adds <code>**</code> for you and every repository inside the folder matches.</p>
 <p><strong>Trap 2 — <code>includeIf</code> before <code>[user]</code>.</strong> The included file is read where the <code>includeIf</code> line stands. Put it at the top and the plain <code>[user] email</code> below is read later and wins:</p>
 <div class="out">file:~/.gitconfig	cuong@example.com</div>
@@ -863,7 +863,7 @@ ${slide('git-14', 12, 'Hai cái bẫy includeIf — đều IM LẶNG')}
 <p class="lead">Your SWP391 team has two Macs, one Linux laptop and two Windows machines. Everything works until someone opens <code>README.md</code>, saves it without changing a letter, and the pull request shows every line deleted and added again. Or <code>deploy.sh</code> works on your Mac and dies in Docker with "no such file or directory" — about a file that is clearly there. Both are the same story, plus two cousins: file names that differ only in case, and the executable bit.</p>
 
 <h3>CRLF and LF: what is actually different</h3>
-${slide('git-14', 13, 'CRLF và LF: một ký tự vô hình làm diff đỏ cả file')}
+${slide('git-14', 13, 'CRLF and LF: one invisible character turns the whole file red in a diff')}
 <p>A text file ends each line with an invisible character. macOS and Linux use one: <strong>LF</strong> (line feed, <code>\\n</code>). Windows traditionally uses two: <strong>CR</strong> (carriage return, <code>\\r</code>) followed by LF — <strong>CRLF</strong>. Git compares bytes, so a line that ends in <code>\\r\\n</code> and the same line ending in <code>\\n</code> are different lines.</p>
 <p>In the test repository a Windows teammate committed with no conversion. <code>git ls-files --eol</code> shows what is stored in the index (<code>i/</code>) and in your working copy (<code>w/</code>):</p>
 <pre><code class="language-bash">git ls-files --eol</code></pre>
@@ -888,7 +888,7 @@ git diff | cat -v</code></pre>
 <div class="out">exec ./deploy.sh: no such file or directory</div>
 
 <h3><code>core.autocrlf</code> is a habit of each machine</h3>
-${slide('git-14', 14, 'autocrlf là thói quen từng MÁY — .gitattributes là luật của KHO')}
+${slide('git-14', 14, 'autocrlf is a habit of each MACHINE, .gitattributes is the rule of the REPO')}
 <p>The introduction (lesson 0) set <code>core.autocrlf</code>: <code>true</code> on Windows (convert to LF when committing, back to CRLF when checking out), <code>input</code> on macOS and Linux (convert CRLF to LF when committing, never the other way). Git warns you when it is about to convert:</p>
 <div class="out">warning: in the working copy of 'lf.txt', LF will be replaced by CRLF the next time Git touches it</div>
 <p>That setting is correct, but it lives in each person's own configuration. The new teammate who installed Git with other options, the lab machine at school, the CI runner — none of them have it. A rule that depends on five people remembering is not a rule.</p>
@@ -911,7 +911,7 @@ logo.png: eol: lf</div>
 <p>(<code>binary</code> is shorthand for "no text conversion, no text diff, no text merge" — which is what the three <code>unset</code> lines say.)</p>
 
 <h3>Cleaning up a repository that already mixed them: <code>--renormalize</code></h3>
-${slide('git-14', 15, 'Chuẩn hoá một kho đã lỡ trộn CRLF: renormalize')}
+${slide('git-14', 15, 'Normalising a repo that already mixes CRLF: renormalize')}
 <p>Adding <code>.gitattributes</code> changes the rule, not the files already committed. <code>ls-files</code> now shows the rule next to the old content:</p>
 <div class="out">i/crlf  w/crlf  attr/text=auto eol=lf 	README.md
 i/crlf  w/crlf  attr/text eol=lf      	deploy.sh</div>
@@ -942,7 +942,7 @@ i/lf    w/lf    attr/text eol=lf      	deploy.sh</div>
 <p>Only files whose line endings really changed appear in that commit, and it changes nothing else — so it is easy to review and easy to recognise later in <code>git blame</code>. Tell the team to pull it before their next branch; a feature branch started before it may see line-ending conflicts once, and after that never again. Do it in its own pull request, never mixed with a feature.</p>
 
 <h3>Two more cousins: case-only renames and the executable bit</h3>
-${slide('git-14', 16, 'Hai cái bẫy nữa: hoa/thường và quyền chạy file')}
+${slide('git-14', 16, 'Two more traps: upper/lower case and the executable bit')}
 <p><strong>Case-only renames.</strong> The macOS and Windows file systems are case-insensitive by default: <code>Button.tsx</code> and <code>button.tsx</code> are the same file to them. That is why <code>git init</code> wrote <code>core.ignorecase=true</code> on the Mac (lesson 14.3). Rename a file only in case in Finder or with <code>mv</code>, and Git sees nothing:</p>
 <pre><code class="language-bash">mv src/Button.tsx src/button.tsx
 git status -s                <span class="tok-comment"># prints nothing</span>
@@ -1265,7 +1265,7 @@ file:/tmp/git-moc-15/home/.gitconfig	an.personal@example.com</div>
 <li>I can fix a repository with mixed line endings using <code>.gitattributes</code> and <code>git add --renormalize .</code>, and rename a file by case only with <code>git mv</code>.</li>
 </ul>
 <p><strong>Questions 11–20</strong> are in English, in the style of an FPT final exam (FE): short, precise, one best answer.</p>
-${slide('git-14', 17, 'Bảng tra nhanh Chương 14')}
+${slide('git-14', 17, 'Quick reference: Chapter 14')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 14 · Kiểm tra</span>

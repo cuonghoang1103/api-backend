@@ -1,0 +1,18 @@
+{
+"02bff7ec08ff1761": "From one understood sample to a rule that catches the whole family.",
+"05f757798af89605": "Reading a program without running it.",
+"070d708c4633411e": "Running the program — in a lab — and watching what it does.",
+"32cae4eebce9db6f": "Basic C programming (pointers, structs, memory), a high-level language (Java/JS), a solid command-line Linux skill set, and a computer able to run 2 virtual machines (16GB of RAM recommended). Take these first: Linux & Bash, Operating Systems for Developers (if available), Web Security.",
+"46c3ed7bc2329098": "Reversing where bytecode preserves a lot of information.",
+"648344bb804edafd": "Code made intentionally hard to read — both malware and legitimate software.",
+"72d226462f48702b": "Reading the file structure before reading the code.",
+"73b07c19a1ad4868": "No need to write it — just read it quickly and accurately.",
+"93165d5525df5d8e": "The analyst's workflow: safety first, conclusions second.",
+"9f6353e51dfff570": "What reverse engineering is, who needs it, and the ground rules for staying safe.",
+"a3e89ed954f936d2": "Practicing on exercises built to be solved.",
+"b9150102161c4cf9": "Analyzing a sample from a research repository in an isolated lab, from start to finish.",
+"ba21142ddbc3f9a2": "Understanding what the compiler does so you can work backward.",
+"d0cfa40f3ff4d00c": "Where to go after this course.",
+"dfad5df60112ea2f": "An advanced course for people who can write C/Java and are comfortable with Linux. It starts with the reverse engineering efforts that changed history (the Stuxnet analysis in 2010, the WannaCry kill switch in 2017, the NSA releasing Ghidra in 2019) and the legal side: what you may do, on which software, in which lab. You learn: from C code to machine code (compiling, linking, calling conventions), enough x86-64 and ARM64 assembly to read, the ELF and PE formats, static analysis tools (Ghidra, IDA Free, radare2/Cutter, with Binary Ninja mentioned), dynamic debugging (gdb + pwndbg/GEF, x64dbg), strace/ltrace, Frida; recognizing control structures, structs and library functions; anti-debugging and code obfuscation; legal crackmes and CTFs; safe malware analysis (setting up an isolated VM, INetSim/FakeNet, static and dynamic analysis, extracting IOCs, writing YARA); reverse engineering Android apps (APK, jadx, apktool, Frida) and Java/.NET bytecode, applied to understanding how to protect your own LabFlow app and Electron desktop app. Capstone project: analyze one sample from a research repository end to end in an isolated lab, and write a report plus a YARA rule.",
+"e141c2bfc47038ee": "Read compiler-generated x86-64/ARM64 assembly and reconstruct the C logic; analyze ELF/PE files with Ghidra and radare2; debug programs without source code using gdb; use strace/ltrace/Frida to observe behavior; solve crackmes and RE challenges in CTFs; set up a safe, isolated malware analysis lab; statically and dynamically analyze a sample, extract IOCs and write YARA; reverse engineer Android APKs and JAR files to check the security of your own apps; understand the legal limits of reverse engineering."
+}

@@ -141,14 +141,14 @@ div#nav { display: flex; }</code></pre>
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">global namespace</span><span class="v">không gian tên toàn cục — mọi class trong trang dùng chung một "bảng tên".</span></div>
-  <div class="kv"><span class="k">specificity</span><span class="v">độ đặc hiệu — trọng lượng của selector (id, class, thẻ).</span></div>
-  <div class="kv"><span class="k">source order</span><span class="v">thứ tự nguồn — luật đứng sau thắng khi trọng lượng bằng nhau.</span></div>
-  <div class="kv"><span class="k">BEM (block, element, modifier)</span><span class="v">khối, phần tử, biến thể — quy ước đặt tên class.</span></div>
-  <div class="kv"><span class="k">cascade layer (@layer)</span><span class="v">lớp tầng — nhóm kiểu dáng có thứ tự ưu tiên khai báo trước.</span></div>
-  <div class="kv"><span class="k">:where() / :is()</span><span class="v">gom selector — :where độ đặc hiệu 0, :is lấy theo đối số mạnh nhất.</span></div>
-  <div class="kv"><span class="k">CSS Modules</span><span class="v">CSS theo module — bước build đổi tên class riêng cho từng file.</span></div>
-  <div class="kv"><span class="k">utility-first</span><span class="v">ưu tiên class tiện ích — ghép nhiều class nhỏ trong HTML (Tailwind).</span></div>
+  <div class="kv"><span class="k">global namespace</span><span class="v">không gian tên toàn cục — every class on the page shares one "name list".</span></div>
+  <div class="kv"><span class="k">specificity</span><span class="v">độ đặc hiệu — the weight of a selector (id, class, tag).</span></div>
+  <div class="kv"><span class="k">source order</span><span class="v">thứ tự nguồn — the later rule wins when the weights are equal.</span></div>
+  <div class="kv"><span class="k">BEM (block, element, modifier)</span><span class="v">khối, phần tử, biến thể — a naming convention for classes.</span></div>
+  <div class="kv"><span class="k">cascade layer (@layer)</span><span class="v">lớp tầng — groups of styles with a priority declared in advance.</span></div>
+  <div class="kv"><span class="k">:where() / :is()</span><span class="v">gom selector — :where has specificity 0, :is takes that of its strongest argument.</span></div>
+  <div class="kv"><span class="k">CSS Modules</span><span class="v">CSS theo module — the build renames classes separately for each file.</span></div>
+  <div class="kv"><span class="k">utility-first</span><span class="v">ưu tiên class tiện ích — combines many small classes in HTML (Tailwind).</span></div>
 </div>
 
 <h3>📌 Summary</h3>

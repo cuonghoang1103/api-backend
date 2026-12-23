@@ -6,21 +6,21 @@
  * sao.ts (forRoutes '*', '*path', '{*path}', 'rooms/*' [cảnh báo LegacyRouteConverter], 'rooms/{*path}', 'rooms', 'rooms,rooms/*path' ⇒ chạy 2 lần).
  * Logger Nest: đã cắt PID + ngày giờ (NO_COLOR=1, sed) cho gọn.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-3-middleware', title: 'Node.js 5.3 — Middleware: sợi dây mọi request đi qua', sub: 'Nền Express: (req, res, next), thứ tự app.use, lỗi đi đường riêng.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-15-2-request-id', title: 'Node.js 15.2 — Một mã xuyên mọi tầng', sub: 'Request id + AsyncLocalStorage để log của mọi tầng có cùng mã.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-9-1-header-csp-cors', title: 'Node.js 9.1 — Header bảo mật, CSP và CORS', sub: 'Từng header helmet bật để làm gì — bài này chỉ chỉ cách gắn vào Nest.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'api-design', bai: 'api-6-4-cors', title: 'API Design 6.4 — CORS, CSRF và trình duyệt', sub: 'CORS chặn trình duyệt đọc phản hồi, không chặn request tới server.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-3-middleware', title: 'Node.js 5.3 — Middleware: the chain every request walks|||Node.js 5.3 — Middleware: sợi dây mọi request đi qua', sub: 'The Express base: (req, res, next), app.use order, errors take their own path.|||Nền Express: (req, res, next), thứ tự app.use, lỗi đi đường riêng.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-15-2-request-id', title: 'Node.js 15.2 — Correlation: one id through every layer|||Node.js 15.2 — Một mã xuyên mọi tầng', sub: 'Request id + AsyncLocalStorage, so the logs of every layer carry the same id.|||Request id + AsyncLocalStorage để log của mọi tầng có cùng mã.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-9-1-header-csp-cors', title: 'Node.js 9.1 — The perimeter: security headers, CSP and CORS|||Node.js 9.1 — Header bảo mật, CSP và CORS', sub: 'What each helmet header is for; this lesson only shows how to attach helmet to Nest.|||Từng header helmet bật để làm gì — bài này chỉ chỉ cách gắn vào Nest.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-6-4-cors', title: 'API Design 6.4 — CORS, CSRF and browsers: measured in a real Chromium|||API Design 6.4 — CORS, CSRF và trình duyệt', sub: 'CORS stops the browser from reading the response; it does not stop the request from reaching the server.|||CORS chặn trình duyệt đọc phản hồi, không chặn request tới server.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
   nguon('📘', 'NestJS Docs — Middleware', 'NestMiddleware, functional middleware, MiddlewareConsumer, exclude, forRoutes.', 'https://docs.nestjs.com/middleware'),
-  nguon('📘', 'NestJS Docs — Migration guide (wildcard)', 'Express 5/path-to-regexp 8: "*" phải có tên — *path, {*path}.', 'https://docs.nestjs.com/migration-guide'),
-  nguon('📦', 'helmet trên npm', 'Bộ middleware đặt header bảo mật; bản 8.3.0 dùng trong bài.', 'https://www.npmjs.com/package/helmet'),
+  nguon('📘', 'NestJS Docs — Migration guide (wildcard)', 'Express 5/path-to-regexp 8: "*" must have a name — *path, {*path}.|||Express 5/path-to-regexp 8: "*" phải có tên — *path, {*path}.', 'https://docs.nestjs.com/migration-guide'),
+  nguon('📦', 'helmet on npm|||helmet trên npm', 'Middleware that sets security headers; this lesson uses version 8.3.0.|||Bộ middleware đặt header bảo mật; bản 8.3.0 dùng trong bài.', 'https://www.npmjs.com/package/helmet'),
 ].join('\n');
 
 const FOR_ROUTES = `configure(c: MiddlewareConsumer) {
@@ -122,8 +122,8 @@ export default {
 <li>Express middleware (helmet, cors, compression) is reused with <code>app.use()</code>. CORS does not protect the server.</li>
 <li>Nest 11+: use <code>'{*path}'</code> for everything; plain <code>'rooms'</code> already covers children; overlapping patterns run twice.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -206,8 +206,8 @@ ${NGUON}
 <li>Middleware Express (helmet, cors, compression) dùng lại bằng <code>app.use()</code>. CORS không bảo vệ server.</li>
 <li>Nest 11 trở đi: <code>'{*path}'</code> cho mọi route; <code>'rooms'</code> đã gồm route con; mẫu chồng nhau làm chạy hai lần.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

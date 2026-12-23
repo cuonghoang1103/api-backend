@@ -10,7 +10,7 @@
  * Nguồn (GET 200, 24/11/2026): Wikipedia John McAfee (Vice 12/2012, EXIF lộ vị trí); Wired 12/01/2021 (Parler giữ siêu dữ liệu
  * vị trí); OWASP File Upload Cheat Sheet; sharp docs (constructor: limitInputPixels; output: metadata).
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { ve, lienKet, spring, nguon } from '../_chung.mjs';
 
 const IMAGE_SVC = `import { randomUUID } from 'node:crypto';
 import {
@@ -285,19 +285,19 @@ await sharp(tep, { limitInputPixels: false }).rotate().resize(1600, 1600, { fit:
 console.log(\`\${process.argv[2]}: \${tep.length} byte ⇒ \${((performance.now() - t0) / 1000).toFixed(2)} s, RSS +\${((process.memoryUsage().rss - truoc) / 2 ** 20).toFixed(0)} MiB\`);`;
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-10-3-kiem-file-that', title: 'Node.js 10.3 — Đừng tin file người dùng: magic bytes, file lai và bom', sub: 'Bài khái niệm gốc, nhiều kiểu tệp hơn.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-10-4-phuc-vu-media-cache', title: 'Node.js 10.4 — Phục vụ media trở lại: định dạng, cache và CDN', sub: 'Cache-Control, ETag và CDN cho ảnh.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'object-storage', bai: 'os-3-1-three-urls', title: 'Object Storage 3.1 — Ba loại URL: API, CDN, signed', sub: 'Vì sao URL công khai khác URL tải lên.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'object-storage', bai: 'os-6-3-orphans', title: 'Object Storage 6.3 — Object mồ côi', sub: 'Dòng không có object, object không có dòng — chuyên sâu.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'object-storage', bai: 'os-3-2-cache', title: 'Object Storage 3.2 — Cache-Control theo content type', sub: 'immutable, max-age và khi nào không được dùng.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-10-3-kiem-file-that', title: 'Node.js 10.3 — Never trust the file: sniffing, polyglots and bombs|||Node.js 10.3 — Đừng tin file người dùng: magic bytes, file lai và bom', sub: 'The original concept lesson, with more file types.|||Bài khái niệm gốc, nhiều kiểu tệp hơn.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-10-4-phuc-vu-media-cache', title: 'Node.js 10.4 — Serving media back: formats, caching and the CDN|||Node.js 10.4 — Phục vụ media trở lại: định dạng, cache và CDN', sub: 'Cache-Control, ETag and a CDN for images.|||Cache-Control, ETag và CDN cho ảnh.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'object-storage', bai: 'os-3-1-three-urls', title: 'Object Storage 3.1 — Three URL types: API, CDN, signed|||Object Storage 3.1 — Ba loại URL: API, CDN, signed', sub: 'Why the public URL is not the upload URL.|||Vì sao URL công khai khác URL tải lên.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'object-storage', bai: 'os-6-3-orphans', title: 'Object Storage 6.3 — Orphaned objects|||Object Storage 6.3 — Object mồ côi', sub: 'Rows without objects, objects without rows — in depth.|||Dòng không có object, object không có dòng — chuyên sâu.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'object-storage', bai: 'os-3-2-cache', title: 'Object Storage 3.2 — Cache-Control per content type|||Object Storage 3.2 — Cache-Control theo content type', sub: 'immutable, max-age, and when you must not use them.|||immutable, max-age và khi nào không được dùng.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📰', 'Wikipedia — John McAfee', '12/2012: tạp chí Vice đăng ảnh còn nguyên siêu dữ liệu vị trí EXIF ⇒ lộ chỗ ông đang ẩn ở Guatemala.', 'https://en.wikipedia.org/wiki/John_McAfee'),
-  nguon('📰', 'Wired — An Absurdly Basic Bug Let Anyone Grab All of Parler\'s Data (12/01/2021)', 'Ảnh/video tải lên Parler vẫn giữ siêu dữ liệu vị trí khi bị cào.', 'https://www.wired.com/story/parler-hack-data-public-posts-images-video/'),
-  nguon('📘', 'OWASP — File Upload Cheat Sheet', 'Danh sách cho phép, kiểm nội dung thật, đổi tên tệp, giới hạn kích thước, lưu ngoài web root.', 'https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html'),
-  nguon('📘', 'sharp — Constructor (limitInputPixels)', 'Mặc định 268.402.689 điểm ảnh (0x3FFF × 0x3FFF); false = không giới hạn.', 'https://sharp.pixelplumbing.com/api-constructor'),
-  nguon('📘', 'sharp — Output options (metadata)', 'Mặc định ảnh đầu ra KHÔNG mang EXIF/ICC/XMP của ảnh vào, trừ khi gọi keepMetadata/withMetadata.', 'https://sharp.pixelplumbing.com/api-output'),
+  nguon('📰', 'Wikipedia — John McAfee', 'December 2012: Vice magazine published a photo with its EXIF location metadata intact ⇒ it gave away where he was hiding in Guatemala.|||12/2012: tạp chí Vice đăng ảnh còn nguyên siêu dữ liệu vị trí EXIF ⇒ lộ chỗ ông đang ẩn ở Guatemala.', 'https://en.wikipedia.org/wiki/John_McAfee'),
+  nguon('📰', 'Wired — An Absurdly Basic Bug Let Anyone Grab All of Parler\'s Data (12/01/2021)', 'Photos and videos uploaded to Parler still carried location metadata when they were scraped.|||Ảnh/video tải lên Parler vẫn giữ siêu dữ liệu vị trí khi bị cào.', 'https://www.wired.com/story/parler-hack-data-public-posts-images-video/'),
+  nguon('📘', 'OWASP — File Upload Cheat Sheet', 'Allowlists, checking the real content, renaming files, size limits, storing outside the web root.|||Danh sách cho phép, kiểm nội dung thật, đổi tên tệp, giới hạn kích thước, lưu ngoài web root.', 'https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html'),
+  nguon('📘', 'sharp — Constructor (limitInputPixels)', 'Default 268,402,689 pixels (0x3FFF × 0x3FFF); false = no limit.|||Mặc định 268.402.689 điểm ảnh (0x3FFF × 0x3FFF); false = không giới hạn.', 'https://sharp.pixelplumbing.com/api-constructor'),
+  nguon('📘', 'sharp — Output options (metadata)', 'By default the output image does NOT carry the EXIF/ICC/XMP of the input, unless you call keepMetadata/withMetadata.|||Mặc định ảnh đầu ra KHÔNG mang EXIF/ICC/XMP của ảnh vào, trừ khi gọi keepMetadata/withMetadata.', 'https://sharp.pixelplumbing.com/api-output'),
 ].join('\n');
 
 const MERMAID = `flowchart TD
@@ -389,7 +389,7 @@ export default {
 <h3>On a real job</h3>
 <p>Typical OJT tickets: "user photos appear sideways on some phones" (EXIF orientation not applied — <code>rotate()</code>), "the storage bill keeps growing although users delete posts" (no cleanup, no lifecycle rule), "security scan: uploaded file served as text/html" (content type trusted from the client). You now know where each one lives in the code — and the Checkpoint 4 script checks the EXIF and cleanup ones automatically.</p>
 
-${spring(false, 'In Spring Boot the gate is the same service method: check the key prefix against the authenticated user, <code>headObject</code>, read the first bytes, decode and re-encode with an image library (for example Thumbnailator or a libvips binding), then <code>putObject</code> to the public prefix — and the response DTO exposes <code>imageUrl</code>, not the key.', [
+${spring(true, 'In Spring Boot the gate is the same service method: check the key prefix against the authenticated user, <code>headObject</code>, read the first bytes, decode and re-encode with an image library (for example Thumbnailator or a libvips binding), then <code>putObject</code> to the public prefix — and the response DTO exposes <code>imageUrl</code>, not the key.', [
   ['sb-4-2-dto', 'Spring Boot 4.2 — DTOs: why not return the entity'],
   ['sb-10-2-idor', 'Spring Boot 10.2 — IDOR (an image key that belongs to someone else)'],
   ['sb-3-7-profile-config', 'Spring Boot 3.7 — Profiles and typed configuration (MEDIA_BASE_URL)'],
@@ -438,8 +438,8 @@ ${spring(false, 'In Spring Boot the gate is the same service method: check the k
 <li>Errors to the client are short codes; library details stay in the log.</li>
 <li><code>imageUrl = MEDIA_BASE_URL + key</code>, cached a year; delete row first, log and clean orphans.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -560,8 +560,8 @@ ${spring(false, 'Trong Spring Boot cánh cổng là cùng một phương thức 
 <li>Lỗi gửi client là mã ngắn; chi tiết thư viện nằm trong log.</li>
 <li><code>imageUrl = MEDIA_BASE_URL + khoá</code>, cache một năm; xoá dòng trước, log và dọn mồ côi.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

@@ -5,12 +5,12 @@
  * trường; PATCH capacity giữ code/building; /docs 200; docs-json có required + securitySchemes api-key. grep Object.assign/...dto:
  * moc3 3 chỗ, moc4 0 chỗ.
  */
-import { lienKet } from '../_chung.mjs';
+import { lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: 'NestJS 0.2 — Dự án xuyên suốt', sub: 'Đề tài, 11 mốc và thang điểm 100 — mốc 4 nằm ở đâu trong lộ trình.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: 'NestJS 0.2 — The course project: pick a topic, and the lab-booking capstone|||NestJS 0.2 — Dự án xuyên suốt', sub: 'The topic, the 11 milestones and the 100-point scale: where milestone 4 sits on the path.|||Đề tài, 11 mốc và thang điểm 100 — mốc 4 nằm ở đâu trong lộ trình.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const MA_RDTO = "import { IsIn, IsInt, Matches, Max, Min } from 'class-validator';\n\nexport class CreateRoomDto {\n  /** Mã phòng, ví dụ AL-201 */\n  @Matches(/^[A-Z]{2}-\\d{3}$/, { message: 'code dạng AL-201' }) code: string;\n  @IsIn(['Alpha', 'Beta', 'Gamma', 'Delta']) building: string;\n  /** Sức chứa (người) */\n  @Max(200) @Min(1) @IsInt() capacity: number;\n}";
@@ -105,7 +105,7 @@ Phản hồi: DTO danh sách cho phép (BookingResponse) — trường nội b�
 <div class="callout ok">
 <p><strong>Self-check before committing:</strong> every <code>@Body()</code> uses a DTO class imported as a value; one request per route with an unknown field returns 400; PATCH with one field leaves the others unchanged (tested); no <code>Object.assign</code>/<code>...dto</code> left; every response type is a response DTO; <code>/docs-json</code> shows non-empty schemas with <code>required</code>; all old tests still green.</p>
 </div>
-${THE}
+${ve(THE, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -177,7 +177,7 @@ Phản hồi: DTO danh sách cho phép (BookingResponse) — trường nội b�
 <div class="callout ok">
 <p><strong>Tự kiểm trước khi commit:</strong> mọi <code>@Body()</code> dùng class DTO nhập như giá trị; mỗi route có một request mang trường lạ trả 400; PATCH một trường giữ nguyên các trường khác (có test); không còn <code>Object.assign</code>/<code>...dto</code>; mọi kiểu trả về là DTO trả về; <code>/docs-json</code> có schema không rỗng với <code>required</code>; mọi test cũ vẫn xanh.</p>
 </div>
-${THE}
+${ve(THE, 'vi')}
 </div>
 `,
 };

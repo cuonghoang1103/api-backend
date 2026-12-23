@@ -15,7 +15,7 @@
  * KHÔNG dạy lại: bảo mật web chuyên sâu (web-security), PasswordEncoder Spring (spring-boot 9.2), đổi hàm băm (authentication 2.5),
  * chuỗi cung ứng npm (nodejs 4.3), so sánh công cụ SCA (devsecops 4.2).
  */
-import { java, xml, bash, js, out, tl, giai, ml, lk, bai, thuatNgu, Q, MOI_TRUONG_3 } from './_chung.mjs';
+import { java, xml, bash, js, out, tl, giai, ml, lk, bai, thuatNgu, Q, MOI_TRUONG_3, taiLoiGiai } from './_chung.mjs';
 
 const moiTruong = (en) => `<p><em>${en ? 'Outputs run for real on:' : 'Output chạy thật trên:'} ${MOI_TRUONG_3} · npm 6.14.18 · OWASP Dependency-Check 13.0.0 (JDK 21) · JaCoCo 0.8.12.</em></p>`;
 const tlJetBrains = (en) => tl('https://www.jetbrains.com/help/idea/safe-delete.html', '📘', 'IntelliJ IDEA — Safe delete', en ? 'Deletes only after searching usages (incl. strings, comments)' : 'Chỉ xoá sau khi tìm nơi dùng (kể cả trong chuỗi, chú thích)');
@@ -981,6 +981,7 @@ ${moiTruong(en)}
   : '⚖️ Chỉ làm trên lab của chính bạn. Dò hệ thống không phải của mình hoặc chưa được cho phép bằng văn bản là phạm tội ở Việt Nam (Điều 289 Bộ luật Hình sự 2015 — xâm nhập trái phép vào mạng máy tính) và gần như mọi nơi khác. Ở dự án outsourcing, kể cả máy staging của khách cũng cần phạm vi bằng văn bản trước khi bạn chạy thứ gì giống <code>tan-cong.sh</code>.'}</p>
 
 <h3>${en ? 'Nine attacks, one script' : 'Chín đòn, một script'}</h3>
+${taiLoiGiai(en)}
 <p>${en
   ? '<code>lab/loi-giai/ch6/tan-cong.sh</code> reloads the original dump, logs in as the librarian, and runs each attack with <code>curl</code>. Every output below is from the Chapter 5 code, unchanged.'
   : '<code>lab/loi-giai/ch6/tan-cong.sh</code> nạp lại dump gốc, đăng nhập bằng tài khoản thủ thư, rồi chạy từng đòn bằng <code>curl</code>. Mọi output dưới đây là trên code của Chương 5, chưa sửa gì.'}</p>
@@ -1321,6 +1322,7 @@ ${moiTruong(en)}
 </ul>
 
 ${giai(en ? '🔑 Model solution (open after you try)' : '🔑 Lời giải mẫu (mở sau khi đã thử)', `
+${taiLoiGiai(en)}
 <p>${en ? 'Patches: <code>lab/loi-giai/ch6/java/*.patch</code> (12) and <code>node/*.patch</code> (1) — <code>git am</code> them onto your <code>ch5</code> branch. Java tests 33 → 49.' : 'Patch: <code>lab/loi-giai/ch6/java/*.patch</code> (12) và <code>node/*.patch</code> (1) — áp bằng <code>git am</code> lên nhánh <code>ch5</code>. Test Java 33 → 49.'}</p>
 ${O64_LOG}
 <h4>C1 — ${en ? 'the attack tests, red on the old code' : 'test tấn công, đỏ trên code cũ'}</h4>

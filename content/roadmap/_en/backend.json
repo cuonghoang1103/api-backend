@@ -279,7 +279,7 @@
  },
  "Cơ sở dữ liệu quan hệ › MS SQL Server": {
   "ten": "MS SQL Server",
-  "moTa": "Learn MS SQL Server: T-SQL, stored procedures, triggers, views, functions, and partitioning. Tools: SSMS and Azure Data Studio. It integrates deeply with the Microsoft ecosystem: Azure, Power BI, and SSIS."
+  "moTa": "Learn MS SQL Server: T-SQL, stored procedures, triggers, views, functions, and partitioning. Tools: SSMS on Windows, VS Code with the mssql extension elsewhere. It integrates deeply with the Microsoft ecosystem: Azure, Power BI, and SSIS."
  },
  "Cơ sở dữ liệu quan hệ › MySQL": {
   "ten": "MySQL",
@@ -463,7 +463,7 @@
  },
  "Authentication › SAML 2.0": {
   "ten": "SAML 2.0",
-  "moTa": "SAML 2.0 is an XML-based protocol for single sign-on (SSO) in enterprise environments. Unlike OAuth/OIDC, SAML uses XML assertions and usually integrates with enterprise identity providers such as Okta, Azure AD, and ADFS. Backend developers need to understand SAML to integrate systems with enterprise IT infrastructure."
+  "moTa": "SAML 2.0 is an XML-based protocol for single sign-on (SSO) in enterprise environments. Unlike OAuth/OIDC, SAML uses XML assertions and usually integrates with enterprise identity providers such as Okta, Microsoft Entra ID (formerly Azure AD), and ADFS. Backend developers need to understand SAML to integrate systems with enterprise IT infrastructure."
  },
  "Authentication › Thực hành chặng: Authentication": {
   "ten": "Stage Practice: Authentication",

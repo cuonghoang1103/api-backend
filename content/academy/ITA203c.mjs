@@ -433,7 +433,7 @@ Availability     -> systems are up when needed
 <h3>Ethics of information systems</h3>
 <p>Managers face ethical questions on <strong>privacy</strong> (what data may we collect?), <strong>property</strong> (who owns data and software?), and <strong>accountability</strong> (who answers when a system harms someone?).</p>
 <h3>IT governance &amp; compliance</h3>
-<p><strong>IT governance</strong> (frameworks like COBIT) ensures IT investment serves strategy and manages risk. Firms must also comply with laws — <strong>GDPR</strong> in the EU, <strong>Nghị định 13/2023/NĐ-CP</strong> for personal data in Vietnam.</p>
+<p><strong>IT governance</strong> (frameworks like COBIT) ensures IT investment serves strategy and manages risk. Firms must also comply with laws — <strong>GDPR</strong> in the EU, <strong>Decree 13/2023/NĐ-CP</strong> for personal data in Vietnam.</p>
 <div class="callout"><span class="badge">Real example</span> The 2017 Equifax breach exposed data of ~147 million people through one unpatched component — a governance and control failure, not just a technical bug, and a lasting lesson in accountability.</div>`,
     `<span class="eyebrow">ITA203c · Chương 8 · Bài 8.1</span>
 <h2>Bảo mật, đạo đức &amp; quản trị CNTT</h2>
@@ -475,15 +475,15 @@ export default {
     requirements: 'Không cần biết lập trình sâu. Nên hiểu cơ bản về kinh doanh và quy trình nghiệp vụ. Xem điều kiện tiên quyết của ngành Hệ thống thông tin trên FLM.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách chuẩn (Laudon, O’Brien), HBR & Gartner, khoá học miễn phí, công cụ, lộ trình 4 bước.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'MIS là gì, vì sao nhà quản lý cần HTTT, lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Vai trò của HTTT|||Chapter 1 — The role of MIS', description: 'Tổ chức–quản lý–công nghệ; TPS/MIS/DSS/ESS.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — HTTT & lợi thế cạnh tranh|||Chapter 2 — IS & competitive advantage', description: 'Porter, chuỗi giá trị, ba chiến lược chung.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Hạ tầng & nền tảng số|||Chapter 3 — IT infrastructure', description: 'Cloud (IaaS/PaaS/SaaS), di động, TCO, quản trị hạ tầng.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Dữ liệu & tri thức|||Chapter 4 — Data & knowledge', description: 'CSDL, data warehouse/lake, ETL, BI, quản trị tri thức.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Hệ thống doanh nghiệp|||Chapter 5 — Enterprise systems', description: 'ERP, SCM, CRM — tích hợp quy trình.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — TMĐT & doanh nghiệp số|||Chapter 6 — E-commerce', description: 'B2C/B2B/C2C, m-commerce, mô hình doanh thu, hiệu ứng mạng.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Xây dựng & quản lý hệ thống|||Chapter 7 — Building systems', description: 'SDLC, waterfall vs Agile, quản lý dự án & thay đổi.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Bảo mật, đạo đức & quản trị|||Chapter 8 — Security & governance', description: 'CIA, đạo đức HTTT, IT governance, GDPR/NĐ13.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách chuẩn (Laudon, O’Brien), HBR & Gartner, khoá học miễn phí, công cụ, lộ trình 4 bước.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'MIS là gì, vì sao nhà quản lý cần HTTT, lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — The role of MIS|||Chương 1 — Vai trò của HTTT', description: 'Tổ chức–quản lý–công nghệ; TPS/MIS/DSS/ESS.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — IS & competitive advantage|||Chương 2 — HTTT & lợi thế cạnh tranh', description: 'Porter, chuỗi giá trị, ba chiến lược chung.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — IT infrastructure|||Chương 3 — Hạ tầng & nền tảng số', description: 'Cloud (IaaS/PaaS/SaaS), di động, TCO, quản trị hạ tầng.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Data & knowledge|||Chương 4 — Dữ liệu & tri thức', description: 'CSDL, data warehouse/lake, ETL, BI, quản trị tri thức.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Enterprise systems|||Chương 5 — Hệ thống doanh nghiệp', description: 'ERP, SCM, CRM — tích hợp quy trình.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — E-commerce|||Chương 6 — TMĐT & doanh nghiệp số', description: 'B2C/B2B/C2C, m-commerce, mô hình doanh thu, hiệu ứng mạng.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Building systems|||Chương 7 — Xây dựng & quản lý hệ thống', description: 'SDLC, waterfall vs Agile, quản lý dự án & thay đổi.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Security & governance|||Chương 8 — Bảo mật, đạo đức & quản trị', description: 'CIA, đạo đức HTTT, IT governance, GDPR/NĐ13.', lessons: [c8, c8q] },
   ],
 };

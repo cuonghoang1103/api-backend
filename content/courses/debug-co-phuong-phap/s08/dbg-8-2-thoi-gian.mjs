@@ -3,7 +3,7 @@
  * Output THẬT: Node 22.22 (TZ khác nhau), JDK 25 (java.time, SimpleDateFormat), jsonwebtoken 9, node:test MockTimers, container node:22-alpine/alpine,
  * chronyc — scratchpad/dbg/lab/ch8 (tools/js/gio.mjs, jwt.mjs, dat-cho*.mjs, java/thu/Gio.java, tools/c82.sh; o-82-*.txt).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { GIO_JS, JWT_JS, DATCHO_JS, DATCHO_TEST, J_GIO as MA_J_GIO } from './_ma-8.mjs';
 import { PARSE, THANG, DST, HOMNAY, JWT, TEST, J_GIO, CONTAINER } from './_ra-8.mjs';
 
@@ -66,13 +66,13 @@ const BANG_TZ_VI = `<table>
 </tbody></table>`;
 
 const NGUON = [
-  nguon('📘', 'MDN — Date', 'Chuỗi chỉ ngày được hiểu là UTC, chuỗi ngày-giờ không múi được hiểu là giờ địa phương; tháng đếm từ 0.', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date'),
-  nguon('🟩', 'Node.js — Test runner: MockTimers', 'mock.timers.enable({ apis: ["Date", "setTimeout"], now }) và tick().', 'https://nodejs.org/api/test.html'),
-  nguon('🧭', 'Chrome DevTools — Sensors', 'Giả lập Timezone ID và locale cho trang đang mở để tái hiện lỗi của khách ở múi khác.', 'https://developer.chrome.com/docs/devtools/sensors'),
-  nguon('🧯', 'Microsoft Azure — Summary of the service disruption on Feb 29th, 2012', 'Chứng chỉ "hết hạn sau một năm" được tính thành 29/02/2013 — ngày không tồn tại ⇒ cụm máy chủ lỗi dây chuyền.', 'https://azure.microsoft.com/en-us/blog/summary-of-windows-azure-service-disruption-on-feb-29th-2012/'),
-  nguon('🧯', 'Cloudflare — How and why the leap second affected Cloudflare DNS (2017)', 'Giây nhuận làm hiệu hai lần đọc đồng hồ ra số âm ⇒ panic trong RRDNS; sửa bằng đồng hồ đơn điệu.', 'https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/'),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-6-3-du-lieu', title: 'Bài 6.3 — Lỗi dữ liệu gửi nhận: múi giờ trong JSON', sub: 'LocalDateTime gặp "+07:00", TZ dev vs UTC — phía API.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-7-2-ket-qua-sai', title: 'Bài 7.2 — timestamp vs timestamptz', sub: 'Prisma DateTime mặc định không múi ⇒ 114 thay vì 100 lượt.', cta: 'Mở bài →' }),
+  nguon('📘', 'MDN — Date', 'Date-only strings are read as UTC, date-time strings without a zone as local time; months count from 0.|||Chuỗi chỉ ngày được hiểu là UTC, chuỗi ngày-giờ không múi được hiểu là giờ địa phương; tháng đếm từ 0.', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date'),
+  nguon('🟩', 'Node.js — Test runner: MockTimers', 'mock.timers.enable({ apis: ["Date", "setTimeout"], now }) and tick().|||mock.timers.enable({ apis: ["Date", "setTimeout"], now }) và tick().', 'https://nodejs.org/api/test.html'),
+  nguon('🧭', 'Chrome DevTools — Sensors', 'Emulating a Timezone ID and locale for the open page to reproduce a bug from a customer in another zone.|||Giả lập Timezone ID và locale cho trang đang mở để tái hiện lỗi của khách ở múi khác.', 'https://developer.chrome.com/docs/devtools/sensors'),
+  nguon('🧯', 'Microsoft Azure — Summary of the service disruption on Feb 29th, 2012', 'A certificate "expiring in one year" was calculated to 29/02/2013, a date that does not exist ⇒ a cascading failure of the server cluster.|||Chứng chỉ "hết hạn sau một năm" được tính thành 29/02/2013 — ngày không tồn tại ⇒ cụm máy chủ lỗi dây chuyền.', 'https://azure.microsoft.com/en-us/blog/summary-of-windows-azure-service-disruption-on-feb-29th-2012/'),
+  nguon('🧯', 'Cloudflare — How and why the leap second affected Cloudflare DNS (2017)', 'A leap second made the difference between two clock readings negative ⇒ a panic in RRDNS; fixed with a monotonic clock.|||Giây nhuận làm hiệu hai lần đọc đồng hồ ra số âm ⇒ panic trong RRDNS; sửa bằng đồng hồ đơn điệu.', 'https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/'),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-6-3-du-lieu', title: 'Lesson 6.3 — Payload bugs: JSON, encoding, dates and time zones, big numbers|||Bài 6.3 — Lỗi dữ liệu gửi nhận: múi giờ trong JSON', sub: 'LocalDateTime meets "+07:00", TZ in dev vs UTC: the API side.|||LocalDateTime gặp "+07:00", TZ dev vs UTC — phía API.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-7-2-ket-qua-sai', title: 'Lesson 7.2 — Wrong results: NULL logic, JOIN multiplying rows, GROUP BY, collation, timestamptz|||Bài 7.2 — timestamp vs timestamptz', sub: 'Prisma DateTime has no zone by default ⇒ 114 instead of 100 bookings.|||Prisma DateTime mặc định không múi ⇒ 114 thay vì 100 lượt.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -171,7 +171,7 @@ ${MA_CLOCK_JAVA}
 <li>Intermittent 401s: compare clocks (NTP) before reading code.</li>
 <li>Inject a clock; never call "now" directly in logic you need to test.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -263,7 +263,7 @@ ${MA_CLOCK_JAVA}
 <li>401 lúc có lúc không: so đồng hồ (NTP) trước khi đọc mã.</li>
 <li>Tiêm đồng hồ; đừng bao giờ gọi thẳng "now" trong logic bạn cần test.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

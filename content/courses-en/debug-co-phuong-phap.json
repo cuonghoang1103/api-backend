@@ -1,0 +1,18 @@
+{
+"1340a5ca9dd788f4": "Regressions: find what changed.",
+"2259746c2042236b": "Your main tool during OJT on a Java project.",
+"244f9d7f203a224a": "Fixing a bug without writing it down is only half the fix.",
+"3272e8adf41fc230": "Buttons that don't work, missing data, blank pages.",
+"43639dfbf15528fa": "A 200-line stack trace usually has only 1–2 lines that are yours.",
+"6432a9752346700b": "A course that teaches debugging as a process, not a game of chance, for people about to start an internship or job. Each chapter revolves around a kind of bug you will meet in your first week of OJT: a NullPointerException in Spring, a request returning 500 with nobody knowing why, a button that does nothing in the browser, a query returning the wrong rows, two people booking the same slot, \"it worked yesterday\". You learn the method of reproduce → isolate → hypothesize → verify, then practice with the VS Code debugger (Node.js, browser), IntelliJ IDEA (Java/Spring, including remote debugging into a container) and DevTools. Every lab runs on a real machine with a sample Node + Spring + React + PostgreSQL project in Docker Compose. At the end of the course you hunt 10 planted bugs, each with a debugging log, a test that prevents regression, and a short report.",
+"7e27cc2139d17632": "You can read basic Java and JavaScript/TypeScript code; you know Git, HTTP/REST and introductory SQL. Taking the \"IDE & Developer Toolbox\" course first or alongside is recommended.",
+"7fcefe630141b907": "Bugs that \"only happen sometimes\" — the hardest and most common kind.",
+"a53d907620bec912": "A lab-booking app (Spring Boot + Node + React + PostgreSQL) with 10 bugs.",
+"b685358d350bbf76": "Reproduce → isolate → hypothesize → test → fix → prevent recurrence.",
+"b9321b529ef342a4": "No debugger, no manual edits — still find the root cause.",
+"c2d6f64f4036c301": "Is the bug in the client, proxy, or server?",
+"c5f745e823819b0f": "ORMs hide SQL — the first step is seeing the real SQL.",
+"c766ebf0eb455172": "Apply the reproduce → isolate → hypothesize → verify process to every bug; quickly read Java, JavaScript/TypeScript and Python stack traces; use conditional breakpoints, logpoints, watches, evaluate, exception breakpoints, attach to a running process and debug a JVM remotely; debug the UI with DevTools; isolate HTTP bugs with curl/Postman; see the real SQL an ORM generates and catch N+1 and locks; reproduce race conditions and timing bugs; recognize memory leaks; find the commit that introduced a bug with git bisect run; debug production without causing a new incident; write a bug report and a small postmortem.",
+"e170d7ab53f8481d": "Replace console.log with breakpoints, watch, and evaluate.",
+"f3611ccc1f16ebd1": "Why debugging takes half an intern's time, and how this course teaches it as a process."
+}

@@ -299,7 +299,7 @@ export default {
 <li><strong>The answer: multithreading.</strong> The slide says it "allows for a high degree of instruction-level parallelism <em>without increasing circuit complexity or power consumption</em>". The instruction stream is divided into several smaller streams, known as <strong>threads</strong>, that can be executed in parallel.</li>
 <li><strong>Read that middle clause as the whole economic argument.</strong> Widening a superscalar core is quadratically expensive (bypass networks, register ports, wakeup logic). Adding a second thread context is cheap — mostly a second register file and program counter. Instructions from an <em>independent</em> thread are guaranteed not to depend on mine, so they fill my empty slots for free.</li>
 </ul>
-<p class="nhan">📐 Worked example on MIPS = f × IPC. A 3 GHz core sustaining IPC = 1,2 executes 3 000 × 1,2 = <strong>3 600 MIPS</strong>. Doubling frequency to 6 GHz is thermally impossible; raising IPC from 1,2 to 2,4 by widening the core needs roughly 4× the issue logic; but running two threads that each sustain IPC 1,2 on shared hardware can reach an aggregate near 2,0–2,4 with a few percent more silicon.</p>
+<p class="nhan">📐 Worked example on MIPS = f × IPC. A 3 GHz core sustaining IPC = 1.2 executes 3 000 × 1.2 = <strong>3 600 MIPS</strong>. Doubling frequency to 6 GHz is thermally impossible; raising IPC from 1.2 to 2.4 by widening the core needs roughly 4× the issue logic; but running two threads that each sustain IPC 1.2 on shared hardware can reach an aggregate near 2.0–2.4 with a few percent more silicon.</p>
 <p class="pitfall">⚠️ MIPS as an absolute number is a poor metric (Ch.2 hammered this: different ISAs need different instruction counts for the same job). It is used here only <em>relatively</em> — to show which of the two factors you can still move.</p>`,
         `<p class="y-chinh">🎯 Chương rẽ hướng ở đây. Hiệu năng bộ xử lý đo bằng TỐC ĐỘ THỰC THI LỆNH, và slide đưa ra phương trình chi phối mọi thứ phía sau: <strong>MIPS rate = f × IPC</strong>, với <em>f</em> là tần số xung nhịp tính bằng MHz và <em>IPC</em> là số lệnh trung bình trên mỗi chu kỳ.</p>
 <ul>
@@ -443,7 +443,7 @@ export default {
 <tr><td>6</td><td>A</td><td>–</td><td>–</td><td>–</td><td>B</td><td>–</td><td>–</td><td>–</td></tr>
 <tr><td>7</td><td>A</td><td>A</td><td>–</td><td>–</td><td>C</td><td>C</td><td>–</td><td>–</td></tr>
 <tr><td>8</td><td>–</td><td>–</td><td>–</td><td>–</td><td>D</td><td>D</td><td>D</td><td>–</td></tr>
-<tr><td><strong>Slots used</strong></td><td colspan="4"><strong>13 / 32 = 40,6%</strong></td><td colspan="4"><strong>18 / 32 = 56,2%</strong></td></tr>
+<tr><td><strong>Slots used</strong></td><td colspan="4"><strong>13 / 32 = 40.6%</strong></td><td colspan="4"><strong>18 / 32 = 56.2%</strong></td></tr>
 </table>
 <table>
 <tr><th>Cycle</th><th colspan="4">(f) blocked MT superscalar</th><th colspan="4">(j) SMT</th></tr>
@@ -455,11 +455,11 @@ export default {
 <tr><td>6</td><td>B</td><td>–</td><td>–</td><td>–</td><td>B</td><td>C</td><td>C</td><td>–</td></tr>
 <tr><td>7</td><td>C</td><td>C</td><td>–</td><td>–</td><td>A</td><td>A</td><td>B</td><td>B</td></tr>
 <tr><td>8</td><td>C</td><td>–</td><td>–</td><td>–</td><td>D</td><td>D</td><td>–</td><td>–</td></tr>
-<tr><td><strong>Slots used</strong></td><td colspan="4"><strong>13 / 32 = 40,6%</strong></td><td colspan="4"><strong>29 / 32 = 90,6%</strong></td></tr>
+<tr><td><strong>Slots used</strong></td><td colspan="4"><strong>13 / 32 = 40.6%</strong></td><td colspan="4"><strong>29 / 32 = 90.6%</strong></td></tr>
 </table>
-<p class="dap-an">✅ Answer, and it is the whole message of the figure: on a superscalar machine, interleaved and blocked multithreading raise utilisation only from <strong>40,6% to 56,2% / 40,6%</strong>, because in any one cycle they still issue from a <em>single</em> thread and that thread still has limited ILP. <strong>SMT reaches 90,6%</strong> because it draws from several threads <em>in the same cycle</em> and can therefore fill the holes <em>across</em> a row, not just down a column.</p>
+<p class="dap-an">✅ Answer, and it is the whole message of the figure: on a superscalar machine, interleaved and blocked multithreading raise utilisation only from <strong>40.6% to 56.2% / 40.6%</strong>, because in any one cycle they still issue from a <em>single</em> thread and that thread still has limited ILP. <strong>SMT reaches 90.6%</strong> because it draws from several threads <em>in the same cycle</em> and can therefore fill the holes <em>across</em> a row, not just down a column.</p>
 <ul>
-<li><strong>Why SMT does not double performance.</strong> It only fills slots that were <em>already there and empty</em>. Its ceiling is the issue width — 4 instructions per cycle in this example, no matter how many threads you add. Going from 40,6% to 90,6% is about 2,2× here, but a real core with 70% utilisation has only 30% to recover, and Intel's measured figure for Hyper-Threading is typically <strong>15–30%</strong>, not 100%.</li>
+<li><strong>Why SMT does not double performance.</strong> It only fills slots that were <em>already there and empty</em>. Its ceiling is the issue width — 4 instructions per cycle in this example, no matter how many threads you add. Going from 40.6% to 90.6% is about 2.2× here, but a real core with 70% utilisation has only 30% to recover, and Intel's measured figure for Hyper-Threading is typically <strong>15–30%</strong>, not 100%.</li>
 <li><strong>How it differs from real multicore — panel (k).</strong> A chip multiprocessor <em>adds</em> issue slots: two cores of 4 slots give 8 slots per cycle, so the ceiling doubles. SMT redistributes 4 slots; multicore buys 8. That is why an SMT "thread" is not a core, and why a 4-core/8-thread CPU is nowhere near an 8-core CPU.</li>
 <li><strong>Why SMT is still worth it.</strong> The extra slots cost almost nothing: a second register file and some thread tags, roughly 5% more die area for 15–30% more throughput. Multicore costs 100% more die area per core. Per square millimetre, SMT is the better deal — which is why big server chips do <em>both</em>.</li>
 <li><strong>The VLIW panels (g)(h)(i) in one line.</strong> VLIW packs independent operations into one long instruction at <em>compile</em> time; where the compiler cannot find enough, it writes <strong>N</strong> (no-operation) — those are the letter-N cells in the figure. Multithreading a VLIW replaces some of those Ns with another thread's work, which is the same medicine for the same disease.</li>
@@ -558,24 +558,24 @@ export default {
 <p class="nhan">📐 <strong>How big is a cluster worth building? Amdahl's law from Ch.2</strong>, S(N) = 1 / (f + (1 − f)/N), where <em>f</em> is the serial fraction and N the number of nodes. Verified with <code>python3</code>:</p>
 <table>
 <tr><th>Nodes N</th><th>Speed-up, serial fraction f = 5%</th><th>Efficiency</th><th>Speed-up, f = 1%</th><th>Efficiency</th></tr>
-<tr><td>8</td><td>5,93×</td><td>74,1%</td><td>7,48×</td><td>93,5%</td></tr>
-<tr><td>16</td><td>9,14×</td><td>57,1%</td><td>13,91×</td><td>87,0%</td></tr>
-<tr><td>64</td><td>15,42×</td><td>24,1%</td><td>39,26×</td><td>61,4%</td></tr>
-<tr><td>256</td><td>18,62×</td><td>7,3%</td><td>72,11×</td><td>28,2%</td></tr>
+<tr><td>8</td><td>5.93×</td><td>74.1%</td><td>7.48×</td><td>93.5%</td></tr>
+<tr><td>16</td><td>9.14×</td><td>57.1%</td><td>13.91×</td><td>87.0%</td></tr>
+<tr><td>64</td><td>15.42×</td><td>24.1%</td><td>39.26×</td><td>61.4%</td></tr>
+<tr><td>256</td><td>18.62×</td><td>7.3%</td><td>72.11×</td><td>28.2%</td></tr>
 <tr><td>∞</td><td><strong>20× (hard ceiling = 1/f)</strong></td><td>0%</td><td><strong>100× (hard ceiling = 1/f)</strong></td><td>0%</td></tr>
 </table>
-<p class="dap-an">✅ Answer: with a serial fraction of just <strong>5%</strong>, a 256-node cluster delivers <strong>18,6×</strong> — it can never beat <strong>20×</strong>, so 248 of the 256 nodes are producing almost nothing. At <strong>1%</strong> the ceiling rises to <strong>100×</strong> and 256 nodes reach 72,1×. Conclusion: a thousand-node cluster is only meaningful for problems that are <em>almost perfectly parallel</em> — which is exactly what web serving, rendering and most HPC kernels are, and exactly what a database with a global lock is not.</p>
+<p class="dap-an">✅ Answer: with a serial fraction of just <strong>5%</strong>, a 256-node cluster delivers <strong>18.6×</strong> — it can never beat <strong>20×</strong>, so 248 of the 256 nodes are producing almost nothing. At <strong>1%</strong> the ceiling rises to <strong>100×</strong> and 256 nodes reach 72.1×. Conclusion: a thousand-node cluster is only meaningful for problems that are <em>almost perfectly parallel</em> — which is exactly what web serving, rendering and most HPC kernels are, and exactly what a database with a global lock is not.</p>
 <p class="nhan">📐 <strong>Measured, not asserted</strong> (Apple M1 Max, <code>cc -O2</code>, pthreads, summing a 2-billion-term Leibniz series split evenly across threads):</p>
 <table>
 <tr><th>Threads</th><th>Time</th><th>Speed-up</th><th>Efficiency</th></tr>
-<tr><td>1</td><td>1,986 s</td><td>1,00×</td><td>100%</td></tr>
-<tr><td>2</td><td>1,056 s</td><td>1,88×</td><td>94%</td></tr>
-<tr><td>4</td><td>0,506 s</td><td>3,93×</td><td>98%</td></tr>
-<tr><td>8</td><td>0,295 s</td><td>6,73×</td><td>84%</td></tr>
-<tr><td>10 (= all cores)</td><td>0,287 s</td><td>6,92×</td><td><strong>69%</strong></td></tr>
-<tr><td>16 (oversubscribed)</td><td>0,260 s</td><td>7,64×</td><td>—</td></tr>
+<tr><td>1</td><td>1,986 s</td><td>1.00×</td><td>100%</td></tr>
+<tr><td>2</td><td>1,056 s</td><td>1.88×</td><td>94%</td></tr>
+<tr><td>4</td><td>0.506 s</td><td>3.93×</td><td>98%</td></tr>
+<tr><td>8</td><td>0.295 s</td><td>6.73×</td><td>84%</td></tr>
+<tr><td>10 (= all cores)</td><td>0.287 s</td><td>6.92×</td><td><strong>69%</strong></td></tr>
+<tr><td>16 (oversubscribed)</td><td>0.260 s</td><td>7.64×</td><td>—</td></tr>
 </table>
-<p class="dap-an">✅ The workload is embarrassingly parallel (no locks, no sharing) yet 10 cores gave only <strong>6,92×</strong>, not 10×. The reason is not Amdahl: this machine's 10 cores are <strong>8 performance + 2 efficiency cores</strong>, and the program handed every thread an equal chunk — so the 8 fast cores finished and waited for the 2 slow ones. Oversubscribing to 16 threads actually improved things (7,64×) because the extra chunks let fast cores pick up slack. <strong>Load balancing is a second ceiling, independent of Amdahl's, and it is the one that bites first on heterogeneous hardware.</strong></p>`,
+<p class="dap-an">✅ The workload is embarrassingly parallel (no locks, no sharing) yet 10 cores gave only <strong>6.92×</strong>, not 10×. The reason is not Amdahl: this machine's 10 cores are <strong>8 performance + 2 efficiency cores</strong>, and the program handed every thread an equal chunk — so the 8 fast cores finished and waited for the 2 slow ones. Oversubscribing to 16 threads actually improved things (7.64×) because the extra chunks let fast cores pick up slack. <strong>Load balancing is a second ceiling, independent of Amdahl's, and it is the one that bites first on heterogeneous hardware.</strong></p>`,
         `<p class="y-chinh">🎯 Hai cách bố trí cụm máy vẽ thành các ô <strong>P (bộ xử lý), M (bộ nhớ) và I/O</strong> nối bằng một <strong>liên kết thông điệp tốc độ cao</strong> in đậm. Ô (a) <em>máy chủ dự phòng, không dùng chung đĩa</em>: mỗi nút có đĩa riêng, chẳng chung gì ngoài sợi liên kết. Ô (b) <em>dùng chung đĩa</em>: vẫn hai nút đó, cộng thêm một dàn <strong>RAID</strong> đấu dây vào CẢ HAI, bên cạnh đĩa riêng của từng nút.</p>
 <ul>
 <li><strong>Hãy đọc bức tranh bằng thứ KHÔNG có trong đó.</strong> Không có ô bộ nhớ dùng chung nào cả. Chữ M của mỗi nút thuộc riêng nút đó. Thứ duy nhất đi qua lại giữa các nút là một liên kết thông điệp — đúng định nghĩa ở slide 33 và đúng cái dòng tách cụm máy khỏi NUMA trong bảng phía trên.</li>
@@ -719,19 +719,19 @@ export default {
 <p class="nhan">📐 <strong>The exam calculation.</strong> Local (near) access 100 ns, remote (far) access 300 ns, and <em>p</em> = the fraction of accesses that are local. Then the average access time is <strong>T = p × 100 + (1 − p) × 300 ns</strong> — the same shape as Chapter 4's T = T1 + (1 − H) × T2, with "hit ratio" replaced by "locality ratio". Verified with <code>python3</code>:</p>
 <table>
 <tr><th>Local access ratio <em>p</em></th><th>T = p×100 + (1−p)×300</th><th>Slow-down vs an ideal all-local machine</th><th>Verdict</th></tr>
-<tr><td>100%</td><td>100 ns</td><td>1,00×</td><td>Perfect placement — as fast as SMP</td></tr>
-<tr><td><strong>90%</strong></td><td><strong>120 ns</strong></td><td>1,20×</td><td>Healthy — this is what a NUMA-aware OS aims for</td></tr>
-<tr><td>80%</td><td>140 ns</td><td>1,40×</td><td>Noticeable</td></tr>
-<tr><td><strong>70%</strong></td><td><strong>160 ns</strong></td><td>1,60×</td><td>Hurting — threads are drifting off their memory</td></tr>
-<tr><td><strong>50%</strong></td><td><strong>200 ns</strong></td><td>2,00×</td><td>Half the memory system's advantage is gone</td></tr>
-<tr><td>0%</td><td>300 ns</td><td>3,00×</td><td>Worst case: every reference is remote</td></tr>
+<tr><td>100%</td><td>100 ns</td><td>1.00×</td><td>Perfect placement — as fast as SMP</td></tr>
+<tr><td><strong>90%</strong></td><td><strong>120 ns</strong></td><td>1.20×</td><td>Healthy — this is what a NUMA-aware OS aims for</td></tr>
+<tr><td>80%</td><td>140 ns</td><td>1.40×</td><td>Noticeable</td></tr>
+<tr><td><strong>70%</strong></td><td><strong>160 ns</strong></td><td>1.60×</td><td>Hurting — threads are drifting off their memory</td></tr>
+<tr><td><strong>50%</strong></td><td><strong>200 ns</strong></td><td>2.00×</td><td>Half the memory system's advantage is gone</td></tr>
+<tr><td>0%</td><td>300 ns</td><td>3.00×</td><td>Worst case: every reference is remote</td></tr>
 </table>
-<p class="dap-an">✅ Answer: <strong>90% local → 120 ns · 70% local → 160 ns · 50% local → 200 ns.</strong> Going from 90% to 50% locality makes the memory system <strong>1,67× slower</strong> without changing a single line of code or a single piece of hardware — only <em>where the data sits relative to the thread</em>. Solving p × 100 + (1 − p) × 300 = 150 gives <strong>p = 0,75</strong>, so 75% locality is the break-even point for "at most 50% worse than ideal".</p>
+<p class="dap-an">✅ Answer: <strong>90% local → 120 ns · 70% local → 160 ns · 50% local → 200 ns.</strong> Going from 90% to 50% locality makes the memory system <strong>1.67× slower</strong> without changing a single line of code or a single piece of hardware — only <em>where the data sits relative to the thread</em>. Solving p × 100 + (1 − p) × 300 = 150 gives <strong>p = 0.75</strong>, so 75% locality is the break-even point for "at most 50% worse than ideal".</p>
 <ul>
 <li><strong>That is why NUMA performance is a placement problem, not a hardware problem.</strong> The OS must allocate a thread's pages on the node where the thread runs (Linux calls the policy <em>first-touch</em>) and must avoid migrating threads away from their memory. Get that wrong and you have bought expensive hardware that runs at remote speed.</li>
 <li><strong>Connect it back to Ch.4 one more time.</strong> Both formulas are a weighted average over two outcomes, near and far. Cache: 99% near is achievable because hardware manages placement. NUMA: 90% near requires <em>software</em> to manage placement — and that is the whole difficulty.</li>
 </ul>
-<p class="pitfall">⚠️ 100 ns / 300 ns are teaching numbers, not a specification; real remote/local ratios run about 1,5× to 3×. What is not arbitrary is the <em>shape</em> of the result: the penalty is linear in the remote fraction, so locality below about 70% degrades the machine fast.</p>`,
+<p class="pitfall">⚠️ 100 ns / 300 ns are teaching numbers, not a specification; real remote/local ratios run about 1.5× to 3×. What is not arbitrary is the <em>shape</em> of the result: the penalty is linear in the remote fraction, so locality below about 70% degrades the machine fast.</p>`,
         `<p class="y-chinh">🎯 Kiến trúc vẽ ra thành hình. <strong>N nút</strong>, mỗi nút là một cái SMP con hoàn chỉnh: các bộ xử lý <em>1-1 … 1-m</em> mỗi cái có L1 Cache, mỗi cái nằm sau một L2 Cache, tất cả treo vào cái bus riêng của nút đó, cùng với <strong>Main Memory 1</strong>, một khối <strong>I/O</strong> và — cái ô MỚI — một <strong>Directory</strong>. Cả N cái bus của N nút gặp nhau tại một <strong>Interconnect Network</strong> ở giữa.</p>
 <ul>
 <li><strong>Đọc hình từ trên xuống là định nghĩa tự rơi ra.</strong> Một lệnh load tới <em>Main Memory 1</em> do <em>Processor 1-1</em> phát ra không hề rời khỏi bus của nút: đó là truy cập <strong>CỤC BỘ</strong>. Cũng lệnh đó do <em>Processor 2-1</em> phát thì phải vượt qua interconnect: đó là truy cập <strong>Ở XA</strong>. Cùng một lệnh, cùng một địa chỉ, hai thời gian khác hẳn nhau — đúng y định nghĩa NUMA ở slide 36.</li>

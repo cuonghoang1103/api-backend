@@ -228,7 +228,7 @@ need to think about it again.
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Node.js — child_process</span><span class="lc-sub">nodejs.org/api/child_process.html — exec vs execFile vs spawn, and the maxBuffer note.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">OWASP — Command Injection</span><span class="lc-sub">owasp.org/www-community/attacks/Command_Injection — the class, and why allowlists beat escaping.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">CWE-78 — OS Command Injection</span><span class="lc-sub">cwe.mitre.org/data/definitions/78.html — &quot;argument vector&quot; listed as the primary mitigation.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/services/video.service.ts</span><span class="lc-sub">Cả hai hàm giờ dùng <code>execFileAsync</code>; comment SECURITY ghi lại đúng payload.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/services/video.service.ts</span><span class="lc-sub">Both functions now use <code>execFileAsync</code>; the SECURITY comment records the exact payload.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 3 · Bài 3.1</span>
@@ -670,7 +670,7 @@ export async function isVideoThumbnailingAvailable() {
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">FFmpeg — Seeking</span><span class="lc-sub">trac.ffmpeg.org/wiki/Seeking — input vs output seeking, and the accuracy trade.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">FFmpeg — Protocols</span><span class="lc-sub">ffmpeg.org/ffmpeg-protocols.html — http, Range support, and <code>-protocol_whitelist</code>.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">FFmpeg — thumbnail filter</span><span class="lc-sub">ffmpeg.org/ffmpeg-filters.html#thumbnail — how it scores candidate frames.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/services/video.service.ts</span><span class="lc-sub">Cả hai đường trích thumbnail, ngữ nghĩa non-fatal, và probe <code>isVideoThumbnailingAvailable()</code>.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/services/video.service.ts</span><span class="lc-sub">Both thumbnail paths, the non-fatal semantics, and the probe <code>isVideoThumbnailingAvailable()</code>.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 3 · Bài 3.2</span>
@@ -1412,9 +1412,9 @@ await new Promise((resolve, reject) =&gt; {
         timeLimitSeconds: 400,
         questions: [
           {
-            question: 'Your code builds an ffmpeg command string with the upload filename in the path and runs it via <code>exec()</code>. The path is wrapped in double quotes. Is that safe?|||Code của bạn dựng chuỗi lệnh ffmpeg với tên file upload trong đường dẫn và chạy qua <code>exec()</code>. Đường dẫn được bọc trong nháy kép. Có an toàn không?',
+            question: 'Your code builds an ffmpeg command string with the upload filename in the path and runs it via `exec()`. The path is wrapped in double quotes. Is that safe?|||Code của bạn dựng chuỗi lệnh ffmpeg với tên file upload trong đường dẫn và chạy qua `exec()`. Đường dẫn được bọc trong nháy kép. Có an toàn không?',
             options: [
-              'No — the attacker supplies a quote of their own. A slash-free name like <code>clip.mp4";touch PROOF;#</code> survives path.extname(), closes the quoted argument, runs an arbitrary command, and comments out the rest. Quoting only solves spaces. Use execFile/spawn with an argv array so no shell exists.|||Không — kẻ tấn công cung cấp dấu nháy của riêng họ. Một tên không có dấu gạch chéo như <code>clip.mp4";touch PROOF;#</code> sống sót qua path.extname(), đóng tham số có nháy, chạy một lệnh tuỳ ý, và comment phần còn lại. Đặt nháy chỉ giải quyết khoảng trắng. Dùng execFile/spawn với mảng argv để không tồn tại shell.',
+              'No — the attacker supplies a quote of their own. A slash-free name like `clip.mp4";touch PROOF;#` survives path.extname(), closes the quoted argument, runs an arbitrary command, and comments out the rest. Quoting only solves spaces. Use execFile/spawn with an argv array so no shell exists.|||Không — kẻ tấn công cung cấp dấu nháy của riêng họ. Một tên không có dấu gạch chéo như `clip.mp4";touch PROOF;#` sống sót qua path.extname(), đóng tham số có nháy, chạy một lệnh tuỳ ý, và comment phần còn lại. Đặt nháy chỉ giải quyết khoảng trắng. Dùng execFile/spawn với mảng argv để không tồn tại shell.',
               'Yes — the double quotes contain the filename safely|||Có — nháy kép chứa tên file một cách an toàn',
               'Yes, as long as you also validate the MIME type is video/*|||Có, miễn là bạn cũng kiểm MIME type là video/*',
               'Yes, because path.join() normalizes the path|||Có, vì path.join() chuẩn hoá đường dẫn',
@@ -1424,7 +1424,7 @@ await new Promise((resolve, reject) =&gt; {
           {
             question: 'Extracting a frame at the 11-minute mark of a long video takes 38 seconds. What is wrong?|||Trích một frame ở mốc 11 phút của một video dài mất 38 giây. Sai ở đâu?',
             options: [
-              '<code>-ss</code> is placed after <code>-i</code>, so FFmpeg decodes every frame from zero and discards them until the timestamp (output seeking, linear in offset). Move it before <code>-i</code> to seek the container index instead — measured 0.12 s, a 318× speedup. Cost: you land on the nearest keyframe, which is fine for a thumbnail.|||<code>-ss</code> đặt sau <code>-i</code>, nên FFmpeg decode mọi frame từ số không và vứt bỏ tới mốc thời gian (output seeking, tuyến tính theo độ lệch). Chuyển nó ra trước <code>-i</code> để tua theo chỉ mục container — đo được 0,12 s, nhanh hơn 318×. Cái giá: bạn rơi vào keyframe gần nhất, vốn ổn với thumbnail.',
+              '`-ss` is placed after `-i`, so FFmpeg decodes every frame from zero and discards them until the timestamp (output seeking, linear in offset). Move it before `-i` to seek the container index instead — measured 0.12 s, a 318× speedup. Cost: you land on the nearest keyframe, which is fine for a thumbnail.|||`-ss` đặt sau `-i`, nên FFmpeg decode mọi frame từ số không và vứt bỏ tới mốc thời gian (output seeking, tuyến tính theo độ lệch). Chuyển nó ra trước `-i` để tua theo chỉ mục container — đo được 0,12 s, nhanh hơn 318×. Cái giá: bạn rơi vào keyframe gần nhất, vốn ổn với thumbnail.',
               'The video needs to be re-encoded first|||Video cần được re-encode trước',
               'The timeout is too low — raise it|||Timeout quá thấp — hãy nâng lên',
               'FFmpeg cannot seek in H.264 — use a different codec|||FFmpeg không tua được trong H.264 — dùng codec khác',
@@ -1434,7 +1434,7 @@ await new Promise((resolve, reject) =&gt; {
           {
             question: 'Your transcoded MP4 plays in Chrome and VLC but shows a black screen on every iPhone. Most likely cause?|||MP4 đã transcode của bạn phát được trong Chrome và VLC nhưng hiện màn hình đen trên mọi iPhone. Nguyên nhân khả dĩ nhất?',
             options: [
-              'Missing <code>-pix_fmt yuv420p</code>. The source was yuv422p/yuv444p and libx264 encoded it as-is; Safari and QuickTime only decode 4:2:0 chroma in H.264. It reproduces only on Apple hardware, so it survives review. Add it to the baseline recipe alongside <code>-movflags +faststart</code>.|||Thiếu <code>-pix_fmt yuv420p</code>. Nguồn là yuv422p/yuv444p và libx264 encode nguyên trạng; Safari và QuickTime chỉ giải mã chroma 4:2:0 trong H.264. Nó chỉ tái hiện trên phần cứng Apple, nên nó sống sót qua review. Thêm nó vào công thức nền cùng với <code>-movflags +faststart</code>.',
+              'Missing `-pix_fmt yuv420p`. The source was yuv422p/yuv444p and libx264 encoded it as-is; Safari and QuickTime only decode 4:2:0 chroma in H.264. It reproduces only on Apple hardware, so it survives review. Add it to the baseline recipe alongside `-movflags +faststart`.|||Thiếu `-pix_fmt yuv420p`. Nguồn là yuv422p/yuv444p và libx264 encode nguyên trạng; Safari và QuickTime chỉ giải mã chroma 4:2:0 trong H.264. Nó chỉ tái hiện trên phần cứng Apple, nên nó sống sót qua review. Thêm nó vào công thức nền cùng với `-movflags +faststart`.',
               'The CRF is too high — lower it to 18|||CRF quá cao — hạ xuống 18',
               'iPhones cannot play H.264 — use HEVC|||iPhone không phát được H.264 — dùng HEVC',
               'The audio codec must be MP3, not AAC|||Codec audio phải là MP3, không phải AAC',
@@ -1444,7 +1444,7 @@ await new Promise((resolve, reject) =&gt; {
           {
             question: 'A user uploads a 486 MB MP4 that is already H.264 + AAC but starts playing only after a 40-second wait. Cheapest fix?|||Người dùng upload một MP4 486 MB vốn đã là H.264 + AAC nhưng chỉ bắt đầu phát sau 40 giây chờ. Cách vá rẻ nhất?',
             options: [
-              'Stream copy with faststart: <code>-c copy -movflags +faststart</code>. The moov index was at the end of the file so browsers buffered to find it; moving it to the front is a container remux, not a re-encode — measured 2.1 s and lossless, versus 418 s for a full re-encode that would also degrade quality.|||Stream copy kèm faststart: <code>-c copy -movflags +faststart</code>. Chỉ mục moov nằm ở cuối file nên browser đệm để tìm nó; dời nó ra đầu là một lần remux container, không phải re-encode — đo được 2,1 s và không mất chất lượng, so với 418 s cho một lần re-encode đầy đủ vốn còn làm giảm chất lượng.',
+              'Stream copy with faststart: `-c copy -movflags +faststart`. The moov index was at the end of the file so browsers buffered to find it; moving it to the front is a container remux, not a re-encode — measured 2.1 s and lossless, versus 418 s for a full re-encode that would also degrade quality.|||Stream copy kèm faststart: `-c copy -movflags +faststart`. Chỉ mục moov nằm ở cuối file nên browser đệm để tìm nó; dời nó ra đầu là một lần remux container, không phải re-encode — đo được 2,1 s và không mất chất lượng, so với 418 s cho một lần re-encode đầy đủ vốn còn làm giảm chất lượng.',
               'Re-encode at a lower CRF so the file is smaller|||Re-encode ở CRF thấp hơn để file nhỏ hơn',
               'Nothing can be done — 486 MB is simply too large|||Không làm gì được — 486 MB đơn giản là quá lớn',
               'Switch the container to WebM|||Đổi container sang WebM',

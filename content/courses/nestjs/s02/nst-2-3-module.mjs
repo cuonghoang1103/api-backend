@@ -5,19 +5,19 @@
  * vong1 (import vòng trần ⇒ ReferenceError), vong2 (forwardRef vẫn sập trong ESM — metadata nạp sớm),
  * vong3 (forwardRef + bí danh kiểu Ref<T> ⇒ paramtypes Object ⇒ chạy), vong4 (tách CryptoModule, hết vòng), global.ts (@Global + re-export).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'typescript', bai: 'typescript-10-1-es-modules', title: 'TypeScript 10.1 — ES module & biên giới kiểu', sub: 'import type bị xoá, import vòng trong ESM — gốc của lỗi ở cuối bài.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'spring-boot', bai: 'sb-3-2-dependency-injection', title: 'Spring Boot 3.2 — DI qua constructor hay field', sub: 'Spring Boot 2.6+ cấm vòng phụ thuộc mặc định — cùng triết lý "sửa thiết kế, đừng vá".', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'typescript', bai: 'typescript-10-1-es-modules', title: 'TypeScript 10.1 — ES modules & the type boundary|||TypeScript 10.1 — ES module & biên giới kiểu', sub: 'import type is erased, and import cycles in ESM: the root of the error at the end of this lesson.|||import type bị xoá, import vòng trong ESM — gốc của lỗi ở cuối bài.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'spring-boot', bai: 'sb-3-2-dependency-injection', title: 'Spring Boot 3.2 — DI through the constructor or a field|||Spring Boot 3.2 — DI qua constructor hay field', sub: 'Spring Boot 2.6+ forbids circular dependencies by default: the same "fix the design, do not patch it" philosophy.|||Spring Boot 2.6+ cấm vòng phụ thuộc mặc định — cùng triết lý "sửa thiết kế, đừng vá".', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'NestJS Docs — Modules', 'Đóng gói, exports, re-export, @Global, dynamic module.', 'https://docs.nestjs.com/modules'),
-  nguon('📘', 'NestJS Docs — Circular dependency', 'forwardRef cho module và provider; khuyến cáo tránh vòng.', 'https://docs.nestjs.com/fundamentals/circular-dependency'),
-  nguon('📘', 'NestJS Docs — Common errors', 'Đọc "Nest can\'t resolve dependencies" từng phần.', 'https://docs.nestjs.com/faq/common-errors'),
+  nguon('📘', 'NestJS Docs — Modules', 'Encapsulation, exports, re-export, @Global, dynamic modules.|||Đóng gói, exports, re-export, @Global, dynamic module.', 'https://docs.nestjs.com/modules'),
+  nguon('📘', 'NestJS Docs — Circular dependency', 'forwardRef for modules and providers; the advice is to avoid cycles.|||forwardRef cho module và provider; khuyến cáo tránh vòng.', 'https://docs.nestjs.com/fundamentals/circular-dependency'),
+  nguon('📘', 'NestJS Docs — Common errors', 'Reading "Nest can\'t resolve dependencies" part by part.|||Đọc "Nest can\'t resolve dependencies" từng phần.', 'https://docs.nestjs.com/faq/common-errors'),
 ].join('\n');
 
 const SO_DO = `┌──────────── RoomsModule ────────────┐        ┌────────── BookingsModule ──────────┐
@@ -126,8 +126,8 @@ export default {
 <li>List a provider in one module only; listing it twice silently makes two instances.</li>
 <li>In ESM, a cycle needs <code>forwardRef</code> <em>and</em> a type alias; prefer extracting a third module.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Bài 2.3</span>
@@ -203,8 +203,8 @@ ${NGUON}
 <li>Mỗi provider khai ở một module; khai hai lần lặng lẽ tạo hai bản.</li>
 <li>Ở ESM, vòng cần <code>forwardRef</code> <em>và</em> bí danh kiểu; nên ưu tiên tách module thứ ba.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

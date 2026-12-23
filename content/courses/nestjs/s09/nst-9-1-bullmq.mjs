@@ -4,21 +4,21 @@
  * scratchpad/nst/lab/c9/app/src/b91 + b91.sh (co-ban, tach, khong-thu-lai, thu-lai, bam-hai-lan, bam-sau, giet-9, sigterm) ⇒ lab/c9/o/91-*.txt;
  * bài tập bt.spec.ts (Vitest 4.1.12; lần 1 đỏ vì beforeEach trả về hàm mock — giữ làm bẫy). Ghép: web-tool/c9/gen.mjs rồi ghep.sh 91 nst-9-1-bullmq.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-13-2-bullmq-co-ban', title: 'Node.js 13.2 — BullMQ: Queue, Worker, một job trong Redis', sub: 'Mở hộp Redis xem một job là gì, giá mỗi job, concurrency — bài này không giảng lại.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-13-3-thu-lai-va-idempotent', title: 'Node.js 13.3 — Thử lại, backoff, idempotent', sub: 'Ba cách làm hàm xử lý idempotent, đống job chết — nền của mục 3–4.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-13-5-worker-chet-va-van-hanh', title: 'Node.js 13.5 — Khi worker chết', sub: 'Job treo (stalled), deploy, dọn Redis — đo bằng BullMQ trần.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-2-4-scope-lifecycle', title: 'NestJS 2.4 — Scope và lifecycle hook', sub: 'Thứ tự onModuleDestroy → beforeApplicationShutdown → onApplicationShutdown — mục 5 dựa vào đó.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-13-2-bullmq-co-ban', title: 'Node.js 13.2 — BullMQ: Queue, Worker, and what a job is in Redis|||Node.js 13.2 — BullMQ: Queue, Worker, một job trong Redis', sub: 'Opening Redis to see what a job is, the cost per job, concurrency: not explained again here.|||Mở hộp Redis xem một job là gì, giá mỗi job, concurrency — bài này không giảng lại.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-13-3-thu-lai-va-idempotent', title: 'Node.js 13.3 — Failure: retries, backoff, and the charge that ran three times|||Node.js 13.3 — Thử lại, backoff, idempotent', sub: 'Three ways to make a handler idempotent, the pile of dead jobs: background for sections 3–4.|||Ba cách làm hàm xử lý idempotent, đống job chết — nền của mục 3–4.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-13-5-worker-chet-va-van-hanh', title: 'Node.js 13.5 — When the worker dies: stalled jobs, deploys and cleanup|||Node.js 13.5 — Khi worker chết', sub: 'Stalled jobs, deploys, cleaning Redis: measured with plain BullMQ.|||Job treo (stalled), deploy, dọn Redis — đo bằng BullMQ trần.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-2-4-scope-lifecycle', title: 'NestJS 2.4 — Scopes and lifecycle hooks: singleton, request, transient, startup and shutdown|||NestJS 2.4 — Scope và lifecycle hook', sub: 'The order onModuleDestroy → beforeApplicationShutdown → onApplicationShutdown, which section 5 relies on.|||Thứ tự onModuleDestroy → beforeApplicationShutdown → onApplicationShutdown — mục 5 dựa vào đó.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'NestJS docs — Queues', 'BullModule.forRoot/registerQueue, @Processor, WorkerHost, @OnWorkerEvent, xử lý ở tiến trình riêng.', 'https://docs.nestjs.com/techniques/queues'),
+  nguon('📘', 'NestJS docs — Queues', 'BullModule.forRoot/registerQueue, @Processor, WorkerHost, @OnWorkerEvent, processing in a separate process.|||BullModule.forRoot/registerQueue, @Processor, WorkerHost, @OnWorkerEvent, xử lý ở tiến trình riêng.', 'https://docs.nestjs.com/techniques/queues'),
   nguon('📘', 'BullMQ docs — Retrying failing jobs, Deduplication, Stalled jobs', 'attempts/backoff, jobId, removeOnComplete, lockDuration, stalledInterval.', 'https://docs.bullmq.io/guide/retrying-failing-jobs'),
-  nguon('📰', 'BleepingComputer (18/06/2021) — HBO Max emailed a mysterious integration test to all subscribers', 'Một job email thử nghiệm chạy trên danh sách thật; HBO Max xin lỗi: "yes, it was the intern".', 'https://www.bleepingcomputer.com/news/technology/hbo-max-emailed-a-mysterious-integration-test-to-all-subscribers/'),
+  nguon('📰', 'BleepingComputer (18/06/2021) — HBO Max emailed a mysterious integration test to all subscribers', 'A test email job ran on the real list; HBO Max apologised: "yes, it was the intern".|||Một job email thử nghiệm chạy trên danh sách thật; HBO Max xin lỗi: "yes, it was the intern".', 'https://www.bleepingcomputer.com/news/technology/hbo-max-emailed-a-mysterious-integration-test-to-all-subscribers/'),
 ].join('\n');
 const MA_HOPTHU = "// hop-thu.ts — \"nhà cung cấp email\" giả: thư gửi đi được ghi vào Redis (list nst:hopthu) nên vẫn còn khi tiến trình bị giết.\n// Giống nhà cung cấp thật ở chỗ: gửi rồi là không rút lại được; có (tuỳ chọn) khoá idempotency như Resend/Stripe.\nimport { Injectable, OnApplicationShutdown, OnModuleDestroy } from '@nestjs/common';\nimport { Redis } from 'ioredis';\n\n@Injectable()\nexport class HopThu implements OnModuleDestroy, OnApplicationShutdown {\n  private r = new Redis(process.env.REDIS_URL!);\n  private loiConLai = Number(process.env.FAIL ?? 0);          // FAIL=2 ⇒ hai lần gọi đầu ném lỗi (SMTP 421)\n\n  async gui(to: string, subject: string, idemKey?: string) {\n    await new Promise((ok) => setTimeout(ok, Number(process.env.MAIL_MS ?? 100)));\n    if (this.loiConLai > 0) { this.loiConLai--; throw new Error('421 SMTP tạm thời từ chối'); }\n    if (idemKey && !(await this.r.set(`nst:idem:${idemKey}`, '1', 'EX', 86400, 'NX'))) return 'trùng khoá — bỏ qua';\n    await this.r.rpush('nst:hopthu', `${to} | ${subject}`);\n    return 'đã gửi';\n  }\n  // Bản đầu: đóng ở onModuleDestroy — CÙNG pha với worker.close() của @nestjs/bullmq ⇒ job đang chạy mất kết nối.\n  async onModuleDestroy() { if (!process.env.DONG_MUON) await this.r.quit(); }\n  // Bản sửa: đóng ở onApplicationShutdown — pha thứ ba, sau khi mọi worker đã chờ job xong.\n  async onApplicationShutdown() { if (process.env.DONG_MUON) await this.r.quit(); }\n}";
 const MA_PROC = "import { Logger } from '@nestjs/common';\nimport { OnWorkerEvent, Processor, WorkerHost } from '@nestjs/bullmq';\nimport type { Job } from 'bullmq';\nimport { HopThu } from './hop-thu.js';\n\nexport type DuyetJob = { bookingId: number; to: string };\n\n@Processor('email', { concurrency: 5, lockDuration: 3000, stalledInterval: 1000 })   // hai số cuối nhỏ để thí nghiệm nhanh\nexport class EmailProcessor extends WorkerHost {\n  private log = new Logger('EmailProcessor');\n  constructor(private readonly hopThu: HopThu) { super(); }                         // DI như mọi provider\n\n  async process(job: Job<DuyetJob>) {\n    switch (job.name) {\n      case 'booking-approved': {\n        const key = process.env.IDEM ? `approved:${job.data.bookingId}` : undefined;\n        const kq = await this.hopThu.gui(job.data.to, `Lịch #${job.data.bookingId} đã được duyệt`, key);\n        this.log.log(`job ${job.id} lần ${job.attemptsMade + 1}: ${kq}`);\n        await new Promise((ok) => setTimeout(ok, Number(process.env.SAU_GUI_MS ?? 0)));   // việc sau khi gửi (ghi DB…)\n        return kq;\n      }\n      default: throw new Error(`job lạ: ${job.name}`);\n    }\n  }\n\n  @OnWorkerEvent('failed')\n  onFailed(job: Job, err: Error) { this.log.warn(`job ${job.id} hỏng lần ${job.attemptsMade}: ${err.message}`); }\n}";
@@ -154,8 +154,8 @@ export default {
 <li>Duplicates come from the producer (fix: <code>jobId</code>, and keep completed jobs) and from stalled re-runs (fix: idempotent handler). Delivery is at-least-once.</li>
 <li><code>enableShutdownHooks()</code> + close shared resources in <code>onApplicationShutdown</code>, never in <code>onModuleDestroy</code>.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -262,8 +262,8 @@ ${NGUON}
 <li>Trùng đến từ phía xếp hàng (chữa: <code>jobId</code>, và giữ job đã xong) và từ lần chạy lại do treo (chữa: hàm xử lý idempotent). Giao nhận là ít nhất một lần.</li>
 <li><code>enableShutdownHooks()</code> + đóng tài nguyên dùng chung ở <code>onApplicationShutdown</code>, không bao giờ ở <code>onModuleDestroy</code>.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

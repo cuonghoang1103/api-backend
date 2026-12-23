@@ -121,16 +121,16 @@ ${ra(OUT['_t9/out/runtime'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">TypeScript</span><span class="v">JavaScript cộng thêm kiểu tĩnh.</span></div>
+  <div class="kv"><span class="k">TypeScript</span><span class="v">JavaScript cộng thêm kiểu tĩnh — JavaScript plus static types.</span></div>
   <div class="kv"><span class="k">type annotation</span><span class="v">chú thích kiểu — <code>: number</code>.</span></div>
-  <div class="kv"><span class="k">type checker</span><span class="v">bộ kiểm kiểu — đọc mã mà không chạy.</span></div>
-  <div class="kv"><span class="k">compile time vs runtime</span><span class="v">lúc biên dịch / lúc chạy.</span></div>
-  <div class="kv"><span class="k">tsc</span><span class="v">trình biên dịch TypeScript.</span></div>
-  <div class="kv"><span class="k">type erasure</span><span class="v">xoá kiểu — JavaScript chạy không còn kiểu.</span></div>
-  <div class="kv"><span class="k">type assertion (as)</span><span class="v">ép kiểu — lời hứa, không phải phép kiểm.</span></div>
-  <div class="kv"><span class="k">null safety</span><span class="v">an toàn null — buộc xử lý trường hợp không có.</span></div>
-  <div class="kv"><span class="k">exit code</span><span class="v">mã thoát — 0 ổn, 2 có lỗi kiểu.</span></div>
-  <div class="kv"><span class="k">runtime validation</span><span class="v">kiểm dữ liệu lúc chạy.</span></div>
+  <div class="kv"><span class="k">type checker</span><span class="v">bộ kiểm kiểu — reads code without running it.</span></div>
+  <div class="kv"><span class="k">compile time vs runtime</span><span class="v">lúc biên dịch / lúc chạy — while compiling / while running.</span></div>
+  <div class="kv"><span class="k">tsc</span><span class="v">trình biên dịch TypeScript — the TypeScript compiler.</span></div>
+  <div class="kv"><span class="k">type erasure</span><span class="v">xoá kiểu — the JavaScript that runs has no types left.</span></div>
+  <div class="kv"><span class="k">type assertion (as)</span><span class="v">ép kiểu — a promise, not a check.</span></div>
+  <div class="kv"><span class="k">null safety</span><span class="v">an toàn null — forces you to handle the missing case.</span></div>
+  <div class="kv"><span class="k">exit code</span><span class="v">mã thoát — 0 is fine, 2 means type errors.</span></div>
+  <div class="kv"><span class="k">runtime validation</span><span class="v">kiểm dữ liệu lúc chạy — checking data while the program runs.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

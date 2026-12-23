@@ -27,6 +27,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Sparkles, X, ArrowRight } from 'lucide-react';
 import { videoHocApi } from '@/lib/api';
+import { useNoi } from '@/lib/noi';
 
 /** Nhớ những bài đã từ chối, để không hỏi lại mỗi lần quay về bài đó. */
 const KHOA_TU_CHOI = 'phongvideo.tuchoi';
@@ -63,6 +64,7 @@ export default function MoiVaoPhongVideo({ lessonId, duongDanVe, track }: {
   const rieng = track === 'VI' || track === 'EN';
   const router = useRouter();
   /** Mở được phòng không (có phụ đề hoặc có video YouTube). */
+  const noi = useNoi();
   const [moDuoc, datMoDuoc] = useState(false);
   /** Có phụ đề không — đổi lời mời cho thật, không đổi việc có mời hay không. */
   const [coPd, datCoPd] = useState(false);
@@ -111,8 +113,8 @@ export default function MoiVaoPhongVideo({ lessonId, duongDanVe, track }: {
         onClick={vao}
         className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-neon-violet/40 px-3 py-1.5 text-xs font-medium text-tone-violet transition-colors hover:bg-neon-violet/10"
       >
-        <Sparkles size={13} /> Học video cùng AI
-        {!coPd && <span className="font-normal opacity-70">· chưa có phụ đề</span>}
+        <Sparkles size={13} /> {noi('Học video cùng AI', 'Study this video with AI')}
+        {!coPd && <span className="font-normal opacity-70">{noi('· chưa có phụ đề', '· no subtitles yet')}</span>}
       </button>
     );
   }
@@ -122,7 +124,7 @@ export default function MoiVaoPhongVideo({ lessonId, duongDanVe, track }: {
       style={{ background: 'linear-gradient(135deg, rgba(139,92,246,0.12), rgba(99,102,241,0.06))' }}>
       <button
         onClick={() => { datHien(false); ghiTuChoi(lessonId); }}
-        aria-label="Đóng"
+        aria-label={noi('Đóng', 'Close')}
         className="absolute right-2 top-2 rounded-lg p-1.5 text-text-muted transition-colors hover:text-text-primary"
       >
         <X size={15} />
@@ -134,36 +136,49 @@ export default function MoiVaoPhongVideo({ lessonId, duongDanVe, track }: {
         </span>
         <div className="min-w-0 flex-1">
           <p className="pr-6 font-semibold text-text-primary">
-            Bạn có muốn vào phòng học video cùng AI không?
+            {noi('Bạn có muốn vào phòng học video cùng AI không?', 'Open the video study room with AI?')}
           </p>
           {coPd && rieng ? (
             <p className="mt-1 text-sm leading-relaxed text-text-secondary">
-              Gia sư CuongMini <strong className="text-text-primary">đã đọc lời giảng video này</strong> — ngay ở
-              trang này bạn hỏi được từng phần qua mục lục dưới video. Phòng học thêm phụ đề tiếng Việt chạy theo
-              video (bấm câu nào tua tới đó) và khung hỏi đáp rộng bên cạnh.
+              {noi(
+                <>Gia sư CuongMini <strong className="text-text-primary">đã đọc lời giảng video này</strong> — ngay ở
+                  trang này bạn hỏi được từng phần qua mục lục dưới video. Phòng học thêm phụ đề tiếng Việt chạy theo
+                  video (bấm câu nào tua tới đó) và khung hỏi đáp rộng bên cạnh.</>,
+                <>Your tutor CuongMini <strong className="text-text-primary">has read this lecture</strong>, so you can already ask about
+                  each part from the chapter list under the video. The study room adds Vietnamese subtitles that follow the video
+                  (click a line to jump there) and a wider chat panel beside it.</>,
+              )}
             </p>
           ) : coPd ? (
             <p className="mt-1 text-sm leading-relaxed text-text-secondary">
-              Trong phòng: phụ đề song ngữ bấm được để tua, mục lục chia theo mốc thời gian,
-              và gia sư AI <strong className="text-text-primary">đã đọc phụ đề video này</strong> —
-              hỏi về đúng đoạn đang xem, có sơ đồ và công thức.
+              {noi(
+                <>Trong phòng: phụ đề song ngữ bấm được để tua, mục lục chia theo mốc thời gian,
+                  và gia sư AI <strong className="text-text-primary">đã đọc phụ đề video này</strong> —
+                  hỏi về đúng đoạn đang xem, có sơ đồ và công thức.</>,
+                <>In the room: bilingual subtitles you can click to jump, a timed chapter list, and an AI tutor that <strong className="text-text-primary">has
+                  read this video&apos;s subtitles</strong>. Ask about the part you are watching, with diagrams and formulas.</>,
+              )}
             </p>
           ) : (
             <p className="mt-1 text-sm leading-relaxed text-text-secondary">
-              Video này <strong className="text-text-primary">chưa có phụ đề</strong> (đang được bổ sung).
-              Trong phòng vẫn có video và gia sư AI trả lời theo nội dung bài học —
-              giải thích, vẽ sơ đồ, đố bạn — chỉ là chưa nghe được lời trong video.
+              {noi(
+                <>Video này <strong className="text-text-primary">chưa có phụ đề</strong> (đang được bổ sung).
+                  Trong phòng vẫn có video và gia sư AI trả lời theo nội dung bài học —
+                  giải thích, vẽ sơ đồ, đố bạn — chỉ là chưa nghe được lời trong video.</>,
+                <>This video <strong className="text-text-primary">has no subtitles yet</strong> (they are being added). The room still has the
+                  video and an AI tutor that answers from the lesson: it can explain, draw diagrams and quiz you, but it cannot hear the video.</>,
+              )}
             </p>
           )}
           <div className="mt-3 flex flex-wrap gap-2">
             <button onClick={vao}
               className="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-text-primary transition-opacity hover:opacity-90"
               style={{ background: 'linear-gradient(135deg,#8b5cf6,#6366f1)' }}>
-              Có, vào phòng học <ArrowRight size={15} />
+              {noi('Có, vào phòng học', 'Yes, open the room')} <ArrowRight size={15} />
             </button>
             <button onClick={() => { datHien(false); ghiTuChoi(lessonId); }}
               className="rounded-lg border border-[var(--border-light)] px-4 py-2 text-sm text-text-secondary transition-colors hover:border-[var(--border-light-hover)]">
-              Không, học tiếp ở đây
+              {noi('Không, học tiếp ở đây', 'No, keep studying here')}
             </button>
           </div>
         </div>

@@ -2774,7 +2774,7 @@ Q6 Answer: C (n = 5)</div>
     </ul>
   </li>
 </ul>
-<div class="note-ct"><strong>Where to continue after MAD101:</strong> You will revisit Big-O/Ω/Θ across every data structure in <a href="/academy/courses/data-structures-and-algorithms">CSD201 — Data Structures and Algorithms</a>. When you prepare for OJT or backend interviews, study the practical reasoning guide in <a href="/courses/dsa-interview/learn?lessonSlug=dsa-0-1-big-o">Coding Interview Prep — Lesson 0.1 (Big-O dùng được để suy luận)</a> and see why hash tables give <code>O(1)</code> average lookup in <a href="/courses/python/learn?lessonSlug=py-3-2-dict-set">Python — Lesson 3.2 (Dict &amp; Set)</a>.</div>
+<div class="note-ct"><strong>Where to continue after MAD101:</strong> You will revisit Big-O/Ω/Θ across every data structure in <a href="/academy/courses/data-structures-and-algorithms">CSD201 — Data Structures and Algorithms</a>. When you prepare for OJT or backend interviews, study the practical reasoning guide in <a href="/courses/dsa-interview/learn?lessonSlug=dsa-0-1-big-o">Coding Interview Prep — Lesson 0.1 (Big-O you can reason with)</a> and see why hash tables give <code>O(1)</code> average lookup in <a href="/courses/python/learn?lessonSlug=py-3-2-dict-set">Python — Lesson 3.2 (Dict &amp; Set)</a>.</div>
 
 <h3>What interviewers will ask</h3>
 <ol>

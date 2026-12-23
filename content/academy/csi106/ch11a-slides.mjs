@@ -157,7 +157,7 @@ export default {
 <li><strong>Data integrity</strong> — the DBMS refuses writes that break the rules. Three real refusals were captured: duplicate primary key, a borrowing that points at a non-existent student, and a negative copy count.</li>
 <li><strong>Confidentiality</strong> — centralised storage means one place to apply permissions and views. Slide 12 shows the view mechanism concretely.</li>
 </ul>
-<p class="nhan">Bằng chứng đã chạy thật — tệp phẳng, sửa tên ở MỘT dòng:</p>
+<p class="nhan">Really run: a flat file, the name changed on ONE line:</p>
 <pre><code class="language-sql">UPDATE MuonSach_Phang SET ho_ten='Nguyen Van An Khang'
  WHERE mssv='HE180001' AND isbn='978-0132145374';
 SELECT mssv, ho_ten FROM MuonSach_Phang WHERE mssv='HE180001';</code></pre>
@@ -195,7 +195,7 @@ SELECT mssv, ho_ten FROM MuonSach_Phang WHERE mssv='HE180001';</code></pre>
 <li><strong>Users</strong> — people who control, manage and operate on the database. Three roles worth naming: the <strong>DBA</strong> (database administrator, who owns the conceptual schema of slide 11), <strong>application programmers</strong>, and <strong>end users</strong>. The slide's Figure 11.2 on the next section shows end users sitting at the external level.</li>
 <li><strong>Procedures</strong> — the rules and instructions for designing and using the DBMS: backup schedules, naming conventions, who may grant permissions, what to do when a server fails. It is the only non-technical component, and the one students forget in the exam.</li>
 </ul>
-<p class="meo">💡 Mnemonic for the five, in the order the figure reads clockwise from the top: <strong>P-U-H-S-D</strong> — Procedure, Users, Hardware, Software, Data. Or in Vietnamese order of habit: <em>phần cứng, phần mềm, dữ liệu, người dùng, quy trình</em>. Either way, always say five, never four — dropping "procedures" is the classic half-mark loss.</p>
+<p class="meo">💡 Mnemonic for the five, in the order the figure reads clockwise from the top: <strong>P-U-H-S-D</strong> — Procedure, Users, Hardware, Software, Data. Or in Vietnamese order of habit: <em>hardware, software, data, users, procedures</em>. Either way, always say five, never four — dropping "procedures" is the classic half-mark loss.</p>
 <p class="pitfall">⚠️ Do not confuse <strong>database</strong> with <strong>DBMS</strong>. The database is the data; the DBMS is the software that manages it. "I installed a database" is loose speech — you installed a DBMS, and then you created a database with it. An exam question phrased "which of the following is NOT a component of a DBMS?" is testing exactly this five-item list.</p>`,
         `<p class="y-chinh">🎯 Định nghĩa phải thuộc từng chữ: <strong>DBMS định nghĩa, tạo lập và duy trì một cơ sở dữ liệu, đồng thời cho phép truy cập dữ liệu một cách CÓ KIỂM SOÁT</strong>. Hình 11.1 vẽ năm thành phần vây quanh một lõi: <em>phần cứng, phần mềm, dữ liệu, người dùng, quy trình</em>.</p>
 <ul>
@@ -237,10 +237,10 @@ SELECT mssv, ho_ten FROM MuonSach_Phang WHERE mssv='HE180001';</code></pre>
 <li><strong>Read the picture's counts, they are the exam answer</strong> — one disk, one internal schema, one conceptual schema, <em>many</em> external schemas. "How many conceptual schemas does a database have?" → exactly one. "How many external schemas?" → as many as there are user groups.</li>
 <li><strong>Map it onto the library database</strong> — internal: the B-tree index on <code>MuonSach(isbn)</code> created on slide 10. Conceptual: the three <code>CREATE TABLE</code> statements and their keys. External: the <code>v_TheThuVien</code> view on slide 12 that hides student emails from the front desk.</li>
 </ul>
-<table><tr><th>Mức</th><th>Lược đồ</th><th>Trả lời câu hỏi</th><th>Ai sở hữu</th><th>Có mấy cái</th></tr>
-<tr><td>External / ngoài</td><td>external schema, user view</td><td>Tôi được thấy gì?</td><td>người dùng cuối, chương trình ứng dụng</td><td>nhiều</td></tr>
-<tr><td>Conceptual / khái niệm</td><td>conceptual schema</td><td>Lưu cái gì, liên kết ra sao?</td><td>DBA</td><td>một</td></tr>
-<tr><td>Internal / trong</td><td>internal schema</td><td>Lưu trên đĩa thế nào?</td><td>DBMS</td><td>một</td></tr></table>
+<table><tr><th>Level</th><th>Schema</th><th>Answers the question</th><th>Owned by</th><th>How many</th></tr>
+<tr><td>External</td><td>external schema, user view</td><td>What am I allowed to see?</td><td>end users, application programs</td><td>many</td></tr>
+<tr><td>Conceptual</td><td>conceptual schema</td><td>What is stored, and how is it linked?</td><td>DBA</td><td>one</td></tr>
+<tr><td>Internal</td><td>internal schema</td><td>How is it stored on disk?</td><td>DBMS</td><td>one</td></tr></table>
 <p class="pitfall">⚠️ The body text cites "(Figure 14.2)" while the caption under the picture says "Figure 11.2". Both refer to the same diagram — the deck renumbered Forouzan's Chapter 14 as Chapter 11 but did not update the in-text references. You will see the same mismatch on slides 14, 15, 16, 17 and 19. Never waste exam time hunting for a "Figure 14.2" that does not exist in this deck.</p>`,
         `<p class="y-chinh">🎯 Kiến trúc ba mức ANSI/SPARC, được gọi tên và vẽ ra: <strong>trong, khái niệm, ngoài</strong>. Hình 11.2 xếp chồng chúng — phần cứng (một hình trụ ổ đĩa) ở đáy, rồi khối đỏ <em>Internal level</em>, khối đen <em>Conceptual level</em>, khối xám <em>External level</em>, và ba ô <em>User view</em> riêng biệt trên cùng.</p>
 <ul>
@@ -265,7 +265,7 @@ SELECT mssv, ho_ten FROM MuonSach_Phang WHERE mssv='HE180001';</code></pre>
 <li><strong>SCAN versus SEARCH, read them literally</strong> — <code>SCAN</code> means the engine walks every row of the table (cost grows with table size, O(n)). <code>SEARCH … USING INDEX</code> means it descends a B-tree (cost grows with the logarithm of table size). On four rows the wall-clock difference is nothing; on four million it is the difference between a page that loads and a page that times out.</li>
 <li><strong>The price you pay</strong> — an index is extra data on disk, and every <code>INSERT</code>, <code>UPDATE</code> and <code>DELETE</code> must update it too. Indexing every column is a classic beginner mistake: reads get faster, writes get slower, and the database doubles in size.</li>
 </ul>
-<p class="nhan">Đã chạy thật — cùng một câu truy vấn, trước và sau khi tạo chỉ mục:</p>
+<p class="nhan">Really run: the same query, before and after creating the index:</p>
 <pre><code class="language-sql">EXPLAIN QUERY PLAN SELECT * FROM MuonSach WHERE isbn='978-0132145374';
 --&gt; QUERY PLAN
 --&gt; \`--SCAN MuonSach
@@ -279,7 +279,7 @@ EXPLAIN QUERY PLAN SELECT * FROM MuonSach WHERE isbn='978-0132145374';
 <table><tr><th>mssv</th><th>isbn</th><th>ngay_muon</th><th>ngay_tra</th></tr>
 <tr><td>HE180001</td><td>978-0132145374</td><td>2026-09-01</td><td>2026-09-10</td></tr>
 <tr><td>HE180002</td><td>978-0132145374</td><td>2026-09-03</td><td>(NULL)</td></tr></table>
-<p class="dap-an">✅ Đáp án — that is <strong>physical data independence</strong> demonstrated, not asserted: the internal level changed (a new B-tree now exists on disk), the query text did not change, the result did not change, and no application code was touched. A primary key gets its index for free — <code>EXPLAIN QUERY PLAN SELECT * FROM SinhVien WHERE mssv='HE180003'</code> reported <code>SEARCH SinhVien USING INDEX sqlite_autoindex_SinhVien_1 (mssv=?)</code>, while searching by <code>ho_ten</code> (no index) reported <code>SCAN SinhVien</code>.</p>
+<p class="dap-an">✅ Answer — that is <strong>physical data independence</strong> demonstrated, not asserted: the internal level changed (a new B-tree now exists on disk), the query text did not change, the result did not change, and no application code was touched. A primary key gets its index for free — <code>EXPLAIN QUERY PLAN SELECT * FROM SinhVien WHERE mssv='HE180003'</code> reported <code>SEARCH SinhVien USING INDEX sqlite_autoindex_SinhVien_1 (mssv=?)</code>, while searching by <code>ho_ten</code> (no index) reported <code>SCAN SinhVien</code>.</p>
 <p class="meo">💡 The link back to Chapter 10 is exact: the "access paths" of the internal schema are the sequential, indexed and hashed file structures you already studied. A database did not invent new storage — it took the file structures of Chapter 10 and put a schema manager on top of them.</p>`,
         `<p class="y-chinh">🎯 Mức đáy và <strong>lược đồ trong</strong> của nó: bản mô tả đầy đủ về lưu trữ vật lý và đường truy cập — cấp phát không gian cho dữ liệu <em>và cho chỉ mục</em>, mô tả bản ghi, sắp đặt bản ghi, nén dữ liệu, mã hoá.</p>
 <ul>
@@ -322,7 +322,7 @@ EXPLAIN QUERY PLAN SELECT * FROM MuonSach WHERE isbn='978-0132145374';
   email    TEXT    UNIQUE
 );</code></pre>
 <p class="nhan">Every clause on those six lines is conceptual, not physical: <code>PRIMARY KEY</code> states identity, <code>NOT NULL</code> states a business rule, <code>UNIQUE</code> states a candidate key, <code>TEXT</code>/<code>INTEGER</code> state domains. Nothing there says where a single byte lives.</p>
-<p class="dap-an">✅ Đáp án — a constraint really is enforced at this level, not by the application. Running <code>INSERT INTO SinhVien (mssv,ho_ten,lop) VALUES ('HE180005', NULL, 'SE1803');</code> returned <code>Error: NOT NULL constraint failed: SinhVien.ho_ten (19)</code>, and inserting a second student with an existing email returned <code>Error: UNIQUE constraint failed: SinhVien.email (19)</code>. No application code was involved in either refusal — which is the whole point of putting rules in the schema.</p>
+<p class="dap-an">✅ Answer — a constraint really is enforced at this level, not by the application. Running <code>INSERT INTO SinhVien (mssv,ho_ten,lop) VALUES ('HE180005', NULL, 'SE1803');</code> returned <code>Error: NOT NULL constraint failed: SinhVien.ho_ten (19)</code>, and inserting a second student with an existing email returned <code>Error: UNIQUE constraint failed: SinhVien.email (19)</code>. No application code was involved in either refusal — which is the whole point of putting rules in the schema.</p>
 <p class="pitfall">⚠️ Logical data independence is the <em>weaker</em> of the two. Adding a column to <code>SinhVien</code> leaves every existing view working — but splitting <code>SinhVien</code> into two tables will break a view unless the DBA redefines it as a join. That is why exam answers should say physical data independence is "easier to achieve" than logical data independence; saying both are equally easy is a classic wrong option.</p>`,
         `<p class="y-chinh">🎯 Mức giữa và <strong>lược đồ khái niệm</strong> của nó: cấu trúc của <em>toàn bộ</em> CSDL cho một cộng đồng người dùng — thực thể, kiểu dữ liệu, liên kết, các thao tác của người dùng và các ràng buộc — với mọi chi tiết lưu trữ vật lý bị giấu đi một cách CÓ CHỦ Ý.</p>
 <ul>
@@ -351,7 +351,7 @@ EXPLAIN QUERY PLAN SELECT * FROM MuonSach WHERE isbn='978-0132145374';
 <li><strong>Back to the flat-file university of slide 5</strong> — the financial aid office and the payroll department stop keeping their own files; each gets a view over the single student and staff tables. Same convenience as before, none of the inconsistency of slide 6.</li>
 <li><strong>How it is written in SQL</strong> — <code>CREATE VIEW</code>. Both of the slide's motivations were implemented and really run below.</li>
 </ul>
-<p class="nhan">Đã chạy thật — khung nhìn cho quầy thủ thư, KHÔNG có email, KHÔNG có năm sinh:</p>
+<p class="nhan">Really run: a view for the librarian's desk, with NO email and NO year of birth:</p>
 <pre><code class="language-sql">CREATE VIEW v_TheThuVien AS SELECT mssv, ho_ten, lop FROM SinhVien;
 SELECT * FROM v_TheThuVien;</code></pre>
 <table><tr><th>mssv</th><th>ho_ten</th><th>lop</th></tr>
@@ -359,7 +359,7 @@ SELECT * FROM v_TheThuVien;</code></pre>
 <tr><td>HE180002</td><td>Tran Thi Binh</td><td>SE1801</td></tr>
 <tr><td>HE180003</td><td>Le Van Cuong</td><td>SE1802</td></tr>
 <tr><td>HE180004</td><td>Pham Thi Dung</td><td>SE1802</td></tr></table>
-<p class="nhan">Và đúng ví dụ ĐỊNH DẠNG NGÀY của slide, cho nhóm người dùng quen dd/mm/yyyy:</p>
+<p class="nhan">And the slide's own DATE FORMAT example, for users used to dd/mm/yyyy:</p>
 <pre><code class="language-sql">CREATE VIEW v_MuonVN AS
   SELECT mssv, isbn, strftime('%d/%m/%Y', ngay_muon) AS ngay_muon_vn
   FROM MuonSach;</code></pre>
@@ -367,7 +367,7 @@ SELECT * FROM v_TheThuVien;</code></pre>
 <tr><td>HE180001</td><td>978-0132145374</td><td>01/09/2026</td></tr>
 <tr><td>HE180001</td><td>978-0262033848</td><td>05/09/2026</td></tr>
 <tr><td>HE180002</td><td>978-0132145374</td><td>03/09/2026</td></tr></table>
-<p class="dap-an">✅ Đáp án — the stored data never changed: the conceptual schema still holds <code>ngay_muon</code> as <code>2026-09-01</code>, and a second user group reading the base table still sees ISO dates. One conceptual level, two external levels, at the same time — exactly the slide's claim, now measured. The view also survived the slide-10 index change untouched: <code>SELECT * FROM v_TheThuVien WHERE lop='SE1801'</code> returned the same two rows before and after <code>CREATE INDEX</code>.</p>
+<p class="dap-an">✅ Answer — the stored data never changed: the conceptual schema still holds <code>ngay_muon</code> as <code>2026-09-01</code>, and a second user group reading the base table still sees ISO dates. One conceptual level, two external levels, at the same time — exactly the slide's claim, now measured. The view also survived the slide-10 index change untouched: <code>SELECT * FROM v_TheThuVien WHERE lop='SE1801'</code> returned the same two rows before and after <code>CREATE INDEX</code>.</p>
 <p class="pitfall">⚠️ A view is <strong>not a copy</strong>. It stores no rows — it is a stored query that runs against the base tables every time you read it. That is why it can never be stale, and also why a view over a huge join can be slow. (A <em>materialised</em> view, which does store rows, is a different object and a DBI202 topic.)</p>`,
         `<p class="y-chinh">🎯 Mức trên cùng: một số <strong>lược đồ ngoài hay khung nhìn người dùng</strong>, mỗi cái mô tả đúng phần CSDL mà một nhóm người dùng quan tâm và <em>giấu phần còn lại khỏi họ</em>. Ví dụ của chính slide là ngày tháng — người này nhìn theo (ngày, tháng, năm), người kia nhìn theo (năm, tháng, ngày).</p>
 <ul>
@@ -425,10 +425,10 @@ SELECT * FROM v_TheThuVien;</code></pre>
 <li><strong>Why that grouping is worth a second look</strong> — see the correction below. The picture's taxonomy is not the textbook's.</li>
 <li><strong>The honest summary of the history</strong> — the first two models made the <em>access paths</em> part of the data design, so a program had to know how to navigate. Codd's move was to throw navigation away entirely and connect records by <em>matching values</em> instead of by stored pointers. That is why the relational model won.</li>
 </ul>
-<table><tr><th>Mô hình</th><th>Hình dạng</th><th>Liên kết bằng</th><th>Truy cập</th><th>Tình trạng</th></tr>
-<tr><td>Hierarchical</td><td>cây lộn ngược</td><td>con trỏ cha–con</td><td>một đường duy nhất từ gốc</td><td>slide ghi: obsolete</td></tr>
-<tr><td>Network</td><td>đồ thị</td><td>con trỏ nhiều chiều</td><td>nhiều đường</td><td>slide ghi: obsolete</td></tr>
-<tr><td>Relational</td><td>bảng hai chiều</td><td>GIÁ TRỊ trùng nhau (khoá)</td><td>bất kỳ, do bộ tối ưu chọn</td><td>đang thống trị</td></tr></table>
+<table><tr><th>Model</th><th>Shape</th><th>Linked by</th><th>Access</th><th>Status</th></tr>
+<tr><td>Hierarchical</td><td>upside-down tree</td><td>parent–child pointers</td><td>a single path from the root</td><td>the slide says: obsolete</td></tr>
+<tr><td>Network</td><td>graph</td><td>pointers in many directions</td><td>many paths</td><td>the slide says: obsolete</td></tr>
+<tr><td>Relational</td><td>two-dimensional tables</td><td>matching VALUES (keys)</td><td>any, chosen by the optimiser</td><td>dominant today</td></tr></table>
 <p class="dap-an">✅ Answer / correction: the figure labels Network and Hierarchical as <strong>"Non-relational"</strong>, which clashes with two things. First, with the slide's own text, which calls all three simply "models that have been in use". Second, with today's meaning of "non-relational / NoSQL", which denotes <em>document, key-value, column-family and graph</em> stores — a family born after 2007, not the 1960s navigational systems. Both hierarchical and network databases are pre-relational, not NoSQL. In an exam, answer with the textbook's three-model list and do not repeat the picture's two-branch split unless the question shows that picture.</p>
 <p class="pitfall">⚠️ The in-text reference is to "Figure 14.3" while the caption reads "Figure 11.3" — the same renumbering mismatch as slide 9. Also note that the last objective on slide 3 asks you to "list database types other than the relational model": the expected answer there is <em>distributed, object-oriented, and NoSQL</em> databases, not hierarchical and network, which are covered by a different objective.</p>`,
         `<p class="y-chinh">🎯 Định nghĩa cộng danh sách ba: <strong>mô hình CSDL định nghĩa thiết kế logic của dữ liệu và mô tả liên kết giữa các phần dữ liệu</strong>; trong lịch sử có ba mô hình đã được dùng — phân cấp, mạng, quan hệ.</p>
@@ -477,12 +477,12 @@ SELECT * FROM v_TheThuVien;</code></pre>
 <li><strong>Why it lost anyway</strong> — adding a new kind of link means reorganising the stored pointers and rewriting every navigating program. In the relational model, adding a relationship means adding a column of values; no program that does not use it needs to change.</li>
 <li><strong>Where the shape survives</strong> — graph databases (Neo4j, Amazon Neptune) are the network model reborn, and for genuinely graph-shaped questions ("shortest chain of friends between A and B") they beat joins comfortably. The idea was not wrong; it was premature and under-abstracted.</li>
 </ul>
-<table><tr><th></th><th>Phân cấp</th><th>Mạng</th></tr>
-<tr><td>Số cha tối đa</td><td>1</td><td>nhiều</td></tr>
-<tr><td>Hình dạng</td><td>cây</td><td>đồ thị</td></tr>
-<tr><td>Số đường tới một bản ghi</td><td>một</td><td>nhiều</td></tr>
-<tr><td>Trùng lặp dữ liệu</td><td>cao</td><td>thấp hơn</td></tr>
-<tr><td>Chuẩn / sản phẩm</td><td>IBM IMS (1966)</td><td>CODASYL DBTG (1969–71), IDMS</td></tr></table>
+<table><tr><th></th><th>Hierarchical</th><th>Network</th></tr>
+<tr><td>Maximum number of parents</td><td>1</td><td>many</td></tr>
+<tr><td>Shape</td><td>tree</td><td>graph</td></tr>
+<tr><td>Paths to one record</td><td>one</td><td>many</td></tr>
+<tr><td>Data duplication</td><td>cao</td><td>lower</td></tr>
+<tr><td>Standard / product</td><td>IBM IMS (1966)</td><td>CODASYL DBTG (1969–71), IDMS</td></tr></table>
 <p class="pitfall">⚠️ The classic exam confusion is "network model = a database on a computer network". It has nothing to do with networking. "Network" here means <em>graph</em>, the mathematical structure — nodes and edges. A distributed database is the concept about machines on a network, and it belongs to the last objective on slide 3.</p>`,
         `<p class="y-chinh">🎯 <strong>Các thực thể tổ chức thành một đồ thị, trong đó một số thực thể tới được bằng nhiều đường. Không có phân cấp.</strong> Cũng bị chính slide tuyên bố là lỗi thời.</p>
 <ul>
@@ -509,7 +509,7 @@ SELECT * FROM v_TheThuVien;</code></pre>
 <li><strong>Proof that the link is a rule, not a drawing</strong> — in the library database the dashed line is written as <code>FOREIGN KEY (mssv) REFERENCES SinhVien(mssv)</code>, and the DBMS enforces it. Inserting a borrowing for a student who does not exist returned <code>Error: FOREIGN KEY constraint failed (19)</code>; deleting a student who still holds a book returned the same error.</li>
 <li><strong>A caution about the figure's design</strong> — see the pitfall. Two of its columns would fail the normalisation test the same deck applies on slide 33.</li>
 </ul>
-<p class="nhan">Đã chạy thật — liên kết bằng GIÁ TRỊ, kết nối ba bảng của CSDL thư viện:</p>
+<p class="nhan">Really run: linking by VALUE, joining three tables of the library database:</p>
 <pre><code class="language-sql">SELECT sv.ho_ten, s.tua_sach, m.ngay_muon
 FROM MuonSach m
 JOIN SinhVien sv ON m.mssv = sv.mssv
@@ -573,7 +573,7 @@ ORDER BY m.ngay_muon;</code></pre>
 <li><strong>The three kinds of key, pointed at real columns</strong> — <strong>candidate key (khoá dự tuyển)</strong>: any attribute set that uniquely identifies a tuple; in <code>SinhVien</code> both <code>mssv</code> and <code>email</code> qualify. <strong>Primary key (khoá chính)</strong>: the candidate key actually chosen — <code>mssv</code>; it may never be NULL and never repeat. <strong>Foreign key (khoá ngoại)</strong>: an attribute whose values must exist as a primary key in another relation — <code>MuonSach.mssv</code> pointing at <code>SinhVien.mssv</code>.</li>
 <li><strong>Why "not stored as tables" matters</strong> — it is slide 10 again. The table is the <em>conceptual</em> picture; on disk it may be a B-tree, a heap, compressed, encrypted or split across machines. Never answer "a relation is a file".</li>
 </ul>
-<p class="nhan">Đã chạy thật — dựng đúng quan hệ COURSES của hình, rồi ĐO bậc và lực lượng:</p>
+<p class="nhan">Really run: build the figure's COURSES relation, then MEASURE its degree and cardinality:</p>
 <pre><code class="language-sql">CREATE TABLE COURSES (No TEXT PRIMARY KEY, "Course-Name" TEXT, Unit INTEGER);
 SELECT COUNT(*) FROM pragma_table_info('COURSES');  -- bậc   --&gt; 3
 SELECT COUNT(*) FROM COURSES;                       -- lực lượng --&gt; 4</code></pre>
@@ -582,7 +582,7 @@ SELECT COUNT(*) FROM COURSES;                       -- lực lượng --&gt; 4</
 <tr><td>CIS17</td><td>Intro to Java</td><td>5</td></tr>
 <tr><td>CIS19</td><td>UNIX</td><td>4</td></tr>
 <tr><td>CIS51</td><td>Networking</td><td>5</td></tr></table>
-<p class="dap-an">✅ Đáp án — <strong>degree = 3, cardinality = 4</strong>, both measured, not guessed. The keys were tested too, each refusal proving the rule: re-inserting <code>HE180001</code> gave <code>Error: UNIQUE constraint failed: SinhVien.mssv</code> (primary key), re-using an existing address gave <code>Error: UNIQUE constraint failed: SinhVien.email</code> (candidate key), and a borrowing for the non-existent student <code>HE999999</code> gave <code>Error: FOREIGN KEY constraint failed</code>. A domain was tested as well: with <code>CHECK (so_ban &gt;= 0)</code> declared, inserting <code>-1</code> gave <code>Error: CHECK constraint failed: so_ban &gt;= 0</code>.</p>
+<p class="dap-an">✅ Answer — <strong>degree = 3, cardinality = 4</strong>, both measured, not guessed. The keys were tested too, each refusal proving the rule: re-inserting <code>HE180001</code> gave <code>Error: UNIQUE constraint failed: SinhVien.mssv</code> (primary key), re-using an existing address gave <code>Error: UNIQUE constraint failed: SinhVien.email</code> (candidate key), and a borrowing for the non-existent student <code>HE999999</code> gave <code>Error: FOREIGN KEY constraint failed</code>. A domain was tested as well: with <code>CHECK (so_ban &gt;= 0)</code> declared, inserting <code>-1</code> gave <code>Error: CHECK constraint failed: so_ban &gt;= 0</code>.</p>
 <p class="pitfall">⚠️ Two traps in one slide. (1) <strong>Cardinality is rows, degree is columns</strong> — and the words feel backwards to most students, because "cardinality" sounds like it should count the headings. (2) A relation is a <em>set</em> of tuples, so in theory it has no duplicate rows and no row order; SQL, however, allows duplicates in a table without a key and <code>SELECT</code> returns rows in whatever order the engine likes. If you need an order you must write <code>ORDER BY</code> — never rely on the order rows come back in.</p>`,
         `<p class="y-chinh">🎯 Tờ định nghĩa: <strong>quan hệ, về hình thức, là một bảng hai chiều</strong> — có <em>Tên</em> duy nhất, các <em>Thuộc tính</em> là cột, các <em>Bộ</em> là dòng, và số dòng gọi là <strong>lực lượng</strong>. Cùng một câu rất dễ lướt qua mà lại quan trọng nhất slide: <em>điều đó KHÔNG có nghĩa dữ liệu được lưu dưới dạng bảng — lưu trữ vật lý độc lập với cách tổ chức logic.</em></p>
 <ul>
@@ -613,14 +613,14 @@ SELECT COUNT(*) FROM COURSES;                       -- lực lượng --&gt; 4</
 <li><strong>Read Figure 11.8 exactly</strong> — it dissects <code>UPDATE country SET population = population + 1 WHERE name = 'USA';</code> into labelled parts: the <em>UPDATE clause</em>, the <em>SET clause</em>, the <em>WHERE clause</em>, with <code>population + 1</code> and <code>'USA'</code> marked as <em>Expression</em>, <code>name = 'USA'</code> as the <em>Predicate</em>, and the whole thing as the <em>Statement</em>. Learn those five words; they make error messages readable.</li>
 <li><strong>Three dates for SQL</strong> — designed at IBM in the early 1970s as SEQUEL; first ANSI standard 1986, ISO 1987; revised roughly every three to eight years since (SQL-92 is the one most often quoted, and SQL:2023 is current).</li>
 </ul>
-<table><tr><th>Phép</th><th>Ngôi</th><th>Đọc/Ghi</th><th>SQL</th><th>Kết quả đo thật trên CSDL thư viện</th></tr>
-<tr><td>select (chọn dòng)</td><td>một ngôi</td><td>đọc</td><td><code>SELECT * FROM Sach WHERE nam_xb &gt;= 2014</code></td><td>2 / 4 dòng</td></tr>
-<tr><td>project (chọn cột)</td><td>một ngôi</td><td>đọc</td><td><code>SELECT DISTINCT lop FROM SinhVien</code></td><td>4 dòng → 2 dòng</td></tr>
-<tr><td>join</td><td>hai ngôi</td><td>đọc</td><td><code>… JOIN … ON m.mssv = sv.mssv</code></td><td>5 dòng</td></tr>
-<tr><td>union</td><td>hai ngôi</td><td>đọc</td><td><code>… UNION …</code></td><td>4 mã sinh viên</td></tr>
-<tr><td>intersection</td><td>hai ngôi</td><td>đọc</td><td><code>… INTERSECT …</code></td><td>1 mã: HE180001</td></tr>
-<tr><td>difference</td><td>hai ngôi</td><td>đọc</td><td><code>… EXCEPT …</code></td><td>1 mã: HE180003</td></tr>
-<tr><td>insert / delete / update</td><td>một ngôi</td><td>GHI</td><td><code>INSERT</code> / <code>DELETE</code> / <code>UPDATE</code></td><td>slide 21–23</td></tr></table>
+<table><tr><th>Operation</th><th>Arity</th><th>Read/Write</th><th>SQL</th><th>Measured result on the library database</th></tr>
+<tr><td>select (rows)</td><td>unary</td><td>read</td><td><code>SELECT * FROM Sach WHERE nam_xb &gt;= 2014</code></td><td>2 / 4 dòng</td></tr>
+<tr><td>project (columns)</td><td>unary</td><td>read</td><td><code>SELECT DISTINCT lop FROM SinhVien</code></td><td>4 dòng → 2 dòng</td></tr>
+<tr><td>join</td><td>binary</td><td>read</td><td><code>… JOIN … ON m.mssv = sv.mssv</code></td><td>5 dòng</td></tr>
+<tr><td>union</td><td>binary</td><td>read</td><td><code>… UNION …</code></td><td>4 mã sinh viên</td></tr>
+<tr><td>intersection</td><td>binary</td><td>read</td><td><code>… INTERSECT …</code></td><td>1 mã: HE180001</td></tr>
+<tr><td>difference</td><td>binary</td><td>read</td><td><code>… EXCEPT …</code></td><td>1 mã: HE180003</td></tr>
+<tr><td>insert / delete / update</td><td>unary</td><td>GHI</td><td><code>INSERT</code> / <code>DELETE</code> / <code>UPDATE</code></td><td>slide 21–23</td></tr></table>
 <p class="dap-an">✅ Answer — the three set operations really were run, on "students with an unreturned book" against "students who have returned one". <code>UNION</code> returned HE180001, HE180002, HE180003, HE180004; <code>INTERSECT</code> returned only HE180001 (the one student in both groups); and <code>SELECT mssv FROM SinhVien EXCEPT SELECT mssv FROM MuonSach WHERE ngay_tra IS NULL</code> returned only HE180003 — the student holding nothing. Note the set behaviour: <code>UNION</code> on the <code>lop</code> column returned 2 rows while <code>UNION ALL</code> on the same query returned 5, because <code>UNION</code> removes duplicates and <code>UNION ALL</code> does not.</p>
 <p class="pitfall">⚠️ The deck promises nine operations but gives a slide only to <strong>six</strong>: insert (21), delete (22), update (23), select (24), join (25), union (26). <em>Project, intersection and difference are never shown.</em> Learn them yourself — project is choosing columns (<code>SELECT col1, col2</code>), intersection is <code>INTERSECT</code>, difference is <code>EXCEPT</code> (called <code>MINUS</code> in Oracle). A second trap: the word <em>select</em> means two different things. In relational algebra it means <em>choose rows</em> (σ, the <code>WHERE</code> part); in SQL the keyword <code>SELECT</code> starts every query and its column list is actually the <em>project</em> operation.</p>`,
         `<p class="y-chinh">🎯 Cây cầu từ lý thuyết sang SQL: <strong>chín phép toán tạo ra quan hệ mới từ quan hệ đang có — insert, delete, update, select, project, join, union, intersection, difference</strong> — và quyết định mô tả từng phép thông qua <strong>SQL</strong>, "ngôn ngữ được ANSI và ISO chuẩn hoá để dùng trên các CSDL quan hệ".</p>
@@ -651,7 +651,7 @@ SELECT COUNT(*) FROM COURSES;                       -- lực lượng --&gt; 4</
 <li><strong>Cardinality changes, degree does not</strong> — after the insert the relation has 5 tuples and still 3 attributes. That is the slide-19 asymmetry made visible in one command.</li>
 <li><strong>The habit to build now</strong> — write the column names: <code>insert into COURSES (No, "Course-Name", Unit) values (…)</code>. The slide's positional form breaks silently the day someone adds a column in the middle of the table; the named form keeps working. This was verified: the named form inserted CIS60/Compiler/3 correctly even with the values given out of column order.</li>
 </ul>
-<p class="nhan">Đã chạy thật — đúng câu lệnh của slide, trên đúng bảng COURSES của slide 19:</p>
+<p class="nhan">Really run: the slide's own statement on slide 19's COURSES table:</p>
 <pre><code class="language-sql">insert into COURSES values ('CIS52','TCP/IP', 6);
 SELECT * FROM COURSES;</code></pre>
 <table><tr><th>No</th><th>Course-Name</th><th>Unit</th></tr>
@@ -660,7 +660,7 @@ SELECT * FROM COURSES;</code></pre>
 <tr><td>CIS19</td><td>UNIX</td><td>4</td></tr>
 <tr><td>CIS51</td><td>Networking</td><td>5</td></tr>
 <tr><td>CIS52</td><td>TCP/IP</td><td>6</td></tr></table>
-<p class="dap-an">✅ Đáp án — the slide's figure is correct: cardinality went from 4 to 5 and the new tuple is exactly CIS52 / TCP/IP / 6. The three refusals were measured too. Running the same command a second time gave <code>Error: UNIQUE constraint failed: COURSES.No (19)</code> — the primary key doing its job, which is also why insert is <em>not</em> idempotent. Supplying too few values gave <code>Error: table COURSES has 3 columns but 2 values were supplied</code>. One caution about the figure's own typography: it writes the strings with <strong>double quotes</strong>, <code>("CIS52", "TCP/IP", 6)</code>. In standard SQL a string literal takes <strong>single</strong> quotes and double quotes mean <em>identifier</em> (a table or column name). Measured: SQLite accepts the double-quoted form as a fallback — it even returned the literal text for <code>SELECT "Khong-Co-Cot" FROM COURSES</code> instead of erroring — while PostgreSQL rejects it. Copy the idea from the slide, but type single quotes.</p>
+<p class="dap-an">✅ Answer — the slide's figure is correct: cardinality went from 4 to 5 and the new tuple is exactly CIS52 / TCP/IP / 6. The three refusals were measured too. Running the same command a second time gave <code>Error: UNIQUE constraint failed: COURSES.No (19)</code> — the primary key doing its job, which is also why insert is <em>not</em> idempotent. Supplying too few values gave <code>Error: table COURSES has 3 columns but 2 values were supplied</code>. One caution about the figure's own typography: it writes the strings with <strong>double quotes</strong>, <code>("CIS52", "TCP/IP", 6)</code>. In standard SQL a string literal takes <strong>single</strong> quotes and double quotes mean <em>identifier</em> (a table or column name). Measured: SQLite accepts the double-quoted form as a fallback — it even returned the literal text for <code>SELECT "Khong-Co-Cot" FROM COURSES</code> instead of erroring — while PostgreSQL rejects it. Copy the idea from the slide, but type single quotes.</p>
 <p class="pitfall">⚠️ Two more things to carry into the next slides. <strong>Insert can fail on a foreign key, not just on a primary key</strong>: adding a borrowing for a student who does not exist gave <code>Error: FOREIGN KEY constraint failed (19)</code> — <em>but only with</em> <code>PRAGMA foreign_keys = ON</code>. Measured with the default setting off, SQLite happily stored an orphan row pointing at a non-existent parent. A constraint that is declared but not enforced protects nothing, so check that setting before trusting your own lab results.</p>`,
         `<p class="y-chinh">🎯 Phép đầu tiên, và đơn giản nhất: <strong>insert là phép MỘT NGÔI, thêm đúng một bộ mới vào đúng một quan hệ</strong>. Khuôn dạng trên slide: <code>insert into RELATION-NAME values (…, …, …)</code>.</p>
 <ul>

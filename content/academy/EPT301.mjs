@@ -29,7 +29,7 @@ const taiLieu = doc('ept301-0-0-tai-lieu', '📚 Course materials & references||
 <li><a href="https://developer.mastercard.com/" target="_blank" rel="noopener">Mastercard Developers</a> — network specs, APIs, sandbox docs</li>
 <li><a href="https://www.napas.com.vn/" target="_blank" rel="noopener">NAPAS</a> — Vietnam's national payment switch (247 real-time transfer, VietQR)</li>
 <li><a href="https://www.pcisecuritystandards.org/" target="_blank" rel="noopener">PCI Security Standards Council</a> — official PCI-DSS documents</li>
-<li><a href="https://www.sbv.gov.vn/" target="_blank" rel="noopener">Ngân hàng Nhà nước Việt Nam (SBV)</a> — quy định thanh toán điện tử trong nước</li>
+<li><a href="https://www.sbv.gov.vn/" target="_blank" rel="noopener">State Bank of Vietnam (SBV)</a> — domestic rules on electronic payments</li>
 </ul>
 <h3>▶️ YouTube channels</h3>
 <ul>
@@ -528,15 +528,15 @@ export default {
     requirements: 'Kiến thức nền về tài chính/ngân hàng cơ bản (môn kỳ trước trong khối Quản trị Kinh doanh). Không cần kiến thức kỹ thuật chuyên sâu.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chuẩn ngành, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Thanh toán điện tử là gì, các bên tham gia, lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Hệ sinh thái thanh toán|||Chapter 1 — Payment ecosystem', description: 'Issuer, acquirer, network, PSP, các phương thức thanh toán.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Thẻ & mạng lưới thẻ|||Chapter 2 — Cards & card networks', description: 'Mô hình 4 bên, authorization/clearing/settlement.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Cổng thanh toán & xử lý giao dịch|||Chapter 3 — Payment gateways & processing', description: 'Gateway vs. processor vs. acquirer, luồng checkout.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Ví điện tử & mobile payment|||Chapter 4 — E-wallets & mobile payment', description: 'QR tĩnh/động, VietQR, NFC & tokenization.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Chuyển khoản thời gian thực|||Chapter 5 — Real-time payment', description: 'NAPAS 24/7, ISO 20022, settlement finality.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Xuyên biên giới & tiền số/CBDC|||Chapter 6 — Cross-border & digital currency/CBDC', description: 'Correspondent banking, SWIFT, kiều hối, crypto, CBDC.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — An ninh thanh toán|||Chapter 7 — Payment security', description: 'Mã hoá, tokenization, 3D Secure, PCI-DSS.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Gian lận, tuân thủ & xu hướng fintech|||Chapter 8 — Fraud, compliance & fintech trends', description: 'Phát hiện gian lận, AML/KYC, BNPL/open banking/embedded finance.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, tài liệu chuẩn ngành, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Thanh toán điện tử là gì, các bên tham gia, lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — Payment ecosystem|||Chương 1 — Hệ sinh thái thanh toán', description: 'Issuer, acquirer, network, PSP, các phương thức thanh toán.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Cards & card networks|||Chương 2 — Thẻ & mạng lưới thẻ', description: 'Mô hình 4 bên, authorization/clearing/settlement.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Payment gateways & processing|||Chương 3 — Cổng thanh toán & xử lý giao dịch', description: 'Gateway vs. processor vs. acquirer, luồng checkout.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — E-wallets & mobile payment|||Chương 4 — Ví điện tử & mobile payment', description: 'QR tĩnh/động, VietQR, NFC & tokenization.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Real-time payment|||Chương 5 — Chuyển khoản thời gian thực', description: 'NAPAS 24/7, ISO 20022, settlement finality.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Cross-border & digital currency/CBDC|||Chương 6 — Xuyên biên giới & tiền số/CBDC', description: 'Correspondent banking, SWIFT, kiều hối, crypto, CBDC.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Payment security|||Chương 7 — An ninh thanh toán', description: 'Mã hoá, tokenization, 3D Secure, PCI-DSS.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Fraud, compliance & fintech trends|||Chương 8 — Gian lận, tuân thủ & xu hướng fintech', description: 'Phát hiện gian lận, AML/KYC, BNPL/open banking/embedded finance.', lessons: [c8, c8q] },
   ],
 };

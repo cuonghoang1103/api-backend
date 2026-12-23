@@ -39,15 +39,15 @@ const taiLieu = doc('imc301c-0-0-tai-lieu', '📚 Course materials & references|
 <h3>🛠️ Tools</h3>
 <ul>
 <li><a href="https://ads.google.com/" target="_blank" rel="noopener">Google Ads</a> &amp; <a href="https://trends.google.com/" target="_blank" rel="noopener">Google Trends</a> — search &amp; trend data</li>
-<li><a href="https://business.facebook.com/" target="_blank" rel="noopener">Meta Business Suite</a> — quản trị nội dung &amp; quảng cáo đa nền tảng</li>
-<li><a href="https://buffer.com/" target="_blank" rel="noopener">Buffer</a> / <a href="https://later.com/" target="_blank" rel="noopener">Later</a> — lịch nội dung đa kênh</li>
+<li><a href="https://business.facebook.com/" target="_blank" rel="noopener">Meta Business Suite</a> — manage content &amp; ads on several platforms</li>
+<li><a href="https://buffer.com/" target="_blank" rel="noopener">Buffer</a> / <a href="https://later.com/" target="_blank" rel="noopener">Later</a> — multi-channel content calendar</li>
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>
 <ol>
-<li><strong>Foundation / exam core</strong> — hành vi tiêu dùng số, chiến lược thông điệp, owned/earned/paid media.</li>
-<li><strong>Practice</strong> — dựng content calendar &amp; storytelling cho một brand giả định.</li>
-<li><strong>Go deeper</strong> — social/influencer, quảng cáo số &amp; programmatic, omnichannel journey.</li>
-<li><strong>Job-ready</strong> — đọc dashboard KPI, mô hình attribution, theo kịp xu hướng AI &amp; cookieless.</li>
+<li><strong>Foundation / exam core</strong> — digital consumer behaviour, message strategy, owned/earned/paid media.</li>
+<li><strong>Practice</strong> — build a content calendar &amp; storytelling for an imaginary brand.</li>
+<li><strong>Go deeper</strong> — social/influencer, digital &amp; programmatic advertising, the omnichannel journey.</li>
+<li><strong>Job-ready</strong> — read a KPI dashboard and attribution models, keep up with AI &amp; cookieless trends.</li>
 </ol></div>`,
     `<span class="eyebrow">IMC301c · Tài liệu</span>
 <h2>Trung tâm tài liệu tham khảo</h2>
@@ -471,15 +471,15 @@ export default {
     requirements: 'Kiến thức Marketing căn bản (nên đã học MKT304 hoặc tương đương). Có tài khoản mạng xã hội để tham khảo ví dụ thực tế là một lợi thế.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'IMC301c khác MKT304 ra sao, lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — IMC số & hành vi tiêu dùng|||Chapter 1 — Digital IMC & consumer behavior', description: 'Đa màn hình, UGC, feed thuật toán, hành trình không tuyến tính, ROPO.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Thông điệp & định vị số|||Chapter 2 — Digital message & positioning', description: 'Message-market fit theo nền tảng, nhất quán tông giọng.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Kênh owned/earned/paid|||Chapter 3 — Owned/earned/paid channels', description: 'Khung POEM, phối trộn kênh số.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Content & kể chuyện|||Chapter 4 — Content & storytelling', description: 'Content pillar, tái sử dụng, SEO, evergreen vs trending.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Social & influencer|||Chapter 5 — Social & influencer', description: 'Tầng influencer, KOL/KOC, social listening.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Quảng cáo số & programmatic|||Chapter 6 — Digital ads & programmatic', description: 'SEM, display, RTB/DSP/SSP, retargeting, CPC/CPM/CPA.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Omnichannel & hành trình khách hàng|||Chapter 7 — Omnichannel & customer journey', description: 'Multichannel vs omnichannel, automation & CRM.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Đo lường & xu hướng|||Chapter 8 — Measurement & trends', description: 'KPI theo funnel, attribution, ROAS, xu hướng.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'IMC301c khác MKT304 ra sao, lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — Digital IMC & consumer behavior|||Chương 1 — IMC số & hành vi tiêu dùng', description: 'Đa màn hình, UGC, feed thuật toán, hành trình không tuyến tính, ROPO.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Digital message & positioning|||Chương 2 — Thông điệp & định vị số', description: 'Message-market fit theo nền tảng, nhất quán tông giọng.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Owned/earned/paid channels|||Chương 3 — Kênh owned/earned/paid', description: 'Khung POEM, phối trộn kênh số.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Content & storytelling|||Chương 4 — Content & kể chuyện', description: 'Content pillar, tái sử dụng, SEO, evergreen vs trending.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Social & influencer|||Chương 5 — Social & influencer', description: 'Tầng influencer, KOL/KOC, social listening.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Digital ads & programmatic|||Chương 6 — Quảng cáo số & programmatic', description: 'SEM, display, RTB/DSP/SSP, retargeting, CPC/CPM/CPA.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Omnichannel & customer journey|||Chương 7 — Omnichannel & hành trình khách hàng', description: 'Multichannel vs omnichannel, automation & CRM.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Measurement & trends|||Chương 8 — Đo lường & xu hướng', description: 'KPI theo funnel, attribution, ROAS, xu hướng.', lessons: [c8, c8q] },
   ],
 };

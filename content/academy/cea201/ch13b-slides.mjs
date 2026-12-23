@@ -72,7 +72,7 @@ export default {
 <tr><td>(d)</td><td>Four-stage pipelined timing</td><td>9 (four NOOPs)</td><td><strong>11</strong></td></tr>
 </table>
 <ul>
-<li><strong>Panel (a), cycle by cycle.</strong> Load rA: I(1) E(2) D(3). Load rB: I(4) E(5) D(6). Add: I(7) E(8). Store: I(9) E(10) D(11). Branch: I(12) E(13). Nothing overlaps — 13 cycles for 5 instructions, about 2,6 cycles each.</li>
+<li><strong>Panel (a), cycle by cycle.</strong> Load rA: I(1) E(2) D(3). Load rB: I(4) E(5) D(6). Add: I(7) E(8). Store: I(9) E(10) D(11). Branch: I(12) E(13). Nothing overlaps — 13 cycles for 5 instructions, about 2.6 cycles each.</li>
 <li><strong>Panel (c) is the target.</strong> Seven instructions finish in eight cycles. That is the famous RISC goal quoted on slide 29: <em>one instruction per machine cycle</em>. Getting there took a reduced instruction set — you cannot pipeline cleanly when instructions differ wildly in length and work.</li>
 <li><strong>Panel (d) is the honest twist most students miss.</strong> Deeper is <em>not</em> automatically fewer cycles: (d) takes <strong>11</strong> cycles, more than (c)'s 8. The reason is on the left edge — a deeper pipeline needs <strong>more NOOPs</strong> after each branch (two instead of one), because the branch outcome is known later. Deeper pipelines win on clock <em>rate</em> (each cycle is shorter), not on cycle count.</li>
 <li><strong>Where the NOOPs come from.</strong> Every one of them is a <em>delay slot</em> — the topic of the next four slides. Panel (b) has one, (c) has two, (d) has four. The slides then show how to fill those slots with useful work instead of wasting them.</li>
@@ -1003,7 +1003,7 @@ end if</pre>
 <table>
 <tr><th>The case for CISC (slide 16)</th><th>The case for RISC (slides 18–19)</th></tr>
 <tr><td>A desire to <strong>simplify compilers</strong> — a complex instruction can match a high-level-language statement directly</td><td>Compilers mostly generate <em>simple</em> instructions anyway; the complex ones sit unused</td></tr>
-<tr><td>A desire to <strong>improve performance</strong> via smaller programs: fewer instruction bytes to fetch, fewer page faults, more instructions fit in cache</td><td>Table 17.6 (slide 17) measured it: RISC I code is only <strong>1,0 vs 0,8–1,2</strong> relative size — the CISC advantage is far smaller than claimed</td></tr>
+<tr><td>A desire to <strong>improve performance</strong> via smaller programs: fewer instruction bytes to fetch, fewer page faults, more instructions fit in cache</td><td>Table 17.6 (slide 17) measured it: RISC I code is only <strong>1.0 vs 0.8–1.2</strong> relative size — the CISC advantage is far smaller than claimed</td></tr>
 <tr><td>Microcode lets one instruction do a lot of work</td><td>A hardwired control unit for simple instructions can run them faster, and interrupts can be taken between elementary operations</td></tr>
 <tr><td>Fewer instructions per program</td><td>More effective optimizing compilers; pipelining applies "much more effectively with a reduced instruction set"</td></tr>
 </table>

@@ -10,7 +10,7 @@
  * Repo lab: legacy-thu-vien nhánh ch5 (+ ch5-tv41, ch5-ncs), legacy-express nhánh ch5 (+ ch5-ncs). Lời giải: lab/loi-giai/ch5/ (git format-patch).
  * KHÔNG dạy lại: phím tắt IntelliJ (ide-va-do-nghe-dev 2.3), SOLID/Strategy (Academy SWD392), TDD (testing 10.1), rebase tương tác (git 3.5).
  */
-import { java, bash, js, out, giai, ml, lk, bai, thuatNgu, Q, MOI_TRUONG_3 } from './_chung.mjs';
+import { java, bash, js, out, giai, ml, lk, bai, thuatNgu, Q, MOI_TRUONG_3, taiLoiGiai } from './_chung.mjs';
 
 const moiTruong = (en) => `<p><em>${en ? 'Outputs run for real on:' : 'Output chạy thật trên:'} ${MOI_TRUONG_3} · PMD 7.7.0 · ESLint 8.57.1 · TypeScript 5.9.3 (Language Service, Node 22).</em></p>`;
 const academy = (mon, slug) => `/academy/courses/${mon}/learn?lessonSlug=${slug}`;
@@ -1424,7 +1424,8 @@ ${giai(en ? 'Show: PMD after the chapter' : 'Xem: PMD sau chương', O56_PMD + `
   ? 'Read it like a reviewer. Gone: everything about long and complex methods. Still there: Data Class on the old models (Chapter 4 said: not every finding needs a refactor) and duplicated literals. <strong>New</strong>: <code>"books"</code> four times in <code>MuonTraService</code> — the refactoring itself introduced a smell; a constant <code>TRANG_SACH</code> fixes it in one more commit. Tools are useful exactly because they also judge your own work.'
   : 'Đọc như người review. Đã hết: mọi thứ về hàm dài và phức tạp. Vẫn còn: Data Class ở các model cũ (Chương 4 đã nói: không phải phát hiện nào cũng cần refactor) và literal lặp. <strong>Mới</strong>: <code>"books"</code> bốn lần trong <code>MuonTraService</code> — chính đợt refactor đã sinh ra một smell; hằng <code>TRANG_SACH</code> chữa nó bằng một commit nữa. Công cụ hữu ích chính vì nó cũng chấm cả bài của bạn.'}</p>`)}
 ${O56_SO}
-${giai(en ? 'Show the reference solution files' : 'Xem tệp lời giải tham chiếu', `<p>${en
+${giai(en ? 'Show the reference solution files' : 'Xem tệp lời giải tham chiếu', `${taiLoiGiai(en)}
+<p>${en
   ? '<code>lab/loi-giai/ch5/</code>: one <code>.patch</code> per commit (<code>git format-patch</code>) — <code>legacy-thu-vien/ch5/</code> (18), <code>legacy-thu-vien/ch5-tv41/</code>, <code>legacy-thu-vien/ch5-ncs/</code>, <code>legacy-express/ch5/</code> (11), <code>legacy-express/ch5-ncs/</code> — plus <code>tools/ts-sua.mjs</code>, <code>tools/tcr.sh</code>, <code>tools/phuc-tap.py</code>. Apply with <code>git am</code>. Compare with your own commits <em>after</em> you finish: different order and names are fine if every commit is green and single-purpose.'
   : '<code>lab/loi-giai/ch5/</code>: mỗi commit một tệp <code>.patch</code> (<code>git format-patch</code>) — <code>legacy-thu-vien/ch5/</code> (18), <code>legacy-thu-vien/ch5-tv41/</code>, <code>legacy-thu-vien/ch5-ncs/</code>, <code>legacy-express/ch5/</code> (11), <code>legacy-express/ch5-ncs/</code> — cộng <code>tools/ts-sua.mjs</code>, <code>tools/tcr.sh</code>, <code>tools/phuc-tap.py</code>. Áp bằng <code>git am</code>. So với commit của bạn <em>sau khi</em> làm xong: thứ tự và tên khác cũng được, miễn commit nào cũng xanh và chỉ làm một việc.'}</p>`)}
 

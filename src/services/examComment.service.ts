@@ -18,9 +18,11 @@
  * lời CuongMini vào đây, đánh dấu isAi=true — xem postAiAnswerComment(),
  * gọi từ examTutor.service.ts sau mỗi lượt AI trả lời thành công.
  */
-import { createHash } from 'node:crypto';
+import { createHash, createHmac } from 'node:crypto';
+import { config } from '../config/env.js';
 import { prisma } from '../config/database.js';
 import { AppError } from '../middleware/errorHandler.js';
+import { khoaBinhLuan } from './exam/khoaBinhLuan.js';
 import { damBaoMfaAdmin, type MfaClaims } from './mfa/adminMfa.js';
 
 const MAX_CONTENT = 3000;
@@ -55,6 +57,15 @@ function authorShape(u: { id: number; username: string; displayName: string | nu
 
 const AUTHOR_SELECT = { id: true, username: true, displayName: true, fullName: true, avatarUrl: true } as const;
 
+/** Đọc bình luận cho MỘT người: đang thi câu này thì chỉ nhận số lượng — xem `exam/khoaBinhLuan.ts`. */
+export async function docBinhLuan(questionId: number, userId: number) {
+  if (await khoaBinhLuan(userId, questionId)) {
+    return { data: [], dangThi: true, soBinhLuan: await prisma.examQuestionComment.count({ where: { questionId } }) };
+  }
+  return { data: await listComments(questionId), dangThi: false };
+}
+
+/** ⚠️ Không xét người đọc. Route phải gọi `docBinhLuan`. */
 export async function listComments(questionId: number) {
   const rows = await prisma.examQuestionComment.findMany({
     where: { questionId, parentId: null },
@@ -68,10 +79,10 @@ export async function listComments(questionId: number) {
     },
   });
   return rows.map((c) => ({
-    id: c.id, content: c.content, isAi: c.isAi, isEdited: c.isEdited, likesCount: c.likesCount,
+    id: c.id, content: boKhoa(c.content), isAi: c.isAi, isEdited: c.isEdited, likesCount: c.likesCount,
     createdAt: c.createdAt, author: authorShape(c.user),
     replies: c.replies.map((r) => ({
-      id: r.id, content: r.content, isAi: r.isAi, isEdited: r.isEdited, likesCount: r.likesCount,
+      id: r.id, content: boKhoa(r.content), isAi: r.isAi, isEdited: r.isEdited, likesCount: r.likesCount,
       createdAt: r.createdAt, author: authorShape(r.user),
     })),
   }));
@@ -147,36 +158,59 @@ const MODE_LABEL: Record<string, string> = {
 };
 
 export function buildAskedLabel(mode: string, question: string | undefined): string {
-  return mode === 'free_qa' ? (question || '').trim() : (MODE_LABEL[mode] || mode);
+  if (mode !== 'free_qa') return MODE_LABEL[mode] || mode;
+  // Một dòng, không ký hiệu Markdown: câu hỏi không được tự vẽ ra một "CuongMini trả lời" thứ hai trong bình luận của bot.
+  return (question || '').replace(/\s+/g, ' ').replace(/[*_`[\]<>#~|\\]/g, '\\$&').trim();
 }
 
 const AI_COMMENT_RE = /^\*\*Hỏi:\*\* ([\s\S]*?)\n\n\*\*CuongMini trả lời:\*\*\n([\s\S]*)$/;
 
 /**
- * "Tiết kiệm" — hỏi CuongMini đúng câu ĐÃ có bình luận CuongMini trả lời rồi
- * cho đúng câu hỏi này (cùng chữ, không phân biệt hoa/thường) thì trả lại
- * NGAY câu trả lời cũ, khỏi gọi AI lần nữa (đặc biệt rẻ với 3 gợi ý dựng sẵn,
- * vì mọi Pro user hỏi cùng 1 câu FIXED cho cùng 1 câu hỏi đề thi).
- *
- * Tìm cả GỐC lẫn REPLY (không lọc parentId) — từ khi các câu trả lời trùng
- * hỏi được gộp thành reply của bản gốc (xem postAiAnswerComment), câu trả
- * lời "còn sống" có thể nằm ở reply, không chỉ ở gốc.
+ * Khoá DÙNG LẠI của một câu trả lời: chỉ người hỏi đúng tình huống này mới được phát lại.
+ *  - nội dung đề + phương án + đáp án + lời giải: sửa đề hay sửa đáp án là câu trả lời cũ hết dùng;
+ *  - `mode`: gõ tay đúng câu chữ của nút "Gợi ý (chưa lộ đáp án)" KHÔNG lấy được, cũng không ghi đè được câu của nút đó;
+ *  - `noi`: 'chua-nop' (đang thi có CuongMini, lượt thi chưa nộp) hay 'luyen' (luyện chương) — prompt hai nơi khác nhau;
+ *  - ngôn ngữ trả lời: hiện luôn là tiếng Việt.
  */
-export async function findCachedAiAnswer(questionId: number, askedText: string): Promise<string | null> {
+export function khoaDungLai(
+  q: { examId: number; prompt: string; options?: unknown; correctIndexes?: unknown; explanation?: unknown; sampleSolution?: unknown; rubric?: unknown },
+  o: { mode: string; question?: string; noi: 'chua-nop' | 'luyen'; lang?: string },
+): string {
+  const cau = o.mode === 'free_qa' ? (o.question || '').normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase() : '';
+  return kyKhoa(JSON.stringify([
+    2, q.examId, q.prompt, q.options ?? null, q.correctIndexes ?? null, q.explanation ?? null, q.sampleSolution ?? null, q.rubric ?? null,
+    o.mode, cau, o.noi, o.lang ?? 'vi',
+  ]));
+}
+
+/** Khoá ký bằng bí mật của máy chủ: đề, đáp án, lời giải ai cũng xem được, nên băm trần là người ngoài tự tính được.
+ *  Production bắt buộc có JWT_SECRET (env.ts); chỉ test chạy không .env mới rơi về chuỗi rỗng. */
+const kyKhoa = (chu: string) => createHmac('sha256', createHmac('sha256', config.jwtSecret ?? '').update('binh-luan-cuongmini').digest()).update(chu).digest('hex').slice(0, 24);
+
+/* Khoá nằm ở dòng cuối bình luận của bot (không có cột riêng, khỏi migration); `boKhoa` gỡ nó trước khi trả ra ngoài. Bình luận đăng trước
+   23/12/2026 không có khoá nên không được phát lại nữa: có thể chúng sinh ra từ một lượt hỏi kèm lịch sử tự chế. */
+const dongKhoa = (khoa: string) => `\n\n[//]: # (cuongmini ${khoa})`;
+const RE_KHOA = /\n\n\[\/\/\]: # \(cuongmini [0-9a-f]{24}\)$/;
+/** Dòng khoá do AI chép ra hoặc người dùng gõ: xoá ở mọi vị trí. */
+const boDongKhoaLa = (s: string) => s.replace(/\[\/\/\][ \t]*:[^\n]*cuongmini[^\n]*/gi, '');
+export const boKhoa = (content: string): string => content.replace(RE_KHOA, '');
+
+/** Soạn nội dung bình luận của bot. Bài dài bị cắt thì không gắn khoá: đọc tạm được, phát lại như câu trả lời đủ thì không. */
+export function noiDungBinhLuan(mode: string, question: string | undefined, answer: string, khoa?: string): string {
+  const day = `**Hỏi:** ${buildAskedLabel(mode, question)}\n\n**CuongMini trả lời:**\n${boDongKhoaLa(answer).trim()}`;
+  return day.length + 64 > MAX_AI_CONTENT ? day.slice(0, MAX_AI_CONTENT) : day + (khoa ? dongKhoa(khoa) : '');
+}
+
+/** "Tiết kiệm" — câu này đã được CuongMini trả lời đúng tình huống này rồi thì trả lại NGAY, khỏi gọi AI. Tìm cả GỐC lẫn REPLY. */
+export async function findCachedAiAnswer(questionId: number, khoa: string): Promise<string | null> {
   const botId = await getBotUserId();
-  if (!botId || !askedText.trim()) return null;
-  const norm = askedText.trim().toLowerCase();
-  const rows = await prisma.examQuestionComment.findMany({
-    where: { questionId, userId: botId },
+  if (!botId) return null;
+  const r = await prisma.examQuestionComment.findFirst({
+    where: { questionId, userId: botId, isAi: true, content: { endsWith: dongKhoa(khoa) } },
     orderBy: { createdAt: 'desc' },
     select: { content: true },
-    take: 30,
   });
-  for (const r of rows) {
-    const m = r.content.match(AI_COMMENT_RE);
-    if (m && m[1].trim().toLowerCase() === norm) return m[2];
-  }
-  return null;
+  return r ? (boKhoa(r.content).match(AI_COMMENT_RE)?.[2] ?? null) : null;
 }
 
 /**
@@ -209,12 +243,12 @@ async function findRootAiCommentId(questionId: number, askedText: string): Promi
  * người dùng đang chờ). Đã có bình luận gốc trả lời ĐÚNG câu hỏi này rồi thì
  * đăng làm REPLY của gốc đó (1 câu hỏi = 1 mục, nhiều cách giải nằm gọn bên
  * trong), chưa có thì mới tạo gốc mới. */
-export async function postAiAnswerComment(questionId: number, mode: string, question: string | undefined, answer: string): Promise<void> {
+export async function postAiAnswerComment(questionId: number, mode: string, question: string | undefined, answer: string, khoa?: string): Promise<void> {
   try {
     const botId = await getBotUserId();
     if (!botId) return; // migration bot user chưa chạy tới — bỏ qua, không lỗi
     const askedText = buildAskedLabel(mode, question);
-    const content = `**Hỏi:** ${askedText}\n\n**CuongMini trả lời:**\n${answer}`.slice(0, MAX_AI_CONTENT);
+    const content = noiDungBinhLuan(mode, question, answer, khoa);
     const parentId = await findRootAiCommentId(questionId, askedText);
     await createCommentInternal(questionId, botId, content, parentId, true);
   } catch { /* đăng bình luận hỏng thì thôi, không ảnh hưởng câu trả lời chính */ }

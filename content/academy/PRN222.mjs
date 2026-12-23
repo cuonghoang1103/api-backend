@@ -150,7 +150,7 @@ catch (HttpRequestException ex)
 }
 </code></pre>
 <p><strong>Why:</strong> <code>GetFromJsonAsync&lt;T&gt;</code> does the GET + JSON deserialize in one call; wrapping it in <code>try/catch (HttpRequestException)</code> handles DNS/connection failures gracefully.</p>
-<div class="callout"><span class="badge">Thử thêm</span> Đổi sang gọi <code>/todos</code> (trả mảng) và in 5 todo đầu bằng LINQ <code>.Take(5)</code>.</div>`,
+<div class="callout"><span class="badge">Try more</span> Change it to call <code>/todos</code> (which returns an array) and print the first 5 todos with LINQ <code>.Take(5)</code>.</div>`,
     `<span class="eyebrow">PRN222 · Chương 1 · Bài tập</span>
 <h2>Bài tập 1 — client HTTP nhỏ</h2>
 <div class="callout"><span class="badge">Đề</span> Viết app console GET <code>https://jsonplaceholder.typicode.com/todos/1</code>, deserialize JSON vào record <code>Todo</code> (<code>userId</code>, <code>id</code>, <code>title</code>, <code>completed</code>), in title, và in thông báo thân thiện nếu mạng lỗi.</div>
@@ -314,7 +314,7 @@ public class HomeController : Controller
 <li><strong>Scoped</strong> — one instance per request (the norm for EF <code>DbContext</code>).</li>
 <li><strong>Singleton</strong> — one instance for the whole app.</li>
 </ul>
-<div class="pitfall"><b>Đừng inject một Scoped vào một Singleton</b> — captured dependency sống sai vòng đời (bug khó thấy). EF DbContext là Scoped; đừng để một Singleton giữ nó.</div>`,
+<div class="pitfall"><b>Do not inject a Scoped service into a Singleton</b> — a captured dependency lives in the wrong lifetime (a bug that is hard to see). The EF DbContext is Scoped; never let a Singleton hold it.</div>`,
     `<span class="eyebrow">PRN222 · Chương 3 · Bài 3.1</span>
 <h2>Dependency Injection (DI)</h2>
 <p class="lead">DI là dạng thực hành của chữ "D" trong SOLID: một class nhận phụ thuộc (qua constructor) thay vì tự tạo. .NET có container DI dựng sẵn mà ASP.NET Core dùng khắp nơi.</p>
@@ -622,7 +622,7 @@ const c6 = doc('prn222-6-1-blazor', '6.1 — Building web apps with Blazor', '6.
 }
 </code></pre>
 <p>Bind an input with <code>@bind</code>; pass data into a child component via <code>[Parameter]</code> properties. Blazor re-renders the component when its state changes — like a C# version of the reactive UI ideas from React.</p>
-<div class="callout"><span class="badge">★ Chọn model</span> <b>Server</b>: tải nhẹ, cần kết nối liên tục (độ trễ ảnh hưởng UX). <b>WASM</b>: chạy offline được, tải app .NET runtime lần đầu nặng hơn. Chọn theo yêu cầu mạng &amp; offline.</div>`,
+<div class="callout"><span class="badge">★ Choosing a model</span> <b>Server</b>: light to load, needs a constant connection (latency affects the UX). <b>WASM</b>: can run offline, but the first load of the .NET runtime is heavier. Choose by network &amp; offline requirements.</div>`,
     `<span class="eyebrow">PRN222 · Chương 6 · Bài 6.1</span>
 <h2>Blazor — C# trên trình duyệt</h2>
 <p class="lead">Blazor cho bạn xây UI web tương tác bằng <strong>C# thay vì JavaScript</strong>. Một <strong>component</strong> (<code>.razor</code>) trộn HTML với C# và phản ứng sự kiện. Hai mô hình host: <strong>Blazor Server</strong> (sự kiện UI qua kết nối SignalR) và <strong>Blazor WebAssembly</strong> (C# chạy trong trình duyệt qua WASM).</p>
@@ -920,15 +920,15 @@ export default {
     requirements: 'Đã học PRN212 (C#/.NET desktop). Cần .NET 8 SDK + Visual Studio 2022 (hoặc VS Code + C# Dev Kit).',
   },
   sections: daSoan([
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Mục tiêu, 5 CLO, cách đánh giá, lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Lập trình mạng|||Chapter 1 — Networking', description: 'HttpClient, TCP client/server.', lessons: [c1, c1e, c1q] },
-    { title: 'Chương 2 — Async & Parallel|||Chapter 2 — Async & Parallel', description: 'async/await, Task, PLINQ, cancellation.', lessons: [c2, c2e, c2q] },
-    { title: 'Chương 3 — Dependency Injection|||Chapter 3 — Dependency Injection', description: 'IServiceCollection, vòng đời, constructor injection.', lessons: [c3, c3e, c3q] },
-    { title: 'Chương 4 — ASP.NET Core MVC|||Chapter 4 — ASP.NET Core MVC', description: 'Routing, controller/action, model binding, CRUD.', lessons: [c4, c4e, c4q] },
-    { title: 'Chương 5 — Razor Pages|||Chapter 5 — Razor Pages', description: 'PageModel, OnGet/OnPost, binding.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Blazor|||Chapter 6 — Blazor', description: 'Component, binding, Server vs WASM.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Real-time (SignalR)|||Chapter 7 — Real-time (SignalR)', description: 'Hub, push server→client, WebSocket.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Worker Service|||Chapter 8 — Worker Service', description: 'BackgroundService, ExecuteAsync, cancellation.', lessons: [c8, c8e, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Mục tiêu, 5 CLO, cách đánh giá, lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — Networking|||Chương 1 — Lập trình mạng', description: 'HttpClient, TCP client/server.', lessons: [c1, c1e, c1q] },
+    { title: 'Chapter 2 — Async & Parallel|||Chương 2 — Async & Parallel', description: 'async/await, Task, PLINQ, cancellation.', lessons: [c2, c2e, c2q] },
+    { title: 'Chapter 3 — Dependency Injection|||Chương 3 — Dependency Injection', description: 'IServiceCollection, vòng đời, constructor injection.', lessons: [c3, c3e, c3q] },
+    { title: 'Chapter 4 — ASP.NET Core MVC|||Chương 4 — ASP.NET Core MVC', description: 'Routing, controller/action, model binding, CRUD.', lessons: [c4, c4e, c4q] },
+    { title: 'Chapter 5 — Razor Pages|||Chương 5 — Razor Pages', description: 'PageModel, OnGet/OnPost, binding.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Blazor|||Chương 6 — Blazor', description: 'Component, binding, Server vs WASM.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Real-time (SignalR)|||Chương 7 — Real-time (SignalR)', description: 'Hub, push server→client, WebSocket.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Worker Service|||Chương 8 — Worker Service', description: 'BackgroundService, ExecuteAsync, cancellation.', lessons: [c8, c8e, c8q] },
   ]),
 };

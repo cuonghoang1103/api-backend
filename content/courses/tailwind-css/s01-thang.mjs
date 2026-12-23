@@ -1949,18 +1949,18 @@ max-w-prose         0</div>
           {
             question: 'A mockup specifies 24px of padding. Which class, and how do you know without a lookup?|||Một bản mẫu ghi padding 24px. Lớp nào, và làm sao bạn biết mà không cần tra?',
             options: [
-              '<code>p-6</code> — every spacing key is the number × 4px, so 24 ÷ 4 = 6|||<code>p-6</code> — mọi khoá khoảng cách là con số × 4px, nên 24 ÷ 4 = 6',
-              '<code>p-24</code> — the class number is the pixel value|||<code>p-24</code> — con số trong lớp chính là giá trị pixel',
-              '<code>p-12</code> — the scale is half the pixel value|||<code>p-12</code> — thang bằng một nửa giá trị pixel',
-              '<code>p-[24px]</code> — 24 is not on the scale so it needs an arbitrary value|||<code>p-[24px]</code> — 24 không có trên thang nên phải dùng giá trị tuỳ ý',
+              '`p-6` — every spacing key is the number × 4px, so 24 ÷ 4 = 6|||`p-6` — mọi khoá khoảng cách là con số × 4px, nên 24 ÷ 4 = 6',
+              '`p-24` — the class number is the pixel value|||`p-24` — con số trong lớp chính là giá trị pixel',
+              '`p-12` — the scale is half the pixel value|||`p-12` — thang bằng một nửa giá trị pixel',
+              '`p-[24px]` — 24 is not on the scale so it needs an arbitrary value|||`p-[24px]` — 24 không có trên thang nên phải dùng giá trị tuỳ ý',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'Tailwind emits <code>.p-4 { padding: 1rem }</code> rather than <code>16px</code>. What does that buy?|||Tailwind phát sinh <code>.p-4 { padding: 1rem }</code> chứ không phải <code>16px</code>. Điều đó mua được gì?',
+            question: 'Tailwind emits `.p-4 { padding: 1rem }` rather than `16px`. What does that buy?|||Tailwind phát sinh `.p-4 { padding: 1rem }` chứ không phải `16px`. Điều đó mua được gì?',
             options: [
-              'A user who raises their browser root font size scales the whole layout proportionally, not just the text — so hardcoding <code>p-[16px]</code> is NOT equivalent|||Người dùng NÂNG cỡ chữ gốc của trình duyệt sẽ phóng to toàn bộ bố cục theo tỉ lệ, không chỉ phần chữ — nên đóng cứng <code>p-[16px]</code> KHÔNG tương đương',
+              'A user who raises their browser root font size scales the whole layout proportionally, not just the text — so hardcoding `p-[16px]` is NOT equivalent|||Người dùng NÂNG cỡ chữ gốc của trình duyệt sẽ phóng to toàn bộ bố cục theo tỉ lệ, không chỉ phần chữ — nên đóng cứng `p-[16px]` KHÔNG tương đương',
               'Smaller CSS output, since rem values compress better|||Đầu ra CSS nhỏ hơn, vì giá trị rem nén tốt hơn',
               'Better browser support on older engines|||Hỗ trợ trình duyệt tốt hơn trên các engine cũ',
               'Nothing functional; it is a stylistic convention|||Không gì về chức năng; đó là một quy ước phong cách',
@@ -1969,10 +1969,10 @@ max-w-prose         0</div>
             points: 1,
           },
           {
-            question: 'This app uses <code>text-[11px]</code> 1417 times. What does the counting rule say to do?|||Ứng dụng này dùng <code>text-[11px]</code> 1417 lần. Luật ĐẾM bảo phải làm gì?',
+            question: 'This app uses `text-[11px]` 1417 times. What does the counting rule say to do?|||Ứng dụng này dùng `text-[11px]` 1417 lần. Luật ĐẾM bảo phải làm gì?',
             options: [
               'Extend the scale — at 10+ uses it IS part of the design system without a name, and leaving it arbitrary means a future change is 1417 find-and-replaces instead of one config line|||Mở rộng thang — ở mức 10+ lượt thì nó ĐÃ LÀ một phần hệ thiết kế mà chưa có tên, và để nó tuỳ ý nghĩa là một thay đổi tương lai tốn 1417 lần tìm-và-thay thay vì một dòng config',
-              'Round all 1417 to <code>text-xs</code> to keep the scale pure|||Làm tròn cả 1417 về <code>text-xs</code> để giữ thang thuần khiết',
+              'Round all 1417 to `text-xs` to keep the scale pure|||Làm tròn cả 1417 về `text-xs` để giữ thang thuần khiết',
               'Leave it — arbitrary values are the intended escape hatch at any count|||Để nguyên — giá trị tuỳ ý là cửa thoát được thiết kế sẵn ở mọi số lượng',
               'Replace them with inline styles so they are not scanned|||Thay chúng bằng inline style để chúng không bị quét',
             ],
@@ -1980,9 +1980,9 @@ max-w-prose         0</div>
             points: 1,
           },
           {
-            question: 'Why does <code>text-slate-400</code> on a white background fail WCAG AA for body text?|||Vì sao <code>text-slate-400</code> trên nền trắng TRƯỢT WCAG AA cho chữ thân bài?',
+            question: 'Why does `text-slate-400` on a white background fail WCAG AA for body text?|||Vì sao `text-slate-400` trên nền trắng TRƯỢT WCAG AA cho chữ thân bài?',
             options: [
-              'Its contrast ratio is 2.56 against the 4.5 requirement — roughly half. <code>slate-500</code> at 4.76 is the first step that passes|||Tỉ lệ tương phản của nó là 2,56 so với yêu cầu 4,5 — khoảng một nửa. <code>slate-500</code> ở mức 4,76 là bậc đầu tiên ĐẠT',
+              'Its contrast ratio is 2.56 against the 4.5 requirement — roughly half. `slate-500` at 4.76 is the first step that passes|||Tỉ lệ tương phản của nó là 2,56 so với yêu cầu 4,5 — khoảng một nửa. `slate-500` ở mức 4,76 là bậc đầu tiên ĐẠT',
               'It fails only on low-quality displays|||Nó chỉ trượt trên màn hình chất lượng thấp',
               'Slate is a cool grey; warm greys pass at step 400|||Slate là xám lạnh; xám ấm đạt ở bậc 400',
               'It passes AA but fails AAA|||Nó đạt AA nhưng trượt AAA',
@@ -1991,7 +1991,7 @@ max-w-prose         0</div>
             points: 1,
           },
           {
-            question: '<code>text-blue-500</code> on white is readable but <code>text-yellow-500</code> on white is not. Both are step 500. Why?|||<code>text-blue-500</code> trên trắng đọc được nhưng <code>text-yellow-500</code> trên trắng thì không. Cả hai đều là bậc 500. Vì sao?',
+            question: '`text-blue-500` on white is readable but `text-yellow-500` on white is not. Both are step 500. Why?|||`text-blue-500` trên trắng đọc được nhưng `text-yellow-500` trên trắng thì không. Cả hai đều là bậc 500. Vì sao?',
             options: [
               'Relative luminance weights the green channel at 0.7152 versus blue at 0.0722, so yellow (high red+green) is far brighter than blue at the same step — never generalise a step number across hues|||Độ chói tương đối gán trọng số 0,7152 cho kênh lục đối lập 0,0722 cho lam, nên vàng (đỏ+lục cao) SÁNG hơn lam rất nhiều ở cùng bậc — đừng bao giờ tổng quát một con số bậc qua các sắc',
               'Yellow is not a real Tailwind color family|||Vàng không phải một họ màu Tailwind thật',
@@ -2002,34 +2002,34 @@ max-w-prose         0</div>
             points: 1,
           },
           {
-            question: 'An icon with <code>h-4 w-4</code> inside a flex row squashes into an oval at narrow widths. Why does the set width not prevent it?|||Một biểu tượng có <code>h-4 w-4</code> bên trong một hàng flex bị bẹp thành hình bầu dục ở bề ngang hẹp. Vì sao chiều rộng đã đặt không ngăn được?',
+            question: 'An icon with `h-4 w-4` inside a flex row squashes into an oval at narrow widths. Why does the set width not prevent it?|||Một biểu tượng có `h-4 w-4` bên trong một hàng flex bị bẹp thành hình bầu dục ở bề ngang hẹp. Vì sao chiều rộng đã đặt không ngăn được?',
             options: [
-              'flex-shrink defaults to 1, so width is a STARTING size the browser may compress below — <code>shrink-0</code> (2,188 uses here) is what makes it a floor|||flex-shrink mặc định bằng 1, nên chiều rộng là kích thước KHỞI ĐIỂM mà trình duyệt được phép nén xuống dưới — <code>shrink-0</code> (2.188 lượt ở đây) mới là thứ biến nó thành cái sàn',
+              'flex-shrink defaults to 1, so width is a STARTING size the browser may compress below — `shrink-0` (2,188 uses here) is what makes it a floor|||flex-shrink mặc định bằng 1, nên chiều rộng là kích thước KHỞI ĐIỂM mà trình duyệt được phép nén xuống dưới — `shrink-0` (2.188 lượt ở đây) mới là thứ biến nó thành cái sàn',
               'The icon SVG has no intrinsic aspect ratio|||SVG của biểu tượng không có tỉ lệ khung hình nội tại',
-              '<code>h-4 w-4</code> sets max dimensions, not fixed ones|||<code>h-4 w-4</code> đặt kích thước TỐI ĐA, không phải cố định',
-              '<code>items-center</code> is missing from the parent|||Thẻ cha thiếu <code>items-center</code>',
+              '`h-4 w-4` sets max dimensions, not fixed ones|||`h-4 w-4` đặt kích thước TỐI ĐA, không phải cố định',
+              '`items-center` is missing from the parent|||Thẻ cha thiếu `items-center`',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'A <code>w-screen</code> element inside a 400px sidebar appears cut off rather than too wide. Why?|||Một thẻ <code>w-screen</code> bên trong thanh bên 400px trông như bị CẮT CỤT chứ không phải quá rộng. Vì sao?',
+            question: 'A `w-screen` element inside a 400px sidebar appears cut off rather than too wide. Why?|||Một thẻ `w-screen` bên trong thanh bên 400px trông như bị CẮT CỤT chứ không phải quá rộng. Vì sao?',
             options: [
-              '<code>w-screen</code> resolves against the WINDOW (e.g. 1440px), not the parent, so it overflows — and an <code>overflow-hidden</code> ancestor clips the excess, hiding the real symptom|||<code>w-screen</code> phân giải theo CỬA SỔ (ví dụ 1440px), không theo thẻ cha, nên nó TRÀN — và một tổ tiên có <code>overflow-hidden</code> cắt phần dôi ra, giấu đi triệu chứng thật',
-              '<code>w-screen</code> is capped at the parent width by default|||<code>w-screen</code> mặc định bị chặn ở chiều rộng thẻ cha',
-              'The sidebar needs <code>flex-wrap</code> to accommodate it|||Thanh bên cần <code>flex-wrap</code> để chứa nó',
-              '<code>w-screen</code> is deprecated in favour of <code>w-dvw</code>|||<code>w-screen</code> đã bị bỏ, thay bằng <code>w-dvw</code>',
+              '`w-screen` resolves against the WINDOW (e.g. 1440px), not the parent, so it overflows — and an `overflow-hidden` ancestor clips the excess, hiding the real symptom|||`w-screen` phân giải theo CỬA SỔ (ví dụ 1440px), không theo thẻ cha, nên nó TRÀN — và một tổ tiên có `overflow-hidden` cắt phần dôi ra, giấu đi triệu chứng thật',
+              '`w-screen` is capped at the parent width by default|||`w-screen` mặc định bị chặn ở chiều rộng thẻ cha',
+              'The sidebar needs `flex-wrap` to accommodate it|||Thanh bên cần `flex-wrap` để chứa nó',
+              '`w-screen` is deprecated in favour of `w-dvw`|||`w-screen` đã bị bỏ, thay bằng `w-dvw`',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'A developer writes <code>md:hidden</code> expecting to hide an element on tablets only. What actually happens?|||Một lập trình viên viết <code>md:hidden</code> trông đợi ẩn một thẻ CHỈ trên máy tính bảng. Chuyện gì THẬT SỰ xảy ra?',
+            question: 'A developer writes `md:hidden` expecting to hide an element on tablets only. What actually happens?|||Một lập trình viên viết `md:hidden` trông đợi ẩn một thẻ CHỈ trên máy tính bảng. Chuyện gì THẬT SỰ xảy ra?',
             options: [
               'It hides at 768px AND EVERYTHING ABOVE, including desktop — Tailwind breakpoints are min-width, so each one overrides upward from the base class|||Nó ẩn ở 768px VÀ MỌI THỨ TRÊN ĐÓ, gồm cả desktop — điểm ngắt Tailwind là min-width, nên mỗi cái đè lên theo chiều TĂNG từ lớp nền',
               'It hides only between 768px and 1024px|||Nó chỉ ẩn trong khoảng 768px tới 1024px',
               'It hides at 768px and below|||Nó ẩn ở 768px trở xuống',
-              'It has no effect without a matching <code>lg:</code> class|||Nó không có tác dụng nếu không có lớp <code>lg:</code> đi kèm',
+              'It has no effect without a matching `lg:` class|||Nó không có tác dụng nếu không có lớp `lg:` đi kèm',
             ],
             correctIndex: 0,
             points: 1,

@@ -23,6 +23,7 @@ import { Sparkles, Loader2, Send, User, Languages, RefreshCw, Crown, Trash2 } fr
 import { useAuthStore } from '@/store/authStore';
 import { usePro } from '@/hooks/usePro';
 import ChatMarkdown from '@/components/chat/ChatMarkdown';
+import DangSoanCau from '@/components/academy/giaSu/DangSoanCau';
 import type { useGiaSuBai } from '@/components/academy/useGiaSuBai';
 
 /** Một bản `useGiaSuBai` dùng CHUNG cho cả phòng — xem ghi chú ở `PhongVideoClient`. */
@@ -92,7 +93,7 @@ export default function HoiAiVideo({ giaSu, giay, onTua, coPhuDe = true, tiengVi
   const { isPro } = usePro();
 
   const {
-    turns, question, setQuestion, asking,
+    turns, question, setQuestion, asking, huyHoi,
     hoi, hoiTiengAnh, hoiLaiMoi, xoaHoiThoai,
   } = giaSu;
 
@@ -197,7 +198,7 @@ export default function HoiAiVideo({ giaSu, giay, onTua, coPhuDe = true, tiengVi
                   {t.role === 'user'
                     ? <span className="whitespace-pre-wrap">{t.content}</span>
                     : (t.streaming && !t.content)
-                      ? <span className="inline-flex items-center gap-2 opacity-70"><Loader2 size={13} className="animate-spin" /> Đang soạn…</span>
+                      ? <DangSoanCau cho={t.cho} onHuy={huyHoi} />
                       : (
                         <>
                           {/* Chèn liên kết vào mốc thời gian TRƯỚC khi dựng markdown. */}

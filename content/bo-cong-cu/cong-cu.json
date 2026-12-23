@@ -1413,9 +1413,9 @@
         "linux": "https://www.postgresql.org/download/linux/"
       },
       "lenhCai": {
-        "windows": "docker run -d --name pg-hoc -e POSTGRES_PASSWORD=hoc123 -p 5432:5432 -v pg-hoc:/var/lib/postgresql/data postgres:17",
-        "macos": "docker run -d --name pg-hoc -e POSTGRES_PASSWORD=hoc123 -p 5432:5432 -v pg-hoc:/var/lib/postgresql/data postgres:17",
-        "linux": "docker run -d --name pg-hoc -e POSTGRES_PASSWORD=hoc123 -p 5432:5432 -v pg-hoc:/var/lib/postgresql/data postgres:17"
+        "windows": "docker run -d --name pg-hoc -e POSTGRES_PASSWORD=hoc123 -p 127.0.0.1:5432:5432 -v pg-hoc:/var/lib/postgresql/data postgres:17",
+        "macos": "docker run -d --name pg-hoc -e POSTGRES_PASSWORD=hoc123 -p 127.0.0.1:5432:5432 -v pg-hoc:/var/lib/postgresql/data postgres:17",
+        "linux": "docker run -d --name pg-hoc -e POSTGRES_PASSWORD=hoc123 -p 127.0.0.1:5432:5432 -v pg-hoc:/var/lib/postgresql/data postgres:17"
       },
       "phienBan": "19",
       "ngayKiem": "2026-12-23",
@@ -1427,8 +1427,8 @@
       "lenhKiem": "docker exec pg-hoc psql -U postgres -c \"select version()\"",
       "loi": [
         {
-          "vi": "\"port is already allocated\": máy đã có một PostgreSQL khác giữ cổng 5432. Đổi thành -p 5433:5432.",
-          "en": "\"port is already allocated\": another PostgreSQL holds port 5432. Use -p 5433:5432 instead."
+          "vi": "\"port is already allocated\": máy đã có một PostgreSQL khác giữ cổng 5432. Đổi thành -p 127.0.0.1:5433:5432.",
+          "en": "\"port is already allocated\": another PostgreSQL holds port 5432. Use -p 127.0.0.1:5433:5432 instead."
         }
       ],
       "hocKy": {
@@ -1554,8 +1554,8 @@
         "bai": "dbi202-cai-dat"
       },
       "lenhCai": {
-        "macos": "docker run -d --name sql-hoc --platform linux/amd64 -e \"ACCEPT_EULA=Y\" -e \"MSSQL_SA_PASSWORD=Hoc123456\" -p 1433:1433 mcr.microsoft.com/mssql/server:2022-latest",
-        "linux": "docker run -d --name sql-hoc --platform linux/amd64 -e \"ACCEPT_EULA=Y\" -e \"MSSQL_SA_PASSWORD=Hoc123456\" -p 1433:1433 mcr.microsoft.com/mssql/server:2022-latest"
+        "macos": "docker run -d --name sql-hoc --platform linux/amd64 -e \"ACCEPT_EULA=Y\" -e \"MSSQL_SA_PASSWORD=Hoc123456\" -p 127.0.0.1:1433:1433 -v sql-hoc:/var/opt/mssql mcr.microsoft.com/mssql/server:2022-latest",
+        "linux": "docker run -d --name sql-hoc --platform linux/amd64 -e \"ACCEPT_EULA=Y\" -e \"MSSQL_SA_PASSWORD=Hoc123456\" -p 127.0.0.1:1433:1433 -v sql-hoc:/var/opt/mssql mcr.microsoft.com/mssql/server:2022-latest"
       },
       "lenhKiemO": {
         "macos": "docker exec sql-hoc /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P Hoc123456 -C -Q \"SELECT @@VERSION\"",
@@ -1563,8 +1563,8 @@
       },
       "luuYO": {
         "macos": {
-          "vi": "Microsoft không làm bộ cài cho macOS nên chạy bằng Docker, cần 2 GB RAM trống. Mac chip Intel chạy thẳng. Mac chip Apple (M1 trở lên): mở Docker Desktop, Settings, General, bật mục Use Rosetta trước. Cách này đủ để học nhưng Microsoft không hỗ trợ; trước ngày thi hãy luyện trên máy Windows của trường.",
-          "en": "Microsoft has no macOS installer, so it runs in Docker and needs 2 GB of free RAM. Intel Macs run it directly. On Apple chips (M1 and later), open Docker Desktop, Settings, General and turn on Use Rosetta first. This is enough for learning but Microsoft does not support it; practise on a school Windows machine before the exam."
+          "vi": "Microsoft không làm bộ cài cho macOS nên chạy bằng Docker, cần 2 GB RAM trống. Mac chip Intel chạy thẳng. Mac chip Apple (M1 trở lên): cài Rosetta bằng lệnh softwareupdate --install-rosetta, rồi mở Docker Desktop, Settings, General, mục Virtual Machine Manager chọn Apple Virtualization framework và tick Use Rosetta (mặc định tắt). Các bước chi tiết ở bài 0.2 khoá Cơ sở dữ liệu. Cách này đủ để học nhưng Microsoft không hỗ trợ; trước ngày thi hãy luyện trên máy Windows của trường.",
+          "en": "Microsoft has no macOS installer, so it runs in Docker and needs 2 GB of free RAM. Intel Macs run it directly. On Apple chips (M1 and later), install Rosetta with softwareupdate --install-rosetta, then open Docker Desktop, Settings, General, set Virtual Machine Manager to Apple Virtualization framework and tick Use Rosetta (off by default). Lesson 0.2 of the database course has every step. This is enough for learning but Microsoft does not support it; practise on a school Windows machine before the exam."
         },
         "linux": {
           "vi": "Chạy bằng Docker, cần máy Intel hoặc AMD và 2 GB RAM trống.",
@@ -1669,9 +1669,9 @@
         "chung": "https://dev.mysql.com/downloads/mysql/"
       },
       "lenhCai": {
-        "windows": "docker run -d --name mysql-hoc -e MYSQL_ROOT_PASSWORD=hoc123 -p 3306:3306 mysql:8.4",
-        "macos": "docker run -d --name mysql-hoc -e MYSQL_ROOT_PASSWORD=hoc123 -p 3306:3306 mysql:8.4",
-        "linux": "docker run -d --name mysql-hoc -e MYSQL_ROOT_PASSWORD=hoc123 -p 3306:3306 mysql:8.4"
+        "windows": "docker run -d --name mysql-hoc -e MYSQL_ROOT_PASSWORD=hoc123 -p 127.0.0.1:3306:3306 mysql:8.4",
+        "macos": "docker run -d --name mysql-hoc -e MYSQL_ROOT_PASSWORD=hoc123 -p 127.0.0.1:3306:3306 mysql:8.4",
+        "linux": "docker run -d --name mysql-hoc -e MYSQL_ROOT_PASSWORD=hoc123 -p 127.0.0.1:3306:3306 mysql:8.4"
       },
       "phienBan": "8.4 LTS",
       "ngayKiem": "2026-12-23",
@@ -1695,9 +1695,9 @@
         "chung": "https://www.mongodb.com/try/download/community"
       },
       "lenhCai": {
-        "windows": "docker run -d --name mongo-hoc -p 27017:27017 -v mongo-hoc:/data/db mongo:8.0",
-        "macos": "docker run -d --name mongo-hoc -p 27017:27017 -v mongo-hoc:/data/db mongo:8.0",
-        "linux": "docker run -d --name mongo-hoc -p 27017:27017 -v mongo-hoc:/data/db mongo:8.0"
+        "windows": "docker run -d --name mongo-hoc -p 127.0.0.1:27017:27017 -v mongo-hoc:/data/db mongo:8.0",
+        "macos": "docker run -d --name mongo-hoc -p 127.0.0.1:27017:27017 -v mongo-hoc:/data/db mongo:8.0",
+        "linux": "docker run -d --name mongo-hoc -p 127.0.0.1:27017:27017 -v mongo-hoc:/data/db mongo:8.0"
       },
       "phienBan": "9.0",
       "ngayKiem": "2026-12-23",
@@ -1838,9 +1838,9 @@
         "chung": "https://redis.io/docs/latest/operate/oss_and_stack/install/"
       },
       "lenhCai": {
-        "windows": "docker run -d --name redis-hoc -p 6379:6379 redis:7.4-alpine",
-        "macos": "docker run -d --name redis-hoc -p 6379:6379 redis:7.4-alpine",
-        "linux": "docker run -d --name redis-hoc -p 6379:6379 redis:7.4-alpine"
+        "windows": "docker run -d --name redis-hoc -p 127.0.0.1:6379:6379 redis:7.4-alpine",
+        "macos": "docker run -d --name redis-hoc -p 127.0.0.1:6379:6379 redis:7.4-alpine",
+        "linux": "docker run -d --name redis-hoc -p 127.0.0.1:6379:6379 redis:7.4-alpine"
       },
       "phienBan": "8",
       "ngayKiem": "2026-12-23",
@@ -1910,9 +1910,9 @@
         "chung": "https://kafka.apache.org/community/downloads/"
       },
       "lenhCai": {
-        "windows": "docker run -d --name kafka-hoc -p 9092:9092 apache/kafka:4.4.0",
-        "macos": "docker run -d --name kafka-hoc -p 9092:9092 apache/kafka:4.4.0",
-        "linux": "docker run -d --name kafka-hoc -p 9092:9092 apache/kafka:4.4.0"
+        "windows": "docker run -d --name kafka-hoc -p 127.0.0.1:9092:9092 apache/kafka:4.4.0",
+        "macos": "docker run -d --name kafka-hoc -p 127.0.0.1:9092:9092 apache/kafka:4.4.0",
+        "linux": "docker run -d --name kafka-hoc -p 127.0.0.1:9092:9092 apache/kafka:4.4.0"
       },
       "phienBan": "4.4",
       "ngayKiem": "2026-12-23",

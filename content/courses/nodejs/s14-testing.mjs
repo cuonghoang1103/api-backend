@@ -35,8 +35,8 @@ export default {
 <div class="out">unit  (repo giả)          0.5ms / 100 = 0.005ms mỗi test
 integration (app + DB)    548.5ms / 100 = 5.5ms mỗi test  (1216× unit)
 e2e (server thật + HTTP)  331.0ms / 100 = 3.3ms mỗi test  (734× unit)</div>
-<p>Pushed to a hundred thousand iterations, the pure business-logic call settles at <strong>0,0006ms — 1.613.019 calls per second</strong>. The same logic exercised through HTTP and a real PostgreSQL table costs <strong>5,5ms</strong>. That is roughly <strong>9.000×</strong>.</p>
-<p>Read that as a budget, not as a verdict. A ten-second test suite can hold either 16 million unit assertions or 1.800 integration ones. Both suites take ten seconds; they do not catch the same bugs.</p>
+<p>Pushed to a hundred thousand iterations, the pure business-logic call settles at <strong>0.0006ms — 1,613,019 calls per second</strong>. The same logic exercised through HTTP and a real PostgreSQL table costs <strong>5.5ms</strong>. That is roughly <strong>9,000×</strong>.</p>
+<p>Read that as a budget, not as a verdict. A ten-second test suite can hold either 16 million unit assertions or 1,800 integration ones. Both suites take ten seconds; they do not catch the same bugs.</p>
 
 <div class="lz-map">
   <div class="lz-node"><span class="lz-t">Unit</span><span class="lz-d">0.0006ms · tests one function with every dependency faked. Catches logic errors, boundary errors, arithmetic errors</span></div>
@@ -45,7 +45,7 @@ e2e (server thật + HTTP)  331.0ms / 100 = 3.3ms mỗi test  (734× unit)</div>
 </div>
 
 <div class="callout">
-<p><strong>The surprise in that table.</strong> The e2e number (3,3ms) is <em>lower</em> than the integration number (5,5ms), which contradicts every pyramid diagram ever drawn. The reason is a tool detail, not a law of nature: <code>supertest</code> boots an ephemeral HTTP server for <em>every single request</em> and tears it down afterwards, while the e2e loop called <code>server.listen()</code> once and reused it. Lesson 14.3 comes back to this. The lesson for now: measure your own suite instead of trusting the diagram.</p>
+<p><strong>The surprise in that table.</strong> The e2e number (3.3ms) is <em>lower</em> than the integration number (5.5ms), which contradicts every pyramid diagram ever drawn. The reason is a tool detail, not a law of nature: <code>supertest</code> boots an ephemeral HTTP server for <em>every single request</em> and tears it down afterwards, while the e2e loop called <code>server.listen()</code> once and reused it. Lesson 14.3 comes back to this. The lesson for now: measure your own suite instead of trusting the diagram.</p>
 </div>
 
 <h3>Choosing a runner — with numbers instead of opinions</h3>
@@ -58,7 +58,7 @@ jest 30.4.2           0,86s*     2,08s        322          43MB
 * jest đo trên 12 test (bộ tương đương), không có mốc 6 test riêng</div>
 <p>Two things fall out of that table, and neither matches the marketing.</p>
 <p><strong>One.</strong> "vitest is much faster than jest" is not true for plain unit tests — at 1000 tests jest was <em>slightly ahead</em>. Vitest's speed advantage is real in a Vite front-end project, where it reuses the same transform pipeline your app already uses. On a plain Node backend there is no such pipeline to reuse.</p>
-<p><strong>Two.</strong> The built-in runner beat both at every size, and it beat them by the widest margin on the small suite — 0,10s versus 0,76s — which is exactly the case you run hundreds of times a day while writing code.</p>
+<p><strong>Two.</strong> The built-in runner beat both at every size, and it beat them by the widest margin on the small suite — 0.10s versus 0.76s — which is exactly the case you run hundreds of times a day while writing code.</p>
 <div class="callout"><p><strong>Re-measured for the video (08/11/2026 — Node 22.23.3, vitest 5.1.0, jest 30.5.2).</strong> Same rule, median of five rounds of 100: unit 0.001 ms, integration 2.398 ms, end-to-end 2.110 ms per test — end-to-end still cheaper than integration; the pure slugify call 0.0004 ms (2,355,643 calls per second). Runners, best of three, 6 / 1000 tests: node:test 0.09 s / 0.58 s, vitest 0.49 s / 1.36 s, jest 0.44 s / 0.96 s — this time jest was ahead of vitest at <em>both</em> sizes. A fresh install added 35 packages / 38 MB (vitest) and 278 packages / 50 MB (jest). Different machine, different versions, the same conclusions — which is exactly why you measure your own.</p></div>
 
 <h3>What the built-in runner looks like</h3>
@@ -341,7 +341,7 @@ export async function create(actor, input) {
   const existing = await db.query('SELECT …');
   …
 }</code></pre>
-<p>Nothing about that is wrong at runtime, and everything about it is wrong for testing: to call <code>create()</code> at all you need a running PostgreSQL. Every test becomes an integration test, at 5,5ms instead of 0,0006ms, and you cannot easily simulate "the database threw".</p>
+<p>Nothing about that is wrong at runtime, and everything about it is wrong for testing: to call <code>create()</code> at all you need a running PostgreSQL. Every test becomes an integration test, at 5.5ms instead of 0.0006ms, and you cannot easily simulate "the database threw".</p>
 <p>The fix is one line of structure — pass the dependency in instead of importing it:</p>
 <pre><code class="language-javascript">export function createNotesService(repo) {
   return {
@@ -417,7 +417,7 @@ it('rejects a duplicate slug with 409', async () =&gt; {
 $ npx vitest run tests/time-real.test.mjs   (1 test, chờ THẬT 1,5 giây)
       Tests  1 passed (1)
    Duration  1.75s (tests 1.61s)</div>
-<p>Twenty simulated minutes across two tests: <strong>4ms</strong>. A single real 1,5-second wait: <strong>1610ms</strong>, four hundred times more, for one third of the coverage. And the fake-timer test can assert the <em>boundary</em> — millisecond 899.999 versus 900.000 — which no real-time test can do reliably.</p>
+<p>Twenty simulated minutes across two tests: <strong>4ms</strong>. A single real 1.5-second wait: <strong>1610ms</strong>, four hundred times more, for one third of the coverage. And the fake-timer test can assert the <em>boundary</em> — millisecond 899,999 versus 900,000 — which no real-time test can do reliably.</p>
 <p>The enabling detail is in the application code, not the test: <code>isExpired(session, now = Date.now())</code> takes the clock as a defaulted parameter. Even without fake timers, that signature alone makes the boundary testable.</p>
 
 <h3>Four tests that pass while checking nothing</h3>
@@ -808,12 +808,12 @@ it('409 on a duplicate slug', async () =&gt; {
 </div>
 
 <h3>The cost detail from lesson 14.1, explained</h3>
-<p>The pyramid measurement showed supertest at 5,5ms per request and a long-lived server at 3,3ms. Supertest is not slow — it is doing more work:</p>
+<p>The pyramid measurement showed supertest at 5.5ms per request and a long-lived server at 3.3ms. Supertest is not slow — it is doing more work:</p>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-t">supertest</span><span class="lz-d">every time <code>request(app)</code>: create the server → <code>listen(0)</code> → send → close the server. Perfectly safe with no leaked ports, at the price of a full server lifecycle per request</span></div>
-  <div class="lz-step"><span class="lz-t">a long-lived server</span><span class="lz-d">once <code>listen()</code> trong <code>beforeAll</code>, closed in <code>afterAll</code>; every request reuses it. Faster, but closing it is your responsibility</span></div>
+  <div class="lz-step"><span class="lz-t">a long-lived server</span><span class="lz-d">once <code>listen()</code> in <code>beforeAll</code>, closed in <code>afterAll</code>; every request reuses it. Faster, but closing it is your responsibility</span></div>
 </div>
-<p>At six tests per file the difference is two milliseconds and not worth a line of code. At six hundred it is 1,3 seconds per file. Measure before optimising; the shape of your suite decides which side of that line you are on.</p>
+<p>At six tests per file the difference is two milliseconds and not worth a line of code. At six hundred it is 1.3 seconds per file. Measure before optimising; the shape of your suite decides which side of that line you are on.</p>
 <div class="callout"><p><strong>Re-measured for the video (08/11/2026).</strong> Six HTTP tests against PostgreSQL 17: 147 ms inside the file, 525 ms for the whole command. supertest 2.398 ms versus a long-lived server 2.110 ms per request — a gap of 0.29 ms, so six hundred requests cost about 0.17 s per file on that machine, not 1.3 s. The gap is a property of the machine; measure yours before you optimise.</p></div>
 
 <div class="callout ok">
@@ -1066,7 +1066,7 @@ afterAll(async () =&gt; { await pool.query(\`DROP SCHEMA \${SCHEMA} CASCADE\`); 
 song song, dùng chung bảng          0/10       0,89s            260ms
 tuần tự (--no-file-parallelism)    10/10       1,37s            731ms
 song song, mỗi file một schema     10/10       0,89s            258ms</div>
-<p>Turning off parallelism fixes correctness and costs <strong>2,8×</strong> the test time. Isolating by schema fixes correctness and costs <strong>nothing</strong> — 258ms against 260ms. On a four-file demo that is a second; on a real suite it is the difference between a CI step you wait for and one you do not.</p>
+<p>Turning off parallelism fixes correctness and costs <strong>2.8×</strong> the test time. Isolating by schema fixes correctness and costs <strong>nothing</strong> — 258ms against 260ms. On a four-file demo that is a second; on a real suite it is the difference between a CI step you wait for and one you do not.</p>
 
 <div class="callout">
 <p><strong>Why the sequential number is worse than it looks.</strong> Four files ran in 731ms sequentially versus 260ms in parallel on a 10-core machine. The gap widens with every file you add, because the parallel run is bounded by the slowest single file while the sequential run is bounded by their sum. Reaching for <code>--no-file-parallelism</code> is the standard reflex when a suite goes flaky; it works, and it quietly converts your test time from O(max) to O(sum) forever.</p>
@@ -1079,12 +1079,12 @@ pg_isready báo OK lần đầu    954 ms
 psql kết nối THẬT được      1149 ms
 lỗi trong khoảng giữa: psql: error: connection to server on socket
   "/var/run/postgresql/.s.PGSQL.5432" failed: No such file or directory</div>
-<p><strong>1149ms</strong> is the honest price of a guaranteed-clean database per run — cheap against a five-minute CI job, expensive against the 0,10s inner loop you run while typing.</p>
+<p><strong>1149ms</strong> is the honest price of a guaranteed-clean database per run — cheap against a five-minute CI job, expensive against the 0.10s inner loop you run while typing.</p>
 <div class="callout"><p><strong>Re-measured for the video (08/11/2026, postgres:17).</strong> <code>docker run</code> returned after 443 ms, <code>pg_isready</code> first said OK at 2,015 ms, a real <code>SELECT 1</code> from Node worked at 2,345 ms (psql inside the container at 2,402 ms). Seen <em>after</em> pg_isready said OK: "Connection terminated unexpectedly", "database \"notes\" does not exist", "the database system is shutting down", "No such file or directory", "the database system is starting up".</p></div>
 <div class="pitfall">
 <p><strong>Pitfall — <code>pg_isready</code> lies during initialisation.</strong> It reported ready at 954ms; a real connection only succeeded at 1149ms, and in between the socket did not exist. The Postgres entrypoint starts a temporary server to run the init scripts, then shuts it down and starts the real one, and <code>pg_isready</code> happily answers during that window. Wait for a <strong>real query</strong> to succeed — <code>SELECT 1</code> in a retry loop — not for a health probe. This 195ms window is the source of an entire genre of "works locally, fails in CI" reports.</p>
 </div>
-<p>Which to use: a long-lived local Postgres (the <code>:5433</code> container this course has used since chapter 7) for the loop you run while writing code, and a throwaway container in CI where a clean start matters more than 1,1 seconds. Same connection string, different value of <code>DATABASE_URL</code>.</p>
+<p>Which to use: a long-lived local Postgres (the <code>:5433</code> container this course has used since chapter 7) for the loop you run while writing code, and a throwaway container in CI where a clean start matters more than 1.1 seconds. Same connection string, different value of <code>DATABASE_URL</code>.</p>
 
 <h3>The trap this lesson walked into</h3>
 <p>Halfway through writing it, the integration suite from lesson 14.3 went red — with no change to either the tests or the application:</p>
@@ -1376,7 +1376,7 @@ $ (lần 2)
  ✓ slugify &gt; caps the length at 60</div>
 <p>A test that only passes in one order is a test that depends on another test's leftovers. Shuffle makes that visible in one run instead of on a random Tuesday.</p>
 <div class="pitfall">
-<p><strong>Pitfall — <code>retry: 3</code> in the config is not a fix.</strong> It converts a test that fails 30% of the time into one that fails 2,7% of the time, and it hides the underlying shared state until that state causes a production incident instead. Retries have exactly one legitimate use: a test that genuinely depends on an external system you do not control. Everything else gets isolated, not retried.</p>
+<p><strong>Pitfall — <code>retry: 3</code> in the config is not a fix.</strong> It converts a test that fails 30% of the time into one that fails 2.7% of the time, and it hides the underlying shared state until that state causes a production incident instead. Retries have exactly one legitimate use: a test that genuinely depends on an external system you do not control. Everything else gets isolated, not retried.</p>
 </div>
 
 <h3>Running it somewhere that is not your laptop</h3>
@@ -1417,7 +1417,7 @@ gh run view 41688419844 --json jobs   (the newest run)
 CT Work DB tests (Postgres): success · 615 s   (test step 451 s)
 Frontend Type Check: failure · 340 s   (TypeScript type-check 208 s)
 Backend Type Check: failure · 169 s    (TypeScript type-check 109 s · unit tests skipped)</div>
-<p>When this lesson was first written the whole run took 1m30s–2m08s with a 1,3-second test step. Today the workflow has three jobs and every one of the last eight runs took 8m24s–11m51s — and failed, at the TypeScript type-check of the frontend and backend, not at a test. The longest pole is the database job (451 s). A clean <code>node:22-alpine</code> container shows the same shape at small scale: <code>npm ci</code> 21.142 ms, the 20 tests of this chapter 842 ms. Nearly all of it is <code>npm ci</code> and TypeScript. That ratio is normal, and it is the reason "our tests are too slow for CI" is almost never true at this size — install and type-check dominate long before the tests do.</p>
+<p>When this lesson was first written the whole run took 1m30s–2m08s with a 1.3-second test step. Today the workflow has three jobs and every one of the last eight runs took 8m24s–11m51s — and failed, at the TypeScript type-check of the frontend and backend, not at a test. The longest pole is the database job (451 s). A clean <code>node:22-alpine</code> container shows the same shape at small scale: <code>npm ci</code> 21,142 ms, the 20 tests of this chapter 842 ms. Nearly all of it is <code>npm ci</code> and TypeScript. That ratio is normal, and it is the reason "our tests are too slow for CI" is almost never true at this size — install and type-check dominate long before the tests do.</p>
 
 <h3>Four design decisions visible in that file</h3>
 <div class="kv-grid">
@@ -1677,113 +1677,123 @@ Backend Type Check: failure · 169 s    (TypeScript type-check 109 s · unit tes
         timeLimitSeconds: 720,
         questions: [
           {
-            question: 'Running the same 1000 unit tests took 0,71s under node:test (0 extra packages), 2,20s under vitest (75 packages, 34MB) and 2,08s under jest (322 packages, 43MB). What follows from this?|||Chạy cùng một bộ 1000 test đơn vị mất 0,71s với node:test (0 gói cài thêm), 2,20s với vitest (75 gói, 34MB) và 2,08s với jest (322 gói, 43MB). Từ đó rút ra điều gì?',
+            question: 'Running the same 1000 unit tests took 0.71s under node:test (0 extra packages), 2.20s under vitest (75 packages, 34MB) and 2.08s under jest (322 packages, 43MB). What follows from this?|||Chạy cùng một bộ 1000 test đơn vị mất 0,71s với node:test (0 gói cài thêm), 2,20s với vitest (75 gói, 34MB) và 2,08s với jest (322 gói, 43MB). Từ đó rút ra điều gì?',
             options: [
-              'vitest is always the fastest choice and the numbers must have been measured wrongly|||vitest luôn là lựa chọn nhanh nhất, chắc chắn các con số này đã bị đo sai',
-              'For a plain Node backend the "vitest is much faster" claim does not hold — vitest wins where it can reuse a Vite pipeline, so pick a runner by ecosystem and dependency cost, not by speed slogans|||Với một backend Node thuần thì lời khẳng định "vitest nhanh hơn nhiều" không đúng — vitest thắng ở nơi nó dùng lại được đường ống Vite, nên hãy chọn bộ chạy theo hệ sinh thái và chi phí phụ thuộc chứ không theo khẩu hiệu tốc độ',
-              'jest is the fastest runner and should be the default for every Node project|||jest là bộ chạy nhanh nhất và nên là mặc định cho mọi dự án Node',
-              'The differences are caused entirely by disk size, so deleting node_modules speeds tests up|||Khác biệt hoàn toàn do dung lượng đĩa gây ra, nên xoá node_modules sẽ làm test chạy nhanh hơn',
+              'Pick `vitest` for plain Node apps because its transform pipeline speeds up standalone suites|||Chọn `vitest` cho backend Node vì đường ống biến đổi giúp tăng tốc bộ test độc lập',
+              'Pick a runner by ecosystem and package cost because `vitest` speed needs a Vite pipeline|||Chọn bộ chạy theo hệ sinh thái và chi phí gói vì tốc độ của `vitest` cần có Vite',
+              'Pick `jest` as the default for Node projects because it finished ahead of `vitest` in this run|||Chọn `jest` làm mặc định cho dự án Node vì nó chạy nhanh hơn `vitest` ở mốc 1000 test',
+              'Trim `node_modules` because package weight directly sets unit test execution speed|||Giảm dung lượng `node_modules` vì kích thước gói quyết định tốc độ chạy test',
             ],
             correctIndex: 1,
+            explanation: 'On a plain Node backend, `vitest` has no Vite transform pipeline to reuse, so speed slogans do not hold; choose by ecosystem fit and dependency cost (`node:test` adds 0 packages and runs fastest here, while `vitest` fits repos sharing a Vite frontend). Claiming `vitest` accelerates standalone Node suites contradicts the measurement (2.20s vs 0.71s). Making `jest` the default ignores that `node:test` beat it with 322 fewer packages. Disk size in `node_modules` does not directly dictate runtime, as `jest` was larger than `vitest` yet ran slightly faster.|||Trên backend Node thuần, `vitest` không có đường ống biến đổi Vite nào để dùng lại nên lời đồn tốc độ không đúng; hãy chọn theo hệ sinh thái và chi phí gói (`node:test` không thêm gói và nhanh nhất, còn `vitest` hợp repo dùng chung Vite). Cho rằng `vitest` tăng tốc bộ test độc lập trái với số đo (2,20s so với 0,71s). Đặt `jest` làm mặc định bỏ qua việc `node:test` nhanh hơn hẳn với ít hơn 322 gói. Dung lượng `node_modules` cũng không trực tiếp quyết định tốc độ, vì `jest` nặng hơn `vitest` nhưng lại chạy nhỉnh hơn.',
             points: 1,
           },
           {
-            question: 'The same assertion cost 0,0006ms as a unit test with a fake repository and 5,5ms as an integration test through HTTP and a real table — a factor of about 9.000. What is the correct conclusion?|||Cùng một khẳng định tốn 0,0006ms khi là test đơn vị với repository giả và 5,5ms khi là test tích hợp đi qua HTTP và bảng thật — chênh khoảng 9.000 lần. Kết luận đúng là gì?',
+            question: 'The same assertion cost 0.0006ms as a unit test with a fake repository and 5.5ms as an integration test through HTTP and a real table — a factor of about 9,000. What is the correct conclusion?|||Cùng một khẳng định tốn 0,0006ms khi là test đơn vị với repository giả và 5,5ms khi là test tích hợp đi qua HTTP và bảng thật — chênh khoảng 9.000 lần. Kết luận đúng là gì?',
             options: [
-              'Write only unit tests; integration tests are 9.000 times less efficient|||Chỉ viết test đơn vị; test tích hợp kém hiệu quả 9.000 lần',
-              'It is a budget, not a verdict: the two kinds catch different bugs, so spend the cheap ones broadly on logic and the expensive ones where assembly and database rules actually live|||Đó là một ngân sách chứ không phải bản án: hai loại bắt những lỗi khác nhau, nên hãy tiêu loại rẻ thật rộng cho phần logic và tiêu loại đắt vào đúng chỗ có luật lắp ráp và luật cơ sở dữ liệu',
-              'Integration tests should be deleted once the unit tests cover the same lines|||Nên xoá test tích hợp một khi test đơn vị đã phủ cùng những dòng đó',
-              'The ratio proves the database is misconfigured and needs tuning|||Tỉ lệ đó chứng minh cơ sở dữ liệu bị cấu hình sai và cần tinh chỉnh',
+              'Skip integration tests because fake repositories check the same logic 9,000x faster|||Bỏ test tích hợp vì dùng repository giả vẫn kiểm được cùng logic nhanh hơn 9.000 lần',
+              'Use cheap unit tests broadly for logic and spend integration tests on wiring and DB rules|||Dùng test đơn vị rộng cho phần logic và dành test tích hợp cho lắp ráp cùng luật dữ liệu',
+              'Delete integration tests once unit tests already execute the same lines and branches of code|||Xoá bớt test tích hợp một khi test đơn vị đã chạy qua cùng các dòng và nhánh trong mã nguồn',
+              'Tune the database configuration because a 9,000x gap signals slow queries or indexing|||Tinh chỉnh lại cấu hình cơ sở dữ liệu vì mức chênh 9.000 lần báo hiệu truy vấn bị chậm',
             ],
             correctIndex: 1,
+            explanation: 'Read the 9,000x ratio as a time budget rather than a verdict: unit tests and integration tests catch different bug classes, so spend cheap unit tests broadly on pure logic and reserve slower integration tests for HTTP wiring, SQL, and database constraints. Skipping integration tests for fake repositories misses SQL errors, constraints, and middleware bugs. Deleting integration tests after line coverage overlaps ignores that fakes do not exercise real DB rules. A 5.5ms HTTP plus PostgreSQL round-trip compared to an in-memory call is normal I/O overhead, not proof of misconfiguration.|||Hãy xem mức chênh 9.000 lần như một ngân sách thời gian chứ không phải bản án: hai loại test bắt các nhóm lỗi khác nhau, nên dùng test đơn vị rộng cho logic thuần và dành test tích hợp cho lắp ráp HTTP, SQL cùng ràng buộc DB. Bỏ test tích hợp để dùng repository giả sẽ bỏ sót lỗi SQL, ràng buộc và middleware. Xoá test tích hợp khi đã trùng độ phủ dòng bỏ qua việc đồ giả không chạy luật của bảng thật. Mức 5,5ms cho một vòng HTTP cộng PostgreSQL so với lời gọi trong bộ nhớ là chi phí I/O bình thường, không chứng tỏ DB cấu hình sai.',
             points: 1,
           },
           {
-            question: 'In the layer measurement, e2e through a real listening server cost 3,3ms per request while the supertest integration test cost 5,5ms — the pyramid upside down. Why?|||Trong phép đo theo tầng, e2e qua một server thật đang nghe cổng tốn 3,3ms mỗi request trong khi test tích hợp bằng supertest tốn 5,5ms — kim tự tháp lộn ngược. Vì sao?',
+            question: 'In the layer measurement, e2e through a real listening server cost 3.3ms per request while the supertest integration test cost 5.5ms — the pyramid upside down. Why?|||Trong phép đo theo tầng, e2e qua một server thật đang nghe cổng tốn 3,3ms mỗi request trong khi test tích hợp bằng supertest tốn 5,5ms — kim tự tháp lộn ngược. Vì sao?',
             options: [
-              'Real HTTP over loopback is faster than an in-process call|||HTTP thật qua loopback nhanh hơn một lời gọi trong cùng tiến trình',
-              'supertest creates and tears down an ephemeral server for every single request, while the e2e loop called listen() once and reused it|||supertest tạo mới rồi dẹp bỏ một server tạm cho từng request một, còn vòng lặp e2e gọi listen() đúng một lần và dùng lại nó',
-              'The e2e test skipped the database, which is where the time goes|||Bài test e2e đã bỏ qua cơ sở dữ liệu, mà thời gian nằm ở đó',
-              'Express is faster when it is bound to a real port|||Express chạy nhanh hơn khi được gắn vào một cổng thật',
+              'Real HTTP traffic over `127.0.0.1` bypasses middleware overhead that `supertest` runs inline|||HTTP thật qua `127.0.0.1` bỏ qua lớp middleware nặng mà `supertest` phải chạy trong cùng tiến trình',
+              '`supertest` starts and closes an ephemeral server per request, while e2e reuses one `listen()`|||`supertest` dựng rồi đóng một server tạm cho mỗi request, còn e2e gọi `listen()` một lần rồi dùng lại',
+              'The e2e runner caches `POST` database writes in memory, whereas `supertest` hits PostgreSQL|||Vòng lặp e2e lưu đệm các lệnh ghi `POST` trong bộ nhớ, còn `supertest` ghi thẳng xuống PostgreSQL',
+              'Express routes execute faster on a fixed `listen()` port than on an ephemeral `supertest` one|||Express định tuyến nhanh hơn khi gắn vào cổng `listen()` cố định so với cổng tạm của `supertest`',
             ],
             correctIndex: 1,
+            explanation: 'Each `request(app)` call in `supertest` creates a temporary HTTP server, calls `listen(0)`, sends one real HTTP request over `127.0.0.1`, and tears the server down; the e2e loop called `listen()` once and reused it, saving per-request lifecycle overhead. Both layers actually run the same Express middleware over loopback, so e2e does not bypass middleware. Neither test caches `POST` writes in memory; both hit the real PostgreSQL table. Express routing speed itself does not change based on whether a port is fixed or ephemeral.|||Mỗi lần gọi `request(app)`, `supertest` dựng một server HTTP tạm, gọi `listen(0)`, gửi một request HTTP thật qua `127.0.0.1` rồi đóng server; còn vòng lặp e2e gọi `listen()` một lần và dùng lại nên đỡ chi phí tạo-huỷ theo từng request. Cả hai tầng đều gửi HTTP qua loopback và chạy cùng middleware, không có chuyện e2e bỏ qua middleware. Vòng lặp e2e cũng không lưu đệm `POST` trong bộ nhớ mà vẫn ghi xuống PostgreSQL thật. Tốc độ định tuyến của Express không thay đổi chỉ vì dùng cổng cố định hay cổng tạm.',
             points: 1,
           },
           {
             question: 'Five concurrent creates of the same title returned 201 five times against the fake repository, but against the real table gave one success and four errors with code 23505 and no status field — which the error handler turned into HTTP 500. What is the right fix?|||Năm lượt tạo cùng một tiêu đề chạy song song trả 201 năm lần trên repository giả, nhưng trên bảng thật thì cho một lần thành công và bốn lỗi mang mã 23505 mà không có trường status — thứ bị bộ xử lý lỗi biến thành HTTP 500. Cách sửa đúng là gì?',
             options: [
-              'Remove the unique constraint so the insert cannot fail|||Bỏ ràng buộc duy nhất đi để lệnh chèn không thể hỏng',
-              'Keep the pre-check for the common case but catch code 23505 in the repository and rethrow it as a 409 — the pre-check is a courtesy, the constraint is the rule|||Vẫn giữ phép kiểm trước cho trường hợp thông thường nhưng bắt mã 23505 ngay ở tầng repository rồi ném lại thành 409 — phép kiểm trước là phép lịch sự, ràng buộc mới là luật',
-              'Serialise all writes through a single connection so the race cannot happen|||Tuần tự hoá mọi lệnh ghi qua một kết nối duy nhất để cuộc đua không xảy ra được',
-              'Make the fake repository throw 23505 too, and keep testing only against the fake|||Bắt repository giả cũng ném 23505, rồi tiếp tục chỉ test trên hàng giả',
+              'Drop the `UNIQUE` constraint on the table and rely on the service pre-check for slugs|||Gỡ bỏ ràng buộc `UNIQUE` trên bảng thật rồi dựa vào bước kiểm trước ở tầng service',
+              'Keep the pre-check, catch code `23505` in the repository, and rethrow it as an HTTP `409`|||Giữ bước kiểm trước, bắt mã `23505` ngay tại tầng repository rồi ném lại thành lỗi `409`',
+              'Serialize all `INSERT` writes through a single database connection so the race cannot occur|||Tuần tự hoá các lệnh `INSERT` qua một kết nối cơ sở dữ liệu duy nhất để tránh xung đột ghi',
+              'Update the fake repository to throw `23505` too and keep running tests against the fake|||Sửa repository giả để cũng ném mã `23505` rồi tiếp tục chạy bộ test trên repository giả',
             ],
             correctIndex: 1,
+            explanation: 'Keep the pre-check for fast, friendly handling in the common case, but catch PostgreSQL error `23505` in the repository and map it to a `409` error because the `UNIQUE` constraint is the real enforcer under concurrency. Dropping `UNIQUE` allows duplicate slugs to be inserted whenever concurrent pre-checks pass at once. Serializing all `INSERT`s through one connection bottlenecks write throughput instead of handling a normal conflict error. Making the fake throw `23505` still leaves the production repository returning `500` unless the real error mapping is implemented.|||Hãy giữ bước kiểm trước cho trường hợp thông thường để phản hồi đẹp, nhưng bắt mã `23505` ở tầng repository rồi đổi thành lỗi `409`, vì ràng buộc `UNIQUE` mới là luật thật khi có đồng thời. Gỡ ràng buộc `UNIQUE` sẽ làm lọt slug trùng mỗi khi nhiều request vượt qua bước kiểm trước cùng lúc. Tuần tự hoá mọi lệnh `INSERT` qua một kết nối gây nghẽn thông lượng ghi thay vì xử lý đúng lỗi xung đột. Chỉ sửa repository giả cho ném `23505` không sửa được lỗi trả `500` ở mã chạy thật trên bảng thật.',
             points: 1,
           },
           {
             question: 'The first two attempts to reproduce that race produced the correct answer (201 409 409 409 409) and the bug looked imaginary; it only appeared once five connections had been opened and warmed first. What is the transferable lesson?|||Hai lần đầu dựng lại cuộc đua đó cho ra đáp án đúng (201 409 409 409 409) và con bug trông như tưởng tượng; nó chỉ hiện ra khi năm kết nối đã được mở sẵn và làm nóng trước. Bài học mang đi được là gì?',
             options: [
-              'The race does not really exist; the first two runs were the truth|||Cuộc đua đó thật ra không tồn tại; hai lần chạy đầu mới là sự thật',
-              'pg.Pool connects lazily, so the handshake accidentally serialised the requests — a concurrency bug you cannot reproduce may be hidden behind a warm-up cost, which is why laptops and production behave differently|||pg.Pool mở kết nối một cách lười biếng nên cú bắt tay đã vô tình tuần tự hoá các request — một lỗi tương tranh bạn không dựng lại được có thể đang nấp sau chi phí khởi động, và đó là lý do máy cá nhân với production cư xử khác nhau',
-              'PostgreSQL only enforces unique constraints under high load|||PostgreSQL chỉ áp dụng ràng buộc duy nhất khi tải cao',
-              'Node is single-threaded, so races between requests are impossible|||Node chạy một luồng nên các cuộc đua giữa request là không thể xảy ra',
+              'Warming five connections creates an artificial race that `pg.Pool` avoids under normal traffic|||Làm nóng năm kết nối tạo ra cuộc đua giả tạo mà `pg.Pool` tránh được khi chạy lưu lượng thường',
+              'Lazy `pg.Pool` handshakes can serialize requests and hide concurrency bugs until warm-up|||Bắt tay lười của `pg.Pool` có thể vô tình xếp hàng request và che giấu lỗi tương tranh',
+              'PostgreSQL delays checking `UNIQUE` constraints until `pg.Pool` reaches a higher load level|||PostgreSQL hoãn kiểm tra ràng buộc `UNIQUE` cho tới khi `pg.Pool` đạt mức tải kết nối cao',
+              'Single-threaded Node prevents request races unless `pg.Pool` runs across worker threads|||Node đơn luồng ngăn chặn cuộc đua request trừ khi `pg.Pool` chạy trên nhiều worker',
             ],
             correctIndex: 1,
+            explanation: '`pg.Pool` opens connections lazily, so TCP and auth handshakes for connections 2 through 5 can take longer than the first request\'s check-then-act window, accidentally serializing requests locally while a warm production pool exposes the race. Warm connections reflect normal production pools rather than an artificial artifact. PostgreSQL enforces `UNIQUE` constraints on every insert regardless of pool load. Even with a single-threaded event loop, Node interleaves async I/O between `await` points, so concurrent requests still race against the database.|||`pg.Pool` mở kết nối lười biếng nên cú bắt tay TCP và xác thực của các kết nối sau có thể lâu hơn quãng kiểm-rồi-làm của request đầu, vô tình xếp hàng chúng trên máy cá nhân trong khi pool ấm trên production làm lộ cuộc đua. Kết nối đã làm nóng phản ánh trạng thái thật của production chứ không phải lỗi giả tạo. PostgreSQL kiểm ràng buộc `UNIQUE` ở mọi lệnh chèn bất kể mức tải. Dù vòng lặp sự kiện Node chạy đơn luồng, các tác vụ I/O bất đồng bộ vẫn xen kẽ qua các điểm `await` nên các request vẫn đua với nhau trên DB.',
             points: 1,
           },
           {
             question: 'Four test files sharing one table and each calling TRUNCATE failed 10 runs out of 10 ("expected 76 to be 20"). Turning off parallelism passed 10/10 but raised test time from 260ms to 731ms; giving each file its own schema passed 10/10 at 258ms. Which conclusion is right?|||Bốn file test dùng chung một bảng và mỗi file đều gọi TRUNCATE đã hỏng 10 trên 10 lượt chạy ("expected 76 to be 20"). Tắt chạy song song thì đậu 10/10 nhưng thời gian test tăng từ 260ms lên 731ms; cho mỗi file một schema riêng thì đậu 10/10 ở mức 258ms. Kết luận nào đúng?',
             options: [
-              'Always disable parallelism — correctness is worth 2,8× the time|||Cứ luôn tắt chạy song song — tính đúng đắn đáng giá 2,8 lần thời gian',
-              'Isolate the data instead of serialising the runner: turning off parallelism converts test time from O(slowest file) to O(sum of files) forever, while a schema per worker buys the same correctness for free|||Hãy cô lập dữ liệu thay vì tuần tự hoá bộ chạy: tắt song song biến thời gian test từ O(file chậm nhất) thành O(tổng các file) vĩnh viễn, còn mỗi worker một schema thì mua được đúng tính đúng đắn ấy mà không mất gì',
-              'TRUNCATE is the problem and DELETE would have worked|||TRUNCATE mới là vấn đề, dùng DELETE thì đã chạy được',
-              'Four files is simply too many for one database|||Bốn file đơn giản là quá nhiều cho một cơ sở dữ liệu',
+              'Disable parallelism with `--no-file-parallelism` as the standard fix for shared tables|||Tắt chạy song song với `--no-file-parallelism` làm cách chuẩn cho test dùng chung bảng',
+              'Isolate test data with a `SCHEMA` per worker instead of serializing the test runner|||Cô lập dữ liệu bằng mỗi worker một `SCHEMA` riêng thay vì tuần tự hoá bộ chạy test',
+              'Replace `TRUNCATE` with `DELETE` so parallel test files stop wiping each other|||Đổi `TRUNCATE` sang `DELETE` để các file test song song không xoá nhầm dữ liệu',
+              'Run tests on four Postgres servers because one DB cannot run a `SCHEMA` per file|||Tách sang bốn bản Postgres vì một DB không chạy nổi mỗi file một `SCHEMA` riêng',
             ],
             correctIndex: 1,
+            explanation: 'Isolating data with a dedicated `SCHEMA` per worker or file fixes the 10/10 interference at virtually zero time cost (258ms vs 260ms). Turning off parallelism with `--no-file-parallelism` works at first but turns runtime from O(slowest file) into O(sum of files), slowing CI as the suite grows. Replacing `TRUNCATE` with `DELETE` on the same shared table still lets one file wipe rows another file just inserted. Running four separate Postgres servers is unnecessary because a single database easily handles a `SCHEMA` per file concurrently.|||Cô lập dữ liệu bằng một `SCHEMA` riêng cho mỗi worker hoặc file sửa lỗi đụng độ 10/10 mà gần như không tốn thêm thời gian (258ms so với 260ms). Tắt song song bằng `--no-file-parallelism` biến thời gian chạy từ O(file chậm nhất) thành O(tổng các file), khiến CI ngày càng chậm khi thêm test. Đổi `TRUNCATE` sang `DELETE` trên cùng bảng dùng chung vẫn khiến file này xoá mất dòng file kia vừa chèn. Tách thành bốn bản Postgres là thừa vì một cơ sở dữ liệu hoàn toàn chạy song song được mỗi file một `SCHEMA` riêng.',
             points: 1,
           },
           {
             question: 'A throwaway Postgres container reported ready via pg_isready at 954ms, but a real connection only succeeded at 1149ms; in between, psql failed with "connection to server on socket … failed: No such file or directory". What should a test harness wait for?|||Một container Postgres dùng một lần báo sẵn sàng qua pg_isready ở mốc 954ms, nhưng một kết nối thật chỉ thành công ở mốc 1149ms; ở quãng giữa, psql hỏng với lỗi "connection to server on socket … failed: No such file or directory". Bộ khung test nên chờ cái gì?',
             options: [
-              'pg_isready, plus a fixed sleep of one second to be safe|||Chờ pg_isready, cộng thêm một lệnh ngủ cố định một giây cho chắc',
-              'A real query such as SELECT 1 succeeding in a retry loop — the entrypoint runs a temporary server during init and the health probe answers during that window|||Chờ cho tới khi một truy vấn thật như SELECT 1 chạy được trong một vòng lặp thử lại — entrypoint có dựng một server tạm trong lúc khởi tạo và phép thăm dò sức khoẻ vẫn trả lời trong cửa sổ đó',
-              'The docker run command to return, which happened at 202ms|||Chờ lệnh docker run trả về, tức là ở mốc 202ms',
-              'The container logs to contain the word "ready", which is always reliable|||Chờ log của container chứa chữ "ready", cách này luôn đáng tin',
+              'Wait for `pg_isready` to pass and then add a fixed one-second `sleep` delay margin|||Chờ `pg_isready` báo thành công rồi cộng thêm một khoảng `sleep` cố định một giây',
+              'Wait for a `SELECT 1` query to pass in a retry loop before starting the suite|||Chờ truy vấn `SELECT 1` chạy đạt trong vòng lặp thử lại trước khi kiểm thử',
+              'Wait for the `docker run` command to exit before sending the test queries|||Chờ lệnh `docker run` trả về rồi bắt đầu gửi ngay các truy vấn kiểm thử',
+              'Wait for `docker logs` to print the ready line from the Postgres startup output|||Chờ `docker logs` in ra dòng báo sẵn sàng từ quá trình khởi động của Postgres',
             ],
             correctIndex: 1,
+            explanation: 'The Postgres entrypoint starts a temporary server for init scripts, stops it, and then starts the real server; retrying a real query like `SELECT 1` ensures the final server actually accepts client queries. Adding a fixed `sleep` after `pg_isready` wastes time on fast machines and can still fail on slower CI runners. Waiting for `docker run` to exit (at 202ms) only means the container started, long before Postgres is accepting connections. Matching a ready line in `docker logs` has the same trap because the temporary init server also logs readiness.|||Entrypoint của Postgres dựng một server tạm để chạy script khởi tạo, tắt đi rồi mới mở server thật; lặp thử một truy vấn thật như `SELECT 1` bảo đảm server cuối đã nhận kết nối ổn định. Thêm `sleep` cố định sau `pg_isready` vừa lãng phí thời gian trên máy nhanh vừa vẫn có thể hỏng trên máy CI chậm. Lệnh `docker run` trả về ở mốc 202ms mới chỉ báo container đã chạy, rất lâu trước khi Postgres sẵn sàng. Đọc dòng báo sẵn sàng trong `docker logs` cũng mắc bẫy tương tự vì server tạm lúc khởi tạo cũng in thông báo sẵn sàng.',
             points: 1,
           },
           {
-            question: 'With the unit tests plus the service tests running, slug.mjs reported 100% statements, 100% functions, 100% lines AND 100% branches — while canEdit({id:2, role:&#39;EDITOR&#39;}, {authorId:1}) still returned true, letting any EDITOR edit every note. How is that possible?|||Khi chạy cả test đơn vị lẫn test service, slug.mjs báo 100% câu lệnh, 100% hàm, 100% dòng VÀ 100% nhánh — trong khi canEdit({id:2, role:&#39;EDITOR&#39;}, {authorId:1}) vẫn trả về true, cho phép mọi EDITOR sửa mọi ghi chú. Chuyện đó xảy ra được là nhờ đâu?',
+            question: 'With the unit tests plus the service tests running, slug.mjs reported 100% statements, 100% functions, 100% lines AND 100% branches — while canEdit({id:2, role:\'EDITOR\'}, {authorId:1}) still returned true, letting any EDITOR edit every note. How is that possible?|||Khi chạy cả test đơn vị lẫn test service, slug.mjs báo 100% câu lệnh, 100% hàm, 100% dòng VÀ 100% nhánh — trong khi canEdit({id:2, role:\'EDITOR\'}, {authorId:1}) vẫn trả về true, cho phép mọi EDITOR sửa mọi ghi chú. Chuyện đó xảy ra được là nhờ đâu?',
             options: [
-              'The coverage tool has a bug and under-reports the missing branch|||Công cụ đo độ phủ bị lỗi nên báo thiếu mất cái nhánh chưa phủ',
-              'V8 branch coverage records whether each operand was EVALUATED, not whether each OUTCOME occurred — both sides of the || ran and returned false, so the counter is satisfied while the true case was never produced by any test|||Độ phủ nhánh của V8 ghi lại việc mỗi toán hạng có được ĐÁNH GIÁ hay không, chứ không phải mỗi KẾT CỤC có xảy ra hay không — cả hai vế của || đều đã chạy và đều trả về false, nên bộ đếm thoả mãn trong khi trường hợp true chưa từng được bài test nào tạo ra',
-              '100% coverage guarantees correctness, so the function must actually be correct|||Độ phủ 100% bảo đảm tính đúng đắn, nên hàm đó chắc chắn là đúng',
-              'Coverage does not measure exported functions, only internal ones|||Độ phủ không đo các hàm được export, chỉ đo hàm nội bộ',
+              'V8 coverage skips short-circuit `||` checks and omits untested paths from the report|||Công cụ đo V8 đếm sót biểu thức `||` đoản mạch nên bỏ qua nhánh chưa chạy trong báo cáo',
+              'V8 branch coverage checks if each `||` side ran, not if both outcomes occurred|||Độ phủ nhánh V8 đếm xem từng vế `||` có chạy không, không đếm đủ hai kết quả',
+              'Full `100%` branch coverage proves the `||` rule is verified and matches the spec|||Độ phủ nhánh `100%` chứng tỏ luật ở biểu thức `||` đã được kiểm đúng và khớp yêu cầu',
+              'V8 coverage tracks internal helpers and excludes exported `canEdit` branch logic|||Độ phủ V8 đo các hàm nội bộ và không thống kê nhánh của hàm `canEdit` được export',
             ],
             correctIndex: 1,
+            explanation: 'V8 branch coverage records whether each operand of `||` was evaluated, not whether both `true` and `false` outcomes occurred: a non-author regular user evaluated both sides to `false`, satisfying the counter while the `EDITOR` escalation case returning `true` was never tested. The coverage tool is not bugged or omitting paths; it accurately reports execution rather than assertion quality. `100%` coverage does not prove correctness, because even assertion-free tests can hit `100%`. V8 does measure exported functions, which is why `slug.mjs` showed 6 of 6 branches covered.|||Độ phủ nhánh của V8 ghi nhận việc mỗi toán hạng của `||` có được đánh giá hay không, chứ không kiểm cả hai kết quả `true` và `false`: người dùng thường không phải tác giả khiến cả hai vế đều chạy ra `false`, làm bộ đếm đạt chuẩn trong khi ca `EDITOR` trả `true` chưa từng được test. Công cụ đo không bị lỗi hay bỏ sót nhánh; nó báo đúng thứ nó đo là lượt thực thi. Độ phủ `100%` không chứng minh đúng đặc tả vì test không có khẳng định vẫn đạt `100%`. V8 có đo hàm export, nên `slug.mjs` mới báo phủ đủ 6/6 nhánh.',
             points: 1,
           },
           {
             question: 'Of four tests that passed while checking nothing, vitest flagged the two missing awaits, node:test flagged different ones, and expect.assertions(1) caught the never-run callback but NOT the assertion swallowed by try/catch. What is the only reliable proof that a test tests something?|||Trong bốn bài test đậu mà không kiểm gì, vitest tuýt còi hai chỗ thiếu await, node:test tuýt còi những chỗ khác, còn expect.assertions(1) bắt được ca callback không bao giờ chạy nhưng KHÔNG bắt được ca khẳng định bị try/catch nuốt mất. Bằng chứng đáng tin duy nhất rằng một bài test có kiểm thật là gì?',
             options: [
-              'A green suite plus a coverage threshold above 90%|||Một bộ test xanh cộng với ngưỡng độ phủ trên 90%',
-              'Break the production code on purpose and confirm the test goes red — if it stays green, the test is decoration|||Cố ý phá code production rồi xác nhận bài test đỏ lên — nếu nó vẫn xanh thì bài test đó chỉ là đồ trang trí',
-              'Counting the assertions in the file and comparing to the number of tests|||Đếm số khẳng định trong file rồi so với số bài test',
-              'Switching to a runner that flags all four cases|||Chuyển sang một bộ chạy tuýt còi được cả bốn trường hợp',
+              'Require a green test suite together with a branch coverage threshold above 90%|||Giữ cho bộ test chạy xanh đồng thời đặt ngưỡng độ phủ nhánh bắt buộc trên mức 90%',
+              'Break the production code on purpose and verify that the test actually turns red|||Cố ý làm hỏng đoạn code production rồi xác nhận rằng bài test thật sự chuyển sang đỏ',
+              'Count the assertions inside each test file and match them to the test count|||Đếm tổng số câu lệnh khẳng định trong từng file rồi đối chiếu với số bài test',
+              'Switch to a runner that statically flags all four silent-pass test cases|||Chuyển sang một bộ chạy test có khả năng cảnh báo đủ cả bốn kiểu đậu âm thầm',
             ],
             correctIndex: 1,
+            explanation: 'Intentionally mutating production code (for example flipping `404` to `403` or `||` to `&&`) and watching the test turn red proves the test actually catches regressions; a test that stays green is decoration. High coverage with a green suite can still pass while asserting nothing or missing an outcome. Counting assertions in a file does not detect assertions in never-run callbacks or swallowed by `try/catch`. No runner flag catches an assertion whose failure you swallow inside your own `catch {}` block.|||Cố ý sửa sai code production (ví dụ đổi `404` thành `403` hay `||` thành `&&`) rồi thấy bài test chuyển đỏ mới chứng minh bài test có khả năng bắt lỗi; nếu vẫn xanh thì nó chỉ là đồ trang trí. Bộ test xanh kèm độ phủ trên 90% vẫn có thể đậu mà không kiểm gì hoặc sót kết cục. Đếm số khẳng định trong file không phát hiện được khẳng định nằm trong callback không chạy hay bị `try/catch` nuốt. Không có bộ chạy nào bắt được khẳng định mà chính bạn bọc trong khối `catch {}` rỗng.',
             points: 1,
           },
           {
-            question: 'In a clean node:22-alpine container npm ci took 21.142 ms and the 20 tests of this chapter 842 ms, and on the CI of this site the lint step is marked continue-on-error while tsc and npm test are required. Which reading of those two facts is correct?|||Trong một container node:22-alpine sạch, npm ci mất 21.142 ms còn 20 test của chương này 842 ms; còn trên CI của site này, bước lint được đánh dấu continue-on-error trong khi tsc và npm test là bắt buộc. Cách hiểu nào về hai dữ kiện đó là đúng?',
+            question: 'In a clean node:22-alpine container npm ci took 21,142 ms and the 20 tests of this chapter 842 ms, and on the CI of this site the lint step is marked continue-on-error while tsc and npm test are required. Which reading of those two facts is correct?|||Trong một container node:22-alpine sạch, npm ci mất 21.142 ms còn 20 test của chương này 842 ms; còn trên CI của site này, bước lint được đánh dấu continue-on-error trong khi tsc và npm test là bắt buộc. Cách hiểu nào về hai dữ kiện đó là đúng?',
             options: [
-              'The suite is too small; every CI minute should be spent running tests|||Bộ test quá nhỏ; mỗi phút CI đều nên dành cho việc chạy test',
-              '"Our tests are too slow for CI" is rarely true at this size, and gates should block only on failures that mean something is wrong rather than untidy — a lint warning blocking a hotfix teaches the team to bypass CI|||"Test của tụi mình chậm quá không đưa lên CI được" hiếm khi đúng ở quy mô này, và chốt chặn chỉ nên chặn ở những lần hỏng mang nghĩa có gì đó sai chứ không phải chưa gọn — một cảnh báo lint chặn được hotfix sẽ dạy cả nhóm cách đi vòng qua CI',
-              'Lint should also be required, because code style is part of correctness|||Lint cũng nên để bắt buộc, vì phong cách code là một phần của tính đúng đắn',
-              'retry: 3 should be added so intermittent failures stop blocking merges|||Nên thêm retry: 3 để những lần hỏng chập chờn thôi chặn merge',
+              'The test suite is too small, so `npm test` should expand to take longer than `npm ci`|||Bộ test còn quá nhỏ, nên `npm test` cần mở rộng để chạy lâu hơn cả bước `npm ci`',
+              '`npm ci` dominates `npm test` at this scale, and CI gates should block on real bugs|||`npm ci` áp đảo `npm test` ở quy mô này, và cổng CI nên chặn các lỗi sai thật',
+              'The `lint` step should also block merges like `tsc`, since style is part of correctness|||Bước `lint` nên chặn merge như `tsc`, vì phong cách là một phần của tính đúng đắn',
+              'The `npm test` step should use `retry: 3` so intermittent failures stop blocking merges|||Bước `npm test` nên dùng `retry: 3` để các lần hỏng chập chờn ngừng chặn việc merge',
             ],
             correctIndex: 1,
+            explanation: 'At 21,142 ms for `npm ci` versus 842 ms for 20 tests (roughly 25x), setup dominates runtime, so claiming tests are too slow for CI is rarely true at this scale; required gates (`tsc`, `npm test`) should block on real bugs rather than lint warnings that stall hotfixes and train teams to bypass CI. Fast tests are a strength, not a reason to pad `npm test` to outrun `npm ci`. While some linter rules catch real issues, style warnings are not correctness bugs and work best as advisory checks. Adding `retry: 3` hides flaky tests instead of isolating and fixing their root cause.|||Với 21.142 ms cho `npm ci` so với 842 ms cho 20 test (gấp khoảng 25 lần), khâu cài đặt áp đảo thời gian chạy nên lý do test quá chậm cho CI hiếm khi đúng ở quy mô này; cổng chặn bắt buộc (`tsc`, `npm test`) nên chặn lỗi sai thật thay vì cảnh báo `lint` dễ làm tắc hotfix và khiến cả nhóm lách CI. Test chạy nhanh là ưu điểm, không phải lý do để phình `npm test` cho lâu hơn `npm ci`. Dù linter có thể có quy tắc bắt lỗi thật, cảnh báo phong cách không phải lỗi tính đúng đắn nên hợp để tham khảo. Thêm `retry: 3` che giấu test chập chờn thay vì cô lập và sửa nguyên nhân gốc.',
             points: 1,
           },
         ],

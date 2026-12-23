@@ -4,17 +4,17 @@
  * scratchpad/nst/lab/c12/moc12/cham/cham.mjs chạy trên bản mốc 11 (lab/c12/moc11-goc) bằng ../chay-cham.sh ⇒ lab/c12/o/121-*.txt.
  * Ghép: web-tool/c12/gen.mjs rồi ghep.sh 121 nst-12-1-de-bai.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: 'NestJS 0.2 — Đề và rubric gốc', sub: 'Nơi đề lab-booking và thang 100 điểm được công bố lần đầu.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-11-6-moc-du-an', title: 'NestJS 11.6 — Mốc dự án 11', sub: 'Điểm xuất phát của chương này: 52 test, Docker, CI ba job.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-12-1-de-bai', title: 'Debug có phương pháp 12.1 — App đặt lịch phòng lab có 10 lỗi', sub: 'Cùng miền nghiệp vụ — học xong khoá này, sang đó săn lỗi.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: 'NestJS 0.2 — The course project: pick a topic, and the lab-booking capstone|||NestJS 0.2 — Đề và rubric gốc', sub: 'Where the lab-booking brief and the 100-point scale first appear.|||Nơi đề lab-booking và thang 100 điểm được công bố lần đầu.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-11-6-moc-du-an', title: 'NestJS 11.6 — Project milestone 11: your project in Docker with CI|||NestJS 11.6 — Mốc dự án 11', sub: 'Where this chapter starts: 52 tests, Docker, a three-job CI.|||Điểm xuất phát của chương này: 52 test, Docker, CI ba job.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-12-1-de-bai', title: 'Methodical Debugging 12.1 — The brief: the app, the 10 bug reports, rules and grading|||Debug có phương pháp 12.1 — App đặt lịch phòng lab có 10 lỗi', sub: 'The same business domain: finish this course, then go there to hunt bugs.|||Cùng miền nghiệp vụ — học xong khoá này, sang đó săn lỗi.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 const NGUON = [
-  nguon('📘', 'Atlassian — User stories with examples and a template', 'Cách viết user story và tiêu chí chấp nhận.', 'https://www.atlassian.com/agile/project-management/user-stories'),
+  nguon('📘', 'Atlassian — User stories with examples and a template', 'How to write user stories and acceptance criteria.|||Cách viết user story và tiêu chí chấp nhận.', 'https://www.atlassian.com/agile/project-management/user-stories'),
 ].join('\n');
 const MA_CHAM = "// cham.mjs — bộ chấm tự động của hội đồng (dự án cuối khoá NestJS, bài 12.1). Chỉ dùng HTTP + Socket.IO + (tuỳ chọn) Redis hộp thư dev.\n// Chạy:  npm ci --prefix cham && CHAM_URL=http://127.0.0.1:42150 CHAM_MK=<mật khẩu seed> [CHAM_REDIS=redis://… | CHAM_HOP_THU=\"lệnh in hộp thư\"] node cham/cham.mjs\n// Cần trước: migrate + seed (admin@fpt.edu.vn, gv.lan@fpt.edu.vn quản lý AL-201; BE-105 không ai quản lý).\n// Mỗi lần chạy dùng một NGÀY khác (theo phút hiện tại) ⇒ chạy lại trên cùng DB không vướng dữ liệu lần trước.\nimport { io } from 'socket.io-client';\n// …\n// ── Quy tắc lõi (20) ──\nconst ma50 = (await Promise.all(Array.from({ length: 50 }, (_, i) => dat(sv[7 + (i % 5)], BE, 13)))).map((x) => x.s);\nghi('L1', 'Lõi', '50 request đồng thời cùng khung ⇒ đúng một 201', dem(ma50)[201] === 1, JSON.stringify(dem(ma50)));\n// … (đủ 15 mục: B1–B5, L1–L7, T1–T3)";
 const OUT_LOI = "cham.mjs — http://127.0.0.1:42201 — ngày thử 2027-07-30 — 12 tài khoản SV mới\n✓ B1 [Bảo mật] đặt lịch không token ⇒ 401 — nhận 401\n✓ B2 [Bảo mật] mass assignment (status, userId trong body) ⇒ 400 — nhận 400\n✗ B3 [Bảo mật] Bình xem lịch của An ⇒ 404 — nhận 400\n✗ B4 [Bảo mật] Bình huỷ lịch của An ⇒ 404 — nhận 400\n✗ B5 [Bảo mật] sinh viên tự duyệt lịch mình ⇒ 403 — nhận 400\n✗ L1 [Lõi] 50 request đồng thời cùng khung ⇒ đúng một 201 — {\"400\":50}\n✗ L2 [Lõi] giảng viên duyệt lịch phòng KHÔNG phụ trách ⇒ 404 — nhận 400\n✗ L3 [Lõi] duyệt ⇒ APPROVED; duyệt lần hai ⇒ 403 — nhận 400 400, rồi 400\n…\nKẾT QUẢ: 4/15 đạt — trượt: B3 B4 B5 L1 L2 L3 L5 L6 L7 T2 T3";
@@ -137,8 +137,8 @@ T2  buying sends exactly one email even if the worker restarts</code></pre>
 <li>The rubric's checkable half is a 15-check script; it was wrong twice before it was right.</li>
 <li>Milestone 11 scores 11/15; the four failures are the chapter's plan.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -232,8 +232,8 @@ T2  mua vé gửi đúng một email kể cả khi worker khởi động lại</
 <li>Nửa rubric kiểm được bằng máy thành một script 15 mục; nó sai hai lần trước khi đúng.</li>
 <li>Bản mốc 11 đạt 11/15; bốn chỗ trượt là kế hoạch của chương.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

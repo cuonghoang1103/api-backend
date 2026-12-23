@@ -373,7 +373,7 @@ export default {
 <li><strong>Storage is smaller than it sounds.</strong> 300MB of PDFs is roughly 100–300 articles; 2GB is a few thousand. Library <em>records</em> cost almost nothing — it is attached PDFs that eat the quota. Keeping the record and dropping the attachment is the standard trick when you run out.</li>
 </ul>
 <p class="dap-an">✅ Sample question and answer. "A student has no budget, a Mac, and thousands of PDFs to organise and rename automatically. Which tool best fits?" → <strong>Mendeley</strong>: free, largest storage (2GB), the only full "renames files", and a Word (Microsoft and Mac) plug-in.</p>
-<p class="meo">💡 Memory hook for the storage row: <strong>1 — 2 — 0,3 GB</strong> in the chart's left-to-right order EndNote · Mendeley · Zotero. The free tool with the most space is Mendeley; the free tool with the least is Zotero.</p>`,
+<p class="meo">💡 Memory hook for the storage row: <strong>1 — 2 — 0.3 GB</strong> in the chart's left-to-right order EndNote · Mendeley · Zotero. The free tool with the most space is Mendeley; the free tool with the least is Zotero.</p>`,
         `<p class="y-chinh">🎯 Phần ruột của tiểu mục: bảng so sánh chín dòng của University of Sydney Centre for English Teaching. Đây là slide nền TRẮNG duy nhất trong cả đoạn này, và cũng là slide duy nhất ở đây mang dữ kiện cứng có thể bị hỏi thuộc.</p>
 <table>
 <tr><th></th><th>EndNote</th><th>Mendeley</th><th>Zotero</th></tr>

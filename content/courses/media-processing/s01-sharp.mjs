@@ -173,7 +173,7 @@ sharp.concurrency(2)   // cap libvips to 2 threads per operation
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Sharp — API documentation</span><span class="lc-sub">sharp.pixelplumbing.com/api-constructor — the constructor, clone(), and chaining contract.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">libvips — How it works</span><span class="lc-sub">libvips.github.io/libvips/API/current/How-it-opens-files.html — the demand-driven streaming model.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Sharp — Performance</span><span class="lc-sub">sharp.pixelplumbing.com/performance — benchmark vs ImageMagick/GraphicsMagick.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/storage/imageOptimizer.ts</span><span class="lc-sub">Hai try/catch đặt đúng ở <code>metadata()</code> và <code>toBuffer()</code> — hai chỗ duy nhất libvips fail được.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/storage/imageOptimizer.ts</span><span class="lc-sub">Two try/catch blocks, exactly around <code>metadata()</code> and <code>toBuffer()</code>, the only two places where libvips can fail.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 1 · Bài 1.1</span>
@@ -562,7 +562,7 @@ exif            header only     Timestamps, GPS, camera model
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Sharp — metadata()</span><span class="lc-sub">sharp.pixelplumbing.com/api-input#metadata — every returned field.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Sharp — limitInputPixels</span><span class="lc-sub">sharp.pixelplumbing.com/api-constructor — the option and its default of 0x3FFF².</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">CWE-409 — Decompression bomb</span><span class="lc-sub">cwe.mitre.org/data/definitions/409.html — the vulnerability class.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/storage/imageOptimizer.ts</span><span class="lc-sub">MAX_INPUT_PIXELS = 100_000_000 và MAX_CONCURRENT_DECODES = 4, kèm số đo 758 KB → 99 MB RSS.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/storage/imageOptimizer.ts</span><span class="lc-sub">MAX_INPUT_PIXELS = 100_000_000 and MAX_CONCURRENT_DECODES = 4, with the measurement 758 KB → 99 MB RSS.</span></span></div>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-10-3-kiem-file-that" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
   <span class="lc-body"><span class="lc-title">Applied in Node.js — lesson 10.3: Never trust the file</span><span class="lc-sub">The Node.js course runs the same bomb on sharp 0.35.5 in a fresh process per measurement: +190 MB for one, +889 MB for eight at once versus +112 MB for eight real 6.5 MB photos, and limitInputPixels: 50e6 refuses it in 1.4 ms. Numbers differ from this lesson because the machine and sharp version differ — the shape of the problem does not.</span></span>
@@ -1010,7 +1010,7 @@ Input: 600×450 web-sourced JPEG (81 KB)
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Sharp — resize()</span><span class="lc-sub">sharp.pixelplumbing.com/api-resize — every fit, position, and kernel option.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">libvips — Smart crop</span><span class="lc-sub">libvips.github.io/libvips/API/current/libvips-conversion.html — how attention/entropy strategies score regions.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/storage/imageOptimizer.ts</span><span class="lc-sub">MAX_WIDTH = 1200 với resize có điều kiện + <code>withoutEnlargement</code>.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/storage/imageOptimizer.ts</span><span class="lc-sub">MAX_WIDTH = 1200 with a conditional resize + <code>withoutEnlargement</code>.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 1 · Bài 1.3</span>
@@ -1407,7 +1407,7 @@ Assert on OUTPUT dimensions, not on the absence of an error:
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Sharp — rotate()</span><span class="lc-sub">sharp.pixelplumbing.com/api-operation#rotate — the no-argument EXIF form vs explicit angles.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">CIPA — Exif 2.32 specification</span><span class="lc-sub">cipa.jp/std/documents/e/DC-008-Translation-2019-E.pdf — tag 0x0112 and all eight values.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — image-orientation</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/image-orientation — the CSS side, and why <code>from-image</code> is the default.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/storage/imageOptimizer.ts</span><span class="lc-sub"><code>pipeline.rotate()</code> đặt sau resize và trước encode WebP, kèm comment giải thích thứ tự.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/storage/imageOptimizer.ts</span><span class="lc-sub"><code>pipeline.rotate()</code> placed after the resize and before the WebP encode, with a comment explaining the order.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 1 · Bài 1.4</span>
@@ -1597,9 +1597,9 @@ Khẳng định trên kích thước OUTPUT, không phải trên việc không c
         timeLimitSeconds: 400,
         questions: [
           {
-            question: 'You need WebP and AVIF from one source. What is wrong with calling <code>.webp().toBuffer()</code> then <code>.avif().toBuffer()</code> on the same pipeline?|||Bạn cần WebP và AVIF từ một nguồn. Sai gì khi gọi <code>.webp().toBuffer()</code> rồi <code>.avif().toBuffer()</code> trên cùng pipeline?',
+            question: 'You need WebP and AVIF from one source. What is wrong with calling `.webp().toBuffer()` then `.avif().toBuffer()` on the same pipeline?|||Bạn cần WebP và AVIF từ một nguồn. Sai gì khi gọi `.webp().toBuffer()` rồi `.avif().toBuffer()` trên cùng pipeline?',
             options: [
-              'Transform methods return the same mutable instance, so the second call gives a pipeline with BOTH output formats queued and the result is implementation-defined. Use <code>clone()</code> to fork before the format-specific tail: <code>base.clone().webp()</code> and <code>base.clone().avif()</code> — the source decodes once, each output encodes independently.|||Method transform trả về chính instance mutable, nên lời gọi thứ hai cho một pipeline có CẢ HAI format output queued và kết quả là do cài đặt quyết định. Dùng <code>clone()</code> để rẽ nhánh trước cái đuôi riêng-format: <code>base.clone().webp()</code> và <code>base.clone().avif()</code> — nguồn decode một lần, mỗi output encode độc lập.',
+              'Transform methods return the same mutable instance, so the second call gives a pipeline with BOTH output formats queued and the result is implementation-defined. Use `clone()` to fork before the format-specific tail: `base.clone().webp()` and `base.clone().avif()` — the source decodes once, each output encodes independently.|||Method transform trả về chính instance mutable, nên lời gọi thứ hai cho một pipeline có CẢ HAI format output queued và kết quả là do cài đặt quyết định. Dùng `clone()` để rẽ nhánh trước cái đuôi riêng-format: `base.clone().webp()` và `base.clone().avif()` — nguồn decode một lần, mỗi output encode độc lập.',
               'Nothing is wrong — Sharp resets after each toBuffer()|||Không sai gì — Sharp reset sau mỗi toBuffer()',
               'AVIF must always come first|||AVIF luôn phải đến trước',
               'You must create two separate sharp() instances from the buffer|||Bạn phải tạo hai instance sharp() riêng từ buffer',
@@ -1609,7 +1609,7 @@ Khẳng định trên kích thước OUTPUT, không phải trên việc không c
           {
             question: 'A 758 KB PNG upload passes your file-size, MIME, and magic-byte checks, then costs ~99 MB RSS to process. What is it and what stops it?|||Một upload PNG 758 KB qua được phép kiểm kích thước, MIME, và magic-byte của bạn, rồi tốn ~99 MB RSS để xử lý. Nó là gì và cái gì chặn được?',
             options: [
-              'A decompression bomb — a flat-colour PNG describing 16000×16000 (256 MP) that compresses to almost nothing. Only a PIXEL budget catches it: check <code>metadata.width × metadata.height</code> against a cap (the repo uses 100 MP), plus <code>limitInputPixels</code> on the constructor as a backstop for lying headers, plus a concurrency gate so bursts cannot stack the cost.|||Một decompression bomb — PNG một màu phẳng mô tả 16000×16000 (256 MP) nén còn gần như không có gì. Chỉ ngân sách PIXEL bắt được: kiểm <code>metadata.width × metadata.height</code> so với một trần (kho dùng 100 MP), plus <code>limitInputPixels</code> trên constructor làm lưới đỡ cho header nói dối, plus một cổng concurrency để burst không chồng cost.',
+              'A decompression bomb — a flat-colour PNG describing 16000×16000 (256 MP) that compresses to almost nothing. Only a PIXEL budget catches it: check `metadata.width × metadata.height` against a cap (the repo uses 100 MP), plus `limitInputPixels` on the constructor as a backstop for lying headers, plus a concurrency gate so bursts cannot stack the cost.|||Một decompression bomb — PNG một màu phẳng mô tả 16000×16000 (256 MP) nén còn gần như không có gì. Chỉ ngân sách PIXEL bắt được: kiểm `metadata.width × metadata.height` so với một trần (kho dùng 100 MP), plus `limitInputPixels` trên constructor làm lưới đỡ cho header nói dối, plus một cổng concurrency để burst không chồng cost.',
               'A malformed PNG — reject on DECODE_FAILED|||Một PNG hỏng — loại ở DECODE_FAILED',
               'A progressive PNG — disable progressive decoding|||Một PNG progressive — tắt decode progressive',
               'Normal for large PNGs — raise the server memory limit|||Bình thường với PNG lớn — tăng giới hạn memory server',
@@ -1617,9 +1617,9 @@ Khẳng định trên kích thước OUTPUT, không phải trên việc không c
             correctIndex: 0, points: 1,
           },
           {
-            question: 'Users upload 400×400 avatars. Your pipeline runs <code>.resize({ width: 1200 })</code>. What happens, and what is the fix?|||Người dùng upload avatar 400×400. Pipeline của bạn chạy <code>.resize({ width: 1200 })</code>. Gì xảy ra, và vá thế nào?',
+            question: 'Users upload 400×400 avatars. Your pipeline runs `.resize({ width: 1200 })`. What happens, and what is the fix?|||Người dùng upload avatar 400×400. Pipeline của bạn chạy `.resize({ width: 1200 })`. Gì xảy ra, và vá thế nào?',
             options: [
-              'Sharp upscales 3× to 1200×1200 — measurably 7.6× larger on disk and visibly soft, since interpolation invents pixels that were never captured. Add <code>withoutEnlargement: true</code> so small sources pass through untouched, and in multi-variant pipelines also filter the size list against <code>metadata.width</code> so the oversized variant is never produced at all.|||Sharp phóng to 3× lên 1200×1200 — đo được lớn hơn 7.6× trên đĩa và thấy rõ mềm, vì nội suy bịa ra pixel chưa bao giờ được ghi. Thêm <code>withoutEnlargement: true</code> để nguồn nhỏ đi qua không bị đụng, và trong pipeline nhiều variant cũng lọc danh sách size theo <code>metadata.width</code> để variant quá cỡ không bao giờ được sinh ra.',
+              'Sharp upscales 3× to 1200×1200 — measurably 7.6× larger on disk and visibly soft, since interpolation invents pixels that were never captured. Add `withoutEnlargement: true` so small sources pass through untouched, and in multi-variant pipelines also filter the size list against `metadata.width` so the oversized variant is never produced at all.|||Sharp phóng to 3× lên 1200×1200 — đo được lớn hơn 7.6× trên đĩa và thấy rõ mềm, vì nội suy bịa ra pixel chưa bao giờ được ghi. Thêm `withoutEnlargement: true` để nguồn nhỏ đi qua không bị đụng, và trong pipeline nhiều variant cũng lọc danh sách size theo `metadata.width` để variant quá cỡ không bao giờ được sinh ra.',
               'Nothing — Sharp never upscales|||Không gì — Sharp không bao giờ phóng to',
               'It throws an error you should catch|||Nó throw một lỗi bạn nên bắt',
               'The output stays 400×400 but the file gets larger|||Output giữ 400×400 nhưng file lớn hơn',
@@ -1629,9 +1629,9 @@ Khẳng định trên kích thước OUTPUT, không phải trên việc không c
           {
             question: 'After your WebP re-encode, ~40% of user photos appear rotated 90°. Cause and fix?|||Sau khi re-encode WebP, ~40% ảnh người dùng hiện bị xoay 90°. Nguyên nhân và vá?',
             options: [
-              'Phones store pixels sideways plus an EXIF orientation tag; the re-encode drops the tag, leaving only sideways pixels. Call <code>.rotate()</code> with NO arguments before encoding — it reads each file\'s own orientation and is a no-op for the ~55% that need nothing. Also store <code>info.width</code>/<code>info.height</code> from the output, since <code>metadata</code> dimensions are pre-rotation.|||Điện thoại lưu pixel nằm ngang cộng một thẻ EXIF orientation; việc re-encode làm rơi thẻ, chỉ để lại pixel nằm ngang. Gọi <code>.rotate()</code> KHÔNG tham số trước khi encode — nó đọc orientation riêng của từng file và là no-op cho ~55% không cần gì. Cũng lưu <code>info.width</code>/<code>info.height</code> từ output, vì kích thước <code>metadata</code> là trước-xoay.',
-              'Call <code>.rotate(90)</code> to correct them|||Gọi <code>.rotate(90)</code> để chỉnh chúng',
-              'Use <code>.withMetadata()</code> to keep the EXIF tag — that is a complete fix|||Dùng <code>.withMetadata()</code> để giữ thẻ EXIF — đó là vá hoàn chỉnh',
+              'Phones store pixels sideways plus an EXIF orientation tag; the re-encode drops the tag, leaving only sideways pixels. Call `.rotate()` with NO arguments before encoding — it reads each file\'s own orientation and is a no-op for the ~55% that need nothing. Also store `info.width`/`info.height` from the output, since `metadata` dimensions are pre-rotation.|||Điện thoại lưu pixel nằm ngang cộng một thẻ EXIF orientation; việc re-encode làm rơi thẻ, chỉ để lại pixel nằm ngang. Gọi `.rotate()` KHÔNG tham số trước khi encode — nó đọc orientation riêng của từng file và là no-op cho ~55% không cần gì. Cũng lưu `info.width`/`info.height` từ output, vì kích thước `metadata` là trước-xoay.',
+              'Call `.rotate(90)` to correct them|||Gọi `.rotate(90)` để chỉnh chúng',
+              'Use `.withMetadata()` to keep the EXIF tag — that is a complete fix|||Dùng `.withMetadata()` để giữ thẻ EXIF — đó là vá hoàn chỉnh',
               'A Sharp bug — pin to an older version|||Một bug Sharp — ghim về phiên bản cũ',
             ],
             correctIndex: 0, points: 1,

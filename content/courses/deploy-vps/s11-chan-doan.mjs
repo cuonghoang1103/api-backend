@@ -44,13 +44,13 @@ export default {
 <p>Slide 3–8 thuộc Bài 11.1 (cây bốn bước, lùi hay đi tới, "đang chạy bản nào", đi từ ngoài vào, chu kỳ đo–giả thuyết–kiểm, cuốn sổ), 9–12 thuộc 11.2 (bốn cú hỏng và thời gian của chúng, bảng chữ ký, errno của nginx, curl chia pha), 13–16 thuộc 11.3 (deploy xong mà không đổi, 401 so với 404, lệch lược đồ, "chẳng có gì đổi"), 17–21 thuộc 11.4 (thứ tự kiểm, <code>vmstat</code>, tệp đã xoá còn mở, cạn inode, mã thoát 137/134/139/1) và 22–27 thuộc 11.5 (<code>nghiem-thu.sh</code>, lần chạy đầu 8/12, bắt nó hỏng có chủ đích, nghiệm thu cái máy bằng <code>kiem-vps.sh</code>, một bộ kiểm hỏng giả 57 trên 200 lần, và bốn chương mới). Bốn slide cuối là những sai lầm hay gặp, bảng tra nhanh hai trang và một buổi thực hành 45 phút. Terminal mới đều là output THẬT ghi ngày 29/09/2026 trên "VPS thí nghiệm" — một container Ubuntu 24.04 chạy systemd, sshd, nginx và PostgreSQL mà máy Mac SSH vào như một máy chủ thuê — cộng các lần chạy <code>docker</code> trên Mac.</p>
 </div>
 ${gallery('dv-11', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Hỏng ở bước nào trong bốn bước'], [4, 'Lùi trước, chẩn đoán sau — trừ một ca'], [5, 'Có phải mình vừa gây ra'], [6, 'Đi từ ngoài vào: tầng sâu nhất còn hỏng'], [7, 'Chu kỳ đo → giả thuyết → kiểm'], [8, 'Sổ sự cố thật: sửa đúng, vẫn 502'],
-  [9, 'Bốn cú hỏng, bốn thời gian'], [10, 'Mã × thời gian → tầng nào hỏng'], [11, 'nginx ghi rõ lời gọi hệ thống nào hỏng'], [12, 'curl -w chia một request thành từng pha'],
-  [13, 'Deploy báo xong mà chẳng có gì đổi'], [14, 'Kiểm khói: 401 là có, 404 là ảnh cũ'], [15, '/health 200, API 500: lược đồ đã đi tiếp'], [16, '"Chẳng có gì thay đổi" gần như luôn sai'],
-  [17, 'Thứ tự kiểm: đĩa → RAM → bão hoà → CSDL'], [18, 'vmstat: dòng đầu là quá khứ'], [19, 'Tệp đã xoá còn mở'], [20, 'Cạn inode'], [21, 'Mã thoát 137, 134, 139, 1'],
-  [22, 'nghiem-thu.sh: kiểm từ cửa trước'], [23, 'Lần chạy đầu: 8/12'], [24, 'Bắt bộ kiểm hỏng'], [25, 'Nghiệm thu cái máy trước khi giao'], [26, 'grep -q + pipefail: hỏng giả 57/200'], [27, 'Đi tiếp: Chương 12–15'],
-  [28, 'Sai lầm hay gặp'], [29, 'Bảng tra nhanh (1/2)'], [30, 'Bảng tra nhanh (2/2)'], [31, 'Thực hành chương 11'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['The decision tree: build → transfer → swap → prove, each step with four questions and one command', 'Hỏng ở bước nào trong bốn bước']], [4, ['Roll back first, diagnose later, unless the old version cannot read the new schema', 'Lùi trước, chẩn đoán sau — trừ một ca']], [5, ['Did we just cause it? New symlink, old process (measured on a lab VPS)', 'Có phải mình vừa gây ra']], [6, ['From the outside in: your layer is the DEEPEST one still failing (measured with the app dead)', 'Đi từ ngoài vào: tầng sâu nhất còn hỏng']], [7, ['The measure → hypothesis → test cycle, and ghi.sh, an incident log with times', 'Chu kỳ đo → giả thuyết → kiểm']], [8, ['A real incident log: a correct rollback and still 502; StartLimitBurst refuses even a manual restart', 'Sổ sự cố thật: sửa đúng, vẫn 502']],
+  [9, ['Four failures, four timings, measured again on a lab VPS', 'Bốn cú hỏng, bốn thời gian']], [10, ['The signature table: code × time → which layer failed, the confirming command, the chapter that measured it', 'Mã × thời gian → tầng nào hỏng']], [11, ['errno 111 at connect() is not errno 110 while reading the header; error.log and ss -ltn', 'nginx ghi rõ lời gọi hệ thống nào hỏng']], [12, ['curl -w splits a request into DNS, TCP, TLS, server; and exit codes 6/7/60', 'curl -w chia một request thành từng pha']],
+  [13, ['The deploy says done but nothing changed: symlink, process, front door; three commands, five rows', 'Deploy báo xong mà chẳng có gì đổi']], [14, ['Smoke test: 200/401 means the route is mounted, 404 means an old image/build; khoi.sh exits 1', 'Kiểm khói: 401 là có, 404 là ảnh cũ']], [15, ['/health 200, API 500: renaming the column ten → tieu_de, measured again on PostgreSQL 16', '/health 200, API 500: lược đồ đã đi tiếp']], [16, ['"Nothing has changed" is almost always wrong: certificates, disk, cron, upstream, data, other people', '"Chẳng có gì thay đổi" gần như luôn sai']],
+  [17, ['The order of checks: disk → RAM → saturation → database, and where Linux Chapter 12 fits', 'Thứ tự kiểm: đĩa → RAM → bão hoà → CSDL']], [18, ['vmstat: the first line is the average since boot; 14 yes loops on 10 cores', 'vmstat: dòng đầu là quá khứ']], [19, ['The disk is at 90% and du says 0: a deleted file still open; lsof +L1, truncate through /proc', 'Tệp đã xoá còn mở']], [20, ['40M free and still ENOSPC: out of inodes; df -h and df -i', 'Cạn inode']], [21, ['Exit codes tell the story: 137 OOM, 134 heap exhausted, 139 when node is PID 1, 1 missing configuration', 'Mã thoát 137, 134, 139, 1']],
+  [22, ['nghiem-thu.sh: twelve checks through the front door, and the exit code is the verdict', 'nghiem-thu.sh: kiểm từ cửa trước']], [23, ['The first run: 8/12; Server leaks its version, headers missing, the error handler leaks x-ban, http does not redirect to https', 'Lần chạy đầu: 8/12']], [24, ['Make the checker fail: stop the app ⇒ 4/12, and four checks stay green because they only test nginx', 'Bắt bộ kiểm hỏng']], [25, ['kiem-vps.sh: accepting the machine before hand-over: SSH, ports, firewall, services, backups', 'Nghiệm thu cái máy trước khi giao']], [26, ['grep -q + pipefail: 57 false failures out of 200; drop -q and send output to /dev/null', 'grep -q + pipefail: hỏng giả 57/200']], [27, ['What comes next: Chapter 12 domains and HTTPS, 13 containers and CI, 14 several environments, 15 the final project', 'Đi tiếp: Chương 12–15']],
+  [28, ['Common mistakes', 'Sai lầm hay gặp']], [29, ['Quick reference: Chapter 11 (1/2): the first five minutes', 'Bảng tra nhanh (1/2)']], [30, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']], [31, ['Chapter 11 practice', 'Thực hành chương 11']],
 ])}
 `,
     },
@@ -68,7 +68,7 @@ ${gallery('dv-11', [
 <p class="lead">Under pressure, the failure mode is not ignorance — it is doing the third thing first. This lesson is an order, and the order is more valuable than any individual command in it.</p>
 
 <h3>Before anything: stop the clock</h3>
-${slide('dv-11', 4, 'Lùi trước, chẩn đoán sau — trừ khi bản cũ không đọc được lược đồ mới')}
+${slide('dv-11', 4, 'Roll back first, diagnose later, unless the old version cannot read the new schema')}
 <p>Chapter 6 measured a rollback at 140 milliseconds, and 6.3 measured a bad version writing 240 poisoned rows in 18.6 seconds. Those two numbers together settle the sequencing argument: <strong>if a deploy went out in the last hour, roll back first and diagnose afterwards.</strong> You lose nothing — the artifact is still there — and every second you spend understanding the problem is a second the broken version keeps writing.</p>
 
 <div class="callout warn">
@@ -76,7 +76,7 @@ ${slide('dv-11', 4, 'Lùi trước, chẩn đoán sau — trừ khi bản cũ kh
 </div>
 
 <h3>Question 1 — did I cause this?</h3>
-${slide('dv-11', 5, 'Có phải mình vừa gây ra? Symlink mới, tiến trình cũ — đo trên VPS thí nghiệm')}
+${slide('dv-11', 5, 'Did we just cause it? New symlink, old process (measured on a lab VPS)')}
 <pre><code class="language-bash">git log --oneline -5                          <span class="tok-comment"># co gi vua ra?</span>
 ls -lt /srv/vps/nt/nhat-ky/ | head -3         <span class="tok-comment"># lan deploy cuoi luc nao?</span>
 readlink -f /srv/vps/nt/hien-tai              <span class="tok-comment"># dang chay ban NAO?</span></code></pre>
@@ -100,7 +100,7 @@ doi link  : 2026-09-29 14:23:20</div>
 <div class="callout ok"><p><strong>Why <code>/proc/PID/cwd</code> beats everything else.</strong> The deploy log says what the script <em>intended</em>; the symlink says what the next start <em>will</em> run; only <code>/proc/PID/cwd</code> (and <code>/proc/PID/exe</code> for a compiled binary) says where <em>this</em> process is running from. For a container the equivalent is <code>docker inspect -f '{{.Image}}' name</code> compared against the digest you just pushed (Chapter 2).</p></div>
 
 <h3>Which of the four steps broke?</h3>
-${slide('dv-11', 3, 'Cây quyết định: dựng → chuyển → tráo → chứng minh, mỗi bước bốn câu hỏi và một lệnh')}
+${slide('dv-11', 3, 'The decision tree: build → transfer → swap → prove, each step with four questions and one command')}
 <p>When the answer to Question 1 is "yes, we just deployed", the next question is not "what error" but "which <em>step</em>". Section 0 split a deploy into four steps — build an artifact, move it to the machine, swap it in, prove it works — and every chapter since measured one way a step fails quietly. The tree on the slide walks them left to right in that order; the first step that answers "no" is the broken one, and everything after it is a symptom.</p>
 <table>
 <tr><th>Step</th><th>Checkable questions</th><th>First command</th><th>Measured in</th></tr>
@@ -127,7 +127,7 @@ ${slide('dv-11', 3, 'Cây quyết định: dựng → chuyển → tráo → ch�
 <p>That fourth row is the one people forget, and Chapter 6 measured it: a rollback that worked perfectly while every user was served the rolled-back version for five minutes, because a cache sat in front. Status 200, sub-second, entirely wrong.</p>
 
 <h3>Question 3 — how far in does it break?</h3>
-${slide('dv-11', 6, 'Đi từ ngoài vào: tầng SÂU NHẤT còn hỏng mới là tầng của bạn — đo khi app chết')}
+${slide('dv-11', 6, 'From the outside in: your layer is the DEEPEST one still failing (measured with the app dead)')}
 <p>Chapter 9 established that a check only proves the exact path it exercises. Walking inwards separates the layers in four commands:</p>
 
 <pre><code class="language-bash">curl -sI https://vidu.com/            <span class="tok-comment"># DNS + TLS + tuong lua + proxy + app</span>
@@ -184,7 +184,7 @@ psql select 1            1</div>
 
 
 <h3>The loop: measure, hypothesise, test — and write it down</h3>
-${slide('dv-11', 7, 'Chu kỳ đo → giả thuyết → kiểm, và ghi.sh — sổ sự cố có giờ')}
+${slide('dv-11', 7, 'The measure → hypothesis → test cycle, and ghi.sh, an incident log with times')}
 <p>"Change one thing at a time" is half of it. The other half is <em>order</em>: measure before changing anything (read only, fix nothing), state one hypothesis as one sentence, pick a command that could <em>disprove</em> it, and only then change exactly one thing and measure again with the very same command you started with. If the check does not match, go back to measuring with the new facts — do not stack a second change on top of the first. The Linux &amp; Bash course, Chapter 12, teaches the same loop for diagnosing the machine itself (six steps, with a timeline); here is the short version for deploys.</p>
 <p>Writing things down during an incident sounds slow; it is cheap if the shell does it for you. These three lines, loaded with <code>source ghi.sh</code>, turn every command you run through <code>ghi</code> into a timestamped line in today&#39;s incident notebook, output included:</p>
 <pre><code class="language-bash"># ghi.sh — nap bang: source ghi.sh ; moi lenh chay qua "ghi" deu vao so su co
@@ -199,7 +199,7 @@ gt()  { echo "\$(date +%T)  GIA THUYET: \$*" | tee -a "\$SO"; }</code></pre>
 </table>
 
 <h3>A real notebook: the right fix, still 502</h3>
-${slide('dv-11', 8, 'Sổ sự cố thật: lùi đúng mà vẫn 502 — StartLimitBurst từ chối cả restart tay')}
+${slide('dv-11', 8, 'A real incident log: a correct rollback and still 502; StartLimitBurst refuses even a manual restart')}
 <p>To test the loop I deployed a <code>v3</code> deliberately missing the <code>BAN</code> file (the app reads it at start-up), then handled it using only <code>ghi</code> and <code>gt</code>. Here is the notebook, with a few repeated lines cut:</p>
 <div class="out">14:28:39  $ curl -s -o /dev/null -w %{http_code}\\n --cacert /etc/nginx/vidu.crt https://vidu.local/
 502
@@ -733,8 +733,8 @@ ThreadingHTTPServer(('127.0.0.1', 8080), H).serve_forever()</code></pre>
 <p class="lead">A status code tells you which layer answered. The time it took tells you which layer failed. Together they identify the problem before you have opened a single log file.</p>
 
 <h3>Four failures, measured</h3>
-${slide('dv-11', 9, 'Bốn cú hỏng, bốn thời gian — đo lại trên VPS thí nghiệm')}
-${slide('dv-11', 10, 'Bảng chữ ký: mã × thời gian → tầng nào hỏng, lệnh xác nhận, chương đã đo')}
+${slide('dv-11', 9, 'Four failures, four timings, measured again on a lab VPS')}
+${slide('dv-11', 10, 'The signature table: code × time → which layer failed, the confirming command, the chapter that measured it')}
 <p>One nginx, one application, four deliberately different problems behind it — a working route, an application error, a dead upstream port, and an upstream that takes longer than <code>proxy_read_timeout 2s</code>:</p>
 
 <div class="out">  /       → ma=200  0.007129s
@@ -784,7 +784,7 @@ done</code></pre>
 </table>
 
 <h3>What nginx writes down</h3>
-${slide('dv-11', 11, 'errno 111 ở connect() khác errno 110 khi đọc header — error.log và ss -ltn')}
+${slide('dv-11', 11, 'errno 111 at connect() is not errno 110 while reading the header; error.log and ss -ltn')}
 <div class="out">[error] connect() failed (111: Connection refused) while connecting to
         upstream, client: 127.0.0.1, server: , request: "GET /chet HTTP/1.1"
 
@@ -804,7 +804,7 @@ ${slide('dv-11', 11, 'errno 111 ở connect() khác errno 110 khi đọc header 
 </div>
 
 <h3>The case with no status code at all</h3>
-${slide('dv-11', 12, 'curl -w chia request thành DNS, TCP, TLS, máy chủ — và mã thoát 6/7/60')}
+${slide('dv-11', 12, 'curl -w splits a request into DNS, TCP, TLS, server; and exit codes 6/7/60')}
 <p>When <code>curl</code> returns nothing, the breakdown flags say where it stopped:</p>
 
 <pre><code class="language-bash">curl -s -o /dev/null --max-time 10 \\
@@ -1140,7 +1140,7 @@ basename "\$(readlink -f /srv/vps/nt/hien-tai)"   <span class="tok-comment"># ma
 <p class="lead">Every entry below is a symptom this course measured, with the command that confirms it and the lesson that produced the number. It is a lookup table, and it is meant to be read in an incident rather than before one.</p>
 
 <h3>1. The deploy reported success and nothing changed</h3>
-${slide('dv-11', 13, 'Deploy báo xong mà không đổi: symlink, tiến trình, cửa trước — ba lệnh, năm hàng')}
+${slide('dv-11', 13, 'The deploy says done but nothing changed: symlink, process, front door; three commands, five rows')}
 <pre><code class="language-bash">curl -s http://cua-truoc/ban                       <span class="tok-comment"># nguoi dung thay ban nao</span>
 basename "\$(readlink -f /srv/vps/nt/hien-tai)"     <span class="tok-comment"># symlink tro dau</span>
 ss -ltnp | grep ':3391 '                            <span class="tok-comment"># tien trinh nao dang giu cong</span></code></pre>
@@ -1155,7 +1155,7 @@ ss -ltnp | grep ':3391 '                            <span class="tok-comment"># 
 <p>The first two rows are the ones measured in Lesson 11.1: the symlink said <code>v2</code>, <code>/proc/PID/cwd</code> said <code>v1</code>, and the process had started three seconds before the link changed. Run the three commands — <code>readlink -f</code> on the symlink, <code>readlink /proc/\$PID/cwd</code>, <code>curl</code> on the front door — before guessing; together they pick the row for you.</p>
 
 <h3>2. A route returns 404 that worked yesterday</h3>
-${slide('dv-11', 14, 'Kiểm khói: 200/401 là route đã gắn, 404 là ảnh/bản dựng cũ — khoi.sh thoát 1')}
+${slide('dv-11', 14, 'Smoke test: 200/401 means the route is mounted, 404 means an old image/build; khoi.sh exits 1')}
 <p>A stale or partial build: the process started, <code>/health</code> passes, and one router was never mounted. 7.4 measured the check that catches it — an unauthenticated GET returning <strong>401 means mounted</strong>, <strong>404 means missing</strong>. A full clean redeploy is the fix; a <code>--no-build</code> shortcut is usually the cause.</p>
 
 <p>Measured on the lab VPS, with <code>/api/v1/lich-moi</code> standing for "the route this release added" — the running build does not have it:</p>
@@ -1178,7 +1178,7 @@ thoat=1</div>
 <p>Two details matter. The list must hold at least one route <em>new in this release</em>, otherwise an old build passes every line. And the check accepts 401 on purpose: <code>curl -sf</code> would call a protected route "broken" on every deploy (7.4 measured exactly that). This is the lesson of 02/07 on the real project: a <code>--no-build</code> deploy kept the old image, <code>/health</code> was green, and the GIF route answered 404.</p>
 
 <h3>3. Every request returns 500 but /health returns 200</h3>
-${slide('dv-11', 15, '/health 200, API 500: đổi tên cột ten → tieu_de, đo lại trên PostgreSQL 16')}
+${slide('dv-11', 15, '/health 200, API 500: renaming the column ten → tieu_de, measured again on PostgreSQL 16')}
 <pre><code class="language-bash">curl -s http://cua-truoc/api/v1/bai | head -c 200
 psql -d nt -c "\\d ten_bang"                        <span class="tok-comment"># cot ma ma cu doc CO khong?</span></code></pre>
 
@@ -1267,7 +1267,7 @@ restarting Restarting=true ExitCode=1 RestartCount=6</div>
 </table>
 
 <h3>The two questions that end most of these</h3>
-${slide('dv-11', 16, '"Chẳng có gì thay đổi" gần như luôn sai: chứng chỉ, đĩa, cron, phía trên, dữ liệu, người khác')}
+${slide('dv-11', 16, '"Nothing has changed" is almost always wrong: certificates, disk, cron, upstream, data, other people')}
 <div class="kv-grid">
 <div class="kv"><span class="k">what version is actually serving?</span><span class="v">from the front door, not from the machine. Nearly half the entries above resolve here</span></div>
 <div class="kv"><span class="k">what changed, and when?</span><span class="v">the deploy log with timestamps, the git log, and the migration ledger. Three commands</span></div>
@@ -1529,7 +1529,7 @@ ${slide('dv-11', 16, '"Chẳng có gì thay đổi" gần như luôn sai: chứn
 <p class="lead">Resource problems all present the same way — the site is slow, or intermittently broken — and they need completely different fixes. The commands below are chosen to separate them in as few steps as possible.</p>
 
 <h3>Everything is slow</h3>
-${slide('dv-11', 18, 'vmstat: dòng đầu là trung bình từ lúc khởi động — 14 vòng yes trên 10 nhân')}
+${slide('dv-11', 18, 'vmstat: the first line is the average since boot; 14 yes loops on 10 cores')}
 <pre><code>vmstat 1 5           <span class="tok-comment"># cot r, si/so, wa — mot lenh loai duoc ba kha nang</span>
 <span class="tok-comment"># DONG DAU la trung binh tu luc khoi dong — BO QUA no</span></code></pre>
 
@@ -1588,8 +1588,8 @@ psql -c "select count(*) from pg_locks where not granted;"</code></pre>
 <p>And if it started immediately after a restore, check statistics before anything else — 10.2 measured the same query at 2.5× slower with the planner estimating 834 rows instead of 124,946, purely because <code>ANALYZE</code> had not run.</p>
 
 <h3>The disk is full</h3>
-${slide('dv-11', 19, 'Đĩa 90% mà du nói 0: tệp đã xoá còn mở — lsof +L1, cắt cụt qua /proc')}
-${slide('dv-11', 20, 'Còn 40M trống mà ENOSPC: cạn inode — df -h và df -i')}
+${slide('dv-11', 19, 'The disk is at 90% and du says 0: a deleted file still open; lsof +L1, truncate through /proc')}
+${slide('dv-11', 20, '40M free and still ENOSPC: out of inodes; df -h and df -i')}
 <pre><code>df -h; df -i                    <span class="tok-comment"># HAI lenh: khoi va inode can hoan toan khac nhau</span>
 lsof -nP +L1 | head             <span class="tok-comment"># tep DA XOA ma con mo</span>
 du -sh /var/log/* /srv/*/ban/* 2>/dev/null | sort -h | tail -5</code></pre>
@@ -1626,7 +1626,7 @@ tmpfs            2000  2000     0  100% /srv/tai-len</div>
 </div>
 
 <h3>It keeps restarting</h3>
-${slide('dv-11', 21, 'Mã thoát kể chuyện: 137 OOM, 134 hết heap, 139 khi node là PID 1, 1 thiếu cấu hình')}
+${slide('dv-11', 21, 'Exit codes tell the story: 137 OOM, 134 heap exhausted, 139 when node is PID 1, 1 missing configuration')}
 <pre><code class="language-bash">dmesg | grep -i 'killed process' | tail -3
 systemctl status ung-dung | head -20
 grep oom_kill /sys/fs/cgroup/system.slice/ung-dung.service/memory.events   <span class="tok-comment"># cgroup v2</span></code></pre>
@@ -1659,7 +1659,7 @@ node-thoat=134</div>
 <div class="pitfall co-tieu-de"><p><strong>Do not read 139 as "a native module crashed" before checking PID 1.</strong> In a container, run Node under an init — <code>docker run --init</code>, or <code>init: true</code> in Compose — and the heap-limit exit becomes the documented 134 again. It also fixes the two older PID-1 problems: signals like SIGTERM being ignored without a handler, and zombie processes nobody reaps (Linux &amp; Bash, Chapter 12).</p></div>
 
 <h3>The order to check in</h3>
-${slide('dv-11', 17, 'Thứ tự kiểm: đĩa → RAM → bão hoà → CSDL, và chỗ của Linux Chương 12')}
+${slide('dv-11', 17, 'The order of checks: disk → RAM → saturation → database, and where Linux Chapter 12 fits')}
 <p>Because these interact, and checking in the wrong order wastes the most time:</p>
 <p>This order is the deploy-sized version. The full machine diagnosis — the read-only 60-second sweep, the dead/slow/strange tree, <code>namei</code> for permissions, CRLF in scripts, zombies, clock and certificate problems — is <strong>Linux &amp; Bash, Chapter 12</strong>; open it when the four checks below come back clean and the machine still misbehaves.</p>
 
@@ -2054,7 +2054,7 @@ catch(e){ s.writeHead(500,{"content-type":"text/plain"});
 
 
 <h3>A reusable version: nghiem-thu.sh</h3>
-${slide('dv-11', 22, 'nghiem-thu.sh: mười hai phép kiểm từ cửa trước, mã thoát là kết luận')}
+${slide('dv-11', 22, 'nghiem-thu.sh: twelve checks through the front door, and the exit code is the verdict')}
 <p>The fifteen checks above were written for one stack. Here is the idea as a script you can keep, rebuilt on this chapter&#39;s lab VPS with twelve checks: every one goes through the front door (<code>https://vidu.local</code>), checks content and headers rather than status alone, and the exit code is the verdict — so the deploy script can call it as its last step and roll back on anything but 0.</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # nghiem-thu.sh — kiem he thong TU CUA TRUOC, nhu nguoi dung
@@ -2088,7 +2088,7 @@ echo "── dat $dat / hong $hong ──"; [ "$hong" -eq 0 ]</code></pre>
 </table>
 
 <h3>First run on the lab VPS: 8 of 12, four real findings</h3>
-${slide('dv-11', 23, 'Lần chạy đầu: 8/12 — Server lộ phiên bản, thiếu header, handler lỗi lộ x-ban, http không chuyển https')}
+${slide('dv-11', 23, 'The first run: 8/12; Server leaks its version, headers missing, the error handler leaks x-ban, http does not redirect to https')}
 <p>The lab stack started the way most student stacks start: nginx with defaults, and the application&#39;s "debug" error handler still on (<code>LO_LOI=1</code>). The first run:</p>
 <div class="out">$ bash nghiem-thu.sh; echo "thoat=$?"
   ✓ 1. trang chu 200 + noi dung that
@@ -2139,7 +2139,7 @@ $ bash nghiem-thu.sh | tail -1; bash nghiem-thu.sh | tail -1; bash nghiem-thu.sh
 ── dat 12 / hong 0 ──</div>
 
 <h3>Make it fail on purpose</h3>
-${slide('dv-11', 24, 'Bắt bộ kiểm hỏng: dừng app ⇒ 4/12, và bốn phép vẫn xanh vì chỉ kiểm nginx')}
+${slide('dv-11', 24, 'Make the checker fail: stop the app ⇒ 4/12, and four checks stay green because they only test nginx')}
 <p>A suite that goes green is evidence about the suite. So stop the application and run it again:</p>
 <div class="out">$ sudo systemctl stop ung-dung
 $ bash nghiem-thu.sh; echo "thoat=$?"
@@ -2160,7 +2160,7 @@ thoat=1</div>
 <p>It goes red and exits 1 — good: it would trigger a rollback. But look at what stayed green with the application dead: checks 7, 8, 11 and 12 test <em>nginx</em> alone (the <code>always</code> on <code>add_header</code> puts the header even on the 502 page). They are not wrong, they are just not evidence that the application works; count only checks 1–6 and 9–10 as "the app is alive". Every check should be seen red at least once, and the easiest way is to break its target deliberately, as here.</p>
 
 <h3>Accepting the machine, not just the app: kiem-vps.sh</h3>
-${slide('dv-11', 25, 'kiem-vps.sh: nghiệm thu cái máy trước khi giao — SSH, cổng, tường lửa, dịch vụ, sao lưu')}
+${slide('dv-11', 25, 'kiem-vps.sh: accepting the machine before hand-over: SSH, ports, firewall, services, backups')}
 <p><code>nghiem-thu.sh</code> proves the <em>system</em> answers correctly today. Before you hand a VPS to a team — or to the examiner of your group project — the <em>machine</em> needs its own acceptance: will it still be safe and still come back after a reboot next month? Ten read-only checks, run with <code>sudo</code> on the server:</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # kiem-vps.sh — nghiem thu CAI MAY truoc khi giao (chay bang sudo, chi DOC)
@@ -2219,7 +2219,7 @@ cong mo ra ngoai: 22 80 443
 <div class="callout ok"><p><strong>When to use which, and when not.</strong> <code>nghiem-thu.sh</code>: after every deploy, from the deploy script, and from another machine on a timer (Chapter 9). <code>kiem-vps.sh</code>: when a machine is built or changes hands, and once a month. Neither replaces a restore test, and neither should be pointed at a server that is not yours — twelve requests are nothing, but running them in a loop against somebody else&#39;s site is a load test they did not agree to.</p></div>
 
 <h3>The checker that failed 57 times in 200</h3>
-${slide('dv-11', 26, 'grep -q + pipefail: bộ kiểm hỏng giả 57/200 lần — bỏ -q, đẩy ra /dev/null')}
+${slide('dv-11', 26, 'grep -q + pipefail: 57 false failures out of 200; drop -q and send output to /dev/null')}
 <p>The first draft of <code>kiem-vps.sh</code> used <code>grep -q</code>, and on its first run reported check 5 (automatic security updates) as failed on a machine where it was correctly configured. Rerunning gave a different answer. Measured:</p>
 <pre><code class="language-bash">set -o pipefail
 a=0; b=0
@@ -2237,7 +2237,7 @@ grep &gt;/dev/null : hong 0 / 200</div>
 <p><code>grep -q</code> exits the moment it finds a match. <code>apt-config dump</code> is still writing its 245 lines; its next write hits a closed pipe, it dies of SIGPIPE, and under <code>pipefail</code> the pipeline&#39;s status is that failure — so a correct machine "fails" — 57 times in 200 on that run, 153 in 200 when the video rebuilt the same lab on another day. The number itself jumps between runs and machines, which is exactly what "flaky" means. Remove <code>-q</code> and send the output to <code>/dev/null</code>: <code>grep</code> reads everything, the writer finishes, 200 out of 200. The same trap hides in any <code>big-command | grep -q</code>, <code>| head -1</code> or <code>| head</code> under <code>pipefail</code>. A flaky checker is worse than none: it teaches everyone to ignore red — Chapter 9 measured a monitor that stayed red for 26 days until nobody read it.</p>
 
 <h3>Where the course goes next: Chapters 12–15</h3>
-${slide('dv-11', 27, 'Đi tiếp: Chương 12 tên miền và HTTPS, 13 container và CI, 14 nhiều môi trường, 15 dự án cuối khoá')}
+${slide('dv-11', 27, 'What comes next: Chapter 12 domains and HTTPS, 13 containers and CI, 14 several environments, 15 the final project')}
 <p>Sections 0–11 are the core: one machine, the four steps, and everything that goes wrong between them. Four newer chapters take the same machine onto the real Internet and past one server, and each reuses what you built here:</p>
 <table>
 <tr><th>Chapter</th><th>What it adds</th><th>What it reuses from here</th></tr>
@@ -2692,8 +2692,8 @@ ${slide('dv-11', 27, 'Đi tiếp: Chương 12 tên miền và HTTPS, 13 containe
 <li>I can find memory, disk and inode problems in order, and explain exit codes 137, 134 and 139.</li>
 <li>I can run an acceptance check from the front door and a machine check before hand-over — and have seen both fail on purpose.</li>
 </ul>
-${slide('dv-11', 29, 'Bảng tra nhanh Chương 11 (1/2): năm phút đầu')}
-${slide('dv-11', 30, 'Bảng tra nhanh Chương 11 (2/2): tài nguyên và nghiệm thu')}
+${slide('dv-11', 29, 'Quick reference: Chapter 11 (1/2): the first five minutes')}
+${slide('dv-11', 30, 'Quick reference: Chapter 11 (2/2): resources and acceptance')}
 </div>
 
 <div class="ml-vi">

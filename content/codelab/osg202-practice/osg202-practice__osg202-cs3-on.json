@@ -1,0 +1,482 @@
+{
+  "trackSlug": "osg202-practice",
+  "moduleSlug": "osg202-cs3-on",
+  "lesson": {
+    "course": "operating-systems",
+    "slug": "osg202-cs3-on"
+  },
+  "exercises": [
+    {
+      "title": "Threads in Java and Node: which cure fits?",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "event loop",
+        "libuv pool",
+        "atomic",
+        "virtual thread",
+        "lock order"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Read the symptom, then choose the change that touches the cause.</p><p><i>This set has 5 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đọc triệu chứng, rồi chọn thay đổi chạm đúng nguyên nhân.</p><p><i>Bộ này có 5 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Is the thread computing or waiting?|||Luồng đang tính hay đang chờ?",
+        "Ask on which thread the code runs.|||Hỏi đoạn code chạy trên luồng nào."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Threads in Java and Node: which cure fits?\n\nAnswer in the answer panel (no code needed).\n\n1. While one user exports a PDF (2 s of JavaScript), even /health does not answer. The machine has 8 cores and 7 of them are idle. What helps?Khi một người dùng xuất PDF (2 giây JavaScript), ngay cả /health cũng không trả lời. Máy có 8 nhân và 7 nhân đang rảnh. Cách nào giúp được?\n2. Four calls of crypto.pbkdf2 (callback version) at the same time take 1 s together, eight take 2 s. The machine has 8 cores. Why?Bốn lời gọi crypto.pbkdf2 (bản callback) cùng lúc mất 1 giây, tám lời gọi mất 2 giây. Máy có 8 nhân. Vì sao?\n3. Four Java threads run balance += x on a volatile long. The final sum is wrong. Which change is correct?Bốn luồng Java chạy balance += x trên một volatile long. Tổng cuối bị sai. Sửa thế nào mới đúng?\n4. A service with virtual threads calls three slow services per request and is fine. A second one computes prime numbers and got no faster. Why?Một dịch vụ dùng virtual thread, mỗi request gọi ba dịch vụ chậm, chạy tốt. Dịch vụ thứ hai tính số nguyên tố thì không nhanh hơn. Vì sao?\n5. Two transfers, A to B and B to A, lock \"from\" first and \"to\" second. Sometimes both hang. What is the usual cure?Hai lượt chuyển tiền, A sang B và B sang A, đều khoá \"from\" trước, \"to\" sau. Đôi khi cả hai treo. Cách chữa thường dùng là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Threads in Java and Node: which cure fits? — answer key\n\n1. While one user exports a PDF (2 s of JavaScript), even /health does not answer. The machine has 8 cores and 7 of them are idle. What helps?Khi một người dùng xuất PDF (2 giây JavaScript), ngay cả /health cũng không trả lời. Máy có 8 nhân và 7 nhân đang rảnh. Cách nào giúp được?\n   Answer: c) Move the export to a worker thread or a job queueChuyển việc xuất sang worker thread hoặc hàng đợi công việc\n   All JavaScript of the process runs on one thread. async and Promise only change when the code runs, not where. The pool of libuv serves fs, dns and crypto, not your own loops.VI: Mọi JavaScript của tiến trình chạy trên một luồng. async và Promise chỉ đổi lúc chạy, không đổi nơi chạy. Pool của libuv phục vụ fs, dns, crypto chứ không phải vòng lặp của bạn.\n\n2. Four calls of crypto.pbkdf2 (callback version) at the same time take 1 s together, eight take 2 s. The machine has 8 cores. Why?Bốn lời gọi crypto.pbkdf2 (bản callback) cùng lúc mất 1 giây, tám lời gọi mất 2 giây. Máy có 8 nhân. Vì sao?\n   Answer: a) The libuv pool has four threads by defaultPool của libuv mặc định có bốn luồng\n   The fifth call waits for a free thread. UV_THREADPOOL_SIZE changes the number, up to the cores it makes sense.VI: Lời gọi thứ năm phải chờ luồng trống. UV_THREADPOOL_SIZE đổi được con số này, tăng tới bằng số nhân thì còn có ích.\n\n3. Four Java threads run balance += x on a volatile long. The final sum is wrong. Which change is correct?Bốn luồng Java chạy balance += x trên một volatile long. Tổng cuối bị sai. Sửa thế nào mới đúng?\n   Answer: b) Use AtomicLong.addAndGetDùng AtomicLong.addAndGet\n   += is read, add, write. volatile makes each single read and write visible, but another thread can still come between them.VI: += gồm đọc, cộng, ghi. volatile làm từng lần đọc, ghi được nhìn thấy ngay, nhưng luồng khác vẫn chen vào giữa được.\n\n4. A service with virtual threads calls three slow services per request and is fine. A second one computes prime numbers and got no faster. Why?Một dịch vụ dùng virtual thread, mỗi request gọi ba dịch vụ chậm, chạy tốt. Dịch vụ thứ hai tính số nguyên tố thì không nhanh hơn. Vì sao?\n   Answer: b) Virtual threads save waiting time, not computing timeVirtual thread đỡ được thời gian chờ, không đỡ được thời gian tính\n   While a virtual thread waits, its carrier serves another one. A computing thread never leaves its carrier, so the number of cores is the limit as before.VI: Khi virtual thread chờ, luồng mang nó phục vụ việc khác. Luồng đang tính thì không rời luồng mang, nên giới hạn vẫn là số nhân như trước.\n\n5. Two transfers, A to B and B to A, lock \"from\" first and \"to\" second. Sometimes both hang. What is the usual cure?Hai lượt chuyển tiền, A sang B và B sang A, đều khoá \"from\" trước, \"to\" sau. Đôi khi cả hai treo. Cách chữa thường dùng là gì?\n   Answer: c) Always lock the account with the smaller id firstLuôn khoá tài khoản có id nhỏ hơn trước\n   With one global order no circle of waiting can arise. A delay only makes the deadlock rarer.VI: Có một thứ tự chung thì không thể sinh vòng chờ. Làm trễ chỉ khiến deadlock hiếm hơn.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>c)</b> Move the export to a worker thread or a job queue<br><i style=\"opacity:.75\">Chuyển việc xuất sang worker thread hoặc hàng đợi công việc</i></p><p>All JavaScript of the process runs on one thread. async and Promise only change when the code runs, not where. The pool of libuv serves fs, dns and crypto, not your own loops.</p><p><i>VI: Mọi JavaScript của tiến trình chạy trên một luồng. async và Promise chỉ đổi lúc chạy, không đổi nơi chạy. Pool của libuv phục vụ fs, dns, crypto chứ không phải vòng lặp của bạn.</i></p></li><li><p><b>a)</b> The libuv pool has four threads by default<br><i style=\"opacity:.75\">Pool của libuv mặc định có bốn luồng</i></p><p>The fifth call waits for a free thread. UV_THREADPOOL_SIZE changes the number, up to the cores it makes sense.</p><p><i>VI: Lời gọi thứ năm phải chờ luồng trống. UV_THREADPOOL_SIZE đổi được con số này, tăng tới bằng số nhân thì còn có ích.</i></p></li><li><p><b>b)</b> Use AtomicLong.addAndGet<br><i style=\"opacity:.75\">Dùng AtomicLong.addAndGet</i></p><p>+= is read, add, write. volatile makes each single read and write visible, but another thread can still come between them.</p><p><i>VI: += gồm đọc, cộng, ghi. volatile làm từng lần đọc, ghi được nhìn thấy ngay, nhưng luồng khác vẫn chen vào giữa được.</i></p></li><li><p><b>b)</b> Virtual threads save waiting time, not computing time<br><i style=\"opacity:.75\">Virtual thread đỡ được thời gian chờ, không đỡ được thời gian tính</i></p><p>While a virtual thread waits, its carrier serves another one. A computing thread never leaves its carrier, so the number of cores is the limit as before.</p><p><i>VI: Khi virtual thread chờ, luồng mang nó phục vụ việc khác. Luồng đang tính thì không rời luồng mang, nên giới hạn vẫn là số nhân như trước.</i></p></li><li><p><b>c)</b> Always lock the account with the smaller id first<br><i style=\"opacity:.75\">Luôn khoá tài khoản có id nhỏ hơn trước</i></p><p>With one global order no circle of waiting can arise. A delay only makes the deadlock rarer.</p><p><i>VI: Có một thứ tự chung thì không thể sinh vòng chờ. Làm trễ chỉ khiến deadlock hiếm hơn.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>While one user exports a PDF (2 s of JavaScript), even /health does not answer. The machine has 8 cores and 7 of them are idle. What helps?</p><p style=\"opacity:.75;font-size:.92em\"><i>Khi một người dùng xuất PDF (2 giây JavaScript), ngay cả /health cũng không trả lời. Máy có 8 nhân và 7 nhân đang rảnh. Cách nào giúp được?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Wrap the loop in a Promise, so that it runs beside the other requests<br><i style=\"opacity:.75\">Bọc vòng lặp trong một Promise để nó chạy bên cạnh các request khác</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Raise UV_THREADPOOL_SIZE to 16<br><i style=\"opacity:.75\">Nâng UV_THREADPOOL_SIZE lên 16</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Move the export to a worker thread or a job queue<br><i style=\"opacity:.75\">Chuyển việc xuất sang worker thread hoặc hàng đợi công việc</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Declare the route handler as async<br><i style=\"opacity:.75\">Khai báo hàm xử lý route là async</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>All JavaScript of the process runs on one thread. async and Promise only change when the code runs, not where. The pool of libuv serves fs, dns and crypto, not your own loops.</p><p><i>VI: Mọi JavaScript của tiến trình chạy trên một luồng. async và Promise chỉ đổi lúc chạy, không đổi nơi chạy. Pool của libuv phục vụ fs, dns, crypto chứ không phải vòng lặp của bạn.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p>Four calls of crypto.pbkdf2 (callback version) at the same time take 1 s together, eight take 2 s. The machine has 8 cores. Why?</p><p style=\"opacity:.75;font-size:.92em\"><i>Bốn lời gọi crypto.pbkdf2 (bản callback) cùng lúc mất 1 giây, tám lời gọi mất 2 giây. Máy có 8 nhân. Vì sao?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The libuv pool has four threads by default<br><i style=\"opacity:.75\">Pool của libuv mặc định có bốn luồng</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The kernel gives Node only four cores<br><i style=\"opacity:.75\">Kernel chỉ cho Node bốn nhân</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "pbkdf2 runs on the main thread<br><i style=\"opacity:.75\">pbkdf2 chạy trên luồng chính</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "JavaScript numbers are too slow for eight<br><i style=\"opacity:.75\">Số trong JavaScript quá chậm cho tám việc</i>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The fifth call waits for a free thread. UV_THREADPOOL_SIZE changes the number, up to the cores it makes sense.</p><p><i>VI: Lời gọi thứ năm phải chờ luồng trống. UV_THREADPOOL_SIZE đổi được con số này, tăng tới bằng số nhân thì còn có ích.</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p>Four Java threads run <code>balance += x</code> on a <code>volatile long</code>. The final sum is wrong. Which change is correct?</p><p style=\"opacity:.75;font-size:.92em\"><i>Bốn luồng Java chạy <code>balance += x</code> trên một <code>volatile long</code>. Tổng cuối bị sai. Sửa thế nào mới đúng?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Call Thread.sleep(1) after each step<br><i style=\"opacity:.75\">Gọi Thread.sleep(1) sau mỗi bước</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Use AtomicLong.addAndGet<br><i style=\"opacity:.75\">Dùng AtomicLong.addAndGet</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Use volatile double, which is wider<br><i style=\"opacity:.75\">Dùng volatile double, vì nó rộng hơn</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Read the variable twice before writing<br><i style=\"opacity:.75\">Đọc biến hai lần trước khi ghi</i>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>+= is read, add, write. volatile makes each single read and write visible, but another thread can still come between them.</p><p><i>VI: += gồm đọc, cộng, ghi. volatile làm từng lần đọc, ghi được nhìn thấy ngay, nhưng luồng khác vẫn chen vào giữa được.</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p>A service with virtual threads calls three slow services per request and is fine. A second one computes prime numbers and got no faster. Why?</p><p style=\"opacity:.75;font-size:.92em\"><i>Một dịch vụ dùng virtual thread, mỗi request gọi ba dịch vụ chậm, chạy tốt. Dịch vụ thứ hai tính số nguyên tố thì không nhanh hơn. Vì sao?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The JVM turns them off for loops<br><i style=\"opacity:.75\">JVM tắt chúng khi gặp vòng lặp</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Virtual threads save waiting time, not computing time<br><i style=\"opacity:.75\">Virtual thread đỡ được thời gian chờ, không đỡ được thời gian tính</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Prime numbers need a larger stack<br><i style=\"opacity:.75\">Tính số nguyên tố cần ngăn xếp lớn hơn</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Virtual threads always run on one single core, whatever the machine offers<br><i style=\"opacity:.75\">Virtual thread luôn chạy trên đúng một nhân, dù máy có bao nhiêu nhân</i>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>While a virtual thread waits, its carrier serves another one. A computing thread never leaves its carrier, so the number of cores is the limit as before.</p><p><i>VI: Khi virtual thread chờ, luồng mang nó phục vụ việc khác. Luồng đang tính thì không rời luồng mang, nên giới hạn vẫn là số nhân như trước.</i></p>"
+          },
+          {
+            "ma": "c5",
+            "de": "<p>Two transfers, A to B and B to A, lock \"from\" first and \"to\" second. Sometimes both hang. What is the usual cure?</p><p style=\"opacity:.75;font-size:.92em\"><i>Hai lượt chuyển tiền, A sang B và B sang A, đều khoá \"from\" trước, \"to\" sau. Đôi khi cả hai treo. Cách chữa thường dùng là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Make both locks volatile<br><i style=\"opacity:.75\">Khai báo hai khoá là volatile</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Lock only the account \"from\"<br><i style=\"opacity:.75\">Chỉ khoá tài khoản \"from\"</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Always lock the account with the smaller id first<br><i style=\"opacity:.75\">Luôn khoá tài khoản có id nhỏ hơn trước</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Start the second transfer one second after the first one<br><i style=\"opacity:.75\">Cho lượt thứ hai bắt đầu trễ hơn lượt đầu một giây</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>With one global order no circle of waiting can arise. A delay only makes the deadlock rarer.</p><p><i>VI: Có một thứ tự chung thì không thể sinh vòng chờ. Làm trễ chỉ khiến deadlock hiếm hơn.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Believing that async makes a loop run in the background.|||Tin rằng async làm vòng lặp chạy nền."
+        },
+        {
+          "loi": "Curing a race with sleep.|||Chữa tranh chấp bằng sleep."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "What is printed, and in which order?",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "nextTick",
+        "microtask",
+        "setImmediate"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p><pre>fs.readFile(__filename, () =&gt; {\n  log('start');\n  setTimeout(() =&gt; log('timeout'), 0);\n  setImmediate(() =&gt; {\n    log('immediate');\n    Promise.resolve().then(() =&gt; log('promise of immediate'));\n  });\n  Promise.resolve().then(() =&gt; log('promise'));\n  process.nextTick(() =&gt; log('nextTick'));\n  log('end');\n});</pre>The code runs inside an I/O callback, so the order is the same on every run.</p><p><i>This set has 1 question. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p><pre>fs.readFile(__filename, () =&gt; {\n  log('start');\n  setTimeout(() =&gt; log('timeout'), 0);\n  setImmediate(() =&gt; {\n    log('immediate');\n    Promise.resolve().then(() =&gt; log('promise of immediate'));\n  });\n  Promise.resolve().then(() =&gt; log('promise'));\n  process.nextTick(() =&gt; log('nextTick'));\n  log('end');\n});</pre>Đoạn code chạy trong một callback I/O nên lần nào thứ tự cũng như nhau.</p><p><i>Bộ này có 1 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Nothing interrupts a running callback.|||Không gì cắt ngang được callback đang chạy.",
+        "Which phase follows poll?|||Sau poll là pha nào?"
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# What is printed, and in which order?\n\nAnswer in the answer panel (no code needed).\n\n1. Order the lines as they are printed.Xếp các dòng theo thứ tự in ra.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# What is printed, and in which order? — answer key\n\n1. Order the lines as they are printed.Xếp các dòng theo thứ tự in ra.\n   Answer: m4) start  →  m6) end  →  m5) nextTick  →  m1) promise  →  m7) immediate  →  m3) promise of immediate  →  m2) timeout\n   First the callback runs to its end. Then the nextTick queue, then the promises. After the poll phase comes the check phase with setImmediate, and the promise made there runs right after its callback. The timer has to wait for the next round.VI: Trước hết callback chạy tới hết. Rồi hàng đợi nextTick, rồi promise. Sau pha poll là pha check với setImmediate, và promise tạo ở đó chạy ngay sau callback của nó. Bộ định thời phải chờ vòng sau.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>First the callback runs to its end. Then the nextTick queue, then the promises. After the poll phase comes the check phase with setImmediate, and the promise made there runs right after its callback. The timer has to wait for the next round.</p><p><i>VI: Trước hết callback chạy tới hết. Rồi hàng đợi nextTick, rồi promise. Sau pha poll là pha check với setImmediate, và promise tạo ở đó chạy ngay sau callback của nó. Bộ định thời phải chờ vòng sau.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "order",
+        "cauHoi": [
+          {
+            "ma": "o1",
+            "de": "<p>Order the lines as they are printed.</p><p style=\"opacity:.75;font-size:.92em\"><i>Xếp các dòng theo thứ tự in ra.</i></p>",
+            "muc": [
+              {
+                "ma": "m1",
+                "noiDung": "promise"
+              },
+              {
+                "ma": "m2",
+                "noiDung": "timeout"
+              },
+              {
+                "ma": "m3",
+                "noiDung": "promise of immediate"
+              },
+              {
+                "ma": "m4",
+                "noiDung": "start"
+              },
+              {
+                "ma": "m5",
+                "noiDung": "nextTick"
+              },
+              {
+                "ma": "m6",
+                "noiDung": "end"
+              },
+              {
+                "ma": "m7",
+                "noiDung": "immediate"
+              }
+            ],
+            "dapAn": [
+              "m4",
+              "m6",
+              "m5",
+              "m1",
+              "m7",
+              "m3",
+              "m2"
+            ],
+            "giaiThich": "<p>First the callback runs to its end. Then the nextTick queue, then the promises. After the poll phase comes the check phase with setImmediate, and the promise made there runs right after its callback. The timer has to wait for the next round.</p><p><i>VI: Trước hết callback chạy tới hết. Rồi hàng đợi nextTick, rồi promise. Sau pha poll là pha check với setImmediate, và promise tạo ở đó chạy ngay sau callback của nó. Bộ định thời phải chờ vòng sau.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "order",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Putting the timeout before setImmediate because it has 0 ms.|||Đặt timeout trước setImmediate vì nó là 0 ms."
+        },
+        {
+          "loi": "Letting all promises wait until the end.|||Cho mọi promise chờ tới cuối."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "One slow request, many victims",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [
+        "blocked event loop",
+        "thread pool",
+        "latency"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>A Node server handles requests in the order in which they arrive. A request is <code>{ at, cpu, offload }</code>: arrival time and the CPU time it needs (ms). Normally the event loop does the work and is blocked for <code>cpu</code> ms. With <code>offload: true</code> the loop only hands the work over (0 ms, as soon as the loop is free) and one of the <b>4</b> pool threads does it, first come, first served.</p><p>Write <code>latencies(requests)</code>: for each request the time from its arrival to the end of its work. <code>requests</code> is sorted by <code>at</code>. The time for sending the answer is ignored.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Máy chủ Node xử lý request theo thứ tự tới. Request có dạng <code>{ at, cpu, offload }</code>: thời điểm tới và thời gian CPU cần (ms). Bình thường vòng lặp sự kiện làm việc đó và bị chặn <code>cpu</code> ms. Với <code>offload: true</code>, vòng lặp chỉ giao việc (0 ms, ngay khi rảnh) và một trong <b>4</b> luồng của pool làm, tới trước làm trước.</p><p>Viết <code>latencies(requests)</code>: với mỗi request, thời gian từ lúc tới tới lúc xong việc. <code>requests</code> đã sắp theo <code>at</code>. Bỏ qua thời gian gửi câu trả lời.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "latencies([{ at: 0, cpu: 2000 }, { at: 100, cpu: 1 }, { at: 1500, cpu: 1 }])",
+          "output": "[2000,1901,502]",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Keep one number for the loop and four for the pool: the times when they are free again.|||Giữ một số cho vòng lặp và bốn số cho pool: thời điểm chúng rảnh lại.",
+        "A request cannot be handed over while the loop is blocked.|||Vòng lặp đang bị chặn thì không giao việc được."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function latencies(requests) {\n  // TODO: this pretends that every request has the server for itself\n  return requests.map((r) => r.cpu);\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function latencies(requests) {\n  let loopFree = 0;\n  const pool = [0, 0, 0, 0];                       // when each pool thread is free again\n  return requests.map(({ at, cpu, offload }) => {\n    const seen = Math.max(at, loopFree);           // the loop has to be free to notice the request\n    if (!offload) {\n      loopFree = seen + cpu;\n      return loopFree - at;\n    }\n    const thread = pool.indexOf(Math.min(...pool));\n    pool[thread] = Math.max(seen, pool[thread]) + cpu;\n    return pool[thread] - at;\n  });\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>In the first example a request of 1 ms takes 1,901 ms, although nothing is wrong with it. In the second it takes 1 ms. The export itself is not faster; it only stopped being everybody’s problem.</p>",
+      "solutionExplanationHtmlVi": "<p>Ở ví dụ đầu, request 1 ms mất 1.901 ms dù bản thân nó không có lỗi gì. Ở ví dụ hai nó mất 1 ms. Việc xuất tệp không nhanh hơn; nó chỉ thôi làm phiền mọi người.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "The export blocks everybody",
+              "vi": "Việc xuất tệp chặn mọi người"
+            },
+            "goi": "latencies([{ at: 0, cpu: 2000 }, { at: 100, cpu: 1 }, { at: 1500, cpu: 1 }])",
+            "mongDoi": [
+              2000,
+              1901,
+              502
+            ]
+          },
+          {
+            "moTa": {
+              "en": "The same work in the pool",
+              "vi": "Cùng việc đó nhưng ở pool"
+            },
+            "goi": "latencies([{ at: 0, cpu: 2000, offload: true }, { at: 100, cpu: 1 }, { at: 1500, cpu: 1 }])",
+            "mongDoi": [
+              2000,
+              1,
+              1
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Five jobs for four threads",
+              "vi": "Năm việc cho bốn luồng"
+            },
+            "goi": "latencies([1, 2, 3, 4, 5].map(() => ({ at: 0, cpu: 100, offload: true })))",
+            "mongDoi": [
+              100,
+              100,
+              100,
+              100,
+              200
+            ]
+          },
+          {
+            "moTa": {
+              "en": "The first free thread takes the job",
+              "vi": "Luồng rảnh trước nhận việc"
+            },
+            "goi": "latencies([400, 100, 200, 300, 50].map((cpu) => ({ at: 0, cpu, offload: true })))",
+            "mongDoi": [
+              400,
+              100,
+              200,
+              300,
+              150
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "latencies([{ at: 0, cpu: 50 }, { at: 10, cpu: 30, offload: true }, { at: 20, cpu: 5 }])",
+            "mongDoi": [
+              50,
+              70,
+              35
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "latencies([{ at: 0, cpu: 10 }, { at: 100, cpu: 10 }])",
+            "mongDoi": [
+              10,
+              10
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "latencies([1, 2, 3, 4, 5, 6].map((n) => ({ at: 0, cpu: n * 100, offload: true })))",
+            "mongDoi": [
+              100,
+              200,
+              300,
+              400,
+              600,
+              800
+            ],
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Measuring from the start of the work: the user counts from the click.|||Đo từ lúc bắt đầu làm: người dùng tính từ lúc bấm."
+        },
+        {
+          "loi": "Offloading everything: the pool is shared with file access and DNS.|||Đẩy mọi thứ sang pool: pool còn dùng chung cho đọc tệp và DNS."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

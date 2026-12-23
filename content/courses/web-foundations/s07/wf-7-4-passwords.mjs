@@ -135,16 +135,16 @@ ${ma('javascript', CODE['_t7/app.mjs'], [5, 14])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">hash</span><span class="v">hàm băm một chiều — không đảo ngược được.</span></div>
-  <div class="kv"><span class="k">encryption</span><span class="v">mã hoá hai chiều — có khoá là giải được.</span></div>
-  <div class="kv"><span class="k">salt</span><span class="v">muối — giá trị ngẫu nhiên riêng mỗi người dùng.</span></div>
-  <div class="kv"><span class="k">lookup / rainbow table</span><span class="v">bảng tra tính sẵn từ hash ngược ra mật khẩu.</span></div>
-  <div class="kv"><span class="k">work factor / cost</span><span class="v">hệ số công — làm hash chậm có chủ đích.</span></div>
-  <div class="kv"><span class="k">bcrypt / scrypt / Argon2</span><span class="v">các hàm hash dành riêng cho mật khẩu.</span></div>
-  <div class="kv"><span class="k">brute force / dictionary attack</span><span class="v">dò vét cạn / dò theo từ điển.</span></div>
-  <div class="kv"><span class="k">constant-time compare</span><span class="v">so sánh thời gian cố định — không lộ qua thời gian phản hồi.</span></div>
-  <div class="kv"><span class="k">credential stuffing</span><span class="v">dùng mật khẩu lộ ở trang này để vào trang khác.</span></div>
-  <div class="kv"><span class="k">passphrase</span><span class="v">cụm mật khẩu — nhiều từ, dài, dễ nhớ.</span></div>
+  <div class="kv"><span class="k">hash</span><span class="v">hàm băm một chiều — cannot be reversed.</span></div>
+  <div class="kv"><span class="k">encryption</span><span class="v">mã hoá hai chiều — whoever has the key can read it.</span></div>
+  <div class="kv"><span class="k">salt</span><span class="v">muối — a random value, different for each user.</span></div>
+  <div class="kv"><span class="k">lookup / rainbow table</span><span class="v">bảng tra tính sẵn từ hash ngược ra mật khẩu — a precomputed table from hash back to password.</span></div>
+  <div class="kv"><span class="k">work factor / cost</span><span class="v">hệ số công — makes hashing slow on purpose.</span></div>
+  <div class="kv"><span class="k">bcrypt / scrypt / Argon2</span><span class="v">các hàm hash dành riêng cho mật khẩu — hash functions made for passwords.</span></div>
+  <div class="kv"><span class="k">brute force / dictionary attack</span><span class="v">dò vét cạn / dò theo từ điển — tries everything / tries a list of likely words.</span></div>
+  <div class="kv"><span class="k">constant-time compare</span><span class="v">so sánh thời gian cố định — reveals nothing through response time.</span></div>
+  <div class="kv"><span class="k">credential stuffing</span><span class="v">Uses passwords leaked from one site on another.</span></div>
+  <div class="kv"><span class="k">passphrase</span><span class="v">cụm mật khẩu — several words, long, easy to remember.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

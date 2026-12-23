@@ -31,7 +31,8 @@ import HoiAICauLuyen from '@/components/academy/HoiAICauLuyen';
 import { cauHoiSlide, khoaCacheSlide, type Slide } from '@/components/academy/docSlide';
 import TinNhanGiaSu from '@/components/academy/giaSu/TinNhanGiaSu';
 import KhungSoanGiaSu from '@/components/academy/giaSu/KhungSoanGiaSu';
-import { useChuGiaSu } from '@/components/academy/giaSu/chuGiaSu';
+import { cauHienThi } from '@/components/academy/giaSu/cauHienThi';
+import { CHU_GIA_SU, useChuGiaSu } from '@/components/academy/giaSu/chuGiaSu';
 import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 import { useCamXucGiaSu } from '@/components/cuongmini/useCamXucGiaSu';
 import { CAU_TOM_TAT_VIDEO, KHOA_TOM_TAT_VIDEO, doanQuanhGiay } from '@/lib/mucLucVideo';
@@ -184,7 +185,7 @@ export default function GiaSuTrongRobot({ bai, rong, nutPhai }: { bai: BaiDangHo
                     <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6, padding: '8px 12px' }}>
                       <button type="button" onClick={() => faq.datMoMuc(dangMo ? null : f.id)}
                         style={{ minWidth: 0, flex: 1, textAlign: 'left', background: 'none', border: 0, cursor: 'pointer', padding: 0 }}>
-                        <span style={{ display: 'block', fontSize: 13, fontWeight: 500, color: 'var(--gsb-chu)' }}>{f.question}</span>
+                        <span style={{ display: 'block', fontSize: 13, fontWeight: 500, color: 'var(--gsb-chu)' }}>{cauHienThi(f.question, chu === CHU_GIA_SU.en ? 'en' : 'vi')}</span>
                         <span style={{ display: 'block', marginTop: 2, fontSize: 11, color: 'var(--gsb-chu-3)' }}>
                           {f.nguoiHoi} · {new Date(f.createdAt).toLocaleDateString(chu.ngay)}{f.lang === 'en' && ' · EN'}{!dangMo && chu.bamXem}
                         </span>
@@ -283,6 +284,7 @@ export default function GiaSuTrongRobot({ bai, rong, nutPhai }: { bai: BaiDangHo
           onHoiTiep={(c) => void hoi(c, { nguCanh: null })}
           onTiengAnh={hoiTiengAnh}
           onHoiLaiMoi={hoiLaiMoi}
+          onHuy={g.huyHoi}
         />
         <div ref={cuoiRef} />
       </div>

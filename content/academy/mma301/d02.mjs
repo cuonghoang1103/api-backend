@@ -26,8 +26,6 @@ export default {
 <li><strong>Drawer Navigator (<code>createDrawerNavigator</code>):</strong> a slide-out cabinet tucked behind the left edge of the screen, great for secondary destinations like Settings, Account, or Help when you have more top-level sections than fit cleanly in 3–5 bottom tabs.</li>
 </ul>
 
-<p><img src="https://media.cuongthai.com/images/academy/MMA301/mma301-d2-3-stack-tab-drawer-a1.webp" alt="Illustration of the three React Navigation patterns: a side Drawer sliding from the left edge, a Bottom Tabs screen with three icons (home, heart, compass), and a Detail screen pushed on top of the root Stack covering the bottom tab bar"></p>
-
 <p>Everything lives inside <strong>one single root <code>&lt;NavigationContainer&gt;</code></strong>. Think of <code>NavigationContainer</code> as the air-traffic controller for the whole app: it tracks the entire navigation state tree, wires up the Android hardware Back button, handles deep links, and exposes hooks like <code>useNavigation</code>, <code>useRoute</code>, <code>useIsFocused</code>, and <code>useFocusEffect</code> to every descendant component.</p>
 
 <table>
@@ -810,8 +808,6 @@ export default function App() {
 <li><strong>Bottom Tabs Navigator (thanh tab dưới đáy — <code>createBottomTabNavigator</code>):</strong> giống ba thẻ bìa phân mục lớn luôn ghim dưới đáy màn hình (ví dụ <code>Home</code>, <code>Favorite</code>, <code>Explore</code>). Chạm một lần là chuyển ngay giữa các mục ngang hàng mà không làm mất trạng thái của tab vừa rời đi.</li>
 <li><strong>Drawer Navigator (ngăn kéo trượt bên cạnh — <code>createDrawerNavigator</code>):</strong> giống ngăn tủ trượt ra từ mép trái màn hình, hợp cho các mục phụ như Cài đặt, Tài khoản, Trợ giúp khi app có quá nhiều khu vực không nhét vừa 3–5 tab dưới đáy.</li>
 </ul>
-
-<p><img src="https://media.cuongthai.com/images/academy/MMA301/mma301-d2-3-stack-tab-drawer-a1.webp" alt="Minh hoạ ba kiểu điều hướng của React Navigation: ngăn kéo Drawer trượt từ cạnh trái, màn hình Bottom Tabs với ba biểu tượng (nhà, tim, la bàn), và màn hình Chi tiết đẩy lên đỉnh Stack che phủ thanh tab bên dưới"></p>
 
 <p>Tất cả navigator (bộ điều hướng) đều phải nằm trong <strong>duy nhất một <code>&lt;NavigationContainer&gt;</code> gốc</strong>. Hãy coi <code>NavigationContainer</code> như đài kiểm soát không lưu của cả ứng dụng: nó giữ toàn bộ cây trạng thái điều hướng (navigation state tree), bắt sự kiện nút Back cứng trên Android, xử lý đường dẫn mở sâu vào app (deep link), và cấp các hook như <code>useNavigation</code>, <code>useRoute</code>, <code>useIsFocused</code>, <code>useFocusEffect</code> cho mọi component con bên trong.</p>
 
@@ -1727,8 +1723,6 @@ export default function LoginInputsDemo({ onSignIn }) {
 <h3>3. Taming the on-screen keyboard: KeyboardAvoidingView, ScrollView, and Keyboard.dismiss</h3>
 <p>Think of the phone's virtual keyboard like a <strong>pop-up tray table on an airplane</strong>. When you open it, it instantly occupies the lower third to half of the screen. If your form is sitting in a plain <code>&lt;View&gt;</code>, the keyboard slides right on top of your lower inputs and Save button — your user literally types blind without seeing what they entered or any red validation errors underneath.</p>
 
-<p><img src="https://media.cuongthai.com/images/academy/MMA301/mma301-d2-4-textinput-form-a1.webp" alt="Side-by-side comparison of two smartphones: on the left, the virtual keyboard covers the bottom form input and submit button; on the right, KeyboardAvoidingView lifts the form and submit button cleanly above the keyboard"></p>
-
 <p>To make any form feel native and rock-solid on both iOS and Android, stack these four layers in exact order from outside to inside:</p>
 
 <div class="lz-stack">
@@ -2515,8 +2509,6 @@ export default function LoginInputsDemo({ onSignIn }) {
 
 <h3>3. Thuần hoá bàn phím ảo: KeyboardAvoidingView, ScrollView và Keyboard.dismiss</h3>
 <p>Hãy tưởng tượng bàn phím ảo trên điện thoại giống như <strong>chiếc bàn ăn gập bật ra trên máy bay</strong>. Khi nó bật lên, nó lập tức che mất từ một phần ba tới một nửa phía dưới màn hình. Nếu form của bạn chỉ nằm trong một <code>&lt;View&gt;</code> bình thường, bàn phím sẽ đè thẳng lên các ô nhập bên dưới và nút Lưu — người dùng phải gõ mù, chẳng nhìn thấy mình đang gõ gì lẫn dòng báo lỗi đỏ bên dưới.</p>
-
-<p><img src="https://media.cuongthai.com/images/academy/MMA301/mma301-d2-4-textinput-form-a1.webp" alt="So sánh hai chiếc điện thoại đặt cạnh nhau: bên trái bàn phím ảo che khuất ô nhập liệu dưới cùng và nút gửi; bên phải KeyboardAvoidingView đẩy gọn các ô nhập liệu và nút gửi lên phía trên bàn phím"></p>
 
 <p>Để form chạy mượt trên cả iOS lẫn Android, hãy xếp đúng bốn tầng bọc từ ngoài vào trong như sau:</p>
 
@@ -3436,8 +3428,6 @@ isValid: true
 <p>Nothing makes a mobile app feel amateur faster than an <strong>angry form</strong>: the user opens the Register screen, taps the first input, types the single letter <code>a</code>, and suddenly all seven inputs turn crimson red screaming "Invalid email! Phone required! Password required!" before they even got a chance to finish typing.</p>
 <p>Imagine an exam proctor standing over your shoulder and shouting "WRONG!" before you have finished writing the first sentence of your answer. A polite proctor waits until you move to the next question (<code>onBlur</code>) or hand in the paper (<code>onSubmit</code>). That polite behavior is literally what Formik's <code>touched</code> object implements.</p>
 
-<p><img src="https://media.cuongthai.com/images/academy/MMA301/mma301-d2-5-formik-yup-a1.webp" alt="Side-by-side comparison of two smartphones: on the left, showing errors without touched turns every empty field red at once; on the right, using touched highlights only the field the user left with invalid input while untouched fields stay calm"></p>
-
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">State 1</span><span class="lz-t">Pristine (mounted)</span><span class="lz-d"><code>touched.email === false</code>. Even if <code>errors.email</code> exists internally, the UI renders zero red text.</span></div>
 <div class="lz-step"><span class="lz-k">State 2</span><span class="lz-t">Focused &amp; typing</span><span class="lz-d">User types <code>"an@"</code>. <code>touched.email</code> is still <code>false</code>, so the app stays quiet while they finish typing.</span></div>
@@ -4058,8 +4048,6 @@ isValid: true
 <p>Không gì khiến một app di động trông nghiệp dư nhanh bằng một <strong>form "nóng tính"</strong>: người dùng vừa mở màn Đăng ký, mới chạm vào ô đầu tiên và gõ đúng chữ <code>a</code> thì cả bảy ô đồng loạt đỏ rực kêu ầm lên "Email sai! Thiếu số điện thoại! Thiếu mật khẩu!" khi họ thậm chí chưa chạm tới các ô kia.</p>
 <p>Hãy tưởng tượng một giám thị phòng thi đứng sau lưng bạn và hét "SAI RỒI!" ngay khi bạn mới viết được nửa câu đầu tiên. Giám thị lịch sự sẽ chờ bạn chuyển sang câu tiếp theo (<code>onBlur</code> — rời ô) hoặc lúc bạn nộp bài (<code>onSubmit</code>) rồi mới chấm. Hành vi lịch sự đó chính là ý nghĩa của đối tượng <code>touched</code> trong Formik.</p>
 
-<p><img src="https://media.cuongthai.com/images/academy/MMA301/mma301-d2-5-formik-yup-a1.webp" alt="So sánh hai chiếc điện thoại đặt cạnh nhau: bên trái hiện lỗi không kiểm tra touched làm cả năm ô trống đỏ rực cùng lúc; bên phải dùng touched chỉ báo lỗi ở đúng ô người dùng vừa rời đi có dữ liệu sai, còn các ô chưa chạm giữ nguyên màu trung tính"></p>
-
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">Trạng thái 1</span><span class="lz-t">Mới mở (Pristine)</span><span class="lz-d"><code>touched.email === false</code>. Dù bên trong <code>errors.email</code> đã có lỗi bắt buộc, màn hình vẫn sạch sẽ không hiện chữ đỏ.</span></div>
 <div class="lz-step"><span class="lz-k">Trạng thái 2</span><span class="lz-t">Đang gõ trong ô</span><span class="lz-d">Người dùng gõ dở <code>"an@"</code>. <code>touched.email</code> vẫn là <code>false</code> nên app im lặng chờ họ gõ hết.</span></div>
@@ -4448,8 +4436,6 @@ npx expo start</code></pre>
 <li><strong>R6 (Whitelisting &amp; Immutability):</strong> Submitting accepts untrusted extra fields like <code>role: "admin"</code> while mutating the catalog array directly in place.</li>
 </ul>
 <p>Think of this upgrade like <strong>turning a one-room showroom into a real multi-room store</strong>: <a href="/academy/courses/multiplatform-mobile-app-development/learn?lessonSlug=mma301-d2-3-stack-tab-drawer">Lesson 2.3 (React Navigation)</a> builds the hallway signs and room doors (Bottom Tabs + Native Stack + <code>useFocusEffect</code>); <a href="/academy/courses/multiplatform-mobile-app-development/learn?lessonSlug=mma301-d2-4-textinput-form">Lesson 2.4 (TextInput &amp; Touch)</a> designs an ergonomic counter where the keyboard never hides the clipboard and customers can jump from box to box; and <a href="/academy/courses/multiplatform-mobile-app-development/learn?lessonSlug=mma301-d2-5-formik-yup">Lesson 2.5 (Formik &amp; Yup)</a> stations a calm receptionist who checks every rule on blur, blocks double submissions, and strips unauthorized stickers before filing the record. Again, <strong>DeskGear Catalog</strong> sits deliberately outside the six suggested capstone topics from Lesson 0.7 so you master every move here before building Milestone 2 for your own project.</p>
-
-<p><img src="https://media.cuongthai.com/images/academy/MMA301/mma301-d2-6-lab-a1.webp" alt="Diagram showing a three-tab mobile catalog screen flowing into a stack detail screen and a keyboard-safe validated form screen with a security shield"></p>
 
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">Stage 1 · 2.1 &amp; 2.3</span><span class="lz-t">Nested Nav &amp; Params</span><span class="lz-d">Root <code>NativeStack</code> wraps <code>MainTabs</code> (<code>headerShown: false</code>) + <code>Detail</code> + <code>GearForm</code>; defensive <code>route.params</code> parsing and filled/outline tab icons.</span></div>
@@ -5008,8 +4994,6 @@ npx expo start</code></pre>
 <li><strong>R6 (Danh sách trắng &amp; Bất biến):</strong> Nút Lưu nhận luôn trường lạ kiểu <code>role: "admin"</code> đồng thời sửa trực tiếp (mutate) mảng danh mục gốc.</li>
 </ul>
 <p>Hãy liên tưởng đợt nâng cấp này giống việc <strong>biến một căn phòng trưng bày đơn thành một cửa hàng nhiều phòng chuyên nghiệp</strong>: <a href="/academy/courses/multiplatform-mobile-app-development/learn?lessonSlug=mma301-d2-3-stack-tab-drawer">Bài 2.3 (React Navigation)</a> lắp bảng chỉ dẫn và cửa thông phòng (Bottom Tabs + Native Stack + <code>useFocusEffect</code>); <a href="/academy/courses/multiplatform-mobile-app-development/learn?lessonSlug=mma301-d2-4-textinput-form">Bài 2.4 (TextInput &amp; Touch)</a> thiết kế quầy ghi phiếu gọn tay để bàn phím không bao giờ che tờ phiếu và khách nhảy mượt từ ô này sang ô kia; còn <a href="/academy/courses/multiplatform-mobile-app-development/learn?lessonSlug=mma301-d2-5-formik-yup">Bài 2.5 (Formik &amp; Yup)</a> bố trí nhân viên lễ tân điềm tĩnh chỉ nhắc lỗi khi khách rời ô, khoá nút tránh nộp trùng và bóc sạch nhãn dán lạ trước khi lưu sổ. Giống Lab 1, <strong>DeskGear Catalog</strong> cố ý nằm <em>ngoài</em> 6 đề tài gợi ý ở Bài 0.7 để bạn luyện chắc tay nghề rồi tự áp dụng sang đề tài riêng ở Mốc dự án 2.</p>
-
-<p><img src="https://media.cuongthai.com/images/academy/MMA301/mma301-d2-6-lab-a1.webp" alt="Minh hoạ kiến trúc app di động 3 tab ở đáy nối sang màn hình chi tiết trên ngăn xếp và màn hình form tránh bàn phím có kiểm tra hợp lệ kèm lá chắn bảo mật"></p>
 
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">Chặng 1 · 2.1 &amp; 2.3</span><span class="lz-t">Navigator lồng &amp; Params</span><span class="lz-d"><code>NativeStack</code> gốc bọc <code>MainTabs</code> (<code>headerShown: false</code>) + <code>Detail</code> + <code>GearForm</code>; đọc <code>route.params</code> phòng thủ và đổi icon tab tô đặc/viền mảnh.</span></div>

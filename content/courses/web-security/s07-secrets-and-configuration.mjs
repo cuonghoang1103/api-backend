@@ -56,8 +56,7 @@ export default {
 
 <div class="note-ct"><strong>Two lessons from a real student production project:</strong> on 02/07/2026, a GIF picker feature on a real student production web app became flaky and then broke with HTTP 403 because the frontend called GIPHY directly using <code>NEXT_PUBLIC_GIPHY_API_KEY</code> (baked into the browser bundle at build time) and fell back to GIPHY's revoked public beta key whenever that variable was missing during build. The team fixed it by routing browser requests through a backend proxy (<code>/api/v1/gifs</code>), keeping the API key strictly server-side as a runtime environment variable, caching responses, and making key rotation a fast container restart with zero rebuild (we dive deeply into the frontend boundary in <a href="/courses/web-security/learn?lessonSlug=sec-7-4-frontend">Lesson 7.4</a>). Separately, on 15/11/2026, a code audit of the same production backend caught an internal route (<code>/role</code>) comparing its server-side secret <code>X-Internal-Token</code> with plain <code>===</code> instead of <code>crypto.timingSafeEqual</code> — reminding us that keeping a secret on the server is step one, and handling it safely in code is step two.</div>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-7-1-env-a1.webp" alt="Unsafe secret sprawl versus clean separation of code and secrets: on the left, golden keys stuck in source files, browser windows, chat bubbles, and public folders are grabbed by attackers; on the right, source code stays completely free of keys while a locked vault injects credentials only into the backend server at runtime."></p>
-<p><em>Above:</em> the core mental model of Chapter 7. On the left, copying keys into source code, public web directories, browser bundles, and chat messages creates copies attackers harvest effortlessly. On the right, source code stays completely secret-free while a locked runtime channel injects secrets straight into backend memory.</p>
+<p><em>In short:</em> the core mental model of Chapter 7. The risky way: copying keys into source code, public web directories, browser bundles, and chat messages creates copies attackers harvest effortlessly. The safe way: source code stays completely secret-free while a locked runtime channel injects secrets straight into backend memory.</p>
 
 <h3>2. The forbidden map: 6 places secrets must NEVER live</h3>
 <p>Before learning where secrets <em>should</em> live, memorise the six places where secrets <strong>must never appear</strong>. Every single one of these six leaks happens every day in real production systems:</p>
@@ -277,8 +276,7 @@ export function loadConfig(env = process.env) {
   <div class="lz-step"><span class="lz-k">Step 4</span><span class="lz-t">RAM delivery &amp; rotation</span><span class="lz-d">The secret arrives over TLS directly into app RAM (or a RAM-backed <code>tmpfs</code> file). Versioned keys (<code>current</code> + <code>previous</code>) allow zero-downtime rotation without logging out active users.</span></div>
 </div>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-7-1-env-a2.webp" alt="How a Secret Manager delivers short-lived credentials without writing secrets to disk: the backend server authenticates with a machine identity badge, the vault checks least-privilege rules and logs an audit entry, then decrypts and streams a time-limited key directly into server RAM while keeping the hard drive clean."></p>
-<p><em>Above:</em> how a Secret Manager eliminates static keys on disk. Notice all four pillars working together: machine identity, least-privilege policy, immutable audit ledger, and direct-to-RAM delivery of versioned or expiring credentials.</p>
+<p><em>In short:</em> how a Secret Manager eliminates static keys on disk. Notice all four pillars working together: machine identity, least-privilege policy, immutable audit ledger, and direct-to-RAM delivery of versioned or expiring credentials.</p>
 
 <p><strong>Which option fits your project size right now?</strong> Do not over-engineer a campus toy project, and do not under-engineer a company production cluster — pick the right tier:</p>
 <table>
@@ -695,8 +693,7 @@ test('8. MiniSecretManager supports zero-downtime rotation and clean revocation'
 
 <div class="note-ct"><strong>Hai bài học từ một dự án sinh viên thật đang chạy production:</strong> ngày 02/07/2026, tính năng chọn ảnh GIF trên một web sinh viên thật bị chập chờn rồi chết hẳn với mã lỗi 403 vì phía trình duyệt gọi thẳng tới GIPHY bằng biến <code>NEXT_PUBLIC_GIPHY_API_KEY</code> (bị đóng cứng vào gói JavaScript lúc build), và khi biến này bị thiếu lúc build thì app tự lùi về khoá public beta cũ của GIPHY vốn đã bị thu hồi. Đội đã sửa bằng cách cho trình duyệt gọi qua một proxy backend (<code>/api/v1/gifs</code>), giữ khoá API hoàn toàn ở máy chủ dưới dạng biến môi trường lúc chạy (runtime env), cache lại phản hồi, và khi cần xoay khoá chỉ việc khởi động lại container mà không phải build lại (chúng ta sẽ mổ xẻ sâu biên giới trình duyệt ở <a href="/courses/web-security/learn?lessonSlug=sec-7-4-frontend">Bài 7.4</a>). Ngoài ra, ngày 15/11/2026, lúc rà soát mã của chính backend này còn phát hiện route nội bộ (<code>/role</code>) so sánh bí mật máy chủ <code>X-Internal-Token</code> bằng dấu <code>===</code> thường thay vì <code>crypto.timingSafeEqual</code> (có thể làm lộ dần khoá qua thời gian phản hồi) — nhắc ta rằng giữ bí mật ở server mới là bước một, xử lý nó cẩn thận trong code là bước hai.</div>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-7-1-env-a1.webp" alt="So sánh rải bí mật không an toàn với tách bạch sạch giữa mã nguồn và bí mật: bên trái, chìa khoá vàng gắn trong tệp mã nguồn, cửa sổ trình duyệt, bong bóng chat và thư mục công khai bị kẻ xấu dễ dàng lấy mất; bên phải, mã nguồn hoàn toàn sạch không chứa khoá còn két sắt khoá chặt chỉ bơm khoá vào máy chủ backend lúc chạy."></p>
-<p><em>Hình trên:</em> mô hình tư duy cốt lõi của Chương 7. Bên trái, rải chìa khoá vào tệp mã nguồn, thư mục web công khai, gói trình duyệt và tin nhắn chat khiến kẻ xấu thu gom dễ dàng. Bên phải, mã nguồn hoàn toàn sạch không dính khoá, còn két sắt chỉ bơm bí mật thẳng vào bộ nhớ máy chủ backend lúc chạy.</p>
+<p><em>Nói gọn:</em> mô hình tư duy cốt lõi của Chương 7. Cách nguy hiểm: rải chìa khoá vào tệp mã nguồn, thư mục web công khai, gói trình duyệt và tin nhắn chat khiến kẻ xấu thu gom dễ dàng. Cách an toàn: mã nguồn hoàn toàn sạch không dính khoá, còn két sắt chỉ bơm bí mật thẳng vào bộ nhớ máy chủ backend lúc chạy.</p>
 
 <h3>2. Bản đồ cấm địa: 6 chỗ bí mật TUYỆT ĐỐI không được ở</h3>
 <p>Trước khi học bí mật <em>nên</em> đặt ở đâu, hãy thuộc lòng 6 nơi bí mật <strong>tuyệt đối không bao giờ được xuất hiện</strong>. Cả 6 lỗi này đều đang diễn ra hằng ngày ngoài thực tế:</p>
@@ -916,8 +913,7 @@ export function loadConfig(env = process.env) {
   <div class="lz-step"><span class="lz-k">Bước 4</span><span class="lz-t">Đưa vào RAM &amp; xoay khoá</span><span class="lz-d">Bí mật truyền qua TLS thẳng vào RAM tiến trình (hoặc tệp <code>tmpfs</code> nằm trong RAM). Khoá có phiên bản (<code>current</code> + <code>previous</code>) cho phép xoay khoá không gián đoạn mà không đá văng người đang đăng nhập.</span></div>
 </div>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-7-1-env-a2.webp" alt="Cách Secret Manager cấp bí mật ngắn hạn mà không ghi ra ổ đĩa: máy chủ backend xác thực bằng thẻ định danh máy, két kiểm tra quyền tối thiểu và ghi dấu vào sổ kiểm toán, rồi giải mã và đưa chìa khoá có hạn giờ thẳng vào thanh RAM của máy chủ trong khi ổ cứng bên dưới hoàn toàn sạch."></p>
-<p><em>Hình trên:</em> cách Secret Manager loại bỏ khoá tĩnh nằm trên ổ đĩa. Cả 4 trụ cột phối hợp nhịp nhàng: thẻ định danh máy, luật phân quyền tối thiểu, sổ kiểm toán, và luồng đưa khoá có phiên bản/có hạn giờ thẳng vào RAM.</p>
+<p><em>Nói gọn:</em> cách Secret Manager loại bỏ khoá tĩnh nằm trên ổ đĩa. Cả 4 trụ cột phối hợp nhịp nhàng: thẻ định danh máy, luật phân quyền tối thiểu, sổ kiểm toán, và luồng đưa khoá có phiên bản/có hạn giờ thẳng vào RAM.</p>
 
 <p><strong>Dự án cỡ nào thì chọn cách nào?</strong> Đừng làm quá cồng kềnh cho đồ án nhỏ, nhưng cũng đừng dùng cách tạm bợ cho hệ thống công ty — chọn đúng bậc:</p>
 <table>
@@ -1337,8 +1333,7 @@ test('8. MiniSecretManager supports zero-downtime rotation and clean revocation'
   <div class="lz-layer"><span class="lz-k">5. Automated public scraper bots</span><span class="lz-v">Continuous bots watch public GitHub push events and copy recognisable cloud/API keys within seconds to minutes of a push.</span></div>
 </div>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-7-2-git-a1.webp" alt="Why deleting a secret file in a later Git commit does not erase it: above ground the latest commit looks clean after tossing the file into the trash, while underground the chained Git object history still preserves glowing copies of the golden key that branch out to forks, teammate laptops, and automated scraper bots."></p>
-<p><em>Above:</em> above ground, running <code>git rm .env</code> makes your latest commit look spotless. Underground, the chained Git object archive still preserves the glowing golden key blob, and copies branch out to remote caches, forks, teammate clones, and automated scraper bots.</p>
+<p><em>In short:</em> on the surface, running <code>git rm .env</code> makes your latest commit look spotless. Underneath, the chained Git object archive still preserves the blob that holds the key, and copies branch out to remote caches, forks, teammate clones, and automated scraper bots.</p>
 
 <h4>Demo 1: Recovering .env from .git/objects after git rm</h4>
 
@@ -1429,8 +1424,7 @@ curl -i -H "Authorization: Bearer &#36;OLD_GITHUB_TOKEN" https://api.github.com/
 <span class="tok-comment"># Step 4: Check whether a secret prefix/string still exists anywhere in Git history</span>
 git log -S'AKIA' --all -p</code></pre>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-7-2-git-a2.webp" alt="Incident response order when a secret leaks to Git: in the wrong top lane, scrubbing Git history while leaving the old key active still lets an attacker unlock the cloud server; in the right bottom lane, rotating and revoking the key first immediately blocks the stolen key, followed by scrubbing Git history and installing a scanner gate."></p>
-<p><em>Above:</em> compare the two timelines. In the wrong top lane, scrubbing Git history while leaving the old key active leaves the cloud door wide open to anyone who already copied the key. In the right bottom lane, swapping the lock (rotating and revoking the key) kills the stolen key immediately, after which scrubbing history and adding a scanner gate finishes the cleanup cleanly.</p>
+<p><em>In short:</em> compare the two timelines. The wrong order: scrubbing Git history while leaving the old key active leaves the cloud door wide open to anyone who already copied the key. The right order: swapping the lock (rotating and revoking the key) kills the stolen key immediately, after which scrubbing history and adding a scanner gate finishes the cleanup cleanly.</p>
 
 <div class="note-ct"><strong>Lesson from a real incident (15/11/2026 — always verify revocation actually kills the old credential!):</strong> An audit of a real student production project showed that after revoking old sessions on password change without verifying via a real request, stolen tokens remained usable for up to 30 days. The exact same rule applies to Git leaks: never stop at clicking "Rotate" — send a real test call with the leaked old key and confirm the provider rejects it (<code>401</code> or <code>InvalidClientTokenId</code>).</div>
 
@@ -2008,8 +2002,7 @@ test('6. git-filter-repo go sach .env khoi lich su va gitleaks git tra ma 0', ()
   <div class="lz-layer"><span class="lz-k">5. Bot quét công khai tức thì</span><span class="lz-v">Các bot tự động liên tục theo dõi luồng sự kiện push công khai trên GitHub và sao chép khoá cloud/API có định dạng nhận diện được chỉ trong vài giây đến vài phút.</span></div>
 </div>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-7-2-git-a1.webp" alt="Vì sao xoá tệp bí mật ở commit sau không xoá được khoá trong Git: phía trên mặt đất commit mới nhất trông sạch sẽ sau khi bỏ tệp vào thùng rác, nhưng bên dưới tầng lịch sử đối tượng Git vẫn giữ nguyên bản sao phát sáng của chìa khoá vàng và lan ra các bản fork, máy đồng đội và bot quét tự động."></p>
-<p><em>Hình trên:</em> phía trên mặt đất, chạy <code>git rm .env</code> khiến commit mới nhất trông sạch bong. Nhưng ngay bên dưới tầng mặt đất, chuỗi khung lịch sử đối tượng Git vẫn giữ nguyên bản sao phát sáng của chìa khoá vàng, rồi toả nhánh sang máy chủ từ xa, bản clone trên máy đồng đội và nam châm của bot quét tự động.</p>
+<p><em>Nói gọn:</em> nhìn bề ngoài, chạy <code>git rm .env</code> khiến commit mới nhất trông sạch bong. Nhưng ngay bên dưới, lịch sử đối tượng Git vẫn giữ nguyên bản sao của khoá, rồi toả nhánh sang máy chủ từ xa, bản clone trên máy đồng đội và kho của bot quét tự động.</p>
 
 <h4>Demo 1: Đào lại nguyên vẹn .env từ .git/objects sau lệnh git rm</h4>
 
@@ -2100,8 +2093,7 @@ curl -i -H "Authorization: Bearer &#36;OLD_GITHUB_TOKEN" https://api.github.com/
 <span class="tok-comment"># Bước 4: Tìm xem tiền tố/chuỗi bí mật còn sót ở bất kỳ commit nào trong lịch sử không</span>
 git log -S'AKIA' --all -p</code></pre>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-7-2-git-a2.webp" alt="Thứ tự ứng phó khi lộ bí mật lên Git: ở làn sai phía trên, dọn lịch sử Git mà chưa đổi khoá vẫn để kẻ xấu mở cửa máy chủ bằng chìa khoá đã sao chép; ở làn đúng phía dưới, đổi ổ khoá và thu hồi chìa cũ trước khiến chìa bị đánh cắp bật ra ngay lập tức, sau đó mới dọn lịch sử Git và đặt cổng quét chặn ở đầu vào."></p>
-<p><em>Hình trên:</em> so sánh hai trình tự xử lý. Ở làn sai phía trên, loay hoay quét sạch chuỗi commit Git trong khi chưa đổi khoá vẫn để kẻ xấu cầm chìa đã sao chép mở toang cửa máy chủ lấy dữ liệu. Ở làn đúng phía dưới, thay ổ khoá (xoay và thu hồi khoá) ngay bước đầu khiến chìa bị đánh cắp bật ra lập tức, rồi sau đó mới dọn lịch sử Git và đặt cổng quét chặn ở đầu vào.</p>
+<p><em>Nói gọn:</em> so sánh hai trình tự xử lý. Thứ tự sai: loay hoay quét sạch chuỗi commit Git trong khi chưa đổi khoá vẫn để kẻ xấu cầm chìa đã sao chép mở toang cửa máy chủ lấy dữ liệu. Thứ tự đúng: thay ổ khoá (xoay và thu hồi khoá) ngay bước đầu khiến chìa bị đánh cắp mất tác dụng lập tức, rồi sau đó mới dọn lịch sử Git và đặt cổng quét chặn ở đầu vào.</p>
 
 <div class="note-ct"><strong>Bài học từ sự cố thật (15/11/2026 — thu hồi xong phải kiểm chứng thật sự chết!):</strong> Một sự cố thật ở dự án sinh viên chạy production cho thấy khi thu hồi phiên cũ lúc đổi mật khẩu mà không kiểm chứng lại bằng request thật, token cũ vẫn dùng được suốt 30 ngày. Quy tắc ấy đúng y hệt khi lộ khoá trên Git: đừng dừng ở việc bấm nút "Rotate" — hãy tự gửi một lệnh thử bằng chính khoá cũ bị lộ và tận mắt thấy nhà cung cấp từ chối (<code>401</code> hoặc <code>InvalidClientTokenId</code>).</div>
 
@@ -2709,8 +2701,7 @@ test('6. git-filter-repo go sach .env khoi lich su va gitleaks git tra ma 0', ()
   </tbody>
 </table>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-7-3-docker-ci-a1.webp" alt="Docker image layer leak versus BuildKit ephemeral secret mount: on the left, stacked translucent layers keep a golden key permanently inside the middle layer even when covered by a patch on the top layer, easily seen from the side; on the right, a secret slides in temporarily during assembly and is withdrawn completely before the final container image is sealed."></p>
-<p><em>Above:</em> on the left, deleting a secret in a later Dockerfile layer only puts an opaque patch on top — the golden key remains fused inside the earlier glass layer for anyone inspecting from the side. On the right, BuildKit mounts the key temporarily during one build step and withdraws it completely before sealing the final container image.</p>
+<p><em>In short:</em> deleting a secret in a later Dockerfile layer only puts an opaque patch on top — the key stays in the earlier layer for anyone who inspects the image. With a build secret, BuildKit mounts the key temporarily during one build step and withdraws it completely before sealing the final container image.</p>
 
 <div class="note-ct"><strong>Lesson from a real student production project:</strong> on 02/07/2026, a real student web app's GIF picker broke with HTTP 403 because <code>NEXT_PUBLIC_GIPHY_API_KEY</code> was baked in at build time and fell back to GIPHY's revoked public beta key whenever the variable was missing during build. Moving the key to a backend proxy (<code>/api/v1/gifs</code>) as a <strong>runtime environment variable</strong> solved two problems at once: the secret stayed off the browser AND rotating the key became a fast container restart with <strong>zero Docker rebuild</strong>. That is the golden rule of container design: <strong>build an image ONCE with zero secrets, then inject runtime secrets when starting the container</strong> (we examine the browser side in <a href="/courses/web-security/learn?lessonSlug=sec-7-4-frontend">Lesson 7.4</a>).</div>
 
@@ -2892,8 +2883,7 @@ if (/^RUN&#92;s+.*&#92;brm&#92;b.*(&#92;.env&#92;b|&#92;.npmrc&#92;b|&#92;.pem&#
 <p>To prevent accidents, GitHub Actions runs an automatic <strong>log masker</strong>: whenever a log line contains the exact string of a registered secret, the runner replaces it with <code>***</code> before saving the log. Beginners see <code>API_KEY=***</code> once and assume CI logs can never leak secrets. <strong>That assumption is dangerously false!</strong></p>
 
 <p>Think of the CI log masker as an <strong>automatic black marker scanning a printed newspaper for one exact word</strong> (say, <code>"SECRET123"</code>). Look at what happens the moment that word changes shape:</p>
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-7-3-docker-ci-a2.webp" alt="Naive CI log masking versus hardened CI log protection: on top, an exact-match scanner hides plain keys but lets transformed or multi-piece keys slip through onto a public log monitor; on the bottom, a multi-layer gate catches plain, encoded, and split secrets so the log monitor stays completely clean."></p>
-<p><em>Above:</em> an exact-string CI masker blacks out the unmodified secret, but transformed forms (Base64, URL-encoded, Basic Auth headers) and split multi-line keys glide straight past it onto the public build log screen. Hardened CI pipelines combine strict workflow hygiene with multi-encoding, multi-line, and pattern-based scrubbing.</p>
+<p><em>In short:</em> an exact-string CI masker blacks out the unmodified secret, but transformed forms (Base64, URL-encoded, Basic Auth headers) and split multi-line keys glide straight past it onto the public build log screen. Hardened CI pipelines combine strict workflow hygiene with multi-encoding, multi-line, and pattern-based scrubbing.</p>
 
 <p>Here are the <strong>4 classic CI log leak patterns</strong> tested in Demo 3 (Phase A):</p>
 <table>
@@ -3362,8 +3352,7 @@ test('7. Hardened CI masker redacts plaintext, Base64, URL-encoded, Basic auth, 
   </tbody>
 </table>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-7-3-docker-ci-a1.webp" alt="So sánh rò bí mật qua tầng ảnh Docker với cơ chế gắn bí mật tạm thời BuildKit: bên trái, các tầng kính chồng lên nhau vẫn giữ nguyên chìa khoá vàng ở tầng giữa dù tầng trên dán miếng che, dễ dàng bị nhìn thấy khi soi ngang; bên phải, chìa khoá chỉ trượt vào tạm thời lúc đóng gói rồi rút ra hoàn toàn trước khi niêm phong ảnh cuối."></p>
-<p><em>Hình trên:</em> bên trái, xoá bí mật ở một tầng Dockerfile phía sau chỉ giống như dán miếng che trắng lên tấm kính trên cùng — chiếc chìa khoá vàng vẫn nằm nguyên trong tấm kính giữa cho bất kỳ ai soi ngang. Bên phải, BuildKit chỉ cho chìa khoá trượt vào tạm thời ở đúng bước lắp ráp rồi rút sạch ra trước khi niêm phong kiện ảnh cuối cùng.</p>
+<p><em>Nói gọn:</em> xoá bí mật ở một tầng Dockerfile phía sau chỉ giống như dán miếng che lên trên cùng — chiếc chìa khoá vẫn nằm nguyên ở tầng trước cho bất kỳ ai soi ảnh. Dùng build secret thì BuildKit chỉ cho chìa khoá trượt vào tạm thời ở đúng bước lắp ráp rồi rút sạch ra trước khi niêm phong kiện ảnh cuối cùng.</p>
 
 <div class="note-ct"><strong>Bài học từ một dự án sinh viên thật đang chạy production:</strong> ngày 02/07/2026, tính năng chọn ảnh GIF trên một web sinh viên thật bị lỗi rồi chết hẳn với mã HTTP 403 do biến <code>NEXT_PUBLIC_GIPHY_API_KEY</code> bị đóng cứng ngay lúc build (baked at build time), và khi thiếu biến lúc build thì app tự lùi về khoá public beta đã bị GIPHY thu hồi. Việc chuyển khoá về proxy backend (<code>/api/v1/gifs</code>) dưới dạng <strong>biến môi trường lúc chạy (runtime env)</strong> giải quyết trọn vẹn hai việc cùng lúc: không lộ khoá ra trình duyệt VÀ mỗi lần xoay khoá chỉ cần khởi động lại container mà <strong>không phải build lại ảnh Docker</strong>. Đó chính là nguyên tắc vàng khi đóng gói container: <strong>build ảnh MỘT LẦN hoàn toàn sạch bóng bí mật, rồi mới bơm bí mật lúc khởi chạy container</strong> (phần ranh giới trình duyệt sẽ đi sâu ở <a href="/courses/web-security/learn?lessonSlug=sec-7-4-frontend">Bài 7.4</a>).</div>
 
@@ -3545,8 +3534,7 @@ if (/^RUN&#92;s+.*&#92;brm&#92;b.*(&#92;.env&#92;b|&#92;.npmrc&#92;b|&#92;.pem&#
 <p>Để đỡ tai nạn, GitHub Actions gắn sẵn một <strong>bộ che log tự động (log masker)</strong>: cứ dòng nào chứa đúng chuỗi ký tự của một bí mật đã khai báo, runner sẽ thay chuỗi đó bằng <code>***</code> trước khi lưu log. Người mới thấy dòng <code>API_KEY=***</code> một lần rồi yên tâm nghĩ log CI không bao giờ lộ khoá được. <strong>Niềm tin đó cực kỳ nguy hiểm!</strong></p>
 
 <p>Hãy hình dung bộ che log CI giống như một <strong>cây bút xoá đen tự động chỉ biết dò đúng một từ nguyên mẫu trên tờ báo</strong> (ví dụ từ <code>"SECRET123"</code>). Chuyện gì xảy ra ngay khi từ đó đổi hình dạng?</p>
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-7-3-docker-ci-a2.webp" alt="So sánh bộ che log CI ngây thơ với cơ chế bảo vệ nhiều lớp: ở trên, cổng quét khớp chuỗi nguyên bản chỉ che được chìa khoá thẳng nhưng để lọt chìa khoá đã gấp dạng khác và chìa khoá tách mảnh lên màn hình log công khai; ở dưới, cổng bảo vệ nhiều lớp chặn cả dạng gốc, dạng mã hoá lẫn dạng nhiều dòng để màn hình log hoàn toàn sạch."></p>
-<p><em>Hình trên:</em> bộ che khớp chuỗi ngây thơ xoá được chìa khoá nguyên vẹn, nhưng các dạng đã biến đổi (Base64, URL-encode, header Basic Auth) và khoá tách nhiều dòng vẫn trượt thẳng ra màn hình log công khai. Hệ thống CI vững chắc kết hợp kỷ luật viết workflow sạch với bộ lọc đa định dạng, đa dòng và dò theo mẫu.</p>
+<p><em>Nói gọn:</em> bộ che khớp chuỗi ngây thơ xoá được chìa khoá nguyên vẹn, nhưng các dạng đã biến đổi (Base64, URL-encode, header Basic Auth) và khoá tách nhiều dòng vẫn trượt thẳng ra màn hình log công khai. Hệ thống CI vững chắc kết hợp kỷ luật viết workflow sạch với bộ lọc đa định dạng, đa dòng và dò theo mẫu.</p>
 
 <p>Dưới đây là <strong>4 kiểu lọt log CI kinh điển</strong> được kiểm chứng trực tiếp trong Demo 3 (Phase A):</p>
 <table>
@@ -4068,8 +4056,7 @@ test('7. Hardened CI masker redacts plaintext, Base64, URL-encoded, Basic auth, 
   </tbody>
 </table>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-7-4-frontend-a1.webp" alt="Build-time secret baking into a browser bundle versus keeping secrets server-side: on the left, a build step seals a golden key inside a transparent bundle shipped to the user's browser where anyone with a magnifying glass copies it effortlessly; on the right, the golden key stays locked inside the server vault while only clean UI code ships to the browser."></p>
-<p><em>Above:</em> on the left, prefixing a secret with <code>NEXT_PUBLIC_*</code> seals the golden key inside a transparent glass bundle shipped to every browser — anyone with DevTools or <code>curl</code> copies it instantly. On the right, the golden key stays locked inside the server vault while only clean UI code travels to the browser.</p>
+<p><em>In short:</em> prefixing a secret with <code>NEXT_PUBLIC_*</code> puts the key inside a bundle shipped to every browser — anyone with DevTools or <code>curl</code> copies it instantly. Kept as a server-side variable, the key stays on the server and only clean UI code travels to the browser.</p>
 
 <div class="note-ct"><strong>Real incident from a student production project (02/07/2026):</strong> on 02/07/2026, a real student web app's GIF picker became flaky and then completely broke with HTTP <code>403</code>. The root cause: the browser called GIPHY directly using <code>NEXT_PUBLIC_GIPHY_API_KEY</code> (baked in at build time), and whenever that build-time env variable was missing during a build, the code fell back to GIPHY's revoked public beta key (returning <code>403</code>). The team fixed it properly by routing browser-facing third-party API calls through a backend proxy (<code>/api/v1/gifs</code> in <code>src/routes/gifs.routes.ts</code>): the API key now lives strictly server-side as a runtime environment variable, responses are cached, and rotating the key is a fast container restart with <strong>zero frontend rebuild</strong>.</div>
 
@@ -4131,8 +4118,7 @@ export function toPublicUserDto(dbUser) {
 
 <p>Picture a <strong>hotel front desk (concierge)</strong>. The hotel holds a corporate VIP membership card for a private airport shuttle service. Guests do NOT get handed the hotel's corporate card — if a guest took it, they could share the card number with strangers or book a hundred luxury cars on the hotel's tab. Instead, guests walk up to the front desk, show their room key (authentication), and ask for one ride (validated request). The receptionist checks they haven't already booked five rides today (rate limit), checks if a shuttle is already scheduled for that time (cache), and places the call using the hotel's card kept behind the counter (server-side runtime secret). If the card ever gets replaced, the hotel swaps the card in the drawer behind the desk — guests never notice a thing!</p>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-7-4-frontend-a2.webp" alt="Direct browser call to a third-party API versus a hardened backend proxy: on top, the browser carries an exposed API key directly to the external API and breaks when the key rotates; on the bottom, the browser calls a backend proxy that validates, rate-limits, caches, attaches the runtime key from the server vault, and rotates keys seamlessly without rebuilding the frontend."></p>
-<p><em>Above:</em> calling a third-party API directly from the browser leaks the key in transit and breaks whenever the key rotates without a frontend rebuild. Routing through your own backend proxy keeps the key inside the server vault, enforces auth, rate limits, and caching, and makes key rotation a single runtime restart.</p>
+<p><em>In short:</em> calling a third-party API directly from the browser leaks the key in transit and breaks whenever the key rotates without a frontend rebuild. Routing through your own backend proxy keeps the key inside the server vault, enforces auth, rate limits, and caching, and makes key rotation a single runtime restart.</p>
 
 <p>A production-grade backend proxy has <strong>five mandatory steps</strong>:</p>
 <div class="lz-flow">
@@ -4717,8 +4703,7 @@ node --test chay/sec-7-4-frontend/04-test-hoi-quy-frontend-secrets.mjs</code></p
   </tbody>
 </table>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-7-4-frontend-a1.webp" alt="So sánh đóng cứng bí mật vào bundle trình duyệt với việc giữ bí mật trên máy chủ: bên trái, bước build niêm phong chìa khoá vàng vào gói trong suốt gửi xuống trình duyệt khiến ai soi kính lúp cũng sao chép được; bên phải, chìa khoá vàng ở yên trong két máy chủ, chỉ có mã giao diện sạch đi xuống trình duyệt."></p>
-<p><em>Hình trên:</em> bên trái, gắn tiền tố <code>NEXT_PUBLIC_*</code> cho bí mật giống như niêm phong chìa khoá vàng vào hộp kính trong suốt gửi xuống từng trình duyệt — ai mở DevTools hay chạy <code>curl</code> cũng chép được ngay. Bên phải, chìa khoá vàng ở yên trong két máy chủ, chỉ có mã giao diện sạch đi xuống trình duyệt.</p>
+<p><em>Nói gọn:</em> gắn tiền tố <code>NEXT_PUBLIC_*</code> cho bí mật giống như bỏ chìa khoá vào hộp kính trong suốt gửi xuống từng trình duyệt — ai mở DevTools hay chạy <code>curl</code> cũng chép được ngay. Để nó làm biến phía server thì khoá ở yên trên máy chủ, chỉ có mã giao diện sạch đi xuống trình duyệt.</p>
 
 <div class="note-ct"><strong>Sự cố bảo mật thật từ một dự án sinh viên đang chạy production (02/07/2026):</strong> ngày 02/07/2026, tính năng chọn ảnh động (GIF picker) của một dự án sinh viên thật chạy chập chờn rồi chết hẳn với lỗi HTTP <code>403</code>. Nguyên nhân gốc: trình duyệt gọi thẳng tới GIPHY bằng <code>NEXT_PUBLIC_GIPHY_API_KEY</code> (bị đóng cứng ngay lúc build), và mỗi khi biến môi trường bị thiếu ở bước build thì mã lùi về dùng khoá public beta đã bị GIPHY thu hồi (trả <code>403</code>). Cách sửa triệt để là đưa toàn bộ lời gọi API bên thứ ba phục vụ trình duyệt đi qua một <strong>proxy backend</strong> (<code>/api/v1/gifs</code> trong <code>src/routes/gifs.routes.ts</code>): khoá API nằm yên ở phía máy chủ dưới dạng biến môi trường lúc chạy (<em>runtime env</em>), kết quả được lưu cache, và khi cần xoay khoá chỉ việc khởi động lại container — <strong>không cần build lại frontend</strong>.</div>
 
@@ -4780,8 +4765,7 @@ export function toPublicUserDto(dbUser) {
 
 <p>Hãy liên tưởng tới <strong>quầy lễ tân khách sạn</strong>. Khách sạn có thẻ thành viên VIP doanh nghiệp với hãng xe đưa đón sân bay. Khách lưu trú KHÔNG bao giờ được cầm thẻ doanh nghiệp của khách sạn — vì nếu cầm, khách có thể chia sẻ số thẻ cho người ngoài hoặc đặt trăm chuyến xe tính vào hoá đơn khách sạn. Thay vào đó, khách ra quầy lễ tân, đưa chìa khoá phòng (xác thực đăng nhập) và báo điểm đón (kiểm tra tham số hợp lệ). Lễ tân kiểm xem hôm nay khách đã đặt quá 5 chuyến chưa (<em>rate limit</em> — giới hạn tần suất), xem đã có xe ghép cùng giờ chưa (<em>cache</em> — bộ nhớ đệm), rồi tự cầm thẻ VIP trong ngăn kéo sau quầy để gọi hãng xe (bí mật lúc chạy trên server). Hôm nào đổi thẻ VIP mới, khách sạn chỉ việc thay thẻ trong ngăn kéo — khách lưu trú chẳng hề bị gián đoạn!</p>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-7-4-frontend-a2.webp" alt="So sánh trình duyệt gọi thẳng API bên thứ ba với mô hình proxy backend: ở trên, trình duyệt mang theo khoá API lộ thiên gọi thẳng ra ngoài và hỏng khi xoay khoá; ở dưới, trình duyệt gọi qua cổng proxy backend kiểm tra, giới hạn tần suất, lưu cache, gắn khoá runtime từ két máy chủ và đổi khoá mượt mà không cần build lại frontend."></p>
-<p><em>Hình trên:</em> trình duyệt gọi thẳng API bên thứ ba vừa để lộ khoá trên đường gọi vừa sập khi đổi khoá mà chưa rebuild frontend. Đi qua proxy backend giúp khoá ở yên trong két máy chủ, có đủ lớp xác thực, giới hạn tần suất, bộ nhớ đệm, và đổi khoá chỉ bằng một lần khởi động lại backend.</p>
+<p><em>Nói gọn:</em> trình duyệt gọi thẳng API bên thứ ba vừa để lộ khoá trên đường gọi vừa sập khi đổi khoá mà chưa rebuild frontend. Đi qua proxy backend giúp khoá ở yên trong két máy chủ, có đủ lớp xác thực, giới hạn tần suất, bộ nhớ đệm, và đổi khoá chỉ bằng một lần khởi động lại backend.</p>
 
 <p>Một proxy backend đạt chuẩn production gồm đúng <strong>5 bước bắt buộc</strong>:</p>
 <div class="lz-flow">
@@ -5288,8 +5272,7 @@ node --test chay/sec-7-4-frontend/04-test-hoi-quy-frontend-secrets.mjs</code></p
   <p><strong>Ethics &amp; safety rule:</strong> Every leak simulation, secret scanner, and proxy test in this lab uses obviously synthetic dummy keys (such as <code>AKIAIOSFODNN7EXAMPLE</code> and <code>lf_giphy_v1_demo_key_11223344</code>) and runs strictly inside your local Node.js process or against your own loopback server on <code>127.0.0.1</code>. Never scan third-party repositories you do not own to harvest live keys, and never probe <code>/.env</code> or <code>/.git/config</code> on any server without written permission.</p>
 </div>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-7-5-lab-a1.webp" alt="Illustration of the four-pillar Chapter 7 Secret Lifecycle Fortress: a sealed runtime vault filtering static routes and child processes, a Git commit-chain scanner paired with two-phase key rotation, stacked transparent Docker image layers using temporary build secret conduits alongside automated CI log masking, and a fortress wall keeping third-party API keys behind a guarded backend proxy instead of shipping them to the browser."></p>
-<p>The illustration above maps how all four rings interlock across the full lifecycle of a secret: runtime configuration stays sealed in memory and encrypted vaults, Git blocks leaks before commit and rotates first when exposed, Docker/CI keep build layers and logs clean, and a strict wall stops secrets from crossing into browser bundles.</p>
+<p>All four rings interlock across the full lifecycle of a secret: runtime configuration stays sealed in memory and encrypted vaults, Git blocks leaks before commit and rotates first when exposed, Docker/CI keep build layers and logs clean, and a strict wall stops secrets from crossing into browser bundles.</p>
 
 <div class="lz-map">
   <div class="lz-node">
@@ -5782,8 +5765,7 @@ export function createSafeCiLogger(initialSecrets = []) {
   <p><strong>Luật đạo đức &amp; an toàn:</strong> Mọi mô phỏng rò rỉ, máy quét bí mật và kiểm thử proxy trong bài lab này đều dùng khoá giả định rõ ràng (như <code>AKIAIOSFODNN7EXAMPLE</code> và <code>lf_giphy_v1_demo_key_11223344</code>) và chạy hoàn toàn trong tiến trình Node.js cục bộ hoặc trên máy chủ vòng lặp (loopback) của chính bạn tại <code>127.0.0.1</code>. Tuyệt đối không quét kho mã của người khác để thu thập khoá thật, và không dò thử <code>/.env</code> hay <code>/.git/config</code> trên bất kỳ máy chủ nào bạn không sở hữu hoặc chưa có văn bản cho phép.</p>
 </div>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-7-5-lab-a1.webp" alt="Minh hoạ Pháo đài Vòng đời Bí mật bốn trụ cột của Chương 7: két sắt cấu hình lúc chạy lọc đường dẫn tĩnh và tiến trình con, kính lúp quét chuỗi commit Git kết hợp ổ khoá xoay hai pha, các tầng kính ảnh Docker trong suốt dùng ống truyền bí mật tạm lúc build cùng con lăn che log CI tự động, và bức tường ranh giới giữ khoá API bên thứ ba sau quầy proxy backend thay vì gửi ra trình duyệt công khai."></p>
-<p>Hình minh hoạ trên cho thấy 4 vòng phòng thủ khớp chặt nhau xuyên suốt vòng đời một bí mật: cấu hình lúc chạy nằm kín trong RAM và két mã hoá, Git chặn rò từ trước lúc commit và xoay khoá ngay khi lộ, Docker/CI giữ sạch tầng ảnh và nhật ký, còn bức tường ranh giới ngăn bí mật lọt xuống gói mã trình duyệt.</p>
+<p>Bốn vòng phòng thủ khớp chặt nhau xuyên suốt vòng đời một bí mật: cấu hình lúc chạy nằm kín trong RAM và két mã hoá, Git chặn rò từ trước lúc commit và xoay khoá ngay khi lộ, Docker/CI giữ sạch tầng ảnh và nhật ký, còn bức tường ranh giới ngăn bí mật lọt xuống gói mã trình duyệt.</p>
 
 <div class="lz-map">
   <div class="lz-node">

@@ -17,6 +17,7 @@
  */
 
 import cron from 'node-cron';
+import { CO_VAI_QUAN_TRI } from '../utils/vaiTroQuanTri.js';
 import { enqueueJob, recoverPendingJobs } from './embedQueue.service.js';
 import { pingQuotaRedis } from './quota.service.js';
 import { prisma } from '../config/database.js';
@@ -772,7 +773,7 @@ export function startCronJobs(): void {
       // Người gửi phải là một tài khoản THẬT khác người nhận. Lấy admin đầu
       // tiên; không có admin nào thì thôi, chứ đừng gửi với id bịa.
       const admin = await prisma.user.findFirst({
-        where: { roles: { some: { role: { name: { in: ['ADMIN', 'ROLE_ADMIN'] } } } } },
+        where: CO_VAI_QUAN_TRI,
         select: { id: true },
         orderBy: { id: 'asc' },
       });
@@ -798,7 +799,7 @@ export function startCronJobs(): void {
   cron.schedule('30 1 * * *', async () => {
     try {
       const { nhacHetHan } = await import('./chungNhan/ngoai.js'); const { nhacChungChi } = await import('./notification.service.js');
-      const admin = await prisma.user.findFirst({ where: { roles: { some: { role: { name: { in: ['ADMIN', 'ROLE_ADMIN'] } } } } }, select: { id: true }, orderBy: { id: 'asc' } });
+      const admin = await prisma.user.findFirst({ where: CO_VAI_QUAN_TRI, select: { id: true }, orderBy: { id: 'asc' } });
       const n = await nhacHetHan((u, t, b) => nhacChungChi(u, admin?.id ?? null, t, b));
       if (n) logger.info('cron nhắc chứng chỉ sắp hết hạn', { daGui: n });
     } catch (err) {

@@ -18,7 +18,8 @@
  */
 import { bi, SACH } from './_slides.mjs';
 
-const NGUON = 'Nguồn: FLM · Syllabus 14520 · QĐ 968/QĐ-ĐHFPT ngày 07/08/2026';
+const NGUON_EN = 'Source: FLM · Syllabus 14520 · Decision 968/QĐ-ĐHFPT of 07/08/2026';
+const NGUON_VI = 'Nguồn: FLM · Syllabus 14520 · QĐ 968/QĐ-ĐHFPT ngày 07/08/2026';
 const FLM = 'https://flm.fpt.edu.vn/gui/role/student/SyllabusDetails?sylID=14520';
 const doc = (slug, title, description, pairs) => ({
   title, slug, type: 'DOCUMENT', description,
@@ -46,8 +47,8 @@ const BUOI = [
   ['11', '4. Physical Layer4.1 Purpose of the Physical Layer4.2 Physical Layer Characteristics4.3 Copper Cabling', '4. Tầng vật lý · 4.1 Mục đích của tầng vật lý · 4.2 Đặc tính tầng vật lý · 4.3 Cáp đồng', 'CLO4, CLO9', 'Ch.4', ''],
   ['12', '4.4 UTP Cabling4.5 Fiber-Optic Cabling4.6 Wireless Media4.7 Integrate AI Tools for Explaining Concepts (Self Learning)', '4.4 Cáp UTP · 4.5 Cáp quang · 4.6 Môi trường không dây · 4.7 Dùng công cụ AI để giải thích khái niệm (tự học)', 'CLO4, CLO9', 'Ch.4', ''],
   ['13', 'Lab 1.3 (Dialogue-based Assessment &amp; Self Learning)- View Wired and Wireless NIC Information- Integrate AI Tools for Explaining Concepts', 'Lab 1.3 (đánh giá qua đối thoại &amp; tự học) — Xem thông tin card mạng có dây và không dây — Dùng công cụ AI để giải thích khái niệm', 'CLO4, CLO9', 'Ch.4', ''],
-  ['14', 'Lab 1.3 (continue)', 'Lab 1.3 (tiếp)', 'CLO4, CLO9', 'Ch.4 + <strong>Ch.4B</strong>', W + 'sau buổi này là chỗ web chèn <strong>chương bù 4B</strong> (nhị phân/hex) — trường không xếp buổi nào'],
-  ['15', '5. Data Link Layer5.1 Purpose of the Data Link Layer', '5. Tầng liên kết dữ liệu · 5.1 Mục đích của tầng liên kết dữ liệu', 'CLO2, CLO4, CLO9', 'Ch.5', W + 'tài liệu buổi này là Cisco <strong>Module 6</strong>, không phải Module 5 — lệch số bắt đầu từ đây'],
+  ['14', 'Lab 1.3 (continue)', 'Lab 1.3 (tiếp)', 'CLO4, CLO9', 'Ch.4 + <strong>Ch.4B</strong>', W + 'after this session the site inserts|||sau buổi này là chỗ web chèn <strong>extra chapter 4B|||chương bù 4B</strong> (binary/hex), which the university gives no session|||(nhị phân/hex) — trường không xếp buổi nào'],
+  ['15', '5. Data Link Layer5.1 Purpose of the Data Link Layer', '5. Tầng liên kết dữ liệu · 5.1 Mục đích của tầng liên kết dữ liệu', 'CLO2, CLO4, CLO9', 'Ch.5', W + 'this session\'s material is Cisco|||tài liệu buổi này là Cisco <strong>Module 6</strong>, not Module 5: the numbering drifts from here|||, không phải Module 5 — lệch số bắt đầu từ đây'],
   ['16', '5.2 Topologies5.3 Data Link Frame5.4 Integrate AI Tools for Explaining Concepts (Self Learning)', '5.2 Các sơ đồ mạng · 5.3 Khung của tầng liên kết dữ liệu · 5.4 Dùng công cụ AI để giải thích khái niệm (tự học)', 'CLO2, CLO4, CLO9', 'Ch.5', ''],
   ['17', '6. Ethernet Switching6.1 Ethernet Frame6.2 Ethernet MAC Address', '6. Chuyển mạch Ethernet · 6.1 Khung Ethernet · 6.2 Địa chỉ MAC của Ethernet', 'CLO2, CLO4, CLO9', 'Ch.6', ''],
   ['18', '6.3 The MAC Address Table6.4 Switch Speeds and Forwarding Methods6.5 Integrate AI Tools for Explaining Concepts (Self Learning)', '6.3 Bảng địa chỉ MAC · 6.4 Tốc độ switch và các phương pháp chuyển tiếp · 6.5 Dùng công cụ AI để giải thích khái niệm (tự học)', 'CLO2, CLO4, CLO9', 'Ch.6', ''],
@@ -55,44 +56,44 @@ const BUOI = [
   ['20', 'Lab 1.4 (continue)', 'Lab 1.4 (tiếp)', 'CLO2, CLO4, CLO9', 'Ch.6', ''],
   ['21', '7. Network Layer7.1 Network Layer Characteristics7.2 IPv4 Packet', '7. Tầng mạng · 7.1 Đặc tính tầng mạng · 7.2 Gói IPv4', 'CLO4, CLO9', 'Ch.7', ''],
   ['22', '7.3 IPv6 Packet7.4 How a Host Routes7.5 Router Routing Tables7.6 Integrate AI Tools for Explaining Concepts (Self Learning)', '7.3 Gói IPv6 · 7.4 Một host định tuyến thế nào · 7.5 Bảng định tuyến của router · 7.6 Dùng công cụ AI để giải thích khái niệm (tự học)', 'CLO4, CLO9', 'Ch.7', ''],
-  ['23', 'Review Modules 1-7', 'Ôn tập Module 1–7', 'CLO1-4', 'Ch.7', W + 'ô ITU TRỐNG; và đây là buổi duy nhất của nửa đầu môn <strong>không</strong> có CLO9'],
+  ['23', 'Review Modules 1-7', 'Ôn tập Module 1–7', 'CLO1-4', 'Ch.7', W + 'ITU cell EMPTY; and this is the only session in the first half of the course that does|||ô ITU TRỐNG; và đây là buổi duy nhất của nửa đầu môn <strong>not|||không</strong> list CLO9|||có CLO9'],
   ['24', '8. Address Resolution8.1 MAC and IP', '8. Phân giải địa chỉ · 8.1 MAC và IP', 'CLO4, CLO9', 'Ch.8', ''],
   ['25', '8.2 ARP8.3 Neighbor Discovery8.4 Integrate AI Tools for Explaining Concepts (Self Learning)', '8.2 ARP · 8.3 Neighbor Discovery (phát hiện lân cận) · 8.4 Dùng công cụ AI để giải thích khái niệm (tự học)', 'CLO4, CLO9', 'Ch.8', ''],
   ['26', '9. Basic Router Configuration9.1 Configure Initial Router Settings', '9. Cấu hình router cơ bản · 9.1 Cấu hình khởi tạo cho router', 'CLO3, CLO8, CLO9', 'Ch.9', ''],
-  ['27', '9.2 Configure Interfaces9.4 Configure the Default Gateway9.5 Integrate AI Tools for Explaining Concepts (Self Learning)', '9.2 Cấu hình cổng (interface) · 9.4 Cấu hình cổng mặc định (default gateway) · 9.5 Dùng công cụ AI để giải thích khái niệm (tự học)', 'CLO3, CLO8, CLO9', 'Ch.9', W + 'nhảy từ <strong>9.2 sang 9.4</strong> — <strong>thiếu 9.3</strong>'],
+  ['27', '9.2 Configure Interfaces9.4 Configure the Default Gateway9.5 Integrate AI Tools for Explaining Concepts (Self Learning)', '9.2 Cấu hình cổng (interface) · 9.4 Cấu hình cổng mặc định (default gateway) · 9.5 Dùng công cụ AI để giải thích khái niệm (tự học)', 'CLO3, CLO8, CLO9', 'Ch.9', W + 'jumps from|||nhảy từ <strong>9.2 sang 9.4</strong> — <strong>9.3 is missing|||thiếu 9.3</strong>'],
   ['28', 'Lab 2.1: Build a Switch and Router Network- Build a Switch and Router Network- Use AI Tools for Configuration and Troubleshooting', 'Lab 2.1: Dựng một mạng có switch và router — Dựng mạng switch và router — Dùng công cụ AI để cấu hình và xử lý sự cố', 'CLO3, CLO8, CLO9', 'Ch.9', ''],
   ['29', 'Lab 2.1 (continue)', 'Lab 2.1 (tiếp)', 'CLO3, CLO8, CLO9', 'Ch.9', ''],
-  ['30', '10. IPv4 Addressing10.1 IPv4 Address Structure10.2 IPv4 Unicast, Broadcast, and Multicast10.3 Types of IPv4 Addresses10.4 Network Segmentation', '10. Địa chỉ IPv4 · 10.1 Cấu trúc địa chỉ IPv4 · 10.2 Unicast, broadcast và multicast của IPv4 · 10.3 Các loại địa chỉ IPv4 · 10.4 Phân đoạn mạng', 'CLO5, CLO9', 'Ch.10', W + '<strong>cần nhị phân</strong> — xem chương bù 4B'],
-  ['31', '10.5 Subnet an IPv410.6 Subnet a /16 and /8 Prefix10.7 Subnet to Meet Requirements10.8 Variable Length Subnet Masking10.9 Structured Design10.10 Integrate AI Tools for Explaining Concepts (Self Learning)', '10.5 Chia subnet cho IPv4 · 10.6 Chia subnet với tiền tố /16 và /8 · 10.7 Chia subnet theo yêu cầu · 10.8 Mặt nạ độ dài thay đổi (VLSM) · 10.9 Thiết kế có cấu trúc · 10.10 Dùng công cụ AI để giải thích khái niệm (tự học)', 'CLO5, CLO9', 'Ch.10', W + '<strong>cần nhị phân + phép AND theo bit</strong> — xem chương bù 4B'],
-  ['32', 'Lab 2.2 (Dialogue-based Assessment &amp; Self Learning)- Calculate IPv4 Subnets- Design and Implement a VLSM Addressing Scheme- Use AI Tools for Calculating IPv4 Subnets', 'Lab 2.2 (đánh giá qua đối thoại &amp; tự học) — Tính subnet IPv4 — Thiết kế và triển khai sơ đồ địa chỉ VLSM — Dùng công cụ AI để tính subnet IPv4', 'CLO5, CLO9', 'Ch.10', W + '<strong>cần nhị phân</strong> — xem chương bù 4B'],
-  ['33', 'Lab 2.2 (continue)', 'Lab 2.2 (tiếp)', 'CLO5, CLO9', 'Ch.10', W + '<strong>cần nhị phân</strong> — xem chương bù 4B'],
-  ['34', 'Midterm Progress Test', 'Bài kiểm tra tiến độ giữa kỳ', 'CLO1 - CLO9', 'Ch.10', W + 'ô ITU TRỐNG. Đây là <strong>bài Progress Test duy nhất</strong> của môn — 10% điểm, 60 phút, 50 câu'],
-  ['35', '11. IPv6 Addressing11.1 IPv6 Addressing11.2 IPv4 Issues11.3 IPv6 Addressing11.4 IPv6 Address Types', '11. Địa chỉ IPv6 · 11.1 Địa chỉ IPv6 · 11.2 Các vấn đề của IPv4 · 11.3 Địa chỉ IPv6 · 11.4 Các loại địa chỉ IPv6', 'CLO5, CLO9', 'Ch.11', W + '<strong>11.1 và 11.3 trùng tên</strong> "IPv6 Addressing"'],
-  ['36', '11.5 GUA and LLA Static Configuration11.6 Dynamic Addressing for IPv6 GUAs11.7 Dynamic Addressing for IPv6 LLAs11.8 IPv6 Multicast Addresses11.9 Subnet an IPv6 Network11.10 Integrate AI Tools for Explaining Concepts (Self Learning)', '11.5 Cấu hình tĩnh GUA và LLA · 11.6 Cấp địa chỉ động cho GUA của IPv6 · 11.7 Cấp địa chỉ động cho LLA của IPv6 · 11.8 Địa chỉ multicast IPv6 · 11.9 Chia subnet mạng IPv6 · 11.10 Dùng công cụ AI để giải thích khái niệm (tự học)', 'CLO5, CLO9', 'Ch.11', W + '<strong>cần hệ thập lục phân</strong> — xem chương bù 4B'],
+  ['30', '10. IPv4 Addressing10.1 IPv4 Address Structure10.2 IPv4 Unicast, Broadcast, and Multicast10.3 Types of IPv4 Addresses10.4 Network Segmentation', '10. Địa chỉ IPv4 · 10.1 Cấu trúc địa chỉ IPv4 · 10.2 Unicast, broadcast và multicast của IPv4 · 10.3 Các loại địa chỉ IPv4 · 10.4 Phân đoạn mạng', 'CLO5, CLO9', 'Ch.10', W + '<strong>needs binary|||cần nhị phân</strong> — see extra chapter 4B|||— xem chương bù 4B'],
+  ['31', '10.5 Subnet an IPv410.6 Subnet a /16 and /8 Prefix10.7 Subnet to Meet Requirements10.8 Variable Length Subnet Masking10.9 Structured Design10.10 Integrate AI Tools for Explaining Concepts (Self Learning)', '10.5 Chia subnet cho IPv4 · 10.6 Chia subnet với tiền tố /16 và /8 · 10.7 Chia subnet theo yêu cầu · 10.8 Mặt nạ độ dài thay đổi (VLSM) · 10.9 Thiết kế có cấu trúc · 10.10 Dùng công cụ AI để giải thích khái niệm (tự học)', 'CLO5, CLO9', 'Ch.10', W + '<strong>needs binary + bitwise AND|||cần nhị phân + phép AND theo bit</strong> — see extra chapter 4B|||— xem chương bù 4B'],
+  ['32', 'Lab 2.2 (Dialogue-based Assessment &amp; Self Learning)- Calculate IPv4 Subnets- Design and Implement a VLSM Addressing Scheme- Use AI Tools for Calculating IPv4 Subnets', 'Lab 2.2 (đánh giá qua đối thoại &amp; tự học) — Tính subnet IPv4 — Thiết kế và triển khai sơ đồ địa chỉ VLSM — Dùng công cụ AI để tính subnet IPv4', 'CLO5, CLO9', 'Ch.10', W + '<strong>needs binary|||cần nhị phân</strong> — see extra chapter 4B|||— xem chương bù 4B'],
+  ['33', 'Lab 2.2 (continue)', 'Lab 2.2 (tiếp)', 'CLO5, CLO9', 'Ch.10', W + '<strong>needs binary|||cần nhị phân</strong> — see extra chapter 4B|||— xem chương bù 4B'],
+  ['34', 'Midterm Progress Test', 'Bài kiểm tra tiến độ giữa kỳ', 'CLO1 - CLO9', 'Ch.10', W + 'ITU cell EMPTY. This is|||ô ITU TRỐNG. Đây là <strong>the only Progress Test|||bài Progress Test duy nhất</strong> of the course: 10% of the grade, 60 minutes, 50 questions|||của môn — 10% điểm, 60 phút, 50 câu'],
+  ['35', '11. IPv6 Addressing11.1 IPv6 Addressing11.2 IPv4 Issues11.3 IPv6 Addressing11.4 IPv6 Address Types', '11. Địa chỉ IPv6 · 11.1 Địa chỉ IPv6 · 11.2 Các vấn đề của IPv4 · 11.3 Địa chỉ IPv6 · 11.4 Các loại địa chỉ IPv6', 'CLO5, CLO9', 'Ch.11', W + '<strong>11.1 and 11.3 share the name|||11.1 và 11.3 trùng tên</strong> "IPv6 Addressing"'],
+  ['36', '11.5 GUA and LLA Static Configuration11.6 Dynamic Addressing for IPv6 GUAs11.7 Dynamic Addressing for IPv6 LLAs11.8 IPv6 Multicast Addresses11.9 Subnet an IPv6 Network11.10 Integrate AI Tools for Explaining Concepts (Self Learning)', '11.5 Cấu hình tĩnh GUA và LLA · 11.6 Cấp địa chỉ động cho GUA của IPv6 · 11.7 Cấp địa chỉ động cho LLA của IPv6 · 11.8 Địa chỉ multicast IPv6 · 11.9 Chia subnet mạng IPv6 · 11.10 Dùng công cụ AI để giải thích khái niệm (tự học)', 'CLO5, CLO9', 'Ch.11', W + '<strong>needs hexadecimal|||cần hệ thập lục phân</strong> — see extra chapter 4B|||— xem chương bù 4B'],
   ['37', '12. ICMP12.1 ICMP Messages', '12. ICMP · 12.1 Các thông điệp ICMP', 'CLO6, CLO9', 'Ch.12', ''],
   ['38', '12.2 Ping and Traceroute Testing12.3 Integrate AI Tools for Explaining Concepts (Self Learning)', '12.2 Kiểm tra bằng ping và traceroute · 12.3 Dùng công cụ AI để giải thích khái niệm (tự học)', 'CLO6, CLO9', 'Ch.12', ''],
-  ['39', 'Lab 2.3:  Use Ping and Traceroute to Test Network Connectivity- Use Ping and Traceroute to Test Network Connectivity- Use AI Tools for Configuration and Troubleshooting', 'Lab 2.3: Dùng ping và traceroute để kiểm tra kết nối mạng — Dùng ping và traceroute kiểm tra kết nối mạng — Dùng công cụ AI để cấu hình và xử lý sự cố', 'CLO6, CLO9', 'Ch.12', W + '<strong>hai dấu cách</strong> sau "Lab 2.3:"'],
+  ['39', 'Lab 2.3:  Use Ping and Traceroute to Test Network Connectivity- Use Ping and Traceroute to Test Network Connectivity- Use AI Tools for Configuration and Troubleshooting', 'Lab 2.3: Dùng ping và traceroute để kiểm tra kết nối mạng — Dùng ping và traceroute kiểm tra kết nối mạng — Dùng công cụ AI để cấu hình và xử lý sự cố', 'CLO6, CLO9', 'Ch.12', W + '<strong>two spaces|||hai dấu cách</strong> after "Lab 2.3:"|||sau "Lab 2.3:"'],
   ['40', 'Lab 2.3 (continue)', 'Lab 2.3 (tiếp)', 'CLO6, CLO9', 'Ch.12', ''],
-  ['41', '13.Transport Layer13.1 Transportation of Data13.2 TCP Overview13.3 UDP Overview', '13. Tầng giao vận · 13.1 Việc vận chuyển dữ liệu · 13.2 Tổng quan TCP · 13.3 Tổng quan UDP', 'CLO1, CLO4, CLO9', 'Ch.13', W + '"13.Transport" — <strong>thiếu dấu cách</strong> sau dấu chấm (59 buổi kia đều có)'],
-  ['42', '13.4 Port Numbers13.5 TCP Communication Process13.6 Reliability and Flow Control .13.7 UDP Communication13.8 Integrate AI Tools for Explaining Concepts (Self Learning)', '13.4 Số hiệu cổng · 13.5 Quá trình truyền tin của TCP · 13.6 Độ tin cậy và điều khiển luồng · 13.7 Truyền tin bằng UDP · 13.8 Dùng công cụ AI để giải thích khái niệm (tự học)', 'CLO1, CLO4, CLO9', 'Ch.13', W + '<strong>dấu chấm lạc</strong>: "Flow Control ." trước 13.7'],
-  ['43', 'Project: Design and Implement a Basic Small Network with AI Assistance- Divide student groups', 'Đồ án: Thiết kế và triển khai một mạng nhỏ cơ bản có AI hỗ trợ — Chia nhóm sinh viên', 'CLO7-10', 'Đồ án', W + 'ghi <strong>CLO7-10</strong>; buổi 51/52/56/57 cùng đồ án lại ghi tập CLO khác'],
-  ['44', 'Project: Design and Implement a Basic Small Network with AI Assistance (continue)- Work on group and report project progress- Dialogue-based Assessment &amp; Self Learning', 'Đồ án (tiếp) — Làm theo nhóm và báo cáo tiến độ — Đánh giá qua đối thoại &amp; tự học', 'CLO7-10', 'Đồ án', ''],
+  ['41', '13.Transport Layer13.1 Transportation of Data13.2 TCP Overview13.3 UDP Overview', '13. Tầng giao vận · 13.1 Việc vận chuyển dữ liệu · 13.2 Tổng quan TCP · 13.3 Tổng quan UDP', 'CLO1, CLO4, CLO9', 'Ch.13', W + '"13.Transport" — <strong>missing space|||thiếu dấu cách</strong> after the full stop (the other 59 sessions have it)|||sau dấu chấm (59 buổi kia đều có)'],
+  ['42', '13.4 Port Numbers13.5 TCP Communication Process13.6 Reliability and Flow Control .13.7 UDP Communication13.8 Integrate AI Tools for Explaining Concepts (Self Learning)', '13.4 Số hiệu cổng · 13.5 Quá trình truyền tin của TCP · 13.6 Độ tin cậy và điều khiển luồng · 13.7 Truyền tin bằng UDP · 13.8 Dùng công cụ AI để giải thích khái niệm (tự học)', 'CLO1, CLO4, CLO9', 'Ch.13', W + '<strong>stray full stop|||dấu chấm lạc</strong>: "Flow Control ." before 13.7|||: "Flow Control ." trước 13.7'],
+  ['43', 'Project: Design and Implement a Basic Small Network with AI Assistance- Divide student groups', 'Đồ án: Thiết kế và triển khai một mạng nhỏ cơ bản có AI hỗ trợ — Chia nhóm sinh viên', 'CLO7-10', 'Project|||Đồ án', W + 'lists|||ghi <strong>CLO7-10</strong>; sessions 51/52/56/57 of the same project list a different CLO set|||; buổi 51/52/56/57 cùng đồ án lại ghi tập CLO khác'],
+  ['44', 'Project: Design and Implement a Basic Small Network with AI Assistance (continue)- Work on group and report project progress- Dialogue-based Assessment &amp; Self Learning', 'Đồ án (tiếp) — Làm theo nhóm và báo cáo tiến độ — Đánh giá qua đối thoại &amp; tự học', 'CLO7-10', 'Project|||Đồ án', ''],
   ['45', '14. Application Layer14.1 Application, Presentation, and Session14.2 Peer-to-Peer', '14. Tầng ứng dụng · 14.1 Tầng ứng dụng, trình diễn và phiên · 14.2 Ngang hàng (peer-to-peer)', 'CLO1, CLO4, CLO9', 'Ch.14', ''],
   ['46', '14.3 Web and Email Protocols14.4 IP Addressing Services14.5 File Sharing Services14.6 Integrate AI Tools for Explaining Concepts (Self Learning)', '14.3 Giao thức web và email · 14.4 Các dịch vụ cấp địa chỉ IP · 14.5 Dịch vụ chia sẻ tệp · 14.6 Dùng công cụ AI để giải thích khái niệm (tự học)', 'CLO1, CLO4, CLO9', 'Ch.14', ''],
-  ['47', 'Project: Design and Implement a Basic Small Network with AI Assistance (continue)- Work on group and report project progress- Dialogue-based Assessment &amp; Self Learning', 'Đồ án (tiếp) — Làm theo nhóm và báo cáo tiến độ — Đánh giá qua đối thoại &amp; tự học', 'CLO7-10', 'Đồ án', ''],
-  ['48', 'Project: Design and Implement a Basic Small Network with AI Assistance (continue)- Work on group and report project progress- Dialogue-based Assessment &amp; Self Learning', 'Đồ án (tiếp) — Làm theo nhóm và báo cáo tiến độ — Đánh giá qua đối thoại &amp; tự học', 'CLO7-10', 'Đồ án', ''],
+  ['47', 'Project: Design and Implement a Basic Small Network with AI Assistance (continue)- Work on group and report project progress- Dialogue-based Assessment &amp; Self Learning', 'Đồ án (tiếp) — Làm theo nhóm và báo cáo tiến độ — Đánh giá qua đối thoại &amp; tự học', 'CLO7-10', 'Project|||Đồ án', ''],
+  ['48', 'Project: Design and Implement a Basic Small Network with AI Assistance (continue)- Work on group and report project progress- Dialogue-based Assessment &amp; Self Learning', 'Đồ án (tiếp) — Làm theo nhóm và báo cáo tiến độ — Đánh giá qua đối thoại &amp; tự học', 'CLO7-10', 'Project|||Đồ án', ''],
   ['49', '15. Network Security Fundamentals15.1 Security Threats and Vulnerabilities15.2 Network Attacks', '15. Nền tảng an ninh mạng · 15.1 Nguy cơ và lỗ hổng bảo mật · 15.2 Các kiểu tấn công mạng', 'CLO7, CLO9', 'Ch.15', ''],
-  ['50', '15.3 Network Attack Mitigation15.4 Device Security15.5 Integrate AI Tools for Explaining Concepts (Self Learning)', '15.3 Giảm thiểu tấn công mạng · 15.4 Bảo mật thiết bị · 15.5 Dùng công cụ AI để giải thích khái niệm (tự học)', 'CLO7, CLO10', 'Ch.15', W + 'ghi <strong>CLO10</strong> còn buổi 49 cùng chương ghi <strong>CLO9</strong>'],
-  ['51', 'Project: Design and Implement a Basic Small Network with AI Assistance (continue)- Work on group and report project progress- Dialogue-based Assessment &amp; Self Learning', 'Đồ án (tiếp) — Làm theo nhóm và báo cáo tiến độ — Đánh giá qua đối thoại &amp; tự học', 'CLO3, CLO5, CLO6, CLO7, CLO8, CLO9 and CLO10', 'Đồ án', W + 'cùng đồ án, <strong>khác cách ghi CLO</strong> so với buổi 43/44/47/48'],
-  ['52', 'Project: Design and Implement a Basic Small Network with AI Assistance (continue)- Work on group and report project progress- Dialogue-based Assessment &amp; Self Learning', 'Đồ án (tiếp) — Làm theo nhóm và báo cáo tiến độ — Đánh giá qua đối thoại &amp; tự học', 'CLO3, CLO5, CLO6, CLO7, CLO8, CLO9 and CLO10', 'Đồ án', ''],
-  ['53', 'Review Modules 8-15', 'Ôn tập Module 8–15', 'CLO5-CLO10', 'Ch.16', W + 'ô ITU TRỐNG'],
+  ['50', '15.3 Network Attack Mitigation15.4 Device Security15.5 Integrate AI Tools for Explaining Concepts (Self Learning)', '15.3 Giảm thiểu tấn công mạng · 15.4 Bảo mật thiết bị · 15.5 Dùng công cụ AI để giải thích khái niệm (tự học)', 'CLO7, CLO10', 'Ch.15', W + 'lists|||ghi <strong>CLO10</strong> while session 49 of the same chapter lists|||còn buổi 49 cùng chương ghi <strong>CLO9</strong>'],
+  ['51', 'Project: Design and Implement a Basic Small Network with AI Assistance (continue)- Work on group and report project progress- Dialogue-based Assessment &amp; Self Learning', 'Đồ án (tiếp) — Làm theo nhóm và báo cáo tiến độ — Đánh giá qua đối thoại &amp; tự học', 'CLO3, CLO5, CLO6, CLO7, CLO8, CLO9 and CLO10', 'Project|||Đồ án', W + 'same project,|||cùng đồ án, <strong>a different way of listing CLOs|||khác cách ghi CLO</strong> from sessions 43/44/47/48|||so với buổi 43/44/47/48'],
+  ['52', 'Project: Design and Implement a Basic Small Network with AI Assistance (continue)- Work on group and report project progress- Dialogue-based Assessment &amp; Self Learning', 'Đồ án (tiếp) — Làm theo nhóm và báo cáo tiến độ — Đánh giá qua đối thoại &amp; tự học', 'CLO3, CLO5, CLO6, CLO7, CLO8, CLO9 and CLO10', 'Project|||Đồ án', ''],
+  ['53', 'Review Modules 8-15', 'Ôn tập Module 8–15', 'CLO5-CLO10', 'Ch.16', W + 'ITU cell EMPTY|||ô ITU TRỐNG'],
   ['54', '16. Build a Small Network16.1 Devices in a Small Network16.2 Small Network Applications and Protocols16.3 Scale to Larger Networks', '16. Dựng một mạng nhỏ · 16.1 Thiết bị trong mạng nhỏ · 16.2 Ứng dụng và giao thức trong mạng nhỏ · 16.3 Mở rộng lên mạng lớn hơn', 'CLO8, CLO9', 'Ch.16', ''],
   ['55', '16.4 Verify Connectivity16.5 Host and IOS Commands16.6 Troubleshooting Methodologies16.7 Troubleshooting Scenarios16.8 Integrate AI Tools for Explaining Concepts (Self Learning)', '16.4 Kiểm tra kết nối · 16.5 Lệnh trên máy trạm và trên IOS · 16.6 Phương pháp xử lý sự cố · 16.7 Các tình huống xử lý sự cố · 16.8 Dùng công cụ AI để giải thích khái niệm (tự học)', 'CLO8, CLO9', 'Ch.16', ''],
-  ['56', 'Project: Design and Implement a Basic Small Network with AI Assistance (continue)- Work on group and report project progress- Dialogue-based Assessment &amp; Self Learning', 'Đồ án (tiếp) — Làm theo nhóm và báo cáo tiến độ — Đánh giá qua đối thoại &amp; tự học', 'CLO3, CLO5, CLO6, CLO7, CLO8, CLO9 and CLO10', 'Đồ án', ''],
-  ['57', 'Project: Design and Implement a Basic Small Network with AI Assistance (continue)- Work on group and report project progress- Dialogue-based Assessment &amp; Self Learning', 'Đồ án (tiếp) — Làm theo nhóm và báo cáo tiến độ — Đánh giá qua đối thoại &amp; tự học', 'CLO3, CLO5, CLO6, CLO7, CLO8, CLO9 and CLO10', 'Đồ án', ''],
+  ['56', 'Project: Design and Implement a Basic Small Network with AI Assistance (continue)- Work on group and report project progress- Dialogue-based Assessment &amp; Self Learning', 'Đồ án (tiếp) — Làm theo nhóm và báo cáo tiến độ — Đánh giá qua đối thoại &amp; tự học', 'CLO3, CLO5, CLO6, CLO7, CLO8, CLO9 and CLO10', 'Project|||Đồ án', ''],
+  ['57', 'Project: Design and Implement a Basic Small Network with AI Assistance (continue)- Work on group and report project progress- Dialogue-based Assessment &amp; Self Learning', 'Đồ án (tiếp) — Làm theo nhóm và báo cáo tiến độ — Đánh giá qua đối thoại &amp; tự học', 'CLO3, CLO5, CLO6, CLO7, CLO8, CLO9 and CLO10', 'Project|||Đồ án', ''],
   ['58', 'Review', 'Ôn tập', 'CLO1-CLO10', 'Ch.16', ''],
   ['59', 'Review', 'Ôn tập', 'CLO1-CLO10', 'Ch.16', ''],
-  ['60', 'Review', 'Ôn tập', 'CLO1-CLO11', 'Ch.16', W + 'ghi <strong>CLO1-CLO11</strong> nhưng môn chỉ có <strong>10 CLO</strong>'],
+  ['60', 'Review', 'Ôn tập', 'CLO1-CLO11', 'Ch.16', W + 'lists|||ghi <strong>CLO1-CLO11</strong> but the course only has|||nhưng môn chỉ có <strong>10 CLO</strong>'],
 ];
 
 /** Thân bảng 60 buổi: Session · Topic nguyên văn · dịch · LO · bài trên web. */
@@ -145,19 +146,19 @@ const CLO = [
 const CQ = [
   ['1', 'CQ1.1', 'What is the Internet?', 'Internet là gì?', ''],
   ['1', 'CQ1.2', 'How can computers in network talk together?', 'Các máy tính trong một mạng nói chuyện với nhau bằng cách nào?', ''],
-  ['2', 'CQ1.3', 'Why do we need a reliable networks?', 'Vì sao chúng ta cần một mạng tin cậy?', W + 'lỗi gõ: "a reliable <strong>networks</strong>" — số ít đi với số nhiều'],
+  ['2', 'CQ1.3', 'Why do we need a reliable networks?', 'Vì sao chúng ta cần một mạng tin cậy?', W + 'typo: "a reliable|||lỗi gõ: "a reliable <strong>networks</strong>": singular with plural|||" — số ít đi với số nhiều'],
   ['3', 'CQ1.4', 'What is the Cisco IOS?', 'Cisco IOS là gì?', ''],
   ['4', 'CQ2.1', 'How to write the correct command in Cisco IOS?', 'Viết một câu lệnh đúng trong Cisco IOS như thế nào?', ''],
   ['5', 'CQ2.2', 'What should we do when implement basic network with switches and end devices?', 'Khi triển khai một mạng cơ bản với switch và thiết bị đầu cuối thì cần làm những gì?', ''],
   ['7', 'CQ3.1', 'Explain why protocols are necessary in network communication.', 'Giải thích vì sao giao thức là cần thiết trong truyền thông mạng.', ''],
   ['8', 'CQ3.2', 'Explain how the TCP/IP model and the OSI model are used to facilitate standardization in the communication process.', 'Giải thích mô hình TCP/IP và mô hình OSI được dùng thế nào để thúc đẩy việc chuẩn hoá trong quá trình truyền thông.', ''],
   ['10', 'CQ4.1', 'What are the purpose and functions of the physical layer in the network?', 'Mục đích và các chức năng của tầng vật lý trong mạng là gì?', ''],
-  ['11', 'CQ4.2', 'Constrast and compare between copper and fiber optic capling', 'So sánh và đối chiếu cáp đồng với cáp quang', W + 'hai lỗi gõ trong một dòng: <strong>Constrast</strong> (Contrast) và <strong>capling</strong> (cabling)'],
+  ['11', 'CQ4.2', 'Constrast and compare between copper and fiber optic capling', 'So sánh và đối chiếu cáp đồng với cáp quang', W + 'two typos in one line:|||hai lỗi gõ trong một dòng: <strong>Constrast</strong> (Contrast) and|||(Contrast) và <strong>capling</strong> (cabling)'],
   ['12', 'CQ4.3', 'While trying to solve a network issue, a technician made multiple changes to the current router configuration file. The changes did not solve the problem and were not saved. What action can the technician take to discard the changes and work with the file in NVRAM?', 'Trong lúc xử lý một sự cố mạng, kỹ thuật viên đã sửa nhiều chỗ trong file cấu hình đang chạy của router. Các thay đổi đó không giải quyết được vấn đề và cũng chưa được lưu. Kỹ thuật viên có thể làm gì để bỏ hết thay đổi và quay lại làm việc với file nằm trong NVRAM?', ''],
   ['13', 'CQ5.1', 'How does UTP cable used in Ethernet networks?', 'Cáp UTP được dùng trong mạng Ethernet như thế nào?', ''],
   ['14', 'CQ5.2', 'How to connect devices using wired and wireless media', 'Nối các thiết bị bằng môi trường có dây và không dây như thế nào?', ''],
   ['17', 'CQ6.1', 'How does MAC protocol in the data link layer supports communication across networks?', 'Giao thức MAC ở tầng liên kết dữ liệu hỗ trợ việc truyền thông qua các mạng như thế nào?', ''],
-  ['18', 'CQ6.2', 'Compare and constrast the characteristics of media access control methods on WAN and LAN technologies', 'So sánh và đối chiếu đặc tính của các phương pháp điều khiển truy nhập môi trường trên công nghệ WAN và LAN', W + 'lỗi gõ <strong>constrast</strong> (lần thứ hai trong bảng)'],
+  ['18', 'CQ6.2', 'Compare and constrast the characteristics of media access control methods on WAN and LAN technologies', 'So sánh và đối chiếu đặc tính của các phương pháp điều khiển truy nhập môi trường trên công nghệ WAN và LAN', W + 'typo|||lỗi gõ <strong>constrast</strong> (the second time in this table)|||(lần thứ hai trong bảng)'],
   ['19', 'CQ7.1', 'What is the Frame?', 'Khung (frame) là gì?', ''],
   ['20', 'CQ7.2', 'How to detect and fix when receive an error frame on transmission?', 'Phát hiện và xử lý thế nào khi nhận được một khung lỗi trong lúc truyền?', ''],
   ['21', 'CQ7.3', 'How does Ethernet works in a switched network?', 'Ethernet hoạt động thế nào trong một mạng có chuyển mạch?', ''],
@@ -168,7 +169,7 @@ const CQ = [
   ['27', 'CQ9.3', 'Compare the roles of the ARP address and the IP address', 'So sánh vai trò của địa chỉ ARP và địa chỉ IP', ''],
   ['28', 'CQ10.1', 'How do two computers connect over the outside network?', 'Hai máy tính nối được với nhau qua mạng bên ngoài bằng cách nào?', ''],
   ['29', 'CQ10.2', 'How does the way of the router device forward packets?', 'Router chuyển tiếp gói tin theo cách nào?', ''],
-  ['31', 'CQ11.1', 'Progress Test 2', 'Progress Test 2', W + '<strong>KHÔNG phải câu hỏi</strong>, và môn chỉ có MỘT Midterm Progress Test — ở buổi 34, không phải buổi 31'],
+  ['31', 'CQ11.1', 'Progress Test 2', 'Progress Test 2', W + '<strong>NOT a question|||KHÔNG phải câu hỏi</strong>, and the course has only ONE Midterm Progress Test, in session 34, not session 31|||, và môn chỉ có MỘT Midterm Progress Test — ở buổi 34, không phải buổi 31'],
   ['32', 'CQ11.2', 'Compare and constrast the characteristics and uses of the unicast, broadcast and multicast IPv4 address', 'So sánh và đối chiếu đặc tính cùng cách dùng của địa chỉ IPv4 unicast, broadcast và multicast', ''],
   ['33', 'CQ11.3', 'how many are there type of the IPv4 address? How to use it?', 'Có bao nhiêu loại địa chỉ IPv4? Dùng chúng thế nào?', ''],
   ['34', 'CQ12.1', 'What is the structure of an IPv4 address?', 'Cấu trúc của một địa chỉ IPv4 gồm những gì?', ''],
@@ -259,11 +260,11 @@ const l01 = doc('nwc204-0-1-ho-so-mon',
     '<span class="eyebrow">NWC204 · Section 0 · Lesson 0.1</span>\n'
 + '<h2>What this course is, line by line from FLM</h2>\n'
 + '<p class="lead">Every number below is copied from FLM syllabus 14520. Nothing here is inferred. Where the syllabus leaves a field empty, this page says so instead of filling it in.</p>\n'
-+ '<p class="nhan">' + NGUON + '</p>\n'
++ '<p class="nhan">' + NGUON_EN + '</p>\n'
 + '<div class="callout ok"><strong>Read this first: NWC204 is the first CCNA course.</strong> The Description field says it verbatim — <em>"This course is based on the first course in the CCNA curriculum."</em> That course is <strong>Introduction to Networks (ITN)</strong>, and you can see it in the materials: 17 e-learning modules, 24 labs, 31 Packet Tracer activities, 36 videos. So the syllabus you are reading is a university wrapper around a Cisco curriculum, and every session in the plan maps to a Cisco ITN module. That single fact tells you what to study when a session is unclear: look up the Cisco module number in the Student Materials column.</div>\n'
 + '<div class="kv-grid">\n'
 + '  <div class="kv"><span class="k">Subject code</span><span class="v">NWC204</span></div>\n'
-+ '  <div class="kv"><span class="k">Syllabus name</span><span class="v">Computer Networking_Mạng máy tính</span></div>\n'
++ '  <div class="kv"><span class="k">Syllabus name</span><span class="v">Computer Networking (Mạng máy tính)</span></div>\n'
 + '  <div class="kv"><span class="k">English name</span><span class="v">Computer Networking</span></div>\n'
 + '  <div class="kv"><span class="k">Credits</span><span class="v">3</span></div>\n'
 + '  <div class="kv"><span class="k">Degree level</span><span class="v">Bachelor</span></div>\n'
@@ -326,7 +327,7 @@ const l01 = doc('nwc204-0-1-ho-so-mon',
     '<span class="eyebrow">NWC204 · Mục 0 · Bài 0.1</span>\n'
 + '<h2>Môn này là gì, đối chiếu từng dòng với FLM</h2>\n'
 + '<p class="lead">Mọi con số dưới đây chép từ syllabus FLM 14520. Không chỗ nào là suy diễn. Chỗ nào trường để trống thì trang này nói là trống, không tự điền.</p>\n'
-+ '<p class="nhan">' + NGUON + '</p>\n'
++ '<p class="nhan">' + NGUON_VI + '</p>\n'
 + '<div class="callout ok"><strong>Đọc dòng này trước: NWC204 là khoá ĐẦU TIÊN của CCNA.</strong> Ô Description nói thẳng — <em>"This course is based on the first course in the CCNA curriculum."</em> Khoá đó tên là <strong>Introduction to Networks (ITN)</strong>, và nhìn vào tài liệu là thấy ngay: 17 module e-learning, 24 Lab, 31 bài Packet Tracer, 36 video. Nghĩa là syllabus bạn đang đọc là một lớp vỏ của trường bọc quanh chương trình của Cisco, và mọi buổi trong kế hoạch đều ứng với một module ITN. Một sự thật đó giải quyết được rất nhiều lúc bí: buổi nào không hiểu thì tra <strong>số module Cisco</strong> ở cột Student Materials rồi đọc đúng module đó.</div>\n'
 + '<div class="kv-grid">\n'
 + '  <div class="kv"><span class="k">Mã môn</span><span class="v">NWC204</span></div>\n'
@@ -400,7 +401,7 @@ const l02 = doc('nwc204-0-2-cach-tinh-diem',
     '<span class="eyebrow">NWC204 · Section 0 · Lesson 0.2</span>\n'
 + '<h2>Your grade — and the table that seems to add up to 150%</h2>\n'
 + '<p class="lead">NWC204 has <strong>four</strong> marks, not six. The published table has six rows because two of them are sub-rows of a third. Read this once and the arithmetic stops being confusing forever.</p>\n'
-+ '<p class="nhan">' + NGUON + ' — Assessments table, verbatim</p>\n'
++ '<p class="nhan">' + NGUON_EN + ' — Assessments table, verbatim</p>\n'
 + '<h3>What the FLM page literally shows</h3>\n'
 + '<pre><code class="language-plaintext">No. Category                 Type        Part  Weight   Duration\n1   Lab                     on-going    2     20.0%    120-180 minutes/lab\n2   Midterm Progress Test   on-going    1     10.0%    60 minutes/each\n3   Project                 on-going    1     20.0%    assigned sessions\n4   Final exam              Final exam  2     50.0%    145 minutes\n5   Practical Exam          Final exam  1     20.0%    85 minutes/each\n6   Theoretical Exam        Final exam  1     30.0%    60 minutes/each\n                                        -------------\n                       naive sum of all six rows:  150.0%\n</code></pre>\n'
 + '<div class="callout danger"><strong>150% is the wrong reading, and it is the single easiest mistake to make on this page.</strong> Row 4 <code>Final exam 50%</code> is not a fourth exam sitting beside rows 5 and 6 — it is the <strong>parent</strong> of them. Its <code>Part = 2</code> says so: the final exam has two parts, and those two parts are rows 5 and 6. Check it by addition: <strong>20% + 30% = 50%</strong>, and its duration <strong>85 + 60 = 145 minutes</strong>, exactly the 145 minutes row 4 declares. Both the weight and the clock match. So you add rows 1, 2, 3 and 4 — or rows 1, 2, 3, 5 and 6 — but never all six.</div>\n'
@@ -434,7 +435,7 @@ const l02 = doc('nwc204-0-2-cach-tinh-diem',
     '<span class="eyebrow">NWC204 · Mục 0 · Bài 0.2</span>\n'
 + '<h2>Điểm môn của bạn — và cái bảng đọc thẳng ra 150%</h2>\n'
 + '<p class="lead">NWC204 có <strong>bốn</strong> đầu điểm, không phải sáu. Bảng trường công bố có sáu dòng vì hai trong số đó là dòng con của một dòng thứ ba. Đọc một lần là hết lẫn mãi mãi.</p>\n'
-+ '<p class="nhan">' + NGUON + ' — bảng Assessments, nguyên văn</p>\n'
++ '<p class="nhan">' + NGUON_VI + ' — bảng Assessments, nguyên văn</p>\n'
 + '<h3>Trang FLM hiện ra đúng như thế này</h3>\n'
 + '<pre><code class="language-plaintext">No. Category                 Type        Part  Weight   Duration\n1   Lab                     on-going    2     20.0%    120-180 minutes/lab\n2   Midterm Progress Test   on-going    1     10.0%    60 minutes/each\n3   Project                 on-going    1     20.0%    assigned sessions\n4   Final exam              Final exam  2     50.0%    145 minutes\n5   Practical Exam          Final exam  1     20.0%    85 minutes/each\n6   Theoretical Exam        Final exam  1     30.0%    60 minutes/each\n                                        -------------\n           cong thang ca sau dong ra:   150.0%\n</code></pre>\n'
 + '<div class="callout danger"><strong>150% là cách đọc SAI, và đây là lỗi dễ mắc nhất trên trang này.</strong> Dòng 4 <code>Final exam 50%</code> không phải một kỳ thi thứ tư nằm cạnh dòng 5 và 6 — nó là <strong>DÒNG CHA</strong> của hai dòng đó. Chính ô <code>Part = 2</code> nói vậy: thi cuối có hai phần, và hai phần đó là dòng 5 và dòng 6. Kiểm bằng phép cộng: <strong>20% + 30% = 50%</strong>, và thời lượng <strong>85 + 60 = 145 phút</strong>, đúng bằng 145 phút mà dòng 4 khai. Cả trọng số lẫn đồng hồ đều khớp. Vậy bạn cộng dòng 1, 2, 3 và 4 — hoặc cộng dòng 1, 2, 3, 5 và 6 — nhưng KHÔNG BAO GIỜ cộng cả sáu.</div>\n'
@@ -478,7 +479,7 @@ const l03 = doc('nwc204-0-3-clo',
     '<span class="eyebrow">NWC204 · Section 0 · Lesson 0.3</span>\n'
 + '<h2>The ten course learning outcomes</h2>\n'
 + '<p class="lead">Exams are written against these ten sentences, not against a lecture. Two of them — CLO9 and CLO10 — are about <strong>using AI</strong>, and that is the biggest change in the 2026 version of this subject.</p>\n'
-+ '<p class="nhan">' + NGUON + ' — CLO table, verbatim</p>\n'
++ '<p class="nhan">' + NGUON_EN + ' — CLO table, verbatim</p>\n'
 + '<div class="callout warn"><strong>The FLM page lists the CLOs in ALPHABETICAL order</strong>, so on the real web page <strong>CLO10 appears second — right after CLO1</strong> ("CLO10" sorts before "CLO2" as text). The table below is re-ordered <strong>1 → 10 by number</strong>, with not one word of the text changed. If your printed copy looks shuffled compared to this, that is why, and nothing is missing.</div>\n'
 + '<table>\n'
 + '  <thead><tr><th>CLO</th><th>Verbatim (FLM)</th><th>Translation</th><th>Sessions listing it · count</th><th>Marks that measure it</th></tr></thead>\n'
@@ -499,7 +500,7 @@ const l03 = doc('nwc204-0-3-clo',
     '<span class="eyebrow">NWC204 · Mục 0 · Bài 0.3</span>\n'
 + '<h2>Mười chuẩn đầu ra của môn</h2>\n'
 + '<p class="lead">Đề thi viết theo mười câu này, không viết theo bài giảng. Hai trong số đó — CLO9 và CLO10 — là về <strong>dùng AI</strong>, và đó là thay đổi lớn nhất của bản 2026.</p>\n'
-+ '<p class="nhan">' + NGUON + ' — bảng CLO, nguyên văn</p>\n'
++ '<p class="nhan">' + NGUON_VI + ' — bảng CLO, nguyên văn</p>\n'
 + '<div class="callout warn"><strong>Trang FLM liệt kê CLO theo THỨ TỰ CHỮ CÁI</strong>, nên trên trang web thật <strong>CLO10 nằm ở dòng thứ hai — ngay sau CLO1</strong> (chuỗi "CLO10" xếp trước "CLO2"). Bảng dưới đây đã xếp lại <strong>1 → 10 theo số</strong>, và KHÔNG sửa một chữ nào trong phần chữ. Nếu bản in bạn có trông lộn xộn so với đây thì đó là lý do, và không thiếu CLO nào.</div>\n'
 + '<table>\n'
 + '  <thead><tr><th>CLO</th><th>Nguyên văn (FLM)</th><th>Dịch</th><th>Buổi có ghi CLO này · số buổi</th><th>Đầu điểm đo nó (PT = Progress Test)</th></tr></thead>\n'
@@ -527,7 +528,7 @@ const l04 = doc('nwc204-0-4-giao-trinh-cong-cu',
     '<span class="eyebrow">NWC204 · Section 0 · Lesson 0.4</span>\n'
 + '<h2>The five materials, and the whole Tools cell</h2>\n'
 + '<p class="lead">All five materials are Cisco\'s, and <strong>not one of them has an author, a year, an edition, an ISBN or a URL</strong> on FLM. That is not an omission on this page — it is what the syllabus contains.</p>\n'
-+ '<p class="nhan">' + NGUON + ' — Materials table, all five rows, verbatim</p>\n'
++ '<p class="nhan">' + NGUON_EN + ' — Materials table, all five rows, verbatim</p>\n'
 + KHOI_SACH(0) + '\n'
 + '<div class="callout warn"><strong>Why none of these cards is clickable.</strong> The Materials table gives Author = "Cisco", Publisher = "Cisco", and leaves Published Date, Edition and ISBN <strong>empty for all five rows</strong>. There is no URL column value either. These are Cisco Networking Academy assets: you reach them by signing in to <strong>netacad.com</strong> after your lecturer enrols you in the class. This site therefore shows them as cards with <strong>no link at all</strong> rather than guessing a URL — a guessed link to course material is worse than no link, because you cannot tell a wrong page from the right one until the exam.</div>\n'
 + '<h3>An inconsistency worth knowing before you plan your time</h3>\n'
@@ -580,7 +581,7 @@ const l04 = doc('nwc204-0-4-giao-trinh-cong-cu',
     '<span class="eyebrow">NWC204 · Mục 0 · Bài 0.4</span>\n'
 + '<h2>Năm tài liệu, và toàn bộ ô Tools</h2>\n'
 + '<p class="lead">Cả năm tài liệu đều của Cisco, và <strong>không một dòng nào có tác giả cụ thể, năm, số bản, ISBN hay URL</strong> trên FLM. Đó không phải chỗ trang này bỏ sót — đó là đúng những gì syllabus có.</p>\n'
-+ '<p class="nhan">' + NGUON + ' — bảng Materials, đủ năm dòng, nguyên văn</p>\n'
++ '<p class="nhan">' + NGUON_VI + ' — bảng Materials, đủ năm dòng, nguyên văn</p>\n'
 + KHOI_SACH(1) + '\n'
 + '<div class="callout warn"><strong>Vì sao không thẻ nào bấm được.</strong> Bảng Materials ghi Author = "Cisco", Publisher = "Cisco", còn Published Date, Edition và ISBN thì <strong>để trống cho cả năm dòng</strong>. Cột URL cũng không có giá trị nào. Đây là tài sản của Cisco Networking Academy: bạn vào được bằng cách đăng nhập <strong>netacad.com</strong> sau khi giảng viên xếp bạn vào lớp. Vì vậy web hiện chúng thành thẻ <strong>KHÔNG có link</strong> chứ không đoán một URL — một link đoán tới tài liệu học còn tệ hơn không có link, vì bạn không phân biệt được trang sai với trang đúng cho tới lúc thi.</div>\n'
 + '<h3>Một chỗ chưa khớp nên biết trước khi bạn chia thời gian</h3>\n'
@@ -656,7 +657,7 @@ const l05 = doc('nwc204-0-5-ke-hoach-60-buoi',
     '<span class="eyebrow">NWC204 · Section 0 · Lesson 0.5</span>\n'
 + '<h2>The 60-session plan, complete</h2>\n'
 + '<p class="lead">This is the whole plan, in the university\'s own order, with the Topic column quoted exactly. Use it to check any printed copy you are given — and read the warning below the first paragraph before you use the chapter numbers for anything.</p>\n'
-+ '<p class="nhan">' + NGUON + ' — the 60-row session plan, Topic column verbatim</p>\n'
++ '<p class="nhan">' + NGUON_EN + ' — the 60-row session plan, Topic column verbatim</p>\n'
 + CANH_BAO_M5_EN + '\n'
 + '<div class="callout"><strong>How to read the Topic column.</strong> On FLM this cell has no separators — the chapter title and every sub-section run together as one string, e.g. <code>1.5 Internet Connections1.6 Reliable Networks</code>. The table below preserves it <strong>character for character</strong>; nothing was added, removed or re-spaced. The Vietnamese column is a translation, where <code>·</code> marks the section boundaries. Rows carrying <span class="badge">⚠</span> have something wrong or missing in the source; each one says what.</div>\n'
 + '<table>\n'
@@ -707,7 +708,7 @@ const l05 = doc('nwc204-0-5-ke-hoach-60-buoi',
     '<span class="eyebrow">NWC204 · Mục 0 · Bài 0.5</span>\n'
 + '<h2>Kế hoạch 60 buổi, đầy đủ</h2>\n'
 + '<p class="lead">Đây là toàn bộ kế hoạch, theo đúng thứ tự của trường, cột Topic trích nguyên văn. Dùng nó để đối chiếu với bản in bạn được phát — và đọc khối cảnh báo ngay dưới đoạn này trước khi dùng số chương cho bất cứ việc gì.</p>\n'
-+ '<p class="nhan">' + NGUON + ' — bảng kế hoạch 60 buổi, cột Topic nguyên văn</p>\n'
++ '<p class="nhan">' + NGUON_VI + ' — bảng kế hoạch 60 buổi, cột Topic nguyên văn</p>\n'
 + CANH_BAO_M5_VI + '\n'
 + '<div class="callout"><strong>Cách đọc cột Topic.</strong> Trên FLM ô này không có dấu phân cách — tên chương và mọi mục con dồn thành một chuỗi liền, ví dụ <code>1.5 Internet Connections1.6 Reliable Networks</code>. Bảng dưới đây giữ nguyên <strong>từng ký tự</strong>; không thêm, không bớt, không chèn dấu cách. Cột tiếng Việt là bản dịch, trong đó dấu <code>·</code> đánh chỗ ngắt giữa các mục. Dòng nào có <span class="badge">⚠</span> là chỗ bản gốc sai hoặc thiếu; mỗi dòng nói rõ sai gì.</div>\n'
 + '<table>\n'
@@ -765,7 +766,7 @@ const l06 = doc('nwc204-0-6-nhiem-vu-sinh-vien',
     '<span class="eyebrow">NWC204 · Section 0 · Lesson 0.6</span>\n'
 + '<h2>The five student tasks, verbatim</h2>\n'
 + '<p class="lead">Five bullets, and two of them are gates: fail either one and you are not admitted to the final exam, whatever your marks say.</p>\n'
-+ '<p class="nhan">' + NGUON + ' — StudentTasks field, all five bullets verbatim</p>\n'
++ '<p class="nhan">' + NGUON_EN + ' — StudentTasks field, all five bullets verbatim</p>\n'
 + '<table>\n'
 + '  <thead><tr><th>#</th><th>Verbatim (FLM)</th><th>Translation</th><th>Consequence</th></tr></thead>\n'
 + '  <tbody>\n'
@@ -782,7 +783,7 @@ const l06 = doc('nwc204-0-6-nhiem-vu-sinh-vien',
     '<span class="eyebrow">NWC204 · Mục 0 · Bài 0.6</span>\n'
 + '<h2>Năm nhiệm vụ của sinh viên, nguyên văn</h2>\n'
 + '<p class="lead">Năm gạch đầu dòng, và hai trong số đó là cửa ải: thiếu một trong hai là không được vào thi cuối kỳ, bất kể điểm của bạn ra sao.</p>\n'
-+ '<p class="nhan">' + NGUON + ' — ô StudentTasks, đủ năm gạch đầu dòng, nguyên văn</p>\n'
++ '<p class="nhan">' + NGUON_VI + ' — ô StudentTasks, đủ năm gạch đầu dòng, nguyên văn</p>\n'
 + '<table>\n'
 + '  <thead><tr><th>#</th><th>Nguyên văn (FLM)</th><th>Dịch</th><th>Hệ quả</th></tr></thead>\n'
 + '  <tbody>\n'
@@ -806,7 +807,7 @@ const l07 = doc('nwc204-0-7-cau-hoi-kien-tao',
     '<span class="eyebrow">NWC204 · Section 0 · Lesson 0.7</span>\n'
 + '<h2>All 52 constructive questions</h2>\n'
 + '<p class="lead">FPT lists a question (sometimes two) for most sessions. They are the closest thing the syllabus gives you to a spoken exam script — and on this site each one is repeated at the end of the lesson for its own session.</p>\n'
-+ '<p class="nhan">' + NGUON + ' — Constructive Questions table, all 52 rows, question text verbatim</p>\n'
++ '<p class="nhan">' + NGUON_EN + ' — Constructive Questions table, all 52 rows, question text verbatim</p>\n'
 + '<div class="callout"><strong>What these are for.</strong> The teaching method is <em>"Lecture, Active learning, Offline"</em>, several labs are marked <em>"Dialogue-based Assessment"</em>, and CLO10 says the approach <em>"blends dialogue-based assessment with self-directed learning"</em>. Put together, that means you may be asked to <strong>answer out loud</strong>. So the useful way to use this table is not to read it — it is to answer each question in full sentences, from memory, before the session it belongs to.</div>\n'
 + '<table>\n'
 + '  <thead><tr><th>Session</th><th>Code</th><th>Question — verbatim (FLM)</th><th>Vietnamese</th></tr></thead>\n'
@@ -822,7 +823,7 @@ const l07 = doc('nwc204-0-7-cau-hoi-kien-tao',
     '<span class="eyebrow">NWC204 · Mục 0 · Bài 0.7</span>\n'
 + '<h2>Đủ 52 câu hỏi kiến tạo</h2>\n'
 + '<p class="lead">Trường ghi một câu hỏi (có buổi hai câu) cho gần như mọi buổi. Đó là thứ gần nhất với một kịch bản hỏi-đáp mà syllabus cho bạn — và trên web này mỗi câu được nhắc lại ở cuối bài của đúng buổi nó thuộc về.</p>\n'
-+ '<p class="nhan">' + NGUON + ' — bảng Constructive Questions, đủ 52 dòng, phần chữ nguyên văn</p>\n'
++ '<p class="nhan">' + NGUON_VI + ' — bảng Constructive Questions, đủ 52 dòng, phần chữ nguyên văn</p>\n'
 + '<div class="callout"><strong>Bảng này để làm gì.</strong> Phương pháp dạy là <em>"Lecture, Active learning, Offline"</em>, nhiều Lab được ghi <em>"Dialogue-based Assessment"</em> (đánh giá qua đối thoại), còn CLO10 nói cách tiếp cận <em>"kết hợp đánh giá qua đối thoại với việc tự học có định hướng"</em>. Ghép lại: bạn có thể bị hỏi để <strong>trả lời thành lời</strong>. Nên cách dùng bảng này có ích không phải là đọc nó — mà là trả lời từng câu thành câu trọn vẹn, không nhìn tài liệu, trước buổi tương ứng.</div>\n'
 + '<table>\n'
 + '  <thead><tr><th>Buổi</th><th>Mã</th><th>Câu hỏi — nguyên văn (FLM)</th><th>Dịch tiếng Việt</th></tr></thead>\n'

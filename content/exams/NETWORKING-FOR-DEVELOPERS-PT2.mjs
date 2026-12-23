@@ -64,7 +64,7 @@ const Q = [
     ['no-cache forces a conditional request (ETag / If-None-Match) that can end in a cheap 304; no-store is the one that forbids storing.', 'no-cache bắt một request có điều kiện (ETag / If-None-Match) có thể kết thúc bằng 304 rẻ; no-store mới là cái cấm lưu.']),
   M(['A 3-minute report behind Cloudflare returns 524. Best fix?', 'Một báo cáo chạy 3 phút sau Cloudflare trả 524. Cách sửa tốt nhất?'],
     [['Return 202 and let a worker do the job', 'Trả 202 và để worker làm việc'], ['Raise nginx proxy_read_timeout', 'Nâng proxy_read_timeout của nginx'], ['Disable caching for the route', 'Tắt cache cho tuyến đó'], ['Retry from the browser', 'Thử lại từ trình duyệt']],
-    ['The edge waits about 100 s at most; raising your own timeout only moves the wall. Answer quickly with a status URL and run the job in the background.', 'Biên chờ tối đa khoảng 100 giây; nâng timeout của mình chỉ dời bức tường. Trả lời nhanh kèm URL trạng thái và chạy việc ở nền.']),
+    ['The edge waits 125 s at most by default; raising your own timeout only moves the wall. Answer quickly with a status URL and run the job in the background.', 'Biên mặc định chờ tối đa 125 giây; nâng timeout của mình chỉ dời bức tường. Trả lời nhanh kèm URL trạng thái và chạy việc ở nền.']),
   /* Chương 9 */
   M(['Live build logs must stream from server to browser. Which mechanism fits best?', 'Log build trực tiếp phải chảy từ server tới trình duyệt. Cơ chế nào hợp nhất?'],
     [['Server-Sent Events', 'Server-Sent Events'], ['A WebSocket', 'Một WebSocket'], ['WebRTC', 'WebRTC'], ['Polling every 100 ms', 'Polling mỗi 100 ms']],

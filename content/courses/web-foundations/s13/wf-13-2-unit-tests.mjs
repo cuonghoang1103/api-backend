@@ -120,14 +120,14 @@ ${ra(OUT['_t13/out/matchers'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">unit test</span><span class="v">kiểm thử đơn vị — kiểm một hàm/mẩu code nhỏ, không I/O.</span></div>
-  <div class="kv"><span class="k">devDependency</span><span class="v">phụ thuộc lúc phát triển — cài cho dev, không gửi cho người dùng.</span></div>
-  <div class="kv"><span class="k">watch mode</span><span class="v">chế độ theo dõi — tự chạy lại test khi lưu file.</span></div>
-  <div class="kv"><span class="k">Arrange · Act · Assert</span><span class="v">chuẩn bị · hành động · khẳng định.</span></div>
+  <div class="kv"><span class="k">unit test</span><span class="v">kiểm thử đơn vị — checks one small function/piece of code, no I/O.</span></div>
+  <div class="kv"><span class="k">devDependency</span><span class="v">phụ thuộc lúc phát triển — installed for development, not shipped to users.</span></div>
+  <div class="kv"><span class="k">watch mode</span><span class="v">chế độ theo dõi — reruns the tests when you save a file.</span></div>
+  <div class="kv"><span class="k">Arrange · Act · Assert</span><span class="v">chuẩn bị · hành động · khẳng định — prepare · act · check.</span></div>
   <div class="kv"><span class="k">matcher</span><span class="v">hàm so khớp — toBe, toEqual, toThrow…</span></div>
-  <div class="kv"><span class="k">parameterized test (it.each)</span><span class="v">test tham số hoá — một thân test chạy cho nhiều dòng dữ liệu.</span></div>
-  <div class="kv"><span class="k">floating point</span><span class="v">số thực dấu phẩy động — không lưu chính xác 0,1.</span></div>
-  <div class="kv"><span class="k">reporter</span><span class="v">bộ báo cáo — cách test runner in kết quả (default, verbose…).</span></div>
+  <div class="kv"><span class="k">parameterized test (it.each)</span><span class="v">test tham số hoá — one test body run for many rows of data.</span></div>
+  <div class="kv"><span class="k">floating point</span><span class="v">số thực dấu phẩy động — cannot store 0.1 exactly.</span></div>
+  <div class="kv"><span class="k">reporter</span><span class="v">bộ báo cáo — how the test runner prints results (default, verbose…).</span></div>
 </div>
 
 <h3>📌 Summary</h3>

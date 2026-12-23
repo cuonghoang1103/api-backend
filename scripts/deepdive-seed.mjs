@@ -200,7 +200,8 @@ async function resolveAuthorId(existingId) {
   // obvious `where: { role: 'ADMIN' }` compiles to nothing and silently
   // returns the first user in the table, which is not the same thing.
   const admin = await prisma.user.findFirst({
-    where: { roles: { some: { role: { name: { in: ['ROLE_ADMIN', 'ADMIN'] } } } } },
+    // Tên vai trò trên web thật có thể viết thường (xem src/utils/vaiTroQuanTri.ts).
+    where: { roles: { some: { role: { OR: ['admin', 'role_admin', 'superadmin'].map((equals) => ({ name: { equals, mode: 'insensitive' } })) } } } },
     orderBy: { id: 'asc' },
     select: { id: true, username: true },
   });

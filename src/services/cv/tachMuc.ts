@@ -36,11 +36,11 @@ export function chuanThang(raw: string): string | null {
 }
 
 /** Sau khi bỏ ngày / GPA khỏi dòng: dọn ngoặc rỗng, "từ tháng" cụt và dấu ngăn thừa. */
-export const donDong = (s: string) => s
+export const donDong = (s: string) => s.replace(/\s{2,}/g, ' ')
   .replace(/[([{]\s*(?:từ|tháng|từ tháng)?\s*[,;|–—-]?\s*[)\]}]/giu, ' ')
-  .replace(/\s+(?:từ tháng|từ|tháng)\s*$/iu, '')
-  .replace(/\s+([,;)])/g, '$1').replace(/([,;|])(?:\s*[,;|])+/g, '$1').replace(/\s{2,}/g, ' ')
-  .replace(/^[\s|,;:–—-]+|[\s|,;:–—-]+$/g, '').trim();
+  .replace(/(?<!\s)\s+(?:từ tháng|từ|tháng)\s*$/iu, '')
+  .replace(/(?<!\s)\s+([,;)])/g, '$1').replace(/([,;|])(?:\s*[,;|])+/g, '$1').replace(/\s{2,}/g, ' ')
+  .replace(/^[\s|,;:–—-]+/, '').replace(/(?<![\s|,;:–—-])[\s|,;:–—-]+$/, '').trim();
 
 export interface Ngay { batDau: string | null; ketThuc: string | null; dangLam: boolean }
 /** Tìm khoảng thời gian trong dòng; `con` = phần còn lại của dòng. */
@@ -52,7 +52,7 @@ export function timNgay(dong: string): (Ngay & { con: string }) | null {
 }
 
 /** Chữ đi kèm dòng ngày mà không phải tiêu đề: nhãn, thời lượng, hình thức làm việc, "dự kiến". */
-const DEM_NGAY = /^(?:thời gian(?: làm việc| học| thực hiện)?|time|period|duration|dates?)\s*:?\s*|\(?\s*(?:khoảng\s*)?\d+\s*(?:tháng|năm|months?|years?|mos?|yrs?)(?:\s*\d+\s*(?:tháng|months?|mos?))?\s*\)?|\(?\s*(?:dự kiến|expected|full[- ]?time|part[- ]?time|toàn thời gian|bán thời gian|remote|hybrid|onsite|on-site|từ xa)\s*\)?/giu;
+const DEM_NGAY = /^(?:thời gian(?: làm việc| học| thực hiện)?|time|period|duration|dates?)\s*:?\s*|\(?\s*(?:khoảng\s*)?(?<!\d)\d+\s*(?:tháng|năm|months?|years?|mos?|yrs?)(?:\s*\d+\s*(?:tháng|months?|mos?))?\s*\)?|\(?\s*(?:dự kiến|expected|full[- ]?time|part[- ]?time|toàn thời gian|bán thời gian|remote|hybrid|onsite|on-site|từ xa)\s*\)?/giu;
 const TO_CHUC = /(?<!\p{L})(?:công ty|cty|tnhh|cổ phần|tập đoàn|ngân hàng|trung tâm|viện|bệnh viện|đại học|cao đẳng|trường|học viện|thpt|thcs|khoa|câu lạc bộ|clb|co\.|ltd|jsc|llc|inc|corp(?:oration)?|company|group|gmbh|studio|labs?|bank|university|college|institute|school|academy|club)(?!\p{L})/iu;
 const TRUONG = /(?<!\p{L})(?:đại học|cao đẳng|trường|học viện|thpt|thcs|university|college|institute|school|academy)(?!\p{L})/iu;
 const CHUC_DANH = /(?<!\p{L})(?:intern|internship|developer|engineer|tester|qa|qc|analyst|designer|manager|lead|leader|assistant|freelancer?|devops|consultant|trainee|fresher|thực tập|thực tập sinh|lập trình viên|kỹ sư|nhân viên|chuyên viên|trưởng nhóm|trợ giảng|cộng tác viên|tình nguyện viên|gia sư|kiểm thử viên)(?!\p{L})/iu;
@@ -111,7 +111,7 @@ function phanLoai(raw: string): Dong {
 interface DangGhep { m: DraftItem; dau: string[]; coNgay: boolean; coDau: boolean } // coDau: mục đã có dòng thành tích có dấu đầu dòng
 
 /** "Chức danh — Công ty", "Chức danh tại Công ty": tách ở dấu ngăn có khoảng trắng hai bên. */
-const tachDoi = (s: string) => { const p = s.split(/\s+(?:[-–—|@]|at|tại)\s+/iu); return p.length >= 2 ? [p[0].trim(), p.slice(1).join(' ').trim()] : null; };
+const tachDoi = (s: string) => { const p = s.split(/(?<!\s)\s+(?:[-–—|@]|at|tại)\s+/iu); return p.length >= 2 ? [p[0].trim(), p.slice(1).join(' ').trim()] : null; };
 
 /** Các dòng tiêu đề đã gom ⇒ tên mục, nơi, địa điểm, GPA. */
 function chotDau(g: DangGhep, kind: CvItemKind): DraftItem {
@@ -125,7 +125,7 @@ function chotDau(g: DangGhep, kind: CvItemKind): DraftItem {
   } else m.title = (dau[0] ?? '').replace(NHAN_CHUC, '').trim() || '(chưa rõ tiêu đề)';
   // GPA trên dòng học vấn có ô riêng ⇒ lấy ra khỏi tên trường (trước đây hiện hai lần).
   if (kind === 'EDUCATION') for (const o of ['title', 'organization'] as const) {
-    const x = (m[o] ?? '').match(/[(\s,|–—-]*(?:gpa|cpa|điểm(?: trung bình| tb)?)[:\s]*([0-9]+(?:[.,][0-9]+)?(?:\s*\/\s*[0-9]+(?:[.,][0-9]+)?)?)\)?/iu);
+    const x = (m[o] ?? '').match(/(?<![(\s,|–—-])[(\s,|–—-]*(?:gpa|cpa|điểm(?: trung bình| tb)?)[:\s]*([0-9]+(?:[.,][0-9]+)?(?:\s*\/\s*[0-9]+(?:[.,][0-9]+)?)?)\)?/iu);
     if (x) { m.gpa ??= x[1].replace(/\s/g, ''); const con = donDong((m[o] ?? '').replace(x[0], ' ')); if (con) m[o] = con; }
   }
   if (!hai) { const p = tachDoi(m.title); if (p) [m.title, m.organization] = p; }

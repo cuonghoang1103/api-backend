@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState, useId } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { chuSoDo, ganSoDo } from '@/lib/soDo/soDo';
 
 interface MermaidDiagramProps {
   /** Mermaid source (flowchart / sequence / class / … diagram text). */
@@ -106,90 +107,36 @@ export function cleanMermaid(raw: string): string {
 }
 
 /**
- * Renders a Mermaid diagram from text. Mermaid is imported lazily inside the
- * effect (never at module scope) so it stays out of the SSR bundle and only
- * loads when a diagram is actually shown. Renders into an SVG string, so a
- * syntax error is caught and shown as a readable message instead of throwing.
+ * Vẽ một sơ đồ Mermaid từ chữ. Màu theo sáng/tối, đo phông, cuộn ngang, xem toàn màn hình: đều ở `lib/soDo/soDo.ts` (dùng chung với bài
+ * học và đề thi). Sai cú pháp thì hiện một dòng ghi chú mờ, chữ xung quanh vẫn giải thích đủ; chi tiết lỗi nằm ở `title`.
  */
 export function MermaidDiagram({ chart, className = '' }: MermaidDiagramProps) {
-  const [svg, setSvg] = useState<string>('');
+  const ref = useRef<HTMLDivElement>(null);
   const [error, setError] = useState<string | null>(null);
-  // useId gives a stable, collision-free id for mermaid.render's <svg id>.
-  const rawId = useId().replace(/[^a-zA-Z0-9]/g, '');
-  const renderId = useRef(`mmd-${rawId}`);
 
   useEffect(() => {
-    let cancelled = false;
     setError(null);
-
-    (async () => {
-      try {
-        const mermaid = (await import('mermaid')).default;
-        mermaid.initialize({
-          startOnLoad: false,
-          theme: 'dark',
-          securityLevel: 'strict', // no raw HTML / click handlers from source
-          fontFamily: 'ui-sans-serif, system-ui, sans-serif',
-          // On a syntax error mermaid otherwise injects its OWN "Syntax error
-          // in text — mermaid version …" SVG straight into the DOM (it leaked
-          // to the bottom of the page). Suppress it and handle errors ourselves.
-          suppressErrorRendering: true,
-        });
-        // Render as-authored FIRST so valid diagrams are never altered; only if
-        // that fails do we attempt the best-effort repair (cleanMermaid). This
-        // prevents the repair heuristics from mangling a valid diagram.
-        let out: string;
-        try {
-          ({ svg: out } = await mermaid.render(renderId.current, chart.trim()));
-        } catch {
-          document.getElementById(`d${renderId.current}`)?.remove();
-          ({ svg: out } = await mermaid.render(renderId.current, cleanMermaid(chart)));
-        }
-        if (!cancelled) setSvg(out);
-      } catch (e) {
-        // Defence-in-depth: remove any orphan node mermaid may have appended to
-        // the DOM for this render id (older builds leave a stray #d<id> element
-        // even when the promise rejects).
-        if (typeof document !== 'undefined') {
-          document.getElementById(`d${renderId.current}`)?.remove();
-        }
-        if (!cancelled) {
-          setSvg('');
-          setError(e instanceof Error ? e.message : 'Không vẽ được sơ đồ');
-        }
-      }
-    })();
-
-    return () => { cancelled = true; };
+    const el = ref.current;
+    if (!el || !chart.trim()) return;
+    return ganSoDo(el, chart, { va: cleanMermaid, hong: (e) => setError(e instanceof Error ? e.message : 'mermaid') });
   }, [chart]);
 
-  if (error) {
-    // A broken AI-generated diagram shouldn't dominate a lesson with a big red
-    // parse dump. Degrade to a small muted note (the surrounding text still
-    // explains the concept). Details stay in the title for anyone inspecting.
-    return (
-      <div
-        className={`rounded-lg border border-dashed p-3 text-center text-xs text-[var(--text-muted)] ${className}`}
-        style={{ borderColor: 'var(--border-color)' }}
-        title={error}
-      >
-        Sơ đồ minh hoạ tạm thời không hiển thị được.
-      </div>
-    );
-  }
-
-  const wrapCls = `flex justify-center overflow-x-auto rounded-lg border border-white/10 bg-[#0d1117] p-4 [&_svg]:max-w-full [&_svg]:h-auto ${className}`;
-
-  if (!svg) {
-    return (
-      <div className={wrapCls}>
-        <span className="py-8 text-sm text-slate-500">Đang vẽ sơ đồ…</span>
-      </div>
-    );
-  }
-
   return (
-    // mermaid output is a self-generated SVG (securityLevel: strict).
-    <div className={wrapCls} dangerouslySetInnerHTML={{ __html: svg }} />
+    <>
+      {error && (
+        // Sơ đồ AI viết hỏng không được chiếm chỗ bằng một khối lỗi đỏ.
+        <div
+          className={`rounded-lg border border-dashed p-3 text-center text-xs text-[var(--text-muted)] ${className}`}
+          style={{ borderColor: 'var(--border-color)' }}
+          title={error}
+        >
+          {chuSoDo(ref.current).hong}
+        </div>
+      )}
+      {/* Giữ phần tử này kể cả khi hỏng: nguồn đổi (AI đang gõ dở) thì vẽ lại ngay vào đúng chỗ. */}
+      <div ref={ref} className={error ? 'hidden' : className}>
+        <span className="block py-8 text-center text-sm text-[var(--text-muted)]" suppressHydrationWarning>{chuSoDo(ref.current).dang}</span>
+      </div>
+    </>
   );
 }

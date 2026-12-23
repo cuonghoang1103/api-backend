@@ -250,8 +250,8 @@ process.exit(0);</code></pre>
 <ul><li>Socket.io defaults to at-most-once fire-and-forget.</li><li>A packet sitting in the send buffer at disconnect time is lost — no exception, no replay.</li><li>That is right for presence, typing and UI updates.</li><li>It is wrong for chat, payments and order status.</li><li>For those, deliberately add ack plus retry (6.2) or use an HTTP POST plus a DB write.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Delivery guarantees</span><span class="lc-sub">socket.io/docs/v4/delivery-guarantees — tài liệu chính thức nói thẳng &quot;at-most-once by default&quot;.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Lesson 6.2 — ack + retry</span><span class="lc-sub">/courses/socket-io/learn${REF} — cách nâng lên at-least-once.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Delivery guarantees</span><span class="lc-sub">socket.io/docs/v4/delivery-guarantees — the official page says it plainly: &quot;at-most-once by default&quot;.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Lesson 6.2 — ack + retry</span><span class="lc-sub">/courses/socket-io/learn${REF} — how to move up to at-least-once.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 6 · Bài 6.1</span>
@@ -582,7 +582,7 @@ Kho nay: chi dung ack cho chat:send. Presence, typing khong.
 </div>
 
 <div class="callout">
-<p><strong>One sentence.</strong> At-least-once trong socket.io = <code>emitWithAck</code> plus a timeout plus a backoff retry loop plus a client-generated <code>messageId</code> for server-side dedup — the cost is +50-200ms of latency plus the memory to track pending acks, so use it only for data that matters (chat, payments, orders), NOT for realtime UI updates.</p>
+<p><strong>One sentence.</strong> At-least-once in socket.io = <code>emitWithAck</code> plus a timeout plus a backoff retry loop plus a client-generated <code>messageId</code> for server-side dedup — the cost is +50-200ms of latency plus the memory to track pending acks, so use it only for data that matters (chat, payments, orders), NOT for realtime UI updates.</p>
 </div>
 
 <h3>At-least-once, and the duplicate it guarantees</h3>
@@ -758,7 +758,7 @@ process.exit(0);</code></pre>
 <ul><li>At-least-once is <code>emitWithAck</code> plus a timeout plus a backoff retry loop.</li><li>Add a client-generated <code>messageId</code> so the server can deduplicate.</li><li>A missing ack means <em>unknown</em>, not <em>failed</em> — so a retry may duplicate.</li><li>Every handler behind an acked event must be idempotent.</li><li>The cost is +50-200ms latency and pending-ack memory — use it only for data that matters.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Acknowledgements</span><span class="lc-sub">socket.io/docs/v4/emitting-events/#acknowledgements — API chuẩn và ví dụ emitWithAck.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Acknowledgements</span><span class="lc-sub">socket.io/docs/v4/emitting-events/#acknowledgements — the standard API and an emitWithAck example.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 6 · Bài 6.2</span>
@@ -1050,7 +1050,7 @@ ${G06_3}
 <span class="lz-nbody">Column <code>message_id</code> A UNIQUE constraint in Postgres. A duplicate insert throws → catch it and return the existing ID. Atomic, no race.</span>
 </div>
 <div class="lz-stage lz-badge">
-<span class="lz-node"><span class="lz-ntitle">Redis SETNX with a TTL</span><span class="lz-nsub">nhanh, distributed</span></span>
+<span class="lz-node"><span class="lz-ntitle">Redis SETNX with a TTL</span><span class="lz-nsub">fast, distributed</span></span>
 <span class="lz-nbody"><code>SET dedupe:&lt;messageId&gt; 1 NX EX 3600</code>. OK means this is the first time you are processing it. nil means it is a duplicate. A one-hour TTL is enough because the retry loop is bounded.</span>
 </div>
 <div class="lz-stage lz-badge">
@@ -1249,7 +1249,7 @@ process.exit(0);</code></pre>
 <ul><li>Exactly-once needs a dedupe layer ON TOP of at-least-once.</li><li>Dedupe three ways: a DB unique constraint (most correct, atomic), Redis <code>SETNX</code> (fast, cross-worker), or an in-memory Map (single-instance).</li><li>Combine it with a client-generated UUID <code>messageId</code>.</li><li>That is exactly the Idempotency-Key pattern from payment APIs.</li><li>Pick the dedupe store that matches your topology.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Stripe — Idempotency</span><span class="lc-sub">stripe.com/docs/api/idempotent_requests — pattern chuẩn ngành cho payment.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Stripe — Idempotency</span><span class="lc-sub">stripe.com/docs/api/idempotent_requests — the industry-standard pattern for payments.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 6 · Bài 6.3</span>
@@ -1628,7 +1628,7 @@ process.exit(0);</code></pre>
 <ul><li>Socket.io preserves order WITHIN a socket (TCP).</li><li>It does NOT preserve order across sockets — multi-tab, cluster, reconnect gaps.</li><li>Fix it with a sequence number in the payload; a DB auto-increment id is best.</li><li>Reorder on the client by that sequence number.</li><li>Detect a gap and refetch when it grows too large.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Ordering guarantees</span><span class="lc-sub">socket.io/docs/v4/delivery-guarantees#ordering — chính thức nói về guarantee ordering.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Ordering guarantees</span><span class="lc-sub">socket.io/docs/v4/delivery-guarantees#ordering — the official word on the ordering guarantee.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 6 · Bài 6.4</span>
@@ -1973,7 +1973,7 @@ server.listen(19802, () =&gt; console.log('lai.mjs nghe :19802'));</code></pre>
 <ul><li>Three criteria decide the transport: server push, sub-200ms latency, strong delivery.</li><li>All three point to socket.io plus acks.</li><li>Only one or two means plain HTTP or a hybrid (HTTP for the action, socket.io for the notification).</li><li>Do not use socket.io for a profile update or ordinary CRUD.</li><li>HTTP has mature tooling and is far easier to debug.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — Server-Sent Events</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/API/Server-sent_events — HTTP one-way push, đơn giản hơn socket.io nếu chỉ push không cần bidirectional.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — Server-Sent Events</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/API/Server-sent_events — one-way push over HTTP, simpler than socket.io when you only push and do not need both directions.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 6 · Bài 6.5</span>
@@ -2190,7 +2190,7 @@ server.listen(19802, () =&gt; console.log('lai.mjs nghe :19802'));</code></pre>
         timeLimitSeconds: 600,
         questions: [
           {
-            question: 'Server calls <code>socket.emit(&quot;msg&quot;, data)</code>. Client disconnects 100ms later before packet arrives. What happens?|||Server gọi <code>socket.emit(&quot;msg&quot;, data)</code>. Client disconnect 100ms sau trước khi packet đến. Chuyện gì?',
+            question: 'Server calls `socket.emit("msg", data)`. Client disconnects 100ms later before packet arrives. What happens?|||Server gọi `socket.emit("msg", data)`. Client disconnect 100ms sau trước khi packet đến. Chuyện gì?',
             options: [
               'Message is LOST silently. No exception, no log — socket.io is at-most-once by default. Reconnect does NOT replay|||Message MẤT âm thầm. Không exception, không log — socket.io default at-most-once. Reconnect KHÔNG replay',
               'Message queues on server and delivers on reconnect|||Message xếp hàng ở server và deliver khi reconnect',
@@ -2203,7 +2203,7 @@ server.listen(19802, () =&gt; console.log('lai.mjs nghe :19802'));</code></pre>
           {
             question: 'You need at-least-once delivery for chat messages. What\'s the pattern?|||Bạn cần at-least-once delivery cho chat messages. Pattern gì?',
             options: [
-              '<code>emitWithAck</code> with timeout + retry loop with backoff + client-generated messageId (UUID) for server-side deduplication|||<code>emitWithAck</code> với timeout + retry loop với backoff + messageId (UUID) sinh phía client cho server dedupe',
+              '`emitWithAck` with timeout + retry loop with backoff + client-generated messageId (UUID) for server-side deduplication|||`emitWithAck` với timeout + retry loop với backoff + messageId (UUID) sinh phía client cho server dedupe',
               'Just call emit() twice for redundancy|||Chỉ gọi emit() hai lần cho redundancy',
               'Use volatile.emit which has built-in ack|||Dùng volatile.emit có built-in ack',
               'Set pingInterval to 1s|||Đặt pingInterval là 1s',
@@ -2247,7 +2247,7 @@ server.listen(19802, () =&gt; console.log('lai.mjs nghe :19802'));</code></pre>
           {
             question: 'Which task is BEST as an HTTP POST rather than socket.io emit?|||Task nào TỐT NHẤT là HTTP POST thay vì socket.io emit?',
             options: [
-              'File upload — needs progress, chunk, resume, retry. HTTP tools mature. Socket.io <code>maxHttpBufferSize</code> caps at 1 MB and no built-in progress|||Upload file — cần progress, chunk, resume, retry. HTTP tools chín. Socket.io <code>maxHttpBufferSize</code> cap 1 MB và không có progress built-in',
+              'File upload — needs progress, chunk, resume, retry. HTTP tools mature. Socket.io `maxHttpBufferSize` caps at 1 MB and no built-in progress|||Upload file — cần progress, chunk, resume, retry. HTTP tools chín. Socket.io `maxHttpBufferSize` cap 1 MB và không có progress built-in',
               'Typing indicator|||Typing indicator',
               'Chat message from server broadcast|||Chat message từ server broadcast',
               'Live cursor position update|||Cập nhật vị trí con trỏ live',

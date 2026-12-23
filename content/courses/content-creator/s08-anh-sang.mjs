@@ -28,22 +28,22 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa chương'],
-  [2, 'Bản đồ chương'],
-  [3, 'Ánh sáng cứng/mềm & ba hướng chiếu'],
-  [4, 'Luật bình phương nghịch đảo'],
-  [5, 'Kelvin, CRI & TLCI'],
-  [6, 'Cửa sổ 45°'],
-  [7, 'Ngược sáng sai vs cửa sổ đúng'],
-  [8, 'Nắng trưa Việt Nam — vấn đề & cách sửa'],
-  [9, 'Ba điểm: Key · Fill · Back'],
-  [10, 'Tỉ lệ key:fill theo stop'],
-  [11, 'Chỉ có một đèn? Thêm tấm hắt'],
-  [12, 'Bốn kiểu sáng mặt'],
-  [13, 'Setup bàn làm việc tại nhà'],
-  [14, 'Setup tại nhà — sai vs đúng'],
-  [15, 'Bảng tra nhanh cả chương'],
-  [16, 'Thực hành'],
+  [1, ['Chapter cover', 'Bìa chương']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Hard/soft light & three directions', 'Ánh sáng cứng/mềm & ba hướng chiếu']],
+  [4, ['The inverse-square law', 'Luật bình phương nghịch đảo']],
+  [5, ['Kelvin, CRI & TLCI', 'Kelvin, CRI & TLCI']],
+  [6, ['A window at 45°', 'Cửa sổ 45°']],
+  [7, ['Backlight done wrong vs a window used right', 'Ngược sáng sai vs cửa sổ đúng']],
+  [8, ['Midday sun in Vietnam: the problem & the fix', 'Nắng trưa Việt Nam — vấn đề & cách sửa']],
+  [9, ['Three points: Key · Fill · Back', 'Ba điểm: Key · Fill · Back']],
+  [10, ['The key:fill ratio in stops', 'Tỉ lệ key:fill theo stop']],
+  [11, ['Only one light? Add a reflector', 'Chỉ có một đèn? Thêm tấm hắt']],
+  [12, ['Four lighting patterns on a face', 'Bốn kiểu sáng mặt']],
+  [13, ['A desk setup at home', 'Setup bàn làm việc tại nhà']],
+  [14, ['A home setup: wrong vs right', 'Setup tại nhà — sai vs đúng']],
+  [15, ['Quick reference for the whole chapter', 'Bảng tra nhanh cả chương']],
+  [16, ['Practice', 'Thực hành']],
 ];
 
 export default {
@@ -83,14 +83,14 @@ ${gallery('cr-08', SLIDES)}
 
 <h3>Hard and soft — not about brightness, about the SIZE of the source</h3>
 <p>Beginners guess that "hard light" means strong and "soft light" means weak. Both are wrong. <strong>Hard vs soft</strong> (cứng vs mềm) is entirely about the APPARENT SIZE of the light source relative to your subject, not its power. A small or distant source — the midday sun (blazing but tiny in the sky), a bare LED panel — sends nearly parallel rays, so the shadow it casts has a crisp, sharp edge: that is hard light. A large or close source — a softbox pressed near a face, an overcast sky (the entire sky becomes one giant source) — sends light from many angles at once, so the shadow edge fades gradually: that is soft light.</p>
-${slide('cr-08', 3, 'Ánh sáng cứng/mềm & ba hướng chiếu')}
+${slide('cr-08', 3, 'Hard/soft light & three directions')}
 <p>This gives you a free way to soften any light without buying anything: move it CLOSER to the subject, or put something translucent (a sheet, a shower curtain, baking paper) between the source and the subject. Distance and size are the only two dials — power is not one of them.</p>
 
 <h3>Three directions: front, side, back</h3>
 <p>Light from the FRONT (on the camera axis) is flat and hides texture and depth — useful when you want an evenly lit, no-surprises look, bad when you want a face to look three-dimensional. Light from the SIDE (45–90°) reveals shape and texture — skin, fabric, a whiteboard all show more depth. Light from BEHIND the subject either separates them from the background (a thin rim of light around hair and shoulders) or, if there is no light hitting the front of their face at all, turns them into a pure silhouette. Lesson 8.2 shows exactly how that silhouette mistake happens with a window.</p>
 
 <h3>The inverse-square law — a number, not a feeling</h3>
-${slide('cr-08', 4, 'Luật bình phương nghịch đảo')}
+${slide('cr-08', 4, 'The inverse-square law')}
 <p>Light intensity follows <strong>I = 1/d²</strong>: double the distance between a light and your subject, and the subject receives not half the light, but a QUARTER. That is exactly 2 stops lost (since 4 = 2², and each stop is a doubling or halving of light).</p>
 <table><tr><th>Distance</th><th>Light received</th><th>Change from 1 m</th></tr>
 <tr><td>1 m (reference)</td><td>100%</td><td>—</td></tr>
@@ -237,12 +237,12 @@ ${slide('cr-08', 5, 'Kelvin, CRI & TLCI')}
 <p class="lead">Before you spend one đồng on a light, learn to use the one already coming through your window. Window light is naturally soft (a whole sky behind it), naturally flattering, and available every single day — the only skill is standing in the right spot relative to it.</p>
 
 <h3>Window light at 45°</h3>
-${slide('cr-08', 6, 'Cửa sổ 45°')}
+${slide('cr-08', 6, 'A window at 45°')}
 <p>Turn your face straight AT the window and light goes flat — you lose the sense of depth that makes a face look three-dimensional on camera. Turn almost fully sideways to it and one whole side of your face goes dark, with nothing to fill the shadow. The sweet spot most photographers default to is roughly <strong>45°</strong>: enough angle to shape the face with a soft gradient from bright to shadow, not enough to lose half the face to darkness.</p>
 <div class="callout good"><p><strong>How to find it fast:</strong> sit or stand near the window, then rotate your chair or your body until the shadow under your nose points roughly toward one corner of your mouth instead of straight down or straight sideways. That is close enough to 45° for a talking-head shot.</p></div>
 
 <h3>Backlit by accident — the most common beginner mistake</h3>
-${slide('cr-08', 7, 'Ngược sáng sai vs cửa sổ đúng')}
+${slide('cr-08', 7, 'Backlight done wrong vs a window used right')}
 <p>Sit with your BACK to the window — a completely natural instinct, since the window is now behind your screen and out of your eyeline — and your camera's auto-exposure reads the bright window and darkens everything else to compensate. Your face turns into a silhouette. This is not a camera malfunction; it is the camera correctly averaging what it sees, and what it sees is mostly a bright rectangle behind a dark person.</p>
 <p>The fix costs nothing: turn your desk, or your chair, 180° so the window faces YOU instead of your back. If that is not possible in your room's layout, at minimum add a light in front of your face — even a phone flashlight or a lamp — to fill in what the window is stealing.</p>
 
@@ -250,7 +250,7 @@ ${slide('cr-08', 7, 'Ngược sáng sai vs cửa sổ đúng')}
 <p>Outdoors, the hour or so after sunrise and before sunset is often called <strong>golden hour</strong> — the sun sits low, its light travels through more atmosphere and arrives warmer and softer, with longer, more flattering shadows than the harsh light of midday. <strong>Blue hour</strong> is the shorter window just before sunrise or just after sunset, when the sun itself is below the horizon but the sky still glows a deep, even blue — a favourite for city and skyline shots. Both shift with your latitude and the season, so treat them as "roughly this time of day," not a fixed clock — a weather or sun-position app will give you the exact times for your location on any given day.</p>
 
 <h3>Midday sun in Vietnam</h3>
-${slide('cr-08', 8, 'Nắng trưa Việt Nam — vấn đề & cách sửa')}
+${slide('cr-08', 8, 'Midday sun in Vietnam: the problem & the fix')}
 <p>Between roughly 11am and 2pm the sun sits almost directly overhead in Vietnam. That produces the hardest, least flattering light of the day: short, harsh shadows carved straight down under the eyes, nose and chin, high contrast, and a subject who cannot stop squinting. This is exactly the "hard light" from Lesson 8.1 — a small, intense source, at its most extreme.</p>
 <p>Three fixes, all free or nearly free: find OPEN SHADE (a shop awning, under a tree, just inside a doorway or large window — the light softens immediately once direct sun cannot hit the subject); hold a DIFFUSER (a sheer white cloth) between the sun and the subject to turn hard light soft, the same close-the-source-or-the-distance trick from 8.1; or use a white BOUNCE card (foam board, cardboard, even a large sheet of paper) to reflect light back up into the harsh shadows under the eyes and soften contrast.</p>
 <div class="callout ok"><p><strong>An overcast sky is a free diffuser the size of the entire sky.</strong> Clouds scatter harsh sunlight into an enormous, soft source that covers the whole horizon — many beginners think a cloudy day is bad luck for filming. It is often the opposite: it is one of the easiest lighting conditions for a flattering portrait.</p></div>
@@ -267,7 +267,7 @@ ${slide('cr-08', 8, 'Nắng trưa Việt Nam — vấn đề & cách sửa')}
 
 <h3>🗂 Terms in this lesson</h3>
 <div class="kv-grid">
-<div class="kv"><span class="k">Window light</span><span class="v">Ánh sáng cửa sổ — naturally soft, free, available daily; direction still matters.</span></div>
+<div class="kv"><span class="k">Window light</span><span class="v">Naturally soft, free, available daily; direction still matters.</span></div>
 <div class="kv"><span class="k">Backlit / silhouette</span><span class="v">Ngược sáng — light source behind the subject with no fill in front turns them into a dark shape.</span></div>
 <div class="kv"><span class="k">Golden hour</span><span class="v">Giờ vàng — roughly the hour after sunrise / before sunset; warm, soft, low-angle light.</span></div>
 <div class="kv"><span class="k">Blue hour</span><span class="v">Giờ xanh — the short window around sunrise/sunset when the sky glows deep blue.</span></div>
@@ -352,12 +352,12 @@ ${slide('cr-08', 8, 'Nắng trưa Việt Nam — vấn đề & cách sửa')}
 <p class="lead">Everything in Lesson 8.1 (hard/soft, direction, distance) and 8.2 (a single window) comes together here into the standard system professionals reach for by default: three lights, each with one specific job. Then you will learn to read the SHADOW a single light leaves on a face and name exactly where that light was standing — a skill that works on any video you watch, not just your own.</p>
 
 <h3>Key, fill, back — three lights, three jobs</h3>
-${slide('cr-08', 9, 'Ba điểm: Key · Fill · Back')}
+${slide('cr-08', 9, 'Three points: Key · Fill · Back')}
 <p>The <strong>key light</strong> is the main light — the strongest one, positioned to one side (often around that same 45° from Lesson 8.2), and it decides where the main shadows fall. The <strong>fill light</strong> softens those shadows without creating strong shadows of its own — it is usually weaker than the key and sits roughly on the opposite side, or it might not be a light at all but a bounce card doing the same job for free. The <strong>back light</strong> (also called a rim light) sits behind or above the subject, out of the camera's direct view, and separates them from the background with a thin edge of light around hair and shoulders — without it, a subject in a dim room can visually "stick" to the background behind them.</p>
 <p>Missing a light is not a crisis: with only two, keep key and back and let a wall or ceiling bounce enough ambient light to act as fill; with only one, Lesson 8.2's bounce-card trick returns — more on that below.</p>
 
 <h3>Lighting ratio — key to fill, measured in stops</h3>
-${slide('cr-08', 10, 'Tỉ lệ key:fill theo stop')}
+${slide('cr-08', 10, 'The key:fill ratio in stops')}
 <p>How dramatic a face looks is mostly decided by how much darker the fill side is than the key side — the <strong>lighting ratio</strong>. This lesson uses the simple, beginner-friendly convention: compare the two lights' OUTPUT directly (the two brightness dial settings on your LED panels), which matches gear with a percentage dial rather than a professional light meter.</p>
 <table><tr><th>Key:fill ratio</th><th>Difference</th><th>Feel</th><th>Common use</th></tr>
 <tr><td>1:1</td><td>0 stops</td><td>Flat, low drama</td><td>News, tutorials where every detail must stay visible</td></tr>
@@ -371,11 +371,11 @@ ${slide('cr-08', 10, 'Tỉ lệ key:fill theo stop')}
 <p>A light looks "right" to an audience when it appears to come from somewhere believable in the scene — a lamp, a window, a screen — even if the actual fixture creating it is hidden. That is called <strong>motivated lighting</strong>: the light has a reason to exist that the viewer's eye accepts without question. A <strong>practical</strong> is a real light source visible IN the frame — a desk lamp, an LED strip, a neon sign — that doubles as both a prop and an actual light source. A practical placed behind a subject is a favourite trick for creators: it adds a small pool of colour and depth to an otherwise flat background, and it explains itself instantly to the viewer.</p>
 
 <h3>Only one light? Add a bounce</h3>
-${slide('cr-08', 11, 'Chỉ có một đèn? Thêm tấm hắt')}
+${slide('cr-08', 11, 'Only one light? Add a reflector')}
 <p>A single key light plus a bounce card on the shadow side recreates most of what a second light would do, for free. The bounce does not produce light — it redirects light the key is already "wasting" into empty space, back toward the shadow side of the face, gently lifting it without creating a second set of shadows. White foam board or plain white cardboard is enough; you do not need a purpose-built reflector to start.</p>
 
 <h3>Four face-lighting patterns — one key light, four positions</h3>
-${slide('cr-08', 12, 'Bốn kiểu sáng mặt')}
+${slide('cr-08', 12, 'Four lighting patterns on a face')}
 <p>Move a single key light around a face and the SHAPE of the shadow it leaves has a name — learning these four lets you both set up lighting on purpose and read any video's lighting by eye:</p>
 <div class="kv-grid">
 <div class="kv"><span class="k">Split</span><span class="v">Light at roughly 90° to the side, at face height — splits the face exactly in half, one side lit, one side dark. Dramatic, often associated with tension or conflict.</span></div>
@@ -505,13 +505,13 @@ ${slide('cr-08', 12, 'Bốn kiểu sáng mặt')}
 <p class="lead">You already have almost everything Lessons 8.1–8.3 described: a window, a lamp, a wall. This lesson turns that into one repeatable desk setup for recording at home — the exact place you will actually film your coding tutorials and talking-head videos — and gives you a way to grow the setup as your budget allows, without buying anything you do not need yet.</p>
 
 <h3>A budget desk setup</h3>
-${slide('cr-08', 13, 'Setup bàn làm việc tại nhà')}
+${slide('cr-08', 13, 'A desk setup at home')}
 <p>The core setup from this chapter, applied to a real desk: a KEY light (softbox or a lamp with a diffuser taped over it) at roughly 45° from your face, at or slightly above eye height; the ceiling light turned OFF, because it lights you from directly overhead and fights with the key, carving harsh shadows under your eyes and nose; a white bounce card or wall on the fill side if you do not yet own a second light; and, optionally, an RGB or practical light behind you for a small pool of colour and separation from the background — the same "practical" idea from Lesson 8.3.</p>
 <div class="callout warn"><p><strong>Your monitor is not a key light.</strong> Its brightness and colour change constantly with whatever is on screen — a light IDE theme flashes bright, a dark theme drops the light back down — and it skews strongly toward blue. Let it be a secondary, background light at most; never your main source. This matters directly for programming tutorials, where the monitor is right in front of your face for the entire recording.</p></div>
 <div class="callout ok"><p><strong>Why your gear still matters a little:</strong> Pocket 3&#8217;s 1-inch sensor (larger than an ordinary phone sensor) gathers more light per pixel, so it handles a dim room with less visible noise on the nights you do need to push ISO. That headroom does not fix bad light direction or a source that is too small and hard — it only buys a little more margin once the setup above is already right.</p></div>
 
 <h3>Setup mistakes vs fixes</h3>
-${slide('cr-08', 14, 'Setup tại nhà — sai vs đúng')}
+${slide('cr-08', 14, 'A home setup: wrong vs right')}
 <p>A rented room in Vietnam usually comes with one ceiling bulb, thin walls, and not much floor space — which rules out large studio light stands but does not rule out good light. Clamp-on lights, a lamp you already own with a diffuser taped over it, and a bounce card propped against a book all work in a small room. The pattern to avoid: mixing an untouched ceiling bulb, a too-close pale wall, and an unlocked white balance all at once — any ONE of those is manageable, but stacked together they fight each other and the fix becomes hard to diagnose.</p>
 
 <h3>Same desk, day versus night</h3>

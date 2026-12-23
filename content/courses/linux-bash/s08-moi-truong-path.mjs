@@ -43,15 +43,15 @@ export default {
 <p>Slide 3–9 thuộc Bài 8.1 (gồm PATH riêng của <code>sudo</code> và <code>path_helper</code> của macOS), 10–15 thuộc 8.2 (gồm <code>ssh host 'lệnh'</code>, zsh và một lần cron chạy thật), 16–20 thuộc 8.3 và 21–24 thuộc 8.4. Năm slide cuối là những sai lầm hay gặp, bảng so sánh Ubuntu/Fedora/macOS, bảng tra nhanh hai trang và một buổi thực hành 40 phút. Mọi terminal trên slide là output THẬT, ghi ngày 28/09/2026 trong container Ubuntu 24.04 (có <code>sshd</code> thật và <code>cron</code> thật), trên Mac M1 và trên máy Fedora 44; file khởi động được đo bằng các dòng dấu mốc trong bản sao vứt đi, không bao giờ trong thư mục nhà thật — con số trên máy bạn có thể khác, quy luật thì không.</p>
 </div>
 ${gallery('lx-08', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Shell tìm lệnh: bảng băm rồi PATH'], [4, 'Bí danh → hàm → dựng sẵn → PATH'], [5, 'Bảng băm và hash -r'],
-  [6, 'Thứ tự PATH chọn phiên bản'], [7, 'Dấu . trong PATH'], [8, 'PATH đến từ đâu, path_helper'], [9, 'sudo và secure_path'],
-  [10, 'Ba loại shell'], [11, 'bash đọc file nào'], [12, 'Đo bằng dấu mốc'], [13, "ssh host 'lệnh' và cái chốt"],
-  [14, 'zsh: bốn file khởi động'], [15, 'cron chỉ có 6 biến'],
-  [16, 'export: biến shell và biến môi trường'], [17, 'Con không sửa được cha'], [18, 'Biến cho một lệnh: env'],
-  [19, 'Nạp .env cho đúng'], [20, 'Bảy chỗ lộ bí mật'],
-  [21, 'Bí danh và hàm'], [22, 'Đọc PS1'], [23, 'Lịch sử và bí mật'], [24, 'Dotfile gọn gàng'],
-  [25, 'Sai lầm hay gặp'], [26, 'Ubuntu · Fedora · macOS'], [27, 'Bảng tra nhanh (1/2)'], [28, 'Bảng tra nhanh (2/2)'], [29, 'Thực hành chương 8'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['How the shell finds a command: hash table first, then PATH left → right', 'Shell tìm lệnh: bảng băm rồi PATH']], [4, ['Alias → function → builtin → hash table → PATH; type, command -v, which', 'Bí danh → hàm → dựng sẵn → PATH']], [5, ['The hash table remembers the old path; hash -r forces a new search', 'Bảng băm và hash -r']],
+  [6, ['The order in PATH picks the version; PATH=/x wipes the whole list', 'Thứ tự PATH chọn phiên bản']], [7, ['A dot or an empty entry in PATH = running a stranger\'s file', 'Dấu . trong PATH']], [8, ['Where PATH comes from, and how macOS reorders it with path_helper', 'PATH đến từ đâu, path_helper']], [9, ['sudo uses secure_path; even sudo -E does not save PATH', 'sudo và secure_path']],
+  [10, ['Three kinds of shell: ask directly with login_shell and $-', 'Ba loại shell']], [11, ['Which files bash reads depends on the kind of shell (measured)', 'bash đọc file nào']], [12, ['Measured with markers: each way of starting gives its own result', 'Đo bằng dấu mốc']], [13, ["ssh host 'command' reads .bashrc, then stops at the guard", "ssh host 'lệnh' và cái chốt"]],
+  [14, ['zsh: .zshenv → .zprofile → .zshrc → .zlogin, measured', 'zsh: bốn file khởi động']], [15, ['cron gives only 6 variables: PATH=/usr/bin:/bin, SHELL=/bin/sh', 'cron chỉ có 6 biến']],
+  [16, ['Only exported variables go along to a child process', 'export: biến shell và biến môi trường']], [17, ['A child cannot change its parent; the environment is frozen at exec', 'Con không sửa được cha']], [18, ['Setting a variable for exactly one command: the prefix, and env', 'Biến cho một lệnh: env']],
+  [19, ['.env does not enter any process by itself: load it the right way', 'Nạp .env cho đúng']], [20, ['A secret in the environment leaks in 7 places', 'Bảy chỗ lộ bí mật']],
+  [21, ['An alias is text replacement; if you need arguments, write a function', 'Bí danh và hàm']], [22, ['PS1: read each symbol; colour codes must be wrapped in \\[ \\]', 'Đọc PS1']], [23, ['History: write each command at once, and keep secrets out', 'Lịch sử và bí mật']], [24, ['Tidy dotfiles: one place for each thing', 'Dotfile gọn gàng']],
+  [25, ['Common mistakes', 'Sai lầm hay gặp']], [26, ['Ubuntu · Fedora · macOS', 'Ubuntu · Fedora · macOS']], [27, ['Quick reference: Chapter 8 (1/2): PATH & startup files', 'Bảng tra nhanh (1/2)']], [28, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']], [29, ['Chapter 8 practice', 'Thực hành chương 8']],
 ])}
 `,
     },
@@ -69,7 +69,7 @@ ${gallery('lx-08', [
 <p class="lead">You type <code>node</code> and something runs. Which something, and how did the shell decide? The answer is a colon-separated list of directories searched left to right — plus three shortcuts that get consulted first. Almost every "command not found", "wrong version is running" and "works for me but not in cron" traces back to this one lookup.</p>
 
 <h3>What PATH actually is</h3>
-${slide('lx-08', 3, 'Shell tìm lệnh: bảng băm trước, rồi PATH trái → phải')}
+${slide('lx-08', 3, 'How the shell finds a command: hash table first, then PATH left → right')}
 <pre><code class="language-bash">echo "\$PATH"
 echo "\$PATH" | tr ':' '\\n'</code></pre>
 <div class="out">/home/deploy/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
@@ -83,7 +83,7 @@ echo "\$PATH" | tr ':' '\\n'</code></pre>
 <p>A plain string, colons between directories, searched <strong>left to right, first match wins</strong>. It is not a search of the whole filesystem, and it is not recursive: a program in <code>/opt/tools/bin/foo</code> is invisible unless <code>/opt/tools/bin</code> is itself listed.</p>
 
 <h3>The full lookup order</h3>
-${slide('lx-08', 4, 'Bí danh → hàm → dựng sẵn → bảng băm → PATH; type, command -v, which')}
+${slide('lx-08', 4, 'Alias → function → builtin → hash table → PATH; type, command -v, which')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1 · Alias</span><span class="lz-t">alias ll='ls -alF'</span><span class="lz-d">Checked first, and only in an interactive shell. This is why an alias works when you type it but not inside a script.</span></div>
   <div class="lz-step"><span class="lz-k">2 · Function</span><span class="lz-t">a shell function you defined</span><span class="lz-d">Overrides any program of the same name. Defining <code>ls() { … }</code> shadows /bin/ls everywhere in that shell.</span></div>
@@ -104,7 +104,7 @@ builtin
 <div class="callout ok"><strong><code>type</code> for humans, <code>command -v</code> for scripts, never <code>which</code>.</strong> <code>type</code> tells you the whole truth including aliases and functions; <code>command -v</code> is a builtin that works everywhere and returns a clean path; <code>which</code> is an external program that does not exist on every system, cannot see aliases or functions, and has inconsistent exit codes between distributions. When a script says a command is missing but you can run it by hand, <code>type</code> is the command that explains why.</div>
 
 <h3>The hash table: a command that "disappeared"</h3>
-${slide('lx-08', 5, 'Bảng băm nhớ đường cũ — hash -r bắt tìm lại')}
+${slide('lx-08', 5, 'The hash table remembers the old path; hash -r forces a new search')}
 <pre><code class="language-bash">node --version                   <span class="tok-comment"># runs /usr/local/bin/node — and bash hashes that path</span>
 sudo mv /usr/local/bin/node /usr/bin/node    <span class="tok-comment"># still on PATH; PATH itself unchanged</span>
 node --version
@@ -123,7 +123,7 @@ hash                    <span class="tok-comment"># show the current table</span
 <div class="callout">This is also the answer to "I just installed it and bash says command not found". If bash previously <em>failed</em> to find the command it does not cache the failure — but if a shell was open before you added a new directory to <code>PATH</code>, that shell's <code>PATH</code> is still the old one entirely. <code>hash -r</code> fixes a stale <em>hit</em>; a new shell (or re-sourcing your rc file) fixes a stale <code>PATH</code>. Knowing which of the two you have saves a reboot.</div>
 
 <h3>Order decides which version runs</h3>
-${slide('lx-08', 6, 'Thứ tự trong PATH chọn phiên bản; PATH=/x xoá sạch danh sách')}
+${slide('lx-08', 6, 'The order in PATH picks the version; PATH=/x wipes the whole list')}
 <pre><code>type -a python3</code></pre>
 <div class="out">python3 is /home/deploy/.local/bin/python3
 python3 is /usr/bin/python3</div>
@@ -139,7 +139,7 @@ export PATH="\$PATH:/opt/tools/bin"</code></pre>
 <div class="callout warn"><strong>Never write <code>PATH="/opt/bin"</code> without <code>:\$PATH</code>.</strong> That replaces the whole list, so <code>ls</code>, <code>grep</code> and <code>sudo</code> all stop being found and the shell becomes almost unusable — every command returns "command not found", including the ones you would use to fix it. Recovery is <code>export PATH=/usr/bin:/bin</code> typed from memory, or opening a new shell. Always include <code>\$PATH</code> on one side.</div>
 
 <h3>Why the current directory must not be in PATH</h3>
-${slide('lx-08', 7, 'Dấu . hay mục rỗng trong PATH = chạy file của người lạ')}
+${slide('lx-08', 7, 'A dot or an empty entry in PATH = running a stranger\'s file')}
 <pre><code class="language-bash">echo "\$PATH"
 <span class="tok-comment"># .:/usr/local/bin:/usr/bin:/bin      ← the leading dot is the problem</span>
 cd /tmp/downloaded-project
@@ -151,7 +151,7 @@ ls</code></pre>
 echo "\$PATH" | grep -E '(^|:)(\\.)?(:|\$)' &amp;&amp; echo "PATH contains . or an empty entry"</code></pre>
 
 <h3>Where PATH entries come from</h3>
-${slide('lx-08', 8, 'PATH đến từ đâu — và macOS xếp lại nó bằng path_helper')}
+${slide('lx-08', 8, 'Where PATH comes from, and how macOS reorders it with path_helper')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">/etc/environment</span><span class="lz-lnote">System-wide default, read by PAM at login. Plain <code>KEY=value</code> lines only — <strong>not</strong> a shell script, so <code>\$PATH</code> and <code>export</code> do not work there.</span></div>
   <div class="lz-layer"><span class="lz-lname">/etc/profile and /etc/profile.d/*.sh</span><span class="lz-lnote">System-wide, for login shells. This is where packages drop their PATH additions.</span></div>
@@ -170,7 +170,7 @@ echo "\$PATH" | tr ':' '\\n' | sort | uniq -d</code></pre>
 esac</code></pre>
 
 <h3>sudo has its own PATH — measured</h3>
-${slide('lx-08', 9, 'sudo dùng secure_path — sudo -E cũng không cứu PATH')}
+${slide('lx-08', 9, 'sudo uses secure_path; even sudo -E does not save PATH')}
 <p>The trap at the bottom of this lesson is common enough to deserve an experiment. A fake <code>node</code> lives in <code>~/.nvm-gia/bin</code>, which is on <em>your</em> <code>PATH</code>:</p>
 <pre><code class="language-bash">node --version
 sudo node --version
@@ -605,7 +605,7 @@ toi o /home/an/b2/xin</div>
 <p class="lead"><code>~/.bashrc</code>, <code>~/.bash_profile</code>, <code>~/.profile</code>, <code>/etc/profile</code> — four files that all look like "where I put my shell settings", and each is read in different circumstances. Guessing costs you an afternoon; the rule fits in one table.</p>
 
 <h3>Three kinds of shell</h3>
-${slide('lx-08', 10, 'Ba loại shell — hỏi thẳng bằng login_shell và $-')}
+${slide('lx-08', 10, 'Three kinds of shell: ask directly with login_shell and $-')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">Login shell</span><span class="lz-lnote">Started by authenticating: an SSH session, a console login, <code>su -</code>, <code>bash -l</code>. Reads the <strong>profile</strong> files, once, at the start of the session.</span></div>
   <div class="lz-layer"><span class="lz-lname">Interactive non-login</span><span class="lz-lnote">A new terminal tab, a <code>tmux</code> pane, typing <code>bash</code>. Reads <strong>~/.bashrc</strong>. Has a prompt and a TTY, but you did not authenticate again.</span></div>
@@ -622,7 +622,7 @@ bash</div>
 <div class="callout">One detail measured on Ubuntu 24.04: the leading dash in <code>\$0</code> is set by whatever <em>launched</em> the shell — <code>login</code>, <code>sshd</code>, <code>su -</code> — so <code>su - an -c 'echo \$0'</code> prints <code>-bash</code>, but <code>bash -l -c 'echo \$0'</code> prints plain <code>bash</code> even though that shell <em>is</em> a login shell. A dash proves login; no dash proves nothing. <code>shopt -q login_shell</code> is the test that never lies.</div>
 
 <h3>The decision table</h3>
-${slide('lx-08', 11, 'bash đọc file nào: tuỳ loại shell (đo thật)')}
+${slide('lx-08', 11, 'Which files bash reads depends on the kind of shell (measured)')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Login shell</span><span class="lz-t">/etc/profile → then the FIRST of: ~/.bash_profile, ~/.bash_login, ~/.profile</span><span class="lz-d">Only the first one that exists is read; the others are ignored entirely. This is why creating ~/.bash_profile can silently disable your ~/.profile.</span></div>
   <div class="lz-step"><span class="lz-k">Interactive non-login</span><span class="lz-t">/etc/bash.bashrc → ~/.bashrc</span><span class="lz-d">The profile files are NOT read. Every new terminal tab takes this path.</span></div>
@@ -632,7 +632,7 @@ ${slide('lx-08', 11, 'bash đọc file nào: tuỳ loại shell (đo thật)')}
 <div class="callout warn"><strong>On a login shell, bash reads only the FIRST profile file it finds.</strong> The order is <code>~/.bash_profile</code>, then <code>~/.bash_login</code>, then <code>~/.profile</code>. Debian and Ubuntu ship a <code>~/.profile</code>; the moment some installer creates a <code>~/.bash_profile</code>, your <code>~/.profile</code> stops being read and everything in it — often the <code>PATH</code> additions — silently disappears from SSH sessions while still working in your desktop terminal. If you have both files, the <code>~/.bash_profile</code> must source the other one explicitly.</div>
 
 <h3>Why an SSH session behaves differently from a terminal tab</h3>
-${slide('lx-08', 13, "ssh host 'lệnh' đọc .bashrc — rồi dừng ở cái chốt")}
+${slide('lx-08', 13, "ssh host 'command' reads .bashrc, then stops at the guard")}
 <pre><code class="language-bash"><span class="tok-comment"># Interactive login shell — reads .profile, and .profile usually sources .bashrc</span>
 ssh vps
 
@@ -705,7 +705,7 @@ exec bash -l                     <span class="tok-comment"># fresh LOGIN shell �
 <div class="callout warn">Note that <code>source</code> re-runs the file <em>in addition</em> to what already ran. For an idempotent rc file that is fine; for one that prepends to <code>PATH</code> unconditionally, sourcing it three times gives you three copies (Lesson 8.1). And <code>source</code> cannot <em>remove</em> anything: if you delete an alias from the file and source it, the alias is still defined in the running shell. When in doubt, <code>exec bash -l</code> — it starts clean.</div>
 
 <h3>Where cron and systemd fit</h3>
-${slide('lx-08', 15, 'cron chỉ cho 6 biến: PATH=/usr/bin:/bin, SHELL=/bin/sh')}
+${slide('lx-08', 15, 'cron gives only 6 variables: PATH=/usr/bin:/bin, SHELL=/bin/sh')}
 <pre><code class="language-bash"><span class="tok-comment"># What a cron job actually gets</span>
 * * * * * env &gt; /tmp/cron-env.txt
 cat /tmp/cron-env.txt</code></pre>
@@ -731,7 +731,7 @@ PATH=/usr/local/bin:/usr/bin:/bin
 <p>systemd units are the same story with different syntax: they read no shell files at all, and you declare what they need with <code>Environment=</code>, <code>EnvironmentFile=</code>, <code>WorkingDirectory=</code> and <code>User=</code>. Chapter 11 covers that properly; the point here is that <strong>neither cron nor systemd is a shell session</strong>, so nothing in this lesson's files applies to them.</p>
 
 <h3>Debugging which file ran</h3>
-${slide('lx-08', 12, 'Đo bằng dấu mốc: mỗi cách gọi, một kết quả')}
+${slide('lx-08', 12, 'Measured with markers: each way of starting gives its own result')}
 <pre><code class="language-bash"><span class="tok-comment"># Put a marker in each file, temporarily</span>
 echo 'echo "read: ~/.profile" &gt;&amp;2' &gt;&gt; ~/.profile
 echo 'echo "read: ~/.bashrc"  &gt;&amp;2' &gt;&gt; ~/.bashrc
@@ -748,7 +748,7 @@ read: ~/.bashrc
 
 
 <h3>zsh and macOS: the same idea, four files</h3>
-${slide('lx-08', 14, 'zsh: .zshenv → .zprofile → .zshrc → .zlogin, đo thật')}
+${slide('lx-08', 14, 'zsh: .zshenv → .zprofile → .zshrc → .zlogin, measured')}
 <p>macOS has used zsh as the default shell since 2019, and zsh splits the job into four files instead of bash's "first profile wins". Measured on a Mac M1 with a scratch directory instead of the real home (<code>ZDOTDIR</code> tells zsh where to look), each file containing one <code>echo</code> to stderr:</p>
 <pre><code>ZDOTDIR=~/thu/zdot zsh -c true
 ZDOTDIR=~/thu/zdot zsh -i -c true
@@ -1181,7 +1181,7 @@ HOME=\$H bash -l -c true</code></pre>
 <p class="lead">"Put it in an environment variable" is the standard answer for configuration, and it is usually right. But <em>which</em> environment, set <em>where</em>, and inherited by <em>what</em> — those are four different questions, and getting them confused is why a value that works in your terminal is missing inside the container.</p>
 
 <h3>Shell variable or environment variable: what export really does</h3>
-${slide('lx-08', 16, 'Chỉ biến đã export mới đi theo sang tiến trình con')}
+${slide('lx-08', 16, 'Only exported variables go along to a child process')}
 <p>Every bash has two kinds of variables. A <strong>shell variable</strong> lives only inside that shell. An <strong>environment variable</strong> is one that has been <code>export</code>ed: when the shell starts a program (fork, then exec — Lesson 5.1), it hands the program a <em>copy</em> of its exported variables, and nothing else. <code>declare -p</code> shows which kind you have: <code>--</code> means shell-only, <code>-x</code> means exported.</p>
 <pre><code class="language-bash">MAU=do; bash -c 'echo "con thay [\$MAU]"'
 export MAU; bash -c 'echo "con thay [\$MAU]"'
@@ -1192,7 +1192,7 @@ con thay [do]
 declare -x MAU="do"
 declare -- MAU="do"</div>
 <p><code>export -n</code> takes the export flag away again without deleting the value; <code>unset</code> deletes the variable entirely. Note the single quotes around the child's command: they stop <em>your</em> shell from expanding <code>\$MAU</code> first, so what you see really is what the child received.</p>
-${slide('lx-08', 17, 'Con không sửa được cha — môi trường đóng băng lúc exec')}
+${slide('lx-08', 17, 'A child cannot change its parent; the environment is frozen at exec')}
 <pre><code class="language-bash">export SO=1
 bash -c 'SO=2; export SO; echo "trong con: \$SO"'
 echo "cha van: \$SO"
@@ -1207,7 +1207,7 @@ sau subshell: 1
 <p>Two rules fall out of that output, and between them they explain most "the variable is set but the program does not see it" reports. <strong>The environment flows down only</strong>: a child (or a <code>( subshell )</code>) can change its own copy, but there is no channel back up to the parent — which is why a script cannot change your shell's <code>PATH</code> or current directory, and why you <code>source</code> a file (run it <em>in</em> your shell) instead of <code>bash</code>-ing it when you want its variables. <strong>The copy is frozen at exec</strong>: the <code>sleep</code> started before <code>TOKEN_MOI</code> existed and never learns about it. A running service is the same — change its <code>.env</code> and nothing happens until you restart it.</p>
 
 <h3>Setting a variable for exactly one command</h3>
-${slide('lx-08', 18, 'Đặt biến cho đúng một lệnh: tiền tố và env')}
+${slide('lx-08', 18, 'Setting a variable for exactly one command: the prefix, and env')}
 <pre><code class="language-bash">NODE_ENV=production node server.js       <span class="tok-comment"># only this invocation</span>
 LOG_LEVEL=debug ./deploy.sh staging
 LC_ALL=C sort data.txt                   <span class="tok-comment"># Lesson 3.4's locale fix</span>
@@ -1239,7 +1239,7 @@ _=/usr/bin/env</div>
 <div class="callout warn">The container distinction matters and is regularly got wrong. <code>ENV API_KEY=…</code> in a Dockerfile is stored <em>in the image layer</em> — anyone who can pull the image can read it with <code>docker history</code>, forever, including after you rotate the key. Same for <code>ARG</code> passed with <code>--build-arg</code>: it appears in the build history. Secrets belong at <em>run</em> time, via <code>-e</code>, <code>--env-file</code> or a secrets mount — never in the image.</div>
 
 <h3>.env files: what they are and are not</h3>
-${slide('lx-08', 19, '.env không tự vào tiến trình nào — nạp nó cho đúng')}
+${slide('lx-08', 19, '.env does not enter any process by itself: load it the right way')}
 <pre><code><span class="tok-comment"># .env — plain KEY=value, no export, no spaces around =</span>
 DATABASE_URL=postgres://user:pass@localhost:5432/app
 PORT=3000
@@ -1271,7 +1271,7 @@ source .env          <span class="tok-comment"># that line runs</span></code></p
 <p><code>source</code> does not parse key–value pairs; it runs the file as a bash script. A <code>.env</code> that came from a colleague, a CI artefact or an unfamiliar repository is code you are about to execute as yourself. That is fine for a file you wrote; it is not a safe way to consume a file you did not.</p>
 
 <h3>Why secrets in the environment are not actually secret</h3>
-${slide('lx-08', 20, 'Bí mật trong môi trường lộ ở 7 chỗ')}
+${slide('lx-08', 20, 'A secret in the environment leaks in 7 places')}
 <pre><code><span class="tok-comment"># A process's full environment, readable by its owner (and root)</span>
 tr '\\0' '\\n' &lt; /proc/\$(pgrep -f 'node server.js')/environ | grep -i key</code></pre>
 <div class="out">API_KEY=sk-live-4f9a2b7c1e8d
@@ -1783,7 +1783,7 @@ X=1</div>
 <p class="lead">Everything in this lesson goes in <code>~/.bashrc</code>, below the interactive guard from Lesson 8.2. None of it affects scripts, none of it should contain a secret, and all of it is optional — but a few of these settings genuinely change how much you trust your own terminal, particularly the history ones.</p>
 
 <h3>Aliases: a shorthand, not a function</h3>
-${slide('lx-08', 21, 'Bí danh là phép thay chữ — cần tham số thì viết hàm')}
+${slide('lx-08', 21, 'An alias is text replacement; if you need arguments, write a function')}
 <pre><code>alias ll='ls -alF'
 alias ..='cd ..'
 alias gs='git status -sb'
@@ -1842,7 +1842,7 @@ gl() { git log --oneline --graph --decorate -"\${1:-20}"; }</code></pre>
   <div class="lz-step"><span class="lz-k">A real program</span><span class="lz-t">Python, Go, whatever fits</span><span class="lz-d">When it computes rather than coordinates (Lesson 7.5). The progression is one-way — things move down this list, rarely back up.</span></div>
 </div>
 <h3>The prompt</h3>
-${slide('lx-08', 22, 'PS1: đọc từng ký hiệu — mã màu phải bọc \\[ \\]')}
+${slide('lx-08', 22, 'PS1: read each symbol; colour codes must be wrapped in \\[ \\]')}
 <pre><code>PS1='\\u@\\h:\\w\\\$ '                     <span class="tok-comment"># user@host:path\$</span>
 PS1='\\[\\e[32m\\]\\u@\\h\\[\\e[0m\\]:\\[\\e[34m\\]\\w\\[\\e[0m\\]\\\$ '   <span class="tok-comment"># with colour</span></code></pre>
 <div class="kv-grid">
@@ -1864,7 +1864,7 @@ esac</code></pre>
 <div class="callout warn"><strong>Colour codes must be wrapped in <code>\\[</code> and <code>\\]</code>.</strong> Those markers tell readline "these bytes take no screen width". Without them bash miscounts the prompt length, so long command lines wrap in the wrong place, the cursor lands on the wrong character, and Ctrl-R history search redraws over your text. It looks like a terminal bug and is a missing bracket.</div>
 
 <h3>History: the settings that matter</h3>
-${slide('lx-08', 23, 'Lịch sử: ghi ngay mỗi lệnh, và giữ bí mật ra ngoài')}
+${slide('lx-08', 23, 'History: write each command at once, and keep secrets out')}
 <pre><code><span class="tok-comment"># In ~/.bashrc</span>
 HISTSIZE=100000                  <span class="tok-comment"># lines kept in memory</span>
 HISTFILESIZE=200000              <span class="tok-comment"># lines kept in the file</span>
@@ -1938,7 +1938,7 @@ set show-all-if-ambiguous on
 <div class="callout ok">Those last two lines are the single best terminal ergonomics change available. Type <code>doc</code>, press Up, and you cycle through only the commands that started with <code>doc</code> — instead of walking backwards through everything. It takes one file and applies to every readline program on the machine, not just bash.</div>
 
 <h3>Keeping it manageable</h3>
-${slide('lx-08', 24, 'Dotfile gọn gàng: mỗi thứ một chỗ')}
+${slide('lx-08', 24, 'Tidy dotfiles: one place for each thing')}
 <pre><code><span class="tok-comment"># Split by topic, source what exists</span>
 for f in ~/.bashrc.d/*.sh; do
   [[ -r \$f ]] &amp;&amp; . "\$f"
@@ -2394,8 +2394,8 @@ sk-live-lan-hai
 <li>I can load a <code>.env</code> correctly and name the places a secret leaks from.</li>
 <li>I can explain why <code>sudo -E</code> does not fix <code>sudo: node: command not found</code>.</li>
 </ul>
-${slide('lx-08', 27, 'Bảng tra nhanh Chương 8 (1/2): PATH & file khởi động')}
-${slide('lx-08', 28, 'Bảng tra nhanh Chương 8 (2/2): biến, bí mật, tuỳ biến')}
+${slide('lx-08', 27, 'Quick reference: Chapter 8 (1/2): PATH & startup files')}
+${slide('lx-08', 28, 'Quick reference: Chapter 8 (2/2): variables, secrets, customising')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 8 · Kiểm tra</span>

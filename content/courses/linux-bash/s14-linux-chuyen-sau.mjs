@@ -41,17 +41,17 @@ export default {
 <p>Slide 3–9 thuộc Bài 14.1 (bên trong nhân), 10–15 thuộc 14.2 (hiệu năng), 16–21 thuộc 14.3 (lưu trữ), 22–28 thuộc 14.4 (bảo mật). Bốn slide cuối là những sai lầm hay gặp, bảng tra nhanh hai trang và một buổi thực hành 45 phút. Mọi terminal trên slide là output THẬT, ghi ngày 28/09/2026 — trong một container Ubuntu 24.04 đặc quyền chạy systemd thật (dựng lên rồi xoá ngay), trên máy Fedora 44 bật SELinux, và trên Mac. Con số trên máy bạn sẽ khác; quy luật thì không.</p>
 </div>
 ${gallery('lx-14', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Mọi việc thật đều đi qua một syscall'], [4, '/proc và /sys'], [5, 'Container = tiến trình + 8 namespace'],
-  [6, 'unshare, lsns, nsenter, user namespace'], [7, 'cgroup v2: memory.max, cpu.max, pids.max'], [8, 'systemd-run, MemoryMax, OOMScoreAdjust'],
-  [9, 'Capabilities'],
-  [10, 'Phương pháp USE'], [11, 'Một lõi kịch trần: mpstat -P ALL, pidstat'], [12, 'Bão hoà: vmstat r, PSI'],
-  [13, 'perf và flame graph'], [14, 'Đĩa: iostat -x, fio'], [15, 'Mạng: iperf3, sar -n DEV, ss -s'],
-  [16, 'Năm tầng lưu trữ'], [17, 'Chia đĩa trên file loop'], [18, 'fstab: UUID và nofail'], [19, 'LVM: nới khi đang chạy'],
-  [20, 'ext4 hay XFS, swap file'], [21, 'Checksum và rsync -c'],
-  [22, 'Bảo mật nhiều lớp'], [23, 'SSH: ed25519 và sshd -T'], [24, 'nftables tự viết'], [25, 'fail2ban cho log của app'],
-  [26, 'SELinux: nhãn'], [27, 'sudoers hẹp mà vẫn thành root'], [28, 'lynis và auditd'],
-  [29, 'Sai lầm hay gặp'], [30, 'Bảng tra nhanh (1/2)'], [31, 'Bảng tra nhanh (2/2)'], [32, 'Thực hành chương 14'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['All real work goes through a syscall', 'Mọi việc thật đều đi qua một syscall']], [4, ['/proc and /sys: the kernel opens windows shaped like files', '/proc và /sys']], [5, ['A container = an ordinary process + 8 namespaces', 'Container = tiến trình + 8 namespace']],
+  [6, ['unshare creates, lsns lists, nsenter steps inside', 'unshare, lsns, nsenter, user namespace']], [7, ['cgroup v2: memory.max, cpu.max, pids.max', 'cgroup v2: memory.max, cpu.max, pids.max']], [8, ['systemd-run, MemoryMax, OOMScoreAdjust', 'systemd-run, MemoryMax, OOMScoreAdjust']],
+  [9, ['Capabilities', 'Capabilities']],
+  [10, ['The USE method', 'Phương pháp USE']], [11, ['One core at its limit: mpstat -P ALL, pidstat', 'Một lõi kịch trần: mpstat -P ALL, pidstat']], [12, ['Saturation: vmstat r, PSI', 'Bão hoà: vmstat r, PSI']],
+  [13, ['perf and flame graphs', 'perf và flame graph']], [14, ['Disk: iostat -x, fio', 'Đĩa: iostat -x, fio']], [15, ['Network: iperf3, sar -n DEV, ss -s', 'Mạng: iperf3, sar -n DEV, ss -s']],
+  [16, ['Five storage layers', 'Năm tầng lưu trữ']], [17, ['Partitioning a disk on a loop file', 'Chia đĩa trên file loop']], [18, ['fstab: UUID and nofail', 'fstab: UUID và nofail']], [19, ['LVM: growing while it runs', 'LVM: nới khi đang chạy']],
+  [20, ['ext4 or XFS, swap file', 'ext4 hay XFS, swap file']], [21, ['Checksums and rsync -c', 'Checksum và rsync -c']],
+  [22, ['Security in layers', 'Bảo mật nhiều lớp']], [23, ['SSH: ed25519 and sshd -T', 'SSH: ed25519 và sshd -T']], [24, ['Writing nftables rules by hand', 'nftables tự viết']], [25, ['fail2ban for your app\'s log', 'fail2ban cho log của app']],
+  [26, ['SELinux: labels', 'SELinux: nhãn']], [27, ['A narrow sudoers rule that still leads to root', 'sudoers hẹp mà vẫn thành root']], [28, ['lynis and auditd', 'lynis và auditd']],
+  [29, ['Common mistakes', 'Sai lầm hay gặp']], [30, ['Quick reference: Chapter 14 (1/2)', 'Bảng tra nhanh (1/2)']], [31, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']], [32, ['Chapter 14 practice', 'Thực hành chương 14']],
 ])}
 `,
     },
@@ -81,7 +81,7 @@ ${gallery('lx-14', [
 <p>The dates come from the kernel's own manual pages (<code>capabilities(7)</code>, <code>clone(2)</code>, <code>cgroups(7)</code>). Docker, Podman, Kubernetes and systemd are all <em>clients</em> of these same kernel features; none of them invented isolation.</p>
 
 <h3>System calls: the only door into the kernel</h3>
-${slide('lx-14', 3, 'Mọi việc thật đều đi qua một syscall')}
+${slide('lx-14', 3, 'All real work goes through a syscall')}
 <p>A program running in <strong>user space</strong> cannot touch the disk, the network or another process directly. To do anything real it asks the kernel through a <strong>system call</strong> (<code>read</code>, <code>write</code>, <code>openat</code>, <code>clone</code>, <code>execve</code>…). Each call is a switch from user mode to kernel mode and back — cheap, but not free. Lesson 5.1 used <code>strace</code> to <em>watch</em> <code>fork</code> and <code>exec</code>; here you use it to <em>count</em>. The cleanest demonstration writes the same megabyte two ways:</p>
 <pre><code>time dd if=/dev/zero of=/tmp/a bs=1 count=1000000 status=none     <span class="tok-comment"># 1 byte per call</span>
 time dd if=/dev/zero of=/tmp/b bs=1M count=1 status=none           <span class="tok-comment"># 1 MiB in one call</span>
@@ -107,7 +107,7 @@ real	0m0.003s   user 0m0.000s   sys 0m0.003s
 </table>
 
 <h3>/proc and /sys: the kernel as a filesystem</h3>
-${slide('lx-14', 4, '/proc và /sys: nhân mở cửa sổ dạng file')}
+${slide('lx-14', 4, '/proc and /sys: the kernel opens windows shaped like files')}
 <p>Lesson 5.1 introduced <code>/proc/PID/</code>. Two more windows matter at this depth. <code>/proc/sys/</code> holds the kernel's tunables, the same values the <code>sysctl</code> command reads and writes (a dot in the name is a slash in the path: <code>vm.swappiness</code> = <code>/proc/sys/vm/swappiness</code>). And <code>/sys</code> (sysfs) describes devices and kernel objects: every network card under <code>/sys/class/net/</code>, every block device under <code>/sys/block/</code>, and the entire cgroup tree under <code>/sys/fs/cgroup/</code>. None of these files exists on disk; the kernel generates the contents when you read them.</p>
 <pre><code class="language-bash">grep -E "^(Name|State|VmRSS|CapEff)" /proc/self/status
 sysctl vm.swappiness net.ipv4.ip_forward
@@ -131,7 +131,7 @@ sysctl --system                            <span class="tok-comment"># re-apply 
 <div class="callout warn"><strong>A privileged container shares the host's kernel settings.</strong> Most <code>net.*</code> values belong to a network namespace, so changing them inside a container only affects that container. But <code>vm.*</code>, <code>kernel.*</code> and <code>fs.*</code> are global: running <code>sysctl --system</code> inside a <code>--privileged</code> container while writing this lesson re-applied Ubuntu's defaults (<code>kernel.yama.ptrace_scope</code>, <code>vm.max_map_count</code>, <code>fs.protected_regular</code>…) to the whole Docker Desktop virtual machine. Harmless that time, and gone after Docker restarts — but it is exactly why <code>--privileged</code> is for short experiments, never for a service.</div>
 
 <h3>Namespaces: a container is a process that sees less</h3>
-${slide('lx-14', 5, 'Container = tiến trình thường + 8 namespace')}
+${slide('lx-14', 5, 'A container = an ordinary process + 8 namespaces')}
 <p>A <strong>namespace</strong> wraps one kind of global resource so that the processes inside get their own private copy. There are eight kinds today: <code>pid</code> (process numbers), <code>mnt</code> (the mount table), <code>net</code> (interfaces, ports, firewall rules), <code>uts</code> (hostname), <code>ipc</code>, <code>user</code> (user and group IDs), <code>cgroup</code> and <code>time</code>. A Docker container is simply a process started inside a fresh set of them. You can make one without Docker, with <code>unshare</code> from util-linux:</p>
 <pre><code>unshare --pid --fork --mount-proc bash -c "sleep 100 &amp; ps -e -o pid,ppid,comm"
 hostname; unshare --uts bash -c "hostname may-thu; hostname"; hostname
@@ -156,7 +156,7 @@ lo               DOWN           00:00:00:00:00:00 &lt;LOOPBACK&gt;</div>
 </table>
 
 <h3>Seeing and entering namespaces: lsns, nsenter, and the fake root</h3>
-${slide('lx-14', 6, 'unshare tạo, lsns liệt kê, nsenter bước vào')}
+${slide('lx-14', 6, 'unshare creates, lsns lists, nsenter steps inside')}
 <p>Every process's namespaces are listed as links in <code>/proc/PID/ns/</code>; two processes share a namespace when the numbers match. <code>lsns</code> reads them for you, and <code>nsenter</code> runs a command <em>inside</em> another process's namespaces:</p>
 <pre><code>unshare --uts --pid --fork --mount-proc bash -c "hostname hop-kin; exec sleep 300" &amp;
 P=$(pgrep -f "^sleep 300"); lsns -p "$P"
@@ -718,7 +718,7 @@ rc=124
 <p class="lead">Lesson 12.1 gave you a sixty-second sweep and a first look at the USE method; Lesson 12.3 read <code>vmstat</code> and <code>iostat</code> during an incident. This lesson finishes the job. You will walk the whole USE table resource by resource, learn the <code>sysstat</code> tools that answer each cell, and then go one level deeper than any of them: <code>perf</code>, which tells you not just <em>which process</em> is burning CPU but <em>which function</em>. Every number below was measured on a 10-vCPU Ubuntu 24.04 machine; no load ran longer than twelve seconds.</p>
 
 <h3>The method: every resource, three questions</h3>
-${slide('lx-14', 10, 'Phương pháp USE')}
+${slide('lx-14', 10, 'The USE method')}
 <p>Brendan Gregg published the USE method in 2012 and summarises it in one line: <em>"For every resource, check utilization, saturation, and errors."</em> He defines the terms precisely, and the definitions are what make it work:</p>
 <ul>
 <li><strong>Utilization</strong> — the average time the resource was busy doing work, usually a percentage over an interval ("one disk at 90%").</li>
@@ -748,7 +748,7 @@ Tue 2026-09-29 00:07:00 UTC    7h -                                      - sysst
 </table>
 
 <h3>CPU utilization: "90% idle" while one core is maxed out</h3>
-${slide('lx-14', 11, 'Một lõi kịch trần: mpstat -P ALL, pidstat')}
+${slide('lx-14', 11, 'One core at its limit: mpstat -P ALL, pidstat')}
 <p>The classic misreading: <code>top</code>'s header says the CPU is 90% idle, so the CPU cannot be the problem. Run a single-threaded busy loop on a 10-core machine and look properly:</p>
 <pre><code>python3 ban.py &amp;                                   <span class="tok-comment"># an 8-second single-threaded loop</span>
 mpstat -P ALL 2 1 | grep Average
@@ -762,7 +762,7 @@ Average:      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Comma
 <p>The <code>all</code> line — 10% — is exactly one core out of ten. <code>-P ALL</code> shows the truth: core 5 at 100%, nothing left to give. <code>pidstat</code> names the culprit. The conclusion changes the fix completely: this application is single-threaded, so a bigger server with more cores will not make it one bit faster; you need faster code, or several worker processes (Node's cluster mode, several Gunicorn workers). The columns worth knowing in <code>mpstat</code>: <code>%usr</code> your code, <code>%sys</code> the kernel working for it (high = many syscalls, Lesson 14.1), <code>%iowait</code> idle while waiting for disk, <code>%steal</code> time the hypervisor gave your vCPU to another customer — on a cheap VPS a steady <code>%steal</code> above a few percent means a noisy neighbour, not your code.</p>
 
 <h3>CPU saturation: count the queue, not the percentage</h3>
-${slide('lx-14', 12, 'Bão hoà: vmstat r, PSI')}
+${slide('lx-14', 12, 'Saturation: vmstat r, PSI')}
 <p>A CPU at 100% is not necessarily in trouble; work <em>waiting</em> for a CPU is. Twenty CPU-bound workers on ten cores, for twelve seconds:</p>
 <pre><code class="language-bash">stress-ng --cpu 20 --timeout 12s -q &amp;
 vmstat 1 4
@@ -781,7 +781,7 @@ full avg10=0.00 avg60=0.00 avg300=0.00 total=0
 <p>The same three files exist for the other resources: <code>/proc/pressure/memory</code> (tasks stalled reclaiming or swapping) and <code>/proc/pressure/io</code>. And every cgroup has its own <code>cpu.pressure</code>, <code>memory.pressure</code>, <code>io.pressure</code> — so you can ask "is <em>this service</em> starving?" rather than "is the machine?".</p>
 
 <h3>perf and flame graphs: which function is eating the CPU</h3>
-${slide('lx-14', 13, 'perf và flame graph')}
+${slide('lx-14', 13, 'perf and flame graphs')}
 <p>Once <code>pidstat</code> has named the process, the next question is where inside it the time goes. <code>perf</code> is the kernel's own profiler (on Ubuntu it ships in <code>linux-tools-$(uname -r)</code>). It samples each CPU's call stack many times a second; functions that appear in many samples are where the time is. Three commands cover most needs:</p>
 <pre><code>perf stat -e task-clock,context-switches,page-faults -- python3 -c "sum(range(10**7))"
 perf record -F 999 -g -- python3 -X perf app.py     <span class="tok-comment"># 999 samples/s, with call stacks</span>
@@ -813,7 +813,7 @@ Swap:           1023         427         596
 <p>459 MB "free" but 5,125 MB <code>available</code>: most of the 4.9 GB <code>buff/cache</code> is file contents the kernel will drop the moment a program needs the memory — including all 81 MB of that file. <code>pidstat -r 1</code> adds per-process memory and <code>majflt/s</code> (major page faults: pages that had to be read back from disk — a steady stream means the working set does not fit).</p>
 
 <h3>Disk: read await and aqu-sz, not just %util</h3>
-${slide('lx-14', 14, 'Đĩa: iostat -x, fio')}
+${slide('lx-14', 14, 'Disk: iostat -x, fio')}
 <p>To see a disk under load without hurting anything, <code>fio</code> generates a controlled workload in one file. Eight seconds of 4 KiB random writes, sixteen in flight at once, bypassing the page cache (<code>--direct=1</code>), while <code>iostat</code> watches:</p>
 <pre><code>fio --name=ghi-ngau-nhien --filename=/var/tmp/fio.dat --size=128M --rw=randwrite --bs=4k \\
     --direct=1 --ioengine=libaio --iodepth=16 --runtime=8 --time_based --group_reporting &amp;
@@ -827,7 +827,7 @@ Average:        0     34997      0.00 374157.21      0.00       0  fio
 <p>Read it the USE way. <strong>Utilization</strong>: <code>%util</code> 66% — but on SSD and NVMe, which serve many requests in parallel, <code>%util</code> only means "the device had at least one request in progress 66% of the time"; a device at 100% can often take much more. <strong>Saturation</strong>: <code>aqu-sz</code> 10.77 requests queued on average, and <code>w_await</code> 0.17 ms per write including queueing — fast. A slow HDD or an overloaded cloud volume shows the opposite: <code>w_await</code> of tens of milliseconds with <code>aqu-sz</code> climbing. <strong>Errors</strong>: <code>journalctl -k | grep -i "i/o error"</code>, or a filesystem remounted read-only. <code>pidstat -d</code> answers "who is writing?" when <code>iotop</code> is not installed. And fio's percentile line is what users feel: the average write took 0.35 ms, but 1% took longer than 1.975 ms and 0.1% longer than 5 ms. Delete the test file afterwards; never point <code>fio</code> at a device path (<code>/dev/sda</code>) you care about — writing to it destroys the filesystem.</p>
 
 <h3>Network: throughput, errors and queues</h3>
-${slide('lx-14', 15, 'Mạng: iperf3, sar -n DEV, ss -s')}
+${slide('lx-14', 15, 'Network: iperf3, sar -n DEV, ss -s')}
 <p><code>iperf3</code> measures the throughput between two machines: one side runs <code>iperf3 -s</code>, the other connects. Between two containers on the same host (so the number is memory speed, not a real link):</p>
 <pre><code>iperf3 -s -p 19140                        <span class="tok-comment"># machine A</span>
 iperf3 -c lx14-srv -p 19140 -t 5          <span class="tok-comment"># machine B</span>
@@ -1197,7 +1197,7 @@ TcpExtListenOverflows           0                  0.0</div>
 <p class="lead">Lesson 10.1 taught you to find what fills a disk. This lesson is about the disk itself: how a raw device becomes the directory <code>/srv/db</code>, how to add one so that it survives a reboot without being able to <em>prevent</em> the reboot, and how to grow it while the database is still writing. The obvious problem with practising this is that the commands destroy data. So every experiment here runs on a <strong>file</strong> pretending to be a disk — a loop device — inside a throwaway privileged container. Nothing on your real machine can be touched.</p>
 
 <h3>Five layers from a disk to a directory</h3>
-${slide('lx-14', 16, 'Năm tầng lưu trữ')}
+${slide('lx-14', 16, 'Five storage layers')}
 <p>Between the hardware and the path you <code>cd</code> into there are up to five layers, and most storage confusion is two of them being mixed up:</p>
 <ol>
 <li><strong>Disk and partitions</strong> — a device (<code>/dev/sda</code>, <code>/dev/nvme0n1</code>, <code>/dev/vda</code> on a VPS) divided by a partition table into <code>sda1</code>, <code>nvme0n1p1</code>…</li>
@@ -1220,7 +1220,7 @@ nvme0n1
 <p>Read it as a tree: disk <code>sda</code> has three partitions — a small FAT32 one for the UEFI bootloader, an ext4 <code>/boot</code>, and a btrfs backup volume; the NVMe disk has one btrfs partition that is mounted twice, at <code>/</code> and <code>/home</code> (two btrfs subvolumes — Fedora's default layout). <code>zram0</code> is swap in compressed RAM, not on a disk at all. The <code>UUID</code> column is what <code>/etc/fstab</code> should refer to, as you will see.</p>
 
 <h3>A disk made of a file: truncate, losetup, parted</h3>
-${slide('lx-14', 17, 'Chia đĩa trên file loop')}
+${slide('lx-14', 17, 'Partitioning a disk on a loop file')}
 <p>A <strong>loop device</strong> makes a regular file behave like a block device. Everything below ran in <code>docker run -it --privileged --name lx14-sd ubuntu:24.04</code> (packages <code>parted lvm2 xfsprogs</code>) — <code>--privileged</code> is needed to create block devices, which is why the container is deleted straight afterwards.</p>
 <pre><code class="language-bash">mkdir -p /srv/lab &amp;&amp; cd /srv/lab
 truncate -s 1G dia1.img &amp;&amp; ls -lhs dia1.img
@@ -1263,7 +1263,7 @@ Filesystem     Inodes IUsed IFree IUse% Mounted on
 </table>
 
 <h3>/etc/fstab: mount by UUID, and never let a disk stop the boot</h3>
-${slide('lx-14', 18, 'fstab: UUID và nofail')}
+${slide('lx-14', 18, 'fstab: UUID and nofail')}
 <p>A mount made by hand disappears at reboot. <code>/etc/fstab</code> lists what to mount at boot, one line per filesystem, six fields: <em>device · mount point · type · options · dump · fsck order</em>. Refer to the device by <code>UUID=</code>, and read the real lines on the Fedora machine carefully:</p>
 <div class="out">UUID=47e89fa2-98ff-48b5-a59a-c59507667285 /boot ext4 defaults 1 2
 UUID=88f2f4b2-c815-454a-89ca-a73980d20cce /mnt/backup btrfs defaults,noatime,compress=zstd:1,nofail,x-systemd.device-timeout=10 0 0</div>
@@ -1287,7 +1287,7 @@ TARGET       SOURCE       FSTYPE OPTIONS
 <p><code>findmnt --verify</code> caught both problems a reboot would have found the hard way: the mount point does not exist, and no disk has that UUID. Its warning is worth obeying too: systemd turns fstab into <code>.mount</code> units, so after editing fstab run <code>systemctl daemon-reload</code>. <code>mount -a</code> mounts everything in fstab that is not yet mounted — a good last test, because a typo fails here, not at 4am. The last two fields: <em>dump</em> is always <code>0</code> on modern systems; <em>fsck order</em> is <code>1</code> for <code>/</code>, <code>2</code> for other ext4 filesystems, <code>0</code> for XFS and btrfs (they have their own repair tools) and for anything you do not want checked.</p>
 
 <h3>LVM: grow a volume while the application is writing</h3>
-${slide('lx-14', 19, 'LVM: nới khi đang chạy')}
+${slide('lx-14', 19, 'LVM: growing while it runs')}
 <p>A partition has a fixed size and position; enlarging it usually means unmounting, and often means the partition after it must move. <strong>LVM</strong> (Logical Volume Manager) inserts a layer that removes that problem. Disks or partitions become <strong>PVs</strong> (physical volumes); PVs are pooled into a <strong>VG</strong> (volume group) cut into 4 MiB <em>extents</em>; from the pool you create <strong>LVs</strong> (logical volumes) that behave like partitions but can grow, span several disks, and be snapshotted. Many VPS images and every RHEL/Fedora Server install use it.</p>
 <pre><code>pvcreate /dev/loop0p2
 vgcreate vg_app /dev/loop0p2
@@ -1343,7 +1343,7 @@ loop1              7:1    0  512M  0 loop
 </table>
 
 <h3>ext4 or XFS — and a swap file</h3>
-${slide('lx-14', 20, 'ext4 hay XFS, swap file')}
+${slide('lx-14', 20, 'ext4 or XFS, swap file')}
 <p>Ubuntu and Debian default to <strong>ext4</strong>; RHEL, Rocky and Fedora Server default to <strong>XFS</strong>; Fedora Workstation (the <code>lsblk</code> above) uses <strong>btrfs</strong>. All three grow online. The difference that bites: <strong>XFS cannot be shrunk, ever</strong>:</p>
 <pre><code>mkfs.xfs -q /dev/vg_x/lv_x; mount /dev/vg_x/lv_x /mnt/x
 lvreduce -r -y -L 200M vg_x/lv_x</code></pre>
@@ -1365,7 +1365,7 @@ NAME             TYPE  SIZE   USED PRIO
 <p>(Measured with a 128 MB file on the practice volume and removed with <code>swapoff</code> straight after — the <code>/var/lib/swap</code> line is Docker Desktop's own swap, visible because swap is a kernel-wide setting, like the <code>sysctl</code> values of Lesson 14.1.)</p>
 
 <h3>Checksums: proving two files are the same</h3>
-${slide('lx-14', 21, 'Checksum và rsync -c')}
+${slide('lx-14', 21, 'Checksums and rsync -c')}
 <p>Lesson 10.2 used <code>sha256sum</code> to check a download. The same tool proves a backup or a copy is intact — and it fails loudly on a single changed byte:</p>
 <pre><code>head -c 300M /dev/urandom &gt; goi.tar
 sha256sum goi.tar &gt; goi.tar.sha256
@@ -1806,11 +1806,11 @@ PORT=4000</div>
 <p class="lead">Lesson 11.3 took a new VPS through its first hour: key-only SSH proven with <code>sshd -T</code>, the "first value wins" trap in <code>sshd_config.d</code>, a firewall, fail2ban at its default settings, automatic updates. Lesson 9.5 showed that <code>ufw</code> and <code>firewalld</code> are front ends to nftables. This lesson goes one level down on each layer and adds the ones a first hour skips: firewall rules you write and can read, fail2ban watching <em>your application's</em> log, mandatory access control (SELinux, AppArmor), sudo rules that look narrow and are not, an audit trail, and a scanner that grades the whole machine. The rule for every layer is the same one the <code>sshd</code> story taught: a configuration file says what you <em>meant</em>; only a command that reads the <em>effective</em> state, or a real attempt from outside, says what is true.</p>
 
 <h3>Layers, each with its own proof</h3>
-${slide('lx-14', 22, 'Bảo mật nhiều lớp')}
+${slide('lx-14', 22, 'Security in layers')}
 <p>"Defence in depth" means no single layer has to be perfect: a stolen password is useless when SSH accepts only keys; a vulnerable web app cannot read <code>/etc/shadow</code> when SELinux confines it; a user who gets a shell still cannot become root when sudo is narrow. From the outside in: the firewall, SSH, fail2ban, sudo, mandatory access control, and then the audit trail and updates that tell you when something slipped. For each one, this lesson gives you the command that <em>verifies</em> it rather than the file that <em>configures</em> it — <code>nft list ruleset</code> plus a connection from another machine, <code>sshd -T</code>, <code>fail2ban-regex</code>, <code>sudo -l</code> and an actual escalation attempt, <code>ls -Z</code>, <code>lynis</code>.</p>
 
 <h3>SSH: ed25519 keys, and sshd -T with a pretend client</h3>
-${slide('lx-14', 23, 'SSH: ed25519 và sshd -T')}
+${slide('lx-14', 23, 'SSH: ed25519 and sshd -T')}
 <p>If you still make RSA keys out of habit, compare (on the Mac, OpenSSH_10.3p1):</p>
 <pre><code>time ssh-keygen -q -t ed25519 -a 100 -C "an@laptop" -f k_ed -N ''
 time ssh-keygen -q -t rsa -b 4096 -C "an@laptop" -f k_rsa -N ''
@@ -1858,7 +1858,7 @@ forcecommand internal-sftp</div>
 </table>
 
 <h3>nftables: a ruleset you wrote and can read</h3>
-${slide('lx-14', 24, 'nftables tự viết')}
+${slide('lx-14', 24, 'Writing nftables rules by hand')}
 <p>Lesson 9.5 read the rules that <code>ufw</code> writes. On a server without ufw — RHEL-family machines, containers, a router — you write <code>/etc/nftables.conf</code> yourself, and it is short. A <strong>table</strong> holds <strong>chains</strong>; a base chain hooks into a point on the packet's path (<code>input</code> for traffic to this machine) with a default <strong>policy</strong>; <strong>rules</strong> are read top to bottom and the first verdict wins; a <strong>set</strong> is a named list the rules can test against, which you can change without reloading anything:</p>
 <pre><code class="language-bash">#!/usr/sbin/nft -f
 flush ruleset
@@ -1918,7 +1918,7 @@ cong 19141: curl exit 28
 <div class="pitfall"><strong><code>flush ruleset</code> removes everybody's rules, not just yours.</strong> Re-run on 13/11/2026 in the course's lab container: after loading a file that starts with <code>flush ruleset</code>, the lynis audit warned that the nameservers did not respond — the flush had also deleted the DNS rules Docker had installed. On a host that runs Docker (or anything else that manages its own nftables tables), that line silently breaks their networking. Restarting the Docker daemon re-creates its rules; better, keep your rules in a table of your own and flush only that table instead of the whole ruleset.</div>
 
 <h3>fail2ban for your own application's log</h3>
-${slide('lx-14', 25, 'fail2ban cho log của app')}
+${slide('lx-14', 25, 'fail2ban for your app\'s log')}
 <p>Lesson 11.3 turned on fail2ban's ready-made <code>sshd</code> jail. Its real power is that a jail is just <em>a log file + a regular expression + a ban action</em>, so it can protect your own login page. Suppose the booking API logs failures like <code>2026-09-28 16:30:02 WARN LOGIN FAIL user=admin ip=203.0.113.7</code>. A filter describes the line, with <code>&lt;HOST&gt;</code> where the IP is:</p>
 <pre><code><span class="tok-comment"># /etc/fail2ban/filter.d/app-login.conf</span>
 [Definition]
@@ -1969,7 +1969,7 @@ table inet f2b-table {
 <p>Six failures, one ban, and underneath exactly the pattern from the previous section: a table of its own, a set of banned addresses, one rule that rejects them on ports 80 and 443 only. <code>fail2ban-client set app-login unbanip 203.0.113.7</code> lifts it. Behind a reverse proxy (nginx, Cloudflare), make sure the application logs the <em>client's</em> IP, not the proxy's — otherwise the first ban blocks everyone.</p>
 
 <h3>SELinux: the label decides, not rwx</h3>
-${slide('lx-14', 26, 'SELinux: nhãn')}
+${slide('lx-14', 26, 'SELinux: labels')}
 <p>Everything so far is <em>discretionary</em> access control: the owner of a file decides its permissions, and root can do anything. <strong>Mandatory access control</strong> (MAC) adds a policy that even root's processes must obey. Fedora and RHEL use <strong>SELinux</strong> (released by the NSA in 2000); Ubuntu and Debian use <strong>AppArmor</strong>. On the Fedora machine, read-only:</p>
 <pre><code class="language-bash">getenforce
 sestatus | head -5
@@ -2014,7 +2014,7 @@ Do
 <p><strong>AppArmor</strong> (Ubuntu) takes a different approach: instead of labelling every file, it gives each confined program a <em>profile</em> listing the paths it may use, in <code>/etc/apparmor.d/</code>. Lesson 4.5 showed its denial (<code>apparmor="DENIED" … profile="/usr/sbin/mysqld"</code>) in <code>dmesg</code>. The commands: <code>sudo aa-status</code> (which profiles are loaded, in enforce or complain mode), <code>sudo aa-complain PROFILE</code> (log instead of block, while you work out what is missing), <code>sudo aa-enforce PROFILE</code>. In our Docker Desktop container <code>aa-status</code> printed only <code>apparmor not present.</code> — the virtual machine's kernel has no AppArmor — so practise it on a real Ubuntu VM or VPS.</p>
 
 <h3>Narrow sudo that is not narrow</h3>
-${slide('lx-14', 27, 'sudoers hẹp mà vẫn thành root')}
+${slide('lx-14', 27, 'A narrow sudoers rule that still leads to root')}
 <p>Lesson 4.4 wrote a narrow sudoers rule. The trap is that many ordinary programs can run other programs — and whatever they run inherits root. Two rules that look harmless, tested as the normal user <code>an</code> in a container:</p>
 <pre><code><span class="tok-comment"># /etc/sudoers.d/an — WRONG</span>
 an ALL=(root) NOPASSWD: /usr/bin/find
@@ -2042,7 +2042,7 @@ sudo: a password is required</div>
 <p><strong>Full command lines</strong> in a <code>Cmnd_Alias</code>: "restart this one service", not "systemctl anything". <code>NOEXEC:</code> stops the allowed program from starting others (it works through a preloaded library, so it covers dynamically linked programs, not statically linked ones — prefer not granting such programs at all). <strong><code>sudoedit</code></strong> lets a user edit one root-owned file with their <em>own</em> editor running as themselves, instead of granting <code>sudo vim</code>, which is a root shell with extra steps. <code>stop</code> was not in the list, so sudo asked for a password (<code>-n</code> = never prompt). Check any user's powers with <code>sudo -l -U an</code>, and syntax with <code>visudo -c</code> before logging out.</p>
 
 <h3>An audit trail, a score, and updates that apply themselves</h3>
-${slide('lx-14', 28, 'lynis và auditd')}
+${slide('lx-14', 28, 'lynis and auditd')}
 <p><strong>lynis</strong> (from CISOfy, package <code>lynis</code>) runs a few hundred checks and prints a hardening index with suggestions, each with a test ID:</p>
 <pre><code>lynis audit system --quick --no-colors</code></pre>
 <div class="out">  Hardening index : 64 [############        ]
@@ -2558,8 +2558,8 @@ ${slide('lx-14', 28, 'lynis và auditd')}
 <li>I can write an nftables ruleset and a fail2ban jail and prove both from another machine.</li>
 <li>I can read an SELinux label, fix it with <code>restorecon</code>, and spot a sudoers rule that hands out root.</li>
 </ul>
-${slide('lx-14', 30, 'Bảng tra nhanh Chương 14 (1/2)')}
-${slide('lx-14', 31, 'Bảng tra nhanh Chương 14 (2/2)')}
+${slide('lx-14', 30, 'Quick reference: Chapter 14 (1/2)')}
+${slide('lx-14', 31, 'Quick reference: Chapter 14 (2/2)')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 14 · Kiểm tra</span>

@@ -265,10 +265,10 @@ export default {
     requirements: 'Đã có tiếng Nhật cơ bản (khoảng N4-N3) và biết kana. Không bắt buộc nền IT sâu.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Làm việc tại công ty IT Nhật.', lessons: [intro] },
-    { title: 'Chương 1 — Máy tính & mạng|||Chapter 1 — Computers & networks', description: 'Thuật ngữ phần cứng/mạng.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Lập trình & dữ liệu|||Chapter 2 — Programming & data', description: 'Biến/hàm/CSDL/giải thuật.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Bảo mật & công việc|||Chapter 3 — Security & workplace', description: 'Bảo mật, hou-ren-sou.', lessons: [c3, c3q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Làm việc tại công ty IT Nhật.', lessons: [intro] },
+    { title: 'Chapter 1 — Computers & networks|||Chương 1 — Máy tính & mạng', description: 'Thuật ngữ phần cứng/mạng.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Programming & data|||Chương 2 — Lập trình & dữ liệu', description: 'Biến/hàm/CSDL/giải thuật.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Security & workplace|||Chương 3 — Bảo mật & công việc', description: 'Bảo mật, hou-ren-sou.', lessons: [c3, c3q] },
   ],
 };

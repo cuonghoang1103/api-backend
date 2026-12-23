@@ -974,7 +974,7 @@ export default {
         mcq({
           prompt: B(
             'An MP3 decoder was run two ways and the byte counts recorded:' +
-              code("cat quiet.mp3 | ffmpeg -i pipe:0 -f s16le -acodec pcm_s16le -ac 1 -ar 16000 pipe:1 | wc -c\n→ 256662\n\n(8,0 s × 16000 mẫu/s × 2 byte × 1 kênh = 256.000)") +
+              code("cat quiet.mp3 | ffmpeg -i pipe:0 -f s16le -acodec pcm_s16le -ac 1 -ar 16000 pipe:1 | wc -c\n→ 256662\n\n(8.0 s × 16000 mẫu/s × 2 byte × 1 kênh = 256,000)") +
               'Which claim about this shape is true?',
             'Một bộ giải mã MP3 được chạy theo hai hướng và số byte được ghi lại:' +
               code("cat quiet.mp3 | ffmpeg -i pipe:0 -f s16le -acodec pcm_s16le -ac 1 -ar 16000 pipe:1 | wc -c\n→ 256662\n\n(8,0 s × 16000 mẫu/s × 2 byte × 1 kênh = 256.000)") +
@@ -1477,7 +1477,7 @@ export default {
         mcq({
           prompt: B(
             'A feed shows 15-second clips as plain MP4 files. Someone proposes moving to HLS. A three-rendition ladder was built from a 10-second clip and counted:' +
-              code("MP4 progressive  →      1 object ·  3.645.995 B\nbậc thang HLS    →     19 object ·  8.488.739 B\n(5 segment × 3 bản + 3 index + 1 master)") +
+              code("MP4 progressive  →      1 object ·  3,645,995 B\nbậc thang HLS    →     19 object ·  8,488,739 B\n(5 segment × 3 bản + 3 index + 1 master)") +
               'What does HLS actually buy, and what is the object count really telling you?',
             'Một feed hiện các clip 15 giây dưới dạng file MP4 thường. Có người đề xuất chuyển sang HLS. Một bậc thang ba bản đã được dựng từ một clip 10 giây và đếm lại:' +
               code("MP4 progressive  →      1 object ·  3.645.995 B\nbậc thang HLS    →     19 object ·  8.488.739 B\n(5 segment × 3 bản + 3 index + 1 master)") +

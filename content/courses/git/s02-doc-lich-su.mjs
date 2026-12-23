@@ -113,11 +113,11 @@ export default {
 <p>Hai slide cuối là bảng tra nhanh và một buổi thực hành 30 phút cho cả chương — làm xong buổi đó là bạn đã nắm chắc Chương 2.</p>
 </div>
 ${gallery('git-02', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'git log: nén rồi lọc'], [4, 'Khoảng hai chấm trong git log'],
-  [5, 'log --graph: chữ và hình'], [6, 'git show: một commit trọn vẹn'], [7, 'commit:đường-dẫn — file ở quá khứ'],
-  [8, 'diff hai chấm vs ba chấm'], [9, 'git blame: bốn cột'], [10, 'blame -w xuyên commit prettier'], [11, 'Cái cuốc chim -S và -G'],
-  [12, '--follow qua lần đổi tên'], [13, 'bisect chia đôi'], [14, 'git bisect run'], [15, 'Cuộc điều tra năm lệnh'],
-  [16, 'Hai ngã cụt'], [17, 'Bảng tra nhanh'], [18, 'Thực hành chương 2'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['git log: squeeze to one line, then filter', 'git log: nén rồi lọc']], [4, ['Two dots: what B has that A does not', 'Khoảng hai chấm trong git log']],
+  [5, ['log --graph: the text and the picture of one history', 'log --graph: chữ và hình']], [6, ['git show: metadata, message, diff', 'git show: một commit trọn vẹn']], [7, ['commit:path reads a file from the past', 'commit:đường-dẫn — file ở quá khứ']],
+  [8, ['diff with two dots vs three dots', 'diff hai chấm vs ba chấm']], [9, ['git blame: the four columns of a line', 'git blame: bốn cột']], [10, ['blame -w sees through a prettier commit', 'blame -w xuyên commit prettier']], [11, ['The -S and -G pickaxe', 'Cái cuốc chim -S và -G']],
+  [12, ['--follow goes through a rename', '--follow qua lần đổi tên']], [13, ['bisect: each answer throws away one half', 'bisect chia đôi']], [14, ['git bisect run and exit codes', 'git bisect run']], [15, ['The investigation: five commands, one culprit', 'Cuộc điều tra năm lệnh']],
+  [16, ['Two dead ends and the narrowing path', 'Hai ngã cụt']], [17, ['Quick reference', 'Bảng tra nhanh']], [18, ['Chapter 2 practice', 'Thực hành chương 2']],
 ])}
 `,
     },
@@ -150,7 +150,7 @@ Date:   Thu Aug 21 14:20:00 2026 +0700
 7b3e9d1 refactor(api): extract pagination into a helper</div>
 
 <h3>The five filters that do the real work</h3>
-${slide('git-02', 3, 'git log: nén một dòng rồi lọc')}
+${slide('git-02', 3, 'git log: squeeze to one line, then filter')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">-- &lt;path&gt;</span><span class="lz-v">Only commits that touched this file or directory. The most useful filter by a wide margin.</span></div>
   <div class="lz-layer"><span class="lz-k">--author=</span><span class="lz-v">Substring match on the author's name or email. <code>--author="An"</code> is enough.</span></div>
@@ -169,7 +169,7 @@ git log --oneline v1.4.0..v1.5.0</code></pre>
 <div class="callout warn">Note the <code>--</code> before a path. It tells Git "everything after this is a file path, not a branch name". Without it, <code>git log auth</code> is ambiguous if a branch called <code>auth</code> also exists, and Git will refuse or guess wrong. Typing <code>--</code> is a cheap habit.</div>
 
 <h3>Ranges: the two-dot and three-dot notation</h3>
-${slide('git-02', 4, 'Hai chấm: cái gì có ở B mà A không có')}
+${slide('git-02', 4, 'Two dots: what B has that A does not')}
 <p><code>A..B</code> means "commits reachable from B but not from A" — in practice, "what is in B that is not in A". This is the single most useful shape in Git, and it appears again in <code>diff</code>, <code>rebase</code> and pull requests:</p>
 <pre><code class="language-bash">git log --oneline main..feature/login   <span class="tok-comment"># what my branch adds on top of main</span>
 git log --oneline feature/login..main   <span class="tok-comment"># what main has that I do not — do I need to merge?</span>
@@ -178,7 +178,7 @@ git log --oneline main...feature/login  <span class="tok-comment"># three dots: 
 <div class="callout ok"><code>git log origin/main..main</code> answers "what am I about to push?" — worth running before every push. Its mirror, <code>git log main..origin/main</code>, answers "what did other people add that I have not pulled?" after a <code>git fetch</code>.</div>
 
 <h3>Seeing the shape of history</h3>
-${slide('git-02', 5, 'log --graph: chữ và hình của cùng một lịch sử')}
+${slide('git-02', 5, 'log --graph: the text and the picture of one history')}
 <pre><code class="language-bash">git log --oneline --graph --all --decorate -15</code></pre>
 <div class="out">*   8c4f2a1 (HEAD -&gt; main, origin/main) Merge pull request #58 from feature/login
 |\\
@@ -391,7 +391,7 @@ git log --oneline feature/avatar..main
 <p class="lead"><code>git log</code> tells you <em>which</em> commits exist. <code>git show</code> and <code>git diff</code> tell you <em>what is in them</em>. Between them you can inspect any commit, compare any two points in history, and read a file exactly as it was on any day — all without changing your working directory.</p>
 
 <h3>git show — one commit, completely</h3>
-${slide('git-02', 6, 'git show: siêu dữ liệu, lời nhắn, diff')}
+${slide('git-02', 6, 'git show: metadata, message, diff')}
 <pre><code class="language-bash">git show 3f8a1c9</code></pre>
 <div class="out">commit 3f8a1c9d2e5b7a4c6f8e0a2b4d6c8e0f2a4b6c8d
 Author: Nguyen Van An &lt;an@example.com&gt;
@@ -417,7 +417,7 @@ git show 3f8a1c9 --stat         <span class="tok-comment"># just which files, no
 git show 3f8a1c9 -- src/auth.ts <span class="tok-comment"># only this file's part of that commit</span></code></pre>
 
 <h3>Reading a file as it was, without checking anything out</h3>
-${slide('git-02', 7, 'commit:đường-dẫn — đọc file ở quá khứ')}
+${slide('git-02', 7, 'commit:path reads a file from the past')}
 <p>This is the one people do not know exists, and it is used constantly once you do. The syntax is <code>&lt;commit&gt;:&lt;path&gt;</code>:</p>
 <pre><code class="language-bash">git show HEAD~10:src/services/auth.service.ts        <span class="tok-comment"># the whole file, ten commits ago</span>
 git show v1.4.0:package.json                         <span class="tok-comment"># dependencies at that release</span>
@@ -433,7 +433,7 @@ git diff main...feature/login     <span class="tok-comment"># what the branch ad
 git diff HEAD~1 HEAD -- src/      <span class="tok-comment"># restrict to a directory</span></code></pre>
 
 <h3>Two dots vs three dots in diff — the distinction that matters for reviews</h3>
-${slide('git-02', 8, 'diff hai chấm vs ba chấm')}
+${slide('git-02', 8, 'diff with two dots vs three dots')}
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">A..B</div><div class="lz-t">Endpoint to endpoint</div><div class="lz-d">The literal difference between the two current states, including anything A gained after the fork.</div></div>
   <div class="lz-step"><div class="lz-k">A...B</div><div class="lz-t">From the fork point</div><div class="lz-d">Compares B against the common ancestor: "what did THIS branch change", ignoring what A did meanwhile.</div></div>
@@ -632,7 +632,7 @@ git diff --stat main...feature/avatar
 <p class="lead">You are reading code and hit a line that makes no sense: a magic number, a <code>setTimeout(0)</code>, a check that looks impossible to trigger. Deleting it is tempting and occasionally catastrophic. Two commands answer the question properly — <code>git blame</code> for a line that is still there, and the <em>pickaxe</em> for one that is not.</p>
 
 <h3>git blame — who wrote each line, and when</h3>
-${slide('git-02', 9, 'git blame: bốn cột của một dòng')}
+${slide('git-02', 9, 'git blame: the four columns of a line')}
 <pre><code class="language-bash">git blame src/services/auth.service.ts</code></pre>
 <div class="out">7b3e9d1a (Tran Thi Binh  2026-06-14 09:12:03 +0700  46) export async function refreshToken(token: string) {
 3f8a1c9d (Nguyen Van An   2026-08-21 14:20:00 +0700  47)   // ignoreExpiration: we re-check exp below on purpose
@@ -648,7 +648,7 @@ git blame -L :refreshToken src/services/auth.service.ts  <span class="tok-commen
 git blame HEAD~20 -- src/services/auth.service.ts    <span class="tok-comment"># blame as of 20 commits ago</span></code></pre>
 
 <h3>Getting past the reformatting commit</h3>
-${slide('git-02', 10, 'blame -w nhìn xuyên commit prettier')}
+${slide('git-02', 10, 'blame -w sees through a prettier commit')}
 <p>The usual disappointment: blame says every line was last touched by <code>chore: run prettier on everything</code>. That commit explains nothing. Three flags see through it:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">-w</span><span class="v">Ignore whitespace-only changes. Kills most reindent commits on its own.</span></div>
@@ -659,7 +659,7 @@ ${slide('git-02', 10, 'blame -w nhìn xuyên commit prettier')}
 <div class="callout ok">A repository can also record "ignore these commits when blaming" permanently: put the hashes of pure-formatting commits in a <code>.git-blame-ignore-revs</code> file, then <code>git config blame.ignoreRevsFile .git-blame-ignore-revs</code>. GitHub's blame view honours the same file. This is the professional answer to "the big prettier commit ruined blame".</div>
 
 <h3>The pickaxe: finding code that is no longer there</h3>
-${slide('git-02', 11, 'Cái cuốc chim -S và -G')}
+${slide('git-02', 11, 'The -S and -G pickaxe')}
 <p>Blame only works on lines that still exist. When a function was <em>deleted</em>, or a config value used to be something else, blame has nothing to show you. The pickaxe searches the content of every change in history:</p>
 <pre><code class="language-bash"><span class="tok-comment"># Commits where the NUMBER OF OCCURRENCES of "legacyAuth" changed</span>
 <span class="tok-comment"># — i.e. where it was introduced or removed:</span>
@@ -679,7 +679,7 @@ git log -S<span class="tok-string">"password"</span> --all --oneline       <span
 <div class="callout warn">That last one is worth running on any repository you inherit. <code>git log -G"password|api_key" --all</code> finds credentials that were committed and later deleted (use one regex with <code>|</code>: if you write <code>-S"password" -S"api_key"</code>, Git silently keeps only the <em>last</em> <code>-S</code> and searches for <code>api_key</code> alone) — deleted from the working tree, still in every clone. Chapter 8.3 covers removing them properly; finding them is step one.</div>
 
 <h3>Following a file through renames</h3>
-${slide('git-02', 12, '--follow đi xuyên lần đổi tên')}
+${slide('git-02', 12, '--follow goes through a rename')}
 <pre><code class="language-bash">git log --oneline -- src/services/auth.service.ts</code></pre>
 <div class="out">3f8a1c9 fix: reject expired refresh tokens
 9e2d4b7 feat(auth): add refresh token rotation</div>
@@ -853,7 +853,7 @@ return { MAX_RETRIES: 3, TIMEOUT_MS: 5000 };
 <p class="lead">A bug appeared somewhere in the last thousand commits. Reading them is out of the question. <code>git bisect</code> does a binary search: it checks out the midpoint, you say whether the bug is there, and it halves the range. A thousand commits collapse to about <strong>ten questions</strong>, because log₂(1000) ≈ 10.</p>
 
 <h3>The doubling table — why this feels like magic</h3>
-${slide('git-02', 13, 'bisect: mỗi câu trả lời vứt đi một nửa')}
+${slide('git-02', 13, 'bisect: each answer throws away one half')}
 <div class="kv-grid">
   <div class="kv"><span class="k">100 commits</span><span class="v">7 steps</span></div>
   <div class="kv"><span class="k">1,000 commits</span><span class="v">10 steps</span></div>
@@ -887,7 +887,7 @@ Date:   Thu Aug 21 14:20:00 2026 +0700
 <div class="callout warn">Forgetting <code>git bisect reset</code> leaves you on a detached HEAD in the middle of history. Everything looks wrong, your editor shows old code, and the next <code>git commit</code> lands somewhere nobody will find. If a session ever goes sideways, <code>git bisect reset</code> is always safe.</div>
 
 <h3>Automating it: git bisect run</h3>
-${slide('git-02', 14, 'git bisect run và mã thoát')}
+${slide('git-02', 14, 'git bisect run and exit codes')}
 <p>If you can express "is the bug present?" as a command that exits 0 for good and non-zero for bad, Git does the whole search unattended:</p>
 <pre><code class="language-bash">git bisect start HEAD v1.4.0            <span class="tok-comment"># bad first, then good — same as the two commands</span>
 git bisect run npm test -- auth.test.ts</code></pre>
@@ -1143,7 +1143,7 @@ c4a8f2e1 (Nguyen Van An  2026-07-02 16:41:55 +0700 48)   const payload = jwt.ver
 <div class="callout ok">This is the moment the commit message earns its keep. The flag was <strong>deliberate</strong> — it exists so an expired token can be exchanged for a fresh one. The bug is not that the flag is there; it is that the promised "re-check" never checks <code>exp</code>. Without this message we would have deleted the flag and broken refresh for everyone.</div>
 
 <h3>Step 3 — A dead end worth showing (git log on the file)</h3>
-${slide('git-02', 16, 'Hai ngã cụt và đường thu hẹp')}
+${slide('git-02', 16, 'Two dead ends and the narrowing path')}
 <p>The instinct now is to read everything that touched the file:</p>
 <pre><code class="language-bash">git log --oneline -- src/services/auth.service.ts | wc -l</code></pre>
 <div class="out">147</div>
@@ -1189,7 +1189,7 @@ Found with: git log -S JWT_EXPIRES_IN, then bisect from v1.3.0."</span></code></
 <div class="callout ok">The message names the commit that introduced the behaviour, explains why that commit was reasonable, and records how the bug was found. In eighteen months someone will run <code>git blame</code> on this line — and get a complete story instead of a hash.</div>
 
 <h3>The decision table</h3>
-${slide('git-02', 15, 'Cuộc điều tra: năm lệnh, một thủ phạm')}
+${slide('git-02', 15, 'The investigation: five commands, one culprit')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">Where is this code?</span><span class="lz-v"><code>git grep -n "pattern" -- '*.ts'</code></span></div>
   <div class="lz-layer"><span class="lz-k">Why does this line exist?</span><span class="lz-v"><code>git blame -w -C -L a,b -- file</code> → <code>git show &lt;hash&gt;</code></span></div>
@@ -1420,7 +1420,7 @@ ${MOC_3[4]}
 <li>I can run <code>git bisect run</code> with a script and know what exit codes 0, 1 and 125 mean.</li>
 </ul>
 <p><strong>Questions 11–20</strong> are in English, in the style of an FPT final exam (FE): short, precise, one best answer.</p>
-${slide('git-02', 17, 'Bảng tra nhanh Chương 2')}
+${slide('git-02', 17, 'Quick reference: Chapter 2')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Kiểm tra</span>

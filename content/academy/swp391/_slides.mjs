@@ -16,6 +16,7 @@
  * The folder is depth 2 under content/academy, so the deploy seed loop
  * (content/academy/*.mjs) never mistakes these modules for course specs.
  */
+import { altCuaChuThich, dongChuThich } from '../../courses/_chung/chu-thich-slide.mjs';
 export const CDN_ROOT = 'https://media.cuongthai.com/images/academy/SWP391';
 
 export const DECKS = {
@@ -52,7 +53,7 @@ export function registerDeck(key, meta) {
 }
 
 const pad = (n) => String(n).padStart(3, '0');
-const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&(?!(?:[a-z][a-z0-9]*|#x?[0-9a-f]+);)/gi, '&amp;').replace(/"/g, '&quot;');
 
 /** Public URL of one rendered page. */
 export const img = (deck, n) => `${CDN_ROOT}/${DECKS[deck]?.ver || 'v1'}/${deck}/${pad(n)}.webp`;
@@ -66,8 +67,8 @@ export function slide(deck, n, title, en, vi) {
   if (!d) throw new Error(`unknown deck ${deck}`);
   if (n < 1 || n > d.total) throw new Error(`${deck} has ${d.total} pages, got ${n}`);
   if (d.skip?.includes(n)) throw new Error(`${deck} page ${n} shows personal data and was not published — do not use it`);
-  return `<div class="anh-slide"><img src="${img(deck, n)}" alt="${attr(`${d.code} page ${n}: ${title}`)}" loading="lazy" width="${d.w}" height="${d.h}" />` +
-    `<p class="chu-thich">📑 <strong>${d.code}</strong> · slide ${n}/${d.total} — ${title}</p></div>\n` +
+  return `<div class="anh-slide"><img src="${img(deck, n)}" alt="${attr(`${d.code} page ${n}: ${altCuaChuThich(title, `${deck} ${n}`)}`)}" loading="lazy" width="${d.w}" height="${d.h}" />` +
+    `${dongChuThich(`📑 <strong>${d.code}</strong> · slide ${n}/${d.total} — `, title, `${deck} ${n}`)}</div>\n` +
     `<div class="ml-en giang">${en}</div>\n<div class="ml-vi giang">${vi}</div>`;
 }
 

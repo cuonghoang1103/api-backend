@@ -49,17 +49,17 @@ export default {
 <p>Slide 3–10 thuộc Bài 13.1 (đường ống, compose.yaml từng dòng, tag theo commit, bí mật ngoài ảnh, chính sách restart, trần log và RAM, bẫy inode của bind-mount, <code>down -v</code>), 11–16 thuộc 13.2 (dựng ở máy khác, glibc chép sang musl, vòng restart, chốt kiểm ảnh trước khi đẩy, arm64 sang amd64, dọn ảnh mà vẫn giữ đường lùi), 17–22 thuộc 13.3 (workflow hai trang, khoá CI một-lệnh, known_hosts ghim, <code>concurrency</code> làm gì và không làm gì, vì sao dự án bỏ push-to-deploy) và 23–27 thuộc 13.4 (request rơi khi <code>up -d</code>, <code>--wait</code> và <code>start_interval</code>, xanh/lam sau nginx, bản hỏng không bao giờ nhận request, nginx giữ IP cũ). Bốn slide cuối là những sai lầm hay gặp, bảng tra nhanh hai trang và một buổi thực hành 45 phút. Mọi terminal là output THẬT ghi ngày 29/09/2026 trong phòng thí nghiệm (Docker Desktop trên Mac M1); không workflow nào được chạy trên GitHub thật.</p>
 </div>
 ${gallery('dv-13', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Một đường ống: build một lần, VPS chỉ tráo'],
-  [4, 'compose.yaml của một VPS, từng dòng'], [5, ':latest trỏ bản mới, VPS vẫn chạy bản cũ'], [6, 'Bí mật nằm ngoài ảnh'],
-  [7, 'Sau reboot: ai tự dậy, ai nằm im'], [8, 'Log và RAM phải có trần'], [9, 'Sửa nginx.conf bằng mv: container không thấy'],
-  [10, 'down giữ dữ liệu; down -v xoá sạch'], [11, 'Build ở máy mạnh, VPS chỉ kéo về'], [12, 'Build xanh, ảnh chết: glibc chép sang musl'],
-  [13, 'Restarting (1): cái vòng không ai thấy'], [14, 'Chốt kiểm ảnh: chạy engine trước khi đẩy'], [15, 'Mac arm64 tới VPS amd64'],
-  [16, 'Dọn ảnh cũ mà vẫn còn đường lùi'], [17, 'Workflow (1/2): build, chốt kiểm, push'], [18, 'Workflow (2/2): một khoá, một lệnh'],
-  [19, 'Khoá CI chỉ chạy được một lệnh'], [20, 'known_hosts ghim'], [21, 'concurrency chỉ xếp hàng trong một nhóm'],
-  [22, 'Vì sao dự án bỏ push-to-deploy'], [23, 'docker compose up -d rơi 83–134 request'], [24, '--wait sửa script, không sửa request'],
-  [25, 'Xanh/lam sau nginx: 940/940'], [26, 'Bản hỏng không bao giờ nhận request'], [27, 'nginx nhớ IP cũ tới khi reload'],
-  [28, 'Sai lầm hay gặp'], [29, 'Bảng tra nhanh (1/2)'], [30, 'Bảng tra nhanh (2/2)'],
-  [31, 'Thực hành chương 13'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['One pipeline: build once, the VPS only swaps', 'Một đường ống: build một lần, VPS chỉ tráo']],
+  [4, ['The compose.yaml of a VPS, line by line', 'compose.yaml của một VPS, từng dòng']], [5, [':latest points to the new version, the VPS still runs the old one', ':latest trỏ bản mới, VPS vẫn chạy bản cũ']], [6, ['Secrets live OUTSIDE the image, not in the Dockerfile', 'Bí mật nằm ngoài ảnh']],
+  [7, ['After a reboot: who gets up, who stays down', 'Sau reboot: ai tự dậy, ai nằm im']], [8, ['Logs and RAM need a limit', 'Log và RAM phải có trần']], [9, ['Editing nginx.conf with mv: the container does not see it', 'Sửa nginx.conf bằng mv: container không thấy']],
+  [10, ['down keeps the data; down -v wipes it', 'down giữ dữ liệu; down -v xoá sạch']], [11, ['Build on the strong machine, the VPS only pulls', 'Build ở máy mạnh, VPS chỉ kéo về']], [12, ['Build green, image dead: glibc copied onto musl', 'Build xanh, ảnh chết: glibc chép sang musl']],
+  [13, ['Restarting (1): the loop nobody notices', 'Restarting (1): cái vòng không ai thấy']], [14, ['An image check: run the engine before you push', 'Chốt kiểm ảnh: chạy engine trước khi đẩy']], [15, ['Mac arm64 → VPS amd64: the build is green and still wrong', 'Mac arm64 tới VPS amd64']],
+  [16, ['Cleaning old images while keeping a way back', 'Dọn ảnh cũ mà vẫn còn đường lùi']], [17, ['Workflow (1/2): build, check, then push', 'Workflow (1/2): build, chốt kiểm, push']], [18, ['Workflow (2/2): one key, one command, one machine', 'Workflow (2/2): một khoá, một lệnh']],
+  [19, ['A CI key that can run only ONE command', 'Khoá CI chỉ chạy được một lệnh']], [20, ['A pinned known_hosts: do not talk to strange machines', 'known_hosts ghim']], [21, ['concurrency only queues within ONE group', 'concurrency chỉ xếp hàng trong một nhóm']],
+  [22, ['Why the project dropped push-to-deploy', 'Vì sao dự án bỏ push-to-deploy']], [23, ['docker compose up -d drops 83–134 requests', 'docker compose up -d rơi 83–134 request']], [24, ['--wait fixes the script, not the requests', '--wait sửa script, không sửa request']],
+  [25, ['Xanh/lam sau nginx: 940/940 request 200', 'Xanh/lam sau nginx: 940/940']], [26, ['A broken version never receives a request', 'Bản hỏng không bao giờ nhận request']], [27, ['nginx remembers the old IP until it is reloaded', 'nginx nhớ IP cũ tới khi reload']],
+  [28, ['Common mistakes', 'Sai lầm hay gặp']], [29, ['Quick reference: Chapter 13', 'Bảng tra nhanh (1/2)']], [30, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']],
+  [31, ['Chapter 13 practice', 'Thực hành chương 13']],
 ])}
 
 `,
@@ -79,7 +79,7 @@ ${gallery('dv-13', [
 <p class="lead">Twelve chapters put CODE on the machine with rsync, git and ssh, then swapped a process. This course's own repository no longer works that way: it builds IMAGES at home, pushes them to a registry, and the VPS only pulls and swaps containers. This lesson builds that VPS — one <code>compose.yaml</code> — and measures what each line protects you from: a tag that never moves, a secret baked into an image, a 3 a.m. reboot, a 215 MB log in four seconds, a config file the container cannot see, and a flag that deletes the database.</p>
 
 <h3>From rsync to images: why this chapter exists</h3>
-${slide('dv-13', 3, 'Một đường ống: build một lần, VPS chỉ tráo')}
+${slide('dv-13', 3, 'One pipeline: build once, the VPS only swaps')}
 <p>The four steps of Section 0 are unchanged — build the artifact, transport it, swap, verify — only renamed. The artifact is now a <strong>container image</strong>; transport is <code>docker push</code>/<code>docker pull</code> through a <strong>registry</strong>; the swap is <code>docker compose up -d</code>; verification is still an HTTP request to a real route. Chapter 2 (Lesson 2.3) measured the transport: shared layers do not travel again, and the second push was 27 KB. Chapter 6 (Lesson 6.1) measured rolling back to an old image. Chapter 8 measured the cost of building on the VPS itself: parallel <code>next build</code> killed by the OOM killer with exit code 137, and a 7.6 GB build cache on the very disk holding Postgres. This chapter joins those pieces into ONE pipeline you run daily, and measures the places where it breaks without anyone noticing.</p>
 <p>A little history so you know what you are using. Docker appeared in 2013 (Section 0). <strong>Compose v1</strong> shipped in 2014, written in Python and invoked as <code>docker-compose</code> with a hyphen. <strong>Compose v2</strong> was announced in 2020, rewritten in Go and invoked as <code>docker compose</code> — a plugin of the <code>docker</code> command itself. File formats 2.x and 3.x were merged into the <strong>Compose Specification</strong>, so the <code>version: "3.8"</code> line at the top is now optional and you can drop it. In 08/2019 GitHub Actions gained CI/CD, and on 01/09/2020 GitHub opened <strong>GHCR</strong> (GitHub Container Registry) — the two pieces this repository uses in 13.2 and 13.3. The lab VPS here runs Docker Engine 29.1.3 and Compose 2.40.3 (Ubuntu 24.04's <code>docker.io</code> + <code>docker-compose-v2</code> packages, as of 09/2026).</p>
 <div class="callout">
@@ -87,7 +87,7 @@ ${slide('dv-13', 3, 'Một đường ống: build một lần, VPS chỉ tráo')
 </div>
 
 <h3>A VPS's compose.yaml, line by line</h3>
-${slide('dv-13', 4, 'compose.yaml của một VPS, từng dòng')}
+${slide('dv-13', 4, 'The compose.yaml of a VPS, line by line')}
 <p>This is the file running on the lab VPS for the whole chapter. Three services: <code>api</code> (Node, needs ~1.5 s to connect to the database and open its port), <code>db</code> (PostgreSQL 16) and <code>web</code> (nginx in front). Read it like a shipping manifest: every line is a promise about how this machine behaves when something goes wrong.</p>
 <pre><code class="language-yaml">name: dat-lich
 services:
@@ -187,7 +187,7 @@ dat-lich-web-1   nginx:1.27-alpine                web       Up Less than a secon
 <p>Nine seconds from nothing to three running services, and the order in the output is <code>depends_on</code> at work: <code>db</code> Healthy before <code>api</code> Started; <code>api</code> Healthy before <code>web</code> Started.</p>
 
 <h3>Pin the tag to a commit, never :latest</h3>
-${slide('dv-13', 5, ':latest trỏ bản mới, VPS vẫn chạy bản cũ')}
+${slide('dv-13', 5, ':latest points to the new version, the VPS still runs the old one')}
 <p>The <code>image:</code> line contains a variable, and the variable is mandatory. Compose's <code>\${TAG:?message}</code> is the same as bash's: empty or unset means stop with that message. Measured:</p>
 <div class="out">$ mv .env .env.bak &amp;&amp; docker compose up -d
 error while interpolating services.api.image: required variable TAG is missing a value: chua dat TAG - ghi vao .env
@@ -220,7 +220,7 @@ $ smoke-test
 </div>
 
 <h3>Secrets live outside the image: env_file, .env and ARG</h3>
-${slide('dv-13', 6, 'Bí mật nằm NGOÀI ảnh, không trong Dockerfile')}
+${slide('dv-13', 6, 'Secrets live OUTSIDE the image, not in the Dockerfile')}
 <p>Beginners write the password into the Dockerfile "for convenience". Here is the price, measured on a four-line image:</p>
 <pre><code class="language-dockerfile">FROM alpine:3.20
 ARG DB_PASS
@@ -252,7 +252,7 @@ $ docker inspect -f "{{.Config.Env}}" dv13-ro
 </div>
 
 <h3>restart: who comes back after a reboot</h3>
-${slide('dv-13', 7, 'Sau reboot: ai tự dậy, ai nằm im')}
+${slide('dv-13', 7, 'After a reboot: who gets up, who stays down')}
 <p>The VPS provider does hardware maintenance at 3 a.m. and the machine reboots. Which containers come back? Measured with five containers and a dockerd restart (for containers, that is what a reboot does):</p>
 <div class="out"># 5 container alpine: restart no / unless-stopped / always, cong hai cai da "docker stop" bang tay
 # roi khoi dong lai dockerd (nhu VPS vua reboot)
@@ -278,7 +278,7 @@ web Up 5 seconds</div>
 <p>Note the last lines: after dockerd restarted, all three services came up <strong>at the same time</strong> (Up 5 seconds each). The <code>depends_on</code> order applies only when <em>you</em> run <code>docker compose up</code>; dockerd restarting containers does not read compose.yaml. So the app must still retry its database connection a few times at start instead of dying on the first attempt.</p>
 
 <h3>Logs and RAM need a ceiling</h3>
-${slide('dv-13', 8, 'Log và RAM phải có trần')}
+${slide('dv-13', 8, 'Logs and RAM need a limit')}
 <div class="out"># "yes" in log dung 4 giay; on-co chay voi --log-opt max-size=1m --log-opt max-file=3
 == on-khong
 215M 6f35abdfc1d50db06b17e63c9b4e052033376a05b5f5dcde186379d78e1c6360-json.log
@@ -298,7 +298,7 @@ dat-lich-db-1    31.11MiB / 512MiB</div>
 </div>
 
 <h3>Bind-mounted config lives OUTSIDE the image — and the inode trap</h3>
-${slide('dv-13', 9, 'Sửa nginx.conf bằng mv: container không thấy')}
+${slide('dv-13', 9, 'Editing nginx.conf with mv: the container does not see it')}
 <p><code>nginx.conf</code> is in no image: it is <strong>bind-mounted</strong> (a host file mounted into the container). That has two consequences, and each cost the project an evening. First: pushing a new image <strong>does not touch it</strong>. In 08/2026 it turned out <code>deploy-nha.sh</code> had never deployed a single nginx change — everything "deployed successfully" while the new config sat on the build machine — because the script only pushed images, and bind-mounted files need their own sync. The second consequence is subtler, and here is the measurement:</p>
 <div class="out">$ (so van tay: tren may chu va trong container)
   may chu : 594c96609a32  inode 169253
@@ -339,7 +339,7 @@ c13ebee9d1d0</div>
 <p>With a directory, the container sees names inside it, so <code>mv</code> shows up immediately. <code>docker compose restart web</code> also fixes it (it re-mounts by path) — but restarting nginx drops requests, which Lesson 13.4 is trying to avoid.</p>
 
 <h3>Named volumes, and the -v flag</h3>
-${slide('dv-13', 10, 'down giữ dữ liệu; down -v xoá sạch')}
+${slide('dv-13', 10, 'down keeps the data; down -v wipes it')}
 <div class="out">$ docker compose exec db psql -U app -Atc "select count(*) from lich"
 1
 $ docker compose down
@@ -830,7 +830,7 @@ Cả <code>.env</code>, <code>env_file</code> và <code>docker run --env-file</c
 <p class="lead">Building images on a 6 GB VPS is shooting yourself in the foot: Chapter 8 measured the OOM kill (137) and the 7.6 GB cache that filled Postgres's disk. The obvious fix — build on a strong machine, push through a registry, let the VPS only pull — opens a new failure: the image is built in one place and RUN in another. On 18/08/2026 that failure made the project's API return 502 for seven minutes. This lesson reproduces it with real Prisma, writes the check that stops it BEFORE the push, measures the similar trap when an arm64 Mac builds for an amd64 VPS, and prunes old images without cutting the rollback path.</p>
 
 <h3>Why not build on the VPS</h3>
-${slide('dv-13', 11, 'Build ở máy mạnh, VPS chỉ kéo về')}
+${slide('dv-13', 11, 'Build on the strong machine, the VPS only pulls')}
 <p>One project, two build locations — figures from this repository's own records (Chapter 2.4 and Chapter 8 tell them in full):</p>
 <table>
 <tr><th></th><th>build ON the VPS (<code>deploy.sh</code>)</th><th>build at HOME (<code>deploy-nha.sh</code>)</th></tr>
@@ -866,7 +866,7 @@ echo "$CR_PAT_DOC" | docker login ghcr.io -u TEN_GITHUB --password-stdin</code><
 </div>
 
 <h3>Green build, dead image: reproducing the 18/08 incident</h3>
-${slide('dv-13', 12, 'Build xanh, ảnh chết: glibc chép sang musl')}
+${slide('dv-13', 12, 'Build green, image dead: glibc copied onto musl')}
 <p>The real story again. The repository had two Dockerfiles: <code>Dockerfile.backend</code> (base <code>node:22-slim</code> — Debian, whose C library is <strong>glibc</strong>) used by compose, and an old bare <code>Dockerfile</code> ending in <code>node:22-alpine</code> — Alpine, whose C library is <strong>musl</strong>. The home build script typed <code>docker build .</code>, which takes the default file. The image ended in Alpine but carried a Prisma engine compiled for glibc. Green build, green push, green swap — then the backend restarted forever and the API returned 502 for seven minutes.</p>
 <p><strong>glibc and musl</strong> are two implementations of the standard C library — the layer almost every compiled program depends on. A binary compiled for one usually cannot load on the other. Plain JavaScript does not care; but Prisma's engine is a native library (<code>.so.node</code>), and Prisma downloads the variant matching the base where <code>prisma generate</code> runs. Build on one base, copy <code>node_modules</code> onto the other, and you copy the wrong engine. The exact failure, rebuilt with Prisma 5.22.0 like the repository:</p>
 <pre><code class="language-dockerfile"># SAI: dung o glibc, chay o musl
@@ -902,7 +902,7 @@ PrismaClientInitializationError: Unable to require(&#96;/app/node_modules/.prism
 <p>The fix is <code>apk add openssl</code> in BOTH the build and the run stage (as in the file above). It shows that images that "look alike" are not enough: one missing system library and the engine does not load.</p>
 
 <h3>Restarting (1): the loop no step can see</h3>
-${slide('dv-13', 13, 'Restarting (1): cái vòng không ai nhìn thấy')}
+${slide('dv-13', 13, 'Restarting (1): the loop nobody notices')}
 <p>Put the wrong image on the lab VPS, with exactly the restart policy Lesson 13.1 recommends:</p>
 <div class="out">$ docker run -d --name api-sai --restart unless-stopped -e DATABASE_URL=… dv13-reg:5000/dat-lich-api:sai
 $ sleep 25
@@ -926,7 +926,7 @@ PrismaClientInitializationError: Prisma Client could not locate the Query Engine
 </div>
 
 <h3>The image check: run the engine before you push</h3>
-${slide('dv-13', 14, 'Chốt kiểm ảnh: chạy engine trước khi đẩy')}
+${slide('dv-13', 14, 'An image check: run the engine before you push')}
 <p>The check has two tiers. Tier one is cheap and mirrors the real check in <code>deploy-nha.sh</code>: read the image's libc (<code>/lib/ld-musl-*</code> present means musl) and the engine name in <code>node_modules/.prisma/client/</code>, and compare. Tier two decides: <strong>actually load</strong> the engine with <code>$connect()</code> to a database that does not exist, and accept only the error "Can't reach database server".</p>
 <pre><code class="language-bash">#!/bin/bash
 # chot-kiem-anh.sh ANH — tu choi day mot anh khong chay noi (chay TRUOC docker push)
@@ -976,7 +976,7 @@ ldd ma thoat 127
 </div>
 
 <h3>An arm64 Mac building for an amd64 VPS</h3>
-${slide('dv-13', 15, 'Mac arm64 → VPS amd64: build xanh vẫn sai')}
+${slide('dv-13', 15, 'Mac arm64 → VPS amd64: the build is green and still wrong')}
 <p>Chapter 2.4 measured it: on this Mac M1, Docker Desktop has no amd64 emulation enabled, so a <code>--platform linux/amd64</code> build fails at the first <code>RUN</code>. Measured again today, unchanged (the lesson does NOT change Docker Desktop settings to enable emulation):</p>
 <div class="out">$ uname -m
 arm64
@@ -1019,7 +1019,7 @@ client/libquery_engine-linux-musl-openssl-3.0.x.so.node</div>
 </table>
 
 <h3>Pruning old images while keeping a rollback path</h3>
-${slide('dv-13', 16, 'Dọn ảnh cũ mà vẫn còn đường lùi')}
+${slide('dv-13', 16, 'Cleaning old images while keeping a way back')}
 <p>Every deploy leaves an image on the VPS disk. Never prune and the disk fills (Chapter 8.4); prune with <code>docker image prune -a</code> and every image without a running container is gone — including the rollback path Chapter 6.1 relies on. My first prune script kept the 3 newest images by CREATION DATE:</p>
 <div class="out"># ban DAU: giu 3 anh MOI NHAT theo ngay tao
 $ ~/bin/don-anh.sh 3
@@ -1449,8 +1449,8 @@ $ command -v act || echo "khong co act"
 khong co act</div>
 
 <h3>The complete workflow, block by block</h3>
-${slide('dv-13', 17, 'Workflow (1/2): build, chốt kiểm rồi mới push')}
-${slide('dv-13', 18, 'Workflow (2/2): một khoá, một lệnh, một máy')}
+${slide('dv-13', 17, 'Workflow (1/2): build, check, then push')}
+${slide('dv-13', 18, 'Workflow (2/2): one key, one command, one machine')}
 <pre><code class="language-yaml">name: deploy
 on:
   workflow_dispatch:            # bam tay — KHONG deploy khi push
@@ -1551,7 +1551,7 @@ ssh-keyscan -t ed25519 -p 22 IP_VPS    # doc van tay, DOI CHIEU voi /etc/ssh/*.p
 # dong do -&gt; secret VPS_KNOWN_HOSTS</code></pre>
 
 <h3>A CI key that can run ONE command</h3>
-${slide('dv-13', 19, 'Khoá CI chỉ chạy được MỘT lệnh')}
+${slide('dv-13', 19, 'A CI key that can run only ONE command')}
 <p>If the CI key's line in <code>authorized_keys</code> is as bare as your own, then anyone who reads the <code>VPS_CI_KEY</code> secret — a compromised action, a teammate who can edit workflows, a log that printed too much — has a shell on production. <code>sshd</code> lets you attach options to EACH key:</p>
 <pre><code class="language-bash"># /home/deploy/.ssh/authorized_keys tren VPS — dong thu hai la khoa cua CI
 ssh-ed25519 AAAA… dv13-hoc
@@ -1609,7 +1609,7 @@ channel 2: open failed: administratively prohibited: open failed</div>
 </div>
 
 <h3>A pinned known_hosts</h3>
-${slide('dv-13', 20, 'known_hosts ghim: máy lạ thì không nói chuyện')}
+${slide('dv-13', 20, 'A pinned known_hosts: do not talk to strange machines')}
 <p>A GitHub runner is brand new every run, so it has never "met" your VPS. There are three ways to make it accept the VPS's host key, and only one is right:</p>
 <div class="out">$ ssh-keyscan -p 19132 -t ed25519 127.0.0.1
 # 127.0.0.1:19132 SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.19
@@ -1631,7 +1631,7 @@ ma thoat 255</div>
 <p>Rebuild the VPS and its host key changes, and CI deploys stop with that red warning. That is the intent: updating the secret is a deliberate act, not something silently absorbed.</p>
 
 <h3>concurrency: queuing within ONE group, nothing more</h3>
-${slide('dv-13', 21, 'concurrency chỉ xếp hàng trong MỘT nhóm')}
+${slide('dv-13', 21, 'concurrency only queues within ONE group')}
 <p>GitHub's documentation (09/2026) states the semantics: within a concurrency group there is at most ONE running and ONE pending run; when a new one arrives, the PENDING one is cancelled and the new one takes its place. <code>cancel-in-progress: true</code> also cancels the running one. <code>queue: max</code> keeps up to 100 pending runs instead of cancelling (and cannot be combined with <code>cancel-in-progress: true</code>). All of it applies only to runs with the SAME GROUP NAME.</p>
 <p>Two consequences people miss. One: click deploy three times quickly and the middle run is silently cancelled — usually what you want, but you should know. Two, more important: <strong>two workflows in different groups, or a workflow with no <code>concurrency</code>, run fully in parallel</strong>. And every other way into the VPS — a manual script, <code>deploy-nha.sh</code>, a teammate hot-fixing over SSH — is outside GitHub, invisible to concurrency. This is what happens when two swaps meet on one VPS, measured three times:</p>
 <div class="out">$ ( TAG=72f5fb8 docker compose up -d --no-build api ) &amp; ( TAG=02f98c0 docker compose up -d --no-build api ) &amp; wait
@@ -1657,7 +1657,7 @@ A: [08:23:06] OK: dang chay 72f5fb8</div>
 <p>The late arrival is refused with exit 75 (<code>EX_TEMPFAIL</code> — "try again later", as Chapter 7 uses), and does not cut in. Every deploy path must go through that same lock.</p>
 
 <h3>Why this project dropped push-to-deploy</h3>
-${slide('dv-13', 22, 'Vì sao dự án bỏ push-to-deploy')}
+${slide('dv-13', 22, 'Why the project dropped push-to-deploy')}
 <p>In 07/2026, both of this repository's deploy workflows (<code>deploy-ghcr.yml</code> and <code>backend-vps.yml</code>) ran on every push to <code>main</code>. 03/07: they raced, and the feed returned 500 because the database schema did not match the image. 06/07: two container swaps raced ⇒ <code>Exited (137)</code> and orphan containers; recovered with a manual <code>docker start</code>. Two workflows = two concurrency groups, so neither saw the other. Since then both are <code>workflow_dispatch</code> only, deploying is <code>deploy-nha.sh</code> run by hand, and a push to <code>main</code> only runs lint + type-check. Verify that with one command rather than memory:</p>
 <div class="out">$ grep -A4 '^on:' .github/workflows/deploy-ghcr.yml .github/workflows/backend-vps.yml
 .github/workflows/deploy-ghcr.yml:on:
@@ -2030,7 +2030,7 @@ ${slide('dv-13', 22, 'Vì sao dự án bỏ push-to-deploy')}
 <p class="lead">Chapter 3 measured three windows in which requests drop while swapping a PROCESS, and built blue/green behind nginx to close them. Containers do not escape those windows; they only move them. The most habitual deploy command — <code>docker compose up -d</code> — stops the old version BEFORE the new one is ready: 83–134 requests returned 502 each time. This lesson measures them, shows why <code>--wait</code> does not help, builds blue/green with two services in one compose file (940/940 requests 200, even when the new version is broken), and fixes the trap of nginx holding an old IP.</p>
 
 <h3>The measurement: an app that needs 1.5 s, and a request gun</h3>
-${slide('dv-13', 23, 'docker compose up -d rơi 83–134 request')}
+${slide('dv-13', 23, 'docker compose up -d drops 83–134 requests')}
 <p>The test app resembles a real API in the one way that matters: it needs time before listening (connecting to the database, loading config — simulated here as 1.5 s), and its <code>/api/health</code> returns 503 until ready, and 503 again once it receives SIGTERM:</p>
 <pre><code class="language-javascript">// app.mjs (rut gon) — gia lap mot API that: 1,5 s noi CSDL + nap cau hinh roi moi nghe cong
 const BAN = 'v1';
@@ -2107,7 +2107,7 @@ hong tu 2033 ms toi 4407 ms · cua so dai nhat 2374 ms (2033–4407)</div>
 </div>
 
 <h3>--wait and start_interval: fixing the script, not the requests</h3>
-${slide('dv-13', 24, '--wait sửa script, không sửa request')}
+${slide('dv-13', 24, '--wait fixes the script, not the requests')}
 <div class="out">$ docker compose up -d --no-build --wait api
  Container dat-lich-api-1  Recreate
  Container dat-lich-api-1  Recreated
@@ -2233,7 +2233,7 @@ v5</div>
 </table>
 
 <h3>A broken release never receives a request</h3>
-${slide('dv-13', 26, 'Bản hỏng không bao giờ nhận request')}
+${slide('dv-13', 26, 'A broken version never receives a request')}
 <p>Blue/green's real value is not the smooth swap but the BROKEN one. Release <code>19efddb</code> (v6) adds one line requiring an environment variable nobody has added to <code>api.env</code> yet — very real when code and config live in two places. It dies on start:</p>
 <div class="out"># 19efddb = v6: code moi doi mot bien moi truong chua ai them vao api.env -&gt; sap luc khoi dong
 $ bash doB.sh 19efddb
@@ -2260,7 +2260,7 @@ api_xanh Up About a minute (healthy)</div>
 </div>
 
 <h3>nginx holds the old IP until reloaded</h3>
-${slide('dv-13', 27, 'nginx nhớ IP cũ tới khi được reload')}
+${slide('dv-13', 27, 'nginx remembers the old IP until it is reloaded')}
 <p>In Lesson 13.1 the <code>up -d</code> swap dropped requests but then healed, because the new container happened to receive the old IP again (Docker hands out the lowest free address). That is not guaranteed. Force the bad case by letting another container take the old IP during the swap:</p>
 <div class="out">$ (IP cua api) 172.18.0.3
 $ docker compose rm -sf api &amp;&amp; docker run -d --name chiem --network dat-lich_default alpine:3.20 sleep 1d
@@ -2705,7 +2705,7 @@ $ curl -s -o /dev/null -w '%{http_code}' 127.0.0.1:8080/api/phong-kham
 <li>I know what concurrency does and does not do, and where the lock for deploys must live.</li>
 <li>I can measure requests dropped by docker compose up -d and remove them with blue/green behind nginx.</li>
 </ul>
-${slide('dv-13', 29, 'Bảng tra nhanh Chương 13')}
+${slide('dv-13', 29, 'Quick reference: Chapter 13')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 13 · Kiểm tra</span>
@@ -2727,7 +2727,7 @@ ${slide('dv-13', 29, 'Bảng tra nhanh Chương 13')}
         timeLimitSeconds: 900,
         questions: [
           {
-            question: 'compose.yaml says <code>image: ghcr.io/team/api:latest</code>. The build machine pushed a new <code>:latest</code>, you run <code>docker compose up -d</code> on the VPS, it reports Healthy, and the new route returns 404. Most likely cause?|||compose.yaml ghi <code>image: ghcr.io/team/api:latest</code>. Máy dựng đã đẩy <code>:latest</code> mới, bạn chạy <code>docker compose up -d</code> trên VPS, báo Healthy, mà route mới trả 404. Nguyên nhân khả dĩ nhất?',
+            question: 'compose.yaml says `image: ghcr.io/team/api:latest`. The build machine pushed a new `:latest`, you run `docker compose up -d` on the VPS, it reports Healthy, and the new route returns 404. Most likely cause?|||compose.yaml ghi `image: ghcr.io/team/api:latest`. Máy dựng đã đẩy `:latest` mới, bạn chạy `docker compose up -d` trên VPS, báo Healthy, mà route mới trả 404. Nguyên nhân khả dĩ nhất?',
             options: [
               'nginx caches the old response for the route|||nginx đệm câu trả lời cũ của route đó',
               'The old :latest was already on disk, so up -d did not pull and the old image is running|||:latest cũ đã có trên đĩa nên up -d không kéo, và ảnh cũ đang chạy',
@@ -2739,7 +2739,7 @@ ${slide('dv-13', 29, 'Bảng tra nhanh Chương 13')}
             explanation: 'EN: With an image already present, up -d does not pull; the container is healthy and runs the old code — measured: v1 served, /api/phong-kham 404, until docker compose pull. Tags = commit IDs make the name change on every deploy. An nginx cache is tempting but proxy responses are not cached unless configured, and the 404 came from the API itself.|||VI: Ảnh đã có trên đĩa thì up -d không kéo; container khoẻ và chạy mã cũ — đo được: v1 phục vụ, /api/phong-kham 404, tới khi docker compose pull. Tag theo commit làm tên đổi ở mỗi lần deploy. Đệm của nginx nghe hợp lý nhưng nginx không đệm proxy nếu không cấu hình, và 404 do chính API trả.',
           },
           {
-            question: 'After a deploy, <code>docker ps</code> shows <code>Restarting (1)</code> and the log says Prisma "could not locate the Query Engine for runtime linux-musl…, generated for linux-…". Build and push were green. What went wrong?|||Sau deploy, <code>docker ps</code> báo <code>Restarting (1)</code> và log nói Prisma "could not locate the Query Engine for runtime linux-musl…, generated for linux-…". Build và push đều xanh. Sai ở đâu?',
+            question: 'After a deploy, `docker ps` shows `Restarting (1)` and the log says Prisma "could not locate the Query Engine for runtime linux-musl…, generated for linux-…". Build and push were green. What went wrong?|||Sau deploy, `docker ps` báo `Restarting (1)` và log nói Prisma "could not locate the Query Engine for runtime linux-musl…, generated for linux-…". Build và push đều xanh. Sai ở đâu?',
             options: [
               'The database is down, so Prisma cannot connect|||CSDL đang sập nên Prisma không kết nối được',
               'The restart policy should be always instead of unless-stopped|||chính sách restart phải là always thay vì unless-stopped',
@@ -2763,7 +2763,7 @@ ${slide('dv-13', 29, 'Bảng tra nhanh Chương 13')}
             explanation: 'EN: Actually loading the engine does what production does, so it catches wrong libc, missing libssl and wrong architecture alike. ldd is the attractive trap: measured, it exits 127 for BOTH the wrong and the right engine (napi_* symbols come from the node process), so it cannot tell them apart. Size was identical (358 MB) for both images.|||VI: Nạp thật engine là làm đúng việc production làm, nên bắt được cả sai libc, thiếu libssl lẫn sai kiến trúc. ldd là cái bẫy: đo được nó thoát 127 với CẢ engine sai lẫn đúng (các ký hiệu napi_* do tiến trình node cấp), nên không phân biệt được. Kích thước thì y hệt (358 MB) ở cả hai ảnh.',
           },
           {
-            question: 'On an M1 Mac without emulation, a Dockerfile uses <code>FROM --platform=$BUILDPLATFORM</code> for the build stage (npm install + prisma generate) and a final stage with no RUN. <code>docker build --platform linux/amd64</code> succeeds and inspect shows linux/amd64. What will happen on an x86 VPS?|||Trên Mac M1 không giả lập, Dockerfile dùng <code>FROM --platform=$BUILDPLATFORM</code> cho tầng dựng (npm install + prisma generate) và tầng cuối không có RUN. <code>docker build --platform linux/amd64</code> thành công, inspect báo linux/amd64. Trên VPS x86 sẽ thế nào?',
+            question: 'On an M1 Mac without emulation, a Dockerfile uses `FROM --platform=$BUILDPLATFORM` for the build stage (npm install + prisma generate) and a final stage with no RUN. `docker build --platform linux/amd64` succeeds and inspect shows linux/amd64. What will happen on an x86 VPS?|||Trên Mac M1 không giả lập, Dockerfile dùng `FROM --platform=$BUILDPLATFORM` cho tầng dựng (npm install + prisma generate) và tầng cuối không có RUN. `docker build --platform linux/amd64` thành công, inspect báo linux/amd64. Trên VPS x86 sẽ thế nào?',
             options: [
               'It runs fine: the image architecture is amd64|||Chạy tốt: kiến trúc ảnh là amd64',
               'It fails with exec format error on node itself|||Hỏng với exec format error ngay ở node',
@@ -2775,7 +2775,7 @@ ${slide('dv-13', 29, 'Bảng tra nhanh Chương 13')}
             explanation: 'EN: The final stage’s node is amd64, but prisma generate ran in the arm64 stage — measured: only libquery_engine-linux-musl-arm64 inside, until binaryTargets named the x86 target. "Runs fine" is the trap: inspect reports the image platform, not what the files inside were built for.|||VI: node ở tầng cuối là amd64, nhưng prisma generate chạy ở tầng arm64 — đo được: bên trong chỉ có libquery_engine-linux-musl-arm64, tới khi binaryTargets khai đích x86. "Chạy tốt" là cái bẫy: inspect báo nền của ảnh, không báo các tệp bên trong được dựng cho CPU nào.',
           },
           {
-            question: 'You edit the bind-mounted <code>nginx.conf</code> with <code>sed -i</code>, run <code>nginx -t</code> (OK) and <code>nginx -s reload</code> (OK), but nothing changes. Why, and what fixes it?|||Bạn sửa <code>nginx.conf</code> đang bind-mount bằng <code>sed -i</code>, chạy <code>nginx -t</code> (OK) và <code>nginx -s reload</code> (OK) mà không có gì đổi. Vì sao, và sửa thế nào?',
+            question: 'You edit the bind-mounted `nginx.conf` with `sed -i`, run `nginx -t` (OK) and `nginx -s reload` (OK), but nothing changes. Why, and what fixes it?|||Bạn sửa `nginx.conf` đang bind-mount bằng `sed -i`, chạy `nginx -t` (OK) và `nginx -s reload` (OK) mà không có gì đổi. Vì sao, và sửa thế nào?',
             options: [
               'reload does not re-read files; run docker compose up -d web|||reload không đọc lại tệp; chạy docker compose up -d web',
               'sed -i wrote a new inode and the single-file mount still points at the old one; overwrite in place (cat new > nginx.conf) or mount the directory|||sed -i ghi ra inode mới còn mount tệp đơn vẫn trỏ inode cũ; ghi đè tại chỗ (cat mới > nginx.conf) hoặc gắn cả thư mục',
@@ -2799,7 +2799,7 @@ ${slide('dv-13', 29, 'Bảng tra nhanh Chương 13')}
             explanation: 'EN: The forced command makes the key run only that script, and restrict disables shells, tunnels and forwarding — measured: one deploy OK, four refusals including "administratively prohibited" for -L. A passphrase is useless when it sits next to the key in the same place. StrictHostKeyChecking protects against the wrong SERVER, not a stolen key. The deploy user is in the docker group, which is effectively root.|||VI: Lệnh bị ép làm khoá chỉ chạy được script đó, restrict tắt shell, đường hầm và chuyển tiếp — đo được: một lần deploy OK, bốn lần từ chối, kể cả "administratively prohibited" cho -L. Mật khẩu vô dụng khi nó nằm cạnh khoá ở cùng một nơi. StrictHostKeyChecking chống MÁY CHỦ giả, không chống khoá bị lấy. Người dùng deploy nằm trong nhóm docker, tức gần như root.',
           },
           {
-            question: 'Two workflows, <code>deploy-ghcr.yml</code> (concurrency group "ghcr") and <code>backend-vps.yml</code> (no concurrency), both trigger on push to main. What happens on one push?|||Hai workflow, <code>deploy-ghcr.yml</code> (nhóm concurrency "ghcr") và <code>backend-vps.yml</code> (không khai concurrency), cùng chạy khi push main. Một lần push thì sao?',
+            question: 'Two workflows, `deploy-ghcr.yml` (concurrency group "ghcr") and `backend-vps.yml` (no concurrency), both trigger on push to main. What happens on one push?|||Hai workflow, `deploy-ghcr.yml` (nhóm concurrency "ghcr") và `backend-vps.yml` (không khai concurrency), cùng chạy khi push main. Một lần push thì sao?',
             options: [
               'GitHub queues the second workflow until the first finishes|||GitHub xếp workflow thứ hai chờ tới khi cái đầu xong',
               'The second workflow is cancelled because a run is in progress|||Workflow thứ hai bị huỷ vì đang có một lần chạy',
@@ -2811,7 +2811,7 @@ ${slide('dv-13', 29, 'Bảng tra nhanh Chương 13')}
             explanation: 'EN: Concurrency is per group name; different groups (or none) run fully in parallel. That is how the project’s 03/07 and 06/07 incidents happened, and measured on the lab VPS two simultaneous compose up -d gave a Conflict error or the wrong version winning. "Queued" is the attractive answer — it is what people assume concurrency does globally. The fix is a flock on the VPS.|||VI: Concurrency tính theo tên nhóm; khác nhóm (hay không khai) thì chạy song song hoàn toàn. Đó là cách sự cố 03/07 và 06/07 của dự án xảy ra, và đo trên VPS thí nghiệm hai lệnh compose up -d cùng lúc cho lỗi Conflict hoặc bản sai thắng. "Xếp hàng" là phương án hấp dẫn — người ta tưởng concurrency làm vậy trên toàn cục. Cách chữa là flock trên VPS.',
           },
           {
-            question: 'Behind nginx, <code>docker compose up -d --no-build --wait api</code> swaps to a new tag. The app needs 1.5 s to listen. What did the lab measure?|||Sau nginx, <code>docker compose up -d --no-build --wait api</code> tráo sang tag mới. App cần 1,5 s mới nghe cổng. Phòng thí nghiệm đo được gì?',
+            question: 'Behind nginx, `docker compose up -d --no-build --wait api` swaps to a new tag. The app needs 1.5 s to listen. What did the lab measure?|||Sau nginx, `docker compose up -d --no-build --wait api` tráo sang tag mới. App cần 1,5 s mới nghe cổng. Phòng thí nghiệm đo được gì?',
             options: [
               '0 dropped requests, because --wait waits for healthy before switching|||0 request rơi, vì --wait chờ khoẻ rồi mới chuyển',
               'Requests drop only if the healthcheck is missing|||Chỉ rơi request khi thiếu healthcheck',
@@ -2823,7 +2823,7 @@ ${slide('dv-13', 29, 'Bảng tra nhanh Chương 13')}
             explanation: 'EN: Compose stops, renames, then starts (docker events: kill → stop → die → rename → start). Plain up -d dropped 83–134, with --wait 97. "0 because --wait" is the trap: --wait begins waiting after the old container is already gone. Zero drops needed blue/green (940/940).|||VI: Compose dừng, đổi tên, rồi mới khởi động (docker events: kill → stop → die → rename → start). up -d trơn rơi 83–134, có --wait rơi 97. "0 vì --wait" là cái bẫy: --wait bắt đầu chờ khi container cũ đã biến mất. Muốn 0 thì cần xanh/lam (940/940).',
           },
           {
-            question: 'Your healthcheck has <code>interval: 1s</code> and <code>start_period: 10s</code>, the app is ready after 1.5 s, yet <code>up -d --wait</code> takes ~6 s. Why?|||Healthcheck có <code>interval: 1s</code> và <code>start_period: 10s</code>, app sẵn sàng sau 1,5 s, vậy mà <code>up -d --wait</code> mất ~6 s. Vì sao?',
+            question: 'Your healthcheck has `interval: 1s` and `start_period: 10s`, the app is ready after 1.5 s, yet `up -d --wait` takes ~6 s. Why?|||Healthcheck có `interval: 1s` và `start_period: 10s`, app sẵn sàng sau 1,5 s, vậy mà `up -d --wait` mất ~6 s. Vì sao?',
             options: [
               'During start_period Docker probes at start_interval, 5 s by default; set start_interval: 500ms|||Trong start_period Docker thăm dò theo start_interval, mặc định 5 s; đặt start_interval: 500ms',
               'start_period forces a fixed 10 s wait; lower it|||start_period ép chờ cố định 10 s; hạ nó xuống',
@@ -2835,7 +2835,7 @@ ${slide('dv-13', 29, 'Bảng tra nhanh Chương 13')}
             explanation: 'EN: The Dockerfile reference: --start-interval defaults to 5s and is used during the start period instead of interval. Measured 6.2/6.0 s without it and 2.7/2.6 s with 500ms. start_period is a grace period, not a fixed wait — a success during it marks the container healthy immediately; retries counts consecutive FAILURES.|||VI: Tài liệu Dockerfile: --start-interval mặc định 5s và được dùng trong giai đoạn khởi động thay cho interval. Đo: 6,2/6,0 s khi không đặt và 2,7/2,6 s với 500ms. start_period là thời gian ân hạn, không phải chờ cố định — thành công trong đó là khoẻ ngay; retries đếm số lần HỎNG liên tiếp.',
           },
           {
-            question: 'A backend container was re-created and received a new IP. nginx uses <code>proxy_pass http://api:3000;</code>. Users get 502 and the error log shows <code>upstream: "http://172.18.0.3:3000/…"</code>, the old IP. Best immediate fix?|||Container backend được tạo lại và nhận IP mới. nginx dùng <code>proxy_pass http://api:3000;</code>. Người dùng gặp 502 và error log ghi <code>upstream: "http://172.18.0.3:3000/…"</code>, IP cũ. Cách chữa ngay tốt nhất?',
+            question: 'A backend container was re-created and received a new IP. nginx uses `proxy_pass http://api:3000;`. Users get 502 and the error log shows `upstream: "http://172.18.0.3:3000/…"`, the old IP. Best immediate fix?|||Container backend được tạo lại và nhận IP mới. nginx dùng `proxy_pass http://api:3000;`. Người dùng gặp 502 và error log ghi `upstream: "http://172.18.0.3:3000/…"`, IP cũ. Cách chữa ngay tốt nhất?',
             options: [
               'Restart the backend container again so it gets the old IP back|||Khởi động lại container backend lần nữa để lấy lại IP cũ',
               'Add proxy_next_upstream error to retry|||Thêm proxy_next_upstream error để thử lại',

@@ -77,7 +77,7 @@ export const b4l16 = [
        <li>A <strong>clear purpose statement</strong>.</li>
        <li>A planned meeting schedule.</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Phép thử một câu:</strong> if you cannot write the purpose in one sentence, the meeting is not ready to be called. "Discuss the project" is a topic, not a purpose; "decide which of the three designs we submit" is a purpose.</p>`,
+     <p class="pitfall co-tieu-de"><strong>A one-sentence test:</strong> if you cannot write the purpose in one sentence, the meeting is not ready to be called. "Discuss the project" is a topic, not a purpose; "decide which of the three designs we submit" is a purpose.</p>`,
     `<p class="y-chinh">🎯 Hai điều kiện trước mọi thứ khác.</p>
      <ul>
        <li>Một <strong>tuyên bố mục đích rõ ràng</strong>.</li>
@@ -143,7 +143,7 @@ export const b4l16 = [
        <li>Software such as Microsoft Outlook lets you send a meeting request and receive an "accept" or "decline", keeping the process organised.</li>
        <li>A <strong>reminder email on the day</strong>, often early in the morning, highlights the day's activities.</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Bẫy ngược trực giác:</strong> inviting extra people looks generous and costs the meeting its focus. Invite whoever must decide or must do; send the minutes to the rest.</p>`,
+     <p class="pitfall co-tieu-de"><strong>A counter-intuitive trap:</strong> inviting extra people looks generous and costs the meeting its focus. Invite whoever must decide or must do; send the minutes to the rest.</p>`,
     `<p class="y-chinh">🎯 Bốn điểm về chính lời mời họp.</p>
      <ul>
        <li>Thêm người dự <strong>mà không có lý do rõ ràng</strong> chỉ làm quá trình phức tạp hơn và có thể gây kết quả tiêu cực.</li>
@@ -213,7 +213,7 @@ export const b4l16 = [
        <li>People demand or offer much more information than is needed.</li>
        <li><strong>Discussion becomes circular</strong> — people repeat themselves without progress toward conclusions.</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Cách dùng danh sách này:</strong> name the peril out loud when it happens. "We are going in circles — can we write down the two options?" is facilitation, and any member can do it.</p>`,
+     <p class="pitfall co-tieu-de"><strong>How to use this list:</strong> name the peril out loud when it happens. "We are going in circles — can we write down the two options?" is facilitation, and any member can do it.</p>`,
     `<p class="y-chinh">🎯 Tám chuyện xảy ra khi không ai điều hành — đây chính là CQ13.2 trong syllabus.</p>
      <ul>
        <li>Cãi nhau về một sự thật đã được xác lập.</li>
@@ -387,7 +387,7 @@ export const b4l16 = [
 
   books([
     ['wig', 'Chapter 9 — group meetings and decision making', 'Chương 9 — họp nhóm và ra quyết định'],
-    ['bc7', 'chương về business meetings (Guffey checklist)', 'chương về cuộc họp trong doanh nghiệp (bảng kiểm Guffey)'],
+    ['bc7', 'the chapter on business meetings (Guffey checklist)', 'chương về cuộc họp trong doanh nghiệp (bảng kiểm Guffey)'],
   ]),
 
   bi(

@@ -58,23 +58,23 @@ Content-Type: text/plain\\r\\n
 \\r\\n
 xin chao\\r\\n
 --------------------------ZroCscp9Ey8HkXDMW4skii--\\r\\n</div>
-<p>Three things worth noticing, because all three become bugs later. First, <strong>the parts are ordered</strong> — <code>caption</code> arrives before <code>file</code> here only because curl sent it first; if the client puts the text field last, your file handler runs before that field exists. Second, <strong><code>filename</code> and <code>Content-Type</code> are supplied by the client</strong>, in plain text, with no verification whatsoever — lesson 10.3 is entirely about what that means. Third, the envelope costs almost nothing: for a 7.183.099-byte photo the wire carried 7.183.298 bytes, an overhead of <strong>199 bytes</strong> regardless of file size.</p>
+<p>Three things worth noticing, because all three become bugs later. First, <strong>the parts are ordered</strong> — <code>caption</code> arrives before <code>file</code> here only because curl sent it first; if the client puts the text field last, your file handler runs before that field exists. Second, <strong><code>filename</code> and <code>Content-Type</code> are supplied by the client</strong>, in plain text, with no verification whatsoever — lesson 10.3 is entirely about what that means. Third, the envelope costs almost nothing: for a 7,183,099-byte photo the wire carried 7,183,298 bytes, an overhead of <strong>199 bytes</strong> regardless of file size.</p>
 
 <h3>Measurement 1 — base64 is not free</h3>
 <p>Same photo, encoded as a data URL inside a JSON body:</p>
 <div class="out">gốc          : 7.183.099 byte
 base64       : 9.577.468 byte (+33,33%)
 thân JSON    : 9.577.521 byte (+33,33%)</div>
-<p>Base64 turns every 3 bytes into 4 characters, so the increase is exactly one third — not an implementation detail, arithmetic. On a 5 Mbps mobile uplink that is 15,3 seconds instead of 11,5 for one photo (7.183.099 bytes × 8 ÷ 5.000.000 = 11,5 s raw; the 9.577.521-byte JSON body takes 15,3 s). And the cost does not stop at bandwidth: the server has to hold the text, parse it as JSON, then allocate a second buffer for the decoded bytes.</p>
+<p>Base64 turns every 3 bytes into 4 characters, so the increase is exactly one third — not an implementation detail, arithmetic. On a 5 Mbps mobile uplink that is 15.3 seconds instead of 11.5 for one photo (7,183,099 bytes × 8 ÷ 5,000,000 = 11.5 s raw; the 9,577,521-byte JSON body takes 15.3 s). And the cost does not stop at bandwidth: the server has to hold the text, parse it as JSON, then allocate a second buffer for the decoded bytes.</p>
 
 <h3>Measurement 2 — the same upload, four ways, measured by RSS</h3>
-<p>One Express server per strategy, one 6,85MB photo, resident memory sampled every 10ms. <code>rssDelta</code> is peak minus baseline for a single request:</p>
+<p>One Express server per strategy, one 6.85MB photo, resident memory sampled every 10ms. <code>rssDelta</code> is peak minus baseline for a single request:</p>
 <div class="out">chiến lược                       RSS nền   RSS đỉnh   tăng thêm
 base64 trong JSON (limit 32mb)   57,0MB    104,2MB    +47,2MB
 multer memoryStorage             57,1MB     76,3MB    +19,2MB
 multer diskStorage (./tmp-up)    57,3MB     68,4MB    +11,2MB
 busboy → stream thẳng ra đĩa     57,2MB     65,8MB     +8,6MB</div>
-<p>Read the first row carefully: <strong>a 6,85MB file cost 47MB of resident memory</strong>, roughly 6,9× the file. That is the JSON string (9,6MB of UTF-16-backed text), plus <code>express.json</code>'s own concatenation buffer, plus the decoded <code>Buffer</code>, plus garbage that has not been collected yet. The bottom row — piping the file part straight to disk without ever holding it whole — costs 1,25× the file.</p>
+<p>Read the first row carefully: <strong>a 6.85MB file cost 47MB of resident memory</strong>, roughly 6.9× the file. That is the JSON string (9.6MB of UTF-16-backed text), plus <code>express.json</code>'s own concatenation buffer, plus the decoded <code>Buffer</code>, plus garbage that has not been collected yet. The bottom row — piping the file part straight to disk without ever holding it whole — costs 1.25× the file.</p>
 
 <h3>Measurement 3 — now make the file big</h3>
 <p>Same servers, one 120MB upload:</p>
@@ -86,7 +86,7 @@ busboy → stream      : 287ms server-side, RSS 57,1 →  97,4MB   (+40,3MB)</di
 <p>Four clients PUT a 120MB video at the same moment, into <code>multer.memoryStorage()</code>:</p>
 <div class="out">4 file 120MB cùng lúc → RSS 56,7MB → 786,1MB  (+729,4MB)</div>
 <p>Four users. 729MB. On the 6GB VPS this site runs on — which also hosts PostgreSQL, Redis, the Next.js frontend and several AI jobs — a dozen simultaneous uploaders is not a slowdown, it is an OOM kill and a container restart. Nobody plans for this, because in development you are the only uploader.</p>
-<p>For comparison, eight simultaneous 6,85MB photos cost +61,7MB with <code>memoryStorage</code> and +42,8MB streaming. The gap widens with file size, which is exactly why the rule of thumb below is size-based rather than absolute.</p>
+<p>For comparison, eight simultaneous 6.85MB photos cost +61.7MB with <code>memoryStorage</code> and +42.8MB streaming. The gap widens with file size, which is exactly why the rule of thumb below is size-based rather than absolute.</p>
 
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">Images, avatars, small documents (&lt; 10MB)</span><span class="lz-lnote"><code>memoryStorage</code> is fine and much simpler: you need the whole buffer anyway to re-encode it (lesson 10.3), and 20MB of peak RAM per request is affordable</span></div>
@@ -95,7 +95,7 @@ busboy → stream      : 287ms server-side, RSS 57,1 →  97,4MB   (+40,3MB)</di
 </div>
 
 <h3>Limits: what they do and what they do not</h3>
-<p><code>multer</code> takes a <code>limits.fileSize</code>. Setting it to 5MB and sending the 6,85MB photo:</p>
+<p><code>multer</code> takes a <code>limits.fileSize</code>. Setting it to 5MB and sending the 6.85MB photo:</p>
 <pre><code class="language-javascript"><span class="tok-kw">const</span> up = multer({ storage: multer.memoryStorage(), limits: { fileSize: <span class="tok-num">5</span> * <span class="tok-num">1024</span> * <span class="tok-num">1024</span> } });
 app.post(<span class="tok-str">'/limited'</span>, (req, res) =&gt; {
   up.single(<span class="tok-str">'file'</span>)(req, res, (err) =&gt; {
@@ -105,10 +105,10 @@ app.post(<span class="tok-str">'/limited'</span>, (req, res) =&gt; {
 });</code></pre>
 <div class="out">{"name":"MulterError","code":"LIMIT_FILE_SIZE","message":"File too large","field":"file"}
 HTTP 413 | client đã gửi 7.183.298 byte</div>
-<p>The rejection works — and the client still uploaded all 7,18MB before hearing about it. A size limit protects your <em>memory and disk</em>, never your <em>bandwidth</em>. If you want to reject early you must check <code>Content-Length</code> before reading the body, and even that is a hint the client controls. The other half of the same lesson: <code>MulterError</code> is thrown into the middleware chain, so if you write <code>app.post('/u', upload.single('file'), handler)</code> with no error handler, an oversized upload becomes a 500 with a stack trace instead of a 413.</p>
+<p>The rejection works — and the client still uploaded all 7.18MB before hearing about it. A size limit protects your <em>memory and disk</em>, never your <em>bandwidth</em>. If you want to reject early you must check <code>Content-Length</code> before reading the body, and even that is a hint the client controls. The other half of the same lesson: <code>MulterError</code> is thrown into the middleware chain, so if you write <code>app.post('/u', upload.single('file'), handler)</code> with no error handler, an oversized upload becomes a 500 with a stack trace instead of a 413.</p>
 
 <div class="pitfall">
-<p><strong>Five ways upload handling goes wrong in real code.</strong> (1) <code>multer()</code> with no options at all uses <code>memoryStorage</code> and <strong>no size limit</strong> — one 2GB upload ends the process. (2) Reading <code>req.body.category</code> inside <code>fileFilter</code>: the text field may not have been parsed yet, so it is <code>undefined</code> — decide with fields that arrive in the URL or in headers instead. (3) Forgetting that <code>upload.array('files', 10)</code> multiplies your memory by ten. (4) <code>diskStorage</code> without cleanup: every failed request leaves a temp file, and containers do not sweep <code>/tmp</code> for you. (5) Putting the upload route behind a body-parsing middleware — <code>express.json()</code> will not touch multipart, but a global <code>express.raw()</code> reads the <strong>whole</strong> body into RAM first — even multipart — and multer then finds an empty stream: measured, 6.959.889 bytes already held, then <code>500 "Unexpected end of form"</code>. A logger that buffers bodies and re-emits them doubles your memory instead.</p>
+<p><strong>Five ways upload handling goes wrong in real code.</strong> (1) <code>multer()</code> with no options at all uses <code>memoryStorage</code> and <strong>no size limit</strong> — one 2GB upload ends the process. (2) Reading <code>req.body.category</code> inside <code>fileFilter</code>: the text field may not have been parsed yet, so it is <code>undefined</code> — decide with fields that arrive in the URL or in headers instead. (3) Forgetting that <code>upload.array('files', 10)</code> multiplies your memory by ten. (4) <code>diskStorage</code> without cleanup: every failed request leaves a temp file, and containers do not sweep <code>/tmp</code> for you. (5) Putting the upload route behind a body-parsing middleware — <code>express.json()</code> will not touch multipart, but a global <code>express.raw()</code> reads the <strong>whole</strong> body into RAM first — even multipart — and multer then finds an empty stream: measured, 6,959,889 bytes already held, then <code>500 "Unexpected end of form"</code>. A logger that buffers bodies and re-emits them doubles your memory instead.</p>
 </div>
 
 <div class="note-ct">
@@ -120,11 +120,11 @@ HTTP 413 | client đã gửi 7.183.298 byte</div>
 
 <a class="link-card codelab" href="/code-lab/object-storage-s3${REF}#module-963" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 963 — Uploading &amp; Downloading Objects</span><span class="lc-sub">10 bài tập: đưa file vào storage bằng buffer và bằng stream.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 963 — Uploading &amp; Downloading Objects</span><span class="lc-sub">10 exercises: getting a file into storage with a buffer and with a stream.</span></span>
 </a>
 <a class="link-card codelab" href="/code-lab/nodejs-express${REF}#module-320" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 320 — Express.js Core Concepts</span><span class="lc-sub">10 bài tập: middleware, body parser, và vòng đời một request.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 320 — Express.js Core Concepts</span><span class="lc-sub">10 exercises: middleware, body parsers, and the life of a request.</span></span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-5-2-jwt-cors" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -317,7 +317,7 @@ HTTP 413 | client đã gửi 7.183.298 byte</div>
 <p>Two consequences follow immediately. There is no <code>mv</code>: renaming means copy + delete, and copying a 120MB object costs a server-side copy. And there is no "list the folder cheaply": <code>ListObjectsV2</code> with a prefix scans keys, so a bucket layout that requires listing to find things is a design you will pay for monthly.</p>
 
 <h3>Measurement 1 — the whole API surface you actually use</h3>
-<p>Against MinIO on localhost, with a 6,85MB photo:</p>
+<p>Against MinIO on localhost, with a 6.85MB photo:</p>
 <pre><code class="language-javascript"><span class="tok-kw">const</span> s3 = <span class="tok-kw">new</span> S3Client({
   region: <span class="tok-str">'auto'</span>,
   endpoint: <span class="tok-str">'http://127.0.0.1:9010'</span>,          <span class="tok-cmt">// R2: https://&lt;account&gt;.r2.cloudflarestorage.com</span>
@@ -337,7 +337,7 @@ GET Range 0-15   :  3,7ms   16 byte, hex=ffd8ffdb004300030202020202030202
 HEAD key không có → NotFound | HTTP 404
 List prefix "images/"          → 1 object
 List prefix "images/post/u7/"  → 1 object</div>
-<p>Four things to bank from that block. <strong><code>HeadObject</code> is cheap (3,9ms) and returns size + content type without transferring the body</strong> — it is how you verify an upload landed. <strong>Range requests work</strong>, and 16 bytes came back in 3,7ms: that is how a thumbnail extractor reads a video's header without downloading 120MB. The ETag is the MD5 of the content for single-part uploads — useful as a cheap integrity check. And a missing key raises <code>NotFound</code> with HTTP 404, not an empty result, so <code>try/catch</code> is mandatory around <code>HeadObject</code>.</p>
+<p>Four things to bank from that block. <strong><code>HeadObject</code> is cheap (3.9ms) and returns size + content type without transferring the body</strong> — it is how you verify an upload landed. <strong>Range requests work</strong>, and 16 bytes came back in 3.7ms: that is how a thumbnail extractor reads a video's header without downloading 120MB. The ETag is the MD5 of the content for single-part uploads — useful as a cheap integrity check. And a missing key raises <code>NotFound</code> with HTTP 404, not an empty result, so <code>try/catch</code> is mandatory around <code>HeadObject</code>.</p>
 
 <h3>Key layout is a design decision, not a filename</h3>
 <p>The key is the only index this system gives you. This project's rule, from <code>src/storage/keys.ts</code>:</p>
@@ -422,7 +422,7 @@ sau 7 giây    → HTTP 403
 });</code></pre>
 <div class="out">120MB, đệm hết vào RAM rồi PutObject : 711ms, RSS +245,5MB
 120MB, stream qua lib-storage        : 583ms, RSS  +94,8MB, 15 phần</div>
-<p>Same result in storage, 2,6× less memory, and slightly faster because the first parts start uploading while the last bytes are still arriving. The 15 parts come from 120MB ÷ 8MB; <code>queueSize: 4</code> means four parts in flight at once.</p>
+<p>Same result in storage, 2.6× less memory, and slightly faster because the first parts start uploading while the last bytes are still arriving. The 15 parts come from 120MB ÷ 8MB; <code>queueSize: 4</code> means four parts in flight at once.</p>
 
 <div class="note-ct">
 <p><strong>How cuongthai.com does it.</strong> Both paths exist, split by size. Images, audio and documents go through the normal multipart route and are put with <code>PutObjectCommand</code>. Videos use the presigned path in <code>src/routes/upload.routes.ts</code>: <code>POST /upload/presign-r2</code> authenticates, refuses anything whose declared <code>contentType</code> is not <code>video/*</code>, builds the key with <code>buildKey('video', filename, { userId })</code> and signs a one-hour PUT with <code>signableHeaders: new Set(['content-type'])</code> (<code>src/config/r2.ts</code>) — so measurement 4 cannot happen here: a <code>text/html</code> PUT to that URL gets 403. Then <code>POST /upload/presign-r2/complete</code> does exactly what measurement 5 says you must: it validates the key against <code>/^video\\/[\\w./-]+$/</code>, refuses any key containing <code>..</code>, calls <code>headObject(key)</code> and 404s if the object is not there, then <strong>re-checks the real size against <code>maxFileSizeVideo</code></strong> — "guard against a client uploading more than it declared at presign", says the comment, which is this lesson written a year earlier. It also writes a <code>PendingUpload</code> row with a 24-hour TTL so a nightly cron can delete objects from posts that were never finished. The bucket needs a CORS rule allowing <code>PUT</code> from the site origin, which is the one piece of configuration that lives outside the code.</p>
@@ -437,11 +437,11 @@ sau 7 giây    → HTTP 403
 
 <a class="link-card codelab" href="/code-lab/object-storage-s3${REF}#module-964" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 964 — Presigned URLs</span><span class="lc-sub">10 bài tập: ký URL, đặt hạn, và giới hạn quyền cho đúng.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 964 — Presigned URLs</span><span class="lc-sub">10 exercises: signing URLs, setting expiry, and limiting permissions correctly.</span></span>
 </a>
 <a class="link-card codelab" href="/code-lab/object-storage-s3${REF}#module-966" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 966 — Cloudflare R2 Specifics</span><span class="lc-sub">10 bài tập: R2 khác S3 chỗ nào, custom domain, và chi phí egress.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 966 — Cloudflare R2 Specifics</span><span class="lc-sub">10 exercises: how R2 differs from S3, custom domains, and egress cost.</span></span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/java-web-application-development/learn?lessonSlug=prj301-upload" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -717,7 +717,7 @@ sharp NÉM     : Input buffer has corrupt header: gifload_buffer: Invalid frame 
 <p>There is the principle, and it is the single most useful idea in this lesson: <strong>the only reliable way to know a file is an image is to decode it as one</strong>. Sniffing reads six bytes; a decoder reads all of them and refuses what does not parse.</p>
 
 <h3>Measurement 3 — a real photo carrying a payload</h3>
-<p>Harder case. Take the genuine 6,85MB JPEG and append a script tag to the end. It still decodes perfectly — JPEG readers stop at the end-of-image marker and ignore trailing bytes:</p>
+<p>Harder case. Take the genuine 6.85MB JPEG and append a script tag to the end. It still decodes perfectly — JPEG readers stop at the end-of-image marker and ignore trailing bytes:</p>
 <div class="out">ảnh JPEG thật + đuôi HTML (7.183.139 byte)
   file-type đọc  : image/jpeg  → qua được mọi bộ lọc "magic bytes"
   chuỗi &lt;script&gt; còn trong file? true
@@ -736,11 +736,11 @@ sharp NÉM     : Input buffer has corrupt header: gifload_buffer: Invalid frame 
 
 Bom 2: PNG 1183,1KB = 20000×20000 = 400 triệu điểm ảnh
   sharp MẶC ĐỊNH ném: Input image exceeds pixel limit</div>
-<p>sharp does ship a guard — <code>limitInputPixels</code>, default <strong>268.402.689</strong> pixels (0x3FFF × 0x3FFF). Bomb 2 is over it and is refused. Bomb 1 sits just under it and is processed: 758KB on the wire, 99MB of RAM and 208ms of CPU on the server. Now send eight of them at once, which is one person with a script:</p>
+<p>sharp does ship a guard — <code>limitInputPixels</code>, default <strong>268,402,689</strong> pixels (0x3FFF × 0x3FFF). Bomb 2 is over it and is refused. Bomb 1 sits just under it and is processed: 758KB on the wire, 99MB of RAM and 208ms of CPU on the server. Now send eight of them at once, which is one person with a script:</p>
 <div class="out">8 file "bom" 758KB cùng lúc: xong trong 520,3ms | RSS 92MB → 537MB (+445MB)
   → 8 × 758KB = 5,9MB trên đường truyền, nhưng 445MB RAM + CPU trên máy chủ
 so sánh: 8 ảnh THẬT 6,85MB cùng lúc: 452,5ms | RSS +17MB</div>
-<p>Read those two lines together. Eight real photos — 54,8MB of upload — cost 17MB of memory, because sharp streams and downscales them. Eight bombs — 5,9MB of upload, one tenth the bandwidth — cost <strong>445MB, twenty-six times more</strong>. Nothing in your size limit, your MIME check or your magic-byte sniffing sees this coming. The defence is a pixel budget, chosen for your product rather than for the format:</p>
+<p>Read those two lines together. Eight real photos — 54.8MB of upload — cost 17MB of memory, because sharp streams and downscales them. Eight bombs — 5.9MB of upload, one tenth the bandwidth — cost <strong>445MB, twenty-six times more</strong>. Nothing in your size limit, your MIME check or your magic-byte sniffing sees this coming. The defence is a pixel budget, chosen for your product rather than for the format:</p>
 <pre><code class="language-typescript">sharp(buffer, { limitInputPixels: <span class="tok-num">50e6</span> })   <span class="tok-cmt">// 50 million pixels ≈ 8000×6000, wider than any consumer camera</span>
   .resize({ width: <span class="tok-num">1200</span> }).webp().toBuffer();</code></pre>
 <div class="out">Bom 1 (256MP) với limitInputPixels: 50e6 → Input image exceeds pixel limit</div>
@@ -776,11 +776,11 @@ nếu gọi withMetadata()  : 12.136 byte | có EXIF: true</div>
 
 <a class="link-card codelab" href="/code-lab/object-storage-s3${REF}#module-968" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 968 — Access Control &amp; Security</span><span class="lc-sub">10 bài tập: quyền trên bucket, key không đoán được, và kiểm file.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 968 — Access Control &amp; Security</span><span class="lc-sub">10 exercises: bucket permissions, unguessable keys, and checking files.</span></span>
 </a>
 <a class="link-card codelab" href="/code-lab/media-processing${REF}#module-973" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 973 — Image Processing with Sharp</span><span class="lc-sub">10 bài tập: giải mã, đổi kích thước, đổi định dạng, và giới hạn tài nguyên.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 973 — Image Processing with Sharp</span><span class="lc-sub">10 exercises: decoding, resizing, converting formats, and limiting resources.</span></span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/media-processing/learn?lessonSlug=mp-2-1-svg" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -998,8 +998,8 @@ nếu gọi withMetadata()  : 12.136 byte | có EXIF: true</div>
   webp q80 @1200   570,4 KB    210 ms      còn lại 8,1%
   avif q50 @1200   225,8 KB    881 ms      còn lại 3,2%
   webp q80 @400     59,7 KB     68 ms      còn lại 0,9%</div>
-<p>Three honest readings. First, <strong>resizing dominates everything</strong>: 4032px down to 1200px removes 92% of the bytes before the format even matters, and down to 400px removes 99%. Second, <strong>WebP beats JPEG by 2,25× on smooth photographic content and loses slightly on noisy content</strong> — the "WebP is 30% smaller" rule is an average, not a law. Third, AVIF is dramatically smaller and 4–12× slower to encode; that trade is fine in a background job and painful in a request handler.</p>
-<p>The practical shape that follows: store one canonical size for display, one small size for lists and avatars, and — if you want the polished feel — a 32px version at 0,1KB to blur up while the real image loads.</p>
+<p>Three honest readings. First, <strong>resizing dominates everything</strong>: 4032px down to 1200px removes 92% of the bytes before the format even matters, and down to 400px removes 99%. Second, <strong>WebP beats JPEG by 2.25× on smooth photographic content and loses slightly on noisy content</strong> — the "WebP is 30% smaller" rule is an average, not a law. Third, AVIF is dramatically smaller and 4–12× slower to encode; that trade is fine in a background job and painful in a request handler.</p>
+<p>The practical shape that follows: store one canonical size for display, one small size for lists and avatars, and — if you want the polished feel — a 32px version at 0.1KB to blur up while the real image loads.</p>
 
 <h3>Measurement 2 — the headers this site really serves</h3>
 <p><code>curl -sI https://media.cuongthai.com/images/course-covers/nodejs.png</code>, run today:</p>
@@ -1031,7 +1031,7 @@ GET một key không tồn tại          → HTTP 404</div>
 <p>A conditional request that hits costs a round trip and zero body. <code>Accept-Ranges: bytes</code> plus 206 is what makes a <code>&lt;video&gt;</code> tag seekable — the browser asks for the byte range around the timestamp you scrubbed to instead of downloading the file. If you ever proxy media yourself, you must implement Range or seeking silently breaks.</p>
 
 <h3>Measurement 4 — the cost of proxying media through your API</h3>
-<p>Twenty sequential requests for the same 6,85MB object through an Express route that fetches it from storage:</p>
+<p>Twenty sequential requests for the same 6.85MB object through an Express route that fetches it from storage:</p>
 <div class="out">proxy đệm hết vào buffer rồi trả : 672ms cho 20 lần | RSS 69,8 → 125,9MB
 proxy stream thẳng (Body.pipe)   : 481ms cho 20 lần</div>
 <p>Same bytes, 28% faster and far less memory, purely from not holding the object. But the real conclusion is one level up: <strong>every one of those requests spent your server's CPU and your VPS's bandwidth on something a CDN would have served from an edge node</strong>. Public media should be a direct URL. Keep a proxy route only for genuinely private files, and even then prefer redirecting to a short-lived signed URL (302) over piping the bytes yourself — you get the access check and still keep the transfer off your server.</p>
@@ -1063,11 +1063,11 @@ proxy stream thẳng (Body.pipe)   : 481ms cho 20 lần</div>
 
 <a class="link-card codelab" href="/code-lab/object-storage-s3${REF}#module-967" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 967 — Serving Files via CDN</span><span class="lc-sub">10 bài tập: cache header, tên miền media, và chi phí đường truyền.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 967 — Serving Files via CDN</span><span class="lc-sub">10 exercises: cache headers, the media domain, and bandwidth cost.</span></span>
 </a>
 <a class="link-card codelab" href="/code-lab/media-processing${REF}#module-978" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 978 — Thumbnails &amp; Poster Frames</span><span class="lc-sub">10 bài tập: sinh nhiều cỡ ảnh và ảnh bìa cho video.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 978 — Thumbnails &amp; Poster Frames</span><span class="lc-sub">10 exercises: generating several image sizes and video poster frames.</span></span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/object-storage/learn?lessonSlug=os-3-2-cache" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -1256,102 +1256,111 @@ proxy stream thẳng (Body.pipe)   : 481ms cho 20 lần</div>
         timeLimitSeconds: 720,
         questions: [
           {
-            question: 'A 6,85MB photo sent as base64 inside a JSON body made the server RSS jump by 47,2MB, while the same photo through multer memoryStorage cost 19,2MB. Why the difference?|||Một tấm ảnh 6,85MB gửi dưới dạng base64 trong thân JSON làm RSS máy chủ tăng 47,2MB, trong khi cũng tấm ảnh đó qua multer memoryStorage chỉ tốn 19,2MB. Vì sao khác nhau?',
+            question: 'A 6.85MB photo sent as base64 inside a JSON body made the server RSS jump by 47.2MB, while the same photo through multer memoryStorage cost 19.2MB. Why the difference?|||Một tấm ảnh 6,85MB gửi dưới dạng base64 trong thân JSON làm RSS máy chủ tăng 47,2MB, trong khi cũng tấm ảnh đó qua multer memoryStorage chỉ tốn 19,2MB. Vì sao khác nhau?',
             options: [
-              'JSON parsing is inherently slower than multipart parsing|||Phân tích JSON vốn dĩ chậm hơn phân tích multipart',
-              'Base64 is 33% larger on the wire and the server then holds the text body, the parser buffer and the decoded Buffer at the same time — several copies of the same file|||Base64 phình 33% trên đường truyền, rồi máy chủ giữ đồng thời phần thân dạng chữ, buffer của bộ phân tích và Buffer đã giải mã — vài bản sao của cùng một file',
-              'express.json() disables garbage collection while parsing|||express.json() tắt bộ thu gom rác trong lúc phân tích',
-              'multer compresses the file before storing it in memory|||multer nén file lại trước khi cất vào bộ nhớ',
+              '`express.json()` pauses V8 garbage collection while parsing large JSON request bodies|||`express.json()` tạm dừng bộ thu gom rác V8 cho tới khi phân tích xong thân JSON lớn',
+              'Base64 inflates size by 33% and keeps raw text, string, and decoded `Buffer` alive|||Base64 phình 33% và máy chủ giữ đồng thời thân chữ, chuỗi JSON và `Buffer` giải mã',
+              '`multer` compresses incoming multipart binary data before storing it in `Buffer`|||`multer` nén dữ liệu nhị phân của phần multipart trước khi cấp phát vào `Buffer`',
+              '`JSON.parse()` turns each base64 byte into a 64-bit number inside the V8 heap|||`JSON.parse()` chuyển từng byte base64 thành số thực 64-bit bên trong heap V8',
             ],
             correctIndex: 1,
+            explanation: 'Base64 turns every 3 bytes into 4 characters, inflating the payload by 33% on the wire. On the server, `express.json()` buffers the incoming text and parses it into a JS string on `req.body`, and then the route handler allocates a separate decoded `Buffer` via `Buffer.from(..., \'base64\')`, leaving multiple copies in memory at once. `express.json()` does not pause garbage collection, `multer` stores raw binary bytes without compressing them, and `JSON.parse()` keeps the payload as a string rather than converting each byte into a 64-bit number.|||Base64 biến mỗi 3 byte thành 4 ký tự, làm dữ liệu phình 33% trên đường truyền. Ở phía máy chủ, `express.json()` đệm thân chữ nhận vào rồi phân tích thành chuỗi JS trong `req.body`, sau đó handler của ứng dụng gọi `Buffer.from(..., \'base64\')` tạo thêm `Buffer` giải mã khiến nhiều bản sao cùng tồn tại trong RAM. `express.json()` không tạm dừng bộ thu gom rác V8, `multer` giữ nguyên byte nhị phân chứ không nén file, còn `JSON.parse()` lưu chuỗi văn bản chứ không đổi từng byte thành số 64-bit.',
             points: 1,
           },
           {
-            question: 'Four clients uploaded a 120MB video at the same time into multer.memoryStorage() and the server RSS went from 56,7MB to 786,1MB. What is the correct fix on a 6GB VPS?|||Bốn client cùng lúc upload video 120MB vào multer.memoryStorage() và RSS máy chủ đi từ 56,7MB lên 786,1MB. Cách sửa đúng trên một VPS 6GB là gì?',
+            question: 'Four clients uploaded a 120MB video at the same time into multer.memoryStorage() and the server RSS went from 56.7MB to 786.1MB. What is the correct fix on a 6GB VPS?|||Bốn client cùng lúc upload video 120MB vào multer.memoryStorage() và RSS máy chủ đi từ 56,7MB lên 786,1MB. Cách sửa đúng trên một VPS 6GB là gì?',
             options: [
-              'Raise the Node heap with --max-old-space-size so the buffers fit|||Nâng heap của Node bằng --max-old-space-size cho vừa các buffer',
-              'Keep memoryStorage but lower limits.fileSize to 50MB|||Vẫn dùng memoryStorage nhưng hạ limits.fileSize xuống 50MB',
-              'Take the file out of the server: presign a direct upload to storage, or stream the part through with busboy + lib-storage instead of buffering it|||Đưa file ra khỏi máy chủ: ký sẵn cho client upload thẳng lên storage, hoặc stream xuyên qua bằng busboy + lib-storage thay vì đệm lại',
-              'Process uploads in a worker thread so the main thread stays free|||Xử lý upload trong worker thread để luồng chính rảnh',
+              'Raise Node heap with `--max-old-space-size` so the process can hold more upload buffers|||Nâng heap của Node bằng `--max-old-space-size` để tiến trình chứa được nhiều buffer hơn',
+              'Keep `memoryStorage` active and lower `limits.fileSize` to 50MB to cut RAM usage|||Giữ nguyên `memoryStorage` nhưng hạ `limits.fileSize` xuống 50MB để bớt ngốn RAM',
+              'Presign direct uploads to storage, or stream through with `busboy` and `lib-storage`|||Ký sẵn URL để đẩy file thẳng tới storage, hoặc stream qua `busboy` với `lib-storage`',
+              'Run `multer` uploads inside a worker thread so the main event loop stays free|||Chạy việc xử lý upload của `multer` trong worker thread để giải phóng luồng chính',
             ],
             correctIndex: 2,
+            explanation: 'Large videos should not be buffered in server RAM: a presigned URL lets the client upload straight to object storage, or `busboy` with `@aws-sdk/lib-storage` streams chunks through with far lower peak memory. Raising `--max-old-space-size` does not add physical RAM to a shared 6GB VPS and `Buffer` allocations live outside the V8 heap anyway. Lowering `limits.fileSize` to 50MB breaks valid 120MB uploads while still buffering per request, and worker threads share the same process RAM while adding thread overhead.|||Video lớn không nên đệm trong RAM máy chủ: hãy dùng URL ký sẵn để client upload thẳng lên object storage, hoặc stream từng mẩu qua `busboy` cùng `@aws-sdk/lib-storage` để giữ RAM đỉnh thấp hơn nhiều. Tăng `--max-old-space-size` không thêm RAM vật lý cho VPS 6GB dùng chung và `Buffer` cũng nằm ngoài heap V8. Hạ `limits.fileSize` xuống 50MB sẽ chặn cả video 120MB hợp lệ mà vẫn đệm từng request, còn worker thread vẫn dùng chung RAM của tiến trình và tốn thêm bộ nhớ cho từng luồng.',
             points: 1,
           },
           {
-            question: 'With limits.fileSize set to 5MB, a 6,85MB upload returned 413 with LIMIT_FILE_SIZE — and curl reported it had still sent 7.183.298 bytes. What does a size limit actually protect?|||Với limits.fileSize đặt 5MB, một lần upload 6,85MB trả về 413 kèm LIMIT_FILE_SIZE — và curl báo nó vẫn đã gửi đủ 7.183.298 byte. Vậy giới hạn kích thước thật ra bảo vệ cái gì?',
+            question: 'With limits.fileSize set to 5MB, a 6.85MB upload returned 413 with LIMIT_FILE_SIZE — and curl reported it had still sent 7,183,298 bytes. What does a size limit actually protect?|||Với limits.fileSize đặt 5MB, một lần upload 6,85MB trả về 413 kèm LIMIT_FILE_SIZE — và curl báo nó vẫn đã gửi đủ 7.183.298 byte. Vậy giới hạn kích thước thật ra bảo vệ cái gì?',
             options: [
-              'Bandwidth: the connection is cut as soon as the limit is reached|||Băng thông: kết nối bị cắt ngay khi chạm giới hạn',
-              'Your memory and disk — the bytes still arrive over the network; only the buffering stops. Rejecting before transfer needs a Content-Length check, which is itself a client claim|||Bộ nhớ và đĩa của bạn — byte vẫn tới qua mạng, chỉ có việc đệm là dừng. Muốn từ chối trước khi truyền thì phải xem Content-Length, mà chính nó cũng là lời khai của client',
-              'Nothing: multer applies the limit only after the whole request is parsed|||Không gì cả: multer chỉ áp giới hạn sau khi đã phân tích xong toàn bộ request',
-              'The database, by keeping oversized rows out|||Cơ sở dữ liệu, bằng cách chặn các dòng quá cỡ',
+              'Network bandwidth, because the server closes the TCP connection as soon as it trips|||Băng thông mạng, vì máy chủ lập tức ngắt kết nối TCP ngay khi chạm mức giới hạn',
+              'Server memory and disk, because buffering halts even as traffic crosses the wire|||Bộ nhớ và đĩa của máy chủ, vì việc đệm dừng lại dù dữ liệu đi qua đường mạng',
+              'Nothing in memory, because the limit is checked after buffering the entire file|||Không bảo vệ RAM, vì giới hạn được kiểm sau khi máy chủ đã đệm trọn cả file',
+              'Database storage, because oversized uploads get blocked before queries run|||Cơ sở dữ liệu, vì file quá cỡ bị chặn lại trước khi chạy các câu truy vấn',
             ],
             correctIndex: 1,
+            explanation: '`limits.fileSize` stops buffering or writing the file once the threshold is crossed, which protects server RAM and disk. The client may still transmit the remaining bytes over the network, so it does not protect bandwidth; rejecting before transfer requires checking `Content-Length`, which is still a client-controlled header. `multer` enforces the cap while streaming rather than after buffering the whole file, and this limit operates on HTTP uploads rather than database rows.|||`limits.fileSize` dừng việc đệm hoặc ghi file ngay khi vượt ngưỡng, nhờ đó bảo vệ RAM và đĩa của máy chủ. Client vẫn có thể truyền hết số byte qua mạng nên giới hạn này không bảo vệ băng thông; muốn từ chối sớm hơn phải kiểm `Content-Length`, nhưng đó cũng chỉ là header do client khai. `multer` áp giới hạn ngay trong lúc đọc luồng chứ không đợi đệm xong cả file, và cơ chế này chặn ở tầng nhận HTTP chứ không phải tầng cơ sở dữ liệu.',
             points: 1,
           },
           {
             question: 'A presigned PUT was created with ContentType: video/mp4 and the URL showed X-Amz-SignedHeaders: host. The client PUT 39 bytes with Content-Type: text/html and got HTTP 200. What happened and how is it fixed?|||Một PUT ký sẵn được tạo với ContentType: video/mp4 và URL hiện X-Amz-SignedHeaders: host. Client PUT 39 byte với Content-Type: text/html và nhận HTTP 200. Chuyện gì đã xảy ra và sửa thế nào?',
             options: [
-              'Storage silently rewrote the content type to video/mp4, so nothing is wrong|||Storage âm thầm ghi lại content type thành video/mp4 nên không có gì sai',
-              'ContentType was only a default because it was not in SignedHeaders — the object is now stored as text/html on your media domain. Sign it: signableHeaders: new Set(["content-type"])|||ContentType chỉ là giá trị mặc định vì nó không nằm trong SignedHeaders — giờ object được lưu là text/html trên tên miền media của bạn. Hãy ký nó: signableHeaders: new Set(["content-type"])',
-              'The signature expired and storage fell back to accepting any content type|||Chữ ký hết hạn nên storage chuyển sang chấp nhận mọi content type',
-              'It only happens with MinIO; Cloudflare R2 enforces the signed ContentType|||Chỉ xảy ra với MinIO; Cloudflare R2 có ép ContentType đã ký',
+              'Storage rewrote `text/html` to `video/mp4`, fix by adding a stricter policy|||Storage tự đổi `text/html` về `video/mp4`, sửa bằng cách thêm chính sách bucket',
+              '`ContentType` was unsigned so `text/html` was saved, fix by adding `signableHeaders`|||`ContentType` chưa ký nên bị lưu `text/html`, sửa bằng cách thêm `signableHeaders`',
+              'The URL expired and fell back to open PUT, fix by raising the `expiresIn` limit|||URL hết hạn nên chuyển sang PUT công khai, sửa bằng cách tăng hạn `expiresIn`',
+              'MinIO ignores `ContentType` on PUT, fix by switching directly to Cloudflare R2|||MinIO bỏ qua `ContentType` khi PUT, sửa bằng cách chuyển sang Cloudflare R2',
             ],
             correctIndex: 1,
+            explanation: 'Because `X-Amz-SignedHeaders` only includes `host`, the `ContentType` passed to `PutObjectCommand` is not bound by the signature (and is not sent by the presigned URL), so storage accepts the client\'s `Content-Type: text/html` and stores HTML on your media domain, creating a stored XSS risk. Fix it by passing `signableHeaders: new Set([\'content-type\'])` when signing so mismatched headers return 403. Storage did not rewrite the type to `video/mp4`, an expired URL returns 403 rather than falling back to open PUT, and both MinIO and Cloudflare R2 follow the same SigV4 header-signing rule.|||Vì `X-Amz-SignedHeaders` chỉ có `host`, giá trị `ContentType` truyền vào `PutObjectCommand` không được ràng buộc trong chữ ký (và không đi kèm trong URL ký sẵn), nên storage chấp nhận header `Content-Type: text/html` từ client và lưu file HTML trên tên miền media, gây nguy cơ XSS lưu trữ. Cách sửa là thêm `signableHeaders: new Set([\'content-type\'])` lúc ký để mọi header sai lệch bị trả 403. Storage không tự đổi lại thành `video/mp4`, URL hết hạn sẽ trả 403 chứ không mở PUT tự do, và cả MinIO lẫn Cloudflare R2 đều áp cùng quy tắc ký header của SigV4.',
             points: 1,
           },
           {
-            question: 'Your API validated that the client declared a 5MB video before signing a PUT. The client then PUT 125.829.120 bytes to that URL and storage accepted it. What must the server do?|||API của bạn đã kiểm rằng client khai video 5MB trước khi ký một PUT. Client sau đó PUT 125.829.120 byte vào URL ấy và storage vẫn nhận. Máy chủ phải làm gì?',
+            question: 'Your API validated that the client declared a 5MB video before signing a PUT. The client then PUT 125,829,120 bytes to that URL and storage accepted it. What must the server do?|||API của bạn đã kiểm rằng client khai video 5MB trước khi ký một PUT. Client sau đó PUT 125.829.120 byte vào URL ấy và storage vẫn nhận. Máy chủ phải làm gì?',
             options: [
-              'Nothing — the signature covers the declared size, so this cannot happen|||Không cần gì — chữ ký đã phủ kích thước khai báo nên chuyện này không xảy ra được',
-              'Shorten expiresIn so there is not enough time to upload a large file|||Rút ngắn expiresIn để không đủ thời gian upload một file lớn',
-              'Verify after the fact: HeadObject the key, compare the real size against the limit, and delete + reject if it is over — or use a presigned POST policy with content-length-range|||Kiểm sau khi xong: HeadObject cái key, đối chiếu kích thước THẬT với giới hạn, quá thì xoá và từ chối — hoặc dùng presigned POST policy có content-length-range',
-              'Set a bucket-wide maximum object size in the storage console|||Đặt kích thước object tối đa cho cả bucket trong bảng điều khiển storage',
+              'Rely on the API check, because the PUT signature already locks the declared file size|||Tin bước kiểm ở API, vì chữ ký PUT đã khóa chặt kích thước file mà client khai báo',
+              'Shorten `expiresIn` to a few seconds so clients cannot finish uploading oversized files|||Rút ngắn `expiresIn` xuống vài giây để client không kịp hoàn tất việc upload file lớn',
+              'Verify size via `HeadObject` and delete if over, or use a presigned POST policy|||Gọi `HeadObject` kiểm cỡ thật để xoá nếu quá, hoặc dùng presigned POST policy',
+              'Set a bucket-wide maximum object size in the storage console to cap every PUT upload|||Đặt mức kích thước object tối đa cho cả bucket trong bảng quản trị để chặn mọi PUT',
             ],
             correctIndex: 2,
+            explanation: 'A presigned PUT carries no size limit, so the server must verify the uploaded object with `HeadObject` and delete and reject it if it exceeds the limit, or use a presigned POST policy with `content-length-range` enforced by storage. The pre-sign API check is not part of the signature, shortening `expiresIn` fails because expiry is checked when the request starts (and fast links still upload large files), and S3/R2 buckets do not offer a bucket-wide custom max object size setting.|||URL PUT ký sẵn không mang trần kích thước, nên máy chủ phải gọi `HeadObject` để kiểm kích thước thật rồi xoá và từ chối nếu quá cỡ, hoặc chuyển sang presigned POST policy có điều kiện `content-length-range` do storage tự chặn. Phép kiểm trước khi ký không nằm trong chữ ký, rút ngắn `expiresIn` không ngăn được vì hạn được kiểm lúc request bắt đầu (và mạng nhanh vẫn đẩy kịp file lớn), còn S3/R2 không có thiết lập giới hạn kích thước tối đa tuỳ chọn cho cả bucket.',
             points: 1,
           },
           {
             question: 'Editing the key inside a signed URL returned SignatureDoesNotMatch, and reusing a 5-second URL after 7 seconds returned 403 "Request has expired". What exactly does the signature cover?|||Sửa key bên trong một URL đã ký thì nhận SignatureDoesNotMatch, còn dùng lại URL hạn 5 giây sau 7 giây thì nhận 403 "Request has expired". Vậy chữ ký phủ chính xác những gì?',
             options: [
-              'The method, the bucket, the key and the deadline — but not the body, not the size, and not any header that was not explicitly signed|||Phương thức, bucket, key và hạn chót — nhưng không phủ phần thân, không phủ kích thước, và không phủ header nào không được ký tường minh',
-              'The whole request including the body hash, which is why tampering fails|||Cả request kể cả băm của phần thân, và đó là lý do sửa đổi bị phát hiện',
-              'Only the expiry timestamp; the key is checked separately by bucket policy|||Chỉ mốc hết hạn; key được kiểm riêng bằng chính sách của bucket',
-              'The IP address of the client that requested the URL|||Địa chỉ IP của client đã xin URL',
+              'The HTTP method, bucket, key, expiry deadline, and explicitly signed headers|||Phương thức HTTP, bucket, key, hạn chót và các header được ký tường minh',
+              'The entire request, including payload size and a SHA-256 hash of the body|||Toàn bộ request, gồm kích thước dữ liệu và mã băm SHA-256 của phần thân',
+              'The expiry time and bucket, while key access is checked by a bucket policy|||Mốc hết hạn và bucket, còn key được kiểm riêng bởi chính sách bucket',
+              'The client IP address, HTTP method, and cookies sent when signing the URL|||Địa chỉ IP của client, phương thức HTTP và cookie lúc gọi xin chữ ký',
             ],
             correctIndex: 0,
+            explanation: 'A presigned URL signs the HTTP method, bucket, key, expiry deadline, and whichever headers are explicitly listed in `X-Amz-SignedHeaders`. It does not sign a body hash because `X-Amz-Content-Sha256` is `UNSIGNED-PAYLOAD`, and it does not enforce payload size unless `content-length` is explicitly signed. Editing the key triggered `SignatureDoesNotMatch` directly, proving the key is signed rather than checked by a bucket policy, and the URL works from any client without binding IP addresses or cookies.|||URL ký sẵn phủ phương thức HTTP, bucket, key, hạn chót và các header được liệt kê tường minh trong `X-Amz-SignedHeaders`. Chữ ký không phủ mã băm phần thân vì `X-Amz-Content-Sha256` là `UNSIGNED-PAYLOAD`, còn kích thước dữ liệu không bị ràng buộc trừ khi `content-length` được ký tường minh. Việc sửa key trả ngay `SignatureDoesNotMatch` chứng tỏ key nằm trong chữ ký chứ không phải chính sách bucket, và URL này dùng được từ máy khác nên không gắn với IP hay cookie.',
             points: 1,
           },
           {
-            question: 'A file starting with the bytes GIF89a followed by &lt;script&gt;alert(1)&lt;/script&gt; was reported as image/gif by file-type, but sharp threw "Invalid frame data". What is the reliable way to validate an uploaded image?|||Một file bắt đầu bằng byte GIF89a rồi tới &lt;script&gt;alert(1)&lt;/script&gt; được file-type báo là image/gif, nhưng sharp ném "Invalid frame data". Cách đáng tin để kiểm một ảnh upload là gì?',
+            question: 'A file starting with the bytes GIF89a followed by <script>alert(1)</script> was reported as image/gif by file-type, but sharp threw "Invalid frame data". What is the reliable way to validate an uploaded image?|||Một file bắt đầu bằng byte GIF89a rồi tới <script>alert(1)</script> được file-type báo là image/gif, nhưng sharp ném "Invalid frame data". Cách đáng tin để kiểm một ảnh upload là gì?',
             options: [
-              'Check the extension and the client Content-Type together — two checks are enough|||Kiểm đuôi file và Content-Type của client cùng lúc — hai lớp là đủ',
-              'Scan the whole file for the string &lt;script&gt; and reject if found|||Quét cả file tìm chuỗi &lt;script&gt; và từ chối nếu có',
-              'Decode it: sniff the magic bytes to fail fast, then re-encode with sharp and store the OUTPUT, never the input — anything that is not a pixel does not survive|||Giải mã nó: dò magic bytes để trượt sớm, rồi mã hoá lại bằng sharp và lưu bản RA chứ không lưu bản vào — thứ gì không phải điểm ảnh thì không sống sót',
-              'Only accept files whose magic bytes match the declared extension|||Chỉ nhận file có magic bytes khớp với đuôi đã khai',
+              'Check both the file extension and the client `Content-Type` header before storing|||Kiểm đồng thời đuôi tên file và header `Content-Type` của client trước khi cất giữ',
+              'Scan the raw buffer for `<script>` or `onload` tags and reject matching uploads|||Quét toàn bộ buffer tìm chuỗi `<script>` hoặc `onload` rồi từ chối file vi phạm',
+              'Sniff magic bytes first, then re-encode with `sharp` and store the new output|||Dò magic bytes để trượt sớm, rồi mã hoá lại qua `sharp` và lưu bản xuất ra',
+              'Match `file-type` magic bytes with the extension instead of calling `sharp`|||Khớp magic bytes của `file-type` với phần đuôi file thay vì chạy `sharp`',
             ],
             correctIndex: 2,
+            explanation: 'Magic-byte sniffing is a cheap first filter, while decoding and re-encoding with `sharp` and storing the new output verifies the entire image and strips any embedded or trailing non-pixel payloads. Checking the extension and `Content-Type` trusts strings controlled by the client. Scanning for `<script>` or `onload` is an incomplete blacklist that misses other HTML/JS payloads, and matching `file-type` magic bytes against the extension still lets a `GIF89a` polyglot with a `.gif` name slip through.|||Dò magic bytes giúp loại sớm và rẻ, còn giải mã rồi mã hoá lại bằng `sharp` và lưu bản đầu ra mới thật sự kiểm toàn bộ ảnh và loại bỏ mọi payload không phải điểm ảnh. Kiểm đuôi file và `Content-Type` đều chỉ tin vào chuỗi do client tự khai. Quét chuỗi `<script>` hay `onload` là kiểu danh sách đen dễ bỏ sót payload khác, còn đối chiếu magic bytes của `file-type` với đuôi file vẫn để lọt file lai `GIF89a` đặt tên `.gif`.',
             points: 1,
           },
           {
-            question: 'Eight 758KB PNG files (16000×16000, 256 million pixels each) processed concurrently pushed the server RSS up by 445MB, while eight real 6,85MB photos cost 17MB. Which defence addresses this?|||Tám file PNG 758KB (16000×16000, mỗi file 256 triệu điểm ảnh) xử lý đồng thời đẩy RSS máy chủ lên thêm 445MB, trong khi tám tấm ảnh thật 6,85MB chỉ tốn 17MB. Lớp phòng thủ nào xử lý được chuyện đó?',
+            question: 'Eight 758KB PNG files (16000×16000, 256 million pixels each) processed concurrently pushed the server RSS up by 445MB, while eight real 6.85MB photos cost 17MB. Which defence addresses this?|||Tám file PNG 758KB (16000×16000, mỗi file 256 triệu điểm ảnh) xử lý đồng thời đẩy RSS máy chủ lên thêm 445MB, trong khi tám tấm ảnh thật 6,85MB chỉ tốn 17MB. Lớp phòng thủ nào xử lý được chuyện đó?',
             options: [
-              'A stricter limits.fileSize — 758KB files would be rejected|||Một limits.fileSize chặt hơn — file 758KB sẽ bị từ chối',
-              'A pixel budget (sharp&#39;s limitInputPixels, e.g. 50e6) plus a bounded processing queue — the danger is decoded pixels, not uploaded bytes|||Một hạn mức điểm ảnh (limitInputPixels của sharp, ví dụ 50e6) cộng một hàng đợi xử lý có giới hạn — thứ nguy hiểm là điểm ảnh sau giải mã, không phải byte upload lên',
-              'Rejecting PNG and accepting only JPEG|||Từ chối PNG và chỉ nhận JPEG',
-              'Running sharp in a worker thread so the event loop stays responsive|||Chạy sharp trong worker thread để event loop còn phản hồi',
+              'Lower `limits.fileSize` to 1MB so compressed image bombs get rejected before decoding|||Hạ `limits.fileSize` xuống dưới 1MB để chặn các file bom nén ngay trước khi giải mã',
+              'Set a `limitInputPixels` cap in `sharp` and bound concurrent image decodes|||Đặt trần `limitInputPixels` của `sharp` kèm hàng đợi chặn giải mã song song',
+              'Reject PNG files and accept JPEG uploads, which cannot expand into huge pixel grids|||Từ chối định dạng PNG và nhận ảnh JPEG vì JPEG không nở thành ảnh nhiều điểm ảnh',
+              'Run `sharp` image resizing in worker threads so the event loop stays responsive|||Đẩy bước xử lý ảnh của `sharp` sang worker thread để event loop vẫn kịp phản hồi',
             ],
             correctIndex: 1,
+            explanation: 'Decompression bombs are dangerous because of decoded pixel count, not compressed byte size. Setting `limitInputPixels` (for example `50e6`, below `sharp`\'s default ~268M) rejects oversized dimensions from the header before decoding, and a bounded queue caps concurrent memory spikes. Lowering `limits.fileSize` fails because a 758KB bomb is far smaller than a real 6.85MB photo. JPEG files can also compress huge pixel dimensions into small files, and `sharp` already runs on libvips threads outside the event loop so worker threads do not reduce pixel RAM.|||Bom giải nén nguy hiểm ở số điểm ảnh sau giải mã chứ không phải dung lượng nén. Đặt `limitInputPixels` (ví dụ `50e6`, thấp hơn mức mặc định ~268 triệu của `sharp`) giúp từ chối ngay từ header trước khi giải mã, kết hợp hàng đợi giới hạn số ảnh xử lý song song để chặn đỉnh RAM. Hạ `limits.fileSize` không hiệu quả vì quả bom 758KB nhỏ hơn nhiều so với ảnh thật 6,85MB. Ảnh JPEG vẫn có thể nén kích thước điểm ảnh khổng lồ vào file nhỏ, còn `sharp` vốn đã chạy trên luồng libvips ngoài event loop nên worker thread không giảm được RAM giải mã.',
             points: 1,
           },
           {
             question: 'media.cuongthai.com serves cache-control: public, max-age=31536000, immutable. What makes that safe, and when does it become a bug?|||media.cuongthai.com phục vụ cache-control: public, max-age=31536000, immutable. Điều gì làm nó an toàn, và khi nào nó thành lỗi?',
             options: [
-              'It is safe because Cloudflare revalidates hourly regardless of max-age|||An toàn vì Cloudflare vẫn kiểm lại mỗi giờ bất kể max-age',
-              'It is safe because keys carry a timestamp + random suffix, so a changed image is a NEW key — it becomes a bug the moment a key is overwritten in place, e.g. avatars/u7.jpg|||An toàn vì key mang dấu thời gian + hậu tố ngẫu nhiên, nên ảnh đổi là một key MỚI — nó thành lỗi ngay khi một key bị ghi đè tại chỗ, ví dụ avatars/u7.jpg',
-              'It is safe because ETag lets the browser revalidate cheaply even with immutable|||An toàn vì ETag cho phép trình duyệt kiểm lại rẻ tiền dù có immutable',
-              'It is never safe for user-generated content and should be max-age=300|||Không bao giờ an toàn với nội dung người dùng, nên để max-age=300',
+              'Safe because Cloudflare revalidates hourly despite `max-age`, a bug if edits happen faster|||An toàn vì Cloudflare vẫn tự kiểm lại mỗi giờ dù có `max-age`, lỗi khi sửa nhanh hơn',
+              'Safe because each change gets a new key, a bug if `avatars/u7.jpg` is overwritten|||An toàn vì mỗi lần đổi dùng key mới, lỗi khi ghi đè tại chỗ như `avatars/u7.jpg`',
+              'Safe because `ETag` lets browsers revalidate cheaply, a bug whenever `ETag` is missing|||An toàn vì `ETag` cho trình duyệt kiểm lại rẻ tiền, lỗi khi server không gửi `ETag`',
+              'Unsafe for user uploads overall, a bug whenever `max-age` exceeds a few minutes|||Không an toàn với ảnh người dùng, lỗi ngay khi `max-age` vượt quá vài phút',
             ],
             correctIndex: 1,
+            explanation: 'Keys include a timestamp and random suffix, so an updated file is written to a new key and cached URLs do not go stale. If you overwrite a mutable key in place (such as `avatars/u7.jpg`), browsers and CDNs can keep serving the old file for up to a year. Cloudflare honors `max-age` rather than revalidating hourly, `immutable` tells browsers to skip conditional `ETag` revalidation during `max-age`, and long-lived immutable caching works well for user uploads when keys are unique per version.|||Key chứa dấu thời gian và hậu tố ngẫu nhiên nên mỗi lần đổi ảnh sẽ tạo một key mới, giúp URL đã cache không bị cũ. Nếu bạn ghi đè tại chỗ lên một key khả biến (như `avatars/u7.jpg`), trình duyệt và CDN có thể giữ bản cũ tới một năm. Cloudflare tôn trọng `max-age` chứ không kiểm lại mỗi giờ, cờ `immutable` bảo trình duyệt bỏ qua cả bước kiểm lại bằng `ETag` trong suốt `max-age`, và cache dài hạn vẫn an toàn cho nội dung người dùng miễn là mỗi phiên bản có key riêng.',
             points: 1,
           },
         ],

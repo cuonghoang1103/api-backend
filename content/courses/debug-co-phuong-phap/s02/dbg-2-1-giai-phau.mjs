@@ -3,7 +3,7 @@
  * "thư viện" giả trong node_modules/mini-tien; lọc dòng của mình bằng grep. Đúng 10 dòng "at" = Error.stackTraceLimit mặc định.
  * Không trùng web-foundations 10.2 (stack trace qua 3 tệp mức nhập môn) — ở đây: frame trên cùng ≠ nguyên nhân, lọc, giới hạn.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const MA = `<pre><code class="language-js">// node_modules/mini-tien/index.js — "someone else's" library: format VND
 function dinhDang(soTien) {
@@ -55,9 +55,9 @@ const OUT_LOC = `<div class="out">$ node app.js 2&gt;&amp;1 | grep -E "^\\s+at "
     at Object.&lt;anonymous&gt; (/private/tmp/dbg-lab/ch2/2-1/app.js:7:13)</div>`;
 
 const NGUON = [
-  nguon('🟢', 'Node.js — Errors: error.stack and Error.stackTraceLimit', 'Định dạng mỗi dòng "at …", và giới hạn mặc định 10 khung.', 'https://nodejs.org/api/errors.html#errorstack'),
-  nguon('📗', 'MDN — Call stack', 'Ngăn xếp lời gọi là gì, giải thích ngắn gọn.', 'https://developer.mozilla.org/en-US/docs/Glossary/Call_stack'),
-  lienKet({ khoa: 'web-foundations', bai: 'wf-10-2-reading-errors-debugging', title: 'Web Foundations 10.2 — đọc một stack trace qua ba tệp', sub: 'Bản nhập môn. Bài này thêm: frame trên cùng không phải nguyên nhân, lọc theo dự án, giới hạn số khung.', cta: 'Mở bài →' }),
+  nguon('🟢', 'Node.js — Errors: error.stack and Error.stackTraceLimit', 'The format of each "at …" line, and the default limit of 10 frames.|||Định dạng mỗi dòng "at …", và giới hạn mặc định 10 khung.', 'https://nodejs.org/api/errors.html#errorstack'),
+  nguon('📗', 'MDN — Call stack', 'What a call stack is, briefly explained.|||Ngăn xếp lời gọi là gì, giải thích ngắn gọn.', 'https://developer.mozilla.org/en-US/docs/Glossary/Call_stack'),
+  lienKet({ khoa: 'web-foundations', bai: 'wf-10-2-reading-errors-debugging', title: 'Web Foundations 10.2 — Reading errors & the debugging loop|||Web Foundations 10.2 — đọc một stack trace qua ba tệp', sub: 'The introduction. This lesson adds: the top frame is not the cause, filtering by project, limiting the number of frames.|||Bản nhập môn. Bài này thêm: frame trên cùng không phải nguyên nhân, lọc theo dự án, giới hạn số khung.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -137,7 +137,7 @@ ${OUT_LOC}
 <li>Filter out library and runtime frames (<code>grep -v node_modules</code>, your Java package name).</li>
 <li>Node keeps only 10 frames by default; raise it with <code>--stack-trace-limit</code>.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Bài 2.1</span>
@@ -209,7 +209,7 @@ ${OUT_LOC}
 <li>Lọc bỏ frame thư viện và môi trường chạy (<code>grep -v node_modules</code>, tên package Java của bạn).</li>
 <li>Node chỉ giữ 10 frame theo mặc định; tăng bằng <code>--stack-trace-limit</code>.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

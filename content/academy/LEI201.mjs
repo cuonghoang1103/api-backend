@@ -24,7 +24,7 @@ const taiLieu = doc('lei201-0-0-tai-lieu', '📚 Course materials & references||
 </ul>
 <h3>🌐 Official / free legal texts</h3>
 <ul>
-<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Luật Doanh nghiệp 2020, Luật Đầu tư 2020, Luật Chứng khoán 2019 — Cổng thông tin Chính phủ</a></li>
+<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Law on Enterprises 2020, Law on Investment 2020, Law on Securities 2019 — Government portal</a></li>
 <li><a href="https://thuvienphapluat.vn/" target="_blank" rel="noopener">Thư Viện Pháp Luật — searchable Vietnamese legal database</a></li>
 </ul>
 <h3>▶️ YouTube channels</h3>
@@ -34,8 +34,8 @@ const taiLieu = doc('lei201-0-0-tai-lieu', '📚 Course materials & references||
 </ul>
 <h3>🛠️ Tools</h3>
 <ul>
-<li><a href="https://dangkykinhdoanh.gov.vn/" target="_blank" rel="noopener">Cổng thông tin quốc gia về đăng ký doanh nghiệp</a> — look up real company filings</li>
-<li><a href="https://www.ssc.gov.vn/" target="_blank" rel="noopener">Uỷ ban Chứng khoán Nhà nước (SSC)</a> — securities regulator, enforcement bulletins</li>
+<li><a href="https://dangkykinhdoanh.gov.vn/" target="_blank" rel="noopener">National Business Registration Portal</a> — look up real company filings</li>
+<li><a href="https://www.ssc.gov.vn/" target="_blank" rel="noopener">State Securities Commission (SSC)</a> — securities regulator, enforcement bulletins</li>
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>
 <ol>
@@ -155,14 +155,14 @@ const c2 = doc('lei201-2-1-khung-phap-ly', '2.1 — Vietnam\'s corporate & inves
   [[
     `<span class="eyebrow">LEI201 · Chapter 2 · Lesson 2.1</span>
 <h2>Vietnam's corporate &amp; investment law framework</h2>
-<h3>Business entity types — Luật Doanh nghiệp 2020</h3>
+<h3>Business entity types — Law on Enterprises 2020</h3>
 <ul>
 <li><strong>Limited liability company (Công ty TNHH)</strong> — 1–50 members, liability capped at capital contributed; no public share issuance.</li>
 <li><strong>Joint-stock company (Công ty cổ phần)</strong> — at least 3 shareholders, capital divided into shares, the only form allowed to issue shares publicly / list on an exchange.</li>
 <li><strong>Partnership (Công ty hợp danh)</strong> — at least 2 general partners with unlimited personal liability.</li>
 <li><strong>Private/sole enterprise (Doanh nghiệp tư nhân)</strong> — one owner, unlimited personal liability, no separate legal personality from the owner.</li>
 </ul>
-<h3>Investment procedures — Luật Đầu tư 2020</h3>
+<h3>Investment procedures — Law on Investment 2020</h3>
 <ul>
 <li><strong>Conditional business lines (ngành nghề kinh doanh có điều kiện)</strong> — sectors requiring a license/permit beyond registration (banking, education, healthcare...).</li>
 <li><strong>Investment registration certificate (Giấy chứng nhận đăng ký đầu tư)</strong> — required for foreign-invested projects and some domestic projects above a scale threshold, on top of the business registration certificate.</li>
@@ -455,7 +455,7 @@ const c8 = doc('lei201-8-1-tuan-thu-chong-tham-nhung', '8.1 — Compliance, anti
 <li><strong>Detect</strong> — internal audit, whistleblower hotlines, transaction monitoring.</li>
 <li><strong>Respond</strong> — investigation procedures, disciplinary action, self-reporting to regulators when required.</li>
 </ul>
-<h3>Anti-corruption — Luật Phòng, chống tham nhũng</h3>
+<h3>Anti-corruption — Law on Anti-Corruption (Luật Phòng, chống tham nhũng)</h3>
 <p>Corruption risk isn't limited to bribing a government official (public-sector bribery) — <strong>private-sector (commercial) bribery</strong>, such as kickbacks to a purchasing manager at another company, is increasingly covered by Vietnamese law and by most multinational compliance policies, because it distorts fair competition the same way public bribery does.</p>
 <h3>A framework for analyzing any business-ethics case</h3>
 <pre><code>1. ISSUE        - what actually happened, in one sentence, no spin
@@ -509,15 +509,15 @@ export default {
     requirements: 'Không yêu cầu kiến thức luật trước đó. Nên đọc trước Luật Doanh nghiệp 2020 và Luật Đầu tư 2020 trên FLM/Thư Viện Pháp Luật để dễ theo dõi các ví dụ.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, văn bản luật, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Luật vs đạo đức, mô hình sàn-trần, lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan luật & đạo đức|||Chapter 1 — Overview of law & ethics', description: 'Nguồn luật, mô hình sàn pháp lý – trần đạo đức.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Khung pháp lý doanh nghiệp VN|||Chapter 2 — Vietnam corporate law framework', description: 'Luật Doanh nghiệp, Luật Đầu tư, loại hình DN.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Đạo đức kinh doanh & lý thuyết|||Chapter 3 — Business ethics & theories', description: 'Crane & Matten: vị lợi, nghĩa vụ, đức hạnh, stakeholder.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — CSR & ESG|||Chapter 4 — CSR & ESG', description: 'Kim tự tháp Carroll, tiêu chí ESG.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Đạo đức đầu tư & chứng khoán|||Chapter 5 — Investment & securities ethics', description: 'Giao dịch nội gián, thao túng, CFA Ethics.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Quản trị công ty & cổ đông|||Chapter 6 — Corporate governance & shareholders', description: 'HĐQT, Ban kiểm soát, bảo vệ cổ đông thiểu số.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Hợp đồng, SHTT & tranh chấp|||Chapter 7 — Contracts, IP & disputes', description: 'Hợp đồng, sở hữu trí tuệ, giải quyết tranh chấp.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Tuân thủ & chống tham nhũng|||Chapter 8 — Compliance & anti-corruption', description: 'Chương trình tuân thủ, khung phân tích tình huống.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, văn bản luật, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Luật vs đạo đức, mô hình sàn-trần, lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — Overview of law & ethics|||Chương 1 — Tổng quan luật & đạo đức', description: 'Nguồn luật, mô hình sàn pháp lý – trần đạo đức.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Vietnam corporate law framework|||Chương 2 — Khung pháp lý doanh nghiệp VN', description: 'Luật Doanh nghiệp, Luật Đầu tư, loại hình DN.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Business ethics & theories|||Chương 3 — Đạo đức kinh doanh & lý thuyết', description: 'Crane & Matten: vị lợi, nghĩa vụ, đức hạnh, stakeholder.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — CSR & ESG|||Chương 4 — CSR & ESG', description: 'Kim tự tháp Carroll, tiêu chí ESG.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Investment & securities ethics|||Chương 5 — Đạo đức đầu tư & chứng khoán', description: 'Giao dịch nội gián, thao túng, CFA Ethics.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Corporate governance & shareholders|||Chương 6 — Quản trị công ty & cổ đông', description: 'HĐQT, Ban kiểm soát, bảo vệ cổ đông thiểu số.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Contracts, IP & disputes|||Chương 7 — Hợp đồng, SHTT & tranh chấp', description: 'Hợp đồng, sở hữu trí tuệ, giải quyết tranh chấp.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Compliance & anti-corruption|||Chương 8 — Tuân thủ & chống tham nhũng', description: 'Chương trình tuân thủ, khung phân tích tình huống.', lessons: [c8, c8q] },
   ],
 };

@@ -1,0 +1,11 @@
+{
+"02334427619df0e5": "Why \"engineering\", the 4 CLOs, the 3-module roadmap.",
+"1c50d589c4cdc20b": "Testing/debugging, design principles, project management.",
+"2e95ff0ee96d97d7": "The SDLC and process models (waterfall, iterative, Agile/Scrum); GenAI in the SDLC (code/test/debug/docs, ethics/security/IP); UML (use case, class + multiplicity, sequence, state machine); coding standards and clean code; test levels (unit through acceptance), TDD, V&V, systematic debugging; design principles (cohesion/coupling, SOLID, DRY) and design patterns; project management (triple constraint, estimation, tracking, teamwork).",
+"3096a37e759ccc36": "Final exam review in the exact format of the papers: a map of the 50-question TE, 5 types of 120-minute PE questions, and mock papers with solutions.",
+"8ff4503a02bf6859": "Basic programming knowledge (any language) is recommended. No prior software engineering background is needed.",
+"c97d6004799cdef7": "The textbook and slides on FLM, books, official documentation, YouTube, tools, a roadmap.",
+"da719778274fce47": "The life cycle, waterfall/Scrum, GenAI across the SDLC.",
+"e18f6c4c00734f2b": "<strong>SWE202c — Introduction to Software Engineering</strong> (Software Engineering major, Term 3). It pairs classic foundations with modern AI: <strong>the SDLC &amp; processes (waterfall/Scrum)</strong>, <strong>Generative AI across the life cycle</strong> (generating code, tests, debugging and documentation, used responsibly), <strong>UML modeling</strong> (use case, class, sequence, state machine), <strong>testing &amp; debugging</strong>, and <strong>design principles + project management</strong>. It follows the FLM syllabus (4 CLOs), is bilingual, and includes exercises.",
+"fb0a217cee6c5256": "MOOC 4: analysis → design, sequence/state diagrams, the SOLID principles, GoF design patterns, quality assurance, project management."
+}

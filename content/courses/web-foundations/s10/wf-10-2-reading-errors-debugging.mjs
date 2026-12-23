@@ -132,16 +132,16 @@ ${ra(OUT['_t10/out/bisect'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">error message</span><span class="v">thông điệp lỗi.</span></div>
-  <div class="kv"><span class="k">stack trace</span><span class="v">vệt ngăn xếp — chuỗi lời gọi dẫn tới lỗi.</span></div>
-  <div class="kv"><span class="k">file:line:column</span><span class="v">tệp:dòng:cột.</span></div>
-  <div class="kv"><span class="k">uncaught / unhandled rejection</span><span class="v">lỗi không bắt / promise bị từ chối không xử lý.</span></div>
+  <div class="kv"><span class="k">error message</span><span class="v">thông điệp lỗi — what the program says went wrong.</span></div>
+  <div class="kv"><span class="k">stack trace</span><span class="v">vệt ngăn xếp — the chain of calls leading to the error.</span></div>
+  <div class="kv"><span class="k">file:line:column</span><span class="v">tệp:dòng:cột — where the error is.</span></div>
+  <div class="kv"><span class="k">uncaught / unhandled rejection</span><span class="v">An error nobody caught / a rejected promise nobody handled.</span></div>
   <div class="kv"><span class="k">cause</span><span class="v">nguyên nhân gốc — <code>new Error(msg, { cause })</code>.</span></div>
-  <div class="kv"><span class="k">breakpoint</span><span class="v">điểm dừng.</span></div>
-  <div class="kv"><span class="k">step over / into</span><span class="v">chạy qua / đi vào hàm.</span></div>
-  <div class="kv"><span class="k">hypothesis</span><span class="v">giả thuyết.</span></div>
-  <div class="kv"><span class="k">reproduce</span><span class="v">tái hiện lỗi.</span></div>
-  <div class="kv"><span class="k">git bisect</span><span class="v">tìm commit gây lỗi bằng chia đôi.</span></div>
+  <div class="kv"><span class="k">breakpoint</span><span class="v">điểm dừng — the program pauses there.</span></div>
+  <div class="kv"><span class="k">step over / into</span><span class="v">chạy qua / đi vào hàm — run past / go inside the function.</span></div>
+  <div class="kv"><span class="k">hypothesis</span><span class="v">giả thuyết — a guess you can test.</span></div>
+  <div class="kv"><span class="k">reproduce</span><span class="v">tái hiện lỗi — making the bug happen again.</span></div>
+  <div class="kv"><span class="k">git bisect</span><span class="v">tìm commit gây lỗi bằng chia đôi — finds the commit that caused the bug by halving.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

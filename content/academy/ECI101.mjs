@@ -256,10 +256,10 @@ export default {
     requirements: 'Toán/vật lý phổ thông (điện cơ bản). Nên cài Multisim hoặc dùng mô phỏng mạch trực tuyến (Falstad).',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Điện tử, áp/dòng/trở, Ohm.', lessons: [intro] },
-    { title: 'Chương 1 — Thụ động & định luật|||Chapter 1 — Passives & laws', description: 'R/L/C, Ohm, Kirchhoff, chia áp.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Diode & transistor|||Chapter 2 — Diodes & transistors', description: 'Chỉnh lưu, khoá & khuếch đại.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Khuếch đại, nguồn & dao động|||Chapter 3 — Amp, supply & oscillator', description: 'Op-amp, bộ nguồn, oscillator, Multisim.', lessons: [c3, c3q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Điện tử, áp/dòng/trở, Ohm.', lessons: [intro] },
+    { title: 'Chapter 1 — Passives & laws|||Chương 1 — Thụ động & định luật', description: 'R/L/C, Ohm, Kirchhoff, chia áp.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Diodes & transistors|||Chương 2 — Diode & transistor', description: 'Chỉnh lưu, khoá & khuếch đại.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Amp, supply & oscillator|||Chương 3 — Khuếch đại, nguồn & dao động', description: 'Op-amp, bộ nguồn, oscillator, Multisim.', lessons: [c3, c3q] },
   ],
 };

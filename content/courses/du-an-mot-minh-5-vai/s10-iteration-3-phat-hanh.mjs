@@ -64,7 +64,7 @@ const QUIZ10 = [
       'Increase container RAM to 64 GB while keeping /actuator/heapdump public|||Tăng RAM container lên 64 GB và vẫn để công khai /actuator/heapdump',
     ],
     1,
-    'Exposing * is a severe misconfiguration even when /actuator/env masks secret values (it still leaks config structure/paths, and /heapdump can leak secrets in RAM); enforcing maxPageSize blocks 1-click OWASP API4 resource exhaustion. Lessons 10.2 &amp; 10.3.|||Mở * luôn là lỗi cấu hình nghiêm trọng kể cả khi /actuator/env che giá trị bí mật (vẫn lộ cấu trúc cấu hình/đường dẫn, còn /heapdump có thể chứa bí mật trong RAM); khoá trần maxPageSize chặn đòn cạn tài nguyên OWASP API4. Bài 10.2 &amp; 10.3.'),
+    'Exposing * is a severe misconfiguration even when /actuator/env masks secret values (it still leaks config structure/paths, and /heapdump can leak secrets in RAM); enforcing maxPageSize blocks 1-click OWASP API4 resource exhaustion. Lessons 10.2 & 10.3.|||Mở * luôn là lỗi cấu hình nghiêm trọng kể cả khi /actuator/env che giá trị bí mật (vẫn lộ cấu trúc cấu hình/đường dẫn, còn /heapdump có thể chứa bí mật trong RAM); khoá trần maxPageSize chặn đòn cạn tài nguyên OWASP API4. Bài 10.2 & 10.3.'),
 
   Q('dm5-10-q6',
     'Why must your pre-demo performance check use a right-sized synthetic dataset (e.g., 5,000–20,000 rows) AND measure p95 latency rather than relying on 5 demo rows and averages?|||Vì sao kiểm tra hiệu năng trước demo phải dùng dữ liệu giả quy mô vừa đủ (vd 5.000–20.000 dòng) VÀ đo phân vị p95 thay vì chỉ dùng 5 dòng mẫu và số trung bình?',
@@ -97,10 +97,10 @@ const QUIZ10 = [
       'Never use Docker volumes for databases|||Không bao giờ dùng Docker volume cho cơ sở dữ liệu',
     ],
     1,
-    'All five of GitLab\'s backup mechanisms failed when needed because restores were not verified routinely — proving why clean-machine &amp; restore drills are mandatory DoD items. Lesson 10.4.|||Cả năm cơ chế sao lưu của GitLab đều trục trặc khi cần vì không được kiểm thử phục hồi định kỳ — chứng minh vì sao diễn tập máy sạch &amp; restore là mục DoD bắt buộc. Bài 10.4.'),
+    'All five of GitLab\'s backup mechanisms failed when needed because restores were not verified routinely — proving why clean-machine & restore drills are mandatory DoD items. Lesson 10.4.|||Cả năm cơ chế sao lưu của GitLab đều trục trặc khi cần vì không được kiểm thử phục hồi định kỳ — chứng minh vì sao diễn tập máy sạch & restore là mục DoD bắt buộc. Bài 10.4.'),
 
   Q('dm5-10-q9',
-    'How should you determine the Server Hardware Requirements (Minimum / Recommended RAM &amp; CPU) in Report 6 Section 2.1?|||Bạn nên xác định thông số Server Hardware Requirements (RAM &amp; CPU Tối thiểu / Khuyến nghị) trong Report 6 mục 2.1 bằng cách nào?',
+    'How should you determine the Server Hardware Requirements (Minimum / Recommended RAM & CPU) in Report 6 Section 2.1?|||Bạn nên xác định thông số Server Hardware Requirements (RAM & CPU Tối thiểu / Khuyến nghị) trong Report 6 mục 2.1 bằng cách nào?',
     [
       'Copy the exact hardware table from the sample group\'s template to save time|||Chép nguyên bảng phần cứng từ bài mẫu nhóm khác cho nhanh',
       'Guess 16 GB RAM and 8 vCPU so the system sounds enterprise-grade|||Đoán đại 16 GB RAM và 8 vCPU nghe cho hoành tráng',
@@ -108,18 +108,18 @@ const QUIZ10 = [
       'Run docker stats --no-stream once while the app is idle and use that number directly|||Chạy docker stats --no-stream đúng một lần lúc app đang nhàn rỗi rồi lấy luôn số đó',
     ],
     2,
-    'Periodic docker stats sampling under load captures the true peak (unlike a single snapshot), letting you defend every hardware number confidently when examiners ask "Why 4 GB RAM?". Lessons 10.3 &amp; 10.5.|||Lấy mẫu docker stats định kỳ suốt đợt tải mới bắt được đỉnh thật (khác với chụp 1 phát), giúp bạn tự tin trả lời khi hội đồng hỏi "Sao cần 4 GB RAM?". Bài 10.3 &amp; 10.5.'),
+    'Periodic docker stats sampling under load captures the true peak (unlike a single snapshot), letting you defend every hardware number confidently when examiners ask "Why 4 GB RAM?". Lessons 10.3 & 10.5.|||Lấy mẫu docker stats định kỳ suốt đợt tải mới bắt được đỉnh thật (khác với chụp 1 phát), giúp bạn tự tin trả lời khi hội đồng hỏi "Sao cần 4 GB RAM?". Bài 10.3 & 10.5.'),
 
   Q('dm5-10-q10',
     'Which combination of practices makes Report 6 Section 3 (User Manual) pass both ISO/IEC/IEEE 26514 quality and strict FPT defense scrutiny?|||Tổ hợp thực hành nào giúp Report 6 mục 3 (User Manual) vừa đạt chất lượng ISO/IEC/IEEE 26514 vừa vượt qua sự soi xét gắt của hội đồng FPT?',
     [
       'Paste 40 full-screen screenshots from Iteration 1 with real student emails visible and no captions|||Dán 40 ảnh toàn màn hình chụp từ Iteration 1 còn nguyên email sinh viên thật và không có caption',
       'Document only the Student role because it is the most common user|||Chỉ viết cho mỗi vai Student vì đó là người dùng đông nhất',
-      'Include a Role-to-Section map for ALL roles (including Admin/Lecturer &amp; v2 IoT/AI), keep 100% screen/button label parity with SRS &amp; final UI, pair every 5-part feature card with 1440px final-build screenshots carrying numbered callouts ①②③④ matching Steps 1–4, redact PII/tokens, and validate via the UAT Stranger Test|||Có bảng Vai trò → Mục đọc cho TẤT CẢ vai (gồm Admin/Lecturer &amp; v2 IoT/AI), giữ khớp tên màn/nút 100% với SRS &amp; UI cuối, mỗi chức năng 5 phần kèm ảnh 1440px bản cuối có vòng số ①②③④ khớp Step 1–4, che PII/token và kiểm chứng qua Phép thử người lạ khi UAT',
+      'Include a Role-to-Section map for ALL roles (including Admin/Lecturer & v2 IoT/AI), keep 100% screen/button label parity with SRS & final UI, pair every 5-part feature card with 1440px final-build screenshots carrying numbered callouts ①②③④ matching Steps 1–4, redact PII/tokens, and validate via the UAT Stranger Test|||Có bảng Vai trò → Mục đọc cho TẤT CẢ vai (gồm Admin/Lecturer & v2 IoT/AI), giữ khớp tên màn/nút 100% với SRS & UI cuối, mỗi chức năng 5 phần kèm ảnh 1440px bản cuối có vòng số ①②③④ khớp Step 1–4, che PII/token và kiểm chứng qua Phép thử người lạ khi UAT',
       'Write User Manual in Vietnamese even though Report 1–5 are in English|||Viết User Manual bằng tiếng Việt dù Report 1–5 đều viết tiếng Anh',
     ],
     2,
-    'Complete role coverage, 100% SRS-UI label parity, callout-matched final screenshots (①②③④ ↔ Steps 1–4), clean synthetic data, honest AI/IoT limits, and UAT Stranger Test verification eliminate all 7 classic Report 6 traps. Lesson 10.5 &amp; Lab 10.6.|||Đủ mọi vai, khớp tên 100% SRS–UI, ảnh bản cuối đánh số khớp bước (①②③④ ↔ Step 1–4), dữ liệu giả sạch, nêu rõ giới hạn AI/IoT và kiểm qua Phép thử người lạ loại bỏ sạch 7 bẫy kinh điển ở Report 6. Bài 10.5 &amp; Lab 10.6.'),
+    'Complete role coverage, 100% SRS-UI label parity, callout-matched final screenshots (①②③④ ↔ Steps 1–4), clean synthetic data, honest AI/IoT limits, and UAT Stranger Test verification eliminate all 7 classic Report 6 traps. Lesson 10.5 & Lab 10.6.|||Đủ mọi vai, khớp tên 100% SRS–UI, ảnh bản cuối đánh số khớp bước (①②③④ ↔ Step 1–4), dữ liệu giả sạch, nêu rõ giới hạn AI/IoT và kiểm qua Phép thử người lạ loại bỏ sạch 7 bẫy kinh điển ở Report 6. Bài 10.5 & Lab 10.6.'),
 ];
 
 export default {

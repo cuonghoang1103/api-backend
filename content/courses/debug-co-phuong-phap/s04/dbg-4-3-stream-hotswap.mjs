@@ -4,7 +4,7 @@
  * HotSwap bằng `redefine` (sửa thân hàm: OK; thêm hàm: "add method not implemented"); `reenter` = Drop Frame + step into;
  * Force Return bằng Jdi.java (ThreadReference.forceEarlyReturn — đúng lời gọi IntelliJ dùng). Phiên: s43.txt, s43b.txt, jdi-fr.out.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { DATCHO_SV, EMAIL } from './_ma-4.mjs';
 
 const ma = (s, lang = 'java') => `<pre><code class="language-${lang}">${s}</code></pre>`;
@@ -99,11 +99,11 @@ return repo.findByBatDauBetweenOrderByBatDau(tu, tu.plus(7, ChronoUnit.DAYS)).st
     .toList();     // then evaluate dem[0] and dem[1]: 7 and 6</code></pre>`;
 
 const NGUON = [
-  nguon('🌊', 'IntelliJ IDEA — Analyze Java Stream operations (Trace Current Stream Chain)', 'Xem từng bước của stream: phần tử nào qua, phần tử nào bị loại.', 'https://www.jetbrains.com/help/idea/analyze-java-stream-operations.html'),
-  nguon('🔁', 'IntelliJ IDEA — Alter the program’s execution flow', 'Reset Frame (trước gọi Drop Frame), Force Return, Throw Exception.', 'https://www.jetbrains.com/help/idea/altering-the-program-s-execution-flow.html'),
-  nguon('♻️', 'IntelliJ IDEA — Reload modified classes (HotSwap)', 'Recompile khi đang debug; giới hạn: chỉ đổi thân hàm.', 'https://www.jetbrains.com/help/idea/altering-the-program-s-execution-flow.html#reload_classes'),
-  nguon('☕', 'Oracle — JDI ThreadReference.forceEarlyReturn / VirtualMachine.redefineClasses', 'API mà Force Return và HotSwap gọi xuống JVM.', 'https://docs.oracle.com/en/java/javase/25/docs/api/jdk.jdi/com/sun/jdi/VirtualMachine.html#redefineClasses(java.util.Map)'),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-3-3-buoc-va-quan-sat', title: 'Bài 3.3 — Restart Frame trong VS Code', sub: 'Cùng ý tưởng ở Node.js — và vì sao nó từ chối với hàm async.', cta: 'Mở bài →' }),
+  nguon('🌊', 'IntelliJ IDEA — Analyze Java Stream operations (Trace Current Stream Chain)', 'Seeing each step of a stream: which elements pass and which are dropped.|||Xem từng bước của stream: phần tử nào qua, phần tử nào bị loại.', 'https://www.jetbrains.com/help/idea/analyze-java-stream-operations.html'),
+  nguon('🔁', 'IntelliJ IDEA — Alter the program’s execution flow', 'Reset Frame (formerly Drop Frame), Force Return, Throw Exception.|||Reset Frame (trước gọi Drop Frame), Force Return, Throw Exception.', 'https://www.jetbrains.com/help/idea/altering-the-program-s-execution-flow.html'),
+  nguon('♻️', 'IntelliJ IDEA — Reload modified classes (HotSwap)', 'Recompiling while debugging; the limit: only method bodies may change.|||Recompile khi đang debug; giới hạn: chỉ đổi thân hàm.', 'https://www.jetbrains.com/help/idea/altering-the-program-s-execution-flow.html#reload_classes'),
+  nguon('☕', 'Oracle — JDI ThreadReference.forceEarlyReturn / VirtualMachine.redefineClasses', 'The API that Force Return and HotSwap call down in the JVM.|||API mà Force Return và HotSwap gọi xuống JVM.', 'https://docs.oracle.com/en/java/javase/25/docs/api/jdk.jdi/com/sun/jdi/VirtualMachine.html#redefineClasses(java.util.Map)'),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-3-3-buoc-va-quan-sat', title: 'Lesson 3.3 — Stepping and inspecting: step into/over/out, watch, debug console|||Bài 3.3 — Restart Frame trong VS Code', sub: 'The same idea in Node.js, and why it refuses async functions.|||Cùng ý tưởng ở Node.js — và vì sao nó từ chối với hàm async.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -184,7 +184,7 @@ ${OUT_FORCE}
 <li>Reset Frame does not undo database writes or other side effects.</li>
 <li>Force Return / Throw Exception simulate failing dependencies — great for finding untested fallback branches.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 4 · Bài 4.3</span>
@@ -257,7 +257,7 @@ ${OUT_FORCE}
 <li>Reset Frame không hoàn tác ghi database hay tác dụng phụ khác.</li>
 <li>Force Return / Throw Exception giả lập phụ thuộc bị lỗi — rất hợp để tìm nhánh dự phòng chưa được test.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

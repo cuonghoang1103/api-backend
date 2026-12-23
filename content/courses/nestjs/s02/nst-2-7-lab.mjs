@@ -7,18 +7,18 @@
  * hơn 4 triệu lệnh trong 45 phút, lỗ hơn 460 triệu USD (SEC, thông cáo 2013-222, 16/10/2013).
  */
 import G27 from '../giang/nst-02-7.mjs';
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'online-payments', bai: 'pay-12-2-tich-hop', title: 'Thanh toán trực tuyến 12.2 — Hai cổng sau một giao diện chung', sub: 'Phía nghiệp vụ của lab này: webhook, idempotency, đối soát khi có nhiều cổng.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-3-5-lab-test-double', title: 'Testing — Lab 3: Đồ đóng thế trung thực', sub: 'FakeGateway ghi lại lời gọi — một "fake" đúng nghĩa.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'online-payments', bai: 'pay-12-2-tich-hop', title: 'Online Payments 12.2 — Integrate two gateways behind one interface|||Thanh toán trực tuyến 12.2 — Hai cổng sau một giao diện chung', sub: 'The business side of this lab: webhooks, idempotency, reconciliation with several gateways.|||Phía nghiệp vụ của lab này: webhook, idempotency, đối soát khi có nhiều cổng.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-3-5-lab-test-double', title: 'Testing — Lab 3: Honest doubles|||Testing — Lab 3: Đồ đóng thế trung thực', sub: 'FakeGateway records its calls: a "fake" in the exact sense.|||FakeGateway ghi lại lời gọi — một "fake" đúng nghĩa.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('🏛️', 'SEC — SEC Charges Knight Capital With Violations of Market Access Rule (2013-222)', 'Sự cố 01/08/2012: hơn 4 triệu lệnh trong 45 phút cho 212 lệnh khách, lỗ hơn 460 triệu USD.', 'https://www.sec.gov/news/press-release/2013-222'),
-  nguon('📘', 'NestJS Docs — Custom providers: factory providers', 'useFactory + inject — lõi của lab.', 'https://docs.nestjs.com/fundamentals/custom-providers#factory-providers-usefactory'),
+  nguon('🏛️', 'SEC — SEC Charges Knight Capital With Violations of Market Access Rule (2013-222)', 'The incident of 01/08/2012: over 4 million orders in 45 minutes for 212 customer orders, a loss above 460 million USD.|||Sự cố 01/08/2012: hơn 4 triệu lệnh trong 45 phút cho 212 lệnh khách, lỗ hơn 460 triệu USD.', 'https://www.sec.gov/news/press-release/2013-222'),
+  nguon('📘', 'NestJS Docs — Custom providers: factory providers', 'useFactory + inject: the core of the lab.|||useFactory + inject — lõi của lab.', 'https://docs.nestjs.com/fundamentals/custom-providers#factory-providers-usefactory'),
 ].join('\n');
 const MA_PAY = "import { Injectable, Logger, Module } from '@nestjs/common';\n\n// Hợp đồng — service chỉ biết cái này\nexport abstract class PaymentGateway {\n  abstract readonly ten: string;\n  abstract charge(orderId: string, vnd: number): Promise<{ ok: boolean; maGd: string }>;\n}\n\n@Injectable() export class VnpayGateway extends PaymentGateway {\n  readonly ten = 'vnpay';\n  async charge(orderId: string, vnd: number) { return { ok: true, maGd: `VNP-${orderId}-${vnd}` }; }\n}\n@Injectable() export class MomoGateway extends PaymentGateway {\n  readonly ten = 'momo';\n  async charge(orderId: string, vnd: number) { return { ok: vnd <= 50_000_000, maGd: `MOMO-${orderId}` }; }\n}\n@Injectable() export class FakeGateway extends PaymentGateway {\n  readonly ten = 'fake';\n  readonly daGoi: Array<[string, number]> = [];\n  async charge(orderId: string, vnd: number) { this.daGoi.push([orderId, vnd]); return { ok: true, maGd: 'FAKE' }; }\n}\n\nexport const PAYMENT_PROVIDER = 'PAYMENT_PROVIDER';          // token cho giá trị cấu hình\n\nexport function chonGateway(ten: string | undefined, vnpay: VnpayGateway, momo: MomoGateway, fake: FakeGateway) {\n  const bang: Record<string, PaymentGateway> = { vnpay, momo, fake };\n  const gw = ten && bang[ten];\n  if (!gw) throw new Error(`PAYMENT_PROVIDER=\"${ten}\" không hợp lệ (vnpay | momo | fake)`);\n  new Logger('PaymentModule').log(`dùng cổng ${gw.ten}`);\n  return gw;\n}\n\n@Module({\n  providers: [\n    VnpayGateway, MomoGateway, FakeGateway,\n    { provide: PAYMENT_PROVIDER, useFactory: () => process.env.PAYMENT_PROVIDER },\n    { provide: PaymentGateway, useFactory: chonGateway, inject: [PAYMENT_PROVIDER, VnpayGateway, MomoGateway, FakeGateway] },\n  ],\n  exports: [PaymentGateway],\n})\nexport class PaymentModule {}";
 const MA_ORD = "import { BadRequestException, Body, Controller, HttpCode, Injectable, Module, Post } from '@nestjs/common';\nimport { PaymentGateway, PaymentModule } from './payment.js';\n\n@Injectable() export class OrdersService {\n  private n = 0;\n  constructor(private readonly gw: PaymentGateway) {}           // ← không biết vnpay hay momo\n  async tao(vnd: number) {\n    if (!Number.isInteger(vnd) || vnd <= 0) throw new BadRequestException('vnd phải là số nguyên dương');\n    const id = `DH${++this.n}`;\n    const kq = await this.gw.charge(id, vnd);\n    return { id, vnd, congThanhToan: this.gw.ten, ...kq };\n  }\n}\n@Controller('orders') export class OrdersController {\n  constructor(private readonly orders: OrdersService) {}\n  @Post() @HttpCode(201) tao(@Body() b: { vnd: number }) { return this.orders.tao(b?.vnd); }\n}\n@Module({ imports: [PaymentModule], controllers: [OrdersController], providers: [OrdersService] })\nexport class OrdersModule {}";
@@ -102,8 +102,8 @@ export default {
 <li>Configuration values are providers too, so tests override them instead of touching <code>process.env</code>.</li>
 <li>Unknown or dangerous choices fail at startup.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Lab</span>
@@ -168,8 +168,8 @@ ${NGUON}
 <li>Giá trị cấu hình cũng là provider, nên test thay nó thay vì động vào <code>process.env</code>.</li>
 <li>Lựa chọn lạ hoặc nguy hiểm thì lỗi ngay lúc khởi động.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

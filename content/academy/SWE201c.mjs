@@ -436,7 +436,7 @@ export default {
               { question: "Waterfall's main weakness is that it…|||Điểm yếu chính của Waterfall là nó…", options: ['has no phases|||không có pha nào', 'assumes all requirements are known and fixed up front|||giả định mọi yêu cầu được biết và cố định từ đầu', 'is too fast|||quá nhanh', 'skips testing|||bỏ kiểm thử'], correctIndex: 1, points: 1 },
               { question: 'The Agile Manifesto values "working software" over…|||Agile Manifesto coi trọng "phần mềm chạy được" hơn…', options: ['customer feedback|||phản hồi khách hàng', 'comprehensive documentation|||tài liệu đầy đủ', 'individuals|||cá nhân', 'responding to change|||phản hồi thay đổi'], correctIndex: 1, points: 1 },
               { question: 'Agile delivers value by…|||Agile giao giá trị bằng cách…', options: ['releasing everything at the very end|||phát hành mọi thứ ở cuối cùng', 'building in short iterations with frequent feedback|||xây theo vòng lặp ngắn với phản hồi thường xuyên', 'avoiding all planning|||tránh mọi lập kế hoạch', 'writing more documents|||viết nhiều tài liệu hơn'], correctIndex: 1, points: 1 },
-              { question: 'Waterfall can still be the right choice when… (beyond-syllabus)|||Waterfall vẫn có thể là lựa chọn đúng khi… (ngoài giáo trình)', options: ['requirements change daily|||yêu cầu đổi hằng ngày', 'requirements are fixed &amp; safety-critical (e.g. medical devices)|||yêu cầu cố định &amp; an toàn-trọng yếu (vd thiết bị y tế)', 'the team is small|||đội nhỏ', 'there is no deadline|||không có hạn'], correctIndex: 1, points: 1 },
+              { question: 'Waterfall can still be the right choice when… (beyond-syllabus)|||Waterfall vẫn có thể là lựa chọn đúng khi… (ngoài giáo trình)', options: ['requirements change daily|||yêu cầu đổi hằng ngày', 'requirements are fixed & safety-critical (e.g. medical devices)|||yêu cầu cố định & an toàn-trọng yếu (vd thiết bị y tế)', 'the team is small|||đội nhỏ', 'there is no deadline|||không có hạn'], correctIndex: 1, points: 1 },
               { question: '"Cargo-cult agile" refers to… (beyond-syllabus)|||"Agile hình thức" ám chỉ… (ngoài giáo trình)', options: ['a new framework|||một framework mới', 'doing agile rituals while ignoring its actual values|||làm các nghi thức agile mà phớt lờ giá trị thật', 'shipping software|||ship phần mềm', 'a testing tool|||một công cụ kiểm thử'], correctIndex: 1, points: 1 },
             ],
           },
@@ -1317,7 +1317,7 @@ A <b>driver</b> stands in for a module that <em>calls</em> the tested module (it
 <b>Then</b> the saved address is pre-filled and editable.</div>
 <div class="note-ct">Acceptance criteria are what make the "T" in INVEST real. They also feed directly into Chapter 8: acceptance criteria become acceptance test cases, which is why the two topics are examined together.</div>
 
-<h3>Ví dụ có lời giải · Fixing a bad story</h3>
+<h3>Fixing a bad story</h3>
 <div class="out"><b>✗ Bad:</b> "As a user, I want the system to be fast, so that the database performs well."<br>
 Three faults at once: role is generic ("user"), the want is a vague non-functional wish with no number ("fast"), and the benefit is for the <em>system</em>, not a person.<br><br>
 <b>✓ Rewritten as a proper story:</b> "As a <em>shop customer</em>, I want to <em>see search results within 2 seconds</em>, so that <em>I can find a product without losing patience</em>."<br>
@@ -1405,7 +1405,7 @@ Ba lỗi cùng lúc: vai trò chung chung ("người dùng"), điều muốn là
 The key insight: a release must slice <b>across all activities</b>, not complete one activity perfectly. A shop where you can browse brilliantly but cannot pay is worth nothing.</div>
 <div class="pitfall"><b>The most common story-mapping mistake</b> is building vertically — finishing everything in "Browse" before starting "Pay". That produces a system that cannot be used at all until the very end, which defeats the point of incremental delivery (Chapter 2) and leaves no working software to show the customer.</div>
 
-<h3>Ví dụ có lời giải · A small map with releases</h3>
+<h3>A small map with releases</h3>
 <div class="out"><b>Scenario:</b> a library borrowing system.<br><br>
 <b>A. Activities and user tasks</b><br>
 1. Find a book<br>
@@ -2528,7 +2528,7 @@ Crucially: a fault only becomes a failure <b>if it is executed under the right c
                 "question": "Waterfall can still be the right choice when… (beyond-syllabus)|||Waterfall vẫn có thể là lựa chọn đúng khi… (ngoài giáo trình)",
                 "options": [
                   "requirements change daily|||yêu cầu đổi hằng ngày",
-                  "requirements are fixed &amp; safety-critical (e.g. medical devices)|||yêu cầu cố định &amp; an toàn-trọng yếu (vd thiết bị y tế)",
+                  "requirements are fixed & safety-critical (e.g. medical devices)|||yêu cầu cố định & an toàn-trọng yếu (vd thiết bị y tế)",
                   "the team is small|||đội nhỏ",
                   "there is no deadline|||không có hạn"
                 ],

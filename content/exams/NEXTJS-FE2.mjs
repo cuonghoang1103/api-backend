@@ -815,12 +815,12 @@ export default {
             B('The number of components you wrote', 'Số component bạn đã viết'),
             B('The number of routes in the app', 'Số route trong ứng dụng'),
             B('The count of CSS classes', 'Số lượng class CSS'),
-            B('The First Load JS in the next build output', 'Chỉ số First Load JS trong kết quả next build'),
+            B('More first-load JavaScript than in the last build', 'JavaScript tải lần đầu nhiều hơn bản build trước'),
           ],
           correct: 3,
           explanation: EX(
-            'Compare the per-route First Load JS across builds — that is the actual JavaScript shipped, including shared chunks. Component count or class count do not directly map to bundle size.',
-            'Hãy so sánh First Load JS theo từng route qua các lần build — đó là JavaScript thật được gửi đi, gồm cả chunk dùng chung. Số component hay số class không ánh xạ trực tiếp tới kích thước bundle.',
+            'What the visitor pays for is bytes: everything the route sends on first load, shared chunks included. Compare that number between two builds. Where to read it depends on the version: up to Next.js 15, the First Load JS column of <code>next build</code>; in Next.js 16 with Turbopack, the default, <code>.next/diagnostics/route-bundle-stats.json</code> or <code>next analyze</code> (checked on 16.4.6 and 16.5.3; a <code>--webpack</code> build does not write that file). Component count or class count do not directly map to bundle size.',
+            'Thứ người dùng phải trả là số byte: mọi thứ route gửi ở lần tải đầu, gồm cả chunk dùng chung. Hãy so con số đó giữa hai lần build. Đọc con số ở đâu thì tuỳ phiên bản: tới Next.js 15 là cột First Load JS của <code>next build</code>; ở Next.js 16 dựng bằng Turbopack, cách mặc định, là <code>.next/diagnostics/route-bundle-stats.json</code> hoặc <code>next analyze</code> (đã kiểm trên 16.4.6 và 16.5.3; bản dựng <code>--webpack</code> không ghi tệp này). Số component hay số class không ánh xạ trực tiếp tới kích thước bundle.',
           ),
         }),
         // Ch19

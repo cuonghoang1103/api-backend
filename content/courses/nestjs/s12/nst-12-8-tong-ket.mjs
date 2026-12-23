@@ -2,11 +2,11 @@
  * 12.8 — Kiểm tra tổng kết (20 câu trộn cả khoá) và checklist đưa một API Nest lên production (khoá nestjs, soạn 24/11/2026).
  * Mỗi câu đối chiếu với output đã chạy thật ở bài được ghi trong phần giải thích. Ghép: ghep.sh 128 nst-12-8-tong-ket (c128.txt rỗng).
  */
-import { lienKet } from '../_chung.mjs';
+import { lienKet, ve } from '../_chung.mjs';
 
 const THE = [
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-12-1-de-bai', title: 'Debug có phương pháp 12.1 — App đặt lịch phòng lab có 10 lỗi', sub: 'Học xong khoá này: sang đó săn lỗi trên đúng kiểu hệ thống bạn đã dựng.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: 'NestJS 0.2 — Đề và rubric', sub: 'Đối chiếu lần cuối dự án của bạn với rubric 100 điểm.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-12-1-de-bai', title: 'Methodical Debugging 12.1 — The brief: the app, the 10 bug reports, rules and grading|||Debug có phương pháp 12.1 — App đặt lịch phòng lab có 10 lỗi', sub: 'Finished this course? Go there to hunt bugs in the kind of system you have just built.|||Học xong khoá này: sang đó săn lỗi trên đúng kiểu hệ thống bạn đã dựng.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: 'NestJS 0.2 — The course project: pick a topic, and the lab-booking capstone|||NestJS 0.2 — Đề và rubric', sub: 'A last check of your project against the 100-point rubric.|||Đối chiếu lần cuối dự án của bạn với rubric 100 điểm.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const CHECK = [
@@ -52,7 +52,7 @@ ${ds(false)}
 <li><strong>System design</strong> — when the modular monolith stops being enough.</li>
 <li>Your own project: finish milestone 12 against your grader, put the README and the green CI link in your CV.</li>
 </ul>
-${THE}
+${ve(THE, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 12 · Kiểm tra cuối</span>
@@ -66,7 +66,7 @@ ${ds(true)}
 <li><strong>Thiết kế hệ thống</strong> — khi khối nguyên theo module không còn đủ.</li>
 <li>Dự án của bạn: hoàn thành mốc 12 theo bộ chấm của bạn, đưa README và đường dẫn CI xanh vào CV.</li>
 </ul>
-${THE}
+${ve(THE, 'vi')}
 </div>
 `,
   quiz: {

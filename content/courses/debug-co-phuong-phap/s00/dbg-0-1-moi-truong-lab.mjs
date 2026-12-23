@@ -4,7 +4,7 @@
  * Tiêu đề bài đổi cho đúng thực tế: ứng dụng mẫu Docker Compose (Spring + Node + React + PostgreSQL) CHƯA dựng — sẽ soạn cùng
  * Chương 3 (dbg-3-*), bài này dựng thư mục dbg-lab + kiểm công cụ + ba lỗi mẫu dùng cho Chương 1–2. Slug giữ nguyên.
  */
-import { nguon } from '../_chung.mjs';
+import { nguon, ve } from '../_chung.mjs';
 
 const MA_KIEM = `<pre><code class="language-bash">#!/usr/bin/env bash
 <span class="tok-comment"># Check every tool this course needs. Missing ones print THIẾU (missing); the script never stops halfway.</span>
@@ -75,10 +75,10 @@ const CAY = `<div class="out">~/dbg-lab/
 └── ch2/                   Chapter 2 programs</div>`;
 
 const NGUON = [
-  nguon('🟢', 'Node.js — Download', 'Cài bản LTS (khoá chạy thử trên v26.8.1; v22 LTS trở lên đều được).', 'https://nodejs.org/en/download'),
-  nguon('☕', 'Eclipse Temurin (Adoptium) — OpenJDK 21', 'JDK miễn phí cho Mac/Windows/Linux.', 'https://adoptium.net/'),
-  nguon('🐍', 'Python — Downloads', 'Python 3.11 trở lên là đủ để đọc traceback trong khoá.', 'https://www.python.org/downloads/'),
-  nguon('🐳', 'Docker Desktop', 'Cần từ Chương 3 cho ứng dụng mẫu nhiều dịch vụ.', 'https://docs.docker.com/desktop/'),
+  nguon('🟢', 'Node.js — Download', 'Install the LTS release (this course was run on v26.8.1; v22 LTS or later works).|||Cài bản LTS (khoá chạy thử trên v26.8.1; v22 LTS trở lên đều được).', 'https://nodejs.org/en/download'),
+  nguon('☕', 'Eclipse Temurin (Adoptium) — OpenJDK 21', 'A free JDK for Mac/Windows/Linux.|||JDK miễn phí cho Mac/Windows/Linux.', 'https://adoptium.net/'),
+  nguon('🐍', 'Python — Downloads', 'Python 3.11 or later is enough to read the tracebacks in this course.|||Python 3.11 trở lên là đủ để đọc traceback trong khoá.', 'https://www.python.org/downloads/'),
+  nguon('🐳', 'Docker Desktop', 'Needed from Chapter 3 on, for the multi-service sample app.|||Cần từ Chương 3 cho ứng dụng mẫu nhiều dịch vụ.', 'https://docs.docker.com/desktop/'),
 ].join('\n');
 
 export default {
@@ -101,7 +101,7 @@ export default {
 <tr><td>Python 3.11+</td><td>Reading tracebacks (only that)</td><td>0</td></tr>
 <tr><td>JDK 21</td><td>Java stack traces, IntelliJ debugger, Spring Boot</td><td>0</td></tr>
 <tr><td>Git, curl</td><td>Bisecting history; replaying HTTP requests</td><td>1</td></tr>
-<tr><td>VS Code, IntelliJ IDEA Community, Chrome</td><td>Debuggers and DevTools</td><td>3</td></tr>
+<tr><td>VS Code, IntelliJ IDEA, Chrome</td><td>Debuggers and DevTools</td><td>3</td></tr>
 <tr><td>Docker Desktop (+ Compose)</td><td>The multi-service sample app (Spring + Node + React + PostgreSQL)</td><td>3</td></tr>
 <tr><td>Postman or Bruno, psql/DBeaver</td><td>API and database chapters</td><td>6–7</td></tr>
 </tbody>
@@ -165,7 +165,7 @@ ${OUT_JAVA}
 <li>Describing the symptom precisely, before fixing, is the first debugging skill.</li>
 <li>Compiling Java with <code>-g</code> turns <code>&lt;local1&gt;</code> into a real variable name in the NPE message.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Mục 0 · Bài 0.1</span>
@@ -180,7 +180,7 @@ ${NGUON}
 <tr><td>Python 3.11+</td><td>Đọc traceback (chỉ vậy thôi)</td><td>0</td></tr>
 <tr><td>JDK 21</td><td>Stack trace Java, debugger IntelliJ, Spring Boot</td><td>0</td></tr>
 <tr><td>Git, curl</td><td>Chia đôi lịch sử; phát lại request HTTP</td><td>1</td></tr>
-<tr><td>VS Code, IntelliJ IDEA Community, Chrome</td><td>Debugger và DevTools</td><td>3</td></tr>
+<tr><td>VS Code, IntelliJ IDEA, Chrome</td><td>Debugger và DevTools</td><td>3</td></tr>
 <tr><td>Docker Desktop (+ Compose)</td><td>Ứng dụng mẫu nhiều dịch vụ (Spring + Node + React + PostgreSQL)</td><td>3</td></tr>
 <tr><td>Postman hoặc Bruno, psql/DBeaver</td><td>Các chương API và cơ sở dữ liệu</td><td>6–7</td></tr>
 </tbody>
@@ -244,7 +244,7 @@ ${OUT_JAVA}
 <li>Mô tả triệu chứng thật chính xác, trước khi sửa, là kỹ năng gỡ lỗi đầu tiên.</li>
 <li>Biên dịch Java với <code>-g</code> biến <code>&lt;local1&gt;</code> thành tên biến thật trong thông báo NPE.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

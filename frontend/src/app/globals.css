@@ -1284,6 +1284,14 @@ aside ::-webkit-scrollbar-thumb:hover {
 .rich-content pre code {
   word-break: normal; /* code blocks scroll, never wrap-break */
 }
+/* Nền sáng: màu chữ mã ở trên là màu cho nền tối, đặt lên giấy sáng thì gần như không thấy (tương phản 1,1). */
+html.light .rich-content :not(pre):not(pre *) > code { color: #3b3fa8; }
+/* Mã trong ô bảng: không bẻ giữa tên ("CONFIRME / D"), chỉ xuống dòng ở khoảng trắng; bảng rộng hơn khung thì tự cuộn ngang. */
+.prose :is(td, th) code,
+.rich-content :is(td, th) code {
+  word-break: normal;
+  overflow-wrap: normal;
+}
 
 .rich-content pre {
   background: #0d1117; /* VSCode dark+ */

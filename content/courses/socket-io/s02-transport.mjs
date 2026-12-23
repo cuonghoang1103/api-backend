@@ -219,9 +219,9 @@ process.exit(0);</code></pre>
 <ul><li>At the socket.io layer polling and WebSocket cost the same bytes (~681 for 20 messages).</li><li>Polling's real overhead is in the repeated HTTP headers (2.7×-133× with burstiness).</li><li>There is also a CPU cost to encode each message, independent of wire bytes.</li><li>Latency — an extra 1-2 RTT per interaction — is the most important cost polling adds.</li><li>Upgrade to WebSocket for the latency, not for the byte count.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Engine.IO — Transports</span><span class="lc-sub">socket.io/docs/v4/how-it-works/#transports — chi tiết định dạng packet cả hai transport.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 6455 — WebSocket frame format</span><span class="lc-sub">tools.ietf.org/html/rfc6455#section-5.2 — 2-14 byte overhead per frame là con số chính xác này.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 7 — WebRTC signalling</span><span class="lc-sub">/courses/socket-io/learn${REF} — nơi latency &lt;100ms là bắt buộc, không chỉ nice-to-have.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Engine.IO — Transports</span><span class="lc-sub">socket.io/docs/v4/how-it-works/#transports — the packet format of both transports in detail.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 6455 — WebSocket frame format</span><span class="lc-sub">tools.ietf.org/html/rfc6455#section-5.2 — the exact source of the 2-14 bytes of overhead per frame.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 7 — WebRTC signalling</span><span class="lc-sub">/courses/socket-io/learn${REF} — where latency &lt;100ms is mandatory, not just nice to have.</span></span></div>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-11-1-websocket-co-ban" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
   <span class="lc-body"><span class="lc-title">Applied in Node.js — lesson 11.1: polling vs a socket, counted at the TCP socket</span><span class="lc-sub">This lesson shows the payload is identical; the Node.js course measures the layer below with real browser-like headers: 839 B per empty poll (cookie 213 B, body 26 B) versus 71 B on the wire for a 69-byte message, and 10 B for one Socket.IO ping + pong (counted at the socket, without TCP/IP headers).</span></span>
@@ -586,9 +586,9 @@ for (const [ten, pi, pt, cong] of MODE) {
 <ul><li>Two numbers govern the heartbeat: <code>pingInterval</code> (25s) and <code>pingTimeout</code> (60s here).</li><li><code>pingInterval</code> must stay below the proxy read timeout or the connection is dropped idle.</li><li><code>pingTimeout</code> is the longest the server takes to notice a dead client.</li><li>Worst-case detection is their sum (~85s here); a shorter timeout detects faster but false-disconnects more.</li><li>This repo picks 25s/60s to tolerate Vietnamese mobile jitter over faster detection.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Server options</span><span class="lc-sub">socket.io/docs/v4/server-options/#pinginterval — chi tiết cả hai option, default và ý nghĩa.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Nginx — proxy_read_timeout</span><span class="lc-sub">nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_read_timeout — mặc định 60s, đè lên WebSocket idle.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 3 — nginx as the proxy</span><span class="lc-sub">/courses/nginx/learn${REF} — <code>proxy_read_timeout 3600s;</code> cho WebSocket route là đủ.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Server options</span><span class="lc-sub">socket.io/docs/v4/server-options/#pinginterval — both options in detail, with defaults and meaning.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Nginx — proxy_read_timeout</span><span class="lc-sub">nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_read_timeout — 60s by default, and it cuts an idle WebSocket.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 3 — nginx as the proxy</span><span class="lc-sub">/courses/nginx/learn${REF} — <code>proxy_read_timeout 3600s;</code> on the WebSocket route is enough.</span></span></div>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-11-3-xac-thuc-phan-quyen-socket" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
   <span class="lc-body"><span class="lc-title">Applied in Node.js — lesson 11.3: the connection that is dead and does not know it</span><span class="lc-sub">The Node.js course measures the numbers of this lesson: with a proxy that silently stops forwarding, the server noticed after 45,003 ms (defaults) and 85,003 ms (this site's 25,000 + 60,000) — and between pingTimeout and the sum depending on whether the last pong got through. A closed tab (TCP FIN) was noticed in 1 ms.</span></span>
@@ -806,7 +806,7 @@ done
 </code></pre>
 
 <h3>Cluster mode in this repo</h3>
-<p>This repo runs the backend in ONE Docker container, not multi-worker (not yet). But the Redis adapter config (<code>attachRedisAdapter</code> trong <code>messaging.socket.ts:200</code>) is already in place — turn on clustering in PM2 or add Kubernetes replicas and it works. Sticky nginx is STILL required because of the polling handshake — the Redis adapter gives you cross-worker broadcast, NOT cross-worker sessions.</p>
+<p>This repo runs the backend in ONE Docker container, not multi-worker (not yet). But the Redis adapter config (<code>attachRedisAdapter</code> in <code>messaging.socket.ts:200</code>) is already in place — turn on clustering in PM2 or add Kubernetes replicas and it works. Sticky nginx is STILL required because of the polling handshake — the Redis adapter gives you cross-worker broadcast, NOT cross-worker sessions.</p>
 
 <div class="pitfall">
 <p><strong>Trap — thinking the Redis adapter replaces sticky sessions.</strong> NO. The Redis adapter fans broadcast messages out across workers; it does NOT share engine.io session state. Polling still needs one client to land back on the same worker. These are two different problems requiring two different solutions.</p>
@@ -909,9 +909,9 @@ http {
 <ul><li>A polling handshake is several HTTP requests that must hit the same worker.</li><li>Without stickiness, 50-75% of handshake requests fail in a cluster.</li><li>The fix is <code>ip_hash</code> or <code>hash $cookie_io</code> in nginx — a proxy setting, not a socket.io one.</li><li>The Redis adapter does NOT replace stickiness; it shares broadcasts, not sessions.</li><li>WebSocket-only connections are less affected, but the handshake still starts on polling.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Using multiple nodes</span><span class="lc-sub">socket.io/docs/v4/using-multiple-nodes/#sticky-sessions — giải thích chính thức tại sao cần và các option cấu hình cho từng proxy.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Nginx — hash directive</span><span class="lc-sub">nginx.org/en/docs/http/ngx_http_upstream_module.html#hash — <code>hash</code> hoạt động tốt hơn <code>ip_hash</code> khi client sau NAT.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 5 — the Redis adapter and clustering</span><span class="lc-sub">/courses/socket-io/learn${REF} — cách Redis adapter làm broadcast cross-worker, và vì sao vẫn không thay thế sticky.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Using multiple nodes</span><span class="lc-sub">socket.io/docs/v4/using-multiple-nodes/#sticky-sessions — the official explanation of why it is needed, and the options for each proxy.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Nginx — hash directive</span><span class="lc-sub">nginx.org/en/docs/http/ngx_http_upstream_module.html#hash — <code>hash</code> works better than <code>ip_hash</code> when clients sit behind NAT.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 5 — the Redis adapter and clustering</span><span class="lc-sub">/courses/socket-io/learn${REF} — how the Redis adapter broadcasts across workers, and why it still does not replace sticky sessions.</span></span></div>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-11-4-scale-adapter-backpressure" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
   <span class="lc-body"><span class="lc-title">Applied in Node.js — lesson 11.4: sticky sessions, measured</span><span class="lc-sub">The Node.js course builds a round-robin TCP balancer in front of two processes: transport polling fails at connect (xhr post error; B answers 400 {"code":1,"message":"Session ID unknown"}), a client forcing transports: ['websocket'] works without stickiness, and polling with sticky routing works.</span></span>
@@ -1147,7 +1147,7 @@ $ curl -s 'https://api.example.com/socket.io/?EIO=4&transport=polling&sid=XYZ'
 </div>
 <div class="lz-stage lz-badge">
 <span class="lz-node"><span class="lz-ntitle">&quot;Endless ping timeouts&quot;</span><span class="lz-nsub">which values are actually running?</span></span>
-<span class="lz-nbody">Command 1 output cho <code>pingInterval</code> + <code>pingTimeout</code>. If they differ from what you set in code, the deploy never landed. See <code>docker ps</code>, image tag.</span>
+<span class="lz-nbody">Command 1 output for <code>pingInterval</code> + <code>pingTimeout</code>. If they differ from what you set in code, the deploy never landed. See <code>docker ps</code>, image tag.</span>
 </div>
 </div>
 
@@ -1231,9 +1231,9 @@ http {
 <ul><li>Three curl commands reproduce the socket.io handshake with no browser.</li><li>Command 1 proves the config shipped — <code>pingTimeout</code> shows up in the OPEN body.</li><li>Command 2 proves stickiness — the loop returns all 200s or alternates with 400s.</li><li>Command 3 proves auth — a bad token yields a CONNECT_ERROR packet <code>44</code>.</li><li>Those three cover about 80% of production socket.io bugs.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Engine.IO protocol packet types</span><span class="lc-sub">github.com/socketio/engine.io-protocol#packet — bảng số ứng with chuỗi để giải mã output curl.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">curl manual — output formatting</span><span class="lc-sub">everything.curl.dev/usingcurl/verbose — cách kiểm soát output, đặc biệt <code>-w</code> format string.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 10 — diagnosing realtime bugs</span><span class="lc-sub">/courses/socket-io/learn${REF} — cây quyết định dùng ba lệnh này ở các nhánh khác nhau.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Engine.IO protocol packet types</span><span class="lc-sub">github.com/socketio/engine.io-protocol#packet — the table of numbers and packet names for decoding curl output.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">curl manual — output formatting</span><span class="lc-sub">everything.curl.dev/usingcurl/verbose — how to control the output, especially the <code>-w</code> format string.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 10 — diagnosing realtime bugs</span><span class="lc-sub">/courses/socket-io/learn${REF} — the decision tree uses these three commands on different branches.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Bài 2.4</span>
@@ -1543,9 +1543,9 @@ process.exit(0);</code></pre>
 <ul><li>A Buffer over WebSocket is a native binary frame — no base64, no ~33% overhead.</li><li>Over polling the same payload must be base64-encoded and split across two HTTP requests.</li><li>Binary use cases therefore want WebSocket.</li><li><code>maxHttpBufferSize</code> defaults to 1 MB; raising it opens a DDoS surface.</li><li>Large uploads (&gt;1 MB) belong on a dedicated HTTP endpoint, not a socket emit.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Binary support</span><span class="lc-sub">socket.io/docs/v4/emitting-events/#binary — chi tiết Buffer, ArrayBuffer, Blob types và cách chúng được encode.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — maxHttpBufferSize</span><span class="lc-sub">socket.io/docs/v4/server-options/#maxhttpbuffersize — trade off giữa payload lớn hỗ trợ vs DDoS resistance.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 7 — WebRTC signalling</span><span class="lc-sub">/courses/socket-io/learn${REF} — ví dụ chuẩn: socket.io signalling payload &lt; 10 KB, media stream qua WebRTC.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Binary support</span><span class="lc-sub">socket.io/docs/v4/emitting-events/#binary — the Buffer, ArrayBuffer and Blob types in detail, and how they are encoded.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — maxHttpBufferSize</span><span class="lc-sub">socket.io/docs/v4/server-options/#maxhttpbuffersize — the trade-off between supporting large payloads and resisting DDoS.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 7 — WebRTC signalling</span><span class="lc-sub">/courses/socket-io/learn${REF} — the standard example: socket.io carries signalling payloads &lt; 10 KB, the media stream goes over WebRTC.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Bài 2.5</span>
@@ -1741,7 +1741,7 @@ process.exit(0);</code></pre>
           {
             question: 'Measuring server-to-client bytes for 20 messages: polling 681, WebSocket 681. What does the equal number tell you?|||Đo bytes server→client cho 20 msg: polling 681, WebSocket 681. Con số bằng nói với bạn gì?',
             options: [
-              'The overhead difference between transports is NOT at the socket.io layer (payload is identical). It&#39;s at the HTTP layer (headers per poll) and in latency (extra RTTs) — the &quot;133×&quot; from Section 0.2 is worst-case, not typical|||Khác biệt overhead giữa transports KHÔNG ở tầng socket.io (payload y hệt). Ở tầng HTTP (header per poll) và latency (RTT thêm) — &quot;133×&quot; ở Mục 0.2 là worst-case, không typical',
+              'The overhead difference between transports is NOT at the socket.io layer (payload is identical). It\'s at the HTTP layer (headers per poll) and in latency (extra RTTs) — the "133×" from Section 0.2 is worst-case, not typical|||Khác biệt overhead giữa transports KHÔNG ở tầng socket.io (payload y hệt). Ở tầng HTTP (header per poll) và latency (RTT thêm) — "133×" ở Mục 0.2 là worst-case, không typical',
               'Both transports use the same protocol underneath|||Cả hai transport dùng cùng protocol bên dưới',
               'Socket.io always adds padding to match sizes|||Socket.io thêm padding để khớp kích thước',
               'The measurement was buggy|||Phép đo bị bug',
@@ -1750,11 +1750,11 @@ process.exit(0);</code></pre>
             points: 1,
           },
           {
-            question: 'Nginx <code>proxy_read_timeout</code> is default 60s. What must be true of <code>pingInterval</code>?|||Nginx <code>proxy_read_timeout</code> mặc định 60s. Cái gì phải đúng về <code>pingInterval</code>?',
+            question: 'Nginx `proxy_read_timeout` is default 60s. What must be true of `pingInterval`?|||Nginx `proxy_read_timeout` mặc định 60s. Cái gì phải đúng về `pingInterval`?',
             options: [
               'pingInterval MUST be less than proxy_read_timeout — otherwise nginx kills the idle connection before socket.io sends a ping, causing periodic silent transport closes|||pingInterval PHẢI nhỏ hơn proxy_read_timeout — nếu không nginx giết idle connection trước khi socket.io ping, gây silent transport close định kỳ',
               'pingInterval must equal proxy_read_timeout exactly|||pingInterval phải bằng đúng proxy_read_timeout',
-              'They&#39;re unrelated — proxy is only for HTTP|||Không liên quan — proxy chỉ cho HTTP',
+              'They\'re unrelated — proxy is only for HTTP|||Không liên quan — proxy chỉ cho HTTP',
               'pingInterval must be GREATER than proxy_read_timeout|||pingInterval phải LỚN HƠN proxy_read_timeout',
             ],
             correctIndex: 0,
@@ -1763,7 +1763,7 @@ process.exit(0);</code></pre>
           {
             question: 'In a 4-worker cluster behind nginx round-robin (no sticky), what happens to polling clients?|||Trong cluster 4 worker sau nginx round-robin (không sticky), chuyện gì xảy ra với client polling?',
             options: [
-              '75% of subsequent requests hit a worker that does not know the sid, returning HTTP 400 &quot;Session ID unknown&quot; — chat is unusably flaky. Fix: sticky sessions via ip_hash or hash $cookie_io|||75% các request tiếp theo đến worker không biết sid, trả HTTP 400 &quot;Session ID unknown&quot; — chat lag không dùng được. Vá: sticky sessions qua ip_hash hoặc hash $cookie_io',
+              '75% of subsequent requests hit a worker that does not know the sid, returning HTTP 400 "Session ID unknown" — chat is unusably flaky. Fix: sticky sessions via ip_hash or hash $cookie_io|||75% các request tiếp theo đến worker không biết sid, trả HTTP 400 "Session ID unknown" — chat lag không dùng được. Vá: sticky sessions qua ip_hash hoặc hash $cookie_io',
               'Nothing — Redis adapter handles it automatically|||Không gì — Redis adapter tự lo',
               'Nginx retries transparently|||Nginx retry trong suốt',
               'Clients auto-reconnect and pick the right worker|||Client tự reconnect và chọn đúng worker',
@@ -1772,10 +1772,10 @@ process.exit(0);</code></pre>
             points: 1,
           },
           {
-            question: 'You run <code>curl -s .../socket.io/?EIO=4&amp;transport=polling</code> and get <code>0{&quot;pingTimeout&quot;:20000,...}</code>. What has that told you?|||Bạn chạy <code>curl -s .../socket.io/?EIO=4&amp;transport=polling</code> và nhận <code>0{&quot;pingTimeout&quot;:20000,...}</code>. Nó nói cho bạn gì?',
+            question: 'You run `curl -s .../socket.io/?EIO=4&transport=polling` and get `0{"pingTimeout":20000,...}`. What has that told you?|||Bạn chạy `curl -s .../socket.io/?EIO=4&transport=polling` và nhận `0{"pingTimeout":20000,...}`. Nó nói cho bạn gì?',
             options: [
               'Server is running default config (20s pingTimeout). If your code sets 60000, the deploy did NOT ship your change — check the running image tag|||Server chạy config mặc định (20s pingTimeout). Nếu code bạn đặt 60000, deploy KHÔNG lên bản của bạn — kiểm image tag',
-              'Nothing — pingTimeout doesn&#39;t appear in the OPEN packet|||Không gì — pingTimeout không có trong OPEN packet',
+              'Nothing — pingTimeout doesn\'t appear in the OPEN packet|||Không gì — pingTimeout không có trong OPEN packet',
               'Server is misconfigured — should be 60000|||Server sai cấu hình — phải là 60000',
               'Client should override to 20000|||Client nên override thành 20000',
             ],
@@ -1783,7 +1783,7 @@ process.exit(0);</code></pre>
             points: 1,
           },
           {
-            question: 'Sending <code>Buffer.alloc(1024)</code> via socket.io on WebSocket transport. What&#39;s the on-wire size?|||Gửi <code>Buffer.alloc(1024)</code> qua socket.io trên transport WebSocket. Kích thước trên dây?',
+            question: 'Sending `Buffer.alloc(1024)` via socket.io on WebSocket transport. What\'s the on-wire size?|||Gửi `Buffer.alloc(1024)` qua socket.io trên transport WebSocket. Kích thước trên dây?',
             options: [
               '~1026-1038 bytes — the Buffer becomes a native WebSocket binary frame (opcode 0x02), no base64. Polling transport would need base64 + a second HTTP request, ~1400 bytes|||~1026-1038 bytes — Buffer thành binary frame native của WebSocket (opcode 0x02), không base64. Polling sẽ cần base64 + request HTTP thứ hai, ~1400 bytes',
               '~1400 bytes always — socket.io base64 encodes all binary|||~1400 bytes luôn — socket.io base64 encode mọi binary',

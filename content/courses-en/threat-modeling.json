@@ -1,0 +1,20 @@
+{
+"0d074eda1643e02f": "Draw a DFD with trust boundaries for a real system; enumerate threats systematically with STRIDE and attack trees; identify privacy risks with LINDDUN; score and rank risks with reasoning; choose mitigations and turn them into testable tasks; use OWASP Threat Dragon and keep the threat model in the same repo; run a 60-minute threat modeling session for a team; bring security questions into PR review; present a threat model when defending a capstone project and in interviews.",
+"133f79902200f073": "Presenting secure design thinking in a structured way.",
+"15a50a0bda44af17": "You can't fix everything — choosing what to fix first and backing it up.",
+"16bd7507381f1e24": "Each type of system has its own threats that require extra questions.",
+"19354e3d0d67dbe8": "A threat modeling course for developers and SE students who want to find vulnerabilities while the system is still a drawing, before it becomes lines of code. Why fixing flaws at the design level is dozens of times cheaper; the history from STRIDE at Microsoft (1999), Bruce Schneier's attack trees (1999), Microsoft SDL (2004) to the Threat Modeling Manifesto (2020); Adam Shostack's four questions; drawing data flow diagrams (DFDs) and trust boundaries; STRIDE per element; attack trees and abuse cases; PASTA, LINDDUN (privacy) and how to choose a method; tools: OWASP Threat Dragon, Microsoft Threat Modeling Tool and threat models as code; risk assessment with a likelihood × impact matrix, DREAD, CVSS; mitigations for each kind of threat; secure by design principles (least privilege, defense in depth, secure defaults); bringing threat models into agile and PR review; the specifics of APIs, cloud, AI/LLM and IoT; applying it to the LabFlow capstone project (linked to SWD392) and the final project: a complete threat model for LabFlow and cuongthai.com.",
+"1cdc4ee0d5a588aa": "What threat modeling is, its history and incidents that a diagram would have flagged early, what you will be able to do afterward, and setting up your tools.",
+"23c2a70063da38d9": "Taking an existing capstone project design and turning it into a real threat model.",
+"3dbed8443c995c54": "The four questions, and what you need to know before you start drawing.",
+"734bee16de2dc4b1": "Enumerating threats systematically instead of relying on memory.",
+"a1098f0534934317": "Storing the threat model in the repo so it evolves alongside the system.",
+"af5d60f8c24c8c9b": "STRIDE isn't the only option — picking the right tool for the question.",
+"ba8dadec31d47b24": "Diagramming a system in a way that exposes where it can be attacked.",
+"cc7adb9312dfdc51": "Two real systems, one complete set of documents, living in the repo.",
+"cd995aa0f96908a2": "Lightweight, regular, and built into your existing workflow.",
+"de45bae353254f32": "Working backward from an attacker's goal to the paths that reach it.",
+"e802a9b2eacc5bf6": "From threats to concrete mitigations, and how to prove a mitigation works.",
+"fb633a9ff718083f": "You have built a web application with a backend and a database, and can read an architecture diagram. Take these first: /courses/web-security (at least Sections 0–4), /courses/authentication; the SWD392 subject (software architecture design) or equivalent is also recommended. No attack experience is needed.",
+"ff28a36fa7a30333": "Principles from 1975 that still explain this year's vulnerabilities."
+}

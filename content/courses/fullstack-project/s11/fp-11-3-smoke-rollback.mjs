@@ -5,7 +5,7 @@
  * (cánh cửa một chiều) ⇒ tự quay lại R2 · R4 sửa tiến (SET DEFAULT) ⇒ lùi R1 chạy · R5 migration hỏng giữa chừng (UNIQUE trên
  * dữ liệu trùng) ⇒ cột nằm lại, P3009 · cứu bằng tay · R6 (BEGIN/COMMIT, có lỗi gõ của chính người soạn) · R7 xanh.
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const DEPLOY_SH = `#!/usr/bin/env bash
 # deploy.sh — chạy TRÊN VPS, trong thư mục ~/chiase (bài 11.2–11.3).
@@ -566,18 +566,18 @@ e984ccc Ch11: deploy/ — smoke bỏ qua lượt ghi khi chưa có tài khoản 
 
 const NGUON = [
   nguon('📗', 'Prisma Docs — Patching & hotfixing / migrate resolve (production)', 'prisma.io', 'https://www.prisma.io/docs/orm/prisma-migrate/workflows/patching-and-hotfixing'),
-  nguon('🐘', 'PostgreSQL — WITH queries: data-modifying statements (cùng một ảnh chụp)', 'postgresql.org', 'https://www.postgresql.org/docs/current/queries-with.html#QUERIES-WITH-MODIFYING'),
+  nguon('🐘', 'PostgreSQL — WITH queries: data-modifying statements (the same snapshot)|||PostgreSQL — WITH queries: data-modifying statements (cùng một ảnh chụp)', 'postgresql.org', 'https://www.postgresql.org/docs/current/queries-with.html#QUERIES-WITH-MODIFYING'),
   nguon('🔥', 'GitLab — Postmortem of database outage of January 31 (2017)', 'about.gitlab.com', 'https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/'),
 ].join('\n');
 
 const THE = [
-  lienKet({ khoa: 'deploy-vps', bai: 'deploy-5-2-mo-rong-thu-hep', title: 'Deploy VPS 5.2 — Mở rộng và thu hẹp: cú đổi tên không bao giờ làm vỡ', sub: 'Lý thuyết đứng sau bản R4.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'deploy-vps', bai: 'deploy-5-4-migration-nua-chung', title: 'Deploy VPS 5.4 — Cái migration áp dụng NỬA CHỪNG', sub: 'Đào sâu đúng sự cố bản R5.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'deploy-vps', bai: 'deploy-6-2-lui-noi-doi', title: 'Deploy VPS 6.2 — Cú lùi NÓI DỐI', sub: 'Lùi bản mà smoke chỉ hỏi GET.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'deploy-vps', bai: 'deploy-10-4-kiem-chung', title: 'Deploy VPS 10.4 — Bằng chứng DUY NHẤT là một cú phục hồi', sub: 'Vì sao có thu-phuc-hoi.sh.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'deploy-vps', bai: 'deploy-13-4-khong-rot-request-voi-container', title: 'Deploy VPS 13.4 — Tráo container mà không rơi request', sub: 'Xoá chín giây 502 đo ở mục 5.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'github-actions', bai: 'ga-9-3-rollback', title: 'GitHub Actions 9.3 — Rollback, cái nhánh bạn không bao giờ đi', sub: 'Đưa deploy.sh --lui vào một workflow bấm tay.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'docker', bai: 'dk-11-4-cap-nhat-quay-lui', title: 'Docker 11.4 — Cập nhật, CI/CD, và quay lui', sub: 'Quay lui ở tầng ảnh.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'deploy-vps', bai: 'deploy-5-2-mo-rong-thu-hep', title: 'Deploy VPS 5.2 — Expand and contract: the rename that never breaks|||Deploy VPS 5.2 — Mở rộng và thu hẹp: cú đổi tên không bao giờ làm vỡ', sub: 'The theory behind version R4.|||Lý thuyết đứng sau bản R4.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'deploy-vps', bai: 'deploy-5-4-migration-nua-chung', title: 'Deploy VPS 5.4 — The migration that half-applied|||Deploy VPS 5.4 — Cái migration áp dụng NỬA CHỪNG', sub: 'Digging into the very incident of version R5.|||Đào sâu đúng sự cố bản R5.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'deploy-vps', bai: 'deploy-6-2-lui-noi-doi', title: 'Deploy VPS 6.2 — The rollback that lies|||Deploy VPS 6.2 — Cú lùi NÓI DỐI', sub: 'Rolling back when the smoke test only asks GET.|||Lùi bản mà smoke chỉ hỏi GET.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'deploy-vps', bai: 'deploy-10-4-kiem-chung', title: 'Deploy VPS 10.4 — The only proof is a restore|||Deploy VPS 10.4 — Bằng chứng DUY NHẤT là một cú phục hồi', sub: 'Why thu-phuc-hoi.sh exists.|||Vì sao có thu-phuc-hoi.sh.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'deploy-vps', bai: 'deploy-13-4-khong-rot-request-voi-container', title: 'Deploy VPS 13.4 — Swapping containers without dropping requests|||Deploy VPS 13.4 — Tráo container mà không rơi request', sub: 'Removing the nine seconds of 502 measured in section 5.|||Xoá chín giây 502 đo ở mục 5.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'github-actions', bai: 'ga-9-3-rollback', title: 'GitHub Actions 9.3 — Rollback, the branch you never take is the branch that is broken|||GitHub Actions 9.3 — Rollback, cái nhánh bạn không bao giờ đi', sub: 'Putting deploy.sh --lui into a manually triggered workflow.|||Đưa deploy.sh --lui vào một workflow bấm tay.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-11-4-cap-nhat-quay-lui', title: 'Docker 11.4 — Updates, CI/CD, and rollback|||Docker 11.4 — Cập nhật, CI/CD, và quay lui', sub: 'Rolling back at the image level.|||Quay lui ở tầng ảnh.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -752,8 +752,8 @@ ${spring(true, 'Same plan with Flyway: Flyway runs each migration in a transacti
 <li>Prisma migrations are not transactional by default — wrap them; a failed one blocks deploys until a human resolves it.</li>
 <li>Backups are 600, off-machine, and restored on purpose.</li>
 </ul>
-${NGUON}
-${THE}
+${ve(NGUON, 'en')}
+${ve(THE, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 11 · Deploy</span>
@@ -920,8 +920,8 @@ ${spring(false, 'Cùng kế hoạch với Flyway: trên PostgreSQL Flyway mặc 
 <li>Migration của Prisma mặc định không nằm trong giao dịch — tự bọc; migration hỏng chặn deploy tới khi con người xử lý.</li>
 <li>Bản sao lưu mode 600, ra khỏi máy, và được phục hồi có chủ đích.</li>
 </ul>
-${NGUON}
-${THE}
+${ve(NGUON, 'vi')}
+${ve(THE, 'vi')}
 </div>
 `,
 };

@@ -42,7 +42,7 @@ export default {
 <p class="lead">Chương này là cả khoá học gói trong một cái máy. Nhóm đồ án cần một máy chủ Ubuntu cho một API nhỏ "Đặt lịch phòng khám", và bạn dựng nó theo cách một kỹ sư cẩn thận sẽ dựng: một người dùng riêng cho app, một script dựng máy chạy lại bao nhiêu lần cũng không hỏng, một script deploy biết tự quay lui, các timer tự sao lưu và tự canh máy, rồi một tuần đầu với những sự cố thật. Lướt bộ slide trước để thấy cả bức tranh, rồi quay lại sau bài thi cuối khoá như một tờ ôn tập. Mọi script đều tô màu kiểu VS Code kèm ghi chú từng dòng, và mọi terminal là output THẬT của một lần chạy thật — kể cả những lần chạy hỏng.</p>
 <p>Slide 3 là bản đồ của máy chủ. Slide 4–8 thuộc Bài 16.1 (thứ gì của ai, <code>bootstrap.sh</code> chạy lại không hỏng, ba lần chạy nó, SSH chỉ bằng khoá nghiệm thu bằng <code>sshd -T</code>, tường lửa), 9–15 thuộc 16.2 (bộ giáp của <code>deploy.sh</code>, thư mục bản phát hành và symlink <code>current</code>, health check quyết định, quay lui tay và hai người deploy cùng lúc, cái bẫy giới hạn khởi động mà lần chạy thật đầu tiên của chúng tôi rơi vào, file unit, đọc <code>systemctl status</code>), 16–21 thuộc 16.3 (sao lưu giữ đúng bảy bản, timer theo giờ Việt Nam trên máy chạy UTC, logrotate và cái file descriptor trỏ vào inode, giám sát chỉ lên tiếng khi trạng thái đổi, <code>journalctl</code> và báo cáo buổi sáng), 22–27 thuộc 16.4 (tám sự cố của tuần đầu, cái nào cũng dựng lại thật). Năm slide cuối là sai lầm hay gặp, bảng tra nhanh hai trang, một buổi thực hành một tiếng, và bản đồ 17 phần của cả khoá. Ghi đêm 28→29/09/2026 trong container Ubuntu 24.04 chạy systemd thật, trên một máy Fedora 44 và trên Mac — PID, số inode và giờ giấc trên máy bạn sẽ khác, còn cách mọi thứ vận hành thì không.</p>
 </div>
-${gallery('lx-16', [[1, 'Bìa Chương 16'], [2, 'Bản đồ chương: một tuần đầu của một máy chủ'], [3, 'Toàn cảnh máy chủ của dự án'], [4, 'App không chạy bằng root: mỗi thứ một chủ'], [5, 'bootstrap.sh: kiểm trước, làm sau — chạy lại không hỏng'], [6, 'Lần 1 hỏng giữa chừng, lần 2 đi tiếp, lần 3: 0 thay đổi'], [7, 'SSH chỉ bằng khoá — nghiệm thu bằng sshd -T'], [8, 'Tường lửa: chặn mặc định, chỉ mở 22 và 80'], [9, 'deploy.sh: bộ giáp set -Eeuo, trap, flock'], [10, 'Mỗi bản một thư mục; current chỉ là mũi tên'], [11, 'Health check quyết định: giữ bản mới hay quay lui'], [12, 'Liệt kê, quay lui tay, và hai người deploy cùng lúc'], [13, 'Lần chạy thật đầu tiên: StartLimitBurst khoá luôn cả quay lui'], [14, 'Unit của app: User=, Restart=, MemoryMax=, EnvironmentFile='], [15, 'systemctl status đọc được: cgroup, RAM và trần'], [16, 'Sao lưu: sqlite3 .backup, kiểm, giữ đúng 7 bản'], [17, 'Timer theo giờ Việt Nam trên một máy chạy UTC'], [18, 'Chạy 10 lần, còn đúng 7 — và luật 5 lần/10 giây'], [19, 'logrotate đổi TÊN file; app phải mở lại'], [20, 'Giám sát: chỉ báo khi TRẠNG THÁI đổi'], [21, 'journalctl -p err bỏ sót Traceback; báo cáo sáng'], [22, '8 sự cố tuần đầu: triệu chứng → lệnh đầu tiên'], [23, 'Đĩa đầy mà rm không trả chỗ: lsof -a +L1'], [24, 'Còn 93M trống mà không tạo nổi file: hết inode'], [25, 'OOM: MemoryMax chỉ là trần thật khi tắt swap'], [26, 'Cổng bị chiếm · file của root: hai kiểu “app chết”'], [27, 'Múi giờ · CRLF · config không ăn: ba lỗi “im lặng”'], [28, 'Sai lầm hay gặp ở Chương 16'], [29, 'Bảng tra nhanh Chương 16 (1/2): dựng máy và deploy'], [30, 'Bảng tra nhanh Chương 16 (2/2): tự động hoá và sự cố'], [31, 'Thực hành Chương 16: dựng lại cả máy'], [32, 'Cả khoá trong một máy chủ: 17 phần bạn đã đi qua']])}
+${gallery('lx-16', [[1, ['Chapter 16 cover', 'Bìa Chương 16']], [2, ['Chapter map: the first week of a server', 'Bản đồ chương: một tuần đầu của một máy chủ']], [3, ['The project\'s server at a glance', 'Toàn cảnh máy chủ của dự án']], [4, ['The app does not run as root: each thing has its own owner', 'App không chạy bằng root: mỗi thứ một chủ']], [5, ['bootstrap.sh: check first, act second, and running it again breaks nothing', 'bootstrap.sh: kiểm trước, làm sau — chạy lại không hỏng']], [6, ['Run 1 fails halfway, run 2 carries on, run 3: 0 changes', 'Lần 1 hỏng giữa chừng, lần 2 đi tiếp, lần 3: 0 thay đổi']], [7, ['SSH by key only, verified with sshd -T', 'SSH chỉ bằng khoá — nghiệm thu bằng sshd -T']], [8, ['Firewall: deny by default, open only 22 and 80', 'Tường lửa: chặn mặc định, chỉ mở 22 và 80']], [9, ['deploy.sh: its armour is set -Eeuo, trap, flock', 'deploy.sh: bộ giáp set -Eeuo, trap, flock']], [10, ['One folder per release; current is only an arrow', 'Mỗi bản một thư mục; current chỉ là mũi tên']], [11, ['The health check decides: keep the new release or roll back', 'Health check quyết định: giữ bản mới hay quay lui']], [12, ['Listing, rolling back by hand, and two people deploying at once', 'Liệt kê, quay lui tay, và hai người deploy cùng lúc']], [13, ['The first real run: StartLimitBurst blocks even the rollback', 'Lần chạy thật đầu tiên: StartLimitBurst khoá luôn cả quay lui']], [14, ['The app\'s unit: User=, Restart=, MemoryMax=, EnvironmentFile=', 'Unit của app: User=, Restart=, MemoryMax=, EnvironmentFile=']], [15, ['Reading systemctl status: cgroup, RAM and the limit', 'systemctl status đọc được: cgroup, RAM và trần']], [16, ['Backup: sqlite3 .backup, verify, keep exactly 7 copies', 'Sao lưu: sqlite3 .backup, kiểm, giữ đúng 7 bản']], [17, ['A timer in Vietnam time on a machine running UTC', 'Timer theo giờ Việt Nam trên một máy chạy UTC']], [18, ['Run it 10 times and exactly 7 remain, and the 5 starts/10 seconds rule', 'Chạy 10 lần, còn đúng 7 — và luật 5 lần/10 giây']], [19, ['logrotate changes the file\'s NAME; the app has to reopen it', 'logrotate đổi TÊN file; app phải mở lại']], [20, ['Monitoring: alert only when the STATE changes', 'Giám sát: chỉ báo khi TRẠNG THÁI đổi']], [21, ['journalctl -p err misses a Traceback; the morning report', 'journalctl -p err bỏ sót Traceback; báo cáo sáng']], [22, ['8 incidents of the first week: symptom → first command', '8 sự cố tuần đầu: triệu chứng → lệnh đầu tiên']], [23, ['The disk is full and rm frees nothing: lsof -a +L1', 'Đĩa đầy mà rm không trả chỗ: lsof -a +L1']], [24, ['93M free and still no new file: out of inodes', 'Còn 93M trống mà không tạo nổi file: hết inode']], [25, ['OOM: MemoryMax is a real limit only with swap off', 'OOM: MemoryMax chỉ là trần thật khi tắt swap']], [26, ['A port already taken · files owned by root: two kinds of “dead app”', 'Cổng bị chiếm · file của root: hai kiểu “app chết”']], [27, ['Time zone · CRLF · a config that has no effect: three “silent” errors', 'Múi giờ · CRLF · config không ăn: ba lỗi “im lặng”']], [28, ['Common mistakes in Chapter 16', 'Sai lầm hay gặp ở Chương 16']], [29, ['Quick reference: Chapter 16 (1/2): building the machine and deploying', 'Bảng tra nhanh Chương 16 (1/2): dựng máy và deploy']], [30, ['Quick reference: Chapter 16 (2/2): automation and incidents', 'Bảng tra nhanh Chương 16 (2/2): tự động hoá và sự cố']], [31, ['Chapter 16 practice: rebuild the whole machine', 'Thực hành Chương 16: dựng lại cả máy']], [32, ['The whole course in one server: the 17 parts you have been through', 'Cả khoá trong một máy chủ: 17 phần bạn đã đi qua']]])}
 `,
     },
     /* ─────────────────────────── 16.1 ─────────────────────────── */
@@ -59,7 +59,7 @@ ${gallery('lx-16', [[1, 'Bìa Chương 16'], [2, 'Bản đồ chương: một tu
 <p class="lead">Your study group has a new Ubuntu 24.04 VPS and a small API to put on it. The tempting way is to SSH in as root, type thirty commands from memory and hope you remember them next time. This lesson does it the way that survives: a dedicated user that runs the app and owns nothing else, a directory tree where every folder has exactly one owner, SSH that only accepts keys, a firewall that blocks everything except two ports — and all of it written down as <code>bootstrap.sh</code>, a script you can run a second, third or tenth time and get "0 changes".</p>
 
 <h3>The project for the whole chapter</h3>
-${slide('lx-16', 3, 'Toàn cảnh máy chủ của dự án')}
+${slide('lx-16', 3, 'The project\'s server at a glance')}
 <p>The application is deliberately small, so the chapter is about the <em>server</em>, not the code: "datlich" (short for <em>đặt lịch</em>, booking), 63 lines of Python using only the standard library. It answers <code>GET /health</code>, lists appointments at <code>GET /api/lich</code>, stores new ones from <code>POST /api/lich</code> in an SQLite file, writes an access log, and reopens that log when it receives <code>SIGHUP</code> (Lesson 16.3 explains why). It listens on <code>127.0.0.1:8080</code> only; nginx on port 80 forwards to it. Everything in this chapter was run for real in an Ubuntu 24.04 container that boots real systemd 255 (<code>--privileged</code>, for a short time, hostname <code>clinic-vps</code>) — the same init system, the same <code>ufw</code>, the same <code>sshd</code> as on a real VPS.</p>
 <pre><code class="language-text">datlich/                     <span class="tok-comment"># the Git repo of the group</span>
 ├── app/
@@ -79,7 +79,7 @@ ${slide('lx-16', 3, 'Toàn cảnh máy chủ của dự án')}
 <p>The rule behind that layout: <strong>everything the server needs lives in Git</strong>. The server itself holds only two kinds of thing that are not in the repo — data (the database, logs, backups) and secrets (the <code>.env</code> file). If the VPS dies tonight, a new one plus <code>bootstrap.sh</code> plus the last backup gets you back.</p>
 
 <h3>Who owns what</h3>
-${slide('lx-16', 4, 'App không chạy bằng root: mỗi thứ một chủ')}
+${slide('lx-16', 4, 'The app does not run as root: each thing has its own owner')}
 <p>The single most important decision on day 1 is <em>not</em> to run the app as root. If the app has a bug that lets an attacker run commands — a template injection, a bad file upload, a dependency with a backdoor — the attacker gets exactly the power of the user the app runs as. As root, that is the whole machine. As a system user that cannot log in and can write to two directories, that is two directories. Three users do three jobs:</p>
 <table>
 <tr><th>User</th><th>What it is</th><th>What it may do</th></tr>
@@ -116,7 +116,7 @@ User deploy may run the following commands on clinic-vps:
 <p>The app reads its own settings; the deploy user, who is allowed to <em>ship</em> code, cannot read the secret key; nobody except root can change the code that is running. (We printed only the variable <em>names</em> with <code>cut -d= -f1</code> — never paste a real secret into a terminal log or a slide.)</p>
 
 <h3>Idempotent: check first, act second</h3>
-${slide('lx-16', 5, 'bootstrap.sh: kiểm trước, làm sau — chạy lại không hỏng')}
+${slide('lx-16', 5, 'bootstrap.sh: check first, act second, and running it again breaks nothing')}
 <p>A script is <strong>idempotent</strong> when running it twice leaves the machine in the same state as running it once. That property turns a setup script into something more useful: a <em>checker</em>. Run it on a server you have not touched for a month; if it prints "0 changes", the server is still exactly what the repo describes. If somebody hand-edited something, the script puts it back — and tells you it did. The recipe is simple and mechanical: every step first asks "is it already right?", and only acts if the answer is no. Two small helpers do most of the work:</p>
 <ul>
 <li><code>cai SRC DST MODE</code> ("install") — <code>cmp -s</code> compares the two files byte by byte; equal ⇒ print ✓ and return 1 ("nothing changed"); different or missing ⇒ <code>install -m</code> copies it with the right mode and returns 0. The return code lets the caller react only to real changes: <code>cai … &amp;&amp; NAP=1</code>, then one <code>systemctl daemon-reload</code> at the end, and only if a unit actually changed.</li>
@@ -250,7 +250,7 @@ echo "Xong: $DOI thay đổi."</code></pre>
 <div class="pitfall co-tieu-de"><strong>Appending is the enemy of idempotence.</strong> <code>echo "$KEY" &gt;&gt; authorized_keys</code> works perfectly on the first run and adds a duplicate line on every run after that. Every "add a line" in a bootstrap needs a question in front of it — here <code>grep -qxF "$(cat "$KHOA")" "$AK"</code>: <code>-x</code> means "the whole line", <code>-F</code> means "a fixed string, not a regex" (a public key is full of <code>+</code> and <code>/</code>), <code>-q</code> means "just tell me yes or no". The same goes for <code>useradd</code> (fails with "already exists" on the second run — so <code>id -u</code> first), for <code>ufw allow</code> (harmless: ufw says "Skipping adding existing rule") and for anything with <code>&gt;&gt;</code>.</div>
 
 <h3>Run it three times</h3>
-${slide('lx-16', 6, 'Lần 1 hỏng giữa chừng, lần 2 đi tiếp, lần 3: 0 thay đổi')}
+${slide('lx-16', 6, 'Run 1 fails halfway, run 2 carries on, run 3: 0 changes')}
 <p>The first real run, on the freshly built server, failed half-way — and it was the most useful thing that happened all day. This was the version before line 83 existed:</p>
 <div class="out">$ sudo ./ops/bootstrap.sh /root/.ssh/id_ed25519.pub; echo "mã=$?"
 1/7 Gói phần mềm
@@ -309,7 +309,7 @@ real	0m0.124s</div>
 <div class="pitfall co-tieu-de"><strong>"The file is right" is not "the change is live".</strong> Look closely at run 2: <code>01-datlich.conf</code> printed ✓ — the file had been written by run 1, which then crashed <em>before</em> reloading sshd. Run 2 saw an identical file and skipped the reload. Here it did no harm (socket activation starts a fresh sshd that reads the new file), but on a normal service the new setting would never have taken effect, and the script would have reported success. That is why the script does not stop at comparing files: after the SSH step it asks <code>sshd -T</code> for the <em>effective</em> value and exits with an error if password logins are still allowed. Idempotence must check the <em>effect</em> of a change, not just the file that describes it.</div>
 
 <h3>SSH: keys only, verified by sshd -T</h3>
-${slide('lx-16', 7, 'SSH chỉ bằng khoá — nghiệm thu bằng sshd -T')}
+${slide('lx-16', 7, 'SSH by key only, verified with sshd -T')}
 <p>The drop-in file is four lines:</p>
 <pre><code class="language-text"><span class="tok-comment"># /etc/ssh/sshd_config.d/01-datlich.conf</span>
 PasswordAuthentication no
@@ -331,7 +331,7 @@ mã=255</div>
 <div class="pitfall co-tieu-de"><strong>pipefail + <code>grep -q</code> = exit code 141 even when the match is found.</strong> The first version of the verification line was <code>sshd -T | grep -qx 'passwordauthentication no'</code>. It failed every time, and the script printed "sshd vẫn nhận mật khẩu" while <code>sshd -T</code> clearly said <code>no</code>. Measured: <code>set -o pipefail; sshd -T | grep -qx "passwordauthentication no"; echo "mã=$? PIPESTATUS=\${PIPESTATUS[*]}"</code> printed <code>mã=141 PIPESTATUS=141 0</code>. <code>grep -q</code> exits as soon as it finds line 30 of 96; <code>sshd</code>, still writing, receives <code>SIGPIPE</code> and dies with 128 + 13 = 141; <code>pipefail</code> reports that as the pipeline's status. Fix: let grep read everything, <code>grep -x '…' &gt;/dev/null</code> (measured: <code>mã=0 PIPESTATUS=0 0</code>). <code>grep -q</code> is only safe when the upstream output is tiny — as with <code>dpkg-query</code> and <code>ufw status</code> in this script.</div>
 
 <h3>Firewall: default deny, open exactly 22 and 80</h3>
-${slide('lx-16', 8, 'Tường lửa: chặn mặc định, chỉ mở 22 và 80')}
+${slide('lx-16', 8, 'Firewall: deny by default, open only 22 and 80')}
 <p><code>ufw</code> ("uncomplicated firewall") is Ubuntu's friendly front end to the kernel's netfilter (Lesson 9.5). Four decisions: deny everything that comes in, allow everything that goes out, allow SSH, allow HTTP. The order matters on a real server — allow <code>OpenSSH</code> <em>before</em> <code>ufw enable</code>, or the command that switches the firewall on is the last command you type on that machine.</p>
 <div class="out">$ sudo ufw status verbose
 Status: active
@@ -963,7 +963,7 @@ docker rm -f lx16-srv &amp;&amp; docker rmi lx16-img</code></pre>
 <p>The group's first "deploy" was <code>scp app.py vps:/opt/app/ &amp;&amp; ssh vps 'sudo systemctl restart app'</code>. It works — until the day the new <code>app.py</code> crashes on start. Then the old file is already overwritten, the service is dead, and the fix is typed in a panic. Every design choice below exists because of one of these failure modes: two people deploying at once (a lock), a half-copied upload (build the release in a temporary directory, move it into place in one step), a broken release (health check + automatic rollback), and "which version is actually running?" (one directory per release, one symlink called <code>current</code>).</p>
 
 <h3>The armour: strict mode, traps, a lock, and exit codes with meaning</h3>
-${slide('lx-16', 9, 'deploy.sh: bộ giáp set -Eeuo, trap, flock')}
+${slide('lx-16', 9, 'deploy.sh: its armour is set -Eeuo, trap, flock')}
 <p>The complete script, 103 lines, ShellCheck clean:</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 <span class="tok-comment"># deploy.sh — đưa một bản app "datlich" lên máy chủ, tự quay lui nếu bản mới không khoẻ.</span>
@@ -1101,7 +1101,7 @@ cần chạy bằng sudo
 mã=2</div>
 
 <h3>One directory per release; "current" is just an arrow</h3>
-${slide('lx-16', 10, 'Mỗi bản một thư mục; current chỉ là mũi tên')}
+${slide('lx-16', 10, 'One folder per release; current is only an arrow')}
 <p>Every deploy creates <code>/opt/datlich/releases/YYYYmmdd-HHMMSS</code> — the name <em>is</em> the time, so sorting by name sorts by age. The unit file runs <code>/opt/datlich/current/app.py</code>, and <code>current</code> is a symbolic link (Lesson 2.4) to one of those directories. Deploying is "point the arrow at the new directory and restart"; rolling back is "point it at the old one and restart". Nothing is copied over the running code, so a failed upload can never leave a half-written <code>app.py</code> behind.</p>
 <div class="out">$ ls -l /opt/datlich
 lrwxrwxrwx 1 root root   37 Sep 28 17:05 current -&gt; /opt/datlich/releases/20260928-170509
@@ -1127,7 +1127,7 @@ symlinkat("r2", AT_FDCWD, "cur")        = 0</div>
 <div class="callout info"><p><strong>systemd resolves the symlink when the service STARTS.</strong> <code>WorkingDirectory=/opt/datlich/current</code> and the path in <code>ExecStart=</code> are followed once, at start. Measured on the running app: <code>ls -l /proc/4422/cwd</code> → <code>/opt/datlich/releases/20260928-170509</code> — the real directory, not the link. Moving the arrow without a restart therefore changes nothing for the running process (Lesson 12.4 met exactly this: "I switched <code>current</code> twenty minutes ago and users still see the old behaviour"). That is why switching and restarting are one step in the script.</p></div>
 
 <h3>The health check decides: keep the new release or roll back</h3>
-${slide('lx-16', 11, 'Health check quyết định: giữ bản mới hay quay lui')}
+${slide('lx-16', 11, 'The health check decides: keep the new release or roll back')}
 <p>After the restart the script asks the app itself: up to ten times, one second apart, <code>curl -fsS -m 2 http://127.0.0.1:8080/health</code>, and it accepts only a body that contains <code>"status": "ok"</code>. Checking the <em>content</em> matters: in incident 4 of Lesson 16.4 a forgotten test server held the port and answered every request with an HTML error page — a check that only asked "did something answer?" would have called that healthy. Here is a real sequence: two good releases, then 1.2.0, whose code reads an environment variable <code>SMS_API_KEY</code> that nobody added to <code>/etc/datlich/datlich.env</code> — the most common way a release that works on a laptop dies on a server.</p>
 <div class="out">$ ssh deploy@vps sudo deploy.sh datlich-1.0.0.tgz
 2026-09-28 17:04:22 INFO  bản 1.0.0 → 20260928-170422 (đang chạy: chưa có)
@@ -1152,7 +1152,7 @@ $ curl -s localhost/health
 <p>The fix for 1.2.0 is not in the code: add the variable to the <code>.env</code> file on the server (and to a checklist, Lesson 8.3), then deploy the same package again.</p>
 
 <h3>Listing, manual rollback, bad packages and two deploys at once</h3>
-${slide('lx-16', 12, 'Liệt kê, quay lui tay, và hai người deploy cùng lúc')}
+${slide('lx-16', 12, 'Listing, rolling back by hand, and two people deploying at once')}
 <p>A package with a syntax error never gets near the running app — the <code>ast.parse</code> check fails while it is still in the temporary directory, and the EXIT trap deletes it:</p>
 <div class="out">$ ssh deploy@vps sudo deploy.sh datlich-1.2.1.tgz
 Traceback (most recent call last):
@@ -1192,7 +1192,7 @@ $ sudo deploy.sh --list
 * 20260928-170509  1.1.0</div>
 
 <h3>What went wrong on the first real run</h3>
-${slide('lx-16', 13, 'Lần chạy thật đầu tiên: StartLimitBurst khoá luôn cả quay lui')}
+${slide('lx-16', 13, 'The first real run: StartLimitBurst blocks even the rollback')}
 <p>The script above is version three. The first version had two bugs that only a real run could show — both instructive.</p>
 <p><strong>Bug 1 — the rollback itself was refused.</strong> Within one minute the first real test started the service four times through deploys — a first deploy, then 1.0.0, 1.1.0 and the broken 1.2.0. The health check failed, the script switched the arrow back — and then:</p>
 <div class="out">2026-09-28 17:03:44 WARN  health check hỏng sau 10 lần thử — QUAY LUI
@@ -1215,7 +1215,7 @@ clinic-vps systemd[1]: Failed to start datlich.service - Đặt lịch phòng kh
 <div class="pitfall co-tieu-de"><strong><code>readlink -f</code> answers even for a path that does not exist.</strong> The first <code>hien_tai()</code> was <code>readlink -f "$GOC/current" 2&gt;/dev/null || true</code>, and the very first deploy logged <code>(đang chạy: current)</code> — "currently running: current" — on a server where nothing had been deployed. Measured: <code>readlink -f /opt/datlich/khong-co; echo "mã=$?"</code> prints <code>/opt/datlich/khong-co</code> and <code>mã=0</code>: GNU <code>readlink -f</code> succeeds as long as every component except the last exists; only <code>readlink -f /khong/co/gi</code> fails with 1. A rollback would have tried to "go back" to a release called <code>current</code>. The fix asks the right question first: <code>[[ -L $GOC/current ]]</code> — "is there a symlink?" — and only then resolves it.</div>
 
 <h3>The unit that runs the app</h3>
-${slide('lx-16', 14, 'Unit của app: User=, Restart=, MemoryMax=, EnvironmentFile=')}
+${slide('lx-16', 14, 'The app\'s unit: User=, Restart=, MemoryMax=, EnvironmentFile=')}
 <pre><code class="language-ini">[Unit]
 Description=Đặt lịch phòng khám (API)
 After=network-online.target
@@ -1266,7 +1266,7 @@ WantedBy=multi-user.target</code></pre>
 <p>8.3 out of 10 is still "exposed": the unit uses a handful of the protections systemd offers. Each line of the full <code>systemd-analyze security datlich</code> table names one more (<code>PrivateDevices=</code>, <code>ProtectKernelTunables=</code>, <code>RestrictAddressFamilies=</code>…). Add them one at a time, restarting and checking the health endpoint after each; Lessons 11.1 and 14.4 go further.</p>
 
 <h3>Reading systemctl status</h3>
-${slide('lx-16', 15, 'systemctl status đọc được: cgroup, RAM và trần')}
+${slide('lx-16', 15, 'Reading systemctl status: cgroup, RAM and the limit')}
 <div class="out">$ systemctl status datlich
 ● datlich.service - Đặt lịch phòng khám (API)
      Loaded: loaded (/etc/systemd/system/datlich.service; enabled; preset: enabled)
@@ -1898,7 +1898,7 @@ systemctl status datlich --no-pager -n 0</code></pre>
 <p>Nobody runs a backup by hand every night for a year. Nobody reads a log file that is 4 GB. Nobody refreshes a status page at 3 a.m. The failures of Lesson 16.4 — a full disk, a dead service, a lost database — are all "known in advance" failures: a timer could have caught each one before a user did. What you automate here is not clever; what matters is that it runs every day, that it is <em>tested</em>, and that it does not cry wolf.</p>
 
 <h3>Backups: a consistent copy, checked, seven kept</h3>
-${slide('lx-16', 16, 'Sao lưu: sqlite3 .backup, kiểm, giữ đúng 7 bản')}
+${slide('lx-16', 16, 'Backup: sqlite3 .backup, verify, keep exactly 7 copies')}
 <pre><code class="language-bash">#!/usr/bin/env bash
 <span class="tok-comment"># sao-luu.sh — chụp CSDL đang chạy, nén, kiểm, và chỉ giữ 7 bản mới nhất.</span>
 set -Eeuo pipefail
@@ -1944,7 +1944,7 @@ ExecStart=/opt/datlich/ops/sao-luu.sh</code></pre>
 <div class="callout warn"><p><strong>Same machine = only half a backup.</strong> Copies in <code>/var/backups</code> protect you from human mistakes and app bugs (a bad migration, a deleted row). They do not survive the disk or the VPS dying. Push one copy a day to another machine or to object storage (<code>rsync</code>, Lesson 9.4) — and restore from there once a month.</p></div>
 
 <h3>A timer on Vietnam time, on a machine that runs in UTC</h3>
-${slide('lx-16', 17, 'Timer theo giờ Việt Nam trên một máy chạy UTC')}
+${slide('lx-16', 17, 'A timer in Vietnam time on a machine running UTC')}
 <pre><code class="language-ini"><span class="tok-comment"># /etc/systemd/system/datlich-saoluu.timer</span>
 [Unit]
 Description=Sao lưu CSDL đặt lịch lúc 02:30 giờ Việt Nam
@@ -1990,7 +1990,7 @@ Tue 2026-09-29 00:30:00 UTC       7h -                                      - da
 </table>
 
 <h3>Run it ten times, keep seven — and the 5-in-10-seconds rule</h3>
-${slide('lx-16', 18, 'Chạy 10 lần, còn đúng 7 — và luật 5 lần/10 giây')}
+${slide('lx-16', 18, 'Run it 10 times and exactly 7 remain, and the 5 starts/10 seconds rule')}
 <p>To test the rotation without waiting a week, start the service by hand several times. The first attempt was a loop with 1.1 seconds between starts, and half of it failed:</p>
 <div class="out">$ for i in $(seq 8); do sleep 1.1; sudo systemctl start datlich-saoluu.service; done
 Job for datlich-saoluu.service failed.
@@ -2017,7 +2017,7 @@ datlich-20260928-170608.db.gz
 datlich-20260928-170611.db.gz</div>
 
 <h3>logrotate renames the file — the app must reopen it</h3>
-${slide('lx-16', 19, 'logrotate đổi TÊN file; app phải mở lại')}
+${slide('lx-16', 19, 'logrotate changes the file\'s NAME; the app has to reopen it')}
 <p>The app keeps <code>access.log</code> open and appends a line per request. Left alone, that file grows until the disk is full (incident 1). <code>logrotate</code>, run daily by <code>logrotate.timer</code>, renames it and starts a new one. Here is the trap, reproduced with a minimal config that has no <code>postrotate</code>:</p>
 <div class="out"># /tmp/sai.conf: rotate 3 / missingok / create 0640 datlich datlich — no postrotate
 $ sudo logrotate -f /tmp/sai.conf
@@ -2079,7 +2079,7 @@ Tue 2026-09-29 00:00:00 UTC   6h -         - logrotate.timer logrotate.service</
 <p>Now the new file receives the new lines, and <code>delaycompress</code> is visible: <code>.1</code> is plain, <code>.2.gz</code> is compressed.</p>
 
 <h3>Monitoring that only speaks when the state changes</h3>
-${slide('lx-16', 20, 'Giám sát: chỉ báo khi TRẠNG THÁI đổi')}
+${slide('lx-16', 20, 'Monitoring: alert only when the STATE changes')}
 <pre><code class="language-bash">#!/usr/bin/env bash
 <span class="tok-comment"># giam-sat.sh — kiểm đĩa, inode, RAM, dịch vụ, health, bản sao lưu; chỉ báo khi TRẠNG THÁI ĐỔI.</span>
 set -Euo pipefail           <span class="tok-comment"># cố ý KHÔNG có -e: một phép kiểm hỏng không được bỏ qua các phép sau</span>
@@ -2168,7 +2168,7 @@ $ journalctl -t datlich-giamsat -o short-iso | tail -n 2
 <div class="pitfall co-tieu-de"><strong>Who watches the watchdog?</strong> In incident 7 of Lesson 16.4, a teammate saved <code>giam-sat.sh</code> with Windows line endings — and the monitor itself died with exit 127 every five minutes. Nothing was reported, because the thing that reports was the thing that broke. Two defences: add <code>OnFailure=</code> to the monitor's service so systemd starts a tiny "alert that the monitor failed" unit when it fails; and have one check from <em>outside</em> the server (a free uptime service calling <code>http://your-domain/health</code>), because a monitor on the machine cannot report that the machine is off.</div>
 
 <h3>Filtering the journal, and a report every morning</h3>
-${slide('lx-16', 21, 'journalctl -p err bỏ sót Traceback; báo cáo sáng')}
+${slide('lx-16', 21, 'journalctl -p err misses a Traceback; the morning report')}
 <p>The obvious way to count errors is <code>journalctl -p err</code> — "priority error or worse". On this server it found only systemd's own complaints, and missed every crash of the app:</p>
 <div class="out">$ journalctl -u datlich -p err --since "-30min"
 Sep 28 17:03:39 clinic-vps systemd[1]: Failed to start datlich.service - Đặt lịch phòng khám (API).
@@ -2842,7 +2842,7 @@ sudo systemctl start datlich-baocao.service; journalctl -u datlich-baocao -o cat
 <p class="lead">The server is up, deploys roll back by themselves, the timers run. Then real life starts. This lesson is the first week of the clinic server as it tends to go for every new team: eight incidents that happen to almost everybody, each rebuilt for real on the practice server — not described from memory. For each one: the <strong>symptom</strong> you actually see, the <strong>first command</strong> that turns a guess into a fact, the <strong>rescue</strong> for tonight, the <strong>prevention</strong> for next month, and the <strong>lesson</strong> of the course where the underlying idea lives. Read it once now; come back to it the first time your own server misbehaves.</p>
 
 <h3>How to read an incident</h3>
-${slide('lx-16', 22, '8 sự cố tuần đầu: triệu chứng → lệnh đầu tiên')}
+${slide('lx-16', 22, '8 incidents of the first week: symptom → first command')}
 <p>Chapter 12 gave you the method: look before you touch, one question at a time, write down what you did. The table is the one-page version for this server. Notice that the first command is almost never "restart it": a restart destroys the evidence (the process holding the deleted file, the kernel's OOM message, the process that holds the port) and often brings the problem straight back.</p>
 <table>
 <tr><th>#</th><th>Symptom</th><th>First command</th><th>Course</th></tr>
@@ -2857,7 +2857,7 @@ ${slide('lx-16', 22, '8 sự cố tuần đầu: triệu chứng → lệnh đ�
 </table>
 
 <h3>Incident 1 — the disk is full, and rm gives nothing back</h3>
-${slide('lx-16', 23, 'Đĩa đầy mà rm không trả chỗ: lsof -a +L1')}
+${slide('lx-16', 23, 'The disk is full and rm frees nothing: lsof -a +L1')}
 <p><strong>Setup (rebuilt):</strong> <code>/var/log/datlich</code> was mounted as a 40 MB <code>tmpfs</code> so filling it is safe and fast, and a small "appointment reminder" worker was started with DEBUG logging left on — it writes 100 KB at a time into <code>nhac-lich-debug.log</code> and keeps the file open forever, like many real workers.</p>
 <p><strong>Symptom:</strong> the monitor from Lesson 16.3 fires, the worker's own log says it cannot write.</p>
 <div class="out">$ sudo /opt/datlich/ops/giam-sat.sh
@@ -2900,7 +2900,7 @@ giám sát: 0 vấn đề — OK</div>
 </ul>
 
 <h3>Incident 2 — "No space left on device" with 93 MB free</h3>
-${slide('lx-16', 24, 'Còn 93M trống mà không tạo nổi file: hết inode')}
+${slide('lx-16', 24, '93M free and still no new file: out of inodes')}
 <p><strong>Setup:</strong> a new feature writes one small PDF "appointment slip" per visit into <code>/var/cache/datlich/phieu/</code> and nobody deletes them. The cache was a <code>tmpfs</code> with room for 100 MB but only 2 000 inodes, so a year of visits could be simulated in a second.</p>
 <div class="out">$ sudo -u datlich touch /var/cache/datlich/phieu/moi.pdf
 touch: cannot touch '/var/cache/datlich/phieu/moi.pdf': No space left on device
@@ -2930,7 +2930,7 @@ Mon 2026-09-28 17:11:36 UTC 1min 22s -         - systemd-tmpfiles-clean.timer sy
 <p><code>d</code> = "create this directory if missing, and clean entries older than the age"; <code>7d</code> = seven days. <strong>Course:</strong> 10.1 (<code>df -i</code>), 14.3 (inodes and filesystems), and the monitor of 16.3, which checks <code>ipcent</code> next to <code>pcent</code> for exactly this reason.</p>
 
 <h3>Incident 3 — out of memory: the ceiling that was not a ceiling</h3>
-${slide('lx-16', 25, 'OOM: MemoryMax chỉ là trần thật khi tắt swap')}
+${slide('lx-16', 25, 'OOM: MemoryMax is a real limit only with swap off')}
 <p><strong>Setup:</strong> an "export report" endpoint builds the whole file in memory before sending it (<code>/api/xuat?n=300</code> = 300 MB). The unit had <code>MemoryMax=150M</code>. The first surprise came before any crash:</p>
 <div class="out">$ curl -s -w ' → HTTP %{http_code}\\n' "localhost/api/xuat?n=300"
 {"bytes": 314572800} → HTTP 200
@@ -2969,7 +2969,7 @@ $ curl -s localhost/health
 </ul>
 
 <h3>Incident 4 — "Address already in use": somebody else has the port</h3>
-${slide('lx-16', 26, 'Cổng bị chiếm · file của root: hai kiểu “app chết”')}
+${slide('lx-16', 26, 'A port already taken · files owned by root: two kinds of “dead app”')}
 <p><strong>Setup:</strong> a teammate "just quickly" tested something with <code>python3 -m http.server 8080</code> as root in a detached session and forgot it. Then the app was restarted.</p>
 <div class="out">$ sudo systemctl start datlich; sleep 12; systemctl is-active datlich
 failed
@@ -3040,7 +3040,7 @@ $ matchpathcon /var/www/html/trang.html /opt/datlich/app.py /var/lib/datlich/dat
 <p>A page created in <code>~</code> and <code>mv</code>'d into <code>/var/www/html</code> keeps <code>user_home_t</code>, while the web server may only read <code>httpd_sys_content_t</code> — "Permission denied" with a perfect 644. <code>restorecon -v FILE</code> resets the label to what <code>matchpathcon</code> expects; <code>ausearch -m avc</code> and <code>audit2why</code> explain a denial (Lesson 14.4). Ubuntu uses AppArmor instead and does not label files this way. <strong>Prevention:</strong> restore with <code>install -o datlich -g datlich -m 640 SRC DST</code> or run the restore as the app user; on SELinux systems use <code>cp</code> (which takes the label of the destination directory) or <code>restorecon</code> afterwards.</p>
 
 <h3>Incident 6 — the 07:30 job runs at 14:30</h3>
-${slide('lx-16', 27, 'Múi giờ · CRLF · config không ăn: ba lỗi “im lặng”')}
+${slide('lx-16', 27, 'Time zone · CRLF · a config that has no effect: three “silent” errors')}
 <p>A teammate added the morning report to cron the way every tutorial shows: <code>30 7 * * *</code>. The server's clock is UTC, so cron ran it at 07:30 UTC — 14:30 in Vietnam. Someone read online that <code>CRON_TZ=</code> fixes it. We tested both at once: two entries set two minutes ahead, one in UTC, one "in Vietnam time" under <code>CRON_TZ</code>:</p>
 <div class="out">$ cat /etc/cron.d/thu-utc /etc/cron.d/thu-crontz
 14 17 * * * root echo "dòng giờ UTC chạy lúc $(date +\\%T) UTC" &gt;&gt; /tmp/cron.log
@@ -3723,9 +3723,9 @@ sed -i 's/$/\\r/' ops/giam-sat.sh &amp;&amp; sudo ./ops/bootstrap.sh ~/.ssh/id_e
 <li>I can run an app as a systemd service with a user, a memory ceiling and restarts; schedule jobs with timers in the right time zone; rotate logs; and read the journal.</li>
 <li>I can set up a VPS with keys-only SSH and a firewall, deploy with rollback, and work through a full disk, an OOM kill, a taken port or a CRLF script from the first command.</li>
 </ul>
-${slide('lx-16', 32, 'Cả khoá trong một máy chủ: 17 phần bạn đã đi qua')}
-${slide('lx-16', 29, 'Bảng tra nhanh Chương 16 (1/2): dựng máy và deploy')}
-${slide('lx-16', 30, 'Bảng tra nhanh Chương 16 (2/2): tự động hoá và sự cố')}
+${slide('lx-16', 32, 'The whole course in one server: the 17 parts you have been through')}
+${slide('lx-16', 29, 'Quick reference: Chapter 16 (1/2): building the machine and deploying')}
+${slide('lx-16', 30, 'Quick reference: Chapter 16 (2/2): automation and incidents')}
 <h3>What you can do after this course</h3>
 <p>You can take a fresh Linux server and make it yours, and you can read what a server is telling you when it misbehaves. That is the everyday job behind "backend", "DevOps" and "SRE", and behind every student project that has to stay online through a demo. The next steps on this site build directly on it: containers (the Docker course), pipelines that call your deploy script (GitHub Actions), a reverse proxy in depth (nginx), and a full VPS deployment (Deploy VPS).</p>
 </div>

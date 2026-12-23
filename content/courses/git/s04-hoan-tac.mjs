@@ -128,11 +128,11 @@ export default {
 <p>Mọi terminal trên slide là output thật từ một kho thử (git 2.51), nên mã băm khớp nhau từ slide này sang slide khác: đúng hai commit bạn làm mất bằng <code>reset --hard</code> ở slide 9 là hai commit reflog cứu về ở slide 13. Hai slide cuối là bảng tra nhanh và một buổi thực hành 30 phút — trong đó bạn cố tình làm mất hai commit rồi tự lấy lại.</p>
 </div>
 ${gallery('git-04', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Lệnh hoàn tác nào chạm cây nào'], [4, 'Cả chương trong một bảng'],
-  [5, 'Đã push chưa? — lằn ranh quyết định lệnh nào'], [6, 'reset dời nhánh trước'], [7, 'reset --soft'], [8, 'reset --mixed'],
-  [9, 'reset --hard'], [10, 'git revert: hoàn tác bằng cách đi tới'], [11, 'Nhánh chung: reset + force-push so với revert'],
-  [12, 'Revert một commit merge (-m 1)'], [13, 'reflog cứu hai commit sau reset --hard'], [14, 'reflog: nhánh đã xoá và giới hạn'],
-  [15, 'git stash — ngăn kéo cất việc dở'], [16, 'Bên trong stash, pop --index'], [17, 'Bảng tra nhanh'], [18, 'Thực hành chương 4'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['Which undo command touches which tree', 'Lệnh hoàn tác nào chạm cây nào']], [4, ['The whole chapter in one table', 'Cả chương trong một bảng']],
+  [5, ['Already pushed? The line that decides which command to use', 'Đã push chưa? — lằn ranh quyết định lệnh nào']], [6, ['reset moves the branch, and the abandoned commit becomes a dashed line', 'reset dời nhánh trước']], [7, ['reset --soft: the changes stay staged', 'reset --soft']], [8, ['reset --mixed: the changes go back to the files, unstaged', 'reset --mixed']],
+  [9, ['reset --hard: all three trees are overwritten', 'reset --hard']], [10, ['git revert: undo by moving forward', 'git revert: hoàn tác bằng cách đi tới']], [11, ['A shared branch: reset + force-push against revert', 'Nhánh chung: reset + force-push so với revert']],
+  [12, ['Reverting a merge commit with -m 1', 'Revert một commit merge (-m 1)']], [13, ['reflog rescues two commits after reset --hard', 'reflog cứu hai commit sau reset --hard']], [14, ['reflog: a deleted branch, a failed rebase, and its limits', 'reflog: nhánh đã xoá và giới hạn']],
+  [15, ['git stash: a drawer for unfinished work', 'git stash — ngăn kéo cất việc dở']], [16, ['Inside the stash, and why you need pop --index', 'Bên trong stash, pop --index']], [17, ['Quick reference', 'Bảng tra nhanh']], [18, ['Chapter 4 practice', 'Thực hành chương 4']],
 ])}
 `,
     },
@@ -161,8 +161,8 @@ ${gallery('git-04', [
 </div>
 
 <h3>The one rule that predicts danger</h3>
-${slide('git-04', 3, 'Lệnh hoàn tác nào chạm cây nào')}
-${slide('git-04', 4, 'Cả chương trong một bảng')}
+${slide('git-04', 3, 'Which undo command touches which tree')}
+${slide('git-04', 4, 'The whole chapter in one table')}
 <div class="callout danger"><strong>Git can recover anything it has seen. It cannot recover what it was never shown.</strong> A commit — even one you "deleted" — lives in the reflog for at least 30 days. An uncommitted edit that <code>reset --hard</code> or <code>restore</code> overwrote was never stored anywhere, and is as gone as if you had closed the editor without saving.</div>
 <p>So the safety of any undo command comes down to a single question: <em>does it destroy uncommitted content?</em> Only three do — <code>restore &lt;file&gt;</code>, <code>reset --hard</code>, and <code>checkout -- &lt;file&gt;</code> (the old spelling of the first). Everything else is a pointer move, and pointer moves are always reversible.</p>
 
@@ -179,7 +179,7 @@ ${slide('git-04', 4, 'Cả chương trong một bảng')}
 </div>
 
 <h3>Pushed or not — the line that decides everything</h3>
-${slide('git-04', 5, 'Đã push chưa? — lằn ranh quyết định lệnh nào')}
+${slide('git-04', 5, 'Already pushed? The line that decides which command to use')}
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">local only</div><div class="lz-t">Anything goes</div><div class="lz-d">reset, rebase, amend. Nobody else can be affected, and the reflog protects you.</div></div>
   <div class="lz-step"><div class="lz-k">pushed, branch is yours</div><div class="lz-t">Rewrite with care</div><div class="lz-d">reset/rebase then <code>--force-with-lease</code> (8.2). Fine on a personal feature branch.</div></div>
@@ -340,9 +340,9 @@ bd06a69 style: thêm style.css</code></pre>
 </div>
 
 <h3>Seeing the difference for real</h3>
-${slide('git-04', 7, 'reset --soft: thay đổi nằm ở staging')}
-${slide('git-04', 8, 'reset --mixed: thay đổi về file, chưa staging')}
-${slide('git-04', 9, 'reset --hard: cả ba cây bị ghi đè')}
+${slide('git-04', 7, 'reset --soft: the changes stay staged')}
+${slide('git-04', 8, 'reset --mixed: the changes go back to the files, unstaged')}
+${slide('git-04', 9, 'reset --hard: all three trees are overwritten')}
 <p>Start from a repository with three commits and a clean tree:</p>
 <pre><code class="language-bash">git log --oneline -3</code></pre>
 <div class="out">1a2b3c4 (HEAD -&gt; main) third
@@ -359,7 +359,7 @@ ${slide('git-04', 9, 'reset --hard: cả ba cây bị ghi đè')}
 <p>Nothing. The commit is gone and so is its content, from disk. If that commit existed, the reflog can bring it back (4.4). If part of the change had never been committed, that part is gone permanently.</p>
 
 <h3>The mental picture</h3>
-${slide('git-04', 6, 'reset dời nhánh trước, commit bị bỏ rơi thành nét đứt')}
+${slide('git-04', 6, 'reset moves the branch, and the abandoned commit becomes a dashed line')}
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">--soft</div><div class="lz-t">HEAD moves</div><div class="lz-d">index ✓ untouched · working dir ✓ untouched → changes staged</div></div>
   <div class="lz-step"><div class="lz-k">--mixed</div><div class="lz-t">HEAD + index move</div><div class="lz-d">working dir ✓ untouched → changes unstaged</div></div>
@@ -592,8 +592,8 @@ A  style.css</code></pre>
 <p>Both commits are still there. History grew by one instead of shrinking by one — and every clone on the team stays valid, because nothing they already had was changed.</p>
 
 <h3>Revert vs reset, in pictures</h3>
-${slide('git-04', 10, 'git revert: hoàn tác bằng cách đi tới')}
-${slide('git-04', 11, 'Nhánh chung: reset + force-push so với revert')}
+${slide('git-04', 10, 'git revert: undo by moving forward')}
+${slide('git-04', 11, 'A shared branch: reset + force-push against revert')}
 
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">reset</div><div class="lz-t">Erases the past</div><div class="lz-d">The branch stops pointing at the commit. Anyone who pulled it now disagrees with you.</div></div>
@@ -608,7 +608,7 @@ git commit -m <span class="tok-string">"revert: roll back the whole feed preload
 <div class="callout warn">Order matters when reverting a range. Git applies the inversions newest-first, because reverting an old commit before a newer one that depends on it will conflict. Passing a range handles the ordering for you; passing individual hashes does not — list them newest first.</div>
 
 <h3>Reverting a merge commit</h3>
-${slide('git-04', 12, 'Revert một commit merge với -m 1')}
+${slide('git-04', 12, 'Reverting a merge commit with -m 1')}
 <p>A merge commit has two parents, so "undo it" is ambiguous: undo relative to <em>which</em> side? Git refuses to guess:</p>
 <pre><code class="language-bash">git revert 8c4f2a1</code></pre>
 <div class="out">error: commit 8c4f2a1 is a merge but no -m option was given.
@@ -821,7 +821,7 @@ b2c6a91 HEAD@{2}: commit: feat(auth): add refresh token rotation
 <div class="callout ok">Read the list top-down as "the last thing I did, the thing before that…". To undo something, find the entry from <em>just before</em> it and go back there. In the output above, the reset at <code>HEAD@{0}</code> threw away two commits; <code>HEAD@{1}</code> is where the branch stood before it.</div>
 
 <h3>Recovery 1 — a bad reset --hard</h3>
-${slide('git-04', 13, 'reflog cứu hai commit sau reset --hard')}
+${slide('git-04', 13, 'reflog rescues two commits after reset --hard')}
 <pre><code class="language-bash">git reset --hard HEAD~2       <span class="tok-comment"># …and two good commits vanish</span>
 git reflog -3</code></pre>
 <div class="out">e8b4d92 HEAD@{0}: reset: moving to HEAD~2
@@ -832,7 +832,7 @@ b2c6a91 HEAD@{2}: commit: feat(auth): add refresh token rotation</div>
 <p>Both commits are back. They were never deleted — the branch simply stopped pointing at them, and the reflog remembered where they were.</p>
 
 <h3>Recovery 2 — a deleted branch</h3>
-${slide('git-04', 14, 'reflog: nhánh đã xoá, rebase hỏng, và giới hạn')}
+${slide('git-04', 14, 'reflog: a deleted branch, a failed rebase, and its limits')}
 <pre><code class="language-bash">git branch -D feature/login</code></pre>
 <div class="out">Deleted branch feature/login (was c7f1a30).</div>
 <p>Git even prints the hash as it deletes. If you missed it, the reflog has it — but read the right line:</p>
@@ -1090,7 +1090,7 @@ Dropped refs/stash@{0} (a7c2f91d…)</div>
 <div class="callout ok">Notice the staged/unstaged split survived exactly as it was — because of <code>--index</code>. <code>git stash</code> records both the index and the working directory as separate commits internally, which is what makes a faithful restore <em>possible</em>; but a plain <code>git stash pop</code> only re-applies the changes, and staged edits to tracked files come back unstaged (a brand-new file you had added stays staged as <code>A</code>) (we ran both on git 2.51: without <code>--index</code>, <code>M&nbsp; login.js</code> came back as <code>&nbsp;M login.js</code>). Add <code>--index</code> whenever the staged part matters.</div>
 
 <h3>pop vs apply</h3>
-${slide('git-04', 15, 'git stash — ngăn kéo cất việc dở')}
+${slide('git-04', 15, 'git stash: a drawer for unfinished work')}
 <div class="kv-grid">
   <div class="kv"><span class="k">git stash pop</span><span class="v">Restore <em>and delete</em> the stash entry. What you want most of the time.</span></div>
   <div class="kv"><span class="k">git stash apply</span><span class="v">Restore and <em>keep</em> the entry. Use it to apply the same work to two branches, or when you are not sure the restore will go cleanly.</span></div>
@@ -1135,7 +1135,7 @@ Dropped stash@{1}</div>
 <p>Use the stash for what it is good at: a five-minute interruption. For anything you might still be holding tomorrow, a branch with a "wip" commit is safer, visible in <code>git branch</code>, and can be pushed so a dead laptop does not take it with it.</p>
 
 <h3>Where stashes actually live</h3>
-${slide('git-04', 16, 'Bên trong stash, và vì sao cần pop --index')}
+${slide('git-04', 16, 'Inside the stash, and why you need pop --index')}
 <pre><code class="language-bash">git log --oneline --graph stash@{0} -3</code></pre>
 <div class="out">*-.   a7c2f91 WIP on feature/login: 3f8a1c9 feat(auth): rotation
 |\\ \\
@@ -1347,7 +1347,7 @@ ${MOC_5[3]}
 <li>I know when to add <code>-u</code> to <code>git stash</code> and <code>--index</code> to <code>git stash pop</code>.</li>
 </ul>
 <p><strong>Questions 11–20</strong> are in English, in the style of an FPT final exam (FE): short, precise, one best answer.</p>
-${slide('git-04', 17, 'Bảng tra nhanh Chương 4')}
+${slide('git-04', 17, 'Quick reference: Chapter 4')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 4 · Kiểm tra</span>

@@ -3166,19 +3166,19 @@ export async function replayDeadLetterHandler(req: Request, res: Response) {
 
 <a class="link-card" href="https://docs.bullmq.io/" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
-  <span class="lc-body"><span class="lc-title">BullMQ Official Documentation</span><span class="lc-sub">Tài liệu chính thức về vòng đời job thất bại, removeOnFail (KeepJobs), UnrecoverableError và thao tác retry trên Queue/Job.</span></span>
+  <span class="lc-body"><span class="lc-title">BullMQ Official Documentation</span><span class="lc-sub">Official documentation on the life of a failed job, removeOnFail (KeepJobs), UnrecoverableError and the retry operations on Queue/Job.</span></span>
 </a>
 <a class="link-card" href="https://github.com/taskforcesh/bullmq" target="_blank" rel="noopener">
   <span class="lc-ico">🧩</span>
-  <span class="lc-body"><span class="lc-title">BullMQ Source Code (taskforcesh/bullmq)</span><span class="lc-sub">Xem trực tiếp Lua scripts reprocessJob-8.lua, moveJobsToWait-8.lua và lớp Job/Queue để hiểu chính xác cách BullMQ 5 xử lý atm/ats khi retry.</span></span>
+  <span class="lc-body"><span class="lc-title">BullMQ Source Code (taskforcesh/bullmq)</span><span class="lc-sub">Read the Lua scripts reprocessJob-8.lua and moveJobsToWait-8.lua and the Job/Queue classes to see exactly how BullMQ 5 handles atm/ats on a retry.</span></span>
 </a>
 <a class="link-card" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html" target="_blank" rel="noopener">
   <span class="lc-ico">☁️</span>
-  <span class="lc-body"><span class="lc-title">Amazon SQS Developer Guide — Dead-Letter Queues &amp; Redrive</span><span class="lc-sub">Tham khảo chuẩn công nghiệp về DLQ, maxReceiveCount và kiểm soát tốc độ DLQ redrive khi so sánh với cách tự dựng DLQ trên BullMQ.</span></span>
+  <span class="lc-body"><span class="lc-title">Amazon SQS Developer Guide — Dead-Letter Queues &amp; Redrive</span><span class="lc-sub">The industry reference for DLQs, maxReceiveCount and DLQ redrive velocity, to compare with building your own DLQ on BullMQ.</span></span>
 </a>
 <a class="link-card" href="https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/" target="_blank" rel="noopener">
   <span class="lc-ico">🚨</span>
-  <span class="lc-body"><span class="lc-title">GitLab.com Postmortem of Database Outage (Jan 31, 2017)</span><span class="lc-sub">Bài học thực tế kinh điển về sao lưu hỏng âm thầm và cảnh báo bị chặn — lý do một DLQ không ai canh chừng nguy hiểm hơn không có DLQ.</span></span>
+  <span class="lc-body"><span class="lc-title">GitLab.com Postmortem of Database Outage (Jan 31, 2017)</span><span class="lc-sub">A classic real-life lesson about backups that failed silently and alerts that were blocked — why a DLQ nobody watches is more dangerous than having none.</span></span>
 </a>
 </div>
 <div class="ml-vi">

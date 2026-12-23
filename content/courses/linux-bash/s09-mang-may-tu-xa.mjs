@@ -40,16 +40,16 @@ export default {
 <p>Slide 3–8 thuộc Bài 9.1, 9–12 thuộc 9.2, 13–19 thuộc 9.3 (SSH, gồm câu chuyện <code>Match exec</code> ở mạng trường và luật "giá trị đầu tiên thắng" của <code>sshd</code>), 20–23 thuộc 9.4 và 24–27 thuộc 9.5 (gồm <code>ssh.socket</code> của Ubuntu 24.04). Năm slide cuối là những sai lầm hay gặp, bảng so sánh Ubuntu/Fedora/macOS/WSL, bảng tra nhanh hai trang và một buổi thực hành 45 phút. Mọi terminal trên slide là output THẬT, ghi ngày 28/09/2026 — trong các container Ubuntu 24.04 nối thành một mạng riêng nhỏ (laptop, VPS và một máy cơ sở dữ liệu chỉ VPS mới với tới được), trên máy Fedora 44, và trên một chiếc Mac đang ở mạng trường đại học — con số trên máy bạn sẽ khác, quy luật thì không.</p>
 </div>
 ${gallery('lx-09', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Thang 4 bậc chẩn đoán'], [4, 'ip thay ifconfig'], [5, 'ss -tlnp: đọc từng cột'],
-  [6, '127.0.0.1 so với 0.0.0.0'], [7, 'Đường đi của một câu hỏi DNS'], [8, 'dig · host · nslookup · getent'],
-  [9, 'DNS → TCP → TLS → chờ máy chủ'], [10, 'curl -v: * > <'], [11, 'Mã thoát 6 · 7 · 22 · 28'], [12, 'Bẫy $? trong if !'],
-  [13, 'Khoá công khai / bí mật'], [14, 'ssh-keygen, ssh-copy-id, quyền'], [15, '~/.ssh/config và ControlMaster'],
-  [16, 'Match exec: mạng trường chặn cổng 22'], [17, 'Đường hầm -L -R -D và ProxyJump'], [18, 'sshd: giá trị đầu tiên thắng'],
-  [19, 'Câu lỗi SSH và việc chết theo phiên'],
-  [20, 'rsync: dấu / cuối nguồn'], [21, 'Bảng cờ rsync và --itemize-changes'], [22, '--delete + nguồn rỗng, --max-delete'], [23, 'scp · rsync · tar · sftp'],
-  [24, 'tcpdump ở từng tầng'], [25, 'ufw · firewalld · nftables'], [26, 'DROP và REJECT; Docker vượt mặt ufw'], [27, 'Ubuntu 24.04: ssh.socket'],
-  [28, 'Sai lầm hay gặp'], [29, 'Ubuntu · Fedora · macOS · WSL'], [30, 'Bảng tra nhanh (1/2)'], [31, 'Bảng tra nhanh (2/2)'], [32, 'Thực hành chương 9'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['The 4-step ladder: the first step that fails names the layer', 'Thang 4 bậc chẩn đoán']], [4, ['ip replaces ifconfig: addresses, interfaces, the default route', 'ip thay ifconfig']], [5, ['ss -tlnp: reading it column by column', 'ss -tlnp: đọc từng cột']],
+  [6, ['127.0.0.1 listens only inside the machine', '127.0.0.1 so với 0.0.0.0']], [7, ['The path of a DNS question', 'Đường đi của một câu hỏi DNS']], [8, ['dig · host · nslookup · getent', 'dig · host · nslookup · getent']],
+  [9, ['One HTTPS request: DNS → TCP → TLS → waiting for the server', 'DNS → TCP → TLS → chờ máy chủ']], [10, ['curl -v: * notes · &gt; sent · &lt; received', 'curl -v: * > <']], [11, ['curl\'s exit code tells you which layer failed', 'Mã thoát 6 · 7 · 22 · 28']], [12, ['A trap: $? inside the then branch of if ! is already 0', 'Bẫy $? trong if !']],
+  [13, ['Public key / private key, and host keys', 'Khoá công khai / bí mật']], [14, ['ssh-keygen, ssh-copy-id and modes 700/600', 'ssh-keygen, ssh-copy-id, quyền']], [15, ['~/.ssh/config, ProxyJump and ControlMaster', '~/.ssh/config và ControlMaster']],
+  [16, ['Match exec: the school network blocks port 22', 'Match exec: mạng trường chặn cổng 22']], [17, ['Tunnels: -L, -R, -D and ProxyJump', 'Đường hầm -L -R -D và ProxyJump']], [18, ['sshd: the FIRST value wins; 01- beats 50-, 99- loses', 'sshd: giá trị đầu tiên thắng']],
+  [19, ['Read the SSH error correctly, and do not let the job die with the session', 'Câu lỗi SSH và việc chết theo phiên']],
+  [20, ['rsync: the trailing / of the source', 'rsync: dấu / cuối nguồn']], [21, ['The rsync flag table, and how to read --itemize-changes', 'Bảng cờ rsync và --itemize-changes']], [22, ['--delete + an empty source; --max-delete', '--delete + nguồn rỗng, --max-delete']], [23, ['scp · rsync · tar over ssh · sftp; rsync on a Mac', 'scp · rsync · tar · sftp']],
+  [24, ['tcpdump: does the packet REACH the machine at all?', 'tcpdump ở từng tầng']], [25, ['ufw · firewalld · nftables', 'ufw · firewalld · nftables']], [26, ['DROP (28) and REJECT (7); Docker goes around ufw', 'DROP và REJECT; Docker vượt mặt ufw']], [27, ['Ubuntu 24.04: ssh.socket holds the SSH port', 'Ubuntu 24.04: ssh.socket']],
+  [28, ['Common mistakes', 'Sai lầm hay gặp']], [29, ['Ubuntu · Fedora · macOS · WSL', 'Ubuntu · Fedora · macOS · WSL']], [30, ['Quick reference: Chapter 9 (1/2)', 'Bảng tra nhanh (1/2)']], [31, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']], [32, ['Chapter 9 practice', 'Thực hành chương 9']],
 ])}
 `,
     },
@@ -67,7 +67,7 @@ ${gallery('lx-09', [
 <p class="lead">"It cannot connect" is four different problems wearing the same sentence: no route, no name resolution, nothing listening, or a firewall. Each has a one-line test, and running them in order takes about twenty seconds — far less than the usual approach of restarting things until something changes.</p>
 
 <h3>Interfaces and addresses</h3>
-${slide('lx-09', 4, 'ip thay ifconfig: địa chỉ, giao diện, tuyến mặc định')}
+${slide('lx-09', 4, 'ip replaces ifconfig: addresses, interfaces, the default route')}
 <pre><code>ip addr                      <span class="tok-comment"># or: ip a</span>
 ip -brief addr               <span class="tok-comment"># the readable summary</span>
 ip route                     <span class="tok-comment"># where traffic goes</span>
@@ -87,7 +87,7 @@ default via 203.0.113.1 dev eth0 proto static
 <div class="callout"><code>ifconfig</code> and <code>netstat</code> come from <code>net-tools</code>, which has been deprecated for over a decade and is not installed by default on modern Ubuntu or on most container images. <code>ip</code> and <code>ss</code> replace them, are always present, and show things the old tools cannot — network namespaces, multiple addresses per interface, and the process holding a socket. Learn the new pair; you will meet machines where the old ones simply do not exist.</div>
 
 <h3>ss: what is listening, and who owns it</h3>
-${slide('lx-09', 5, 'ss -tlnp: đọc từng cột')}
+${slide('lx-09', 5, 'ss -tlnp: reading it column by column')}
 <pre><code>sudo ss -tulpn               <span class="tok-comment"># the one command to memorise</span></code></pre>
 <div class="out">Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:Port Process
 tcp   LISTEN 0      200        127.0.0.1:5432       0.0.0.0:*    users:(("postgres",pid=901,fd=5))
@@ -132,7 +132,7 @@ sudo ss -tp | grep nginx             <span class="tok-comment"># everything one 
 <div class="callout ok"><code>sudo ss -tulpn</code> is the answer to "address already in use", and it beats rebooting by a wide margin: it names the PID, so you can decide whether that process should be stopped (Lesson 5.3) or whether you picked the wrong port. It is the single most useful networking command on a server.</div>
 
 <h3>127.0.0.1 versus 0.0.0.0 — the distinction that costs hours</h3>
-${slide('lx-09', 6, '127.0.0.1 chỉ nghe trong máy')}
+${slide('lx-09', 6, '127.0.0.1 listens only inside the machine')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">127.0.0.1:3000</span><span class="lz-t">reachable ONLY from this machine</span><span class="lz-d">Loopback only. Perfect for a database or an app sitting behind a reverse proxy. Unreachable from another host no matter what the firewall says.</span></div>
   <div class="lz-step"><span class="lz-k">0.0.0.0:3000</span><span class="lz-t">reachable on EVERY interface</span><span class="lz-d">Including the public one. Correct for nginx on 80/443; a mistake for an app with no authentication.</span></div>
@@ -146,7 +146,7 @@ sudo ss -tulpn | awk '\$5 ~ /:3000\$/'</code></pre>
 <div class="callout warn">The inverse is a security problem. A development database started with <code>--bind 0.0.0.0</code> or an app listening on <code>0.0.0.0:5432</code> on a cloud VPS is exposed to the entire internet the moment the provider's firewall is permissive. <code>sudo ss -tulpn | grep '0.0.0.0'</code> on a server you inherit is a thirty-second audit worth doing.</div>
 
 <h3>DNS: dig, and where the answer came from</h3>
-${slide('lx-09', 7, 'Đường đi của một câu hỏi DNS')}
+${slide('lx-09', 7, 'The path of a DNS question')}
 <pre><code>dig cuongthai.com                    <span class="tok-comment"># full answer</span>
 dig +short cuongthai.com             <span class="tok-comment"># just the address</span>
 dig +short cuongthai.com MX          <span class="tok-comment"># mail servers</span>
@@ -211,7 +211,7 @@ curl: (28) Connection timed out after 3002 milliseconds</div>
 
 
 <h3>Testing connectivity, layer by layer</h3>
-${slide('lx-09', 3, 'Thang 4 bậc: bậc đầu tiên hỏng gọi tên tầng')}
+${slide('lx-09', 3, 'The 4-step ladder: the first step that fails names the layer')}
 <pre><code class="language-bash">ping -c3 1.1.1.1                     <span class="tok-comment"># 1. is the network up at all?</span>
 ping -c3 cuongthai.com               <span class="tok-comment"># 2. does DNS work?</span>
 nc -zv cuongthai.com 443             <span class="tok-comment"># 3. is the PORT open?</span>
@@ -689,7 +689,7 @@ curl -sSfL -C - -O https://example.com/big.iso    <span class="tok-comment"># -C
 <div class="callout warn">With <code>-O</code>, the filename comes from the <em>URL</em>, and a hostile or careless URL can end in <code>../../.bashrc</code>. Use <code>-o</code> with a name you control whenever the URL is not a constant in your own script — the same class of problem as the path validation in Lesson 7.2.</div>
 
 <h3>-w: extracting exactly one number</h3>
-${slide('lx-09', 9, 'Một request HTTPS: DNS → TCP → TLS → chờ máy chủ')}
+${slide('lx-09', 9, 'One HTTPS request: DNS → TCP → TLS → waiting for the server')}
 <pre><code class="language-bash">curl -s -o /dev/null -w '%{http_code}\\n' https://cuongthai.com
 curl -s -o /dev/null -w '%{time_total}\\n' https://cuongthai.com
 curl -s -o /dev/null -w 'code=%{http_code} time=%{time_total}s size=%{size_download}\\n' "\$url"</code></pre>
@@ -753,7 +753,7 @@ Authorization: Bearer sk-live-...</code></pre>
 <div class="callout">A token passed as <code>-H "Authorization: Bearer \$TOKEN"</code> is visible in <code>ps aux</code> to every user on the machine for the lifetime of the request, and lands in your shell history. <code>-H @file</code> and <code>--config file</code> read it from a file instead — the same reasoning as <code>~/.pgpass</code> and <code>~/.netrc</code> in Lesson 8.3. On a shared or production host, use them.</div>
 
 <h3>-v: reading the whole exchange</h3>
-${slide('lx-09', 10, 'curl -v: * ghi chú · > gửi · < nhận')}
+${slide('lx-09', 10, 'curl -v: * notes · > sent · < received')}
 <pre><code class="language-bash">curl -v https://cuongthai.com 2&gt;&amp;1 | head -30</code></pre>
 <div class="out">*   Trying 203.0.113.42:443...
 * Connected to cuongthai.com (203.0.113.42) port 443
@@ -790,7 +790,7 @@ curl -sSf --max-time 10 --connect-timeout 3 "\$url"                          <sp
 <div class="callout warn">A <code>curl</code> without a timeout inside a cron job is the classic cause of a machine that slowly fills with processes: the endpoint stops responding, each invocation hangs indefinitely, and every five minutes another one starts. Combine <code>--max-time</code> with the <code>flock</code> guard from Lesson 7.3 and neither failure mode can occur.</div>
 
 <h3>Telling a network failure from an application failure</h3>
-${slide('lx-09', 11, 'Mã thoát của curl nói tầng nào hỏng')}
+${slide('lx-09', 11, 'curl\'s exit code tells you which layer failed')}
 <pre><code class="language-bash">curl -sSf "\$url"; echo "exit=\$?"</code></pre>
 <div class="kv-grid">
   <div class="kv"><span class="k">6</span><span class="v">Could not resolve host — DNS, not the application (Lesson 9.1).</span></div>
@@ -829,7 +829,7 @@ curl: (28) Connection timed out after 2005 milliseconds
 
 <h3>The if ! trap: $? is already 0 inside then</h3>
 
-${slide('lx-09', 12, 'Bẫy: $? trong nhánh then của if ! đã là 0')}
+${slide('lx-09', 12, 'A trap: $? inside the then branch of if ! is already 0')}
 <p>An earlier version of this lesson wrote the branch as <code>if ! body=\$(curl …); then case \$? in …</code>. It looks right and never works: <code>!</code> inverts the exit status, so inside <code>then</code> the value of <code>\$?</code> is the status of the <em>whole</em> <code>! …</code> test, which is 0. Every failure lands in <code>*)</code> and reports "code 0". Measured with an unknown host (curl exits 6):</p>
 <div class="out">DIE: curl failed with 0                                            <span class="tok-comment"># if ! … then case \$?</span>
 DIE: DNS failure for https://khong-ton-tai-lx09.example           <span class="tok-comment"># … || { rc=\$?; case \$rc … }</span></div>
@@ -1349,8 +1349,8 @@ exit=1</div>
 <p class="lead">SSH is how you reach every server you will ever run, and most people use perhaps a fifth of it. The parts worth learning are the ones that remove repetition: a config file that turns a long command into one word, an agent so you type a passphrase once a day, and port forwarding — which quietly solves problems people otherwise open firewall ports for.</p>
 
 <h3>Keys, not passwords</h3>
-${slide('lx-09', 13, 'Khoá công khai / khoá bí mật và khoá máy chủ')}
-${slide('lx-09', 14, 'ssh-keygen, ssh-copy-id và quyền 700/600')}
+${slide('lx-09', 13, 'Public key / private key, and host keys')}
+${slide('lx-09', 14, 'ssh-keygen, ssh-copy-id and modes 700/600')}
 <pre><code class="language-bash">ssh-keygen -t ed25519 -C "deploy@laptop"          <span class="tok-comment"># the modern default</span>
 ssh-keygen -t ed25519 -f ~/.ssh/id_vps -C "vps"   <span class="tok-comment"># a key per purpose</span>
 
@@ -1372,7 +1372,7 @@ cat ~/.ssh/id_vps.pub | ssh deploy@vps \\
 <div class="callout warn">SSH refuses a private key that others can read, and refuses <em>loudly</em> rather than falling back to a password — <code>UNPROTECTED PRIVATE KEY FILE</code>, and it ignores the key entirely. The required modes from Lesson 4.2: <code>700</code> on <code>~/.ssh</code>, <code>600</code> on private keys and on <code>authorized_keys</code>, <code>644</code> on <code>.pub</code> files. Note it also checks your <em>home directory</em>: if <code>~</code> is group-writable, sshd on the server may reject the key with nothing but "Permission denied (publickey)" in your terminal. The server's <code>/var/log/auth.log</code> says which check failed.</div>
 
 <h3>~/.ssh/config — the highest-value file in this lesson</h3>
-${slide('lx-09', 15, '~/.ssh/config, ProxyJump và ControlMaster')}
+${slide('lx-09', 15, '~/.ssh/config, ProxyJump and ControlMaster')}
 <pre><code><span class="tok-comment"># ~/.ssh/config</span>
 Host vps
     HostName 203.0.113.42
@@ -1422,7 +1422,7 @@ ssh: connect to host 172.22.0.2 port 22: Connection timed out</div>
 
 <h3>Match exec: when the school network blocks port 22</h3>
 
-${slide('lx-09', 16, 'Match exec: mạng trường chặn cổng 22')}
+${slide('lx-09', 16, 'Match exec: the school network blocks port 22')}
 <p>A real story from the project behind this course: the university network only lets ports 80, 443, 587 and 993 out, so <code>ssh vps</code> simply times out on campus while it works at home. The server was given a second SSH listener on port 993, and the Mac's <code>~/.ssh/config</code> chooses the port by itself, depending on which network the laptop is on:</p>
 <pre><code><span class="tok-comment"># ~/.ssh/config on the Mac — the Match block must come FIRST</span>
 Match originalhost vps exec "ipconfig getifaddr en0 | grep -q '^10\\.'"
@@ -1459,7 +1459,7 @@ ssh-add -D                      <span class="tok-comment"># forget everything no
 <div class="callout warn"><strong>Agent forwarding (<code>-A</code>) is convenient and genuinely risky.</strong> It lets a process on the remote host use your local keys — which means <em>root on that host, or anyone who compromises it</em>, can authenticate as you to every server your agent holds a key for, for as long as you are connected. It leaves no trace on your machine. Prefer <code>ProxyJump</code>, which tunnels through the intermediate host without exposing your agent to it. If you must forward, forward to hosts you administer, and never with <code>ForwardAgent yes</code> under <code>Host *</code>.</div>
 
 <h3>Port forwarding</h3>
-${slide('lx-09', 17, 'Đường hầm -L, -R, -D và ProxyJump')}
+${slide('lx-09', 17, 'Tunnels: -L, -R, -D and ProxyJump')}
 <pre><code class="language-bash"><span class="tok-comment"># LOCAL: bring a remote port to your machine</span>
 ssh -L 5432:localhost:5432 vps</code></pre>
 <div class="lz-flow">
@@ -1547,7 +1547,7 @@ vps</div>
 <p>This is Lesson 6.2 with a second machine attached, and it is worth pausing on: with double quotes the local shell substitutes before SSH sends anything. Both forms are useful — you often <em>want</em> to interpolate a local variable into a remote command — but confusing them produces commands that run against the wrong values with no error.</p>
 
 <h3>Hardening sshd</h3>
-${slide('lx-09', 18, 'sshd: giá trị ĐẦU TIÊN thắng — 01- thắng 50-, 99- thua')}
+${slide('lx-09', 18, 'sshd: the FIRST value wins; 01- beats 50-, 99- loses')}
 <pre><code><span class="tok-comment"># /etc/ssh/sshd_config.d/01-hardening.conf   (01-, not 99- — see below)</span>
 PermitRootLogin no
 PasswordAuthentication no
@@ -1595,7 +1595,7 @@ deploy@172.21.0.2: Permission denied (publickey).</div>
 
 
 <h3>When it will not connect</h3>
-${slide('lx-09', 19, 'Đọc đúng câu lỗi SSH, và đừng để việc chết theo phiên')}
+${slide('lx-09', 19, 'Read the SSH error correctly, and do not let the job die with the session')}
 <pre><code class="language-bash">ssh -v vps                     <span class="tok-comment"># -v, -vv, -vvv: increasing detail</span>
 ssh -v vps 2&gt;&amp;1 | grep -E 'Offering|Authentications|Permission'
 sudo tail -f /var/log/auth.log <span class="tok-comment"># on the SERVER — says WHY it refused</span></code></pre>
@@ -2155,7 +2155,7 @@ rsync -avz -e 'ssh -p 2222' ./dist/ vps:/srv/    <span class="tok-comment"># a n
 rsync -avz --rsync-path='sudo rsync' ./ vps:/opt/app/    <span class="tok-comment"># write as root remotely</span></code></pre>
 
 <h3>The trailing slash — read this twice</h3>
-${slide('lx-09', 20, 'rsync: dấu / cuối nguồn')}
+${slide('lx-09', 20, 'rsync: the trailing / of the source')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Source WITH a slash</span><span class="lz-t">rsync -a src/ dst/</span><span class="lz-d">"Copy the CONTENTS of src into dst." Result: dst/file1, dst/file2. This is what you almost always mean.</span></div>
   <div class="lz-step"><span class="lz-k">Source WITHOUT a slash</span><span class="lz-t">rsync -a src dst/</span><span class="lz-d">"Copy the DIRECTORY src into dst." Result: dst/src/file1. One character, an extra level of nesting.</span></div>
@@ -2173,7 +2173,7 @@ sent 48,213 bytes  received 88 bytes  32,200.67 bytes/sec</div>
 <div class="callout ok">The habit that removes this class of bug: <strong>always run it once with <code>--dry-run</code> and read the paths</strong>. rsync prints exactly what it would create, so a stray <code>dist/dist/</code> is visible before it exists rather than after. It costs one second and it is the same discipline as <code>find … -print</code> before <code>find … -delete</code> (Lesson 2.3).</div>
 
 <h3>--delete: the flag that makes a mirror</h3>
-${slide('lx-09', 22, '--delete + nguồn rỗng; --max-delete')}
+${slide('lx-09', 22, '--delete + an empty source; --max-delete')}
 <pre><code class="language-bash">rsync -avz --delete ./dist/ vps:/srv/app/dist/</code></pre>
 <p>Without <code>--delete</code>, rsync only ever adds and updates — a file you removed locally stays on the server forever. With it, the destination becomes an exact mirror of the source, which is what a deploy usually wants: stale assets from three releases ago actually go away.</p>
 <div class="callout warn"><strong><code>--delete</code> plus a wrong source path is how people erase a server directory.</strong> If the source is empty — a build that failed, a variable that expanded to nothing, a path that does not exist — rsync faithfully makes the destination empty too. Three defences, all cheap: run <code>--dry-run</code> first and read the <code>deleting</code> lines; add <code>--delete-after</code> so deletions happen only once the transfer succeeded; and use <code>--max-delete=50</code> so an unexpected mass deletion aborts instead of proceeding.</div>
@@ -2230,7 +2230,7 @@ rsync -avz --filter=':- .gitignore' ./ vps:/srv/app/   <span class="tok-comment"
 <div class="callout warn"><code>--exclude='.env*'</code> deserves its own line in every deploy command. Production environment lives in a file on the server (Lesson 8.3), and an rsync without that exclusion overwrites it with your local development values — or, with <code>--delete</code>, removes it entirely and the application will not start after the next restart. Exclude <code>.env</code> explicitly, and keep the real one outside the deployment directory so no rsync can reach it.</div>
 
 <h3>Useful flags for real deploys</h3>
-${slide('lx-09', 21, 'Bảng cờ rsync và cách đọc --itemize-changes')}
+${slide('lx-09', 21, 'The rsync flag table, and how to read --itemize-changes')}
 <pre><code class="language-bash">rsync -avz --bwlimit=2000 ./big/ vps:/srv/      <span class="tok-comment"># cap at ~2 MB/s</span>
 rsync -avz --checksum ./dist/ vps:/srv/app/     <span class="tok-comment"># compare content, not mtime+size</span>
 rsync -avz --backup --backup-dir=/srv/backups/\$(date +%F) ./dist/ vps:/srv/app/
@@ -2277,7 +2277,7 @@ rsync -avzn --itemize-changes ./dist/ vps:/srv/app/   <span class="tok-comment">
 <p>The empty-source check on line four is the one that matters: it turns "the build failed and rsync then emptied production" into a refusal with a clear message. Everything else here is Chapter 7 — guard clauses, a dry run, a message on failure — applied to a command that can destroy a directory.</p>
 
 <h3>Choosing between them</h3>
-${slide('lx-09', 23, 'scp · rsync · tar qua ssh · sftp; rsync trên Mac')}
+${slide('lx-09', 23, 'scp · rsync · tar over ssh · sftp; rsync on a Mac')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">scp</span><span class="lz-lnote">One file, once, interactively. Simple and universally available.</span></div>
   <div class="lz-layer"><span class="lz-lname">rsync</span><span class="lz-lnote">Anything repeated, anything large, anything that needs to mirror or resume. The default for deploys and backups.</span></div>
@@ -2711,7 +2711,7 @@ deploy/uploads/a.jpg</div>
 <p class="lead">A packet from your laptop to a service on a VPS passes through at least three places that can drop it, and only one of them is the firewall you configured. Knowing which three — and having a test for each — turns "the port is blocked somewhere" into a specific line you can change.</p>
 
 <h3>The three layers</h3>
-${slide('lx-09', 24, 'tcpdump: gói tin CÓ tới máy không?')}
+${slide('lx-09', 24, 'tcpdump: does the packet REACH the machine at all?')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">1 · Cloud security group</span><span class="lz-lnote">Outside the machine entirely: AWS security groups, DigitalOcean cloud firewalls, Hetzner firewalls. Nothing you run <em>on</em> the server can see it, and <code>tcpdump</code> shows no packet arriving at all.</span></div>
   <div class="lz-layer"><span class="lz-lname">2 · Host firewall</span><span class="lz-lnote">On the machine: <code>ufw</code>, <code>firewalld</code>, or raw <code>nftables</code>. The packet arrives, the kernel drops it. <code>tcpdump</code> sees the SYN; nothing replies.</span></div>
@@ -2814,7 +2814,7 @@ sudo nft list chain ip filter ufw-user-input</code></pre>
 
 <h3>DROP versus REJECT, measured</h3>
 
-${slide('lx-09', 26, 'DROP (28) và REJECT (7); Docker vượt mặt ufw')}
+${slide('lx-09', 26, 'DROP (28) and REJECT (7); Docker goes around ufw')}
 <pre><code class="language-bash">sudo nft add table inet lx09
 sudo nft add chain inet lx09 input '{ type filter hook input priority 0; policy accept; }'
 sudo nft add rule inet lx09 input tcp dport 19091 counter drop
@@ -2897,7 +2897,7 @@ Status: active
 
 <h3>Ubuntu 24.04: the SSH port belongs to systemd</h3>
 
-${slide('lx-09', 27, 'Ubuntu 24.04: ssh.socket giữ cổng SSH')}
+${slide('lx-09', 27, 'Ubuntu 24.04: ssh.socket holds the SSH port')}
 <p>The checklist's first step — "what is listening, on which port?" — has one more twist on current Ubuntu. Since 22.10, <code>sshd</code> is <strong>socket-activated</strong>: systemd itself listens on port 22 (<code>ssh.socket</code>) and starts <code>sshd</code> when a connection arrives. The real story from this course's project: <code>Port 993</code> was added to <code>sshd_config</code>, sshd was restarted, and port 993 stayed closed. Reproduced in an Ubuntu 24.04 container running real systemd:</p>
 <pre><code class="language-bash">systemctl is-enabled ssh.socket ssh.service
 ss -tlnp | grep :22
@@ -3354,8 +3354,8 @@ nft list chain ip filter ufw-user-input</code></pre>
 <li>I can write <code>~/.ssh/config</code> with <code>Match</code>, <code>ProxyJump</code> and ControlMaster, open <code>-L</code>/<code>-R</code>/<code>-D</code> tunnels, and verify sshd changes with <code>sshd -T</code>.</li>
 <li>I can run rsync with a dry run and guards, and tell DROP from REJECT with curl and tcpdump.</li>
 </ul>
-${slide('lx-09', 30, 'Bảng tra nhanh Chương 9 (1/2)')}
-${slide('lx-09', 31, 'Bảng tra nhanh Chương 9 (2/2)')}
+${slide('lx-09', 30, 'Quick reference: Chapter 9 (1/2)')}
+${slide('lx-09', 31, 'Quick reference: Chapter 9 (2/2)')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Kiểm tra</span>

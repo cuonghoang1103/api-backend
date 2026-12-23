@@ -1,0 +1,439 @@
+{
+  "trackSlug": "osg202-practice",
+  "moduleSlug": "osg202-on-ch9",
+  "lesson": {
+    "course": "operating-systems",
+    "slug": "osg202-on-ch9"
+  },
+  "exercises": [
+    {
+      "title": "Fix it properly: four review comments",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 10,
+      "points": 20,
+      "concepts": [
+        "allow-list",
+        "password entropy",
+        "least privilege"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Each pull request closes a security ticket. Which repair really works?</p><p><i>This set has 4 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mỗi pull request đóng một phiếu bảo mật. Cách sửa nào thật sự hiệu quả?</p><p><i>Bộ này có 4 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Ask what remains possible after the repair.|||Hỏi: sửa xong thì còn làm được gì?",
+        "26⁸ is about 200 billion.|||26⁸ khoảng 200 tỷ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Fix it properly: four review comments\n\nAnswer in the answer panel (no code needed).\n\n1. A list is sorted by a column from the URL: \"… ORDER BY \" + col. Placeholders cannot hold a column name. What is the right repair?Danh sách sắp theo cột lấy từ URL: \"… ORDER BY \" + col. Tham số ? không chứa được tên cột. Sửa thế nào cho đúng?\n2. A leaked table contains unsalted fast hashes. The attacker tries 10¹⁰ guesses per second. How long do all 26⁸ passwords of eight small letters take?Bảng bị lộ chứa hàm băm nhanh, không muối. Kẻ tấn công thử 10¹⁰ lần mỗi giây. Dò hết 26⁸ mật khẩu tám chữ thường mất bao lâu?\n3. A Dockerfile ends with USER 1000. What can the process still do?Dockerfile kết thúc bằng USER 1000. Tiến trình vẫn làm được gì?\n4. Which change follows the principle of least privilege?Thay đổi nào theo đúng nguyên tắc quyền tối thiểu?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Fix it properly: four review comments — answer key\n\n1. A list is sorted by a column from the URL: \"… ORDER BY \" + col. Placeholders cannot hold a column name. What is the right repair?Danh sách sắp theo cột lấy từ URL: \"… ORDER BY \" + col. Tham số ? không chứa được tên cột. Sửa thế nào cho đúng?\n   Answer: c) Accept only names from a fixed listChỉ nhận các tên trong danh sách cố định\n   The allow-list turns the free text into one of a few known values. Filters always miss a trick.VI: Danh sách cho phép biến chữ tự do thành một trong vài giá trị đã biết. Bộ lọc ký tự lúc nào cũng sót một mẹo.\n\n2. A leaked table contains unsalted fast hashes. The attacker tries 10¹⁰ guesses per second. How long do all 26⁸ passwords of eight small letters take?Bảng bị lộ chứa hàm băm nhanh, không muối. Kẻ tấn công thử 10¹⁰ lần mỗi giây. Dò hết 26⁸ mật khẩu tám chữ thường mất bao lâu?\n   Answer: c) About 21 secondsKhoảng 21 giây\n   26⁸ ≈ 2.09 × 10¹¹, divided by 10¹⁰ is about 21 s. A deliberately slow hash and longer passwords change this number, small tricks do not.VI: 26⁸ ≈ 2,09 × 10¹¹, chia 10¹⁰ là khoảng 21 giây. Hàm băm cố ý chậm và mật khẩu dài hơn mới đổi được con số này.\n\n3. A Dockerfile ends with USER 1000. What can the process still do?Dockerfile kết thúc bằng USER 1000. Tiến trình vẫn làm được gì?\n   Answer: d) Read every file that is readable for othersĐọc mọi tệp cho phép người khác đọc\n   A normal user is still a user. Secrets need mode 600 or must stay out of the image.VI: Người dùng thường vẫn là một người dùng. Bí mật cần quyền 600 hoặc không được nằm trong ảnh.\n\n4. Which change follows the principle of least privilege?Thay đổi nào theo đúng nguyên tắc quyền tối thiểu?\n   Answer: a) The report job gets a database account that can only readJob báo cáo dùng tài khoản cơ sở dữ liệu chỉ được đọc\n   If the job is taken over, the damage ends where its rights end.VI: Nếu job bị chiếm, thiệt hại dừng ở đúng chỗ quyền của nó dừng.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>c)</b> Accept only names from a fixed list<br><i style=\"opacity:.75\">Chỉ nhận các tên trong danh sách cố định</i></p><p>The allow-list turns the free text into one of a few known values. Filters always miss a trick.</p><p><i>VI: Danh sách cho phép biến chữ tự do thành một trong vài giá trị đã biết. Bộ lọc ký tự lúc nào cũng sót một mẹo.</i></p></li><li><p><b>c)</b> About 21 seconds<br><i style=\"opacity:.75\">Khoảng 21 giây</i></p><p>26⁸ ≈ 2.09 × 10¹¹, divided by 10¹⁰ is about 21 s. A deliberately slow hash and longer passwords change this number, small tricks do not.</p><p><i>VI: 26⁸ ≈ 2,09 × 10¹¹, chia 10¹⁰ là khoảng 21 giây. Hàm băm cố ý chậm và mật khẩu dài hơn mới đổi được con số này.</i></p></li><li><p><b>d)</b> Read every file that is readable for others<br><i style=\"opacity:.75\">Đọc mọi tệp cho phép người khác đọc</i></p><p>A normal user is still a user. Secrets need mode 600 or must stay out of the image.</p><p><i>VI: Người dùng thường vẫn là một người dùng. Bí mật cần quyền 600 hoặc không được nằm trong ảnh.</i></p></li><li><p><b>a)</b> The report job gets a database account that can only read<br><i style=\"opacity:.75\">Job báo cáo dùng tài khoản cơ sở dữ liệu chỉ được đọc</i></p><p>If the job is taken over, the damage ends where its rights end.</p><p><i>VI: Nếu job bị chiếm, thiệt hại dừng ở đúng chỗ quyền của nó dừng.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>A list is sorted by a column from the URL: <code>\"… ORDER BY \" + col</code>. Placeholders cannot hold a column name. What is the right repair?</p><p style=\"opacity:.75;font-size:.92em\"><i>Danh sách sắp theo cột lấy từ URL: <code>\"… ORDER BY \" + col</code>. Tham số ? không chứa được tên cột. Sửa thế nào cho đúng?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Remove quotes and semicolons from the text<br><i style=\"opacity:.75\">Xoá dấu nháy và chấm phẩy khỏi chuỗi</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Write the column name in upper case<br><i style=\"opacity:.75\">Viết hoa tên cột</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Accept only names from a fixed list<br><i style=\"opacity:.75\">Chỉ nhận các tên trong danh sách cố định</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Limit the text to 20 characters<br><i style=\"opacity:.75\">Giới hạn chuỗi còn 20 ký tự</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The allow-list turns the free text into one of a few known values. Filters always miss a trick.</p><p><i>VI: Danh sách cho phép biến chữ tự do thành một trong vài giá trị đã biết. Bộ lọc ký tự lúc nào cũng sót một mẹo.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p>A leaked table contains unsalted fast hashes. The attacker tries 10¹⁰ guesses per second. How long do all 26⁸ passwords of eight small letters take?</p><p style=\"opacity:.75;font-size:.92em\"><i>Bảng bị lộ chứa hàm băm nhanh, không muối. Kẻ tấn công thử 10¹⁰ lần mỗi giây. Dò hết 26⁸ mật khẩu tám chữ thường mất bao lâu?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "About 6 hours<br><i style=\"opacity:.75\">Khoảng 6 giờ</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "About 8 months<br><i style=\"opacity:.75\">Khoảng 8 tháng</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "About 21 seconds<br><i style=\"opacity:.75\">Khoảng 21 giây</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "About 70 years or more<br><i style=\"opacity:.75\">Khoảng 70 năm trở lên</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>26⁸ ≈ 2.09 × 10¹¹, divided by 10¹⁰ is about 21 s. A deliberately slow hash and longer passwords change this number, small tricks do not.</p><p><i>VI: 26⁸ ≈ 2,09 × 10¹¹, chia 10¹⁰ là khoảng 21 giây. Hàm băm cố ý chậm và mật khẩu dài hơn mới đổi được con số này.</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p>A Dockerfile ends with <code>USER 1000</code>. What can the process still do?</p><p style=\"opacity:.75;font-size:.92em\"><i>Dockerfile kết thúc bằng <code>USER 1000</code>. Tiến trình vẫn làm được gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Install packages into /usr<br><i style=\"opacity:.75\">Cài gói vào /usr</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Listen on port 80, whatever the configuration of the server says<br><i style=\"opacity:.75\">Nghe cổng 80, bất kể cấu hình của máy chủ ghi gì</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Change the owner of any file<br><i style=\"opacity:.75\">Đổi chủ của tệp bất kỳ</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Read every file that is readable for others<br><i style=\"opacity:.75\">Đọc mọi tệp cho phép người khác đọc</i>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>A normal user is still a user. Secrets need mode 600 or must stay out of the image.</p><p><i>VI: Người dùng thường vẫn là một người dùng. Bí mật cần quyền 600 hoặc không được nằm trong ảnh.</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p>Which change follows the principle of least privilege?</p><p style=\"opacity:.75;font-size:.92em\"><i>Thay đổi nào theo đúng nguyên tắc quyền tối thiểu?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The report job gets a database account that can only read<br><i style=\"opacity:.75\">Job báo cáo dùng tài khoản cơ sở dữ liệu chỉ được đọc</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "All jobs share the account of the administrator<br><i style=\"opacity:.75\">Mọi job dùng chung tài khoản quản trị</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "The web server runs as root so that nothing fails<br><i style=\"opacity:.75\">Máy chủ web chạy bằng root để không lỗi gì</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Every developer gets sudo on the server, but promises to be careful with it<br><i style=\"opacity:.75\">Mỗi lập trình viên có sudo trên máy chủ, nhưng hứa sẽ cẩn thận khi dùng</i>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>If the job is taken over, the damage ends where its rights end.</p><p><i>VI: Nếu job bị chiếm, thiệt hại dừng ở đúng chỗ quyền của nó dừng.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Repairing the one example from the ticket instead of the kind of mistake.|||Sửa đúng ví dụ trong phiếu thay vì sửa cả loại lỗi."
+        },
+        {
+          "loi": "Counting on nobody finding the hole.|||Trông mong không ai tìm ra lỗ hổng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "umask: which rights does a new file get?",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "umask",
+        "permission bits"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>A program asks for 666 when it creates a file and for 777 when it creates a directory. The bits that are set in the umask are taken away.</p><p><i>This set has 1 table. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chương trình xin quyền 666 khi tạo tệp và 777 khi tạo thư mục. Các bit có trong umask bị lấy đi.</p><p><i>Bộ này có 1 bảng. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Work digit by digit: r = 4, w = 2, x = 1.|||Làm từng chữ số: r = 4, w = 2, x = 1.",
+        "6 without 1 stays 6.|||6 bỏ 1 vẫn là 6."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# umask: which rights does a new file get?\n\nAnswer in the answer panel (no code needed).\n\n1. Write the octal modes, three digits.Viết quyền dạng bát phân, ba chữ số.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# umask: which rights does a new file get? — answer key\n\n1. Write the octal modes, three digits.Viết quyền dạng bát phân, ba chữ số.\n   - r1.f: 640\n   - r1.d: 751\n   - r2.f: 640\n   - r2.d: 740\n   - r3.f: 664\n   - r3.d: 664\n   - r4.f: 660\n   - r4.d: 770\n   It is not a subtraction but \"and not\": 666 with umask 037 is 640, because the last digit 6 without the bits of 7 is 0. With 113 the file loses w for others and nothing for x, which it never had.VI: Đây không phải phép trừ mà là \"và không\": 666 với umask 037 là 640, vì chữ số cuối 6 bỏ các bit của 7 thì còn 0. Với 113, tệp mất w của người khác, còn x thì vốn không có nên không mất gì.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>It is not a subtraction but \"and not\": 666 with umask 037 is 640, because the last digit 6 without the bits of 7 is 0. With 113 the file loses w for others and nothing for x, which it never had.</p><p><i>VI: Đây không phải phép trừ mà là \"và không\": 666 với umask 037 là 640, vì chữ số cuối 6 bỏ các bit của 7 thì còn 0. Với 113, tệp mất w của người khác, còn x thì vốn không có nên không mất gì.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<p>Write the octal modes, three digits.</p><p style=\"opacity:.75;font-size:.92em\"><i>Viết quyền dạng bát phân, ba chữ số.</i></p>",
+            "cot": [
+              {
+                "ma": "u",
+                "ten": "umask"
+              },
+              {
+                "ma": "f",
+                "ten": "new file"
+              },
+              {
+                "ma": "d",
+                "ten": "new directory"
+              }
+            ],
+            "hang": [
+              {
+                "ma": "r1",
+                "o": {
+                  "u": "026"
+                }
+              },
+              {
+                "ma": "r2",
+                "o": {
+                  "u": "037"
+                }
+              },
+              {
+                "ma": "r3",
+                "o": {
+                  "u": "113"
+                }
+              },
+              {
+                "ma": "r4",
+                "o": {
+                  "u": "007"
+                }
+              }
+            ],
+            "dapAn": {
+              "r1.f": "640",
+              "r1.d": "751",
+              "r2.f": "640",
+              "r2.d": "740",
+              "r3.f": "664",
+              "r3.d": "664",
+              "r4.f": "660",
+              "r4.d": "770"
+            },
+            "giaiThich": "<p>It is not a subtraction but \"and not\": 666 with umask 037 is 640, because the last digit 6 without the bits of 7 is 0. With 113 the file loses w for others and nothing for x, which it never had.</p><p><i>VI: Đây không phải phép trừ mà là \"và không\": 666 với umask 037 là 640, vì chữ số cuối 6 bỏ các bit của 7 thì còn 0. Với 113, tệp mất w của người khác, còn x thì vốn không có nên không mất gì.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Computing 666 − 037 = 627.|||Tính 666 − 037 = 627."
+        },
+        {
+          "loi": "Expecting x on a new file.|||Trông có x ở tệp mới."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "May this user open the file? The UNIX check",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 25,
+      "points": 30,
+      "concepts": [
+        "permission check",
+        "owner / group / other",
+        "root"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Write <code>mayAccess(user, file, want)</code>. <code>user</code> is <code>{ uid, groups }</code>, <code>file</code> is <code>{ uid, gid, mode }</code> with <code>mode</code> as an octal text such as <code>\"640\"</code>, <code>want</code> is made of the letters <code>r</code>, <code>w</code>, <code>x</code>. Exactly <b>one</b> class counts: the owner when the uid is equal, else the group when one of the groups matches, else the others. All wanted rights must be there. Root (uid 0) may always read and write, but may execute only when at least one x bit is set.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Viết <code>mayAccess(user, file, want)</code>. <code>user</code> là <code>{ uid, groups }</code>, <code>file</code> là <code>{ uid, gid, mode }</code> với <code>mode</code> là chuỗi bát phân như <code>\"640\"</code>, <code>want</code> gồm các chữ <code>r</code>, <code>w</code>, <code>x</code>. Chỉ đúng <b>một</b> lớp được tính: chủ khi uid bằng nhau, không thì nhóm khi có nhóm khớp, không thì những người còn lại. Phải có đủ mọi quyền được hỏi. Root (uid 0) luôn đọc và ghi được, nhưng chỉ chạy được khi có ít nhất một bit x.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "mayAccess({ uid: 501, groups: [20, 30] }, { uid: 500, gid: 30, mode: '640' }, 'r')",
+          "output": "true",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Choose the digit first, then test the bits.|||Chọn chữ số trước, rồi mới thử các bit.",
+        "A mode like 077 locks the owner out although strangers may read.|||Quyền kiểu 077 khoá chính chủ trong khi người lạ đọc được."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function mayAccess(user, file, want) {\n  const bits = { r: 4, w: 2, x: 1 };\n  // TODO: this only looks at the last digit\n  const digit = Number(file.mode[2]);\n  return [...want].every((ch) => (digit & bits[ch]) !== 0);\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function mayAccess(user, file, want) {\n  const bits = { r: 4, w: 2, x: 1 };\n  const [owner, group, others] = [...file.mode].map(Number);\n  if (user.uid === 0) return !want.includes('x') || ((owner | group | others) & 1) !== 0;\n  // the FIRST matching class decides, even when a later one would allow more\n  const digit = user.uid === file.uid ? owner : user.groups.includes(file.gid) ? group : others;\n  return [...want].every((ch) => (digit & bits[ch]) !== 0);\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The kernel makes one decision with one digit, which is fast and easy to predict. Everything finer needs ACLs.</p>",
+      "solutionExplanationHtmlVi": "<p>Kernel ra một quyết định bằng một chữ số, vừa nhanh vừa dễ đoán. Muốn mịn hơn thì phải dùng ACL.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "A member of the group reads",
+              "vi": "Thành viên nhóm đọc"
+            },
+            "goi": "mayAccess({ uid: 501, groups: [20, 30] }, { uid: 500, gid: 30, mode: '640' }, 'r')",
+            "mongDoi": true
+          },
+          {
+            "moTa": {
+              "en": "The owner has less than the others",
+              "vi": "Chủ có ít quyền hơn người khác"
+            },
+            "goi": "mayAccess({ uid: 500, groups: [30] }, { uid: 500, gid: 30, mode: '077' }, 'r')",
+            "mongDoi": false
+          },
+          {
+            "moTa": {
+              "en": "One of two rights is missing",
+              "vi": "Thiếu một trong hai quyền"
+            },
+            "goi": "mayAccess({ uid: 501, groups: [30] }, { uid: 500, gid: 30, mode: '750' }, 'rw')",
+            "mongDoi": false
+          },
+          {
+            "moTa": {
+              "en": "Root",
+              "vi": "Root"
+            },
+            "goi": "mayAccess({ uid: 0, groups: [0] }, { uid: 500, gid: 30, mode: '000' }, 'rw')",
+            "mongDoi": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "mayAccess({ uid: 0, groups: [0] }, { uid: 500, gid: 30, mode: '644' }, 'x')",
+            "mongDoi": false,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "mayAccess({ uid: 0, groups: [0] }, { uid: 500, gid: 30, mode: '654' }, 'rx')",
+            "mongDoi": true,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "mayAccess({ uid: 9, groups: [30] }, { uid: 500, gid: 30, mode: '604' }, 'r')",
+            "mongDoi": false,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "mayAccess({ uid: 9, groups: [] }, { uid: 500, gid: 30, mode: '604' }, 'r')",
+            "mongDoi": true,
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Giving the best right of all matching classes.|||Lấy quyền cao nhất trong mọi lớp khớp."
+        },
+        {
+          "loi": "Forgetting that root needs an x bit to run a program.|||Quên rằng root cũng cần có bit x mới chạy được chương trình."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

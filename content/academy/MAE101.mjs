@@ -319,7 +319,7 @@ export default {
 <h3>Formulas · Limit laws</h3>
 <div class="formula"><span class="lbl">Limit laws (if lim f and lim g exist)</span>lim (f ± g) = lim f ± lim g    lim (f·g) = lim f · lim g<br>lim (f/g) = lim f / lim g  (lim g ≠ 0)    lim (c·f) = c · lim f<br>lim [f(x)]ⁿ = [lim f(x)]ⁿ</div>
 <div class="formula"><span class="lbl">Two special limits worth memorising</span>lim<sub>x→0</sub> (sin x)/x = 1    lim<sub>x→∞</sub> (1 + 1/x)ˣ = e</div>
-<h3>Ví dụ có lời giải · Worked examples</h3>
+<h3>Worked examples</h3>
 <div class="out"><b>Example 1 — one-sided disagreement.</b> Let f(x) = x/|x|. As x→0⁺, f = +1; as x→0⁻, f = −1. Left ≠ right → lim<sub>x→0</sub> f(x) <b>does not exist</b>.</div>
 <div class="out"><b>Example 2 — a removable hole.</b> g(x) = (x²−1)/(x−1) is undefined at x=1, yet lim<sub>x→1</sub> g(x) = lim (x+1) = <b>2</b>. The limit ignores the hole — that is the whole point.</div>
 <div class="pitfall"><b>Trap:</b> a limit is about the trend <em>near</em> a, NOT the value <em>at</em> a. f(a) may be undefined, or defined but different from the limit — the limit still exists as long as both sides approach the same value.</div>
@@ -378,7 +378,7 @@ export default {
 <h3>Formulas · Indeterminate forms &amp; the degree rule</h3>
 <div class="formula"><span class="lbl">Indeterminate forms (must simplify first)</span>0/0    ∞/∞    ∞ − ∞    0·∞    1<sup>∞</sup>    0⁰    ∞⁰</div>
 <div class="formula"><span class="lbl">Rational function as x→∞ — compare degrees</span>deg(top) &lt; deg(bottom) → 0    deg(top) = deg(bottom) → ratio of leading coefficients<br>deg(top) &gt; deg(bottom) → ±∞</div>
-<h3>Ví dụ có lời giải · Worked examples</h3>
+<h3>Worked examples</h3>
 <div class="out"><b>Example — rationalise a root.</b> lim<sub>x→0</sub> (√(x+1) − 1)/x gives 0/0. Multiply by the conjugate (√(x+1)+1):<br>= lim<sub>x→0</sub> (x+1−1)/[x(√(x+1)+1)] = lim<sub>x→0</sub> 1/(√(x+1)+1) = <b>1/2</b>.</div>
 <div class="out"><b>Example — degree comparison.</b> lim<sub>x→∞</sub> (2x + 5)/(x² − 1): top degree 1 &lt; bottom degree 2 → <b>0</b>. And lim<sub>x→∞</sub> x³/(x² + 1) → <b>∞</b> (top wins).</div>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>L'Hôpital's rule.</b> For a 0/0 or ∞/∞ form, the limit equals the limit of the derivatives: lim f/g = lim f′/g′. E.g. lim<sub>x→0</sub> (sin x)/x = lim (cos x)/1 = 1 instantly. It is a powerful shortcut built from Part I's derivatives — only valid on those indeterminate forms.</div>
@@ -492,7 +492,7 @@ export default {
 <h3>Formulas · Notation &amp; the definition</h3>
 <div class="formula"><span class="lbl">Three notations for the same thing</span>f′(x) = y′ = dy/dx = df/dx    <span class="lbl">Definition</span>f′(x) = lim<sub>h→0</sub> [f(x+h) − f(x)] / h</div>
 <div class="formula"><span class="lbl">Alternative form (limit at a point a)</span>f′(a) = lim<sub>x→a</sub> [f(x) − f(a)] / (x − a)</div>
-<h3>Ví dụ có lời giải · Worked examples (from the definition)</h3>
+<h3>Worked examples (from the definition)</h3>
 <div class="out"><b>Example 1 — f(x) = x³.</b> f′(x) = lim<sub>h→0</sub> [(x+h)³ − x³]/h = lim<sub>h→0</sub> [3x²h + 3xh² + h³]/h = lim<sub>h→0</sub> (3x² + 3xh + h²) = <b>3x²</b>.</div>
 <div class="out"><b>Example 2 — f(x) = √x.</b> f′(x) = lim<sub>h→0</sub> [√(x+h) − √x]/h. Multiply by the conjugate → lim<sub>h→0</sub> 1/(√(x+h)+√x) = <b>1/(2√x)</b>.</div>
 <div class="pitfall"><b>Trap:</b> the average rate of change (a slope between two points) is not the same as the derivative (the instantaneous rate at one point). The derivative is the <em>limit</em> of the average rate as the two points merge.</div>
@@ -556,7 +556,7 @@ export default {
   <div class="lz-layer">A <b>function inside a function</b> (composite) → <b>chain rule</b> — the most common and most-missed.</div>
 </div>
 
-<h3>Ví dụ có lời giải · Worked examples (step by step)</h3>
+<h3>Worked examples (step by step)</h3>
 <div class="out"><b>Example 1 — power + sum.</b> f(x) = 3x⁴ − 5x² + 7.<br>
 f′(x) = 3·4x³ − 5·2x + 0 = <b>12x³ − 10x</b>. (Constant 7 → 0.)</div>
 <div class="out"><b>Example 2 — product rule.</b> f(x) = x²·sin x. Let u = x² (u′ = 2x), v = sin x (v′ = cos x).<br>
@@ -664,7 +664,7 @@ f′(x) = 5(3x² + 1)⁴ · 6x = <b>30x(3x² + 1)⁴</b>.</div>
 <h3>Formulas · The two tests</h3>
 <div class="formula"><span class="lbl">First-derivative test (at a critical point c where f′(c)=0)</span>f′ changes + → − at c ⟹ local MAX    f′ changes − → + at c ⟹ local MIN    no sign change ⟹ neither</div>
 <div class="formula"><span class="lbl">Second-derivative test</span>f′(c)=0 and f″(c) &gt; 0 ⟹ MIN    f′(c)=0 and f″(c) &lt; 0 ⟹ MAX    f″(c)=0 ⟹ inconclusive</div>
-<h3>Ví dụ có lời giải · Worked example (full analysis)</h3>
+<h3>Worked example (full analysis)</h3>
 <div class="out"><b>Analyse f(x) = x³ − 3x.</b><br>
 1) f′(x) = 3x² − 3 = 0 → x = −1, x = +1 (critical points).<br>
 2) f″(x) = 6x. f″(−1) = −6 &lt; 0 → x=−1 is a <b>local MAX</b>, f(−1)=2. f″(1)=6 &gt; 0 → x=1 is a <b>local MIN</b>, f(1)=−2.<br>
@@ -723,7 +723,7 @@ f′(x) = 5(3x² + 1)⁴ · 6x = <b>30x(3x² + 1)⁴</b>.</div>
 <p>As covered in Chapter 1, lim<sub>x→∞</sub> f(x) describes the function&#39;s long-run behavior. If it approaches a constant L, the line y = L is a <strong>horizontal asymptote</strong> — the graph flattens toward it. This shapes the far ends of your curve sketch.</p>
 <h3>Formulas · Optimization recipe</h3>
 <div class="formula"><span class="lbl">Closed-interval method — max/min of f on [a, b]</span>1) find critical points (f′=0) inside (a,b)    2) evaluate f at those points AND at a, b    3) largest value = max, smallest = min</div>
-<h3>Ví dụ có lời giải · Worked examples</h3>
+<h3>Worked examples</h3>
 <div class="out"><b>Example 1 — pen against a wall.</b> 100 m of fence makes three sides of a rectangle (a wall is the fourth). Let width x, length 100 − 2x. Area A = x(100 − 2x) = 100x − 2x².<br>A′ = 100 − 4x = 0 → x = 25. A″ = −4 &lt; 0 → maximum. Best pen: 25 × 50, area <b>1250 m²</b>.</div>
 <div class="out"><b>Example 2 — closed interval.</b> Max/min of f(x) = x³ − 3x on [0, 2]. Critical point in (0,2): x=1. Evaluate f(0)=0, f(1)=−2, f(2)=2 → <b>max = 2 at x=2</b> (an endpoint), <b>min = −2 at x=1</b>.</div>
 <div class="note-ct"><b>The Extreme Value Theorem</b> (session 10, &ldquo;4.3 Maxima and Minima&rdquo;). A function continuous on a closed interval [a,b] is guaranteed to attain both a maximum and a minimum on it. That is why the closed-interval method always works — and why you must check the endpoints, not just where f′=0 (Example 2's maximum was at an endpoint, not a critical point).</div>
@@ -801,7 +801,7 @@ f′(x) = 5(3x² + 1)⁴ · 6x = <b>30x(3x² + 1)⁴</b>.</div>
 <p>Each is a derivative rule run backwards. The <b>+ C</b> appears on indefinite integrals because any constant vanishes when differentiated.</p>
 <div class="formula"><span class="lbl">Standard integrals</span>∫ xⁿ dx = xⁿ⁺¹/(n+1) + C  (n ≠ −1)    ∫ (1/x) dx = ln|x| + C<br>∫ eˣ dx = eˣ + C    ∫ sin x dx = −cos x + C    ∫ cos x dx = sin x + C<br>∫ sec²x dx = tan x + C    ∫ k dx = kx + C</div>
 
-<h3>Ví dụ có lời giải · Worked examples</h3>
+<h3>Worked examples</h3>
 <div class="out"><b>Example 1.</b> ∫<sub>0</sub><sup>2</sup> x² dx = [x³/3]<sub>0</sub><sup>2</sup> = 8/3 − 0 = <b>8/3</b>.</div>
 <div class="out"><b>Example 2 — a polynomial.</b> ∫<sub>1</sub><sup>3</sup> (2x + 3) dx = [x² + 3x]<sub>1</sub><sup>3</sup> = (9+9) − (1+3) = 18 − 4 = <b>14</b>.</div>
 <div class="out"><b>Example 3 — trig.</b> ∫<sub>0</sub><sup>π</sup> sin x dx = [−cos x]<sub>0</sub><sup>π</sup> = −cos π − (−cos 0) = 1 + 1 = <b>2</b>.</div>
@@ -863,7 +863,7 @@ f′(x) = 5(3x² + 1)⁴ · 6x = <b>30x(3x² + 1)⁴</b>.</div>
 <h3>Formulas · The two techniques</h3>
 <div class="formula"><span class="lbl">Substitution</span>∫ f(g(x))·g′(x) dx = ∫ f(u) du,  u = g(x)    <span class="lbl">By parts</span>∫ u dv = uv − ∫ v du</div>
 <div class="formula"><span class="lbl">LIATE — pick u by this priority</span>L (log) → I (inverse trig) → A (algebraic / polynomial) → T (trig) → E (exponential)</div>
-<h3>Ví dụ có lời giải · More worked examples</h3>
+<h3>More worked examples</h3>
 <div class="out"><b>Example 3 — a by-parts trick.</b> ∫ ln x dx. Take u = ln x (du = 1/x dx), dv = dx (v = x).<br>= x ln x − ∫ x·(1/x) dx = x ln x − ∫ 1 dx = <b>x ln x − x + C</b>.</div>
 <div class="out"><b>Example 4 — definite substitution (change the limits).</b> ∫<sub>0</sub><sup>1</sup> 2x(x²+1)³ dx. Let u = x²+1: when x=0, u=1; when x=1, u=2.<br>= ∫<sub>1</sub><sup>2</sup> u³ du = [u⁴/4]<sub>1</sub><sup>2</sup> = 16/4 − 1/4 = <b>15/4</b>.</div>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Change the limits, don't back-substitute.</b> For a definite integral by substitution, convert the bounds to u (as in Example 4) rather than solving back in x — it is faster and avoids sign mistakes. This bookkeeping habit is what separates a clean exam solution from a messy one.</div>
@@ -972,7 +972,7 @@ f′(x) = 5(3x² + 1)⁴ · 6x = <b>30x(3x² + 1)⁴</b>.</div>
 <h3>Formulas · Row operations &amp; solution count</h3>
 <div class="formula"><span class="lbl">The three elementary row operations</span>Rᵢ ↔ Rⱼ (swap)    Rᵢ → k·Rᵢ, k ≠ 0 (scale)    Rᵢ → Rᵢ + k·Rⱼ (combine)</div>
 <div class="formula"><span class="lbl">How many solutions? (read from echelon form)</span>every variable has a pivot → 1 unique solution    a free (pivot-less) variable → ∞ solutions    a row [0 … 0 | c], c ≠ 0 → NO solution</div>
-<h3>Ví dụ có lời giải · Worked example (solve it fully)</h3>
+<h3>Worked example (solve it fully)</h3>
 <div class="out"><b>Solve</b> x + 2y = 5,  3x − y = 1.<br>
 Augmented [1 2 | 5 ; 3 −1 | 1]. Do R2 → R2 − 3R1: [0 −7 | −14].<br>
 −7y = −14 → y = 2. Back-substitute: x + 2(2) = 5 → x = 1. Solution: <b>(x, y) = (1, 2)</b>.</div>
@@ -1061,7 +1061,7 @@ Ma trận bổ sung [1 2 | 5 ; 3 −1 | 1]. Làm R2 → R2 − 3R1: [0 −7 | �
 <p>The <strong>transpose</strong> Aᵀ flips a matrix over its diagonal — rows become columns. [1 2; 3 4]ᵀ = [1 3; 2 4].</p>
 <h3>Formulas · Properties you can rely on</h3>
 <div class="formula"><span class="lbl">Matrix algebra rules</span>A + B = B + A    (AB)C = A(BC)    A(B + C) = AB + AC<br>AI = IA = A    (AB)ᵀ = BᵀAᵀ    <b>AB ≠ BA in general</b></div>
-<h3>Ví dụ có lời giải · Worked examples</h3>
+<h3>Worked examples</h3>
 <div class="out"><b>Example 1 — non-square product (2×3 times 3×2 → 2×2).</b>
 <pre>[1 0 2]   [1 0]   [1·1+0·0+2·1   1·0+0·1+2·1]   [3 2]
 [0 1 3] · [0 1] = [0·1+1·0+3·1   0·0+1·1+3·1] = [3 4]
@@ -1150,7 +1150,7 @@ AB = [2 1; 1 1], nhưng BA = [1 1; 1 2]. Khác nhau — nhân ma trận không g
 <h3>Formulas · Determinant &amp; inverse</h3>
 <div class="formula"><span class="lbl">Determinants</span>det[a b; c d] = ad − bc    <span class="lbl">3×3 cofactor expansion</span>det = a(ei − fh) − b(di − fg) + c(dh − eg)  for [a b c; d e f; g h i]</div>
 <div class="formula"><span class="lbl">2×2 inverse (if det ≠ 0)</span>[a b; c d]⁻¹ = (1/(ad − bc)) · [d −b; −c a]    <span class="lbl">Cramer (2×2)</span>x = det(Aₓ)/det(A),  y = det(Aᵧ)/det(A)</div>
-<h3>Ví dụ có lời giải · Worked examples</h3>
+<h3>Worked examples</h3>
 <div class="out"><b>Example 1 — a 3×3 determinant.</b> det[2 0 1; 1 3 2; 1 0 1] = 2(3·1 − 2·0) − 0(…) + 1(1·0 − 3·1) = 2·3 + 1·(−3) = <b>3</b>.</div>
 <div class="out"><b>Example 2 — Cramer's rule.</b> Solve x + 2y = 5, 3x − y = 1. A = [1 2; 3 −1], det A = −7.<br>
 x = det[5 2; 1 −1]/(−7) = (−5−2)/(−7) = <b>1</b>.  y = det[1 5; 3 1]/(−7) = (1−15)/(−7) = <b>2</b>. (Matches Lesson 5.1.)</div>
@@ -1206,7 +1206,7 @@ x = det[5 2; 1 −1]/(−7) = (−5−2)/(−7) = <b>1</b>.  y = det[1 5; 3 1]/(
 <h3>Formulas · Eigen-toolkit</h3>
 <div class="formula"><span class="lbl">Characteristic equation</span>det(A − λI) = 0    <span class="lbl">Eigenvector for each λ</span>(A − λI)v = 0</div>
 <div class="formula"><span class="lbl">Fast checks (2×2)</span>λ₁ + λ₂ = trace(A) = a + d    λ₁ · λ₂ = det(A)</div>
-<h3>Ví dụ có lời giải · Worked example</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Find the eigenvalues and eigenvectors of A = [2 1; 1 2].</b><br>
 det(A − λI) = det[2−λ 1; 1 2−λ] = (2−λ)² − 1 = 0 → 2−λ = ±1 → <b>λ = 3 or λ = 1</b>.<br>
 λ=3: (A−3I)v = [−1 1; 1 −1]v = 0 → v = (1, 1). λ=1: [1 1; 1 1]v = 0 → v = (1, −1).<br>
@@ -1312,7 +1312,7 @@ Kiểm: trace = 4 = 3+1 ✓, det = 3 = 3·1 ✓.</div>
 <h3>Formulas · Vector operations</h3>
 <div class="formula"><span class="lbl">Dot product &amp; length</span>a·b = a₁b₁ + a₂b₂ + a₃b₃    |a| = √(a·a)    <span class="lbl">Angle</span>cos θ = (a·b)/(|a||b|)</div>
 <div class="formula"><span class="lbl">Unit vector</span>â = a / |a|    <span class="lbl">Cross product (R³)</span>a × b = (a₂b₃ − a₃b₂,  a₃b₁ − a₁b₃,  a₁b₂ − a₂b₁)</div>
-<h3>Ví dụ có lời giải · Worked examples</h3>
+<h3>Worked examples</h3>
 <div class="out"><b>Example 1 — angle between vectors.</b> a = (1, 0), b = (1, 1). cos θ = (1·1+0·1)/(1·√2) = 1/√2 → <b>θ = 45°</b>.</div>
 <div class="out"><b>Example 2 — cross product (a normal vector).</b> (1,0,0) × (0,1,0) = (0·0−0·1, 0·0−1·0, 1·1−0·0) = <b>(0, 0, 1)</b> — perpendicular to both, as expected.</div>
 <div class="note-ct"><b>Projection — the workhorse of graphics &amp; ML</b> (session 44, &ldquo;4.2 Projections&rdquo;). The projection of a onto b is proj_b(a) = ((a·b)/(b·b))·b — the "shadow" of a along b's direction. It underlies least-squares fitting, lighting in 3D engines, and Gram–Schmidt orthogonalization. The dot product you just learned is the one operation all of these are built on.</div>
@@ -1365,7 +1365,7 @@ Kiểm: trace = 4 = 3+1 ✓, det = 3 = 3·1 ✓.</div>
 <p>"Linear" means the transformation preserves straight lines and the origin: T(a + b) = T(a) + T(b) and T(k·v) = k·T(v). Composing transformations is just multiplying their matrices — which is <em>why</em> matrix multiplication is defined the way it is (Chapter 6).</p>
 <h3>Formulas · Building &amp; combining transformations</h3>
 <div class="formula"><span class="lbl">Columns are images of the basis</span>A = [ T(e₁) | T(e₂) ]  — column j is where the unit vector eⱼ lands<br><span class="lbl">Composition</span>"do B, then A" = the single matrix A·B  (right-to-left)</div>
-<h3>Ví dụ có lời giải · Worked examples</h3>
+<h3>Worked examples</h3>
 <div class="out"><b>Example 1 — apply a rotation.</b> Rotate (2, 0) by 90° with R = [0 −1; 1 0]: R·(2,0) = (0·2 + (−1)·0, 1·2 + 0·0) = <b>(0, 2)</b>. The point swings up onto the y-axis.</div>
 <div class="out"><b>Example 2 — compose scale then rotate.</b> Scale by 2 (S = [2 0; 0 2]) then rotate 90° (R above). Combined = R·S = [0 −2; 2 0]. Apply to (1, 0): <b>(0, 2)</b> — scaled to length 2 and turned 90°.</div>
 <div class="note-ct"><b>Homogeneous coordinates — how translation sneaks in</b> (session 50, &ldquo;4.5 An Application in Computer Graphics&rdquo; — Nicholson 4.5 uses exactly this). A pure matrix can rotate and scale but cannot <em>translate</em> (move the origin), because T(0) = 0 always. Graphics engines fix this by adding a dimension: a 2D point (x, y) becomes (x, y, 1), and a 3×3 matrix can then encode translation too. Every game and GPU pipeline uses this trick — the reason "model-view-projection" matrices are 4×4.</div>
@@ -1456,7 +1456,7 @@ Kiểm: trace = 4 = 3+1 ✓, det = 3 = 3·1 ✓.</div>
 <h3>Formulas · Independence &amp; dimension</h3>
 <div class="formula"><span class="lbl">Independence test (n vectors in Rⁿ)</span>put them as columns of a matrix A → independent ⟺ det(A) ≠ 0 ⟺ rank = n</div>
 <div class="formula"><span class="lbl">Dimension facts</span>dim(Rⁿ) = n    a basis of an n-dim space has exactly n vectors    any n independent vectors in Rⁿ form a basis</div>
-<h3>Ví dụ có lời giải · Worked examples</h3>
+<h3>Worked examples</h3>
 <div class="out"><b>Example 1 — dependent.</b> (1, 2) and (2, 4): det[1 2; 2 4] = 4 − 4 = 0 → <b>dependent</b> (the second is 2× the first; they span only a line).</div>
 <div class="out"><b>Example 2 — independent basis.</b> (1, 0) and (1, 1): det[1 1; 0 1] = 1 ≠ 0 → <b>independent</b>, and being 2 independent vectors in R² they form a <b>basis</b>.</div>
 <div class="note-ct"><b>The Rank–Nullity Theorem</b> (session 58, &ldquo;5.4 Rank, Nullity and Linear Systems&rdquo;). For a matrix A with n columns: rank(A) + nullity(A) = n, where rank = dim of the column space (independent output directions) and nullity = dim of the null space (solutions of Ax = 0). It is the accounting identity behind every "how many free variables?" question in Chapter 5 — the deep link between solving systems and the structure of vector spaces.</div>

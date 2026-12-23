@@ -575,7 +575,7 @@ export default {
         mcq({
           prompt: B(
             'Swap on a small VPS. <b>Choose TWO</b> statements that are correct.' +
-            code('doc lai 3 luot 200 MB (vua RAM)          : 0,14 – 0,28 ms\n' +
+            code('doc lai 3 luot 200 MB (vua RAM)          : 0.14 – 0.28 ms\n' +
                  'doc lai 3 luot 400 MB (tran sang swap)   : 56 – 66 ms'),
             'Swap trên một VPS nhỏ. <b>Chọn HAI</b> phát biểu ĐÚNG.' +
             code('doc lai 3 luot 200 MB (vua RAM)          : 0,14 – 0,28 ms\n' +
@@ -861,7 +861,7 @@ export default {
           prompt: B(
             '200 request timings from a service with a slow tail, computed over a fixed sample set:' +
             code('n           = 200 request\n' +
-                 'trung binh  : 79,7 ms   ← con so tren bang dieu khien\n' +
+                 'trung binh  : 79.7 ms   ← con so tren bang dieu khien\n' +
                  'p50         : 16 ms\n' +
                  'p90         : 20 ms\n' +
                  'p95         : 901 ms\n' +
@@ -945,8 +945,8 @@ export default {
                  '  VA khong tra loi duoc phan "cham hon 2 giay"\n\n' +
                  '--- log JSON ---\n' +
                  '  281 /api/v1/don   → 538 ms\n\n' +
-                 'kich thuoc: ket-hop 22,2 MB · json 23,5 MB (JSON to hon 1,06 lan)\n' +
-                 'sau gzip  : ket-hop 1,4 MB (15,4x) · json 1,9 MB (12,1x)') +
+                 'kich thuoc: ket-hop 22.2 MB · json 23.5 MB (JSON to hon 1.06 lan)\n' +
+                 'sau gzip  : ket-hop 1.4 MB (15.4x) · json 1.9 MB (12.1x)') +
             '<b>Choose TWO</b> conclusions this measurement supports.',
             '200.000 request được ghi ra ở hai định dạng log, rồi hỏi cả hai cùng một câu — URI nào trả 5xx VÀ mất hơn hai giây:' +
             code('--- log THUAN (combined) ---\n' +
@@ -1069,8 +1069,8 @@ export default {
         mcq({
           prompt: B(
             'The same database dumped two ways. Measured on PostgreSQL 16.14:' +
-            code('pg_dump -Fp  → 16.626.218 byte\n' +
-                 'pg_dump -Fc  →  2.547.857 byte') +
+            code('pg_dump -Fp  → 16,626,218 byte\n' +
+                 'pg_dump -Fc  →  2,547,857 byte') +
             'and restored (numbers from the course, on its own 192 MB database):' +
             code('psql -f sl.sql       : 3431 ms\n' +
                  'pg_restore           : 3274 ms\n' +
@@ -1114,7 +1114,7 @@ export default {
         mcq({
           prompt: B(
             'A backup file is truncated to half its size — the way a full disk, an interrupted upload or a sync that copied a file still being written all leave one. Measured on PostgreSQL 16.14:' +
-            code('-- ban dump -Fc bi cut con 1.273.928 / 2.547.857 byte --\n' +
+            code('-- ban dump -Fc bi cut con 1,273,928 / 2,547,857 byte --\n' +
                  'pg_restore --list  → ma thoat 0, doc duoc 32 dong muc luc\n' +
                  'pg_restore -d ph   → ma thoat 1\n' +
                  '   pg_restore: error: could not read from input file: end of file\n' +

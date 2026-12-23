@@ -45,13 +45,13 @@ export default {
 <p>Slide 3–6 thuộc Bài 7.1 (mỗi cờ shell bắt được gì, <code>local x=$(…)</code>, <code>\${X:?}</code>, CRLF), 7–11 thuộc 7.2 (hỏng ồn ào và hỏng im lặng khi chạy lại, sinh thay vì sửa, chuẩn bị ở bên lề, so trạng thái máy), 12–17 thuộc 7.3 (từ chối khi không có terminal, ba chốt git, <code>df -BG</code>, <code>flock</code>, kẻ giữ khoá bị giết, <code>pgrep -f</code>), 18–22 thuộc 7.4 (401/404/000, curl từng cờ, bộ kiểm không chạy được, đọc danh sách kiểm từ đúng commit, nhật ký) và 23–28 thuộc 7.5 (năm bước và mã thoát, trap dọn dẹp, mọi nhánh hỏng, symlink với tiến trình, mốc đã lên production, sửa script đang chạy). Bốn slide cuối là những sai lầm hay gặp, bảng tra nhanh hai trang và một buổi thực hành 45 phút. Mọi terminal là output THẬT, ghi ngày 29/09/2026 trên "VPS thí nghiệm" — một container Ubuntu 24.04 có sshd mà máy Mac SSH vào như một máy chủ thuê — cộng ba phép đo trên Mac M1.</p>
 </div>
 ${gallery('dv-07', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Không cờ nào: ba cú hỏng, vẫn thoát 0'], [4, 'local x=$(…): không cờ nào cứu nổi'], [5, 'Biến rỗng: $GOC/ban-cu thành /ban-cu'], [6, 'Đầu tệp deploy và tệp CRLF'],
-  [7, 'Chạy lại: hỏng ồn ào hay im lặng'], [8, 'Năm lần sạch, năm dòng PATH'], [9, 'Idempotent: trạng thái cuối chỉ theo tham số'], [10, 'Chuẩn bị ở bên lề, tráo ở cuối'], [11, 'Chạy hai lần rồi so trạng thái máy'],
-  [12, '[y/N] không terminal: từ chối'], [13, 'Ba chốt git'], [14, 'df -BG làm tròn lên'], [15, 'Hai deploy cùng lúc: flock'], [16, 'kill -9 và cái khoá'], [17, 'Vòng chờ pgrep tự khớp'],
-  [18, '401 đạt · 404 bản cũ · 000'], [19, 'Vòng kiểm khói, từng cờ curl'], [20, 'Bộ kiểm không chạy được'], [21, 'Danh sách kiểm từ đúng commit'], [22, 'Nhật ký có giờ, set -x có số dòng'],
-  [23, 'Năm bước và mã thoát'], [24, 'trap don_dep lùi cả tiến trình'], [25, 'Chạy từng nhánh hỏng A–E'], [26, 'Symlink đã về, tiến trình thì chưa'], [27, 'Ghi mốc production bằng SHA đã khoá'], [28, 'Đừng sửa script đang chạy'],
-  [29, 'Sai lầm hay gặp'], [30, 'Bảng tra nhanh (1/2)'], [31, 'Bảng tra nhanh (2/2)'], [32, 'Thực hành chương 7'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['No flags at all: three failures, still exit 0', 'Không cờ nào: ba cú hỏng, vẫn thoát 0']], [4, ['local x=$(…): no flag can save it (measured on a lab VPS)', 'local x=$(…): không cờ nào cứu nổi']], [5, ['An empty variable: $GOC/ban-cu becomes /ban-cu, and ${:?} stops it', 'Biến rỗng: $GOC/ban-cu thành /ban-cu']], [6, ['The top of a deploy file, and a CRLF file from Windows', 'Đầu tệp deploy và tệp CRLF']],
+  [7, ['Running it again: loud failure or silent failure, an operation table', 'Chạy lại: hỏng ồn ào hay im lặng']], [8, ['Five clean runs, five PATH lines, and three grep flags', 'Năm lần sạch, năm dòng PATH']], [9, ['Idempotent: the final state depends only on the arguments', 'Idempotent: trạng thái cuối chỉ theo tham số']], [10, ['Prepare on the side, swap at the very end', 'Chuẩn bị ở bên lề, tráo ở cuối']], [11, ['The test: run it twice, then compare the machine\'s state', 'Chạy hai lần rồi so trạng thái máy']],
+  [12, ['[y/N] without a terminal: do not guess, REFUSE; echo y and --dong-y', '[y/N] không terminal: từ chối']], [13, ['Three git gates: branch · dirty tree · behind', 'Ba chốt git']], [14, ['df -BG rounds UP: 1.1G is shown as 2G', 'df -BG làm tròn lên']], [15, ['Two deploys at once: flock -n or -w', 'Hai deploy cùng lúc: flock']], [16, ['kill -9: a lock file is stuck forever, flock is not', 'kill -9 và cái khoá']], [17, ['A pgrep -f wait loop that matches itself', 'Vòng chờ pgrep tự khớp']],
+  [18, ['401 PASS · 404 old version · 000 nobody listening', '401 đạt · 404 bản cũ · 000']], [19, ['The smoke test loop, each curl flag explained', 'Vòng kiểm khói, từng cờ curl']], [20, ['The check COULD NOT RUN: the third outcome', 'Bộ kiểm không chạy được']], [21, ['Read the check list from the EXACT commit being deployed', 'Danh sách kiểm từ đúng commit']], [22, ['A log with times, set -x with line numbers', 'Nhật ký có giờ, set -x có số dòng']],
+  [23, ['Five steps, and an exit code that names the one that failed', 'Năm bước và mã thoát']], [24, ['trap don_dep: roll back the process too, not only the pointer', 'trap don_dep lùi cả tiến trình']], [25, ['Running every failure branch: A–E', 'Chạy từng nhánh hỏng A–E']], [26, ['The symlink is back, the process is not', 'Symlink đã về, tiến trình thì chưa']], [27, ['Recording production with the locked SHA', 'Ghi mốc production bằng SHA đã khoá']], [28, ['Do not edit the deploy script while it runs', 'Đừng sửa script đang chạy']],
+  [29, ['Common mistakes', 'Sai lầm hay gặp']], [30, ['Quick reference: Chapter 7', 'Bảng tra nhanh (1/2)']], [31, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']], [32, ['Chapter 7 practice', 'Thực hành chương 7']],
 ])}
 `,
     },
@@ -69,7 +69,7 @@ ${gallery('dv-07', [
 <p class="lead">A deploy script that keeps going after a failed step is worse than no script, because it produces a confident success message on top of a broken machine. Bash keeps going by default. Here is exactly what it takes to stop it, measured flag by flag.</p>
 
 <h3>The three failures, and which flag sees which</h3>
-${slide('dv-07', 3, 'Không cờ nào: ba cú hỏng, vẫn thoát 0')}
+${slide('dv-07', 3, 'No flags at all: three failures, still exit 0')}
 <p>One script with three ways to fail — a broken pipe, an unset variable, and a command that returns non-zero — run under five combinations of flags:</p>
 
 <pre><code class="language-bash">false | true               <span class="tok-comment"># can pipefail</span>
@@ -144,7 +144,7 @@ f() { local x; x=\$(lenh-co-the-hong); }</code></pre>
 <p>That is correct behaviour — <code>if grep -q x file; then</code> would be unusable otherwise — but it means a command that <em>fails for the wrong reason</em> inside a condition looks like a plain false. <code>if curl -sf "\$URL"; then</code> is false when the URL returns 500, and equally false when <code>curl</code> is not installed. 7.4 measures what that costs.</p>
 
 <h3>The line to put at the top</h3>
-${slide('dv-07', 6, 'Đầu tệp deploy — và tệp CRLF từ Windows')}
+${slide('dv-07', 6, 'The top of a deploy file, and a CRLF file from Windows')}
 <pre><code>#!/bin/bash
 set -euo pipefail
 shopt -s inherit_errexit 2>/dev/null || true   <span class="tok-comment"># bash>=4.4; may cu thi bo qua</span>
@@ -160,7 +160,7 @@ IFS=\$'\\n\\t'                                     <span class="tok-comment"># t
 </div>
 
 <h3>Run it yourself: the empty SHA that ships</h3>
-${slide('dv-07', 4, 'local x=$(…): không cờ nào cứu nổi — đo trên VPS thí nghiệm')}
+${slide('dv-07', 4, 'local x=$(…): no flag can save it (measured on a lab VPS)')}
 <p>The <code>local</code> case above is abstract until you see what it does inside a deploy script. The most common function in any deploy script reads the commit it is about to ship. Here it is, with every flag turned on, run on the lab VPS in a directory that is not a git repository — the same thing that happens when the script is started from the wrong folder, or when a CI runner checks out a tarball instead of a clone:</p>
 <pre><code class="language-bash">#!/bin/bash
 set -euo pipefail
@@ -180,7 +180,7 @@ ma thoat: 0</div>
 </ul>
 
 <h3>Parameter expansion for paths you are about to delete</h3>
-${slide('dv-07', 5, 'Biến rỗng: $GOC/ban-cu thành /ban-cu — \${:?} chặn lại')}
+${slide('dv-07', 5, 'An empty variable: $GOC/ban-cu becomes /ban-cu, and ${:?} stops it')}
 <p>Five ways to write the same variable, and what each does when it is unset or empty. This is the table to have in your head whenever a deploy script builds a path it will pass to <code>rm</code>, <code>rsync --delete</code> or <code>mv</code>:</p>
 <table>
 <thead><tr><th>Written as</th><th>Unset</th><th>Set but empty</th><th>Use it for</th></tr></thead>
@@ -542,7 +542,7 @@ mkdir: cannot create directory '/srv/vps/kb/idem/dich/ban-v1': File exists
 <p>This is the good outcome. It stops immediately, names the reason, and exits non-zero. Annoying, but it tells you the truth and it changed nothing.</p>
 
 <h3>The quiet failure</h3>
-${slide('dv-07', 8, 'Năm lần chạy sạch, năm dòng PATH — và ba cờ của grep')}
+${slide('dv-07', 8, 'Five clean runs, five PATH lines, and three grep flags')}
 <p>Now fix the obvious problem — <code>mkdir -p</code>, <code>ln -sfn</code> — and leave the append alone. Run it five times:</p>
 
 <div class="out">  lan 1: OK (khong loi gi)
@@ -568,7 +568,7 @@ ${slide('dv-07', 8, 'Năm lần chạy sạch, năm dòng PATH — và ba cờ c
 </div>
 
 <h3>The version that survives</h3>
-${slide('dv-07', 9, 'Idempotent: trạng thái cuối chỉ theo tham số')}
+${slide('dv-07', 9, 'Idempotent: the final state depends only on the arguments')}
 <pre><code class="language-bash">mkdir -p "\$D/ban-\$1"                                <span class="tok-comment"># -p: da co thi thoi</span>
 echo "ban \$1" > "\$D/ban-\$1/README"                  <span class="tok-comment"># &gt; : ghi de, khong noi them</span>
 grep -qxF 'PATH=/opt/ung-dung/bin:\\\$PATH' "\$D/moi-truong" 2>/dev/null \\
@@ -602,7 +602,7 @@ EOF</code></pre>
 <p>Run it once or fifty times, the file is identical. The constraint is that the script must own the file completely — if a human also edits it, you have just built a machine that overwrites their work on every deploy. That is a real trade, and the right answer is usually: machine-owned files get generated, human-owned files get left alone, and nothing is both.</p>
 
 <h3>Order the steps so a failure is harmless</h3>
-${slide('dv-07', 10, 'Chuẩn bị ở bên lề, tráo ở cuối cùng')}
+${slide('dv-07', 10, 'Prepare on the side, swap at the very end')}
 <p>Idempotence handles the re-run. The other half is making the interrupted run itself harmless. Measured, with a script that fails at step 3 of 4:</p>
 
 <div class="out">=== trang thai NUA CHUNG: script hong o buoc 3 tren 4 ===
@@ -634,7 +634,7 @@ ${slide('dv-07', 10, 'Chuẩn bị ở bên lề, tráo ở cuối cùng')}
 </div>
 
 <h3>The operations a deploy script repeats, measured on a second run</h3>
-${slide('dv-07', 7, 'Chạy lại: hỏng ồn ào hay hỏng im lặng — bảng thao tác')}
+${slide('dv-07', 7, 'Running it again: loud failure or silent failure, an operation table')}
 <p>Two more commands that every first deploy script contains, each run twice on the lab VPS:</p>
 <div class="out"># useradd hai lần (chạy bằng root trong container)
 lan 1: 0
@@ -659,7 +659,7 @@ clone lan 2: 128</div>
 <p>Look at which column the danger is in. The loud rows stop the script — annoying, honest, and they changed nothing. The single quiet row is the one that gets into production, because nothing about a green run tells you it happened.</p>
 
 <h3>Run it yourself: prove it by diffing the machine</h3>
-${slide('dv-07', 11, 'Phép thử: chạy hai lần rồi so trạng thái máy')}
+${slide('dv-07', 11, 'The test: run it twice, then compare the machine\'s state')}
 <p>The callout above says "diff the machine state before and after the second run". Here is the smallest tool that does it, and the result on a script that <em>reads</em> correctly. First the deploy script under test — one line still appends:</p>
 <pre><code class="language-bash">#!/bin/bash
 set -euo pipefail
@@ -1085,7 +1085,7 @@ huy.
 </div>
 
 <h3>Two lines fix it</h3>
-${slide('dv-07', 12, '[y/N] không terminal: đừng đoán, TỪ CHỐI — echo y và --dong-y')}
+${slide('dv-07', 12, '[y/N] without a terminal: do not guess, REFUSE; echo y and --dong-y')}
 <pre><code class="language-bash">if [ ! -t 0 ]; then
   echo "khong co terminal de hoi — TU CHOI deploy. Dung --dong-y de bo qua." >&amp;2
   exit 4
@@ -1176,7 +1176,7 @@ Connection to 127.0.0.1 closed.</div>
 <p>So a remote script with the <code>[ -t 0 ]</code> guard refuses under a plain <code>ssh … 'bash deploy.sh'</code> — correct, since nobody can type into it — and asks normally under <code>ssh -t</code>.</p>
 
 <h3>The three git gates, measured</h3>
-${slide('dv-07', 13, 'Ba chốt git: nhánh · cây bẩn · đứng sau')}
+${slide('dv-07', 13, 'Three git gates: branch · dirty tree · behind')}
 <p>The list above names the preconditions; here are three of them as code, run on a throw-away repository on the lab VPS whose "origin" is a bare repository standing in for GitHub. A teammate has just pushed commit c2:</p>
 <pre><code class="language-bash">#!/bin/bash
 set -euo pipefail
@@ -1216,7 +1216,7 @@ $ echo x &gt;&gt; a; bash chot.sh
 <div class="pitfall co-tieu-de"><strong>Real incident — three deploys, three branches, one morning.</strong> In a student project where several coding sessions worked on one repository in parallel, three deploys in a row went out from three different branches, each split off at a different point. Each deploy removed the other branches&#39; work from production — shop, points wallet, LLM gateway. Nothing complained: build green, push green, swap green, and the smoke test was clean because it only knew the routes of the branch being deployed. The gate that finally held was not in the script at all (every branch carried its own old copy of the script) but a <code>pre-receive</code> hook on the repository the deploys pushed to — something every deploy passes through.</div>
 
 <h3>The disk check that passes with 1.1 GB free</h3>
-${slide('dv-07', 14, 'df -BG làm tròn LÊN: 1,1G hiện thành 2G')}
+${slide('dv-07', 14, 'df -BG rounds UP: 1.1G is shown as 2G')}
 <p>A full disk during a build is how this project nearly lost its database (Chapter 8), so "enough disk" is a gate worth having. The obvious way to write it has a trap. Measured on the lab VPS with a 1,300 MB tmpfs standing in for the disk, after writing 180 MB to it, and a gate that demands at least 2 GB:</p>
 <div class="out">$ df -h /srv/dia
 Filesystem      Size  Used Avail Use% Mounted on
@@ -1243,7 +1243,7 @@ TU CHOI: chi con 1120M, can 2048M</div>
 </ul>
 
 <h3>Two deploys at once: what the lock must do</h3>
-${slide('dv-07', 15, 'Hai deploy cùng lúc: flock -n hay -w')}
+${slide('dv-07', 15, 'Two deploys at once: flock -n or -w')}
 <p>Lesson 3.5 introduced <code>flock</code> for the swap. For a deploy script the question is policy: when a second deploy starts while the first is running, should it give up or wait? Both, measured with a script that holds the lock for 2 seconds, and a second copy started 0.2 seconds later:</p>
 <pre><code class="language-bash">#!/bin/bash
 set -euo pipefail
@@ -1273,7 +1273,7 @@ echo "  [$TEN $(t)] giu khoa, dang trao..."; sleep 2; echo "  [$TEN $(t)] xong"<
 <div class="pitfall co-tieu-de"><strong>Real incident — four deploys at once.</strong> Four coding sessions started the same deploy script within 13 minutes. The images built fine in parallel; at the swap step three of them stopped with <code>EXIT=75</code> ("another session is swapping on the VPS"). That was the <em>good</em> outcome: the lock refused before anything was changed. On another day, two sessions without that lock collided one step earlier, pushing to the same branch of the build machine&#39;s repository: <code>cannot lock ref 'refs/heads/deploy': reference already exists</code>. The right response in both cases was the same: do not delete the lock or the ref, wait for the others to finish, then measure what production is running before deciding to deploy again.</div>
 
 <h3>When the lock holder dies</h3>
-${slide('dv-07', 16, 'kill -9: khoá tệp kẹt mãi, flock thì không')}
+${slide('dv-07', 16, 'kill -9: a lock file is stuck forever, flock is not')}
 <p>A deploy can be killed — an SSH connection drops, someone presses Ctrl-C twice, the OOM killer steps in. What happens to the lock depends on how it was made. Measured: A takes the lock, is killed with <code>kill -9</code> half a second later, and B tries.</p>
 <div class="out">--- khoa bang TEP: A bi kill -9, roi B chay
   [A] giu khoa tep, dang trao...
@@ -1300,7 +1300,7 @@ $ ai dang giu /tmp/trien-khai.lock?
 </ul>
 
 <h3>Waiting for the other deploy without waiting forever</h3>
-${slide('dv-07', 17, 'Vòng chờ pgrep -f tự khớp chính nó')}
+${slide('dv-07', 17, 'A pgrep -f wait loop that matches itself')}
 <p>When a deploy refuses because another is running, the natural next step is a loop: "wait until it is gone, then run mine". This is the loop two sessions wrote on the same day — and both waited forever while nothing was deploying. Reproduced on the lab VPS:</p>
 <div class="out">$ pgrep -af deploy-nha.sh        # khong co deploy nao chay
   ma: 1
@@ -1784,7 +1784,7 @@ usage: df [--libxo] [-b | -g | -H | -h | -k | -m | -P] [-acIilnY] [-,] [-T type]
 <p class="lead">Chapter 6 established that a rollback must be verified through the front door. A deploy is the same problem: the script knows what it <em>did</em>, and a smoke test is the only thing that knows what <em>happened</em>.</p>
 
 <h3>What a smoke test is for</h3>
-${slide('dv-07', 18, '401 ĐẠT · 404 bản cũ · 000 không ai nghe')}
+${slide('dv-07', 18, '401 PASS · 404 old version · 000 nobody listening')}
 <p>Not correctness — you have tests for that, and they ran before the artifact was built. A smoke test answers one narrow question: <strong>is the thing that is running actually the thing I just deployed, and is all of it there?</strong> The failure it is built to catch is the partial or stale build, where the process starts, the health check passes, and one router was never mounted.</p>
 
 <p>Measured, against a version with all four routes and a version missing one:</p>
@@ -1821,7 +1821,7 @@ exit \$LOI</code></pre>
 </div>
 
 <h3>Now the part everybody skips</h3>
-${slide('dv-07', 20, 'Bộ kiểm KHÔNG CHẠY ĐƯỢC: kết cục thứ ba')}
+${slide('dv-07', 20, 'The check COULD NOT RUN: the third outcome')}
 <p>Here is the same check written with a tool that is not installed on this machine. The application is running perfectly on port 3330 throughout:</p>
 
 <pre><code class="language-bash">for i in \$(seq 1 6); do
@@ -1865,7 +1865,7 @@ echo "  KHONG len duoc sau 6 lan thu"; exit 0</code></pre>
 <p>Three seconds is the right cost <em>there</em> — it really was retrying a real connection to a real port. The 3,022 ms in the broken version was the same three seconds spent learning nothing.</p>
 
 <h3>A log you can read afterwards</h3>
-${slide('dv-07', 22, 'Nhật ký có giờ, set -x có số dòng')}
+${slide('dv-07', 22, 'A log with times, set -x with line numbers')}
 <p>The other half of proof is the record. Timestamping every line turns "the deploy was slow" into "step 2 took 900 ms":</p>
 
 <pre><code class="language-bash">ghi() { printf '%s %s\\n' "\$(date +%H:%M:%S.%3N)" "\$*" | tee -a "\$LOG"; }</code></pre>
@@ -1897,7 +1897,7 @@ set -x</code></pre>
 </div>
 
 <h3>curl, flag by flag, for a smoke test</h3>
-${slide('dv-07', 19, 'Vòng kiểm khói, từng cờ của curl')}
+${slide('dv-07', 19, 'The smoke test loop, each curl flag explained')}
 <p>The smoke test is one <code>curl</code> call per route, and every flag on it is doing a job. Measured against the lab app (<code>/health</code> 200, <code>/api/v1/don</code> 401, everything else 404, <code>/cham</code> answering after 5 seconds) and a port nobody listens on:</p>
 <pre><code class="language-javascript">// app.mjs — ứng dụng thử của bài: bốn kiểu trả lời
 import http from 'node:http';
@@ -1928,7 +1928,7 @@ cong chet     000  exit=7
 <p>Two readings to keep. <code>000</code> is not a status code — it is curl saying "no HTTP answer", and the exit code tells you why: 7 refused, 28 timed out. And the <code>*)</code> branch in the loop exists for exactly those: anything that is not 200, 401 or 404 is "unknown", which must fail the check rather than pass it.</p>
 
 <h3>Read the checklist from the commit you are deploying</h3>
-${slide('dv-07', 21, 'Đọc danh sách kiểm từ ĐÚNG commit đang deploy')}
+${slide('dv-07', 21, 'Read the check list from the EXACT commit being deployed')}
 <p>A smoke test has configuration too: the list of routes. Where the script reads that list from decides whether it tests the right thing. Measured with a list kept in the repository, a deploy of commit <code>c1</code>, and a working tree that has already moved on to <code>c2</code>, which added a route that <code>c1</code>&#39;s image does not have:</p>
 <pre><code class="language-bash">git init -q smk &amp;&amp; cd smk
 printf '/health\\n/api/v1/don\\n' &gt; smoke-routes.txt; git add .; git commit -qm "c1"
@@ -2267,8 +2267,8 @@ $ git show "06d33ee:smoke-routes.txt" | kiem   # doc DUNG commit dang deploy
 <p class="lead">Everything from 7.1 to 7.4 assembled into one file, run against a real application on a real port. Then every failure branch exercised — which is how I found out my own cleanup handler was broken in two different ways.</p>
 
 <h3>The script</h3>
-${slide('dv-07', 23, 'Năm bước, và mã thoát nói bước nào hỏng')}
-${slide('dv-07', 24, 'trap don_dep: lùi cả tiến trình, không chỉ con trỏ')}
+${slide('dv-07', 23, 'Five steps, and an exit code that names the one that failed')}
+${slide('dv-07', 24, 'trap don_dep: roll back the process too, not only the pointer')}
 <pre><code class="language-bash">#!/bin/bash
 set -euo pipefail
 shopt -s inherit_errexit 2>/dev/null || true
@@ -2365,7 +2365,7 @@ TRUOC=""     <span class="tok-comment"># thanh cong: khong lui nua</span></code>
 <p>196 milliseconds end to end, 100 of them waiting for Node to bind a port. Now the interesting part.</p>
 
 <h3>Running every failure branch</h3>
-${slide('dv-07', 25, 'Chạy từng nhánh hỏng: A–E')}
+${slide('dv-07', 25, 'Running every failure branch: A–E')}
 <div class="out">=== A. ban khong ton tai ===
 ✗ khong co ban 'v9'. Co: v1 v2         → ma thoat: 2
 
@@ -2395,7 +2395,7 @@ ${slide('dv-07', 25, 'Chạy từng nhánh hỏng: A–E')}
 </div>
 
 <h3>The diagnosis</h3>
-${slide('dv-07', 26, 'Symlink đã về, tiến trình thì chưa')}
+${slide('dv-07', 26, 'The symlink is back, the process is not')}
 <p>One cause for both. My cleanup handler moved the symlink back and stopped there — but Lesson 6.1 measured this exact thing: <strong>a running process does not follow the symlink when the symlink changes.</strong> Node opened <code>app.mjs</code> at startup and has been running that code ever since; repointing the link is invisible to it.</p>
 
 <div class="lz-flow">
@@ -2437,7 +2437,7 @@ ${slide('dv-07', 26, 'Symlink đã về, tiến trình thì chưa')}
 </div>
 
 <h3>Recording what production runs — with the SHA you locked</h3>
-${slide('dv-07', 27, 'Ghi mốc production bằng SHA đã khoá')}
+${slide('dv-07', 27, 'Recording production with the locked SHA')}
 <p>The script above ends by proving the front door serves <code>$BAN</code>. A deploy that ships from git has two more records to write: push the commit to the shared remote, and mark "this is what production runs". Both go wrong the same way — by reading <code>HEAD</code> at the <em>end</em> of a long deploy instead of the commit that was built at the start. Reproduced on the lab VPS with a bare repository standing in for GitHub; commit <code>c3</code> lands in the local <code>main</code> while "deploying" <code>c2</code>:</p>
 <div class="out">  [deploy] bat dau: build 4e4e6d1 ... (30 phut)
   [deploy] trao xong, production chay 4e4e6d1
@@ -2456,7 +2456,7 @@ $ git log --oneline origin/da-len-prod..main   # co gi CHUA len production?
 </ul>
 
 <h3>Never edit a deploy script while it runs</h3>
-${slide('dv-07', 28, 'Đừng sửa script deploy lúc nó đang chạy')}
+${slide('dv-07', 28, 'Do not edit the deploy script while it runs')}
 <p>Bash does not load a script into memory and then run it. It reads it in chunks, tracking a byte offset into the file. Change the file under it and the offset now points somewhere else. Measured on the lab VPS: a four-step script with <code>sleep 1</code> after step 1, and a comment line added to the top of the file during that second — once by overwriting the file in place, once with <code>sed -i</code>:</p>
 <div class="out">=== A) sua TAI CHO (ghi de cung inode) luc dang chay ===
   buoc 1: build
@@ -2845,7 +2845,7 @@ ${slide('dv-07', 28, 'Đừng sửa script deploy lúc nó đang chạy')}
 <li>I can read a smoke test&#39;s 200/401/404/000 and say why <code>curl -f</code> is wrong there.</li>
 <li>I can explain why the push at the end must use the SHA read at the start.</li>
 </ul>
-${slide('dv-07', 30, 'Bảng tra nhanh Chương 7')}
+${slide('dv-07', 30, 'Quick reference: Chapter 7')}
 <div class="callout">
 <p><strong>What this chapter established.</strong> With no flags a script survived a broken pipe, an unset variable and a failing command and exited <strong>0</strong>; <code>set -euo pipefail</code> stopped it at the first — but <code>local x=\$(cmd)</code> exited 0 in <em>every</em> configuration measured, including with <code>inherit_errexit</code>, because <code>local</code> is itself a command whose status wins; splitting into <code>local x; x=\$(cmd)</code> fixed it (7.1). A script made half-idempotent ran five times cleanly and left five copies of the same PATH line, with no exit code reporting it, while a script that failed at step 3 of 4 left the symlink pointing at the old release so the site never went down (7.2). A confirmation prompt exited 0 without deploying whenever <code>read</code> was softened with <code>|| true</code> or a default — the exact behaviour this repository documents — and <code>[ ! -t 0 ]</code> plus a distinct exit code fixed it (7.3). A smoke test caught a missing route by treating 401 as a pass and 404 as a stale build, while the same check written with an uninstalled tool burned 3,022 ms, reported the app down while it was serving fine, and exited 0; a one-line <code>command -v</code> guard cut that to 4 ms and exit 5 (7.4). And running every failure branch of the finished script exposed two bugs in its own cleanup handler: it restored the symlink but not the process, leaving the site on the broken release in one case and on nothing at all in the other — because a running process does not follow a symlink that changes (7.5).</p>
 </div>

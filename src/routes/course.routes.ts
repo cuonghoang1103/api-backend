@@ -8,6 +8,8 @@ import { prisma } from '../config/database.js';
 import { authenticate, optionalAuth, optionalAuthConHan, requireAdmin } from '../middleware/auth.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { askCourseTutor, streamCourseTutor } from '../services/courseTutor.service.js';
+import { luuLuotHoi } from '../services/courseTutor.luu.js';
+import { docCauHoi, docLichSu, docQuizGui } from '../utils/cauHoiAi.js';
 import { capNeuDu } from '../services/chungNhan/dichVu.js';
 import { batDauQuiz, duocXemDapAnTheoBai, nopQuiz } from '../services/course/nopQuiz.js';
 import { chuanTrack, docDoanHoi } from '../services/video/phuDeRieng.js';
@@ -36,6 +38,7 @@ import { isProEffective } from '../services/pro.service.js';
 import { demBaiDaSoan, laDangSoan, tinhBaoGom } from '../services/khoaDaSoan.js';
 import { BAI_TINH_TIEN_DO, laBaiKhongTinh } from '../services/course/baiKhongTinh.js';
 import { chiThamKhao, chotThoiLuong, coVideo, giayTiengAnh, giayTin, tongThoiLuong, tongThoiLuongTheoKhoa, type BaiVideo, type TongThoiLuong } from '../services/course/thoiLuongVideo.js';
+import { tinHieuKhachDong } from '../utils/khachDong.js';
 import { courseSuggestionRouter } from './courseSuggestion.routes.js';
 import { courseProjectRouter } from './courseProject.routes.js';
 
@@ -1684,7 +1687,7 @@ router.get('/:courseId/lessons/:lessonId', optionalAuthConHan, async (req, res: 
       data: {
         ...lesson,
         section: undefined, // chỉ lấy để tra bản EN
-        ...moTaBaiEn(lesson.section.course.slug, lesson.description),
+        ...moTaBaiEn(lesson.section.course.slug, lesson.description, lesson.title),
         isFreePreview: quyen.laHocThu,
         videoPlatform: lesson.details?.videoPlatform ?? 'EMBED',
         sourceCodeUrl: lesson.details?.sourceCodeUrl,
@@ -3258,15 +3261,16 @@ router.post('/lessons/:id(\\d+)/ai/ask', authenticate, async (req, res: Response
     await chanBaiKhongQuyen(req.userId, Number(req.params.id)); // gia sư đọc nội dung bài ⇒ cùng cửa quyền
     const out = await askCourseTutor(Number(req.params.id), {
       userId: req.userId!,
-      question: String(req.body?.question || ''),
-      history: Array.isArray(req.body?.history) ? req.body.history : [],
+      question: docCauHoi(req.body?.question),
+      history: docLichSu(req.body?.history),
       english: req.body?.english === true,
       ngonNguWeb: req.body?.ngonNguWeb === 'en' ? 'en' : 'vi',
-      cacheKey: typeof req.body?.cacheKey === 'string' ? req.body.cacheKey.slice(0, 40) : undefined,
+      // Chỉ để BÁO đây là câu mẫu; máy chủ tự đối chiếu câu hỏi và tự dựng khoá (`courseTutor.cauMau.ts`).
+      cacheKey: typeof req.body?.cacheKey === 'string' ? req.body.cacheKey.slice(0, 80) : undefined,
       // "Hỏi lại mới": bỏ qua ĐỌC cache nhưng vẫn GHI ĐÈ — đường duy nhất
       // sửa được một mục cache hỏng (xem TutorAskOpts.refresh).
       refresh: req.body?.refresh === true,
-      quizContext: Array.isArray(req.body?.quizContext) ? req.body.quizContext : undefined,
+      quizContext: docQuizGui(req.body?.quizContext),
       images: docAnhDan(req.body?.images),
       // Đường LÙI cũng phải nhận bối cảnh phòng video. Chỉ gắn ở đường
       // stream thì lúc SSE hỏng, gia sư đột nhiên "quên" mất video — người
@@ -3279,21 +3283,19 @@ router.post('/lessons/:id(\\d+)/ai/ask', authenticate, async (req, res: Response
       // "Hỏi phần này" / "Hỏi đoạn đang xem" / "Hỏi slide này" (17/11/2026) — chỉ mốc + số, máy chủ tự cắt chữ.
       doan: docDoanHoi(req.body?.doan),
       slide: docSlideHoi(req.body?.slide),
+      signal: tinHieuKhachDong(res),
     });
-    res.json({ success: true, data: out });
+    res.json({ success: true, data: { answer: out.answer, cached: out.cached, english: out.english } });
     // Cả đường LÙI (không stream) cũng phải lưu. Chỉ gắn ở đường stream thì
     // mọi lượt hỏi lúc SSE hỏng sẽ biến mất khỏi "Câu hỏi thường gặp" — và
     // đó đúng là lúc người dùng ít để ý nhất.
-    await luuLuotHoi(
-      Number(req.params.id), req.userId!,
-      String(req.body?.question || ''), out.answer, out.english,
-    );
+    await luuLuotHoi(Number(req.params.id), req.userId!, out);
   } catch (e) { next(e); }
 });
 
 // POST /api/v1/courses/lessons/:id/ai/ask-stream — bản STREAM (SSE), "gõ từng chữ".
 // Khung: {type:'delta',text}… rồi {type:'done',answer} (bản chuẩn cuối) hoặc
-// {type:'error',error}. Frontend hiện dần theo delta, chốt bằng answer; hỏng thì
+// {type:'error',error,code?}. {type:'cho',dang} khi lượt này phải xếp hàng sau câu trước rồi tới lượt. Frontend hiện dần theo delta, chốt bằng answer; hỏng thì
 // tự lùi về route /ai/ask thường.
 router.post('/lessons/:id(\\d+)/ai/ask-stream', authenticate, async (req, res) => {
   res.setHeader('Content-Type', 'text/event-stream');
@@ -3313,15 +3315,16 @@ router.post('/lessons/:id(\\d+)/ai/ask-stream', authenticate, async (req, res) =
       Number(req.params.id),
       {
         userId: req.userId!,
-        question: String(req.body?.question || ''),
-        history: Array.isArray(req.body?.history) ? req.body.history : [],
+        question: docCauHoi(req.body?.question),
+        history: docLichSu(req.body?.history),
         english: req.body?.english === true,
         ngonNguWeb: req.body?.ngonNguWeb === 'en' ? 'en' : 'vi',
-        cacheKey: typeof req.body?.cacheKey === 'string' ? req.body.cacheKey.slice(0, 40) : undefined,
+        // Chỉ để BÁO đây là câu mẫu; máy chủ tự đối chiếu câu hỏi và tự dựng khoá (`courseTutor.cauMau.ts`).
+      cacheKey: typeof req.body?.cacheKey === 'string' ? req.body.cacheKey.slice(0, 80) : undefined,
         // "Hỏi lại mới": bỏ qua ĐỌC cache nhưng vẫn GHI ĐÈ — đường duy nhất
         // sửa được một mục cache hỏng (xem TutorAskOpts.refresh).
         refresh: req.body?.refresh === true,
-        quizContext: Array.isArray(req.body?.quizContext) ? req.body.quizContext : undefined,
+        quizContext: docQuizGui(req.body?.quizContext),
         images: docAnhDan(req.body?.images),
         // PHÒNG HỌC VIDEO: gia sư được nạp phụ đề của chính video đang xem,
         // và `phuDeGiay` cho biết người học đang ở giây nào để câu "giải
@@ -3334,6 +3337,8 @@ router.post('/lessons/:id(\\d+)/ai/ask-stream', authenticate, async (req, res) =
         // "Hỏi phần này" / "Hỏi đoạn đang xem" / "Hỏi slide này" (17/11/2026) — chỉ mốc + số, máy chủ tự cắt chữ.
         doan: docDoanHoi(req.body?.doan),
         slide: docSlideHoi(req.body?.slide),
+        signal: tinHieuKhachDong(res),
+        onCho: (dang) => send({ type: 'cho', dang }),
       },
       (delta) => send({ type: 'delta', text: delta }),
     );
@@ -3343,57 +3348,14 @@ router.post('/lessons/:id(\\d+)/ai/ask-stream', authenticate, async (req, res) =
     /* Lưu SAU khi đã gửi xong cho người dùng: ghi vào DB không được nằm giữa
        họ và câu trả lời. Lưu cả lượt lấy từ cache — mục "Câu hỏi thường gặp"
        là lịch sử AI ĐÃ TRẢ LỜI AI, không phải nhật ký gọi model. */
-    await luuLuotHoi(
-      Number(req.params.id), req.userId!,
-      String(req.body?.question || ''), out.answer, out.english,
-    );
+    await luuLuotHoi(Number(req.params.id), req.userId!, out);
   } catch (e) {
-    send({ type: 'error', error: (e as Error)?.message || 'AI chưa trả lời được. Thử lại nhé.' });
+    send({ type: 'error', error: (e as Error)?.message || 'AI chưa trả lời được. Thử lại nhé.', code: (e as { code?: string })?.code });
   } finally {
     clearInterval(keepalive);
     if (!res.writableEnded) res.end();
   }
 });
-
-/**
- * Lưu lại một lượt hỏi gia sư, để người sau đọc được ở mục "Câu hỏi thường gặp".
- *
- * Chạy ở MÁY CHỦ chứ không để client gọi thêm một route "lưu": web và app
- * desktop dùng chung component nhưng đi qua hai đường mạng khác nhau, và một
- * bên quên gọi thì lịch sử thủng mà không ai biết. Ở đây thì mọi lượt hỏi
- * thành công đều được ghi, bất kể ai hỏi từ đâu.
- *
- * KHÔNG CẮT chữ. Câu trả lời gia sư bị cắt giữa chừng còn tệ hơn không lưu —
- * người đọc không biết phần thiếu nằm ở đâu. Cột là `TEXT`.
- *
- * Nuốt lỗi có chủ đích: ghi hỏng KHÔNG được làm hỏng câu trả lời người dùng
- * vừa nhận. Họ đã có câu trả lời trên màn hình rồi.
- */
-async function luuLuotHoi(
-  lessonId: number, userId: number, question: string, answer: string, english: boolean,
-): Promise<void> {
-  const q = question.trim();
-  const a = (answer ?? '').trim();
-  if (!q || !a) return;
-  const lang = english ? 'en' : 'vi';
-  try {
-    /* MỘT dòng cho mỗi (bài, câu hỏi, ngôn ngữ) — bản mới đè bản cũ.
-     *
-     * Vì sao cần: cùng một câu được ghi từ HAI chỗ. Đường SSE ghi khi chảy
-     * xong, và khi SSE hỏng trước lúc nhả chữ thì client rơi về `/ai/ask` —
-     * đường đó cũng ghi. Đo thật trên production 08/09/2026: bài 777 có hai
-     * dòng giống hệt nhau, cùng câu hỏi, cùng độ dài câu trả lời, cách nhau
-     * vài giây. Trong một danh sách DÙNG CHUNG thì trùng lặp là nhiễu thuần
-     * tuý — người đọc phải tự đoán hai dòng giống nhau khác nhau chỗ nào.
-     *
-     * Đè chứ không bỏ qua: bấm "Hỏi lại mới" là người dùng nói câu cũ chưa
-     * đạt, nên thứ đọng lại phải là bản mới nhất. */
-    await prisma.$transaction([
-      prisma.lessonTutorAsk.deleteMany({ where: { lessonId, question: q, lang } }),
-      prisma.lessonTutorAsk.create({ data: { lessonId, userId, question: q, answer: a, lang } }),
-    ]);
-  } catch { /* xem chú thích trên */ }
-}
 
 // ── GET /api/v1/courses/lessons/:id/ai/asks ───────────────────────
 // "Câu hỏi thường gặp" của một bài: mọi người hỏi gì, AI trả lời ra sao.

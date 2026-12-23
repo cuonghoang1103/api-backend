@@ -595,10 +595,10 @@ export default {
         mcq({
           prompt: B(
             'Lesson 5.5 measures the fixed cost of one cache round trip and then gives three thresholds. Which set is right?' + code(
-              'nen  (zstd -3, o post-step):     1.727 ms  cho 667 MB node_modules\n' +
-              'giai nen (luc restore):        14.712 ms\n' +
-              'phan TINH TOAN:                 ~16,4 s\n' +
-              'phan TRUYEN (tarball 152 MB):   1,5 s @200MB/s … 6,1 s @50MB/s',
+              'nen  (zstd -3, o post-step):     1,727 ms  cho 667 MB node_modules\n' +
+              'giai nen (luc restore):        14,712 ms\n' +
+              'phan TINH TOAN:                 ~16.4 s\n' +
+              'phan TRUYEN (tarball 152 MB):   1.5 s @200MB/s … 6.1 s @50MB/s',
             ),
             'Bài 5.5 đo chi phí cố định của một vòng cache rồi đưa ra ba ngưỡng. Bộ ngưỡng nào ĐÚNG?' + code(
               'nen  (zstd -3, o post-step):     1.727 ms  cho 667 MB node_modules\n' +
@@ -669,10 +669,10 @@ export default {
             'Read the measured table, then read the sentence the lesson draws from it:' + code(
               'thuat toan    NEN (post-step)   dung luong   KHOI PHUC (restore)\n' +
               '---------------------------------------------------------------\n' +
-              'gzip -1            11.040 ms        192 MB          13.076 ms\n' +
-              'zstd -3             1.727 ms        152 MB          14.712 ms\n' +
+              'gzip -1            11,040 ms        192 MB          13,076 ms\n' +
+              'zstd -3             1,727 ms        152 MB          14,712 ms\n' +
               '\n' +
-              'cau ket luan cua bai: "6,4x nhanh hon, va NHO HON"',
+              'cau ket luan cua bai: "6.4x nhanh hon, va NHO HON"',
             ) + 'Which reading of the table is accurate?',
             'Đọc bảng đo, rồi đọc câu mà bài học rút ra từ nó:' + code(
               'thuat toan    NEN (post-step)   dung luong   KHOI PHUC (restore)\n' +
@@ -693,11 +693,11 @@ export default {
               'Bảng này không đỡ được phép so sánh nào, vì lượt nén và lượt khôi phục được bấm giờ trên hai đầu vào khác cỡ — 192 MB so với 152 MB — nên không cột nào so được ngang bằng',
             ),
             B(
-              'The sentence is right and the restore column confirms it: 14.712 ms for a smaller archive is a better throughput than 13.076 ms for a larger one, so zstd is faster there too',
+              'The sentence is right and the restore column confirms it: 14,712 ms for a smaller archive is a better throughput than 13,076 ms for a larger one, so zstd is faster there too',
               'Câu kết luận đúng và cột khôi phục xác nhận nó: 14.712 ms cho một kho nén nhỏ hơn là thông lượng tốt hơn 13.076 ms cho một kho lớn hơn, nên zstd cũng nhanh hơn ở đó',
             ),
             B(
-              'The sentence holds only for the COMPRESS column and the size column. On RESTORE, zstd is measurably SLOWER — 14.712 ms against 13.076 ms — so "faster and smaller" is true where it was measured and not true across the board',
+              'The sentence holds only for the COMPRESS column and the size column. On RESTORE, zstd is measurably SLOWER — 14,712 ms against 13,076 ms — so "faster and smaller" is true where it was measured and not true across the board',
               'Câu kết luận chỉ đúng ở cột NÉN và cột dung lượng. Ở lượt KHÔI PHỤC, zstd chậm hơn thấy rõ — 14.712 ms so với 13.076 ms — nên "nhanh hơn và nhỏ hơn" đúng ở chỗ nó được đo và không đúng trên toàn bảng',
             ),
           ],
@@ -955,7 +955,7 @@ export default {
           ),
           options: [
             B(
-              'Add every job: 1.107 seconds. If the run took less than that, some jobs were reported with overlapping timestamps and the API figures cannot be trusted',
+              'Add every job: 1,107 seconds. If the run took less than that, some jobs were reported with overlapping timestamps and the API figures cannot be trusted',
               'Cộng mọi job: 1.107 giây. Nếu lần chạy ngắn hơn thế thì một số job được báo với dấu thời gian chồng nhau và các con số của API không tin được',
             ),
             B(
@@ -1084,10 +1084,10 @@ export default {
           prompt: B(
             'Two workflows, each run ten times with nothing changed between runs:' + code(
               'ci-lint (giay):        135 155 140 160 144 144 100 144 141 145\n' +
-              '  TB 141 · trung vi 144 · do lech 15,2 · bien do max/min 1,60x\n' +
+              '  TB 141 · trung vi 144 · do lech 15.2 · bien do max/min 1.60x\n' +
               '\n' +
               'desktop-release (giay): 555 470 409 470 420 425 476 525 403 429\n' +
-              '  TB 458 · do lech 48,3 · bien do max/min 1,38x',
+              '  TB 458 · do lech 48.3 · bien do max/min 1.38x',
             ) + 'What follows for measuring an optimisation?',
             'Hai workflow, mỗi cái chạy mười lần mà giữa các lần không thay đổi gì:' + code(
               'ci-lint (giay):        135 155 140 160 144 144 100 144 141 145\n' +
@@ -1163,9 +1163,9 @@ export default {
         mcq({
           prompt: B(
             'This repository is public, so its runs bill zero. Modelled as if it were private, over its whole history:' + code(
-              'ci-lint          526 lan chay  x    5 phut-tinh-tien  =  2.630 phut\n' +
-              'desktop-release   85 lan chay  x  100 phut-tinh-tien  =  8.500 phut\n' +
-              '                                              TONG    = 11.130 phut',
+              'ci-lint          526 lan chay  x    5 phut-tinh-tien  =  2,630 phut\n' +
+              'desktop-release   85 lan chay  x  100 phut-tinh-tien  =  8,500 phut\n' +
+              '                                              TONG    = 11,130 phut',
             ) + 'Where do the 100 minutes per release run come from, and how should the total be read?',
             'Kho này là công khai nên các lần chạy tính tiền bằng không. Mô hình hoá như thể nó riêng tư, trên trọn lịch sử của nó:' + code(
               'ci-lint          526 lan chay  x    5 phut-tinh-tien  =  2.630 phut\n' +

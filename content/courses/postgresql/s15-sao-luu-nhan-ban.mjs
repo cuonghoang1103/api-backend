@@ -46,7 +46,7 @@ real 0.655s
 3.9M	dir</div>
 <p>Same data (the 49 MB <code>ctshop</code> database of the slides: 300,000 orders), and the custom format is roughly <strong>4× smaller</strong> because it compresses — while plain was the fastest to write, precisely because it does not compress. Size is the least of custom's advantages:</p>
 <div class="lz-stack">
-<div class="lz-layer"><span class="lz-lname"><code>plain</code> (mặc định)</span><span class="lz-lnote">A text file of <code>CREATE</code> and <code>COPY</code> statements. Readable, diffable, and restored with <code>psql</code>. All or nothing — you cannot restore one table without editing the file.</span></div>
+<div class="lz-layer"><span class="lz-lname"><code>plain</code> (default)</span><span class="lz-lnote">A text file of <code>CREATE</code> and <code>COPY</code> statements. Readable, diffable, and restored with <code>psql</code>. All or nothing — you cannot restore one table without editing the file.</span></div>
 <div class="lz-layer"><span class="lz-lname"><code>custom</code> (<code>-Fc</code>)</span><span class="lz-lnote">Compressed, and it carries a <strong>table of contents</strong>. <code>pg_restore</code> can list what is inside, restore a single table, restore data without indexes, or reorder. <strong>The default you should use.</strong></span></div>
 <div class="lz-layer"><span class="lz-lname"><code>directory</code> (<code>-Fd</code>)</span><span class="lz-lnote">One file per table in a directory. The only format that supports <code>-j</code> parallel dump, so it is what you want for a large database. Restores in parallel too.</span></div>
 </div>
@@ -148,7 +148,7 @@ pg_restore -d db --data-only custom.dump     <span class="tok-comment"># chỉ d
 <div class="ml-en">
 <span class="eyebrow">Chapter 15 · Lesson 15.2 · Phase 4 — In production</span>
 <h2>The log that everything else is built on</h2>
-<p class="lead">Before PostgreSQL changes a data page, it writes a record describing the change to the <strong>Write-Ahead Log</strong> and flushes that to disk. Only then may the page itself be modified, and the page can be written back lazily. That ordering — log first, data later — is what makes <code>COMMIT</code> mean something after a power cut, and it is also the raw material for replication and point-in-time recovery.</p>
+<p class="lead">PostgreSQL changes a data page in memory first, and with it writes a record describing the change to the <strong>Write-Ahead Log</strong>. That record must be flushed to disk before the changed page may be written to its data file, so the page itself can be written back lazily. That ordering — log first, data later — is what makes <code>COMMIT</code> mean something after a power cut, and it is also the raw material for replication and point-in-time recovery.</p>
 
 <h3>Look at it</h3>
 <pre><code class="language-sql"><span class="tok-keyword">SHOW</span> wal_level;
@@ -209,7 +209,7 @@ archive_command = <span class="tok-string">'test ! -f /mnt/wal/%f &amp;&amp; cp 
 <div class="ml-vi">
 <span class="eyebrow">Chương 15 · Bài 15.2 · Giai đoạn 4 — Trên production</span>
 <h2>Cuốn nhật ký mà mọi thứ khác dựng trên đó</h2>
-<p class="lead">Trước khi PostgreSQL đổi một trang dữ liệu, nó ghi một bản ghi mô tả thay đổi đó vào <strong>Write-Ahead Log</strong> rồi ĐẨY XUỐNG ĐĨA. Chỉ sau đó trang dữ liệu mới được phép sửa, và trang đó có thể được ghi lại một cách thong thả. Chính cái THỨ TỰ ấy — log trước, dữ liệu sau — làm cho <code>COMMIT</code> có ý nghĩa sau một cú mất điện, và nó cũng là nguyên liệu thô cho nhân bản và khôi phục theo thời điểm.</p>
+<p class="lead">PostgreSQL sửa trang dữ liệu trong bộ nhớ trước, và kèm theo đó ghi một bản ghi mô tả thay đổi vào <strong>Write-Ahead Log</strong>. Bản ghi này phải được ĐẨY XUỐNG ĐĨA rồi thì trang đã sửa mới được ghi xuống tệp dữ liệu, nên bản thân trang có thể ghi lại một cách thong thả. Chính cái THỨ TỰ ấy — log trước, dữ liệu sau — làm cho <code>COMMIT</code> có ý nghĩa sau một cú mất điện, và nó cũng là nguyên liệu thô cho nhân bản và khôi phục theo thời điểm.</p>
 
 <h3>Nhìn nó</h3>
 <pre><code class="language-sql"><span class="tok-keyword">SHOW</span> wal_level;
@@ -639,7 +639,7 @@ Time: 4.480 ms</div>
             question: 'What does "write-ahead" in Write-Ahead Log actually mean?|||"Write-ahead" trong Write-Ahead Log thực chất nghĩa là gì?',
             options: [
               'Data pages are flushed to disk before the change is recorded in `pg_wal`|||Trang dữ liệu được ghi xuống đĩa trước khi thay đổi được lưu vào `pg_wal`',
-              'Changes are written to `pg_wal` and flushed to disk before modifying data pages|||Thay đổi được ghi vào `pg_wal` và đẩy xuống đĩa trước khi trang dữ liệu bị sửa',
+              'Changes are flushed to `pg_wal` on disk before the modified data pages are written out|||Thay đổi được đẩy xuống `pg_wal` trên đĩa trước khi trang dữ liệu đã sửa được ghi xuống',
               'Changes are streamed to a replica before `COMMIT` writes them to local disk|||Thay đổi được gửi sang bản sao trước khi `COMMIT` ghi xuống đĩa máy chính',
               'Multiple `COMMIT` operations are batched in memory before flushing to disk|||Nhiều lệnh `COMMIT` được gom lô trong bộ nhớ rồi mới ghi đồng loạt xuống đĩa',
             ],

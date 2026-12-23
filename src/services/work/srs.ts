@@ -102,7 +102,7 @@ const t = (text: string): PmNode => ({ type: 'text', text });
 const heading = (level: number, text: string): PmNode => ({ type: 'heading', attrs: { level }, content: [t(text)] });
 /** Chữ nhiều dòng ⇒ nhiều đoạn trong MỘT ô (giữ "1. …" / "2A. …" mỗi dòng một đoạn như mẫu). */
 function cellParas(text: string | null | undefined, bold = false): PmNode[] {
-  const lines = String(text ?? '').replace(/\r\n?/g, '\n').split('\n').map((l) => l.replace(/\s+$/, '')).filter((l, i, a) => l || (i > 0 && a[i - 1]));
+  const lines = String(text ?? '').replace(/\r\n?/g, '\n').split('\n').map((l) => l.replace(/(?<!\s)\s+$/, '')).filter((l, i, a) => l || (i > 0 && a[i - 1]));
   if (!lines.length) return [{ type: 'paragraph' }];
   return lines.map((l) => (l ? { type: 'paragraph', content: [bold ? { type: 'text', text: l, marks: [{ type: 'bold' }] } : t(l)] } : { type: 'paragraph' }));
 }

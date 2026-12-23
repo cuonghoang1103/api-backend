@@ -1006,7 +1006,7 @@ multer.memoryStorage(): 40
 $ grep -rln "getSignedUploadUrl" src | grep -v test | grep -v "config/r2.ts" | wc -l | sed 's/^ */tệp gọi getSignedUploadUrl: /'
 tệp gọi getSignedUploadUrl: 7</div>The fix for the blob: bug is in <code>getMediaUrl</code> since 2026-07-02. The backend uses both patterns: multer with <code>memoryStorage()</code> and a per-route <code>fileSize</code> limit for small files, and <code>getSignedUploadUrl</code> (presigned PUT to R2) in seven places for direct uploads.</div>
 <h3>🔁 Run it yourself</h3>
-<pre><code class="language-bash">docker run -d -p 127.0.0.1:9000:9000 -e MINIO_ROOT_USER=lab -e MINIO_ROOT_PASSWORD=lab-secret-123 minio/minio server /data
+<pre><code class="language-bash">docker run -d -p 127.0.0.1:9000:9000 -e MINIO_ROOT_USER=lab -e MINIO_ROOT_PASSWORD=lab-secret-123 cgr.dev/chainguard/minio server /data
 npm i @aws-sdk/client-s3 @aws-sdk/s3-request-presigner
 head -c 41943040 /dev/urandom &gt; big.bin
 curl -s -F file=@big.bin localhost:3000/api/upload        <span class="tok-comment">  # watch the RSS</span>
@@ -1170,7 +1170,7 @@ multer.memoryStorage(): 40
 $ grep -rln "getSignedUploadUrl" src | grep -v test | grep -v "config/r2.ts" | wc -l | sed 's/^ */tệp gọi getSignedUploadUrl: /'
 tệp gọi getSignedUploadUrl: 7</div>Bản vá lỗi blob: nằm trong <code>getMediaUrl</code> từ 2026-07-02. Backend dùng cả hai mẫu: multer với <code>memoryStorage()</code> và giới hạn <code>fileSize</code> riêng từng route cho tệp nhỏ, và <code>getSignedUploadUrl</code> (PUT ký sẵn lên R2) ở bảy chỗ cho upload trực tiếp.</div>
 <h3>🔁 Tự chạy lại</h3>
-<pre><code class="language-bash">docker run -d -p 127.0.0.1:9000:9000 -e MINIO_ROOT_USER=lab -e MINIO_ROOT_PASSWORD=lab-secret-123 minio/minio server /data
+<pre><code class="language-bash">docker run -d -p 127.0.0.1:9000:9000 -e MINIO_ROOT_USER=lab -e MINIO_ROOT_PASSWORD=lab-secret-123 cgr.dev/chainguard/minio server /data
 npm i @aws-sdk/client-s3 @aws-sdk/s3-request-presigner
 head -c 41943040 /dev/urandom &gt; big.bin
 curl -s -F file=@big.bin localhost:3000/api/upload        <span class="tok-comment">  # xem RSS</span>

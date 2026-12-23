@@ -21,7 +21,7 @@ const taiLieu = doc('ttd202-0-0-tai-lieu', '📚 Course materials & references||
 <h3>📗 Reference books</h3>
 <ul>
 <li><a href="https://www.routledge.com/Tourism-Geography-A-Critical-Introduction-to-Space-Place-and-Environment/Hall-Page/p/book/9781138043631" target="_blank" rel="noopener"><em>Tourism Geography: A Critical Introduction to Space, Place and Environment</em> — C. Michael Hall &amp; Stephen J. Page</a></li>
-<li><em>Địa lý Du lịch Việt Nam</em> — Nguyễn Minh Tuệ (chủ biên) — giáo trình phân vùng du lịch chuẩn theo Quy hoạch tổng thể phát triển du lịch Việt Nam.</li>
+<li><em>Tourism Geography of Vietnam (Địa lý Du lịch Việt Nam)</em> — Nguyễn Minh Tuệ (editor) — the standard textbook on tourism zoning, following Vietnam's master plan for tourism development.</li>
 </ul>
 <h3>🌐 Official / free documentation</h3>
 <ul>
@@ -157,7 +157,7 @@ const c1 = doc('ttd202-1-1-tong-quan-tai-nguyen', '1.1 — Tourism resources & V
 <div class="callout"><span class="badge">Cùng dạng tài nguyên, sản phẩm khác nhau</span> Karst Vịnh Hạ Long về địa chất giống hang Phong Nha 300km về phía Nam, nhưng sản phẩm du lịch dựng trên đó hoàn toàn khác — du thuyền vs. thám hiểm hang — vì hạ tầng và khả năng tiếp cận khác nhau. Loại tài nguyên không bao giờ tự dự đoán được sản phẩm.</div>`,
   ]]);
 
-const c1q = quiz('ttd202-quiz-1', 'Quiz 1 — Tài nguyên & 7 vùng|||Quiz 1 — Resources & 7 regions', [
+const c1q = quiz('ttd202-quiz-1', 'Quiz 1 — Resources & 7 regions|||Quiz 1 — Tài nguyên & 7 vùng', [
   { id: 'q1', question: 'Một tài nguyên chỉ trở thành điểm đến du lịch thật khi có thêm điều gì?', options: ['Chỉ cần đẹp là đủ', 'Hạ tầng tiếp nhận khách (đường/sân bay, lưu trú, dịch vụ)', 'Chỉ cần nằm gần thủ đô', 'Chỉ cần được UNESCO công nhận'], correctIndex: 1, explanation: 'Tài nguyên đẹp nhưng không tiếp cận/tiếp nhận được khách thì chưa phải điểm đến.' },
   { id: 'q2', question: 'Việt Nam được chia thành bao nhiêu vùng du lịch theo quy hoạch?', options: ['5 vùng', '6 vùng', '7 vùng', '9 vùng'], correctIndex: 2, explanation: '7 vùng, chạy gần như từ Bắc vào Nam theo hình chữ S đất nước.' },
   { id: 'q3', question: 'Các vùng du lịch Việt Nam được vạch ra chủ yếu dựa trên tiêu chí nào?', options: ['Ranh giới hành chính tỉnh', 'Địa lý chung, trục giao thông chung, loại hình du lịch chủ đạo chung', 'Dân số đông nhất', 'Giá phòng lưu trú trung bình'], correctIndex: 1, explanation: 'Phân vùng theo địa lý + hạ tầng giao thông + sản phẩm du lịch chủ đạo, không theo tỉnh.' },
@@ -198,7 +198,7 @@ const c2 = doc('ttd202-2-1-mien-nui-phia-bac', '2.1 — Northern midlands & moun
 <div class="callout"><span class="badge">Khả năng tiếp cận quyết định mùa vụ</span> Tuyến miền núi phía Bắc phụ thuộc đường núi có rủi ro sạt lở thật vào mùa mưa (tháng 6-9) — hầu hết tour đẩy tuyến này sang khung tháng 9-4, biến "mùa" thành biến số thiết kế tuyến, không phải chi tiết phụ.</div>`,
   ]]);
 
-const c2q = quiz('ttd202-quiz-2', 'Quiz 2 — Miền núi phía Bắc|||Quiz 2 — Northern mountains', [
+const c2q = quiz('ttd202-quiz-2', 'Quiz 2 — Northern mountains|||Quiz 2 — Miền núi phía Bắc', [
   { id: 'q1', question: 'Đỉnh núi cao nhất Việt Nam, lên bằng cáp treo từ Sapa, tên là?', options: ['Bà Nà', 'Fansipan', 'Mã Pí Lèng', 'Lang Biang'], correctIndex: 1, explanation: 'Fansipan (Lào Cai) — nóc nhà Đông Dương, có cáp treo từ Sapa.' },
   { id: 'q2', question: 'Cao nguyên đá Đồng Văn (Hà Giang) được UNESCO công nhận là gì?', options: ['Di sản thiên nhiên thế giới', 'Công viên địa chất toàn cầu', 'Di sản văn hoá phi vật thể', 'Khu dự trữ sinh quyển'], correctIndex: 1, explanation: 'Đồng Văn là Công viên địa chất toàn cầu UNESCO.' },
   { id: 'q3', question: 'Vì sao tuyến du lịch miền núi phía Bắc thường tránh mùa mưa (tháng 6-9)?', options: ['Vì giá phòng tăng', 'Vì rủi ro sạt lở đường núi', 'Vì lễ hội chỉ có mùa khô', 'Vì sân bay đóng cửa'], correctIndex: 1, explanation: 'Đường núi có rủi ro sạt lở thật trong mùa mưa, ảnh hưởng trực tiếp tới an toàn tuyến.' },
@@ -237,7 +237,7 @@ Ninh Bình       ~ 95 km         Đi trong ngày
 <div class="callout"><span class="badge">Một vùng, ba độ dài chuyến</span> Hà Nội (nghỉ nhiều ngày), Hạ Long (du thuyền 1-2 ngày), Ninh Bình (đi trong ngày) — ví dụ kinh điển cho việc một vùng, quanh một trung tâm, phục vụ được khách với lượng thời gian hoàn toàn khác nhau.</div>`,
   ]]);
 
-const c3q = quiz('ttd202-quiz-3', 'Quiz 3 — ĐB sông Hồng & Đông Bắc|||Quiz 3 — Red River Delta & NE coast', [
+const c3q = quiz('ttd202-quiz-3', 'Quiz 3 — Red River Delta & NE coast|||Quiz 3 — ĐB sông Hồng & Đông Bắc', [
   { id: 'q1', question: 'Sân bay nào là cửa ngõ chính của vùng ĐB sông Hồng & Đông Bắc?', options: ['Tân Sơn Nhất', 'Nội Bài', 'Đà Nẵng', 'Cam Ranh'], correctIndex: 1, explanation: 'Sân bay quốc tế Nội Bài (Hà Nội) là cửa ngõ chính của vùng và cả miền Bắc.' },
   { id: 'q2', question: 'Ninh Bình thường được gọi là gì so với Vịnh Hạ Long?', options: ['Vịnh Hạ Long trên cạn', 'Sa Pa thu nhỏ', 'Cố đô thứ hai', 'Đảo ngọc phương Bắc'], correctIndex: 0, explanation: 'Tam Cốc-Tràng An có cảnh núi đá vôi và thuyền tương tự Hạ Long nhưng trên cạn.' },
   { id: 'q3', question: 'Vì sao Hà Long thường được thăm theo hình thức du thuyền 1-2 ngày còn Ninh Bình là đi trong ngày?', options: ['Vì Ninh Bình xa Hà Nội hơn', 'Vì Hạ Long không có đường bộ', 'Vì Ninh Bình gần Hà Nội hơn và không cần ngủ trên đảo', 'Vì Hạ Long không cho khách nước ngoài'], correctIndex: 2, explanation: 'Ninh Bình gần Hà Nội (~95km) và tham quan bằng thuyền nhỏ trong ngày; Hạ Long xa hơn và trải nghiệm chính là ngủ đêm trên vịnh.' },
@@ -272,7 +272,7 @@ const c4 = doc('ttd202-4-1-bac-trung-bo', '4.1 — North Central Coast: Phong Nh
 <div class="callout"><span class="badge">Tự nhiên + văn hoá, cùng một con đường</span> Bắc Trung Bộ là nơi việc quảng bá chủ ý ghép một di sản tự nhiên (hang động) với một di sản văn hoá (cố đô) trên cùng một hành lang — cách ghép này kéo dài thời gian lưu trú trung bình bằng cách cho khách hai lý do khác nhau để đi trên cùng con đường.</div>`,
   ]]);
 
-const c4q = quiz('ttd202-quiz-4', 'Quiz 4 — Bắc Trung Bộ|||Quiz 4 — North Central Coast', [
+const c4q = quiz('ttd202-quiz-4', 'Quiz 4 — North Central Coast|||Quiz 4 — Bắc Trung Bộ', [
   { id: 'q1', question: 'Hang động lớn nhất thế giới, nằm trong Phong Nha-Kẻ Bàng, tên là?', options: ['Hang Thiên Đường', 'Sơn Đoòng', 'Hang Sửng Sốt', 'Động Phong Nha'], correctIndex: 1, explanation: 'Sơn Đoòng (Quảng Bình) là hang động tự nhiên lớn nhất thế giới.' },
   { id: 'q2', question: 'Nhã nhạc cung đình Huế được UNESCO công nhận là loại di sản gì?', options: ['Di sản thiên nhiên', 'Di sản văn hoá phi vật thể', 'Công viên địa chất', 'Khu dự trữ sinh quyển'], correctIndex: 1, explanation: 'Nhã nhạc là di sản văn hoá phi vật thể đại diện của nhân loại (UNESCO).' },
   { id: 'q3', question: '"Con đường di sản miền Trung" chủ ý ghép loại tài nguyên nào với nhau?', options: ['Hai điểm biển liền kề', 'Tài nguyên tự nhiên (hang động) với tài nguyên văn hoá (cố đô)', 'Hai chợ nổi', 'Hai sân golf'], correctIndex: 1, explanation: 'Phong Nha (tự nhiên) nối với Huế (văn hoá) trên cùng hành lang, kéo dài lý do lưu trú.' },
@@ -311,7 +311,7 @@ Nha Trang     Vịnh/đảo + resort/MICE     3-5 ngày (trung tâm riêng)
 <div class="callout"><span class="badge">Cặp Đà Nẵng-Hội An</span> Một ví dụ gần như hoàn hảo cho mô hình trung tâm-vệ tinh: một sân bay quốc tế (Đà Nẵng) nuôi một vệ tinh văn hoá (Hội An) cách 30 phút, giúp một chuyến 3 ngày vừa có biển vừa có di sản.</div>`,
   ]]);
 
-const c5q = quiz('ttd202-quiz-5', 'Quiz 5 — Duyên hải Nam Trung Bộ|||Quiz 5 — South Central Coast', [
+const c5q = quiz('ttd202-quiz-5', 'Quiz 5 — South Central Coast|||Quiz 5 — Duyên hải Nam Trung Bộ', [
   { id: 'q1', question: 'Hội An cách Đà Nẵng khoảng bao xa, và vì sao đây là cặp trung tâm-vệ tinh điển hình?', options: ['200 km, phải bay riêng', '~30 phút, dùng chung sân bay quốc tế Đà Nẵng', '5 phút đi bộ', 'Không kết nối được với nhau'], correctIndex: 1, explanation: 'Hội An chỉ cách Đà Nẵng ~30 phút và dùng chung sân bay quốc tế, nên một chuyến ngắn có thể ghép cả hai.' },
   { id: 'q2', question: 'Sản phẩm du lịch chính của Nha Trang là gì?', options: ['Di sản cố đô', 'Vịnh biển, đảo, resort/MICE', 'Hang động mạo hiểm', 'Cao nguyên khí hậu mát'], correctIndex: 1, explanation: 'Nha Trang dựng trên vịnh biển kín gió: đảo, lặn biển, resort và MICE.' },
   { id: 'q3', question: 'Hội An được UNESCO công nhận vì lý do gì?', options: ['Bãi biển đẹp nhất', 'Thương cảng cổ được bảo tồn gần nguyên vẹn', 'Có sân bay lớn', 'Là thủ phủ cà phê'], correctIndex: 1, explanation: 'Hội An là di sản văn hoá thế giới nhờ phố cổ - thương cảng được bảo tồn tốt.' },
@@ -340,7 +340,7 @@ const c6 = doc('ttd202-6-1-tay-nguyen', '6.1 — Central Highlands: Da Lat & Buo
 <div class="callout"><span class="badge">Khí hậu chính là tài nguyên</span> Toàn bộ bản sắc du lịch Đà Lạt dựa trên MỘT tài nguyên không nơi nào gần đó có — thời tiết mát ở vĩ độ thấp. Chỉ một sự thật này giải thích vì sao du lịch cao nguyên tập trung đậm vào một số ít thị trấn thay vì lan đều.</div>`,
   ]]);
 
-const c6q = quiz('ttd202-quiz-6', 'Quiz 6 — Tây Nguyên|||Quiz 6 — Central Highlands', [
+const c6q = quiz('ttd202-quiz-6', 'Quiz 6 — Central Highlands|||Quiz 6 — Tây Nguyên', [
   { id: 'q1', question: 'Tài nguyên cốt lõi làm nên bản sắc du lịch Đà Lạt là gì?', options: ['Bãi biển', 'Khí hậu mát mẻ ở vĩ độ thấp', 'Hang động', 'Cảng biển'], correctIndex: 1, explanation: 'Đà Lạt là điểm nghỉ mát hiếm có vì khí hậu ôn đới dù ở vĩ độ thấp.' },
   { id: 'q2', question: 'Buôn Ma Thuột được biết đến là thủ phủ của ngành gì?', options: ['Chè', 'Cà phê', 'Cao su', 'Muối'], correctIndex: 1, explanation: 'Buôn Ma Thuột (Đắk Lắk) là thủ phủ cà phê Việt Nam.' },
   { id: 'q3', question: 'Không gian văn hoá cồng chiêng Tây Nguyên gắn với dân tộc nào và được công nhận là gì?', options: ['Ê Đê, M\'Nông — di sản văn hoá phi vật thể UNESCO', 'H\'Mông — di sản thiên nhiên', 'Kinh — di sản hỗn hợp', 'Chăm — công viên địa chất'], correctIndex: 0, explanation: 'Cồng chiêng của người Ê Đê, M\'Nông là di sản văn hoá phi vật thể UNESCO.' },
@@ -379,7 +379,7 @@ Côn Đảo         Bay ngắn, biệt lập         Biệt lập được bảo
 <div class="callout"><span class="badge">Khoảng cách làm thay đổi sản phẩm</span> Du lịch Vũng Tàu là hàm số của khoảng cách 2 giờ tới ~9 triệu dân TP.HCM; Côn Đảo là hàm số của sự biệt lập được bảo tồn. Cùng một vùng, hai logic đối lập.</div>`,
   ]]);
 
-const c7q = quiz('ttd202-quiz-7', 'Quiz 7 — Đông Nam Bộ|||Quiz 7 — Southeast', [
+const c7q = quiz('ttd202-quiz-7', 'Quiz 7 — Southeast|||Quiz 7 — Đông Nam Bộ', [
   { id: 'q1', question: 'Sân bay nào là cửa ngõ phía Nam của Việt Nam?', options: ['Nội Bài', 'Tân Sơn Nhất', 'Đà Nẵng', 'Phú Quốc'], correctIndex: 1, explanation: 'Sân bay Tân Sơn Nhất (TP.HCM) là cửa ngõ hàng không chính của miền Nam.' },
   { id: 'q2', question: 'Yếu tố chính tạo ra lượng khách lớn cho Vũng Tàu là gì?', options: ['Di sản UNESCO', 'Khoảng cách gần TP.HCM (~2 giờ đường bộ)', 'Khí hậu ôn đới', 'Cà phê đặc sản'], correctIndex: 1, explanation: 'Vũng Tàu hút khách cuối tuần chủ yếu nhờ gần TP.HCM, không phải vì tài nguyên đặc biệt.' },
   { id: 'q3', question: 'Côn Đảo kết hợp hai loại du lịch nào trên cùng một đảo?', options: ['Biển nghỉ dưỡng + MICE', 'Di tích lịch sử (dark tourism) + sinh thái biển bảo tồn', 'Cao nguyên + hang động', 'Phố cổ + chợ nổi'], correctIndex: 1, explanation: 'Côn Đảo có cả di tích nhà tù lịch sử và hệ sinh thái biển được bảo tồn tốt.' },
@@ -422,7 +422,7 @@ const c8 = doc('ttd202-8-1-dbscl-va-thiet-ke-tuyen', '8.1 — Mekong Delta & des
 <div class="callout"><span class="badge">Kỹ năng chốt của môn học</span> Mọi chương trước cho bạn tài nguyên của một vùng. Chương này là kỹ năng duy nhất biến 7 vùng riêng lẻ thành một tuyến bán được — công việc thật của người thiết kế tour.</div>`,
   ]]);
 
-const c8q = quiz('ttd202-quiz-8', 'Quiz 8 — ĐBSCL & thiết kế tuyến|||Quiz 8 — Mekong Delta & route design', [
+const c8q = quiz('ttd202-quiz-8', 'Quiz 8 — Mekong Delta & route design|||Quiz 8 — ĐBSCL & thiết kế tuyến', [
   { id: 'q1', question: 'Chợ nổi Cái Răng nằm ở tỉnh/thành nào?', options: ['Cần Thơ', 'Bến Tre', 'Mỹ Tho', 'Cà Mau'], correctIndex: 0, explanation: 'Chợ nổi Cái Răng là điểm đến du lịch sông nước nổi tiếng của Cần Thơ.' },
   { id: 'q2', question: 'Nguyên tắc nào KHÔNG thuộc ba nguyên tắc thiết kế tuyến liên vùng trong bài?', options: ['Chọn một trung tâm có sân bay/đường sắt', 'Sắp thứ tự điểm đến tránh đi ngược lại', 'Khớp thời gian chuyến đi với số vùng', 'Luôn đi máy bay giữa mọi điểm đến'], correctIndex: 3, explanation: 'Bài chỉ nêu 3 nguyên tắc: chọn hub, sắp thứ tự theo địa lý, khớp thời gian với số vùng — không có nguyên tắc "luôn đi máy bay".' },
   { id: 'q3', question: 'Vì sao nhồi cả 7 vùng du lịch vào một chuyến 10 ngày thường không hiệu quả?', options: ['Vì luật cấm', 'Vì tạo ra tuyến hời hợt, kiệt sức thay vì trải nghiệm sâu', 'Vì 7 vùng không có đường nối nhau', 'Vì chỉ có 3 vùng có sân bay'], correctIndex: 1, explanation: 'Thời gian chuyến đi phải khớp với số vùng có thể đi tốt — cố nhồi hết dẫn tới tuyến hời hợt.' },
@@ -446,15 +446,15 @@ export default {
     requirements: 'Không yêu cầu kiến thức trước. Nên có bản đồ Việt Nam (giấy hoặc Google Maps) để đối chiếu vị trí các vùng và điểm đến khi học.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình Địa lý Du lịch VN, sách Tourism Geography, tài liệu VNAT, công cụ thiết kế tuyến, lộ trình tự học.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Tài nguyên du lịch tự nhiên/nhân văn; 7 vùng du lịch Việt Nam.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan tài nguyên & 7 vùng|||Chapter 1 — Resources & the 7 regions', description: 'Phân loại tài nguyên; tiêu chí & bản đồ 7 vùng du lịch.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Trung du & miền núi phía Bắc|||Chapter 2 — Northern midlands & mountains', description: 'Sapa, Hà Giang, Điện Biên; vòng cung Tây Bắc.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — ĐB sông Hồng & duyên hải Đông Bắc|||Chapter 3 — Red River Delta & NE coast', description: 'Hà Nội, Hạ Long, Ninh Bình.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Bắc Trung Bộ|||Chapter 4 — North Central Coast', description: 'Phong Nha, Huế; con đường di sản miền Trung.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Duyên hải Nam Trung Bộ|||Chapter 5 — South Central Coast', description: 'Đà Nẵng, Hội An, Nha Trang.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Tây Nguyên|||Chapter 6 — Central Highlands', description: 'Đà Lạt, Buôn Ma Thuột; du lịch cao nguyên.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Đông Nam Bộ|||Chapter 7 — Southeast', description: 'TP.HCM, Vũng Tàu, Côn Đảo.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — ĐB sông Cửu Long & tuyến liên vùng|||Chapter 8 — Mekong Delta & route design', description: 'Cần Thơ, miệt vườn; nguyên tắc thiết kế tuyến liên vùng.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình Địa lý Du lịch VN, sách Tourism Geography, tài liệu VNAT, công cụ thiết kế tuyến, lộ trình tự học.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Tài nguyên du lịch tự nhiên/nhân văn; 7 vùng du lịch Việt Nam.', lessons: [intro] },
+    { title: 'Chapter 1 — Resources & the 7 regions|||Chương 1 — Tổng quan tài nguyên & 7 vùng', description: 'Phân loại tài nguyên; tiêu chí & bản đồ 7 vùng du lịch.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Northern midlands & mountains|||Chương 2 — Trung du & miền núi phía Bắc', description: 'Sapa, Hà Giang, Điện Biên; vòng cung Tây Bắc.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Red River Delta & NE coast|||Chương 3 — ĐB sông Hồng & duyên hải Đông Bắc', description: 'Hà Nội, Hạ Long, Ninh Bình.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — North Central Coast|||Chương 4 — Bắc Trung Bộ', description: 'Phong Nha, Huế; con đường di sản miền Trung.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — South Central Coast|||Chương 5 — Duyên hải Nam Trung Bộ', description: 'Đà Nẵng, Hội An, Nha Trang.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Central Highlands|||Chương 6 — Tây Nguyên', description: 'Đà Lạt, Buôn Ma Thuột; du lịch cao nguyên.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Southeast|||Chương 7 — Đông Nam Bộ', description: 'TP.HCM, Vũng Tàu, Côn Đảo.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Mekong Delta & route design|||Chương 8 — ĐB sông Cửu Long & tuyến liên vùng', description: 'Cần Thơ, miệt vườn; nguyên tắc thiết kế tuyến liên vùng.', lessons: [c8, c8q] },
   ],
 };

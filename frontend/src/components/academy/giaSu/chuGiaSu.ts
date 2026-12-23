@@ -64,6 +64,8 @@ const vi = {
   hoiTheoSlide: 'Hỏi theo slide',
   hoiTheoSlideTitle: 'Chọn một slide để gia sư giảng kỹ — không cần chụp màn hình',
   khongTieuDe: '(không có tiêu đề)',
+  hoiSlideNay: '💬 Hỏi slide này',
+  hoiSlideNayTitle: (so: number, ten?: string) => `Hỏi CuongMini về slide ${so}${ten ? ` — ${ten}` : ''}`,
 
   // Ô soạn
   goiYDoan: 'Hỏi về đoạn này…',
@@ -88,6 +90,8 @@ const vi = {
   daChep: 'Đã chép',
   chep: 'Chép',
   dangSoan: 'CuongMini đang soạn…',
+  dangChoCauTruoc: 'Đang chờ câu trước trả lời xong…',
+  huyCauHoi: 'Huỷ câu này',
   coSan: '⚡ Trả lời có sẵn',
   banTiengAnh: 'Bản tiếng Anh',
   hoiLaiMoi: 'Hỏi lại mới',
@@ -167,6 +171,8 @@ const en: ChuGiaSu = {
 
   hoiTheoSlide: 'Ask about a slide',
   hoiTheoSlideTitle: 'Pick a slide for the tutor to explain in depth — no screenshot needed',
+  hoiSlideNay: '💬 Ask about this slide',
+  hoiSlideNayTitle: (so: number, ten?: string) => `Ask CuongMini about slide ${so}${ten ? ` — ${ten}` : ''}`,
   khongTieuDe: '(untitled)',
 
   goiYDoan: 'Ask about this part…',
@@ -189,6 +195,8 @@ const en: ChuGiaSu = {
   daChep: 'Copied',
   chep: 'Copy',
   dangSoan: 'CuongMini is writing…',
+  dangChoCauTruoc: 'Waiting for your previous question to finish…',
+  huyCauHoi: 'Cancel this question',
   coSan: '⚡ Saved answer',
   banTiengAnh: 'English version',
   hoiLaiMoi: 'Ask again',

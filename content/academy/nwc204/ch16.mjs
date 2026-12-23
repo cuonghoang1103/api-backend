@@ -50,10 +50,10 @@ const L1 = {
       `<span class="eyebrow">NWC204 · Chapter 16 · Lesson 16.1 · FLM session 54 of 60 · CLO8, CLO9 · Cisco Module 17</span>
 <h2>Designing a network small enough that one person can hold it in their head</h2>
 <p class="lead">After this lesson you can choose the devices for a small site and defend each choice, say what a design must settle before any cable is plugged in, name the protocols such a network runs and which one cannot tolerate waiting, and explain why one router to the ISP is a decision and not an accident.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 14520 · buổi 54 — "16. Build a Small Network · 16.1 Devices in a Small Network · 16.2 Small Network Applications and Protocols · 16.3 Scale to Larger Networks"</p>
+<p class="nhan">Source: FLM · Syllabus 14520 · session 54 — "16. Build a Small Network · 16.1 Devices in a Small Network · 16.2 Small Network Applications and Protocols · 16.3 Scale to Larger Networks"</p>
 <p><strong>Opening question.</strong> A twelve-person office asks you to set up their network. Somebody has already bought an eight-port switch because it was cheap. In two years there will be twenty-five people, a printer, three IP phones and a camera at the door, and a single broadband line that goes down for about half a day twice a year. Which of those facts changes what you buy today, and which of them is a risk you are going to write down and accept?</p>
 <div class="callout"><strong>This is the last chapter of the course.</strong> It is also the only one with no new layer in it. Chapters 4 to 14 each took one layer apart; Chapter 15 asked who might attack it. This one asks the question all of them were preparation for: <em>given all that, what would you actually build?</em></div>
-<p class="note">★ đánh dấu phần cuongthai.com bổ sung ngoài Cisco Module 17. ⚠️ Mọi kết xuất lệnh trong chương này là <strong>dạng chuẩn</strong> của lệnh đó, không phải bản ghi đo trên một thiết bị đang chạy — và mọi địa chỉ công cộng xuất hiện đều là địa chỉ tài liệu RFC 5737, không phải máy chủ của ai.</p>`,
+<p class="note">★ marks what cuongthai.com adds beyond Cisco Module 17. ⚠️ Every command output in this chapter is the <strong>standard form</strong> of that command, not a recording from a running device; and every public address shown is an RFC 5737 documentation address, nobody's server.</p>`,
       `<span class="eyebrow">NWC204 · Chương 16 · Bài 16.1 · Buổi 54/60 của FLM · CLO8, CLO9 · Cisco Module 17</span>
 <h2>Thiết kế một mạng đủ nhỏ để một người ôm hết được trong đầu</h2>
 <p class="lead">Học xong bài này bạn chọn được thiết bị cho một cơ sở nhỏ và biện hộ được từng lựa chọn, nói được bản thiết kế phải chốt những gì trước khi cắm sợi cáp đầu tiên, gọi tên được các giao thức mà một mạng như vậy chạy và cái duy nhất không chịu được chờ, và giải thích được vì sao một router duy nhất ra ISP là một quyết định chứ không phải một tai nạn.</p>
@@ -281,7 +281,7 @@ const L1 = {
     ),
 
     bi(
-      `<h3>🔍 Cách tự kiểm — read your own small network before you design somebody else's</h3>
+      `<h3>🔍 Check it yourself — read your own small network before you design somebody else's</h3>
 <p>You do not need lab hardware for this. Any machine on any network will answer all of it.</p>
 <p><strong>1. Find the edge device of the network you are sitting on.</strong></p>
 <pre><code class="language-bash">ip route | head -1            # Linux / macOS
@@ -393,10 +393,10 @@ const L2 = {
       `<span class="eyebrow">NWC204 · Chapter 16 · Lesson 16.2 · FLM session 55 of 60 · CLO8, CLO9 · Cisco Module 17</span>
 <h2>Proving a network works, and finding out where it stopped</h2>
 <p class="lead">After this lesson you can verify connectivity one layer at a time, reach for the right host or IOS command without guessing, name the three troubleshooting methods and say what each one assumes, and work a fault from a symptom to a cause without re-testing anything you have already proven.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 14520 · buổi 55 — "16.4 Verify Connectivity · 16.5 Host and IOS Commands · 16.6 Troubleshooting Methodologies · 16.7 Troubleshooting Scenarios · 16.8 Integrate AI Tools for Explaining Concepts (Self Learning)"</p>
+<p class="nhan">Source: FLM · Syllabus 14520 · session 55 — "16.4 Verify Connectivity · 16.5 Host and IOS Commands · 16.6 Troubleshooting Methodologies · 16.7 Troubleshooting Scenarios · 16.8 Integrate AI Tools for Explaining Concepts (Self Learning)"</p>
 <p><strong>Opening question.</strong> A user says "the internet is down". You are three metres away and could start touching things immediately. Before you touch anything, you can ask that person exactly one question. Which question removes the most possibilities — and why is "is your cable plugged in" not it?</p>
 <div class="callout"><strong>This is the last teaching session of the course.</strong> Sessions 56 and 57 are the group project; 58, 59 and 60 are revision. Everything after this lesson is you applying what is already here.</div>
-<p class="note">★ đánh dấu phần cuongthai.com bổ sung ngoài Cisco Module 17. ⚠️ Mọi kết xuất lệnh dưới đây là <strong>dạng chuẩn</strong> của lệnh đó, không phải bản ghi đo trên một thiết bị đang chạy.</p>`,
+<p class="note">★ marks what cuongthai.com adds beyond Cisco Module 17. ⚠️ Every command output below is the <strong>standard form</strong> of that command, not a recording from a running device.</p>`,
       `<span class="eyebrow">NWC204 · Chương 16 · Bài 16.2 · Buổi 55/60 của FLM · CLO8, CLO9 · Cisco Module 17</span>
 <h2>Chứng minh một mạng chạy được, và tìm ra chỗ nó dừng lại</h2>
 <p class="lead">Học xong bài này bạn kiểm chứng được kết nối theo từng tầng một, với tay đúng lệnh trên máy trạm hoặc trên IOS mà không phải đoán, gọi tên được ba phương pháp gỡ lỗi và nói được mỗi cái giả định điều gì, và đi từ triệu chứng tới nguyên nhân mà không thử lại thứ mình đã chứng minh rồi.</p>
@@ -730,7 +730,7 @@ const L2 = {
     ),
 
     bi(
-      `<h3>🔍 Cách tự kiểm — walk the ladder on a machine you own, and time it</h3>
+      `<h3>🔍 Check it yourself — walk the ladder on a machine you own, and time it</h3>
 <p><strong>1. Walk all five rungs and record which is the first to fail.</strong></p>
 <pre><code class="language-bash">ping -c 2 127.0.0.1
 ping -c 2 $(ip route | awk '/default/ {print $3}')   # your gateway

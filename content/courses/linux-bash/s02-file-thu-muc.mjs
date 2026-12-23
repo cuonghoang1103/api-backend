@@ -39,17 +39,17 @@ export default {
 <p>Slide 3–8 thuộc Bài 2.1, 9–14 thuộc 2.2, 15–20 thuộc 2.3 và 21–27 thuộc 2.4. Tiếp theo là những sai lầm hay gặp của chương, bảng tra nhanh hai trang, bảng những gì khác đi trên macOS và WSL, và một buổi thực hành 40 phút. Mọi terminal trên slide là output THẬT, ghi ngày 28/09/2026 trong container Ubuntu 24.04 (bash 5.2, coreutils 9.4, findutils 4.9, GNU tar 1.35) và trên Mac M1 (zsh 5.9, bash 3.2, công cụ BSD) — con số trên máy bạn (số inode, thời gian) có thể khác, quy luật thì không.</p>
 </div>
 ${gallery('lx-02', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Năm lệnh làm 90% việc với file'], [4, 'cp -r: đích có sẵn hay chưa'], [5, 'mv chỉ sửa một mục thư mục'],
-  [6, 'rm không có thùng rác'], [7, 'Biến rỗng + rm -rf'], [8, 'Ba lưới an toàn'],
-  [9, 'Shell khai triển glob trước'], [10, 'Bốn ký tự đại diện và ngoặc nhọn'], [11, 'Glob khác regex'],
-  [12, 'Glob không khớp: bash và zsh'], [13, 'File ẩn và globskipdots'], [14, 'extglob và globstar'],
-  [15, 'Ba phần của lệnh find'], [16, 'Bảng phép thử của find'], [17, '-mtime cắt phần lẻ'],
-  [18, '-exec \\; vs + vs xargs — đo thật'], [19, 'Tên có dấu cách và byte NUL'], [20, '-o cần ngoặc, -delete đứng cuối'],
-  [21, 'Tên file là con trỏ tới inode'], [22, 'Hard link và symlink khi xoá đích'], [23, 'Deploy nguyên tử: ln -sfn + mv -T'],
-  [24, 'tar chỉ gói, nén là việc khác'], [25, 'Bảng cờ tar'], [26, 'Đo thật bốn bộ nén'], [27, 'Luôn -t trước -x'],
-  [28, 'Sai lầm hay gặp'], [29, 'Bảng tra nhanh (1/2)'], [30, 'Bảng tra nhanh (2/2)'],
-  [31, 'Ubuntu · macOS · WSL khác gì'], [32, 'Thực hành chương 2'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Five commands do 90% of file work, each with one important flag', 'Năm lệnh làm 90% việc với file']], [4, ['cp -r: the result depends on whether the target already exists', 'cp -r: đích có sẵn hay chưa']], [5, ['mv only edits a directory entry, and overwrites the target without asking', 'mv chỉ sửa một mục thư mục']],
+  [6, ['rm has no recycle bin: it only crosses out the name', 'rm không có thùng rác']], [7, ['An empty variable + rm -rf = the list of every folder on the machine', 'Biến rỗng + rm -rf']], [8, ['Three safety nets instead of “be more careful”', 'Ba lưới an toàn']],
+  [9, ['The shell expands globs FIRST; rm never sees the *', 'Shell khai triển glob trước']], [10, ['Four wildcards, and braces', 'Bốn ký tự đại diện và ngoặc nhọn']], [11, ['Glob ≠ regex: the same characters, two different languages', 'Glob khác regex']],
+  [12, ['A glob matches nothing: bash keeps the text, zsh reports an error', 'Glob không khớp: bash và zsh']], [13, ['Hidden files: bash 5.2 stops .* from matching . and ..', 'File ẩn và globskipdots']], [14, ['extglob and globstar', 'extglob và globstar']],
+  [15, ['Every find command has three parts: where to go · tests · actions', 'Ba phần của lệnh find']], [16, ['The tests you use most', 'Bảng phép thử của find']], [17, ['-mtime counts 24-hour periods and drops the remainder', '-mtime cắt phần lẻ']],
+  [18, ['-exec \\; vs + vs xargs -0 — measured on 5,000 files', '-exec \\; vs + vs xargs — đo thật']], [19, ['Names with spaces: only the NUL byte separates names safely', 'Tên có dấu cách và byte NUL']], [20, ['Written order = execution order: -o needs parentheses, -delete goes last', '-o cần ngoặc, -delete đứng cuối']],
+  [21, ['A filename is only a pointer: directory entry → inode → data', 'Tên file là con trỏ tới inode']], [22, ['Delete the original name: the hard link still reads, the symlink dangles', 'Hard link và symlink khi xoá đích']], [23, ['Atomic deploy: ln -sfn, then mv -T', 'Deploy nguyên tử: ln -sfn + mv -T']],
+  [24, ['tar only packs; compression is another program', 'tar chỉ gói, nén là việc khác']], [25, ['The tar flag table', 'Bảng cờ tar']], [26, ['Measured: gzip, bzip2, xz, zstd', 'Đo thật bốn bộ nén']], [27, ['Always -t before -x: tar bombs, a leading /, hidden files missed by *', 'Luôn -t trước -x']],
+  [28, ['Common mistakes', 'Sai lầm hay gặp']], [29, ['Quick reference: Chapter 2 (1/2)', 'Bảng tra nhanh (1/2)']], [30, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']],
+  [31, ['Same command, different machine: Ubuntu · macOS · WSL', 'Ubuntu · macOS · WSL khác gì']], [32, ['Chapter 2 practice', 'Thực hành chương 2']],
 ])}
 `,
     },
@@ -68,7 +68,7 @@ ${gallery('lx-02', [
 <p class="lead">These are the operations you will run thousands of times. Each has one or two flags that change everything, and one failure mode that costs people real data. This lesson is those flags and those failure modes.</p>
 
 <h3>Creating</h3>
-${slide('lx-02', 3, 'Năm lệnh làm 90% việc với file — mỗi lệnh một cờ quan trọng')}
+${slide('lx-02', 3, 'Five commands do 90% of file work, each with one important flag')}
 <pre><code class="language-bash">touch notes.txt                    <span class="tok-comment"># create an empty file, or update its mtime</span>
 mkdir logs                         <span class="tok-comment"># one directory</span>
 mkdir -p build/assets/images       <span class="tok-comment"># the whole path, creating parents as needed</span>
@@ -80,7 +80,7 @@ mkdir -p src/{api,web,shared}      <span class="tok-comment"># brace expansion �
 <div class="callout ok"><code>mkdir -p</code> has a second, quieter benefit: it does not fail if the directory already exists. That makes it safe to run repeatedly, which is exactly what you want in a script (Chapter 7) — plain <code>mkdir</code> would abort the whole script the second time it runs.</div>
 
 <h3>Copying — and the trailing slash</h3>
-${slide('lx-02', 4, 'cp -r: đích có sẵn hay chưa quyết định kết quả')}
+${slide('lx-02', 4, 'cp -r: the result depends on whether the target already exists')}
 <pre><code>cp file.txt backup.txt             <span class="tok-comment"># copy to a new name</span>
 cp file.txt /tmp/                  <span class="tok-comment"># copy into a directory, same name</span>
 cp -r src/ /tmp/backup/            <span class="tok-comment"># -r is REQUIRED for directories</span>
@@ -109,7 +109,7 @@ ls dst</code></pre>
 src</div>
 
 <h3>Moving and renaming — the same command</h3>
-${slide('lx-02', 5, 'mv chỉ sửa một mục thư mục — và đè đích không hỏi')}
+${slide('lx-02', 5, 'mv only edits a directory entry, and overwrites the target without asking')}
 <pre><code>mv old.txt new.txt                 <span class="tok-comment"># rename</span>
 mv file.txt /tmp/                  <span class="tok-comment"># move</span>
 mv *.log logs/                     <span class="tok-comment"># move several into a directory</span>
@@ -123,7 +123,7 @@ mv /home/an/bigfile.iso /mnt/usb/</code></pre>
 <div class="callout danger"><code>mv</code> overwrites the destination without asking. <code>mv notes.txt README.md</code> destroys the existing <code>README.md</code> silently and immediately — no prompt, no backup, no undo. This is the most common way people lose a file to a typo.</div>
 
 <h3>Deleting</h3>
-${slide('lx-02', 6, 'rm không có thùng rác: nó chỉ gạch cái tên')}
+${slide('lx-02', 6, 'rm has no recycle bin: it only crosses out the name')}
 <pre><code>rm file.txt                        <span class="tok-comment"># one file</span>
 rm -i *.log                        <span class="tok-comment"># ask about each</span>
 rm -r olddir/                      <span class="tok-comment"># a directory and its contents</span>
@@ -148,7 +148,7 @@ rm -rf / build/        <span class="tok-comment"># ← a space that ends the mac
 <div class="callout warn">Aliases are a personal seatbelt, not a control. They do not exist in scripts, in <code>cron</code>, over <code>ssh -c</code>, or on any other machine — and getting used to a prompt that will not always appear is its own risk. Treat them as a nudge, and keep habit 1 regardless.</div>
 
 <h3>A safer delete: move to a holding area</h3>
-${slide('lx-02', 8, 'Ba lưới an toàn thay cho “cẩn thận hơn”')}
+${slide('lx-02', 8, 'Three safety nets instead of “be more careful”')}
 <pre><code class="language-bash"><span class="tok-comment"># For anything you are not certain about, park it instead of deleting it.</span>
 mkdir -p ~/.trash
 mv suspicious-dir ~/.trash/
@@ -205,7 +205,7 @@ ls -d ~/.local/share/Trash</code></pre>
 ls: cannot access 'bao-cao.txt': No such file or directory
 ls: cannot access '/home/cuong/.local/share/Trash': No such file or directory</div>
 <p>The "Trash" your desktop shows is a folder, <code>~/.local/share/Trash</code>, defined by the FreeDesktop trash specification; file managers <em>move</em> things into it. <code>rm</code> has never heard of it — which is why it did not even exist here. Now the failure that turns this into a disaster: a variable that is empty.</p>
-${slide('lx-02', 7, 'Biến rỗng + rm -rf = danh sách mọi thư mục của máy')}
+${slide('lx-02', 7, 'An empty variable + rm -rf = the list of every folder on the machine')}
 <pre><code class="language-bash">THU_MUC=""                       <span class="tok-comment"># forgot to set it, or typed the name wrong</span>
 echo rm -rf "$THU_MUC"/*         <span class="tok-comment"># echo first: what would rm receive?</span></code></pre>
 <div class="out">rm -rf /bin /boot /dev /etc /home /lib /media /mnt /opt /proc /root /run /sbin /srv /sys /tmp /usr /var</div>
@@ -240,7 +240,7 @@ What file to restore [0..0]: 0</div>
 <p><code>rm -I</code> asked <em>once</em> for five files — a prompt short enough that you read it, unlike <code>-i</code>, which trains you to hammer <code>y</code>. <code>trash-put</code> moved the directory into the Trash and wrote a small <code>.trashinfo</code> file holding the original path and time; <code>trash-restore</code> reads that to put it back. <code>trash-empty 30</code> clears items older than 30 days.</p>
 
 <h3>On macOS and WSL: what is different</h3>
-${slide('lx-02', 31, 'Cùng lệnh, khác máy: Ubuntu · macOS · WSL')}
+${slide('lx-02', 31, 'Same command, different machine: Ubuntu · macOS · WSL')}
 <p>The Mac ships the BSD versions of these tools, and three of them behave differently from the VPS in ways that matter. Measured on macOS (Mac M1) in a scratch directory:</p>
 <pre><code class="language-bash">mkdir -p s1/sub d1 d2; touch s1/a s1/sub/b
 cp -R s1 d1; cp -R s1/ d2         <span class="tok-comment"># BSD cp: the slash DOES mean "contents"</span>
@@ -657,7 +657,7 @@ bash: D: parameter null or not set</div>
 <p class="lead">This is the single most misunderstood thing in the shell, and the misunderstanding is what makes <code>rm</code> dangerous. When you type <code>rm *.log</code>, the <code>rm</code> program never receives the string <code>*.log</code>. The shell replaces it with a list of real filenames <em>first</em>, and hands <code>rm</code> that list. Everything about globs follows from that one fact.</p>
 
 <h3>Watch it happen</h3>
-${slide('lx-02', 9, 'Shell khai triển glob TRƯỚC — rm không bao giờ thấy dấu *')}
+${slide('lx-02', 9, 'The shell expands globs FIRST; rm never sees the *')}
 <p>The easiest way to internalise this is to put <code>echo</code> in front. <code>echo</code> prints its arguments, so it shows you exactly what the shell built:</p>
 <pre><code>ls
 <span class="tok-comment"># app.log  db.log  notes.txt  report.pdf</span>
@@ -681,7 +681,7 @@ echo *.log</code></pre>
 </ul></div>
 
 <h3>The four wildcard characters</h3>
-${slide('lx-02', 10, 'Bốn ký tự đại diện và ngoặc nhọn')}
+${slide('lx-02', 10, 'Four wildcards, and braces')}
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>*</code></span><span class="v">Any run of characters, including none. Does <em>not</em> cross a <code>/</code>, and does not match a leading dot.</span></div>
   <div class="kv"><span class="k"><code>?</code></span><span class="v">Exactly one character. <code>file?.txt</code> matches <code>file1.txt</code> but not <code>file.txt</code> or <code>file12.txt</code>.</span></div>
@@ -727,7 +727,7 @@ mkdir -p site/{css,js,img}  <span class="tok-comment"># the practical use: creat
 <p>Because braces generate text rather than read the disk, they are the right tool for <em>creating</em> and globs are the right tool for <em>selecting</em>. And note the second line of that output — it is the next section's entire subject.</p>
 
 <h3>When a glob matches nothing</h3>
-${slide('lx-02', 12, 'Glob không khớp: bash giữ nguyên chữ, zsh báo lỗi')}
+${slide('lx-02', 12, 'A glob matches nothing: bash keeps the text, zsh reports an error')}
 <p>Bash's default is startling the first time you meet it: <strong>an unmatched glob is passed through literally</strong>. The command receives the raw <code>*.txt</code> as an argument.</p>
 <pre><code class="language-bash">cd /tmp/empty-dir
 ls *.txt</code></pre>
@@ -743,7 +743,7 @@ shopt -s failglob      <span class="tok-comment"># unmatched glob is an ERROR �
 <div class="callout ok">For scripts, <code>nullglob</code> is almost always what you want in a <code>for</code> loop, and <code>failglob</code> is what you want interactively, where an error is more useful than a surprise. Turn either off again with <code>shopt -u</code>. We come back to <code>shopt</code> properly in Chapter 7.</div>
 
 <h3>Dotfiles are invisible to globs</h3>
-${slide('lx-02', 13, 'File ẩn: bash 5.2 thôi cho .* khớp . và ..')}
+${slide('lx-02', 13, 'Hidden files: bash 5.2 stops .* from matching . and ..')}
 <p>A leading dot must be matched literally. This is deliberate, and it is why <code>rm *</code> in your home directory does not destroy <code>.ssh</code> and <code>.bashrc</code>:</p>
 <pre><code class="language-bash">ls -a
 <span class="tok-comment"># .  ..  .env  .gitignore  app.js  README.md</span>
@@ -764,7 +764,7 @@ bash -c 'shopt -u globskipdots; echo .*'     <span class="tok-comment"># switch 
 <div class="pitfall"><strong>Trap:</strong> <code>.*</code> matches <code>.</code> and <code>..</code> — the current and parent directories. <code>rm -rf .*</code> therefore tries to recurse into the <em>parent</em> directory, and people have wiped their entire home directory this way. Modern GNU <code>rm</code> refuses <code>.</code> and <code>..</code> specifically to stop this, but do not rely on that: use <code>.[!.]*</code>, or <code>shopt -s dotglob</code> plus a plain <code>*</code>. Bash 5.2+ (Ubuntu 24.04, Fedora 44) no longer matches them at all thanks to <code>globskipdots</code> — but the same script may one day run under bash 3.2 on a Mac or on an older server, so write it to be safe everywhere.</div>
 
 <h3>Globstar: <code>**</code> for recursive matching</h3>
-${slide('lx-02', 14, 'extglob và globstar')}
+${slide('lx-02', 14, 'extglob and globstar')}
 <p>A normal <code>*</code> stops at a <code>/</code>. With <code>globstar</code> enabled, <code>**</code> crosses directory boundaries:</p>
 <pre><code class="language-bash">shopt -s globstar
 
@@ -800,7 +800,7 @@ app.log db.log report.pdf</div>
 <div class="callout warn">Two things catch people. <strong>First</strong>, <code>shopt -s extglob</code> must run on an <em>earlier line</em> than the pattern: bash parses a whole line (or a whole function) before running any of it, so <code>shopt -s extglob; echo !(*.log)</code> on one line — or both inside the same function body — fails with <code>syntax error near unexpected token &#96;('</code>. <strong>Second</strong>, <code>!(*.log)</code> still skips dotfiles: "everything except the logs" does not include <code>.env</code> unless <code>dotglob</code> is also on. That is usually what you want for <code>rm !(*.env)</code>-style clean-ups — and exactly the thing to check with <code>echo</code> first.</div>
 
 <h3>Glob and regex: the same characters, two different languages</h3>
-${slide('lx-02', 11, 'Glob ≠ regex: cùng ký tự, hai ngôn ngữ khác nhau')}
+${slide('lx-02', 11, 'Glob ≠ regex: the same characters, two different languages')}
 <p>A regular expression (<em>regex</em>) is the pattern language of <code>grep</code>, <code>sed</code>, <code>find -regex</code> and nearly every programming language (Chapter 3 teaches it properly). It reuses the same symbols as globs with <em>different meanings</em>, which is why a pattern that works in one place silently misbehaves in the other:</p>
 <table>
 <thead><tr><th>You want</th><th>Glob (shell, <code>find -name</code>)</th><th>Regex (<code>grep</code>, <code>find -regex</code>)</th></tr></thead>
@@ -1225,7 +1225,7 @@ vòng lặp xong
 <p class="lead">Globs answer "which files here match this name". <code>find</code> answers "which files anywhere under this tree match these <em>conditions</em>, and what should I do with each one". It is the difference between a filter and a query language — and once you can read a <code>find</code> command, a large amount of professional shell scripting stops looking like magic.</p>
 
 <h3>The anatomy of every find command</h3>
-${slide('lx-02', 15, 'Mọi lệnh find có ba phần: nơi đi · phép thử · hành động')}
+${slide('lx-02', 15, 'Every find command has three parts: where to go · tests · actions')}
 <pre><code class="language-bash">find  <span class="tok-kw">./src</span>  <span class="tok-str">-type f -name "*.ts"</span>  <span class="tok-fn">-print</span>
       └── where     └── tests            └── action</code></pre>
 <div class="lz-stack">
@@ -1245,7 +1245,7 @@ ${slide('lx-02', 15, 'Mọi lệnh find có ba phần: nơi đi · phép thử �
 </div>
 
 <h3>The tests you will actually use</h3>
-${slide('lx-02', 16, 'Bảng phép thử hay dùng')}
+${slide('lx-02', 16, 'The tests you use most')}
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>-name "*.log"</code></span><span class="v">Basename glob. <strong>Always quote it</strong> — otherwise the shell expands it first (Lesson 2.2). <code>-iname</code> is the case-insensitive version.</span></div>
   <div class="kv"><span class="k"><code>-path "*/dist/*"</code></span><span class="v">Matches against the <em>whole</em> path, not just the basename. This is how you filter by directory.</span></div>
@@ -1258,7 +1258,7 @@ ${slide('lx-02', 16, 'Bảng phép thử hay dùng')}
 </div>
 
 <h3>+n, -n and n — the rule that catches everyone</h3>
-${slide('lx-02', 17, '-mtime đếm chu kỳ 24 giờ và cắt phần lẻ')}
+${slide('lx-02', 17, '-mtime counts 24-hour periods and drops the remainder')}
 <p>Every numeric test in <code>find</code> reads its argument three ways, and the plain number is the one that surprises people:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>-mtime +7</code></span><span class="v">MORE than 7 (older than a week)</span></div>
@@ -1268,7 +1268,7 @@ ${slide('lx-02', 17, '-mtime đếm chu kỳ 24 giờ và cắt phần lẻ')}
 <div class="callout warn"><code>-mtime</code> counts whole 24-hour periods and <strong>truncates</strong>. A file modified 6 hours ago has an age of 0 days, so <code>-mtime 1</code> does not match it and neither does <code>-mtime +0</code>. For anything inside a day, use <code>-mmin</code>. This rounding is the source of the classic "my cleanup cron deletes nothing / deletes everything" bug.</div>
 
 <h3>Combining tests</h3>
-${slide('lx-02', 20, 'Thứ tự viết = thứ tự chạy: -o cần ngoặc, -delete đứng cuối')}
+${slide('lx-02', 20, 'Written order = execution order: -o needs parentheses, -delete goes last')}
 <pre><code class="language-bash"><span class="tok-comment"># AND is implicit — these two are identical</span>
 find . -type f -name "*.log"
 find . -type f -a -name "*.log"
@@ -1285,7 +1285,7 @@ find . -type f \\! -name "*.md"</code></pre>
 <div class="callout">The backslashes exist because <code>(</code>, <code>)</code> and <code>!</code> are shell metacharacters. <code>\\( … \\)</code> and <code>'('</code> … <code>')'</code> are equally valid; pick one and stay consistent. Inside a script (no interactive history), plain <code>!</code> works, but escaping it always is one fewer thing to remember.</div>
 
 <h3>Actions: -exec, and the two terminators</h3>
-${slide('lx-02', 18, '-exec \\; vs + vs xargs -0 — đo thật trên 5.000 file')}
+${slide('lx-02', 18, '-exec \\; vs + vs xargs -0 — measured on 5,000 files')}
 <p><code>-exec</code> runs a command for each match, with <code>{}</code> standing in for the path. How you terminate it changes the performance by orders of magnitude:</p>
 <pre><code class="language-bash"><span class="tok-comment"># one process PER FILE — 5,000 files = 5,000 processes</span>
 find . -name "*.log" -exec gzip {} \\;
@@ -1317,7 +1317,7 @@ lenh: pdf/Bao cao cuoi ky.pdf pdf/ok.pdf</div>
 <p>With <code>+</code>, one <code>sh</code> received all 5,000 paths at once; with <code>\\;</code>, <code>echo</code> ran once per file. Starting a process costs far more than hashing a tiny file, so the per-file version spends almost all of its three seconds just launching programs. Note also that the file name with spaces arrived as <em>one</em> argument either way: <code>-exec</code> passes names directly, it never splits them.</p>
 
 <h3>-print0 and xargs -0: filenames with spaces</h3>
-${slide('lx-02', 19, 'Tên có dấu cách: chỉ byte NUL tách tên an toàn')}
+${slide('lx-02', 19, 'Names with spaces: only the NUL byte separates names safely')}
 <p>The default separator between <code>find</code> results is a newline — and a newline is a legal character in a filename. So is a space. Piping <code>find</code> into anything word-based is broken for exactly the filenames most likely to be user-supplied:</p>
 <pre><code class="language-bash"><span class="tok-comment"># BROKEN: "My Report.pdf" arrives as two arguments</span>
 find . -name "*.pdf" | xargs rm
@@ -1821,7 +1821,7 @@ logs/app-5.log</div>
 <p class="lead">Two topics that look unrelated but share a root: both are about the difference between a <em>name</em> and the <em>thing</em> it names. Once you see that a filename is just a pointer, hard links stop being mysterious, <code>rm</code> stops being scary in the way you thought, and the reason a deploy can swap a whole application in one atomic step becomes obvious.</p>
 
 <h3>A filename is not a file</h3>
-${slide('lx-02', 21, 'Tên file chỉ là con trỏ: mục thư mục → inode → dữ liệu')}
+${slide('lx-02', 21, 'A filename is only a pointer: directory entry → inode → data')}
 <p>Lesson 1.4 introduced inodes. Here is the part that matters now: the directory entry and the file are two different objects.</p>
 
 <div class="lz-map">
@@ -1851,7 +1851,7 @@ ls -li</code></pre>
 <p>Read the columns: <code>report.txt</code> and <code>backup.txt</code> share inode <strong>4021</strong> and both show a link count of <strong>2</strong>. <code>shortcut.txt</code> has its own inode, a size of 10 bytes (the length of the string <code>report.txt</code>), and type <code>l</code>.</p>
 
 <h3>The consequences, one by one</h3>
-${slide('lx-02', 22, 'Xoá tên gốc: hard link vẫn đọc được, symlink thành link treo')}
+${slide('lx-02', 22, 'Delete the original name: the hard link still reads, the symlink dangles')}
 <pre><code class="language-bash">rm report.txt
 cat backup.txt        <span class="tok-comment"># still works — link count went 2 → 1</span>
 cat shortcut.txt      <span class="tok-comment"># BROKEN — its target name no longer exists</span></code></pre>
@@ -1914,7 +1914,7 @@ readlink -f /usr/bin/python3</code></pre>
 <p>Most commands follow symlinks by default. The exceptions matter: <code>rm shortcut.txt</code> removes the <em>link</em>, never the target — but <code>rm shortcut/</code>, with the trailing slash, follows into the directory. <code>cp</code> copies the target unless you pass <code>-P</code> (or <code>-a</code>, which implies it) to copy the link itself.</p>
 
 <h3>Where you meet symlinks in real work</h3>
-${slide('lx-02', 23, 'Deploy nguyên tử: ln -sfn rồi mv -T')}
+${slide('lx-02', 23, 'Atomic deploy: ln -sfn, then mv -T')}
 <pre><code><span class="tok-comment"># Atomic deploy: build the new release beside the old one, then swap one pointer</span>
 /srv/app/releases/2026-08-22-a1b2c3/
 /srv/app/releases/2026-08-21-9f8e7d/
@@ -1953,7 +1953,7 @@ lrwxrwxrwx 1 cuong cuong 5 Sep 28 08:47 cur-new -&gt; rel/b</div>
 <p>Without <code>-n</code>, <code>ln</code> followed <code>cur</code> into <code>rel/a</code> and created a new (broken) link <em>inside</em> it, leaving <code>cur</code> unchanged. Without <code>-T</code>, <code>mv</code> did the same: it moved <code>cur-new</code> into the directory instead of replacing <code>cur</code>. Both commands "succeeded" with exit 0 — the deploy script prints green and the site still serves yesterday's release.</p>
 
 <h3>tar: two ideas, not one</h3>
-${slide('lx-02', 24, 'tar chỉ gói; nén là một chương trình khác')}
+${slide('lx-02', 24, 'tar only packs; compression is another program')}
 <p><code>tar</code> is short for <em>tape archive</em>, and its job is narrower than people assume: it concatenates many files into one stream, preserving names, permissions, ownership and timestamps. It does <strong>not</strong> compress. Compression is a separate program that <code>tar</code> pipes through for you:</p>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1 · Archive</span><span class="lz-t">many files → one .tar stream</span><span class="lz-d">tar's actual job. Metadata preserved: mode, owner, mtime, symlinks, directory structure.</span></div>
@@ -1961,7 +1961,7 @@ ${slide('lx-02', 24, 'tar chỉ gói; nén là một chương trình khác')}
 </div>
 
 <h3>The flags, and how to stop re-reading the man page</h3>
-${slide('lx-02', 25, 'Bảng cờ tar')}
+${slide('lx-02', 25, 'The tar flag table')}
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>-c</code> <code>-x</code> <code>-t</code></span><span class="v">Create · eXtract · lisT. Exactly one of these, always.</span></div>
   <div class="kv"><span class="k"><code>-f FILE</code></span><span class="v">The archive file. Must be immediately followed by the filename. Omit it and tar talks to stdin/stdout instead — which is a feature, see below.</span></div>
@@ -1998,7 +1998,7 @@ docker export my-container | tar -t | head -20</code></pre>
 <p>The first line is worth internalising: no intermediate file means no disk space needed for the archive, and compression happens before the network rather than after.</p>
 
 <h3>Which compressor, measured</h3>
-${slide('lx-02', 26, 'Đo thật: gzip, bzip2, xz, zstd')}
+${slide('lx-02', 26, 'Measured: gzip, bzip2, xz, zstd')}
 <p>Same input every time — a 512 MB <code>node_modules</code> directory, on 8 cores:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>gzip</code> (-z)</span><span class="v">142 MB · 21 s to compress · 3.1 s to decompress. Universally available. The safe default when someone else must open it.</span></div>
@@ -2050,7 +2050,7 @@ project/src/
 project/src/index.ts
 project/package.json
 {}</div>
-${slide('lx-02', 27, 'Luôn -t trước -x: bom tar, dấu / ở đầu, file ẩn bị * bỏ sót')}
+${slide('lx-02', 27, 'Always -t before -x: tar bombs, a leading /, hidden files missed by *')}
 <p>Now the three things <code>-t</code> is for. Each was run for real:</p>
 <pre><code class="language-bash">tar -tzf bomb.tar.gz                 <span class="tok-comment"># an archive made without a top directory</span>
 tar -czf abs.tar.gz /etc/hostname    <span class="tok-comment"># an absolute path</span>
@@ -2594,8 +2594,8 @@ releases/2026-09-27</div>
 <li>I can explain hard link versus symlink with the word "inode", and swap a <code>current</code> link atomically.</li>
 <li>I can create, list and extract <code>.tar.zst</code>/<code>.tar.gz</code> archives, and make sure dotfiles are inside.</li>
 </ul>
-${slide('lx-02', 29, 'Bảng tra nhanh Chương 2 (1/2)')}
-${slide('lx-02', 30, 'Bảng tra nhanh Chương 2 (2/2)')}
+${slide('lx-02', 29, 'Quick reference: Chapter 2 (1/2)')}
+${slide('lx-02', 30, 'Quick reference: Chapter 2 (2/2)')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Kiểm tra</span>

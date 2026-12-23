@@ -30,6 +30,8 @@
  *  - POST /admin/ai/exercises/commit    — persist reviewed exercises
  *  - POST /bulk-import                  — import an array of exercises
  */
+import { docCauHoi, docLichSu } from '../utils/cauHoiAi.js';
+import { luuLuotHoiCodeLab, mucLuuFaq } from '../services/courseTutor.luu.js';
 import { Router, type Request, type Response } from 'express';
 import multer from 'multer';
 import { authenticate, optionalAuth, requireRole } from '../middleware/auth.js';
@@ -325,8 +327,8 @@ router.post('/exercises/:id(\\d+)/ai/ask', authenticate, async (req, res: Respon
   try {
     const out = await explainService.askFollowUp(Number(req.params.id), {
       userId: req.user!.userId,
-      question: String(req.body?.question || ''),
-      history: Array.isArray(req.body?.history) ? req.body.history : [],
+      question: docCauHoi(req.body?.question),
+      history: docLichSu(req.body?.history),
     });
     res.json({ success: true, data: out });
     /* Lưu SAU khi đã trả lời: ghi DB không được nằm giữa người dùng và câu
@@ -334,25 +336,11 @@ router.post('/exercises/:id(\\d+)/ai/ask', authenticate, async (req, res: Respon
        app desktop dùng chung component nhưng đi hai đường mạng khác nhau. */
     await luuLuotHoiCodeLab(
       Number(req.params.id), req.user!.userId,
-      String(req.body?.question || ''), out.answer,
+      docCauHoi(req.body?.question),
+      { answer: out.answer, mucLuu: mucLuuFaq({ history: docLichSu(req.body?.history) }) },
     );
   } catch (e) { next(e); }
 });
-
-/**
- * Lưu một lượt hỏi gia sư Code Lab. KHÔNG cắt chữ (cột `TEXT`).
- * Ghi hỏng thì nuốt lỗi — người dùng đã có câu trả lời trên màn hình rồi.
- */
-async function luuLuotHoiCodeLab(
-  exerciseId: number, userId: number, question: string, answer: string,
-): Promise<void> {
-  const q = question.trim();
-  const a = (answer ?? '').trim();
-  if (!q || !a) return;
-  try {
-    await prisma.codeExerciseTutorAsk.create({ data: { exerciseId, userId, question: q, answer: a } });
-  } catch { /* xem chú thích trên */ }
-}
 
 // ─── GET /api/v1/code-lab/exercises/:id/ai/asks ───────────────────
 // "Câu hỏi thường gặp" của một bài: mọi người hỏi gì, AI trả lời ra sao.
@@ -435,7 +423,7 @@ router.post('/exercises/:id(\\d+)/coach/grade', authenticate, async (req, res: R
   try {
     const out = await coachService.gradeViva(Number(req.params.id), {
       userId: req.user!.userId,
-      question: String(req.body?.question || ''),
+      question: docCauHoi(req.body?.question),
       answer: String(req.body?.answer || ''),
       mode: req.body?.mode === 'change' ? 'change' : 'explain',
     });
@@ -593,7 +581,7 @@ router.get('/lab-rooms/:id(\\d+)/items/:itemId(\\d+)/chat', authenticate, async 
 
 router.post('/lab-rooms/:id(\\d+)/items/:itemId(\\d+)/chat', authenticate, async (req, res: Response<ApiResponse>, next) => {
   try {
-    const out = await phongLab.chat(req.user!.userId, Number(req.params.id), Number(req.params.itemId), String(req.body?.question || ''));
+    const out = await phongLab.chat(req.user!.userId, Number(req.params.id), Number(req.params.itemId), docCauHoi(req.body?.question));
     res.json({ success: true, data: out });
   } catch (e) { next(e); }
 });
@@ -745,9 +733,9 @@ router.post('/modules/:id(\\d+)/lesson/ask', authenticate, async (req, res: Resp
   try {
     res.json({ success: true, data: await hoiBaiGiang(parseInt(req.params.id), {
       userId: req.user!.userId,
-      question: String(req.body?.question || ''),
+      question: docCauHoi(req.body?.question),
       muc: req.body?.muc ? String(req.body.muc) : undefined,
-      history: Array.isArray(req.body?.history) ? req.body.history : undefined,
+      history: docLichSu(req.body?.history),
     }) });
   } catch (e) { next(e); }
 });

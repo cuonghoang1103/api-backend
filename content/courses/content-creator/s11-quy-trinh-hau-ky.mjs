@@ -42,21 +42,21 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa chương'],
-  [2, 'Bản đồ chương'],
-  [3, 'Cấu trúc thư mục dự án'],
-  [4, 'Sao chép có kiểm toàn vẹn'],
-  [5, 'Quy trình đổ thẻ — bốn bước'],
-  [6, 'Sao lưu 3-2-1'],
-  [7, 'Giữ gì, xoá gì sau khi đăng'],
-  [8, 'Bảng so sánh 5 phần mềm dựng'],
-  [9, 'Khuyến nghị theo đồ nghề của bạn'],
-  [10, 'Vì sao Long-GOP nặng khi dựng'],
-  [11, 'Proxy khác Optimized Media'],
-  [12, 'Dung lượng & tốc độ giải mã — đo thật'],
-  [13, 'DaVinci Resolve free trên Linux'],
-  [14, 'Bảng tra nhanh cả chương'],
-  [15, 'Thực hành'],
+  [1, ['Chapter cover', 'Bìa chương']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['The project folder structure', 'Cấu trúc thư mục dự án']],
+  [4, ['Copying with an integrity check', 'Sao chép có kiểm toàn vẹn']],
+  [5, ['Offloading the card in four steps', 'Quy trình đổ thẻ — bốn bước']],
+  [6, ['3-2-1 backup', 'Sao lưu 3-2-1']],
+  [7, ['What to keep and what to delete after posting', 'Giữ gì, xoá gì sau khi đăng']],
+  [8, ['Comparing 5 editing programs', 'Bảng so sánh 5 phần mềm dựng']],
+  [9, ['A recommendation for your gear', 'Khuyến nghị theo đồ nghề của bạn']],
+  [10, ['Why Long-GOP is heavy to edit', 'Vì sao Long-GOP nặng khi dựng']],
+  [11, ['Proxies are not Optimized Media', 'Proxy khác Optimized Media']],
+  [12, ['File size & decoding speed, measured', 'Dung lượng & tốc độ giải mã — đo thật']],
+  [13, ['Free DaVinci Resolve on Linux', 'DaVinci Resolve free trên Linux']],
+  [14, ['Quick reference for the whole chapter', 'Bảng tra nhanh cả chương']],
+  [15, ['Practice', 'Thực hành']],
 ];
 
 export default {
@@ -96,7 +96,7 @@ ${gallery('cr-11', SLIDES)}
 
 <h3>One folder per shoot, named so the filesystem sorts it for you</h3>
 <p>The structure this course uses is <code>YYYY-MM-DD_slug</code> — a date first (so Finder/Explorer's default alphabetical sort is also a chronological sort, with zero extra clicks), then a short slug describing the shoot. Under it, five fixed subfolders: <code>01_footage</code> (camera-original files, never edited in place), <code>02_audio</code> (any separately-recorded sound, e.g. a DJI Mic), <code>03_project</code> (your editing-software project file), <code>04_export</code> (finished renders), <code>05_thumbnail</code> (the cover image). <code>01_footage</code> itself splits by camera — <code>A-cam</code> for your primary angle, <code>B-cam</code> for your second — which matters the moment you shoot Pocket 3 and iPhone at once for a multicam edit (Chapter 13.3).</p>
-${slide('cr-11', 3, 'Cấu trúc thư mục dự án')}
+${slide('cr-11', 3, 'The project folder structure')}
 <p>Why this exact shape and not something simpler? Because every part of it answers a real question you will ask yourself weeks later: "which shoot was this from" (the date), "what was this about" (the slug), "is this the camera original or something I already touched" (01_footage stays untouched, forever — anything you derive from it, like a proxy, lives in a different, disposable place you will meet in Lesson 11.4).</p>
 
 <h3>A script that builds the tree in one command</h3>
@@ -127,7 +127,7 @@ find 2026-09-22_vlog-thu-vien-fptu | sort</code></pre>
 <p>That is <code>set -euo pipefail</code> plus a parameter default doing real work: a script that fails loudly on bad input beats one that silently creates a folder called an empty string.</p>
 
 <h3>Copying with integrity checking — the step almost everyone skips</h3>
-${slide('cr-11', 4, 'Sao chép có kiểm toàn vẹn')}
+${slide('cr-11', 4, 'Copying with an integrity check')}
 <p>A progress bar reaching the end tells you the copy <em>finished</em>. It does not tell you the copy is <em>correct</em> — a flaky USB cable, a failing card reader, or a drive with a bad sector can all flip a bit silently, with the file's size and modified-time left completely unchanged. So instead of trusting the finish, you check content:</p>
 <pre><code class="language-bash">rsync -av --checksum "$PROJ/" "$BACKUP/"
 ( cd "$PROJ" && find . -type f | sort | xargs shasum -a 256 ) > checksum-goc.txt
@@ -286,7 +286,7 @@ total size is 3080867  speedup is 3865.57</div>
 <p class="lead">A verified copy from Lesson 11.1 protects you from one failure: a bad transfer. It does nothing for a stolen laptop, a dropped SSD, a dead drive, or a burglary. The 3-2-1 rule exists because storage fails in a small number of distinct ways, and each part of the rule blocks exactly one of them. Mapped onto the gear you already own, it costs you almost nothing extra to follow.</p>
 
 <h3>Three numbers, three different failures</h3>
-${slide('cr-11', 6, 'Sao lưu 3-2-1')}
+${slide('cr-11', 6, '3-2-1 backup')}
 <p><strong>3 copies</strong> means the original is never the only copy — one working copy plus at least two backups. <strong>2 different media types</strong> means not two SSDs from the same batch, because a manufacturing defect or a firmware bug can take out an entire model line at once; pairing an SSD with a spinning HDD (or a different brand/generation entirely) means a single flaw cannot kill both. <strong>1 copy offsite</strong> — physically somewhere else — is the one people skip, and the one that actually matters most: a fire, flood, or theft at your desk takes out every drive sitting next to each other, no matter how many of them there are.</p>
 <p>Mapped onto your own kit: <strong>copy 1</strong> is your working SSD (fast, plugged into the Mac while you edit). <strong>Copy 2</strong> is a second drive of a different type — an HDD is the classic choice specifically because it is cheap per terabyte and a different failure profile than flash storage. <strong>Copy 3</strong> is the one that has to leave your desk: your home Linux machine, if it is not sitting on the exact same desk as the other two, or genuinely offsite cloud storage.</p>
 
@@ -297,7 +297,7 @@ ${slide('cr-11', 6, 'Sao lưu 3-2-1')}
 <p>Drop the <code>n</code> only once you have read the dry-run output and confirmed it lists exactly the files you expect — and only when you are actually on your home network with that machine actually reachable, not by habit.</p>
 
 <h3>Keep or delete — a decision you make once per project, not per file</h3>
-${slide('cr-11', 7, 'Giữ gì, xoá gì sau khi đăng')}
+${slide('cr-11', 7, 'What to keep and what to delete after posting')}
 <p>Storage fills up, and "keep everything forever" is not a real plan on any of your drives. Once a video is published: keep the edit project file, the selected clips actually used in the final cut, the final export, any purchased music/SFX, and your own color LUTs/presets — these are small and hard to recreate. Reconsider deleting failed/duplicate/shaky takes, spent proxy files, and eventually the camera originals themselves — but only once you are certain at least one other verified copy exists; "I think it's backed up" is not certainty, a diffed <code>shasum</code> output like Lesson 11.1's is.</p>
 
 <p class="note-ct"><strong>Connects to next:</strong> Lesson 11.3 assumes you now have safely-stored footage and asks the next real question — which software actually opens it and turns it into a finished video.</p>
@@ -389,7 +389,7 @@ ${slide('cr-11', 7, 'Giữ gì, xoá gì sau khi đăng')}
 <p class="lead">"Which editing software should I use" has a different answer for a student with your exact kit than for a generic YouTube tutorial. This lesson is a decision, not a tutorial — pricing and platforms checked directly against official pages this month, then one clear recommendation. Chapter 12 teaches CapCut end to end; Chapter 13 teaches DaVinci Resolve end to end, including your iPad and your Linux machine. This lesson only tells you which one to open first.</p>
 
 <h3>Five tools, checked against their own pricing pages (09/2026)</h3>
-${slide('cr-11', 8, 'Bảng so sánh 5 phần mềm dựng')}
+${slide('cr-11', 8, 'Comparing 5 editing programs')}
 <p><strong>CapCut</strong> is free to edit and export in; CapCut Pro adds features like one-click filler-word removal and unlimited watermark-free exports, but CapCut's own help page is explicit that pricing "can vary depending on your region, device, and available promotions" — it does not publish one fixed number, and neither does this lesson. Check the price inside the app before assuming a figure you saw somewhere else is still current.</p>
 <p><strong>DaVinci Resolve</strong> Free is, checked directly on Blackmagic's own product page, genuinely free — up to Ultra HD, up to 60fps, 8-bit, no watermark on ordinary exports (Chapter 13.1 covers exactly where its ceiling is). Studio is a one-time <strong>295 USD</strong> license, no subscription.</p>
 <p><strong>Final Cut Pro</strong> for Mac is a one-time <strong>299.99 USD</strong> purchase on the Mac App Store — Apple's own page also now offers it bundled into a subscription called <strong>Apple Creator Studio</strong> (12.99 USD/month or 129 USD/year) alongside Logic Pro and Motion. Final Cut Pro for iPad, checked on Apple's own iPad page, is <strong>no longer sold as a separate app purchase</strong> — it is Apple Creator Studio only now (with a cheaper 2.99 USD/month student rate). If you see an older one-time iPad price mentioned anywhere, that page is out of date — re-check apple.com directly before trusting it.</p>
@@ -398,7 +398,7 @@ ${slide('cr-11', 8, 'Bảng so sánh 5 phần mềm dựng')}
 <div class="callout warn"><p><strong>Every price above has a "checked 09/2026" stamp on purpose.</strong> Software pricing moves — bundles get introduced (Apple Creator Studio did not exist a year before this was written), subscriptions replace one-time purchases, and regional pricing means the number you see may not match someone else's screenshot. Re-verify on the vendor's own page before you commit money, not from a course written months ago.</p></div>
 
 <h3>The recommendation for your exact kit</h3>
-${slide('cr-11', 9, 'Khuyến nghị theo đồ nghề của bạn')}
+${slide('cr-11', 9, 'A recommendation for your gear')}
 <p>You do not need to master five tools. Use <strong>CapCut</strong> when speed matters more than deep color control — short-form content for TikTok/Reels/Shorts, a quick same-day cut. Use <strong>DaVinci Resolve</strong> when a video is long-form and you actually want to grade color (Chapter 15) and mix audio properly (Chapter 16) — and because it is the one editor here that genuinely runs on all three of your non-phone machines: Mac, iPad (with real limits — Chapter 13.4), and your home Linux box (also with real limits — this lesson's Lesson 11.4 and Chapter 13.4 both cover them). Final Cut Pro and Premiere Pro are legitimate, industry-standard tools — worth knowing they exist and what they cost, in case a client or a future job uses them — but neither is required anywhere in this course's own path.</p>
 
 <p class="note-ct"><strong>Connects to next:</strong> Lesson 11.4 covers the one thing that applies no matter which of these five you pick — why your camera-original footage can feel heavy to scrub through, and how a proxy file fixes that.</p>
@@ -490,16 +490,16 @@ ${slide('cr-11', 9, 'Khuyến nghị theo đồ nghề của bạn')}
 <p class="lead">Your Pocket 3 footage plays back fine on the camera's own screen and stutters the moment you drop it on an editing timeline. That is not a broken app or a weak computer — it is a genuine mismatch between a codec built to be small on a memory card and a codec built to be fast to scrub through. This lesson measures the difference for real, with ffmpeg, on this machine — including one result that surprised even the numbers this course expected going in.</p>
 
 <h3>Why Long-GOP footage fights your timeline</h3>
-${slide('cr-11', 10, 'Vì sao Long-GOP nặng khi dựng')}
+${slide('cr-11', 10, 'Why Long-GOP is heavy to edit')}
 <p>H.264 and H.265/HEVC — what Pocket 3 and iPhone both record by default — use what is called <strong>Long-GOP</strong> compression (Group of Pictures): most frames are not complete pictures at all. A P-frame stores only what changed since the previous frame; a B-frame stores changes relative to frames both before and after it. This is exactly why the files from Chapter 5 measured so small — it is a genuinely efficient way to store video. The cost shows up only when you try to <em>edit</em>: jump the playhead to a frame in the middle of a GOP, and the software cannot just decode that one frame — it has to decode the nearest full frame before it and replay every frame in between to reconstruct the one you asked for. Scrub the timeline rapidly, the way editing actually works, and your CPU is repeating that chain constantly.</p>
 <p><strong>All-intra</strong> codecs — ProRes and DNxHR, the two this lesson measures — solve this by making every single frame a complete, independently decodable picture. Jump anywhere, and the software decodes exactly one frame. This is not a claim to take on faith — it is measured below.</p>
 
 <h3>Proxy and Optimized Media are not the same thing</h3>
-${slide('cr-11', 11, 'Proxy khác Optimized Media')}
+${slide('cr-11', 11, 'Proxies are not Optimized Media')}
 <p>Both terms describe "a lighter stand-in for editing," but they behave differently, and this is the real button name in each app, not a paraphrase. In DaVinci Resolve, <strong>Generate Proxy Media</strong> creates a separate, named file at a resolution/codec you choose — portable, shareable, something you can hand to a collaborator or move between machines (including the iPad, via Blackmagic Cloud project sync, per Chapter 13.4). <strong>Generate Optimized Media</strong> instead builds an internal cache file (<code>.dvcc</code>) tied to that exact project — faster to generate, but it does not travel with the project if you copy it to another machine; you would regenerate it there. CapCut on desktop has something similar but much lighter: a <strong>Proxy</strong> toggle under Settings → Performance that only lowers your <em>preview</em> resolution temporarily when the timeline gets heavy — your actual export still renders from the full-quality original, always.</p>
 
 <h3>Measuring it for real: ProRes Proxy and DNxHR LB against an HEVC original</h3>
-${slide('cr-11', 12, 'Dung lượng & tốc độ giải mã — đo thật')}
+${slide('cr-11', 12, 'File size & decoding speed, measured')}
 <p>To make this concrete, I generated a synthetic 5-second, 3840×2160, 25fps test clip encoded as H.265 at roughly 100 Mbps — deliberately below Pocket 3's official 130 Mbps ceiling (Chapter 5), to represent an ordinary shoot rather than the absolute maximum — then converted it to both ProRes Proxy and DNxHR LB:</p>
 <pre><code class="language-bash">ffmpeg -f lavfi -i "testsrc2=size=3840x2160:rate=25" \\
   -f lavfi -i "sine=frequency=440:sample_rate=48000" \\
@@ -672,120 +672,120 @@ DNxHR LB:             real 0.35s  (nhanh 3,7×)</div>
         timeLimitSeconds: 900,
         questions: [
           {
-            question: 'Bạn quay nhiều buổi trong tuần: vlog bằng Pocket 3 thứ Ba, phỏng vấn bằng iPhone thứ Năm. Cách đặt tên thư mục dự án nào giúp bạn KHÔNG BAO GIỜ lẫn lộn giữa các buổi, kể cả sau vài tháng?|||You shoot several sessions a week: a Pocket 3 vlog on Tuesday, an iPhone interview on Thursday. Which folder-naming approach makes sure you never mix up sessions, even months later?',
+            question: 'You shoot several sessions a week: a Pocket 3 vlog on Tuesday, an iPhone interview on Thursday. Which folder-naming approach makes sure you never mix up sessions, even months later?|||Bạn quay nhiều buổi trong tuần: vlog bằng Pocket 3 thứ Ba, phỏng vấn bằng iPhone thứ Năm. Cách đặt tên thư mục dự án nào giúp bạn KHÔNG BAO GIỜ lẫn lộn giữa các buổi, kể cả sau vài tháng?',
             options: [
-              'Chỉ theo tên dự án, ví dụ "VlogThuVien"|||Just the project name, e.g. "VlogThuVien"',
-              'YYYY-MM-DD_slug, ví dụ "2026-09-22_vlog-thu-vien-fptu"|||YYYY-MM-DD_slug, e.g. "2026-09-22_vlog-thu-vien-fptu"',
-              'Theo tên máy quay, ví dụ "Pocket3", "iPhone"|||By camera name, e.g. "Pocket3", "iPhone"',
-              'Theo số thứ tự, ví dụ "Buoi1", "Buoi2"|||By sequence number, e.g. "Session1", "Session2"',
+              'Just the project name, e.g. "VlogThuVien"|||Chỉ theo tên dự án, ví dụ "VlogThuVien"',
+              'YYYY-MM-DD_slug, e.g. "2026-09-22_vlog-thu-vien-fptu"|||YYYY-MM-DD_slug, ví dụ "2026-09-22_vlog-thu-vien-fptu"',
+              'By camera name, e.g. "Pocket3", "iPhone"|||Theo tên máy quay, ví dụ "Pocket3", "iPhone"',
+              'By sequence number, e.g. "Session1", "Session2"|||Theo số thứ tự, ví dụ "Buoi1", "Buoi2"',
             ],
             correctIndex: 1,
             points: 1,
             explanation: 'EN: Only the date-first format sorts chronologically by default in Finder/Explorer AND tells you both "which shoot" and "what it was about" without opening a file. Project-name-only and sequence numbers both lose the date; camera-name folders mix multiple unrelated shoots together.|||VI: Chỉ có định dạng ngày-đứng-trước tự sắp xếp theo thời gian mặc định trong Finder/Explorer VÀ cho biết cả "buổi nào" lẫn "về gì" mà không cần mở file. Chỉ tên dự án hay số thứ tự đều mất thông tin ngày tháng; thư mục theo tên máy quay lại trộn lẫn nhiều buổi quay không liên quan.',
           },
           {
-            question: 'Một file bị lỗi 1 byte khi sao chép, nhưng kích thước và ngày-giờ sửa đổi vẫn giữ nguyên y hệt bản gốc. Bạn chạy lại `rsync -a` (KHÔNG có --checksum) để đồng bộ. Điều gì xảy ra?|||A file gets corrupted by 1 byte during copying, but its size and modified-time stay identical to the original. You re-run `rsync -a` (WITHOUT --checksum) to sync. What happens?',
+            question: 'A file gets corrupted by 1 byte during copying, but its size and modified-time stay identical to the original. You re-run `rsync -a` (WITHOUT --checksum) to sync. What happens?|||Một file bị lỗi 1 byte khi sao chép, nhưng kích thước và ngày-giờ sửa đổi vẫn giữ nguyên y hệt bản gốc. Bạn chạy lại `rsync -a` (KHÔNG có --checksum) để đồng bộ. Điều gì xảy ra?',
             options: [
-              'rsync tự phát hiện lỗi vì nó luôn so sánh nội dung file|||rsync automatically catches it because it always compares file content',
-              'rsync báo lỗi ngay và dừng lại|||rsync errors out immediately and stops',
-              'rsync BỎ QUA file đó vì size và mtime vẫn khớp — file hỏng vẫn tiếp tục hỏng|||rsync SKIPS that file because size and mtime still match — the corrupted file stays corrupted',
-              'rsync tự động xoá file hỏng đó|||rsync automatically deletes the corrupted file',
+              'rsync automatically catches it because it always compares file content|||rsync tự phát hiện lỗi vì nó luôn so sánh nội dung file',
+              'rsync errors out immediately and stops|||rsync báo lỗi ngay và dừng lại',
+              'rsync SKIPS that file because size and mtime still match — the corrupted file stays corrupted|||rsync BỎ QUA file đó vì size và mtime vẫn khớp — file hỏng vẫn tiếp tục hỏng',
+              'rsync automatically deletes the corrupted file|||rsync tự động xoá file hỏng đó',
             ],
             correctIndex: 2,
             points: 1,
             explanation: 'EN: Without --checksum, rsync\'s default quick-check only compares size and modified-time — it never reads file content unless told to. A corruption that leaves both unchanged is invisible to it, exactly as this chapter\'s real demonstration showed (rsync sent 0 content bytes for the corrupted file).|||VI: Không có --checksum, phép kiểm nhanh mặc định của rsync chỉ so kích thước và ngày-giờ sửa đổi — nó không bao giờ đọc nội dung file trừ khi được yêu cầu. Một lỗi hỏng không đổi cả hai thứ đó là vô hình với nó, đúng như minh hoạ thật của chương này (rsync gửi 0 byte nội dung cho file đã hỏng).',
           },
           {
-            question: 'Cách CHẮC CHẮN nhất để biết một bản sao lưu đã khớp 100% với bản gốc, không phải "chắc là ổn", là gì?|||The most CERTAIN way to know a backup copy matches the original 100%, not just "probably fine," is what?',
+            question: 'The most CERTAIN way to know a backup copy matches the original 100%, not just "probably fine," is what?|||Cách CHẮC CHẮN nhất để biết một bản sao lưu đã khớp 100% với bản gốc, không phải "chắc là ổn", là gì?',
             options: [
-              'So sánh shasum -a 256 của cả hai bên và xác nhận không có khác biệt|||Compare shasum -a 256 on both sides and confirm there is no difference',
-              'Xem thanh tiến trình copy đã chạy tới 100%|||Watch the copy progress bar reach 100%',
-              'So ngày-giờ sửa đổi (mtime) của hai file|||Compare the modified-time (mtime) of the two files',
-              'Mở thử vài giây đầu của file xem có phát được không|||Play the first few seconds of the file to see if it works',
+              'Compare shasum -a 256 on both sides and confirm there is no difference|||So sánh shasum -a 256 của cả hai bên và xác nhận không có khác biệt',
+              'Watch the copy progress bar reach 100%|||Xem thanh tiến trình copy đã chạy tới 100%',
+              'Compare the modified-time (mtime) of the two files|||So ngày-giờ sửa đổi (mtime) của hai file',
+              'Play the first few seconds of the file to see if it works|||Mở thử vài giây đầu của file xem có phát được không',
             ],
             correctIndex: 0,
             points: 1,
             explanation: 'EN: Only a content hash comparison proves byte-for-byte equality. A finished progress bar, matching mtime, or a working preview all describe symptoms that a good copy usually has — none of them are proof, and this chapter showed a real case where all three would have missed real corruption.|||VI: Chỉ có so sánh hash nội dung mới chứng minh được sự giống nhau tuyệt đối từng byte. Thanh tiến trình chạy xong, mtime khớp, hay xem thử vài giây đầu đều chỉ là triệu chứng một bản sao tốt THƯỜNG có — không cái nào là bằng chứng, và chương này đã cho thấy một trường hợp thật mà cả ba đều bỏ sót lỗi hỏng thật.',
           },
           {
-            question: 'Theo đúng tinh thần của luật sao lưu 3-2-1, cách sắp xếp nào dưới đây là ĐÚNG?|||Following the real spirit of the 3-2-1 backup rule, which setup below is CORRECT?',
+            question: 'Following the real spirit of the 3-2-1 backup rule, which setup below is CORRECT?|||Theo đúng tinh thần của luật sao lưu 3-2-1, cách sắp xếp nào dưới đây là ĐÚNG?',
             options: [
-              'Cả 3 bản trên cùng một ổ SSD, chia thành 3 thư mục khác nhau|||All 3 copies on the same SSD, split into 3 different folders',
-              '3 bản, nhưng cả 3 đều là SSD cùng lô hàng, để chung một bàn làm việc|||3 copies, but all 3 are SSDs from the same batch, sitting on the same desk',
-              '2 bản tại nhà trên hai ổ CÙNG loại, cộng 1 bản gửi bạn giữ hộ không bao giờ kiểm tra lại|||2 copies at home on two drives of the SAME type, plus 1 copy left with a friend and never checked again',
-              'Ít nhất 3 bản, ít nhất 2 LOẠI ổ khác nhau, và ít nhất 1 bản ở một NƠI KHÁC thật sự|||At least 3 copies, at least 2 DIFFERENT media types, and at least 1 copy genuinely OFFSITE',
+              'All 3 copies on the same SSD, split into 3 different folders|||Cả 3 bản trên cùng một ổ SSD, chia thành 3 thư mục khác nhau',
+              '3 copies, but all 3 are SSDs from the same batch, sitting on the same desk|||3 bản, nhưng cả 3 đều là SSD cùng lô hàng, để chung một bàn làm việc',
+              '2 copies at home on two drives of the SAME type, plus 1 copy left with a friend and never checked again|||2 bản tại nhà trên hai ổ CÙNG loại, cộng 1 bản gửi bạn giữ hộ không bao giờ kiểm tra lại',
+              'At least 3 copies, at least 2 DIFFERENT media types, and at least 1 copy genuinely OFFSITE|||Ít nhất 3 bản, ít nhất 2 LOẠI ổ khác nhau, và ít nhất 1 bản ở một NƠI KHÁC thật sự',
             ],
             correctIndex: 3,
             points: 1,
             explanation: 'EN: All three wrong options miss one specific failure mode: same-drive "copies" fail together, same-batch drives can share a manufacturing defect, and an unverified offsite copy might already be dead. Only "3 copies, 2 media types, 1 offsite" blocks a bad transfer, a single drive dying, AND a local disaster all at once.|||VI: Cả ba phương án sai đều bỏ sót đúng một kiểu hỏng: "bản sao" trên cùng ổ hỏng cùng lúc, ổ cùng lô hàng có thể chung một lỗi sản xuất, và một bản offsite chưa từng kiểm lại có thể đã chết từ lâu. Chỉ có "3 bản, 2 loại ổ, 1 bản offsite" chặn được cả lỗi copy, ổ đĩa chết, VÀ thảm hoạ tại chỗ cùng lúc.',
           },
           {
-            question: 'Bạn cần dựng xong 5 video ngắn cho TikTok/Reels trong một buổi tối, ưu tiên tốc độ hơn kiểm soát màu sâu. Theo khuyến nghị của chương này, công cụ nào hợp lý nhất?|||You need to finish 5 short videos for TikTok/Reels in one evening, prioritizing speed over deep color control. Per this chapter\'s recommendation, which tool makes the most sense?',
+            question: 'You need to finish 5 short videos for TikTok/Reels in one evening, prioritizing speed over deep color control. Per this chapter\'s recommendation, which tool makes the most sense?|||Bạn cần dựng xong 5 video ngắn cho TikTok/Reels trong một buổi tối, ưu tiên tốc độ hơn kiểm soát màu sâu. Theo khuyến nghị của chương này, công cụ nào hợp lý nhất?',
             options: [
               'DaVinci Resolve Studio|||DaVinci Resolve Studio',
               'CapCut|||CapCut',
               'Premiere Pro|||Premiere Pro',
-              'Final Cut Pro cho iPad qua Apple Creator Studio|||Final Cut Pro for iPad via Apple Creator Studio',
+              'Final Cut Pro for iPad via Apple Creator Studio|||Final Cut Pro cho iPad qua Apple Creator Studio',
             ],
             correctIndex: 1,
             points: 1,
             explanation: 'EN: This chapter\'s own recommendation is explicit: CapCut for short-form speed, DaVinci Resolve for long-form depth (color, audio). The other three are legitimate tools but are either overkill for a fast short-form batch or not part of this course\'s recommended path.|||VI: Khuyến nghị của chính chương này nói rõ: CapCut cho tốc độ nội dung ngắn, DaVinci Resolve cho chiều sâu nội dung dài (màu, âm). Ba lựa chọn còn lại là công cụ hợp lệ nhưng hoặc thừa thãi cho một đợt dựng ngắn cần nhanh, hoặc không nằm trong lộ trình khuyến nghị của khoá này.',
           },
           {
-            question: 'Vì sao dựng thẳng trên file H.265/HEVC gốc từ Pocket 3 hay bị giật khi tua timeline?|||Why does editing directly on Pocket 3\'s original H.265/HEVC file tend to stutter when you scrub the timeline?',
+            question: 'Why does editing directly on Pocket 3\'s original H.265/HEVC file tend to stutter when you scrub the timeline?|||Vì sao dựng thẳng trên file H.265/HEVC gốc từ Pocket 3 hay bị giật khi tua timeline?',
             options: [
-              'Vì H.265 là định dạng lỗi thời, hiếm phần mềm nào đọc được|||Because H.265 is an outdated format that few programs can read',
-              'Vì file quá nhỏ nên máy tính "xử lý dư thừa" gây giật|||Because the file is too small, causing the computer to "over-process" and stutter',
-              'Vì phần lớn khung hình (P/B) chỉ lưu phần khác so với khung trước/sau — tua tới một khung giữa chừng phải giải cả chuỗi khung trước nó|||Because most frames (P/B) only store what differs from neighboring frames — jumping to a mid-sequence frame requires decoding the whole chain before it',
-              'Vì Pocket 3 quay sai tỉ lệ khung hình so với timeline|||Because Pocket 3 shoots at the wrong aspect ratio for the timeline',
+              'Because H.265 is an outdated format that few programs can read|||Vì H.265 là định dạng lỗi thời, hiếm phần mềm nào đọc được',
+              'Because the file is too small, causing the computer to "over-process" and stutter|||Vì file quá nhỏ nên máy tính "xử lý dư thừa" gây giật',
+              'Because most frames (P/B) only store what differs from neighboring frames — jumping to a mid-sequence frame requires decoding the whole chain before it|||Vì phần lớn khung hình (P/B) chỉ lưu phần khác so với khung trước/sau — tua tới một khung giữa chừng phải giải cả chuỗi khung trước nó',
+              'Because Pocket 3 shoots at the wrong aspect ratio for the timeline|||Vì Pocket 3 quay sai tỉ lệ khung hình so với timeline',
             ],
             correctIndex: 2,
             points: 1,
             explanation: 'EN: This is exactly the Long-GOP mechanism this lesson explained and then measured: P/B frames depend on neighboring frames, so random access requires decoding a chain, not one frame — measured here as 2.3–3.7× slower than an all-intra proxy.|||VI: Đây chính xác là cơ chế Long-GOP bài này đã giải thích rồi đo được: khung P/B phụ thuộc khung lân cận, nên truy cập ngẫu nhiên phải giải cả một chuỗi chứ không phải một khung — đo được ở đây chậm hơn 2,3–3,7 lần so với một proxy all-intra.',
           },
           {
-            question: 'Trong DaVinci Resolve, "Generate Proxy Media" khác "Generate Optimized Media" ở điểm cốt lõi nào?|||In DaVinci Resolve, what is the core difference between "Generate Proxy Media" and "Generate Optimized Media"?',
+            question: 'In DaVinci Resolve, what is the core difference between "Generate Proxy Media" and "Generate Optimized Media"?|||Trong DaVinci Resolve, "Generate Proxy Media" khác "Generate Optimized Media" ở điểm cốt lõi nào?',
             options: [
-              'Proxy tạo file RIÊNG, di động được sang máy khác; Optimized Media là cache NỘI BỘ, gắn chặt với đúng dự án đó|||Proxy creates a SEPARATE file, portable to another machine; Optimized Media is an INTERNAL cache tied to that exact project',
-              'Proxy chỉ chạy được trên Mac; Optimized Media chỉ chạy được trên Windows|||Proxy only works on Mac; Optimized Media only works on Windows',
-              'Đó là hai tên gọi khác nhau của đúng MỘT chức năng|||They are two different names for the exact SAME feature',
-              'Optimized Media luôn nhẹ hơn Proxy về dung lượng|||Optimized Media is always smaller than Proxy in file size',
+              'Proxy creates a SEPARATE file, portable to another machine; Optimized Media is an INTERNAL cache tied to that exact project|||Proxy tạo file RIÊNG, di động được sang máy khác; Optimized Media là cache NỘI BỘ, gắn chặt với đúng dự án đó',
+              'Proxy only works on Mac; Optimized Media only works on Windows|||Proxy chỉ chạy được trên Mac; Optimized Media chỉ chạy được trên Windows',
+              'They are two different names for the exact SAME feature|||Đó là hai tên gọi khác nhau của đúng MỘT chức năng',
+              'Optimized Media is always smaller than Proxy in file size|||Optimized Media luôn nhẹ hơn Proxy về dung lượng',
             ],
             correctIndex: 0,
             points: 1,
             explanation: 'EN: This lesson named both as real, distinct Resolve features: Proxy Media is a separate, shareable file; Optimized Media is an internal cache (.dvcc) that does not travel with the project to another machine.|||VI: Bài này nêu đúng cả hai như hai tính năng thật, khác nhau của Resolve: Proxy Media là một file RIÊNG, chia sẻ được; Optimized Media là cache nội bộ (.dvcc) không đi theo dự án sang máy khác.',
           },
           {
-            question: 'Số đo thật trong bài (ProRes Proxy và DNxHR LB so với một file HEVC gốc) cho thấy điều gì về dung lượng của proxy?|||What did this chapter\'s real measurement (ProRes Proxy and DNxHR LB against an HEVC original) show about proxy file size?',
+            question: 'What did this chapter\'s real measurement (ProRes Proxy and DNxHR LB against an HEVC original) show about proxy file size?|||Số đo thật trong bài (ProRes Proxy và DNxHR LB so với một file HEVC gốc) cho thấy điều gì về dung lượng của proxy?',
             options: [
-              'Proxy LUÔN nhẹ hơn bản gốc, không có ngoại lệ|||Proxy is ALWAYS lighter than the original, no exceptions',
-              'Không có quy luật cố định — ProRes Proxy trong phép đo nhẹ hơn bản gốc, còn DNxHR LB lại nặng hơn; điều đáng tin cậy hơn là proxy NHẸ HƠN ĐỂ GIẢI MÃ|||There is no fixed rule — ProRes Proxy came out lighter than the original in this measurement, while DNxHR LB came out heavier; what is reliable instead is that proxies decode FASTER',
-              'Proxy luôn nặng gấp đúng 2 lần bản gốc|||Proxy is always exactly 2× heavier than the original',
-              'Dung lượng proxy không liên quan gì tới bitrate của bản gốc|||Proxy file size has nothing to do with the original\'s bitrate',
+              'Proxy is ALWAYS lighter than the original, no exceptions|||Proxy LUÔN nhẹ hơn bản gốc, không có ngoại lệ',
+              'There is no fixed rule — ProRes Proxy came out lighter than the original in this measurement, while DNxHR LB came out heavier; what is reliable instead is that proxies decode FASTER|||Không có quy luật cố định — ProRes Proxy trong phép đo nhẹ hơn bản gốc, còn DNxHR LB lại nặng hơn; điều đáng tin cậy hơn là proxy NHẸ HƠN ĐỂ GIẢI MÃ',
+              'Proxy is always exactly 2× heavier than the original|||Proxy luôn nặng gấp đúng 2 lần bản gốc',
+              'Proxy file size has nothing to do with the original\'s bitrate|||Dung lượng proxy không liên quan gì tới bitrate của bản gốc',
             ],
             correctIndex: 1,
             points: 1,
             explanation: 'EN: The chapter\'s own numbers: ProRes Proxy was 36% lighter, DNxHR LB was 51% heavier than the same HEVC original. File size is not the reliable signal — decode speed (measured at 2.3× and 3.7× faster) is what a proxy actually guarantees.|||VI: Đúng số liệu của chương: ProRes Proxy nhẹ hơn 36%, DNxHR LB nặng hơn 51% so với cùng một file HEVC gốc. Dung lượng file không phải tín hiệu đáng tin — tốc độ giải mã (đo được nhanh hơn 2,3× và 3,7×) mới là thứ một proxy thật sự đảm bảo.',
           },
           {
-            question: 'Bạn định mở thẳng file gốc quay bằng Pocket 3 (H.265 + audio AAC) trong DaVinci Resolve bản MIỄN PHÍ trên máy Linux ở nhà. Điều gì nhiều khả năng xảy ra nhất?|||You try opening a raw Pocket 3 file (H.265 + AAC audio) directly in the FREE edition of DaVinci Resolve on your home Linux machine. What most likely happens?',
+            question: 'You try opening a raw Pocket 3 file (H.265 + AAC audio) directly in the FREE edition of DaVinci Resolve on your home Linux machine. What most likely happens?|||Bạn định mở thẳng file gốc quay bằng Pocket 3 (H.265 + audio AAC) trong DaVinci Resolve bản MIỄN PHÍ trên máy Linux ở nhà. Điều gì nhiều khả năng xảy ra nhất?',
             options: [
-              'Mở bình thường — Resolve đọc mọi codec như nhau trên mọi hệ điều hành|||It opens normally — Resolve reads every codec the same way on every OS',
-              'Chỉ chậm hơn Mac một chút vì máy Linux yếu hơn|||It\'s just a bit slower than on Mac because the Linux machine is weaker',
-              'Resolve tự động chuyển mã ngầm, người dùng không cần biết gì|||Resolve silently auto-transcodes it in the background, no user action needed',
-              'Clip có thể hiện đen hoặc mất tiếng, vì bản Free trên Linux không giải mã được H.264/HEVC/AAC — cần chuyển mã bằng ffmpeg trước|||The clip may show black or lose audio, because the Free edition on Linux cannot decode H.264/HEVC/AAC — it needs transcoding with ffmpeg first',
+              'It opens normally — Resolve reads every codec the same way on every OS|||Mở bình thường — Resolve đọc mọi codec như nhau trên mọi hệ điều hành',
+              'It\'s just a bit slower than on Mac because the Linux machine is weaker|||Chỉ chậm hơn Mac một chút vì máy Linux yếu hơn',
+              'Resolve silently auto-transcodes it in the background, no user action needed|||Resolve tự động chuyển mã ngầm, người dùng không cần biết gì',
+              'The clip may show black or lose audio, because the Free edition on Linux cannot decode H.264/HEVC/AAC — it needs transcoding with ffmpeg first|||Clip có thể hiện đen hoặc mất tiếng, vì bản Free trên Linux không giải mã được H.264/HEVC/AAC — cần chuyển mã bằng ffmpeg trước',
             ],
             correctIndex: 3,
             points: 1,
             explanation: 'EN: This is the exact codec gap the lesson named, already demonstrated in Chapter 6.3 with a real transcode: free Resolve on Linux cannot decode H.264/HEVC at all, and AAC fails on both editions there — the fix is transcoding to ProRes/DNxHR with PCM audio first.|||VI: Đây chính xác là lỗ hổng codec bài này nêu tên, đã minh hoạ thật ở Chương 6.3 bằng một lần chuyển mã thật: Resolve free trên Linux hoàn toàn không giải mã được H.264/HEVC, và AAC hỏng trên cả hai bản ở đó — cách sửa là chuyển mã sang ProRes/DNxHR kèm audio PCM trước.',
           },
           {
-            question: 'Máy Linux ở nhà bạn chạy Fedora. Về việc DaVinci Resolve hỗ trợ Linux chính thức, điều nào ĐÚNG?|||Your home Linux machine runs Fedora. Regarding DaVinci Resolve\'s official Linux support, which is TRUE?',
+            question: 'Your home Linux machine runs Fedora. Regarding DaVinci Resolve\'s official Linux support, which is TRUE?|||Máy Linux ở nhà bạn chạy Fedora. Về việc DaVinci Resolve hỗ trợ Linux chính thức, điều nào ĐÚNG?',
             options: [
-              'Fedora KHÔNG nằm trong danh sách distro được hỗ trợ chính thức — chỉ Rocky Linux 8.6 mới có; chạy được không đồng nghĩa được hỗ trợ|||Fedora is NOT on the list of officially supported distributions — only Rocky Linux 8.6 is; running does not mean officially supported',
-              'Fedora là distro được Blackmagic khuyến nghị hàng đầu|||Fedora is Blackmagic\'s top-recommended distribution',
-              'Mọi bản Linux đều được hỗ trợ như nhau|||Every Linux distribution is supported equally',
-              'Chỉ Ubuntu mới chạy được DaVinci Resolve|||Only Ubuntu can run DaVinci Resolve',
+              'Fedora is NOT on the list of officially supported distributions — only Rocky Linux 8.6 is; running does not mean officially supported|||Fedora KHÔNG nằm trong danh sách distro được hỗ trợ chính thức — chỉ Rocky Linux 8.6 mới có; chạy được không đồng nghĩa được hỗ trợ',
+              'Fedora is Blackmagic\'s top-recommended distribution|||Fedora là distro được Blackmagic khuyến nghị hàng đầu',
+              'Every Linux distribution is supported equally|||Mọi bản Linux đều được hỗ trợ như nhau',
+              'Only Ubuntu can run DaVinci Resolve|||Chỉ Ubuntu mới chạy được DaVinci Resolve',
             ],
             correctIndex: 0,
             points: 1,

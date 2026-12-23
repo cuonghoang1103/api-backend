@@ -29,7 +29,7 @@ const taiLieu = doc('dpy391-0-0-tai-lieu', '📚 Course materials & references||
 <li><a href="https://gdpr-info.eu/" target="_blank" rel="noopener">GDPR — full text (EU Regulation 2016/679)</a></li>
 <li><a href="https://www.nist.gov/privacy-framework" target="_blank" rel="noopener">NIST Privacy Framework</a> — Identify, Govern, Control, Communicate, Protect.</li>
 <li><a href="https://www.iso.org/standard/71670.html" target="_blank" rel="noopener">ISO/IEC 27701</a> — Privacy Information Management System (PIMS).</li>
-<li>Nghị định 13/2023/NĐ-CP — Bảo vệ dữ liệu cá nhân (Việt Nam).</li>
+<li>Decree 13/2023/NĐ-CP — Personal Data Protection (Vietnam).</li>
 </ul>
 <h3>▶️ YouTube channels</h3>
 <ul>
@@ -350,7 +350,7 @@ const c5 = doc('dpy391-5-1-privacy-principles', '5.1 — Privacy principles & GD
   Sign-up form asks: email, password        (needed)
   NOT: date of birth, gender, phone         (not needed -> do not collect)
 </code></pre>
-<div class="callout"><span class="badge">Vietnam</span> NĐ 13/2023 mirrors these ideas: it requires consent (sự đồng ý) for most processing and defines the rights of the data subject (chủ thể dữ liệu).</div>`,
+<div class="callout"><span class="badge">Vietnam</span> Decree 13/2023 mirrors these ideas: it requires consent (sự đồng ý) for most processing and defines the rights of the data subject (chủ thể dữ liệu).</div>`,
     `<span class="eyebrow">DPY391 · Chương 5 · Bài 5.1</span>
 <h2>Nguyên tắc quyền riêng tư &amp; GDPR</h2>
 <h3>Nguyên tắc cốt lõi (GDPR Điều 5)</h3>
@@ -432,7 +432,7 @@ const c7 = doc('dpy391-7-1-compliance-law', '7.1 — Compliance & law|||7.1 — 
 <ul>
 <li><strong>GDPR</strong> (EU) — the global benchmark; fines up to 4% of worldwide turnover.</li>
 <li><strong>CCPA/CPRA</strong> (California) — rights to know, delete and opt out of sale.</li>
-<li><strong>NĐ 13/2023/NĐ-CP</strong> (Việt Nam) — Nghị định Bảo vệ dữ liệu cá nhân: requires consent, defines sensitive personal data, data-subject rights, and cross-border transfer rules (hồ sơ đánh giá tác động chuyển dữ liệu ra nước ngoài).</li>
+<li><strong>NĐ 13/2023/NĐ-CP</strong> (Vietnam) — the Personal Data Protection Decree: requires consent, defines sensitive personal data, data-subject rights, and cross-border transfer rules (an impact assessment file for sending data abroad).</li>
 </ul>
 <h3>Data-subject rights</h3>
 <p>Modern laws give people rights over their data: <strong>access</strong> (see it), <strong>rectification</strong> (fix it), <strong>erasure</strong> ("right to be forgotten"), <strong>portability</strong> (take it elsewhere), and <strong>objection</strong>. Your system must be able to find and act on one person's data on request.</p>
@@ -533,15 +533,15 @@ export default {
     requirements: 'Kiến thức lập trình &amp; hệ thống thông tin cơ bản. Không bắt buộc nền mật mã học sâu — các khái niệm mã hoá được giải thích từ đầu.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, luật & chuẩn (GDPR, NIST, ISO 27701, NĐ 13/2023), sách, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Bảo mật vs quyền riêng tư, vì sao quan trọng, lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Bảo mật & quyền riêng tư|||Chapter 1 — Security & privacy', description: 'Security vs privacy, CIA, PII.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Vòng đời & phân loại|||Chapter 2 — Lifecycle & classification', description: 'Data lifecycle, classification, governance.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Mã hoá bảo vệ dữ liệu|||Chapter 3 — Encryption', description: 'At rest/in transit, khoá, băm, tokenization.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Kiểm soát truy cập|||Chapter 4 — Access control', description: 'IAM, least privilege, RBAC/ABAC, MFA.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Nguyên tắc quyền riêng tư|||Chapter 5 — Privacy principles', description: 'GDPR, consent, tối thiểu hoá, giới hạn mục đích.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Privacy by Design|||Chapter 6 — Privacy by Design', description: 'PbD, ẩn danh/bút danh, riêng tư vi phân.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Tuân thủ & pháp lý|||Chapter 7 — Compliance & law', description: 'GDPR/CCPA, NĐ 13/2023, ISO 27701, DPIA, quyền chủ thể.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Sự cố & quản trị|||Chapter 8 — Incident & governance', description: 'Breach response, DLP, audit, đạo đức dữ liệu.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, luật & chuẩn (GDPR, NIST, ISO 27701, NĐ 13/2023), sách, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Bảo mật vs quyền riêng tư, vì sao quan trọng, lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — Security & privacy|||Chương 1 — Bảo mật & quyền riêng tư', description: 'Security vs privacy, CIA, PII.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Lifecycle & classification|||Chương 2 — Vòng đời & phân loại', description: 'Data lifecycle, classification, governance.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Encryption|||Chương 3 — Mã hoá bảo vệ dữ liệu', description: 'At rest/in transit, khoá, băm, tokenization.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Access control|||Chương 4 — Kiểm soát truy cập', description: 'IAM, least privilege, RBAC/ABAC, MFA.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Privacy principles|||Chương 5 — Nguyên tắc quyền riêng tư', description: 'GDPR, consent, tối thiểu hoá, giới hạn mục đích.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Privacy by Design|||Chương 6 — Privacy by Design', description: 'PbD, ẩn danh/bút danh, riêng tư vi phân.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Compliance & law|||Chương 7 — Tuân thủ & pháp lý', description: 'GDPR/CCPA, NĐ 13/2023, ISO 27701, DPIA, quyền chủ thể.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Incident & governance|||Chương 8 — Sự cố & quản trị', description: 'Breach response, DLP, audit, đạo đức dữ liệu.', lessons: [c8, c8q] },
   ],
 };

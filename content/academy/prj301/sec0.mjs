@@ -701,11 +701,12 @@ SQLTOOL --&gt; SQL : you create tables,\\nrun SQL by hand
 <p>Microsoft ships no SQL Server for macOS; you run the official <strong>Linux container</strong> in Docker Desktop. Install Docker Desktop from docker.com first.</p>
 <p><strong>Intel Mac</strong> — the official image runs natively:</p>
 <pre><code class="language-bash">docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=Prj301!Pass" \\
-  -p 1433:1433 --name prj301-sql -d mcr.microsoft.com/mssql/server:2022-latest
+  -p 127.0.0.1:1433:1433 --name prj301-sql -d mcr.microsoft.com/mssql/server:2022-latest
 docker logs -f prj301-sql      # wait for "SQL Server is now ready for client connections"</code></pre>
-<p><strong>Apple Silicon (M1–M4)</strong> — the image exists only for x86-64. In Docker Desktop → Settings → General, turn on <em>"Use Rosetta for x86_64/amd64 emulation on Apple Silicon"</em>, then add <code>--platform linux/amd64</code>:</p>
+<p><strong>Apple Silicon (M1–M4)</strong> — the image exists only for x86-64. Install Rosetta (<code>softwareupdate --install-rosetta --agree-to-license</code>, again after upgrading macOS). In Docker Desktop → Settings → General, set <em>Virtual Machine Manager</em> to <em>Apple Virtualization framework</em> (Docker VMM cannot use Rosetta), tick <em>"Use Rosetta for x86_64/amd64 emulation on Apple Silicon"</em> (off by default), Apply &amp; restart. Then add <code>--platform linux/amd64</code>:</p>
 <pre><code class="language-bash">docker run --platform linux/amd64 -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=Prj301!Pass" \\
-  -p 1433:1433 --name prj301-sql -d mcr.microsoft.com/mssql/server:2022-latest</code></pre>
+  -p 127.0.0.1:1433:1433 --name prj301-sql -d mcr.microsoft.com/mssql/server:2022-latest</code></pre>
+<p>Already have the <code>sql-hoc</code> container from DBI202? Use it: same port, password <code>Hoc123456</code>, no second server. Two containers cannot share port 1433, so stop one before starting the other. <code>127.0.0.1:</code> keeps the port closed to other people on the same Wi-Fi.</p>
 <p>Be aware: Microsoft's documentation states that emulation (Rosetta 2, QEMU…) is <strong>not tested or supported</strong>. For coursework it generally works; if the container keeps restarting, read <code>docker logs prj301-sql</code>. The old ARM-native alternative, <strong>Azure SQL Edge</strong>, was retired on 30 Sep 2025 (no more updates) — if you already run it from DBI202 it still answers T-SQL fine for PRJ301, and it is what this site's own examples use (that is why the test below reports version 15.00).</p>
 <div class="pitfall">The <code>sa</code> password must follow SQL Server's policy: at least 8 characters from three of the four groups (upper case, lower case, digits, symbols). With a weak password like <code>123</code> the container starts and then <strong>stops by itself</strong> — <code>docker logs</code> shows the reason.</div>
 <p><strong>Tools on macOS</strong>: SSMS is Windows-only. Use <strong>VS Code + the "SQL Server (mssql)" extension</strong> (Microsoft's replacement for Azure Data Studio) or <strong>DBeaver Community</strong>. Connect to server <code>localhost</code>, port <code>1433</code>, user <code>sa</code>, "trust server certificate" on.</p>`,
@@ -713,11 +714,12 @@ docker logs -f prj301-sql      # wait for "SQL Server is now ready for client co
 <p>Microsoft không phát hành SQL Server cho macOS; bạn chạy <strong>container Linux</strong> chính thức trong Docker Desktop. Cài Docker Desktop từ docker.com trước.</p>
 <p><strong>Mac chip Intel</strong> — image chính thức chạy thẳng:</p>
 <pre><code class="language-bash">docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=Prj301!Pass" \\
-  -p 1433:1433 --name prj301-sql -d mcr.microsoft.com/mssql/server:2022-latest
+  -p 127.0.0.1:1433:1433 --name prj301-sql -d mcr.microsoft.com/mssql/server:2022-latest
 docker logs -f prj301-sql      # wait for "SQL Server is now ready for client connections"</code></pre>
-<p><strong>Mac chip Apple Silicon (M1–M4)</strong> — image chỉ có bản x86-64. Trong Docker Desktop → Settings → General, bật <em>"Use Rosetta for x86_64/amd64 emulation on Apple Silicon"</em>, rồi thêm <code>--platform linux/amd64</code>:</p>
+<p><strong>Mac chip Apple Silicon (M1–M4)</strong> — image chỉ có bản x86-64. Cài Rosetta (<code>softwareupdate --install-rosetta --agree-to-license</code>, nâng cấp macOS xong thì chạy lại). Trong Docker Desktop → Settings → General, đặt <em>Virtual Machine Manager</em> là <em>Apple Virtualization framework</em> (Docker VMM không dùng được Rosetta), tick <em>"Use Rosetta for x86_64/amd64 emulation on Apple Silicon"</em> (mặc định tắt), bấm Apply &amp; restart. Rồi thêm <code>--platform linux/amd64</code>:</p>
 <pre><code class="language-bash">docker run --platform linux/amd64 -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=Prj301!Pass" \\
-  -p 1433:1433 --name prj301-sql -d mcr.microsoft.com/mssql/server:2022-latest</code></pre>
+  -p 127.0.0.1:1433:1433 --name prj301-sql -d mcr.microsoft.com/mssql/server:2022-latest</code></pre>
+<p>Đã có container <code>sql-hoc</code> từ DBI202? Dùng luôn nó: cùng cổng, mật khẩu <code>Hoc123456</code>, khỏi dựng máy chủ thứ hai. Hai container không dùng chung cổng 1433 được, nên dừng cái này rồi mới bật cái kia. <code>127.0.0.1:</code> giữ cho cổng không mở ra với người cùng Wi-Fi.</p>
 <p>Cần biết: tài liệu Microsoft ghi rõ chạy giả lập (Rosetta 2, QEMU…) là <strong>không được kiểm thử, không được hỗ trợ</strong>. Để học thì nhìn chung chạy được; nếu container cứ tự khởi động lại, đọc <code>docker logs prj301-sql</code>. Lựa chọn cũ chạy thẳng trên ARM là <strong>Azure SQL Edge</strong> đã nghỉ hưu ngày 30/09/2025 (không còn cập nhật) — nếu bạn đã có nó từ DBI202 thì vẫn chạy T-SQL tốt cho PRJ301, và đó chính là thứ các ví dụ của web này dùng (vì vậy phép thử bên dưới báo phiên bản 15.00).</p>
 <div class="pitfall">Mật khẩu <code>sa</code> phải theo chính sách của SQL Server: ít nhất 8 ký tự, thuộc ba trong bốn nhóm (chữ hoa, chữ thường, chữ số, ký hiệu). Đặt mật khẩu yếu như <code>123</code> thì container khởi động rồi <strong>tự tắt</strong> — <code>docker logs</code> cho biết lý do.</div>
 <p><strong>Công cụ trên macOS</strong>: SSMS chỉ có cho Windows. Dùng <strong>VS Code + tiện ích "SQL Server (mssql)"</strong> (thứ Microsoft đưa ra thay Azure Data Studio) hoặc <strong>DBeaver Community</strong>. Kết nối server <code>localhost</code>, cổng <code>1433</code>, user <code>sa</code>, bật "trust server certificate".</p>`),
@@ -730,7 +732,7 @@ docker logs -f prj301-sql      # wait for "SQL Server is now ready for client co
 &lt;/dependency&gt;</code></pre>
 <p>Now the test application. Run this script in SSMS / VS Code / DBeaver once:</p>
 <p class="ghi-chu">📄 <code>kiem-ket-noi/setup.sql</code></p>
-<pre class="web-src"><code class="language-sql">-- Run once in SSMS / Azure Data Studio (or let the generator run it): a fresh test database
+<pre class="web-src"><code class="language-sql">-- Run once in SSMS / VS Code (or let the generator run it): a fresh test database
 IF DB_ID('PRJ301_KiemKetNoi') IS NOT NULL
 BEGIN
     ALTER DATABASE PRJ301_KiemKetNoi SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
@@ -844,7 +846,7 @@ Spring Boot creates a connection pool (HikariCP) from these three lines — Chap
 &lt;/dependency&gt;</code></pre>
 <p>Giờ tới ứng dụng thử. Chạy script này một lần trong SSMS / VS Code / DBeaver:</p>
 <p class="ghi-chu">📄 <code>kiem-ket-noi/setup.sql</code></p>
-<pre class="web-src"><code class="language-sql">-- Chạy một lần trong SSMS / Azure Data Studio (hoặc để generator chạy): một CSDL thử mới tinh
+<pre class="web-src"><code class="language-sql">-- Chạy một lần trong SSMS / VS Code (hoặc để generator chạy): một CSDL thử mới tinh
 IF DB_ID('PRJ301_KiemKetNoi') IS NOT NULL
 BEGIN
     ALTER DATABASE PRJ301_KiemKetNoi SET SINGLE_USER WITH ROLLBACK IMMEDIATE;

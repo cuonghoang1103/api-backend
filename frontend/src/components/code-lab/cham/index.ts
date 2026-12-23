@@ -10,6 +10,7 @@
 import { chamJs } from './chamJs';
 import { chamKhung } from './chamKhung';
 import { chamMutation } from './chamMutation';
+import { chamPy } from './chamPy';
 import { chamPython } from './chamPython';
 import { chamSql } from './chamSql';
 import { chamTinh, type TraLoiTinh } from './chamTinh';
@@ -22,7 +23,7 @@ export * from './kieu';
 export { tinhDiem, chapNhan, demDotBien } from './diem';
 export type { TraLoiTinh } from './chamTinh';
 export { moTruocTs } from './chamTs';
-export { moTruocPython } from './chamPython';
+export { moTruocPython, dungPython, theoDoiPython, type TrangThaiPython } from './chamPython';
 export { coDaNgon } from './daNgon.mjs';
 export { tachLoiNap, nhanLoiNap } from './loiNap';
 
@@ -61,6 +62,9 @@ export async function chamBai({ exerciseId, tj, files, traLoi, onTung, ngon }: C
   switch (ngon === 'python' ? 'python' : tj.loai) {
     case 'python': // 07/12/2026: đề đa ngôn ngữ — Pyodide trong Web Worker
       ketQua = await chamPython(tj, kiem, files, onTung);
+      break;
+    case 'py': // 23/12/2026: bài Python thuần (khoá /courses/python) — cùng worker Pyodide
+      ketQua = await chamPy(tj, kiem, files, onTung);
       break;
     case 'js':
     case 'console':

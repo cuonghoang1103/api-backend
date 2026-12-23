@@ -1,0 +1,16 @@
+{
+"2520328718f666c6": "Move slow work out to workers; configure sensible retry/backoff; write jobs that are safe to re-run; handle jobs that keep failing; schedule periodic work without duplicate runs; use an outbox so events are not lost; choose the right queue tool; monitor and scale workers.",
+"3ac631872b0cd19d": "RabbitMQ, SQS, Kafka: when to use which.",
+"445974acc383e6fa": "A queues and background jobs course for Node.js developers. Why you should not do everything inside the request; how queues work; BullMQ on Redis from basics to advanced (retry, backoff, priority, delay, repeatable jobs, parent–child flows, rate limiting); designing idempotent jobs; error handling and dead letters; scheduled (cron) jobs that stay safe when running on multiple machines; events and the outbox pattern; comparing RabbitMQ, SQS and Kafka; queue monitoring; running workers in Docker/Compose; and a capstone project that sends email, processes images and sends reminders.",
+"6b87bb45b1bd7f49": "Testing jobs and debugging when things happen \"later.\"",
+"7b967b1b44bf29d6": "Multi-step workflows and rate-limited external API calls.",
+"84abc59cbcd5605c": "Queue, Worker, Job, and the lifecycle of a job.",
+"90100a01dab5a3d0": "At-least-once means tolerating duplicates.",
+"be335e56879785b7": "Requests must stay fast; where slow work goes.",
+"beda300d96b8fcd3": "Confirmation emails, reminders, image processing, and nightly reports.",
+"f00e5616947f18e3": "Cron jobs that run exactly once even across multiple machines.",
+"f66192417b95117a": "Everything will fail; how to fail gracefully.",
+"f7a67f61c3a203a9": "Monitoring, scaling, and running workers in Docker.",
+"fa083833a1bdd672": "Basic Node.js + TypeScript, basic Redis. Taking the Node.js, Redis and Docker courses first is recommended.",
+"feacd552f14c0972": "Avoid losing events when the database and queue fall out of sync."
+}

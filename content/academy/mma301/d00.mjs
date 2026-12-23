@@ -24,8 +24,6 @@ export default {
 <p>In <strong>native mobile development</strong>, a team builds two separate applications using each platform&#39;s own language and toolkit: Swift (formerly Objective-C) with Xcode for iOS, and Kotlin (formerly Java) with Android Studio for Android. Native apps get direct access to every hardware capability and platform convention, but a small team ends up writing, testing, and fixing every screen twice.</p>
 <p><strong>Multiplatform (cross-platform) mobile development</strong> solves that trade-off: you write <em>one shared codebase</em> and ship apps for both iOS and Android from it. React Native is Meta&#39;s answer for teams that already know JavaScript and React — instead of drawing fake web buttons inside a mini-browser, React Native renders real native UI views (<code>UIView</code> on iOS, <code>android.view.View</code> on Android) driven by your JavaScript logic.</p>
 
-<p><img src="https://media.cuongthai.com/images/academy/MMA301/mma301-d0-7-bat-dau-tai-day-a1.webp" alt="One JavaScript and React Native codebase branching into native mobile screens on both iOS and Android devices"></p>
-
 <p>Understanding the short timeline of mobile frameworks makes every modern tool choice click immediately:</p>
 
 <div class="lz-flow">
@@ -515,8 +513,6 @@ D. Exempt from Final Exam because on-going score is above 8.0.<br>
 <p>Hãy hình dung bạn mở một quán cà phê nhỏ và cần in thực đơn bằng hai thứ tiếng: tiếng Việt và tiếng Anh. Bạn có thể thuê hai người viết hai cuốn thực đơn hoàn toàn riêng rẽ — cách này vẫn chạy được, nhưng mỗi lần bạn đổi giá một ly trà đào hay thêm món mới, bạn phải sửa ở hai chỗ khác nhau, rất dễ quên một bên và tốn gấp đôi công sức. Thế giới lập trình di động cũng gặp đúng bài toán đó kể từ khi điện thoại thông minh bùng nổ: người dùng chia làm hai hệ điều hành hoàn toàn tách biệt là <strong>iOS</strong> (iPhone của Apple) và <strong>Android</strong> (Google cùng các hãng phần cứng).</p>
 <p>Với cách làm <strong>native (thuần nền tảng)</strong>, doanh nghiệp xây hai ứng dụng riêng biệt bằng ngôn ngữ và bộ công cụ của từng hãng: Swift (trước đây là Objective-C) cùng Xcode cho iOS, và Kotlin (trước đây là Java) cùng Android Studio cho Android. Ứng dụng native tận dụng trực tiếp mọi phần cứng mới nhất và cho cảm giác mượt nhất theo đúng chuẩn hệ điều hành, nhưng một nhóm nhỏ sẽ phải viết, kiểm thử và sửa cùng một tính năng tới hai lần.</p>
 <p><strong>Phát triển di động đa nền tảng (multiplatform / cross-platform)</strong> ra đời để giải bài toán đó: bạn viết <em>một bộ mã nguồn chung (codebase)</em> rồi xuất ra ứng dụng chạy trên cả iOS lẫn Android. <strong>React Native</strong> là lời giải của Facebook (nay là Meta) dành cho lập trình viên JavaScript và React: thay vì nhét một trang web giả làm ứng dụng vào khung trình duyệt thu nhỏ, React Native vẽ ra các thành phần giao diện <strong>native thật</strong> của hệ điều hành (<code>UIView</code> trên iOS, <code>android.view.View</code> trên Android) được điều khiển từ mã JavaScript của bạn.</p>
-
-<p><img src="https://media.cuongthai.com/images/academy/MMA301/mma301-d0-7-bat-dau-tai-day-a1.webp" alt="Một bộ mã nguồn React Native duy nhất phân nhánh thành giao diện native thật trên cả điện thoại iOS và Android"></p>
 
 <p>Nhìn nhanh dòng thời gian lịch sử, bạn sẽ hiểu ngay vì sao hôm nay chúng ta dùng React Native kết hợp với Expo:</p>
 

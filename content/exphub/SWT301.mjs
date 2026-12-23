@@ -59,7 +59,7 @@ class CalculatorTest {
     noteContent: `
 <span class="eyebrow">Hướng dẫn cài đặt · SWT301</span>
 <h2>Môi trường kiểm thử: JUnit + Selenium</h2>
-<p class="lead">SWT301 dạy <strong>chứng minh phần mềm chạy đúng</strong>. Bạn cần: <strong>JDK</strong> (chạy Java), một <strong>IDE</strong> (IntelliJ IDEA — Community bản miễn phí), <strong>Maven</strong> để kéo thư viện, rồi 2 công cụ test cốt lõi: <strong>JUnit 5</strong> cho unit test và <strong>Selenium</strong> cho UI test tự động.</p>
+<p class="lead">SWT301 dạy <strong>chứng minh phần mềm chạy đúng</strong>. Bạn cần: <strong>JDK</strong> (chạy Java), một <strong>IDE</strong> (IntelliJ IDEA — phần lõi miễn phí), <strong>Maven</strong> để kéo thư viện, rồi 2 công cụ test cốt lõi: <strong>JUnit 5</strong> cho unit test và <strong>Selenium</strong> cho UI test tự động.</p>
 
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">1</div><div class="lz-t">JDK 17</div><div class="lz-d">chạy Java</div></div>
@@ -77,11 +77,11 @@ class CalculatorTest {
 </a>
 <div class="note-ct">Kiểm tra: mở terminal gõ <code>java -version</code> → ra <code>17.x</code> là được.</div>
 
-<h3>🅑 Bước 2 — Cài IntelliJ IDEA (Community)</h3>
-<p>IntelliJ có sẵn Maven, chạy JUnit bằng một cú nhấp, và hiện <strong>xanh/đỏ</strong> ngay cho từng test. Bản Community miễn phí là đủ cho môn này.</p>
+<h3>🅑 Bước 2 — Cài IntelliJ IDEA</h3>
+<p>IntelliJ có sẵn Maven, chạy JUnit bằng một cú nhấp, và hiện <strong>xanh/đỏ</strong> ngay cho từng test. Từ bản 2025.3 chỉ còn một bản tải; phần lõi miễn phí (bản Community cũ) là đủ cho môn này.</p>
 <a class="link-card dl" href="https://www.jetbrains.com/idea/download/" target="_blank" rel="noopener">
   <span class="lc-ico">⬇️</span>
-  <span class="lc-body"><span class="lc-title">IntelliJ IDEA Community (miễn phí)</span><span class="lc-sub">jetbrains.com · kéo xuống mục "Community Edition"</span></span>
+  <span class="lc-body"><span class="lc-title">IntelliJ IDEA (phần lõi miễn phí)</span><span class="lc-sub">jetbrains.com · một bản tải duy nhất cho Windows/macOS/Linux</span></span>
   <span class="lc-cta">TẢI VỀ →</span>
 </a>
 

@@ -751,7 +751,7 @@ ${OUT63_YT_A}
   <li>Without <code>@JoinColumn</code> it is worse: Hibernate invents a join table <code>labs_rules</code> (look at the table list) and inserts a link row per child, exactly like a many-to-many.</li>
   <li>Rule: map the child side with <code>@ManyToOne</code>; add <code>@OneToMany(mappedBy = …)</code> only when you really need the collection.</li>
 </ul>
-<p><strong>D — removing only from the <code>mappedBy</code> list does nothing.</strong></p>
+<p><strong>D — without <code>orphanRemoval</code>, removing only from the <code>mappedBy</code> list does nothing.</strong> (With <code>orphanRemoval = true</code>, as on the <code>Lab</code> of section 4, the same call deletes the row.)</p>
 ${OUT63_YT_D}
 <p>In D, <code>lab.getBookings().remove(b)</code> produced no SQL at all: the list is the inverse side, and Hibernate only writes what the owning side (<code>Booking.lab</code>) says — <code>lab_id</code> is still <code>1</code>. In D2 the helper method also calls <code>b.setLab(null)</code>, and the <code>UPDATE</code> appears. Keep both sides in sync with <code>addBooking</code>/<code>removeBooking</code> helpers on the parent.</p>
 <p><strong>C — <code>CascadeType.REMOVE</code> on <code>@ManyToMany</code> deletes the other "parent".</strong> AI-03 and SEC-04 share the Arduino.</p>
@@ -906,7 +906,7 @@ ${OUT63_YT_A}
   <li>Không có <code>@JoinColumn</code> còn tệ hơn: Hibernate tự đặt ra bảng nối <code>labs_rules</code> (xem danh sách bảng) và chèn một dòng liên kết cho mỗi con, y như quan hệ nhiều-nhiều.</li>
   <li>Quy tắc: ánh xạ phía con bằng <code>@ManyToOne</code>; chỉ thêm <code>@OneToMany(mappedBy = …)</code> khi thật sự cần danh sách.</li>
 </ul>
-<p><strong>D — chỉ gỡ khỏi danh sách <code>mappedBy</code> thì không có gì xảy ra.</strong></p>
+<p><strong>D — không khai <code>orphanRemoval</code> thì chỉ gỡ khỏi danh sách <code>mappedBy</code> là không có gì xảy ra.</strong> (Có <code>orphanRemoval = true</code> như lớp <code>Lab</code> ở mục 4 thì đúng lời gọi đó xoá luôn dòng.)</p>
 ${OUT63_YT_D}
 <p>Ở D, <code>lab.getBookings().remove(b)</code> không sinh câu SQL nào: danh sách là phía nghịch đảo, Hibernate chỉ ghi theo phía sở hữu (<code>Booking.lab</code>) — <code>lab_id</code> vẫn là <code>1</code>. Ở D2, hàm tiện ích gọi thêm <code>b.setLab(null)</code>, và câu <code>UPDATE</code> xuất hiện. Hãy giữ hai phía đồng bộ bằng hàm <code>addBooking</code>/<code>removeBooking</code> đặt ở phía cha.</p>
 <p><strong>C — <code>CascadeType.REMOVE</code> trên <code>@ManyToMany</code> xoá luôn "phía cha" bên kia.</strong> AI-03 và SEC-04 dùng chung bo Arduino.</p>

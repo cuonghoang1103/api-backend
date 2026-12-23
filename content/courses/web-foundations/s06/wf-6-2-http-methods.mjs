@@ -137,16 +137,16 @@ ${ra(OUT['_t6/out/form-put'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">method / verb</span><span class="v">phương thức — request định làm gì.</span></div>
-  <div class="kv"><span class="k">resource</span><span class="v">tài nguyên — thứ mà đường dẫn gọi tên.</span></div>
-  <div class="kv"><span class="k">collection / item</span><span class="v">tập hợp / một phần tử — <code>/products</code> và <code>/products/2</code>.</span></div>
-  <div class="kv"><span class="k">safe</span><span class="v">an toàn — không đổi trạng thái máy chủ.</span></div>
-  <div class="kv"><span class="k">idempotent</span><span class="v">lặp lại vẫn cùng trạng thái.</span></div>
-  <div class="kv"><span class="k">replace vs partial update</span><span class="v">thay toàn bộ (PUT) và sửa một phần (PATCH).</span></div>
-  <div class="kv"><span class="k">405 Method Not Allowed</span><span class="v">địa chỉ không nhận method này; header Allow kể các method được.</span></div>
-  <div class="kv"><span class="k">prefetch</span><span class="v">tải trước — trình duyệt tự gửi GET cho link có thể sắp bấm.</span></div>
-  <div class="kv"><span class="k">idempotency key</span><span class="v">khoá chống lặp — mã duy nhất để máy chủ không xử lý một POST hai lần.</span></div>
-  <div class="kv"><span class="k">form resubmission</span><span class="v">gửi lại form — tải lại trang kết quả của POST.</span></div>
+  <div class="kv"><span class="k">method / verb</span><span class="v">phương thức — what the request wants to do.</span></div>
+  <div class="kv"><span class="k">resource</span><span class="v">tài nguyên — the thing the path names.</span></div>
+  <div class="kv"><span class="k">collection / item</span><span class="v">tập hợp / một phần tử — <code>/products</code> and <code>/products/2</code>.</span></div>
+  <div class="kv"><span class="k">safe</span><span class="v">an toàn — does not change the server's state.</span></div>
+  <div class="kv"><span class="k">idempotent</span><span class="v">lặp lại vẫn cùng trạng thái — repeating it leaves the same state.</span></div>
+  <div class="kv"><span class="k">replace vs partial update</span><span class="v">thay toàn bộ (PUT) và sửa một phần (PATCH) — PUT replaces everything, PATCH changes a part.</span></div>
+  <div class="kv"><span class="k">405 Method Not Allowed</span><span class="v">The address does not accept this method; the Allow header lists the ones it does.</span></div>
+  <div class="kv"><span class="k">prefetch</span><span class="v">tải trước — the browser sends a GET for a link you may click next.</span></div>
+  <div class="kv"><span class="k">idempotency key</span><span class="v">khoá chống lặp — a unique code so the server does not process a POST twice.</span></div>
+  <div class="kv"><span class="k">form resubmission</span><span class="v">gửi lại form — reloading the result page of a POST.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

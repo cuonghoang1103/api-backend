@@ -108,7 +108,7 @@ wiredTiger</div>
 <h3>Licences in plain words</h3>
 <table>
 <tr><th></th><th>SQL Server</th><th>MySQL</th><th>PostgreSQL</th><th>MongoDB</th></tr>
-<tr><td>Free use</td><td>Express (databases ≤ 10 GB), Developer (not for production)</td><td>Community edition, GPL v2</td><td>any use, PostgreSQL Licence</td><td>Community edition, SSPL</td></tr>
+<tr><td>Free use</td><td>Express (databases ≤ 10 GB through 2022, 50 GB from 2025), Developer (not for production)</td><td>Community edition, GPL v2</td><td>any use, PostgreSQL Licence</td><td>Community edition, SSPL</td></tr>
 <tr><td>Production at scale</td><td>paid per CPU core (Standard / Enterprise)</td><td>free, or paid Enterprise</td><td>free</td><td>free self-hosted; paid Atlas / Enterprise</td></tr>
 <tr><td>Source</td><td>closed</td><td>open (GPL)</td><td>open (permissive, like MIT/BSD)</td><td>available (SSPL, not OSI-approved)</td></tr>
 <tr><td>Who decides</td><td>Microsoft</td><td>Oracle (MariaDB is the fork)</td><td>a community</td><td>MongoDB Inc.</td></tr>
@@ -218,7 +218,7 @@ wiredTiger</div>
 <h3>Giấy phép nói bằng lời thường</h3>
 <table>
 <tr><th></th><th>SQL Server</th><th>MySQL</th><th>PostgreSQL</th><th>MongoDB</th></tr>
-<tr><td>Dùng miễn phí</td><td>Express (database ≤ 10 GB), Developer (không dùng production)</td><td>bản Community, GPL v2</td><td>mọi mục đích, giấy phép PostgreSQL</td><td>bản Community, SSPL</td></tr>
+<tr><td>Dùng miễn phí</td><td>Express (database ≤ 10 GB tới bản 2022, 50 GB từ bản 2025), Developer (không dùng production)</td><td>bản Community, GPL v2</td><td>mọi mục đích, giấy phép PostgreSQL</td><td>bản Community, SSPL</td></tr>
 <tr><td>Production quy mô lớn</td><td>trả tiền theo nhân CPU (Standard / Enterprise)</td><td>miễn phí, hoặc Enterprise trả phí</td><td>miễn phí</td><td>tự chạy miễn phí; Atlas / Enterprise trả phí</td></tr>
 <tr><td>Mã nguồn</td><td>đóng</td><td>mở (GPL)</td><td>mở (thoáng, kiểu MIT/BSD)</td><td>công khai (SSPL, không được OSI công nhận)</td></tr>
 <tr><td>Ai quyết định</td><td>Microsoft</td><td>Oracle (MariaDB là nhánh tách)</td><td>một cộng đồng</td><td>MongoDB Inc.</td></tr>

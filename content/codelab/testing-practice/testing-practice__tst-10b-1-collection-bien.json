@@ -1,0 +1,730 @@
+{
+  "trackSlug": "testing-practice",
+  "moduleSlug": "tst-10b-1-collection-bien",
+  "lesson": {
+    "course": "testing",
+    "slug": "tst-10b-1-collection-bien"
+  },
+  "exercises": [
+    {
+      "title": "Collection, environment, scope: where does each thing belong?",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "environment",
+        "collection variable",
+        "global",
+        "exit code"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "testing",
+        "postman"
+      ],
+      "problemHtml": "<p>Your team keeps the LabFlow Lite collection in git and runs it on three machines. Choose where each value belongs and what the tool will do.</p><p><i>This set has 6 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhóm bạn giữ collection LabFlow Lite trong git và chạy trên ba nơi. Chọn chỗ đặt cho từng giá trị và đoán đúng việc công cụ sẽ làm.</p><p><i>Bộ này có 6 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Ask \"does this value change when I run on another machine?\" If yes, it belongs to an environment.|||Hỏi \"chạy ở máy khác thì giá trị này có đổi không?\" Có thì nó thuộc về environment.",
+        "The narrower the scope, the stronger it is; the weakest one only wins when nobody else defines the name.|||Tầng càng hẹp càng mạnh; tầng yếu nhất chỉ thắng khi không tầng nào khác định nghĩa tên đó."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Collection, environment, scope: where does each thing belong?\n\nAnswer in the answer panel (no code needed).\n\n1. The API runs on localhost:43180 for you, on another host for staging and on a third one in CI. Where does baseUrl go?API chạy ở localhost:43180 trên máy bạn, ở máy chủ khác cho staging và máy thứ ba trong CI. Đặt baseUrl ở đâu?\n2. A test script saves the id of the new booking so that later requests can use {{bookingId}}. Which call fits this collection only, also when somebody sends the requests one by one with the Send button?Test script lưu id của lượt đặt mới để các request sau dùng {{bookingId}}. Lời gọi nào chỉ ảnh hưởng tới collection này, và vẫn đúng khi có người bấm Send từng request?\n3. In which order does Postman run the requests of a collection that has folders?Collection có nhiều folder thì Postman chạy request theo thứ tự nào?\n4. Somebody deletes baseUrl from the staging environment. A forgotten global with the same name still holds an old host. What happens?Ai đó xoá baseUrl khỏi environment staging. Một biến global cùng tên bị bỏ quên vẫn giữ địa chỉ máy chủ cũ. Chuyện gì xảy ra?\n5. What does Supertest (Chapter 5) need that a Postman collection does not?Supertest (Chương 5) cần thứ gì mà collection Postman không cần?\n6. newman run finishes with 41 green assertions and 1 red one. What does the CI job see?newman run kết thúc với 41 assertion xanh và 1 đỏ. Job CI thấy gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Collection, environment, scope: where does each thing belong? — answer key\n\n1. The API runs on localhost:43180 for you, on another host for staging and on a third one in CI. Where does baseUrl go?API chạy ở localhost:43180 trên máy bạn, ở máy chủ khác cho staging và máy thứ ba trong CI. Đặt baseUrl ở đâu?\n   Answer: b) In one environment file per machine\n   The requests are the same everywhere, only the place changes. One environment per place means nobody edits the collection. A global leaks into every other collection of the workspace.VI: Request ở đâu cũng như nhau, chỉ nơi chạy thay đổi. Mỗi nơi một environment thì không ai phải sửa collection. Biến global tràn sang mọi collection khác của workspace.\n\n2. A test script saves the id of the new booking so that later requests can use {{bookingId}}. Which call fits this collection only, also when somebody sends the requests one by one with the Send button?Test script lưu id của lượt đặt mới để các request sau dùng {{bookingId}}. Lời gọi nào chỉ ảnh hưởng tới collection này, và vẫn đúng khi có người bấm Send từng request?\n   Answer: d) pm.collectionVariables.set('bookingId', b.id)\n   A collection variable is stored with the collection, so it is still there when the next request is sent by hand. pm.variables.set lives only until the end of one run: it works in Newman, but after a single Send it is gone. A global would work too, but it leaks into every other collection of the workspace. pm.request.set does not exist.VI: Biến collection được lưu cùng collection nên request sau gửi bằng tay vẫn thấy. pm.variables.set chỉ sống tới hết một lượt chạy: trong Newman thì được, còn bấm Send một lần là mất. Biến global cũng chạy được nhưng tràn sang mọi collection khác của workspace. pm.request.set không tồn tại.\n\n3. In which order does Postman run the requests of a collection that has folders?Collection có nhiều folder thì Postman chạy request theo thứ tự nào?\n   Answer: c) From top to bottom, folder after folder\n   That is why the folders are called 0 Setup, 1 Auth, 2 Bookings: login must come before the requests that need the token.VI: Vì thế các folder mang tên 0 Setup, 1 Auth, 2 Bookings: đăng nhập phải đứng trước các request cần token.\n\n4. Somebody deletes baseUrl from the staging environment. A forgotten global with the same name still holds an old host. What happens?Ai đó xoá baseUrl khỏi environment staging. Một biến global cùng tên bị bỏ quên vẫn giữ địa chỉ máy chủ cũ. Chuyện gì xảy ra?\n   Answer: b) The requests silently go to the old host\n   The global was harmless only because a stronger scope hid it. When that scope is gone, the global becomes the winner, and nothing tells you.VI: Biến global vô hại chỉ vì có tầng mạnh hơn che nó. Tầng đó mất đi là global thắng, và không có gì báo cho bạn biết.\n\n5. What does Supertest (Chapter 5) need that a Postman collection does not?Supertest (Chương 5) cần thứ gì mà collection Postman không cần?\n   Answer: d) The app object, imported from the source code\n   Supertest tests from inside, so it must be able to import the app. A collection needs only a URL; the API may be written in Java or .NET by another company.VI: Supertest test từ bên trong nên phải import được app. Collection chỉ cần một URL; API có thể do công ty khác viết bằng Java hay .NET.\n\n6. newman run finishes with 41 green assertions and 1 red one. What does the CI job see?newman run kết thúc với 41 assertion xanh và 1 đỏ. Job CI thấy gì?\n   Answer: a) Exit code 1, so the step fails\n   One failed assertion is enough for exit code 1. CI looks only at that number.VI: Một assertion đỏ là đủ để mã thoát bằng 1. CI chỉ nhìn con số đó.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>b)</b> In one environment file per machine</p><p>The requests are the same everywhere, only the place changes. One environment per place means nobody edits the collection. A global leaks into every other collection of the workspace.</p><p><i>VI: Request ở đâu cũng như nhau, chỉ nơi chạy thay đổi. Mỗi nơi một environment thì không ai phải sửa collection. Biến global tràn sang mọi collection khác của workspace.</i></p></li><li><p><b>d)</b> <code>pm.collectionVariables.set('bookingId', b.id)</code></p><p>A collection variable is stored with the collection, so it is still there when the next request is sent by hand. pm.variables.set lives only until the end of one run: it works in Newman, but after a single Send it is gone. A global would work too, but it leaks into every other collection of the workspace. pm.request.set does not exist.</p><p><i>VI: Biến collection được lưu cùng collection nên request sau gửi bằng tay vẫn thấy. pm.variables.set chỉ sống tới hết một lượt chạy: trong Newman thì được, còn bấm Send một lần là mất. Biến global cũng chạy được nhưng tràn sang mọi collection khác của workspace. pm.request.set không tồn tại.</i></p></li><li><p><b>c)</b> From top to bottom, folder after folder</p><p>That is why the folders are called 0 Setup, 1 Auth, 2 Bookings: login must come before the requests that need the token.</p><p><i>VI: Vì thế các folder mang tên 0 Setup, 1 Auth, 2 Bookings: đăng nhập phải đứng trước các request cần token.</i></p></li><li><p><b>b)</b> The requests silently go to the old host</p><p>The global was harmless only because a stronger scope hid it. When that scope is gone, the global becomes the winner, and nothing tells you.</p><p><i>VI: Biến global vô hại chỉ vì có tầng mạnh hơn che nó. Tầng đó mất đi là global thắng, và không có gì báo cho bạn biết.</i></p></li><li><p><b>d)</b> The app object, imported from the source code</p><p>Supertest tests from inside, so it must be able to import the app. A collection needs only a URL; the API may be written in Java or .NET by another company.</p><p><i>VI: Supertest test từ bên trong nên phải import được app. Collection chỉ cần một URL; API có thể do công ty khác viết bằng Java hay .NET.</i></p></li><li><p><b>a)</b> Exit code 1, so the step fails</p><p>One failed assertion is enough for exit code 1. CI looks only at that number.</p><p><i>VI: Một assertion đỏ là đủ để mã thoát bằng 1. CI chỉ nhìn con số đó.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>The API runs on <code>localhost:43180</code> for you, on another host for staging and on a third one in CI. Where does <code>baseUrl</code> go?</p><p style=\"opacity:.75;font-size:.92em\"><i>API chạy ở <code>localhost:43180</code> trên máy bạn, ở máy chủ khác cho staging và máy thứ ba trong CI. Đặt <code>baseUrl</code> ở đâu?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "In a global variable shared by the whole workspace"
+              },
+              {
+                "ma": "b",
+                "noiDung": "In one environment file per machine"
+              },
+              {
+                "ma": "c",
+                "noiDung": "In the pre-request script of the first request"
+              },
+              {
+                "ma": "d",
+                "noiDung": "In the collection variables, edited before each run"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The requests are the same everywhere, only the place changes. One environment per place means nobody edits the collection. A global leaks into every other collection of the workspace.</p><p><i>VI: Request ở đâu cũng như nhau, chỉ nơi chạy thay đổi. Mỗi nơi một environment thì không ai phải sửa collection. Biến global tràn sang mọi collection khác của workspace.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p>A test script saves the id of the new booking so that later requests can use <code>{{bookingId}}</code>. Which call fits this collection only, also when somebody sends the requests one by one with the Send button?</p><p style=\"opacity:.75;font-size:.92em\"><i>Test script lưu id của lượt đặt mới để các request sau dùng <code>{{bookingId}}</code>. Lời gọi nào chỉ ảnh hưởng tới collection này, và vẫn đúng khi có người bấm Send từng request?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<code>pm.globals.set('bookingId', b.id)</code>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<code>pm.request.set('bookingId', b.id)</code>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<code>pm.variables.set('bookingId', b.id)</code>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<code>pm.collectionVariables.set('bookingId', b.id)</code>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>A collection variable is stored with the collection, so it is still there when the next request is sent by hand. pm.variables.set lives only until the end of one run: it works in Newman, but after a single Send it is gone. A global would work too, but it leaks into every other collection of the workspace. pm.request.set does not exist.</p><p><i>VI: Biến collection được lưu cùng collection nên request sau gửi bằng tay vẫn thấy. pm.variables.set chỉ sống tới hết một lượt chạy: trong Newman thì được, còn bấm Send một lần là mất. Biến global cũng chạy được nhưng tràn sang mọi collection khác của workspace. pm.request.set không tồn tại.</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p>In which order does Postman run the requests of a collection that has folders?</p><p style=\"opacity:.75;font-size:.92em\"><i>Collection có nhiều folder thì Postman chạy request theo thứ tự nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "GET requests first, then the ones that change data"
+              },
+              {
+                "ma": "b",
+                "noiDung": "All folders at the same time, one thread each"
+              },
+              {
+                "ma": "c",
+                "noiDung": "From top to bottom, folder after folder"
+              },
+              {
+                "ma": "d",
+                "noiDung": "In alphabetical order of the request names"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>That is why the folders are called 0 Setup, 1 Auth, 2 Bookings: login must come before the requests that need the token.</p><p><i>VI: Vì thế các folder mang tên 0 Setup, 1 Auth, 2 Bookings: đăng nhập phải đứng trước các request cần token.</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p>Somebody deletes <code>baseUrl</code> from the staging environment. A forgotten global with the same name still holds an old host. What happens?</p><p style=\"opacity:.75;font-size:.92em\"><i>Ai đó xoá <code>baseUrl</code> khỏi environment staging. Một biến global cùng tên bị bỏ quên vẫn giữ địa chỉ máy chủ cũ. Chuyện gì xảy ra?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The requests are sent to localhost by default"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The requests silently go to the old host"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Postman stops and asks for the missing value"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The run fails because two scopes used the same name"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The global was harmless only because a stronger scope hid it. When that scope is gone, the global becomes the winner, and nothing tells you.</p><p><i>VI: Biến global vô hại chỉ vì có tầng mạnh hơn che nó. Tầng đó mất đi là global thắng, và không có gì báo cho bạn biết.</i></p>"
+          },
+          {
+            "ma": "c5",
+            "de": "<p>What does Supertest (Chapter 5) need that a Postman collection does not?</p><p style=\"opacity:.75;font-size:.92em\"><i>Supertest (Chương 5) cần thứ gì mà collection Postman không cần?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "An account on a cloud service"
+              },
+              {
+                "ma": "b",
+                "noiDung": "A server that is already running and reachable by URL"
+              },
+              {
+                "ma": "c",
+                "noiDung": "A person who clicks the Send button"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The app object, imported from the source code"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Supertest tests from inside, so it must be able to import the app. A collection needs only a URL; the API may be written in Java or .NET by another company.</p><p><i>VI: Supertest test từ bên trong nên phải import được app. Collection chỉ cần một URL; API có thể do công ty khác viết bằng Java hay .NET.</i></p>"
+          },
+          {
+            "ma": "c6",
+            "de": "<p><code>newman run</code> finishes with 41 green assertions and 1 red one. What does the CI job see?</p><p style=\"opacity:.75;font-size:.92em\"><i><code>newman run</code> kết thúc với 41 assertion xanh và 1 đỏ. Job CI thấy gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Exit code 1, so the step fails"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Exit code 0, because most assertions are green"
+              },
+              {
+                "ma": "c",
+                "noiDung": "No exit code; CI has to read the table"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Exit code 42, the number of assertions"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>One failed assertion is enough for exit code 1. CI looks only at that number.</p><p><i>VI: Một assertion đỏ là đủ để mã thoát bằng 1. CI chỉ nhìn con số đó.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Putting baseUrl in the collection \"for now\": the first person who runs it from a laptop writes into the customer’s UAT data.|||Đặt baseUrl trong collection \"tạm vậy\": người đầu tiên chạy từ laptop sẽ ghi vào dữ liệu UAT của khách."
+        },
+        {
+          "loi": "Using globals to pass values between requests: another collection with the same variable name overwrites them.|||Dùng global để chuyền giá trị giữa các request: collection khác trùng tên biến sẽ ghi đè."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Which value is really sent? Eight variables, five scopes",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "variable scope",
+        "local",
+        "data row"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "testing",
+        "postman"
+      ],
+      "problemHtml": "<p>Each row is one variable. The columns show the value it has in each scope; an empty cell means the scope does not define it. Fill in the value that <code>{{name}}</code> becomes when the request is sent.</p><p><i>This set has 1 table. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mỗi hàng là một biến. Các cột ghi giá trị của nó ở từng tầng; ô trống nghĩa là tầng đó không định nghĩa. Điền giá trị mà <code>{{name}}</code> trở thành lúc gửi request.</p><p><i>Bộ này có 1 bảng. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Cover the global column with your hand first: it can only win when every other cell is empty.|||Che cột global trước đã: nó chỉ thắng khi mọi ô khác trống.",
+        "A row of the data file beats the environment, but a value set by pm.variables.set beats the data row.|||Một dòng của tệp dữ liệu thắng environment, nhưng giá trị đặt bằng pm.variables.set thắng dòng dữ liệu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Which value is really sent? Eight variables, five scopes\n\nAnswer in the answer panel (no code needed).\n\n1. Fill the last column.Điền cột cuối.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Which value is really sent? Eight variables, five scopes — answer key\n\n1. Fill the last column.Điền cột cuối.\n   - r1.sent: C1\n   - r2.sent: E2\n   - r3.sent: D3\n   - r4.sent: G4\n   - r5.sent: L5\n   - r6.sent: L6\n   - r7.sent: D7\n   - r8.sent: L8\n   Read each row from the strongest scope to the weakest: local, data, environment, collection, global. The first one that has a value wins. The lesson measured the same order with four Newman runs.VI: Đọc mỗi hàng từ tầng mạnh nhất tới yếu nhất: local, data, environment, collection, global. Tầng đầu tiên có giá trị là thắng. Bài học đã đo đúng thứ tự này bằng bốn lượt Newman.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Read each row from the strongest scope to the weakest: local, data, environment, collection, global. The first one that has a value wins. The lesson measured the same order with four Newman runs.</p><p><i>VI: Đọc mỗi hàng từ tầng mạnh nhất tới yếu nhất: local, data, environment, collection, global. Tầng đầu tiên có giá trị là thắng. Bài học đã đo đúng thứ tự này bằng bốn lượt Newman.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<p>Fill the last column.</p><p style=\"opacity:.75;font-size:.92em\"><i>Điền cột cuối.</i></p>",
+            "cot": [
+              {
+                "ma": "global",
+                "ten": "global"
+              },
+              {
+                "ma": "collection",
+                "ten": "collection"
+              },
+              {
+                "ma": "environment",
+                "ten": "environment"
+              },
+              {
+                "ma": "data",
+                "ten": "data row"
+              },
+              {
+                "ma": "local",
+                "ten": "local"
+              },
+              {
+                "ma": "sent",
+                "ten": "sent value"
+              }
+            ],
+            "hang": [
+              {
+                "ma": "r1",
+                "o": {
+                  "global": "G1",
+                  "collection": "C1",
+                  "environment": "",
+                  "data": "",
+                  "local": ""
+                }
+              },
+              {
+                "ma": "r2",
+                "o": {
+                  "global": "G2",
+                  "collection": "C2",
+                  "environment": "E2",
+                  "data": "",
+                  "local": ""
+                }
+              },
+              {
+                "ma": "r3",
+                "o": {
+                  "global": "",
+                  "collection": "C3",
+                  "environment": "E3",
+                  "data": "D3",
+                  "local": ""
+                }
+              },
+              {
+                "ma": "r4",
+                "o": {
+                  "global": "G4",
+                  "collection": "",
+                  "environment": "",
+                  "data": "",
+                  "local": ""
+                }
+              },
+              {
+                "ma": "r5",
+                "o": {
+                  "global": "",
+                  "collection": "",
+                  "environment": "E5",
+                  "data": "D5",
+                  "local": "L5"
+                }
+              },
+              {
+                "ma": "r6",
+                "o": {
+                  "global": "G6",
+                  "collection": "",
+                  "environment": "",
+                  "data": "",
+                  "local": "L6"
+                }
+              },
+              {
+                "ma": "r7",
+                "o": {
+                  "global": "G7",
+                  "collection": "",
+                  "environment": "",
+                  "data": "D7",
+                  "local": ""
+                }
+              },
+              {
+                "ma": "r8",
+                "o": {
+                  "global": "",
+                  "collection": "C8",
+                  "environment": "E8",
+                  "data": "",
+                  "local": "L8"
+                }
+              }
+            ],
+            "dapAn": {
+              "r1.sent": "C1",
+              "r2.sent": "E2",
+              "r3.sent": "D3",
+              "r4.sent": "G4",
+              "r5.sent": "L5",
+              "r6.sent": "L6",
+              "r7.sent": "D7",
+              "r8.sent": "L8"
+            },
+            "giaiThich": "<p>Read each row from the strongest scope to the weakest: local, data, environment, collection, global. The first one that has a value wins. The lesson measured the same order with four Newman runs.</p><p><i>VI: Đọc mỗi hàng từ tầng mạnh nhất tới yếu nhất: local, data, environment, collection, global. Tầng đầu tiên có giá trị là thắng. Bài học đã đo đúng thứ tự này bằng bốn lượt Newman.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Thinking \"global\" means the most powerful. In Postman it is the weakest scope.|||Tưởng \"global\" là mạnh nhất. Trong Postman nó là tầng yếu nhất."
+        },
+        {
+          "loi": "Choosing the last value that was set. The scope decides, not the time.|||Chọn giá trị được đặt sau cùng. Tầng quyết định, không phải thời điểm."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Write replaceIn: fill {{variables}} the way Postman does",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "variable substitution",
+        "scope order",
+        "hasOwnProperty"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "testing",
+        "postman"
+      ],
+      "problemHtml": "<p>Write <code>replaceIn(text, scopes)</code>. <code>scopes</code> is an object that may have the keys <code>global</code>, <code>collection</code>, <code>environment</code>, <code>data</code>, <code>local</code>; each holds plain <code>{ name: value }</code> pairs. Replace every <code>{{name}}</code> by the value of the strongest scope that defines it.</p>\n<p>Two details decide whether your version behaves like the real one: a name that no scope defines stays in the text exactly as written, braces included, and a value such as <code>0</code> or an empty string is still a value. (Postman also fills variables inside a value; here one pass is enough.)</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the new text.</li>\n  <li>Scopes may be missing; do not throw.</li>\n</ul>",
+      "problemHtmlVi": "<p>Viết <code>replaceIn(text, scopes)</code>. <code>scopes</code> là object có thể có các khoá <code>global</code>, <code>collection</code>, <code>environment</code>, <code>data</code>, <code>local</code>; mỗi khoá giữ các cặp <code>{ tên: giá trị }</code>. Thay mọi <code>{{tên}}</code> bằng giá trị của tầng mạnh nhất có định nghĩa tên đó.</p>\n<p>Hai chi tiết quyết định bản của bạn có giống bản thật không: tên không tầng nào định nghĩa thì giữ nguyên trong chuỗi, cả ngoặc nhọn; và giá trị như <code>0</code> hay chuỗi rỗng vẫn là một giá trị. (Postman còn điền tiếp biến nằm trong giá trị; ở đây thay một lượt là đủ.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về chuỗi mới.</li>\n  <li>Có thể thiếu vài tầng; không được ném lỗi.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "replaceIn('{{baseUrl}}/api/bookings/{{bookingId}}', { environment: { baseUrl: 'http://localhost:43180' }, collection: { bookingId: 7 } })",
+          "output": "\"http://localhost:43180/api/bookings/7\"",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Loop over ORDER and return at the first scope that has the name.|||Lặp qua ORDER và return ngay ở tầng đầu tiên có tên đó.",
+        "The callback of String.replace receives the whole match first. Returning it leaves the text unchanged.|||Hàm truyền cho String.replace nhận cả đoạn khớp ở tham số đầu. Trả lại nó là giữ nguyên chuỗi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "// Strongest first / tầng mạnh nhất đứng trước\nconst ORDER = ['local', 'data', 'environment', 'collection', 'global'];\n\nfunction replaceIn(text, scopes) {\n  // TODO: only the environment is used so far\n  return text.replace(/\\{\\{([^{}]+)\\}\\}/g, (all, name) => scopes.environment[name]);\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "// Strongest first / tầng mạnh nhất đứng trước\nconst ORDER = ['local', 'data', 'environment', 'collection', 'global'];\n\nfunction replaceIn(text, scopes) {\n  return text.replace(/\\{\\{([^{}]+)\\}\\}/g, (all, name) => {\n    for (const scope of ORDER) {\n      const values = scopes[scope];\n      // ask \"is it defined?\", not \"is it truthy?\": 0 and '' are real values\n      if (values && Object.prototype.hasOwnProperty.call(values, name)) return String(values[name]);\n    }\n    return all; // unknown name: Postman sends the braces as they are\n  });\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The order of the array is the rule of the lesson. An unknown name is left alone on purpose: you can then find the braces in the log and know which variable was misspelt.</p>",
+      "solutionExplanationHtmlVi": "<p>Thứ tự trong mảng chính là luật của bài học. Tên lạ được để nguyên là có chủ ý: nhờ vậy bạn thấy cặp ngoặc nhọn trong log và biết biến nào bị gõ sai.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: replaceIn('{{baseUrl}}/api/bookings/{{bookingId}}', { environment: { baseUrl: 'http://l...",
+              "vi": "Ca 1"
+            },
+            "goi": "replaceIn('{{baseUrl}}/api/bookings/{{bookingId}}', { environment: { baseUrl: 'http://localhost:43180' }, collection: { bookingId: 7 } })",
+            "mongDoi": "http://localhost:43180/api/bookings/7"
+          },
+          {
+            "moTa": {
+              "en": "Case 2: replaceIn('who={{who}}', { global: { who: 'global' }, collection: { who: 'collection' }...",
+              "vi": "Ca 2"
+            },
+            "goi": "replaceIn('who={{who}}', { global: { who: 'global' }, collection: { who: 'collection' }, environment: { who: 'environment' }, data: { who: 'data' } })",
+            "mongDoi": "who=data"
+          },
+          {
+            "moTa": {
+              "en": "A misspelt name stays as it is",
+              "vi": "Tên gõ sai thì giữ nguyên"
+            },
+            "goi": "replaceIn('/api/bookings/{{bookingID}}', { collection: { bookingId: 7 } })",
+            "mongDoi": "/api/bookings/{{bookingID}}"
+          },
+          {
+            "moTa": {
+              "en": "0 and empty text are values",
+              "vi": "0 và chuỗi rỗng là giá trị"
+            },
+            "goi": "replaceIn('seats={{seats}}&note={{note}}', { collection: { seats: 20, note: 'x' }, data: { seats: 0, note: '' } })",
+            "mongDoi": "seats=0&note="
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "replaceIn('{{a}}{{b}}{{a}}', { local: { a: 1 }, global: { a: 9, b: 2 } })",
+            "mongDoi": "121",
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "replaceIn('no variables here', {})",
+            "mongDoi": "no variables here",
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "A hyphen in the name",
+              "vi": "Tên có gạch nối"
+            },
+            "goi": "replaceIn('key={{api-key}}', { environment: { 'api-key': 'k1' } })",
+            "mongDoi": "key=k1",
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "A value with $ signs",
+              "vi": "Giá trị có dấu $"
+            },
+            "goi": "replaceIn('pay {{price}}', { data: { price: '5$&$1' } })",
+            "mongDoi": "pay 5$&$1",
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "A name that every JavaScript object inherits is still undefined here",
+              "vi": "Tên mà mọi object JavaScript đều thừa kế vẫn là chưa định nghĩa"
+            },
+            "goi": "replaceIn('{{toString}}', { environment: { x: 1 } })",
+            "mongDoi": "{{toString}}",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Testing the value with if (values[name]): seats = 0 is skipped and the weaker scope wins, so the boundary case \"0 seats\" is never sent.|||Kiểm giá trị bằng if (values[name]): seats = 0 bị bỏ qua, tầng yếu hơn thắng, và ca biên \"0 chỗ\" không bao giờ được gửi."
+        },
+        {
+          "loi": "Replacing an unknown name by an empty string: the URL becomes /api/bookings/, which is another endpoint, and the mistake is harder to see.|||Thay tên lạ bằng chuỗi rỗng: URL thành /api/bookings/, một endpoint khác, và lỗi càng khó thấy."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The customer’s collection has hosts typed by hand: find them all",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [
+        "collection v2.1",
+        "folder tree",
+        "recursion",
+        "environment"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "testing",
+        "postman"
+      ],
+      "problemHtml": "<p>A customer sends <code>Booking_API_v3.postman_collection.json</code>. Before anybody presses Run you want a list of the requests whose URL does not start with a variable: those go to the customer's UAT server whatever environment you choose.</p>\n<p>Write <code>hardCodedHosts(collection)</code>. In a v2.1 file an entry of <code>item</code> is a folder when it has its own <code>item</code> array, otherwise it is a request. <code>request.url</code> is a string, or an object with the text in <code>raw</code>. Return one object per suspicious request, in file order:</p>\n<pre>{ path: \"2 Bookings / Create booking\", host: \"api-uat.customer.example\" }</pre>\n<p><code>path</code> joins the folder names and the request name with <code>\" / \"</code>. <code>host</code> is what stands between <code>//</code> and the next <code>/</code>, <code>?</code> or the end, port included. A URL that starts with <code>{{</code> is fine.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Folders can be nested to any depth.</li>\n  <li>Do not modify the collection.</li>\n</ul>",
+      "problemHtmlVi": "<p>Khách gửi <code>Booking_API_v3.postman_collection.json</code>. Trước khi có ai bấm Run, bạn cần danh sách các request có URL không bắt đầu bằng biến: chúng sẽ đi thẳng vào máy chủ UAT của khách dù bạn chọn environment nào.</p>\n<p>Viết <code>hardCodedHosts(collection)</code>. Trong tệp v2.1, một phần tử của <code>item</code> là folder nếu chính nó có mảng <code>item</code>, không thì là request. <code>request.url</code> là chuỗi, hoặc object có chữ nằm trong <code>raw</code>. Trả một object cho mỗi request đáng ngờ, theo thứ tự trong tệp:</p>\n<pre>{ path: \"2 Bookings / Create booking\", host: \"api-uat.customer.example\" }</pre>\n<p><code>path</code> nối tên các folder và tên request bằng <code>\" / \"</code>. <code>host</code> là đoạn nằm giữa <code>//</code> và dấu <code>/</code>, <code>?</code> kế tiếp hoặc cuối chuỗi, kể cả cổng. URL bắt đầu bằng <code>{{</code> là ổn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Folder có thể lồng nhau bao nhiêu tầng cũng được.</li>\n  <li>Không sửa collection.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "hardCodedHosts({ item: [{ name: 'Health', request: { url: '{{baseUrl}}/api/health' } }, { name: 'Login', request: { url: 'https://api-uat.customer.example/api/login' } }] })",
+          "output": "[{\"path\":\"Login\",\"host\":\"api-uat.customer.example\"}]",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "A function that calls itself for folders handles every depth. Pass the names of the parents along.|||Một hàm tự gọi lại chính nó cho folder sẽ xử lý được mọi độ sâu. Truyền theo tên các folder cha.",
+        "The regular expression ^https?://([^/?]+) takes the host with its port and stops at the path or the query.|||Biểu thức ^https?://([^/?]+) lấy host kèm cổng và dừng ở đường dẫn hoặc query."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function hardCodedHosts(collection) {\n  const found = [];\n  // TODO: this only looks at the first level and only at string URLs\n  for (const entry of collection.item) {\n    if (entry.request && !String(entry.request.url).startsWith('{{')) found.push({ path: entry.name, host: entry.request.url });\n  }\n  return found;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function hardCodedHosts(collection) {\n  const found = [];\n  function walk(items, parents) {\n    for (const entry of items) {\n      const path = [...parents, entry.name];\n      if (entry.item) {          // a folder: go one level deeper\n        walk(entry.item, path);\n        continue;\n      }\n      const url = typeof entry.request.url === 'string' ? entry.request.url : entry.request.url.raw;\n      const m = /^https?:\\/\\/([^/?]+)/i.exec(url);\n      if (m && !m[1].startsWith('{{')) found.push({ path: path.join(' / '), host: m[1] });\n    }\n  }\n  walk(collection.item, []);\n  return found;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The collection is a tree, so the function follows it with recursion. After the list is empty, move the host to an environment and commit both files: from then on the choice of environment really decides where the requests go.</p>",
+      "solutionExplanationHtmlVi": "<p>Collection là một cây nên hàm đi theo nó bằng đệ quy. Khi danh sách đã rỗng, đưa địa chỉ máy chủ vào environment rồi commit cả hai tệp: từ đó, chọn environment nào thì request mới thật sự đi tới đó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: hardCodedHosts({ item: [{ name: 'Health', request: { url: '{{baseUrl}}/api/health' } },...",
+              "vi": "Ca 1"
+            },
+            "goi": "hardCodedHosts({ item: [{ name: 'Health', request: { url: '{{baseUrl}}/api/health' } }, { name: 'Login', request: { url: 'https://api-uat.customer.example/api/login' } }] })",
+            "mongDoi": [
+              {
+                "path": "Login",
+                "host": "api-uat.customer.example"
+              }
+            ]
+          },
+          {
+            "moTa": {
+              "en": "A URL object inside a folder, with a port",
+              "vi": "URL dạng object trong folder, có cổng"
+            },
+            "goi": "hardCodedHosts({ item: [{ name: '2 Bookings', item: [{ name: 'Create booking', request: { url: { raw: 'http://10.0.0.5:8080/api/bookings?dry=1', host: ['10', '0', '0', '5'] } } }] }] })",
+            "mongDoi": [
+              {
+                "path": "2 Bookings / Create booking",
+                "host": "10.0.0.5:8080"
+              }
+            ]
+          },
+          {
+            "moTa": {
+              "en": "An empty folder, two levels deep, no path after the host",
+              "vi": "Folder rỗng, sâu hai tầng, sau host không có đường dẫn"
+            },
+            "goi": "hardCodedHosts({ item: [{ name: 'Setup', item: [] }, { name: 'A', item: [{ name: 'B', item: [{ name: 'deep', request: { url: 'https://old.example' } }] }] }] })",
+            "mongDoi": [
+              {
+                "path": "A / B / deep",
+                "host": "old.example"
+              }
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "hardCodedHosts({ item: [{ name: 'scheme typed, host in a variable', request: { url: 'https://{{host}}/api' } }, { name: 'q', request: { url: { raw: 'https://x.example?a=1' } } }] })",
+            "mongDoi": [
+              {
+                "path": "q",
+                "host": "x.example"
+              }
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "hardCodedHosts({ item: [] })",
+            "mongDoi": [],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "hardCodedHosts({ item: [{ name: 'F', item: [{ name: '1', request: { url: 'http://a.example/x' } }, { name: 'G', item: [{ name: '2', request: { url: 'http://b.example/x' } }] }, { name: '3', request: { url: 'http://c.example/x' } }] }] })",
+            "mongDoi": [
+              {
+                "path": "F / 1",
+                "host": "a.example"
+              },
+              {
+                "path": "F / G / 2",
+                "host": "b.example"
+              },
+              {
+                "path": "F / 3",
+                "host": "c.example"
+              }
+            ],
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Assuming url is always a string: Postman exports an object with raw, host, path and query as soon as the URL has parameters.|||Cho rằng url luôn là chuỗi: hễ URL có tham số là Postman xuất ra object gồm raw, host, path và query."
+        },
+        {
+          "loi": "Reporting https://{{host}}/api: only the scheme is typed by hand, the host still comes from the environment.|||Báo cả https://{{host}}/api: chỉ phần giao thức gõ tay, máy chủ vẫn lấy từ environment."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -64,8 +64,8 @@ c.on('connect', () =&gt; events.push([T(), 'client: connect', c.id]));
 
 <h3>What you may NOT assume</h3>
 <div class="lz-stack">
-<div class="lz-layer"><span class="lz-lname">the transport is not guaranteed to be WebSocket</span><span class="lz-lnote"><code>s.conn.transport.name</code> là <code>&#39;polling&#39;</code> at the moment <code>connection</code> fires. The upgrade has not happened yet. Nothing depends on it so far, but do not log &quot;WebSocket client connected&quot; here — it will be lying 3-5% of the time (the group that never upgrades)</span></div>
-<div class="lz-layer"><span class="lz-lname">the client has not seen it yet <code>connect</code></span><span class="lz-lnote">There are 9ms between <code>connection</code> on the server and <code>connect</code> on the client. If you <code>socket.emit(&#39;init:data&#39;, ...)</code> trong handler <code>connection</code>, that event queues up and is sent right after. The client will receive it — but during that window the client has not attached any handler yet</span></div>
+<div class="lz-layer"><span class="lz-lname">the transport is not guaranteed to be WebSocket</span><span class="lz-lnote"><code>s.conn.transport.name</code> is <code>&#39;polling&#39;</code> at the moment <code>connection</code> fires. The upgrade has not happened yet. Nothing depends on it so far, but do not log &quot;WebSocket client connected&quot; here — it will be lying 3-5% of the time (the group that never upgrades)</span></div>
+<div class="lz-layer"><span class="lz-lname">the client has not seen it yet <code>connect</code></span><span class="lz-lnote">There are 9ms between <code>connection</code> on the server and <code>connect</code> on the client. If you <code>socket.emit(&#39;init:data&#39;, ...)</code> in the handler <code>connection</code>, that event queues up and is sent right after. The client will receive it — but during that window the client has not attached any handler yet</span></div>
 <div class="lz-layer"><span class="lz-lname">the client is here to stay</span><span class="lz-lnote">The client may drop 100ms later (a network blink, a closed tab). <code>connection</code> the handler runs for ONE instant, not for ONE session</span></div>
 </div>
 
@@ -195,10 +195,10 @@ process.exit(0);</code></pre>
 <ul><li>&quot;Connect&quot; is three events in ~9ms: server <code>connection</code>, client <code>connect</code>, server <code>upgrade</code>.</li><li>At <code>connection</code> time the transport is polling, middleware has passed, and only the socket's own room is joined.</li><li>The canonical handler order is join rooms → update presence → register handlers → attach <code>disconnect</code>.</li><li>Keep the registration steps synchronous — an <code>await</code> between them can drop an event that arrives first.</li><li>Do not assume WebSocket yet; the upgrade lands a few ms later.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Server API</span><span class="lc-sub">socket.io/docs/v4/server-api — <code>io.on(&#39;connection&#39;)</code>, <code>socket.data</code>, <code>socket.join</code>. Tra khi cần.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Middleware</span><span class="lc-sub">socket.io/docs/v4/middlewares — cách <code>io.use()</code> chạy TRƯỚC <code>connection</code>, và làm gì khi middleware fail (client thấy <code>connect_error</code>).</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Node.js — EventEmitter</span><span class="lc-sub">nodejs.org/api/events.html — cơ chế underlying của <code>socket.on(...)</code> và tại sao event trước handler đăng ký bị bỏ qua.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 4 — presence and the O(N²) trap</span><span class="lc-sub">/courses/socket-io/learn${REF} — kho này chọn cấu trúc bốn bước ở trên vì lý do đo được trong Chương 4.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Server API</span><span class="lc-sub">socket.io/docs/v4/server-api — <code>io.on(&#39;connection&#39;)</code>, <code>socket.data</code>, <code>socket.join</code>. Look it up when you need it.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Middleware</span><span class="lc-sub">socket.io/docs/v4/middlewares — how <code>io.use()</code> runs BEFORE <code>connection</code>, and what to do when a middleware fails (the client sees <code>connect_error</code>).</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Node.js — EventEmitter</span><span class="lc-sub">nodejs.org/api/events.html — the mechanism underneath <code>socket.on(...)</code> and why an event that fires before its handler is registered is dropped.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 4 — presence and the O(N²) trap</span><span class="lc-sub">/courses/socket-io/learn${REF} — this repository chose the four-step structure above for a reason measured in Chapter 4.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 1 · Bài 1.1</span>
@@ -479,7 +479,7 @@ io.on('connection', (socket) =&gt; {
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-lname"><code>reason</code> is a descriptive string</span><span class="lz-lnote">Six string values. You <code>switch (reason)</code> on them in code — you do not <code>catch (err)</code>. This is a deliberate API decision: every disconnect is &quot;normal&quot;, not an exception</span></div>
 <div class="lz-layer"><span class="lz-lname">a disconnect caused by an auth failure</span><span class="lz-lnote">never reaches the <code>disconnect</code> handler. If the <code>io.use()</code> middleware rejects, the client sees <code>connect_error</code>. That is a SEPARATE event — <code>disconnect</code> only fires for sockets that connected successfully</span></div>
-<div class="lz-layer"><span class="lz-lname">side effect trong <code>disconnect</code></span><span class="lz-lnote">It runs synchronously and is not async-safe. If you <code>await</code> a Prisma query, a later event (during a reconnect, say) can happen before the cleanup finishes. Use a lock or a queue in that case</span></div>
+<div class="lz-layer"><span class="lz-lname">side effects in <code>disconnect</code></span><span class="lz-lnote">It runs synchronously and is not async-safe. If you <code>await</code> a Prisma query, a later event (during a reconnect, say) can happen before the cleanup finishes. Use a lock or a queue in that case</span></div>
 </div>
 
 <div class="pitfall">
@@ -628,9 +628,9 @@ process.exit(0);</code></pre>
 <ul><li><code>disconnect</code> hands you a reason, not an error — the reason decides your response.</li><li>Deliberate reasons (io server/client disconnect, parse error) do not reconnect: clean up immediately.</li><li>Unexpected reasons (transport close, ping timeout, transport error) auto-reconnect: debounce instead.</li><li>Use ~2s presence debounce plus ~60s state cleanup so the UI does not flap on network changes.</li><li>There is no error object because most disconnects are normal, not failures.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — disconnect reasons</span><span class="lc-sub">socket.io/docs/v4/client-socket-instance/#disconnect — sáu chuỗi reason, mỗi cái có định nghĩa chính xác về khi nào fire và có reconnect không.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — Page Visibility API</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API — <code>visibilitychange</code> event, cho bạn biết tab đang khuất — hữu ích cho debounce chuyển tab thay vì network</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 4 — presence and the O(N²) trap</span><span class="lc-sub">/courses/socket-io/learn${REF} — sau khi bạn xử lý reason đúng, presence vẫn còn bẫy N²</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — disconnect reasons</span><span class="lc-sub">socket.io/docs/v4/client-socket-instance/#disconnect — the six reason strings, each with an exact definition of when it fires and whether a reconnect follows.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — Page Visibility API</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API — <code>visibilitychange</code> event tells you the tab is hidden — useful to debounce a tab switch rather than a network drop</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 4 — presence and the O(N²) trap</span><span class="lc-sub">/courses/socket-io/learn${REF} — once you handle the reason correctly, presence still has the N² trap</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 1 · Bài 1.2</span>
@@ -1109,9 +1109,9 @@ process.exit(0);</code></pre>
 <ul><li>Reconnect is automatic at layer 2: exponential backoff 1-5s, jitter, unlimited attempts.</li><li>Across a reconnect the sid changes, the rooms are empty, and pending events are lost.</li><li>Re-join rooms in the <code>connection</code> handler every time; never rely on the old membership.</li><li>Track state by <code>userId</code>, not <code>socket.id</code>, so it survives the new socket.</li><li>Anything important needs a fetch-since-last-seen, not faith that the emit arrived.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Manager options</span><span class="lc-sub">socket.io/docs/v4/client-options/#manager-options — mọi option reconnect, cùng default và ý nghĩa.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Connection state recovery</span><span class="lc-sub">socket.io/docs/v4/connection-state-recovery — feature 4.6+ để server GIỮ state (rooms + missed events) trong RAM một khoảng — trade off: memory. Không dùng ở kho này</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 6 — acks and delivery guarantees</span><span class="lc-sub">/courses/socket-io/learn${REF} — pattern &quot;fetch-since-last-seen&quot; đối lập với &quot;emit and hope&quot;.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Manager options</span><span class="lc-sub">socket.io/docs/v4/client-options/#manager-options — every reconnect option, with its default and meaning.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Connection state recovery</span><span class="lc-sub">socket.io/docs/v4/connection-state-recovery — a 4.6+ feature that makes the server KEEP state (rooms + missed events) in RAM for a while — the trade-off is memory. Not used in this repository</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 6 — acks and delivery guarantees</span><span class="lc-sub">/courses/socket-io/learn${REF} — the &quot;fetch-since-last-seen&quot; pattern, the opposite of &quot;emit and hope&quot;.</span></span></div>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-11-3-xac-thuc-phan-quyen-socket" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
   <span class="lc-body"><span class="lc-title">Applied in Node.js — lesson 11.3: what reconnecting restores, measured four ways</span><span class="lc-sub">The Node.js course unplugs a proxy for 1.5 s while 5 messages are sent: default 0/5 and a new id; rejoin + REST catch-up 5/5; connectionStateRecovery 5/5 with the same id — but 0/5 after a server restart, and recovered = false behind @socket.io/redis-adapter (what this site uses). The REST catch-up stays the safety net.</span></span>
@@ -2000,9 +2000,9 @@ await cho(200); c.close(); gia.close(); io.close(); process.exit(0);</code></pre
 <ul><li>A reconnect is a brand-new socket: new id, empty rooms, empty <code>data</code>.</li><li>Only HTTP-layer facts (cookies, <code>handshake.auth</code>) survive.</li><li>Re-derive from durable data is the default — never stale, costs a query.</li><li>Keep server-side state keyed by <code>userId</code> (Redis + TTL when multi-worker) for speed.</li><li>Only a client-replayed <code>lastEventId</code> cursor closes the message gap of the default delivery guarantee.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Connection state recovery</span><span class="lc-sub">socket.io/docs/v4/connection-state-recovery — bản dựng sẵn của Pattern 3, và giới hạn của nó.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Middlewares</span><span class="lc-sub">socket.io/docs/v4/middlewares — vì sao xác thực chạy trước sự kiện connection.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — The Socket instance</span><span class="lc-sub">socket.io/docs/v4/server-socket-instance — socket.data, socket.rooms, và vòng đời của chúng.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Connection state recovery</span><span class="lc-sub">socket.io/docs/v4/connection-state-recovery — the ready-made version of Pattern 3, and its limits.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Middlewares</span><span class="lc-sub">socket.io/docs/v4/middlewares — why authentication runs before the connection event.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — The Socket instance</span><span class="lc-sub">socket.io/docs/v4/server-socket-instance — socket.data, socket.rooms, and their lifecycle.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 1 · Bài 1.5</span>
@@ -2310,31 +2310,31 @@ await cho(200); c.close(); gia.close(); io.close(); process.exit(0);</code></pre
         timeLimitSeconds: 600,
         questions: [
           {
-            question: 'At <code>io.on(&quot;connection&quot;, s =&gt; ...)</code>, what is <code>s.conn.transport.name</code>?|||Ở <code>io.on(&quot;connection&quot;, s =&gt; ...)</code>, <code>s.conn.transport.name</code> là gì?',
+            question: 'At `io.on("connection", s => ...)`, what is `s.conn.transport.name`?|||Ở `io.on("connection", s => ...)`, `s.conn.transport.name` là gì?',
             options: [
-              '&quot;polling&quot; — the client hasn\'t upgraded yet; upgrade fires ~9ms later|||&quot;polling&quot; — client chưa upgrade; upgrade fire ~9ms sau đó',
-              '&quot;websocket&quot; — always, at connection time|||&quot;websocket&quot; — luôn, tại thời điểm connection',
+              '"polling" — the client hasn\'t upgraded yet; upgrade fires ~9ms later|||"polling" — client chưa upgrade; upgrade fire ~9ms sau đó',
+              '"websocket" — always, at connection time|||"websocket" — luôn, tại thời điểm connection',
               'undefined — transport is set later|||undefined — transport được set sau',
-              'Depends on the client&#39;s network|||Phụ thuộc network của client',
+              'Depends on the client\'s network|||Phụ thuộc network của client',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'Client sees <code>disconnect(&quot;transport close&quot;)</code>. What happens next?|||Client thấy <code>disconnect(&quot;transport close&quot;)</code>. Chuyện gì tiếp theo?',
+            question: 'Client sees `disconnect("transport close")`. What happens next?|||Client thấy `disconnect("transport close")`. Chuyện gì tiếp theo?',
             options: [
               'Client automatically retries with exponential backoff (1s, 2s, 4s, capped at 5s) — no code needed; server should DEBOUNCE presence updates by 2s to avoid UI flicker|||Client tự động thử lại với backoff (1s, 2s, 4s, tối đa 5s) — không cần code; server nên DEBOUNCE cập nhật presence 2s để tránh UI flap',
               'Nothing — client stays disconnected until user reloads|||Không gì — client stay disconnect tới khi user reload',
               'Client immediately logs out|||Client đăng xuất ngay',
-              'Server-side <code>disconnect</code> handler blocks reconnect|||Handler <code>disconnect</code> server-side chặn reconnect',
+              'Server-side `disconnect` handler blocks reconnect|||Handler `disconnect` server-side chặn reconnect',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'After reconnect, <code>socket.id</code> is <code>&quot;JAlAcN...&quot;</code> where it was <code>&quot;wk01tA...&quot;</code>. Why?|||Sau reconnect, <code>socket.id</code> là <code>&quot;JAlAcN...&quot;</code> khi trước là <code>&quot;wk01tA...&quot;</code>. Vì sao?',
+            question: 'After reconnect, `socket.id` is `"JAlAcN..."` where it was `"wk01tA..."`. Why?|||Sau reconnect, `socket.id` là `"JAlAcN..."` khi trước là `"wk01tA..."`. Vì sao?',
             options: [
-              'Server sees a fresh connection — <code>connection</code> handler fires again with a brand-new sid. Server-side state must be keyed by <code>userId</code>, not <code>socket.id</code>, to survive reconnect|||Server thấy connection MỚI hoàn toàn — handler <code>connection</code> fire lại với sid mới. State server-side phải khoá theo <code>userId</code>, không theo <code>socket.id</code>, để sống sót reconnect',
+              'Server sees a fresh connection — `connection` handler fires again with a brand-new sid. Server-side state must be keyed by `userId`, not `socket.id`, to survive reconnect|||Server thấy connection MỚI hoàn toàn — handler `connection` fire lại với sid mới. State server-side phải khoá theo `userId`, không theo `socket.id`, để sống sót reconnect',
               'A bug — sid should be stable|||Bug — sid phải ổn định',
               'The server rotated its sid pool|||Server đã xoay pool sid',
               'The client passed a new session ID|||Client đã truyền session ID mới',
@@ -2343,22 +2343,22 @@ await cho(200); c.close(); gia.close(); io.close(); process.exit(0);</code></pre
             points: 1,
           },
           {
-            question: 'Middleware <code>io.use((s, next) =&gt; { /* forgot next() */ })</code>. What does the client see?|||Middleware <code>io.use((s, next) =&gt; { /* quên next() */ })</code>. Client thấy gì?',
+            question: 'Middleware `io.use((s, next) => { /* forgot next() */ })`. What does the client see?|||Middleware `io.use((s, next) => { /* quên next() */ })`. Client thấy gì?',
             options: [
-              'Nothing for ~20-30s, then a <code>connect_error</code> with timeout — because middleware never called <code>next()</code> so the handshake never completed|||Không gì trong ~20-30s, rồi <code>connect_error</code> với timeout — vì middleware không gọi <code>next()</code> nên handshake không hoàn tất',
-              'Immediate <code>connect_error</code> with &quot;middleware missing next&quot;|||<code>connect_error</code> tức thì với &quot;middleware thiếu next&quot;',
+              'Nothing for ~20-30s, then a `connect_error` with timeout — because middleware never called `next()` so the handshake never completed|||Không gì trong ~20-30s, rồi `connect_error` với timeout — vì middleware không gọi `next()` nên handshake không hoàn tất',
+              'Immediate `connect_error` with "middleware missing next"|||`connect_error` tức thì với "middleware thiếu next"',
               'Connection succeeds silently|||Kết nối thành công âm thầm',
-              '<code>disconnect</code> event with reason &quot;middleware error&quot;|||<code>disconnect</code> với reason &quot;middleware error&quot;',
+              '`disconnect` event with reason "middleware error"|||`disconnect` với reason "middleware error"',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'You call <code>logout()</code> on every <code>connect_error</code>. What is the bug?|||Bạn gọi <code>logout()</code> mỗi <code>connect_error</code>. Bug là gì?',
+            question: 'You call `logout()` on every `connect_error`. What is the bug?|||Bạn gọi `logout()` mỗi `connect_error`. Bug là gì?',
             options: [
-              '<code>connect_error</code> fires for BOTH auth failures (should log out) AND transport errors like network drops (should NOT log out) — 5s Wi-Fi loss will kick the user to /login|||<code>connect_error</code> fire cho CẢ auth fail (nên logout) VÀ lỗi transport như mất mạng (KHÔNG nên logout) — mất Wi-Fi 5s sẽ đá user về /login',
-              '<code>logout()</code> is not synchronous|||<code>logout()</code> không đồng bộ',
-              '<code>connect_error</code> is deprecated|||<code>connect_error</code> bị deprecated',
+              '`connect_error` fires for BOTH auth failures (should log out) AND transport errors like network drops (should NOT log out) — 5s Wi-Fi loss will kick the user to /login|||`connect_error` fire cho CẢ auth fail (nên logout) VÀ lỗi transport như mất mạng (KHÔNG nên logout) — mất Wi-Fi 5s sẽ đá user về /login',
+              '`logout()` is not synchronous|||`logout()` không đồng bộ',
+              '`connect_error` is deprecated|||`connect_error` bị deprecated',
               'The event only fires after 30s|||Event chỉ fire sau 30s',
             ],
             correctIndex: 0,
@@ -2367,7 +2367,7 @@ await cho(200); c.close(); gia.close(); io.close(); process.exit(0);</code></pre
           {
             question: 'Which state pattern fits chat MESSAGES (must not be lost)?|||Pattern state nào hợp với TIN NHẮN chat (không được mất)?',
             options: [
-              'Pattern 3 client-refetched — messages live in DB anyway; on reconnect fetch <code>?since=lastSeen</code>. Do not rely on emit reaching the client|||Pattern 3 client refetch — tin nhắn vốn ở DB; khi reconnect fetch <code>?since=lastSeen</code>. Không dựa vào emit tới client',
+              'Pattern 3 client-refetched — messages live in DB anyway; on reconnect fetch `?since=lastSeen`. Do not rely on emit reaching the client|||Pattern 3 client refetch — tin nhắn vốn ở DB; khi reconnect fetch `?since=lastSeen`. Không dựa vào emit tới client',
               'Pattern 1 ephemeral — messages are OK to lose on reconnect|||Pattern 1 ephemeral — tin nhắn OK mất khi reconnect',
               'Pattern 2 server RAM — server holds every message in memory|||Pattern 2 server RAM — server giữ mọi tin trong bộ nhớ',
               'None — messages should be a HTTP POST, not socket|||Không — tin nhắn nên là HTTP POST, không socket',

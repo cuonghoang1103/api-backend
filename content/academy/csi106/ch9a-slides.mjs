@@ -138,7 +138,7 @@ export default {
 <li><strong>Worked example 2 — Forouzan style, first index 1.</strong> Same array, same base 2000, but declared <code>scores[1..100]</code>. Address of <code>scores[25]</code> = 2000 + (25 − 1) × 4 = 2000 + 96 = <strong>2096</strong>. Note it is <em>four bytes lower</em> than in example 1 for the same index number, because index 25 is now the 25th element, not the 26th.</li>
 <li><strong>Worked example 3 — a bigger element.</strong> <code>double temp[50];</code> at base 4000, <code>sizeof(double)</code> = 8 (measured: offsets of a real <code>double ds[4]</code> came out 0, 8, 16, 24). First index 0. Address of <code>temp[17]</code> = 4000 + 17 × 8 = <strong>4136</strong>. Change nothing but the type and every answer moves.</li>
 </ul>
-<p class="dap-an">✅ Đáp án: <code>scores[25]</code> lands at 2100 with 0-based indexing and at 2096 with 1-based indexing; <code>temp[17]</code> lands at 4136. The three numbers differ only in which <em>first_index</em> and which <em>element_size</em> you plugged in — the formula never changed.</p>
+<p class="dap-an">✅ Answer: <code>scores[25]</code> lands at 2100 with 0-based indexing and at 2096 with 1-based indexing; <code>temp[17]</code> lands at 4136. The three numbers differ only in which <em>first_index</em> and which <em>element_size</em> you plugged in — the formula never changed.</p>
 <p class="pitfall">⚠️ The commonest exam mistake is forgetting the <code>− first_index</code> term when the question says "an array whose first index is 1". If you compute 2000 + 25 × 4 = 2100 for a 1-based array you have silently answered for element number 26 and lost the mark.</p>`,
         `<p class="y-chinh">🎯 Định nghĩa: <strong>mảng là một tập hợp CÓ THỨ TỰ các phần tử CÙNG kiểu dữ liệu</strong>. Hình 9.1 vẽ nó thành một chồng ô dọc mang nhãn <code>scores[1]</code>, <code>scores[2]</code>, …, <code>scores[100]</code>, cả chồng ấy mang tên <code>scores</code> ghi ở dưới.</p>
 <ul>
@@ -162,7 +162,7 @@ export default {
 <li><strong>Why three separate loops and not one</strong> — because the read pass must finish before the process pass can compute anything that depends on <em>all</em> the data (an average, a maximum, a sort). If the processing were per-element and independent, one loop would do. Exam questions like to ask exactly this.</li>
 <li><strong>Cost, stated honestly</strong> — one loop over <em>n</em> elements is O(<em>n</em>). Three loops in sequence is O(3<em>n</em>) = O(<em>n</em>) — still linear. Three <em>nested</em> loops would be O(<em>n</em><sup>3</sup>). Sequence adds; nesting multiplies.</li>
 </ul>
-<p class="dap-an">✅ Đáp án: the three loops shown execute the diamond test 101 times each (100 times taking the body, once taking the exit), so 303 tests and 300 body executions for a 100-element array.</p>
+<p class="dap-an">✅ Answer: the three loops shown execute the diamond test 101 times each (100 times taking the body, once taking the exit), so 303 tests and 300 body executions for a 100-element array.</p>
 <p class="pitfall">⚠️ The classic off-by-one: writing <code>for (i = 1; i &lt;= 100; i++)</code> in C for an array declared <code>int scores[100];</code>. That skips <code>scores[0]</code> and touches <code>scores[100]</code>, which is one element past the end — undefined behaviour, and the bug that produces "it works on my machine". The diagram is 1-based <em>pseudocode</em>; C is not.</p>`,
         `<p class="y-chinh">🎯 Phần thưởng của việc có mảng: <strong>một vòng lặp chạm được tới mọi phần tử mà bạn không phải viết ra từng phần tử</strong>. "Giờ thì 100, 1000 hay 10.000 phần tử cũng không còn quan trọng — vòng lặp làm việc đó dễ dàng."</p>
 <ul>
@@ -186,7 +186,7 @@ export default {
 <li><strong>Worked example — element count from indices.</strong> In a 1-based 5 × 4 table, how many cells come before <code>scores[2][3]</code> when you read row by row? A full first row (4 cells) plus two cells of row 2 = 6 cells. So it is the 7th element. In 0-based C the same "7th element" is <code>a[1][2]</code>. Slide 8 turns that count into a byte address.</li>
 <li><strong>Beyond two dimensions</strong> — the idea generalises: <code>int cube[3][4][5]</code> is 60 elements, and the address formula gains one more nested term. CSI106 only examines one and two dimensions.</li>
 </ul>
-<p class="dap-an">✅ Đáp án: the grid holds 5 × 4 = 20 elements, 80 bytes as <code>int</code> (measured <code>sizeof</code> = 80); <code>scores[2][3]</code> in the figure's 1-based scheme is the 7th cell in row-major reading order.</p>
+<p class="dap-an">✅ Answer: the grid holds 5 × 4 = 20 elements, 80 bytes as <code>int</code> (measured <code>sizeof</code> = 80); <code>scores[2][3]</code> in the figure's 1-based scheme is the 7th cell in row-major reading order.</p>
 <p class="meo">💡 Remember the order with the phrase <strong>"row first, like reading an address: street then house number"</strong>. And remember that in C a 2-D array is genuinely an <em>array of arrays</em>: <code>a[1]</code> alone is a whole row, which is why <code>sizeof(a[0])</code> came out 16 and not 4.</p>`,
         `<p class="y-chinh">🎯 Một chiều là một đường thẳng; hai chiều là một cái bảng. Hình 9.3 vẽ lưới <strong>5 hàng × 4 cột</strong>, hàng đánh [1]…[5] dọc bên trái ("First dimension (rows)") và cột đánh [1]…[4] ngang phía trên ("Second dimension (columns)"), kèm một mũi tên chỉ vào một ô mang nhãn <code>scores[2][3]</code>.</p>
 <ul>
@@ -211,7 +211,7 @@ export default {
 <li><strong>Which languages do which</strong> — row-major: C, C++, Java, Python (NumPy default), Pascal. Column-major: Fortran, MATLAB, R, Julia. The slide's "depends on the computer" is really "depends on the language"; no modern CPU has an opinion about it.</li>
 <li><strong>Why anyone should care</strong> — cache. Walking a big matrix along rows in a row-major language touches consecutive bytes and the cache prefetcher keeps up; walking it along columns jumps by a whole row each step and can be several times slower for the identical arithmetic. Same result, same instruction count, different wall clock.</li>
 </ul>
-<p class="dap-an">✅ Đáp án: <code>m[3][2]</code> sits at base + 56 under row-major and base + 52 under column-major. The C compiler measured <strong>56</strong>, so <strong>C stores two-dimensional arrays in row-major order</strong>. The slide's claim that "most computers use row-major storage" is confirmed for C but is really a statement about languages, not hardware.</p>
+<p class="dap-an">✅ Answer: <code>m[3][2]</code> sits at base + 56 under row-major and base + 52 under column-major. The C compiler measured <strong>56</strong>, so <strong>C stores two-dimensional arrays in row-major order</strong>. The slide's claim that "most computers use row-major storage" is confirmed for C but is really a statement about languages, not hardware.</p>
 <p class="pitfall">⚠️ Two traps in one slide. (1) Using the wrong multiplier — row-major multiplies the row index by the number of <em>columns</em>; writing <code>i × R</code> is the single most common error here. (2) Forgetting the element size at the end: <code>(i × C + j)</code> counts <em>elements</em>, and you must still multiply by bytes per element. An answer of "base + 14" instead of "base + 56" is that mistake.</p>`,
         `<p class="y-chinh">🎯 Slide ra đề nhiều nhất của cả chương. Bộ nhớ là một chiều; cái bảng là hai chiều; phải có thứ gì đó BẸT nó ra. Có hai cách: <strong>row-major</strong> (trọn một hàng rồi mới tới hàng sau) và <strong>column-major</strong> (trọn một cột rồi mới tới cột sau).</p>
 <ul>
@@ -236,7 +236,7 @@ export default {
 <li><strong>That is one cell too low, and it is a real bug.</strong> Verified by running it: fill a 1-based array with <code>array[k] = 10k</code> and insert 999. Printing cells 6…13 after the literal slide code gives <strong>60 70 999 90 90 100 110 120</strong> — the old value 80 has been destroyed and 90 now appears twice. The same trace with the last line changed to <code>array[i + 1] ← newValue</code> gives <strong>60 70 80 999 90 100 110 120</strong>, which is what "insert at position 9" is supposed to mean.</li>
 <li><strong>Count the work</strong> — the loop body ran for i = 30 down to 9, that is 30 − 9 + 1 = <strong>22 shifts</strong> to insert one element. Insert at the front of the same array and it would be 30 shifts; insert at the very end, 0. That is exactly why insertion is O(<em>n</em>) in the worst case, and exactly why linked lists exist (slide 17).</li>
 </ul>
-<p class="dap-an">✅ Đáp án: the loop performs 22 shifts and exits with i = 8. The slide's final line <code>array[i] ← newValue</code> is <strong>off by one</strong> — it overwrites the element at index 8 and leaves index 9 duplicated. Measured output with the slide code: <code>… 70 999 90 90 100 …</code>; with <code>array[i + 1] ← newValue</code>: <code>… 70 80 999 90 100 …</code>. The slide is wrong here; say so if the exam quotes it, and write the corrected line.</p>
+<p class="dap-an">✅ Answer: the loop performs 22 shifts and exits with i = 8. The slide's final line <code>array[i] ← newValue</code> is <strong>off by one</strong> — it overwrites the element at index 8 and leaves index 9 duplicated. Measured output with the slide code: <code>… 70 999 90 90 100 …</code>; with <code>array[i + 1] ← newValue</code>: <code>… 70 80 999 90 100 …</code>. The slide is wrong here; say so if the exam quotes it, and write the corrected line.</p>
 <p class="pitfall">⚠️ Notice also that the loop writes to <code>array[31]</code> while the array holds 30 elements. In pseudocode that is politely ignored; in C it is a buffer overflow. Any "insert into a full array" answer must first check that there is a spare slot — that check is missing from the slide entirely.</p>`,
         `<p class="y-chinh">🎯 Năm thao tác định nghĩa mảng <em>với tư cách một cấu trúc dữ liệu</em>: <strong>tìm kiếm, chèn, xoá, lấy ra, duyệt</strong>. Hình 9.5 đưa mã giả của thao tác khó nhất — chèn một giá trị vào giữa mảng.</p>
 <ul>
@@ -282,14 +282,14 @@ export default {
 <li><strong>The sharpest padding example, measured.</strong> <code>struct { char c; int i; }</code> — the fields total 1 + 4 = 5 bytes, but <code>sizeof</code> measures <strong>8</strong>, with c at offset 0 and i at offset <strong>4</strong>. Three bytes of nothing sit between them so that <code>i</code> is 4-byte aligned. Reversing the declaration to <code>{ int i; char c; }</code> does not help: still <strong>8</strong>, i at 0 and c at 4, with 3 bytes of tail padding instead.</li>
 </ul>
 <table>
-<tr><th>Record</th><th>Field</th><th>Offset (đo thật)</th><th>Kích thước</th></tr>
+<tr><th>Record</th><th>Field</th><th>Offset (measured)</th><th>Size</th></tr>
 <tr><td rowspan="2">fraction</td><td>numerator</td><td>0</td><td>4</td></tr>
 <tr><td>denominator</td><td>4</td><td>4</td></tr>
 <tr><td rowspan="3">student</td><td>id</td><td>0</td><td>4</td></tr>
 <tr><td>name[20]</td><td>4</td><td>20</td></tr>
 <tr><td>grade</td><td>24</td><td>1 (+3 padding)</td></tr>
 </table>
-<p class="dap-an">✅ Đáp án: <code>sizeof(struct fraction)</code> = 8 = 4 + 4, no padding. <code>sizeof(struct student)</code> = <strong>28</strong> although its fields total only 25 — three padding bytes at the end. <code>sizeof(struct { char c; int i; })</code> = <strong>8</strong>, not 5. All three numbers come from <code>offsetof</code> and <code>sizeof</code> in a program compiled with <code>cc -Wall</code> and run, not from arithmetic on paper.</p>
+<p class="dap-an">✅ Answer: <code>sizeof(struct fraction)</code> = 8 = 4 + 4, no padding. <code>sizeof(struct student)</code> = <strong>28</strong> although its fields total only 25 — three padding bytes at the end. <code>sizeof(struct { char c; int i; })</code> = <strong>8</strong>, not 5. All three numbers come from <code>offsetof</code> and <code>sizeof</code> in a program compiled with <code>cc -Wall</code> and run, not from arithmetic on paper.</p>
 <p class="pitfall">⚠️ "The size of a record is the sum of the sizes of its fields" is false, and it is a favourite trick question. It is true only when every field is already aligned — like <code>fraction</code>. Never compute a record's size by addition; measure it with <code>sizeof</code>.</p>`,
         `<p class="y-chinh">🎯 Hai định nghĩa. <strong>Record là một tập hợp các phần tử có liên quan, có thể KHÁC kiểu nhau, mang chung một cái tên.</strong> <strong>Mỗi phần tử trong record gọi là một TRƯỜNG (field).</strong> Hình 9.6 vẽ hai cái: một <em>fraction</em> có trường numerator = 13 và denominator = 17, và một <em>student</em> có id = 2005, name = "George Boole", grade = 'A'.</p>
 <ul>
@@ -322,7 +322,7 @@ export default {
 <li><strong>Worked example — the address of a field.</strong> A <code>struct student s;</code> lives at address 5000. Then <code>&amp;s.id</code> = 5000, <code>&amp;s.name</code> = 5000 + 4 = 5004, <code>&amp;s.name[3]</code> = 5004 + 3 = 5007 (a <code>char</code> is 1 byte), and <code>&amp;s.grade</code> = 5000 + 24 = <strong>5024</strong>. The record ends at 5027 because <code>sizeof</code> is 28.</li>
 <li><strong>Through a pointer, the arrow</strong> — <code>struct student *p = &amp;s;</code> then <code>p-&gt;grade</code> means exactly <code>(*p).grade</code>. The deck itself uses the <code>(*ptr).field</code> form on slide 18 for linked lists; C programmers write <code>p-&gt;field</code>. Measured on a real run: <code>p-&gt;x</code> and <code>(*p).x</code> both printed 7.</li>
 </ul>
-<p class="dap-an">✅ Đáp án: with the record at 5000, <code>&amp;s.grade</code> = 5024 (5000 + offset 24), and the record occupies bytes 5000–5027. The three field offsets 0, 4, 24 are measured values, not assumptions — and note 4 + 20 = 24 exactly, so there is <em>no</em> padding before <code>grade</code>; the 3 wasted bytes are all at the end.</p>
+<p class="dap-an">✅ Answer: with the record at 5000, <code>&amp;s.grade</code> = 5024 (5000 + offset 24), and the record occupies bytes 5000–5027. The three field offsets 0, 4, 24 are measured values, not assumptions — and note 4 + 20 = 24 exactly, so there is <em>no</em> padding before <code>grade</code>; the 3 wasted bytes are all at the end.</p>
 <p class="pitfall">⚠️ The deck labels this figure "Figure 9.7 <em>Insert a value to array</em>". That caption is copied by mistake from Figure 9.5 — this slide has nothing to do with inserting into an array. The same wrong caption reappears on slide 14 as "Figure 9.9". Do not try to find an insertion algorithm in these pictures; there is none.</p>`,
         `<p class="y-chinh">🎯 Vẫn phép phân biệt như slide 5, giờ áp cho record: <strong>bản ghi có một cái tên, và mỗi trường có tên riêng của nó</strong>. Với record sinh viên thì tên bản ghi là <code>student</code> còn các trường là <code>student.id</code>, <code>student.name</code>, <code>student.grade</code>.</p>
 <ul>
@@ -347,16 +347,16 @@ export default {
 <li><strong>The honest way to write the slide's intent</strong> — in Java: <code>record Student(String name, String status, int grade) {}</code> then <code>List&lt;Student&gt; details</code>. In C: <code>struct student details[40];</code>. Both make "every entry has exactly these fields" a rule the machine checks, which is the entire point of having records.</li>
 </ul>
 <table>
-<tr><th>Tiêu chí</th><th>Array (mảng)</th><th>Record (bản ghi)</th></tr>
-<tr><td>Chứa cái gì</td><td>Nhiều phần tử cùng loại</td><td>Các phần của MỘT phần tử</td></tr>
-<tr><td>Kiểu dữ liệu</td><td>Bắt buộc giống nhau</td><td>Được phép khác nhau</td></tr>
-<tr><td>Truy cập bằng</td><td>Chỉ số: <code>scores[i]</code></td><td>Tên trường: <code>student.id</code></td></tr>
-<tr><td>Chỉ số tính lúc nào</td><td>Lúc chạy (i là biến)</td><td>Lúc biên dịch (offset cố định)</td></tr>
-<tr><td>Số phần tử</td><td>Thường nhiều, cố định</td><td>Thường ít, cố định</td></tr>
-<tr><td>Kích thước</td><td>n × kích_thước_phần_tử</td><td>Tổng các trường <em>+ byte đệm</em></td></tr>
-<tr><td>Ví dụ</td><td>40 sinh viên một lớp</td><td>id, name, grade của một sinh viên</td></tr>
+<tr><th>Criterion</th><th>Array</th><th>Record</th></tr>
+<tr><td>What it holds</td><td>Many elements of one kind</td><td>The parts of ONE element</td></tr>
+<tr><td>Data type</td><td>Must be the same</td><td>May differ</td></tr>
+<tr><td>Accessed by</td><td>Index: <code>scores[i]</code></td><td>Field name: <code>student.id</code></td></tr>
+<tr><td>When the position is computed</td><td>At run time (i is a variable)</td><td>At compile time (fixed offset)</td></tr>
+<tr><td>Number of elements</td><td>Usually many, fixed</td><td>Usually few, fixed</td></tr>
+<tr><td>Size</td><td>n × element_size</td><td>Sum of the fields <em>+ padding bytes</em></td></tr>
+<tr><td>Example</td><td>40 students in a class</td><td>one student's id, name, grade</td></tr>
 </table>
-<p class="dap-an">✅ Đáp án: the Java code on the slide does <em>not</em> implement a record. It builds <code>ArrayList&lt;ArrayList&lt;String&gt;&gt;</code>, whose entries have 2 and 3 items respectively — proof that nothing enforces a field list. A record is exactly the construct that would have made that inconsistency impossible.</p>
+<p class="dap-an">✅ Answer: the Java code on the slide does <em>not</em> implement a record. It builds <code>ArrayList&lt;ArrayList&lt;String&gt;&gt;</code>, whose entries have 2 and 3 items respectively — proof that nothing enforces a field list. A record is exactly the construct that would have made that inconsistency impossible.</p>
 <p class="meo">💡 Remember the pair with a picture: an array is a <em>column</em> of identical boxes; a record is a <em>row</em> of differently-shaped boxes. Slide 14 puts a row inside every box of the column, and that is a table — which is to say, a database.</p>`,
         `<p class="y-chinh">🎯 Câu văn mà cả mục này tồn tại vì nó: <strong>"Mảng định nghĩa một TỔ HỢP CÁC PHẦN TỬ, còn record định nghĩa CÁC PHẦN NHẬN DẠNG ĐƯỢC của MỘT phần tử."</strong> Ví dụ đi kèm: mảng định nghĩa được một lớp 40 sinh viên; record định nghĩa mã số, tên và điểm của MỘT sinh viên.</p>
 <ul>
@@ -391,7 +391,7 @@ export default {
 <li><strong>You have already met a record containing an array</strong> — <code>struct student</code> itself, because <code>char name[20]</code> is an array field. So <code>students[2].name[0]</code> is "the first character of the name of the third student": array of records, then field, then array inside the field.</li>
 <li><strong>This is the shape of a database table, and of a binary file</strong> — 30 rows × 3 columns. In Chapter 10 you write this array to disk with one <code>fwrite</code> of 840 bytes; in Chapter 11 the same thing is a table with 30 rows. An array of records is the single most reused structure in the rest of the course.</li>
 </ul>
-<p class="dap-an">✅ Đáp án: <code>students[12]</code> at base 8000 sits at 8336, its <code>grade</code> field at 8360, and 30 records occupy 840 bytes with 90 bytes of padding. The stride is the <em>measured</em> 28, not the 25 you get by adding field sizes — the exact mistake that makes a hand-computed record address wrong by 3 bytes per element.</p>
+<p class="dap-an">✅ Answer: <code>students[12]</code> at base 8000 sits at 8336, its <code>grade</code> field at 8360, and 30 records occupy 840 bytes with 90 bytes of padding. The stride is the <em>measured</em> 28, not the 25 you get by adding field sizes — the exact mistake that makes a hand-computed record address wrong by 3 bytes per element.</p>
 <p class="pitfall">⚠️ The deck labels this "Figure 9.9 <em>Insert a value to array</em>" — the same wrong caption already used on slide 12. The figure shows an array of records and says nothing about insertion. And do not confuse <code>students[2].name</code> (field of a record inside an array) with <code>students.name[2]</code>, which does not compile at all.</p>`,
         `<p class="y-chinh">🎯 Gộp cả hai lại: <strong>mảng các record</strong>. Hình 9.9 vẽ <code>students[1]</code>, <code>students[2]</code>, …, <code>students[30]</code>, mỗi cái là một hàng ba ô mang nhãn id · name · grade, cả chồng ấy tên là <code>students</code>.</p>
 <ul>
@@ -436,7 +436,7 @@ export default {
 <li><strong>The cost of the link, measured in the same units as the rest of the chapter</strong> — on a 64-bit machine a pointer is 8 bytes. A list of <code>int</code> values therefore spends 4 bytes on data and 8 on overhead per node, plus 4 of padding to align the pointer: 16 bytes to store one 4-byte number. The equivalent array spends 4. Linked lists buy flexibility with memory, not just with access time.</li>
 <li><strong>Why nodes need not be adjacent</strong> — each one is usually a separate <code>malloc</code>, so they may be scattered anywhere in the heap. The chain of links is the <em>only</em> thing that makes them a list. That is also why they are slower in practice than the O-notation suggests: every hop is a potential cache miss.</li>
 </ul>
-<p class="dap-an">✅ Đáp án: a node is <code>{ data, link }</code>; an empty list is a null pointer, drawn as the crossed box; the last node's link is null; and the list's name is the name of the head pointer, not of any node.</p>
+<p class="dap-an">✅ Answer: a node is <code>{ data, link }</code>; an empty list is a null pointer, drawn as the crossed box; the last node's link is null; and the list's name is the name of the head pointer, not of any node.</p>
 <p class="pitfall">⚠️ Two confusions the figure is designed to prevent. (1) The <code>scores</code> box on the left is <em>not</em> a node — it has no data part, it is only a pointer. (2) The crossed link in the last node and the crossed box of the empty list mean the same thing (null) in two different places; an exam may show either and ask "what does the cross mean?"</p>`,
         `<p class="y-chinh">🎯 Định nghĩa: <strong>mỗi phần tử gồm HAI phần, dữ liệu và liên kết</strong>. Phần dữ liệu giữ giá trị; phần liên kết giữ một <em>con trỏ</em> — địa chỉ của phần tử kế tiếp. Một biến con trỏ riêng chỉ ra phần tử đầu tiên, và <strong>tên của danh sách chính là tên của biến con trỏ ấy</strong>.</p>
 <ul>
@@ -461,17 +461,17 @@ export default {
 <li><strong>When each one wins</strong> — array when the size is known and you index a lot (a matrix, a lookup table, a sorted set you binary-search). Linked list when the size is unknown and changes constantly and you mostly traverse (a queue, an undo history, a chain of hash collisions).</li>
 </ul>
 <table>
-<tr><th>Tiêu chí</th><th>Mảng</th><th>Danh sách liên kết</th></tr>
-<tr><td>Công cụ nối (linking tool)</td><td>Chỉ số — ngầm định</td><td>Con trỏ — tường minh</td></tr>
-<tr><td>Vị trí trong bộ nhớ</td><td>Liền kề bắt buộc</td><td>Rải rác tuỳ ý</td></tr>
-<tr><td>Thứ tự vật lý so với logic</td><td>Trùng nhau</td><td>Có thể khác hẳn</td></tr>
-<tr><td>Lấy phần tử thứ i</td><td>O(1) — một phép nhân</td><td>O(n) — phải đi từ đầu</td></tr>
-<tr><td>Chèn / xoá ở giữa</td><td>O(n) — dịch phần đuôi</td><td>O(1) nếu đã ở đúng chỗ</td></tr>
-<tr><td>Tìm nhị phân</td><td>Được (nếu đã sắp)</td><td>Không thể (slide 19)</td></tr>
-<tr><td>Bộ nhớ cho 5 số int</td><td>20 byte</td><td>~80 byte + 8 byte con trỏ đầu</td></tr>
-<tr><td>Kích thước</td><td>Cố định khi khai báo</td><td>Lớn/nhỏ tuỳ ý lúc chạy</td></tr>
+<tr><th>Criterion</th><th>Array</th><th>Linked list</th></tr>
+<tr><td>Linking tool</td><td>Index, implicit</td><td>Pointer, explicit</td></tr>
+<tr><td>Position in memory</td><td>Must be contiguous</td><td>Scattered anywhere</td></tr>
+<tr><td>Physical vs logical order</td><td>Identical</td><td>Can be completely different</td></tr>
+<tr><td>Get element i</td><td>O(1), one multiplication</td><td>O(n), must walk from the head</td></tr>
+<tr><td>Insert / delete in the middle</td><td>O(n), shift the tail</td><td>O(1) once at the right place</td></tr>
+<tr><td>Binary search</td><td>Possible (if sorted)</td><td>Impossible (slide 19)</td></tr>
+<tr><td>Memory for 5 ints</td><td>20 byte</td><td>~80 bytes + 8 bytes for the head pointer</td></tr>
+<tr><td>Size</td><td>Fixed at declaration</td><td>Grows/shrinks freely at run time</td></tr>
 </table>
-<p class="dap-an">✅ Đáp án: the two panels hold the same five values 66, 72, 74, 85, 96, but only panel (a) stores them in that physical order. In panel (b) the boxes sit as 66, 72, 96, 85, 74 on the page while the links impose the ascending order — the figure is showing you that in a linked list, position on the page and position in the list are unrelated.</p>
+<p class="dap-an">✅ Answer: the two panels hold the same five values 66, 72, 74, 85, 96, but only panel (a) stores them in that physical order. In panel (b) the boxes sit as 66, 72, 96, 85, 74 on the page while the links impose the ascending order — the figure is showing you that in a linked list, position on the page and position in the list are unrelated.</p>
 <p class="meo">💡 The slide's phrase <em>linking tool</em> is the best single-word summary in the chapter. Array = linked by counting. Linked list = linked by pointing. If you can say which linking tool a structure uses, you can derive every cost in the table above without memorising it.</p>`,
         `<p class="y-chinh">🎯 "Cả mảng lẫn danh sách liên kết đều là cách biểu diễn một danh sách các mục trong bộ nhớ. <strong>Khác biệt DUY NHẤT nằm ở cách các mục được nối với nhau.</strong>" Trong mảng, <em>công cụ nối</em> là chỉ số; trong danh sách liên kết, đó là con trỏ.</p>
 <ul>
@@ -506,7 +506,7 @@ export default {
 <li><strong>Which is why the search of slide 19 needs two pointers</strong> — <code>cur</code> to name the node you are inspecting and <code>pre</code> to name the one before it, because there is no way to ask a node "who points at you?". A singly linked list can only be walked forwards, so you must carry the previous position with you or lose it.</li>
 <li><strong>Three structures, one lesson, three notations</strong> — <code>scores[i]</code> for the array, <code>student.id</code> for the record, <code>(*cur).data</code> for the list. Objectives 3, 6 and 9 of slide 3 are this single idea asked three times.</li>
 </ul>
-<p class="dap-an">✅ Đáp án: <code>(*scores).data</code> is the data field of the first node; <code>(*cur).link</code> is the link field of whichever node <code>cur</code> currently points to. In C these are written <code>scores-&gt;data</code> and <code>cur-&gt;link</code>, and the parentheses in the deck's form are mandatory because <code>.</code> binds tighter than <code>*</code>.</p>
+<p class="dap-an">✅ Answer: <code>(*scores).data</code> is the data field of the first node; <code>(*cur).link</code> is the link field of whichever node <code>cur</code> currently points to. In C these are written <code>scores-&gt;data</code> and <code>cur-&gt;link</code>, and the parentheses in the deck's form are mandatory because <code>.</code> binds tighter than <code>*</code>.</p>
 <p class="pitfall">⚠️ Losing the head pointer loses the whole list. If you write <code>scores = (*scores).link</code> while walking, every node before the new position becomes unreachable — the data is still in memory and no longer has any name at all. Always walk with a <em>temporary</em> pointer (<code>cur</code>), never with the list's own name. This is the single most common bug in first linked-list assignments.</p>`,
         `<p class="y-chinh">🎯 Lần thứ ba của cùng phép phân biệt ấy (sau mảng ở slide 5 và record ở slide 12): <strong>danh sách có tên, các nút thì KHÔNG</strong>. Hình 9.12 cho thấy vì sao điều đó quan trọng — cách duy nhất để gọi tên một nút là qua cái con trỏ đang nhắm vào nó.</p>
 <ul>
@@ -532,7 +532,7 @@ export default {
 <li><strong>A second defect in the same three lines</strong> — there is no <code>cur ≠ null</code> guard. Search for 200 in that list and the loop advances past 96, sets <code>cur</code> to null, and then evaluates <code>(*cur).data</code> — dereferencing null, a crash. The correct loop is <code>while (cur ≠ null AND target &gt; (*cur).data)</code>, and the final test must also check <code>cur ≠ null</code> before touching <code>(*cur).data</code>.</li>
 <li><strong>Cost</strong> — O(<em>n</em>) in the worst case, <em>n</em>/2 on average for a present value, <em>n</em> for an absent one in an unsorted list. On a <em>sorted</em> list the search may stop early, which is the only speed benefit sorting gives a linked list.</li>
 </ul>
-<p class="dap-an">✅ Đáp án: searching 85 in 66,72,74,85,96 should take 3 hops and return flag = true with <code>cur</code> on 85 and <code>pre</code> on 74. The slide's condition <code>while (target &lt; (*cur).data)</code> is <strong>backwards</strong> — run on those five numbers it exits at the very first node and returns flag = false. The correct condition is <code>while (cur ≠ null AND target &gt; (*cur).data)</code>. The slide is wrong on both counts (direction and the missing null guard); state that rather than copying it.</p>
+<p class="dap-an">✅ Answer: searching 85 in 66,72,74,85,96 should take 3 hops and return flag = true with <code>cur</code> on 85 and <code>pre</code> on 74. The slide's condition <code>while (target &lt; (*cur).data)</code> is <strong>backwards</strong> — run on those five numbers it exits at the very first node and returns flag = false. The correct condition is <code>while (cur ≠ null AND target &gt; (*cur).data)</code>. The slide is wrong on both counts (direction and the missing null guard); state that rather than copying it.</p>
 <p class="pitfall">⚠️ Do not conclude from this that "linked lists are slow at searching and arrays are fast". An <em>unsorted</em> array is also O(<em>n</em>) to search. The real statement is narrower and is the one the slide makes: a linked list cannot use binary search <em>even when sorted</em>, so sorting buys it an early exit and nothing more.</p>`,
         `<p class="y-chinh">🎯 <strong>Tìm kiếm trên danh sách liên kết CHỈ có thể tuần tự.</strong> Không phải "thường là", mà là "chỉ có thể" — vì các nút không có tên để mà tính toán, nên tìm nhị phân chẳng có gì để chia đôi. Thuật toán 9.1 duyệt danh sách bằng hai con trỏ <code>pre</code> và <code>cur</code>.</p>
 <ul>

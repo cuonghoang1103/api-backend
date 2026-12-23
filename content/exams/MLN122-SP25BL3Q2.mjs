@@ -7,7 +7,7 @@ export default {
     {
       "kind": "FE",
       "code": "SP25BL3Q2",
-      "title": "MLN122 — Quiz Block 5, Đề 2 (SP2025)|||MLN122 — Quiz Block 5, Test 2 (SP2025)",
+      "title": "MLN122 — Quiz Block 5, Test 2 (SP2025)|||MLN122 — Quiz Block 5, Đề 2 (SP2025)",
       "description": "Quiz ôn tập Block 5 (20 câu).|||Quiz ôn tập Block 5 (20 câu).",
       "durationMinutes": 20,
       "totalPoints": 10,

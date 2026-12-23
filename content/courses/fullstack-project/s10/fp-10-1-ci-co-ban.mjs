@@ -7,7 +7,7 @@
  * Nguồn (GET 200 25/11/2026): GHSA-mrrh-fwg8-r2c3 (tj-actions/changed-files 14–15/03/2025), GitHub Docs Secure use reference,
  * GitHub Security Lab "Preventing pwn requests", PyPI blog Ultralytics 11/12/2024.
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const CI_DAU = `# CI của ChiaSe (Chương 10). Hai job song song: "check" (lint + kiểm kiểu + định dạng) và "test" (Vitest, Postgres thật).
 # Tên job (name:) là TÊN CHECK mà branch protection bắt buộc (bài 10.3) — đổi tên ở đây phải đổi ở đó.
@@ -370,18 +370,18 @@ const NGUON = [
   nguon('🛡️', 'GitHub Advisory GHSA-mrrh-fwg8-r2c3 — tj-actions/changed-files (03/2025)', 'github.com/advisories', 'https://github.com/advisories/GHSA-mrrh-fwg8-r2c3'),
   nguon('🛡️', 'GitHub Security Lab — Preventing pwn requests (pull_request_target)', 'securitylab.github.com', 'https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/'),
   nguon('🐍', 'PyPI blog — Supply-chain attack analysis: Ultralytics (12/2024)', 'blog.pypi.org', 'https://blog.pypi.org/posts/2024-12-11-ultralytics-attack-analysis/'),
-  nguon('📘', 'GitHub Docs — Secure use reference (ghim SHA, dữ liệu có cấu trúc làm secret)', 'docs.github.com', 'https://docs.github.com/en/actions/reference/security/secure-use'),
+  nguon('📘', 'GitHub Docs — Secure use reference (pinning SHAs, structured data as secrets)|||GitHub Docs — Secure use reference (ghim SHA, dữ liệu có cấu trúc làm secret)', 'docs.github.com', 'https://docs.github.com/en/actions/reference/security/secure-use'),
   nguon('📘', 'GitHub Docs — Creating PostgreSQL service containers', 'docs.github.com', 'https://docs.github.com/en/actions/tutorials/use-containerized-services/create-postgresql-service-containers'),
-  nguon('🧰', 'act — chạy GitHub Actions trên máy của bạn', 'nektosact.com', 'https://nektosact.com/'),
+  nguon('🧰', 'act — running GitHub Actions on your own machine|||act — chạy GitHub Actions trên máy của bạn', 'nektosact.com', 'https://nektosact.com/'),
 ].join('\n');
 
 const THE = [
-  lienKet({ khoa: 'github-actions', bai: 'ga-0-2-bon-tang', title: 'GitHub Actions 0.2 — Workflow, job, bước, runner', sub: 'Bốn tầng mà tệp ci.yml của bài này dùng.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'github-actions', bai: 'ga-4-2-ghim', title: 'GitHub Actions 4.2 — @v4 là một CON TRỎ, không phải một phiên bản', sub: 'Vì sao mọi uses: ở đây ghim mã commit 40 ký tự.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'github-actions', bai: 'ga-5-1-cache-mua-gi', title: 'GitHub Actions 5.1 — Một cái cache thật sự mua được gì', sub: 'cache: npm mua được bao nhiêu giây, đo kỹ hơn.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'github-actions', bai: 'ga-6-1-che-bi-mat', title: 'GitHub Actions 6.1 — Che bí mật phủ ĐÚNG chuỗi đã lưu', sub: 'Ba cách lách che bí mật đã chạy ở mục 6.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'github-actions', bai: 'ga-14-2-bao-mat-chuoi-cung-ung', title: 'GitHub Actions 14.2 — pull_request_target, tiêm lệnh, chuỗi cung ứng', sub: 'Góc hacker của bài này, đầy đủ.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-14-5-do-phu-flaky-ci', title: 'Node.js 14.5 — Độ phủ, test chập chờn và CI', sub: 'Khi test xanh ở máy mà đỏ trên CI.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'github-actions', bai: 'ga-0-2-bon-tang', title: 'GitHub Actions 0.2 — Workflow, job, step, runner|||GitHub Actions 0.2 — Workflow, job, bước, runner', sub: 'The four levels used by this lesson\'s ci.yml.|||Bốn tầng mà tệp ci.yml của bài này dùng.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'github-actions', bai: 'ga-4-2-ghim', title: 'GitHub Actions 4.2 — @v4 is a pointer, not a version|||GitHub Actions 4.2 — @v4 là một CON TRỎ, không phải một phiên bản', sub: 'Why every uses: here is pinned to a 40-character commit SHA.|||Vì sao mọi uses: ở đây ghim mã commit 40 ký tự.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'github-actions', bai: 'ga-5-1-cache-mua-gi', title: 'GitHub Actions 5.1 — What a cache actually buys|||GitHub Actions 5.1 — Một cái cache thật sự mua được gì', sub: 'How many seconds cache: npm buys you, measured more closely.|||cache: npm mua được bao nhiêu giây, đo kỹ hơn.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'github-actions', bai: 'ga-6-1-che-bi-mat', title: 'GitHub Actions 6.1 — Masking covers the stored string, and nothing else|||GitHub Actions 6.1 — Che bí mật phủ ĐÚNG chuỗi đã lưu', sub: 'Three ways around secret masking that were run in section 6.|||Ba cách lách che bí mật đã chạy ở mục 6.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'github-actions', bai: 'ga-14-2-bao-mat-chuoi-cung-ung', title: 'GitHub Actions 14.2 — Supply-chain security: pull_request_target, injection, scanners, Dependabot|||GitHub Actions 14.2 — pull_request_target, tiêm lệnh, chuỗi cung ứng', sub: 'This lesson\'s hacker angle, in full.|||Góc hacker của bài này, đầy đủ.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-14-5-do-phu-flaky-ci', title: 'Node.js 14.5 — Coverage, flaky tests, and CI|||Node.js 14.5 — Độ phủ, test chập chờn và CI', sub: 'When tests are green locally but red in CI.|||Khi test xanh ở máy mà đỏ trên CI.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -510,8 +510,8 @@ ${spring(true, 'Same two jobs: actions/setup-java with cache: maven, then mvn -B
 <li>act is great for iterating, but differs from GitHub in measurable ways.</li>
 <li>Masking only hides the exact string; pull_request_target + PR code = pwn request.</li>
 </ul>
-${NGUON}
-${THE}
+${ve(NGUON, 'en')}
+${ve(THE, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -633,8 +633,8 @@ ${spring(false, 'Vẫn hai job: actions/setup-java với cache: maven, rồi mvn
 <li>act rất tốt để sửa nhanh, nhưng khác GitHub ở những chỗ đo được.</li>
 <li>Che bí mật chỉ giấu đúng chuỗi; pull_request_target + mã của PR = pwn request.</li>
 </ul>
-${NGUON}
-${THE}
+${ve(NGUON, 'vi')}
+${ve(THE, 'vi')}
 </div>
 `,
 };

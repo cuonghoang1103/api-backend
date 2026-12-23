@@ -6,19 +6,19 @@
  * checkout.spec.ts (Vitest 4.1.12 trên máy nhà, Node v22.22.2: overrideProvider().useValue).
  */
 import G22 from '../giang/nst-02-2.mjs';
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'typescript', bai: 'typescript-14-2-abstract-implements', title: 'TypeScript 14.2 — Kế thừa, abstract & implements', sub: 'abstract class là thứ cho phép một "hợp đồng" làm token trong Nest.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'spring-boot', bai: 'sb-3-3-stereotype', title: 'Spring Boot 3.3 — @Configuration và @Bean', sub: 'useFactory của Nest ≈ phương thức @Bean của Spring.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-3-5-lab-test-double', title: 'Testing — Lab 3: Đồ đóng thế trung thực', sub: 'Bản giả tốt trông thế nào — overrideProvider chỉ là chỗ cắm nó.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'typescript', bai: 'typescript-14-2-abstract-implements', title: 'TypeScript 14.2 — Inheritance, abstract & implements|||TypeScript 14.2 — Kế thừa, abstract & implements', sub: 'An abstract class is what lets a "contract" act as a token in Nest.|||abstract class là thứ cho phép một "hợp đồng" làm token trong Nest.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'spring-boot', bai: 'sb-3-3-stereotype', title: 'Spring Boot 3.3 — Stereotypes, @Configuration and @Bean|||Spring Boot 3.3 — @Configuration và @Bean', sub: 'Nest\'s useFactory ≈ a Spring @Bean method.|||useFactory của Nest ≈ phương thức @Bean của Spring.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-3-5-lab-test-double', title: 'Testing — Lab 3: Honest doubles|||Testing — Lab 3: Đồ đóng thế trung thực', sub: 'What a good double looks like; overrideProvider is only the place to plug it in.|||Bản giả tốt trông thế nào — overrideProvider chỉ là chỗ cắm nó.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'NestJS Docs — Custom providers', 'useValue, useClass, useFactory, useExisting, token không phải class, export provider tuỳ biến.', 'https://docs.nestjs.com/fundamentals/custom-providers'),
-  nguon('📘', 'NestJS Docs — Asynchronous providers', 'Factory trả Promise: Nest chờ xong mới tạo thứ phụ thuộc.', 'https://docs.nestjs.com/fundamentals/async-providers'),
+  nguon('📘', 'NestJS Docs — Custom providers', 'useValue, useClass, useFactory, useExisting, non-class tokens, exporting custom providers.|||useValue, useClass, useFactory, useExisting, token không phải class, export provider tuỳ biến.', 'https://docs.nestjs.com/fundamentals/custom-providers'),
+  nguon('📘', 'NestJS Docs — Asynchronous providers', 'A factory that returns a Promise: Nest waits for it before creating what depends on it.|||Factory trả Promise: Nest chờ xong mới tạo thứ phụ thuộc.', 'https://docs.nestjs.com/fundamentals/async-providers'),
   nguon('📘', 'NestJS Docs — Testing', 'Test.createTestingModule, overrideProvider().useValue/useClass/useFactory.', 'https://docs.nestjs.com/fundamentals/testing'),
 ].join('\n');
 const MA_PARTS = "import 'reflect-metadata';\nimport { Inject, Injectable, Module, Optional } from '@nestjs/common';\n\n// ① abstract class làm token: không cần @Inject, vẫn có kiểu\nexport abstract class PaymentGateway { abstract charge(vnd: number): string; }\n@Injectable() export class VnpayGateway extends PaymentGateway {\n  charge(vnd: number) { return `VNPAY đã trừ ${vnd.toLocaleString('vi-VN')}₫`; }\n}\n\n// ② useValue + token chuỗi    ③ token symbol\nexport const CAU_HINH = 'CAU_HINH';\nexport const DONG_HO = Symbol('DONG_HO');\n\n// ④ useFactory bất đồng bộ — Nest CHỜ promise xong mới tạo thứ phụ thuộc nó\nexport const DB = 'DB';\nexport async function ketNoiDb(cfg: { dbUrl: string }) {\n  await new Promise((r) => setTimeout(r, 300));\n  console.log(`  [factory] đã kết nối ${cfg.dbUrl} sau 300 ms`);\n  return { query: (s: string) => `rows(${s})` };\n}\n\n@Injectable() export class LoggerThat { id = Math.random().toString(36).slice(2, 6); }\n\n@Injectable()\nexport class CheckoutService {\n  constructor(\n    private readonly gw: PaymentGateway,                                  // ①\n    @Inject(CAU_HINH) private readonly cfg: { phiDichVu: number },        // ②\n    @Inject(DONG_HO) private readonly now: () => Date,                    // ③\n    @Inject(DB) private readonly db: { query(s: string): string },         // ④\n    @Inject('LOGGER_CU') private readonly logCu: LoggerThat,              // ⑤ alias\n    private readonly log: LoggerThat,\n    @Optional() @Inject('KHUYEN_MAI') private readonly km?: { giam: number }, // ⑥\n  ) {}\n  thanhToan(vnd: number) {\n    const tong = vnd + this.cfg.phiDichVu - (this.km?.giam ?? 0);\n    return {\n      gw: this.gw.charge(tong), luc: this.now().toISOString(), db: this.db.query('INSERT payment'),\n      aliasCungMotBan: this.logCu === this.log, khuyenMai: this.km ?? 'không có (@Optional ⇒ undefined)',\n    };\n  }\n}";
@@ -110,8 +110,8 @@ export default {
 <li><code>(?)</code> at an index means the metadata is <code>Object</code> or <code>Function</code>: interface or <code>import type</code>.</li>
 <li>Tests keep the module and swap recipes with <code>overrideProvider</code>.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Bài 2.2</span>
@@ -184,8 +184,8 @@ ${NGUON}
 <li><code>(?)</code> tại một index nghĩa là metadata là <code>Object</code> hoặc <code>Function</code>: interface hoặc <code>import type</code>.</li>
 <li>Test giữ nguyên module, thay công thức bằng <code>overrideProvider</code>.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

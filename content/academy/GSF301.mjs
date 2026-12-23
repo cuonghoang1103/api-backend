@@ -25,7 +25,7 @@ const taiLieu = doc('gsf301-0-0-tai-lieu', '📚 Course materials & references||
 </ul>
 <h3>⚖️ Legal sources</h3>
 <ul>
-<li>Bộ luật Hàng hải Việt Nam 2015 (Vietnam Maritime Code) — <a href="https://vanban.chinhphu.vn" target="_blank" rel="noopener">Cổng thông tin Chính phủ</a></li>
+<li>Vietnam Maritime Code 2015 (Bộ luật Hàng hải Việt Nam) — <a href="https://vanban.chinhphu.vn" target="_blank" rel="noopener">Government portal</a></li>
 <li>Hague-Visby Rules (1968), Hamburg Rules (1978), Rotterdam Rules (2008) — <a href="https://www.comitemaritime.org" target="_blank" rel="noopener">CMI — Comité Maritime International</a></li>
 </ul>
 <h3>🌐 Official / free documentation</h3>
@@ -510,7 +510,7 @@ const c7 = doc('gsf301-7-1-carrier-liability-conventions', '7.1 — Carrier liab
 <li><strong>General average</strong> — when cargo/ship is deliberately sacrificed to save the voyage (e.g. jettisoning cargo in a storm), the loss is shared proportionally among all cargo interests, not borne solely by the owner of what was lost.</li>
 </ul>
 <h3>Vietnam</h3>
-<p>The <strong>Bộ luật Hàng hải Việt Nam 2015 (Vietnam Maritime Code)</strong> largely follows Hague-Visby principles for carrier liability, package limitation and the carrier's core obligations.</p>
+<p>The <strong>Vietnam Maritime Code 2015 (Bộ luật Hàng hải Việt Nam)</strong> largely follows Hague-Visby principles for carrier liability, package limitation and the carrier's core obligations.</p>
 <div class="callout"><span class="badge">Exam tip</span> If a question asks "which convention removed the nautical-fault exception," the answer is <strong>Hamburg Rules</strong> — that single change is the clearest line dividing the older, carrier-favoring regime from the newer, shipper-favoring one.</div>`,
     `<span class="eyebrow">GSF301 · Chương 7 · Bài 7.1</span>
 <h2>Trách nhiệm người chuyên chở &amp; công ước quốc tế</h2>
@@ -628,15 +628,15 @@ export default {
     requirements: 'Không yêu cầu kiến thức chuyên ngành trước. Nên đọc trước về Incoterms và quy trình xuất nhập khẩu cơ bản.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, công ước quốc tế, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Vận tải biển, giao nhận, lộ trình môn.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan & vai trò|||Chapter 1 — Overview & role', description: 'Vai trò vận tải biển, thị trường, các bên tham gia, Incoterms.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Tàu biển, cảng & container hoá|||Chapter 2 — Ships, ports & containerization', description: 'Loại tàu, kết cấu cảng, TEU, container hoá.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Phương thức thuê tàu|||Chapter 3 — Chartering methods', description: 'Liner, tramp, voyage/time/bareboat charter.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Vận đơn & chứng từ|||Chapter 4 — Bill of Lading & documents', description: 'Chức năng & loại B/L, chứng từ liên quan.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Giao nhận & FCL/LCL|||Chapter 5 — Forwarding & FCL/LCL', description: 'Vai trò forwarder, FCL vs LCL, quy trình xuất khẩu.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Giá cước & phụ phí|||Chapter 6 — Freight rates & surcharges', description: 'Cơ sở tính cước, tấn cước W/M, phụ phí, ví dụ tính chi phí.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Trách nhiệm & công ước|||Chapter 7 — Liability & conventions', description: 'Hague-Visby/Hamburg/Rotterdam, giới hạn trách nhiệm, tổn thất chung.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Đại lý, đa phương thức & cảng VN|||Chapter 8 — Agency, multimodal & Vietnam ports', description: 'Shipping agent, NVOCC, MTO, cảng biển Việt Nam.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, công ước quốc tế, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Vận tải biển, giao nhận, lộ trình môn.', lessons: [intro] },
+    { title: 'Chapter 1 — Overview & role|||Chương 1 — Tổng quan & vai trò', description: 'Vai trò vận tải biển, thị trường, các bên tham gia, Incoterms.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Ships, ports & containerization|||Chương 2 — Tàu biển, cảng & container hoá', description: 'Loại tàu, kết cấu cảng, TEU, container hoá.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Chartering methods|||Chương 3 — Phương thức thuê tàu', description: 'Liner, tramp, voyage/time/bareboat charter.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Bill of Lading & documents|||Chương 4 — Vận đơn & chứng từ', description: 'Chức năng & loại B/L, chứng từ liên quan.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Forwarding & FCL/LCL|||Chương 5 — Giao nhận & FCL/LCL', description: 'Vai trò forwarder, FCL vs LCL, quy trình xuất khẩu.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Freight rates & surcharges|||Chương 6 — Giá cước & phụ phí', description: 'Cơ sở tính cước, tấn cước W/M, phụ phí, ví dụ tính chi phí.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Liability & conventions|||Chương 7 — Trách nhiệm & công ước', description: 'Hague-Visby/Hamburg/Rotterdam, giới hạn trách nhiệm, tổn thất chung.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Agency, multimodal & Vietnam ports|||Chương 8 — Đại lý, đa phương thức & cảng VN', description: 'Shipping agent, NVOCC, MTO, cảng biển Việt Nam.', lessons: [c8, c8q] },
   ],
 };

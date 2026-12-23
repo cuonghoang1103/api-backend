@@ -50,13 +50,13 @@ export default {
 <p>Slide 3–9 thuộc Bài 6.1 (cú lùi chạy được — thư mục, ảnh, tag), 10–15 thuộc 6.2 (cú lùi nói dối, và <code>git revert</code>), 16–19 thuộc 6.3 (thứ bản hỏng đã ghi), 20–23 thuộc 6.4 (cánh cửa một chiều: email, phiên đăng nhập, tệp tải lên) và 24–28 thuộc 6.5 (chứng minh cú lùi đã tới người dùng). Bốn slide cuối là những sai lầm hay gặp, bảng tra nhanh hai trang và một buổi thực hành 45 phút. Các terminal mới ghi ngày 29/09/2026 trên VPS thí nghiệm của khoá — một container Ubuntu 24.04 có Node 18, PostgreSQL 16.15 và nginx 1.24.0 — cộng một Docker Engine 29.1.3 chạy bên trong container, nên số giây của nó chậm và dao động hơn VPS thật; số của production (40 giây so với 15 phút) lấy từ ghi chép của chính dự án.</p>
 </div>
 ${gallery('dv-06', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Lùi bản là trỏ lại thứ đã chạy được'], [4, 'Đo thật: lùi trọn vẹn dưới 250 ms'], [5, 'Về bản cũ: mili giây hay phút'], [6, 'Build đè tag latest: ảnh cũ thành mồ côi'], [7, 'Cứu bằng docker tag'], [8, 'Ảnh mồ côi là may mắn, không phải kế hoạch'], [9, 'Tag theo phiên bản: lùi = đổi một biến'],
-  [10, '/health 200, request thật 500'], [11, 'Chốt kiểm sức khoẻ nông là có chủ đích'], [12, 'Thay đổi lược đồ nào lùi được'], [13, 'git revert xoá tệp migration, CSDL giữ cột'], [14, 'git revert và lùi ảnh là hai việc khác nhau'], [15, 'Tầm lùi đo bằng lược đồ'],
-  [16, 'Lùi bản cầm máu, không chữa vết thương'], [17, 'Tìm dòng hỏng: ba cách'], [18, 'ghi_boi: dấu phiên bản trên từng dòng'], [19, 'DROP COLUMN: nhanh nhất, một chiều'],
-  [20, 'Cửa một chiều'], [21, 'Hộp gửi thu hẹp cửa sổ'], [22, 'Phiên đăng nhập: bản cũ không đọc được'], [23, 'Lùi được, không lùi được, chuẩn bị gì'],
-  [24, 'Cửa sau v1, cửa trước v3'], [25, 'Chuỗi bộ đệm: ai xoá được'], [26, 'Script lùi kiểm phiên bản qua cửa trước'], [27, 'Kiểm lại bộ kiểm: thoát 3'], [28, 'Lùi lại hay đi tới?'],
-  [29, 'Sai lầm hay gặp'], [30, 'Bảng tra nhanh (1/2): lệnh lùi'], [31, 'Bảng tra nhanh (2/2): trước khi deploy'], [32, 'Thực hành chương 6'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['A rollback points back to something that already worked', 'Lùi bản là trỏ lại thứ đã chạy được']], [4, ['Measured on a lab VPS: a complete rollback in under 250 ms', 'Đo thật: lùi trọn vẹn dưới 250 ms']], [5, ['Back to the old version: in milliseconds or in minutes', 'Về bản cũ: mili giây hay phút']], [6, ['Building over the latest tag: the old image becomes an orphan, or disappears', 'Build đè tag latest: ảnh cũ thành mồ côi']], [7, ['Rescue with docker tag: no rebuild', 'Cứu bằng docker tag']], [8, ['An orphan image is luck, not a plan', 'Ảnh mồ côi là may mắn, không phải kế hoạch']], [9, ['Tag by version: rollback = change one variable', 'Tag theo phiên bản: lùi = đổi một biến']],
+  [10, ['/health gives 200 while every real request gives 500', '/health 200, request thật 500']], [11, ['The shallow health check is on purpose', 'Chốt kiểm sức khoẻ nông là có chủ đích']], [12, ['Which schema changes can be rolled back', 'Thay đổi lược đồ nào lùi được']], [13, ['git revert deletes the migration file, the database keeps the column', 'git revert xoá tệp migration, CSDL giữ cột']], [14, ['git revert and rolling back an image are two different things', 'git revert và lùi ảnh là hai việc khác nhau']], [15, ['Rollback range is measured by schema, not by disk', 'Tầm lùi đo bằng lược đồ']],
+  [16, ['A rollback stops the bleeding, it does not heal the wound', 'Lùi bản cầm máu, không chữa vết thương']], [17, ['Finding the damaged rows: three ways, three levels of accuracy', 'Tìm dòng hỏng: ba cách']], [18, ['ghi_boi: stamp the version into every row', 'ghi_boi: dấu phiên bản trên từng dòng']], [19, ['DROP COLUMN in 1.3 ms: the fastest step, and there is no way back', 'DROP COLUMN: nhanh nhất, một chiều']],
+  [20, ['The one-way door: things that have left the machine', 'Cửa một chiều']], [21, ['The outbox: not an undo, only a smaller window', 'Hộp gửi thu hẹp cửa sổ']], [22, ['Login sessions: the old version cannot read them', 'Phiên đăng nhập: bản cũ không đọc được']], [23, ['What rolls back, what does not, what to prepare', 'Lùi được, không lùi được, chuẩn bị gì']],
+  [24, ['The back door is on v1, the front door still shows v3', 'Cửa sau v1, cửa trước v3']], [25, ['The chain of caches: who can purge, and how long it takes', 'Chuỗi bộ đệm: ai xoá được']], [26, ['A rollback script that checks the VERSION through the front door', 'Script lùi kiểm phiên bản qua cửa trước']], [27, ['Testing the checker: forget to purge ⇒ exit 3', 'Kiểm lại bộ kiểm: thoát 3']], [28, ['Roll back or roll forward?', 'Lùi lại hay đi tới?']],
+  [29, ['Common mistakes', 'Sai lầm hay gặp']], [30, ['Quick reference: Chapter 6', 'Bảng tra nhanh (1/2): lệnh lùi']], [31, ['Quick reference (2/2): before a deploy', 'Bảng tra nhanh (2/2): trước khi deploy']], [32, ['Chapter 6 practice', 'Thực hành chương 6']],
 ])}
 `,
     },
@@ -78,7 +78,7 @@ ${gallery('dv-06', [
 </div>
 
 <h3>Why a rollback can be milliseconds</h3>
-${slide('dv-06', 3, 'Lùi bản là trỏ lại thứ đã chạy được')}
+${slide('dv-06', 3, 'A rollback points back to something that already worked')}
 <p>Chapter 1 argued for building an artifact once and moving it around unchanged. This lesson is where that argument gets paid off. If a release is a directory on disk and <code>hien-tai</code> is a symlink pointing at one of them, then "roll back" means "point the symlink somewhere else". That is a single filesystem operation.</p>
 
 <div class="lz-map">
@@ -146,7 +146,7 @@ T3=\$(date +%s%N)</code></pre>
 <p>140 milliseconds, and 128 of them are Node starting up. The pointer move and the process spawn together are 12 ms. Notice the third block: rolling <em>forward</em> costs exactly the same as rolling back, because in this model there is no difference between them — both are "point at a different directory that already exists".</p>
 
 <h3>The alternative, measured</h3>
-${slide('dv-06', 5, 'Về bản cũ: đo bằng mili giây hay bằng phút')}
+${slide('dv-06', 5, 'Back to the old version: in milliseconds or in minutes')}
 <p>The other way to get back to a previous version is to rebuild it: check out the old commit and run the pipeline again. People reach for this because it needs no special layout — you already have git. Here is what it costs, on a project deliberately kept small (83 npm packages, 61 TypeScript files):</p>
 
 <pre><code class="language-bash">T0=\$(date +%s%N)
@@ -221,7 +221,7 @@ KHONG co ban 'v0'. Co: v1 v2 v3
 <p>If the release you are rolling back <em>renamed</em> an environment variable and somebody tidied up the old name, the old code starts and immediately dies on a missing key. This is why Chapter 4 argued for adding the new name while keeping the old one working for a release or two — the same expand-and-contract shape as Chapter 5's column rename, applied to config.</p>
 
 <h3>Run it yourself: the rollback script on the lab VPS</h3>
-${slide('dv-06', 4, 'Đo thật trên VPS thí nghiệm: lùi trọn vẹn dưới 250 ms')}
+${slide('dv-06', 4, 'Measured on a lab VPS: a complete rollback in under 250 ms')}
 <p>The measurements above were taken in the lesson's original sandbox. Here is the same idea as one script you can keep, run again on 29/09/2026 on the course's lab VPS — an Ubuntu 24.04 container with Node 18, reached over SSH exactly like a real server. Each release is a directory <code>~/lui/ban/vN/</code> containing <code>app.mjs</code> and a one-line file <code>BAN</code> with its version; the app answers <code>/health</code> and prints its version on <code>/</code>.</p>
 <pre><code class="language-bash">#!/bin/bash
 # lui.sh &lt;ban&gt; — doi symlink, khoi dong lai, cho /health, in thoi gian tung doan
@@ -256,7 +256,7 @@ ma thoat: 2</div>
 </ul>
 
 <h3>With containers: the old image is the artifact</h3>
-${slide('dv-06', 6, 'Build đè tag latest: ảnh cũ thành ảnh mồ côi — hoặc biến mất')}
+${slide('dv-06', 6, 'Building over the latest tag: the old image becomes an orphan, or disappears')}
 <p>This project does not deploy directories; it deploys Docker images, and Compose picks the image by name — <code>image: app-backend:latest</code> style. That changes what "keep the old artifact" means. If every build is tagged <code>latest</code>, building v2 moves the name <code>latest</code> to the new image, and v1 is left with no name at all: a <strong>dangling image</strong> (<em>ảnh mồ côi</em>). Measured on 29/09/2026 inside the lab — a Docker Engine 29.1.3 running inside a privileged container on a Mac, so the seconds are slow and noisy:</p>
 <div class="out">=== 1. build v1, cache SACH (keo node:22-alpine + npm install) ===
   build v1: 28225 ms
@@ -276,7 +276,7 @@ IMAGE   ID             DISK USAGE   CONTENT SIZE   EXTRA</div>
 <p>Nothing. There is no orphan to rescue. Docker's documentation states that the containerd image store is the default for Docker Engine 29.0 and later <em>on fresh installations</em>, while a machine upgraded from an earlier version keeps what it had (as of 09/2026). So the same habit — "the old image will still be there" — is true on a VPS that has been upgraded for years and false on one installed last month. Check which one you have <em>before</em> you need it.</p>
 
 <h3>The rescue this project actually used</h3>
-${slide('dv-06', 7, 'Cứu bằng docker tag: không build lại')}
+${slide('dv-06', 7, 'Rescue with docker tag: no rebuild')}
 <p>On 18/08/2026 a build script ran <code>docker build .</code>, which picks the default <code>Dockerfile</code> instead of the <code>Dockerfile.backend</code> that Compose uses. The image was Alpine (musl) carrying a Prisma engine built for glibc: build green, push green, swap green — and the backend restarted forever, with the <strong>API returning 502 for seven minutes</strong>. The project's own notes record the way out: the previous image was still on the VPS as an orphan, so instead of rebuilding for about fifteen minutes, it was re-tagged and started without a build, in about <strong>forty seconds</strong>:</p>
 <pre><code class="language-bash">docker images -a --filter dangling=true          # tim anh cu, doi chieu ID va tuoi
 docker tag &lt;id&gt; cuonghoangdev-backend:latest       # gan lai dung ten compose dang dung
@@ -291,14 +291,14 @@ docker compose -p cuonghoangdev up -d --no-build backend</code></pre>
 <div class="pitfall co-tieu-de"><strong>Trap — <code>up</code> with the wrong environment or project name.</strong> <code>docker compose up</code> reads variables from your shell and from the project name. Run it without loading <code>/opt/cuonghoangdev/.env</code> and the container starts with empty secrets; run it from a directory whose name differs from the production project without <code>-p</code>, and Compose creates a <em>second</em> set of containers instead of replacing the first. Both look like "the rollback didn't work" when the rollback was fine.</div>
 
 <h3>Orphans are luck, not a plan</h3>
-${slide('dv-06', 8, 'Ảnh mồ côi là may mắn, không phải kế hoạch')}
+${slide('dv-06', 8, 'An orphan image is luck, not a plan')}
 <p>Three measured reasons not to rely on the orphan trick:</p>
 <ul>
 <li><strong>They all look the same.</strong> After a few builds over the same tag, the lab had four orphans, every one of them <code>510MB</code>. The project's note says to identify the old image by size; when only code changed and dependencies did not, sizes are identical. Use the creation time (<code>docker image inspect -f '{{.Created}}' &lt;id&gt;</code>) or, better, a label written at build time.</li>
 <li><strong>Cleaning the disk deletes them.</strong> <code>docker image prune -f</code> removed both remaining orphans in the lab (<code>Total reclaimed space: 0B</code> — their layers were shared, which is also why deleting them saved nothing). Any disk-cleanup job that prunes images removes your rescue path without telling you.</li>
 <li><strong>On a containerd store they never exist</strong> (above).</li>
 </ul>
-${slide('dv-06', 9, 'Tag theo phiên bản: lùi = đổi một biến')}
+${slide('dv-06', 9, 'Tag by version: rollback = change one variable')}
 <p>The plan that replaces luck: give every build its own tag that is never overwritten, and let Compose read the tag from a variable.</p>
 <pre><code class="language-bash"># compose.yaml:   image: app-backend:\${TAG:-latest}
 docker build -t app-backend:v2 --label org.opencontainers.image.version=v2 .
@@ -755,7 +755,7 @@ for v in v1 v2 v3; do mkdir -p ~/lui/ban/$v; cp ~/app.mjs ~/lui/ban/$v/; echo $v
 </div>
 
 <h3>What the machine actually reports</h3>
-${slide('dv-06', 10, '/health 200, còn mọi request thật 500')}
+${slide('dv-06', 10, '/health gives 200 while every real request gives 500')}
 <p>Measured, against the live PostgreSQL 16.13 on port 5433. First the deploy of v2, which works:</p>
 
 <div class="out">=== 1. DEPLOY v2: chay migration doi ten cot, roi trao ma ===
@@ -778,7 +778,7 @@ v2 ghi : {"id":1002}</div>
 </div>
 
 <h3>Why the health check cannot see it</h3>
-${slide('dv-06', 11, 'Chốt kiểm sức khoẻ nông là có chủ đích')}
+${slide('dv-06', 11, 'The shallow health check is on purpose')}
 <p>Because of what a health endpoint usually is:</p>
 
 <pre><code class="language-bash">if (req.url === "/health") { res.writeHead(200); return res.end("ok\\n"); }</code></pre>
@@ -790,7 +790,7 @@ ${slide('dv-06', 11, 'Chốt kiểm sức khoẻ nông là có chủ đích')}
 </div>
 
 <h3>The fix, and its cost</h3>
-${slide('dv-06', 12, 'Thay đổi lược đồ nào lùi được')}
+${slide('dv-06', 12, 'Which schema changes can be rolled back')}
 <p>Rolling the schema back too:</p>
 
 <div class="out">=== 3. LUI CA LUOC DO: doi ten cot ve ===
@@ -815,7 +815,7 @@ ${slide('dv-06', 12, 'Thay đổi lược đồ nào lùi được')}
 </div>
 
 <h3>How far back can you actually go?</h3>
-${slide('dv-06', 15, 'Tầm lùi đo bằng lược đồ, không bằng đĩa')}
+${slide('dv-06', 15, 'Rollback range is measured by schema, not by disk')}
 <p>This is the question 6.1's retention policy could not answer on its own. Keeping ten releases on disk does not mean you can roll back ten releases — you can roll back to the oldest release that still works against the schema you have <em>now</em>. If you run expand–contract with a one-week gap between expand and contract, that is roughly "one week". If you rename columns in place, it is "zero releases", and the ten directories on disk are decoration.</p>
 
 <div class="kv-grid">
@@ -861,7 +861,7 @@ ALTER TABLE
 <p>Both directions work, and the rollback is again the harmless 150-millisecond pointer move of 6.1. The only thing that changed is the migration.</p>
 
 <h3>git revert is not a rollback — and it does not touch the database</h3>
-${slide('dv-06', 13, 'git revert xoá tệp migration, CSDL giữ cột')}
+${slide('dv-06', 13, 'git revert deletes the migration file, the database keeps the column')}
 <p>This project's own rollback procedure starts with <code>git revert &lt;bad_commit_sha&gt;</code>, followed immediately by a warning: <em>if the bad deploy included a migration, discuss before reverting — reverting code does not revert the database.</em> Measured, to see exactly what that sentence means. A commit that changes code <em>and</em> adds a migration, then reverted:</p>
 <div class="out">$ git log --oneline
 fe90aec v42: doi don vi gia + them cot ghi_boi
@@ -881,7 +881,7 @@ $ npx prisma migrate status
 
 Database schema is up to date!</div>
 <p>The column is still there, the ledger <code>_prisma_migrations</code> still records the migration as finished, and <code>migrate status</code> — and <code>migrate deploy</code>, which printed <code>No pending migrations to apply.</code> — report green. Nothing tells you the history in git and the history in the database now disagree. The next person who adds a migration builds on a schema that the repository no longer describes.</p>
-${slide('dv-06', 14, 'git revert và lùi ảnh là hai việc khác nhau')}
+${slide('dv-06', 14, 'git revert and rolling back an image are two different things')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Rolling back the image or symlink</span><span class="v">Runs an OLD artifact again. Seconds. Stops the damage now. But <code>main</code> still contains the bug, so the next deploy ships it again.</span></div>
   <div class="kv"><span class="k"><code>git revert</code></span><span class="v">A NEW commit that undoes the bad one. Minutes (CI, build, deploy). Makes history correct so the bug does not come back. Touches no database.</span></div>
@@ -1146,7 +1146,7 @@ ${slide('dv-06', 14, 'git revert và lùi ảnh là hai việc khác nhau')}
 <p class="lead">Rolling back stops the bleeding. It does not undo the wound. Everything the bad version wrote while it was live is still in the database, indistinguishable from good data unless you can name exactly what made it bad.</p>
 
 <h3>How much a bad version writes</h3>
-${slide('dv-06', 16, 'Lùi bản cầm máu, không chữa vết thương')}
+${slide('dv-06', 16, 'A rollback stops the bleeding, it does not heal the wound')}
 <p>The rig: a version with a unit bug — it multiplies every amount by 1000 before storing it. Measured under a small, steady load, with the exact window timed:</p>
 
 <div class="out">=== ban HONG len song. Do luu luong that trong 20 giay ===
@@ -1173,7 +1173,7 @@ ${slide('dv-06', 16, 'Lùi bản cầm máu, không chữa vết thương')}
 </div>
 
 <h3>Now find them</h3>
-${slide('dv-06', 17, 'Tìm dòng hỏng: ba cách, ba độ chính xác')}
+${slide('dv-06', 17, 'Finding the damaged rows: three ways, three levels of accuracy')}
 <p>My cleanup above was trivial because I built the bug to be uniform: every bad row has <code>so_tien = 100000000</code> and no good row does. Real bugs are not that tidy. The usual identification is by <em>time</em>: "everything written between the deploy and the rollback". Measured, with a rig where only one endpoint is affected and a second, unrelated endpoint writes into the same table throughout:</p>
 
 <div class="out">   ten   | count
@@ -1199,7 +1199,7 @@ cua so hong: 2026-08-23 21:45:26.112258+00 → 2026-08-23 21:45:27.809144+00
 <p>That third row is the one worth acting on. A <code>ghi_boi</code> column holding the release identifier costs a few bytes per row and turns "everything in this window" into "everything written by v3", which is exactly the set you want and nothing else. Chapter 1's build stamps the version into the artifact already; carrying it into writes is a one-line change you will be extremely glad you made.</p>
 
 <h3>The change that does not come back</h3>
-${slide('dv-06', 19, 'DROP COLUMN 1,3 ms: nhanh nhất, một chiều')}
+${slide('dv-06', 19, 'DROP COLUMN in 1.3 ms: the fastest step, and there is no way back')}
 <p>Dropping a column is the one migration in this course that is genuinely one-way. It is also, measured, the <em>fastest</em> thing in the entire course. On a 200,000-row table with real data in it:</p>
 
 <pre><code class="language-sql">alter table kh drop column dien_thoai;</code></pre>
@@ -1267,7 +1267,7 @@ Time: 239.525 ms
 </div>
 
 <h3>Measured: what a version stamp buys — and what it does not</h3>
-${slide('dv-06', 18, 'ghi_boi: đóng dấu phiên bản vào từng dòng')}
+${slide('dv-06', 18, 'ghi_boi: stamp the version into every row')}
 <p>The section above recommends a <code>ghi_boi</code> column. Here it is on the lab VPS, with the stamp filled in by the database itself: the column's default is the connection's <code>application_name</code>, which a libpq client sets from <code>PGAPPNAME</code> or <code>?application_name=</code> in the connection URL. Scenario: v2 is live; v3 goes live with a bug on the order path (amounts ×1000) while its sign-up path is fine; during the blue-green overlap v2 is still draining requests; then everything is rolled back to v2.</p>
 <pre><code class="language-bash"># do-63.sql — dong dau phien ban vao tung dong
 create table ghi (
@@ -1585,7 +1585,7 @@ ghi v2 don 100 15                                    # da lui ve v2</code></pre>
 <p class="lead">6.3 was about data you own and can therefore repair, however painfully. This lesson is about the things the bad version did that left your machine entirely — and there is no query that fixes those.</p>
 
 <h3>The measurement</h3>
-${slide('dv-06', 20, 'Cửa một chiều: thứ đã rời khỏi máy')}
+${slide('dv-06', 20, 'The one-way door: things that have left the machine')}
 <p>A fake mail server on port 3310 that appends every message it receives to a file. An app that, on each order, inserts a row and sends a confirmation email in the same request. Then the bad version runs, and we roll back by deleting everything it wrote:</p>
 
 <div class="out">=== ban HONG len song, 90 don ===
@@ -1617,7 +1617,7 @@ thu DA GUI DI sau lui: 90   ← KHONG DOI</div>
 </div>
 
 <h3>The shape that shrinks the damage</h3>
-${slide('dv-06', 21, 'Hộp gửi: không hoàn tác, mà thu hẹp cửa sổ')}
+${slide('dv-06', 21, 'The outbox: not an undo, only a smaller window')}
 <p>The transactional outbox: instead of sending inside the request, write the <em>intent</em> to a table in the same transaction as the business data, and let a separate worker deliver it. Same 90 orders, worker not yet started:</p>
 
 <div class="out">=== ban HONG len song, 90 don — THO CHUA CHAY ===
@@ -1675,7 +1675,7 @@ await c.query("commit");</code></pre>
 </div>
 
 <h3>Two more one-way doors: sessions and uploads</h3>
-${slide('dv-06', 22, 'Phiên đăng nhập: bản cũ không đọc được')}
+${slide('dv-06', 22, 'Login sessions: the old version cannot read them')}
 <p>Emails and payments leave the machine. Two other things never leave it, and still do not come back cleanly: the <strong>sessions</strong> the new version issued, and the <strong>files</strong> users uploaded while it ran. Sessions, measured on the lab VPS: a small app signs a session token with HMAC, using the same key in every release. v1 puts <code>{ userId: 42 }</code> in the token; v2 renames the field to <code>{ sub: 42 }</code> but can still read the old form. An, who logged in under v1, and Binh, who logged in under v2, then a rollback:</p>
 <pre><code class="language-javascript">// app-phien.mjs (trich) — cung khoa ky, chi doi hinh dang phien
 if (req.url === '/dang-nhap') return res.end(cap(BAN === 'v1' ? { userId: 42 } : { sub: 42 }) + '\\n');
@@ -1690,7 +1690,7 @@ if (!id) { res.writeHead(401); return res.end(&#96;401 \${BAN}: chua dang nhap\\
   Binh: 401 v1: chua dang nhap</div>
 <p>Everyone who logged in while the new version was live is logged out by the rollback — not because anything expired, but because the old code does not understand the session the new code wrote. That is the mild version. If a release <em>rotates the signing key</em> (a new <code>JWT_SECRET</code>), every token it issued fails signature verification in the old code, and even a refresh endpoint cannot help, because refreshing starts by verifying the signature. The preparation is the same expand–contract shape as everywhere else in this chapter: first ship a release that <em>reads</em> both forms (v2 above does), and only in a later release start <em>issuing</em> the new one; rotate keys by accepting old and new for a while, never by swapping one for the other in the same deploy.</p>
 <p><strong>Uploads.</strong> Files uploaded under the bad version stay where they were written — on disk or in object storage like R2 — and a rollback does not delete them, which is usually what you want. The trouble is the other direction: if the new version started storing uploads under a new key layout or in a new format (for example converting images on upload), the old version may not know how to find or display them, and those users see broken images after the rollback. The files are not lost; the <em>pointer</em> to them is in a shape the old code does not read. Same rule: the reading side ships first.</p>
-${slide('dv-06', 23, 'Lùi được, không lùi được, chuẩn bị gì')}
+${slide('dv-06', 23, 'What rolls back, what does not, what to prepare')}
 <p>The whole chapter in one table — what a code rollback does to each kind of state, and what you must have done <em>before</em> the deploy for the rollback to be enough:</p>
 <table>
 <tr><th>State</th><th>Does rolling back code undo it?</th><th>Prepare before deploying</th></tr>
@@ -1988,7 +1988,7 @@ huy y dinh chua gui        : 10</div>
 <p class="lead">A rollback you cannot prove is a rollback you did not do. 6.2 showed a health check saying yes while the app was broken; this one shows the app saying yes while the user is still being served the version you just rolled back.</p>
 
 <h3>The measurement</h3>
-${slide('dv-06', 24, 'Cửa sau đã v1, cửa trước vẫn v3')}
+${slide('dv-06', 24, 'The back door is on v1, the front door still shows v3')}
 <p>nginx 1.24.0 in front of the app with a five-minute cache, which is a conservative setting for a page that does not change often. Version 3 is live and its response is in the cache:</p>
 
 <div class="out">=== 1. ban v3 dang phuc vu, bo dem da giu ban tra loi cua no ===
@@ -2021,7 +2021,7 @@ x-ban: v3 X-Cache: HIT
 </div>
 
 <h3>The fix, and its cost</h3>
-${slide('dv-06', 25, 'Chuỗi bộ đệm: ai xoá được, mất bao lâu')}
+${slide('dv-06', 25, 'The chain of caches: who can purge, and how long it takes')}
 <p>nginx open-source has no purge command — <code>proxy_cache_purge</code> is a commercial feature. The version everyone actually uses is to delete the cache directory and reload:</p>
 
 <pre><code>rm -rf /srv/vps/lui/nx/cache/*
@@ -2038,7 +2038,7 @@ ${slide('dv-06', 25, 'Chuỗi bộ đệm: ai xoá được, mất bao lâu')}
 </div>
 
 <h3>The script that catches this</h3>
-${slide('dv-06', 26, 'Script lùi: kiểm PHIÊN BẢN qua cửa trước')}
+${slide('dv-06', 26, 'A rollback script that checks the VERSION through the front door')}
 <p>Everything in this chapter comes together in one shape: <strong>verify through the front door, using the address the user uses, and check the version rather than the status code.</strong></p>
 
 <pre><code class="language-bash">#!/bin/bash
@@ -2092,7 +2092,7 @@ KHONG co ban 'v9'. Co: v1 v2 v3
   ma thoat: 2</div>
 
 <h3>Testing the test</h3>
-${slide('dv-06', 27, 'Kiểm lại bộ kiểm: quên dọn ⇒ thoát 3')}
+${slide('dv-06', 27, 'Testing the checker: forget to purge ⇒ exit 3')}
 <p>A check nobody has seen fail is not a check. Here is the same script with step 4 commented out — the version that rolls back correctly and forgets the cache:</p>
 
 <div class="out">bo dem dang giu: x-ban: v2 X-Cache: HIT
@@ -2110,7 +2110,7 @@ lui: v2 → v1
 </div>
 
 <h3>Roll back, or roll forward?</h3>
-${slide('dv-06', 28, 'Lùi lại hay đi tới?')}
+${slide('dv-06', 28, 'Roll back or roll forward?')}
 <p>Everything so far assumes rolling back is right. Often it is not. The numbers from this chapter make the decision concrete:</p>
 
 <div class="kv-grid">
@@ -2508,7 +2508,7 @@ x-ban: v3 X-Cache: HIT
 <li>I can list what a rollback does not undo — written rows, sent emails, issued sessions, uploads, caches — and what to prepare for each.</li>
 <li>I can prove a rollback through the users' address by comparing the version served.</li>
 </ul>
-${slide('dv-06', 30, 'Bảng tra nhanh Chương 6')}
+${slide('dv-06', 30, 'Quick reference: Chapter 6')}
 
 <div class="callout">
 <p><strong>What this chapter established.</strong> Flipping a release symlink measured 5.1–5.7 ms, and a complete rollback including restart and readiness was 140 ms — against 1,994 ms to rebuild the same release from source on a deliberately tiny 83-package project, where the real repository has 897 and 1,159 packages (6.1). Rolling code back while leaving a renamed column in place produced <code>/health</code> = 200 and every real endpoint = 500, because health checks are kept shallow on purpose (6.2). A bad version live for 18.6 seconds wrote 240 poisoned rows that the rollback did not touch, and cleaning up by time window caught 60 innocent rows to fix 180; meanwhile <code>DROP COLUMN</code> on 200,000 rows took <strong>1.287 ms</strong> — two thousand times faster than the harmless <code>ADD COLUMN ... gen_random_uuid()</code> from Chapter 5 — left the table at 20 MB with the phone numbers still readable in the raw heap, and erased them only at <code>VACUUM FULL</code>, 239 ms later (6.3). Ninety orders sent ninety emails; deleting all ninety rows left all ninety emails delivered, while a transactional outbox turned that into 40 irreversible and 50 cancellable (6.4). And a correct 140 ms rollback still served the rolled-back version to every user for five minutes, because a proxy cache sat in front of it; a 7 ms purge fixed it, and a front-door version check caught the omission with exit code 3 (6.5).</p>

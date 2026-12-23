@@ -153,16 +153,16 @@ ${ra(OUT['0-4/lich-on'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">bug</span><span class="v">lỗi — chương trình làm khác điều bạn muốn.</span></div>
-  <div class="kv"><span class="k">debug</span><span class="v">gỡ lỗi — tìm và sửa nguyên nhân.</span></div>
-  <div class="kv"><span class="k">error message</span><span class="v">thông báo lỗi — loại lỗi và mô tả.</span></div>
-  <div class="kv"><span class="k">stack trace</span><span class="v">vết ngăn xếp — chuỗi lời gọi dẫn tới lỗi, kèm tệp:dòng:cột.</span></div>
-  <div class="kv"><span class="k">assumption</span><span class="v">giả định — điều bạn tin là đúng nhưng chưa kiểm.</span></div>
-  <div class="kv"><span class="k">minimal reproduction</span><span class="v">bản tái hiện tối thiểu — chương trình nhỏ nhất còn lỗi.</span></div>
-  <div class="kv"><span class="k">active recall</span><span class="v">chủ động nhớ lại — tự viết ra từ trí nhớ.</span></div>
-  <div class="kv"><span class="k">spaced repetition</span><span class="v">lặp lại giãn cách — ôn sau những khoảng tăng dần.</span></div>
-  <div class="kv"><span class="k">tutorial hell</span><span class="v">"địa ngục hướng dẫn" — học mãi mà không tự làm được.</span></div>
-  <div class="kv"><span class="k">documentation</span><span class="v">tài liệu chính thức (docs) — MDN cho web.</span></div>
+  <div class="kv"><span class="k">bug</span><span class="v">lỗi — the program does something other than what you wanted.</span></div>
+  <div class="kv"><span class="k">debug</span><span class="v">gỡ lỗi — finding and fixing the cause.</span></div>
+  <div class="kv"><span class="k">error message</span><span class="v">thông báo lỗi — the kind of error and its description.</span></div>
+  <div class="kv"><span class="k">stack trace</span><span class="v">vết ngăn xếp — the chain of calls leading to the error, with file:line:column.</span></div>
+  <div class="kv"><span class="k">assumption</span><span class="v">giả định — something you believe is true but have not checked.</span></div>
+  <div class="kv"><span class="k">minimal reproduction</span><span class="v">bản tái hiện tối thiểu — the smallest program that still has the bug.</span></div>
+  <div class="kv"><span class="k">active recall</span><span class="v">chủ động nhớ lại — writing it out from memory.</span></div>
+  <div class="kv"><span class="k">spaced repetition</span><span class="v">lặp lại giãn cách — reviewing at growing intervals.</span></div>
+  <div class="kv"><span class="k">tutorial hell</span><span class="v">"địa ngục hướng dẫn" — studying forever without being able to build anything yourself.</span></div>
+  <div class="kv"><span class="k">documentation</span><span class="v">tài liệu chính thức (docs) — MDN for the web.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

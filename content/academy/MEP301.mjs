@@ -358,7 +358,7 @@ const c5 = doc('mep301-5-1-post-production', '5.1 — Post-production & editing|
   ]]);
 
 const c5q = quiz('mep301-quiz-5', 'Quiz 5 — Post-production & editing|||Quiz 5 — Hậu kỳ & biên tập', [
-  { id: 'q1', question: 'Thứ tự đúng của các lượt dựng phim?', options: ['Fine cut → rough cut → màu/âm thanh', 'Rough cut → fine cut → màu &amp; âm thanh', 'Màu/âm thanh → rough cut → fine cut', 'Không có thứ tự, làm tuỳ ý'], correctIndex: 1, explanation: 'Chuẩn: ghép thô theo thứ tự trước (rough cut), rồi tinh chỉnh (fine cut), rồi màu/âm thanh.' },
+  { id: 'q1', question: 'Thứ tự đúng của các lượt dựng phim?', options: ['Fine cut → rough cut → màu/âm thanh', 'Rough cut → fine cut → màu & âm thanh', 'Màu/âm thanh → rough cut → fine cut', 'Không có thứ tự, làm tuỳ ý'], correctIndex: 1, explanation: 'Chuẩn: ghép thô theo thứ tự trước (rough cut), rồi tinh chỉnh (fine cut), rồi màu/âm thanh.' },
   { id: 'q2', question: 'Trong mix âm thanh, lớp nào LUÔN phải rõ nhất?', options: ['Nhạc nền', 'Hiệu ứng âm thanh', 'Lời đọc (voice-over)', 'Tiếng ồn phòng'], correctIndex: 2, explanation: 'Nếu nhạc/hiệu ứng lấn lời đọc, thông điệp chính bị chìm — lời đọc phải là lớp rõ nhất.' },
   { id: 'q3', question: 'Color grading dùng để làm gì?', options: ['Tăng âm lượng', 'Giữ hình ảnh nhất quán giữa các shot quay khác thời điểm/ánh sáng', 'Thay thế storyboard', 'Xuất file cuối cùng'], correctIndex: 1, explanation: 'Grading chỉnh màu để các shot rời rạc trông như thuộc cùng một sản phẩm.' },
 ]);
@@ -504,15 +504,15 @@ export default {
     requirements: 'Đã hoàn tất các môn nền đa phương tiện/thiết kế của khối BBA. Cần máy tính có phần mềm dựng video/đồ hoạ cơ bản (vd Adobe Creative Cloud, hoặc công cụ miễn phí tương đương) và làm việc theo nhóm.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Sách (Vaughan, Chapman), tài liệu Adobe Creative Cloud, kênh học, công cụ, lộ trình đồ án.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Đồ án capstone, deliverable, rubric, 8 giai đoạn.', lessons: [intro] },
-    { title: 'Giai đoạn 1 — Ý tưởng & brief|||Stage 1 — Idea & brief', description: 'Chọn đề tài, viết creative brief.', lessons: [c1, c1q] },
-    { title: 'Giai đoạn 2 — Nghiên cứu & tiền sản xuất|||Stage 2 — Research & pre-production', description: 'Moodboard, script, storyboard.', lessons: [c2, c2q] },
-    { title: 'Giai đoạn 3 — Thiết kế & lập kế hoạch sản xuất|||Stage 3 — Design & production planning', description: 'Style guide, timeline, phân vai, rủi ro.', lessons: [c3, c3q] },
-    { title: 'Giai đoạn 4 — Sản xuất tài nguyên|||Stage 4 — Asset production', description: 'Quay/chụp, đồ hoạ, ghi âm theo shot list.', lessons: [c4, c4q] },
-    { title: 'Giai đoạn 5 — Hậu kỳ & biên tập|||Stage 5 — Post-production & editing', description: 'Rough cut, fine cut, màu & mix âm thanh.', lessons: [c5, c5q] },
-    { title: 'Giai đoạn 6 — Tích hợp đa phương tiện & tương tác|||Stage 6 — Multimedia integration & interactivity', description: 'Ghép media, điều hướng, phản hồi.', lessons: [c6, c6q] },
-    { title: 'Giai đoạn 7 — Kiểm thử, phản hồi & hoàn thiện|||Stage 7 — Testing, feedback & refinement', description: 'Test người xem thật, lọc phản hồi theo brief.', lessons: [c7, c7q] },
-    { title: 'Giai đoạn 8 — Xuất bản, trình bày & bảo vệ đồ án|||Stage 8 — Publishing, presentation & defense', description: 'Xuất bản đúng nền tảng, bộ hồ sơ nộp, bảo vệ.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Sách (Vaughan, Chapman), tài liệu Adobe Creative Cloud, kênh học, công cụ, lộ trình đồ án.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Đồ án capstone, deliverable, rubric, 8 giai đoạn.', lessons: [intro] },
+    { title: 'Stage 1 — Idea & brief|||Giai đoạn 1 — Ý tưởng & brief', description: 'Chọn đề tài, viết creative brief.', lessons: [c1, c1q] },
+    { title: 'Stage 2 — Research & pre-production|||Giai đoạn 2 — Nghiên cứu & tiền sản xuất', description: 'Moodboard, script, storyboard.', lessons: [c2, c2q] },
+    { title: 'Stage 3 — Design & production planning|||Giai đoạn 3 — Thiết kế & lập kế hoạch sản xuất', description: 'Style guide, timeline, phân vai, rủi ro.', lessons: [c3, c3q] },
+    { title: 'Stage 4 — Asset production|||Giai đoạn 4 — Sản xuất tài nguyên', description: 'Quay/chụp, đồ hoạ, ghi âm theo shot list.', lessons: [c4, c4q] },
+    { title: 'Stage 5 — Post-production & editing|||Giai đoạn 5 — Hậu kỳ & biên tập', description: 'Rough cut, fine cut, màu & mix âm thanh.', lessons: [c5, c5q] },
+    { title: 'Stage 6 — Multimedia integration & interactivity|||Giai đoạn 6 — Tích hợp đa phương tiện & tương tác', description: 'Ghép media, điều hướng, phản hồi.', lessons: [c6, c6q] },
+    { title: 'Stage 7 — Testing, feedback & refinement|||Giai đoạn 7 — Kiểm thử, phản hồi & hoàn thiện', description: 'Test người xem thật, lọc phản hồi theo brief.', lessons: [c7, c7q] },
+    { title: 'Stage 8 — Publishing, presentation & defense|||Giai đoạn 8 — Xuất bản, trình bày & bảo vệ đồ án', description: 'Xuất bản đúng nền tảng, bộ hồ sơ nộp, bảo vệ.', lessons: [c8, c8q] },
   ],
 };

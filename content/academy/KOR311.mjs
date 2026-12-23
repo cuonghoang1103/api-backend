@@ -202,9 +202,9 @@ export default {
     requirements: 'Đã học tiếng Hàn sơ cấp (biết Hangul, ngữ pháp cơ bản). Hướng bậc 3/trung cấp.',
   },
   sections: [
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Trung cấp bậc 3, chủ đề đời sống.', lessons: [intro] },
-    { title: 'Chương 1 — Ngữ pháp trung cấp|||Chapter 1 — Intermediate grammar', description: 'Trợ từ, thể lịch sự, từ nối.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Từ vựng chủ đề|||Chapter 2 — Topic vocabulary', description: 'Sức khoẻ, mua sắm, ngân hàng, quan hệ.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Tình huống & bốn kỹ năng|||Chapter 3 — Situations & four skills', description: 'Nhờ vả, phàn nàn, xin lỗi lịch sự.', lessons: [c3, c3q] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Trung cấp bậc 3, chủ đề đời sống.', lessons: [intro] },
+    { title: 'Chapter 1 — Intermediate grammar|||Chương 1 — Ngữ pháp trung cấp', description: 'Trợ từ, thể lịch sự, từ nối.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Topic vocabulary|||Chương 2 — Từ vựng chủ đề', description: 'Sức khoẻ, mua sắm, ngân hàng, quan hệ.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Situations & four skills|||Chương 3 — Tình huống & bốn kỹ năng', description: 'Nhờ vả, phàn nàn, xin lỗi lịch sự.', lessons: [c3, c3q] },
   ],
 };

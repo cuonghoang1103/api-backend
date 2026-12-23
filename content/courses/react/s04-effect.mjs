@@ -290,16 +290,16 @@ export default {
 <p>Slide 3–8 thuộc Bài 4.1 (useEffect, dependency và cleanup), 9–14 thuộc 4.2 (có thể bạn không cần effect), 15–20 thuộc 4.3 (vòng lặp vô hạn và closure cũ), 21–26 thuộc 4.4 (hook tự viết). Ba slide cuối là những sai lầm hay gặp, bảng tra nhanh và đề "tự gõ tiếp dự án". Mọi terminal trên slide là output THẬT ghi ngày 25/09/2026 (React 19.3.0, Vite 8.3.1, TypeScript 6.0.3, Vitest 5.0.1, oxlint 1.85.0). Bốn phép đo lấy từ trình duyệt Chromium thật: Strict Mode chạy thêm setup và cleanup trên console, một vòng lặp vô hạn đếm theo từng giây (46.167 lượt render trong ba giây), một object làm dependency khiến effect chạy mãi trong khi màn hình trông vẫn đúng, và bản nháp form vẫn còn sau khi tải lại trang.</p>
 </div>
 ${gallery('rx-04', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Effect đồng bộ component với thứ nằm ngoài React'], [4, 'Effect chạy sau khi React sửa DOM và trình duyệt vẽ'], [5, 'Mảng dependency quyết định khi nào chạy lại'],
-  [6, 'Cleanup chạy trước lần setup kế tiếp và khi gỡ'], [7, 'Strict Mode chạy thử setup → cleanup → setup'], [8, 'Thiếu cleanup: đồng hồ chạy gấp đôi'],
-  [9, 'Tính được thì tính ngay khi render'], [10, 'Nhật ký thật: effect vẽ gấp đôi'], [11, 'Reset state bằng key, không bằng effect'],
-  [12, 'Việc do người dùng bấm thì làm trong handler'], [13, 'Tải dữ liệu trong effect: cuộc đua'], [14, 'Có cần effect không? Ba câu hỏi'],
-  [15, 'Vòng lặp vô hạn trong Chromium thật'], [16, 'Object làm dependency: effect luôn chạy'], [17, 'Hàm làm dependency'],
-  [18, 'Closure cũ trong setInterval'], [19, 'useEffectEvent'], [20, 'Linter đếm dependency hộ bạn'],
-  [21, 'Hook tự viết: chia sẻ logic, không chia sẻ state'], [22, 'useDebounce cho ô tìm'], [23, 'useLocalStorage: bản nháp sống qua tải lại'],
-  [24, 'Đồng hồ đang mở cửa'], [25, 'Quy tắc hook'], [26, 'Hai test cũ đỏ vì hook mới'],
-  [27, 'Sai lầm hay gặp'], [28, 'Bảng tra nhanh'], [29, 'Tự gõ tiếp dự án'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['An effect synchronises a component with something outside React', 'Effect đồng bộ component với thứ nằm ngoài React']], [4, ['An effect runs after React has updated the DOM and the browser has painted', 'Effect chạy sau khi React sửa DOM và trình duyệt vẽ']], [5, ['The dependency array decides when the effect runs again', 'Mảng dependency quyết định khi nào chạy lại']],
+  [6, ['Cleanup runs before the next setup, and when the component is removed', 'Cleanup chạy trước lần setup kế tiếp và khi gỡ']], [7, ['Strict Mode runs setup → cleanup → setup once, in development', 'Strict Mode chạy thử setup → cleanup → setup']], [8, ['Missing cleanup: a clock that ticks twice and outlives its component', 'Thiếu cleanup: đồng hồ chạy gấp đôi']],
+  [9, ['If you can calculate it from props or state, calculate it while rendering', 'Tính được thì tính ngay khi render']], [10, ['A real render log: the effect version renders twice as often, and once shows the wrong count', 'Nhật ký thật: effect vẽ gấp đôi']], [11, ['To reset state when the doctor changes, use a key, not an effect', 'Reset state bằng key, không bằng effect']],
+  [12, ['Work caused by a user action belongs in the event handler', 'Việc do người dùng bấm thì làm trong handler']], [13, ['Fetching in an effect yourself: an old answer can overwrite a newer one', 'Tải dữ liệu trong effect: cuộc đua']], [14, ['Do you need an effect? Ask three questions before writing one', 'Có cần effect không? Ba câu hỏi']],
+  [15, ['setState in an effect with no dependency array: a loop that never stops', 'Vòng lặp vô hạn trong Chromium thật']], [16, ['An object or array created during render is new every time, so the effect always runs', 'Object làm dependency: effect luôn chạy']], [17, ['A function declared in the component is also new on every render', 'Hàm làm dependency']],
+  [18, ['Stale closure: the interval reads the value from the first render', 'Closure cũ trong setInterval']], [19, ['useEffectEvent: read the latest value without re-running the effect', 'useEffectEvent']], [20, ['Let the linter count the dependencies', 'Linter đếm dependency hộ bạn']],
+  [21, ['A custom hook is a function named use… that calls other hooks', 'Hook tự viết: chia sẻ logic, không chia sẻ state']], [22, ['useDebounce: the input updates at once, the list waits until typing stops', 'useDebounce cho ô tìm']], [23, ['useLocalStorage: a form draft that survives a page reload', 'useLocalStorage: bản nháp sống qua tải lại']],
+  [24, ['A live "open now?" badge: pure logic plus a timer hook', 'Đồng hồ đang mở cửa']], [25, ['The rules of hooks: top level, inside components or other hooks', 'Quy tắc hook']], [26, ['New hooks turned two old tests red — and that was good news', 'Hai test cũ đỏ vì hook mới']],
+  [27, ['Common mistakes', 'Sai lầm hay gặp']], [28, ['Quick reference', 'Bảng tra nhanh']], [29, ['Type the project further', 'Tự gõ tiếp dự án']],
 ])}
 `,
     },
@@ -310,14 +310,14 @@ ${gallery('rx-04', [
       slug: 'rx-4-1-use-effect',
       type: 'LESSON',
       isFreePreview: true,
-      description: 'Effect đồng bộ component với thứ nằm ngoài React: chạy SAU khi vẽ (đo thật), ba dạng mảng dependency (4/1/2 lần), cleanup chạy trước lần setup kế tiếp và khi gỡ, Strict Mode chạy setup → cleanup → setup trong Chromium thật, và đồng hồ thiếu cleanup tích 12 lần sau khi đã bị gỡ.',
+      description: 'Effect đồng bộ component với thứ nằm ngoài React: chạy SAU khi vẽ (đo thật), ba dạng mảng dependency (4/1/2 lần), cleanup chạy trước lần setup kế tiếp và khi gỡ, Strict Mode chạy setup → cleanup → setup trong Chromium thật, và đồng hồ thiếu cleanup vẫn tích sau khi đã bị gỡ.',
       content: `
 <div class="ml-en">
 <span class="eyebrow">Chapter 4 · Lesson 4.1</span>
 <h2>useEffect, dependencies and cleanup: when it runs, what it cleans, and why Strict Mode runs it twice</h2>
 <p class="lead">Chapter 1 said a component must be pure: given the same props and state it returns the same JSX, and it changes nothing outside itself. Chapter 2 added event handlers, where changes are allowed because a user asked for them. That still leaves a gap. The clinic app wants the browser tab to read "BS. Trần Thu Hà · Phòng khám An Tâm" while that doctor is open, and a header badge that turns from "closed" to "open" at 7:30 without anyone clicking anything. Nobody clicks to make those happen — they must happen <em>because the component is on screen</em>. That is what an effect is for.</p>
 
-<p>This lesson builds the mental model with small components whose every step is logged, run in Vitest and in a real Chromium browser. You will see the exact order in which React renders, runs an effect, cleans it up and runs it again; what the dependency array changes (measured: 4 runs, 1 run, 2 runs for the same four renders); why React 19 in development deliberately runs your effect twice; and what happens to a timer nobody stops — it kept ticking 12 times after its component had been removed.</p>
+<p>This lesson builds the mental model with small components whose every step is logged, run in Vitest and in a real Chromium browser. You will see the exact order in which React renders, runs an effect, cleans it up and runs it again; what the dependency array changes (measured: 4 runs, 1 run, 2 runs for the same four renders); why React 19 in development deliberately runs your effect twice; and what happens to a timer nobody stops — it kept ticking after its component had been removed, 12 ticks in all where three were expected.</p>
 
 <h3>An effect synchronises a component with something outside React</h3>
 ${slide('rx-04', 3, 'An effect synchronises a component with something outside React')}
@@ -571,7 +571,7 @@ sau khi gỡ, thêm 3 giây: thiếu cleanup đã tích 12 lần · có cleanup 
 <li>No array / <code>[]</code> / <code>[bacSiId]</code> ran 4 / 1 / 2 times for the same four renders; list every value the effect reads.</li>
 <li>Cleanup runs before the next setup (with the old values) and on unmount — think "start / stop synchronising".</li>
 <li>Strict Mode ran setup → cleanup → setup in real Chromium; fix the cleanup, never block the second run.</li>
-<li>A clock without cleanup showed 6 seconds after 3 and ticked 12 times after removal; with <code>clearInterval</code> it was exact.</li>
+<li>A clock without cleanup showed 6 seconds after 3 and kept ticking after removal, 12 ticks in all; with <code>clearInterval</code> it was exact.</li>
 </ul>
 
 <h3>Sources</h3>
@@ -590,7 +590,7 @@ sau khi gỡ, thêm 3 giây: thiếu cleanup đã tích 12 lần · có cleanup 
 <h2>useEffect, dependency và cleanup: khi nào chạy, dọn gì, và vì sao Strict Mode chạy hai lần</h2>
 <p class="lead">Chương 1 nói component phải thuần: cùng props và state thì trả về cùng JSX, và không đổi gì bên ngoài nó. Chương 2 thêm handler sự kiện, nơi được phép thay đổi vì người dùng yêu cầu. Vẫn còn một khoảng trống. App phòng khám muốn tab trình duyệt ghi "BS. Trần Thu Hà · Phòng khám An Tâm" khi đang xem bác sĩ đó, và muốn nhãn trên header tự chuyển từ "đóng cửa" sang "mở cửa" lúc 7:30 mà không ai bấm gì. Không có cú bấm nào gây ra những việc này — chúng phải xảy ra <em>vì component đang hiện trên màn hình</em>. Effect (hiệu ứng) sinh ra cho đúng việc đó.</p>
 
-<p>Bài này dựng mô hình trong đầu bằng những component nhỏ ghi nhật ký từng bước, chạy trong Vitest và trong trình duyệt Chromium thật. Bạn sẽ thấy đúng thứ tự React render, chạy effect, dọn effect rồi chạy lại; mảng dependency (phụ thuộc) thay đổi được gì (đo thật: 4 lần, 1 lần, 2 lần cho cùng bốn lượt render); vì sao React 19 lúc phát triển cố ý chạy effect của bạn hai lần; và chuyện gì xảy ra với một bộ hẹn giờ không ai dừng — nó tích thêm tới 12 lần sau khi component của nó đã bị gỡ.</p>
+<p>Bài này dựng mô hình trong đầu bằng những component nhỏ ghi nhật ký từng bước, chạy trong Vitest và trong trình duyệt Chromium thật. Bạn sẽ thấy đúng thứ tự React render, chạy effect, dọn effect rồi chạy lại; mảng dependency (phụ thuộc) thay đổi được gì (đo thật: 4 lần, 1 lần, 2 lần cho cùng bốn lượt render); vì sao React 19 lúc phát triển cố ý chạy effect của bạn hai lần; và chuyện gì xảy ra với một bộ hẹn giờ không ai dừng — nó vẫn tích sau khi component của nó đã bị gỡ, tổng cộng 12 lần trong khi đáng lẽ chỉ ba.</p>
 
 <h3>Effect đồng bộ component với thứ nằm ngoài React</h3>
 ${slide('rx-04', 3, 'Effect đồng bộ component với thứ nằm ngoài React')}
@@ -844,7 +844,7 @@ sau khi gỡ, thêm 3 giây: thiếu cleanup đã tích 12 lần · có cleanup 
 <li>Không mảng / <code>[]</code> / <code>[bacSiId]</code> chạy 4 / 1 / 2 lần cho cùng bốn lượt render; liệt kê mọi giá trị effect đọc.</li>
 <li>Cleanup chạy trước lần setup kế tiếp (với giá trị cũ) và khi unmount — nghĩ theo "bắt đầu / ngừng đồng bộ".</li>
 <li>Strict Mode chạy setup → cleanup → setup trong Chromium thật; hãy sửa cleanup, đừng bao giờ chặn lần chạy thứ hai.</li>
-<li>Đồng hồ thiếu cleanup báo 6 giây sau 3 giây và tích 12 lần sau khi bị gỡ; có <code>clearInterval</code> thì chính xác.</li>
+<li>Đồng hồ thiếu cleanup báo 6 giây sau 3 giây và vẫn tích sau khi bị gỡ, tổng cộng 12 lần; có <code>clearInterval</code> thì chính xác.</li>
 </ul>
 
 <h3>Nguồn</h3>

@@ -31,7 +31,7 @@ export default {
 <p>This lesson and the next one are the front door of the course. Lesson 2 of the pair tells real stories of what happens <em>without</em> Git and gives you a study plan that does not burn you out. After that, lesson 0.1 shows the full map, 0.2 goes deeper into the problem Git solves, 0.3 installs everything, and 0.4 builds your safe practice playground.</p>
 
 <h3>What Git is — an everyday picture first</h3>
-${slide('git-00', 18, 'Git là gì? Nút “lưu game” cho cả thư mục')}
+${slide('git-00', 18, 'What is Git? A “save game” button for a whole folder')}
 <p>Forget the textbook definition for a moment. Picture three things you already know:</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">🎮 A "save game" button</span><span class="v">Before a hard boss fight you save; if you lose, you reload. Git gives your <strong>whole project folder</strong> a save button. Each save is called a <strong>commit</strong>. You can keep hundreds of them, and go back to any one.</span></div>
@@ -47,7 +47,7 @@ ${slide('git-00', 18, 'Git là gì? Nút “lưu game” cho cả thư mục')}
 <div class="callout ok"><strong>One sentence to keep:</strong> Git is a free program on your own computer that takes snapshots of your project folder, labels each one with who, when and why, and lets you move between them — and merge other people's snapshots with yours.</div>
 
 <h3>What GitHub is</h3>
-${slide('git-00', 19, 'Git ≠ GitHub — máy bạn ⇄ GitHub ⇄ bạn cùng nhóm')}
+${slide('git-00', 19, 'Git ≠ GitHub: your machine ⇄ GitHub ⇄ your teammates')}
 <p>Git lives on your laptop. But a team of five needs one <em>shared</em> copy that everybody sends work to and fetches work from. <strong>GitHub</strong> is a website that stores that shared copy of a Git repository for you — and then adds a set of team tools on top that Git itself does not have:</p>
 <ul>
   <li><strong>Pull requests</strong> — "here are my changes, please review them before they go into the main branch".</li>
@@ -59,7 +59,7 @@ ${slide('git-00', 19, 'Git ≠ GitHub — máy bạn ⇄ GitHub ⇄ bạn cùng 
 <p>A useful picture: Git is the camera in everyone's pocket; GitHub is the shared online album where the team puts the photos, comments on them, and decides which ones go into the final book.</p>
 
 <h3>Git vs GitHub — side by side</h3>
-${slide('git-00', 20, 'Git và GitHub — so từng dòng')}
+${slide('git-00', 20, 'Git and GitHub compared line by line')}
 <table>
   <tr><th></th><th>Git</th><th>GitHub</th></tr>
   <tr><td>What it is</td><td>A version control program</td><td>A website that hosts Git repositories + team tools</td></tr>
@@ -72,7 +72,7 @@ ${slide('git-00', 20, 'Git và GitHub — so từng dòng')}
 <div class="callout warn"><strong>Beginner misunderstanding no. 1: "Git = GitHub".</strong> It leads to sentences like "GitHub is down so I cannot commit" (you can — commits are local), "I deleted the repo on GitHub so my code is gone" (the copy on your laptop is untouched), or "I need an account to use Git" (you do not). Keep the two apart: Chapters 1–4 are pure Git on your machine, and GitHub enters in Chapter 5.</div>
 
 <h3>How Git was born — a true story</h3>
-${slide('git-00', 21, 'Dòng thời gian: từ email vá lỗi tới 180 triệu lập trình viên')}
+${slide('git-00', 21, 'Timeline: from emailed patches to 180 million developers')}
 <p><strong>Before Git.</strong> From 1991 to 2002, the Linux kernel — the heart of Android phones, most web servers and many supercomputers — was developed by passing changes around as patches in emails and as archive files. Other teams at the time used tools such as CVS and Subversion (SVN), which kept the history on <em>one central server</em>: if the server was down, nobody could save a version; if it was lost, so was the history.</p>
 <p><strong>2002 — BitKeeper.</strong> The kernel project started using BitKeeper, a commercial, distributed tool whose company let the Linux community use it free of charge. It worked well, but the code of the tool itself was closed.</p>
 <p><strong>Early 2005 — the break-up.</strong> The relationship broke down. BitMover, the company behind BitKeeper, objected to Andrew Tridgell (a well-known open-source developer) building a tool to read BitKeeper's data, and in April 2005 announced it would stop providing the free version. Linus Torvalds, the creator of Linux, later said he had spent weeks trying to mediate before deciding he could not keep using it. None of the free tools of the day were fast enough and distributed enough for a project the size of Linux. So he wrote his own.</p>
@@ -81,7 +81,7 @@ ${slide('git-00', 21, 'Dòng thời gian: từ email vá lỗi tới 180 triệu
 <p><strong>The name.</strong> "Git" is British slang for an unpleasant, annoying person. Linus joked that he names all his projects after himself — first Linux, now git. The original README also offered other readings, depending on your mood: "the stupid content tracker", or "global information tracker" when it works.</p>
 
 <h3>Why it was born — the five design goals</h3>
-${slide('git-00', 22, 'Vì sao Git ra đời: BitKeeper đổ vỡ → mục tiêu thiết kế')}
+${slide('git-00', 22, 'Why Git was created: the BitKeeper break-up → the design goals')}
 <p>The Pro Git book lists the goals Linus set for the new system. Every one of them still shapes how you use Git today:</p>
 <table>
   <tr><th>Goal</th><th>What it means for you</th></tr>
@@ -98,7 +98,7 @@ ${slide('git-00', 22, 'Vì sao Git ra đời: BitKeeper đổ vỡ → mục ti�
 <p>According to GitHub's Octoverse 2025 report (published 28/10/2025), more than <strong>180 million developers</strong> build on GitHub, more than 36 million joined in the past year — more than one new developer every second — and it hosts <strong>630 million repositories</strong>. In 2025 developers pushed nearly 1 billion commits and merged on average 43.2 million pull requests every month.</p>
 
 <h3>What Git is used for</h3>
-${slide('git-00', 24, 'Git dùng để làm gì — tám việc, tám chương')}
+${slide('git-00', 24, 'What Git is used for: eight jobs, eight chapters')}
 <table>
   <tr><th>Job</th><th>In plain words</th><th>Where you learn it</th></tr>
   <tr><td>Keep the history</td><td>Every commit is a snapshot of the whole project, kept forever</td><td>Ch 1</td></tr>
@@ -112,11 +112,11 @@ ${slide('git-00', 24, 'Git dùng để làm gì — tám việc, tám chương')
 </table>
 
 <h3>Does it really matter? The numbers</h3>
-${slide('git-00', 25, 'Quan trọng tới mức nào? Con số có nguồn')}
+${slide('git-00', 25, 'How important is it? Figures with sources')}
 <p>The Stack Overflow Developer Survey 2022 asked developers which version control system they use. <strong>93.87%</strong> of all respondents said Git. Among professional developers it was <strong>96.65%</strong>. Even among people still <em>learning to code</em>, <strong>81.87%</strong> already used Git. The next tool on the list, SVN, was at 5.18%. In other words: Git is not one option among many — it is the standard, and the question in a job interview is not "have you used Git?" but "how well?".</p>
 
 <h3>What it does for YOU</h3>
-${slide('git-00', 26, 'Git giúp gì cho bạn — từ năm nhất tới đi làm')}
+${slide('git-00', 26, 'What Git gives you, from first year to your job')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Your own assignments</span><span class="v">Commit after each step that works. When a "small change" breaks everything at midnight, you go back to the last good commit in seconds instead of pressing Ctrl+Z two hundred times.</span></div>
   <div class="kv"><span class="k">SWP391 and other team projects</span><span class="v">Four or five people editing one codebase for weeks. Without Git: zip files over Zalo, overwritten work, arguments. With Git: one repository, a branch per feature, pull requests, and a history that shows fairly who did what.</span></div>
@@ -126,7 +126,7 @@ ${slide('git-00', 26, 'Git giúp gì cho bạn — từ năm nhất tới đi l�
 </div>
 
 <h3>Where this course takes you</h3>
-${slide('git-00', 4, 'Lộ trình toàn khoá — 17 phần')}
+${slide('git-00', 4, 'The whole road map: 17 parts')}
 <p>Seventeen parts: this Section 0, then Chapters 1–4 (the model: commits, history, branches, undo), 5–8 (teamwork on GitHub), 9–12 (depth and automation), 13 (a rescue cookbook for emergencies), and 14–16 (your everyday tools, your GitHub profile as a student, and a full team project that ends with the 20-question final exam). You do not need all of it for your first team project — the next lesson gives you a one-week minimum route. The full map with every chapter is in lesson 0.1.</p>
 
 <div class="pitfall co-tieu-de"><strong>How beginners start in the wrong place.</strong> A new student creates a GitHub account, clicks "Upload files" in the browser to put the project online, and believes that is "using Git". It works for a day. Then two teammates each upload their own copy of the same file. Each upload becomes a commit on GitHub, but the second one simply replaces the whole file with a copy that never contained the first person's changes — nothing is merged, and the lost work only shows up days later as "my fix disappeared". Merging only happens when everyone works in Git on their own machine and pulls before pushing. Learn Git on your own machine first (Chapters 1–4); GitHub is where you <em>share</em> the history Git creates, not a replacement for it.</div>
@@ -366,12 +366,12 @@ ${slide('git-00', 4, 'Lộ trình toàn khoá — 17 phần')}
 <p class="lead">In the previous lesson you met Git and GitHub. This one answers the two questions every beginner quietly asks: "Is it really that bad without it?" and "Will I be able to learn this, or will I quit after three days like last time?" First the stories — some real and documented, some so typical of student teams that you have probably lived one already. Then a plan.</p>
 
 <h3>One week of a team project without Git</h3>
-${slide('git-00', 23, 'Trước Git · Sau Git — một tuần đồ án nhóm')}
+${slide('git-00', 23, 'Before Git · After Git: one week of a team project')}
 <p><em>(An illustrative scenario, not a real team.)</em> Monday: An sends <code>src.zip</code> to the group chat. Tuesday: Bình unzips it, works all day on the booking page, and sends <code>src-binh.zip</code>. Meanwhile An has fixed the login bug in her own copy. Wednesday: Chi unzips Bình's zip on top of her folder — An's login fix is gone, and nobody notices until the demo on Friday, when the login bug is back. Thursday night: someone "just cleans up the code a bit", the app stops starting, and the folder now contains <code>do-an-final-v3-sua-lan-cuoi.zip</code>, <code>do-an-final-v3-sua-lan-cuoi(1).zip</code> and <code>do-an-THAT-SU-CUOI.zip</code>. Which one worked on Tuesday? Nobody knows.</p>
 <p>Now the same week with Git: each person works on a branch, Git merges the changes and only asks about lines that really overlap, every version has an author and a message, and "the version that worked on Tuesday" is one <code>git log</code> away. That difference is what the rest of this course is about.</p>
 
 <h3>Real incidents — checked against their sources</h3>
-${slide('git-00', 27, 'Bốn chuyện có thật — đã kiểm nguồn')}
+${slide('git-00', 27, 'Four true stories, sources checked')}
 <p>Four stories that really happened, each with a link to its source at the end of the lesson. Read them for the <em>lesson</em>, not the drama — and notice that not all of them are problems Git solves on its own.</p>
 <div class="callout warn"><strong>🎬 Toy Story 2 almost deleted (Pixar, 1998).</strong><br><strong>What happened:</strong> someone ran the command <code>/bin/rm -r -f *</code> on the root folder of the film's files. About 90% of two years of work vanished — and it turned out the backups had not been working for about a month.<br><strong>How it ended:</strong> technical director Galyn Susman, working from home to care for her newborn, had a copy of the film on her home computer. Almost everything was recovered except a few recent days of work.<br><strong>The lesson for you:</strong> a copy on only one machine is a copy waiting to die, and a backup you never tested is not a backup. Git's "every clone is a full copy" design gives you exactly what saved Pixar — the history lives on your laptop, on GitHub, and on every teammate's machine. <strong>Learn it in:</strong> Chapter 5 (remotes: <code>push</code> is your off-site copy).</div>
 <div class="callout warn"><strong>🗄️ GitLab.com loses six hours of data (31 January 2017).</strong><br><strong>What happened:</strong> during a late-night fight against database overload, an engineer wiped the PostgreSQL data directory believing he was on the secondary server — it was the primary. Several backup methods turned out not to be working.<br><strong>Consequence:</strong> the site was down for about 18 hours and roughly 6 hours of database changes were lost — around 5,000 projects, 5,000 comments and 700 new user accounts, restored from a snapshot taken 6 hours earlier.<br><strong>The lesson for you — read carefully:</strong> this was a <em>database</em> disaster, not a Git one. GitLab's own report says the code repositories were not affected by the data loss. <strong>Git does not back up your database.</strong> Your SWP391 project's code can live safely in Git, but the rows in your MySQL/SQL Server/PostgreSQL database need their own backup (a dump), tested by actually restoring it. <strong>Learn it in:</strong> not a Git chapter — keep it as a warning about what Git is <em>not</em>.</div>
@@ -379,7 +379,7 @@ ${slide('git-00', 27, 'Bốn chuyện có thật — đã kiểm nguồn')}
 <div class="callout danger"><strong>📈 28.65 million secrets in one year (GitGuardian, March 2026).</strong><br><strong>What happened:</strong> the security company GitGuardian scans public GitHub commits. Its State of Secrets Sprawl 2026 report counted <strong>28.65 million</strong> new hard-coded secrets (keys, passwords, tokens) added to public GitHub commits in 2025 — up 34% from the year before. More than 64% of the secrets it confirmed as valid in 2022 were <em>still valid</em> in January 2026.<br><strong>The lesson for you:</strong> leaking a key is common; <em>not revoking it</em> is the real disaster. If you push a key, the first move is to revoke/rotate it at the provider, then clean the history. <strong>Learn it in:</strong> Chapter 8 and Chapter 13.</div>
 
 <h3>Illustrative situations — probably your team</h3>
-${slide('git-00', 28, 'Tình huống minh hoạ — rất có thể là nhóm bạn')}
+${slide('git-00', 28, 'An illustrative situation: quite possibly your own team')}
 <p>These six are <em>illustrations</em>, not reports of real events — but ask any senior student and they will tell you a version of each one.</p>
 <table>
   <tr><th>Situation</th><th>What it costs</th><th>How Git (used properly) prevents it</th><th>Chapter</th></tr>
@@ -394,7 +394,7 @@ ${slide('git-00', 28, 'Tình huống minh hoạ — rất có thể là nhóm b�
 <div class="pitfall co-tieu-de"><strong>Do not learn the wrong lesson from these stories.</strong> Two traps. First: "Git is a backup tool, so I am safe." Git protects what you <em>commit and push</em>; files you never committed, and your database, are not protected at all. Second: "Our repository is private, so secrets are fine in it." Uber's key was in a private repository. Private means fewer people can see it today — not that it is a safe. Commit often, push daily, keep secrets out of Git entirely.</div>
 
 <h3>Why beginners give up on Git</h3>
-${slide('git-00', 29, 'Vì sao người mới hay bỏ Git — và cách chữa')}
+${slide('git-00', 29, 'Why beginners give up on Git, and the cure')}
 <p>If you tried Git before and gave up, you are in large company. It is rarely a lack of intelligence. It is usually one of these:</p>
 <ul>
   <li><strong>English jargon everywhere.</strong> Staging, HEAD, detached, upstream, rebase, fast-forward — ten new words before your first commit. <em>Fix in this course:</em> every term gets its meaning right next to it, and every lesson ends with a 🗂 glossary.</li>
@@ -431,7 +431,7 @@ and then push using the remote name
     git push &lt;name&gt;</div>
 
 <h3>A minimum route and a full route</h3>
-${slide('git-00', 30, 'Lộ trình: tối thiểu 1 tuần · đầy đủ vài tuần')}
+${slide('git-00', 30, 'Road map: 1 week minimum · a few weeks in full')}
 <p><strong>Minimum route — enough for a team project, about one week (5 sittings of about an hour):</strong></p>
 <table>
   <tr><th>Sitting</th><th>Study</th><th>You can then…</th></tr>
@@ -444,7 +444,7 @@ ${slide('git-00', 30, 'Lộ trình: tối thiểu 1 tuần · đầy đủ vài 
 <p><strong>Full route:</strong> all 17 parts, about one chapter per sitting, in order for Chapters 1–4, then as the table in lesson 0.4 suggests. When your project deadline has passed, come back for Chapter 2 (reading history), Chapter 4 (undo) and Chapter 7 (team workflow) — they will make much more sense after you have used Git for real. Chapter 13 can be opened in the middle of any emergency.</p>
 
 <h3>The rhythm of one sitting, and milestones to celebrate</h3>
-${slide('git-00', 31, 'Nhịp một buổi học và các mốc “mình làm được”')}
+${slide('git-00', 31, 'The rhythm of one session and the “I can do it” milestones')}
 <p>About an hour: <strong>look at the slides</strong> (5 minutes — get the picture), <strong>read the lesson</strong> (about 20 minutes), <strong>type the commands yourself</strong> in <code>thu-git</code> (do not copy-paste; your fingers need to learn too), do the <strong>🧪 practice</strong> (15–20 minutes), and at the end of each chapter take the <strong>10-question quiz</strong>. Stop while you still feel like continuing — tomorrow's sitting will be easier.</p>
 <p>Mark these milestones when you reach them. Each one is a real skill that many working developers do not have:</p>
 <ul>
@@ -704,16 +704,16 @@ cf119fa Thêm kế hoạch học Git</div>
 <p>14 hình đầu bên dưới (slide 18–31) thuộc hai bài “Bắt đầu tại đây”: Git và GitHub là gì, dòng thời gian năm 2005, các con số, sự cố có thật và kế hoạch học. Tiếp theo là slide 1–17 cho bài 0.1–0.4. Mọi terminal trên slide là output thật của một lần chạy thật. Slide 16 và 17 là bảng tra nhanh và một buổi cài đặt 30 phút — làm xong buổi đó là bạn sẵn sàng vào Chương 1.</p>
 </div>
 ${gallery('git-00', [
-  [18, 'Git là gì? Nút “lưu game” cho cả thư mục'], [19, 'Git ≠ GitHub — máy bạn ⇄ GitHub ⇄ bạn cùng nhóm'], [20, 'Git và GitHub — so từng dòng'],
-  [21, 'Dòng thời gian: từ email vá lỗi tới 180 triệu lập trình viên'], [22, 'Vì sao Git ra đời: BitKeeper đổ vỡ → mục tiêu thiết kế'],
-  [23, 'Trước Git · Sau Git — một tuần đồ án nhóm'], [24, 'Git dùng để làm gì — tám việc, tám chương'], [25, 'Quan trọng tới mức nào? Con số có nguồn'],
-  [26, 'Git giúp gì cho bạn — từ năm nhất tới đi làm'], [27, 'Bốn chuyện có thật — đã kiểm nguồn'], [28, 'Tình huống minh hoạ — rất có thể là nhóm bạn'],
-  [29, 'Vì sao người mới hay bỏ Git — và cách chữa'], [30, 'Lộ trình: tối thiểu 1 tuần · đầy đủ vài tuần'], [31, 'Nhịp một buổi học và các mốc “mình làm được”'],
-  [1, 'Bìa'], [2, 'Bản đồ Mục 0'], [3, 'Khoá này viết cho ai'], [4, 'Lộ trình toàn khoá — 17 phần'],
-  [5, 'Ba chương mới 14–16'], [6, 'final_v2_THẬT.docx và git log'], [7, 'Bốn thứ thư mục không làm được'],
-  [8, 'Ba thế hệ quản lý phiên bản'], [9, 'Git ≠ GitHub'], [10, 'Cài Git trên ba hệ điều hành'], [11, 'git config tối thiểu'],
-  [12, 'Khoá SSH: một cặp, hai nửa'], [13, 'Khoá SSH — output thật'], [14, 'Sân tập thu-git'],
-  [15, 'Ba câu hỏi trước khi bấm Enter'], [16, 'Bảng tra nhanh'], [17, 'Thực hành Mục 0'],
+  [18, ['What is Git? A “save game” button for a whole folder', 'Git là gì? Nút “lưu game” cho cả thư mục']], [19, ['Git ≠ GitHub: your machine ⇄ GitHub ⇄ your teammates', 'Git ≠ GitHub — máy bạn ⇄ GitHub ⇄ bạn cùng nhóm']], [20, ['Git and GitHub compared line by line', 'Git và GitHub — so từng dòng']],
+  [21, ['Timeline: from emailed patches to 180 million developers', 'Dòng thời gian: từ email vá lỗi tới 180 triệu lập trình viên']], [22, ['Why Git was created: the BitKeeper break-up → the design goals', 'Vì sao Git ra đời: BitKeeper đổ vỡ → mục tiêu thiết kế']],
+  [23, ['Before Git · After Git: one week of a team project', 'Trước Git · Sau Git — một tuần đồ án nhóm']], [24, ['What Git is used for: eight jobs, eight chapters', 'Git dùng để làm gì — tám việc, tám chương']], [25, ['How important is it? Figures with sources', 'Quan trọng tới mức nào? Con số có nguồn']],
+  [26, ['What Git gives you, from first year to your job', 'Git giúp gì cho bạn — từ năm nhất tới đi làm']], [27, ['Four true stories, sources checked', 'Bốn chuyện có thật — đã kiểm nguồn']], [28, ['An illustrative situation: quite possibly your own team', 'Tình huống minh hoạ — rất có thể là nhóm bạn']],
+  [29, ['Why beginners give up on Git, and the cure', 'Vì sao người mới hay bỏ Git — và cách chữa']], [30, ['Road map: 1 week minimum · a few weeks in full', 'Lộ trình: tối thiểu 1 tuần · đầy đủ vài tuần']], [31, ['The rhythm of one session and the “I can do it” milestones', 'Nhịp một buổi học và các mốc “mình làm được”']],
+  [1, ['Cover', 'Bìa']], [2, ['Section 0 map', 'Bản đồ Mục 0']], [3, ['Who this course is for', 'Khoá này viết cho ai']], [4, ['The whole road map: 17 parts', 'Lộ trình toàn khoá — 17 phần']],
+  [5, ['Three new chapters, 14–16', 'Ba chương mới 14–16']], [6, ['final_v2_REAL.docx and git log', 'final_v2_THẬT.docx và git log']], [7, ['Four things a folder cannot do', 'Bốn thứ thư mục không làm được']],
+  [8, ['Three generations of version control', 'Ba thế hệ quản lý phiên bản']], [9, ['Git ≠ GitHub', 'Git ≠ GitHub']], [10, ['Installing Git on three operating systems', 'Cài Git trên ba hệ điều hành']], [11, ['The minimum git config and its three levels', 'git config tối thiểu']],
+  [12, ['An SSH key: one pair, two halves', 'Khoá SSH: một cặp, hai nửa']], [13, ['SSH keys: real output', 'Khoá SSH — output thật']], [14, ['The thu-git playground: break it freely, everything can be rescued', 'Sân tập thu-git']],
+  [15, ['Three questions before pressing Enter + the diagnosis trio', 'Ba câu hỏi trước khi bấm Enter']], [16, ['Quick reference', 'Bảng tra nhanh']], [17, ['Section 0 practice', 'Thực hành Mục 0']],
 ])}
 `,
     },
@@ -737,7 +737,7 @@ ${gallery('git-00', [
 <p>Hold on to that sentence. In Chapter 9 you will open <code>.git/</code> with your own hands and see the snapshots and pointers as real files on disk, and the whole thing will click.</p>
 
 <h3>Who this is for</h3>
-${slide('git-00', 3, 'Khoá này viết cho ai')}
+${slide('git-00', 3, 'Who this course is for')}
 <div class="kv-grid">
   <div class="kv"><span class="k">The beginner</span><span class="v">You have never made a commit. Start at 0.2 — nothing is assumed beyond being able to open a terminal.</span></div>
   <div class="kv"><span class="k">The "five-command" developer</span><span class="v">You ship code daily but freeze when Git says <em>"fatal: refusing to merge unrelated histories"</em>. Chapters 1, 3 and 4 are written for you.</span></div>
@@ -757,7 +757,7 @@ ${slide('git-00', 3, 'Khoá này viết cho ai')}
 </ul>
 
 <h3>The 14-chapter roadmap</h3>
-${slide('git-00', 4, 'Lộ trình toàn khoá — 17 phần')}
+${slide('git-00', 4, 'The whole road map: 17 parts')}
 <div class="lz-map">
   <div class="lz-stage">Part 1 — The model (Ch 1–2)</div>
   <div class="lz-node"><div class="lz-badge">1</div><div class="lz-nbody"><div class="lz-ntitle">Snapshots, not diffs</div><div class="lz-nsub">The three trees, what a commit really contains, the everyday add/commit loop, .gitignore</div></div></div>
@@ -790,7 +790,7 @@ ${slide('git-00', 4, 'Lộ trình toàn khoá — 17 phần')}
 
 <div class="callout warn"><strong>Roadmap update (09/2026):</strong> the map above is the original plan and is kept as written. Since then the course has grown to <strong>16 chapters</strong> (17 parts counting this Section 0). The old stop "14 — Git in a real workflow" now lives inside Chapter 13 as lesson 13.2, and three new chapters were added below. Lesson 13.3 is now a check on Chapter 13 only.</div>
 <h3>New in 09/2026 — Chapters 14–16</h3>
-${slide('git-00', 5, 'Ba chương mới 14–16')}
+${slide('git-00', 5, 'Three new chapters, 14–16')}
 <div class="lz-map">
   <div class="lz-stage">Part 6 — Tools, career &amp; a real team project (Ch 14–16)</div>
   <div class="lz-node"><div class="lz-badge">14</div><div class="lz-nbody"><div class="lz-ntitle">Everyday Git in your tools</div><div class="lz-nsub">VS Code Source Control (stage single lines, the 3-column merge editor), Git Graph / GitLens, GitHub Desktop, lazygit; advanced .gitconfig (aliases, includeIf for school vs personal email); working with Windows teammates (CRLF/LF, .gitattributes)</div></div></div>
@@ -973,8 +973,8 @@ report_final_FIXED_use_this_one_(An's copy).docx</code></pre>
 <p>That is a real version control system. It stores versions. It is also a <em>bad</em> one, and it is worth naming exactly why, because each flaw maps to a Git feature.</p>
 
 <h3>Four things the folder approach cannot do</h3>
-${slide('git-00', 6, 'final_v2_THẬT.docx và git log')}
-${slide('git-00', 7, 'Bốn thứ thư mục không làm được')}
+${slide('git-00', 6, 'final_v2_REAL.docx and git log')}
+${slide('git-00', 7, 'Four things a folder cannot do')}
 <div class="kv-grid">
   <div class="kv"><span class="k">It cannot say WHY</span><span class="v">The file name records <em>when</em>-ish, never <em>why</em>. Six months later nobody knows what "FIXED" fixed. Git attaches a message, an author and a timestamp to every version.</span></div>
   <div class="kv"><span class="k">It cannot show WHAT changed</span><span class="v">To find the difference between v2 and final you must read both documents. Git computes the difference for you, line by line, in a second.</span></div>
@@ -983,7 +983,7 @@ ${slide('git-00', 7, 'Bốn thứ thư mục không làm được')}
 </div>
 
 <h3>What a version control system is, precisely</h3>
-${slide('git-00', 8, 'Ba thế hệ quản lý phiên bản')}
+${slide('git-00', 8, 'Three generations of version control')}
 <p>A <strong>version control system</strong> (VCS) records changes to a set of files over time so that you can recall any specific version later. Three generations exist, and knowing the difference explains most of Git's design:</p>
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">Local</span><span class="lz-v">Versions live only on your machine (RCS, or your <code>_final_v2</code> folders). Nothing is shared; a dead laptop is a dead project.</span></div>
@@ -1184,7 +1184,7 @@ git diff HEAD~1</code></pre>
 <p class="lead">Most Git tutorials say "install Git, set your name, done". That is enough to make a commit and not enough to work in a team. Four of the settings below exist specifically to prevent problems that are painful to fix afterwards — line endings especially, which can turn a one-line change into a 4,000-line diff.</p>
 
 <h3>1. Install</h3>
-${slide('git-00', 10, 'Cài Git trên ba hệ điều hành')}
+${slide('git-00', 10, 'Installing Git on three operating systems')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Windows</span><span class="v">Install <strong>Git for Windows</strong> from git-scm.com. It bundles Git Bash, which gives you a real POSIX shell — use it for this course instead of PowerShell so every command in these lessons works verbatim.</span></div>
   <div class="kv"><span class="k">macOS</span><span class="v"><code>brew install git</code>. macOS ships an old Apple build; Homebrew's is current. Without Homebrew, running <code>git --version</code> once will offer to install the Xcode Command Line Tools.</span></div>
@@ -1237,7 +1237,7 @@ git config --global core.editor <span class="tok-string">"nano"</span>          
 *.pdf  binary</code></pre>
 
 <h3>4. Read your configuration back</h3>
-${slide('git-00', 11, 'git config tối thiểu và ba mức cấu hình')}
+${slide('git-00', 11, 'The minimum git config and its three levels')}
 <pre><code class="language-bash">git config --list --show-origin</code></pre>
 <div class="out">file:/home/an/.gitconfig        user.name=Nguyen Van An
 file:/home/an/.gitconfig        user.email=an@example.com
@@ -1257,7 +1257,7 @@ git config user.email</code></pre>
 local	cuong.nv@fpt.edu.vn
 cuong.nv@fpt.edu.vn</div>
 <h3>5. An SSH key for GitHub</h3>
-${slide('git-00', 12, 'Khoá SSH: một cặp, hai nửa')}
+${slide('git-00', 12, 'An SSH key: one pair, two halves')}
 <p>You can talk to GitHub over HTTPS with a personal access token, but SSH is nicer: no token to paste, no expiry to chase. Generate a modern <code>ed25519</code> key:</p>
 <pre><code class="language-bash">ssh-keygen -t ed25519 -C <span class="tok-string">"an@example.com"</span>
 <span class="tok-comment"># Press Enter to accept ~/.ssh/id_ed25519.</span>
@@ -1273,7 +1273,7 @@ cat ~/.ssh/id_ed25519.pub</code></pre>
 <pre><code class="language-bash">ssh -T git@github.com</code></pre>
 <div class="out">Hi an-nguyen! You've successfully authenticated, but GitHub does not provide shell access.</div>
 <p>That message is a success, despite how it reads. GitHub deliberately refuses you a shell; the authentication is what we were testing.</p>
-${slide('git-00', 13, 'Khoá SSH — output thật')}
+${slide('git-00', 13, 'SSH keys: real output')}
 <div class="callout warn"><strong>What you will really see (OpenSSH 10.3, 09/2026):</strong> after the passphrase prompts, <code>ssh-keygen</code> prints a fingerprint line such as <code>SHA256:asAafUeDlp1FG1HSFW5Ar4TpAUo7zkvyEt3QbKu9E58 cuong@example.com</code> and a small "randomart" box — both are normal. The first time you connect, SSH asks whether to trust <code>github.com</code>; answer <code>yes</code> only if the fingerprint matches the one GitHub publishes: <code>SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU</code> (ED25519). And if you run <code>ssh -T</code> before adding the key to GitHub, the answer is <code>git@github.com: Permission denied (publickey).</code> — that means "GitHub does not know this key yet", not that SSH is broken.</div>
 <div class="callout danger">The two files are not interchangeable. <code>id_ed25519.pub</code> is the <strong>public</strong> key — safe to paste anywhere. <code>id_ed25519</code> with no extension is the <strong>private</strong> key — it is a password. Never paste it into a website, never commit it, never send it in a chat. If it ever leaks, delete the key on GitHub and generate a new pair.</div>
 
@@ -1475,7 +1475,7 @@ local	cuong.nv@fpt.edu.vn
 <p class="lead">Git is a hands skill. Reading about <code>reset --hard</code> teaches you nothing; running it on a throwaway repository, watching your file vanish, and getting it back with <code>reflog</code> teaches you permanently. Set up that playground now — it takes twenty seconds and you will use it in every chapter.</p>
 
 <h3>The scratch repository</h3>
-${slide('git-00', 14, 'Sân tập thu-git: phá thoải mái, cứu được hết')}
+${slide('git-00', 14, 'The thu-git playground: break it freely, everything can be rescued')}
 <pre><code class="language-bash">mkdir -p ~/git-lab &amp;&amp; cd ~/git-lab
 git init
 printf <span class="tok-string">'line one\\n'</span> &gt; a.txt
@@ -1504,7 +1504,7 @@ git log --oneline</code></pre>
 8f3c1a2 first commit</div>
 
 <h3>Three questions to answer before you press Enter</h3>
-${slide('git-00', 15, 'Ba câu hỏi trước khi bấm Enter + bộ ba chẩn đoán')}
+${slide('git-00', 15, 'Three questions before pressing Enter + the diagnosis trio')}
 <p>This is the single habit that separates people who are comfortable with Git from people who are not. Before running anything you are unsure about, answer:</p>
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">1</div><div class="lz-t">Which of the three trees does this touch?</div><div class="lz-d">Working directory, staging area, or committed history? (Chapter 1 defines all three.)</div></div>
@@ -1539,7 +1539,7 @@ git lg</code></pre>
 <div class="callout ok"><strong>Update 09/2026 — Chapters 14–16:</strong> the table above was written for the original plan. For the three new chapters: read <strong>Chapter 14</strong> (Git inside VS Code and other tools) any time after Chapter 4, once you know what the buttons should be doing; <strong>Chapter 15</strong> (GitHub for students) any time after Chapter 6; and keep <strong>Chapter 16</strong> (the team capstone) for last, because it uses everything — it ends with the 20-question final exam.</div>
 
 <h3>🧪 Practice (15–20 min)</h3>
-${slide('git-00', 17, 'Thực hành Mục 0 (30 phút)')}
+${slide('git-00', 17, 'Section 0 practice (30 minutes)')}
 <div class="callout ok"><ol><li>Build the playground: <code>mkdir -p ~/thu-git &amp;&amp; cd ~/thu-git &amp;&amp; git init</code>, one file, one first commit, then five more commits with the loop below. Set up the <code>git lg</code> alias.</li><li>Before the next step, answer the three questions out loud for <code>git reset --hard HEAD~3</code>: which trees does it touch, does it move a pointer, has anything been pushed?</li><li>Run it. <code>git lg</code> now shows only three commits — "commit số 3, 4, 5" seem gone.</li><li>Run <code>git reflog -5</code>, find the line that still says "commit số 5", and move back to it.</li></ol>
 <pre><code class="language-bash">printf <span class="tok-string">'dòng một\\n'</span> &gt; a.txt &amp;&amp; git add a.txt &amp;&amp; git commit -m <span class="tok-string">"commit đầu tiên"</span>
 <span class="tok-keyword">for</span> i <span class="tok-keyword">in</span> \$(seq 1 5); <span class="tok-keyword">do</span> <span class="tok-keyword">echo</span> <span class="tok-string">"thay đổi \$i"</span> &gt;&gt; a.txt; git commit -qam <span class="tok-string">"commit số \$i"</span>; <span class="tok-keyword">done</span>
@@ -1566,7 +1566,7 @@ HEAD is now at 17f6418 commit số 5</div>
 </div>
 
 <h3>📌 Summary</h3>
-${slide('git-00', 16, 'Bảng tra nhanh Mục 0')}
+${slide('git-00', 16, 'Quick reference: Section 0')}
 <ul><li>Git is learned by hand: run every command in <code>~/thu-git</code>, never in your real team project.</li><li>Before any unfamiliar command, ask: which tree, pointer or object, and has it been pushed?</li><li>If it was ever committed, <code>git reflog</code> can bring it back; only never-committed changes are truly lost.</li><li>When lost, run <code>git status</code>, <code>git lg</code> and <code>git reflog -10</code> before typing anything else.</li><li>Do Chapters 1–4 in order, then use the rest as needed; Chapter 16 and its 20-question final exam come last.</li></ul>
 <a class="link-card codelab" href="/code-lab/git${REF}" target="_blank" rel="noopener">
   <span class="lc-ico">🧪</span>

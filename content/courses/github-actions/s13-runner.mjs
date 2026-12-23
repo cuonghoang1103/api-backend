@@ -42,15 +42,15 @@ export default {
 <p>Slide 3–8 thuộc Bài 13.1 (runner làm việc thế nào, giá, nhãn và nhóm), 9–14 thuộc 13.2 (dựng runner ephemeral trong container), 15–20 thuộc 13.3 (bảo mật runner self-hosted, container job và service container), 21–24 thuộc 13.4 (mở rộng: ARC, tự co giãn, máy nhà làm máy build). Ba slide cuối là những sai lầm hay gặp, bảng tra nhanh và một buổi thực hành 60 phút. Mọi log trên slide là THẬT: ghi ngày 24/09/2026 trên runner của GitHub (runner 2.337.0, <code>ubuntu-24.04</code> và <code>ubuntu-24.04-arm</code>) trong kho sân tập công khai <a href="https://github.com/cuonghoang1103/ga-san-tap/tree/ch13-runner" target="_blank" rel="noopener">cuonghoang1103/ga-san-tap</a>, nhánh <code>ch13-runner</code>. Có đúng một phần được ghi rõ là <em>chưa chạy thật</em>: đăng ký một runner self-hosted thật cần token quyền admin và một Docker daemon mà phiên soạn chương này không có. Slide 13 ghi chính xác thiếu gì và kịch bản nào làm việc đó.</p>
 </div>
 ${gallery('ga-13', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Runner kéo việc về'], [4, 'Ba lớp tiến trình, không cổng nghe'], [5, 'Nhật ký _diag'],
-  [6, 'Thư mục _work'], [7, 'Hosted hay self-hosted: giá'], [8, 'runs-on, nhãn và nhóm'],
-  [9, 'Vòng đời runner ephemeral'], [10, 'Ảnh runner'], [11, 'khoi-dong.sh'],
-  [12, 'Ba lỗi đăng ký'], [13, 'Một buổi chạy thật trên Mac'], [14, 'Bền hay ephemeral'],
-  [15, 'Kho public + self-hosted'], [16, 'Máy hosted sạch sau mỗi job'], [17, 'Log che, ps thì không'],
-  [18, 'container: và docker.sock'], [19, 'services: Postgres'], [20, 'Không health-check'],
-  [21, 'ARC'], [22, 'Ba cách tự co giãn'], [23, 'Máy nhà làm runner build'], [24, 'Khi nào đáng tự host'],
-  [25, 'Sai lầm hay gặp'], [26, 'Bảng tra nhanh'], [27, 'Thực hành chương 13'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['A runner pulls work over an outbound connection; no inbound port is opened', 'Runner kéo việc về']], [4, ['A real runner: three layers of processes and no listening port', 'Ba lớp tiến trình, không cổng nghe']], [5, ['_diag: from "Listening for Jobs" to a received job in one second', 'Nhật ký _diag']],
+  [6, ['The _work directory stays for the next job if the machine survives', 'Thư mục _work']], [7, ['Hosted or self-hosted: pay per minute, or pay with your own work', 'Hosted hay self-hosted: giá']], [8, ['runs-on: labels add up; nobody matching means waiting up to 24 hours', 'runs-on, nhãn và nhóm']],
+  [9, ['Ephemeral runner: register, exactly one job, gone', 'Vòng đời runner ephemeral']], [10, ['The runner image: official tarball, and a user that is not root', 'Ảnh runner']], [11, ['khoi-dong.sh: --ephemeral, its own label, an emergency exit', 'khoi-dong.sh']],
+  [12, ['Three registration failures: all stop at once, all readable', 'Ba lỗi đăng ký']], [13, ['One session on a Mac: token, container, one job, gone', 'Một buổi chạy thật trên Mac']], [14, ['Ephemeral in a container: what dies with the job, what stays', 'Bền hay ephemeral']],
+  [15, ['Public repository + self-hosted runner = your machine runs a stranger’s code', 'Kho public + self-hosted']], [16, ['Hosted is clean after every job: two jobs, two machines, no trace', 'Máy hosted sạch sau mỗi job']], [17, ['On a shared machine the log hides a secret, ps does not', 'Log che, ps thì không']],
+  [18, ['container: is not a boundary — docker.sock is mounted into it', 'container: và docker.sock']], [19, ['services: Postgres — the runner waits for the health check', 'services: Postgres']], [20, ['No health check: the first step arrives before Postgres, by 1.1 s', 'Không health-check']],
+  [21, ['ARC: one long-polling listener, runner pods equal to jobs waiting', 'ARC']], [22, ['Three ways to autoscale — choose by the infrastructure you already run', 'Ba cách tự co giãn']], [23, ['The home machine as a build runner: SSH replaced by long-poll?', 'Máy nhà làm runner build']], [24, ['When self-hosting is worth it — five questions before switching one on', 'Khi nào đáng tự host']],
+  [25, ['Common mistakes', 'Sai lầm hay gặp']], [26, ['Quick reference', 'Bảng tra nhanh']], [27, ['Chapter 13 practice', 'Thực hành chương 13']],
 ])}
 `,
     },

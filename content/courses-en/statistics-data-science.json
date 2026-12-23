@@ -1,0 +1,19 @@
+{
+"0cf7d4305f889b9e": "Turn a vague request into a measurable analytical question; do EDA with pandas/Polars/DuckDB and SQL; choose and draw the right chart and recognize misleading ones; compute confidence intervals by formula and by bootstrap; choose the right test and interpret p-values without error; compute sample sizes; read a statsmodels regression table; build a simple Bayesian model; design, run and read an A/B test; estimate causal effects from observational data; forecast time series; write reproducible data reports that convince non-specialists.",
+"1926e9a579f37073": "The career landscape, well-known failures, and how to take this course.",
+"39360760a612d606": "Prepare for data analyst / data scientist interviews.",
+"39b9b60a1fe2abee": "What a sample can tell you about a population, and with how much certainty.",
+"3ca9244d8cc324ca": "Analysis nobody understands has no value.",
+"3ff6c2088a4891de": "How tech companies make product decisions — and the traps that skew results.",
+"42f292d1867ed0cb": "When you cannot run an experiment, how to still say \"this caused that.\"",
+"570fcc1cb2f819eb": "Look closely at the data before trusting any number.",
+"5c55b05cab49670a": "Update beliefs with data, and state directly \"what is the probability the hypothesis is true.\"",
+"62f51e80ba09578c": "A course for people who already know Python, basic pandas and SQL, and want to go from \"I can draw a chart\" to \"I can draw a well-founded conclusion\". It opens with real failures (the 1936 Literary Digest poll, Google Flu Trends in 2013, the Reinhart–Rogoff Excel error in 2013, the reproducibility crisis), then covers: data types and questions, EDA with robust statistics and missing data, the grammar of graphics and charts that lie, sampling distributions, the CLT, the bootstrap and confidence intervals, hypothesis testing and p-values understood correctly, statistical power and multiple testing, OLS/GLM regression for explanation, Bayesian statistics with PyMC, A/B tests done properly (SRM, peeking, CUPED), causal inference (DAGs, matching, DiD, RD, IV), time series and forecasting, and reproducible reports with Quarto. Capstone project: analyze the device and sensor usage data of LabFlow AI.",
+"8318a976616b261d": "Pick the right chart for the question and draw it so readers get it in 5 seconds.",
+"861c49051ef378e9": "A full analysis from question to decision, on the capstone project's data.",
+"92be793d4a8499d2": "Still regression, but the goal is understanding relationships rather than prediction.",
+"ab298de52d527145": "Hypothesis testing is a decision-making tool, not a \"statistically significant\" factory.",
+"bc4e495fbe642c98": "Time-series data has its own rules: trend, seasonality, and autocorrelation.",
+"cbeb7fbf6d17beca": "Basic Python and pandas (the Python course /courses/python up to Chapter 10, or Machine Learning /courses/machine-learning Chapters 3–4), and basic SQL (the PostgreSQL course /courses/postgresql). Take Math for Machine Learning (/courses/math-for-ml) first, at least Chapter 8 (probability) and Chapter 9 (MLE). Knowing Data Engineering (/courses/data-engineering) helps with the capstone project.",
+"f152d975bf0e541c": "Good analysis starts with the right question and understanding how the data was generated."
+}

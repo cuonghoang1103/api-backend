@@ -1,0 +1,445 @@
+{
+  "trackSlug": "osg202-practice",
+  "moduleSlug": "osg202-n1-1-cloud-container",
+  "lesson": {
+    "course": "operating-systems",
+    "slug": "osg202-n1-1-cloud-container"
+  },
+  "exercises": [
+    {
+      "title": "Process, container or virtual machine?",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "container",
+        "virtual machine",
+        "isolation"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Take the lightest wall that is strong enough for the job.</p><p><i>This set has 4 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chọn bức tường nhẹ nhất mà vẫn đủ chắc cho công việc.</p><p><i>Bộ này có 4 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Ask two questions: do they trust each other? do they need another kernel?|||Hỏi hai câu: chúng có tin nhau không? có cần kernel khác không?",
+        "The same idea returns on each level: isolate, and share the hardware.|||Ý tưởng lặp lại ở mỗi tầng: cô lập, và chia nhau phần cứng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Process, container or virtual machine?\n\nAnswer in the answer panel (no code needed).\n\n1. Your API needs exactly Node 22 and one special library; another service on the same Linux server needs Node 18. Both are yours and should start in a second. What do you use?API của bạn cần đúng Node 22 và một thư viện riêng; dịch vụ khác trên cùng máy chủ Linux cần Node 18. Cả hai đều của bạn và cần khởi động trong một giây. Dùng gì?\n2. You sell computing time: strangers upload any program they like, and some of them attack their neighbours. Which wall do you put between customers?Bạn bán thời gian máy: người lạ tải lên chương trình tuỳ ý, và có người tấn công hàng xóm. Đặt bức tường nào giữa các khách hàng?\n3. A customer needs an old Windows program. Your server runs Linux. Which of these can run a real Windows beside your Linux services?Khách hàng cần một chương trình Windows cũ. Máy chủ của bạn chạy Linux. Cách nào chạy được Windows thật bên cạnh các dịch vụ Linux?\n4. The OS gives the CPU to processes in turn. What does a hypervisor give it to?Hệ điều hành lần lượt giao CPU cho các tiến trình. Hypervisor giao CPU cho cái gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Process, container or virtual machine? — answer key\n\n1. Your API needs exactly Node 22 and one special library; another service on the same Linux server needs Node 18. Both are yours and should start in a second. What do you use?API của bạn cần đúng Node 22 và một thư viện riêng; dịch vụ khác trên cùng máy chủ Linux cần Node 18. Cả hai đều của bạn và cần khởi động trong một giây. Dùng gì?\n   Answer: c) Two containersHai container\n   A container brings its own files and libraries and shares the kernel, so it is small and starts at once. A second kernel would buy nothing here.VI: Container mang theo tệp và thư viện riêng, dùng chung kernel nên nhỏ và khởi động ngay. Thêm một kernel nữa ở đây chẳng được lợi gì.\n\n2. You sell computing time: strangers upload any program they like, and some of them attack their neighbours. Which wall do you put between customers?Bạn bán thời gian máy: người lạ tải lên chương trình tuỳ ý, và có người tấn công hàng xóm. Đặt bức tường nào giữa các khách hàng?\n   Answer: c) A virtual machine for each customerMỗi khách hàng một máy ảo\n   Accounts and containers share one kernel, so one hole in this large program opens everything. A VM leaves only the much smaller interface of the hypervisor.VI: Tài khoản và container đều dùng chung một kernel, nên chỉ một lỗ hổng trong chương trình đồ sộ này là mở toang mọi thứ. Máy ảo chỉ để lộ giao diện nhỏ hơn nhiều của hypervisor.\n\n3. A customer needs an old Windows program. Your server runs Linux. Which of these can run a real Windows beside your Linux services?Khách hàng cần một chương trình Windows cũ. Máy chủ của bạn chạy Linux. Cách nào chạy được Windows thật bên cạnh các dịch vụ Linux?\n   Answer: d) A virtual machineMáy ảo\n   Containers share the kernel of the host, and this one is Linux. Only a VM brings a kernel of its own.VI: Container dùng chung kernel của máy chủ, mà kernel này là Linux. Chỉ máy ảo mới mang theo kernel riêng.\n\n4. The OS gives the CPU to processes in turn. What does a hypervisor give it to?Hệ điều hành lần lượt giao CPU cho các tiến trình. Hypervisor giao CPU cho cái gì?\n   Answer: a) To the virtual CPUs of its guestsCho các CPU ảo của các guest\n   It is the same job one level up. Inside, the guest OS divides the time of its virtual CPU among its own processes, and it does not notice that it is waiting sometimes.VI: Vẫn là công việc đó, chỉ cao hơn một tầng. Bên trong, hệ điều hành guest chia thời gian CPU ảo cho tiến trình của nó mà không biết rằng đôi lúc chính mình đang phải chờ.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>c)</b> Two containers<br><i style=\"opacity:.75\">Hai container</i></p><p>A container brings its own files and libraries and shares the kernel, so it is small and starts at once. A second kernel would buy nothing here.</p><p><i>VI: Container mang theo tệp và thư viện riêng, dùng chung kernel nên nhỏ và khởi động ngay. Thêm một kernel nữa ở đây chẳng được lợi gì.</i></p></li><li><p><b>c)</b> A virtual machine for each customer<br><i style=\"opacity:.75\">Mỗi khách hàng một máy ảo</i></p><p>Accounts and containers share one kernel, so one hole in this large program opens everything. A VM leaves only the much smaller interface of the hypervisor.</p><p><i>VI: Tài khoản và container đều dùng chung một kernel, nên chỉ một lỗ hổng trong chương trình đồ sộ này là mở toang mọi thứ. Máy ảo chỉ để lộ giao diện nhỏ hơn nhiều của hypervisor.</i></p></li><li><p><b>d)</b> A virtual machine<br><i style=\"opacity:.75\">Máy ảo</i></p><p>Containers share the kernel of the host, and this one is Linux. Only a VM brings a kernel of its own.</p><p><i>VI: Container dùng chung kernel của máy chủ, mà kernel này là Linux. Chỉ máy ảo mới mang theo kernel riêng.</i></p></li><li><p><b>a)</b> To the virtual CPUs of its guests<br><i style=\"opacity:.75\">Cho các CPU ảo của các guest</i></p><p>It is the same job one level up. Inside, the guest OS divides the time of its virtual CPU among its own processes, and it does not notice that it is waiting sometimes.</p><p><i>VI: Vẫn là công việc đó, chỉ cao hơn một tầng. Bên trong, hệ điều hành guest chia thời gian CPU ảo cho tiến trình của nó mà không biết rằng đôi lúc chính mình đang phải chờ.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>Your API needs exactly Node 22 and one special library; another service on the same Linux server needs Node 18. Both are yours and should start in a second. What do you use?</p><p style=\"opacity:.75;font-size:.92em\"><i>API của bạn cần đúng Node 22 và một thư viện riêng; dịch vụ khác trên cùng máy chủ Linux cần Node 18. Cả hai đều của bạn và cần khởi động trong một giây. Dùng gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Two folders and one process<br><i style=\"opacity:.75\">Hai thư mục và một tiến trình</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Two physical servers<br><i style=\"opacity:.75\">Hai máy chủ vật lý</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Two containers<br><i style=\"opacity:.75\">Hai container</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Two virtual machines<br><i style=\"opacity:.75\">Hai máy ảo</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>A container brings its own files and libraries and shares the kernel, so it is small and starts at once. A second kernel would buy nothing here.</p><p><i>VI: Container mang theo tệp và thư viện riêng, dùng chung kernel nên nhỏ và khởi động ngay. Thêm một kernel nữa ở đây chẳng được lợi gì.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p>You sell computing time: strangers upload any program they like, and some of them attack their neighbours. Which wall do you put between customers?</p><p style=\"opacity:.75;font-size:.92em\"><i>Bạn bán thời gian máy: người lạ tải lên chương trình tuỳ ý, và có người tấn công hàng xóm. Đặt bức tường nào giữa các khách hàng?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "A user account for each customer<br><i style=\"opacity:.75\">Mỗi khách hàng một tài khoản người dùng</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "A folder with a password for each customer<br><i style=\"opacity:.75\">Mỗi khách hàng một thư mục có mật khẩu</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "A virtual machine for each customer<br><i style=\"opacity:.75\">Mỗi khách hàng một máy ảo</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "A container for each customer<br><i style=\"opacity:.75\">Mỗi khách hàng một container</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Accounts and containers share one kernel, so one hole in this large program opens everything. A VM leaves only the much smaller interface of the hypervisor.</p><p><i>VI: Tài khoản và container đều dùng chung một kernel, nên chỉ một lỗ hổng trong chương trình đồ sộ này là mở toang mọi thứ. Máy ảo chỉ để lộ giao diện nhỏ hơn nhiều của hypervisor.</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p>A customer needs an old Windows program. Your server runs Linux. Which of these can run a real Windows beside your Linux services?</p><p style=\"opacity:.75;font-size:.92em\"><i>Khách hàng cần một chương trình Windows cũ. Máy chủ của bạn chạy Linux. Cách nào chạy được Windows thật bên cạnh các dịch vụ Linux?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "A second user account<br><i style=\"opacity:.75\">Thêm một tài khoản người dùng</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "A cgroup with more memory<br><i style=\"opacity:.75\">cgroup được cấp nhiều bộ nhớ hơn</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "A container with a Windows image<br><i style=\"opacity:.75\">Container dùng image Windows</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "A virtual machine<br><i style=\"opacity:.75\">Máy ảo</i>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Containers share the kernel of the host, and this one is Linux. Only a VM brings a kernel of its own.</p><p><i>VI: Container dùng chung kernel của máy chủ, mà kernel này là Linux. Chỉ máy ảo mới mang theo kernel riêng.</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p>The OS gives the CPU to processes in turn. What does a hypervisor give it to?</p><p style=\"opacity:.75;font-size:.92em\"><i>Hệ điều hành lần lượt giao CPU cho các tiến trình. Hypervisor giao CPU cho cái gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "To the virtual CPUs of its guests<br><i style=\"opacity:.75\">Cho các CPU ảo của các guest</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "To the files of the virtual disks<br><i style=\"opacity:.75\">Cho các tệp đĩa ảo</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "To the containers of all guests<br><i style=\"opacity:.75\">Cho container của mọi guest</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "To the customers, one per day<br><i style=\"opacity:.75\">Cho khách hàng, mỗi ngày một người</i>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>It is the same job one level up. Inside, the guest OS divides the time of its virtual CPU among its own processes, and it does not notice that it is waiting sometimes.</p><p><i>VI: Vẫn là công việc đó, chỉ cao hơn một tầng. Bên trong, hệ điều hành guest chia thời gian CPU ảo cho tiến trình của nó mà không biết rằng đôi lúc chính mình đang phải chờ.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using a VM for each small service of one team: a lot of memory for walls nobody needs.|||Dùng máy ảo cho từng dịch vụ nhỏ của cùng một nhóm: tốn nhiều bộ nhớ cho bức tường không ai cần."
+        },
+        {
+          "loi": "Calling a container a small VM: it has no kernel.|||Gọi container là máy ảo nhỏ: nó không có kernel."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Count the kernels, then the victims",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "shared kernel",
+        "blast radius"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Every line runs apps on one physical server. Count only the operating-system kernels that serve the apps, not the hypervisor below. Then one of these kernels crashes.</p><p><i>This set has 1 table. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mỗi dòng chạy các ứng dụng trên một máy chủ vật lý. Chỉ đếm kernel của hệ điều hành đang phục vụ ứng dụng, không đếm hypervisor bên dưới. Sau đó một trong các kernel này bị sập.</p><p><i>Bộ này có 1 bảng. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "One VM, one kernel.|||Một máy ảo, một kernel.",
+        "Who shares the kernel that crashed?|||Ai dùng chung kernel vừa sập?"
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Count the kernels, then the victims\n\nAnswer in the answer panel (no code needed).\n\n1. How many kernels serve the apps, and how many apps stop when one kernel crashes?Bao nhiêu kernel phục vụ các ứng dụng, và bao nhiêu ứng dụng ngừng chạy khi một kernel sập?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Count the kernels, then the victims — answer key\n\n1. How many kernels serve the apps, and how many apps stop when one kernel crashes?Bao nhiêu kernel phục vụ các ứng dụng, và bao nhiêu ứng dụng ngừng chạy khi một kernel sập?\n   - r1.k: 1\n   - r1.s: 8\n   - r2.k: 1\n   - r2.s: 8\n   - r3.k: 8\n   - r3.s: 1\n   - r4.k: 2\n   - r4.s: 4\n   - r5.k: 3\n   - r5.s: 6\n   Containers do not add kernels: line two is as fragile as line one. VMs do, and each kernel is a border that a crash or a break-in does not cross easily. Lines four and five are the usual mixture of the cloud.VI: Container không thêm kernel: dòng hai mong manh y như dòng một. Máy ảo thì có thêm, và mỗi kernel là một ranh giới mà cú sập hay vụ đột nhập khó vượt qua. Dòng bốn và năm là kiểu pha trộn thường gặp trên đám mây.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Containers do not add kernels: line two is as fragile as line one. VMs do, and each kernel is a border that a crash or a break-in does not cross easily. Lines four and five are the usual mixture of the cloud.</p><p><i>VI: Container không thêm kernel: dòng hai mong manh y như dòng một. Máy ảo thì có thêm, và mỗi kernel là một ranh giới mà cú sập hay vụ đột nhập khó vượt qua. Dòng bốn và năm là kiểu pha trộn thường gặp trên đám mây.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<p>How many kernels serve the apps, and how many apps stop when one kernel crashes?</p><p style=\"opacity:.75;font-size:.92em\"><i>Bao nhiêu kernel phục vụ các ứng dụng, và bao nhiêu ứng dụng ngừng chạy khi một kernel sập?</i></p>",
+            "cot": [
+              {
+                "ma": "m",
+                "ten": "set-up"
+              },
+              {
+                "ma": "k",
+                "ten": "kernels"
+              },
+              {
+                "ma": "s",
+                "ten": "apps that stop"
+              }
+            ],
+            "hang": [
+              {
+                "ma": "r1",
+                "o": {
+                  "m": "8 processes on one Linux server · 8 tiến trình trên một máy chủ Linux"
+                }
+              },
+              {
+                "ma": "r2",
+                "o": {
+                  "m": "8 containers on one Linux server · 8 container trên một máy chủ Linux"
+                }
+              },
+              {
+                "ma": "r3",
+                "o": {
+                  "m": "8 VMs with one app each · 8 máy ảo, mỗi máy một ứng dụng"
+                }
+              },
+              {
+                "ma": "r4",
+                "o": {
+                  "m": "2 VMs with 4 containers each · 2 máy ảo, mỗi máy 4 container"
+                }
+              },
+              {
+                "ma": "r5",
+                "o": {
+                  "m": "3 VMs with 6 containers each · 3 máy ảo, mỗi máy 6 container"
+                }
+              }
+            ],
+            "dapAn": {
+              "r1.k": "1",
+              "r1.s": "8",
+              "r2.k": "1",
+              "r2.s": "8",
+              "r3.k": "8",
+              "r3.s": "1",
+              "r4.k": "2",
+              "r4.s": "4",
+              "r5.k": "3",
+              "r5.s": "6"
+            },
+            "giaiThich": "<p>Containers do not add kernels: line two is as fragile as line one. VMs do, and each kernel is a border that a crash or a break-in does not cross easily. Lines four and five are the usual mixture of the cloud.</p><p><i>VI: Container không thêm kernel: dòng hai mong manh y như dòng một. Máy ảo thì có thêm, và mỗi kernel là một ranh giới mà cú sập hay vụ đột nhập khó vượt qua. Dòng bốn và năm là kiểu pha trộn thường gặp trên đám mây.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting a kernel for each container.|||Tính mỗi container một kernel."
+        },
+        {
+          "loi": "Counting all apps of the server when only one VM is affected.|||Tính mọi ứng dụng của máy chủ trong khi chỉ một máy ảo bị ảnh hưởng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "What do the walls cost? Three plans for one server",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "isolation cost",
+        "multi-tenancy"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p><code>apps</code> is a list of <code>{ name, tenant, mem }</code>: the name of the app, its customer, and its memory in MiB. Every kernel that runs needs <code>kernelMiB</code> of its own. Write <code>plans(apps, kernelMiB)</code> and return the memory of three plans, together with the plan to choose:</p><ul><li><code>containers</code>: all apps in containers on one kernel;</li><li><code>vmPerTenant</code>: one VM for each customer, his apps in containers inside;</li><li><code>vmPerApp</code>: one VM for each app;</li><li><code>choose</code>: the name of the cheapest plan in which two different customers never share a kernel. If all apps belong to one customer, that is <code>\"containers\"</code>. If two plans cost the same, choose the one that comes first in the list above.</li></ul><p>There is at least one app, and <code>kernelMiB</code> is greater than 0. The memory of the hypervisor itself is ignored.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p><code>apps</code> là danh sách <code>{ name, tenant, mem }</code>: tên ứng dụng, khách hàng của nó, và bộ nhớ tính bằng MiB. Mỗi kernel đang chạy cần thêm <code>kernelMiB</code> cho riêng nó. Viết <code>plans(apps, kernelMiB)</code>, trả bộ nhớ của ba phương án và phương án nên chọn:</p><ul><li><code>containers</code>: mọi ứng dụng nằm trong container trên một kernel;</li><li><code>vmPerTenant</code>: mỗi khách hàng một máy ảo, ứng dụng của họ là các container bên trong;</li><li><code>vmPerApp</code>: mỗi ứng dụng một máy ảo;</li><li><code>choose</code>: tên phương án rẻ nhất mà hai khách hàng khác nhau không bao giờ dùng chung kernel. Nếu mọi ứng dụng thuộc một khách hàng thì đó là <code>\"containers\"</code>. Hai phương án bằng giá thì chọn phương án đứng trước trong danh sách trên.</li></ul><p>Luôn có ít nhất một ứng dụng, và <code>kernelMiB</code> lớn hơn 0. Bỏ qua bộ nhớ của chính hypervisor.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "plans([{ name: 'shop', tenant: 'ann', mem: 200 }, { name: 'blog', tenant: 'ann', mem: 100 }, { name: 'api', tenant: 'bo', mem: 300 }], 400)",
+          "output": "{\"containers\":1000,\"vmPerTenant\":1400,\"vmPerApp\":1800,\"choose\":\"vmPerTenant\"}",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "The memory of the apps is the same in all plans. Only the number of kernels differs.|||Bộ nhớ của các ứng dụng như nhau ở mọi phương án. Chỉ số kernel khác nhau.",
+        "How many different customers are in the list?|||Trong danh sách có bao nhiêu khách hàng khác nhau?"
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function plans(apps, kernelMiB) {\n  const mem = apps.reduce((sum, a) => sum + a.mem, 0);\n  // TODO: count the kernels of each plan, then choose\n  return { containers: mem, vmPerTenant: mem, vmPerApp: mem, choose: 'containers' };\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function plans(apps, kernelMiB) {\n  const mem = apps.reduce((sum, a) => sum + a.mem, 0);\n  const tenants = new Set(apps.map((a) => a.tenant)).size;\n  return {\n    containers: mem + kernelMiB,\n    vmPerTenant: mem + tenants * kernelMiB,\n    vmPerApp: mem + apps.length * kernelMiB,\n    choose: tenants === 1 ? 'containers' : 'vmPerTenant',   // never dearer than one VM per app\n  };\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Security decides how many kernels you need, and memory shows what it costs. Many clouds do exactly this: containers inside, a VM as the wall around each customer.</p>",
+      "solutionExplanationHtmlVi": "<p>An toàn quyết định cần bao nhiêu kernel, còn bộ nhớ cho thấy cái giá phải trả. Nhiều đám mây làm đúng như vậy: bên trong là container, còn máy ảo là bức tường quanh mỗi khách hàng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Two customers, three apps",
+              "vi": "Hai khách hàng, ba ứng dụng"
+            },
+            "goi": "plans([{ name: 'shop', tenant: 'ann', mem: 200 }, { name: 'blog', tenant: 'ann', mem: 100 }, { name: 'api', tenant: 'bo', mem: 300 }], 400)",
+            "mongDoi": {
+              "containers": 1000,
+              "vmPerTenant": 1400,
+              "vmPerApp": 1800,
+              "choose": "vmPerTenant"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Everything belongs to one customer",
+              "vi": "Mọi thứ thuộc một khách hàng"
+            },
+            "goi": "plans([{ name: 'web', tenant: 'ann', mem: 200 }, { name: 'worker', tenant: 'ann', mem: 100 }], 400)",
+            "mongDoi": {
+              "containers": 700,
+              "vmPerTenant": 700,
+              "vmPerApp": 1100,
+              "choose": "containers"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Two apps with the same name",
+              "vi": "Hai ứng dụng trùng tên"
+            },
+            "goi": "plans([{ name: 'x', tenant: 'ann', mem: 50 }, { name: 'x', tenant: 'bo', mem: 50 }], 10)",
+            "mongDoi": {
+              "containers": 110,
+              "vmPerTenant": 120,
+              "vmPerApp": 120,
+              "choose": "vmPerTenant"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "plans([{ name: 'solo', tenant: 'cy', mem: 64 }], 128)",
+            "mongDoi": {
+              "containers": 192,
+              "vmPerTenant": 192,
+              "vmPerApp": 192,
+              "choose": "containers"
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "plans([1, 2, 3, 4, 5, 6].map((n) => ({ name: 'a' + n, tenant: 't' + (n % 3), mem: n * 10 })), 100)",
+            "mongDoi": {
+              "containers": 310,
+              "vmPerTenant": 510,
+              "vmPerApp": 810,
+              "choose": "vmPerTenant"
+            },
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Choosing the cheapest plan without asking who the neighbours are.|||Chọn phương án rẻ nhất mà không hỏi hàng xóm là ai."
+        },
+        {
+          "loi": "Giving the containers no kernel at all: they use the one of the server.|||Cho rằng container không cần kernel nào: chúng dùng kernel của máy chủ."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -66,6 +66,7 @@ export function lex(src: string): LexResult {
   const lineStarts = lineStartsOf(src);
   const n = src.length;
   let i = 0;
+  let hoTu = 0; // trước vị trí này (hết dòng) không còn "]" nào đóng được một "["
   let hasGo = false;
   let delimiter = ';';
   let lineHasToken = false;
@@ -155,6 +156,7 @@ export function lex(src: string): LexResult {
       if (/\d/.test(src[i + 1] ?? '')) { let j = i + 1; while (j < n && /\d/.test(src[j])) j++; push('var', src.slice(i, j), i, j); i = j; continue; }
     }
     // Tên bọc: [x] (T-SQL), "x" (chuẩn), `x` (MySQL)
+    if (c === '[' && i < hoTu) { push('op', '[', i, i + 1); i++; continue; }
     if (c === '[' || c === '"' || c === '`') {
       const close = c === '[' ? ']' : c;
       let j = i + 1; let val = ''; let closed = false;
@@ -165,10 +167,10 @@ export function lex(src: string): LexResult {
       }
       if (!closed) {
         // `[` mở mảng kiểu PostgreSQL (int[]) — không phải tên.
-        if (c === '[') { push('op', '[', i, i + 1); i++; continue; }
+        if (c === '[') { hoTu = j; push('op', '[', i, i + 1); i++; continue; }
         fatal('LEX_IDENT_OPEN', i, j, `Tên bọc ${c}… chưa được đóng`, `A quoted name ${c}… is never closed`);
       }
-      if (c === '[' && /^\s*\d*\s*$/.test(val)) { push('op', '[', i, i + 1); i++; continue; } // int[] / int[3]
+      if (c === '[' && /^\d*$/.test(val.trim())) { push('op', '[', i, i + 1); i++; continue; } // int[] / int[3]
       push('qident', val, i, j);
       i = j;
       continue;

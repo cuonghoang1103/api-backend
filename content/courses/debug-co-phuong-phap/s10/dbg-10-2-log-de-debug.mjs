@@ -3,7 +3,7 @@
  * Output THẬT: Node 22.22 + pino 9.14 + Express 5.3; Spring Boot 4.1.1 (logging.structured.format.console=ecs, MDC, /actuator/loggers) —
  * scratchpad/dbg/lab/ch10 (c102/, java/).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { APP102, CTRL_JAVA, MA_REQ, PROPS } from './_ma-10.mjs';
 import { LO, AN_TOAN, JAVA102 } from './_ra-10.mjs';
 
@@ -29,16 +29,16 @@ const DONG_LOG_VI = `<table>
 </tbody></table>`;
 
 const NGUON = [
-  nguon('📘', 'pino — Redaction', 'redact.paths + censor: che trường theo đường dẫn, kể cả ký tự đại diện.', 'https://getpino.io/#/docs/redaction'),
-  nguon('📘', 'Spring Boot — Structured logging', 'logging.structured.format.console = ecs | gelf | logstash; MDC và key-value của SLF4J thành trường JSON.', 'https://docs.spring.io/spring-boot/reference/features/logging.html'),
-  nguon('📘', 'Spring Boot — Actuator loggers endpoint', 'GET/POST /actuator/loggers/{name}: xem và đổi mức log lúc đang chạy.', 'https://docs.spring.io/spring-boot/reference/actuator/loggers.html'),
-  nguon('🧯', 'Meta — Keeping Passwords Secure (03/2019)', 'Mật khẩu người dùng lưu dạng rõ trong hệ thống nội bộ (log) nhiều năm.', 'https://about.fb.com/news/2019/03/keeping-passwords-secure/'),
-  nguon('🧯', 'KrebsOnSecurity — Facebook stored hundreds of millions of passwords in plain text', 'Hàng trăm triệu mật khẩu, hàng nghìn nhân viên tra cứu được.', 'https://krebsonsecurity.com/2019/03/facebook-stored-hundreds-of-millions-of-user-passwords-in-plain-text-for-years/'),
-  nguon('🧯', 'NVD — CVE-2021-44228 (Log4Shell)', 'Log một chuỗi người dùng gửi lên ⇒ thực thi mã từ xa qua JNDI lookup.', 'https://nvd.nist.gov/vuln/detail/CVE-2021-44228'),
-  lienKet({ khoa: 'observability-monitoring', bai: 'obs-1-1-tu-console-toi-json', title: 'Observability 1.1 — Từ console.log tới một dòng máy đọc được', sub: 'Log có cấu trúc từ gốc, mức log, chi phí — không dạy lại ở đây.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'observability-monitoring', bai: 'obs-3-1-id-di-den-hu-vo', title: 'Observability 3.1 — Cái id chẳng đi tới đâu', sub: 'Correlation id qua nhiều dịch vụ.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-2-4-jq', title: 'Log từ A đến Z 2.4 — jq cho log JSON', sub: 'select, group_by, @tsv — mọi câu jq trong chương này.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'incident-response', bai: 'ir-7-4-playbook-lo-bi-mat', title: 'Incident Response 7.4 — Bí mật lộ vào log', sub: 'Khi đã lỡ: xoay khoá, thu hồi token, dọn bản sao.', cta: 'Mở bài →' }),
+  nguon('📘', 'pino — Redaction', 'redact.paths + censor: masking fields by path, wildcards included.|||redact.paths + censor: che trường theo đường dẫn, kể cả ký tự đại diện.', 'https://getpino.io/#/docs/redaction'),
+  nguon('📘', 'Spring Boot — Structured logging', 'logging.structured.format.console = ecs | gelf | logstash; SLF4J MDC and key-values become JSON fields.|||logging.structured.format.console = ecs | gelf | logstash; MDC và key-value của SLF4J thành trường JSON.', 'https://docs.spring.io/spring-boot/reference/features/logging.html'),
+  nguon('📘', 'Spring Boot — Actuator loggers endpoint', 'GET/POST /actuator/loggers/{name}: view and change log levels at runtime.|||GET/POST /actuator/loggers/{name}: xem và đổi mức log lúc đang chạy.', 'https://docs.spring.io/spring-boot/reference/actuator/loggers.html'),
+  nguon('🧯', 'Meta — Keeping Passwords Secure (03/2019)', 'User passwords stored in clear text in internal systems (logs) for years.|||Mật khẩu người dùng lưu dạng rõ trong hệ thống nội bộ (log) nhiều năm.', 'https://about.fb.com/news/2019/03/keeping-passwords-secure/'),
+  nguon('🧯', 'KrebsOnSecurity — Facebook stored hundreds of millions of passwords in plain text', 'Hundreds of millions of passwords, searchable by thousands of employees.|||Hàng trăm triệu mật khẩu, hàng nghìn nhân viên tra cứu được.', 'https://krebsonsecurity.com/2019/03/facebook-stored-hundreds-of-millions-of-user-passwords-in-plain-text-for-years/'),
+  nguon('🧯', 'NVD — CVE-2021-44228 (Log4Shell)', 'Logging a string sent by a user ⇒ remote code execution through a JNDI lookup.|||Log một chuỗi người dùng gửi lên ⇒ thực thi mã từ xa qua JNDI lookup.', 'https://nvd.nist.gov/vuln/detail/CVE-2021-44228'),
+  lienKet({ khoa: 'observability-monitoring', bai: 'obs-1-1-tu-console-toi-json', title: 'Observability 1.1 — From console.log to a line a machine can read|||Observability 1.1 — Từ console.log tới một dòng máy đọc được', sub: 'Structured logging from the ground up, log levels, costs: not repeated here.|||Log có cấu trúc từ gốc, mức log, chi phí — không dạy lại ở đây.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'observability-monitoring', bai: 'obs-3-1-id-di-den-hu-vo', title: 'Observability 3.1 — The id that goes nowhere|||Observability 3.1 — Cái id chẳng đi tới đâu', sub: 'Correlation ids across services.|||Correlation id qua nhiều dịch vụ.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-2-4-jq', title: 'Log from A to Z 2.4 — jq for JSON logs: select, map, group_by, @tsv, slurp|||Log từ A đến Z 2.4 — jq cho log JSON', sub: 'select, group_by, @tsv: every jq query in this chapter.|||select, group_by, @tsv — mọi câu jq trong chương này.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'incident-response', bai: 'ir-7-4-playbook-lo-bi-mat', title: 'Incident Response 7.4 — Playbook: a secret leaked to GitHub or a log|||Incident Response 7.4 — Bí mật lộ vào log', sub: 'When it already happened: rotate keys, revoke tokens, clean up copies.|||Khi đã lỡ: xoay khoá, thu hồi token, dọn bản sao.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -135,7 +135,7 @@ ${ra(JAVA102)}
 <li>Debug for one user or route, time-boxed, audited — then test, fix, remove the temporary lines.</li>
 <li>Logged user input is data, not a template (Log4Shell); exposed log-level endpoints are an attack surface.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -225,7 +225,7 @@ ${ra(JAVA102)}
 <li>Debug cho một người dùng hoặc route, có hạn giờ, có kiểm toán — rồi test, sửa, gỡ dòng tạm.</li>
 <li>Input người dùng được log là dữ liệu, không phải mẫu (Log4Shell); endpoint đổi mức log lộ ra ngoài là bề mặt tấn công.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

@@ -1,0 +1,8 @@
+{
+"3ecc8cf4da3d27fc": "Why Spring, the CLOs, the roadmap.",
+"7fefe21a24691ee3": "The textbook and slides on FLM, books, official documentation, a self-study roadmap.",
+"868216cce51e6e90": "<strong>HSF302 — Working with Spring Framework</strong> (Software Engineering major, Term 5). It goes from <strong>JPA/ORM</strong> (entity mapping) → the <strong>Spring core (IoC/DI)</strong> → <strong>Spring Boot</strong> (auto-configuration, starters) → <strong>Spring Data JPA</strong> (repositories, derived queries) → <strong>Spring MVC/REST</strong> → <strong>Thymeleaf</strong> (server-side web), aiming at a complete CRUD application (including JavaFX). It follows the FLM syllabus, is bilingual, and includes runnable Java/Spring code and exercises with solutions.",
+"a7e1a210695e1f72": "JPA/ORM and Hibernate (@Entity/@Id/relationships); Spring IoC and DI (beans, @Service/@Repository, constructor injection); Spring Boot (@SpringBootApplication, starters, application.properties); Spring Data JPA (JpaRepository, derived queries, @Query, paging); Spring MVC and REST (@RestController, @GetMapping/@PostMapping, @PathVariable/@RequestBody, ResponseEntity, validation); Thymeleaf (th:text/th:each, form binding); an introduction to JavaFX CRUD.",
+"b1a4071bc43f987f": "Entity mapping, relationships.",
+"eef4e04d3160ac4c": "You have taken Java (PRO192/CSD201) and SQL/databases (DBI202). You need JDK 17+, Maven/Gradle, an IDE (IntelliJ IDEA / Eclipse / VS Code) and a database (MySQL/H2)."
+}

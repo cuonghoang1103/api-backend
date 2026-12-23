@@ -315,7 +315,7 @@ const c5 = doc('pru213-5-1-build-debug', '5.1 — Animation, building a game & d
 <li><strong>Nothing happens on collision</strong> — missing Rigidbody, or a Collider is/ isn't a trigger, or tags don't match.</li>
 <li><strong>Read the Console</strong> — <code>Debug.Log</code> your values; the error's stack trace names the line.</li>
 </ul>
-<div class="callout"><span class="badge">★ Đồ án</span> Ghép tất cả: player di chuyển (Ch2) + physics/nhặt đồ (Ch3) + input/UI điểm &amp; restart (Ch4) + animation &amp; GameManager (Ch5) = một game nhỏ hoàn chỉnh. Bắt đầu nhỏ, chơi thử liên tục.</div>`,
+<div class="callout"><span class="badge">★ Project</span> Put it all together: player movement (Ch2) + physics/picking up items (Ch3) + input/score UI &amp; restart (Ch4) + animation &amp; GameManager (Ch5) = one small complete game. Start small, playtest all the time.</div>`,
     `<span class="eyebrow">PRU213 · Chương 5 · Bài 5.1</span>
 <h2>Animation, dựng game &amp; debug</h2>
 <h3>Animation</h3>
@@ -440,12 +440,12 @@ export default {
     requirements: 'Đã biết C# (PRO192/PRN212). Cần cài Unity Hub + Unity Editor (LTS) và một IDE (Visual Studio / Rider / VS Code).',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Unity hoạt động thế nào, 6 CLO, lộ trình.', lessons: [intro] },
-    { title: 'Chương 1 — Editor Unity|||Chapter 1 — Unity editor', description: 'Scene/GameObject/Component/Transform/Prefab.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — C# scripting|||Chapter 2 — C# scripting', description: 'MonoBehaviour, Start/Update, input, deltaTime.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Object & physics|||Chapter 3 — Objects & physics', description: 'Instantiate/Destroy, Rigidbody, Collider, trigger.', lessons: [c3, c3e, c3q] },
-    { title: 'Chương 4 — Input & UI|||Chapter 4 — Input & UI', description: 'Input, Canvas/Button, SceneManager.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Animation, build & debug|||Chapter 5 — Animation, build & debug', description: 'Animator, GameManager, build, debug Unity.', lessons: [c5, c5q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Unity hoạt động thế nào, 6 CLO, lộ trình.', lessons: [intro] },
+    { title: 'Chapter 1 — Unity editor|||Chương 1 — Editor Unity', description: 'Scene/GameObject/Component/Transform/Prefab.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — C# scripting|||Chương 2 — C# scripting', description: 'MonoBehaviour, Start/Update, input, deltaTime.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Objects & physics|||Chương 3 — Object & physics', description: 'Instantiate/Destroy, Rigidbody, Collider, trigger.', lessons: [c3, c3e, c3q] },
+    { title: 'Chapter 4 — Input & UI|||Chương 4 — Input & UI', description: 'Input, Canvas/Button, SceneManager.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Animation, build & debug|||Chương 5 — Animation, build & debug', description: 'Animator, GameManager, build, debug Unity.', lessons: [c5, c5q] },
   ],
 };

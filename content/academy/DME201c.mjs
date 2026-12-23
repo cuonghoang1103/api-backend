@@ -144,8 +144,8 @@ const c1 = doc('dme201c-1-1-what-is', '1.1 — What digital marketing & e-commer
   ]]);
 
 const c1q = quiz('dme201c-quiz-1', 'Quiz 1 — Concepts & models|||Quiz 1 — Khái niệm & mô hình', [
-  { id: 'q1', question: 'Website và danh sách email của thương hiệu thuộc loại media nào?|||A brand website and email list are which media?', options: ['Paid media', 'Earned media', 'Owned media|||Owned media', 'Social media'], correctIndex: 2, explanation: 'Owned media là tài sản bạn sở hữu và kiểm soát.' },
-  { id: 'q2', question: 'Biti\'s bán trực tiếp trên website của mình là mô hình?|||Biti\'s selling on its own website is which model?', options: ['B2B', 'C2C', 'D2C|||D2C', 'B2G'], correctIndex: 2, explanation: 'D2C: nhà sản xuất bán thẳng cho người mua, bỏ trung gian.' },
+  { id: 'q1', question: 'A brand website and email list are which media?|||Website và danh sách email của thương hiệu thuộc loại media nào?', options: ['Paid media', 'Earned media', 'Owned media|||Owned media', 'Social media'], correctIndex: 2, explanation: 'Owned media là tài sản bạn sở hữu và kiểm soát.' },
+  { id: 'q2', question: 'Biti\'s selling on its own website is which model?|||Biti\'s bán trực tiếp trên website của mình là mô hình?', options: ['B2B', 'C2C', 'D2C|||D2C', 'B2G'], correctIndex: 2, explanation: 'D2C: nhà sản xuất bán thẳng cho người mua, bỏ trung gian.' },
   { id: 'q3', question: 'Người dùng bán đồ cũ cho người dùng khác trên Chợ Tốt là?|||A user selling used goods to another on Chợ Tốt is?', options: ['B2C', 'C2C|||C2C', 'D2C', 'B2B'], correctIndex: 1, explanation: 'C2C: cá nhân bán cho cá nhân qua nền tảng.' },
 ]);
 
@@ -189,9 +189,9 @@ Trung thành   -> "Tôi mua lại &amp; giới thiệu"</code></pre>
   ]]);
 
 const c2q = quiz('dme201c-quiz-2', 'Quiz 2 — Strategy & journey|||Quiz 2 — Chiến lược & hành trình', [
-  { id: 'q1', question: 'Bốn bước của khung RACE theo đúng thứ tự là?|||The four RACE stages in order are?', options: ['Reach → Act → Convert → Engage|||Reach → Act → Convert → Engage', 'Research → Ads → Convert → Email', 'Reach → Ads → Cost → Engage', 'Retarget → Act → Close → Earn'], correctIndex: 0, explanation: 'RACE = Reach, Act, Convert, Engage.' },
-  { id: 'q2', question: 'Giai đoạn khách "so sánh lựa chọn, đọc review" gọi là?|||The stage where a customer compares options and reads reviews is?', options: ['Nhận biết (Awareness)', 'Cân nhắc (Consideration)|||Consideration', 'Mua (Purchase)', 'Trung thành (Loyalty)'], correctIndex: 1, explanation: 'Consideration/Cân nhắc: đánh giá và so sánh trước khi mua.' },
-  { id: 'q3', question: 'Vì sao phễu (funnel) hẹp dần?|||Why does the funnel narrow?', options: ['Vì quảng cáo đắt hơn', 'Vì có ít người rơi rớt qua mỗi bước, ít người chuyển đổi hơn|||Because people drop off at each step, fewer convert', 'Vì website chậm', 'Vì giá tăng'], correctIndex: 1, explanation: 'Mỗi bước mất một phần người dùng nên số người còn lại giảm dần.' },
+  { id: 'q1', question: 'The four RACE stages in order are?|||Bốn bước của khung RACE theo đúng thứ tự là?', options: ['Reach → Act → Convert → Engage|||Reach → Act → Convert → Engage', 'Research → Ads → Convert → Email', 'Reach → Ads → Cost → Engage', 'Retarget → Act → Close → Earn'], correctIndex: 0, explanation: 'RACE = Reach, Act, Convert, Engage.' },
+  { id: 'q2', question: 'The stage where a customer compares options and reads reviews is?|||Giai đoạn khách "so sánh lựa chọn, đọc review" gọi là?', options: ['Nhận biết (Awareness)', 'Consideration|||Cân nhắc (Consideration)', 'Mua (Purchase)', 'Trung thành (Loyalty)'], correctIndex: 1, explanation: 'Consideration/Cân nhắc: đánh giá và so sánh trước khi mua.' },
+  { id: 'q3', question: 'Why does the funnel narrow?|||Vì sao phễu (funnel) hẹp dần?', options: ['Vì quảng cáo đắt hơn', 'Because people drop off at each step, fewer convert|||Vì có ít người rơi rớt qua mỗi bước, ít người chuyển đổi hơn', 'Vì website chậm', 'Vì giá tăng'], correctIndex: 1, explanation: 'Mỗi bước mất một phần người dùng nên số người còn lại giảm dần.' },
 ]);
 
 const c3 = doc('dme201c-3-1-website-cro', '3.1 — Website & conversion optimization|||3.1 — Website & tối ưu chuyển đổi',
@@ -236,9 +236,9 @@ Levers:
   ]]);
 
 const c3q = quiz('dme201c-quiz-3', 'Quiz 3 — Website & CRO|||Quiz 3 — Website & CRO', [
-  { id: 'q1', question: 'CRO là viết tắt của?|||CRO stands for?', options: ['Customer Return Order', 'Conversion Rate Optimization|||Conversion Rate Optimization', 'Content Reach Online', 'Cost of Revenue Online'], correctIndex: 1, explanation: 'CRO = Conversion Rate Optimization — tối ưu tỉ lệ chuyển đổi.' },
-  { id: 'q2', question: 'Vì sao thiết kế "mobile-first" quan trọng ở VN?|||Why is mobile-first important in Vietnam?', options: ['Vì máy tính rẻ', 'Vì phần lớn người mua lướt và mua bằng điện thoại|||Because most shoppers browse and buy on phones', 'Vì Google cấm desktop', 'Vì email chỉ mở trên điện thoại'], correctIndex: 1, explanation: 'Đa số lưu lượng TMĐT ở VN đến từ di động nên ưu tiên màn nhỏ.' },
-  { id: 'q3', question: 'Tỉ lệ chuyển đổi được tính bằng?|||Conversion rate is calculated as?', options: ['Khách / đơn × 100%', 'Đơn / khách × 100%|||Orders / visitors × 100%', 'Doanh thu / quảng cáo', 'Lượt xem / click'], correctIndex: 1, explanation: 'Conversion rate = số đơn chia số khách, nhân 100%.' },
+  { id: 'q1', question: 'CRO stands for?|||CRO là viết tắt của?', options: ['Customer Return Order', 'Conversion Rate Optimization|||Conversion Rate Optimization', 'Content Reach Online', 'Cost of Revenue Online'], correctIndex: 1, explanation: 'CRO = Conversion Rate Optimization — tối ưu tỉ lệ chuyển đổi.' },
+  { id: 'q2', question: 'Why is mobile-first important in Vietnam?|||Vì sao thiết kế "mobile-first" quan trọng ở VN?', options: ['Vì máy tính rẻ', 'Because most shoppers browse and buy on phones|||Vì phần lớn người mua lướt và mua bằng điện thoại', 'Vì Google cấm desktop', 'Vì email chỉ mở trên điện thoại'], correctIndex: 1, explanation: 'Đa số lưu lượng TMĐT ở VN đến từ di động nên ưu tiên màn nhỏ.' },
+  { id: 'q3', question: 'Conversion rate is calculated as?|||Tỉ lệ chuyển đổi được tính bằng?', options: ['Khách / đơn × 100%', 'Orders / visitors × 100%|||Đơn / khách × 100%', 'Doanh thu / quảng cáo', 'Lượt xem / click'], correctIndex: 1, explanation: 'Conversion rate = số đơn chia số khách, nhân 100%.' },
 ]);
 
 const c4 = doc('dme201c-4-1-seo-sem', '4.1 — SEO & SEM|||4.1 — SEO & SEM',
@@ -279,9 +279,9 @@ ROAS = doanh thu / chi phí quảng cáo</code></pre>
   ]]);
 
 const c4q = quiz('dme201c-quiz-4', 'Quiz 4 — SEO & SEM|||Quiz 4 — SEO & SEM', [
-  { id: 'q1', question: 'Điểm khác nhau cốt lõi giữa SEO và SEM là?|||The core difference between SEO and SEM is?', options: ['SEO trả tiền, SEM miễn phí', 'SEO là tự nhiên (miễn phí), SEM là quảng cáo trả tiền|||SEO is organic (free), SEM is paid ads', 'SEO chỉ cho di động', 'SEM chỉ dùng email'], correctIndex: 1, explanation: 'SEO = xếp hạng tự nhiên; SEM/PPC = quảng cáo trả tiền.' },
-  { id: 'q2', question: 'PPC nghĩa là bạn trả tiền khi nào?|||In PPC, you pay when?', options: ['Mỗi lần hiển thị', 'Mỗi lần có người click vào quảng cáo|||Each time someone clicks the ad', 'Mỗi tháng cố định', 'Khi đơn hàng giao xong'], correctIndex: 1, explanation: 'PPC = Pay Per Click: trả theo mỗi click.' },
-  { id: 'q3', question: 'ROAS đo lường điều gì?|||ROAS measures what?', options: ['Số click trên số hiển thị', 'Doanh thu thu được trên mỗi đồng chi quảng cáo|||Revenue earned per unit of ad spend', 'Tốc độ tải trang', 'Số backlink'], correctIndex: 1, explanation: 'ROAS = doanh thu / chi phí quảng cáo (return on ad spend).' },
+  { id: 'q1', question: 'The core difference between SEO and SEM is?|||Điểm khác nhau cốt lõi giữa SEO và SEM là?', options: ['SEO trả tiền, SEM miễn phí', 'SEO is organic (free), SEM is paid ads|||SEO là tự nhiên (miễn phí), SEM là quảng cáo trả tiền', 'SEO chỉ cho di động', 'SEM chỉ dùng email'], correctIndex: 1, explanation: 'SEO = xếp hạng tự nhiên; SEM/PPC = quảng cáo trả tiền.' },
+  { id: 'q2', question: 'In PPC, you pay when?|||PPC nghĩa là bạn trả tiền khi nào?', options: ['Mỗi lần hiển thị', 'Each time someone clicks the ad|||Mỗi lần có người click vào quảng cáo', 'Mỗi tháng cố định', 'Khi đơn hàng giao xong'], correctIndex: 1, explanation: 'PPC = Pay Per Click: trả theo mỗi click.' },
+  { id: 'q3', question: 'ROAS measures what?|||ROAS đo lường điều gì?', options: ['Số click trên số hiển thị', 'Revenue earned per unit of ad spend|||Doanh thu thu được trên mỗi đồng chi quảng cáo', 'Tốc độ tải trang', 'Số backlink'], correctIndex: 1, explanation: 'ROAS = doanh thu / chi phí quảng cáo (return on ad spend).' },
 ]);
 
 const c5 = doc('dme201c-5-1-social-content', '5.1 — Social & content marketing|||5.1 — Social & content marketing số',
@@ -324,9 +324,9 @@ const c5 = doc('dme201c-5-1-social-content', '5.1 — Social & content marketing
   ]]);
 
 const c5q = quiz('dme201c-quiz-5', 'Quiz 5 — Social & content|||Quiz 5 — Social & content', [
-  { id: 'q1', question: 'Khác biệt chính giữa KOL và KOC là?|||The main difference between a KOL and a KOC is?', options: ['KOL là người dùng thường, KOC là người nổi tiếng', 'KOC là người dùng đời thường review, tin cậy cao; KOL là người ảnh hưởng lớn, tiếp cận rộng|||A KOC is an everyday reviewer with high trust; a KOL is a large influencer with big reach', 'Cả hai giống hệt nhau', 'KOC chỉ dùng email'], correctIndex: 1, explanation: 'KOC nhỏ mà tin cậy/chuyển đổi cao; KOL lớn mà tiếp cận rộng.' },
-  { id: 'q2', question: 'Vì sao email được xem là kênh "owned"?|||Why is email an "owned" channel?', options: ['Vì Google sở hữu nó', 'Vì bạn sở hữu danh sách và kiểm soát thông điệp, không phụ thuộc thuật toán nền tảng|||Because you own the list and control the message, independent of platform algorithms', 'Vì email luôn miễn phí gửi vô hạn', 'Vì email là earned media'], correctIndex: 1, explanation: 'Danh sách email do bạn sở hữu và kiểm soát → owned media.' },
-  { id: 'q3', question: 'Mục tiêu của content marketing (khác quảng cáo bán trực tiếp) là?|||The goal of content marketing (vs direct-sell ads) is?', options: ['Ép mua ngay lập tức', 'Tạo nội dung hữu ích để được tìm thấy và xây niềm tin theo thời gian|||Create useful content to get found and build trust over time', 'Tăng CPC', 'Giảm tồn kho'], correctIndex: 1, explanation: 'Content thu hút và tạo niềm tin, dẫn tới mua lâu dài.' },
+  { id: 'q1', question: 'The main difference between a KOL and a KOC is?|||Khác biệt chính giữa KOL và KOC là?', options: ['KOL là người dùng thường, KOC là người nổi tiếng', 'A KOC is an everyday reviewer with high trust; a KOL is a large influencer with big reach|||KOC là người dùng đời thường review, tin cậy cao; KOL là người ảnh hưởng lớn, tiếp cận rộng', 'Cả hai giống hệt nhau', 'KOC chỉ dùng email'], correctIndex: 1, explanation: 'KOC nhỏ mà tin cậy/chuyển đổi cao; KOL lớn mà tiếp cận rộng.' },
+  { id: 'q2', question: 'Why is email an "owned" channel?|||Vì sao email được xem là kênh "owned"?', options: ['Vì Google sở hữu nó', 'Because you own the list and control the message, independent of platform algorithms|||Vì bạn sở hữu danh sách và kiểm soát thông điệp, không phụ thuộc thuật toán nền tảng', 'Vì email luôn miễn phí gửi vô hạn', 'Vì email là earned media'], correctIndex: 1, explanation: 'Danh sách email do bạn sở hữu và kiểm soát → owned media.' },
+  { id: 'q3', question: 'The goal of content marketing (vs direct-sell ads) is?|||Mục tiêu của content marketing (khác quảng cáo bán trực tiếp) là?', options: ['Ép mua ngay lập tức', 'Create useful content to get found and build trust over time|||Tạo nội dung hữu ích để được tìm thấy và xây niềm tin theo thời gian', 'Tăng CPC', 'Giảm tồn kho'], correctIndex: 1, explanation: 'Content thu hút và tạo niềm tin, dẫn tới mua lâu dài.' },
 ]);
 
 const c6 = doc('dme201c-6-1-platforms-operations', '6.1 — E-commerce platforms & operations|||6.1 — Nền tảng TMĐT & vận hành',
@@ -365,9 +365,9 @@ const c6 = doc('dme201c-6-1-platforms-operations', '6.1 — E-commerce platforms
   ]]);
 
 const c6q = quiz('dme201c-quiz-6', 'Quiz 6 — Platforms & operations|||Quiz 6 — Nền tảng & vận hành', [
-  { id: 'q1', question: 'Lợi thế lớn của bán trên marketplace (Shopee/Lazada) so với cửa hàng riêng là?|||A big advantage of selling on a marketplace vs your own store is?', options: ['Toàn quyền sở hữu dữ liệu', 'Có sẵn lưu lượng và niềm tin của người mua|||Built-in traffic and buyer trust', 'Không mất phí', 'Kiểm soát thương hiệu tuyệt đối'], correctIndex: 1, explanation: 'Marketplace có sẵn traffic & niềm tin; đổi lại là phí và ít sở hữu dữ liệu.' },
-  { id: 'q2', question: '"COD" trong TMĐT Việt Nam nghĩa là?|||"COD" in Vietnamese e-commerce means?', options: ['Thẻ tín dụng quốc tế', 'Giao hàng thu tiền tận nơi (cash on delivery)|||Cash on delivery', 'Ví điện tử MoMo', 'Chuyển khoản ngân hàng'], correctIndex: 1, explanation: 'COD = cash on delivery: trả tiền mặt khi nhận hàng.' },
-  { id: 'q3', question: '"Fulfillment" trong TMĐT chỉ điều gì?|||"Fulfillment" in e-commerce refers to?', options: ['Chạy quảng cáo', 'Quá trình soạn, đóng gói và giao sản phẩm tới khách|||The process of picking, packing and delivering the product to the customer', 'Viết mô tả sản phẩm', 'Đặt giá sản phẩm'], correctIndex: 1, explanation: 'Fulfillment là toàn bộ khâu đưa hàng tới tay người mua.' },
+  { id: 'q1', question: 'A big advantage of selling on a marketplace vs your own store is?|||Lợi thế lớn của bán trên marketplace (Shopee/Lazada) so với cửa hàng riêng là?', options: ['Toàn quyền sở hữu dữ liệu', 'Built-in traffic and buyer trust|||Có sẵn lưu lượng và niềm tin của người mua', 'Không mất phí', 'Kiểm soát thương hiệu tuyệt đối'], correctIndex: 1, explanation: 'Marketplace có sẵn traffic & niềm tin; đổi lại là phí và ít sở hữu dữ liệu.' },
+  { id: 'q2', question: '"COD" in Vietnamese e-commerce means?|||"COD" trong TMĐT Việt Nam nghĩa là?', options: ['Thẻ tín dụng quốc tế', 'Cash on delivery|||Giao hàng thu tiền tận nơi (cash on delivery)', 'Ví điện tử MoMo', 'Chuyển khoản ngân hàng'], correctIndex: 1, explanation: 'COD = cash on delivery: trả tiền mặt khi nhận hàng.' },
+  { id: 'q3', question: '"Fulfillment" in e-commerce refers to?|||"Fulfillment" trong TMĐT chỉ điều gì?', options: ['Chạy quảng cáo', 'The process of picking, packing and delivering the product to the customer|||Quá trình soạn, đóng gói và giao sản phẩm tới khách', 'Viết mô tả sản phẩm', 'Đặt giá sản phẩm'], correctIndex: 1, explanation: 'Fulfillment là toàn bộ khâu đưa hàng tới tay người mua.' },
 ]);
 
 const c7 = doc('dme201c-7-1-experience-retention', '7.1 — Buying experience & retention|||7.1 — Trải nghiệm mua & giữ chân',
@@ -402,9 +402,9 @@ const c7 = doc('dme201c-7-1-experience-retention', '7.1 — Buying experience & 
   ]]);
 
 const c7q = quiz('dme201c-quiz-7', 'Quiz 7 — Experience & retention|||Quiz 7 — Trải nghiệm & giữ chân', [
-  { id: 'q1', question: '"Cart abandonment" (bỏ giỏ hàng) là?|||"Cart abandonment" means?', options: ['Khách xoá tài khoản', 'Khách thêm hàng vào giỏ nhưng rời đi mà không hoàn tất mua|||A shopper adds items to cart but leaves without completing the purchase', 'Sàn xoá sản phẩm', 'Giao hàng thất bại'], correctIndex: 1, explanation: 'Bỏ giỏ = thêm vào giỏ nhưng không thanh toán.' },
-  { id: 'q2', question: 'Remarketing nhắm tới ai?|||Remarketing targets whom?', options: ['Người chưa từng nghe tới thương hiệu', 'Người đã ghé hoặc thêm giỏ nhưng chưa mua|||People who visited or added to cart but did not buy', 'Chỉ khách hàng trung thành', 'Đối thủ cạnh tranh'], correctIndex: 1, explanation: 'Remarketing "đuổi theo" người đã tương tác mà chưa chuyển đổi.' },
-  { id: 'q3', question: 'Vì sao giữ chân khách cũ thường có giá trị hơn thu hút khách mới?|||Why is retaining customers often more valuable than acquiring new ones?', options: ['Vì khách mới không mua bao giờ', 'Vì giữ khách rẻ hơn và khách quay lại mua tiếp, nâng CLV|||Because it is cheaper and returning buyers purchase again, raising CLV', 'Vì quảng cáo bị cấm', 'Vì sàn thu phí khách mới'], correctIndex: 1, explanation: 'Giữ chân rẻ hơn thu hút, và mua lại nâng giá trị vòng đời (CLV).' },
+  { id: 'q1', question: '"Cart abandonment" means?|||"Cart abandonment" (bỏ giỏ hàng) là?', options: ['Khách xoá tài khoản', 'A shopper adds items to cart but leaves without completing the purchase|||Khách thêm hàng vào giỏ nhưng rời đi mà không hoàn tất mua', 'Sàn xoá sản phẩm', 'Giao hàng thất bại'], correctIndex: 1, explanation: 'Bỏ giỏ = thêm vào giỏ nhưng không thanh toán.' },
+  { id: 'q2', question: 'Remarketing targets whom?|||Remarketing nhắm tới ai?', options: ['Người chưa từng nghe tới thương hiệu', 'People who visited or added to cart but did not buy|||Người đã ghé hoặc thêm giỏ nhưng chưa mua', 'Chỉ khách hàng trung thành', 'Đối thủ cạnh tranh'], correctIndex: 1, explanation: 'Remarketing "đuổi theo" người đã tương tác mà chưa chuyển đổi.' },
+  { id: 'q3', question: 'Why is retaining customers often more valuable than acquiring new ones?|||Vì sao giữ chân khách cũ thường có giá trị hơn thu hút khách mới?', options: ['Vì khách mới không mua bao giờ', 'Because it is cheaper and returning buyers purchase again, raising CLV|||Vì giữ khách rẻ hơn và khách quay lại mua tiếp, nâng CLV', 'Vì quảng cáo bị cấm', 'Vì sàn thu phí khách mới'], correctIndex: 1, explanation: 'Giữ chân rẻ hơn thu hút, và mua lại nâng giá trị vòng đời (CLV).' },
 ]);
 
 const c8 = doc('dme201c-8-1-analytics', '8.1 — Analytics & optimization|||8.1 — Phân tích & tối ưu',
@@ -422,7 +422,7 @@ Also: traffic, CTR, CAC (cost to acquire a customer), ROAS</code></pre>
 <h3>A/B testing</h3>
 <p>Show version A to half your visitors and version B to the other half; keep the one that converts better. Test one thing at a time (a headline, a button, a price display) and decide by data, not opinion.</p>
 <h3>Data ethics &amp; privacy</h3>
-<p>Collecting behavior data brings responsibility: get consent (cookie banners), be transparent, and follow privacy law — <strong>GDPR</strong> in the EU and Vietnam's <strong>Nghị định 13/2023 (PDPD)</strong> on personal data protection.</p>
+<p>Collecting behavior data brings responsibility: get consent (cookie banners), be transparent, and follow privacy law — <strong>GDPR</strong> in the EU and Vietnam's <strong>Decree 13/2023 (PDPD)</strong> on personal data protection.</p>
 <div class="callout"><span class="badge">Close the loop</span> Analytics feeds back into RACE: measure each stage, A/B-test the weak step, and optimize — that is the whole job of a digital marketer.</div>`,
     `<span class="eyebrow">DME201c · Chương 8 · Bài 8.1</span>
 <h2>Phân tích &amp; tối ưu</h2>
@@ -441,9 +441,9 @@ Kèm: lưu lượng, CTR, CAC (chi phí có được một khách), ROAS</code><
   ]]);
 
 const c8q = quiz('dme201c-quiz-8', 'Quiz 8 — Analytics & optimization|||Quiz 8 — Phân tích & tối ưu', [
-  { id: 'q1', question: 'AOV (average order value) được tính bằng?|||AOV (average order value) is calculated as?', options: ['Số đơn / số khách', 'Doanh thu / số đơn|||Revenue / number of orders', 'Chi phí quảng cáo / doanh thu', 'Số khách / số đơn'], correctIndex: 1, explanation: 'AOV = doanh thu chia cho số đơn hàng.' },
-  { id: 'q2', question: 'Nguyên tắc cốt lõi khi làm A/B testing là?|||A core principle of A/B testing is?', options: ['Đổi nhiều thứ cùng lúc cho nhanh', 'Chỉ thử một thay đổi mỗi lần và quyết định bằng dữ liệu|||Test one change at a time and decide by data', 'Luôn chọn bản đẹp hơn', 'Không cần đo lường'], correctIndex: 1, explanation: 'Thử một biến mỗi lần thì mới biết yếu tố nào gây khác biệt.' },
-  { id: 'q3', question: 'Ở Việt Nam, luật nào điều chỉnh bảo vệ dữ liệu cá nhân?|||In Vietnam, which regulation governs personal data protection?', options: ['GDPR', 'Nghị định 13/2023 (PDPD)|||Decree 13/2023 (PDPD)', 'Luật quảng cáo Google', 'Tiêu chuẩn PCI'], correctIndex: 1, explanation: 'Nghị định 13/2023 (PDPD) là khung bảo vệ dữ liệu cá nhân của VN; GDPR áp dụng ở EU.' },
+  { id: 'q1', question: 'AOV (average order value) is calculated as?|||AOV (average order value) được tính bằng?', options: ['Số đơn / số khách', 'Revenue / number of orders|||Doanh thu / số đơn', 'Chi phí quảng cáo / doanh thu', 'Số khách / số đơn'], correctIndex: 1, explanation: 'AOV = doanh thu chia cho số đơn hàng.' },
+  { id: 'q2', question: 'A core principle of A/B testing is?|||Nguyên tắc cốt lõi khi làm A/B testing là?', options: ['Đổi nhiều thứ cùng lúc cho nhanh', 'Test one change at a time and decide by data|||Chỉ thử một thay đổi mỗi lần và quyết định bằng dữ liệu', 'Luôn chọn bản đẹp hơn', 'Không cần đo lường'], correctIndex: 1, explanation: 'Thử một biến mỗi lần thì mới biết yếu tố nào gây khác biệt.' },
+  { id: 'q3', question: 'In Vietnam, which regulation governs personal data protection?|||Ở Việt Nam, luật nào điều chỉnh bảo vệ dữ liệu cá nhân?', options: ['GDPR', 'Decree 13/2023 (PDPD)|||Nghị định 13/2023 (PDPD)', 'Luật quảng cáo Google', 'Tiêu chuẩn PCI'], correctIndex: 1, explanation: 'Nghị định 13/2023 (PDPD) là khung bảo vệ dữ liệu cá nhân của VN; GDPR áp dụng ở EU.' },
 ]);
 
 export default {
@@ -464,15 +464,15 @@ export default {
     requirements: 'Không cần nền kỹ thuật. Nên có tài khoản Google (để dùng Google Ads/GA4 bản học) và một tài khoản sàn TMĐT (Shopee/Tiki) để quan sát thực tế.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách chuẩn quốc tế, chứng chỉ Google/Meta, nền tảng thực hành, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Marketing số vs truyền thống; lộ trình 8 chương; vòng lặp RACE.', lessons: [intro] },
-    { title: 'Chương 1 — Marketing số & TMĐT là gì|||Chapter 1 — What they are', description: 'Khái niệm, hệ sinh thái digital, mô hình B2C/B2B/C2C/D2C.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Chiến lược & hành trình khách hàng|||Chapter 2 — Strategy & journey', description: 'RACE, hành trình khách hàng, phễu marketing.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Website & tối ưu chuyển đổi|||Chapter 3 — Website & CRO', description: 'UX, landing page, CRO, mobile-first.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — SEO & SEM|||Chapter 4 — SEO & SEM', description: 'Tìm kiếm tự nhiên, từ khoá, Google Ads, PPC.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Social & content|||Chapter 5 — Social & content', description: 'Social media, content, influencer/KOC, email.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Nền tảng TMĐT & vận hành|||Chapter 6 — Platforms & operations', description: 'Shopify/marketplace, sản phẩm, thanh toán, logistics.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Trải nghiệm mua & giữ chân|||Chapter 7 — Experience & retention', description: 'Giỏ hàng, checkout, review, loyalty, remarketing, livestream.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Phân tích & tối ưu|||Chapter 8 — Analytics & optimization', description: 'GA4, KPI (conversion/AOV/CLV), A/B testing, đạo đức dữ liệu.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách chuẩn quốc tế, chứng chỉ Google/Meta, nền tảng thực hành, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Marketing số vs truyền thống; lộ trình 8 chương; vòng lặp RACE.', lessons: [intro] },
+    { title: 'Chapter 1 — What they are|||Chương 1 — Marketing số & TMĐT là gì', description: 'Khái niệm, hệ sinh thái digital, mô hình B2C/B2B/C2C/D2C.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Strategy & journey|||Chương 2 — Chiến lược & hành trình khách hàng', description: 'RACE, hành trình khách hàng, phễu marketing.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Website & CRO|||Chương 3 — Website & tối ưu chuyển đổi', description: 'UX, landing page, CRO, mobile-first.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — SEO & SEM|||Chương 4 — SEO & SEM', description: 'Tìm kiếm tự nhiên, từ khoá, Google Ads, PPC.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Social & content|||Chương 5 — Social & content', description: 'Social media, content, influencer/KOC, email.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Platforms & operations|||Chương 6 — Nền tảng TMĐT & vận hành', description: 'Shopify/marketplace, sản phẩm, thanh toán, logistics.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Experience & retention|||Chương 7 — Trải nghiệm mua & giữ chân', description: 'Giỏ hàng, checkout, review, loyalty, remarketing, livestream.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Analytics & optimization|||Chương 8 — Phân tích & tối ưu', description: 'GA4, KPI (conversion/AOV/CLV), A/B testing, đạo đức dữ liệu.', lessons: [c8, c8q] },
   ],
 };

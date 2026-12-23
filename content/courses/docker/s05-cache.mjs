@@ -40,15 +40,15 @@ export default {
 <p>Slide 3–8 thuộc Bài 5.1 (khoá cache được tính thế nào), 9–12 thuộc 5.2 (thứ tự: 138 s → 3,6 s), 13–18 thuộc 5.3 (cache mount), 19–23 thuộc 5.4 (chia sẻ cache với CI) và 24–28 thuộc 5.5 (chẩn đoán lượt dựng chậm). Ba slide cuối là sai lầm hay gặp, bảng tra nhanh và một buổi thực hành 45 phút. Những con số phụ thuộc mạng (mọi thứ có <code>npm ci</code>) dao động mạnh giữa các lần chạy — hãy đo máy của bạn; cái mang sang được là TỈ LỆ, không phải số giây.</p>
 </div>
 ${gallery('dk-05', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Mỗi bước có một khoá — khoá sau chứa khoá trước'], [4, 'RUN nhìn chuỗi lệnh, COPY nhìn nội dung file'], [5, 'Đổi package.json: một MISS kéo cả phần trên'],
-  [6, 'ARG đổi ⇒ mọi RUN sau nó chạy lại'], [7, 'apt-get update đứng riêng một RUN'], [8, 'Sáu thứ âm thầm phá cache'],
-  [9, 'Chồng tầng HIT/MISS trước và sau khi đổi thứ tự COPY'], [10, 'Đo thật: 138,6 s so với 4,8 s'], [11, 'Luật xếp theo tần suất thay đổi'], [12, 'Gộp RUN hay tách'],
-  [13, 'Tầng cache khác cache mount thế nào'], [14, 'Thêm một thư viện: 63 s so với 9 s'], [15, 'Thư mục đích cho từng trình quản lý gói'],
-  [16, 'apt: docker-clean và sharing=locked'], [17, 'Hai cú hỏng im lặng của cache mount'], [18, 'Cache mount phình mãi: buildx du'],
-  [19, 'Máy CI mới tinh có cache rỗng'], [20, 'mode=min so với mode=max, đo thật'], [21, 'Bốn kho cache'], [22, 'Workflow GitHub Actions'], [23, 'Phép thử trung thực: builder mới'],
-  [24, 'Ba phép đo trước khi kết luận'], [25, 'Sắp dòng DONE theo giây'], [26, 'Bảy nguyên nhân dựng chậm'], [27, 'Ngữ cảnh 515 MB và giả lập amd64'], [28, 'build --check và stage song song'],
-  [29, 'Sai lầm hay gặp'], [30, 'Bảng tra nhanh'], [31, 'Thực hành chương 5'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Each step has a key, and the next key contains the previous one', 'Mỗi bước có một khoá — khoá sau chứa khoá trước']], [4, ['RUN looks at the command string, COPY looks at the file contents', 'RUN nhìn chuỗi lệnh, COPY nhìn nội dung file']], [5, ['Change package.json: one MISS drags along everything above it', 'Đổi package.json: một MISS kéo cả phần trên']],
+  [6, ['An ARG changes ⇒ every RUN after it runs again', 'ARG đổi ⇒ mọi RUN sau nó chạy lại']], [7, ['apt-get update in its own RUN = an old package list forever', 'apt-get update đứng riêng một RUN']], [8, ['Six things that quietly break the cache', 'Sáu thứ âm thầm phá cache']],
+  [9, ['The HIT/MISS layers before and after reordering COPY', 'Chồng tầng HIT/MISS trước và sau khi đổi thứ tự COPY']], [10, ['Measured: 138.6 s versus 4.8 s', 'Đo thật: 138,6 s so với 4,8 s']], [11, ['The ordering rule: rarely changed at the bottom, often changed at the top', 'Luật xếp theo tần suất thay đổi']], [12, ['Merge RUNs by how often they change, not to get as few layers as possible', 'Gộp RUN hay tách']],
+  [13, ['Layer cache is all or nothing; with a cache mount a MISS is still cheap', 'Tầng cache khác cache mount thế nào']], [14, ['Adding one library: 63 s against 9 s', 'Thêm một thư viện: 63 s so với 9 s']], [15, ['The right target folder for each package manager', 'Thư mục đích cho từng trình quản lý gói']],
+  [16, ['apt: remove docker-clean, lock with sharing=locked', 'apt: docker-clean và sharing=locked']], [17, ['Two silent failures: dist/ disappears, and Permission denied', 'Hai cú hỏng im lặng của cache mount']], [18, ['Cache mounts keep growing: look with buildx du', 'Cache mount phình mãi: buildx du']],
+  [19, ['A brand-new CI machine has an empty cache; store the cache outside it', 'Máy CI mới tinh có cache rỗng']], [20, ['mode=min exports only the final image\'s layers (measured)', 'mode=min so với mode=max, đo thật']], [21, ['Four cache stores, and Docker 29\'s default builder', 'Bốn kho cache']], [22, ['A GitHub Actions workflow, action versions as of 09/2026', 'Workflow GitHub Actions']], [23, ['The honest test: delete the builder and create a new one', 'Phép thử trung thực: builder mới']],
+  [24, ['Three measurements before any conclusion: cold · warm · after the fix', 'Ba phép đo trước khi kết luận']], [25, ['Sort the DONE lines by seconds: one step is usually the whole problem', 'Sắp dòng DONE theo giây']], [26, ['Seven causes of a slow build, and the sign of each', 'Bảy nguyên nhân dựng chậm']], [27, ['A 515 MB context and amd64 emulation, measured', 'Ngữ cảnh 515 MB và giả lập amd64']], [28, ['build --check finds mistakes without building; independent stages run in parallel', 'build --check và stage song song']],
+  [29, ['Common mistakes', 'Sai lầm hay gặp']], [30, ['Quick reference', 'Bảng tra nhanh']], [31, ['Chapter 5 practice', 'Thực hành chương 5']],
 ])}
 `,
     },
@@ -66,17 +66,17 @@ ${gallery('dk-05', [
 <p class="lead">Every instruction in a Dockerfile is a step with a <strong>cache key</strong>. Before running a step, BuildKit computes that key and looks for a previous result with the same one. If it finds it, the step is skipped and you see <code>CACHED</code>. Understanding how each key is computed is the whole of build performance — and it is four rules.</p>
 
 <h3>The four rules</h3>
-${slide('dk-05', 3, 'Mỗi bước có một khoá — khoá sau chứa khoá trước')}
-${slide('dk-05', 4, 'RUN nhìn chuỗi lệnh, COPY nhìn nội dung file')}
+${slide('dk-05', 3, 'Each step has a key, and the next key contains the previous one')}
+${slide('dk-05', 4, 'RUN looks at the command string, COPY looks at the file contents')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">RUN — the key is the command STRING</span><span class="lz-lnote">BuildKit does not know or care what the command does. <code>RUN apt-get update</code> has the same key today and next month, so a cached result from six weeks ago is reused with a stale package index. Change one character and the key changes.</span></div>
-  <div class="lz-layer"><span class="lz-lname">COPY and ADD — the key includes the file CONTENTS</span><span class="lz-lnote">A checksum of every file being copied, plus its path and mode. Edit one byte of one file and the key changes; touch a file without changing it and the key does not (BuildKit ignores mtime, unlike the old builder).</span></div>
+  <div class="lz-layer"><span class="lz-lname">COPY and ADD — the key includes the file CONTENTS</span><span class="lz-lnote">A checksum of every file being copied, plus its path and mode. Edit one byte of one file and the key changes; touch a file without changing it and the key does not (the modification time is not part of the key).</span></div>
   <div class="lz-layer"><span class="lz-lname">Every step depends on the one before it</span><span class="lz-lnote">The key of step N includes the key of step N−1. So a miss at step 3 forces steps 4, 5, 6 to rerun even if nothing about them changed. This chain is why ORDER matters more than anything else.</span></div>
   <div class="lz-layer"><span class="lz-lname">ARG and the base image are inputs too</span><span class="lz-lnote">A different <code>--build-arg</code> value invalidates from the <code>ARG</code> line down. A new digest for <code>FROM</code> (after <code>docker build --pull</code>) invalidates everything.</span></div>
 </div>
 
 <h3>Watch it happen</h3>
-${slide('dk-05', 5, 'Đổi package.json: một MISS kéo cả phần trên')}
+${slide('dk-05', 5, 'Change package.json: one MISS drags along everything above it')}
 <pre><code class="language-javascript">mkdir -p cachedemo &amp;&amp; cd cachedemo
 printf 'node_modules\\n.git\\n' &gt; .dockerignore
 cat &gt; package.json &lt;&lt;'EOF'
@@ -148,7 +148,7 @@ docker build -q -t c:2 . &gt; /dev/null  0.09s user 0.08s system 14% cpu 1.163 t
 </div>
 
 <h3>What silently breaks the cache</h3>
-${slide('dk-05', 8, 'Sáu thứ âm thầm phá cache')}
+${slide('dk-05', 8, 'Six things that quietly break the cache')}
 <div class="kv-grid">
   <div class="kv"><span class="k">COPY . . near the top</span><span class="v">The single biggest cause. Every file in the context is part of the key, so editing a README invalidates it and everything below — including the dependency install. Lesson 5.2 measures the cost.</span></div>
   <div class="kv"><span class="k">A file that changes every build</span><span class="v">A generated <code>version.json</code>, a build timestamp, a <code>.env</code> written by CI. Copy those <em>last</em>, after the expensive steps, or exclude them from the context.</span></div>
@@ -168,7 +168,7 @@ docker build --progress=plain -t c:5 . 2&gt;&amp;1 | grep -cE 'CACHED'</code></p
 <p>Four steps plus the frontend line gives 5 after <code>touch</code>; after the one-byte edit, <code>COPY app.js</code> misses and the count drops to 4. Real result on the course Mac.</p>
 
 <h3>ARG, precisely: which steps a changed value really invalidates</h3>
-${slide('dk-05', 6, 'ARG đổi ⇒ mọi RUN sau nó chạy lại')}
+${slide('dk-05', 6, 'An ARG changes ⇒ every RUN after it runs again')}
 <p>"A changed ARG invalidates from its declaration downward" is close but not exact, and the exact version tells you where to put it. BuildKit passes every declared <code>ARG</code> into the environment of every <code>RUN</code> that follows it — so each later <code>RUN</code> has a different key even if its command never mentions the variable. <code>COPY</code>, <code>WORKDIR</code> and the other steps are not affected unless they use the variable.</p>
 <pre><code class="language-dockerfile"># syntax=docker/dockerfile:1
 FROM node:22-alpine
@@ -193,7 +193,7 @@ docker build -f Dockerfile.arg --build-arg BUILD_DATE=2 --progress=plain -t c:ar
 <p><code>WORKDIR</code> and the first <code>COPY</code> stayed cached; <code>npm ci</code> ran again although it does not use the variable, and <code>COPY app.js</code> followed it by the cascade rule. The fix is one line moved: declare <code>ARG BUILD_DATE</code> immediately above the <code>LABEL</code> that uses it, and only that last, free step changes. The same applies to <code>ARG GIT_SHA</code>, <code>ARG VERSION</code> and anything else your CI passes with a different value on every run.</p>
 
 <h3>The apt-get problem</h3>
-${slide('dk-05', 7, 'apt-get update đứng riêng một RUN = danh mục cũ mãi')}
+${slide('dk-05', 7, 'apt-get update in its own RUN = an old package list forever')}
 <pre><code><span class="tok-comment"># WRONG — two RUNs, and the update result gets cached forever</span>
 RUN apt-get update
 RUN apt-get install -y curl
@@ -285,7 +285,7 @@ ${slide('dk-05', 3, 'Mỗi bước có một khoá — khoá sau chứa khoá tr
 ${slide('dk-05', 4, 'RUN nhìn chuỗi lệnh, COPY nhìn nội dung file')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">RUN — khoá là CHUỖI câu lệnh</span><span class="lz-lnote">BuildKit không biết và không quan tâm câu lệnh đó LÀM gì. <code>RUN apt-get update</code> có cùng khoá hôm nay và tháng sau, nên một kết quả lưu đệm từ sáu tuần trước được dùng lại với một danh mục gói đã cũ. Đổi một ký tự là khoá đổi.</span></div>
-  <div class="lz-layer"><span class="lz-lname">COPY và ADD — khoá bao gồm NỘI DUNG file</span><span class="lz-lnote">Một tổng kiểm tra của mọi file được chép, cộng đường dẫn và chế độ của nó. Sửa một byte của một file là khoá đổi; <code>touch</code> một file mà không đổi nội dung thì khoá KHÔNG đổi (BuildKit bỏ qua mtime, khác bộ dựng cũ).</span></div>
+  <div class="lz-layer"><span class="lz-lname">COPY và ADD — khoá bao gồm NỘI DUNG file</span><span class="lz-lnote">Một tổng kiểm tra của mọi file được chép, cộng đường dẫn và chế độ của nó. Sửa một byte của một file là khoá đổi; <code>touch</code> một file mà không đổi nội dung thì khoá KHÔNG đổi (giờ sửa file không nằm trong khoá).</span></div>
   <div class="lz-layer"><span class="lz-lname">Mọi bước phụ thuộc vào bước TRƯỚC nó</span><span class="lz-lnote">Khoá của bước N bao gồm khoá của bước N−1. Nên một cú trượt ở bước 3 buộc các bước 4, 5, 6 chạy lại dù chẳng có gì về chúng thay đổi. Chuỗi đó chính là lý do THỨ TỰ quan trọng hơn mọi thứ khác.</span></div>
   <div class="lz-layer"><span class="lz-lname">ARG và ảnh nền cũng là đầu vào</span><span class="lz-lnote">Một giá trị <code>--build-arg</code> khác đi thì vô hiệu hoá từ dòng <code>ARG</code> trở xuống. Một digest mới cho <code>FROM</code> (sau <code>docker build --pull</code>) thì vô hiệu hoá tất cả.</span></div>
 </div>
@@ -494,7 +494,7 @@ Build Cache     41.06GB   21.27GB</div>
 <h3>🔗 Connected lessons</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-17-2-cache-tang" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 17.2 — Layer cache: the line order that makes builds 5,6× slower</span><span class="lc-sub">These rules applied to a real API, measuring how line order makes the build 5.6× slower.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 17.2 — Layer cache: the line order that makes builds 5.6× slower</span><span class="lc-sub">These rules applied to a real API, measuring how line order makes the build 5.6× slower.</span></span>
   <span class="lc-cta">OPEN LESSON →</span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/github-actions/learn?lessonSlug=ga-5-1-cache-mua-gi" target="_blank" rel="noopener">
@@ -531,7 +531,7 @@ Build Cache     41.06GB   21.27GB</div>
 <p class="lead">Two Dockerfiles, identical instructions, different order. One rebuilds in four seconds when you edit a source file; the other takes ninety. This lesson measures both, states the principle in one sentence, and then applies it to the cases that are less obvious than <code>package.json</code>.</p>
 
 <h3>The measurement</h3>
-${slide('dk-05', 9, 'Chồng tầng HIT/MISS trước và sau khi đổi thứ tự COPY')}
+${slide('dk-05', 9, 'The HIT/MISS layers before and after reordering COPY')}
 <pre><code class="language-javascript">mkdir -p ord/src &amp;&amp; cd ord
 printf 'node_modules\\n.git\\n' &gt; .dockerignore
 cat &gt; package.json &lt;&lt;'EOF'
@@ -580,7 +580,7 @@ real	0m0.594s</div>
 </div>
 
 <h3>Measured again, on a real backend: 138 seconds versus 4.8</h3>
-${slide('dk-05', 10, 'Đo thật: 138,6 s so với 4,8 s')}
+${slide('dk-05', 10, 'Measured: 138.6 s versus 4.8 s')}
 <p>The toy above has three dependencies. To see what ordering is worth on a real project, the same two Dockerfiles were built on the course Mac (Docker Desktop 4.91, Engine 29.8) with the <code>package.json</code> and lockfile of a real student backend — Express, Prisma, Redis client, AWS SDK and friends: <strong>898 packages</strong> in the lockfile. Install command <code>npm ci --omit=dev --ignore-scripts</code> (scripts off so Prisma's postinstall does not need the schema). Then one line of <code>src/index.js</code> was edited and each file rebuilt, three times in a row:</p>
 <table>
 <tr><th>After editing one source line</th><th>Run 1</th><th>Run 2</th><th>Run 3</th></tr>
@@ -628,7 +628,7 @@ CMD ["node", "dist/index.js"]</code></pre>
 </div>
 
 <h3>The principle</h3>
-${slide('dk-05', 11, 'Luật xếp: ít đổi ở dưới, hay đổi ở trên')}
+${slide('dk-05', 11, 'The ordering rule: rarely changed at the bottom, often changed at the top')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Order instructions by how often their inputs change</span><span class="lz-t">rarest at the top, most volatile at the bottom</span><span class="lz-d">Because invalidation cascades downward (Lesson 5.1), anything above a change is preserved and everything below it is thrown away. Sorting by change frequency minimises what gets thrown away.</span></div>
   <div class="lz-step"><span class="lz-k">1 · Base image and system packages</span><span class="lz-t">FROM · apk add · apt-get install</span><span class="lz-d">Changes monthly at most. Should almost never be invalidated by your work.</span></div>
@@ -669,7 +669,7 @@ COPY src ./src
 RUN touch src/main.rs &amp;&amp; cargo build --release</code></pre>
 
 <h3>Grouping RUN steps: the real trade-off</h3>
-${slide('dk-05', 12, 'Gộp RUN theo tần suất đổi, không phải càng ít tầng càng tốt')}
+${slide('dk-05', 12, 'Merge RUNs by how often they change, not to get as few layers as possible')}
 <pre><code><span class="tok-comment"># A: one layer — smallest image, worst cache granularity</span>
 RUN apk add --no-cache python3 make g++ \\
  &amp;&amp; npm ci --omit=dev \\
@@ -1044,7 +1044,7 @@ real	0m1.884s</div>
 <p>Three times faster, on five dependencies. On a real project with several hundred packages the ratio is similar and the absolute saving is a minute or two per build — and it applies precisely on the builds where the layer cache could not help you.</p>
 
 <h3>Measured on the real backend: one new library, 63 s versus 9 s</h3>
-${slide('dk-05', 14, 'Thêm một thư viện: 63 s so với 9 s')}
+${slide('dk-05', 14, 'Adding one library: 63 s against 9 s')}
 <p>The measurement above uses five libraries. Repeated on the course Mac with the real 898-package lockfile from Lesson 5.2, on a separate builder (<code>docker buildx create --name dk05-builder --driver docker-container</code>) so that no other project's npm cache could help:</p>
 <table>
 <tr><th>Build</th><th>No cache mount</th><th>With <code>--mount=type=cache,target=/root/.npm</code></th></tr>
@@ -1061,7 +1061,7 @@ ${slide('dk-05', 14, 'Thêm một thư viện: 63 s so với 9 s')}
 </div>
 
 <h3>How it differs from a layer</h3>
-${slide('dk-05', 13, 'Tầng cache: được ăn cả ngã về không — cache mount: MISS vẫn rẻ')}
+${slide('dk-05', 13, 'Layer cache is all or nothing; with a cache mount a MISS is still cheap')}
 <div class="lz-map">
   <div class="lz-stage">A cached layer</div>
   <div class="lz-node"><div class="lz-nbody"><span class="lz-ntitle">Skips the step entirely</span><span class="lz-nsub">Nothing runs. All-or-nothing: any input change and you pay the full cost again.</span></div></div>
@@ -1074,7 +1074,7 @@ ${slide('dk-05', 13, 'Tầng cache: được ăn cả ngã về không — cache
 </div>
 
 <h3>The right target for each ecosystem</h3>
-${slide('dk-05', 15, 'Thư mục đích đúng cho từng trình quản lý gói')}
+${slide('dk-05', 15, 'The right target folder for each package manager')}
 <pre><code># syntax=docker/dockerfile:1
 <span class="tok-comment"># npm — the download cache, not node_modules</span>
 RUN --mount=type=cache,target=/root/.npm npm ci
@@ -1104,7 +1104,7 @@ RUN --mount=type=cache,target=/root/.gradle ./gradlew build --no-daemon</code></
 <div class="callout warn"><strong>Cache the download directory, never <code>node_modules</code> itself.</strong> <code>--mount=type=cache,target=/app/node_modules</code> looks tempting and is wrong twice over: the directory is not in the image afterwards, so the final image has no dependencies at all; and concurrent builds would share a mutable tree that npm assumes it owns. Cache <code>~/.npm</code> — the tarball store — and let <code>npm ci</code> write a fresh <code>node_modules</code> into the layer as usual.</div>
 
 <h3>apt needs one extra line</h3>
-${slide('dk-05', 16, 'apt: gỡ docker-clean, khoá sharing=locked')}
+${slide('dk-05', 16, 'apt: remove docker-clean, lock with sharing=locked')}
 <pre><code class="language-bash"># syntax=docker/dockerfile:1
 FROM debian:bookworm-slim
 RUN rm -f /etc/apt/apt.conf.d/docker-clean \\
@@ -1146,7 +1146,7 @@ RUN --mount=type=cache,target=/home/node/.npm,uid=1000,gid=1000 npm ci</code></p
 </div>
 
 <h3>Run it step by step: the two silent failures, reproduced</h3>
-${slide('dk-05', 17, 'Hai cú hỏng im lặng: dist/ biến mất và Permission denied')}
+${slide('dk-05', 17, 'Two silent failures: dist/ disappears, and Permission denied')}
 <p>Both failures in this lesson's pitfall and in the <code>uid/gid</code> row above are easy to believe and easy to forget. Reproducing them once makes them stick. First, build output written into a cache mount:</p>
 <pre><code class="language-dockerfile"># syntax=docker/dockerfile:1
 FROM alpine:3.20
@@ -1169,7 +1169,7 @@ ERROR: failed to build: failed to solve: process "/bin/sh -c sh -c 'touch /home/
 <p>Change the mount to <code>--mount=type=cache,target=/home/node/.npm,uid=1000,gid=1000</code> and the same step prints <code>ok</code>. (With a real <code>npm ci</code> as <code>USER node</code> the same mistake prints <code>npm error code EACCES</code> … <code>Your cache folder contains root-owned files, due to a bug in previous versions of npm</code> and suggests <code>sudo chown</code> — npm blames an old npm bug, which sends people chasing the wrong fix. The cause is the mount's owner; <code>uid=1000,gid=1000</code> is the fix.) Both outputs are real, from the course Mac.</p>
 
 <h3>Managing the cache itself</h3>
-${slide('dk-05', 18, 'Cache mount phình mãi: xem bằng buildx du')}
+${slide('dk-05', 18, 'Cache mounts keep growing: look with buildx du')}
 <pre><code class="language-bash">docker buildx du --filter type=exec.cachemount                <span class="tok-comment"># list only cache mounts</span>
 docker buildx du --verbose --filter type=exec.cachemount | grep -E 'Description|Size'
 docker builder prune --filter type=exec.cachemount -f         <span class="tok-comment"># ⚠ ALL projects' mounts on this builder</span>
@@ -1507,7 +1507,7 @@ Description:  cached mount /root/.npm from exec /bin/sh -c npm ci --omit=dev --i
 <p class="lead">Everything in this chapter so far makes your <em>local</em> builds fast. CI runners are fresh machines with an empty cache, so none of it helps there — and CI is where build time costs the most, because it is on the path between a commit and a deploy. The fix is to store the cache somewhere both runs can reach.</p>
 
 <h3>The two flags</h3>
-${slide('dk-05', 19, 'Máy CI mới tinh có cache rỗng — cất cache ra ngoài máy')}
+${slide('dk-05', 19, 'A brand-new CI machine has an empty cache; store the cache outside it')}
 <pre><code class="language-bash">docker buildx build \\
   --cache-from type=registry,ref=ghcr.io/me/app:buildcache \\
   --cache-to   type=registry,ref=ghcr.io/me/app:buildcache,mode=max \\
@@ -1521,7 +1521,7 @@ ${slide('dk-05', 19, 'Máy CI mới tinh có cache rỗng — cất cache ra ngo
 </div>
 
 <h3>The four backends</h3>
-${slide('dk-05', 21, 'Bốn kho cache và builder mặc định của Docker 29')}
+${slide('dk-05', 21, 'Four cache stores, and Docker 29\'s default builder')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">type=registry</span><span class="lz-lnote">Cache lives in a registry as a separate tag. Works everywhere, survives runner restarts, shared between every machine that can reach the registry — including your laptop. The default choice for most projects, and the only one that works across CI providers.</span></div>
   <div class="lz-layer"><span class="lz-lname">type=gha</span><span class="lz-lnote">GitHub Actions' own cache service. Fast, free within the workflow's quota, and automatically scoped per branch with fallback to the default branch. The right answer if you are on GitHub Actions and nothing else needs the cache.</span></div>
@@ -1539,7 +1539,7 @@ docker buildx build \\
   -t app:1.0 --load .</code></pre>
 
 <h3>A complete GitHub Actions workflow</h3>
-${slide('dk-05', 22, 'Workflow GitHub Actions, phiên bản action tính đến 09/2026')}
+${slide('dk-05', 22, 'A GitHub Actions workflow, action versions as of 09/2026')}
 <pre><code class="language-bash">name: build
 on:
   push: { branches: [main] }
@@ -1588,7 +1588,7 @@ jobs:
 </div>
 
 <h3>Prove the cache is working</h3>
-${slide('dk-05', 23, 'Phép thử trung thực: xoá builder, tạo cái mới')}
+${slide('dk-05', 23, 'The honest test: delete the builder and create a new one')}
 <pre><code class="language-bash"><span class="tok-comment"># In the workflow log, cached steps look like this</span>
 #12 [build 4/6] RUN --mount=type=cache,target=/root/.npm npm ci
 #12 CACHED
@@ -1611,7 +1611,7 @@ docker buildx build --cache-from type=local,src=/tmp/bc --progress=plain -t t:1 
 </div>
 
 <h3>mode=min versus mode=max, measured</h3>
-${slide('dk-05', 20, 'mode=min chỉ xuất tầng của ảnh cuối — đo thật')}
+${slide('dk-05', 20, 'mode=min exports only the final image\'s layers (measured)')}
 <p>The claim "<code>mode=min</code> caches nothing useful in a multi-stage build" is easy to test, so it was tested. A two-stage Dockerfile — stage <code>build</code> runs <code>npm ci</code> on the 898-package lockfile and copies <code>src</code>; the final stage only does <code>COPY --from=build /app/dist ./dist</code> — was built on a fresh builder with <code>--cache-to type=local,dest=…,mode=min</code> and again with <code>mode=max</code>. Then <code>src/index.js</code> was edited, a <em>new</em> builder was created (a fresh CI runner), and the build ran with <code>--cache-from</code> pointing at each export:</p>
 <table>
 <tr><th></th><th>Exported cache size</th><th>Rebuild after a source edit</th><th><code>RUN npm ci</code> in that rebuild</th></tr>
@@ -1960,7 +1960,7 @@ docker buildx rm ci3</code></pre>
 <p class="lead">"The build is slow" is not a diagnosis. There are three different slownesses — cold, warm, and after-an-edit — with different causes and different fixes, and you cannot tell which one you have without measuring. This lesson is the measurement, the signatures of the seven common causes, and the order to check them in.</p>
 
 <h3>Take three measurements</h3>
-${slide('dk-05', 24, 'Ba phép đo trước khi kết luận: nguội · ấm · sau khi sửa')}
+${slide('dk-05', 24, 'Three measurements before any conclusion: cold · warm · after the fix')}
 <pre><code><span class="tok-comment"># 1 · Cold: nothing cached at all — what CI experiences on a fresh runner</span>
 time docker build --no-cache -q -t app:m . &gt;/dev/null
 
@@ -1982,7 +1982,7 @@ docker build -q -t app:m . &gt; /dev/null  0.10s user 0.08s system 8% cpu 2.177 
 </div>
 
 <h3>Find the expensive step</h3>
-${slide('dk-05', 25, 'Sắp dòng DONE theo giây: thường một bước là cả vấn đề')}
+${slide('dk-05', 25, 'Sort the DONE lines by seconds: one step is usually the whole problem')}
 <pre><code class="language-bash">docker build --no-cache --progress=plain -t app:m . 2&gt;&amp;1 \\
   | grep -E '^#[0-9]+ (DONE|CACHED)' \\
   | sort -t' ' -k3 -hr | head -8</code></pre>
@@ -2002,7 +2002,7 @@ docker build --no-cache --progress=plain -t app:m . 2&gt;&amp;1 | grep -E '^#(10
 <div class="callout"><strong>The surprise in this list is #12.</strong> <code>exporting to image</code> is not an instruction of yours: it is BuildKit writing the finished layers into Docker's image store — <code>exporting layers 16.4s</code>, then <code>unpacking … 5.1s</code> in the full log, 21.6 s in total, because this single-stage image carries all of <code>node_modules</code>. The two-stage version of the same backend (final stage copies only <code>dist/</code>) exported in 0.1 s. A big final image costs time on every build, not only disk — one more reason for Chapter 6.</div>
 
 <h3>Seven causes and their signatures</h3>
-${slide('dk-05', 26, 'Bảy nguyên nhân dựng chậm và dấu hiệu của từng cái')}
+${slide('dk-05', 26, 'Seven causes of a slow build, and the sign of each')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1 · A huge build context</span><span class="lz-t">signature: "transferring context: 412.7MB"</span><span class="lz-d">Seconds before any instruction runs, on every build. Almost always <code>node_modules</code>, <code>.git</code>, or a <code>dist/</code> left over. Fix: <code>.dockerignore</code> (Lesson 4.1).</span></div>
   <div class="lz-step"><span class="lz-k">2 · COPY . . above the install</span><span class="lz-t">signature: warm build fast, edit build slow</span><span class="lz-d">The dependency step reruns on every source change. Fix: copy manifests first (Lesson 5.2). This is the single most common cause.</span></div>
@@ -2014,7 +2014,7 @@ ${slide('dk-05', 26, 'Bảy nguyên nhân dựng chậm và dấu hiệu của t
 </div>
 
 <h3>Two causes outside the cache, measured: context size and emulation</h3>
-${slide('dk-05', 27, 'Ngữ cảnh 515 MB và giả lập amd64, đo thật')}
+${slide('dk-05', 27, 'A 515 MB context and amd64 emulation, measured')}
 <p>Causes 1 and 5 above are the ones people argue about, so both were measured on the course Mac. <strong>Context:</strong> the backend folder with a real <code>node_modules</code> (590 MB after <code>npm ci</code>) and <em>no</em> <code>.dockerignore</code>, built with a <code>COPY . .</code> Dockerfile on a fresh builder:</p>
 <div class="out">#8 transferring context: 515.15MB 7.7s done          <span class="tok-comment">← no .dockerignore</span>
 #7 transferring context: 212B 0.5s done              <span class="tok-comment">← node_modules and .git ignored</span></div>
@@ -2024,7 +2024,7 @@ docker build --platform linux/amd64 …   #5 DONE 3.8s</div>
 <p>9.5 times slower, on an M1 Max, for the platform your VPS runs. <code>docker version --format '{{.Server.Arch}}'</code> prints <code>arm64</code> on the Mac, so every amd64 image built there is emulated. Network-bound steps like <code>npm ci</code> suffer much less than compilers and bundlers — which is why "the build is slow only on my Mac" is so often a <code>next build</code> or a native module compiling under emulation.</p>
 
 <h3>docker build --check</h3>
-${slide('dk-05', 28, 'build --check bắt lỗi không cần dựng; stage độc lập chạy song song')}
+${slide('dk-05', 28, 'build --check finds mistakes without building; independent stages run in parallel')}
 <pre><code class="language-bash">docker build --check -t app:m . 2&gt;&amp;1 | head -20</code></pre>
 <div class="out">Check complete, 4 warnings have been found!
 
@@ -2384,7 +2384,7 @@ Total:		40.23GB
 <li>I take cold, warm and after-edit timings and sort the <code>DONE</code> lines before changing anything.</li>
 <li>I can tell a cache problem from a non-cache one: context size, emulation, a big final image, or a genuinely slow step.</li>
 </ul>
-${slide('dk-05', 30, 'Bảng tra nhanh Chương 5')}
+${slide('dk-05', 30, 'Quick reference: Chapter 5')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 5 · Kiểm tra</span>
@@ -2425,7 +2425,7 @@ ${slide('dk-05', 30, 'Bảng tra nhanh Chương 5')}
               'Only CMD, because metadata instructions are always re-evaluated on every build|||Chỉ CMD, vì chỉ thị siêu dữ liệu luôn được tính lại ở mọi lượt dựng',
             ],
             correctIndex: 0, points: 1,
-            explanation: 'EN: COPY and ADD hash file contents plus path and mode; the old builder looked at mtime, BuildKit does not. Measured on the course Mac: grep -c CACHED printed 5 after touch and 4 after appending one byte. The COPY-only option is what people expect from the legacy builder — it is wrong for BuildKit.|||VI: COPY và ADD băm nội dung file cộng đường dẫn và quyền; bộ dựng cũ nhìn mtime, BuildKit thì không. Đo trên máy Mac của khoá: grep -c CACHED in 5 sau touch và 4 sau khi thêm một byte. Phương án "chỉ COPY app.js" là điều người ta quen từ bộ dựng cũ — sai với BuildKit.',
+            explanation: 'EN: COPY and ADD hash file contents plus path and mode; the modification time is not part of the key. Measured on the course Mac: grep -c CACHED printed 5 after touch and 4 after appending one byte. The COPY-only option is what you would expect if the key used the modification time, as make does.|||VI: COPY và ADD băm nội dung file cộng đường dẫn và quyền; giờ sửa file không nằm trong khoá. Đo trên máy Mac của khoá: grep -c CACHED in 5 sau touch và 4 sau khi thêm một byte. Phương án "chỉ COPY app.js" chỉ đúng nếu khoá tính theo giờ sửa file, như lệnh make.',
           },
           {
             question: 'Your CI passes --build-arg BUILD_DATE=$(date) and the Dockerfile declares ARG BUILD_DATE right under FROM; only the last line, LABEL built=$BUILD_DATE, uses it. What happens on every CI build?|||CI của bạn truyền --build-arg BUILD_DATE=$(date) và Dockerfile khai ARG BUILD_DATE ngay dưới FROM; chỉ dòng cuối LABEL built=$BUILD_DATE dùng nó. Chuyện gì xảy ra ở mọi lượt dựng CI?',

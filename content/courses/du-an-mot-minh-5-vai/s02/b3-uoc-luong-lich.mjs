@@ -108,7 +108,7 @@ ${tomTat([
   t('Front-load technical risks into internal Gate G0 (Week 1–2 spike) so you never build 20 screens on an unverified assumption.', 'Kéo rủi ro kỹ thuật lên Cổng nội bộ G0 (spike Tuần 1–2) để không bao giờ xây 20 màn hình trên một giả định chưa kiểm chứng.'),
   t('Always reserve a 15–20% schedule buffer and enforce Feature Freeze before every gate to avoid crunch-time security and quality disasters.', 'Luôn chừa 15–20% bộ đệm và giữ kỷ luật Feature Freeze trước mỗi mốc nộp để tránh các đường tắt phá hỏng bảo mật và chất lượng.')
 ], en)}
-<p>${t('Cross-references: ', 'Đọc thêm: ')}${cs('agile-teamwork', 'agl-2-3-uoc-luong', 'Agile Teamwork 2.3 — Story point & Planning Poker')} · ${cs('agile-teamwork', 'agl-9-6-uoc-luong-man-day', '9.6 — Ước lượng man-day & PERT')} · ${ac('software-development-project', 'swp391-p-1-ban-do-ca-ky', 'SWP391 P.1 — Bản đồ cả kỳ')}. ${t('Next: ', 'Bài tiếp: ')}${dm('dm5-2-4-quan-ly-rui-ro-raid', t('2.4 — Risk Management (RAID) from Day 1', '2.4 — Quản lý rủi ro (RAID) từ ngày 1'))}.</p>
+<p>${t('Cross-references: ', 'Đọc thêm: ')}${cs('agile-teamwork', 'agl-2-3-uoc-luong', 'Agile Teamwork 2.3 — Story point & Planning Poker')} · ${cs('agile-teamwork', 'agl-9-6-uoc-luong-man-day', t('9.6 — Man-day estimates & PERT', '9.6 — Ước lượng man-day & PERT'))} · ${ac('software-development-project', 'swp391-p-1-ban-do-ca-ky', t('SWP391 P.1 — The semester map', 'SWP391 P.1 — Bản đồ cả kỳ'))}. ${t('Next: ', 'Bài tiếp: ')}${dm('dm5-2-4-quan-ly-rui-ro-raid', t('2.4 — Risk Management (RAID) from Day 1', '2.4 — Quản lý rủi ro (RAID) từ ngày 1'))}.</p>
 `);
 };
 

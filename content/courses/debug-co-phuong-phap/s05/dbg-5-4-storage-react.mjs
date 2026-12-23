@@ -4,7 +4,7 @@
  * Network.getAllCookies, ServiceWorker.*, CacheStorage.*, Storage.clearDataForOrigin). React: hook __REACT_DEVTOOLS_GLOBAL_HOOK__
  * cài trước khi React tải — đúng cơ chế extension React DevTools dùng (máy không có GUI nên không chụp được extension). Tập lệnh lab/ch5/tools/c54-*.mjs.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { SW_LOI, SW_SUA, HOOK_REACT } from './_ma-5.mjs';
 
 const ma = (s, lang = 'js') => `<pre><code class="language-${lang}">${s}</code></pre>`;
@@ -81,13 +81,13 @@ function LichPhong({ phong }) {
   }, [phong]);`, 'jsx');
 
 const NGUON = [
-  nguon('🍪', 'Chrome DevTools — View, edit and delete cookies', 'Application › Cookies; cột SameSite, HttpOnly, Secure, Partition Key; cookie bị chặn trong Network › Cookies.', 'https://developer.chrome.com/docs/devtools/application/cookies'),
-  nguon('🧭', 'web.dev — SameSite cookies explained', 'Site khác origin; Lax mặc định; None bắt buộc Secure.', 'https://web.dev/articles/samesite-cookies-explained'),
+  nguon('🍪', 'Chrome DevTools — View, edit and delete cookies', 'Application › Cookies; the SameSite, HttpOnly, Secure and Partition Key columns; blocked cookies in Network › Cookies.|||Application › Cookies; cột SameSite, HttpOnly, Secure, Partition Key; cookie bị chặn trong Network › Cookies.', 'https://developer.chrome.com/docs/devtools/application/cookies'),
+  nguon('🧭', 'web.dev — SameSite cookies explained', 'Site is not origin; Lax by default; None requires Secure.|||Site khác origin; Lax mặc định; None bắt buộc Secure.', 'https://web.dev/articles/samesite-cookies-explained'),
   nguon('⚙️', 'Chrome DevTools — Debug Progressive Web Apps (service workers, cache storage)', 'Update on reload, Bypass for network, Unregister, Clear storage.', 'https://developer.chrome.com/docs/devtools/progressive-web-apps'),
   nguon('⚛', 'React — React Developer Tools', 'Components (props, state, hooks), Profiler, highlight updates.', 'https://react.dev/learn/react-developer-tools'),
-  nguon('💳', 'ICO — British Airways fined £20m (10/2020)', 'Script skimmer chèn vào trang thanh toán năm 2018 lấy dữ liệu thẻ của hơn 400 000 khách.', 'https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2020/10/ico-fines-british-airways-20m-for-data-breach-affecting-more-than-400-000-customers/'),
-  lienKet({ khoa: 'authentication', bai: 'auth-3-2-thuoc-tinh-cookie', title: 'Khoá Xác thực 3.2 — thuộc tính cookie', sub: 'HttpOnly, Secure, SameSite, Domain, Path, Max-Age — thiết kế phiên đúng từ đầu.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-9-5-loi-nguoi-dung', title: 'Log từ A đến Z 9.5 — lỗi phía người dùng', sub: 'Thu lỗi trình duyệt của người dùng thật về server.', cta: 'Mở bài →' }),
+  nguon('💳', 'ICO — British Airways fined £20m (10/2020)', 'A skimmer script injected into the payment page in 2018 took the card data of more than 400,000 customers.|||Script skimmer chèn vào trang thanh toán năm 2018 lấy dữ liệu thẻ của hơn 400 000 khách.', 'https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2020/10/ico-fines-british-airways-20m-for-data-breach-affecting-more-than-400-000-customers/'),
+  lienKet({ khoa: 'authentication', bai: 'auth-3-2-thuoc-tinh-cookie', title: 'Authentication 3.2 — Cookie attributes|||Khoá Xác thực 3.2 — thuộc tính cookie', sub: 'HttpOnly, Secure, SameSite, Domain, Path, Max-Age: designing sessions right from the start.|||HttpOnly, Secure, SameSite, Domain, Path, Max-Age — thiết kế phiên đúng từ đầu.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-9-5-loi-nguoi-dung', title: 'Log from A to Z 9.5 — Collecting front-end errors from real users: error and unhandledrejection, resource errors, CSP reports|||Log từ A đến Z 9.5 — lỗi phía người dùng', sub: 'Collecting browser errors from real users on the server.|||Thu lỗi trình duyệt của người dùng thật về server.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -175,7 +175,7 @@ ${MA_STATE}
 <li>A service worker can serve old files and old API answers; version caches, never cache /api blindly, know how to unregister.</li>
 <li>React DevTools: compare props and state; Profiler before optimising.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 5 · Bài 5.4</span>
@@ -255,7 +255,7 @@ ${MA_STATE}
 <li>Service worker có thể trả tệp cũ và câu trả lời API cũ; đặt phiên bản cho bộ đệm, đừng cache /api bừa, biết cách gỡ đăng ký.</li>
 <li>React DevTools: so props với state; dùng Profiler trước khi tối ưu.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

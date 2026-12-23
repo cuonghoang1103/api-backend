@@ -40,14 +40,14 @@
         {
           "name": "answers.md",
           "language": "text",
-          "code": "# Deploying and BaaS: config in the environment, not in code\n\nAnswer in the answer panel (no code needed).\n\n1. The API works locally but answers 500 on Render right after deploy. What is the most likely cause?API chạy ở máy nhưng trả 500 trên Render ngay sau khi deploy. Nguyên nhân khả dĩ nhất?\n2. What does the 12-factor config rule say?Luật cấu hình 12-factor nói gì?\n3. When does a BaaS (Firebase, Supabase, Atlas App Services) make sense?Khi nào BaaS (Firebase, Supabase, Atlas App Services) hợp lý?\n4. The React app on https://myapp.vercel.app calls the API on Render. What must be configured? (choose all)App React ở https://myapp.vercel.app gọi API trên Render. Phải cấu hình gì? (chọn hết)\n"
+          "code": "# Deploying and BaaS: config in the environment, not in code\n\nAnswer in the answer panel (no code needed).\n\n1. The API works locally but answers 500 on Render right after deploy. What is the most likely cause?API chạy ở máy nhưng trả 500 trên Render ngay sau khi deploy. Nguyên nhân khả dĩ nhất?\n2. What does the 12-factor config rule say?Luật cấu hình 12-factor nói gì?\n3. When does a BaaS (Firebase, Supabase) make sense?Khi nào BaaS (Firebase, Supabase) hợp lý?\n4. The React app on https://myapp.vercel.app calls the API on Render. What must be configured? (choose all)App React ở https://myapp.vercel.app gọi API trên Render. Phải cấu hình gì? (chọn hết)\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "answers.md",
           "language": "text",
-          "code": "# Deploying and BaaS: config in the environment, not in code — answer key\n\n1. The API works locally but answers 500 on Render right after deploy. What is the most likely cause?API chạy ở máy nhưng trả 500 trên Render ngay sau khi deploy. Nguyên nhân khả dĩ nhất?\n   Answer: d) An environment variable (MONGODB_URI, JWT_SECRET) was never set in the host dashboard\n   \"Setting env vars in the host dashboard is a separate step from pushing code.\"VI: \"Đặt biến môi trường trên bảng điều khiển của host là một bước riêng, khác với việc push mã.\"\n\n2. What does the 12-factor config rule say?Luật cấu hình 12-factor nói gì?\n   Answer: c) The same code runs everywhere; only environment variables differ between local and production\n   Local Mongo vs Atlas, dev secret vs prod secret: the code reads process.env and never changes.VI: Mongo cục bộ vs Atlas, secret dev vs secret prod: mã đọc process.env và không bao giờ đổi.\n\n3. When does a BaaS (Firebase, Supabase, Atlas App Services) make sense?Khi nào BaaS (Firebase, Supabase, Atlas App Services) hợp lý?\n   Answer: a) A small app where speed matters more than control: ready-made auth, database and storage, no server to build\n   BaaS handles secure client–server communication for you; the trade-off is control (rules live in the vendor's console).VI: BaaS lo giao tiếp client–server an toàn cho bạn; cái giá là quyền kiểm soát (luật nằm trong console của nhà cung cấp).\n\n4. The React app on https://myapp.vercel.app calls the API on Render. What must be configured? (choose all)App React ở https://myapp.vercel.app gọi API trên Render. Phải cấu hình gì? (chọn hết)\n   Answer: b) The API URL in the React build (e.g. VITE_API_URL) + d) CORS on the API allowing https://myapp.vercel.app + e) MONGODB_URI and JWT_SECRET on Render\n   Anything in the React bundle is public. Secrets live only on the server.VI: Mọi thứ trong bundle React đều công khai. Bí mật chỉ nằm ở server.\n"
+          "code": "# Deploying and BaaS: config in the environment, not in code — answer key\n\n1. The API works locally but answers 500 on Render right after deploy. What is the most likely cause?API chạy ở máy nhưng trả 500 trên Render ngay sau khi deploy. Nguyên nhân khả dĩ nhất?\n   Answer: d) An environment variable (MONGODB_URI, JWT_SECRET) was never set in the host dashboard\n   \"Setting env vars in the host dashboard is a separate step from pushing code.\"VI: \"Đặt biến môi trường trên bảng điều khiển của host là một bước riêng, khác với việc push mã.\"\n\n2. What does the 12-factor config rule say?Luật cấu hình 12-factor nói gì?\n   Answer: c) The same code runs everywhere; only environment variables differ between local and production\n   Local Mongo vs Atlas, dev secret vs prod secret: the code reads process.env and never changes.VI: Mongo cục bộ vs Atlas, secret dev vs secret prod: mã đọc process.env và không bao giờ đổi.\n\n3. When does a BaaS (Firebase, Supabase) make sense?Khi nào BaaS (Firebase, Supabase) hợp lý?\n   Answer: a) A small app where speed matters more than control: ready-made auth, database and storage, no server to build\n   BaaS handles secure client–server communication for you; the trade-off is control (rules live in the vendor's console).VI: BaaS lo giao tiếp client–server an toàn cho bạn; cái giá là quyền kiểm soát (luật nằm trong console của nhà cung cấp).\n\n4. The React app on https://myapp.vercel.app calls the API on Render. What must be configured? (choose all)App React ở https://myapp.vercel.app gọi API trên Render. Phải cấu hình gì? (chọn hết)\n   Answer: b) The API URL in the React build (e.g. VITE_API_URL) + d) CORS on the API allowing https://myapp.vercel.app + e) MONGODB_URI and JWT_SECRET on Render\n   Anything in the React bundle is public. Secrets live only on the server.VI: Mọi thứ trong bundle React đều công khai. Bí mật chỉ nằm ở server.\n"
         }
       ],
       "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>d)</b> An environment variable (MONGODB_URI, JWT_SECRET) was never set in the host dashboard</p><p>\"Setting env vars in the host dashboard is a separate step from pushing code.\"</p><p><i>VI: \"Đặt biến môi trường trên bảng điều khiển của host là một bước riêng, khác với việc push mã.\"</i></p></li><li><p><b>c)</b> The same code runs everywhere; only environment variables differ between local and production</p><p>Local Mongo vs Atlas, dev secret vs prod secret: the code reads <code>process.env</code> and never changes.</p><p><i>VI: Mongo cục bộ vs Atlas, secret dev vs secret prod: mã đọc <code>process.env</code> và không bao giờ đổi.</i></p></li><li><p><b>a)</b> A small app where speed matters more than control: ready-made auth, database and storage, no server to build</p><p>BaaS handles secure client–server communication for you; the trade-off is control (rules live in the vendor's console).</p><p><i>VI: BaaS lo giao tiếp client–server an toàn cho bạn; cái giá là quyền kiểm soát (luật nằm trong console của nhà cung cấp).</i></p></li><li><p><b>b)</b> The API URL in the React build (e.g. <code>VITE_API_URL</code>) + <b>d)</b> CORS on the API allowing <code>https://myapp.vercel.app</code> + <b>e)</b> MONGODB_URI and JWT_SECRET on Render</p><p>Anything in the React bundle is public. Secrets live only on the server.</p><p><i>VI: Mọi thứ trong bundle React đều công khai. Bí mật chỉ nằm ở server.</i></p></li></ol>",
@@ -111,7 +111,7 @@
           },
           {
             "ma": "d3",
-            "de": "<p>When does a BaaS (Firebase, Supabase, Atlas App Services) make sense?</p><p style=\"opacity:.75;font-size:.92em\"><i>Khi nào BaaS (Firebase, Supabase, Atlas App Services) hợp lý?</i></p>",
+            "de": "<p>When does a BaaS (Firebase, Supabase) make sense?</p><p style=\"opacity:.75;font-size:.92em\"><i>Khi nào BaaS (Firebase, Supabase) hợp lý?</i></p>",
             "luaChon": [
               {
                 "ma": "a",
@@ -119,7 +119,7 @@
               },
               {
                 "ma": "b",
-                "noiDung": "Whenever you need custom business rules that must run on your own server"
+                "noiDung": "Only for apps without users"
               },
               {
                 "ma": "c",
@@ -127,7 +127,7 @@
               },
               {
                 "ma": "d",
-                "noiDung": "Only for apps without users"
+                "noiDung": "Whenever you need custom business rules that must run on your own server"
               }
             ],
             "dapAn": [

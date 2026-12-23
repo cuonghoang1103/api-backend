@@ -117,17 +117,17 @@ console.log('F');</code></pre></li>
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">single-threaded</span><span class="v">đơn luồng — chạy một việc mỗi lúc.</span></div>
-  <div class="kv"><span class="k">call stack</span><span class="v">ngăn xếp lời gọi — các hàm đang chạy.</span></div>
-  <div class="kv"><span class="k">synchronous / asynchronous</span><span class="v">đồng bộ / bất đồng bộ.</span></div>
-  <div class="kv"><span class="k">Web APIs</span><span class="v">các dịch vụ của trình duyệt chạy ở nền.</span></div>
-  <div class="kv"><span class="k">task (macrotask)</span><span class="v">việc trong hàng đợi chính — hẹn giờ, sự kiện.</span></div>
-  <div class="kv"><span class="k">microtask</span><span class="v">việc ưu tiên — callback của promise.</span></div>
-  <div class="kv"><span class="k">event loop</span><span class="v">vòng lặp sự kiện — lấy việc từ hàng đợi khi ngăn xếp trống.</span></div>
-  <div class="kv"><span class="k">main thread</span><span class="v">luồng chính — nơi JS, bố cục và vẽ chia nhau.</span></div>
-  <div class="kv"><span class="k">blocking</span><span class="v">chặn — chiếm luồng quá lâu.</span></div>
-  <div class="kv"><span class="k">yield</span><span class="v">nhường lượt cho vòng lặp.</span></div>
-  <div class="kv"><span class="k">Web Worker</span><span class="v">luồng riêng cho việc nặng.</span></div>
+  <div class="kv"><span class="k">single-threaded</span><span class="v">đơn luồng — does one thing at a time.</span></div>
+  <div class="kv"><span class="k">call stack</span><span class="v">ngăn xếp lời gọi — the functions running now.</span></div>
+  <div class="kv"><span class="k">synchronous / asynchronous</span><span class="v">đồng bộ / bất đồng bộ — waits for each step / continues and gets the result later.</span></div>
+  <div class="kv"><span class="k">Web APIs</span><span class="v">các dịch vụ của trình duyệt chạy ở nền — browser services that run in the background.</span></div>
+  <div class="kv"><span class="k">task (macrotask)</span><span class="v">việc trong hàng đợi chính — a job in the main queue: timers, events.</span></div>
+  <div class="kv"><span class="k">microtask</span><span class="v">việc ưu tiên — a priority job: promise callbacks.</span></div>
+  <div class="kv"><span class="k">event loop</span><span class="v">vòng lặp sự kiện — takes jobs from the queue when the stack is empty.</span></div>
+  <div class="kv"><span class="k">main thread</span><span class="v">luồng chính — shared by JS, layout and painting.</span></div>
+  <div class="kv"><span class="k">blocking</span><span class="v">chặn — holds the thread too long.</span></div>
+  <div class="kv"><span class="k">yield</span><span class="v">nhường lượt cho vòng lặp — gives the loop a turn.</span></div>
+  <div class="kv"><span class="k">Web Worker</span><span class="v">luồng riêng cho việc nặng — a separate thread for heavy work.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

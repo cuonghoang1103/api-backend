@@ -407,7 +407,7 @@ Alt: third invalid PIN &nbsp;&nbsp;expected CONFISCATE got CONFISCATE PASS<br>
 Alt: card stolen &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;expected STOLEN &nbsp;&nbsp;&nbsp;&nbsp;got STOLEN &nbsp;&nbsp;&nbsp;&nbsp;PASS<br>
 Alt: card expired &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;expected EXPIRED &nbsp;&nbsp;&nbsp;got EXPIRED &nbsp;&nbsp;&nbsp;PASS<br>
 5/5 passed</div>
-<div class="callout">🧭 <strong>Apply it to LabFlow</strong> (illustration): Report 5 of your capstone has Unit, Integration and System test documents — the same three rows as the table. The Spring equivalent of Gomaa's stub is a <code>@MockBean</code> (or a hand-written fake) behind the <code>EmailSender</code> or <code>AiModelClient</code> interface.</div>`,
+<div class="callout">🧭 <strong>Apply it to LabFlow</strong> (illustration): Report 5 of your capstone has Unit, Integration and System test documents — the same three rows as the table. The Spring equivalent of Gomaa's stub is a <code>@MockitoBean</code> (Spring Boot 3.4 and later; older projects write <code>@MockBean</code>, which Boot 4 removed; or a hand-written fake) behind the <code>EmailSender</code> or <code>AiModelClient</code> interface.</div>`,
         `<p class="y-chinh">🎯 <strong>Testability (khả năng kiểm thử)</strong> là mức phần mềm có thể được kiểm thử hiệu quả. Lập kế hoạch kiểm thử sớm, thiết kế ca kiểm thử song song với phát triển, tăng khả năng kiểm thử bằng đóng gói, interface rõ ràng, pattern và độ phụ thuộc thấp (low coupling), và viết ca kiểm thử hộp trắng (white-box) theo tiêu chí phủ (coverage) khi thiết kế chi tiết và viết mã.</p>
 <p>Gomaa gắn mỗi loại kiểm thử với một pha COMET:</p>
 <table>
@@ -474,7 +474,7 @@ Alt: third invalid PIN &nbsp;&nbsp;expected CONFISCATE got CONFISCATE PASS<br>
 Alt: card stolen &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;expected STOLEN &nbsp;&nbsp;&nbsp;&nbsp;got STOLEN &nbsp;&nbsp;&nbsp;&nbsp;PASS<br>
 Alt: card expired &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;expected EXPIRED &nbsp;&nbsp;&nbsp;got EXPIRED &nbsp;&nbsp;&nbsp;PASS<br>
 5/5 passed</div>
-<div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): Report 5 của đồ án có tài liệu Unit, Integration và System test — đúng ba dòng của bảng. Bản tương đương stub của Gomaa trong Spring là <code>@MockBean</code> (hoặc một lớp giả tự viết) đứng sau interface <code>EmailSender</code> hay <code>AiModelClient</code>.</div>`],
+<div class="callout">🧭 <strong>Áp vào LabFlow</strong> (ví dụ minh hoạ): Report 5 của đồ án có tài liệu Unit, Integration và System test — đúng ba dòng của bảng. Bản tương đương stub của Gomaa trong Spring là <code>@MockitoBean</code> (từ Spring Boot 3.4; dự án cũ viết <code>@MockBean</code>, thứ Boot 4 đã gỡ; hoặc một lớp giả tự viết) đứng sau interface <code>EmailSender</code> hay <code>AiModelClient</code>.</div>`],
       [7, 'Software quality attributes Testability 2/2',
         `<p class="y-chinh">🎯 The slide breaks testability into three sub-qualities: <strong>observability</strong>, <strong>controllability</strong> (with isolability and deployability) and <strong>smallness</strong> (with singularity, level of abstraction, efficiency and reuse).</p>
 <div class="anh-slide uml"><img src="https://media.cuongthai.com/images/academy/SWD392/uml/cb24ed7c6109aefe4eb0d8a21a48d62488b180b6.svg" alt="Testability decomposed (slide 7)" loading="lazy" /><p class="chu-thich">🧩 Testability decomposed (slide 7)</p></div>

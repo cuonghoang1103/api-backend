@@ -9,6 +9,7 @@
  * Mỗi lệnh: `projectFor` với tuyến REST tương đương rồi gọi THẲNG service (quyền trong swr.service / srsCtx).
  */
 
+import { maNgan } from '../../../utils/chuTuyenTinh.js';
 import { z } from 'zod';
 import { BadRequestError } from '../../../middleware/errorHandler.js';
 import { issueNumber, projectFor, requireWrite } from '../../../mcp/context.js';
@@ -202,7 +203,7 @@ const prioritySet = defineTool({
   }),
   run: async (ctx, a) => {
     requireWrite(ctx);
-    const m = /^\s*(FE|UC)\s*-?\s*(\d{1,5})\s*$/i.exec(a.target);
+    const m = /^\s*(FE|UC)\s*-?\s*(\d{1,5})\s*$/i.exec(maNgan(a.target));
     if (!m) throw new BadRequestError('target must be "FE-n" or "UC-nn"', 'VALIDATION_ERROR');
     const p = await projectFor(ctx, a.project, [['POST', '/swr/priority/rows']]);
     const r = await swr.upsertPriorityRow(ctx.userId, p.id, { target: { kind: m[1].toUpperCase() as 'FE' | 'UC', ref: Number(m[2]) }, benefit: a.benefit, penalty: a.penalty, cost: a.cost, risk: a.risk, note: a.note });

@@ -29,8 +29,8 @@ const taiLieu = doc('iei301-0-0-tai-lieu', '📚 Course materials & references||
 <ul>
 <li><a href="https://iccwbo.org/business-solutions/incoterms-rules/" target="_blank" rel="noopener">ICC — Incoterms rules (official overview)</a></li>
 <li><a href="https://www.trade.gov/" target="_blank" rel="noopener">Trade.gov — US export/import guides</a></li>
-<li><a href="https://www.customs.gov.vn/" target="_blank" rel="noopener">Tổng cục Hải quan Việt Nam (customs.gov.vn)</a></li>
-<li><a href="https://moit.gov.vn/" target="_blank" rel="noopener">Bộ Công Thương — Luật Quản lý ngoại thương 2017</a></li>
+<li><a href="https://www.customs.gov.vn/" target="_blank" rel="noopener">General Department of Vietnam Customs (customs.gov.vn)</a></li>
+<li><a href="https://moit.gov.vn/" target="_blank" rel="noopener">Ministry of Industry and Trade — Law on Foreign Trade Management 2017</a></li>
 </ul>
 <h3>🛠️ Tools</h3>
 <ul>
@@ -642,15 +642,15 @@ export default {
     requirements: 'Không yêu cầu kiến thức chuyên ngành trước. Nên có kiến thức nền về kinh doanh quốc tế hoặc kinh tế học cơ bản; nên đọc thêm giáo trình chính thức trên FLM.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình Weiss, Incoterms 2020, UCP 600, luật VN, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Xuất nhập khẩu là gì, chu trình XNK, lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan hoạt động XNK|||Chapter 1 — Overview of import-export', description: 'Khái niệm, các bên tham gia, phương thức thâm nhập, khung pháp lý VN.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Nghiên cứu thị trường & đối tác|||Chapter 2 — Market & partner research', description: 'Nghiên cứu thị trường, tìm đối tác, thẩm định đối tác.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Đàm phán & hợp đồng ngoại thương|||Chapter 3 — Negotiation & foreign trade contracts', description: 'Chiến lược đàm phán, điều khoản cốt lõi của hợp đồng.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Incoterms 2020 & điều kiện giao hàng|||Chapter 4 — Incoterms 2020', description: '11 điều kiện, nhóm E/F/C/D, chuyển rủi ro & chi phí.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Bộ chứng từ xuất nhập khẩu|||Chapter 5 — Export-import documents', description: 'Invoice, packing list, B/L, C/O và chứng từ bổ sung.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Thanh toán quốc tế|||Chapter 6 — International payment', description: 'T/T, nhờ thu (D/P·D/A), thư tín dụng L/C theo UCP 600.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Thủ tục hải quan & logistics|||Chapter 7 — Customs & logistics', description: 'Quy trình thông quan, mã HS, vai trò forwarder, phương thức vận tải.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Rủi ro, tranh chấp & thực tiễn XNK VN|||Chapter 8 — Risk, disputes & Vietnam practice', description: 'Loại rủi ro, công cụ giảm rủi ro, giải quyết tranh chấp, thực tiễn VN.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình Weiss, Incoterms 2020, UCP 600, luật VN, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Xuất nhập khẩu là gì, chu trình XNK, lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — Overview of import-export|||Chương 1 — Tổng quan hoạt động XNK', description: 'Khái niệm, các bên tham gia, phương thức thâm nhập, khung pháp lý VN.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Market & partner research|||Chương 2 — Nghiên cứu thị trường & đối tác', description: 'Nghiên cứu thị trường, tìm đối tác, thẩm định đối tác.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Negotiation & foreign trade contracts|||Chương 3 — Đàm phán & hợp đồng ngoại thương', description: 'Chiến lược đàm phán, điều khoản cốt lõi của hợp đồng.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Incoterms 2020|||Chương 4 — Incoterms 2020 & điều kiện giao hàng', description: '11 điều kiện, nhóm E/F/C/D, chuyển rủi ro & chi phí.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Export-import documents|||Chương 5 — Bộ chứng từ xuất nhập khẩu', description: 'Invoice, packing list, B/L, C/O và chứng từ bổ sung.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — International payment|||Chương 6 — Thanh toán quốc tế', description: 'T/T, nhờ thu (D/P·D/A), thư tín dụng L/C theo UCP 600.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Customs & logistics|||Chương 7 — Thủ tục hải quan & logistics', description: 'Quy trình thông quan, mã HS, vai trò forwarder, phương thức vận tải.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Risk, disputes & Vietnam practice|||Chương 8 — Rủi ro, tranh chấp & thực tiễn XNK VN', description: 'Loại rủi ro, công cụ giảm rủi ro, giải quyết tranh chấp, thực tiễn VN.', lessons: [c8, c8q] },
   ],
 };

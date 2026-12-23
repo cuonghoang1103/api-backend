@@ -6059,7 +6059,7 @@ const L_on_ch6 = {
 <p class="lead">The PE (practical exam, 85 minutes, 30 % of the grade) gives you a database and 8–10 questions "write a query that returns…", ordered from easy to hard. These eight exercises follow that order and cover every pattern of Chapter 6. Each one: the task → how to think → the solution read in execution order, run for real on SQL Server → the trap that costs marks. Where PostgreSQL (what you will use at work) writes it differently, a 🐘 box shows that version too.</p>
 <div class="callout"><strong>How to work on this page.</strong>
 <ol>
-<li>Open SSMS (or Azure Data Studio), create the FUHCompany database from lesson 5.B, and keep this page's solutions hidden.</li>
+<li>Open SSMS (or VS Code with the "SQL Server (mssql)" extension), create the FUHCompany database from lesson 5.B, and keep this page's solutions hidden.</li>
 <li>For each exercise: write the query, run it, and compare the <strong>number of rows</strong> and the rows themselves with the result here. Same rows, different order is fine unless the task asks for an order.</li>
 <li>Read the trap even when you were right — it is the mistake the marker is looking for.</li>
 </ol></div>
@@ -6077,7 +6077,7 @@ const L_on_ch6 = {
 <p class="lead">Bài PE (thi thực hành, 85 phút, 30 % điểm) cho bạn một CSDL và 8–10 câu "viết câu truy vấn trả về…", xếp từ dễ tới khó. Tám bài này đi đúng thứ tự đó và phủ mọi dạng của Chương 6. Mỗi bài: đề → hướng nghĩ → lời giải đọc theo thứ tự thực thi, chạy thật trên SQL Server → cái bẫy làm mất điểm. Chỗ nào PostgreSQL (thứ bạn dùng khi đi làm) viết khác, một ô 🐘 cho xem luôn bản đó.</p>
 <div class="callout"><strong>Cách làm với trang này.</strong>
 <ol>
-<li>Mở SSMS (hoặc Azure Data Studio), tạo CSDL FUHCompany theo bài 5.B, và che lời giải trên trang này lại.</li>
+<li>Mở SSMS (hoặc VS Code với tiện ích "SQL Server (mssql)"), tạo CSDL FUHCompany theo bài 5.B, và che lời giải trên trang này lại.</li>
 <li>Với mỗi bài: viết câu truy vấn, chạy, rồi so <strong>số dòng</strong> và chính các dòng với kết quả ở đây. Cùng các dòng mà khác thứ tự thì vẫn đúng, trừ khi đề yêu cầu thứ tự.</li>
 <li>Đọc cái bẫy kể cả khi bạn làm đúng — đó là lỗi mà người chấm đang tìm.</li>
 </ol></div>

@@ -11,13 +11,15 @@
  *  • nút Chép câu trả lời; sau câu trả lời cuối có gợi ý hỏi tiếp ("Giải thích chậm và dễ hơn"…).
  */
 import { useState, type MouseEvent } from 'react';
-import { Check, Copy, Languages, Loader2, RefreshCw } from 'lucide-react';
+import { Check, Copy, Languages, RefreshCw } from 'lucide-react';
 import ChatMarkdown from '@/components/chat/ChatMarkdown';
 import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 import type { LuotGiaSu, NguCanhHoi } from '@/store/giaSuBaiStore';
 import { giayTuURL, themLienKet } from '@/lib/mocThoiGian';
 import { nhanDoan } from '@/lib/mucLucVideo';
-import { useChuGiaSu } from './chuGiaSu';
+import { cauHienThi } from './cauHienThi';
+import { useChuGiaSu, useNgonNguGiaSu } from './chuGiaSu';
+import DangSoanCau from './DangSoanCau';
 import './giaSu.css';
 
 /** Chip ngữ cảnh gọn: "🎬 Tên chương · 3:20 – 5:10" / "📑 SWT0 · slide 2 — ISTQB". */
@@ -62,7 +64,7 @@ function NutChep({ chu }: { chu: string }) {
 }
 
 export default function TinNhanGiaSu({
-  turns, asking, coVideo, onTua, onHoiTiep, onTiengAnh, onHoiLaiMoi, coTiengAnh = true,
+  turns, asking, coVideo, onTua, onHoiTiep, onTiengAnh, onHoiLaiMoi, onHuy, coTiengAnh = true,
 }: {
   turns: LuotGiaSu[];
   asking: boolean;
@@ -73,10 +75,13 @@ export default function TinNhanGiaSu({
   onHoiTiep?: (cau: string) => void;
   onTiengAnh: (i: number) => void;
   onHoiLaiMoi: (i: number) => void;
+  /** Huỷ câu đang xếp hàng. */
+  onHuy?: () => void;
   coTiengAnh?: boolean;
 }) {
   const iCuoi = turns.length - 1;
   const c = useChuGiaSu();
+  const ngon = useNgonNguGiaSu();
 
   /* Bấm mốc ⇒ tua. Chặn ở vùng bao (một trình nghe cho cả danh sách) vì `ChatMarkdown` tự vẽ thẻ <a>. */
   const bam = (e: MouseEvent<HTMLDivElement>) => {
@@ -102,7 +107,7 @@ export default function TinNhanGiaSu({
                   ))}
                 </div>
               )}
-              {t.nguCanh ? boDuoiNguCanh(t.content) : t.content}
+              {cauHienThi(t.nguCanh ? boDuoiNguCanh(t.content) : t.content, ngon)}
             </div>
           </div>
         ) : (
@@ -118,7 +123,7 @@ export default function TinNhanGiaSu({
             <div className="gsb-tra-loi">
               <div className="gsb-the">
                 {t.streaming && !t.content ? (
-                  <span className="gsb-cho"><Loader2 size={14} className="animate-spin" /> {c.dangSoan}</span>
+                  <span className="gsb-cho"><DangSoanCau cho={t.cho} onHuy={onHuy} mauNhan="var(--gsb-nhan)" /></span>
                 ) : (
                   <div className="gsb-md">
                     {/* `renderMath` chỉ bật khi đã gõ xong — KaTeX/mermaid dựng lại ở mỗi mẩu delta thì nhấp nháy. */}

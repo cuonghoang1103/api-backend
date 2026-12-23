@@ -3,7 +3,7 @@
  * Output THẬT: Node 22.22 + CDP (breakpoint/logpoint vào tiến trình đang phục vụ), Spring Boot 4.1.1 + JDI (Suspend All/Thread),
  * PostgreSQL 16 (vai trò chỉ đọc, sửa tay có quy trình, log_statement=mod), Docker Compose + node --report-on-signal — scratchpad/dbg/lab/ch10.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { APP101, TREO_NODE, TREO_JAVA, SEED, DOC_SQL, SUA_SQL, BC_APP, BC_SH } from './_ma-10.mjs';
 import { BP, LOGPOINT, APPLOG, JAVA101, DOC, SUA, AUDIT, BANG_CHUNG } from './_ra-10.mjs';
 
@@ -50,16 +50,16 @@ const QUY_TRINH_VI = `<ol>
 </ol>`;
 
 const NGUON = [
-  nguon('📘', 'JetBrains — Breakpoints: Suspend policy', 'All (mặc định) treo mọi luồng; Thread chỉ treo luồng chạm breakpoint.', 'https://www.jetbrains.com/help/idea/using-breakpoints.html'),
-  nguon('📘', 'Node.js — Diagnostic report', '--report-on-signal: ghi báo cáo JSON khi nhận tín hiệu, tiến trình chạy tiếp.', 'https://nodejs.org/api/report.html'),
-  nguon('📘', 'PostgreSQL 16 — Predefined roles', 'pg_read_all_data: đọc mọi bảng, không ghi.', 'https://www.postgresql.org/docs/16/predefined-roles.html'),
-  nguon('📘', 'PostgreSQL 16 — log_statement, log_line_prefix', 'mod: ghi mọi câu thay đổi dữ liệu; %u người dùng, %a application_name.', 'https://www.postgresql.org/docs/16/runtime-config-logging.html'),
-  nguon('🧯', 'Atlassian — Post-incident review, April 2022 outage', '775 khách hàng mất truy cập tới 14 ngày: script xoá nhận ID của cả site thay vì ID ứng dụng.', 'https://www.atlassian.com/engineering/post-incident-review-april-2022-outage'),
-  nguon('🧯', 'AWS — Amazon S3 Service Disruption (us-east-1), 28/02/2017', 'Một đầu vào của lệnh theo playbook bị gõ sai ⇒ gỡ nhiều server hơn dự định.', 'https://aws.amazon.com/message/41926/'),
-  nguon('🧯', 'GitLab — Postmortem of database outage of January 31 (2017)', 'Lệnh xoá thư mục chạy nhầm máy chủ DB chính trong lúc gỡ sự cố đêm khuya.', 'https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/'),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-3-4-attach', title: 'Bài 3.4 — Attach vào tiến trình đang chạy', sub: 'Vì sao inspector mở ra ngoài là RCE — đã chạy thật ở chương 3.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'incident-response', bai: 'ir-6-5-khoi-phuc', title: 'Incident Response 6.5 — Khôi phục theo từng bước', sub: 'Khôi phục và canh tái phát — khoá này không dạy lại.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'incident-response', bai: 'ir-4-3-thay-doi', title: 'Incident Response 4.3 — Cái gì vừa thay đổi?', sub: 'Nối sự cố với deploy và cấu hình.', cta: 'Mở bài →' }),
+  nguon('📘', 'JetBrains — Breakpoints: Suspend policy', 'All (the default) suspends every thread; Thread suspends only the one that hit the breakpoint.|||All (mặc định) treo mọi luồng; Thread chỉ treo luồng chạm breakpoint.', 'https://www.jetbrains.com/help/idea/using-breakpoints.html'),
+  nguon('📘', 'Node.js — Diagnostic report', '--report-on-signal: writes a JSON report on a signal, and the process keeps running.|||--report-on-signal: ghi báo cáo JSON khi nhận tín hiệu, tiến trình chạy tiếp.', 'https://nodejs.org/api/report.html'),
+  nguon('📘', 'PostgreSQL 16 — Predefined roles', 'pg_read_all_data: reads every table, writes nothing.|||pg_read_all_data: đọc mọi bảng, không ghi.', 'https://www.postgresql.org/docs/16/predefined-roles.html'),
+  nguon('📘', 'PostgreSQL 16 — log_statement, log_line_prefix', 'mod: logs every statement that changes data; %u is the user, %a is application_name.|||mod: ghi mọi câu thay đổi dữ liệu; %u người dùng, %a application_name.', 'https://www.postgresql.org/docs/16/runtime-config-logging.html'),
+  nguon('🧯', 'Atlassian — Post-incident review, April 2022 outage', '775 customers lost access for up to 14 days: a deletion script received whole-site IDs instead of app IDs.|||775 khách hàng mất truy cập tới 14 ngày: script xoá nhận ID của cả site thay vì ID ứng dụng.', 'https://www.atlassian.com/engineering/post-incident-review-april-2022-outage'),
+  nguon('🧯', 'AWS — Amazon S3 Service Disruption (us-east-1), 28/02/2017', 'One input of a playbook command was mistyped ⇒ more servers were removed than intended.|||Một đầu vào của lệnh theo playbook bị gõ sai ⇒ gỡ nhiều server hơn dự định.', 'https://aws.amazon.com/message/41926/'),
+  nguon('🧯', 'GitLab — Postmortem of database outage of January 31 (2017)', 'A delete-directory command run on the primary DB server by mistake during a late-night incident.|||Lệnh xoá thư mục chạy nhầm máy chủ DB chính trong lúc gỡ sự cố đêm khuya.', 'https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/'),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-3-4-attach', title: 'Lesson 3.4 — Attaching to a running process: --inspect, --inspect-brk and Docker|||Bài 3.4 — Attach vào tiến trình đang chạy', sub: 'Why an exposed inspector is RCE: already run for real in chapter 3.|||Vì sao inspector mở ra ngoài là RCE — đã chạy thật ở chương 3.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'incident-response', bai: 'ir-6-5-khoi-phuc', title: 'Incident Response 6.5 — Recovery: coming back in stages and watching for relapse|||Incident Response 6.5 — Khôi phục theo từng bước', sub: 'Recovery and watching for recurrence: not repeated in this course.|||Khôi phục và canh tái phát — khoá này không dạy lại.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'incident-response', bai: 'ir-4-3-thay-doi', title: 'Incident Response 4.3 — What changed? Correlating incidents with deploys and config|||Incident Response 4.3 — Cái gì vừa thay đổi?', sub: 'Linking an incident to deploys and configuration.|||Nối sự cố với deploy và cấu hình.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -156,7 +156,7 @@ ${BANG_EN}
 <li>Restore first — after one minute of evidence, because recreating an instance erases its logs and state.</li>
 <li>Access is personal and logged; production personal data does not travel to laptops.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -246,7 +246,7 @@ ${BANG_VI}
 <li>Khôi phục trước — sau một phút lấy bằng chứng, vì tạo lại instance là xoá log và trạng thái của nó.</li>
 <li>Quyền truy cập là của riêng và được ghi lại; dữ liệu cá nhân production không đi về laptop.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

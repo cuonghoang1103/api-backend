@@ -12,6 +12,8 @@
  *   - blockedAddress : IP nội bộ/loopback/link-local/CGNAT/metadata ⇒ chặn (chống SSRF), kể cả IPv4 ánh xạ IPv6 dạng hex
  */
 
+import { theMeta } from '../../utils/svgSach.js';
+import { chuTieuDe, laEmail } from '../../utils/chuTuyenTinh.js';
 import { isIP } from 'node:net';
 import { laIpNoiBo } from '../../utils/diaChiMang.js';
 import { foldVi } from './fold.js';
@@ -48,7 +50,8 @@ export function normalizeUrl(raw: string): string | null {
   if (s.startsWith('<') && s.endsWith('>')) s = s.slice(1, -1).trim();
   if (/^mailto:/i.test(s)) {
     const addr = s.slice(7).split('?')[0];
-    if (!/^[^\s@/]+@[^\s@/]+\.[^\s@/]+$/.test(decodeURIComponent(addr))) return null;
+    const thu = addr.length > 800 ? '' : decodeURIComponent(addr);
+    if (!laEmail(thu) || thu.includes('/')) return null;
     return s.length <= RESOURCE_URL_MAX ? `mailto:${s.slice(7)}` : null;
   }
   if (!/^[a-z][a-z0-9+.-]*:/i.test(s)) {
@@ -290,13 +293,13 @@ export function splitCsvLine(line: string, sep = ','): string[] {
 export function looksLikeCsv(text: string): boolean {
   const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
   if (!lines.length) return false;
-  const first = lines[0].toLowerCase();
+  const first = lines[0].slice(0, 3000).toLowerCase();
   if (/^[#*\-+]|^\d+[.)]\s/.test(lines[0])) return false;
-  if (/(^|[,;\t])\s*"?url"?\s*([,;\t]|$)/.test(first)) return true;
+  if (first.split(/[,;\t]/).some((x) => /^"?url"?$/.test(x.trim()))) return true;
   return lines.every((l) => /[,\t;]/.test(l) && /https?:\/\/|mailto:/i.test(l) && !/^\s*[-*+]\s/.test(l) && !/\]\(/.test(l));
 }
 
-const MD_LINK = /\[([^\]]{0,300})\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/;
+const MD_LINK = /\[([^[\]]{0,300})\]\(\s*<?((?:[^()\s>]|\([^()\s>]*\))+)>?(?:\s+"[^"]*")?\s*\)/;
 const BARE_URL = /(https?:\/\/[^\s<>()]+[^\s<>().,;:!?'"]|mailto:[^\s<>()]+)/i;
 
 /** Tách "#tag" khỏi một đoạn chữ. */
@@ -312,11 +315,11 @@ function parseMarkdown(text: string): { rows: ImportRow[]; errors: ImportError[]
   let group: string | null = null;
   const lines = text.split(/\r?\n/);
   lines.forEach((raw, idx) => {
-    const line = raw.trim();
+    const line = raw.trim().slice(0, 3000);
     const n = idx + 1;
     if (!line) return;
-    const h = /^#{1,6}\s+(.+?)\s*#*$/.exec(line);
-    if (h) { group = h[1].replace(/\*\*|__/g, '').trim().slice(0, 80) || null; return; }
+    const h = chuTieuDe(line);
+    if (h) { group = h.replace(/\*\*|__/g, '').trim().slice(0, 80) || null; return; }
     // Dòng "**Nhóm**" hoặc "Nhóm:" đứng riêng (không có link) cũng là tiêu đề nhóm.
     const item = line.replace(/^(?:[-*+]|\d+[.)])\s+(?:\[[ xX]\]\s+)?/, '');
     const md = MD_LINK.exec(item);
@@ -403,11 +406,8 @@ function decodeEntities(s: string): string {
 }
 
 export function metaContent(html: string, key: string): string | null {
-  const re = new RegExp(`<meta\\b[^>]*(?:property|name)\\s*=\\s*["']${key}["'][^>]*>`, 'i');
-  const tag = re.exec(html)?.[0];
-  if (!tag) return null;
-  const c = /content\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(tag);
-  return c ? (c[1] ?? c[2] ?? null) : null;
+  const k = key.toLowerCase();
+  return theMeta(html).find((t) => t.get('property')?.toLowerCase() === k || t.get('name')?.toLowerCase() === k)?.get('content') ?? null;
 }
 
 /** <title> / og:title / og:description từ phần đầu một trang HTML. */
@@ -418,7 +418,7 @@ export function extractPageInfo(html: string): { title: string | null; descripti
     return t || null;
   };
   const og = clean(metaContent(html, 'og:title')) ?? clean(metaContent(html, 'twitter:title'));
-  const tt = clean(/<title\b[^>]*>([\s\S]{0,1000}?)<\/title>/i.exec(html)?.[1] ?? null);
+  const tt = clean(/<title\b[^<>]*>([\s\S]{0,1000}?)<\/title>/i.exec(html)?.[1] ?? null);
   const description = clean(metaContent(html, 'og:description')) ?? clean(metaContent(html, 'description'));
   return {
     title: (og ?? tt)?.slice(0, RESOURCE_TITLE_MAX) ?? null,

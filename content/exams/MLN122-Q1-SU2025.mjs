@@ -7,7 +7,7 @@ export default {
     {
       "kind": "FE",
       "code": "Q1-SU2025",
-      "title": "MLN122 — Quiz Chương 1, Đề Hè 2025|||MLN122 — Quiz Chapter 1, Summer 2025",
+      "title": "MLN122 — Quiz Chapter 1, Summer 2025|||MLN122 — Quiz Chương 1, Đề Hè 2025",
       "description": "Quiz ôn tập chương 1 (20 câu).|||Quiz ôn tập chương 1 (20 câu).",
       "durationMinutes": 20,
       "totalPoints": 10,

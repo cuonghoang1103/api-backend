@@ -131,7 +131,7 @@ export function chuanHoaKhoi(raw: unknown): KhoiVietLai | null {
     }
     case 'danhSach': {
       const muc = (Array.isArray(k.muc) ? k.muc : [])
-        .map((m) => boDauMuc(chuoi(m, 1000).replace(/\s+$/, '')))
+        .map((m) => boDauMuc(chuoi(m, 1000).replace(/(?<!\s)\s+$/, '')))
         .filter((m) => m.trim())
         .slice(0, MAX_MUC);
       return muc.length ? { loai: 'danhSach', kieu: k.kieu === 'so' ? 'so' : 'gach', muc } : null;
@@ -156,7 +156,7 @@ export function chuanHoaKhoi(raw: unknown): KhoiVietLai | null {
     }
     case 'code': {
       // Code: giữ khoảng trắng đầu dòng, chỉ bỏ dòng trống đầu/cuối.
-      const chu = chuoi(k.chu).replace(/^\s*\n/, '').replace(/\s+$/, '');
+      const chu = chuoi(k.chu).replace(/^\s*\n/, '').replace(/(?<!\s)\s+$/, '');
       if (!chu.trim()) return null;
       return { loai: 'code', ngonNgu: gon(k.ngonNgu, 20).toLowerCase(), chu };
     }

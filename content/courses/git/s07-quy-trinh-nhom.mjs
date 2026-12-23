@@ -105,10 +105,10 @@ export default {
 <p>Mọi mã băm và mọi dòng output terminal trên slide đều lấy từ một lần chạy thật Git 2.51 trong kho thử. Hai slide cuối là bảng tra nhanh và một buổi thực hành 40 phút cho cả chương.</p>
 </div>
 ${gallery('git-07', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'GitHub flow'], [4, 'Trunk-based và cờ tính năng'], [5, 'git-flow'],
-  [6, 'Chọn chiến lược'], [7, 'Đặt tên nhánh'], [8, 'Tag nhẹ vs annotated'], [9, 'Semver'], [10, 'Sắp tag và bẫy bản -rc'],
-  [11, 'git describe'], [12, 'Tag không tự đi theo push'], [13, 'Changelog từ lịch sử'], [14, 'Cắt một bản phát hành'],
-  [15, 'Hotfix từ tag đang chạy'], [16, 'cherry-pick -x về main'], [17, 'Bảng tra nhanh'], [18, 'Thực hành chương 7'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['GitHub flow: main is the only long-lived branch', 'GitHub flow']], [4, ['Trunk-based: branches live for hours, unfinished work hides behind a flag', 'Trunk-based và cờ tính năng']], [5, ['git-flow: main, develop, release/*, hotfix/*', 'git-flow']],
+  [6, ['Choose a strategy by the way you release', 'Chọn chiến lược']], [7, ['Naming branches', 'Đặt tên nhánh']], [8, ['A lightweight tag is a file, an annotated tag is an object', 'Tag nhẹ vs annotated']], [9, ['Semver: MAJOR.MINOR.PATCH', 'Semver']], [10, ['Sorting tags by number, and the -rc trap', 'Sắp tag và bẫy bản -rc']],
+  [11, ['Anatomy of a git describe string', 'git describe']], [12, ['Tags do not travel with a push', 'Tag không tự đi theo push']], [13, ['The changelog: raw data from git log, rewritten for readers', 'Changelog từ lịch sử']], [14, ['Cutting a release in 5 steps', 'Cắt một bản phát hành']],
+  [15, ['A hotfix branches from the running tag, not from main', 'Hotfix từ tag đang chạy']], [16, ['cherry-pick -x: the same change, a new hash, a trace left behind', 'cherry-pick -x về main']], [17, ['Quick reference', 'Bảng tra nhanh']], [18, ['Chapter 7 practice', 'Thực hành chương 7']],
 ])}
 `,
     },
@@ -127,7 +127,7 @@ ${gallery('git-07', [
 <p class="lead">Branching strategy arguments last for years because people compare the diagrams instead of the constraint each one was built for. All three below are correct — for different release models. Identify your release model first and the choice makes itself.</p>
 
 <h3>GitHub flow — one long-lived branch</h3>
-${slide('git-07', 3, 'GitHub flow: một nhánh sống lâu là main')}
+${slide('git-07', 3, 'GitHub flow: main is the only long-lived branch')}
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">1</div><div class="lz-t">Branch from main</div><div class="lz-d">One branch per change, named for the change.</div></div>
   <div class="lz-step"><div class="lz-k">2</div><div class="lz-t">Open a pull request</div><div class="lz-d">Review, CI, discussion.</div></div>
@@ -141,7 +141,7 @@ ${slide('git-07', 3, 'GitHub flow: một nhánh sống lâu là main')}
 </div>
 
 <h3>Trunk-based development — GitHub flow, taken further</h3>
-${slide('git-07', 4, 'Trunk-based: nhánh sống vài giờ, việc dở nằm sau cờ')}
+${slide('git-07', 4, 'Trunk-based: branches live for hours, unfinished work hides behind a flag')}
 <p>Same shape, stricter discipline: branches live <strong>hours, not days</strong>, and everyone integrates into <code>main</code> at least daily. Work too big for a day ships <em>behind a feature flag</em> rather than on a long branch.</p>
 <pre><code class="language-bash"><span class="tok-comment">// The unfinished feature is on main, merged, and switched off.</span>
 <span class="tok-keyword">if</span> (flags.newCheckout) {
@@ -170,7 +170,7 @@ ${slide('git-07', 5, 'git-flow: main, develop, release/*, hotfix/*')}
 <div class="callout warn">git-flow is the most <em>mis</em>applied model in this lesson. Its author has since noted that it was designed for versioned, shipped software and that continuously-delivered web applications usually want something simpler. If you deploy from <code>main</code> several times a week, <code>develop</code> is a second branch to keep in sync for no benefit.</div>
 
 <h3>Choosing, in three questions</h3>
-${slide('git-07', 6, 'Chọn chiến lược theo cách bạn phát hành')}
+${slide('git-07', 6, 'Choose a strategy by the way you release')}
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">1</div><div class="lz-t">Is more than one version live?</div><div class="lz-d">Yes → you need release branches (git-flow or a variant). No → continue.</div></div>
   <div class="lz-step"><div class="lz-k">2</div><div class="lz-t">Can you deploy any day?</div><div class="lz-d">Yes → GitHub flow. Blocked by store review or a release window → keep a release branch.</div></div>
@@ -350,7 +350,7 @@ git log --oneline --graph      <span class="tok-comment"># hai "cái bướu" r�
 <p class="lead">A branch is a pointer that moves. A <strong>tag</strong> is a pointer that does not. It marks one commit forever, which is exactly what a release needs: six months from now, <code>v1.5.0</code> must still mean the same forty characters.</p>
 
 <h3>Two kinds of tag, and why it matters</h3>
-${slide('git-07', 8, 'Tag nhẹ là một file, tag annotated là một đối tượng')}
+${slide('git-07', 8, 'A lightweight tag is a file, an annotated tag is an object')}
 <pre><code class="language-bash">git tag v1.5.0                                  <span class="tok-comment"># LIGHTWEIGHT — just a name</span>
 git tag -a v1.5.0 -m <span class="tok-string">"Release 1.5.0"</span>          <span class="tok-comment"># ANNOTATED — a real object</span></code></pre>
 <div class="lz-stack">
@@ -379,7 +379,7 @@ ${slide('git-07', 9, 'Semver: MAJOR.MINOR.PATCH')}
 <div class="callout warn"><strong>0.x means "no promises".</strong> Under semver, anything below 1.0.0 may break at any time, which is why so many libraries sit at 0.x for years. Publishing 1.0.0 is a commitment: from then on, breaking anything costs a major bump.</div>
 
 <h3>Everyday tag commands</h3>
-${slide('git-07', 10, 'Sắp tag theo số và bẫy bản -rc')}
+${slide('git-07', 10, 'Sorting tags by number, and the -rc trap')}
 <pre><code class="language-bash">git tag                              <span class="tok-comment"># list, alphabetically</span>
 git tag -l <span class="tok-string">"v1.5.*"</span>                   <span class="tok-comment"># filter</span>
 git tag -n9                          <span class="tok-comment"># list with up to 9 lines of message</span>
@@ -413,7 +413,7 @@ git push origin --tags            <span class="tok-comment"># every local tag, i
 <p>Worth repeating from 5.3 because it is the most common release-day confusion: you tagged, you pushed, and the release workflow did not fire — because the tag never left your machine.</p>
 
 <h3>git describe — a human name for any commit</h3>
-${slide('git-07', 11, 'Giải phẫu một chuỗi git describe')}
+${slide('git-07', 11, 'Anatomy of a git describe string')}
 <pre><code class="language-bash">git describe --tags</code></pre>
 <div class="out">v1.5.0-14-ga7c2f91</div>
 <div class="kv-grid">
@@ -627,7 +627,7 @@ git describe --tags         <span class="tok-comment"># nhap</span></code></pre>
 <p class="lead">A release is two artefacts: the tagged code, and a description of what changed. The second one is what users and your future self actually read — and if commit messages were written properly (1.4), it can be generated rather than written.</p>
 
 <h3>The changelog, straight from history</h3>
-${slide('git-07', 13, 'Changelog: dữ liệu thô từ git log, viết lại cho người đọc')}
+${slide('git-07', 13, 'The changelog: raw data from git log, rewritten for readers')}
 <pre><code class="language-bash">git log --oneline v1.4.0..v1.5.0</code></pre>
 <div class="out">a7c2f91 fix(auth): reject expired refresh tokens on /auth/refresh
 3f8a1c9 feat(auth): add refresh token rotation
@@ -677,7 +677,7 @@ gh release view v1.5.0</code></pre>
       labels: [chore, dependencies]</code></pre>
 
 <h3>Cutting a release</h3>
-${slide('git-07', 14, 'Cắt một bản phát hành trong 5 bước')}
+${slide('git-07', 14, 'Cutting a release in 5 steps')}
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">1</div><div class="lz-t">Decide the version</div><div class="lz-d">Read the commits since the last tag: any <code>feat</code> → minor; only <code>fix</code> → patch; any breaking change → major.</div></div>
   <div class="lz-step"><div class="lz-k">2</div><div class="lz-t">Update version and changelog</div><div class="lz-d"><code>npm version minor</code> plus the CHANGELOG section, in one commit.</div></div>
@@ -687,7 +687,7 @@ ${slide('git-07', 14, 'Cắt một bản phát hành trong 5 bước')}
 </div>
 
 <h3>Hotfix — production is broken right now</h3>
-${slide('git-07', 15, 'Hotfix rẽ từ tag đang chạy, không từ main')}
+${slide('git-07', 15, 'A hotfix branches from the running tag, not from main')}
 <pre><code class="language-bash"><span class="tok-comment"># 1. Branch from the RELEASED code, not from main. main may contain</span>
 <span class="tok-comment">#    unreleased work you do not want to ship in an emergency.</span>
 git switch -c hotfix/payment-timeout v1.5.0
@@ -704,7 +704,7 @@ git switch main &amp;&amp; git merge hotfix/payment-timeout &amp;&amp; git push<
 <div class="callout danger">Step 4 is not optional. Skip it and the fix exists only on the hotfix branch and the tag — the next release, cut from <code>main</code>, silently ships without it and the outage repeats. Put "merged back to main" on the incident checklist; it is the single most common post-incident regression.</div>
 
 <h3>cherry-pick — one commit onto another branch</h3>
-${slide('git-07', 16, 'cherry-pick -x: cùng thay đổi, mã băm mới, có dấu vết')}
+${slide('git-07', 16, 'cherry-pick -x: the same change, a new hash, a trace left behind')}
 <pre><code class="language-bash">git switch release/1.4
 git cherry-pick a7c2f91          <span class="tok-comment"># apply just that commit here</span>
 git cherry-pick a7c2f91 3f8a1c9  <span class="tok-comment"># several, in order</span>
@@ -921,7 +921,7 @@ ${DEMO_MOC_8}
 <li>I can branch a hotfix from the live tag and bring the fix back to <code>main</code> with <code>cherry-pick -x</code>.</li>
 </ul>
 <p><strong>Questions 11–20</strong> are in English, in the style of an FPT final exam (FE): short, precise, one best answer.</p>
-${slide('git-07', 17, 'Bảng tra nhanh Chương 7')}
+${slide('git-07', 17, 'Quick reference: Chapter 7')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 7 · Kiểm tra</span>

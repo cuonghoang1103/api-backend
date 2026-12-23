@@ -83,9 +83,9 @@ const c1 = doc('ite304-1-1-ethics', '1.1 — Digital technology ethics|||1.1 —
   ]]);
 
 const c1q = quiz('ite304-quiz-1', 'Quiz 1 — Ethics|||Quiz 1 — Đạo đức', [
-  { id: 'q1', question: 'Theo bộ quy tắc ACM/IEEE, lợi ích nào đặt LÊN TRÊN hết?|||In the ACM/IEEE code, whose interest comes FIRST?', options: ['Chủ lao động|||The employer', 'Công chúng|||The public', 'Cổ đông|||Shareholders', 'Bản thân kỹ sư|||The engineer'], correctIndex: 1, explanation: 'Nguyên tắc "Public": hành động vì lợi ích công cộng lên trên hết.' },
-  { id: 'q2', question: 'Thiết kế "đánh lừa người dùng" (dark pattern) hợp pháp nhưng...|||A dark pattern is legal but...', options: ['cũng hợp đạo đức|||also ethical', 'phi đạo đức|||unethical', 'là tội hình sự|||a criminal offence', 'bắt buộc phải làm|||mandatory'], correctIndex: 1, explanation: 'Có thứ hợp pháp mà vẫn phi đạo đức — bộ quy tắc xét đúng khoảng đó.' },
-  { id: 'q3', question: 'Vụ Volkswagen 2015 vi phạm chủ yếu nghĩa vụ với ai?|||The 2015 Volkswagen case chiefly violated a duty to whom?', options: ['Đồng nghiệp|||Colleagues', 'Công chúng|||The public', 'Nhà cung cấp|||Suppliers', 'Bản thân|||Self'], correctIndex: 1, explanation: 'Phần mềm gian lận khí thải gây hại cho công chúng và môi trường.' },
+  { id: 'q1', question: 'In the ACM/IEEE code, whose interest comes FIRST?|||Theo bộ quy tắc ACM/IEEE, lợi ích nào đặt LÊN TRÊN hết?', options: ['The employer|||Chủ lao động', 'The public|||Công chúng', 'Shareholders|||Cổ đông', 'The engineer|||Bản thân kỹ sư'], correctIndex: 1, explanation: 'Nguyên tắc "Public": hành động vì lợi ích công cộng lên trên hết.' },
+  { id: 'q2', question: 'A dark pattern is legal but...|||Thiết kế "đánh lừa người dùng" (dark pattern) hợp pháp nhưng...', options: ['also ethical|||cũng hợp đạo đức', 'unethical|||phi đạo đức', 'a criminal offence|||là tội hình sự', 'mandatory|||bắt buộc phải làm'], correctIndex: 1, explanation: 'Có thứ hợp pháp mà vẫn phi đạo đức — bộ quy tắc xét đúng khoảng đó.' },
+  { id: 'q3', question: 'The 2015 Volkswagen case chiefly violated a duty to whom?|||Vụ Volkswagen 2015 vi phạm chủ yếu nghĩa vụ với ai?', options: ['Colleagues|||Đồng nghiệp', 'The public|||Công chúng', 'Suppliers|||Nhà cung cấp', 'Self|||Bản thân'], correctIndex: 1, explanation: 'Phần mềm gian lận khí thải gây hại cho công chúng và môi trường.' },
 ]);
 
 const c2 = doc('ite304-2-1-privacy', '2.1 — Privacy & personal data|||2.1 — Quyền riêng tư & dữ liệu cá nhân',
@@ -132,9 +132,9 @@ const c2 = doc('ite304-2-1-privacy', '2.1 — Privacy & personal data|||2.1 — 
   ]]);
 
 const c2q = quiz('ite304-quiz-2', 'Quiz 2 — Privacy & data|||Quiz 2 — Riêng tư & dữ liệu', [
-  { id: 'q1', question: 'Nguyên tắc "tối thiểu hoá dữ liệu" nghĩa là?|||"Data minimisation" means?', options: ['Lấy càng nhiều càng tốt|||Collect as much as possible', 'Chỉ lấy đúng thứ thật sự cần|||Collect only what is truly needed', 'Xoá mọi log|||Delete all logs', 'Mã hoá mọi thứ|||Encrypt everything'], correctIndex: 1, explanation: 'Chỉ thu thập dữ liệu thật sự cần cho mục đích đã nêu.' },
-  { id: 'q2', question: 'Văn bản nào là quy định dữ liệu cá nhân toàn diện đầu tiên của Việt Nam?|||Which is Vietnam first comprehensive personal-data rule?', options: ['Luật An ninh mạng 2018|||Law on Cybersecurity 2018', 'Nghị định 13/2023|||Decree 13/2023', 'GDPR', 'Luật SHTT|||IP Law'], correctIndex: 1, explanation: 'Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân.' },
-  { id: 'q3', question: 'Quyền "được lãng quên" (right to be forgotten) cho phép chủ thể?|||The "right to be forgotten" lets a person?', options: ['Bán dữ liệu của mình|||Sell their own data', 'Yêu cầu xoá dữ liệu cá nhân|||Request erasure of their data', 'Đổi mật khẩu|||Change password', 'Tắt cookie|||Disable cookies'], correctIndex: 1, explanation: 'GDPR trao quyền yêu cầu xoá dữ liệu cá nhân của mình.' },
+  { id: 'q1', question: '"Data minimisation" means?|||Nguyên tắc "tối thiểu hoá dữ liệu" nghĩa là?', options: ['Collect as much as possible|||Lấy càng nhiều càng tốt', 'Collect only what is truly needed|||Chỉ lấy đúng thứ thật sự cần', 'Delete all logs|||Xoá mọi log', 'Encrypt everything|||Mã hoá mọi thứ'], correctIndex: 1, explanation: 'Chỉ thu thập dữ liệu thật sự cần cho mục đích đã nêu.' },
+  { id: 'q2', question: 'Which is Vietnam first comprehensive personal-data rule?|||Văn bản nào là quy định dữ liệu cá nhân toàn diện đầu tiên của Việt Nam?', options: ['Law on Cybersecurity 2018|||Luật An ninh mạng 2018', 'Decree 13/2023|||Nghị định 13/2023', 'GDPR', 'IP Law|||Luật SHTT'], correctIndex: 1, explanation: 'Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân.' },
+  { id: 'q3', question: 'The "right to be forgotten" lets a person?|||Quyền "được lãng quên" (right to be forgotten) cho phép chủ thể?', options: ['Sell their own data|||Bán dữ liệu của mình', 'Request erasure of their data|||Yêu cầu xoá dữ liệu cá nhân', 'Change password|||Đổi mật khẩu', 'Disable cookies|||Tắt cookie'], correctIndex: 1, explanation: 'GDPR trao quyền yêu cầu xoá dữ liệu cá nhân của mình.' },
 ]);
 
 const c3 = doc('ite304-3-1-cybersecurity-law', '3.1 — Cybersecurity & the law|||3.1 — An ninh mạng & pháp lý',
@@ -179,9 +179,9 @@ const c3 = doc('ite304-3-1-cybersecurity-law', '3.1 — Cybersecurity & the law|
   ]]);
 
 const c3q = quiz('ite304-quiz-3', 'Quiz 3 — Cybersecurity law|||Quiz 3 — Luật an ninh mạng', [
-  { id: 'q1', question: 'Luật An ninh mạng VN 2018 có yêu cầu nào về dữ liệu?|||What does Vietnam Law on Cybersecurity 2018 require about data?', options: ['Xoá toàn bộ dữ liệu sau 30 ngày|||Delete all data after 30 days', 'Lưu trữ một số dữ liệu người dùng trong nước|||Store certain user data in-country', 'Công khai mọi dữ liệu|||Publish all data', 'Cấm mã hoá|||Ban encryption'], correctIndex: 1, explanation: 'Luật đặt nghĩa vụ lưu trữ dữ liệu (localisation) với một số nhà cung cấp.' },
-  { id: 'q2', question: 'Truy cập trái phép vào hệ thống, dù không gây hư hại, thì?|||Unauthorised access with no damage is?', options: ['Không sao|||Fine', 'Vẫn có thể là tội|||Still can be a crime', 'Chỉ vi phạm hợp đồng|||Only a contract breach', 'Được khuyến khích|||Encouraged'], correctIndex: 1, explanation: 'Truy cập trái phép bị hình sự hoá kể cả khi chưa gây thiệt hại.' },
-  { id: 'q3', question: 'Vụ Uber 2016 bị phạt nặng thêm chủ yếu vì?|||Uber 2016 drew extra penalties mainly for?', options: ['Báo cáo quá nhanh|||Reporting too fast', 'Che giấu sự cố rò rỉ|||Concealing the breach', 'Mã hoá quá mạnh|||Encrypting too strongly', 'Xoá dữ liệu|||Deleting data'], correctIndex: 1, explanation: 'Che giấu và trả tiền cho kẻ tấn công biến sự cố thành trách nhiệm pháp lý.' },
+  { id: 'q1', question: 'What does Vietnam Law on Cybersecurity 2018 require about data?|||Luật An ninh mạng VN 2018 có yêu cầu nào về dữ liệu?', options: ['Delete all data after 30 days|||Xoá toàn bộ dữ liệu sau 30 ngày', 'Store certain user data in-country|||Lưu trữ một số dữ liệu người dùng trong nước', 'Publish all data|||Công khai mọi dữ liệu', 'Ban encryption|||Cấm mã hoá'], correctIndex: 1, explanation: 'Luật đặt nghĩa vụ lưu trữ dữ liệu (localisation) với một số nhà cung cấp.' },
+  { id: 'q2', question: 'Unauthorised access with no damage is?|||Truy cập trái phép vào hệ thống, dù không gây hư hại, thì?', options: ['Fine|||Không sao', 'Still can be a crime|||Vẫn có thể là tội', 'Only a contract breach|||Chỉ vi phạm hợp đồng', 'Encouraged|||Được khuyến khích'], correctIndex: 1, explanation: 'Truy cập trái phép bị hình sự hoá kể cả khi chưa gây thiệt hại.' },
+  { id: 'q3', question: 'Uber 2016 drew extra penalties mainly for?|||Vụ Uber 2016 bị phạt nặng thêm chủ yếu vì?', options: ['Reporting too fast|||Báo cáo quá nhanh', 'Concealing the breach|||Che giấu sự cố rò rỉ', 'Encrypting too strongly|||Mã hoá quá mạnh', 'Deleting data|||Xoá dữ liệu'], correctIndex: 1, explanation: 'Che giấu và trả tiền cho kẻ tấn công biến sự cố thành trách nhiệm pháp lý.' },
 ]);
 
 const c4 = doc('ite304-4-1-intellectual-property', '4.1 — Digital intellectual property|||4.1 — Sở hữu trí tuệ số',
@@ -226,9 +226,9 @@ const c4 = doc('ite304-4-1-intellectual-property', '4.1 — Digital intellectual
   ]]);
 
 const c4q = quiz('ite304-quiz-4', 'Quiz 4 — Digital IP|||Quiz 4 — Sở hữu trí tuệ số', [
-  { id: 'q1', question: 'Giấy phép GPL (copyleft) đòi hỏi điều gì khi bạn PHÂN PHỐI sản phẩm phái sinh?|||GPL (copyleft) requires what when you DISTRIBUTE a derivative?', options: ['Trả phí bản quyền|||Pay a royalty', 'Cũng phải mở mã nguồn theo GPL|||Also release the source under GPL', 'Xin phép tác giả từng lần|||Ask the author each time', 'Không được bán|||May not sell it'], correctIndex: 1, explanation: 'Copyleft: bản phái sinh phân phối phải mở theo cùng GPL.' },
-  { id: 'q2', question: 'Mã nguồn được bảo hộ bản quyền từ khi nào?|||When is source code protected by copyright?', options: ['Sau khi đăng ký|||After registration', 'Tự động ngay khi viết ra|||Automatically once written', 'Chỉ khi phát hành|||Only when released', 'Không bao giờ|||Never'], correctIndex: 1, explanation: 'Bản quyền phát sinh tự động khi tác phẩm được tạo ra.' },
-  { id: 'q3', question: 'Vụ Oracle v. Google (2021) cuối cùng phán việc dùng lại API Java là?|||Oracle v. Google (2021) finally ruled reusing the Java API was?', options: ['Trộm cắp|||Theft', 'Sử dụng hợp lý (fair use)|||Fair use', 'Bằng sáng chế|||A patent', 'Không liên quan bản quyền|||Not copyright'], correctIndex: 1, explanation: 'Tối cao Pháp viện Mỹ xử việc dùng lại là fair use.' },
+  { id: 'q1', question: 'GPL (copyleft) requires what when you DISTRIBUTE a derivative?|||Giấy phép GPL (copyleft) đòi hỏi điều gì khi bạn PHÂN PHỐI sản phẩm phái sinh?', options: ['Pay a royalty|||Trả phí bản quyền', 'Also release the source under GPL|||Cũng phải mở mã nguồn theo GPL', 'Ask the author each time|||Xin phép tác giả từng lần', 'May not sell it|||Không được bán'], correctIndex: 1, explanation: 'Copyleft: bản phái sinh phân phối phải mở theo cùng GPL.' },
+  { id: 'q2', question: 'When is source code protected by copyright?|||Mã nguồn được bảo hộ bản quyền từ khi nào?', options: ['After registration|||Sau khi đăng ký', 'Automatically once written|||Tự động ngay khi viết ra', 'Only when released|||Chỉ khi phát hành', 'Never|||Không bao giờ'], correctIndex: 1, explanation: 'Bản quyền phát sinh tự động khi tác phẩm được tạo ra.' },
+  { id: 'q3', question: 'Oracle v. Google (2021) finally ruled reusing the Java API was?|||Vụ Oracle v. Google (2021) cuối cùng phán việc dùng lại API Java là?', options: ['Theft|||Trộm cắp', 'Fair use|||Sử dụng hợp lý (fair use)', 'A patent|||Bằng sáng chế', 'Not copyright|||Không liên quan bản quyền'], correctIndex: 1, explanation: 'Tối cao Pháp viện Mỹ xử việc dùng lại là fair use.' },
 ]);
 
 const c5 = doc('ite304-5-1-e-transactions', '5.1 — E-transactions & contracts|||5.1 — Giao dịch & hợp đồng điện tử',
@@ -271,9 +271,9 @@ const c5 = doc('ite304-5-1-e-transactions', '5.1 — E-transactions & contracts|
   ]]);
 
 const c5q = quiz('ite304-quiz-5', 'Quiz 5 — E-transactions|||Quiz 5 — Giao dịch điện tử', [
-  { id: 'q1', question: 'Điều gì khiến chữ ký SỐ mạnh hơn chữ ký điện tử thường?|||What makes a DIGITAL signature stronger than a plain e-signature?', options: ['Nó dài hơn|||It is longer', 'Dùng mật mã khoá công khai + chứng thư|||It uses public-key cryptography + a certificate', 'Nó có màu|||It is coloured', 'Nó miễn phí|||It is free'], correctIndex: 1, explanation: 'Chữ ký số dùng PKI và chứng thư để chứng minh danh tính và toàn vẹn.' },
-  { id: 'q2', question: 'Theo Luật Giao dịch điện tử, thông điệp dữ liệu có thể có giá trị pháp lý?|||Under the Law on E-Transactions, a data message can have?', options: ['Không bao giờ|||Never', 'Như văn bản giấy khi bảo đảm toàn vẹn/nguồn gốc|||Same value as paper when integrity/origin is shown', 'Chỉ trong ngân hàng|||Only in banks', 'Chỉ khi in ra|||Only if printed'], correctIndex: 1, explanation: 'Luật trao giá trị pháp lý cho thông điệp dữ liệu đủ điều kiện.' },
-  { id: 'q3', question: 'Điều khoản "click-wrap" (Tôi đồng ý) ràng buộc người dùng khi?|||Click-wrap terms bind a user when?', options: ['Không bao giờ|||Never', 'Điều khoản được trình bày hợp lý|||The terms were reasonably presented', 'Người dùng in ra|||The user prints them', 'Có công chứng|||They are notarised'], correctIndex: 1, explanation: 'Hợp lệ nếu điều khoản được đưa ra rõ ràng và người dùng chấp nhận.' },
+  { id: 'q1', question: 'What makes a DIGITAL signature stronger than a plain e-signature?|||Điều gì khiến chữ ký SỐ mạnh hơn chữ ký điện tử thường?', options: ['It is longer|||Nó dài hơn', 'It uses public-key cryptography + a certificate|||Dùng mật mã khoá công khai + chứng thư', 'It is coloured|||Nó có màu', 'It is free|||Nó miễn phí'], correctIndex: 1, explanation: 'Chữ ký số dùng PKI và chứng thư để chứng minh danh tính và toàn vẹn.' },
+  { id: 'q2', question: 'Under the Law on E-Transactions, a data message can have?|||Theo Luật Giao dịch điện tử, thông điệp dữ liệu có thể có giá trị pháp lý?', options: ['Never|||Không bao giờ', 'Same value as paper when integrity/origin is shown|||Như văn bản giấy khi bảo đảm toàn vẹn/nguồn gốc', 'Only in banks|||Chỉ trong ngân hàng', 'Only if printed|||Chỉ khi in ra'], correctIndex: 1, explanation: 'Luật trao giá trị pháp lý cho thông điệp dữ liệu đủ điều kiện.' },
+  { id: 'q3', question: 'Click-wrap terms bind a user when?|||Điều khoản "click-wrap" (Tôi đồng ý) ràng buộc người dùng khi?', options: ['Never|||Không bao giờ', 'The terms were reasonably presented|||Điều khoản được trình bày hợp lý', 'The user prints them|||Người dùng in ra', 'They are notarised|||Có công chứng'], correctIndex: 1, explanation: 'Hợp lệ nếu điều khoản được đưa ra rõ ràng và người dùng chấp nhận.' },
 ]);
 
 const c6 = doc('ite304-6-1-ai-ethics', '6.1 — AI & data ethics|||6.1 — Đạo đức AI & dữ liệu',
@@ -318,9 +318,9 @@ const c6 = doc('ite304-6-1-ai-ethics', '6.1 — AI & data ethics|||6.1 — Đạ
   ]]);
 
 const c6q = quiz('ite304-quiz-6', 'Quiz 6 — AI ethics|||Quiz 6 — Đạo đức AI', [
-  { id: 'q1', question: 'Thiên lệch thuật toán (bias) chủ yếu đến từ đâu?|||Algorithmic bias mainly comes from?', options: ['Ngôn ngữ lập trình|||The programming language', 'Dữ liệu huấn luyện và mục tiêu đã chọn|||The training data and chosen goal', 'Tốc độ CPU|||CPU speed', 'Màu giao diện|||The UI colour'], correctIndex: 1, explanation: 'AI thừa hưởng thiên lệch từ dữ liệu và mục tiêu tối ưu.' },
-  { id: 'q2', question: '"Con người trong vòng lặp" (human-in-the-loop) nghĩa là?|||"Human-in-the-loop" means?', options: ['Bỏ hết con người|||Remove all humans', 'Giữ một người rà soát/bác bỏ quyết định hệ trọng|||Keep a person to review/override key decisions', 'Chạy AI nhanh hơn|||Run AI faster', 'Ẩn logic|||Hide the logic'], correctIndex: 1, explanation: 'Người vẫn có quyền kiểm tra và bác bỏ quyết định rủi ro cao.' },
-  { id: 'q3', question: 'Vụ AI tuyển dụng của Amazon bị bỏ vì?|||Amazon hiring AI was scrapped because it?', options: ['Quá chậm|||Was too slow', 'Học cách hạ điểm hồ sơ của phụ nữ|||Learned to downgrade women CVs', 'Quá đắt|||Was too costly', 'Không chạy được|||Would not run'], correctIndex: 1, explanation: 'Mô hình học thiên lệch giới từ dữ liệu tuyển dụng cũ.' },
+  { id: 'q1', question: 'Algorithmic bias mainly comes from?|||Thiên lệch thuật toán (bias) chủ yếu đến từ đâu?', options: ['The programming language|||Ngôn ngữ lập trình', 'The training data and chosen goal|||Dữ liệu huấn luyện và mục tiêu đã chọn', 'CPU speed|||Tốc độ CPU', 'The UI colour|||Màu giao diện'], correctIndex: 1, explanation: 'AI thừa hưởng thiên lệch từ dữ liệu và mục tiêu tối ưu.' },
+  { id: 'q2', question: '"Human-in-the-loop" means?|||"Con người trong vòng lặp" (human-in-the-loop) nghĩa là?', options: ['Remove all humans|||Bỏ hết con người', 'Keep a person to review/override key decisions|||Giữ một người rà soát/bác bỏ quyết định hệ trọng', 'Run AI faster|||Chạy AI nhanh hơn', 'Hide the logic|||Ẩn logic'], correctIndex: 1, explanation: 'Người vẫn có quyền kiểm tra và bác bỏ quyết định rủi ro cao.' },
+  { id: 'q3', question: 'Amazon hiring AI was scrapped because it?|||Vụ AI tuyển dụng của Amazon bị bỏ vì?', options: ['Was too slow|||Quá chậm', 'Learned to downgrade women CVs|||Học cách hạ điểm hồ sơ của phụ nữ', 'Was too costly|||Quá đắt', 'Would not run|||Không chạy được'], correctIndex: 1, explanation: 'Mô hình học thiên lệch giới từ dữ liệu tuyển dụng cũ.' },
 ]);
 
 const c7 = doc('ite304-7-1-content-platforms', '7.1 — Digital content & platform responsibility|||7.1 — Nội dung số & trách nhiệm nền tảng',
@@ -367,9 +367,9 @@ const c7 = doc('ite304-7-1-content-platforms', '7.1 — Digital content & platfo
   ]]);
 
 const c7q = quiz('ite304-quiz-7', 'Quiz 7 — Content & platforms|||Quiz 7 — Nội dung & nền tảng', [
-  { id: 'q1', question: 'Vì sao bảng tin chạy theo tương tác dễ khuếch đại tin giả?|||Why do engagement feeds amplify fake news?', options: ['Vì tin giả luôn đúng|||Fake news is always true', 'Vì chúng thưởng cho nội dung gây phẫn nộ/giật gân|||They reward outrage and sensational content', 'Vì luật bắt buộc|||The law requires it', 'Vì server nhanh|||Servers are fast'], correctIndex: 1, explanation: 'Thuật toán tối ưu tương tác ưu ái nội dung kích động, giúp tin giả lan.' },
-  { id: 'q2', question: 'Điều 230 của Mỹ chủ yếu làm gì cho nền tảng?|||US Section 230 mainly does what for platforms?', options: ['Bắt bồi thường mọi bài đăng|||Forces liability for every post', 'Miễn trách với nội dung do người dùng đăng|||Shields them from liability for user posts', 'Cấm kiểm duyệt|||Bans moderation', 'Bắt công khai thuật toán|||Requires publishing the algorithm'], correctIndex: 1, explanation: 'Điều 230 miễn trách nền tảng cho nội dung người dùng tạo ra.' },
-  { id: 'q3', question: 'Deepfake gây lo ngại pháp lý mới chủ yếu vì?|||Deepfakes raise new legal concern mainly because?', options: ['Tốn dung lượng|||They use storage', 'Dùng để lừa đảo, tin sai, ảnh không đồng thuận|||Used for fraud, disinformation, non-consensual imagery', 'Chỉ là giải trí|||They are just fun', 'Không ai xem|||No one watches'], correctIndex: 1, explanation: 'Nội dung tổng hợp giả mạo gây tổn hại và vấn đề đồng ý.' },
+  { id: 'q1', question: 'Why do engagement feeds amplify fake news?|||Vì sao bảng tin chạy theo tương tác dễ khuếch đại tin giả?', options: ['Fake news is always true|||Vì tin giả luôn đúng', 'They reward outrage and sensational content|||Vì chúng thưởng cho nội dung gây phẫn nộ/giật gân', 'The law requires it|||Vì luật bắt buộc', 'Servers are fast|||Vì server nhanh'], correctIndex: 1, explanation: 'Thuật toán tối ưu tương tác ưu ái nội dung kích động, giúp tin giả lan.' },
+  { id: 'q2', question: 'US Section 230 mainly does what for platforms?|||Điều 230 của Mỹ chủ yếu làm gì cho nền tảng?', options: ['Forces liability for every post|||Bắt bồi thường mọi bài đăng', 'Shields them from liability for user posts|||Miễn trách với nội dung do người dùng đăng', 'Bans moderation|||Cấm kiểm duyệt', 'Requires publishing the algorithm|||Bắt công khai thuật toán'], correctIndex: 1, explanation: 'Điều 230 miễn trách nền tảng cho nội dung người dùng tạo ra.' },
+  { id: 'q3', question: 'Deepfakes raise new legal concern mainly because?|||Deepfake gây lo ngại pháp lý mới chủ yếu vì?', options: ['They use storage|||Tốn dung lượng', 'Used for fraud, disinformation, non-consensual imagery|||Dùng để lừa đảo, tin sai, ảnh không đồng thuận', 'They are just fun|||Chỉ là giải trí', 'No one watches|||Không ai xem'], correctIndex: 1, explanation: 'Nội dung tổng hợp giả mạo gây tổn hại và vấn đề đồng ý.' },
 ]);
 
 const c8 = doc('ite304-8-1-profession-compliance', '8.1 — Professional duty & compliance|||8.1 — Nghề nghiệp & tuân thủ',
@@ -416,9 +416,9 @@ const c8 = doc('ite304-8-1-profession-compliance', '8.1 — Professional duty & 
   ]]);
 
 const c8q = quiz('ite304-quiz-8', 'Quiz 8 — Profession & compliance|||Quiz 8 — Nghề nghiệp & tuân thủ', [
-  { id: 'q1', question: 'Tố giác (whistleblowing) nên là?|||Whistleblowing should be?', options: ['Bước đầu tiên luôn dùng|||Always the first step', 'Giải pháp cuối khi không sửa được từ bên trong|||A last resort when internal fixes fail', 'Việc bị cấm|||Forbidden', 'Không liên quan đạo đức|||Unrelated to ethics'], correctIndex: 1, explanation: 'Là lựa chọn đạo đức cuối cùng khi kênh nội bộ không giải quyết được.' },
-  { id: 'q2', question: 'Văn hoá tuân thủ (compliance) trong tổ chức gồm?|||A compliance culture includes?', options: ['Giấu luật|||Hiding the law', 'Chính sách, đào tạo, kiểm toán, trách nhiệm giải trình|||Policies, training, audits, accountability', 'Chỉ phạt sau khi hỏng|||Only punishing after failure', 'Bỏ mọi quy tắc|||Dropping all rules'], correctIndex: 1, explanation: 'Tuân thủ tốt nối luật với công việc và kiểm tra thường xuyên.' },
-  { id: 'q3', question: 'Xu hướng pháp lý mới đáng theo dõi trong công nghệ số gồm?|||An emerging tech-law trend to watch is?', options: ['Bỏ luật dữ liệu|||Abolishing data law', 'Quản lý AI và trách nhiệm nền tảng|||AI regulation and platform accountability', 'Cấm Internet|||Banning the internet', 'Bỏ bản quyền|||Ending copyright'], correctIndex: 1, explanation: 'Đạo luật AI, thực thi dữ liệu, luật deepfake là các hướng đang lên.' },
+  { id: 'q1', question: 'Whistleblowing should be?|||Tố giác (whistleblowing) nên là?', options: ['Always the first step|||Bước đầu tiên luôn dùng', 'A last resort when internal fixes fail|||Giải pháp cuối khi không sửa được từ bên trong', 'Forbidden|||Việc bị cấm', 'Unrelated to ethics|||Không liên quan đạo đức'], correctIndex: 1, explanation: 'Là lựa chọn đạo đức cuối cùng khi kênh nội bộ không giải quyết được.' },
+  { id: 'q2', question: 'A compliance culture includes?|||Văn hoá tuân thủ (compliance) trong tổ chức gồm?', options: ['Hiding the law|||Giấu luật', 'Policies, training, audits, accountability|||Chính sách, đào tạo, kiểm toán, trách nhiệm giải trình', 'Only punishing after failure|||Chỉ phạt sau khi hỏng', 'Dropping all rules|||Bỏ mọi quy tắc'], correctIndex: 1, explanation: 'Tuân thủ tốt nối luật với công việc và kiểm tra thường xuyên.' },
+  { id: 'q3', question: 'An emerging tech-law trend to watch is?|||Xu hướng pháp lý mới đáng theo dõi trong công nghệ số gồm?', options: ['Abolishing data law|||Bỏ luật dữ liệu', 'AI regulation and platform accountability|||Quản lý AI và trách nhiệm nền tảng', 'Banning the internet|||Cấm Internet', 'Ending copyright|||Bỏ bản quyền'], correctIndex: 1, explanation: 'Đạo luật AI, thực thi dữ liệu, luật deepfake là các hướng đang lên.' },
 ]);
 
 const taiLieu = doc('ite304-0-0-tai-lieu', '📚 Course materials & references|||📚 Tài liệu tham khảo môn học',
@@ -437,7 +437,7 @@ const taiLieu = doc('ite304-0-0-tai-lieu', '📚 Course materials & references||
 <h3>🌐 Primary legal texts</h3>
 <ul>
 <li><a href="https://gdpr-info.eu/" target="_blank" rel="noopener">EU GDPR — full text (gdpr-info.eu)</a></li>
-<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Vietnam laws — Luật An ninh mạng, Luật Giao dịch điện tử, Luật SHTT, Nghị định 13/2023 (vanban.chinhphu.vn)</a></li>
+<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Vietnam laws — Law on Cybersecurity, Law on E-Transactions, Law on IP, Decree 13/2023 (vanban.chinhphu.vn)</a></li>
 <li><a href="https://artificialintelligenceact.eu/" target="_blank" rel="noopener">EU AI Act — overview &amp; text</a></li>
 </ul>
 <h3>▶️ Talks &amp; learning</h3>
@@ -510,15 +510,15 @@ export default {
     requirements: 'Không cần nền pháp lý. Nên có hiểu biết cơ bản về phần mềm và Internet. Xem điều kiện tiên quyết trong khung chương trình ngành Chuyển đổi số trên FLM.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide FLM, ACM/IEEE, văn bản luật, khoá học, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Vì sao học luật & đạo đức; hai nguồn chuẩn; lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Đạo đức công nghệ số|||Chapter 1 — Digital tech ethics', description: 'ACM/IEEE code, đạo đức vs pháp luật, tình huống.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Quyền riêng tư & dữ liệu|||Chapter 2 — Privacy & data', description: 'GDPR, NĐ 13/2023, vòng đời dữ liệu.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — An ninh mạng & pháp lý|||Chapter 3 — Cybersecurity law', description: 'Luật ANM 2018, tội phạm mạng, trách nhiệm.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Sở hữu trí tuệ số|||Chapter 4 — Digital IP', description: 'Bản quyền, giấy phép, mã nguồn mở, sáng chế.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Giao dịch & hợp đồng điện tử|||Chapter 5 — E-transactions', description: 'Luật GDĐT, chữ ký số, TMĐT, hợp đồng.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Đạo đức AI & dữ liệu|||Chapter 6 — AI ethics', description: 'Bias, AI trách nhiệm, giải thích được, tự động hoá.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Nội dung số & trách nhiệm nền tảng|||Chapter 7 — Content & platforms', description: 'Tin giả, kiểm duyệt, trách nhiệm nền tảng, deepfake.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Nghề nghiệp & tuân thủ|||Chapter 8 — Profession & compliance', description: 'Trách nhiệm nghề, tố giác, compliance, xu hướng luật.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide FLM, ACM/IEEE, văn bản luật, khoá học, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Vì sao học luật & đạo đức; hai nguồn chuẩn; lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — Digital tech ethics|||Chương 1 — Đạo đức công nghệ số', description: 'ACM/IEEE code, đạo đức vs pháp luật, tình huống.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Privacy & data|||Chương 2 — Quyền riêng tư & dữ liệu', description: 'GDPR, NĐ 13/2023, vòng đời dữ liệu.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Cybersecurity law|||Chương 3 — An ninh mạng & pháp lý', description: 'Luật ANM 2018, tội phạm mạng, trách nhiệm.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Digital IP|||Chương 4 — Sở hữu trí tuệ số', description: 'Bản quyền, giấy phép, mã nguồn mở, sáng chế.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — E-transactions|||Chương 5 — Giao dịch & hợp đồng điện tử', description: 'Luật GDĐT, chữ ký số, TMĐT, hợp đồng.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — AI ethics|||Chương 6 — Đạo đức AI & dữ liệu', description: 'Bias, AI trách nhiệm, giải thích được, tự động hoá.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Content & platforms|||Chương 7 — Nội dung số & trách nhiệm nền tảng', description: 'Tin giả, kiểm duyệt, trách nhiệm nền tảng, deepfake.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Profession & compliance|||Chương 8 — Nghề nghiệp & tuân thủ', description: 'Trách nhiệm nghề, tố giác, compliance, xu hướng luật.', lessons: [c8, c8q] },
   ],
 };

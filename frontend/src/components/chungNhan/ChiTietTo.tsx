@@ -17,7 +17,7 @@ const CHU = {
   vi: {
     ve: 'Về Chứng nhận', veKhach: 'Kiểm tra tờ khác', pdf: 'Tải PDF khổ A4', anh: 'Tải ảnh', chep: 'Chép đường dẫn', daChep: 'Đã chép', linkedin: 'Thêm vào LinkedIn', dau: 'Xem lại lúc đóng dấu',
     that: 'Tờ này là thật', thatPhu: (t: string, n: string) => `Do cuongthai.com cấp cho ${t} ngày ${n} và còn hiệu lực.`, diem: 'Điểm dưới đây lấy thẳng từ bài làm.', diemH: 'Điểm quiz từng chương', them: (n: number) => `Xem đủ ${n} chương`,
-    cach: 'Tờ này có được thế nào', cachMoi: (b: number) => `Học đủ ${b} bài và đạt quiz của mọi chương từ 80%. Quiz làm lại được, lấy lần tốt nhất. Đây là quiz trực tuyến, không có người giám sát.`,
+    cach: 'Tờ này có được thế nào', cachMoi: (b: number) => `Học đủ ${b} bài và đạt quiz của mọi chương từ 80%. Câu nâng cao không tính. Quiz làm lại được, lấy lần tốt nhất. Đây là quiz trực tuyến, không có người giám sát.`,
     cachCu: 'Tờ cấp trước ngày 23/12/2026, theo số bài đã đánh dấu học xong. Lúc đó web chưa tính điểm quiz.',
     kiem: 'Kiểm tra tờ giấy', qr: 'Mã QR mở trang kiểm tra tờ này', kiemPhu: 'Quét mã, hoặc gõ số này tại', gui: 'Khi gửi đường dẫn', guiPhu: 'Facebook, Zalo, LinkedIn hiện đúng tờ này.',
     ai: 'Ai xem được', kin: 'Để riêng tư', kinPhu: 'Người có đường dẫn chỉ thấy là tờ này đang riêng tư.', tim: 'Cho máy tìm kiếm thấy', timPhu: 'Google có thể hiện tờ này khi người ta tìm tên bạn.', loiLuu: 'Chưa lưu được, thử lại.',
@@ -28,7 +28,7 @@ const CHU = {
   en: {
     ve: 'Back to Certificates', veKhach: 'Verify another', pdf: 'Download A4 PDF', anh: 'Download image', chep: 'Copy link', daChep: 'Copied', linkedin: 'Add to LinkedIn', dau: 'Replay the stamp',
     that: 'This certificate is genuine', thatPhu: (t: string, n: string) => `Issued by cuongthai.com to ${t} on ${n} and still valid.`, diem: 'The scores below come straight from the quizzes.', diemH: 'Quiz score by chapter', them: (n: number) => `Show all ${n} chapters`,
-    cach: 'How it was earned', cachMoi: (b: number) => `Completed all ${b} lessons and scored at least 80% in every chapter quiz. Quizzes can be retaken and the best attempt counts. They are taken online without a proctor.`,
+    cach: 'How it was earned', cachMoi: (b: number) => `Completed all ${b} lessons and scored at least 80% in every chapter quiz. Advanced questions are not counted. Quizzes can be retaken and the best attempt counts. They are taken online without a proctor.`,
     cachCu: 'Issued before 23 December 2026, based on lessons marked as completed. Quiz scores were not counted at that time.',
     kiem: 'Verify it', qr: 'QR code that opens this verification page', kiemPhu: 'Scan the code, or enter this number at', gui: 'When you share the link', guiPhu: 'Facebook, Zalo and LinkedIn show this certificate.',
     ai: 'Who can see it', kin: 'Keep it private', kinPhu: 'People with the link only see that this certificate is private.', tim: 'Let search engines find it', timPhu: 'Google may show this certificate when people search for your name.', loiLuu: 'Not saved. Try again.',

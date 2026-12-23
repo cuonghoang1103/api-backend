@@ -1,0 +1,4 @@
+{
+ "cvo-2-4-hinh-thai": "Erosion, dilation, opening, closing · Canny · Finding the outline of a sheet of paper · Filtering by area and aspect ratio",
+ "cvo-4-3-map": "AP at IoU 0.5 vs the average over several thresholds (COCO style) · Why a high mAP can still fail in a product · Measuring by object size"
+}

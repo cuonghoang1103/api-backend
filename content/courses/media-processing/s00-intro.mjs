@@ -311,7 +311,7 @@ serverside via <code>heif-convert</code>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — Image file type and format guide</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/Media/Formats/Image_types — every image format, browser support matrix.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — Video codecs and formats</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/Media/Formats/Video_codecs — container vs codec distinction.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Cloudflare — WebP performance</span><span class="lc-sub">blog.cloudflare.com/webp-vs-jpeg — real byte reductions across a million images.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/services/makerlab/audio.ts</span><span class="lc-sub">Comment MP3 vs PCM tradeoff cho ESP32 robot — nguồn cho ví dụ audio.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/services/makerlab/audio.ts</span><span class="lc-sub">The comment on the MP3 vs PCM trade-off for the ESP32 robot — the source of the audio example.</span></span></div>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-10-4-phuc-vu-media-cache" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
   <span class="lc-body"><span class="lc-title">Applied in Node.js — lesson 10.4: Serving media back</span><span class="lc-sub">The Node.js course measures the trade-off inside an upload pipeline: on a smooth and a grainy 4032×3024 source, resizing to 1200 px removes 88–98% of the bytes, WebP beats JPEG by 2.8× and 1.17× respectively, and AVIF is smallest but 4–7× slower to encode — a background job, not a request handler. Then it serves the result with immutable caching.</span></span>
@@ -639,7 +639,7 @@ many thumb sizes-&gt; on-demand      (make each size on first request, then cach
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Cloudflare Images</span><span class="lc-sub">developers.cloudflare.com/images — the on-demand Worker pattern productized.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Vercel — Image Optimization</span><span class="lc-sub">vercel.com/docs/image-optimization — on-demand with edge caching.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">BullMQ — Job Queues</span><span class="lc-sub">docs.bullmq.io — the queue infra you need for background pattern.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Kho: src/storage/imageOptimizer.ts</span><span class="lc-sub">Upload-time pattern với concurrency guard — MAX_CONCURRENT_DECODES=4.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Repository: src/storage/imageOptimizer.ts</span><span class="lc-sub">The upload-time pattern with a concurrency guard — MAX_CONCURRENT_DECODES=4.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Section 0 · Bài 0.2</span>
@@ -851,7 +851,7 @@ nhiều cỡ thumb   -&gt; on-demand    (tạo mỗi cỡ ở lần gọi đầu
             correctIndex: 0, points: 1,
           },
           {
-            question: 'Repo <code>src/services/makerlab/audio.ts</code> chose PCM over MP3 for the ESP32 robot. Why?|||Kho <code>src/services/makerlab/audio.ts</code> chọn PCM thay MP3 cho robot ESP32. Vì sao?',
+            question: 'Repo `src/services/makerlab/audio.ts` chose PCM over MP3 for the ESP32 robot. Why?|||Kho `src/services/makerlab/audio.ts` chọn PCM thay MP3 cho robot ESP32. Vì sao?',
             options: [
               'Firmware writes PCM bytes straight to I2S with no decoder — the 120 KB (vs MP3\'s 6 KB) is negligible over WiFi (~0.1s) but a decoder bug is a whole evening of debugging on a microcontroller. Trade extra bytes for simpler firmware. Documented in the file\'s header comment.|||Firmware ghi byte PCM thẳng vào I2S không cần decoder — 120 KB (vs MP3 6 KB) không đáng kể qua WiFi (~0.1s) nhưng bug decoder là cả buổi tối debug trên microcontroller. Đổi byte extra lấy firmware đơn giản. Document trong comment header của file.',
               'PCM is smaller|||PCM nhỏ hơn',

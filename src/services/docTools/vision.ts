@@ -15,7 +15,8 @@ import { prisma } from '../../config/database.js';
 import { logger } from '../../utils/logger.js';
 import { budgetMessage, checkBudget } from '../llm/budget.js';
 import { chatUrlOf, costUsd, endpointFor, modelFor, type LlmPurpose } from '../llm/gateway.js';
-import { checkTokenQuota } from '../interview/llm/index.js';
+import { checkTokenQuota, tatTranToken } from '../interview/llm/index.js';
+import { batDauLuot, laAdminMien, uocToken } from '../llm/giuCho.js';
 import { BadRequestError } from '../../middleware/errorHandler.js';
 
 export interface VisionImage {
@@ -41,7 +42,22 @@ const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms
  * dùng; ở tính năng này KHÔNG có đường lùi "trả về đại một kết quả", vì một
  * bản chép sai lặng lẽ còn tệ hơn một thông báo lỗi.
  */
-export async function visionComplete(opts: {
+export async function visionComplete(opts: VisionOpts): Promise<VisionResult> {
+  const verdict = await checkBudget('interactive');
+  if (!verdict.allowed) throw new BadRequestError(budgetMessage(verdict));
+
+  if (opts.userId && !(await checkTokenQuota(opts.userId))) {
+    throw new BadRequestError('Bạn đã dùng hết hạn mức AI hôm nay. Thử lại vào ngày mai nhé.');
+  }
+  if (!opts.userId) return goiAnh(opts);
+  // Giữ chỗ hạn mức suốt lúc đọc ảnh, vì lượt này thường lâu hơn 15 giây của chỗ tạm. CT Work có luật chống spam riêng, không xếp hàng.
+  const nha = await batDauLuot(opts.userId, uocToken(opts.system, [{ content: opts.userText }, { content: opts.images }], opts.maxTokens ?? 4000), {
+    gioiHan: !tatTranToken() && opts.feature !== 'work', mien: laAdminMien(opts.userId),
+  }).catch((e: unknown) => { throw new BadRequestError((e as Error).message); });
+  try { return await goiAnh(opts); } finally { nha(); }
+}
+
+interface VisionOpts {
   system: string;
   userText: string;
   images: VisionImage[];
@@ -56,14 +72,9 @@ export async function visionComplete(opts: {
   feature?: string;
   /** Trần thời gian MỘT lượt (ms). Mặc định `DOCTOOL_TIMEOUT_MS` / 120 giây. */
   timeoutMs?: number;
-}): Promise<VisionResult> {
-  const verdict = await checkBudget('interactive');
-  if (!verdict.allowed) throw new BadRequestError(budgetMessage(verdict));
+}
 
-  if (opts.userId && !(await checkTokenQuota(opts.userId))) {
-    throw new BadRequestError('Bạn đã dùng hết hạn mức AI hôm nay. Thử lại vào ngày mai nhé.');
-  }
-
+async function goiAnh(opts: VisionOpts): Promise<VisionResult> {
   const purpose = opts.purpose ?? 'doc_ocr';
   const ep = endpointFor(purpose);
   if (!ep.key) throw new BadRequestError('Chưa cấu hình khoá cổng LLM (LLM_GATEWAY_API_KEY).');

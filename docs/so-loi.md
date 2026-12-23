@@ -27,6 +27,132 @@
 - **Bài học:** mã do người dùng gõ thì so không phân biệt hoa thường, còn mã hiển thị lấy từ CSDL.
 
 
+### 23/12/2026 — Lộ trình — bài đọc tiếng Anh không bao giờ hiện, nút "Bước tiếp" bị cắt, số liệu bị nối (BAIDOCEN2312)
+- **Triệu chứng:** xem bản EN, khung bước vẫn hiện bài đọc tiếng Việt dù máy chủ đã trả `bodyEn`; cửa sổ 1360 px và điện thoại 390 px mất một phần nút "Bước tiếp"; mô tả EN khoá hệ điều hành ghi "p99,322 ms" thay vì "p99 322 ms".
+- **Nguyên nhân:** `BangBuocV2.tsx`, `StepPanel.tsx` chỉ đọc `body` (trước đó chưa có bài đọc EN nào nên không ai thấy); chân khung không cho xuống dòng; `SO_CACH` trong `khoa-hoc-dich-en.py` coi "99 322" là một số viết cách.
+- **Cách sửa:** hàm chung `baiDocTheoNgu` có test; chân khung cho xuống dòng; phép dò số không bắt đầu giữa một từ.
+- **Ảnh hưởng:** chỉ bản tiếng Anh và hai cỡ màn hình đó.
+- **Bài học:** thêm trường ở API thì mở trang thật có dữ liệu thật ở trường đó; trường chưa có dữ liệu thì chưa được coi là đã nối.
+
+### 23/12/2026 — Khoá Python đợt 1 — tệp ví dụ làm hỏng thư viện, đề không cho dữ liệu để tự chấm (PYTHONDOT12312)
+- **Triệu chứng:** `numbers.py` ở bài 3.4 làm `decimal` và `pydantic` không nạp được trong cùng thư mục; lệnh `saomai` ở 2.4 báo `cannot import name 'main'`; validator ở 4.5 biến `12.5 đ` thành 125; ba lab và vài bài thực hành phải mở lời giải mới biết đúng sai; bài tên "while" không có ví dụ `while`; 2.4 đòi đọc tệp khi chưa dạy.
+- **Nguyên nhân:** mỗi khối mã được chạy thật nhưng chạy riêng trong thư mục trống, nên không thấy các tệp giẫm nhau; `pyproject.toml` chỉ được in ra chứ chưa từng cài; không có phép kiểm nào về thứ tự dạy hay về phần đề.
+- **Cách sửa:** đổi tên tệp, thêm `main`, `[build-system]` và cài thật bằng `uv sync` từ thư mục trống; một hàm đọc tiền khắt khe dùng chung (`python/_mau.mjs`); dữ liệu và kết quả đưa vào đề; `_kiem.py` bắt tên tệp trùng thư viện chuẩn, cú pháp dùng trước khi dạy, dòng quá 84 ký tự, lệnh thiếu bản Windows, đề thiếu dữ liệu.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** "output chạy thật" chưa đủ; phải làm lại bài đúng như người học: cùng một thư mục, chỉ dùng thứ đã học, không mở lời giải.
+
+### 23/12/2026 — Khoá FDE — câu chuyện và con số trong bài lệch với bộ dữ liệu phát cho người học (FDESO2312)
+- **Triệu chứng:** người soát chạy lại dữ liệu thì thấy shop "40 đơn một ngày" không tồn tại, 16 trong 40 phiếu được trả lời trước khi khách gửi, mã CT111306 thuộc shop khác, và phép tính tiền ra số khác số ghi trong bài.
+- **Nguyên nhân:** kết quả lệnh lấy từ chương trình nhưng câu văn quanh nó gõ tay; bộ sinh dữ liệu làm bảng bấm giờ và bảng phiếu bằng hai lượt ngẫu nhiên không biết tới nhau. Bài còn nhân 338 giây trung bình của cả phiếu phải gọi, tức nhóm công cụ không giúp được.
+- **Cách sửa:** sửa `_khach/tao_du_lieu.py` cho nhân vật và ca mẫu có thật; `_khach/so_lieu.py` tính mọi con số ra `_so.mjs`, bài viết `{{tên}}`; `scripts/fde-so-lieu.test.mjs` sinh lại dữ liệu, so từng chữ, và báo đỏ khi có con số gõ tay.
+- **Ảnh hưởng:** chưa lên web. Lập luận Chương 1, 2 viết lại: 32 trong 37 phút khách chờ là chưa ai mở phiếu, AI không rút ngắn được phần đó.
+- **Bài học:** đo được rồi vẫn phải hỏi "số này đo nhóm nào"; con số nào đứng trong câu văn thì cũng phải do chương trình viết ra.
+
+### 23/12/2026 — App iPad — bộ kiểm báo đạt khi chạy 0 bài thử; bản sửa dở lọt vào iPad (IPADCAI2312)
+- **Triệu chứng:** 05:33 iPad nhận bản 0.1.0 (1) dựng từ mã chưa commit; 06:12 chặng "mở lại sau cài đè" báo đạt mà không có bài nào chạy.
+- **Nguyên nhân:** script cài dựng thẳng từ thư mục đang sửa và không xem cây sạch; `xcodebuild` in `TEST EXECUTE SUCCEEDED` cả khi lọc ra 0 bài. Bài thử "xuất" chỉ tìm chữ "Đã xuất xong" nên bỏ qua lỗi lưu vào Tệp.
+- **Cách sửa:** `cai-ipad.sh` đòi cây sạch, đúng SHA đã qua đủ chặng; mỗi bài phải có kết quả riêng; bài thử kiểm tệp lưu ra (tồn tại, số khung, thời lượng), app hiện phiên bản và SHA.
+- **Ảnh hưởng:** iPad của chủ máy có một bản thử, chưa có dự án nào trong đó.
+- **Bài học:** đếm số bài đã chạy rồi mới tin "đạt"; kiểm kết quả thật, đừng tìm chữ trên màn hình.
+
+### 23/12/2026 — Khoá học — kiến thức sai về TIME_WAIT, fragment URL, bộ đếm passkey; slide có khối mã trống (SLIDEAUTH2312)
+- **Triệu chứng:** Networking 4.4 dạy `tcp_fin_timeout` giới hạn TIME_WAIT; Authentication 8.1 dạy token trong fragment rò qua Referer; 7.5 và đề Code Lab `counterOk` coi bộ đếm 0 rồi 0 là bản sao (làm theo là chặn mọi người dùng passkey đồng bộ); Nginx 9.4 nói TIME_WAIT nằm ở cả hai máy; hai slide có khung mã đen trống, 43 bìa bị biểu tượng che chữ.
+- **Nguyên nhân:** viết theo trí nhớ, không đối chiếu tài liệu gốc. Khối mã trống vì deck tìm dòng kết thúc từ đầu tệp nên trúng dòng cùng chữ ở phía trên (`created_at` của bảng khác, `next();` trong chú thích). Mọi bộ đo slide đều bỏ qua bìa.
+- **Cách sửa:** sửa bài, lời giảng, slide, đề Code Lab theo tài liệu kernel, RFC 9700, WebAuthn, RFC 9204; dựng lại 22 trang của 12 bộ ở đường `v2`; hộp đính chính cho ba video. `kiem-slide.test.mjs` báo đỏ khi khối mã trống; thêm `scripts/_kiem-bia-slide.mjs`; biểu tượng bìa tự né tiêu đề (`_bia-voi.mjs`, tám khuôn dùng chung), `_render-slides.mjs` báo đỏ khi bìa còn bị đè. `_pr-chung.mjs` từng nạp khuôn bằng đường tuyệt đối tới kho chính, nên worktree khác dùng nhầm khuôn; đã đổi sang đường tương đối.
+- **Ảnh hưởng:** người học nhớ sai một thiết lập kernel và viết phép kiểm passkey chặn nhầm người thật. 43 bìa đã dựng lại (`docs/bia-de-chu-2312.md`); còn 5 video chờ sửa (`docs/video-can-sua-2312.md`).
+- **Bài học:** hai con số bằng nhau (60 và 60) không phải bằng chứng thiết lập này điều khiển thứ kia; câu nào nói "X làm Y" thì mở tài liệu gốc của X.
+
+### 23/12/2026 — Khoá học — 179 link trong bài trỏ tới tệp chưa từng có trên kho (LINKHONG2312)
+- **Triệu chứng:** rà gần 270.000 link: 2 gói lab, 25 slide bài mở đầu khoá AI Coding, 62 slide khoá Authentication và TypeScript, 90 hình minh hoạ (WDP301, MMA301, Web Security…) là 404.
+- **Nguyên nhân:** ba kiểu khác nhau: soạn xong quên tải lên; phần giảng có nhiều mục hơn bộ slide; đặt sẵn thẻ ảnh rồi không vẽ. Không có bước nào đối chiếu link với kho.
+- **Cách sửa:** đưa lên hai gói và 25 slide có nguồn; đóng gói lời giải khoá Đọc code cũ (bài 9.1 bảo dùng mà không có chỗ tải) kèm `dung-nen.sh`. Thêm `scripts/kiem-link-tai.mjs` (`npm run link:kiem`). Gỡ 90 thẻ ảnh chưa vẽ (danh sách hình cần vẽ ở `docs/hinh-can-ve-2312.json`). `scripts/kiem-slide.test.mjs` nay báo đỏ khi bài gắn trang vượt quá bộ slide hoặc tiêu đề mục giảng khác tiêu đề slide, không cần mạng. Xếp lại lời giảng 53 bài (Authentication, TypeScript, Networking).
+- **Ảnh hưởng:** người học thấy ô ảnh vỡ hoặc không tải được lab.
+- **Bài học:** test chạy xanh ở ngày soạn vẫn có thể đỏ sau vài tuần: test đồng thời TV-98 dùng ngày thật nên hỏng từ 30/11. Test có hạn trả thì cố định ngày.
+
+### 23/12/2026 — Code Lab OSG202 Nâng cao 1 — luật tự đặt mà không nói là mô hình, và một câu trái với đề khác (MOHINHOSG2312)
+- **Triệu chứng:** đề ballooning và di trú trực tiếp dễ làm người học tin hypervisor thật chạy đúng như vậy; đề trap-and-emulate nói PUSHF, POPF gây trap, trái với bảng x86 cũ ở module sau; đề chọn phương án không nói xử lý khi bằng giá nên chấm oan.
+- **Nguyên nhân:** `osg202-on-n1`, `osg202-slide-osg7-1`, `osg202-n1-1-cloud-container` đơn giản hoá để viết được hàm mà không ghi giả định vào đề.
+- **Cách sửa:** ghi rõ mô hình và giả định ở đầu đề (VI + EN), nói rõ cách chọn khi bằng giá, thêm 4 ca kiểm cho 4 bài sai từng lọt.
+- **Ảnh hưởng:** chưa lên web.
+- **Bài học:** luật nào do người ra đề đặt thì nói thẳng là mô hình và nêu máy thật khác ở đâu; hai đề cùng chương phải dùng cùng giả định.
+
+### 23/12/2026 — Dây chuyền video — làn dựng bị giết ở bước ghép tiếng cuối tập (GHEPTIENG2312)
+- **Triệu chứng:** 09:08, 09:56 và 10:36 hai làn dựng bị giết vì hết bộ nhớ khi hình đã dựng gần xong; `prna-8-1` làm lại ba lượt, `jgc-10-1` mất 51 phút.
+- **Nguyên nhân:** tập có từ 32 track tiếng thì Remotion (`renderer/dist/merge-audio-track.js`) ghép mỗi nhóm 10 track thành một wav dài bằng cả tập, gần như toàn im lặng. `prna-8-1` có 235 track nên ra 24 tệp × 261 MB = 6,3 GB. Từ 23/12 thư mục tạm nằm ở `/dev/shm`, tức là trong RAM và tính vào trần 7 GB của làn.
+- **Cách sửa:** `xuat/ghep-tieng-thua.cjs` (nạp khi gọi `remotion render`) trả lại vùng toàn byte 0 của từng tệp ngay khi ghép xong nhóm, và cho bước ghép cuối của hai làn xếp hàng. Phần tạm giảm từ 6,8 GB còn 1,1 GB, tệp tiếng ra trùng mã băm với cách cũ. Tập làm hết bộ nhớ hai lần được ghi vào `scratchpad/render-het-ram.txt` và hàng bỏ qua.
+- **Ảnh hưởng:** năm lượt dựng phải làm lại, không hỏng video nào đã xong.
+- **Bài học:** dời thư mục tạm vào RAM thì phải đo hết cả lượt, kể cả phút cuối; lượt đo trước chỉ xem lúc dựng hình.
+
+### 23/12/2026 — Dây chuyền video — máy L4 bị Colab thu giữa lúc đang chạy (L4THU2312)
+- **Triệu chứng:** 04:22 và 04:44 mất phiên GPU, mỗi lần bỏ 11 việc giọng và 3 tập đang dựng.
+- **Nguyên nhân:** chưa chứng minh. Nghi do từ 02:41 mọi lệnh đi đường tệp, nhân Jupyter im lặng nên Colab coi máy là rỗi dù GPU chạy 100%.
+- **Cách sửa:** chương trình quản việc (`tho-lenh3.py`) chạy tiền cảnh trong một ô, tự sinh việc đọc và dựng, in tiến độ thật; lưu các câu đã đọc về máy nhà mỗi phút để giao lại không phải đọc từ đầu. Máy thuê 04:46 sống trên 80 phút.
+- **Ảnh hưởng:** mất khoảng 40 phút công của L4, không hỏng tập nào.
+- **Bài học:** đổi cách giao việc cho máy thuê thì theo dõi luôn thời gian sống của máy, không chỉ tốc độ.
+
+### 23/12/2026 — Dây chuyền video — máy nhà hết RAM vì ba tập có video nhúng dựng cùng lúc (RAMNHA2312)
+- **Triệu chứng:** 04:13 hệ thống giết llama-server và coredns của một cụm kind; 04:18 tải lên 239, swap đầy.
+- **Nguyên nhân:** thêm làn dựng thứ ba, cả ba nhận tập `ctw-*` có video nhúng; Remotion mặc định dùng tới nửa RAM làm bộ đệm khung; sau đó còn chạy tsc chồng lên.
+- **Cách sửa:** còn 2 làn, mỗi làn `MemoryMax=7G`, `MemorySwapMax=0`; `--offthreadvideo-cache-size-in-bytes` 1 GB (`LAM_BAI_VID_CACHE`). Đỉnh mỗi làn sau sửa 5,9 GB.
+- **Ảnh hưởng:** dịch vụ khác trên máy nhà gián đoạn khoảng 1 phút; ba tập dựng lại từ đầu, không bản hỏng nào lên web.
+- **Bài học:** thêm làn thì đặt trần RAM trước, và thử bằng tập nặng nhất chứ không phải tập trung bình.
+
+### 23/12/2026 — Dây chuyền video — dựng chậm 60–100 phút mỗi tập, tăng số tab không nhanh hơn (DUNGCHAM2312)
+- **Triệu chứng:** 3, 6 hay 12 tab đều mất khoảng 80 giây cho 900 khung; ổ đĩa bị ghi 300–800 MB/s.
+- **Nguyên nhân:** nghẽn ở một trình duyệt; Chrome để bộ nhớ dùng chung của từng khung trong `TMPDIR` trên ổ đĩa.
+- **Cách sửa:** nhiều tập song song, mỗi tập 4 tab; `TMPDIR` ở `/dev/shm`. Từ 1,7 lên 5–6 tập/giờ.
+- **Ảnh hưởng:** không ảnh hưởng chất lượng video.
+- **Bài học:** đo từng nút thắt trước khi thêm luồng.
+
+### 23/12/2026 — Dây chuyền video — tập đọc xong nằm chờ tới 45 phút mới được dựng (DANGKY2312)
+- **Triệu chứng:** 02:45–03:30 có 9 tập đạt giọng mà không vào hàng dựng.
+- **Nguyên nhân:** `sau-giong.sh` chờ `dang-ky.mts` quét khoảng 5.500 kịch bản, trong khi bước dựng không cần kết quả đó.
+- **Cách sửa:** thả vào hàng ngay, `dang-ky` chạy nền một lượt sau.
+- **Ảnh hưởng:** chỉ chậm.
+- **Bài học:** đặt việc nặng không ai chờ ra khỏi đường chính.
+
+### 23/12/2026 — Cửa kiểm kịch bản — lỗi kiểu của tập mã `mma-d1-7`, `wdp-d4-3` lọt qua (LOCTSC2312)
+- **Triệu chứng:** 5 tập đã dựng vẫn còn lỗi tsc: mma-d3-3, mma-d3-7, mma-dieu-kien, wdp-d6-2, wdp-d6-3.
+- **Nguyên nhân:** biểu thức lọc trong `cong-agl.sh`, `cong-tsc-xa.sh` chỉ nhận mã dạng số-số.
+- **Cách sửa:** lấy mã theo tên thư mục `src/bai/<mã>/`; sửa kiểu cả 5 tập; thêm `tsconfig.jp.json`.
+- **Ảnh hưởng:** xem khung hình wdp-d6-2 thì đúng, bốn tập kia chỉ sai khai kiểu; không dựng lại.
+- **Bài học:** bộ lọc không khớp thì phải báo, đừng coi là đạt.
+
+### 23/12/2026 — Bước sau giọng — tập kẹt vì máy nghe chép số bằng chữ số (CHEPSO2312)
+- **Triệu chứng:** "mười bốn phẩy sáu phần trăm" bị chấm 0,79 vì máy nghe ghi "14,6%", cả tập nằm ở "cần soát".
+- **Nguyên nhân:** so chuỗi ký tự, không so giá trị.
+- **Cách sửa:** `so_khop.py` bung số ra mọi cách đọc đúng giá trị rồi so từng từ hai chiều, kể cả đơn vị; khác một từ là vẫn phải soát. Có phép thử, câu được tha ghi ở `tha-so.log`.
+- **Ảnh hưởng:** khoảng 1/4 số câu bị giữ gần đây thuộc loại này.
+- **Bài học:** nới một cửa kiểm thì nới theo điều kiện chứng minh được, kèm ca sai phải bị chặn.
+
+### 23/12/2026 — Code Lab OSG202 — ba đề để lọt bài sai, có một lỗi bảo mật (LOTOSG2312)
+- **Triệu chứng:** bộ lọc gói tin không so địa chỉ đích vẫn đạt; bài chia việc xoay vòng cho pool vẫn đạt; tra tên dừng ở 7 hoặc 9 liên kết vẫn đạt.
+- **Nguyên nhân:** ca kiểm trong `osg202-slide-osg9-2`, `osg202-cs3-on`, `osg202-slide-osg11-1` không ca nào để riêng điều kiện đó quyết định kết quả; người viết chỉ thử các bài sai tự nghĩ ra.
+- **Cách sửa:** thêm 4 ca kiểm, đưa các bài sai này vào `sai` để bộ dựng báo đỏ nếu lọt lại.
+- **Ảnh hưởng:** chưa lên web.
+- **Bài học:** mỗi điều kiện và mỗi con số trong đề cần một ca mà chỉ riêng nó làm đổi kết quả; thử bỏ từng điều kiện khỏi lời giải.
+
+### 23/12/2026 — Khoá Đọc code cũ — hai gói lab `legacy-express`, `legacy-spring-api` bấm tải là 404 (GOITAI2312)
+- **Triệu chứng:** link tải ở bài 3.1, 4.x, 7.2 và 9.1 trả 404. Phát hiện lúc rà mọi gói tải về trên R2.
+- **Nguyên nhân:** tháng 11 soạn bài xong nhưng chưa đẩy gói; việc chỉ ghi trong `_KE-HOACH.md`, không có bước nào thử link.
+- **Cách sửa:** đóng gói từ nguồn, chạy thử (Node 14 lên cổng, Spring 8/8 test), tải lên R2. Cùng lượt: `legacy-thu-vien-v2.zip` và Lab 9 PostgreSQL `labs/v2/` chỉ mở cổng ở 127.0.0.1. `scripts/upload-academy-file.mjs` nay từ chối ghi đè khoá đã có.
+- **Ảnh hưởng:** ai học Chương 3, 4, 7, 9 của khoá này từ 24/11.
+- **Bài học:** bài có link tải thì thử link đó trên web thật trước khi báo xong.
+
+### 23/12/2026 — Test — bộ kiểm trước khi đẩy đỏ vì một phép đo dưới 5 ms (TAIMAY2312)
+- **Triệu chứng:** sau lượt chín, `npm test` báo hỏng ở `toMau.test.ts`, trong khi lượt kiểm trước đó xanh và chạy lại ba lần đều đạt.
+- **Nguyên nhân:** test đo MỘT lần lấy từ bộ đệm và đòi dưới 5 ms; lúc đó máy Mac tải trên 200 nên hệ điều hành ngắt giữa chừng.
+- **Cách sửa:** lấy lần nhanh nhất trong 20 lần.
+- **Ảnh hưởng:** không có trên web; chỉ làm bước tự đẩy mã bỏ qua.
+- **Bài học:** test theo đồng hồ thì so lần nhanh nhất, hoặc đếm số lần tính lại, đừng tin một lần đo.
+
+### 23/12/2026 — Khoá học, bài 🧰, Code Lab — lệnh CSDL mở cổng ra cả mạng với mật khẩu in sẵn (CONGCSDL2312)
+- **Triệu chứng:** người soát nêu: `-p 1433:1433`, `-p 5432:5432`… cho người cùng Wi-Fi đăng nhập bằng mật khẩu ghi trong bài. Có ở hơn 60 tệp nội dung. Bài 0.2 và Code Lab DBI202 còn dựng hai máy chủ khác tên, khác cổng, khác mật khẩu.
+- **Nguyên nhân:** Docker mặc định gắn cổng vào mọi giao diện mạng; bài Docker 8 dạy đúng điều đó nhưng lệnh cài ở các khoá khác chép từ mẫu phổ biến trên mạng.
+- **Cách sửa:** gắn `127.0.0.1:` cho SQL Server, PostgreSQL, MySQL, MongoDB, Redis, Kafka, SonarQube, Mailpit trong mọi lệnh hướng dẫn; giữ nguyên chỗ cố ý dạy hậu quả của việc mở cổng và câu hỏi đề thi. DBI202 dùng một container `sql-hoc` có volume. Thêm sáu bước Rosetta cho Mac chip Apple, sửa câu nói sai về Atlas Functions, cách xử lý volume MinIO cũ.
+- **Ảnh hưởng:** laptop của người học trên mạng chung; web thật không dùng các lệnh này.
+- **Bài học:** lệnh có mật khẩu in trong bài thì phải viết `-p 127.0.0.1:…`. Quét bằng `git grep` trước mỗi lượt thêm bài cài đặt.
+
 ### 23/12/2026 — Deploy — dựng ảnh frontend hỏng ở bước `prebuild`, tsc và test đều xanh (PREBUILD2312)
 - **Triệu chứng:** lượt chín dừng lúc 03:45, `Cannot find module …/cau-nen/chuGiaoDien`. Web đang chạy không ảnh hưởng vì chưa tráo container.
 - **Nguyên nhân:** `chamCau.ts` thêm `import … from './chuGiaoDien'` (không đuôi). Webpack và tsc hiểu, nhưng `cau-nen:kiem` chạy bằng Node thuần, thiếu móc `nap-ts-alias.mjs` mà `sach-hoc:xuat` đã dùng.
@@ -34,12 +160,82 @@
 - **Ảnh hưởng:** chậm deploy khoảng 15 phút.
 - **Bài học:** không chạy được `next build` trên máy thì ít nhất phải chạy đủ các bước phụ của nó.
 
+### 23/12/2026 — Khoá học — bài còn dạy cài Azure SQL Edge và Azure Data Studio đã ngừng (CONGCUCU2312)
+- **Triệu chứng:** bài cài đặt DBI202 bảo Mac chip Apple chạy `azure-sql-edge`; đề luyện "cài đặt" chấm đúng cho đáp án đó, 49 đề T-SQL in lệnh `docker run … azure-sql-edge`. DBI202 chương 2 và 6, PRJ301, CSI106, PRN232, lộ trình Backend, màn SQL của CT Work khuyên Azure Data Studio.
+- **Nguyên nhân:** Microsoft ngừng SQL Edge 30/09/2025 và Data Studio 28/02/2026; bài soạn từ bản nháp cũ, chỉ `prj301/sec0` cập nhật.
+- **Cách sửa:** đổi sang `mssql/server:2022-latest` kèm Rosetta và `--platform linux/amd64`, công cụ là VS Code + tiện ích mssql. Sửa cả nguồn sinh (`flm-nguon/_repo`, `nguon/_chung.mjs`) rồi sinh lại JSON. Số đo từ máy Edge giữ nguyên, thêm câu "đã ngừng".
+- **Ảnh hưởng:** người học dùng Mac chip Apple. Không đổi câu hỏi đề thi nào.
+- **Bài học:** sửa một công cụ thì tìm tên nó trong cả `content/`, `src/`, `frontend/src` và nguồn sinh, không chỉ bài đang mở.
+
+### 23/12/2026 — Khoá Docker, Next.js — lệnh chạy MinIO trong bài không kéo được ảnh (MINIO2312)
+- **Triệu chứng:** `docker run … quay.io/minio/minio` (Docker 14.2) trả `401 Unauthorized`, `minio/minio` (Next.js 16.4) trả `pull access denied`. Người làm theo dừng ngay lệnh đầu. Bài Docker còn ghi "bản trên quay.io vẫn còn".
+- **Nguyên nhân:** MinIO bỏ ảnh dựng sẵn; quay.io đóng nốt trong tháng 11. Video 14.2 đã phát hiện hôm 13/11 nhưng chữ của bài không được sửa theo.
+- **Cách sửa:** đổi sang `cgr.dev/chainguard/minio`, chạy thật trên máy nhà (live và console đều 200).
+- **Ảnh hưởng:** từ khoảng 13/11 (Docker), từ 24/09 trở về trước (Next.js).
+- **Bài học:** lúc làm video thấy lệnh trong bài hỏng thì sửa bài ngay lượt đó, không chỉ nói trong video.
+
+### 23/12/2026 — Khoá học, lộ trình — dạy công cụ hết vòng đời như còn dùng (CONGCUCU2-2312)
+- **Triệu chứng:** Promtail được khuyên cho máy mới (Observability 2.3, Node.js 15.3, Web Security 9, lộ trình DevOps và Kubernetes); lộ trình cài PostgreSQL bằng chart Bitnami; SDN302 kể Atlas App Services là BaaS đang chạy; bài cài IntelliJ bảo tìm bản "Community" không còn trên trang tải; Kaniko, ingress-nginx, Blue Ocean, Play with Docker, Docker Content Trust không ghi đã ngừng.
+- **Nguyên nhân:** không có đợt rà công cụ theo trang chính thức; tên công cụ nằm rải trong chữ nên không ai thấy lúc hãng đổi.
+- **Cách sửa:** đối chiếu trang của từng hãng rồi đổi sang Grafana Alloy, chart còn bảo trì, một bản tải IntelliJ, BuildKit rootless, Gateway API, cosign. Tên mới của SonarLint, Azure AD, OWASP ZAP ghi kèm tên cũ. Lab còn dùng Promtail thì giữ, thêm ô nhắc.
+- **Ảnh hưởng:** chữ của khoảng 20 khoá. Video chưa sửa, xem `docs/video-cong-cu-cu.md`.
+- **Bài học:** mỗi quý rà lại danh sách công cụ trong `content/bo-cong-cu/cong-cu.json` với trang chính thức.
+
+### 23/12/2026 — Code Lab PRO192 — luật soi mã chấm oan bài đúng, và có luật không bao giờ chạy (LUATPRO1922312)
+- **Triệu chứng:** bài đúng viết `final private`, đổi thứ tự khai báo, tham số `final`, Scanner gán trong khối static, hàm riêng `now()`, hay bảng mã `"UTF-8"` đều bị trượt. Ngược lại, viết sẵn `"MEMBER"` trong registry (CS7 đề 1) vẫn đạt.
+- **Nguyên nhân:** luật là biểu thức chính quy khớp đúng một cách viết. Máy chấm `_cham-mau.mjs` xoá nội dung chuỗi trước khi soi, nên ba luật có dấu `"…"` không bao giờ khớp. Bộ dựng chỉ thử bài sai, chưa thử bài đúng viết kiểu khác.
+- **Cách sửa:** nới 6 luật của 3 module mới và 20 luật của các đề cũ (cộng luật chung L3), thêm cờ `chuoi` để soi cả chữ trong chuỗi; `_dung.mjs` có bước ⑥: `dung` = bài đúng viết kiểu khác phải ALL CHECKS PASSED. Bịt thêm 5 chỗ để lọt bài sai.
+- **Ảnh hưởng:** các đề cũ đang trên web, người học làm đúng có thể đã bị báo trượt. Lượt soát hai thấy bản nới đầu làm CS2 đề 2, 3, 5 để lọt bài sai mà luật cũ bắt được; đã siết lại. Chấm lại 155/155 đề, 51/51 bài sai bị bắt, 21/21 bài đúng kiểu khác được nhận.
+- **Bài học:** mỗi luật soi mã cần hai phép thử: một bài sai phải trượt, một bài đúng viết kiểu khác phải đạt. Nới một luật thì thử lại chính bài sai mà luật cũ từng bắt.
+
+### 23/12/2026 — Testing 10B — Newman thu gọn xanh im lặng với từ nó không biết (NEWMANIM2312)
+- **Triệu chứng:** trong Code Lab 10B, `pm.expect(undefined).to.exist`, `pm.response.to.be.notFound` với phản hồi 201 và cả từ gõ nhầm `to.be.tru` đều xanh; ngược lại bài đúng dùng `jsonBody({…})` hay `at.least` bị chấm oan.
+- **Nguyên nhân:** `content/codelab/testing-practice/nguon/_postman/newman.js` chỉ làm các từ dùng trong bài; đọc một thuộc tính không có trên object JavaScript ra `undefined`, không ném lỗi. `pm.sendRequest` còn tự điền `{{biến}}`, bản thật thì không.
+- **Cách sửa:** Proxy ném lỗi nêu tên từ lạ, thêm các từ thông dụng, bỏ điền biến trong `sendRequest`; `_doi-chieu.mjs` có thêm 36 câu đúng/sai và 5 bài làm viết kiểu khác. Bảy đề thêm ca kiểm vì để lọt bài sai.
+- **Ảnh hưởng:** 7 module, 27 đề, chưa lên web.
+- **Bài học:** làm bản thu gọn của một thư viện thì phần KHÔNG làm phải báo lỗi to, và phải thử cả từ gõ sai.
+
+### 23/12/2026 — Bài 10B.1 — dạy sai vòng đời của `pm.variables.set` (BIENLOCAL2312)
+- **Triệu chứng:** bài, video và câu hỏi nói biến local chỉ sống một lần chạy script.
+- **Nguyên nhân:** `content/courses/testing/s10b/collection-bien.mjs` dòng 22 và 31; số đo trong bài chỉ có một request nên không lộ. Thật ra biến sống hết một lượt chạy collection.
+- **Cách sửa:** sửa bảng VI + EN, câu c2 và gợi ý của Code Lab; video 10B.1 phút 6:34 ghi vào danh sách cần sửa.
+- **Ảnh hưởng:** bài và video đang trên web; người học có thể bị biến của request trước lọt sang request sau mà không hiểu vì sao.
+- **Bài học:** câu nói về vòng đời phải đo với ít nhất hai request trong cùng một lượt.
+
+### 23/12/2026 — Đề thi API Design PT1 câu 25 — lời giải mẫu cho đặt phòng không cần đăng nhập (TOKENTHUAKE2312)
+- **Triệu chứng:** gửi `Authorization: Bearer constructor` vào lời giải mẫu thì nhận 201; câu trả lời 401 lại thiếu `WWW-Authenticate`.
+- **Nguyên nhân:** `content/exams/API-DESIGN-PT1.mjs` tra `TOKENS[token[1]]` trên object thường, nên tên thừa kế như `constructor` cũng có giá trị. Bộ kiểm chỉ thử bài sai mình nghĩ ra, không thử tên thừa kế.
+- **Cách sửa:** `Object.hasOwn`, thêm ca `Bearer constructor` và header bắt buộc của RFC 9110; hai lỗi này thành bài sai mẫu trong `_lib/api-design-dung.mjs`.
+- **Ảnh hưởng:** chưa lên web (nhánh chưa gộp); người học chép theo sẽ mang lỗ hổng vào code thật.
+- **Bài học:** tra khoá do người ngoài gửi thì dùng Map hoặc `hasOwn`; ca kiểm đăng nhập luôn có một tên thừa kế.
+
+### 23/12/2026 — Đề thi API Design — dạy sai chuẩn ở bốn chỗ, và một câu có thể treo trang (DEAPICHUAN2312)
+- **Triệu chứng:** PT1 câu 11 nhận `status` trong body làm trường để quyết định (RFC 9457: chỉ tham khảo); PT3 câu 25 nhớ id trước khi áp dụng sự kiện nên lỗi giữa chừng là mất sự kiện; PE câu 4 thiếu HEAD trong `Allow`; PE câu 5 in 11 MB trong 4 giây khi `consume` luôn ném lỗi.
+- **Nguyên nhân:** viết theo trí nhớ, không mở lại RFC; `drain()` lặp tới khi hàng đợi rỗng mà không có trần.
+- **Cách sửa:** đổi phương án thành `code`, đảo thứ tự áp dụng rồi mới nhớ (kèm ca JSON hỏng gửi lại), `GET, HEAD, PATCH`, trần 20 lượt; thêm trường `dung` (bài đúng theo cách khác phải ra cùng output) cho cả 11 câu lập trình.
+- **Ảnh hưởng:** 5 đề API Design, chưa lên web.
+- **Bài học:** câu nói tới chuẩn thì mở chuẩn ra đọc; vòng lặp chạy code của người học luôn phải có trần.
+
 ### 23/12/2026 — Lộ trình + bài học — hình minh hoạ là ảnh chụp ẩn dụ, trang chính trùng khối "Toàn cảnh" (HINHSAI2312)
 - **Triệu chứng:** chủ máy thấy /roadmap rối và trùng; ảnh thuyền, đàn, tủ lạnh trong bài không giúp hiểu bài.
 - **Nguyên nhân:** hiểu "ảnh minh hoạ" thành ảnh chụp do AI vẽ, sinh hàng loạt rồi đưa lên mà chưa cho xem mẫu; khối mới chồng lên danh sách cũ thay vì thay thế.
 - **Cách sửa:** bỏ khối Toàn cảnh và mọi ảnh chụp ở lộ trình; gỡ 224 hình khỏi `content/lesson-images` (tệp trên kho còn nguyên, kê khai lưu riêng), giữ một hình của bài `auth.log`.
 - **Ảnh hưởng:** 8 khoá, từ lượt tám (01:42 23/12). Không mất chữ hay bài nào.
 - **Bài học:** hình trong bài phải là sơ đồ, mô phỏng, code, tính toán. Đổi kiểu hàng loạt thì gửi vài mẫu, được duyệt mới nhân ra.
+
+### 23/12/2026 — Backend + script — tìm tài khoản quản trị bằng tên viết cứng, web thật không khớp (NHAPNHAC2312)
+- **Triệu chứng:** nhập nhạc `--ghi` báo "Không tìm thấy tài khoản quản trị" dù trang quản trị vẫn dùng bình thường. Lượt chạy thử bỏ qua bước này nên không lộ.
+- **Nguyên nhân:** `requireAdmin` bỏ tiền tố `ROLE_` và không phân biệt hoa thường, còn script, cron nhắc Pro (`cron.service.ts`), email góp ý (`gopY.service.ts`), thống kê `cheDoQuyen.ts`, `deepdive-seed.mjs` so `in: ['ADMIN','ROLE_ADMIN']`. Lần đầu mình sửa theo suy đoán "thiếu ADMIN" và vẫn hỏng.
+- **Cách sửa:** một nơi duy nhất `src/utils/vaiTroQuanTri.ts` (không phân biệt hoa thường), mọi truy vấn dùng chung; test cấm viết cứng lại.
+- **Ảnh hưởng:** 56 bài nhạc nhập trễ; email góp ý và lời nhắc sắp hết Pro có thể chưa từng gửi được trên web thật.
+- **Bài học:** đọc chỗ quyết định quyền (`requireAdmin`) trước khi sửa, đừng suy từ các truy vấn khác. Truy vấn trả rỗng mà chỉ ghi log thì lỗi nằm im rất lâu.
+
+### 23/12/2026 — Khoá học, Code Lab, phòng thi — mốc 524 của Cloudflare ghi 100 hoặc 120 giây, có chỗ nói "không phải hằng số chính thức" (NET524B-2312)
+- **Triệu chứng:** cùng một giới hạn mà mỗi khoá ghi một kiểu: "mặc định 100 giây", "mặc định ~120 giây", "100 giây ở gói cũ", "không phải con số chính thức".
+- **Nguyên nhân:** các khoá soạn ở những thời điểm khác nhau, chép theo trí nhớ vận hành; hãng đã đổi mốc mà không ai dò lại.
+- **Cách sửa:** đọc từng chỗ, sửa 18 tệp sang "mặc định 125 giây, chỉ gói Enterprise đổi được" theo trang Connection limits của Cloudflare (tra 23/12/2026). Giữ nguyên log, output lab, tham số mô phỏng 100 giây (có ghi chú) và các câu "khoảng 100–125 giây".
+- **Ảnh hưởng:** người học 6 khoá, 2 bài Code Lab, 1 đề kiểm tra; video và slide cũ chưa làm lại, danh sách giao riêng.
+- **Bài học:** con số của nhà cung cấp nên nằm một chỗ và có ngày tra, các bài khác trỏ về.
 
 ### 23/12/2026 — Script nhập nhạc — chạy `--ghi` trên web thật báo "Không tìm thấy tài khoản quản trị", không nhập bài nào (NHAPNHAC2312)
 - **Triệu chứng:** lượt chạy thử (không ghi) báo 56/56 bài ổn, tới lượt `--ghi` thì dừng ngay, chưa ghi gì.
@@ -75,6 +271,20 @@
 - **Cách sửa:** commit 6ec21b4f2: nhận tên có đúng hai vế khác rỗng, thiếu một vế vẫn báo lỗi.
 - **Ảnh hưởng:** 4 khoá, từ lượt tám tới lần seed sau.
 - **Bài học:** đổi dạng một trường nội dung thì chạy seed thật trên CSDL tạm cho đúng các khoá vừa đổi, không chỉ chạy tsc.
+
+### 23/12/2026 — Khoá Spring, Java, PostgreSQL — sáu bài gốc thiếu điều kiện, bài phân quyền không cho thấy chỗ bật ổ khoá (GTDOT3-2312)
+- **Triệu chứng:** bài Spring 9.6 dạy `@PreAuthorize` mà `@EnableMethodSecurity` chỉ nằm trong một gạch đầu dòng, trỏ về bài 9.3 nơi không hề có mã đó; làm theo mà quên thì STUDENT vẫn nhận 200. Bài 8.3 nói đổi placeholder "không bao giờ được áp", sai với tệp `R__`.
+- **Nguyên nhân:** kết luận đo trên một trường hợp (tệp `V4`, đối số hằng số, `maxage` chưa chạm `maxsize`) được viết thành câu chung.
+- **Cách sửa:** 9.6 có mã bật, hộp bẫy và bước gọi thử phải ra 403; thêm điều kiện ở 8.3, 6.3, 9.2, Java 12.2, PostgreSQL 12.1; sửa 9 bài giáo trình tương ứng và 5 chỗ nhẹ. Người soát chạy lại trên Spring Boot 4.1.2, Flyway 12.4.0, PostgreSQL 18.4, JDK 21.
+- **Ảnh hưởng:** sáu bài gốc đang chạy trên web; người học bài 9.6 có thể để hở quyền mà không biết.
+- **Bài học:** dạy một chốt bảo mật thì phải kèm cách bật và một phép thử cho thấy nó thật sự chặn.
+
+### 23/12/2026 — Khoá Mạng — dạy lỗi 524 theo mốc cũ "khoảng 100 giây" và nói 502 là "proxy tới được backend" (NET524-2312)
+- **Triệu chứng:** 11 tệp của khoá Mạng ghi Cloudflare cắt ở ~100 giây; bài 8.4, 10.4 và quiz chương 10 định nghĩa 502 là "tới được backend nhưng trả lời hỏng", trong khi lab của chính bài cho 502 khi không ai nghe ở cổng.
+- **Nguyên nhân:** nội dung chép theo tài liệu cũ, không đối chiếu lại trang của hãng; định nghĩa 502 rút gọn làm mất trường hợp không nối được.
+- **Cách sửa:** đổi sang "125 giây, mức mặc định" theo trang Error 524 của Cloudflare (tra 23/12/2026), sửa định nghĩa 502 ở bài 8.4, 10.4, quiz 10.5 và lời giảng theo slide.
+- **Ảnh hưởng:** người học khoá Mạng; tiếng và hình của video 8.1, 8.4, 10.4 vẫn nói mốc cũ, vài khoá khác cũng còn nhắc.
+- **Bài học:** con số của nhà cung cấp thì phải kèm ngày tra và link nguồn, vì họ đổi mà không báo.
 
 ### 23/12/2026 — Khoá học (trang bài kiểu giáo trình) — bấm nút giữa ở "Tự kiểm tra" là gần như đúng hết (DAPANGIUA2312)
 - **Triệu chứng:** 463/532 câu có đáp án đúng ở vị trí thứ hai, và 86% câu ở năm khoá lớn có đáp án đúng là phương án dài nhất. Người học không cần hiểu bài vẫn đúng.
@@ -4322,3 +4532,283 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** gói tải `frontend/public/tai-lieu/<khoá>-tep-bai.zip` + hộp hướng dẫn trong bài; soát trọn 4 khoá, sửa lỗi kiến thức hai ngôn ngữ; cân lại quiz; ghim `js-yaml@4`; đổi `URL.pathname` sang `fileURLToPath`.
 - **Ảnh hưởng:** nội dung 4 khoá; vài video đã dựng còn nói theo bản cũ (danh sách trong báo cáo soát).
 - **Bài học:** bài lab phải chạy lại trong thư mục trống chỉ với những gì bài đưa ra; khoá jenkins-gitlab-ci và kubernetes còn dòng `npm install js-yaml` chưa ghim.
+
+## 23/12/2026 — Trang học bản EN còn nhiều khối tiếng Việt; mã trong bảng bị bẻ giữa chữ, mã trong câu mờ ở nền sáng (HOCEN2312)
+- **Triệu chứng:** người dùng EN thấy sổ tay 3 dòng, câu tự kiểm, quiz chương, mục lục video, tài liệu và câu hỏi theo slide bằng tiếng Việt; ô bảng hẹp hiện "CONFIRME / D"; mã trong câu văn gần như không đọc được ở giao diện sáng.
+- **Nguyên nhân:** các khối đó viết cứng tiếng Việt; `word-break: break-word` áp cả cho mã trong bảng; `.rich-content code` chỉ có một màu chữ dành cho nền tối.
+- **Cách sửa:** `frontend/src/lib/noi.ts` chọn chữ theo ngôn ngữ trang cho các khối của trang học; câu do nút gửi vẫn là tiếng Việt vì máy chủ nhận theo từng chữ, chỉ phần hiện ra được dịch (`cauHienThi.ts`). Bảng cuộn ngang, mã chỉ xuống dòng ở khoảng trắng. Thêm màu mã cho nền sáng.
+- **Ảnh hưởng:** mọi bài học. Nội dung bài do giảng viên viết không đổi.
+- **Bài học:** quét chữ tiếng Việt trên toàn bộ tệp trang học nạp vào, không chỉ tệp của trang.
+
+## 23/12/2026 — Sơ đồ trong bài nền đen cứng, chữ chìm và tên bị cắt đuôi ở giao diện sáng (SODOSANG2312)
+- **Triệu chứng:** bài SWP391 3.11 nền sáng, cửa sổ hẹp: sơ đồ nền đen, nhãn xám trên xám, tên trạng thái mất chữ cuối ("PENDING_APPROVA").
+- **Nguyên nhân:** `mermaidRuntime.ts`, `MermaidDiagram.tsx`, `ExamRichContent.tsx` luôn đặt chủ đề tối; nhãn là HTML nên CSS của bài đổi màu và cỡ chữ sau khi mermaid đã đo khung; hình bị ép theo bề ngang màn hẹp.
+- **Cách sửa:** một bộ vẽ chung `frontend/src/lib/soDo/`: theo sáng/tối và vẽ lại khi đổi, nhãn là chữ SVG đo sau khi phông tải xong, hình nằm trong shadow root nên CSS của bài không chạm tới, chữ dưới mức AA tự đổi màu, cuộn ngang và xem toàn màn hình. CT Work dùng chung hàng đợi vẽ.
+- **Ảnh hưởng:** mọi sơ đồ ở bài học, đề thi, chat, blog, Exp Hub. Vẽ thử hơn 800 sơ đồ trong kho ở cả hai chế độ: không chữ nào tràn khung hay dưới AA. Sửa kèm một sơ đồ sai cú pháp ở khoá fullstack-project 8.3.
+- **Bài học:** hình vẽ sẵn chèn vào bài phải tách khỏi CSS của bài, và phải xem ở cả hai chế độ màu.
+
+## 23/12/2026 — Khoá học dạy tên cấu hình lỗi đã bị gỡ ở Spring Boot 4 (TENLOIBOOT42312)
+- **Triệu chứng:** Spring 1.4 và 10.3, Debug 2.5, Dự án fullstack 2.1, Bảo mật web chương 10 bảo giữ `server.error.include-*` ở `never`; ở Boot 4.1.2 đặt tên này thành `always` thì không có gì đổi.
+- **Nguyên nhân:** Boot 4.0 chuyển sang `spring.web.error.*` và gỡ tên cũ; các bài dùng tên của Boot 3, riêng Spring chương 5 đã đúng.
+- **Cách sửa:** đổi sang `spring.web.error.include-stacktrace|include-message`, ghi kèm tên cũ của Boot 3, cả VI và EN. Bảo mật web chương 11 nói rõ Boot 3 nên giữ nguyên.
+- **Ảnh hưởng:** chỉ nội dung; mặc định `never` vẫn an toàn, nhưng người rà cấu hình bằng `git grep` theo bài sẽ tìm nhầm tên.
+- **Bài học:** tên thuộc tính phải đối chiếu `spring-configuration-metadata.json` của đúng phiên bản, rồi chạy thử: Boot bỏ qua tên lạ mà không báo.
+
+## 23/12/2026 — Bảng xem trước của bài: mất dấu cách trước ".class", bản Việt và bản Anh ra hai mục khác nhau (RUTKHAINIEM2312)
+- **Triệu chứng:** thẻ thuật ngữ ghi "nằm trong tệp.class", "Khoá:limiter"; PostgreSQL 17.4 bản Việt có "Nhớ 4 điều" còn bản Anh có "Key terms" với hai mục lạc; nhiều thuật ngữ tên dài không hiện.
+- **Nguyên nhân:** `src/services/course/xemTruoc/dom.ts` (`gon`) xoá khoảng trắng trước mọi dấu chấm và hai chấm, kể cả khi dấu đó mở đầu một tên; `rut.ts` bỏ hẳn tên quá 4 từ hoặc từ 60 ký tự và tự chọn loại mục theo từng thứ tiếng. Bản sửa đầu (20ba837f0) còn làm hụt mục ở 13 bản vì mình chưa so bài quiz.
+- **Cách sửa:** chỉ xoá khoảng trắng khi sau dấu không phải chữ hay số; chọn loại mục một lần cho cả hai thứ tiếng; tên dài thì giữ; bốn test trong `rut.test.ts`, có hai bài thật.
+- **Ảnh hưởng:** so trước và sau trên 7.332 bài gồm cả quiz: 527 lượt tăng mục, 0 lượt giảm; số bài lệch loại VI/EN từ 120 còn 74. Cần chạy lại bước đổ bảng xem trước khi deploy.
+- **Bài học:** đổi bộ rút thì so cả kho theo số mục từng bài, gồm quiz; điều kiện "không bài nào ít mục hơn" phải là con số in ra, không phải cảm giác từ mẫu.
+
+## 23/12/2026 — Bài học dạy API và tham số mà bản mới im lặng bỏ qua (LOITHOI2312)
+- **Triệu chứng:** làm đúng theo bài mà không có gì xảy ra và không có lỗi: `propTypes` không cảnh báo, `defaultProps` ra `undefined`, `connection_limit` trên URL không đổi cỡ pool, `...StyleSheet.absoluteFillObject` làm lớp phủ mất vị trí, `prisma db seed` thoát mã 0 mà bảng trống.
+- **Nguyên nhân:** React 19, Prisma 7, React Native 0.85, Next.js 16, Tailwind 4 và Spring Boot 4 đổi hoặc gỡ các tên này; bài viết theo bản cũ mà không ghi bản nào, còn lệnh cài không ghim phiên bản nên người học nhận bản mới.
+- **Cách sửa:** quét content/courses và content/academy theo hướng dẫn nâng cấp chính thức cùng metadata Boot 4.1.2, chạy thử từng kết luận, ghi rõ bản nào còn đúng và cách viết mới, ghim phiên bản trong lệnh cài; cả VI và EN.
+- **Ảnh hưởng:** chỉ nội dung; 13 khoá và môn, thêm lời giải 5 đề FER202. Cần seed lại. Năm video còn nói theo bản cũ, đã ghi danh sách.
+- **Bài học:** lệnh cài trong bài phải ghim bản lớn; mỗi lần thư viện lên bản lớn thì quét kho theo danh sách "removed" của hãng, ưu tiên thứ bị bỏ qua mà không báo lỗi.
+
+## 23/12/2026 — Câu thi và bài học trỏ vào một tệp chỉ có với một bộ dựng (NEXTSTATS2312)
+- **Triệu chứng:** bốn câu thi Next.js và bài 9.5, 18.1 bảo đọc `.next/diagnostics/route-bundle-stats.json` mà không nói điều kiện; người dựng bằng `--webpack` không thấy tệp. Khi soát lại, tìm chuỗi tên tệp trong gói `next@16.5.3` không ra nên suýt kết luận nhầm là bản mới đã bỏ tệp.
+- **Nguyên nhân:** bài đo trên 16.4.6 với bộ dựng mặc định rồi viết thành quy tắc chung. Còn phép dò chuỗi trong tệp JS không thấy phần mã máy của Turbopack.
+- **Cách sửa:** dựng thật 16.4.6 và 16.5.3, mỗi bản hai bộ dựng: Turbopack có tệp, `--webpack` không có. Câu thi hỏi đại lượng (số byte JavaScript lần tải đầu); tên tệp, phiên bản và bộ dựng chỉ nằm trong lời giải và bài, kèm ngày đo.
+- **Ảnh hưởng:** NEXTJS-FE, FE2, FE4, PT3; số câu, điểm và vị trí đáp án giữ nguyên.
+- **Bài học:** câu thi hỏi kiến thức bền, không hỏi tên tệp; kiểm trên bản mới nhất chứ không chỉ bản lúc soạn; "không tìm thấy chuỗi trong gói" chưa phải bằng chứng, phải chạy lệnh thật.
+
+## 23/12/2026 — Bài "Coming soon" bật tiếng Anh vẫn hiện đề cương tiếng Việt (KHUNGEN2312)
+- **Triệu chứng:** 1.650 bài chưa soạn: dưới "What this lesson will cover" là các ý tiếng Việt; bảng xem trước bản Anh để trống. Bản soát đoán là bộ rút không nhận tiêu đề tiếng Anh.
+- **Nguyên nhân:** `content/courses/_chung/khung.mjs` in cùng một danh sách ý cho cả hai thứ tiếng; bộ rút đã nhận tiêu đề và cố ý bỏ dòng tiếng Việt. Ngoài ra bộ rút không nhận "Lab 1 summary", "Chapter summary" và lấy dòng bảng chấm của bài lab làm khái niệm.
+- **Cách sửa:** khung đọc bản Anh ở `_chung/khung-en/<khoá>.json`, dịch tay 37 bài đầu; `scripts/dich-khung-en.mts` xuất, nhận và kiểm phần còn lại; `rut.ts` nhận thêm tiêu đề và bỏ dòng điểm.
+- **Ảnh hưởng:** 49 bài hết trống; còn 1.618 bài, trong đó 1.613 bài chờ dịch. 10 bài lab ít mục hơn vì bỏ dòng điểm. Cần seed lại các khoá khung và chạy lại bước đổ bảng xem trước.
+- **Bài học:** ô trống ở bản dịch thì xem chữ trong nguồn trước khi sửa bộ đọc.
+
+## 23/12/2026 — Khoá Docker: ".dockerignore cùng luật với .gitignore" và ví dụ dùng chung tầng sai số (DOCKERGOC2312)
+- **Triệu chứng:** đọc lại bài gốc để soạn giáo trình thì thấy: bài 4.1 bảo hai tệp cùng luật mẫu; bài 1.2 nói ba ảnh node và nginx đỡ được 134 MB nhờ chung tầng, và "nối hai byte" thành 391 byte; bài 5.1 nói bộ dựng cũ tính cả giờ sửa file; bài 1.1 vừa nói Docker 29 cấp namespace time vừa nói Docker không dùng.
+- **Nguyên nhân:** số ví dụ viết tay từ bản đầu của khoá, không đo. Manifest trên Docker Hub ngày 23/12 cho thấy node:20-alpine, node:22-alpine và nginx:1.27-alpine không chung tầng nào.
+- **Cách sửa:** `content/courses/docker/s01-mo-hinh.mjs`, `s04-dockerfile.mjs`, `s05-cache.mjs` cả hai thứ tiếng: thêm `**/`, thay ví dụ bằng danh sách tầng đọc thật, sửa số byte, bỏ câu về bộ dựng cũ. Sau bản soát: sửa nốt câu cùng ý ở Docker 16, Node.js 17.2 (`giang/node-17-2.mjs`), roadmap Docker; thêm `.next` vào tệp mẫu của bài 4.1 cho khớp số đã đo. Khoá Git: 3.1 thêm trường hợp nhánh nằm trong packed-refs, 5.1 bỏ câu "lệnh mạng duy nhất".
+- **Ảnh hưởng:** ai chép nguyên .gitignore sang kho có nhiều dự án con có thể gửi `.env` và `node_modules` của thư mục con vào ảnh. Cần seed lại khoá Docker, Git, Node.js, dự án fullstack và roadmap Docker. Hai video Docker và một video Node.js còn nói luật cũ, đã ghi vào danh sách video cần sửa.
+- **Bài học:** con số minh hoạ cũng phải đo hoặc cộng thử; hai tệp trông giống nhau thì vẫn phải đọc luật riêng của từng tệp.
+
+## 23/12/2026 — Bảng xem trước của bài: lệnh trong câu mất dấu cách, `COPY . .` thành `COPY..` (DAUCACHMA2312)
+- **Triệu chứng:** phần "Nhớ 6 điều" của bài Docker 4.1 hiện `COPY..`; chép ra chạy là hỏng.
+- **Nguyên nhân:** `gon()` trong `src/services/course/xemTruoc/dom.ts` xoá dấu cách trước dấu chấm, phẩy trên cả câu, kể cả đoạn mã nằm giữa hai dấu `.
+- **Cách sửa:** `gon()` chỉ dọn chữ ngoài đoạn mã; thêm một phép thử trong `rut.test.ts`.
+- **Ảnh hưởng:** 762 trên 93.640 lượt rút (`git add .`, `BEGIN ... COMMIT`, `node a.mjs ./b.mjs`…). Không chữ nào mất, chỉ khác dấu cách. Cần chạy lại bước đổ bảng xem trước.
+- **Bài học:** dọn dấu câu cho văn xuôi thì phải chừa đoạn mã ra trước.
+
+## 23/12/2026 — Bảng xem trước của bài: số mũ và chỉ số dưới bị nuốt, 2^(32−p) thành "232−p" (SOMU2312)
+- **Triệu chứng:** bài Mạng 2.1 ghi "số host dùng được = 232−p − 2"; Toán ghi "(xn)′ = nxn−1"; Xác suất ghi "P(B | Ei)". Ngoài ra "optional chaining ?." thành "chaining?.", "UPDATE ... WHERE" thành "UPDATE... WHERE".
+- **Nguyên nhân:** `src/services/course/xemTruoc/dom.ts` ghép chữ trong `<sup>`, `<sub>` như chữ thường; `gon()` coi `?.`, `??`, `...` là dấu câu.
+- **Cách sửa:** `soMu()` ghi 2⁵³, x₁ khi toàn số, còn lại ghi `^` và `_` (2^(32−p), e^x, x_i); dùng cả ở `cauHoi.ts`. `gon()` chừa các ký hiệu trên ra. Thêm một phép thử. Bản soát thêm: chữ dính ngay sau chỉ số thì chèn "·" hoặc dấu cách (`noiMu()`: z_α·σ, log_b a, ∫_a^b e^x dx), bỏ trần 24 ký tự, chỉ số "th" như V_th không còn bị coi là "1st".
+- **Ảnh hưởng:** 996 lượt rút của các môn toán, xác suất, vật lý, mạng hiện sai công thức; so 93.640 lượt trước và sau, không mất chữ nào, hai bài thêm được một mục. Cần chạy lại bước đổ bảng xem trước.
+- **Bài học:** đưa HTML về chữ thường thì thẻ nào mang nghĩa phải đổi sang ký hiệu tương đương, không bỏ đi.
+
+## 23/12/2026 — Quiz, bài và đề PostgreSQL, Redis, Java nói sai bốn ý (QUIZPG2312)
+- **Triệu chứng:** đáp án đúng ghi "log xuống đĩa rồi mới được sửa trang dữ liệu"; "chỉ `VACUUM FULL` mới trả chỗ cho hệ điều hành"; "phiên `idle in transaction` nào cũng ghim ảnh chụp"; "`numeric` làm tròn nửa lên". Đề FE còn bảo chữa phiên ngồi im bằng `pg_cancel_backend`. Redis nói `SET k 42` luôn dùng đối tượng chung; Java nói đối tượng bằng đúng nửa vùng G1 là humongous.
+- **Nguyên nhân:** câu rút gọn trong bài gốc bị chép sang lời giảng, quiz, Code Lab và đề thi, không ai chạy thử từng ý.
+- **Cách sửa:** kiểm bằng PostgreSQL 18.4 và 14.19, Redis 8.2.2, JDK 21 rồi sửa đúng câu trong `content/courses/{postgresql,redis,java-core-chuyen-sau,spring-boot,system-design,van-hanh-he-thong-lon}`, `content/exams/POSTGRESQL-{PT1,PT3,FE}.mjs`, Code Lab PostgreSQL 11.2 và 14.4.
+- **Ảnh hưởng:** không câu nào đổi chữ cái đáp án đúng. Cần seed lại các khoá, đề và Code Lab trên. Video nói theo ý cũ đã ghi vào danh sách video cần sửa.
+- **Bài học:** "luôn", "chỉ", "mọi" trong đáp án thì phải thử trường hợp ngược lại; ý phụ thuộc phiên bản thì ghi phiên bản.
+
+## 23/12/2026 — Quiz hiện nguyên mã HTML (`<code>`, `&quot;`, `&#39;`) và số viết kiểu Việt trong câu tiếng Anh (QUIZMAHTML2312)
+- **Triệu chứng:** quiz Socket.IO, Tailwind, Hệ điều hành… hiện `<code>io.on(&quot;x&quot;)</code>` nguyên văn; câu tiếng Anh của Tailwind ghi "371.550 bytes", người đọc hiểu là 371.
+- **Nguyên nhân:** `LessonQuizPlayer.tsx › ChuCoMa` in chữ thuần, chỉ hiểu dấu `, còn 52 khoá soạn đề theo kiểu HTML như phòng thi (phòng thi dùng `ExamRichContent` nên không lỗi). Số thì chép nguyên từ bản tiếng Việt.
+- **Cách sửa:** `scripts/quiz-viet-lai/loi-may.mjs` đổi `<code>` thành dấu `, giải mã thực thể, đổi dấu số ở nửa tiếng Anh; `ChuCoMa` nhận thêm cặp `` `` `` cho mã có sẵn dấu `.
+- **Ảnh hưởng:** 491 câu, 781 chuỗi ở 52 khoá; so lại 671 khoá với bản cũ, không chuỗi nào khác bị đổi, đáp án giữ nguyên. Lên web phải seed lại các khoá này.
+- **Bài học:** cùng một kiểu dữ liệu mà hai nơi hiển thị khác luật (HTML và chữ thuần) thì phải có phép quét; chạy lại script trên, kho sạch in "TỔNG câu 0".
+
+## 23/12/2026 — Quiz và tên chương Academy hiện ngược ngôn ngữ: chọn tiếng Việt ra tiếng Anh (DAONGU2312)
+- **Triệu chứng:** 1.300 câu quiz ở 57 khoá và hơn 4.300 tên chương, tên bài ở 451 môn Academy hiện tiếng Anh khi chọn VI và ngược lại.
+- **Nguyên nhân:** quy ước là `EN|||VI` (`frontend/src/lib/utils.ts › pickLang`), đợt soạn cũ viết `VI|||EN`. Không có phép kiểm nào soi chiều.
+- **Cách sửa:** đảo lại 8.999 chuỗi, so từng chuỗi với bản cũ. `scripts/quiz-song-ngu.test.mjs` (trong `npm test`) chặn đảo vế, số kiểu Việt ở vế tiếng Anh và mã HTML trong quiz. Đổi luôn số ở 101 câu của 16 đề tự soạn.
+- **Ảnh hưởng:** đảo tên làm 12 môn (DMD301, EAI201…) có chương cũ trùng tên chương tự soạn, `scripts/lib/academy-muc0-flm.mjs` lọc trùng theo tên nên bỏ mất cả chương; nay lọc theo tên và bài chung. Danh sách chương sau ghép giống hệt trước.
+- **Bài học:** đổi một chuỗi hiển thị thì tìm xem có mã nào dùng nó làm khoá không; so cấu trúc sau bước ghép, không chỉ so chuỗi.
+
+## 23/12/2026 — Thân bài tiếng Anh viết số kiểu Việt: "97,8%", "7.677 pages" (SOENTHAN2312)
+- **Triệu chứng:** bản tiếng Anh của 19 khoá ghi 0,95 và 3.550, người đọc tiếng Anh hiểu sai cỡ số; cùng bài lại có số viết đúng kiểu Anh.
+- **Nguyên nhân:** vế EN dịch chữ nhưng chép số nguyên từ vế VI; ba bài lab PostgreSQL còn dựng số bằng `vn()` rồi dùng chung cho cả hai vế.
+- **Cách sửa:** đổi 2.559 chỗ trong chữ thường của khối `ml-en`; lab PostgreSQL có thêm `soEn()`. Không đụng mã, output, IP, phiên bản, toạ độ. `scripts/quiz-song-ngu.test.mjs` nay soi cả thân bài.
+- **Ảnh hưởng:** vế VI giữ nguyên từng ký tự (so lại 2.154 mô-đun với bản gốc). Lên web phải seed lại 19 khoá.
+- **Bài học:** "0,95" đổi được bằng máy, còn "1.349 ms" thì phải xem output của bài mới biết là 1,349 hay 1349.
+
+## 23/12/2026 — Quiz FER202 hỏi Vite và React 17 trong khi đề thi hỏi Create React App và event pooling (QUIZFER2312)
+- **Triệu chứng:** 5 câu ở quiz chương 1 và phần tổng hợp chỉ hỏi Vite; câu SyntheticEvent chỉ dạy "đã bỏ pooling"; 34 câu nâng cao trộn vào quiz mà không có nhãn.
+- **Nguyên nhân:** câu soạn theo React hiện hành, chưa đối chiếu slide của trường và 11 đề FE cũ (Create React App ở 6 đề, event pooling ở 6 đề).
+- **Cách sửa:** `content/academy/fer202/quizFe1.mjs`, `quizFe2.mjs`, `FER202.mjs`: đổi 5 câu sang Create React App, ghi nhãn "Nâng cao, ngoài đề FER202" cho 34 câu, thêm dòng "Đề thi hỏi theo slide" ở bốn bài.
+- **Ảnh hưởng:** cần seed lại FER202. Quiz chương 12, A1, A2, A3 vẫn cần câu nâng cao mới đủ 80% cho chứng nhận.
+- **Bài học:** quiz của môn đại học thì đối chiếu slide và đề cũ trước, bản mới của công nghệ ghi thành chú thích.
+
+## 23/12/2026 — SWP391: bài "Đính chính" nói ngược đề cương FLM mới, bốn lời giải quiz sai số (SWPDECUONG2312)
+- **Triệu chứng:** bài 0.1 và checklist Iteration 1 khẳng định môn không có mốc yêu cầu riêng, trong khi đề cương 04/09/2026 chấm mốc 1 (tuần 3) đúng phần đó. Quiz ghi nhầm slide 6, 16 trang, "13 mô tả về cửa hàng", và "SWP391 không đòi hướng dẫn cài đặt". Trang 1 của bài 7.2 mất tên sản phẩm vì `<<Project…>>` chưa thoát ký tự.
+- **Nguyên nhân:** khoá soạn theo slide giảng viên 2024–2025 rồi coi đó là bản duy nhất, dù `_syllabus-flm/SWP391.json` đã có trong kho.
+- **Cách sửa:** `content/academy/swp391/deCuongMoi.mjs` giữ bảng so sánh hai bản, checklist mốc 1 theo đề cương và bài 0.9; thêm câu nhắc ở bài 0.2, 4.1, 6.1, 7.2; 19 câu quiz ghi rõ nguồn hoặc sửa lời giải.
+- **Ảnh hưởng:** cần seed lại SWP391 (thêm một bài đọc). Video bài 0.1 và checklist vẫn nói theo slide.
+- **Bài học:** môn có hai nguồn khác nhau thì ghi rõ từng nguồn, đừng gọi bản kia là sai.
+
+## 23/12/2026 — Chứng nhận chấm cả câu nâng cao ngoài đề (CNNANGCAO2312)
+- **Triệu chứng:** học FER202 đúng hết câu trong môn vẫn chỉ được 73% ở chương 12 và A1, 47% ở A3, 0% ở A2, nên không bao giờ đủ mốc 80% của chứng nhận.
+- **Nguyên nhân:** `src/services/chungNhan/dieuKien.ts` lấy mọi câu của quiz làm mẫu số, không biết câu nào có nhãn "Nâng cao, ngoài đề".
+- **Cách sửa:** `src/services/course/cauNangCao.ts` nhận nhãn ở một chỗ và chấm lại riêng câu trong môn từ câu trả lời đã lưu; chương toàn câu nâng cao thì bỏ qua. Trang chứng nhận ghi "Câu nâng cao không tính".
+- **Ảnh hưởng:** không migration. Tờ đã cấp giữ nguyên. Lượt làm trước khi đề đổi vẫn theo tỉ lệ đã ghi, muốn tính lại thì làm lại quiz. Quiz không có nhãn cho kết quả y như cũ.
+- **Bài học:** thêm loại câu mới vào quiz thì xem ngay chỗ nào đang lấy điểm quiz để xét điều kiện.
+
+## 23/12/2026 — SWP391 bài 3.11 vẽ sai chuẩn UML ở chấm bắt đầu (SWPTRANGTHAI2312)
+- **Triệu chứng:** sơ đồ đặt phòng có hai mũi tên ra từ chấm bắt đầu và ghi sự kiện trên đó; bài lại dặn "mũi tên nào cũng phải có sự kiện"; từ chối hoặc huỷ lúc chờ duyệt không trả khung giờ.
+- **Nguyên nhân:** soạn theo cú pháp Mermaid cho phép, không đối chiếu ràng buộc của UML và bài SWE202c 4.2.
+- **Cách sửa:** `content/academy/swp391/soDoTrangThai.mjs` dùng hình thoi chọn, nói rõ ngoại lệ ở mũi tên đầu và cuối, thêm entry/exit. `scripts/cau-nang-cao.test.mts` vào `npm test`: nhãn câu nâng cao phải đúng mã môn ở cả hai vế, khoá có quiz phải còn chương được tính.
+- **Ảnh hưởng:** bài chưa lên web. Cần seed lại SWP391.
+- **Bài học:** công cụ vẽ được chưa có nghĩa là đúng ký pháp; bài dạy ra luật thì kiểm chính ví dụ của mình theo luật đó.
+
+## 23/12/2026 — Vế tiếng Anh in tiêu đề, thẻ và bảng bằng tiếng Việt, FER202 lộ dấu "|||" (ENCAULAP2312)
+- **Triệu chứng:** đọc bài bằng tiếng Anh vẫn thấy "Mở bài →", "Đáp án", "Buổi 12", bảng đo của PRF192/CSI106 toàn chữ Việt; bảng fetch/axios ở FER202 11.2 hiện nguyên "yes|||có".
+- **Nguyên nhân:** thẻ, bảng và dòng nguồn viết một hằng số rồi chèn vào cả hai vế; hộp Spring của fullstack-project gọi `spring(false, …)` ở vế EN; `EN|||VI` chỉ được tách ở tựa và quiz, không tách trong thân bài.
+- **Cách sửa:** `scripts/quiz-viet-lai/tu-dien-en.mjs` + `ap-tu-dien-en.mjs` dịch 4.408 đoạn, chỉ ở vế EN; khối dùng chung viết `EN|||VI` và lấy từng vế bằng `ve()`. Bộ đếm có danh sách miễn `MIEN` kèm lý do.
+- **Ảnh hưởng:** chỉ đổi nội dung, vế tiếng Việt giữ nguyên từng ký tự. Cần seed lại các khoá có đổi.
+- **Bài học:** hằng số chèn vào cả hai vế thì phải mang cả hai thứ tiếng ngay từ lúc viết.
+
+## 23/12/2026 — Bài "Slide chương" của bảy khoá hiện chú thích tiếng Việt cho người đọc tiếng Anh (ENGALLERY2312)
+- **Triệu chứng:** chọn EN mà 3.300 chú thích ảnh slide vẫn là tiếng Việt; bộ đếm báo 0.
+- **Nguyên nhân:** `gallery()` đứng ngoài hai khối `ml-en`/`ml-vi` và chỉ nhận một chuỗi; `dem-en-con-viet.mjs` chỉ đọc trong khối `ml-en`.
+- **Cách sửa:** `content/courses/_chung/chu-thich-slide.mjs` nhận chuỗi (HTML y cũ) hoặc cặp `['EN', 'VI']` với một thẻ ảnh; `frontend/src/lib/altAnhSlide.ts` đổi alt theo ngôn ngữ; bộ đếm đọc cả chữ ngoài hai khối.
+- **Ảnh hưởng:** chữ tiếng Việt giữ nguyên, khoá khác không đổi byte nào. Cần seed lại bảy khoá và deploy frontend. Còn 1.164 chú thích cùng kiểu ở web-foundations, Academy và chương 6 github-actions.
+- **Bài học:** bộ đếm chỉ nhìn nơi mình đoán có lỗi thì số 0 của nó không nói lên gì; đếm phần nằm ngoài trước khi báo xong.
+
+## 23/12/2026 — Hơn 1.100 đoạn trong bài và 1.300 chú thích slide vẫn hiện tiếng Việt cho người đọc tiếng Anh (ENTRONGBAI2312)
+- **Triệu chứng:** chọn EN mà bảng thuật ngữ content-creator, thẻ nguồn socket-io/tailwind-css/media-processing, ghi chú FLM của SSA101/VCM202, chú thích slide CS1–CS10 ở Academy vẫn là tiếng Việt hoặc nửa Anh nửa Việt.
+- **Nguyên nhân:** soạn vế EN bằng cách chép vế VI rồi sửa dở; `slide()` của Academy đặt chú thích ngoài hai khối; bảng, thẻ, khối mã viết một hằng số cho cả hai vế.
+- **Cách sửa:** dịch tay từng đoạn (`ap-tu-dien-en.mjs --tu`); `chu-thich-slide.mjs` nhận cặp EN/VI cho cả dạng Academy; `_chung/hai-thu-tieng.mjs` tách `EN|||VI` lúc dựng khoá; `docSlide.ts`, `nutHoiSlide.ts`, `altAnhSlide.ts`, `doanSlide()` đọc được chú thích hai thứ tiếng.
+- **Ảnh hưởng:** vế tiếng Việt giữ nguyên từng ký tự. Cần seed lại các khoá có đổi, deploy cả frontend lẫn backend. Còn 19 chú thích chương 6 github-actions.
+- **Bài học:** dòng nửa Anh nửa Việt lọt bộ đếm vì đường dẫn dài kéo tỉ lệ chữ Việt xuống; phải đọc cả nhóm thẻ cùng kiểu, không chỉ những dòng máy chỉ ra.
+
+## 23/12/2026 — CCT401 bài 3.1 dạy ngược thuật ngữ 直译 (CCT401DICH2312)
+- **Triệu chứng:** bài ghi 直译 là "dịch theo ý nghĩa, không theo từng chữ" và lấy 电脑 → "máy tính" làm ví dụ; cùng khoá, bài tự soạn 3.2 lại ghi đúng (直译 = dịch sát, 意译 = dịch thoát).
+- **Nguyên nhân:** bản soạn đầu chỉ kể hai kỹ thuật 直译 và 音译, gán nghĩa của 意译 cho 直译; `content/academy/CCT401.mjs`, không ai đối chiếu với `_tu-soan/CCT401.mjs`.
+- **Cách sửa:** viết lại phần kỹ thuật đủ 直译, 意译, 音译 ở cả hai vế, sửa quiz 3 (câu 1, câu 3) và mô tả khoá; tách "âm Hán Việt không còn dùng" khỏi "bạn giả"; sửa pinyin 成立于 thành chénglì yú ở bài 5.1.
+- **Ảnh hưởng:** không câu quiz nào đổi đáp án. Cần seed lại CCT401. Đã quét cả kho: các chỗ khác dùng hai thuật ngữ này đều đúng.
+- **Bài học:** một khoá có hai nguồn bài thì thuật ngữ gốc phải đối chiếu giữa hai nguồn.
+
+## 23/12/2026 — course-content-check báo đỏ tên khoá "EN|||VI" mà course-seed đã nhận (TENKHOA2312)
+- **Triệu chứng:** kiểm web-foundations, content-creator ra "course-seed bỏ CẢ KHOÁ" dù khoá đã lên web bình thường.
+- **Nguyên nhân:** luật tên khoá chép tay ở hai tệp; hôm nay `course-seed.mjs` đổi luật, `course-content-check.mjs` thì chưa.
+- **Cách sửa:** luật dời vào `scripts/lib/ten-khoa.mjs`, cả hai cùng gọi; `scripts/ten-khoa.test.mjs` vào `npm test`.
+- **Ảnh hưởng:** chỉ là cảnh báo sai, dữ liệu không hỏng.
+- **Bài học:** bộ kiểm báo trước cho một bước khác thì phải dùng chung mã với bước đó.
+
+## 23/12/2026 — Dòng nguồn FLM ở vế tiếng Anh bị cụt, mất số buổi và tên chủ đề (ENCUT2312)
+- **Triệu chứng:** PFP191, EEI101, SDI101m, NWC204: vế EN chỉ còn "Source: FLM · Syllabus … of 21/08/2026", vế VI vẫn đủ. 157 dòng.
+- **Nguyên nhân:** `NGUON` đổi thành `'EN|||VI'` trong đợt dịch câu lặp, nhưng 122 chỗ nối thêm chữ phía sau; `ve()` coi phần nối là của vế VI.
+- **Cách sửa:** tách `NGUON_EN` / `NGUON_VI`. Đã so 469 dòng nguồn EN với VI: số và phần trích khớp hết. `scripts/hai-thu-tieng.test.mjs` (trong `npm test`) báo đỏ khi nối chữ vào hằng `EN|||VI`.
+- **Ảnh hưởng:** chưa lên web. Cần seed lại bốn môn.
+- **Bài học:** đổi một hằng sang dạng hai vế thì xem hết chỗ dùng nó; so vế VI không đổi chưa đủ, phải so EN với VI.
+
+## 23/12/2026 — Hỏi theo slide: sai ngôn ngữ và gia sư không nhận được phần giảng (SLIDENGU2312)
+- **Triệu chứng:** đọc VI mà danh sách slide hiện tên tiếng Anh (khoảng 2.100 slide), gia sư nhận đoạn giảng tiếng Anh; ngoài ra 22.952 trên 34.324 slide bị máy chủ từ chối mã bộ, gia sư trả lời mà không có phần giảng.
+- **Nguyên nhân:** `docSlide()` và `doanSlide()` lấy bản đứng trước, mà khối EN đứng trước; `docSlideHoi()` chỉ nhận chữ, số và `_.-` nên bỏ "⭐ CS1", "Chapter 2 · Processes"; biểu thức dò chú thích nhảy qua `</p>`.
+- **Cách sửa:** lọc khối của ngôn ngữ kia trước khi tìm (`frontend/src/lib/motNguBai.ts`, `boNgonNguKhac`), khối đang đọc không có slide thì đọc cả bài; mã bộ nhận một dòng tới 80 ký tự; nút "Hỏi slide này" theo ngôn ngữ giao diện.
+- **Ảnh hưởng:** cần deploy cả frontend lẫn backend. Không đổi dữ liệu.
+- **Bài học:** hai đầu cùng truyền một mã thì đo trên dữ liệu thật xem bao nhiêu mã qua được, đừng chỉ thử mã mẫu trong test.
+
+## 23/12/2026 — Cache gia sư trùng khoá giữa các slide, và tin khoá client tự khai (KHOACACHE2312)
+- **Triệu chứng:** hỏi slide 12 có thể nhận câu trả lời của slide 1; gửi một câu bất kỳ kèm `cacheKey` của chip là câu trả lời đó được phát cho mọi người học của bài.
+- **Nguyên nhân:** `khoaCacheSlide()` cắt 40 ký tự rồi `khoaCacheCoVanTay()` cắt còn 30, mã bộ dài làm mất số slide (128.156 trên 190.287 slide trùng khoá trong bài). Máy chủ dùng thẳng `cacheKey` của client, kể cả khi lượt hỏi có lịch sử, đề quiz hoặc tên slide do client đặt.
+- **Cách sửa:** `src/services/courseTutor.cauMau.ts` tự nhận câu mẫu và tự dựng khoá (băm mã bộ + số slide); slide phải có thật trong bài, đoạn video phải đúng một phần của mục lục; câu mẫu thì bỏ lịch sử, đề quiz, mốc xem do client gửi, tên slide và tên đoạn lấy từ dữ liệu. Không khớp thì vẫn trả lời, không đụng cache. Khoá dài được băm thay vì cắt.
+- **Ảnh hưởng:** không migration. Mọi câu trả lời đã lưu trước đó không được đọc lại vì không biết mục nào sạch; mỗi câu mẫu tốn lại một lượt gọi AI. App desktop cũ không gửi `slide` vẫn được nhận từ câu hỏi. Kiểm toàn kho: `scripts/kiem-khoa-slide.mts`.
+- **Bài học:** cache dùng chung thì khoá và mọi thứ đi vào prompt phải do máy chủ quyết định; vừa cột thì băm, đừng cắt.
+
+## 23/12/2026 — Câu trả lời dùng chung ghi từ lượt hỏi có lịch sử tự chế; Phòng thi phát lời giải trước khi kiểm lượt thi (DUNGLAI2312)
+- **Triệu chứng:** "Câu hỏi thường gặp" và bình luận CuongMini có thể chứa câu trả lời bị lịch sử trò chuyện dẫn sai, người đọc sau chỉ thấy câu hỏi. Gửi mã lượt thi bất kỳ tới `/exams/attempts/:id/ai/ask` cũng lấy được lời giải đã có của một câu.
+- **Nguyên nhân:** `luuLuotHoi` đè theo câu chữ, không xét lịch sử, ảnh, đề quiz. `examTutor.service.ts` tra câu có sẵn theo nhãn trước khi nạp lượt thi; nhãn không gồm nút bấm, nên gõ tay đúng chữ "Gợi ý (chưa lộ đáp án)" là lẫn với nút đó. "Hỏi lại mới" ghi đè cache không giới hạn.
+- **Cách sửa:** `courseTutor.luu.ts` chia ba mức lưu (không, thêm, đè) và ghi đè cache tối đa một lần mỗi 10 phút trong chính lệnh UPDATE. Phòng thi kiểm quyền trước, nút bấm bỏ lịch sử, câu gõ tay có lịch sử thì không đọc không ghi; khoá `khoaDungLai` gồm đề, đáp án, nút, nơi hỏi, ngôn ngữ, để ở dòng cuối bình luận và gỡ trước khi trả ra.
+- **Ảnh hưởng:** không migration. Bình luận CuongMini cũ vẫn hiện nhưng không được phát lại, mỗi nút tốn lại một lượt gọi AI. Câu hỏi tiếp trong một cuộc trò chuyện không còn vào mục chung.
+- **Bài học:** thứ phát cho nhiều người thì mọi thứ đã sinh ra nó phải nằm trong khoá; kiểm quyền trước khi tra kho.
+
+## 23/12/2026 — Tên bộ slide MLN122 vỡ dấu ("ChuÌoÌng"), alt mất số slide (VOMA2312)
+- **Triệu chứng:** 361 ảnh slide MLN122 có tên bộ không đọc được, alt dài quá nên bị cắt mất "slide N". Vài chỗ vỡ tương tự ở INT610 (tên bài 2.3, một câu quiz), IAM302, RMB301, PRJ301 chương 1.
+- **Nguyên nhân:** tên tệp trong gói slide của trường là UTF-8 bị đọc thành Latin-1; `scripts/academy-khoa-flm.mjs` chép y nguyên.
+- **Cách sửa:** `scripts/_vo-ma.mjs › suaVoMa`, áp khi máy sinh đọc bộ slide và danh mục tệp; dữ liệu đã có sửa tại chỗ, alt dựng lại, địa chỉ ảnh giữ nguyên. Các chỗ vỡ mã cố ý trong bài dạy về bảng mã thì để nguyên.
+- **Ảnh hưởng:** 5 tệp nội dung, cần seed mới lên web.
+- **Bài học:** `scripts/vo-ma.test.mjs` quét cả kho FLM; chữ lấy từ tên tệp nén phải qua bước giải vỡ mã.
+
+## 23/12/2026 — Đang thi vẫn đọc được bình luận có đáp án; Code Lab lưu câu trả lời kèm lịch sử tự chế (BINHLUANTHI2312)
+- **Triệu chứng:** gọi `GET /exams/questions/:id/comments` lúc đang thi là thấy bình luận CuongMini và người học, thường có đáp án. "Câu hỏi thường gặp" của Code Lab có thể chứa câu trả lời bị lịch sử trò chuyện dẫn sai.
+- **Nguyên nhân:** route chỉ kiểm đăng nhập; giao diện ẩn khối bình luận nhưng API vẫn trả. `luuLuotHoiCodeLab` lưu mọi lượt.
+- **Cách sửa:** `src/services/exam/khoaBinhLuan.ts`: có lượt thi chưa nộp, còn trong hạn (cộng 90 giây máy chủ vẫn nhận bài), chứa câu đó thì trả mảng rỗng + `dangThi` + số bình luận; xét cả đề mô phỏng trộn câu. Lượt cùng CuongMini và mô phỏng kiểu luyện không khoá. Code Lab dùng chung luật ở `courseTutor.luu.ts`.
+- **Ảnh hưởng:** không migration. App bản cũ nhận mảng rỗng, hiện "chưa có bình luận".
+- **Bài học:** ẩn ở giao diện không phải là khoá; xét lượt thi theo hạn, vì lượt bỏ dở giữ trạng thái IN_PROGRESS mãi.
+
+## 23/12/2026 — Câu hỏi rất dài làm đứng tiến trình máy chủ (REDOSNGONNGU2312)
+- **Triệu chứng:** gửi gia sư một câu dài toàn dấu chấm thì Node bận nhiều giây, mọi yêu cầu khác phải chờ.
+- **Nguyên nhân:** `src/utils/ngonNguCauHoi.ts` dùng `/[.']+$/` trên từng chữ, thời gian tăng theo bình phương độ dài; chốt độ dài câu hỏi lại nằm SAU bước đoán tiếng.
+- **Cách sửa:** chỉ xét 2.000 ký tự đầu, bỏ dấu ở cuối bằng vòng lặp; test đo thời gian với chuỗi 300.000 ký tự.
+- **Ảnh hưởng:** mọi lượt hỏi gia sư bài học; chưa thấy sự cố thật.
+- **Bài học:** chữ do client gửi phải bị cắt trần TRƯỚC regex đầu tiên. Regex dạng `[x]+$` trên chữ dài là bẫy.
+
+## 23/12/2026 — Ký tự ẩn sau câu mẫu đi vào prompt của câu trả lời dùng chung (KYTUAN2312)
+- **Triệu chứng:** câu hỏi nhìn giống hệt câu mẫu nhưng kèm ký tự mắt không thấy vẫn được nhận là câu mẫu, câu trả lời được lưu cho mọi người.
+- **Nguyên nhân:** `courseTutor.cauMau.ts` bỏ ký tự ẩn khi SO câu, còn thứ gửi AI là chuỗi gốc của client.
+- **Cách sửa:** trúng câu mẫu thì gửi AI câu của máy chủ; `src/utils/cauHoiAi.ts › docCauHoi` bỏ ký tự ẩn ngay ở route của gia sư, phòng thi, Code Lab, và "Câu hỏi thường gặp" lưu đúng chuỗi đã gửi AI.
+- **Ảnh hưởng:** emoji ghép có thể tách thành các emoji rời trong câu hỏi.
+- **Bài học:** so sánh trên bản đã chuẩn hoá thì cũng phải dùng bản đã chuẩn hoá.
+
+## 23/12/2026 — Hỏi AI câu thứ tư thì chờ mà không biết vì sao; Phòng thi tính cả giờ xếp hàng vào hạn 40 giây (CHOLUOT2312)
+- **Triệu chứng:** mở hơn 3 câu hỏi AI cùng lúc thì câu sau chỉ hiện "Đang soạn…" tới 90 giây; ở Phòng thi, chờ quá 40 giây thì bị xếp lại cuối hàng.
+- **Nguyên nhân:** máy chủ không báo cho trình duyệt là đang xếp hàng; đồng hồ chờ chữ đầu của `examTutor.service.ts` chạy từ lúc gửi chứ không phải lúc được gọi AI.
+- **Cách sửa:** luồng SSE gửi thêm khung `cho`; giao diện hiện "Đang chờ câu trước trả lời xong" kèm nút huỷ (VI, EN). Giờ xếp hàng không tính vào hạn 40 giây. Ba bản chép đọc SSE gom về `frontend/src/lib/docSseGiaSu.ts`.
+- **Ảnh hưởng:** gia sư bài học, phòng video, robot, luyện chương, Phòng thi. App bản cũ bỏ qua khung mới, chạy như trước.
+- **Bài học:** hạn giờ phải bắt đầu đếm từ lúc việc thật sự chạy.
+
+## 23/12/2026 — Đóng trang mà câu hỏi AI cũ vẫn giữ làn; một câu ở Phòng thi giữ hai làn (LANAI2312)
+- **Triệu chứng:** hỏi rồi rời trang 3 lần thì câu thứ tư chờ tới 90 giây không lời báo; lượt treo thì mất làn tới khi khởi động lại máy chủ; mở đề, để hết giờ mà không nộp thì đọc được bình luận có đáp án.
+- **Nguyên nhân:** `llmComplete` không huỷ được từ bên ngoài; Phòng thi bỏ cuộc sau 40 giây nhưng không ngắt lời gọi cũ; `src/services/llm/giuCho.ts` đếm làn bằng con số nên không biết lượt nào đã quá hạn. CV và đọc ảnh đi đường riêng, không giữ chỗ hạn mức. Khoá bình luận xét theo giờ nộp.
+- **Cách sửa:** thêm `signal` cho `llmComplete`, route gia sư và Phòng thi truyền `tinHieuKhachDong(res)`; huỷ thì vẫn ghi sổ phần đã tiêu theo ước lượng. Làn là tập chỗ có hạn 20 phút. CV (sổ riêng) và đọc ảnh giữ chỗ suốt lượt. Admin, trần = 0 và `LLM_CHAY_CUNG_LUC=0` không xếp hàng. Khoá bình luận thêm 24 giờ sau hết giờ nếu chưa nộp. `section-counts` bỏ đề nháp.
+- **Ảnh hưởng:** đóng trang giữa câu thì câu đó không vào cache và "Câu hỏi thường gặp" nữa. Người học bấm "Hỏi lại mới" không đổi câu trả lời dùng chung, chỉ giảng viên của khoá và admin đổi được.
+- **Bài học:** hết giờ chờ mà không huỷ thì việc cũ vẫn chạy và vẫn giữ tài nguyên; bỏ cuộc phải đi kèm lệnh ngắt.
+
+## 23/12/2026 — Gửi nhiều câu hỏi AI cùng lúc vượt hạn mức ngày; lịch sử client gửi không có trần (HANMUCSONGSONG2312)
+- **Triệu chứng:** còn ít token mà gửi song song thì mọi lượt đều chạy; lịch sử dài hoặc có khối ảnh đi nguyên vào prompt. Tư vấn Academy và gia sư Remix gọi hàm kiểm hạn mức nhưng bỏ qua kết quả.
+- **Nguyên nhân:** `checkTokenQuota` so với sổ chỉ ghi khi trả lời xong; các route nhận `history`, `quizContext` thô.
+- **Cách sửa:** `src/services/llm/giuCho.ts`: `checkTokenQuota` đặt chỗ trước khi đọc sổ, `llmComplete` giữ và trả chỗ, mỗi người tối đa 3 lượt cùng lúc, thêm thì xếp hàng 20 lượt trong 90 giây. Việc nền và CT Work chỉ giữ chỗ, không xếp hàng; chat đi nhóm riêng; AI Code không đi qua. `docLichSu`, `docQuizGui` lọc vai và cắt trần; route phòng thi, Code Lab nhận thân tối đa 1 MB.
+- **Ảnh hưởng:** mọi tính năng AI dùng `llmComplete`. Sổ chỗ nằm trong bộ nhớ tiến trình, chạy nhiều bản backend thì trần nới theo số bản.
+- **Bài học:** kiểm rồi mới dùng là hai bước; giữa hai bước phải giữ chỗ.
+
+## 23/12/2026 — Câu trả lời dùng chung bị cụt, cũ hoặc giả được; đề nháp lọt vào luyện chương (GIASUSOAT2312)
+- **Triệu chứng:** câu bị cắt giữa chừng vẫn phát cho người sau; thay video mà "Tóm tắt video" vẫn là bản cũ; câu hỏi gõ tay có thể làm bình luận của CuongMini trông như có một lời giải khác; luyện chương trả cả câu của đề chưa công bố.
+- **Nguyên nhân:** không xét `biCat` khi lưu, và hai hàm đọc luồng không biết luồng đóng thiếu dấu kết thúc; vân tay của khoá thiếu phụ đề và video; khoá bình luận là băm trần của dữ liệu công khai; các truy vấn luyện chương không lọc `isPublished`.
+- **Cách sửa:** thêm `LLMResult.thieuKet`; khoá phòng video gồm phụ đề, mục lục, địa chỉ video; khoá bình luận dùng HMAC từ JWT_SECRET, câu hỏi gộp một dòng và thoát Markdown, xoá dòng khoá lạ; lọc đề đã công bố. Quiz chưa nộp thì slide bỏ khối đáp án và không nạp phụ đề.
+- **Ảnh hưởng:** đổi JWT_SECRET là các câu có sẵn ở phòng thi hết dùng lại, không mất bình luận.
+- **Bài học:** vân tay của khoá phải gồm mọi thứ prompt đọc vào.
+
+## 23/12/2026 — Hạn đọc Excel 5 giây suýt từ chối tệp mẫu thật của trường (XLSXHAN2312)
+- **Triệu chứng:** test nhập Report 5.1 thật đỏ khi Mac tải nặng, lỗi ghi là tệp quá lớn; đọc riêng tệp đó mất hơn 2 giây.
+- **Nguyên nhân:** mẫu của trường kẻ khung hàng trăm nghìn ô trống, mỗi ô dựng vài regex rồi mới bỏ đi. Có từ trước; bản sửa regex làm chậm thêm khoảng 15%. Hạn 5 giây đặt theo dữ liệu tự dựng, chưa đo tệp thật.
+- **Cách sửa:** `src/services/work/xlsxStyled.ts` bỏ ô trống ngay tại thẻ: 2,5 giây còn 0,15 giây, 98 tệp .xlsx thật đọc ra giống hệt. Hạn mới tính từ số đo tệp thật lớn nhất, cách ít nhất 5 lần. Quá hạn thì báo "đọc quá lâu", không nói tệp quá lớn hay sai loại.
+- **Ảnh hưởng:** chưa lên web nên chưa ai bị.
+- **Bài học:** đặt hạn giờ phải đo bằng dữ liệu thật nặng nhất trước, và máy chủ chậm hơn máy mình.
+
+## 23/12/2026 — Bộ lọc SVG để lọt thẻ viết méo; nhập draw.io, Markdown và SVG lớn làm web đứng (SVGLOC2312)
+- **Triệu chứng:** người soát thấy một kiểu thẻ script viết sai cú pháp còn nguyên sau khi lọc ảnh sơ đồ; tệp draw.io, trang Docs bằng Markdown và ảnh SVG chứa chuỗi lặp lại giữ máy chủ từ vài giây tới nhiều phút.
+- **Nguyên nhân:** lọc bằng chuỗi phép thay regex nên thẻ méo rơi ngoài khuôn; các phép đọc khối quét lại từ mỗi thẻ mở; thư viện Markdown chậm theo bình phương.
+- **Cách sửa:** `src/utils/svgSach.ts` đọc từng thẻ một lượt, lọc xong kiểm lại, còn thứ bị cấm hoặc không đọc được thì từ chối cả ảnh. draw.io đọc bằng `khoiXml`. Hạn giờ: SVG 2 giây, draw.io 3 giây, Markdown và Excel 8 giây. AI Chat đọc phần đầu của Excel lớn thay vì từ chối.
+- **Ảnh hưởng:** chưa thấy ai lợi dụng. 17 loại sơ đồ Mermaid vẽ thật qua bộ lọc mới giống từng ký tự, trừ journey dùng chữ thay thế có sẵn.
+- **Bài học:** lọc bằng danh sách phép thay thì phải kiểm lại kết quả; đọc theo cú pháp chắc hơn vá thêm một phép thay.
+
+## 23/12/2026 — Regex chạy chậm trên chữ rất dài làm đứng cả web (REGEXTREO2312)
+- **Triệu chứng:** một yêu cầu có chữ rất dài, hoặc tệp Excel vài KB nở ra nhiều khi giải nén, giữ tiến trình Node bận từ vài giây tới nhiều phút; mọi người dùng khác phải chờ.
+- **Nguyên nhân:** nhiều regex kiểm email, bỏ thẻ HTML, cắt khoảng trắng cuối, đọc XML tốn thời gian theo bình phương hoặc lập phương độ dài, và chạy trước bước kiểm độ dài.
+- **Cách sửa:** hàm tuyến tính dùng chung ở `src/utils/chuTuyenTinh.ts`, `src/utils/xmlTuyenTinh.ts`; trần độ dài đặt trước phép dò; việc đọc mã nguồn, Markdown, Excel có hạn giờ (`src/utils/coHan.ts`); Excel có trần giải nén, số dòng, số cột, số ô. `/ai/chat/sync` có trần và hạn mức như `/chat`. Kết quả đã so với bản cũ trên tệp thật và chuỗi ngẫu nhiên.
+- **Ảnh hưởng:** chưa thấy sự cố thật. "a < b" trong chữ thường nay không còn bị nuốt khi bỏ thẻ HTML; tệp Excel có ô ngoài 200.000 dòng hoặc 2.000 cột bị từ chối.
+- **Bài học:** không đặt hai phép lặp cạnh nhau cùng nhận một ký tự. `scripts/kiem-regex.test.mjs` đo mọi regex mới trong src/, chỗ được miễn phải ghi lý do ở `scripts/regex-mien.json`.
+
+## 23/12/2026 — Hai khoá có dấu DONE đỏ mà bài vẫn ghi "đang soạn" (DONECHU2312)
+- **Triệu chứng:** AWS DevOps Pro (58/60 bài) và Cloud AWS (25/98 bài) mang dấu đỏ, mở bài chỉ thấy đề cương dưới video.
+- **Nguyên nhân:** script đếm dấu chỉ xét "bài có video giọng mới", không xét chữ và slide như luật ghi trong `khoaDu100.ts`.
+- **Cách sửa:** gỡ hai dấu; `scripts/khoa-done-du-chu.test.mjs` trong `npm test` báo đỏ khi khoá có dấu còn bài đề cương.
+- **Ảnh hưởng:** người học tưởng khoá đủ bài.
+- **Bài học:** luật có hai vế thì máy đếm phải đo đủ hai vế.
+
+## 23/12/2026 — deploy-nha.sh báo "GitHub đã có commit" trong khi main còn thiếu 339 commit (DAYMAIN2312)
+- **Triệu chứng:** deploy từ worktree nhánh `web/luot13-2312` xong, log nói không cần push, GitHub vẫn ở bản cũ.
+- **Nguyên nhân:** bước 8 so và đẩy theo tên nhánh đang đứng; origin không có nhánh đó nên `git rev-list` lỗi và `|| echo 0` biến lỗi thành "0 commit".
+- **Cách sửa:** luôn so và đẩy lên `main`; đếm lỗi thì ghi "?" chứ không ghi 0.
+- **Ảnh hưởng:** GitHub chậm hơn production; đã đẩy tay ngay sau deploy.
+- **Bài học:** đừng đổi lỗi lệnh thành con số có nghĩa.

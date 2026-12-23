@@ -1,0 +1,507 @@
+{
+  "trackSlug": "osg202-practice",
+  "moduleSlug": "osg202-cs2-on",
+  "lesson": {
+    "course": "operating-systems",
+    "slug": "osg202-cs2-on"
+  },
+  "exercises": [
+    {
+      "title": "Descriptors in daily work: five cases",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "redirection",
+        "pipe EOF",
+        "EMFILE",
+        "O_APPEND",
+        "fsync"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Each answer follows from the picture \"table of numbers → open file\".</p><p><i>This set has 5 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mỗi câu trả lời đều suy ra từ hình \"bảng số → tệp đang mở\".</p><p><i>Bộ này có 5 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read redirections from left to right with a pencil.|||Cầm bút lần theo chuyển hướng từ trái sang phải.",
+        "Count who holds which end of the pipe.|||Đếm xem ai giữ đầu nào của pipe."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Descriptors in daily work: five cases\n\nAnswer in the answer panel (no code needed).\n\n1. Cron runs backup.sh 2>&1 > backup.log. The error messages still arrive by e-mail. Why?Cron chạy backup.sh 2>&1 > backup.log. Thông báo lỗi vẫn tới qua email. Vì sao?\n2. A parent creates a pipe, forks a child that writes into it, and reads until end of file. The child has ended, but the parent waits forever. What was forgotten?Tiến trình cha tạo pipe, fork con để ghi vào, rồi đọc tới hết tệp. Con đã kết thúc mà cha vẫn chờ mãi. Quên điều gì?\n3. A Node service answers EMFILE: too many open files after two days. The limit is 1,024. What is the first step?Dịch vụ Node báo EMFILE: too many open files sau hai ngày. Giới hạn là 1.024. Bước đầu tiên là gì?\n4. Two processes write lines into one log file; each has opened it by itself. Lines overwrite each other. Which flag of open cures this?Hai tiến trình cùng ghi vào một tệp log, mỗi bên tự mở. Các dòng ghi đè lên nhau. Cờ nào của open chữa được?\n5. write() returned without an error, then the power failed. Is the text on the disk?write() trả về không lỗi, rồi mất điện. Chữ đã nằm trên đĩa chưa?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Descriptors in daily work: five cases — answer key\n\n1. Cron runs backup.sh 2>&1 > backup.log. The error messages still arrive by e-mail. Why?Cron chạy backup.sh 2>&1 > backup.log. Thông báo lỗi vẫn tới qua email. Vì sao?\n   Answer: d) 2 was pointed at the old target of 1, before 1 was movedSố 2 trỏ vào đích cũ của 1, trước khi 1 được dời\n   Redirections are done from left to right, and 2>&1 copies the present target of 1. Write > backup.log 2>&1.VI: Chuyển hướng làm từ trái sang phải, và 2>&1 chép đích hiện tại của 1. Hãy viết > backup.log 2>&1.\n\n2. A parent creates a pipe, forks a child that writes into it, and reads until end of file. The child has ended, but the parent waits forever. What was forgotten?Tiến trình cha tạo pipe, fork con để ghi vào, rồi đọc tới hết tệp. Con đã kết thúc mà cha vẫn chờ mãi. Quên điều gì?\n   Answer: c) The parent must close its own write endCha phải đóng đầu ghi của chính nó\n   End of file comes when no write end is open any more. After the fork there are two, and one of them belongs to the reader.VI: Hết tệp chỉ xảy ra khi không còn đầu ghi nào mở. Sau fork có hai đầu ghi, và một cái nằm ở chính bên đọc.\n\n3. A Node service answers EMFILE: too many open files after two days. The limit is 1,024. What is the first step?Dịch vụ Node báo EMFILE: too many open files sau hai ngày. Giới hạn là 1.024. Bước đầu tiên là gì?\n   Answer: c) Look at /proc/PID/fd to see which kind growsXem /proc/PID/fd để biết loại nào đang tăng\n   A leak passes every limit sooner or later. The targets of the links show whether files, sockets or pipes pile up, and that leads to the code.VI: Đã rò thì giới hạn nào rồi cũng vượt. Đích của các liên kết cho thấy tệp, socket hay pipe đang chất đống, từ đó lần ra đoạn code.\n\n4. Two processes write lines into one log file; each has opened it by itself. Lines overwrite each other. Which flag of open cures this?Hai tiến trình cùng ghi vào một tệp log, mỗi bên tự mở. Các dòng ghi đè lên nhau. Cờ nào của open chữa được?\n   Answer: a) O_APPEND\n   Each open has its own position, so both begin at 0. With O_APPEND every write goes to the present end of the file, as one step.VI: Mỗi lần open có vị trí riêng nên cả hai cùng bắt đầu từ 0. Với O_APPEND, mỗi lần ghi đều vào cuối tệp tại lúc đó, trong một bước.\n\n5. write() returned without an error, then the power failed. Is the text on the disk?write() trả về không lỗi, rồi mất điện. Chữ đã nằm trên đĩa chưa?\n   Answer: a) Not certain: it may only have been in the page cacheChưa chắc: có thể nó mới nằm trong page cache\n   Only fsync waits for the disk. It is slow, so databases collect several commits for one fsync.VI: Chỉ fsync mới chờ đĩa. Nó chậm nên cơ sở dữ liệu gom nhiều commit cho một lần fsync.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>d)</b> 2 was pointed at the old target of 1, before 1 was moved<br><i style=\"opacity:.75\">Số 2 trỏ vào đích cũ của 1, trước khi 1 được dời</i></p><p>Redirections are done from left to right, and 2>&1 copies the present target of 1. Write > backup.log 2>&1.</p><p><i>VI: Chuyển hướng làm từ trái sang phải, và 2>&1 chép đích hiện tại của 1. Hãy viết > backup.log 2>&1.</i></p></li><li><p><b>c)</b> The parent must close its own write end<br><i style=\"opacity:.75\">Cha phải đóng đầu ghi của chính nó</i></p><p>End of file comes when no write end is open any more. After the fork there are two, and one of them belongs to the reader.</p><p><i>VI: Hết tệp chỉ xảy ra khi không còn đầu ghi nào mở. Sau fork có hai đầu ghi, và một cái nằm ở chính bên đọc.</i></p></li><li><p><b>c)</b> Look at /proc/PID/fd to see which kind grows<br><i style=\"opacity:.75\">Xem /proc/PID/fd để biết loại nào đang tăng</i></p><p>A leak passes every limit sooner or later. The targets of the links show whether files, sockets or pipes pile up, and that leads to the code.</p><p><i>VI: Đã rò thì giới hạn nào rồi cũng vượt. Đích của các liên kết cho thấy tệp, socket hay pipe đang chất đống, từ đó lần ra đoạn code.</i></p></li><li><p><b>a)</b> O_APPEND</p><p>Each open has its own position, so both begin at 0. With O_APPEND every write goes to the present end of the file, as one step.</p><p><i>VI: Mỗi lần open có vị trí riêng nên cả hai cùng bắt đầu từ 0. Với O_APPEND, mỗi lần ghi đều vào cuối tệp tại lúc đó, trong một bước.</i></p></li><li><p><b>a)</b> Not certain: it may only have been in the page cache<br><i style=\"opacity:.75\">Chưa chắc: có thể nó mới nằm trong page cache</i></p><p>Only fsync waits for the disk. It is slow, so databases collect several commits for one fsync.</p><p><i>VI: Chỉ fsync mới chờ đĩa. Nó chậm nên cơ sở dữ liệu gom nhiều commit cho một lần fsync.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>Cron runs <code>backup.sh 2&gt;&amp;1 &gt; backup.log</code>. The error messages still arrive by e-mail. Why?</p><p style=\"opacity:.75;font-size:.92em\"><i>Cron chạy <code>backup.sh 2&gt;&amp;1 &gt; backup.log</code>. Thông báo lỗi vẫn tới qua email. Vì sao?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Error messages cannot be written to a file<br><i style=\"opacity:.75\">Thông báo lỗi không ghi vào tệp được</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Cron ignores redirections in its commands<br><i style=\"opacity:.75\">Cron bỏ qua các chuyển hướng trong lệnh</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "backup.log was not writable for the user under which cron runs<br><i style=\"opacity:.75\">cron chạy dưới một người dùng không ghi được vào backup.log</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "2 was pointed at the old target of 1, before 1 was moved<br><i style=\"opacity:.75\">Số 2 trỏ vào đích cũ của 1, trước khi 1 được dời</i>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Redirections are done from left to right, and 2>&1 copies the present target of 1. Write > backup.log 2>&1.</p><p><i>VI: Chuyển hướng làm từ trái sang phải, và 2>&1 chép đích hiện tại của 1. Hãy viết > backup.log 2>&1.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p>A parent creates a pipe, forks a child that writes into it, and reads until end of file. The child has ended, but the parent waits forever. What was forgotten?</p><p style=\"opacity:.75;font-size:.92em\"><i>Tiến trình cha tạo pipe, fork con để ghi vào, rồi đọc tới hết tệp. Con đã kết thúc mà cha vẫn chờ mãi. Quên điều gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The parent must read faster than the child writes<br><i style=\"opacity:.75\">Cha phải đọc nhanh hơn con ghi</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The pipe needs a name in the file system<br><i style=\"opacity:.75\">Pipe cần có tên trong hệ thống tệp</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "The parent must close its own write end<br><i style=\"opacity:.75\">Cha phải đóng đầu ghi của chính nó</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The child must send an end-of-file character<br><i style=\"opacity:.75\">Con phải gửi ký tự kết thúc tệp</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>End of file comes when no write end is open any more. After the fork there are two, and one of them belongs to the reader.</p><p><i>VI: Hết tệp chỉ xảy ra khi không còn đầu ghi nào mở. Sau fork có hai đầu ghi, và một cái nằm ở chính bên đọc.</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p>A Node service answers <code>EMFILE: too many open files</code> after two days. The limit is 1,024. What is the first step?</p><p style=\"opacity:.75;font-size:.92em\"><i>Dịch vụ Node báo <code>EMFILE: too many open files</code> sau hai ngày. Giới hạn là 1.024. Bước đầu tiên là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Restart the service each night<br><i style=\"opacity:.75\">Mỗi đêm khởi động lại dịch vụ</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Raise the limit to 1,000,000 and close the ticket<br><i style=\"opacity:.75\">Nâng giới hạn lên 1.000.000 rồi đóng phiếu</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Look at /proc/PID/fd to see which kind grows<br><i style=\"opacity:.75\">Xem /proc/PID/fd để biết loại nào đang tăng</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Give the container more memory<br><i style=\"opacity:.75\">Cấp thêm bộ nhớ cho container</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>A leak passes every limit sooner or later. The targets of the links show whether files, sockets or pipes pile up, and that leads to the code.</p><p><i>VI: Đã rò thì giới hạn nào rồi cũng vượt. Đích của các liên kết cho thấy tệp, socket hay pipe đang chất đống, từ đó lần ra đoạn code.</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p>Two processes write lines into one log file; each has opened it by itself. Lines overwrite each other. Which flag of open cures this?</p><p style=\"opacity:.75;font-size:.92em\"><i>Hai tiến trình cùng ghi vào một tệp log, mỗi bên tự mở. Các dòng ghi đè lên nhau. Cờ nào của open chữa được?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "O_APPEND"
+              },
+              {
+                "ma": "b",
+                "noiDung": "O_CLOEXEC"
+              },
+              {
+                "ma": "c",
+                "noiDung": "O_TRUNC"
+              },
+              {
+                "ma": "d",
+                "noiDung": "O_CREAT"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Each open has its own position, so both begin at 0. With O_APPEND every write goes to the present end of the file, as one step.</p><p><i>VI: Mỗi lần open có vị trí riêng nên cả hai cùng bắt đầu từ 0. Với O_APPEND, mỗi lần ghi đều vào cuối tệp tại lúc đó, trong một bước.</i></p>"
+          },
+          {
+            "ma": "c5",
+            "de": "<p>write() returned without an error, then the power failed. Is the text on the disk?</p><p style=\"opacity:.75;font-size:.92em\"><i>write() trả về không lỗi, rồi mất điện. Chữ đã nằm trên đĩa chưa?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Not certain: it may only have been in the page cache<br><i style=\"opacity:.75\">Chưa chắc: có thể nó mới nằm trong page cache</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "No, data is only written when the process ends<br><i style=\"opacity:.75\">Chưa, dữ liệu chỉ được ghi khi tiến trình kết thúc</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Yes, write waits for the disk<br><i style=\"opacity:.75\">Rồi, write chờ đĩa xong mới trả về</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Yes, if the file was opened by root<br><i style=\"opacity:.75\">Rồi, nếu tệp do root mở</i>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Only fsync waits for the disk. It is slow, so databases collect several commits for one fsync.</p><p><i>VI: Chỉ fsync mới chờ đĩa. Nó chậm nên cơ sở dữ liệu gom nhiều commit cho một lần fsync.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Raising a limit instead of finding the leak.|||Nâng giới hạn thay vì tìm chỗ rò."
+        },
+        {
+          "loi": "Believing that close() also means \"on disk\".|||Tin rằng close() cũng có nghĩa là \"đã xuống đĩa\"."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Which number does the kernel hand out?",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "lowest free descriptor",
+        "dup"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>The process starts with 0, 1 and 2 open. The lines run from top to bottom. Every new descriptor gets the lowest free number.</p><p><i>This set has 1 table. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tiến trình bắt đầu với 0, 1, 2 đang mở. Các dòng chạy từ trên xuống. Descriptor mới luôn nhận số nhỏ nhất còn trống.</p><p><i>Bộ này có 1 bảng. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Keep a list of the numbers in use and update it after each line.|||Giữ danh sách các số đang dùng và cập nhật sau mỗi dòng.",
+        "Files, sockets and copies share one table.|||Tệp, socket và bản sao dùng chung một bảng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Which number does the kernel hand out?\n\nAnswer in the answer panel (no code needed).\n\n1. Fill in the new number; write - for a line that returns none.Điền số mới; dòng không trả số nào thì ghi dấu -.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Which number does the kernel hand out? — answer key\n\n1. Fill in the new number; write - for a line that returns none.Điền số mới; dòng không trả số nào thì ghi dấu -.\n   - r1.n: 3\n   - r2.n: 4\n   - r3.n: 5\n   - r4.n: - / − / –\n   - r5.n: 4\n   - r6.n: - / − / –\n   - r7.n: 0\n   - r8.n: 6\n   After close(b) the number 4 is free, so dup takes it. After close(0) the next open gets 0, and from then on whatever reads \"standard input\" reads q.txt. That is exactly how a shell builds sort < file.VI: Sau close(b) số 4 trống nên dup lấy nó. Sau close(0), lần open kế tiếp nhận số 0, và từ đó thứ gì đọc \"đầu vào chuẩn\" là đọc q.txt. Shell dựng lệnh sort < tệp đúng theo cách này.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>After close(b) the number 4 is free, so dup takes it. After close(0) the next open gets 0, and from then on whatever reads \"standard input\" reads q.txt. That is exactly how a shell builds sort < file.</p><p><i>VI: Sau close(b) số 4 trống nên dup lấy nó. Sau close(0), lần open kế tiếp nhận số 0, và từ đó thứ gì đọc \"đầu vào chuẩn\" là đọc q.txt. Shell dựng lệnh sort < tệp đúng theo cách này.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<p>Fill in the new number; write - for a line that returns none.</p><p style=\"opacity:.75;font-size:.92em\"><i>Điền số mới; dòng không trả số nào thì ghi dấu -.</i></p>",
+            "cot": [
+              {
+                "ma": "l",
+                "ten": "call"
+              },
+              {
+                "ma": "n",
+                "ten": "new descriptor"
+              }
+            ],
+            "hang": [
+              {
+                "ma": "r1",
+                "o": {
+                  "l": "a = open(\"a.txt\")"
+                }
+              },
+              {
+                "ma": "r2",
+                "o": {
+                  "l": "b = open(\"b.txt\")"
+                }
+              },
+              {
+                "ma": "r3",
+                "o": {
+                  "l": "s = socket()"
+                }
+              },
+              {
+                "ma": "r4",
+                "o": {
+                  "l": "close(b)"
+                }
+              },
+              {
+                "ma": "r5",
+                "o": {
+                  "l": "p = dup(a)"
+                }
+              },
+              {
+                "ma": "r6",
+                "o": {
+                  "l": "close(0)"
+                }
+              },
+              {
+                "ma": "r7",
+                "o": {
+                  "l": "q = open(\"q.txt\")"
+                }
+              },
+              {
+                "ma": "r8",
+                "o": {
+                  "l": "r = open(\"r.txt\")"
+                }
+              }
+            ],
+            "dapAn": {
+              "r1.n": "3",
+              "r2.n": "4",
+              "r3.n": "5",
+              "r4.n": [
+                "-",
+                "−",
+                "–"
+              ],
+              "r5.n": "4",
+              "r6.n": [
+                "-",
+                "−",
+                "–"
+              ],
+              "r7.n": "0",
+              "r8.n": "6"
+            },
+            "giaiThich": "<p>After close(b) the number 4 is free, so dup takes it. After close(0) the next open gets 0, and from then on whatever reads \"standard input\" reads q.txt. That is exactly how a shell builds sort < file.</p><p><i>VI: Sau close(b) số 4 trống nên dup lấy nó. Sau close(0), lần open kế tiếp nhận số 0, và từ đó thứ gì đọc \"đầu vào chuẩn\" là đọc q.txt. Shell dựng lệnh sort < tệp đúng theo cách này.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Continuing with the highest number + 1.|||Lấy số lớn nhất cộng 1."
+        },
+        {
+          "loi": "Giving sockets numbers of their own.|||Cho socket một dãy số riêng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Where do stdout and stderr go?",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "dup2",
+        "redirection order"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Write <code>wire(redirections)</code>. At the beginning descriptor 1 and descriptor 2 both lead to <code>\"terminal\"</code>. The list holds redirections as text, done from left to right: <code>\"&gt;file\"</code> (same as <code>\"1&gt;file\"</code>), <code>\"2&gt;file\"</code>, and <code>\"M&gt;&amp;N\"</code>: M gets the target that N has <b>at this moment</b>. Return <code>{ stdout, stderr }</code> with the targets. File names contain neither <code>&gt;</code> nor <code>&amp;</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Viết <code>wire(redirections)</code>. Lúc đầu descriptor 1 và 2 cùng dẫn tới <code>\"terminal\"</code>. Danh sách giữ các chuyển hướng dạng chuỗi, làm từ trái sang phải: <code>\"&gt;file\"</code> (giống <code>\"1&gt;file\"</code>), <code>\"2&gt;file\"</code>, và <code>\"M&gt;&amp;N\"</code>: M nhận đích mà N đang có <b>tại lúc đó</b>. Trả <code>{ stdout, stderr }</code> với các đích. Tên tệp không chứa <code>&gt;</code> hay <code>&amp;</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "wire(['>app.log', '2>&1'])",
+          "output": "{\"stdout\":\"app.log\",\"stderr\":\"app.log\"}",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Keep a small table { 1: …, 2: … } like the kernel does.|||Giữ một bảng nhỏ { 1: …, 2: … } như kernel.",
+        "Copy the text of the target. If 1 moves later, 2 stays.|||Chép chuỗi đích. Sau đó 1 có dời thì 2 vẫn ở lại."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function wire(redirections) {\n  let stdout = 'terminal', stderr = 'terminal';\n  for (const r of redirections) {\n    if (r.startsWith('>')) stdout = r.slice(1);\n    // TODO: 1>file, 2>file, 2>&1, 1>&2\n  }\n  return { stdout, stderr };\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function wire(redirections) {\n  const table = { 1: 'terminal', 2: 'terminal' };\n  for (const r of redirections) {\n    const [, fd, target] = /^(\\d?)>(.+)$/.exec(r);\n    const number = fd || '1';                                               // \">file\" means \"1>file\"\n    table[number] = target[0] === '&' ? table[target.slice(1)] : target;    // a copy of the present value, not a link\n  }\n  return { stdout: table[1], stderr: table[2] };\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>2>&1 is dup2(1, 2): the entry of 2 is overwritten with what stands in entry 1 now. After that the two entries know nothing of each other.</p>",
+      "solutionExplanationHtmlVi": "<p>2>&1 chính là dup2(1, 2): mục 2 bị ghi đè bằng thứ đang nằm ở mục 1. Sau đó hai mục không biết gì về nhau nữa.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Both into the file",
+              "vi": "Cả hai vào tệp"
+            },
+            "goi": "wire(['>app.log', '2>&1'])",
+            "mongDoi": {
+              "stdout": "app.log",
+              "stderr": "app.log"
+            }
+          },
+          {
+            "moTa": {
+              "en": "The wrong order",
+              "vi": "Sai thứ tự"
+            },
+            "goi": "wire(['2>&1', '>app.log'])",
+            "mongDoi": {
+              "stdout": "app.log",
+              "stderr": "terminal"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: wire(['1>out.txt', '2>err.txt'])",
+              "vi": "Ca 3"
+            },
+            "goi": "wire(['1>out.txt', '2>err.txt'])",
+            "mongDoi": {
+              "stdout": "out.txt",
+              "stderr": "err.txt"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "wire([])",
+            "mongDoi": {
+              "stdout": "terminal",
+              "stderr": "terminal"
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "wire(['>a', '1>&2', '2>b'])",
+            "mongDoi": {
+              "stdout": "terminal",
+              "stderr": "b"
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "wire(['2>/dev/null', '>&2'])",
+            "mongDoi": {
+              "stdout": "/dev/null",
+              "stderr": "/dev/null"
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "wire(['2>x', '2>&1', '>2.txt'])",
+            "mongDoi": {
+              "stdout": "2.txt",
+              "stderr": "terminal"
+            },
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Thinking that 2>&1 ties the two together for good.|||Tưởng 2>&1 buộc hai cái vào nhau mãi mãi."
+        },
+        {
+          "loi": "Reading >2.txt as descriptor 2: the number has to stand before the sign.|||Đọc >2.txt thành descriptor 2: con số phải đứng trước dấu."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

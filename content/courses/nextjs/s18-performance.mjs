@@ -97,7 +97,7 @@ Route (app)
 <div class="out">$ node -e "…route-bundle-stats.json…"   # First Load JS per route, uncompressed + gzip
 /cham   1392 KB JS · gzip 434 KB · 6 chunks
 /        462 KB JS · gzip 137 KB · 6 chunks</div>
-<div class="callout warn"><p>Many tutorials (and this lesson, before) say “read First Load JS in the build output”. Next.js 16 with Turbopack prints only ○ static / ƒ dynamic; the per-route size is in <code>.next/diagnostics/route-bundle-stats.json</code> (<code>firstLoadUncompressedJsBytes</code>). Here <code>/cham</code> ships three times the JavaScript of the starter page.</p></div>
+<div class="callout warn"><p>Many tutorials (and this lesson, before) say “read First Load JS in the build output”. Next.js 16 with Turbopack prints only ○ static / ƒ dynamic; the per-route size is in <code>.next/diagnostics/route-bundle-stats.json</code> (<code>firstLoadUncompressedJsBytes</code>). A <code>--webpack</code> build does not write that file (checked on 16.4.6 and 16.5.3); use <code>next start</code> with the Network tab there. Here <code>/cham</code> ships three times the JavaScript of the starter page.</p></div>
 <p><strong>3 · Lighthouse on the build</strong> (simulated mid-range phone, slow 4G) — it names the culprit:</p>
 <div class="out">$ npx lighthouse http://localhost:3000/cham --only-categories=performance   # next start
 Performance 53/100 (mobile, Lighthouse 12.8.2)
@@ -246,7 +246,7 @@ Route (app)
 <div class="out">$ node -e "…route-bundle-stats.json…"   # First Load JS per route, uncompressed + gzip
 /cham   1392 KB JS · gzip 434 KB · 6 chunks
 /        462 KB JS · gzip 137 KB · 6 chunks</div>
-<div class="callout warn"><p>Nhiều bài hướng dẫn (và bài này, trước đây) bảo “đọc First Load JS trong output build”. Next.js 16 với Turbopack chỉ in ○ tĩnh / ƒ động; kích thước từng route nằm trong <code>.next/diagnostics/route-bundle-stats.json</code> (<code>firstLoadUncompressedJsBytes</code>). Ở đây <code>/cham</code> gửi JavaScript gấp ba trang khởi đầu.</p></div>
+<div class="callout warn"><p>Nhiều bài hướng dẫn (và bài này, trước đây) bảo “đọc First Load JS trong output build”. Next.js 16 với Turbopack chỉ in ○ tĩnh / ƒ động; kích thước từng route nằm trong <code>.next/diagnostics/route-bundle-stats.json</code> (<code>firstLoadUncompressedJsBytes</code>). Bản dựng <code>--webpack</code> không ghi tệp này (đã kiểm trên 16.4.6 và 16.5.3); khi đó dùng <code>next start</code> với tab Network. Ở đây <code>/cham</code> gửi JavaScript gấp ba trang khởi đầu.</p></div>
 <p><strong>3 · Lighthouse trên bản build</strong> (giả lập điện thoại tầm trung, 4G chậm) — nó gọi tên thủ phạm:</p>
 <div class="out">$ npx lighthouse http://localhost:3000/cham --only-categories=performance   # next start
 Performance 53/100 (mobile, Lighthouse 12.8.2)
@@ -766,7 +766,7 @@ npx next start
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><ol>
 <li>Move a heavy client component behind <code>next/dynamic</code> so it loads only when needed.</li>
-<li>Push a <code>'use client'</code> boundary down so a page ships less JS; re-check First Load JS in the build.</li>
+<li>Push a <code>'use client'</code> boundary down so a page ships less JS; re-check the route's size in <code>.next/diagnostics/route-bundle-stats.json</code>.</li>
 <li>Find one large dependency and replace or lazy-load it.</li>
 </ol>
 <p><strong>Done when:</strong> you can reduce client JavaScript with code-splitting and a lower boundary.</p></div>
@@ -900,7 +900,7 @@ npx next start
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok"><ol>
 <li>Chuyển một client component nặng ra sau <code>next/dynamic</code> để nó chỉ tải khi cần.</li>
-<li>Đẩy một ranh giới <code>'use client'</code> xuống để một trang gửi ít JS hơn; kiểm lại First Load JS trong build.</li>
+<li>Đẩy một ranh giới <code>'use client'</code> xuống để một trang gửi ít JS hơn; kiểm lại kích thước route trong <code>.next/diagnostics/route-bundle-stats.json</code>.</li>
 <li>Tìm một dependency lớn và thay hoặc lazy-load nó.</li>
 </ol>
 <p><strong>Đạt khi:</strong> bạn giảm được JavaScript client bằng code-splitting và một ranh giới thấp hơn.</p></div>

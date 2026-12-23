@@ -43,6 +43,8 @@ export interface LuotGiaSu {
   english?: boolean;
   /** Đang gõ dở → hoãn render KaTeX tới khi xong. */
   streaming?: boolean;
+  /** Đang xếp hàng sau câu trước, chưa tới lượt gọi AI. */
+  cho?: boolean;
   /** Đã xin bản tiếng Anh cho câu này rồi. */
   enDone?: boolean;
   /** Câu trả lời lấy từ cache → gắn nhãn "⚡ có sẵn". */

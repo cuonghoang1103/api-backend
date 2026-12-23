@@ -4,18 +4,18 @@
  * Output THẬT (máy nhà, Node 22.22 / node:22 22.23.5, Docker BuildKit, Compose v2, Nest 12.6.0, Vitest 4.1.12): lab/c12/moc12 —
  * CI cục bộ ../ci-cuc-bo.py kiem|e2e|anh (TREN_MAY=1 cho anh) ⇒ lab/c12/o/125-*.txt. Ghép: gen.mjs rồi ghep.sh 125 nst-12-5-kiem-thu-trien-khai.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-11-3-ci', title: 'NestJS 11.3 — CI ba job', sub: 'Bộ chạy CI cục bộ và ba lần đỏ thật — chương này nối thêm bước chấm.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-8-3-e2e', title: 'NestJS 8.3 — Test e2e với cơ sở dữ liệu thật', sub: 'Mỗi worker một DB, đồng hồ tiêm vào — nền của 70 test.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-0-8-bat-dau-tai-day', title: 'Testing — Bắt đầu tại đây', sub: 'Tư duy test chung: kim tự tháp, test nghiệm thu.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-11-3-ci', title: 'NestJS 11.3 — CI with three jobs|||NestJS 11.3 — CI ba job', sub: 'A local CI runner and three real failures; this chapter adds the grading step.|||Bộ chạy CI cục bộ và ba lần đỏ thật — chương này nối thêm bước chấm.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-8-3-e2e', title: 'NestJS 8.3 — E2E tests: supertest, the same global setup as main.ts, a real PostgreSQL|||NestJS 8.3 — Test e2e với cơ sở dữ liệu thật', sub: 'One DB per worker, an injected clock: the base of the 70 tests.|||Mỗi worker một DB, đồng hồ tiêm vào — nền của 70 test.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-0-8-bat-dau-tai-day', title: 'Testing — Start here|||Testing — Bắt đầu tại đây', sub: 'Testing in general: the pyramid, acceptance tests.|||Tư duy test chung: kim tự tháp, test nghiệm thu.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 const NGUON = [
-  nguon('📘', 'Docker Docs — Using profiles with Compose', 'Dịch vụ chỉ chạy khi gọi profile.', 'https://docs.docker.com/compose/how-tos/profiles/'),
-  nguon('📘', 'Docker Docs — Interpolation (required variables)', 'Cú pháp ${VAR:?lỗi} và ${VAR:-mặc định}.', 'https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/'),
+  nguon('📘', 'Docker Docs — Using profiles with Compose', 'Services that only run when their profile is requested.|||Dịch vụ chỉ chạy khi gọi profile.', 'https://docs.docker.com/compose/how-tos/profiles/'),
+  nguon('📘', 'Docker Docs — Interpolation (required variables)', 'The ${VAR:?error} and ${VAR:-default} syntax.|||Cú pháp ${VAR:?lỗi} và ${VAR:-mặc định}.', 'https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/'),
 ].join('\n');
 const MA_SEED = "  seed:                             # mốc 12: tài khoản + phòng mẫu cho demo / bộ chấm — CHỈ chạy khi gọi: docker compose run --rm seed\n    <<: *app\n    profiles: [demo]\n    restart: 'no'\n    command: [node, dist/seed.js]\n    environment:\n      <<: *env\n      # KHÔNG dùng ${…:?}: compose nội suy MỌI dịch vụ kể cả profile chưa bật ⇒ `up` cũng hỏng. seed.ts tự từ chối khi thiếu (bài 12.5)\n      SEED_PASSWORD: ${SEED_PASSWORD:-}";
 const OUT_PROFILE = "error while interpolating services.seed.environment.SEED_PASSWORD: required variable SEED_PASSWORD is missing a value: đặt SEED_PASSWORD (≥ 12 ký tự) trong .env";
@@ -113,8 +113,8 @@ ${bangMap(false)}
 <li>CI: kiem (with contract diff) ✓, e2e 58 ✓, anh: build 46 s, up 66 s, grader 15/15 through nginx + 2 replicas.</li>
 <li>English README that starts with guarantees.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -183,8 +183,8 @@ ${bangMap(true)}
 <li>CI: kiem (có so hợp đồng) ✓, e2e 58 ✓, anh: dựng 46 giây, bật 66 giây, chấm 15/15 qua nginx + 2 bản API.</li>
 <li>README tiếng Anh mở đầu bằng những điều được bảo đảm.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

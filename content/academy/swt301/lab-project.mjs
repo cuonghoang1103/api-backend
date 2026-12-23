@@ -247,7 +247,7 @@ const L3 = {
 <tbody>
 <tr><td>Is the program executed?</td><td><strong>No</strong></td><td><strong>Yes</strong></td></tr>
 <tr><td>Method</td><td>Read and analyse the source</td><td>Run it and compare actual with expected</td></tr>
-<tr><td>Tools</td><td><strong>SonarQube</strong>, SonarLint, PMD, SpotBugs, code review</td><td><strong>JUnit</strong> via the command line, Postman, Selenium</td></tr>
+<tr><td>Tools</td><td><strong>SonarQube</strong>, SonarQube for IDE (ex-SonarLint), PMD, SpotBugs, code review</td><td><strong>JUnit</strong> via the command line, Postman, Selenium</td></tr>
 <tr><td>Finds</td><td><strong>Defects</strong> sitting in the code</td><td><strong>Failures</strong> visible at run time</td></tr>
 <tr><td>Cost of the fix</td><td>Lower — found before execution</td><td>Higher — found later in the lifecycle</td></tr>
 </tbody>
@@ -256,7 +256,7 @@ const L3 = {
 <h3>SonarQube in sixty seconds</h3>
 <div class="lz-flow"><span>Your code</span><span>SonarQube checks it against ~600 rules</span><span>A list of issues, each with a file, a line and a severity</span></div>
 <pre><code class="language-bash"># 1 · start the server (Docker)
-docker run -d --name sonarqube -p 9000:9000 sonarqube:lts-community
+docker run -d --name sonarqube -p 127.0.0.1:9000:9000 sonarqube:lts-community
 #    open http://localhost:9000  ·  first login admin / admin
 
 # 2 · create a project in the web UI, copy the token it gives you
@@ -298,7 +298,7 @@ mvn test -Dtest=LoanServiceTest   # one class, when you are hunting
 <tbody>
 <tr><td>Có chạy chương trình không?</td><td><strong>Không</strong></td><td><strong>Có</strong></td></tr>
 <tr><td>Cách làm</td><td>Đọc và phân tích mã nguồn</td><td>Chạy lên rồi so kết quả thực tế với mong đợi</td></tr>
-<tr><td>Công cụ</td><td><strong>SonarQube</strong>, SonarLint, PMD, SpotBugs, review code</td><td><strong>JUnit</strong> qua dòng lệnh, Postman, Selenium</td></tr>
+<tr><td>Công cụ</td><td><strong>SonarQube</strong>, SonarQube for IDE (ex-SonarLint), PMD, SpotBugs, review code</td><td><strong>JUnit</strong> qua dòng lệnh, Postman, Selenium</td></tr>
 <tr><td>Tìm ra</td><td><strong>Defect</strong> đang nằm trong code</td><td><strong>Failure</strong> lộ ra lúc chạy</td></tr>
 <tr><td>Chi phí sửa</td><td>Thấp hơn — phát hiện trước khi chạy</td><td>Cao hơn — phát hiện muộn hơn trong vòng đời</td></tr>
 </tbody>
@@ -307,7 +307,7 @@ mvn test -Dtest=LoanServiceTest   # one class, when you are hunting
 <h3>SonarQube trong sáu mươi giây</h3>
 <div class="lz-flow"><span>Code của bạn</span><span>SonarQube đối chiếu với ~600 quy tắc</span><span>Danh sách issue, mỗi cái có file, số dòng và mức độ</span></div>
 <pre><code class="language-bash"># 1 · dựng server (Docker)
-docker run -d --name sonarqube -p 9000:9000 sonarqube:lts-community
+docker run -d --name sonarqube -p 127.0.0.1:9000:9000 sonarqube:lts-community
 #    mở http://localhost:9000  ·  đăng nhập lần đầu admin / admin
 
 # 2 · tạo project trên giao diện web, copy token nó cấp

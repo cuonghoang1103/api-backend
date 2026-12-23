@@ -923,7 +923,7 @@ setTimeout(() =&gt; c.publish(BASE + '/lenh', 'on', { qos: 1 }), 15000);   // af
 </a>
 <a class="link-card" href="https://github.com/moscajs/aedes" target="_blank" rel="noopener">
   <span class="lc-ico">🟢</span>
-  <span class="lc-body"><span class="lc-title">aedes — broker MQTT cho Node.js</span><span class="lc-sub">For Node.js developers: embed a real broker inside your own application (used in later lessons).</span></span>
+  <span class="lc-body"><span class="lc-title">aedes — an MQTT broker for Node.js</span><span class="lc-sub">For Node.js developers: embed a real broker inside your own application (used in later lessons).</span></span>
 </a>
 </div>
 <div class="ml-vi">

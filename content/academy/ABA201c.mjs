@@ -458,7 +458,7 @@ const c8 = doc('aba201c-8-1-ethics', '8.1 — Ethics, bias & data governance|||8
 <h3>Privacy &amp; the law</h3>
 <ul>
 <li><strong>GDPR</strong> (EU) — consent, right to access &amp; be forgotten, purpose limitation.</li>
-<li><strong>Nghị định 13/2023/NĐ-CP</strong> (Vietnam's Personal Data Protection Decree) — Vietnam's rules on collecting &amp; processing personal data: get consent, state the purpose, protect and don't over-collect.</li>
+<li><strong>Decree 13/2023/NĐ-CP</strong> (Vietnam's Personal Data Protection Decree) — Vietnam's rules on collecting &amp; processing personal data: get consent, state the purpose, protect and don't over-collect.</li>
 </ul>
 <h3>Explainable &amp; accountable AI</h3>
 <pre><code>Ask of any model in production:
@@ -509,15 +509,15 @@ export default {
     requirements: 'Không cần biết lập trình sâu. Nên quen dùng máy tính, bảng tính và tài khoản Google (Colab, Looker Studio). Xem điều kiện tiên quyết của khối Công nghệ Truyền thông trên FLM.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách chuẩn quốc tế, khoá học miễn phí, công cụ, lộ trình 4 bước.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Môn học làm gì, vì sao data-driven, lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Khái niệm & 4V|||Chapter 1 — Concepts & the 4Vs', description: 'AI/big data/analytics, vì sao data-driven, 4V.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Nguồn & hạ tầng dữ liệu|||Chapter 2 — Sources & infrastructure', description: 'API, GA4, CRM; pipeline, ETL, data lake vs warehouse.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Phân tích mô tả & trực quan hoá|||Chapter 3 — Descriptive analytics', description: 'KPI, chọn biểu đồ, dashboard, rút insight.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Học máy cho marketing|||Chapter 4 — ML for marketing', description: 'Phân loại/hồi quy/phân cụm, churn, CLV, segmentation.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Xử lý ngôn ngữ tự nhiên|||Chapter 5 — NLP', description: 'Sentiment, topic modeling, social listening, tiếng Việt.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — AI tạo sinh|||Chapter 6 — Generative AI', description: 'Viết nội dung, ảnh/video, prompt, human-in-the-loop.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Cá nhân hoá & khuyến nghị|||Chapter 7 — Personalization', description: 'Recommender, targeting, real-time, A/B test.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Đạo đức & quản trị dữ liệu|||Chapter 8 — Ethics & governance', description: 'Bias, GDPR/NĐ13, explainability, trách nhiệm.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách chuẩn quốc tế, khoá học miễn phí, công cụ, lộ trình 4 bước.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Môn học làm gì, vì sao data-driven, lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — Concepts & the 4Vs|||Chương 1 — Khái niệm & 4V', description: 'AI/big data/analytics, vì sao data-driven, 4V.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Sources & infrastructure|||Chương 2 — Nguồn & hạ tầng dữ liệu', description: 'API, GA4, CRM; pipeline, ETL, data lake vs warehouse.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Descriptive analytics|||Chương 3 — Phân tích mô tả & trực quan hoá', description: 'KPI, chọn biểu đồ, dashboard, rút insight.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — ML for marketing|||Chương 4 — Học máy cho marketing', description: 'Phân loại/hồi quy/phân cụm, churn, CLV, segmentation.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — NLP|||Chương 5 — Xử lý ngôn ngữ tự nhiên', description: 'Sentiment, topic modeling, social listening, tiếng Việt.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Generative AI|||Chương 6 — AI tạo sinh', description: 'Viết nội dung, ảnh/video, prompt, human-in-the-loop.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Personalization|||Chương 7 — Cá nhân hoá & khuyến nghị', description: 'Recommender, targeting, real-time, A/B test.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Ethics & governance|||Chương 8 — Đạo đức & quản trị dữ liệu', description: 'Bias, GDPR/NĐ13, explainability, trách nhiệm.', lessons: [c8, c8q] },
   ],
 };

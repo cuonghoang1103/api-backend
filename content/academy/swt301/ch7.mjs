@@ -663,7 +663,7 @@ It expands slide 20 and slide 16's "balance of skills needed" — when a questio
 </ul>
 Slide này mở rộng slide 20 và ý "cân bằng kỹ năng" ở slide 16 — khi đề hỏi một nhóm test tốt cần gì, đáp án theo syllabus là "đúng sự phối hợp kỹ năng".</li>
 </ul>`),
-    bi(`<h3>Ví dụ có lời giải · Worked example — choose the independence level, then split the tasks</h3>
+    bi(`<h3>Worked example — choose the independence level, then split the tasks</h3>
 <p><strong>Part 1.</strong> For each situation pick the most suitable level of independence (1 = developer … 5 = third party) and justify it with a pro/con from slides 9–15.</p>
 <table>
 <thead><tr><th>#</th><th>Situation</th><th>Level &amp; reason</th></tr></thead>
@@ -1714,7 +1714,7 @@ const L72 = {
 </ul>
 <p class="dap-an">✅ <strong>Đáp án: b — 1, 2, 4, 3, 5.</strong></p>
 <p class="meo">🧠 <strong>Mẹo nhớ:</strong> nếu mặc định "1 = cao nhất" thì không phương án nào lý tưởng (thứ tự đúng khi đó là 1, 2, 4, 5, 3) — luôn đọc thang ưu tiên trước.</p>`),
-    bi(`<h3>Ví dụ có lời giải · Worked example 1 — build a test execution schedule (K3)</h3>
+    bi(`<h3>Worked example 1 — build a test execution schedule (K3)</h3>
 <p>A webshop release; priority <strong>1 = highest</strong>. Arrows mean "must run after".</p>
 <table>
 <thead><tr><th>Test</th><th>Priority</th><th>Depends on</th></tr></thead>
@@ -2202,7 +2202,7 @@ const L73 = {
 </tbody>
 </table></div>
 <p>The course's own report templates (<em>Report5.1 Unit Test</em>, <em>Report5.2 Integration Test</em>, <em>Report5.3 System Test</em> in 05.Templates) are a light version of the same idea: a <em>Test Statistics</em> sheet counts Passed / Failed / Pending (Untested) / N/A per module and computes two metrics you will fill in during the Labs.</p>
-<h3>Ví dụ có lời giải · Worked example — read the metrics, write the report, choose the control actions</h3>
+<h3>Worked example — read the metrics, write the report, choose the control actions</h3>
 <p><strong>Step 1 — the template formulas.</strong> The example block in Report5.1 has 24 passed, 5 failed, 1 untested out of 30 test cases (23 Normal, 5 Abnormal, 2 Boundary):</p>
 <pre><code>Test coverage            = (Passed + Failed) / Total = 29 / 30 = 96.67 %
 Test successful coverage =  Passed / Total           = 24 / 30 = 80.00 %
@@ -2432,7 +2432,7 @@ const L74 = {
 <li><strong>Máy chủ CI</strong> — đóng dấu mã cho mỗi build.</li>
 </ul>`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — "the bug we fixed is back"</h3>
+    bi(`<h3>Worked example — "the bug we fixed is back"</h3>
 <p><strong>Situation.</strong> Defect BUG-311 ("discount applied twice") was fixed and passed confirmation testing on build 2.3.1. On build 2.3.3 a tester sees the same failure. The developer swears the fix is still in the code.</p>
 <p><strong>Step 1 — look at the configuration records</strong> (this is what CM gives you):</p>
 <table>
@@ -2771,7 +2771,7 @@ const L75 = {
 </ul>
 <p>Một bảng tính là đủ. Phần ví dụ bên dưới điền đầy bảng này.</p>`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — fill in the risk template for an e-wallet app</h3>
+    bi(`<h3>Worked example — fill in the risk template for an e-wallet app</h3>
 <ol>
 <li><strong>Step 1 — identify</strong> (brainstorm + ISO 25010 walk-through): six product risks.</li>
 <li><strong>Step 2 — rate</strong> on a 5-point scale where <strong>5 = very high</strong>; business people gave impact, developers gave likelihood.</li>
@@ -3289,7 +3289,7 @@ const L76 = {
 </ol>
 <p>Việc của bạn là biến chúng thành một cây GQM và dùng số liệu để lái việc test — lời giải đầy đủ có số liệu tính sẵn ở bên dưới.</p>`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example 1 — write a defect report from a user's e-mail (K3)</h3>
+    bi(`<h3>Worked example 1 — write a defect report from a user's e-mail (K3)</h3>
 <p>During beta testing of a student-portal app, a user writes: <em>"I tried to register for the SWT301 exam on my phone. After I chose the slot and pressed Confirm, it spun for a long time and said 'Error 500'. When I opened the schedule later, the exam was there twice."</em> A good tester does not forward the e-mail; she reproduces, isolates and reports:</p>
 <table>
 <thead><tr><th>Field (slide 93)</th><th>Value</th></tr></thead>

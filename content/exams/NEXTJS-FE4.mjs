@@ -898,13 +898,13 @@ export default {
           options: [
             B('The count of script tags in the HTML', 'Số thẻ script trong HTML'),
             B('The size of the rendered HTML document', 'Kích thước tài liệu HTML đã render'),
-            B('First Load JS from the next build output', 'First Load JS trong kết quả next build'),
+            B('The bytes of JavaScript sent on first load', 'Số byte JavaScript gửi ở lần tải đầu'),
             B('The number of files in the app folder', 'Số file trong thư mục app'),
           ],
           correct: 2,
           explanation: EX(
-            '<code>next build</code> reports per-route First Load JS — the real bundle including shared chunks. Counting script tags or files, or the HTML size, all mislead about actual JavaScript weight, a lesson from measuring page weight on cuongthai.com.',
-            '<code>next build</code> báo First Load JS theo từng route — bundle thật gồm cả chunk dùng chung. Đếm thẻ script hay số file, hoặc kích thước HTML, đều gây hiểu nhầm về độ nặng JavaScript thật, một bài học từ việc đo độ nặng trang trên cuongthai.com.',
+            'What the visitor pays for is bytes: everything the route sends on first load, shared chunks included. Counting script tags misleads, because one tag can hold 300 bytes or a megabyte. The number of files and the size of the HTML say nothing about it either. Where to read it depends on the version: up to Next.js 15, the First Load JS column of <code>next build</code>; in Next.js 16 with Turbopack, the default, <code>.next/diagnostics/route-bundle-stats.json</code> or <code>next analyze</code> (checked on 16.4.6 and 16.5.3; a <code>--webpack</code> build does not write that file).',
+            'Thứ người dùng phải trả là số byte: mọi thứ route gửi ở lần tải đầu, gồm cả chunk dùng chung. Đếm thẻ script dễ nhầm, vì một thẻ có thể chứa 300 byte hay cả megabyte. Số file và kích thước HTML cũng không cho biết điều đó. Đọc con số ở đâu thì tuỳ phiên bản: tới Next.js 15 là cột First Load JS của <code>next build</code>; ở Next.js 16 dựng bằng Turbopack, cách mặc định, là <code>.next/diagnostics/route-bundle-stats.json</code> hoặc <code>next analyze</code> (đã kiểm trên 16.4.6 và 16.5.3; bản dựng <code>--webpack</code> không ghi tệp này).',
           ),
         }),
       ],

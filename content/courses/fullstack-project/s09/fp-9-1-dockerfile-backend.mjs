@@ -6,7 +6,7 @@
  * trong ảnh), argon2/sharp trên glibc vs musl, tắt êm 1,20 s mã 0, cache: đổi lockfile ở web ⇒ npm ci của API chạy lại.
  * Nguồn: Codecov "Bash Uploader Security Update" (04/2021, GET 200 25/11/2026).
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const NGAY_THO = `# Bản NGÂY THƠ — viết như tutorial đầu tiên trên mạng. Đừng dùng: bài 9.1 đo từng vấn đề của nó.
 FROM node:22-slim
@@ -228,15 +228,15 @@ $ docker compose up -d --build --wait
 const NGUON = [
   nguon('🛡️', 'Codecov — Bash Uploader Security Update (04/2021)', 'about.codecov.io', 'https://about.codecov.io/security-update/'),
   nguon('🐳', 'Docker — Multi-stage builds', 'docs.docker.com', 'https://docs.docker.com/build/building/multi-stage/'),
-  nguon('🐳', 'Docker — Build secrets (không bao giờ ARG/ENV cho bí mật)', 'docs.docker.com', 'https://docs.docker.com/build/building/secrets/'),
+  nguon('🐳', 'Docker — Build secrets (never ARG/ENV for secrets)|||Docker — Build secrets (không bao giờ ARG/ENV cho bí mật)', 'docs.docker.com', 'https://docs.docker.com/build/building/secrets/'),
 ].join('\n');
 
 const THE = [
-  lienKet({ khoa: 'docker', bai: 'dk-4-1-dockerfile-dau-tien', title: 'Docker 4.1 — Dockerfile đầu tiên, và ngữ cảnh dựng', sub: 'Vì sao "COPY . ." gửi 599 MB cho Docker trước cả khi dựng.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'docker', bai: 'dk-6-1-multi-stage', title: 'Docker 6.1 — Dựng nhiều tầng, cho tử tế', sub: 'Nền của bốn tầng deps / build / prod-deps / runtime.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'docker', bai: 'dk-6-2-chon-anh-nen', title: 'Docker 6.2 — Chọn ảnh nền, và cái bẫy musl', sub: 'slim hay alpine: đo chứ đừng tin lời đồn.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'docker', bai: 'dk-1-3-vong-doi', title: 'Docker 1.3 — Vòng đời container, và PID 1', sub: 'Vì sao npm start làm docker stop thoát mã 1.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-17-4-bi-mat-cau-hinh', title: 'Node.js 17.4 — Bí mật: vẫn còn nguyên sau khi bị xoá', sub: 'rm ở tầng sau không xoá được tệp ở tầng trước.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-4-1-dockerfile-dau-tien', title: 'Docker 4.1 — Your first Dockerfile, and the build context|||Docker 4.1 — Dockerfile đầu tiên, và ngữ cảnh dựng', sub: 'Why copying the whole folder sends 599 MB to Docker before the build even starts.|||Vì sao chép cả thư mục là gửi 599 MB cho Docker trước cả khi dựng.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-6-1-multi-stage', title: 'Docker 6.1 — Multi-stage builds, properly|||Docker 6.1 — Dựng nhiều tầng, cho tử tế', sub: 'The base of the four stages deps / build / prod-deps / runtime.|||Nền của bốn tầng deps / build / prod-deps / runtime.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-6-2-chon-anh-nen', title: 'Docker 6.2 — Choosing a base image, and the musl trap|||Docker 6.2 — Chọn ảnh nền, và cái bẫy musl', sub: 'slim or alpine: measure, do not trust rumours.|||slim hay alpine: đo chứ đừng tin lời đồn.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-1-3-vong-doi', title: 'Docker 1.3 — The container lifecycle, and PID 1|||Docker 1.3 — Vòng đời container, và PID 1', sub: 'Why npm start makes docker stop exit with code 1.|||Vì sao npm start làm docker stop thoát mã 1.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-17-4-bi-mat-cau-hinh', title: 'Node.js 17.4 — Secrets: still there after you deleted them|||Node.js 17.4 — Bí mật: vẫn còn nguyên sau khi bị xoá', sub: 'An rm in a later layer cannot delete a file from an earlier one.|||rm ở tầng sau không xoá được tệp ở tầng trước.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -355,8 +355,8 @@ ${spring(true, 'Spring Boot has the same four ideas: a build stage (Maven/Gradle
 <li>node as PID 1 in exec form: 1.20 s graceful stop, exit 0.</li>
 <li>slim over alpine here, by measurement; a green build is not a running image.</li>
 </ul>
-${NGUON}
-${THE}
+${ve(NGUON, 'en')}
+${ve(THE, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -468,8 +468,8 @@ ${spring(false, 'Spring Boot có đúng bốn ý này: tầng dựng (Maven/Grad
 <li>node là PID 1 dạng exec: tắt êm 1,20 s, mã 0.</li>
 <li>Chọn slim thay alpine ở đây, theo số đo; dựng xanh chưa phải ảnh chạy được.</li>
 </ul>
-${NGUON}
-${THE}
+${ve(NGUON, 'vi')}
+${ve(THE, 'vi')}
 </div>
 `,
 };

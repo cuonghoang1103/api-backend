@@ -13,6 +13,7 @@
  * Người đã ghi danh TRƯỚC khi khoá hết miễn phí giữ quyền học (`giuNguoiCu`, mặc định bật): xem `giuTu`.
  */
 import { prisma } from '../../config/database.js';
+import { LA_VAI_QUAN_TRI } from '../../utils/vaiTroQuanTri.js';
 import { AppError } from '../../middleware/errorHandler.js';
 import { SO_BAI_HOC_THU } from './hangSoHocThu.js';
 
@@ -211,7 +212,7 @@ async function tinhAnhHuong(cu: CauHinhQuyen, moi: CauHinhQuyen): Promise<AnhHuo
     if (y.kieu !== 'FREE' && (x.kieu === 'FREE' || iso(x.giuTu) !== iso(y.giuTu))) siet.set(c.id, y.giuTu);
   }
   if (siet.size) {
-    const thuong = { OR: [{ isPro: false }, { proExpiresAt: { lt: new Date() } }], roles: { none: { role: { name: { in: ['ROLE_ADMIN', 'ADMIN'] } } } } };
+    const thuong = { OR: [{ isPro: false }, { proExpiresAt: { lt: new Date() } }], roles: { none: { role: LA_VAI_QUAN_TRI } } };
     const gd = await prisma.enrollment.findMany({
       where: { courseId: { in: [...siet.keys()] }, status: 'ACTIVE', source: { notIn: ['PAID', 'CODE'] }, user: thuong }, select: { userId: true, courseId: true, enrolledAt: true },
     });

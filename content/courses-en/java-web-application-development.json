@@ -1,0 +1,22 @@
+{
+"12bb118925e38ac6": "The client-server model, the HTTP protocol (request/response, methods, status codes), and your first Servlet.",
+"2880671de328966d": "An ADDED section: 8 role-play videos that build the project card by card, following the CT Work cards (NT-21 → NT-41): creating the repo, the database, layout, sign-up, login, an authorization filter. Each card gets one branch and one Pull Request, and the code runs for real.",
+"31ddf5d3ddef0a6a": "CLO9 (sessions 3, 8, 15, 51): using AI to write Java web code, and embedding AI in your own application.",
+"391067d9cc4302f0": "Read this first: what the subject is, passing requirements, and installing Tomcat/NetBeans/SQL Server.",
+"58118526ea870567": "How the web works (HTTP request/response); Servlets (life cycle, doGet/doPost, parameters); JSP, EL and JSTL; the four scopes page/request/session/application; JDBC and the DAO pattern with SQL Server; MVC architecture with a Servlet as the Controller; JPA and EntityManager; basic security (SQL injection, sessions); and integrating AI into a Java web application.",
+"6acf803e278003b3": "An ADDED section: 4 videos that help the team understand the \"Student Boarding House Management\" brief and set up the environment before coding: the brief and use cases, a map of one request, reading Tomcat errors, and Git rules for teams.",
+"6f41a53f4c605f9b": "Sessions 49–54: code that runs BEFORE every request (Filter) and code that reacts to container events (Listener).",
+"939795044bccbaa9": "CLO7: uploading files to the server, and calling the backend with AJAX/JSON so the page does not reload.",
+"9b2cb8e7129bf735": "A course on building web applications with Java. You learn the core technologies: Servlets and JSP, state-sharing scopes (page/request/session/application), database connectivity with JDBC, the MVC (Model-View-Controller) architecture, JPA (object-relational mapping), and using AI in Java web applications. It brings PRO192 (Java) and DBI202 (databases) together into a complete website. Prerequisite: DBI202 and PRO192.",
+"b0f5205cd9e69559": "The Servlet life cycle, reading request parameters, forward vs redirect.",
+"b4619c915935a482": "Generating clean HTML with JSP; Expression Language (EL) and the JSTL tag library in place of scriptlets.",
+"bdc5ceb1ea595687": "An ADDED section beyond the school syllabus (marked ⭐, custom-built slides): everything learned in PRJ301 (Servlet, Filter, JDBC/DAO, MVC, session, JPA) maps to its counterpart in Spring Boot 4.1, and every app runs for real: DispatcherServlet, JdbcTemplate/Spring Data JPA, @Transactional, Spring Security + JWT, project architecture, testing (MockMvc, Testcontainers), Docker and CI, and a capstone that ports the clinic Assignment to a Spring Boot REST + React app. This is the foundation for the LabFlow capstone project.",
+"c5804c685189325a": "Prerequisite: pass DBI202 (SQL, database design) and PRO192 (Java OOP). You need Tomcat 10 or later (as the Session 2 syllabus specifies; Tomcat 10+ uses the jakarta.* namespace, not javax.*), NetBeans 13+ (or IntelliJ), JDK 8+, and SQL Server 2019+.",
+"cbcabf9017088547": "Connecting to SQL Server from Java, PreparedStatement (against SQL injection), and organizing data access with DAO.",
+"cc24d9d07a2a4907": "The heart of the subject: Controller (Servlet) + Model (DAO/entity) + View (JSP), and the path of a request.",
+"e1d6c9c4b530e8a2": "PE 30% (85 minutes, on-going component) and FE 20% (60 minutes, minimum 4). Outline and sample questions; real papers come once the exam room page is ready.",
+"e2c55dd23ad91784": "Further study AFTER the course: web security, logging/error pages, and the step to Spring Boot. (AI in Java web is NOT extra study: it is CLO9, sessions 3, 8, 15, 51, taught in chapter 10.)",
+"ed75b788d9364900": "Working with the database through Java objects instead of raw SQL: entities, @Entity, EntityManager.",
+"f9067d6eb7bc78c0": "An ADDED section: work through the PRJ301 Assignment (30% of the grade) against the 10 requirements of the class brief: analyzing actors/functions, designing the SQL Server database, the MVC structure, Servlet/JSP + JSTL + CustomTag, responsive Bootstrap 5, a Filter for role-based authorization by business rules, sandbox payment, reports and team task assignment. The worked example is a Clinic Management system, and every feature runs for real.",
+"ff53b11735895b27": "Sharing state: page, request, session and application scope, how long each lives and who can see it."
+}

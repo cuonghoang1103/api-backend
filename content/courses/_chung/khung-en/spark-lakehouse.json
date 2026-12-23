@@ -1,0 +1,3 @@
+{
+ "spark-lh-8-4-idempotent-backfill": "Each run handles exactly one time interval · Overwriting a partition in place of appending · Backfilling a year of data safely · catchup"
+}

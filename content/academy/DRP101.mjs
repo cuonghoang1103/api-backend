@@ -92,7 +92,9 @@
  * bảng CLO/đánh giá/câu hỏi kiến tạo và mọi bài khung (chương 2-6) dựng bằng
  * nối chuỗi thường (biến + "chuỗi"), không dùng template literal lồng.
  */
-const bi = (en, vi) => `<div class="ml-en">${en}</div>\n<div class="ml-vi">${vi}</div>`;
+/** Khối dùng chung cho hai thứ tiếng viết 'EN|||VI': mỗi vế lấy phần của mình. */
+const ve = (html, ngon) => html.replace(/(\s*)([^<>]*?)\|\|\|([^<>]*?)(\s*)(?=[<>]|$)/g, (_, truoc, en, vi, sau) => truoc + (ngon === 'en' ? en : vi) + sau);
+const bi = (en, vi) => `<div class="ml-en">${ve(en, 'en')}</div>\n<div class="ml-vi">${ve(vi, 'vi')}</div>`;
 const doc = (slug, title, desc, pairs) => ({ title, slug, type: 'DOCUMENT', description: desc, content: pairs.map(([e, v]) => bi(e, v)).join('\n') });
 const quiz = (slug, title, questions) => ({ title, slug, type: 'QUIZ', description: 'Kiểm tra nhanh kiến thức chương.', quiz: { timeLimitSeconds: 480, questions } });
 
@@ -106,7 +108,7 @@ const sachLoomis =
   '<span class="sach-than">' +
   '<span class="sach-ten">Drawing the Head and Hands</span>' +
   '<span class="sach-phu">Andrew Loomis &middot; Titan Books &middot; 2011 &middot; ISBN-10 0857680978 &middot; ISBN-13 9780857680976</span>' +
-  '<span class="sach-nhan-nhom"><span class="sach-nhan chinh">Giáo trình chính</span><span class="sach-nhan giay">Sách giấy</span></span>' +
+  '<span class="sach-nhan-nhom"><span class="sach-nhan chinh">Main textbook|||Giáo trình chính</span><span class="sach-nhan giay">Printed book|||Sách giấy</span></span>' +
   '</span>' +
   '</div></div>';
 
@@ -139,7 +141,7 @@ const m01 = doc('drp101-0-1-overview', '0.1 — Course profile (FLM Syllabus 133
 <div class="callout"><span class="badge">⚠️ Read before you rely on this course</span> DRP101 is taught <strong>hands-on in the drawing studio</strong>: A2 paper, graphite/charcoal pencils, real <strong>plaster casts</strong> and a <strong>live human model</strong>. This website can only support the theory and self-practice side — it <strong>cannot replace</strong> a supervised studio session with an actual model or cast. Do not skip class expecting this site to substitute for it.</div>
 <div class="callout"><span class="badge">Self-check</span> Every figure above is taken verbatim from FLM — Syllabus ID <strong>13344</strong>, issued under Decision <strong>932/QĐ-ĐHFPT dated 08/22/2025</strong>. Original: <a href="https://flm.fpt.edu.vn/gui/role/student/SyllabusDetails?sylID=13344" target="_blank" rel="noopener">flm.fpt.edu.vn (SyllabusDetails?sylID=13344)</a>.</div>
 <p><em>Course description (FLM):</em> The subject will be carried out in the Drawing studio with specific requirements on learning materials. The subject helps students to analyze, drawing, and study the plaster cast head. Students enjoy the skills of building up, hatch and gain basic knowledge of portrait drawing. The subject helps students understand the basic proportion of the portrait, the proportion of eyes, nose, mouth and ears. The subject helps students distinguish between plaster cast and live model. Prepare basic knowledges for Anatomy and Quick-drawing subject. Each drawing lasts for six slots and is performed in the classroom, under the guidance of the lecturer. The final class of the sixth slot will be scored. Lecturers and students make a mutual assessment, lecturer gives final score and will be counted as the credit mark.</p>
-<p><em>Nguồn: FLM · Syllabus 13344 · QĐ 932/QĐ-ĐHFPT ngày 22/08/2025.</em></p>`,
+<p><em>Source: FLM · Syllabus 13344 · Decision 932/QĐ-ĐHFPT of 22/08/2025.</em></p>`,
     `<span class="eyebrow">DRP101 · Mục 0 · 0.1 · Hồ sơ môn</span>
 <h2>Hồ sơ môn — Hình hoạ, Vẽ đầu tượng, chân dung (DRP101)</h2>
 <p class="lead">Toàn bộ thông tin dưới đây lấy nguyên văn từ <strong>FLM</strong> (hệ thống syllabus của FPTU) để bạn tự đối chiếu.</p>
@@ -173,7 +175,7 @@ const m02 = doc('drp101-0-2-cach-tinh-diem', '0.2 — Grading: NO final exam, 7 
 <div class="callout"><span class="badge">⚠️ Read this first — contradiction in FLM's own syllabus</span> DRP101 has <strong>NO final exam</strong> — the table below is 100% on-going. Yet Section 0.6 (Student Tasks, verbatim FLM) says students must "Attend at least 80% of contact hours <strong>in order to be accepted to the final examination</strong>". FLM's own document contradicts itself here; we report both sentences as published rather than silently dropping one.</div>
 <table>
 <tr><th>#</th><th>Category (FLM)</th><th>Type</th><th>Weight</th><th>Duration</th><th>CLO</th><th>No. Question</th></tr>
-<tr><td>1</td><td>Participation</td><td>on-going</td><td>10%</td><td>trường không công bố</td><td>trường không công bố</td><td>&mdash;</td></tr>
+<tr><td>1</td><td>Participation</td><td>on-going</td><td>10%</td><td>not published by the university</td><td>not published by the university</td><td>&mdash;</td></tr>
 <tr><td>2</td><td>practice 1</td><td>on-going</td><td>15%</td><td>12 sessions, in class</td><td>CLO1, CLO2, CLO3, CLO4, CLO7, CLO8</td><td>1</td></tr>
 <tr><td>3</td><td>practice 2</td><td>on-going</td><td>15%</td><td>12 sessions, in class</td><td>CLO7, CLO8</td><td>1</td></tr>
 <tr><td>4</td><td>practice 3</td><td>on-going</td><td>15%</td><td>12 sessions, in class</td><td>CLO5, CLO7, CLO8</td><td>1</td></tr>
@@ -189,7 +191,7 @@ const m02 = doc('drp101-0-2-cach-tinh-diem', '0.2 — Grading: NO final exam, 7 
 <li><strong>Progress Test's "No. Question" reads "25;"</strong> — an extra stray semicolon — and its CLO list ends with a trailing period ("…CLO10."). Kept exactly as published.</li>
 </ul></div>
 <div class="callout"><span class="badge">⚠️ Numbers that do not quite add up — reported, not resolved</span> FLM's course description (0.1) says <em>"Each drawing lasts for six slots… The final class of the sixth slot will be scored."</em> — i.e. one drawing = 6 sessions, scored at session 6. But each Unit in the session plan (0.5) is <strong>12 sessions</strong>, and each Unit's own evaluation sessions are NOT a consistent "2 per unit": Unit 1 has 2 ("Evaluation and grading" at sessions 11-12), Unit 2 has 1 (session 24), Unit 3 has 2 (sessions 35-36), Unit 4 has 1 (session 48), Unit 5 has 1 (session 59). The "six slots per drawing" description would suggest two 6-session drawings per 12-session Unit, but the actual evaluation-session count per Unit is uneven. We state the raw numbers here — FLM does not explain the discrepancy, so we do not invent an explanation for it.</div>
-<p><em>Nguồn: FLM · Syllabus 13344 · QĐ 932/QĐ-ĐHFPT ngày 22/08/2025.</em></p>`,
+<p><em>Source: FLM · Syllabus 13344 · Decision 932/QĐ-ĐHFPT of 22/08/2025.</em></p>`,
     `<span class="eyebrow">DRP101 · Mục 0 · 0.2 · Cách tính điểm</span>
 <h2>Cách tính điểm — 7 đầu điểm, tổng 100%</h2>
 <div class="callout"><span class="badge">⚠️ Đọc kỹ trước — chính syllabus tự mâu thuẫn</span> DRP101 <strong>KHÔNG có thi cuối kỳ</strong> — bảng dưới đây là 100% điểm quá trình (on-going). Vậy mà mục 0.6 (Nhiệm vụ sinh viên, nguyên văn FLM) lại ghi sinh viên phải "dự tối thiểu 80% giờ lên lớp <strong>để được chấp nhận thi cuối kỳ</strong>" ("in order to be accepted to the final examination"). Chính văn bản của FLM tự mâu thuẫn ở đây; chúng tôi nêu đúng cả hai câu như bản gốc, không tự bỏ câu nào.</div>
@@ -259,7 +261,7 @@ const m03 = doc('drp101-0-3-clo', '0.3 — Course Learning Outcomes (10 CLO)|||0
 <li>Session <strong>16</strong> has its LO column completely blank; session <strong>30</strong> has its ITU column blank (see 0.5).</li>
 </ul>
 We report this mapping exactly as FLM's table has it — we do not re-assign CLOs to "fix" the gaps.</div>
-<p><em>Nguồn: FLM · Syllabus 13344.</em></p>`,
+<p><em>Source: FLM · Syllabus 13344.</em></p>`,
     `<span class="eyebrow">DRP101 · Mục 0 · 0.3 · Chuẩn đầu ra</span>
 <h2>Chuẩn đầu ra môn học — 10 CLO</h2>
 <table>
@@ -317,7 +319,7 @@ const m04 = doc('drp101-0-0-tai-lieu', '0.4 — Course materials & tools|||0.4 �
 <li><strong>No link.</strong> FLM marks this material <code>Is Online = False</code>, <code>Is Hard Copy = True</code> — there is no URL to give you. We are not guessing one.</li>
 <li><strong>The raw FLM table has a stray trailing comma</strong> in the title: <em>"Drawing the Head and Hands,"</em>. The ISBN cell also mixes both formats with letter prefixes: <em>"ISBN 10: 0857680978, ISBN 13:9780857680976"</em>. Above we dropped the stray comma and separated the two ISBNs for readability — this note tells you the raw FLM cell looks slightly different if you check it yourself.</li>
 </ul></div>
-<div class="note-ct"><strong>Bổ sung của CuongThai (không phải quy định của trường):</strong> Andrew Loomis is a classic, historically influential author, and several of his books have fallen out of copyright with public scanned copies circulating online. We deliberately do <strong>not</strong> link to any scan here — buy or borrow an official Titan Books edition instead.</div>
+<div class="note-ct"><strong>Added by CuongThai (not a university rule):</strong> Andrew Loomis is a classic, historically influential author, and several of his books have fallen out of copyright with public scanned copies circulating online. We deliberately do <strong>not</strong> link to any scan here — buy or borrow an official Titan Books edition instead.</div>
 <h3>Tools (FLM, verbatim)</h3>
 <h4>1. School / drawing studio prepares</h4>
 <ol>
@@ -340,7 +342,7 @@ const m04 = doc('drp101-0-0-tai-lieu', '0.4 — Course materials & tools|||0.4 �
 <li><strong>A2 size drawing paper.</strong></li>
 <li>Knife.</li>
 </ol>
-<p><em>Nguồn: FLM · Syllabus 13344.</em></p>`,
+<p><em>Source: FLM · Syllabus 13344.</em></p>`,
     `<span class="eyebrow">DRP101 · Mục 0 · 0.4 · Giáo trình &amp; công cụ</span>
 <h2>Giáo trình &amp; công cụ</h2>
 <p class="lead">FLM liệt kê <strong>ĐÚNG MỘT</strong> tài liệu cho DRP101, và nó CHÍNH LÀ tài liệu chính (Is Main Material = True).</p>
@@ -378,68 +380,68 @@ const m04 = doc('drp101-0-0-tai-lieu', '0.4 — Course materials & tools|||0.4 �
 
 // ── 0.5 — Kế hoạch 60 buổi: dựng bằng nối chuỗi thường (KHÔNG template lồng) ──
 const buoiData = [
-  [1, 'Unit 1: Plaster cast male head 1', 'Unit 1: Đầu tượng thạch cao nam 1', 'CLO1, CLO2, CLO3, CLO4', 'Chương 1 (đầy đủ)'],
-  [2, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chương 1 (đầy đủ)'],
-  [3, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chương 1 (đầy đủ)'],
-  [4, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chương 1 (đầy đủ)'],
-  [5, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chương 1 (đầy đủ)'],
-  [6, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chương 1 (đầy đủ)'],
-  [7, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chương 1 (đầy đủ)'],
-  [8, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chương 1 (đầy đủ)'],
-  [9, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chương 1 (đầy đủ)'],
-  [10, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chương 1 (đầy đủ)'],
-  [11, 'Evaluation and grading', 'Chấm &amp; đánh giá', 'CLO7, CLO8', 'Chương 1 (đầy đủ)'],
-  [12, 'Evaluation and grading', 'Chấm &amp; đánh giá', 'CLO7, CLO8', 'Chương 1 (đầy đủ)'],
-  [13, 'Unit 2: Plaster cast male head 2Practice', 'Unit 2: Đầu tượng thạch cao nam 2 (thực hành)', 'CLO7, CLO8', 'Chương 2 (khung)'],
-  [14, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chương 2 (khung)'],
-  [15, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chương 2 (khung)'],
-  [16, 'Practice', 'Thực hành', '<span class="badge">⚠️ trống</span>', 'Chương 2 (khung)'],
-  [17, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chương 2 (khung)'],
-  [18, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chương 2 (khung)'],
-  [19, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chương 2 (khung)'],
-  [20, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chương 2 (khung)'],
-  [21, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chương 2 (khung)'],
-  [22, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chương 2 (khung)'],
-  [23, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chương 2 (khung)'],
-  [24, 'Evaluation and grading', 'Chấm &amp; đánh giá', 'CLO7, CLO8', 'Chương 2 (khung)'],
-  [25, 'Unit 3: Plaster cast female head', 'Unit 3: Đầu tượng thạch cao nữ', 'CLO5', 'Chương 3 (khung)'],
-  [26, 'Practice', 'Thực hành', 'CLO5', 'Chương 3 (khung)'],
-  [27, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chương 3 (khung)'],
-  [28, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chương 3 (khung)'],
-  [29, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chương 3 (khung)'],
-  [30, 'Practice', 'Thực hành', 'CLO7, CLO8 <span class="badge">⚠️ ITU trống</span>', 'Chương 3 (khung)'],
-  [31, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chương 3 (khung)'],
-  [32, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chương 3 (khung)'],
-  [33, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chương 3 (khung)'],
-  [34, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chương 3 (khung)'],
-  [35, 'Evaluation and grading', 'Chấm &amp; đánh giá', 'CLO7, CLO8', 'Chương 3 (khung)'],
-  [36, 'Evaluation and grading', 'Chấm &amp; đánh giá', 'CLO7, CLO8', 'Chương 3 (khung)'],
-  [37, 'Unit 4: Live model male portrait.', 'Unit 4: Chân dung người mẫu thật nam.', 'CLO6', 'Chương 4 (khung)'],
-  [38, 'Practice', 'Thực hành', 'CLO6', 'Chương 4 (khung)'],
-  [39, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chương 4 (khung)'],
-  [40, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chương 4 (khung)'],
-  [41, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chương 4 (khung)'],
-  [42, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chương 4 (khung)'],
-  [43, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chương 4 (khung)'],
-  [44, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chương 4 (khung)'],
-  [45, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chương 4 (khung)'],
-  [46, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chương 4 (khung)'],
-  [47, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chương 4 (khung)'],
-  [48, 'Evaluation and grading', 'Chấm &amp; đánh giá', 'CLO7, CLO8, CLO9, CLO10', 'Chương 4 (khung)'],
-  [49, 'Unit 5: Live model female portrait.Practice', 'Unit 5: Chân dung người mẫu thật nữ (thực hành)', 'CLO7, CLO8, CLO9, CLO10', 'Chương 5 (khung)'],
-  [50, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chương 5 (khung)'],
-  [51, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chương 5 (khung)'],
-  [52, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chương 5 (khung)'],
-  [53, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chương 5 (khung)'],
-  [54, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chương 5 (khung)'],
-  [55, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chương 5 (khung)'],
-  [56, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chương 5 (khung)'],
-  [57, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chương 5 (khung)'],
-  [58, 'Practice', 'Thực hành', 'CCLO7, CCLO8, CCLO9, CCLO10 <span class="badge">⚠️ lỗi gõ</span>', 'Chương 5 (khung)'],
-  [59, 'Evaluation and grading', 'Chấm &amp; đánh giá', 'CCLO7, CCLO8, CCLO9, CCLO10 <span class="badge">⚠️ lỗi gõ</span>', 'Chương 5 (khung)'],
-  [60, 'Progress Test', 'Progress Test (kiểm tra tiến độ)', 'CLO1, CLO2, CLO3, CLO4, CLO5, CLO6, CLO7, CLO8, CLO9, CLO10', 'Chương 6 (khung)'],
+  [1, 'Unit 1: Plaster cast male head 1', 'Unit 1: Đầu tượng thạch cao nam 1', 'CLO1, CLO2, CLO3, CLO4', 'Chapter 1 (full)|||Chương 1 (đầy đủ)'],
+  [2, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chapter 1 (full)|||Chương 1 (đầy đủ)'],
+  [3, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chapter 1 (full)|||Chương 1 (đầy đủ)'],
+  [4, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chapter 1 (full)|||Chương 1 (đầy đủ)'],
+  [5, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chapter 1 (full)|||Chương 1 (đầy đủ)'],
+  [6, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chapter 1 (full)|||Chương 1 (đầy đủ)'],
+  [7, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chapter 1 (full)|||Chương 1 (đầy đủ)'],
+  [8, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chapter 1 (full)|||Chương 1 (đầy đủ)'],
+  [9, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chapter 1 (full)|||Chương 1 (đầy đủ)'],
+  [10, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chapter 1 (full)|||Chương 1 (đầy đủ)'],
+  [11, 'Evaluation and grading', 'Chấm &amp; đánh giá', 'CLO7, CLO8', 'Chapter 1 (full)|||Chương 1 (đầy đủ)'],
+  [12, 'Evaluation and grading', 'Chấm &amp; đánh giá', 'CLO7, CLO8', 'Chapter 1 (full)|||Chương 1 (đầy đủ)'],
+  [13, 'Unit 2: Plaster cast male head 2Practice', 'Unit 2: Đầu tượng thạch cao nam 2 (thực hành)', 'CLO7, CLO8', 'Chapter 2 (outline)|||Chương 2 (khung)'],
+  [14, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chapter 2 (outline)|||Chương 2 (khung)'],
+  [15, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chapter 2 (outline)|||Chương 2 (khung)'],
+  [16, 'Practice', 'Thực hành', '<span class="badge">⚠️ empty|||⚠️ trống</span>', 'Chapter 2 (outline)|||Chương 2 (khung)'],
+  [17, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chapter 2 (outline)|||Chương 2 (khung)'],
+  [18, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chapter 2 (outline)|||Chương 2 (khung)'],
+  [19, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chapter 2 (outline)|||Chương 2 (khung)'],
+  [20, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chapter 2 (outline)|||Chương 2 (khung)'],
+  [21, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chapter 2 (outline)|||Chương 2 (khung)'],
+  [22, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chapter 2 (outline)|||Chương 2 (khung)'],
+  [23, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chapter 2 (outline)|||Chương 2 (khung)'],
+  [24, 'Evaluation and grading', 'Chấm &amp; đánh giá', 'CLO7, CLO8', 'Chapter 2 (outline)|||Chương 2 (khung)'],
+  [25, 'Unit 3: Plaster cast female head', 'Unit 3: Đầu tượng thạch cao nữ', 'CLO5', 'Chapter 3 (outline)|||Chương 3 (khung)'],
+  [26, 'Practice', 'Thực hành', 'CLO5', 'Chapter 3 (outline)|||Chương 3 (khung)'],
+  [27, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chapter 3 (outline)|||Chương 3 (khung)'],
+  [28, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chapter 3 (outline)|||Chương 3 (khung)'],
+  [29, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chapter 3 (outline)|||Chương 3 (khung)'],
+  [30, 'Practice', 'Thực hành', 'CLO7, CLO8 <span class="badge">⚠️ ITU empty|||⚠️ ITU trống</span>', 'Chapter 3 (outline)|||Chương 3 (khung)'],
+  [31, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chapter 3 (outline)|||Chương 3 (khung)'],
+  [32, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chapter 3 (outline)|||Chương 3 (khung)'],
+  [33, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chapter 3 (outline)|||Chương 3 (khung)'],
+  [34, 'Practice', 'Thực hành', 'CLO7, CLO8', 'Chapter 3 (outline)|||Chương 3 (khung)'],
+  [35, 'Evaluation and grading', 'Chấm &amp; đánh giá', 'CLO7, CLO8', 'Chapter 3 (outline)|||Chương 3 (khung)'],
+  [36, 'Evaluation and grading', 'Chấm &amp; đánh giá', 'CLO7, CLO8', 'Chapter 3 (outline)|||Chương 3 (khung)'],
+  [37, 'Unit 4: Live model male portrait.', 'Unit 4: Chân dung người mẫu thật nam.', 'CLO6', 'Chapter 4 (outline)|||Chương 4 (khung)'],
+  [38, 'Practice', 'Thực hành', 'CLO6', 'Chapter 4 (outline)|||Chương 4 (khung)'],
+  [39, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chapter 4 (outline)|||Chương 4 (khung)'],
+  [40, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chapter 4 (outline)|||Chương 4 (khung)'],
+  [41, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chapter 4 (outline)|||Chương 4 (khung)'],
+  [42, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chapter 4 (outline)|||Chương 4 (khung)'],
+  [43, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chapter 4 (outline)|||Chương 4 (khung)'],
+  [44, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chapter 4 (outline)|||Chương 4 (khung)'],
+  [45, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chapter 4 (outline)|||Chương 4 (khung)'],
+  [46, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chapter 4 (outline)|||Chương 4 (khung)'],
+  [47, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chapter 4 (outline)|||Chương 4 (khung)'],
+  [48, 'Evaluation and grading', 'Chấm &amp; đánh giá', 'CLO7, CLO8, CLO9, CLO10', 'Chapter 4 (outline)|||Chương 4 (khung)'],
+  [49, 'Unit 5: Live model female portrait.Practice', 'Unit 5: Chân dung người mẫu thật nữ (thực hành)', 'CLO7, CLO8, CLO9, CLO10', 'Chapter 5 (outline)|||Chương 5 (khung)'],
+  [50, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chapter 5 (outline)|||Chương 5 (khung)'],
+  [51, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chapter 5 (outline)|||Chương 5 (khung)'],
+  [52, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chapter 5 (outline)|||Chương 5 (khung)'],
+  [53, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chapter 5 (outline)|||Chương 5 (khung)'],
+  [54, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chapter 5 (outline)|||Chương 5 (khung)'],
+  [55, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chapter 5 (outline)|||Chương 5 (khung)'],
+  [56, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chapter 5 (outline)|||Chương 5 (khung)'],
+  [57, 'Practice', 'Thực hành', 'CLO7, CLO8, CLO9, CLO10', 'Chapter 5 (outline)|||Chương 5 (khung)'],
+  [58, 'Practice', 'Thực hành', 'CCLO7, CCLO8, CCLO9, CCLO10 <span class="badge">⚠️ typo|||⚠️ lỗi gõ</span>', 'Chapter 5 (outline)|||Chương 5 (khung)'],
+  [59, 'Evaluation and grading', 'Chấm &amp; đánh giá', 'CCLO7, CCLO8, CCLO9, CCLO10 <span class="badge">⚠️ typo|||⚠️ lỗi gõ</span>', 'Chapter 5 (outline)|||Chương 5 (khung)'],
+  [60, 'Progress Test', 'Progress Test (kiểm tra tiến độ)', 'CLO1, CLO2, CLO3, CLO4, CLO5, CLO6, CLO7, CLO8, CLO9, CLO10', 'Chapter 6 (outline)|||Chương 6 (khung)'],
 ];
-const rowHtml = (r) => '<tr><td>Buổi ' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td></tr>';
+const rowHtml = (r) => '<tr><td>Session ' + r[0] + '|||Buổi ' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td></tr>';
 const buoiRowsHtml = buoiData.map(rowHtml).join('');
 const buoiTableEn =
   '<table><tr><th>Session</th><th>Topic (English, verbatim FLM)</th><th>Chủ đề (Việt)</th><th>LO / CLO</th><th>Lesson on site</th></tr>' +
@@ -457,7 +459,7 @@ const m05 = doc('drp101-0-5-ke-hoach-60-buoi', '0.5 — Full 60-session plan|||0
     buoiTableEn +
     '<div class="callout"><span class="badge">⚠️ Kept as FLM published it</span><p>Sessions <strong>13</strong> ("Unit 2: Plaster cast male head 2<u>Practice</u>") and <strong>49</strong> ("Unit 5: Live model female portrait.<u>Practice</u>") run the Unit heading and the word "Practice" together with no space in FLM\'s own table. We report the raw string rather than silently inserting a space or splitting it into two cells.</p></div>' +
     '<div class="callout"><span class="badge">Same for all 60 sessions</span><p><strong>Student Materials</strong> = "Syllabus, slide, textbook" on every single session. <strong>S-Download</strong> and <strong>URLs</strong> are BLANK for all 60 sessions — FLM does not attach any downloadable file or link to this session plan.</p></div>' +
-    '<p><em>Nguồn: FLM · Syllabus 13344 · thu thập 20/09/2026.</em></p>',
+    '<p><em>Source: FLM · Syllabus 13344 · collected 20/09/2026.</em></p>',
     '<span class="eyebrow">DRP101 · Mục 0 · 0.5 · Kế hoạch 60 buổi</span>' +
     '<h2>Kế hoạch đủ 60 buổi (nguyên văn chủ đề FLM)</h2>' +
     '<p class="lead">Đủ 45 giờ lên lớp (60 buổi, 5 Unit x 12 buổi) đúng như FLM xếp lịch. Cột cuối cho biết bài nào trên web phủ buổi đó — Chương 1 (buổi 1-12, Unit 1) dạy đầy đủ; Chương 2-6 hiện là khung, sẽ bổ sung chi tiết sau.</p>' +
@@ -483,7 +485,7 @@ const m06 = doc('drp101-0-6-nhiem-vu-sinh-vien', '0.6 — Student tasks (verbati
 </ul>
 <div class="callout"><span class="badge">⚠️ Same contradiction as 0.2</span> DRP101 has <strong>NO final exam</strong> (0.2: 100% on-going grading) — yet this exact list, copied verbatim from FLM, says attendance is required "in order to be accepted to the final examination". We keep FLM's own wording; the inconsistency is in their document, not something we introduced.</div>
 <div class="callout"><span class="badge">Portfolio deadline</span> The Portfolio (all completed drawings/exercises) is due <strong>1 day after the course ends</strong> — a tight turnaround. Start organizing your five practice drawings as you finish each Unit, not at the very end.</div>
-<p><em>Nguồn: FLM · Syllabus 13344.</em></p>`,
+<p><em>Source: FLM · Syllabus 13344.</em></p>`,
     `<span class="eyebrow">DRP101 · Mục 0 · 0.6 · Nhiệm vụ sinh viên</span>
 <h2>Nhiệm vụ sinh viên (nguyên văn FLM, dịch)</h2>
 <ul>
@@ -522,7 +524,7 @@ const cauHoiData = [
   [19, 'QN1', 'When we want to build a design, is understanding human structure in general really necessary?', 'Khi muốn xây dựng một thiết kế, hiểu cấu trúc con người nói chung có thực sự cần thiết không?'],
   [20, 'QN1', 'From your perspective, what is the most effective way to learn how to draw the portraits?', 'Theo bạn, cách hiệu quả nhất để học vẽ chân dung là gì?'],
 ];
-const cauHoiRow = (r) => '<tr><td>Buổi ' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>';
+const cauHoiRow = (r) => '<tr><td>Session ' + r[0] + '|||Buổi ' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>';
 const cauHoiRowsHtml = cauHoiData.map(cauHoiRow).join('');
 
 const m07 = doc('drp101-0-7-cau-hoi-kien-tao', '0.7 — Constructive questions (20 questions, sessions 2-20)|||0.7 — Bảng câu hỏi kiến tạo (20 câu, buổi 2-20)',
@@ -533,7 +535,7 @@ const m07 = doc('drp101-0-7-cau-hoi-kien-tao', '0.7 — Constructive questions (
     '<p class="lead">FLM\'s syllabus includes a table of 20 "Constructive Questions" for class discussion. Sessions 2-12 are woven into Chapter 1 as discussion prompts; the full table is reproduced here for reference.</p>' +
     '<table><tr><th>Session</th><th>No.</th><th>Question (English, verbatim)</th><th>Câu hỏi (dịch)</th></tr>' + cauHoiRowsHtml + '</table>' +
     '<div class="callout"><span class="badge">⚠️ Coverage gap in FLM\'s own table</span><p>The Constructive Questions table published by FLM stops at <strong>session 20</strong>. Sessions <strong>21 through 60</strong> (40 sessions — all of Units 3, 4, 5 and the Progress Test) have <strong>no constructive question at all</strong> in the original syllabus. We are not adding questions FLM did not publish.</p></div>' +
-    '<p><em>Nguồn: FLM · Syllabus 13344.</em></p>',
+    '<p><em>Source: FLM · Syllabus 13344.</em></p>',
     '<span class="eyebrow">DRP101 · Mục 0 · 0.7 · Câu hỏi kiến tạo</span>' +
     '<h2>Bảng câu hỏi kiến tạo (nguyên văn FLM + dịch)</h2>' +
     '<p class="lead">Syllabus của FLM có một bảng 20 "Câu hỏi kiến tạo" (Constructive Questions) dùng để thảo luận trên lớp. Các câu của buổi 2-12 được lồng vào Chương 1 làm câu hỏi thảo luận; bảng đầy đủ được in lại ở đây để tra cứu.</p>' +
@@ -552,7 +554,7 @@ const l11 = doc('drp101-1-1-chan-dung-la-gi', '1.1 — What is a portrait? Plast
     `<span class="eyebrow">DRP101 · Chapter 1 · Lesson 1.1 · CLO1, CLO6</span>
 <h2>What is a portrait? Plaster cast vs a live model</h2>
 <p class="lead">After this lesson you can state what a "portrait" means in this course (CLO1), and explain why the very first drawings you make are of a motionless white plaster head rather than a living person.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13344 · buổi 1 — "Unit 1: Plaster cast male head 1"</p>
+<p class="nhan">Source: FLM · Syllabus 13344 · session 1 — "Unit 1: Plaster cast male head 1"</p>
 <h3>What is a portrait?</h3>
 <p>A <strong>portrait</strong> is a drawing (or painting, sculpture…) that represents a specific individual, built from careful observation of that person's actual proportions, structure and features — not a generic, invented face. In this course "portrait" covers both the plaster-cast head (an idealized, symmetrical stand-in) and the later live-model portrait (a real, unique face).</p>
 <h3>Why a plaster cast comes first</h3>
@@ -564,7 +566,7 @@ const l11 = doc('drp101-1-1-chan-dung-la-gi', '1.1 — What is a portrait? Plast
 <tr><td>The lighting stays fixed if you do not move the studio lamp.</td><td>Lighting on a person changes with even small posture shifts.</td></tr>
 </table>
 <p>Every one of these differences removes a variable so you can focus on ONE skill at a time: seeing <strong>form and light</strong> without colour and movement getting in the way. That is the whole reason Unit 1-3 use plaster casts before Unit 4-5 introduce a live model.</p>
-<div class="note-ct"><strong>Ghi chú của web:</strong> FLM's own CLO6 ("compare plaster cast head vs live-model portrait") is officially tagged only at sessions 37-38 (Unit 4, see 0.3). We introduce the idea here, in session 1, purely as a study aid — this ordering is our own pedagogical choice, not FLM's session schedule.</div>
+<div class="note-ct"><strong>Site note:</strong> FLM's own CLO6 ("compare plaster cast head vs live-model portrait") is officially tagged only at sessions 37-38 (Unit 4, see 0.3). We introduce the idea here, in session 1, purely as a study aid — this ordering is our own pedagogical choice, not FLM's session schedule.</div>
 <h3>Discussion — from the FLM Constructive Questions table</h3>
 <div class="callout"><span class="badge">Buổi 2 · QN1</span> When drawing a portrait or any part of it, should you start with details or the whole shape first? Why?</div>
 <div class="callout"><span class="badge">Buổi 2 · QN2</span> Do artists who draw very well start out by copying other work? Why?</div>
@@ -613,7 +615,7 @@ const l12 = doc('drp101-6-1-head-anatomy-proportion', '1.2 — Standard facial p
     `<span class="eyebrow">DRP101 · Chapter 1 · Lesson 1.2 · CLO2</span>
 <h2>Standard facial proportion — the Loomis method</h2>
 <p class="lead">After this lesson you can place every major facial landmark correctly on a front-view head using proportion, not guesswork — and you can explain why professionals measure in "head units" instead of centimetres. This is CLO2: "Memorize the facial proportion" (verbatim FLM).</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13344 · buổi 1 — "Unit 1: Plaster cast male head 1" (CLO2 gắn tại buổi 1)</p>
+<p class="nhan">Source: FLM · Syllabus 13344 · session 1 — "Unit 1: Plaster cast male head 1" (CLO2 assigned in session 1)</p>
 <h3>Why measure in "head units", not centimetres</h3>
 <p>A centimetre on your paper means nothing unless you know how big you drew the head. If you drew the head 12cm tall, "the eyes are 1cm below the brow" is a useless instruction for someone who drew the head 20cm tall. But <strong>ratios scale with the drawing</strong>: "the eyes sit at the halfway line of the whole head" is true whether your head is 8cm or 30cm tall. That is why every proportion rule below is stated as a fraction of the head's own height or width, never in cm.</p>
 <h3>The Loomis construction</h3>
@@ -668,7 +670,7 @@ const l13 = doc('drp101-1-3-duong-ngang-doc', '1.3 — Horizontal & vertical con
     `<span class="eyebrow">DRP101 · Chapter 1 · Lesson 1.3 · CLO4, CLO7</span>
 <h2>Horizontal &amp; vertical construction lines</h2>
 <p class="lead">After this lesson you can build the basic line scaffold of a head BEFORE drawing any feature — CLO4 ("understand the importance of horizontal and vertical lines") and the start of CLO7 ("build up the facial basic line: hairline, eyebrow line, nose line, chin line").</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13344 · buổi 1 (CLO4) và buổi 2-10 (CLO7, "Practice")</p>
+<p class="nhan">Source: FLM · Syllabus 13344 · session 1 (CLO4) and sessions 2-10 (CLO7, "Practice")</p>
 <h3>Why lines before features</h3>
 <p>A face has one <strong>vertical</strong> line (the centre line, running down the nose bridge and philtrum) and several <strong>horizontal</strong> lines (hairline, brow, base of nose, mouth-line, chin). Draw these six lines correctly FIRST, lightly, and every feature you add afterward has a place to sit. Skip this step and draw the eyes straight away, and there is nothing to check them against — a single tilted eye will not look wrong until it is too late to fix cleanly.</p>
 <h3>Build order</h3>
@@ -717,7 +719,7 @@ const l14 = doc('drp101-7-1-portrait-features', '1.4 — Form & texture of eyes,
     `<span class="eyebrow">DRP101 · Chapter 1 · Lesson 1.4 · CLO3</span>
 <h2>Form &amp; texture of eyes, nose, mouth &amp; ears</h2>
 <p class="lead">After this lesson you can describe each facial feature as a three-dimensional form rather than a flat symbol — this is CLO3 verbatim: "Understand the form and texture of eyes, nose, mouth…".</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13344 · buổi 1 (CLO3 gắn tại buổi 1)</p>
+<p class="nhan">Source: FLM · Syllabus 13344 · session 1 (CLO3 assigned in session 1)</p>
 <h3>Eyes — a sphere in a socket</h3>
 <p>The eye is a <strong>sphere</strong> sitting inside a bony socket; the eyelids are curved bands that wrap over that ball, so they have real thickness — they are not two flat curved lines. The upper lid casts a small shadow onto the eyeball below it, and the iris is often partly covered by the upper lid. Both eyes share one continuous curved axis around the head — draw one, then carry its exact tilt across to the other.</p>
 <h3>Nose — a wedge / box</h3>
@@ -770,7 +772,7 @@ const l15 = doc('drp101-5-1-plaster-cast-blockin', '1.5 — From block-in to vol
     `<span class="eyebrow">DRP101 · Chapter 1 · Lesson 1.5 · CLO7, CLO8</span>
 <h2>From block-in to volume to texture: the 6-session process</h2>
 <p class="lead">After this lesson you can describe, step by step, what a full plaster-cast drawing looks like across roughly six sessions — from the first faint line to a finished, shaded drawing. This covers CLO7 (build up basic/horizontal lines) and CLO8 (determine facial proportions: eye line, lip line, mouth bottom…).</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13344 · buổi 2-10 ("Practice", CLO7/CLO8) và buổi 11-12 ("Evaluation and grading")</p>
+<p class="nhan">Source: FLM · Syllabus 13344 · sessions 2-10 ("Practice", CLO7/CLO8) and sessions 11-12 ("Evaluation and grading")</p>
 <h3>Why a white cast rewards a process</h3>
 <p>Because a plaster cast has no colour and never moves (see 1.1), it is the ideal subject to practice a repeatable <strong>process</strong> on — the same six-step sequence works whether the cast is male, female, or anything else you draw for the rest of this course.</p>
 <div class="diagram"><pre>Block-in -> volume -> texture, step by step:
@@ -847,7 +849,7 @@ const l16 = doc('drp101-1-1-tools-grip-strokes', '1.6 — Tools, posture, grip &
   [[
     `<span class="eyebrow">DRP101 · Chapter 1 · Lesson 1.6 · Foundational skill</span>
 <h2>Tools, posture, grip &amp; basic strokes</h2>
-<div class="note-ct"><strong>Ghi chú của web:</strong> This is a supplementary foundational-skill lesson (not a separate FLM CLO/session line item) that supports CLO7/CLO8 throughout the whole course. Many students find it useful to read BEFORE Lesson 1.1 — the "1.6" position is just its place in the lesson list, not a required order.</div>
+<div class="note-ct"><strong>Site note:</strong> This is a supplementary foundational-skill lesson (not a separate FLM CLO/session line item) that supports CLO7/CLO8 throughout the whole course. Many students find it useful to read BEFORE Lesson 1.1 — the "1.6" position is just its place in the lesson list, not a required order.</div>
 <h3>The graphite scale</h3>
 <p>Pencils are graded on an <strong>H–B scale</strong>. <strong>H</strong> = Hard (light, thin, for construction and fine detail); <strong>B</strong> = Black/soft (dark, rich, for shadows). The higher the number, the stronger the effect.</p>
 <pre><code>Hard  2H --- H --- HB --- B --- 2B --- 4B --- 6B  Soft
@@ -902,7 +904,7 @@ const l17 = doc('drp101-2-1-line-geometric-forms', '1.7 — Line & basic geometr
   [[
     `<span class="eyebrow">DRP101 · Chapter 1 · Lesson 1.7 · Foundational skill</span>
 <h2>Line &amp; basic geometric forms</h2>
-<div class="note-ct"><strong>Ghi chú của web:</strong> Supplementary foundational-skill lesson supporting CLO7/CLO8 (building basic lines, determining proportion) throughout the course.</div>
+<div class="note-ct"><strong>Site note:</strong> Supplementary foundational-skill lesson supporting CLO7/CLO8 (building basic lines, determining proportion) throughout the course.</div>
 <h3>Two kinds of line</h3>
 <ul>
 <li><strong>Gesture line</strong> — a fast, flowing line that captures the <em>movement</em> and overall pose in seconds. Draw it first, loosely.</li>
@@ -941,7 +943,7 @@ const l18 = doc('drp101-4-1-perspective-construction', '1.8 — Perspective & co
   [[
     `<span class="eyebrow">DRP101 · Chapter 1 · Lesson 1.8 · Foundational skill</span>
 <h2>Perspective &amp; constructing forms</h2>
-<div class="note-ct"><strong>Ghi chú của web:</strong> Supplementary foundational-skill lesson supporting CLO7 (building the head's construction lines correctly in space) throughout the course.</div>
+<div class="note-ct"><strong>Site note:</strong> Supplementary foundational-skill lesson supporting CLO7 (building the head's construction lines correctly in space) throughout the course.</div>
 <h3>Why perspective matters</h3>
 <p>Perspective is the system that makes a flat page read as deep space. Two ideas do most of the work: the <strong>horizon line</strong> (your eye level) and <strong>vanishing points</strong> (where parallel edges appear to meet).</p>
 <pre><code>1-point:  edges recede to ONE point on the horizon
@@ -978,7 +980,7 @@ const l19 = doc('drp101-3-1-light-shadow-value', '1.9 — Light, shadow & value|
   [[
     `<span class="eyebrow">DRP101 · Chapter 1 · Lesson 1.9 · Foundational skill</span>
 <h2>Light, shadow &amp; value</h2>
-<div class="note-ct"><strong>Ghi chú của web:</strong> Supplementary foundational-skill lesson — this is the theory behind step 5 ("volume") in the 6-step process of Lesson 1.5.</div>
+<div class="note-ct"><strong>Site note:</strong> Supplementary foundational-skill lesson — this is the theory behind step 5 ("volume") in the 6-step process of Lesson 1.5.</div>
 <h3>Value is everything</h3>
 <p><strong>Value</strong> is how light or dark a tone is, independent of colour. In graphite, value <em>is</em> the whole language — it is what makes a flat circle read as a round sphere. Train it with a <strong>value scale</strong>: a strip from white to black in even steps.</p>
 <pre><code>Value scale (9 steps):
@@ -1041,27 +1043,28 @@ const c1quiz = quiz('drp101-quiz-1', 'Quiz — Chapter 1 (Unit 1, sessions 1-12)
 // ─────────────────────────────────────────────────────────────────────────
 const escAmp = (s) => s.replace(/&/g, '&amp;');
 const khung = (slug, titleEn, titleVi, desc, chuong, baiSo, buoi, clo, practice, trongSo, lamGiEn, lamGiVi, nopGiEn, nopGiVi) => {
+  const [buoiEn, buoiVi = buoiEn] = String(buoi).split('|||'); const [tinhEn, tinhVi = tinhEn] = practice.split('|||');
   const enHtml =
-    '<span class="eyebrow">DRP101 · Chapter ' + chuong + ' · Lesson ' + baiSo + ' · Session ' + buoi + ' · ' + clo + ' · Framework</span>' +
+    '<span class="eyebrow">DRP101 · Chapter ' + chuong + ' · Lesson ' + baiSo + ' · Session ' + buoiEn + ' · ' + clo + ' · Framework</span>' +
     '<h2>' + escAmp(titleEn) + '</h2>' +
     '<div class="note-ct"><strong>Web\'s own division:</strong> the raw FLM plan (0.5) only says "Practice" / "Evaluation and grading" for these sessions — the stage title above ("' + escAmp(titleEn) + '") is how THIS SITE groups them, not FLM\'s own wording.</div>' +
     '<ul>' +
-    '<li><strong>Session(s):</strong> ' + buoi + '.</li>' +
+    '<li><strong>Session(s):</strong> ' + buoiEn + '.</li>' +
     '<li><strong>CLO:</strong> ' + clo + '.</li>' +
-    '<li><strong>Counts toward:</strong> ' + practice + ' (' + trongSo + ' of the total grade, see 0.2).</li>' +
+    '<li><strong>Counts toward:</strong> ' + tinhEn + ' (' + trongSo + ' of the total grade, see 0.2).</li>' +
     '<li><strong>What to do:</strong> ' + lamGiEn + '</li>' +
     '<li><strong>What to submit:</strong> ' + nopGiEn + '</li>' +
     '<li><strong>Note:</strong> Framework only — full step-by-step lesson content is added later.</li>' +
     '</ul>' +
     '<p><em>Source: FLM &middot; Syllabus 13344 &middot; QD 932/QD-DHFPT dated 08/22/2025.</em></p>';
   const viHtml =
-    '<span class="eyebrow">DRP101 · Chương ' + chuong + ' · Bài ' + baiSo + ' · Buổi ' + buoi + ' · ' + clo + ' · Khung</span>' +
+    '<span class="eyebrow">DRP101 · Chương ' + chuong + ' · Bài ' + baiSo + ' · Buổi ' + buoiVi + ' · ' + clo + ' · Khung</span>' +
     '<h2>' + escAmp(titleVi) + '</h2>' +
     '<div class="note-ct"><strong>Cách chia của web:</strong> bảng gốc FLM (0.5) chỉ ghi "Practice" / "Evaluation and grading" cho các buổi này — tên giai đoạn ở trên ("' + escAmp(titleVi) + '") là cách TRANG WEB NÀY nhóm lại, không phải chữ của FLM.</div>' +
     '<ul>' +
-    '<li><strong>Buổi:</strong> ' + buoi + '.</li>' +
+    '<li><strong>Buổi:</strong> ' + buoiVi + '.</li>' +
     '<li><strong>CLO:</strong> ' + clo + '.</li>' +
-    '<li><strong>Tính vào:</strong> ' + practice + ' (' + trongSo + ' tổng điểm, xem 0.2).</li>' +
+    '<li><strong>Tính vào:</strong> ' + tinhVi + ' (' + trongSo + ' tổng điểm, xem 0.2).</li>' +
     '<li><strong>Làm gì:</strong> ' + lamGiVi + '</li>' +
     '<li><strong>Nộp gì:</strong> ' + nopGiVi + '</li>' +
     '<li><strong>Ghi chú:</strong> Khung — bài giảng đầy đủ từng bước sẽ bổ sung sau.</li>' +
@@ -1153,7 +1156,7 @@ const k61 = khung('drp101-6-1-progress-test', 'Progress Test — reviewing all 1
   'Theo đúng hình thức Progress Test yêu cầu — FLM không công bố thêm chi tiết ngoài "30 phút, tại lớp" và số câu hỏi bị gõ lỗi "25;".');
 
 const k62 = khung('drp101-6-2-portfolio-tong-ket', 'Portfolio & course wrap-up', 'Tổng kết môn & nộp Portfolio',
-  'Sau buổi 60, StudentTasks (⚠️ mâu thuẫn với "không thi cuối kỳ", xem 0.2/0.6). Khung.', 6, '6.2', 'sau buổi 60', '—', 'Portfolio (điều kiện StudentTasks)', '—',
+  'Sau buổi 60, StudentTasks (⚠️ mâu thuẫn với "không thi cuối kỳ", xem 0.2/0.6). Khung.', 6, '6.2', 'after 60|||sau buổi 60', '—', 'Portfolio (the StudentTasks condition)|||Portfolio (điều kiện StudentTasks)', '—',
   'FLM (verbatim, StudentTasks): "Complete course\'s Portfolio with full contents of exercises and submit to the teacher 1 day after the course." Gather all five graded drawings (practice 1-5) plus supporting sketches into one Portfolio.',
   'FLM (nguyên văn, StudentTasks): "Hoàn thành Portfolio môn học đủ nội dung các bài tập và nộp cho giảng viên 1 ngày sau khi kết thúc môn." Gom đủ 5 bài vẽ đã chấm (practice 1-5) cùng các phác thảo hỗ trợ vào một Portfolio.',
   'The complete Portfolio: all 5 graded drawings (Unit 1-5) plus supporting sketches, submitted within 1 day of the course ending.',
@@ -1257,37 +1260,37 @@ export default {
   },
   sections: [
     {
-      title: 'Mục 0 — Khung chương trình theo FLM|||Section 0 — FLM program framework',
+      title: 'Section 0 — FLM program framework|||Mục 0 — Khung chương trình theo FLM',
       description: 'Hồ sơ môn, cách tính điểm (7 đầu điểm, KHÔNG thi cuối kỳ), 10 CLO, giáo trình &amp; công cụ xưởng vẽ, kế hoạch đủ 60 buổi, nhiệm vụ sinh viên, bảng câu hỏi kiến tạo — đối chiếu trực tiếp FLM Syllabus 13344.',
       lessons: [m01, m02, m03, m04, m05, m06, m07],
     },
     {
-      title: 'Chương 1 — Unit 1: Đầu tượng thạch cao nam 1 (buổi 1-12)|||Chapter 1 — Unit 1: Plaster cast male head 1 (sessions 1-12)',
+      title: 'Chapter 1 — Unit 1: Plaster cast male head 1 (sessions 1-12)|||Chương 1 — Unit 1: Đầu tượng thạch cao nam 1 (buổi 1-12)',
       description: 'Buổi 1-12 · CLO1, CLO2, CLO3, CLO4, CLO7, CLO8 · practice 1 (15%) · Chân dung là gì, tỉ lệ mặt chuẩn (Loomis), đường trục, hình khối ngũ quan, quy trình dựng hình→lên khối→tả chất, cộng 4 bài kỹ năng nền tảng bổ sung (dụng cụ/nét, khối hình học, phối cảnh, ánh sáng/sắc độ) — ĐẦY ĐỦ, dạy được ngay, kết chương bằng quiz.',
       lessons: [l11, l12, l13, l14, l15, l16, l17, l18, l19, c1quiz],
     },
     {
-      title: 'Chương 2 — Unit 2: Đầu tượng thạch cao nam 2 (khung)|||Chapter 2 — Unit 2: Plaster cast male head 2 (skeleton)',
+      title: 'Chapter 2 — Unit 2: Plaster cast male head 2 (skeleton)|||Chương 2 — Unit 2: Đầu tượng thạch cao nam 2 (khung)',
       description: 'Buổi 13-24 · CLO7, CLO8 · practice 2 (15%) · Lặp quy trình dựng hình→lên khối trên đầu tượng nam thứ hai — Khung, kết chương bằng quiz ngắn.',
       lessons: [k21, k22, q2],
     },
     {
-      title: 'Chương 3 — Unit 3: Đầu tượng thạch cao nữ (khung)|||Chapter 3 — Unit 3: Plaster cast female head (skeleton)',
+      title: 'Chapter 3 — Unit 3: Plaster cast female head (skeleton)|||Chương 3 — Unit 3: Đầu tượng thạch cao nữ (khung)',
       description: 'Buổi 25-36 · CLO5, CLO7, CLO8 · practice 3 (15%) · Phân biệt nam/nữ, dựng hình & lên khối đầu tượng nữ — Khung, kết chương bằng quiz ngắn.',
       lessons: [k31, k32, k33, q3],
     },
     {
-      title: 'Chương 4 — Unit 4: Chân dung người mẫu thật nam (khung)|||Chapter 4 — Unit 4: Live model male portrait (skeleton)',
+      title: 'Chapter 4 — Unit 4: Live model male portrait (skeleton)|||Chương 4 — Unit 4: Chân dung người mẫu thật nam (khung)',
       description: 'Buổi 37-48 · CLO6, CLO7, CLO8, CLO9, CLO10 · practice 4 (15%, ⚠️ CLO gõ "LO6-LO10") · So sánh tượng vs người thật, dựng hình→lên khối→tả chất người mẫu nam — Khung, kết chương bằng quiz ngắn.',
       lessons: [k41, k42, k43, q4],
     },
     {
-      title: 'Chương 5 — Unit 5: Chân dung người mẫu thật nữ (khung)|||Chapter 5 — Unit 5: Live model female portrait (skeleton)',
+      title: 'Chapter 5 — Unit 5: Live model female portrait (skeleton)|||Chương 5 — Unit 5: Chân dung người mẫu thật nữ (khung)',
       description: 'Buổi 49-59 · CLO7, CLO8, CLO9, CLO10 (⚠️ buổi 58-59 gõ "CCLO…") · practice 5 (15%) · Dựng hình→lên khối→tả chất người mẫu nữ — Khung, kết chương bằng quiz ngắn.',
       lessons: [k51, k52, q5],
     },
     {
-      title: 'Chương 6 — Progress Test & tổng kết Portfolio (khung)|||Chapter 6 — Progress Test & Portfolio wrap-up (skeleton)',
+      title: 'Chapter 6 — Progress Test & Portfolio wrap-up (skeleton)|||Chương 6 — Progress Test & tổng kết Portfolio (khung)',
       description: 'Buổi 60 · CLO1-CLO10 · Progress Test (15%) + nộp Portfolio 5 bài vẽ (StudentTasks) — Khung, kèm quiz ôn tập ngắn.',
       lessons: [k61, q6, k62],
     },

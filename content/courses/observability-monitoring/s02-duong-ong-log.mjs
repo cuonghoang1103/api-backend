@@ -632,8 +632,10 @@ B. PUSH FROM THE APP  (an HTTP transport in your logger)
 
 Promtail        the Loki-native shipper. Tails the json-log
 (Option 3)      files by glob. Slightly simpler config, but only
-                speaks Loki.
-                → right if you already run Grafana.
+                speaks Loki. End of life since 2 March 2026:
+                its successor is Grafana Alloy.
+                → right if you already run Grafana; on a new
+                  machine install Alloy, not Promtail.
 
 Cloudflare      the doc is honest that this is awkward for
 Logpush         APPLICATION logs — Logpush datasets are about
@@ -724,6 +726,10 @@ exactly-once     not on offer for logs, at any price, from
   <span class="lc-ico">📡</span>
   <span class="lc-body"><span class="lc-title">Vector — the docker_logs source</span><span class="lc-sub">Every option including the include/exclude filters from the pitfall, and how it recovers position after a restart.</span></span>
 </a>
+<a class="link-card dl" href="https://grafana.com/docs/alloy/latest/set-up/migrate/from-promtail/" target="_blank" rel="noopener">
+  <span class="lc-ico">🔁</span>
+  <span class="lc-body"><span class="lc-title">Grafana Alloy — migrate from Promtail</span><span class="lc-sub">Promtail reached end of life on 2 March 2026. One command, <code>alloy convert --source-format=promtail</code>, turns an old config into an Alloy one.</span></span>
+</a>
 <a class="link-card dl" href="https://grafana.com/docs/loki/latest/send-data/promtail/configuration/" target="_blank" rel="noopener">
   <span class="lc-ico">🔭</span>
   <span class="lc-body"><span class="lc-title">Promtail — configuration reference</span><span class="lc-sub">The pipeline_stages that parse Docker's envelope, and the positions file that makes tailing resumable.</span></span>
@@ -778,8 +784,10 @@ B. ĐẨY TỪ APP  (một transport HTTP trong logger của bạn)
 
 Promtail        trình thu bản địa của Loki. Tail các file json-log
 (Lựa chọn 3)    theo glob. Cấu hình đơn giản hơn chút, nhưng chỉ
-                nói được với Loki.
-                → đúng nếu bạn đã chạy Grafana rồi.
+                nói được với Loki. Đã ngừng từ 02/03/2026:
+                bản kế nhiệm là Grafana Alloy.
+                → đúng nếu bạn đã chạy Grafana rồi; máy mới
+                  thì cài Alloy, đừng cài Promtail.
 
 Cloudflare      chính tài liệu thừa nhận cái này gượng gạo cho log
 Logpush         ỨNG DỤNG — các tập dữ liệu của Logpush nói về
@@ -870,6 +878,10 @@ encoding.codec = "json"</code></pre>
   <span class="lc-ico">📡</span>
   <span class="lc-body"><span class="lc-title">Vector — nguồn docker_logs</span><span class="lc-sub">Mọi tuỳ chọn, kể cả bộ lọc include/exclude ở cái bẫy trên, và cách nó khôi phục vị trí sau khi khởi động lại.</span></span>
 </a>
+<a class="link-card dl" href="https://grafana.com/docs/alloy/latest/set-up/migrate/from-promtail/" target="_blank" rel="noopener">
+  <span class="lc-ico">🔁</span>
+  <span class="lc-body"><span class="lc-title">Grafana Alloy — chuyển từ Promtail sang</span><span class="lc-sub">Promtail hết vòng đời ngày 02/03/2026. Một lệnh <code>alloy convert --source-format=promtail</code> đổi cấu hình cũ sang cấu hình Alloy.</span></span>
+</a>
 <a class="link-card dl" href="https://grafana.com/docs/loki/latest/send-data/promtail/configuration/" target="_blank" rel="noopener">
   <span class="lc-ico">🔭</span>
   <span class="lc-body"><span class="lc-title">Promtail — tra cứu cấu hình</span><span class="lc-sub">Các pipeline_stages bóc phong bì của Docker, và cái file positions làm cho việc tail có thể tiếp tục được.</span></span>
@@ -906,7 +918,7 @@ The labels decide how much data the grep has to touch.</code></pre>
 <p>This is a deliberate design: Loki is cheap because it does not build a full-text index. You pay for that by having to choose labels that partition your data usefully — and by never, ever putting something high-cardinality in one.</p>
 
 <h3>The trap, in this repo's own config</h3>
-<p><code>LOG_PIPELINE.md</code>, Option 3, ends its Promtail pipeline with:</p>
+<p><code>LOG_PIPELINE.md</code>, Option 3, was written for Promtail (end of life since 2 March 2026; its successor Grafana Alloy keeps the same idea in the <code>stage.labels</code> block of <code>loki.process</code>, and the same trap). Its pipeline ends with:</p>
 <pre><code class="language-yaml">- labels:
     level:
     msg:        # ⚠️ this line</code></pre>
@@ -1049,7 +1061,7 @@ Nhãn quyết định phép grep phải chạm vào bao nhiêu dữ liệu.</cod
 <p>Đây là thiết kế có chủ ý: Loki rẻ vì nó không dựng chỉ mục toàn văn. Cái giá bạn trả là phải chọn được những nhãn chia dữ liệu ra một cách hữu ích — và là không bao giờ, tuyệt đối không bao giờ, đặt một thứ có lực lượng lớn vào một cái nhãn.</p>
 
 <h3>Cái bẫy, trong chính cấu hình của kho này</h3>
-<p><code>LOG_PIPELINE.md</code>, Lựa chọn 3, kết thúc pipeline Promtail bằng:</p>
+<p><code>LOG_PIPELINE.md</code>, Lựa chọn 3, viết cho Promtail (đã hết vòng đời từ 02/03/2026; bản kế nhiệm Grafana Alloy giữ đúng ý này trong khối <code>stage.labels</code> của <code>loki.process</code>, và giữ luôn cái bẫy). Pipeline ấy kết thúc bằng:</p>
 <pre><code class="language-yaml">- labels:
     level:
     msg:        # ⚠️ dòng này</code></pre>

@@ -38,17 +38,17 @@ export default {
 <p>Slide 3–8 thuộc Bài 1.1, 9–14 thuộc 1.2, 15–20 thuộc 1.3, 21–25 thuộc 1.4 và 26–29 thuộc 1.5. Ba slide cuối là những sai lầm hay gặp của chương, bảng tra nhanh và một buổi thực hành 40 phút. Mọi terminal trên slide là output THẬT, ghi tháng 9/2026 trên Docker Engine 29.6 (Linux) và Docker Desktop 4.91 (Mac M1) — con số trên máy bạn có thể khác, quy luật thì không.</p>
 </div>
 ${gallery('dk-01', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Container là một tiến trình đeo hai lớp kính'], [4, 'Bảy namespace riêng — trừ user'], [5, 'Chỉ có một nhân — trên Mac là nhân máy ảo'],
-  [6, 'cgroup là vài file trong /sys/fs/cgroup'], [7, 'Vượt trần bộ nhớ ⇒ exit 137'], [8, 'Ranh giới mỏng ở bốn chỗ'],
-  [9, 'docker history đọc ngược Dockerfile'], [10, 'Tầng giống nhau lưu một lần'], [11, 'overlayfs: lowerdir, upperdir, merged'],
-  [12, 'Ghi lần đầu chép trọn file lên'], [13, 'Xoá chỉ là dán nhãn .wh'], [14, 'Hai luật xếp tầng'],
-  [15, 'run = pull + create + start'], [16, 'Sáu trạng thái của container'], [17, 'docker stop: SIGTERM → chờ → SIGKILL'],
-  [18, 'PID 1 phải tự bắt SIGTERM'], [19, 'Shell làm PID 1 và ba cách sửa'], [20, 'Mã thoát kể chuyện gì'],
-  [21, 'restart giữ, rm xoá'], [22, 'Postgres và volume vô danh'], [23, 'Ba đường dữ liệu ra khỏi tầng ghi'],
-  [24, 'docker cp cứu file, commit thì đừng'], [25, 'save khác export'],
-  [26, 'Bốn chương trình xếp chồng'], [27, 'Cây tiến trình: shim và systemd'], [28, 'live-restore'], [29, 'OCI và các runtime'],
-  [30, 'Sai lầm hay gặp'], [31, 'Bảng tra nhanh'], [32, 'Thực hành chương 1'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['A container is a process wearing two pairs of glasses: namespaces and cgroups', 'Container là một tiến trình đeo hai lớp kính']], [4, ['Seven private namespaces: everything except user', 'Bảy namespace riêng — trừ user']], [5, ['There is only one kernel; on a Mac it is the VM\'s kernel', 'Chỉ có một nhân — trên Mac là nhân máy ảo']],
+  [6, ['A cgroup is a few files in /sys/fs/cgroup', 'cgroup là vài file trong /sys/fs/cgroup']], [7, ['Over the memory limit ⇒ SIGKILL ⇒ exit 137', 'Vượt trần bộ nhớ ⇒ exit 137']], [8, ['The boundary is thin in four places', 'Ranh giới mỏng ở bốn chỗ']],
+  [9, ['docker history reads the Dockerfile backwards, bottom to top', 'docker history đọc ngược Dockerfile']], [10, ['Identical layers are stored and downloaded exactly once', 'Tầng giống nhau lưu một lần']], [11, ['overlayfs: lowerdir + upperdir ⇒ merged', 'overlayfs: lowerdir, upperdir, merged']],
+  [12, ['The first write copies the whole file up to the writable layer', 'Ghi lần đầu chép trọn file lên']], [13, ['Deleting only sticks on a .wh label; the original bytes stay in the image', 'Xoá chỉ là dán nhãn .wh']], [14, ['Two rules: what rarely changes goes at the bottom, clean up in the same RUN', 'Hai luật xếp tầng']],
+  [15, ['docker run = pull + create + start', 'run = pull + create + start']], [16, ['Six states, and the commands that move between them', 'Sáu trạng thái của container']], [17, ['docker stop: SIGTERM → wait → SIGKILL (measured)', 'docker stop: SIGTERM → chờ → SIGKILL']],
+  [18, ['PID 1 must catch SIGTERM itself', 'PID 1 phải tự bắt SIGTERM']], [19, ['A shell as PID 1, and three ways to fix it', 'Shell làm PID 1 và ba cách sửa']], [20, ['The exit code tells you what happened', 'Mã thoát kể chuyện gì']],
+  [21, ['restart keeps the data, rm deletes it', 'restart giữ, rm xoá']], [22, ['Postgres “lost its data” because it was given a new anonymous volume', 'Postgres và volume vô danh']], [23, ['Three ways to move data out of the writable layer', 'Ba đường dữ liệu ra khỏi tầng ghi']],
+  [24, ['docker cp rescues files from a stopped container; do not use commit', 'docker cp cứu file, commit thì đừng']], [25, ['save keeps the image as it is; export flattens the container', 'save khác export']],
+  [26, ['Docker is four programs stacked together', 'Bốn chương trình xếp chồng']], [27, ['nginx\'s parent is the shim, and the shim\'s parent is systemd', 'Cây tiến trình: shim và systemd']], [28, ['live-restore: containers survive a dockerd restart', 'live-restore']], [29, ['OCI: images follow an open standard, the runtime can be swapped', 'OCI và các runtime']],
+  [30, ['Common mistakes', 'Sai lầm hay gặp']], [31, ['Quick reference', 'Bảng tra nhanh']], [32, ['Chapter 1 practice', 'Thực hành chương 1']],
 ])}
 `,
     },
@@ -67,7 +67,7 @@ ${gallery('dk-01', [
 <p>Two features do almost all of the work: <strong>namespaces</strong> decide what a process can SEE, and <strong>cgroups</strong> decide what it can USE.</p>
 
 <h3>Namespaces: what the process can see</h3>
-${slide('dk-01', 3, 'Container là một tiến trình đeo hai lớp kính: namespace và cgroup')}
+${slide('dk-01', 3, 'A container is a process wearing two pairs of glasses: namespaces and cgroups')}
 <pre><code class="language-bash">docker run -d --name web nginx:1.27-alpine
 PID=\$(docker inspect -f '{{.State.Pid}}' web)
 echo "host PID: \$PID"
@@ -104,7 +104,7 @@ uts 'uts:[4026531838]'</div>
 </div>
 
 <h3>Run it step by step: see the namespaces yourself, without sudo</h3>
-${slide('dk-01', 4, 'Bảy namespace riêng — trừ user')}
+${slide('dk-01', 4, 'Seven private namespaces: everything except user')}
 <p>The commands above use <code>sudo</code> because the <code>/proc/&lt;PID&gt;/ns</code> links of a root-owned process are readable only by root. On a machine where you have no sudo — a school lab, a shared server, or your Mac — use Docker itself: start a throwaway container that shares the host's process namespace (<code>--pid=host</code>) and read <code>/proc</code> from inside it. That helper runs as root, so it is allowed to read the links.</p>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Step 1 · start the container you want to examine</span><span class="lz-t">docker run -d --name web nginx:1.27-alpine</span><span class="lz-d">Any long-running container will do; nginx stays up on its own.</span></div>
@@ -149,7 +149,7 @@ uts uts:[4026531838]</div>
 <div class="callout"><strong>On a Mac the "host" is Docker Desktop's Linux VM.</strong> The first three commands work unchanged and show processes of that VM. The fourth fails, because macOS has no <code>/proc</code> at all — which is itself the proof that containers cannot run directly on macOS. To see the VM's own view, compare two containers instead: every namespace number differs between them, except <code>user</code>.</div>
 
 <h3>Prove there is no second kernel</h3>
-${slide('dk-01', 5, 'Chỉ có một nhân — trên Mac là nhân của máy ảo')}
+${slide('dk-01', 5, 'There is only one kernel; on a Mac it is the VM\'s kernel')}
 <pre><code class="language-bash"><span class="tok-comment"># Host kernel</span>
 uname -r
 <span class="tok-comment"># "Kernel" as seen from inside a container of a totally different distro</span>
@@ -178,7 +178,7 @@ docker info --format '{{.NCPU}} CPU {{.MemTotal}} {{.OperatingSystem}}'</code></
 <div class="callout"><strong>This is why Docker Desktop on macOS is a VM.</strong> Containers need Linux kernel features, and macOS does not have a Linux kernel. So Desktop runs a small Linux VM and puts the containers inside it — which is also why file sharing from macOS is slow and why <code>docker info</code> reports the VM's resources rather than your Mac's. On a Linux server there is no VM and no overhead: the container process is scheduled by the same kernel as everything else.</div>
 
 <h3>cgroups: what the process can use</h3>
-${slide('dk-01', 6, 'cgroup là vài file trong /sys/fs/cgroup')}
+${slide('dk-01', 6, 'A cgroup is a few files in /sys/fs/cgroup')}
 <pre><code class="language-bash">docker run -d --name limited --memory 256m --cpus 0.5 nginx:1.27-alpine
 docker inspect -f '{{.HostConfig.Memory}} {{.HostConfig.NanoCpus}}' limited
 CID=\$(docker inspect -f '{{.Id}}' limited)
@@ -198,7 +198,7 @@ cat /sys/fs/cgroup/system.slice/docker-\$CID.scope/cpu.max</code></pre>
 </table>
 <div class="callout">On a Mac or Windows, all of this happens inside Docker Desktop's VM: a <code>--memory 16g</code> container on a VM with 7.7 GiB is limited by the VM long before it reaches its own ceiling. Raise the VM's memory in Docker Desktop → Settings → Resources when a build keeps dying.</div>
 <h3>Hitting the ceiling: exit 137, and the swap trap</h3>
-${slide('dk-01', 7, 'Vượt trần bộ nhớ ⇒ SIGKILL ⇒ exit 137')}
+${slide('dk-01', 7, 'Over the memory limit ⇒ SIGKILL ⇒ exit 137')}
 <p>Try the obvious experiment first — allocate 400 MB under a 256 MB cap:</p>
 <pre><code class="language-bash"><span class="tok-comment"># Watch a limit being enforced: allocate 400MB with a 256MB cap</span>
 docker run --rm --memory 256m alpine sh -c \\
@@ -218,10 +218,10 @@ OOMKilled=true ExitCode=137</div>
 <p>Exit 137 is 128 + 9: killed by SIGKILL. The kernel's OOM killer enforced the cgroup limit. Remember this number — in Chapter 12 it is the single most common mystery exit code, and it always means the same thing.</p>
 
 <h3>What the boundary does NOT include</h3>
-${slide('dk-01', 8, 'Ranh giới mỏng ở bốn chỗ')}
+${slide('dk-01', 8, 'The boundary is thin in four places')}
 <div class="kv-grid">
   <div class="kv"><span class="k">The kernel itself</span><span class="v">A kernel vulnerability is a container-escape vulnerability. This is the fundamental reason a container is a weaker boundary than a VM, and why multi-tenant platforms add gVisor, Kata Containers or a real VM per tenant.</span></div>
-  <div class="kv"><span class="k">The clock</span><span class="v">The <code>time</code> namespace exists but Docker does not use it. Container time is host time, which is why a skewed host clock breaks TLS inside every container at once.</span></div>
+  <div class="kv"><span class="k">The clock</span><span class="v">Even where Docker gives the container its own <code>time</code> namespace (Docker 29 does, see above), that namespace cannot shift the time of day. Container time is host time, which is why a skewed host clock breaks TLS inside every container at once.</span></div>
   <div class="kv"><span class="k">User IDs, by default</span><span class="v">UID 0 in the container is UID 0 on the host. A file written by a root process in a container is owned by root on a bind-mounted host directory — Chapter 7's most annoying practical problem.</span></div>
   <div class="kv"><span class="k">Anything you explicitly share</span><span class="v"><code>--net=host</code> removes the network namespace. <code>--pid=host</code> removes the process one. <code>-v /var/run/docker.sock:/var/run/docker.sock</code> hands the container control of the whole daemon. Each is legitimate and each dissolves part of the boundary.</span></div>
   <div class="kv"><span class="k">Kernel modules, most of /sys, and most capabilities</span><span class="v">Docker drops most Linux capabilities by default and applies a seccomp filter blocking about 44 syscalls. That default is a big part of the safety — Chapter 6 covers what <code>--privileged</code> throws away.</span></div>
@@ -457,7 +457,7 @@ OOMKilled=true ExitCode=137</div>
 ${slide('dk-01', 8, 'Ranh giới mỏng ở bốn chỗ')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Chính cái nhân</span><span class="v">Một lỗ hổng của nhân là một lỗ hổng thoát container. Đây là lý do căn bản khiến container là một ranh giới yếu hơn máy ảo, và là lý do các nền tảng nhiều khách hàng phải thêm gVisor, Kata Containers hoặc một máy ảo thật cho mỗi khách.</span></div>
-  <div class="kv"><span class="k">Cái đồng hồ</span><span class="v">Namespace <code>time</code> có tồn tại nhưng Docker không dùng. Giờ trong container là giờ của máy chủ, đó là lý do một cái đồng hồ máy chủ bị lệch làm hỏng TLS trong MỌI container cùng một lúc.</span></div>
+  <div class="kv"><span class="k">Cái đồng hồ</span><span class="v">Kể cả khi Docker cấp namespace <code>time</code> riêng (Docker 29 có, xem phần trên), namespace đó không dịch được giờ trong ngày. Giờ trong container là giờ của máy chủ, đó là lý do một cái đồng hồ máy chủ bị lệch làm hỏng TLS trong MỌI container cùng một lúc.</span></div>
   <div class="kv"><span class="k">Định danh người dùng, theo mặc định</span><span class="v">UID 0 trong container là UID 0 trên máy chủ. Một file do tiến trình root trong container ghi ra sẽ thuộc sở hữu root trên một thư mục máy chủ được bind mount — bài toán thực tế khó chịu nhất của Chương 7.</span></div>
   <div class="kv"><span class="k">Bất cứ thứ gì bạn CHỦ ĐỘNG chia sẻ</span><span class="v"><code>--net=host</code> bỏ namespace mạng. <code>--pid=host</code> bỏ namespace tiến trình. <code>-v /var/run/docker.sock:/var/run/docker.sock</code> trao cho container quyền điều khiển toàn bộ tiến trình nền. Mỗi cái đều chính đáng và mỗi cái đều làm tan một phần ranh giới.</span></div>
   <div class="kv"><span class="k">Mô-đun nhân, phần lớn /sys, và phần lớn capability</span><span class="v">Docker mặc định bỏ đi phần lớn capability của Linux và áp một bộ lọc seccomp chặn khoảng 44 lời gọi hệ thống. Mức mặc định đó là một phần lớn của sự an toàn — Chương 6 nói <code>--privileged</code> vứt đi những gì.</span></div>
@@ -583,7 +583,7 @@ OOMKilled=true</div>
 <p class="lead">An image is not a disk file. It is an ordered stack of read-only <strong>layers</strong>, each one a tar archive of "what changed at this step", plus a small JSON config saying which command to run and with what environment. Understanding the stack explains build caching, image size, why deleting a file does not shrink an image, and why pulling your second image from the same base is nearly instant.</p>
 
 <h3>Read an image backwards</h3>
-${slide('dk-01', 9, 'docker history đọc ngược Dockerfile, từ dưới lên')}
+${slide('dk-01', 9, 'docker history reads the Dockerfile backwards, bottom to top')}
 <pre><code class="language-bash">docker pull node:22-alpine
 docker history node:22-alpine</code></pre>
 <div class="out">IMAGE          CREATED       CREATED BY                                      SIZE      COMMENT
@@ -598,7 +598,7 @@ b8f2c1a4e9d3   3 weeks ago   CMD ["node"]                                    0B 
 &lt;missing&gt;      6 weeks ago   ADD alpine-minirootfs-3.20.3-x86_64.tar.gz /…   8.83MB    buildkit.dockerfile.v0</div>
 <p>Read it bottom to top and you are reading the Dockerfile that produced it. Alpine's root filesystem goes down first (8.83MB), then Node is installed (167MB — this is where the size lives), then yarn, then an entrypoint script, then metadata. Two things are worth noticing immediately:</p>
 <div class="kv-grid">
-  <div class="kv"><span class="k">Instructions that add no files are 0B</span><span class="v"><code>ENV</code>, <code>CMD</code>, <code>ENTRYPOINT</code>, <code>WORKDIR</code>, <code>LABEL</code> and <code>EXPOSE</code> only change the config JSON. They are still cache steps, but they add nothing to the download.</span></div>
+  <div class="kv"><span class="k">Instructions that add no files are 0B</span><span class="v"><code>ENV</code>, <code>CMD</code>, <code>ENTRYPOINT</code>, <code>LABEL</code> and <code>EXPOSE</code> only change the config JSON. They are still cache steps, but they add nothing to the download. <code>WORKDIR</code> looks like one of them, yet it creates the folder when it is missing, so it leaves a tiny layer.</span></div>
   <div class="kv"><span class="k">&lt;missing&gt; is not an error</span><span class="v">Intermediate images have no local ID unless you built them yourself. Only the final image gets an ID. Nothing is broken and nothing is missing.</span></div>
   <div class="kv"><span class="k">One RUN dominates</span><span class="v">167MB in a single step. Chapter 5 is largely about arranging for that step to stay cached, and Chapter 6 about making it smaller.</span></div>
   <div class="kv"><span class="k">Order equals cost</span><span class="v">A change to the last instruction rebuilds one layer. A change to the first rebuilds everything above it. This one sentence is worth a whole chapter, and gets one.</span></div>
@@ -628,7 +628,7 @@ b8f2c1a4e9d3   3 weeks ago   CMD ["node"]                                    0B 
 <p>Same shape, different numbers: a newer Node (22.23.2), a newer Alpine (3.24.1) and the <code>aarch64</code> build for Apple Silicon. The same tag names a different image on every architecture and every month — which is why Chapter 3 pins images by digest.</p>
 
 <h3>Layers are content, and content has a hash</h3>
-${slide('dk-01', 10, 'Tầng giống hệt nhau lưu và tải đúng một lần')}
+${slide('dk-01', 10, 'Identical layers are stored and downloaded exactly once')}
 <pre><code class="language-bash">docker image inspect node:22-alpine --format '{{json .RootFS.Layers}}' | tr ',' '\\n' | head -4
 docker image inspect node:22-alpine --format '{{.Id}}'</code></pre>
 <div class="out">["sha256:b2848c02ac6ff53d265469b5b30f649f335e546a83330cd8916d54e65e640409"
@@ -637,16 +637,14 @@ docker image inspect node:22-alpine --format '{{.Id}}'</code></pre>
 "sha256:113c868d88add51aa5c6427b11bb578161ee73557ae501571e0ca3699d229dae"]
 sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32</div>
 <p class="note-ct">Output from the course's Mac (Docker Desktop 4.91, arm64) — an earlier version of this lesson showed made-up digests here. Your digests will differ: they are hashes of the exact bytes of <em>your</em> copy of the image, which depends on its version and CPU architecture.</p>
-<p>Every layer is identified by the SHA-256 of its contents. That is what makes the whole system work: if two images contain a byte-identical layer, it is <em>the same layer</em>, stored once on disk and downloaded once. Pull <code>node:22-alpine</code> and then <code>nginx:1.27-alpine</code> and the shared Alpine base is fetched only the first time.</p>
-<pre><code class="language-bash">docker images node --format '{{.Repository}}:{{.Tag}} {{.Size}}'
-docker images nginx --format '{{.Repository}}:{{.Tag}} {{.Size}}'
-docker system df</code></pre>
-<div class="out">node:22-alpine 185MB
-node:20-alpine 178MB
-nginx:1.27-alpine 52.5MB
-TYPE      TOTAL   ACTIVE   SIZE      RECLAIMABLE
-Images    3       0        281.6MB   281.6MB (100%)</div>
-<div class="callout ok"><strong>185 + 178 + 52.5 = 415.5MB of images occupying 281.6MB of disk.</strong> The <code>SIZE</code> column in <code>docker images</code> is the <em>logical</em> size of each image on its own — shared layers are counted in every image that uses them. <code>docker system df</code> reports what the disk actually holds. Whenever those two numbers disagree, layer sharing is the reason, and the bigger the gap the better your base-image discipline is.</div>
+<p>Every layer is identified by the SHA-256 of its contents. That is what makes the whole system work: if two images contain a byte-identical layer, it is <em>the same layer</em>, stored once on disk and downloaded once. Pull two images built on exactly the same base and that base is fetched only the first time.</p>
+<p>You can check this without pulling anything. These are the layers of four images as Docker Hub listed them on 23/12/2026 (linux/amd64, compressed sizes):</p>
+<div class="out">alpine:latest       da0a1c98e295  3.87MB
+node:22-alpine      da0a1c98e295  3.87MB   25ad975b7712  56.41MB   34f7e5454db8  1.26MB   b010ad9adf5f  443B
+node:20-alpine      6a0ac1617861  3.86MB   4feea04c1543  43.23MB   b2cbbfe903b0  1.26MB   fff4e2c1b189  445B
+nginx:1.27-alpine   f18232174bc9  3.64MB   … 7 more layers</div>
+<div class="callout ok"><strong><code>node:22-alpine</code> starts with the very same layer as <code>alpine:latest</code>, so whoever has one downloads 3.87MB less for the other.</strong> The other two share nothing with it that day: they were built on different Alpine releases, and "both are Alpine" is not enough. Sharing needs <em>the same bytes</em>. The size <code>docker images</code> prints counts a shared layer in every image that uses it, while <code>docker system df</code> counts what the disk really holds, so the total can be smaller than the sum.</div>
+<p class="note-ct">An earlier version of this lesson claimed that these node and nginx images saved 134MB by sharing layers. They do not share that much, and the figure has been removed.</p>
 
 <h3>Docker 29 changed the numbers: DISK USAGE and CONTENT SIZE</h3>
 <p>Since Docker Engine 29.0, a fresh install stores images in the <strong>containerd image store</strong> instead of the old <code>overlay2</code> graph driver; an upgraded install keeps <code>overlay2</code> until you switch (docs.docker.com, checked 09/2026). Docker Desktop on the course's Mac uses the containerd store too. Check yours:</p>
@@ -702,7 +700,7 @@ workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/184
 <p>Read the <code>lowerdir</code> list right to left, bottom to top: <code>18444</code> is the Alpine base — its number is much lower because it was unpacked earlier, when <code>alpine:latest</code> was pulled, and <code>node:22-alpine</code> simply reused it. <code>18478</code>–<code>18480</code> are Node's own three layers, and <code>18481</code> is a thin layer Docker adds for every container (the placeholders for <code>/etc/hosts</code>, <code>/etc/resolv.conf</code>, <code>/etc/hostname</code>). <code>upperdir</code> is this container's private writable layer. That is the whole picture on slide 11.</p>
 
 <h3>Copy-on-write, demonstrated</h3>
-${slide('dk-01', 12, 'Ghi lần đầu chép trọn file lên tầng ghi')}
+${slide('dk-01', 12, 'The first write copies the whole file up to the writable layer')}
 <pre><code class="language-bash">docker exec n1 sh -c 'ls -l /usr/local/bin/node | cut -c1-60'
 docker exec n1 sh -c 'echo hi &gt;&gt; /usr/local/bin/docker-entrypoint.sh'
 docker diff n1 | head -6
@@ -713,11 +711,11 @@ C /usr/local
 C /usr/local/bin
 C /usr/local/bin/docker-entrypoint.sh
 n1 32.8kB (virtual 170MB)</div>
-<p>Appending two bytes to a 388-byte file copied the whole file up into the writable layer — <code>C</code> for changed. Reading needs no copy; the first <em>write</em> to any file copies it up first, whatever its size. That is why editing a 2GB file inside a container briefly costs 2GB of disk, and why <code>docker ps -s</code> shows two numbers: the container's own writable bytes, and the shared image behind it.</p>
+<p>Appending three bytes (<code>hi</code> plus a newline) to a 388-byte file copied the whole file up into the writable layer — <code>C</code> for changed. Reading needs no copy; the first <em>write</em> to any file copies it up first, whatever its size. That is why editing a 2GB file inside a container briefly costs 2GB of disk, and why <code>docker ps -s</code> shows two numbers: the container's own writable bytes, and the shared image behind it.</p>
 <p class="note-ct">Output from the course's Mac (Docker Desktop 4.91); an earlier version of this lesson had two stray lines in it. The container's size is the real disk space of its writable layer, rounded to disk blocks and counting the directories that were copied up with the file — so it is larger than the 391 bytes of the file and differs between machines (32.8kB on the Mac, 4.1kB on the Linux machine).</p>
 
 <h3>Deleting does not shrink — and this matters for secrets</h3>
-${slide('dk-01', 13, 'Xoá chỉ là dán nhãn .wh — byte gốc vẫn trong ảnh')}
+${slide('dk-01', 13, 'Deleting only sticks on a .wh label; the original bytes stay in the image')}
 <pre><code class="language-bash">docker exec n1 rm /usr/local/bin/docker-entrypoint.sh
 docker diff n1 | grep entrypoint
 docker exec n1 ls /usr/local/bin/</code></pre>
@@ -759,7 +757,7 @@ RUN git clone git@github.com:me/private.git &amp;&amp; rm /root/.ssh/id_rsa</cod
 Extracting it takes one command: <code>docker save img | tar -x</code> and read the layer tars. The same applies to a <code>.env</code> you <code>COPY</code>ed then deleted, and to <code>ARG NPM_TOKEN</code>, which is also visible in <code>docker history</code>. Chapter 6 covers the correct tools — BuildKit secret mounts (<code>RUN --mount=type=secret</code>) and multi-stage builds, both of which keep the secret out of every published layer.</div>
 
 <h3>Two rules that fall out of this</h3>
-${slide('dk-01', 14, 'Hai luật: ít đổi để dưới, dọn trong cùng RUN')}
+${slide('dk-01', 14, 'Two rules: what rarely changes goes at the bottom, clean up in the same RUN')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Rule 1 · Put what changes rarely at the bottom</span><span class="lz-t">system packages → dependencies → your source</span><span class="lz-d">A layer is invalidated by any change below it. Source code changes hourly; the base OS changes monthly. Ordering by change frequency is the whole of build-cache strategy (Chapter 5).</span></div>
   <div class="lz-step"><span class="lz-k">Rule 2 · Clean up in the SAME layer that made the mess</span><span class="lz-t">RUN apt-get install … &amp;&amp; rm -rf /var/lib/apt/lists/*</span><span class="lz-d">One <code>RUN</code> is one layer, so the install and the cleanup net out to a smaller diff. Two separate <code>RUN</code>s keep the full weight of the first, plus a whiteout. This one habit routinely saves 100MB+.</span></div>
@@ -827,7 +825,7 @@ DB_PASS=bimat123</div>
 </a>
 <a class="link-card codelab" href="/code-lab/docker${REF}" target="_blank" rel="noopener">
   <span class="lc-ico">🧪</span>
-  <span class="lc-body"><span class="lc-title">Practice: read the stack</span><span class="lc-sub">Graded exercises: reconstruct a Dockerfile from <code>docker history</code>, explain why three images totalling 415MB occupy 281MB, and extract a "deleted" file from a published image's layers.</span></span>
+  <span class="lc-body"><span class="lc-title">Practice: read the stack</span><span class="lc-sub">Graded exercises: reconstruct a Dockerfile from <code>docker history</code>, explain why the sizes of several images do not add up to the disk they use, and extract a "deleted" file from a published image's layers.</span></span>
 </a>
 
 <p class="note-ct"><strong>Three things to remember.</strong> An image is an ordered stack of content-addressed read-only layers plus a config — which is why identical layers are stored and transferred exactly once, and why <code>docker images</code> and <code>docker system df</code> disagree. A container adds one writable layer on top, and copy-on-write means the first write to any file copies the whole file up. And nothing is ever removed from a lower layer: a deletion is a whiteout marker, so a secret you added and then deleted is still shipped to everyone who pulls the image.</p>
@@ -853,7 +851,7 @@ b8f2c1a4e9d3   3 weeks ago   CMD ["node"]                                    0B 
 &lt;missing&gt;      6 weeks ago   ADD alpine-minirootfs-3.20.3-x86_64.tar.gz /…   8.83MB    buildkit.dockerfile.v0</div>
 <p>Đọc từ dưới lên là bạn đang đọc chính cái Dockerfile đã tạo ra nó. Hệ thống file gốc của Alpine xuống trước (8,83MB), rồi Node được cài (167MB — kích thước nằm ở đây), rồi yarn, rồi một script entrypoint, rồi siêu dữ liệu. Có hai điều đáng để ý ngay:</p>
 <div class="kv-grid">
-  <div class="kv"><span class="k">Chỉ thị không thêm file nào thì 0B</span><span class="v"><code>ENV</code>, <code>CMD</code>, <code>ENTRYPOINT</code>, <code>WORKDIR</code>, <code>LABEL</code> và <code>EXPOSE</code> chỉ đổi cái JSON cấu hình. Chúng vẫn là bước cache, nhưng không thêm gì vào phần phải tải về.</span></div>
+  <div class="kv"><span class="k">Chỉ thị không thêm file nào thì 0B</span><span class="v"><code>ENV</code>, <code>CMD</code>, <code>ENTRYPOINT</code>, <code>LABEL</code> và <code>EXPOSE</code> chỉ đổi cái JSON cấu hình. Chúng vẫn là bước cache, nhưng không thêm gì vào phần phải tải về. <code>WORKDIR</code> trông giống vậy nhưng nó tạo thư mục khi chưa có, nên để lại một tầng rất nhỏ.</span></div>
   <div class="kv"><span class="k">&lt;missing&gt; KHÔNG phải lỗi</span><span class="v">Các ảnh trung gian không có ID cục bộ trừ khi chính bạn dựng chúng. Chỉ ảnh cuối cùng mới có ID. Không có gì hỏng và không có gì thiếu.</span></div>
   <div class="kv"><span class="k">Một dòng RUN áp đảo</span><span class="v">167MB trong đúng một bước. Chương 5 phần lớn là về việc thu xếp cho bước đó nằm yên trong cache, còn Chương 6 là về việc làm nó nhỏ đi.</span></div>
   <div class="kv"><span class="k">Thứ tự chính là chi phí</span><span class="v">Đổi chỉ thị CUỐI thì dựng lại một tầng. Đổi chỉ thị ĐẦU thì dựng lại mọi thứ nằm trên nó. Riêng câu này đáng giá cả một chương, và nó được một chương.</span></div>
@@ -892,16 +890,14 @@ docker image inspect node:22-alpine --format '{{.Id}}'</code></pre>
 "sha256:113c868d88add51aa5c6427b11bb578161ee73557ae501571e0ca3699d229dae"]
 sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32</div>
 <p class="note-ct">Output thật trên máy Mac của khoá (Docker Desktop 4.91, arm64) — bản cũ của bài này in ở đây những mã băm bịa ra. Mã băm trên máy bạn sẽ khác: chúng là băm của đúng từng byte trong bản ảnh CỦA BẠN, mà bản đó phụ thuộc phiên bản và kiến trúc CPU.</p>
-<p>Mỗi tầng được định danh bằng SHA-256 của chính nội dung nó. Đó là thứ khiến cả hệ thống chạy được: nếu hai ảnh chứa một tầng giống nhau tới từng byte thì đó là <em>CÙNG MỘT TẦNG</em>, lưu một lần trên đĩa và tải một lần. Kéo <code>node:22-alpine</code> rồi kéo <code>nginx:1.27-alpine</code> thì phần nền Alpine dùng chung chỉ được tải ở lần đầu.</p>
-<pre><code class="language-bash">docker images node --format '{{.Repository}}:{{.Tag}} {{.Size}}'
-docker images nginx --format '{{.Repository}}:{{.Tag}} {{.Size}}'
-docker system df</code></pre>
-<div class="out">node:22-alpine 185MB
-node:20-alpine 178MB
-nginx:1.27-alpine 52.5MB
-TYPE      TOTAL   ACTIVE   SIZE      RECLAIMABLE
-Images    3       0        281.6MB   281.6MB (100%)</div>
-<div class="callout ok"><strong>185 + 178 + 52,5 = 415,5MB ảnh nhưng chỉ chiếm 281,6MB đĩa.</strong> Cột <code>SIZE</code> trong <code>docker images</code> là kích thước <em>LOGIC</em> của từng ảnh khi đứng một mình — tầng dùng chung bị tính vào MỌI ảnh dùng nó. <code>docker system df</code> báo cái đĩa thật sự chứa bao nhiêu. Mỗi khi hai con số đó lệch nhau thì lý do là việc dùng chung tầng, và khoảng lệch càng lớn thì kỷ luật chọn ảnh nền của bạn càng tốt.</div>
+<p>Mỗi tầng được định danh bằng SHA-256 của chính nội dung nó. Đó là thứ khiến cả hệ thống chạy được: nếu hai ảnh chứa một tầng giống nhau tới từng byte thì đó là <em>CÙNG MỘT TẦNG</em>, lưu một lần trên đĩa và tải một lần. Kéo hai ảnh dựng trên đúng cùng một ảnh nền thì phần nền chỉ được tải ở lần đầu.</p>
+<p>Kiểm được chuyện này mà không cần kéo gì về. Đây là các tầng của bốn ảnh như Docker Hub liệt kê ngày 23/12/2026 (linux/amd64, kích thước nén):</p>
+<div class="out">alpine:latest       da0a1c98e295  3.87MB
+node:22-alpine      da0a1c98e295  3.87MB   25ad975b7712  56.41MB   34f7e5454db8  1.26MB   b010ad9adf5f  443B
+node:20-alpine      6a0ac1617861  3.86MB   4feea04c1543  43.23MB   b2cbbfe903b0  1.26MB   fff4e2c1b189  445B
+nginx:1.27-alpine   f18232174bc9  3.64MB   … 7 tầng nữa</div>
+<div class="callout ok"><strong><code>node:22-alpine</code> bắt đầu bằng đúng tầng của <code>alpine:latest</code>, nên ai đã có ảnh này thì tải ảnh kia bớt được 3,87MB.</strong> Hai ảnh còn lại hôm đó không chung gì với nó: chúng dựng trên bản Alpine khác, và "đều là Alpine" thì chưa đủ. Muốn dùng chung phải <em>giống nhau từng byte</em>. Kích thước mà <code>docker images</code> in ra tính tầng dùng chung vào MỌI ảnh dùng nó, còn <code>docker system df</code> tính thứ đĩa thật sự chứa, nên tổng thật có thể nhỏ hơn phép cộng.</div>
+<p class="note-ct">Bản cũ của bài nói mấy ảnh node và nginx này nhờ dùng chung tầng mà đỡ được 134MB. Chúng không dùng chung nhiều như vậy, nên con số đó đã bỏ.</p>
 
 <h3>Docker 29 đổi cách đếm: DISK USAGE và CONTENT SIZE</h3>
 <p>Từ Docker Engine 29.0, một bản cài MỚI lưu ảnh bằng <strong>kho ảnh containerd</strong> (containerd image store) thay cho trình lưu trữ <code>overlay2</code> cũ; bản cài được NÂNG CẤP lên thì vẫn giữ <code>overlay2</code> cho tới khi bạn tự chuyển (docs.docker.com, kiểm 09/2026). Docker Desktop trên máy Mac của khoá cũng dùng kho containerd. Kiểm máy của bạn:</p>
@@ -968,7 +964,7 @@ C /usr/local
 C /usr/local/bin
 C /usr/local/bin/docker-entrypoint.sh
 n1 32.8kB (virtual 170MB)</div>
-<p>Nối thêm hai byte vào một file 388 byte đã chép TRỌN cái file lên tầng ghi được — <code>C</code> nghĩa là changed. Đọc thì không cần chép; lần <em>GHI</em> đầu tiên vào bất kỳ file nào cũng chép nó lên trước, dù nó lớn cỡ nào. Đó là lý do sửa một file 2GB bên trong container tạm thời ngốn 2GB đĩa, và là lý do <code>docker ps -s</code> hiện ra hai con số: số byte ghi được của riêng container, và cái ảnh dùng chung nằm sau nó.</p>
+<p>Nối thêm ba byte (<code>hi</code> cộng một dấu xuống dòng) vào một file 388 byte đã chép TRỌN cái file lên tầng ghi được — <code>C</code> nghĩa là changed. Đọc thì không cần chép; lần <em>GHI</em> đầu tiên vào bất kỳ file nào cũng chép nó lên trước, dù nó lớn cỡ nào. Đó là lý do sửa một file 2GB bên trong container tạm thời ngốn 2GB đĩa, và là lý do <code>docker ps -s</code> hiện ra hai con số: số byte ghi được của riêng container, và cái ảnh dùng chung nằm sau nó.</p>
 <p class="note-ct">Output thật trên máy Mac của khoá (Docker Desktop 4.91); bản cũ của bài có hai dòng lạc vào output. Kích thước của container là dung lượng đĩa thật của tầng ghi, làm tròn theo khối đĩa và tính cả các thư mục bị chép lên cùng file — nên nó lớn hơn 391 byte của file và khác nhau giữa các máy (32.8kB trên Mac, 4.1kB trên máy Linux).</p>
 
 <h3>Xoá KHÔNG làm nhỏ đi — và điều này quan trọng với bí mật</h3>
@@ -1082,7 +1078,7 @@ DB_PASS=bimat123</div>
 </a>
 <a class="link-card codelab" href="/code-lab/docker${REF}" target="_blank" rel="noopener">
   <span class="lc-ico">🧪</span>
-  <span class="lc-body"><span class="lc-title">Luyện: đọc cái chồng tầng</span><span class="lc-sub">Bài chấm điểm: dựng lại một Dockerfile từ <code>docker history</code>, giải thích vì sao ba ảnh cộng lại 415MB mà chỉ chiếm 281MB, và moi một file "đã xoá" ra từ các tầng của một ảnh đã công bố.</span></span>
+  <span class="lc-body"><span class="lc-title">Luyện: đọc cái chồng tầng</span><span class="lc-sub">Bài chấm điểm: dựng lại một Dockerfile từ <code>docker history</code>, giải thích vì sao cộng kích thước các ảnh lại không ra số đĩa thật sự dùng, và moi một file "đã xoá" ra từ các tầng của một ảnh đã công bố.</span></span>
 </a>
 
 <p class="note-ct"><strong>Ba thứ cần nhớ.</strong> Một image là một chồng CÓ THỨ TỰ các tầng chỉ-đọc được định danh theo nội dung, cộng một cấu hình — đó là lý do những tầng giống nhau chỉ được lưu và truyền đúng một lần, và là lý do <code>docker images</code> với <code>docker system df</code> nói hai con số khác nhau. Một container thêm MỘT tầng ghi được lên trên, và sao chép-khi-ghi nghĩa là lần ghi đầu tiên vào bất kỳ file nào cũng chép trọn cái file lên. Và KHÔNG BAO GIỜ có thứ gì bị gỡ khỏi một tầng dưới: xoá chỉ là một dấu whiteout, nên một bí mật bạn thêm vào rồi xoá đi vẫn được đem tới tay mọi người kéo cái ảnh đó về.</p>
@@ -1096,7 +1092,7 @@ DB_PASS=bimat123</div>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-17-2-cache-tang" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 17.2 — Layer cache: the line order that makes builds 5,6× slower</span><span class="lc-sub">On a real project, layer order makes a build 5.6× slower.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 17.2 — Layer cache: the line order that makes builds 5.6× slower</span><span class="lc-sub">On a real project, layer order makes a build 5.6× slower.</span></span>
   <span class="lc-cta">OPEN LESSON →</span>
 </a>
 </div>
@@ -1129,7 +1125,7 @@ DB_PASS=bimat123</div>
 
 <h3>run is pull + create + start</h3>
 ${slide('dk-01', 15, 'docker run = pull + create + start')}
-${slide('dk-01', 16, 'Sáu trạng thái và lệnh chuyển giữa chúng')}
+${slide('dk-01', 16, 'Six states, and the commands that move between them')}
 <pre><code class="language-bash">docker pull nginx:1.27-alpine                       <span class="tok-comment"># 1. fetch the image</span>
 CID=\$(docker create --name web -p 8080:80 nginx:1.27-alpine)   <span class="tok-comment"># 2. make a container</span>
 docker ps -a --filter name=web --format '{{.Names}} {{.Status}}'
@@ -1179,7 +1175,7 @@ curl exit 28</div>
 <p><code>000</code> and curl's exit code 28 mean "timed out": the connection was accepted by the host, but the frozen nginx never replied. A paused container looks exactly like a hung one — worth knowing before you debug one for an hour.</p>
 
 <h3>stop is a negotiation; kill is not</h3>
-${slide('dk-01', 17, 'docker stop: SIGTERM → chờ → SIGKILL (đo thật)')}
+${slide('dk-01', 17, 'docker stop: SIGTERM → wait → SIGKILL (measured)')}
 <pre><code class="language-bash">docker run -d --name w nginx:1.27-alpine
 time docker stop w                <span class="tok-comment"># nginx handles SIGTERM: fast</span>
 docker rm w
@@ -1224,8 +1220,8 @@ docker run -d --name slow --init alpine sleep 600 &amp;&amp; docker stop slow &a
 </table>
 
 <h3>PID 1 is special, and shell form breaks it</h3>
-${slide('dk-01', 18, 'PID 1 phải tự bắt SIGTERM')}
-${slide('dk-01', 19, 'Shell làm PID 1 và ba cách sửa')}
+${slide('dk-01', 18, 'PID 1 must catch SIGTERM itself')}
+${slide('dk-01', 19, 'A shell as PID 1, and three ways to fix it')}
 <pre><code class="language-bash"><span class="tok-comment"># Shell form — the command is wrapped in /bin/sh -c</span>
 docker run -d --name shellform alpine sh -c 'sleep 600; echo done'
 docker exec shellform ps -o pid,args
@@ -1287,7 +1283,7 @@ process.on('SIGTERM', () =&gt; {
 <p>With Prisma, also <code>await prisma.$disconnect()</code> inside the callback. Exit 0 plus that log line in <code>docker logs</code> is how you know the deploy stopped the old container politely.</p>
 
 <h3>Exit codes tell you what happened</h3>
-${slide('dk-01', 20, 'Mã thoát kể lại chuyện gì đã xảy ra')}
+${slide('dk-01', 20, 'The exit code tells you what happened')}
 <pre><code class="language-bash">docker run --name a alpine true;                 echo "a: \$(docker inspect -f '{{.State.ExitCode}}' a)"
 docker run --name b alpine false;                echo "b: \$(docker inspect -f '{{.State.ExitCode}}' b)"
 docker run --name c alpine /bin/nope 2&gt;/dev/null; echo "c: \$(docker inspect -f '{{.State.ExitCode}}' c)"
@@ -1709,7 +1705,7 @@ die 0</div>
 <p class="lead">Every container gets one thin writable layer on top of the image's read-only stack. Everything the process writes goes there, and <code>docker rm</code> deletes it. That design is what makes containers disposable and cheap — and it is also the single most expensive lesson beginners learn, usually with a database.</p>
 
 <h3>Watch it happen</h3>
-${slide('dk-01', 21, 'restart giữ dữ liệu, rm xoá')}
+${slide('dk-01', 21, 'restart keeps the data, rm deletes it')}
 <pre><code class="language-sql">docker run -d --name db -e POSTGRES_PASSWORD=x postgres:16-alpine
 sleep 6
 docker exec db psql -U postgres -c 'create table important (id int, note text);'
@@ -1743,7 +1739,7 @@ LINE 1: select * from important;
 </div>
 
 <h3>Look closer: where was Postgres's data really?</h3>
-${slide('dk-01', 22, 'Postgres “mất dữ liệu” vì được gắn một volume vô danh mới')}
+${slide('dk-01', 22, 'Postgres “lost its data” because it was given a new anonymous volume')}
 <p>The outcome above is real — the table is gone after <code>rm</code> and recreate. But for <em>this</em> image the mechanism is different from the one just described, and the difference is good news. Ask Docker what the container actually wrote, and what it has mounted (course's Mac, Docker Desktop 4.91):</p>
 <pre><code class="language-bash">docker diff db
 docker inspect db --format '{{range .Mounts}}{{.Type}} {{.Name}} -&gt; {{.Destination}}{{end}}'</code></pre>
@@ -1780,7 +1776,7 @@ cat: can't open '/data/note.txt': No such file or directory</div>
 <p><code>A</code> = added to the writable layer; it survives <code>restart</code>; it is gone with <code>rm</code>, and a new container from the same image starts clean. That is slide 21.</p>
 
 <h3>Three ways data leaves the writable layer</h3>
-${slide('dk-01', 23, 'Ba đường đưa dữ liệu ra khỏi tầng ghi')}
+${slide('dk-01', 23, 'Three ways to move data out of the writable layer')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Named volume — <code>-v pgdata:/var/lib/postgresql/data</code></span><span class="v">Docker-managed storage under <code>/var/lib/docker/volumes/</code>, with its own lifecycle. Survives <code>docker rm</code>, survives <code>compose down</code> (unless you pass <code>-v</code>), and is the correct answer for databases. Chapter 7.</span></div>
   <div class="kv"><span class="k">Bind mount — <code>-v "\$PWD/src:/app/src"</code></span><span class="v">A path on the host appears inside the container. Perfect for source code in development, and for config files. Brings a file-ownership problem on Linux that Chapter 7 solves properly.</span></div>
@@ -1801,7 +1797,7 @@ ${slide('dk-01', 23, 'Ba đường đưa dữ liệu ra khỏi tầng ghi')}
 <div class="callout">Mac and Windows: a bind mount crosses from your laptop into Docker Desktop's VM (VirtioFS on Mac, the WSL2 filesystem on Windows), so it is slower than a volume. A teammate on Windows should keep the project <em>inside</em> WSL2 (<code>~/project</code>, not <code>/mnt/c/…</code>) — Chapter 13 measures the difference.</div>
 
 <h3>Getting data out — docker cp</h3>
-${slide('dk-01', 24, 'docker cp cứu file từ container đã dừng — commit thì đừng')}
+${slide('dk-01', 24, 'docker cp rescues files from a stopped container; do not use commit')}
 <pre><code class="language-bash"><span class="tok-comment"># Out of a container — works even on a STOPPED one</span>
 docker exec db pg_dump -U postgres postgres &gt; /tmp/dump.sql
 docker cp db:/var/lib/postgresql/data/postgresql.conf ./pg.conf
@@ -1836,7 +1832,7 @@ afa79e82afba   Less than a second ago   sleep 600                               
 </div>
 
 <h3>save versus export</h3>
-${slide('dk-01', 25, 'save giữ nguyên ảnh — export ép phẳng container')}
+${slide('dk-01', 25, 'save keeps the image as it is; export flattens the container')}
 <pre><code class="language-bash">docker save my-tools:v1 -o tools-image.tar        <span class="tok-comment"># an IMAGE: all layers + metadata</span>
 docker export tinker  -o tinker-fs.tar           <span class="tok-comment"># a CONTAINER: one flat filesystem</span>
 ls -lh tools-image.tar tinker-fs.tar
@@ -2192,7 +2188,7 @@ V=\$(docker inspect thu-db --format '{{range .Mounts}}{{.Name}}{{end}}'); echo \
 <p class="lead">"Docker" is not one program. It is a stack of four, each doing one job, connected by standard interfaces. Knowing the stack answers questions that are otherwise mysterious: why restarting the Docker daemon can or cannot kill your containers, why Kubernetes removed Docker and your images kept working, and how a single flag can swap the thing that executes your process for something with a stronger boundary.</p>
 
 <h3>The stack, top to bottom</h3>
-${slide('dk-01', 26, 'Docker là bốn chương trình xếp chồng')}
+${slide('dk-01', 26, 'Docker is four programs stacked together')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">docker (the CLI)</span><span class="lz-lnote">Turns your command line into an HTTP request against the Engine API and formats the reply. It contains no container logic at all — which is why <code>DOCKER_HOST=ssh://vps-1 docker ps</code> lists containers on another machine with no extra software.</span></div>
   <div class="lz-layer"><span class="lz-lname">dockerd (the daemon)</span><span class="lz-lnote">The high-level features: image building, the network drivers, volumes, the API, and translating "run this image with these flags" into instructions for the layer below. This is what <code>systemctl status docker</code> reports on.</span></div>
@@ -2213,7 +2209,7 @@ root      367975  367950  0 20:15 ?        00:00:00 nginx: master process nginx 
 <p>Real output from the course's Linux machine (Fedora, Docker 29.6), which was running two other containers of its own — hence four shims and two nginx masters. Read the parent column, the third one (PPID). Our nginx is <strong>367975</strong>, and its parent is the <strong>shim</strong> <strong>367950</strong>. The shim's own parent is <strong>1</strong> — systemd — not containerd: containerd launches the shim, and the shim immediately detaches itself so that it is adopted by PID 1, exactly so that containerd can be stopped or upgraded without dragging the container down with it. Every running container has one shim (<code>2498</code> is the parent of the other nginx, <code>2578</code>). Notice what is <em>not</em> there: <code>dockerd</code> is not an ancestor of nginx, and <code>runc</code> has already exited. Your container's process is a child of a small shim, and nothing else. (An earlier version of this lesson showed containerd as the shim's parent; a real machine does not — checked on Docker 29.6 and inside Docker Desktop's VM.)</p>
 
 <h3>Run it step by step: read the tree yourself, then talk to dockerd without the CLI</h3>
-${slide('dk-01', 27, 'Cha của nginx là shim — cha của shim là systemd')}
+${slide('dk-01', 27, 'nginx\'s parent is the shim, and the shim\'s parent is systemd')}
 <p><strong>On Linux</strong> start from the container and walk up: its PID, then its parent, then the parent's parent.</p>
 <pre><code class="language-bash">P=\$(docker inspect -f '{{.State.Pid}}' web)
 ps -o pid,ppid,args -p \$P                      <span class="tok-comment"># the app — PPID is the shim</span>
@@ -2244,7 +2240,7 @@ desktop-linux *   Docker Desktop                            unix:///Users/admin/
 <div class="callout danger"><strong>Look again at <code>srw-rw---- root docker</code>.</strong> Anyone who can write to that socket can ask dockerd — running as root — to start a container with <code>-v /:/host --privileged</code>. Being in the <code>docker</code> group is effectively being root on that machine. Add only people you would give <code>sudo</code> to, and never mount <code>docker.sock</code> into a container you do not fully trust.</div>
 
 <h3>Why the shim exists</h3>
-${slide('dk-01', 28, 'live-restore: container sống qua lần khởi động lại dockerd')}
+${slide('dk-01', 28, 'live-restore: containers survive a dockerd restart')}
 <pre><code class="language-bash">docker info --format '{{.LiveRestoreEnabled}}'
 sudo systemctl restart docker
 sleep 3
@@ -2265,7 +2261,7 @@ docker info --format '{{.LiveRestoreEnabled}}'</code></pre>
 <div class="callout ok"><strong><code>live-restore: true</code> belongs on every production host</strong>, alongside the log rotation settings in the same file (Chapter 11 explains those). It means a Docker upgrade, or a daemon crash, is not an outage for everything running on the machine. The trade-offs are small and specific: it does not work with Swarm mode, and containers cannot be reconfigured while the daemon is down.</div>
 
 <h3>What "OCI" means, and why it matters to you</h3>
-${slide('dk-01', 29, 'OCI: ảnh theo chuẩn mở, runtime thay được')}
+${slide('dk-01', 29, 'OCI: images follow an open standard, the runtime can be swapped')}
 <div class="kv-grid">
   <div class="kv"><span class="k">image-spec</span><span class="v">The format of an image: the manifest, the config JSON, the layer digests (Lesson 1.2). Because this is a standard, an image you build with <code>docker build</code> runs unchanged under Podman, containerd, CRI-O and every cloud's container service.</span></div>
   <div class="kv"><span class="k">runtime-spec</span><span class="v">What a runtime must do given a root filesystem and a config: which namespaces, which cgroup limits, which capabilities. <code>runc</code> is the reference implementation; anything implementing this spec can be dropped in.</span></div>
@@ -2568,7 +2564,7 @@ sudo ctr --namespace moby containers info \$(docker inspect -f '{{.Id}}' w) \\
 <li>I know what <code>rm</code> does to the writable layer and to an anonymous volume, and how to rescue an orphaned Postgres volume.</li>
 <li>I can draw CLI → dockerd → containerd → shim → runc and say which of them is the parent of my app.</li>
 </ul>
-${slide('dk-01', 31, 'Bảng tra nhanh Chương 1')}
+${slide('dk-01', 31, 'Quick reference: Chapter 1')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 1 · Kiểm tra</span>

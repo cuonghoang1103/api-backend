@@ -9,7 +9,7 @@
  * Nguồn (GET 200, 24/11/2026): CrowdStrike "External Technical Root Cause Analysis — Channel File 291" (PDF, 06/08/2024);
  * Wikipedia "2024 CrowdStrike-related IT outages"; Vitest docs (mocking, fake timers).
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const THIEU_ENV = `
  RUN  v5.1.1 /home/…/chiase/apps/api
@@ -516,11 +516,11 @@ const MERMAID_EN = `flowchart TB
   E2E --> API --> TH --> U`;
 
 const THE = [
-  lienKet({ khoa: 'testing', bai: 'tst-1-1-cau-truc', title: 'Testing 1.1 — Giải phẫu một test: chuẩn bị, hành động, khẳng định', sub: 'Nền của mọi test trong chương này: AAA, một lý do để đỏ.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-3-1-phan-loai', title: 'Testing 3.1 — Stub, mock, spy, fake: mỗi loại là gì', sub: 'Kho S3 giả trong bài là một "fake"; Prisma giả là "stub + spy".', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-3-3-qua-da', title: 'Testing 3.3 — Khi mock làm test vô giá trị', sub: 'Đúng hiện tượng 43 test xanh với lỗi phân quyền ở mục 7.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-2-2-thoi-gian', title: 'Testing 2.2 — Kiểm soát thời gian: fake timers', sub: 'advanceTimersByTimeAsync, setSystemTime, và bẫy hẹn giờ còn treo.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-14-2-unit-test', title: 'Node.js 14.2 — Test đơn vị, hàng giả, và những bài test không kiểm gì', sub: 'Góc nhìn Node thuần cho cùng chủ đề.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-1-1-cau-truc', title: 'Testing 1.1 — Anatomy of a test: arrange, act, assert|||Testing 1.1 — Giải phẫu một test: chuẩn bị, hành động, khẳng định', sub: 'The base of every test in this chapter: AAA, one reason to go red.|||Nền của mọi test trong chương này: AAA, một lý do để đỏ.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-3-1-phan-loai', title: 'Testing 3.1 — Stub, mock, spy, fake: what each one is|||Testing 3.1 — Stub, mock, spy, fake: mỗi loại là gì', sub: 'The fake S3 storage here is a "fake"; the fake Prisma is a "stub + spy".|||Kho S3 giả trong bài là một "fake"; Prisma giả là "stub + spy".', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-3-3-qua-da', title: 'Testing 3.3 — When mocks make tests worthless: one planted bug, one harmless change|||Testing 3.3 — Khi mock làm test vô giá trị', sub: 'Exactly the case of 43 green tests with an authorization bug in section 7.|||Đúng hiện tượng 43 test xanh với lỗi phân quyền ở mục 7.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-2-2-thoi-gian', title: 'Testing 2.2 — Controlling time: fake timers, frozen dates and the UTC+7 trap|||Testing 2.2 — Kiểm soát thời gian: fake timers', sub: 'advanceTimersByTimeAsync, setSystemTime, and the trap of timers still pending.|||advanceTimersByTimeAsync, setSystemTime, và bẫy hẹn giờ còn treo.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-14-2-unit-test', title: 'Node.js 14.2 — Unit tests, test doubles, and tests that assert nothing|||Node.js 14.2 — Test đơn vị, hàng giả, và những bài test không kiểm gì', sub: 'The plain Node angle on the same topic.|||Góc nhìn Node thuần cho cùng chủ đề.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
@@ -593,12 +593,12 @@ export default {
 <p>Caught — but look at <em>why</em>: the test compares the exact Prisma arguments. It would also go red for a harmless rewrite that keeps the behaviour, and it says nothing about whether two real requests can both win. A test that repeats the implementation is a second copy of the code, not a check on it. Both rules belong to the next lesson, against a real Postgres.</p>
 
 <div class="lz-flow">
-<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">env</span><span class="lz-d">test có môi trường riêng, không bao giờ đọc .env dev</span></div>
-<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">thuần</span><span class="lz-d">hàm không I/O: gọi và khẳng định, ưu tiên ca tấn công</span></div>
-<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">giả CSDL</span><span class="lz-d">vi.mock + vi.hoisted cho prisma; reset mỗi test</span></div>
-<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">cắm</span><span class="lz-d">mã của mình có chỗ cắm ⇒ cắm người nghe thật, đừng mock</span></div>
-<div class="lz-step"><span class="lz-k">5</span><span class="lz-t">đồng hồ</span><span class="lz-d">fake timers + xả hẹn giờ còn treo sau mỗi test</span></div>
-<div class="lz-step"><span class="lz-k">6</span><span class="lz-t">giới hạn</span><span class="lz-d">luật nằm trong SQL ⇒ unit test không thấy ⇒ 8.2</span></div>
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">env</span><span class="lz-d">tests have their own environment and never read the dev .env</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">pure</span><span class="lz-d">functions with no I/O: call and assert, attack cases first</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">fake database</span><span class="lz-d">vi.mock + vi.hoisted for prisma; reset before every test</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">plug in</span><span class="lz-d">your own code has a plug-in point ⇒ plug in a real listener, do not mock</span></div>
+<div class="lz-step"><span class="lz-k">5</span><span class="lz-t">clock</span><span class="lz-d">fake timers + flush the timers still pending after each test</span></div>
+<div class="lz-step"><span class="lz-k">6</span><span class="lz-t">limits</span><span class="lz-d">a rule that lives in SQL ⇒ unit tests cannot see it ⇒ 8.2</span></div>
 </div>
 
 <p>One last gap: <code>tsconfig.json</code> includes only <code>src</code>, and Vitest strips types without checking them — a test with a type error still runs. A second config checks tests without putting them in the build:</p>
@@ -663,7 +663,7 @@ ${spring(true, 'Spring splits the same layers: plain JUnit 5 + AssertJ for pure 
 <li>Fake timers make time-based code deterministic — drain pending timers or module state leaks.</li>
 <li>Rules written in SQL are invisible to tests with a fake database: 43/43 green with a permission bug.</li>
 </ul>
-${THE}
+${ve(THE, 'en')}
 ${NGUON}
 </div>
 
@@ -792,7 +792,7 @@ ${spring(false, 'Spring chia đúng các tầng này: JUnit 5 + AssertJ thuần 
 <li>Đồng hồ giả làm mã theo thời gian trở nên tất định — nhớ xả hẹn giờ còn treo, không thì trạng thái module rò.</li>
 <li>Luật viết trong SQL là vô hình với test dùng CSDL giả: 43/43 xanh với một bug phân quyền.</li>
 </ul>
-${THE}
+${ve(THE, 'vi')}
 ${NGUON}
 </div>
 `,

@@ -3,7 +3,7 @@
  * Output THẬT: curl 8.18 + nginx 1.27.5 (container dbg-c6-nginx) + API node:http (Node 22.22) — scratchpad/dbg/lab/ch6
  * (tools/c61-tang.sh, c61-502.sh, node-tls.mjs; o-61-*.txt). Mã: s06/_ma-6.mjs.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { API, NGINX, NODE_TLS } from './_ma-6.mjs';
 
 const ma = (s, lang = 'js') => `<pre><code class="language-${lang}">${s}</code></pre>`;
@@ -170,14 +170,14 @@ const MA_TRA = `<table>
 </tbody></table>`;
 
 const NGUON = [
-  nguon('📘', 'curl — exit codes (man curl, "EXIT CODES")', 'Danh sách đầy đủ mã thoát 6, 7, 28, 35, 60… và ý nghĩa.', 'https://curl.se/docs/manpage.html#EXIT'),
-  nguon('📗', 'nginx — ngx_http_proxy_module', 'proxy_connect_timeout, proxy_read_timeout, proxy_buffer_size và các thông báo lỗi upstream.', 'https://nginx.org/en/docs/http/ngx_http_proxy_module.html'),
-  nguon('📜', 'RFC 9110 — HTTP Semantics, §15 Status Codes', 'Định nghĩa chuẩn của 401/403/404/502/503/504.', 'https://www.rfc-editor.org/rfc/rfc9110#name-status-codes'),
-  nguon('🔐', 'Georgiev et al. — The Most Dangerous Code in the World (ACM CCS 2012)', 'Nghiên cứu: kiểm chứng chỉ SSL bị tắt/sai trong rất nhiều thư viện và ứng dụng ngoài trình duyệt.', 'https://crypto.stanford.edu/~dabo/pubs/abstracts/ssl-client-bugs.html'),
-  nguon('📅', 'Let\'s Encrypt — DST Root CA X3 Expiration (30/09/2021)', 'Gốc cũ hết hạn: thiết bị/OpenSSL cũ đồng loạt lỗi chứng chỉ dù trang web không đổi gì.', 'https://letsencrypt.org/docs/dst-root-ca-x3-expiration-september-2021/'),
-  lienKet({ khoa: 'networking-for-developers', bai: 'netdev-10-4-ma-loi-gateway', title: 'Mạng cho developer 10.4 — Đọc đúng 502, 503, 504 và 524', sub: 'Mã lỗi cổng vào ở mức hạ tầng (Cloudflare, load balancer).', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'networking-for-developers', bai: 'netdev-6-4-loi-tls', title: 'Mạng cho developer 6.4 — Chẩn đoán lỗi TLS', sub: 'openssl s_client, chuỗi chứng chỉ, SNI — chi tiết hơn bài này.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'api-design', bai: 'api-1-3-status', title: 'API Design 1.3 — Mã trạng thái có ý nghĩa', sub: 'Phía người thiết kế API: chọn 400/422, 401/403, 404/410, 409.', cta: 'Mở bài →' }),
+  nguon('📘', 'curl — exit codes (man curl, "EXIT CODES")', 'The full list of exit codes 6, 7, 28, 35, 60… and what they mean.|||Danh sách đầy đủ mã thoát 6, 7, 28, 35, 60… và ý nghĩa.', 'https://curl.se/docs/manpage.html#EXIT'),
+  nguon('📗', 'nginx — ngx_http_proxy_module', 'proxy_connect_timeout, proxy_read_timeout, proxy_buffer_size and the upstream error messages.|||proxy_connect_timeout, proxy_read_timeout, proxy_buffer_size và các thông báo lỗi upstream.', 'https://nginx.org/en/docs/http/ngx_http_proxy_module.html'),
+  nguon('📜', 'RFC 9110 — HTTP Semantics, §15 Status Codes', 'The standard definitions of 401/403/404/502/503/504.|||Định nghĩa chuẩn của 401/403/404/502/503/504.', 'https://www.rfc-editor.org/rfc/rfc9110#name-status-codes'),
+  nguon('🔐', 'Georgiev et al. — The Most Dangerous Code in the World (ACM CCS 2012)', 'A study: SSL certificate validation is off or wrong in a great many non-browser libraries and applications.|||Nghiên cứu: kiểm chứng chỉ SSL bị tắt/sai trong rất nhiều thư viện và ứng dụng ngoài trình duyệt.', 'https://crypto.stanford.edu/~dabo/pubs/abstracts/ssl-client-bugs.html'),
+  nguon('📅', 'Let\'s Encrypt — DST Root CA X3 Expiration (30/09/2021)', 'An old root expired: old devices/OpenSSL all failed on certificates although the website had not changed.|||Gốc cũ hết hạn: thiết bị/OpenSSL cũ đồng loạt lỗi chứng chỉ dù trang web không đổi gì.', 'https://letsencrypt.org/docs/dst-root-ca-x3-expiration-september-2021/'),
+  lienKet({ khoa: 'networking-for-developers', bai: 'netdev-10-4-ma-loi-gateway', title: 'Networking for Developers 10.4 — Reading 502, 503, 504 and 524 correctly|||Mạng cho developer 10.4 — Đọc đúng 502, 503, 504 và 524', sub: 'Gateway error codes at infrastructure level (Cloudflare, load balancers).|||Mã lỗi cổng vào ở mức hạ tầng (Cloudflare, load balancer).', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'networking-for-developers', bai: 'netdev-6-4-loi-tls', title: 'Networking for Developers 6.4 — Diagnosing TLS errors|||Mạng cho developer 6.4 — Chẩn đoán lỗi TLS', sub: 'openssl s_client, certificate chains, SNI: in more detail than here.|||openssl s_client, chuỗi chứng chỉ, SNI — chi tiết hơn bài này.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-1-3-status', title: 'API Design 1.3 — Status codes that mean something: 201, 400 vs 422, 401 vs 403, 404 vs 410, 409|||API Design 1.3 — Mã trạng thái có ý nghĩa', sub: 'The API designer\'s side: choosing 400/422, 401/403, 404/410, 409.|||Phía người thiết kế API: chọn 400/422, 401/403, 404/410, 409.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -272,7 +272,7 @@ ${OUT_504}
 <li>504 = proxy timeout, the work may still complete; 499 = the client gave up.</li>
 <li>Never "fix" TLS by disabling verification.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -360,7 +360,7 @@ ${OUT_504}
 <li>504 = proxy hết giờ, việc có thể vẫn hoàn tất; 499 = client bỏ cuộc.</li>
 <li>Không bao giờ "sửa" TLS bằng cách tắt kiểm chứng chỉ.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

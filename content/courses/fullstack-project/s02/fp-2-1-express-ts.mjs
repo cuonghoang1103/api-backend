@@ -4,7 +4,7 @@
  * Bẫy "middleware lỗi 3 tham số" chạy thật 24/11 18:57: Express trả trang HTML kèm stack trace + đường dẫn tệp trên máy.
  * Node 22.22.2 có type stripping (process.features.typescript = 'strip') nhưng import đuôi .js ⇒ ERR_MODULE_NOT_FOUND (chạy thật).
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const HTTP_ERROR = `// Lỗi "có chủ đích": service ném HttpError(404, 'KHONG_TIM_THAY', '…') ⇒ middleware lỗi trả đúng mã + JSON.
 // Mọi lỗi KHÁC (bug, mất CSDL…) ⇒ 500 và KHÔNG lộ chi tiết cho client.
@@ -137,15 +137,15 @@ Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/…/chiase/apps/api/src/
 }`;
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-3-middleware', title: 'Node.js 5.3 — Middleware: sợi dây chuyền mọi request đi qua', sub: 'next(), thứ tự đăng ký, middleware ứng dụng vs router — đào sâu.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-4-xu-ly-loi', title: 'Node.js 5.4 — Xử lý lỗi tập trung', sub: 'Vì sao middleware lỗi có 4 tham số, lỗi async trong Express 4 và 5.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-2-dinh-tuyen', title: 'Node.js 5.2 — Định tuyến: params, query và Router', sub: 'Router() và gắn router con dưới một tiền tố.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-3-middleware', title: 'Node.js 5.3 — Middleware: the chain every request walks|||Node.js 5.3 — Middleware: sợi dây chuyền mọi request đi qua', sub: 'next(), registration order, application vs router middleware, in depth.|||next(), thứ tự đăng ký, middleware ứng dụng vs router — đào sâu.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-4-xu-ly-loi', title: 'Node.js 5.4 — Centralised error handling|||Node.js 5.4 — Xử lý lỗi tập trung', sub: 'Why error middleware has 4 parameters; async errors in Express 4 and 5.|||Vì sao middleware lỗi có 4 tham số, lỗi async trong Express 4 và 5.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-2-dinh-tuyen', title: 'Node.js 5.2 — Routing: params, query and Router|||Node.js 5.2 — Định tuyến: params, query và Router', sub: 'Router(), and mounting a child router under a prefix.|||Router() và gắn router con dưới một tiền tố.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'Express — Error handling', 'Express 5: promise bị reject trong handler được chuyển thẳng tới middleware lỗi; middleware lỗi có 4 tham số.', 'https://expressjs.com/en/guide/error-handling.html'),
-  nguon('📘', 'Express — Production best practices: security', 'Tắt X-Powered-By; không để lộ stack trace ở production.', 'https://expressjs.com/en/advanced/best-practice-security.html'),
-  nguon('📘', 'Node.js — Running TypeScript natively', 'Type stripping: Node chạy .ts trực tiếp nhưng KHÔNG đổi đuôi import.', 'https://nodejs.org/api/typescript.html'),
+  nguon('📘', 'Express — Error handling', 'Express 5: a promise rejected in a handler goes straight to the error middleware; error middleware has 4 parameters.|||Express 5: promise bị reject trong handler được chuyển thẳng tới middleware lỗi; middleware lỗi có 4 tham số.', 'https://expressjs.com/en/guide/error-handling.html'),
+  nguon('📘', 'Express — Production best practices: security', 'Turn off X-Powered-By; do not leak stack traces in production.|||Tắt X-Powered-By; không để lộ stack trace ở production.', 'https://expressjs.com/en/advanced/best-practice-security.html'),
+  nguon('📘', 'Node.js — Running TypeScript natively', 'Type stripping: Node runs .ts directly but does NOT rewrite import extensions.|||Type stripping: Node chạy .ts trực tiếp nhưng KHÔNG đổi đuôi import.', 'https://nodejs.org/api/typescript.html'),
 ].join('\n');
 
 const CAY = `apps/api/src/
@@ -241,7 +241,7 @@ export default {
 <h3>On the job: what reviewers say</h3>
 <p>In an outsourcing team (FPT Software, for example) the most common review comments on a junior's first Express pull request are: "business logic in the controller — move it to a service", "this returns <code>res.status(500).send(err)</code> — you are sending the error object to the client", and "follow the existing error format". The team's error shape is a <em>contract</em> with the frontend and sometimes with the customer's QA scripts — never invent a second one in your module. Our shape is <code>{"error": {"code", "message"}}</code>; Chapter 5 adds a <code>details</code> field for validation.</p>
 
-${spring(true, 'Spring Boot gives you the same layers by convention: @RestController (controller + route mapping in one class), @Service, and @Repository; a @RestControllerAdvice plays the role of our errorHandler. Spring also hides the "framework" header by default but has its own leak: server.error.include-stacktrace.', [
+${spring(true, 'Spring Boot gives you the same layers by convention: @RestController (controller + route mapping in one class), @Service, and @Repository; a @RestControllerAdvice plays the role of our errorHandler. Spring also hides the "framework" header by default but has its own leak: spring.web.error.include-stacktrace (server.error.include-stacktrace before Boot 4).', [
   ['sb-4-1-restcontroller', 'Spring Boot 4.1 — @RestController and request mapping'],
   ['sb-3-2-dependency-injection', 'Spring Boot 3.2 — Dependency injection: constructor or field'],
   ['sb-3-3-stereotype', 'Spring Boot 3.3 — Stereotype annotations, @Configuration and @Bean'],
@@ -290,8 +290,8 @@ ${spring(true, 'Spring Boot gives you the same layers by convention: @RestContro
 <li>X-Powered-By off; a three-parameter error handler leaks stack traces and file paths.</li>
 <li>tsx watch in development; Node's own type stripping does not rewrite <code>.js</code> imports.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Khung backend</span>
@@ -357,7 +357,7 @@ ${NGUON}
 <h3>Đi làm thật: người review sẽ nói gì</h3>
 <p>Trong đội outsourcing (ví dụ FPT Software), những bình luận review hay gặp nhất ở pull request Express đầu tiên của một bạn mới: "logic nghiệp vụ nằm trong controller — chuyển sang service", "chỗ này trả <code>res.status(500).send(err)</code> — em đang gửi nguyên object lỗi cho client", và "theo đúng định dạng lỗi đang có". Định dạng lỗi của đội là <em>hợp đồng</em> với frontend, có khi với cả script QA của khách hàng — đừng bao giờ tự đặt thêm định dạng thứ hai trong module của mình. Định dạng của ta là <code>{"error": {"code", "message"}}</code>; Chương 5 thêm trường <code>details</code> cho lỗi validate.</p>
 
-${spring(false, 'Spring Boot cho bạn đúng các lớp này theo quy ước: @RestController (controller + ánh xạ route trong một lớp), @Service và @Repository; @RestControllerAdvice đóng vai errorHandler của ta. Spring mặc định không gửi header lộ framework, nhưng có kiểu lộ riêng: server.error.include-stacktrace.', [
+${spring(false, 'Spring Boot cho bạn đúng các lớp này theo quy ước: @RestController (controller + ánh xạ route trong một lớp), @Service và @Repository; @RestControllerAdvice đóng vai errorHandler của ta. Spring mặc định không gửi header lộ framework, nhưng có kiểu lộ riêng: spring.web.error.include-stacktrace (trước Boot 4 là server.error.include-stacktrace).', [
   ['sb-4-1-restcontroller', 'Spring Boot 4.1 — @RestController và request mapping'],
   ['sb-3-2-dependency-injection', 'Spring Boot 3.2 — Dependency injection: qua constructor hay qua field'],
   ['sb-3-3-stereotype', 'Spring Boot 3.3 — Annotation phân loại, @Configuration và @Bean'],
@@ -406,8 +406,8 @@ ${spring(false, 'Spring Boot cho bạn đúng các lớp này theo quy ước: @
 <li>Tắt X-Powered-By; middleware lỗi ba tham số làm lộ stack trace và đường dẫn tệp.</li>
 <li>tsx watch khi phát triển; cơ chế bóc kiểu của Node không sửa import <code>.js</code>.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

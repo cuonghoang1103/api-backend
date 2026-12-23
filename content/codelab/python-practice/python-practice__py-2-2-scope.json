@@ -1,0 +1,390 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-2-2-scope",
+  "lesson": {
+    "course": "python",
+    "slug": "py-2-2-scope"
+  },
+  "exercises": [
+    {
+      "title": "Which name is meant?",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "scope",
+        "UnboundLocalError",
+        "mutable default"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The lines run one after the other, and some functions remember something.</p>\n<pre><code class=\"language-python\">rate = 4\n\n\ndef change():\n    rate = 9\n    return rate\n\n\ndef broken():\n    print(rate)\n    rate = 1\n\n\ndef add(x, seen=[]):\n    seen.append(x)\n    return seen\n\n\nfs = [lambda: i for i in range(3)]</code></pre>\n<p>Type exactly what the Python prompt shows for each line. If the line fails, type only the name of the error, for example <code>ValueError</code>. The lines run one after the other in the same session.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Fill all 7 cells in the panel on the right, first in your head, then press Submit.</li>\n  <li>Texts carry their quotes, as in the real prompt: <code>'ab'</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Các dòng chạy lần lượt, và vài hàm có nhớ chuyện cũ.</p>\n<pre><code class=\"language-python\">rate = 4\n\n\ndef change():\n    rate = 9\n    return rate\n\n\ndef broken():\n    print(rate)\n    rate = 1\n\n\ndef add(x, seen=[]):\n    seen.append(x)\n    return seen\n\n\nfs = [lambda: i for i in range(3)]</code></pre>\n<p>Gõ đúng thứ mà dấu nhắc Python hiện ra cho từng dòng. Dòng nào lỗi thì chỉ gõ tên lỗi, ví dụ <code>ValueError</code>. Các dòng chạy lần lượt trong cùng một phiên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Điền đủ 7 ô ở khung bên phải, nghĩ trong đầu trước rồi mới bấm Nộp.</li>\n  <li>Chuỗi có kèm dấu nháy như dấu nhắc thật: <code>'ab'</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1",
+          "output": "2",
+          "explanation": "The prompt shows the value of the expression.|||Dấu nhắc hiện giá trị của biểu thức."
+        }
+      ],
+      "hintsJson": [
+        "Does the function contain an assignment to the name?|||Trong hàm có phép gán cho cái tên đó không?",
+        "When was the default value created?|||Giá trị mặc định được tạo lúc nào?"
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Which name is meant?\n\nAnswer in the panel on the right.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Which name is meant?: answers\n\n1. change()  ->  9\n2. rate  ->  4\n3. broken()  ->  UnboundLocalError\n4. add(1)  ->  [1]\n5. add(2)  ->  [1, 2]\n6. add(3, [])  ->  [3]\n7. [f() for f in fs]  ->  [2, 2, 2]\n\n(Python ran every line; the explanations are below.)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<ol><li><code>change()</code> → <code>9</code>: Inside, <code>rate</code> is a new local name.</li><li><code>rate</code> → <code>4</code>: The global name is untouched.</li><li><code>broken()</code> → <code>UnboundLocalError</code>: The assignment further down makes <code>rate</code> local in the whole function.</li><li><code>add(1)</code> → <code>[1]</code>: The default list is empty at first.</li><li><code>add(2)</code> → <code>[1, 2]</code>: The same list again: the default value was created only once.</li><li><code>add(3, [])</code> → <code>[3]</code>: A list of its own is passed here.</li><li><code>[f() for f in fs]</code> → <code>[2, 2, 2]</code>: All three look at the same <code>i</code>, whose last value is 2.</li></ol>",
+      "solutionExplanationHtmlVi": "<ol><li><code>change()</code> → <code>9</code>: Bên trong, <code>rate</code> là một tên cục bộ mới.</li><li><code>rate</code> → <code>4</code>: Tên toàn tệp vẫn nguyên.</li><li><code>broken()</code> → <code>UnboundLocalError</code>: Phép gán phía dưới biến <code>rate</code> thành cục bộ trong cả hàm.</li><li><code>add(1)</code> → <code>[1]</code>: Lúc đầu list mặc định rỗng.</li><li><code>add(2)</code> → <code>[1, 2]</code>: Vẫn là list đó: giá trị mặc định chỉ được tạo một lần.</li><li><code>add(3, [])</code> → <code>[3]</code>: Lần này có đưa vào một list riêng.</li><li><code>[f() for f in fs]</code> → <code>[2, 2, 2]</code>: Cả ba cùng nhìn vào một <code>i</code>, giá trị cuối là 2.</li></ol>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<pre><code class=\"language-python\">rate = 4\n\n\ndef change():\n    rate = 9\n    return rate\n\n\ndef broken():\n    print(rate)\n    rate = 1\n\n\ndef add(x, seen=[]):\n    seen.append(x)\n    return seen\n\n\nfs = [lambda: i for i in range(3)]</code></pre>",
+            "cot": [
+              {
+                "ma": "g",
+                "ten": ">>>"
+              },
+              {
+                "ma": "r",
+                "ten": "Python",
+                "phanBietHoa": true
+              }
+            ],
+            "hang": [
+              {
+                "ma": "d1",
+                "o": {
+                  "g": "change()"
+                }
+              },
+              {
+                "ma": "d2",
+                "o": {
+                  "g": "rate"
+                }
+              },
+              {
+                "ma": "d3",
+                "o": {
+                  "g": "broken()"
+                }
+              },
+              {
+                "ma": "d4",
+                "o": {
+                  "g": "add(1)"
+                }
+              },
+              {
+                "ma": "d5",
+                "o": {
+                  "g": "add(2)"
+                }
+              },
+              {
+                "ma": "d6",
+                "o": {
+                  "g": "add(3, [])"
+                }
+              },
+              {
+                "ma": "d7",
+                "o": {
+                  "g": "[f() for f in fs]"
+                }
+              }
+            ],
+            "dapAn": {
+              "d1.r": [
+                "9"
+              ],
+              "d2.r": [
+                "4"
+              ],
+              "d3.r": [
+                "UnboundLocalError"
+              ],
+              "d4.r": [
+                "[1]"
+              ],
+              "d5.r": [
+                "[1, 2]",
+                "[1,2]"
+              ],
+              "d6.r": [
+                "[3]"
+              ],
+              "d7.r": [
+                "[2, 2, 2]",
+                "[2,2,2]"
+              ]
+            },
+            "giaiThich": "<div><ol><li><code>change()</code> → <code>9</code>: Inside, <code>rate</code> is a new local name.</li><li><code>rate</code> → <code>4</code>: The global name is untouched.</li><li><code>broken()</code> → <code>UnboundLocalError</code>: The assignment further down makes <code>rate</code> local in the whole function.</li><li><code>add(1)</code> → <code>[1]</code>: The default list is empty at first.</li><li><code>add(2)</code> → <code>[1, 2]</code>: The same list again: the default value was created only once.</li><li><code>add(3, [])</code> → <code>[3]</code>: A list of its own is passed here.</li><li><code>[f() for f in fs]</code> → <code>[2, 2, 2]</code>: All three look at the same <code>i</code>, whose last value is 2.</li></ol><p><i>VI</i></p><ol><li><code>change()</code> → <code>9</code>: Bên trong, <code>rate</code> là một tên cục bộ mới.</li><li><code>rate</code> → <code>4</code>: Tên toàn tệp vẫn nguyên.</li><li><code>broken()</code> → <code>UnboundLocalError</code>: Phép gán phía dưới biến <code>rate</code> thành cục bộ trong cả hàm.</li><li><code>add(1)</code> → <code>[1]</code>: Lúc đầu list mặc định rỗng.</li><li><code>add(2)</code> → <code>[1, 2]</code>: Vẫn là list đó: giá trị mặc định chỉ được tạo một lần.</li><li><code>add(3, [])</code> → <code>[3]</code>: Lần này có đưa vào một list riêng.</li><li><code>[f() for f in fs]</code> → <code>[2, 2, 2]</code>: Cả ba cùng nhìn vào một <code>i</code>, giá trị cuối là 2.</li></ol></div>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Answering <code>NameError</code>: the exact name is longer.|||Trả lời <code>NameError</code>: tên đầy đủ dài hơn."
+        },
+        {
+          "loi": "Assuming a fresh list for each call.|||Tưởng mỗi lần gọi có list mới."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Repair the shared basket",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "mutable default",
+        "None"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Customers of the web shop complain that other people’s goods are in their basket. The function below is to blame.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>add_item(item, basket)</code> without a basket starts a new, empty one each time.</li>\n  <li>A basket that is passed is changed and returned, also when it is still empty.</li>\n  <li>Each entry is a dict <code>{\"item\": …, \"options\": …}</code>; <code>options</code> may be left out and is then an empty dict of its own.</li>\n</ul>",
+      "problemHtmlVi": "<p>Khách của cửa hàng web kêu rằng trong giỏ của họ có hàng của người khác. Thủ phạm là hàm dưới đây.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>add_item(item, basket)</code> nếu không đưa giỏ thì mỗi lần bắt đầu một giỏ mới, rỗng.</li>\n  <li>Giỏ được đưa vào thì được sửa và trả về, kể cả khi nó đang rỗng.</li>\n  <li>Mỗi mục là một dict <code>{\"item\": …, \"options\": …}</code>; <code>options</code> có thể bỏ trống và khi đó là một dict rỗng riêng.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "[len(add_item(\"tea\")), len(add_item(\"cake\"))]",
+          "output": "[1, 1]"
+        },
+        {
+          "input": "add_item(\"ink\", [{\"item\": \"pen\", \"options\": {}}], {\"colour\": \"blue\"})",
+          "output": "[{'item': 'pen', 'options': {}}, {'item': 'ink', 'options': {'colour': 'blue'}}]"
+        }
+      ],
+      "hintsJson": [
+        "Defaults that can change become <code>None</code>.|||Mặc định nào sửa được thì đổi thành <code>None</code>.",
+        "There are two changeable defaults in this function.|||Trong hàm này có tới hai mặc định sửa được."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def add_item(item, basket=[], options={}):\n    basket.append({\"item\": item, \"options\": options})\n    return basket\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def add_item(item, basket=None, options=None):\n    # not \"if not basket\": an empty basket of the caller must be used\n    if basket is None:\n        basket = []\n    if options is None:\n        options = {}\n    basket.append({\"item\": item, \"options\": options})\n    return basket\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><code>None</code> is a safe default, because it cannot be changed. The real start value is created inside, for each call anew.</p>",
+      "solutionExplanationHtmlVi": "<p><code>None</code> là mặc định an toàn vì không sửa được. Giá trị khởi đầu thật được tạo bên trong, mỗi lần gọi một cái mới.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two customers",
+              "vi": "hai khách"
+            },
+            "goi": "[len(add_item(\"tea\")), len(add_item(\"cake\"))]",
+            "mongDoi": "[1, 1]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a basket and options are given",
+              "vi": "có đưa giỏ và options"
+            },
+            "goi": "add_item(\"ink\", [{\"item\": \"pen\", \"options\": {}}], {\"colour\": \"blue\"})",
+            "mongDoi": "[{'item': 'pen', 'options': {}}, {'item': 'ink', 'options': {'colour': 'blue'}}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the empty basket of the caller",
+              "vi": "giỏ rỗng của nơi gọi"
+            },
+            "goi": "(add_item(\"tea\", mine) is mine, mine)",
+            "truoc": "mine = []",
+            "an": true,
+            "mongDoi": "(True, [{'item': 'tea', 'options': {}}])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "options do not leak",
+              "vi": "options không lẫn nhau"
+            },
+            "goi": "(a, b)",
+            "truoc": "a = add_item(\"tea\")\na[0][\"options\"][\"sugar\"] = True\nb = add_item(\"tea\")",
+            "an": true,
+            "mongDoi": "([{'item': 'tea', 'options': {'sugar': True}}], [{'item': 'tea', 'options': {}}])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>basket = basket or []</code>: an empty basket that was passed is replaced by a new one.|||<code>basket = basket or []</code>: giỏ rỗng do nơi gọi đưa vào bị thay bằng giỏ mới."
+        },
+        {
+          "loi": "Repairing only the list and forgetting the dict.|||Chỉ sửa list mà quên dict."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A counter that nobody can disturb",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "closure",
+        "nonlocal"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Order numbers must be consecutive. A global variable works until two shops run in one program. Give each shop its own generator of numbers.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>make_numbers(prefix, start=1)</code> returns a function without parameters.</li>\n  <li>Each call of it gives the next number: <code>SM-001</code>, <code>SM-002</code>, … (at least three digits).</li>\n  <li>Two generators do not influence each other, and there is no <code>global</code> in the source.</li>\n</ul>",
+      "problemHtmlVi": "<p>Số đơn phải liên tục. Biến toàn cục thì chạy được cho tới khi hai cửa hàng nằm trong một chương trình. Hãy cho mỗi cửa hàng một bộ cấp số riêng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>make_numbers(prefix, start=1)</code> trả về một hàm không tham số.</li>\n  <li>Mỗi lần gọi hàm đó cho số tiếp theo: <code>SM-001</code>, <code>SM-002</code>, … (ít nhất ba chữ số).</li>\n  <li>Hai bộ cấp số không ảnh hưởng nhau, và trong mã không có <code>global</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "f = make_numbers(\"SM\")\n[f(), f(), f()]",
+          "output": "['SM-001', 'SM-002', 'SM-003']"
+        },
+        {
+          "input": "a = make_numbers(\"HN\")\nb = make_numbers(\"DN\")\n[a(), a(), b(), a(), b()]",
+          "output": "['HN-001', 'HN-002', 'DN-001', 'HN-003', 'DN-002']"
+        }
+      ],
+      "hintsJson": [
+        "The variable must live in <code>make_numbers</code>, not outside.|||Biến phải nằm trong <code>make_numbers</code>, không nằm ngoài.",
+        "To change it from the inner function you need <code>nonlocal</code>.|||Muốn sửa nó từ hàm bên trong thì cần <code>nonlocal</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "n = 0\n\n\ndef make_numbers(prefix, start=1):\n    def next_number():\n        global n\n        n += 1\n        return f\"{prefix}-{n}\"\n    return next_number\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def make_numbers(prefix, start=1):\n    n = start - 1\n\n    def next_number():\n        nonlocal n                 # the n of make_numbers, one for each generator\n        n += 1\n        return f\"{prefix}-{n:03}\"\n\n    return next_number\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Every call of <code>make_numbers</code> creates a new <code>n</code>, and the inner function keeps it alive. A class with one attribute would do the same; for one method a closure is shorter.</p>",
+      "solutionExplanationHtmlVi": "<p>Mỗi lần gọi <code>make_numbers</code> tạo ra một <code>n</code> mới, và hàm bên trong giữ cho nó sống. Một class có một thuộc tính cũng làm được; chỉ có một phương thức thì closure ngắn hơn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "[f(), f(), f()]",
+            "goi": "[f(), f(), f()]",
+            "truoc": "f = make_numbers(\"SM\")",
+            "mongDoi": "['SM-001', 'SM-002', 'SM-003']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two shops",
+              "vi": "hai cửa hàng"
+            },
+            "goi": "[a(), a(), b(), a(), b()]",
+            "truoc": "a = make_numbers(\"HN\")\nb = make_numbers(\"DN\")",
+            "mongDoi": "['HN-001', 'HN-002', 'DN-001', 'HN-003', 'DN-002']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "another start",
+              "vi": "bắt đầu từ số khác"
+            },
+            "goi": "[f(), f()]",
+            "truoc": "f = make_numbers(\"SM\", start=99)",
+            "an": true,
+            "mongDoi": "['SM-099', 'SM-100']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "more than three digits",
+              "vi": "hơn ba chữ số"
+            },
+            "goi": "[f(), f()]",
+            "truoc": "f = make_numbers(\"X\", 999)",
+            "an": true,
+            "mongDoi": "['X-999', 'X-1000']"
+          },
+          {
+            "moTa": {
+              "en": "Source: no Global",
+              "vi": "Mã nguồn: không dùng Global"
+            },
+            "kiem": "ma",
+            "cam": [
+              "node:Global"
+            ]
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>n += 1</code> without <code>nonlocal</code>: UnboundLocalError.|||<code>n += 1</code> mà thiếu <code>nonlocal</code>: UnboundLocalError."
+        },
+        {
+          "loi": "Returning <code>next_number()</code> instead of <code>next_number</code>.|||Trả về <code>next_number()</code> thay vì <code>next_number</code>."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

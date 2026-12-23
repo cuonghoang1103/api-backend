@@ -39,15 +39,15 @@ export default {
 <p>Slide 3–8 thuộc Bài 8.1, 9–15 thuộc 8.2, 16–20 thuộc 8.3, 21–24 thuộc 8.4 và 25–29 thuộc 8.5. Ba slide cuối là những sai lầm hay gặp của chương, bảng tra nhanh và một buổi thực hành 45 phút. Mọi terminal trên slide là output THẬT, ghi tháng 9/2026 trên Docker Engine 29.6 (Linux, firewalld đang bật) và Docker Desktop 4.91 (Mac M1) — máy Mac đóng vai "một máy khác trong mạng" gõ vào các cổng đã công bố của máy Linux. Luật tường lửa chỉ được ĐỌC, không sửa gì. Con số trên máy bạn có thể khác, quy luật thì không.</p>
 </div>
 ${gallery('dk-08', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Cả chương trong một hình'], [4, 'Một sợi dây veth, hai đầu'], [5, 'Năm driver'],
-  [6, 'Bridge mặc định không trả lời tên'], [7, 'Một container, hai mạng, hai card'], [8, 'Khác mạng không thấy nhau; --internal không ra ngoài'],
-  [9, 'EXPOSE là ghi chú, -p mới khoét lỗ'], [10, 'Giải phẫu cờ -p'], [11, 'Gói tới cổng -p đi đường FORWARD'],
-  [12, 'Đọc luật DNAT thật và bộ đếm'], [13, 'Sự cố: Postgres mở cho cả mạng'], [14, 'Ba cách vá và phép rà 2 giây'], [15, 'docker-proxy và hai lỗi cổng bận'],
-  [16, 'DNS nhúng 127.0.0.11'], [17, 'Một container, nhiều tên'], [18, 'Mạng hai tầng'], [19, 'Tên đúng mà vẫn refused'], [20, '--link đã chết'],
-  [21, 'Bốn chữ localhost'], [22, 'host.docker.internal: Mac và Linux'], [23, '--network host'], [24, '--network container:app'],
-  [25, 'Bốn câu hỏi chẩn đoán'], [26, 'Soi socket không cần sudo'], [27, 'Refused và timeout trên dây'], [28, 'dig → nc → curl → tcpdump'], [29, 'Kịch bản phân loại 10 giây'],
-  [30, 'Sai lầm hay gặp'], [31, 'Bảng tra nhanh'], [32, 'Thực hành chương 8'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['The whole chapter in one picture: namespaces, veth cables, the bridge, NAT', 'Cả chương trong một hình']], [4, ['One veth cable, two ends: eth0 ↔ veth on the host', 'Một sợi dây veth, hai đầu']], [5, ['Five drivers; 95% of the time a bridge you create is enough', 'Năm driver']],
+  [6, ['The default bridge does not answer to names; one you create does', 'Bridge mặc định không trả lời tên']], [7, ['One container in two networks = two network cards', 'Một container, hai mạng, hai card']], [8, ['Different networks cannot see each other; an --internal network cannot get out', 'Khác mạng không thấy nhau; --internal không ra ngoài']],
+  [9, ['EXPOSE is only a note; -p is what opens the hole', 'EXPOSE là ghi chú, -p mới khoét lỗ']], [10, ['Read -p as left = host, right = container', 'Giải phẫu cờ -p']], [11, ['A packet to a -p port turns into FORWARD; the INPUT rules are never asked', 'Gói tới cổng -p đi đường FORWARD']],
+  [12, ['Each -p is one DNAT line, and its connections can be counted', 'Đọc luật DNAT thật và bộ đếm']], [13, ['A real incident: ports "5432:5432" = Postgres open to the whole network', 'Sự cố: Postgres mở cho cả mạng']], [14, ['Three fixes, safest first, and a 2-second audit', 'Ba cách vá và phép rà 2 giây']], [15, ['docker-proxy, and two different “port in use” errors', 'docker-proxy và hai lỗi cổng bận']],
+  [16, ['The embedded DNS 127.0.0.11: ask for a NAME, get the CURRENT IP', 'DNS nhúng 127.0.0.11']], [17, ['One container, many names: name, alias, service name, and round robin', 'Một container, nhiều tên']], [18, ['A two-tier network: even a hijacked proxy cannot look up the database\'s name', 'Mạng hai tầng']], [19, ['The name resolves but the connection is refused: 4 causes', 'Tên đúng mà vẫn refused']], [20, ['--link is dead: Docker 29 warns, and refuses it on networks you create', '--link đã chết']],
+  [21, ['Four times the word localhost, four different places', 'Bốn chữ localhost']], [22, ['host.docker.internal: built in on a Mac; on Linux you add it yourself', 'host.docker.internal: Mac và Linux']], [23, ['--network host: drop the namespace, what you gain and what you lose', '--network host']], [24, ['--network container:app: borrow the app\'s own eyes', '--network container:app']],
+  [25, ['Four questions, asked in the right order', 'Bốn câu hỏi chẩn đoán']], [26, ['Inspecting the sockets of an image with no tools, without sudo', 'Soi socket không cần sudo']], [27, ['Refused and timeout as seen on the wire', 'Refused và timeout trên dây']], [28, ['dig → nc → curl -v → tcpdump: each tool answers for one layer', 'dig → nc → curl → tcpdump']], [29, ['The 10-second triage script', 'Kịch bản phân loại 10 giây']],
+  [30, ['Common mistakes', 'Sai lầm hay gặp']], [31, ['Quick reference', 'Bảng tra nhanh']], [32, ['Chapter 8 practice', 'Thực hành chương 8']],
 ])}
 `,
     },
@@ -65,8 +65,8 @@ ${gallery('dk-08', [
 <p class="lead">Every container gets its own network namespace — its own interfaces, its own routing table, its own view of what "localhost" means (Lesson 1.1). Docker then wires those namespaces together with virtual ethernet pairs and a bridge. Understanding that one sentence explains almost every networking question people ask, including the one that starts "why can't my app reach the database".</p>
 
 <h3>What a container's network actually looks like</h3>
-${slide('dk-08', 3, 'Cả chương trong một hình: namespace, dây veth, cây cầu, NAT')}
-${slide('dk-08', 4, 'Một sợi dây veth, hai đầu: eth0 ↔ veth trên máy chủ')}
+${slide('dk-08', 3, 'The whole chapter in one picture: namespaces, veth cables, the bridge, NAT')}
+${slide('dk-08', 4, 'One veth cable, two ends: eth0 ↔ veth on the host')}
 <pre><code class="language-bash">docker run -d --name web nginx:alpine &gt;/dev/null
 docker exec web ip -o -4 addr        <span class="tok-comment"># BusyBox's ip has no -brief</span>
 docker exec web ip route</code></pre>
@@ -133,7 +133,7 @@ default via 172.24.0.1 dev eth0
 <div class="callout"><strong>What about a Mac?</strong> macOS has no <code>/sys</code> and no bridges: all of Docker's networking lives inside Docker Desktop's Linux VM. Steps 1–2 work unchanged. To see the "host side", run a container on the VM's own network: <code>docker run --rm --network host alpine ip -o -4 addr</code> — you will see the VM's <code>docker0</code> and <code>br-…</code> bridges, NOT your Mac's Wi-Fi card.</div>
 
 <h3>The five drivers</h3>
-${slide('dk-08', 5, 'Năm driver — 95% thời gian chỉ cần bridge tự tạo')}
+${slide('dk-08', 5, 'Five drivers; 95% of the time a bridge you create is enough')}
 <div class="kv-grid">
   <div class="kv"><span class="k">bridge</span><span class="v">The default, and what you want 95% of the time. A private subnet on the host with NAT to the outside. Containers on the same user-defined bridge reach each other by name.</span></div>
   <div class="kv"><span class="k">host</span><span class="v">No namespace at all — the container shares the host's network stack. No port publishing, no isolation, and <code>localhost</code> inside is the host's <code>localhost</code>. Fast, occasionally necessary, rarely right.</span></div>
@@ -143,7 +143,7 @@ ${slide('dk-08', 5, 'Năm driver — 95% thời gian chỉ cần bridge tự t�
 </div>
 
 <h3>The default bridge versus a user-defined one</h3>
-${slide('dk-08', 6, 'Bridge mặc định không trả lời tên — bridge tự tạo thì có')}
+${slide('dk-08', 6, 'The default bridge does not answer to names; one you create does')}
 <pre><code class="language-bash"><span class="tok-comment"># On the DEFAULT bridge (what you get with no --network flag)</span>
 docker run -d --name db-a  postgres:16-alpine &gt;/dev/null
 docker run --rm alpine:3.20 nslookup db-a</code></pre>
@@ -201,7 +201,7 @@ options ndots:0
 <div class="callout warn"><strong>Do not hand-edit this file to "fix" DNS.</strong> Its first lines say it: once modified, Docker stops updating it. The right knobs are <code>--dns</code> / <code>--dns-search</code> on the container, or the <code>dns:</code> key in compose.</div>
 
 <h3>Creating, attaching, inspecting</h3>
-${slide('dk-08', 7, 'Một container vào hai mạng = hai card mạng')}
+${slide('dk-08', 7, 'One container in two networks = two network cards')}
 <pre><code class="language-bash">docker network create --driver bridge --subnet 10.42.0.0/24 --gateway 10.42.0.1 edge
 docker network ls
 docker network connect edge web          <span class="tok-comment"># a running container can join another network</span>
@@ -238,7 +238,7 @@ web 10.42.0.2/24</div>
 <p>One detail people skip in the output above: after <code>connect</code>, web's <code>ip route</code> still has ONE <code>default</code> line — via <code>eth0</code>. The second NIC only adds a route to its own subnet. So joining another network does not change the container's way to the internet; it only adds neighbours.</p>
 
 <h3>Networks are real walls: prove it yourself</h3>
-${slide('dk-08', 8, 'Khác mạng thì không thấy nhau; mạng --internal thì không ra ngoài')}
+${slide('dk-08', 8, 'Different networks cannot see each other; an --internal network cannot get out')}
 <p>"Two different networks cannot reach each other" is easy to skim past. Proving it takes three commands and shows you a symptom you will meet again in Lesson 8.5: a packet blocked between networks gets NO answer — you see a <em>timeout</em>, not a <em>refused</em>.</p>
 <pre><code class="language-bash"><span class="tok-comment"># on the Mac: web is on the default bridge, IP 172.17.0.10</span>
 docker run --rm alpine:3.20 wget -qO- -T 3 http://172.17.0.10/ | head -1
@@ -608,7 +608,7 @@ eth1 172.27.0.2/16</div>
 <p class="lead">A container's port is inside its own namespace; nothing outside can reach it until you say so. Publishing punches a hole from the host into the container using an iptables DNAT rule — and because it is iptables, not a userspace proxy, it bypasses the firewall rules you thought were protecting you. That last sentence has put more databases on the public internet than any other Docker behaviour.</p>
 
 <h3>EXPOSE is documentation; -p is the actual hole</h3>
-${slide('dk-08', 9, 'EXPOSE chỉ là ghi chú — -p mới khoét lỗ')}
+${slide('dk-08', 9, 'EXPOSE is only a note; -p is what opens the hole')}
 <pre><code class="language-bash"><span class="tok-comment"># The image says it listens on 80. That is all EXPOSE does.</span>
 docker image inspect nginx:alpine -f '{{ json .Config.ExposedPorts }}'
 docker run -d --name doc nginx:alpine &gt;/dev/null
@@ -626,7 +626,7 @@ docker port pub</code></pre>
 <div class="callout"><strong>Read <code>-p</code> as <code>HOST:CONTAINER</code> — the left number is the host, the right number is the container.</strong> The right-hand number is the port the application listens on inside the container and never changes; the left is where you want it to appear on the host. Getting it backwards produces a container that starts fine and answers nothing, because you published a port nothing is listening on.</div>
 
 <h3>The four forms of -p</h3>
-${slide('dk-08', 10, '-p đọc trái = máy chủ, phải = container')}
+${slide('dk-08', 10, 'Read -p as left = host, right = container')}
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>-p 8080:80</code></span><span class="v">Host port 8080 on <strong>all interfaces</strong> → container port 80. This is the one that reaches the public internet on a VPS.</span></div>
   <div class="kv"><span class="k"><code>-p 127.0.0.1:8080:80</code></span><span class="v">Host port 8080 <strong>on loopback only</strong>. Reachable from the host and from an SSH tunnel; not from outside. The right default for anything behind a reverse proxy.</span></div>
@@ -669,7 +669,7 @@ curl -s -o /dev/null -w '%{http_code}\\n' --max-time 3 http://127.0.0.1:18081/</
 <p>What if you write it backwards? <code>-p 18084:8080</code> on nginx (which listens on 80, not 8080) gives a perfectly healthy "Up" container that answers nothing. From the host itself curl says <code>curl: (56) Recv failure: Connection reset by peer</code> — it reached <code>docker-proxy</code>, which then hung up because nothing inside listens on 8080; from another machine it says <code>Couldn't connect to server</code>. Two different messages for the same typo, so when a container "runs but does not answer", reread <code>docker port</code> first.</p>
 
 <h3>The firewall trap</h3>
-${slide('dk-08', 11, 'Gói tới cổng -p rẽ sang FORWARD — luật mở/đóng cổng ở INPUT không được hỏi')}
+${slide('dk-08', 11, 'A packet to a -p port turns into FORWARD; the INPUT rules are never asked')}
 <pre><code class="language-bash"><span class="tok-comment"># UFW says the port is closed…</span>
 sudo ufw status | head -5</code></pre>
 <div class="out">Status: active
@@ -698,7 +698,7 @@ num  target  prot opt source        destination
 <div class="callout warn"><strong>Check this on your own server right now.</strong> <code>sudo ss -lntp | grep docker-proxy</code> lists every port Docker has published and on which interface (without <code>sudo</code>, <code>ss</code> hides other users' process names and the grep finds nothing — <code>docker ps --format '{{.Names}}\\t{{.Ports}}'</code> works without it). Anything showing <code>0.0.0.0:</code> for a database, a cache, an admin UI or a metrics endpoint is reachable from the internet, whatever your firewall says. This is a two-second check and it is the highest-value thing in this chapter.</div>
 
 <h3>Run it step by step: read the real DNAT rules — READ only, change nothing</h3>
-${slide('dk-08', 12, 'Mỗi -p là một dòng DNAT, đếm được từng kết nối')}
+${slide('dk-08', 12, 'Each -p is one DNAT line, and its connections can be counted')}
 <p>"Docker writes DNAT rules that run before the firewall" is easy to say and hard to believe until you see it. On Linux you can read those very rules. The course machine has no <code>sudo</code>, so we use Chapter 1's trick: a throwaway container that shares the host's network and has network-admin rights, install <code>iptables</code> inside it, and READ:</p>
 <pre><code class="language-bash">docker run --rm --network host --privileged alpine sh -c '
   apk add -q iptables nftables
@@ -740,7 +740,7 @@ ${slide('dk-08', 12, 'Mỗi -p là một dòng DNAT, đếm được từng kế
 <p>The second line of the body is the whole story: <code>ct status dnat accept</code> — any packet whose destination HAS been rewritten (DNAT) is accepted before zones and ports are even looked at. <code>filter_FORWARD</code> carries the same line. And a packet for a published port has its destination rewritten in <code>PREROUTING</code> to the container's IP, so it takes the FORWARD path (through the machine), not INPUT. UFW's or firewalld's "only port 22 is open" lives in INPUT ⇒ it is never asked. The course machine's <code>FedoraWorkstation</code> zone already allows 1025–65535, so I could not stage "firewall closed, port still open" with a port in the course's range without CHANGING the firewall — which the course's safety rules forbid. The rules above are the evidence for the mechanism; the "another machine gets in" part is in the next section.</p>
 
 <h3>A real incident: one ports line opens Postgres to the whole network</h3>
-${slide('dk-08', 13, 'Sự cố thật: ports "5432:5432" = Postgres mở cho cả mạng')}
+${slide('dk-08', 13, 'A real incident: ports "5432:5432" = Postgres open to the whole network')}
 <p>A very common story in student projects: to run migrations from a laptop, the compose file on the VPS gains <code>ports: - "5432:5432"</code> for Postgres, with a password typed in a hurry at setup time. "Just for now" — but the line lives in the file, so every <code>compose up</code> opens it again. Internet scanners sweep port 5432 constantly; one weak password is enough to lose the data. We reproduce exactly that, scaled down to a home network: the Linux machine runs two Postgres containers — one published "just for now", one bound to <code>127.0.0.1</code> — and the Mac on the same Wi-Fi plays the stranger.</p>
 <pre><code class="language-yaml"><span class="tok-comment"># compose.yaml on the Linux machine</span>
 name: dk08-pg
@@ -766,7 +766,7 @@ nc -zv -G 3 192.168.1.102 18083</code></pre>
 postgres|172.23.0.2|PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
 nc: connectx to 192.168.1.102 port 18083 (tcp) failed: Connection refused</div>
 <p>ANOTHER machine just logged in as <code>postgres</code> — the superuser — knowing only an IP, a port and a weak password. Note that <code>inet_server_addr()</code> returns <code>172.23.0.2</code>: Postgres sees the connection arriving at its container IP, because DNAT had already rewritten the destination. The <code>127.0.0.1</code> version refuses immediately (<code>Connection refused</code>).</p>
-${slide('dk-08', 14, 'Ba cách vá, xếp từ an toàn nhất — và một phép rà 2 giây')}
+${slide('dk-08', 14, 'Three fixes, safest first, and a 2-second audit')}
 <p>Three fixes, safest first:</p>
 <pre><code class="language-yaml">services:
   db:
@@ -801,7 +801,7 @@ inspiring_swartz: failed to bind host port for 0.0.0.0:8080:172.17.0.3:80/tcp: a
 <p>That message means a process on the host already listens on 8080 — typically a dev server you forgot. (A container holding the port produces a different message, and a stopped container holds nothing — see below.) <code>ss -lntp 'sport = :8080'</code> names the culprit in one line.</p>
 
 <h3>Two different "port busy" errors — and the Up-but-no-network trap</h3>
-${slide('dk-08', 15, 'docker-proxy và hai lỗi “cổng bận” khác nhau')}
+${slide('dk-08', 15, 'docker-proxy, and two different “port in use” errors')}
 <p>The error above is Docker 27's wording. Docker 29 phrases it slightly differently, and more importantly there are TWO different messages depending on WHO holds the port. Real runs on the Linux machine:</p>
 <pre><code class="language-bash"><span class="tok-comment"># ① another CONTAINER already holds 18080</span>
 docker run -d --name trung -p 18080:80 nginx:1.27-alpine
@@ -1187,7 +1187,7 @@ LISTEN 0      5            0.0.0.0:18087      0.0.0.0:*    users:(("python3",pid
 <p class="lead">Two containers on the same user-defined network reach each other by name, on the container's own port, with no publishing involved. That last part surprises people: your API talks to Postgres on 5432 even though nothing is published to the host, because they are on the same bridge and the port was never hidden from the network — only from the host.</p>
 
 <h3>The embedded DNS server</h3>
-${slide('dk-08', 16, 'DNS nhúng 127.0.0.11: hỏi TÊN, nhận IP HIỆN TẠI')}
+${slide('dk-08', 16, 'The embedded DNS 127.0.0.11: ask for a NAME, get the CURRENT IP')}
 <pre><code class="language-bash">docker network create shop &gt;/dev/null
 docker run -d --name api  --network shop nginx:alpine &gt;/dev/null
 docker run -d --name cache --network shop redis:7-alpine &gt;/dev/null
@@ -1253,7 +1253,7 @@ UNCONN 0      0         127.0.0.11:55869      0.0.0.0:*</div>
 <div class="callout"><strong>Redis published nothing and api still reaches it — check that properly.</strong> <code>docker ps --filter name=cache --format '{{.Ports}}'</code> prints <code>6379/tcp</code>: no <code>-&gt;</code> means NO port on the host. The published form looks like <code>0.0.0.0:6379-&gt;6379/tcp</code>. On the course Mac, <code>nc -z localhost 6379</code> still "succeeded" — but that was a DIFFERENT Redis publishing 6379 for an old project. Always check with <code>docker ps</code>; never conclude from a port that happens to be open.</div>
 
 <h3>Names a container answers to</h3>
-${slide('dk-08', 17, 'Một container, nhiều tên: tên, alias, tên dịch vụ — và xoay vòng')}
+${slide('dk-08', 17, 'One container, many names: name, alias, service name, and round robin')}
 <pre><code class="language-bash">docker run -d --name pg --network shop \\
   --network-alias db --network-alias primary.db \\
   -e POSTGRES_PASSWORD=x postgres:16-alpine &gt;/dev/null
@@ -1287,7 +1287,7 @@ docker compose exec api sh -c 'getent hosts cache; getent hosts dk08-cmp-cache-1
 <p>Two names, one IP. In the app's <code>DATABASE_URL</code>/<code>REDIS_URL</code>, use the short name (<code>cache</code>, <code>db</code>): it does not change when you rename the project directory; the container name does.</p>
 
 <h3>The two-tier shape you actually want</h3>
-${slide('dk-08', 18, 'Mạng hai tầng: proxy bị chiếm cũng không gọi nổi tên CSDL')}
+${slide('dk-08', 18, 'A two-tier network: even a hijacked proxy cannot look up the database\'s name')}
 <pre><code class="language-bash">docker network create public &gt;/dev/null
 docker network create --internal private &gt;/dev/null
 
@@ -1304,7 +1304,7 @@ db: not resolvable</div>
 <div class="callout ok"><strong>The proxy cannot even name the database.</strong> Not "is blocked from" — cannot resolve, cannot route, has no interface on that network. If the proxy is ever compromised, the database is not one <code>nc</code> away. This costs one extra <code>docker network create</code> and it is the single best structural decision in a small deployment; Chapter 10 builds the same shape in compose, where it is four lines.</div>
 
 <h3>When the name resolves but the connection fails</h3>
-${slide('dk-08', 19, 'Tên phân giải được mà vẫn refused: 4 nguyên nhân')}
+${slide('dk-08', 19, 'The name resolves but the connection is refused: 4 causes')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">The service binds to 127.0.0.1 inside its container</span><span class="lz-t">the most common cause by far</span><span class="lz-d">Loopback inside a namespace is reachable only from that namespace. The service must listen on <code>0.0.0.0</code> — for Postgres <code>listen_addresses='*'</code>, for a Node server <code>app.listen(3000, '0.0.0.0')</code>, for Next.js <code>-H 0.0.0.0</code>.</span></div>
   <div class="lz-step"><span class="lz-k">Different networks</span><span class="lz-t">docker inspect -f '{{ json .NetworkSettings.Networks }}'</span><span class="lz-d">Two containers can both exist, both be healthy, and simply share no network. The name will not resolve at all — that is the tell.</span></div>
@@ -1347,7 +1347,7 @@ tcp        0      0 127.0.0.1:8000          0.0.0.0:*               LISTEN</div>
 </table>
 
 <h3>--link is dead, and its replacement is better</h3>
-${slide('dk-08', 20, '--link đã chết: Docker 29 cảnh báo, và từ chối trên mạng tự tạo')}
+${slide('dk-08', 20, '--link is dead: Docker 29 warns, and refuses it on networks you create')}
 <pre><code class="language-bash"><span class="tok-comment"># Docker 29: cache is on the user-defined network "shop" ⇒ refused outright</span>
 docker run -d --name old --link cache:redis alpine:3.20 sleep 60</code></pre>
 <div class="out">WARNING: Links on the default bridge network are deprecated and will be removed in a future release. Use a custom network instead.
@@ -1684,7 +1684,7 @@ open</div>
 <p class="lead">"Connection refused to localhost" is the single most reported Docker problem, and it always has the same cause: <code>localhost</code> inside a container is that container's own loopback interface. It is not your machine, not the host, and not any other container. Once that clicks, the three ways of reaching outward — to the host, to another container's stack, or by dropping the namespace entirely — are straightforward.</p>
 
 <h3>Four different things called localhost</h3>
-${slide('dk-08', 21, 'Bốn chữ localhost, bốn nơi khác nhau')}
+${slide('dk-08', 21, 'Four times the word localhost, four different places')}
 <div class="kv-grid">
   <div class="kv"><span class="k">In your terminal</span><span class="v">The host's loopback. Reaches anything the host itself is listening on, plus every port Docker has published.</span></div>
   <div class="kv"><span class="k">Inside container A</span><span class="v">Container A's loopback, and nothing else. A service in container B is not on it. Neither is anything on the host.</span></div>
@@ -1699,7 +1699,7 @@ psql: error: connection to server at "localhost" (127.0.0.1), port 5432 failed:
 Connection refused</div>
 
 <h3>Reaching the host from a container</h3>
-${slide('dk-08', 22, 'host.docker.internal: Mac có sẵn — Linux phải tự thêm')}
+${slide('dk-08', 22, 'host.docker.internal: built in on a Mac; on Linux you add it yourself')}
 <pre><code class="language-bash"><span class="tok-comment"># Portable across Linux, macOS and Windows since Docker 20.10</span>
 docker run --rm --add-host=host.docker.internal:host-gateway alpine:3.20 \\
   sh -c 'getent hosts host.docker.internal'</code></pre>
@@ -1767,7 +1767,7 @@ xin chao tu may Linux</div>
 <p>The lesson for a group project: if you develop on a Mac using <code>host.docker.internal</code> to reach a natively installed service, then move to a Linux VPS, remember two things — add <code>extra_hosts</code>, and make that service listen on <code>0.0.0.0</code> (or <code>172.17.0.1</code>) behind a firewall. More robust still: put that service into the compose file. On Windows, Docker Desktop also provides <code>host.docker.internal</code> according to Docker's documentation; the course has not measured Windows, so run these three commands on your teammate's machine to know for sure.</p>
 
 <h3>--network host: no namespace at all</h3>
-${slide('dk-08', 23, '--network host: bỏ hẳn namespace — được gì, mất gì')}
+${slide('dk-08', 23, '--network host: drop the namespace, what you gain and what you lose')}
 <pre><code class="language-bash"><span class="tok-comment"># real output on the Linux machine; BusyBox ip has no -brief</span>
 docker run --rm --network host alpine sh -c 'ip -o -4 addr | awk "{print \\$2, \\$4}" | head -5'
 <span class="tok-comment"># a host service listening on 127.0.0.1:18089 (python3 -m http.server)</span>
@@ -1808,7 +1808,7 @@ xin chao tu may Linux
 </table>
 
 <h3>Sharing another container's network</h3>
-${slide('dk-08', 24, '--network container:app — mượn đôi mắt của chính app')}
+${slide('dk-08', 24, '--network container:app: borrow the app\'s own eyes')}
 <pre><code class="language-bash"><span class="tok-comment"># The debug container joins the app's namespace: same interfaces, same localhost</span>
 docker run -d --name app -p 3000:3000 api:1.4.2 &gt;/dev/null
 docker run --rm --network container:app nicolaka/netshoot \\
@@ -2143,7 +2143,7 @@ inet6 fe80::642f:daff:fee4:22b3/64</div>
 <p class="lead">Network problems feel unbounded, but container network problems are not: there are four questions, asked in order, and each one eliminates a whole class of cause. This lesson is the method, the tools, and a cookbook of symptoms you will actually meet.</p>
 
 <h3>The four questions, in order</h3>
-${slide('dk-08', 25, 'Bốn câu hỏi, hỏi đúng thứ tự')}
+${slide('dk-08', 25, 'Four questions, asked in the right order')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1 · Is the process listening at all?</span><span class="lz-t">ss -lntp inside the container's namespace</span><span class="lz-d">If there is no LISTEN line, no amount of network debugging will help — the problem is the application, not the network. Check the logs and the command it was given.</span></div>
   <div class="lz-step"><span class="lz-k">2 · Is it listening on the right address?</span><span class="lz-t">0.0.0.0 versus 127.0.0.1</span><span class="lz-d">A LISTEN on <code>127.0.0.1</code> is reachable only from inside that container. This is the most common single cause, and question 1 already gave you the answer.</span></div>
@@ -2153,7 +2153,7 @@ ${slide('dk-08', 25, 'Bốn câu hỏi, hỏi đúng thứ tự')}
 <div class="callout ok"><strong>Refused and timeout mean different things, and the distinction saves hours.</strong> <em>Connection refused</em> is an answer: the packet arrived and something actively said no — you have the right host, the wrong port or a dead service. <em>Timeout</em> is silence: a firewall dropped it, or you are talking to an address that does not route. Never treat them as the same symptom.</div>
 
 <h3>The toolkit</h3>
-${slide('dk-08', 26, 'Soi socket của một ảnh không có công cụ — không cần sudo')}
+${slide('dk-08', 26, 'Inspecting the sockets of an image with no tools, without sudo')}
 <pre><code class="language-bash"><span class="tok-comment"># Inside the app's own namespace — no tools needed in the app image</span>
 docker run --rm -it --network container:api nicolaka/netshoot
 
@@ -2187,7 +2187,7 @@ LISTEN 0      4096      127.0.0.11:45039      0.0.0.0:*    users:(("dockerd",pid
 <p>Unlike <code>--network container:bug</code> (Lesson 8.4), this approach also fills the <code>Process</code> column: the first line is the culprit (<code>python</code> listening on <code>127.0.0.1:3000</code>), the second confirms the embedded DNS really is a <code>dockerd</code> socket. Questions 1 and 2 answered in one command.</p>
 
 <h3>Reading the four commands that matter</h3>
-${slide('dk-08', 28, 'dig → nc → curl -v → tcpdump: mỗi công cụ trả lời một tầng')}
+${slide('dk-08', 28, 'dig → nc → curl -v → tcpdump: each tool answers for one layer')}
 <pre><code class="language-bash"><span class="tok-comment"># DNS: is the name known, and to which address?</span>
 docker run --rm --network shop nicolaka/netshoot dig +short db
 docker run --rm --network shop nicolaka/netshoot dig db @127.0.0.11 +noall +answer</code></pre>
@@ -2216,7 +2216,7 @@ docker run --rm --net container:api --cap-add NET_ADMIN nicolaka/netshoot \\
 <p>A complete three-way handshake — SYN, SYN-ACK, ACK — proves the network is doing its job and moves the investigation into the application: authentication, TLS, a protocol mismatch, or a slow query. Seeing only outbound SYNs with no reply means the packets are being dropped, and you are looking at a firewall or a routing problem, not at your code.</p>
 
 <h3>Refused and timeout on the wire: run it and time it</h3>
-${slide('dk-08', 27, 'Refused và timeout nhìn trên dây')}
+${slide('dk-08', 27, 'Refused and timeout as seen on the wire')}
 <p>The "refused is not timeout" table at the top of the lesson sticks much better once you can time it and see the packets. Two tests, from the same kind of container on the <code>shop</code> network (subnet <code>172.26.0.0/16</code>):</p>
 <pre><code class="language-bash">docker run --rm --network shop alpine:3.20 sh -c 'time nc -z -w3 db 9999; echo exit=\$?'
 docker run --rm --network shop alpine:3.20 sh -c 'time nc -z -w3 172.26.0.250 3000; echo exit=\$?'</code></pre>
@@ -2276,7 +2276,7 @@ nc: getaddrinfo for host "khongcoai" port 3000: Name does not resolve</div>
 </div>
 
 <h3>A ten-second triage script</h3>
-${slide('dk-08', 29, 'Kịch bản phân loại 10 giây')}
+${slide('dk-08', 29, 'The 10-second triage script')}
 <pre><code class="language-bash"><span class="tok-comment"># Where is each container, and what is published where?</span>
 docker ps --format 'table {{.Names}}\\t{{.Ports}}'
 docker inspect -f '{{ .Name }} → {{ range $n, $v := .NetworkSettings.Networks }}{{ $n }} {{ $v.IPAddress }} {{ end }}' \\
@@ -2635,7 +2635,7 @@ dk08-db        5432/tcp
 <li>I know how <code>host.docker.internal</code> differs between Docker Desktop and Linux, and why a host service must listen on <code>0.0.0.0</code> on Linux.</li>
 <li>I can run the four diagnostic questions, and tell refused from timeout by timing and by tcpdump.</li>
 </ul>
-${slide('dk-08', 31, 'Bảng tra nhanh Chương 8')}
+${slide('dk-08', 31, 'Quick reference: Chapter 8')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 8 · Kiểm tra</span>

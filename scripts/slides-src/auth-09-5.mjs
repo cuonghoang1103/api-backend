@@ -3,7 +3,8 @@ import { lamDeck, js, sh, two, box, cards } from './_auth-chung.mjs';
 import { CODE, OUT } from '../../content/courses/authentication/s09/_ma.mjs';
 const clip = (s, n = 60) => s.split('\n').map((l) => (l.length > n ? l.slice(0, n) + '…' : l)).join('\n');
 const GA = CODE.gate.split('\n');
-const AUTHZ = clip(GA.slice(GA.findIndex((l) => l.includes('export function authorize')), GA.findIndex((l) => l.includes('next();')) + 2).join('\n'), 64);
+// Tìm từ dòng `export function` trở đi: chú thích phía trên cũng nhắc tới next(). Bỏ chú thích, bẻ dòng dài để thấy đủ 401 · 404 · 403.
+const AUTHZ = GA.slice(GA.findIndex((l) => l.includes('export function authorize'))).join('\n').replace(/^\s*\/\/.*\n/gm, '').replace(/ *\/\/.*$/gm, '').replace(/\) return res/g, ')\n      return res').trim();
 const WIRE = `app.post('/bookings/:id/cancel',
   authorize('booking:cancel', (req) => find(req.params.id)),
   (req, res) => { cancel(req.resource); res.json({ ok: true }); });`;

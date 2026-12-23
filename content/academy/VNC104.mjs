@@ -20,9 +20,9 @@ const taiLieu = doc('vnc104-0-0-tai-lieu', '📚 Course materials & references||
 <h3>📗 Foundational books</h3>
 <ul>
 <li>Trần Ngọc Thêm — <em>Cơ sở văn hoá Việt Nam</em> (the standard course text).</li>
-<li>Trần Ngọc Thêm — <em>Tìm về bản sắc văn hoá Việt Nam</em>.</li>
-<li>Phan Ngọc — <em>Bản sắc văn hoá Việt Nam</em>.</li>
-<li>Đào Duy Anh — <em>Việt Nam văn hoá sử cương</em>.</li>
+<li>Trần Ngọc Thêm — <em>In Search of the Identity of Vietnamese Culture (Tìm về bản sắc văn hoá Việt Nam)</em>.</li>
+<li>Phan Ngọc — <em>The Identity of Vietnamese Culture (Bản sắc văn hoá Việt Nam)</em>.</li>
+<li>Đào Duy Anh — <em>An Outline History of Vietnamese Culture (Việt Nam văn hoá sử cương)</em>.</li>
 </ul>
 <h3>🌐 Official / free references</h3>
 <ul>
@@ -380,9 +380,9 @@ const c7 = doc('vnc104-7-1-nghe-thuat', '7.1 — Traditional arts: architecture,
                  water puppetry (roi nuoc)
 </code></pre>
 <h3>Architecture &amp; folk painting</h3>
-<p>The <strong>đình</strong> and pagoda favour wood, tiled curved roofs and a low, horizontal harmony with the landscape. <strong>Đông Hồ and Hàng Trống prints</strong> use flat colour, bold outline and lucky symbols (pigs, roosters, children) — a folk graphic language.</p>
+<p>The <strong>communal house (đình)</strong> and pagoda favour wood, tiled curved roofs and a low, horizontal harmony with the landscape. <strong>Đông Hồ and Hàng Trống prints</strong> use flat colour, bold outline and lucky symbols (pigs, roosters, children) — a folk graphic language.</p>
 <h3>Music &amp; stage</h3>
-<p><strong>Quan họ, ca trù, nhã nhạc</strong> and folk theatre — <strong>chèo, tuồng, cải lương, water puppetry</strong> — carry story and moral through highly stylised gesture, mask, colour and song.</p>
+<p><strong>Quan họ and ca trù singing, court music (nhã nhạc)</strong> and folk theatre — <strong>chèo, tuồng and cải lương theatre, water puppetry</strong> — carry story and moral through highly stylised gesture, mask, colour and song.</p>
 <div class="callout"><span class="badge">Design lens</span> Đông Hồ's flat colour and confident line, and tuồng's symbolic face-paint, are a rich, ready reference for illustration, branding and motion design.</div>`,
     `<span class="eyebrow">VNC104 · Chương 7 · Bài 7.1</span>
 <h2>Nghệ thuật truyền thống</h2>
@@ -474,15 +474,15 @@ export default {
     requirements: 'Không cần kiến thức chuyên sâu trước. Quan tâm tới lịch sử - văn hoá Việt Nam và mong muốn vận dụng vào thiết kế, mỹ thuật số.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách nền tảng, bảo tàng, tài liệu số, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Văn hoá là gì; vì sao thiết kế cần văn hoá; lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Khái niệm & định vị|||Chapter 1 — Concept & location', description: 'Văn hoá vs văn minh; ba toạ độ; nền nông nghiệp lúa nước.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Văn hoá nhận thức|||Chapter 2 — Cognition', description: 'Âm dương, ngũ hành, lịch âm dương & can chi.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Đời sống tập thể|||Chapter 3 — Collective life', description: 'Làng xã, tự trị, quan hệ làng - nước.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Đời sống cá nhân|||Chapter 4 — Personal life', description: 'Tín ngưỡng, phong tục, lễ tết, trọng tình.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Môi trường tự nhiên|||Chapter 5 — Natural environment', description: 'Ăn, mặc, ở, đi lại thích nghi khí hậu.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Môi trường xã hội|||Chapter 6 — Social environment', description: 'Tiếp biến Trung Hoa, Ấn Độ, phương Tây.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Nghệ thuật truyền thống|||Chapter 7 — Traditional arts', description: 'Kiến trúc, hội hoạ, âm nhạc, sân khấu.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Bản sắc & thiết kế số|||Chapter 8 — Identity & design', description: 'Chất Việt; phương pháp đưa di sản vào thiết kế số.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách nền tảng, bảo tàng, tài liệu số, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Văn hoá là gì; vì sao thiết kế cần văn hoá; lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — Concept & location|||Chương 1 — Khái niệm & định vị', description: 'Văn hoá vs văn minh; ba toạ độ; nền nông nghiệp lúa nước.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Cognition|||Chương 2 — Văn hoá nhận thức', description: 'Âm dương, ngũ hành, lịch âm dương & can chi.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Collective life|||Chương 3 — Đời sống tập thể', description: 'Làng xã, tự trị, quan hệ làng - nước.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Personal life|||Chương 4 — Đời sống cá nhân', description: 'Tín ngưỡng, phong tục, lễ tết, trọng tình.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Natural environment|||Chương 5 — Môi trường tự nhiên', description: 'Ăn, mặc, ở, đi lại thích nghi khí hậu.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Social environment|||Chương 6 — Môi trường xã hội', description: 'Tiếp biến Trung Hoa, Ấn Độ, phương Tây.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Traditional arts|||Chương 7 — Nghệ thuật truyền thống', description: 'Kiến trúc, hội hoạ, âm nhạc, sân khấu.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Identity & design|||Chương 8 — Bản sắc & thiết kế số', description: 'Chất Việt; phương pháp đưa di sản vào thiết kế số.', lessons: [c8, c8q] },
   ],
 };

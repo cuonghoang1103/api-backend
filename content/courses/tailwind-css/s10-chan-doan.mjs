@@ -226,9 +226,9 @@ color: rgb(138, 141, 145)     &lt;- MAU DAY, khong phai 70% alpha
 </div>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind — Detecting classes in source files</span><span class="lc-sub">tailwindcss.com/docs/detecting-classes-in-source-files — bốn nguyên nhân Q1=NO liệt kê nguyên trong trang này, đặc biệt phần &quot;Dynamic class names&quot;.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — getComputedStyle</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/API/Window/getComputedStyle — phép đo cuối, không thể sai vì nó đọc chính bảng kiểu trình duyệt đã áp.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 6 — CSS variables and the alpha trap</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — vì sao <code>text-text-muted/70</code> KHÔNG phát sinh, và bản vá hai file cho nó.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind — Detecting classes in source files</span><span class="lc-sub">tailwindcss.com/docs/detecting-classes-in-source-files — all four causes of Q1=NO are listed on this page, especially in the &quot;Dynamic class names&quot; part.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — getComputedStyle</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/API/Window/getComputedStyle — the final measurement; it cannot be wrong because it reads the style sheet the browser actually applied.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 6 — CSS variables and the alpha trap</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — why <code>text-text-muted/70</code> is NOT generated, and the two-file patch for it.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 10 · Bài 10.2</span>
@@ -377,7 +377,7 @@ Thu tu PHAT SINH: mt-1 mt-10 mt-12 mt-16 mt-2 mt-20 mt-24 mt-3 mt-32 mt-4 mt-8
                                                                           kẻ THẮNG
 </div>
 
-<p>This is what Chapter 3.1 measured: Tailwind sorts by <strong>character string</strong> and not by <strong>số</strong>. <code>&quot;8&quot;</code> comes LAST when the strings are <code>&quot;1&quot;, &quot;10&quot;, &quot;12&quot;, &quot;16&quot;, &quot;2&quot;, ...</code> sorted alphabetically. Whichever comes LATER in the CSS wins. You do not need to know the sorting algorithm to use DevTools — but knowing it explains why <code>mt-8</code> wins rather than <code>mt-32</code> hay <code>mt-1</code>.</p>
+<p>This is what Chapter 3.1 measured: Tailwind sorts by <strong>character string</strong> and not by <strong>number</strong>. <code>&quot;8&quot;</code> comes LAST when the strings are <code>&quot;1&quot;, &quot;10&quot;, &quot;12&quot;, &quot;16&quot;, &quot;2&quot;, ...</code> sorted alphabetically. Whichever comes LATER in the CSS wins. You do not need to know the sorting algorithm to use DevTools — but knowing it explains why <code>mt-8</code> wins rather than <code>mt-32</code> or <code>mt-1</code>.</p>
 
 <h3>Three kinds of &quot;winner&quot; you may see</h3>
 <div class="lz-map">
@@ -387,11 +387,11 @@ Thu tu PHAT SINH: mt-1 mt-10 mt-12 mt-16 mt-2 mt-20 mt-24 mt-3 mt-32 mt-4 mt-8
 </div>
 <div class="lz-stage lz-badge">
 <span class="lz-node"><span class="lz-ntitle">an ordinary CSS rule</span><span class="lz-nsub">a selector that does not look like Tailwind</span></span>
-<span class="lz-nbody">For example <code>.rich-content h2 { margin-top: 0 }</code> đè <code>.mt-4</code>. Cause: Chapter 7's 620 hand-written rules. Fix: check specificity at Q3, rather than reaching reflexively for an exclamation mark.</span>
+<span class="lz-nbody">For example <code>.rich-content h2 { margin-top: 0 }</code> override <code>.mt-4</code>. Cause: Chapter 7's 620 hand-written rules. Fix: check specificity at Q3, rather than reaching reflexively for an exclamation mark.</span>
 </div>
 <div class="lz-stage lz-badge">
 <span class="lz-node"><span class="lz-ntitle">inherited from a PARENT</span><span class="lz-nsub">no selector is struck through at all</span></span>
-<span class="lz-nbody">If the Styles panel strikes nothing through and the computed value still differs, the property is INHERITED from a parent. For example <code>color</code> và <code>font-family</code> always inherits. Fix: set it explicitly on the element itself.</span>
+<span class="lz-nbody">If the Styles panel strikes nothing through and the computed value still differs, the property is INHERITED from a parent. For example <code>color</code> and <code>font-family</code> always inherits. Fix: set it explicitly on the element itself.</span>
 </div>
 </div>
 
@@ -399,7 +399,7 @@ Thu tu PHAT SINH: mt-1 mt-10 mt-12 mt-16 mt-2 mt-20 mt-24 mt-3 mt-32 mt-4 mt-8
 <p>Because with 6,562 className strings carrying arbitrary values in this repo (the §C measurement), pulling up a browser for each would take a whole evening. Q2 exists so YOU can locate the break in your head <em>before</em> opening DevTools, so that when you do open it, it is to confirm rather than to search. The three kinds in the <code>lz-map</code> above are three hypotheses worth trying.</p>
 
 <div class="pitfall">
-<p><strong>Trap — reading the Computed panel instead of the Styles panel.</strong> The Computed panel gives you <em>số</em> that applied; it does NOT tell you who applied it. You will see <code>margin-top: 2rem</code> and have no idea whether it came from <code>mt-8</code>, from an ordinary CSS rule, or from the default value itself. The Styles panel has strikethroughs; the Computed panel does not.</p>
+<p><strong>Trap — reading the Computed panel instead of the Styles panel.</strong> The Computed panel gives you the <em>number</em> that applied; it does NOT tell you who applied it. You will see <code>margin-top: 2rem</code> and have no idea whether it came from <code>mt-8</code>, from an ordinary CSS rule, or from the default value itself. The Styles panel has strikethroughs; the Computed panel does not.</p>
 </div>
 
 <div class="callout">
@@ -407,9 +407,9 @@ Thu tu PHAT SINH: mt-1 mt-10 mt-12 mt-16 mt-2 mt-20 mt-24 mt-3 mt-32 mt-4 mt-8
 </div>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Chrome DevTools — CSS Overview and Styles pane</span><span class="lc-sub">developer.chrome.com/docs/devtools/css/reference — dòng gạch, phím tắt Cmd/Ctrl+Shift+C để chọn phần tử, các nhóm rule.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Firefox DevTools — Examine CSS</span><span class="lc-sub">firefox-source-docs.mozilla.org/devtools-user/page_inspector/how_to/examine_and_edit_css — hoạt động giống Chrome, kèm bảng &quot;Inactive CSS&quot; xịn hơn giải thích vì sao quy tắc KHÔNG áp.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 3 — where the model leaks</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — cơ chế sắp xếp phía sau vì sao <code>mt-8</code> thắng, và <code>cn()</code> khôi phục trực giác.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Chrome DevTools — CSS Overview and Styles pane</span><span class="lc-sub">developer.chrome.com/docs/devtools/css/reference — struck-through lines, the Cmd/Ctrl+Shift+C shortcut to pick an element, and the rule groups.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Firefox DevTools — Examine CSS</span><span class="lc-sub">firefox-source-docs.mozilla.org/devtools-user/page_inspector/how_to/examine_and_edit_css — works like Chrome, with a better &quot;Inactive CSS&quot; panel that explains why a rule does NOT apply.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 3 — where the model leaks</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — the sorting mechanism behind why <code>mt-8</code> wins, and how <code>cn()</code> restores your intuition.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 10 · Bài 10.3</span>
@@ -520,7 +520,7 @@ Thu tu PHAT SINH: mt-1 mt-10 mt-12 mt-16 mt-2 mt-20 mt-24 mt-3 mt-32 mt-4 mt-8
 <h3>Four ways to break the tie — ordered by cost</h3>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">REORDER the source (Q4)</span><span class="lz-d">Cost: nearly ZERO. Only applies when both sides have the SAME specificity. Example: two utilities in one string — let <code>cn()</code> resolve it. Another example: a single-class ordinary CSS rule losing to a utility because it was written BEFORE the Tailwind directives — move it below them.</span></div>
-<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">wrap <code>@layer</code> (Q4)</span><span class="lz-d">Cost: one line. Put the rule inside <code>@layer components</code> and Tailwind RELOCATES it between base and utilities (lesson 7.1). Use it only when you want utilities to <em>đè</em> it — a component default that still allows an override, say.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">wrap <code>@layer</code> (Q4)</span><span class="lz-d">Cost: one line. Put the rule inside <code>@layer components</code> and Tailwind RELOCATES it between base and utilities (lesson 7.1). Use it only when you want utilities to <em>override</em> it — a component default that still allows an override, say.</span></div>
 <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">RAISE the specificity (Q3)</span><span class="lz-d">Cost: a longer selector. Applies when Q3 says the rival has HIGHER specificity. Example: <code>.card &gt; .card__body</code> overrides a single <code>.p-4</code> utility because 0,2,0 &gt; 0,1,0. Fix: restructure the HTML so no double class is needed, or accept that the utility simply is not specific enough.</span></div>
 <div class="lz-step"><span class="lz-k">4</span><span class="lz-t"><code>!important</code></span><span class="lz-d">Cost: every FUTURE utility on that same property now also has to be <code>!important</code>. Applies IF AND ONLY IF you do not control the rival selector (a third party, a UI library). In this repo the legitimate scope is so small that none of the 620 <code>.rich-content</code> rules needs it.</span></div>
 </div>
@@ -532,7 +532,7 @@ Thu tu PHAT SINH: mt-1 mt-10 mt-12 mt-16 mt-2 mt-20 mt-24 mt-3 mt-32 mt-4 mt-8
 <span class="lz-nbody">Q1 YES. Q2's winner is <code>.mt-8</code>. Q3 puts both at 0,1,0 — a TIE. Q4: <code>.mt-8</code> is generated LATER in the CSS. Fix: <strong>number 1</strong> — run the string through <code>cn()</code>. Cost: none.</span>
 </div>
 <div class="lz-stage lz-badge">
-<span class="lz-node"><span class="lz-ntitle">Situation B</span><span class="lz-nsub"><code>.rich-content h2</code> đè <code>.mt-4</code></span></span>
+<span class="lz-node"><span class="lz-ntitle">Situation B</span><span class="lz-nsub"><code>.rich-content h2</code> override <code>.mt-4</code></span></span>
 <span class="lz-nbody">Q1 YES. Q2's winner is <code>.rich-content h2</code>. Q3 puts the rival at 0,1,1 against the utility's 0,1,0. Fix: <strong>number 3</strong> — accept that inside <code>.rich-content</code> the h2 elements have their OWN margins, and rewrite the h2 rule inside it if that needs changing. Not a place to hammer with a utility.</span>
 </div>
 <div class="lz-stage lz-badge">
@@ -541,7 +541,7 @@ Thu tu PHAT SINH: mt-1 mt-10 mt-12 mt-16 mt-2 mt-20 mt-24 mt-3 mt-32 mt-4 mt-8
 </div>
 </div>
 
-<h3>Đo trên 620 quy tắc <code>.rich-content</code></h3>
+<h3>Measured on 620 rules of <code>.rich-content</code></h3>
 <pre><code class="language-python"># chuyen tung quy tac thanh (do dac hieu, selector, dai)
 for m in re.finditer(r'\\.rich-content[^{}]*\\{', globals_css):
     sel = m.group(0).rstrip('{').strip()
@@ -583,10 +583,10 @@ for m in re.finditer(r'\\.rich-content[^{}]*\\{', globals_css):
 </div>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — CSS Specificity</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/Specificity — cách đếm <em>id, class, element</em>, và bảng tie-breaker khi so hai selector.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind — <code>!</code> prefix</span><span class="lc-sub">tailwindcss.com/docs/configuration#important-modifier — cú pháp <code>!mt-4</code> thay cho <code>mt-4 !important</code>, và khuyến cáo dùng &quot;tối thiểu&quot; vì lý do bài này giải thích.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — cascade layers</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/@layer — khác biệt giữa <code>@layer</code> of a CSS và <code>@layer</code> of a Tailwind (bài 7.1 đã đo: Tailwind XOÁ nó).</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 7 — <code>@layer</code> and the real mechanism</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — sáu bài về cách 88% CSS thường of a kho này không đi qua layer, và ai thắng khi có tranh chấp.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — CSS Specificity</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/Specificity — how to count <em>id, class, element</em>, and the tie-breaker table for comparing two selectors.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind — <code>!</code> prefix</span><span class="lc-sub">tailwindcss.com/docs/configuration#important-modifier — the syntax <code>!mt-4</code> instead of <code>mt-4 !important</code>, and the advice to use it &quot;as little as possible&quot;, for the reason this lesson explains.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — cascade layers</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/@layer — the difference between <code>@layer</code> of CSS and <code>@layer</code> of Tailwind (lesson 7.1 measured it: Tailwind REMOVES it).</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 7 — <code>@layer</code> and the real mechanism</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — six lessons on how 88% of this repository's plain CSS does not go through a layer, and who wins when they conflict.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 10 · Bài 10.4</span>
@@ -686,7 +686,7 @@ for m in re.finditer(r'\\.rich-content[^{}]*\\{', globals_css):
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Lesson 10.5</span>
 <h2>Dynamic classes and the AI trap</h2>
-<p class="lead">Chapter 4 measured that 76,3% of dynamic className strings in this repository bypass <code>twMerge</code>. That number is not accidental — it is the intersection of three habits that AI code generators inherited from public code samples. This lesson walks each habit, shows what breaks, and shows the two-line fix.</p>
+<p class="lead">Chapter 4 measured that 76.3% of dynamic className strings in this repository bypass <code>twMerge</code>. That number is not accidental — it is the intersection of three habits that AI code generators inherited from public code samples. This lesson walks each habit, shows what breaks, and shows the two-line fix.</p>
 
 <h3>Habit 1 — template concat, whole class names split across lines</h3>
 <pre><code class="language-tsx">// pattern AI thuong ra
@@ -699,7 +699,7 @@ const cls = &#96;text-\${size} \${isPrimary ? &#39;text-blue-500&#39; : &#39;tex
 
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">a</span><span class="lz-t">Q1 fail — the class name is split</span><span class="lz-d"><code>text-\${size}</code> — Tailwind only sees the string <code>text-</code>and never <code>text-xs</code> or <code>text-sm</code>. Lesson 0.1 measured it, and this is the number-one cause of Q1=NO.</span></div>
-<div class="lz-step"><span class="lz-k">b</span><span class="lz-t">Q4 fail — it never goes through <code>twMerge</code></span><span class="lz-d">If <code>extra</code> contains <code>text-red-500</code> và <code>cls</code> already has <code>text-blue-500</code>, both are generated and whichever comes LATER in the CSS wins — not whichever was written later in the string (lesson 3.2).</span></div>
+<div class="lz-step"><span class="lz-k">b</span><span class="lz-t">Q4 fail — it never goes through <code>twMerge</code></span><span class="lz-d">If <code>extra</code> contains <code>text-red-500</code> and <code>cls</code> already has <code>text-blue-500</code>, both are generated and whichever comes LATER in the CSS wins — not whichever was written later in the string (lesson 3.2).</span></div>
 <div class="lz-step"><span class="lz-k">c</span><span class="lz-t">accessibility gap</span><span class="lz-d">There is no way to know whether the string contains <code>focus-visible:ring</code> when <code>outline-none</code> is present (lesson 9.4). A static grep misses it because <code>${'${'}extra}</code>.</span></div>
 </div>
 
@@ -775,7 +775,7 @@ const button = cva('...', { ... })
 <div class="lz-layer"><span class="lz-lname">habit 3</span><span class="lz-lnote"><code>cva()</code> has its own API and some examples in the official documentation do NOT wrap it in <code>cn()</code>. Models follow the sample. Fix: a comment at the top of <code>utils.ts</code> stating plainly that &quot;every <code>cva()</code> must be wrapped in <code>cn()</code>&quot;</span></div>
 </div>
 
-<h3>Đo trên kho này</h3>
+<h3>Measured in this repository</h3>
 <div class="out">Chuoi className co template literal (\${...}): 633
 Loi Q1 tiem tang (class-name chè ngang)      : 41   (co \${size}, \${color}...)
 Loi Q4 tiem tang (khong cn/twMerge quanh)    : 592  (76,3% - Chuong 4)
@@ -791,10 +791,10 @@ cva() KHONG bọc cn()                         : 12   file
 </div>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">tailwind-merge</span><span class="lc-sub">github.com/dcastil/tailwind-merge — thư viện làm việc Tailwind KHÔNG làm: hiểu quan hệ giữa các utility (<code>p</code> nuốt <code>px</code>, <code>my</code> nuốt <code>mt/mb</code>).</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">class-variance-authority (cva)</span><span class="lc-sub">cva.style — API full, và ghi chú &quot;CVA does NOT perform any Tailwind-specific merging&quot; ở giữa trang, dễ bỏ qua.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">eslint-plugin-tailwindcss</span><span class="lc-sub">github.com/francoismassart/eslint-plugin-tailwindcss — rule <code>enforces-shorthand</code> và <code>classnames-order</code> chặn được nhiều biến thể of a Habit 1.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 3 — where the model leaks</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — cơ chế thứ tự phát sinh mà 76,3% chuỗi động dính, cùng bảng đo <code>cn()</code> khôi phục.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">tailwind-merge</span><span class="lc-sub">github.com/dcastil/tailwind-merge — the library that does the job Tailwind does NOT: understanding how utilities relate (<code>p</code> overrides <code>px</code>, <code>my</code> overrides <code>mt/mb</code>).</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">class-variance-authority (cva)</span><span class="lc-sub">cva.style — the full API, and the note &quot;CVA does NOT perform any Tailwind-specific merging&quot; in the middle of the page, easy to miss.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">eslint-plugin-tailwindcss</span><span class="lc-sub">github.com/francoismassart/eslint-plugin-tailwindcss — the rule <code>enforces-shorthand</code> and <code>classnames-order</code> catch many variants of Habit 1.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 3 — where the model leaks</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — the emission-order mechanism that catches 76.3% of dynamic strings, with the table of what <code>cn()</code> recovers.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 10 · Bài 10.5</span>
@@ -950,7 +950,7 @@ cva() KHONG bọc cn()                         : 12   file
           {
             question: 'Which question in the four-question tree does NOT belong?|||Câu nào KHÔNG thuộc cây bốn câu hỏi?',
             options: [
-              'Should I add <code>!important</code> to force it?|||Có nên thêm <code>!important</code> để ép không?',
+              'Should I add `!important` to force it?|||Có nên thêm `!important` để ép không?',
               'Was the rule generated at all?|||Quy tắc có được phát sinh không?',
               'Is another rule overriding it?|||Có quy tắc khác đang đè nó không?',
               'Which appears later in the emitted CSS?|||Cái nào xuất hiện sau trong CSS phát sinh?',
@@ -959,7 +959,7 @@ cva() KHONG bọc cn()                         : 12   file
             points: 1,
           },
           {
-            question: '<code>grep -c &quot;bg-bg-elevated&quot; out.css</code> returns 0. What has that told you?|||<code>grep -c &quot;bg-bg-elevated&quot; out.css</code> trả 0. Điều đó nói với bạn cái gì?',
+            question: '`grep -c "bg-bg-elevated" out.css` returns 0. What has that told you?|||`grep -c "bg-bg-elevated" out.css` trả 0. Điều đó nói với bạn cái gì?',
             options: [
               'Q1 answered NO — the rule does not exist. Everything downstream (Q2/Q3/Q4/!important) is moot; the class needs a token declaration before anything else|||Q1 trả KHÔNG — quy tắc không tồn tại. Mọi thứ xuôi dòng (Q2/Q3/Q4/!important) đều vô nghĩa; lớp cần một khai báo token trước khi làm bất cứ điều gì khác',
               'The class needs !important to become visible|||Lớp cần !important để lộ ra',
@@ -970,31 +970,31 @@ cva() KHONG bọc cn()                         : 12   file
             points: 1,
           },
           {
-            question: 'You see <code>mt-1 mt-2 mt-3 mt-4 mt-8 mt-10 mt-12 mt-16 mt-20 mt-24 mt-32</code> and want to know which applies. Where do you look?|||Bạn thấy <code>mt-1 mt-2 mt-3 mt-4 mt-8 mt-10 mt-12 mt-16 mt-20 mt-24 mt-32</code> và muốn biết cái nào áp. Bạn nhìn ở đâu?',
+            question: 'You see `mt-1 mt-2 mt-3 mt-4 mt-8 mt-10 mt-12 mt-16 mt-20 mt-24 mt-32` and want to know which applies. Where do you look?|||Bạn thấy `mt-1 mt-2 mt-3 mt-4 mt-8 mt-10 mt-12 mt-16 mt-20 mt-24 mt-32` và muốn biết cái nào áp. Bạn nhìn ở đâu?',
             options: [
-              'DevTools Styles panel — the winner is at the top without a strikethrough. In this case it is <code>mt-8</code>, because Tailwind sorts utilities as strings and &quot;8&quot; sits last alphabetically among {1,10,12,16,2,20,24,3,32,4,8}|||Bảng Styles của DevTools — kẻ thắng ở trên cùng không gạch. Ở đây là <code>mt-8</code>, vì Tailwind sắp utility theo chuỗi và &quot;8&quot; đứng cuối alphabet trong {1,10,12,16,2,20,24,3,32,4,8}',
-              'The last one written wins, always — so <code>mt-32</code>|||Cái viết cuối luôn thắng — nên <code>mt-32</code>',
-              'The largest value wins — so <code>mt-32</code>|||Giá trị lớn nhất thắng — nên <code>mt-32</code>',
+              'DevTools Styles panel — the winner is at the top without a strikethrough. In this case it is `mt-8`, because Tailwind sorts utilities as strings and "8" sits last alphabetically among {1,10,12,16,2,20,24,3,32,4,8}|||Bảng Styles của DevTools — kẻ thắng ở trên cùng không gạch. Ở đây là `mt-8`, vì Tailwind sắp utility theo chuỗi và "8" đứng cuối alphabet trong {1,10,12,16,2,20,24,3,32,4,8}',
+              'The last one written wins, always — so `mt-32`|||Cái viết cuối luôn thắng — nên `mt-32`',
+              'The largest value wins — so `mt-32`|||Giá trị lớn nhất thắng — nên `mt-32`',
               'DevTools Computed panel shows the winning class name|||Bảng Computed của DevTools cho tên lớp thắng',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'A rule in <code>@layer components</code> at specificity 0,2,1 is still overridden by a <code>.text-red-500</code> utility at 0,1,0. Why?|||Một quy tắc trong <code>@layer components</code> ở độ đặc hiệu 0,2,1 vẫn bị <code>.text-red-500</code> ở 0,1,0 đè. Vì sao?',
+            question: 'A rule in `@layer components` at specificity 0,2,1 is still overridden by a `.text-red-500` utility at 0,1,0. Why?|||Một quy tắc trong `@layer components` ở độ đặc hiệu 0,2,1 vẫn bị `.text-red-500` ở 0,1,0 đè. Vì sao?',
             options: [
-              'It is NOT — <code>@layer</code> only decides ties on specificity. The 0,2,1 rule wins against the 0,1,0 utility regardless of which layer either sits in|||KHÔNG — <code>@layer</code> chỉ quyết định khi độ đặc hiệu HOÀ. Quy tắc 0,2,1 thắng utility 0,1,0 bất kể mỗi cái nằm ở layer nào',
+              'It is NOT — `@layer` only decides ties on specificity. The 0,2,1 rule wins against the 0,1,0 utility regardless of which layer either sits in|||KHÔNG — `@layer` chỉ quyết định khi độ đặc hiệu HOÀ. Quy tắc 0,2,1 thắng utility 0,1,0 bất kể mỗi cái nằm ở layer nào',
               'Because Tailwind strips @layer at build time so it does nothing|||Vì Tailwind xoá @layer lúc dựng nên nó không làm gì',
               'Because utilities always win against custom CSS|||Vì utility luôn thắng CSS tuỳ biến',
-              'Because <code>text-red-500</code> is emitted after the layer block|||Vì <code>text-red-500</code> phát sinh sau khối layer',
+              'Because `text-red-500` is emitted after the layer block|||Vì `text-red-500` phát sinh sau khối layer',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'Of 620 hand-written <code>.rich-content</code> rules, how many can be tied by a single-class utility?|||Trong 620 quy tắc <code>.rich-content</code> viết tay, bao nhiêu cái có thể HOÀ với một utility lớp-đơn?',
+            question: 'Of 620 hand-written `.rich-content` rules, how many can be tied by a single-class utility?|||Trong 620 quy tắc `.rich-content` viết tay, bao nhiêu cái có thể HOÀ với một utility lớp-đơn?',
             options: [
-              '40 out of 620 (6,5%). The other 580 use descendant or double-class selectors that outrank a 0,1,0 utility on specificity from anywhere — utility cannot reach them|||40 trên 620 (6,5%). 580 cái còn lại dùng selector con cháu hoặc hai-lớp vượt utility 0,1,0 về độ đặc hiệu ở bất cứ đâu — utility không tới được',
+              '40 out of 620 (6.5%). The other 580 use descendant or double-class selectors that outrank a 0,1,0 utility on specificity from anywhere — utility cannot reach them|||40 trên 620 (6,5%). 580 cái còn lại dùng selector con cháu hoặc hai-lớp vượt utility 0,1,0 về độ đặc hiệu ở bất cứ đâu — utility không tới được',
               'All 620 — every rule can be tied by adding more utility classes|||Cả 620 — mọi quy tắc đều tie được bằng cách thêm utility',
               'None — utility can never override hand-written CSS|||Không cái nào — utility không bao giờ đè được CSS viết tay',
               '620 — that is what @layer is for|||620 — đó là chức năng của @layer',
@@ -1003,9 +1003,9 @@ cva() KHONG bọc cn()                         : 12   file
             points: 1,
           },
           {
-            question: 'When is <code>!important</code> (or <code>!mt-4</code>) genuinely the right fix?|||Khi nào <code>!important</code> (hoặc <code>!mt-4</code>) thật sự là bản vá đúng?',
+            question: 'When is `!important` (or `!mt-4`) genuinely the right fix?|||Khi nào `!important` (hoặc `!mt-4`) thật sự là bản vá đúng?',
             options: [
-              'Only when you do not control the competitor&#39;s selector — typically inline styles from a third-party UI library. Inside your own codebase, every other case has a cheaper fix|||Chỉ khi bạn không kiểm soát selector của đối thủ — thường là inline style từ thư viện UI bên thứ ba. Bên trong kho mã của bạn, mọi trường hợp khác đều có bản vá rẻ hơn',
+              'Only when you do not control the competitor\'s selector — typically inline styles from a third-party UI library. Inside your own codebase, every other case has a cheaper fix|||Chỉ khi bạn không kiểm soát selector của đối thủ — thường là inline style từ thư viện UI bên thứ ba. Bên trong kho mã của bạn, mọi trường hợp khác đều có bản vá rẻ hơn',
               'Any time an override does not work on the first try|||Bất cứ khi nào override không chạy lần đầu',
               'When two utilities collide — it is the standard way to break ties|||Khi hai utility đụng nhau — đó là cách chuẩn phá hoà',
               'Never — !important should be removed entirely|||Không bao giờ — !important nên bị bỏ hoàn toàn',
@@ -1016,16 +1016,16 @@ cva() KHONG bọc cn()                         : 12   file
           {
             question: 'Which of these AI-generated patterns creates the WORST class-name detection failure?|||Pattern nào máy sinh mã AI tạo ra hỏng phát-hiện-tên-lớp TỆ NHẤT?',
             options: [
-              '<code>&#96;text-\${size}&#96;</code> — Tailwind sees only the prefix <code>text-</code>, and the class name is never scanned. Q1 fails and no utility exists to apply|||<code>&#96;text-\${size}&#96;</code> — Tailwind chỉ thấy tiền tố <code>text-</code>, và tên lớp không bao giờ được quét. Q1 fail và không utility nào tồn tại để áp',
-              '<code>cva()</code> with three variants — this compiles fine|||<code>cva()</code> với ba variant — cái này biên dịch ổn',
-              '<code>&#96;btn btn-primary&#96;</code> — literal names split by space|||<code>&#96;btn btn-primary&#96;</code> — tên literal chia bằng khoảng trắng',
-              '<code>&#96;\${styles[variant]}&#96;</code> where <code>styles</code> is a full-name lookup|||<code>&#96;\${styles[variant]}&#96;</code> với <code>styles</code> là lookup tên đầy đủ',
+              '`` `text-${size}` `` — Tailwind sees only the prefix `text-`, and the class name is never scanned. Q1 fails and no utility exists to apply|||`` `text-${size}` `` — Tailwind chỉ thấy tiền tố `text-`, và tên lớp không bao giờ được quét. Q1 fail và không utility nào tồn tại để áp',
+              '`cva()` with three variants — this compiles fine|||`cva()` với ba variant — cái này biên dịch ổn',
+              '`` `btn btn-primary` `` — literal names split by space|||`` `btn btn-primary` `` — tên literal chia bằng khoảng trắng',
+              '`` `${styles[variant]}` `` where `styles` is a full-name lookup|||`` `${styles[variant]}` `` với `styles` là lookup tên đầy đủ',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'What is the more reliable way to keep AI-generated code using <code>cn()</code>?|||Cách nào ĐÁNG TIN hơn để giữ code AI dùng <code>cn()</code>?',
+            question: 'What is the more reliable way to keep AI-generated code using `cn()`?|||Cách nào ĐÁNG TIN hơn để giữ code AI dùng `cn()`?',
             options: [
               'An ESLint rule that rejects the commit — because instructions in a system prompt are followed on turn 1 and forgotten on turn 3 as the context window fills|||Một ESLint rule TỪ CHỐI commit — vì hướng dẫn trong system prompt được theo ở lượt 1 và quên ở lượt 3 khi context window đầy',
               'A warning comment in the README|||Một comment cảnh báo trong README',

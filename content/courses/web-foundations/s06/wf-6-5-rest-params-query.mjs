@@ -134,15 +134,15 @@ ${ra(OUT['_t6/out/idor'])}
 
 <h3>🗂 Key terms (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">REST</span><span class="v">phong cách thiết kế API: tài nguyên + method.</span></div>
+  <div class="kv"><span class="k">REST</span><span class="v">phong cách thiết kế API: tài nguyên + method — an API design style: resources + methods.</span></div>
   <div class="kv"><span class="k">resource / collection</span><span class="v">tài nguyên / tập hợp — <code>/products/3</code>, <code>/products</code>.</span></div>
-  <div class="kv"><span class="k">path parameter</span><span class="v">tham số đường dẫn — <code>:id</code>, đọc bằng <code>req.params</code>.</span></div>
-  <div class="kv"><span class="k">query string</span><span class="v">chuỗi truy vấn — sau dấu <code>?</code>, đọc bằng <code>req.query</code>.</span></div>
+  <div class="kv"><span class="k">path parameter</span><span class="v">tham số đường dẫn — <code>:id</code>, read with <code>req.params</code>.</span></div>
+  <div class="kv"><span class="k">query string</span><span class="v">chuỗi truy vấn — after <code>?</code>, read with <code>req.query</code>.</span></div>
   <div class="kv"><span class="k">percent-encoding</span><span class="v">mã hoá phần trăm — <code>%20</code>, <code>%26</code>…</span></div>
-  <div class="kv"><span class="k">URLSearchParams</span><span class="v">đối tượng dựng/đọc query string an toàn.</span></div>
-  <div class="kv"><span class="k">pagination / cursor</span><span class="v">phân trang theo trang / theo con trỏ.</span></div>
-  <div class="kv"><span class="k">validation</span><span class="v">kiểm tra dữ liệu vào — đổi kiểu, kiểm, mặc định, giới hạn.</span></div>
-  <div class="kv"><span class="k">IDOR / BOLA</span><span class="v">truy cập đối tượng bằng id mà không kiểm quyền.</span></div>
+  <div class="kv"><span class="k">URLSearchParams</span><span class="v">đối tượng dựng/đọc query string an toàn — the object that builds/reads query strings safely.</span></div>
+  <div class="kv"><span class="k">pagination / cursor</span><span class="v">phân trang theo trang / theo con trỏ — by page number / by a pointer to the last item.</span></div>
+  <div class="kv"><span class="k">validation</span><span class="v">kiểm tra dữ liệu vào — convert, check, default, limit.</span></div>
+  <div class="kv"><span class="k">IDOR / BOLA</span><span class="v">Reaching an object by id with no permission check.</span></div>
   <div class="kv"><span class="k">nested resource</span><span class="v">tài nguyên lồng — <code>/posts/17/comments</code>.</span></div>
 </div>
 

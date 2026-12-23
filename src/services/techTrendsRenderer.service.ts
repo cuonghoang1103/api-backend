@@ -180,7 +180,7 @@ function extractToc(html: string): TocItem[] {
     const level = Math.min(3, Math.max(1, Number(m[1]))) as 1 | 2 | 3;
     const existingId = m[2];
     // Strip any inner tags — `<h2><strong>X</strong></h2>` is common.
-    const rawText = m[3].replace(/<[^>]+>/g, '').trim();
+    const rawText = m[3].replace(/<[^<>]+>/g, '').trim();
     if (!rawText) continue;
     // Trust the id injected by injectHeadingIds() — that's
     // the single source of truth for ids. If somehow the
@@ -226,7 +226,7 @@ export function renderArticle(mdx: string): { html: string; toc: TocItem[] } {
 function injectHeadingIds(html: string): string {
   return html.replace(/<h([1-3])(\b[^>]*)>([\s\S]*?)<\/h\1>/gi, (full, level, attrs, inner) => {
     if (/\bid\s*=/.test(attrs)) return full;
-    const text = inner.replace(/<[^>]+>/g, '').trim();
+    const text = inner.replace(/<[^<>]+>/g, '').trim();
     if (!text) return full;
     const id = makeUniqueId(text);
     return `<h${level} id="${id}"${attrs}>${inner}</h${level}>`;

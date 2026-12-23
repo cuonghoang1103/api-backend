@@ -1,3 +1,4 @@
+import { chuNgan, laEmail } from '../utils/chuTuyenTinh.js';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { v4 as uuidv4 } from 'uuid';
@@ -703,8 +704,8 @@ export class AuthService {
     }
 
     if (data.email !== undefined) {
-      const email = data.email?.trim().toLowerCase();
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      const email = chuNgan(data.email, 1000).trim().toLowerCase();
+      if (!email || !laEmail(email)) {
         throw new AppError('Invalid email', 400, 'INVALID_EMAIL');
       }
       // Ensure unique

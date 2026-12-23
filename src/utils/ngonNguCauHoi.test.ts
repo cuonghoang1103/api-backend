@@ -19,8 +19,22 @@ test('chọn tiếng trả lời: nút > câu hỏi > ngôn ngữ web > tiếng 
   assert.equal(traLoiTiengAnh({ question: 'What is this lesson about?', ngonNguWeb: 'vi' }), true);
   assert.equal(traLoiTiengAnh({ question: 'Bài này học gì?', ngonNguWeb: 'en' }), false);
   assert.equal(traLoiTiengAnh({ question: 'TTL?', ngonNguWeb: 'en' }), true);
+  for (const cacheKey of ['slide:ABC:3', 'pgt@0-60']) {
+    assert.equal(traLoiTiengAnh({ question: 'Giảng kỹ slide 3 của bộ ABC', cacheKey, ngonNguWeb: 'en' }), true, 'câu do nút gửi thì theo ngôn ngữ trang');
+    assert.equal(traLoiTiengAnh({ question: 'Giảng kỹ slide 3 của bộ ABC', cacheKey, ngonNguWeb: 'vi' }), false);
+    assert.equal(traLoiTiengAnh({ question: 'x', cacheKey, ngonNguWeb: 'en' }, true), false, 'khoá ngoại ngữ giữ luật cũ');
+  }
   assert.equal(traLoiTiengAnh({ question: 'TTL?' }), false);
   assert.equal(traLoiTiengAnh({ question: 'What does this sentence mean?' }, true), false);
   assert.equal(laKhoaNgoaiNgu('JPD113', null) && laKhoaNgoaiNgu('ENW492c', null) && laKhoaNgoaiNgu(null, 'tieng-anh-ky-thuat-di-lam'), true);
   assert.equal(laKhoaNgoaiNgu('FER202', 'front-end-web-development-with-react') || laKhoaNgoaiNgu(null, 'redis') || laKhoaNgoaiNgu('CSI106', null), false);
+});
+
+test('câu dài bất thường không làm đứng tiến trình (REDOSNGONNGU2312)', () => {
+  for (const xau of ['a' + '.'.repeat(300_000) + 'b', 'a' + "'".repeat(300_000) + '_', '`'.repeat(300_000), '<'.repeat(300_000), '"'.repeat(300_000)]) {
+    const t = performance.now(); ngonNguCauHoi(xau); const ms = performance.now() - t;
+    assert.ok(ms < 200, `${JSON.stringify(xau.slice(0, 3))}: ${ms.toFixed(0)} ms`);
+  }
+  assert.equal(ngonNguCauHoi('What is the difference between these two...'), 'en');
+  assert.equal(ngonNguCauHoi("giải thích cho mình câu này nhé..."), 'vi');
 });

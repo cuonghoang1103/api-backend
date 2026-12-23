@@ -1,0 +1,468 @@
+{
+  "trackSlug": "osg202-practice",
+  "moduleSlug": "osg202-on-ch11",
+  "lesson": {
+    "course": "operating-systems",
+    "slug": "osg202-on-ch11"
+  },
+  "exercises": [
+    {
+      "title": "Between Windows and Linux: four everyday problems",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "CRLF",
+        "job object",
+        "handle inheritance",
+        "NULL DACL"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>You develop on Windows and deploy to a Linux server.</p><p><i>This set has 4 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn lập trình trên Windows và triển khai lên máy chủ Linux.</p><p><i>Bộ này có 4 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Look at the file with od -c.|||Nhìn tệp bằng od -c.",
+        "\"Nothing is allowed\" and \"nothing is written down\" are two different things.|||\"Không cho gì\" và \"không ghi gì\" là hai chuyện khác nhau."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Between Windows and Linux: four everyday problems\n\nAnswer in the answer panel (no code needed).\n\n1. A script written on Windows gives required file not found on the server, although the file is there. What is wrong?Script viết trên Windows báo required file not found trên máy chủ, dù tệp có ở đó. Sai ở đâu?\n2. Which Linux mechanism corresponds to the memory limit of a Windows job object?Cơ chế nào của Linux tương ứng với giới hạn bộ nhớ của job object bên Windows?\n3. When is a handle of the parent also valid in the child process on Windows?Trên Windows, khi nào handle của tiến trình cha cũng dùng được ở tiến trình con?\n4. An object has a DACL without any entry. Another object has no DACL at all. Who may open them?Một đối tượng có DACL rỗng, không mục nào. Đối tượng khác không có DACL. Ai mở được chúng?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Between Windows and Linux: four everyday problems — answer key\n\n1. A script written on Windows gives required file not found on the server, although the file is there. What is wrong?Script viết trên Windows báo required file not found trên máy chủ, dù tệp có ở đó. Sai ở đâu?\n   Answer: d) The first line ends with an invisible \\rDòng đầu kết thúc bằng một \\r vô hình\n   The kernel looks for an interpreter called \"/bin/bash\\r\". Convert the file to LF and add a .gitattributes, so that it does not come back.VI: Kernel đi tìm trình thông dịch tên \"/bin/bash\\r\". Đổi tệp sang LF và thêm .gitattributes để lỗi không quay lại.\n\n2. Which Linux mechanism corresponds to the memory limit of a Windows job object?Cơ chế nào của Linux tương ứng với giới hạn bộ nhớ của job object bên Windows?\n   Answer: c) A cgroup with memory.maxcgroup với memory.max\n   Both limit a group. In the lesson the program in the cgroup ended with status 137, and the rest of the machine did not notice.VI: Cả hai giới hạn một nhóm. Trong bài, chương trình nằm trong cgroup kết thúc với mã 137, còn phần còn lại của máy không hề hấn gì.\n\n3. When is a handle of the parent also valid in the child process on Windows?Trên Windows, khi nào handle của tiến trình cha cũng dùng được ở tiến trình con?\n   Answer: b) When the handle is inheritable and CreateProcess allows inheritanceKhi handle được đánh dấu kế thừa và CreateProcess cho phép kế thừa\n   On Linux it is the other way round: descriptors are inherited unless they are marked close-on-exec.VI: Bên Linux thì ngược lại: descriptor được kế thừa trừ khi đánh dấu close-on-exec.\n\n4. An object has a DACL without any entry. Another object has no DACL at all. Who may open them?Một đối tượng có DACL rỗng, không mục nào. Đối tượng khác không có DACL. Ai mở được chúng?\n   Answer: c) The first one: nobody. The second one: everybodyCái đầu: không ai. Cái sau: mọi người\n   An empty list allows nothing. A missing list means that nobody asked for protection. The difference is one line of code and a serious hole. (The owner may still change the DACL.)VI: Danh sách rỗng thì không cho gì. Không có danh sách nghĩa là không ai yêu cầu bảo vệ. Khác nhau một dòng code mà là lỗ hổng nặng. (Chủ sở hữu vẫn sửa được DACL.)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>d)</b> The first line ends with an invisible \\r<br><i style=\"opacity:.75\">Dòng đầu kết thúc bằng một \\r vô hình</i></p><p>The kernel looks for an interpreter called \"/bin/bash\\r\". Convert the file to LF and add a .gitattributes, so that it does not come back.</p><p><i>VI: Kernel đi tìm trình thông dịch tên \"/bin/bash\\r\". Đổi tệp sang LF và thêm .gitattributes để lỗi không quay lại.</i></p></li><li><p><b>c)</b> A cgroup with memory.max<br><i style=\"opacity:.75\">cgroup với memory.max</i></p><p>Both limit a group. In the lesson the program in the cgroup ended with status 137, and the rest of the machine did not notice.</p><p><i>VI: Cả hai giới hạn một nhóm. Trong bài, chương trình nằm trong cgroup kết thúc với mã 137, còn phần còn lại của máy không hề hấn gì.</i></p></li><li><p><b>b)</b> When the handle is inheritable and CreateProcess allows inheritance<br><i style=\"opacity:.75\">Khi handle được đánh dấu kế thừa và CreateProcess cho phép kế thừa</i></p><p>On Linux it is the other way round: descriptors are inherited unless they are marked close-on-exec.</p><p><i>VI: Bên Linux thì ngược lại: descriptor được kế thừa trừ khi đánh dấu close-on-exec.</i></p></li><li><p><b>c)</b> The first one: nobody. The second one: everybody<br><i style=\"opacity:.75\">Cái đầu: không ai. Cái sau: mọi người</i></p><p>An empty list allows nothing. A missing list means that nobody asked for protection. The difference is one line of code and a serious hole. (The owner may still change the DACL.)</p><p><i>VI: Danh sách rỗng thì không cho gì. Không có danh sách nghĩa là không ai yêu cầu bảo vệ. Khác nhau một dòng code mà là lỗ hổng nặng. (Chủ sở hữu vẫn sửa được DACL.)</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>A script written on Windows gives <code>required file not found</code> on the server, although the file is there. What is wrong?</p><p style=\"opacity:.75;font-size:.92em\"><i>Script viết trên Windows báo <code>required file not found</code> trên máy chủ, dù tệp có ở đó. Sai ở đâu?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The name of the script has capital letters<br><i style=\"opacity:.75\">Tên script có chữ hoa</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Linux cannot run files that were made on Windows<br><i style=\"opacity:.75\">Linux không chạy được tệp tạo trên Windows</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "The file system of the server is not NTFS<br><i style=\"opacity:.75\">Hệ thống tệp của máy chủ không phải NTFS</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The first line ends with an invisible \\r<br><i style=\"opacity:.75\">Dòng đầu kết thúc bằng một \\r vô hình</i>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The kernel looks for an interpreter called \"/bin/bash\\r\". Convert the file to LF and add a .gitattributes, so that it does not come back.</p><p><i>VI: Kernel đi tìm trình thông dịch tên \"/bin/bash\\r\". Đổi tệp sang LF và thêm .gitattributes để lỗi không quay lại.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p>Which Linux mechanism corresponds to the memory limit of a Windows job object?</p><p style=\"opacity:.75;font-size:.92em\"><i>Cơ chế nào của Linux tương ứng với giới hạn bộ nhớ của job object bên Windows?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The nice value of the processes<br><i style=\"opacity:.75\">Giá trị nice của các tiến trình</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The size of the swap partition<br><i style=\"opacity:.75\">Kích thước phân vùng swap</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "A cgroup with memory.max<br><i style=\"opacity:.75\">cgroup với memory.max</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The set-uid bit<br><i style=\"opacity:.75\">Bit set-uid</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Both limit a group. In the lesson the program in the cgroup ended with status 137, and the rest of the machine did not notice.</p><p><i>VI: Cả hai giới hạn một nhóm. Trong bài, chương trình nằm trong cgroup kết thúc với mã 137, còn phần còn lại của máy không hề hấn gì.</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p>When is a handle of the parent also valid in the child process on Windows?</p><p style=\"opacity:.75;font-size:.92em\"><i>Trên Windows, khi nào handle của tiến trình cha cũng dùng được ở tiến trình con?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Only when both processes run in the same job and under the same user name<br><i style=\"opacity:.75\">Chỉ khi hai tiến trình nằm trong cùng một job và cùng tên người dùng</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "When the handle is inheritable and CreateProcess allows inheritance<br><i style=\"opacity:.75\">Khi handle được đánh dấu kế thừa và CreateProcess cho phép kế thừa</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Always, because a child is a copy of the parent<br><i style=\"opacity:.75\">Luôn luôn, vì con là bản sao của cha</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Only for files on an NTFS volume<br><i style=\"opacity:.75\">Chỉ với tệp nằm trên ổ NTFS</i>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>On Linux it is the other way round: descriptors are inherited unless they are marked close-on-exec.</p><p><i>VI: Bên Linux thì ngược lại: descriptor được kế thừa trừ khi đánh dấu close-on-exec.</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p>An object has a DACL without any entry. Another object has no DACL at all. Who may open them?</p><p style=\"opacity:.75;font-size:.92em\"><i>Một đối tượng có DACL rỗng, không mục nào. Đối tượng khác không có DACL. Ai mở được chúng?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Both: only the administrator<br><i style=\"opacity:.75\">Cả hai: chỉ quản trị viên</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The first one: everybody. The second one: nobody<br><i style=\"opacity:.75\">Cái đầu: mọi người. Cái sau: không ai</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "The first one: nobody. The second one: everybody<br><i style=\"opacity:.75\">Cái đầu: không ai. Cái sau: mọi người</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Both: everybody<br><i style=\"opacity:.75\">Cả hai: mọi người</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>An empty list allows nothing. A missing list means that nobody asked for protection. The difference is one line of code and a serious hole. (The owner may still change the DACL.)</p><p><i>VI: Danh sách rỗng thì không cho gì. Không có danh sách nghĩa là không ai yêu cầu bảo vệ. Khác nhau một dòng code mà là lỗ hổng nặng. (Chủ sở hữu vẫn sửa được DACL.)</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Making the script executable again and again instead of looking at its bytes.|||Cấp quyền chạy cho script hết lần này tới lần khác thay vì nhìn vào các byte."
+        },
+        {
+          "loi": "Setting a NULL DACL \"so that it works\".|||Đặt DACL là NULL \"cho chạy được\"."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "How many handles fit into the table?",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "handle table",
+        "multi-level table"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>A handle table grows from one to three levels. The lowest pages hold entries, the middle page holds pointers to them, the top level has a fixed number of pointers to middle pages. Every page is completely used.</p><p><i>This set has 1 table. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bảng handle lớn dần từ một tới ba mức. Các trang thấp nhất chứa mục, trang giữa chứa con trỏ tới chúng, mức trên cùng có số con trỏ cố định tới các trang giữa. Mọi trang đều dùng hết chỗ.</p><p><i>Bộ này có 1 bảng. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Each level multiplies by the number of pointers in one of its pages.|||Mỗi mức nhân thêm số con trỏ trong một trang của nó.",
+        "A process with ten open files needs only one page.|||Tiến trình mở mười tệp chỉ cần một trang."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# How many handles fit into the table?\n\nAnswer in the answer panel (no code needed).\n\n1. Compute the number of handles for one, two and three levels.Tính số handle với một, hai và ba mức.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# How many handles fit into the table? — answer key\n\n1. Compute the number of handles for one, two and three levels.Tính số handle với một, hai và ba mức.\n   - r1.mot: 512\n   - r1.hai: 262144\n   - r1.ba: 8388608\n   - r2.mot: 256\n   - r2.hai: 131072\n   - r2.ba: 2097152\n   - r3.mot: 512\n   - r3.hai: 524288\n   - r3.ba: 16777216\n   Entries per page = page ÷ entry, pointers per page = page ÷ pointer. The first line gives 512 × 512 × 32, a little more than 8 million; with the pointers of 4 bytes in the book there are 1,024 per page and the result is 16 million.VI: Số mục mỗi trang = trang ÷ mục, số con trỏ mỗi trang = trang ÷ con trỏ. Dòng đầu ra 512 × 512 × 32, hơn 8 triệu một chút; với con trỏ 4 byte trong sách thì mỗi trang có 1.024 con trỏ và kết quả là 16 triệu.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Entries per page = page ÷ entry, pointers per page = page ÷ pointer. The first line gives 512 × 512 × 32, a little more than 8 million; with the pointers of 4 bytes in the book there are 1,024 per page and the result is 16 million.</p><p><i>VI: Số mục mỗi trang = trang ÷ mục, số con trỏ mỗi trang = trang ÷ con trỏ. Dòng đầu ra 512 × 512 × 32, hơn 8 triệu một chút; với con trỏ 4 byte trong sách thì mỗi trang có 1.024 con trỏ và kết quả là 16 triệu.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<p>Compute the number of handles for one, two and three levels.</p><p style=\"opacity:.75;font-size:.92em\"><i>Tính số handle với một, hai và ba mức.</i></p>",
+            "cot": [
+              {
+                "ma": "t",
+                "ten": "page (bytes)"
+              },
+              {
+                "ma": "m",
+                "ten": "entry (bytes)"
+              },
+              {
+                "ma": "p",
+                "ten": "pointer (bytes)"
+              },
+              {
+                "ma": "d",
+                "ten": "top pointers"
+              },
+              {
+                "ma": "mot",
+                "ten": "1 level"
+              },
+              {
+                "ma": "hai",
+                "ten": "2 levels"
+              },
+              {
+                "ma": "ba",
+                "ten": "3 levels"
+              }
+            ],
+            "hang": [
+              {
+                "ma": "r1",
+                "o": {
+                  "t": "4096",
+                  "m": "8",
+                  "p": "8",
+                  "d": "32"
+                }
+              },
+              {
+                "ma": "r2",
+                "o": {
+                  "t": "4096",
+                  "m": "16",
+                  "p": "8",
+                  "d": "16"
+                }
+              },
+              {
+                "ma": "r3",
+                "o": {
+                  "t": "8192",
+                  "m": "16",
+                  "p": "8",
+                  "d": "32"
+                }
+              }
+            ],
+            "dapAn": {
+              "r1.mot": "512",
+              "r1.hai": "262144",
+              "r1.ba": "8388608",
+              "r2.mot": "256",
+              "r2.hai": "131072",
+              "r2.ba": "2097152",
+              "r3.mot": "512",
+              "r3.hai": "524288",
+              "r3.ba": "16777216"
+            },
+            "giaiThich": "<p>Entries per page = page ÷ entry, pointers per page = page ÷ pointer. The first line gives 512 × 512 × 32, a little more than 8 million; with the pointers of 4 bytes in the book there are 1,024 per page and the result is 16 million.</p><p><i>VI: Số mục mỗi trang = trang ÷ mục, số con trỏ mỗi trang = trang ÷ con trỏ. Dòng đầu ra 512 × 512 × 32, hơn 8 triệu một chút; với con trỏ 4 byte trong sách thì mỗi trang có 1.024 con trỏ và kết quả là 16 triệu.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using the entry size for the middle level as well.|||Dùng kích thước mục cho cả mức giữa."
+        },
+        {
+          "loi": "Adding the levels instead of multiplying.|||Cộng các mức thay vì nhân."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "AccessCheck: read the DACL from top to bottom",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [
+        "DACL",
+        "ACE",
+        "access token"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Write <code>accessCheck(token, dacl, want)</code>. <code>token</code> is the list of names the process acts as (the user and the groups), <code>dacl</code> a list of entries <code>{ type, who, rights }</code> with the type <code>\"Allow\"</code> or <code>\"Deny\"</code>, <code>want</code> the wanted rights, for example <code>\"RW\"</code>. Go through the entries in order and skip those for other names:</p><ul><li>a Deny entry that contains a wanted right that has <b>not been granted yet</b> ends the check: <code>false</code>;</li><li>an Allow entry grants its rights; when all wanted rights are granted, the answer is <code>true</code> at once;</li><li>at the end of the list something is still missing: <code>false</code>.</li></ul><p>When <code>dacl</code> is <code>null</code> there is no protection: <code>true</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Viết <code>accessCheck(token, dacl, want)</code>. <code>token</code> là danh sách tên mà tiến trình mang (người dùng và các nhóm), <code>dacl</code> là danh sách mục <code>{ type, who, rights }</code> với loại <code>\"Allow\"</code> hoặc <code>\"Deny\"</code>, <code>want</code> là các quyền cần có, ví dụ <code>\"RW\"</code>. Đi qua các mục theo thứ tự, bỏ qua mục của tên khác:</p><ul><li>mục Deny chứa một quyền cần mà <b>chưa được cấp</b> thì kết thúc: <code>false</code>;</li><li>mục Allow cấp các quyền của nó; đủ mọi quyền cần thì trả lời <code>true</code> ngay;</li><li>hết danh sách mà vẫn thiếu: <code>false</code>.</li></ul><p>Khi <code>dacl</code> là <code>null</code> thì không có bảo vệ nào: <code>true</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "accessCheck(['ivo', 'Staff', 'Interns'], [{ type: 'Deny', who: 'Interns', rights: 'W' }, { type: 'Allow', who: 'Staff', rights: 'RW' }], 'W')",
+          "output": "false",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Keep the set of rights that are still missing.|||Giữ tập các quyền còn thiếu.",
+        "A Deny entry only matters for rights in that set.|||Mục Deny chỉ có tác dụng với quyền còn nằm trong tập đó."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function accessCheck(token, dacl, want) {\n  // TODO: looks at Allow only and ignores the order\n  return [...want].every((r) => dacl.some((ace) => token.includes(ace.who) && ace.rights.includes(r)));\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function accessCheck(token, dacl, want) {\n  if (dacl === null) return true;                       // no list at all: no protection\n  const missing = new Set(want);\n  for (const ace of dacl) {\n    if (!token.includes(ace.who)) continue;\n    const hit = [...missing].filter((r) => ace.rights.includes(r));\n    if (ace.type === 'Deny' && hit.length > 0) return false;\n    if (ace.type === 'Allow') hit.forEach((r) => missing.delete(r));\n    if (missing.size === 0) return true;                // later entries are not read any more\n  }\n  return false;                                         // what nobody allowed is denied\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The order of the entries is part of the rule. That is why programs should not append a Deny entry at the end of a list by hand: it is read too late.</p>",
+      "solutionExplanationHtmlVi": "<p>Thứ tự các mục là một phần của luật. Vì vậy chương trình không nên tự nối mục Deny vào cuối danh sách: nó được đọc quá muộn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Deny comes first",
+              "vi": "Deny đứng trước"
+            },
+            "goi": "accessCheck(['ivo', 'Staff', 'Interns'], [{ type: 'Deny', who: 'Interns', rights: 'W' }, { type: 'Allow', who: 'Staff', rights: 'RW' }], 'W')",
+            "mongDoi": false
+          },
+          {
+            "moTa": {
+              "en": "The same entries, Allow first",
+              "vi": "Cùng các mục đó, Allow đứng trước"
+            },
+            "goi": "accessCheck(['ivo', 'Staff', 'Interns'], [{ type: 'Allow', who: 'Staff', rights: 'RW' }, { type: 'Deny', who: 'Interns', rights: 'W' }], 'W')",
+            "mongDoi": true
+          },
+          {
+            "moTa": {
+              "en": "One right is never mentioned",
+              "vi": "Một quyền không được nhắc tới"
+            },
+            "goi": "accessCheck(['max', 'Everyone'], [{ type: 'Allow', who: 'Everyone', rights: 'R' }], 'RW')",
+            "mongDoi": false
+          },
+          {
+            "moTa": {
+              "en": "An empty list",
+              "vi": "Danh sách rỗng"
+            },
+            "goi": "accessCheck(['max'], [], 'R')",
+            "mongDoi": false
+          },
+          {
+            "moTa": {
+              "en": "No list",
+              "vi": "Không có danh sách"
+            },
+            "goi": "accessCheck(['max'], null, 'RWX')",
+            "mongDoi": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "accessCheck(['a', 'G'], [{ type: 'Allow', who: 'a', rights: 'R' }, { type: 'Deny', who: 'G', rights: 'R' }, { type: 'Allow', who: 'G', rights: 'WX' }], 'RW')",
+            "mongDoi": true,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "accessCheck(['a', 'G'], [{ type: 'Allow', who: 'a', rights: 'R' }, { type: 'Deny', who: 'G', rights: 'W' }, { type: 'Allow', who: 'G', rights: 'W' }], 'RW')",
+            "mongDoi": false,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "accessCheck(['b'], [{ type: 'Deny', who: 'a', rights: 'R' }, { type: 'Allow', who: 'b', rights: 'R' }], 'R')",
+            "mongDoi": true,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "accessCheck(['b'], [{ type: 'Deny', who: 'b', rights: 'X' }, { type: 'Allow', who: 'b', rights: 'R' }], 'R')",
+            "mongDoi": true,
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Believing that Deny always wins: it wins when it comes first, and the Windows tools sort the entries so that it does.|||Tin rằng Deny luôn thắng: nó thắng khi đứng trước, và các công cụ của Windows sắp mục để nó đứng trước."
+        },
+        {
+          "loi": "Treating an empty DACL and a missing DACL alike.|||Coi DACL rỗng và không có DACL là một."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

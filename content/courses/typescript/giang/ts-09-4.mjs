@@ -1,4 +1,4 @@
-/** Giảng theo slide — bài 9.4 target, lib, module & noEmit (deck ts-09-4, 7 slide). */
+/** Giảng theo slide — bài 9.4 target, lib, module & noEmit (deck ts-09-4, 6 slide). */
 import { walkTs } from '../_slides.mjs';
 
 export default walkTs('ts-09-4', 'target, lib, module &amp; noEmit', 'target, lib, module &amp; noEmit', [
@@ -14,13 +14,10 @@ export default walkTs('ts-09-4', 'target, lib, module &amp; noEmit', 'target, li
   [4, 'module: how imports resolve',
     `<p>Under nodenext, a relative import must carry its file extension: import from './helper' is TS2835, with a hint to write './helper.js'. The course adds allowImportingTsExtensions so you write './helper.ts' instead. module and moduleResolution decide how an import string becomes a file — get them wrong and every import breaks at once.</p>`,
     `<p>Dưới nodenext, một import tương đối phải mang phần mở rộng: import từ './helper' là TS2835, kèm gợi ý viết './helper.js'. Khoá thêm allowImportingTsExtensions nên bạn viết './helper.ts'. module và moduleResolution quyết định một chuỗi import thành một tệp ra sao — sai chúng thì mọi import gãy cùng lúc.</p>`],
-  [5, 'noEmit: check without producing files',
+  [5, 'noEmit: the CI gate',
     `<p>noEmit tells tsc to type-check and stop — produce no .js. It runs clean and writes nothing, which is exactly what you want in CI: a pure gate that says yes or no without cluttering the tree. In this course Node runs the .ts, so tsc never needs to emit; noEmit makes that explicit and makes tsc a checker, not a build step.</p>`,
     `<p>noEmit bảo tsc kiểu-kiểm rồi dừng — không sinh .js. Nó chạy sạch và không ghi gì, đúng thứ bạn muốn trong CI: một cổng thuần nói có hoặc không mà không làm bừa cây tệp. Trong khoá này Node chạy .ts, nên tsc không cần sinh; noEmit làm điều đó tường minh và biến tsc thành một bộ kiểm, không phải một bước build.</p>`],
-  [6, 'The four, and the questions they answer',
-    `<p>target: which syntax? lib: which APIs? module: how do imports resolve? noEmit: check only, or build? They are the environment half of a tsconfig — strict is "how carefully do I check", these are "what am I checking against". A config is just these answers written down, and reading one is reading a project’s assumptions.</p>`,
-    `<p>target: cú pháp nào? lib: API nào? module: import phân giải ra sao? noEmit: chỉ kiểm, hay build? Chúng là nửa môi trường của một tsconfig — strict là "tôi kiểm cẩn thận đến đâu", những cái này là "tôi kiểm dựa trên cái gì". Một config chỉ là các câu trả lời này viết ra, và đọc một cái là đọc giả định của một dự án.</p>`],
-  [7, 'Practice &amp; Lab 9',
-    `<p>Practice: a call to findLast under an old lib is TS2550 — move to the course lib and it runs. Next is Lab 9: take a loose project (strict off, a seed that drifted) and tighten it — turn on strict and the extra flags, fix what appears, close the seed gap, and make tsc --noEmit pass as a CI gate. The loose starter scores 4.5, the tightened reference 10.</p>`,
-    `<p>Luyện tập: một lời gọi findLast dưới một lib cũ là TS2550 — chuyển sang lib của khoá và nó chạy. Tiếp là Lab 9: lấy một dự án lỏng (strict tắt, một seed đã trôi) và siết nó — bật strict và các cờ thêm, sửa những gì hiện ra, đóng lỗ hổng seed, và làm tsc --noEmit qua như một cổng CI. Bản lỏng khởi đầu được 4.5, bản siết tham khảo 10.</p>`],
+  [6, 'Practice &amp; Lab 9',
+    `<p>target: which syntax? lib: which APIs? module: how do imports resolve? noEmit: check only, or build? They are the environment half of a tsconfig — strict is "how carefully do I check", these are "what am I checking against". A config is just these answers written down, and reading one is reading a project’s assumptions.</p><p>Practice: a call to findLast under an old lib is TS2550 — move to the course lib and it runs. Next is Lab 9: take a loose project (strict off, a seed that drifted) and tighten it — turn on strict and the extra flags, fix what appears, close the seed gap, and make tsc --noEmit pass as a CI gate. The loose starter scores 4.5, the tightened reference 10.</p>`,
+    `<p>target: cú pháp nào? lib: API nào? module: import phân giải ra sao? noEmit: chỉ kiểm, hay build? Chúng là nửa môi trường của một tsconfig — strict là "tôi kiểm cẩn thận đến đâu", những cái này là "tôi kiểm dựa trên cái gì". Một config chỉ là các câu trả lời này viết ra, và đọc một cái là đọc giả định của một dự án.</p><p>Luyện tập: một lời gọi findLast dưới một lib cũ là TS2550 — chuyển sang lib của khoá và nó chạy. Tiếp là Lab 9: lấy một dự án lỏng (strict tắt, một seed đã trôi) và siết nó — bật strict và các cờ thêm, sửa những gì hiện ra, đóng lỗ hổng seed, và làm tsc --noEmit qua như một cổng CI. Bản lỏng khởi đầu được 4.5, bản siết tham khảo 10.</p>`],
 ]);

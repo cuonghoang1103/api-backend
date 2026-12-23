@@ -36,10 +36,10 @@ const l01 = doc('prf193-0-1-overview',
     `<span class="eyebrow">PRF193 · Section 0 · Lesson 0.1</span>
 <h2>Course profile — straight from the FLM syllabus</h2>
 <p class="lead">This page is the part of the course you can check against the paper your university hands you. Every number below is copied from FLM syllabus 13190; nothing here is our interpretation.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · QĐ 932/QĐ-ĐHFPT ngày 22/08/2025</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · Decision 932/QĐ-ĐHFPT of 22/08/2025</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Subject code</span><span class="v">PRF193</span></div>
-  <div class="kv"><span class="k">Syllabus name</span><span class="v">Programming Fundamentals (with C/C++)_Cơ sở lập trình (với C/C++)</span></div>
+  <div class="kv"><span class="k">Syllabus name</span><span class="v">Programming Fundamentals with C/C++ (Cơ sở lập trình với C/C++)</span></div>
   <div class="kv"><span class="k">Credits</span><span class="v">3</span></div>
   <div class="kv"><span class="k">Degree level</span><span class="v">Bachelor</span></div>
   <div class="kv"><span class="k">Scoring scale</span><span class="v">10</span></div>
@@ -141,7 +141,7 @@ const l02 = doc('prf193-0-2-danh-gia',
     `<span class="eyebrow">PRF193 · Section 0 · Lesson 0.2</span>
 <h2>Your grade, mark by mark</h2>
 <p class="lead">Five marks, five weights, five different completion criteria. Read this before session 2 — half of the marks are earned in class, long before any exam.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · QĐ 932/QĐ-ĐHFPT ngày 22/08/2025</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · Decision 932/QĐ-ĐHFPT of 22/08/2025</p>
 <table>
   <thead><tr><th>Mark</th><th>Category</th><th>Parts</th><th>Weight</th><th>Completion criteria</th><th>Duration</th><th>CLOs</th><th>Question type</th></tr></thead>
   <tbody>
@@ -202,7 +202,7 @@ const l03 = doc('prf193-0-3-clo',
     `<span class="eyebrow">PRF193 · Section 0 · Lesson 0.3</span>
 <h2>The six course learning outcomes</h2>
 <p class="lead">Exams are written against these six sentences, not against a lecture. If you can do all six, you pass; if you cannot do one of them, you can predict exactly which questions will hurt.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · QĐ 932/QĐ-ĐHFPT ngày 22/08/2025</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · Decision 932/QĐ-ĐHFPT of 22/08/2025</p>
 <table>
   <thead><tr><th>CLO</th><th>Verbatim (FLM)</th></tr></thead>
   <tbody>
@@ -289,7 +289,7 @@ const l04 = doc('prf193-0-4-giao-trinh-cong-cu',
     `<span class="eyebrow">PRF193 · Section 0 · Lesson 0.4</span>
 <h2>Materials &amp; tools — the university's own list</h2>
 <p class="lead">Two of the five items are marked as the <strong>main</strong> materials, and both are free MOOCs you can open in a browser right now. That is unusually good news for a first-semester course: your primary textbook costs nothing.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · QĐ 932/QĐ-ĐHFPT ngày 22/08/2025</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · Decision 932/QĐ-ĐHFPT of 22/08/2025</p>
 <table>
   <thead><tr><th>#</th><th>Description</th><th>Author</th><th>Publisher</th><th>Year</th><th>Edition</th><th>ISBN</th><th>Main?</th></tr></thead>
   <tbody>
@@ -354,7 +354,7 @@ const l05 = doc('prf193-0-5-ke-hoach-60-buoi',
     `<span class="eyebrow">PRF193 · Section 0 · Lesson 0.5</span>
 <h2>The 60-session plan</h2>
 <p class="lead">This is the university's schedule, row for row, so you can match any lesson on this site to the paper you were given. The last column is <strong>our</strong> mapping to the pages here — it is not part of the syllabus.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · QĐ 932/QĐ-ĐHFPT ngày 22/08/2025</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · Decision 932/QĐ-ĐHFPT of 22/08/2025</p>
 <p><strong>ITU</strong> = how deeply the session touches that outcome: <strong>I</strong>ntroduce · <strong>T</strong>each · <strong>U</strong>tilize.</p>
 <table>
   <thead><tr><th>#</th><th>Topic (FLM, verbatim)</th><th>CLO</th><th>ITU</th><th>Student task (condensed)</th><th>Page here</th></tr></thead>
@@ -483,7 +483,7 @@ const l06 = doc('prf193-0-6-nhiem-vu-sinh-vien',
     `<span class="eyebrow">PRF193 · Section 0 · Lesson 0.6</span>
 <h2>What the syllabus requires of you</h2>
 <p class="lead">Five lines in the StudentTasks field. The first one can end your semester, so read it first.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · QĐ 932/QĐ-ĐHFPT ngày 22/08/2025</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · Decision 932/QĐ-ĐHFPT of 22/08/2025</p>
 <table>
   <thead><tr><th>#</th><th>Verbatim (FLM)</th><th>What it means day to day</th></tr></thead>
   <tbody>
@@ -528,7 +528,7 @@ const taiLieu = doc('prf193-0-0-tai-lieu',
 <li><a href="https://intro2c.sdds.ca/" target="_blank" rel="noopener">Introduction to C</a> — Chris Szalwinsk / Seneca College. Matches sessions 1–33.</li>
 <li><a href="https://intro2oop.sdds.ca/" target="_blank" rel="noopener">Introduction to Object Oriented Programming (C++)</a> — Seneca College. Matches sessions 34–54.</li>
 </ul>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 — both are listed as "Main" materials</p>
+<p class="nhan">Source: FLM · Syllabus 13190 — both are listed as "Main" materials</p>
 <h3>2. Reference you will use every week</h3>
 <ul>
 <li><a href="https://en.cppreference.com/w/cpp" target="_blank" rel="noopener">cppreference (C++)</a> · <a href="https://en.cppreference.com/w/c" target="_blank" rel="noopener">cppreference (C)</a> — the precise answer for any standard function.</li>
@@ -672,7 +672,7 @@ const l11 = doc('prf193-1-1-basics',
     `<span class="eyebrow">PRF193 · Session 1 &amp; 3 · CLO1</span>
 <h2>Your first C/C++ program</h2>
 <p class="lead">After this lesson you can explain what a program is, turn a source file into a running program, read every single line of a "Hello" program in both C and C++, and write a program that reads two numbers from the keyboard and prints their sum.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 1 — "Course Introduction" (Offline) · buổi 3 — "Basic structure of C/C++ programs"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 1 — "Course Introduction" (Offline) · session 3 — "Basic structure of C/C++ programs"</p>
 <div class="callout"><b>How FLM runs these two sessions.</b> Session 1 is <b>Offline</b>: the student task is to read the course materials and use ChatGPT to expand on the content. Session 3 is the first coding session, and its student task is literally "Practice I/O functions with printf". That is why this lesson teaches <code>printf</code> <b>and</b> <code>cout</code> — the syllabus asks for the C-style one, and the course title says C/C++.</div>
 
 <h3>What programming actually is</h3>
@@ -728,7 +728,7 @@ int main() {
   <div class="kv"><span class="k">// and /* */</span><span class="v">comments — the compiler deletes them; they are for humans</span></div>
   <div class="kv"><span class="k">return 0;</span><span class="v">tells the OS "I finished with no error"</span></div>
 </div>
-<div class="note-ct"><b>Bổ sung của CuongThai (không phải quy định của trường):</b> the course materials use <code>using namespace std;</code> and so do we, because it keeps beginner code short. In a real project people write <code>std::cout</code> instead, to avoid name clashes. Know both; you will meet <code>std::</code> in every serious codebase.</div>
+<div class="note-ct"><b>Added by CuongThai (not a university rule):</b> the course materials use <code>using namespace std;</code> and so do we, because it keeps beginner code short. In a real project people write <code>std::cout</code> instead, to avoid name clashes. Know both; you will meet <code>std::</code> in every serious codebase.</div>
 
 <h3>The same program in C</h3>
 <pre><code class="language-c">#include &lt;stdio.h&gt;
@@ -982,7 +982,7 @@ const l12 = doc('prf193-1-2-cong-cu',
     `<span class="eyebrow">PRF193 · Session 2 · CLO1</span>
 <h2>Getting and installing the programming tool</h2>
 <p class="lead">After this lesson you know which tool the campus exam machines give you and why, you can build and run a program from the command line as well as from an IDE, and you can write string and character literals with escape sequences without guessing.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 2 — "Getting/Installing Programming Tool"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 2 — "Getting/Installing Programming Tool"</p>
 
 <h3>What the university actually specifies</h3>
 <p>The syllabus has a <b>Tools</b> section, and it names exactly two things:</p>
@@ -990,13 +990,13 @@ const l12 = doc('prf193-1-2-cong-cu',
   <div class="kv"><span class="k">DevC++ 6.3</span><span class="v">"for campus PE testing on student machines"</span></div>
   <div class="kv"><span class="k">VS Code (no AI extension integrated)</span><span class="v">"for campus PE exam on USB"</span></div>
 </div>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · QĐ 932/QĐ-ĐHFPT ngày 22/08/2025</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · Decision 932/QĐ-ĐHFPT of 22/08/2025</p>
 <p>Read those two lines carefully, because they answer two questions students ask every semester.</p>
 <p><b>"I code on my laptop with CLion / Visual Studio / an online IDE — why must I care about DevC++ 6.3?"</b> Because the <b>PE (Practical Exam) runs on campus machines</b>, and DevC++ 6.3 is what those machines are set up with. On exam day you do not get to install anything, and you do not get time to learn where the Compile button is. Half an hour lost hunting for a menu is half an hour of marks. So: write your code wherever you like all semester, but open your last few assignments in DevC++ 6.3 at least once and learn three things — how to create a project, the key that compiles-and-runs (<code>F11</code> in DevC++ 6.x), and where it shows the error list.</p>
 <p><b>"Why does the syllabus insist on VS Code with no AI extension?"</b> Because that build is the one carried on USB for the campus PE exam. An editor that completes whole functions for you turns a programming exam into a typing exam, so the exam image ships without it. This is not the web's opinion — it is written in the Tools section as "no AI extension integrated". Practical consequence: if all semester you only ever wrote code with an assistant finishing your lines, the exam will be the first time you write a loop unaided. Do at least your lab work with the assistant switched off.</p>
 <div class="callout warn"><b>Do not confuse the two.</b> DevC++ 6.3 = installed on campus machines. VS Code with no AI extension = the USB build for the PE exam. Both are the university's statements, from the Tools section of syllabus 13190.</div>
 
-<div class="note-ct"><b>Bổ sung của CuongThai (không phải quy định của trường):</b> at home, any compiler works; what matters is that you can get from a <code>.cpp</code> file to output.
+<div class="note-ct"><b>Added by CuongThai (not a university rule):</b> at home, any compiler works; what matters is that you can get from a <code>.cpp</code> file to output.
 <p><b>macOS.</b> Install the Apple toolchain once: <code>xcode-select --install</code>. That gives you <code>clang++</code>, and <code>g++</code> as an alias for it.</p>
 <p><b>Linux (Ubuntu/Debian).</b> <code>sudo apt install build-essential</code> gives you real <code>g++</code>.</p>
 <p><b>Windows.</b> DevC++ 6.3 already bundles a compiler, so installing it covers you; MSYS2/MinGW-w64 is the alternative if you want <code>g++</code> on the command line.</p>
@@ -1210,7 +1210,7 @@ const l13 = doc('prf193-1-3-kieu-du-lieu',
     `<span class="eyebrow">PRF193 · Session 4 · CLO1</span>
 <h2>Data types</h2>
 <p class="lead">After this lesson you can pick the right type for a value, measure any type's size on your own machine instead of trusting a table, and you will recognise the three type traps that cost marks every semester: integer division, overflow, and comparing decimals with <code>==</code>.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 4 — "Data Types"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 4 — "Data Types"</p>
 
 <h3>Why a type at all</h3>
 <p>Memory is just numbered boxes of bytes. The <b>type</b> of a variable answers three questions at once: how many bytes to reserve, how to read the bits back, and which operations make sense. <code>65</code> stored as an <code>int</code> is the number sixty-five; the same bits read as a <code>char</code> are the letter <code>A</code>. Nothing in memory says which — the type does.</p>
@@ -1494,7 +1494,7 @@ const l14 = doc('prf193-1-4-bien',
     `<span class="eyebrow">PRF193 · Session 5 · CLO1</span>
 <h2>Variables</h2>
 <p class="lead">After this lesson you can declare and initialise variables correctly, say exactly where a name is visible and when its value dies, explain why an uninitialised variable holds rubbish, and answer the exam-favourite question "why can I write <code>x = 5</code> but not <code>5 = x</code>".</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 5 — "Variables"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 5 — "Variables"</p>
 <p class="ghi-chu">The syllabus Description for this course also lists "C/C++ Keywords" and "Lvalues and Rvalues" as topics — both are covered below.</p>
 
 <h3>A variable is a named box</h3>
@@ -1530,7 +1530,7 @@ const l14 = doc('prf193-1-4-bien',
     <tr><td>Structuring</td><td><code>struct</code> · <code>union</code> · <code>enum</code> · <code>typedef</code> · <code>sizeof</code></td></tr>
   </tbody>
 </table>
-<div class="note-ct"><b>Bổ sung của CuongThai (không phải quy định của trường):</b> C has 32 keywords; C++ has many more (<code>class</code>, <code>new</code>, <code>template</code>, <code>namespace</code>…). You do not memorise the list — your editor colours keywords differently, so if the name you typed goes the same colour as <code>int</code>, pick another name. A habit that pays: name variables after the thing, not the type. <code>soSinhVien</code> beats <code>n</code> in a 200-line lab.</div>
+<div class="note-ct"><b>Added by CuongThai (not a university rule):</b> C has 32 keywords; C++ has many more (<code>class</code>, <code>new</code>, <code>template</code>, <code>namespace</code>…). You do not memorise the list — your editor colours keywords differently, so if the name you typed goes the same colour as <code>int</code>, pick another name. A habit that pays: name variables after the thing, not the type. <code>soSinhVien</code> beats <code>n</code> in a 200-line lab.</div>
 
 <h3>Scope and lifetime</h3>
 <p><b>Scope</b> = where the name can be seen. <b>Lifetime</b> = how long the value survives. They are not the same question, and <code>static</code> is what separates them.</p>
@@ -1818,7 +1818,7 @@ const l15 = doc('prf193-1-5-hang',
     `<span class="eyebrow">PRF193 · Session 6 · CLO1</span>
 <h2>Constants</h2>
 <p class="lead">After this lesson you can create a value that must never change in three different ways, choose the right one, and you will have seen with your own eyes why <code>#define</code> is the dangerous one.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 6 — "Constants"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 6 — "Constants"</p>
 
 <h3>Why constants exist: the magic number problem</h3>
 <p>Look at this line in someone else's lab: <code>tien = gia * 0.1;</code>. What is 0.1? VAT? A discount? The commission? Six months later nobody knows, and when the rate changes you must find every <code>0.1</code> in the file and decide, one by one, whether that particular one is the VAT. A value written straight into the code with no name is called a <b>magic number</b>, and it is a bug waiting for a date.</p>
@@ -2096,9 +2096,9 @@ const q1 = quiz('prf193-quiz-1',
   [
     { id: 'q1',
       question: 'Which header must be included to use printf?|||Phải include header nào để dùng printf?',
-      options: ['&lt;iostream&gt;|||&lt;iostream&gt;', '&lt;stdio.h&gt;|||&lt;stdio.h&gt;', '&lt;climits&gt;|||&lt;climits&gt;', 'None — printf is built in|||Không cần — printf có sẵn'],
+      options: ['<iostream>|||<iostream>', '<stdio.h>|||<stdio.h>', '<climits>|||<climits>', 'None — printf is built in|||Không cần — printf có sẵn'],
       correctIndex: 1, points: 1,
-      explanation: 'printf/scanf are declared in &lt;stdio.h&gt;; cout/cin live in &lt;iostream&gt;.|||printf/scanf được khai trong &lt;stdio.h&gt;; cout/cin nằm trong &lt;iostream&gt;.' },
+      explanation: 'printf/scanf are declared in <stdio.h>; cout/cin live in <iostream>.|||printf/scanf được khai trong <stdio.h>; cout/cin nằm trong <iostream>.' },
 
     { id: 'q2',
       question: 'What does this program print?|||Chương trình này in ra gì?',
@@ -2153,9 +2153,9 @@ int main() {
 
     { id: 'q6',
       question: 'Why should you avoid comparing two double values with ==?|||Vì sao không nên so sánh hai giá trị double bằng ==?',
-      options: ['== does not compile for double|||== không biên dịch được với double', 'Because double values are stored with tiny rounding errors, so 0.1 + 0.2 is not exactly 0.3|||Vì double lưu có sai số làm tròn rất nhỏ, nên 0.1 + 0.2 không đúng bằng 0.3', 'Because == is slower than &lt;|||Vì == chậm hơn &lt;', 'Because double cannot hold negative numbers|||Vì double không chứa được số âm'],
+      options: ['== does not compile for double|||== không biên dịch được với double', 'Because double values are stored with tiny rounding errors, so 0.1 + 0.2 is not exactly 0.3|||Vì double lưu có sai số làm tròn rất nhỏ, nên 0.1 + 0.2 không đúng bằng 0.3', 'Because == is slower than <|||Vì == chậm hơn <', 'Because double cannot hold negative numbers|||Vì double không chứa được số âm'],
       correctIndex: 1, points: 1,
-      explanation: 'Printed to 20 digits, 0.1 + 0.2 is 0.30000000000000004441. Compare with a tolerance, for example fabs(x - y) &lt; 1e-9.|||In ra 20 chữ số, 0.1 + 0.2 là 0.30000000000000004441. Hãy so sánh có sai số, ví dụ fabs(x - y) &lt; 1e-9.' },
+      explanation: 'Printed to 20 digits, 0.1 + 0.2 is 0.30000000000000004441. Compare with a tolerance, for example fabs(x - y) < 1e-9.|||In ra 20 chữ số, 0.1 + 0.2 là 0.30000000000000004441. Hãy so sánh có sai số, ví dụ fabs(x - y) < 1e-9.' },
 
     { id: 'q7',
       question: 'What does this program print?|||Chương trình này in ra gì?',
@@ -2187,7 +2187,7 @@ const l21 = doc('prf193-2-1-toan-tu-gan-so-hoc',
     `<span class="eyebrow">PRF193 · Session 7 · CLO2</span>
 <h2>Assignment and arithmetic operators</h2>
 <p class="lead">After this lesson you can read any arithmetic expression and say what it evaluates to without running it, you know the difference between <code>i++</code> and <code>++i</code>, and you can predict what <code>%</code> does with negative numbers.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 7 — "C/C++ Operators (Assignment, Arithmetic)"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 7 — "C/C++ Operators (Assignment, Arithmetic)"</p>
 
 <h3>Assignment is not equality</h3>
 <p><code>=</code> in C/C++ does not mean "is equal to". It means <b>copy the value on the right into the box on the left</b>. That is why <code>x = x + 1</code> is not a contradiction: take the current x, add one, store it back.</p>
@@ -2447,7 +2447,7 @@ const l22 = doc('prf193-2-2-toan-tu-quan-he-logic',
     `<span class="eyebrow">PRF193 · Session 8 · CLO2</span>
 <h2>Relational and logical operators</h2>
 <p class="lead">After this lesson you can write any condition a program needs, combine conditions safely, and explain why <code>if (a &lt; b &lt; c)</code> compiles happily and still gives the wrong answer.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 8 — "C/C++ Operators (Relational, Logical)"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 8 — "C/C++ Operators (Relational, Logical)"</p>
 
 <h3>Comparison produces a yes/no value</h3>
 <p>A relational operator asks a question and hands back <code>true</code> or <code>false</code>. In C++ that is the <code>bool</code> type; in C, and when printed without formatting, it appears as <b>1</b> for true and <b>0</b> for false.</p>
@@ -2765,7 +2765,7 @@ const l23 = doc('prf193-2-3-toan-tu-bitwise-ternary',
     `<span class="eyebrow">PRF193 · Session 9 · CLO2</span>
 <h2>Bitwise operators and the ternary operator</h2>
 <p class="lead">After this lesson you can work on the individual bits of a number, use the three tricks that appear most often in exam code (odd/even with <code>&amp; 1</code>, doubling with <code>&lt;&lt;</code>, printing binary), and write a one-line choice with <code>? :</code>.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 9 — "C/C++ Operators (Bitwise, Ternary)"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 9 — "C/C++ Operators (Bitwise, Ternary)"</p>
 
 <h3>Below the number: bits</h3>
 <p>Every integer is stored as a row of bits. The number 12 in one byte is <code>00001100</code> — read right to left, the bit worth 4 and the bit worth 8 are on, 8 + 4 = 12. Bitwise operators ignore the number and work on that row, bit by bit, position by position.</p>
@@ -3093,7 +3093,7 @@ const l24 = doc('prf193-2-4-lab01-phan-tich-chuc-nang',
     `<span class="eyebrow">PRF193 · Session 10–12 · CLO1 · CLO2 · CLO6</span>
 <h2>Lab 01 — analysing the functions of the project</h2>
 <p class="lead">This is a how-to-do-the-lab page, not a theory page. After it you can take a project brief and turn it into a numbered list of functions with inputs, processing and outputs, and you will have a compiling menu skeleton to start coding into.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 10, 11, 12 — "Lab 01 - Project guide: Analyze project functions" · nhiệm vụ SV: "Analyze the functions of the project"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · sessions 10, 11, 12 — "Lab 01 - Project guide: Analyze project functions" · student task: "Analyze the functions of the project"</p>
 
 <h3>What the university states about labs</h3>
 <div class="kv-grid">
@@ -3104,7 +3104,7 @@ const l24 = doc('prf193-2-4-lab01-phan-tich-chuc-nang',
   <div class="kv"><span class="k">When it is marked</span><span class="v">at the beginning of the next session</span></div>
   <div class="kv"><span class="k">Lab 01 covers</span><span class="v">CLO1, CLO2, CLO6</span></div>
 </div>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · QĐ 932/QĐ-ĐHFPT ngày 22/08/2025</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · Decision 932/QĐ-ĐHFPT of 22/08/2025</p>
 <p>Two more figures are worth knowing now, because they explain why this analysis matters beyond one lab. The syllabus also has a <b>Final Project Evaluation worth 20%</b>, assessed as an <b>oral presentation of 30 minutes per group in front of a panel of at least two teachers</b>. The project you are analysing in sessions 10–12 is the same project you will defend. A clean function list written in week four is what makes that defence easy.</p>
 <div class="callout warn"><b>What FLM does not publish:</b> the actual project brief, the deadlines, and the group size. Those come from your own lecturer. Do not plan around anything you read on the internet — including this page — for those three things.</div>
 
@@ -3124,7 +3124,7 @@ const l24 = doc('prf193-2-4-lab01-phan-tich-chuc-nang',
 <p>Step 5 is the one students skip, and it is the one that saves them. A function you cannot describe as "input → processing → output" in one line is a function you do not yet understand well enough to code.</p>
 
 <h3>The table to hand in</h3>
-<div class="note-ct"><b>Bổ sung của CuongThai (không phải quy định của trường):</b> the example below is written by this website as a worked demonstration. It is <b>not</b> an FPTU project brief, and your lecturer's brief will differ. Use the shape of the table, not the content.</div>
+<div class="note-ct"><b>Added by CuongThai (not a university rule):</b> the example below is written by this website as a worked demonstration. It is <b>not</b> an FPTU project brief, and your lecturer's brief will differ. Use the shape of the table, not the content.</div>
 <p>Worked example brief (invented for teaching): <em>"Write a C/C++ program to manage the students of one class. Each student has an ID, a full name, and a mark. The user must be able to keep the list up to date and get simple reports."</em></p>
 <table>
   <thead><tr><th>#</th><th>Function</th><th>Input</th><th>Processing</th><th>Output</th><th>Priority</th></tr></thead>
@@ -3351,7 +3351,7 @@ int main() {
       question: 'In the expression f() || g(), when is g() NOT called?|||Trong biểu thức f() || g(), khi nào g() KHÔNG được gọi?',
       options: ['When f() returns false|||Khi f() trả về false', 'When f() returns true|||Khi f() trả về true', 'g() is always called|||g() luôn được gọi', 'Only if g() has no parameters|||Chỉ khi g() không có tham số'],
       correctIndex: 1, points: 1,
-      explanation: 'Short-circuit: for ||, a true left operand already settles the answer, so the right operand is skipped. For &amp;&amp; it is a false left operand that skips the right.|||Ngắt mạch: với ||, vế trái đúng là đã ngã ngũ nên vế phải bị bỏ qua. Với &amp;&amp; thì vế trái sai mới bỏ qua vế phải.' },
+      explanation: 'Short-circuit: for ||, a true left operand already settles the answer, so the right operand is skipped. For && it is a false left operand that skips the right.|||Ngắt mạch: với ||, vế trái đúng là đã ngã ngũ nên vế phải bị bỏ qua. Với && thì vế trái sai mới bỏ qua vế phải.' },
 
     { id: 'q4',
       question: 'What does this program print?|||Chương trình này in ra gì?',
@@ -3394,15 +3394,15 @@ int main() {
 
     { id: 'q7',
       question: 'With int a = 1 and int b = 2, which pair of results is correct?|||Với int a = 1 và int b = 2, cặp kết quả nào đúng?',
-      options: ['a &amp;&amp; b is 0, a &amp; b is 1|||a &amp;&amp; b là 0, a &amp; b là 1', 'a &amp;&amp; b is 1, a &amp; b is 0|||a &amp;&amp; b là 1, a &amp; b là 0', 'both are 1|||cả hai đều là 1', 'both are 0|||cả hai đều là 0'],
+      options: ['a && b is 0, a & b is 1|||a && b là 0, a & b là 1', 'a && b is 1, a & b is 0|||a && b là 1, a & b là 0', 'both are 1|||cả hai đều là 1', 'both are 0|||cả hai đều là 0'],
       correctIndex: 1, points: 1,
-      explanation: '&amp;&amp; is logical: both values are non-zero so it is true = 1. &amp; is bitwise: 01 &amp; 10 have no bit in common, so it is 0.|||&amp;&amp; là logic: cả hai giá trị đều khác 0 nên đúng = 1. &amp; là toán tử bit: 01 &amp; 10 không chung bit nào nên ra 0.' },
+      explanation: '&& is logical: both values are non-zero so it is true = 1. & is bitwise: 01 & 10 have no bit in common, so it is 0.|||&& là logic: cả hai giá trị đều khác 0 nên đúng = 1. & là toán tử bit: 01 & 10 không chung bit nào nên ra 0.' },
 
     { id: 'q8',
       question: 'Which expression correctly tests that diem lies between 5 and 10 inclusive?|||Biểu thức nào kiểm tra đúng rằng diem nằm trong khoảng 5 tới 10, kể cả hai đầu?',
-      options: ['5 &lt;= diem &lt;= 10|||5 &lt;= diem &lt;= 10', 'diem &gt;= 5 &amp; diem &lt;= 10|||diem &gt;= 5 &amp; diem &lt;= 10', 'diem &gt;= 5 &amp;&amp; diem &lt;= 10|||diem &gt;= 5 &amp;&amp; diem &lt;= 10', 'diem &gt;= 5 || diem &lt;= 10|||diem &gt;= 5 || diem &lt;= 10'],
+      options: ['5 <= diem <= 10|||5 <= diem <= 10', 'diem >= 5 & diem <= 10|||diem >= 5 & diem <= 10', 'diem >= 5 && diem <= 10|||diem >= 5 && diem <= 10', 'diem >= 5 || diem <= 10|||diem >= 5 || diem <= 10'],
       correctIndex: 2, points: 1,
-      explanation: 'A chained comparison is evaluated as (5 &lt;= diem) &lt;= 10, which is almost always true; || would accept any number at all; a single &amp; is the bitwise operator. Two comparisons joined by &amp;&amp; is the correct form.|||So sánh dây chuyền bị tính thành (5 &lt;= diem) &lt;= 10, gần như luôn đúng; || thì nhận mọi con số; một dấu &amp; là toán tử bit. Hai phép so sánh nối bằng &amp;&amp; mới là dạng đúng.' },
+      explanation: 'A chained comparison is evaluated as (5 <= diem) <= 10, which is almost always true; || would accept any number at all; a single & is the bitwise operator. Two comparisons joined by && is the correct form.|||So sánh dây chuyền bị tính thành (5 <= diem) <= 10, gần như luôn đúng; || thì nhận mọi con số; một dấu & là toán tử bit. Hai phép so sánh nối bằng && mới là dạng đúng.' },
   ], 540);
 
 const SEC_partA = [
@@ -3434,7 +3434,7 @@ const l31 = doc('prf193-2-1-control-flow',
     `<span class="eyebrow">PRF193 · Session 13–15 · CLO2</span>
 <h2>Decisions: <code>if</code>, <code>else if</code>, <code>switch</code></h2>
 <p class="lead">After this lesson you can make a program choose between paths, you can read a conditional diagram and turn it into pseudo-code and then into C++, and you can say which of <code>if</code> or <code>switch</code> fits a given problem.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 13 — "Decision Making in C/C++ (If-Else, Switch)"; buổi 14, 15 — "Decision Making in C/C++ (contd.)"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 13 — "Decision Making in C/C++ (If-Else, Switch)"; sessions 14, 15 — "Decision Making in C/C++ (contd.)"</p>
 
 <h3>A program that cannot choose is a calculator</h3>
 <p>Everything you wrote up to session 12 ran top to bottom, every line, every time. That is enough to compute an average — it is not enough to say "<em>if</em> the average is below 5, print Failed". A decision is the first thing that makes a program feel alive: the same code, different input, different behaviour.</p>
@@ -3704,7 +3704,7 @@ int main() {
 <div class="out">(3,3,3): Tam giac DEU<br>(3,4,5): Tam giac VUONG<br>(5,5,8): Tam giac CAN<br>(2,3,4): Tam giac THUONG<br>(1,2,10): Khong phai tam giac<br>(1,1,0): Canh phai duong -&gt; khong phai tam giac</div>
 <p>Validity before classification, and the most specific class (equilateral) before the looser one (isosceles) — an equilateral triangle is also isosceles, so if you asked <code>a == b</code> first you would never reach DEU. Integer sides are used on purpose: <code>a * a == b * b + c * c</code> is exact for <code>int</code> and unreliable for <code>double</code>.</p></div>
 
-<div class="note-ct"><p><b>Bổ sung của CuongThai (không phải quy định của trường):</b> before you run anything, read your own ladder out loud with one test value per branch. Five branches means five test values — that habit alone removes most of the "my logic is wrong but it compiles" bugs in the Practical Exam.</p></div>`,
+<div class="note-ct"><p><b>Added by CuongThai (not a university rule):</b> before you run anything, read your own ladder out loud with one test value per branch. Five branches means five test values — that habit alone removes most of the "my logic is wrong but it compiles" bugs in the Practical Exam.</p></div>`,
     `<span class="eyebrow">PRF193 · Buổi 13–15 · CLO2</span>
 <h2>Rẽ nhánh: <code>if</code>, <code>else if</code>, <code>switch</code></h2>
 <p class="lead">Học xong bài này bạn cho chương trình tự chọn đường đi, đọc được một lưu đồ rẽ nhánh rồi chuyển sang mã giả và sang C++, và nói được bài nào nên dùng <code>if</code>, bài nào nên dùng <code>switch</code>.</p>
@@ -3989,7 +3989,7 @@ const l32 = doc('prf193-3-2-for-loop',
     `<span class="eyebrow">PRF193 · Session 16 · CLO2</span>
 <h2>The <code>for</code> loop</h2>
 <p class="lead">After this lesson you can repeat work a known number of times, and you can read any <code>for</code> header and say exactly how many times its body runs.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 16 — "Repetition Statements (for loop)"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 16 — "Repetition Statements (for loop)"</p>
 
 <h3>Why a loop</h3>
 <p>Printing 1 to 5 by hand is five lines. Printing 1 to 1000 by hand is impossible — but the <em>pattern</em> is the same each time, and a pattern that repeats is exactly what a loop is for. A loop is not a new idea, it is the <code>if</code> you already know, asked again and again: "should I go round once more?"</p>
@@ -4208,7 +4208,7 @@ int main() {
 ***********</pre></div>
 <p>Two inner loops per row, in order: first the spaces, then the stars. The formulas come from the shape — row <code>d</code> needs <code>n - d</code> spaces and <code>2d - 1</code> stars. Work those out on paper for rows 1 and 6 before coding; guessing them is what turns this exercise into twenty minutes of trial and error.</p></div>
 
-<div class="note-ct"><p><b>Bổ sung của CuongThai (không phải quy định của trường):</b> when a loop misbehaves, put one <code>cout</code> of every variable as the first line of the body and run it. Five lines of real output beat an hour of staring — the first example in this lesson prints <code>sum</code> before adding for exactly that reason.</p></div>`,
+<div class="note-ct"><p><b>Added by CuongThai (not a university rule):</b> when a loop misbehaves, put one <code>cout</code> of every variable as the first line of the body and run it. Five lines of real output beat an hour of staring — the first example in this lesson prints <code>sum</code> before adding for exactly that reason.</p></div>`,
     `<span class="eyebrow">PRF193 · Buổi 16 · CLO2</span>
 <h2>Vòng lặp <code>for</code></h2>
 <p class="lead">Học xong bài này bạn lặp được một việc đúng số lần đã biết, và đọc bất kỳ dòng <code>for</code> nào cũng nói ngay được thân nó chạy mấy lần.</p>
@@ -4441,7 +4441,7 @@ const l33 = doc('prf193-3-3-while-loop',
     `<span class="eyebrow">PRF193 · Session 17 · CLO2</span>
 <h2>The <code>while</code> loop</h2>
 <p class="lead">After this lesson you can write loops whose number of passes is unknown when the loop starts — validate input, take a number apart digit by digit, and find a GCD — and you can recognise and fix an infinite loop.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 17 — "Repetition Statements (while loop)"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 17 — "Repetition Statements (while loop)"</p>
 
 <h3>When you cannot count in advance</h3>
 <p>"Print the 7 times table" tells you the answer before you start: ten passes. But "keep asking until the user types a valid age" does not — it might take one attempt or nine. "Divide by 10 until nothing is left" depends on the number. These loops have a <em>stop condition</em>, not a count, and <code>while</code> is the shape that says exactly that.</p>
@@ -4631,7 +4631,7 @@ int main() {
 <div class="out">Day Collatz bat dau tu 27:<br>27 -&gt; 82 -&gt; 41 -&gt; 124 -&gt; 62 -&gt; 31 -&gt; 94 -&gt; 47 -&gt; 142 -&gt; 71 -&gt; 214 ... (da rut gon)<br><b>Tong so buoc de ve 1: 111</b></div>
 <p>111 steps from 27 — and no formula predicts that number, which is the whole point: <code>for</code> cannot express this loop, <code>while</code> can. Whether every starting value reaches 1 is still an open problem in mathematics; the loop terminating for 27 is an observed fact, not a proof.</p></div>
 
-<div class="note-ct"><p><b>Bổ sung của CuongThai (không phải quy định của trường):</b> before running any <code>while</code>, answer two questions out loud — "what makes the condition false?" and "which line changes that?". If you cannot point at the line, you have written an infinite loop and have not run it yet.</p></div>`,
+<div class="note-ct"><p><b>Added by CuongThai (not a university rule):</b> before running any <code>while</code>, answer two questions out loud — "what makes the condition false?" and "which line changes that?". If you cannot point at the line, you have written an infinite loop and have not run it yet.</p></div>`,
     `<span class="eyebrow">PRF193 · Buổi 17 · CLO2</span>
 <h2>Vòng lặp <code>while</code></h2>
 <p class="lead">Học xong bài này bạn viết được vòng lặp mà lúc bắt đầu chưa biết sẽ lặp mấy lần — kiểm tra đầu vào, tách một số thành từng chữ số, tìm GCD — và nhận ra được vòng lặp vô hạn để sửa.</p>
@@ -4835,7 +4835,7 @@ const l34 = doc('prf193-3-4-do-while',
     `<span class="eyebrow">PRF193 · Session 18 · CLO2</span>
 <h2><code>do-while</code>, the three loops compared, and <code>goto</code></h2>
 <p class="lead">After this lesson you can write a loop that always runs at least once — the shape every menu and every input check needs — you can choose between <code>for</code>, <code>while</code> and <code>do-while</code> on purpose, and you know what <code>goto</code> is and why you will almost never write it.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 18 — "Repetition Statements (do-while loop)". CLO2 nguyên văn nhắc "control flow keywords (break, continue, goto)".</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 18 — "Repetition Statements (do-while loop)". CLO2 mentions, verbatim, "control flow keywords (break, continue, goto)".</p>
 
 <h3>Test last, not first</h3>
 <p>A restaurant menu is handed to you <em>before</em> anyone asks whether you want to order again. A password prompt appears before the program can know whether the password is wrong. Both are the same shape: do the thing once, then decide whether to repeat. <code>while</code> cannot say that without writing the body twice; <code>do-while</code> says it in one place.</p>
@@ -5016,7 +5016,7 @@ int main() {
 <p><b>E2.</b> Write the menu program above, but replace the outer <code>do-while</code> with a <code>while</code>. What must change?</p>
 <div class="dap-an"><p>You must give <code>chon</code> a starting value that keeps the loop alive, and the loop becomes <code>int chon = -1; while (chon != 0) { ... }</code>. The body is unchanged. It works — and it is worse: the reader now has to notice that <code>-1</code> is fake data whose only job is to get past the first test. That invented value is exactly what <code>do-while</code> removes. Whenever you find yourself initialising a variable to a meaningless value just so a <code>while</code> will start, the loop wanted to be a <code>do-while</code>.</p></div>
 
-<div class="note-ct"><p><b>Bổ sung của CuongThai (không phải quy định của trường):</b> a menu loop is the natural skeleton of the Lab and Assignment programs in this course. Write it once, keep it, and make each menu item a separate function — lesson 4.4 (Lab 02, sessions 22–24) designs exactly those functions with flowcharts.</p></div>`,
+<div class="note-ct"><p><b>Added by CuongThai (not a university rule):</b> a menu loop is the natural skeleton of the Lab and Assignment programs in this course. Write it once, keep it, and make each menu item a separate function — lesson 4.4 (Lab 02, sessions 22–24) designs exactly those functions with flowcharts.</p></div>`,
     `<span class="eyebrow">PRF193 · Buổi 18 · CLO2</span>
 <h2><code>do-while</code>, so sánh ba vòng lặp, và <code>goto</code></h2>
 <p class="lead">Học xong bài này bạn viết được vòng lặp luôn chạy ít nhất một lần — khuôn mà mọi menu và mọi phép kiểm đầu vào đều cần — chọn được giữa <code>for</code>, <code>while</code> và <code>do-while</code> một cách có chủ ý, và biết <code>goto</code> là gì cùng lý do gần như không bao giờ nên viết nó.</p>
@@ -5277,7 +5277,7 @@ const l41 = doc('prf193-3-1-array-pointer',
     `<span class="eyebrow">PRF193 · Session 19 · CLO1, CLO2</span>
 <h2>Arrays and strings</h2>
 <p class="lead">After this lesson you can store many values of one type in a single named block, walk through them with a loop, work with matrices, and handle text in both styles C++ offers — the C string and <code>std::string</code>.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 19 — "Arrays, Strings"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 19 — "Arrays, Strings"</p>
 
 <h3>One name, many boxes</h3>
 <p>Storing five scores in <code>diem1 ... diem5</code> works. Storing fifty in <code>diem1 ... diem50</code> does not — and worse, you cannot write a loop over them, because a loop can change a number but cannot change a variable's <em>name</em>. An array solves exactly that: one name, a numbered box for each value.</p>
@@ -5517,7 +5517,7 @@ int main() {
 <div class="out">Goc     : Level<br>Dao     : leveL<br>Doi xung? KHONG<br><b>Bo phan biet hoa thuong: level vs level -&gt; CO doi xung</b></div>
 <p>"Level" is not a palindrome to a computer, because <code>'L'</code> (65 + 11) and <code>'l'</code> (97 + 11) are different numbers — the lowercase letters sit exactly 32 above the uppercase ones in the ASCII table (session 6), which is what <code>+ 32</code> exploits. The cast to <code>int</code> in the backwards loop matters: <code>length()</code> is unsigned, and an unsigned counter can never become negative, so <code>i &gt;= 0</code> would loop forever.</p></div>
 
-<div class="note-ct"><p><b>Bổ sung của CuongThai (không phải quy định của trường):</b> when you write a loop over an array, say out loud "from 0 to n minus 1" as you type the header. Nearly every array bug in the Practical Exam is one step past the end.</p></div>`,
+<div class="note-ct"><p><b>Added by CuongThai (not a university rule):</b> when you write a loop over an array, say out loud "from 0 to n minus 1" as you type the header. Nearly every array bug in the Practical Exam is one step past the end.</p></div>`,
     `<span class="eyebrow">PRF193 · Buổi 19 · CLO1, CLO2</span>
 <h2>Mảng và chuỗi</h2>
 <p class="lead">Học xong bài này bạn cất được nhiều giá trị cùng kiểu vào một khối có tên, duyệt chúng bằng vòng lặp, làm việc với ma trận, và xử lý văn bản bằng cả hai kiểu chuỗi mà C++ có — chuỗi C và <code>std::string</code>.</p>
@@ -5771,7 +5771,7 @@ const l42 = doc('prf193-4-2-struct',
     `<span class="eyebrow">PRF193 · Session 20 · CLO1, CLO2</span>
 <h2>Structures: one record, many fields</h2>
 <p class="lead">After this lesson you can design your own data type that holds several different kinds of value at once, keep a list of such records in an array, and pass records to functions without copying them.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 20 — "Structures"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 20 — "Structures"</p>
 
 <h3>An array is not enough</h3>
 <p>An array holds many values of <b>one</b> type. A student is not one type: an ID (text), a name (text), a birth year (<code>int</code>), an average mark (<code>double</code>). Three parallel arrays would work and would be a trap — nothing keeps <code>maSV[3]</code>, <code>hoTen[3]</code> and <code>diem[3]</code> describing the same person, and one sort would scramble them forever.</p>
@@ -6021,7 +6021,7 @@ int main() {
 <div class="out">x va y (trung ma, khac ten/diem): CUNG mot sinh vien<br><b>x va z (khac ma, trung ten/diem): KHAC nhau</b></div>
 <p>For a student record, identity is the student ID, not the name and certainly not the mark — which is exactly the rule the Lab 02 program in lesson 4.4 enforces when it refuses a duplicate ID.</p></div>
 
-<div class="note-ct"><p><b>Bổ sung của CuongThai (không phải quy định của trường):</b> name the struct after the real-world thing (<code>SinhVien</code>, <code>DonHang</code>), not after its shape (<code>Data</code>, <code>Info</code>). When the type is named for the thing, the fields almost name themselves and the code stops needing comments.</p></div>`,
+<div class="note-ct"><p><b>Added by CuongThai (not a university rule):</b> name the struct after the real-world thing (<code>SinhVien</code>, <code>DonHang</code>), not after its shape (<code>Data</code>, <code>Info</code>). When the type is named for the thing, the fields almost name themselves and the code stops needing comments.</p></div>`,
     `<span class="eyebrow">PRF193 · Buổi 20 · CLO1, CLO2</span>
 <h2>Struct: một bản ghi, nhiều trường</h2>
 <p class="lead">Học xong bài này bạn tự thiết kế được một kiểu dữ liệu chứa nhiều loại giá trị cùng lúc, giữ được một danh sách bản ghi trong mảng, và truyền bản ghi vào hàm mà không phải sao chép.</p>
@@ -6285,7 +6285,7 @@ const l43 = doc('prf193-4-3-enum',
     `<span class="eyebrow">PRF193 · Session 21 · CLO1, CLO2</span>
 <h2>Enumerations: named constants</h2>
 <p class="lead">After this lesson you can replace magic numbers with names the compiler checks, drive a <code>switch</code> with those names, and choose between the classic <code>enum</code> and the safer <code>enum class</code>.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 21 — "Enumerations"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 21 — "Enumerations"</p>
 
 <h3>The problem with 2</h3>
 <p>An order has a status, and there are four of them. You could store it as an <code>int</code> and remember that 0 means waiting, 1 means shipping, 2 means delivered, 3 means cancelled. Then a week later you read <code>if (donHang == 2)</code> and you have to go and look it up; a colleague writes <code>if (donHang == 5)</code> and nothing complains. Numbers with invented meanings are called <em>magic numbers</em> and they are a reliable source of bugs.</p>
@@ -6483,7 +6483,7 @@ int main() {
 <div class="out">Chu nhat -&gt; nghi<br>Thu hai -&gt; hoc/lam<br>Thu ba -&gt; hoc/lam<br>Thu tu -&gt; hoc/lam<br>Thu nam -&gt; hoc/lam<br>Thu sau -&gt; hoc/lam<br>Thu bay -&gt; nghi<br><b>Hom nay Thu sau, mai la Thu bay</b></div>
 <p><code>(homNay + 1) % 7</code> is why starting at 0 is convenient: the modulo wraps Saturday back round to Sunday with no special case. Had the days started at 1 the arithmetic would need <code>((d) % 7) + 1</code> and one more chance to get it wrong.</p></div>
 
-<div class="note-ct"><p><b>Bổ sung của CuongThai (không phải quy định của trường):</b> as soon as you write a comment explaining what a number means — <code>// 1 = shipping</code> — delete the comment and write an enum. The comment cannot be checked by anything; the enum is checked by the compiler on every build.</p></div>`,
+<div class="note-ct"><p><b>Added by CuongThai (not a university rule):</b> as soon as you write a comment explaining what a number means — <code>// 1 = shipping</code> — delete the comment and write an enum. The comment cannot be checked by anything; the enum is checked by the compiler on every build.</p></div>`,
     `<span class="eyebrow">PRF193 · Buổi 21 · CLO1, CLO2</span>
 <h2>Enum: hằng số có tên</h2>
 <p class="lead">Học xong bài này bạn thay được những con số vô danh bằng những cái tên mà trình biên dịch kiểm hộ, điều khiển <code>switch</code> bằng các tên đó, và chọn được giữa <code>enum</code> cổ điển với <code>enum class</code> an toàn hơn.</p>
@@ -6695,7 +6695,7 @@ const l44 = doc('prf193-4-4-lab02-luu-do',
     `<span class="eyebrow">PRF193 · Session 22–24 · CLO1, CLO2, CLO6</span>
 <h2>Lab 02 — designing the project's functions with flowcharts</h2>
 <p class="lead">After this lesson you can draw a correct flowchart for one function of your project, turn it into pseudo-code and then into working C++, and check your own diagram before you hand it in.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 22, 23, 24 — "Lab 02 - Project guide: Design project functions using flow chart". Nhiệm vụ sinh viên nguyên văn: "Design the functions of the project using flow chart". CLO1, CLO2, CLO6. QĐ 932/QĐ-ĐHFPT ngày 22/08/2025</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · sessions 22, 23, 24 — "Lab 02 - Project guide: Design project functions using flow chart". Student task, verbatim: "Design the functions of the project using flow chart". CLO1, CLO2, CLO6. Decision 932/QĐ-ĐHFPT of 22/08/2025</p>
 
 <h3>What FLM asks of you, and how it is graded</h3>
 <div class="kv-grid">
@@ -6706,7 +6706,7 @@ const l44 = doc('prf193-4-4-lab02-luu-do',
   <div class="kv"><span class="k">Pass criterion</span><span class="v">&gt; 0</span></div>
   <div class="kv"><span class="k">When it is marked</span><span class="v">at the beginning of the next session</span></div>
 </div>
-<p class="nhan">Nguồn: FLM · Syllabus 13190. Anything below that is marked as a CuongThai addition is not a school rule.</p>
+<p class="nhan">Source: FLM · Syllabus 13190. Anything below that is marked as a CuongThai addition is not a school rule.</p>
 <p>Two things follow from that table. The deliverable is <b>diagrams</b>, not a finished program — the grade is for the design. And the pass bar is above zero, so a diagram that exists and is honest scores; the reason people lose the mark is bringing nothing, or bringing a picture that does not match any function they could actually write.</p>
 
 <h3>The standard symbols — and only these</h3>
@@ -7199,7 +7199,7 @@ const l51 = doc('prf193-4-1-functions',
     `<span class="eyebrow">PRF193 · Session 25 · CLO1 · CLO2</span>
 <h2>Introducing functions</h2>
 <p class="lead">After this lesson you can split one long <code>main()</code> into named functions, say exactly what a function receives and what it gives back, and read a recursive function without guessing.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 25 — "Introducing Functions"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 25 — "Introducing Functions"</p>
 <p class="ghi-chu">FLM lists two student tasks for this session, word for word: "Divide the problem into multiple functions" and "Implement basic functions".</p>
 
 <h3>Why cut a program into functions</h3>
@@ -7621,7 +7621,7 @@ const l52 = doc('prf193-5-2-nap-chong',
     `<span class="eyebrow">PRF193 · Session 26 · CLO1 · CLO2</span>
 <h2>Function overloading and operator overloading</h2>
 <p class="lead">After this lesson you can give several functions the same name without confusing the compiler, predict which one a call picks, and teach <code>+</code>, <code>==</code> and <code>cout &lt;&lt;</code> how to work with your own struct.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 26 — "Function Overloading and Operator Overloading"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 26 — "Function Overloading and Operator Overloading"</p>
 
 <h3>One name, several versions</h3>
 <p>In ordinary language "open" works on a door, a bottle and a bank account — same verb, different action, and nobody is confused because the <em>object</em> tells you which one is meant. C++ does the same: several functions may share a name as long as their <b>parameter lists</b> differ, and the compiler picks by looking at the arguments you passed.</p>
@@ -7947,7 +7947,7 @@ const l53 = doc('prf193-5-3-function-template',
     `<span class="eyebrow">PRF193 · Session 27 · CLO1 · CLO2</span>
 <h2>Function templates</h2>
 <p class="lead">After this lesson you can write one function that works for <code>int</code>, <code>double</code>, <code>char</code> and <code>string</code> at once, and you can tell when a template is the right answer and when plain overloading is.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 27 — "Function Templates"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 27 — "Function Templates"</p>
 
 <h3>The problem overloading leaves behind</h3>
 <p>In lesson 5.2 you wrote <code>lonHon</code> for <code>int</code> and again for <code>double</code>. Look at the two bodies: they are <b>character for character identical</b>. Only the type names differ. Write it a third time for <code>char</code>, a fourth for <code>string</code>, and now a bug fix means four edits.</p>
@@ -8308,7 +8308,7 @@ const l54 = doc('prf193-4-2-exercise',
 <h2>Practice set: functions, recursion, templates</h2>
 <p class="lead">Six problems that get harder one step at a time. Do each one before opening its solution — reading a solution teaches you far less than failing at the problem first.</p>
 <div class="note-ct"><b>This is a CuongThai practice set, not a school assignment.</b> FLM's Syllabus 13190 gives sessions 25, 26 and 27 the topics "Introducing Functions", "Function Overloading and Operator Overloading" and "Function Templates", but it does not publish exercises for them. The six problems below were written by CuongThai to drill exactly those three sessions. Your class Lab and Assignment come from your own lecturer.</div>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 25–27 — "Introducing Functions", "Function Overloading and Operator Overloading", "Function Templates"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · sessions 25–27 — "Introducing Functions", "Function Overloading and Operator Overloading", "Function Templates"</p>
 <table>
   <thead><tr><th>#</th><th>Problem</th><th>Technique it drills</th><th>Session</th></tr></thead>
   <tbody>
@@ -8819,7 +8819,7 @@ const l61 = doc('prf193-6-1-con-tro',
     `<span class="eyebrow">PRF193 · Session 28 · CLO3</span>
 <h2>Pointers, pointers and arrays</h2>
 <p class="lead">After this lesson you can draw what a pointer holds, read <code>*p</code> and <code>&amp;x</code> without hesitating, and explain why an array passed to a function forgets its own length.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 28 — "Pointers, Pointers - Arrays"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 28 — "Pointers, Pointers - Arrays"</p>
 <p class="ghi-chu">FLM's task for this session, word for word: "Draw memory cells to explain pointers". So that is exactly what this lesson does first.</p>
 
 <h3>Memory is a street of numbered houses</h3>
@@ -9283,7 +9283,7 @@ const l62 = doc('prf193-6-2-pass-by-reference',
     `<span class="eyebrow">PRF193 · Session 29 · CLO3</span>
 <h2>Pass by reference</h2>
 <p class="lead">After this lesson you can choose between passing by value, by pointer and by reference on purpose, and you can say what each one costs.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 29 — "Pass by Reference"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 29 — "Pass by Reference"</p>
 
 <h3>A reference is a second name for the same thing</h3>
 <p>Someone whose passport says "Nguyen Van An" may be called "An" at home. Two names, one person — write on An's calendar and Nguyen Van An's calendar changes, because there is only one calendar. A C++ reference is exactly that: <code>int&amp; r = x;</code> makes <code>r</code> another name for <code>x</code>, not a copy of it.</p>
@@ -9657,7 +9657,7 @@ const l63 = doc('prf193-6-3-quan-ly-bo-nho',
     `<span class="eyebrow">PRF193 · Session 30 · CLO3</span>
 <h2>Managing memory</h2>
 <p class="lead">After this lesson you can create an array whose size is only known while the program runs, give the memory back correctly, and name the three ways this goes wrong.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 30 — "Managing Memory"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 30 — "Managing Memory"</p>
 
 <h3>Why <code>int a[n]</code> is not the answer</h3>
 <p>Everything you have declared so far had a size fixed when you typed it: <code>int a[100];</code>. If the user has 3 students you waste 97 slots; if they have 200 you are stuck. What you want is to decide the size <em>after</em> reading the number — and that needs a different kind of memory.</p>
@@ -10119,19 +10119,19 @@ const l64 = doc('prf193-6-4-lab03',
     `<span class="eyebrow">PRF193 · Sessions 31–32 · CLO3 · CLO6</span>
 <h2>Lab 03 — Project guide: implement the project functions</h2>
 <p class="lead">This lesson turns the flowcharts you drew in Lab 02 into working C++ — in an order that keeps the program compiling at every step, so you always have something to show.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 31–32 — "Lab 03 - Project guide: Implement the project functions"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · sessions 31–32 — "Lab 03 - Project guide: Implement the project functions"</p>
 
 <h3>What FLM says about Lab 03</h3>
 <p>These are the published facts, not advice:</p>
 <div class="kv-grid">
-  <div class="kv"><span class="k">Student task</span><span class="v">"Write code for the functions" <span class="badge">nguyên văn FLM</span></span></div>
+  <div class="kv"><span class="k">Student task</span><span class="v">"Write code for the functions" <span class="badge">FLM, verbatim</span></span></div>
   <div class="kv"><span class="k">Outcomes</span><span class="v"><span class="badge">CLO3</span> <span class="badge">CLO6</span></span></div>
   <div class="kv"><span class="k">Weight</span><span class="v">Labs are worth <b>20%</b> of the course total, spread over <b>5</b> labs</span></div>
   <div class="kv"><span class="k">Passing criterion</span><span class="v"><code>&gt; 0</code> — you must hand in something that works</span></div>
   <div class="kv"><span class="k">How it runs</span><span class="v">the lecturer guides in class, students do the work themselves, and it is marked at the start of the following session</span></div>
   <div class="kv"><span class="k">Sessions</span><span class="v">two sessions, 31 and 32, on the same lab</span></div>
 </div>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · QĐ 932/QĐ-ĐHFPT ngày 22/08/2025</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · Decision 932/QĐ-ĐHFPT of 22/08/2025</p>
 <div class="callout warn"><b>The actual project topic is set by your own lecturer</b> — student management, library, shop, parking lot, whatever your class was given. The syllabus does not publish it. So this lesson teaches the <em>method</em> and uses a student list as the worked example; map each step onto your own topic.</div>
 
 <h3>Do not start by typing <code>main</code></h3>
@@ -10565,7 +10565,7 @@ const l65 = doc('prf193-6-5-progress-test-1',
     `<span class="eyebrow">PRF193 · Session 33 · CLO1 · CLO2 · CLO3</span>
 <h2>Progress Test 1</h2>
 <p class="lead">This lesson tells you exactly what the school has published about Progress Test 1, then gives you a review table and a self-test so you can find your gaps before the test does.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 33 — "Progress Test 1"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 33 — "Progress Test 1"</p>
 
 <h3>The published facts</h3>
 <div class="kv-grid">
@@ -10576,7 +10576,7 @@ const l65 = doc('prf193-6-5-progress-test-1',
   <div class="kv"><span class="k">Option 2</span><span class="v">only for the Constructivism teaching approach, and only on the lecturer's proposal</span></div>
   <div class="kv"><span class="k">When</span><span class="v">right after the last session of that block of knowledge; the lecturer goes through the answers after marking</span></div>
 </div>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · QĐ 932/QĐ-ĐHFPT ngày 22/08/2025</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · Decision 932/QĐ-ĐHFPT of 22/08/2025</p>
 <p>PT1 sits at session 33, so its material is <b>sessions 1 to 32</b>: everything from your first <code>cout</code> to the memory management of session 30. 20–30 questions in 20–40 minutes is roughly one minute per question — fast enough that you must <em>know</em> the small facts, not work them out.</p>
 <div class="callout warn">The questions below were written by CuongThai in the format FLM publishes (multiple choice plus short answer). They are <b>not</b> a past paper and nobody can tell you what will be asked. Use them to locate what you do not know.</div>
 
@@ -10964,7 +10964,7 @@ const l71 = doc('prf193-5-1-oop-files',
     `<span class="eyebrow">PRF193 · Session 34 · CLO3</span>
 <h2>Classes and objects: data and behaviour in one block</h2>
 <p class="lead">After this lesson you can declare a <code>class</code>, create objects from it, define a member function outside the class using <code>::</code>, explain what <code>this</code> points at, and say why a class is more than a <code>struct</code>.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 34 — "Introducing Objects (Classes)"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 34 — "Introducing Objects (Classes)"</p>
 
 <h3>The problem a class solves</h3>
 <p>In session 20 you met <code>struct</code>: a box that holds several values under one name. A student record held a name and a mark. That was a real step forward — but notice what was still missing. The <em>rules</em> about that data lived somewhere else, in free functions, far away from the data itself.</p>
@@ -11352,7 +11352,7 @@ const l72 = doc('prf193-7-2-constructor',
     `<span class="eyebrow">PRF193 · Session 35 · CLO3</span>
 <h2>Constructors: an object that is born valid</h2>
 <p class="lead">After this lesson you can write default, parameterised, overloaded and copy constructors, use a member initialiser list and say why it is not the same as assigning in the body, and predict the order in which members are initialised.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 35 — "Constructors"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 35 — "Constructors"</p>
 
 <h3>The gap left by session 34</h3>
 <p>Last session ended on an uncomfortable note. <code>Circle c;</code> creates an object whose radius is whatever bytes happened to be lying in that memory. Every user of the class is then obliged to remember "call <code>setR</code> first, always, before anything else". One forgotten call and the program prints nonsense — with no error message at all.</p>
@@ -11804,7 +11804,7 @@ const l73 = doc('prf193-7-3-destructor',
     `<span class="eyebrow">PRF193 · Session 36 · CLO3</span>
 <h2>Destructors: the last thing an object does</h2>
 <p class="lead">After this lesson you can write a destructor, predict exactly when it runs and in what order for several objects, and pair <code>new</code> in a constructor with <code>delete</code> in a destructor so memory is never leaked.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 36 — "Destructors"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 36 — "Destructors"</p>
 
 <h3>Who cleans up?</h3>
 <p>A constructor is the object's first breath. A <strong>destructor</strong> is its last, and C++ runs it automatically too. You never call it by hand.</p>
@@ -11893,7 +11893,7 @@ int main() {
 <div class="out">truoc khoi<br>ctor : xin 5 o nho int<br>noi dung: 0 1 4 9 16 <br>sap ra khoi khoi -&gt;<br>dtor : tra lai 5 o nho int<br><b>da ra khoi khoi, bo nho tra xong tu dong</b></div>
 <p><code>main</code> contains no <code>delete</code> at all, and yet the memory is returned — the closing brace did it. Note <code>delete[]</code> with brackets, because the memory was taken with <code>new int[size]</code>; mixing <code>new[]</code> with plain <code>delete</code> is undefined behaviour. Chapter 10 of this course goes deeper into RAII and the standard library types that apply it for you.</p>
 
-<div class="note-ct"><p><strong>Bổ sung của CuongThai (không phải quy định của trường):</strong> a class that owns a raw pointer also needs a copy constructor and an assignment operator, otherwise copying it makes two objects point at the same memory and both destructors free it — the "double free" below. The C++ community calls this the <em>Rule of Three</em>. PRF193 does not require it; if your Lab 04 class owns a pointer, the simplest safe answer is to store a <code>vector</code> instead (session 43) and let the standard library handle ownership.</p></div>
+<div class="note-ct"><p><strong>Added by CuongThai (not a university rule):</strong> a class that owns a raw pointer also needs a copy constructor and an assignment operator, otherwise copying it makes two objects point at the same memory and both destructors free it — the "double free" below. The C++ community calls this the <em>Rule of Three</em>. PRF193 does not require it; if your Lab 04 class owns a pointer, the simplest safe answer is to store a <code>vector</code> instead (session 43) and let the standard library handle ownership.</p></div>
 
 <div class="pitfall"><b>The destructor does not free member pointers by itself.</b> Destroying <code>int* data</code> destroys the <em>pointer</em> (8 bytes); the array it pointed at stays allocated forever unless you write <code>delete[] data;</code>. <b>Double free.</b> Copy an object that owns a pointer, and two destructors will free the same block. The second <code>delete</code> corrupts the heap — the crash often appears much later, somewhere innocent. <b>Calling the destructor by hand.</b> <code>obj.~Tracer();</code> compiles, and then the automatic call happens as well, destroying the same object twice. Never do it. <b>Deleting through a base pointer without a virtual destructor.</b> Only the base part is destroyed and the derived part leaks silently — this is session 41's topic, and it is the single most common OOP memory bug.</p></div>
 
@@ -12096,7 +12096,7 @@ const l74 = doc('prf193-7-4-access-encapsulation',
     `<span class="eyebrow">PRF193 · Sessions 37–38 · CLO4</span>
 <h2>Access modifiers and encapsulation</h2>
 <p class="lead">After these two sessions you can choose <code>private</code>, <code>protected</code> or <code>public</code> for every member on purpose, write getters and setters that actually protect the data, and split one class across a <code>.h</code> and a <code>.cpp</code> file and compile both together.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 37 — "Access Modifiers" (nhiệm vụ SV: "Separate class to individual files") · buổi 38 — "Encapsulation"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 37 — "Access Modifiers" (student task: "Separate class to individual files") · session 38 — "Encapsulation"</p>
 
 <h3>Three labels, one question: who is allowed to touch this?</h3>
 <table>
@@ -12285,7 +12285,7 @@ int main() {
 </code></pre>
 <div class="out">&nbsp;&nbsp;TU CHOI diem 11 cho Cuong<br>--- Danh sach ---<br>SE01 | An | 8.5 | DAT<br>SE02 | Binh | 4 | KHONG DAT<br>SE03 | Cuong | 0 | KHONG DAT<br>Sau khi sua diem Cuong:<br><b>SE03 | Cuong | 7.5 | DAT</b></div>
 <p>The rejection message appears <em>before</em> the header line, because <code>Student c("SE03", "Cuong", 11.0)</code> runs its constructor before <code>main</code> reaches the <code>cout</code> below it. Cuong's mark stayed at the safe 0 the constructor gave it.</p>
-<div class="note-ct"><p><strong>Bổ sung của CuongThai:</strong> this example spells out <code>std::</code> instead of <code>using namespace std;</code> — deliberately. A <code>using namespace</code> line inside a header file is inherited by every file that includes it, and that is how name collisions start in real projects. Keep headers clean; if you want the shortcut, put <code>using namespace std;</code> in a <code>.cpp</code> file only. In Dev-C++ add both <code>.cpp</code> files to one Project (File → New → Project), not two separate windows.</p></div>
+<div class="note-ct"><p><strong>Added by CuongThai:</strong> this example spells out <code>std::</code> instead of <code>using namespace std;</code> — deliberately. A <code>using namespace</code> line inside a header file is inherited by every file that includes it, and that is how name collisions start in real projects. Keep headers clean; if you want the shortcut, put <code>using namespace std;</code> in a <code>.cpp</code> file only. In Dev-C++ add both <code>.cpp</code> files to one Project (File → New → Project), not two separate windows.</p></div>
 
 <div class="pitfall"><b>class defaults to private, struct defaults to public.</b> Copy a <code>struct</code> and change the keyword to <code>class</code> and every member instantly becomes unreachable, with errors that point at <code>main</code> rather than at the class. <b>Defining a function body in the header.</b> A non-inline body in <code>Student.h</code> gets compiled once per including <code>.cpp</code>, and the linker reports "duplicate symbol". Bodies go in the <code>.cpp</code>; only very short ones stay in the class braces, where they are implicitly inline. <b>Forgetting <code>Student::</code>.</b> Writing <code>bool setMark(double m)</code> in the <code>.cpp</code> defines a brand-new free function, not the member — and then the linker says the member is undefined. <b>Compiling only <code>main.cpp</code>.</b> <code>g++ main.cpp</code> alone gives "undefined symbols" for everything in <code>Student.cpp</code>; list every <code>.cpp</code>. Never put a <code>.h</code> on the compile line.</p></div>
 
@@ -12512,7 +12512,7 @@ const l75 = doc('prf193-7-5-const-object',
     `<span class="eyebrow">PRF193 · Session 39 · CLO4</span>
 <h2>const objects and const member functions</h2>
 <p class="lead">After this lesson you can mark every reading function <code>const</code>, explain why a <code>const</code> object refuses to call a non-const function, pass big objects as <code>const Type&amp;</code> instead of copying them, and read the compiler error this produces when you get it wrong.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 39 — "Const Objects" (nhiệm vụ SV: "Implement const object in class")</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 39 — "Const Objects" (student task: "Implement const object in class")</p>
 
 <h3>A promise the compiler enforces</h3>
 <p>You met <code>const</code> in session 6 for values that must not change: <code>const double PI = 3.14159;</code>. On a class there are three places it appears, and each says something different.</p>
@@ -12754,7 +12754,7 @@ const l76 = doc('prf193-7-6-ke-thua',
     `<span class="eyebrow">PRF193 · Session 40 · CLO4</span>
 <h2>Inheritance: building on a class you already have</h2>
 <p class="lead">After this lesson you can derive one class from another, call the base constructor from the initialiser list, predict the construction and destruction order of a two-level hierarchy, and decide correctly between inheritance ("is-a") and composition ("has-a").</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 40 — "Inheritance"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 40 — "Inheritance"</p>
 
 <h3>The duplication problem</h3>
 <p>Suppose you write a <code>Dog</code> class: name, age, <code>eat()</code>, <code>sleep()</code>, <code>speak()</code>. Then a <code>Cat</code> class: name, age, <code>eat()</code>, <code>sleep()</code>, <code>speak()</code>. Then a <code>Bird</code>. Almost everything is identical; only <code>speak()</code> really differs. Copy-paste three times and you now have three places to fix when <code>eat()</code> gets a bug — and the day will come when you fix two of them.</p>
@@ -13148,7 +13148,7 @@ const l77 = doc('prf193-7-7-da-hinh',
     `<span class="eyebrow">PRF193 · Session 41 · CLO4</span>
 <h2>Polymorphism: one call, many behaviours</h2>
 <p class="lead">After this lesson you can make a function <code>virtual</code>, hold different derived objects behind one base pointer and get the right behaviour from each, write an abstract class with pure virtual functions, and explain — with output as proof — why a base class with virtual functions needs a virtual destructor.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 41 — "Polymorphism"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 41 — "Polymorphism"</p>
 
 <div class="callout warn"><p><b>A note on the official 60-session plan.</b> In the FLM session table the "student tasks" column of three sessions does not line up with those sessions' own topics: session 41 is titled <i>Polymorphism</i> but its task reads "Implement constructors and destructors"; session 42 is titled <i>Exceptions</i> but its task reads "Implement scope control in class"; session 43 is titled <i>Data Structures and STL</i> but its task reads "Implement inheritance". This site teaches each session by its <b>topic</b> (41 = polymorphism, 42 = exceptions, 43 = STL), and keeps the original table unchanged in Section 0 so you can compare it against the copy your class was given. If your lecturer asks you to follow the task column instead, follow your lecturer.</p></div>
 
@@ -13650,7 +13650,7 @@ const l78 = doc('prf193-7-8-exception',
     `<span class="eyebrow">PRF193 · Session 42 · CLO4</span>
 <h2>Exceptions: reporting a failure the caller cannot ignore</h2>
 <p class="lead">After this lesson you can <code>throw</code> a standard exception, catch it by reference and read <code>e.what()</code>, order several <code>catch</code> blocks correctly, use <code>catch (...)</code> as a last resort, and say when a return code is the better tool.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 42 — "Exceptions"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 42 — "Exceptions"</p>
 
 <h3>Why not just return -1?</h3>
 <p>Consider a function that divides two numbers. What should it return when the divisor is 0? Any number you pick is a lie: <code>-1</code> is a perfectly good quotient. You could print a message and return anyway, but then the caller carries on with a wrong value. You could return a <code>bool</code> and pass the result through a reference parameter — workable, but now every call site is three lines, and a caller who forgets to check the <code>bool</code> gets garbage with no complaint.</p>
@@ -13739,7 +13739,7 @@ int main() {
 <div class="out">10 / 4 = 2.5<br>10 / 0 = bat runtime_error: chia cho 0<br>readAge(20) = 20<br>readAge(200) = bat invalid_argument: tuoi khong hop le: 200<br>v.at(1) = 20<br>v.at(9) = bat out_of_range, e.what() = vector<br>catch(...) bat moi thu con lai<br><b>chuong trinh ket thuc BINH THUONG</b></div>
 <p>Read line two carefully: <code>10 / 0 = </code> was already printed before <code>safeDiv</code> threw, so the message lands on the same line. That is not a formatting mistake — it is real evidence that <code>cout</code> had run and the rest of the statement never did. The line "DONG NAY KHONG BAO GIO CHAY" is absent, as promised.</p>
 <p><code>throw 42</code> throws an <code>int</code>, which is not derived from <code>std::exception</code>, so the first <code>catch</code> could not take it and <code>catch (...)</code> did. And the whole program still ends normally: a caught exception is not a crash.</p>
-<div class="note-ct"><p><strong>Bổ sung của CuongThai:</strong> the text of <code>e.what()</code> for a library exception is not standardised. On macOS (libc++) <code>vector::at</code> reports just <code>vector</code>, as above; with GNU libstdc++ on Linux or Dev-C++ the same line prints a long sentence such as "vector::_M_range_check: __n (which is 9) &gt;= this-&gt;size() (which is 3)". Never write code that compares <code>e.what()</code> against a fixed string — catch the <em>type</em> instead.</p></div>
+<div class="note-ct"><p><strong>Added by CuongThai:</strong> the text of <code>e.what()</code> for a library exception is not standardised. On macOS (libc++) <code>vector::at</code> reports just <code>vector</code>, as above; with GNU libstdc++ on Linux or Dev-C++ the same line prints a long sentence such as "vector::_M_range_check: __n (which is 9) &gt;= this-&gt;size() (which is 3)". Never write code that compares <code>e.what()</code> against a fixed string — catch the <em>type</em> instead.</p></div>
 
 <h3>Destructors still run while an exception travels</h3>
 <p>This is what makes exceptions usable: on its way out, C++ destroys every fully-constructed local object in each scope it leaves. That is called stack unwinding, and it is why RAII (session 36) matters so much — an object that frees its resource in its destructor is safe even along the failure path.</p>
@@ -14046,7 +14046,7 @@ const l79 = doc('prf193-7-9-stl-vector',
     `<span class="eyebrow">PRF193 · Session 43 · CLO4</span>
 <h2>STL vector: the array that grows itself</h2>
 <p class="lead">After this lesson you can store a variable number of values in a <code>vector</code>, walk it three different ways, sort and search it with one line from <code>&lt;algorithm&gt;</code>, hold your own class inside it, and explain why <code>push_back</code> can invalidate pointers you were keeping.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 43 — "Data Structures and STL"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 43 — "Data Structures and STL"</p>
 
 <h3>Everything wrong with a fixed array</h3>
 <p>Chapter 4 gave you <code>int a[100];</code>. It has two problems that never go away: 100 is a guess (too small breaks, too large wastes), and the array does not know its own length, so you must carry a separate <code>n</code> everywhere and keep the two in step by hand. Chapter 6 offered <code>new int[n]</code>, which fixes the guess but adds the duty to <code>delete[]</code> on every exit path — including the ones an exception takes (session 42).</p>
@@ -14458,7 +14458,7 @@ const l710 = doc('prf193-7-10-stl-map-set',
     `<span class="eyebrow">PRF193 · Session 44 · CLO4</span>
 <h2>STL map and set</h2>
 <p class="lead">After this lesson you can look a value up by any kind of key with <code>map</code>, keep a duplicate-free collection with <code>set</code>, walk a map through <code>first</code> and <code>second</code>, count frequencies in three lines, and avoid the trap where reading a map <em>adds</em> to it.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 44 — "STL - Map, Set"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 44 — "STL - Map, Set"</p>
 
 <h3>When an index is not the right question</h3>
 <p>A <code>vector</code> answers "what is at position 5?". Real programs usually ask something else: "what is An's age?", "how many times does the word <i>mot</i> appear?", "have I already seen this student ID?". With a vector you answer those by scanning every element, and the scan gets slower as the data grows.</p>
@@ -14824,7 +14824,7 @@ const l711 = doc('prf193-7-11-multithread',
     `<span class="eyebrow">PRF193 · Session 45 · CLO4</span>
 <h2>Multithreading: doing two things at once</h2>
 <p class="lead">After this lesson you can start a <code>std::thread</code>, pass arguments to it, wait for it with <code>join</code>, protect shared data with a <code>mutex</code>, and recognise a race condition from the symptom that a program gives a different answer every time you run it.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 45 — "Multithread"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 45 — "Multithread"</p>
 
 <h3>One cook, or four?</h3>
 <p>Every program you have written so far has one thread of execution: one statement at a time, in order. That is fine until part of the work has to <em>wait</em> — for a file, for the network, for the user — while the rest could be getting on. And it wastes hardware: the machine these examples were measured on reports 10 hardware cores, and a single-threaded program uses one of them.</p>
@@ -15166,7 +15166,7 @@ const l712 = doc('prf193-7-12-lab04',
     `<span class="eyebrow">PRF193 · Sessions 46–48 · CLO4 · CLO6</span>
 <h2>Lab 04 — OOP and STL in your project</h2>
 <p class="lead">Three sessions of guided lab work: take the procedural code you wrote for Lab 03 and rebuild it around classes and STL containers, with no loss of functionality and no manual memory management left.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 46–48 — "Lab 04 - Project guide: Implement the project functions (contd): OOP and STL" · nhiệm vụ SV: "Write code" · CLO4, CLO6</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · sessions 46–48 — "Lab 04 - Project guide: Implement the project functions (contd): OOP and STL" · student task: "Write code" · CLO4, CLO6</p>
 
 <h3>What the school says about labs</h3>
 <div class="kv-grid">
@@ -15176,7 +15176,7 @@ const l712 = doc('prf193-7-12-lab04',
   <div class="kv"><span class="k">Format</span><span class="v">lecturer guides in class, you write the code</span></div>
   <div class="kv"><span class="k">Marking</span><span class="v">at the beginning of the following session</span></div>
 </div>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · QĐ 932/QĐ-ĐHFPT ngày 22/08/2025</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · Decision 932/QĐ-ĐHFPT of 22/08/2025</p>
 <p>The <em>specific</em> project topic is set by your own lecturer — the syllabus does not publish one, and this site will not invent one. What the syllabus does fix is the technical content of Lab 04: OOP and STL. Everything below applies whatever the domain of your project is.</p>
 
 <h3>Before and after</h3>
@@ -15315,7 +15315,7 @@ int main() {
 <b>6. Clean build.</b> <code>g++ -std=c++17 -Wall -Wextra *.cpp -o app</code> with no warnings.<br>
 <b>7. Names that read.</b> <code>StudentManager</code>, <code>findById</code>, <code>average</code> — not <code>QLSV</code>, <code>f1</code>, <code>tb</code>.<br>
 <b>8. Able to explain it.</b> The lab is marked in person at the start of the next session; be ready to say why each class exists and why you chose <code>vector</code> or <code>map</code> in each place.</p></div>
-<div class="note-ct"><p><strong>Bổ sung của CuongThai (không phải quy định của trường):</strong> do not rewrite from a blank file. Copy Lab 03, get it compiling again, then convert <em>one</em> thing at a time and rerun after each step: array → <code>vector</code> first, then functions → class, then the linear search → <code>map</code>. If something breaks you know exactly which step did it. A rewrite from zero is how a working Lab 03 becomes a non-compiling Lab 04 the night before marking.</p></div>
+<div class="note-ct"><p><strong>Added by CuongThai (not a university rule):</strong> do not rewrite from a blank file. Copy Lab 03, get it compiling again, then convert <em>one</em> thing at a time and rerun after each step: array → <code>vector</code> first, then functions → class, then the linear search → <code>map</code>. If something breaks you know exactly which step did it. A rewrite from zero is how a working Lab 03 becomes a non-compiling Lab 04 the night before marking.</p></div>
 
 <h3>Exercise</h3>
 <p><b>E1.</b> Extend the manager above with a <code>remove(const string&amp; id)</code> that deletes one student and keeps the index valid, and a <code>countPassed()</code>.</p>
@@ -15628,7 +15628,7 @@ const l81 = doc('prf193-8-1-stream-io',
     `<span class="eyebrow">PRF193 · Session 49 · CLO5</span>
 <h2>Stream I/O: how a program talks to a file</h2>
 <p class="lead">After this lesson you can create a file from your program, write data into it, read it back line by line and close it — and you will always check that the open actually worked instead of silently throwing the data away.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 49 — "Files/Streaming: Stream I/O"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 49 — "Files/Streaming: Stream I/O"</p>
 
 <h3>A stream is a pipe of characters</h3>
 <p>Picture a water pipe. You never see the whole river at once; you see whatever flows past right now, one drop after another. A <strong>stream</strong> is that idea applied to characters: a one-way channel that carries characters from somewhere into your program, or from your program out to somewhere.</p>
@@ -15886,7 +15886,7 @@ int main() {
 <p>Prefer the C++ streams in this course: no format strings to mismatch, and <code>string</code> works directly. Note how the C loop is written — <code>while (fscanf(...) == 2)</code> checks the <em>number of items actually read</em>, which is the C equivalent of putting the read in the condition.</p>
 
 <div class="pitfall"><b>No open check.</b> Reading a missing file gives you zeros and empty strings, not a crash — your bug will look like a maths bug. <b><code>while (!fin.eof())</code>.</b> Always one pass too many: an extra blank line, a repeated last value, a wrong count. <b>Plain <code>ofstream</code> on an existing file.</b> It truncates; use <code>ios::app</code> to add. <b>Forgetting <code>close()</code>.</b> Buffered characters may never reach disk if the program dies — and you cannot reopen the file for reading while it is still open for writing in some environments. <b>Wrong folder.</b> <code>"diem.txt"</code> is relative to where the program runs, so "the file was not created" usually means "the file is in a folder you are not looking at".</div>
-<div class="note-ct">Bổ sung của CuongThai (không phải quy định của trường): when a read is misbehaving, print the file back out first (<code>while (getline(fin, line)) cout &lt;&lt; "[" &lt;&lt; line &lt;&lt; "]" &lt;&lt; endl;</code>). The brackets show trailing spaces and empty lines that your eyes cannot see in Notepad, and half of all "file bugs" are visible immediately.</div>
+<div class="note-ct">Added by CuongThai (not a university rule): when a read is misbehaving, print the file back out first (<code>while (getline(fin, line)) cout &lt;&lt; "[" &lt;&lt; line &lt;&lt; "]" &lt;&lt; endl;</code>). The brackets show trailing spaces and empty lines that your eyes cannot see in Notepad, and half of all "file bugs" are visible immediately.</div>
 
 <h3>Exercise</h3>
 <p><b>E1.</b> Write a program that creates a small text file (4 lines, one of them empty), then reads it back and reports the number of lines, the number of words and the number of characters — without using any library beyond <code>&lt;fstream&gt;</code> and <code>&lt;string&gt;</code>.</p>
@@ -16257,7 +16257,7 @@ const l82 = doc('prf193-8-2-xu-ly-file',
     `<span class="eyebrow">PRF193 · Session 50 · CLO5</span>
 <h2>Processing files: records in, records out</h2>
 <p class="lead">After this lesson you can load a file of records into a <code>vector</code> of structs, add / edit / delete a record, choose between a text file and a binary file for a reason, and jump straight to record number k without reading the ones before it.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 50 — "Files/Streaming: Processing Files"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 50 — "Files/Streaming: Processing Files"</p>
 
 <h3>Real data is a table, so a file is a list of records</h3>
 <p>Lesson 8.1 wrote loose words and numbers. Real programs store <em>records</em>: one student, one product, one task — each with several fields. The simplest and most common format on disk is <strong>CSV</strong>: one record per line, fields separated by commas.</p>
@@ -16555,7 +16555,7 @@ int main() {
 <p>Record [2] was changed from 9.25 to 10 by writing 40 bytes at offset 80, and records [0], [1], [3] were never touched — no rewriting of the whole file. That is the point of random access, and the reason a binary format is worth its downsides when a file is big. Note the stream: <code>fstream</code> with <code>ios::in | ios::out | ios::binary</code>, because you need to read <em>and</em> write the same file.</p>
 
 <div class="pitfall"><b>Forgetting <code>ios::binary</code> on Windows.</b> In text mode Windows turns every byte 10 into the pair 13,10 on the way out and back again on the way in — so a <code>double</code> whose bytes happen to contain 10 or 13 comes back corrupted, and your record sizes stop matching. <b>Mixing <code>&lt;&lt;</code> with <code>write()</code>.</b> One writes characters, the other writes bytes; a file with both is unreadable by either loop. <b>Trusting <code>sizeof</code> across compilers.</b> Padding rules differ, so a <code>.dat</code> written by Dev-C++ may not be readable by another compiler — never ship a binary file as an exchange format. <b><code>std::string</code> inside a binary record.</b> You save a pointer and read back rubbish. <b>Editing a text file in place with <code>seekp</code>.</b> It only works if the new text has exactly the same length; otherwise you overwrite the next record. Rewrite the whole text file instead.</div>
-<div class="note-ct">Bổ sung của CuongThai (không phải quy định của trường): for a semester project, keep the data in CSV. You can open it in Excel, fix a typo by hand, paste it in a bug report, and diff two versions. Use binary only when the assignment explicitly asks for <code>write</code>/<code>read</code> or random access — then say so in your report.</div>
+<div class="note-ct">Added by CuongThai (not a university rule): for a semester project, keep the data in CSV. You can open it in Excel, fix a typo by hand, paste it in a bug report, and diff two versions. Use binary only when the assignment explicitly asks for <code>write</code>/<code>read</code> or random access — then say so in your report.</div>
 
 <h3>Exercise</h3>
 <p><b>E1.</b> A file <code>bang_diem.csv</code> holds lines <code>subject,credits,mark</code>. Read it, compute the credit-weighted average (sum of mark×credits divided by total credits) and write the result to <code>ket_qua.txt</code>. Prove it worked by reading the result file back.</p>
@@ -17004,7 +17004,7 @@ const l83 = doc('prf193-8-3-file-string',
     `<span class="eyebrow">PRF193 · Session 51 · CLO5</span>
 <h2>Strings and streams: cutting text up, and lining it up</h2>
 <p class="lead">After this lesson you can split any line of text into words or comma-separated fields, convert text to numbers safely, print a table whose columns actually line up, and you will never again lose a name to the newline left behind by <code>cin &gt;&gt;</code>.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 51 — "Files/Streaming: Strings"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 51 — "Files/Streaming: Strings"</p>
 
 <h3>A stringstream is a stream whose file is a string</h3>
 <p>You already have two skills: you can pull values out of a stream with <code>&gt;&gt;</code>, and you can push values into one with <code>&lt;&lt;</code>. <code>&lt;sstream&gt;</code> gives you a stream whose far end is not the keyboard and not a file, but a <code>string</code> sitting in memory. So all of the stream machinery becomes a text-processing tool.</p>
@@ -17265,7 +17265,7 @@ int main() {
 <p><code>ignore(10000, '\\n')</code> means "throw away up to 10000 characters, or until a newline, whichever comes first". Use <code>getline</code> (not <code>&gt;&gt;</code>) whenever the value may contain spaces — names, addresses, titles — and remember that <code>&gt;&gt;</code> would have given you only "Nguyen".</p>
 
 <div class="pitfall"><b><code>stoi</code> on empty or non-numeric text.</b> It throws; an uncaught exception ends the program with no message your user understands. Wrap it in <code>try</code>/<code>catch</code>, or validate with a stream first. <b>Reusing a stringstream without <code>clear()</code>.</b> Everything after the first failure silently does nothing. <b><code>setprecision</code> without <code>fixed</code>.</b> You get significant digits, not decimals — marks printed as 8.5 become 8 or 8.50000 depending on the number. <b><code>setw</code> once for a whole row.</b> It applies to one item; the rest of the row is unaligned. <b>Missing <code>cin.ignore()</code>.</b> The next <code>getline</code> returns empty and your program looks frozen or looks like it skipped a question.</div>
-<div class="note-ct">Bổ sung của CuongThai (không phải quy định của trường): a CSV field must not contain the separator. If a student types a name with a comma in it, your file gains a phantom field and the whole record shifts. For coursework the honest fix is to refuse the comma when reading input ("name must not contain a comma") — writing a full quoted-CSV parser is out of scope for PRF193.</div>
+<div class="note-ct">Added by CuongThai (not a university rule): a CSV field must not contain the separator. If a student types a name with a comma in it, your file gains a phantom field and the whole record shifts. For coursework the honest fix is to refuse the comma when reading input ("name must not contain a comma") — writing a full quoted-CSV parser is out of scope for PRF193.</div>
 
 <h3>Exercise</h3>
 <p><b>E1.</b> Given a sentence in a <code>string</code>, print every whole number it contains and their sum. A "number" means a word that is entirely digits — <code>3</code> counts, <code>3kg</code> does not.</p>
@@ -17599,7 +17599,7 @@ const l84 = doc('prf193-8-4-lab05-kiem-thu',
     `<span class="eyebrow">PRF193 · Session 52–54 · CLO2–CLO6</span>
 <h2>Lab 05 — File and Testing</h2>
 <p class="lead">This is the last lab of the course. You add persistence to your project — the list survives closing the program — and then you do the part that separates a finished program from a demo: you test it, on purpose, with cases designed to break it.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 52–54 — "Lab 05 - Project guide: Implement the project functions (contd): File and Testing" · QĐ 932/QĐ-ĐHFPT ngày 22/08/2025</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · sessions 52–54 — "Lab 05 - Project guide: Implement the project functions (contd): File and Testing" · Decision 932/QĐ-ĐHFPT of 22/08/2025</p>
 
 <h3>What FLM says about the labs</h3>
 <table>
@@ -17908,11 +17908,11 @@ int main() {
 <div class="pitfall"><b>Testing only the happy path.</b> Everything works when the file exists and the data is clean — that proves nothing. <b>Printing inside business functions.</b> A function that prints cannot be asserted on; return a value and print in <code>main</code>. <b>Tests that depend on each other's leftovers.</b> If test 3 only passes because test 2 created a file, running test 3 alone fails. Create what you need inside the test. <b>Comparing doubles with <code>==</code>.</b> <code>50.0</code> is fine here, but <code>0.1+0.2 == 0.3</code> is false; compare with a tolerance. <b>Leaving <code>assert</code>s that print nothing.</b> A silent pass looks the same as no test at all — print the case name.</div>
 
 <h3>Checklist before you submit</h3>
-<div class="note-ct">Bổ sung của CuongThai (không phải quy định của trường): compiles with no warnings · runs from a folder with no data file · saves and reloads without losing a single record · every menu option tried once · the nine edge cases above tried · no <code>system("pause")</code> or absolute paths like <code>C:\\Users\\...</code> · the test program included in the submission · the test case table filled in with real "Actual" values, not copies of "Expected".</div>
+<div class="note-ct">Added by CuongThai (not a university rule): compiles with no warnings · runs from a folder with no data file · saves and reloads without losing a single record · every menu option tried once · the nine edge cases above tried · no <code>system("pause")</code> or absolute paths like <code>C:\\Users\\...</code> · the test program included in the submission · the test case table filled in with real "Actual" values, not copies of "Expected".</div>
 
 <h3>And the project mark itself</h3>
 <p>FLM defines a separate grade component: <strong>Final Project Evaluation = <span class="badge">20%</span></strong>, an oral presentation of <span class="badge">30 minutes per group</span> in front of a panel of at least two teachers, marked with the university's rubric; the mark is the average of the teachers' marks. So the file-handling work you do in Lab 05 is marked twice — once as Lab 05, once as part of the project you will defend.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · QĐ 932/QĐ-ĐHFPT ngày 22/08/2025</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · Decision 932/QĐ-ĐHFPT of 22/08/2025</p>
 
 <h3>Exercise</h3>
 <p><b>E1.</b> Add one more business rule to the task list — a task may not be marked done twice — and write the two assertions that prove it: the first <code>danhDauXong</code> returns true, the second returns false.</p>
@@ -18329,7 +18329,7 @@ const l91 = doc('prf193-9-1-on-tap-oop',
     `<span class="eyebrow">PRF193 · Session 55 · CLO4</span>
 <h2>Review: OOP in C++</h2>
 <p class="lead">One session to put the whole object-oriented half of the course back in order: what each concept is, the one line of syntax that expresses it, and the mistake that costs marks. Then you read one program that uses nearly all of it, and you hunt five bugs.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 55 — "Review: OOP in C++"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 55 — "Review: OOP in C++"</p>
 <p class="ghi-chu">Where the OOP block sits in the 60-session plan: FLM puts it between Progress Test 1 (session 33) and the files block that starts at session 49 — sessions 34–48. The exact session of each individual topic is in the syllabus session plan.</p>
 
 <h3>The whole thing on one page</h3>
@@ -18850,7 +18850,7 @@ const l92 = doc('prf193-9-2-on-tap-file',
     `<span class="eyebrow">PRF193 · Session 56 · CLO5</span>
 <h2>Review: streams and files</h2>
 <p class="lead">Everything from sessions 49–54 in one place, plus the program that Progress Test 2 and the Practical Exam are most likely to ask for: read a file, compute something, write the result to another file.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 56 — "Review: Streams and Files"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 56 — "Review: Streams and Files"</p>
 
 <h3>The file half on one page</h3>
 <table>
@@ -19317,7 +19317,7 @@ const l93 = doc('prf193-9-3-progress-test-2',
     `<span class="eyebrow">PRF193 · Session 57 · CLO1–CLO5</span>
 <h2>Progress Test 2</h2>
 <p class="lead">Session 57 is a real graded test. This lesson tells you exactly what FLM publishes about its shape, how to spend the minutes, and gives you a practice paper in the same format with full answers.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 57 — "Progress Test 2" · QĐ 932/QĐ-ĐHFPT ngày 22/08/2025</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · session 57 — "Progress Test 2" · Decision 932/QĐ-ĐHFPT of 22/08/2025</p>
 
 <h3>What FLM publishes</h3>
 <table>
@@ -19345,7 +19345,7 @@ const l93 = doc('prf193-9-3-progress-test-2',
 </div>
 
 <h3>Practice paper</h3>
-<div class="note-ct">Bổ sung của CuongThai (không phải quy định của trường): the paper below was written by CuongThai in the format FLM publishes (multiple choice + short answer). It is NOT a past paper and not the school's test. Use it to find your gaps; do not expect these exact questions.</div>
+<div class="note-ct">Added by CuongThai (not a university rule): the paper below was written by CuongThai in the format FLM publishes (multiple choice + short answer). It is NOT a past paper and not the school's test. Use it to find your gaps; do not expect these exact questions.</div>
 <p><b>Part A — 12 multiple choice.</b> One correct answer each.</p>
 <p><b>A1.</b> In <code>class SinhVien { double diem; };</code>, what is the access level of <code>diem</code>?<br>(a) public (b) private (c) protected (d) it does not compile</p>
 <p><b>A2.</b> What makes a class abstract?<br>(a) it has a destructor (b) it has at least one pure virtual method (c) it has no constructor (d) it is inherited from</p>
@@ -19582,7 +19582,7 @@ const l94 = doc('prf193-9-4-on-thi-cuoi-ky',
     `<span class="eyebrow">PRF193 · Session 58–60 · CLO1–CLO5</span>
 <h2>Final Review</h2>
 <p class="lead">Three sessions to close the course. This lesson puts the five grade components and their pass criteria in one table, shows how the total is actually computed, and turns the CLOs into a revision list you can tick off.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · buổi 58–60 — "Final Review"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · sessions 58–60 — "Final Review"</p>
 
 <h3>The five grade components</h3>
 <table>
@@ -19596,11 +19596,11 @@ const l94 = doc('prf193-9-4-on-thi-cuoi-ky',
   </tbody>
 </table>
 <p>Two more rules from the same source: the scale is out of 10 and the <strong>minimum average to pass the course is 5</strong>; and you must attend <strong>at least 80%</strong> of the sessions to sit the final exam. Also: <strong>more than 70% of the TE questions are new each semester</strong>.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · QĐ 932/QĐ-ĐHFPT ngày 22/08/2025</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · Decision 932/QĐ-ĐHFPT of 22/08/2025</p>
 <p>Where the 150 hours of the course go, per FLM: 45 hours in class + 1 hour of final exam + 85 minutes of practical exam + 4.5 hours of project presentation + 98.1 hours of self-study. Read that last number again — two thirds of this course happens outside the classroom, and the exams are built on the assumption that you spent it.</p>
 
 <h3>How the total is computed — a worked example</h3>
-<div class="note-ct">Bổ sung của CuongThai (không phải quy định của trường): the numbers below are an illustration of the arithmetic, not anyone's real marks.</div>
+<div class="note-ct">Added by CuongThai (not a university rule): the numbers below are an illustration of the arithmetic, not anyone's real marks.</div>
 <p>Suppose Final Project 7, Labs 8, PE 6, Progress Test 5, TE 6:</p>
 <div class="formula">7 × 20% + 8 × 20% + 6 × 30% + 5 × 10% + 6 × 20% = 1.4 + 1.6 + 1.8 + 0.5 + 1.2 = <b>6.5</b></div>
 <p>6.5 ≥ 5, PE 6 ≥ 2, TE 6 ≥ 4 — every criterion met. The same sum written as a program, which is also a small revision of CLO4 and CLO5 (abstract class, polymorphism, file write and read back):</p>
@@ -19736,7 +19736,7 @@ int main() {
 </table>
 
 <h3>A seven-day plan</h3>
-<div class="note-ct">Bổ sung của CuongThai (không phải quy định của trường): <b>D1</b> basics — rewrite 5 small programs from chapters 1–3 from scratch, no copying. <b>D2</b> arrays, strings, functions, pointers — 5 more. <b>D3</b> OOP part 1: write one class with encapsulation, constructor, destructor and a <code>const</code> method, from memory. <b>D4</b> OOP part 2: inheritance + polymorphism + exceptions in one program (lesson 9.1's employee program is the model). <b>D5</b> files: the read-compute-write program of 9.2, then the binary + random access one. <b>D6</b> take your own practice paper from 9.3 again under a timer, then only revise what you got wrong. <b>D7</b> the 15 lines above, out loud, plus one full practical-exam rehearsal: 85 minutes, no internet, no copying from old code.</div>
+<div class="note-ct">Added by CuongThai (not a university rule): <b>D1</b> basics — rewrite 5 small programs from chapters 1–3 from scratch, no copying. <b>D2</b> arrays, strings, functions, pointers — 5 more. <b>D3</b> OOP part 1: write one class with encapsulation, constructor, destructor and a <code>const</code> method, from memory. <b>D4</b> OOP part 2: inheritance + polymorphism + exceptions in one program (lesson 9.1's employee program is the model). <b>D5</b> files: the read-compute-write program of 9.2, then the binary + random access one. <b>D6</b> take your own practice paper from 9.3 again under a timer, then only revise what you got wrong. <b>D7</b> the 15 lines above, out loud, plus one full practical-exam rehearsal: 85 minutes, no internet, no copying from old code.</div>
 <div class="callout warn">FLM states that <b>more than 70% of the TE questions are new each semester</b>. Memorising old papers is therefore a waste of your week — the only thing that transfers is being able to read and write code.</div>
 
 <div class="pitfall"><b>Learning old exam papers by heart.</b> FLM states that more than 70% of the TE questions are new every semester, so most of what you memorised will simply not be on the paper. <b>Mixing the two exams up.</b> TE is 60 minutes for 50 questions (about 72 seconds each) and is theory; PE is 85 minutes for 1–4 programming tasks. Preparing for one is not preparing for the other. <b>Revising for the TE only.</b> The TE is 20%; the PE is 30% and cannot be passed by reading. <b>Forgetting the attendance rule.</b> Missing more than 20% of the sessions means you do not sit the final exam at all, and no revision plan repairs that afterwards.</div>
@@ -19746,7 +19746,7 @@ int main() {
 <p><b>E1.</b> A student has Final Project 8, Labs 9, PE 1.5, Progress Test 6, TE 5. Compute the total, then decide what the FLM criteria say about this student.</p>
 <div class="dap-an"><div class="formula">8 × 20% + 9 × 20% + 1.5 × 30% + 6 × 10% + 5 × 20% = 1.6 + 1.8 + 0.45 + 0.6 + 1.0 = <b>5.45</b></div>
 <p>5.45 is above the minimum average of 5, and TE 5 clears its criterion of 4 — but PE 1.5 is below the PE completion criteria of 2. So this student meets the average but not the criterion of one component. The lesson for revision planning is the arithmetic itself: PE carries 30%, the largest single weight, so 1.5 there cost 4.55 marks of the possible 10 on its own. What happens administratively in this case is not published in the syllabus — ask your lecturer or the academic office rather than guessing.</p>
-<p class="nhan">Nguồn của các con số tiêu chí: FLM · Syllabus 13190 · QĐ 932/QĐ-ĐHFPT ngày 22/08/2025</p></div>`,
+<p class="nhan">Source of the grading figures: FLM · Syllabus 13190 · Decision 932/QĐ-ĐHFPT of 22/08/2025</p></div>`,
     `<span class="eyebrow">PRF193 · Buổi 58–60 · CLO1–CLO5</span>
 <h2>Final Review — ôn thi cuối kỳ</h2>
 <p class="lead">Ba buổi để đóng lại cả môn. Bài này đặt năm đầu điểm cùng tiêu chí đạt vào một bảng, cho thấy điểm tổng được tính thật ra sao, và biến các CLO thành một danh sách ôn có thể gạch từng dòng.</p>
@@ -20031,7 +20031,7 @@ const l101 = doc('prf193-10-1-go-loi-gdb',
 <h2>Real debugging with <code>gdb</code> / <code>lldb</code></h2>
 <p class="lead">After this lesson you can stop a running program on any line you pick, read every variable at that exact moment, and read the call stack of a crash — instead of guessing where the bug is.</p>
 <div class="note-ct">This whole chapter is <b>extra material written by CuongThai</b>. It is <b>not</b> a university requirement and it is not one of the 60 sessions in the FLM syllabus. You are reading it to get good — good enough that a bug costs you ten minutes instead of an evening, and good enough to be hired.</div>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · Tools — "C language utility: DevC++ 6.3 for campus PE testing on student machines + VS Code (no AI extension integrated) for campus PE exam on USB"</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · Tools — "C language utility: DevC++ 6.3 for campus PE testing on student machines + VS Code (no AI extension integrated) for campus PE exam on USB"</p>
 <h3>Why printing everything is not debugging</h3>
 <p>Every beginner debugs the same way: sprinkle <code>cout</code> lines everywhere, run, stare, add more <code>cout</code>. It works — slowly — and it has four real costs.</p>
 <ul>
@@ -20316,8 +20316,8 @@ const l102 = doc('prf193-10-2-sanitizer-ro-ri',
     `<span class="eyebrow">PRF193 · Beyond the FLM syllabus · CLO4</span>
 <h2>Sanitizers: letting the compiler catch memory bugs for you</h2>
 <p class="lead">After this lesson you can turn on two compiler flags that make your program stop and point at the exact line where it reads past an array, uses freed memory, or overflows an integer — and you can prove a leak instead of suspecting one.</p>
-<div class="note-ct"><b>Bổ sung của CuongThai (không phải quy định của trường).</b> Sanitizers are not in the 60-session table. They are here because the learning outcome below asks you to avoid two specific bugs, and these tools are how professionals actually do it.</div>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · CLO4 — "Use pointers, references, dynamic memory allocation, and smart pointers in C++ for efficient memory management. Avoid memory leaks and dangling pointers…"</p>
+<div class="note-ct"><b>Added by CuongThai (not a university rule).</b> Sanitizers are not in the 60-session table. They are here because the learning outcome below asks you to avoid two specific bugs, and these tools are how professionals actually do it.</div>
+<p class="nhan">Source: FLM · Syllabus 13190 · CLO4 — "Use pointers, references, dynamic memory allocation, and smart pointers in C++ for efficient memory management. Avoid memory leaks and dangling pointers…"</p>
 <h3>The problem with memory bugs</h3>
 <p>A wrong calculation announces itself: the number on screen is wrong. A memory bug does not. Reading one slot past an array does not crash — it returns whatever byte happened to be next door. That byte differs per machine and per run, so the same wrong program prints 30.2 on your laptop, 30 on your friend's, and crashes on the grader's. Nothing in the code tells you which line was guilty.</p>
 <p>A <b>sanitizer</b> fixes that. You add a flag; the compiler rewrites your program so that every array access and every allocation is checked while it runs. When a rule breaks, the program prints the file, the line and the kind of violation, then stops. The cost is speed (roughly 2× slower), which is exactly the right trade while you are learning.</p>
@@ -20564,8 +20564,8 @@ const l103 = doc('prf193-10-3-smart-pointer-raii',
     `<span class="eyebrow">PRF193 · Beyond the FLM syllabus · CLO4</span>
 <h2>Smart pointers and RAII</h2>
 <p class="lead">After this lesson you can allocate memory and never write <code>delete</code> again — and still be certain it is freed, even when the function returns early or throws.</p>
-<div class="note-ct"><b>Bổ sung của CuongThai (không phải quy định của trường).</b> This is the lesson with the clearest reason to exist. The university's own learning outcome names smart pointers, and the course description lists <i>smartpointer</i> under its Advance topics — but the 60-session table has <b>no session dedicated to them</b>. So the requirement is in the syllabus and the teaching time is not. CuongThai fills that gap here.</div>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · CLO4 — "Use pointers, references, dynamic memory allocation, and smart pointers in C++ for efficient memory management. Avoid memory leaks and dangling pointers…" · Description (Advance) — "smartpointer", "C/C++ Standard Template Libraries, Files/streaming, Exception, template, multithread"</p>
+<div class="note-ct"><b>Added by CuongThai (not a university rule).</b> This is the lesson with the clearest reason to exist. The university's own learning outcome names smart pointers, and the course description lists <i>smartpointer</i> under its Advance topics — but the 60-session table has <b>no session dedicated to them</b>. So the requirement is in the syllabus and the teaching time is not. CuongThai fills that gap here.</div>
+<p class="nhan">Source: FLM · Syllabus 13190 · CLO4 — "Use pointers, references, dynamic memory allocation, and smart pointers in C++ for efficient memory management. Avoid memory leaks and dangling pointers…" · Description (Advance) — "smartpointer", "C/C++ Standard Template Libraries, Files/streaming, Exception, template, multithread"</p>
 <h3>RAII, in one everyday sentence</h3>
 <p>When you borrow a book from the library you must return it. If the rule is "you personally remember to return it", books get lost. If the rule is "the book is glued to your student card and the card takes it back automatically when you leave", nothing gets lost.</p>
 <p><b>RAII</b> — Resource Acquisition Is Initialization — is the second rule, written in C++. A resource (memory, a file, a network connection) is handed to an <b>object</b>. The object's constructor takes the resource; the object's destructor gives it back. And because C++ guarantees that a local object's destructor runs when control leaves its block — normally, via <code>return</code>, or via an exception — the resource cannot be forgotten.</p>
@@ -21084,8 +21084,8 @@ const l104 = doc('prf193-10-4-chuan-ma-cong-cu',
     `<span class="eyebrow">PRF193 · Beyond the FLM syllabus · CLO4</span>
 <h2>Code standards and the tools that enforce them</h2>
 <p class="lead">After this lesson your code looks the same as everyone else's professional code, your compiler refuses to build anything suspicious, and you have a twelve-line checklist you run before you submit.</p>
-<div class="note-ct"><b>Bổ sung của CuongThai (không phải quy định của trường).</b> Nothing in this lesson is graded by the university. It is here because the difference between a student who is hired and one who is not is often this: the second one writes code that works, the first one writes code that other people can read.</div>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · Tools — "AI tools (ChatGPT/Copilot/Gamma…), Snyk and other simulation software if deemed appropriate"</p>
+<div class="note-ct"><b>Added by CuongThai (not a university rule).</b> Nothing in this lesson is graded by the university. It is here because the difference between a student who is hired and one who is not is often this: the second one writes code that works, the first one writes code that other people can read.</div>
+<p class="nhan">Source: FLM · Syllabus 13190 · Tools — "AI tools (ChatGPT/Copilot/Gamma…), Snyk and other simulation software if deemed appropriate"</p>
 <h3>Formatting: <code>clang-format</code></h3>
 <p>Indentation is not decoration. A misaligned brace hides a bug: you look at code that is indented as if the <code>if</code> covered two statements when it covers one. And when a lecturer or a teammate reads your file, every second spent decoding your personal layout is a second not spent on your logic.</p>
 <p><code>clang-format</code> reformats a whole file to a named style in one command, and it never changes what the program does. Here is a real file — legal C++, nobody can read it:</p>
@@ -21167,7 +21167,7 @@ int main() {
 </ul>
 <div class="callout warn"><b>What the web does not know.</b> Snyk appears in the Tools section of the syllabus; the syllabus does not say how, when, or whether it is graded. So this lesson does not tell you either. Ask your lecturer — do not accept a number from a website, including this one.</div>
 <h3>Names and layout</h3>
-<p><b>Bổ sung của CuongThai:</b> the table below is the convention CuongThai uses and the one most C++ codebases follow. It is <b>not</b> a university regulation — the syllabus does not publish a naming standard.</p>
+<p><b>Added by CuongThai:</b> the table below is the convention CuongThai uses and the one most C++ codebases follow. It is <b>not</b> a university regulation — the syllabus does not publish a naming standard.</p>
 <table>
   <thead><tr><th>Kind</th><th>Convention</th><th>Example</th></tr></thead>
   <tbody>
@@ -21495,7 +21495,7 @@ const l111 = doc('prf193-11-1-dung-ai-de-hoc',
   <div class="kv"><span class="k">Tools (PE)</span><span class="v">"DevC++ 6.3 for campus PE testing on student machines + VS Code (<b>no AI extension integrated</b>) for campus PE exam on USB"</span></div>
   <div class="kv"><span class="k">CT reference</span><span class="v">Introducing Computational Thinking — Library Carpentry (open, listed in the syllabus references)</span></div>
 </div>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · QĐ 932/QĐ-ĐHFPT ngày 22/08/2025</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · Decision 932/QĐ-ĐHFPT of 22/08/2025</p>
 <p>So the position is not "AI is banned". The position is: AI is a listed tool for learning and modelling, and it is <b>absent from the exam room</b>. Both halves matter, and together they decide how you should study.</p>
 <div class="note-ct">Everything below this line is <b>CuongThai's own material</b> — prompts, the five-step routine, the worked failure. It is not a university regulation and it is not graded. It is written because the gap between "AI is allowed" and "here is how to use it without getting weaker" is where most students lose a semester.</div>
 <h3>Four prompts that make you better, four that make you worse</h3>
@@ -21852,7 +21852,7 @@ const l112 = doc('prf193-11-2-on-thi-pe',
   <div class="kv"><span class="k">On campus machines</span><span class="v">DevC++ 6.3</span></div>
   <div class="kv"><span class="k">On the USB build</span><span class="v">VS Code, no AI extension integrated</span></div>
 </div>
-<p class="nhan">Nguồn: FLM · Syllabus 13190 · QĐ 932/QĐ-ĐHFPT ngày 22/08/2025</p>
+<p class="nhan">Source: FLM · Syllabus 13190 · Decision 932/QĐ-ĐHFPT of 22/08/2025</p>
 <p>Two of those numbers change how you should prepare. <b>1–4 questions in 85 minutes</b> means the problems are small and the clock is real: an elegant solution finished at minute 90 scores zero. <b>Marking may be automatic</b> means your output format is part of the answer — a correct algorithm that prints an extra word can be marked wrong by a program that compares text.</p>
 <div class="note-ct">Everything from here down — the time plan, the checklists, the five sample problems and their solutions — is <b>CuongThai's own material</b>, written from common practice. The university does not publish sample PE papers, so nothing below should be read as a prediction of what will be on your paper.</div>
 <h3>A plan for the 85 minutes</h3>

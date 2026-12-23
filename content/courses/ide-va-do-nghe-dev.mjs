@@ -22,6 +22,7 @@ import s04 from './ide-va-do-nghe-dev/s04-regex.mjs';
 import s05 from './ide-va-do-nghe-dev/s05-git-ide.mjs';
 import s06 from './ide-va-do-nghe-dev/s06-may-moi.mjs';
 import s07 from './ide-va-do-nghe-dev/s07-du-an-cuoi.mjs';
+import { veKhoa } from './_chung/hai-thu-tieng.mjs';
 
 const COURSE = {
   category: { slug: 'backend', name: 'Backend', icon: 'Server', sortOrder: 1 },
@@ -129,4 +130,4 @@ COURSE.sections[5] = ghep(COURSE.sections[5], s05);   // Chương 5 soạn 24/11
 COURSE.sections[6] = ghep(COURSE.sections[6], s06);   // Chương 6 soạn 24/11/2026
 COURSE.sections[7] = ghep(COURSE.sections[7], s07);   // Chương 7 soạn 24/11/2026 — khoá đủ 8 phần
 
-export default COURSE;
+export default veKhoa(COURSE);

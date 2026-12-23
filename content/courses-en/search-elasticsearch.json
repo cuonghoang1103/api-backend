@@ -1,0 +1,18 @@
+{
+"102bfaca225f79eb": "Keeping the cluster green, fast, and secure.",
+"111f16da17a8d1fc": "Express/Spring Boot + PostgreSQL + OpenSearch/Elasticsearch + Redis, running in Docker on a VPS behind Cloudflare.",
+"21f49be876e6e496": "The theory behind every search engine.",
+"34c2fd10cca0bd84": "Query DSL from simple to complex.",
+"3e20a406f40e47dc": "The filters on the left side of a results page, and statistics.",
+"582b34b5628ce8e9": "Understanding meaning, not just matching words.",
+"5b71b1b484d299d6": "Turning text into searchable tokens.",
+"6b7f46d99888a235": "When PostgreSQL is enough — and when it isn't.",
+"83f86460f313901d": "Basic SQL and PostgreSQL, one backend language (Node.js or Java/Spring Boot), and Docker. Take the PostgreSQL course (especially Ch13) and Docker first.",
+"98ec2635346cf825": "What search is in plain language, its history, and setting up the lab.",
+"9a80b47275706dc5": "Putting the right results at the top — and proving it.",
+"9bc387c715595a01": "Common questions and how to answer them.",
+"9d419b6a9800b811": "A search course for backend developers. It starts with why LIKE %…% is not search, then covers information retrieval theory (inverted index, TF-IDF, BM25, precision/recall), Vietnamese text analysis (diacritics, word segmentation, synonyms, typing without diacritics and typos), and then Elasticsearch/OpenSearch from scratch: mapping, the query DSL, bool queries, scoring and relevance tuning, aggregations for category filters, search-as-you-type suggestions, deep pagination. It makes a fair comparison with PostgreSQL full-text + pg_trgm so you know when you do NOT need Elasticsearch. It also covers syncing data from PostgreSQL (dual-write, outbox, CDC with Debezium), vector and hybrid search, measuring search quality, and operating a cluster (shards, replicas, snapshots, security). Capstone project: Vietnamese search for the courses and lessons of cuongthai.com.",
+"aad930b3e5918d1e": "Explain the inverted index and BM25; build a Vietnamese analyzer that handles diacritics, unaccented text and word segmentation; design mappings and write the query DSL; tune relevance with measurement; build category filters, search-as-you-type suggestions and spelling correction; choose between PostgreSQL full-text and Elasticsearch/OpenSearch with a reason; keep the index in sync with the database; add semantic and hybrid search; run, back up and secure a search cluster.",
+"c456a03ccec089a1": "The database is the source of truth; the index is a copy that has to keep up.",
+"c4722f836f807f58": "Ingesting data and defining types properly."
+}

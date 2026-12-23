@@ -163,9 +163,9 @@ const b1 = doc('jpd126-1-1-desires-purpose', 'Lesson 1 — Desires & purpose|||B
   ]]);
 
 const b1q = quiz('jpd126-quiz-1', 'Quiz 1 — Desires & purpose|||Quiz 1 — Ước muốn & mục đích', [
-  { id: 'q1', question: '"Tôi muốn đi Nhật" — dạng nào đúng của động từ 行きます?|||"I want to go to Japan" — which form of 行きます is correct?', options: ['行きたいです', '行きほしいです', '行くたいです', '行きますたい'], correctIndex: 0, explanation: 'ます-stem 行き + たい → 行きたいです.' },
-  { id: 'q2', question: 'Trợ từ nào đứng trước ほしいです để nói "muốn có vật đó"?|||Which particle comes before ほしいです to say "want that thing"?', options: ['を', 'が', 'に', 'で'], correctIndex: 1, explanation: '[danh từ] が ほしいです.' },
-  { id: 'q3', question: '"Đến trung tâm thương mại để mua cặp" — chọn câu đúng.|||"Go to the department store to buy a bag" — pick the correct sentence.', options: ['デパートへ かばんを かいに 行きます', 'デパートへ かばんを かいたいです', 'デパートで かばんが ほしいです', 'デパートへ かって 行きます'], correctIndex: 0, explanation: 'ます-stem かい + に 行きます = đi để mua.' },
+  { id: 'q1', question: '"I want to go to Japan" — which form of 行きます is correct?|||"Tôi muốn đi Nhật" — dạng nào đúng của động từ 行きます?', options: ['行きたいです', '行きほしいです', '行くたいです', '行きますたい'], correctIndex: 0, explanation: 'ます-stem 行き + たい → 行きたいです.' },
+  { id: 'q2', question: 'Which particle comes before ほしいです to say "want that thing"?|||Trợ từ nào đứng trước ほしいです để nói "muốn có vật đó"?', options: ['を', 'が', 'に', 'で'], correctIndex: 1, explanation: '[danh từ] が ほしいです.' },
+  { id: 'q3', question: '"Go to the department store to buy a bag" — pick the correct sentence.|||"Đến trung tâm thương mại để mua cặp" — chọn câu đúng.', options: ['デパートへ かばんを かいに 行きます', 'デパートへ かばんを かいたいです', 'デパートで かばんが ほしいです', 'デパートへ かって 行きます'], correctIndex: 0, explanation: 'ます-stem かい + に 行きます = đi để mua.' },
 ]);
 
 const b2 = doc('jpd126-2-1-te-form-requests', 'Lesson 2 — て-form & requests|||Bài 2 — Thể て & yêu cầu',
@@ -236,9 +236,9 @@ B: はい。では、とりますよ。
   ]]);
 
 const b2q = quiz('jpd126-quiz-2', 'Quiz 2 — て-form|||Quiz 2 — Thể て', [
-  { id: 'q1', question: 'Thể て của のみます là gì?|||What is the て-form of のみます?', options: ['のみて', 'のって', 'のんで', 'のいて'], correctIndex: 2, explanation: 'Nhóm I đuôi み → んで: のみます → のんで.' },
-  { id: 'q2', question: 'Động từ いきます có thể て đặc biệt là?|||いきます has a special て-form of?', options: ['いいて', 'いきて', 'いって', 'いんで'], correctIndex: 2, explanation: 'Ngoại lệ nhóm I: いきます → いって.' },
-  { id: 'q3', question: '"Trời đang mưa (ngay bây giờ)" dùng mẫu nào?|||"It is raining right now" uses which pattern?', options: ['あめが ふります', 'あめが ふっています', 'あめが ふりたいです', 'あめを ふってください'], correctIndex: 1, explanation: 'thể て + います diễn tả hành động đang diễn ra.' },
+  { id: 'q1', question: 'What is the て-form of のみます?|||Thể て của のみます là gì?', options: ['のみて', 'のって', 'のんで', 'のいて'], correctIndex: 2, explanation: 'Nhóm I đuôi み → んで: のみます → のんで.' },
+  { id: 'q2', question: 'いきます has a special て-form of?|||Động từ いきます có thể て đặc biệt là?', options: ['いいて', 'いきて', 'いって', 'いんで'], correctIndex: 2, explanation: 'Ngoại lệ nhóm I: いきます → いって.' },
+  { id: 'q3', question: '"It is raining right now" uses which pattern?|||"Trời đang mưa (ngay bây giờ)" dùng mẫu nào?', options: ['あめが ふります', 'あめが ふっています', 'あめが ふりたいです', 'あめを ふってください'], correctIndex: 1, explanation: 'thể て + います diễn tả hành động đang diễn ra.' },
 ]);
 
 const b3 = doc('jpd126-3-1-permission-prohibition', 'Lesson 3 — Permission & prohibition|||Bài 3 — Cho phép & cấm',
@@ -307,9 +307,9 @@ B: すみません、ここは とってはいけません。
   ]]);
 
 const b3q = quiz('jpd126-quiz-3', 'Quiz 3 — Permission|||Quiz 3 — Cho phép & cấm', [
-  { id: 'q1', question: 'Mẫu nào nghĩa là "được phép làm"?|||Which pattern means "you may do"?', options: ['〜てはいけません', '〜てもいいです', '〜なければなりません', '〜たいです'], correctIndex: 1, explanation: 'thể て + もいいです = được phép.' },
-  { id: 'q2', question: '"Không được hút thuốc ở đây" — chọn câu đúng.|||"You must not smoke here" — pick the correct sentence.', options: ['ここで たばこを すってもいいです', 'ここで たばこを すってはいけません', 'ここで たばこを すいたいです', 'ここで たばこを すってください'], correctIndex: 1, explanation: 'thể て + はいけません = cấm.' },
-  { id: 'q3', question: 'Trong 〜てはいけません, chữ は được đọc là?|||In 〜てはいけません, は is read as?', options: ['ha', 'wa', 'ba', 'pa'], correctIndex: 1, explanation: 'は làm trợ từ đọc là "wa".' },
+  { id: 'q1', question: 'Which pattern means "you may do"?|||Mẫu nào nghĩa là "được phép làm"?', options: ['〜てはいけません', '〜てもいいです', '〜なければなりません', '〜たいです'], correctIndex: 1, explanation: 'thể て + もいいです = được phép.' },
+  { id: 'q2', question: '"You must not smoke here" — pick the correct sentence.|||"Không được hút thuốc ở đây" — chọn câu đúng.', options: ['ここで たばこを すってもいいです', 'ここで たばこを すってはいけません', 'ここで たばこを すいたいです', 'ここで たばこを すってください'], correctIndex: 1, explanation: 'thể て + はいけません = cấm.' },
+  { id: 'q3', question: 'In 〜てはいけません, は is read as?|||Trong 〜てはいけません, chữ は được đọc là?', options: ['ha', 'wa', 'ba', 'pa'], correctIndex: 1, explanation: 'は làm trợ từ đọc là "wa".' },
 ]);
 
 const b4 = doc('jpd126-4-1-nai-form-obligation', 'Lesson 4 — ない-form & obligation|||Bài 4 — Thể ない & nghĩa vụ',
@@ -376,9 +376,9 @@ B: たいへんですね。がんばってください。
   ]]);
 
 const b4q = quiz('jpd126-quiz-4', 'Quiz 4 — ない-form|||Quiz 4 — Thể ない', [
-  { id: 'q1', question: 'Thể ない của かいます là gì?|||What is the ない-form of かいます?', options: ['かかない', 'かいない', 'かわない', 'からない'], correctIndex: 2, explanation: 'Nhóm I đuôi います: い → わ → かわない.' },
-  { id: 'q2', question: 'Mẫu nào nghĩa là "phải làm"?|||Which pattern means "must do"?', options: ['〜なくてもいいです', '〜なければなりません', '〜てもいいです', '〜たいです'], correctIndex: 1, explanation: '〜なければなりません = phải làm.' },
-  { id: 'q3', question: '"Ngày mai bạn không cần đến" dùng mẫu nào?|||"You don\'t have to come tomorrow" uses which pattern?', options: ['来なければなりません', '来なくてもいいです', '来てはいけません', '来たいです'], correctIndex: 1, explanation: '〜なくてもいいです = không cần làm.' },
+  { id: 'q1', question: 'What is the ない-form of かいます?|||Thể ない của かいます là gì?', options: ['かかない', 'かいない', 'かわない', 'からない'], correctIndex: 2, explanation: 'Nhóm I đuôi います: い → わ → かわない.' },
+  { id: 'q2', question: 'Which pattern means "must do"?|||Mẫu nào nghĩa là "phải làm"?', options: ['〜なくてもいいです', '〜なければなりません', '〜てもいいです', '〜たいです'], correctIndex: 1, explanation: '〜なければなりません = phải làm.' },
+  { id: 'q3', question: '"You don\'t have to come tomorrow" uses which pattern?|||"Ngày mai bạn không cần đến" dùng mẫu nào?', options: ['来なければなりません', '来なくてもいいです', '来てはいけません', '来たいです'], correctIndex: 1, explanation: '〜なくてもいいです = không cần làm.' },
 ]);
 
 const b5 = doc('jpd126-5-1-dict-form-ability', 'Lesson 5 — Dictionary form & ability|||Bài 5 — Thể từ điển & khả năng',
@@ -433,9 +433,9 @@ const b5 = doc('jpd126-5-1-dict-form-ability', 'Lesson 5 — Dictionary form & a
   ]]);
 
 const b5q = quiz('jpd126-quiz-5', 'Quiz 5 — Dictionary form|||Quiz 5 — Thể từ điển', [
-  { id: 'q1', question: 'Thể từ điển của のみます là gì?|||What is the dictionary form of のみます?', options: ['のむ', 'のみる', 'のんで', 'のまない'], correctIndex: 0, explanation: 'Nhóm I: hàng i → hàng u, のみ → のむ.' },
-  { id: 'q2', question: '"Tôi có thể nói tiếng Nhật" dùng mẫu nào?|||"I can speak Japanese" uses which pattern?', options: ['はなすことが できます', 'はなしたいです', 'はなしてください', 'はなさなければなりません'], correctIndex: 0, explanation: '[thể từ điển] ことが できます = có thể.' },
-  { id: 'q3', question: 'Trước まえに, động từ ねます phải ở dạng nào?|||Before まえに, the verb ねます must be in which form?', options: ['ねます', 'ねる', 'ねて', 'ねた'], correctIndex: 1, explanation: 'まえに luôn đi với thể từ điển: ねるまえに.' },
+  { id: 'q1', question: 'What is the dictionary form of のみます?|||Thể từ điển của のみます là gì?', options: ['のむ', 'のみる', 'のんで', 'のまない'], correctIndex: 0, explanation: 'Nhóm I: hàng i → hàng u, のみ → のむ.' },
+  { id: 'q2', question: '"I can speak Japanese" uses which pattern?|||"Tôi có thể nói tiếng Nhật" dùng mẫu nào?', options: ['はなすことが できます', 'はなしたいです', 'はなしてください', 'はなさなければなりません'], correctIndex: 0, explanation: '[thể từ điển] ことが できます = có thể.' },
+  { id: 'q3', question: 'Before まえに, the verb ねます must be in which form?|||Trước まえに, động từ ねます phải ở dạng nào?', options: ['ねます', 'ねる', 'ねて', 'ねた'], correctIndex: 1, explanation: 'まえに luôn đi với thể từ điển: ねるまえに.' },
 ]);
 
 const b6 = doc('jpd126-6-1-past-experience', 'Lesson 6 — Experience & listing|||Bài 6 — Kinh nghiệm & liệt kê',
@@ -502,9 +502,9 @@ B: いいえ、まだ 行ったことが ありません。
   ]]);
 
 const b6q = quiz('jpd126-quiz-6', 'Quiz 6 — Experience|||Quiz 6 — Kinh nghiệm', [
-  { id: 'q1', question: 'Thể た được chia giống thể nào?|||The た-form is conjugated like which form?', options: ['thể ます|||the ます-form', 'thể て|||the て-form', 'thể ない|||the ない-form', 'thể từ điển|||the dictionary form'], correctIndex: 1, explanation: 'Thể た chia y hệt thể て, đổi て/で thành た/だ.' },
-  { id: 'q2', question: '"Tôi đã từng đến Nhật" dùng mẫu nào?|||"I have been to Japan" uses which pattern?', options: ['行ったことが あります', '行くことが できます', '行きたいです', '行かなければなりません'], correctIndex: 0, explanation: '[thể た] ことが あります = đã từng làm.' },
-  { id: 'q3', question: 'Mẫu nào dùng để liệt kê vài hành động tiêu biểu?|||Which pattern lists a few representative actions?', options: ['〜てから〜て', '〜たり〜たり します', '〜ながら', '〜まえに'], correctIndex: 1, explanation: '〜たり〜たり します liệt kê vài việc, không đầy đủ.' },
+  { id: 'q1', question: 'The た-form is conjugated like which form?|||Thể た được chia giống thể nào?', options: ['the ます-form|||thể ます', 'the て-form|||thể て', 'the ない-form|||thể ない', 'the dictionary form|||thể từ điển'], correctIndex: 1, explanation: 'Thể た chia y hệt thể て, đổi て/で thành た/だ.' },
+  { id: 'q2', question: '"I have been to Japan" uses which pattern?|||"Tôi đã từng đến Nhật" dùng mẫu nào?', options: ['行ったことが あります', '行くことが できます', '行きたいです', '行かなければなりません'], correctIndex: 0, explanation: '[thể た] ことが あります = đã từng làm.' },
+  { id: 'q3', question: 'Which pattern lists a few representative actions?|||Mẫu nào dùng để liệt kê vài hành động tiêu biểu?', options: ['〜てから〜て', '〜たり〜たり します', '〜ながら', '〜まえに'], correctIndex: 1, explanation: '〜たり〜たり します liệt kê vài việc, không đầy đủ.' },
 ]);
 
 const b7 = doc('jpd126-7-1-comparison', 'Lesson 7 — Comparison|||Bài 7 — So sánh',
@@ -565,9 +565,9 @@ const b7 = doc('jpd126-7-1-comparison', 'Lesson 7 — Comparison|||Bài 7 — So
   ]]);
 
 const b7q = quiz('jpd126-quiz-7', 'Quiz 7 — Comparison|||Quiz 7 — So sánh', [
-  { id: 'q1', question: 'Trợ từ nào nghĩa là "hơn (so với)"?|||Which particle means "than"?', options: ['ほう', 'より', 'いちばん', 'ほど'], correctIndex: 1, explanation: 'より đánh dấu vế bị so, nghĩa "hơn / so với".' },
-  { id: 'q2', question: '"Tàu điện nhanh hơn xe buýt" — chọn câu đúng.|||"The train is faster than the bus" — pick the correct sentence.', options: ['でんしゃの ほうが バスより はやいです', 'バスの ほうが でんしゃより はやいです', 'でんしゃで バスが いちばん はやいです', 'でんしゃは バスが はやいです'], correctIndex: 0, explanation: 'AのほうがBより〜: cái A (tàu) hơn.' },
-  { id: 'q3', question: '"Núi cao nhất Nhật Bản" dùng cụm nào?|||"The highest mountain in Japan" uses which phrase?', options: ['にほんより たかい', 'にほんで いちばん たかい', 'にほんの ほうが たかい', 'にほんは たかいより'], correctIndex: 1, explanation: '〜で いちばん = nhất trong phạm vi/nhóm đó.' },
+  { id: 'q1', question: 'Which particle means "than"?|||Trợ từ nào nghĩa là "hơn (so với)"?', options: ['ほう', 'より', 'いちばん', 'ほど'], correctIndex: 1, explanation: 'より đánh dấu vế bị so, nghĩa "hơn / so với".' },
+  { id: 'q2', question: '"The train is faster than the bus" — pick the correct sentence.|||"Tàu điện nhanh hơn xe buýt" — chọn câu đúng.', options: ['でんしゃの ほうが バスより はやいです', 'バスの ほうが でんしゃより はやいです', 'でんしゃで バスが いちばん はやいです', 'でんしゃは バスが はやいです'], correctIndex: 0, explanation: 'AのほうがBより〜: cái A (tàu) hơn.' },
+  { id: 'q3', question: '"The highest mountain in Japan" uses which phrase?|||"Núi cao nhất Nhật Bản" dùng cụm nào?', options: ['にほんより たかい', 'にほんで いちばん たかい', 'にほんの ほうが たかい', 'にほんは たかいより'], correctIndex: 1, explanation: '〜で いちばん = nhất trong phạm vi/nhóm đó.' },
 ]);
 
 const b8 = doc('jpd126-8-1-intention-prediction', 'Lesson 8 — Intention & prediction|||Bài 8 — Ý định & dự định',
@@ -634,9 +634,9 @@ const b8 = doc('jpd126-8-1-intention-prediction', 'Lesson 8 — Intention & pred
   ]]);
 
 const b8q = quiz('jpd126-quiz-8', 'Quiz 8 — Intention|||Quiz 8 — Ý định & dự định', [
-  { id: 'q1', question: 'Mẫu nào nghĩa là "dự định làm gì"?|||Which pattern means "intend to do"?', options: ['〜と思います', '〜つもりです', '〜でしょう', '〜たいです'], correctIndex: 1, explanation: '[thể từ điển] つもりです = dự định.' },
-  { id: 'q2', question: 'Trước 思います, động từ ふります phải ở thể nào?|||Before 思います, the verb ふります must be in which form?', options: ['thể ます|||the ます-form', 'thể thường (từ điển)|||the plain (dictionary) form', 'thể て|||the て-form', 'thể ない|||the ない-form'], correctIndex: 1, explanation: '〜と思います đi với thể thường: ふると 思います.' },
-  { id: 'q3', question: '"Ngày mai chắc trời sẽ đẹp" dùng đuôi nào?|||"It will probably be fine tomorrow" uses which ending?', options: ['でしょう', 'つもりです', 'たいです', 'てください'], correctIndex: 0, explanation: '〜でしょう = chắc là / có lẽ (dự đoán).' },
+  { id: 'q1', question: 'Which pattern means "intend to do"?|||Mẫu nào nghĩa là "dự định làm gì"?', options: ['〜と思います', '〜つもりです', '〜でしょう', '〜たいです'], correctIndex: 1, explanation: '[thể từ điển] つもりです = dự định.' },
+  { id: 'q2', question: 'Before 思います, the verb ふります must be in which form?|||Trước 思います, động từ ふります phải ở thể nào?', options: ['the ます-form|||thể ます', 'the plain (dictionary) form|||thể thường (từ điển)', 'the て-form|||thể て', 'the ない-form|||thể ない'], correctIndex: 1, explanation: '〜と思います đi với thể thường: ふると 思います.' },
+  { id: 'q3', question: '"It will probably be fine tomorrow" uses which ending?|||"Ngày mai chắc trời sẽ đẹp" dùng đuôi nào?', options: ['でしょう', 'つもりです', 'たいです', 'てください'], correctIndex: 0, explanation: '〜でしょう = chắc là / có lẽ (dự đoán).' },
 ]);
 
 export default {
@@ -657,15 +657,15 @@ export default {
     requirements: 'Cần đã học <strong>JPD116 (Elementary Japanese 1)</strong> hoặc tương đương: đọc viết kana, động từ thể ます, tính từ い/な và các trợ từ lõi. Nên dùng app thẻ ghi nhớ (Anki) để luyện chia động từ &amp; từ vựng mỗi ngày.',
   },
   sections: [
-    { title: '📚 Tài liệu & lộ trình|||📚 Materials & path', description: 'Giáo trình, app, từ điển, lộ trình 4 bước.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Nối tiếp JPD116, mục tiêu N5→N4, trọng tâm các thể động từ.', lessons: [intro] },
-    { title: 'Bài 1 — Ước muốn & mục đích|||Lesson 1 — Desires & purpose', description: '〜がほしい, 〜たいです, 〜に行きます.', lessons: [b1, b1q] },
-    { title: 'Bài 2 — Thể て & yêu cầu|||Lesson 2 — て-form & requests', description: 'Chia thể て, 〜てください, 〜ています.', lessons: [b2, b2q] },
-    { title: 'Bài 3 — Cho phép & cấm|||Lesson 3 — Permission & prohibition', description: '〜てもいいです, 〜てはいけません.', lessons: [b3, b3q] },
-    { title: 'Bài 4 — Thể ない & nghĩa vụ|||Lesson 4 — ない-form & obligation', description: 'Chia thể ない, 〜なければなりません, 〜なくてもいいです.', lessons: [b4, b4q] },
-    { title: 'Bài 5 — Thể từ điển & khả năng|||Lesson 5 — Dictionary form & ability', description: 'Chia thể từ điển, 〜ことができます, 〜まえに.', lessons: [b5, b5q] },
-    { title: 'Bài 6 — Kinh nghiệm & liệt kê|||Lesson 6 — Experience & listing', description: 'Thể た, 〜たことがあります, 〜たり〜たり.', lessons: [b6, b6q] },
-    { title: 'Bài 7 — So sánh|||Lesson 7 — Comparison', description: '〜より, 〜のほうが, 〜でいちばん.', lessons: [b7, b7q] },
-    { title: 'Bài 8 — Ý định & dự định|||Lesson 8 — Intention & prediction', description: '〜つもりです, 〜と思います, 〜でしょう.', lessons: [b8, b8q] },
+    { title: '📚 Materials & path|||📚 Tài liệu & lộ trình', description: 'Giáo trình, app, từ điển, lộ trình 4 bước.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Nối tiếp JPD116, mục tiêu N5→N4, trọng tâm các thể động từ.', lessons: [intro] },
+    { title: 'Lesson 1 — Desires & purpose|||Bài 1 — Ước muốn & mục đích', description: '〜がほしい, 〜たいです, 〜に行きます.', lessons: [b1, b1q] },
+    { title: 'Lesson 2 — て-form & requests|||Bài 2 — Thể て & yêu cầu', description: 'Chia thể て, 〜てください, 〜ています.', lessons: [b2, b2q] },
+    { title: 'Lesson 3 — Permission & prohibition|||Bài 3 — Cho phép & cấm', description: '〜てもいいです, 〜てはいけません.', lessons: [b3, b3q] },
+    { title: 'Lesson 4 — ない-form & obligation|||Bài 4 — Thể ない & nghĩa vụ', description: 'Chia thể ない, 〜なければなりません, 〜なくてもいいです.', lessons: [b4, b4q] },
+    { title: 'Lesson 5 — Dictionary form & ability|||Bài 5 — Thể từ điển & khả năng', description: 'Chia thể từ điển, 〜ことができます, 〜まえに.', lessons: [b5, b5q] },
+    { title: 'Lesson 6 — Experience & listing|||Bài 6 — Kinh nghiệm & liệt kê', description: 'Thể た, 〜たことがあります, 〜たり〜たり.', lessons: [b6, b6q] },
+    { title: 'Lesson 7 — Comparison|||Bài 7 — So sánh', description: '〜より, 〜のほうが, 〜でいちばん.', lessons: [b7, b7q] },
+    { title: 'Lesson 8 — Intention & prediction|||Bài 8 — Ý định & dự định', description: '〜つもりです, 〜と思います, 〜でしょう.', lessons: [b8, b8q] },
   ],
 };

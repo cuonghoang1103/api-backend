@@ -11,7 +11,7 @@
  * Nguồn (GET 200, 24/11/2026): PortSwigger Research — James Kettle 14/10/2016 (CORS phản chiếu Origin, sàn bitcoin);
  * MDN CORS; Vite server.proxy; React StrictMode; React Router (data routing).
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const THU1 = `import { useEffect, useState } from 'react';
 
@@ -408,11 +408,11 @@ export default function HopLoi({ loi, thuLai }: { loi: ApiError; thuLai?: () =&g
 }`;
 
 const THE = [
-  lienKet({ khoa: 'react', bai: 'rx-6-1-fetch', title: 'React 6.1 — Fetch trong effect, và vì sao đau đầu', sub: 'Cuộc đua dữ liệu, huỷ request, MSW — nền của useTrang trong bài này.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'react', bai: 'rx-6-4-loi-api', title: 'React 6.4 — Đang tải, lỗi và rỗng', sub: 'Skeleton, thử lại, ranh giới lỗi — bốn trạng thái của một danh sách.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'react', bai: 'rx-7-1-router', title: 'React 7.1 — React Router căn bản', sub: 'Route, Link, tham số — và những bẫy hay gặp.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'react', bai: 'rx-11-3-strict-mode-ref', title: 'React 11.3 — StrictMode chạy hai lần', sub: 'Vì sao effect chạy hai lần khi dev, và cleanup đúng là gì.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'react', bai: 'rx-6-2-tanstack', title: 'React 6.2 — TanStack Query', sub: 'Khi danh sách nhiều hơn: cache, staleTime, useInfiniteQuery thay cho hook tự viết.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'react', bai: 'rx-6-1-fetch', title: 'React 6.1 — Fetching in effects and why it hurts: MSW, a measured race, AbortController|||React 6.1 — Fetch trong effect, và vì sao đau đầu', sub: 'Data races, cancelling requests, MSW: the base of useTrang in this lesson.|||Cuộc đua dữ liệu, huỷ request, MSW — nền của useTrang trong bài này.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'react', bai: 'rx-6-4-loi-api', title: 'React 6.4 — Loading, error and empty states: skeletons, retries, error boundaries, toasts|||React 6.4 — Đang tải, lỗi và rỗng', sub: 'Skeletons, retries, error boundaries: the four states of a list.|||Skeleton, thử lại, ranh giới lỗi — bốn trạng thái của một danh sách.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'react', bai: 'rx-7-1-router', title: 'React 7.1 — React Router basics: routes, links, params — and what changed since v6|||React 7.1 — React Router căn bản', sub: 'Route, Link, params, and the common traps.|||Route, Link, tham số — và những bẫy hay gặp.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'react', bai: 'rx-11-3-strict-mode-ref', title: 'React 11.3 — StrictMode, useRef, useLayoutEffect: running twice, refs, measuring before paint|||React 11.3 — StrictMode chạy hai lần', sub: 'Why an effect runs twice in development, and what a correct cleanup is.|||Vì sao effect chạy hai lần khi dev, và cleanup đúng là gì.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'react', bai: 'rx-6-2-tanstack', title: 'React 6.2 — TanStack Query', sub: 'When there are more lists: cache, staleTime and useInfiniteQuery instead of a hand-written hook.|||Khi danh sách nhiều hơn: cache, staleTime, useInfiniteQuery thay cho hook tự viết.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
@@ -537,7 +537,7 @@ export default {
 <h3>On a real job</h3>
 <p>In outsourcing the frontend and backend often live in different repositories and are deployed by different teams, so the first integration day is usually a CORS day. Ask early: will production serve the SPA and the API from one domain (a gateway, Nginx, a CDN path rule)? If yes, use a dev proxy and never ship CORS. If no, the backend team owns an explicit origin list per environment, in configuration, reviewed like any security setting. Second scene: a tester reports "the list shows each item twice". Before blaming the API, open the Network tab: two identical requests at the same millisecond in development is StrictMode; your effect is missing its cleanup.</p>
 
-${spring(false, 'With Spring Boot the backend side changes, the frontend side does not: you still choose between a dev proxy (same Vite config pointing at :8080) and CORS (<code>CorsConfigurationSource</code> / <code>@CrossOrigin</code> with an explicit origin list and <code>allowCredentials</code>). Spring Security answers preflights itself once CORS is configured in the security chain — forgetting that is the classic "works in Postman, 403 in the browser".', [
+${spring(true, 'With Spring Boot the backend side changes, the frontend side does not: you still choose between a dev proxy (same Vite config pointing at :8080) and CORS (<code>CorsConfigurationSource</code> / <code>@CrossOrigin</code> with an explicit origin list and <code>allowCredentials</code>). Spring Security answers preflights itself once CORS is configured in the security chain — forgetting that is the classic "works in Postman, 403 in the browser".', [
   ['sb-21-1-kien-truc-spa', 'Spring Boot 21.1 — SPA + API architecture: dev proxy, CORS or one origin'],
   ['sb-12-3-cors-spring', 'Spring Boot 12.3 — Configuring CORS correctly'],
   ['sb-12-4-gan-vao-react', 'Spring Boot 12.4 — Connecting a real React page to the API'],
@@ -588,7 +588,7 @@ ${spring(false, 'With Spring Boot the backend side changes, the frontend side do
 <li>StrictMode exposed an effect that appended twice. Abort in cleanup; reset by <code>key</code>; one request in flight; merge by id.</li>
 <li>Lint warnings were mostly right; the one false positive was disabled for one line, with a reason.</li>
 </ul>
-${THE}
+${ve(THE, 'en')}
 ${NGUON}
 </div>
 
@@ -743,7 +743,7 @@ ${spring(false, 'Làm bằng Spring Boot thì phía backend đổi, phía fronte
 <li>StrictMode lộ ra một effect nối thêm hai lần. Huỷ khi dọn; reset bằng <code>key</code>; một request đang bay; gộp theo id.</li>
 <li>Cảnh báo lint phần lớn đúng; cái báo nhầm duy nhất được tắt cho một dòng, có lý do.</li>
 </ul>
-${THE}
+${ve(THE, 'vi')}
 ${NGUON}
 </div>
 `,

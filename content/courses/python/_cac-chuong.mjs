@@ -9,5 +9,6 @@ import S05B from './s05b-bang-tinh.mjs';
 import S05C from './s05c-cau-hinh-log.mjs';
 import S05D from './s05d-lab-quiz.mjs';
 import S06 from './s06-cong-cu.mjs';
+import S06B from './s06b-du-an-cli.mjs';
 
-export default [S00, S01, S02, S03, S04, [...S05, ...S05B, ...S05C, ...S05D], [...S06]];
+export default [S00, S01, S02, S03, S04, [...S05, ...S05B, ...S05C, ...S05D], [...S06, ...S06B]];

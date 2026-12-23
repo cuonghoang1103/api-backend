@@ -1251,5 +1251,75 @@
    "$ ruff check src\nAll checks passed!\n$ ruff format --check src\n1 file already formatted\n$ pyright\n0 errors, 0 warnings, 0 informations\n$ python3 src/good.py\nTrue []",
    "$ ruff check src\nAll checks passed!\n$ ruff format --check src\n1 file already formatted\n$ pyright\n0 errors, 0 warnings, 0 informations\n$ python3 src/good.py\nTrue []"
   ]
+ },
+ "6-4-huong": {
+  "bam": "6d1938155cd395",
+  "ra": [
+   "$ python3 cli.py\n{'SM-1': 25000, 'SM-2': 10000}",
+   "$ python3 cli.py\n{'SM-1': 25000, 'SM-2': 10000}"
+  ]
+ },
+ "6-4-tai-nguyen": {
+  "bam": "bf48037bbce3aa",
+  "ra": [
+   "$ uv sync -q\n$ mkdir elsewhere\n$ cd elsewhere\n$ uv run saomai\nby path   : [Errno 2] No such file or directory: 'src/saomai/templates/letter.txt'\nby package: Dear Hoa, your order SM-7 has arrived.",
+   "$ uv sync -q\n$ mkdir elsewhere\n$ cd elsewhere\n$ uv run saomai\nby path   : [Errno 2] No such file or directory: 'src/saomai/templates/letter.txt'\nby package: Dear Hoa, your order SM-7 has arrived."
+  ]
+ },
+ "6-4-cau-hinh": {
+  "bam": "d0cd133a1fcc25",
+  "ra": [
+   "$ python3 settings.py\n{'limit': '5', 'branch': 'DN'}",
+   "$ python3 settings.py\n{'limit': '5', 'branch': 'DN'}"
+  ]
+ },
+ "6-4-phien-ban": {
+  "bam": "c35c7a5f391795",
+  "ra": [
+   "$ python3 show_version.py\nopenpyxl 3.1.5",
+   "$ python3 show_version.py\nopenpyxl 3.1.5"
+  ]
+ },
+ "6-4-lab": {
+  "bam": "a44153099bc0be",
+  "ra": [
+   "$ uv sync -q\n$ mkdir other\n$ cd other\n$ uv run saomai\nOrder SM-2 is 90 minutes late.\nOrder SM-3 is 200 minutes late.\n$ SAOMAI_LIMIT=100 uv run saomai\nOrder SM-3 is 200 minutes late.",
+   "$ uv sync -q\n$ mkdir other\n$ cd other\n$ uv run saomai\nOrder SM-2 is 90 minutes late.\nOrder SM-3 is 200 minutes late.\n$ SAOMAI_LIMIT=100 uv run saomai\nOrder SM-3 is 200 minutes late."
+  ]
+ },
+ "6-5-argparse": {
+  "bam": "2db49cdef79153",
+  "ra": [
+   "$ python3 fees.py 3.5 --zone outer -n 2 --express\n105000 Namespace(weight=3.5, zone='outer', count=2, express=True)\n$ python3 fees.py --help\nusage: fees.py [-h] [--zone {inner,outer}] [-n N] [--express] weight\n\nDelivery fee of one parcel.\n\npositional arguments:\n  weight                weight in kg\n\noptions:\n  -h, --help            show this help message and exit\n  --zone {inner,outer}\n  -n, --count N         number of parcels (default: 1)\n  --express             deliver today\n$ python3 fees.py heavy; echo \"exit code $?\"\nusage: fees.py [-h] [--zone {inner,outer}] [-n N] [--express] weight\nfees.py: error: argument weight: invalid float value: 'heavy'\nexit code 2",
+   "$ python3 fees.py 3.5 --zone outer -n 2 --express\n105000 Namespace(weight=3.5, zone='outer', count=2, express=True)\n$ python3 fees.py --help\nusage: fees.py [-h] [--zone {inner,outer}] [-n N] [--express] weight\n\nDelivery fee of one parcel.\n\npositional arguments:\n  weight                weight in kg\n\noptions:\n  -h, --help            show this help message and exit\n  --zone {inner,outer}\n  -n, --count N         number of parcels (default: 1)\n  --express             deliver today\n$ python3 fees.py heavy; echo \"exit code $?\"\nusage: fees.py [-h] [--zone {inner,outer}] [-n N] [--express] weight\nfees.py: error: argument weight: invalid float value: 'heavy'\nexit code 2"
+  ]
+ },
+ "6-5-lenh-con": {
+  "bam": "30900651dd2318",
+  "ra": [
+   "$ python3 saomai.py total day.csv --city HN\n180000\n$ python3 saomai.py check day.csv; echo \"exit code $?\"\nday.csv:3: no amount\nexit code 1\n$ python3 saomai.py total none.csv; echo \"exit code $?\"\nsaomai: none.csv: no such file\nexit code 3\n$ python3 saomai.py --help\nusage: saomai [-h] COMMAND ...\n\npositional arguments:\n  COMMAND\n    check     list the bad rows\n    total     add up the amounts\n\noptions:\n  -h, --help  show this help message and exit",
+   "$ python3 saomai.py total day.csv --city HN\n180000\n$ python3 saomai.py check day.csv; echo \"exit code $?\"\nday.csv:3: no amount\nexit code 1\n$ python3 saomai.py total none.csv; echo \"exit code $?\"\nsaomai: none.csv: no such file\nexit code 3\n$ python3 saomai.py --help\nusage: saomai [-h] COMMAND ...\n\npositional arguments:\n  COMMAND\n    check     list the bad rows\n    total     add up the amounts\n\noptions:\n  -h, --help  show this help message and exit"
+  ]
+ },
+ "6-5-stdin": {
+  "bam": "c09472b53e4bd5",
+  "ra": [
+   "$ python3 count.py day.csv\n4 lines\n$ cat day.csv | python3 count.py -\n4 lines",
+   "$ python3 count.py day.csv\n4 lines\n$ cat day.csv | python3 count.py -\n4 lines"
+  ]
+ },
+ "6-5-typer": {
+  "bam": "d26df24ff53c40",
+  "ra": [
+   "$ python3 fees_typer.py fee 3.5 --zone outer -n 2 --express\n105000\n$ python3 fees_typer.py fee 1 --count 0; echo \"exit code $?\"\nUsage: fees_typer.py fee [OPTIONS] {weight}\nTry 'fees_typer.py fee --help' for help.\n╭─ Error ──────────────────────────────────────────────────────────────────────╮\n│ Invalid value for '--count' / '-n': Input should be greater than or equal to │\n│ 1                                                                            │\n╰──────────────────────────────────────────────────────────────────────────────╯\nexit code 2\n$ python3 fees_typer.py --help\n                                                                                \n Usage: fees_typer.py [OPTIONS] COMMAND [ARGS]...                               \n                                                                                \n╭─ Options ────────────────────────────────────────────────────────────────────╮\n│ --help        <bool>  Show this message and exit.                            │\n╰──────────────────────────────────────────────────────────────────────────────╯\n╭─ Commands ───────────────────────────────────────────────────────────────────╮\n│ fee    Delivery fee of one parcel.                                           │\n│ zones  List the zones.                                                       │\n╰──────────────────────────────────────────────────────────────────────────────╯",
+   "$ python3 fees_typer.py fee 3.5 --zone outer -n 2 --express\n105000\n$ python3 fees_typer.py fee 1 --count 0; echo \"exit code $?\"\nUsage: fees_typer.py fee [OPTIONS] {weight}\nTry 'fees_typer.py fee --help' for help.\n╭─ Error ──────────────────────────────────────────────────────────────────────╮\n│ Invalid value for '--count' / '-n': Input should be greater than or equal to │\n│ 1                                                                            │\n╰──────────────────────────────────────────────────────────────────────────────╯\nexit code 2\n$ python3 fees_typer.py --help\n                                                                                \n Usage: fees_typer.py [OPTIONS] COMMAND [ARGS]...                               \n                                                                                \n╭─ Options ────────────────────────────────────────────────────────────────────╮\n│ --help        <bool>  Show this message and exit.                            │\n╰──────────────────────────────────────────────────────────────────────────────╯\n╭─ Commands ───────────────────────────────────────────────────────────────────╮\n│ fee    Delivery fee of one parcel.                                           │\n│ zones  List the zones.                                                       │\n╰──────────────────────────────────────────────────────────────────────────────╯"
+  ]
+ },
+ "6-5-lab": {
+  "bam": "72eaceaa733e7a",
+  "ra": [
+   "$ python3 parcels.py stats parcels.txt; echo \"exit code $?\"\nline 2: no weight in 'SM-2;heavy'\n3 parcels, 25.5 kg\nexit code 1\n$ cat parcels.txt | python3 parcels.py heavy --over 5 - 2>/dev/null\nSM-1\nSM-4\n$ python3 parcels.py stats no.txt; echo \"exit code $?\"\nparcels: no.txt: no such file\nexit code 3",
+   "$ python3 parcels.py stats parcels.txt; echo \"exit code $?\"\nline 2: no weight in 'SM-2;heavy'\n3 parcels, 25.5 kg\nexit code 1\n$ cat parcels.txt | python3 parcels.py heavy --over 5 - 2>/dev/null\nSM-1\nSM-4\n$ python3 parcels.py stats no.txt; echo \"exit code $?\"\nparcels: no.txt: no such file\nexit code 3"
+  ]
  }
 }

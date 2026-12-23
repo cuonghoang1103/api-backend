@@ -64,5 +64,8 @@ export default {
     'k8s-12-3-service-mesh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/12-mo-rong-kubernetes/12-03-service-mesh-3b274fd2.mp4' }, defaultVideoTrack: 'VI' },
     'k8s-12-4-mesh-hay-khong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/12-mo-rong-kubernetes/12-04-mesh-hay-khong-af434ec3.mp4' }, defaultVideoTrack: 'VI' },
     'k8s-12-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/12-mo-rong-kubernetes/12-05-lab-c1c7ea19.mp4' }, defaultVideoTrack: 'VI' },
+    'k8s-9-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/09-quan-sat-va-go-loi/09-05-lab-ca-truc-8f3b423c.mp4' }, defaultVideoTrack: 'VI' },
+    'k8s-10-4-chung-chi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/10-kubernetes-duoc-quan-ly-va-phong-van/10-04-chung-chi-108ff8c4.mp4' }, defaultVideoTrack: 'VI' },
+    'k8s-11-4-tong-ket': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/11-du-an-cuoi-khoa/11-04-tong-ket-9b3a88e4.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

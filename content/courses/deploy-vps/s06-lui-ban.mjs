@@ -1199,7 +1199,7 @@ cua so hong: 2026-08-23 21:45:26.112258+00 → 2026-08-23 21:45:27.809144+00
 <p>That third row is the one worth acting on. A <code>ghi_boi</code> column holding the release identifier costs a few bytes per row and turns "everything in this window" into "everything written by v3", which is exactly the set you want and nothing else. Chapter 1's build stamps the version into the artifact already; carrying it into writes is a one-line change you will be extremely glad you made.</p>
 
 <h3>The change that does not come back</h3>
-${slide('dv-06', 19, 'DROP COLUMN 1,3 ms: nhanh nhất, một chiều')}
+${slide('dv-06', 19, 'DROP COLUMN in 1.3 ms: the fastest step, and there is no way back')}
 <p>Dropping a column is the one migration in this course that is genuinely one-way. It is also, measured, the <em>fastest</em> thing in the entire course. On a 200,000-row table with real data in it:</p>
 
 <pre><code class="language-sql">alter table kh drop column dien_thoai;</code></pre>

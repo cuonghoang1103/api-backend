@@ -89,7 +89,7 @@ ${slide('dk-16', 3, 'Sáu dịch vụ, hai mạng, đúng MỘT cổng mở ra n
 └── .env           <span class="tok-comment"># in .gitignore, never committed</span></code></pre>
 
 <h3>Day 0: the Dockerfile that "just works"</h3>
-${slide('dk-16', 4, 'Ngày 0: Dockerfile “cho chạy được” nặng 2,2 GB')}
+${slide('dk-16', 4, 'Day 0: a “just make it run” Dockerfile weighs 2.2 GB')}
 <p>This is the Dockerfile most teams write first, copied from a tutorial. It is not stupid — every line does something reasonable — and both images build green:</p>
 <pre><code class="language-dockerfile">FROM node:22.23-bookworm
 WORKDIR /app
@@ -226,7 +226,7 @@ CMD ["node", "server.js"]</code></pre>
 <div class="callout warn"><strong>The web runtime has no tini, on purpose — and that is fine here.</strong> Measured: <code>docker stop</code> on the web container returned after 0.121 s with exit code <code>143</code> (128 + 15: ended by SIGTERM, which is normal). The Next.js server reacts to SIGTERM itself. If your own server did not, <code>docker stop</code> would wait the full grace period and end with <code>137</code> — then add tini like the API.</div>
 
 <h3>Non-root, a real init, and a quick stop</h3>
-${slide('dk-16', 8, 'Trước và sau: nhỏ hơn 3–8 lần, không root, dừng trong 0,14 s')}
+${slide('dk-16', 8, 'Before and after: 3–8 times smaller, no root, stops in 0.14 s')}
 <pre><code class="language-bash">docker exec api sh -c 'id; touch /app/x'
 docker top api -o pid,user,args
 time docker stop api
@@ -776,7 +776,7 @@ dependency failed to start: container dk16-phongkham-api-1 has no healthcheck co
 <p>The Dockerfile HAS a <code>HEALTHCHECK</code> — in the <code>runtime</code> stage. The development override builds <code>target: dev</code>, which stops before that line, so the dev image has no healthcheck and <code>web</code>'s <code>condition: service_healthy</code> can never be satisfied. Moving the healthcheck into <code>compose.yaml</code> fixed it for every target at once. Rule: a healthcheck that other services depend on belongs in the Compose file.</p></div>
 
 <h3>Development: save a file, see the change; every e-mail goes to Mailpit</h3>
-${slide('dk-16', 12, 'Dev: Lưu file → API chạy mã mới sau 1,8 giây; thư đi vào Mailpit')}
+${slide('dk-16', 12, 'Dev: save a file → the API runs the new code after 1.8 seconds; mail goes to Mailpit')}
 <pre><code class="language-yaml"><span class="tok-comment"># compose.override.yaml — loaded automatically by plain "docker compose"</span>
 services:
   api:

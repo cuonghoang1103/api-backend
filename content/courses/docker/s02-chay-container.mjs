@@ -2140,7 +2140,7 @@ sh: can't fork: Resource temporarily unavailable</div>
 <p>Course Mac, Docker Desktop VM with 10 CPUs. <code>os.availableParallelism()</code> respects <code>--cpus 1</code>; <code>os.cpus()</code> and Python's <code>os.cpu_count()</code> do not. Node's default heap drops from 2096 MB to 259 MB under <code>--memory 256m</code> — without a limit, Node would happily grow toward 2 GB on a 6 GB VPS that also runs Postgres. The last line is <code>--pids-limit</code> doing its job: the 21st process could not be created.</p>
 
 <h3>Restart policies</h3>
-${slide('dk-02', 28, 'restart lùi dần 0,1 → 0,2 → 0,4 s — và chỉ nhìn mã thoát')}
+${slide('dk-02', 28, 'restart backs off 0.1 → 0.2 → 0.4 s — and only looks at the exit code')}
 <pre><code class="language-bash">docker run -d --name flapping --restart on-failure:3 alpine sh -c 'sleep 2; exit 1'
 sleep 20
 docker inspect flapping --format 'status={{.State.Status}} exit={{.State.ExitCode}} restarts={{.RestartCount}}'

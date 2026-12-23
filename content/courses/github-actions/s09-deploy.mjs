@@ -851,7 +851,7 @@ ${slide('ga-09', 19, 'Schema: mở rộng trước, thu hẹp sau — rollback b
 
 <h3>Run it yourself: an automatic rollback on the sandbox</h3>
 <p>"Rollback is an <em>else</em> branch, not a document" is easy to say. Here is the branch, run for real. The sandbox pipeline <code>ch09-cd.yml</code> deploys a tiny image (busybox <code>httpd</code> serving its own version) to a container <em>inside the job</em> on port 19090 — no server, no SSH. The image can be built "broken" with <code>HONG=1</code>: it builds green, loads green, and the process exits at start with a message, the same shape as this repository&#39;s 18 August image whose Prisma engine did not match its libc.</p>
-${slide('ga-09', 16, 'Sân tập: ảnh hỏng → 5 lần kiểm → tự rollback, sập 12,6 giây')}
+${slide('ga-09', 16, 'Practice ground: broken image → 5 checks → automatic rollback, 12.6 seconds down')}
 <p>Commit <code>547a5ca</code> set <code>HONG=1</code>. Run <a href="https://github.com/cuonghoang1103/ga-san-tap/actions/runs/36017616624" target="_blank" rel="noopener">36017616624</a> did exactly what the YAML below says: the swap took a fraction of a second, the five health checks failed two seconds apart (<code>curl: (56)</code> on the first, then <code>curl: (7)</code> — nothing listening), the container log showed the reason, and the rollback step started the previous image and got <code>phien-ban=1b2d46bf</code> back. Production was not serving for <strong>12.6 seconds</strong>: 10 seconds of health-check budget plus 2.2 seconds of rollback.</p>
 ${slide('ga-09', 17, 'Log thật của rollback: nhánh else nằm NGAY trong workflow')}<pre><code class="language-yaml">  trien-khai:
     environment: { name: ch09-production }

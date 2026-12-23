@@ -4,16 +4,16 @@
  * Sự cố có nguồn (GET 200, 24/11/2026): Wikipedia "HealthCare.gov" — ra mắt 01/10/2013; 250.000 người dùng đồng thời thay vì 50–60 nghìn
  * dự kiến (lời CTO Todd Park 06/10/2013); ngân sách hợp đồng CGI 93,7 triệu → 292 triệu USD trước ngày ra mắt.
  */
-import { nguon, lienKet, spring, esc } from '../_chung.mjs';
+import { ve, nguon, lienKet, spring, esc } from '../_chung.mjs';
 
 const THE = [
-  lienKet({ khoa: 'agile-teamwork', bai: 'agl-2-1-ticket', title: 'Agile 2.1 — Viết ticket ai cũng nhận làm được', sub: 'Khi làm nhóm: biến user story thành ticket có tiêu chí chấp nhận.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'agile-teamwork', bai: 'agl-2-2-chia-nho', title: 'Agile 2.2 — Chia nhỏ công việc', sub: 'Cắt một story to thành những lát mỏng giao được.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'api-design', bai: 'api-7-3-design-first', title: 'API Design 7.4 — Thiết kế trước hay code trước', sub: 'Vì sao bảng API trong README viết TRƯỚC khi có route nào.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'agile-teamwork', bai: 'agl-2-1-ticket', title: 'Agile 2.1 — Writing tickets people can pick up|||Agile 2.1 — Viết ticket ai cũng nhận làm được', sub: 'For team work: turn a user story into a ticket with acceptance criteria.|||Khi làm nhóm: biến user story thành ticket có tiêu chí chấp nhận.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'agile-teamwork', bai: 'agl-2-2-chia-nho', title: 'Agile 2.2 — Breaking work down|||Agile 2.2 — Chia nhỏ công việc', sub: 'Cut a big story into thin slices you can ship.|||Cắt một story to thành những lát mỏng giao được.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-7-3-design-first', title: 'API Design 7.4 — Design-first vs code-first|||API Design 7.4 — Thiết kế trước hay code trước', sub: 'Why the API table in the README is written BEFORE any route exists.|||Vì sao bảng API trong README viết TRƯỚC khi có route nào.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📖', 'Wikipedia — HealthCare.gov (Launch problems)', '01/10/2013: 250.000 người dùng đồng thời thay vì 50–60 nghìn dự kiến; hợp đồng CGI 93,7 → 292 triệu USD.', 'https://en.wikipedia.org/wiki/HealthCare.gov'),
+  nguon('📖', 'Wikipedia — HealthCare.gov (Launch problems)', '1 October 2013: 250,000 concurrent users instead of the expected 50,000–60,000; the CGI contract grew from $93.7 million to $292 million.|||01/10/2013: 250.000 người dùng đồng thời thay vì 50–60 nghìn dự kiến; hợp đồng CGI 93,7 → 292 triệu USD.', 'https://en.wikipedia.org/wiki/HealthCare.gov'),
 ].join('\n');
 
 const README_TRICH = `## 2. User story — phiên bản 1 (MVP)
@@ -158,8 +158,8 @@ ${spring(true, 'Planning is language-independent. The Spring Boot course writes 
 <li>HealthCare.gov 2013: unwritten load expectations and late end-to-end testing are expensive.</li>
 <li>At work: Q&amp;A sheet, basic/detail design, change requests.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 1 · Lên kế hoạch</span>
@@ -271,8 +271,8 @@ ${spring(false, 'Lên kế hoạch không phụ thuộc ngôn ngữ. Khoá Sprin
 <li>HealthCare.gov 2013: không viết ra mức tải dự kiến và thử đầu-cuối quá muộn thì rất đắt.</li>
 <li>Đi làm: bảng Q&amp;A, basic/detail design, change request.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

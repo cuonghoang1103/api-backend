@@ -773,7 +773,7 @@ ${slide('dv-05', 12, 'ADD COLUMN trên 1 và 5 triệu dòng: hằng số tức 
 </ul>
 
 <h3>What "holds a lock" means for your users</h3>
-${slide('dv-05', 13, 'Trong 9,4 giây ALTER chạy, cả đọc lẫn ghi đều đứng')}
+${slide('dv-05', 13, 'For the 9.4 seconds ALTER runs, both reads and writes stand still')}
 <p>The same 2.6-second migration, with writes running against the table throughout:</p>
 <div class="out">════ A) khong co migration nao chay — moc doi chieu ════
     ghi OK: 60   bi CHAN/het gio:  0   (trong 2179 ms)
@@ -1697,7 +1697,7 @@ All migrations have been successfully applied.</div></li>
 <p class="lead">Phase 2 of expand–contract copies data from the old column to the new one. On a small table that is one statement. On a real table it is the single most dangerous line in the migration, and the fix makes it slower on purpose.</p>
 
 <h3>One statement against thirty, measured</h3>
-${slide('dv-05', 24, 'Lấp một phát giữ khoá 3,8 s; theo lô lâu nhất 0,15 s')}
+${slide('dv-05', 24, 'One big backfill holds the lock for 3.8 s; in batches, 0.15 s at most')}
 <p>300,000 rows to backfill:</p>
 <div class="out">════ A) lap MOT PHAT ════
     1218 ms, mot giao dich duy nhat

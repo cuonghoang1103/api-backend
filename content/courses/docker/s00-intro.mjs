@@ -133,7 +133,7 @@ ${slide('dk-00', 10, 'Ai dùng Docker, để làm gì?')}
 </table>
 
 <h3>Does it really matter? The numbers</h3>
-${slide('dk-00', 11, 'Quan trọng tới mức nào: 71,1% lập trình viên dùng Docker')}
+${slide('dk-00', 11, 'How much it matters: 71.1% of developers use Docker')}
 <p>The Stack Overflow Developer Survey 2025 asked which cloud-development tools people had used in the past year; 24,473 people answered that question. <strong>Docker was number one: 71.1% of all respondents and 73.8% of professional developers</strong>. Even among people still <em>learning to code</em>, 52.5% already used it. In the 2024 survey the figure for all respondents was 53.9% — a jump of about 17 points in one year, which the survey itself calls the largest single-year increase of any technology it measured (it also notes that part of the jump comes from regrouping categories in 2025). For comparison, Kubernetes — the "big" orchestration tool you hear about — was at 28.5%.</p>
 <p>In plain terms: Docker is no longer a DevOps speciality. It is a basic tool, like Git, that a backend or full-stack developer is simply expected to know.</p>
 

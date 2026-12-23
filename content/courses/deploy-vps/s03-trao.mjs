@@ -67,7 +67,7 @@ ${gallery('dv-03', [
 <p class="lead">Everything in Chapters 1 and 2 stopped at the moment the bytes reached the server. At that point nothing has changed for anyone — the old version is still serving. This chapter is about the moment it stops, and the measurement below is why that moment deserves a chapter.</p>
 
 <h3>The measurement</h3>
-${slide('dv-03', 3, 'Dừng rồi chạy: 1,6 giây không ai trả lời (đo lại 29/09)')}
+${slide('dv-03', 3, 'Stop, then start: 1.6 seconds with nobody answering (re-measured 29/09)')}
 ${slide('dv-03', 4, 'Dòng thời gian: nơi request rơi — ba lần tráo đo thật')}
 <p>A client sending requests continuously for six seconds, across a deploy that kills the old process and starts the new one. The application takes 1.5 seconds to become ready:</p>
 <div class="out">════ A) DUNG roi KHOI DONG LAI (ung dung khoi dong 1,5s) ════

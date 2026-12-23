@@ -96,7 +96,7 @@ ${slide('dk-13', 4, 'devcontainer.json: vài dòng là cả nhóm chung một m�
 <p>The lifecycle commands run in a fixed order, and knowing it saves a lot of confusion: <code>initializeCommand</code> (on your <em>host</em>, before anything) → <code>onCreateCommand</code> → <code>updateContentCommand</code> → <code>postCreateCommand</code> (these three once, when the container is created) → <code>postStartCommand</code> (every time the container starts) → <code>postAttachCommand</code> (every time a tool attaches). Put installation in <code>postCreateCommand</code>; put "start the dev server" in <code>postStartCommand</code> if you want it at all.</p>
 
 <h3>Run it step by step with the official CLI</h3>
-${slide('dk-13', 5, 'Chạy thật bằng CLI: 2,4 s lần đầu, 0,95 s lần sau')}
+${slide('dk-13', 5, 'A real run with the CLI: 2.4 s the first time, 0.95 s the next')}
 <p>VS Code's button is a wrapper around an open-source reference tool, <code>@devcontainers/cli</code>. Running that tool directly shows exactly what the button does, works in CI, and needs nothing but Node:</p>
 <div class="lz-flow">
 <div class="lz-step"><strong>1.</strong> <code>mkdir -p ~/thu-docker/devc/.devcontainer &amp;&amp; cd ~/thu-docker/devc</code> — a tiny project.</div>

@@ -580,7 +580,7 @@ real	0m0.594s</div>
 </div>
 
 <h3>Measured again, on a real backend: 138 seconds versus 4.8</h3>
-${slide('dk-05', 10, 'Đo thật: 138,6 s so với 4,8 s')}
+${slide('dk-05', 10, 'Measured: 138.6 s versus 4.8 s')}
 <p>The toy above has three dependencies. To see what ordering is worth on a real project, the same two Dockerfiles were built on the course Mac (Docker Desktop 4.91, Engine 29.8) with the <code>package.json</code> and lockfile of a real student backend — Express, Prisma, Redis client, AWS SDK and friends: <strong>898 packages</strong> in the lockfile. Install command <code>npm ci --omit=dev --ignore-scripts</code> (scripts off so Prisma's postinstall does not need the schema). Then one line of <code>src/index.js</code> was edited and each file rebuilt, three times in a row:</p>
 <table>
 <tr><th>After editing one source line</th><th>Run 1</th><th>Run 2</th><th>Run 3</th></tr>

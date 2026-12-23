@@ -1556,7 +1556,7 @@ dem.sh 25</code></pre>
 <p class="lead">By the end of Day 2 the team can ship. Day 3 is about the three things that decide whether the night before the defence is survivable: going back to the previous version in seconds, having a copy of the data that has actually been restored somewhere else, and hearing about an outage from a machine that is not the one that is down. Each of the three was rehearsed on the lab, and each rehearsal found something that would have failed on the real night.</p>
 
 <h3>Rolling back: 3.7 seconds</h3>
-${slide('dv-15', 16, 'Lùi bản: 3,7 giây — và con bọ lùi hai lần đi tới')}
+${slide('dv-15', 16, 'Rolling back: 3.7 seconds — and the bug where rolling back twice goes forward')}
 <p>A rollback in this project is not a different mechanism: it is a release of an older tag, with the migration step skipped (the older code must run on the current schema — that is what expand-only migrations guarantee). <code>phat-hanh.sh lui</code> ("back") finds the tag from the release log. Measured while <code>dem.sh</code> ran on vps2:</p>
 <div class="out">$ time sudo /opt/phongkham/bin/phat-hanh.sh lui
 lui: ef8f9c5 -&gt; 2139d95
@@ -1697,7 +1697,7 @@ channel 2: open failed: administratively prohibited: open failed</div>
 </table>
 
 <h3>A timed restore on another machine</h3>
-${slide('dv-15', 20, 'Phục hồi bấm giờ: 100,8 giây — 95 giây là kéo ảnh')}
+${slide('dv-15', 20, 'A timed restore: 100.8 seconds — 95 of them pulling the image')}
 <p>Chapter 10's rule: the only proof a backup works is a restore, and the only useful number is how long it takes. <code>phuc-hoi.sh</code> on vps2 pulls the latest dump, starts an empty Postgres, restores, starts the API at the version that matches the data, and times each stage until the API returns real data:</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 <span class="tok-comment"># phuc-hoi.sh TAG — tren MAY KHAC (vps2): keo ban sao luu moi nhat, dung CSDL moi, chay dung ban app, tra loi duoc.</span>

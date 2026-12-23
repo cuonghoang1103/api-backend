@@ -70,9 +70,9 @@ ${TEP(true)}
 
 <h3>The three tickets (as QA wrote them)</h3>
 <div class="callout">
-<p><strong>LAB-701 — Màn hình Phòng chậm trên staging.</strong> "Trên máy em mở /phong?toa=Alpha nhanh, lên staging thì lâu thấy rõ, giờ cao điểm còn lâu hơn. Dữ liệu hiển thị đúng." Priority: Medium.</p>
-<p><strong>LAB-702 — Báo cáo doanh thu tháng 11 lệch so với kế toán.</strong> "Kế toán cộng tay từ bảng thanh toán và bảng thuê thiết bị được 264.000.000 đ, màn hình báo cáo ra 333.000.000 đ. Toà nào cũng lệch." Priority: High.</p>
-<p><strong>LAB-703 — Bấm Duyệt quay mãi rồi báo lỗi.</strong> "Sáng thứ Hai, 5 giáo vụ cùng duyệt lịch phòng Lab 104, hai người bị lỗi sau khoảng 5–6 giây. Có người F5 thì thấy lịch đã duyệt rồi, có người thì chưa." Priority: High.</p>
+<p><strong>LAB-701 — The Rooms screen is slow on staging.</strong> "On my machine /phong?toa=Alpha opens fast; on staging it is clearly slow, and slower still at peak hours. The data shown is correct." Priority: Medium.</p>
+<p><strong>LAB-702 — The November revenue report does not match accounting.</strong> "Accounting added up the payments and equipment rental tables by hand and got 264,000,000 đ; the report screen says 333,000,000 đ. Every building is off." Priority: High.</p>
+<p><strong>LAB-703 — Clicking Approve spins for ages, then fails.</strong> "On Monday morning 5 academic officers approved bookings for Lab 104 at the same time, and two of them got an error after about 5–6 seconds. After F5 some saw the booking already approved, others did not." Priority: High.</p>
 </div>
 
 <h3>Hints (open one level at a time)</h3>

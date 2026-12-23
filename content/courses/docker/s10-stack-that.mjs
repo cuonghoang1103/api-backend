@@ -2640,7 +2640,7 @@ gifs/search      401</div>
 <div class="callout ok"><strong>That loop is worth putting in your deploy script.</strong> A 404 on a route you know exists means the running container is not the image you just built — a stale or partial deploy. This project's deploy script fails the deploy on any 404 for exactly that reason, after an incident where a <code>--no-build</code> deploy left production running an old <code>dist/</code> that never mounted the GIF router: the feature was dead, the container was healthy, and nothing in the logs said so. Add one param-less unauthenticated GET route per feature module to the list — and only routes that return non-404 on a bare GET, or every deploy false-fails.</div>
 
 <h3>The same deploy on the course's stack, and a start-up cut from 22.5 s to 5.4 s</h3>
-${slide('dk-10', 29, 'Khởi động 22,5 s → 5,4 s: đo, đừng đoán')}
+${slide('dk-10', 29, 'Startup 22.5 s → 5.4 s: measure, do not guess')}
 <p>Put Lessons 10.3 and 10.5 together and the deploy that survives a bad migration is four commands. This is the order the course used for release <code>1.0.2</code>, ending with the smoke test through nginx:</p>
 <pre><code class="language-bash">TAG=1.0.2 docker compose build api web             <span class="tok-comment"># tuần tự: next build tốn RAM</span>
 TAG=1.0.2 docker compose run --rm migrate           <span class="tok-comment"># hỏng ở đây ⇒ bản cũ vẫn phục vụ</span>

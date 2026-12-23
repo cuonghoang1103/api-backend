@@ -130,7 +130,7 @@ ${ra(OUT['12-4/contrast'])}
   <div class="kv"><span class="k">FOUC / theme flash</span><span class="v">loé sai giao diện — vẽ theme mặc định trước rồi mới đổi.</span></div>
   <div class="kv"><span class="k">invalid at computed-value time</span><span class="v">không hợp lệ lúc tính giá trị — dùng giá trị khởi đầu, không báo lỗi.</span></div>
   <div class="kv"><span class="k">fallback</span><span class="v">giá trị dự phòng — đối số thứ hai của <code>var()</code>.</span></div>
-  <div class="kv"><span class="k">contrast ratio (WCAG AA)</span><span class="v">tỉ lệ tương phản — chữ thường cần ≥ 4,5:1.</span></div>
+  <div class="kv"><span class="k">contrast ratio (WCAG AA)</span><span class="v">the brightness ratio between text and background — normal text needs ≥ 4.5:1.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

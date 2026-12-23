@@ -5,20 +5,20 @@
  * TypeError; KICH=ha-vai-tro: token cũ vẫn duyệt được 200, VAI_TRO=csdl ⇒ 401 "Phiên đã bị thu hồi"), bt.ts (DiscoveryService chặn khởi động
  * khi route chưa khai quyền, exit 1). Sự cố: Block/Cash App (nhân viên cũ tải báo cáo 10/12/2021, 8,2 triệu khách) — TechCrunch 05/04/2022.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { ve, nguon, lienKet } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-3-4-guard', title: 'NestJS 3.4 — Guard', sub: 'APP_GUARD, Reflector.createDecorator, @Public + @Roles và lỗi gắn ở class.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-3-6-thu-tu', title: 'NestJS 3.6 — Thứ tự dây chuyền', sub: 'Guard toàn cục, controller, route chạy theo thứ tự nào.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'authentication', bai: 'auth-9-2-rbac', title: 'Authentication 9.2 — RBAC', sub: 'Vai trò, quyền, và cái boolean thành bốn mươi cái.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'authentication', bai: 'auth-9-5-dat-phep-kiem-o-dau', title: 'Authentication 9.5 — Phép kiểm nằm ở đâu', sub: 'Làm sao để KHÔNG THỂ quên kiểm quyền.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-3-4-guard', title: 'NestJS 3.4 — Guard', sub: 'APP_GUARD, Reflector.createDecorator, @Public + @Roles, and the mistake of attaching them to the class.|||APP_GUARD, Reflector.createDecorator, @Public + @Roles và lỗi gắn ở class.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-3-6-thu-tu', title: 'NestJS 3.6 — The order of the pipeline|||NestJS 3.6 — Thứ tự dây chuyền', sub: 'In which order the global, controller and route guards run.|||Guard toàn cục, controller, route chạy theo thứ tự nào.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-9-2-rbac', title: 'Authentication 9.2 — RBAC', sub: 'Roles, permissions, and the boolean that becomes forty.|||Vai trò, quyền, và cái boolean thành bốn mươi cái.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-9-5-dat-phep-kiem-o-dau', title: 'Authentication 9.5 — Where the check lives|||Authentication 9.5 — Phép kiểm nằm ở đâu', sub: 'How to make forgetting a permission check IMPOSSIBLE.|||Làm sao để KHÔNG THỂ quên kiểm quyền.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'NestJS docs — Authorization', 'RolesGuard, Reflector, gợi ý CASL.', 'https://docs.nestjs.com/security/authorization'),
-  nguon('🕵️', 'TechCrunch — Block confirms Cash App breach after former employee accessed US customer data (05/04/2022)', 'Nhân viên đã nghỉ vẫn tải được báo cáo ngày 10/12/2021; ~8,2 triệu khách được thông báo.', 'https://techcrunch.com/2022/04/05/block-cash-app-data-breach/'),
+  nguon('📘', 'NestJS docs — Authorization', 'RolesGuard, Reflector, a pointer to CASL.|||RolesGuard, Reflector, gợi ý CASL.', 'https://docs.nestjs.com/security/authorization'),
+  nguon('🕵️', 'TechCrunch — Block confirms Cash App breach after former employee accessed US customer data (05/04/2022)', 'A former employee could still download reports on 10 December 2021; about 8.2 million customers were notified.|||Nhân viên đã nghỉ vẫn tải được báo cáo ngày 10/12/2021; ~8,2 triệu khách được thông báo.', 'https://techcrunch.com/2022/04/05/block-cash-app-data-breach/'),
 ].join('\n');
 const MA_DEC = "export const Public = Reflector.createDecorator<boolean>({ transform: () => true });\nexport const Roles = Reflector.createDecorator<Role[]>();\nexport const CanPerm = Reflector.createDecorator<Perm>();\nexport const CurrentUser = createParamDecorator((_: unknown, ctx: ExecutionContext): NguoiDung => ctx.switchToHttp().getRequest().user);\n\n// một chỗ duy nhất nói vai trò nào có quyền gì\nconst QUYEN: Record<Role, Perm[]> = {\n  student: ['room:read'],\n  lecturer: ['room:read', 'booking:approve'],\n  admin: ['room:read', 'room:delete', 'booking:approve', 'report:read'],\n};";
 const MA_JWT = "@Injectable()\nclass JwtAuthGuard implements CanActivate {\n  constructor(private readonly jwt: JwtService, private readonly reflector: Reflector, private readonly users: UsersRepo) {}\n  async canActivate(ctx: ExecutionContext) {\n    if (this.reflector.getAllAndOverride(Public, [ctx.getHandler(), ctx.getClass()])) return true;\n    const req = ctx.switchToHttp().getRequest();\n    const token = /^Bearer (.+)$/.exec(req.headers.authorization ?? '')?.[1];\n    const p = token && (await this.jwt.verifyAsync(token).catch(() => null));\n    if (!p) throw new UnauthorizedException();\n    const id = Number(p.sub);\n    if (process.env.VAI_TRO === 'csdl') {                       // cách sửa A: đọc vai trò HIỆN TẠI từ DB mỗi request\n      const u = this.users.ds.get(id);\n      if (!u || u.tokenVersion !== p.ver) throw new UnauthorizedException('Phiên đã bị thu hồi');\n      req.user = { id, roles: u.roles };\n    } else req.user = { id, roles: p.roles };                    // mặc định: tin vai trò ghi trong token\n    return true;\n  }\n}";
@@ -114,8 +114,8 @@ export default {
 <li>A role inside a JWT is a snapshot: the demoted lecturer kept approving (200) until a per-request tokenVersion check made it 401.</li>
 <li>Make undeclared routes impossible: refuse to start, or answer 403.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -194,8 +194,8 @@ ${NGUON}
 <li>Vai trò trong JWT là ảnh chụp: giảng viên đã bị hạ vẫn duyệt được (200) cho tới khi kiểm tokenVersion ở mỗi request làm nó thành 401.</li>
 <li>Làm cho route không khai quyền không thể tồn tại: từ chối khởi động, hoặc trả 403.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

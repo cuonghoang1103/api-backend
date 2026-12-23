@@ -1464,3 +1464,35 @@ alarm_to = ["it@saomai.example"]
 # ⟦smtp = "smtp.example.com"   without it the mails become files in data/outbox|||smtp = "smtp.example.com"   không có dòng này thì thư thành tệp trong data/outbox⟧
 # heartbeat_url = "https://..."
 `;
+export const README = `
+# codcheck
+Every morning: has the cash on delivery of the last three days been paid in?
+Input: files in \`data/in\`, deposits from the bank. Output: a mail to accounting
+with \`data/reports/COD_<day>.xlsx\`. Runs at 06:30, 08:00 and 10:00.
+
+## Is it alive?
+    uv run codcheck status      exit code 0: a good run in the last 26 hours
+    data/codcheck.log           what happened, newest line at the bottom
+
+## What to do when ...
+| The mail or the log says            | Do this                                      |
+|-------------------------------------|----------------------------------------------|
+| no file from HUE                    | call Hue; drop the file into data/in; wait   |
+|                                     | for the next run or start it by hand         |
+| HN_...csv, line 7: ...              | send data/failed/*.txt back to the branch    |
+| bank: status 401                    | the key has expired; ask the bank, change .env |
+| bank: ..., four times               | wait for the next run, then call the bank    |
+| another run is still going on       | normal once; three times: restart the computer |
+
+## By hand
+    uv run --env-file .env codcheck run                       now
+    uv run --env-file .env codcheck run --today 2026-12-23    as if it were that day
+
+## A new computer
+    uv sync --locked            the same versions as here
+    copy codcheck.toml, .env and data/ (state.db remembers what was sent)
+    uv run --env-file .env codcheck doctor
+
+## Known limits
+A driver is recognised by the exact name. Amounts are whole dong.
+`;

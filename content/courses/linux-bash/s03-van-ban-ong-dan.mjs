@@ -78,7 +78,7 @@ ${gallery('lx-03', [
   </div>
 </div>
 
-${slide('lx-03', 3, 'Mỗi tiến trình sinh ra với sẵn 3 “dây”: fd 0, 1, 2')}
+${slide('lx-03', 3, 'Every process is born with 3 “wires” attached: fd 0, 1, 2')}
 
 <div class="callout">The separation of 1 and 2 is a genuine design decision, not an accident. It means <code>grep pattern huge.log | wc -l</code> gives you a clean number on stdout <em>while</em> "Permission denied" still lands on your screen instead of being counted as a line. Every time you have seen an error appear despite a redirect, this is why.</div>
 
@@ -105,7 +105,7 @@ echo "start" &gt; run.log     <span class="tok-comment"># the usual way to begin
 <div class="callout warn"><code>&gt;</code> truncates the target to zero bytes <strong>before the command runs</strong>, and it does so even if the command then fails or does not exist. <code>badcommand &gt; important.txt</code> leaves you with an empty <code>important.txt</code> and a "command not found". The file was emptied by the shell, not by the command.</div>
 
 <h3>The classic disaster: sort file &gt; file</h3>
-${slide('lx-03', 4, '> làm rỗng file TRƯỚC khi lệnh chạy — sort f > f mất sạch')}
+${slide('lx-03', 4, '> empties the file BEFORE the command runs; sort f > f loses everything')}
 <pre><code>sort names.txt &gt; names.txt</code></pre>
 <div class="out">$ wc -l names.txt
 0 names.txt</div>
@@ -117,7 +117,7 @@ sort names.txt | sponge names.txt <span class="tok-comment"># from moreutils: ab
 <p><code>sponge</code> takes the file name as its <em>argument</em> and must sit at the end of the pipeline. A bare <code>sponge &lt; names.txt</code> only copies the file to your screen and changes nothing — checked on Ubuntu 24.04 with the <code>moreutils</code> package.</p>
 
 <h3>Redirecting stderr, and why order matters</h3>
-${slide('lx-03', 5, '2>&1 chép địa chỉ fd 1 ngay lúc đó — thứ tự quyết định')}
+${slide('lx-03', 5, '2>&1 copies fd 1\'s address at that very moment, so order decides')}
 <pre><code class="language-bash">find / -name "*.conf" 2&gt; errors.txt      <span class="tok-comment"># errors to a file, results to screen</span>
 find / -name "*.conf" 2&gt; /dev/null       <span class="tok-comment"># discard the permission-denied noise</span>
 make &gt; build.log 2&gt;&amp;1                    <span class="tok-comment"># BOTH into one file</span>
@@ -162,7 +162,7 @@ wc -l &lt; access.log            <span class="tok-comment"># prints only a numbe
 <p>That last difference is worth knowing: given a filename, <code>wc -l</code> prints <code>4213 access.log</code>; given stdin, it prints <code>4213</code>. When you are capturing the result into a variable, the second form saves you a <code>cut</code>.</p>
 
 <h3>Heredocs: multi-line input inline</h3>
-${slide('lx-03', 6, 'Heredoc: nháy quanh EOF quyết định có khai triển — và sudo không nâng quyền cho >')}
+${slide('lx-03', 6, 'Heredoc: quotes around EOF decide whether it expands, and sudo does not give > more rights')}
 <pre><code class="language-bash">cat &lt;&lt;EOF &gt; config.yml
 host: localhost
 port: \${PORT}
@@ -613,7 +613,7 @@ chmod +x build.sh</code></pre></li>
   </div>
 </div>
 
-${slide('lx-03', 7, 'a | b: hai tiến trình chạy CÙNG LÚC, nối bằng bộ đệm của nhân')}
+${slide('lx-03', 7, 'a | b: two processes running AT THE SAME TIME, joined by a kernel buffer')}
 
 <p>Both processes are launched together and run concurrently. The pipe is a fixed-size buffer in kernel memory — on Linux, 64 KB by default — and the kernel automatically pauses whichever side is running ahead. Nothing touches the disk, and no intermediate file exists.</p>
 
@@ -637,7 +637,7 @@ real	0m0.002s</div>
 <p><code>141</code> is <code>yes</code> being killed by SIGPIPE; <code>0</code> is <code>head</code> finishing normally. And <code>seq</code> was asked for a hundred million numbers but stopped after the first, two milliseconds in. (Ubuntu 24.04. The kernel's pipe buffer is 65,536 bytes by default — see <code>pipe(7)</code>; <code>/proc/sys/fs/pipe-max-size</code> reads <code>1048576</code> there and on Fedora 44, the most one pipe may be enlarged to.)</p>
 
 <h3>The exit status of a pipeline</h3>
-${slide('lx-03', 8, 'Chuỗi ống chỉ báo mã của khâu CUỐI — pipefail bắt khâu hỏng')}
+${slide('lx-03', 8, 'A pipeline reports only the LAST stage\'s code; pipefail catches the failing one')}
 <pre><code>false | true
 echo \$?</code></pre>
 <div class="out">0</div>
@@ -658,7 +658,7 @@ echo "\${PIPESTATUS[@]}"</code></pre>
 <div class="callout warn"><code>\${PIPESTATUS[@]}</code> is overwritten by the <em>next</em> command — including an <code>echo</code>. Copy it first (<code>local st=("\${PIPESTATUS[@]}")</code>) if you need to test more than one element. Chapter 7 makes <code>set -euo pipefail</code> the standard opening of every script, and this is the <code>pipefail</code> half of it.</div>
 
 <h3>stderr does not travel through a pipe</h3>
-${slide('lx-03', 9, 'stderr không chảy qua ống — và grep trong ống xả theo khối')}
+${slide('lx-03', 9, 'stderr does not flow through the pipe, and grep inside a pipe flushes in blocks')}
 <pre><code>make | grep -i warning              <span class="tok-comment"># misses warnings — most builds write them to stderr</span>
 make 2&gt;&amp;1 | grep -i warning         <span class="tok-comment"># correct: merge first, then pipe</span>
 make |&amp; grep -i warning             <span class="tok-comment"># bash 4+ shorthand for exactly that</span></code></pre>
@@ -686,7 +686,7 @@ second 3: ERROR 2</div>
 <p>Without the flag, the first error sat inside <code>grep</code>'s buffer for three seconds and came out together with the second. With it, each line leaves immediately. On a real log, "three seconds" becomes "until 4 KB of matches pile up". (Ubuntu 24.04; <code>stdbuf -oL grep ERROR</code> gave the same 0/3 result.)</p>
 
 <h3>The subshell trap</h3>
-${slide('lx-03', 10, 'Khâu ống chạy trong shell con — biến của while biến mất')}
+${slide('lx-03', 10, 'A pipeline stage runs in a subshell, so the while loop\'s variables vanish')}
 <pre><code class="language-bash">count=0
 cat access.log | while read -r line; do
   count=\$((count + 1))
@@ -713,7 +713,7 @@ tee &gt;(gzip &gt; log.gz) &gt; log.txt           <span class="tok-comment"># wr
 <div class="callout ok">The first line is one of the most useful commands in this course. "Is this config the same as the one on the server?" and "which packages did I forget to install?" both become one line, with no temporary files to clean up and no chance of comparing a stale copy.</div>
 
 <h3>xargs: turning input into arguments</h3>
-${slide('lx-03', 11, 'xargs biến từng dòng thành THAM SỐ cho lệnh không đọc stdin')}
+${slide('lx-03', 11, 'xargs turns lines into ARGUMENTS for commands that do not read stdin')}
 <p>Pipes connect stdout to <em>stdin</em>. But many commands — <code>rm</code>, <code>mkdir</code>, <code>git add</code> — take filenames as <em>arguments</em>, not on stdin. <code>xargs</code> is the adapter between the two:</p>
 <pre><code class="language-bash">find . -name "*.tmp" -print0 | xargs -0 rm          <span class="tok-comment"># NUL-safe (Lesson 2.3)</span>
 cat urls.txt | xargs -n1 curl -sO                   <span class="tok-comment"># -n1: one argument per invocation</span>
@@ -1141,7 +1141,7 @@ ls: cannot access '/nope': No such file or directory
 <p class="lead"><code>grep</code> prints the lines that match a pattern. That one sentence hides two separate skills: knowing the flags, which takes an afternoon, and knowing which <em>flavour</em> of regular expression you are currently speaking, which is the reason your pattern "randomly" stops working when you move it between tools.</p>
 
 <h3>Three dialects, one command</h3>
-${slide('lx-03', 12, 'Ba phương ngữ regex: cùng một ý, khác số dấu gạch chéo')}
+${slide('lx-03', 12, 'Three regex dialects: the same idea, a different number of backslashes')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">BRE — basic (default)</span><span class="lz-lnote"><code>grep</code> with no flag. <code>+</code>, <code>?</code>, <code>|</code>, <code>{}</code> and <code>()</code> are LITERAL characters; you must backslash them to get their special meaning. Historical, and the source of most confusion.</span></div>
   <div class="lz-layer"><span class="lz-lname">ERE — extended</span><span class="lz-lnote"><code>grep -E</code> (or <code>egrep</code>). <code>+ ? | ( ) { }</code> are special without escaping. This is what you already know from most languages. <strong>Use this by default.</strong></span></div>
@@ -1155,7 +1155,7 @@ grep -F "1.2.3"     notes.txt      <span class="tok-comment"># FIXED string: no 
 <div class="callout ok"><strong>The practical rule:</strong> use <code>-E</code> for anything with a quantifier or alternation, <code>-P</code> when you want <code>\\d</code>/<code>\\w</code>/lookahead, and <code>-F</code> when your pattern is literal text that happens to contain <code>.</code>, <code>*</code> or <code>[</code> — searching for an IP address or a version number with plain <code>grep</code> means the dots match any character, so <code>1.2.3</code> also matches <code>1x2y3</code>. <code>-F</code> is also significantly faster.</div>
 
 <h3>The regex pieces you actually need</h3>
-${slide('lx-03', 13, 'Đọc một regex từ trái sang phải: mỗi mảnh một nghĩa')}
+${slide('lx-03', 13, 'Reading a regex from left to right: each piece has one meaning')}
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>.</code></span><span class="v">Any single character. <code>\\.</code> for a literal dot.</span></div>
   <div class="kv"><span class="k"><code>*</code> <code>+</code> <code>?</code></span><span class="v">Zero-or-more · one-or-more · zero-or-one, applied to the thing before it.</span></div>
@@ -1168,7 +1168,7 @@ ${slide('lx-03', 13, 'Đọc một regex từ trái sang phải: mỗi mảnh m�
 <div class="callout warn">Inside <code>[...]</code> the rules change: <code>.</code>, <code>*</code>, <code>(</code> are all literal there, so <code>[.*]</code> matches a dot or an asterisk. And <code>-</code> must be first or last (<code>[a-z-]</code>) or it means a range. Most "my character class does not work" bugs are one of these two.</div>
 
 <h3>The flags worth memorising</h3>
-${slide('lx-03', 14, 'grep trả mã 0 · 1 · 2 — và các cờ dùng hằng ngày')}
+${slide('lx-03', 14, 'grep returns 0 · 1 · 2, and the flags you use every day')}
 <pre><code class="language-bash">grep -i error app.log            <span class="tok-comment"># case-insensitive</span>
 grep -v DEBUG app.log            <span class="tok-comment"># inVert: lines that do NOT match</span>
 grep -n TODO src/index.ts        <span class="tok-comment"># show line numbers</span>
@@ -1317,7 +1317,7 @@ grep: missing.txt: No such file or directory
 <p><strong>When to use which dialect:</strong> <code>-F</code> for literal text (IP addresses, version numbers, lists of IDs), <code>-E</code> for any pattern with <code>|</code>, <code>+</code>, <code>?</code>, <code>{}</code> or groups, and <code>-P</code> only on Linux when you really need <code>\\d</code>, lookahead or non-greedy matching. Plain BRE is for reading other people's old scripts.</p>
 
 <h3>On macOS and WSL: what is different</h3>
-${slide('lx-03', 15, 'grep trên Mac là BSD: cùng một mẫu, kết quả khác')}
+${slide('lx-03', 15, 'grep on a Mac is BSD: the same pattern, a different result')}
 <p>WSL2 runs GNU grep, identical to the server. The Mac is the problem: <code>/usr/bin/grep</code> is BSD grep (it reports <code>grep (BSD grep, GNU compatible) 2.6.0-FreeBSD</code> on macOS 27). "GNU compatible" is true for the flags, not for every regex corner. Run on a Mac M1 against the same <code>app.log</code>:</p>
 <table>
 <tr><th>Command</th><th>Ubuntu (GNU grep 3.11)</th><th>macOS 27 (<code>/usr/bin/grep</code>)</th></tr>
@@ -1694,7 +1694,7 @@ a/keep.txt</div>
 </div>
 
 <h3>cut — fields by delimiter or position</h3>
-${slide('lx-03', 16, 'cut coi MỖI dấu cách là một ngăn — output căn lề thì dùng awk')}
+${slide('lx-03', 16, 'cut treats EVERY space as a separator; for aligned output use awk')}
 <pre><code>cut -d: -f1 /etc/passwd            <span class="tok-comment"># -d sets the delimiter, -f picks fields</span>
 cut -d: -f1,7 /etc/passwd          <span class="tok-comment"># several fields</span>
 cut -d, -f2-4 data.csv             <span class="tok-comment"># a range</span>
@@ -1705,7 +1705,7 @@ deploy</div>
 <div class="callout warn"><code>cut</code> has a real limitation: <strong>it treats every single delimiter as a separator</strong>, so two spaces means an empty field between them. On space-aligned output such as <code>ls -l</code> or <code>ps</code>, <code>cut -d' ' -f3</code> returns blanks unpredictably. Use <code>awk '{print \$3}'</code> there — awk collapses runs of whitespace by default. Reach for <code>cut</code> when the delimiter is a real single character (<code>:</code>, <code>,</code>, tab) and for <code>awk</code> otherwise.</div>
 
 <h3>sort — and the flags that make it correct</h3>
-${slide('lx-03', 17, 'sort so sánh CHỮ, trừ khi bạn bảo khác: -n -h -V -k2,2')}
+${slide('lx-03', 17, 'sort compares TEXT unless you say otherwise: -n -h -V -k2,2')}
 <pre><code>sort names.txt                     <span class="tok-comment"># lexicographic, by locale</span>
 sort -n sizes.txt                  <span class="tok-comment"># NUMERIC — 10 after 9, not before it</span>
 sort -h sizes.txt                  <span class="tok-comment"># human sizes: 2K &lt; 1M &lt; 3G</span>
@@ -1725,7 +1725,7 @@ $ printf '9\\n10\\n100\\n' | sort -n
 <div class="callout">That first output is the single most common <code>sort</code> bug. Without <code>-n</code>, sort compares text: "10" begins with "1", which sorts before "9". Any time you sort sizes, counts, ports, or IDs, you need <code>-n</code>. And <code>-k2,2</code> means "field 2 only" — a bare <code>-k2</code> means "from field 2 to the end of the line", which quietly gives different results.</div>
 
 <h3>uniq — but only on adjacent lines</h3>
-${slide('lx-03', 18, 'Đếm theo nhóm trong 5 chặng: awk | sort | uniq -c | sort -rn | head')}
+${slide('lx-03', 18, 'Counting by group in 5 stages: awk | sort | uniq -c | sort -rn | head')}
 <pre><code>sort access.log | uniq             <span class="tok-comment"># dedupe (sort FIRST — always)</span>
 sort access.log | uniq -c          <span class="tok-comment"># prefix each line with its count</span>
 sort access.log | uniq -d          <span class="tok-comment"># only lines that appear MORE THAN ONCE</span>
@@ -1755,7 +1755,7 @@ tail -F app.log          <span class="tok-comment"># follow BY NAME — survives
 <p><code>tail -n +2 data.csv</code> is the standard way to skip a CSV header, and <code>-F</code> instead of <code>-f</code> is what you want on any file that <code>logrotate</code> touches: <code>-f</code> follows the inode, so after a rotation it sits watching the renamed old file forever, printing nothing while the new log fills up.</p>
 
 <h3>paste, join, comm — two streams at once</h3>
-${slide('lx-03', 19, 'comm chia 3 cột, paste ghép ngang, join nối theo khoá')}
+${slide('lx-03', 19, 'comm splits into 3 columns, paste joins side by side, join matches by key')}
 <pre><code>paste names.txt scores.txt              <span class="tok-comment"># side by side, tab-separated</span>
 paste -d, names.txt scores.txt          <span class="tok-comment"># comma instead</span>
 paste -sd, names.txt                    <span class="tok-comment"># -s: all lines onto ONE line</span>
@@ -1847,7 +1847,7 @@ deploy x  1001  1001         /home/deploy /bin/bash</div>
 <p><code>column -t</code> turns any delimited output into a readable table, and it is the single quickest way to make a CSV legible in a terminal without leaving it.</p>
 
 <h3>diff and cmp: what exactly changed between two files</h3>
-${slide('lx-03', 20, 'diff -u đọc như git diff: @@ vị trí, “-” dòng cũ, “+” dòng mới')}
+${slide('lx-03', 20, 'Read diff -u like git diff: @@ position, “-” old line, “+” new line')}
 <p>Every time you change a config on a server, the honest question afterwards is "what did I actually change?". <code>diff</code> answers it line by line. Two versions of an SSH configuration:</p>
 <pre><code class="language-bash">mkdir -p ~/thu-linux/ch3/cfg &amp;&amp; cd ~/thu-linux/ch3/cfg
 printf 'Port 22\\nPermitRootLogin yes\\nPasswordAuthentication yes\\nX11Forwarding yes\\nUsePAM yes\\n' &gt; sshd.cu
@@ -2474,7 +2474,7 @@ v1.2 v1.9 v1.10
 <h2>sed: editing a stream you never open</h2>
 <p class="lead"><code>grep</code> selects lines. <code>sed</code> <em>changes</em> them. It reads input one line at a time, applies a small program to each, and prints the result — which means it can edit a 40 GB file using a few kilobytes of memory, and can edit a stream that has no file at all. Ninety per cent of real <code>sed</code> use is one command, <code>s</code>, so start there and add the rest as you need it.</p>
 
-${slide('lx-03', 21, 'Một lệnh sed = địa chỉ + chữ cái lệnh + đối số')}
+${slide('lx-03', 21, 'A sed command = address + command letter + arguments')}
 
 <h3>The substitute command</h3>
 <pre><code class="language-bash">sed 's/old/new/' file.txt          <span class="tok-comment"># first match ON EACH LINE</span>
@@ -2495,7 +2495,7 @@ sed 's#http://#https://#g' urls.txt        <span class="tok-comment"># # works t
 <p>Any character can be the delimiter — <code>sed</code> takes whatever follows the <code>s</code>. When your pattern contains slashes (paths, URLs), switch to <code>|</code> or <code>#</code>. This is not a style preference; escaped-slash patterns are where sed bugs hide.</p>
 
 <h3>Addresses: which lines to act on</h3>
-${slide('lx-03', 23, 'Địa chỉ chọn dòng, chữ cái chọn việc: p d i a c q')}
+${slide('lx-03', 23, 'The address picks the lines, the letter picks the job: p d i a c q')}
 <pre><code class="language-bash">sed '3s/old/new/' file            <span class="tok-comment"># only line 3</span>
 sed '2,5s/old/new/' file          <span class="tok-comment"># lines 2 through 5</span>
 sed '\$s/old/new/' file            <span class="tok-comment"># the last line</span>
@@ -2518,7 +2518,7 @@ sed 'y/abc/xyz/' file             <span class="tok-comment"># y: transliterate, 
 <div class="callout ok"><code>sed '5q'</code> is worth remembering as a performance tool: unlike <code>head -5</code> on some systems, <code>q</code> makes sed stop reading the input entirely. On a 40 GB log, <code>sed -n '1000000,1000010p; 1000010q' huge.log</code> extracts eleven lines from the middle and stops — far faster than <code>sed -n '…p'</code> alone, which would keep reading to the end.</div>
 
 <h3>Capture groups: reusing parts of the match</h3>
-${slide('lx-03', 22, 's/// thay chỗ khớp ĐẦU mỗi dòng; \\1 và & dùng lại phần đã khớp')}
+${slide('lx-03', 22, 's/// replaces the FIRST match on each line; \\1 and & reuse what matched')}
 <pre><code class="language-bash">echo "2026-08-22" | sed -E 's/([0-9]{4})-([0-9]{2})-([0-9]{2})/\\3\\/\\2\\/\\1/'</code></pre>
 <div class="out">22/08/2026</div>
 <pre><code class="language-bash"><span class="tok-comment"># &amp; is the WHOLE match — wrap every number in brackets</span>
@@ -2534,7 +2534,7 @@ sed -nE 's/^version = "(.*)"\$/\\1/p' Cargo.toml</code></pre>
 <div class="callout warn">In the <em>replacement</em> text, three characters are special: <code>&amp;</code> (the whole match), <code>\\1</code>–<code>\\9</code> (groups), and the delimiter. If your replacement contains a literal <code>&amp;</code> — a URL query string, an HTML entity — you must escape it as <code>\\&amp;</code>, or sed silently inserts the matched text instead. This one produces plausible-looking wrong output rather than an error.</div>
 
 <h3>Editing files in place</h3>
-${slide('lx-03', 24, 'sed -i khác nhau giữa GNU và macOS — và nó đổi inode')}
+${slide('lx-03', 24, 'sed -i differs between GNU and macOS, and it changes the inode')}
 <pre><code class="language-bash">sed 's/old/new/g' file.txt              <span class="tok-comment"># prints to stdout, file untouched</span>
 sed -i 's/old/new/g' file.txt           <span class="tok-comment"># edits the file, NO backup</span>
 sed -i.bak 's/old/new/g' file.txt       <span class="tok-comment"># keeps file.txt.bak</span></code></pre>
@@ -2997,7 +2997,7 @@ MaxAuthTries 3' sshd.test</code></pre></li>
 <p class="lead"><code>awk</code> is a complete programming language — variables, arrays, functions, arithmetic, control flow — designed around one assumption: your input is lines made of fields. That assumption is right often enough that a single line of <code>awk</code> replaces a script you would otherwise write in Python. You do not need to learn the whole language. You need the model and about six constructs.</p>
 
 <h3>The model: pattern { action }</h3>
-${slide('lx-03', 25, 'awk cắt sẵn mỗi dòng thành $1…$NF — đọc một dòng log nginx')}
+${slide('lx-03', 25, 'awk has already split each line into $1…$NF: reading one nginx log line')}
 <pre><code class="language-bash">awk 'PATTERN { ACTION }' file</code></pre>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Read</span><span class="lz-t">one line, split into fields</span><span class="lz-d">Split on runs of whitespace by default. \$1 is the first field, \$2 the second, \$0 the whole line.</span></div>
@@ -3040,7 +3040,7 @@ deploy | /bin/bash</div>
 <div class="callout warn">Default splitting collapses runs of whitespace and ignores leading spaces — which is why <code>awk '{print \$3}'</code> works on <code>ls -l</code> where <code>cut -d' ' -f3</code> fails (Lesson 3.4). But the moment you set <code>-F,</code>, that friendliness stops: two commas in a row now mean an empty field, exactly like <code>cut</code>. That is correct for CSV and surprising if you were not expecting it.</div>
 
 <h3>BEGIN and END</h3>
-${slide('lx-03', 26, 'BEGIN chạy trước, END chạy sau — biến tự nhớ qua mọi dòng')}
+${slide('lx-03', 26, 'BEGIN runs first, END runs last, and variables remember across all lines')}
 <pre><code class="language-bash">awk 'BEGIN {print "starting"} {n++} END {print n, "lines"}' file.txt</code></pre>
 <div class="out">starting
 4213 lines</div>
@@ -3058,7 +3058,7 @@ awk 'NR==1 {min=max=\$1} {if (\$1&lt;min) min=\$1; if (\$1&gt;max) max=\$1} END 
 3 998</div>
 
 <h3>Associative arrays: grouping without a database</h3>
-${slide('lx-03', 27, 'Mảng liên kết: nhóm và cộng dồn trong MỘT lượt đọc')}
+${slide('lx-03', 27, 'Associative arrays: group and add up in ONE pass')}
 <p>This is the feature that makes <code>awk</code> worth learning. Arrays are indexed by <em>strings</em>, created on first use:</p>
 <pre><code class="language-bash"><span class="tok-comment"># Count requests per IP — the sort|uniq -c pipeline, in one pass and unsorted input</span>
 awk '{count[\$1]++} END {for (ip in count) print count[ip], ip}' access.log | sort -rn | head
@@ -3119,7 +3119,7 @@ cherry</div>
 <div class="callout ok"><code>awk '!seen[\$0]++'</code> is the most-copied awk one-liner in existence, and it is worth understanding rather than memorising. <code>seen[\$0]++</code> returns the count <em>before</em> incrementing — 0 the first time a line appears, which <code>!</code> turns into true, which triggers the implicit print. Every subsequent time it returns 1 or more, which negates to false. The result is <code>sort -u</code> without the sorting, in one pass, with input order preserved.</div>
 
 <h3>Which awk are you running?</h3>
-${slide('lx-03', 28, 'Chương trình awk nằm trong nháy ĐƠN — biến shell đi qua -v')}
+${slide('lx-03', 28, 'An awk program goes in SINGLE quotes; shell variables come in through -v')}
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>gawk</code></span><span class="v">GNU awk. The default on most Linux distributions. Has <code>gensub()</code>, <code>asort()</code>, true multidimensional arrays, and <code>-i inplace</code>.</span></div>
   <div class="kv"><span class="k"><code>mawk</code></span><span class="v">Debian and Ubuntu's default <code>awk</code>. Considerably faster, but lacks the gawk extensions — a script using <code>gensub()</code> fails here with a confusing error.</span></div>
@@ -3538,8 +3538,8 @@ awk '!seen[\$7]++ {print \$7}' access.log</code></pre>
 <li>I can dry-run a sed substitution with <code>-n …p</code> and apply it with a backup that works on both GNU and BSD sed.</li>
 <li>I can pull fields, totals and per-key counts out of a log with awk, passing shell values in with <code>-v</code>.</li>
 </ul>
-${slide('lx-03', 30, 'Bảng tra nhanh Chương 3 (1/2): chuyển hướng, ống dẫn, grep')}
-${slide('lx-03', 31, 'Bảng tra nhanh Chương 3 (2/2): công cụ nhỏ, sed, awk')}
+${slide('lx-03', 30, 'Quick reference: Chapter 3 (1/2): redirection, pipes, grep')}
+${slide('lx-03', 31, 'Quick reference: Chapter 3 (2/2): small tools, sed, awk')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 3 · Kiểm tra</span>

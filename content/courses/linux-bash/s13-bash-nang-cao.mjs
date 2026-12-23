@@ -62,7 +62,7 @@ ${gallery('lx-13', [[1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Mảng thưa 
 <p>A deploy script usually needs a small table: service → port for the smoke test, service → container name, host → role. Without a dictionary you end up with <code>PORT_WEB=3000</code>, <code>PORT_API=4000</code>, <code>PORT_DB=5432</code> and indirect expansion <code>\${!name}</code> (Lesson 6.3) to look them up — it works, but it cannot list the services, cannot count them and breaks the moment a name contains a dash. An associative array (a dictionary, "mảng kết hợp") is one variable that holds the whole table. Knowing arrays properly is also what lets you <em>read</em> other people's scripts: every serious bash tool — installers, CI helpers, <code>bats</code> itself — is built on them.</p>
 
 <h3>Indexed arrays can be sparse</h3>
-${slide('lx-13', 3, 'Mảng có thể THƯA: unset để lại một lỗ')}
+${slide('lx-13', 3, 'Arrays can be SPARSE: unset leaves a hole')}
 <p>An indexed array in bash is not a contiguous list like in C. It is a map from integers to strings, and nothing forces the integers to be consecutive:</p>
 <pre><code class="language-bash">a=(web db "cache redis" worker)
 echo "số phần tử: \${#a[@]}"
@@ -101,7 +101,7 @@ i=3 [worker]</div>
 <div class="pitfall co-tieu-de"><strong>Why <code>unset 'a[1]'</code> needs quotes.</strong> Unquoted, <code>a[1]</code> is a glob pattern: "a followed by the character 1". If a file called <code>a1</code> happens to exist in the current directory, bash replaces the word with the filename and runs <code>unset a1</code> — deleting a different variable and leaving the array untouched. Measured: with a file <code>a1</code> present and a variable <code>a1=GIỮ</code>, <code>unset a[1]</code> printed <code>a1=[] a=x y z</code>. ShellCheck warns about this (SC2184).</div>
 
 <h3>Associative arrays: look things up by name</h3>
-${slide('lx-13', 4, 'Mảng kết hợp: tra theo TÊN, không theo số')}
+${slide('lx-13', 4, 'Associative arrays: look up by NAME, not by number')}
 <pre><code class="language-bash">declare -A port=([web]=3000 [api]=4000)   <span class="tok-comment"># declare -A is MANDATORY</span>
 port[db]=5432
 port["redis cache"]=6379                  <span class="tok-comment"># a key with a space: quote it</span>
@@ -136,7 +136,7 @@ declare -A port=([db]="5432" [api]="4000" ["redis cache"]="6379" )</div>
 <p>Since bash 5.1 an associative array can also be filled from a flat key/value list: <code>declare -A m; m=(a 1 b 2)</code> gives <code>[a]=1 [b]=2</code>. It is convenient, but it fails on every bash older than 5.1, so prefer the explicit <code>[key]=value</code> form in scripts that travel.</p>
 
 <h3>The silent trap: forgetting declare -A</h3>
-${slide('lx-13', 5, 'Quên declare -A: bash im lặng dồn vào ô 0')}
+${slide('lx-13', 5, 'Forget declare -A: bash silently puts everything into slot 0')}
 <p>This is the most expensive mistake in the lesson, because nothing tells you about it:</p>
 <pre><code class="language-bash">p[web]=3000; p[api]=4000                 <span class="tok-comment"># no declare -A</span>
 echo "web=\${p[web]} api=\${p[api]}"
@@ -154,7 +154,7 @@ declare -a p=([0]="4000")</div>
 <div class="callout warn">Put <code>declare -A name</code> at the top of the script for every dictionary, even when you fill it later. If a function must create one, use <code>declare -gA</code>. And if a table suddenly has "one element" or "every value the same", check <code>declare -p name</code> first — <code>declare -a</code> in the output is the whole diagnosis.</div>
 
 <h3>A real problem: counting IPs in an access log</h3>
-${slide('lx-13', 6, 'Đếm IP: mảng kết hợp đúng nhưng chậm 30×')}
+${slide('lx-13', 6, 'Counting IPs: an associative array is correct but 30× slower')}
 <p>Which addresses hit the server most? Here is the associative-array answer, run on a generated nginx-style log of 200,000 lines (16 MB, 400 distinct IPs):</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 <span class="tok-comment"># demip.sh — đếm IP bằng mảng kết hợp</span>
@@ -180,7 +180,7 @@ awk '{d[$1]++} END {for (k in d) print d[k], k}' access.log | sort -rn | head -5
 <p>All three print the same five lines. The interesting row is the last: <code>awk</code> <em>also</em> uses an associative array — <code>d[$1]++</code> is the same idea — but its loop runs in compiled C, while bash interprets <code>read</code> and <code>(( ))</code> once per line. The lesson is not "associative arrays are slow"; it is that <strong>bash is the wrong place to loop over a big file</strong>. Use a bash dictionary for the script's own state — a service table, "have I seen this host", PID → job name in a job queue (Lesson 13.3) — and hand bulk data to a tool built for it.</p>
 
 <h3>mapfile, all the flags</h3>
-${slide('lx-13', 7, 'mapfile: mỗi dòng của file thành một phần tử')}
+${slide('lx-13', 7, 'mapfile: each line of a file becomes one element')}
 <p>Lesson 6.5 used <code>mapfile -t lines &lt; file</code>. The builtin (also spelled <code>readarray</code>) has more to offer. With <code>dv.txt</code> containing <code>web</code>, <code>db</code>, <code>cache</code> on three lines:</p>
 <pre><code class="language-bash">mapfile -t dv &lt; dv.txt;              declare -p dv
 mapfile dv2 &lt; dv.txt;                declare -p dv2      <span class="tok-comment"># no -t</span>
@@ -209,7 +209,7 @@ declare -a bo=([0]="db" [1]="cache")
 <div class="callout warn"><code>printf '%s\\n' a b | mapfile -t arr</code> leaves <code>arr</code> <strong>empty</strong> in the script: like every stage of a pipeline, <code>mapfile</code> runs in a subshell and its array dies with it (the same mechanism as the <code>while read</code> counter in Lesson 3.2). Always feed it with a redirection: <code>mapfile -t arr &lt; &lt;(cmd)</code>.</div>
 
 <h3>declare -n: passing an array to a function by name</h3>
-${slide('lx-13', 8, 'Nameref và thuộc tính: -n -i -l -r -p')}
+${slide('lx-13', 8, 'Namerefs and attributes: -n -i -l -r -p')}
 <p>Bash functions receive strings, not arrays. <code>f "\${arr[@]}"</code> passes the <em>elements</em> as separate arguments, which works for reading an indexed array but loses the keys of an associative array and cannot modify the caller's array at all. A <strong>nameref</strong> (bash 4.3+) solves both: pass the array's <em>name</em>, and inside the function declare a variable that is another name for it.</p>
 <pre><code class="language-bash">them_cong() {            <span class="tok-comment"># $1 = the NAME of the caller's associative array</span>
   local -n bang=$1       <span class="tok-comment"># bang is now an alias for that array</span>
@@ -719,7 +719,7 @@ declare -l thuong="hello world"</div>
 <p>Three real situations from a student project. The deploy script should write everything to a log file <em>and</em> the screen, without adding <code>| tee</code> to forty lines. A backup job needs a <code>flock</code> on a descriptor whose number does not collide with anything else. And the nginx config generated by a heredoc came out as <code>proxy_set_header Host ;</code> — the <code>$host</code> vanished because the heredoc delimiter was not quoted. All three are one idea: redirections are operations on a small table the kernel keeps for each process.</p>
 
 <h3>The file-descriptor table, and exec {fd}</h3>
-${slide('lx-13', 9, 'Mỗi tiến trình có một bảng fd; exec mở thêm')}
+${slide('lx-13', 9, 'Each process has an fd table; exec opens more')}
 <p>Every process has a table of open files. A file descriptor (fd) is simply the row number in that table: 0 is stdin, 1 stdout, 2 stderr, and anything else is whatever the process opened. Linux shows the table under <code>/proc/PID/fd</code>:</p>
 <pre><code class="language-bash">exec {log}&gt;&gt;nhat-ky.txt            <span class="tok-comment"># open a NEW fd; bash picks a free number ≥ 10 and stores it in $log</span>
 echo "fd được cấp: $log"
@@ -775,7 +775,7 @@ Date: Mon, 28 Sep 2026 16:32:12 GMT</div>
 <p>It is a handy "is the port open?" check on a minimal container without <code>curl</code> or <code>nc</code> (a health check can be <code>bash -c '&gt;/dev/tcp/127.0.0.1/5432'</code>). It is a bash feature, not a file: zsh answers <code>no such file or directory: /dev/tcp/…</code>.</p>
 
 <h3>Swapping stdout and stderr</h3>
-${slide('lx-13', 10, 'Đổi chỗ stdout và stderr: fd 3 làm chỗ trung chuyển')}
+${slide('lx-13', 10, 'Swapping stdout and stderr: fd 3 is the transfer point')}
 <p>A pipe only carries stdout. Sometimes you want the opposite: send the <em>errors</em> through a pipe (to count them, to <code>grep</code> them) while the normal output still reaches the screen. That needs a swap, and a swap needs a temporary slot — exactly like swapping two variables with a third one:</p>
 <pre><code class="language-bash">f() { echo "dữ liệu (stdout)"; echo "lỗi (stderr)" &gt;&amp;2; }
 f 3&gt;&amp;1 1&gt;&amp;2 2&gt;&amp;3 3&gt;&amp;- | sed 's/^/ỐNG NHẬN: /'</code></pre>
@@ -791,7 +791,7 @@ loi=[lỗi (stderr)]</div>
 <p>Outside, <code>3&gt;&amp;1</code> saves the real stdout in fd 3. Inside <code>$( )</code>, stdout is the capture pipe; <code>2&gt;&amp;1</code> sends errors into the capture, then <code>1&gt;&amp;3</code> sends normal output back to the saved real stdout. This is BashFAQ 002 in one line — useful when a tool writes its version or its warnings on stderr.</p>
 
 <h3>Process substitution: what &lt;(…) really is</h3>
-${slide('lx-13', 11, '<(lệnh) là một TÊN FILE trỏ vào một ống')}
+${slide('lx-13', 11, '<(command) is a FILENAME that points to a pipe')}
 <pre><code class="language-bash">echo &lt;(true)
 ls -l &lt;(true) | awk '{print $1, $9, $10, $11}'
 printf 'nginx\\ncurl\\ngit\\n' &gt; can.txt; printf 'git\\ncurl\\n' &gt; co.txt
@@ -819,7 +819,7 @@ mã &lt;( ) lấy bằng wait $!: 3</div>
 <p>Two limits come from "it is a pipe". It can be read <strong>once, front to back</strong>: a program that wants to seek in its input or read it twice will misbehave. And the substituted command's <strong>exit status is lost</strong>: <code>cat &lt;(false; …)</code> returned 0. Since bash 4.4 the PID is in <code>$!</code>, so <code>wait $!</code> can recover the status — measured: 3. For the loop-variable problem of Lesson 3.2, <code>done &lt; &lt;(cmd)</code> remains the standard fix, because the loop then runs in the current shell.</p>
 
 <h3>Here-documents three ways, and here-strings</h3>
-${slide('lx-13', 12, 'Heredoc ba kiểu và here-string <<<')}
+${slide('lx-13', 12, 'Three kinds of heredoc, and the here-string <<<')}
 <pre><code class="language-bash">ten=Cường
 cat &lt;&lt;EOF2
 Xin chào $ten, hôm nay $(date +%F)
@@ -864,7 +864,7 @@ b5.sh: line 7: syntax error: unexpected end of file</div>
 <p><code>&lt;&lt;&lt;</code> adds exactly one newline (<code>od -c</code> shows <code>h i \\n</code>), which is why <code>grep -c . &lt;&lt;&lt; ""</code> sees one empty line and prints 0.</p>
 
 <h3>Named pipes and coprocesses</h3>
-${slide('lx-13', 13, 'mkfifo và coproc: hai tiến trình nói chuyện qua ống')}
+${slide('lx-13', 13, 'mkfifo and coproc: two processes talking through a pipe')}
 <p>An ordinary pipe <code>|</code> only connects processes started together on one command line. A <strong>named pipe</strong> (FIFO) is a pipe with a name in the file system, so two unrelated programs can meet at it:</p>
 <pre><code class="language-bash">mkfifo ong; ls -l ong | cut -c1-10
 ( sleep 1; echo "tin từ tiến trình ghi" &gt; ong ) &amp;
@@ -889,7 +889,7 @@ bc đã thoát, mã 0</div>
 <p><code>\${BC[0]}</code> is the read end (bc's output), <code>\${BC[1]}</code> the write end (bc's input). Closing the write end tells <code>bc</code> "no more input", so it exits and <code>wait</code> collects its status. The classic way to hang a script is to <code>read</code> one more line than the coprocess will ever print — nothing arrives and <code>read</code> waits forever. Use <code>read -t 5</code> when you are not sure.</p>
 
 <h3>Reading arbitrary filenames safely</h3>
-${slide('lx-13', 14, 'Đọc tên file an toàn: 5 cách, 4 kết quả')}
+${slide('lx-13', 14, 'Reading filenames safely: 5 ways, 4 results')}
 <p>Filenames may contain spaces, leading spaces, backslashes and even newlines. The only byte they cannot contain is NUL. A test directory with four hostile names — <code>bao cao.txt</code>, <code>␣␣hai-dau-cach.txt</code>, <code>-rf.txt</code> and a name with a newline in it — and five ways to count them:</p>
 <pre><code class="language-bash">n=0; find . -type f | while read -r f; do ((n++)); done; echo "1) find | while read     : n=$n"
 n=0; while read -r f; do ((n++)); done &lt; &lt;(find . -type f); echo "2) &lt; &lt;(find)             : n=$n"
@@ -1402,7 +1402,7 @@ $(expr $i + 1)                        7.852 s
 <p>Bash 5.3 (on Fedora 44, not yet on Ubuntu 24.04's 5.2) adds a command substitution that does not fork at all: <code>\${ cmd; }</code>. Measured on Fedora: 10,000 × <code>$(printf x)</code> 6.107 s, <code>\${ printf x; }</code> 0.112 s, <code>printf -v</code> 0.022 s. On bash 5.2 it is <code>bad substitution</code>, so do not rely on it in scripts meant for Ubuntu 24.04 yet.</p>
 
 <h3>One awk instead of twenty thousand</h3>
-${slide('lx-13', 16, 'Một lần awk thay 20.000 lần gọi awk')}
+${slide('lx-13', 16, 'One awk run replaces 20,000 awk calls')}
 <p>The same principle at the scale of a whole file. Summing the byte-count column (field 10) of a 20,000-line access log three ways:</p>
 <pre><code class="language-bash"><span class="tok-comment"># tong2.sh — one pipe and one awk PER LINE</span>
 tong=0
@@ -1427,7 +1427,7 @@ awk '{s += $10} END {print s}' a20k.log</code></pre>
 <p>Same answer, 33 seconds versus 12 milliseconds. The pure-bash loop is respectable for a few thousand lines — no forks — but the interpreter is still doing per-line work that awk does in C. The rule that follows: <strong>never call an external program inside a loop over data</strong>. Hand the whole stream to one <code>awk</code>, <code>sed</code>, <code>sort</code> or <code>jq</code>, and keep bash for deciding what runs in which order.</p>
 
 <h3>xargs -P, and the trap of forgetting -n</h3>
-${slide('lx-13', 17, 'xargs -P: thiếu -n1 thì -P không có gì để chia')}
+${slide('lx-13', 17, 'xargs -P: without -n1, -P has nothing to share out')}
 <p>When the work per item really is heavy — compressing a file, resizing an image, calling an API — the answer is to run several items at once. Sixteen log files of about 6 MB each, compressed with <code>gzip -9</code> on a 10-CPU container:</p>
 <pre><code class="language-bash"><span class="tok-comment"># tuantu.sh — one after another</span>
 for f in *.txt; do gzip -9 -k -- "$f"; done
@@ -1458,7 +1458,7 @@ printf '%s\\0' *.txt | xargs -0 -P10 gzip -9 -k --</code></pre>
 <p>How many at once? <code>nproc</code> prints the usable CPUs on Linux (10 here); <code>getconf _NPROCESSORS_ONLN</code> works on both Linux and macOS (the Mac has no <code>nproc</code>). For CPU-bound work use about that many; for network-bound work (downloads, API calls) more is fine, but respect the other side's rate limit.</p>
 
 <h3>wait -n: your own job queue that knows which job failed</h3>
-${slide('lx-13', 18, 'wait -n: tự viết hàng đợi 3 làn, biết việc nào hỏng')}
+${slide('lx-13', 18, 'wait -n: write your own 3-lane queue and know which job failed')}
 <p>xargs is ideal when every job is "one command on one item". When each job is a bash function, or you must know <em>which</em> job failed, write the queue yourself. <code>wait -n</code> (bash 4.3+) waits for <em>any one</em> background job to finish and returns its exit status; <code>-p var</code> (bash 5.1+) also stores which PID it was.</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 <span class="tok-comment"># 7 việc, tối đa 3 việc cùng lúc; biết việc nào hỏng</span>
@@ -1491,7 +1491,7 @@ exit "$loi"</code></pre>
 <div class="callout warn">Two traps hide here. A bare <code>wait</code> (no arguments) returns <strong>0</strong> even when jobs failed — measured: <code>(exit 3) &amp; false &amp; wait; echo $?</code> prints 0 — so a queue built on it reports success. And the counters use <code>(( dang++ ))</code> <em>without</em> <code>set -e</code> on purpose: when <code>dang</code> is 0, <code>(( dang++ ))</code> evaluates to 0, returns status 1, and under <code>set -e</code> the script dies on the spot (measured in the quiz). With <code>set -e</code> write <code>dang=$((dang + 1))</code>.</div>
 
 <h3>GNU parallel</h3>
-${slide('lx-13', 19, 'GNU parallel: giữ thứ tự, gắn nhãn, ghi nhật ký')}
+${slide('lx-13', 19, 'GNU parallel: keeps order, adds labels, writes a log')}
 <p><code>parallel</code> is xargs -P with the features you end up wanting: output kept in input order, each line tagged with its input, a job log, retries, several input sources. Install with <code>sudo apt install parallel</code> (Homebrew: <code>brew install parallel</code>). The first run asks you to acknowledge its academic citation; <code>parallel --citation</code> or creating <code>~/.parallel/will-cite</code> silences it for good. (Ubuntu's <code>moreutils</code> package ships a different, simpler program also called <code>parallel</code>; check <code>parallel --version</code> says "GNU parallel".)</p>
 <pre><code class="language-bash">parallel -j3 "sleep 0.\\$((4 - {} % 3)); echo việc {}" ::: 1 2 3 4 5 6       <span class="tok-comment"># finished-first order</span>
 parallel -k -j3 "sleep 0.\\$((4 - {} % 3)); echo việc {}" ::: 1 2 3 4 5 6    <span class="tok-comment"># -k: input order</span>
@@ -1537,7 +1537,7 @@ b-2</div>
 </table>
 
 <h3>Measure, do not guess: time, hyperfine, $EPOCHREALTIME</h3>
-${slide('lx-13', 20, 'Đo cho đúng: real, user và hyperfine')}
+${slide('lx-13', 20, 'Measuring properly: real, user and hyperfine')}
 <pre><code class="language-bash">time bash tuantu.sh
 time P=10 bash song.sh
 TIMEFORMAT="%Rs thực, %Us user, %Ss sys"; time sleep 0.3</code></pre>
@@ -2039,7 +2039,7 @@ Summary
 <p>A script that only you run can fail with a one-line message and you will know what it means. The same script run by cron at 3 am, by a teammate, or by CI needs to answer three questions on its own: <em>where</em> did it fail (file, function, line), <em>what</em> was it doing (a log with levels), and <em>does it still work</em> after the last change (tests). Everything below serves one of those three questions. The running example is <code>don-log.sh</code>: compress logs older than N days and delete archives older than M days.</p>
 
 <h3>The whole script: Chapter 7 plus five layers</h3>
-${slide('lx-13', 21, 'Script chuyên gia = khung Ch7 + 5 lớp nữa')}
+${slide('lx-13', 21, 'An expert script = the Chapter 7 skeleton + 5 more layers')}
 <pre><code class="language-bash">#!/usr/bin/env bash
 <span class="tok-comment"># don-log.sh — nén log cũ hơn N ngày, xoá bản nén cũ hơn M ngày.</span>
 <span class="tok-comment"># Cách dùng: don-log.sh [-n|--dry-run] [-v|--verbose] [-d N|--days=N] [--keep=M] THƯ_MỤC</span>
@@ -2126,7 +2126,7 @@ main "$@"</code></pre>
 <p>Its inner loop reads filenames with <code>-print0</code> and <code>read -d ''</code> (Lesson 13.2), and <code>run</code> implements <code>--dry-run</code> exactly as in Lesson 7.2.</p>
 
 <h3>getopts with long options: the '-:' trick</h3>
-${slide('lx-13', 22, 'getopts hiểu cả --days=9 nhờ -:')}
+${slide('lx-13', 22, 'getopts understands even --days=9 thanks to -:')}
 <p>Lesson 7.2 handled long options with a hand-written <code>while/case</code> loop, which gives up <code>getopts</code>' free handling of grouped flags (<code>-nv</code>) and of <code>-d9</code>. There is a way to keep both. Put <code>-:</code> in the option string: to <code>getopts</code>, <code>-</code> is then just another option letter that takes an argument. For <code>--days=9</code> it reports <code>opt=-</code> and <code>OPTARG=days=9</code>, and three lines turn that into <code>opt=days</code>, <code>OPTARG=9</code> so a single <code>case</code> handles <code>-d 9</code>, <code>-d9</code> and <code>--days=9</code> alike.</p>
 <pre><code class="language-bash">./don-log.sh --help; echo "mã=$?"
 ./don-log.sh -n --days=7 logs; echo "mã=$?"
@@ -2194,7 +2194,7 @@ mã=1</div>
 <p>One copy did the work; the other refused with exit code 3. Cron can run the job every five minutes without ever stacking copies.</p>
 
 <h3>Testing with bats-core: fixtures and fake commands</h3>
-${slide('lx-13', 24, 'bats-core: kiểm script như kiểm code')}
+${slide('lx-13', 24, 'bats-core: test scripts the way you test code')}
 <p>Lesson 7.4 wrote two <code>bats</code> tests. A real suite needs two more ideas: a clean <strong>fixture</strong> (fresh test data) for every test, and <strong>fake commands</strong> to reach failure paths you cannot easily cause for real. On Ubuntu, <code>sudo apt install bats</code> installs bats-core 1.10.0.</p>
 <pre><code class="language-bash">#!/usr/bin/env bats
 <span class="tok-comment"># test/don-log.bats — chạy: bats test/</span>
@@ -2269,7 +2269,7 @@ don-log.bats
 <p>The fake-<code>gzip</code> test is the important pattern: it proves the failure path — exit code and stack trace — without breaking a real disk. The same trick fakes <code>docker</code>, <code>curl</code> or <code>ssh</code> for testing a deploy script. Adding a sixth test that holds the lock first (<code>exec {k}&gt;"$TMPDIR/don-log.sh.lock"; flock -n "$k"</code>) and expects status 3 also passed: <code>6 tests, 0 failures</code>.</p>
 
 <h3>ShellCheck and shfmt: one lint command</h3>
-${slide('lx-13', 25, 'shellcheck bắt lỗi mảng; shfmt giữ một kiểu viết')}
+${slide('lx-13', 25, 'shellcheck catches array mistakes; shfmt keeps one style')}
 <p>ShellCheck (Lesson 7.4) knows the array mistakes of Lesson 13.1. On a four-line file of classic errors:</p>
 <pre><code class="language-bash">files=( $(find . -name '*.log') )
 echo "có $files file"
@@ -2325,7 +2325,7 @@ mã=1</div>
 <p>It failed — on the script of this lesson. The compact one-line functions (<code>debug() { …; return 0; }</code>) and the aligned <code>case</code> branches are not shfmt's style. After <code>shfmt -w -i 2 -ci don-log.sh</code> the file grew from 69 to 89 lines, and <code>lint.sh</code> passed: ShellCheck silent, formatting clean, <code>1..5</code> and <code>ok</code> for all five tests, <code>mã=0</code>. Whether a team accepts shfmt's layout is a team decision; what matters is that a machine enforces the agreement, not reviewers.</p>
 
 <h3>When to stop writing bash</h3>
-${slide('lx-13', 26, 'Khi nào thôi viết bash, chuyển sang Python')}
+${slide('lx-13', 26, 'When to stop writing bash and move to Python')}
 <p>The Google Shell Style Guide puts it bluntly: "If you are writing a script that is more than 100 lines long, or that uses non-straightforward control flow logic, you should rewrite it in a more structured language now." The line count is a heuristic, not a law — <code>don-log.sh</code> is 69 lines of straightforward control flow and is a good bash script. The signs that bash has become the wrong tool are more specific:</p>
 <table>
 <tr><th>Sign</th><th>Why bash is weak there</th></tr>
@@ -2888,8 +2888,8 @@ for ip, n in dem.most_common(3):
 <li>I can remove forks from a slow loop, run jobs in parallel with <code>xargs -n1 -P</code> or a <code>wait -n</code> queue, and prove the gain with <code>hyperfine</code>.</li>
 <li>I can add long options, a stack trace, bats tests and a <code>lint.sh</code> to a script — and say when it should become Python instead.</li>
 </ul>
-${slide('lx-13', 29, 'Bảng tra nhanh Chương 13 (1/2): mảng và luồng')}
-${slide('lx-13', 30, 'Bảng tra nhanh Chương 13 (2/2): tốc độ và chuyên nghiệp')}
+${slide('lx-13', 29, 'Quick reference: Chapter 13 (1/2): arrays and streams')}
+${slide('lx-13', 30, 'Quick reference: Chapter 13 (2/2): speed and professional habits')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 13 · Kiểm tra</span>

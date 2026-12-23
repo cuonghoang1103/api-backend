@@ -1296,6 +1296,1296 @@
    "moi": [1],
    "suaChu": "câu cũ không có nội dung phương án; chép đề, phương án, đáp án từ WED201c D4#14",
    "nguon": "WED201c D4#14 (có ảnh đủ)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CEA201.mjs",
+   "de": "FE-D5",
+   "cau": 22,
+   "dong": "2b-1",
+   "cu": [3],
+   "moi": [0],
+   "nguon": "slide môn đã mở: CEA201 CH08 tr.8 (DMA: trao đổi trực tiếp với bộ nhớ, không qua CPU); DMA vẫn cần phần cứng riêng nên \"All\" sai"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CEA201-FE14.mjs",
+   "de": "FE-D14",
+   "cau": 18,
+   "dong": "2b-2",
+   "cu": [4],
+   "moi": [3],
+   "nguon": "tự tính / tự chạy: vị trí 8,4,2,1 = 0101"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CEA201.mjs",
+   "de": "FE-D5",
+   "cau": 14,
+   "dong": "2b-2",
+   "cu": [4],
+   "moi": [3],
+   "nguon": "tự tính / tự chạy: vị trí 8,4,2,1 = 0101"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CEA201.mjs",
+   "de": "FE-D2",
+   "cau": 25,
+   "dong": "2b-3",
+   "cu": [0],
+   "moi": [1],
+   "nguon": "đọc qua kết quả tìm kiếm: studylib, slide Stallings ch.7: hệ điều hành chia động, \"is known as memory management\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CEA201-FE15.mjs",
+   "de": "FE-D15",
+   "cau": 7,
+   "dong": "2b-4",
+   "cu": [1],
+   "moi": [0],
+   "nguon": "slide môn đã mở: CEA201 CH16 tr.47: \"Exceptions: Generated from software and is provoked by the execution of an instruction\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CEA201-FE17.mjs",
+   "de": "FE-D17",
+   "cau": 43,
+   "dong": "2b-4",
+   "cu": [0],
+   "moi": [1],
+   "nguon": "slide môn đã mở: CEA201 CH16 tr.47: \"Exceptions: Generated from software and is provoked by the execution of an instruction\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CEA201-FE26.mjs",
+   "de": "FE-D26",
+   "cau": 21,
+   "dong": "2b-4",
+   "cu": [0],
+   "moi": [1],
+   "nguon": "slide môn đã mở: CEA201 CH16 tr.47: \"Exceptions: Generated from software and is provoked by the execution of an instruction\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CEA201.mjs",
+   "de": "FE-D2",
+   "cau": 15,
+   "dong": "2b-6",
+   "cu": [4],
+   "moi": [2],
+   "nguon": "tự tính / tự chạy: bit dữ liệu 10101011"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CEA201.mjs",
+   "de": "FE-D4",
+   "cau": 15,
+   "dong": "2b-6",
+   "cu": [4],
+   "moi": [2],
+   "nguon": "tự tính / tự chạy: bit dữ liệu 10101011"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CSD201-D10.mjs",
+   "de": "D10",
+   "cau": 46,
+   "dong": "2b-7",
+   "cu": [0],
+   "moi": [1],
+   "nguon": "slide môn đã mở: CSD201 Hashing tr.21: \"each position of the table…\", \"the table can never overflow, because the linked list is extendible\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CSD201-D12.mjs",
+   "de": "D12",
+   "cau": 46,
+   "dong": "2b-7",
+   "cu": [0],
+   "moi": [1],
+   "nguon": "slide môn đã mở: CSD201 Hashing tr.21: \"each position of the table…\", \"the table can never overflow, because the linked list is extendible\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CSD201-D22.mjs",
+   "de": "D22",
+   "cau": 18,
+   "dong": "2b-7",
+   "cu": [0],
+   "moi": [1],
+   "nguon": "slide môn đã mở: CSD201 Hashing tr.21: \"each position of the table…\", \"the table can never overflow, because the linked list is extendible\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CSD201-D5.mjs",
+   "de": "D5",
+   "cau": 46,
+   "dong": "2b-7",
+   "cu": [0],
+   "moi": [1],
+   "nguon": "slide môn đã mở: CSD201 Hashing tr.21: \"each position of the table…\", \"the table can never overflow, because the linked list is extendible\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CSD201-D7.mjs",
+   "de": "D7",
+   "cau": 24,
+   "dong": "2b-7",
+   "cu": [0],
+   "moi": [1],
+   "nguon": "slide môn đã mở: CSD201 Hashing tr.21: \"each position of the table…\", \"the table can never overflow, because the linked list is extendible\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CSD201-D26.mjs",
+   "de": "D26",
+   "cau": 3,
+   "dong": "2b-8",
+   "cu": [2],
+   "moi": [0],
+   "nguon": "loại trừ: chèn sau nút cuối vẫn làm được bằng cách đi từ head; slide CSD201 tr.8 chỉ dùng tail để khỏi phải đi"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CSD201-D4.mjs",
+   "de": "D4",
+   "cau": 5,
+   "dong": "2b-8",
+   "cu": [2],
+   "moi": [0],
+   "nguon": "loại trừ: chèn sau nút cuối vẫn làm được bằng cách đi từ head; slide CSD201 tr.8 chỉ dùng tail để khỏi phải đi"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CSD201-D6.mjs",
+   "de": "D6",
+   "cau": 5,
+   "dong": "2b-8",
+   "cu": [2],
+   "moi": [0],
+   "nguon": "loại trừ: chèn sau nút cuối vẫn làm được bằng cách đi từ head; slide CSD201 tr.8 chỉ dùng tail để khỏi phải đi"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CSD201-D13.mjs",
+   "de": "D13",
+   "cau": 5,
+   "dong": "2b-9",
+   "cu": [0],
+   "moi": [1],
+   "nguon": "như dòng 8"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CSD201-D25.mjs",
+   "de": "D25",
+   "cau": 33,
+   "dong": "2b-9",
+   "cu": [0],
+   "moi": [1],
+   "nguon": "như dòng 8"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CSD201-D15.mjs",
+   "de": "D15",
+   "cau": 4,
+   "dong": "2b-10",
+   "cu": [0],
+   "moi": [1],
+   "nguon": "tự tính / tự chạy: chèn 15 ngay trước tail"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CSD201-D22.mjs",
+   "de": "D22",
+   "cau": 16,
+   "dong": "2b-11",
+   "cu": [1],
+   "moi": [0],
+   "nguon": "tự tính / tự chạy: dựng cây, duyệt BFS ra 6 3 7 1 5 8 2"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CSD201-D35.mjs",
+   "de": "D35",
+   "cau": 36,
+   "dong": "2b-11",
+   "cu": [3],
+   "moi": [0],
+   "nguon": "tự tính / tự chạy: dựng cây, duyệt BFS ra 6 3 7 1 5 8 2"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CSI104-FE.mjs",
+   "de": "CSI-D1",
+   "cau": 2,
+   "dong": "2b-12",
+   "cu": [1],
+   "moi": [3],
+   "nguon": "đọc qua kết quả tìm kiếm: giáo trình COMP.SEC.100 (Tampere): virus gắn vào chương trình chủ, chạy khi chương trình chủ chạy"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CSI104-FE.mjs",
+   "de": "CSI-D3",
+   "cau": 14,
+   "dong": "2b-12",
+   "cu": [1],
+   "moi": [3],
+   "nguon": "đọc qua kết quả tìm kiếm: giáo trình COMP.SEC.100 (Tampere): virus gắn vào chương trình chủ, chạy khi chương trình chủ chạy"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CSI104-FE.mjs",
+   "de": "CSI-D4",
+   "cau": 27,
+   "dong": "2b-15",
+   "cu": [1],
+   "moi": [2],
+   "nguon": "slide môn đã mở: CSI104 CSI_08 tr.17-19, mục Implementation phase, đúng nguyên câu"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CSI104-FE20.mjs",
+   "de": "CSI-D20",
+   "cau": 12,
+   "dong": "2b-16",
+   "cu": [0],
+   "moi": [3],
+   "nguon": "slide môn đã mở: CSI104 CSI_11 tr.32: \"Normalization is needed to allow any relation in the database to be represented\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CSI104-FE21.mjs",
+   "de": "CSI-D21",
+   "cau": 58,
+   "dong": "2b-17",
+   "cu": [0],
+   "moi": [1],
+   "nguon": "suy từ định nghĩa: b⁰, b¹ … là giá trị của từng vị trí"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CSI104-FE.mjs",
+   "de": "CSI-D9",
+   "cau": 54,
+   "dong": "2b-18",
+   "cu": [0],
+   "moi": [2],
+   "nguon": "slide môn đã mở: CSI104 CSI_11 tr.9 và 11: \"the user (end users or application programs)\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "CSI104-FE11.mjs",
+   "de": "CSI-D11",
+   "cau": 13,
+   "dong": "2b-19",
+   "cu": [2],
+   "moi": [3],
+   "nguon": "slide môn đã mở: CSI104 CSI_05 tr.20: \"the whole program is in memory for execution\"; không vừa thì không chạy"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "DBI202-D14.mjs",
+   "de": "D14",
+   "cau": 32,
+   "dong": "2b-22",
+   "cu": [3],
+   "moi": [2],
+   "nguon": "trang web đã mở: Microsoft Learn (ADO) và w3schools: ba phương thức, \"save or cancel\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "DBI202-D12.mjs",
+   "de": "D12",
+   "cau": 22,
+   "dong": "2b-23",
+   "cu": [3],
+   "moi": [2],
+   "nguon": "slide môn đã mở: DBI202 ch.4 tr.13, đúng nguyên câu"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "DBI202-D17.mjs",
+   "de": "D17",
+   "cau": 50,
+   "dong": "2b-27",
+   "cu": [3],
+   "moi": [2],
+   "nguon": "trang web đã mở: Microsoft Learn, CREATE TRIGGER: \"The same trigger action CAN be defined for more than one user action\"; ý kết quả trả về cho ứng dụng là đúng"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "DBI202-D8.mjs",
+   "de": "D8",
+   "cau": 49,
+   "dong": "2b-27",
+   "cu": [3],
+   "moi": [2],
+   "nguon": "trang web đã mở: Microsoft Learn, CREATE TRIGGER: \"The same trigger action CAN be defined for more than one user action\"; ý kết quả trả về cho ứng dụng là đúng"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "DBI202-D26.mjs",
+   "de": "D26",
+   "cau": 35,
+   "dong": "2b-29",
+   "cu": [1],
+   "moi": [3],
+   "nguon": "slide môn đã mở: DBI202 tr.65 (siêu khoá), tr.25 (BCNF hết dị thường); quan hệ hai thuộc tính tự chứng minh"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "DBI202-D30.mjs",
+   "de": "D30",
+   "cau": 11,
+   "dong": "2b-29",
+   "cu": [1],
+   "moi": [3],
+   "nguon": "slide môn đã mở: DBI202 tr.65 (siêu khoá), tr.25 (BCNF hết dị thường); quan hệ hai thuộc tính tự chứng minh"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "HCM202-FE6.mjs",
+   "de": "FE6",
+   "cau": 4,
+   "dong": "2b-33",
+   "cu": [1],
+   "moi": [0],
+   "nguon": "đọc qua kết quả tìm kiếm: tạp chí Lý luận chính trị; đề FE17#24 cùng đáp án"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "IOT102-FE10.mjs",
+   "de": "FE10",
+   "cau": 7,
+   "dong": "2b-36",
+   "cu": [3],
+   "moi": [2],
+   "nguon": "trang web đã mở: arduino/reference-en, pinMode: INPUT tắt điện trở kéo lên, INPUT_PULLUP bật; kéo lên thì mức cao, tức 1023"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "IOT102-FE12.mjs",
+   "de": "FE12",
+   "cau": 36,
+   "dong": "2b-36",
+   "cu": [3],
+   "moi": [2],
+   "nguon": "trang web đã mở: arduino/reference-en, pinMode: INPUT tắt điện trở kéo lên, INPUT_PULLUP bật; kéo lên thì mức cao, tức 1023"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "IOT102-FE16.mjs",
+   "de": "FE16",
+   "cau": 7,
+   "dong": "2b-36",
+   "cu": [3],
+   "moi": [2],
+   "nguon": "trang web đã mở: arduino/reference-en, pinMode: INPUT tắt điện trở kéo lên, INPUT_PULLUP bật; kéo lên thì mức cao, tức 1023"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "IOT102-FE19.mjs",
+   "de": "FE19",
+   "cau": 6,
+   "dong": "2b-36",
+   "cu": [3],
+   "moi": [2],
+   "nguon": "trang web đã mở: arduino/reference-en, pinMode: INPUT tắt điện trở kéo lên, INPUT_PULLUP bật; kéo lên thì mức cao, tức 1023"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "IOT102-FE21.mjs",
+   "de": "FE21",
+   "cau": 7,
+   "dong": "2b-36",
+   "cu": [3],
+   "moi": [2],
+   "nguon": "trang web đã mở: arduino/reference-en, pinMode: INPUT tắt điện trở kéo lên, INPUT_PULLUP bật; kéo lên thì mức cao, tức 1023"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "IOT102-FE13.mjs",
+   "de": "FE13",
+   "cau": 1,
+   "dong": "2b-38",
+   "cu": [2],
+   "moi": [1],
+   "nguon": "đọc qua kết quả tìm kiếm: Tutorialspoint, Infrared Transmission: tầm vài mét"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "IOT102-FE23.mjs",
+   "de": "FE23",
+   "cau": 38,
+   "dong": "2b-38",
+   "cu": [2],
+   "moi": [1],
+   "nguon": "đọc qua kết quả tìm kiếm: Tutorialspoint, Infrared Transmission: tầm vài mét"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "IOT102-FE15.mjs",
+   "de": "FE15",
+   "cau": 12,
+   "dong": "2b-43",
+   "cu": [0],
+   "moi": [2],
+   "nguon": "đọc qua kết quả tìm kiếm: bài PubNub đăng lại ở Arm Community: băng thông di động đắt khi có nhiều thiết bị IoT"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "IOT102-FE22.mjs",
+   "de": "FE22",
+   "cau": 26,
+   "dong": "2b-43",
+   "cu": [0],
+   "moi": [2],
+   "nguon": "đọc qua kết quả tìm kiếm: bài PubNub đăng lại ở Arm Community: băng thông di động đắt khi có nhiều thiết bị IoT"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "IOT102-FE23.mjs",
+   "de": "FE23",
+   "cau": 44,
+   "dong": "2b-43",
+   "cu": [0],
+   "moi": [2],
+   "nguon": "đọc qua kết quả tìm kiếm: bài PubNub đăng lại ở Arm Community: băng thông di động đắt khi có nhiều thiết bị IoT"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "JPD113-D41.mjs",
+   "de": "D41",
+   "cau": 23,
+   "dong": "2b-64",
+   "cu": [1],
+   "moi": [0],
+   "nguon": "ngữ pháp: しゃいん phải đi với tên công ty hoặc nói かいしゃいん"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "JPD113-D15.mjs",
+   "de": "D15",
+   "cau": 30,
+   "dong": "2b-65",
+   "cu": [1],
+   "moi": [0],
+   "nguon": "ngữ pháp: あそこ và あちら cùng chỉ một chỗ, nên đồng ý"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "JPD113-D19.mjs",
+   "de": "D19",
+   "cau": 3,
+   "dong": "2b-65",
+   "cu": [1],
+   "moi": [0],
+   "nguon": "ngữ pháp: あそこ và あちら cùng chỉ một chỗ, nên đồng ý"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MAD101-PT.mjs",
+   "de": "PT1-D5",
+   "cau": 9,
+   "dong": "2b-67",
+   "cu": [3],
+   "moi": [1],
+   "nguon": "tự tính / tự chạy: 2000 giá trị đầu không trùng, số 2 không bao giờ ra"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MAD101-FE31.mjs",
+   "de": "D31",
+   "cau": 4,
+   "dong": "2b-68",
+   "cu": [4],
+   "moi": [0],
+   "nguon": "tự tính / tự chạy: 513"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MAE101-FE11.mjs",
+   "de": "D11",
+   "cau": 28,
+   "dong": "2b-69",
+   "cu": [1],
+   "moi": [0],
+   "nguon": "tự tính / tự chạy: 5 phương trình, 6 ẩn nên luôn có ẩn tự do"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MAE101-FE29.mjs",
+   "de": "D29",
+   "cau": 12,
+   "dong": "2b-70",
+   "cu": [3],
+   "moi": [0],
+   "nguon": "tự tính / tự chạy: 8X−4Y = 4(2X−Y)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MAS291-FE15.mjs",
+   "de": "D15",
+   "cau": 39,
+   "dong": "2b-72",
+   "cu": [1],
+   "moi": [0],
+   "nguon": "tự tính / tự chạy: 682,95 làm tròn lên 683"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MLN122-Q2-3.mjs",
+   "de": "Q2-3",
+   "cau": 13,
+   "dong": "2b-74",
+   "cu": [3],
+   "moi": [2],
+   "nguon": "slide môn đã mở: MLN122 buổi 9 tr.7 (rút ngắn thời gian lao động tất yếu)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MLN122-Q2-1.mjs",
+   "de": "Q2-1",
+   "cau": 9,
+   "dong": "2b-75",
+   "cu": [3],
+   "moi": [2],
+   "nguon": "slide môn đã mở: MLN122 buổi 13 tr.14: \"giai đoạn độc quyền của chủ nghĩa tư bản\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MLN122-Q2-3.mjs",
+   "de": "Q2-3",
+   "cau": 15,
+   "dong": "2b-75",
+   "cu": [3],
+   "moi": [2],
+   "nguon": "slide môn đã mở: MLN122 buổi 13 tr.14: \"giai đoạn độc quyền của chủ nghĩa tư bản\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MLN122-FE1.mjs",
+   "de": "FE1",
+   "cau": 49,
+   "dong": "2b-76",
+   "cu": [1],
+   "moi": [3],
+   "nguon": "slide môn đã mở: MLN122 buổi 13 tr.9: \"đầu thập niên 60 của thế kỷ XX đến cuối thế kỷ XX\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MLN122-FE4.mjs",
+   "de": "FE4",
+   "cau": 41,
+   "dong": "2b-77",
+   "cu": [0],
+   "moi": [1],
+   "nguon": "slide môn đã mở: như dòng 76"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MLN122-FE13.mjs",
+   "de": "FE13",
+   "cau": 33,
+   "dong": "2b-78",
+   "cu": [1],
+   "moi": [0],
+   "nguon": "slide môn đã mở: MLN122 buổi 13 tr.8 (trọng thương đứng trước trọng nông và cổ điển Anh); đọc qua kết quả tìm kiếm: luatminhkhue: \"hình thái đầu tiên của hệ tư tưởng tư sản trong kinh tế chính trị\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MLN122-FE17.mjs",
+   "de": "FE17",
+   "cau": 19,
+   "dong": "2b-78",
+   "cu": [3],
+   "moi": [0],
+   "nguon": "slide môn đã mở: MLN122 buổi 13 tr.8 (trọng thương đứng trước trọng nông và cổ điển Anh); đọc qua kết quả tìm kiếm: luatminhkhue: \"hình thái đầu tiên của hệ tư tưởng tư sản trong kinh tế chính trị\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MLN122-Q2-4.mjs",
+   "de": "Q2-4",
+   "cau": 1,
+   "dong": "2b-79",
+   "cu": [1],
+   "moi": [0],
+   "nguon": "slide môn đã mở: MLN122 buổi 13 tr.19 \"Tỷ lệ nghịch với năng suất lao động\"; đề FE14#1, FE17#37 cùng đáp án"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MLN122-Q2-2.mjs",
+   "de": "Q2-2",
+   "cau": 12,
+   "dong": "2b-80",
+   "cu": [1],
+   "moi": [0],
+   "nguon": "slide môn đã mở: MLN122 buổi 13 tr.14: kết hợp độc quyền tư nhân và nhà nước, nên phương án thiếu nhà nước là sai"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MLN131-FE28.mjs",
+   "de": "FE28",
+   "cau": 15,
+   "dong": "2b-82",
+   "cu": [2],
+   "moi": [1],
+   "nguon": "đọc qua kết quả tìm kiếm: quanlynhanuoc.vn: thế kỷ VI trước Công nguyên, chỉ phương án này chứa; đề FE9#12 cùng đáp án"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MMA301-FE6.mjs",
+   "de": "FE6",
+   "cau": 16,
+   "dong": "2b-84",
+   "cu": [2],
+   "moi": [2,3],
+   "nguon": "trang web đã mở: reactnative.dev, mục \"iOS Components\"; ảnh FE1#16, FE3#43 ghi Choose 2"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "NWC203c-FE1.mjs",
+   "de": "D1",
+   "cau": 11,
+   "dong": "2b-86",
+   "cu": [0],
+   "moi": [0,1],
+   "nguon": "trang web đã mở: slide CSE 3213 (York): \"Easy, low-cost deployment\", \"Supports personal devices\"; ảnh D14#30 ghi Choose 2"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "NWC203c-FE2.mjs",
+   "de": "D2",
+   "cau": 41,
+   "dong": "2b-86",
+   "cu": [0],
+   "moi": [0,1],
+   "nguon": "trang web đã mở: slide CSE 3213 (York): \"Easy, low-cost deployment\", \"Supports personal devices\"; ảnh D14#30 ghi Choose 2"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "NWC203c-FE1.mjs",
+   "de": "D1",
+   "cau": 45,
+   "dong": "2b-87",
+   "cu": [0],
+   "moi": [0,2],
+   "nguon": "ảnh D12#7 ghi Choose 2, hai phương án kia chắc chắn sai; nguồn RFC thì ::1 là của nút, không phải của từng giao diện"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "NWC203c-FE9.mjs",
+   "de": "D9",
+   "cau": 48,
+   "dong": "2b-88",
+   "cu": [0],
+   "moi": [1],
+   "nguon": "đọc qua kết quả tìm kiếm: ghi chú cấu trúc máy tính: \"only two units can actively use the bus at any given time\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "NWC203c-FE3.mjs",
+   "de": "D3",
+   "cau": 16,
+   "dong": "2b-91",
+   "cu": [0],
+   "moi": [0,2],
+   "nguon": "tự tính / tự chạy: một bit chẵn lẻ bắt mọi số lỗi lẻ; ảnh D14#37 ghi Choose 2"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "OSG202-FE7.mjs",
+   "de": "D7",
+   "cau": 19,
+   "dong": "2b-93",
+   "cu": [1],
+   "moi": [0],
+   "nguon": "slide môn đã mở: OSG202 ch.3 tr.11: \"split programs into little pieces, called overlays\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "OSG202-FE9.mjs",
+   "de": "D9",
+   "cau": 23,
+   "dong": "2b-93",
+   "cu": [1],
+   "moi": [0],
+   "nguon": "slide môn đã mở: OSG202 ch.3 tr.11: \"split programs into little pieces, called overlays\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "OSG202-FE13.mjs",
+   "de": "D13",
+   "cau": 44,
+   "dong": "2b-96",
+   "cu": [0],
+   "moi": [2],
+   "nguon": "đọc qua kết quả tìm kiếm: chương Deadlocks của Tanenbaum (ttu.ee): \"currently blocked waiting for that resource\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "OSG202-FE16.mjs",
+   "de": "D16",
+   "cau": 45,
+   "dong": "2b-96",
+   "cu": [0],
+   "moi": [2],
+   "nguon": "đọc qua kết quả tìm kiếm: chương Deadlocks của Tanenbaum (ttu.ee): \"currently blocked waiting for that resource\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "OSG202-FE6.mjs",
+   "de": "D6",
+   "cau": 47,
+   "dong": "2b-96",
+   "cu": [0],
+   "moi": [2],
+   "nguon": "đọc qua kết quả tìm kiếm: chương Deadlocks của Tanenbaum (ttu.ee): \"currently blocked waiting for that resource\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "OSG202-FE12.mjs",
+   "de": "D12",
+   "cau": 43,
+   "dong": "2b-102",
+   "cu": [1],
+   "moi": [3],
+   "nguon": "đọc qua kết quả tìm kiếm: chương Deadlocks của Tanenbaum (vsb.cz): \"cannot be taken away from its current owner without…\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "OSG202-FE13.mjs",
+   "de": "D13",
+   "cau": 43,
+   "dong": "2b-102",
+   "cu": [1],
+   "moi": [3],
+   "nguon": "đọc qua kết quả tìm kiếm: chương Deadlocks của Tanenbaum (vsb.cz): \"cannot be taken away from its current owner without…\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "OSG202-FE14.mjs",
+   "de": "D14",
+   "cau": 46,
+   "dong": "2b-102",
+   "cu": [1],
+   "moi": [3],
+   "nguon": "đọc qua kết quả tìm kiếm: chương Deadlocks của Tanenbaum (vsb.cz): \"cannot be taken away from its current owner without…\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "OSG202-FE8.mjs",
+   "de": "D8",
+   "cau": 42,
+   "dong": "2b-102",
+   "cu": [1],
+   "moi": [3],
+   "nguon": "đọc qua kết quả tìm kiếm: chương Deadlocks của Tanenbaum (vsb.cz): \"cannot be taken away from its current owner without…\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PMG201c-FE1.mjs",
+   "de": "FE1",
+   "cau": 1,
+   "dong": "2b-108",
+   "cu": [0],
+   "moi": [1],
+   "nguon": "đọc qua kết quả tìm kiếm: BrainBOK, Product Quality vs Project Quality"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PMG201c-FE7.mjs",
+   "de": "FE7",
+   "cau": 7,
+   "dong": "2b-108",
+   "cu": [0],
+   "moi": [1],
+   "nguon": "đọc qua kết quả tìm kiếm: BrainBOK, Product Quality vs Project Quality"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PMG201c-FE18.mjs",
+   "de": "FE18",
+   "cau": 14,
+   "dong": "2b-110",
+   "cu": [0],
+   "moi": [3],
+   "nguon": "suy từ định nghĩa: điều kiện nói về hai thời điểm BẮT ĐẦU"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PMG201c-FE12.mjs",
+   "de": "FE12",
+   "cau": 6,
+   "dong": "2b-113",
+   "cu": [0],
+   "moi": [3],
+   "nguon": "đọc qua kết quả tìm kiếm: pmi.org: quản lý dự án soạn, nhà tài trợ duyệt"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PMG201c-FE18.mjs",
+   "de": "FE18",
+   "cau": 12,
+   "dong": "2b-114",
+   "cu": [1],
+   "moi": [2],
+   "nguon": "đọc qua kết quả tìm kiếm: giáo trình Kirkwood: chia tới khi không chia nhỏ được nữa, nên phương án kia CÓ mô tả mức chia"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PMG201c-FE21.mjs",
+   "de": "FE21",
+   "cau": 30,
+   "dong": "2b-116",
+   "cu": [1],
+   "moi": [0],
+   "nguon": "đọc qua kết quả tìm kiếm: Taylor & Francis và sách theo PMBOK: việc của \"performing organization\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PMG201c-FE6.mjs",
+   "de": "FE6",
+   "cau": 21,
+   "dong": "2b-120",
+   "cu": [1],
+   "moi": [0],
+   "nguon": "đọc qua kết quả tìm kiếm: pmi.org và Saylor 8.3: lượt lùi tính LS, LF rồi ra độ trễ, đường găng"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PMG201c-FE4.mjs",
+   "de": "FE4",
+   "cau": 25,
+   "dong": "2b-122",
+   "cu": [1],
+   "moi": [0],
+   "nguon": "như dòng 108"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRF192-FE18.mjs",
+   "de": "D18",
+   "cau": 22,
+   "dong": "2b-123",
+   "cu": [2],
+   "moi": [0],
+   "nguon": "tự tính / tự chạy: x không đổi trong vòng lặp"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRF192-FE12.mjs",
+   "de": "D12",
+   "cau": 39,
+   "dong": "2b-124",
+   "cu": [0],
+   "moi": [1],
+   "nguon": "tự tính / tự chạy: trình dịch C trên máy báo lỗi (int-conversion); trình dịch cũ chỉ cảnh báo"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRF192-FE16.mjs",
+   "de": "D16",
+   "cau": 36,
+   "dong": "2b-124",
+   "cu": [0],
+   "moi": [1],
+   "nguon": "tự tính / tự chạy: trình dịch C trên máy báo lỗi (int-conversion); trình dịch cũ chỉ cảnh báo"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRF192-FE.mjs",
+   "de": "FE-D7",
+   "cau": 10,
+   "dong": "2b-125",
+   "cu": [1],
+   "moi": [0],
+   "nguon": "chuẩn C: trả số dương khi S1 > S2"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRO192-FE28.mjs",
+   "de": "D28",
+   "cau": 39,
+   "dong": "2b-128",
+   "cu": [2],
+   "moi": [0],
+   "nguon": "tự tính / tự chạy: javac báo lỗi non-static"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SDN302-FE7.mjs",
+   "de": "FE7",
+   "cau": 21,
+   "dong": "2b-131",
+   "cu": [2],
+   "moi": [0],
+   "nguon": "trang web đã mở: expressjs.com, body-parser"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SDN302-FE2.mjs",
+   "de": "FE2",
+   "cau": 41,
+   "dong": "2b-132",
+   "cu": [0,2,3],
+   "moi": [0,3],
+   "nguon": "slide môn đã mở: SDN302 Slot1.2: Promise và async/await đều \"more readable\"; ảnh FE1#43 ghi Choose 2"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SDN302-FE7.mjs",
+   "de": "FE7",
+   "cau": 45,
+   "dong": "2b-132",
+   "cu": [3],
+   "moi": [0,3],
+   "nguon": "slide môn đã mở: SDN302 Slot1.2: Promise và async/await đều \"more readable\"; ảnh FE1#43 ghi Choose 2"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SDN302-FE2.mjs",
+   "de": "FE2",
+   "cau": 35,
+   "dong": "2b-135",
+   "cu": [2],
+   "moi": [1,2],
+   "nguon": "trang web đã mở: mongoosejs.com, Validation: required và custom validator"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SDN302-FE2.mjs",
+   "de": "FE2",
+   "cau": 38,
+   "dong": "2b-136",
+   "cu": [0,2,3],
+   "moi": [0,3],
+   "nguon": "trang web đã mở: mã nguồn Mongoose, Schema.set(\"timestamps\"); timestamps:false là tắt"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SDN302-FE3.mjs",
+   "de": "FE3",
+   "cau": 40,
+   "dong": "2b-137",
+   "cu": [0],
+   "moi": [0,2],
+   "nguon": "slide môn đã mở: SDN302 Slot5.1 tr.9, đúng cả hai ý; ảnh FE5#29 ghi Choose 2"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SDN302-FE6.mjs",
+   "de": "FE6",
+   "cau": 7,
+   "dong": "2b-138",
+   "cu": [0],
+   "moi": [0,2],
+   "nguon": "trang web đã mở: mongodb.com, Databases and Collections"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SDN302-FE6.mjs",
+   "de": "FE6",
+   "cau": 6,
+   "dong": "2b-139",
+   "cu": [0],
+   "moi": [0,2],
+   "nguon": "slide môn đã mở: SDN302 Slot3.2: \"into a series of bytes that saves the state of the object in an easily transmittable form\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SSG104-FE1.mjs",
+   "de": "D1",
+   "cau": 24,
+   "dong": "2b-141",
+   "cu": [3],
+   "moi": [1],
+   "nguon": "slide môn đã mở: SSG104 Lesson 9 tr.8: from-within gắn với \"words that convey our needs and thoughts\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SSG104-FE10.mjs",
+   "de": "D10",
+   "cau": 4,
+   "dong": "2b-142",
+   "cu": [2],
+   "moi": [1],
+   "nguon": "slide môn đã mở: SSG104 Lesson 4 tr.20"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SSG104-FE10.mjs",
+   "de": "D10",
+   "cau": 7,
+   "dong": "2b-143",
+   "cu": [2],
+   "moi": [3],
+   "nguon": "trang web đã mở: Business Communication for Success 8.1: \"Direct feedback is a response that comes from the receiver.\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SSG104-FE11.mjs",
+   "de": "D11",
+   "cau": 15,
+   "dong": "2b-144",
+   "cu": [0],
+   "moi": [2],
+   "nguon": "slide môn đã mở: SSG104 Lesson 5-6 tr.14: ba phương án kia có trong danh sách"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SSG104-FE11.mjs",
+   "de": "D11",
+   "cau": 16,
+   "dong": "2b-145",
+   "cu": [0,3],
+   "moi": [0,1],
+   "nguon": "slide môn đã mở: SSG104 Lesson 8 tr.9: đánh giá lập luận, phân biệt đúng và sai; ảnh ghi Choose 2"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SSG104-FE21.mjs",
+   "de": "D21",
+   "cau": 5,
+   "dong": "2b-145",
+   "cu": [0,3],
+   "moi": [0,1],
+   "nguon": "slide môn đã mở: SSG104 Lesson 8 tr.9: đánh giá lập luận, phân biệt đúng và sai; ảnh ghi Choose 2"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SSG104-FE7.mjs",
+   "de": "D7",
+   "cau": 12,
+   "dong": "2b-145",
+   "cu": [0,3],
+   "moi": [0,1],
+   "nguon": "slide môn đã mở: SSG104 Lesson 8 tr.9: đánh giá lập luận, phân biệt đúng và sai; ảnh ghi Choose 2"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SSG104-FE11.mjs",
+   "de": "D11",
+   "cau": 18,
+   "dong": "2b-146",
+   "cu": [3],
+   "moi": [2],
+   "nguon": "slide môn đã mở: SSG104 Lesson 8 tr.13, đúng nguyên bảng"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SSG104-FE15.mjs",
+   "de": "D15",
+   "cau": 2,
+   "dong": "2b-146",
+   "cu": [0],
+   "moi": [2],
+   "nguon": "slide môn đã mở: SSG104 Lesson 8 tr.13, đúng nguyên bảng"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SSG104-FE25.mjs",
+   "de": "D25",
+   "cau": 10,
+   "dong": "2b-146",
+   "cu": [3],
+   "moi": [2],
+   "nguon": "slide môn đã mở: SSG104 Lesson 8 tr.13, đúng nguyên bảng"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SSG104-FE29.mjs",
+   "de": "D29",
+   "cau": 2,
+   "dong": "2b-146",
+   "cu": [3],
+   "moi": [2],
+   "nguon": "slide môn đã mở: SSG104 Lesson 8 tr.13, đúng nguyên bảng"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SSG104-FE7.mjs",
+   "de": "D7",
+   "cau": 13,
+   "dong": "2b-146",
+   "cu": [3],
+   "moi": [2],
+   "nguon": "slide môn đã mở: SSG104 Lesson 8 tr.13, đúng nguyên bảng"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SSG104-FE15.mjs",
+   "de": "D15",
+   "cau": 3,
+   "dong": "2b-148",
+   "cu": [0,1],
+   "moi": [1,3],
+   "nguon": "slide môn đã mở: SSG104 Lesson 10-11 tr.13: \"not assigned\", nên \"Assigned role\" sai; ảnh ghi Choose 2"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SSG104-FE29.mjs",
+   "de": "D29",
+   "cau": 20,
+   "dong": "2b-148",
+   "cu": [0,1],
+   "moi": [1,3],
+   "nguon": "slide môn đã mở: SSG104 Lesson 10-11 tr.13: \"not assigned\", nên \"Assigned role\" sai; ảnh ghi Choose 2"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SSG104-FE23.mjs",
+   "de": "D23",
+   "cau": 13,
+   "dong": "2b-149",
+   "cu": [2],
+   "moi": [3],
+   "nguon": "đọc qua kết quả tìm kiếm: Inc.com: đọc lại được, sửa trước được là ƯU điểm, còn lại ý trang trọng"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SSG104-FE19.mjs",
+   "de": "D19",
+   "cau": 13,
+   "dong": "2b-150",
+   "cu": [3],
+   "moi": [1],
+   "nguon": "trang web đã mở: Business Communication for Success 8.3: \"Interpretive feedback: Requests confirmation or clarification of a message, often in the form of a question\""
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SSG104-FE2.mjs",
+   "de": "D2",
+   "cau": 24,
+   "dong": "2b-154",
+   "cu": [1],
+   "moi": [0],
+   "nguon": "slide môn đã mở: SSG104 Lesson 9 tr.8, đúng nguyên câu"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SSG104-FE4.mjs",
+   "de": "D4",
+   "cau": 21,
+   "dong": "2b-154",
+   "cu": [1],
+   "moi": [0],
+   "nguon": "slide môn đã mở: SSG104 Lesson 9 tr.8, đúng nguyên câu"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "SSG104-FE9.mjs",
+   "de": "D9",
+   "cau": 25,
+   "dong": "2b-155",
+   "cu": [1],
+   "moi": [2],
+   "nguon": "slide môn đã mở: SSG104 Lesson 4 tr.15, đúng nguyên câu"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "WDU203c-FE1.mjs",
+   "de": "FE1",
+   "cau": 49,
+   "dong": "2b-171",
+   "cu": [0],
+   "moi": [1],
+   "nguon": "đọc qua kết quả tìm kiếm: định nghĩa demand characteristics (Simply Psychology, IxDF)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "WDU203c-FE10.mjs",
+   "de": "FE10",
+   "cau": 23,
+   "dong": "2b-171",
+   "cu": [0],
+   "moi": [1],
+   "nguon": "đọc qua kết quả tìm kiếm: định nghĩa demand characteristics (Simply Psychology, IxDF)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "WDU203c-FE19.mjs",
+   "de": "FE19",
+   "cau": 7,
+   "dong": "2b-171",
+   "cu": [0],
+   "moi": [1],
+   "nguon": "đọc qua kết quả tìm kiếm: định nghĩa demand characteristics (Simply Psychology, IxDF)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "WDU203c-FE11.mjs",
+   "de": "FE11",
+   "cau": 43,
+   "dong": "2b-178",
+   "cu": [1],
+   "moi": [3],
+   "nguon": "đọc qua kết quả tìm kiếm: nngroup.com: nhiệm vụ phải rõ, đo được, không gợi ý"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "WED201c-D13.mjs",
+   "de": "D13",
+   "cau": 55,
+   "dong": "2b-192",
+   "cu": [3],
+   "moi": [0],
+   "nguon": "trang web đã mở: MDN: chỉ có getElementById, số ít"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "WED201c-D3.mjs",
+   "de": "D3",
+   "cau": 23,
+   "dong": "2b-192",
+   "cu": [3],
+   "moi": [0],
+   "nguon": "trang web đã mở: MDN: chỉ có getElementById, số ít"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "WED201c-D13.mjs",
+   "de": "D13",
+   "cau": 52,
+   "dong": "2b-195",
+   "cu": [1],
+   "moi": [3],
+   "nguon": "tự tính / tự chạy: phần tử thứ ba là fruit[2]"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "WED201c-D14.mjs",
+   "de": "D14",
+   "cau": 14,
+   "dong": "2b-195",
+   "cu": [1],
+   "moi": [3],
+   "nguon": "tự tính / tự chạy: phần tử thứ ba là fruit[2]"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "WED201c-D17.mjs",
+   "de": "D17",
+   "cau": 17,
+   "dong": "2b-195",
+   "cu": [1],
+   "moi": [3],
+   "nguon": "tự tính / tự chạy: phần tử thứ ba là fruit[2]"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "WED201c-D15.mjs",
+   "de": "D15",
+   "cau": 43,
+   "dong": "2b-196",
+   "cu": [3],
+   "moi": [0],
+   "nguon": "tự tính / tự chạy: cùng độ ưu tiên, quy tắc viết sau thắng: 80%"
   }
  ]
 }

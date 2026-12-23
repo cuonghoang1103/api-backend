@@ -128,9 +128,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Statement is False. The tail reference mainly gives O(1) access to the end of the list, which matters both for efficiency (e.g. appending in O(1)) AND for the correctness/convenience of operations that need to know where the list ends (like implementing a queue&#39;s enqueue at the tail). Saying it exists &quot;for performance purpose only&quot; is too narrow -- it is also a structural convenience, not merely an optimization.</p></div><div class=\"ml-vi\"><p>Phát biểu này SAI. Con trỏ tail chủ yếu giúp truy cập O(1) tới cuối danh sách, điều này quan trọng cả về hiệu năng (ví dụ thêm phần tử ở cuối trong O(1)) LẪN về sự thuận tiện/đúng đắn của các thao tác cần biết danh sách kết thúc ở đâu (như cài đặt enqueue của hàng đợi tại tail). Nói rằng nó tồn tại &quot;chỉ vì mục đích hiệu năng&quot; là quá hẹp -- nó còn là một tiện ích cấu trúc chứ không chỉ đơn thuần là tối ưu.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>True. Every operation still works with only head, by walking the list. Tail makes work at the end of the list O(1).</p></div><div class=\"ml-vi\"><p>Đúng. Chỉ có head thì mọi thao tác vẫn làm được bằng cách đi dọc danh sách. Tail giúp việc ở cuối danh sách còn O(1).</p></div>"
         },
         {
           "kind": "MCQ",

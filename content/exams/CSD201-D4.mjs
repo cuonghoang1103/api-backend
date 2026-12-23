@@ -128,9 +128,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Keeping a tail reference lets you insert after the last node (append) in O(1) instead of O(n) (which would require traversing the whole list to find the last node without it) — this is its real purpose, so C is correct. A is too strong/imprecise (&quot;performance purpose only&quot; mischaracterizes its role as an enabling mechanism, not just a speed tweak on an otherwise-possible O(1) op). B is false — a linked list can be implemented with only a head reference. D is false — inserting before the last node in a singly linked list still needs a predecessor reference, which a tail pointer alone does not give you in O(1).</p></div><div class=\"ml-vi\"><p>Giữ một con trỏ tail cho phép chèn sau nút cuối (append) với $O(1)$ thay vì $O(n)$ (nếu không có nó phải duyệt cả danh sách để tìm nút cuối) — đây chính là vai trò thật của nó, nên C đúng. A quá tuyệt đối/không chính xác (&quot;chỉ vì hiệu năng&quot; mô tả sai vai trò — nó là điều kiện CẦN chứ không chỉ là tối ưu tốc độ cho một thao tác vốn đã khả thi). B sai — danh sách liên kết vẫn cài đặt được chỉ với con trỏ head. D sai — chèn trước nút cuối trong danh sách liên kết đơn vẫn cần tham chiếu tới nút liền trước, mà chỉ có con trỏ tail thì không cho biết điều đó với $O(1)$.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>You can always walk from the head to the last node and insert after it, so tail is never necessary. Tail only saves that walk: O(1) in place of O(n). It is there for speed.</p></div><div class=\"ml-vi\"><p>Luôn có thể đi từ head tới nút cuối rồi chèn sau nó, nên tail không bắt buộc. Tail chỉ giúp khỏi phải đi: O(1) thay cho O(n). Nó có mặt vì tốc độ.</p></div>"
         },
         {
           "kind": "MCQ",

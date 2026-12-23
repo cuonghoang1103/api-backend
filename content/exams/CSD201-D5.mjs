@@ -1123,9 +1123,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>This is the standard, literal definition of chaining: the underlying storage is still an array of table positions, but each position points to a linked list (chain) that holds every key (or reference to a key) hashing to that slot. Option C is wrong because chaining does NOT drop the array — the array of list-heads is still there, only each slot additionally owns a chain. Option B, while directionally true (chaining tolerates a high load factor), overstates it as an absolute guarantee (&#39;can never overflow... if free memory is available&#39; — but the table itself, i.e. the fixed array of slots, is unrelated to whether memory for new chain nodes exists) and is not the precise structural definition being asked for.</p></div><div class=\"ml-vi\"><p>Đây là định nghĩa chuẩn, đúng nghĩa đen của chaining: nơi lưu trữ bên dưới vẫn là một mảng các vị trí trong bảng, nhưng mỗi vị trí trỏ tới một danh sách liên kết (chuỗi) chứa mọi khoá (hoặc tham chiếu tới khoá) băm về ô đó. Phương án C sai vì chaining KHÔNG bỏ mảng đi — mảng các đầu danh sách vẫn còn đó, chỉ là mỗi ô sở hữu thêm một chuỗi liên kết. Phương án B tuy đúng về hướng (chaining chịu được hệ số tải cao) nhưng nói quá thành một đảm bảo tuyệt đối (&#39;không bao giờ tràn... nếu còn bộ nhớ trống&#39; — nhưng bản thân bảng, tức mảng vị trí cố định, không liên quan tới việc có bộ nhớ cho nút chuỗi mới hay không) và không phải định nghĩa cấu trúc chính xác mà câu hỏi đang hỏi.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Each position of the table owns a linked list, and a list can grow as long as memory is free, so the table never overflows. The first statement is wrong in one word: it says &quot;some positions&quot;, but every position has its own list. (Course slides.)</p></div><div class=\"ml-vi\"><p>Mỗi vị trí của bảng có một danh sách liên kết, danh sách dài thêm được khi còn bộ nhớ, nên bảng không bao giờ tràn. Câu đầu sai ở một chữ: nó ghi &quot;some positions&quot; (một số vị trí), trong khi mọi vị trí đều có danh sách. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

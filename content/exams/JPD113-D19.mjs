@@ -86,9 +86,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>B corrects A by pointing to a different direction (あちら = &quot;that way over there&quot;, different from あそこ), so the reply must start with いいえ (no).</p></div><div class=\"ml-vi\"><p>B chỉnh lại A bằng cách chỉ sang hướng khác (あちら = &quot;phía đằng kia&quot;, khác với あそこ), nên câu trả lời phải bắt đầu bằng いいえ (không).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>あちら is the polite form of あそこ, so both point to the same place. B agrees and repeats it politely: はい、あちらです.</p></div><div class=\"ml-vi\"><p>あちら là cách nói lịch sự của あそこ, nên cả hai chỉ cùng một chỗ. B đồng ý và nhắc lại cho lịch sự: はい、あちらです.</p></div>"
         },
         {
           "kind": "MCQ",

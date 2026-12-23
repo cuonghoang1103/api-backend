@@ -783,9 +783,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The question specifically asks for the methods used &quot;to save or cancel changes&quot;: Commit Transaction SAVES (makes permanent) the changes, and Rollback Transaction CANCELS (undoes) them — exactly matching &quot;save or cancel.&quot; Begin Transaction only STARTS a transaction; it neither saves nor cancels changes, so any option that includes it does not precisely answer what was asked.</p></div><div class=\"ml-vi\"><p>Câu hỏi hỏi cụ thể về các phương thức dùng &quot;để lưu hoặc hủy các thay đổi&quot;: Commit Transaction LƯU (làm thay đổi trở nên vĩnh viễn), còn Rollback Transaction HỦY (hoàn tác) thay đổi — khớp đúng với &quot;lưu hoặc hủy&quot;. Begin Transaction chỉ BẮT ĐẦU một giao tác; nó không lưu cũng không hủy thay đổi, nên đáp án nào có kèm nó đều không trả lời chính xác câu hỏi.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A Connection has three transaction methods: begin, commit and rollback. Begin opens the transaction, commit saves the changes and rollback cancels them. (Microsoft ADO documentation.)</p></div><div class=\"ml-vi\"><p>Đối tượng Connection có ba phương thức giao dịch: begin, commit và rollback. Begin mở giao dịch, commit lưu thay đổi, rollback huỷ thay đổi. (Tài liệu ADO của Microsoft.)</p></div>"
         },
         {
           "kind": "MCQ",

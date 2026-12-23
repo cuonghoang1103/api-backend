@@ -158,9 +158,10 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            0,
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Serialization is the process of converting an object&#39;s state into a stream of bytes so it can be stored or transmitted (e.g. over a network or to a file) and later reconstructed. It is not specifically about JSON (JSON is just one possible serialization format), and it is not a compression technique.</p></div><div class=\"ml-vi\"><p>Serialization là quá trình chuyển trạng thái của một object thành một luồng byte để có thể lưu trữ hoặc truyền đi (ví dụ qua mạng hoặc ghi vào file) và tái tạo lại sau đó. Nó không chỉ giới hạn ở JSON (JSON chỉ là một định dạng serialization cụ thể), và cũng không phải là kỹ thuật nén dữ liệu.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The slides define serialization with both ideas: it turns an object into a series of bytes, and those bytes save the state of the object in an easily transmittable form. JSON is only one format, and compression is another job. (Course slides.)</p></div><div class=\"ml-vi\"><p>Slide định nghĩa serialization bằng cả hai ý: đổi đối tượng thành chuỗi byte, và chuỗi byte đó lưu trạng thái đối tượng ở dạng dễ truyền đi. JSON chỉ là một định dạng, còn nén dữ liệu là việc khác. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -182,9 +183,10 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            0,
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>MongoDB is schemaless at the database/collection level: switching to a database with `use dbName` and inserting a document into a collection automatically creates both the database and the collection if they do not already exist. There is no requirement to manually create the database first, and there is no addCollection() method.</p></div><div class=\"ml-vi\"><p>MongoDB không yêu cầu khai báo trước ở mức database/collection: chỉ cần chuyển sang database bằng `use dbName` rồi insert dữ liệu vào một collection, cả database lẫn collection sẽ tự động được tạo nếu chưa tồn tại. Không bắt buộc phải tạo database thủ công trước, và cũng không có phương thức addCollection().</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>MongoDB creates the database the first time you store data in it. A collection is created the same way, or explicitly with createCollection(). There is no addCollection(). (MongoDB documentation.)</p></div><div class=\"ml-vi\"><p>MongoDB tự tạo cơ sở dữ liệu khi bạn lưu dữ liệu lần đầu. Collection cũng vậy, hoặc tạo rõ ràng bằng createCollection(). Không có addCollection(). (Tài liệu MongoDB.)</p></div>"
         },
         {
           "kind": "MCQ",

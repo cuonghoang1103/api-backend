@@ -734,9 +734,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>B points to あちら (&quot;over that way&quot;), a different direction from A&#39;s あそこ (&quot;over there&quot;) — this is a correction, so the reply starts with いいえ (&quot;no&quot;). はい would contradict the change in direction given.</p></div><div class=\"ml-vi\"><p>B chỉ về あちら (&quot;phía đằng kia&quot;), một hướng khác với あそこ (&quot;đằng kia&quot;) mà A hỏi — đây là một lời chỉnh lại, nên câu trả lời bắt đầu bằng いいえ (&quot;không&quot;). はい sẽ mâu thuẫn với sự thay đổi hướng được đưa ra.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>あちら is the polite form of あそこ, so both point to the same place. B agrees and repeats it politely: はい、あちらです.</p></div><div class=\"ml-vi\"><p>あちら là cách nói lịch sự của あそこ, nên cả hai chỉ cùng một chỗ. B đồng ý và nhắc lại cho lịch sự: はい、あちらです.</p></div>"
         }
       ]
     }

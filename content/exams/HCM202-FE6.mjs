@@ -110,9 +110,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Ho Chi Minh&#39;s path of national salvation was national liberation associated with socialism — the core, defining thesis of his revolutionary path, distinct from earlier patriotic movements that lacked a clear post-independence social direction.</p></div><div class=\"ml-vi\"><p>Con đường cứu nước của Hồ Chí Minh là giải phóng dân tộc gắn liền với chủ nghĩa xã hội — luận điểm cốt lõi, đặc trưng cho con đường cách mạng của Người, khác với các phong trào yêu nước trước đó chưa có phương hướng xã hội rõ ràng sau khi giành độc lập.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The standard phrase is &quot;national independence associated with socialism&quot; (độc lập dân tộc gắn liền với chủ nghĩa xã hội): independence is the condition, socialism is what makes it last.</p></div><div class=\"ml-vi\"><p>Cụm từ chuẩn là &quot;độc lập dân tộc gắn liền với chủ nghĩa xã hội&quot;: độc lập là điều kiện, chủ nghĩa xã hội giữ cho độc lập bền vững.</p></div>"
         },
         {
           "kind": "MCQ",

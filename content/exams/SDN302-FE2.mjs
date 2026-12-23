@@ -881,9 +881,10 @@ export default {
             }
           ],
           "correctIndexes": [
+            1,
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The &#39;validate&#39; schema option is where custom validator functions/rules are attached to a field to check whether its value is acceptable. &#39;default&#39; just supplies a fallback value, &#39;required&#39; only checks presence (not the value&#39;s content), and &#39;immutable&#39; controls whether the field can be changed later; none of them perform general value validation the way &#39;validate&#39; does.</p></div><div class=\"ml-vi\"><p>Tuỳ chọn schema &#39;validate&#39; là nơi gắn các hàm/quy tắc kiểm tra hợp lệ tuỳ chỉnh cho một trường để xác định giá trị của nó có được chấp nhận hay không. &#39;default&#39; chỉ cung cấp giá trị dự phòng, &#39;required&#39; chỉ kiểm tra sự hiện diện (không kiểm tra nội dung giá trị), còn &#39;immutable&#39; kiểm soát việc trường có được thay đổi sau này hay không; không tuỳ chọn nào trong số đó thực hiện việc kiểm tra hợp lệ giá trị tổng quát như &#39;validate&#39;.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p><code>required: true</code> checks that a value exists, and <code>validate</code> runs your own check. <code>default</code> fills in a missing value and <code>immutable</code> stops later changes; neither one checks a value. (Mongoose documentation, Validation.)</p></div><div class=\"ml-vi\"><p><code>required: true</code> kiểm xem có giá trị hay không, <code>validate</code> chạy phép kiểm bạn tự viết. <code>default</code> điền giá trị khi thiếu, <code>immutable</code> chặn sửa về sau; hai cái này không kiểm giá trị. (Tài liệu Mongoose, Validation.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -955,10 +956,9 @@ export default {
           ],
           "correctIndexes": [
             0,
-            2,
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The &#39;timestamps&#39; option belongs in the schema OPTIONS object, which is the second argument to the Schema constructor (as in option A), or can be set afterwards via schema.set(&#39;timestamps&#39;, true) (option D, a real Mongoose Schema API method) — both are syntactically valid uses of the option, and setting it to false (option C) is equally valid syntax, it simply turns the feature off explicitly. Option B is invalid because &#39;timestamps&#39; is placed inside an individual field&#39;s definition object, where Mongoose does not recognize it as a schema-level option; it has no effect there.</p></div><div class=\"ml-vi\"><p>Tuỳ chọn &#39;timestamps&#39; thuộc về object OPTIONS của schema, chính là tham số thứ hai truyền vào constructor Schema (như đáp án A), hoặc có thể thiết lập sau đó bằng schema.set(&#39;timestamps&#39;, true) (đáp án D, một phương thức API Schema có thật của Mongoose) — cả hai đều là cách dùng tuỳ chọn hợp lệ về mặt cú pháp, và việc đặt nó thành false (đáp án C) cũng là cú pháp hợp lệ tương đương, chỉ là tắt tính năng này một cách tường minh. Đáp án B không hợp lệ vì &#39;timestamps&#39; được đặt bên trong object định nghĩa của một trường riêng lẻ, nơi Mongoose không công nhận đó là tuỳ chọn cấp schema; nó không có tác dụng gì ở vị trí đó.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>timestamps is an option of the schema, so it goes in the second argument or in <code>.set(&quot;timestamps&quot;, true)</code>. Inside a field it does nothing, and <code>timestamps: false</code> turns it off.</p></div><div class=\"ml-vi\"><p>timestamps là tuỳ chọn của schema, nên đặt ở tham số thứ hai hoặc dùng <code>.set(&quot;timestamps&quot;, true)</code>. Đặt trong một trường thì không có tác dụng, còn <code>timestamps: false</code> là tắt.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1030,10 +1030,9 @@ export default {
           ],
           "correctIndexes": [
             0,
-            2,
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Promises, async/await, and dedicated control-flow libraries (like async.js) are all established techniques for making asynchronous code more readable and maintainable compared to raw callbacks, so A, C and D are correct. Nesting callbacks deeply (the classic &#39;callback hell&#39;) is precisely the anti-pattern that these other techniques were created to avoid, so B is the wrong choice here.</p></div><div class=\"ml-vi\"><p>Promise, async/await, và các thư viện điều khiển luồng chuyên dụng (như async.js) đều là những kỹ thuật đã được kiểm chứng giúp mã bất đồng bộ dễ đọc và dễ bảo trì hơn so với callback thuần, nên A, C và D đúng. Việc lồng callback sâu (hiện tượng &#39;callback hell&#39; kinh điển) chính là kiểu anti-pattern mà các kỹ thuật kể trên được tạo ra để tránh, nên B là lựa chọn sai ở đây.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Promises flatten nested callbacks, and async/await lets the code read from top to bottom. Nesting callbacks is the problem itself. Another paper with this question says &quot;Choose 2 answers&quot;. (Course slides.)</p></div><div class=\"ml-vi\"><p>Promise làm phẳng các callback lồng nhau, async/await giúp đọc mã từ trên xuống. Lồng callback chính là vấn đề cần tránh. Đề khác có câu này ghi &quot;Choose 2 answers&quot;. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

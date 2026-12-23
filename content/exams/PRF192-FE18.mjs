@@ -557,9 +557,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>x starts at 7 and the loop body (printf + x--, both inside the for&#39;s braced block) runs while x&gt;3: x=7,6,5,4 all satisfy x&gt;3, printing &quot;Yes&quot; four times before x becomes 3 and the loop stops.</p></div><div class=\"ml-vi\"><p>x bắt đầu bằng 7 và thân vòng lặp (printf và x--, cùng nằm trong khối {} của for) chạy khi x&gt;3: x=7,6,5,4 đều thỏa x&gt;3, in ra &quot;Yes&quot; bốn lần trước khi x bằng 3 và vòng lặp dừng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Without braces, only the printf line belongs to the loop. <code>x--</code> runs after the loop, so inside the loop x is always 7 and the condition x&gt;3 never becomes false.</p></div><div class=\"ml-vi\"><p>Không có ngoặc nhọn thì chỉ dòng printf thuộc vòng lặp. <code>x--</code> nằm sau vòng lặp, nên trong vòng lặp x luôn là 7 và điều kiện x&gt;3 không bao giờ sai.</p></div>"
         },
         {
           "kind": "MCQ",

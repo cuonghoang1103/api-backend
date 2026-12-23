@@ -155,9 +155,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Per PMBOK, the project charter is developed and issued by a sponsor or initiator with the authority to fund the project, not by the project manager; the project manager, once named in the charter, reviews and accepts the authority granted to them, which is why the sponsor-creates option is the standard exam answer among these choices.</p></div><div class=\"ml-vi\"><p>Theo PMBOK, điều lệ dự án do sponsor hoặc người khởi xướng có thẩm quyền tài trợ dự án soạn thảo và ban hành, không phải do project manager; PM sau khi được nêu tên trong điều lệ sẽ xem xét và chấp nhận quyền hạn được trao, đó là lý do phương án sponsor tạo ra là đáp án chuẩn trong các lựa chọn này.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The project manager usually writes the charter, and the sponsor approves it by signing, because the charter gives the project manager authority. A project manager cannot approve their own authority.</p></div><div class=\"ml-vi\"><p>Quản lý dự án thường soạn charter, nhà tài trợ ký duyệt, vì charter trao quyền cho quản lý dự án. Quản lý dự án không thể tự duyệt quyền của mình.</p></div>"
         },
         {
           "kind": "MCQ",

@@ -984,9 +984,10 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            0,
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Population&#39;s real benefit is readability: it lets you write parent.child.name instead of manually querying the referenced collection and merging results yourself. It does not reduce database round trips (populate actually issues an additional query under the hood), it doesn&#39;t make code harder to read, and it does support multi-level/nested population.</p></div><div class=\"ml-vi\"><p>Lợi ích thực sự của population là giúp code dễ đọc hơn: bạn có thể viết parent.child.name thay vì phải tự truy vấn collection tham chiếu rồi ghép kết quả thủ công. Nó không giảm số lượt gọi tới cơ sở dữ liệu (populate thực chất thực hiện thêm một truy vấn phía sau), không làm code khó đọc hơn, và nó vẫn hỗ trợ population nhiều cấp/lồng nhau.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>populate() replaces an ObjectId with the full document, so the code is cleaner, and you do not write a second query yourself. The slides count both as benefits. Under the hood Mongoose still sends extra queries. Another paper with this question says &quot;Choose 2 answers&quot;. (Course slides.)</p></div><div class=\"ml-vi\"><p>populate() thay ObjectId bằng cả document nên mã gọn hơn, và bạn không phải tự viết truy vấn thứ hai. Slide tính cả hai là lợi ích. Bên dưới, Mongoose vẫn gửi thêm truy vấn. Đề khác có câu này ghi &quot;Choose 2 answers&quot;. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

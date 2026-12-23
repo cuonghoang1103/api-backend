@@ -614,9 +614,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Signaling overhead on cellular networks scales with device count and becomes expensive with many IoT devices.</p></div><div class=\"ml-vi\"><p>Chi phí báo hiệu (signaling) trên mạng di động tăng theo số thiết bị và trở nên tốn kém với nhiều thiết bị IoT.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Data on a cellular network is paid for. When thousands of devices keep sending requests, the bandwidth bill grows fast, so IoT protocols keep messages small.</p></div><div class=\"ml-vi\"><p>Dữ liệu trên mạng di động phải trả tiền. Hàng nghìn thiết bị cùng gửi liên tục thì tiền băng thông tăng rất nhanh, vì vậy các giao thức IoT giữ thông điệp thật nhỏ.</p></div>"
         },
         {
           "kind": "MCQ",

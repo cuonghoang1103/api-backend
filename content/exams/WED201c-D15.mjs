@@ -1019,9 +1019,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>A 500px screen satisfies &quot;max-width: 767px&quot;, so the media query rule applies and overrides the base rule: width becomes 50%.</p></div><div class=\"ml-vi\"><p>Màn hình 500px thoả điều kiện &quot;max-width: 767px&quot;, nên luật trong media query có hiệu lực và ghi đè luật gốc: width trở thành 50%.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The media query matches a 500px screen, but it does not add priority. Both rules select div with the same specificity, so the later rule wins: width 80%. To get 50%, put the media query after the general rule.</p></div><div class=\"ml-vi\"><p>Màn hình 500px khớp media query, nhưng media query không làm tăng độ ưu tiên. Hai quy tắc cùng chọn div với độ ưu tiên bằng nhau, nên quy tắc viết sau thắng: 80%. Muốn được 50% thì đặt media query sau quy tắc chung.</p></div>"
         },
         {
           "kind": "MCQ",

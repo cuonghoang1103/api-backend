@@ -752,9 +752,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The solution set of a homogeneous system is a subspace, so it is always either $\\{0\\}$ only, or infinite (never a nonzero finite count, and never empty since $0$ is always a solution).</p></div><div class=\"ml-vi\"><p>Tập nghiệm của hệ thuần nhất luôn là một không gian con, nên nó luôn chỉ gồm $\\{0\\}$, hoặc có vô số nghiệm (không bao giờ là một số hữu hạn khác 0, và không bao giờ vô nghiệm vì $0$ luôn là nghiệm).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>With 6 unknowns and only 5 equations, the rank is at most 5, so at least one unknown is free. A homogeneous system always has the zero solution, and the free unknown gives infinitely many more.</p></div><div class=\"ml-vi\"><p>Có 6 ẩn mà chỉ 5 phương trình, hạng nhiều nhất là 5, nên luôn có ít nhất một ẩn tự do. Hệ thuần nhất luôn có nghiệm 0, thêm ẩn tự do thì có vô số nghiệm.</p></div>"
         },
         {
           "kind": "MCQ",

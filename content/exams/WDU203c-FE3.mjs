@@ -721,7 +721,7 @@ export default {
             1,
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Having stakeholders attend sessions and creating highlight videos are engaging, alternative approaches beyond standard written reports (executive summaries, emails, extensive reports).</p></div><div class=\"ml-vi\"><p>Mời các bên liên quan tham dự phiên nghiên cứu và tạo video các khoảnh khắc nổi bật là những cách tiếp cận thu hút, thay thế so với các báo cáo văn bản thông thường (tóm tắt điều hành, email, báo cáo chi tiết).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Having stakeholders attend sessions and creating highlight videos are engaging, alternative approaches beyond standard written reports (executive summaries, emails, extensive reports).</p><p><strong>Note:</strong> Papers mark this question differently. Two papers say &quot;Choose 2 answers&quot; and mark the videos and the stakeholders who join the sessions. The other two papers also count short emails and a brief summary.</p></div><div class=\"ml-vi\"><p>Mời các bên liên quan tham dự phiên nghiên cứu và tạo video các khoảnh khắc nổi bật là những cách tiếp cận thu hút, thay thế so với các báo cáo văn bản thông thường (tóm tắt điều hành, email, báo cáo chi tiết).</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Hai đề ghi &quot;Choose 2 answers&quot; và chấm video với việc mời bên liên quan cùng tham gia. Hai đề kia tính cả email ngắn và bản tóm tắt.</p></div>"
         },
         {
           "kind": "MCQ",

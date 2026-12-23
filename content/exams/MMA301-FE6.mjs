@@ -403,9 +403,10 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            2,
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>InputAccessoryView is an iOS-specific React Native component used to customize content that appears above the keyboard. DrawerLayoutAndroid and TouchableNativeFeedback (options A and B) are, as their names indicate, Android-only components - the opposite of what&#39;s asked. SafeAreaView (option D) is a cross-platform component usable on both iOS and Android, not an iOS-exclusive one.</p></div><div class=\"ml-vi\"><p>InputAccessoryView là component React Native đặc thù của iOS, dùng để tuỳ chỉnh nội dung hiển thị phía trên bàn phím. DrawerLayoutAndroid và TouchableNativeFeedback (phương án A và B) đúng như tên gọi là component chỉ dành cho Android - ngược với điều câu hỏi yêu cầu. SafeAreaView (phương án D) là component đa nền tảng, dùng được trên cả iOS và Android, không phải riêng iOS.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>InputAccessoryView and SafeAreaView are listed under &quot;iOS Components&quot;. DrawerLayoutAndroid and TouchableNativeFeedback work only on Android. Other papers with this question say &quot;Choose 2 answers&quot;. (React Native documentation.)</p></div><div class=\"ml-vi\"><p>InputAccessoryView và SafeAreaView nằm trong nhóm &quot;iOS Components&quot;. DrawerLayoutAndroid và TouchableNativeFeedback chỉ chạy trên Android. Đề khác có câu này ghi &quot;Choose 2 answers&quot;. (Tài liệu React Native.)</p></div>"
         },
         {
           "kind": "MCQ",

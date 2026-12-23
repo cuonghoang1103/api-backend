@@ -1028,9 +1028,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>A nonpreemptable resource is one that cannot be forcibly taken from its current holder without risking failure of the operation using it (e.g. a CD/Blu-ray burner mid-write).</p></div><div class=\"ml-vi\"><p>Tài nguyên nonpreemptable là tài nguyên không thể bị lấy đi cưỡng bức khỏi tiến trình đang giữ nó mà không gây rủi ro làm hỏng thao tác đang dùng nó (ví dụ ổ ghi CD/Blu-ray đang ghi dở).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Nonpreemptable means you cannot take the resource away without risking a failure, for example a disc burner in the middle of a burn. Watch the word &quot;without&quot;: the option with &quot;with&quot; says the opposite.</p></div><div class=\"ml-vi\"><p>Nonpreemptable nghĩa là không thể lấy tài nguyên đi mà không có nguy cơ gây hỏng, ví dụ ổ ghi đĩa đang ghi dở. Để ý chữ &quot;without&quot;: phương án có chữ &quot;with&quot; nói ngược lại.</p></div>"
         },
         {
           "kind": "MCQ",

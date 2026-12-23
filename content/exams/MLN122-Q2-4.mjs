@@ -35,9 +35,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>When labor productivity rises, the value of each unit of commodity falls (inverse relationship); an increase in labor intensity only raises the total value created, not the value of each individual unit.</p></div><div class=\"ml-vi\"><p>Năng suất lao động tăng làm giảm giá trị của một đơn vị hàng hoá (tỷ lệ nghịch); cường độ lao động tăng chỉ làm tăng tổng khối lượng giá trị tạo ra chứ không làm thay đổi giá trị của từng đơn vị hàng hoá.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>When productivity rises, the same hour makes more goods, so each unit holds less value. When intensity rises, output and total value rise together, so the value of one unit stays the same. (Course slides.)</p></div><div class=\"ml-vi\"><p>Năng suất tăng thì cùng một giờ làm ra nhiều hàng hơn, nên mỗi đơn vị chứa ít giá trị hơn. Cường độ tăng thì sản lượng và tổng giá trị cùng tăng, nên giá trị một đơn vị không đổi. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

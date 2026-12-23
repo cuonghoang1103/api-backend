@@ -182,9 +182,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>With INPUT (floating), reading tends toward HIGH; INPUT_PULLUP holds the default reading LOW until pulled low externally.</p></div><div class=\"ml-vi\"><p>Với INPUT (thả nổi), giá trị đọc có xu hướng ở mức cao; INPUT_PULLUP giữ mức đọc mặc định ở LOW cho tới khi bị kéo xuống.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>INPUT_PULLUP turns on a resistor inside the chip that pulls the pin up to 5 V, so an open pin reads HIGH, or 1023 with analogRead. With plain INPUT nothing pulls the pin up. Strictly, an open INPUT pin floats and can read any value. (Arduino reference, pinMode.)</p></div><div class=\"ml-vi\"><p>INPUT_PULLUP bật điện trở bên trong chip kéo chân lên 5 V, nên chân hở đọc được HIGH, tức 1023 khi dùng analogRead. INPUT thường thì không có gì kéo lên. Nói chặt chẽ, chân INPUT để hở sẽ trôi và đọc ra giá trị bất kỳ. (Tài liệu Arduino, pinMode.)</p></div>"
         },
         {
           "kind": "MCQ",

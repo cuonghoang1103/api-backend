@@ -110,9 +110,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Social comparison theory (Festinger) identifies proximity as a situational factor: people default to comparing themselves with people close to them (friends, co-workers) rather than distant/abstract standards (industry or national averages).</p></div><div class=\"ml-vi\"><p>Thuyết so sánh xã hội (Festinger) xác định &#39;sự gần gũi&#39; (proximity) là một yếu tố tình huống: người ta có xu hướng so sánh với người gần gũi (bạn bè, đồng nghiệp) thay vì các chuẩn mực xa/trừu tượng (trung bình ngành, quốc gia).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>People compare themselves with those near them, such as friends and co-workers, more than with national averages. The slides call this factor &quot;local&quot;. &quot;Proximity to a standard&quot; means being close to a top rank, such as number 1. (Course slides.)</p></div><div class=\"ml-vi\"><p>Người ta so mình với người ở gần như bạn bè, đồng nghiệp nhiều hơn là với mức trung bình cả nước. Slide gọi yếu tố này là &quot;local&quot;. &quot;Proximity to a standard&quot; là đang ở sát một thứ hạng cao, ví dụ hạng nhất. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -182,9 +182,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Direct feedback is an explicit response addressed directly to the sender/source — it does not require the parties to be together at the same time, and a targeted email reply qualifies as direct feedback.</p></div><div class=\"ml-vi\"><p>Phản hồi trực tiếp là phản hồi rõ ràng, được gửi thẳng đến người gửi/nguồn — không đòi hỏi các bên phải có mặt cùng lúc, và một email gửi đích danh cho một người là một ví dụ của phản hồi trực tiếp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Direct feedback is a response that comes from the receiver. Indirect feedback does not come directly from the receiver, for example a customer who simply stops coming. The parties do not have to be together at the same time. (Business Communication for Success, 8.1.)</p></div><div class=\"ml-vi\"><p>Phản hồi trực tiếp là phản hồi đến từ chính người nhận. Phản hồi gián tiếp không đến thẳng từ người nhận, ví dụ khách lặng lẽ không quay lại. Hai bên không cần có mặt cùng lúc. (Business Communication for Success, mục 8.1.)</p></div>"
         },
         {
           "kind": "MCQ",

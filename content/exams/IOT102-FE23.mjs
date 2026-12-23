@@ -899,9 +899,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Infrared can be used for both long-range and short-range communication.</p></div><div class=\"ml-vi\"><p>Hồng ngoại dùng được cho cả giao tiếp tầm xa lẫn tầm ngắn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Infrared works over a few metres and needs a clear line of sight, as with a TV remote. It is not used for long-range communication.</p></div><div class=\"ml-vi\"><p>Hồng ngoại chỉ dùng trong vài mét và không được có vật cản, như điều khiển ti vi. Nó không dùng để truyền xa.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1043,9 +1043,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Signaling overhead on cellular networks scales with device count and becomes expensive.</p></div><div class=\"ml-vi\"><p>Chi phí báo hiệu (signaling) trên mạng di động tăng theo số thiết bị và trở nên tốn kém.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Data on a cellular network is paid for. When thousands of devices keep sending requests, the bandwidth bill grows fast, so IoT protocols keep messages small.</p></div><div class=\"ml-vi\"><p>Dữ liệu trên mạng di động phải trả tiền. Hàng nghìn thiết bị cùng gửi liên tục thì tiền băng thông tăng rất nhanh, vì vậy các giao thức IoT giữ thông điệp thật nhỏ.</p></div>"
         },
         {
           "kind": "MCQ",

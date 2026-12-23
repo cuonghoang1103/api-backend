@@ -803,9 +803,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>A tail pointer/node is not structurally required for a linked list to function — a singly linked list works fine with only a head reference, traversing to the end when needed. However, framing it as existing &#39;for performance purpose ONLY&#39; is too narrow: it is also a structural convenience used to make certain operations (like tail-based enqueue in a queue) simple to express, not merely a speed optimization. So, taken as a strict, standalone claim, the statement is False.  Answer: A (False).</p></div><div class=\"ml-vi\"><p>Con trỏ/nút tail không phải là yêu cầu bắt buộc về cấu trúc để danh sách liên kết hoạt động — một danh sách liên kết đơn vẫn hoạt động tốt chỉ với tham chiếu head, duyệt tới cuối khi cần. Tuy nhiên, khẳng định nó tồn tại &#39;CHỈ vì mục đích hiệu năng&#39; là quá hẹp: nó còn là một tiện ích cấu trúc giúp một số thao tác (như enqueue dựa trên tail trong hàng đợi) dễ diễn đạt hơn, chứ không chỉ đơn thuần là tối ưu tốc độ. Vậy, xét như một khẳng định Đúng/Sai độc lập, phát biểu này Sai. (Lưu ý: một câu hỏi ở đề khác cùng bộ đề, hỏi chọn phát biểu &#39;đúng nhất&#39; trong nhiều phương án, LẠI chọn đúng cách diễn đạt này là tốt nhất trong các phương án ở đó — nhưng xét như một khẳng định Đúng/Sai độc lập khớp đúng cách diễn đạt/định dạng này, đề đối chiếu trực tiếp cho đáp án Sai.) Đáp án: A (Sai).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>True. Every operation still works with only head, by walking the list. Tail makes work at the end of the list O(1).</p></div><div class=\"ml-vi\"><p>Đúng. Chỉ có head thì mọi thao tác vẫn làm được bằng cách đi dọc danh sách. Tail giúp việc ở cuối danh sách còn O(1).</p></div>"
         },
         {
           "kind": "MCQ",

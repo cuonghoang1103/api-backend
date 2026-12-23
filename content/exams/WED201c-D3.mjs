@@ -554,9 +554,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>document.getname(Name) is not a real DOM method. </p></div><div class=\"ml-vi\"><p>document.getname(Name) không phải là phương thức DOM thật. </p></div>"
+          "explanation": "<div class=\"ml-en\"><p>An id is unique on the page, so the method returns one element and has no &quot;s&quot;: getElementById. Class names and tag names can match many elements, so those methods do have &quot;Elements&quot;. The last option does not exist either, but the hint about one or many points to the id method. (MDN.)</p></div><div class=\"ml-vi\"><p>id là duy nhất trên trang nên phương thức trả một phần tử và không có chữ &quot;s&quot;: getElementById. Tên lớp và tên thẻ có thể khớp nhiều phần tử nên các phương thức đó mới có &quot;Elements&quot;. Phương án cuối cũng không tồn tại, nhưng gợi ý &quot;một hay nhiều&quot; chỉ vào phương thức theo id. (MDN.)</p></div>"
         },
         {
           "kind": "MCQ",

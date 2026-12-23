@@ -1442,9 +1442,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The form b0, b1, ..., bK-1 lists the digits (the numbers/symbols) making up the integer. The truncated stem makes this less certain.</p></div><div class=\"ml-vi\"><p>Dạng b0, b1, ..., bK-1 liệt kê các chữ số (các con số/ký hiệu) tạo nên số nguyên. Câu bị cắt nên độ chắc chắn thấp hơn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>b⁰, b¹, b², …, bᴷ⁻¹ are the values of the positions: in decimal they are 1, 10, 100. They are called place values. Digits are the symbols you put in those positions.</p></div><div class=\"ml-vi\"><p>b⁰, b¹, b², …, bᴷ⁻¹ là giá trị của từng vị trí: hệ thập phân là 1, 10, 100. Chúng gọi là place values (giá trị vị trí). Chữ số là ký hiệu đặt vào các vị trí đó.</p></div>"
         },
         {
           "kind": "MCQ",

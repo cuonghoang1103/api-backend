@@ -38,9 +38,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Marked correct in source (checked): infrared can be used for both long-range (e.g. remote sensing) and short-range (e.g. TV remote) communication.</p></div><div class=\"ml-vi\"><p>Đánh dấu đúng trong nguồn (đã chọn sẵn): hồng ngoại dùng được cho cả giao tiếp tầm xa lẫn tầm ngắn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Infrared works over a few metres and needs a clear line of sight, as with a TV remote. It is not used for long-range communication.</p></div><div class=\"ml-vi\"><p>Hồng ngoại chỉ dùng trong vài mét và không được có vật cản, như điều khiển ti vi. Nó không dùng để truyền xa.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -676,7 +676,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>&quot;Transmission rate&quot; directly matches the definition of bits transmitted/received per second.</p></div><div class=\"ml-vi\"><p>&quot;Tốc độ truyền&quot; (transmission rate) khớp trực tiếp với định nghĩa số bit truyền/nhận mỗi giây.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&quot;Transmission rate&quot; directly matches the definition of bits transmitted/received per second.</p><p><strong>Note:</strong> The usual word for bits per second is transmission rate (bit rate). Baud rate counts symbols per second. The two are equal only when one symbol carries one bit, as on a serial (UART) line. Papers mark either one.</p></div><div class=\"ml-vi\"><p>&quot;Tốc độ truyền&quot; (transmission rate) khớp trực tiếp với định nghĩa số bit truyền/nhận mỗi giây.</p><p><strong>Lưu ý:</strong> Số bit mỗi giây gọi đúng là tốc độ truyền (bit rate). Baud rate đếm số ký hiệu mỗi giây. Hai số chỉ bằng nhau khi mỗi ký hiệu mang một bit, như đường UART. Có đề chấm ý này, có đề chấm ý kia.</p></div>"
         },
         {
           "kind": "MCQ",

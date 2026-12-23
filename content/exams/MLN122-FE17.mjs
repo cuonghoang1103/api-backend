@@ -473,9 +473,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>English classical political economy (W. Petty, A. Smith, D. Ricardo) was the first system to systematically study capitalist production itself (as opposed to mercantilism, which studied circulation/trade, or physiocracy, which focused only on agricultural production), thematically consistent with question 18 in this same deck on its contributions. </p></div><div class=\"ml-vi\"><p>Kinh tế chính trị cổ điển Anh (W.Petty, A.Smith, D.Ricardo) là hệ thống lý luận đầu tiên nghiên cứu một cách hệ thống về bản thân nền sản xuất tư bản chủ nghĩa (khác với trọng thương chỉ nghiên cứu lưu thông/ngoại thương, hay trọng nông chỉ tập trung vào sản xuất nông nghiệp), nhất quán về chủ đề với câu 18 trong cùng đề (về đóng góp của trường phái này). Lưu ý: các ngân hàng đề chị em không thống nhất ở câu này (có đề chọn trọng thương hoặc trọng nông), phản ánh sự mơ hồ thật sự giữa các nguồn, nên giữ mức tin cậy trung bình.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The textbook names mercantilism (chủ nghĩa trọng thương) as the first system of theory in political economy to study capitalist production. Physiocracy and English classical political economy came later. Mercantilism still looked mainly at trade, so remember this as the wording of the textbook.</p></div><div class=\"ml-vi\"><p>Giáo trình gọi chủ nghĩa trọng thương là hệ thống lý luận kinh tế chính trị đầu tiên nghiên cứu về nền sản xuất tư bản chủ nghĩa. Trọng nông và kinh tế chính trị cổ điển Anh ra đời sau. Trọng thương vẫn chủ yếu bàn về lưu thông, nên hãy nhớ đây là cách nói của giáo trình.</p></div>"
         },
         {
           "kind": "MCQ",

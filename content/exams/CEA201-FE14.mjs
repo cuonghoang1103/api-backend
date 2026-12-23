@@ -460,9 +460,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            4
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>In Hamming code the parity bits are at positions 1,2,4,8. In 111001001101 those bits are 1,1,0,0 = 1100, which is not among A-D, so the answer is &#39;None of the mentioned&#39;.</p></div><div class=\"ml-vi\"><p>Trong mã Hamming, bit parity nằm ở vị trí 1,2,4,8. Trong 111001001101 các bit đó là 1,1,0,0 = 1100, không có trong A-D, nên chọn &#39;Không có đáp án nào&#39;.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Number the bits 12 to 1 from left to right: 1 1 1 0 0 1 0 0 1 1 0 1. The check bits sit at positions 8, 4, 2 and 1. Read them in that order: 0, 1, 0, 1.</p></div><div class=\"ml-vi\"><p>Đánh số bit từ 12 về 1, trái sang phải: 1 1 1 0 0 1 0 0 1 1 0 1. Bit kiểm tra nằm ở vị trí 8, 4, 2 và 1. Đọc lần lượt được 0, 1, 0, 1.</p></div>"
         },
         {
           "kind": "MCQ",

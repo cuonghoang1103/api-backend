@@ -80,9 +80,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>A tail reference is optional — a linked list works fine without one (so B is wrong). Its whole point is efficiency for one specific operation: appending a node after the current last node. Without a tail pointer that append needs an O(n) walk from head just to find the last node; with a tail pointer it becomes O(1). Inserting BEFORE the last node still needs its predecessor, which the tail pointer does not give you directly, so D is wrong; and while A gestures at &quot;performance&quot; it fails to say what for, whereas C states the concrete, correct purpose.</p></div><div class=\"ml-vi\"><p>Con trỏ tail không bắt buộc — danh sách liên kết vẫn hoạt động tốt mà không cần nó (nên B sai). Tác dụng chính của nó là hiệu năng cho đúng một thao tác: chèn một nút SAU nút cuối cùng hiện tại. Không có con trỏ tail thì việc chèn này cần duyệt O(n) từ đầu chỉ để tìm nút cuối; có con trỏ tail thì chỉ còn O(1). Chèn TRƯỚC nút cuối vẫn cần biết nút đứng trước nó, mà con trỏ tail không cho biết trực tiếp điều đó, nên D sai; còn A tuy nhắc tới &quot;hiệu năng&quot; nhưng không nói rõ để làm gì, trong khi C nêu đúng mục đích cụ thể.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>You can always walk from the head to the last node and insert after it, so tail is never necessary. Tail only saves that walk: O(1) in place of O(n). It is there for speed.</p></div><div class=\"ml-vi\"><p>Luôn có thể đi từ head tới nút cuối rồi chèn sau nó, nên tail không bắt buộc. Tail chỉ giúp khỏi phải đi: O(1) thay cho O(n). Nó có mặt vì tốc độ.</p></div>"
         },
         {
           "kind": "MCQ",

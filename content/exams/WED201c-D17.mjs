@@ -416,9 +416,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Array elements in JavaScript are accessed with bracket notation: arrayName[index]. Among the given choices, fruit[3] is the only syntactically valid array-access expression.</p></div><div class=\"ml-vi\"><p>Phần tử mảng trong JavaScript được truy cập bằng cú pháp ngoặc vuông: tenMang[chiSo]. Trong các lựa chọn, fruit[3] là biểu thức truy cập mảng hợp lệ duy nhất về cú pháp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Array indexes start at 0, so the third element is <code>fruit[2]</code>. <code>fruit[3]</code> is the fourth element. No option shows fruit[2].</p></div><div class=\"ml-vi\"><p>Chỉ số mảng bắt đầu từ 0, nên phần tử thứ ba là <code>fruit[2]</code>. <code>fruit[3]</code> là phần tử thứ tư. Không phương án nào ghi fruit[2].</p></div>"
         },
         {
           "kind": "MCQ",

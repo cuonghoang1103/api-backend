@@ -344,9 +344,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Array elements are accessed with bracket notation, arrayName[index], so fruit[3] is the only syntactically valid option among those given. Note: JavaScript arrays are zero-indexed, so strictly speaking fruit[2] is the third element and fruit[3] is the fourth — this question&#39;s key treats &quot;third&quot; loosely as &quot;index 3&quot; rather than testing zero-index precision, since no option offers fruit[2].</p></div><div class=\"ml-vi\"><p>Truy cập phần tử mảng dùng cú pháp ngoặc vuông, tenMang[chiSo], nên fruit[3] là lựa chọn hợp lệ về mặt cú pháp duy nhất trong các phương án. Lưu ý: mảng JavaScript đánh chỉ số từ 0, nên đúng ra fruit[2] mới là phần tử thứ ba và fruit[3] là phần tử thứ tư — đáp án của câu này dùng &quot;thứ ba&quot; theo nghĩa lỏng là &quot;chỉ số 3&quot; chứ không kiểm tra độ chính xác đánh chỉ số từ 0, vì không có phương án nào ghi fruit[2].</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Array indexes start at 0, so the third element is <code>fruit[2]</code>. <code>fruit[3]</code> is the fourth element. No option shows fruit[2].</p></div><div class=\"ml-vi\"><p>Chỉ số mảng bắt đầu từ 0, nên phần tử thứ ba là <code>fruit[2]</code>. <code>fruit[3]</code> là phần tử thứ tư. Không phương án nào ghi fruit[2].</p></div>"
         },
         {
           "kind": "MCQ",

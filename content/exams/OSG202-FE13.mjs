@@ -1049,9 +1049,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>By definition, a nonpreemptable resource is one that cannot be taken away from the process currently holding it without potentially causing the operation to fail (e.g., a burning CD/Blu-ray, a printer mid-print).</p></div><div class=\"ml-vi\"><p>Theo định nghĩa, tài nguyên không thể chiếm dụng lại là loại không thể lấy khỏi tiến trình đang giữ nó mà không có khả năng gây lỗi cho thao tác (ví dụ: đầu ghi đĩa đang ghi, máy in đang in).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Nonpreemptable means you cannot take the resource away without risking a failure, for example a disc burner in the middle of a burn. Watch the word &quot;without&quot;: the option with &quot;with&quot; says the opposite.</p></div><div class=\"ml-vi\"><p>Nonpreemptable nghĩa là không thể lấy tài nguyên đi mà không có nguy cơ gây hỏng, ví dụ ổ ghi đĩa đang ghi dở. Để ý chữ &quot;without&quot;: phương án có chữ &quot;with&quot; nói ngược lại.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1073,9 +1073,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>In a resource allocation graph, an arc from process → resource means the process has requested (is waiting for) that resource, while an arc from resource → process means the resource is currently allocated to that process.</p></div><div class=\"ml-vi\"><p>Trong đồ thị cấp phát tài nguyên, cung từ tiến trình → tài nguyên nghĩa là tiến trình đã yêu cầu (đang chờ) tài nguyên đó, còn cung từ tài nguyên → tiến trình nghĩa là tài nguyên đó đang được cấp cho tiến trình.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>An arc from a process to a resource means the process asked for the resource and is blocked until it gets it. An arc from a resource to a process means the process is holding it.</p></div><div class=\"ml-vi\"><p>Cung từ tiến trình tới tài nguyên nghĩa là tiến trình đã xin tài nguyên và đang bị chặn cho tới khi được cấp. Cung từ tài nguyên tới tiến trình nghĩa là tiến trình đang giữ nó.</p></div>"
         },
         {
           "kind": "MCQ",

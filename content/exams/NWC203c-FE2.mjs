@@ -1003,9 +1003,10 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            0,
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Wireless avoids cabling, so deployment is quick and cheap - the classic argument for it. Option C is plainly false (wireless is far more vulnerable to noise and interference than cable).</p></div><div class=\"ml-vi\"><p>Không dây không cần đi cáp nên triển khai nhanh và rẻ - đây là lập luận kinh điển. Đáp án C rõ ràng sai (không dây dễ bị nhiễu hơn nhiều so với cáp).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Wireless is easy and cheap to install because there is no cable, and it lets personal and mobile devices connect. It is not more reliable: noise and interference affect it more than a cable. Another paper with this question says &quot;Choose 2 answers&quot;.</p></div><div class=\"ml-vi\"><p>Không dây thì lắp dễ và rẻ vì không phải kéo cáp, lại cho thiết bị cá nhân và di động kết nối. Nó không đáng tin cậy hơn: nhiễu ảnh hưởng tới nó nhiều hơn cáp. Đề khác có câu này ghi &quot;Choose 2 answers&quot;.</p></div>"
         },
         {
           "kind": "MCQ",

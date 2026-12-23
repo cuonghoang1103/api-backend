@@ -314,9 +314,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Relative surplus value arises from raising social labor productivity, which lowers the value of labor power, shortening necessary labor time and correspondingly increasing surplus labor time, while the working day length stays the same.</p></div><div class=\"ml-vi\"><p>Giá trị thặng dư tương đối có được nhờ tăng năng suất lao động xã hội, làm giảm giá trị sức lao động, từ đó rút ngắn thời gian lao động cần thiết và tăng tương ứng thời gian lao động thặng dư, trong khi độ dài ngày lao động không đổi.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Relative surplus value comes from higher labor productivity: goods for workers get cheaper, the necessary labor time gets shorter, and the surplus labor time gets longer. Raising labor intensity is a way to get absolute surplus value. (Course slides.)</p></div><div class=\"ml-vi\"><p>Giá trị thặng dư tương đối có được nhờ tăng năng suất lao động: hàng tiêu dùng của công nhân rẻ đi, thời gian lao động tất yếu ngắn lại, thời gian lao động thặng dư dài ra. Tăng cường độ lao động là cách tạo giá trị thặng dư tuyệt đối. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -359,9 +359,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Monopoly capitalism (imperialism) is not a new socio-economic formation or mode of production, but a higher stage of development of the capitalist mode of production.</p></div><div class=\"ml-vi\"><p>Chủ nghĩa tư bản độc quyền (chủ nghĩa đế quốc) không phải là một hình thái kinh tế - xã hội hay phương thức sản xuất mới, mà là một giai đoạn phát triển cao của phương thức sản xuất tư bản chủ nghĩa.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Free competition and monopoly are two stages of the same capitalist mode of production. Monopoly changes the form of competition, but private ownership and wage labor stay the same. (Course slides.)</p></div><div class=\"ml-vi\"><p>Tự do cạnh tranh và độc quyền là hai giai đoạn của cùng một phương thức sản xuất tư bản chủ nghĩa. Độc quyền đổi hình thức cạnh tranh, còn sở hữu tư nhân và lao động làm thuê thì giữ nguyên. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

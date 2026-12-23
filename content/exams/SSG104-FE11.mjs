@@ -380,9 +380,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Designing sample exam questions to test recall of studied material is mainly a memorization/comprehension exercise, not a creative-thinking activity, unlike the other options which involve generating novel strategies or plans.</p></div><div class=\"ml-vi\"><p>Soạn câu hỏi thi mẫu để kiểm tra khả năng ghi nhớ nội dung đã học chủ yếu là hoạt động ghi nhớ/hiểu bài, không phải tư duy sáng tạo, khác với các lựa chọn còn lại đòi hỏi tạo ra chiến lược hoặc kế hoạch mới.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The slides list examples of creative thinking in college: sample exam questions, a social media strategy for a club, an education plan for your own major. A plan for better communication with colleagues is not in that list. (Course slides.)</p></div><div class=\"ml-vi\"><p>Slide liệt kê ví dụ tư duy sáng tạo ở đại học: soạn câu hỏi thi mẫu, chiến lược mạng xã hội cho câu lạc bộ, kế hoạch học cho ngành tự thiết kế. Kế hoạch giao tiếp tốt hơn với đồng nghiệp không có trong danh sách đó. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -405,9 +405,9 @@ export default {
           ],
           "correctIndexes": [
             0,
-            3
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Using logic centers on reasoning: evaluating how strong/valid an argument is and examining the underlying reasons/premises behind a claim — not simply gathering data or fact-checking, which are separate research/verification skills.</p></div><div class=\"ml-vi\"><p>Sử dụng logic tập trung vào lập luận: đánh giá độ mạnh/tính hợp lý của một lập luận và xem xét các lý do/tiền đề nền tảng đằng sau một tuyên bố — chứ không đơn thuần là thu thập dữ liệu hay kiểm chứng sự thật (đó là kỹ năng nghiên cứu/xác minh khác).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The slides say: using logic, a person evaluates arguments and strives to distinguish between truth and falsehood. Those are the two answers. (Course slides.)</p></div><div class=\"ml-vi\"><p>Slide viết: dùng logic, ta đánh giá lập luận và cố phân biệt đúng với sai. Đó là hai đáp án. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -453,9 +453,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Defining a problem properly requires naming the problem, gathering supporting details and facts, and clarifying the goals you want to achieve — the full set in option D — rather than steps aimed at presenting/organizing content for an audience (options A and C).</p></div><div class=\"ml-vi\"><p>Xác định vấn đề đúng cách đòi hỏi nêu rõ vấn đề, thu thập chi tiết và sự kiện hỗ trợ, và làm rõ mục tiêu muốn đạt được — đầy đủ như đáp án D — chứ không phải các bước nhằm trình bày/sắp xếp nội dung cho người nghe (như A và C).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The slide &quot;Define the problem&quot; has four lines: identify the problem, provide as many supporting details as possible, provide examples, organize the information logically. Goals and facts belong to later steps. (Course slides.)</p></div><div class=\"ml-vi\"><p>Slide &quot;Define the problem&quot; có đúng bốn dòng: nêu vấn đề, đưa càng nhiều chi tiết càng tốt, cho ví dụ, sắp xếp thông tin hợp lý. Mục tiêu và dữ kiện thuộc các bước sau. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

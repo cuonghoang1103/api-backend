@@ -1786,9 +1786,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            1
           ],
-          "explanation": "<div class=\"ml-en\">This is the classic $\\mathbb{N}\\to\\mathbb{Z}$ enumeration: even n map to non-positive integers ($0,-1,-2,\\dots$), odd n map to positive integers ($1,2,3,\\dots$), covering all of $\\mathbb{Z}$ exactly once each — a bijection.</div><div class=\"ml-vi\">Đây là song ánh chuẩn $\\mathbb{N}\\to\\mathbb{Z}$: n chẵn ánh xạ tới số nguyên $\\le0$, n lẻ ánh xạ tới số nguyên dương, phủ đúng mỗi số nguyên một lần — song ánh.</div>",
+          "explanation": "<div class=\"ml-en\"><p>Even n gives 0, −1, −2, … and odd n gives 1, 5, 13, …. No value repeats, so f is one-to-one. The value 2 never appears, because $(n^2+1)/2=2$ needs $n^2=3$, so f is not onto.</p></div><div class=\"ml-vi\"><p>n chẵn cho 0, −1, −2, …; n lẻ cho 1, 5, 13, …. Không giá trị nào lặp nên f đơn ánh. Giá trị 2 không bao giờ xuất hiện, vì $(n^2+1)/2=2$ cần $n^2=3$, nên f không toàn ánh.</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/PT1/q69.png"
         },
         {

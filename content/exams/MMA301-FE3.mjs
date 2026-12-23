@@ -809,7 +809,7 @@ export default {
             0,
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>SectionList uses renderItem to render each individual item within a section, and renderSectionHeader to render the header for each section. renderRow and renderComponent are not real SectionList props.</p></div><div class=\"ml-vi\"><p>SectionList sử dụng renderItem để render từng item riêng lẻ trong một section, và renderSectionHeader để render phần header của mỗi section. renderRow và renderComponent không phải là các prop thật của SectionList.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>SectionList uses renderItem to render each individual item within a section, and renderSectionHeader to render the header for each section. renderRow and renderComponent are not real SectionList props.</p><p><strong>Note:</strong> Items are drawn by <code>renderItem</code>, and section headers by <code>renderSectionHeader</code>. One paper with this question says &quot;Choose 2 answers&quot; and marks both. When only one answer is allowed, choose renderItem.</p></div><div class=\"ml-vi\"><p>SectionList sử dụng renderItem để render từng item riêng lẻ trong một section, và renderSectionHeader để render phần header của mỗi section. renderRow và renderComponent không phải là các prop thật của SectionList.</p><p><strong>Lưu ý:</strong> Từng item được vẽ bằng <code>renderItem</code>, còn tiêu đề nhóm bằng <code>renderSectionHeader</code>. Có đề ghi &quot;Choose 2 answers&quot; và chấm cả hai. Khi chỉ được chọn một, hãy chọn renderItem.</p></div>"
         },
         {
           "kind": "MCQ",

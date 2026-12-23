@@ -1194,9 +1194,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Unlike stored procedures, a trigger is not designed to return result sets/output values to the calling application — it runs implicitly as a side effect of a DML event and should not surface data back to the client, so D is the false statement being tested here. A and B are standard true facts about triggers. </p></div><div class=\"ml-vi\"><p>Khác với thủ tục lưu trữ, trigger không được thiết kế để trả về tập kết quả/giá trị đầu ra cho ứng dụng gọi nó — nó chạy ngầm như một tác dụng phụ của sự kiện DML và không nên trả dữ liệu về client, nên D là phát biểu sai được kiểm tra ở đây. A và B là các sự thật đúng chuẩn về trigger. Lưu ý: cách diễn đạt của C (&#39;không thể định nghĩa cho nhiều hơn một hành động người dùng&#39;) cũng mâu thuẫn với quy tắc T-SQL thật là CREATE TRIGGER CÓ THỂ kết hợp nhiều sự kiện (ví dụ FOR INSERT, UPDATE) trong một câu lệnh, nên đề này diễn đạt C khá mơ hồ — nhưng D là phát biểu sai kinh điển, rõ ràng nhất trong phiên bản câu hỏi quen thuộc này.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>One CREATE TRIGGER statement can list several actions, for example <code>AFTER INSERT, UPDATE</code>, so the statement &quot;cannot be defined for more than one user action&quot; is the false one. A trigger that contains a SELECT does send its result back to the calling application. (Microsoft documentation, CREATE TRIGGER.)</p></div><div class=\"ml-vi\"><p>Một câu CREATE TRIGGER liệt kê được nhiều hành động, ví dụ <code>AFTER INSERT, UPDATE</code>, nên câu &quot;không thể định nghĩa cho nhiều hành động&quot; là câu sai. Trigger có SELECT thì kết quả vẫn được trả về cho ứng dụng gọi. (Tài liệu Microsoft, CREATE TRIGGER.)</p></div>"
         },
         {
           "kind": "MCQ",

@@ -524,9 +524,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Modern Express (4.16+) has a built-in express.json() middleware that parses incoming requests with a JSON payload; among the given choices &quot;express-json&quot; is the one referring to this built-in JSON body parser (the standalone body-parser package is the older/alternative solution).</p></div><div class=\"ml-vi\"><p>Từ bản Express 4.16 trở lên, framework có sẵn middleware express.json() để phân tích các request có payload JSON; trong các lựa chọn đã cho, &quot;express-json&quot; là lựa chọn ám chỉ middleware JSON tích hợp này (gói body-parser độc lập là giải pháp cũ hơn/thay thế).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>body-parser is the real package that reads a JSON body into req.body. Since Express 4.16 you can use the built-in express.json(), but the option spells &quot;express-json&quot;, which is a different name. (Express documentation.)</p></div><div class=\"ml-vi\"><p>body-parser là gói thật, đọc thân JSON vào req.body. Từ Express 4.16 có sẵn express.json(), nhưng phương án ghi &quot;express-json&quot; là một tên khác. (Tài liệu Express.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1101,9 +1101,10 @@ export default {
             }
           ],
           "correctIndexes": [
+            0,
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Async/await is the modern syntax built on top of Promises that lets asynchronous code be written and read like synchronous code, which is the most commonly cited answer for improving readability and maintainability over nested callbacks. Note that plain Promises also improve on nested callbacks, so this option is a judgment call among reasonable alternatives.</p></div><div class=\"ml-vi\"><p>Async/await là cú pháp hiện đại xây dựng trên nền Promise, cho phép viết và đọc code bất đồng bộ giống như code đồng bộ, đây là câu trả lời thường được nhắc tới nhiều nhất để cải thiện độ dễ đọc/dễ bảo trì so với callback lồng nhau. Lưu ý rằng Promise thuần cũng cải thiện so với callback lồng nhau, nên lựa chọn này là một đánh giá chủ quan giữa các phương án hợp lý khác.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Promises flatten nested callbacks, and async/await lets the code read from top to bottom. Nesting callbacks is the problem itself. Another paper with this question says &quot;Choose 2 answers&quot;. (Course slides.)</p></div><div class=\"ml-vi\"><p>Promise làm phẳng các callback lồng nhau, async/await giúp đọc mã từ trên xuống. Lồng callback chính là vấn đề cần tránh. Đề khác có câu này ghi &quot;Choose 2 answers&quot;. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

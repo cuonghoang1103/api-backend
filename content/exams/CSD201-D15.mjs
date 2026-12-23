@@ -104,9 +104,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>head and tail here are boundary (sentinel) references around the real data 7,10,12,4,2,13,8,3. The while loop advances f while f.next != tail, so f stops at the LAST real data node (the one whose next is tail) — that&#39;s the node holding 3. A new node q(15) is created with q.next = tail, then f.next = q, which splices q in right before tail, i.e. appends 15 after 3. Result: 7 10 12 4 2 13 8 3 15. Answer: A.</p></div><div class=\"ml-vi\"><p>head và tail ở đây là các tham chiếu biên (sentinel) bao quanh dữ liệu thật 7,10,12,4,2,13,8,3. Vòng lặp while cho f tiến lên khi f.next != tail, nên f dừng lại ở node dữ liệu THẬT CUỐI CÙNG (node có next là tail) — chính là node chứa 3. Một node mới q(15) được tạo với q.next = tail, sau đó f.next = q, việc này chèn q vào ngay trước tail, tức là thêm 15 vào sau 3. Kết quả: 7 10 12 4 2 13 8 3 15. Đáp án: A.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The loop stops at the node just before tail, which is 8. The new node 15 is linked between 8 and tail (3): … 13 8 15 3.</p></div><div class=\"ml-vi\"><p>Vòng lặp dừng ở nút ngay trước tail, tức nút 8. Nút mới 15 được nối vào giữa 8 và tail (3): … 13 8 15 3.</p></div>"
         },
         {
           "kind": "MCQ",

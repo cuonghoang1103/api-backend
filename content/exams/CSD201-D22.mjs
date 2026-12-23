@@ -396,9 +396,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>BST-insert sequentially: 6(root). 7&gt;6→right of 6. 3&lt;6→left of 6. 1&lt;6,&lt;3→left of 3. 2&lt;6,&lt;3,&gt;1→right of 1. 5&lt;6,&gt;3→right of 3. 8&gt;6,&gt;7→right of 7. Tree: 6(left=3(left=1(right=2), right=5), right=7(right=8)). BFS: 6, 3, 7, 1, 5, 8, 2.</p></div><div class=\"ml-vi\"><p>Chèn tuần tự theo BST: 6(gốc). 7&gt;6→con phải của 6. 3&lt;6→con trái của 6. 1&lt;6,&lt;3→con trái của 3. 2&lt;6,&lt;3,&gt;1→con phải của 1. 5&lt;6,&gt;3→con phải của 3. 8&gt;6,&gt;7→con phải của 7. Cây: 6(trái=3(trái=1(phải=2), phải=5), phải=7(phải=8)). BFS: 6, 3, 7, 1, 5, 8, 2.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Build the tree: 6 is the root; 7 goes right; 3 goes left; 1 goes left of 3; 2 goes right of 1; 5 goes right of 3; 8 goes right of 7. Read level by level: 6, then 3 and 7, then 1, 5 and 8, then 2.</p></div><div class=\"ml-vi\"><p>Dựng cây: 6 là gốc; 7 bên phải; 3 bên trái; 1 bên trái của 3; 2 bên phải của 1; 5 bên phải của 3; 8 bên phải của 7. Đọc từng tầng: 6, rồi 3 và 7, rồi 1, 5 và 8, cuối cùng là 2.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -444,9 +444,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>This is the standard textbook definition of chaining: each table position (bucket) holds a chain (linked list) of entries whose info fields store keys (or references to keys) that hash to that position. B overstates it — the table can still &#39;overflow&#39; conceptually if free memory truly runs out, so &#39;never&#39; is too strong. C is an oversimplification — the table itself is still normally array-based; it&#39;s an array of chains, not &#39;linked list instead of array&#39;.</p></div><div class=\"ml-vi\"><p>Đây là định nghĩa chuẩn trong giáo trình về chaining: mỗi vị trí (bucket) của bảng chứa một chuỗi (linked list) các mục mà trường info lưu khoá (hoặc tham chiếu tới khoá) băm vào vị trí đó. B nói quá — bảng vẫn có thể &#39;tràn&#39; về mặt khái niệm nếu bộ nhớ trống thực sự hết, nên &#39;never&#39; là quá tuyệt đối. C là đơn giản hoá sai — bản thân bảng vẫn thường dựa trên mảng; đó là một mảng các chuỗi, không phải &#39;linked list thay cho mảng&#39;.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Each position of the table owns a linked list, and a list can grow as long as memory is free, so the table never overflows. The first statement is wrong in one word: it says &quot;some positions&quot;, but every position has its own list. (Course slides.)</p></div><div class=\"ml-vi\"><p>Mỗi vị trí của bảng có một danh sách liên kết, danh sách dài thêm được khi còn bộ nhớ, nên bảng không bao giờ tràn. Câu đầu sai ở một chữ: nó ghi &quot;some positions&quot; (một số vị trí), trong khi mọi vị trí đều có danh sách. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

@@ -7316,9 +7316,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\">strcmp compares strings LEXICOGRAPHICALLY by character code, not by \"value\" in the everyday sense — so even when S1 would seem \"greater\" by some other measure, strcmp can still report S1 as the smaller string and return a negative integer (the exact negative value is implementation-defined, not guaranteed to be exactly -1).</div><div class=\"ml-vi\">strcmp so sánh chuỗi theo THỨ TỰ TỪ ĐIỂN dựa trên mã ký tự, không theo \"giá trị\" thông thường — nên dù S1 có vẻ \"lớn hơn\" theo cách hiểu khác, strcmp vẫn có thể coi S1 nhỏ hơn và trả về số nguyên âm (giá trị âm cụ thể tuỳ cài đặt, không chắc chắn là đúng -1).</div>"
+          "explanation": "<div class=\"ml-en\"><p>strcmp returns a positive number when S1 is greater than S2, a negative number when S1 is smaller, and 0 when they are equal. The comparison goes character by character.</p></div><div class=\"ml-vi\"><p>strcmp trả số dương khi S1 lớn hơn S2, số âm khi S1 nhỏ hơn, và 0 khi bằng nhau. Phép so sánh đi từng ký tự.</p></div>"
         },
         {
           "kind": "MCQ",

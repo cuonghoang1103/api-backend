@@ -1113,9 +1113,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Chaining resolves collisions by attaching a linked list (chain) to each table slot; every key that hashes to that slot is stored as a node in that slot&#39;s list. This is exactly what option A says. Option B overstates it as an absolute guarantee tied to &quot;free memory&quot; phrasing that isn&#39;t the precise textbook definition; option C is wrong because the table itself is still normally an array (of list heads), the linked list doesn&#39;t replace the array — it&#39;s attached at each array slot. Answer: A.</p></div><div class=\"ml-vi\"><p>Chaining (nối kết) xử lý đụng độ bằng cách gắn một danh sách liên kết (chuỗi) vào mỗi ô của bảng; mọi khoá băm vào ô đó được lưu như một node trong danh sách của ô đó. Đây chính xác là điều phương án A nói. Phương án B phóng đại thành một đảm bảo tuyệt đối gắn với cách diễn đạt &quot;còn bộ nhớ trống&quot; vốn không phải định nghĩa chuẩn giáo trình; phương án C sai vì bản thân bảng vẫn thường là một mảng (mảng các đầu danh sách), danh sách liên kết không thay thế mảng — nó được gắn thêm vào từng ô của mảng. Đáp án: A.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Each position of the table owns a linked list, and a list can grow as long as memory is free, so the table never overflows. The first statement is wrong in one word: it says &quot;some positions&quot;, but every position has its own list. (Course slides.)</p></div><div class=\"ml-vi\"><p>Mỗi vị trí của bảng có một danh sách liên kết, danh sách dài thêm được khi còn bộ nhớ, nên bảng không bao giờ tràn. Câu đầu sai ở một chữ: nó ghi &quot;some positions&quot; (một số vị trí), trong khi mọi vị trí đều có danh sách. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

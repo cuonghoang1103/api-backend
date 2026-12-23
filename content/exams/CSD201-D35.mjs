@@ -872,9 +872,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Insert sequentially using BST rules: 6 root. 7&gt;6 -&gt; right of 6. 3&lt;6 -&gt; left of 6. 1&lt;6,&lt;3 -&gt; left of 3. 2&lt;6,&lt;3,&gt;1 -&gt; right of 1. 5&lt;6,&gt;3 -&gt; right of 3. 8&gt;6,&gt;7 -&gt; right of 7.<br/>Resulting tree: 6(left=3(left=1(right=2), right=5), right=7(right=8)).<br/>BFS level order: level0=6; level1=3,7; level2=1,5,8; level3=2 -&gt; 6, 3, 7, 1, 5, 8, 2. Answer: A.</p></div><div class=\"ml-vi\"><p>Chèn lần lượt theo quy tắc BST: 6 là gốc. 7&gt;6 -&gt; phải của 6. 3&lt;6 -&gt; trái của 6. 1&lt;6,&lt;3 -&gt; trái của 3. 2&lt;6,&lt;3,&gt;1 -&gt; phải của 1. 5&lt;6,&gt;3 -&gt; phải của 3. 8&gt;6,&gt;7 -&gt; phải của 7.<br/>Cây kết quả: 6(trái=3(trái=1(phải=2), phải=5), phải=7(phải=8)).<br/>Duyệt theo chiều rộng: mức0=6; mức1=3,7; mức2=1,5,8; mức3=2 -&gt; 6, 3, 7, 1, 5, 8, 2. Đáp án: A.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Build the tree: 6 is the root; 7 goes right; 3 goes left; 1 goes left of 3; 2 goes right of 1; 5 goes right of 3; 8 goes right of 7. Read level by level: 6, then 3 and 7, then 1, 5 and 8, then 2.</p></div><div class=\"ml-vi\"><p>Dựng cây: 6 là gốc; 7 bên phải; 3 bên trái; 1 bên trái của 3; 2 bên phải của 1; 5 bên phải của 3; 8 bên phải của 7. Đọc từng tầng: 6, rồi 3 và 7, rồi 1, 5 và 8, cuối cùng là 2.</p></div>"
         },
         {
           "kind": "MCQ",

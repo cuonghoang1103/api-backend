@@ -1166,9 +1166,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The third industrial revolution (the computer/digital revolution) is generally dated by the textbook as beginning around 1969 and lasting until the end of the 20th century; many sources round this to &#39;the early 1970s&#39;. This question could be debated between the 1960s and 1970s markers depending on the source, so confidence is medium.</p></div><div class=\"ml-vi\"><p>CMCN lần thứ ba (cách mạng máy tính/số hoá) thường được giáo trình xác định mốc khởi đầu khoảng năm 1969, kéo dài đến cuối thế kỷ XX; nhiều tài liệu làm tròn mốc này về &#39;đầu thập niên 70&#39;. Đây là câu có thể gây tranh cãi giữa mốc thập niên 60 và 70 tùy nguồn, nên mức tin cậy ở mức trung bình.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The slides date it from the early 1960s to the end of the 20th century. It brought semiconductors, computers and the Internet. (Course slides.)</p></div><div class=\"ml-vi\"><p>Slide ghi: bắt đầu từ khoảng những năm đầu thập niên 60 của thế kỷ XX tới cuối thế kỷ XX. Nó mang lại chất bán dẫn, máy tính và Internet. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

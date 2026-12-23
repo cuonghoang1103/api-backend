@@ -574,9 +574,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Project quality management addresses the quality of the project&#39;s deliverables — the goods and services being produced for the customer — ensuring they meet requirements and fitness for use.</p></div><div class=\"ml-vi\"><p>Quản lý chất lượng dự án tập trung vào chất lượng của các sản phẩm bàn giao của dự án — hàng hoá và dịch vụ được tạo ra cho khách hàng — đảm bảo chúng đáp ứng yêu cầu và phù hợp với mục đích sử dụng. Lưu ý: phát biểu này khá đơn giản hoá — trên thực tế chất lượng dự án còn bao gồm cả chất lượng của quy trình quản lý dự án, không chỉ riêng sản phẩm/dịch vụ, nên câu hỏi này có phần mơ hồ.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Goods and services are about product quality. Project quality looks at the processes used to manage the project.</p></div><div class=\"ml-vi\"><p>Hàng hoá và dịch vụ thuộc về chất lượng sản phẩm. Chất lượng dự án xét các quy trình dùng để quản lý dự án.</p></div>"
         },
         {
           "kind": "MCQ",

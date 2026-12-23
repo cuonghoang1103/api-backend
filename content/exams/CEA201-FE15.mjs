@@ -170,9 +170,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>This describes a software interrupt (trap), which is indeed triggered by executing an instruction — true.</p></div><div class=\"ml-vi\"><p>Đây mô tả ngắt phần mềm (trap), thực sự được kích hoạt bởi việc thực thi một lệnh — đúng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>That sentence describes an exception: it comes from software and is provoked by the execution of an instruction, such as a division by zero. An interrupt comes from a hardware signal and can arrive at any time. (Course slides.)</p></div><div class=\"ml-vi\"><p>Câu đó mô tả exception: sinh ra từ phần mềm, do chạy một lệnh, ví dụ chia cho 0. Interrupt đến từ tín hiệu phần cứng và có thể xảy ra bất cứ lúc nào. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

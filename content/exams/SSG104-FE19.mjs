@@ -326,9 +326,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>&quot;Probing&quot; feedback asks the source for additional information, confirmation, or clarification, typically phrased as a question — distinct from evaluative (judging), interpretive (restating meaning), or supportive (reassuring) feedback.</p></div><div class=\"ml-vi\"><p>Phản hồi kiểu &quot;Probing&quot; (thăm dò) là loại phản hồi yêu cầu thêm thông tin, xác nhận hoặc làm rõ thông điệp, thường được đặt dưới dạng câu hỏi — khác với phản hồi đánh giá (phán xét), diễn giải (giải thích ý nghĩa theo cách hiểu của mình) hay hỗ trợ (trấn an).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Interpretive feedback asks for confirmation or clarification of a message, often as a question: &quot;Is this what you mean?&quot;. Probing feedback asks for new information. (Business Communication for Success, 8.3.)</p></div><div class=\"ml-vi\"><p>Phản hồi interpretive xin xác nhận hoặc làm rõ thông điệp, thường ở dạng câu hỏi: &quot;Ý bạn là thế này phải không?&quot;. Phản hồi probing hỏi thêm thông tin mới. (Business Communication for Success, mục 8.3.)</p></div>"
         },
         {
           "kind": "MCQ",

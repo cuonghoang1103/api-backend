@@ -275,9 +275,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>B is the literal defining condition of BCNF, so it is unambiguously true. A is false: BCNF only removes redundancy that is detectable from functional dependencies — it does not guarantee the absence of ALL anomalies (e.g. those caused by multivalued dependencies, which need 4NF). Note: C is also a generally true fact (any 2-attribute relation is trivially in BCNF), which makes this question&#39;s options slightly overlapping; B is selected as the primary/defining answer being tested.</p></div><div class=\"ml-vi\"><p>B chính là định nghĩa của BCNF nên chắc chắn đúng. A sai: BCNF chỉ loại bỏ dư thừa phát hiện được từ phụ thuộc hàm — không đảm bảo không còn TẤT CẢ dị thường (ví dụ dị thường do phụ thuộc đa trị (multivalued dependency) thì cần 4NF mới xử lý). Lưu ý: C cũng là một sự thật đúng nói chung (mọi quan hệ 2 thuộc tính luôn thỏa BCNF một cách hiển nhiên), khiến các đáp án hơi chồng lấn nhau; B được chọn vì đó là phát biểu định nghĩa chính đang được kiểm tra.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>All three hold. By definition, the left side of every nontrivial FD in BCNF is a superkey. That removes the redundancy anomalies caused by FDs. A relation with two attributes A and B is always in BCNF, because any nontrivial FD there already has a key on its left side. (Course slides.)</p></div><div class=\"ml-vi\"><p>Cả ba đều đúng. Theo định nghĩa, vế trái của mọi FD không tầm thường trong BCNF là siêu khoá. Nhờ đó hết các dị thường do FD gây ra. Quan hệ hai thuộc tính A, B luôn ở BCNF, vì FD không tầm thường nào cũng đã có khoá ở vế trái. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

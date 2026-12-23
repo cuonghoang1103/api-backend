@@ -1126,7 +1126,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Baud rate is the number of bits transmitted/received per second.</p></div><div class=\"ml-vi\"><p>Baud rate là số bit được truyền/nhận mỗi giây.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Baud rate is the number of bits transmitted/received per second.</p><p><strong>Note:</strong> The usual word for bits per second is transmission rate (bit rate). Baud rate counts symbols per second. The two are equal only when one symbol carries one bit, as on a serial (UART) line. Papers mark either one.</p></div><div class=\"ml-vi\"><p>Baud rate là số bit được truyền/nhận mỗi giây.</p><p><strong>Lưu ý:</strong> Số bit mỗi giây gọi đúng là tốc độ truyền (bit rate). Baud rate đếm số ký hiệu mỗi giây. Hai số chỉ bằng nhau khi mỗi ký hiệu mang một bit, như đường UART. Có đề chấm ý này, có đề chấm ý kia.</p></div>"
         },
         {
           "kind": "MCQ",

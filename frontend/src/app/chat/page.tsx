@@ -12,6 +12,7 @@
  * rồi hỏi lại.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { dien, laCamOn } from '@/components/cuongmini/giacQuan';
 import { AnimatePresence } from 'framer-motion';
 import {
   ArrowDown, Check, ChevronDown, Code2, Coffee, FolderKanban, GraduationCap, PanelLeftOpen, PenLine, Pencil, Pin,
@@ -371,6 +372,7 @@ export default function ChatPage() {
     const documentNames = attach?.documentNames;
     const hasAttach = (images?.length ?? 0) > 0 || (documents?.length ?? 0) > 0;
     if ((!text.trim() && !hasAttach) || useChatStore.getState().isStreaming) return '';
+    if (text.length < 120 && laCamOn(text)) dien('ngai');
     datBiChan(null);
 
     let sessionId = useChatStore.getState().currentSessionId;

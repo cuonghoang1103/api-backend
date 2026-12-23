@@ -2,10 +2,10 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { usePreferencesStore } from '@/store/preferencesStore';
-import toast from 'react-hot-toast';
-import { X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
+import { datNhac, dien, laKhuya } from '@/components/cuongmini/giacQuan';
+import { hienCuongMini, hienLaiMotLan } from '@/components/cuongmini/anHien';
 import { useNutNoiStore } from '@/components/cuongmini/nutNoiStore';
 import { CuongMiniRobot, type CamXucCuongMini } from '@/components/cuongmini/CuongMiniRobot';
 import { useChatStore } from '@/store/chatStore';
@@ -28,16 +28,20 @@ const IDLE_MESSAGES_EN = ['Need any help?', 'How can I help?', 'Hi! Ask me anyth
 /** Chữ của nút nổi (07/12/2026 — trước đây cứng tiếng Việt cả ở giao diện EN). */
 const CHU_FAB = {
   vi: {
-    daAn: 'Đã ẩn trợ lý. Bật lại ở Cài đặt → Giao diện.', an: 'Ẩn trợ lý',
+    moLai: 'Hiện lại CuongMini', khuya: 'Khuya rồi, nghỉ sớm mai học tiếp nhé', ruHoc: 'Mấy hôm chưa học rồi, mình học một bài nhé?',
     moHoc: 'Mở CuongMini — gia sư bài học (phím A)', hoiHoc: 'Hỏi CuongMini về bài này (phím A)',
     mo: 'Mở trợ lý CuongMini', troLy: 'Trợ lý CuongMini',
   },
   en: {
-    daAn: 'Assistant hidden. Turn it back on in Settings → Appearance.', an: 'Hide assistant',
+    moLai: 'Show CuongMini again', khuya: 'It is late. Rest now and continue tomorrow.', ruHoc: 'It has been a few days. Shall we do one lesson?',
     moHoc: 'Open CuongMini — lesson tutor (key A)', hoiHoc: 'Ask CuongMini about this lesson (key A)',
     mo: 'Open the CuongMini assistant', troLy: 'CuongMini assistant',
   },
 };
+
+/** Trang mà trên màn cảm ứng robot sẽ che ô nhập, trình soạn, bàn chơi hoặc nút chính ở đáy. */
+const DT_CHE = /^\/(?:messages|voice|voice-mini|interview|vo|xuong-remix|music|checkout|cart|cv|simulation|(?:maker|net|cpu|os|dev)-lab)(?:\/|$)|^\/games\/.|^\/code-lab\/[^/]+\/[^/]+|\/(?:tro-choi|viet-chu)(?:\/|$)|^\/exam\/(?:phong|mo-phong|attempt)\//;
+const NGAY = 86_400_000; const docSo = (k: string) => { try { return Number(localStorage.getItem(k)) || 0; } catch { return Date.now(); } }; const ghiSo = (k: string) => { try { localStorage.setItem(k, String(Date.now())); } catch { /* chế độ riêng tư */ } };
 
 export default function FloatingAIAssistant() {
  // /creator is a full-screen workspace with its own topbar
@@ -68,9 +72,10 @@ export default function FloatingAIAssistant() {
  // lỗi "icon hiện rồi biến" (docs/so-loi.md).
  const laTrangHoc = /^\/courses\/[^/]+\/learn(?:\/|$)/.test(pathname ?? '');
  const dangHocBai = !!useGiaSuBaiStore((st) => st.bai) || laTrangHoc;
+ // 24/12/2026 (chủ web: "xuất hiện ở tất cả mọi trang chứ?"): điện thoại cũng có robot, trừ các trang mà góc dưới phải là ô nhập, bàn phím,
+ // trình soạn hay nút của trang (DT_CHE). Đang cuộn xuống đọc thì nó lùi ra ngoài mép, cuộn lên là trở lại (globals.css, `data-dt`).
  const hiddenOnMobile =
-   pathname !== '/' &&
-   !dangHocBai &&
+   !dangHocBai && DT_CHE.test(pathname ?? '') &&
    typeof window !== 'undefined' &&
    window.matchMedia?.('(pointer: coarse)')?.matches;
  // Whether to hide the bubble on this route. We must NOT `return null` here:
@@ -85,13 +90,11 @@ export default function FloatingAIAssistant() {
  // `!== false` chứ không `!!`: người dùng cũ chưa có khoá này, coi "thiếu" là
  // tắt thì bản cập nhật làm trợ lý biến mất với tất cả họ.
  const nguoiDungBat = usePreferencesStore((st) => st.hienTroLy) !== false;
- const setHienTroLy = usePreferencesStore((st) => st.setHienTroLy);
- const hidden = Boolean(
-   !nguoiDungBat
-   || pathname?.startsWith('/creator') || pathname?.startsWith('/admin')
+ const anTheoTrang = Boolean(
+   pathname?.startsWith('/creator') || pathname?.startsWith('/admin')
    || pathname?.startsWith('/nhung-video')
    // Studio has its own project CTA; the floating tutor obscures the exhibit.
-   || pathname === '/about/studio' || pathname?.startsWith('/about/studio/case/') || pathname?.startsWith('/about/quy-trinh') || pathname?.startsWith('/about/nhan-du-an') || pathname === '/about/bao-mat'
+   || pathname === '/about/studio' || pathname?.startsWith('/about/studio/case/')
    // CT Work có trợ lý AI riêng trong dự án (đợt 4); robot nổi đè lên board.
    || pathname === '/work' || pathname?.startsWith('/work/')
    // Sổ tay có nút "Hỏi ghi chú" riêng ở đúng góc này; robot đè lên nó (26/09).
@@ -106,6 +109,8 @@ export default function FloatingAIAssistant() {
    || pathname === '/chat'
    || hiddenOnMobile,
  );
+ const hidden = anTheoTrang || !nguoiDungBat;
+ useEffect(() => { if (!nguoiDungBat) hienLaiMotLan(); }, [nguoiDungBat]);
 
  // Selector RIÊNG từng trường: `useChatStore()` trần đăng ký cả kho chat, nên MỖI mẩu chữ AI chảy về ở bất kỳ đâu
  // cũng vẽ lại nút này (và trước 17/11 còn khởi động lại vòng nhún framer của nó — robot giật).
@@ -147,6 +152,17 @@ export default function FloatingAIAssistant() {
   /** Lớp mùa chỉ cho robot trên nút diễn trò khi nút đang rảnh. */
   const datBan = useNutNoiStore((s) => s.datBan);
   useEffect(() => { datBan(isOpen || isStreaming || vuaBam); return () => datBan(false); }, [isOpen, isStreaming, vuaBam, datBan]);
+
+  const nhacChay = useMusicStore((s) => s.isPlaying); useEffect(() => { datNhac(nhacChay); }, [nhacChay]);
+  /* Nhắc nhẹ, mỗi loại một lần một ngày: sau 23 giờ thì nhắc nghỉ; từng học mà ba ngày rồi chưa quay lại thì rủ học. Không nhắc giữa bài học. */
+  useEffect(() => {
+    if (laTrangHoc) { ghiSo('cm.hocCuoi'); return undefined; } if (hidden || isOpen || isLanding) return undefined; let b = 0;
+    const a = window.setTimeout(() => {
+      const nay = Date.now(); const hoc = docSo('cm.hocCuoi'); const viec = laKhuya() && nay - docSo('cm.nhacKhuya') > NGAY / 2 ? 'khuya' : hoc && nay - hoc > 3 * NGAY && nay - docSo('cm.nhacHoc') > NGAY ? 'ruHoc' : null;
+      if (!viec || document.hidden) return; ghiSo(viec === 'khuya' ? 'cm.nhacKhuya' : 'cm.nhacHoc'); dien(viec); setTooltipMessage(chu[viec]); setShowTooltip(true); b = window.setTimeout(() => setShowTooltip(false), 7000);
+    }, 25_000);
+    return () => { window.clearTimeout(a); window.clearTimeout(b); };
+  }, [laTrangHoc, hidden, isOpen, isLanding, chu]);
 
   const scheduleTooltip = useCallback(() => {
     if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
@@ -204,6 +220,10 @@ export default function FloatingAIAssistant() {
     window.setTimeout(() => setVuaBam(false), 950);
   };
 
+  /* Bấm robot ở chỗ đứng của trang chủ ⇒ mở khung. */
+  const moLan = useNutNoiStore((s) => s.moLan); const daMoLan = useRef(moLan); const choTrang = useNutNoiStore((s) => s.choTrang) && isLanding;
+  useEffect(() => { if (moLan === daMoLan.current) return; daMoLan.current = moLan; setIsOpen(true); }, [moLan]);
+
   /* "Hỏi phần này" / "Hỏi slide này" / phím tắt ⇒ mở khung (ChatModal tự chuyển về chế độ gia sư). */
   const moYeuCau = useGiaSuBaiStore((s) => s.moYeuCau);
   const daThayYeuCau = useRef(moYeuCau);
@@ -233,7 +253,7 @@ export default function FloatingAIAssistant() {
 
   // Route-based hide happens HERE — after every hook has run — so the hook
   // order stays identical whether or not the bubble is shown (see `hidden`).
-  if (hidden) return null;
+  if (hidden) return !anTheoTrang && !nguoiDungBat ? <button type="button" className="cm-vet" onClick={hienCuongMini} aria-label={chu.moLai} title={chu.moLai} /> : null;
 
   /*
    * ⚠️⚠️ NÚT NỔI PHẢI ĐỨNG YÊN MỘT CHỖ, MỘT HÌNH (17/11/2026 — "icon hiện rồi biến").
@@ -249,9 +269,11 @@ export default function FloatingAIAssistant() {
    */
   return (
     <>
+{!choTrang && (
       <div
         className={`ai-robot-fab fixed bottom-6 right-6 z-[100] ${lanDau && !reduceAnim ? 'cmr-fab-vao' : ''}`}
         onAnimationEnd={(e) => { if (e.target === e.currentTarget) setLanDau(false); }}
+        data-dt={dangHocBai ? undefined : ''}
         style={{ ['--music-offset' as string]: musicActive ? '84px' : '0px' } as React.CSSProperties}
       >
         {/* Tooltip bubble */}
@@ -277,21 +299,7 @@ export default function FloatingAIAssistant() {
         </AnimatePresence>
 
         <div className="group/rb relative flex flex-col items-end">
-          {/* Nút ẩn NGAY TẠI ĐÂY — hiện khi rê chuột (người dùng: "muốn tắt không được"). */}
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setHienTroLy(false);
-              toast.success(chu.daAn, { duration: 5000 });
-            }}
-            aria-label={chu.an}
-            title={chu.an}
-            className="absolute -top-1 -right-1 z-10 hidden h-6 w-6 items-center justify-center rounded-full border border-white/15 bg-darkcard text-text-secondary shadow-lg transition-colors hover:text-white group-hover/rb:flex focus:flex"
-          >
-            <X aria-hidden className="h-3.5 w-3.5" />
-          </button>
-
+          {/* Không có nút X cạnh robot: bấm nhầm là mất (24/12/2026). Ẩn ở menu "⋯" của khung hoặc Cài đặt → Giao diện. */}
           <button
             type="button"
             onClick={handleOpen}
@@ -305,11 +313,12 @@ export default function FloatingAIAssistant() {
           >
             <span className="cmr-fab-nen" aria-hidden />
             {/* Khung chat đang mở: đầu khung đã có CuongMini, con trên nút đứng yên. */}
-            <CuongMiniRobot mood={isOpen ? 'thuong' : mood} tinh={isOpen && !vuaBam} size={isLanding ? 58 : 66} hover={hover && !reduceAnim && !isOpen} chopMat={!reduceAnim} />
+            <CuongMiniRobot mood={isOpen ? 'thuong' : mood} tinh={isOpen && !vuaBam} size={66} hover={hover && !reduceAnim && !isOpen} chopMat={!reduceAnim} />
           </button>
 
         </div>
       </div>
+      )}
 
       {/* Chat Modal */}
       <AnimatePresence>

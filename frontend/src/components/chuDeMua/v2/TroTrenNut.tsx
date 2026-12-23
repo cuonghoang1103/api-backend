@@ -1,37 +1,50 @@
 'use client';
 /**
- * Trò tuyết trên nút trợ lý nổi (24/12/2026). Trang nào có nút trợ lý thì chỉ có MỘT CuongMini: con trên nút thỉnh thoảng đắp người tuyết,
- * hứng tuyết hoặc trượt một vòng ngắn rồi về, không có con thứ hai ở góc khác. Khung cảnh vẽ vào trong nút và không nhận chuột, nên bấm lúc nào
- * cũng mở được khung chat. Mở khung, đang trả lời, khuất màn hình thì thôi ngay. Trang học và bài thi không nạp lớp mùa nên không có trò nào.
+ * Trò tuyết trên nút trợ lý (24/12/2026): ném cầu tuyết, đắp người tuyết, trượt băng, hứng tuyết. Lịch do dieuKhienRobot.ts giữ chung với việc lúc
+ * rảnh của robot, ở đây chỉ có cảnh. Cảnh vẽ vào trong nút và không nhận chuột, nên bấm lúc nào cũng mở được khung chat.
+ * Mở khung, đang trả lời, khuất màn hình thì thôi ngay. Trang học và bài thi không nạp lớp mùa nên không có trò nào.
  */
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
+import { datTroNgoai } from '@/components/cuongmini/dieuKhienRobot';
 import { useNutNoiStore } from '@/components/cuongmini/nutNoiStore';
-import { BUOC, type Tro } from './lichTro';
-import { NGHI_NUT, chonTroNut, xNut } from './lichTroNut';
+import { TRO_NUT, buocNut, daiTro, gocVo, xNut, type TroNut } from './lichTroNut';
 import { BongTuyet, LuoiTruot, MatBang, NguoiTuyet, Vun } from './doVat';
 import s from './troTrenNut.module.css';
 
+/** Quả cầu bay theo đường cong tới góc màn, vỡ thành mảng tuyết, trượt xuống rồi tan. Ba thẻ trong lớp riêng, tự dọn khi xong. */
+function nemCau(nut: Element) {
+  const b = nut.getBoundingClientRect(); const w = window.innerWidth; const h = window.innerHeight; if (b.bottom < 0 || b.top > h) return;
+  const x0 = b.left + b.width * 0.3; const y0 = b.top + b.height * 0.3; const thanh = document.querySelector('.app-top-nav')?.getBoundingClientRect().bottom ?? 0; const [x1, y1] = gocVo(x0, y0, w, h, Math.max(0, thanh));
+  const lop = document.createElement('div'); lop.className = s.troi; lop.setAttribute('aria-hidden', 'true'); lop.dataset.lopMua = 'cau-tuyet';
+  lop.innerHTML = `<span class="${s.ngang}"><span class="${s.doc}"><i class="${s.cau}"></i></span></span><span class="${s.vo}"><svg viewBox="0 0 80 80" width="80" height="80"><path d="M40 12c6 0 7 7 12 7s8-4 12 0-1 9 2 13 9 4 8 10-9 5-11 10 3 10-2 13-9-2-14 0-6 8-12 6-4-9-9-11-11 1-14-4 3-9 1-14-7-7-5-12 9-3 13-6 3-10 8-12 7 3 11 0z" fill="#fff" stroke="#bcd2f2" stroke-width="1.5"/><circle cx="12" cy="18" r="3" fill="#fff" stroke="#bcd2f2"/><circle cx="68" cy="14" r="2.4" fill="#fff" stroke="#bcd2f2"/><circle cx="70" cy="66" r="3.2" fill="#fff" stroke="#bcd2f2"/><circle cx="14" cy="64" r="2.4" fill="#fff" stroke="#bcd2f2"/></svg></span>`;
+  const ngang = lop.children[0] as HTMLElement; const doc = ngang.children[0] as HTMLElement; const vo = lop.children[1] as HTMLElement; document.body.appendChild(lop);
+  const T = 900; const dinh = Math.min(y0, y1) - Math.min(160, h * 0.18); const o = { duration: T, fill: 'both' as const };
+  ngang.animate([{ transform: `translateX(${x0}px)` }, { transform: `translateX(${x1}px)` }], { ...o, easing: 'linear' });
+  doc.animate([{ transform: `translateY(${y0}px)`, easing: 'cubic-bezier(.2,.6,.4,1)' }, { transform: `translateY(${dinh}px)`, offset: 0.45, easing: 'cubic-bezier(.6,0,.9,.6)' }, { transform: `translateY(${y1}px)` }], o);
+  ngang.animate([{ opacity: 1 }, { opacity: 1, offset: 0.98 }, { opacity: 0 }], o);
+  vo.animate([{ opacity: 0, transform: `translate(${x1 - 40}px, ${y1 - 40}px) scale(.2)` }, { opacity: 1, transform: `translate(${x1 - 40}px, ${y1 - 40}px) scale(1)`, offset: 0.08 }, { opacity: 0.95, transform: `translate(${x1 - 40}px, ${y1 - 34}px) scale(1.02)`, offset: 0.55 }, { opacity: 0, transform: `translate(${x1 - 40}px, ${y1 - 14}px) scale(.96)` }], { duration: 2600, delay: T - 20, fill: 'both' }).onfinish = () => lop.remove();
+  window.setTimeout(() => lop.remove(), T + 3400);
+}
+
 export default function TroTrenNut({ duong }: { duong: string }) {
-  const ban = useNutNoiStore((x) => x.ban); const [nut, datNut] = useState<Element | null>(null);
-  const [an, datAn] = useState(false); const [tro, datTro] = useState<Tro | null>(null); const [cu, datCu] = useState<Tro | null>(null); const [i, datI] = useState(0);
-  useEffect(() => { datNut(document.querySelector('.cmr-fab')); }, [duong]);
-  useEffect(() => { const f = () => datAn(document.visibilityState === 'hidden'); f(); document.addEventListener('visibilitychange', f); return () => document.removeEventListener('visibilitychange', f); }, []);
-  const duoc = !!nut && !ban && !an;
+  const ban = useNutNoiStore((x) => x.ban); const choTrang = useNutNoiStore((x) => x.choTrang); const [nut, datNut] = useState<Element | null>(null);
+  const [tro, datTro] = useState<TroNut | null>(null); const [i, datI] = useState(0);
+  useEffect(() => { const h = window.setTimeout(() => datNut(document.querySelector('.cmr-fab')), 60); return () => window.clearTimeout(h); }, [duong, choTrang]);
   useEffect(() => {
-    if (!duoc) { datTro(null); return undefined; } if (tro) return undefined;
-    const [it, them] = cu ? NGHI_NUT.giua : NGHI_NUT.dau;
-    const h = setTimeout(() => { const m = chonTroNut(cu); datCu(m); datI(0); datTro(m); }, it + Math.random() * them); return () => clearTimeout(h);
-  }, [duoc, tro, cu]);
+    if (!nut || ban) { datTro(null); return undefined; }
+    datTroNgoai({ ds: TRO_NUT, choi: (t) => { datI(0); datTro(t as TroNut); return daiTro(t as TroNut); }, thoi: () => datTro(null) });
+    return () => { datTroNgoai(null); datTro(null); };
+  }, [nut, ban]);
   useEffect(() => {
-    if (!tro) return undefined;
-    const h = setTimeout(() => { if (i + 1 < BUOC[tro].length) datI(i + 1); else datTro(null); }, BUOC[tro][i].ms); return () => clearTimeout(h);
-  }, [tro, i]);
-  const dien = !!(duoc && tro);
+    if (!tro || !nut) return undefined; const ds = buocNut(tro); if (ds[i].vat === 'nem') nemCau(nut);
+    const h = window.setTimeout(() => { if (i + 1 < ds.length) datI(i + 1); else datTro(null); }, ds[i].ms); return () => window.clearTimeout(h);
+  }, [tro, i, nut]);
+  const dien = !!(nut && tro);
   useEffect(() => { if (!nut || !dien) return undefined; nut.setAttribute('data-dang-tro', ''); return () => nut.removeAttribute('data-dang-tro'); }, [nut, dien]);
-  if (!nut || !dien || !tro) return null;
-  const b = BUOC[tro][i];
+  if (!nut || !tro) return null;
+  const b = buocNut(tro)[i];
   return createPortal(
     <span className={s.canh} data-tro-nut={tro} aria-hidden="true">
       {tro === 'truot' && <span className={s.bang}><MatBang /></span>}

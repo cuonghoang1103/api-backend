@@ -3994,6 +3994,11 @@ html.light #app-splash { background: #f6f7fb; }
     transform: translateY(120%);
   }
 }
+/* Robot trợ lý trên màn không có lề trống: đang cuộn xuống đọc thì lùi ra ngoài mép, cuộn lên là trở lại (24/12/2026). Trang học có luật riêng. */
+@media (max-width: 1279.98px) {
+  .ai-robot-fab[data-dt] { transition: transform 0.28s ease; }
+  html.chrome-hidden .ai-robot-fab[data-dt] { transform: translateX(140%); }
+}
 /* Reduced motion: keep the show/hide behavior but drop the slide. */
 @media (prefers-reduced-motion: reduce) {
   html.chrome-hidden .app-top-nav,

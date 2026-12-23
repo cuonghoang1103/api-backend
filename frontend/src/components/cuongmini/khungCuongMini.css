@@ -71,3 +71,9 @@ html[data-mua='dong']:not([data-mua-yen]) .cmk-tuyet { display: block; }
 @keyframes cmk-roi { 0% { opacity: 0; transform: translate(0, 0); } 8% { opacity: .75; } 50% { transform: translate(14px, 340px); } 85% { opacity: .5; } 100% { opacity: 0; transform: translate(-6px, 690px); } }
 @media (prefers-reduced-motion: reduce) { html[data-mua='dong'] .cmk-tuyet { display: none; } }
 .cmk-tha { margin-bottom: 8px; padding: 10px; border-radius: 10px; border: 1px dashed var(--gsb-nhan-vien); color: var(--gsb-nhan-chu); font-size: 13px; text-align: center; }
+
+/* Menu "⋯" trên đầu khung */
+.cmk-menu { position: relative; flex-shrink: 0; }
+.cmk-menu-bang { position: absolute; z-index: 140; top: calc(100% + 6px); right: 0; width: max-content; max-width: min(300px, calc(100vw - 40px)); padding: 6px; border-radius: 12px; border: 1px solid var(--gsb-vien); background: var(--gsb-nen); box-shadow: 0 16px 44px rgba(0, 0, 0, .3); }
+.cmk-menu-bang > * { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 8px; background: none; color: var(--gsb-chu); font-size: 13.5px; text-align: left; text-decoration: none; cursor: pointer; }
+.cmk-menu-bang > *:hover, .cmk-menu-bang > *:focus-visible { background: var(--gsb-nhan-nhat); } .cmk-menu-bang svg { flex-shrink: 0; color: var(--gsb-chu-3); }

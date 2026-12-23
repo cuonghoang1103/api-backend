@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { dien, laCamOn } from '@/components/cuongmini/giacQuan';
 import { motion } from 'framer-motion';
 import { X, Loader2, Send, SquarePen, History, GraduationCap, Maximize2, Minimize2, MessageSquare, Paperclip, FileText, MapPin, EyeOff } from 'lucide-react';
 import { useRouter, usePathname } from 'next/navigation';
@@ -22,6 +23,7 @@ import TinNhanCuongMini from '@/components/cuongmini/TinNhanCuongMini';
 import { useCamXucGiaSu } from '@/components/cuongmini/useCamXucGiaSu';
 import { docLoiModel, modelGui, tinhTrang, useKhoLuotModel, type LoiModel } from '@/lib/cuongmini/luotModel';
 import { docHoanMoi, goiYMoMan, hoanMoi, nenMoi } from '@/lib/cuongmini/goiYMoMan';
+import MenuKhung from '@/components/cuongmini/MenuKhung';
 import { giuCho } from '@/lib/cuongmini/giuCho';
 import GiaSuTrongRobot from './GiaSuTrongRobot';
 import { useGiaSuBaiStore } from '@/store/giaSuBaiStore';
@@ -390,6 +392,7 @@ finished: true,
   }, [isStreaming, modalMessages.length]);
 
   const handleSend = useCallback(async (text: string, lai?: { model: string; anh: string[]; taiLieu: Array<{ ten: string; dataUrl: string }> }) => {
+    if (text.length < 120 && laCamOn(text)) dien('ngai');
     // Gửi được khi CHỈ có ảnh: dán ảnh xong bấm gửi là ý định rõ ràng, bắt gõ
     // thêm chữ chỉ để qua cửa này là bắt làm một việc vô nghĩa.
     if ((!text.trim() && !(lai?.anh ?? anh).length && !(lai?.taiLieu ?? taiLieu).length) || isStreaming || dangGoi) return;
@@ -721,6 +724,7 @@ finished: true,
   );
   const nutKhung = (
     <>
+      <MenuKhung onDong={onClose} />
       <button type="button" className="gsb-nut-tron gsb-nut-rong" onClick={() => datRong((v) => !v)} title={rong ? L('Thu nhỏ khung', 'Shrink panel') : L('Phóng to khung', 'Expand panel')} aria-label={rong ? L('Thu nhỏ khung', 'Shrink panel') : L('Phóng to khung', 'Expand panel')}>
         {rong ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
       </button>

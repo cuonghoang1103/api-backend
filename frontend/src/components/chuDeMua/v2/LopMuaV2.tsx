@@ -5,16 +5,19 @@
  * (dây đèn, xe tuần lộc, pháo hoa). CuongMini chơi tuyết ở CuongMiniDong.tsx. Mọi thứ `pointer-events: none`, trừ CuongMini và hai nút nhỏ của nó.
  * Chỉ nạp khi ChuDeMuaHost thấy cần (lib/chuDeMua/logic.ts › lopMuaCanDung). Không hiện ở màn tập trung (MAN_YEN).
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
 import { createPortal } from 'react-dom';
 import { useTranslation } from '@/context/LocaleContext';
 import { useMusicStore } from '@/store/musicStore';
+import { usePreferencesStore } from '@/store/preferencesStore';
 import { useGiaSuBaiStore } from '@/store/giaSuBaiStore';
 import type { Le, Mua } from '@/lib/chuDeMua/logic';
-import { datHieuUngDong, useMucHieuUng } from '@/lib/chuDeMua/useChuDeMua';
+import { useMucHieuUng } from '@/lib/chuDeMua/useChuDeMua';
 import { KHOA_BAC, bacBanDau, type Bac } from '@/lib/chuDeMua/mucHieuUng';
 import { batAmMua, type AmMua } from './amMua';
+import { docMuc, ngheMuc } from '@/components/cuongmini/mucMay';
+import { useNutNoiStore } from '@/components/cuongmini/nutNoiStore';
 import CuongMiniDong from './CuongMiniDong';
 import TroTrenNut from './TroTrenNut';
 import { XeTuanLoc } from './hinhNoel';
@@ -39,10 +42,14 @@ function TuyetRoi({ toi, lop, cham }: { toi: boolean; lop: 1 | 2; cham: number }
   }, [toi, lop, cham]);
   return <div ref={goc} className={s.roi} aria-hidden="true">{Array.from({ length: lop }, (_, i) => <canvas key={i} />)}</div>;
 }
-function DayDen({ toi }: { toi: boolean }) {
+/** Dây đèn nằm TRONG thanh menu (portal), nên thanh trượt lên, hiện lại hay đổi cỡ thì đèn đi cùng, không lệch khung hình nào. Bóng nằm trong 22 px cuối của thanh, sau chữ, không che nội dung trang. */
+function DayDen({ toi, yen }: { toi: boolean; yen: boolean }) {
+  const duong = usePathname(); const [thanh, setThanh] = useState<Element | null>(null);
+  useEffect(() => { const h = window.setTimeout(() => setThanh(document.querySelector('.app-top-nav')), 0); return () => window.clearTimeout(h); }, [duong]);
   const [nho, setNho] = useState(() => window.innerWidth < 700); useEffect(() => { const m = window.matchMedia('(max-width: 699px)'), f = () => setNho(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, []);
   const a = useMemo(() => veDayDen(toi, nho), [toi, nho]);
-  return <>{[a.nen, ...a.sang].map((u, k) => <div key={k} className={s.den} data-sang={k || undefined} style={{ height: a.cao, backgroundImage: `url(${u})`, backgroundSize: `${a.rong}px ${a.cao}px` }} aria-hidden="true" />)}</>;
+  if (!thanh?.isConnected) return null;
+  return createPortal(<span className={s.dayDen} data-yen={yen || undefined} aria-hidden="true">{[a.nen, ...a.sang].map((u, k) => <i key={k} className={s.den} data-sang={k || undefined} style={{ height: a.cao, backgroundImage: `url(${u})`, backgroundSize: `${a.rong}px ${a.cao}px` }} />)}</span>, thanh);
 }
 function CanvasMua(o: { mua: Mua; toi: boolean; phaoHoa: boolean; it: boolean }) {
   const cv = useRef<HTMLCanvasElement>(null), { mua, toi, phaoHoa, it } = o;
@@ -70,6 +77,8 @@ export default function LopMuaV2({ mua, le, toi, giam, dungYen }: { mua: Mua; le
   const [cho, setCho] = useState<ChoDung | null>(null); // chỗ CuongMini đứng
   /** Trang đang có nút trợ lý nổi: con trên nút tự diễn trò, không thêm một CuongMini thứ hai. */
   const coNut = useGiaSuBaiStore((x) => x.robotSan);
+  /** Người dùng đã ẩn CuongMini thì cũng không cho con chơi tuyết hiện ở chỗ khác. */
+  const anRobot = usePreferencesStore((x) => x.hienTroLy) === false;
   const muaVe: Mua = le === 'namMoi' ? 'dong' : mua;
 
   const duong = usePathname() || '/', duongRef = useRef(duong), may = useRef<AmMua | null>(null);
@@ -79,7 +88,7 @@ export default function LopMuaV2({ mua, le, toi, giam, dungYen }: { mua: Mua; le
   const dong = muaVe === 'dong', tinh = giam || dungYen || bac >= 3;
   useEffect(() => {
     if (!dong) return;
-    return chayTuyetDong({ le, toi, tinh, duongDan: () => duongRef.current, coNut: () => useGiaSuBaiStore.getState().robotSan, nhacPhat: () => useMusicStore.getState().isPlaying, am: () => may.current, baoBien: setThanh, baoCho: setCho, baoBac: haThem });
+    return chayTuyetDong({ le, toi, tinh, duongDan: () => duongRef.current, coNut: () => useGiaSuBaiStore.getState().robotSan || usePreferencesStore.getState().hienTroLy === false, nhacPhat: () => useMusicStore.getState().isPlaying, am: () => may.current, baoBien: setThanh, baoCho: setCho, baoBac: haThem });
   }, [dong, le, toi, tinh, haThem]);
 
   // Xe tuần lộc: lần đầu sau 6 giây, rồi mỗi 50–80 giây.
@@ -104,14 +113,17 @@ export default function LopMuaV2({ mua, le, toi, giam, dungYen }: { mua: Mua; le
     return () => { window.removeEventListener('pointerdown', f); window.removeEventListener('keydown', f); };
   }, [am, im, mo, muaVe]);
   useEffect(() => () => { may.current?.dung(); may.current = null; }, []);
+  const mucMay = useSyncExternalStore(ngheMuc, docMuc, () => 'du' as const);
   const doiAm = () => { const v = !am; try { localStorage.setItem(KHOA_AM, v ? '1' : '0'); } catch { /* chế độ riêng tư */ } if (v && !im) mo(); setAm(v); };
 
+  const datTieng = useNutNoiStore((x) => x.datTieng), doiAmRef = useRef(doiAm); doiAmRef.current = doiAm;
+  useEffect(() => { if (!dong) return undefined; datTieng({ bat: am, doi: () => doiAmRef.current() }); return () => datTieng(null); }, [dong, am, datTieng]);
+
   const cheDo = dungYen ? 'yen' : giam || bac >= 2 ? 'cham' : 'chay', roi = !dungYen && bac < 2;
-  return <>{dong && coNut && !tinh && bac < 2 && <TroTrenNut duong={duong} />}{dong && !coNut && <CuongMiniDong cho={cho} en={en} yen={tinh || bac >= 2} am={am} doiAm={doiAm} onAn={() => datHieuUngDong(false)} />}{createPortal(
+  return <>{dong && coNut && !tinh && bac < 2 && mucMay === 'du' && <TroTrenNut duong={duong} />}{le === 'noel' && <DayDen toi={toi} yen={cheDo !== 'chay'} />}{dong && !coNut && !anRobot && <CuongMiniDong cho={cho} en={en} yen={tinh || bac >= 2} />}{createPortal(
     <div className={s.goc} data-lop-mua={muaVe} data-le={le ?? ''} data-che-do={cheDo} style={{ '--thanh': `${thanh}px` } as React.CSSProperties}>
       {dong && roi && <TuyetRoi toi={toi} lop={bac >= 1 || giam ? 1 : 2} cham={giam ? 2 : 1} />}
       {roi && (!dong || (le === 'namMoi' && !giam)) && <CanvasMua mua={muaVe} toi={toi} phaoHoa={le === 'namMoi'} it={giam || bac >= 1} />}
-      {le === 'noel' && <DayDen toi={toi} />}
-      {xe > 0 && <div key={xe} className={s.xe} aria-hidden="true" onAnimationEnd={(e) => { if (e.target === e.currentTarget) setXe(0); }}><div className={s.xeHinh}><XeTuanLoc /></div></div>}
+            {xe > 0 && <div key={xe} className={s.xe} aria-hidden="true" onAnimationEnd={(e) => { if (e.target === e.currentTarget) setXe(0); }}><div className={s.xeHinh}><XeTuanLoc /></div></div>}
     </div>, document.body)}</>;
 }

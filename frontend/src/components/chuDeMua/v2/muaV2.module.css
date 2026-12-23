@@ -5,10 +5,11 @@
 .roi canvas { position: absolute; top: 0; will-change: transform; }
 
 /* Dây đèn dưới thanh trên: một dải nền đứng yên và ba dải sáng nháy lệch pha, đều là ảnh vẽ sẵn (dayDen.ts) */
-.den { position: absolute; top: calc(var(--thanh) - 1px); left: 0; right: 0; background-repeat: repeat-x; }
-.den[data-sang] { animation: nhay 2.4s steps(1) infinite; will-change: opacity; } .den[data-sang='1'] { animation-delay: -0.8s; } .den[data-sang='2'] { animation-delay: -1.6s; }
-/* nhảy bậc: mỗi vòng chỉ đổi bốn lần, không giữ trình duyệt dựng khung liên tục */
-@keyframes nhay { 0% { opacity: 1; } 44% { opacity: 0.5; } 52% { opacity: 0; } 80% { opacity: 0.5; } 88%, 100% { opacity: 1; } }
+.dayDen { position: absolute; left: 0; right: 0; bottom: -7px; height: 28px; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
+.den { position: absolute; left: 0; right: 0; top: 0; display: block; background-repeat: repeat-x; background-position: 50% 0; }
+.den[data-sang] { animation: nhay 3.6s steps(1) infinite; will-change: opacity; } .den[data-sang='1'] { animation-delay: -1.2s; } .den[data-sang='2'] { animation-delay: -2.4s; }
+/* Ba dải đổi độ sáng CÙNG lúc, cứ 1,2 giây một lần: thanh menu có nền mờ nên mỗi lần đổi là một lần dựng lại, càng ít càng nhẹ */
+@keyframes nhay { 0% { opacity: 1; } 33.334% { opacity: 0.25; } 66.667% { opacity: 0.65; } 100% { opacity: 1; } }
 
 /* Hoạt ảnh đặt trên khối HTML bọc ngoài, KHÔNG đặt trên <svg>: Chrome không đưa hoạt ảnh của <svg> lên luồng hợp thành, và chỉ một
    hoạt ảnh như vậy là cả trang phải dựng khung liên tục, kéo mọi hoạt ảnh khác theo (đo 24/12/2026: 1,5% → 15,6% luồng chính). */
@@ -23,7 +24,7 @@
   .xeHinh { width: 118px; } .xe { top: calc(var(--thanh) + 12px); } .xe { animation-duration: 10s; }
 }
 .goc[data-che-do='yen'] * { animation: none !important; }
-.goc[data-che-do='cham'] .den { animation: none; }
+.dayDen[data-yen] .den { animation: none; }
 /* Trang chọn môn: màn rộng thì gấu đứng ở lề phải, ngay trên robot; hẹp hơn thì ở hàng tiêu đề, chỉ khi trang còn ở đầu. */
 @media (max-width: 1399px) {
 }

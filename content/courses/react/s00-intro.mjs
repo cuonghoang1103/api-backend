@@ -1002,13 +1002,13 @@ export interface LichHen { id: string; bacSiId: string; khungGioId: string; benh
 <p>Slide 3–7 thuộc Bắt đầu tại đây (1/2) — React là gì, lịch sử với mốc đã kiểm, so sánh với Vue, Angular, Svelte, và bản đồ FER202 sang công ty. Slide 8–11 thuộc Bắt đầu tại đây (2/2): thí nghiệm jQuery làm trang lệch dữ liệu, cùng luồng đó bằng React, lộ trình học và dự án. Slide 12–17 là Bài 0.1 (cài đặt với Vite và TypeScript, đo so với Create React App trên cùng máy), 18–22 là Bài 0.2 (JSX), 23–27 là Bài 0.3 (JavaScript bạn cần). Ba slide cuối là sai lầm hay gặp, bảng tra nhanh và bước dự án đầu tiên. Mọi output terminal và ảnh chụp đều THẬT: ghi ngày 25/09/2026 với create-vite 9.2.1, React 19.3.0, Vite 8.3.1, TypeScript 6.0.3 và Vitest 5.0.1 trên Node 22.22.2.</p>
 </div>
 ${gallery('rx-00', [
-  [1, 'Bìa'], [2, 'Bản đồ Mục 0'],
-  [3, 'UI là hàm của state'], [4, 'Mười hai mốc lịch sử có nguồn'], [5, 'React, Vue, Angular, Svelte'], [6, 'FER202 → công ty'], [7, 'Khoá đưa bạn tới đâu'],
-  [8, 'jQuery: màn hình lệch dữ liệu'], [9, 'React: một nguồn sự thật'], [10, 'Học không kiệt sức'], [11, 'Dự án xuyên suốt'],
-  [12, 'npm create vite'], [13, 'CRA so với Vite, đo thật'], [14, 'Cấu trúc dự án'], [15, 'index.html → main.tsx → App.tsx'], [16, 'Trang mặc định và HMR'], [17, 'vite build không kiểm kiểu'],
-  [18, 'JSX thành lời gọi hàm'], [19, 'Phần tử JSX là object'], [20, 'Bốn luật JSX'], [21, 'Cái gì hiện ra trong { }'], [22, 'Lớp phủ lỗi của Vite'],
-  [23, 'Destructuring và spread'], [24, 'map, filter, find, reduce'], [25, '?. và ??'], [26, 'import và export'], [27, 'async/await'],
-  [28, 'Sai lầm hay gặp'], [29, 'Bảng tra nhanh'], [30, 'Tự gõ tiếp dự án'],
+  [1, ['Cover', 'Bìa']], [2, ['Section 0 map', 'Bản đồ Mục 0']],
+  [3, ['UI = f(state): change the data, React redraws', 'UI là hàm của state']], [4, ['React timeline 2012–2026, every date with a source', 'Mười hai mốc lịch sử có nguồn']], [5, ['React, Vue, Angular, Svelte: four philosophies', 'React, Vue, Angular, Svelte']], [6, ['The map from FER202 to a company', 'FER202 → công ty']], [7, ['Course road map: Section 0 → Chapter 14', 'Khoá đưa bạn tới đâu']],
+  [8, ['jQuery: the screen disagrees with the data after one Cancel (real log)', 'jQuery: màn hình lệch dữ liệu']], [9, ['React: every number comes from one array, tests green', 'React: một nguồn sự thật']], [10, ['The minimum and the full road map, 60–90 minutes per session', 'Học không kiệt sức']], [11, ['The course project: a real screenshot after Section 0', 'Dự án xuyên suốt']],
+  [12, ['npm create vite: two questions, under one second', 'npm create vite']], [13, ['CRA against Vite: same machine, same day', 'CRA so với Vite, đo thật']], [14, ['The project structure: you live only in src/', 'Cấu trúc dự án']], [15, ['index.html → main.tsx → App.tsx', 'index.html → main.tsx → App.tsx']], [16, ['Vite\'s default page: a real screenshot', 'Trang mặc định và HMR']], [17, ['vite build does NOT check types; tsc -b does', 'vite build không kiểm kiểu']],
+  [18, ['JSX becomes function calls before it reaches the browser', 'JSX thành lời gọi hàm']], [19, ['A JSX element is only an object that describes', 'Phần tử JSX là object']], [20, ['Four JSX rules, with real tsc errors', 'Bốn luật JSX']], [21, ['Inside { }: the number 0 shows, true/false/null disappear', 'Cái gì hiện ra trong { }']], [22, ['Vite\'s error overlay: a real screenshot', 'Lớp phủ lỗi của Vite']],
+  [23, ['Destructuring and spread, really run', 'Destructuring và spread']], [24, ['map, filter, find, reduce on danhSachBacSi', 'map, filter, find, reduce']], [25, ['?. and ??, with a truthy/falsy table', '?. và ??']], [26, ['import/export: the right name, the right kind', 'import và export']], [27, ['async/await: the real printing order', 'async/await']],
+  [28, ['Common mistakes', 'Sai lầm hay gặp']], [29, ['Quick reference', 'Bảng tra nhanh']], [30, ['Type the project further', 'Tự gõ tiếp dự án']],
 ])}
 `,
     },

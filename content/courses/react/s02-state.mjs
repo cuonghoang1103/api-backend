@@ -428,16 +428,16 @@ export default {
 <p>Slide 3–8 thuộc Bài 2.1 (useState, ảnh chụp state, batching, luật hook), 9–13 thuộc 2.2 (sự kiện), 14–19 thuộc 2.3 (object và mảng không đột biến), 20–24 thuộc 2.4 (state nên ở đâu). Slide 25, 26 và 28 thuộc Bài 2.5, nơi bạn tự dựng màn hình bác sĩ: màn hình hoàn chỉnh, những sai lầm hay gặp của chương, và danh sách "tự gõ tiếp dự án"; slide 27 là bảng tra nhanh dùng cho bài kiểm tra. Mọi con số trên slide là THẬT: đo ngày 25/09/2026 bằng React 19.3.0, Vitest 5.0.1 và chính <code>&lt;Profiler&gt;</code> của React, cộng một Chromium thật do Playwright điều khiển cho phần form tải lại trang. Có hai kết quả tinh tế hơn câu một dòng trong các bài hướng dẫn — đặt lại cùng một giá trị, và StrictMode gọi hai lần — slide ghi đúng điều đã xảy ra.</p>
 </div>
 ${gallery('rx-02', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Biến thường vs state — ảnh chụp thật'], [4, 'useState trả về một cặp'], [5, 'Trigger → Render → Commit → Paint'],
-  [6, 'State là ảnh chụp'], [7, 'Batching đo bằng Profiler'], [8, 'Luật hook'],
-  [9, 'onClick nhận một hàm'], [10, 'Truyền tham số cho handler'], [11, 'Sự kiện nổi bọt'],
-  [12, 'Form tải lại trang'], [13, 'Kiểu sự kiện trong TypeScript'],
-  [14, 'Sửa thẳng object — ảnh chụp thật'], [15, 'Bug ma'], [16, 'Spread từng tầng'],
-  [17, 'Mảng: trả mảng mới'], [18, 'StrictMode gọi updater hai lần'], [19, 'Immer'],
-  [20, 'Nâng state lên cha chung'], [21, 'Cây component của KhuBacSi'], [22, 'Đừng cất thứ tính được'],
-  [23, 'State đặt càng thấp càng ít render'], [24, 'Nguyên tắc cấu trúc state'], [25, 'Kết quả chương'],
-  [26, 'Sai lầm hay gặp'], [27, 'Bảng tra nhanh'], [28, 'Tự gõ tiếp dự án'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['A normal variable does not change the screen — state does (real screenshot)', 'Biến thường vs state — ảnh chụp thật']], [4, ['useState returns one pair: the current value and a function to set a new one', 'useState trả về một cặp']], [5, ['Each set… starts one cycle: Trigger → Render → Commit → Paint', 'Trigger → Render → Commit → Paint']],
+  [6, ['State is a snapshot: inside one render, soLuot is a constant', 'State là ảnh chụp']], [7, ['Batching: several sets in one event = ONE render (measured with Profiler)', 'Batching đo bằng Profiler']], [8, ['Rules of hooks: call them at the top, in the same order every render', 'Luật hook']],
+  [9, ['onClick takes ONE FUNCTION — not the result of calling a function', 'onClick nhận một hàm']], [10, ['Passing arguments to a handler: wrap it in an arrow function', 'Truyền tham số cho handler']], [11, ['Events bubble from the button up to the parent card — stopPropagation stops them', 'Sự kiện nổi bọt']],
+  [12, ['Submit reloads the page by default — preventDefault stops it', 'Form tải lại trang']], [13, ['Event types in TypeScript: get them right and e.target is typed', 'Kiểu sự kiện trong TypeScript']],
+  [14, ['Mutating an object: Object.is sees "no change" (real screenshot)', 'Sửa thẳng object — ảnh chụp thật']], [15, ['The ghost bug: mutate now, and a DIFFERENT state change reveals it', 'Bug ma']], [16, ['Nested objects: spread EVERY LEVEL down to what changes', 'Spread từng tầng']],
+  [17, ['Arrays: use methods that return a NEW array, avoid the ones that change it', 'Mảng: trả mảng mới']], [18, ['StrictMode calls updaters twice in development — to expose mutation', 'StrictMode gọi updater hai lần']], [19, ['Immer: write it as if you were mutating, receive a new copy', 'Immer']],
+  [20, ['Siblings that need the same data ⇒ lift the state to their parent', 'Nâng state lên cha chung']], [21, ['KhuBacSi owns four pieces of state; every child only receives props', 'Cây component của KhuBacSi']], [22, ['Don’t store what you can compute — storing it makes the list lag by one keystroke', 'Đừng cất thứ tính được']],
+  [23, ['The lower state lives, the fewer components re-render', 'State đặt càng thấp càng ít render']], [24, ['Five principles for structuring state + one source of truth', 'Nguyên tắc cấu trúc state']], [25, ['The result of the chapter', 'Kết quả chương']],
+  [26, ['Common mistakes', 'Sai lầm hay gặp']], [27, ['Quick reference', 'Bảng tra nhanh']], [28, ['Type the project further', 'Tự gõ tiếp dự án']],
 ])}
 `,
     },

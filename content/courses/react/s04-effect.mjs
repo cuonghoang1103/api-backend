@@ -290,16 +290,16 @@ export default {
 <p>Slide 3–8 thuộc Bài 4.1 (useEffect, dependency và cleanup), 9–14 thuộc 4.2 (có thể bạn không cần effect), 15–20 thuộc 4.3 (vòng lặp vô hạn và closure cũ), 21–26 thuộc 4.4 (hook tự viết). Ba slide cuối là những sai lầm hay gặp, bảng tra nhanh và đề "tự gõ tiếp dự án". Mọi terminal trên slide là output THẬT ghi ngày 25/09/2026 (React 19.3.0, Vite 8.3.1, TypeScript 6.0.3, Vitest 5.0.1, oxlint 1.85.0). Bốn phép đo lấy từ trình duyệt Chromium thật: Strict Mode chạy thêm setup và cleanup trên console, một vòng lặp vô hạn đếm theo từng giây (46.167 lượt render trong ba giây), một object làm dependency khiến effect chạy mãi trong khi màn hình trông vẫn đúng, và bản nháp form vẫn còn sau khi tải lại trang.</p>
 </div>
 ${gallery('rx-04', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Effect đồng bộ component với thứ nằm ngoài React'], [4, 'Effect chạy sau khi React sửa DOM và trình duyệt vẽ'], [5, 'Mảng dependency quyết định khi nào chạy lại'],
-  [6, 'Cleanup chạy trước lần setup kế tiếp và khi gỡ'], [7, 'Strict Mode chạy thử setup → cleanup → setup'], [8, 'Thiếu cleanup: đồng hồ chạy gấp đôi'],
-  [9, 'Tính được thì tính ngay khi render'], [10, 'Nhật ký thật: effect vẽ gấp đôi'], [11, 'Reset state bằng key, không bằng effect'],
-  [12, 'Việc do người dùng bấm thì làm trong handler'], [13, 'Tải dữ liệu trong effect: cuộc đua'], [14, 'Có cần effect không? Ba câu hỏi'],
-  [15, 'Vòng lặp vô hạn trong Chromium thật'], [16, 'Object làm dependency: effect luôn chạy'], [17, 'Hàm làm dependency'],
-  [18, 'Closure cũ trong setInterval'], [19, 'useEffectEvent'], [20, 'Linter đếm dependency hộ bạn'],
-  [21, 'Hook tự viết: chia sẻ logic, không chia sẻ state'], [22, 'useDebounce cho ô tìm'], [23, 'useLocalStorage: bản nháp sống qua tải lại'],
-  [24, 'Đồng hồ đang mở cửa'], [25, 'Quy tắc hook'], [26, 'Hai test cũ đỏ vì hook mới'],
-  [27, 'Sai lầm hay gặp'], [28, 'Bảng tra nhanh'], [29, 'Tự gõ tiếp dự án'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['An effect synchronises a component with something outside React', 'Effect đồng bộ component với thứ nằm ngoài React']], [4, ['An effect runs after React has updated the DOM and the browser has painted', 'Effect chạy sau khi React sửa DOM và trình duyệt vẽ']], [5, ['The dependency array decides when the effect runs again', 'Mảng dependency quyết định khi nào chạy lại']],
+  [6, ['Cleanup runs before the next setup, and when the component is removed', 'Cleanup chạy trước lần setup kế tiếp và khi gỡ']], [7, ['Strict Mode runs setup → cleanup → setup once, in development', 'Strict Mode chạy thử setup → cleanup → setup']], [8, ['Missing cleanup: a clock that ticks twice and outlives its component', 'Thiếu cleanup: đồng hồ chạy gấp đôi']],
+  [9, ['If you can calculate it from props or state, calculate it while rendering', 'Tính được thì tính ngay khi render']], [10, ['A real render log: the effect version renders twice as often, and once shows the wrong count', 'Nhật ký thật: effect vẽ gấp đôi']], [11, ['To reset state when the doctor changes, use a key, not an effect', 'Reset state bằng key, không bằng effect']],
+  [12, ['Work caused by a user action belongs in the event handler', 'Việc do người dùng bấm thì làm trong handler']], [13, ['Fetching in an effect yourself: an old answer can overwrite a newer one', 'Tải dữ liệu trong effect: cuộc đua']], [14, ['Do you need an effect? Ask three questions before writing one', 'Có cần effect không? Ba câu hỏi']],
+  [15, ['setState in an effect with no dependency array: a loop that never stops', 'Vòng lặp vô hạn trong Chromium thật']], [16, ['An object or array created during render is new every time, so the effect always runs', 'Object làm dependency: effect luôn chạy']], [17, ['A function declared in the component is also new on every render', 'Hàm làm dependency']],
+  [18, ['Stale closure: the interval reads the value from the first render', 'Closure cũ trong setInterval']], [19, ['useEffectEvent: read the latest value without re-running the effect', 'useEffectEvent']], [20, ['Let the linter count the dependencies', 'Linter đếm dependency hộ bạn']],
+  [21, ['A custom hook is a function named use… that calls other hooks', 'Hook tự viết: chia sẻ logic, không chia sẻ state']], [22, ['useDebounce: the input updates at once, the list waits until typing stops', 'useDebounce cho ô tìm']], [23, ['useLocalStorage: a form draft that survives a page reload', 'useLocalStorage: bản nháp sống qua tải lại']],
+  [24, ['A live "open now?" badge: pure logic plus a timer hook', 'Đồng hồ đang mở cửa']], [25, ['The rules of hooks: top level, inside components or other hooks', 'Quy tắc hook']], [26, ['New hooks turned two old tests red — and that was good news', 'Hai test cũ đỏ vì hook mới']],
+  [27, ['Common mistakes', 'Sai lầm hay gặp']], [28, ['Quick reference', 'Bảng tra nhanh']], [29, ['Type the project further', 'Tự gõ tiếp dự án']],
 ])}
 `,
     },

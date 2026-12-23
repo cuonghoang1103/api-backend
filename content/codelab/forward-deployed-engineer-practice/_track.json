@@ -21,6 +21,26 @@
     { "slug": "fde-5-6-doi-nha-cung-cap", "name": "5.6 A switch that looks after itself", "level": "INTERMEDIATE", "description": "Luyện: cầu dao mở sau vài lần hỏng liền nhau" },
     { "slug": "fde-6-1-muc-tu-chu", "name": "6.1 How much may it do alone?", "level": "INTERMEDIATE", "description": "Luyện: bao nhiêu câu không sai thì đủ bằng chứng để lên một mức tự chủ" },
     { "slug": "fde-6-3-dung-trang-duyet", "name": "6.3 Two people, one ticket", "level": "INTERMEDIATE", "description": "Luyện: giữ phiếu có hạn bằng một câu lệnh · tìm câu nháp đã cũ" },
-    { "slug": "fde-6-5-dung-khan", "name": "6.5 Stopping by itself", "level": "INTERMEDIATE", "description": "Luyện: tự dừng khi trong cửa sổ gần nhất có quá nhiều câu sai sự thật" }
+    { "slug": "fde-6-5-dung-khan", "name": "6.5 Stopping by itself", "level": "INTERMEDIATE", "description": "Luyện: tự dừng khi trong cửa sổ gần nhất có quá nhiều câu sai sự thật" },
+    { "slug": "fde-7-1-bo-mau", "name": "7.1 Two people, the same tickets", "level": "INTERMEDIATE", "description": "Luyện: tìm chỗ hai người gán nhãn lệch nhau nhiều nhất để bàn trước" },
+    { "slug": "fde-7-2-do-dung", "name": "7.2 Two kinds of mistakes", "level": "INTERMEDIATE", "description": "Luyện: tính precision và recall cho một nhãn, không chia cho 0" },
+    { "slug": "fde-7-4-chong-tut", "name": "7.4 The gate", "level": "INTERMEDIATE", "description": "Luyện: cho lên hay chặn lại, dựa trên ca từng sai, so ghép cặp và mức trần" },
+    { "slug": "fde-7-6-bao-cao-tuan", "name": "7.6 The Friday report", "level": "INTERMEDIATE", "description": "Luyện: chia tỷ lệ sai theo kho và theo tuần để thấy chỗ đang hỏng" },
+    { "slug": "fde-8-2-cai-khong-mang", "name": "8.2 Pack only what is needed", "level": "INTERMEDIATE", "description": "Luyện: đi theo import để biết gói phải có tệp nào" },
+    { "slug": "fde-8-3-bi-mat", "name": "8.3 Changing a key", "level": "INTERMEDIATE", "description": "Luyện: tính số lần hỏi hỏng khi đổi khoá sai thứ tự" },
+    { "slug": "fde-8-6-giam-sat", "name": "8.6 A signal that must see something", "level": "INTERMEDIATE", "description": "Luyện: tìm kho im lặng, kể cả kho chưa từng có lượt quét" },
+    { "slug": "fde-8-7-runbook", "name": "8.7 Back from a backup", "level": "INTERMEDIATE", "description": "Luyện: chọn bản sao còn dùng được và đếm việc bị mất" },
+    { "slug": "fde-9-1-demo", "name": "9.1 Three minutes are three minutes", "level": "INTERMEDIATE", "description": "Luyện: tìm cảnh quá giờ từ số chữ, tốc độ nói và việc tay làm" },
+    { "slug": "fde-9-2-cap-nhat-tuan", "name": "9.2 One set of numbers", "level": "INTERMEDIATE", "description": "Luyện: soát ba tin nhắn, tìm con số không có trong bảng" },
+    { "slug": "fde-9-3-hop", "name": "9.3 Both sides on one table", "level": "INTERMEDIATE", "description": "Luyện: đếm có điều kiện cho hai phòng, không bỏ sót đơn chưa có lượt quét" },
+    { "slug": "fde-9-5-o-cho-khach", "name": "9.5 Ten small promises", "level": "INTERMEDIATE", "description": "Luyện: lọc và sắp những lời đã hứa sắp tới hạn" },
+    { "slug": "fde-10-2-co-dung-that-khong", "name": "10.2 Sent without reading", "level": "INTERMEDIATE", "description": "Luyện: đếm câu nháp gửi đi quá nhanh để kịp đọc, theo tuần, không nêu tên" },
+    { "slug": "fde-10-3-ban-giao", "name": "10.3 Nobody has it", "level": "INTERMEDIATE", "description": "Luyện: tìm việc chưa có người giữ thật và người thay thật" },
+    { "slug": "fde-10-4-playbook", "name": "10.4 The third time", "level": "INTERMEDIATE", "description": "Luyện: đếm khách khác nhau để biết phần nào đáng làm bản chung" },
+    { "slug": "fde-10-5-phan-hoi-san-pham", "name": "10.5 Evidence, not wishes", "level": "INTERMEDIATE", "description": "Luyện: xếp yêu cầu theo bằng chứng, bỏ mong muốn không có số" },
+    { "slug": "fde-11-1-tan-cong-qua-phieu", "name": "11.1 Words we have never seen", "level": "INTERMEDIATE", "description": "Luyện: tìm từ lạ trong câu nháp theo danh sách cho phép" },
+    { "slug": "fde-11-2-ro-ri", "name": "11.2 Who deletes this?", "level": "INTERMEDIATE", "description": "Luyện: tìm chỗ có dữ liệu cá nhân mà không ai xoá, hoặc đã quá hạn" },
+    { "slug": "fde-11-3-luat-du-lieu", "name": "11.3 Two kinds of days", "level": "INTERMEDIATE", "description": "Luyện: tính hạn trả lời theo ngày làm việc, bỏ cuối tuần và ngày nghỉ" },
+    { "slug": "fde-11-4-bao-gia-chay-thu", "name": "11.4 The endings that hurt", "level": "INTERMEDIATE", "description": "Luyện: tìm kết cục mà tiền mỗi ngày chưa tới nửa giá ngày công" }
   ]
 }

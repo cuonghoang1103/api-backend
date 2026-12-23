@@ -1,0 +1,189 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-9-3-hop",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-9-3-hop"
+  },
+  "exercises": [
+    {
+      "title": "A number for each side",
+      "language": "sql",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [
+        "FILTER",
+        "NULL"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "postgresql",
+        "report",
+        "aggregate"
+      ],
+      "problemHtml": "<p>For every <code>depot</code> return <code>depot, questions, no_fresh_scan, not_late_yet</code>, all counts. <code>no_fresh_scan</code>: the last scan was <strong>more than 24 hours</strong> old when the shop asked, or there was none. <code>not_late_yet</code>: the promised day had not passed (asking on the promised day itself is not late). Order by <code>depot</code>.</p>\n<p><b>Table</b> <code>questions(id, depot, asked_at, last_scan, promised_day)</code>: every ticket that asks about a parcel. <code>last_scan</code> is the last scan known at that moment, NULL if there was none.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>One question may count in both columns.</li>\n  <li>Exactly 24 hours is still fresh.</li>\n</ul>",
+      "problemHtmlVi": "<p>Với mỗi <code>depot</code>, trả về <code>depot, questions, no_fresh_scan, not_late_yet</code>, đều là số đếm. <code>no_fresh_scan</code>: lúc shop hỏi, lượt quét cuối đã cũ <strong>hơn 24 giờ</strong>, hoặc chưa có lượt nào. <code>not_late_yet</code>: chưa qua ngày hẹn (hỏi đúng ngày hẹn thì chưa phải là trễ). Sắp theo <code>depot</code>.</p>\n<p><b>Bảng</b> <code>questions(id, depot, asked_at, last_scan, promised_day)</code>: mọi phiếu hỏi về một đơn. <code>last_scan</code> là lượt quét cuối biết được lúc đó, NULL nếu chưa có.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Một câu hỏi có thể được đếm ở cả hai cột.</li>\n  <li>Đúng 24 giờ thì vẫn còn mới.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "The sample database of this task (schema above).|||CSDL mẫu của bài (lược đồ ở trên).",
+          "output": "depot | questions | no_fresh_scan | not_late_yet\n------+-----------+---------------+-------------\nEast  | 4         | 3             | 2           \nNorth | 3         | 1             | 2           ",
+          "explanation": "Expected result of check \"Two depots\" (row order does not matter).|||Kết quả mong đợi của kiểm \"Hai kho\" (thứ tự dòng không quan trọng)."
+        }
+      ],
+      "hintsJson": [
+        "Two conditions, one pass over the table: <code>COUNT(*) FILTER (WHERE …)</code>.|||Hai điều kiện, đi qua bảng một lần: <code>COUNT(*) FILTER (WHERE …)</code>.",
+        "A missing scan makes the subtraction NULL, and NULL is not \"more than 24 hours\".|||Chưa có lượt quét thì phép trừ ra NULL, mà NULL thì không \"hơn 24 giờ\".",
+        "A date compared with a timestamp means midnight at its beginning.|||Đem ngày so với giờ thì ngày đó được hiểu là 0 giờ, lúc vừa bắt đầu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "-- Write your PostgreSQL statement(s) below. Each check runs on a fresh copy of the sample database, then rolls back.\n-- Viết (các) câu PostgreSQL bên dưới. Mỗi kiểm chạy trên một bản CSDL mẫu sạch rồi huỷ.\n-- Ctrl/⌘ + Enter: run sample checks · + Shift: submit.\n"
+        },
+        {
+          "name": "hai-phong-mini.sql",
+          "language": "sql",
+          "code": "-- hai-phong-mini.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- hai-phong-mini.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE questions (id int PRIMARY KEY, depot text, asked_at timestamp, last_scan timestamp, promised_day date);\nINSERT INTO questions VALUES\n (1, 'East', '2026-11-24 10:00', '2026-11-22 18:00', '2026-11-23'), (2, 'East', '2026-11-24 11:00', NULL, '2026-11-26'), (3, 'East', '2026-11-24 12:00', '2026-11-24 08:00', '2026-11-24'), (4, 'East', '2026-11-25 09:00', '2026-11-23 20:00', '2026-11-24'),\n (5, 'North', '2026-11-24 09:30', '2026-11-24 07:10', '2026-11-25'), (6, 'North', '2026-11-24 15:00', '2026-11-22 09:00', '2026-11-23'), (7, 'North', '2026-11-25 10:15', '2026-11-25 08:00', '2026-11-25');\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "SELECT depot,\n       COUNT(*)::int AS questions,\n       (COUNT(*) FILTER (WHERE last_scan IS NULL OR asked_at - last_scan > INTERVAL '24 hours'))::int AS no_fresh_scan,\n       (COUNT(*) FILTER (WHERE asked_at::date <= promised_day))::int AS not_late_yet\nFROM questions\nGROUP BY depot\nORDER BY depot;\n"
+        },
+        {
+          "name": "hai-phong-mini.sql",
+          "language": "sql",
+          "code": "-- hai-phong-mini.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- hai-phong-mini.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE questions (id int PRIMARY KEY, depot text, asked_at timestamp, last_scan timestamp, promised_day date);\nINSERT INTO questions VALUES\n (1, 'East', '2026-11-24 10:00', '2026-11-22 18:00', '2026-11-23'), (2, 'East', '2026-11-24 11:00', NULL, '2026-11-26'), (3, 'East', '2026-11-24 12:00', '2026-11-24 08:00', '2026-11-24'), (4, 'East', '2026-11-25 09:00', '2026-11-23 20:00', '2026-11-24'),\n (5, 'North', '2026-11-24 09:30', '2026-11-24 07:10', '2026-11-25'), (6, 'North', '2026-11-24 15:00', '2026-11-22 09:00', '2026-11-23'), (7, 'North', '2026-11-25 10:15', '2026-11-25 08:00', '2026-11-25');\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Each side finds its own number, and it is true. The meeting begins with \"you are both right\", and that is a good beginning.</p>",
+      "solutionExplanationHtmlVi": "<p>Bên nào cũng thấy con số của mình, và nó đúng. Buổi họp mở đầu bằng \"hai bên đều đúng\", mà đó là một mở đầu tốt.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "sql-pg",
+        "csdl": "CREATE TABLE questions (id int PRIMARY KEY, depot text, asked_at timestamp, last_scan timestamp, promised_day date);\nINSERT INTO questions VALUES\n (1, 'East', '2026-11-24 10:00', '2026-11-22 18:00', '2026-11-23'), (2, 'East', '2026-11-24 11:00', NULL, '2026-11-26'), (3, 'East', '2026-11-24 12:00', '2026-11-24 08:00', '2026-11-24'), (4, 'East', '2026-11-25 09:00', '2026-11-23 20:00', '2026-11-24'),\n (5, 'North', '2026-11-24 09:30', '2026-11-24 07:10', '2026-11-25'), (6, 'North', '2026-11-24 15:00', '2026-11-22 09:00', '2026-11-23'), (7, 'North', '2026-11-25 10:15', '2026-11-25 08:00', '2026-11-25');",
+        "tepChinh": "query.sql",
+        "kiem": [
+          {
+            "kiem": "ket-qua",
+            "moTa": "Two depots|||Hai kho",
+            "mongDoi": {
+              "cot": [
+                "depot",
+                "questions",
+                "no_fresh_scan",
+                "not_late_yet"
+              ],
+              "hang": [
+                [
+                  "East",
+                  4,
+                  3,
+                  2
+                ],
+                [
+                  "North",
+                  3,
+                  1,
+                  2
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "Exactly 24 hours|||Đúng 24 giờ",
+            "an": true,
+            "themCsdl": "INSERT INTO questions VALUES (8, 'South', '2026-11-24 10:00', '2026-11-23 10:00', '2026-11-23')",
+            "mongDoi": {
+              "cot": [
+                "depot",
+                "questions",
+                "no_fresh_scan",
+                "not_late_yet"
+              ],
+              "hang": [
+                [
+                  "East",
+                  4,
+                  3,
+                  2
+                ],
+                [
+                  "North",
+                  3,
+                  1,
+                  2
+                ],
+                [
+                  "South",
+                  1,
+                  0,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "Many parcels without any scan|||Nhiều đơn chưa có lượt quét nào",
+            "an": true,
+            "themCsdl": "INSERT INTO questions SELECT 100 + g, 'South', '2026-11-24 23:50', NULL, '2026-11-24' FROM generate_series(1, 5) g",
+            "mongDoi": {
+              "cot": [
+                "depot",
+                "questions",
+                "no_fresh_scan",
+                "not_late_yet"
+              ],
+              "hang": [
+                [
+                  "East",
+                  4,
+                  3,
+                  2
+                ],
+                [
+                  "North",
+                  3,
+                  1,
+                  2
+                ],
+                [
+                  "South",
+                  5,
+                  5,
+                  5
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "gradeKind": "sql-pg",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Leaving out the parcels without any scan: exactly the cases Hanh is angry about disappear from the table.|||Bỏ sót đơn chưa có lượt quét nào: đúng những ca làm chị Hạnh bực thì biến mất khỏi bảng."
+        },
+        {
+          "loi": "Splitting by driver or by agent. Then the meeting is about guilt, not about parcels.|||Chia theo tài xế hay theo nhân viên. Khi đó buổi họp bàn chuyện ai có lỗi, không bàn chuyện đơn hàng."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "conditional count",
+          "vi": "đếm có điều kiện"
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import glob, os, re, time
+import glob, os, re, sys, time
 from datetime import date, timedelta
 import kho_duyet as kho
 from trang_duyet import DAU, NGUOI
@@ -11,7 +11,11 @@ def don_tep(hom_nay, thu_muc='.'):
     return len(cu)
 
 if __name__ == '__main__':
-    con = kho.mo(':memory:')                              # thử trên bản trong bộ nhớ; chạy thật thì mở duyet.db, và gọi thêm don_tep(date.today())
+    if 'that' in sys.argv:                                # dùng thật, mỗi đêm một lần: làm trên duyet.db trong thư mục đang đứng
+        con = kho.mo()
+        a, b = kho.don_dep(con, DAU)
+        sys.exit(print(f'Quá 90 ngày: xoá {a} dòng nhật ký, {b} phiếu, {don_tep(date.fromtimestamp(DAU))} tệp câu nháp'))
+    con = kho.mo(':memory:')                              # còn lại là thử, trên bản trong bộ nhớ
     kho.nap(con, 'nhap-2026-11-24.json')
     gio = DAU + 4 * 3600
     kho.giu_phieu(con, 6069, NGUOI['linh'], gio)

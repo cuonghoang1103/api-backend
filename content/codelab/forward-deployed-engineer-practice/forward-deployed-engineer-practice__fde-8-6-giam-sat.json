@@ -1,0 +1,163 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-8-6-giam-sat",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-8-6-giam-sat"
+  },
+  "exercises": [
+    {
+      "title": "Which depots are silent?",
+      "language": "sql",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [
+        "LEFT JOIN",
+        "HAVING"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "postgresql",
+        "monitoring",
+        "freshness"
+      ],
+      "problemHtml": "<p>Return <code>depot, minutes</code> for every depot whose newest scan is <strong>more than 120 minutes</strong> old at <code>2026-11-24 14:06</code>. A depot without any scan at all is silent, too: return it with <code>minutes</code> = NULL. Order by <code>depot</code>.</p>\n<p><b>Tables</b> <code>depots(name)</code> · <code>scans(id, depot, at)</code>. It is <code>2026-11-24 14:06</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>minutes</code> is a whole number.</li>\n  <li>Exactly 120 minutes is still all right.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trả về <code>depot, minutes</code> cho mọi kho mà lượt quét mới nhất đã cũ <strong>hơn 120 phút</strong> tính tới <code>2026-11-24 14:06</code>. Kho chưa có lượt quét nào cũng là im lặng: trả về nó với <code>minutes</code> = NULL. Sắp theo <code>depot</code>.</p>\n<p><b>Các bảng</b> <code>depots(name)</code> · <code>scans(id, depot, at)</code>. Bây giờ là <code>2026-11-24 14:06</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>minutes</code> là số nguyên.</li>\n  <li>Đúng 120 phút thì vẫn chưa sao.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "The sample database of this task (schema above).|||CSDL mẫu của bài (lược đồ ở trên).",
+          "output": "depot | minutes\n------+--------\nEast  | 317    \nWest  | NULL   ",
+          "explanation": "Expected result of check \"East is quiet, West never scanned\" (row order does not matter).|||Kết quả mong đợi của kiểm \"Kho East im, kho West chưa từng quét\" (thứ tự dòng không quan trọng)."
+        }
+      ],
+      "hintsJson": [
+        "Start from the list of depots, not from the scans.|||Bắt đầu từ danh sách kho, đừng bắt đầu từ lượt quét.",
+        "A condition on <code>MAX(...)</code> belongs into <code>HAVING</code>.|||Điều kiện trên <code>MAX(...)</code> thì nằm ở <code>HAVING</code>.",
+        "Comparing with NULL is never true. Ask for it with <code>IS NULL</code>.|||So sánh với NULL không bao giờ đúng. Phải hỏi bằng <code>IS NULL</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "-- Write your PostgreSQL statement(s) below. Each check runs on a fresh copy of the sample database, then rolls back.\n-- Viết (các) câu PostgreSQL bên dưới. Mỗi kiểm chạy trên một bản CSDL mẫu sạch rồi huỷ.\n-- Ctrl/⌘ + Enter: run sample checks · + Shift: submit.\n"
+        },
+        {
+          "name": "giam-sat-mini.sql",
+          "language": "sql",
+          "code": "-- giam-sat-mini.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- giam-sat-mini.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE depots (name text PRIMARY KEY);\nCREATE TABLE scans (id int PRIMARY KEY, depot text, at timestamp);\nINSERT INTO depots VALUES ('North'), ('South'), ('East'), ('West');\nINSERT INTO scans VALUES (1, 'North', '2026-11-24 13:58'), (2, 'North', '2026-11-24 09:10'), (3, 'South', '2026-11-24 14:05'), (4, 'East', '2026-11-24 08:49'), (5, 'East', '2026-11-23 17:20');\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "SELECT d.name AS depot,\n       (EXTRACT(EPOCH FROM TIMESTAMP '2026-11-24 14:06' - MAX(s.at)) / 60)::int AS minutes\nFROM depots d\nLEFT JOIN scans s ON s.depot = d.name          -- keeps the depot that never scanned\nGROUP BY d.name\nHAVING MAX(s.at) IS NULL\n    OR MAX(s.at) < TIMESTAMP '2026-11-24 14:06' - INTERVAL '120 minutes'\nORDER BY d.name;\n"
+        },
+        {
+          "name": "giam-sat-mini.sql",
+          "language": "sql",
+          "code": "-- giam-sat-mini.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- giam-sat-mini.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE depots (name text PRIMARY KEY);\nCREATE TABLE scans (id int PRIMARY KEY, depot text, at timestamp);\nINSERT INTO depots VALUES ('North'), ('South'), ('East'), ('West');\nINSERT INTO scans VALUES (1, 'North', '2026-11-24 13:58'), (2, 'North', '2026-11-24 09:10'), (3, 'South', '2026-11-24 14:05'), (4, 'East', '2026-11-24 08:49'), (5, 'East', '2026-11-23 17:20');\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The worst failure leaves no rows. That is why the question must begin with the list of those who <em>should</em> be there.</p>",
+      "solutionExplanationHtmlVi": "<p>Cú hỏng nặng nhất thì không để lại dòng nào. Vì vậy câu hỏi phải bắt đầu từ danh sách những ai <em>đáng lẽ</em> phải có mặt.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "sql-pg",
+        "csdl": "CREATE TABLE depots (name text PRIMARY KEY);\nCREATE TABLE scans (id int PRIMARY KEY, depot text, at timestamp);\nINSERT INTO depots VALUES ('North'), ('South'), ('East'), ('West');\nINSERT INTO scans VALUES (1, 'North', '2026-11-24 13:58'), (2, 'North', '2026-11-24 09:10'), (3, 'South', '2026-11-24 14:05'), (4, 'East', '2026-11-24 08:49'), (5, 'East', '2026-11-23 17:20');",
+        "tepChinh": "query.sql",
+        "kiem": [
+          {
+            "kiem": "ket-qua",
+            "moTa": "East is quiet, West never scanned|||Kho East im, kho West chưa từng quét",
+            "mongDoi": {
+              "cot": [
+                "depot",
+                "minutes"
+              ],
+              "hang": [
+                [
+                  "East",
+                  317
+                ],
+                [
+                  "West",
+                  null
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "Exactly 120 minutes|||Đúng 120 phút",
+            "an": true,
+            "themCsdl": "INSERT INTO scans VALUES (6, 'East', '2026-11-24 12:06')",
+            "mongDoi": {
+              "cot": [
+                "depot",
+                "minutes"
+              ],
+              "hang": [
+                [
+                  "West",
+                  null
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "Nobody has scanned anything|||Chưa ai quét gì",
+            "an": true,
+            "themCsdl": "DELETE FROM scans",
+            "mongDoi": {
+              "cot": [
+                "depot",
+                "minutes"
+              ],
+              "hang": [
+                [
+                  "East",
+                  null
+                ],
+                [
+                  "North",
+                  null
+                ],
+                [
+                  "South",
+                  null
+                ],
+                [
+                  "West",
+                  null
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "gradeKind": "sql-pg",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Reading only the table of scans: the depot that is completely dead is missing in the answer, and everything looks green.|||Chỉ đọc bảng lượt quét: kho chết hẳn thì vắng mặt trong kết quả, và mọi thứ trông xanh."
+        },
+        {
+          "loi": "Putting the newest scan into <code>WHERE</code>: then old scans disappear before the newest one has been found.|||Đặt điều kiện vào <code>WHERE</code>: các lượt quét cũ biến mất trước khi tìm ra lượt mới nhất."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "freshness",
+          "vi": "độ tươi của dữ liệu"
+        }
+      ]
+    }
+  ]
+}

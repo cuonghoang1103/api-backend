@@ -307,6 +307,23 @@ def ghi_csv(ten, dau, ds):
 ghi_csv('quan-sat-linh.csv', ['stt', 'ngay', 'gio', 'phieu', 'viec', 'giay_tim', 'giay_goi', 'giay_go_tra_loi', 'giay_tong', 'ghi_chu'], qs)
 mau50 = sorted(random.Random(2252).sample(nhan, 50))
 ghi_csv('dap-an-nhan-50-phieu.csv', ['id', 'loai_dung', 'ma_don_dung'], [list(x) for x in mau50])
+# Chương 7: 300 phiếu có nhãn. Không lấy 50 phiếu cũ (đã dùng để viết ví dụ) và phiếu ngày 24/11 (đã đọc ở Lab 5).
+import importlib.util
+_tk = importlib.util.spec_from_file_location('tk', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bai', 'o_tu_khoa_2.py')); _m = importlib.util.module_from_spec(_tk); _tk.loader.exec_module(_m); luat_doan = _m.doan   # luật bản 2, bài 2.2
+r7 = random.Random(7007); cu50 = {x[0] for x in mau50}; con_lai = [x for x in nhan if x[0] not in cu50 and not theo_id[x[0]][2].startswith('2026-11-24')]
+ngau = r7.sample(con_lai, 200); da = {x[0] for x in ngau}
+con_lai = [x for x in con_lai if x[0] not in da]; linh_ke = [x for x in con_lai if re.search('huỷ luôn|huy luon|nhận được rồi', theo_id[x[0]][8].lower())]
+kho = r7.sample([x for x in con_lai if luat_doan(theo_id[x[0]][8]) == 'KHAC'], 92) + r7.sample(linh_ke, 8)      # luật chịu thua, và 8 phiếu Linh ghi trong sổ
+bo = [(x[0], 'khoa' if i < 100 else 'sua', 'ngau-nhien', x[1]) for i, x in enumerate(ngau)] + [(x[0], 'sua', 'kho', x[1]) for x in kho]
+ghi_csv('bo-mau.csv', ['id', 'tap', 'nguon', 'nhan'], [list(x) for x in sorted(bo)])
+def mai(so, dung):   # chị Mai hiểu vài loại khác chị Hạnh, và thỉnh thoảng bấm nhầm
+    s = theo_id[so][8].lower()
+    if re.search('huỷ luôn|huy luon', s): return 'HUY_HOAN'
+    if re.search('ghi đã giao|ghi da giao', s): return 'HU_HONG_MAT'
+    if re.search('đồ của người khác|do cua nguoi khac', s): return 'DON_O_DAU'
+    return r7.choice(['DON_O_DAU', 'KHAC']) if r7.random() < .03 else dung
+cap = [x for x in bo if x[1] == 'sua' and x[2] == 'kho'][-40:] + [x for x in bo if x[1] == 'sua' and x[2] == 'ngau-nhien'][:40]
+ghi_csv('nhan-mai.csv', ['id', 'nhan'], [[x[0], mai(x[0], x[3])] for x in sorted(cap)])
 if len(sys.argv) > 2: ghi_csv(os.path.join('..', sys.argv[2]), ['id', 'loai_dung', 'ma_don_dung'], [list(x) for x in nhan])   # đáp án đủ, dùng ở Chương 7
 json.dump({'don_vy': don_vy, 'phieu_vy': [zl[0], ph[0]], 'don_mau': don_mau, 'phieu_mau': mau[0], 'shop_lon': _lon[1]}, open(os.path.join(RA, '..', 'vi-du.json'), 'w'), ensure_ascii=False)   # so_lieu.py đọc
 print(f'{len(orders)} đơn · {len(scans)} lượt quét · {len(tickets)} phiếu · {len(customers)} hồ sơ cửa hàng · {len(hang)} dòng COD → {RA}/')

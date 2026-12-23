@@ -1,0 +1,268 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-10-3-ban-giao",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-10-3-ban-giao"
+  },
+  "exercises": [
+    {
+      "title": "Which things are not handed over?",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [
+        "set",
+        "validation"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>Thing <em>i</em> belongs to <code>owner[i]</code>, and <code>deputy[i]</code> stands in. <code>staying</code> are the names of the <strong>people</strong> who are still there tomorrow. Return the numbers (from 0) of all things that are not handed over yet, in order. A thing is handed over if owner and deputy are both in <code>staying</code> and are two different people.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>An empty name is nobody.</li>\n  <li>\"IT\" is only a person if it stands in <code>staying</code>, and it never does.</li>\n</ul>",
+      "problemHtmlVi": "<p>Việc thứ <em>i</em> do <code>owner[i]</code> giữ, người thay là <code>deputy[i]</code>. <code>staying</code> là tên những <strong>con người</strong> ngày mai vẫn còn ở đó. Trả về số thứ tự (từ 0) của mọi việc chưa giao xong, theo đúng thứ tự. Một việc là đã giao khi người giữ và người thay đều có trong <code>staying</code>, và là hai người khác nhau.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Tên trống nghĩa là không có ai.</li>\n  <li>\"IT\" chỉ là người khi có trong <code>staying</code>, mà nó không bao giờ có ở đó.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "notHandedOver([\"Khoa\",\"IT\",\"Hanh\"], [\"me\",\"\",\"Ngan\"], [\"Khoa\",\"Hanh\",\"Ngan\",\"Dung\"])",
+          "output": "[0,1]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Turn <code>staying</code> into a set, then every check is one question.|||Đổi <code>staying</code> thành tập hợp, rồi mỗi phép kiểm là một câu hỏi.",
+        "Collect the bad ones: owner missing, deputy missing, or both the same.|||Gom những việc hỏng: thiếu người giữ, thiếu người thay, hoặc hai người là một."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** Returns the indexes of the things that nobody really has */\nfunction notHandedOver(owner, deputy, staying) {\n  // Write your solution here\n  return [-1];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function notHandedOver(owner, deputy, staying) {\n  const people = new Set(staying);\n  const open = [];\n  for (let i = 0; i < owner.length; i++) {\n    const ok = people.has(owner[i]) && people.has(deputy[i]) && owner[i] !== deputy[i];\n    if (!ok) open.push(i);\n  }\n  return open;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><p>A list of names is cheap to check, and the meeting becomes short. What no program can check: whether the person knows about it. So read it aloud.</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>Danh sách tên thì kiểm rất rẻ, và buổi họp ngắn hẳn đi. Điều không chương trình nào kiểm được: người đó có biết việc này là của mình không. Vì vậy hãy đọc to lên.</p></p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: notHandedOver([\"Khoa\",\"IT\",\"Hanh\"], [\"me\",\"\",\"Ngan\"], [\"Khoa\",\"Hanh\",\"Ngan\",\"Dung\"])",
+              "vi": "Ca 1"
+            },
+            "goi": "notHandedOver([\"Khoa\",\"IT\",\"Hanh\"], [\"me\",\"\",\"Ngan\"], [\"Khoa\",\"Hanh\",\"Ngan\",\"Dung\"])",
+            "mongDoi": [
+              0,
+              1
+            ],
+            "du": {
+              "args": [
+                [
+                  "Khoa",
+                  "IT",
+                  "Hanh"
+                ],
+                [
+                  "me",
+                  "",
+                  "Ngan"
+                ],
+                [
+                  "Khoa",
+                  "Hanh",
+                  "Ngan",
+                  "Dung"
+                ]
+              ],
+              "mong": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: notHandedOver([\"Dung\",\"Ngan\"], [\"Dung\",\"Hanh\"], [\"Khoa\",\"Hanh\",\"Ngan\",\"Dung\"])",
+              "vi": "Ca 2"
+            },
+            "goi": "notHandedOver([\"Dung\",\"Ngan\"], [\"Dung\",\"Hanh\"], [\"Khoa\",\"Hanh\",\"Ngan\",\"Dung\"])",
+            "mongDoi": [
+              0
+            ],
+            "du": {
+              "args": [
+                [
+                  "Dung",
+                  "Ngan"
+                ],
+                [
+                  "Dung",
+                  "Hanh"
+                ],
+                [
+                  "Khoa",
+                  "Hanh",
+                  "Ngan",
+                  "Dung"
+                ]
+              ],
+              "mong": [
+                0
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: notHandedOver([], [], [\"Khoa\"])",
+              "vi": "Ca 3"
+            },
+            "goi": "notHandedOver([], [], [\"Khoa\"])",
+            "mongDoi": [],
+            "du": {
+              "args": [
+                [],
+                [],
+                [
+                  "Khoa"
+                ]
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "notHandedOver([\"me\",\"Khoa\"], [\"Khoa\",\"Hanh\"], [\"Khoa\",\"Hanh\"])",
+            "mongDoi": [
+              0
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "me",
+                  "Khoa"
+                ],
+                [
+                  "Khoa",
+                  "Hanh"
+                ],
+                [
+                  "Khoa",
+                  "Hanh"
+                ]
+              ],
+              "mong": [
+                0
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "notHandedOver([\"Khoa\",\"Khoa\"], [\"IT\",\"Hanh\"], [\"Hanh\",\"Khoa\"])",
+            "mongDoi": [
+              0
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "Khoa",
+                  "Khoa"
+                ],
+                [
+                  "IT",
+                  "Hanh"
+                ],
+                [
+                  "Hanh",
+                  "Khoa"
+                ]
+              ],
+              "mong": [
+                0
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "notHandedOver([\"Khoa\"], [\"Hanh\"], [])",
+            "mongDoi": [
+              0
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "Khoa"
+                ],
+                [
+                  "Hanh"
+                ],
+                []
+              ],
+              "mong": [
+                0
+              ]
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "notHandedOver",
+          "kieu": "(string[] owner, string[] deputy, string[] staying) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] notHandedOver(String[] owner, String[] deputy, String[] staying) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def notHandedOver(self, owner: List[str], deputy: List[str], staying: List[str]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Checking only whether the field is empty. \"IT\" is not empty and still nobody.|||Chỉ kiểm ô có trống không. \"IT\" thì không trống, mà vẫn không phải ai cả."
+        },
+        {
+          "loi": "Forgetting yourself: your name stands in the list, and from tomorrow you are gone.|||Quên chính mình: tên bạn nằm trong danh sách, mà từ mai bạn không còn ở đó."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "bus factor",
+          "vi": "vắng mấy người thì việc đứng lại"
+        }
+      ]
+    }
+  ]
+}

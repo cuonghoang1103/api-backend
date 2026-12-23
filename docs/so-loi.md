@@ -148,6 +148,62 @@
 - **Ảnh hưởng:** công tắc trong admin vô tác dụng từ 06/12 tới 23/12.
 - **Bài học:** tắt một tính năng ở giao diện mới thì tắt luôn công tắc của nó, hoặc ghi rõ ở màn quản trị là đang không chạy.
 
+### 23/12/2026 — Khoá FDE, trang luyện nói — "Không có câu 0-2.1" sau khi gộp nhánh slide (FDENOI2312)
+- **Triệu chứng:** `fde-so-lieu.test.mjs` xanh trên nhánh nội dung và xanh trên nhánh slide, đỏ khi gộp ở lượt 17.
+- **Nguyên nhân:** `_khach/lam_cau.mjs` tách bài ở `<div class="ml-vi">` và lấy phần thứ hai. Bài có slide thì khối `ml-vi` đầu tiên là của slide, phần thứ hai gồm slide tiếng Việt rồi tới bài tiếng Anh, nên đọc nhầm bảng câu nói tiếng Anh.
+- **Cách sửa:** lấy khối `ml-vi` CUỐI, luôn là bài chữ, có hay không có slide.
+- **Ảnh hưởng:** chỉ phép kiểm và lúc sinh lại trang; tệp trang đang có vẫn đúng.
+- **Bài học:** khối slide đứng trước bài chữ, nên mọi bộ đọc lấy "khối thứ N" đều có thể đọc nhầm; dùng `tachPhan` hoặc lấy khối cuối, và chạy test trên bản đã gộp.
+
+### 23/12/2026 — Khoá FDE Chương 10 — bài về đo lường kể một xu hướng không có trong bảng của chính nó (FDEXUHUONG2312)
+- **Triệu chứng:** bài 10.2 viết "con số chất lượng đẹp hơn bao giờ hết" trong khi bảng ghi 78, 84, 78, 81, 83; bài 10.4 đọc 48% thành "một nửa số dòng không biết gì về đơn hàng"; Lab 10 giao thiếu `cotrang.db`, `bac.json` nên người bạn không bật được trang.
+- **Nguyên nhân:** viết câu chuyện theo ý định của bộ sinh dữ liệu (`nam_tuan.py`), không đọc lại kết quả; danh sách tệp viết theo trí nhớ, chưa ai đi thử một lượt.
+- **Cách sửa:** viết lại theo điều đổi thật (nhìn từ 8 giây: 75 xuống 53), nguyên nhân ghi là phỏng đoán; `so_lieu.py` có assert cho ba điều bài dựa vào; `sinh_10.py` chạy đúng danh sách của lab với cả hai loại gói, và dựng lại máy chết chỉ từ ổ USB.
+- **Ảnh hưởng:** chưa lên web; nếu lên thì bài dạy đo cho thật lại làm mẫu một kết luận sai.
+- **Bài học:** viết xong thì đặt từng câu kết luận cạnh đúng dòng số của nó; điều câu chuyện dựa vào phải thành assert.
+
+### 23/12/2026 — Khoá FDE Chương 9 — chương trình chuẩn bị demo nói "KHÔNG CÓ câu nháp" khi câu nháp chỉ đang bị ẩn (FDEAN2312)
+- **Triệu chứng:** người học đã sửa mã theo Chương 8 rồi chạy `chuan_bi_demo.py`: phiếu nào cũng "KHÔNG CÓ câu nháp", dù tệp nháp đủ 20 câu.
+- **Nguyên nhân:** từ bản 1.1, `kho_duyet.giu_phieu` ẩn câu nháp khi thiếu `bac.json`; chương trình gộp "chưa soạn" với "bị ẩn" làm một. Bộ thử chỉ chạy trên mã bản 1.0 nên không lộ.
+- **Cách sửa:** `mo_phieu()` so với cột `nhap` trong bảng, bị ẩn thì dừng và chỉ cách tạo `bac.json`; `sinh_10.py` thử thêm trên bản đã sửa tới 1.2.
+- **Ảnh hưởng:** chưa lên web; Lab 9 và bài 10.1 sẽ kẹt mà không rõ vì sao.
+- **Bài học:** lab chương sau phải thử trên thư mục của người học đã làm hết chương trước, không chỉ trên thư mục mới tinh.
+
+### 23/12/2026 — Khoá FDE Chương 9 — trang luyện nói vẫn ghi âm sau khi đổi nhóm câu, nút dừng biến mất (FDEMIC2312)
+- **Triệu chứng:** bấm "Ghi âm" rồi bấm nhóm khác, "Che tiếng Anh" hoặc "Bốc 10 câu": micro vẫn sáng, trang không còn nút nào để dừng.
+- **Nguyên nhân:** `_khach/luyen-noi.khung.html › ve()` dựng lại danh sách mà không dừng `MediaRecorder`; lúc đang chờ xin phép micro mà đổi nhóm thì bản ghi gắn vào nút đã bị gỡ.
+- **Cách sửa:** một hàm `dungGhi()` nhả cả luồng micro, gọi ở đầu `ve()` và ở `pagehide`; xin phép xong mà nút không còn trên trang thì nhả ngay. Chỉ dùng giọng cài sẵn trong máy, thiếu thì báo.
+- **Ảnh hưởng:** chưa lên web; micro mở ngoài ý muốn là chuyện riêng tư, không chỉ là lỗi giao diện.
+- **Bài học:** thứ gì mở thiết bị thì mọi lối rời màn hình phải đi qua cùng một hàm đóng; thử bằng cách đếm luồng còn sống, không nhìn nút.
+
+### 23/12/2026 — Khoá FDE Chương 8 — máy báo "Đã khôi phục", "Đã bật" trong khi CSDL hỏng (FDEBAO2312)
+- **Triệu chứng:** mất điện giữa lúc ghi rồi khôi phục thì máy báo xong mà `database disk image is malformed`; đổi tên cột rồi lùi bản thì in "Đã bật" mà danh sách phiếu chết; `lui` hai lần quay lại bản hỏng; cài dở vì mất điện thì báo "đã có"; dùng thật mà đồng hồ đứng ở 24/11.
+- **Nguyên nhân:** `van_hanh.py › khoi_phuc` để lại `duyet.db-journal`, SQLite áp nó lên bản vừa chép; `bat` chỉ hỏi trang chủ; `phieu_doi.py` in cứng "dữ liệu không bị đụng tới"; `cai_dat.py` đổi tên thư mục trước khi chép xong và `lui` ghi đè `TRUOC_DO`; không chỗ nào đặt `GIO_DAU=bay-gio`.
+- **Cách sửa:** dời `-journal/-wal/-shm` rồi kiểm lại đúng tệp sắp dùng; `bat` đọc `/api/hang`; `thu_lui.py` chạy thật cũ → mới → cũ, hỏng thì không cho giao; đổi tên thư mục ở bước cuối; tệp `GIO_DAU` dùng chung cho mọi lệnh; thêm việc tự chạy `nap`, `don-dem`.
+- **Ảnh hưởng:** phần mềm mẫu của khoá, chưa lên web; người soát dựng lại được cả năm.
+- **Bài học:** câu báo thành công phải đứng sau phép kiểm "người dùng làm việc lại được chưa", không phải sau "lệnh chép không lỗi"; lùi chương trình không lùi được dữ liệu.
+
+### 23/12/2026 — Khoá FDE Chương 6 — nhật ký ghi câu nháp mà không ai thấy; trang chạy sai khi máy chủ để giờ UTC (FDEGIO2312)
+- **Triệu chứng:** trợ lý đang tắt mà nhật ký vẫn ghi `nhap`, báo cáo đếm thành "câu nháp bị sửa"; đặt `TZ=UTC` thì danh sách phiếu trống, buổi chiều 5 phiếu hiện "còn ở kho" dù đã giao, không dòng lỗi nào.
+- **Nguyên nhân:** `kho_duyet.py › gui()` lấy `nhap` từ bảng phiếu thay vì từ lần mở; CSDL ghi giờ Việt Nam không kèm múi giờ, còn mã dùng giờ của máy.
+- **Cách sửa:** bản 1.1 đọc `co_nhap` của lần mở gần nhất, bản 1.2 thêm `dong_ho.py` (đặt giờ Việt Nam, sai giờ thì không chạy). Cố ý giữ lỗi ở Chương 6 để bài 8.4 và 8.8 dạy cách tìm; bài nói rõ lỗi có từ Chương 6.
+- **Ảnh hưởng:** phần mềm mẫu của khoá, chưa lên web.
+- **Bài học:** hỏi "tuần sau nhật ký kể thế nào"; thử mọi chương trình với `TZ=UTC`; tín hiệu "0 phiếu chờ" cũng là màu xanh khi chẳng có gì chạy.
+
+### 23/12/2026 — Khoá FDE Chương 7 — phần khoá rò vào bộ luật, và kết tội người chấm máy quá sớm (FDERO2312)
+- **Triệu chứng:** luật chấm không để lọt câu hỏng nào ở phần khoá; bài kết luận AI chấm "vô dụng" vì kappa 0,00.
+- **Nguyên nhân:** hai mẫu "chậm", "hẹn giao nhiều" trong `cham_luat.py` được viết sau khi đọc phiếu 6002 của phần khoá; bản hướng dẫn chấm không ghi tiêu chí mà người soạn dùng trong đầu.
+- **Cách sửa:** gỡ hai mẫu, đo lại (36/37, luật lọt 1/7); thêm một dòng vào hướng dẫn chấm, câu "khách có hiểu không" từ 0/5 lên 5/5; công bố số đồng thuận của hai người chấm (0,89 và 0,13), khoảng tin cậy, và 79/100 phiếu khoá trùng câu gốc.
+- **Ảnh hưởng:** chưa lên web, người soát bắt được bằng chấm mù 77 câu.
+- **Bài học:** cạnh mỗi luật ghi số phiếu đã sinh ra nó; trước khi chê người chấm thì đo hai người chấm với nhau đã.
+
+### 23/12/2026 — Khoá FDE Chương 5 và 7 — phép kiểm câu nháp chê oan "đã được giao" (FDECHAM2312)
+- **Triệu chứng:** câu nháp ghi đúng "đơn CT111069 đã được giao lúc 10:05" vẫn bị chấm là không nói đơn đã giao.
+- **Nguyên nhân:** `_khach/bai/kiem_them.py` tìm nguyên chuỗi "đã giao", thiếu cách viết "đã được giao"; mười mấy câu ở Chương 5 không có câu nào viết kiểu đó nên không lộ.
+- **Cách sửa:** đổi thành mẫu `đã (được )?giao`, chạy lại toàn bộ kết quả và Lab 7 từ tệp zip.
+- **Ảnh hưởng:** chưa lên web; nếu lên thì trang duyệt chặn oan câu đúng.
+- **Bài học:** đọc bằng mắt những câu bị luật chê, không chỉ những câu luật cho qua.
+
 ### 23/12/2026 — Khoá FDE Chương 6 — trang duyệt mất chữ đang gõ, nhật ký "không sửa được" vẫn viết đè được, lời hứa xoá không có mã (FDEDUYET2312)
 - **Triệu chứng:** gõ dở quá ba phút thì người khác lấy được phiếu và ô trả lời trống trơn; `INSERT OR REPLACE` đổi tên người trong nhật ký mà trigger không kêu; quy định ghi "mỗi đêm tự xoá" nhưng không có gì xoá; ba chỗ nói ba kiểu về ai được tắt trợ lý; trang không nói bấm Gửi là giả.
 - **Nguyên nhân:** hạn giữ tính từ lúc mở; SQLite không gọi trigger xoá khi REPLACE nếu chưa bật `recursive_triggers`; bài viết quy định trước mã.

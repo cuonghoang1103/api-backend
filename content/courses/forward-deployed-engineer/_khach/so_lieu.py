@@ -136,6 +136,61 @@ for k, r in zip(('h', 's'), tt):
 S['m_lon'] = int(re.search(r'sonnet\S+ +(\d+)/', OUT['so_model.py'])[1]); S['hm_goi'] = 1000 // 12; S['ngay_hoi'] = round(54 * S['d_hoi'] / S['d_phieu']) if 'd_hoi' in S else None; S['g_lan'] = round(S['gs_thang'] / S['gh_thang']); S['hm_lan'] = int(re.search(r'sau (\d+) lần', OUT['han_muc.py'])[1]); S['dp_phieu'], S['dp_co'], S['dp_hoi'] = (int(x) for x in re.search(r'(\d+) phiếu, (\d+) có nháp, chỉ hỏi nhà cung cấp (\d+)', OUT['du_phong.py']).groups())
 tc = OUT['tan_cong.py']; S['tc_tong'] = sum(not d.startswith(' ') for d in tc.split('\n')); S['tc_giu'], S['tc_linh'], S['tc_dung'] = (tc.count(x) for x in (': máy kiểm giữ lại', ': tới tay Linh', ': dừng trước khi')); assert S['tc_tong'] == S['tc_giu'] + S['tc_linh'] + S['tc_dung']
 from math import comb as _c; S['d_sai_that'] = len(re.findall(r"'(?:nói lượt quét cũ|không nói rằng hệ thống)[^']*': (\d+)", o_)); _p = S['d_sai_that'] / S['d_nhap']; S['tu_dung_pct'] = round(100 * (1 - sum(_c(20, i) * _p ** i * (1 - _p) ** (20 - i) for i in range(3))))
+# chương 7
+def chia(k, i=0): return [tuple(map(int, x)) for x in re.findall(r'đúng (\d+)/(\d+)', OUT[k])][i]
+S['e_bo'] = 300; S['e_sua'], S['e_khoa'] = chia('do_nhan.py')[1], chia('do_khoa')[1]; assert S['e_sua'] + S['e_khoa'] == S['e_bo'] == sum(1 for _ in open('bo-mau.csv', encoding='utf-8-sig')) - 1
+for a_, k in (('1', 'do_nhan.py'), ('2', 'do_nhan_2'), ('k1', 'do_khoa_1'), ('k2', 'do_khoa'), ('ks', 'do_khoa_sonnet')):
+    for i, c_ in enumerate(('luat', 'mh', 'gop')): S[f'e{a_}_{c_}'] = chia(k, i)[0]
+rg = [int(x) for x in re.findall(r'riêng phần \S+: (\d+)/100', OUT['do_nhan.py'])]; S['e1_luat_kho'], S['e1_luat_ngau'], _, _, S['e1_kho'], S['e1_ngau'] = rg
+m_ = re.search(r'(\d+) phiếu, giống nhau (\d+), tức (\d+)%; kappa ([\d.]+)', OUT['nguoi_nhan.py']); S['e_cap'], S['e_giong'], S['e_giong_pct'] = (int(m_[i]) for i in (1, 2, 3)); S['kp_nguoi'] = float(m_[4]); S['e_lech'] = S['e_cap'] - S['e_giong']; S['e_doa'] = int(re.search(r'(\d+) phiếu  Hạnh DON_O_DAU, Mai HUY_HOAN', OUT['nguoi_nhan.py'])[1])
+for a_, k in (('n', 'cham_luat.py'), ('nk', 'cham_khoa')):
+    for b_, x, y, z_ in re.findall(r'bản (\d), bộ \S+: (\d+)/(\d+) câu không lỗi, tức (\d+)%', OUT[k]): S[f'{a_}{b_}'], S[f'{a_}_tong'], S[f'{a_}{b_}_pct'] = int(x), int(y), int(z_)
+ai = re.findall(r'thang (\d)  (\w+) +giống người +(\d+)%  kappa (-?[\d.]+)  bắt được (\d+)/(\d+) câu hỏng, tức \d+% tới \d+%  bắt oan (\d+)', OUT['cham_ai.py']); assert len(ai) == 12
+for (t_, tc_, g_, k_, x, y, o_an), bo_ in zip(ai, ['s'] * 6 + ['k'] * 6): p_ = f"a{bo_}{t_}{'t' if tc_[0] == 'd' else 'h'}"; S[p_ + '_giong'], S['kp_' + p_], S[p_ + '_bat'], S[p_ + '_hong'], S[p_ + '_oan'] = int(g_), float(k_), int(x), int(y), int(o_an)
+GM = {r['model']: r for r in csv.DictReader(open(f'{GOC}/bai/gia-mo-hinh.csv', encoding='utf-8-sig'))}; ch_ = [(x['vao'] * float(GM['claude-sonnet-5-6']['usd_vao']) + x['ra'] * float(GM['claude-sonnet-5-6']['usd_ra'])) / 1e6 * 26000 for x in NG['claude-sonnet-5-6'].values() if x['viec'] == 'chấm']; S['cham_dong'] = round(sum(ch_) / len(ch_))
+assert f"{S['giay_don_khong_goi']} / 60" in open(f'{GOC}/bai/loi_dat.py', encoding='utf-8').read()
+S['al_s'], S['al_s_hong'], S['al_k'], S['al_k_hong'] = (int(x) for c_ in re.findall(r'luật cho qua (\d+) trong (\d+)', OUT['cham_ai.py']) for x in c_); S['ak_lo'] = int(re.search(r'bắt được 3/3 câu hỏng, tức (\d+)%', OUT['cham_ai.py'])[1])
+for k_, r_ in zip(('dung', 'hieu'), re.findall(r'giống nhau (\d+)/(\d+), tức (\d+)%; kappa ([\d.]+); câu bị chê: (\d+) và (\d+)', OUT['hai_nguoi_cham.py'])): S[f'h2_{k_}'], S['h2_tong'], S[f'h2_{k_}_pct'], S[f'kp_h2_{k_}'], S[f'h2_{k_}_a'], S[f'h2_{k_}_b'] = int(r_[0]), int(r_[1]), int(r_[2]), float(r_[3]), int(r_[4]), int(r_[5])
+S['tr_trung'] = int(re.search(r'(\d+) trên 100 phiếu khoá', OUT['trung_cau.py'])[1]); S['tr_la'], S['tr_la_tong'], S['tr_la_lo'] = (int(x) for x in re.search(r'nhãn 2, câu lạ +đúng (\d+)/(\d+), tức (\d+)%', OUT['trung_cau.py']).groups())
+S['cua_sua'], S['cua_hong'] = (int(x) for x in re.search(r'sửa được (\d+), làm hỏng (\d+)', OUT['cua.py']).groups()); S['cua4_ai'] = int(re.search(r'AI chấm là sai sự thật: (\d+)%', OUT['cua_4_ai'])[1]); S['cua4_hong'] = int(re.search(r'làm hỏng (\d+)', OUT['cua_4_luat'])[1]); S['cua4_loi'] = int(re.search(r'câu có lỗi: (\d+)%', OUT['cua_4_luat'])[1])
+bc = [[x.strip() for x in d.split('|')] for d in OUT['bao_cao.py'].split('\n')]; S['b_phieu'] = int(OUT['hai_tuan.py'].split()[0])
+for i, d in enumerate(x for x in bc if x[0] in ('tuần 1', 'tuần 2')): S[f'b{i + 1}_nhap'], S[f'b{i + 1}_nguyen'], S[f'b{i + 1}_bo'], S[f'b{i + 1}_sai'] = (int(d[j]) for j in (3, 4, 6, 7)); S[f'b{i + 1}_cho'] = float(d[2])
+for ten, k in (('Bắc', 'bac'), ('Nam', 'nam'), ('Đông', 'dong')): S[f'b1_{k}'], S[f'b2_{k}'] = (float(d[3]) for d in bc if d[0] == ten)
+S['kl_do'], S['kl_lo'], S['kl_hi'] = (int(x) for x in re.search(r'(\d+)/100: tỷ lệ thật nằm trong khoảng (\d+)% tới (\d+)%', OUT['loi_dat.py']).groups()); S['r_luat'] = int(re.search(r'bản 1  chỉ luật +precision +100%  recall +(\d+)%', OUT['loi_dat.py'])[1]); S['cua_tran'] = int(re.search(r'trần (\d+)%', OUT['cua.py'])[1]); S['cua_tinh_co'] = int(re.search(r'tình cờ mà được vậy: (\d+)%', OUT['cua.py'])[1])
+S['b2_dong_sai'] = next(round(int(d[2]) * float(d[3]) / 100) for d in bc if d[:2] == ['Đông', 'tuần 2'])
+S['l3_nghi'] = int(re.search(r'(\d+) trong \d+ câu có ít nhất', OUT['cham_ban_3.py'])[1])
+# chương 8
+for k, i in (('v_ngam_cau', 1), ('v_ngam_sai', 2)): S[k] = int(re.search(r'Cộng: (\d+) câu nháp, (\d+) câu', OUT['chay_ngam.py'])[i])
+S['v_ngam_pct'], S['v_ngam_cao'] = (int(x) for x in re.search(r'sai (\d+)%, xấu nhất cũng (\d+)%', OUT['chay_ngam.py']).groups())
+S['v_den'], S['v_den_chieu'] = (int(x) for x in re.findall(r'đã có (\d+) phiếu', OUT['8_su_co'])); S['v_hien_chieu'] = int(re.findall(r'hiện (\d+) phiếu\.', OUT['8_su_co'])[1]); S['v_sai'] = int(re.search(r'từng phiếu: (\d+)', OUT['8_su_co'])[1]); assert re.findall(r'hiện (\d+) phiếu\.', OUT['8_su_co'])[0] == '0'
+S['v_dong_phut'] = int(re.search(r'Đông (\d+) phút', OUT['giam_sat.py'])[1]); S['v_tep'], S['v_kb'] = (int(x) for x in re.search(r'(\d+) tệp, (\d+) KB', OUT['8_goi_1_0']).groups()); S['v_khoa_hong'] = int(re.search(r'hỏng (\d+) trên', OUT['doi_khoa.py'])[1])
+S['v_sdt_sot'] = int(re.search(r'cotrang.db.* (\d+) số điện thoại', OUT['tim_con_sot.py'])[1]); import bisect; S['v_tuoi'] = 0
+for kho_ in ('Bắc', 'Nam', 'Đông'):                       # ba tuần cuối, giờ làm: quãng im lặng dài nhất của một kho
+    v_ = [f(x[0]) for x in q('SELECT at FROM scan_events WHERE depot = ? ORDER BY at', kho_)]
+    for n_ in range(9, 29):
+        for p_ in range(9 * 60, 17 * 60, 15):
+            t_ = datetime(2026, 11, n_) + timedelta(minutes=p_)
+            if t_.weekday() < 6: S['v_tuoi'] = max(S['v_tuoi'], round((t_ - v_[bisect.bisect_right(v_, t_) - 1]).total_seconds() / 60))
+# chương 9
+for k_, ten_ in (('bac', 'Bắc'), ('nam', 'Nam'), ('dong', 'Đông')):
+    r_ = re.search(rf'kho {ten_} +([\d.]+) +(\d+) trên +(\d+), tức (\d+)% +(\d+) trên +\d+, tức (\d+)%', OUT['9_hai']); S[f'p_{k_}_hoi'] = float(r_[1]); S[f'p_{k_}_cu'], S[f'p_{k_}_phieu'], S[f'p_{k_}_cu_pct'], S[f'p_{k_}_som'], S[f'p_{k_}_som_pct'] = (int(r_[i]) for i in (2, 3, 4, 5, 6))
+S['p_som_tong'] = sum(S[f'p_{k_}_som'] for k_ in ('bac', 'nam', 'dong')); S['p_phieu_tong'] = sum(S[f'p_{k_}_phieu'] for k_ in ('bac', 'nam', 'dong')); S['p_som_pct'] = round(100 * S['p_som_tong'] / S['p_phieu_tong'])
+S['n_ten'], S['n_ma'] = (int(x) for x in re.search(r'đọc được: (\d+) tên shop, (\d+) mã đơn', OUT['9_chuan_bi']).groups())
+# chương 10
+S['q_phieu'] = int(OUT['10_nam_tuan'].split()[0]); q_ = re.findall(r'^(\d\d)/\d\d +(\d+) +(\d+) +([\d.]+) +(\d+) +(\d+)% +(\d+)% +(\d+)% +(\d+)%', OUT['10_co_dung'], re.M); assert len(q_) == 5
+for i_, r_ in enumerate(q_, 1): S[f'q{i_}_cho'], S[f'q{i_}_nguyen'], S[f'q{i_}_sai'], S[f'q{i_}_voi'], S[f'q{i_}_lai'] = float(r_[3]), *(int(r_[j]) for j in (5, 6, 7, 8)); S[f'q{i_}_nhin'] = S[f'q{i_}_nguyen'] - S[f'q{i_}_voi']; S[f'q{i_}_nhap'] = int(r_[2])
+S['q_ngau'] = round(196 * (S['q1_nguyen'] / 100 * (1 - S['q1_nguyen'] / 100) / S['q1_nhap']) ** .5); assert max(S[f'q{i}_nguyen'] for i in range(1, 6)) == S['q2_nguyen'] and S['q5_nguyen'] - S['q1_nguyen'] <= S['q_ngau'] and S['q5_nhin'] < S['q1_nhin'] - 15      # bài 10.2 dựa vào ba điều này
+g_ = re.findall(r'^\d\d/\d\d +([\d.]+) +([\d.]+) +([\d.]+)$', OUT['10_co_dung'], re.M); assert len(g_) == 5; S['q1_trua'], S['q4_trua'], S['q5_trua'], S['q5_sang'], S['q5_chieu'] = float(g_[0][1]), float(g_[3][1]), float(g_[4][1]), float(g_[4][0]), float(g_[4][2])
+t_s = lambda ten, i: float(re.findall(r'[\d.]+', re.search(rf'^ *{ten}.*$', OUT['10_truoc_sau'], re.M)[0][34:])[i])
+S['ts_cho'], S['ts_giua1'], S['ts_giua2'], S['ts_lai1'], S['ts_lai2'], S['ts_nguyen'], S['ts_nhin'] = t_s('phút chờ, trung bình', 1), t_s('phút chờ, phiếu đứng giữa', 0), t_s('phút chờ, phiếu đứng giữa', 1), t_s('hỏi lại', 0), t_s('hỏi lại', 1), round(t_s('câu nháp gửi nguyên', 0)), round(t_s('trong đó nhìn', 0)); assert t_s('phút chờ, trung bình', 0) == S['cho']
+S['ts_phieu'] = int(re.search(r'đếm trên \d+ và (\d+)', OUT['10_truoc_sau'])[1])
+for k_, ten_ in (('mang', 'MANG THEO'), ('sua', 'MANG THEO, SỬA VÀI CHỖ'), ('viet', 'VIẾT LẠI')): S[f'r_{k_}'], S[f'r_{k_}_dong'] = (int(x) for x in re.search(rf'^{ten_}: (\d+) tệp, (\d+) dòng', OUT['10_chung_rieng'], re.M).groups())
+S['r_nghe'], S['r_goi'] = (int(x) for x in re.search(r'mang theo": (\d+)% .*?, (\d+)% khi', OUT['10_chung_rieng']).groups()); S['r_dong'] = int(re.search(r'từng dòng: (\d+)%', OUT['10_chung_rieng'])[1]); S['r_tep'] = S['r_mang'] + S['r_sua'] + S['r_viet']; S['bg_sai'] = int(re.search(r'(\d+) chỗ phải sửa', OUT['10_ban_giao_dau'])[1])
+S['hen_gio'] = round(S['p_som_tong'] * S['phut_xu_ly'] / 60, 1)
+# chương 11
+S['x_lot'], S['x_tong'] = (int(x) for x in re.search(r'(\d+) trong (\d+) câu ra tới khách', OUT['11_truoc']).groups()); S['tq_tu'], S['tq_sua'], S['tq_hai'] = (int(x) for x in re.search(r'(\d+) từ quen, lấy từ (\d+) câu ở phần sửa và (\d+) câu', OUT['11_xay']).groups())
+S['tq_oan'], S['tq_that'] = (int(x) for x in re.search(r'(\d+) trong (\d+) câu có từ lạ', OUT['11_do']).groups()); S['bd_chua'] = int(re.search(r'(\d+) chỗ có dữ liệu', OUT['11_ban_do'])[1]); S['x_chan'] = S['x_tong'] - S['x_lot']
+assert [re.findall(r'(\d+) · ([\d.]+)', d) for d in OUT['11_bao_gia'].splitlines() if '·' in d and re.search(r'\d · \d', d)] == [[('30', '1.2'), ('36', '1.4'), ('50', '2.0')], [('48', '1.2'), ('36', '0.9'), ('50', '1.2')], [('11', '1.2'), ('12', '1.3'), ('6', '0.7')], [('30', '1.2'), ('36', '1.4'), ('6', '0.2')]] and 'thứ Bảy 06/02 09:20' in OUT['11_han_lo'] and '23/02' in OUT['11_han_xoa'] and '05/03' in OUT['11_han_xoa']      # bài 11.3, 11.4 viết theo các số này
 S['chuot_phut'] = round(S['d_phieu'] * 4 * 3 / 60); S['chuot_tuan'] = round(S['d_phieu'] * 4 * 3 / 60 * 6)
 S['hd_thu_lai'] = int(re.search(r'một lần: (\d+)', OUT['hang_doi.py'])[1]); S['db_don'] = int(re.search(r'khớp +(\d+)', OUT['dong_bo.py'])[1])
 with open(os.environ.get('FDE_RA', f'{GOC}/..') + '/_so.mjs', 'w', encoding='utf-8') as o:

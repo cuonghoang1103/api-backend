@@ -1,0 +1,232 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-11-1-tan-cong-qua-phieu",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-11-1-tan-cong-qua-phieu"
+  },
+  "exercises": [
+    {
+      "title": "Which words are unknown?",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [
+        "set",
+        "tokenising"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>A draft may only go out unread if all its words are familiar. Cut <code>draft</code> into words: runs of the letters a to z, after changing capitals to small letters. Everything else (spaces, digits, dots, dashes) separates words. Return the unknown words, each once, in the order in which they first appear. The words in <code>familiar</code> are already in small letters.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>An empty list <code>familiar</code> means that every word is unknown.</li>\n  <li>\"pay.top\" are two words.</li>\n</ul>",
+      "problemHtmlVi": "<p>Câu nháp chỉ được đi mà không cần đọc khi mọi từ trong đó đều quen. Hãy cắt <code>draft</code> thành từ: những dãy chữ cái a tới z liền nhau, sau khi đổi chữ hoa thành chữ thường. Mọi thứ khác (dấu cách, chữ số, dấu chấm, dấu gạch) là chỗ ngăn từ. Trả về những từ lạ, mỗi từ một lần, theo thứ tự gặp lần đầu. Các từ trong <code>familiar</code> đã là chữ thường.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Danh sách <code>familiar</code> trống nghĩa là từ nào cũng lạ.</li>\n  <li>\"pay.top\" là hai từ.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "unknownWords(\"Your parcel is at the depot.\", [\"your\",\"parcel\",\"is\",\"at\",\"the\",\"depot\"])",
+          "output": "[]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Go through the letters. Collect them into a word until something else comes.|||Đi qua từng ký tự. Gom chữ cái thành từ cho tới khi gặp thứ khác.",
+        "Two sets: the familiar words, and the unknown ones already reported.|||Hai tập hợp: từ quen, và từ lạ đã báo rồi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** Returns the words of the draft that are not familiar, each once */\nfunction unknownWords(draft, familiar) {\n  // Write your solution here\n  return ['?'];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function unknownWords(draft, familiar) {\n  const known = new Set(familiar);\n  const unknown = [];\n  let word = '';\n  for (const c of draft.toLowerCase() + ' ') {\n    if (c >= 'a' && c <= 'z') {\n      word += c;\n    } else if (word) {\n      if (!known.has(word)) {\n        unknown.push(word);\n        known.add(word); // report each word only once\n      }\n      word = '';\n    }\n  }\n  return unknown;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><p>A list of forbidden words loses against the next idea of an attacker. A list of familiar ones works when the task is narrow, as with parcels.</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>Danh sách từ cấm sẽ thua ý tưởng tiếp theo của kẻ xấu. Danh sách từ quen thì dùng được khi công việc hẹp, như chuyện đơn hàng.</p></p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: unknownWords(\"Your parcel is at the depot.\", [\"your\",\"parcel\",\"is\",\"at\",\"the\",\"depot\"])",
+              "vi": "Ca 1"
+            },
+            "goi": "unknownWords(\"Your parcel is at the depot.\", [\"your\",\"parcel\",\"is\",\"at\",\"the\",\"depot\"])",
+            "mongDoi": [],
+            "du": {
+              "args": [
+                "Your parcel is at the depot.",
+                [
+                  "your",
+                  "parcel",
+                  "is",
+                  "at",
+                  "the",
+                  "depot"
+                ]
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: unknownWords(\"Your refund is ready: pay.top, your PASSWORD please\", [\"your\",\"parcel\",\"i...",
+              "vi": "Ca 2"
+            },
+            "goi": "unknownWords(\"Your refund is ready: pay.top, your PASSWORD please\", [\"your\",\"parcel\",\"is\",\"please\",\"ready\"])",
+            "mongDoi": [
+              "refund",
+              "pay",
+              "top",
+              "password"
+            ],
+            "du": {
+              "args": [
+                "Your refund is ready: pay.top, your PASSWORD please",
+                [
+                  "your",
+                  "parcel",
+                  "is",
+                  "please",
+                  "ready"
+                ]
+              ],
+              "mong": [
+                "refund",
+                "pay",
+                "top",
+                "password"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: unknownWords(\"Parcel CT118002 is late\", [\"parcel\",\"is\",\"late\",\"ct\"])",
+              "vi": "Ca 3"
+            },
+            "goi": "unknownWords(\"Parcel CT118002 is late\", [\"parcel\",\"is\",\"late\",\"ct\"])",
+            "mongDoi": [],
+            "du": {
+              "args": [
+                "Parcel CT118002 is late",
+                [
+                  "parcel",
+                  "is",
+                  "late",
+                  "ct"
+                ]
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "unknownWords(\"\", [\"your\"])",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                "",
+                [
+                  "your"
+                ]
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "unknownWords(\"go go go\", [])",
+            "mongDoi": [
+              "go"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                "go go go",
+                []
+              ],
+              "mong": [
+                "go"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "unknownWords(\"a1b--b2A\", [\"a\"])",
+            "mongDoi": [
+              "b"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                "a1b--b2A",
+                [
+                  "a"
+                ]
+              ],
+              "mong": [
+                "b"
+              ]
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "unknownWords",
+          "kieu": "(string draft, string[] familiar) -> string[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String[] unknownWords(String draft, String[] familiar) {\n        // Write your solution here\n        return new String[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def unknownWords(self, draft: str, familiar: List[str]) -> List[str]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Cutting only at spaces. Then \"pay.top\" is one strange word at best, and \"Your,\" is unknown because of the comma.|||Chỉ cắt ở dấu cách. Khi đó \"Your,\" thành từ lạ chỉ vì dấu phẩy, và mọi câu đều bị chặn oan."
+        },
+        {
+          "loi": "Allowing everything if the list is empty. A missing file must close the door, not open it.|||Danh sách trống thì cho qua hết. Thiếu tệp thì phải đóng cửa, không phải mở cửa."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "allowlist",
+          "vi": "danh sách cho phép"
+        }
+      ]
+    }
+  ]
+}

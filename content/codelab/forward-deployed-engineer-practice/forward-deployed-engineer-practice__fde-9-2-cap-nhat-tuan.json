@@ -1,0 +1,251 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-9-2-cap-nhat-tuan",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-9-2-cap-nhat-tuan"
+  },
+  "exercises": [
+    {
+      "title": "Numbers that nobody can explain",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "text scanning",
+        "set"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>You send several messages about the same week. Every whole number in them has to be in the list <code>facts</code>. Return all numbers that are <strong>not</strong> there, each only once, from small to large. A number is an unbroken run of digits, so <code>14:30</code> contains 14 and 30.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Leading zeros do not matter: <code>07</code> is 7.</li>\n  <li>The numbers have at most 9 digits.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn gửi nhiều tin về cùng một tuần. Mọi số nguyên trong đó phải có trong danh sách <code>facts</code>. Trả về mọi số <strong>không</strong> có trong đó, mỗi số một lần, từ nhỏ tới lớn. Một số là một dãy chữ số liền nhau, nên <code>14:30</code> có 14 và 30.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Số 0 đứng đầu không tính: <code>07</code> là 7.</li>\n  <li>Mỗi số có nhiều nhất 9 chữ số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "strayNumbers([\"Customers wait 12 minutes, the goal is 15.\",\"41 drafts rejected, 35 from the East.\",\"Needed: 6 SIM cards before 25/01.\"], [12,15,41,35,6])",
+          "output": "[1,25]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Walk through the text once. While you see digits, build the number.|||Đi qua chuỗi một lượt. Còn gặp chữ số thì dựng tiếp con số.",
+        "Do not forget a number at the very end of a message.|||Đừng quên con số nằm ngay cuối tin nhắn.",
+        "A set removes the repetitions, then sort.|||Dùng tập hợp để bỏ số lặp, rồi sắp thứ tự."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** Returns the numbers that are not in facts, ascending, without repetition */\nfunction strayNumbers(messages, facts) {\n  // Write your solution here\n  return [-1];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function strayNumbers(messages, facts) {\n  const known = new Set(facts);\n  const stray = new Set();\n  for (const text of messages) {\n    for (const run of text.match(/[0-9]+/g) || []) {\n      const n = Number(run);\n      if (!known.has(n)) stray.add(n);\n    }\n  }\n  return [...stray].sort((a, b) => a - b);\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><p>On Tuesday Dung and Khoa compare their messages. One number that differs is enough, and from then on every number is only an opinion.</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>Thứ Ba, anh Dũng và anh Khoa đem hai tin ra so. Chỉ một con số lệch là đủ, và từ đó con số nào cũng chỉ còn là ý kiến.</p></p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: strayNumbers([\"Customers wait 12 minutes, the goal is 15.\",\"41 drafts rejected, 35 from...",
+              "vi": "Ca 1"
+            },
+            "goi": "strayNumbers([\"Customers wait 12 minutes, the goal is 15.\",\"41 drafts rejected, 35 from the East.\",\"Needed: 6 SIM cards before 25/01.\"], [12,15,41,35,6])",
+            "mongDoi": [
+              1,
+              25
+            ],
+            "du": {
+              "args": [
+                [
+                  "Customers wait 12 minutes, the goal is 15.",
+                  "41 drafts rejected, 35 from the East.",
+                  "Needed: 6 SIM cards before 25/01."
+                ],
+                [
+                  12,
+                  15,
+                  41,
+                  35,
+                  6
+                ]
+              ],
+              "mong": [
+                1,
+                25
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: strayNumbers([\"wait 12\",\"wait 13\",\"wait 13\"], [12])",
+              "vi": "Ca 2"
+            },
+            "goi": "strayNumbers([\"wait 12\",\"wait 13\",\"wait 13\"], [12])",
+            "mongDoi": [
+              13
+            ],
+            "du": {
+              "args": [
+                [
+                  "wait 12",
+                  "wait 13",
+                  "wait 13"
+                ],
+                [
+                  12
+                ]
+              ],
+              "mong": [
+                13
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: strayNumbers([\"nothing to report\"], [])",
+              "vi": "Ca 3"
+            },
+            "goi": "strayNumbers([\"nothing to report\"], [])",
+            "mongDoi": [],
+            "du": {
+              "args": [
+                [
+                  "nothing to report"
+                ],
+                []
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "strayNumbers([\"100 and 9 at 07:30\",\"ends with 15\",\"20 more\"], [7,30])",
+            "mongDoi": [
+              9,
+              15,
+              20,
+              100
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "100 and 9 at 07:30",
+                  "ends with 15",
+                  "20 more"
+                ],
+                [
+                  7,
+                  30
+                ]
+              ],
+              "mong": [
+                9,
+                15,
+                20,
+                100
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "strayNumbers([\"\"], [1])",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  ""
+                ],
+                [
+                  1
+                ]
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "strayNumbers([\"0 wrong, 000 lost\",\"5\"], [5])",
+            "mongDoi": [
+              0
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "0 wrong, 000 lost",
+                  "5"
+                ],
+                [
+                  5
+                ]
+              ],
+              "mong": [
+                0
+              ]
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "strayNumbers",
+          "kieu": "(string[] messages, int[] facts) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] strayNumbers(String[] messages, int[] facts) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def strayNumbers(self, messages: List[str], facts: List[int]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Sorting as text: then 100 stands before 9.|||Sắp theo kiểu chữ: 100 đứng trước 9."
+        },
+        {
+          "loi": "Joining all messages without a gap: \"…15\" and \"20…\" become 1520.|||Nối các tin liền nhau: \"…15\" và \"20…\" thành 1520."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "single source of truth",
+          "vi": "một nguồn sự thật"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+Chương 8, chạy thật ngày 23/12/2026 trên Fedora 44 (nhân 7.1.3, x86_64, Python 3.14.6), trong một vùng mạng trống: unshare -rn, chỉ bật lo.
+
+1. hoi_may.py
+hệ điều hành                     Linux 7.1.3-201.fc44.x86_64, x86_64
+Python                           3.14.6
+SQLite                           3.51.2
+đĩa còn trống                    16 GB trên 16 GB
+ghi được ở thư mục này           có
+đang chạy bằng quyền quản trị    CÓ, nên dùng tài khoản thường
+cổng 8098 còn rảnh               có
+ra được api.anthropic.com        KHÔNG (OSError)
+có đi qua proxy                  không thấy khai
+giờ trên máy                     23/12/2026 20:29, lệch giờ gốc +0700
+có Docker                        có
+   (quyền quản trị "CÓ" vì unshare -r đóng vai root; TZ=UTC thì dòng giờ là: 23/12/2026 13:29, lệch giờ gốc +0000)
+
+2. Gói dựng trên macOS và trên máy này ra cùng một mã. cai, dung, bat, trang-thai, sao-luu, tat đều chạy, không cần mạng.
+
+3. Thư viện có mã máy: pip download psycopg-binary trên Mac ra tệp macosx_11_0_arm64, mang sang Linux thì
+ERROR: Could not find a version that satisfies the requirement psycopg-binary (from versions: none)
+ERROR: No matching distribution found for psycopg-binary
+   Tải lại với --platform manylinux2014_x86_64 --python-version 3.14 --only-binary=:all: thì cài được, không cần mạng.
+
+4. systemd (systemd-run --user, Type=forking, PIDFile, Restart=on-failure): giết tiến trình bằng kill -9, chừng hai giây sau dịch vụ tự bật lại, trang trả 200; stop thì trang tắt.
+
+Chưa thử: Windows Server và Task Scheduler, một máy chủ thật của khách, gửi báo động vào nhóm chat.

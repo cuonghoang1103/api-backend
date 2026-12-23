@@ -1,0 +1,324 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-8-2-cai-khong-mang",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-8-2-cai-khong-mang"
+  },
+  "exercises": [
+    {
+      "title": "Follow the imports",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "graph search"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>Your folder has the files 0, 1, 2, … <code>imports[i]</code> lists the files that file <em>i</em> imports. The customer will only start the files in <code>entry</code>. Return every file that has to be in the package, sorted from small to large.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>A file that is imported by an imported file is needed, too.</li>\n  <li>Two files may import each other.</li>\n</ul>",
+      "problemHtmlVi": "<p>Thư mục của bạn có các tệp 0, 1, 2, … <code>imports[i]</code> liệt kê những tệp mà tệp <em>i</em> import. Khách chỉ gọi các tệp trong <code>entry</code>. Trả về mọi tệp phải có trong gói, sắp từ nhỏ tới lớn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Tệp được import bởi một tệp đã import thì cũng cần.</li>\n  <li>Hai tệp có thể import lẫn nhau.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "filesToPack([[1,2],[3],[],[],[0]], [0])",
+          "output": "[0,1,2,3]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Keep a list of files still to look at, and remember which ones you have seen.|||Giữ một danh sách tệp còn phải xem, và nhớ những tệp đã xem.",
+        "Sort numbers as numbers: 10 comes after 9.|||Sắp số theo số: 10 đứng sau 9."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** imports[i]: files imported by file i. entry: files the customer starts. Returns the needed files, sorted */\nfunction filesToPack(imports, entry) {\n  // Write your solution here\n  return entry;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function filesToPack(imports, entry) {\n  const seen = new Set();\n  const open = [...entry];\n  while (open.length) {\n    const f = open.pop();\n    if (seen.has(f)) continue;          // also ends circles\n    seen.add(f);\n    open.push(...imports[f]);\n  }\n  return [...seen].sort((a, b) => a - b);\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><p>What is not in the answer stays at home: the notes, yesterday’s experiments, and the database with the phone numbers.</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>Thứ gì không có trong đáp án thì để ở nhà: ghi chú, mấy thứ thử nghiệm hôm qua, và CSDL có số điện thoại.</p></p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: filesToPack([[1,2],[3],[],[],[0]], [0])",
+              "vi": "Ca 1"
+            },
+            "goi": "filesToPack([[1,2],[3],[],[],[0]], [0])",
+            "mongDoi": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    3
+                  ],
+                  [],
+                  [],
+                  [
+                    0
+                  ]
+                ],
+                [
+                  0
+                ]
+              ],
+              "mong": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: filesToPack([[1],[0],[]], [0])",
+              "vi": "Ca 2"
+            },
+            "goi": "filesToPack([[1],[0],[]], [0])",
+            "mongDoi": [
+              0,
+              1
+            ],
+            "du": {
+              "args": [
+                [
+                  [
+                    1
+                  ],
+                  [
+                    0
+                  ],
+                  []
+                ],
+                [
+                  0
+                ]
+              ],
+              "mong": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: filesToPack([[],[],[]], [2,0])",
+              "vi": "Ca 3"
+            },
+            "goi": "filesToPack([[],[],[]], [2,0])",
+            "mongDoi": [
+              0,
+              2
+            ],
+            "du": {
+              "args": [
+                [
+                  [],
+                  [],
+                  []
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "mong": [
+                0,
+                2
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "filesToPack([[1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[],[0]], [0])",
+            "mongDoi": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    1
+                  ],
+                  [
+                    2
+                  ],
+                  [
+                    3
+                  ],
+                  [
+                    4
+                  ],
+                  [
+                    5
+                  ],
+                  [
+                    6
+                  ],
+                  [
+                    7
+                  ],
+                  [
+                    8
+                  ],
+                  [
+                    9
+                  ],
+                  [
+                    10
+                  ],
+                  [],
+                  [
+                    0
+                  ]
+                ],
+                [
+                  0
+                ]
+              ],
+              "mong": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "filesToPack([[],[1,1]], [1,1])",
+            "mongDoi": [
+              1
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [],
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "mong": [
+                1
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "filesToPack([[1],[]], [])",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    1
+                  ],
+                  []
+                ],
+                []
+              ],
+              "mong": []
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "filesToPack",
+          "kieu": "(int[][] imports, int[] entry) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] filesToPack(int[][] imports, int[] entry) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def filesToPack(self, imports: List[List[int]], entry: List[int]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Looking only one level deep. It works here, and fails at the customer with \"No module named …\".|||Chỉ nhìn một tầng. Ở đây thì chạy, tới chỗ khách thì \"No module named …\"."
+        },
+        {
+          "loi": "Running in circles when two files import each other.|||Chạy vòng mãi khi hai tệp import lẫn nhau."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "dependency",
+          "vi": "thứ mà chương trình cần tới"
+        }
+      ]
+    }
+  ]
+}

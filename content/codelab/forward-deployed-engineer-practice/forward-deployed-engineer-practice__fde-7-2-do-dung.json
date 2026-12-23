@@ -1,0 +1,289 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-7-2-do-dung",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-7-2-do-dung"
+  },
+  "exercises": [
+    {
+      "title": "Precision and recall for one label",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [
+        "precision and recall"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p><code>truth[i]</code> is the right label of ticket <em>i</em>, <code>guess[i]</code> is what the machine wrote. For one <code>label</code> return <code>[precision, recall]</code> in whole percent, <strong>rounded down</strong>. Precision: of all tickets that the machine gave this label, how many deserve it? Recall: of all tickets that deserve it, how many did the machine find?</p>\n<h4>Requirements</h4>\n<ul>\n  <li>If the machine never used the label, precision is <code>-1</code>. If no ticket deserves it, recall is <code>-1</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p><code>truth[i]</code> là nhãn đúng của phiếu <em>i</em>, <code>guess[i]</code> là nhãn máy ghi. Với một <code>label</code>, trả về <code>[precision, recall]</code> tính bằng phần trăm nguyên, <strong>làm tròn xuống</strong>. Precision: trong mọi phiếu máy ghi nhãn này, bao nhiêu phiếu đúng vậy? Recall: trong mọi phiếu thật sự mang nhãn này, máy tìm ra bao nhiêu?</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Máy chưa dùng nhãn này lần nào thì precision là <code>-1</code>. Không phiếu nào mang nhãn này thì recall là <code>-1</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "precisionRecall([1,1,1,2,3], [1,1,2,1,3], 1)",
+          "output": "[66,66]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Three counters are enough: right ones, all that the machine marked, all that deserve it.|||Ba bộ đếm là đủ: số đúng, số máy đã ghi, số phiếu thật sự mang nhãn.",
+        "Both fractions have the same top. Only the bottom differs.|||Hai phân số có cùng tử số. Chỉ khác mẫu số."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** Returns [precision, recall] in whole percent, rounded down; -1 when there is nothing to divide by */\nfunction precisionRecall(truth, guess, label) {\n  // Write your solution here\n  return [0, 0];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function precisionRecall(truth, guess, label) {\n  let right = 0, marked = 0, deserve = 0;\n  for (let i = 0; i < truth.length; i++) {\n    if (guess[i] === label) marked++;\n    if (truth[i] === label) deserve++;\n    if (guess[i] === label && truth[i] === label) right++;\n  }\n  return [marked ? Math.floor(100 * right / marked) : -1, deserve ? Math.floor(100 * right / deserve) : -1];\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><p>One number cannot tell the noisy smoke alarm from the silent one. These two can.</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>Một con số không phân biệt được cái chuông báo cháy kêu bậy với cái chuông im re. Hai con số này thì được.</p></p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: precisionRecall([1,1,1,2,3], [1,1,2,1,3], 1)",
+              "vi": "Ca 1"
+            },
+            "goi": "precisionRecall([1,1,1,2,3], [1,1,2,1,3], 1)",
+            "mongDoi": [
+              66,
+              66
+            ],
+            "du": {
+              "args": [
+                [
+                  1,
+                  1,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  1,
+                  2,
+                  1,
+                  3
+                ],
+                1
+              ],
+              "mong": [
+                66,
+                66
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: precisionRecall([1,1,2], [2,2,2], 1)",
+              "vi": "Ca 2"
+            },
+            "goi": "precisionRecall([1,1,2], [2,2,2], 1)",
+            "mongDoi": [
+              -1,
+              0
+            ],
+            "du": {
+              "args": [
+                [
+                  1,
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  2,
+                  2
+                ],
+                1
+              ],
+              "mong": [
+                -1,
+                0
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: precisionRecall([2,2], [1,2], 1)",
+              "vi": "Ca 3"
+            },
+            "goi": "precisionRecall([2,2], [1,2], 1)",
+            "mongDoi": [
+              0,
+              -1
+            ],
+            "du": {
+              "args": [
+                [
+                  2,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ],
+                1
+              ],
+              "mong": [
+                0,
+                -1
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "precisionRecall([1,1,1,1,1,1,1], [1,1,1,2,2,2,2], 1)",
+            "mongDoi": [
+              100,
+              42
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1,
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                1
+              ],
+              "mong": [
+                100,
+                42
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "precisionRecall([], [], 1)",
+            "mongDoi": [
+              -1,
+              -1
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [],
+                1
+              ],
+              "mong": [
+                -1,
+                -1
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "precisionRecall([5,5,1,1], [5,5,5,5], 5)",
+            "mongDoi": [
+              50,
+              100
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  5,
+                  1,
+                  1
+                ],
+                [
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                5
+              ],
+              "mong": [
+                50,
+                100
+              ]
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "precisionRecall",
+          "kieu": "(int[] truth, int[] guess, int label) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] precisionRecall(int[] truth, int[] guess, int label) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def precisionRecall(self, truth: List[int], guess: List[int], label: int) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Dividing by the number of all tickets: that gives neither of the two.|||Chia cho tổng số phiếu: ra một thứ không phải cái nào trong hai cái."
+        },
+        {
+          "loi": "Returning 0 when there is nothing to divide by. \"No data\" and \"always wrong\" are different news.|||Trả về 0 khi không có gì để chia. \"Chưa có dữ liệu\" và \"lúc nào cũng sai\" là hai tin khác nhau."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "precision",
+          "vi": "trong số nó chọn, bao nhiêu đúng"
+        },
+        {
+          "en": "recall",
+          "vi": "trong số cần tìm, nó tìm ra bao nhiêu"
+        }
+      ]
+    }
+  ]
+}

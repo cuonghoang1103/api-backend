@@ -1,0 +1,275 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-7-1-bo-mau",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-7-1-bo-mau"
+  },
+  "exercises": [
+    {
+      "title": "Which disagreement do you discuss first?",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [
+        "counting pairs"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>Hanh and Mai labelled the same tickets. <code>hanh[i]</code> and <code>mai[i]</code> are their labels for ticket <em>i</em>, as numbers from 1 to 9. Find the pair (Hanh’s label, Mai’s label) with <strong>different</strong> labels that occurs most often. Return <code>[hanh, mai, count]</code>, or an empty list if they agree everywhere.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>(1, 4) and (4, 1) are two different pairs.</li>\n  <li>If two pairs occur equally often, take the one that appeared first.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chị Hạnh và Mai gán nhãn cùng một xấp phiếu. <code>hanh[i]</code> và <code>mai[i]</code> là nhãn của hai người cho phiếu <em>i</em>, là số từ 1 tới 9. Tìm cặp (nhãn của Hạnh, nhãn của Mai) <strong>khác nhau</strong> gặp nhiều nhất. Trả về <code>[hanh, mai, count]</code>, hoặc danh sách rỗng nếu hai người giống nhau hết.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>(1, 4) và (4, 1) là hai cặp khác nhau.</li>\n  <li>Hai cặp gặp nhiều như nhau thì lấy cặp xuất hiện trước.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "biggestConflict([1,1,2,1,5,1], [4,1,2,4,1,4])",
+          "output": "[1,4,3]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "One counter for each pair, for example under the key 10 × hanh + mai.|||Mỗi cặp một bộ đếm, chẳng hạn khoá là 10 × hanh + mai.",
+        "Count everything first. Then go through the tickets again in order and keep the first pair with the highest count.|||Đếm hết trước. Rồi đi lại các phiếu theo thứ tự và giữ cặp đầu tiên có số đếm cao nhất."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** hanh[i], mai[i]: labels 1..9 for ticket i. Returns [hanh, mai, count] or [] */\nfunction biggestConflict(hanh, mai) {\n  // Write your solution here\n  return [0, 0, 0];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function biggestConflict(hanh, mai) {\n  const count = {};\n  for (let i = 0; i < hanh.length; i++) {\n    if (hanh[i] !== mai[i]) {\n      const key = 10 * hanh[i] + mai[i];\n      count[key] = (count[key] || 0) + 1;\n    }\n  }\n  let best = [];\n  for (let i = 0; i < hanh.length; i++) {          // in order, so that the earlier pair wins a tie\n    if (hanh[i] === mai[i]) continue;\n    const n = count[10 * hanh[i] + mai[i]];\n    if (best.length === 0 || n > best[2]) best = [hanh[i], mai[i], n];\n  }\n  return best;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><p>Fifteen disagreements look like fifteen problems. Usually they are three, and the biggest pair comes first on the agenda with Hanh.</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>Mười lăm chỗ lệch trông như mười lăm vấn đề. Thường thì chỉ có ba, và cặp lớn nhất được đưa ra bàn trước với chị Hạnh.</p></p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: biggestConflict([1,1,2,1,5,1], [4,1,2,4,1,4])",
+              "vi": "Ca 1"
+            },
+            "goi": "biggestConflict([1,1,2,1,5,1], [4,1,2,4,1,4])",
+            "mongDoi": [
+              1,
+              4,
+              3
+            ],
+            "du": {
+              "args": [
+                [
+                  1,
+                  1,
+                  2,
+                  1,
+                  5,
+                  1
+                ],
+                [
+                  4,
+                  1,
+                  2,
+                  4,
+                  1,
+                  4
+                ]
+              ],
+              "mong": [
+                1,
+                4,
+                3
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: biggestConflict([1,4,1], [4,1,5])",
+              "vi": "Ca 2"
+            },
+            "goi": "biggestConflict([1,4,1], [4,1,5])",
+            "mongDoi": [
+              1,
+              4,
+              1
+            ],
+            "du": {
+              "args": [
+                [
+                  1,
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  1,
+                  5
+                ]
+              ],
+              "mong": [
+                1,
+                4,
+                1
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: biggestConflict([1,2,3], [1,2,3])",
+              "vi": "Ca 3"
+            },
+            "goi": "biggestConflict([1,2,3], [1,2,3])",
+            "mongDoi": [],
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "biggestConflict([5,1,1,5,1], [1,4,5,1,4])",
+            "mongDoi": [
+              5,
+              1,
+              2
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  1,
+                  1,
+                  5,
+                  1
+                ],
+                [
+                  1,
+                  4,
+                  5,
+                  1,
+                  4
+                ]
+              ],
+              "mong": [
+                5,
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "biggestConflict([], [])",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                []
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "biggestConflict([7,1,2,1], [1,7,7,7])",
+            "mongDoi": [
+              1,
+              7,
+              2
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7,
+                  1,
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  7,
+                  7,
+                  7
+                ]
+              ],
+              "mong": [
+                1,
+                7,
+                2
+              ]
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "biggestConflict",
+          "kieu": "(int[] hanh, int[] mai) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] biggestConflict(int[] hanh, int[] mai) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def biggestConflict(self, hanh: List[int], mai: List[int]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting the tickets on which both agree.|||Đếm luôn những phiếu mà hai người giống nhau."
+        },
+        {
+          "loi": "Mixing (1, 4) with (4, 1): the rule that is missing is a different one.|||Gộp (1, 4) với (4, 1): quy định còn thiếu ở hai trường hợp không giống nhau."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "disagreement",
+          "vi": "chỗ lệch nhau"
+        }
+      ]
+    }
+  ]
+}

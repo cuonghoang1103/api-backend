@@ -25,7 +25,7 @@ const taiLieu = doc('gsf301-0-0-tai-lieu', '📚 Course materials & references||
 </ul>
 <h3>⚖️ Legal sources</h3>
 <ul>
-<li>Bộ luật Hàng hải Việt Nam 2015 (Vietnam Maritime Code) — <a href="https://vanban.chinhphu.vn" target="_blank" rel="noopener">Cổng thông tin Chính phủ</a></li>
+<li>Vietnam Maritime Code 2015 (Bộ luật Hàng hải Việt Nam) — <a href="https://vanban.chinhphu.vn" target="_blank" rel="noopener">Government portal</a></li>
 <li>Hague-Visby Rules (1968), Hamburg Rules (1978), Rotterdam Rules (2008) — <a href="https://www.comitemaritime.org" target="_blank" rel="noopener">CMI — Comité Maritime International</a></li>
 </ul>
 <h3>🌐 Official / free documentation</h3>
@@ -510,7 +510,7 @@ const c7 = doc('gsf301-7-1-carrier-liability-conventions', '7.1 — Carrier liab
 <li><strong>General average</strong> — when cargo/ship is deliberately sacrificed to save the voyage (e.g. jettisoning cargo in a storm), the loss is shared proportionally among all cargo interests, not borne solely by the owner of what was lost.</li>
 </ul>
 <h3>Vietnam</h3>
-<p>The <strong>Bộ luật Hàng hải Việt Nam 2015 (Vietnam Maritime Code)</strong> largely follows Hague-Visby principles for carrier liability, package limitation and the carrier's core obligations.</p>
+<p>The <strong>Vietnam Maritime Code 2015 (Bộ luật Hàng hải Việt Nam)</strong> largely follows Hague-Visby principles for carrier liability, package limitation and the carrier's core obligations.</p>
 <div class="callout"><span class="badge">Exam tip</span> If a question asks "which convention removed the nautical-fault exception," the answer is <strong>Hamburg Rules</strong> — that single change is the clearest line dividing the older, carrier-favoring regime from the newer, shipper-favoring one.</div>`,
     `<span class="eyebrow">GSF301 · Chương 7 · Bài 7.1</span>
 <h2>Trách nhiệm người chuyên chở &amp; công ước quốc tế</h2>

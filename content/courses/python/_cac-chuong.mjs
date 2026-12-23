@@ -20,5 +20,6 @@ import S08C from './s08c-lab-quiz.mjs';
 import S09 from './s09-async.mjs';
 import S09B from './s09b-song-song-do.mjs';
 import S09C from './s09c-lab-quiz.mjs';
+import S10 from './s10-du-lieu.mjs';
 
-export default [S00, S01, S02, S03, S04, [...S05, ...S05B, ...S05C, ...S05D], [...S06, ...S06B, ...S06C, ...S06D], [...S07, ...S07B], [...S08, ...S08B, ...S08C], [...S09, ...S09B, ...S09C]];
+export default [S00, S01, S02, S03, S04, [...S05, ...S05B, ...S05C, ...S05D], [...S06, ...S06B, ...S06C, ...S06D], [...S07, ...S07B], [...S08, ...S08B, ...S08C], [...S09, ...S09B, ...S09C], [...S10]];

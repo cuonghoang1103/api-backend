@@ -1888,5 +1888,131 @@
    "$ python3 main.py\n195 prices, sum 195230\nfailed: {50: 'status 500', 77: 'too slow', 100: 'status 500', 150: 'status 500', 200: 'status 500'}\nmost at once: 10 | under 3 s instead of 10: True\nsecond run: 5 calls instead of 200\n$ pytest -q\n...                                                                      [100%]\n3 passed in …s",
    "$ python3 main.py\n195 prices, sum 195230\nfailed: {50: 'status 500', 77: 'too slow', 100: 'status 500', 150: 'status 500', 200: 'status 500'}\nmost at once: 10 | under 3 s instead of 10: True\nsecond run: 5 calls instead of 200\n$ pytest -q\n...                                                                      [100%]\n3 passed in …s"
   ]
+ },
+ "10-1-dau": {
+  "bam": "6dc56a0d3925f2",
+  "ra": [
+   "$ python3 first.py\n[270000  90000 160000] [140000  50000  85000]\n[135000, 45000, 135000, 45000]\nint64 (3,) 260000 86666.7\nfloat64 <U21",
+   "$ python3 first.py\n[270000  90000 160000] [140000  50000  85000]\n[135000, 45000, 135000, 45000]\nint64 (3,) 260000 86666.7\nfloat64 <U21"
+  ]
+ },
+ "10-1-do": {
+  "bam": "6cb73efabe5cb2",
+  "ra": [
+   "$ python3 speed.py\nmore than 10 times as fast: True\nwith three numbers the list wins: True",
+   "$ python3 speed.py\nmore than 10 times as fast: True\nwith three numbers the list wins: True"
+  ]
+ },
+ "10-1-truc": {
+  "bam": "5be3c1075a35df",
+  "ra": [
+   "$ python3 table.py\n(3, 4) 18 [12  7 20] [7 9 8 6]\nper day   : [39 49 41 52]\nper branch: [56 30 95]\n[[31. 31. 27. 35.]\n [18. 18. 20. 12.]\n [51. 51. 54. 54.]]\n[21. 27. 20. 32.]",
+   "$ python3 table.py\n(3, 4) 18 [12  7 20] [7 9 8 6]\nper day   : [39 49 41 52]\nper branch: [56 30 95]\n[[31. 31. 27. 35.]\n [18. 18. 20. 12.]\n [51. 51. 54. 54.]]\n[21. 27. 20. 32.]"
+  ]
+ },
+ "10-1-mat-na": {
+  "bam": "85a64ea0b6ffe4",
+  "ra": [
+   "$ python3 mask.py\n[False  True False  True  True] 3 0.6\n['SM-2' 'SM-4' 'SM-5'] ['SM-2' 'SM-5']\n['ok' 'late' 'ok' 'late' 'late'] SM-4",
+   "$ python3 mask.py\n[False  True False  True  True] 3 0.6\n['SM-2' 'SM-4' 'SM-5'] ['SM-2' 'SM-5']\n['ok' 'late' 'ok' 'late' 'late'] SM-4"
+  ]
+ },
+ "10-1-bay": {
+  "bam": "b615ad74dc8e34",
+  "ra": [
+   "$ python3 traps.py\nview    : [999  20  30  40] | with copy(): [999  20]\noverflow: [-294967296] | int64: [4000000000]\nnan     : nan nan 4.0 False\nmissing : 1 of 3\nmoney   : False | whole dong: True",
+   "$ python3 traps.py\nview    : [999  20  30  40] | with copy(): [999  20]\noverflow: [-294967296] | int64: [4000000000]\nnan     : nan nan 4.0 False\nmissing : 1 of 3\nmoney   : False | whole dong: True"
+  ]
+ },
+ "10-1-lab": {
+  "bam": "76a3d6377f97e4",
+  "ra": [
+   "$ python3 week.py\nbest day : ['Thu' 'Tue' 'Thu']\nover 45  : ['Tue' 'Thu']\nThursday : [ 29 -20  18]\nmissing  : 1\nbest day : ['Thu' 'Wed' 'Thu']\nThursday : [ 29. -14.  18.]",
+   "$ python3 week.py\nbest day : ['Thu' 'Tue' 'Thu']\nover 45  : ['Tue' 'Thu']\nThursday : [ 29 -20  18]\nmissing  : 1\nbest day : ['Thu' 'Wed' 'Thu']\nThursday : [ 29. -14.  18.]"
+  ]
+ },
+ "10-2-doc": {
+  "bam": "85cedb1719b02e",
+  "ra": [
+   "$ python3 make.py\n$ python3 load.py\n   code        day customer    amount\n0     7 2026-12-01      K01  135000.0\n1     8 2026-12-01      K02       NaN\n2     9 2026-12-03      NaN   80000.0 \n\nbranch code        day customer amount\n    HN  007 2026-12-01      K01 135000\n    HN  008 2026-12-01      K02    NaN\n    HN  009 2026-12-03       NA  80000\n   HUE  010 2026-12-02      K01  45000\n   HUE  011 2026-12-09      K03 20.000\nbranch                 str\ncode                   str\nday         datetime64[us]\ncustomer               str\namount                 str",
+   "$ python3 make.py\n$ python3 load.py\n   code        day customer    amount\n0     7 2026-12-01      K01  135000.0\n1     8 2026-12-01      K02       NaN\n2     9 2026-12-03      NaN   80000.0 \n\nbranch code        day customer amount\n    HN  007 2026-12-01      K01 135000\n    HN  008 2026-12-01      K02    NaN\n    HN  009 2026-12-03       NA  80000\n   HUE  010 2026-12-02      K01  45000\n   HUE  011 2026-12-09      K03 20.000\nbranch                 str\ncode                   str\nday         datetime64[us]\ncustomer               str\namount                 str"
+  ]
+ },
+ "10-2-so": {
+  "bam": "724378ea56106c",
+  "ra": [
+   "$ python3 convert.py\n[135000.0, nan, 20.0, nan, 80000.0]\n[135000, <NA>, 20000, <NA>, 80000]\nempty: 1 | not understood: {3: 'see mail'}",
+   "$ python3 convert.py\n[135000.0, nan, 20.0, nan, 80000.0]\n[135000, <NA>, 20000, <NA>, 80000]\nempty: 1 | not understood: {3: 'see mail'}"
+  ]
+ },
+ "10-2-nam-cau": {
+  "bam": "44e7f517356b41",
+  "ra": [
+   "$ python3 questions.py\n1 size      : (5, 3)\n2 types     : {'code': 'str', 'city': 'str', 'amount': 'int64'}\n3 missing   : {'code': 0, 'city': 1, 'amount': 0}\n4 twice     : 1\n5 suspicious: 135 135000 {'HN': 3, 'hn ': 1, nan: 1}",
+   "$ python3 questions.py\n1 size      : (5, 3)\n2 types     : {'code': 'str', 'city': 'str', 'amount': 'int64'}\n3 missing   : {'code': 0, 'city': 1, 'amount': 0}\n4 twice     : 1\n5 suspicious: 135 135000 {'HN': 3, 'hn ': 1, nan: 1}"
+  ]
+ },
+ "10-2-loc": {
+  "bam": "cf3567a1db8748",
+  "ra": [
+   "$ python3 choose.py\n   code  minutes\n2  SM-3      130\n['SM-2', 'SM-4']\nSM-3\n[nan, 'late', 'late', 'late']\n[42, 75, 130, 61]",
+   "$ python3 choose.py\n   code  minutes\n2  SM-3      130\n['SM-2', 'SM-4']\nSM-3\n[nan, 'late', 'late', 'late']\n[42, 75, 130, 61]"
+  ]
+ },
+ "10-2-lab": {
+  "bam": "312c66d8506727",
+  "ra": [
+   "$ python3 make.py\n$ python3 load_month.py\nskipped: Notes\nbranch code        day customer  amount\n    HN  007 2026-12-01      K01  135000\n    HN  008 2026-12-01      K02    <NA>\n    HN  009 2026-12-03       NA   80000\n   HUE  010 2026-12-02      K01   45000\n   HUE  011 2026-12-09      K03   20000\n(5, 5) Int64 280000\nmissing: 1 | twice: 0 | customers: ['K01', 'K02', 'K03', 'NA']\n[135000, None, 20000, None, None]",
+   "$ python3 make.py\n$ python3 load_month.py\nskipped: Notes\nbranch code        day customer  amount\n    HN  007 2026-12-01      K01  135000\n    HN  008 2026-12-01      K02    <NA>\n    HN  009 2026-12-03       NA   80000\n   HUE  010 2026-12-02      K01   45000\n   HUE  011 2026-12-09      K03   20000\n(5, 5) Int64 280000\nmissing: 1 | twice: 0 | customers: ['K01', 'K02', 'K03', 'NA']\n[135000, None, 20000, None, None]"
+  ]
+ },
+ "10-3-thieu": {
+  "bam": "d631d2e99b6237",
+  "ra": [
+   "$ python3 missing.py\nfloat64 [135000.0, 45000.0, nan, 80000.0]\nsum 260000.0 mean 86667.0\n{'DN': 0.0, 'HN': 215000.0}\n{'DN': 0.0, 'HN': 215000.0, nan: 45000.0}\n            sum  count  size\ncity                        \nDN            0      0     1\nHN       215000      2     2\nunknown   45000      1     1",
+   "$ python3 missing.py\nfloat64 [135000.0, 45000.0, nan, 80000.0]\nsum 260000.0 mean 86667.0\n{'DN': 0.0, 'HN': 215000.0}\n{'DN': 0.0, 'HN': 215000.0, nan: 45000.0}\n            sum  count  size\ncity                        \nDN            0      0     1\nHN       215000      2     2\nunknown   45000      1     1"
+  ]
+ },
+ "10-3-nhom": {
+  "bam": "1be5989e49b26b",
+  "ra": [
+   "$ python3 groups.py\n  city  orders   total  late\n0   DN       1   45000     0\n1   HN       3  265000     2\nmonth  2026-11  2026-12     All\ncity                           \nDN           0    45000   45000\nHN       50000   215000  265000\nAll      50000   260000  310000\n[18.9, 50.9, 100.0, 30.2]",
+   "$ python3 groups.py\n  city  orders   total  late\n0   DN       1   45000     0\n1   HN       3  265000     2\nmonth  2026-11  2026-12     All\ncity                           \nDN           0    45000   45000\nHN       50000   215000  265000\nAll      50000   260000  310000\n[18.9, 50.9, 100.0, 30.2]"
+  ]
+ },
+ "10-3-merge": {
+  "bam": "e08cadc25a25bd",
+  "ra": [
+   "$ python3 join.py\n500 instead of 700\nrefused: Merge keys are not unique in right dataset\n[{'customer': 'K02', 'name': 'An'}, {'customer': 'K02', 'name': 'An (new address)'}]\n[{'code': 'SM-3', 'customer': 'K09'}]",
+   "$ python3 join.py\n500 instead of 700\nrefused: Merge keys are not unique in right dataset\n[{'customer': 'K02', 'name': 'An'}, {'customer': 'K02', 'name': 'An (new address)'}]\n[{'code': 'SM-3', 'customer': 'K09'}]"
+  ]
+ },
+ "10-3-excel": {
+  "bam": "d642a857c3192e",
+  "ra": [
+   "$ python3 write.py\n[('008', 's'), ('=1+1', 's'), (45000, 'n')] #,##0",
+   "$ python3 write.py\n[('008', 's'), ('=1+1', 's'), (45000, 'n')] #,##0"
+  ]
+ },
+ "10-3-lab": {
+  "bam": "204d922e63a6f9",
+  "ra": [
+   "$ python3 monthly.py\n region   month  orders  total  late_percent\n centre 2026-12       1  80000         100.0\n  north 2026-11       1  50000           0.0\n  north 2026-12       2 180000          50.0\nunknown 2026-12       1  20000         100.0\nrefused: a city stands twice in the list",
+   "$ python3 monthly.py\n region   month  orders  total  late_percent\n centre 2026-12       1  80000         100.0\n  north 2026-11       1  50000           0.0\n  north 2026-12       2 180000          50.0\nunknown 2026-12       1  20000         100.0\nrefused: a city stands twice in the list"
+  ]
+ },
+ "10-4-vector": {
+  "bam": "19a9c58a2bd7ca",
+  "ra": [
+   "$ python3 nearest.py\n0.97  I want my money back\n0.36  Where is my parcel?\n0.29  The driver was rude",
+   "$ python3 nearest.py\n0.97  I want my money back\n0.36  Where is my parcel?\n0.29  The driver was rude"
+  ]
+ },
+ "10-4-lab": {
+  "bam": "b2fe3cb01b2fe8",
+  "ra": [
+   "$ python3 answer.py\nI want my money back\nNone",
+   "$ python3 answer.py\nI want my money back\nNone"
+  ]
  }
 }

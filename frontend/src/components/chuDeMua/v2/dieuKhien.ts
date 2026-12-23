@@ -112,7 +112,8 @@ export function chayTuyetDong(o: TuyChon): () => void {
     const cu = el && matCu.get(el); if (cu && cu.length === t.h.length) t.h.set(cu);
     datCv(d); ks.host.appendChild(cv); ds.add(d); if (el) { nhoEl.set(el, d); theoCv.set(cv, d); io.observe(cv); } return d;
   };
-  const caoDay = () => Math.min(96, Math.round(h * 0.1)) * (nho() ? 0.55 : 1);
+  /** Lá, hoa, kẹo nhiều màu nên đống cao trông rối hơn tuyết: thấp hơn một phần ba. */
+  const caoDay = () => Math.min(96, Math.round(h * 0.1)) * (nho() ? 0.55 : 1) * (o.vl ? 0.64 : 1);
 
   /** Phần tử cuộn theo trang hay đứng theo màn? */
   const thuoc = (el: HTMLElement): [KhongGian, HTMLElement | null] => { let cuon: HTMLElement | null = null; for (let n: HTMLElement | null = el; n && n !== document.body; n = n.parentElement) { const g = getComputedStyle(n); if (g.position === 'fixed' || g.position === 'sticky') return [MAN, cuon]; if (!cuon && n !== el && /(auto|scroll)/.test(g.overflowY) && n.scrollHeight > n.clientHeight + 4) cuon = n; } return cuon ? [MAN, cuon] : [TR, null]; };

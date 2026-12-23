@@ -27,13 +27,16 @@ export const VAT_LIEU: Record<'dao' | 'tet' | 'la' | 'maQuai' | 'cat' | 'ram' | 
 export function veDongVat(c: C, t: Thanh, v: VatLieu, toi: boolean, a = 0, b = t.h.length - 1) {
   const n = t.h.length, B = v.co * 0.6, T = v.co * 0.42, u0 = Math.max(0, Math.floor((a * DX - v.co) / B)), u1 = Math.ceil((b * DX + v.co) / B); let dinh = 0; for (let i = Math.max(0, a - 3); i <= Math.min(n - 1, b + 3); i++) dinh = Math.max(dinh, t.h[i]);
   const cao = (u: number) => t.h[Math.max(0, Math.min(n - 1, Math.floor(u / DX)))];
-  if (v.min || dinh > v.co * 1.6) for (let i = Math.max(0, a - 4), mo = -1; i <= Math.min(n - 1, b + 4) + 1; i++) { // nền dưới chỗ đống cao, thụt vào trong để không lộ mép
-    const du = i <= Math.min(n - 1, b + 4) && t.h[i] > (v.min ? 0.5 : v.co * 1.2); if (du && mo < 0) mo = i; if (du || mo < 0) continue;
-    const u = (k: number) => (k + 0.5) * DX, y = (k: number) => t.y + nenThanh(t, u(k)); c.beginPath(); c.moveTo(t.x + u(mo), y(mo)); for (let k = mo; k < i; k++) c.lineTo(t.x + u(k), y(k) - t.h[k] + (v.min ? 0 : v.co * 0.85)); c.lineTo(t.x + u(i - 1), y(i - 1)); c.closePath(); c.fillStyle = v.nen[toi ? 0 : 1]; c.fill(); mo = -1;
+  if (v.min || dinh > v.co * 1.8) for (let i = Math.max(0, a - 4), mo = -1; i <= Math.min(n - 1, b + 4) + 1; i++) { // nền dưới chỗ đống cao, thụt vào trong để không lộ mép
+    const du = i <= Math.min(n - 1, b + 4) && t.h[i] > (v.min ? 0.5 : v.co * 1.5); if (du && mo < 0) mo = i; if (du || mo < 0) continue;
+    const u = (k: number) => (k + 0.5) * DX, y = (k: number) => t.y + nenThanh(t, u(k)); c.beginPath(); c.moveTo(t.x + u(mo), y(mo)); for (let k = mo; k < i; k++) c.lineTo(t.x + u(k), y(k) - t.h[k] + (v.min ? 0 : v.co * 1.15)); c.lineTo(t.x + u(i - 1), y(i - 1)); c.closePath(); c.fillStyle = v.nen[toi ? 0 : 1]; c.fill(); mo = -1;
   }
   for (let l = 0; l * T < dinh; l++) for (let k = u0; k <= u1; k++) {
-    const s = l * 997 + k + t.hat * 13, u = (k + 0.5 + (l % 2) * 0.5) * B + (ngau(s, 1) - 0.5) * B * 0.9, h = l * T + ngau(s, 2) * T * 1.4 + 0.5; if (u < 2 || u > t.w - 2 || h > cao(u) || (v.min && (ngau(s, 7) > 0.2 || (l > 0 && h < cao(u) - v.co * 0.7)))) continue;
-    dat(c, layHinh(v.hinh, Math.floor(ngau(s, 3) * 97), v.co), t.x + u, t.y + nenThanh(t, u) - h - v.co * 0.12, v.co * (0.85 + 0.3 * ngau(s, 4)), ngau(s, 5) * TAU, 0.62 + 0.38 * ngau(s, 6));
+    const q = l * 997 + k + t.hat * 13, u = (k + 0.5 + (l % 2) * 0.5) * B + (ngau(q, 1) - 0.5) * B * 0.9, h = l * T + ngau(q, 2) * T * 1.4 + 0.5, dc = cao(u); if (u < 2 || u > t.w - 2 || h > dc) continue;
+    if (v.min && (ngau(q, 7) > 0.2 || (l > 0 && h < dc - v.co * 0.7))) continue;
+    // đống dày: hạt to nhỏ lẫn, thỉnh thoảng một hình to; mép trên tơi, càng gần đỉnh càng thưa
+    const day = dc > v.co * 1.5; if (day && !v.min && h > dc - v.co * 1.1 && ngau(q, 8) < 0.5) continue; const co = v.co * (!day ? 0.8 + 0.4 * ngau(q, 4) : ngau(q, 9) > 0.975 ? 1.75 : 0.6 + 0.75 * ngau(q, 4) ** 1.6);
+    dat(c, layHinh(v.hinh, Math.floor(ngau(q, 3) * 97), v.co), t.x + u, t.y + nenThanh(t, u) - h - v.co * 0.12, co, ngau(q, 5) * TAU, 0.62 + 0.38 * ngau(q, 6));
   }
 }
 function bo(c: C, x: number, y: number, r: number, hat: number, goc: number, v: VatLieu, toi: boolean) {

@@ -10,6 +10,8 @@ def chep(noi):
     ds = sorted(glob.glob(f'{LUU}/duyet-*.db'))
     if not ds:
         raise SystemExit('Chưa có bản sao lưu nào.')
+    if not os.path.exists(f'{LUU}/cai-dat.zip'):
+        raise SystemExit('Thiếu sao-luu/cai-dat.zip. Lấy van_hanh.py bản mới ở bài 8.7, rồi chạy: python3 van_hanh.py sao-luu')
     for t in [ds[-1], f'{LUU}/cai-dat.zip']:
         ra = f'{noi}/{os.path.basename(t)}'
         shutil.copy(t, ra + '.tam')

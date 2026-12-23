@@ -64,8 +64,8 @@
           "code": "-- co-dung-mini.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- co-dung-mini.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE log (id int PRIMARY KEY, ticket int, action text, at timestamp, unchanged boolean);\nINSERT INTO log VALUES\n (1, 801, 'opened', '2027-01-26 09:00:00', NULL), (2, 801, 'sent', '2027-01-26 09:00:41', true), (3, 802, 'opened', '2027-01-26 09:05:00', NULL), (4, 802, 'sent', '2027-01-26 09:06:10', false),\n (5, 803, 'opened', '2027-01-27 10:00:00', NULL), (6, 803, 'sent', '2027-01-27 10:00:05', true), (7, 804, 'opened', '2027-01-28 10:00:00', NULL), (8, 804, 'sent', '2027-01-28 10:00:30', true),\n (9, 901, 'opened', '2027-02-22 08:10:00', NULL), (10, 901, 'sent', '2027-02-22 08:10:03', true), (11, 902, 'opened', '2027-02-22 09:00:00', NULL), (12, 902, 'opened', '2027-02-22 09:20:00', NULL), (13, 902, 'sent', '2027-02-22 09:20:04', true),\n (14, 903, 'opened', '2027-02-23 11:00:00', NULL), (15, 903, 'sent', '2027-02-23 11:00:50', true), (16, 904, 'opened', '2027-02-23 12:00:00', NULL);\n"
         }
       ],
-      "solutionExplanationHtml": "<p>\"Sent unchanged\" went up, and it looked like praise for the machine. This second column shows what it was.</p>",
-      "solutionExplanationHtmlVi": "<p>\"Gửi nguyên\" tăng lên, và trông như lời khen cho máy. Cột thứ hai này cho thấy thật ra nó là gì.</p>",
+      "solutionExplanationHtml": "<p>\"Sent unchanged\" can stand still for weeks while this second column grows. It does not say why people have become faster. It tells you when to sit down next to them.</p>",
+      "solutionExplanationHtmlVi": "<p>\"Gửi nguyên\" có thể đứng yên suốt mấy tuần trong khi cột thứ hai này lớn dần. Nó không nói vì sao người ta nhanh hơn. Nó báo cho bạn lúc nào nên ngồi xuống cạnh họ.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {

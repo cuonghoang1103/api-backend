@@ -36,7 +36,7 @@ WHAT IT COST    Every one was caught by a person. I changed one line of code and
 WHAT I NEED     The team leader can stop drafts for one group (here: a depot)
                 by herself, at once, without a new version.
 WHAT I DO NOT KNOW  Whether other customers have such a group. I asked the nine others:
-                2 say yes (a warehouse, a language), 4 no, 3 have not answered.
+                1 says yes (a warehouse), 5 no, 3 have not answered.
 WHAT WE DO UNTIL THEN  The line of code. It stands in the playbook.
 WHO TO ASK      Hanh. She has agreed to a call of 20 minutes.
 
@@ -51,7 +51,7 @@ TỐN GÌ          Câu nào cũng được người chặn lại. Mình sửa m
 CẦN GÌ          Trưởng nhóm tự ngừng câu nháp cho một nhóm (ở đây là một kho),
                 ngay lúc đó, không cần bản mới.
 CHƯA BIẾT       Khách khác có nhóm nào như vậy không. Đã hỏi chín bạn kia:
-                2 có (một nhà kho, một ngôn ngữ), 4 không, 3 chưa trả lời.
+                1 có (một nhà kho), 5 không, 3 chưa trả lời.
 TRONG LÚC CHỜ   Vẫn dùng dòng mã đó. Có ghi trong playbook.
 HỎI AI          Chị Hạnh. Chị đồng ý nói chuyện 20 phút.
 

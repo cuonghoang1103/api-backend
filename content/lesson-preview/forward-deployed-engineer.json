@@ -12224,7 +12224,7 @@
   "fde-10-2-co-dung-that-khong": {
    "trangThai": "da-soat",
    "vi": {
-    "cauHoi": "Bạn đi được năm tuần. Không ai sửa một dòng mã, mà câu nháp được gửi nguyên nhiều hơn và bị bỏ ít hơn. Bạn mừng hay lo?",
+    "cauHoi": "Bạn đi được năm tuần. \"Gửi nguyên\" tuần đầu là 78 trên 100, tuần này là 83: chẳng đổi gì mấy. Vậy là mọi thứ vẫn ổn chứ?",
     "noiLienTuong": {
      "cau": [
       {
@@ -12253,8 +12253,8 @@
          ]
         },
         {
-         "ten": "Con số kể sự thật",
-         "mau": "trong đó có đọc — 60.0",
+         "ten": "Con số nằm sau nó",
+         "mau": "trong đó nhìn từ 8 giây trở lên — 60.0",
          "truong": [
           {
            "v": "",
@@ -12269,7 +12269,7 @@
     },
     "cauHoi3": [
      {
-      "hoi": "Thời gian chờ trung bình tăng gấp đôi. Nhìn vào đâu tiếp theo?",
+      "hoi": "Thời gian chờ trung bình tăng gần gấp đôi. Nhìn vào đâu tiếp theo?",
       "dapAn": [
        "Vào tốc độ máy chủ",
        "Theo từng nhân viên",
@@ -12301,7 +12301,7 @@
     ]
    },
    "en": {
-    "cauHoi": "You left five weeks ago. Nobody has changed a line of code, and more drafts are sent unchanged, fewer rejected. Are you glad or worried?",
+    "cauHoi": "You left five weeks ago. \"Sent unchanged\" was 78 of 100 in the first week and is 83 now: hardly a change. So is everything all right?",
     "noiLienTuong": {
      "cau": [
       {
@@ -12330,8 +12330,8 @@
          ]
         },
         {
-         "ten": "The number that tells the truth",
-         "mau": "of these, really read — 60.0",
+         "ten": "The number behind it",
+         "mau": "looked at for 8 seconds or longer — 60.0",
          "truong": [
           {
            "v": "",
@@ -12346,11 +12346,11 @@
     },
     "dichTu": {
      "drafts sent unchanged, of 100 — 82.0": "câu nháp gửi nguyên, trên 100 — 82.0",
-     "of these, really read — 60.0": "trong đó có đọc — 60.0"
+     "looked at for 8 seconds or longer — 60.0": "trong đó nhìn từ 8 giây trở lên — 60.0"
     },
     "cauHoi3": [
      {
-      "hoi": "The mean waiting time has doubled. Where do you look next?",
+      "hoi": "The mean waiting time has nearly doubled. Where do you look next?",
       "dapAn": [
        "At the speed of the server",
        "At each single agent",
@@ -12565,7 +12565,7 @@
        "muc": [
         {
          "ten": "Mang theo",
-         "mau": "MANG THEO: 16 tệp, 669 dòng",
+         "mau": "MANG THEO: 16 tệp, 673 dòng",
          "truong": [
           {
            "v": "",
@@ -12642,7 +12642,7 @@
        "muc": [
         {
          "ten": "Take along",
-         "mau": "TAKE ALONG: 16 files, 669 lines",
+         "mau": "TAKE ALONG: 16 files, 673 lines",
          "truong": [
           {
            "v": "",
@@ -12667,7 +12667,7 @@
      ]
     },
     "dichTu": {
-     "TAKE ALONG: 16 files, 669 lines": "MANG THEO: 16 tệp, 669 dòng",
+     "TAKE ALONG: 16 files, 673 lines": "MANG THEO: 16 tệp, 673 dòng",
      "WRITE AGAIN: 6 files, 132 lines": "VIẾT LẠI: 6 tệp, 132 dòng"
     },
     "cauHoi3": [

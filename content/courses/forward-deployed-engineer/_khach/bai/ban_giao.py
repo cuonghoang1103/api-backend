@@ -19,6 +19,8 @@ def soat_giu(ds):
             yield f"{ten}: không có tệp {r['xem_o_dau']}"
         if not r['thu_lan_cuoi']:
             yield f'{ten}: chưa ai làm thử'
+        elif r['ai_thu'] != giu:
+            yield f"{ten}: {r['ai_thu'] or 'không rõ ai'} đã thử, còn {giu} thì chưa"
         elif (NGAY_CUOI - date.fromisoformat(r['thu_lan_cuoi'])).days > 7:
             yield f"{ten}: thử lần cuối ngày {r['thu_lan_cuoi']}, cũ quá một tuần"
 

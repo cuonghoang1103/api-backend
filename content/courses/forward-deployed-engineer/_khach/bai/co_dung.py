@@ -37,13 +37,13 @@ def theo_tuan(ds):
         n = nhom[t]
         co = [x for x in n if x['nhap']]
         moi_ngay = [len({x['ai'] for x in n if x['ngay'] == d}) for d in {x['ngay'] for x in n}]
-        yield t, len(n), tb([x['cho'] for x in n]), min(moi_ngay), pct([x['nguyen'] for x in co]), pct([x['sai'] for x in co]), pct([x['voi'] for x in co]), pct([x['hoi_lai'] for x in n])
+        yield t, len(n), len(co), tb([x['cho'] for x in n]), min(moi_ngay), pct([x['nguyen'] for x in co]), pct([x['sai'] for x in co]), pct([x['voi'] for x in co]), pct([x['hoi_lai'] for x in n])
 
 if __name__ == '__main__':
     ds = luot(sys.argv[1] if len(sys.argv) > 1 else 'nam-tuan.db')
-    print('tuần từ   phiếu  phút chờ  ít nhất mấy người mở   gửi nguyên  bỏ vì sai  gửi dưới 8 giây  hỏi lại')
-    for t, n, cho, nguoi, nguyen, sai, voi, lai in theo_tuan(ds):
-        print(f'{t:%d/%m}  {n:7}  {cho:8.1f}  {nguoi:12}         {nguyen:9}%  {sai:8}%  {voi:13}%  {lai:7}%')
+    print('tuần từ   phiếu  câu nháp  phút chờ  ít nhất mấy người mở   gửi nguyên  bỏ vì sai  gửi dưới 8 giây  hỏi lại')
+    for t, n, nhap, cho, nguoi, nguyen, sai, voi, lai in theo_tuan(ds):
+        print(f'{t:%d/%m}  {n:7}  {nhap:8}  {cho:8.1f}  {nguoi:12}         {nguyen:9}%  {sai:8}%  {voi:13}%  {lai:7}%')
     print('\nphút chờ theo giờ khách nhắn')
     print('tuần từ   ' + '  '.join(f'{k[0]:>12}' for k in KHUNG))
     for t in sorted({x['tuan'] for x in ds}):

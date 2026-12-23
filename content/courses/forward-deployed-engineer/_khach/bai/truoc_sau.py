@@ -21,7 +21,7 @@ def sau(tep, tu):
     ds = [x for x in luot(tep) if x['ngay'] >= tu and x['gio'] < 17.5]
     nhap = [x for x in ds if x['nhap']]
     return {'phieu': len(ds), 'ngay': len({x['ngay'] for x in ds}), 'cho': [x['cho'] for x in ds], 'hoi_lai': [x['hoi_lai'] for x in ds],
-            'nguyen': pct([x['nguyen'] for x in nhap]), 'doc': pct([x['nguyen'] and not x['voi'] for x in nhap])}
+            'nguyen': pct([x['nguyen'] for x in nhap]), 'nhin': pct([x['nguyen'] and not x['voi'] for x in nhap])}
 
 if __name__ == '__main__':
     tep, tu = (sys.argv[1:] + ['nam-tuan.db', '2027-02-15'][len(sys.argv) - 1:])[:2]
@@ -29,6 +29,6 @@ if __name__ == '__main__':
     giua = lambda ds: sorted(ds)[len(ds) // 2]
     print(f"{'':34}{'tháng 11/2026':>15}{'từ ' + tu[8:] + '/' + tu[5:7]:>12}{'mục tiêu':>12}")
     for ten, x, y, muc in (('phiếu mỗi ngày', a['phieu'] / a['ngay'], b['phieu'] / b['ngay'], ''), ('phút chờ, trung bình', tb(a['cho']), tb(b['cho']), '15'), ('phút chờ, phiếu đứng giữa', giua(a['cho']), giua(b['cho']), ''),
-                           ('hỏi lại trong 6 giờ, trên 100', 100 * tb(a['hoi_lai']), 100 * tb(b['hoi_lai']), 'không tăng'), ('câu nháp gửi nguyên, trên 100', None, b['nguyen'], '70'), ('  trong đó có đọc', None, b['doc'], '')):
+                           ('hỏi lại trong 6 giờ, trên 100', 100 * tb(a['hoi_lai']), 100 * tb(b['hoi_lai']), 'không tăng'), ('câu nháp gửi nguyên, trên 100', None, b['nguyen'], '70'), ('  trong đó nhìn từ 8 giây trở lên', None, b['nhin'], '')):
         print(f"{ten:34}{'—' if x is None else f'{x:.1f}':>15}{y:>12.1f}{muc:>12}")
     print(f"đếm trên {a['phieu']} và {b['phieu']} phiếu, tới trong khoảng 8:00 tới 17:30")

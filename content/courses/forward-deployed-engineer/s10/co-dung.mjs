@@ -1,11 +1,11 @@
-/** 10.2 — Năm tuần GIẢ LẬP sau khi rời đi: số đẹp lên mà việc tệ đi; giờ trưa không ai trực; gửi dưới 8 giây; so trước và sau cho thật thà. */
+/** 10.2 — Năm tuần GIẢ LẬP sau khi rời đi: "gửi nguyên" đứng yên, mà số câu được nhìn từ 8 giây trở lên tụt từ 75 xuống 53; giờ trưa không ai trực; so trước và sau cho thật thà. */
 import { bai, bang, bash, bay, cauAnh, chu, cl, cs, da, fd, py, ra, tap, thuatNgu, tomTat } from '../_chung.mjs';
 import { CODE, OUT } from '../_ma.mjs';
 
 export default bai({
   slug: 'fde-10-2-co-dung-that-khong', chuong: 10, so: '10.2',
   en: 'Is it really used?', vi: 'Có ai dùng thật không?',
-  moTa: 'Five weeks after you left, every quality number is better than ever. That is the bad news.|||Năm tuần sau khi bạn đi, con số chất lượng nào cũng đẹp hơn bao giờ hết. Đó mới là tin xấu.',
+  moTa: 'Five weeks after you left, the number that everybody watches has not moved. Something behind it has.|||Năm tuần sau khi bạn đi, con số mà ai cũng nhìn vẫn đứng yên. Thứ nằm sau nó thì không.',
   L: (t, en) => `
 <p class="lead">${t(
     'Monday, 1 March 2027. You have been gone for five weeks. Dung writes: "Everybody uses it, it is great!" You are glad, and you do not believe him. Not because he is lying. He sees the page open on four screens. Open is not used, and used is not read.',
@@ -21,19 +21,20 @@ ${da('<code>nam_tuan.py</code>', py(CODE['nam_tuan.py']))}
 ${py(CODE['co_dung.py'])}
 ${bash('python3 nam_tuan.py\npython3 co_dung.py nam-tuan.db')}
 ${ra(OUT['10_nam_tuan'] + '\n\n' + OUT['10_co_dung'])}
-${en ? '<p class="ghi-chu">Columns: week from · tickets · minutes of waiting · smallest number of people who opened it on a day · of 100 drafts sent unchanged · rejected as wrong · <strong>sent in under 8 seconds</strong> · asked again within 6 hours, of 100 tickets. Second table: waiting by the hour at which the customer wrote. (4 to 10 February: closed for Tet. The week of 8 February has three days.)</p>' : ''}
-<p>${t('First read it as you would on a good day. All four people use it every day: the criterion of lesson 2.4 is met. Sent unchanged: {{q5_nguyen}} of 100, goal 70. Rejected as wrong: only {{q5_sai}}. The assistant has never been so good, and nobody has changed a line.', 'Trước hết hãy đọc như vào một ngày đẹp trời. Ngày nào cả bốn người cũng dùng: đạt tiêu chí ở bài 2.4. Gửi nguyên: {{q5_nguyen}} trên 100, mục tiêu 70. Bỏ vì sai: chỉ còn {{q5_sai}}. Trợ lý chưa bao giờ giỏi như vậy, mà có ai sửa dòng mã nào đâu.')}</p>
-<p>${t('That last half-sentence should wake you up. A number that improves by itself has a reason, and you do not know it yet.', 'Nửa câu cuối phải làm bạn tỉnh hẳn. Con số tự nhiên đẹp lên thì phải có lý do, và bạn chưa biết lý do đó.')}</p>
+${en ? '<p class="ghi-chu">Columns: week from · tickets · drafts · minutes of waiting · smallest number of people who opened it on a day · of 100 drafts sent unchanged · rejected as wrong · <strong>sent in under 8 seconds</strong> · asked again within 6 hours, of 100 tickets. Second table: waiting by the hour at which the customer wrote. (4 to 10 February: closed for Tet. The week of 8 February has three days.)</p>' : ''}
+<p>${t('First look where everybody looks: sent unchanged, of 100. {{q1_nguyen}}, {{q2_nguyen}}, {{q3_nguyen}}, {{q4_nguyen}}, {{q5_nguyen}}. The goal was 70. With {{q1_nhap}} drafts, as in the first week, such a number moves by {{q_ngau}} up or down through chance alone. So nothing has changed. All four people open the page every day, the criterion of lesson 2.4 is met. Whoever reads the report on Friday is content.', 'Trước hết hãy nhìn vào chỗ ai cũng nhìn: gửi nguyên, trên 100 câu. {{q1_nguyen}}, {{q2_nguyen}}, {{q3_nguyen}}, {{q4_nguyen}}, {{q5_nguyen}}. Mục tiêu là 70. Với {{q1_nhap}} câu nháp như tuần đầu thì riêng may rủi đã làm con số đó lên xuống {{q_ngau}} điểm. Vậy là chẳng có gì thay đổi. Ngày nào cả bốn người cũng mở trang, đạt tiêu chí ở bài 2.4. Ai đọc báo cáo thứ Sáu cũng yên tâm.')}</p>
+<p>${t('A number that stands still can still hide a change. It only says how often the button was pressed. Not after what.', 'Con số đứng yên vẫn có thể che một thay đổi. Nó chỉ nói cái nút được bấm bao nhiêu lần. Nó không nói trước khi bấm đã có chuyện gì.')}</p>
 
-<h3>${t('The first shirt: nobody reads any more', 'Cái áo thứ nhất: không ai đọc nữa')}</h3>
-<p>${t('Sent in under 8 seconds: {{q1_voi}} of 100 in the first week, {{q5_voi}} in the fifth. In that time you cannot read a draft of thirty words, you can only press. So "sent unchanged" is no longer a compliment. It is a habit.', 'Gửi dưới 8 giây: tuần đầu {{q1_voi}} trên 100, tuần thứ năm {{q5_voi}}. Chừng đó thời gian không đủ đọc một câu nháp ba mươi chữ, chỉ đủ để bấm. Vậy "gửi nguyên" không còn là lời khen. Nó là thói quen.')}</p>
-<p>${t('Remember how lesson 2.4 asked: how could I reach this number without helping anybody? Here is the answer, and nobody was even cheating. The machine was right for weeks, so the eyes became lazy. This happens to pilots, to doctors, and to you when you accept code from an AI.', 'Nhớ câu hỏi ở bài 2.4: làm sao đạt con số này mà chẳng giúp được ai? Đây là câu trả lời, mà còn không ai cố ý gian. Máy đúng suốt mấy tuần nên mắt người lười đi. Phi công cũng vậy, bác sĩ cũng vậy, và bạn cũng vậy mỗi khi bấm nhận mã của AI.')}</p>
+<h3>${t('The first shirt: a look that gets shorter', 'Cái áo thứ nhất: cái nhìn ngắn dần')}</h3>
+<p>${t('Now take away the drafts that were sent in under 8 seconds: {{q1_voi}} of 100 in the first week, {{q5_voi}} in the fifth. What is left are the drafts that somebody looked at for at least 8 seconds before sending them unchanged: {{q1_nhin}} of 100 in the first week, in the fifth only {{q5_nhin}}. The same green number, and nearly one third of the looking is gone.', 'Giờ bỏ ra những câu gửi đi chưa tới 8 giây: tuần đầu {{q1_voi}} trên 100, tuần thứ năm {{q5_voi}}. Còn lại là những câu được nhìn ít nhất 8 giây rồi mới gửi nguyên: tuần đầu {{q1_nhin}} trên 100, tuần thứ năm chỉ còn {{q5_nhin}}. Vẫn con số xanh đó, mà gần một phần ba cái nhìn đã biến mất.')}</p>
+<p>${t('Why? <strong>The log does not say.</strong> Perhaps the machine was right for weeks and the eyes became lazy. That happens to pilots, to doctors, and to you when you accept code from an AI. Perhaps they press quickly because a pile from noon is waiting at 13:30 (you will see it in a moment). A number says that they are faster. To learn why, you have to sit down next to them and ask.', 'Vì sao? <strong>Nhật ký không nói.</strong> Có lẽ máy đúng suốt mấy tuần nên mắt người lười đi. Phi công cũng vậy, bác sĩ cũng vậy, và bạn cũng vậy mỗi khi bấm nhận mã của AI. Cũng có lẽ họ bấm nhanh vì 13:30 có cả đống phiếu buổi trưa đang chờ (lát nữa bạn sẽ thấy). Con số nói là họ nhanh hơn. Muốn biết vì sao thì phải ngồi xuống cạnh họ mà hỏi.')}</p>
+<p>${t('And be fair in the other direction, too. 8 seconds is our assumption for thirty words. Under it nobody can have read the draft. Above it we know only that the page was open: perhaps the person was reading, perhaps she was on the telephone.', 'Và cũng công bằng theo chiều kia. 8 giây là giả định của mình cho ba mươi chữ. Dưới mức đó thì không ai đọc kịp câu nháp. Trên mức đó, ta chỉ biết là trang đang mở: có thể người ta đang đọc, cũng có thể đang nghe điện thoại.')}</p>
 
 <h3>${t('The second shirt: noon', 'Cái áo thứ hai: buổi trưa')}</h3>
-<p>${t('Waiting has doubled, from {{q1_cho}} to {{q5_cho}} minutes. If you stop here, you say "they are slower" and offend four people. Look at the second table. In the morning {{q5_sang}} minutes, in the afternoon {{q5_chieu}}: as good as ever. Between 11:30 and 13:30: {{q5_trua}}. Since Tet, nobody is on duty at noon.', 'Thời gian chờ tăng gấp đôi, từ {{q1_cho}} lên {{q5_cho}} phút. Dừng ở đây thì bạn sẽ nói "mọi người chậm đi", và làm mếch lòng bốn người. Nhìn bảng thứ hai. Buổi sáng {{q5_sang}} phút, buổi chiều {{q5_chieu}}: vẫn tốt như cũ. Từ 11:30 tới 13:30: {{q5_trua}}. Từ sau Tết, buổi trưa không có ai trực.')}</p>
+<p>${t('Waiting has nearly doubled, from {{q1_cho}} to {{q5_cho}} minutes. If you stop here, you say "they are slower" and offend four people. Look at the second table. In the morning {{q5_sang}} minutes, in the afternoon {{q5_chieu}}: as good as ever. Between 11:30 and 13:30: {{q5_trua}}. Since Tet, nobody is on duty at noon.', 'Thời gian chờ tăng gần gấp đôi, từ {{q1_cho}} lên {{q5_cho}} phút. Dừng ở đây thì bạn sẽ nói "mọi người chậm đi", và làm mếch lòng bốn người. Nhìn bảng thứ hai. Buổi sáng {{q5_sang}} phút, buổi chiều {{q5_chieu}}: vẫn tốt như cũ. Từ 11:30 tới 13:30: {{q5_trua}}. Từ sau Tết, buổi trưa không có ai trực.')}</p>
 <p>${t('Nobody decided that either. The duty plan hung on the wall until 3 February, and after the holidays nobody wrote a new one. The software has nothing to do with it, and it can do nothing about it. You had said so in December: two thirds of the goal depend on Hanh’s duty plan.', 'Cũng chẳng ai quyết định chuyện đó. Lịch trực dán trên tường tới ngày 3/2, rồi nghỉ Tết xong không ai viết tờ mới. Phần mềm không gây ra, và cũng không sửa được. Hồi tháng Mười Hai bạn đã nói rồi: hai phần ba mục tiêu nằm ở lịch trực của chị Hạnh.')}</p>
 ${bang([t('What you see', 'Thấy gì'), t('Easy, and wrong', 'Dễ, mà sai'), t('Helps', 'Có ích')], [
-    [t('Sent without reading', 'Gửi mà không đọc'), t('A warning window: "Have you really read it?" After two days they click that away, too', 'Thêm hộp hỏi "Bạn đã đọc chưa?". Hai ngày sau là họ bấm bỏ luôn cả nó'), t('Hanh shows the team one wrong answer that went out like this. Once a day the page may ask for one draft: "right or wrong, and why?"', 'Chị Hạnh cho cả nhóm xem một câu sai đã lọt đi theo kiểu đó. Mỗi ngày một lần, trang hỏi về một câu nháp: "đúng hay sai, vì sao?"')],
+    [t('Sent after a very short look', 'Gửi sau một cái nhìn rất ngắn'), t('A warning window: "Have you really read it?" After two days they click that away, too', 'Thêm hộp hỏi "Bạn đã đọc chưa?". Hai ngày sau là họ bấm bỏ luôn cả nó'), t('Hanh shows the team one wrong answer that went out like this. Once a day the page may ask for one draft: "right or wrong, and why?"', 'Chị Hạnh cho cả nhóm xem một câu sai đã lọt đi theo kiểu đó. Mỗi ngày một lần, trang hỏi về một câu nháp: "đúng hay sai, vì sao?"')],
     [t('Noon without duty', 'Trưa không ai trực'), t('Let the machine answer alone at noon', 'Trưa thì cho máy tự trả lời'), t('A new piece of paper on the wall, with a name for each day', 'Một tờ giấy mới trên tường, mỗi ngày một cái tên')],
     [t('A week with three days', 'Một tuần chỉ có ba ngày'), t('Compare it with the others', 'Đem so với các tuần khác'), t('Leave it out, and say so', 'Bỏ nó ra, và nói rõ là đã bỏ')],
   ])}
@@ -44,7 +45,7 @@ ${bang([t('What you see', 'Thấy gì'), t('Easy, and wrong', 'Dễ, mà sai'), 
 ${da('<code>truoc_sau.py</code>', py(CODE['truoc_sau.py']))}
 ${bash('python3 truoc_sau.py')}
 ${ra(OUT['10_truoc_sau'])}
-${en ? '<p class="ghi-chu">November 2026 · from 15 February · goal. Tickets a day; waiting, mean; waiting, the ticket in the middle; asked again within 6 hours, of 100; drafts sent unchanged, of 100; <em>of these, really read</em>. Counted on {{phieu}} and {{ts_phieu}} tickets.</p>' : ''}
+${en ? '<p class="ghi-chu">November 2026 · from 15 February · goal. Tickets a day; waiting, mean; waiting, the ticket in the middle; asked again within 6 hours, of 100; drafts sent unchanged, of 100; <em>of these, looked at for 8 seconds or longer</em>. Counted on {{phieu}} and {{ts_phieu}} tickets.</p>' : ''}
 ${chu(t(`Did it help?                                                 to Dung, 1 March
 
 Yes. Customers wait {{ts_cho}} minutes instead of {{cho}}. We had promised 15, and we had
@@ -67,7 +68,7 @@ ${bay(t('Trap — the survey.', 'Bẫy — phiếu khảo sát.'), t(
     '"Bạn hài lòng với trợ lý ở mức nào, 1 tới 5?" Trung bình: 4,6. Bốn người dễ thương vừa dễ thương với bạn. Khảo sát đo xem người ta có quý bạn không. Hãy hỏi về lần gần nhất: "Lần gần nhất em bỏ câu nháp là khi nào? Nó sai chỗ nào?" Ai không trả lời được thì lâu rồi không đọc.'))}
 <p>${t('Products with thousands of users draw curves of how many stay. With four users you do not need a curve. You need a chair next to them.', 'Sản phẩm có hàng nghìn người dùng thì vẽ đường cong xem bao nhiêu người ở lại. Có bốn người dùng thì bạn không cần đường cong. Bạn cần một cái ghế cạnh họ.')}</p>
 ${cauAnh([
-    ['The number got better and nobody touched the code. That worries me.', 'Con số đẹp lên mà không ai sửa mã. Vậy mới đáng lo.', 'Everybody else is celebrating', 'Khi mọi người khác đang mừng'],
+    ['The number has not moved. What is behind it has.', 'Con số vẫn đứng yên. Thứ nằm sau nó thì đã khác.', 'Everybody else is content with the report', 'Khi mọi người khác đều yên tâm với báo cáo'],
     ['When did you last throw a draft away?', 'Lần gần nhất em bỏ một câu nháp là khi nào?', 'Instead of a survey', 'Thay cho phiếu khảo sát'],
     ['It helped, but I cannot say how much of it was the software.', 'Có giúp, nhưng em không dám nói bao nhiêu phần là nhờ phần mềm.', 'Reporting a result honestly', 'Khi báo kết quả cho thật thà'],
   ], en)}
@@ -81,7 +82,7 @@ ${thuatNgu([
   ], en)}
 ${tomTat([
     t('Open is not used. Used is not read.', 'Đang mở chưa phải đang dùng. Đang dùng chưa phải có đọc.'),
-    t('A number that improves by itself needs a reason.', 'Con số tự đẹp lên thì phải có lý do.'),
+    t('A number that stands still can hide a change.', 'Con số đứng yên vẫn có thể che một thay đổi.'),
     t('Say also what your comparison does not prove.', 'Nói luôn điều mà phép so của bạn không chứng minh.'),
   ], en)}
 <p>${t('Next', 'Bài tiếp')}: ${fd('fde-10-3-ban-giao', t('10.3 the handover', '10.3 buổi bàn giao'))}.</p>`,

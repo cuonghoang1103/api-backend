@@ -177,14 +177,15 @@ for k_, ten_ in (('bac', 'Bắc'), ('nam', 'Nam'), ('dong', 'Đông')):
 S['p_som_tong'] = sum(S[f'p_{k_}_som'] for k_ in ('bac', 'nam', 'dong')); S['p_phieu_tong'] = sum(S[f'p_{k_}_phieu'] for k_ in ('bac', 'nam', 'dong')); S['p_som_pct'] = round(100 * S['p_som_tong'] / S['p_phieu_tong'])
 S['n_ten'], S['n_ma'] = (int(x) for x in re.search(r'đọc được: (\d+) tên shop, (\d+) mã đơn', OUT['9_chuan_bi']).groups())
 # chương 10
-S['q_phieu'] = int(OUT['10_nam_tuan'].split()[0]); q_ = re.findall(r'^(\d\d)/\d\d +(\d+) +([\d.]+) +(\d+) +(\d+)% +(\d+)% +(\d+)% +(\d+)%', OUT['10_co_dung'], re.M); assert len(q_) == 5
-for i_, r_ in enumerate(q_, 1): S[f'q{i_}_cho'], S[f'q{i_}_nguyen'], S[f'q{i_}_sai'], S[f'q{i_}_voi'], S[f'q{i_}_lai'] = float(r_[2]), *(int(r_[j]) for j in (4, 5, 6, 7))
+S['q_phieu'] = int(OUT['10_nam_tuan'].split()[0]); q_ = re.findall(r'^(\d\d)/\d\d +(\d+) +(\d+) +([\d.]+) +(\d+) +(\d+)% +(\d+)% +(\d+)% +(\d+)%', OUT['10_co_dung'], re.M); assert len(q_) == 5
+for i_, r_ in enumerate(q_, 1): S[f'q{i_}_cho'], S[f'q{i_}_nguyen'], S[f'q{i_}_sai'], S[f'q{i_}_voi'], S[f'q{i_}_lai'] = float(r_[3]), *(int(r_[j]) for j in (5, 6, 7, 8)); S[f'q{i_}_nhin'] = S[f'q{i_}_nguyen'] - S[f'q{i_}_voi']; S[f'q{i_}_nhap'] = int(r_[2])
+S['q_ngau'] = round(196 * (S['q1_nguyen'] / 100 * (1 - S['q1_nguyen'] / 100) / S['q1_nhap']) ** .5); assert max(S[f'q{i}_nguyen'] for i in range(1, 6)) == S['q2_nguyen'] and S['q5_nguyen'] - S['q1_nguyen'] <= S['q_ngau'] and S['q5_nhin'] < S['q1_nhin'] - 15      # bài 10.2 dựa vào ba điều này
 g_ = re.findall(r'^\d\d/\d\d +([\d.]+) +([\d.]+) +([\d.]+)$', OUT['10_co_dung'], re.M); assert len(g_) == 5; S['q1_trua'], S['q4_trua'], S['q5_trua'], S['q5_sang'], S['q5_chieu'] = float(g_[0][1]), float(g_[3][1]), float(g_[4][1]), float(g_[4][0]), float(g_[4][2])
 t_s = lambda ten, i: float(re.findall(r'[\d.]+', re.search(rf'^ *{ten}.*$', OUT['10_truoc_sau'], re.M)[0][34:])[i])
-S['ts_cho'], S['ts_giua1'], S['ts_giua2'], S['ts_lai1'], S['ts_lai2'], S['ts_nguyen'], S['ts_doc'] = t_s('phút chờ, trung bình', 1), t_s('phút chờ, phiếu đứng giữa', 0), t_s('phút chờ, phiếu đứng giữa', 1), t_s('hỏi lại', 0), t_s('hỏi lại', 1), round(t_s('câu nháp gửi nguyên', 0)), round(t_s('trong đó có đọc', 0)); assert t_s('phút chờ, trung bình', 0) == S['cho']
+S['ts_cho'], S['ts_giua1'], S['ts_giua2'], S['ts_lai1'], S['ts_lai2'], S['ts_nguyen'], S['ts_nhin'] = t_s('phút chờ, trung bình', 1), t_s('phút chờ, phiếu đứng giữa', 0), t_s('phút chờ, phiếu đứng giữa', 1), t_s('hỏi lại', 0), t_s('hỏi lại', 1), round(t_s('câu nháp gửi nguyên', 0)), round(t_s('trong đó nhìn', 0)); assert t_s('phút chờ, trung bình', 0) == S['cho']
 S['ts_phieu'] = int(re.search(r'đếm trên \d+ và (\d+)', OUT['10_truoc_sau'])[1])
 for k_, ten_ in (('mang', 'MANG THEO'), ('sua', 'MANG THEO, SỬA VÀI CHỖ'), ('viet', 'VIẾT LẠI')): S[f'r_{k_}'], S[f'r_{k_}_dong'] = (int(x) for x in re.search(rf'^{ten_}: (\d+) tệp, (\d+) dòng', OUT['10_chung_rieng'], re.M).groups())
-S['r_tep'] = S['r_mang'] + S['r_sua'] + S['r_viet']; S['r_pct'] = round(100 * S['r_mang_dong'] / (S['r_mang_dong'] + S['r_sua_dong'] + S['r_viet_dong'])); S['bg_sai'] = int(re.search(r'(\d+) chỗ phải sửa', OUT['10_ban_giao_dau'])[1])
+S['r_nghe'], S['r_goi'] = (int(x) for x in re.search(r'mang theo": (\d+)% .*?, (\d+)% khi', OUT['10_chung_rieng']).groups()); S['r_dong'] = int(re.search(r'từng dòng: (\d+)%', OUT['10_chung_rieng'])[1]); S['r_tep'] = S['r_mang'] + S['r_sua'] + S['r_viet']; S['bg_sai'] = int(re.search(r'(\d+) chỗ phải sửa', OUT['10_ban_giao_dau'])[1])
 S['hen_gio'] = round(S['p_som_tong'] * S['phut_xu_ly'] / 60, 1)
 S['chuot_phut'] = round(S['d_phieu'] * 4 * 3 / 60); S['chuot_tuan'] = round(S['d_phieu'] * 4 * 3 / 60 * 6)
 S['hd_thu_lai'] = int(re.search(r'một lần: (\d+)', OUT['hang_doi.py'])[1]); S['db_don'] = int(re.search(r'khớp +(\d+)', OUT['dong_bo.py'])[1])

@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Khoá FDE Chương 10 — bài về đo lường kể một xu hướng không có trong bảng của chính nó (FDEXUHUONG2312)
+- **Triệu chứng:** bài 10.2 viết "con số chất lượng đẹp hơn bao giờ hết" trong khi bảng ghi 78, 84, 78, 81, 83; bài 10.4 đọc 48% thành "một nửa số dòng không biết gì về đơn hàng"; Lab 10 giao thiếu `cotrang.db`, `bac.json` nên người bạn không bật được trang.
+- **Nguyên nhân:** viết câu chuyện theo ý định của bộ sinh dữ liệu (`nam_tuan.py`), không đọc lại kết quả; danh sách tệp viết theo trí nhớ, chưa ai đi thử một lượt.
+- **Cách sửa:** viết lại theo điều đổi thật (nhìn từ 8 giây: 75 xuống 53), nguyên nhân ghi là phỏng đoán; `so_lieu.py` có assert cho ba điều bài dựa vào; `sinh_10.py` chạy đúng danh sách của lab với cả hai loại gói, và dựng lại máy chết chỉ từ ổ USB.
+- **Ảnh hưởng:** chưa lên web; nếu lên thì bài dạy đo cho thật lại làm mẫu một kết luận sai.
+- **Bài học:** viết xong thì đặt từng câu kết luận cạnh đúng dòng số của nó; điều câu chuyện dựa vào phải thành assert.
+
 ### 23/12/2026 — Khoá FDE Chương 9 — chương trình chuẩn bị demo nói "KHÔNG CÓ câu nháp" khi câu nháp chỉ đang bị ẩn (FDEAN2312)
 - **Triệu chứng:** người học đã sửa mã theo Chương 8 rồi chạy `chuan_bi_demo.py`: phiếu nào cũng "KHÔNG CÓ câu nháp", dù tệp nháp đủ 20 câu.
 - **Nguyên nhân:** từ bản 1.1, `kho_duyet.giu_phieu` ẩn câu nháp khi thiếu `bac.json`; chương trình gộp "chưa soạn" với "bị ẩn" làm một. Bộ thử chỉ chạy trên mã bản 1.0 nên không lộ.

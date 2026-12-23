@@ -97,6 +97,8 @@ vd = json.load(open('../vi-du.json', encoding='utf-8')); S.update(don_vy=vd['don
 a, b = q('SELECT opened_at, first_reply_at FROM tickets WHERE id IN (?, ?) ORDER BY id', *vd['phieu_vy']); f = datetime.fromisoformat
 S['vy_cho'] = round((f(b[0]) - f(a[0])).total_seconds() / 60); S['vy_ngay_that'] = int(mot('SELECT delivered_at FROM orders WHERE code = ?', vd['don_vy'])[8:10])
 co = {int(c[2:]) for c in G.don}; dau = next(m for m in sorted(co) if m > 118000 and m + 1 in co and m + 2 not in co)     # ba mã liền nhau, hai mã có thật
+S['don_ting'], S['don_dian'] = 'CT119233', 'CT119361'
+for m_, so_p in ((S['don_ting'], 6079), (S['don_dian'], 6056)): assert m_ in q(f'SELECT body FROM tickets WHERE id = {so_p}')[0][0]
 S['do_1'], S['do_2'], S['do_3'] = (f'CT{dau + k}' for k in range(3))
 # chương 3: hồ sơ trùng, làm sạch, đối chiếu sổ COD
 import shutil
@@ -125,7 +127,14 @@ import re
 so_o = lambda f_: [int(x.replace('.', '')) for x in re.findall(r'\d[\d.]*', OUT[f_])]
 S['gui_can'], can, S['gui_tho'], tho = so_o('gui_ngay_tho.py'); S['gui_thua'] = S['gui_tho'] - S['gui_can']; S['gui_can_tien'], S['gui_tho_tien'], S['gui_thua_tien'] = (round(x / 1e6, 1) for x in (can, tho, tho - can))
 assert so_o('gui_an_toan.py') == [S['gui_can'], can, S['gui_can'], can]
-S['db_cho1'], S['db_xong1'] = (int(x) for x in re.search(r"'cho': (\d+), 'xong': (\d+)", OUT['dong_bo.py']).groups()); S['hd_thu_lai'] = int(re.search(r'một lần: (\d+)', OUT['hang_doi.py'])[1]); S['db_don'] = int(re.search(r'khớp +(\d+)', OUT['dong_bo.py'])[1])
+S['db_cho1'], S['db_xong1'] = (int(x) for x in re.search(r"'cho': (\d+), 'xong': (\d+)", OUT['dong_bo.py']).groups()); NG = json.loads(open(f'{GOC}/phat/cau-ghi-san.json', encoding='utf-8').read())['tra_loi']; o_ = OUT['mot_ngay.py']
+S['d_phieu'] = int(o_.split()[0]); S['d_luat'], S['d_mh'] = (int(re.search(f"'{k}': (\\d+)", o_)[1]) for k in ('luật', 'mô hình')); S['d_nhap'] = int(re.search(r'câu nháp: +(\d+)', o_)[1]); S['d_goi'] = int(re.search(r'bấm gửi.: (\d+)', o_)[1]); S['d_goi_thua'] = int(re.search(r'quét còn mới.: (\d+)', o_)[1]); S['d_goi_tong'] = S['d_goi'] + S['d_goi_thua']; S['d_hoi'] = S['d_mh'] + S['d_nhap']
+S['m_luat'], S['m_mh'] = (int(re.search(f'^{k}: đúng (\\d+)', OUT['phan_loai.py'], re.M)[1]) for k in ('luật', 'mô hình'))
+tt = re.findall(r'hỏi nhãn ([\d.]+) đồng, soạn nháp ([\d.]+) đồng\n +mỗi ngày ([\d.]+) đồng, mỗi tháng ([\d.]+) đồng, tháng Tết gấp ba ([\d.]+)', OUT['tinh_tien.py']); assert len(tt) == 2
+for k, r in zip(('h', 's'), tt):
+    S[f'g{k}_nhan'], S[f'g{k}_nhap'] = float(r[0]), float(r[1]); S[f'g{k}_ngay'], S[f'g{k}_thang'], S[f'g{k}_tet'] = (int(x.replace('.', '')) for x in r[2:])
+S['m_lon'] = int(re.search(r'sonnet\S+ +(\d+)/', OUT['so_model.py'])[1]); S['hm_goi'] = 1000 // 12; S['ngay_hoi'] = round(54 * S['d_hoi'] / S['d_phieu']) if 'd_hoi' in S else None; S['g_lan'] = round(S['gs_thang'] / S['gh_thang']); S['hm_lan'] = int(re.search(r'sau (\d+) lần', OUT['han_muc.py'])[1]); S['dp_phieu'], S['dp_co'], S['dp_hoi'] = (int(x) for x in re.search(r'(\d+) phiếu, (\d+) có nháp, chỉ hỏi nhà cung cấp (\d+)', OUT['du_phong.py']).groups())
+S['hd_thu_lai'] = int(re.search(r'một lần: (\d+)', OUT['hang_doi.py'])[1]); S['db_don'] = int(re.search(r'khớp +(\d+)', OUT['dong_bo.py'])[1])
 with open(os.environ.get('FDE_RA', f'{GOC}/..') + '/_so.mjs', 'w', encoding='utf-8') as o:
     o.write('/** SINH TỰ ĐỘNG bởi _khach/so_lieu.py từ bộ dữ liệu Cò Trắng. Đừng sửa tay: bài gọi bằng {{tên}}. */\nexport const SO = ' + json.dumps(S, ensure_ascii=False, indent=1) + ';\n')
 print(len(S), 'con số')

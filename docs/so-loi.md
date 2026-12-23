@@ -57,6 +57,13 @@
 - **Ảnh hưởng:** công tắc trong admin vô tác dụng từ 06/12 tới 23/12.
 - **Bài học:** tắt một tính năng ở giao diện mới thì tắt luôn công tắc của nó, hoặc ghi rõ ở màn quản trị là đang không chạy.
 
+### 23/12/2026 — Khoá FDE Chương 5 — chế độ gọi mô hình thật có thể in khoá API, không trần chi phí, một câu trả lời lạ làm mất cả ngày (FDEGOITHAT2312)
+- **Triệu chứng:** khoá dán dính xuống dòng thì traceback in `Invalid header value b'Bearer sk-…'`; không chương trình nào gọi `han_muc.xin()` dù bài nói có; mã 200 mà `content` null, thiếu `usage`, hoặc 400/401 thì `mot_ngay.py` chết và không ghi tệp.
+- **Nguyên nhân:** chế độ thật mới thử đúng một câu trả lời tốt; `raise … ` trong khối `except` giữ lại lỗi gốc; hạn mức được dạy mà chưa nối vào cửa gọi.
+- **Cách sửa:** `.strip()` khoá và `from None`; `hoi()` xin tiền trước mỗi lần gọi, không có `han-muc.json` thì không gọi, có `max_completion_tokens`; phân ba loại lỗi, sai khoá hoặc hỏng ba lần liền thì thôi hỏi, phiếu nào cũng có kết cục. `_khach/thu_goi_that.py` thử 11 kiểu trả lời, chạy trong bộ kiểm.
+- **Ảnh hưởng:** chưa lên web; người học dùng chế độ tập mặc định không dính.
+- **Bài học:** đường chạy có tiền và có khoá phải thử bằng câu trả lời xấu trước; lỗi ném lại từ chỗ chạm tới khoá thì luôn `from None`.
+
 ### 23/12/2026 — Khoá FDE Chương 4 — phần mềm đích tắt nửa phút là cả hàng đợi thành "hỏng" (FDEHONGHET2312)
 - **Triệu chứng:** tắt phần mềm kế toán giả rồi chạy `hang_doi.py`: 151 việc đều sang `hong` sau 25 giây; khoá sai cũng vậy. Đơn giao lại ngày khác bị `INSERT OR IGNORE` bỏ mất. Đề Code Lab dạy gửi lại ngay khi gặp 500, 502, 504, và nói một câu `UPDATE` là đủ an toàn cho nhiều thợ PostgreSQL.
 - **Nguyên nhân:** không phân biệt lỗi của một việc với lỗi của cả hệ thống; `UNIQUE (ma)` không khớp với cái dấu `mã + ngày` đã thống nhất ở bài trước; phần nhiều thợ viết theo suy luận, chưa thử.

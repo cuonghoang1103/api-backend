@@ -1,0 +1,45 @@
+/** Quiz Chương 5 — 12 câu. Đáp án rải: 1 3 0 2 1 0 3 2 1 3 0 2. */
+import { Q, quiz } from '../_chung.mjs';
+
+export default quiz({
+  slug: 'fde-5-8-quiz', chuong: 5, ten: ['Language models in real work', 'LLM trong việc thật'],
+  moTa: '12 situations: where text may go, labels, one order per ticket, contradicting rules, the bill and the bad day.|||12 tình huống: chữ được đi đâu, nhãn, mỗi phiếu một đơn, quy định mâu thuẫn, hoá đơn và ngày xấu trời.',
+  cau: [
+    Q('fde5q1', 'You want to try quickly whether a model understands the messages. What is acceptable?|||Bạn muốn thử nhanh xem mô hình có hiểu lời nhắn không. Cách nào chấp nhận được?', [
+      'Thirty real messages in the free chat, only once|||Dán ba mươi tin thật vào trang chat miễn phí, một lần thôi', 'Messages you made up yourself|||Những lời nhắn do bạn tự bịa', 'Real messages, if the chat is deleted afterwards|||Tin thật, miễn là xong thì xoá đoạn chat', 'Real messages from your private account at home|||Tin thật, bằng tài khoản riêng ở nhà'], 1,
+      'Private accounts have other terms than the API, and the text belongs to the customer’s customers. Made-up messages answer your question just as well.|||Tài khoản cá nhân có điều khoản khác API, và lời nhắn là của khách của khách. Tin tự bịa cũng trả lời được câu hỏi của bạn.'),
+    Q('fde5q2', 'What protects the text best?|||Cách nào giữ lời nhắn an toàn nhất?', [
+      'Asking the model to forget it afterwards|||Dặn mô hình đọc xong thì quên đi', 'Sending it at night when fewer people work|||Gửi vào ban đêm, lúc ít người làm việc', 'Splitting it into two halves|||Chia đôi rồi gửi làm hai lần', 'A rule sorts it, so it is never sent|||Luật xếp được nên không phải gửi'], 3,
+      'On 24 November, rules sorted {{d_luat}} of {{d_phieu}} messages. They never left the building, cost nothing and took no time.|||Ngày 24/11, luật xếp {{d_luat}} trên {{d_phieu}} lời nhắn. Chúng không rời công ty, không tốn tiền, không mất giờ.'),
+    Q('fde5q3', 'The model answers with a label that is not in your table. What does the program do?|||Mô hình trả lời một nhãn không có trong bảng. Chương trình làm gì?', [
+      'Marks the ticket unclear, for a person|||Ghi là không rõ, chuyển cho người', 'Adds the new label to the table|||Thêm nhãn mới đó vào bảng', 'Takes the label that sounds most similar|||Lấy nhãn nghe giống nhất trong bảng', 'Asks again until the label fits|||Hỏi lại tới khi ra nhãn hợp lệ'], 0,
+      'The table is a contract with Hanh’s team. A model does not extend contracts, and guessing hides the problem.|||Bảng nhãn là hợp đồng với nhóm chị Hạnh. Mô hình không được tự thêm điều khoản, và đoán bừa thì giấu mất vấn đề.'),
+    Q('fde5q4', '50 of 50 on the tickets with which you wrote the examples. What do you tell Dung?|||Đúng 50 trên 50, trên chính bộ phiếu bạn dùng để viết ví dụ. Bạn nói gì với anh Dũng?', [
+      '"It is 100% accurate."|||"Nó chính xác 100%."', '"It is better than your team."|||"Nó giỏi hơn cả nhóm chị Hạnh."', '"Promising. New tickets will tell."|||"Có triển vọng. Phải xem phiếu mới."', '"It is finished, we can start sending tomorrow."|||"Xong rồi anh, mai cho gửi luôn được."'], 2,
+      'These tickets were seen before, so the result cannot surprise. On a fresh day it took "ting ting", the sound of money, for a question about a parcel.|||Bộ phiếu này đã xem trước nên kết quả không có gì bất ngờ. Sang một ngày mới, nó tưởng "ting ting", tiếng tiền về, là hỏi đơn hàng.'),
+    Q('fde5q5', 'Who chooses which order is looked up?|||Ai chọn đơn nào sẽ được tra?', [
+      'The model, it understands the message best|||Mô hình, vì nó hiểu lời nhắn hơn mọi thứ khác', 'The program, only among this shop’s orders|||Chương trình, chỉ trong các đơn của shop đó', 'The customer, any order code will do|||Khách, gõ mã nào cũng được', 'Nobody, all orders are given to the model|||Không ai, đưa hết mọi đơn cho mô hình'], 1,
+      'What the model cannot ask for, nobody can talk it into. The check that the order belongs to the shop is ordinary code.|||Thứ mô hình không xin được thì không ai dụ nó được. Phép kiểm đơn có thuộc shop hay không là code bình thường.'),
+    Q('fde5q6', 'A stranger asks for Vy’s order. What should the answer be?|||Người lạ hỏi đơn của chị Vy. Câu trả lời nên thế nào?', [
+      'The same as for a code that does not exist|||Y như khi mã đơn không tồn tại', 'That the order belongs to somebody else|||Rằng đơn này là của người khác', 'The depot, but not the address|||Cho biết kho, nhưng không cho địa chỉ', 'A warning that the attempt was reported to the police|||Cảnh báo rằng đã báo công an'], 0,
+      'Any difference tells the stranger which codes are real. With enough tries he would have a list of orders.|||Khác đi một chút là người lạ biết mã nào có thật. Thử đủ nhiều lần thì có cả một danh sách đơn.'),
+    Q('fde5q7', 'The draft: "There is no new scan, I am calling the driver." The system says "delivered yesterday". What is the problem?|||Câu nháp: "Chưa có lượt quét mới, em đang gọi tài xế." Hệ thống ghi "đã giao hôm qua". Vấn đề là gì?', [
+      'None, every word is true|||Không sao, chữ nào cũng đúng', 'It is too long for Zalo|||Nó dài quá so với Zalo', 'It should have promised a time so that the shop is calm|||Đáng lẽ phải hứa giờ cho shop yên tâm', 'It leaves out the fact that matters|||Nó bỏ mất sự thật quan trọng nhất'], 3,
+      'Lies by omission pass every spelling check. Look at the facts and ask: what is missing?|||Nói thiếu thì vượt qua mọi phép kiểm câu chữ. Hãy nhìn vào sự thật và hỏi: còn thiếu gì?'),
+    Q('fde5q8', 'Three documents give three amounts for a lost parcel. What should the assistant do?|||Ba tài liệu ghi ba mức đền cho hàng mất. Trợ lý nên làm gì?', [
+      'Take the newest document|||Lấy bản mới nhất', 'Take the average of the three amounts, that is fair|||Lấy trung bình ba mức cho công bằng', 'Say that no rule has been confirmed|||Nói rằng chưa có quy định nào được chốt', 'Choose the lowest amount|||Chọn mức thấp nhất'], 2,
+      'Which rule counts is decided by the person who may decide about money. The tool shows the gap and collects it for Dung.|||Quy định nào được tính là do người có quyền về tiền quyết. Công cụ cho thấy chỗ trống và gom lại cho anh Dũng.'),
+    Q('fde5q9', 'Dung asks what the AI costs. Which answer helps him?|||Anh Dũng hỏi AI tốn bao nhiêu. Câu nào giúp được anh?', [
+      '"2 dollars per million input tokens."|||"2 đô cho một triệu token đầu vào."', '"About {{gh_thang}} dong a month, three times that at Tet."|||"Chừng {{gh_thang}} đồng một tháng, Tết gấp ba."', '"That depends on a great many technical factors."|||"Cái đó tuỳ nhiều yếu tố kỹ thuật ạ."', '"Less than other companies pay."|||"Rẻ hơn công ty khác."'], 1,
+      'Dong per month, measured on real tickets, with the peak included. He can compare that with other things he pays for.|||Tiền đồng mỗi tháng, đo trên phiếu thật, có tính cả lúc cao điểm. Anh so được với những khoản khác mình đang trả.'),
+    Q('fde5q10', 'What is the daily limit mainly good for?|||Hạn mức ngày chủ yếu để làm gì?', [
+      'To make the team write shorter messages|||Để cả nhóm nhắn tin ngắn lại', 'To save money on a normal day|||Để tiết kiệm trong ngày bình thường', 'To slow the model down so that it thinks more carefully|||Để mô hình chậm lại, nghĩ kỹ hơn', 'To stop a bug that asks without end|||Để chặn một lỗi hỏi mãi không thôi'], 3,
+      'A normal day never reaches it. A loop with a bug does, at three in the morning, when nobody is looking.|||Ngày bình thường không bao giờ chạm tới. Một vòng lặp lỗi thì có, lúc ba giờ sáng, khi chẳng ai nhìn.'),
+    Q('fde5q11', 'The provider is down for an hour. What should Linh see?|||Nhà cung cấp sập một tiếng. Linh nên thấy gì?', [
+      'The facts, and one line that drafts are paused|||Sự thật về đơn, và một dòng báo tạm chưa có nháp', 'An error page with the technical reason|||Một trang lỗi kèm lý do kỹ thuật', 'Drafts from a weaker model, without a remark|||Câu nháp của mô hình yếu hơn, không ghi chú gì', 'A new error message for each ticket she opens|||Mỗi phiếu mở ra lại hiện thêm một thông báo lỗi'], 0,
+      'The fallback is today’s way of working. It is visible, calm, and it is announced once.|||Phương án lùi là cách làm hôm nay. Nó nhìn thấy được, bình tĩnh, và chỉ báo một lần.'),
+    Q('fde5q12', 'A larger model got {{m_lon}} of {{m_mh}}, the smaller one {{m_mh}} of {{m_mh}}. What follows?|||Mô hình lớn hơn đúng {{m_lon}} trên {{m_mh}}, mô hình nhỏ đúng {{m_mh}} trên {{m_mh}}. Suy ra được gì?', [
+      'The small model is better, switch today|||Mô hình nhỏ giỏi hơn, đổi ngay hôm nay', 'The large model is broken|||Mô hình lớn bị hỏng', 'Too few tickets to decide, test with more|||Quá ít phiếu để quyết, phải thử thêm', 'The answer key must be wrong, because larger is always better|||Đáp án sai, vì lớn hơn thì luôn giỏi hơn'], 2,
+      'One ticket of difference is chance. It only shows that "larger" is no argument. Chapter 7 measures with enough tickets.|||Chênh một phiếu là chuyện may rủi. Nó chỉ cho thấy "lớn hơn" không phải là lý lẽ. Chương 7 đo với đủ phiếu.'),
+  ],
+});

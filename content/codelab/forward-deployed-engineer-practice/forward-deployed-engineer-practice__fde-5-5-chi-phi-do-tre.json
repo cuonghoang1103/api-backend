@@ -1,0 +1,191 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-5-5-chi-phi-do-tre",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-5-5-chi-phi-do-tre"
+  },
+  "exercises": [
+    {
+      "title": "Which calls are still allowed?",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "running total"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>Each call to the model has a cost in dong. A call is made only if the total of the day stays at or below <code>limit</code>. A call that is too expensive is skipped, a cheaper one after it may still fit. Return how many calls are made.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Skipped calls cost nothing.</li>\n  <li>Exactly reaching the limit is allowed.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mỗi lần hỏi mô hình tốn một số đồng. Chỉ được hỏi nếu tổng trong ngày không vượt <code>limit</code>. Lần nào quá đắt thì bỏ qua, lần sau rẻ hơn vẫn có thể còn đủ tiền. Trả về số lần được hỏi.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Lần bị bỏ qua thì không tốn tiền.</li>\n  <li>Chạm đúng hạn mức thì vẫn được.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "allowed([8,8,8,8], 20)",
+          "output": "2",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Check before you add, not after.|||Kiểm trước khi cộng, không phải sau khi cộng.",
+        "One running total, one counter.|||Một biến tổng, một biến đếm."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** costs: dong per call, in order; limit: dong per day. Returns the number of calls made */\nfunction allowed(costs, limit) {\n  // Write your solution here\n  return costs.length;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function allowed(costs, limit) {\n  let spent = 0, calls = 0;\n  for (const cost of costs) {\n    if (spent + cost > limit) continue;   // ask before spending\n    spent += cost;\n    calls++;\n  }\n  return calls;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><p>A limit is checked before the money is spent. Afterwards it is only a report.</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>Hạn mức phải kiểm trước khi tiêu. Kiểm sau thì chỉ còn là báo cáo.</p></p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: allowed([8,8,8,8], 20)",
+              "vi": "Ca 1"
+            },
+            "goi": "allowed([8,8,8,8], 20)",
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                [
+                  8,
+                  8,
+                  8,
+                  8
+                ],
+                20
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: allowed([5,5], 10)",
+              "vi": "Ca 2"
+            },
+            "goi": "allowed([5,5], 10)",
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                [
+                  5,
+                  5
+                ],
+                10
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 3",
+              "vi": "Ca ẩn 3"
+            },
+            "goi": "allowed([8,50,8], 20)",
+            "mongDoi": 2,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  8,
+                  50,
+                  8
+                ],
+                20
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "allowed([], 100)",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                100
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "allowed([3,3], 0)",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  3,
+                  3
+                ],
+                0
+              ],
+              "mong": 0
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "allowed",
+          "kieu": "(int[] costs, int limit) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int allowed(int[] costs, int limit) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def allowed(self, costs: List[int], limit: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Adding first and checking later: the limit is broken once every day.|||Cộng trước rồi mới kiểm: ngày nào cũng vượt hạn mức một lần."
+        },
+        {
+          "loi": "Stopping for good at the first call that does not fit.|||Gặp lần đầu tiên không đủ tiền là dừng hẳn."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "hard limit",
+          "vi": "hạn mức cứng"
+        }
+      ]
+    }
+  ]
+}

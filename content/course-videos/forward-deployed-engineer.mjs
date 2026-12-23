@@ -27,5 +27,7 @@ export default {
     'fde-3-5-doi-chieu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/03-du-lieu-cua-khach/03-05-doi-chieu-3c59c8cd.mp4' }, defaultVideoTrack: 'VI' },
     'fde-3-6-du-lieu-ca-nhan': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/03-du-lieu-cua-khach/03-06-du-lieu-ca-nhan-525ccb86.mp4' }, defaultVideoTrack: 'VI' },
     'fde-3-7-lab-du-lieu-sach': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/03-du-lieu-cua-khach/03-07-lab-du-lieu-sach-7f6829f0.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-3-3-excel-lon-xon': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/03-du-lieu-cua-khach/03-03-excel-lon-xon-7727e632.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-4-1-goi-api-la': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/04-noi-he-thong-cu/04-01-goi-api-la-7c7ec4dc.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

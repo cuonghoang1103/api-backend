@@ -26,8 +26,8 @@ async function moTrang(trang, bat, cham) {
     localStorage.setItem('chuDeMua', bat2 ? mua : 'macDinh'); if (le) localStorage.setItem('chuDeMua.leRieng', le); localStorage.setItem('cm.hienLai2412', '1'); localStorage.setItem('cm.daChao', '1'); localStorage.setItem('cm.nhacKhuya', String(Date.now()));
     if (!bat2) { localStorage.setItem('chuDeMua.dong', '0'); const k = 'cuong-sound-prefs-v1'; let s = {}; try { s = JSON.parse(localStorage.getItem(k) || '{}'); } catch { s = {}; } localStorage.setItem(k, JSON.stringify({ version: s.version ?? 0, ...s, state: { ...(s.state || {}), hienTroLy: false } })); }
   }, [bat, MUA, LE]);
-  await p.goto(goc + trang + (THEM ? (trang.includes('?') ? '&' : '?') + THEM : ''), { waitUntil: 'load', timeout: 60_000 }); await p.waitForTimeout(8000);
-  const s = await c.newCDPSession(p); await s.send('Performance.enable', { timeDomain: 'threadTicks' }); // giờ CPU của luồng, máy đang bận việc khác cũng không làm sai số if (cham > 1) await s.send('Emulation.setCPUThrottlingRate', { rate: cham });
+  await p.goto(goc + trang + (THEM ? (trang.includes('?') ? '&' : '?') + THEM : ''), { waitUntil: 'load', timeout: 60_000 }); if (bat) await p.waitForSelector('[data-lop-mua]', { state: 'attached', timeout: 60_000 }).catch(() => console.log('  (trang này không dựng lớp mùa)')); await p.waitForTimeout(8000);
+  const s = await c.newCDPSession(p); await s.send('Performance.enable', { timeDomain: 'threadTicks' }); /* giờ CPU của luồng, máy đang bận việc khác cũng không làm sai số */ if (cham > 1) await s.send('Emulation.setCPUThrottlingRate', { rate: cham });
   return { c, p, s };
 }
 const chiSo = async (s) => Object.fromEntries((await s.send('Performance.getMetrics')).metrics.map((m) => [m.name, m.value]));

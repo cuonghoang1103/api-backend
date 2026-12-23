@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Chủ đề mùa — bảng ngày Tết chép tay sai năm 2030 (TET2030)
+- **Triệu chứng:** chưa ai thấy ngoài web, vì mới sai từ năm 2030: lời chào đếm ngược sẽ báo Tết Canh Tuất muộn một ngày (3/2 thay vì 2/2).
+- **Nguyên nhân:** `lib/chuDeMua/logic.ts › MUNG_MOT_TET` chép tay từ lịch Trung Quốc. Sóc năm đó rơi lúc 23 giờ 07 ngày 2/2 giờ Việt Nam, đã sang ngày 3/2 ở Bắc Kinh, nên hai nước ăn Tết lệch nhau một ngày. Trung thu 2034 lệch cùng kiểu (26/9).
+- **Cách sửa:** bỏ bảng, tính bằng thuật toán âm lịch múi giờ +7 (`lib/chuDeMua/amLich.ts`), test khoá 2024–2040 và ba năm lệch đã biết (1968, 1985, 2007).
+- **Ảnh hưởng:** chỉ lời chào ở trang; chưa người dùng nào gặp.
+- **Bài học:** âm lịch Việt Nam không phải lịch Trung Quốc. Đừng chép bảng, cũng đừng dùng `Intl` với lịch `chinese` (giờ Bắc Kinh, lại sai ở vài năm).
+
 ### 24/12/2026 — CuongMini — con ở góc màn hình trông như đứng hình, chỉ mở khung chat mới sống (ROBOTNGOAI2412)
 - **Triệu chứng:** chủ web để trang yên vẫn thấy robot "mắt to mãi, rất xấu", không ngủ, không làm gì.
 - **Nguyên nhân:** việc lúc rảnh cách nhau 18 tới 40 giây, trò tuyết 50 tới 90 giây, mỗi thứ một lịch riêng; bản vẽ lại hôm trước bỏ mất giấc ngủ; máy bật giảm chuyển động thì đứng hẳn. Kiểm trên web thật: 85 giây chỉ có 4 việc ngắn trên hình cao 46 px.

@@ -8,9 +8,10 @@
  */
 import { memo, useEffect, useId, useMemo, useState, useSyncExternalStore } from 'react';
 import './cuongMiniRobot.css';
-import { DANG, KICH_BAN, LAP, MUNG, TRANG_THAI, VUI, type Dang, type DangRobot, type Khung, type KieuMat, type ViecRobot } from './dang';
+import { DANG, KICH_BAN, LAP, MUNG, TRANG_THAI, VUI, type Dang, type DangRobot, type KieuMat, type ViecRobot } from './dang';
 import { useRobot } from './dieuKhienRobot';
 import { CAM_DO, NGU_DO, useDo, type DoRobot } from './doDoi';
+import { khungChinh, layGiam, ngheGiam, useKichBan, type Nguon } from './kichBan';
 import { RobotKhop } from './RobotKhop';
 
 /**
@@ -21,26 +22,10 @@ export type CamXucCuongMini = 'thuong' | 'nghi' | 'noi' | 'vui' | 'vay' | 'mung'
 
 const CHOC = new Set<ViecRobot>(['nhot', 'nhay', 'doi', 'chong']); const MO = new Set<KieuMat>(['nghi', 'mo', 'lim', 'ngac', 'lech']);
 const VUI_YEN: Dang = { ...TRANG_THAI.thuong, mat: 'cuoi', mieng: 'cuoi' }; const LIEC = { trai: { lx: -7, ly: 1.5, hr: -1.5 }, phai: { lx: 7, ly: 1.5, hr: 1.5 }, xuong: { lx: -2, ly: 6, hr: 1 }, tho: { ly: 0, hy: 1.5, hr: 1 } } as const;
-interface Nguon { khoa: string; ds: readonly Khung[]; /** lặp lại từ khung này */ tu?: number }
 const nguonCua = (mood: CamXucCuongMini, v: ViecRobot | null): Nguon | null => {
   if (v) return { khoa: `v-${v}`, ds: KICH_BAN[v], tu: v === 'ngu' ? 1 : undefined };
   switch (mood) { case 'nghi': case 'noi': return { khoa: mood, ...LAP[mood] }; case 'vui': return { khoa: mood, ds: VUI }; case 'mung': return { khoa: mood, ds: MUNG }; case 'vay': return { khoa: mood, ds: KICH_BAN.vay }; case 'ngu': return { khoa: mood, ds: KICH_BAN.ngu, tu: 1 }; default: return null; }
 };
-/** Khung đứng lâu nhất: hình thay cho cả kịch bản khi máy đặt giảm chuyển động hoặc avatar đứng yên. */
-const khungChinh = (ds: readonly Khung[]) => ds.reduce((a, b) => (b.giu > a.giu ? b : a)).d;
-/** Đi hết kịch bản, từng khung một. Lặp thì tối đa chừng ba phút (ngủ quên), rồi đứng ở khung cuối. */
-function useKichBan(n: Nguon | null, chay: boolean): { b: Khung | null; i: number } {
-  const [tt, datTt] = useState({ khoa: '', i: 0, dem: 0 }); const i = n && tt.khoa === n.khoa ? tt.i : 0; const dem = n && tt.khoa === n.khoa ? tt.dem : 0; const b = n ? n.ds[Math.min(i, n.ds.length - 1)] : null;
-  useEffect(() => {
-    if (!n || !b || !chay) return undefined; const cuoi = i >= n.ds.length - 1; if (cuoi && (n.tu === undefined || dem > 180_000)) return undefined;
-    const h = window.setTimeout(() => datTt({ khoa: n.khoa, i: cuoi ? n.tu ?? 0 : i + 1, dem: dem + b.ms + b.giu }), b.ms + b.giu); return () => window.clearTimeout(h);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [n?.khoa, i, dem, chay]);
-  return { b, i };
-}
-const ngheGiam = (f: () => void) => { const m = window.matchMedia?.('(prefers-reduced-motion: reduce)'); m?.addEventListener?.('change', f); return () => m?.removeEventListener?.('change', f); };
-const layGiam = () => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('reduce-motion');
-
 export const CuongMiniRobot = memo(function CuongMiniRobot({ mood: mood0 = 'thuong', size = 64, hover = false, chopMat = true, className = '', title, tinh = false, choi, viecEp, dang, khung = 0, chuyen = 240, mu = false, do: doEp }: {
   mood?: CamXucCuongMini;
   /** Bề ngang (px). Cao ≈ 0,98 × ngang. */

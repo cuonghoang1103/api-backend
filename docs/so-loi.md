@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — CuongMini — đắp người tuyết "lệch cả tay", người đứng thẳng, sau lưng có mảng tím cắt cạnh (KHOP2412)
+- **Triệu chứng:** một tay vắt ngang bụng như gãy khớp, bàn tay không chạm quả tuyết, thân không cúi, mắt nhìn đi chỗ khác; đổi dáng thì nhảy hình.
+- **Nguyên nhân:** `hinhRobot.tsx` vẽ mỗi cánh tay bằng một đường viết tay riêng cho từng khung, không có vai, khuỷu hay điểm chạm chung; đồ vật đặt theo số khác (`doVat.tsx`, CSS). Mảng tím là `.cmr-fab-nen`, nền chuyển màu bị ô 80 px cắt.
+- **Cách sửa:** bộ xương ở `dang.ts`: khai chỗ bàn tay, bàn chân, độ nghiêng; tay tự cong từ vai tới đúng chỗ, đồ vật gắn vào bàn tay, `RobotKhop.tsx` chuyển mềm giữa hai dáng. Vẽ lại mọi trò, bỏ mảng tím. Test giữ tầm với và không cho tay vắt ngang bụng.
+- **Ảnh hưởng:** mọi trang có CuongMini.
+- **Bài học:** nhân vật có tay cầm đồ thì phải có khớp và một bảng toạ độ tay dùng chung; vẽ tay từng khung thì lệch ngay khi sửa đồ vật. Máy chuyển dáng chạy bằng hẹn giờ 25 lần/giây, đừng dùng rAF: rAF bắt trình duyệt dựng khung 60 lần/giây, tốn gần gấp đôi.
+
 ### 24/12/2026 — CuongMini — mặt lúc nghỉ "đáng sợ": mắt tròn sáng, miệng cười suốt (MATNGHI2412)
 - **Triệu chứng:** chủ web xem trên web thật, chê con robot đứng yên nhìn chằm chằm và cười trông đáng sợ; bản trước dễ thương hơn.
 - **Nguyên nhân:** `hinhRobot.tsx › Mat` đổi sang mắt chấm tròn có đốm sáng, miệng cười vẽ rõ, màu xanh sáng trên nền tối; mặt đó hiện suốt mà gần như không cử động.

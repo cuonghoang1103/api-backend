@@ -25,7 +25,9 @@ function nemCau(nut: Element) {
   ngang.animate([{ transform: `translateX(${x0}px)` }, { transform: `translateX(${x1}px)` }], { ...o, easing: 'linear' });
   doc.animate([{ transform: `translateY(${y0}px)`, easing: 'cubic-bezier(.2,.6,.4,1)' }, { transform: `translateY(${dinh}px)`, offset: 0.45, easing: 'cubic-bezier(.6,0,.9,.6)' }, { transform: `translateY(${y1}px)` }], o);
   ngang.animate([{ opacity: 1 }, { opacity: 1, offset: 0.98 }, { opacity: 0 }], o);
-  vo.animate([{ opacity: 0, transform: `translate(${x1 - 40}px, ${y1 - 40}px) scale(.2)` }, { opacity: 1, transform: `translate(${x1 - 40}px, ${y1 - 40}px) scale(1)`, offset: 0.08 }, { opacity: 0.95, transform: `translate(${x1 - 40}px, ${y1 - 34}px) scale(1.02)`, offset: 0.55 }, { opacity: 0, transform: `translate(${x1 - 40}px, ${y1 - 14}px) scale(.96)` }], { duration: 2600, delay: T - 20, fill: 'both' }).onfinish = () => lop.remove();
+  /* Vỡ ra rồi nằm im, sau đó mới trượt và tan: đoạn nằm im không có hoạt hình nào chạy. */
+  const cho = `translate(${x1 - 40}px, ${y1 - 40}px)`; vo.animate([{ opacity: 0, transform: `${cho} scale(.2)` }, { opacity: 1, transform: `${cho} scale(1)` }], { duration: 200, delay: T - 20, fill: 'both', easing: 'ease-out' });
+  vo.animate([{ opacity: 1, transform: `${cho} scale(1)` }, { opacity: 0, transform: `translate(${x1 - 40}px, ${y1 - 18}px) scale(.97)` }], { duration: 650, delay: T + 1500, fill: 'forwards', easing: 'ease-in' }).onfinish = () => lop.remove();
   window.setTimeout(() => lop.remove(), T + 3400);
 }
 

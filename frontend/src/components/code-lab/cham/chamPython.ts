@@ -11,7 +11,10 @@
  *   - Quá giờ: Python trong WASM không ngắt được (SharedArrayBuffer cần cross-origin isolation — trang không bật) ⇒
  *     trang giữ trần GIỜ THẬT mỗi kiểm (12 s), quá ⇒ `terminate()` worker, kiểm đó "quá giờ", mở worker mới (Pyodide nạp lại
  *     từ cache trình duyệt ~1–3 s) chấm tiếp. Quá giờ 3 lần ⇒ bỏ phần còn lại.
- *   - App desktop: worker hộp cát không ra mạng + trang cấm eval ⇒ báo "chấm Python trên web".
+ *   - Dùng chung cho đề đa ngôn ngữ (tệp này) và bài Python thuần (chamPy.ts): MỘT worker, một trần giờ, một nút Dừng (`dungPython`).
+ *   - App desktop (23/12/2026): worker tĩnh `/hop-cat-python.js` nạp Pyodide đi kèm bản cài, CSP riêng (desktop/src/main/security.ts).
+ *   - Khoá sau khi nạp xong: worker mất fetch, WebSocket, IndexedDB, cache… (`KHOA_WORKER`) ⇒ mã người học không gọi API bằng
+ *     cookie của trang, không đọc kho dữ liệu nào. localStorage và DOM vốn không có trong worker.
  * Toàn vẹn: như JS — trình duyệt báo kết quả (codeLab.cham.ts).
  */
 import { chayMaJs, danhGia, harnessPython, specCuaDe, thamSoKiem, type KetQuaTho, type SpecDaNgon } from './daNgon.mjs';
@@ -24,14 +27,25 @@ export const TRAN_PY_MS = 12000;
 const NAP_TOI_DA_MS = 90000;
 const DONG_SAU_MS = 10 * 60 * 1000;
 
-const WORKER_SRC = String.raw`
-var py = null;
+/**
+ * Phần xử lý tin nhắn, dùng nguyên văn ở hai nơi: worker blob của web (dưới đây) và desktop/src/renderer/public/hop-cat-python.js
+ * (test pyWorker.test.ts so hai bản). Trước nó phải có hàm `napPyodide(d)` trả về đối tượng pyodide.
+ */
+export const XU_LY_WORKER = String.raw`var py = null;
+function khoa() {
+  ['fetch', 'XMLHttpRequest', 'WebSocket', 'WebSocketStream', 'WebTransport', 'EventSource', 'indexedDB', 'caches', 'cookieStore', 'importScripts',
+    'Worker', 'SharedWorker', 'BroadcastChannel', 'navigator'].forEach(function (ten) {
+    for (var o = self; o; o = Object.getPrototypeOf(o)) { try { delete o[ten]; } catch (e) { /* không xoá được thì che ở dưới */ } }
+    try { Object.defineProperty(self, ten, { value: undefined, writable: false, configurable: false }); } catch (e) { /* đã khoá */ }
+  });
+}
 self.onmessage = function (ev) {
   var d = ev.data || {};
   (async function () {
     if (d.loai === 'mo') {
-      importScripts(d.cdn + 'pyodide.js');
-      py = await loadPyodide({ indexURL: d.cdn });
+      py = await napPyodide(d);
+      if (d.goi && d.goi.length) await py.loadPackage(d.goi);
+      khoa();
       return { san: true };
     }
     if (d.loai === 'nap') {
@@ -43,26 +57,47 @@ self.onmessage = function (ev) {
       var g = py.globals.get('__ct_chay');
       try { return { kq: String(g(d.calls)) }; } finally { g.destroy && g.destroy(); }
     }
+    if (d.loai === 'nap-py') { py.runPython(d.harness); return { nap: '' }; }
+    if (d.loai === 'chay-py') {
+      var h = py.globals.get('__ct_py');
+      try { return { kq: String(h(d.du)) }; } finally { h.destroy && h.destroy(); }
+    }
     return { loiMay: 'lệnh lạ' };
   })().then(function (r) { r.id = d.id; self.postMessage(r); }, function (e) {
     self.postMessage({ id: d.id, loiMay: String(e && e.message ? e.message : e) });
   });
 };
 `;
+const WORKER_SRC = String.raw`
+async function napPyodide(d) { importScripts(d.cdn + 'pyodide.js'); return loadPyodide({ indexURL: d.cdn }); }
+` + XU_LY_WORKER;
 
 interface Phien {
   gui(du: Record<string, unknown>, hetMs: number): Promise<Record<string, unknown> | null>;
   huy(): void;
   san: Promise<{ loiMay?: string }>;
+  /** Gói đã nạp trước khi khoá mạng; đề cần gói khác ⇒ mở phiên mới. */
+  goi: string[];
+}
+
+/** 'tai' = đang tải Pyodide (~10 MB lần đầu) — trang đề hiện dòng báo. */
+export type TrangThaiPython = 'chua' | 'tai' | 'san' | 'loi';
+let trangThai: TrangThaiPython = 'chua';
+const nguoiNghe = new Set<(t: TrangThaiPython) => void>();
+function doiTrangThai(t: TrangThaiPython) { trangThai = t; nguoiNghe.forEach((f) => f(t)); }
+export function theoDoiPython(f: (t: TrangThaiPython) => void): () => void {
+  nguoiNghe.add(f);
+  f(trangThai);
+  return () => { nguoiNghe.delete(f); };
 }
 
 let phien: Phien | null = null;
 let henDong: ReturnType<typeof setTimeout> | null = null;
 let demTin = 0;
 
-function moPhien(): Phien {
-  const url = URL.createObjectURL(new Blob([WORKER_SRC], { type: 'application/javascript' }));
-  const w = new Worker(url, { name: 'cl-python' });
+function moPhien(goi: string[]): Phien {
+  const url = trongApp() ? '' : URL.createObjectURL(new Blob([WORKER_SRC], { type: 'application/javascript' }));
+  const w = url ? new Worker(url, { name: 'cl-python' }) : new Worker('/hop-cat-python.js', { name: 'cl-python', type: 'module' });
   const cho = new Map<number, (v: Record<string, unknown> | null) => void>();
   let chet = false;
   w.onmessage = (ev: MessageEvent) => { const d = ev.data as { id: number }; cho.get(d.id)?.(d as unknown as Record<string, unknown>); cho.delete(d.id); };
@@ -76,38 +111,51 @@ function moPhien(): Phien {
       w.postMessage({ id, ...du });
     });
   };
-  const huy = () => { chet = true; w.terminate(); URL.revokeObjectURL(url); cho.forEach((f) => f(null)); cho.clear(); };
-  const san = gui({ loai: 'mo', cdn: CDN }, NAP_TOI_DA_MS).then((r) => {
+  const huy = () => { chet = true; w.terminate(); if (url) URL.revokeObjectURL(url); cho.forEach((f) => f(null)); cho.clear(); };
+  doiTrangThai('tai');
+  const san = gui({ loai: 'mo', cdn: CDN, goi }, NAP_TOI_DA_MS).then((r) => {
+    if (!chet) doiTrangThai(r && !r.loiMay ? 'san' : 'loi');
     if (!r) return { loiMay: 'nạp Python (Pyodide) quá lâu — mạng chậm? thử lại' };
     if (r.loiMay) return { loiMay: `không nạp được Python: ${String(r.loiMay)}` };
     return {};
   });
-  return { gui, huy, san };
+  return { gui, huy, san, goi };
 }
 
-function layPhien(): Phien {
+export function layPhien(goi: string[] = []): Phien {
   if (henDong) { clearTimeout(henDong); henDong = null; }
-  if (!phien) phien = moPhien();
-  henDong = setTimeout(() => { phien?.huy(); phien = null; }, DONG_SAU_MS);
+  if (phien && goi.some((g) => !phien!.goi.includes(g))) boPhien();
+  if (!phien) phien = moPhien(goi);
+  henDong = setTimeout(boPhien, DONG_SAU_MS);
   return phien;
 }
 
-function boPhien() {
+export function boPhien() {
   phien?.huy();
   phien = null;
+  if (trangThai !== 'loi') doiTrangThai('chua');
 }
 
-const trongApp = () => !!(globalThis as { __CT_HOP_CAT_WORKER__?: string }).__CT_HOP_CAT_WORKER__;
+export const trongApp = () => !!(globalThis as { __CT_HOP_CAT_WORKER__?: string }).__CT_HOP_CAT_WORKER__;
 
-/** Mở trước Pyodide (người học vừa chọn Python) để lần chấm đầu không phải chờ tải ~10 MB. */
-export function moTruocPython(): void {
-  if (typeof window === 'undefined' || trongApp()) return;
-  void layPhien().san;
+/** Mở trước Pyodide (người học vừa mở bài / chọn Python) để lần chấm đầu không phải chờ tải ~10 MB. */
+export function moTruocPython(goi: string[] = []): void {
+  if (typeof window === 'undefined') return;
+  void layPhien(goi).san;
 }
+
+/** Nút Dừng: giết worker ngay (Python trong WASM không ngắt mềm được). Lượt đang chấm kết thúc bằng lỗi "Đã dừng". */
+let lanDung = 0;
+export function dungPython(): void {
+  lanDung++;
+  boPhien();
+}
+export const soLanDung = () => lanDung;
+export const DA_DUNG = 'Đã dừng theo yêu cầu của bạn.';
 
 /** Chấm bằng Python. `kiem` = kiểm mẫu (Chạy thử) hoặc bộ đủ (Nộp) — như chamJs. */
 export async function chamPython(tj: TestsJson, kiem: Kiem[], files: TepMap, onTung?: (r: KetQuaKiem) => void): Promise<KetQuaKiem[]> {
-  if (trongApp()) throw new Error('Chấm Python chạy trên web (cuongthai.com/code-lab) — app desktop chưa hỗ trợ. JavaScript/Java vẫn chấm được.');
+  const dungLuc = lanDung;
   const spec: SpecDaNgon = specCuaDe(tj as unknown as { daNgon: { kieu: string; ham: string } });
   const ten = files['solution.py'] != null ? 'solution.py' : Object.keys(files).find((t) => /\.py$/i.test(t));
   const ma = ten ? files[ten] : '';
@@ -124,6 +172,7 @@ export async function chamPython(tj: TestsJson, kiem: Kiem[], files: TepMap, onT
   let daNap = false;
   const napLai = async (): Promise<string | null> => {
     const s = await p.san;
+    if (lanDung !== dungLuc) throw new Error(DA_DUNG);
     if (s.loiMay) return s.loiMay;
     const r = await p.gui({ loai: 'nap', harness, ma }, 30000);
     if (!r) return 'nạp code quá 30 giây (vòng lặp vô hạn ở cấp module?)';
@@ -157,6 +206,7 @@ export async function chamPython(tj: TestsJson, kiem: Kiem[], files: TepMap, onT
     }
     const t0 = performance.now();
     const r = await p.gui({ loai: 'chay', calls }, TRAN_PY_MS);
+    if (lanDung !== dungLuc) throw new Error(DA_DUNG);
     if (!r || r.loiMay) {
       // quá giờ (hoặc worker chết) ⇒ giết worker, mở cái mới cho kiểm sau
       const ms = Math.round(performance.now() - t0);

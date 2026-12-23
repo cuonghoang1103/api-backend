@@ -37,9 +37,9 @@ const taiLieu = doc('mkt208c-0-0-tai-lieu', '📚 Course materials & references|
 <h3>🛠️ Tools</h3>
 <ul>
 <li><a href="https://business.facebook.com/" target="_blank" rel="noopener">Meta Business Suite</a> — quản lý Page/Instagram, Ads Manager, Insights</li>
-<li><a href="https://trends.google.com/" target="_blank" rel="noopener">Google Trends</a> — xu hướng tìm kiếm &amp; chủ đề</li>
-<li><a href="https://www.canva.com/" target="_blank" rel="noopener">Canva</a> — thiết kế hình ảnh/video social nhanh</li>
-<li><a href="https://buffer.com/" target="_blank" rel="noopener">Buffer</a> / <a href="https://hootsuite.com/" target="_blank" rel="noopener">Hootsuite</a> — lên lịch &amp; quản lý đa nền tảng</li>
+<li><a href="https://trends.google.com/" target="_blank" rel="noopener">Google Trends</a> — search trends &amp; topics</li>
+<li><a href="https://www.canva.com/" target="_blank" rel="noopener">Canva</a> — quick design of images/videos for social media</li>
+<li><a href="https://buffer.com/" target="_blank" rel="noopener">Buffer</a> / <a href="https://hootsuite.com/" target="_blank" rel="noopener">Hootsuite</a> — schedule &amp; manage several platforms</li>
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>
 <ol>

@@ -4568,3 +4568,17 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** đổi 2.559 chỗ trong chữ thường của khối `ml-en`; lab PostgreSQL có thêm `soEn()`. Không đụng mã, output, IP, phiên bản, toạ độ. `scripts/quiz-song-ngu.test.mjs` nay soi cả thân bài.
 - **Ảnh hưởng:** vế VI giữ nguyên từng ký tự (so lại 2.154 mô-đun với bản gốc). Lên web phải seed lại 19 khoá.
 - **Bài học:** "0,95" đổi được bằng máy, còn "1.349 ms" thì phải xem output của bài mới biết là 1,349 hay 1349.
+
+## 23/12/2026 — Quiz FER202 hỏi Vite và React 17 trong khi đề thi hỏi Create React App và event pooling (QUIZFER2312)
+- **Triệu chứng:** 5 câu ở quiz chương 1 và phần tổng hợp chỉ hỏi Vite; câu SyntheticEvent chỉ dạy "đã bỏ pooling"; 34 câu nâng cao trộn vào quiz mà không có nhãn.
+- **Nguyên nhân:** câu soạn theo React hiện hành, chưa đối chiếu slide của trường và 11 đề FE cũ (Create React App ở 6 đề, event pooling ở 6 đề).
+- **Cách sửa:** `content/academy/fer202/quizFe1.mjs`, `quizFe2.mjs`, `FER202.mjs`: đổi 5 câu sang Create React App, ghi nhãn "Nâng cao, ngoài đề FER202" cho 34 câu, thêm dòng "Đề thi hỏi theo slide" ở bốn bài.
+- **Ảnh hưởng:** cần seed lại FER202. Quiz chương 12, A1, A2, A3 vẫn cần câu nâng cao mới đủ 80% cho chứng nhận.
+- **Bài học:** quiz của môn đại học thì đối chiếu slide và đề cũ trước, bản mới của công nghệ ghi thành chú thích.
+
+## 23/12/2026 — SWP391: bài "Đính chính" nói ngược đề cương FLM mới, bốn lời giải quiz sai số (SWPDECUONG2312)
+- **Triệu chứng:** bài 0.1 và checklist Iteration 1 khẳng định môn không có mốc yêu cầu riêng, trong khi đề cương 04/09/2026 chấm mốc 1 (tuần 3) đúng phần đó. Quiz ghi nhầm slide 6, 16 trang, "13 mô tả về cửa hàng", và "SWP391 không đòi hướng dẫn cài đặt". Trang 1 của bài 7.2 mất tên sản phẩm vì `<<Project…>>` chưa thoát ký tự.
+- **Nguyên nhân:** khoá soạn theo slide giảng viên 2024–2025 rồi coi đó là bản duy nhất, dù `_syllabus-flm/SWP391.json` đã có trong kho.
+- **Cách sửa:** `content/academy/swp391/deCuongMoi.mjs` giữ bảng so sánh hai bản, checklist mốc 1 theo đề cương và bài 0.9; thêm câu nhắc ở bài 0.2, 4.1, 6.1, 7.2; 19 câu quiz ghi rõ nguồn hoặc sửa lời giải.
+- **Ảnh hưởng:** cần seed lại SWP391 (thêm một bài đọc). Video bài 0.1 và checklist vẫn nói theo slide.
+- **Bài học:** môn có hai nguồn khác nhau thì ghi rõ từng nguồn, đừng gọi bản kia là sai.

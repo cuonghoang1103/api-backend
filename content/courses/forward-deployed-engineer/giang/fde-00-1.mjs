@@ -1,7 +1,7 @@
-/** SINH bởi scripts/fde-giang.mjs từ scripts/slides-src/fde-00-1.mjs. Đừng sửa tay. */
-import { walkFde } from '../_slides.mjs';
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/fde-00-1.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
 
-export default walkFde('fde-00-1', 'FDE and the neighbouring jobs', 'FDE và các nghề bên cạnh', [
+export default walk('fde-00-1', 'FDE and the neighbouring jobs', 'FDE và các nghề bên cạnh', [
   [1, 'FDE and the neighbouring jobs', 'FDE và các nghề bên cạnh',
     '<p>Job titles mix. One company’s solutions engineer writes code all day, another’s only gives demos. This lesson gives you two questions that work on every title.</p>',
     '<p>Tên nghề hay lẫn vào nhau. Solutions engineer ở công ty này viết code cả ngày, ở công ty kia chỉ đi demo. Bài này đưa bạn hai câu hỏi dùng được cho mọi tên nghề.</p>'],

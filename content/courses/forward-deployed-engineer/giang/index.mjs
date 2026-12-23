@@ -1,4 +1,4 @@
-/** SINH bởi scripts/fde-giang.mjs. Slug bài ⇒ phần slide đặt trước bài đọc (bài chưa có slide thì không có ở đây). */
+/** SINH bởi scripts/giang-hai-tieng.mjs. Slug bài ⇒ phần slide đặt trước bài đọc (bài chưa có slide thì không có ở đây). */
 import fde_00_1 from './fde-00-1.mjs';
 import fde_00_2 from './fde-00-2.mjs';
 import fde_00_8 from './fde-00-8.mjs';

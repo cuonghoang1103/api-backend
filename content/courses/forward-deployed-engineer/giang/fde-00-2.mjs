@@ -1,7 +1,7 @@
-/** SINH bởi scripts/fde-giang.mjs từ scripts/slides-src/fde-00-2.mjs. Đừng sửa tay. */
-import { walkFde } from '../_slides.mjs';
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/fde-00-2.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
 
-export default walkFde('fde-00-2', 'A week in the job', 'Một tuần làm việc', [
+export default walk('fde-00-2', 'A week in the job', 'Một tuần làm việc', [
   [1, 'A week in the job', 'Một tuần làm việc',
     '<p>New FDEs are often surprised by how little of the week is typing code. Follow one example week, the third one at Co Trang Delivery. It is an illustration, not a measurement.</p>',
     '<p>Người mới làm FDE hay ngạc nhiên vì phần gõ code trong tuần ít hơn mình tưởng. Hãy đi theo một tuần mẫu, tuần thứ ba ở Cò Trắng. Nó là minh hoạ, không phải số đo.</p>'],

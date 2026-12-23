@@ -7,7 +7,7 @@
  *   export const slides = B.en, slidesVi = B.vi, giang = B.giang;
  * Dựng: node scripts/_render-slides.mjs --deck scripts/slides-src/fde-00-8.mjs --out <dir>                 ⇒ <dir>/fde-00-8/
  *       node scripts/_render-slides.mjs --deck scripts/slides-src/fde-00-8.mjs --out <dir> --ngon-ngu vi    ⇒ <dir>/fde-00-8-vi/
- * Lời giảng (`g`) nằm ngay trong deck; `node scripts/fde-giang.mjs` SINH content/courses/forward-deployed-engineer/giang/<deck>.mjs từ đó.
+ * Lời giảng (`g`) nằm ngay trong deck; `node scripts/giang-hai-tieng.mjs` SINH content/courses/forward-deployed-engineer/giang/<deck>.mjs từ đó.
  * Số liệu Cò Trắng lấy từ content/courses/forward-deployed-engineer/_ma.mjs (chạy thật). Hình là sơ đồ/biểu đồ/bảng, KHÔNG ảnh AI.
  */
 import * as G from './_ts-chung.mjs';
@@ -22,9 +22,11 @@ const MAC_DINH = {
 /** Khối đứng dưới nhau cách nhau một khoảng đều (khuôn gốc để khối dính sát). */
 const GIAN = '<style>.pg .tst-fit{display:flex;flex-direction:column;gap:20px}.pg .tst-fit>*{margin-top:0!important;margin-bottom:0!important}.pg .to .kw{margin:3px 0}</style>';
 /** Hai bộ slide từ một nguồn. so: '0.1' hoặc nhãn riêng ['Start 1/2', 'Bắt đầu 1/2']. */
-export function lamFde({ so, chuong }, noiDung) {
+export const lamFde = (dau, noiDung) => lamHai(MAC_DINH, dau, noiDung);
+/** Như lamFde cho khoá khác: MD = { en: { khoa, duong, bieuTuong, khau }, vi: {…} }. */
+export function lamHai(MD, { so, chuong }, noiDung) {
   const mot = (en) => {
-    const t = (a, b) => (en ? a : b), items = noiDung(t, en), k = en ? 0 : 1, md = MAC_DINH[en ? 'en' : 'vi'];
+    const t = (a, b) => (en ? a : b), items = noiDung(t, en), k = en ? 0 : 1, md = MD[en ? 'en' : 'vi'];
     const nhanBai = Array.isArray(so) ? so[k] : `${en ? 'Lesson' : 'Bài'} ${so}`;
     const slides = items.map((it, i) => ({ t: '', kind: undefined, body: G.pg({ ...md, ...it, body: `${GIAN}${it.body || ''}`, topic: `${md.khoa} · ${chuong[k]}`, bai: nhanBai, page: i + 1, nhan: `${chuong[k]} · ${nhanBai}` }) }));
     return { items, slides };

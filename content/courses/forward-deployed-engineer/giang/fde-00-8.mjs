@@ -1,7 +1,7 @@
-/** SINH bởi scripts/fde-giang.mjs từ scripts/slides-src/fde-00-8.mjs. Đừng sửa tay. */
-import { walkFde } from '../_slides.mjs';
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/fde-00-8.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
 
-export default walkFde('fde-00-8', 'What a forward deployed engineer is', 'Forward deployed engineer là gì', [
+export default walk('fde-00-8', 'What a forward deployed engineer is', 'Forward deployed engineer là gì', [
   [1, 'What is a forward deployed engineer?', 'Forward deployed engineer là gì?',
     '<p>This course trains one job: forward deployed engineer, FDE for short. You sit with a customer, find out what is really wrong, build it on their own data, and stay until people use it.</p>',
     '<p>Khoá này luyện đúng một nghề: forward deployed engineer, gọi tắt là FDE. Bạn ngồi với khách, tìm ra chỗ thật sự hỏng, dựng trên chính dữ liệu của họ, và ở lại tới khi có người dùng.</p>'],

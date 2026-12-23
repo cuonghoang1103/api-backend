@@ -1,7 +1,7 @@
-/** SINH bởi scripts/fde-giang.mjs từ scripts/slides-src/fde-00-9.mjs. Đừng sửa tay. */
-import { walkFde } from '../_slides.mjs';
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/fde-00-9.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
 
-export default walkFde('fde-00-9', 'What you will be able to do, and how to study', 'Học xong làm được gì, và học thế nào', [
+export default walk('fde-00-9', 'What you will be able to do, and how to study', 'Học xong làm được gì, và học thế nào', [
   [1, 'What you can do after this course', 'Học xong khoá này bạn làm được gì',
     '<p>You learn this job by doing it on one customer from beginning to end. The customer is invented, but its data is as messy as a real one. At the end you repeat everything with a small real customer of your own.</p>',
     '<p>Nghề này học bằng cách làm trọn vẹn cho một khách, từ đầu tới cuối. Khách là hư cấu, nhưng dữ liệu bừa bộn y như thật. Cuối khoá bạn làm lại toàn bộ với một khách thật, nhỏ, của chính bạn.</p>'],

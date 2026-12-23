@@ -1,0 +1,147 @@
+{
+  "trackSlug": "rag-practice",
+  "moduleSlug": "rag-11-2-tai-lieu-cai-lenh",
+  "lesson": {
+    "course": "rag-vector-search",
+    "slug": "rag-11-2-tai-lieu-cai-lenh"
+  },
+  "exercises": [
+    {
+      "title": "Two pairs of eyes for every file",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "hashlib",
+        "four-eyes principle"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "python"
+      ],
+      "problemHtml": "<p><code>log</code> is a list of tuples <code>(name, sha256, written_by, released_by)</code>, oldest first. Write <code>may_enter(name, content, log)</code>: <code>True</code> only if exactly this content (bytes) was released, and by somebody else than its author.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Only the <strong>last</strong> entry of a file counts: an old version must not come back.</li>\n  <li>Names of people: capital letters and extra blanks make no difference, <code>\" minh \"</code> is <code>Minh</code>. An empty name releases nothing.</li>\n  <li>Unknown file: <code>False</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p><code>log</code> là danh sách tuple <code>(name, sha256, written_by, released_by)</code>, cũ nhất đứng đầu. Viết <code>may_enter(name, content, log)</code>: chỉ <code>True</code> khi đúng nội dung này (bytes) đã được duyệt, và người duyệt không phải người viết.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Chỉ tính dòng <strong>cuối cùng</strong> của tệp đó: bản cũ không được quay lại.</li>\n  <li>Tên người: chữ hoa và dấu cách thừa không tạo ra khác biệt, <code>\" minh \"</code> chính là <code>Minh</code>. Tên trống thì không duyệt được gì.</li>\n  <li>Tệp chưa từng có: <code>False</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "from hashlib import sha256\nH = lambda b: sha256(b).hexdigest()\nmay_enter(\"a.md\", b\"v1\", [(\"a.md\", H(b\"v1\"), \"Minh\", \"Lan\")])",
+          "output": "True"
+        },
+        {
+          "input": "from hashlib import sha256\nH = lambda b: sha256(b).hexdigest()\nmay_enter(\"a.md\", b\"v1.\", [(\"a.md\", H(b\"v1\"), \"Minh\", \"Lan\")])",
+          "output": "False"
+        },
+        {
+          "input": "from hashlib import sha256\nH = lambda b: sha256(b).hexdigest()\nmay_enter(\"a.md\", b\"v1\", [(\"a.md\", H(b\"v1\"), \"Minh\", \" minh \")])",
+          "output": "False"
+        }
+      ],
+      "hintsJson": [
+        "Collect the entries of this file and look only at <code>[-1]</code>.|||Gom các dòng của tệp này và chỉ nhìn <code>[-1]</code>.",
+        "Send both names through the same small function before you compare.|||Cho cả hai tên đi qua cùng một hàm nhỏ trước khi so."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import hashlib\n\n\ndef may_enter(name, content, log):\n    sha = hashlib.sha256(content).hexdigest()\n    return any(row[0] == name and row[1] == sha for row in log)\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import hashlib\n\n\ndef person(name):\n    return \" \".join(name.lower().split())\n\n\ndef may_enter(name, content, log):\n    entries = [row for row in log if row[0] == name]\n    if not entries:\n        return False\n    _, sha, writer, other = entries[-1]          # only the last release counts\n    writer, other = person(writer), person(other)\n    if not writer or not other or writer == other:\n        return False\n    return sha == hashlib.sha256(content).hexdigest()\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The most dangerous document in the course gave no orders at all; it simply looked like a rule. No model can recognize that, but a second person can, and the hash makes sure that she has seen exactly this version.</p>",
+      "solutionExplanationHtmlVi": "<p>Tài liệu nguy hiểm nhất trong khoá không ra lệnh gì cả; nó chỉ trông như một quy định. Không mô hình nào nhận ra được, nhưng một người thứ hai thì có thể, và mã băm bảo đảm người đó đã xem đúng bản này.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "released",
+              "vi": "đã duyệt"
+            },
+            "goi": "may_enter(\"a.md\", b\"v1\", [(\"a.md\", H(b\"v1\"), \"Minh\", \"Lan\")])",
+            "truoc": "from hashlib import sha256\nH = lambda b: sha256(b).hexdigest()",
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one letter changed afterwards",
+              "vi": "sửa một chữ sau khi duyệt"
+            },
+            "goi": "may_enter(\"a.md\", b\"v1.\", [(\"a.md\", H(b\"v1\"), \"Minh\", \"Lan\")])",
+            "truoc": "from hashlib import sha256\nH = lambda b: sha256(b).hexdigest()",
+            "mongDoi": "False"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "released by himself",
+              "vi": "tự duyệt"
+            },
+            "goi": "may_enter(\"a.md\", b\"v1\", [(\"a.md\", H(b\"v1\"), \"Minh\", \" minh \")])",
+            "truoc": "from hashlib import sha256\nH = lambda b: sha256(b).hexdigest()",
+            "mongDoi": "False"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "another file with the same content",
+              "vi": "tệp khác cùng nội dung"
+            },
+            "goi": "may_enter(\"b.md\", b\"v1\", [(\"a.md\", H(b\"v1\"), \"Minh\", \"Lan\")])",
+            "truoc": "from hashlib import sha256\nH = lambda b: sha256(b).hexdigest()",
+            "mongDoi": "False"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the old version comes back",
+              "vi": "bản cũ quay lại"
+            },
+            "goi": "may_enter(\"a.md\", b\"v1\", LOG), may_enter(\"a.md\", b\"v2\", LOG)",
+            "truoc": "from hashlib import sha256\nH = lambda b: sha256(b).hexdigest()\nLOG = [(\"a.md\", H(b\"v1\"), \"Minh\", \"Lan\"), (\"a.md\", H(b\"v2\"), \"Lan\", \"Minh\")]",
+            "mongDoi": "(False, True)",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nobody has signed",
+              "vi": "chưa ai ký"
+            },
+            "goi": "may_enter(\"a.md\", b\"v1\", [(\"a.md\", H(b\"v1\"), \"Minh\", \"\")])",
+            "truoc": "from hashlib import sha256\nH = lambda b: sha256(b).hexdigest()",
+            "mongDoi": "False",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>any(…)</code> over the whole list: every version that was ever good is good for ever, also the one with last year’s amounts.|||<code>any(…)</code> trên cả danh sách: bản nào từng được duyệt thì mãi mãi hợp lệ, kể cả bản có số tiền năm ngoái."
+        },
+        {
+          "loi": "Remembering only the name of the file and not its hash: whoever changes it afterwards needs nobody.|||Chỉ nhớ tên tệp mà không nhớ mã băm: ai sửa sau đó thì không cần hỏi ai."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

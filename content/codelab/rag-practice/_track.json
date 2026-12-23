@@ -1,0 +1,241 @@
+{
+  "groupSlug": "cuongthai",
+  "slug": "rag-practice",
+  "name": "RAG & Vector Search: bài luyện chấm thật",
+  "language": "sql",
+  "color": "#8B5CF6",
+  "docsUrl": "https://github.com/pgvector/pgvector",
+  "status": "PUBLISHED",
+  "level": "INTERMEDIATE",
+  "description": "Bộ luyện đi kèm khoá RAG, Embeddings & Vector Search, trên kho quy định bịa của công ty Sao Mai. Đề SQL chạy trên PostgreSQL có pgvector, đề Python chạy bằng Python thật, tất cả ngay trong trình duyệt. Không cần cài gì, không gọi mô hình nào.",
+  "modules": [
+    {
+      "slug": "rag-0-1-embedding-la-gi",
+      "name": "0.1 The nearest points",
+      "level": "BEGINNER",
+      "description": "Luyện: Ai đứng gần nhất?"
+    },
+    {
+      "slug": "rag-0-4-thuoc-do",
+      "name": "0.4 Hits for each kind of question",
+      "level": "BEGINNER",
+      "description": "Luyện: Một con số giấu ba con số"
+    },
+    {
+      "slug": "rag-1-2-sinh-embedding",
+      "name": "1.2 The answer of an embedding API",
+      "level": "BEGINNER",
+      "description": "Luyện: Xếp vector về đúng chỗ"
+    },
+    {
+      "slug": "rag-1-3-do-tuong-dong",
+      "name": "1.3 Three ways to measure",
+      "level": "BEGINNER",
+      "description": "Luyện: Độ giống lấy từ cơ sở dữ liệu"
+    },
+    {
+      "slug": "rag-1-4-chi-phi-embedding",
+      "name": "1.4 Do not pay twice",
+      "level": "BEGINNER",
+      "description": "Luyện: Chỉ tính cái mới"
+    },
+    {
+      "slug": "rag-2-2-fixed-size",
+      "name": "2.2 Cut without cutting sentences",
+      "level": "BEGINNER",
+      "description": "Luyện: Chỉ lấy cả câu"
+    },
+    {
+      "slug": "rag-2-3-semantic-chunk",
+      "name": "2.3 A large table",
+      "level": "BEGINNER",
+      "description": "Luyện: Mẩu nào của bảng cũng biết tên cột"
+    },
+    {
+      "slug": "rag-2-4-metadata-chunk",
+      "name": "2.4 The sieve",
+      "level": "BEGINNER",
+      "description": "Luyện: Hôm nay tài xế được đọc gì?"
+    },
+    {
+      "slug": "rag-2-5-tai-lieu-ban",
+      "name": "2.5 Heads of pages in the middle of a sentence",
+      "level": "BEGINNER",
+      "description": "Luyện: Gỡ đầu trang"
+    },
+    {
+      "slug": "rag-3-1-cai-dat-pgvector",
+      "name": "3.1 A table that refuses rubbish",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Bảng chứa các đoạn"
+    },
+    {
+      "slug": "rag-3-2-index-hnsw-ivfflat",
+      "name": "3.2 The index, and what it loses",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Index giữ lại được bao nhiêu láng giềng thật? · Index mà truy vấn dùng được"
+    },
+    {
+      "slug": "rag-3-3-truy-van-vector",
+      "name": "3.3 First sieve, then five",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Xin ba kết quả, ra một"
+    },
+    {
+      "slug": "rag-3-4-quy-mo",
+      "name": "3.4 Half the space",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: halfvec đặt cạnh vector"
+    },
+    {
+      "slug": "rag-4-1-schema-vector",
+      "name": "4.1 Pieces do not outlive their rule",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Hai bảng dính vào nhau"
+    },
+    {
+      "slug": "rag-4-3-upsert-chunk",
+      "name": "4.3 Only what has changed",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Lưu, nhưng chỉ khi dấu vân tay khác · Thư mục trống không được làm trống kho"
+    },
+    {
+      "slug": "rag-4-4-loc-metadata",
+      "name": "4.4 An index on what you filter by",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Index nhỏ cho quy định còn mở"
+    },
+    {
+      "slug": "rag-5-2-tsvector",
+      "name": "5.2 Words, in Vietnamese",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Gõ không dấu · Có từ nào hay từ đó"
+    },
+    {
+      "slug": "rag-5-3-ket-hop-diem",
+      "name": "5.3 Join lists by place",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Ghép hạng có trọng số"
+    },
+    {
+      "slug": "rag-5-4-thuc-hanh-hybrid",
+      "name": "5.4 Hybrid search in one query",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Nghĩa và từ trong một truy vấn"
+    },
+    {
+      "slug": "rag-5-5-lab",
+      "name": "5.5 Put the accents back",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Học dấu từ chính kho tài liệu"
+    },
+    {
+      "slug": "rag-6-1-vi-sao-rerank",
+      "name": "6.1 Candidates in turn",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Lấy lần lượt"
+    },
+    {
+      "slug": "rag-6-3-api-rerank",
+      "name": "6.3 Read the verdict of the judge",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Lấy số ra từ câu trả lời dài dòng"
+    },
+    {
+      "slug": "rag-6-4-ket-hop-luong",
+      "name": "6.4 When the judge is ill",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Ba kết cục của giám khảo"
+    },
+    {
+      "slug": "rag-7-2-prompt-tri-dan",
+      "name": "7.2 Read an answer strictly",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Chỉ nhận câu trả lời đúng khuôn"
+    },
+    {
+      "slug": "rag-7-3-hien-thi-nguon",
+      "name": "7.3 Show the proof",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Tô câu trích trong đoạn"
+    },
+    {
+      "slug": "rag-7-4-phat-hien-bia",
+      "name": "7.4 Catch an invented sentence",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Phép kiểm không cần mô hình thứ hai"
+    },
+    {
+      "slug": "rag-8-2-metric-retrieval",
+      "name": "8.2 Three numbers for a search",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Recall, precision, MRR · Báo cáo từ bảng kết quả"
+    },
+    {
+      "slug": "rag-8-3-llm-as-judge",
+      "name": "8.3 May this referee mark?",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Mức khớp, trừ phần may rủi"
+    },
+    {
+      "slug": "rag-8-4-vong-lap-cai-tien",
+      "name": "8.4 At which step did it die?",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Tìm đúng bước rồi hãy sửa"
+    },
+    {
+      "slug": "rag-9-1-incremental-index",
+      "name": "9.1 A queue inside PostgreSQL",
+      "level": "ADVANCED",
+      "description": "Luyện: Lấy việc kế tiếp"
+    },
+    {
+      "slug": "rag-9-2-xoa-du-lieu",
+      "name": "9.2 What ends soon?",
+      "level": "ADVANCED",
+      "description": "Luyện: Quy định sắp hết mà chưa có bản thay"
+    },
+    {
+      "slug": "rag-9-3-giam-sat",
+      "name": "9.3 A log without questions",
+      "level": "ADVANCED",
+      "description": "Luyện: Mỗi ngày im lặng bao nhiêu?"
+    },
+    {
+      "slug": "rag-9-4-chi-phi-quy-mo",
+      "name": "9.4 A key for old answers",
+      "level": "ADVANCED",
+      "description": "Luyện: Khi nào được dùng lại câu trả lời cũ?"
+    },
+    {
+      "slug": "rag-10-3-danh-gia",
+      "name": "10.3 Search small, read large",
+      "level": "ADVANCED",
+      "description": "Luyện: Từ một mẩu tới cả quy định"
+    },
+    {
+      "slug": "rag-11-1-quyen-xem",
+      "name": "11.1 A lock in the table",
+      "level": "ADVANCED",
+      "description": "Luyện: Quên WHERE cũng không lộ gì"
+    },
+    {
+      "slug": "rag-11-2-tai-lieu-cai-lenh",
+      "name": "11.2 Released by somebody else",
+      "level": "ADVANCED",
+      "description": "Luyện: Mỗi tệp hai cặp mắt"
+    },
+    {
+      "slug": "rag-11-3-du-lieu-ca-nhan",
+      "name": "11.3 Until when must we answer?",
+      "level": "ADVANCED",
+      "description": "Luyện: Hai ngày làm việc"
+    },
+    {
+      "slug": "rag-12-3-ngu-canh-cho-doan",
+      "name": "12.3 Everyday words",
+      "level": "ADVANCED",
+      "description": "Luyện: Khâu tìm có đọc, câu trả lời không trích"
+    }
+  ]
+}

@@ -78,6 +78,7 @@ duLieuMau, chucNang: [{ ten, diem, moTa, yeuCau[], hook[], khoa?, viDu? }], idBa
 `table` | thuần JS | `bang: [{ ma, de, cot:[{ma,ten,luaChon?,phanBietHoa?}], hang:[{ma,o:{cot:'giá trị cho sẵn'}}], dapAn:{'<hàng>.<cột>': 'đáp án' \| ['các','đáp án']}, giaiThich?, nhom? }]` — mỗi ô đáp án là một kiểm (SWT301: phân vùng, giá trị biên, bảng quyết định…)
 `sql` (29/10/2026) | Worker (PGlite) | SQL chạy thật trên PostgreSQL 18 (WASM) ở **chế độ SQL Server** — mục 3b
 `sql-pg` (31/10/2026) | Worker (PGlite) | cùng bộ chạy, **PostgreSQL nguyên bản** (khoá PostgreSQL) — mục 3b′
+`sql-pgvector` (24/12/2026) | Worker (PGlite) | như `sql-pg`, có sẵn extension `vector` và `unaccent` (khoá RAG) — mục 3b″
 `py` (23/12/2026) | Worker (Pyodide, CPython 3.14) | bài PYTHON THUẦN: gọi hàm so cả kiểu, chạy cả chương trình (stdin, đối số, tệp, mã thoát), soi cây cú pháp — mục 3f
 `mutation` (01/11/2026) | Worker | chấm BỘ TEST người học viết: xanh với code đúng, đỏ với từng đột biến cài sẵn (khoá Testing) — mục 3d
 `ts` (01/11/2026) | Worker (TypeScript 6.0.3 tự lưu) | TypeScript: tsc với tsconfig khoá (sạch / dòng `// expect TSxxxx` phải bị từ chối / đúng mã lỗi) + chạy test như Node 22 bỏ kiểu (khoá TypeScript) — mục 3e
@@ -130,7 +131,7 @@ tests: { loai: 'sql', csdl: '<DDL + INSERT kiểu SQL Server — như DBscript.s
 
 - **`mongDoi` KHÔNG viết tay**: `codelab-xuat-de.mjs` chạy LỜI GIẢI qua đúng bộ chạy này trong Node (PGlite ghim bản, tự
   cài vào `~/.cache/cuongthai-pglite/<bản>` lần đầu — `scripts/codelab-sql-node.mjs`) rồi ghi bảng kết quả vào JSON.
-  Lời giải có cú pháp riêng một hệ ⇒ bộ xuất từ chối. `saiMau: ['SQL sai…']` (hoặc `{ 'Q3.sql': '…' }`) = các câu SAI
+  Lời giải có cú pháp riêng một hệ ⇒ bộ xuất từ chối. `dungMau: ['SQL đúng viết kiểu khác…']` (24/12/2026) phải đạt MỌI kiểm, không thì bộ xuất báo chấm oan: đề mới nào cũng nên có ít nhất một. `saiMau: ['SQL sai…']` (hoặc `{ 'Q3.sql': '…' }`) = các câu SAI
   mẫu (đúng lỗi trong `loiHayGap`) — bộ xuất chạy thử, mỗi câu phải trượt ≥ 1 kiểm (không ghi vào JSON).
 - **Mỗi kiểm cô lập**: `BEGIN` → dữ liệu mẫu → mã người học → kiểm → `ROLLBACK`; catalog lệch (COMMIT lén…) ⇒ dựng CSDL mới.
   Kiểm ẩn nên **đổi dữ liệu** (`themCsdl`) để bắt lời giải chép cứng.
@@ -175,6 +176,17 @@ Cùng mã, cùng lược đồ kiểm với mục 3b; khác ở **chế độ** 
 - Xuất: `node scripts/codelab-xuat-de.mjs --track postgresql-practice` — ⚠ cần cổng `loai` ở dòng "SQL (29/10/2026)" của
   bộ xuất nhận cả `'sql-pg'` (xem ghi chú commit 31/10). Kiểm: `npx tsx scripts/codelab-kiem-cham-trinh-duyet.mjs
   --track postgresql-practice [--do-sql]` (`--do-sql` đo dung lượng tải + thời gian khởi động PGlite).
+
+## 3b″. PostgreSQL có pgvector (`loai: 'sql-pgvector'`, 24/12/2026)
+
+- Cùng mã, cùng lược đồ kiểm với `sql-pg`; `sqlRunner.ts` thêm chế độ `'pgvector'`: tải `@electric-sql/pglite-pgvector@0.0.9` (46 KB, jsdelivr) và
+  `contrib/unaccent`, rồi `CREATE EXTENSION` sẵn. Bản 0.0.9 khai peer đúng PGlite 0.5.8 ⇒ **nâng PGlite thì nâng cả hai** (`npm view … peerDependencies`).
+- Mang **pgvector 0.8.1**, khoá RAG dùng 1.0: chỉ ra đề chạy giống nhau trên cả hai.
+- Không đổi CSP (web và khung hộp cát app đã cho jsdelivr). App desktop cũ coi loại này là chưa chấm được ⇒ cần phát hành bản mới.
+- Ít dòng thì PostgreSQL không dùng index: kiểm index bằng kế hoạch sau `SET LOCAL enable_seqscan = off; SET LOCAL enable_sort = off` (mẫu: `rag-3-2-…`).
+  `current_setting('x.y')` thiếu tham số `true` không báo lỗi nếu phiên từng đặt giá trị đó ⇒ kiểm bằng `ma-nguon`.
+- Soạn đề: `rag-practice/nguon/_rag.mjs` (`v()` cho SQL, `ham()` cho Python, kho mẫu `KHO`). Xuất:
+  `CODELAB_PY=<python 3.13+> npx tsx scripts/codelab-xuat-de.mjs --track rag-practice`; đổi module thì chạy `nguon/_dung-track.mjs` trước.
 
 ## 3c. Bộ sinh bằng mã (OSG202, CEA201, MAD101, NWC204)
 

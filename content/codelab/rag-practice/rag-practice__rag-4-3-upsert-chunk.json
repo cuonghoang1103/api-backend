@@ -1,0 +1,318 @@
+{
+  "trackSlug": "rag-practice",
+  "moduleSlug": "rag-4-3-upsert-chunk",
+  "lesson": {
+    "course": "rag-vector-search",
+    "slug": "rag-4-3-upsert-chunk"
+  },
+  "exercises": [
+    {
+      "title": "Save, but only if the fingerprint differs",
+      "language": "sql",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "ON CONFLICT",
+        "RETURNING",
+        "EXCLUDED"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "pgvector"
+      ],
+      "problemHtml": "<p>With <strong>one</strong> command bring everything from <code>incoming</code> into <code>stored</code>. New rules are inserted. Known rules are only written if their <code>print</code> differs: then take over <code>body</code> and <code>print</code> and raise <code>saved</code> by 1. Return the <code>id</code> of each row that was really written.</p>\n<p><b>Given:</b> <code>stored (id, body, print, saved)</code>, what the collection contains, and <code>incoming (id, body, print)</code>, what was read tonight. <code>print</code> is the fingerprint of the text, <code>saved</code> counts how often a rule was written.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>INSERT … SELECT … ON CONFLICT … DO UPDATE … WHERE … RETURNING id</code>.</li>\n  <li>What is missing in <code>incoming</code> stays untouched (<code>ST-9</code>).</li>\n</ul>",
+      "problemHtmlVi": "<p>Bằng <strong>một</strong> lệnh, đưa mọi thứ từ <code>incoming</code> vào <code>stored</code>. Quy định mới thì thêm. Quy định đã có thì chỉ ghi khi <code>print</code> khác: lấy <code>body</code> và <code>print</code> mới, tăng <code>saved</code> thêm 1. Trả về <code>id</code> của những dòng thật sự được ghi.</p>\n<p><b>Có sẵn:</b> <code>stored (id, body, print, saved)</code> là những gì kho đang có, <code>incoming (id, body, print)</code> là những gì vừa đọc tối nay. <code>print</code> là dấu vân tay của đoạn chữ, <code>saved</code> đếm số lần một quy định được ghi.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>INSERT … SELECT … ON CONFLICT … DO UPDATE … WHERE … RETURNING id</code>.</li>\n  <li>Thứ không có trong <code>incoming</code> thì giữ nguyên (<code>ST-9</code>).</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "The sample database of this task (schema above).|||CSDL mẫu của bài (lược đồ ở trên).",
+          "output": "id  \n----\nST-2\nST-4",
+          "explanation": "Expected result of check \"Only new and changed rules are reported\" (row order does not matter).|||Kết quả mong đợi của kiểm \"Chỉ báo quy định mới và đã đổi\" (thứ tự dòng không quan trọng)."
+        }
+      ],
+      "hintsJson": [
+        "Inside <code>DO UPDATE</code> the old row is called <code>stored</code>, the new one <code>EXCLUDED</code>.|||Trong <code>DO UPDATE</code>, dòng cũ tên là <code>stored</code>, dòng mới tên là <code>EXCLUDED</code>.",
+        "<code>DO UPDATE</code> may have a <code>WHERE</code> of its own. Rows that it refuses are not returned either.|||<code>DO UPDATE</code> có thể có <code>WHERE</code> riêng. Dòng bị nó loại thì cũng không được trả về."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "-- Write your PostgreSQL statement(s) below. Each check runs on a fresh copy of the sample database, then rolls back.\n-- Viết (các) câu PostgreSQL bên dưới. Mỗi kiểm chạy trên một bản CSDL mẫu sạch rồi huỷ.\n-- Ctrl/⌘ + Enter: run sample checks · + Shift: submit.\n"
+        },
+        {
+          "name": "saomai.sql",
+          "language": "sql",
+          "code": "-- saomai.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- saomai.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE stored (id text PRIMARY KEY, body text NOT NULL, print text NOT NULL, saved int NOT NULL DEFAULT 1);\nCREATE TABLE incoming (id text PRIMARY KEY, body text NOT NULL, print text NOT NULL);\nINSERT INTO stored VALUES ('ST-2', 'Phép 12 ngày.', 'aa', 1), ('ST-3', 'Cưới 5 ngày.', 'bb', 1), ('ST-9', 'Đồng phục.', 'cc', 1);\nINSERT INTO incoming VALUES ('ST-2', 'Phép 14 ngày.', 'a2'), ('ST-3', 'Cưới 5 ngày.', 'bb'), ('ST-4', 'Thử việc 85%.', 'dd');\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "INSERT INTO stored (id, body, print)\nSELECT id, body, print FROM incoming\nON CONFLICT (id) DO UPDATE\n  SET body = EXCLUDED.body, print = EXCLUDED.print, saved = stored.saved + 1\n  WHERE stored.print <> EXCLUDED.print          -- the same fingerprint: leave the row alone\nRETURNING id;\n"
+        },
+        {
+          "name": "saomai.sql",
+          "language": "sql",
+          "code": "-- saomai.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- saomai.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE stored (id text PRIMARY KEY, body text NOT NULL, print text NOT NULL, saved int NOT NULL DEFAULT 1);\nCREATE TABLE incoming (id text PRIMARY KEY, body text NOT NULL, print text NOT NULL);\nINSERT INTO stored VALUES ('ST-2', 'Phép 12 ngày.', 'aa', 1), ('ST-3', 'Cưới 5 ngày.', 'bb', 1), ('ST-9', 'Đồng phục.', 'cc', 1);\nINSERT INTO incoming VALUES ('ST-2', 'Phép 14 ngày.', 'a2'), ('ST-3', 'Cưới 5 ngày.', 'bb'), ('ST-4', 'Thử việc 85%.', 'dd');\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><code>RETURNING</code> gives exactly the list for which new vectors have to be calculated. On an ordinary night it is empty, and the run is over in a moment.</p>",
+      "solutionExplanationHtmlVi": "<p><code>RETURNING</code> trả đúng danh sách những quy định cần tính vector mới. Đêm bình thường danh sách này trống, và lượt chạy xong ngay.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "sql-pgvector",
+        "csdl": "CREATE TABLE stored (id text PRIMARY KEY, body text NOT NULL, print text NOT NULL, saved int NOT NULL DEFAULT 1);\nCREATE TABLE incoming (id text PRIMARY KEY, body text NOT NULL, print text NOT NULL);\nINSERT INTO stored VALUES ('ST-2', 'Phép 12 ngày.', 'aa', 1), ('ST-3', 'Cưới 5 ngày.', 'bb', 1), ('ST-9', 'Đồng phục.', 'cc', 1);\nINSERT INTO incoming VALUES ('ST-2', 'Phép 14 ngày.', 'a2'), ('ST-3', 'Cưới 5 ngày.', 'bb'), ('ST-4', 'Thử việc 85%.', 'dd');",
+        "tepChinh": "query.sql",
+        "kiem": [
+          {
+            "kiem": "ket-qua",
+            "moTa": "Only new and changed rules are reported|||Chỉ báo quy định mới và đã đổi",
+            "mongDoi": {
+              "cot": [
+                "id"
+              ],
+              "hang": [
+                [
+                  "ST-2"
+                ],
+                [
+                  "ST-4"
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "sau-lenh",
+            "moTa": "State afterwards|||Trạng thái sau đó",
+            "kiemTra": "SELECT id, body, print, saved FROM stored ORDER BY id",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "id",
+                "body",
+                "print",
+                "saved"
+              ],
+              "hang": [
+                [
+                  "ST-2",
+                  "Phép 14 ngày.",
+                  "a2",
+                  2
+                ],
+                [
+                  "ST-3",
+                  "Cưới 5 ngày.",
+                  "bb",
+                  1
+                ],
+                [
+                  "ST-4",
+                  "Thử việc 85%.",
+                  "dd",
+                  1
+                ],
+                [
+                  "ST-9",
+                  "Đồng phục.",
+                  "cc",
+                  1
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "sau-lenh",
+            "moTa": "One row was rewritten, four rows in all|||Chỉ một dòng bị ghi lại, kho có bốn dòng",
+            "kiemTra": "INSERT INTO incoming VALUES ('ST-5', 'Mới.', 'ee'); SELECT count(*) FILTER (WHERE saved > 1)::int AS rewritten, count(*)::int AS rows FROM stored",
+            "mongDoi": {
+              "cot": [
+                "rewritten",
+                "rows"
+              ],
+              "hang": [
+                [
+                  1,
+                  4
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "Changed back to the old text|||Sửa trở lại chữ cũ",
+            "an": true,
+            "themCsdl": "UPDATE stored SET print = 'bx', body = 'Cưới 6 ngày.' WHERE id = 'ST-3'",
+            "mongDoi": {
+              "cot": [
+                "id"
+              ],
+              "hang": [
+                [
+                  "ST-2"
+                ],
+                [
+                  "ST-3"
+                ],
+                [
+                  "ST-4"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "gradeKind": "sql-pgvector",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Without the <code>WHERE</code>: every rule is written every night, and every written rule needs a new vector.|||Thiếu <code>WHERE</code>: đêm nào cũng ghi lại mọi quy định, mà mỗi quy định được ghi thì phải tính lại vector."
+        },
+        {
+          "loi": "Taking over <code>body</code> but forgetting <code>print</code>: the rule counts as changed for ever.|||Lấy <code>body</code> mới mà quên <code>print</code>: quy định đó mãi mãi bị coi là vừa đổi."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "An empty folder must not empty the collection",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "sync",
+        "safety stop"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "python"
+      ],
+      "problemHtml": "<p><code>old</code> and <code>new</code> are dicts from the id of a rule to its fingerprint. Write <code>changes(old, new, yes=False)</code>: a dict with the sorted lists <code>\"insert\"</code>, <code>\"update\"</code> and <code>\"delete\"</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>If <strong>more than half</strong> of the old rules would disappear, raise <code>ValueError</code> with a text that contains both numbers, like <code>3 of 4 would vanish</code>.</li>\n  <li><code>yes=True</code> means: a person has looked at it. Then no error.</li>\n</ul>",
+      "problemHtmlVi": "<p><code>old</code> và <code>new</code> là dict từ mã quy định tới dấu vân tay của nó. Viết <code>changes(old, new, yes=False)</code>: trả về dict gồm ba danh sách đã xếp <code>\"insert\"</code>, <code>\"update\"</code> và <code>\"delete\"</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Nếu <strong>hơn một nửa</strong> số quy định cũ sẽ biến mất thì ném <code>ValueError</code>, trong lời báo có cả hai con số, ví dụ <code>3 of 4 would vanish</code>.</li>\n  <li><code>yes=True</code> nghĩa là đã có người xem. Khi đó không báo lỗi.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "changes({\"a\": 1, \"b\": 2, \"c\": 3}, {\"a\": 1, \"b\": 9, \"d\": 4})",
+          "output": "{'insert': ['d'], 'update': ['b'], 'delete': ['c']}"
+        },
+        {
+          "input": "changes({\"a\": 1, \"b\": 2, \"c\": 3, \"d\": 4}, {\"a\": 1})",
+          "output": "ValueError"
+        },
+        {
+          "input": "changes({\"a\": 1, \"b\": 2}, {}, yes=True)",
+          "output": "{'insert': [], 'update': [], 'delete': ['a', 'b']}"
+        }
+      ],
+      "hintsJson": [
+        "Keys of dicts can be calculated with like sets: <code>old.keys() - new.keys()</code>.|||Khoá của dict tính toán được như tập hợp: <code>old.keys() - new.keys()</code>.",
+        "Count what disappears, not how the total changes.|||Đếm những cái biến mất, đừng nhìn tổng số thay đổi bao nhiêu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def changes(old, new, yes=False):\n    return {\"insert\": [], \"update\": [], \"delete\": []}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def changes(old, new, yes=False):\n    gone = sorted(old.keys() - new.keys())\n    if 2 * len(gone) > len(old) and not yes:\n        raise ValueError(f\"{len(gone)} of {len(old)} would vanish\")\n    return {\n        \"insert\": sorted(new.keys() - old.keys()),\n        # known on both sides, but another fingerprint\n        \"update\": sorted(id for id in old.keys() & new.keys() if old[id] != new[id]),\n        \"delete\": gone,\n    }\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>An unmounted disk looks like a company that has abolished all its rules. The program cannot know the difference, so it stops and lets a person decide. The next night the old rules still answer.</p>",
+      "solutionExplanationHtmlVi": "<p>Ổ đĩa chưa gắn trông y như một công ty vừa bãi bỏ mọi quy định. Chương trình không phân biệt được, nên nó dừng lại để người quyết định. Trong lúc đó quy định cũ vẫn trả lời.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one of each",
+              "vi": "mỗi loại một"
+            },
+            "goi": "changes({\"a\": 1, \"b\": 2, \"c\": 3}, {\"a\": 1, \"b\": 9, \"d\": 4})",
+            "mongDoi": "{'insert': ['d'], 'update': ['b'], 'delete': ['c']}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "three of four gone",
+              "vi": "mất ba trên bốn"
+            },
+            "goi": "changes({\"a\": 1, \"b\": 2, \"c\": 3, \"d\": 4}, {\"a\": 1})",
+            "nem": "ValueError",
+            "chua": "3 of 4"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a person has said yes",
+              "vi": "đã có người đồng ý"
+            },
+            "goi": "changes({\"a\": 1, \"b\": 2}, {}, yes=True)",
+            "mongDoi": "{'insert': [], 'update': [], 'delete': ['a', 'b']}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "first run",
+              "vi": "lần chạy đầu"
+            },
+            "goi": "changes({}, {\"b\": 1, \"a\": 1})",
+            "mongDoi": "{'insert': ['a', 'b'], 'update': [], 'delete': []}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "exactly half is allowed",
+              "vi": "đúng một nửa thì được"
+            },
+            "goi": "changes({\"a\": 1, \"b\": 2}, {\"a\": 1})[\"delete\"]",
+            "mongDoi": "['b']",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "as many new ones as old ones, but all others are gone",
+              "vi": "số lượng như cũ, nhưng cái cũ mất hết"
+            },
+            "goi": "changes({\"a\": 1, \"b\": 2, \"c\": 3}, {\"x\": 1, \"y\": 2, \"z\": 3})",
+            "nem": "ValueError",
+            "chua": "3 of 3",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Comparing only the numbers <code>len(new) &lt; len(old) / 2</code>: a folder with other files in it passes.|||Chỉ so số lượng <code>len(new) &lt; len(old) / 2</code>: thư mục chứa toàn tệp khác vẫn lọt."
+        },
+        {
+          "loi": "Dividing by <code>len(old)</code> on the first run: ZeroDivisionError.|||Chia cho <code>len(old)</code> ở lần chạy đầu: ZeroDivisionError."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

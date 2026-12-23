@@ -77,6 +77,7 @@ export async function chamBai({ exerciseId, tj, files, traLoi, onTung, ngon }: C
       break;
     case 'sql':
     case 'sql-pg': // 31/10/2026: PostgreSQL nguyên bản (chamSql chọn chế độ theo tj.loai)
+    case 'sql-pgvector': // 24/12/2026: thêm pgvector + unaccent
       ketQua = await chamSql(tj, kiem, files, onTung);
       break;
     case 'mutation': // 01/11/2026: chấm BỘ TEST người học — chạy với code đúng rồi với từng đột biến

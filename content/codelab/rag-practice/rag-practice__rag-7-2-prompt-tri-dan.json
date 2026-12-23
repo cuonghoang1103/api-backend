@@ -1,0 +1,162 @@
+{
+  "trackSlug": "rag-practice",
+  "moduleSlug": "rag-7-2-prompt-tri-dan",
+  "lesson": {
+    "course": "rag-vector-search",
+    "slug": "rag-7-2-prompt-tri-dan"
+  },
+  "exercises": [
+    {
+      "title": "Only answers of the right shape",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "json",
+        "validation"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "python"
+      ],
+      "problemHtml": "<p>The model shall answer with <code>{\"claims\": [{\"text\": \"...\", \"source\": 1, \"quote\": \"...\"}], \"missing\": \"...\"}</code>. Write <code>read(answer, n)</code>; <code>n</code> is the number of passages it was given. Return <code>(claims, missing)</code>: <code>claims</code> as a list of tuples <code>(text, source, quote)</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Everything that does not fit raises <code>ValueError</code>: no JSON, a missing field, a text that is no string, a <code>source</code> that is no whole number from 1 to <code>n</code>.</li>\n  <li>Empty <code>text</code> or <code>quote</code> (also only blanks): <code>ValueError</code>.</li>\n  <li>Extra fields do no harm. No claims and an empty <code>missing</code>: <code>ValueError</code>, because then it has said nothing at all.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mô hình phải trả lời dạng <code>{\"claims\": [{\"text\": \"...\", \"source\": 1, \"quote\": \"...\"}], \"missing\": \"...\"}</code>. Viết <code>read(answer, n)</code>; <code>n</code> là số đoạn đã đưa cho nó. Trả về <code>(claims, missing)</code>: <code>claims</code> là danh sách tuple <code>(text, source, quote)</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Thứ gì không khớp thì ném <code>ValueError</code>: không phải JSON, thiếu trường, chữ mà không phải chuỗi, <code>source</code> không phải số nguyên từ 1 tới <code>n</code>.</li>\n  <li><code>text</code> hoặc <code>quote</code> rỗng (kể cả toàn dấu cách): <code>ValueError</code>.</li>\n  <li>Có thêm trường lạ thì không sao. Không có claim nào mà <code>missing</code> cũng rỗng: <code>ValueError</code>, vì như vậy là chẳng nói gì.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "OK = '{\"claims\": [{\"text\": \"Nghỉ 5 ngày.\", \"source\": 2, \"quote\": \"nghỉ 5 ngày\"}], \"missing\": \"\"}'\nread(OK, 2)",
+          "output": "([('Nghỉ 5 ngày.', 2, 'nghỉ 5 ngày')], '')"
+        },
+        {
+          "input": "read('{\"claims\": [], \"missing\": \"Không có quy định.\"}', 3)",
+          "output": "([], 'Không có quy định.')"
+        },
+        {
+          "input": "read('{\"claims\": [{\"text\": \"a\", \"source\": 3, \"quote\": \"b\"}], \"missing\": \"\"}', 2)",
+          "output": "ValueError"
+        }
+      ],
+      "hintsJson": [
+        "<code>json.JSONDecodeError</code> is already a <code>ValueError</code>; <code>KeyError</code> and <code>TypeError</code> you have to turn into one.|||<code>json.JSONDecodeError</code> vốn đã là <code>ValueError</code>; còn <code>KeyError</code> và <code>TypeError</code> thì bạn phải đổi.",
+        "First take the shape apart, then check the values.|||Trước hết tháo khuôn ra, rồi mới kiểm từng giá trị."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import json\n\n\ndef read(answer, n):\n    data = json.loads(answer)\n    return [(c[\"text\"], c[\"source\"], c[\"quote\"]) for c in data[\"claims\"]], data[\"missing\"]\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import json\n\n\ndef filled(x):\n    return isinstance(x, str) and x.strip() != \"\"\n\n\ndef read(answer, n):\n    try:\n        data = json.loads(answer)\n        claims = [(c[\"text\"], c[\"source\"], c[\"quote\"]) for c in data[\"claims\"]]\n        missing = data[\"missing\"]\n    except (KeyError, TypeError) as e:\n        raise ValueError(f\"wrong shape: {e!r}\") from e\n    for text, source, quote in claims:\n        if not (filled(text) and filled(quote)):\n            raise ValueError(\"empty text or quote\")\n        if type(source) is not int or not 1 <= source <= n:\n            raise ValueError(f\"no passage {source!r}\")\n    if not isinstance(missing, str) or not (claims or missing.strip()):\n        raise ValueError(\"nothing said\")\n    return claims, missing\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Whoever reads strictly has only two cases to handle: a complete answer or “out of order”. Everything half is the first of these in disguise.</p>",
+      "solutionExplanationHtmlVi": "<p>Đọc chặt thì chỉ còn hai trường hợp phải xử lý: câu trả lời đầy đủ, hoặc “trục trặc”. Mọi thứ nửa vời đều là trục trặc giả dạng câu trả lời.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a good answer",
+              "vi": "câu trả lời tốt"
+            },
+            "goi": "read(OK, 2)",
+            "truoc": "OK = '{\"claims\": [{\"text\": \"Nghỉ 5 ngày.\", \"source\": 2, \"quote\": \"nghỉ 5 ngày\"}], \"missing\": \"\"}'",
+            "mongDoi": "([('Nghỉ 5 ngày.', 2, 'nghỉ 5 ngày')], '')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "honestly nothing",
+              "vi": "thật thà là không có"
+            },
+            "goi": "read('{\"claims\": [], \"missing\": \"Không có quy định.\"}', 3)",
+            "mongDoi": "([], 'Không có quy định.')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a passage that was never given",
+              "vi": "đoạn chưa hề được đưa"
+            },
+            "goi": "read('{\"claims\": [{\"text\": \"a\", \"source\": 3, \"quote\": \"b\"}], \"missing\": \"\"}', 2)",
+            "nem": "ValueError"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no JSON",
+              "vi": "không phải JSON"
+            },
+            "goi": "read(\"Bạn được nghỉ 5 ngày.\", 2)",
+            "nem": "ValueError"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no quote",
+              "vi": "thiếu trích dẫn"
+            },
+            "goi": "read('{\"claims\": [{\"text\": \"a\", \"source\": 1}], \"missing\": \"\"}', 2)",
+            "nem": "ValueError",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a quote of blanks",
+              "vi": "trích dẫn toàn dấu cách"
+            },
+            "goi": "read('{\"claims\": [{\"text\": \"a\", \"source\": 1, \"quote\": \"  \"}], \"missing\": \"\"}', 2)",
+            "nem": "ValueError",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "says nothing",
+              "vi": "chẳng nói gì"
+            },
+            "goi": "read('{\"claims\": [], \"missing\": \"\"}', 2)",
+            "nem": "ValueError",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a list instead of an object",
+              "vi": "danh sách thay vì đối tượng"
+            },
+            "goi": "read('[\"claims\"]', 2)",
+            "nem": "ValueError",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Reading generously: <code>source</code> 0 becomes the last passage, and a missing quote an empty text that occurs in every passage.|||Đọc dễ dãi: <code>source</code> 0 thành đoạn cuối, còn trích dẫn thiếu thành chữ rỗng, thứ có mặt trong mọi đoạn."
+        },
+        {
+          "loi": "Letting <code>KeyError</code> through: the program above catches <code>ValueError</code>, and the user sees a white page.|||Để <code>KeyError</code> lọt ra: chương trình bên trên chỉ bắt <code>ValueError</code>, và người dùng thấy trang trắng."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -37,35 +37,40 @@ export async function napMayCham() {
 }
 
 /** Thư mục node_modules có @electric-sql/pglite đúng bản ghim (cài nếu thiếu). */
-async function thuMucPglite(phienBan) {
+async function thuMucPglite(phienBan, vec) {
   const ung = [process.env.PGLITE_DIR, GOC, path.join(os.homedir(), '.cache/cuongthai-pglite', phienBan)].filter(Boolean);
   for (const d of ung) {
     const pj = path.join(d, 'node_modules/@electric-sql/pglite/package.json');
-    if (fs.existsSync(pj) && JSON.parse(fs.readFileSync(pj, 'utf8')).version === phienBan) return d;
+    const pv = path.join(d, 'node_modules/@electric-sql/pglite-pgvector/package.json');
+    const dung = (f, v) => fs.existsSync(f) && JSON.parse(fs.readFileSync(f, 'utf8')).version === v;
+    if (dung(pj, phienBan) && dung(pv, vec)) return d;
   }
   const dich = ung[ung.length - 1];
   fs.mkdirSync(dich, { recursive: true });
   if (!fs.existsSync(path.join(dich, 'package.json'))) fs.writeFileSync(path.join(dich, 'package.json'), '{"private":true}\n');
   console.error(`[sql] cài @electric-sql/pglite@${phienBan} vào ${dich} (một lần)…`);
-  execFileSync('npm', ['i', '--prefix', dich, `@electric-sql/pglite@${phienBan}`, '--no-audit', '--no-fund', '--save-exact'], { stdio: 'inherit' });
+  execFileSync('npm', ['i', '--prefix', dich, `@electric-sql/pglite@${phienBan}`, `@electric-sql/pglite-pgvector@${vec}`, '--no-audit', '--no-fund', '--save-exact'], { stdio: 'inherit' });
   return dich;
 }
 
 const _may = new Map();
 /**
  * Máy SQL (một phiên PGlite dùng lại cho mỗi chế độ) — cùng giao diện `chay(kb)` với worker trình duyệt.
- * cheDo: 'sqlserver' (loại 'sql', mặc định) | 'pg' (loại 'sql-pg' — PostgreSQL nguyên bản).
+ * cheDo: 'sqlserver' (loại 'sql', mặc định) | 'pg' (loại 'sql-pg' — PostgreSQL nguyên bản) | 'pgvector' (loại 'sql-pgvector').
  */
 export async function layMaySql(cheDo = 'sqlserver') {
   if (_may.has(cheDo)) return _may.get(cheDo);
   const { runner } = await napMayCham();
-  const d = await thuMucPglite(runner.PGLITE_PHIEN_BAN);
+  const d = await thuMucPglite(runner.PGLITE_PHIEN_BAN, runner.PGVECTOR_PHIEN_BAN);
   const req = createRequire(path.join(d, 'package.json'));
   const goi = (ten) => import(pathToFileURL(req.resolve(ten)).href);
-  const [{ PGlite }, { citext }] = await Promise.all([goi('@electric-sql/pglite'), goi('@electric-sql/pglite/contrib/citext')]);
+  const { PGlite } = await goi('@electric-sql/pglite');
+  let moRong = null;
+  if (cheDo === 'sqlserver') moRong = { citext: (await goi('@electric-sql/pglite/contrib/citext')).citext };
+  if (cheDo === 'pgvector') moRong = { vector: (await goi('@electric-sql/pglite-pgvector')).vector, unaccent: (await goi('@electric-sql/pglite/contrib/unaccent')).unaccent };
   // eslint-disable-next-line no-new-func
   const CL = new Function(`${runner.SQL_RUNNER_SRC}\nreturn __CL_SQL__;`)();
-  const may = await CL.tao(PGlite, citext, cheDo);
+  const may = await CL.tao(PGlite, moRong, cheDo);
   _may.set(cheDo, may);
   return may;
 }
@@ -96,10 +101,10 @@ const CAN_MONG = new Set(['ket-qua', 'sau-lenh']);
  * (lời giải lỗi/không đạt, cú pháp riêng một hệ trong lời giải…). Kiểm đã có `mongDoi` viết tay: so lời giải
  * với nó (không ghi đè).
  */
-export async function dienMongDoiSql(ex, saiMau = []) {
+export async function dienMongDoiSql(ex, saiMau = [], dungMau = []) {
   const tj = ex.testsJson;
   const loi = [];
-  if (!tj || (tj.loai !== 'sql' && tj.loai !== 'sql-pg')) return loi;
+  if (!tj || !['sql', 'sql-pg', 'sql-pgvector'].includes(tj.loai)) return loi;
   const giai = Object.fromEntries((ex.solutionCodeJson || []).map((b) => [b.name, b.code]));
   const dau = Object.fromEntries((ex.starterCodeJson || []).map((b) => [b.name, b.code]));
   for (const [i, k] of (tj.kiem || []).entries()) {
@@ -116,6 +121,18 @@ export async function dienMongDoiSql(ex, saiMau = []) {
     if (CAN_MONG.has(k.kiem) && k.mongDoi.hang.length === 0 && !k.choPhepRong) loi.push(`kiểm #${i + 1} "${k.moTa}": bảng mong đợi RỖNG — kiểm yếu (khai choPhepRong: true nếu cố ý)`);
     // khởi đầu phải trượt kiểm này? — không bắt buộc từng kiểm (codelab-kiem-cham-trinh-duyet kiểm cả đề)
     void dau;
+  }
+  // câu ĐÚNG viết kiểu khác (`dungMau`, 24/12/2026) phải đạt MỌI kiểm — chống chấm oan (người soát RAG: thứ tự tham số index, dấu phẩy…)
+  for (const [j, dung] of (dungMau || []).entries()) {
+    const files = { ...giai, ...(typeof dung === 'string' ? { [tj.tepChinh || 'query.sql']: dung } : dung) };
+    for (const [i, k] of (tj.kiem || []).entries()) {
+      let dat, thay = '';
+      if (k.kiem === 'ma-nguon') {
+        const khop = (k.tep ? [k.tep] : Object.keys(files)).some((x) => new RegExp(String(k.khop), 'i').test(String(files[x] ?? '').replace(/--[^\n]*/g, '')));
+        dat = k.phuDinh ? !khop : khop;
+      } else { const r = await chayKiemSql(tj, k, files, k.mongDoi ?? null); dat = r.dat; thay = String(r.thay ?? r.truoc?.vi ?? '').split('\n')[0]; }
+      if (!dat) loi.push(`câu ĐÚNG kiểu khác #${j + 1} bị chấm oan ở kiểm #${i + 1} "${k.moTa}": ${thay}`);
+    }
   }
   // câu SAI mẫu (lỗi hay gặp) phải trượt ít nhất một kiểm — chứng minh bộ kiểm bắt được đúng lỗi đề cảnh báo
   for (const [j, sai] of (saiMau || []).entries()) {

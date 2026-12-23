@@ -1,0 +1,192 @@
+{
+  "trackSlug": "rag-practice",
+  "moduleSlug": "rag-9-3-giam-sat",
+  "lesson": {
+    "course": "rag-vector-search",
+    "slug": "rag-9-3-giam-sat"
+  },
+  "exercises": [
+    {
+      "title": "How silent was each day?",
+      "language": "sql",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "generate_series",
+        "LEFT JOIN",
+        "percentages"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "pgvector"
+      ],
+      "problemHtml": "<p>For each day from 2026-12-21 to 2026-12-23: <code>day</code> (date), <code>asked</code> (number), <code>silent</code> (share of <code>nothing</code> in whole percent) and <code>broken</code> (number). A day without questions must appear, too.</p>\n<p><b>Given:</b> <code>asked (at, outcome, ms)</code>: one row for each question, without the question itself. <code>outcome</code> is <code>answered</code>, <code>nothing</code> or <code>broken</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>silent</code> is <code>NULL</code> on a day without questions, not 0.</li>\n  <li><code>round(…)::int</code> for the percentage; counts as <code>int</code>; ordered by <code>day</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Với mỗi ngày từ 2026-12-21 tới 2026-12-23: <code>day</code> (ngày), <code>asked</code> (số câu), <code>silent</code> (tỉ lệ <code>nothing</code>, phần trăm tròn) và <code>broken</code> (số câu). Ngày không có câu nào cũng phải có mặt.</p>\n<p><b>Có sẵn:</b> <code>asked (at, outcome, ms)</code>: mỗi câu hỏi một dòng, không ghi nội dung câu hỏi. <code>outcome</code> là <code>answered</code>, <code>nothing</code> hoặc <code>broken</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Ngày không có câu hỏi thì <code>silent</code> là <code>NULL</code>, không phải 0.</li>\n  <li>Phần trăm dùng <code>round(…)::int</code>; số đếm là <code>int</code>; xếp theo <code>day</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "The sample database of this task (schema above).|||CSDL mẫu của bài (lược đồ ở trên).",
+          "output": "day        | asked | silent | broken\n-----------+-------+--------+-------\n2026-12-21 | 4     | 25     | 0     \n2026-12-22 | 0     | NULL   | 0     \n2026-12-23 | 3     | 33     | 1     ",
+          "explanation": "Expected result of check \"Three days, one of them empty\" (row order matters).|||Kết quả mong đợi của kiểm \"Ba ngày, một ngày trống\" (đúng thứ tự dòng)."
+        }
+      ],
+      "hintsJson": [
+        "Make the days first (<code>generate_series</code>), then hang the questions on them.|||Dựng các ngày trước (<code>generate_series</code>), rồi treo câu hỏi vào.",
+        "<code>count(*)</code> counts rows, <code>count(a.at)</code> only those with a question. <code>nullif(x, 0)</code> avoids the division by zero.|||<code>count(*)</code> đếm dòng, <code>count(a.at)</code> chỉ đếm dòng có câu hỏi. <code>nullif(x, 0)</code> tránh chia cho không."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "-- Write your PostgreSQL statement(s) below. Each check runs on a fresh copy of the sample database, then rolls back.\n-- Viết (các) câu PostgreSQL bên dưới. Mỗi kiểm chạy trên một bản CSDL mẫu sạch rồi huỷ.\n-- Ctrl/⌘ + Enter: run sample checks · + Shift: submit.\n"
+        },
+        {
+          "name": "saomai.sql",
+          "language": "sql",
+          "code": "-- saomai.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- saomai.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE asked (at timestamp NOT NULL, outcome text NOT NULL, ms int NOT NULL);\nINSERT INTO asked VALUES ('2026-12-21 08:10', 'answered', 1900), ('2026-12-21 09:00', 'nothing', 700), ('2026-12-21 10:30', 'answered', 2100), ('2026-12-21 23:59', 'answered', 2500), ('2026-12-23 00:00', 'nothing', 650), ('2026-12-23 08:00', 'broken', 30000), ('2026-12-23 09:00', 'answered', 1800);\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "SELECT d::date AS day,\n       count(a.at)::int AS asked,                    -- count(*) would count the empty day as 1\n       round(100.0 * count(*) FILTER (WHERE outcome = 'nothing')\n             / nullif(count(a.at), 0))::int AS silent,\n       (count(*) FILTER (WHERE outcome = 'broken'))::int AS broken\nFROM generate_series(timestamp '2026-12-21', '2026-12-23', '1 day') AS d\nLEFT JOIN asked a ON a.at >= d AND a.at < d + interval '1 day'\nGROUP BY d\nORDER BY d;\n"
+        },
+        {
+          "name": "saomai.sql",
+          "language": "sql",
+          "code": "-- saomai.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- saomai.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE asked (at timestamp NOT NULL, outcome text NOT NULL, ms int NOT NULL);\nINSERT INTO asked VALUES ('2026-12-21 08:10', 'answered', 1900), ('2026-12-21 09:00', 'nothing', 700), ('2026-12-21 10:30', 'answered', 2100), ('2026-12-21 23:59', 'answered', 2500), ('2026-12-23 00:00', 'nothing', 650), ('2026-12-23 08:00', 'broken', 30000), ('2026-12-23 09:00', 'answered', 1800);\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>An empty day is the most important line of the report. And whether 33% is a lot after 25% is a question for Lesson 9.3: with three questions a day it is nothing.</p>",
+      "solutionExplanationHtmlVi": "<p>Ngày trống là dòng quan trọng nhất của báo cáo. Còn 33% sau 25% có phải là nhiều không thì hỏi Bài 9.3: mỗi ngày ba câu thì chẳng nói lên gì.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "sql-pgvector",
+        "csdl": "CREATE TABLE asked (at timestamp NOT NULL, outcome text NOT NULL, ms int NOT NULL);\nINSERT INTO asked VALUES ('2026-12-21 08:10', 'answered', 1900), ('2026-12-21 09:00', 'nothing', 700), ('2026-12-21 10:30', 'answered', 2100), ('2026-12-21 23:59', 'answered', 2500), ('2026-12-23 00:00', 'nothing', 650), ('2026-12-23 08:00', 'broken', 30000), ('2026-12-23 09:00', 'answered', 1800);",
+        "tepChinh": "query.sql",
+        "kiem": [
+          {
+            "kiem": "ket-qua",
+            "moTa": "Three days, one of them empty|||Ba ngày, một ngày trống",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "day",
+                "asked",
+                "silent",
+                "broken"
+              ],
+              "hang": [
+                [
+                  "2026-12-21",
+                  4,
+                  25,
+                  0
+                ],
+                [
+                  "2026-12-22",
+                  0,
+                  null,
+                  0
+                ],
+                [
+                  "2026-12-23",
+                  3,
+                  33,
+                  1
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "A minute before midnight and midnight itself|||Trước nửa đêm một phút và đúng nửa đêm",
+            "an": true,
+            "themCsdl": "INSERT INTO asked VALUES ('2026-12-22 00:00', 'nothing', 600), ('2026-12-22 23:59:59', 'nothing', 600), ('2026-12-24 00:00', 'broken', 1)",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "day",
+                "asked",
+                "silent",
+                "broken"
+              ],
+              "hang": [
+                [
+                  "2026-12-21",
+                  4,
+                  25,
+                  0
+                ],
+                [
+                  "2026-12-22",
+                  2,
+                  100,
+                  0
+                ],
+                [
+                  "2026-12-23",
+                  3,
+                  33,
+                  1
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "A day on which everything was out of order|||Ngày mọi thứ đều trục trặc",
+            "an": true,
+            "themCsdl": "DELETE FROM asked; INSERT INTO asked VALUES ('2026-12-21 08:00', 'broken', 1), ('2026-12-21 08:01', 'broken', 1), ('2026-12-21 08:02', 'broken', 1)",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "day",
+                "asked",
+                "silent",
+                "broken"
+              ],
+              "hang": [
+                [
+                  "2026-12-21",
+                  3,
+                  0,
+                  3
+                ],
+                [
+                  "2026-12-22",
+                  0,
+                  null,
+                  0
+                ],
+                [
+                  "2026-12-23",
+                  0,
+                  null,
+                  0
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "gradeKind": "sql-pgvector",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Grouping the log alone: the day on which the assistant was completely dead does not appear at all.|||Chỉ gộp nhóm trên nhật ký: ngày trợ lý chết hẳn không hề xuất hiện."
+        },
+        {
+          "loi": "Counting <code>broken</code> as silent: then a dead server looks like missing rules.|||Tính <code>broken</code> là im lặng: máy chủ chết trông như thiếu quy định."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

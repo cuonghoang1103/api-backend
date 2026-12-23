@@ -1,0 +1,334 @@
+{
+  "trackSlug": "rag-practice",
+  "moduleSlug": "rag-8-2-metric-retrieval",
+  "lesson": {
+    "course": "rag-vector-search",
+    "slug": "rag-8-2-metric-retrieval"
+  },
+  "exercises": [
+    {
+      "title": "Recall, precision, MRR",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 15,
+      "points": 10,
+      "concepts": [
+        "recall@k",
+        "precision@k",
+        "MRR"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "python"
+      ],
+      "problemHtml": "<p>Each question has a list of found ids (best first) and a set of right ids. Write <code>metrics(questions, k)</code>, where <code>questions</code> is a list of pairs <code>(found, right)</code>. Return the averages over all questions as a tuple <code>(recall@k, precision@k, MRR)</code>, each rounded to 3 places.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Recall: how many of the right ones are among the first <code>k</code>. Precision: how many of the first <code>k</code> are right; divide by the number of results really given, and 0 if there are none.</li>\n  <li>MRR: 1 divided by the place of the first right one in the <strong>whole</strong> list, 0 if there is none.</li>\n  <li>Questions without a right id are left out: they have no recall.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mỗi câu hỏi có một danh sách mã tìm được (tốt nhất đứng đầu) và một tập mã đúng. Viết <code>metrics(questions, k)</code>, với <code>questions</code> là danh sách cặp <code>(found, right)</code>. Trả về trung bình qua mọi câu hỏi dưới dạng tuple <code>(recall@k, precision@k, MRR)</code>, mỗi số làm tròn 3 chữ số.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Recall: bao nhiêu mã đúng nằm trong <code>k</code> mã đầu. Precision: trong <code>k</code> mã đầu có bao nhiêu mã đúng; chia cho số kết quả thật sự trả về, không có kết quả nào thì là 0.</li>\n  <li>MRR: 1 chia cho hạng của mã đúng đầu tiên trong <strong>cả</strong> danh sách, không có thì 0.</li>\n  <li>Câu hỏi không có mã đúng nào thì bỏ ra: chúng không có recall.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "metrics([([\"a\", \"b\", \"c\"], {\"b\"})], 2)",
+          "output": "(1.0, 0.5, 0.5)"
+        },
+        {
+          "input": "metrics([([\"a\", \"b\"], {\"a\", \"x\"}), ([\"c\", \"d\", \"e\"], {\"e\"})], 2)",
+          "output": "(0.25, 0.25, 0.667)"
+        },
+        {
+          "input": "metrics([([\"a\"], {\"a\"}), ([\"b\"], set())], 5)",
+          "output": "(1.0, 1.0, 1.0)"
+        }
+      ],
+      "hintsJson": [
+        "Three lists, one value for each question, and the average at the end.|||Ba danh sách, mỗi câu hỏi một giá trị, cuối cùng lấy trung bình.",
+        "<code>next((… for …), 0)</code> gives the first hit or 0.|||<code>next((… for …), 0)</code> cho kết quả đầu tiên hoặc 0."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def metrics(questions, k):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def metrics(questions, k):\n    recall, precision, mrr = [], [], []\n    for found, right in questions:\n        if not right:\n            continue\n        top = found[:k]\n        hits = sum(id in right for id in top)\n        recall.append(hits / len(right))\n        precision.append(hits / len(top) if top else 0)\n        # the place of the first right one, or no points\n        mrr.append(next((1 / n for n, id in enumerate(found, 1) if id in right), 0))\n    return tuple(round(sum(x) / len(x), 3) for x in (recall, precision, mrr))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Recall says what can still become an answer, precision how much rubbish the model has to read, MRR how far up the good one stands. No single one of them says how good the assistant is.</p>",
+      "solutionExplanationHtmlVi": "<p>Recall cho biết còn gì để làm thành câu trả lời, precision cho biết mô hình phải đọc bao nhiêu thứ thừa, MRR cho biết đoạn đúng đứng cao tới đâu. Không con số nào một mình nói được trợ lý tốt tới đâu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one question",
+              "vi": "một câu hỏi"
+            },
+            "goi": "metrics([([\"a\", \"b\", \"c\"], {\"b\"})], 2)",
+            "mongDoi": "(1.0, 0.5, 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two questions",
+              "vi": "hai câu hỏi"
+            },
+            "goi": "metrics([([\"a\", \"b\"], {\"a\", \"x\"}), ([\"c\", \"d\", \"e\"], {\"e\"})], 2)",
+            "mongDoi": "(0.25, 0.25, 0.667)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one without a right answer",
+              "vi": "một câu không có mã đúng"
+            },
+            "goi": "metrics([([\"a\"], {\"a\"}), ([\"b\"], set())], 5)",
+            "mongDoi": "(1.0, 1.0, 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a silent search",
+              "vi": "khâu tìm im lặng"
+            },
+            "goi": "metrics([([], {\"a\"}), ([\"a\"], {\"a\"})], 3)",
+            "mongDoi": "(0.5, 0.5, 0.5)",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "found, but behind k",
+              "vi": "có tìm thấy nhưng nằm ngoài k"
+            },
+            "goi": "metrics([([\"a\", \"x\", \"y\", \"z\"], {\"z\"})], 3)",
+            "mongDoi": "(0.0, 0.0, 0.25)",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Dividing precision by <code>k</code>: a judge who passes on two good passages gets 40% instead of 100%.|||Chia precision cho <code>k</code>: giám khảo chuyển đi hai đoạn đều tốt mà chỉ được 40% thay vì 100%."
+        },
+        {
+          "loi": "Counting questions without a right answer as recall 0: they are a matter for the refusals, not for the search.|||Tính câu không có đáp án là recall 0: đó là chuyện của việc từ chối, không phải của khâu tìm."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The report from the table of runs",
+      "language": "sql",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "LEFT JOIN",
+        "FILTER",
+        "GROUP BY"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "pgvector"
+      ],
+      "problemHtml": "<p>For each <code>kind</code>: the number of questions (<code>asked</code>), how many have the right passage in first place (<code>first</code>), how many among the first two (<code>in_two</code>), and how many not at all (<code>lost</code>).</p>\n<p><b>Given:</b> <code>questions (id, kind, right_id)</code> and <code>found (question_id, place, passage_id)</code>, the results of one run. A question for which the search gave nothing has no rows in <code>found</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>One line for each kind, ordered by <code>kind</code>; questions without any result count as well.</li>\n  <li>All numbers as <code>int</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Với mỗi <code>kind</code>: số câu hỏi (<code>asked</code>), bao nhiêu câu có đoạn đúng ở hạng nhất (<code>first</code>), bao nhiêu câu trong hai hạng đầu (<code>in_two</code>), và bao nhiêu câu hoàn toàn không có (<code>lost</code>).</p>\n<p><b>Có sẵn:</b> <code>questions (id, kind, right_id)</code> và <code>found (question_id, place, passage_id)</code>, kết quả của một lần chạy. Câu hỏi mà khâu tìm không ra gì thì không có dòng nào trong <code>found</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Mỗi loại một dòng, xếp theo <code>kind</code>; câu không ra kết quả nào cũng phải tính.</li>\n  <li>Mọi con số là <code>int</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "The sample database of this task (schema above).|||CSDL mẫu của bài (lược đồ ở trên).",
+          "output": "kind        | asked | first | in_two | lost\n------------+-------+-------+--------+-----\ndate        | 1     | 0     | 0      | 0   \nnormal      | 3     | 2     | 3      | 0   \ntyped badly | 2     | 0     | 0      | 2   ",
+          "explanation": "Expected result of check \"One line for each kind\" (row order matters).|||Kết quả mong đợi của kiểm \"Mỗi loại một dòng\" (đúng thứ tự dòng)."
+        }
+      ],
+      "hintsJson": [
+        "Join only with the <strong>right</strong> passage: put this condition into <code>ON</code>. Then every question has exactly one line.|||Chỉ nối với đoạn <strong>đúng</strong>: đặt điều kiện đó vào <code>ON</code>. Khi đó mỗi câu hỏi có đúng một dòng.",
+        "<code>count(*) FILTER (WHERE …)</code> counts several things in one pass.|||<code>count(*) FILTER (WHERE …)</code> đếm nhiều thứ trong một lượt."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "-- Write your PostgreSQL statement(s) below. Each check runs on a fresh copy of the sample database, then rolls back.\n-- Viết (các) câu PostgreSQL bên dưới. Mỗi kiểm chạy trên một bản CSDL mẫu sạch rồi huỷ.\n-- Ctrl/⌘ + Enter: run sample checks · + Shift: submit.\n"
+        },
+        {
+          "name": "saomai.sql",
+          "language": "sql",
+          "code": "-- saomai.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- saomai.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE questions (id text PRIMARY KEY, kind text NOT NULL, right_id text NOT NULL);\nCREATE TABLE found (question_id text REFERENCES questions(id), place int, passage_id text, PRIMARY KEY (question_id, place));\nINSERT INTO questions VALUES ('Q1', 'normal', 'ST26-3'), ('Q2', 'normal', 'PC26-1'), ('Q3', 'normal', 'LTG-2'), ('Q4', 'typed badly', 'COD-3'), ('Q5', 'typed badly', 'GH-1'), ('Q6', 'date', 'ST24-2');\nINSERT INTO found VALUES ('Q1', 1, 'ST26-3'), ('Q1', 2, 'BLLD-115'), ('Q2', 1, 'BL26-1'), ('Q2', 2, 'PC26-1'), ('Q3', 1, 'LTG-2'), ('Q4', 1, 'PC26-1'), ('Q6', 1, 'ST26-2'), ('Q6', 2, 'ST26-3'), ('Q6', 3, 'ST24-2');\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "SELECT q.kind,\n       count(*)::int                                    AS asked,\n       (count(*) FILTER (WHERE f.place = 1))::int       AS first,\n       (count(*) FILTER (WHERE f.place <= 2))::int      AS in_two,\n       (count(*) FILTER (WHERE f.place IS NULL))::int   AS lost\nFROM questions q\nLEFT JOIN found f                         -- LEFT: a question without a hit stays\n  ON f.question_id = q.id AND f.passage_id = q.right_id\nGROUP BY q.kind\nORDER BY q.kind;\n"
+        },
+        {
+          "name": "saomai.sql",
+          "language": "sql",
+          "code": "-- saomai.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- saomai.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE questions (id text PRIMARY KEY, kind text NOT NULL, right_id text NOT NULL);\nCREATE TABLE found (question_id text REFERENCES questions(id), place int, passage_id text, PRIMARY KEY (question_id, place));\nINSERT INTO questions VALUES ('Q1', 'normal', 'ST26-3'), ('Q2', 'normal', 'PC26-1'), ('Q3', 'normal', 'LTG-2'), ('Q4', 'typed badly', 'COD-3'), ('Q5', 'typed badly', 'GH-1'), ('Q6', 'date', 'ST24-2');\nINSERT INTO found VALUES ('Q1', 1, 'ST26-3'), ('Q1', 2, 'BLLD-115'), ('Q2', 1, 'BL26-1'), ('Q2', 2, 'PC26-1'), ('Q3', 1, 'LTG-2'), ('Q4', 1, 'PC26-1'), ('Q6', 1, 'ST26-2'), ('Q6', 2, 'ST26-3'), ('Q6', 3, 'ST24-2');\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A report that forgets the failures is worse than none. The missing rows are the ones you are looking for, and SQL shows them only if you ask for them.</p>",
+      "solutionExplanationHtmlVi": "<p>Báo cáo quên những lần hỏng còn tệ hơn không có báo cáo. Những dòng không tồn tại mới là thứ bạn đang tìm, và SQL chỉ cho thấy khi bạn hỏi tới.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "sql-pgvector",
+        "csdl": "CREATE TABLE questions (id text PRIMARY KEY, kind text NOT NULL, right_id text NOT NULL);\nCREATE TABLE found (question_id text REFERENCES questions(id), place int, passage_id text, PRIMARY KEY (question_id, place));\nINSERT INTO questions VALUES ('Q1', 'normal', 'ST26-3'), ('Q2', 'normal', 'PC26-1'), ('Q3', 'normal', 'LTG-2'), ('Q4', 'typed badly', 'COD-3'), ('Q5', 'typed badly', 'GH-1'), ('Q6', 'date', 'ST24-2');\nINSERT INTO found VALUES ('Q1', 1, 'ST26-3'), ('Q1', 2, 'BLLD-115'), ('Q2', 1, 'BL26-1'), ('Q2', 2, 'PC26-1'), ('Q3', 1, 'LTG-2'), ('Q4', 1, 'PC26-1'), ('Q6', 1, 'ST26-2'), ('Q6', 2, 'ST26-3'), ('Q6', 3, 'ST24-2');",
+        "tepChinh": "query.sql",
+        "kiem": [
+          {
+            "kiem": "ket-qua",
+            "moTa": "One line for each kind|||Mỗi loại một dòng",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "kind",
+                "asked",
+                "first",
+                "in_two",
+                "lost"
+              ],
+              "hang": [
+                [
+                  "date",
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  "normal",
+                  3,
+                  2,
+                  3,
+                  0
+                ],
+                [
+                  "typed badly",
+                  2,
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "A kind for which nothing was found at all|||Loại câu mà không tìm thấy gì",
+            "an": true,
+            "themCsdl": "INSERT INTO questions VALUES ('Q7', 'numbers', 'BLLD-115'), ('Q8', 'numbers', 'LTG-2');",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "kind",
+                "asked",
+                "first",
+                "in_two",
+                "lost"
+              ],
+              "hang": [
+                [
+                  "date",
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  "normal",
+                  3,
+                  2,
+                  3,
+                  0
+                ],
+                [
+                  "numbers",
+                  2,
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  "typed badly",
+                  2,
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "Wrong results do not multiply the questions|||Kết quả sai không làm câu hỏi bị nhân lên",
+            "an": true,
+            "themCsdl": "INSERT INTO found VALUES ('Q3', 2, 'PC26-1'), ('Q3', 3, 'GH-1');",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "kind",
+                "asked",
+                "first",
+                "in_two",
+                "lost"
+              ],
+              "hang": [
+                [
+                  "date",
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  "normal",
+                  3,
+                  2,
+                  3,
+                  0
+                ],
+                [
+                  "typed badly",
+                  2,
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "gradeKind": "sql-pgvector",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>JOIN</code> instead of <code>LEFT JOIN</code>: lost questions disappear from the report, and the search looks perfect.|||<code>JOIN</code> thay vì <code>LEFT JOIN</code>: câu bị mất biến khỏi báo cáo, và khâu tìm trông hoàn hảo."
+        },
+        {
+          "loi": "The condition about the right passage in <code>WHERE</code>: it turns the <code>LEFT JOIN</code> back into a <code>JOIN</code>.|||Đặt điều kiện về đoạn đúng vào <code>WHERE</code>: <code>LEFT JOIN</code> trở lại thành <code>JOIN</code>."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

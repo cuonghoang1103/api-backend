@@ -1,0 +1,141 @@
+{
+  "trackSlug": "rag-practice",
+  "moduleSlug": "rag-1-2-sinh-embedding",
+  "lesson": {
+    "course": "rag-vector-search",
+    "slug": "rag-1-2-sinh-embedding"
+  },
+  "exercises": [
+    {
+      "title": "Put the vectors back in order",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 12,
+      "points": 10,
+      "concepts": [
+        "API",
+        "checking input"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "python"
+      ],
+      "problemHtml": "<p>You sent <code>n</code> texts to an embedding API. The answer looks like <code>{\"data\": [{\"index\": 1, \"embedding\": [...]}, ...]}</code>, and nobody promises the order. Write <code>in_order(answer, n)</code>: the list of vectors, the vector of text 0 first.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Each index from 0 to <code>n - 1</code> must occur exactly once, otherwise <code>ValueError</code>.</li>\n  <li>All vectors must be equally long, otherwise <code>ValueError</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn gửi <code>n</code> đoạn chữ tới một API embedding. Câu trả lời có dạng <code>{\"data\": [{\"index\": 1, \"embedding\": [...]}, ...]}</code>, và không ai hứa về thứ tự. Viết <code>in_order(answer, n)</code>: danh sách vector, vector của đoạn 0 đứng đầu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Mỗi index từ 0 tới <code>n - 1</code> phải có đúng một lần, không thì <code>ValueError</code>.</li>\n  <li>Mọi vector phải dài bằng nhau, không thì <code>ValueError</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "in_order({\"data\": [{\"index\": 1, \"embedding\": [2.0]}, {\"index\": 0, \"embedding\": [1.0]}]}, 2)",
+          "output": "[[1.0], [2.0]]"
+        },
+        {
+          "input": "in_order({\"data\": [{\"index\": 0, \"embedding\": [1.0]}]}, 2)",
+          "output": "ValueError"
+        },
+        {
+          "input": "in_order({\"data\": [{\"index\": 0, \"embedding\": [1.0]}, {\"index\": 0, \"embedding\": [3.0]}]}, 2)",
+          "output": "ValueError"
+        }
+      ],
+      "hintsJson": [
+        "Sort by the field <code>index</code> first, then compare the list of all indexes with <code>list(range(n))</code>.|||Xếp theo trường <code>index</code> trước, rồi so danh sách index với <code>list(range(n))</code>.",
+        "A set of the lengths has one element if all are equal.|||Tập các độ dài chỉ có một phần tử khi mọi vector dài bằng nhau."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def in_order(answer, n):\n    return [x[\"embedding\"] for x in answer[\"data\"]]\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def in_order(answer, n):\n    rows = sorted(answer[\"data\"], key=lambda x: x[\"index\"])\n    if [x[\"index\"] for x in rows] != list(range(n)):\n        raise ValueError(f\"{len(rows)} vectors for {n} texts, or a double index\")\n    vectors = [x[\"embedding\"] for x in rows]\n    if len({len(v) for v in vectors}) > 1:\n        raise ValueError(\"vectors of different length\")\n    return vectors\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A vector on the wrong passage is the worst mistake of all, because nothing looks broken: the search returns five results as always, only the wrong ones. Therefore the program stops instead of guessing.</p>",
+      "solutionExplanationHtmlVi": "<p>Vector gắn nhầm đoạn là lỗi tệ nhất, vì không có gì trông hỏng: khâu tìm vẫn trả năm kết quả như mọi khi, chỉ là sai. Vì vậy chương trình phải dừng lại, không được đoán.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "mixed up",
+              "vi": "bị đảo"
+            },
+            "goi": "in_order({\"data\": [{\"index\": 1, \"embedding\": [2.0]}, {\"index\": 0, \"embedding\": [1.0]}]}, 2)",
+            "mongDoi": "[[1.0], [2.0]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one is missing",
+              "vi": "thiếu một"
+            },
+            "goi": "in_order({\"data\": [{\"index\": 0, \"embedding\": [1.0]}]}, 2)",
+            "nem": "ValueError"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "double index",
+              "vi": "index trùng"
+            },
+            "goi": "in_order({\"data\": [{\"index\": 0, \"embedding\": [1.0]}, {\"index\": 0, \"embedding\": [3.0]}]}, 2)",
+            "nem": "ValueError"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing sent",
+              "vi": "không gửi gì"
+            },
+            "goi": "in_order({\"data\": []}, 0)",
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "different lengths",
+              "vi": "dài ngắn khác nhau"
+            },
+            "goi": "in_order({\"data\": [{\"index\": 0, \"embedding\": [1.0, 2.0]}, {\"index\": 1, \"embedding\": [3.0]}]}, 2)",
+            "nem": "ValueError",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "eleven texts",
+              "vi": "mười một đoạn"
+            },
+            "goi": "in_order({\"data\": [{\"index\": i, \"embedding\": [i]} for i in (10, 2, 0, 1, 3, 4, 5, 6, 7, 8, 9)]}, 11)[2]",
+            "mongDoi": "[2]",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Trusting the order of the list: it is right a hundred times, and one day passage 7 carries the vector of passage 8.|||Tin vào thứ tự của danh sách: đúng một trăm lần, rồi một ngày đoạn 7 mang vector của đoạn 8."
+        },
+        {
+          "loi": "Checking only the number: two times index 0 and no index 1 passes.|||Chỉ kiểm số lượng: hai lần index 0 mà không có index 1 vẫn lọt."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

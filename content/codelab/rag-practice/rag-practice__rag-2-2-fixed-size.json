@@ -1,0 +1,141 @@
+{
+  "trackSlug": "rag-practice",
+  "moduleSlug": "rag-2-2-fixed-size",
+  "lesson": {
+    "course": "rag-vector-search",
+    "slug": "rag-2-2-fixed-size"
+  },
+  "exercises": [
+    {
+      "title": "Whole sentences only",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "chunking",
+        "overlap"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "python"
+      ],
+      "problemHtml": "<p>The cutter of the lesson counts pieces of words and cuts through the middle of a rule. Write <code>pack(sentences, limit)</code>: join whole sentences to chunks of at most <code>limit</code> words. Each chunk except the first begins with the <strong>last sentence of the chunk before</strong>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Words are what <code>split()</code> gives; the sentences of a chunk are joined with one space.</li>\n  <li>If the repeated sentence and the next one together are too long, the chunk begins without repetition.</li>\n  <li>A single sentence that is too long becomes a chunk of its own.</li>\n</ul>",
+      "problemHtmlVi": "<p>Con dao trong bài đếm mảnh chữ và cắt ngang giữa một quy định. Viết <code>pack(sentences, limit)</code>: ghép các câu nguyên vẹn thành đoạn nhiều nhất <code>limit</code> từ. Mỗi đoạn, trừ đoạn đầu, mở đầu bằng <strong>câu cuối của đoạn trước</strong>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ là những gì <code>split()</code> trả về; các câu trong đoạn nối bằng một dấu cách.</li>\n  <li>Nếu câu lặp lại cộng với câu kế tiếp đã quá dài thì đoạn mới bắt đầu mà không lặp.</li>\n  <li>Một câu đơn lẻ quá dài thì thành một đoạn riêng.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "pack([\"a b.\", \"c d.\", \"e f.\"], 4)",
+          "output": "['a b. c d.', 'c d. e f.']"
+        },
+        {
+          "input": "pack([\"a b c.\", \"d e f.\", \"g.\"], 4)",
+          "output": "['a b c.', 'd e f. g.']"
+        },
+        {
+          "input": "pack([\"one two three four five six.\", \"x.\"], 3)",
+          "output": "['one two three four five six.', 'x.']"
+        }
+      ],
+      "hintsJson": [
+        "Keep a list <code>now</code> of the sentences in the current chunk. Decide <strong>before</strong> you add.|||Giữ một danh sách <code>now</code> các câu của đoạn đang ghép. Quyết định <strong>trước khi</strong> thêm.",
+        "When a chunk is full, the new one begins with <code>now[-1]</code>, but only if this one and the new sentence fit together.|||Khi một đoạn đầy, đoạn mới bắt đầu bằng <code>now[-1]</code>, nhưng chỉ khi câu đó và câu mới cùng vừa."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def pack(sentences, limit):\n    return sentences\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def words(sentences):\n    return sum(len(s.split()) for s in sentences)\n\n\ndef pack(sentences, limit):\n    chunks, now = [], []\n    for s in sentences:\n        if now and words([*now, s]) > limit:\n            chunks.append(now)\n            # the last sentence comes along, if there is room for it\n            now = [now[-1]] if words([now[-1], s]) <= limit else []\n        now.append(s)\n    if now:\n        chunks.append(now)\n    return [\" \".join(c) for c in chunks]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Whole sentences cost a little space and save the sense: no rule is torn apart. The overlap carries a “this” or “in this case” over the border together with the sentence it refers to.</p>",
+      "solutionExplanationHtmlVi": "<p>Lấy cả câu thì tốn thêm chút chỗ mà giữ được nghĩa: không quy định nào bị xé đôi. Phần lặp lại mang chữ “việc này”, “trong trường hợp đó” qua ranh giới cùng với câu mà nó nói tới.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the middle sentence twice",
+              "vi": "câu giữa có mặt hai lần"
+            },
+            "goi": "pack([\"a b.\", \"c d.\", \"e f.\"], 4)",
+            "mongDoi": "['a b. c d.', 'c d. e f.']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "repetition only where there is room",
+              "vi": "chỉ lặp khi còn chỗ"
+            },
+            "goi": "pack([\"a b c.\", \"d e f.\", \"g.\"], 4)",
+            "mongDoi": "['a b c.', 'd e f. g.']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a sentence that is too long",
+              "vi": "một câu quá dài"
+            },
+            "goi": "pack([\"one two three four five six.\", \"x.\"], 3)",
+            "mongDoi": "['one two three four five six.', 'x.']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing",
+              "vi": "không có gì"
+            },
+            "goi": "pack([], 10)",
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "four rules",
+              "vi": "bốn câu quy định"
+            },
+            "goi": "pack([\"Nghỉ cưới 5 ngày.\", \"Báo trước 3 ngày.\", \"Nộp giấy đăng ký.\", \"Lương vẫn trả đủ.\"], 8)",
+            "an": true,
+            "mongDoi": "['Nghỉ cưới 5 ngày. Báo trước 3 ngày.', 'Báo trước 3 ngày. Nộp giấy đăng ký.', 'Nộp giấy đăng ký. Lương vẫn trả đủ.']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "three in each",
+              "vi": "mỗi đoạn ba câu"
+            },
+            "goi": "pack([\"a.\", \"b.\", \"c.\", \"d.\", \"e.\"], 3)",
+            "mongDoi": "['a. b. c.', 'c. d. e.']",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Checking the limit after adding: every chunk is one sentence too long, and the model silently cuts it off.|||Kiểm giới hạn sau khi đã thêm: đoạn nào cũng dư một câu, và mô hình lặng lẽ cắt bỏ phần dư."
+        },
+        {
+          "loi": "Forgetting the last chunk after the loop: the end of the document is missing.|||Quên đoạn cuối sau vòng lặp: mất phần cuối tài liệu."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

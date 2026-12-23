@@ -1,0 +1,151 @@
+{
+  "trackSlug": "rag-practice",
+  "moduleSlug": "rag-8-3-llm-as-judge",
+  "lesson": {
+    "course": "rag-vector-search",
+    "slug": "rag-8-3-llm-as-judge"
+  },
+  "exercises": [
+    {
+      "title": "Agreement, minus luck",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "kappa",
+        "base rate"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "python"
+      ],
+      "problemHtml": "<p>Two markers write “yes” or “no” under the same answers. If 95 of 100 answers are good, two people who always write “yes” agree in most cases without reading anything. Write <code>kappa(a, b)</code>: <code>(observed - by chance) / (1 - by chance)</code>, rounded to 2 places.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>observed</code>: share of equal marks. <code>by chance</code>: for each mark, its share with <code>a</code> times its share with <code>b</code>, added up over all marks that occur.</li>\n  <li>Both have written the same single mark everywhere: <code>None</code>, because then nothing can be said.</li>\n  <li>Lists of different length, or empty ones: <code>ValueError</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hai người chấm ghi “yes” hoặc “no” dưới cùng những câu trả lời. Nếu 95 trên 100 câu là tốt thì hai người lúc nào cũng ghi “yes” sẽ khớp nhau gần hết mà chẳng cần đọc. Viết <code>kappa(a, b)</code>: <code>(khớp thật - khớp do may) / (1 - khớp do may)</code>, làm tròn 2 chữ số.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Khớp thật: tỉ lệ chấm giống nhau. Khớp do may: với mỗi loại điểm, tỉ lệ của nó ở <code>a</code> nhân tỉ lệ của nó ở <code>b</code>, cộng qua mọi loại xuất hiện.</li>\n  <li>Cả hai ghi đúng một loại điểm giống nhau ở mọi câu: <code>None</code>, vì khi đó không nói được gì.</li>\n  <li>Hai danh sách dài khác nhau, hoặc rỗng: <code>ValueError</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "kappa([\"y\", \"y\", \"n\", \"n\"], [\"y\", \"y\", \"n\", \"n\"])",
+          "output": "1.0"
+        },
+        {
+          "input": "kappa([\"y\", \"n\", \"y\", \"n\"], [\"y\", \"y\", \"n\", \"n\"])",
+          "output": "0.0"
+        },
+        {
+          "input": "kappa([\"y\"] * 19 + [\"n\"], [\"y\"] * 20)",
+          "output": "0.0"
+        }
+      ],
+      "hintsJson": [
+        "The set of all marks is <code>{*a, *b}</code>; there may be more than two.|||Tập mọi loại điểm là <code>{*a, *b}</code>; có thể nhiều hơn hai.",
+        "Work with counts and divide by <code>n**2</code> at the end; then <code>luck == 1</code> can be compared exactly.|||Tính bằng số đếm rồi mới chia cho <code>n**2</code>; khi đó so <code>luck == 1</code> được chính xác."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def kappa(a, b):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def kappa(a, b):\n    n = len(a)\n    if n == 0 or n != len(b):\n        raise ValueError(\"two lists of the same length, please\")\n    same = sum(x == y for x, y in zip(a, b)) / n\n    luck = sum(a.count(mark) * b.count(mark) for mark in {*a, *b}) / n**2\n    if luck == 1:\n        return None\n    return round((same - luck) / (1 - luck), 2)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>0 is luck, 1 is complete agreement. The third check is the one to remember: a marker who has fallen asleep on “yes” gets 95% and kappa 0.</p>",
+      "solutionExplanationHtmlVi": "<p>0 là may rủi, 1 là khớp hoàn toàn. Phép kiểm thứ ba là cái đáng nhớ: người chấm ngủ gật trên chữ “yes” được 95% mà kappa bằng 0.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "always equal",
+              "vi": "lúc nào cũng khớp"
+            },
+            "goi": "kappa([\"y\", \"y\", \"n\", \"n\"], [\"y\", \"y\", \"n\", \"n\"])",
+            "mongDoi": "1.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "half equal: that is luck",
+              "vi": "khớp một nửa: đó là may rủi"
+            },
+            "goi": "kappa([\"y\", \"n\", \"y\", \"n\"], [\"y\", \"y\", \"n\", \"n\"])",
+            "mongDoi": "0.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "95% equal and yet worth nothing",
+              "vi": "khớp 95% mà chẳng đáng gì"
+            },
+            "goi": "kappa([\"y\"] * 19 + [\"n\"], [\"y\"] * 20)",
+            "mongDoi": "0.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "only one kind of mark",
+              "vi": "chỉ có một loại điểm"
+            },
+            "goi": "kappa([\"y\", \"y\"], [\"y\", \"y\"])",
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "different length",
+              "vi": "dài khác nhau"
+            },
+            "goi": "kappa([\"y\"], [])",
+            "nem": "ValueError",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "three marks",
+              "vi": "ba loại điểm"
+            },
+            "goi": "kappa([\"right\", \"partly\", \"wrong\", \"right\"], [\"right\", \"wrong\", \"wrong\", \"right\"])",
+            "mongDoi": "0.6",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "always different",
+              "vi": "lúc nào cũng khác"
+            },
+            "goi": "kappa([\"y\", \"n\"], [\"n\", \"y\"])",
+            "mongDoi": "-1.0",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Reporting only “95% agreement”: with 95% good answers this is no achievement.|||Chỉ báo “khớp 95%”: khi 95% câu trả lời là tốt thì đó chẳng phải thành tích."
+        },
+        {
+          "loi": "Taking a high kappa as proof that the marks are right. It says that two agree; both can have the same blind spot.|||Coi kappa cao là bằng chứng chấm đúng. Nó chỉ nói hai bên đồng ý; cả hai có thể mù cùng một chỗ."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

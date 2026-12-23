@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/py-06-8.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('py-06-8', 'Lab: turn a script into a tool', 'Lab: biến script thành công cụ', [
+  [1, 'Lab: turn a script into a tool', 'Lab: biến script thành công cụ',
+    '<p>A colleague wrote it in ten minutes, and the office has used it for two years. On Friday he leaves. Two hours.</p>',
+    '<p>Một đồng nghiệp viết nó trong mười phút, và văn phòng đã dùng hai năm. Thứ Sáu anh ấy nghỉ việc. Bạn có hai tiếng.</p>'],
+  [2, '⏸ What is wrong with it?', '⏸ Nó sai ở đâu?',
+    '<p>Take a sheet of paper. Naming the mistakes of the old program is half of the new one.</p>',
+    '<p>Lấy một tờ giấy. Gọi tên được lỗi của chương trình cũ là xong một nửa chương trình mới.</p>'],
+  [3, 'The two expensive ones', 'Hai chỗ tốn tiền',
+    '<p>The dangerous mistakes are the quiet ones.</p>',
+    '<p>Lỗi nguy hiểm là lỗi im lặng.</p>'],
+  [4, 'What you build', 'Bạn dựng cái gì',
+    '<p>This table goes into the README, five lines in all.</p>',
+    '<p>Bảng này vào README, tổng cộng năm dòng.</p>'],
+  [5, 'Core and edge', 'Lõi và rìa',
+    '<p>⏸ Stop here and write it. Two hours, with breaks. The solution follows.</p>',
+    '<p>⏸ Dừng ở đây và viết. Hai tiếng, có nghỉ. Lời giải ở phía sau.</p>'],
+  [6, 'The heart of the solution', 'Phần lõi của lời giải',
+    '<p>One question, asked in one place: <code>is_good</code>. Both commands use it, so they can never disagree.</p>',
+    '<p>Một câu hỏi, đặt ở đúng một chỗ: <code>is_good</code>. Cả hai lệnh dùng chung, nên không bao giờ nói khác nhau.</p>'],
+  [7, 'On the colleague’s computer', 'Trên máy của đồng nghiệp',
+    '<p>An empty folder, a new environment, one wheel. 200,000 with a warning is worth more than 200,000 without one.</p>',
+    '<p>Thư mục trống, môi trường mới, một wheel. 200.000 kèm lời báo đáng giá hơn 200.000 trơ trọi.</p>'],
+  [8, 'Points', 'Thang điểm',
+    '<p>The last point is the hardest: give the README to somebody and say nothing.</p>',
+    '<p>Điểm cuối là khó nhất: đưa README cho một người và đừng nói gì.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Then the quiz: ten situations. In Chapter 7, your computer checks your work every time you save.</p>',
+    '<p>Rồi tới quiz: mười tình huống. Sang Chương 7, máy sẽ kiểm bài giúp bạn mỗi lần lưu.</p>'],
+]);

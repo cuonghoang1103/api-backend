@@ -37,6 +37,13 @@ import fde_04_6 from './fde-04-6.mjs';
 import fde_04_7 from './fde-04-7.mjs';
 import fde_04_8 from './fde-04-8.mjs';
 import fde_04_9 from './fde-04-9.mjs';
+import fde_05_1 from './fde-05-1.mjs';
+import fde_05_2 from './fde-05-2.mjs';
+import fde_05_3 from './fde-05-3.mjs';
+import fde_05_4 from './fde-05-4.mjs';
+import fde_05_5 from './fde-05-5.mjs';
+import fde_05_6 from './fde-05-6.mjs';
+import fde_05_7 from './fde-05-7.mjs';
 
 export const GIANG = {
   'fde-0-1-vai-tro': fde_00_1,
@@ -77,4 +84,11 @@ export const GIANG = {
   'fde-4-7-odoo-jira': fde_04_7,
   'fde-4-8-ke-toan-nhan-su': fde_04_8,
   'fde-4-9-lab-noi-erp': fde_04_9,
+  'fde-5-1-duoc-gui-di-dau': fde_05_1,
+  'fde-5-2-dau-ra-co-cau-truc': fde_05_2,
+  'fde-5-3-goi-cong-cu': fde_05_3,
+  'fde-5-4-tai-lieu-trich-nguon': fde_05_4,
+  'fde-5-5-chi-phi-do-tre': fde_05_5,
+  'fde-5-6-doi-nha-cung-cap': fde_05_6,
+  'fde-5-7-lab-soan-nhap': fde_05_7,
 };

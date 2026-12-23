@@ -32,6 +32,16 @@ import py_05_6 from './py-05-6.mjs';
 import py_05_7 from './py-05-7.mjs';
 import py_05_8 from './py-05-8.mjs';
 import py_05_9 from './py-05-9.mjs';
+import py_06_1 from './py-06-1.mjs';
+import py_06_2 from './py-06-2.mjs';
+import py_06_3 from './py-06-3.mjs';
+import py_06_4 from './py-06-4.mjs';
+import py_06_5 from './py-06-5.mjs';
+import py_06_6 from './py-06-6.mjs';
+import py_06_7 from './py-06-7.mjs';
+import py_06_8 from './py-06-8.mjs';
+import py_07_1 from './py-07-1.mjs';
+import py_07_2 from './py-07-2.mjs';
 
 export const GIANG = {
   'py-0-1-cai-dat': py_00_1,
@@ -67,4 +77,14 @@ export const GIANG = {
   'py-5-7-csv-excel': py_05_7,
   'py-5-8-du-lieu-ban': py_05_8,
   'py-5-9-lab': py_05_9,
+  'py-6-1-uv': py_06_1,
+  'py-6-2-type-hint': py_06_2,
+  'py-6-3-pyright-ruff': py_06_3,
+  'py-6-4-cau-truc-du-an': py_06_4,
+  'py-6-5-cli': py_06_5,
+  'py-6-6-dong-goi': py_06_6,
+  'py-6-7-an-toan-cai-goi': py_06_7,
+  'py-6-8-lab': py_06_8,
+  'py-7-1-pytest-co-ban': py_07_1,
+  'py-7-2-fixture': py_07_2,
 };

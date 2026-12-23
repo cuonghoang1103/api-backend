@@ -32,6 +32,10 @@ Bối cảnh ví dụ xuyên suốt: công ty giao hàng giả tưởng "Sao Mai
 | Chương 10, 11 | chưa |
 | Chương 12 và đề cuối khoá | chưa |
 
+## Xem lại khi khoá xong
+
+- `httpx` hay `httpx2`: quyết 23/12/2026 là giữ `httpx`, bài 8.1 có một đoạn về `httpx2` (nhóm Pydantic tiếp quản từ 5/2026, SDK của OpenAI và Anthropic đã dùng). Khi khoá xong thì xem lại: `httpx` còn được vá lỗi bảo mật không, Pyodide có `httpx2` chưa. Đổi thì phải chạy lại Chương 8, 9, 11, 12 và máy chấm.
+
 ## Khoá này dạy, khoá kia dạy
 
 Chủ máy dặn 23/12/2026: học chuyên sâu, dùng được thật, không lặp lại khoá đã có trên /courses. Kiến thức nền có khoá riêng thì nhắc một hai câu đủ dùng rồi đặt thẻ link (`lien:` trong `bai()`), dành chỗ cho thứ chỉ Python mới có. FastAPI, RAG, AI Agents, Data Engineering: chỉ dạy tới chỗ nối. Khoá FDE (`forward-deployed-engineer`, đang soạn) giữ phần làm việc với khách: khảo sát, phỏng vấn, phạm vi, dữ liệu của khách, tích hợp hệ thống khách, họp bàn giao; Python giữ phần viết mã.

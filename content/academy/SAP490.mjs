@@ -16,7 +16,7 @@ const taiLieu = doc('sap490-0-0-tai-lieu', '📚 Project resources & references|
 <h2>Project resources &amp; reference hub</h2>
 <p class="lead">Everything you need to run an <strong>SAP implementation capstone</strong> end to end — methodology, official product docs, templates and community — in one place. The FPTU capstone regulations &amp; assessment rubric live on <strong>FLM</strong>; below are free, official SAP resources.</p>
 <h3>📘 FPTU capstone regulation &amp; rubric</h3>
-<p>Đề cương, quy định bảo vệ &amp; rubric chấm điểm SAP490 ở <a href="https://flm.fpt.edu.vn" target="_blank" rel="noopener">FLM (flm.fpt.edu.vn)</a> — đăng nhập bằng tài khoản FPTU.</p>
+<p>The SAP490 syllabus, defence rules &amp; marking rubric are on <a href="https://flm.fpt.edu.vn" target="_blank" rel="noopener">FLM (flm.fpt.edu.vn)</a> — log in with your FPTU account.</p>
 <h3>🧭 Methodology — SAP Activate</h3>
 <ul>
 <li><a href="https://help.sap.com/docs/SAP_ACTIVATE" target="_blank" rel="noopener">SAP Activate methodology (help.sap.com)</a> — Discover → Prepare → Explore → Realize → Deploy → Run.</li>

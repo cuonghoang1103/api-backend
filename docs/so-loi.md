@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Khoá RAG Chương 4 — chốt "không xoá quá 10%" tính trên cả kho nên mất sạch nội quy mà báo cáo vẫn xanh (RAGCH42412)
+- **Triệu chứng:** kho 600 điều luật + 56 quy định nội bộ, xoá thư mục nội quy rồi chạy `sync.py`: `deleted: 56`, không dòng PROBLEM, mã thoát 0. Ngoài ra: hai tệp cùng một mã thì bản tới sau thắng, mỗi lần chạy đổi qua đổi lại; `nearest(…, Number("abc"))` trả hết phần kho người đó được xem; `dangers()` bỏ sót cột thứ hai trong câu `ALTER TABLE` của Prisma.
+- **Nguyên nhân:** `content/courses/rag-vector-search/_ma.mjs` (SYNC): `len(gone) > most_lost * len(there)` lấy mẫu số là cả kho; bỏ mất phép kiểm trùng mã mà `collection()` từng có. `s04-luu-tru.mjs`: `Math.min(NaN, 20)` là NaN, tới PostgreSQL thành `LIMIT NULL`; biểu thức chính quy chỉ khớp `DROP COLUMN` đứng ngay sau tên bảng.
+- **Cách sửa:** đếm theo từng nguồn (`too_many`), tệp không có quy định hoặc thư mục không có tệp là lỗi, `one_place_each` dừng khi trùng mã kể cả lúc tệp thật đang hỏng, `limit` chỉ nhận số nguyên dương, `dangers()` tách từng câu lệnh rồi tìm mọi cột. Thêm 5 test, 6 chỗ phá, chương trình `limits.ts`; bài kể thật chuyện này.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh. Mười chỗ tự phá trước đó đều đỏ mà vẫn không lộ ra lỗ này.
+- **Bài học:** chốt tính bằng phần trăm phải hỏi "phần trăm của cái gì", và mẫu số là thứ nhỏ nhất có thể tự hỏng một mình. Kiểm kiểu của giá trị trước khi so sánh.
+
 ### 24/12/2026 — Khoá RAG Chương 3 — test của lab dọn sạch bảng thật khi địa chỉ có ?options=, và tính số nhân bằng số đo của nhiều nhân (RAGCH32312)
 - **Triệu chứng:** đặt `DATABASE_URL` có sẵn `?options=…` rồi chạy pytest của Lab 3.6: xanh 8/8, nhưng bảng `public.chunks` thật bị TRUNCATE và nạp lại, dòng tự thêm bị mất. Ngoài ra Lab 3.4, 3.5 ra 3 nhân thay vì 6; bài 3.3 bảo gần như sàng nào cũng nên lọc trước; bài 3.2 đổ recall thấp cho dữ liệu bịa; quiz câu 3 có hai đáp án đúng.
 - **Nguyên nhân:** `content/courses/rag-vector-search/s03-pgvector.mjs`: fixture tin vào `PGOPTIONS`, mà biến này bị bỏ qua khi địa chỉ có `options`; con số 25 ms lấy từ lúc PostgreSQL chạy song song nhiều nhân; ba câu giải thích viết theo suy đoán, không đo.

@@ -44,6 +44,8 @@ type Hit = { id: string; part: number; title: string; cosine: number };
 export function nearest(vector: number[], day: string, role: string, k = 5) {
   // ⟦"[0.1,0.2,…]" is how pgvector writes a vector|||"[0.1,0.2,…]" là cách pgvector viết một vector⟧
   const q = JSON.stringify(vector);
+  // ⟦NaN would become LIMIT NULL, and that is no limit at all|||NaN sẽ thành LIMIT NULL, tức là không giới hạn gì⟧
+  const limit = Number.isInteger(k) && k > 0 ? Math.min(k, 20) : 5;
   return prisma.$queryRaw<Hit[]>\`
     SELECT p.id, c.part, p.title, 1 - (c.embedding <=> \${q}::vector) AS cosine
     FROM pieces c JOIN passages p ON p.id = c.passage_id
@@ -51,7 +53,7 @@ export function nearest(vector: number[], day: string, role: string, k = 5) {
       AND (p.valid_to IS NULL OR p.valid_to >= \${day}::date)
       AND p.access IN ('moi-nguoi', \${role}) AND p.binding
     ORDER BY c.embedding <=> \${q}::vector
-    LIMIT \${Math.min(k, 20)}\`;
+    LIMIT \${limit}\`;
 }
 `;
 const CONFTEST = `
@@ -74,7 +76,7 @@ import pytest
 
 from data import Passage
 from db import connect
-from sync import prepare, sync
+from sync import everything, prepare, sync
 
 LEAVE = Passage(
     "A-1", "Handbook", "1. Leave", "14 days.", "2026-01-01", "", "moi-nguoi", True
@@ -158,8 +160,53 @@ def test_deleted_means_deleted(db, store):
 def test_an_empty_folder_does_not_empty_the_collection(db, store):
     sync(db, files(a=[LEAVE, CARD], b=[SALARY]), store)
     count, problems = sync(db, {}, store)
-    assert problems == {"delete": "3 of 3 would vanish, nothing deleted"}
+    text = "2 of 2 from a would vanish, 1 of 1 from b would vanish"
+    assert problems == {"nothing deleted": text}
     assert len(texts(db)) == 3
+
+
+def test_a_small_folder_does_not_vanish_behind_a_large_law(db, store):
+    law = {"law": lambda: [replace(LEAVE, id=f"L-{n}") for n in range(60)]}
+    folder = {"handbook/a.md": lambda: [LEAVE, CARD]}
+    sync(db, law | folder, store)
+    count, problems = sync(db, law, store)
+    text = "2 of 2 from handbook would vanish"
+    assert problems == {"nothing deleted": text} and len(texts(db)) == 62
+    assert sync(db, law, store, most_lost=1)[0]["deleted"] == 2
+
+
+def test_a_file_that_is_only_a_head_is_broken(db, store, tmp_path):
+    law = {"law": lambda: [replace(LEAVE, id=f"L-{n}") for n in range(60)]}
+    sync(db, {**law, "handbook/a.md": lambda: [LEAVE]}, store)
+    lines = ("---", "ma: A", "ten: Handbook", "tu_ngay: 2026-01-01", "den_ngay:",
+             "quyen: moi-nguoi", "---", "")
+    (tmp_path / "a.md").write_text("\\n".join(lines), "utf-8")
+    read = everything(tmp_path)["handbook/a.md"]
+    count, problems = sync(db, {**law, "handbook/a.md": read}, store)
+    assert problems == {"handbook/a.md": "ValueError: no rules inside"}
+    assert "A-1" in texts(db)
+
+
+def test_no_drive_no_sync(tmp_path):
+    with pytest.raises(FileNotFoundError):
+        everything(tmp_path / "not there")
+
+
+def test_one_id_from_two_places_stops_everything(db, store):
+    sync(db, files(real=[LEAVE]), store)
+    evil = replace(LEAVE, text="30 days.")
+    with pytest.raises(ValueError, match="A-1 from real and evil"):
+        sync(db, files(real=[LEAVE], evil=[evil]), store)
+    # ⟦the real file cannot be read today: that is no chance for the evil one|||hôm nay tệp thật không đọc được: đó không phải cơ hội cho tệp xấu⟧
+    with pytest.raises(ValueError, match="A-1 from real and evil"):
+        sync(db, {"real": broken, **files(evil=[evil])}, store)
+    assert texts(db) == {"A-1": "14 days."}
+
+
+def test_a_file_may_get_a_new_name(db, store):
+    sync(db, files(old=[LEAVE]), store)
+    count, problems = sync(db, files(new=[LEAVE]), store)
+    assert not problems and count == {"changed": 1, "deleted": 0}
 
 
 def test_a_crash_leaves_the_old_rule(db, store):
@@ -211,7 +258,12 @@ CHANGES = (
     ("ignore the lock", "if lock != (True,):", "if False:"),
     ("never unlock", 'db.execute("SELECT pg_advisory_unlock(20261223)")', "pass"),
     ("broken = deleted", " and origin not in problems", ""),
-    ("no upper limit", "if len(gone) > most_lost * len(there):", "if False:"),
+    ("no upper limit", "if n > most_lost * before[name]", "if False"),
+    ("one limit for all", 'there[id][0].partition("/")[0]', '"everything"'),
+    ("empty file is fine", "if not found:", "if False:"),
+    ("empty folder is fine", "if not files:", "if False:"),
+    ("two owners", "one_place_each(good, problems, there)", "pass"),
+    ("broken owns nothing", "if origin in problems:", "if False:"),
     ("no transaction", "with db.transaction():", "if True:"),
     ("never delete a rule", "DELETE FROM passages", "SELECT FROM passages"),
     ("keep old pieces", "DELETE FROM pieces", "SELECT FROM pieces"),
@@ -266,7 +318,7 @@ mkdir prisma
     chay({ id: '4-1-pull', pg: true, node: true, motLan: true, truoc: ['uv run sync.py'], co: DONG_BO, tep: { 'web/prisma.config.ts': PRISMA_CONFIG, 'web/prisma/schema.prisma': PRISMA_KHUNG }, an: ['web/prisma.config.ts', 'web/prisma/schema.prisma'], lenh: ['cd web', 'npx prisma db pull', 'sed -n "9,40p" prisma/schema.prisma'], win: ['cd web', 'npx prisma db pull', 'Get-Content prisma\\\\schema.prisma'] }),
     p('Prisma has no type for vectors, so it writes `Unsupported("vector")` and warns: this field does not exist in the generated client. You can neither read nor write `embedding` with `findMany` and `create`; and because the column is `NOT NULL`, `prisma.pieces.create` does not exist at all. Everything about the label works as usual. That is a sensible division: labels with Prisma, vectors with SQL.', 'Prisma không có kiểu cho vector, nên nó ghi `Unsupported("vector")` và cảnh báo: trường này không có trong client sinh ra. Bạn không đọc, không ghi được `embedding` bằng `findMany` hay `create`; và vì cột đó `NOT NULL`, `prisma.pieces.create` không hề tồn tại. Mọi thứ về nhãn thì dùng như thường. Chia việc như vậy là hợp lý: nhãn dùng Prisma, vector dùng SQL.'),
     h('3. Two traps in the migration', '3. Hai cái bẫy trong migration'),
-    p('First: the dimension has got lost. The database says `vector(384)`, the schema only `vector`. Write `Unsupported("vector(384)")` by hand, otherwise the next **new** database accepts vectors of any length.', 'Một: số chiều đã rơi mất. Cơ sở dữ liệu ghi `vector(384)`, lược đồ chỉ còn `vector`. Hãy tự sửa thành `Unsupported("vector(384)")`, không thì cơ sở dữ liệu **mới** kế tiếp sẽ nhận vector dài bao nhiêu cũng được.'),
+    p('First: the dimension has got lost. The database says `vector(384)`, the schema only `vector`. Write `Unsupported("vector(384)")` by hand, otherwise the next **new** database accepts vectors of any length. (This correction makes no migration: the existing database is as the schema now says.)', 'Một: số chiều đã rơi mất. Cơ sở dữ liệu ghi `vector(384)`, lược đồ chỉ còn `vector`. Hãy tự sửa thành `Unsupported("vector(384)")`, không thì cơ sở dữ liệu **mới** kế tiếp sẽ nhận vector dài bao nhiêu cũng được. (Sửa chỗ này không sinh ra migration nào: cơ sở dữ liệu đang có vốn đã đúng như lược đồ vừa ghi.)'),
     p('Second, and worse. Somebody creates the vector index with SQL. A week later somebody else changes a harmless column and lets Prisma write the migration:', 'Hai, và tệ hơn. Có người tạo index vector bằng SQL. Một tuần sau, người khác đổi một cột vô hại và để Prisma viết migration:'),
     chay({ id: '4-1-drop', pg: true, node: true, motLan: true, truoc: ['uv run sync.py', 'cd web && npx prisma db pull', 'uv run sql.py index.sql'], co: [...DONG_BO, 'sql.py'], tep: { 'web/prisma.config.ts': PRISMA_CONFIG, 'web/prisma/schema.prisma': PRISMA_KHUNG, 'index.sql': `
 CREATE INDEX pieces_hnsw ON pieces USING hnsw (embedding vector_cosine_ops);
@@ -276,31 +328,36 @@ CREATE INDEX pieces_hnsw ON pieces USING hnsw (embedding vector_cosine_ops);
     kexau('The website now has a connection with which it can also **write** labels. One forgotten check in an admin page, `access` in a form that nobody expected, and the salary table is open to everybody, by an ordinary `UPDATE` that leaves no trace.\nDefence: the website gets a database user that may only read these two tables; only `sync.py` writes. Then a mistake in the website is an error message, not a leak.', 'Trang web giờ có một kết nối mà nó còn **ghi** được cả nhãn. Quên một phép kiểm ở trang quản trị, một ô `access` không ai ngờ nằm trong biểu mẫu, là bảng lương mở cho mọi người, bằng một câu `UPDATE` bình thường không để lại dấu vết.\nCách phòng: trang web dùng một người dùng cơ sở dữ liệu chỉ được đọc hai bảng này; chỉ `sync.py` được ghi. Khi đó sơ suất ở trang web là một dòng lỗi, không phải một vụ rò rỉ.'),
   ],
   lab: { phut: 40, viec: [
-    ['A migration that drops something should not run unseen. Write `dangers(sql)` in Python: a list of the dangerous statements in a generated migration, each as `(kind, name)`, in their order. Dangerous are `DROP INDEX`, `DROP TABLE`, and `ALTER TABLE x DROP COLUMN y` (name: `x.y`).', 'Migration nào xoá thứ gì thì không được chạy khi chưa ai xem. Viết `dangers(sql)` bằng Python: danh sách các câu nguy hiểm trong một migration được sinh ra, mỗi câu là `(loại, tên)`, theo thứ tự. Nguy hiểm là `DROP INDEX`, `DROP TABLE`, và `ALTER TABLE x DROP COLUMN y` (tên: `x.y`).'],
-    ['Prisma writes names in double quotes; hand-written SQL does not. Both must work, upper and lower case too. Lines that begin with `--` are comments and do not count.', 'Prisma viết tên trong ngoặc kép; SQL viết tay thì không. Cả hai đều phải nhận ra, chữ hoa chữ thường cũng vậy. Dòng bắt đầu bằng `--` là chú thích, không tính.'],
+    ['A migration that drops something should not run unseen. Write `dangers(sql)` in Python: a list of the dangerous statements in a generated migration, each as `(kind, name)`, in their order. Dangerous are `DROP INDEX`, `DROP TABLE`, `DROP SCHEMA`, `TRUNCATE`, and every `DROP COLUMN y` inside an `ALTER TABLE x` (name: `x.y`).', 'Migration nào xoá thứ gì thì không được chạy khi chưa ai xem. Viết `dangers(sql)` bằng Python: danh sách các câu nguy hiểm trong một migration được sinh ra, mỗi câu là `(loại, tên)`, theo thứ tự. Nguy hiểm là `DROP INDEX`, `DROP TABLE`, `DROP SCHEMA`, `TRUNCATE`, và mọi `DROP COLUMN y` nằm trong một câu `ALTER TABLE x` (tên: `x.y`).'],
+    ['Prisma writes names in double quotes; hand-written SQL does not. Both must work, upper and lower case too. One command may name several things, separated by commas, and the name of the schema may stand in front: `"public"."passages"` is `passages`. What stands behind `--` is a comment and does not count.', 'Prisma viết tên trong ngoặc kép; SQL viết tay thì không. Cả hai đều phải nhận ra, chữ hoa chữ thường cũng vậy. Một câu có thể nêu nhiều thứ, cách nhau bằng dấu phẩy, và phía trước có thể có tên schema: `"public"."passages"` là `passages`. Phần sau `--` là chú thích, không tính.'],
     ['Write `may_run(sql, allowed)`: raises `ValueError` with all dangerous names that are not in `allowed`, otherwise gives back `True`.', 'Viết `may_run(sql, allowed)`: ném `ValueError` kèm mọi tên nguy hiểm không có trong `allowed`, còn lại thì trả về `True`.'],
   ], dat: ['the functions give the output below.', 'các hàm ra đúng kết quả bên dưới.'],
   giai: [chay({ id: '4-1-lab', tep: { 'dangers.py': `
 import re
 
-NAME = r'"?(\\w+)"?'
-MAYBE = r"(?:IF\\s+EXISTS\\s+)?"
-RULES = (
-    ("DROP INDEX", rf"DROP\\s+INDEX\\s+(?:CONCURRENTLY\\s+)?{MAYBE}{NAME}"),
-    ("DROP TABLE", rf"DROP\\s+TABLE\\s+{MAYBE}{NAME}"),
-    ("DROP COLUMN", rf"ALTER\\s+TABLE\\s+{NAME}\\s+DROP\\s+COLUMN\\s+{NAME}"),
-)
+# ⟦"public"."passages" and passages: the part behind the point is the name|||"public"."passages" và passages: phần sau dấu chấm mới là tên⟧
+NAME = r'(?:"?\\w+"?\\.)?"?(\\w+)"?'
+FILL = r"(?:CONCURRENTLY\\s+|IF\\s+EXISTS\\s+|ONLY\\s+)*"
+FLAGS = re.IGNORECASE | re.DOTALL
+WHOLE = re.compile(
+    rf"(DROP\\s+(?:INDEX|TABLE|SCHEMA)|TRUNCATE)\\s+(?:TABLE\\s+)?{FILL}(.+)", FLAGS)
+ALTER = re.compile(rf"ALTER\\s+TABLE\\s+{FILL}{NAME}\\s+(.+)", FLAGS)
+COLUMN = re.compile(rf"DROP\\s+COLUMN\\s+{FILL}{NAME}", FLAGS)
 
 
 def dangers(sql: str) -> list[tuple[str, str]]:
-    lines = [x for x in sql.splitlines() if not x.lstrip().startswith("--")]
-    text = "\\n".join(lines)
-    found = [
-        (match.start(), kind, ".".join(match.groups()))
-        for kind, rule in RULES
-        for match in re.finditer(rule, text, re.IGNORECASE)
-    ]
-    return [(kind, name) for _, kind, name in sorted(found)]
+    found = []
+    for command in re.sub(r"--.*", "", sql).split(";"):
+        command = command.strip()
+        if match := WHOLE.match(command):
+            kind = " ".join(match[1].upper().split())
+            names = [re.match(NAME, x.strip())[1] for x in match[2].split(",")]
+            found += [(kind, name) for name in names]
+        elif match := ALTER.match(command):
+            # ⟦one ALTER TABLE may drop several columns|||một câu ALTER TABLE có thể xoá nhiều cột⟧
+            columns = COLUMN.findall(match[2])
+            found += [("DROP COLUMN", f"{match[1]}.{name}") for name in columns]
+    return found
 
 
 def may_run(sql: str, allowed: set[str]) -> bool:
@@ -315,17 +372,22 @@ prisma = """-- DropIndex
 DROP INDEX "pieces_hnsw";
 
 -- AlterTable
-ALTER TABLE "passages" DROP COLUMN "origin";
+ALTER TABLE "passages" DROP COLUMN "fingerprint",
+DROP COLUMN "origin";
 """
 by_hand = "ALTER TABLE passages ADD note text;\\ndrop table if exists old_chunks;"
 print(dangers(prisma))
 print(dangers(by_hand), dangers("-- DROP TABLE passages;"))
+for sql in ('ALTER TABLE "passages" ADD COLUMN "note" TEXT, DROP COLUMN "origin"',
+            'DROP TABLE a, "public"."passages" CASCADE;', "TRUNCATE TABLE pieces;",
+            "alter table only passages drop column if exists title"):
+    print(dangers(sql))
 print(may_run(by_hand, {"old_chunks"}))
 try:
     may_run(prisma, {"passages.origin"})
 except ValueError as e:
     print(e)
-` }, lenh: 'python3 dangers.py' })] },
+` }, lenh: 'python3 dangers.py' }), p('Prisma puts all dropped columns of a table into **one** command. Our first solution looked for `ALTER TABLE x DROP COLUMN y` and saw only the first of them; `may_run` would have let the second one pass. The sample above is what Prisma 7.10.1 really writes. And this function is the second net. The first one is still your own eyes.', 'Prisma gom mọi cột bị xoá của một bảng vào **một** câu lệnh. Lời giải đầu tiên của chúng tôi tìm `ALTER TABLE x DROP COLUMN y` nên chỉ thấy cột đầu; `may_run` sẽ để lọt cột thứ hai. Mẫu ở trên là đúng thứ Prisma 7.10.1 viết ra. Và hàm này là lưới thứ hai. Lưới thứ nhất vẫn là mắt bạn.')] },
   tu: [['foreign key', 'A column that must point to an existing row.', 'Cột bắt buộc trỏ tới một dòng có thật.', 'khoá ngoại'], ['introspection', 'Reading the schema out of an existing database.', 'Đọc lược đồ ra từ cơ sở dữ liệu có sẵn.', 'đọc ngược lược đồ'], ['migration', 'A file with SQL that changes the tables, kept in git.', 'Tệp SQL thay đổi bảng, giữ trong git.']],
   chot: [['The label stands once, at the rule; the pieces point to it.', 'Nhãn nằm một chỗ, ở quy định; các mẩu trỏ về đó.'], ['Prisma for the labels, SQL for the vectors.', 'Nhãn dùng Prisma, vector dùng SQL.'], ['Read generated migrations: Prisma drops what it does not know.', 'Hãy đọc migration được sinh ra: Prisma xoá thứ nó không biết.']],
   nguon: [['Prisma: release status', ['Which version you get, and how long 7 is supported.', 'Bạn đang nhận bản nào, và bản 7 được hỗ trợ tới bao giờ.'], 'https://www.prisma.io/docs/orm/release-status']],
@@ -387,7 +449,23 @@ await prisma.$disconnect();
 ` }, an: ANWEB, lenh: ['cd web', 'npx tsx attack.ts'] }),
     p('The two queries look the same in the editor. In the first one the quotation mark of the attacker closes ours, and his `OR` becomes part of the question. In the second one his text is only a strange role that nobody has. For names of columns, which cannot be parameters, take a list of your own: `const column = { newest: "valid_from", name: "title" }[choice]`.', 'Trong trình soạn thảo, hai truy vấn trông như nhau. Ở cái đầu, dấu nháy của kẻ tấn công đóng dấu nháy của ta, và chữ `OR` của hắn thành một phần câu hỏi. Ở cái sau, đoạn chữ đó chỉ là một vai lạ mà không ai có. Còn tên cột thì không làm tham số được; hãy dùng danh sách của riêng bạn: `const column = { newest: "valid_from", name: "title" }[choice]`.'),
     bay(['the role comes from the browser', 'vai do trình duyệt gửi tới'], 'Even the safe query is worthless if the role is read from the request. `role=nhan-su` is then not an attack, only a polite wish. Who somebody is must come from the login on the server, and from nowhere else.', 'Truy vấn an toàn cũng vô dụng nếu vai được đọc từ yêu cầu gửi lên. Khi đó `role=nhan-su` không phải tấn công, chỉ là một lời xin lịch sự. Ai là ai phải lấy từ phiên đăng nhập trên máy chủ, và không lấy từ đâu khác.'),
-    kexau('`LIMIT ${k}` with `k` from the address line: the attacker writes 100000, and with one request he has the whole collection that he is allowed to see, ready to be sold to your competitor.\nDefence: an upper limit in the program (`Math.min(k, 20)`), and a limit of questions per person and hour.', '`LIMIT ${k}` với `k` lấy từ thanh địa chỉ: kẻ tấn công ghi 100000, và chỉ một yêu cầu là hắn có cả phần kho mà hắn được xem, sẵn sàng bán cho đối thủ của bạn.\nCách phòng: chặn trên trong chương trình (`Math.min(k, 20)`), và giới hạn số câu hỏi mỗi người mỗi giờ.'),
+    kexau('`LIMIT ${k}` with `k` from the address line: the attacker writes 100000, and with one request he has the whole collection that he is allowed to see, ready to be sold to your competitor.\nDefence: an upper limit in the program, and only whole positive numbers. `Math.min(k, 20)` alone is not enough, as the next program shows. And a limit of questions per person and hour.', '`LIMIT ${k}` với `k` lấy từ thanh địa chỉ: kẻ tấn công ghi 100000, và chỉ một yêu cầu là hắn có cả phần kho mà hắn được xem, sẵn sàng bán cho đối thủ của bạn.\nCách phòng: chặn trên trong chương trình, và chỉ nhận số nguyên dương. Riêng `Math.min(k, 20)` thì chưa đủ, chương trình kế tiếp cho thấy vì sao. Và giới hạn số câu hỏi mỗi người mỗi giờ.'),
+    chay({ id: '4-2-gioi-han', pg: true, node: true, motLan: true, truoc: ['uv run sync.py', 'cd web && npx prisma db pull && npx prisma generate'], co: DONG_BO, tep: { ...WEB, 'web/limits.ts': `
+import { nearest, prisma } from "./search.ts";
+
+// ⟦what the address line gives us: ?k=abc|||thứ thanh địa chỉ đưa tới: ?k=abc⟧
+const k = Math.min(Number("abc"), 20);
+const all = await prisma.$queryRaw<unknown[]>\`SELECT part FROM pieces LIMIT \${k}\`;
+console.log(\`only Math.min: LIMIT \${k} gives \${all.length} pieces\`);
+
+const vector = Array(384).fill(0.05);
+for (const text of ["3", "100000", "abc", "-1", "2.5", "Infinity"]) {
+  const hits = await nearest(vector, "2026-12-23", "nhan-vien", Number(text));
+  console.log(\`nearest, k=\${text}: \${hits.length}\`);
+}
+await prisma.$disconnect();
+` }, an: ANWEB, lenh: ['cd web', 'npx tsx limits.ts'] }),
+    p('`Number("abc")` is `NaN`, “not a number”. `Math.min(NaN, 20)` is `NaN` again, Prisma sends it as `NULL`, and `LIMIT NULL` means in PostgreSQL: no limit. Three programs, each of them right in its own way, and at the end the whole collection goes out. Our first `search.ts` had exactly this hole. So check **what** a value is before you compare it with something.', '`Number("abc")` là `NaN`, “không phải số”. `Math.min(NaN, 20)` vẫn là `NaN`, Prisma gửi nó thành `NULL`, và `LIMIT NULL` trong PostgreSQL nghĩa là: không giới hạn. Ba chương trình, cái nào cũng đúng theo cách của mình, và cuối cùng cả kho đi ra ngoài. `search.ts` bản đầu của chúng tôi có đúng lỗ hổng này. Vậy hãy kiểm một giá trị **là gì** trước khi đem nó ra so sánh.'),
   ],
   lab: { phut: 40, viec: [
     ['See with your own eyes what the backtick does. Write in JavaScript a function `sql` that is used as a tag, like `` sql`SELECT … WHERE a = ${x}` ``, and gives back `{ text, values }`: in `text` every value is replaced by `$1`, `$2` …, `values` is the list of the values.', 'Tự mắt xem dấu nháy ngược làm gì. Viết bằng JavaScript hàm `sql` dùng làm nhãn mẫu, như `` sql`SELECT … WHERE a = ${x}` ``, trả về `{ text, values }`: trong `text`, mỗi giá trị được thay bằng `$1`, `$2` …, còn `values` là danh sách giá trị.'],
@@ -447,12 +525,13 @@ const B3 = bai({
     p('Every rule gets a fingerprint over **everything** on which its rows depend: text, labels, the way of cutting, the model (Lesson 1.4). The same fingerprint: nothing to do. Another one: replace the rule. No longer in the documents: delete it.', 'Mỗi quy định có một dấu vân tay trên **mọi thứ** mà các dòng của nó phụ thuộc: chữ, nhãn, cách cắt, mô hình (Bài 1.4). Cùng dấu: không phải làm gì. Khác dấu: thay quy định đó. Không còn trong tài liệu: xoá.'),
     ma('python', MA['sync.py'].ma, 'sync.py'),
     h('2. A week at Sao Mai', '2. Một tuần ở Sao Mai'),
-    p('We copy the handbook into a folder and let things happen to it that happen in real life: a change, the change withdrawn, a date forgotten, a file deleted, and at the end the network drive is not there.', 'Ta chép sổ tay ra một thư mục rồi để xảy ra với nó những chuyện ngoài đời vẫn xảy ra: một lần sửa, rút lại lần sửa, quên ghi ngày, xoá một tệp, và cuối cùng là ổ đĩa mạng không kết nối được.'),
-    chay({ id: '4-3-tuan', pg: true, co: DONG_BO, tep: { 'week.py': `
+    p('We copy the handbook into a folder and let things happen to it that happen in real life: a change, the change withdrawn, a date forgotten, a file deleted, a file of which only the beginning has been copied, and at the end the network drive, first half of it, then nothing.', 'Ta chép sổ tay ra một thư mục rồi để xảy ra với nó những chuyện ngoài đời vẫn xảy ra: một lần sửa, rút lại lần sửa, quên ghi ngày, xoá một tệp, một tệp mới chép được phần đầu, và cuối cùng là ổ đĩa mạng: trước thiếu một nửa, sau mất hẳn.'),
+    p('This week runs in the practice database of Lesson 3.6 (`room.enter()`), so your own collection stays as it is.', 'Tuần này chạy trong cơ sở dữ liệu thử của Bài 3.6 (`room.enter()`), nên kho của bạn vẫn nguyên.'),
+    chay({ id: '4-3-tuan', pg: true, co: [...DONG_BO, 'room.py'], tep: { 'week.py': `
 import shutil
 from pathlib import Path
 
-from db import connect
+from room import enter
 from sync import everything, prepare, sync
 
 folder = Path("week")
@@ -465,7 +544,8 @@ def write(old: str, new: str) -> None:
     handbook.write_text(monday.replace(old, new), "utf-8")
 
 
-with connect() as db:
+with enter() as db:
+    db.execute("DROP TABLE IF EXISTS pieces, passages")
     store = prepare(db)
 
     def show(day: str) -> None:
@@ -489,24 +569,39 @@ with connect() as db:
     write("", "")
     (folder / "tin-nhan-truong-ca.md").unlink()
     show("chat deleted")
+    text = handbook.read_text("utf-8")
+    handbook.write_text(text[: text.index("## ")], "utf-8")
+    show("half copied")
+    write("", "")
+    for file in folder.glob("[a-q]*.md"):
+        file.unlink()
+    show("files missing")
     shutil.rmtree(folder)
-    show("drive not there")
+    try:
+        show("drive not there")
+    except FileNotFoundError as e:
+        print(f"drive not there  {e}")
 ` }, lenh: 'uv run week.py' }),
     ul(['**“back to 5” is a change, too.** A program that remembers “I have seen this text before” would skip it, and 6 days would stay for ever. Compare with what is in the database **now**, never with everything that has ever been there.', '**“back to 5” cũng là một lần đổi.** Chương trình nào nhớ kiểu “đoạn này mình từng thấy rồi” sẽ bỏ qua nó, và 6 ngày ở lại mãi mãi. Hãy so với thứ đang nằm trong cơ sở dữ liệu **lúc này**, đừng so với mọi thứ từng có.'],
       ['**A broken file is not a deleted file.** Somebody forgets the date in one of 15 files. The other 14 are brought up to date, the broken one keeps its old state, and the program ends with an error so that somebody looks.', '**Tệp hỏng không phải tệp đã xoá.** Có người quên ghi ngày ở một trong 15 tệp. 14 tệp kia vẫn được cập nhật, tệp hỏng giữ trạng thái cũ, và chương trình kết thúc bằng mã lỗi để có người vào xem.'],
-      ['**An empty folder is not the wish to delete everything.** If more than a tenth of the rules would vanish, nothing is deleted, and a person decides (`most_lost`).', '**Thư mục trống không phải là lời yêu cầu xoá sạch.** Nếu hơn một phần mười số quy định sắp biến mất thì không xoá gì cả, để người quyết định (`most_lost`).']),
+      ['**An empty folder is not the wish to delete everything.** A folder without files, or a file without rules, is an error. And if more than a tenth of **one source** would vanish, nothing is deleted, and a person decides: `uv run sync.py 0.5` allows up to half.', '**Thư mục trống không phải là lời yêu cầu xoá sạch.** Thư mục không có tệp nào, hay tệp không có quy định nào, là lỗi. Và nếu hơn một phần mười của **một nguồn** sắp biến mất thì không xoá gì, để người quyết định: `uv run sync.py 0.5` cho phép xoá tới một nửa.']),
+    bay(['a tenth of what?', 'một phần mười của cái gì?'], 'Our first `sync.py` had the limit of a tenth, a test for it, and a green lab. It counted a tenth of the **whole** collection. Then a reviewer took 600 articles of law and 56 rules of the house, and deleted the folder of the house rules. 56 of 656 is less than a tenth. The program answered `deleted: 56`, no problem, exit code 0. All the rules of the company were gone, and the night report was green.', '`sync.py` bản đầu của chúng tôi có chốt một phần mười, có test cho nó, và lab xanh hết. Nó tính một phần mười của **cả** kho. Rồi người soát bài lấy 600 điều luật với 56 quy định nội bộ, và xoá thư mục nội quy. 56 trên 656 chưa tới một phần mười. Chương trình trả lời `deleted: 56`, không có vấn đề gì, mã thoát 0. Toàn bộ nội quy công ty biến mất, và báo cáo ban đêm vẫn xanh.'),
+    p('The worst thing about it: with our small collection it worked. The more law somebody adds, the weaker the protection of the handbook becomes. A limit in percent needs an answer to the question “percent of what?”, and the answer must be the smallest thing that can break on its own: here **one source**.', 'Điều tệ nhất: với cái kho nhỏ của chúng tôi thì nó chạy đúng. Càng thêm nhiều luật, lớp bảo vệ sổ tay càng yếu đi. Chốt nào tính bằng phần trăm cũng phải trả lời được câu “phần trăm của cái gì?”, và câu trả lời phải là thứ nhỏ nhất có thể tự hỏng một mình: ở đây là **một nguồn**.'),
+    p('One case remains that no limit sees: a file that is being copied at this moment and ends in the middle of a sentence. So do not read the folder in which people are writing. Read a finished state: a commit in git.', 'Còn một ca mà không chốt nào thấy: tệp đang chép dở, đứt ngay giữa câu. Vì vậy đừng đọc thư mục mà người ta đang ghi vào. Hãy đọc một trạng thái đã chốt: một commit trong git.'),
     h('3. While somebody is asking', '3. Trong lúc có người đang hỏi'),
     p('Look at `save`: first the vectors are calculated, which takes long and touches nothing. Then follow, in **one** transaction, the label, the deleting of the old pieces and the writing of the new ones. Whoever asks in between sees the old rule, complete; a moment later the new one, complete. If the power fails in the middle, PostgreSQL throws the half away.', 'Nhìn vào `save`: trước hết tính vector, việc này lâu và không đụng tới gì. Sau đó, trong **một** giao dịch, là cái nhãn, việc xoá các mẩu cũ và ghi các mẩu mới. Ai hỏi xen vào giữa thì thấy quy định cũ, trọn vẹn; một lát sau thì thấy quy định mới, trọn vẹn. Mất điện giữa chừng thì PostgreSQL vứt phần dở dang đi.'),
     p('`pg_try_advisory_lock` is a “please do not disturb” sign on the door: if two people start `sync.py` at the same time, the second one gets an error instead of a race.', '`pg_try_advisory_lock` là tấm biển “đang làm việc” treo ở cửa: hai người cùng chạy `sync.py` một lúc thì người thứ hai nhận lỗi, thay vì hai bên giẫm lên nhau.'),
     bay(['INSERT … ON CONFLICT alone', 'chỉ có INSERT … ON CONFLICT'], '“Upsert” is the word in every tutorial: insert, or update if it is there. It never deletes. Article 70 has three pieces; suppose a shorter version has two. Then piece 3 of the old text stays in the collection: in force, easy to find, and wrong. That is why `save` first deletes all pieces of a rule and then writes the new ones.', '“Upsert” là chữ có trong mọi bài hướng dẫn: chèn, hoặc cập nhật nếu đã có. Nó không bao giờ xoá. Điều 70 có ba mẩu; giả sử bản mới ngắn hơn, còn hai. Khi đó mẩu 3 của bản cũ vẫn nằm trong kho: còn hiệu lực, dễ tìm ra, và sai. Vì vậy `save` xoá hết các mẩu của một quy định rồi mới ghi các mẩu mới.'),
-    kexau('Who can write into the folder decides what the assistant says tomorrow morning, without ever touching the database. And a file that carries the code of somebody else, `ma: ST26`, would replace rules of the real handbook, because the last one wins.\nDefence: the folder belongs to few people, and changes run through git, so that everything has a name and a day. And an id that comes from **two** origins must stop the program. You write this check now.', 'Ai ghi được vào thư mục thì quyết định sáng mai trợ lý nói gì, mà chẳng cần đụng tới cơ sở dữ liệu. Và một tệp mang mã của người khác, `ma: ST26`, sẽ thay luôn quy định của sổ tay thật, vì cái tới sau thắng.\nCách phòng: thư mục chỉ ít người được ghi, và mọi thay đổi đi qua git để cái gì cũng có tên và ngày. Còn một mã tới từ **hai** nguồn thì phải làm chương trình dừng. Phép kiểm đó bạn viết ngay bây giờ.'),
+    kexau('Who can write into the folder decides what the assistant says tomorrow morning, without ever touching the database. And a file that carries the code of somebody else, `ma: ST26`, would replace rules of the real handbook, if the program lets the last one win.\nDefence: the folder belongs to few people, and changes run through git, so that everything has a name and a day. And an id that comes from **two** origins must stop the program. `one_place_each` in `sync.py` does this, also when the real file happens to be broken on that day. You now write a short version of it yourself.', 'Ai ghi được vào thư mục thì quyết định sáng mai trợ lý nói gì, mà chẳng cần đụng tới cơ sở dữ liệu. Và một tệp mang mã của người khác, `ma: ST26`, sẽ thay luôn quy định của sổ tay thật, nếu chương trình để cái tới sau thắng.\nCách phòng: thư mục chỉ ít người được ghi, và mọi thay đổi đi qua git để cái gì cũng có tên và ngày. Còn một mã tới từ **hai** nguồn thì phải làm chương trình dừng. `one_place_each` trong `sync.py` làm việc này, kể cả khi đúng hôm đó tệp thật bị hỏng. Giờ bạn tự viết một bản ngắn của nó.'),
   ],
   lab: { phut: 45, viec: [
     ['Plan before you act. Write `plan(there, wanted)`: `there` is a dict id → fingerprint (the database), `wanted` a list of `(origin, id, fingerprint)` (the documents). Result: a dict with the sorted lists `new`, `changed`, `gone`, and the number `same`.', 'Lập kế hoạch trước khi làm. Viết `plan(there, wanted)`: `there` là dict mã → dấu vân tay (cơ sở dữ liệu), `wanted` là danh sách `(nguồn, mã, dấu vân tay)` (tài liệu). Kết quả: dict có các danh sách đã sắp xếp `new`, `changed`, `gone`, và số `same`.'],
     ['An id that comes from two origins, or twice from one, is a `ValueError` that names the id and the origins in order.', 'Một mã tới từ hai nguồn, hoặc hai lần từ một nguồn, thì ném `ValueError` có nêu mã và các nguồn theo thứ tự.'],
-    ['Write `check(steps, total, most_lost)`: `ValueError("… of … would vanish")` if more than this share of `total` would be deleted; otherwise it gives the steps back. `total = 0` is never an error.', 'Viết `check(steps, total, most_lost)`: ném `ValueError("… of … would vanish")` nếu số bị xoá vượt tỉ lệ này của `total`; còn lại thì trả về kế hoạch. `total = 0` thì không bao giờ là lỗi.'],
+    ['Write `check(gone, sources, most_lost)`: `gone` is the list of ids to delete, `sources` a dict id → source for everything in the database. If more than this share of **one** source would go, `ValueError("handbook: 3 of 3 would vanish")`, with the first such source in the alphabet; otherwise it gives `gone` back.', 'Viết `check(gone, sources, most_lost)`: `gone` là danh sách mã sắp xoá, `sources` là dict mã → nguồn của mọi thứ trong cơ sở dữ liệu. Nếu số sắp mất vượt tỉ lệ này của **một** nguồn thì ném `ValueError("handbook: 3 of 3 would vanish")`, lấy nguồn đầu tiên theo bảng chữ cái; còn lại thì trả về `gone`.'],
   ], dat: ['the functions give the output below.', 'các hàm ra đúng kết quả bên dưới.'],
   giai: [chay({ id: '4-3-lab', tep: { 'plan.py': `
+from collections import Counter
+
 type Wanted = list[tuple[str, str, str]]
 
 
@@ -527,29 +622,33 @@ def plan(there: dict[str, str], wanted: Wanted) -> dict:
     }
 
 
-def check(steps: dict, total: int, most_lost: float) -> dict:
-    gone = len(steps["gone"])
-    if total and gone > most_lost * total:
-        raise ValueError(f"{gone} of {total} would vanish")
-    return steps
+def check(gone: list[str], sources: dict[str, str], most_lost: float) -> list[str]:
+    before = Counter(sources.values())
+    lost = Counter(sources[id] for id in gone)
+    for name, n in sorted(lost.items()):
+        if n > most_lost * before[name]:
+            raise ValueError(f"{name}: {n} of {before[name]} would vanish")
+    return gone
 
 
 #---
 there = {"A-1": "m1", "A-2": "m2", "B-1": "m3"}
 tuesday = [("a.md", "A-1", "m1"), ("a.md", "A-2", "m9"), ("c.md", "C-1", "m4")]
 print(plan(there, tuesday))
-print(plan({}, tuesday)["new"], check(plan({}, []), 0, 0.1))
-for do in (lambda: check(plan(there, tuesday), 3, 0.1),
-           lambda: check(plan(there, []), 3, 0.5),
-           lambda: plan(there, [*tuesday, ("evil.md", "A-1", "m1")])):
+print(plan({}, tuesday)["new"], check([], {}, 0.1))
+law = {f"L-{n}": "law" for n in range(600)}
+house = {f"H-{n}": "handbook" for n in range(56)}
+for do in (lambda: plan(there, [*tuesday, ("evil.md", "A-1", "m1")]),
+           lambda: check(list(house), law | house, 0.1),
+           lambda: check(["L-1", "H-1", "H-2"], law | house, 0.1)):
     try:
         print(do())
     except ValueError as e:
         print("stop:", e)
-print(check(plan(there, tuesday), 3, 0.34)["gone"])
+print(len(house) / len(law | house))
 ` }, lenh: 'python3 plan.py' })] },
   tu: [['idempotent', 'Doing it twice has the same result as doing it once.', 'Làm hai lần thì kết quả như làm một lần.', 'luỹ đẳng'], ['upsert', 'Insert, or update if it is already there.', 'Chèn, hoặc cập nhật nếu đã có.'], ['transaction', 'Several steps that happen together or not at all.', 'Nhiều bước cùng xảy ra, hoặc không bước nào.', 'giao dịch']],
-  chot: [['Compare with the present state, touch only the difference.', 'So với trạng thái hiện tại, chỉ đụng tới phần khác.'], ['Broken is not deleted, and empty is not “delete everything”.', 'Hỏng không phải là đã xoá, trống không phải là “xoá sạch”.'], ['Calculate first, then write a whole rule in one transaction.', 'Tính trước, rồi ghi trọn một quy định trong một giao dịch.']],
+  chot: [['Percent of what? Count the limit for each source by itself.', 'Phần trăm của cái gì? Tính chốt riêng cho từng nguồn.'], ['Compare with the present state, touch only the difference.', 'So với trạng thái hiện tại, chỉ đụng tới phần khác.'], ['Broken is not deleted, and empty is not “delete everything”.', 'Hỏng không phải là đã xoá, trống không phải là “xoá sạch”.'], ['Calculate first, then write a whole rule in one transaction.', 'Tính trước, rồi ghi trọn một quy định trong một giao dịch.']],
   lien: [[['Background jobs', 'Việc chạy nền'], ['When the documents change every minute and not every week.', 'Khi tài liệu đổi mỗi phút chứ không phải mỗi tuần.'], '/courses/background-jobs']],
 });
 
@@ -618,7 +717,7 @@ WHERE customer = 7;
       [['up to some ten thousand pieces', 'tới vài chục nghìn mẩu'], ['ordinary index on the label, exact comparison', 'index thường trên nhãn, so chính xác']],
       [['much more, always for the same few values', 'nhiều hơn hẳn, luôn là vài giá trị quen'], ['a partial HNSW index for each value, or a table divided by it (`PARTITION BY LIST`)', 'mỗi giá trị một index HNSW một phần, hoặc chia bảng theo nó (`PARTITION BY LIST`)']],
       [['nearly everything', 'gần như tất cả'], ['HNSW, the sieve in `WHERE`, iterative scan; measure recall **with** the sieve', 'HNSW, sàng trong `WHERE`, quét lặp; đo recall **khi có** cái sàng']]),
-    bay(['the test with one customer', 'thử với đúng một khách hàng'], 'On your laptop there is one company, the sieve throws out nothing, and every query is fast and complete. The first small customer with 20 pieces among 100,000 gets two answers instead of five, or waits. Put invented customers into the test database, big ones and tiny ones.', 'Trên laptop của bạn chỉ có một công ty, cái sàng không bỏ gì, truy vấn nào cũng nhanh và đủ. Khách nhỏ đầu tiên, có 20 mẩu giữa 100.000, sẽ nhận hai câu trả lời thay vì năm, hoặc phải chờ. Hãy bỏ các khách hàng bịa vào cơ sở dữ liệu thử, khách lớn lẫn khách tí hon.'),
+    bay(['the test with one customer', 'thử với đúng một khách hàng'], 'On your laptop there is one company, the sieve throws out nothing, and every query is fast and complete. The first small customer with 20 pieces among 100,000 may get fewer than five answers, or waits. Put invented customers into the test database, big ones and tiny ones.', 'Trên laptop của bạn chỉ có một công ty, cái sàng không bỏ gì, truy vấn nào cũng nhanh và đủ. Khách nhỏ đầu tiên, có 20 mẩu giữa 100.000, có khi nhận ít hơn năm câu trả lời, hoặc phải chờ. Hãy bỏ các khách hàng bịa vào cơ sở dữ liệu thử, khách lớn lẫn khách tí hon.'),
     kexau('Two hundred companies in one table, and **one** query in which somebody forgets `customer = …`. Not an attack, only a Friday afternoon: and company 7 reads the wages of company 12.\nDefence: do not rely on the memory of programmers. PostgreSQL can hang the condition on the table itself (Row Level Security), so that a query without it gives nothing. Chapter 11 builds this.', 'Hai trăm công ty trong một bảng, và **một** truy vấn mà ai đó quên `customer = …`. Không phải tấn công, chỉ là một chiều thứ Sáu: và công ty 7 đọc được bảng lương của công ty 12.\nCách phòng: đừng trông vào trí nhớ của lập trình viên. PostgreSQL treo được điều kiện ngay trên bảng (Row Level Security), để truy vấn nào thiếu nó thì không nhận được gì. Chương 11 dựng cái này.'),
   ],
   lab: { phut: 45, viec: [
@@ -660,27 +759,27 @@ for rows, share in ((100, 1.0), (100_000, 0.005), (100_000, 0.5),
 const B5 = bai({
   so: '4.5', slug: 'rag-4-5-lab', ten: ['Lab: load, change, delete, and nothing is lost', 'Lab: nạp, sửa, xoá, và không mất gì'],
   h2: ['Break it on Friday, not on Monday', 'Phá nó vào thứ Sáu, đừng để tới thứ Hai'],
-  moTa: 'Lab: chín test cho chương trình đồng bộ, dùng mô hình giả cho nhanh: đi rồi quay lại, tệp hỏng, thư mục trống, mô hình chết giữa chừng, người đọc xen vào giữa giao dịch, hai lượt chạy cùng lúc; sau đó phá mười chỗ trong mã xem test có bắt.',
+  moTa: 'Lab: mười bốn test cho chương trình đồng bộ, dùng mô hình giả cho nhanh: đi rồi quay lại, tệp hỏng, thư mục trống, thư mục nhỏ biến mất sau lưng bộ luật lớn, một mã từ hai nguồn, mô hình chết giữa chừng, người đọc xen vào giữa giao dịch, hai lượt chạy cùng lúc; sau đó phá mười lăm chỗ trong mã xem test có bắt.',
   lead: ['A synchronisation runs at night, alone. If it makes a mistake, nobody sits beside it. So everything that can happen at night has to happen in a test first, during the day, while you are watching.', 'Chương trình đồng bộ chạy ban đêm, một mình. Nó làm sai thì không ai ngồi cạnh. Vì vậy mọi thứ có thể xảy ra ban đêm phải xảy ra trong test trước, giữa ban ngày, khi bạn đang nhìn.'],
   khoi: [
     h('1. Tests without the model', '1. Test không cần mô hình'),
     p('For these tests the vectors do not matter. A small stand-in with the same method `get` makes them fast, notes down what was calculated, and breaks when we want it to. `sync` does not notice the difference, because it only knows `store.get(texts)`.', 'Với các test này, vector ra sao không quan trọng. Một vật thế chỗ nhỏ có cùng phương thức `get` làm chúng chạy nhanh, ghi lại đã tính những gì, và hỏng khi ta muốn nó hỏng. `sync` không nhận ra khác biệt, vì nó chỉ biết `store.get(texts)`.'),
     h('2. What has to be tested', '2. Phải thử những gì'),
-    ol(['A change, and the change **back**.', 'Một lần sửa, rồi sửa **trở lại**.'], ['A second run calculates nothing.', 'Lần chạy thứ hai không tính gì.'], ['Only a label changes, and arrives.', 'Chỉ đổi một cái nhãn, và thay đổi đó tới nơi.'], ['A broken file: the others are brought up to date, its own rules stay.', 'Một tệp hỏng: các tệp khác vẫn cập nhật, quy định của nó giữ nguyên.'], ['A deleted rule is gone, with all its pieces.', 'Quy định bị xoá thì biến mất, cùng mọi mẩu của nó.'], ['An empty folder deletes nothing.', 'Thư mục trống không xoá gì.'], ['The model dies in the middle: the old rule is still there, and the next run succeeds.', 'Mô hình chết giữa chừng: quy định cũ vẫn còn, và lần chạy sau thành công.'], ['Somebody reads at the very moment when the old pieces are deleted and the new ones are not yet written.', 'Có người đọc đúng lúc các mẩu cũ đã xoá mà mẩu mới chưa ghi.'], ['Two runs at once; and afterwards the door is open again.', 'Hai lượt chạy cùng lúc; và xong việc thì cửa phải mở lại.']),
+    ol(['A change, and the change **back**.', 'Một lần sửa, rồi sửa **trở lại**.'], ['A second run calculates nothing.', 'Lần chạy thứ hai không tính gì.'], ['Only a label changes, and arrives.', 'Chỉ đổi một cái nhãn, và thay đổi đó tới nơi.'], ['A broken file: the others are brought up to date, its own rules stay.', 'Một tệp hỏng: các tệp khác vẫn cập nhật, quy định của nó giữ nguyên.'], ['A deleted rule is gone, with all its pieces.', 'Quy định bị xoá thì biến mất, cùng mọi mẩu của nó.'], ['Nothing to read at all deletes nothing; and neither does a **small** source that vanishes beside a large one.', 'Không đọc được gì thì không xoá gì; và một nguồn **nhỏ** biến mất cạnh một nguồn lớn cũng vậy.'], ['A file of which only the head has arrived is broken. A folder without files stops the program.', 'Tệp mới tới được phần đầu là tệp hỏng. Thư mục không có tệp thì chương trình dừng.'], ['One id from two places stops everything, also if the real file is broken today. But a file may get a new name.', 'Một mã tới từ hai nơi thì dừng tất cả, kể cả khi hôm nay tệp thật bị hỏng. Nhưng tệp thì được đổi tên.'], ['The model dies in the middle: the old rule is still there, and the next run succeeds.', 'Mô hình chết giữa chừng: quy định cũ vẫn còn, và lần chạy sau thành công.'], ['Somebody reads at the very moment when the old pieces are deleted and the new ones are not yet written.', 'Có người đọc đúng lúc các mẩu cũ đã xoá mà mẩu mới chưa ghi.'], ['Two runs at once; and afterwards the door is open again.', 'Hai lượt chạy cùng lúc; và xong việc thì cửa phải mở lại.']),
     h('3. How to mark your work', '3. Tự chấm điểm'),
     bang([['Points', 'Điểm'], ['For', 'Cho việc']],
-      ['5', ['nine tests, all green, without the real model', 'chín test, xanh hết, không cần mô hình thật']],
-      ['5', ['`break_sync.py` finds at least one red test for each of the ten changes', '`break_sync.py` tìm được ít nhất một test đỏ cho mỗi thay đổi trong mười thay đổi']]),
+      ['5', ['at least one test for each of the eleven points, all green, without the real model', 'mỗi điểm trong mười một điểm có ít nhất một test, xanh hết, không cần mô hình thật']],
+      ['5', ['`break_sync.py` finds at least one red test for each of the fifteen changes', '`break_sync.py` tìm được ít nhất một test đỏ cho mỗi thay đổi trong mười lăm thay đổi']]),
   ],
   lab: { phut: 90, viec: [
     ['Write `conftest.py` with `room.enter()` from Lesson 3.6, but with empty tables for every single test. These tests delete rules by design; they must never meet the real ones.', 'Viết `conftest.py` dùng `room.enter()` của Bài 3.6, nhưng mỗi test bắt đầu với bảng trống. Các test này cố ý xoá quy định; chúng không bao giờ được gặp bảng thật.'],
-    ['Write `test_sync.py` with the nine points. For point 8 you need an idea: `save` reads the list of vectors exactly between the deleting and the writing.', 'Viết `test_sync.py` cho chín điểm trên. Điểm 8 cần một ý hay: `save` đọc danh sách vector đúng vào khoảng giữa lúc xoá và lúc ghi.'],
-    ['Write `break_sync.py`: ten changes in `sync.py`, each alone, each time all tests. Which change does nobody notice at first?', 'Viết `break_sync.py`: mười thay đổi trong `sync.py`, mỗi lần một cái, lần nào cũng chạy hết test. Thay đổi nào lúc đầu không ai nhận ra?'],
+    ['Write `test_sync.py` with the eleven points. For point 10 you need an idea: `save` reads the list of vectors exactly between the deleting and the writing.', 'Viết `test_sync.py` cho mười một điểm trên. Điểm 10 cần một ý hay: `save` đọc danh sách vector đúng vào khoảng giữa lúc xoá và lúc ghi.'],
+    ['Write `break_sync.py`: fifteen changes in `sync.py`, each alone, each time all tests. Which change does nobody notice at first?', 'Viết `break_sync.py`: mười lăm thay đổi trong `sync.py`, mỗi lần một cái, lần nào cũng chạy hết test. Thay đổi nào lúc đầu không ai nhận ra?'],
   ], dat: ['you have at least 8 of the 10 points in the table above.', 'bạn được ít nhất 8 trên 10 điểm trong bảng phía trên.'],
   giai: [
     chay({ id: '4-5-test', pg: true, co: [...DONG_BO, 'room.py'], tep: { 'conftest.py': CONFTEST, 'test_sync.py': TEST_SYNC }, lenh: 'uv run pytest -q' }),
     chay({ id: '4-5-pha', pg: true, motLan: true, co: [...DONG_BO, 'room.py'], tep: { 'conftest.py': CONFTEST, 'test_sync.py': TEST_SYNC, 'break_sync.py': PHA }, an: ['conftest.py', 'test_sync.py'], lenh: 'uv run break_sync.py' }),
-    p('In our first version the change “never unlock” stayed green: the connection of the test ended, the lock went with it, and nobody noticed. In a program that keeps its connection open the door would have stayed shut. The last lines of `test_two_at_once` exist because of this.', 'Ở bản đầu tiên của chúng tôi, thay đổi “never unlock” vẫn xanh: kết nối của test kết thúc, cái khoá mất theo, nên không ai nhận ra. Trong một chương trình giữ kết nối mở thì cửa sẽ đóng luôn. Mấy dòng cuối của `test_two_at_once` có mặt vì chuyện này.')] },
+    p('In our first version the change “never unlock” stayed green: the connection of the test ended, the lock went with it, and nobody noticed. In a program that keeps its connection open the door would have stayed shut. The last lines of `test_two_at_once` exist because of this.\nAnd “one limit for all” was no change at all: it **was** our program. Ten broken places, ten red tests, and the hole that mattered was not among the ten. Breaking your own code finds what you have thought of. For the rest you need somebody else who tries to break it.', 'Ở bản đầu tiên của chúng tôi, thay đổi “never unlock” vẫn xanh: kết nối của test kết thúc, cái khoá mất theo, nên không ai nhận ra. Trong một chương trình giữ kết nối mở thì cửa sẽ đóng luôn. Mấy dòng cuối của `test_two_at_once` có mặt vì chuyện này.\nCòn “one limit for all” thì không phải thay đổi nào cả: nó **chính là** chương trình của chúng tôi. Phá mười chỗ, mười test đỏ, và cái lỗ đáng sợ nhất không nằm trong mười chỗ đó. Tự phá mã của mình thì chỉ tìm ra điều mình đã nghĩ tới. Phần còn lại cần một người khác thử phá.')] },
   tu: [['stand-in, fake', 'A simple object that behaves like the real one, only for tests.', 'Vật đơn giản cư xử như đồ thật, chỉ dùng cho test.', 'vật thế chỗ'], ['advisory lock', 'A sign on the door that all programs have agreed to respect.', 'Tấm biển ở cửa mà mọi chương trình đã hẹn nhau tôn trọng.', 'khoá hẹn trước']],
   chot: [['What happens at night is tested during the day.', 'Chuyện xảy ra ban đêm thì thử giữa ban ngày.'], ['There and back again: A, B, A.', 'Đi rồi quay lại: A, B, A.'], ['Break the program to test the tests.', 'Phá chương trình để thử chính các test.']],
 });

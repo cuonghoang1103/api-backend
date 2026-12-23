@@ -103,7 +103,7 @@ export default {
               "text": "(1,1,2,2)|||(1,1,2,2)"
             },
             {
-              "text": "None of the others|||None of the others"
+              "text": "None of the others|||Không phải các đáp án trên"
             },
             {
               "text": "(1,1,2,1)|||(1,1,2,1)"
@@ -127,7 +127,7 @@ export default {
               "text": "(1,1,2,2)|||(1,1,2,2)"
             },
             {
-              "text": "None of the others|||None of the others"
+              "text": "None of the others|||Không phải các đáp án trên"
             },
             {
               "text": "(1,1,2,1)|||(1,1,2,1)"

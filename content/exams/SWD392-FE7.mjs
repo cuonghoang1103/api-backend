@@ -775,7 +775,7 @@ export default {
               "text": "Direction|||Direction"
             },
             {
-              "text": "Distance and connection media|||Distance and connection media"
+              "text": "Distance and connection media|||Khoảng cách và phương tiện kết nối"
             },
             {
               "text": "Multiplicity|||Multiplicity"
@@ -1333,7 +1333,7 @@ export default {
               "text": "Self-descriptive|||Self-descriptive"
             },
             {
-              "text": "Distance and connection media|||Distance and connection media"
+              "text": "Distance and connection media|||Khoảng cách và phương tiện kết nối"
             }
           ],
           "correctIndexes": [
@@ -1396,16 +1396,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE7/q58.png",
           "options": [
             {
-              "text": "low cohesion, loose coupling|||low cohesion, loose coupling"
+              "text": "low cohesion, loose coupling|||kết dính thấp (low cohesion), ghép nối lỏng (loose coupling)"
             },
             {
-              "text": "high cohesion, loose coupling|||high cohesion, loose coupling"
+              "text": "high cohesion, loose coupling|||kết dính cao (high cohesion), ghép nối lỏng (loose coupling)"
             },
             {
-              "text": "high cohesion, tight coupling|||high cohesion, tight coupling"
+              "text": "high cohesion, tight coupling|||kết dính cao (high cohesion), ghép nối chặt (tight coupling)"
             },
             {
-              "text": "low cohesion, tight coupling|||low cohesion, tight coupling"
+              "text": "low cohesion, tight coupling|||kết dính thấp (low cohesion), ghép nối chặt (tight coupling)"
             }
           ],
           "correctIndexes": [

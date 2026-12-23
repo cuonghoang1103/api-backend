@@ -1415,16 +1415,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE22/q58.png",
           "options": [
             {
-              "text": "Open, Assigned, Fixed, Closed|||Open, Assigned, Fixed, Closed"
+              "text": "Open, Assigned, Fixed, Closed|||Mở (Open), Đã giao (Assigned), Đã sửa (Fixed), Đóng (Closed)"
             },
             {
-              "text": "Open, Fixed, Assigned, Closed|||Open, Fixed, Assigned, Closed"
+              "text": "Open, Fixed, Assigned, Closed|||Mở (Open), Đã sửa (Fixed), Đã giao (Assigned), Đóng (Closed)"
             },
             {
-              "text": "Assigned, Open, Closed, Fixed|||Assigned, Open, Closed, Fixed"
+              "text": "Assigned, Open, Closed, Fixed|||Đã giao (Assigned), Mở (Open), Đóng (Closed), Đã sửa (Fixed)"
             },
             {
-              "text": "Assigned, Open, Fixed, Closed|||Assigned, Open, Fixed, Closed"
+              "text": "Assigned, Open, Fixed, Closed|||Đã giao (Assigned), Mở (Open), Đã sửa (Fixed), Đóng (Closed)"
             }
           ],
           "correctIndexes": [

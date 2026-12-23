@@ -124,16 +124,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D31/q5.png",
           "options": [
             {
-              "text": "Every complete binary tree is also a full binary tree.|||Every complete binary tree is also a full binary tree."
+              "text": "Every complete binary tree is also a full binary tree.|||Mọi cây nhị phân hoàn chỉnh (complete) đều là cây nhị phân đầy đủ (full)."
             },
             {
-              "text": "Every binary tree is either complete or full.|||Every binary tree is either complete or full."
+              "text": "Every binary tree is either complete or full.|||Mọi cây nhị phân đều hoặc hoàn chỉnh (complete) hoặc đầy đủ (full)."
             },
             {
-              "text": "Every full binary tree is also a complete binary tree.|||Every full binary tree is also a complete binary tree."
+              "text": "Every full binary tree is also a complete binary tree.|||Mọi cây nhị phân đầy đủ (full) đều là cây nhị phân hoàn chỉnh (complete)."
             },
             {
-              "text": "No binary tree is both complete and full.|||No binary tree is both complete and full."
+              "text": "No binary tree is both complete and full.|||Không cây nhị phân nào vừa hoàn chỉnh vừa đầy đủ."
             }
           ],
           "correctIndexes": [
@@ -247,16 +247,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D31/q10.png",
           "options": [
             {
-              "text": "In all cases the selection sort is $O(n^2)$.|||In all cases the selection sort is $O(n^2)$."
+              "text": "In all cases the selection sort is $O(n^2)$.|||Trong mọi trường hợp, selection sort là $O(n^2)$."
             },
             {
-              "text": "In the worst case the selection sort is $O(n^2)$, in the best case it is $O(n)$.|||In the worst case the selection sort is $O(n^2)$, in the best case it is $O(n)$."
+              "text": "In the worst case the selection sort is $O(n^2)$, in the best case it is $O(n)$.|||Trường hợp xấu nhất selection sort là $O(n^2)$, trường hợp tốt nhất là $O(n)$."
             },
             {
-              "text": "In the worst case the selection sort is $O(n^2)$, in the best case it is $O(n\\log n)$.|||In the worst case the selection sort is $O(n^2)$, in the best case it is $O(n\\log n)$."
+              "text": "In the worst case the selection sort is $O(n^2)$, in the best case it is $O(n\\log n)$.|||Trường hợp xấu nhất selection sort là $O(n^2)$, trường hợp tốt nhất là $O(n\\log n)$."
             },
             {
-              "text": "In the average case the selection sort is $O(n^2)$, in the best case it is $O(n\\log n)$.|||In the average case the selection sort is $O(n^2)$, in the best case it is $O(n\\log n)$."
+              "text": "In the average case the selection sort is $O(n^2)$, in the best case it is $O(n\\log n)$.|||Trường hợp trung bình selection sort là $O(n^2)$, trường hợp tốt nhất là $O(n\\log n)$."
             }
           ],
           "correctIndexes": [
@@ -484,16 +484,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D31/q20.png",
           "options": [
             {
-              "text": "In a linked list, the tail node is introduced for performance purpose only.|||In a linked list, the tail node is introduced for performance purpose only."
+              "text": "In a linked list, the tail node is introduced for performance purpose only.|||Trong một danh sách liên kết, node tail được đưa vào chỉ vì mục đích hiệu năng."
             },
             {
-              "text": "In a linked list, there must be the tail node.|||In a linked list, there must be the tail node."
+              "text": "In a linked list, there must be the tail node.|||Trong một danh sách liên kết, bắt buộc phải có node tail."
             },
             {
-              "text": "The tail node is necessary for inserting a node after the last node.|||The tail node is necessary for inserting a node after the last node."
+              "text": "The tail node is necessary for inserting a node after the last node.|||Node tail là cần thiết để chèn một node sau node cuối cùng"
             },
             {
-              "text": "The tail node is necessary for inserting a node before the last node.|||The tail node is necessary for inserting a node before the last node."
+              "text": "The tail node is necessary for inserting a node before the last node.|||Node tail là cần thiết để chèn một node trước node cuối cùng"
             }
           ],
           "correctIndexes": [
@@ -625,16 +625,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D31/q26.png",
           "options": [
             {
-              "text": "It deletes some middle node in the list.|||It deletes some middle node in the list."
+              "text": "It deletes some middle node in the list.|||Nó xoá một node ở giữa danh sách."
             },
             {
-              "text": "It deletes node before the last node.|||It deletes node before the last node."
+              "text": "It deletes node before the last node.|||Nó xoá node đứng trước node cuối cùng."
             },
             {
-              "text": "It deletes the last node.|||It deletes the last node."
+              "text": "It deletes the last node.|||Nó xoá node cuối cùng."
             },
             {
-              "text": "It does not make any change on the list.|||It does not make any change on the list."
+              "text": "It does not make any change on the list.|||Nó không làm thay đổi gì trên danh sách."
             }
           ],
           "correctIndexes": [
@@ -685,7 +685,7 @@ export default {
               "text": "Increasing system performance|||Increasing system performance"
             },
             {
-              "text": "Just compress data for individual hobby|||Just compress data for individual hobby"
+              "text": "Just compress data for individual hobby|||Chỉ nén dữ liệu cho sở thích cá nhân"
             }
           ],
           "correctIndexes": [
@@ -901,16 +901,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D31/q37.png",
           "options": [
             {
-              "text": "The best case is $O(n)$, and the worst case is $O(n^2)$|||The best case is $O(n)$, and the worst case is $O(n^2)$"
+              "text": "The best case is $O(n)$, and the worst case is $O(n^2)$|||Trường hợp tốt nhất là $O(n)$, trường hợp xấu nhất là $O(n^2)$"
             },
             {
-              "text": "The best case is $O(n)$, and the worst case is $O(n\\log n)$|||The best case is $O(n)$, and the worst case is $O(n\\log n)$"
+              "text": "The best case is $O(n)$, and the worst case is $O(n\\log n)$|||Trường hợp tốt nhất là $O(n)$, trường hợp xấu nhất là $O(n\\log n)$"
             },
             {
-              "text": "Best case is $O(n\\log n)$, the worst case is $O(n^2)$|||Best case is $O(n\\log n)$, the worst case is $O(n^2)$"
+              "text": "Best case is $O(n\\log n)$, the worst case is $O(n^2)$|||Trường hợp tốt nhất là $O(n\\log n)$, trường hợp xấu nhất là $O(n^2)$"
             },
             {
-              "text": "Both best and worst cases are $O(n\\log n)$|||Both best and worst cases are $O(n\\log n)$"
+              "text": "Both best and worst cases are $O(n\\log n)$|||Cả trường hợp tốt nhất và xấu nhất đều là $O(n\\log n)$"
             }
           ],
           "correctIndexes": [
@@ -973,16 +973,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D31/q40.png",
           "options": [
             {
-              "text": "In all cases the insertion sort is $O(n^2)$.|||In all cases the insertion sort is $O(n^2)$."
+              "text": "In all cases the insertion sort is $O(n^2)$.|||Trong mọi trường hợp, insertion sort là $O(n^2)$."
             },
             {
-              "text": "The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n)$.|||The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n)$."
+              "text": "The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n)$.|||Độ phức tạp của insertion sort là $O(n^2)$, ở trường hợp tốt nhất là $O(n)$."
             },
             {
-              "text": "The complexity of insertion sort is $O(n\\log n)$, in the best case it is $O(n)$.|||The complexity of insertion sort is $O(n\\log n)$, in the best case it is $O(n)$."
+              "text": "The complexity of insertion sort is $O(n\\log n)$, in the best case it is $O(n)$.|||Độ phức tạp của insertion sort là $O(n\\log n)$, ở trường hợp tốt nhất là $O(n)$."
             },
             {
-              "text": "The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n\\log n)$.|||The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n\\log n)$."
+              "text": "The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n\\log n)$.|||Độ phức tạp của insertion sort là $O(n^2)$, ở trường hợp tốt nhất là $O(n\\log n)$."
             }
           ],
           "correctIndexes": [
@@ -1048,16 +1048,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D31/q43.png",
           "options": [
             {
-              "text": "The tree is complete but not full.|||The tree is complete but not full."
+              "text": "The tree is complete but not full.|||Cây đầy đủ (complete) nhưng không hoàn chỉnh (full)."
             },
             {
-              "text": "The tree is neither complete nor full.|||The tree is neither complete nor full."
+              "text": "The tree is neither complete nor full.|||Cây không đầy đủ (complete) cũng không hoàn chỉnh (full)."
             },
             {
-              "text": "The tree is both full and complete.|||The tree is both full and complete."
+              "text": "The tree is both full and complete.|||Cây vừa hoàn chỉnh (full) vừa đầy đủ (complete)."
             },
             {
-              "text": "The tree is full but not complete.|||The tree is full but not complete."
+              "text": "The tree is full but not complete.|||Cây hoàn chỉnh (full) nhưng không đầy đủ (complete)."
             }
           ],
           "correctIndexes": [
@@ -1141,16 +1141,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D31/q47.png",
           "options": [
             {
-              "text": "In coalesced hashing, the linked list is created inside the hash table and a colliding key is put in the first available position of the table.|||In coalesced hashing, the linked list is created inside the hash table and a colliding key is put in the first available position of the table."
+              "text": "In coalesced hashing, the linked list is created inside the hash table and a colliding key is put in the first available position of the table.|||Trong coalesced hashing, danh sách liên kết được tạo bên trong bảng băm, và khoá bị đụng độ được đặt vào vị trí trống đầu tiên tìm được trong bảng."
             },
             {
-              "text": "In coalesced hashing, the linked list is created outside the hash table and a colliding keys are put in the list connected to the colliding position of the table.|||In coalesced hashing, the linked list is created outside the hash table and a colliding keys are put in the list connected to the colliding position of the table."
+              "text": "In coalesced hashing, the linked list is created outside the hash table and a colliding keys are put in the list connected to the colliding position of the table.|||Trong coalesced hashing, danh sách liên kết được tạo bên ngoài bảng băm, và các khoá bị đụng độ được đặt trong danh sách nối với vị trí đụng độ của bảng."
             },
             {
-              "text": "Because in coalesced hashing, the linked list is created inside the hash table, thus the searching must be carried out sequentially.|||Because in coalesced hashing, the linked list is created inside the hash table, thus the searching must be carried out sequentially."
+              "text": "Because in coalesced hashing, the linked list is created inside the hash table, thus the searching must be carried out sequentially.|||Vì trong coalesced hashing danh sách liên kết được tạo bên trong bảng băm, nên việc tìm kiếm phải được thực hiện tuần tự."
             },
             {
-              "text": "In coalesced hashing, the linked list is created inside the hash table and a colliding key is put in the last available position of the table.|||In coalesced hashing, the linked list is created inside the hash table and a colliding key is put in the last available position of the table."
+              "text": "In coalesced hashing, the linked list is created inside the hash table and a colliding key is put in the last available position of the table.|||Trong coalesced hashing, danh sách liên kết được tạo bên trong bảng băm, và khoá bị đụng độ được đặt vào vị trí trống cuối cùng tìm được trong bảng."
             }
           ],
           "correctIndexes": [

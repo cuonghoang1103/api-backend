@@ -76,13 +76,13 @@ export default {
               "text": "It is simple to use.|||It is simple to use."
             },
             {
-              "text": "It makes the Arduino faster|||It makes the Arduino faster"
+              "text": "It makes the Arduino faster|||Nó làm Arduino chạy nhanh hơn"
             },
             {
               "text": "It is pre-wired.|||It is pre-wired."
             },
             {
-              "text": "None of the mentioned|||None of the mentioned"
+              "text": "None of the mentioned|||Không có đáp án nào ở trên"
             }
           ],
           "correctIndexes": [
@@ -106,7 +106,7 @@ export default {
               "text": "BeagleBone Black|||BeagleBone Black"
             },
             {
-              "text": "All of the above|||All of the above"
+              "text": "All of the above|||Tất cả đáp án trên"
             }
           ],
           "correctIndexes": [
@@ -169,16 +169,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE16/q7.png",
           "options": [
             {
-              "text": "They are both the same|||They are both the same"
+              "text": "They are both the same|||Giống nhau hoàn toàn"
             },
             {
-              "text": "INPUT supports only analog voltages while INPUT_PULLUP supports only digital voltage readings|||INPUT supports only analog voltages while INPUT_PULLUP supports only digital voltage readings"
+              "text": "INPUT supports only analog voltages while INPUT_PULLUP supports only digital voltage readings|||INPUT chỉ hỗ trợ điện áp analog còn INPUT_PULLUP chỉ hỗ trợ đọc digital"
             },
             {
-              "text": "INPUT takes the default reading as 0 while INPUT_PULLUP takes default reading as 1023|||INPUT takes the default reading as 0 while INPUT_PULLUP takes default reading as 1023"
+              "text": "INPUT takes the default reading as 0 while INPUT_PULLUP takes default reading as 1023|||INPUT mặc định đọc là 0 còn INPUT_PULLUP mặc định đọc là 1023"
             },
             {
-              "text": "INPUT takes the default reading as 1023 while INPUT_PULLUP takes the default reading as 0|||INPUT takes the default reading as 1023 while INPUT_PULLUP takes the default reading as 0"
+              "text": "INPUT takes the default reading as 1023 while INPUT_PULLUP takes the default reading as 0|||INPUT mặc định đọc là 1023 còn INPUT_PULLUP mặc định đọc là 0"
             }
           ],
           "correctIndexes": [
@@ -265,16 +265,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE16/q11.png",
           "options": [
             {
-              "text": "To increase the weight of the I/O board.|||To increase the weight of the I/O board."
+              "text": "To increase the weight of the I/O board.|||Để tăng khối lượng của bo mạch I/O."
             },
             {
               "text": "To improve the I/O board&#39;s aesthetic appearance.|||To improve the I/O board&#39;s aesthetic appearance."
             },
             {
-              "text": "To extend the functionality of the I/O board.|||To extend the functionality of the I/O board."
+              "text": "To extend the functionality of the I/O board.|||Để mở rộng chức năng của bo mạch I/O."
             },
             {
-              "text": "To decrease the power consumption of the I/O board.|||To decrease the power consumption of the I/O board."
+              "text": "To decrease the power consumption of the I/O board.|||Để giảm điện năng tiêu thụ của bo mạch I/O."
             }
           ],
           "correctIndexes": [
@@ -343,7 +343,7 @@ export default {
               "text": "// comment|||// comment"
             },
             {
-              "text": "both // comment and /* comment */|||both // comment and /* comment */"
+              "text": "both // comment and /* comment */|||cả // comment và /* comment */"
             }
           ],
           "correctIndexes": [
@@ -358,16 +358,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE16/q15.png",
           "options": [
             {
-              "text": "Pulse Code Modulated Signal|||Pulse Code Modulated Signal"
+              "text": "Pulse Code Modulated Signal|||Điều chế mã xung"
             },
             {
               "text": "Frequency Modulated Signal|||Frequency Modulated Signal"
             },
             {
-              "text": "Pulse Width Modulated Signal|||Pulse Width Modulated Signal"
+              "text": "Pulse Width Modulated Signal|||Điều chế độ rộng xung"
             },
             {
-              "text": "Pulse Amplitude Modulated Signal|||Pulse Amplitude Modulated Signal"
+              "text": "Pulse Amplitude Modulated Signal|||Điều chế biên độ xung"
             }
           ],
           "correctIndexes": [
@@ -454,16 +454,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE16/q19.png",
           "options": [
             {
-              "text": "Selecting the code option to start coding.|||Selecting the code option to start coding."
+              "text": "Selecting the code option to start coding.|||Chọn tuỳ chọn code để bắt đầu viết code."
             },
             {
-              "text": "Using a physical Arduino board to write code.|||Using a physical Arduino board to write code."
+              "text": "Using a physical Arduino board to write code.|||Dùng board Arduino vật lý để viết code."
             },
             {
-              "text": "Connecting various electronic components to a breadboard.|||Connecting various electronic components to a breadboard."
+              "text": "Connecting various electronic components to a breadboard.|||Nối linh kiện điện tử vào breadboard."
             },
             {
-              "text": "Employing a real-time oscilloscope for debugging.|||Employing a real-time oscilloscope for debugging."
+              "text": "Employing a real-time oscilloscope for debugging.|||Dùng máy hiện sóng thời gian thực để debug."
             }
           ],
           "correctIndexes": [
@@ -478,16 +478,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE16/q20.png",
           "options": [
             {
-              "text": "To physically build circuits in the real world.|||To physically build circuits in the real world."
+              "text": "To physically build circuits in the real world.|||Để lắp mạch thật ngoài đời."
             },
             {
-              "text": "To simulate circuit behavior.|||To simulate circuit behavior."
+              "text": "To simulate circuit behavior.|||Để mô phỏng hành vi mạch."
             },
             {
-              "text": "To create circuit diagrams and layouts.|||To create circuit diagrams and layouts."
+              "text": "To create circuit diagrams and layouts.|||Để tạo sơ đồ và bố cục mạch."
             },
             {
-              "text": "To test electronic components.|||To test electronic components."
+              "text": "To test electronic components.|||Để kiểm tra linh kiện điện tử."
             }
           ],
           "correctIndexes": [
@@ -502,16 +502,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE16/q21.png",
           "options": [
             {
-              "text": "Pulse Code Modulated Signal|||Pulse Code Modulated Signal"
+              "text": "Pulse Code Modulated Signal|||Điều chế mã xung"
             },
             {
               "text": "Frequency Modulated Signal|||Frequency Modulated Signal"
             },
             {
-              "text": "Pulse Width Modulated Signal|||Pulse Width Modulated Signal"
+              "text": "Pulse Width Modulated Signal|||Điều chế độ rộng xung"
             },
             {
-              "text": "Pulse Amplitude Modulated Signal|||Pulse Amplitude Modulated Signal"
+              "text": "Pulse Amplitude Modulated Signal|||Điều chế biên độ xung"
             }
           ],
           "correctIndexes": [
@@ -526,16 +526,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE16/q22.png",
           "options": [
             {
-              "text": "Increase in computer monitor size over time|||Increase in computer monitor size over time"
+              "text": "Increase in computer monitor size over time|||Tăng kích thước màn hình máy tính theo thời gian"
             },
             {
-              "text": "Decrease in computer size over time|||Decrease in computer size over time"
+              "text": "Decrease in computer size over time|||Giảm kích thước máy tính theo thời gian"
             },
             {
-              "text": "Increase in computer performance over time|||Increase in computer performance over time"
+              "text": "Increase in computer performance over time|||Tăng hiệu năng máy tính theo thời gian"
             },
             {
-              "text": "Decrease in computer cost over time|||Decrease in computer cost over time"
+              "text": "Decrease in computer cost over time|||Giảm chi phí máy tính theo thời gian"
             }
           ],
           "correctIndexes": [
@@ -598,16 +598,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE16/q25.png",
           "options": [
             {
-              "text": "Gateways are responsible for routing data packets within the local network.|||Gateways are responsible for routing data packets within the local network."
+              "text": "Gateways are responsible for routing data packets within the local network.|||Gateway chịu trách nhiệm định tuyến gói dữ liệu trong mạng nội bộ."
             },
             {
-              "text": "Gateways serve as a central control hub for all IoT devices.|||Gateways serve as a central control hub for all IoT devices."
+              "text": "Gateways serve as a central control hub for all IoT devices.|||Gateway là trung tâm điều khiển cho mọi thiết bị IoT."
             },
             {
-              "text": "Gateways connect IoT devices to the internet and perform protocol translation between IoT devices and the internet, aiding in data routing.|||Gateways connect IoT devices to the internet and perform protocol translation between IoT devices and the internet, aiding in data routing."
+              "text": "Gateways connect IoT devices to the internet and perform protocol translation between IoT devices and the internet, aiding in data routing.|||Gateway kết nối thiết bị IoT với internet và chuyển đổi giao thức giữa thiết bị IoT và internet, hỗ trợ định tuyến dữ liệu."
             },
             {
-              "text": "Routing is a term specific to IoT, and gateways are not involved in data transmission.|||Routing is a term specific to IoT, and gateways are not involved in data transmission."
+              "text": "Routing is a term specific to IoT, and gateways are not involved in data transmission.|||Routing là thuật ngữ riêng của IoT, và gateway không tham gia truyền dữ liệu."
             }
           ],
           "correctIndexes": [
@@ -646,16 +646,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE16/q27.png",
           "options": [
             {
-              "text": "It routes the data packets to the destination.|||It routes the data packets to the destination."
+              "text": "It routes the data packets to the destination.|||Định tuyến gói dữ liệu tới đích."
             },
             {
-              "text": "It is a large database of computer names and their internet addresses.|||It is a large database of computer names and their internet addresses."
+              "text": "It is a large database of computer names and their internet addresses.|||Là cơ sở dữ liệu lớn chứa tên máy tính và địa chỉ internet tương ứng."
             },
             {
-              "text": "It acts as the memory storage for the internet.|||It acts as the memory storage for the internet."
+              "text": "It acts as the memory storage for the internet.|||Đóng vai trò bộ nhớ lưu trữ cho internet."
             },
             {
-              "text": "It is the main server for internet traffic.|||It is the main server for internet traffic."
+              "text": "It is the main server for internet traffic.|||Là máy chủ chính cho lưu lượng internet."
             }
           ],
           "correctIndexes": [
@@ -670,16 +670,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE16/q28.png",
           "options": [
             {
-              "text": "By increasing the data transmission range|||By increasing the data transmission range"
+              "text": "By increasing the data transmission range|||Tăng tầm truyền dữ liệu"
             },
             {
-              "text": "By improving the energy efficiency of devices|||By improving the energy efficiency of devices"
+              "text": "By improving the energy efficiency of devices|||Cải thiện hiệu quả năng lượng thiết bị"
             },
             {
-              "text": "By ensuring the reliability and accuracy of the data used for decision-making|||By ensuring the reliability and accuracy of the data used for decision-making"
+              "text": "By ensuring the reliability and accuracy of the data used for decision-making|||Đảm bảo độ tin cậy và chính xác của dữ liệu dùng để ra quyết định"
             },
             {
-              "text": "By decreasing the cost of data storage|||By decreasing the cost of data storage"
+              "text": "By decreasing the cost of data storage|||Giảm chi phí lưu trữ dữ liệu"
             }
           ],
           "correctIndexes": [
@@ -694,16 +694,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE16/q29.png",
           "options": [
             {
-              "text": "Volume, Velocity, Value, Variability.|||Volume, Velocity, Value, Variability."
+              "text": "Volume, Velocity, Value, Variability.|||Khối lượng (Volume), Tốc độ (Velocity), Giá trị (Value), Tính biến thiên (Variability)."
             },
             {
-              "text": "Velocity, Versatility, Verification, Viscosity.|||Velocity, Versatility, Verification, Viscosity."
+              "text": "Velocity, Versatility, Verification, Viscosity.|||Tốc độ (Velocity), Đa năng (Versatility), Kiểm chứng (Verification), Độ nhớt (Viscosity)."
             },
             {
-              "text": "Volume, Velocity, Variety, Veracity.|||Volume, Velocity, Variety, Veracity."
+              "text": "Volume, Velocity, Variety, Veracity.|||Khối lượng (Volume), Tốc độ (Velocity), Đa dạng (Variety), Độ xác thực (Veracity)."
             },
             {
-              "text": "Volatility, Vibration, Visualization, Viability.|||Volatility, Vibration, Visualization, Viability."
+              "text": "Volatility, Vibration, Visualization, Viability.|||Biến động (Volatility), Rung động (Vibration), Trực quan hoá (Visualization), Khả năng tồn tại (Viability)."
             }
           ],
           "correctIndexes": [
@@ -721,7 +721,7 @@ export default {
               "text": "Increased device efficiency|||Increased device efficiency"
             },
             {
-              "text": "Damage to other devices or operations|||Damage to other devices or operations"
+              "text": "Damage to other devices or operations|||Gây hại cho thiết bị hoặc hoạt động khác"
             },
             {
               "text": "Improved user experience|||Improved user experience"
@@ -742,16 +742,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE16/q31.png",
           "options": [
             {
-              "text": "Devices are equipped with security from the manufacturer.|||Devices are equipped with security from the manufacturer."
+              "text": "Devices are equipped with security from the manufacturer.|||Thiết bị được trang bị bảo mật từ nhà sản xuất."
             },
             {
               "text": "Devices are less likely to be compromised in today&#39;s age.|||Devices are less likely to be compromised in today&#39;s age."
             },
             {
-              "text": "Devices are not compatible with traditional security measures.|||Devices are not compatible with traditional security measures."
+              "text": "Devices are not compatible with traditional security measures.|||Thiết bị không tương thích với các biện pháp bảo mật truyền thống."
             },
             {
-              "text": "Devices respond only to user-installed security protocols.|||Devices respond only to user-installed security protocols."
+              "text": "Devices respond only to user-installed security protocols.|||Thiết bị chỉ phản hồi với giao thức bảo mật người dùng tự cài."
             }
           ],
           "correctIndexes": [
@@ -886,16 +886,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE16/q37.png",
           "options": [
             {
-              "text": "The color depth of the display|||The color depth of the display"
+              "text": "The color depth of the display|||Độ sâu màu của màn hình"
             },
             {
-              "text": "The refresh rate of the display|||The refresh rate of the display"
+              "text": "The refresh rate of the display|||Tần số làm mới của màn hình"
             },
             {
-              "text": "The precision of the sensor data|||The precision of the sensor data"
+              "text": "The precision of the sensor data|||Độ chính xác của dữ liệu cảm biến"
             },
             {
-              "text": "The size of the code|||The size of the code"
+              "text": "The size of the code|||Kích thước code"
             }
           ],
           "correctIndexes": [
@@ -910,16 +910,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE16/q38.png",
           "options": [
             {
-              "text": "They are used by sensors to have analog input|||They are used by sensors to have analog input"
+              "text": "They are used by sensors to have analog input|||Sensor dùng để có ngõ vào analog"
             },
             {
-              "text": "They are used by sensors to have digital input|||They are used by sensors to have digital input"
+              "text": "They are used by sensors to have digital input|||Sensor dùng để có ngõ vào digital"
             },
             {
-              "text": "They are used by actuators to have analog input|||They are used by actuators to have analog input"
+              "text": "They are used by actuators to have analog input|||Actuator dùng để có ngõ vào analog"
             },
             {
-              "text": "They are used by actuators to have digital input|||They are used by actuators to have digital input"
+              "text": "They are used by actuators to have digital input|||Actuator dùng để có ngõ vào digital"
             }
           ],
           "correctIndexes": [
@@ -934,16 +934,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE16/q39.png",
           "options": [
             {
-              "text": "It helps reduce the cost of production.|||It helps reduce the cost of production."
+              "text": "It helps reduce the cost of production.|||Giúp giảm chi phí sản xuất."
             },
             {
-              "text": "It allows for more efficient product distribution.|||It allows for more efficient product distribution."
+              "text": "It allows for more efficient product distribution.|||Giúp phân phối sản phẩm hiệu quả hơn."
             },
             {
-              "text": "Differentiation from competitors is crucial for success.|||Differentiation from competitors is crucial for success."
+              "text": "Differentiation from competitors is crucial for success.|||Sự khác biệt với đối thủ cạnh tranh là yếu tố then chốt để thành công."
             },
             {
-              "text": "It ensures compatibility with all existing IoT devices.|||It ensures compatibility with all existing IoT devices."
+              "text": "It ensures compatibility with all existing IoT devices.|||Đảm bảo tương thích với mọi thiết bị IoT hiện có."
             }
           ],
           "correctIndexes": [
@@ -958,16 +958,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE16/q40.png",
           "options": [
             {
-              "text": "Storing data on remote servers|||Storing data on remote servers"
+              "text": "Storing data on remote servers|||Lưu dữ liệu trên máy chủ ở xa"
             },
             {
-              "text": "Routing data through multiple gateways|||Routing data through multiple gateways"
+              "text": "Routing data through multiple gateways|||Định tuyến dữ liệu qua nhiều gateway"
             },
             {
-              "text": "Performing data analytics on edge devices|||Performing data analytics on edge devices"
+              "text": "Performing data analytics on edge devices|||Thực hiện phân tích dữ liệu trên thiết bị biên (edge)"
             },
             {
-              "text": "Using blockchain technology for secure transactions|||Using blockchain technology for secure transactions"
+              "text": "Using blockchain technology for secure transactions|||Dùng công nghệ blockchain cho giao dịch an toàn"
             }
           ],
           "correctIndexes": [
@@ -1150,16 +1150,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE16/q48.png",
           "options": [
             {
-              "text": "It accepts a digital input|||It accepts a digital input"
+              "text": "It accepts a digital input|||Nó nhận một ngõ vào digital"
             },
             {
-              "text": "It reads the raw voltage value|||It reads the raw voltage value"
+              "text": "It reads the raw voltage value|||Nó đọc giá trị điện áp thô"
             },
             {
-              "text": "It activates the ADC Circuit to read voltage values|||It activates the ADC Circuit to read voltage values"
+              "text": "It activates the ADC Circuit to read voltage values|||Nó kích hoạt mạch ADC để đọc giá trị điện áp"
             },
             {
-              "text": "It activates the DAC Circuit to read voltage values|||It activates the DAC Circuit to read voltage values"
+              "text": "It activates the DAC Circuit to read voltage values|||Nó kích hoạt mạch DAC để đọc giá trị điện áp"
             }
           ],
           "correctIndexes": [

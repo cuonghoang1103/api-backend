@@ -309,7 +309,7 @@ export default {
               "text": "Application Not Responding|||Application Not Responding"
             },
             {
-              "text": "None of these others|||None of these others"
+              "text": "None of these others|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [

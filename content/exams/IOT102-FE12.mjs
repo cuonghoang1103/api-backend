@@ -28,13 +28,13 @@ export default {
               "text": "It is simple to use.|||It is simple to use."
             },
             {
-              "text": "It makes the Arduino faster|||It makes the Arduino faster"
+              "text": "It makes the Arduino faster|||Nó làm Arduino chạy nhanh hơn"
             },
             {
               "text": "It is pre-wired.|||It is pre-wired."
             },
             {
-              "text": "None of the mentioned|||None of the mentioned"
+              "text": "None of the mentioned|||Không có đáp án nào ở trên"
             }
           ],
           "correctIndexes": [
@@ -58,7 +58,7 @@ export default {
               "text": "// comment|||// comment"
             },
             {
-              "text": "both // comment and /* comment */|||both // comment and /* comment */"
+              "text": "both // comment and /* comment */|||cả // comment và /* comment */"
             }
           ],
           "correctIndexes": [
@@ -121,16 +121,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE12/q5.png",
           "options": [
             {
-              "text": "Pulse Code Modulated Signal|||Pulse Code Modulated Signal"
+              "text": "Pulse Code Modulated Signal|||Điều chế mã xung"
             },
             {
               "text": "Frequency Modulated Signal|||Frequency Modulated Signal"
             },
             {
-              "text": "Pulse Width Modulated Signal|||Pulse Width Modulated Signal"
+              "text": "Pulse Width Modulated Signal|||Điều chế độ rộng xung"
             },
             {
-              "text": "Pulse Amplitude Modulated Signal|||Pulse Amplitude Modulated Signal"
+              "text": "Pulse Amplitude Modulated Signal|||Điều chế biên độ xung"
             }
           ],
           "correctIndexes": [
@@ -145,16 +145,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE12/q6.png",
           "options": [
             {
-              "text": "The Arduino Code follows the Top-Down Procedural ideology|||The Arduino Code follows the Top-Down Procedural ideology"
+              "text": "The Arduino Code follows the Top-Down Procedural ideology|||Code Arduino theo tư tưởng Thủ tục Từ-trên-xuống"
             },
             {
-              "text": "The Arduino Code follows a custom Procedural Ideology|||The Arduino Code follows a custom Procedural Ideology"
+              "text": "The Arduino Code follows a custom Procedural Ideology|||Code Arduino theo tư tưởng Thủ tục tuỳ biến"
             },
             {
-              "text": "The Arduino Code follows the Object-Oriented ideology|||The Arduino Code follows the Object-Oriented ideology"
+              "text": "The Arduino Code follows the Object-Oriented ideology|||Code Arduino theo tư tưởng Hướng đối tượng"
             },
             {
-              "text": "The Arduino Code follows the Bottom-Up Procedural ideology|||The Arduino Code follows the Bottom-Up Procedural ideology"
+              "text": "The Arduino Code follows the Bottom-Up Procedural ideology|||Code Arduino theo tư tưởng Thủ tục Từ-dưới-lên"
             }
           ],
           "correctIndexes": [
@@ -265,16 +265,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE12/q11.png",
           "options": [
             {
-              "text": "It will simplify security measures and reduce the need for big data analysis.|||It will simplify security measures and reduce the need for big data analysis."
+              "text": "It will simplify security measures and reduce the need for big data analysis.|||Đơn giản hoá bảo mật, giảm nhu cầu big data."
             },
             {
-              "text": "It will have no significant impact on employment as most jobs remain unchanged.|||It will have no significant impact on employment as most jobs remain unchanged."
+              "text": "It will have no significant impact on employment as most jobs remain unchanged.|||Không ảnh hưởng đáng kể việc làm."
             },
             {
-              "text": "It could introduce new security challenges, require advanced big data solutions, and potentially disrupt employment.|||It could introduce new security challenges, require advanced big data solutions, and potentially disrupt employment."
+              "text": "It could introduce new security challenges, require advanced big data solutions, and potentially disrupt employment.|||Tạo thách thức bảo mật mới, cần big data tiên tiến, có thể gián đoạn việc làm."
             },
             {
-              "text": "It will lead to reduced complexity in our daily lives and fewer security concerns.|||It will lead to reduced complexity in our daily lives and fewer security concerns."
+              "text": "It will lead to reduced complexity in our daily lives and fewer security concerns.|||Giảm phức tạp cuộc sống, ít lo bảo mật hơn."
             }
           ],
           "correctIndexes": [
@@ -337,16 +337,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE12/q14.png",
           "options": [
             {
-              "text": "Volume, Velocity, Value, Variability.|||Volume, Velocity, Value, Variability."
+              "text": "Volume, Velocity, Value, Variability.|||Khối lượng (Volume), Tốc độ (Velocity), Giá trị (Value), Tính biến thiên (Variability)."
             },
             {
-              "text": "Velocity, Versatility, Verification, Viscosity.|||Velocity, Versatility, Verification, Viscosity."
+              "text": "Velocity, Versatility, Verification, Viscosity.|||Tốc độ (Velocity), Đa năng (Versatility), Kiểm chứng (Verification), Độ nhớt (Viscosity)."
             },
             {
-              "text": "Volume, Velocity, Variety, Veracity.|||Volume, Velocity, Variety, Veracity."
+              "text": "Volume, Velocity, Variety, Veracity.|||Khối lượng (Volume), Tốc độ (Velocity), Đa dạng (Variety), Độ xác thực (Veracity)."
             },
             {
-              "text": "Volatility, Vibration, Visualization, Viability.|||Volatility, Vibration, Visualization, Viability."
+              "text": "Volatility, Vibration, Visualization, Viability.|||Biến động (Volatility), Rung động (Vibration), Trực quan hoá (Visualization), Khả năng tồn tại (Viability)."
             }
           ],
           "correctIndexes": [
@@ -385,16 +385,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE12/q16.png",
           "options": [
             {
-              "text": "Send a signal to pin 40 on the Arduino board|||Send a signal to pin 40 on the Arduino board"
+              "text": "Send a signal to pin 40 on the Arduino board|||Gửi tín hiệu tới chân 40 trên Arduino"
             },
             {
-              "text": "Send a octal number of 40 through the Serial pins|||Send a octal number of 40 through the Serial pins"
+              "text": "Send a octal number of 40 through the Serial pins|||Gửi số bát phân 40 qua chân Serial"
             },
             {
-              "text": "Send a byte with value 40 through the Serial pins|||Send a byte with value 40 through the Serial pins"
+              "text": "Send a byte with value 40 through the Serial pins|||Gửi một byte có giá trị 40 qua chân Serial"
             },
             {
-              "text": "Send a hexadecimal number of 40 through the Serial pins|||Send a hexadecimal number of 40 through the Serial pins"
+              "text": "Send a hexadecimal number of 40 through the Serial pins|||Gửi số thập lục phân 40 qua chân Serial"
             }
           ],
           "correctIndexes": [
@@ -409,16 +409,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE12/q17.png",
           "options": [
             {
-              "text": "Storing data on remote servers|||Storing data on remote servers"
+              "text": "Storing data on remote servers|||Lưu dữ liệu trên máy chủ ở xa"
             },
             {
-              "text": "Routing data through multiple gateways|||Routing data through multiple gateways"
+              "text": "Routing data through multiple gateways|||Định tuyến dữ liệu qua nhiều gateway"
             },
             {
-              "text": "Performing data analytics on edge devices|||Performing data analytics on edge devices"
+              "text": "Performing data analytics on edge devices|||Thực hiện phân tích dữ liệu trên thiết bị biên (edge)"
             },
             {
-              "text": "Using blockchain technology for secure transactions|||Using blockchain technology for secure transactions"
+              "text": "Using blockchain technology for secure transactions|||Dùng công nghệ blockchain cho giao dịch an toàn"
             }
           ],
           "correctIndexes": [
@@ -481,16 +481,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE12/q20.png",
           "options": [
             {
-              "text": "Increase in computer monitor size over time|||Increase in computer monitor size over time"
+              "text": "Increase in computer monitor size over time|||Tăng kích thước màn hình máy tính theo thời gian"
             },
             {
-              "text": "Decrease in computer size over time|||Decrease in computer size over time"
+              "text": "Decrease in computer size over time|||Giảm kích thước máy tính theo thời gian"
             },
             {
-              "text": "Increase in computer performance over time|||Increase in computer performance over time"
+              "text": "Increase in computer performance over time|||Tăng hiệu năng máy tính theo thời gian"
             },
             {
-              "text": "Decrease in computer cost over time|||Decrease in computer cost over time"
+              "text": "Decrease in computer cost over time|||Giảm chi phí máy tính theo thời gian"
             }
           ],
           "correctIndexes": [
@@ -532,10 +532,10 @@ export default {
               "text": "1|||1"
             },
             {
-              "text": "Depends upon the setup() function|||Depends upon the setup() function"
+              "text": "Depends upon the setup() function|||Tuỳ theo hàm setup()"
             },
             {
-              "text": "Infinitely till the power is supplied to the Arduino|||Infinitely till the power is supplied to the Arduino"
+              "text": "Infinitely till the power is supplied to the Arduino|||Vô hạn cho đến khi Arduino còn được cấp nguồn"
             },
             {
               "text": "3|||3"
@@ -577,16 +577,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE12/q24.png",
           "options": [
             {
-              "text": "Devices are equipped with security from the manufacturer.|||Devices are equipped with security from the manufacturer."
+              "text": "Devices are equipped with security from the manufacturer.|||Thiết bị được trang bị bảo mật từ nhà sản xuất."
             },
             {
               "text": "Devices are less likely to be compromised in today&#39;s age.|||Devices are less likely to be compromised in today&#39;s age."
             },
             {
-              "text": "Devices are not compatible with traditional security measures.|||Devices are not compatible with traditional security measures."
+              "text": "Devices are not compatible with traditional security measures.|||Thiết bị không tương thích với các biện pháp bảo mật truyền thống."
             },
             {
-              "text": "Devices respond only to user-installed security protocols.|||Devices respond only to user-installed security protocols."
+              "text": "Devices respond only to user-installed security protocols.|||Thiết bị chỉ phản hồi với giao thức bảo mật người dùng tự cài."
             }
           ],
           "correctIndexes": [
@@ -703,13 +703,13 @@ export default {
               "text": "To display information|||To display information"
             },
             {
-              "text": "To interact with the physical world|||To interact with the physical world"
+              "text": "To interact with the physical world|||Tương tác với thế giới vật lý"
             },
             {
-              "text": "To improve battery life|||To improve battery life"
+              "text": "To improve battery life|||Cải thiện tuổi thọ pin"
             },
             {
-              "text": "To enhance audio quality|||To enhance audio quality"
+              "text": "To enhance audio quality|||Nâng cao chất lượng âm thanh"
             }
           ],
           "correctIndexes": [
@@ -724,16 +724,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE12/q30.png",
           "options": [
             {
-              "text": "They are used by sensors to have analog input|||They are used by sensors to have analog input"
+              "text": "They are used by sensors to have analog input|||Sensor dùng để có ngõ vào analog"
             },
             {
-              "text": "They are used by sensors to have digital input|||They are used by sensors to have digital input"
+              "text": "They are used by sensors to have digital input|||Sensor dùng để có ngõ vào digital"
             },
             {
-              "text": "They are used by actuators to have analog input|||They are used by actuators to have analog input"
+              "text": "They are used by actuators to have analog input|||Actuator dùng để có ngõ vào analog"
             },
             {
-              "text": "They are used by actuators to have digital input|||They are used by actuators to have digital input"
+              "text": "They are used by actuators to have digital input|||Actuator dùng để có ngõ vào digital"
             }
           ],
           "correctIndexes": [
@@ -748,16 +748,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE12/q31.png",
           "options": [
             {
-              "text": "To boot up the Arduino|||To boot up the Arduino"
+              "text": "To boot up the Arduino|||Để khởi động Arduino"
             },
             {
-              "text": "To exit any code that is running|||To exit any code that is running"
+              "text": "To exit any code that is running|||Để thoát code đang chạy"
             },
             {
               "text": "To automate functions|||To automate functions"
             },
             {
-              "text": "To make more memory|||To make more memory"
+              "text": "To make more memory|||Để tạo thêm bộ nhớ"
             }
           ],
           "correctIndexes": [
@@ -820,16 +820,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE12/q34.png",
           "options": [
             {
-              "text": "Pulse Code Modulated Signal|||Pulse Code Modulated Signal"
+              "text": "Pulse Code Modulated Signal|||Điều chế mã xung"
             },
             {
               "text": "Frequency Modulated Signal|||Frequency Modulated Signal"
             },
             {
-              "text": "Pulse Width Modulated Signal|||Pulse Width Modulated Signal"
+              "text": "Pulse Width Modulated Signal|||Điều chế độ rộng xung"
             },
             {
-              "text": "Pulse Amplitude Modulated Signal|||Pulse Amplitude Modulated Signal"
+              "text": "Pulse Amplitude Modulated Signal|||Điều chế biên độ xung"
             }
           ],
           "correctIndexes": [
@@ -868,16 +868,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE12/q36.png",
           "options": [
             {
-              "text": "They are both the same|||They are both the same"
+              "text": "They are both the same|||Giống nhau hoàn toàn"
             },
             {
-              "text": "INPUT supports only analog voltages while INPUT_PULLUP supports only digital voltage readings|||INPUT supports only analog voltages while INPUT_PULLUP supports only digital voltage readings"
+              "text": "INPUT supports only analog voltages while INPUT_PULLUP supports only digital voltage readings|||INPUT chỉ hỗ trợ điện áp analog còn INPUT_PULLUP chỉ hỗ trợ đọc digital"
             },
             {
-              "text": "INPUT takes the default reading as 0 while INPUT_PULLUP takes default reading as 1023|||INPUT takes the default reading as 0 while INPUT_PULLUP takes default reading as 1023"
+              "text": "INPUT takes the default reading as 0 while INPUT_PULLUP takes default reading as 1023|||INPUT mặc định đọc là 0 còn INPUT_PULLUP mặc định đọc là 1023"
             },
             {
-              "text": "INPUT takes the default reading as 1023 while INPUT_PULLUP takes the default reading as 0|||INPUT takes the default reading as 1023 while INPUT_PULLUP takes the default reading as 0"
+              "text": "INPUT takes the default reading as 1023 while INPUT_PULLUP takes the default reading as 0|||INPUT mặc định đọc là 1023 còn INPUT_PULLUP mặc định đọc là 0"
             }
           ],
           "correctIndexes": [
@@ -892,16 +892,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE12/q37.png",
           "options": [
             {
-              "text": "To act as an intermediary for data transmission between different network protocols|||To act as an intermediary for data transmission between different network protocols"
+              "text": "To act as an intermediary for data transmission between different network protocols|||Đóng vai trò trung gian truyền dữ liệu giữa các giao thức mạng khác nhau"
             },
             {
-              "text": "To store data collected from IoT devices|||To store data collected from IoT devices"
+              "text": "To store data collected from IoT devices|||Lưu trữ dữ liệu thu thập từ thiết bị IoT"
             },
             {
-              "text": "To increase the power supply to IoT devices|||To increase the power supply to IoT devices"
+              "text": "To increase the power supply to IoT devices|||Tăng nguồn cấp cho thiết bị IoT"
             },
             {
-              "text": "To directly connect sensors to the internet|||To directly connect sensors to the internet"
+              "text": "To directly connect sensors to the internet|||Kết nối trực tiếp cảm biến với internet"
             }
           ],
           "correctIndexes": [
@@ -916,16 +916,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE12/q38.png",
           "options": [
             {
-              "text": "It routes the data packets to the destination.|||It routes the data packets to the destination."
+              "text": "It routes the data packets to the destination.|||Định tuyến gói dữ liệu tới đích."
             },
             {
-              "text": "It is a large database of computer names and their internet addresses.|||It is a large database of computer names and their internet addresses."
+              "text": "It is a large database of computer names and their internet addresses.|||Là cơ sở dữ liệu lớn chứa tên máy tính và địa chỉ internet tương ứng."
             },
             {
-              "text": "It acts as the memory storage for the internet.|||It acts as the memory storage for the internet."
+              "text": "It acts as the memory storage for the internet.|||Đóng vai trò bộ nhớ lưu trữ cho internet."
             },
             {
-              "text": "It is the main server for internet traffic.|||It is the main server for internet traffic."
+              "text": "It is the main server for internet traffic.|||Là máy chủ chính cho lưu lượng internet."
             }
           ],
           "correctIndexes": [
@@ -964,16 +964,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE12/q40.png",
           "options": [
             {
-              "text": "Data encryption, hardware configuration, and network optimization|||Data encryption, hardware configuration, and network optimization"
+              "text": "Data encryption, hardware configuration, and network optimization|||Mã hoá dữ liệu, cấu hình phần cứng, và tối ưu mạng"
             },
             {
-              "text": "Authentication, authorization, network enforced policy, and secure analytics|||Authentication, authorization, network enforced policy, and secure analytics"
+              "text": "Authentication, authorization, network enforced policy, and secure analytics|||Xác thực, phân quyền, chính sách thực thi trên mạng, và phân tích bảo mật"
             },
             {
-              "text": "Biometrics, X.509 digital certificates, and endpoint MAC addresses|||Biometrics, X.509 digital certificates, and endpoint MAC addresses"
+              "text": "Biometrics, X.509 digital certificates, and endpoint MAC addresses|||Sinh trắc học, chứng chỉ số X.509, và địa chỉ MAC thiết bị đầu cuối"
             },
             {
-              "text": "Data monitoring, cloud integration, and device management|||Data monitoring, cloud integration, and device management"
+              "text": "Data monitoring, cloud integration, and device management|||Giám sát dữ liệu, tích hợp đám mây, và quản lý thiết bị"
             }
           ],
           "correctIndexes": [
@@ -1063,7 +1063,7 @@ export default {
               "text": "Computational Performance|||Computational Performance"
             },
             {
-              "text": "Interface with the user and the world|||Interface with the user and the world"
+              "text": "Interface with the user and the world|||Giao diện với người dùng và thế giới"
             },
             {
               "text": "Memory Capacity|||Memory Capacity"
@@ -1108,16 +1108,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE12/q46.png",
           "options": [
             {
-              "text": "Perform any error correction necessary|||Perform any error correction necessary"
+              "text": "Perform any error correction necessary|||Thực hiện mọi việc sửa lỗi cần thiết"
             },
             {
               "text": "Communication with memory|||Communication with memory"
             },
             {
-              "text": "Communication with the CPU|||Communication with the CPU"
+              "text": "Communication with the CPU|||Giao tiếp với CPU"
             },
             {
-              "text": "Perform read and write with I/O devices|||Perform read and write with I/O devices"
+              "text": "Perform read and write with I/O devices|||Thực hiện đọc và ghi với thiết bị I/O"
             }
           ],
           "correctIndexes": [
@@ -1132,16 +1132,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE12/q47.png",
           "options": [
             {
-              "text": "Minimizing the physical size of data packets|||Minimizing the physical size of data packets"
+              "text": "Minimizing the physical size of data packets|||Giảm thiểu kích thước vật lý của gói dữ liệu"
             },
             {
-              "text": "Ensuring real-time data synchronization across devices|||Ensuring real-time data synchronization across devices"
+              "text": "Ensuring real-time data synchronization across devices|||Đảm bảo đồng bộ dữ liệu thời gian thực giữa các thiết bị"
             },
             {
-              "text": "Prioritizing graphical data over textual data|||Prioritizing graphical data over textual data"
+              "text": "Prioritizing graphical data over textual data|||Ưu tiên dữ liệu đồ hoạ hơn văn bản"
             },
             {
-              "text": "Creating aesthetically pleasing data visualizations|||Creating aesthetically pleasing data visualizations"
+              "text": "Creating aesthetically pleasing data visualizations|||Tạo hình ảnh trực quan dữ liệu đẹp mắt"
             }
           ],
           "correctIndexes": [
@@ -1204,16 +1204,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE12/q50.png",
           "options": [
             {
-              "text": "Yes, only one software serial port is possible.|||Yes, only one software serial port is possible."
+              "text": "Yes, only one software serial port is possible.|||Có, nhưng chỉ 1 cổng."
             },
             {
-              "text": "Yes, but the maximum speed is limited to 9600 bps.|||Yes, but the maximum speed is limited to 9600 bps."
+              "text": "Yes, but the maximum speed is limited to 9600 bps.|||Có, nhưng tối đa 9600 bps."
             },
             {
-              "text": "No, software serial ports are limited to a single port.|||No, software serial ports are limited to a single port."
+              "text": "No, software serial ports are limited to a single port.|||Không, chỉ giới hạn 1 cổng duy nhất."
             },
             {
-              "text": "Yes, multiple software serial ports are possible with speeds up to 115200 bps.|||Yes, multiple software serial ports are possible with speeds up to 115200 bps."
+              "text": "Yes, multiple software serial ports are possible with speeds up to 115200 bps.|||Có, nhiều cổng với tốc độ tới 115200 bps."
             }
           ],
           "correctIndexes": [

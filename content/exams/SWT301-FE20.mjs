@@ -923,7 +923,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE20/q38.png",
           "options": [
             {
-              "text": "Computer Aided Software Testing|||Computer Aided Software Testing"
+              "text": "Computer Aided Software Testing|||Computer Aided Software Testing (Kiểm thử phần mềm có sự hỗ trợ của máy tính)"
             },
             {
               "text": "Computer Aided Software Tools|||Computer Aided Software Tools"
@@ -1115,16 +1115,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE20/q46.png",
           "options": [
             {
-              "text": "Plan, Do, Check, Act|||Plan, Do, Check, Act"
+              "text": "Plan, Do, Check, Act|||Plan, Do, Check, Act (Lập kế hoạch, Thực hiện, Kiểm tra, Hành động)"
             },
             {
               "text": "Plan, Do, Correct, Act|||Plan, Do, Correct, Act"
             },
             {
-              "text": "Plan, Debug, Check, Act|||Plan, Debug, Check, Act"
+              "text": "Plan, Debug, Check, Act|||Lập kế hoạch (Plan), Gỡ lỗi (Debug), Kiểm tra (Check), Hành động (Act)"
             },
             {
-              "text": "Plan, Do, Check, Accept|||Plan, Do, Check, Accept"
+              "text": "Plan, Do, Check, Accept|||Lập kế hoạch (Plan), Thực hiện (Do), Kiểm tra (Check), Chấp nhận (Accept)"
             }
           ],
           "correctIndexes": [

@@ -454,7 +454,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRJ301/FE12/q20.png",
           "options": [
             {
-              "text": "ServletContext and HttpSession respectively.|||ServletContext and HttpSession respectively."
+              "text": "ServletContext and HttpSession respectively.|||Lần lượt là ServletContext và HttpSession."
             },
             {
               "text": "HttpSession for both.|||HttpSession for both."
@@ -463,7 +463,7 @@ export default {
               "text": "ServletContext for both.|||ServletContext for both."
             },
             {
-              "text": "HttpSession and ServletsContextDB respectively|||HttpSession and ServletsContextDB respectively"
+              "text": "HttpSession and ServletsContextDB respectively|||Lần lượt là HttpSession và ServletsContextDB"
             },
             {
               "text": "ServletsContextDB|||ServletsContextDB"
@@ -553,7 +553,7 @@ export default {
               "text": "tag libraries|||tag libraries"
             },
             {
-              "text": "name of a jsp file|||name of a jsp file"
+              "text": "name of a jsp file|||tên của một tệp jsp"
             }
           ],
           "correctIndexes": [
@@ -586,16 +586,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRJ301/FE12/q26.png",
           "options": [
             {
-              "text": "HttpServletResponse and ServletResponse respectively.|||HttpServletResponse and ServletResponse respectively."
+              "text": "HttpServletResponse and ServletResponse respectively.|||Lần lượt là HttpServletResponse và ServletResponse."
             },
             {
-              "text": "ServletResponse and HttpServletResponse respectively.|||ServletResponse and HttpServletResponse respectively."
+              "text": "ServletResponse and HttpServletResponse respectively.|||Lần lượt là ServletResponse và HttpServletResponse."
             },
             {
-              "text": "Both are defined in HttpServletResponse.|||Both are defined in HttpServletResponse."
+              "text": "Both are defined in HttpServletResponse.|||Cả hai đều được khai báo trong HttpServletResponse."
             },
             {
-              "text": "Both are defined in ServletResponse|||Both are defined in ServletResponse"
+              "text": "Both are defined in ServletResponse|||Cả hai đều được khai báo trong ServletResponse"
             }
           ],
           "correctIndexes": [

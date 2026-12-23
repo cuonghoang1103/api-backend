@@ -97,13 +97,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D17/q4.png",
           "options": [
             {
-              "text": "A tree T is a set of one or more nodes such that\nT is partitioned into disjoint subsets:\n• A single node r, the root\n• Sets that are trees, called subtrees of  r|||A tree T is a set of one or more nodes such that\nT is partitioned into disjoint subsets:\n• A single node r, the root\n• Sets that are trees, called subtrees of  r"
+              "text": "A tree T is a set of one or more nodes such that\nT is partitioned into disjoint subsets:\n• A single node r, the root\n• Sets that are trees, called subtrees of  r|||Cây T là một tập gồm một hoặc nhiều nút sao cho\nT được chia thành các tập con rời nhau:\n• Một nút duy nhất r, là gốc\n• Các tập cũng là cây, gọi là cây con của r"
             },
             {
-              "text": "A tree T is a set of nodes such that either\n• T is empty, or\n• T is partitioned into disjoint subsets:\n- A single node r, the root, and\n- Trees, called subtrees of  r.|||A tree T is a set of nodes such that either\n• T is empty, or\n• T is partitioned into disjoint subsets:\n- A single node r, the root, and\n- Trees, called subtrees of  r."
+              "text": "A tree T is a set of nodes such that either\n• T is empty, or\n• T is partitioned into disjoint subsets:\n- A single node r, the root, and\n- Trees, called subtrees of  r.|||Cây T là một tập các nút sao cho hoặc\n• T rỗng, hoặc\n• T được chia thành các tập con rời nhau:\n- Một nút duy nhất r, là gốc, và\n- Các cây, gọi là cây con của r."
             },
             {
-              "text": "A tree T is a set of nodes such that either\n• T is empty, or\n• T is partitioned into disjoint subsets:\n- A single node r, the root, and\n- Non-empty trees, called subtrees of  r.|||A tree T is a set of nodes such that either\n• T is empty, or\n• T is partitioned into disjoint subsets:\n- A single node r, the root, and\n- Non-empty trees, called subtrees of  r."
+              "text": "A tree T is a set of nodes such that either\n• T is empty, or\n• T is partitioned into disjoint subsets:\n- A single node r, the root, and\n- Non-empty trees, called subtrees of  r.|||Cây T là một tập các nút sao cho hoặc\n• T rỗng, hoặc\n• T được chia thành các tập con rời nhau:\n- Một nút duy nhất r, là gốc, và\n- Các cây không rỗng, gọi là cây con của r."
             }
           ],
           "correctIndexes": [
@@ -196,16 +196,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D17/q8.png",
           "options": [
             {
-              "text": "Store a waiting list of printing jobs.|||Store a waiting list of printing jobs."
+              "text": "Store a waiting list of printing jobs.|||Lưu danh sách chờ của các tác vụ in ấn."
             },
             {
-              "text": "Store all variables in a program.|||Store all variables in a program."
+              "text": "Store all variables in a program.|||Lưu tất cả các biến trong một chương trình."
             },
             {
-              "text": "Keeping track of local variables at run time.|||Keeping track of local variables at run time."
+              "text": "Keeping track of local variables at run time.|||Theo dõi các biến cục bộ lúc chạy chương trình."
             },
             {
-              "text": "Undo sequence in a text editor.|||Undo sequence in a text editor."
+              "text": "Undo sequence in a text editor.|||Chuỗi thao tác Undo trong trình soạn thảo văn bản."
             }
           ],
           "correctIndexes": [
@@ -301,13 +301,13 @@ export default {
               "text": "The operating system detects the infinite recursion because of the &quot;repeated state&quot;|||The operating system detects the infinite recursion because of the &quot;repeated state&quot;"
             },
             {
-              "text": "The run-time stack overflows, halting the program|||The run-time stack overflows, halting the program"
+              "text": "The run-time stack overflows, halting the program|||Ngăn xếp thời gian chạy (run-time stack) bị tràn, khiến chương trình dừng lại"
             },
             {
-              "text": "The program keeps running until you press Ctrl-C|||The program keeps running until you press Ctrl-C"
+              "text": "The program keeps running until you press Ctrl-C|||Chương trình cứ chạy mãi cho tới khi bạn nhấn Ctrl-C"
             },
             {
-              "text": "The results are nondeterministic|||The results are nondeterministic"
+              "text": "The results are nondeterministic|||Kết quả không xác định (nondeterministic)"
             }
           ],
           "correctIndexes": [
@@ -568,16 +568,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D17/q23.png",
           "options": [
             {
-              "text": "Both best  and worst cases  are  O(n^2)|||Both best  and worst cases  are  O(n^2)"
+              "text": "Both best  and worst cases  are  O(n^2)|||Cả trường hợp tốt nhất và xấu nhất đều là O(n^2)"
             },
             {
-              "text": "The best case is  O(n), and the worst case is  O(n^2)|||The best case is  O(n), and the worst case is  O(n^2)"
+              "text": "The best case is  O(n), and the worst case is  O(n^2)|||Trường hợp tốt nhất là O(n), trường hợp xấu nhất là O(n^2)"
             },
             {
-              "text": "The best case is  O(n), and the worst case is  O(nlogn)|||The best case is  O(n), and the worst case is  O(nlogn)"
+              "text": "The best case is  O(n), and the worst case is  O(nlogn)|||Trường hợp tốt nhất là O(n), trường hợp xấu nhất là O(nlogn)"
             },
             {
-              "text": "The best case is  O(nlogn), and the worst case is  O(n^2)|||The best case is  O(nlogn), and the worst case is  O(n^2)"
+              "text": "The best case is  O(nlogn), and the worst case is  O(n^2)|||Trường hợp tốt nhất là O(nlogn), trường hợp xấu nhất là O(n^2)"
             }
           ],
           "correctIndexes": [
@@ -697,7 +697,7 @@ export default {
               "text": "sorted linear array|||sorted linear array"
             },
             {
-              "text": "sorted singly linked list|||sorted singly linked list"
+              "text": "sorted singly linked list|||danh sách liên kết đơn đã sắp xếp (sorted singly linked list)"
             },
             {
               "text": "Binary search tree|||Binary search tree"
@@ -937,16 +937,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D17/q38.png",
           "options": [
             {
-              "text": "It removes  the last element  of the list|||It removes  the last element  of the list"
+              "text": "It removes  the last element  of the list|||Nó xoá phần tử cuối cùng của danh sách"
             },
             {
-              "text": "It removes  the first element of the list|||It removes  the first element of the list"
+              "text": "It removes  the first element of the list|||Nó xoá phần tử đầu tiên của danh sách"
             },
             {
-              "text": "It removes  the second element of the list|||It removes  the second element of the list"
+              "text": "It removes  the second element of the list|||Nó xoá phần tử thứ hai của danh sách"
             },
             {
-              "text": "It  returns the first element of the list|||It  returns the first element of the list"
+              "text": "It  returns the first element of the list|||Nó chỉ trả về phần tử đầu tiên của danh sách (không xoá)"
             }
           ],
           "correctIndexes": [
@@ -985,16 +985,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D17/q40.png",
           "options": [
             {
-              "text": "The program keeps running until you press Ctrl-C|||The program keeps running until you press Ctrl-C"
+              "text": "The program keeps running until you press Ctrl-C|||Chương trình cứ chạy mãi cho tới khi bạn nhấn Ctrl-C"
             },
             {
-              "text": "The run-time stack overflows, halting the program|||The run-time stack overflows, halting the program"
+              "text": "The run-time stack overflows, halting the program|||Ngăn xếp thời gian chạy (run-time stack) bị tràn, khiến chương trình dừng lại"
             },
             {
               "text": "The operating system detects the infinite recursion because of the &quot;repeated state&quot;|||The operating system detects the infinite recursion because of the &quot;repeated state&quot;"
             },
             {
-              "text": "The results are nondeterministic|||The results are nondeterministic"
+              "text": "The results are nondeterministic|||Kết quả không xác định (nondeterministic)"
             }
           ],
           "correctIndexes": [
@@ -1009,13 +1009,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D17/q41.png",
           "options": [
             {
-              "text": "Store all variables in a program.|||Store all variables in a program."
+              "text": "Store all variables in a program.|||Lưu tất cả các biến trong một chương trình."
             },
             {
-              "text": "Undo sequence in a text editor.|||Undo sequence in a text editor."
+              "text": "Undo sequence in a text editor.|||Chuỗi thao tác Undo trong trình soạn thảo văn bản."
             },
             {
-              "text": "Store a waiting list of printing jobs.|||Store a waiting list of printing jobs."
+              "text": "Store a waiting list of printing jobs.|||Lưu danh sách chờ của các tác vụ in ấn."
             },
             {
               "text": "Multi-programming.|||Multi-programming."
@@ -1105,16 +1105,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D17/q45.png",
           "options": [
             {
-              "text": "Both best  and worst cases  are  O(nlogn)|||Both best  and worst cases  are  O(nlogn)"
+              "text": "Both best  and worst cases  are  O(nlogn)|||Cả trường hợp tốt nhất và xấu nhất đều là O(nlogn)"
             },
             {
-              "text": "The best case is  O(n), and the worst case is  O(nlogn)|||The best case is  O(n), and the worst case is  O(nlogn)"
+              "text": "The best case is  O(n), and the worst case is  O(nlogn)|||Trường hợp tốt nhất là O(n), trường hợp xấu nhất là O(nlogn)"
             },
             {
-              "text": "Best  case  is  O(nlogn) ,  the worst case is  O(n^2)|||Best  case  is  O(nlogn) ,  the worst case is  O(n^2)"
+              "text": "Best  case  is  O(nlogn) ,  the worst case is  O(n^2)|||Trường hợp tốt nhất là O(nlogn), trường hợp xấu nhất là O(n^2)"
             },
             {
-              "text": "The best case is  O(n), and the worst case is  O(n^2)|||The best case is  O(n), and the worst case is  O(n^2)"
+              "text": "The best case is  O(n), and the worst case is  O(n^2)|||Trường hợp tốt nhất là O(n), trường hợp xấu nhất là O(n^2)"
             }
           ],
           "correctIndexes": [
@@ -1153,16 +1153,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D17/q47.png",
           "options": [
             {
-              "text": "The tree is neither complete nor full.|||The tree is neither complete nor full."
+              "text": "The tree is neither complete nor full.|||Cây không đầy đủ (complete) cũng không hoàn chỉnh (full)."
             },
             {
-              "text": "The tree is full but not complete.|||The tree is full but not complete."
+              "text": "The tree is full but not complete.|||Cây hoàn chỉnh (full) nhưng không đầy đủ (complete)."
             },
             {
-              "text": "The tree is both full and complete.|||The tree is both full and complete."
+              "text": "The tree is both full and complete.|||Cây vừa hoàn chỉnh (full) vừa đầy đủ (complete)."
             },
             {
-              "text": "The tree is complete but not full.|||The tree is complete but not full."
+              "text": "The tree is complete but not full.|||Cây đầy đủ (complete) nhưng không hoàn chỉnh (full)."
             }
           ],
           "correctIndexes": [

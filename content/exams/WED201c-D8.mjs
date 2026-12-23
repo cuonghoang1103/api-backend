@@ -79,7 +79,7 @@ export default {
               "text": "h1|||h1"
             },
             {
-              "text": "All parts of the code above|||All parts of the code above"
+              "text": "All parts of the code above|||Tất cả các phần của đoạn mã trên"
             },
             {
               "text": "blue and 20px|||blue and 20px"
@@ -178,7 +178,7 @@ export default {
               "text": "<pre><code class=\"language-css\"><span class=\"hljs-selector-tag\">h1</span> {<span class=\"hljs-attribute\">background-color</span>:<span class=\"hljs-number\">#FFFFFF</span>;}</code></pre>|||<pre><code class=\"language-css\"><span class=\"hljs-selector-tag\">h1</span> {<span class=\"hljs-attribute\">background-color</span>:<span class=\"hljs-number\">#FFFFFF</span>;}</code></pre>"
             },
             {
-              "text": "All of the others|||All of the others"
+              "text": "All of the others|||Tất cả các đáp án trên"
             }
           ],
           "correctIndexes": [
@@ -262,16 +262,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D8/q11.png",
           "options": [
             {
-              "text": "The font-size of this document is 16px.|||The font-size of this document is 16px."
+              "text": "The font-size of this document is 16px.|||Font-size của tài liệu này là 16px."
             },
             {
               "text": "The font-size of the div with id=&quot;mycss&quot; is 2 x the browser&#39;s font size.|||The font-size of the div with id=&quot;mycss&quot; is 2 x the browser&#39;s font size."
             },
             {
-              "text": "The rem unit sets the font-size relative to the browsers base font-size, and will not inherit from its parents.|||The rem unit sets the font-size relative to the browsers base font-size, and will not inherit from its parents."
+              "text": "The rem unit sets the font-size relative to the browsers base font-size, and will not inherit from its parents.|||Đơn vị rem đặt font-size dựa trên font-size gốc của trình duyệt, và không kế thừa từ phần tử cha."
             },
             {
-              "text": "All of the others|||All of the others"
+              "text": "All of the others|||Tất cả các đáp án trên"
             }
           ],
           "correctIndexes": [
@@ -310,16 +310,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D8/q13.png",
           "options": [
             {
-              "text": "the size of a background image was the actual size of the image|||the size of a background image was the actual size of the image"
+              "text": "the size of a background image was the actual size of the image|||Kích thước ảnh nền chính là kích thước thật của ảnh"
             },
             {
-              "text": "Stretch the background image to completely cover the content area|||Stretch the background image to completely cover the content area"
+              "text": "Stretch the background image to completely cover the content area|||Kéo giãn ảnh nền để lấp đầy hoàn toàn khu vực nội dung"
             },
             {
-              "text": "Stretch the background image so that exactly fit horizontally|||Stretch the background image so that exactly fit horizontally"
+              "text": "Stretch the background image so that exactly fit horizontally|||Kéo giãn ảnh nền chỉ để vừa khít theo chiều ngang"
             },
             {
-              "text": "None of the others|||None of the others"
+              "text": "None of the others|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
@@ -334,16 +334,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D8/q14.png",
           "options": [
             {
-              "text": "The font-weight property sets how thick or thin characters in text should be displayed.|||The font-weight property sets how thick or thin characters in text should be displayed."
+              "text": "The font-weight property sets how thick or thin characters in text should be displayed.|||Thuộc tính font-weight quy định các ký tự trong văn bản hiển thị đậm hay mỏng như thế nào."
             },
             {
-              "text": "The font-weight property transforms the inner text of the element to italic style|||The font-weight property transforms the inner text of the element to italic style"
+              "text": "The font-weight property transforms the inner text of the element to italic style|||Thuộc tính font-weight biến văn bản bên trong phần tử thành kiểu chữ nghiêng"
             },
             {
-              "text": "The font-weight property sets the font size of the element|||The font-weight property sets the font size of the element"
+              "text": "The font-weight property sets the font size of the element|||Thuộc tính font-weight quy định cỡ chữ của phần tử"
             },
             {
-              "text": "The font-weight property sets how opacity or clear characters in text should be displayed.|||The font-weight property sets how opacity or clear characters in text should be displayed."
+              "text": "The font-weight property sets how opacity or clear characters in text should be displayed.|||Thuộc tính font-weight quy định độ mờ hoặc độ rõ của các ký tự trong văn bản"
             }
           ],
           "correctIndexes": [
@@ -553,16 +553,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D8/q23.png",
           "options": [
             {
-              "text": "To show all lists|||To show all lists"
+              "text": "To show all lists|||Để hiện tất cả các danh sách"
             },
             {
-              "text": "To show any list|||To show any list"
+              "text": "To show any list|||Để hiện một danh sách bất kỳ"
             },
             {
-              "text": "To hide all lists|||To hide all lists"
+              "text": "To hide all lists|||Để ẩn tất cả các danh sách"
             },
             {
-              "text": "None of the others|||None of the others"
+              "text": "None of the others|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
@@ -586,7 +586,7 @@ export default {
               "text": "name=&quot;new value&quot;|||name=&quot;new value&quot;"
             },
             {
-              "text": "None of the others|||None of the others"
+              "text": "None of the others|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
@@ -631,7 +631,7 @@ export default {
               "text": "var x=new product(&quot;111&quot;,&quot;laptop&quot;)|||var x=new product(&quot;111&quot;,&quot;laptop&quot;)"
             },
             {
-              "text": "All of the others|||All of the others"
+              "text": "All of the others|||Tất cả các đáp án trên"
             }
           ],
           "correctIndexes": [
@@ -646,16 +646,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D8/q27.png",
           "options": [
             {
-              "text": "Statement 1 is true and statement 2 is true|||Statement 1 is true and statement 2 is true"
+              "text": "Statement 1 is true and statement 2 is true|||Phát biểu 1 đúng và phát biểu 2 đúng"
             },
             {
-              "text": "Statement 1 is false and statement 2 is false|||Statement 1 is false and statement 2 is false"
+              "text": "Statement 1 is false and statement 2 is false|||Phát biểu 1 sai và phát biểu 2 sai"
             },
             {
-              "text": "Statement 1 is true and statement 2 is false|||Statement 1 is true and statement 2 is false"
+              "text": "Statement 1 is true and statement 2 is false|||Phát biểu 1 đúng và phát biểu 2 sai"
             },
             {
-              "text": "Statement 1 is false and statement 2 is true|||Statement 1 is false and statement 2 is true"
+              "text": "Statement 1 is false and statement 2 is true|||Phát biểu 1 sai và phát biểu 2 đúng"
             }
           ],
           "correctIndexes": [
@@ -742,16 +742,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D8/q31.png",
           "options": [
             {
-              "text": "Responsive web design makes your web page look good on all devices.|||Responsive web design makes your web page look good on all devices."
+              "text": "Responsive web design makes your web page look good on all devices.|||Responsive web design làm cho trang web hiển thị đẹp trên mọi thiết bị."
             },
             {
-              "text": "Responsive web design uses only HTML and CSS.|||Responsive web design uses only HTML and CSS."
+              "text": "Responsive web design uses only HTML and CSS.|||Responsive web design chỉ dùng HTML và CSS."
             },
             {
-              "text": "Responsive web design is not a program or JavaScript.|||Responsive web design is not a program or JavaScript."
+              "text": "Responsive web design is not a program or JavaScript.|||Responsive web design không phải một chương trình hay JavaScript."
             },
             {
-              "text": "All of the others|||All of the others"
+              "text": "All of the others|||Tất cả các đáp án trên"
             }
           ],
           "correctIndexes": [
@@ -814,13 +814,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D8/q34.png",
           "options": [
             {
-              "text": "The div elements will have a width of 25% only when the page is printed|||The div elements will have a width of 25% only when the page is printed"
+              "text": "The div elements will have a width of 25% only when the page is printed|||Các phần tử div sẽ có chiều rộng 25% chỉ khi trang được in"
             },
             {
-              "text": "The div elements will only be visible only when the page is printed|||The div elements will only be visible only when the page is printed"
+              "text": "The div elements will only be visible only when the page is printed|||Các phần tử div chỉ hiện ra khi trang được in"
             },
             {
-              "text": "The div elements will have a width of 80% only when the page is printed|||The div elements will have a width of 80% only when the page is printed"
+              "text": "The div elements will have a width of 80% only when the page is printed|||Các phần tử div sẽ có chiều rộng 80% chỉ khi trang được in"
             }
           ],
           "correctIndexes": [
@@ -835,13 +835,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D8/q35.png",
           "options": [
             {
-              "text": "Using a vertically scroll on both desktop and mobile devices - but not horizontally|||Using a vertically scroll on both desktop and mobile devices - but not horizontally"
+              "text": "Using a vertically scroll on both desktop and mobile devices - but not horizontally|||Dùng cuộn dọc trên cả máy tính lẫn thiết bị di động - nhưng không cuộn ngang"
             },
             {
-              "text": "Using a horizontally scroll on both desktop and mobile devices - but not vertically|||Using a horizontally scroll on both desktop and mobile devices - but not vertically"
+              "text": "Using a horizontally scroll on both desktop and mobile devices - but not vertically|||Dùng cuộn ngang trên cả máy tính lẫn thiết bị di động - nhưng không cuộn dọc"
             },
             {
-              "text": "Using a horizontally scroll and vertically scroll on both desktop and mobile devices.|||Using a horizontally scroll and vertically scroll on both desktop and mobile devices."
+              "text": "Using a horizontally scroll and vertically scroll on both desktop and mobile devices.|||Dùng cả cuộn ngang và cuộn dọc trên cả máy tính lẫn thiết bị di động."
             },
             {
               "text": "nothing|||nothing"
@@ -904,7 +904,7 @@ export default {
               "text": "JavaScript|||JavaScript"
             },
             {
-              "text": "HTML, CSS, and JavaScript|||HTML, CSS, and JavaScript"
+              "text": "HTML, CSS, and JavaScript|||HTML, CSS, và JavaScript"
             },
             {
               "text": "HTML|||HTML"
@@ -973,13 +973,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D8/q41.png",
           "options": [
             {
-              "text": "They are all units of measurement used to define the length of elements on a webpage.|||They are all units of measurement used to define the length of elements on a webpage."
+              "text": "They are all units of measurement used to define the length of elements on a webpage.|||Chúng đều là đơn vị đo dùng để xác định kích thước của phần tử trên trang web."
             },
             {
-              "text": "They are all fluid units of measurement used to define the length of elements on a webpage.|||They are all fluid units of measurement used to define the length of elements on a webpage."
+              "text": "They are all fluid units of measurement used to define the length of elements on a webpage.|||Chúng đều là đơn vị đo linh hoạt (fluid) dùng để xác định kích thước của phần tử trên trang web."
             },
             {
-              "text": "They are all fluid units of measurement that define the screen resolution of a page.|||They are all fluid units of measurement that define the screen resolution of a page."
+              "text": "They are all fluid units of measurement that define the screen resolution of a page.|||Chúng đều là đơn vị đo linh hoạt xác định độ phân giải màn hình của trang."
             }
           ],
           "correctIndexes": [
@@ -1000,10 +1000,10 @@ export default {
               "text": "&lt;meta name = &#39;viewport&#39; content=&#39;width=device-width, initial-scale=1&#39;&gt;|||&lt;meta name = &#39;viewport&#39; content=&#39;width=device-width, initial-scale=1&#39;&gt;"
             },
             {
-              "text": "It is impossible to lock the zoom ability|||It is impossible to lock the zoom ability"
+              "text": "It is impossible to lock the zoom ability|||Không thể khóa khả năng zoom"
             },
             {
-              "text": "All of the others|||All of the others"
+              "text": "All of the others|||Tất cả các đáp án trên"
             }
           ],
           "correctIndexes": [
@@ -1180,16 +1180,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D8/q50.png",
           "options": [
             {
-              "text": "service, hostname and directory path|||service, hostname and directory path"
+              "text": "service, hostname and directory path|||service, hostname và directory path"
             },
             {
               "text": "service, hostname, port, directory-path|||service, hostname, port, directory-path"
             },
             {
-              "text": "service, port and directory path|||service, port and directory path"
+              "text": "service, port and directory path|||service, port và directory path"
             },
             {
-              "text": "service, hostname and port|||service, hostname and port"
+              "text": "service, hostname and port|||service, hostname và port"
             }
           ],
           "correctIndexes": [
@@ -1207,13 +1207,13 @@ export default {
               "text": "Modules and interfaces|||Modules and interfaces"
             },
             {
-              "text": "Modules and information hiding|||Modules and information hiding"
+              "text": "Modules and information hiding|||Modules và information hiding (che giấu thông tin)"
             },
             {
-              "text": "Classes, information hiding, and inheritance|||Classes, information hiding, and inheritance"
+              "text": "Classes, information hiding, and inheritance|||Classes (lớp), information hiding (che giấu thông tin), và inheritance (kế thừa)"
             },
             {
-              "text": "Concurrency and information hiding|||Concurrency and information hiding"
+              "text": "Concurrency and information hiding|||Concurrency (tương tranh) và information hiding"
             }
           ],
           "correctIndexes": [
@@ -1258,7 +1258,7 @@ export default {
               "text": "WWW Consortium|||WWW Consortium"
             },
             {
-              "text": "None of the others|||None of the others"
+              "text": "None of the others|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
@@ -1327,7 +1327,7 @@ export default {
               "text": "Frameset|||Frameset"
             },
             {
-              "text": "All of the others|||All of the others"
+              "text": "All of the others|||Tất cả các đáp án trên"
             }
           ],
           "correctIndexes": [
@@ -1366,10 +1366,10 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D8/q58.png",
           "options": [
             {
-              "text": "Element head is missing a required instance of child element title.|||Element head is missing a required instance of child element title."
+              "text": "Element head is missing a required instance of child element title.|||Phần tử head thiếu một thực thể bắt buộc của phần tử con title."
             },
             {
-              "text": "End of file seen when expecting text or an end tag.|||End of file seen when expecting text or an end tag."
+              "text": "End of file seen when expecting text or an end tag.|||Gặp cuối tệp trong khi đang chờ văn bản hoặc một thẻ đóng."
             },
             {
               "text": "No error.|||No error."

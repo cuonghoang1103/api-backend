@@ -67,16 +67,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D26/q3.png",
           "options": [
             {
-              "text": "In a linked list, the tail node is introduced for performance purpose only.|||In a linked list, the tail node is introduced for performance purpose only."
+              "text": "In a linked list, the tail node is introduced for performance purpose only.|||Trong một danh sách liên kết, node tail được đưa vào chỉ vì mục đích hiệu năng."
             },
             {
-              "text": "In a linked list, there must be the tail node.|||In a linked list, there must be the tail node."
+              "text": "In a linked list, there must be the tail node.|||Trong một danh sách liên kết, bắt buộc phải có node tail."
             },
             {
-              "text": "The tail node is necessary for inserting a node after the last node.|||The tail node is necessary for inserting a node after the last node."
+              "text": "The tail node is necessary for inserting a node after the last node.|||Node tail là cần thiết để chèn một node sau node cuối cùng"
             },
             {
-              "text": "The tail node is necessary for inserting a node before the last node.|||The tail node is necessary for inserting a node before the last node."
+              "text": "The tail node is necessary for inserting a node before the last node.|||Node tail là cần thiết để chèn một node trước node cuối cùng"
             }
           ],
           "correctIndexes": [
@@ -118,13 +118,13 @@ export default {
               "text": "In a singly-linked list there is no efficient way to insert a node before a given node in the middle of the list (the action is considered efficient if it&#39;s complexity is O(1)).|||In a singly-linked list there is no efficient way to insert a node before a given node in the middle of the list (the action is considered efficient if it&#39;s complexity is O(1))."
             },
             {
-              "text": "In a singly-linked list we can insert a node after a given node with time complexity O(1)|||In a singly-linked list we can insert a node after a given node with time complexity O(1)"
+              "text": "In a singly-linked list we can insert a node after a given node with time complexity O(1)|||Trong danh sách liên kết đơn, ta có thể chèn một node sau một node cho trước với độ phức tạp O(1)"
             },
             {
-              "text": "In a singly-linked list we can insert a node after a given node with time complexity O(n)|||In a singly-linked list we can insert a node after a given node with time complexity O(n)"
+              "text": "In a singly-linked list we can insert a node after a given node with time complexity O(n)|||Trong danh sách liên kết đơn, ta có thể chèn một node sau một node cho trước với độ phức tạp O(n)"
             },
             {
-              "text": "In a singly-linked list we can insert a node before a given node in the middle of the list with time complexity O(1)|||In a singly-linked list we can insert a node before a given node in the middle of the list with time complexity O(1)"
+              "text": "In a singly-linked list we can insert a node before a given node in the middle of the list with time complexity O(1)|||Trong danh sách liên kết đơn, ta có thể chèn một node trước một node cho trước ở giữa danh sách với độ phức tạp O(1)"
             }
           ],
           "correctIndexes": [
@@ -395,10 +395,10 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D26/q17.png",
           "options": [
             {
-              "text": "Tail recursion is a special case of recursion in which the first operation of the function, is a recursive call.|||Tail recursion is a special case of recursion in which the first operation of the function, is a recursive call."
+              "text": "Tail recursion is a special case of recursion in which the first operation of the function, is a recursive call.|||Đệ quy đuôi là trường hợp đặc biệt của đệ quy, trong đó thao tác đầu tiên của hàm là một lời gọi đệ quy."
             },
             {
-              "text": "Tail recursion is a special case of recursion in which the last operation of the function, the tail call, is a recursive call.|||Tail recursion is a special case of recursion in which the last operation of the function, the tail call, is a recursive call."
+              "text": "Tail recursion is a special case of recursion in which the last operation of the function, the tail call, is a recursive call.|||Đệ quy đuôi là trường hợp đặc biệt của đệ quy, trong đó thao tác cuối cùng của hàm (lời gọi đuôi) là một lời gọi đệ quy."
             }
           ],
           "correctIndexes": [
@@ -413,16 +413,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D26/q18.png",
           "options": [
             {
-              "text": "The program keeps running until you press Ctrl-C|||The program keeps running until you press Ctrl-C"
+              "text": "The program keeps running until you press Ctrl-C|||Chương trình cứ chạy mãi cho tới khi bạn nhấn Ctrl-C"
             },
             {
-              "text": "The run-time stack overflows, halting the program|||The run-time stack overflows, halting the program"
+              "text": "The run-time stack overflows, halting the program|||Ngăn xếp thời gian chạy (run-time stack) bị tràn, khiến chương trình dừng lại"
             },
             {
               "text": "The operating system detects the infinite recursion because of the &quot;repeated state&quot;|||The operating system detects the infinite recursion because of the &quot;repeated state&quot;"
             },
             {
-              "text": "The results are nondeterministic|||The results are nondeterministic"
+              "text": "The results are nondeterministic|||Kết quả không xác định (nondeterministic)"
             }
           ],
           "correctIndexes": [
@@ -488,13 +488,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D26/q22.png",
           "options": [
             {
-              "text": "Values in a node is greater than every value in left sub tree and smaller than right sub tree|||Values in a node is greater than every value in left sub tree and smaller than right sub tree"
+              "text": "Values in a node is greater than every value in left sub tree and smaller than right sub tree|||Giá trị tại một nút lớn hơn mọi giá trị trong cây con trái và nhỏ hơn cây con phải"
             },
             {
-              "text": "Values in a node is greater than every value in children of it|||Values in a node is greater than every value in children of it"
+              "text": "Values in a node is greater than every value in children of it|||Giá trị tại một nút lớn hơn mọi giá trị của các con của nó"
             },
             {
-              "text": "Both of other conditions applies|||Both of other conditions applies"
+              "text": "Both of other conditions applies|||Cả hai điều kiện trên đều đúng"
             }
           ],
           "correctIndexes": [
@@ -536,16 +536,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D26/q23.png",
           "options": [
             {
-              "text": "It is necessary to build a tree with optimized height to stimulate searching operation.|||It is necessary to build a tree with optimized height to stimulate searching operation."
+              "text": "It is necessary to build a tree with optimized height to stimulate searching operation.|||Cần thiết phải xây dựng cây có chiều cao tối ưu để mô phỏng thao tác tìm kiếm."
             },
             {
               "text": "In a binary search tree, all the nodes that are left descendants of node A have key values greater than A; all the nodes that are A&#39;s right descendants have key values less than (or equal to) A.|||In a binary search tree, all the nodes that are left descendants of node A have key values greater than A; all the nodes that are A&#39;s right descendants have key values less than (or equal to) A."
             },
             {
-              "text": "The main purpose of balancing a tree is to keep the tree in good shape.|||The main purpose of balancing a tree is to keep the tree in good shape."
+              "text": "The main purpose of balancing a tree is to keep the tree in good shape.|||Mục đích chính của việc cân bằng cây là giữ cho cây có hình dạng tốt."
             },
             {
-              "text": "For better searching performance, a tree should be in back-bone shape.|||For better searching performance, a tree should be in back-bone shape."
+              "text": "For better searching performance, a tree should be in back-bone shape.|||Để tìm kiếm hiệu quả hơn, cây nên có hình dạng &quot;xương sống&quot; (back-bone)."
             }
           ],
           "correctIndexes": [
@@ -782,7 +782,7 @@ export default {
               "text": "list|||list"
             },
             {
-              "text": "none of the above|||none of the above"
+              "text": "none of the above|||Không ý nào ở trên"
             }
           ],
           "correctIndexes": [
@@ -923,16 +923,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D26/q39.png",
           "options": [
             {
-              "text": "Both best and worst cases are O(n^2)|||Both best and worst cases are O(n^2)"
+              "text": "Both best and worst cases are O(n^2)|||Cả trường hợp tốt nhất và xấu nhất đều là O(n^2)"
             },
             {
-              "text": "The best case is O(n), and the worst case is O(n^2)|||The best case is O(n), and the worst case is O(n^2)"
+              "text": "The best case is O(n), and the worst case is O(n^2)|||Trường hợp tốt nhất là O(n), trường hợp xấu nhất là O(n^2)"
             },
             {
-              "text": "The best case is O(n), and the average case is O(nlogn)|||The best case is O(n), and the average case is O(nlogn)"
+              "text": "The best case is O(n), and the average case is O(nlogn)|||Trường hợp tốt nhất là O(n), trường hợp trung bình là O(nlogn)"
             },
             {
-              "text": "The best case is O(n), and the average case is O(n^2)|||The best case is O(n), and the average case is O(n^2)"
+              "text": "The best case is O(n), and the average case is O(n^2)|||Trường hợp tốt nhất là O(n), trường hợp trung bình là O(n^2)"
             }
           ],
           "correctIndexes": [
@@ -947,16 +947,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D26/q40.png",
           "options": [
             {
-              "text": "In all cases the insertion sort is O(n^2).|||In all cases the insertion sort is O(n^2)."
+              "text": "In all cases the insertion sort is O(n^2).|||Trong mọi trường hợp, insertion sort là O(n^2)."
             },
             {
-              "text": "The complexity of insertion sort is O(n^2), in the best case it is O(n).|||The complexity of insertion sort is O(n^2), in the best case it is O(n)."
+              "text": "The complexity of insertion sort is O(n^2), in the best case it is O(n).|||Độ phức tạp của sắp xếp chèn là O(n^2), trường hợp tốt nhất là O(n)."
             },
             {
-              "text": "The complexity of insertion sort is O(nlog n), in the best case it is O(n).|||The complexity of insertion sort is O(nlog n), in the best case it is O(n)."
+              "text": "The complexity of insertion sort is O(nlog n), in the best case it is O(n).|||Độ phức tạp của sắp xếp chèn là O(nlog n), trường hợp tốt nhất là O(n)."
             },
             {
-              "text": "The complexity of insertion sort is O(n^2), in the best case it is O(nlog n).|||The complexity of insertion sort is O(n^2), in the best case it is O(nlog n)."
+              "text": "The complexity of insertion sort is O(n^2), in the best case it is O(nlog n).|||Độ phức tạp của sắp xếp chèn là O(n^2), trường hợp tốt nhất là O(nlog n)."
             }
           ],
           "correctIndexes": [
@@ -971,16 +971,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D26/q41.png",
           "options": [
             {
-              "text": "The best case is O(n), and the worst case is O(n^2)|||The best case is O(n), and the worst case is O(n^2)"
+              "text": "The best case is O(n), and the worst case is O(n^2)|||Trường hợp tốt nhất là O(n), trường hợp xấu nhất là O(n^2)"
             },
             {
-              "text": "The best case is O(n), and the worst case is O(nlogn)|||The best case is O(n), and the worst case is O(nlogn)"
+              "text": "The best case is O(n), and the worst case is O(nlogn)|||Trường hợp tốt nhất là O(n), trường hợp xấu nhất là O(nlogn)"
             },
             {
-              "text": "Best case is O(nlogn), the worst case is O(n^2)|||Best case is O(nlogn), the worst case is O(n^2)"
+              "text": "Best case is O(nlogn), the worst case is O(n^2)|||Trường hợp tốt nhất là O(nlogn), trường hợp xấu nhất là O(n^2)"
             },
             {
-              "text": "Both best and worst cases are O(nlogn)|||Both best and worst cases are O(nlogn)"
+              "text": "Both best and worst cases are O(nlogn)|||Cả trường hợp tốt nhất và xấu nhất đều là O(nlogn)"
             }
           ],
           "correctIndexes": [
@@ -995,16 +995,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D26/q42.png",
           "options": [
             {
-              "text": "In most cases the collision is unsolvable.|||In most cases the collision is unsolvable."
+              "text": "In most cases the collision is unsolvable.|||Trong hầu hết các trường hợp, va chạm (collision) không thể giải quyết được."
             },
             {
-              "text": "It is hard to retrieve an item from the hash table.|||It is hard to retrieve an item from the hash table."
+              "text": "It is hard to retrieve an item from the hash table.|||Rất khó để lấy lại một phần tử từ bảng băm."
             },
             {
-              "text": "It is difficult to expand hash tables because they are based on arrays.|||It is difficult to expand hash tables because they are based on arrays."
+              "text": "It is difficult to expand hash tables because they are based on arrays.|||Khó mở rộng bảng băm vì chúng dựa trên mảng."
             },
             {
-              "text": "It is imposible to delete an item from a hash tables.|||It is imposible to delete an item from a hash tables."
+              "text": "It is imposible to delete an item from a hash tables.|||Không thể xoá một phần tử khỏi bảng băm."
             }
           ],
           "correctIndexes": [
@@ -1067,13 +1067,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D26/q45.png",
           "options": [
             {
-              "text": "In chaining, each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||In chaining, each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys"
+              "text": "In chaining, each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||Trong chaining, mỗi vị trí của bảng được gắn với một danh sách liên kết hoặc chuỗi cấu trúc mà trường info lưu khoá hoặc tham chiếu tới khoá"
             },
             {
-              "text": "In chaining, only some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||In chaining, only some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys"
+              "text": "In chaining, only some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||Trong chaining, chỉ một số vị trí của bảng được gắn với một danh sách liên kết hoặc chuỗi cấu trúc mà trường info lưu khoá hoặc tham chiếu tới khoá"
             },
             {
-              "text": "In chaining, the linked-list is used instead of array for a hash table|||In chaining, the linked-list is used instead of array for a hash table"
+              "text": "In chaining, the linked-list is used instead of array for a hash table|||Trong chaining, danh sách liên kết được dùng thay cho mảng đối với bảng băm"
             },
             {
               "text": "None of others|||None of others"

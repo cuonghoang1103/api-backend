@@ -1216,7 +1216,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWR302/FE16-v2/q50.png",
           "options": [
             {
-              "text": "Cumulative Changes in Baseline|||Cumulative Changes in Baseline"
+              "text": "Cumulative Changes in Baseline|||Thay đổi tích luỹ trong baseline"
             },
             {
               "text": "Change Control Board|||Change Control Board (Hội đồng kiểm soát thay đổi)"

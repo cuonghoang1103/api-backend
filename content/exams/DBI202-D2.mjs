@@ -960,13 +960,13 @@ export default {
               "text": "Atomicity, Consistency, Isolation, Durability|||Atomicity, Consistency, Isolation, Durability (Nguyên tử, Nhất quán, Cô lập, Bền vững)"
             },
             {
-              "text": "Association, Concurrency, Integrity, Database|||Association, Concurrency, Integrity, Database"
+              "text": "Association, Concurrency, Integrity, Database|||Liên kết (Association), Đồng thời (Concurrency), Toàn vẹn (Integrity), Cơ sở dữ liệu (Database)"
             },
             {
-              "text": "Aggregate, Criteria, Index, Delete|||Aggregate, Criteria, Index, Delete"
+              "text": "Aggregate, Criteria, Index, Delete|||Tổng hợp (Aggregate), Tiêu chí (Criteria), Chỉ mục (Index), Xoá (Delete)"
             },
             {
-              "text": "All Columns, Insertion, Deletion|||All Columns, Insertion, Deletion"
+              "text": "All Columns, Insertion, Deletion|||Tất cả các cột, Chèn, Xoá"
             }
           ],
           "correctIndexes": [

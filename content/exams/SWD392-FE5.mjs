@@ -1141,7 +1141,7 @@ export default {
               "text": "Service Discovery Pattern|||Service Discovery Pattern"
             },
             {
-              "text": "Two-Phase Commit Protocol Pattern|||Two-Phase Commit Protocol Pattern"
+              "text": "Two-Phase Commit Protocol Pattern|||Mẫu giao thức xác nhận hai pha (Two-Phase Commit Protocol)"
             }
           ],
           "correctIndexes": [

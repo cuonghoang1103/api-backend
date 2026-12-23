@@ -49,16 +49,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE19/q2.png",
           "options": [
             {
-              "text": "Analog Inputs: 6, PWM Outputs: 6.|||Analog Inputs: 6, PWM Outputs: 6."
+              "text": "Analog Inputs: 6, PWM Outputs: 6.|||Ngõ vào analog: 6, ngõ ra PWM: 6."
             },
             {
-              "text": "Analog Inputs: 14, PWM Outputs: 14|||Analog Inputs: 14, PWM Outputs: 14"
+              "text": "Analog Inputs: 14, PWM Outputs: 14|||Ngõ vào analog: 14, ngõ ra PWM: 14"
             },
             {
-              "text": "Analog Inputs: 6, PWM Outputs: 14|||Analog Inputs: 6, PWM Outputs: 14"
+              "text": "Analog Inputs: 6, PWM Outputs: 14|||Ngõ vào analog: 6, ngõ ra PWM: 14"
             },
             {
-              "text": "Analog Inputs: 14, PWM Outputs: 6|||Analog Inputs: 14, PWM Outputs: 6"
+              "text": "Analog Inputs: 14, PWM Outputs: 6|||Ngõ vào analog: 14, ngõ ra PWM: 6"
             }
           ],
           "correctIndexes": [
@@ -124,13 +124,13 @@ export default {
               "text": "It is simple to use.|||It is simple to use."
             },
             {
-              "text": "It makes the Arduino faster|||It makes the Arduino faster"
+              "text": "It makes the Arduino faster|||Nó làm Arduino chạy nhanh hơn"
             },
             {
               "text": "It is pre-wired.|||It is pre-wired."
             },
             {
-              "text": "None of the mentioned|||None of the mentioned"
+              "text": "None of the mentioned|||Không có đáp án nào ở trên"
             }
           ],
           "correctIndexes": [
@@ -145,16 +145,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE19/q6.png",
           "options": [
             {
-              "text": "They are both the same|||They are both the same"
+              "text": "They are both the same|||Giống nhau hoàn toàn"
             },
             {
-              "text": "INPUT supports only analog voltages while INPUT_PULLUP supports only digital voltage readings|||INPUT supports only analog voltages while INPUT_PULLUP supports only digital voltage readings"
+              "text": "INPUT supports only analog voltages while INPUT_PULLUP supports only digital voltage readings|||INPUT chỉ hỗ trợ điện áp analog còn INPUT_PULLUP chỉ hỗ trợ đọc digital"
             },
             {
-              "text": "INPUT takes the default reading as 0 while INPUT_PULLUP takes default reading as 1023|||INPUT takes the default reading as 0 while INPUT_PULLUP takes default reading as 1023"
+              "text": "INPUT takes the default reading as 0 while INPUT_PULLUP takes default reading as 1023|||INPUT mặc định đọc là 0 còn INPUT_PULLUP mặc định đọc là 1023"
             },
             {
-              "text": "INPUT takes the default reading as 1023 while INPUT_PULLUP takes the default reading as 0|||INPUT takes the default reading as 1023 while INPUT_PULLUP takes the default reading as 0"
+              "text": "INPUT takes the default reading as 1023 while INPUT_PULLUP takes the default reading as 0|||INPUT mặc định đọc là 1023 còn INPUT_PULLUP mặc định đọc là 0"
             }
           ],
           "correctIndexes": [
@@ -193,16 +193,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE19/q8.png",
           "options": [
             {
-              "text": "Yes, only one software serial port is possible.|||Yes, only one software serial port is possible."
+              "text": "Yes, only one software serial port is possible.|||Có, nhưng chỉ 1 cổng."
             },
             {
-              "text": "Yes, but the maximum speed is limited to 9600 bps.|||Yes, but the maximum speed is limited to 9600 bps."
+              "text": "Yes, but the maximum speed is limited to 9600 bps.|||Có, nhưng tối đa 9600 bps."
             },
             {
-              "text": "No, software serial ports are limited to a single port.|||No, software serial ports are limited to a single port."
+              "text": "No, software serial ports are limited to a single port.|||Không, chỉ giới hạn 1 cổng duy nhất."
             },
             {
-              "text": "Yes, multiple software serial ports are possible with speeds up to 115200 bps.|||Yes, multiple software serial ports are possible with speeds up to 115200 bps."
+              "text": "Yes, multiple software serial ports are possible with speeds up to 115200 bps.|||Có, nhiều cổng với tốc độ tới 115200 bps."
             }
           ],
           "correctIndexes": [
@@ -361,16 +361,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE19/q15.png",
           "options": [
             {
-              "text": "By using an external circuit.|||By using an external circuit."
+              "text": "By using an external circuit.|||Bằng một mạch ngoài."
             },
             {
-              "text": "By using a digital-to-analog converter (DAC).|||By using a digital-to-analog converter (DAC)."
+              "text": "By using a digital-to-analog converter (DAC).|||Bằng bộ chuyển đổi số sang tương tự (DAC)."
             },
             {
-              "text": "By a process called analog-to-digital conversion (ADC) inside the microcontroller.|||By a process called analog-to-digital conversion (ADC) inside the microcontroller."
+              "text": "By a process called analog-to-digital conversion (ADC) inside the microcontroller.|||Bằng một quá trình gọi là chuyển đổi tương tự sang số (ADC) bên trong vi điều khiển."
             },
             {
-              "text": "By directly mapping the voltage to the digital value without conversion.|||By directly mapping the voltage to the digital value without conversion."
+              "text": "By directly mapping the voltage to the digital value without conversion.|||Bằng cách ánh xạ trực tiếp điện áp sang giá trị digital, không qua chuyển đổi."
             }
           ],
           "correctIndexes": [
@@ -385,16 +385,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE19/q16.png",
           "options": [
             {
-              "text": "Pulse Code Modulated Signal|||Pulse Code Modulated Signal"
+              "text": "Pulse Code Modulated Signal|||Điều chế mã xung"
             },
             {
               "text": "Frequency Modulated Signal|||Frequency Modulated Signal"
             },
             {
-              "text": "Pulse Width Modulated Signal|||Pulse Width Modulated Signal"
+              "text": "Pulse Width Modulated Signal|||Điều chế độ rộng xung"
             },
             {
-              "text": "Pulse Amplitude Modulated Signal|||Pulse Amplitude Modulated Signal"
+              "text": "Pulse Amplitude Modulated Signal|||Điều chế biên độ xung"
             }
           ],
           "correctIndexes": [
@@ -409,16 +409,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE19/q17.png",
           "options": [
             {
-              "text": "TX connects to pin 0 and RX pin connects to pin 1 on Arduino|||TX connects to pin 0 and RX pin connects to pin 1 on Arduino"
+              "text": "TX connects to pin 0 and RX pin connects to pin 1 on Arduino|||TX nối chân 0 và RX nối chân 1 trên Arduino"
             },
             {
-              "text": "TX connects to pin 1 and RX pin connects to pin 0 on Arduino|||TX connects to pin 1 and RX pin connects to pin 0 on Arduino"
+              "text": "TX connects to pin 1 and RX pin connects to pin 0 on Arduino|||TX nối chân 1 và RX nối chân 0 trên Arduino"
             },
             {
-              "text": "TX connects to pin 1 and TX pin connects to pin 0 on Arduino|||TX connects to pin 1 and TX pin connects to pin 0 on Arduino"
+              "text": "TX connects to pin 1 and TX pin connects to pin 0 on Arduino|||TX nối chân 1 và TX nối chân 0 trên Arduino"
             },
             {
-              "text": "RX connects to pin 1 and RX pin connects to pin 0 on Arduino|||RX connects to pin 1 and RX pin connects to pin 0 on Arduino"
+              "text": "RX connects to pin 1 and RX pin connects to pin 0 on Arduino|||RX nối chân 1 và RX nối chân 0 trên Arduino"
             }
           ],
           "correctIndexes": [
@@ -433,16 +433,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE19/q18.png",
           "options": [
             {
-              "text": "Send a signal to pin 40 on the Arduino board|||Send a signal to pin 40 on the Arduino board"
+              "text": "Send a signal to pin 40 on the Arduino board|||Gửi tín hiệu tới chân 40 trên Arduino"
             },
             {
-              "text": "Send a octal number of 40 through the Serial pins|||Send a octal number of 40 through the Serial pins"
+              "text": "Send a octal number of 40 through the Serial pins|||Gửi số bát phân 40 qua chân Serial"
             },
             {
-              "text": "Send a byte with value 40 through the Serial pins|||Send a byte with value 40 through the Serial pins"
+              "text": "Send a byte with value 40 through the Serial pins|||Gửi một byte có giá trị 40 qua chân Serial"
             },
             {
-              "text": "Send a hexadecimal number of 40 through the Serial pins|||Send a hexadecimal number of 40 through the Serial pins"
+              "text": "Send a hexadecimal number of 40 through the Serial pins|||Gửi số thập lục phân 40 qua chân Serial"
             }
           ],
           "correctIndexes": [
@@ -505,16 +505,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE19/q21.png",
           "options": [
             {
-              "text": "Send a signal to pin 40 on the Arduino board|||Send a signal to pin 40 on the Arduino board"
+              "text": "Send a signal to pin 40 on the Arduino board|||Gửi tín hiệu tới chân 40 trên Arduino"
             },
             {
-              "text": "Send a octal number of 40 through the Serial pins|||Send a octal number of 40 through the Serial pins"
+              "text": "Send a octal number of 40 through the Serial pins|||Gửi số bát phân 40 qua chân Serial"
             },
             {
-              "text": "Send a byte with value 40 through the Serial pins|||Send a byte with value 40 through the Serial pins"
+              "text": "Send a byte with value 40 through the Serial pins|||Gửi một byte có giá trị 40 qua chân Serial"
             },
             {
-              "text": "Send a hexadecimal number of 40 through the Serial pins|||Send a hexadecimal number of 40 through the Serial pins"
+              "text": "Send a hexadecimal number of 40 through the Serial pins|||Gửi số thập lục phân 40 qua chân Serial"
             }
           ],
           "correctIndexes": [
@@ -553,16 +553,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE19/q23.png",
           "options": [
             {
-              "text": "It will simplify security measures and reduce the need for big data analysis.|||It will simplify security measures and reduce the need for big data analysis."
+              "text": "It will simplify security measures and reduce the need for big data analysis.|||Đơn giản hoá bảo mật, giảm nhu cầu big data."
             },
             {
-              "text": "It will have no significant impact on employment as most jobs remain unchanged.|||It will have no significant impact on employment as most jobs remain unchanged."
+              "text": "It will have no significant impact on employment as most jobs remain unchanged.|||Không ảnh hưởng đáng kể việc làm."
             },
             {
-              "text": "It could introduce new security challenges, require advanced big data solutions, and potentially disrupt employment.|||It could introduce new security challenges, require advanced big data solutions, and potentially disrupt employment."
+              "text": "It could introduce new security challenges, require advanced big data solutions, and potentially disrupt employment.|||Tạo thách thức bảo mật mới, cần big data tiên tiến, có thể gián đoạn việc làm."
             },
             {
-              "text": "It will lead to reduced complexity in our daily lives and fewer security concerns.|||It will lead to reduced complexity in our daily lives and fewer security concerns."
+              "text": "It will lead to reduced complexity in our daily lives and fewer security concerns.|||Giảm phức tạp cuộc sống, ít lo bảo mật hơn."
             }
           ],
           "correctIndexes": [
@@ -604,7 +604,7 @@ export default {
               "text": "Computational Performance|||Computational Performance"
             },
             {
-              "text": "Interface with the user and the world|||Interface with the user and the world"
+              "text": "Interface with the user and the world|||Giao diện với người dùng và thế giới"
             },
             {
               "text": "Memory Capacity|||Memory Capacity"
@@ -676,13 +676,13 @@ export default {
               "text": "To encrypt data|||To encrypt data"
             },
             {
-              "text": "To select a path for traffic in a network|||To select a path for traffic in a network"
+              "text": "To select a path for traffic in a network|||Chọn đường đi cho lưu lượng mạng"
             },
             {
               "text": "To store data|||To store data"
             },
             {
-              "text": "To create new data paths|||To create new data paths"
+              "text": "To create new data paths|||Tạo đường dữ liệu mới"
             }
           ],
           "correctIndexes": [
@@ -697,16 +697,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE19/q29.png",
           "options": [
             {
-              "text": "Minimizing the physical size of data packets|||Minimizing the physical size of data packets"
+              "text": "Minimizing the physical size of data packets|||Giảm thiểu kích thước vật lý của gói dữ liệu"
             },
             {
-              "text": "Ensuring real-time data synchronization across devices|||Ensuring real-time data synchronization across devices"
+              "text": "Ensuring real-time data synchronization across devices|||Đảm bảo đồng bộ dữ liệu thời gian thực giữa các thiết bị"
             },
             {
-              "text": "Prioritizing graphical data over textual data|||Prioritizing graphical data over textual data"
+              "text": "Prioritizing graphical data over textual data|||Ưu tiên dữ liệu đồ hoạ hơn văn bản"
             },
             {
-              "text": "Creating aesthetically pleasing data visualizations|||Creating aesthetically pleasing data visualizations"
+              "text": "Creating aesthetically pleasing data visualizations|||Tạo hình ảnh trực quan dữ liệu đẹp mắt"
             }
           ],
           "correctIndexes": [
@@ -721,16 +721,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE19/q30.png",
           "options": [
             {
-              "text": "Implementing strict data type casting in all functions|||Implementing strict data type casting in all functions"
+              "text": "Implementing strict data type casting in all functions|||Áp dụng ép kiểu dữ liệu nghiêm ngặt trong mọi hàm"
             },
             {
-              "text": "Utilizing just-in-time compilation for all code|||Utilizing just-in-time compilation for all code"
+              "text": "Utilizing just-in-time compilation for all code|||Dùng biên dịch just-in-time cho toàn bộ code"
             },
             {
-              "text": "Employing data streaming and real-time processing frameworks|||Employing data streaming and real-time processing frameworks"
+              "text": "Employing data streaming and real-time processing frameworks|||Áp dụng luồng dữ liệu (streaming) và framework xử lý thời gian thực"
             },
             {
-              "text": "Using older data protocols to ensure compatibility|||Using older data protocols to ensure compatibility"
+              "text": "Using older data protocols to ensure compatibility|||Dùng giao thức dữ liệu cũ để đảm bảo tương thích"
             }
           ],
           "correctIndexes": [
@@ -745,16 +745,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE19/q31.png",
           "options": [
             {
-              "text": "They do not have security alerts.|||They do not have security alerts."
+              "text": "They do not have security alerts.|||Chúng không có cảnh báo bảo mật."
             },
             {
-              "text": "They are always on.|||They are always on."
+              "text": "They are always on.|||Chúng luôn bật."
             },
             {
-              "text": "They are always connected.|||They are always connected."
+              "text": "They are always connected.|||Chúng luôn kết nối."
             },
             {
-              "text": "They produce an event log|||They produce an event log"
+              "text": "They produce an event log|||Chúng tạo ra nhật ký sự kiện (event log)"
             }
           ],
           "correctIndexes": [
@@ -769,16 +769,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE19/q32.png",
           "options": [
             {
-              "text": "User can ensure security of collected data by encrypting it manually|||User can ensure security of collected data by encrypting it manually"
+              "text": "User can ensure security of collected data by encrypting it manually|||Người dùng có thể tự đảm bảo bảo mật bằng cách tự mã hoá thủ công"
             },
             {
-              "text": "User can sue data collecting agencies if their data is not held securely|||User can sue data collecting agencies if their data is not held securely"
+              "text": "User can sue data collecting agencies if their data is not held securely|||Người dùng có thể kiện đơn vị thu thập dữ liệu nếu dữ liệu không được giữ an toàn"
             },
             {
-              "text": "Users must rely on data collecting agencies to securely store and transmit their data|||Users must rely on data collecting agencies to securely store and transmit their data"
+              "text": "Users must rely on data collecting agencies to securely store and transmit their data|||Người dùng phải tin tưởng đơn vị thu thập dữ liệu để lưu trữ và truyền dữ liệu an toàn"
             },
             {
-              "text": "Most data gathered by IOT devices is safe because IOT devices are not a target of hackers|||Most data gathered by IOT devices is safe because IOT devices are not a target of hackers"
+              "text": "Most data gathered by IOT devices is safe because IOT devices are not a target of hackers|||Hầu hết dữ liệu IoT thu thập là an toàn vì thiết bị IoT không phải mục tiêu hacker"
             }
           ],
           "correctIndexes": [
@@ -913,16 +913,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE19/q38.png",
           "options": [
             {
-              "text": "By using a single protocol for all devices|||By using a single protocol for all devices"
+              "text": "By using a single protocol for all devices|||Dùng một giao thức duy nhất"
             },
             {
-              "text": "By connecting all devices directly to the internet|||By connecting all devices directly to the internet"
+              "text": "By connecting all devices directly to the internet|||Kết nối mọi thiết bị trực tiếp internet"
             },
             {
-              "text": "By designing a mesh network topology|||By designing a mesh network topology"
+              "text": "By designing a mesh network topology|||Thiết kế mạng mesh"
             },
             {
-              "text": "By using the highest data rate possible|||By using the highest data rate possible"
+              "text": "By using the highest data rate possible|||Dùng tốc độ dữ liệu cao nhất"
             }
           ],
           "correctIndexes": [
@@ -937,16 +937,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE19/q39.png",
           "options": [
             {
-              "text": "The color depth of the display|||The color depth of the display"
+              "text": "The color depth of the display|||Độ sâu màu của màn hình"
             },
             {
-              "text": "The refresh rate of the display|||The refresh rate of the display"
+              "text": "The refresh rate of the display|||Tần số làm mới của màn hình"
             },
             {
-              "text": "The precision of the sensor data|||The precision of the sensor data"
+              "text": "The precision of the sensor data|||Độ chính xác của dữ liệu cảm biến"
             },
             {
-              "text": "The size of the code|||The size of the code"
+              "text": "The size of the code|||Kích thước code"
             }
           ],
           "correctIndexes": [
@@ -997,7 +997,7 @@ export default {
               "text": "Text editor|||Text editor"
             },
             {
-              "text": "None of the others|||None of the others"
+              "text": "None of the others|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
@@ -1156,16 +1156,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE19/q48.png",
           "options": [
             {
-              "text": "To ground the Arduino board|||To ground the Arduino board"
+              "text": "To ground the Arduino board|||Để nối đất board Arduino"
             },
             {
-              "text": "To power the Arduino board|||To power the Arduino board"
+              "text": "To power the Arduino board|||Để cấp nguồn cho board Arduino"
             },
             {
               "text": "To provide a 5V output|||To provide a 5V output"
             },
             {
-              "text": "Is used for plugging in 3V supply|||Is used for plugging in 3V supply"
+              "text": "Is used for plugging in 3V supply|||Dùng để cắm nguồn 3V"
             }
           ],
           "correctIndexes": [
@@ -1183,13 +1183,13 @@ export default {
               "text": "To display information|||To display information"
             },
             {
-              "text": "To interact with the physical world|||To interact with the physical world"
+              "text": "To interact with the physical world|||Tương tác với thế giới vật lý"
             },
             {
-              "text": "To improve battery life|||To improve battery life"
+              "text": "To improve battery life|||Cải thiện tuổi thọ pin"
             },
             {
-              "text": "To enhance audio quality|||To enhance audio quality"
+              "text": "To enhance audio quality|||Nâng cao chất lượng âm thanh"
             }
           ],
           "correctIndexes": [

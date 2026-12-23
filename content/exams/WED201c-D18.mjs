@@ -322,7 +322,7 @@ export default {
               "text": "width / height|||width / height"
             },
             {
-              "text": "width / height / border / padding|||width / height / border / padding"
+              "text": "width / height / border / padding|||chiều rộng (width) / chiều cao (height) / viền (border) / khoảng đệm (padding)"
             }
           ],
           "correctIndexes": [

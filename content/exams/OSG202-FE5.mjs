@@ -367,7 +367,7 @@ export default {
               "text": "First-Come, First-Served|||First-Come, First-Served"
             },
             {
-              "text": "Shortest remaining time next|||Shortest remaining time next"
+              "text": "Shortest remaining time next|||Shortest Remaining Time Next (thời gian còn lại ngắn nhất kế tiếp)"
             },
             {
               "text": "Shortest used time|||Shortest used time"

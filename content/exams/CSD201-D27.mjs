@@ -121,16 +121,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D27/q5.png",
           "options": [
             {
-              "text": "In all cases the insertion sort is O(n^2).|||In all cases the insertion sort is O(n^2)."
+              "text": "In all cases the insertion sort is O(n^2).|||Trong mọi trường hợp, insertion sort là O(n^2)."
             },
             {
-              "text": "The complexity of insertion sort is O(n^2), in the best case it is O(n).|||The complexity of insertion sort is O(n^2), in the best case it is O(n)."
+              "text": "The complexity of insertion sort is O(n^2), in the best case it is O(n).|||Độ phức tạp của sắp xếp chèn là O(n^2), trường hợp tốt nhất là O(n)."
             },
             {
-              "text": "The complexity of insertion sort is O(nlog n), in the best case it is O(n).|||The complexity of insertion sort is O(nlog n), in the best case it is O(n)."
+              "text": "The complexity of insertion sort is O(nlog n), in the best case it is O(n).|||Độ phức tạp của sắp xếp chèn là O(nlog n), trường hợp tốt nhất là O(n)."
             },
             {
-              "text": "The complexity of insertion sort is O(n^2), in the best case it is O(nlog n).|||The complexity of insertion sort is O(n^2), in the best case it is O(nlog n)."
+              "text": "The complexity of insertion sort is O(n^2), in the best case it is O(nlog n).|||Độ phức tạp của sắp xếp chèn là O(n^2), trường hợp tốt nhất là O(nlog n)."
             }
           ],
           "correctIndexes": [
@@ -169,16 +169,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D27/q7.png",
           "options": [
             {
-              "text": "Each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||Each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys"
+              "text": "Each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||Mỗi vị trí của bảng được gắn với một danh sách liên kết hoặc một chuỗi cấu trúc mà trường info lưu khoá hoặc tham chiếu tới khoá"
             },
             {
-              "text": "The collision is resolved by finding an available table entry other than the position to which the colliding key is originally hashed|||The collision is resolved by finding an available table entry other than the position to which the colliding key is originally hashed"
+              "text": "The collision is resolved by finding an available table entry other than the position to which the colliding key is originally hashed|||Đụng độ được giải quyết bằng cách tìm một ô trống khác trong bảng, khác với vị trí mà khoá đụng độ ban đầu được băm tới"
             },
             {
-              "text": "The collision is resolved by finding a free memory area to store any collision|||The collision is resolved by finding a free memory area to store any collision"
+              "text": "The collision is resolved by finding a free memory area to store any collision|||Đụng độ được giải quyết bằng cách tìm một vùng nhớ trống để lưu bất kỳ đụng độ nào"
             },
             {
-              "text": "A free memory area is opened for storing keys|||A free memory area is opened for storing keys"
+              "text": "A free memory area is opened for storing keys|||Một vùng nhớ trống được mở ra để lưu các khoá"
             }
           ],
           "correctIndexes": [
@@ -404,16 +404,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D27/q17.png",
           "options": [
             {
-              "text": "Both best and worst cases are O(n^2)|||Both best and worst cases are O(n^2)"
+              "text": "Both best and worst cases are O(n^2)|||Cả trường hợp tốt nhất và xấu nhất đều là O(n^2)"
             },
             {
-              "text": "The best case is O(n), and the worst case is O(n^2)|||The best case is O(n), and the worst case is O(n^2)"
+              "text": "The best case is O(n), and the worst case is O(n^2)|||Trường hợp tốt nhất là O(n), trường hợp xấu nhất là O(n^2)"
             },
             {
-              "text": "The best case is O(n), and the average case is O(nlogn)|||The best case is O(n), and the average case is O(nlogn)"
+              "text": "The best case is O(n), and the average case is O(nlogn)|||Trường hợp tốt nhất là O(n), trường hợp trung bình là O(nlogn)"
             },
             {
-              "text": "The best case is O(n), and the average case is O(n^2)|||The best case is O(n), and the average case is O(n^2)"
+              "text": "The best case is O(n), and the average case is O(n^2)|||Trường hợp tốt nhất là O(n), trường hợp trung bình là O(n^2)"
             }
           ],
           "correctIndexes": [
@@ -494,16 +494,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D27/q21.png",
           "options": [
             {
-              "text": "There is no difference between a recursive method and a non-recursive method.|||There is no difference between a recursive method and a non-recursive method."
+              "text": "There is no difference between a recursive method and a non-recursive method.|||Không có sự khác biệt nào giữa một phương thức đệ quy và một phương thức không đệ quy."
             },
             {
-              "text": "For a recursive method to terminate there must be one or more steps.|||For a recursive method to terminate there must be one or more steps."
+              "text": "For a recursive method to terminate there must be one or more steps.|||Để một phương thức đệ quy dừng lại thì phải có một hoặc nhiều bước."
             },
             {
-              "text": "For a recursive method to terminate there must be one or more limit conditions.|||For a recursive method to terminate there must be one or more limit conditions."
+              "text": "For a recursive method to terminate there must be one or more limit conditions.|||Để một phương thức đệ quy dừng lại thì phải có một hoặc nhiều điều kiện giới hạn."
             },
             {
-              "text": "A recursive method is a method that invokes itself directly or indirectly. For a recursive method to terminate there must be one or more base cases.|||A recursive method is a method that invokes itself directly or indirectly. For a recursive method to terminate there must be one or more base cases."
+              "text": "A recursive method is a method that invokes itself directly or indirectly. For a recursive method to terminate there must be one or more base cases.|||Phương thức đệ quy là phương thức tự gọi lại chính nó trực tiếp hoặc gián tiếp. Để nó dừng lại thì phải có một hoặc nhiều trường hợp cơ sở (base case)."
             }
           ],
           "correctIndexes": [
@@ -686,13 +686,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D27/q29.png",
           "options": [
             {
-              "text": "In chaining, each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||In chaining, each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys"
+              "text": "In chaining, each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||Trong chaining, mỗi vị trí của bảng được gắn với một danh sách liên kết hoặc chuỗi cấu trúc mà trường info lưu khoá hoặc tham chiếu tới khoá"
             },
             {
-              "text": "In chaining, only some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||In chaining, only some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys"
+              "text": "In chaining, only some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||Trong chaining, chỉ một số vị trí của bảng được gắn với một danh sách liên kết hoặc chuỗi cấu trúc mà trường info lưu khoá hoặc tham chiếu tới khoá"
             },
             {
-              "text": "In chaining, the linked-list is used instead of array for a hash table|||In chaining, the linked-list is used instead of array for a hash table"
+              "text": "In chaining, the linked-list is used instead of array for a hash table|||Trong chaining, danh sách liên kết được dùng thay cho mảng đối với bảng băm"
             },
             {
               "text": "None of others|||None of others"

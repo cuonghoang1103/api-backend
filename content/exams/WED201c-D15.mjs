@@ -292,7 +292,7 @@ export default {
               "text": "Data type definition|||Data type definition"
             },
             {
-              "text": "Define type of data|||Define type of data"
+              "text": "Define type of data|||Xác định kiểu dữ liệu"
             },
             {
               "text": "Document type definition|||Document type definition"
@@ -322,7 +322,7 @@ export default {
               "text": "width / height|||width / height"
             },
             {
-              "text": "width / height / border / padding|||width / height / border / padding"
+              "text": "width / height / border / padding|||chiều rộng (width) / chiều cao (height) / viền (border) / khoảng đệm (padding)"
             }
           ],
           "correctIndexes": [
@@ -394,7 +394,7 @@ export default {
               "text": "sort(order)|||sort(order)"
             },
             {
-              "text": "None of the others|||None of the others"
+              "text": "None of the others|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [

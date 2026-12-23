@@ -388,13 +388,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE13/q16.png",
           "options": [
             {
-              "text": "Speed, True, Diversity, Amount|||Speed, True, Diversity, Amount"
+              "text": "Speed, True, Diversity, Amount|||Tốc độ (Speed), Đúng (True), Đa dạng (Diversity), Số lượng (Amount)"
             },
             {
-              "text": "Vast, Velocity, Variance, Verified|||Vast, Velocity, Variance, Verified"
+              "text": "Vast, Velocity, Variance, Verified|||Rộng lớn (Vast), Tốc độ (Velocity), Phương sai (Variance), Đã kiểm chứng (Verified)"
             },
             {
-              "text": "Volume, Velocity, Variety, Veracity|||Volume, Velocity, Variety, Veracity"
+              "text": "Volume, Velocity, Variety, Veracity|||Khối lượng (Volume), Tốc độ (Velocity), Đa dạng (Variety), Độ xác thực (Veracity)."
             }
           ],
           "correctIndexes": [

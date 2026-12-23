@@ -412,7 +412,7 @@ export default {
               "text": "fruit_3|||fruit_3"
             },
             {
-              "text": "None of the others|||None of the others"
+              "text": "None of the others|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
@@ -1285,7 +1285,7 @@ export default {
               "text": "style=newvalue|||style=newvalue"
             },
             {
-              "text": "None of the others|||None of the others"
+              "text": "None of the others|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [

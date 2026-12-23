@@ -954,16 +954,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D1/q39.png",
           "options": [
             {
-              "text": "Atomicity, Consistency, Isolation, Durability|||Atomicity, Consistency, Isolation, Durability"
+              "text": "Atomicity, Consistency, Isolation, Durability|||Atomicity (tính nguyên tử). Consistency (tính nhất quán). Isolation (tính cô lập). Durability (tính bền vững)"
             },
             {
-              "text": "Atomicity, Consistency, Interpolate, Database|||Atomicity, Consistency, Interpolate, Database"
+              "text": "Atomicity, Consistency, Interpolate, Database|||Tính nguyên tử (Atomicity), Tính nhất quán (Consistency), Nội suy (Interpolate), Cơ sở dữ liệu (Database)"
             },
             {
-              "text": "Atomicity, Consistency, Inconsistent, Durability|||Atomicity, Consistency, Inconsistent, Durability"
+              "text": "Atomicity, Consistency, Inconsistent, Durability|||Tính nguyên tử (Atomicity), Tính nhất quán (Consistency), Không nhất quán (Inconsistent), Tính bền vững (Durability)"
             },
             {
-              "text": "Automatic, Concurrent, Inconsistent, Deadlock-freedom|||Automatic, Concurrent, Inconsistent, Deadlock-freedom"
+              "text": "Automatic, Concurrent, Inconsistent, Deadlock-freedom|||Tự động (Automatic), Đồng thời (Concurrent), Không nhất quán (Inconsistent), Không deadlock (Deadlock-freedom)"
             }
           ],
           "correctIndexes": [
@@ -1005,13 +1005,13 @@ export default {
               "text": "View, User-defined function|||View, User-defined function"
             },
             {
-              "text": "User-defined function, Store Procedure|||User-defined function, Store Procedure"
+              "text": "User-defined function, Store Procedure|||Hàm do người dùng định nghĩa, Thủ tục lưu trữ (Store Procedure)"
             },
             {
-              "text": "Store Procedure, Trigger, View|||Store Procedure, Trigger, View"
+              "text": "Store Procedure, Trigger, View|||Thủ tục lưu trữ, Trigger, View"
             },
             {
-              "text": "User-defined function, Store Procedure, Trigger|||User-defined function, Store Procedure, Trigger"
+              "text": "User-defined function, Store Procedure, Trigger|||Hàm do người dùng định nghĩa, Thủ tục lưu trữ, Trigger"
             },
             {
               "text": "All of the mentioned answers are wrong|||Tất cả các đáp án trên đều sai"

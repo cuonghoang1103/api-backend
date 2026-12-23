@@ -167,16 +167,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE17/q7.png",
           "options": [
             {
-              "text": "Login Browse Basket Checkout Basket Logout.|||Login Browse Basket Checkout Basket Logout."
+              "text": "Login Browse Basket Checkout Basket Logout.|||Đăng nhập, Xem hàng, Giỏ hàng, Thanh toán, Giỏ hàng, Đăng xuất (Login Browse Basket Checkout Basket Logout)."
             },
             {
-              "text": "Login Browse Basket Browse Basket Checkout Pay Logout.|||Login Browse Basket Browse Basket Checkout Pay Logout."
+              "text": "Login Browse Basket Browse Basket Checkout Pay Logout.|||Đăng nhập, Xem hàng, Giỏ hàng, Xem hàng, Giỏ hàng, Thanh toán, Trả tiền, Đăng xuất (Login Browse Basket Browse Basket Checkout Pay Logout)."
             },
             {
-              "text": "Login Browse Basket Checkout Pay Logout.|||Login Browse Basket Checkout Pay Logout."
+              "text": "Login Browse Basket Checkout Pay Logout.|||Đăng nhập, Xem hàng, Giỏ hàng, Thanh toán, Trả tiền, Đăng xuất (Login Browse Basket Checkout Pay Logout)."
             },
             {
-              "text": "Login Browse Basket Checkout Basket Checkout Pay Logout.|||Login Browse Basket Checkout Basket Checkout Pay Logout."
+              "text": "Login Browse Basket Checkout Basket Checkout Pay Logout.|||Đăng nhập, Xem hàng, Giỏ hàng, Thanh toán, Giỏ hàng, Thanh toán, Trả tiền, Đăng xuất (Login Browse Basket Checkout Basket Checkout Pay Logout)."
             }
           ],
           "correctIndexes": [
@@ -1289,10 +1289,10 @@ export default {
               "text": "Plan, Do, Correct, Act|||Plan, Do, Correct, Act"
             },
             {
-              "text": "Plan, Debug, Check, Act|||Plan, Debug, Check, Act"
+              "text": "Plan, Debug, Check, Act|||Lập kế hoạch (Plan), Gỡ lỗi (Debug), Kiểm tra (Check), Hành động (Act)"
             },
             {
-              "text": "Plan, Do, Check, Accept|||Plan, Do, Check, Accept"
+              "text": "Plan, Do, Check, Accept|||Lập kế hoạch (Plan), Thực hiện (Do), Kiểm tra (Check), Chấp nhận (Accept)"
             }
           ],
           "correctIndexes": [

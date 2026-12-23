@@ -49,16 +49,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D1/q2.png",
           "options": [
             {
-              "text": "It inserts new node with value x before the node p.|||It inserts new node with value x before the node p."
+              "text": "It inserts new node with value x before the node p.|||Nó chèn node mới giá trị x trước node p."
             },
             {
-              "text": "It inserts new node with value x after the node p.|||It inserts new node with value x after the node p."
+              "text": "It inserts new node with value x after the node p.|||Nó chèn node mới giá trị x sau node p."
             },
             {
-              "text": "It replaces the node p with new node with value x.|||It replaces the node p with new node with value x."
+              "text": "It replaces the node p with new node with value x.|||Nó thay node p bằng node mới giá trị x."
             },
             {
-              "text": "It creates new node with value x at the end of the list.|||It creates new node with value x at the end of the list."
+              "text": "It creates new node with value x at the end of the list.|||Nó tạo node mới giá trị x ở cuối danh sách."
             }
           ],
           "correctIndexes": [
@@ -73,16 +73,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D1/q3.png",
           "options": [
             {
-              "text": "It deletes the node p.|||It deletes the node p."
+              "text": "It deletes the node p.|||Nó xoá nút p."
             },
             {
-              "text": "It deletes the node before p.|||It deletes the node before p."
+              "text": "It deletes the node before p.|||Nó xoá nút đứng trước p."
             },
             {
-              "text": "It deletes the node after p.|||It deletes the node after p."
+              "text": "It deletes the node after p.|||Nó xoá nút đứng sau p."
             },
             {
-              "text": "It does not make any change on the list.|||It does not make any change on the list."
+              "text": "It does not make any change on the list.|||Nó không làm thay đổi gì trên danh sách."
             }
           ],
           "correctIndexes": [
@@ -427,16 +427,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D1/q18.png",
           "options": [
             {
-              "text": "Every recursive function must have exactly one base case.|||Every recursive function must have exactly one base case."
+              "text": "Every recursive function must have exactly one base case.|||Mọi hàm đệ quy phải có đúng một trường hợp cơ sở (base case)."
             },
             {
-              "text": "Every recursive function must have at least one base case.|||Every recursive function must have at least one base case."
+              "text": "Every recursive function must have at least one base case.|||Mọi hàm đệ quy phải có ít nhất một trường hợp cơ sở (base case)."
             },
             {
-              "text": "In recursive function the base cases may be absent.|||In recursive function the base cases may be absent."
+              "text": "In recursive function the base cases may be absent.|||Trong hàm đệ quy, trường hợp cơ sở có thể vắng mặt."
             },
             {
-              "text": "In recursive function only the general (recursive) case must be appeared.|||In recursive function only the general (recursive) case must be appeared."
+              "text": "In recursive function only the general (recursive) case must be appeared.|||Trong hàm đệ quy chỉ cần có trường hợp tổng quát (đệ quy)."
             }
           ],
           "correctIndexes": [
@@ -451,10 +451,10 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D1/q19.png",
           "options": [
             {
-              "text": "Tail recursion is a special case of recursion in which the first operation of the function, is a recursive call.|||Tail recursion is a special case of recursion in which the first operation of the function, is a recursive call."
+              "text": "Tail recursion is a special case of recursion in which the first operation of the function, is a recursive call.|||Đệ quy đuôi là trường hợp đặc biệt của đệ quy, trong đó thao tác đầu tiên của hàm là một lời gọi đệ quy."
             },
             {
-              "text": "Tail recursion is a special case of recursion in which the last operation of the function, the tail call, is a recursive call.|||Tail recursion is a special case of recursion in which the last operation of the function, the tail call, is a recursive call."
+              "text": "Tail recursion is a special case of recursion in which the last operation of the function, the tail call, is a recursive call.|||Đệ quy đuôi là trường hợp đặc biệt của đệ quy, trong đó thao tác cuối cùng của hàm (lời gọi đuôi) là một lời gọi đệ quy."
             }
           ],
           "correctIndexes": [
@@ -568,16 +568,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D1/q24.png",
           "options": [
             {
-              "text": "Every complete binary tree is also a full binary tree.|||Every complete binary tree is also a full binary tree."
+              "text": "Every complete binary tree is also a full binary tree.|||Mọi cây nhị phân hoàn chỉnh (complete) đều là cây nhị phân đầy đủ (full)."
             },
             {
-              "text": "Every binary tree is either complete or full.|||Every binary tree is either complete or full."
+              "text": "Every binary tree is either complete or full.|||Mọi cây nhị phân đều hoặc hoàn chỉnh (complete) hoặc đầy đủ (full)."
             },
             {
-              "text": "Every full binary tree is also a complete binary tree.|||Every full binary tree is also a complete binary tree."
+              "text": "Every full binary tree is also a complete binary tree.|||Mọi cây nhị phân đầy đủ (full) đều là cây nhị phân hoàn chỉnh (complete)."
             },
             {
-              "text": "No binary tree is both complete and full.|||No binary tree is both complete and full."
+              "text": "No binary tree is both complete and full.|||Không cây nhị phân nào vừa hoàn chỉnh vừa đầy đủ."
             }
           ],
           "correctIndexes": [
@@ -955,16 +955,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D1/q40.png",
           "options": [
             {
-              "text": "In all cases the selection sort is $O(n^2)$.|||In all cases the selection sort is $O(n^2)$."
+              "text": "In all cases the selection sort is $O(n^2)$.|||Trong mọi trường hợp, selection sort là $O(n^2)$."
             },
             {
-              "text": "In the worst case the selection sort is $O(n^2)$, in the best case it is $O(n)$.|||In the worst case the selection sort is $O(n^2)$, in the best case it is $O(n)$."
+              "text": "In the worst case the selection sort is $O(n^2)$, in the best case it is $O(n)$.|||Trường hợp xấu nhất selection sort là $O(n^2)$, trường hợp tốt nhất là $O(n)$."
             },
             {
-              "text": "In the worst case the selection sort is $O(n^2)$, in the best case it is $O(n\\log n)$.|||In the worst case the selection sort is $O(n^2)$, in the best case it is $O(n\\log n)$."
+              "text": "In the worst case the selection sort is $O(n^2)$, in the best case it is $O(n\\log n)$.|||Trường hợp xấu nhất selection sort là $O(n^2)$, trường hợp tốt nhất là $O(n\\log n)$."
             },
             {
-              "text": "In the average case the selection sort is $O(n^2)$, in the best case it is $O(n\\log n)$.|||In the average case the selection sort is $O(n^2)$, in the best case it is $O(n\\log n)$."
+              "text": "In the average case the selection sort is $O(n^2)$, in the best case it is $O(n\\log n)$.|||Trường hợp trung bình selection sort là $O(n^2)$, trường hợp tốt nhất là $O(n\\log n)$."
             }
           ],
           "correctIndexes": [
@@ -979,16 +979,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D1/q41.png",
           "options": [
             {
-              "text": "In all cases the insertion sort is $O(n^2)$.|||In all cases the insertion sort is $O(n^2)$."
+              "text": "In all cases the insertion sort is $O(n^2)$.|||Trong mọi trường hợp, insertion sort là $O(n^2)$."
             },
             {
-              "text": "The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n)$.|||The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n)$."
+              "text": "The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n)$.|||Độ phức tạp của insertion sort là $O(n^2)$, ở trường hợp tốt nhất là $O(n)$."
             },
             {
-              "text": "The complexity of insertion sort is $O(n\\log n)$, in the best case it is $O(n)$.|||The complexity of insertion sort is $O(n\\log n)$, in the best case it is $O(n)$."
+              "text": "The complexity of insertion sort is $O(n\\log n)$, in the best case it is $O(n)$.|||Độ phức tạp của insertion sort là $O(n\\log n)$, ở trường hợp tốt nhất là $O(n)$."
             },
             {
-              "text": "The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n\\log n)$.|||The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n\\log n)$."
+              "text": "The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n\\log n)$.|||Độ phức tạp của insertion sort là $O(n^2)$, ở trường hợp tốt nhất là $O(n\\log n)$."
             }
           ],
           "correctIndexes": [
@@ -1003,16 +1003,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D1/q42.png",
           "options": [
             {
-              "text": "The best case is $O(n)$, and the worst case is $O(n^2)$|||The best case is $O(n)$, and the worst case is $O(n^2)$"
+              "text": "The best case is $O(n)$, and the worst case is $O(n^2)$|||Trường hợp tốt nhất là $O(n)$, trường hợp xấu nhất là $O(n^2)$"
             },
             {
-              "text": "The best case is $O(n)$, and the worst case is $O(n\\log n)$|||The best case is $O(n)$, and the worst case is $O(n\\log n)$"
+              "text": "The best case is $O(n)$, and the worst case is $O(n\\log n)$|||Trường hợp tốt nhất là $O(n)$, trường hợp xấu nhất là $O(n\\log n)$"
             },
             {
-              "text": "Best case is $O(n\\log n)$, the worst case is $O(n^2)$|||Best case is $O(n\\log n)$, the worst case is $O(n^2)$"
+              "text": "Best case is $O(n\\log n)$, the worst case is $O(n^2)$|||Trường hợp tốt nhất là $O(n\\log n)$, trường hợp xấu nhất là $O(n^2)$"
             },
             {
-              "text": "Both best and worst cases are $O(n\\log n)$|||Both best and worst cases are $O(n\\log n)$"
+              "text": "Both best and worst cases are $O(n\\log n)$|||Cả trường hợp tốt nhất và xấu nhất đều là $O(n\\log n)$"
             }
           ],
           "correctIndexes": [
@@ -1027,16 +1027,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D1/q43.png",
           "options": [
             {
-              "text": "Each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||Each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys"
+              "text": "Each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||Mỗi vị trí của bảng được gắn với một danh sách liên kết hoặc một chuỗi cấu trúc mà trường info lưu khoá hoặc tham chiếu tới khoá"
             },
             {
-              "text": "The collision is resolved by finding an available table entry other than the position to which the colliding key is originally hashed|||The collision is resolved by finding an available table entry other than the position to which the colliding key is originally hashed"
+              "text": "The collision is resolved by finding an available table entry other than the position to which the colliding key is originally hashed|||Đụng độ được giải quyết bằng cách tìm một ô trống khác trong bảng, khác với vị trí mà khoá đụng độ ban đầu được băm tới"
             },
             {
-              "text": "The collision is resolved by finding a free memory area to store any collision|||The collision is resolved by finding a free memory area to store any collision"
+              "text": "The collision is resolved by finding a free memory area to store any collision|||Đụng độ được giải quyết bằng cách tìm một vùng nhớ trống để lưu bất kỳ đụng độ nào"
             },
             {
-              "text": "A free memory area is opened for storing keys|||A free memory area is opened for storing keys"
+              "text": "A free memory area is opened for storing keys|||Một vùng nhớ trống được mở ra để lưu các khoá"
             }
           ],
           "correctIndexes": [
@@ -1099,13 +1099,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D1/q46.png",
           "options": [
             {
-              "text": "In chaining, some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||In chaining, some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys"
+              "text": "In chaining, some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||Trong nối chuỗi, một số vị trí của bảng gắn với một danh sách liên kết hoặc chuỗi cấu trúc mà trường info lưu khoá hoặc tham chiếu tới khoá"
             },
             {
-              "text": "In this method, the table can never overflow if free memory is available, because the linked list is extendible.|||In this method, the table can never overflow if free memory is available, because the linked list is extendible."
+              "text": "In this method, the table can never overflow if free memory is available, because the linked list is extendible.|||Với phương pháp này, bảng không bao giờ tràn nếu còn bộ nhớ trống, vì danh sách liên kết có thể mở rộng."
             },
             {
-              "text": "In chaining, the linked-list is used instead of array for a hash table|||In chaining, the linked-list is used instead of array for a hash table"
+              "text": "In chaining, the linked-list is used instead of array for a hash table|||Trong chaining, danh sách liên kết được dùng thay cho mảng đối với bảng băm"
             },
             {
               "text": "None of others|||None of others"

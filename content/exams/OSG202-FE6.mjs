@@ -319,7 +319,7 @@ export default {
               "text": "Shortest Job First|||Shortest Job First"
             },
             {
-              "text": "Shortest Remaining Time Next|||Shortest Remaining Time Next"
+              "text": "Shortest Remaining Time Next|||Shortest Remaining Time Next (thời gian còn lại ngắn nhất kế tiếp)"
             },
             {
               "text": "Round-Robin|||Round-Robin"

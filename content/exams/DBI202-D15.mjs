@@ -145,16 +145,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D15/q6.png",
           "options": [
             {
-              "text": "Atomicity, consistency, isolation, database|||Atomicity, consistency, isolation, database"
+              "text": "Atomicity, consistency, isolation, database|||Tính nguyên tử (Atomicity), tính nhất quán (consistency), tính cô lập (isolation), cơ sở dữ liệu (database)"
             },
             {
-              "text": "Atomicity, consistency, isolation, durability|||Atomicity, consistency, isolation, durability"
+              "text": "Atomicity, consistency, isolation, durability|||Atomicity (tính nguyên tử). Consistency (tính nhất quán). Isolation (tính cô lập). Durability (tính bền vững)"
             },
             {
-              "text": "Atomicity, consistency, inconsistent, durability|||Atomicity, consistency, inconsistent, durability"
+              "text": "Atomicity, consistency, inconsistent, durability|||Tính nguyên tử (Atomicity), Tính nhất quán (Consistency), Không nhất quán (Inconsistent), Tính bền vững (Durability)"
             },
             {
-              "text": "Atomicity, concurrency, isolation, durability|||Atomicity, concurrency, isolation, durability"
+              "text": "Atomicity, concurrency, isolation, durability|||Tính nguyên tử (Atomicity), tính đồng thời (concurrency), tính cô lập (isolation), tính bền vững (durability)"
             }
           ],
           "correctIndexes": [

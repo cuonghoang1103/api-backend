@@ -910,16 +910,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D13/q38.png",
           "options": [
             {
-              "text": "Atomicity, Consistency, Isolation, Durability|||Atomicity, Consistency, Isolation, Durability"
+              "text": "Atomicity, Consistency, Isolation, Durability|||Atomicity (tính nguyên tử). Consistency (tính nhất quán). Isolation (tính cô lập). Durability (tính bền vững)"
             },
             {
-              "text": "Association, Concurrency, Integrity, Database|||Association, Concurrency, Integrity, Database"
+              "text": "Association, Concurrency, Integrity, Database|||Liên kết (Association), Đồng thời (Concurrency), Toàn vẹn (Integrity), Cơ sở dữ liệu (Database)"
             },
             {
-              "text": "Aggregate, Criteria, Index, Delete|||Aggregate, Criteria, Index, Delete"
+              "text": "Aggregate, Criteria, Index, Delete|||Tổng hợp (Aggregate), Tiêu chí (Criteria), Chỉ mục (Index), Xoá (Delete)"
             },
             {
-              "text": "All Columns, Insertion, Deletion|||All Columns, Insertion, Deletion"
+              "text": "All Columns, Insertion, Deletion|||Tất cả các cột, Chèn, Xoá"
             }
           ],
           "correctIndexes": [

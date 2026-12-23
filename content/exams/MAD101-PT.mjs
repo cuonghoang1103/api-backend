@@ -247,13 +247,13 @@ export default {
           "prompt": "Which of the following words indicates the universal quantifier ($\\forall$)?|||Từ nào sau đây chỉ lượng từ phổ dụng ($\\forall$)?",
           "options": [
             {
-              "text": "Every, all, arbitrary, each|||Every, all, arbitrary, each"
+              "text": "Every, all, arbitrary, each|||Mọi (every), tất cả (all), tuỳ ý (arbitrary), mỗi (each)"
             },
             {
-              "text": "Every, all, few, many|||Every, all, few, many"
+              "text": "Every, all, few, many|||Mọi (every), tất cả (all), một ít (few), nhiều (many)"
             },
             {
-              "text": "Every, all, some, each|||Every, all, some, each"
+              "text": "Every, all, some, each|||Mọi (every), tất cả (all), một số (some), mỗi (each)"
             },
             {
               "text": "None of the other choices is correct.|||Không đáp án nào đúng."
@@ -696,13 +696,13 @@ export default {
           "prompt": "Suppose that the variable x represents students, $F(x)$ means \"x is a freshman\", and $M(x)$ means \"x is a math major\". Translate $\\forall x(M(x) \\to F(x))$ into an English statement.|||Giả sử biến x đại diện sinh viên, $F(x)$ là \"x là sinh viên năm nhất\", $M(x)$ là \"x là sinh viên chuyên ngành toán\". Dịch $\\forall x(M(x) \\to F(x))$ sang câu tiếng Anh.",
           "options": [
             {
-              "text": "No math major is a freshman|||No math major is a freshman"
+              "text": "No math major is a freshman|||Không sinh viên ngành toán nào là sinh viên năm nhất"
             },
             {
-              "text": "Every math major is a freshman|||Every math major is a freshman"
+              "text": "Every math major is a freshman|||Mọi sinh viên ngành toán đều là sinh viên năm nhất"
             },
             {
-              "text": "Some freshmen are math majors|||Some freshmen are math majors"
+              "text": "Some freshmen are math majors|||Một số sinh viên năm nhất học ngành toán"
             },
             {
               "text": "None of these|||None of these"

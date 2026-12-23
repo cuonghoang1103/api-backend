@@ -49,16 +49,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE33/q2.png",
           "options": [
             {
-              "text": "The code will not compile because the classes are nested to more than one level|||The code will not compile because the classes are nested to more than one level"
+              "text": "The code will not compile because the classes are nested to more than one level|||Mã không biên dịch được vì các lớp lồng nhau quá một cấp"
             },
             {
-              "text": "The code will not compile because class two is marked as private|||The code will not compile because class two is marked as private"
+              "text": "The code will not compile because class two is marked as private|||Mã không biên dịch được vì lớp two để private"
             },
             {
-              "text": "The code will compile and output the string two at runtime|||The code will compile and output the string two at runtime"
+              "text": "The code will compile and output the string two at runtime|||Mã biên dịch được và in ra chuỗi two khi chạy"
             },
             {
-              "text": "The code will compile without error|||The code will compile without error"
+              "text": "The code will compile without error|||Mã biên dịch không lỗi"
             }
           ],
           "correctIndexes": [
@@ -103,7 +103,7 @@ export default {
               "text": "super(name);|||super(name);"
             },
             {
-              "text": "all above options are correct|||all above options are correct"
+              "text": "all above options are correct|||tất cả các phương án trên đều đúng"
             }
           ],
           "correctIndexes": [
@@ -124,7 +124,7 @@ export default {
               "text": "Compile time error|||Compile time error"
             },
             {
-              "text": "Compilation and no output at runtime|||Compilation and no output at runtime"
+              "text": "Compilation and no output at runtime|||Biên dịch được và không in gì lúc chạy"
             },
             {
               "text": "Compilation and output of the string &quot;Base&quot;|||Compilation and output of the string &quot;Base&quot;"
@@ -145,13 +145,13 @@ export default {
               "text": "Always|||Always"
             },
             {
-              "text": "Whenever x and y are bytes, shorts, chars, or ints.|||Whenever x and y are bytes, shorts, chars, or ints."
+              "text": "Whenever x and y are bytes, shorts, chars, or ints.|||Mỗi khi x và y là byte, short, char hoặc int."
             },
             {
-              "text": "When neither x nor y is a float, or a double|||When neither x nor y is a float, or a double"
+              "text": "When neither x nor y is a float, or a double|||Khi cả x lẫn y đều không phải float hay double"
             },
             {
-              "text": "Whenever x and y are bytes, shorts, chars, ints, or longs.|||Whenever x and y are bytes, shorts, chars, ints, or longs."
+              "text": "Whenever x and y are bytes, shorts, chars, ints, or longs.|||Mỗi khi x và y là byte, short, char, int hoặc long."
             }
           ],
           "correctIndexes": [
@@ -166,19 +166,19 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE33/q7.png",
           "options": [
             {
-              "text": "On line 1, remove the final modifier.|||On line 1, remove the final modifier."
+              "text": "On line 1, remove the final modifier.|||Ở dòng 1, bỏ từ khoá final."
             },
             {
-              "text": "On line 10, remove the final modifier.|||On line 10, remove the final modifier."
+              "text": "On line 10, remove the final modifier.|||Ở dòng 10, bỏ từ khoá final."
             },
             {
               "text": "Remove line 15.|||Remove line 15."
             },
             {
-              "text": "On lines 1 and 10, remove the final modifier.|||On lines 1 and 10, remove the final modifier."
+              "text": "On lines 1 and 10, remove the final modifier.|||Ở dòng 1 và dòng 10, bỏ từ khoá final."
             },
             {
-              "text": "The code will compile as is. No modification is needed.|||The code will compile as is. No modification is needed."
+              "text": "The code will compile as is. No modification is needed.|||Mã biên dịch được như hiện tại. Không cần sửa gì."
             }
           ],
           "correctIndexes": [
@@ -193,7 +193,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE33/q8.png",
           "options": [
             {
-              "text": "Error at compile time|||Error at compile time"
+              "text": "Error at compile time|||Lỗi lúc biên dịch"
             },
             {
               "text": "200|||200"
@@ -280,10 +280,10 @@ export default {
               "text": "An interface|||An interface"
             },
             {
-              "text": "A variable of primitive type|||A variable of primitive type"
+              "text": "A variable of primitive type|||Một biến kiểu nguyên thuỷ"
             },
             {
-              "text": "The name of a primitive type|||The name of a primitive type"
+              "text": "The name of a primitive type|||Tên của một kiểu nguyên thuỷ"
             }
           ],
           "correctIndexes": [
@@ -323,16 +323,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE33/q13.png",
           "options": [
             {
-              "text": "Compiler error at line (1).|||Compiler error at line (1)."
+              "text": "Compiler error at line (1).|||Lỗi biên dịch tại dòng (1)."
             },
             {
-              "text": "An exception is thrown at line  (1).|||An exception is thrown at line  (1)."
+              "text": "An exception is thrown at line  (1).|||Một ngoại lệ bị ném ra tại dòng (1)."
             },
             {
-              "text": "An exception is thrown at line  (2).|||An exception is thrown at line  (2)."
+              "text": "An exception is thrown at line  (2).|||Một ngoại lệ bị ném ra tại dòng (2)."
             },
             {
-              "text": "No compiler error and no exception.|||No compiler error and no exception."
+              "text": "No compiler error and no exception.|||Không lỗi biên dịch và không có ngoại lệ."
             }
           ],
           "correctIndexes": [
@@ -347,16 +347,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE33/q14.png",
           "options": [
             {
-              "text": "An interface may be declared as public.|||An interface may be declared as public."
+              "text": "An interface may be declared as public.|||Một interface có thể được khai báo là public."
             },
             {
-              "text": "An interface may be declared as public, protected or private.|||An interface may be declared as public, protected or private."
+              "text": "An interface may be declared as public, protected or private.|||Một interface có thể được khai báo là public, protected hoặc private."
             },
             {
-              "text": "An interface may be declared as public or protected.|||An interface may be declared as public or protected."
+              "text": "An interface may be declared as public or protected.|||Một interface có thể được khai báo là public hoặc protected."
             },
             {
-              "text": "An interface may be declared as public, protected, private or abstract.|||An interface may be declared as public, protected, private or abstract."
+              "text": "An interface may be declared as public, protected, private or abstract.|||Một interface có thể được khai báo là public, protected, private hoặc abstract."
             }
           ],
           "correctIndexes": [
@@ -380,7 +380,7 @@ export default {
               "text": "OK NOT OK|||OK NOT OK"
             },
             {
-              "text": "The program has a compile error.|||The program has a compile error."
+              "text": "The program has a compile error.|||Chương trình có lỗi biên dịch."
             }
           ],
           "correctIndexes": [
@@ -497,7 +497,7 @@ export default {
               "text": "Compilation and output the string &quot;ello&quot;|||Compilation and output the string &quot;ello&quot;"
             },
             {
-              "text": "Compilation and output the string elloH|||Compilation and output the string elloH"
+              "text": "Compilation and output the string elloH|||Biên dịch được và in ra chuỗi elloH"
             },
             {
               "text": "Compile time error|||Compile time error"
@@ -533,13 +533,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE33/q22.png",
           "options": [
             {
-              "text": "The finally clause is used to provide the capability to execute code no matter whether or not an exception is thrown or caught.|||The finally clause is used to provide the capability to execute code no matter whether or not an exception is thrown or caught."
+              "text": "The finally clause is used to provide the capability to execute code no matter whether or not an exception is thrown or caught.|||Khối finally cung cấp khả năng thực thi mã BẤT KỂ có hay không có ngoại lệ được ném ra hoặc bắt được."
             },
             {
-              "text": "The finally clause is used to provide the capability to execute code when an exception is not caught.|||The finally clause is used to provide the capability to execute code when an exception is not caught."
+              "text": "The finally clause is used to provide the capability to execute code when an exception is not caught.|||Khối finally dùng để có thể chạy mã khi một ngoại lệ không được bắt."
             },
             {
-              "text": "The finally clause is used to provide the capability to execute code when an exception is caught.|||The finally clause is used to provide the capability to execute code when an exception is caught."
+              "text": "The finally clause is used to provide the capability to execute code when an exception is caught.|||Khối finally dùng để có thể chạy mã khi một ngoại lệ được bắt."
             }
           ],
           "correctIndexes": [
@@ -563,7 +563,7 @@ export default {
               "text": "import java.util.Vector static;|||import java.util.Vector static;"
             },
             {
-              "text": "None of the other choices.|||None of the other choices."
+              "text": "None of the other choices.|||Không phương án nào ở trên."
             }
           ],
           "correctIndexes": [
@@ -605,7 +605,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE33/q25.png",
           "options": [
             {
-              "text": "Compilation fails (because of incorrects in constructor of sub-class).|||Compilation fails (because of incorrects in constructor of sub-class)."
+              "text": "Compilation fails (because of incorrects in constructor of sub-class).|||Biên dịch thất bại (do sai sót trong constructor của lớp con)."
             },
             {
               "text": "(null,5,5)\n(Hoa,20,10)|||(null,5,5)\n(Hoa,20,10)"
@@ -629,16 +629,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE33/q26.png",
           "options": [
             {
-              "text": "The class can access any variable|||The class can access any variable"
+              "text": "The class can access any variable|||Lớp đó truy cập được mọi biến"
             },
             {
-              "text": "The class can only access static variables|||The class can only access static variables"
+              "text": "The class can only access static variables|||Lớp đó chỉ truy cập được biến static"
             },
             {
-              "text": "The class can only access transient variables|||The class can only access transient variables"
+              "text": "The class can only access transient variables|||Lớp đó chỉ truy cập được biến transient"
             },
             {
-              "text": "The class can only access final variables|||The class can only access final variables"
+              "text": "The class can only access final variables|||Lớp đó chỉ truy cập được biến final"
             }
           ],
           "correctIndexes": [
@@ -749,16 +749,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE33/q31.png",
           "options": [
             {
-              "text": "Line 5 will not compile, because void methods cannot be overridden.|||Line 5 will not compile, because void methods cannot be overridden."
+              "text": "Line 5 will not compile, because void methods cannot be overridden.|||Dòng 5 không biên dịch được vì phương thức void không thể bị ghi đè."
             },
             {
-              "text": "Line 12 will not compile, because no version of foo() takes a char argument.|||Line 12 will not compile, because no version of foo() takes a char argument."
+              "text": "Line 12 will not compile, because no version of foo() takes a char argument.|||Dòng 12 không biên dịch được vì không có phiên bản foo() nào nhận tham số char."
             },
             {
-              "text": "The code will compile and produce the following output: String version.|||The code will compile and produce the following output: String version."
+              "text": "The code will compile and produce the following output: String version.|||Mã biên dịch được và in ra: String version."
             },
             {
-              "text": "The code will compile and produce the following output: int version.|||The code will compile and produce the following output: int version."
+              "text": "The code will compile and produce the following output: int version.|||Mã biên dịch được và in ra: int version."
             }
           ],
           "correctIndexes": [
@@ -895,13 +895,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE33/q37.png",
           "options": [
             {
-              "text": "The code will not compile because of line 3.|||The code will not compile because of line 3."
+              "text": "The code will not compile because of line 3.|||Mã không biên dịch được vì dòng 3."
             },
             {
-              "text": "The code will not compile because of line 4.|||The code will not compile because of line 4."
+              "text": "The code will not compile because of line 4.|||Mã không biên dịch được vì dòng 4."
             },
             {
-              "text": "The code will not compile because of line 5.|||The code will not compile because of line 5."
+              "text": "The code will not compile because of line 5.|||Mã không biên dịch được vì dòng 5."
             }
           ],
           "correctIndexes": [
@@ -919,13 +919,13 @@ export default {
               "text": "A final object&#39;s data cannot be changed.|||A final object&#39;s data cannot be changed."
             },
             {
-              "text": "A final class can be subclassed.|||A final class can be subclassed."
+              "text": "A final class can be subclassed.|||Một lớp final có thể được kế thừa."
             },
             {
-              "text": "A final method cannot be overloaded.|||A final method cannot be overloaded."
+              "text": "A final method cannot be overloaded.|||Một phương thức final không thể được nạp chồng (overload)."
             },
             {
-              "text": "A final object cannot be reassigned a new address in memory.|||A final object cannot be reassigned a new address in memory."
+              "text": "A final object cannot be reassigned a new address in memory.|||Một biến đối tượng final không thể được gán lại địa chỉ mới trong bộ nhớ."
             }
           ],
           "correctIndexes": [
@@ -955,7 +955,7 @@ export default {
               "text": "public|||public"
             },
             {
-              "text": "Depends on the particular implementation of the Java Virtual Machine|||Depends on the particular implementation of the Java Virtual Machine"
+              "text": "Depends on the particular implementation of the Java Virtual Machine|||Tuỳ vào cài đặt cụ thể của máy ảo Java"
             }
           ],
           "correctIndexes": [
@@ -970,16 +970,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE33/q40.png",
           "options": [
             {
-              "text": "They would sort based on the sorting method found in class A|||They would sort based on the sorting method found in class A"
+              "text": "They would sort based on the sorting method found in class A|||Chúng được sắp xếp theo phương thức so sánh của lớp A"
             },
             {
-              "text": "They would sort based on the sorting method found in class B|||They would sort based on the sorting method found in class B"
+              "text": "They would sort based on the sorting method found in class B|||Chúng được sắp xếp theo phương thức so sánh của lớp B"
             },
             {
-              "text": "Sorting would just leave the original array unsorted with no exceptions thrown|||Sorting would just leave the original array unsorted with no exceptions thrown"
+              "text": "Sorting would just leave the original array unsorted with no exceptions thrown|||Việc sắp xếp để nguyên mảng ban đầu, không ném exception nào"
             },
             {
-              "text": "Sorting would yield a ClassCastException as the classes are incompatible|||Sorting would yield a ClassCastException as the classes are incompatible"
+              "text": "Sorting would yield a ClassCastException as the classes are incompatible|||Việc sắp xếp ném ClassCastException vì hai lớp không tương thích"
             }
           ],
           "correctIndexes": [
@@ -1043,13 +1043,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE33/q43.png",
           "options": [
             {
-              "text": "The code will compile and the JVM will automatically promote the int array to a long array.|||The code will compile and the JVM will automatically promote the int array to a long array."
+              "text": "The code will compile and the JVM will automatically promote the int array to a long array.|||Mã sẽ biên dịch được và JVM tự chuyển mảng int thành mảng long."
             },
             {
-              "text": "The compiler will complain that there is no method matching the use in line 8.|||The compiler will complain that there is no method matching the use in line 8."
+              "text": "The compiler will complain that there is no method matching the use in line 8.|||Trình biên dịch báo không có phương thức nào khớp với cách gọi ở dòng 8."
             },
             {
-              "text": "The code will compile but a runtime ClassCastException will be thrown in line 8.|||The code will compile but a runtime ClassCastException will be thrown in line 8."
+              "text": "The code will compile but a runtime ClassCastException will be thrown in line 8.|||Mã biên dịch được nhưng lúc chạy sẽ ném ClassCastException ở dòng 8."
             },
             {
               "text": "The code would work if you inserted a specific cast in line 8 as follows:\n8.   printArray( (long[]) small ) ;|||The code would work if you inserted a specific cast in line 8 as follows:\n8.   printArray( (long[]) small ) ;"
@@ -1115,16 +1115,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE33/q46.png",
           "options": [
             {
-              "text": "Compilation takes no additional time.|||Compilation takes no additional time."
+              "text": "Compilation takes no additional time.|||Biên dịch không tốn thêm thời gian."
             },
             {
-              "text": "Compilation takes slightly more time.|||Compilation takes slightly more time."
+              "text": "Compilation takes slightly more time.|||Biên dịch tốn thêm một chút thời gian."
             },
             {
-              "text": "Compilation takes significantly more time.|||Compilation takes significantly more time."
+              "text": "Compilation takes significantly more time.|||Biên dịch tốn thêm rất nhiều thời gian."
             },
             {
-              "text": "Compilation takes slightly less time.|||Compilation takes slightly less time."
+              "text": "Compilation takes slightly less time.|||Biên dịch tốn ít thời gian hơn một chút."
             }
           ],
           "correctIndexes": [
@@ -1199,7 +1199,7 @@ export default {
               "text": "An interface|||An interface"
             },
             {
-              "text": "A variable of primitive type|||A variable of primitive type"
+              "text": "A variable of primitive type|||Một biến kiểu nguyên thuỷ"
             }
           ],
           "correctIndexes": [

@@ -624,13 +624,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D28/q27.png",
           "options": [
             {
-              "text": "Access. Constraint. Index. Data.|||Access. Constraint. Index. Data."
+              "text": "Access. Constraint. Index. Data.|||Truy cập (Access). Ràng buộc (Constraint). Chỉ mục (Index). Dữ liệu (Data)."
             },
             {
-              "text": "Access. Consistency. Isolation. Data|||Access. Consistency. Isolation. Data"
+              "text": "Access. Consistency. Isolation. Data|||Truy cập (Access). Nhất quán (Consistency). Cô lập (Isolation). Dữ liệu (Data)"
             },
             {
-              "text": "Atomicity. Consistency. Isolation. Durability|||Atomicity. Consistency. Isolation. Durability"
+              "text": "Atomicity. Consistency. Isolation. Durability|||Atomicity (tính nguyên tử). Consistency (tính nhất quán). Isolation (tính cô lập). Durability (tính bền vững)"
             },
             {
               "text": "None of the others|||Không phải các đáp án còn lại"

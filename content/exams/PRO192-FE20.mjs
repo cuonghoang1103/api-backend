@@ -332,10 +332,10 @@ export default {
               "text": "Method overriding, method overloading|||Ghi đè phương thức, nạp chồng phương thức"
             },
             {
-              "text": "Method expanding, method generalization|||Method expanding, method generalization"
+              "text": "Method expanding, method generalization|||Mở rộng phương thức, tổng quát hoá phương thức"
             },
             {
-              "text": "Method generalization, method specification|||Method generalization, method specification"
+              "text": "Method generalization, method specification|||Tổng quát hoá phương thức, đặc tả phương thức"
             }
           ],
           "correctIndexes": [

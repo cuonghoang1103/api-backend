@@ -28,10 +28,10 @@ export default {
               "text": "[&#39;cat1&#39;, &#39;cat2&#39;]|||[&#39;cat1&#39;, &#39;cat2&#39;]"
             },
             {
-              "text": "Array of resources if route matched|||Array of resources if route matched"
+              "text": "Array of resources if route matched|||Mảng tài nguyên nếu route khớp"
             },
             {
-              "text": "Standard response from controller method|||Standard response from controller method"
+              "text": "Standard response from controller method|||Phản hồi tiêu chuẩn từ phương thức controller"
             },
             {
               "text": "Empty|||Empty"
@@ -73,16 +73,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE3/q3.png",
           "options": [
             {
-              "text": "Using random status codes for different endpoints|||Using random status codes for different endpoints"
+              "text": "Using random status codes for different endpoints|||Dùng mã trạng thái ngẫu nhiên cho các endpoint khác nhau"
             },
             {
-              "text": "Returning HTML responses for all API calls|||Returning HTML responses for all API calls"
+              "text": "Returning HTML responses for all API calls|||Trả về HTML cho mọi lời gọi API"
             },
             {
-              "text": "Adhering to HTTP status codes and consistent response formats|||Adhering to HTTP status codes and consistent response formats"
+              "text": "Adhering to HTTP status codes and consistent response formats|||Tuân thủ mã trạng thái HTTP và dùng định dạng phản hồi nhất quán"
             },
             {
-              "text": "Requiring clients to parse server logs for errors|||Requiring clients to parse server logs for errors"
+              "text": "Requiring clients to parse server logs for errors|||Bắt client phải đọc log của server để tìm lỗi"
             }
           ],
           "correctIndexes": [
@@ -97,13 +97,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE3/q4.png",
           "options": [
             {
-              "text": "A tool that manages and routes API requests.|||A tool that manages and routes API requests."
+              "text": "A tool that manages and routes API requests.|||Một công cụ quản lý và định tuyến các API request."
             },
             {
               "text": "A database management system.|||A database management system."
             },
             {
-              "text": "A web server that hosts static files.|||A web server that hosts static files."
+              "text": "A web server that hosts static files.|||Một web server dùng để lưu trữ file tĩnh."
             },
             {
               "text": "A software development framework.|||A software development framework."
@@ -151,10 +151,10 @@ export default {
               "text": "The inserted document&#39;s key if found|||The inserted document&#39;s key if found"
             },
             {
-              "text": "Connection details if database accessed|||Connection details if database accessed"
+              "text": "Connection details if database accessed|||Chi tiết kết nối nếu có truy cập cơ sở dữ liệu"
             },
             {
-              "text": "Document object with full properties|||Document object with full properties"
+              "text": "Document object with full properties|||Đối tượng document với đầy đủ thuộc tính"
             }
           ],
           "correctIndexes": [
@@ -169,16 +169,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE3/q7.png",
           "options": [
             {
-              "text": "find is used to retrieve documents from a collection.|||find is used to retrieve documents from a collection."
+              "text": "find is used to retrieve documents from a collection.|||find dùng để truy xuất (đọc) các document từ một collection."
             },
             {
-              "text": "updateOne is used to delete a single document from a collection.|||updateOne is used to delete a single document from a collection."
+              "text": "updateOne is used to delete a single document from a collection.|||updateOne dùng để xóa một document duy nhất khỏi collection."
             },
             {
-              "text": "deleteMany is used to delete multiple documents from a collection.|||deleteMany is used to delete multiple documents from a collection."
+              "text": "deleteMany is used to delete multiple documents from a collection.|||deleteMany dùng để xóa nhiều document khỏi collection."
             },
             {
-              "text": "insertMany is used to update multiple documents in a collection.|||insertMany is used to update multiple documents in a collection."
+              "text": "insertMany is used to update multiple documents in a collection.|||insertMany dùng để cập nhật nhiều document trong collection."
             }
           ],
           "correctIndexes": [
@@ -218,16 +218,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE3/q9.png",
           "options": [
             {
-              "text": "A server can support multiple databases.|||A server can support multiple databases."
+              "text": "A server can support multiple databases.|||Một server có thể hỗ trợ nhiều database."
             },
             {
-              "text": "A database consists of a set of collections.|||A database consists of a set of collections."
+              "text": "A database consists of a set of collections.|||Một database gồm một tập các collection."
             },
             {
-              "text": "A collection is a set of tables.|||A collection is a set of tables."
+              "text": "A collection is a set of tables.|||Một collection là một tập các bảng."
             },
             {
-              "text": "A document is effectively a JSON document with some additional features.|||A document is effectively a JSON document with some additional features."
+              "text": "A document is effectively a JSON document with some additional features.|||Một document về cơ bản là một tài liệu JSON có thêm vài đặc điểm."
             }
           ],
           "correctIndexes": [
@@ -244,16 +244,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE3/q10.png",
           "options": [
             {
-              "text": "Inserts a document into the collection|||Inserts a document into the collection"
+              "text": "Inserts a document into the collection|||Chèn một document vào collection"
             },
             {
-              "text": "Updates a document in the collection|||Updates a document in the collection"
+              "text": "Updates a document in the collection|||Cập nhật một document trong collection"
             },
             {
-              "text": "Deletes a document from the collection|||Deletes a document from the collection"
+              "text": "Deletes a document from the collection|||Xoá một document khỏi collection"
             },
             {
-              "text": "Retrieves documents from the collection|||Retrieves documents from the collection"
+              "text": "Retrieves documents from the collection|||Lấy các document từ collection"
             }
           ],
           "correctIndexes": [
@@ -268,7 +268,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE3/q11.png",
           "options": [
             {
-              "text": "To fetch referenced documents|||To fetch referenced documents"
+              "text": "To fetch referenced documents|||Để lấy về các document được tham chiếu"
             },
             {
               "text": "To delete documents|||To delete documents"
@@ -277,7 +277,7 @@ export default {
               "text": "To update schema|||To update schema"
             },
             {
-              "text": "To create new collections|||To create new collections"
+              "text": "To create new collections|||Để tạo collection mới"
             }
           ],
           "correctIndexes": [
@@ -317,16 +317,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE3/q13.png",
           "options": [
             {
-              "text": "Express automatically compiles JavaScript into machine code for faster execution|||Express automatically compiles JavaScript into machine code for faster execution"
+              "text": "Express automatically compiles JavaScript into machine code for faster execution|||Express tự biên dịch JavaScript thành mã máy để chạy nhanh hơn"
             },
             {
-              "text": "Express provides a routing system and middleware pipeline to streamline request processing|||Express provides a routing system and middleware pipeline to streamline request processing"
+              "text": "Express provides a routing system and middleware pipeline to streamline request processing|||Express cung cấp hệ thống định tuyến và chuỗi middleware để xử lý yêu cầu gọn hơn"
             },
             {
               "text": "Express eliminates the need for external modules like `http` or `url`|||Express eliminates the need for external modules like `http` or `url`"
             },
             {
-              "text": "Express includes a built-in database driver for MongoDB|||Express includes a built-in database driver for MongoDB"
+              "text": "Express includes a built-in database driver for MongoDB|||Express có sẵn driver cơ sở dữ liệu cho MongoDB"
             }
           ],
           "correctIndexes": [
@@ -341,16 +341,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE3/q14.png",
           "options": [
             {
-              "text": "It logs all incoming requests to the console.|||It logs all incoming requests to the console."
+              "text": "It logs all incoming requests to the console.|||Nó ghi log mọi request đến vào console."
             },
             {
               "text": "It returns &#39;Welcome to the homepage!&#39; for GET requests to the root URL.|||It returns &#39;Welcome to the homepage!&#39; for GET requests to the root URL."
             },
             {
-              "text": "It returns a 404 error for any undefined routes.|||It returns a 404 error for any undefined routes."
+              "text": "It returns a 404 error for any undefined routes.|||Nó trả về lỗi 404 cho bất kỳ route nào không được định nghĩa."
             },
             {
-              "text": "It only handles POST requests.|||It only handles POST requests."
+              "text": "It only handles POST requests.|||Nó chỉ xử lý request POST."
             }
           ],
           "correctIndexes": [
@@ -415,13 +415,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE3/q17.png",
           "options": [
             {
-              "text": "Defined order in code|||Defined order in code"
+              "text": "Defined order in code|||Thứ tự được định nghĩa trong code"
             },
             {
               "text": "Alphabetical order|||Alphabetical order"
             },
             {
-              "text": "Based on request type|||Based on request type"
+              "text": "Based on request type|||Dựa trên loại request"
             },
             {
               "text": "Random order|||Random order"
@@ -585,16 +585,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE3/q24.png",
           "options": [
             {
-              "text": "A function that handles HTTP requests|||A function that handles HTTP requests"
+              "text": "A function that handles HTTP requests|||Một hàm xử lý các yêu cầu HTTP"
             },
             {
-              "text": "A file that defines a specific feature of the app|||A file that defines a specific feature of the app"
+              "text": "A file that defines a specific feature of the app|||Một tệp định nghĩa một tính năng cụ thể của ứng dụng"
             },
             {
-              "text": "A global object for managing app state|||A global object for managing app state"
+              "text": "A global object for managing app state|||Một đối tượng toàn cục để quản lý trạng thái ứng dụng"
             },
             {
-              "text": "A controller for defining routes|||A controller for defining routes"
+              "text": "A controller for defining routes|||Một controller để định nghĩa các route"
             }
           ],
           "correctIndexes": [
@@ -612,7 +612,7 @@ export default {
               "text": "Validates after save|||Validates after save"
             },
             {
-              "text": "Runs middleware before saving|||Runs middleware before saving"
+              "text": "Runs middleware before saving|||Chạy middleware trước khi lưu"
             },
             {
               "text": "Populates references|||Populates references"
@@ -657,16 +657,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE3/q27.png",
           "options": [
             {
-              "text": "To validate that the anti-forgery token is present and valid in a form submission.|||To validate that the anti-forgery token is present and valid in a form submission."
+              "text": "To validate that the anti-forgery token is present and valid in a form submission.|||Xác thực rằng anti-forgery token có mặt và hợp lệ trong một form submission."
             },
             {
-              "text": "To encrypt sensitive data in web forms.|||To encrypt sensitive data in web forms."
+              "text": "To encrypt sensitive data in web forms.|||Mã hóa dữ liệu nhạy cảm trong web form."
             },
             {
-              "text": "To handle user authentication and establish an identity for the user.|||To handle user authentication and establish an identity for the user."
+              "text": "To handle user authentication and establish an identity for the user.|||Xử lý xác thực người dùng và thiết lập danh tính cho người dùng."
             },
             {
-              "text": "To prevent Cross-Site Request Forgery (CSRF) attacks.|||To prevent Cross-Site Request Forgery (CSRF) attacks."
+              "text": "To prevent Cross-Site Request Forgery (CSRF) attacks.|||Ngăn chặn tấn công Cross-Site Request Forgery (CSRF)."
             }
           ],
           "correctIndexes": [
@@ -681,16 +681,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE3/q28.png",
           "options": [
             {
-              "text": "A security measure that requires users to enter a username and password.|||A security measure that requires users to enter a username and password."
+              "text": "A security measure that requires users to enter a username and password.|||Biện pháp bảo mật yêu cầu người dùng nhập tên đăng nhập và mật khẩu."
             },
             {
-              "text": "A security measure that requires users to enter a password and answer a security question.|||A security measure that requires users to enter a password and answer a security question."
+              "text": "A security measure that requires users to enter a password and answer a security question.|||Biện pháp bảo mật yêu cầu người dùng nhập mật khẩu và trả lời một câu hỏi bảo mật."
             },
             {
-              "text": "A security measure that requires users to provide two forms of identification, typically a password and a unique code sent to their mobile device or email address.|||A security measure that requires users to provide two forms of identification, typically a password and a unique code sent to their mobile device or email address."
+              "text": "A security measure that requires users to provide two forms of identification, typically a password and a unique code sent to their mobile device or email address.|||Biện pháp bảo mật yêu cầu người dùng đưa ra hai hình thức xác minh, thường là mật khẩu và một mã duy nhất gửi tới điện thoại hoặc email."
             },
             {
-              "text": "A security measure that requires users to complete a CAPTCHA challenge to prove they are human.|||A security measure that requires users to complete a CAPTCHA challenge to prove they are human."
+              "text": "A security measure that requires users to complete a CAPTCHA challenge to prove they are human.|||Biện pháp bảo mật yêu cầu người dùng giải CAPTCHA để chứng minh mình là người thật."
             }
           ],
           "correctIndexes": [
@@ -853,7 +853,7 @@ export default {
               "text": "A database|||A database"
             },
             {
-              "text": "A MongoDB object modeling tool|||A MongoDB object modeling tool"
+              "text": "A MongoDB object modeling tool|||Một công cụ mô hình hóa đối tượng cho MongoDB"
             },
             {
               "text": "An HTTP client|||An HTTP client"
@@ -922,16 +922,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE3/q38.png",
           "options": [
             {
-              "text": "Population is used to join data from multiple collections.|||Population is used to join data from multiple collections."
+              "text": "Population is used to join data from multiple collections.|||Population dùng để join dữ liệu từ nhiều collection."
             },
             {
-              "text": "Population is used to update multiple documents.|||Population is used to update multiple documents."
+              "text": "Population is used to update multiple documents.|||Population dùng để cập nhật nhiều document."
             },
             {
-              "text": "Population can be done using the populate() method in a query.|||Population can be done using the populate() method in a query."
+              "text": "Population can be done using the populate() method in a query.|||Population có thể thực hiện bằng phương thức populate() trong một truy vấn."
             },
             {
-              "text": "Population requires the use of schemas only.|||Population requires the use of schemas only."
+              "text": "Population requires the use of schemas only.|||Population chỉ đòi hỏi việc sử dụng schema."
             }
           ],
           "correctIndexes": [
@@ -971,16 +971,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE3/q40.png",
           "options": [
             {
-              "text": "Population makes the code cleaner and more intuitive when dealing with related data|||Population makes the code cleaner and more intuitive when dealing with related data"
+              "text": "Population makes the code cleaner and more intuitive when dealing with related data|||Population giúp code sạch hơn và trực quan hơn khi xử lý dữ liệu liên quan."
             },
             {
-              "text": "Population makes it harder to read and understand the code|||Population makes it harder to read and understand the code"
+              "text": "Population makes it harder to read and understand the code|||Population khiến code khó đọc và khó hiểu hơn."
             },
             {
-              "text": "Population reduces the need for multiple round trips to the database|||Population reduces the need for multiple round trips to the database"
+              "text": "Population reduces the need for multiple round trips to the database|||Population giảm số lần round-trip tới cơ sở dữ liệu."
             },
             {
-              "text": "Population can only be used with single-level documents|||Population can only be used with single-level documents"
+              "text": "Population can only be used with single-level documents|||Population chỉ có thể dùng với document một cấp."
             }
           ],
           "correctIndexes": [
@@ -1001,10 +1001,10 @@ export default {
               "text": "The child&#39;s name if reference resolved|||The child&#39;s name if reference resolved"
             },
             {
-              "text": "Full parent document with embedded child|||Full parent document with embedded child"
+              "text": "Full parent document with embedded child|||Document cha đầy đủ kèm document con nhúng bên trong"
             },
             {
-              "text": "Populated field value from linked model|||Populated field value from linked model"
+              "text": "Populated field value from linked model|||Giá trị trường đã populate từ model liên kết"
             }
           ],
           "correctIndexes": [
@@ -1043,13 +1043,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE3/q43.png",
           "options": [
             {
-              "text": "A new programming language developed by Mozilla|||A new programming language developed by Mozilla"
+              "text": "A new programming language developed by Mozilla|||Một ngôn ngữ lập trình mới do Mozilla phát triển"
             },
             {
-              "text": "A JavaScript runtime environment for server-side development|||A JavaScript runtime environment for server-side development"
+              "text": "A JavaScript runtime environment for server-side development|||Một môi trường chạy JavaScript để phát triển phía server"
             },
             {
-              "text": "A framework like React or Angular|||A framework like React or Angular"
+              "text": "A framework like React or Angular|||Một framework như React hay Angular"
             },
             {
               "text": "A NoSQL database system|||A NoSQL database system"
@@ -1073,10 +1073,10 @@ export default {
               "text": "Error occurred\nReading file|||Error occurred\nReading file"
             },
             {
-              "text": "Logs reading then handles file absence gracefully|||Logs reading then handles file absence gracefully"
+              "text": "Logs reading then handles file absence gracefully|||Ghi log lúc đọc rồi xử lý êm trường hợp thiếu tệp"
             },
             {
-              "text": "Only reading log if file check skipped|||Only reading log if file check skipped"
+              "text": "Only reading log if file check skipped|||Chỉ ghi log lúc đọc nếu bỏ qua bước kiểm tra tệp"
             }
           ],
           "correctIndexes": [
@@ -1100,7 +1100,7 @@ export default {
               "text": "Done\nError: ENOENT: no such file or directory, open &#39;config.json&#39;|||Done\nError: ENOENT: no such file or directory, open &#39;config.json&#39;"
             },
             {
-              "text": "Throws an unhandled promise rejection|||Throws an unhandled promise rejection"
+              "text": "Throws an unhandled promise rejection|||Ném ra một promise rejection không được xử lý"
             }
           ],
           "correctIndexes": [
@@ -1115,13 +1115,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE3/q46.png",
           "options": [
             {
-              "text": "Storing in MongoDB for consistency|||Storing in MongoDB for consistency"
+              "text": "Storing in MongoDB for consistency|||Lưu trong MongoDB cho nhất quán"
             },
             {
-              "text": "Using GridFS for large files in DB|||Using GridFS for large files in DB"
+              "text": "Using GridFS for large files in DB|||Dùng GridFS cho tệp lớn trong cơ sở dữ liệu"
             },
             {
-              "text": "Disk storage with Multer|||Disk storage with Multer"
+              "text": "Disk storage with Multer|||Lưu xuống đĩa bằng Multer"
             },
             {
               "text": "In-memory storage|||In-memory storage"
@@ -1163,16 +1163,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SDN302/FE3/q48.png",
           "options": [
             {
-              "text": "It sets up a project skeleton with the necessary files and folders.|||It sets up a project skeleton with the necessary files and folders."
+              "text": "It sets up a project skeleton with the necessary files and folders.|||Nó dựng khung dự án với các tệp và thư mục cần thiết."
             },
             {
-              "text": "It compiles JavaScript code into machine code.|||It compiles JavaScript code into machine code."
+              "text": "It compiles JavaScript code into machine code.|||Nó biên dịch mã JavaScript thành mã máy."
             },
             {
               "text": "It allows you to focus on building your application&#39;s features instead of setting up the initial boilerplate code.|||It allows you to focus on building your application&#39;s features instead of setting up the initial boilerplate code."
             },
             {
-              "text": "It is used to manage user authentication and sessions.|||It is used to manage user authentication and sessions."
+              "text": "It is used to manage user authentication and sessions.|||Nó dùng để quản lý xác thực và phiên của người dùng."
             }
           ],
           "correctIndexes": [
@@ -1197,7 +1197,7 @@ export default {
               "text": "{ message: &#39;Users route&#39; }|||{ message: &#39;Users route&#39; }"
             },
             {
-              "text": "Throws an error due to missing route|||Throws an error due to missing route"
+              "text": "Throws an error due to missing route|||Báo lỗi vì thiếu route"
             }
           ],
           "correctIndexes": [

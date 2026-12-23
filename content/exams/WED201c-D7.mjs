@@ -250,7 +250,7 @@ export default {
               "text": "width / height|||width / height"
             },
             {
-              "text": "width / height / border / padding|||width / height / border / padding"
+              "text": "width / height / border / padding|||chiều rộng (width) / chiều cao (height) / viền (border) / khoảng đệm (padding)"
             }
           ],
           "correctIndexes": [
@@ -337,13 +337,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D7/q14.png",
           "options": [
             {
-              "text": "All div tags will wrap if necessary|||All div tags will wrap if necessary"
+              "text": "All div tags will wrap if necessary|||Tất cả thẻ div sẽ xuống dòng nếu cần"
             },
             {
-              "text": "All div tags that are inside the container will wrap if necessary.|||All div tags that are inside the container will wrap if necessary."
+              "text": "All div tags that are inside the container will wrap if necessary.|||Tất cả thẻ div nằm bên trong container sẽ xuống dòng nếu cần."
             },
             {
-              "text": "All div tags that are inside the container will not wrap.|||All div tags that are inside the container will not wrap."
+              "text": "All div tags that are inside the container will not wrap.|||Tất cả thẻ div nằm bên trong container sẽ không xuống dòng."
             }
           ],
           "correctIndexes": [
@@ -487,13 +487,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D7/q21.png",
           "options": [
             {
-              "text": "That variable names should start with lowercase letters and use uppercase letters if the variable has multiple parts, e.g. girstName.|||That variable names should start with lowercase letters and use uppercase letters if the variable has multiple parts, e.g. girstName."
+              "text": "That variable names should start with lowercase letters and use uppercase letters if the variable has multiple parts, e.g. girstName.|||Tên biến nên bắt đầu bằng chữ thường, và dùng chữ hoa ở đầu mỗi phần sau nếu tên gồm nhiều phần, ví dụ girstName."
             },
             {
-              "text": "That variable names should be as short as possible, preferably with no more than two or three characters.|||That variable names should be as short as possible, preferably with no more than two or three characters."
+              "text": "That variable names should be as short as possible, preferably with no more than two or three characters.|||Tên biến nên càng ngắn càng tốt, tốt nhất không quá hai hoặc ba ký tự."
             },
             {
-              "text": "That variable names should help describe the value being stored|||That variable names should help describe the value being stored"
+              "text": "That variable names should help describe the value being stored|||Tên biến nên giúp mô tả giá trị mà nó lưu trữ"
             }
           ],
           "correctIndexes": [
@@ -628,16 +628,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D7/q27.png",
           "options": [
             {
-              "text": "Statement 1 is true, statement 2 is true|||Statement 1 is true, statement 2 is true"
+              "text": "Statement 1 is true, statement 2 is true|||Phát biểu 1 đúng, phát biểu 2 đúng"
             },
             {
-              "text": "Statement 1 is false, statement 2 is false|||Statement 1 is false, statement 2 is false"
+              "text": "Statement 1 is false, statement 2 is false|||Phát biểu 1 sai, phát biểu 2 sai"
             },
             {
-              "text": "Statement 1 is true, statement 2 is false|||Statement 1 is true, statement 2 is false"
+              "text": "Statement 1 is true, statement 2 is false|||Phát biểu 1 đúng, phát biểu 2 sai"
             },
             {
-              "text": "Statement 1 is false, statement 2 is true|||Statement 1 is false, statement 2 is true"
+              "text": "Statement 1 is false, statement 2 is true|||Phát biểu 1 sai, phát biểu 2 đúng"
             }
           ],
           "correctIndexes": [
@@ -661,7 +661,7 @@ export default {
               "text": "style=newvalue|||style=newvalue"
             },
             {
-              "text": "None of the others|||None of the others"
+              "text": "None of the others|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
@@ -772,13 +772,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D7/q33.png",
           "options": [
             {
-              "text": "Designing multiple pages, one for each type of major device (phone, tablet, laptop, and desktop)|||Designing multiple pages, one for each type of major device (phone, tablet, laptop, and desktop)"
+              "text": "Designing multiple pages, one for each type of major device (phone, tablet, laptop, and desktop)|||Thiết kế nhiều trang riêng biệt, mỗi trang cho một loại thiết bị chính (điện thoại, máy tính bảng, laptop, desktop)"
             },
             {
-              "text": "Designing pages for the mobile view.|||Designing pages for the mobile view."
+              "text": "Designing pages for the mobile view.|||Thiết kế trang chỉ cho giao diện di động (mobile view)."
             },
             {
-              "text": "Designing pages for multiple platforms by incorporating fluid measurements and varying CSS rules.|||Designing pages for multiple platforms by incorporating fluid measurements and varying CSS rules."
+              "text": "Designing pages for multiple platforms by incorporating fluid measurements and varying CSS rules.|||Thiết kế trang cho nhiều nền tảng bằng cách dùng đơn vị đo lường linh hoạt (fluid) và các luật CSS thay đổi."
             }
           ],
           "correctIndexes": [
@@ -817,16 +817,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D7/q35.png",
           "options": [
             {
-              "text": "When the screen (browser window) gets smaller than 768px, each child div should have a width of 50%|||When the screen (browser window) gets smaller than 768px, each child div should have a width of 50%"
+              "text": "When the screen (browser window) gets smaller than 768px, each child div should have a width of 50%|||Khi màn hình (cửa sổ trình duyệt) nhỏ hơn 768px, mỗi div con sẽ có chiều rộng 50%"
             },
             {
-              "text": "When the screen (browser window) gets greater than 768px, each child div should have a width of 50%|||When the screen (browser window) gets greater than 768px, each child div should have a width of 50%"
+              "text": "When the screen (browser window) gets greater than 768px, each child div should have a width of 50%|||Khi màn hình (cửa sổ trình duyệt) lớn hơn 768px, mỗi div con sẽ có chiều rộng 50%"
             },
             {
-              "text": "Each column should have a width of 100% for any screen wide|||Each column should have a width of 100% for any screen wide"
+              "text": "Each column should have a width of 100% for any screen wide|||Mỗi cột nên có chiều rộng 100% với mọi kích thước màn hình"
             },
             {
-              "text": "When the screen (browser window) or mobile gets smaller than 768px, each column should have a width of 50%|||When the screen (browser window) or mobile gets smaller than 768px, each column should have a width of 50%"
+              "text": "When the screen (browser window) or mobile gets smaller than 768px, each column should have a width of 50%|||Khi màn hình (cửa sổ trình duyệt) hoặc di động nhỏ hơn 768px, mỗi cột sẽ có chiều rộng 50%"
             }
           ],
           "correctIndexes": [
@@ -841,16 +841,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D7/q36.png",
           "options": [
             {
-              "text": "Statement 1 is true, statement 2 is true|||Statement 1 is true, statement 2 is true"
+              "text": "Statement 1 is true, statement 2 is true|||Phát biểu 1 đúng, phát biểu 2 đúng"
             },
             {
-              "text": "Statement 1 is false, statement 2 is false|||Statement 1 is false, statement 2 is false"
+              "text": "Statement 1 is false, statement 2 is false|||Phát biểu 1 sai, phát biểu 2 sai"
             },
             {
-              "text": "Statement 1 is true, statement 2 is false|||Statement 1 is true, statement 2 is false"
+              "text": "Statement 1 is true, statement 2 is false|||Phát biểu 1 đúng, phát biểu 2 sai"
             },
             {
-              "text": "Statement 1 is false, statement 2 is true|||Statement 1 is false, statement 2 is true"
+              "text": "Statement 1 is false, statement 2 is true|||Phát biểu 1 sai, phát biểu 2 đúng"
             }
           ],
           "correctIndexes": [
@@ -865,13 +865,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D7/q37.png",
           "options": [
             {
-              "text": "The link to the Bootstrap CSS code.|||The link to the Bootstrap CSS code."
+              "text": "The link to the Bootstrap CSS code.|||Liên kết tới mã CSS của Bootstrap."
             },
             {
-              "text": "The link to the Bootstrap JavaScript code.|||The link to the Bootstrap JavaScript code."
+              "text": "The link to the Bootstrap JavaScript code.|||Liên kết tới mã JavaScript của Bootstrap."
             },
             {
-              "text": "The link to the Bootstrap HTML code.|||The link to the Bootstrap HTML code."
+              "text": "The link to the Bootstrap HTML code.|||Liên kết tới mã HTML của Bootstrap."
             }
           ],
           "correctIndexes": [
@@ -940,10 +940,10 @@ export default {
               "text": "&lt;meta name = &#39;viewport&#39; content=&#39;width=device-width, initial-scale=1&#39;&gt;|||&lt;meta name = &#39;viewport&#39; content=&#39;width=device-width, initial-scale=1&#39;&gt;"
             },
             {
-              "text": "It is impossible to lock the zoom ability|||It is impossible to lock the zoom ability"
+              "text": "It is impossible to lock the zoom ability|||Không thể khóa khả năng zoom"
             },
             {
-              "text": "All of the others|||All of the others"
+              "text": "All of the others|||Tất cả các đáp án trên"
             }
           ],
           "correctIndexes": [
@@ -967,7 +967,7 @@ export default {
               "text": ".container-fluid|||.container-fluid"
             },
             {
-              "text": "All of the others|||All of the others"
+              "text": "All of the others|||Tất cả các đáp án trên"
             }
           ],
           "correctIndexes": [
@@ -1030,16 +1030,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D7/q44.png",
           "options": [
             {
-              "text": "You will buy all devices that have different sizes.|||You will buy all devices that have different sizes."
+              "text": "You will buy all devices that have different sizes.|||Bạn sẽ mua tất cả các thiết bị có kích thước màn hình khác nhau."
             },
             {
-              "text": "You use some tools for testing such as google DevTools Device Mode, Google resizer,...|||You use some tools for testing such as google DevTools Device Mode, Google resizer,..."
+              "text": "You use some tools for testing such as google DevTools Device Mode, Google resizer,...|||Bạn dùng các công cụ kiểm tra như Google DevTools Device Mode, Google resizer,..."
             },
             {
               "text": "In the meta tag, you set the property width=device-width and the property initial-scale=1.0. They set the width of the page to follow the screen-width of the device and the initial zoom level.|||In the meta tag, you set the property width=device-width and the property initial-scale=1.0. They set the width of the page to follow the screen-width of the device and the initial zoom level."
             },
             {
-              "text": "All of the others|||All of the others"
+              "text": "All of the others|||Tất cả các đáp án trên"
             }
           ],
           "correctIndexes": [
@@ -1180,7 +1180,7 @@ export default {
               "text": "Word Area Network|||Word Area Network"
             },
             {
-              "text": "All of the others|||All of the others"
+              "text": "All of the others|||Tất cả các đáp án trên"
             }
           ],
           "correctIndexes": [
@@ -1228,7 +1228,7 @@ export default {
               "text": "hyperlinks|||hyperlinks"
             },
             {
-              "text": "None of the others|||None of the others"
+              "text": "None of the others|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
@@ -1321,7 +1321,7 @@ export default {
               "text": "Google Chrome|||Google Chrome"
             },
             {
-              "text": "All of the others|||All of the others"
+              "text": "All of the others|||Tất cả các đáp án trên"
             }
           ],
           "correctIndexes": [
@@ -1336,13 +1336,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D7/q57.png",
           "options": [
             {
-              "text": "The method attribute specifies where to send the form-data when a form is submitted|||The method attribute specifies where to send the form-data when a form is submitted"
+              "text": "The method attribute specifies where to send the form-data when a form is submitted|||Thuộc tính method chỉ định nơi gửi dữ liệu form khi form được submit"
             },
             {
-              "text": "The action attribute specifies the HTTP method to use when sending form-data|||The action attribute specifies the HTTP method to use when sending form-data"
+              "text": "The action attribute specifies the HTTP method to use when sending form-data|||Thuộc tính action chỉ định phương thức HTTP dùng khi gửi dữ liệu form"
             },
             {
-              "text": "The name attribute specifies the name of a form|||The name attribute specifies the name of a form"
+              "text": "The name attribute specifies the name of a form|||Thuộc tính name chỉ định tên của form"
             }
           ],
           "correctIndexes": [

@@ -319,16 +319,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D30/q13.png",
           "options": [
             {
-              "text": "In a linked list, the tail node is introduced for performance purpose only.|||In a linked list, the tail node is introduced for performance purpose only."
+              "text": "In a linked list, the tail node is introduced for performance purpose only.|||Trong một danh sách liên kết, node tail được đưa vào chỉ vì mục đích hiệu năng."
             },
             {
-              "text": "In a linked list, there must be the tail node.|||In a linked list, there must be the tail node."
+              "text": "In a linked list, there must be the tail node.|||Trong một danh sách liên kết, bắt buộc phải có node tail."
             },
             {
-              "text": "The tail node is necessary for inserting a node after the last node|||The tail node is necessary for inserting a node after the last node"
+              "text": "The tail node is necessary for inserting a node after the last node|||Node tail là cần thiết để chèn một node sau node cuối cùng"
             },
             {
-              "text": "The tail node is necessary for inserting a node before the last node|||The tail node is necessary for inserting a node before the last node"
+              "text": "The tail node is necessary for inserting a node before the last node|||Node tail là cần thiết để chèn một node trước node cuối cùng"
             }
           ],
           "correctIndexes": [
@@ -388,13 +388,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D30/q16.png",
           "options": [
             {
-              "text": "In chaining, each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||In chaining, each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys"
+              "text": "In chaining, each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||Trong chaining, mỗi vị trí của bảng được gắn với một danh sách liên kết hoặc chuỗi cấu trúc mà trường info lưu khoá hoặc tham chiếu tới khoá"
             },
             {
-              "text": "In chaining, only some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||In chaining, only some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys"
+              "text": "In chaining, only some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||Trong chaining, chỉ một số vị trí của bảng được gắn với một danh sách liên kết hoặc chuỗi cấu trúc mà trường info lưu khoá hoặc tham chiếu tới khoá"
             },
             {
-              "text": "In chaining, the linked-list is used instead of array for a hash table|||In chaining, the linked-list is used instead of array for a hash table"
+              "text": "In chaining, the linked-list is used instead of array for a hash table|||Trong chaining, danh sách liên kết được dùng thay cho mảng đối với bảng băm"
             },
             {
               "text": "None of others|||None of others"
@@ -412,13 +412,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D30/q17.png",
           "options": [
             {
-              "text": "Values in a node is greater than every value in left sub tree and smaller than right sub tree|||Values in a node is greater than every value in left sub tree and smaller than right sub tree"
+              "text": "Values in a node is greater than every value in left sub tree and smaller than right sub tree|||Giá trị tại một nút lớn hơn mọi giá trị trong cây con trái và nhỏ hơn cây con phải"
             },
             {
-              "text": "Values in a node is greater than every value in children of it|||Values in a node is greater than every value in children of it"
+              "text": "Values in a node is greater than every value in children of it|||Giá trị tại một nút lớn hơn mọi giá trị của các con của nó"
             },
             {
-              "text": "Both of other conditions applies|||Both of other conditions applies"
+              "text": "Both of other conditions applies|||Cả hai điều kiện trên đều đúng"
             }
           ],
           "correctIndexes": [
@@ -484,16 +484,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D30/q20.png",
           "options": [
             {
-              "text": "It does not make any change on the list.|||It does not make any change on the list."
+              "text": "It does not make any change on the list.|||Nó không làm thay đổi gì trên danh sách."
             },
             {
-              "text": "It deletes node before the last node.|||It deletes node before the last node."
+              "text": "It deletes node before the last node.|||Nó xoá node đứng trước node cuối cùng."
             },
             {
-              "text": "It deletes some middle node in the list.|||It deletes some middle node in the list."
+              "text": "It deletes some middle node in the list.|||Nó xoá một node ở giữa danh sách."
             },
             {
-              "text": "It deletes the last node.|||It deletes the last node."
+              "text": "It deletes the last node.|||Nó xoá node cuối cùng."
             }
           ],
           "correctIndexes": [
@@ -532,16 +532,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D30/q22.png",
           "options": [
             {
-              "text": "trees are not connected.|||trees are not connected."
+              "text": "trees are not connected.|||cây không liên thông."
             },
             {
-              "text": "graphs may have loops.|||graphs may have loops."
+              "text": "graphs may have loops.|||đồ thị có thể có chu trình (loop)."
             },
             {
               "text": "trees have root.|||trees have root."
             },
             {
-              "text": "None is true as tree is a subset of graph.|||None is true as tree is a subset of graph."
+              "text": "None is true as tree is a subset of graph.|||Không có phát biểu nào đúng vì cây là một tập con của đồ thị."
             }
           ],
           "correctIndexes": [
@@ -601,16 +601,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D30/q25.png",
           "options": [
             {
-              "text": "It deletes the node p.|||It deletes the node p."
+              "text": "It deletes the node p.|||Nó xoá nút p."
             },
             {
-              "text": "It deletes the node before p.|||It deletes the node before p."
+              "text": "It deletes the node before p.|||Nó xoá nút đứng trước p."
             },
             {
-              "text": "It deletes the node after p.|||It deletes the node after p."
+              "text": "It deletes the node after p.|||Nó xoá nút đứng sau p."
             },
             {
-              "text": "It does not make any change on the list.|||It does not make any change on the list."
+              "text": "It does not make any change on the list.|||Nó không làm thay đổi gì trên danh sách."
             }
           ],
           "correctIndexes": [
@@ -772,16 +772,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D30/q32.png",
           "options": [
             {
-              "text": "Both best and worst cases are O(n^2)|||Both best and worst cases are O(n^2)"
+              "text": "Both best and worst cases are O(n^2)|||Cả trường hợp tốt nhất và xấu nhất đều là O(n^2)"
             },
             {
-              "text": "The best case is O(n), and the worst case is O(nlogn)|||The best case is O(n), and the worst case is O(nlogn)"
+              "text": "The best case is O(n), and the worst case is O(nlogn)|||Trường hợp tốt nhất là O(n), trường hợp xấu nhất là O(nlogn)"
             },
             {
-              "text": "The best case is O(nlogn), and the worst case is O(n^2)|||The best case is O(nlogn), and the worst case is O(n^2)"
+              "text": "The best case is O(nlogn), and the worst case is O(n^2)|||Trường hợp tốt nhất là O(nlogn), trường hợp xấu nhất là O(n^2)"
             },
             {
-              "text": "The best case is O(n), and the worst case is O(n^2)|||The best case is O(n), and the worst case is O(n^2)"
+              "text": "The best case is O(n), and the worst case is O(n^2)|||Trường hợp tốt nhất là O(n), trường hợp xấu nhất là O(n^2)"
             }
           ],
           "correctIndexes": [
@@ -967,16 +967,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D30/q40.png",
           "options": [
             {
-              "text": "In all cases the selection sort is O(n^2).|||In all cases the selection sort is O(n^2)."
+              "text": "In all cases the selection sort is O(n^2).|||Trong mọi trường hợp, selection sort là O(n^2)."
             },
             {
-              "text": "In the worst case the selection sort is O(n^2), in the best case it is O(n).|||In the worst case the selection sort is O(n^2), in the best case it is O(n)."
+              "text": "In the worst case the selection sort is O(n^2), in the best case it is O(n).|||Trong trường hợp xấu nhất, selection sort là O(n^2); trong trường hợp tốt nhất là O(n)."
             },
             {
-              "text": "In the worst case the selection sort is O(n^2), in the best case it is O(nlog n).|||In the worst case the selection sort is O(n^2), in the best case it is O(nlog n)."
+              "text": "In the worst case the selection sort is O(n^2), in the best case it is O(nlog n).|||Trong trường hợp xấu nhất, selection sort là O(n^2); trong trường hợp tốt nhất là O(nlog n)."
             },
             {
-              "text": "In the average case the selection sort is O(n^2), in the best case it is O(nlog n).|||In the average case the selection sort is O(n^2), in the best case it is O(nlog n)."
+              "text": "In the average case the selection sort is O(n^2), in the best case it is O(nlog n).|||Trong trường hợp trung bình, selection sort là O(n^2); trong trường hợp tốt nhất là O(nlog n)."
             }
           ],
           "correctIndexes": [
@@ -991,16 +991,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D30/q41.png",
           "options": [
             {
-              "text": "It creates new node with value x at the middle of the list.|||It creates new node with value x at the middle of the list."
+              "text": "It creates new node with value x at the middle of the list.|||Nó tạo một node mới với giá trị x ở giữa danh sách."
             },
             {
-              "text": "It inserts new node with value x after the last node.|||It inserts new node with value x after the last node."
+              "text": "It inserts new node with value x after the last node.|||Nó chèn một node mới với giá trị x  sau node cuối cùng."
             },
             {
-              "text": "It replaces the last node with new node with value x.|||It replaces the last node with new node with value x."
+              "text": "It replaces the last node with new node with value x.|||Nó thay thế node cuối cùng bằng một node mới có giá trị x."
             },
             {
-              "text": "It inserts new node with value x before the last node.|||It inserts new node with value x before the last node."
+              "text": "It inserts new node with value x before the last node.|||Nó chèn một node mới với giá trị x  trước node cuối cùng."
             }
           ],
           "correctIndexes": [
@@ -1063,16 +1063,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D30/q44.png",
           "options": [
             {
-              "text": "Bucket is a linked list which holds items in the hash table.|||Bucket is a linked list which holds items in the hash table."
+              "text": "Bucket is a linked list which holds items in the hash table.|||Bucket là một danh sách liên kết chứa các phần tử trong bảng băm."
             },
             {
-              "text": "A bucket is a block of space which is large enough to store all colliding items.|||A bucket is a block of space which is large enough to store all colliding items."
+              "text": "A bucket is a block of space which is large enough to store all colliding items.|||Một bucket là một khối không gian đủ lớn để chứa tất cả các phần tử đụng độ."
             },
             {
-              "text": "Colliding elements in the same position in the hash table are placed on a bucket associated with that position.|||Colliding elements in the same position in the hash table are placed on a bucket associated with that position."
+              "text": "Colliding elements in the same position in the hash table are placed on a bucket associated with that position.|||Các phần tử đụng độ tại cùng một vị trí trong bảng băm được đặt vào một bucket gắn với vị trí đó."
             },
             {
-              "text": "All of the statements are incorrect.|||All of the statements are incorrect."
+              "text": "All of the statements are incorrect.|||Tất cả các phát biểu trên đều sai."
             }
           ],
           "correctIndexes": [
@@ -1117,13 +1117,13 @@ export default {
               "text": "In a singly-linked list there is no efficient way to insert a node before a given node in the middle of the list (the action is considered efficient if it&#39;s complexity is O(1)).|||In a singly-linked list there is no efficient way to insert a node before a given node in the middle of the list (the action is considered efficient if it&#39;s complexity is O(1))."
             },
             {
-              "text": "In a singly-linked list we can insert a node after a given node with time complexity O(1)|||In a singly-linked list we can insert a node after a given node with time complexity O(1)"
+              "text": "In a singly-linked list we can insert a node after a given node with time complexity O(1)|||Trong danh sách liên kết đơn, ta có thể chèn một node sau một node cho trước với độ phức tạp O(1)"
             },
             {
-              "text": "In a singly-linked list we can insert a node after a given node with time complexity O(n)|||In a singly-linked list we can insert a node after a given node with time complexity O(n)"
+              "text": "In a singly-linked list we can insert a node after a given node with time complexity O(n)|||Trong danh sách liên kết đơn, ta có thể chèn một node sau một node cho trước với độ phức tạp O(n)"
             },
             {
-              "text": "In a singly-linked list we can insert a node before a given node in the middle of the list with complexity O(1)|||In a singly-linked list we can insert a node before a given node in the middle of the list with complexity O(1)"
+              "text": "In a singly-linked list we can insert a node before a given node in the middle of the list with complexity O(1)|||Trong danh sách liên kết đơn, ta có thể chèn một nút vào trước một nút cho trước ở giữa danh sách với độ phức tạp O(1)"
             }
           ],
           "correctIndexes": [

@@ -49,16 +49,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D25/q2.png",
           "options": [
             {
-              "text": "In coalesced hashing, the linked list is created inside the hash table and a colliding key is put in the first available position of the table.|||In coalesced hashing, the linked list is created inside the hash table and a colliding key is put in the first available position of the table."
+              "text": "In coalesced hashing, the linked list is created inside the hash table and a colliding key is put in the first available position of the table.|||Trong coalesced hashing, danh sách liên kết được tạo bên trong bảng băm, và khoá bị đụng độ được đặt vào vị trí trống đầu tiên tìm được trong bảng."
             },
             {
-              "text": "In coalesced hashing, the linked list is created outside the hash table and a colliding keys are put in the list connected to the colliding position of the table.|||In coalesced hashing, the linked list is created outside the hash table and a colliding keys are put in the list connected to the colliding position of the table."
+              "text": "In coalesced hashing, the linked list is created outside the hash table and a colliding keys are put in the list connected to the colliding position of the table.|||Trong coalesced hashing, danh sách liên kết được tạo bên ngoài bảng băm, và các khoá bị đụng độ được đặt trong danh sách nối với vị trí đụng độ của bảng."
             },
             {
-              "text": "Because in coalesced hashing, the linked list is created inside the hash table, thus the searching must be carried out sequentially.|||Because in coalesced hashing, the linked list is created inside the hash table, thus the searching must be carried out sequentially."
+              "text": "Because in coalesced hashing, the linked list is created inside the hash table, thus the searching must be carried out sequentially.|||Vì trong coalesced hashing danh sách liên kết được tạo bên trong bảng băm, nên việc tìm kiếm phải được thực hiện tuần tự."
             },
             {
-              "text": "In coalesced hashing, the linked list is created inside the hash table and a colliding key is put in the last available position of the table.|||In coalesced hashing, the linked list is created inside the hash table and a colliding key is put in the last available position of the table."
+              "text": "In coalesced hashing, the linked list is created inside the hash table and a colliding key is put in the last available position of the table.|||Trong coalesced hashing, danh sách liên kết được tạo bên trong bảng băm, và khoá bị đụng độ được đặt vào vị trí trống cuối cùng tìm được trong bảng."
             }
           ],
           "correctIndexes": [
@@ -100,16 +100,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D25/q4.png",
           "options": [
             {
-              "text": "In all cases the insertion sort is $O(n^2)$.|||In all cases the insertion sort is $O(n^2)$."
+              "text": "In all cases the insertion sort is $O(n^2)$.|||Trong mọi trường hợp, insertion sort là $O(n^2)$."
             },
             {
-              "text": "The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n)$.|||The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n)$."
+              "text": "The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n)$.|||Độ phức tạp của insertion sort là $O(n^2)$, ở trường hợp tốt nhất là $O(n)$."
             },
             {
-              "text": "The complexity of insertion sort is $O(n\\log n)$, in the best case it is $O(n)$.|||The complexity of insertion sort is $O(n\\log n)$, in the best case it is $O(n)$."
+              "text": "The complexity of insertion sort is $O(n\\log n)$, in the best case it is $O(n)$.|||Độ phức tạp của insertion sort là $O(n\\log n)$, ở trường hợp tốt nhất là $O(n)$."
             },
             {
-              "text": "The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n\\log n)$.|||The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n\\log n)$."
+              "text": "The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n\\log n)$.|||Độ phức tạp của insertion sort là $O(n^2)$, ở trường hợp tốt nhất là $O(n\\log n)$."
             }
           ],
           "correctIndexes": [
@@ -148,13 +148,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D25/q6.png",
           "options": [
             {
-              "text": "In chaining, each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||In chaining, each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys"
+              "text": "In chaining, each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||Trong chaining, mỗi vị trí của bảng được gắn với một danh sách liên kết hoặc chuỗi cấu trúc mà trường info lưu khoá hoặc tham chiếu tới khoá"
             },
             {
-              "text": "In chaining, only some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||In chaining, only some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys"
+              "text": "In chaining, only some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||Trong chaining, chỉ một số vị trí của bảng được gắn với một danh sách liên kết hoặc chuỗi cấu trúc mà trường info lưu khoá hoặc tham chiếu tới khoá"
             },
             {
-              "text": "In chaining, the linked-list is used instead of array for a hash table|||In chaining, the linked-list is used instead of array for a hash table"
+              "text": "In chaining, the linked-list is used instead of array for a hash table|||Trong chaining, danh sách liên kết được dùng thay cho mảng đối với bảng băm"
             },
             {
               "text": "None of others|||None of others"
@@ -265,13 +265,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D25/q11.png",
           "options": [
             {
-              "text": "Values in a node is greater than every value in left sub tree and smaller than right sub tree|||Values in a node is greater than every value in left sub tree and smaller than right sub tree"
+              "text": "Values in a node is greater than every value in left sub tree and smaller than right sub tree|||Giá trị tại một nút lớn hơn mọi giá trị trong cây con trái và nhỏ hơn cây con phải"
             },
             {
-              "text": "Values in a node is greater than every value in children of it|||Values in a node is greater than every value in children of it"
+              "text": "Values in a node is greater than every value in children of it|||Giá trị tại một nút lớn hơn mọi giá trị của các con của nó"
             },
             {
-              "text": "Both of other conditions applies|||Both of other conditions applies"
+              "text": "Both of other conditions applies|||Cả hai điều kiện trên đều đúng"
             }
           ],
           "correctIndexes": [
@@ -436,10 +436,10 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D25/q18.png",
           "options": [
             {
-              "text": "for relatively permanent collections of data|||for relatively permanent collections of data"
+              "text": "for relatively permanent collections of data|||cho các tập dữ liệu tương đối cố định, ít thay đổi"
             },
             {
-              "text": "for the size of the structure and the data in the structure are constantly changing|||for the size of the structure and the data in the structure are constantly changing"
+              "text": "for the size of the structure and the data in the structure are constantly changing|||cho cấu trúc mà kích thước và dữ liệu bên trong liên tục thay đổi"
             }
           ],
           "correctIndexes": [
@@ -772,16 +772,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D25/q32.png",
           "options": [
             {
-              "text": "It inserts new node with value x after the node p.|||It inserts new node with value x after the node p."
+              "text": "It inserts new node with value x after the node p.|||Nó chèn node mới giá trị x sau node p."
             },
             {
-              "text": "It inserts new node with value x before the node p.|||It inserts new node with value x before the node p."
+              "text": "It inserts new node with value x before the node p.|||Nó chèn node mới giá trị x trước node p."
             },
             {
-              "text": "It replaces the node p with new node with value x.|||It replaces the node p with new node with value x."
+              "text": "It replaces the node p with new node with value x.|||Nó thay node p bằng node mới giá trị x."
             },
             {
-              "text": "It creates new node with value x at the end of the list.|||It creates new node with value x at the end of the list."
+              "text": "It creates new node with value x at the end of the list.|||Nó tạo node mới giá trị x ở cuối danh sách."
             }
           ],
           "correctIndexes": [
@@ -862,16 +862,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D25/q36.png",
           "options": [
             {
-              "text": "Both best and worst cases are $O(n^2)$|||Both best and worst cases are $O(n^2)$"
+              "text": "Both best and worst cases are $O(n^2)$|||Cả trường hợp tốt nhất và xấu nhất đều là $O(n^2)$"
             },
             {
-              "text": "The best case is $O(n)$, and the worst case is $O(n^2)$|||The best case is $O(n)$, and the worst case is $O(n^2)$"
+              "text": "The best case is $O(n)$, and the worst case is $O(n^2)$|||Trường hợp tốt nhất là $O(n)$, trường hợp xấu nhất là $O(n^2)$"
             },
             {
-              "text": "The best case is $O(n)$, and the average case is $O(n\\log n)$|||The best case is $O(n)$, and the average case is $O(n\\log n)$"
+              "text": "The best case is $O(n)$, and the average case is $O(n\\log n)$|||Tốt nhất là $O(n)$, và trung bình là $O(n\\log n)$"
             },
             {
-              "text": "The best case is $O(n)$, and the average case is $O(n^2)$|||The best case is $O(n)$, and the average case is $O(n^2)$"
+              "text": "The best case is $O(n)$, and the average case is $O(n^2)$|||Trường hợp tốt nhất là $O(n)$, trường hợp trung bình là $O(n^2)$"
             }
           ],
           "correctIndexes": [
@@ -886,16 +886,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D25/q37.png",
           "options": [
             {
-              "text": "There is no difference between a recursive method and a non-recursive method.|||There is no difference between a recursive method and a non-recursive method."
+              "text": "There is no difference between a recursive method and a non-recursive method.|||Không có sự khác biệt nào giữa một phương thức đệ quy và một phương thức không đệ quy."
             },
             {
-              "text": "For a recursive method to terminate there must be one or more steps.|||For a recursive method to terminate there must be one or more steps."
+              "text": "For a recursive method to terminate there must be one or more steps.|||Để một phương thức đệ quy dừng lại thì phải có một hoặc nhiều bước."
             },
             {
-              "text": "For a recursive method to terminate there must be one or more limit conditions.|||For a recursive method to terminate there must be one or more limit conditions."
+              "text": "For a recursive method to terminate there must be one or more limit conditions.|||Để một phương thức đệ quy dừng lại thì phải có một hoặc nhiều điều kiện giới hạn."
             },
             {
-              "text": "A recursive method is a method that invokes itself directly or indirectly. For a recursive method to terminate there must be one or more base cases.|||A recursive method is a method that invokes itself directly or indirectly. For a recursive method to terminate there must be one or more base cases."
+              "text": "A recursive method is a method that invokes itself directly or indirectly. For a recursive method to terminate there must be one or more base cases.|||Phương thức đệ quy là phương thức tự gọi lại chính nó trực tiếp hoặc gián tiếp. Để nó dừng lại thì phải có một hoặc nhiều trường hợp cơ sở (base case)."
             }
           ],
           "correctIndexes": [
@@ -958,16 +958,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D25/q40.png",
           "options": [
             {
-              "text": "It deletes the node p.|||It deletes the node p."
+              "text": "It deletes the node p.|||Nó xoá nút p."
             },
             {
-              "text": "It deletes the node before p.|||It deletes the node before p."
+              "text": "It deletes the node before p.|||Nó xoá nút đứng trước p."
             },
             {
-              "text": "It deletes the node after p.|||It deletes the node after p."
+              "text": "It deletes the node after p.|||Nó xoá nút đứng sau p."
             },
             {
-              "text": "It does not make any change on the list.|||It does not make any change on the list."
+              "text": "It does not make any change on the list.|||Nó không làm thay đổi gì trên danh sách."
             }
           ],
           "correctIndexes": [
@@ -1093,16 +1093,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D25/q46.png",
           "options": [
             {
-              "text": "the variable in E will appear as external nodes (leaves) and operations in internal nodes|||the variable in E will appear as external nodes (leaves) and operations in internal nodes"
+              "text": "the variable in E will appear as external nodes (leaves) and operations in internal nodes|||các biến trong E sẽ xuất hiện ở các node ngoài (lá) và các phép toán ở các node trong"
             },
             {
-              "text": "the operations in E will appear as external nodes (leaves) and variables in internal nodes|||the operations in E will appear as external nodes (leaves) and variables in internal nodes"
+              "text": "the operations in E will appear as external nodes (leaves) and variables in internal nodes|||các phép toán trong E sẽ xuất hiện ở các node ngoài (lá) và các biến ở các node trong"
             },
             {
-              "text": "the variables and operations in E will appear only in internal nodes|||the variables and operations in E will appear only in internal nodes"
+              "text": "the variables and operations in E will appear only in internal nodes|||các biến và phép toán trong E chỉ xuất hiện ở các node trong"
             },
             {
-              "text": "the variables and operations in E will appear only in external nodes (leaves)|||the variables and operations in E will appear only in external nodes (leaves)"
+              "text": "the variables and operations in E will appear only in external nodes (leaves)|||các biến và phép toán trong E chỉ xuất hiện ở các node ngoài (lá)"
             }
           ],
           "correctIndexes": [

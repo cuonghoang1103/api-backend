@@ -49,16 +49,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE5-v3/q2.png",
           "options": [
             {
-              "text": "Selective information extrapolation methods|||Selective information extrapolation methods"
+              "text": "Selective information extrapolation methods|||Phương pháp ngoại suy thông tin có chọn lọc"
             },
             {
-              "text": "Social, interpersonal, empathic, mental|||Social, interpersonal, empathic, mental"
+              "text": "Social, interpersonal, empathic, mental|||Xã hội, liên cá nhân, đồng cảm, tinh thần"
             },
             {
               "text": "Security information and event management|||Security information and event management (Quản lý thông tin và sự kiện bảo mật)"
             },
             {
-              "text": "Serial input to externalized modulation|||Serial input to externalized modulation"
+              "text": "Serial input to externalized modulation|||Đầu vào nối tiếp thành điều biến ra ngoài"
             }
           ],
           "correctIndexes": [

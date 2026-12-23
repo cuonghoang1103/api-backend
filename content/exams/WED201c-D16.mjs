@@ -853,7 +853,7 @@ export default {
               "text": "Data type definition|||Data type definition"
             },
             {
-              "text": "Define type of data|||Define type of data"
+              "text": "Define type of data|||Xác định kiểu dữ liệu"
             },
             {
               "text": "Document type definition|||Document type definition"

@@ -544,16 +544,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D35/q23.png",
           "options": [
             {
-              "text": "It removes the last element of the list|||It removes the last element of the list"
+              "text": "It removes the last element of the list|||Nó xoá phần tử cuối cùng của danh sách"
             },
             {
-              "text": "It removes the first element of the list|||It removes the first element of the list"
+              "text": "It removes the first element of the list|||Nó xoá phần tử đầu tiên của danh sách"
             },
             {
-              "text": "It removes the second element of the list|||It removes the second element of the list"
+              "text": "It removes the second element of the list|||Nó xoá phần tử thứ hai của danh sách"
             },
             {
-              "text": "It returns the first element of the list|||It returns the first element of the list"
+              "text": "It returns the first element of the list|||Nó chỉ trả về phần tử đầu tiên của danh sách (không xoá)"
             }
           ],
           "correctIndexes": [

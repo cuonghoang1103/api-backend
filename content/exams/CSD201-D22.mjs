@@ -187,16 +187,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D22/q8.png",
           "options": [
             {
-              "text": "Both best and worst cases are $O(n^2)$|||Both best and worst cases are $O(n^2)$"
+              "text": "Both best and worst cases are $O(n^2)$|||Cả trường hợp tốt nhất và xấu nhất đều là $O(n^2)$"
             },
             {
-              "text": "The best case is $O(n)$, and the worst case is $O(n\\log n)$|||The best case is $O(n)$, and the worst case is $O(n\\log n)$"
+              "text": "The best case is $O(n)$, and the worst case is $O(n\\log n)$|||Trường hợp tốt nhất là $O(n)$, trường hợp xấu nhất là $O(n\\log n)$"
             },
             {
-              "text": "The best case is $O(n\\log n)$, and the worst case is $O(n^2)$|||The best case is $O(n\\log n)$, and the worst case is $O(n^2)$"
+              "text": "The best case is $O(n\\log n)$, and the worst case is $O(n^2)$|||Trường hợp tốt nhất là $O(n\\log n)$, trường hợp xấu nhất là $O(n^2)$"
             },
             {
-              "text": "The best case is $O(n)$, and the worst case is $O(n^2)$|||The best case is $O(n)$, and the worst case is $O(n^2)$"
+              "text": "The best case is $O(n)$, and the worst case is $O(n^2)$|||Trường hợp tốt nhất là $O(n)$, trường hợp xấu nhất là $O(n^2)$"
             }
           ],
           "correctIndexes": [
@@ -262,16 +262,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D22/q11.png",
           "options": [
             {
-              "text": "Every recursive function must have exactly one base case.|||Every recursive function must have exactly one base case."
+              "text": "Every recursive function must have exactly one base case.|||Mọi hàm đệ quy phải có đúng một trường hợp cơ sở (base case)."
             },
             {
-              "text": "Every recursive function must have at least one base case.|||Every recursive function must have at least one base case."
+              "text": "Every recursive function must have at least one base case.|||Mọi hàm đệ quy phải có ít nhất một trường hợp cơ sở (base case)."
             },
             {
-              "text": "In recursive function the base cases may be absent.|||In recursive function the base cases may be absent."
+              "text": "In recursive function the base cases may be absent.|||Trong hàm đệ quy, trường hợp cơ sở có thể vắng mặt."
             },
             {
-              "text": "In recursive function only the general (recursive) case must be appeared.|||In recursive function only the general (recursive) case must be appeared."
+              "text": "In recursive function only the general (recursive) case must be appeared.|||Trong hàm đệ quy chỉ cần có trường hợp tổng quát (đệ quy)."
             }
           ],
           "correctIndexes": [
@@ -286,16 +286,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D22/q12.png",
           "options": [
             {
-              "text": "No matter how many data items there are, insertion and searching (and sometimes deletion) always take constant time: $O(1)$.|||No matter how many data items there are, insertion and searching (and sometimes deletion) always take constant time: $O(1)$."
+              "text": "No matter how many data items there are, insertion and searching (and sometimes deletion) always take constant time: $O(1)$.|||Dù có bao nhiêu phần tử dữ liệu, thao tác chèn và tìm kiếm (đôi khi cả xoá) luôn tốn thời gian hằng số: $O(1)$."
             },
             {
-              "text": "If the chaining method is used for collision resolution, insertion and searching (and sometimes deletion) can take constant time: $O(1)$.|||If the chaining method is used for collision resolution, insertion and searching (and sometimes deletion) can take constant time: $O(1)$."
+              "text": "If the chaining method is used for collision resolution, insertion and searching (and sometimes deletion) can take constant time: $O(1)$.|||Nếu dùng phương pháp nối chuỗi (chaining) để giải quyết va chạm thì chèn và tìm kiếm (đôi khi cả xoá) có thể tốn thời gian hằng số: $O(1)$."
             },
             {
-              "text": "The expected complexity of hashing algorithm is $O(1)$. However by the collision resolution, sometimes it may take $O(n)$.|||The expected complexity of hashing algorithm is $O(1)$. However by the collision resolution, sometimes it may take $O(n)$."
+              "text": "The expected complexity of hashing algorithm is $O(1)$. However by the collision resolution, sometimes it may take $O(n)$.|||Độ phức tạp kỳ vọng của thuật toán băm là $O(1)$. Tuy nhiên do phải giải quyết va chạm, đôi khi nó có thể tốn $O(n)$."
             },
             {
-              "text": "If the coalesced method is used for collision resolution, insertion and searching (and sometimes deletion) always take constant time: $O(1)$.|||If the coalesced method is used for collision resolution, insertion and searching (and sometimes deletion) always take constant time: $O(1)$."
+              "text": "If the coalesced method is used for collision resolution, insertion and searching (and sometimes deletion) always take constant time: $O(1)$.|||Nếu dùng phương pháp coalesced để giải quyết va chạm thì chèn và tìm kiếm (đôi khi cả xoá) luôn tốn thời gian hằng số: $O(1)$."
             }
           ],
           "correctIndexes": [
@@ -361,13 +361,13 @@ export default {
               "text": "In a singly-linked list there is no efficient way to insert a node before a given node in the middle of the list (the action is considered efficient if it&#39;s complexity is $O(1)$).|||In a singly-linked list there is no efficient way to insert a node before a given node in the middle of the list (the action is considered efficient if it&#39;s complexity is $O(1)$)."
             },
             {
-              "text": "In a singly-linked list we can insert a node after a given node with time complexity $O(1)$|||In a singly-linked list we can insert a node after a given node with time complexity $O(1)$"
+              "text": "In a singly-linked list we can insert a node after a given node with time complexity $O(1)$|||Trong danh sách liên kết đơn, ta có thể chèn một node SAU một node cho trước với độ phức tạp $O(1)$"
             },
             {
-              "text": "In a singly-linked list we can insert a node after a given node with time complexity $O(n)$|||In a singly-linked list we can insert a node after a given node with time complexity $O(n)$"
+              "text": "In a singly-linked list we can insert a node after a given node with time complexity $O(n)$|||Trong danh sách liên kết đơn, ta có thể chèn một node SAU một node cho trước với độ phức tạp $O(n)$"
             },
             {
-              "text": "In a singly-linked list we can insert a node before a given node in the middle of the list with time complexity $O(1)$|||In a singly-linked list we can insert a node before a given node in the middle of the list with time complexity $O(1)$"
+              "text": "In a singly-linked list we can insert a node before a given node in the middle of the list with time complexity $O(1)$|||Trong danh sách liên kết đơn, ta có thể chèn một node TRƯỚC một node cho trước ở giữa danh sách với độ phức tạp $O(1)$"
             }
           ],
           "correctIndexes": [
@@ -431,13 +431,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D22/q18.png",
           "options": [
             {
-              "text": "In chaining, some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||In chaining, some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys"
+              "text": "In chaining, some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||Trong nối chuỗi, một số vị trí của bảng gắn với một danh sách liên kết hoặc chuỗi cấu trúc mà trường info lưu khoá hoặc tham chiếu tới khoá"
             },
             {
-              "text": "In this method, the table can never overflow if free memory is available, because the linked list is extendible.|||In this method, the table can never overflow if free memory is available, because the linked list is extendible."
+              "text": "In this method, the table can never overflow if free memory is available, because the linked list is extendible.|||Với phương pháp này, bảng không bao giờ tràn nếu còn bộ nhớ trống, vì danh sách liên kết có thể mở rộng."
             },
             {
-              "text": "In chaining, the linked-list is used instead of array for a hash table|||In chaining, the linked-list is used instead of array for a hash table"
+              "text": "In chaining, the linked-list is used instead of array for a hash table|||Trong chaining, danh sách liên kết được dùng thay cho mảng đối với bảng băm"
             },
             {
               "text": "None of others|||None of others"
@@ -530,16 +530,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D22/q22.png",
           "options": [
             {
-              "text": "Both best and worst cases are $O(n^2)$|||Both best and worst cases are $O(n^2)$"
+              "text": "Both best and worst cases are $O(n^2)$|||Cả trường hợp tốt nhất và xấu nhất đều là $O(n^2)$"
             },
             {
-              "text": "The best case is $O(n)$, and the worst case is $O(n^2)$|||The best case is $O(n)$, and the worst case is $O(n^2)$"
+              "text": "The best case is $O(n)$, and the worst case is $O(n^2)$|||Trường hợp tốt nhất là $O(n)$, trường hợp xấu nhất là $O(n^2)$"
             },
             {
-              "text": "The best case is $O(n)$, and the average case is $O(n\\log n)$|||The best case is $O(n)$, and the average case is $O(n\\log n)$"
+              "text": "The best case is $O(n)$, and the average case is $O(n\\log n)$|||Tốt nhất là $O(n)$, và trung bình là $O(n\\log n)$"
             },
             {
-              "text": "The best case is $O(n)$, and the average case is $O(n^2)$|||The best case is $O(n)$, and the average case is $O(n^2)$"
+              "text": "The best case is $O(n)$, and the average case is $O(n^2)$|||Trường hợp tốt nhất là $O(n)$, trường hợp trung bình là $O(n^2)$"
             }
           ],
           "correctIndexes": [
@@ -869,16 +869,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D22/q36.png",
           "options": [
             {
-              "text": "The program keeps running until you press Ctrl-C|||The program keeps running until you press Ctrl-C"
+              "text": "The program keeps running until you press Ctrl-C|||Chương trình cứ chạy mãi cho tới khi bạn nhấn Ctrl-C"
             },
             {
-              "text": "The run-time stack overflows, halting the program|||The run-time stack overflows, halting the program"
+              "text": "The run-time stack overflows, halting the program|||Ngăn xếp thời gian chạy (run-time stack) bị tràn, khiến chương trình dừng lại"
             },
             {
               "text": "The operating system detects the infinite recursion because of the &quot;repeated state&quot;|||The operating system detects the infinite recursion because of the &quot;repeated state&quot;"
             },
             {
-              "text": "The results are nondeterministic|||The results are nondeterministic"
+              "text": "The results are nondeterministic|||Kết quả không xác định (nondeterministic)"
             }
           ],
           "correctIndexes": [
@@ -1142,7 +1142,7 @@ export default {
               "text": "Increasing system performance|||Increasing system performance"
             },
             {
-              "text": "Just compress data for individual hobby|||Just compress data for individual hobby"
+              "text": "Just compress data for individual hobby|||Chỉ nén dữ liệu cho sở thích cá nhân"
             }
           ],
           "correctIndexes": [

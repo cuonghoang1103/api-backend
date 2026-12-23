@@ -532,7 +532,7 @@ export default {
               "text": "react-native-gesture-handler|||react-native-gesture-handler"
             },
             {
-              "text": "All the answers above|||All the answers above"
+              "text": "All the answers above|||Tất cả các đáp án trên"
             }
           ],
           "correctIndexes": [
@@ -556,7 +556,7 @@ export default {
               "text": "null|||null"
             },
             {
-              "text": "All the answers above|||All the answers above"
+              "text": "All the answers above|||Tất cả các đáp án trên"
             }
           ],
           "correctIndexes": [
@@ -580,7 +580,7 @@ export default {
               "text": "Bottom Tabs Navigator|||Bottom Tabs Navigator"
             },
             {
-              "text": "All the answers above|||All the answers above"
+              "text": "All the answers above|||Tất cả các đáp án trên"
             }
           ],
           "correctIndexes": [
@@ -718,7 +718,7 @@ export default {
               "text": "png|||png"
             },
             {
-              "text": "All the answers above|||All the answers above"
+              "text": "All the answers above|||Tất cả các đáp án trên"
             }
           ],
           "correctIndexes": [

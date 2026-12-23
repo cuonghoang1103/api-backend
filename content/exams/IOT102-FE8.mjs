@@ -73,16 +73,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE8/q3.png",
           "options": [
             {
-              "text": "Analog Inputs: 6, PWM Outputs: 6.|||Analog Inputs: 6, PWM Outputs: 6."
+              "text": "Analog Inputs: 6, PWM Outputs: 6.|||Ngõ vào analog: 6, ngõ ra PWM: 6."
             },
             {
-              "text": "Analog Inputs: 14, PWM Outputs: 14|||Analog Inputs: 14, PWM Outputs: 14"
+              "text": "Analog Inputs: 14, PWM Outputs: 14|||Ngõ vào analog: 14, ngõ ra PWM: 14"
             },
             {
-              "text": "Analog Inputs: 6, PWM Outputs: 14|||Analog Inputs: 6, PWM Outputs: 14"
+              "text": "Analog Inputs: 6, PWM Outputs: 14|||Ngõ vào analog: 6, ngõ ra PWM: 14"
             },
             {
-              "text": "Analog Inputs: 14, PWM Outputs: 6|||Analog Inputs: 14, PWM Outputs: 6"
+              "text": "Analog Inputs: 14, PWM Outputs: 6|||Ngõ vào analog: 14, ngõ ra PWM: 6"
             }
           ],
           "correctIndexes": [

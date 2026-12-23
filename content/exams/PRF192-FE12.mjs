@@ -193,16 +193,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRF192/D12/q8.png",
           "options": [
             {
-              "text": "Bubble sort, Linear sort|||Bubble sort, Linear sort"
+              "text": "Bubble sort, Linear sort|||Sắp xếp nổi bọt (Bubble sort), Linear sort"
             },
             {
-              "text": "Binary sort, Linear sort|||Binary sort, Linear sort"
+              "text": "Binary sort, Linear sort|||Binary sort, Linear sort (tên thuật toán)"
             },
             {
-              "text": "Selection sort, Bubble sort|||Selection sort, Bubble sort"
+              "text": "Selection sort, Bubble sort|||Sắp xếp chọn (Selection sort), Sắp xếp nổi bọt (Bubble sort)"
             },
             {
-              "text": "Binary sort, Selection sort|||Binary sort, Selection sort"
+              "text": "Binary sort, Selection sort|||Binary sort, Sắp xếp chọn (Selection sort)"
             }
           ],
           "correctIndexes": [

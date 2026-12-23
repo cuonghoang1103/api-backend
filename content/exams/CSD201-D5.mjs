@@ -403,16 +403,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D5/q17.png",
           "options": [
             {
-              "text": "Every recursive function must have exactly one base case.|||Every recursive function must have exactly one base case."
+              "text": "Every recursive function must have exactly one base case.|||Mọi hàm đệ quy phải có đúng một trường hợp cơ sở (base case)."
             },
             {
-              "text": "Every recursive function must have at least one base case.|||Every recursive function must have at least one base case."
+              "text": "Every recursive function must have at least one base case.|||Mọi hàm đệ quy phải có ít nhất một trường hợp cơ sở (base case)."
             },
             {
-              "text": "In recursive function the base cases may be absent.|||In recursive function the base cases may be absent."
+              "text": "In recursive function the base cases may be absent.|||Trong hàm đệ quy, trường hợp cơ sở có thể vắng mặt."
             },
             {
-              "text": "In recursive function only the general (recursive) case must be appeared.|||In recursive function only the general (recursive) case must be appeared."
+              "text": "In recursive function only the general (recursive) case must be appeared.|||Trong hàm đệ quy chỉ cần có trường hợp tổng quát (đệ quy)."
             }
           ],
           "correctIndexes": [
@@ -550,16 +550,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D5/q23.png",
           "options": [
             {
-              "text": "It is necessary to build a tree with optimized height to stimulate searching operation.|||It is necessary to build a tree with optimized height to stimulate searching operation."
+              "text": "It is necessary to build a tree with optimized height to stimulate searching operation.|||Cần thiết phải xây dựng cây có chiều cao tối ưu để mô phỏng thao tác tìm kiếm."
             },
             {
               "text": "In a binary search tree, all the nodes that are left descendants of node A have key values greater than A; all the nodes that are A&#39;s right descendants have key values less than (or equal to) A.|||In a binary search tree, all the nodes that are left descendants of node A have key values greater than A; all the nodes that are A&#39;s right descendants have key values less than (or equal to) A."
             },
             {
-              "text": "The main purpose of balancing a tree is to keep the tree in good shape.|||The main purpose of balancing a tree is to keep the tree in good shape."
+              "text": "The main purpose of balancing a tree is to keep the tree in good shape.|||Mục đích chính của việc cân bằng cây là giữ cho cây có hình dạng tốt."
             },
             {
-              "text": "For better searching performance, a tree should be in back-bone shape.|||For better searching performance, a tree should be in back-bone shape."
+              "text": "For better searching performance, a tree should be in back-bone shape.|||Để tìm kiếm hiệu quả hơn, cây nên có hình dạng &quot;xương sống&quot; (back-bone)."
             }
           ],
           "correctIndexes": [
@@ -966,16 +966,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D5/q40.png",
           "options": [
             {
-              "text": "In all cases the selection sort is O(n^2).|||In all cases the selection sort is O(n^2)."
+              "text": "In all cases the selection sort is O(n^2).|||Trong mọi trường hợp, selection sort là O(n^2)."
             },
             {
-              "text": "In the worst case the selection sort is O(n^2), in the best case it is O(n).|||In the worst case the selection sort is O(n^2), in the best case it is O(n)."
+              "text": "In the worst case the selection sort is O(n^2), in the best case it is O(n).|||Trong trường hợp xấu nhất, selection sort là O(n^2); trong trường hợp tốt nhất là O(n)."
             },
             {
-              "text": "In the worst case the selection sort is O(n^2), in the best case it is O(nlog n).|||In the worst case the selection sort is O(n^2), in the best case it is O(nlog n)."
+              "text": "In the worst case the selection sort is O(n^2), in the best case it is O(nlog n).|||Trong trường hợp xấu nhất, selection sort là O(n^2); trong trường hợp tốt nhất là O(nlog n)."
             },
             {
-              "text": "In the average case the selection sort is O(n^2), in the best case it is O(nlog n).|||In the average case the selection sort is O(n^2), in the best case it is O(nlog n)."
+              "text": "In the average case the selection sort is O(n^2), in the best case it is O(nlog n).|||Trong trường hợp trung bình, selection sort là O(n^2); trong trường hợp tốt nhất là O(nlog n)."
             }
           ],
           "correctIndexes": [
@@ -990,16 +990,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D5/q41.png",
           "options": [
             {
-              "text": "In all cases the insertion sort is O(n^2).|||In all cases the insertion sort is O(n^2)."
+              "text": "In all cases the insertion sort is O(n^2).|||Trong mọi trường hợp, insertion sort là O(n^2)."
             },
             {
-              "text": "The complexity of insertion sort is O(n^2), in the best case it is O(n).|||The complexity of insertion sort is O(n^2), in the best case it is O(n)."
+              "text": "The complexity of insertion sort is O(n^2), in the best case it is O(n).|||Độ phức tạp của sắp xếp chèn là O(n^2), trường hợp tốt nhất là O(n)."
             },
             {
-              "text": "The complexity of insertion sort is O(nlog n), in the best case it is O(n).|||The complexity of insertion sort is O(nlog n), in the best case it is O(n)."
+              "text": "The complexity of insertion sort is O(nlog n), in the best case it is O(n).|||Độ phức tạp của sắp xếp chèn là O(nlog n), trường hợp tốt nhất là O(n)."
             },
             {
-              "text": "The complexity of insertion sort is O(n^2), in the best case it is O(nlog n).|||The complexity of insertion sort is O(n^2), in the best case it is O(nlog n)."
+              "text": "The complexity of insertion sort is O(n^2), in the best case it is O(nlog n).|||Độ phức tạp của sắp xếp chèn là O(n^2), trường hợp tốt nhất là O(nlog n)."
             }
           ],
           "correctIndexes": [
@@ -1014,16 +1014,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D5/q42.png",
           "options": [
             {
-              "text": "The best case is O(n), and the worst case is O(n^2)|||The best case is O(n), and the worst case is O(n^2)"
+              "text": "The best case is O(n), and the worst case is O(n^2)|||Trường hợp tốt nhất là O(n), trường hợp xấu nhất là O(n^2)"
             },
             {
-              "text": "The best case is O(n), and the worst case is O(nlogn)|||The best case is O(n), and the worst case is O(nlogn)"
+              "text": "The best case is O(n), and the worst case is O(nlogn)|||Trường hợp tốt nhất là O(n), trường hợp xấu nhất là O(nlogn)"
             },
             {
-              "text": "Best case is O(nlogn), the worst case is O(n^2)|||Best case is O(nlogn), the worst case is O(n^2)"
+              "text": "Best case is O(nlogn), the worst case is O(n^2)|||Trường hợp tốt nhất là O(nlogn), trường hợp xấu nhất là O(n^2)"
             },
             {
-              "text": "Both best and worst cases are O(nlogn)|||Both best and worst cases are O(nlogn)"
+              "text": "Both best and worst cases are O(nlogn)|||Cả trường hợp tốt nhất và xấu nhất đều là O(nlogn)"
             }
           ],
           "correctIndexes": [
@@ -1041,7 +1041,7 @@ export default {
               "text": "Hash Table T is an array in memory used for storing items. Hash table T is used with a hash function h(x), which transforms a particular key x (a string, number, record, or the like), into an index i = h(x) in the table.|||Hash Table T is an array in memory used for storing items. Hash table T is used with a hash function h(x), which transforms a particular key x (a string, number, record, or the like), into an index i = h(x) in the table."
             },
             {
-              "text": "Hash Table T is an array in memory used for storing items or their addresses. Hash table T is used with a hash function h(x), which transforms a particular key x (a string, number, record, or the like), into a non-negative integer.|||Hash Table T is an array in memory used for storing items or their addresses. Hash table T is used with a hash function h(x), which transforms a particular key x (a string, number, record, or the like), into a non-negative integer."
+              "text": "Hash Table T is an array in memory used for storing items or their addresses. Hash table T is used with a hash function h(x), which transforms a particular key x (a string, number, record, or the like), into a non-negative integer.|||Hash Table T là một mảng trong bộ nhớ dùng để lưu các phần tử hoặc địa chỉ của chúng. Bảng băm T dùng cùng một hàm băm h(x), biến một khoá x cụ thể (chuỗi, số, bản ghi, v.v.) thành một số nguyên không âm."
             },
             {
               "text": "Hash Table T is an array in memory used for storing items or their addresses. Hash table T is used with a hash function h(x), which transforms a particular key x (a string, number, record, or the like), into an index i = h(x) in the table.|||Hash Table T is an array in memory used for storing items or their addresses. Hash table T is used with a hash function h(x), which transforms a particular key x (a string, number, record, or the like), into an index i = h(x) in the table."
@@ -1110,13 +1110,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D5/q46.png",
           "options": [
             {
-              "text": "In chaining, some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||In chaining, some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys"
+              "text": "In chaining, some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||Trong nối chuỗi, một số vị trí của bảng gắn với một danh sách liên kết hoặc chuỗi cấu trúc mà trường info lưu khoá hoặc tham chiếu tới khoá"
             },
             {
-              "text": "In this method, the table can never overflow if free memory is available, because the linked list is extendible.|||In this method, the table can never overflow if free memory is available, because the linked list is extendible."
+              "text": "In this method, the table can never overflow if free memory is available, because the linked list is extendible.|||Với phương pháp này, bảng không bao giờ tràn nếu còn bộ nhớ trống, vì danh sách liên kết có thể mở rộng."
             },
             {
-              "text": "In chaining, the linked-list is used instead of array for a hash table|||In chaining, the linked-list is used instead of array for a hash table"
+              "text": "In chaining, the linked-list is used instead of array for a hash table|||Trong chaining, danh sách liên kết được dùng thay cho mảng đối với bảng băm"
             },
             {
               "text": "None of others|||None of others"

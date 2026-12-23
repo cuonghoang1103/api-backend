@@ -340,16 +340,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D34/q14.png",
           "options": [
             {
-              "text": "The best case is $O(n)$, and the worst case is $O(n^2)$|||The best case is $O(n)$, and the worst case is $O(n^2)$"
+              "text": "The best case is $O(n)$, and the worst case is $O(n^2)$|||Trường hợp tốt nhất là $O(n)$, trường hợp xấu nhất là $O(n^2)$"
             },
             {
-              "text": "The best case is $O(n)$, and the worst case is $O(n\\log n)$|||The best case is $O(n)$, and the worst case is $O(n\\log n)$"
+              "text": "The best case is $O(n)$, and the worst case is $O(n\\log n)$|||Trường hợp tốt nhất là $O(n)$, trường hợp xấu nhất là $O(n\\log n)$"
             },
             {
-              "text": "Best case is $O(n\\log n)$, the worst case is $O(n^2)$|||Best case is $O(n\\log n)$, the worst case is $O(n^2)$"
+              "text": "Best case is $O(n\\log n)$, the worst case is $O(n^2)$|||Trường hợp tốt nhất là $O(n\\log n)$, trường hợp xấu nhất là $O(n^2)$"
             },
             {
-              "text": "Both best and worst cases are $O(n\\log n)$|||Both best and worst cases are $O(n\\log n)$"
+              "text": "Both best and worst cases are $O(n\\log n)$|||Cả trường hợp tốt nhất và xấu nhất đều là $O(n\\log n)$"
             }
           ],
           "correctIndexes": [

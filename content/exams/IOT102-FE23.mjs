@@ -25,7 +25,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE23/q1.png",
           "options": [
             {
-              "text": "Role of green IoT system|||Role of green IoT system"
+              "text": "Role of green IoT system|||Vai trò của hệ thống IoT xanh (green IoT)"
             },
             {
               "text": "QoS in communication|||QoS in communication"
@@ -49,13 +49,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE23/q2.png",
           "options": [
             {
-              "text": "The unprecedented amount of data|||The unprecedented amount of data"
+              "text": "The unprecedented amount of data|||Lượng dữ liệu chưa từng có"
             },
             {
-              "text": "The variety of IoT protocols|||The variety of IoT protocols"
+              "text": "The variety of IoT protocols|||Sự đa dạng giao thức IoT"
             },
             {
-              "text": "The large number of unsecured devices connecting to the internet|||The large number of unsecured devices connecting to the internet"
+              "text": "The large number of unsecured devices connecting to the internet|||Số lượng lớn thiết bị không bảo mật kết nối internet"
             }
           ],
           "correctIndexes": [
@@ -241,7 +241,7 @@ export default {
               "text": "Control|||Control"
             },
             {
-              "text": "None of the other|||None of the other"
+              "text": "None of the other|||Không cái nào khác"
             }
           ],
           "correctIndexes": [
@@ -283,7 +283,7 @@ export default {
               "text": "Synchronization techniques|||Synchronization techniques"
             },
             {
-              "text": "Cluster, Software agent, and Synchronization techniques|||Cluster, Software agent, and Synchronization techniques"
+              "text": "Cluster, Software agent, and Synchronization techniques|||Kỹ thuật Cluster, Software agent và Synchronization"
             }
           ],
           "correctIndexes": [
@@ -316,16 +316,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE23/q14.png",
           "options": [
             {
-              "text": "It acts on IoT data closer to the source|||It acts on IoT data closer to the source"
+              "text": "It acts on IoT data closer to the source|||Xử lý dữ liệu IoT gần nguồn hơn"
             },
             {
-              "text": "It creates unclear connections that are difficult to intercept|||It creates unclear connections that are difficult to intercept"
+              "text": "It creates unclear connections that are difficult to intercept|||Tạo kết nối mập mờ khó chặn bắt"
             },
             {
-              "text": "It reduces the need for remote management|||It reduces the need for remote management"
+              "text": "It reduces the need for remote management|||Giảm nhu cầu quản lý từ xa"
             },
             {
-              "text": "It scrambles electronic signals and encrypts all data|||It scrambles electronic signals and encrypts all data"
+              "text": "It scrambles electronic signals and encrypts all data|||Xáo trộn tín hiệu điện tử và mã hoá toàn bộ dữ liệu"
             }
           ],
           "correctIndexes": [
@@ -340,16 +340,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE23/q15.png",
           "options": [
             {
-              "text": "Connect the control wire 9 to GND pin|||Connect the control wire 9 to GND pin"
+              "text": "Connect the control wire 9 to GND pin|||Nối dây điều khiển 9 vào chân GND"
             },
             {
-              "text": "Connect the control wire for 9 seconds|||Connect the control wire for 9 seconds"
+              "text": "Connect the control wire for 9 seconds|||Nối dây điều khiển trong 9 giây"
             },
             {
-              "text": "Connect the control wire to 9 volts|||Connect the control wire to 9 volts"
+              "text": "Connect the control wire to 9 volts|||Nối dây điều khiển vào 9 volt"
             },
             {
-              "text": "Connect the control wire to digital pin 9|||Connect the control wire to digital pin 9"
+              "text": "Connect the control wire to digital pin 9|||Nối dây điều khiển vào chân digital 9"
             }
           ],
           "correctIndexes": [
@@ -364,13 +364,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE23/q16.png",
           "options": [
             {
-              "text": "IPv6 provides many more IP addresses, which increases the potential number of hosts and amount of data.|||IPv6 provides many more IP addresses, which increases the potential number of hosts and amount of data."
+              "text": "IPv6 provides many more IP addresses, which increases the potential number of hosts and amount of data.|||IPv6 cung cấp nhiều địa chỉ IP hơn, tăng số lượng host và lượng dữ liệu tiềm năng."
             },
             {
-              "text": "IPv6 is more up to date protocol with leaner mechanisms which suit modern microprocessors.|||IPv6 is more up to date protocol with leaner mechanisms which suit modern microprocessors."
+              "text": "IPv6 is more up to date protocol with leaner mechanisms which suit modern microprocessors.|||IPv6 là giao thức hiện đại hơn với cơ chế gọn nhẹ phù hợp vi xử lý hiện đại."
             },
             {
-              "text": "IPv6 is faster and can carry more data.|||IPv6 is faster and can carry more data."
+              "text": "IPv6 is faster and can carry more data.|||IPv6 nhanh hơn và mang được nhiều dữ liệu hơn."
             }
           ],
           "correctIndexes": [
@@ -412,16 +412,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE23/q18.png",
           "options": [
             {
-              "text": "Application, Decision Support Tools, Big Data Stores, Network and Telecommunication Equipment, Connected devices|||Application, Decision Support Tools, Big Data Stores, Network and Telecommunication Equipment, Connected devices"
+              "text": "Application, Decision Support Tools, Big Data Stores, Network and Telecommunication Equipment, Connected devices|||Ứng dụng, Công cụ hỗ trợ ra quyết định, Kho dữ liệu lớn, Thiết bị mạng và viễn thông, Thiết bị kết nối"
             },
             {
               "text": "None of them|||None of them"
             },
             {
-              "text": "Big Data, Monitors, Tele-communication, Remote control|||Big Data, Monitors, Tele-communication, Remote control"
+              "text": "Big Data, Monitors, Tele-communication, Remote control|||Dữ liệu lớn, Màn hình theo dõi, Viễn thông, Điều khiển từ xa"
             },
             {
-              "text": "Application, Protocols, Electricity, Hardware, Connected devices|||Application, Protocols, Electricity, Hardware, Connected devices"
+              "text": "Application, Protocols, Electricity, Hardware, Connected devices|||Ứng dụng, Giao thức, Điện, Phần cứng, Thiết bị kết nối"
             }
           ],
           "correctIndexes": [
@@ -580,13 +580,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE23/q25.png",
           "options": [
             {
-              "text": "A sensor on a milking cow indicates that she is moving in a way that suggests she in on heat and will be receptive to insemination. She is placed on a watch list and the herd manager chooses to draught her out, after milking, for insemination.|||A sensor on a milking cow indicates that she is moving in a way that suggests she in on heat and will be receptive to insemination. She is placed on a watch list and the herd manager chooses to draught her out, after milking, for insemination."
+              "text": "A sensor on a milking cow indicates that she is moving in a way that suggests she in on heat and will be receptive to insemination. She is placed on a watch list and the herd manager chooses to draught her out, after milking, for insemination.|||Cảm biến trên bò vắt sữa cho biết nó di chuyển theo cách gợi ý đang động dục. Nó được đưa vào danh sách theo dõi và người quản lý đàn chọn tách nó ra sau khi vắt sữa để phối giống."
             },
             {
-              "text": "An autonomous ambulance on an emergency call approaches an intersection and communicates with the signals to change the lights from red to green, to allow smooth passage through the intersection.|||An autonomous ambulance on an emergency call approaches an intersection and communicates with the signals to change the lights from red to green, to allow smooth passage through the intersection."
+              "text": "An autonomous ambulance on an emergency call approaches an intersection and communicates with the signals to change the lights from red to green, to allow smooth passage through the intersection.|||Xe cứu thương tự hành khi có cuộc gọi khẩn cấp tiếp cận giao lộ và giao tiếp với đèn tín hiệu để chuyển đèn đỏ sang xanh, cho phép đi qua giao lộ suôn sẻ."
             },
             {
-              "text": "Sensors on a bridge detect strain in bridge joints. Areas of concern are flagged with the maintenance team who can respond to specific problems, rather than carrying out lengthy inspections.|||Sensors on a bridge detect strain in bridge joints. Areas of concern are flagged with the maintenance team who can respond to specific problems, rather than carrying out lengthy inspections."
+              "text": "Sensors on a bridge detect strain in bridge joints. Areas of concern are flagged with the maintenance team who can respond to specific problems, rather than carrying out lengthy inspections.|||Cảm biến trên cầu phát hiện ứng suất tại khớp nối cầu. Khu vực đáng lo được gắn cờ cho đội bảo trì để họ xử lý vấn đề cụ thể, thay vì kiểm tra dài dòng."
             }
           ],
           "correctIndexes": [
@@ -658,7 +658,7 @@ export default {
               "text": "Control|||Control"
             },
             {
-              "text": "None of the other.|||None of the other."
+              "text": "None of the other.|||Không cái nào khác"
             }
           ],
           "correctIndexes": [
@@ -697,13 +697,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE23/q30.png",
           "options": [
             {
-              "text": "Used to trigger a interrupt.|||Used to trigger a interrupt."
+              "text": "Used to trigger a interrupt.|||Dùng để kích hoạt một ngắt."
             },
             {
-              "text": "Reference voltage for analog inputs.|||Reference voltage for analog inputs."
+              "text": "Reference voltage for analog inputs.|||Điện áp tham chiếu cho các ngõ vào analog."
             },
             {
-              "text": "To reset the microcontroller.|||To reset the microcontroller."
+              "text": "To reset the microcontroller.|||Để khởi động lại vi điều khiển."
             },
             {
               "text": "Provides 8-bit PWM signal.|||Provides 8-bit PWM signal."
@@ -754,7 +754,7 @@ export default {
               "text": "Control|||Control"
             },
             {
-              "text": "None of the other.|||None of the other."
+              "text": "None of the other.|||Không cái nào khác"
             }
           ],
           "correctIndexes": [
@@ -793,13 +793,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE23/q34.png",
           "options": [
             {
-              "text": "always the same as the highest digit used in the system.|||always the same as the highest digit used in the system."
+              "text": "always the same as the highest digit used in the system.|||luôn bằng chữ số lớn nhất được dùng trong hệ."
             },
             {
-              "text": "equal to the number of different digits used in the system.|||equal to the number of different digits used in the system."
+              "text": "equal to the number of different digits used in the system.|||bằng số lượng chữ số khác nhau được dùng trong hệ."
             },
             {
-              "text": "one less than the highest single digit number in the system.|||one less than the highest single digit number in the system."
+              "text": "one less than the highest single digit number in the system.|||nhỏ hơn 1 so với chữ số đơn lớn nhất trong hệ."
             }
           ],
           "correctIndexes": [
@@ -862,16 +862,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE23/q37.png",
           "options": [
             {
-              "text": "Its a just s software to create games|||Its a just s software to create games"
+              "text": "Its a just s software to create games|||Chỉ là phần mềm tạo game"
             },
             {
-              "text": "Tinkercad is a free online collection of software tools that help people create and simulation circuits.|||Tinkercad is a free online collection of software tools that help people create and simulation circuits."
+              "text": "Tinkercad is a free online collection of software tools that help people create and simulation circuits.|||Tinkercad là bộ công cụ phần mềm trực tuyến miễn phí giúp người dùng tạo và mô phỏng mạch điện."
             },
             {
-              "text": "Its a software for playing and create games.|||Its a software for playing and create games."
+              "text": "Its a software for playing and create games.|||Là phần mềm để chơi và tạo game."
             },
             {
-              "text": "None of the other|||None of the other"
+              "text": "None of the other|||Không cái nào khác"
             }
           ],
           "correctIndexes": [
@@ -895,7 +895,7 @@ export default {
               "text": "Both (a) and (b)|||Both (a) and (b)"
             },
             {
-              "text": "None of the other|||None of the other"
+              "text": "None of the other|||Không cái nào khác"
             }
           ],
           "correctIndexes": [
@@ -934,16 +934,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE23/q40.png",
           "options": [
             {
-              "text": "Serial port shuts down.|||Serial port shuts down."
+              "text": "Serial port shuts down.|||Cổng nối tiếp bị tắt."
             },
             {
-              "text": "When data is sent from the serial port.|||When data is sent from the serial port."
+              "text": "When data is sent from the serial port.|||Khi dữ liệu được gửi từ cổng serial."
             },
             {
-              "text": "When data comes from the usb port.|||When data comes from the usb port."
+              "text": "When data comes from the usb port.|||Khi dữ liệu đến từ cổng usb."
             },
             {
-              "text": "When the voltage is applied to the Arduino.|||When the voltage is applied to the Arduino."
+              "text": "When the voltage is applied to the Arduino.|||Khi điện áp được cấp cho Arduino."
             }
           ],
           "correctIndexes": [
@@ -1153,7 +1153,7 @@ export default {
               "text": "Serial.available|||Serial.available"
             },
             {
-              "text": "None of the other|||None of the other"
+              "text": "None of the other|||Không cái nào khác"
             }
           ],
           "correctIndexes": [

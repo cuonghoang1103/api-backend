@@ -169,12 +169,28 @@
             },
             "mongDoi": "1",
             "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "another correct version, written differently: green",
+              "vi": "một bản đúng khác, viết kiểu khác: xanh"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_night.py\"]))",
+            "tepThem": {
+              "night.py": "import os\nfrom datetime import date\n\nfrom chat import alert\n\n\ndef today():\n    return date.today()\n\n\ndef nightly(count_orders):\n    day = today()\n    count = count_orders(day)\n    if count >= int(os.getenv(\"LIMIT\") or 10):\n        return count\n    text = \"only {} orders on {}\".format(count, day.strftime(\"%d/%m\"))\n    alert(os.environ[\"CHAT_ROOM\"], text)\n    return count\n"
+            },
+            "mongDoi": "0",
+            "an": true
           }
         ]
       },
       "gradeKind": "py",
       "kind": "practice",
       "mistakesJson": [
+        {
+          "loi": "Checking the source text of <code>night.py</code>: green today, red after the first harmless clean-up.|||Kiểm nguyên văn mã của <code>night.py</code>: hôm nay xanh, dọn mã một cái là đỏ."
+        },
         {
           "loi": "<code>monkeypatch.setattr(\"chat.alert\", …)</code>: <code>night</code> still holds the real one.|||<code>monkeypatch.setattr(\"chat.alert\", …)</code>: <code>night</code> vẫn giữ hàm thật."
         },

@@ -21,8 +21,8 @@
       "tags": [
         "python"
       ],
-      "problemHtml": "<p>Write the generator that hides the pages. It must end in one of two ways: everything was delivered, or an error says why not.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>read_all(get, limit=1000)</code>: <code>get(cursor)</code> returns <code>{\"items\": […], \"next\": …, \"total\": …}</code>. The first cursor is <code>None</code>; <code>next</code> is <code>None</code> on the last page.</li>\n  <li>Each item is yielded once, recognised by its <code>code</code>. A page is only fetched when somebody needs it.</li>\n  <li>After the last page: if the number of different items is not <code>total</code>, a <code>ValueError</code> such as <code>4 of 5 items</code>.</li>\n  <li>A cursor that comes for the second time, or more than <code>limit</code> pages: <code>RuntimeError</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Hãy viết generator giấu chuyện các trang đi. Nó chỉ được kết thúc theo một trong hai cách: đã đưa ra đủ mọi thứ, hoặc một lỗi nói vì sao không.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>read_all(get, limit=1000)</code>: <code>get(cursor)</code> trả về <code>{\"items\": […], \"next\": …, \"total\": …}</code>. Con trỏ đầu tiên là <code>None</code>; ở trang cuối <code>next</code> là <code>None</code>.</li>\n  <li>Mỗi phần tử được yield một lần, nhận ra nhau bằng <code>code</code>. Trang nào có người cần thì mới lấy.</li>\n  <li>Sau trang cuối: nếu số phần tử khác nhau không bằng <code>total</code> thì <code>ValueError</code> kiểu <code>4 of 5 items</code>.</li>\n  <li>Con trỏ xuất hiện lần thứ hai, hoặc quá <code>limit</code> trang: <code>RuntimeError</code>.</li>\n</ul>",
+      "problemHtml": "<p>Write the generator that hides the pages. It must end in one of two ways: everything was delivered, or an error says why not.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>read_all(get, limit=1000)</code>: <code>get(cursor)</code> returns <code>{\"items\": […], \"next\": …, \"total\": …}</code>. The first cursor is <code>None</code>; <code>next</code> is <code>None</code> on the last page.</li>\n  <li>Each item is yielded once, recognised by its <code>code</code>. A page is only fetched when somebody needs it.</li>\n  <li>After the last page: if the number of different items is not <code>total</code>, a <code>ValueError</code> such as <code>4 of 5 items</code>. Also a <code>ValueError</code> as soon as <code>total</code> is another one than on the page before: the rows have moved while you were reading.</li>\n  <li>A cursor that comes for the second time, or more than <code>limit</code> pages: <code>RuntimeError</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hãy viết generator giấu chuyện các trang đi. Nó chỉ được kết thúc theo một trong hai cách: đã đưa ra đủ mọi thứ, hoặc một lỗi nói vì sao không.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>read_all(get, limit=1000)</code>: <code>get(cursor)</code> trả về <code>{\"items\": […], \"next\": …, \"total\": …}</code>. Con trỏ đầu tiên là <code>None</code>; ở trang cuối <code>next</code> là <code>None</code>.</li>\n  <li>Mỗi phần tử được yield một lần, nhận ra nhau bằng <code>code</code>. Trang nào có người cần thì mới lấy.</li>\n  <li>Sau trang cuối: nếu số phần tử khác nhau không bằng <code>total</code> thì <code>ValueError</code> kiểu <code>4 of 5 items</code>. Cũng <code>ValueError</code> ngay khi <code>total</code> khác với trang trước: các dòng đã dịch chuyển trong lúc bạn đọc.</li>\n  <li>Con trỏ xuất hiện lần thứ hai, hoặc quá <code>limit</code> trang: <code>RuntimeError</code>.</li>\n</ul>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -36,8 +36,8 @@
           "output": "ValueError"
         },
         {
-          "input": "from fake import book\nget, asked = book((\"A\", \"B\"), (\"C\",))\nit = read_all(get)\n([next(it)[\"code\"], next(it)[\"code\"]], asked)",
-          "output": "(['A', 'B'], [None])"
+          "input": "from fake import book\nget, asked = book((\"SM-1\", \"SM-2\", \"SM-3\"), (\"SM-5\", \"SM-6\", \"SM-7\"), totals=[7, 6])\nlist(read_all(get))",
+          "output": "ValueError"
         }
       ],
       "hintsJson": [
@@ -55,11 +55,11 @@
         {
           "name": "solution.py",
           "language": "python",
-          "code": "def read_all(get, limit=1000):\n    seen, cursors, cursor = set(), set(), None\n    for _ in range(limit):\n        page = get(cursor)\n        for item in page[\"items\"]:\n            if item[\"code\"] not in seen:\n                seen.add(item[\"code\"])\n                yield item\n        cursor = page[\"next\"]\n        if cursor is None:\n            if len(seen) != page[\"total\"]:\n                raise ValueError(f\"{len(seen)} of {page['total']} items\")\n            return\n        if cursor in cursors:\n            raise RuntimeError(f\"cursor {cursor} came twice\")\n        cursors.add(cursor)\n    raise RuntimeError(f\"more than {limit} pages\")\n"
+          "code": "def read_all(get, limit=1000):\n    seen, cursors, cursor, total = set(), set(), None, None\n    for _ in range(limit):\n        page = get(cursor)\n        if total not in (None, page[\"total\"]):\n            raise ValueError(f\"total changed from {total} to {page['total']}\")\n        total = page[\"total\"]\n        for item in page[\"items\"]:\n            if item[\"code\"] not in seen:\n                seen.add(item[\"code\"])\n                yield item\n        cursor = page[\"next\"]\n        if cursor is None:\n            if len(seen) != page[\"total\"]:\n                raise ValueError(f\"{len(seen)} of {page['total']} items\")\n            return\n        if cursor in cursors:\n            raise RuntimeError(f\"cursor {cursor} came twice\")\n        cursors.add(cursor)\n    raise RuntimeError(f\"more than {limit} pages\")\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Three protections in twenty lines: against duplicates, against endless partners, against gaps. Because it is a generator, the user can stop early and saves the remaining calls.</p>",
-      "solutionExplanationHtmlVi": "<p>Hai mươi dòng mà có ba lớp bảo vệ: chống trùng, chống đối tác chạy vô tận, chống thiếu. Vì là generator nên người dùng dừng sớm được và khỏi tốn các lời gọi còn lại.</p>",
+      "solutionExplanationHtml": "<p>Three protections in twenty lines: against duplicates, against endless partners, against gaps. One gap stays invisible: if one row is deleted and another one added, <code>total</code> does not change. Because it is a generator, the user can stop early and saves the remaining calls.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai mươi dòng mà có ba lớp bảo vệ: chống trùng, chống đối tác chạy vô tận, chống thiếu. Vẫn còn một chỗ hở không thấy được: xoá một dòng và thêm một dòng thì <code>total</code> không đổi. Vì là generator nên người dùng dừng sớm được và khỏi tốn các lời gọi còn lại.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -67,7 +67,7 @@
         "phienBan": 1,
         "tepChinh": "solution.py",
         "tepDe": {
-          "fake.py": "def book(*pages, total=None):\n    \"\"\"pages: tuples of codes. Returns get(cursor) and the list of the cursors asked for.\"\"\"\n    asked = []\n    total = total or len({code for page in pages for code in page})\n\n    def get(cursor):\n        asked.append(cursor)\n        number = cursor or 0\n        last = number + 1 == len(pages)\n        items = [{\"code\": code} for code in pages[number]]\n        return {\"items\": items, \"next\": None if last else number + 1, \"total\": total}\n\n    return get, asked\n"
+          "fake.py": "def book(*pages, total=None, totals=None):\n    \"\"\"pages: tuples of codes; totals: what each page says. Returns get(cursor) and the list of the cursors asked for.\"\"\"\n    asked = []\n    total = total or len({code for page in pages for code in page})\n\n    def get(cursor):\n        asked.append(cursor)\n        number = cursor or 0\n        last = number + 1 == len(pages)\n        items = [{\"code\": code} for code in pages[number]]\n        says = totals[number] if totals else total\n        return {\"items\": items, \"next\": None if last else number + 1, \"total\": says}\n\n    return get, asked\n"
         },
         "kiem": [
           {
@@ -87,6 +87,16 @@
             "truoc": "from fake import book\nget, asked = book((\"A\", \"B\"), (\"C\", \"D\"), total=5)",
             "nem": "ValueError",
             "chua": "^4 of 5 items$"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a row was deleted while reading: everything seems to fit, and SM-4 is missing",
+              "vi": "có dòng bị xoá giữa chừng: trông như khớp cả, mà thiếu SM-4"
+            },
+            "goi": "list(read_all(get))",
+            "truoc": "from fake import book\nget, asked = book((\"SM-1\", \"SM-2\", \"SM-3\"), (\"SM-5\", \"SM-6\", \"SM-7\"), totals=[7, 6])",
+            "nem": "ValueError"
           },
           {
             "kiem": "goi",

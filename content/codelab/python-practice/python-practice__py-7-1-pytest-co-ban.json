@@ -21,8 +21,8 @@
       "tags": [
         "python"
       ],
-      "problemHtml": "<p><code>fees.py</code> is finished and correct; read its description. Your work is <code>test_fees.py</code>. The machine runs your tests against the correct version, which must be green, and against six versions in each of which one thing has been broken on purpose. At least one of your tests must turn red each time.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Functions with names beginning with <code>test_</code>, plain <code>assert</code>.</li>\n  <li>Green with the correct <code>fees.py</code>.</li>\n  <li>Red for: a wrong price outside the city, a surcharge too early or cut off to whole kilograms, a discount for light parcels, 0 kg accepted, an error text without the weight.</li>\n</ul>",
-      "problemHtmlVi": "<p><code>fees.py</code> đã xong và đúng; hãy đọc phần mô tả của nó. Việc của bạn là <code>test_fees.py</code>. Máy chạy test của bạn với bản đúng, phải xanh, rồi với sáu bản mà mỗi bản có đúng một chỗ bị cố ý làm hỏng. Lần nào cũng phải có ít nhất một test của bạn chuyển đỏ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Các hàm tên bắt đầu bằng <code>test_</code>, dùng <code>assert</code> trần.</li>\n  <li>Xanh với <code>fees.py</code> đúng.</li>\n  <li>Đỏ khi: giá ngoài thành phố sai, tính phụ phí quá sớm hoặc cắt mất phần lẻ của kg, kiện nhẹ được giảm giá, chấp nhận 0 kg, lời báo lỗi không nêu cân nặng.</li>\n</ul>",
+      "problemHtml": "<p><code>fees.py</code> is finished and correct; read its description. Your work is <code>test_fees.py</code>. The machine runs your tests against the correct version, which must be green, and against six versions in each of which one thing has been broken on purpose. At least one of your tests must turn red each time. At the end comes a version that is right but written differently: it must be green.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Functions with names beginning with <code>test_</code>, plain <code>assert</code>.</li>\n  <li>Green with the correct <code>fees.py</code>.</li>\n  <li>Red for: a wrong price outside the city, a surcharge too early or cut off to whole kilograms, a discount for light parcels, 0 kg accepted, an error text without the weight.</li>\n</ul>",
+      "problemHtmlVi": "<p><code>fees.py</code> đã xong và đúng; hãy đọc phần mô tả của nó. Việc của bạn là <code>test_fees.py</code>. Máy chạy test của bạn với bản đúng, phải xanh, rồi với sáu bản mà mỗi bản có đúng một chỗ bị cố ý làm hỏng. Lần nào cũng phải có ít nhất một test của bạn chuyển đỏ. Cuối cùng là một bản đúng nhưng viết kiểu khác: phải xanh.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Các hàm tên bắt đầu bằng <code>test_</code>, dùng <code>assert</code> trần.</li>\n  <li>Xanh với <code>fees.py</code> đúng.</li>\n  <li>Đỏ khi: giá ngoài thành phố sai, tính phụ phí quá sớm hoặc cắt mất phần lẻ của kg, kiện nhẹ được giảm giá, chấp nhận 0 kg, lời báo lỗi không nêu cân nặng.</li>\n</ul>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -156,12 +156,28 @@
             },
             "mongDoi": "1",
             "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "another correct version, written differently: green",
+              "vi": "một bản đúng khác, viết kiểu khác: xanh"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_fees.py\"]))",
+            "tepThem": {
+              "fees.py": "BASE = {\"inner\": 15_000, \"outer\": 25_000}\n\n\ndef fee(weight, zone=\"inner\"):\n    if not weight > 0:\n        raise ValueError(f\"{weight} is not a weight above 0\")\n    extra = weight - 2 if weight > 2 else 0\n    return BASE[zone] + round(extra * 5_000)\n"
+            },
+            "mongDoi": "0",
+            "an": true
           }
         ]
       },
       "gradeKind": "py",
       "kind": "practice",
       "mistakesJson": [
+        {
+          "loi": "Checking how the code is written instead of what it does: a colleague tidies up <code>fees.py</code>, and your tests are red although all prices are right.|||Kiểm cách viết thay vì kiểm hành vi: đồng nghiệp dọn lại <code>fees.py</code>, giá vẫn đúng hết mà test của bạn đỏ."
+        },
         {
           "loi": "<code>assert fee(4) &gt; 0</code>: true for nearly every wrong price as well.|||<code>assert fee(4) &gt; 0</code>: giá sai thì hầu như cũng đúng."
         },

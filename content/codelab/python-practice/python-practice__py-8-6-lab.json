@@ -22,8 +22,8 @@
       "tags": [
         "python"
       ],
-      "problemHtml": "<p>Everything of the chapter in one function. The partner is played by <code>Shaky</code>; which call goes wrong and how is different in every test.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>fetch_all(http, sleep)</code> reads <code>/shipments</code> (<code>{\"items\": […], \"next\": …, \"total\": …}</code>, next page with <code>?cursor=</code>) and returns an object with <code>good</code> (dict code → kg), <code>bad</code> (codes in the order of the data) and <code>complete</code>.</li>\n  <li>Every code counts once. <code>kg</code> below 0 or not a number: the code goes to <code>bad</code>. <code>complete</code> is True if as many different codes were seen as <code>total</code> says.</li>\n  <li>429, 500, 502, 503, 504 and <code>httpx.TransportError</code>: at most 4 attempts <strong>per page</strong>. Pauses through <code>sleep</code>: the seconds of <code>Retry-After</code> (at most 60), otherwise 1, 2, 4.</li>\n  <li>Other statuses and a fourth failure in a row raise the httpx error; no pause after the last attempt.</li>\n</ul>",
-      "problemHtmlVi": "<p>Mọi thứ của chương trong một hàm. Đối tác do <code>Shaky</code> đóng vai; lời gọi nào hỏng và hỏng kiểu gì thì mỗi ca một khác.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>fetch_all(http, sleep)</code> đọc <code>/shipments</code> (<code>{\"items\": […], \"next\": …, \"total\": …}</code>, trang sau gọi với <code>?cursor=</code>) và trả về đối tượng có <code>good</code> (dict mã → kg), <code>bad</code> (các mã theo thứ tự dữ liệu) và <code>complete</code>.</li>\n  <li>Mỗi mã tính một lần. <code>kg</code> nhỏ hơn 0 hoặc không phải số: mã vào <code>bad</code>. <code>complete</code> là True khi số mã khác nhau đã thấy bằng <code>total</code>.</li>\n  <li>429, 500, 502, 503, 504 và <code>httpx.TransportError</code>: nhiều nhất 4 lần thử <strong>cho mỗi trang</strong>. Chờ qua <code>sleep</code>: số giây trong <code>Retry-After</code> (nhiều nhất 60), không có thì 1, 2, 4.</li>\n  <li>Mã khác và lần hỏng thứ tư liên tiếp thì ném lỗi của httpx; không chờ sau lần thử cuối.</li>\n</ul>",
+      "problemHtml": "<p>Everything of the chapter in one function. The partner is played by <code>Shaky</code>; which call goes wrong and how is different in every test.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>fetch_all(http, sleep)</code> reads <code>/shipments</code> (<code>{\"items\": […], \"next\": …, \"total\": …}</code>, next page with <code>?cursor=</code>) and returns an object with <code>good</code> (dict code → kg), <code>bad</code> (codes in the order of the data) and <code>complete</code>.</li>\n  <li>Every code counts once. <code>kg</code> below 0 or not a number: the code goes to <code>bad</code>. <code>complete</code> is True if as many different codes were seen as <code>total</code> says, and <code>total</code> was the same on every page.</li>\n  <li>429, 500, 502, 503, 504 and <code>httpx.TransportError</code>: at most 4 attempts <strong>per page</strong>. Pauses through <code>sleep</code>: the seconds of <code>Retry-After</code>, otherwise 1, 2, 4. If the pauses for one page would exceed 60 seconds together, raise the error instead of waiting.</li>\n  <li>Other statuses and a fourth failure in a row raise the httpx error; no pause after the last attempt.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mọi thứ của chương trong một hàm. Đối tác do <code>Shaky</code> đóng vai; lời gọi nào hỏng và hỏng kiểu gì thì mỗi ca một khác.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>fetch_all(http, sleep)</code> đọc <code>/shipments</code> (<code>{\"items\": […], \"next\": …, \"total\": …}</code>, trang sau gọi với <code>?cursor=</code>) và trả về đối tượng có <code>good</code> (dict mã → kg), <code>bad</code> (các mã theo thứ tự dữ liệu) và <code>complete</code>.</li>\n  <li>Mỗi mã tính một lần. <code>kg</code> nhỏ hơn 0 hoặc không phải số: mã vào <code>bad</code>. <code>complete</code> là True khi số mã khác nhau đã thấy bằng <code>total</code>, và <code>total</code> ở trang nào cũng như nhau.</li>\n  <li>429, 500, 502, 503, 504 và <code>httpx.TransportError</code>: nhiều nhất 4 lần thử <strong>cho mỗi trang</strong>. Chờ qua <code>sleep</code>: số giây trong <code>Retry-After</code>, không có thì 1, 2, 4. Nếu tổng thời gian chờ cho một trang vượt 60 giây thì ném lỗi thay vì chờ.</li>\n  <li>Mã khác và lần hỏng thứ tư liên tiếp thì ném lỗi của httpx; không chờ sau lần thử cuối.</li>\n</ul>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -50,7 +50,7 @@
         {
           "name": "solution.py",
           "language": "python",
-          "code": "from dataclasses import dataclass, field\n\nimport httpx\n\nPASSING = {429, 500, 502, 503, 504}\n\n\n@dataclass\nclass Result:\n    good: dict[str, float] = field(default_factory=dict)\n    bad: list[str] = field(default_factory=list)\n    complete: bool = False\n\n\ndef get_page(http, cursor, sleep, times=4):\n    params = {} if cursor is None else {\"cursor\": cursor}\n    for attempt in range(1, times + 1):\n        pause = 2 ** (attempt - 1)\n        try:\n            answer = http.get(\"/shipments\", params=params)\n            if answer.status_code not in PASSING or attempt == times:\n                return answer.raise_for_status().json()\n            wish = answer.headers.get(\"Retry-After\", \"\")\n            pause = min(60, int(wish)) if wish.isdecimal() else pause\n        except httpx.TransportError:\n            if attempt == times:\n                raise\n        sleep(pause)\n\n\ndef fetch_all(http, sleep):\n    result, seen, cursor = Result(), set(), None\n    while True:\n        page = get_page(http, cursor, sleep)\n        for item in page[\"items\"]:\n            code, kg = item[\"code\"], item[\"kg\"]\n            if code in seen:\n                continue\n            seen.add(code)\n            if isinstance(kg, (int, float)) and kg >= 0:\n                result.good[code] = kg\n            else:\n                result.bad.append(code)\n        cursor = page[\"next\"]\n        if cursor is None:\n            break\n    result.complete = len(seen) == page[\"total\"]\n    return result\n"
+          "code": "from dataclasses import dataclass, field\n\nimport httpx\n\nPASSING = {429, 500, 502, 503, 504}\n\n\n@dataclass\nclass Result:\n    good: dict[str, float] = field(default_factory=dict)\n    bad: list[str] = field(default_factory=list)\n    complete: bool = False\n\n\ndef get_page(http, cursor, sleep, times=4, at_most=60):\n    params = {} if cursor is None else {\"cursor\": cursor}\n    waited = 0\n    for attempt in range(1, times + 1):\n        pause = 2 ** (attempt - 1)\n        try:\n            return http.get(\"/shipments\", params=params).raise_for_status().json()\n        except httpx.HTTPStatusError as e:\n            if e.response.status_code not in PASSING:\n                raise\n            wish = e.response.headers.get(\"Retry-After\", \"\")\n            pause = int(wish) if wish.isdecimal() else pause\n            error = e\n        except httpx.TransportError as e:\n            error = e\n        waited += pause\n        if attempt == times or waited > at_most:\n            raise error\n        sleep(pause)\n\n\ndef fetch_all(http, sleep):\n    result, seen, cursor, totals = Result(), set(), None, set()\n    while True:\n        page = get_page(http, cursor, sleep)\n        totals.add(page[\"total\"])\n        for item in page[\"items\"]:\n            code, kg = item[\"code\"], item[\"kg\"]\n            if code in seen:\n                continue\n            seen.add(code)\n            if isinstance(kg, (int, float)) and kg >= 0:\n                result.good[code] = kg\n            else:\n                result.bad.append(code)\n        cursor = page[\"next\"]\n        if cursor is None:\n            break\n    result.complete = totals == {len(seen)}\n    return result\n"
         }
       ],
       "solutionExplanationHtml": "<p>Hide such a client behind one function and the rest of the program stays simple. In the real one the <code>Pace</code> of Lesson 8.5 stands before each <code>http.get</code>, and a log line behind each repetition.</p>",
@@ -65,7 +65,7 @@
           "httpx"
         ],
         "tepDe": {
-          "fake.py": "import httpx\n\n\nclass Shaky:\n    \"\"\"60 shipments in pages of 10; pages overlap by one. `trouble` says what\n    happens at which call: a status, (429, \"3\") with Retry-After, or an exception\"\"\"\n\n    def __init__(self, trouble=None, rows=60, bad=(), total=None):\n        self.trouble, self.calls = dict(trouble or {}), 0\n        self.rows = [{\"code\": f\"SM-{n}\", \"kg\": -1 if n in bad else n} for n in range(rows)]\n        self.total = rows if total is None else total\n\n    def __call__(self, request):\n        self.calls += 1\n        event = self.trouble.get(self.calls)\n        if isinstance(event, Exception):\n            raise event\n        if event:\n            status, after = event if isinstance(event, tuple) else (event, None)\n            return httpx.Response(status, headers={\"Retry-After\": after} if after else {})\n        start = int(request.url.params.get(\"cursor\", 0))\n        more = start + 10 if start + 10 < len(self.rows) else None\n        part = self.rows[max(0, start - 1):start + 10]\n        return httpx.Response(200, json={\"items\": part, \"next\": more, \"total\": self.total})\n\n\ndef make_client(shaky):\n    return httpx.Client(transport=httpx.MockTransport(shaky), base_url=\"https://x.example\")\n"
+          "fake.py": "import httpx\n\n\nclass Shaky:\n    \"\"\"60 shipments in pages of 10; pages overlap by one. `trouble` says what\n    happens at which call: a status, (429, \"3\") with Retry-After, or an exception\"\"\"\n\n    def __init__(self, trouble=None, rows=60, bad=(), total=None,\n                 deleted_at=None, overlap=1):\n        self.trouble, self.calls = dict(trouble or {}), 0\n        self.rows = [{\"code\": f\"SM-{n}\", \"kg\": -1 if n in bad else n} for n in range(rows)]\n        self.total = rows if total is None else total\n        self.deleted_at, self.overlap = deleted_at, overlap\n\n    def __call__(self, request):\n        self.calls += 1\n        event = self.trouble.get(self.calls)\n        if isinstance(event, Exception):\n            raise event\n        if event:\n            status, after = event if isinstance(event, tuple) else (event, None)\n            return httpx.Response(status, headers={\"Retry-After\": after} if after else {})\n        if self.calls == self.deleted_at:            # somebody deletes the first row\n            self.rows, self.total = self.rows[1:], self.total - 1\n        start = int(request.url.params.get(\"cursor\", 0))\n        more = start + 10 if start + 10 < len(self.rows) else None\n        part = self.rows[max(0, start - self.overlap):start + 10]\n        return httpx.Response(200, json={\"items\": part, \"next\": more, \"total\": self.total})\n\n\ndef make_client(shaky):\n    return httpx.Client(transport=httpx.MockTransport(shaky), base_url=\"https://x.example\")\n"
         },
         "kiem": [
           {
@@ -134,12 +134,34 @@
           {
             "kiem": "goi",
             "moTa": {
-              "en": "a rude Retry-After, and the attempts count per page",
-              "vi": "Retry-After quá đáng, và số lần thử tính theo từng trang"
+              "en": "one day is too long: give up at once",
+              "vi": "một ngày là quá lâu: bỏ cuộc ngay"
+            },
+            "goi": "(name, s.calls, waits)",
+            "truoc": "import httpx\nfrom fake import Shaky, make_client\nwaits = []\ns = Shaky({2: (503, \"86400\")})\ntry:\n    fetch_all(make_client(s), waits.append)\nexcept httpx.HTTPStatusError as e:\n    name = e.response.status_code",
+            "mongDoi": "(503, 2, [])",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "attempts and pauses count per page",
+              "vi": "số lần thử và thời gian chờ tính theo từng trang"
             },
             "goi": "(len(r.good), waits)",
-            "truoc": "import httpx\nfrom fake import Shaky, make_client\nwaits = []\ns = Shaky({1: (503, \"86400\"), 2: 500, 3: 500, 5: 500, 6: 500, 7: 500})\nr = fetch_all(make_client(s), waits.append)",
-            "mongDoi": "(60, [60, 2, 4, 1, 2, 4])",
+            "truoc": "import httpx\nfrom fake import Shaky, make_client\nwaits = []\ns = Shaky({1: (503, \"50\"), 2: 500, 3: 500, 5: (429, \"40\"), 6: 500, 7: 500})\nr = fetch_all(make_client(s), waits.append)",
+            "mongDoi": "(60, [50, 2, 4, 40, 2, 4])",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a row was deleted while reading, and another one is therefore missing",
+              "vi": "có dòng bị xoá trong lúc đọc, và vì vậy thiếu một dòng khác"
+            },
+            "goi": "(r.complete, len(r.good))",
+            "truoc": "import httpx\nfrom fake import Shaky, make_client\nwaits = []\nr = fetch_all(make_client(Shaky(deleted_at=4, overlap=0)), waits.append)",
+            "mongDoi": "(False, 59)",
             "an": true
           }
         ]

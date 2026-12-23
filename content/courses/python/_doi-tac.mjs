@@ -30,8 +30,11 @@ class Partner(BaseHTTPRequestHandler):
         for name, value in {"Content-Type": kind, "Content-Length": len(body),
                             **(headers or {})}.items():
             self.send_header(name, str(value))
-        self.end_headers()
-        self.wfile.write(body)
+        try:
+            self.end_headers()
+            self.wfile.write(body)
+        except ConnectionError:
+            pass                                      # ⟦the caller has already gone|||bên gọi đã bỏ đi⟧
 
     def do_GET(self):
         url = urlsplit(self.path)

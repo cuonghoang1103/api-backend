@@ -170,7 +170,7 @@ for viec in json.load(open(sys.argv[1], encoding="utf-8")):
     a, b = viec["viec"]
     try:
         x = f(a)
-        kq[viec["id"]] = [x, x if a == b else f(b)]
+        kq[viec["id"]] = [x, x if a == b or a.get("motLan") else f(b)]
     except Exception as e:
         sys.exit(f"{viec['id']}: {type(e).__name__}: {e}")
 shutil.rmtree(GOC, ignore_errors=True)

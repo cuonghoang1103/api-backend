@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Khoá Python Chương 9 — bộ giữ nhịp async cho qua gấp đôi hạn, số đo khác nhau giữa bản Việt và bản Anh (PYTHONCH92312)
+- **Triệu chứng:** làm theo bài 9.2 (thay `time.sleep` bằng `await asyncio.sleep` trong bộ giữ nhịp) thì 20 việc cùng xuất phát một lúc; `measure.py` bản Việt in 7, bản Anh in 5 trong khi lời bài nói 4; lab 9.7 chết cả lô vì một trang bảo trì latin-1, và cắt dòng cụt bằng cách ghi lại cả tệp.
+- **Nguyên nhân:** `s09-async.mjs`: câu dặn được viết mà không chạy thử, có `await` giữa lúc đọc và lúc ghi `self.next`; `_chay.py` chạy riêng cho từng thứ tiếng nên khối đo giờ ra hai bộ số, mỗi bộ chỉ đo một lượt trên máy bận.
+- **Cách sửa:** thêm ví dụ chạy thật bản sai và bản đúng (giữ chỗ trước, rồi mới chờ), bài 9.4 dẫn lại; cờ `motLan` cho khối đo giờ, lấy lượt nhanh nhất; lab 9.7 bắt `UnicodeDecodeError`, dùng `truncate`, test mẫu bắt được chín cách làm hỏng.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** câu nào bảo người học "chỉ cần đổi X thành Y" thì phải chạy đúng phép đổi đó; số đo in ra phải là lượt nhanh nhất trong vài lượt và chỉ có một bộ.
+
 ### 23/12/2026 — Khoá Python Chương 8 — hàm thử lại gửi POST hai lần, gọi sớm hơn Retry-After, khoá lộ vì ký tự xuống dòng, báo đủ khi thiếu dòng (PYTHONCH82312)
 - **Triệu chứng:** `retry` của 8.2 và Code Lab 8.2 gửi lại POST sau khi hết giờ (đơn ghi hai lần); máy chủ bảo chờ 3600 giây mà 60 giây đã gọi lại; khoá có `\n` ở cuối bị in cả trong lời báo của httpx; lab 8.6 báo `complete: True` khi có dòng bị xoá giữa chừng; bài viết test ở Code Lab 7.1, 7.4 qua được bằng cách so nguyên văn tệp nguồn.
 - **Nguyên nhân:** `s08-http.mjs`, `s08b-…`, `s08c-…`, `nguon/py-8-*.mjs`: `may_pass` không nhìn phương thức dù bảng trong bài có ghi; `min(…, 60)` rút ngắn thời gian chờ thay vì bỏ cuộc; chỉ so `total` của trang cuối; test mẫu chỉ có năm ca nên không ca nào lộ.

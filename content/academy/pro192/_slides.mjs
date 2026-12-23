@@ -22,6 +22,7 @@
  * flm-nguon/PRO192/gen/gen.mjs — edit the sources there and re-run the
  * generator instead of editing them by hand.
  */
+import { altCuaChuThich, dongChuThich } from '../../courses/_chung/chu-thich-slide.mjs';
 export const CDN_ROOT = 'https://media.cuongthai.com/images/academy/PRO192';
 export const CDN = `${CDN_ROOT}/v1`;
 
@@ -66,8 +67,8 @@ export function slide(deck, n, title, en, vi) {
   const d = DECKS[deck];
   if (!d) throw new Error(`unknown deck ${deck}`);
   if (n < 1 || n > d.total) throw new Error(`${deck} has ${d.total} slides, got ${n}`);
-  return `<div class="anh-slide"><img src="${img(deck, n)}" alt="${attr(`${d.code} slide ${n}: ${title}`)}" loading="lazy" width="${d.w}" height="${d.h}" />` +
-    `<p class="chu-thich">📑 <strong>${d.code}</strong> · slide ${n}/${d.total} — ${title}</p></div>\n` +
+  return `<div class="anh-slide"><img src="${img(deck, n)}" alt="${attr(`${d.code} slide ${n}: ${altCuaChuThich(title, `${deck} ${n}`)}`)}" loading="lazy" width="${d.w}" height="${d.h}" />` +
+    `${dongChuThich(`📑 <strong>${d.code}</strong> · slide ${n}/${d.total} — `, title, `${deck} ${n}`)}</div>\n` +
     `<div class="ml-en giang">${en}</div>\n<div class="ml-vi giang">${vi}</div>`;
 }
 

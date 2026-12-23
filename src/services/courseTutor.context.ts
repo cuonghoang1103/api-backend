@@ -148,14 +148,14 @@ export function docSlideHoi(v: unknown): SlideHoi | undefined {
  *
  * Markup do `content/academy/<môn>/_slides.mjs` sinh: `<div class="anh-slide">…<p class="chu-thich">📑 <strong>BO</strong>
  * · slide N/T — tên</p></div>` rồi tới các khối `.giang` của slide đó, cho tới `anh-slide` kế tiếp. Lấy đúng đoạn ấy
- * (một thứ tiếng, ≤ `cap` ký tự) để gia sư có TRỌNG TÂM: cả bài vẫn được đưa, nhưng bài 60 slide thì "slide 37" là một
+ * (một thứ tiếng, ≤ `cap` ký tự; chú thích hai thứ tiếng là hai khối div cạnh nhau, bỏ qua cả hai) để gia sư có TRỌNG TÂM: cả bài vẫn được đưa, nhưng bài 60 slide thì "slide 37" là một
  * cây kim trong 30.000 ký tự. Không tìm thấy (bài dựng kiểu khác) ⇒ chuỗi rỗng, gia sư vẫn có số + tên slide.
  */
 export function doanSlide(html: string | null | undefined, s: SlideHoi, english: boolean, cap = 3500): string {
   const src = String(html ?? '');
   if (!src) return '';
   const thoat = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const mau = new RegExp(`<strong>\\s*${thoat(s.bo)}\\s*</strong>[^<]*?slide\\s+${s.so}(?!\\d)[^<]*</p>\\s*</div>`, 'i');
+  const mau = new RegExp(`<strong>\\s*${thoat(s.bo)}\\s*</strong>[^<]*?slide\\s+${s.so}(?!\\d)[^<]*</p>\\s*</div>(?:\\s*<div class="ml-en"><p class="chu-thich">(?:(?!</p>)[^])*</p>\\s*</div>)?`, 'i');
   const m = mau.exec(src);
   let dau: number;
   if (m) dau = m.index + m[0].length;

@@ -75,6 +75,15 @@ test('doanSlide: trích ĐÚNG phần giảng của slide được hỏi, một 
   assert.equal(doanSlide(html, { bo: 'SWT1', so: 2 }, false), '', 'bộ khác ⇒ rỗng, không đoán');
 });
 
+test('doanSlide: chú thích hai thứ tiếng (hai khối div) vẫn trích đúng phần giảng, mỗi lúc một thứ tiếng', () => {
+  const doi = (n: number, vi: string) => `<div class="anh-slide"><img src="x/${n}.webp" alt="CS1 slide ${n}: Tên" /><div class="ml-vi"><p class="chu-thich">📑 <strong>CS1</strong> · slide ${n}/24 — Tên</p></div><div class="ml-en"><p class="chu-thich">📑 <strong>CS1</strong> · slide ${n}/24 — Name</p></div></div>\n`
+    + `<div class="ml-en giang"><p>EN text ${n}</p></div>\n<div class="ml-vi giang"><p>${vi}</p></div>`;
+  const html = [doi(2, 'Giảng hai'), doi(3, 'Giảng ba')].join('\n');
+  assert.equal(doanSlide(html, { bo: 'CS1', so: 2 }, false), 'Giảng hai');
+  assert.equal(doanSlide(html, { bo: 'CS1', so: 3 }, false), 'Giảng ba');
+  assert.equal(doanSlide(html, { bo: 'CS1', so: 2 }, true), 'EN text 2');
+});
+
 test('docSlideHoi: không tin client', () => {
   assert.deepEqual(docSlideHoi({ bo: 'SWT0', so: 2, ten: '  ISTQB  ' }), { bo: 'SWT0', so: 2, ten: 'ISTQB' });
   assert.equal(docSlideHoi({ bo: 'SWT0', so: 0 }), undefined);

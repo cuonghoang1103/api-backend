@@ -824,5 +824,341 @@
    "$ python3 shipments.py\nShipment('SM-1', 'delivered', 3 steps)\nShipment('SM-2', 'new', 0 steps)\nShipment('SM-4', 'returned', 8 steps)\nrejected (4, 'step', 'SM-1: delivered -> cancelled')\nrejected (5, 'step', 'SM-2: new -> delivered')\nrejected (6, 'to', 'literal_error')\nrejected (7, 'is_admin', 'extra_forbidden')\nrejected (8, 'line', 'json_invalid')\nrejected (16, 'step', 'SM-4: returned -> on_the_way')\n['SM-1: delivered', 'SM-4: returned']",
    "$ python3 shipments.py\nShipment('SM-1', 'delivered', 3 steps)\nShipment('SM-2', 'new', 0 steps)\nShipment('SM-4', 'returned', 8 steps)\nrejected (4, 'step', 'SM-1: delivered -> cancelled')\nrejected (5, 'step', 'SM-2: new -> delivered')\nrejected (6, 'to', 'literal_error')\nrejected (7, 'is_admin', 'extra_forbidden')\nrejected (8, 'line', 'json_invalid')\nrejected (16, 'step', 'SM-4: returned -> on_the_way')\n['SM-1: delivered', 'SM-4: returned']"
   ]
+ },
+ "5-1-thu-tu": {
+  "bam": "6404cb5176603c",
+  "ra": [
+   "$ python3 order.py\n-- '2.5'\nelse: only when nothing went wrong\nfinally: always, even after a return\nresult 2.5\n-- 'heavy'\nexcept: could not convert string to float: 'heavy'\nfinally: always, even after a return\nresult None",
+   "$ python3 order.py\n-- '2.5'\nelse: only when nothing went wrong\nfinally: always, even after a return\nresult 2.5\n-- 'heavy'\nexcept: could not convert string to float: 'heavy'\nfinally: always, even after a return\nresult None"
+  ]
+ },
+ "5-1-tran": {
+  "bam": "657ea215aa17c3",
+  "ra": [
+   "$ python3 hidden.py\n0 15000 0",
+   "$ python3 hidden.py\n0 15000 0"
+  ]
+ },
+ "5-1-from": {
+  "bam": "d9bf452c9e5f25",
+  "ra": [
+   "$ python3 config.py\nthe setting 'port' is missing | cause: None\nport must be a number, got '80a' | cause: ValueError(\"invalid literal for int() with base 10: '80a'\")\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/config.py\", line 7, in port_of\n    return int(settings[\"port\"])\nValueError: invalid literal for int() with base 10: '80a'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/config.py\", line 19, in <module>\n    port_of({\"port\": \"80a\"})\n    ~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/home/an/hoc-python/config.py\", line 11, in port_of\n    raise ConfigError(f\"port must be a number, got {settings['port']!r}\") from e\nConfigError: port must be a number, got '80a'",
+   "$ python3 config.py\nthe setting 'port' is missing | cause: None\nport must be a number, got '80a' | cause: ValueError(\"invalid literal for int() with base 10: '80a'\")\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/config.py\", line 7, in port_of\n    return int(settings[\"port\"])\nValueError: invalid literal for int() with base 10: '80a'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/config.py\", line 19, in <module>\n    port_of({\"port\": \"80a\"})\n    ~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/home/an/hoc-python/config.py\", line 11, in port_of\n    raise ConfigError(f\"port must be a number, got {settings['port']!r}\") from e\nConfigError: port must be a number, got '80a'"
+  ]
+ },
+ "5-1-note": {
+  "bam": "0e6f724a931a9e",
+  "ra": [
+   "$ python3 notes.py\n…\n    ~~~^^^^^^^^\nValueError: invalid literal for int() with base 10: '12,5'\nin row 2: SM-2;12,5",
+   "$ python3 notes.py\n…\n    ~~~^^^^^^^^\nValueError: invalid literal for int() with base 10: '12,5'\nin row 2: SM-2;12,5"
+  ]
+ },
+ "5-1-ria": {
+  "bam": "af9576f9d33f80",
+  "ra": [
+   "$ python3 report.py day.txt\ntotal: 200\n$ python3 report.py dai.txt; echo \"exit code $?\"\nerror: file not found: dai.txt\nexit code 1",
+   "$ python3 report.py day.txt\ntotal: 200\n$ python3 report.py dai.txt; echo \"exit code $?\"\nerror: file not found: dai.txt\nexit code 1"
+  ]
+ },
+ "5-1-lab": {
+  "bam": "9f59243c4fc033",
+  "ra": [
+   "$ python3 load.py\n({'SM-1': 15000, 'SM-4': 9000}, ['line 2: needs code;amount', \"line 3: amount must be a number, got 'abc'\"])\na bug is not hidden: 'NoneType' object has no attribute 'split'",
+   "$ python3 load.py\n({'SM-1': 15000, 'SM-4': 9000}, ['line 2: needs code;amount', \"line 3: amount must be a number, got 'abc'\"])\na bug is not hidden: 'NoneType' object has no attribute 'split'"
+  ]
+ },
+ "5-2-dong": {
+  "bam": "12a9598000a990",
+  "ra": [
+   "$ python3 closing.py\ninside, closed: False\nerror: invalid literal for int() with base 10: '12 orders\\n'\noutside, closed: True",
+   "$ python3 closing.py\ninside, closed: False\nerror: invalid literal for int() with base 10: '12 orders\\n'\noutside, closed: True"
+  ]
+ },
+ "5-2-tu-viet": {
+  "bam": "cd272f458cf25b",
+  "ra": [
+   "$ python3 timing.py\n[read] start\n[read] 0.1 s\n[calculate] start\n[calculate] 0.0 s\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/timing.py\", line 18, in <module>\n    1 / 0\n    ~~^~~\nZeroDivisionError: division by zero",
+   "$ python3 timing.py\n[read] start\n[read] 0.1 s\n[calculate] start\n[calculate] 0.0 s\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/timing.py\", line 18, in <module>\n    1 / 0\n    ~~^~~\nZeroDivisionError: division by zero"
+  ]
+ },
+ "5-2-tron": {
+  "bam": "2222a748858cfe",
+  "ra": [
+   "$ python3 atomic.py\nfailed: network gone\nthe reader still sees: yesterday: 12 orders\n['report.txt', 'report.txt.part']",
+   "$ python3 atomic.py\nfailed: network gone\nthe reader still sees: yesterday: 12 orders\n['report.txt', 'report.txt.part']"
+  ]
+ },
+ "5-2-san": {
+  "bam": "7d496364f50de8",
+  "ra": [
+   "$ python3 copy_upper.py\n['TRÀ', 'BÁNH']\nfolder is gone: True",
+   "$ python3 copy_upper.py\n['TRÀ', 'BÁNH']\nfolder is gone: True"
+  ]
+ },
+ "5-2-lab": {
+  "bam": "ec6503a4820d94",
+  "ra": [
+   "$ python3 tools.py\nback home: True\n['report.txt']\ngood",
+   "$ python3 tools.py\nback home: True\n['report.txt']\ngood"
+  ]
+ },
+ "5-3-path": {
+  "bam": "9c7806cbe12738",
+  "ra": [
+   "$ python3 paths.py\ninbox/2026-12/hn.csv | hn.csv hn .csv 2026-12\nTrue False True\n2026-12/hn.csv\nhn.json dn.csv",
+   "$ python3 paths.py\ninbox/2026-12/hn.csv | hn.csv hn .csv 2026-12\nTrue False True\n2026-12/hn.csv\nhn.json dn.csv"
+  ]
+ },
+ "5-3-ma-hoa": {
+  "bam": "65b6e260197bd5",
+  "ra": [
+   "$ python3 letters.py\n10 letters, 13 bytes\nLÃª Thá»‹ Hoa\nUnicodeEncodeError for ị\n'utf-8' codec can't decode byte 0xe0 in position 1: invalid continuation byte",
+   "$ python3 letters.py\n10 letters, 13 bytes\nLÃª Thá»‹ Hoa\nUnicodeEncodeError for ị\n'utf-8' codec can't decode byte 0xe0 in position 1: invalid continuation byte"
+  ]
+ },
+ "5-3-json": {
+  "bam": "e740e603d06017",
+  "ra": [
+   "$ python3 orders_json.py\n[\n  {\n    \"code\": \"SM-1\",\n    \"customer\": \"Lê Thị Hoa\",\n    \"paid\": true,\n    \"note\": null\n  }\n]\nTrue\n{\"7\": \"seven\", \"city\": [\"HN\", \"DN\"]}\n{\"day\": \"2026-12-23\"}\nline 1, column 34: Illegal trailing comma before end of object",
+   "$ python3 orders_json.py\n[\n  {\n    \"code\": \"SM-1\",\n    \"customer\": \"Lê Thị Hoa\",\n    \"paid\": true,\n    \"note\": null\n  }\n]\nTrue\n{\"7\": \"seven\", \"city\": [\"HN\", \"DN\"]}\n{\"day\": \"2026-12-23\"}\nline 1, column 34: Illegal trailing comma before end of object"
+  ]
+ },
+ "5-3-jsonl": {
+  "bam": "412258443c1681",
+  "ra": [
+   "$ python3 events.py\nline 3 is broken, the others are fine\n2 events",
+   "$ python3 events.py\nline 3 is broken, the others are fine\n2 events"
+  ]
+ },
+ "5-3-thoat": {
+  "bam": "20c99a09d10bf2",
+  "ra": [
+   "$ python3 safe.py\nphoto.jpg                    inside: True\n../../.ssh/authorized_keys   inside: False\n/etc/passwd                  inside: False\na/../b.txt                   inside: True",
+   "$ python3 safe.py\nphoto.jpg                    inside: True\n../../.ssh/authorized_keys   inside: False\n/etc/passwd                  inside: False\na/../b.txt                   inside: True"
+  ]
+ },
+ "5-3-lab": {
+  "bam": "d0fbd53ddacc13",
+  "ra": [
+   "$ python3 collect.py\n[{'city': 'Hà Nội', 'file': 'hn.jsonl'}, {'city': 'HCM', 'file': 'hcm.jsonl'}]\nhn.jsonl line 2: Expecting value\nhn.jsonl line 4: not an object\nTrue",
+   "$ python3 collect.py\n[{'city': 'Hà Nội', 'file': 'hn.jsonl'}, {'city': 'HCM', 'file': 'hcm.jsonl'}]\nhn.jsonl line 2: Expecting value\nhn.jsonl line 4: not an object\nTrue"
+  ]
+ },
+ "5-7-split": {
+  "bam": "7eca01b5b849c1",
+  "ra": [
+   "$ python3 naive.py\nsplit : ['007', '\"Hoa', ' Lê Thị\"', '\"call first', ' then ring\"', '135000']\ncsv   : ['code', 'customer', 'note', 'amount']\ncsv   : ['007', 'Hoa, Lê Thị', 'call first, then ring', '135000']\ncsv   : ['008', 'An', 'two\\nfloors up', '45000']",
+   "$ python3 naive.py\nsplit : ['007', '\"Hoa', ' Lê Thị\"', '\"call first', ' then ring\"', '135000']\ncsv   : ['code', 'customer', 'note', 'amount']\ncsv   : ['007', 'Hoa, Lê Thị', 'call first, then ring', '135000']\ncsv   : ['008', 'An', 'two\\nfloors up', '45000']"
+  ]
+ },
+ "5-7-dict": {
+  "bam": "7786940f2ac7d2",
+  "ra": [
+   "$ python3 read.py\nwrong: ['\\ufeffcode;customer;amount']\n{'code': '007', 'customer': 'Hoa', 'amount': '135000'}\n{'code': '008', 'customer': 'An', 'amount': '45000'}",
+   "$ python3 read.py\nwrong: ['\\ufeffcode;customer;amount']\n{'code': '007', 'customer': 'Hoa', 'amount': '135000'}\n{'code': '008', 'customer': 'An', 'amount': '45000'}"
+  ]
+ },
+ "5-7-ghi": {
+  "bam": "85c5c46bfb7efe",
+  "ra": [
+   "$ python3 write.py\ncode,customer,amount\n007,\"Hoa, Lê Thị\",135000\n008,An,45000",
+   "$ python3 write.py\ncode,customer,amount\n007,\"Hoa, Lê Thị\",135000\n008,An,45000"
+  ]
+ },
+ "5-7-doc": {
+  "bam": "1ac141c504939f",
+  "ra": [
+   "$ python3 make.py\n$ python3 read_xlsx.py\n['Dec', 'Nov']\n('Code', 'Customer', 'Day', 'Amount')\n('007', 'Hoa', datetime.datetime(2026, 12, 23, 0, 0), 135000)\n(8, 'An', datetime.datetime(2026, 12, 24, 0, 0), 45000)\n(None, None, 'Total', None)\nsize: 4 x 4 | A2: 007",
+   "$ python3 make.py\n$ python3 read_xlsx.py\n['Dec', 'Nov']\n('Code', 'Customer', 'Day', 'Amount')\n('007', 'Hoa', datetime.datetime(2026, 12, 23, 0, 0), 135000)\n(8, 'An', datetime.datetime(2026, 12, 24, 0, 0), 45000)\n(None, None, 'Total', None)\nsize: 4 x 4 | A2: 007"
+  ]
+ },
+ "5-7-ghi-xlsx": {
+  "bam": "b86926714ba82a",
+  "ra": [
+   "$ python3 report.py\n007 135000 #,##0 =SUM(C2:C3)",
+   "$ python3 report.py\n007 135000 #,##0 =SUM(C2:C3)"
+  ]
+ },
+ "5-7-chung": {
+  "bam": "4398787126d555",
+  "ra": [
+   "$ python3 make.py\n$ python3 tables.py\n[{'code': '007', 'amount': '135000'}]\n[{'code': '007', 'amount': '135000', 'day': '2026-12-23'}]",
+   "$ python3 make.py\n$ python3 tables.py\n[{'code': '007', 'amount': '135000'}]\n[{'code': '007', 'amount': '135000', 'day': '2026-12-23'}]"
+  ]
+ },
+ "5-7-chen": {
+  "bam": "6c3beb63163e3e",
+  "ra": [
+   "$ python3 inject.py\nwritten directly: f\nas text         : s\n'=HYPERLINK( | Lan",
+   "$ python3 inject.py\nwritten directly: f\nas text         : s\n'=HYPERLINK( | Lan"
+  ]
+ },
+ "5-7-lab": {
+  "bam": "a2e700e6821444",
+  "ra": [
+   "$ python3 make_data.py\n$ python3 merge.py\ntotal: 200,000\n['branch', 'code', 'customer', 'amount'] s\n['dn', '003', '=1+1', 20000] s\n['hn', '007', 'Hoa', 135000] s\n['hn', '010', 'An', 45000] s",
+   "$ python3 make_data.py\n$ python3 merge.py\ntotal: 200,000\n['branch', 'code', 'customer', 'amount'] s\n['dn', '003', '=1+1', 20000] s\n['hn', '007', 'Hoa', 135000] s\n['hn', '010', 'An', 45000] s"
+  ]
+ },
+ "5-8-ky-tu": {
+  "bam": "9c2a8066601ced",
+  "ra": [
+   "$ python3 letters.py\nFalse 'SM-001\\xa0' -> 'SM-001'\nFalse 'SM-\\u200b002' -> 'SM-002'\nFalse '  Hue\\u0302\\u0301 \\n' -> 'Huế'",
+   "$ python3 letters.py\nFalse 'SM-001\\xa0' -> 'SM-001'\nFalse 'SM-\\u200b002' -> 'SM-002'\nFalse '  Hue\\u0302\\u0301 \\n' -> 'Huế'"
+  ]
+ },
+ "5-8-so": {
+  "bam": "a13759149e0109",
+  "ra": [
+   "$ python3 numbers_vn.py\n 1.234,5 vi: 1234.5\n 1.234,5 en: refused\n 1,234.5 vi: refused\n 1,234.5 en: 1234.5\n   1.234 vi: 1234.0\n   1.234 en: 1.234\n    12,5 vi: 12.5\n    12,5 en: refused",
+   "$ python3 numbers_vn.py\n 1.234,5 vi: 1234.5\n 1.234,5 en: refused\n 1,234.5 vi: refused\n 1,234.5 en: 1234.5\n   1.234 vi: 1234.0\n   1.234 en: 1.234\n    12,5 vi: 12.5\n    12,5 en: refused"
+  ]
+ },
+ "5-8-ngay": {
+  "bam": "9063b321685a0b",
+  "ra": [
+   "$ python3 dates.py\n03/12/2026 -> 2026-12-03\n4/12/26 -> 2026-12-04\n46360 -> 2026-12-04\n2026-12-05 -> 2026-12-05\n03/04/2026 and 25/04/2026 -> day first\n03/04/2026 and 04/28/2026 -> month first\n03/04/2026 and 05/06/2026 -> unclear, ask",
+   "$ python3 dates.py\n03/12/2026 -> 2026-12-03\n4/12/26 -> 2026-12-04\n46360 -> 2026-12-04\n2026-12-05 -> 2026-12-05\n03/04/2026 and 25/04/2026 -> day first\n03/04/2026 and 04/28/2026 -> month first\n03/04/2026 and 05/06/2026 -> unclear, ask"
+  ]
+ },
+ "5-8-excel-doi": {
+  "bam": "53294ba6b94835",
+  "ra": [
+   "$ python3 changed.py\ndays: 3 dates, 1 of another kind\nrow 1: 135 dong, was it typed with a point?\nrow 3: 12.345 dong, was it typed with a point?",
+   "$ python3 changed.py\ndays: 3 dates, 1 of another kind\nrow 1: 135 dong, was it typed with a point?\nrow 3: 12.345 dong, was it typed with a point?"
+  ]
+ },
+ "5-8-cau-truc": {
+  "bam": "603bfe579a9b3b",
+  "ra": [
+   "$ python3 structure.py\nheader in row 3 {'branch': 0, 'code': 1, 'day': 2, 'amount': 3}\nHN 1 | SM-001 | 135.000\nHN 1 | SM-002 | 1,250,000\nTotal |  | 1.385.000",
+   "$ python3 structure.py\nheader in row 3 {'branch': 0, 'code': 1, 'day': 2, 'amount': 3}\nHN 1 | SM-001 | 135.000\nHN 1 | SM-002 | 1,250,000\nTotal |  | 1.385.000"
+  ]
+ },
+ "5-8-dem": {
+  "bam": "94e89422fe2694",
+  "ra": [
+   "$ python3 piles.py\n6 rows: 2 good, 2 bad, {'empty': 1, 'total': 1}\nbad: [(2, 'amount', 'SM-002', 'see mail'), (4, 'code', '', '20000')]\nour total: 180000 | in the file: 200000 | missing: 20000",
+   "$ python3 piles.py\n6 rows: 2 good, 2 bad, {'empty': 1, 'total': 1}\nbad: [(2, 'amount', 'SM-002', 'see mail'), (4, 'code', '', '20000')]\nour total: 180000 | in the file: 200000 | missing: 20000"
+  ]
+ },
+ "5-8-lab": {
+  "bam": "d926a76fa41f7a",
+  "ra": [
+   "$ python3 sheet.py\nHN 1 SM-001 2026-12-03 135000\nHN 1 SM-002 2026-12-04 1250000\nHN 1 SM-003 2026-12-04 45000\n[(7, 'amount', 'SM-004'), (8, 'duplicate', 'SM-001'), (9, 'day', 'SM-5'), (10, 'code', ''), (11, 'amount', 'SM-006')] skipped: 2\ntotal: 1430000",
+   "$ python3 sheet.py\nHN 1 SM-001 2026-12-03 135000\nHN 1 SM-002 2026-12-04 1250000\nHN 1 SM-003 2026-12-04 45000\n[(7, 'amount', 'SM-004'), (8, 'duplicate', 'SM-001'), (9, 'day', 'SM-5'), (10, 'code', ''), (11, 'amount', 'SM-006')] skipped: 2\ntotal: 1430000"
+  ]
+ },
+ "5-4-env": {
+  "bam": "faaada3ae1c860",
+  "ra": [
+   "$ python3 show.py\nNone '50'\nDEBUG is False with the value ''\n$ LIMIT=20 DEBUG=false python3 show.py\n'20' '20'\nDEBUG is True with the value 'false'",
+   "$ python3 show.py\nNone '50'\nDEBUG is False with the value ''\n$ LIMIT=20 DEBUG=false python3 show.py\n'20' '20'\nDEBUG is True with the value 'false'"
+  ]
+ },
+ "5-4-settings": {
+  "bam": "74022b67927cbb",
+  "ra": [
+   "$ python3 settings.py\nSettings(api_url='https://api.example', limit=50, debug=False)\ncannot start: API_URL is missing; API_KEY is missing; LIMIT must be a number, got 'many'",
+   "$ python3 settings.py\nSettings(api_url='https://api.example', limit=50, debug=False)\ncannot start: API_URL is missing; API_KEY is missing; LIMIT must be a number, got 'many'"
+  ]
+ },
+ "5-4-toml": {
+  "bam": "52cb51bbadc95c",
+  "ra": [
+   "$ python3 use.py\n61 danang@example.com",
+   "$ python3 use.py\n61 danang@example.com"
+  ]
+ },
+ "5-4-dotenv": {
+  "bam": "1f58439d651f40",
+  "ra": [
+   "$ python3 main.py\nhttps://api.example 19\n$ API_URL=https://test.example python3 main.py\nhttps://test.example 19",
+   "$ python3 main.py\nhttps://api.example 19\n$ API_URL=https://test.example python3 main.py\nhttps://test.example 19"
+  ]
+ },
+ "5-4-lab": {
+  "bam": "1a1ab0bd252610",
+  "ra": [
+   "$ python3 report_settings.py\nSettings(inbox='in', mail_to='boss@example.com', timeout=10, dry_run=False)\nSettings(inbox='in', mail_to='boss@example.com', timeout=60, dry_run=False)\nrefused: INBOX is missing; MAIL_TO must be an address, got ''\nrefused: TIMEOUT must be 1 to 60, got '0'\nrefused: MAIL_TO must be an address, got 'boss'; TIMEOUT must be 1 to 60, got 'ten'",
+   "$ python3 report_settings.py\nSettings(inbox='in', mail_to='boss@example.com', timeout=10, dry_run=False)\nSettings(inbox='in', mail_to='boss@example.com', timeout=60, dry_run=False)\nrefused: INBOX is missing; MAIL_TO must be an address, got ''\nrefused: TIMEOUT must be 1 to 60, got '0'\nrefused: MAIL_TO must be an address, got 'boss'; TIMEOUT must be 1 to 60, got 'ten'"
+  ]
+ },
+ "5-5-dau": {
+  "bam": "afb85599499dee",
+  "ra": [
+   "$ python3 main.py\nWARNING orders: row 2 skipped: 'abc'\nINFO    orders: 2 of 3 rows loaded",
+   "$ python3 main.py\nWARNING orders: row 2 skipped: 'abc'\nINFO    orders: 2 of 3 rows loaded"
+  ]
+ },
+ "5-5-tep": {
+  "bam": "644593e7b9ad00",
+  "ra": [
+   "$ python3 main.py 2>/dev/null\nfile: INFO report: started\nfile: WARNING report: no orders from Hue",
+   "$ python3 main.py 2>/dev/null\nfile: INFO report: started\nfile: WARNING report: no orders from Hue"
+  ]
+ },
+ "5-5-loi": {
+  "bam": "460dc9b2aa250f",
+  "ra": [
+   "$ python3 nightly.py\nERROR report for HUE failed\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/nightly.py\", line 14, in <module>\n    log.info(\"report for %s: %d\", branch, report(branch))\n                                          ~~~~~~^^^^^^^^\n  File \"/home/an/hoc-python/nightly.py\", line 9, in report\n    return prices[branch]\n           ~~~~~~^^^^^^^^\nKeyError: 'HUE'\nINFO report for HN: 120",
+   "$ python3 nightly.py\nERROR report for HUE failed\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/nightly.py\", line 14, in <module>\n    log.info(\"report for %s: %d\", branch, report(branch))\n                                          ~~~~~~^^^^^^^^\n  File \"/home/an/hoc-python/nightly.py\", line 9, in report\n    return prices[branch]\n           ~~~~~~^^^^^^^^\nKeyError: 'HUE'\nINFO report for HN: 120"
+  ]
+ },
+ "5-5-json": {
+  "bam": "3eedc04a4ac810",
+  "ra": [
+   "$ python3 json_log.py\n{\"level\": \"INFO\", \"logger\": \"orders\", \"msg\": \"order delivered\", \"order\": \"SM-7\", \"minutes\": 42, \"city\": \"Hà Nội\"}",
+   "$ python3 json_log.py\n{\"level\": \"INFO\", \"logger\": \"orders\", \"msg\": \"order delivered\", \"order\": \"SM-7\", \"minutes\": 42, \"city\": \"Hà Nội\"}"
+  ]
+ },
+ "5-5-lab": {
+  "bam": "7523230f144216",
+  "ra": [
+   "$ python3 safe_log.py\nINFO client GET https://api.example/orders?key=*** took 80 ms\nWARNING client login of 'lan\\nERROR payment refused' refused\nERROR client bad answer\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/safe_log.py\", line 24, in <module>\n    int(\"x\")\n    ~~~^^^^^\nValueError: invalid literal for int() with base 10: 'x'",
+   "$ python3 safe_log.py\nINFO client GET https://api.example/orders?key=*** took 80 ms\nWARNING client login of 'lan\\nERROR payment refused' refused\nERROR client bad answer\nTraceback (most recent call last):\n  File \"/home/an/hoc-python/safe_log.py\", line 24, in <module>\n    int(\"x\")\n    ~~~^^^^^\nValueError: invalid literal for int() with base 10: 'x'"
+  ]
+ },
+ "5-6-ngay": {
+  "bam": "8a9d8a40b491ba",
+  "ra": [
+   "$ python3 days.py\n2026-12-23 2 3 23/12/2026\n2027-01-02 56\nTrue True\n2026-12-01 2027-01-01 2028-02-01 2028-03-01",
+   "$ python3 days.py\n2026-12-23 2 3 23/12/2026\n2027-01-02 56\nTrue True\n2026-12-01 2027-01-01 2028-02-01 2028-03-01"
+  ]
+ },
+ "5-6-mui": {
+  "bam": "a6cc315b474f55",
+  "ra": [
+   "$ python3 zones.py\n2026-12-31T18:30:00+00:00 -> 2027-01-01T01:30:00+07:00\nreport day: 2026-12-31 in UTC, 2027-01-01 in Vietnam\ncan't compare offset-naive and offset-aware datetimes\nTrue\n2:00:00 1:00:00",
+   "$ python3 zones.py\n2026-12-31T18:30:00+00:00 -> 2027-01-01T01:30:00+07:00\nreport day: 2026-12-31 in UTC, 2027-01-01 in Vietnam\ncan't compare offset-naive and offset-aware datetimes\nTrue\n2:00:00 1:00:00"
+  ]
+ },
+ "5-6-re": {
+  "bam": "cfbcd21703e607",
+  "ra": [
+   "$ python3 find.py\n<re.Match object; span=(3, 8), match='HD-12'>\n['12', '7']\nHD-12 -> 12 at 3\nhd 7 -> 7 at 12\nTrue False\nNone",
+   "$ python3 find.py\n<re.Match object; span=(3, 8), match='HD-12'>\n['12', '7']\nHD-12 -> 12 at 3\nhd 7 -> 7 at 12\nTrue False\nNone"
+  ]
+ },
+ "5-6-nhom": {
+  "bam": "fc46fece87312f",
+  "ra": [
+   "$ python3 log_line.py\nWARNING | {'day': '2026-12-23', 'level': 'WARNING', 'text': 'call 0912345678 again'}\ncall 091*****78 again",
+   "$ python3 log_line.py\nWARNING | {'day': '2026-12-23', 'level': 'WARNING', 'text': 'call 0912345678 again'}\ncall 091*****78 again"
+  ]
+ },
+ "5-6-lab": {
+  "bam": "d9b99d43f8577d",
+  "ra": [
+   "$ python3 per_day.py\n4 (datetime.datetime(2026, 12, 23, 17, 30, tzinfo=datetime.timezone.utc), 'SM-7', 'delivered')\n{'2026-12-23': 1, '2026-12-24': 2}\n2026-12-01 2027-01-01 2028-02-01 2028-03-01",
+   "$ python3 per_day.py\n4 (datetime.datetime(2026, 12, 23, 17, 30, tzinfo=datetime.timezone.utc), 'SM-7', 'delivered')\n{'2026-12-23': 1, '2026-12-24': 2}\n2026-12-01 2027-01-01 2028-02-01 2028-03-01"
+  ]
+ },
+ "5-9-lab": {
+  "bam": "f20309ae3c262e",
+  "ra": [
+   "$ python3 make_inbox.py\n8 files\n$ python3 merge.py\nINFO danang.csv: 3 rows, 1 skipped\nINFO hanoi.xlsx: 3 rows, 1 skipped\nINFO hue.XLSX: 3 rows, 0 skipped\nINFO notes.txt: ignored\nERROR south/broken.xlsx: not an Excel file\nERROR south/cantho.csv: no header with code, day, amount\nINFO south/hcm.csv: 3 rows, 0 skipped\nERROR south/old_office.csv: not UTF-8, ask how it was saved\n4 good, 11 rejected, sum 2,430,000\n$ python3 show.py\n--- orders.csv\nfile,code,day,amount\ndanang.csv,SM-201,2026-12-03,1250000\nhanoi.xlsx,SM-101,2026-12-01,135000\nhanoi.xlsx,SM-102,2026-12-02,45000\nsouth/hcm.csv,SM-301,2026-12-05,1000000\n--- rejected.csv\nfile,row,reason,original\ndanang.csv,3,amount,SM-202 | 4/12/2026 | 12.5\ndanang.csv,5,day,SM-203 | 31/11/2026 | 20.000\nhanoi.xlsx,6,amount,SM-103 | 2026-12-02 | see mail\nhue.XLSX,2,amount,SM-401 | 2026-12-06 | 135\nhue.XLSX,3,other month,SM-402 | 2026-07-12 | 1.200.000\nhue.XLSX,4,code,2026-12-08 | 90000\nsouth/broken.xlsx,,not an Excel file,\nsouth/cantho.csv,,\"no header with code, day, amount\",\nsouth/hcm.csv,3,duplicate of hanoi.xlsx,SM-101 | 2026-12-05 | 5000\nsouth/hcm.csv,4,other month,SM-302 | 2026-11-30 | 7000\nsouth/old_office.csv,,\"not UTF-8, ask how it was saved\",",
+   "$ python3 make_inbox.py\n8 files\n$ python3 merge.py\nINFO danang.csv: 3 rows, 1 skipped\nINFO hanoi.xlsx: 3 rows, 1 skipped\nINFO hue.XLSX: 3 rows, 0 skipped\nINFO notes.txt: ignored\nERROR south/broken.xlsx: not an Excel file\nERROR south/cantho.csv: no header with code, day, amount\nINFO south/hcm.csv: 3 rows, 0 skipped\nERROR south/old_office.csv: not UTF-8, ask how it was saved\n4 good, 11 rejected, sum 2,430,000\n$ python3 show.py\n--- orders.csv\nfile,code,day,amount\ndanang.csv,SM-201,2026-12-03,1250000\nhanoi.xlsx,SM-101,2026-12-01,135000\nhanoi.xlsx,SM-102,2026-12-02,45000\nsouth/hcm.csv,SM-301,2026-12-05,1000000\n--- rejected.csv\nfile,row,reason,original\ndanang.csv,3,amount,SM-202 | 4/12/2026 | 12.5\ndanang.csv,5,day,SM-203 | 31/11/2026 | 20.000\nhanoi.xlsx,6,amount,SM-103 | 2026-12-02 | see mail\nhue.XLSX,2,amount,SM-401 | 2026-12-06 | 135\nhue.XLSX,3,other month,SM-402 | 2026-07-12 | 1.200.000\nhue.XLSX,4,code,2026-12-08 | 90000\nsouth/broken.xlsx,,not an Excel file,\nsouth/cantho.csv,,\"no header with code, day, amount\",\nsouth/hcm.csv,3,duplicate of hanoi.xlsx,SM-101 | 2026-12-05 | 5000\nsouth/hcm.csv,4,other month,SM-302 | 2026-11-30 | 7000\nsouth/old_office.csv,,\"not UTF-8, ask how it was saved\","
+  ]
  }
 }

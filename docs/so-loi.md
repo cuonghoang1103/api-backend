@@ -30,6 +30,13 @@
 - **Ảnh hưởng:** chỉ bản tiếng Anh và hai cỡ màn hình đó.
 - **Bài học:** thêm trường ở API thì mở trang thật có dữ liệu thật ở trường đó; trường chưa có dữ liệu thì chưa được coi là đã nối.
 
+### 23/12/2026 — Khoá Python Chương 5 — đơn thiếu mã bị coi là dòng tổng, số Excel đổi sẵn được nhận là đúng (PYTHONCH52312)
+- **Triệu chứng:** `read_sheet` ở 5.8 đếm dòng có ngày, có tiền mà quên mã đơn vào "bỏ qua"; ô 135 (người ta gõ `135.000` trên máy vùng kiểu Mỹ) qua mọi phép kiểm; lab 5.9 dừng cả lượt vì một CSV lưu kiểu cp1258 và lặng lẽ bỏ tệp `.XLSX`.
+- **Nguyên nhân:** `s05b-bang-tinh.mjs`, `s05d-lab-quiz.mjs`: điều kiện "dòng tổng" chỉ nhìn mã đơn; dữ liệu mẫu do chính chương trình tạo nên không có ô bị Excel đổi; so đuôi tệp phân biệt hoa thường; chỉ bắt `BadZipFile`.
+- **Cách sửa:** dòng tổng phải thiếu cả mã lẫn ngày; mục mới về giá trị bị Excel đổi, ngưỡng 1.000 đồng, số lẻ không còn đọc thành hàng nghìn; lab thêm hai tệp cp1258 và `.XLSX` cùng ba dòng bẫy.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** phép đếm `tốt + hỏng + bỏ qua` khớp vẫn có thể mất đơn nếu chồng "bỏ qua" nhận nhầm; dữ liệu mẫu phải có thứ hỏng do công cụ khác gây ra, không chỉ do người gõ.
+
 ### 23/12/2026 — Khoá Python đợt 1 — tệp ví dụ làm hỏng thư viện, đề không cho dữ liệu để tự chấm (PYTHONDOT12312)
 - **Triệu chứng:** `numbers.py` ở bài 3.4 làm `decimal` và `pydantic` không nạp được trong cùng thư mục; lệnh `saomai` ở 2.4 báo `cannot import name 'main'`; validator ở 4.5 biến `12.5 đ` thành 125; ba lab và vài bài thực hành phải mở lời giải mới biết đúng sai; bài tên "while" không có ví dụ `while`; 2.4 đòi đọc tệp khi chưa dạy.
 - **Nguyên nhân:** mỗi khối mã được chạy thật nhưng chạy riêng trong thư mục trống, nên không thấy các tệp giẫm nhau; `pyproject.toml` chỉ được in ra chứ chưa từng cài; không có phép kiểm nào về thứ tự dạy hay về phần đề.

@@ -1,6 +1,6 @@
 {
   "khoa": "observability-monitoring",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "obs-0-9-bat-dau-khi-khong-co",
   "caiDat": "obs-0-3-dung-moi-truong",
   "congCu": [
@@ -16,16 +16,9 @@
     },
     {
       "id": "nodejs",
-      "muc": "toi",
+      "muc": "ngay",
       "phienBan": "22",
-      "bai": "obs-lab-1",
-      "soBai": 8
-    },
-    {
-      "id": "curl",
-      "muc": "toi",
-      "bai": "obs-lab-4",
-      "soBai": 6
+      "soBai": 33
     },
     {
       "id": "postgresql",
@@ -38,6 +31,12 @@
       "muc": "toi",
       "bai": "obs-lab-2",
       "soBai": 10
+    },
+    {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "obs-lab-4",
+      "soBai": 6
     },
     {
       "id": "openssl",

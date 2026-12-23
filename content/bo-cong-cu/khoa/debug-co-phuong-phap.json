@@ -1,24 +1,59 @@
 {
   "khoa": "debug-co-phuong-phap",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "dbg-0-9-bat-dau-khi-khong-co",
   "caiDat": "dbg-0-1-moi-truong-lab",
   "congCu": [
     {
-      "id": "docker-desktop",
+      "id": "nodejs",
       "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 48
+    },
+    {
+      "id": "python",
+      "muc": "ngay",
+      "soBai": 6,
+      "ghiChu": {
+        "vi": "Chỉ để tập đọc báo lỗi của Python.",
+        "en": "Only to practise reading Python errors."
+      }
+    },
+    {
+      "id": "jdk",
+      "muc": "ngay",
+      "soBai": 23
+    },
+    {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "dbg-1-3-khoanh-vung",
+      "soBai": 42
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "toi",
       "phienBan": "29",
-      "soBai": 10
+      "bai": "dbg-3-1-launch-json",
+      "soBai": 21
     },
     {
       "id": "vscode",
-      "muc": "ngay",
-      "soBai": 15
+      "muc": "toi",
+      "bai": "dbg-3-1-launch-json",
+      "soBai": 14
+    },
+    {
+      "id": "tomcat",
+      "muc": "toi",
+      "bai": "dbg-4-1-co-ban",
+      "soBai": 6
     },
     {
       "id": "intellij",
-      "muc": "ngay",
-      "soBai": 18,
+      "muc": "toi",
+      "bai": "dbg-4-1-co-ban",
+      "soBai": 16,
       "tuyChon": true
     },
     {
@@ -28,35 +63,22 @@
       "soBai": 21
     },
     {
+      "id": "react-devtools",
+      "muc": "toi",
+      "bai": "dbg-5-4-storage-react",
+      "soBai": 4
+    },
+    {
       "id": "postman",
       "muc": "toi",
       "bai": "dbg-6-2-curl-postman",
       "soBai": 9
     },
     {
-      "id": "nodejs",
+      "id": "bruno",
       "muc": "toi",
-      "phienBan": "22",
-      "bai": "dbg-3-1-launch-json",
-      "soBai": 12
-    },
-    {
-      "id": "git",
-      "muc": "toi",
-      "bai": "dbg-9-1-bisect-run",
-      "soBai": 6
-    },
-    {
-      "id": "maven",
-      "muc": "toi",
-      "bai": "dbg-9-3-phu-thuoc",
-      "soBai": 2
-    },
-    {
-      "id": "tomcat",
-      "muc": "toi",
-      "bai": "dbg-4-1-co-ban",
-      "soBai": 6
+      "bai": "dbg-6-2-curl-postman",
+      "soBai": 3
     },
     {
       "id": "postgresql",
@@ -72,34 +94,22 @@
       "soBai": 5
     },
     {
-      "id": "bruno",
-      "muc": "toi",
-      "bai": "dbg-6-2-curl-postman",
-      "soBai": 3
-    },
-    {
-      "id": "react-devtools",
-      "muc": "toi",
-      "bai": "dbg-5-4-storage-react",
-      "soBai": 4
-    },
-    {
-      "id": "curl",
-      "muc": "toi",
-      "bai": "dbg-6-1-phan-tang",
-      "soBai": 5
-    },
-    {
-      "id": "python",
-      "muc": "toi",
-      "bai": "dbg-2-4-python",
-      "soBai": 2
-    },
-    {
       "id": "redis",
       "muc": "toi",
       "bai": "dbg-8-3-cache",
       "soBai": 1
+    },
+    {
+      "id": "git",
+      "muc": "toi",
+      "bai": "dbg-9-1-bisect-run",
+      "soBai": 6
+    },
+    {
+      "id": "maven",
+      "muc": "toi",
+      "bai": "dbg-9-3-phu-thuoc",
+      "soBai": 2
     },
     {
       "id": "k6",

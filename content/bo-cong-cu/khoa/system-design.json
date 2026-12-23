@@ -1,6 +1,6 @@
 {
   "khoa": "system-design",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "sysd-0-9-bat-dau-hoc-xong",
   "caiDat": "sysd-0-1-cai-dat",
   "congCu": [
@@ -28,22 +28,21 @@
     },
     {
       "id": "nodejs",
-      "muc": "toi",
+      "muc": "ngay",
       "phienBan": "22",
-      "bai": "sysd-1-2-nut-that",
-      "soBai": 32
-    },
-    {
-      "id": "k6",
-      "muc": "toi",
-      "bai": "sysd-1-2-nut-that",
-      "soBai": 16
+      "soBai": 51
     },
     {
       "id": "curl",
       "muc": "toi",
       "bai": "sysd-1-1-uoc-luong",
       "soBai": 1
+    },
+    {
+      "id": "k6",
+      "muc": "toi",
+      "bai": "sysd-1-2-nut-that",
+      "soBai": 16
     },
     {
       "id": "wsl",

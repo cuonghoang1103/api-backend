@@ -1,6 +1,6 @@
 {
   "khoa": "infrastructure-as-code",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "iac-0-9-bat-dau-hoc-xong",
   "caiDat": "iac-0-1-lab",
   "congCu": [
@@ -37,10 +37,21 @@
     },
     {
       "id": "nodejs",
-      "muc": "toi",
+      "muc": "ngay",
       "phienBan": "22",
-      "bai": "iac-1-5-lab",
-      "soBai": 48
+      "soBai": 61
+    },
+    {
+      "id": "opentofu",
+      "muc": "toi",
+      "bai": "iac-1-3-chon",
+      "soBai": 17
+    },
+    {
+      "id": "awscli",
+      "muc": "toi",
+      "bai": "iac-1-5-pulumi-cdk",
+      "soBai": 1
     },
     {
       "id": "curl",
@@ -55,28 +66,16 @@
       "soBai": 6
     },
     {
-      "id": "opentofu",
-      "muc": "toi",
-      "bai": "iac-1-3-chon",
-      "soBai": 17
-    },
-    {
-      "id": "python",
-      "muc": "toi",
-      "bai": "iac-8-3-molecule",
-      "soBai": 4
-    },
-    {
       "id": "openssl",
       "muc": "toi",
       "bai": "iac-8-2-vault",
       "soBai": 3
     },
     {
-      "id": "awscli",
+      "id": "python",
       "muc": "toi",
-      "bai": "iac-1-5-pulumi-cdk",
-      "soBai": 1
+      "bai": "iac-8-3-molecule",
+      "soBai": 4
     },
     {
       "id": "gh",

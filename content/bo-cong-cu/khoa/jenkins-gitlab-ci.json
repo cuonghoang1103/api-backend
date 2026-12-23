@@ -1,6 +1,6 @@
 {
   "khoa": "jenkins-gitlab-ci",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "jgc-0-9-bat-dau-khi-khong-co",
   "caiDat": "jgc-0-1-lab",
   "congCu": [
@@ -33,8 +33,8 @@
     {
       "id": "curl",
       "muc": "toi",
-      "bai": "jgc-3-4-lab",
-      "soBai": 15
+      "bai": "jgc-0-1-lab",
+      "soBai": 36
     },
     {
       "id": "kubectl",
@@ -49,16 +49,16 @@
       "soBai": 1
     },
     {
-      "id": "helm",
-      "muc": "toi",
-      "bai": "jgc-8-5-gitlab-khac",
-      "soBai": 1
-    },
-    {
       "id": "openssl",
       "muc": "toi",
       "bai": "jgc-4-4-ben-ngoai",
       "soBai": 5
+    },
+    {
+      "id": "awscli",
+      "muc": "toi",
+      "bai": "jgc-4-4-ben-ngoai",
+      "soBai": 1
     },
     {
       "id": "postgresql",
@@ -67,9 +67,9 @@
       "soBai": 3
     },
     {
-      "id": "awscli",
+      "id": "helm",
       "muc": "toi",
-      "bai": "jgc-4-4-ben-ngoai",
+      "bai": "jgc-8-5-gitlab-khac",
       "soBai": 1
     },
     {

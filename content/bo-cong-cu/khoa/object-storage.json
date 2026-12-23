@@ -1,6 +1,6 @@
 {
   "khoa": "object-storage",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "os-0-0b-vi-sao-quan-trong",
   "congCu": [
     {
@@ -15,10 +15,9 @@
     },
     {
       "id": "nodejs",
-      "muc": "toi",
+      "muc": "ngay",
       "phienBan": "22",
-      "bai": "os-1-1-client",
-      "soBai": 2
+      "soBai": 21
     },
     {
       "id": "curl",

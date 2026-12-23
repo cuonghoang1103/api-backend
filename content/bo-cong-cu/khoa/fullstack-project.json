@@ -1,6 +1,6 @@
 {
   "khoa": "fullstack-project",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "fp-0-9-bat-dau-khi-khong-co",
   "caiDat": "fp-1-3-dung-khung",
   "congCu": [
@@ -21,6 +21,12 @@
       "soBai": 6
     },
     {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "fp-1-3-dung-khung",
+      "soBai": 23
+    },
+    {
       "id": "postgresql",
       "muc": "toi",
       "phienBan": "18",
@@ -28,16 +34,16 @@
       "soBai": 9
     },
     {
-      "id": "redis",
-      "muc": "toi",
-      "bai": "fp-7-3-ket-noi-that-bai",
-      "soBai": 1
-    },
-    {
       "id": "chrome",
       "muc": "toi",
       "bai": "fp-6-2-auth-frontend",
       "soBai": 8
+    },
+    {
+      "id": "redis",
+      "muc": "toi",
+      "bai": "fp-7-3-ket-noi-that-bai",
+      "soBai": 1
     }
   ],
   "nhomVideo": [

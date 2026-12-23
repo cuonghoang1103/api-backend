@@ -10,5 +10,6 @@ export default {
     'py-1-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/01-kieu-du-lieu-va-luong/01-05-lab-da97a161.mp4' }, defaultVideoTrack: 'VI' },
     'py-4-4-dunder': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/04-huong-doi-tuong/04-04-dunder-53745fca.mp4' }, defaultVideoTrack: 'VI' },
     'py-4-5-pydantic': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/04-huong-doi-tuong/04-05-pydantic-250534c4.mp4' }, defaultVideoTrack: 'VI' },
+    'py-3-3-comprehension': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/03-cau-truc-du-lieu/03-03-comprehension-e2d57e04.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

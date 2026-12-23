@@ -1,6 +1,6 @@
 {
   "khoa": "nextjs",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "nextjs-0-0-bat-dau-2",
   "caiDat": "nextjs-0-3-cai-dat",
   "congCu": [
@@ -18,8 +18,8 @@
     {
       "id": "curl",
       "muc": "toi",
-      "bai": "nextjs-5-5-fetch-va-cuoc-dua",
-      "soBai": 41
+      "bai": "nextjs-0-0-bat-dau-1",
+      "soBai": 61
     },
     {
       "id": "chrome",

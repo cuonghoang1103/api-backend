@@ -1,6 +1,6 @@
 {
   "khoa": "doc-code-cu-va-refactor",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "lgc-0-9-bat-dau-khi-khong-co",
   "caiDat": "lgc-0-1-moi-truong-lab",
   "congCu": [
@@ -22,22 +22,34 @@
       "soBai": 47
     },
     {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "lgc-0-1-moi-truong-lab",
+      "soBai": 19
+    },
+    {
+      "id": "nodejs",
+      "muc": "toi",
+      "bai": "lgc-1-2-jdk-node",
+      "soBai": 20
+    },
+    {
       "id": "maven",
       "muc": "toi",
       "bai": "lgc-1-3-maven-that",
       "soBai": 3
     },
     {
-      "id": "intellij",
-      "muc": "toi",
-      "bai": "lgc-2-2-lan-request",
-      "soBai": 9
-    },
-    {
       "id": "mysql",
       "muc": "toi",
       "bai": "lgc-1-4-du-lieu-docker",
       "soBai": 4
+    },
+    {
+      "id": "intellij",
+      "muc": "toi",
+      "bai": "lgc-2-2-lan-request",
+      "soBai": 9
     },
     {
       "id": "vscode",
@@ -49,12 +61,6 @@
       "id": "git",
       "muc": "toi",
       "bai": "lgc-5-5-nhip-refactor",
-      "soBai": 2
-    },
-    {
-      "id": "nodejs",
-      "muc": "toi",
-      "bai": "lgc-4-4-cong-cu",
       "soBai": 2
     }
   ],

@@ -1,7 +1,7 @@
 {
   "khoa": "web-development-project",
   "ma": "WDP301",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "wdp301-clo",
   "caiDat": "wdp301-cong-cu",
   "congCu": [
@@ -32,22 +32,33 @@
       "soBai": 19
     },
     {
-      "id": "git",
-      "muc": "toi",
-      "bai": "wdp301-d6-2-git-flow-nhom",
-      "soBai": 9
-    },
-    {
       "id": "nodejs",
-      "muc": "toi",
+      "muc": "ngay",
       "phienBan": "22",
-      "bai": "wdp301-d1-4-thu-thap-yeu-cau",
+      "soBai": 25
+    },
+    {
+      "id": "excel",
+      "muc": "toi",
+      "bai": "wdp301-d1-3-lap-nhom-moi-truong",
+      "soBai": 8
+    },
+    {
+      "id": "figma",
+      "muc": "toi",
+      "bai": "wdp301-d1-5-viet-srs",
+      "soBai": 2
+    },
+    {
+      "id": "vscode",
+      "muc": "toi",
+      "bai": "wdp301-d2-2-thiet-ke-sds-csdl",
       "soBai": 9
     },
     {
-      "id": "compass",
+      "id": "drawio",
       "muc": "toi",
-      "bai": "wdp301-d2-4-mongoose-sau",
+      "bai": "wdp301-d2-2-thiet-ke-sds-csdl",
       "soBai": 2
     },
     {
@@ -57,10 +68,10 @@
       "soBai": 9
     },
     {
-      "id": "vscode",
+      "id": "compass",
       "muc": "toi",
-      "bai": "wdp301-d2-2-thiet-ke-sds-csdl",
-      "soBai": 9
+      "bai": "wdp301-d2-4-mongoose-sau",
+      "soBai": 2
     },
     {
       "id": "chrome",
@@ -69,22 +80,10 @@
       "soBai": 14
     },
     {
-      "id": "excel",
+      "id": "git",
       "muc": "toi",
-      "bai": "wdp301-d1-3-lap-nhom-moi-truong",
-      "soBai": 8
-    },
-    {
-      "id": "drawio",
-      "muc": "toi",
-      "bai": "wdp301-d2-2-thiet-ke-sds-csdl",
-      "soBai": 2
-    },
-    {
-      "id": "figma",
-      "muc": "toi",
-      "bai": "wdp301-d1-5-viet-srs",
-      "soBai": 2
+      "bai": "wdp301-d6-2-git-flow-nhom",
+      "soBai": 9
     },
     {
       "id": "expo-go",

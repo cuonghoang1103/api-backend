@@ -1,6 +1,6 @@
 {
   "khoa": "deploy-vps",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "deploy-0-6-bat-dau-khi-khong-co",
   "congCu": [
     {
@@ -19,11 +19,10 @@
       "soBai": 28
     },
     {
-      "id": "postgresql",
+      "id": "curl",
       "muc": "toi",
-      "phienBan": "16",
-      "bai": "deploy-5-3-khoa-va-thoi-gian",
-      "soBai": 17
+      "bai": "deploy-0-3-lan-dau-lam-tay",
+      "soBai": 42
     },
     {
       "id": "nodejs",
@@ -33,10 +32,11 @@
       "soBai": 4
     },
     {
-      "id": "curl",
+      "id": "postgresql",
       "muc": "toi",
-      "bai": "deploy-3-1-trao-ngay-tho-ton-bao-nhieu",
-      "soBai": 8
+      "phienBan": "16",
+      "bai": "deploy-5-3-khoa-va-thoi-gian",
+      "soBai": 17
     },
     {
       "id": "openssl",

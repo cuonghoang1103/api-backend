@@ -1,7 +1,7 @@
 {
   "khoa": "software-architecture-and-design",
   "ma": "SWD392",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "swd392-hoc-the-nao",
   "caiDat": "swd392-cai-cong-cu-uml",
   "congCu": [
@@ -21,10 +21,9 @@
       "soBai": 2
     },
     {
-      "id": "intellij",
-      "muc": "toi",
-      "bai": "swd392-slide-swd27-1",
-      "soBai": 6
+      "id": "jdk",
+      "muc": "ngay",
+      "soBai": 55
     },
     {
       "id": "sql-server",
@@ -43,6 +42,12 @@
         "vi": "Để chạy lệnh dựng SQL Server Developer trong một hộp riêng. Cài thẳng SQL Server Developer lên máy thì không cần Docker.",
         "en": "Runs SQL Server Developer in its own box with one command. If you install SQL Server Developer directly, you do not need Docker."
       }
+    },
+    {
+      "id": "intellij",
+      "muc": "toi",
+      "bai": "swd392-slide-swd27-1",
+      "soBai": 6
     }
   ],
   "nhomVideo": [

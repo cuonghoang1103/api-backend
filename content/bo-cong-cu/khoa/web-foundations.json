@@ -1,6 +1,6 @@
 {
   "khoa": "web-foundations",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "wf-0-2-web-hoat-dong",
   "caiDat": "wf-0-3-cai-dat-may",
   "congCu": [
@@ -24,6 +24,12 @@
       "id": "chrome",
       "muc": "ngay",
       "soBai": 44
+    },
+    {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "wf-0-2-web-hoat-dong",
+      "soBai": 15
     },
     {
       "id": "figma",

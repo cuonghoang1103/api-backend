@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Mạng xã hội, hồ sơ — bài đã lưu và bài chia sẻ trả ra hạn gói Pro của người khác; khung Pro mới teo trên điện thoại (PROKHUNG2312)
+- **Triệu chứng:** JSON của "Bài đã lưu" có `proExpiresAt` của tác giả; bản dựng thử khung mới cho ảnh hồ sơ rộng 38 px ở màn 390 px, còn máy tính thì đúng.
+- **Nguyên nhân:** ba chỗ trong `social.service.ts` trả thẳng dòng CSDL, không qua `tacGiaCongKhai`; cỡ ảnh đặt bằng biến CSS trong lớp Tailwind `[--co:152px]`, lớp này không được áp nên chỉ bản `lg:` có tác dụng.
+- **Cách sửa:** mọi tác giả đi qua `tacGiaCongKhai`, máy chủ chỉ trả `muc` (`src/services/nguoiDung/mucHoSo.ts`, có test chặn lộ hạn gói); cỡ ảnh truyền bằng `co` và `coRong`.
+- **Ảnh hưởng:** ngày hết hạn gói lộ trong JSON, không hiện trên giao diện. Lỗi khung chưa lên web.
+- **Bài học:** thêm trường riêng tư vào `select` dùng chung thì phải tìm mọi chỗ trả thẳng kết quả; đổi cỡ theo màn hình thì chụp cả hai cỡ trước khi báo xong.
+
 ### 23/12/2026 — Lộ trình — bài đọc tiếng Anh không bao giờ hiện, nút "Bước tiếp" bị cắt, số liệu bị nối (BAIDOCEN2312)
 - **Triệu chứng:** xem bản EN, khung bước vẫn hiện bài đọc tiếng Việt dù máy chủ đã trả `bodyEn`; cửa sổ 1360 px và điện thoại 390 px mất một phần nút "Bước tiếp"; mô tả EN khoá hệ điều hành ghi "p99,322 ms" thay vì "p99 322 ms".
 - **Nguyên nhân:** `BangBuocV2.tsx`, `StepPanel.tsx` chỉ đọc `body` (trước đó chưa có bài đọc EN nào nên không ai thấy); chân khung không cho xuống dòng; `SO_CACH` trong `khoa-hoc-dich-en.py` coi "99 322" là một số viết cách.

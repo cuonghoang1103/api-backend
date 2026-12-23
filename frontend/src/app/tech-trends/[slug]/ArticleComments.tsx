@@ -8,6 +8,7 @@
  * comments (the server also lets admins delete for moderation).
  */
 
+import { AnhNguoiDung, TenNguoiDung, docMuc } from '@/components/nguoi-dung';
 import { anhTuyetDoi } from '@/lib/anhTuyetDoi';
 import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
@@ -187,18 +188,11 @@ function CommentItem({
 
   return (
     <li className="flex gap-3">
-      {comment.author.avatarUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={anhTuyetDoi(comment.author.avatarUrl)} alt={name(comment.author, t)} className="w-9 h-9 rounded-full object-cover shrink-0" />
-      ) : (
-        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-neon-indigo to-neon-violet flex items-center justify-center text-xs font-bold text-white shrink-0">
-          {name(comment.author, t).slice(0, 1).toUpperCase()}
-        </div>
-      )}
+      <AnhNguoiDung src={comment.author.avatarUrl ? anhTuyetDoi(comment.author.avatarUrl) : null} ten={name(comment.author, t)} co={36} muc={docMuc(comment.author)} tinh={comment.author.tinh} anDau />
       <div className="min-w-0 flex-1">
         <div className="rounded-2xl bg-[var(--bg-glass)] border border-[var(--border-color)] px-3.5 py-2.5">
           <div className="flex items-center gap-2">
-            <span className="text-sm font-semibold text-text-primary">{name(comment.author, t)}</span>
+            <span className="min-w-0 text-sm font-semibold text-text-primary"><TenNguoiDung ten={name(comment.author, t)} muc={docMuc(comment.author)} tinh={comment.author.tinh} /></span>
             <span className="text-[11px] text-text-muted">{timeAgo(comment.createdAt, t)}{comment.isEdited ? ` · ${t.daSua}` : ''}</span>
           </div>
           {editing ? (

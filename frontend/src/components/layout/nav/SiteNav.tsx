@@ -50,6 +50,8 @@ import { useTheme } from '@/context/ThemeContext';
 import { useTranslation } from '@/context/LocaleContext';
 import { CART_ENABLED } from '@/lib/featureFlags';
 import { UserAvatar } from '@/components/common/UserAvatar';
+import { usePreferencesStore } from '@/store/preferencesStore';
+import { AnhNguoiDung, mucCuaToi } from '@/components/nguoi-dung';
 import {
   MENU_ORDER, MENU_LABEL, OPEN_PALETTE_EVENT, menuForPath, pageOwnsCmdK, uiCopy,
   type MenuId,
@@ -100,7 +102,9 @@ export default function SiteNav() {
   const { data: session } = useSession();
   const { user: backendUser, isAuthenticated: isBackendAuth } = useAuthStore();
   const { hasAccess: hasMusicAccess } = useMusicAccess();
-  const { isPro } = usePro();
+  const { isPro, status: goiPro } = usePro();
+  const mucToi = mucCuaToi(goiPro);
+  const tinhToi = usePreferencesStore((p) => p.hieuUngTen) === false;
   const { theme, toggleTheme } = useTheme();
   const cartCount = useCartStore((st) => st.getTotalItems());
   const openCart = useCartStore((st) => st.openDrawer);
@@ -480,7 +484,7 @@ export default function SiteNav() {
                     onClick={() => { closeMenu(); setUserMenuOpen((v) => !v); }}
                   >
                     <span className={s.avatarWrap}>
-                      <UserAvatar size={32} className="rounded-full" />
+                      {mucToi ? <AnhNguoiDung ten="" co={32} muc={mucToi} tinh={tinhToi} anDau><UserAvatar size={32} className="rounded-full" /></AnhNguoiDung> : <UserAvatar size={32} className="rounded-full" />}
                       {/* Chấm "đang hoạt động" nằm NGOÀI ảnh (ảnh có overflow-hidden sẽ cắt mất nếu đặt bên trong). */}
                       {/* Bạn đang dùng web ⇒ bạn đang hoạt động (giống Messenger hiện trạng thái của chính mình). */}
                       <span className={s.onlineDot} title="Đang hoạt động" aria-hidden />
@@ -494,6 +498,8 @@ export default function SiteNav() {
                       user={displayUser}
                       viewer={viewer}
                       isPro={isPro}
+                      muc={mucToi}
+                      tinh={tinhToi}
                       theme={theme === 'dark' ? 'dark' : 'light'}
                       onToggleTheme={toggleTheme}
                       onChangePassword={() => setPwOpen(true)}

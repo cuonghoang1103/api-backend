@@ -10,7 +10,7 @@
  * write through the same providers, so they stay in step with this page.
  */
 
-import { Monitor, Moon, Sun, Languages, Sparkles, Check, Bot } from 'lucide-react';
+import { Monitor, Moon, Sun, Languages, Sparkles, Check, Bot, Crown } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { useLocaleContext } from '@/context/LocaleContext';
 import { usePreferencesStore } from '@/store/preferencesStore';
@@ -18,6 +18,9 @@ import {
   SettingsPage, SettingsCard, SettingsRow, Toggle, SyncBadge,
 } from '@/components/settings/primitives';
 import { cn } from '@/lib/utils';
+import { AnhNguoiDung, TenNguoiDung, mucCuaToi } from '@/components/nguoi-dung';
+import { usePro } from '@/hooks/usePro';
+import { useAuthStore } from '@/store/authStore';
 import CaiDatChuDeMua from '@/components/chuDeMua/CaiDatChuDeMua';
 
 function OptionCard({

@@ -280,10 +280,12 @@ export async function bangVang(limit = 10) {
   const top = [...tong.entries()].sort((a, b) => b[1].diem - a[1].diem).slice(0, Math.min(50, Math.max(1, limit)));
   const users = await prisma.user.findMany({ where: { id: { in: top.map(([id]) => id) } }, select: { id: true, username: true, displayName: true, fullName: true, avatarUrl: true } });
   const u = new Map(users.map((x) => [x.id, x]));
-  return top.map(([id, v], i) => {
+  const ds = top.map(([id, v], i) => {
     const x = u.get(id);
     return { rank: i + 1, userId: id, diem: v.diem, soGame: v.soGame, player: x ? { id, name: x.displayName || x.fullName || x.username, avatarUrl: x.avatarUrl } : null };
-  });
+  });  await ganMuc(ds.map((d) => d.player));
+  return ds;
+
 }
 
 /** Kỷ lục của MỘT người ở từng game — hiện trên thẻ game trong mục Trò chơi. */

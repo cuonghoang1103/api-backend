@@ -4835,7 +4835,7 @@ export interface GameLeaderEntry {
   playedAt: string;
   userId: number | null;
   /** null → render as "Anonymous". */
-  player: { id: number; name: string; avatarUrl: string | null } | null;
+  player: ({ id: number; name: string; avatarUrl: string | null } & CoMuc) | null;
   game?: { id: number; slug: string; title: string; titleVi: string | null };
 }
 
@@ -4845,7 +4845,7 @@ export interface GameBangVang {
   /** Tổng kỷ lục đã chuẩn hoá — mỗi game tối đa 1000. */
   diem: number;
   soGame: number;
-  player: { id: number; name: string; avatarUrl: string | null } | null;
+  player: ({ id: number; name: string; avatarUrl: string | null } & CoMuc) | null;
 }
 
 export interface GameStats {

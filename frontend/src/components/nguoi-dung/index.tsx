@@ -33,19 +33,21 @@ export interface AnhNguoiDungProps {
   src?: string | null; ten: string; co?: number; muc?: MucHoSo | null; tinh?: boolean | null; kieu?: KieuKhung;
   /** Ẩn huy hiệu góc (chỗ đã có huy hiệu cạnh tên). */
   anDau?: boolean; className?: string;
+  /** Cỡ (px) từ màn 1024px trở lên, khi khác `co`. */
+  coRong?: number;
   /** Nội dung thay cho ảnh mặc định (vd. thành phần ảnh có sẵn của trang hồ sơ). */
   children?: ReactNode;
 }
 
-export function AnhNguoiDung({ src, ten, co = 32, muc, tinh, kieu = KIEU_MAC_DINH, anDau = false, className = '', children }: AnhNguoiDungProps) {
+export function AnhNguoiDung({ src, ten, co = 32, muc, tinh, kieu = KIEU_MAC_DINH, anDau = false, className = '', coRong, children }: AnhNguoiDungProps) {
   const [hong, setHong] = useState(false);
-  const lon = co >= NGUONG_LON;
+  const lon = Math.max(co, coRong ?? 0) >= NGUONG_LON;
   const { ref, chay, luot, lan, chayLai } = useHieuUng(!!muc && !tinh, lon);
   const anh = children ?? (src && !hong
     // eslint-disable-next-line @next/next/no-img-element
     ? <img src={src} alt={ten} width={co} height={co} loading="lazy" decoding="async" onError={() => setHong(true)} />
     : <span className={s.chuDau} style={{ background: mauTheoTen(ten) }} role="img" aria-label={ten}>{(ten.trim()[0] ?? '?').toUpperCase()}</span>);
-  const kieuDang = { '--co': `${co}px`, '--lan': lan } as CSSProperties;
+  const kieuDang = { '--co1': `${co}px`, '--co2': `${coRong ?? co}px`, '--lan': lan } as CSSProperties;
   if (!muc) return <span className={`${s.khung} ${className}`} style={kieuDang}><span className={s.anh}>{anh}</span></span>;
   return (
     <span ref={ref} className={`${s.khung} ${s.muc} ${className}`} data-muc={muc} data-kieu={kieu} data-chay={chay || undefined} style={kieuDang} onPointerEnter={chayLai}>

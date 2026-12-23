@@ -28,6 +28,7 @@ import { Loader2, MessageCircle, X } from 'lucide-react';
 import { socialUserApi } from '@/lib/api';
 import { useAuthStore } from '@/store/authStore';
 import { useUiV2 } from '@/lib/useUiV2';
+import { AnhNguoiDung, HuyHieuMuc, TenNguoiDung, docMuc, type MucHoSo } from '@/components/nguoi-dung';
 import { DauTichXacMinh, NhanVaiTro, vaiTroTu } from './NhanVaiTro';
 import { getBot } from '@/lib/botRegistry';
 
@@ -43,6 +44,8 @@ export interface HoSoTomTat {
   workplace?: string | null;
   roles?: string[];
   isPro?: boolean;
+  muc?: MucHoSo;
+  tinh?: true;
   isOnline?: boolean;
   createdAt?: string;
   followerCount?: number;
@@ -86,6 +89,7 @@ export function NoiDungTheHoSo({ hoSo, dangTai, loi }: { hoSo?: HoSoTomTat; dang
   const ten = hoSo.displayName || hoSo.fullName || hoSo.username;
   const vaiTro = vaiTroTu(hoSo.roles, hoSo.isPro, !!getBot(hoSo.username));
   const laAdmin = vaiTro.includes('admin');
+  const muc = getBot(hoSo.username) ? null : docMuc(hoSo);
   const anh = hoSo.avatarUrl || null; // giống PostCard: avatarUrl lưu sẵn URL đầy đủ
   const danhHieu = hoSo.jobTitle
     ? hoSo.workplace ? `${hoSo.jobTitle} · ${hoSo.workplace}` : hoSo.jobTitle
@@ -100,7 +104,7 @@ export function NoiDungTheHoSo({ hoSo, dangTai, loi }: { hoSo?: HoSoTomTat; dang
         <Link href={hrefHoSo} className="ct-the-hs__anh" aria-label={`Trang cá nhân của ${ten}`}>
           {anh ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={anh} alt="" width={68} height={68} loading="lazy" decoding="async" />
+            muc ? <AnhNguoiDung src={anh} ten={ten} co={68} muc={muc} tinh={hoSo.tinh} anDau /> : <img src={anh} alt="" width={68} height={68} loading="lazy" decoding="async" />
           ) : (
             <span className="ct-the-hs__chu-dau" aria-hidden>{ten.trim().charAt(0).toUpperCase()}</span>
           )}
@@ -108,12 +112,12 @@ export function NoiDungTheHoSo({ hoSo, dangTai, loi }: { hoSo?: HoSoTomTat; dang
         </Link>
         <div className="ct-the-hs__thong-tin">
           <div className="ct-the-hs__ten-dong">
-            <Link href={hrefHoSo} className="ct-the-hs__ten">{ten}</Link>
+            <Link href={hrefHoSo} className="ct-the-hs__ten"><TenNguoiDung ten={ten} muc={muc} tinh={hoSo.tinh} huyHieu="khong" /></Link>
             {laAdmin && <DauTichXacMinh cao={16} />}
           </div>
           <div className="ct-the-hs__user">@{hoSo.username}</div>
           <div className="ct-the-hs__nhan">
-            {vaiTro.map((v) => <NhanVaiTro key={v} vaiTro={v} />)}
+            {muc ? <HuyHieuMuc muc={muc} /> : vaiTro.map((v) => <NhanVaiTro key={v} vaiTro={v} />)}
           </div>
           {danhHieu && <div className="ct-the-hs__danh-hieu">{danhHieu}</div>}
           <dl className="ct-the-hs__cap">

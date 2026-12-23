@@ -7,21 +7,25 @@
  */
 
 /* ── Bảng màu theo mức: a, b, c = vòng; chu1, chu2 = tên (AA trên nền sáng); quet = ánh kim ── */
-.muc { --a: #7c5cff; --b: #d15cff; --c: #ffd27a; --d: #5b8cff; --chu1: #5b3df5; --chu2: #a22fb4; --quet: #b45309; --nen: rgba(124, 92, 255, 0.1); --vien: rgba(124, 92, 255, 0.42); }
+.muc { --a: #7c5cff; --b: #d15cff; --c: #ffd27a; --d: #5b8cff; --chu1: #5b3df5; --chu2: #a22fb4; --quet: #ac4f08; --nen: rgba(124, 92, 255, 0.1); --vien: rgba(124, 92, 255, 0.42); }
 .muc[data-muc='vinh-vien'] { --a: #f0b429; --b: #fff0bd; --c: #d98718; --d: #a78bfa; --chu1: #8a5a00; --chu2: #b0480a; --quet: #6d3df0; --nen: rgba(240, 180, 41, 0.14); --vien: rgba(200, 138, 20, 0.5); }
 .muc[data-muc='quan-tri'] { --a: #5b3df5; --b: #22d3ee; --c: #f4f7ff; --d: #8e7dff; --chu1: #3b24cf; --chu2: #0b67a8; --quet: #a21caf; --nen: rgba(91, 61, 245, 0.1); --vien: rgba(91, 61, 245, 0.45); }
 .muc[data-muc='giang-vien'] { --a: #10b981; --b: #a7f3d0; --c: #e8fff6; --d: #0ea5e9; --chu1: #0b6b50; --chu2: #0b6a8a; --quet: #7a4b00; --nen: rgba(16, 185, 129, 0.11); --vien: rgba(16, 150, 110, 0.42); }
-:global(html.theme-dark) .muc { --chu1: #bcaeff; --chu2: #f1b4ff; --quet: #fff3c9; --nen: rgba(142, 125, 255, 0.15); --vien: rgba(160, 145, 255, 0.45); }
-:global(html.theme-dark) .muc[data-muc='vinh-vien'] { --chu1: #ffd97a; --chu2: #ffb870; --quet: #ffffff; --nen: rgba(255, 200, 80, 0.13); --vien: rgba(255, 205, 100, 0.45); }
-:global(html.theme-dark) .muc[data-muc='quan-tri'] { --chu1: #aeb8ff; --chu2: #84e4ff; --quet: #ffffff; --nen: rgba(110, 130, 255, 0.16); --vien: rgba(140, 160, 255, 0.48); }
-:global(html.theme-dark) .muc[data-muc='giang-vien'] { --chu1: #7be7c0; --chu2: #8fe0ff; --quet: #ffffff; --nen: rgba(60, 210, 160, 0.13); --vien: rgba(100, 220, 180, 0.42); }
+:global(html.theme-dark) .muc, :global([data-nen-toi]) .muc { --chu1: #bcaeff; --chu2: #f1b4ff; --quet: #fff3c9; --nen: rgba(142, 125, 255, 0.15); --vien: rgba(160, 145, 255, 0.45); }
+:global(html.theme-dark) .muc[data-muc='vinh-vien'], :global([data-nen-toi]) .muc[data-muc='vinh-vien'] { --chu1: #ffd97a; --chu2: #ffb870; --quet: #ffffff; --nen: rgba(255, 200, 80, 0.13); --vien: rgba(255, 205, 100, 0.45); }
+:global(html.theme-dark) .muc[data-muc='quan-tri'], :global([data-nen-toi]) .muc[data-muc='quan-tri'] { --chu1: #aeb8ff; --chu2: #84e4ff; --quet: #ffffff; --nen: rgba(110, 130, 255, 0.16); --vien: rgba(140, 160, 255, 0.48); }
+:global(html.theme-dark) .muc[data-muc='giang-vien'], :global([data-nen-toi]) .muc[data-muc='giang-vien'] { --chu1: #7be7c0; --chu2: #8fe0ff; --quet: #ffffff; --nen: rgba(60, 210, 160, 0.13); --vien: rgba(100, 220, 180, 0.42); }
+
+/* Trang luôn nền tối (trò chơi, tấm bình luận video) đặt `data-nen-toi` ở khối ngoài ⇒ dùng bảng màu nền tối dù web đang sáng. */
 
 /* ── Ảnh đại diện ── */
 .khung {
+  --co: var(--co1);
   --day: clamp(2px, calc(var(--co) * 0.052), 7px);
   --ho: clamp(1.5px, calc(var(--co) * 0.026), 4px);
   position: relative; display: inline-flex; flex-shrink: 0; width: var(--co); height: var(--co); border-radius: 50%; isolation: isolate; vertical-align: middle;
 }
+@media (min-width: 1024px) { .khung { --co: var(--co2); } }
 .anh { position: relative; z-index: 1; display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; overflow: hidden; border-radius: 50%; }
 .anh > img { width: 100%; height: 100%; object-fit: cover; }
 .chuDau { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; font-weight: 700; color: #fff; font-size: calc(var(--co) * 0.4); line-height: 1; }

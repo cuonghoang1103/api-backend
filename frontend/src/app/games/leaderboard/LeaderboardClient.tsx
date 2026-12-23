@@ -8,6 +8,7 @@
  * are highlighted.
  */
 
+import { AnhNguoiDung, TenNguoiDung, docMuc } from '@/components/nguoi-dung';
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Trophy, Loader2, Medal, Gamepad2 } from 'lucide-react';
@@ -15,7 +16,6 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { useAuthStore } from '@/store/authStore';
 import { gamesApi, type GameDto, type GameLeaderEntry } from '@/lib/api';
 import { getRegistryEntry } from '@/components/games/registry';
-import AnhDaiDien from '@/components/common/AnhDaiDien';
 
 export default function LeaderboardClient({ games }: { games: GameDto[] }) {
   const { t, locale } = useTranslation();
@@ -108,12 +108,10 @@ export default function LeaderboardClient({ games }: { games: GameDto[] }) {
                     {e.rank <= 3 ? <Medal className="w-3.5 h-3.5" /> : e.rank}
                   </span>
 
-                  <AnhDaiDien src={e.player?.avatarUrl} alt="" className="w-7 h-7 rounded-full object-cover shrink-0" thay={<span className="w-7 h-7 rounded-full bg-white/[0.06] flex items-center justify-center text-[10px] text-text-muted shrink-0">
-                      {(e.player?.name ?? '?').slice(0, 1).toUpperCase()}
-                    </span>} />
+                  <AnhNguoiDung ten={e.player?.name ?? '?'} src={e.player?.avatarUrl} co={28} muc={docMuc(e.player)} tinh={e.player?.tinh} anDau />
 
                   <span className={['text-sm truncate', mine ? 'text-neon-violet font-semibold' : 'text-text-primary'].join(' ')}>
-                    {e.player?.name ?? t('games.anonymous')}
+                    {e.player ? <TenNguoiDung ten={e.player.name} muc={docMuc(e.player)} tinh={e.player.tinh} huyHieu="gon" /> : t('games.anonymous')}
                     {mine && <span className="ml-1.5 text-[10px] text-text-muted">({locale === 'vi' ? 'bạn' : 'you'})</span>}
                   </span>
 

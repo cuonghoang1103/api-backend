@@ -37,16 +37,16 @@ export default {
 <p>Slide 3–8 thuộc Bài 13.1 (Dev Containers), 9–14 thuộc 13.2 (sửa mã thấy ngay và gỡ lỗi), 15–20 thuộc 13.3 (CSDL thật cho test) và 21–26 thuộc 13.4 (Docker trên Mac và Windows). Ba slide cuối là những sai lầm hay gặp, bảng tra nhanh và một buổi thực hành 45 phút. Mọi terminal là output THẬT ghi ngày 24/09/2026 trên Docker Desktop 4.91 (Mac M1) và Docker Engine 29.6 (Linux) — con số trên máy bạn sẽ khác, quy luật thì không.</p>
 </div>
 ${gallery('dk-13', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Dev Container: mã ở máy bạn, công cụ ở trong container'], [4, 'devcontainer.json từng dòng'], [5, 'Chạy thật bằng @devcontainers/cli'],
-  [6, 'image, Dockerfile, compose hay features'], [7, 'postCreateCommand chạy trước khi Postgres sẵn sàng'], [8, 'Khi nào đáng dùng, và Codespaces'],
-  [9, 'Hai đường đưa mã mới vào container'], [10, 'Bẫy node_modules bị bind mount che'], [11, 'node_modules của Mac không chạy trong Linux'],
-  [12, 'compose watch: sync, sync+restart, rebuild'], [13, 'Đo thật: từ lúc Lưu tới lúc thấy chữ mới'], [14, 'Debugger: 0.0.0.0 bên trong, 127.0.0.1 bên ngoài'],
-  [15, 'Postgres thật dùng một lần cho test'], [16, 'Postgres khởi động hai lần'], [17, 'tmpfs: nhanh 15× trên Linux'],
-  [18, 'compose.test.yaml + node --test'], [19, 'Testcontainers'], [20, 'Service container trong CI'],
-  [21, 'Docker trên Mac/Windows là một máy ảo'], [22, 'Bind mount qua VirtioFS chậm với file nhỏ'], [23, 'WSL2: mã trong hệ file Linux'],
-  [24, 'host.docker.internal'], [25, 'arm64, amd64 và Rosetta'], [26, 'Docker Desktop, OrbStack hay Colima'],
-  [27, 'Sai lầm hay gặp'], [28, 'Bảng tra nhanh'], [29, 'Thực hành chương 13'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Dev Containers: the code on your machine, the tools in a container', 'Dev Container: mã ở máy bạn, công cụ ở trong container']], [4, ['devcontainer.json: a few lines give the whole team one environment', 'devcontainer.json từng dòng']], [5, ['A real run with the CLI: 2.4 s the first time, 0.95 s the next', 'Chạy thật bằng @devcontainers/cli']],
+  [6, ['Three ways to declare the environment: image, Dockerfile, compose', 'image, Dockerfile, compose hay features']], [7, ['postCreateCommand runs BEFORE Postgres is ready', 'postCreateCommand chạy trước khi Postgres sẵn sàng']], [8, ['When a Dev Container is worth it, and when it is NOT', 'Khi nào đáng dùng, và Codespaces']],
+  [9, ['Two ways to bring new code into a container', 'Hai đường đưa mã mới vào container']], [10, ['The node_modules trap: a bind mount COVERS the image\'s folder', 'Bẫy node_modules bị bind mount che']], [11, ['node_modules installed on a Mac do NOT run on Linux', 'node_modules của Mac không chạy trong Linux']],
+  [12, ['compose watch: three actions for three kinds of change', 'compose watch: sync, sync+restart, rebuild']], [13, ['Measured: from pressing Save to seeing the new text', 'Đo thật: từ lúc Lưu tới lúc thấy chữ mới']], [14, ['Debugger: 0.0.0.0 inside, 127.0.0.1 outside', 'Debugger: 0.0.0.0 bên trong, 127.0.0.1 bên ngoài']],
+  [15, ['Integration tests need a REAL Postgres: use it once, throw it away', 'Postgres thật dùng một lần cho test']], [16, ['Postgres starts TWICE: wait for the second time', 'Postgres khởi động hai lần']], [17, ['tmpfs: 15× faster on Linux, no difference on a Mac', 'tmpfs: nhanh 15× trên Linux']],
+  [18, ['compose.test.yaml + node --test: from nothing to green tests', 'compose.test.yaml + node --test']], [19, ['Testcontainers: the test suite starts and cleans up Postgres by itself', 'Testcontainers']], [20, ['In CI: a service container replaces compose', 'Service container trong CI']],
+  [21, ['On Mac and Windows, Docker runs inside a Linux VIRTUAL MACHINE', 'Docker trên Mac/Windows là một máy ảo']], [22, ['Bind mounts go through VirtioFS: small files are up to 15 times slower', 'Bind mount qua VirtioFS chậm với file nhỏ']], [23, ['Windows + WSL2: keep the code in the Linux file system, not in /mnt/c', 'WSL2: mã trong hệ file Linux']],
+  [24, ['host.docker.internal: built in on a Mac, added by hand on Linux', 'host.docker.internal']], [25, ['arm64 and amd64: --platform, with Rosetta translating', 'arm64, amd64 và Rosetta']], [26, ['Docker Desktop, OrbStack hay Colima?', 'Docker Desktop, OrbStack hay Colima']],
+  [27, ['Common mistakes', 'Sai lầm hay gặp']], [28, ['Quick reference', 'Bảng tra nhanh']], [29, ['Chapter 13 practice', 'Thực hành chương 13']],
 ])}
 `,
     },
@@ -1230,7 +1230,7 @@ after(async () =&gt; { await db?.end(); await container?.stop(); });
 </table>
 
 <h3>In CI: service containers</h3>
-${slide('dk-13', 20, 'Trong CI: service container thay cho compose')}
+${slide('dk-13', 20, 'In CI: a service container replaces compose')}
 <p>GitHub Actions has the same idea built in. Under a job's <code>services:</code>, the runner starts containers before the steps, waits for their healthchecks, and removes them when the job ends:</p>
 <pre><code class="language-yaml">jobs:
   test:

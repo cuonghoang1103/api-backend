@@ -382,35 +382,35 @@ const L0 = {
 <p>Slide 3–8 thuộc Bài 6.1 (state server, MSW, <code>res.ok</code>, cuộc đua đo trong Chromium, <code>AbortController</code>, những gì một <code>useFetch</code> tự viết vẫn thiếu), 9–14 thuộc 6.2 (<code>useQuery</code>, query key, <code>staleTime</code> và <code>gcTime</code>, <code>status</code> và <code>fetchStatus</code>, gộp request trùng, DevTools), 15–19 thuộc 6.3 (<code>useMutation</code>, invalidate, vì sao lỗi 409 cũng phải làm mới, huỷ lịch lạc quan có hoàn tác, màn hình nháy ngược khi thiếu <code>cancelQueries</code>), 20–25 thuộc 6.4 (skeleton, lỗi khác rỗng, thử lại đo thật, giữ dữ liệu cũ, ranh giới lỗi, thông báo nổi). Sau đó là app hoàn chỉnh, sai lầm hay gặp, bảng tra nhanh và danh sách "tự gõ tiếp dự án". Mọi con số và ảnh chụp là THẬT: đo ngày 25/09/2026 bằng React 19.3.0, TanStack Query 5.103.2, MSW 2.15.0, Vitest 5.0.1 và một Chromium thật do Playwright điều khiển.</p>
 </div>
 ${gallery('rx-06', [
-  [1, 'Bìa — Chương 6: Lấy dữ liệu'],
-  [2, 'Bản đồ chương'],
-  [3, 'State client và state server'],
-  [4, 'MSW trả lời thay máy chủ — trình duyệt và Node'],
-  [5, 'fetch không ném lỗi với 404: tự kiểm res.ok'],
-  [6, 'Cuộc đua đo trong Chromium: 18/30 lần sai người'],
-  [7, 'Dòng thời gian cuộc đua: câu trả lời về sau cùng thắng'],
-  [8, 'useFetch tự viết vẫn thiếu năm thứ · StrictMode'],
-  [9, 'useQuery: một key, một hàm tải'],
-  [10, 'Query key là địa chỉ trong cache'],
-  [11, 'Vòng đời một mục cache: tươi, cũ, xoá'],
-  [12, 'status và fetchStatus'],
-  [13, 'Gộp request trùng, staleTime, focus, gcTime — đo thật'],
-  [14, 'DevTools của TanStack Query — ảnh chụp thật'],
-  [15, 'Luồng một mutation và invalidate'],
-  [16, '409 nghĩa là lưới giờ đã cũ — onSettled'],
-  [17, 'Mutation không gộp trùng · mutate và mutateAsync'],
-  [18, 'Cập nhật lạc quan: onMutate, onError, onSettled'],
-  [19, 'Thiếu cancelQueries: màn hình nháy ngược'],
-  [20, 'Skeleton đúng hình — ảnh chụp thật'],
-  [21, 'Lỗi và rỗng — hai ảnh chụp thật'],
-  [22, 'Thử lại 3 lần: 1 s, 2 s, 4 s'],
-  [23, 'Làm mới lỗi thì giữ dữ liệu · keepPreviousData'],
-  [24, 'Ranh giới lỗi'],
-  [25, 'Thông báo nổi cho lỗi của mutation'],
-  [26, 'Sai lầm hay gặp ở Chương 6'],
-  [27, 'Bảng tra nhanh Chương 6'],
-  [28, 'Kết quả chương'],
-  [29, 'Tự gõ tiếp dự án'],
+  [1, ['Cover — Chapter 6: Fetching data', 'Bìa — Chương 6: Lấy dữ liệu']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Client state and server state', 'State client và state server']],
+  [4, ['MSW answers instead of the server, in the browser and in Node', 'MSW trả lời thay máy chủ — trình duyệt và Node']],
+  [5, ['fetch does not throw on a 404: check res.ok yourself', 'fetch không ném lỗi với 404: tự kiểm res.ok']],
+  [6, ['The race measured in Chromium: 18/30 times the wrong person', 'Cuộc đua đo trong Chromium: 18/30 lần sai người']],
+  [7, ['The race on a timeline: the answer that arrives last wins', 'Dòng thời gian cuộc đua: câu trả lời về sau cùng thắng']],
+  [8, ['A hand-written useFetch still lacks five things · StrictMode', 'useFetch tự viết vẫn thiếu năm thứ · StrictMode']],
+  [9, ['useQuery: one key, one fetching function', 'useQuery: một key, một hàm tải']],
+  [10, ['The query key is the address in the cache', 'Query key là địa chỉ trong cache']],
+  [11, ['The life of a cache entry: fresh, stale, deleted', 'Vòng đời một mục cache: tươi, cũ, xoá']],
+  [12, ['status and fetchStatus', 'status và fetchStatus']],
+  [13, ['Merging duplicate requests, staleTime, focus, gcTime (measured)', 'Gộp request trùng, staleTime, focus, gcTime — đo thật']],
+  [14, ['TanStack Query DevTools: a real screenshot', 'DevTools của TanStack Query — ảnh chụp thật']],
+  [15, ['The flow of a mutation, and invalidate', 'Luồng một mutation và invalidate']],
+  [16, ['409 means the time grid is out of date: onSettled', '409 nghĩa là lưới giờ đã cũ — onSettled']],
+  [17, ['Mutations are not deduplicated · mutate and mutateAsync', 'Mutation không gộp trùng · mutate và mutateAsync']],
+  [18, ['Optimistic updates: onMutate, onError, onSettled', 'Cập nhật lạc quan: onMutate, onError, onSettled']],
+  [19, ['Without cancelQueries the screen flickers back', 'Thiếu cancelQueries: màn hình nháy ngược']],
+  [20, ['A skeleton with the right shape: a real screenshot', 'Skeleton đúng hình — ảnh chụp thật']],
+  [21, ['Error and empty: two real screenshots', 'Lỗi và rỗng — hai ảnh chụp thật']],
+  [22, ['Retry 3 times: 1 s, 2 s, 4 s', 'Thử lại 3 lần: 1 s, 2 s, 4 s']],
+  [23, ['A failed refresh keeps the data · keepPreviousData', 'Làm mới lỗi thì giữ dữ liệu · keepPreviousData']],
+  [24, ['Error boundaries', 'Ranh giới lỗi']],
+  [25, ['Toasts for mutation errors', 'Thông báo nổi cho lỗi của mutation']],
+  [26, ['Common mistakes in Chapter 6', 'Sai lầm hay gặp ở Chương 6']],
+  [27, ['Quick reference: Chapter 6', 'Bảng tra nhanh Chương 6']],
+  [28, ['The result of the chapter', 'Kết quả chương']],
+  [29, ['Type the project further', 'Tự gõ tiếp dự án']],
 ])}
 `,
 };
@@ -431,7 +431,7 @@ const L1 = {
 <p>Starting point: the project after Chapter 5 (store, URL filters, four-step booking flow; 19 test files, 72 tests green). Nothing in this lesson touches the production components yet — Lesson 6.2 does that. Here you build the API and learn precisely what goes wrong without a data library, so that you can explain it in an interview and recognise it in an old codebase.</p>
 
 <h3>Server data is not your state — you only hold a snapshot</h3>
-${S6(3, 'State client và state server')}
+${S6(3, 'Client state and server state')}
 <p>Chapters 2–5 were about <strong>client state</strong>: which step of the booking flow you are on, which chip is selected, which doctors are favourites. Only this browser knows it, and your code is its owner. When you call <code>setBuoc(2)</code>, the step <em>is</em> 2.</p>
 <p>The list of doctors, the free time slots and the appointments are <strong>server state</strong>. The server owns them. What your component holds is a copy taken at some moment — and three things are true of every such copy:</p>
 <ul>
@@ -846,7 +846,7 @@ ${SD.vongDoiEn}
 </table>
 
 <h3>status says "do I have data?", fetchStatus says "am I on the network?"</h3>
-${S6(12, 'status và fetchStatus')}
+${S6(12, 'status and fetchStatus')}
 <p>A query has two separate states, and mixing them up is the source of most flickering spinners:</p>
 ${out(OUT.statusLog)}
 <ul>
@@ -1748,7 +1748,7 @@ const L5 = {
 <li>I can write a mutation that invalidates the right keys, and an optimistic update with rollback.</li>
 <li>I know what the default retries do and what an error boundary catches.</li>
 </ul>
-${S6(27, 'Bảng tra nhanh Chương 6')}
+${S6(27, 'Quick reference: Chapter 6')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 6 · Kiểm tra</span>

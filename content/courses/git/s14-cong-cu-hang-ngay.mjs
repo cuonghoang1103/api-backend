@@ -37,12 +37,12 @@ export default {
 <p>Ở đây không có ảnh chụp màn hình: panel Source Control (quản lý mã nguồn) của VS Code, merge editor (trình gộp) ba khung và màn hình lazygit được vẽ lại thành wireframe (bản phác giao diện), dùng đúng tên gọi trên trang chính thức (code.visualstudio.com, docs.github.com, VS Code Marketplace và README của lazygit) tính đến 09/2026. Mọi dòng terminal — vụ xung đột, <code>git config --list --show-origin</code>, hai cái bẫy của <code>includeIf</code>, <code>git ls-files --eol</code>, commit chuẩn hoá xuống dòng và vụ đổi tên chỉ khác hoa/thường — đều là output thật của Git 2.51 trong một kho thử với thư mục HOME tạm (in tắt thành <code>~</code>). Hai slide cuối là bảng tra nhanh và một buổi thực hành 45 phút.</p>
 </div>
 ${gallery('git-14', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Panel Source Control của VS Code'], [4, 'Mỗi nút bấm là một lệnh Git'],
-  [5, 'Merge editor 3 cột: Incoming · Current · Result'], [6, 'Năm cách nhìn lịch sử — bảng so'],
-  [7, 'lazygit trong terminal'], [8, 'GUI để nhìn, terminal để hiểu và cứu hộ'], [9, 'Các tầng cấu hình và --show-origin'],
-  [10, 'Alias và sáu thiết lập đáng bật'], [11, 'includeIf: hai danh tính'], [12, 'Hai cái bẫy includeIf'],
-  [13, 'CRLF và LF'], [14, 'core.autocrlf và .gitattributes'], [15, 'Chuẩn hoá bằng renormalize'],
-  [16, 'Đổi tên hoa/thường và quyền chạy file'], [17, 'Bảng tra nhanh'], [18, 'Thực hành chương 14'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['VS Code\'s Source Control panel (redrawn)', 'Panel Source Control của VS Code']], [4, ['Every button is a Git command', 'Mỗi nút bấm là một lệnh Git']],
+  [5, ['The 3-column merge editor: Incoming · Current · Result', 'Merge editor 3 cột: Incoming · Current · Result']], [6, ['Five ways to look at history, and which fits what', 'Năm cách nhìn lịch sử — bảng so']],
+  [7, ['lazygit: Git by keyboard, inside the terminal (redrawn)', 'lazygit trong terminal']], [8, ['A GUI to LOOK, the terminal to UNDERSTAND and rescue', 'GUI để nhìn, terminal để hiểu và cứu hộ']], [9, ['Configuration has layers; the value read LAST wins', 'Các tầng cấu hình và --show-origin']],
+  [10, ['Aliases and six settings worth turning on', 'Alias và sáu thiết lập đáng bật']], [11, ['includeIf: two identities, never the wrong email', 'includeIf: hai danh tính']], [12, ['Two includeIf traps, both SILENT', 'Hai cái bẫy includeIf']],
+  [13, ['CRLF and LF: one invisible character turns the whole file red in a diff', 'CRLF và LF']], [14, ['autocrlf is a habit of each MACHINE, .gitattributes is the rule of the REPO', 'core.autocrlf và .gitattributes']], [15, ['Normalising a repo that already mixes CRLF: renormalize', 'Chuẩn hoá bằng renormalize']],
+  [16, ['Two more traps: upper/lower case and the executable bit', 'Đổi tên hoa/thường và quyền chạy file']], [17, ['Quick reference', 'Bảng tra nhanh']], [18, ['Chapter 14 practice', 'Thực hành chương 14']],
 ])}
 `,
     },

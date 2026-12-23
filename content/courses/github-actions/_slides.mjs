@@ -14,6 +14,7 @@
  * Việc "slide số n có thật không" được kiểm ở bước ghép bằng
  * `node scripts/ga-ghep-chuong.mjs <file chương> --render <dir> [--cdn]`.
  */
+import { anhSlide } from '../_chung/chu-thich-slide.mjs';
 export const CDN_ROOT = 'https://media.cuongthai.com/images/academy/GA';
 
 /** Deck nào đã phải dựng lại thì ghi phiên bản ở đây, vd { 'ga-05': 'v2' }. */
@@ -31,9 +32,8 @@ export const img = (deck, n) => `${CDN_ROOT}/${VER[deck] || 'v1'}/${deck}/${pad(
 export function slide(deck, n, caption) {
   if (!/^ga-\d\d$/.test(deck)) throw new Error(`deck lạ: ${deck}`);
   if (!Number.isInteger(n) || n < 1 || n > 60) throw new Error(`${deck}: số slide không hợp lệ ${n}`);
-  return `<div class="anh-slide"><img src="${img(deck, n)}" alt="${attr(`${deck.toUpperCase()} slide ${n}: ${caption}`)}" loading="lazy" width="1280" height="720" />` +
-    `<p class="chu-thich">📑 ${deck.toUpperCase()} · slide ${n} — ${caption}</p></div>`;
+  return anhSlide({ src: img(deck, n), deck, n, caption, attr });
 }
 
-/** Cả bộ: rows = [[n, caption], …] */
+/** Cả bộ: rows = [[n, caption], …]; caption là chuỗi, hoặc cặp ['EN', 'VI'] khi gallery đứng ngoài hai khối ml-en/ml-vi. */
 export const gallery = (deck, rows) => rows.map(([n, c]) => slide(deck, n, c)).join('\n');

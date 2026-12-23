@@ -5,22 +5,22 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa'],
-  [2, 'Bản đồ chương'],
-  [3, 'Mask: cứng, mềm (feather), và đảo'],
-  [4, 'Roto thủ công: animate mask theo keyframe'],
-  [5, 'Công cụ mask & tách chủ thể — CapCut vs Resolve'],
-  [6, '3 loại tracker — point / planar / camera'],
-  [7, 'Làm mờ mặt người lạ / biển số — quy trình 4 bước'],
-  [8, 'Ổn định hình (Stabilizer) — chế độ & mức'],
-  [9, 'Khi nào Stabilizer KHÔNG cứu được'],
-  [10, 'Phông xanh nhìn từ trên: khoảng cách người–phông'],
-  [11, 'Quay phông xanh — sai vs đúng'],
-  [12, 'Key & dọn viền (spill suppression)'],
-  [13, 'VFX thực tế khác creator hay cần'],
-  [14, 'Ví dụ từng bước: nhân bản chính mình'],
-  [15, 'Bảng tra nhanh cả chương'],
-  [16, 'Thực hành'],
+  [1, ['Cover', 'Bìa']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Masks: hard, soft (feather), and inverted', 'Mask: cứng, mềm (feather), và đảo']],
+  [4, ['Manual roto: animating a mask with keyframes', 'Roto thủ công: animate mask theo keyframe']],
+  [5, ['Mask & subject isolation tools: CapCut vs Resolve', 'Công cụ mask & tách chủ thể — CapCut vs Resolve']],
+  [6, ['3 kinds of tracker: point / planar / camera', '3 loại tracker — point / planar / camera']],
+  [7, ['Blurring strangers\' faces / licence plates in 4 steps', 'Làm mờ mặt người lạ / biển số — quy trình 4 bước']],
+  [8, ['Stabilizer: modes & strength', 'Ổn định hình (Stabilizer) — chế độ & mức']],
+  [9, ['When the Stabilizer CANNOT save the shot', 'Khi nào Stabilizer KHÔNG cứu được']],
+  [10, ['Green screen from above: the distance between person and screen', 'Phông xanh nhìn từ trên: khoảng cách người–phông']],
+  [11, ['Filming on green screen: wrong vs right', 'Quay phông xanh — sai vs đúng']],
+  [12, ['Keying & edge clean-up (spill suppression)', 'Key & dọn viền (spill suppression)']],
+  [13, ['Other practical VFX creators often need', 'VFX thực tế khác creator hay cần']],
+  [14, ['Step by step: cloning yourself', 'Ví dụ từng bước: nhân bản chính mình']],
+  [15, ['Quick reference for the whole chapter', 'Bảng tra nhanh cả chương']],
+  [16, ['Practice', 'Thực hành']],
 ];
 
 export default {

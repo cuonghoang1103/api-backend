@@ -40,15 +40,15 @@ export default {
 <p>Slide 3–8 thuộc Bài 5.1 (khoá cache được tính thế nào), 9–12 thuộc 5.2 (thứ tự: 138 s → 3,6 s), 13–18 thuộc 5.3 (cache mount), 19–23 thuộc 5.4 (chia sẻ cache với CI) và 24–28 thuộc 5.5 (chẩn đoán lượt dựng chậm). Ba slide cuối là sai lầm hay gặp, bảng tra nhanh và một buổi thực hành 45 phút. Những con số phụ thuộc mạng (mọi thứ có <code>npm ci</code>) dao động mạnh giữa các lần chạy — hãy đo máy của bạn; cái mang sang được là TỈ LỆ, không phải số giây.</p>
 </div>
 ${gallery('dk-05', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Mỗi bước có một khoá — khoá sau chứa khoá trước'], [4, 'RUN nhìn chuỗi lệnh, COPY nhìn nội dung file'], [5, 'Đổi package.json: một MISS kéo cả phần trên'],
-  [6, 'ARG đổi ⇒ mọi RUN sau nó chạy lại'], [7, 'apt-get update đứng riêng một RUN'], [8, 'Sáu thứ âm thầm phá cache'],
-  [9, 'Chồng tầng HIT/MISS trước và sau khi đổi thứ tự COPY'], [10, 'Đo thật: 138,6 s so với 4,8 s'], [11, 'Luật xếp theo tần suất thay đổi'], [12, 'Gộp RUN hay tách'],
-  [13, 'Tầng cache khác cache mount thế nào'], [14, 'Thêm một thư viện: 63 s so với 9 s'], [15, 'Thư mục đích cho từng trình quản lý gói'],
-  [16, 'apt: docker-clean và sharing=locked'], [17, 'Hai cú hỏng im lặng của cache mount'], [18, 'Cache mount phình mãi: buildx du'],
-  [19, 'Máy CI mới tinh có cache rỗng'], [20, 'mode=min so với mode=max, đo thật'], [21, 'Bốn kho cache'], [22, 'Workflow GitHub Actions'], [23, 'Phép thử trung thực: builder mới'],
-  [24, 'Ba phép đo trước khi kết luận'], [25, 'Sắp dòng DONE theo giây'], [26, 'Bảy nguyên nhân dựng chậm'], [27, 'Ngữ cảnh 515 MB và giả lập amd64'], [28, 'build --check và stage song song'],
-  [29, 'Sai lầm hay gặp'], [30, 'Bảng tra nhanh'], [31, 'Thực hành chương 5'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Each step has a key, and the next key contains the previous one', 'Mỗi bước có một khoá — khoá sau chứa khoá trước']], [4, ['RUN looks at the command string, COPY looks at the file contents', 'RUN nhìn chuỗi lệnh, COPY nhìn nội dung file']], [5, ['Change package.json: one MISS drags along everything above it', 'Đổi package.json: một MISS kéo cả phần trên']],
+  [6, ['An ARG changes ⇒ every RUN after it runs again', 'ARG đổi ⇒ mọi RUN sau nó chạy lại']], [7, ['apt-get update in its own RUN = an old package list forever', 'apt-get update đứng riêng một RUN']], [8, ['Six things that quietly break the cache', 'Sáu thứ âm thầm phá cache']],
+  [9, ['The HIT/MISS layers before and after reordering COPY', 'Chồng tầng HIT/MISS trước và sau khi đổi thứ tự COPY']], [10, ['Measured: 138.6 s versus 4.8 s', 'Đo thật: 138,6 s so với 4,8 s']], [11, ['The ordering rule: rarely changed at the bottom, often changed at the top', 'Luật xếp theo tần suất thay đổi']], [12, ['Merge RUNs by how often they change, not to get as few layers as possible', 'Gộp RUN hay tách']],
+  [13, ['Layer cache is all or nothing; with a cache mount a MISS is still cheap', 'Tầng cache khác cache mount thế nào']], [14, ['Adding one library: 63 s against 9 s', 'Thêm một thư viện: 63 s so với 9 s']], [15, ['The right target folder for each package manager', 'Thư mục đích cho từng trình quản lý gói']],
+  [16, ['apt: remove docker-clean, lock with sharing=locked', 'apt: docker-clean và sharing=locked']], [17, ['Two silent failures: dist/ disappears, and Permission denied', 'Hai cú hỏng im lặng của cache mount']], [18, ['Cache mounts keep growing: look with buildx du', 'Cache mount phình mãi: buildx du']],
+  [19, ['A brand-new CI machine has an empty cache; store the cache outside it', 'Máy CI mới tinh có cache rỗng']], [20, ['mode=min exports only the final image\'s layers (measured)', 'mode=min so với mode=max, đo thật']], [21, ['Four cache stores, and Docker 29\'s default builder', 'Bốn kho cache']], [22, ['A GitHub Actions workflow, action versions as of 09/2026', 'Workflow GitHub Actions']], [23, ['The honest test: delete the builder and create a new one', 'Phép thử trung thực: builder mới']],
+  [24, ['Three measurements before any conclusion: cold · warm · after the fix', 'Ba phép đo trước khi kết luận']], [25, ['Sort the DONE lines by seconds: one step is usually the whole problem', 'Sắp dòng DONE theo giây']], [26, ['Seven causes of a slow build, and the sign of each', 'Bảy nguyên nhân dựng chậm']], [27, ['A 515 MB context and amd64 emulation, measured', 'Ngữ cảnh 515 MB và giả lập amd64']], [28, ['build --check finds mistakes without building; independent stages run in parallel', 'build --check và stage song song']],
+  [29, ['Common mistakes', 'Sai lầm hay gặp']], [30, ['Quick reference', 'Bảng tra nhanh']], [31, ['Chapter 5 practice', 'Thực hành chương 5']],
 ])}
 `,
     },

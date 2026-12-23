@@ -34,12 +34,12 @@ export default {
 <p>Mọi output terminal là output thật, từ một kho thử có máy chủ dựng bằng <code>git init --bare</code> (git 2.51, OpenSSH 10.3, gitleaks 8.30, husky 9, lint-staged 16, commitlint 21). Khoá ký được tạo riêng cho kho thử trong một thư mục home tạm, nên mã băm khớp từ slide này sang slide khác: commit <code>f7659bb</code> được ký ở slide 12 chính là chữ <strong>G</strong> ở slide 13, và quay lại với đúng mã băm cũ sau một lần rebase có ký ở slide 15 (kho thử cố định đồng hồ; rebase thật ghi giờ người commit mới nên mã băm đổi). Hai slide cuối là bảng tra nhanh và một buổi thực hành 40 phút.</p>
 </div>
 ${gallery('git-12', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Dòng thời gian các hook'], [4, 'Hook là một file: tên đúng + chmod +x'],
-  [5, 'pre-commit chặn ký hiệu xung đột và file lớn'], [6, 'pre-commit bắt bí mật bằng gitleaks'], [7, '.git/hooks không được clone → core.hooksPath'],
-  [8, 'husky + lint-staged + commitlint'], [9, 'pre-push canh main, post-merge nhắc npm install'], [10, '--no-verify và vì sao CI kiểm lại'],
-  [11, 'Trường tác giả chỉ là chữ tự khai'], [12, 'Ký bằng khoá SSH và allowedSignersFile'], [13, 'Đọc %G? và ký tag'],
-  [14, 'Khoá Signing, Verified, vigilant mode'], [15, 'Rebase và chữ ký'], [16, 'Máy chủ từ chối: pre-receive'],
-  [17, 'Bảng tra nhanh'], [18, 'Thực hành chương 12'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['Timeline: which hook Git calls, and when', 'Dòng thời gian các hook']], [4, ['A hook is a file: the right name + chmod +x', 'Hook là một file: tên đúng + chmod +x']],
+  [5, ['pre-commit blocks conflict markers and large files', 'pre-commit chặn ký hiệu xung đột và file lớn']], [6, ['pre-commit catches secrets; gitleaks scans only what is staged', 'pre-commit bắt bí mật bằng gitleaks']], [7, ['.git/hooks does not travel with a clone → core.hooksPath', '.git/hooks không được clone → core.hooksPath']],
+  [8, ['A Node project: husky + lint-staged + commitlint', 'husky + lint-staged + commitlint']], [9, ['pre-push guards main · post-merge reminds you to npm install', 'pre-push canh main, post-merge nhắc npm install']], [10, ['--no-verify: why CI must check again', '--no-verify và vì sao CI kiểm lại']],
+  [11, ['The author field is only what someone typed', 'Trường tác giả chỉ là chữ tự khai']], [12, ['Signing with an SSH key, and verifying locally', 'Ký bằng khoá SSH và allowedSignersFile']], [13, ['Reading %G? and signing a release tag', 'Đọc %G? và ký tag']],
+  [14, ['The Signing key, the Verified badge, vigilant mode', 'Khoá Signing, Verified, vigilant mode']], [15, ['Rebase creates new commits; old signatures do not follow', 'Rebase và chữ ký']], [16, ['The server refuses: the pre-receive hook', 'Máy chủ từ chối: pre-receive']],
+  [17, ['Quick reference', 'Bảng tra nhanh']], [18, ['Chapter 12 practice', 'Thực hành chương 12']],
 ])}
 `,
     },

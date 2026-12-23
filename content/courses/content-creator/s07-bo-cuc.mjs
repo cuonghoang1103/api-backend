@@ -27,21 +27,21 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa chương'],
-  [2, 'Bản đồ chương'],
-  [3, 'Bảy cỡ cảnh — từ đặc tả tới đại cảnh'],
-  [4, 'Góc máy — cùng một người, năm cách nhìn'],
-  [5, 'Tiêu cự tương đương — đồ nghề của bạn'],
-  [6, 'Méo mặt là do khoảng cách, không phải ống rộng'],
-  [7, 'Quy tắc 1/3 & khoảng trống đầu'],
-  [8, 'Khoảng nhìn & đặt giữa'],
-  [9, 'Thêm chiều sâu cho khung hình phẳng'],
-  [10, 'Vùng an toàn cho video dọc 9:16'],
-  [11, 'Chuyển động máy — phải có động cơ'],
-  [12, 'Quy tắc 180° — trục hành động khi dựng phim'],
-  [13, 'Quy tắc 30° & liên tục giữa các cú cắt'],
-  [14, 'Bảng tra nhanh cả chương'],
-  [15, 'Thực hành'],
+  [1, ['Chapter cover', 'Bìa chương']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Seven shot sizes, from extreme close-up to extreme wide', 'Bảy cỡ cảnh — từ đặc tả tới đại cảnh']],
+  [4, ['Camera angles: one person, five ways of seeing', 'Góc máy — cùng một người, năm cách nhìn']],
+  [5, ['Equivalent focal length: your own gear', 'Tiêu cự tương đương — đồ nghề của bạn']],
+  [6, ['Face distortion comes from DISTANCE, not from the wide lens', 'Méo mặt là do khoảng cách, không phải ống rộng']],
+  [7, ['The rule of thirds & headroom', 'Quy tắc 1/3 & khoảng trống đầu']],
+  [8, ['Lead room & centre framing', 'Khoảng nhìn & đặt giữa']],
+  [9, ['Adding depth to a flat frame', 'Thêm chiều sâu cho khung hình phẳng']],
+  [10, ['Safe areas for vertical 9:16 video', 'Vùng an toàn cho video dọc 9:16']],
+  [11, ['Camera movement needs a motive', 'Chuyển động máy — phải có động cơ']],
+  [12, ['The 180° rule: the line of action when EDITING', 'Quy tắc 180° — trục hành động khi dựng phim']],
+  [13, ['The 30° rule & continuity between cuts', 'Quy tắc 30° & liên tục giữa các cú cắt']],
+  [14, ['Quick reference for the whole chapter', 'Bảng tra nhanh cả chương']],
+  [15, ['Practice', 'Thực hành']],
 ];
 
 export default {

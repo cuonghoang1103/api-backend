@@ -38,17 +38,17 @@ export default {
 <p>Slide 3–8 thuộc Bài 1.1, 9–14 thuộc 1.2, 15–20 thuộc 1.3, 21–25 thuộc 1.4 và 26–29 thuộc 1.5. Ba slide cuối là những sai lầm hay gặp của chương, bảng tra nhanh và một buổi thực hành 40 phút. Mọi terminal trên slide là output THẬT, ghi tháng 9/2026 trên Docker Engine 29.6 (Linux) và Docker Desktop 4.91 (Mac M1) — con số trên máy bạn có thể khác, quy luật thì không.</p>
 </div>
 ${gallery('dk-01', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Container là một tiến trình đeo hai lớp kính'], [4, 'Bảy namespace riêng — trừ user'], [5, 'Chỉ có một nhân — trên Mac là nhân máy ảo'],
-  [6, 'cgroup là vài file trong /sys/fs/cgroup'], [7, 'Vượt trần bộ nhớ ⇒ exit 137'], [8, 'Ranh giới mỏng ở bốn chỗ'],
-  [9, 'docker history đọc ngược Dockerfile'], [10, 'Tầng giống nhau lưu một lần'], [11, 'overlayfs: lowerdir, upperdir, merged'],
-  [12, 'Ghi lần đầu chép trọn file lên'], [13, 'Xoá chỉ là dán nhãn .wh'], [14, 'Hai luật xếp tầng'],
-  [15, 'run = pull + create + start'], [16, 'Sáu trạng thái của container'], [17, 'docker stop: SIGTERM → chờ → SIGKILL'],
-  [18, 'PID 1 phải tự bắt SIGTERM'], [19, 'Shell làm PID 1 và ba cách sửa'], [20, 'Mã thoát kể chuyện gì'],
-  [21, 'restart giữ, rm xoá'], [22, 'Postgres và volume vô danh'], [23, 'Ba đường dữ liệu ra khỏi tầng ghi'],
-  [24, 'docker cp cứu file, commit thì đừng'], [25, 'save khác export'],
-  [26, 'Bốn chương trình xếp chồng'], [27, 'Cây tiến trình: shim và systemd'], [28, 'live-restore'], [29, 'OCI và các runtime'],
-  [30, 'Sai lầm hay gặp'], [31, 'Bảng tra nhanh'], [32, 'Thực hành chương 1'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['A container is a process wearing two pairs of glasses: namespaces and cgroups', 'Container là một tiến trình đeo hai lớp kính']], [4, ['Seven private namespaces: everything except user', 'Bảy namespace riêng — trừ user']], [5, ['There is only one kernel; on a Mac it is the VM\'s kernel', 'Chỉ có một nhân — trên Mac là nhân máy ảo']],
+  [6, ['A cgroup is a few files in /sys/fs/cgroup', 'cgroup là vài file trong /sys/fs/cgroup']], [7, ['Over the memory limit ⇒ SIGKILL ⇒ exit 137', 'Vượt trần bộ nhớ ⇒ exit 137']], [8, ['The boundary is thin in four places', 'Ranh giới mỏng ở bốn chỗ']],
+  [9, ['docker history reads the Dockerfile backwards, bottom to top', 'docker history đọc ngược Dockerfile']], [10, ['Identical layers are stored and downloaded exactly once', 'Tầng giống nhau lưu một lần']], [11, ['overlayfs: lowerdir + upperdir ⇒ merged', 'overlayfs: lowerdir, upperdir, merged']],
+  [12, ['The first write copies the whole file up to the writable layer', 'Ghi lần đầu chép trọn file lên']], [13, ['Deleting only sticks on a .wh label; the original bytes stay in the image', 'Xoá chỉ là dán nhãn .wh']], [14, ['Two rules: what rarely changes goes at the bottom, clean up in the same RUN', 'Hai luật xếp tầng']],
+  [15, ['docker run = pull + create + start', 'run = pull + create + start']], [16, ['Six states, and the commands that move between them', 'Sáu trạng thái của container']], [17, ['docker stop: SIGTERM → wait → SIGKILL (measured)', 'docker stop: SIGTERM → chờ → SIGKILL']],
+  [18, ['PID 1 must catch SIGTERM itself', 'PID 1 phải tự bắt SIGTERM']], [19, ['A shell as PID 1, and three ways to fix it', 'Shell làm PID 1 và ba cách sửa']], [20, ['The exit code tells you what happened', 'Mã thoát kể chuyện gì']],
+  [21, ['restart keeps the data, rm deletes it', 'restart giữ, rm xoá']], [22, ['Postgres “lost its data” because it was given a new anonymous volume', 'Postgres và volume vô danh']], [23, ['Three ways to move data out of the writable layer', 'Ba đường dữ liệu ra khỏi tầng ghi']],
+  [24, ['docker cp rescues files from a stopped container; do not use commit', 'docker cp cứu file, commit thì đừng']], [25, ['save keeps the image as it is; export flattens the container', 'save khác export']],
+  [26, ['Docker is four programs stacked together', 'Bốn chương trình xếp chồng']], [27, ['nginx\'s parent is the shim, and the shim\'s parent is systemd', 'Cây tiến trình: shim và systemd']], [28, ['live-restore: containers survive a dockerd restart', 'live-restore']], [29, ['OCI: images follow an open standard, the runtime can be swapped', 'OCI và các runtime']],
+  [30, ['Common mistakes', 'Sai lầm hay gặp']], [31, ['Quick reference', 'Bảng tra nhanh']], [32, ['Chapter 1 practice', 'Thực hành chương 1']],
 ])}
 `,
     },

@@ -38,16 +38,16 @@ export default {
 <p>Slide 3–8 thuộc Bài 12.1 (workflow dùng lại), 9–13 thuộc 12.2 (composite action), 14–19 thuộc 12.3 (action JavaScript và Docker), 20–24 thuộc 12.4 (mẫu cho tổ chức, ghim SHA và Dependabot). Ba slide cuối là những sai lầm hay gặp, bảng tra nhanh và một buổi thực hành 60 phút. Mọi log trên slide là THẬT: ghi ngày 24/09/2026 trên runner của GitHub (runner 2.337.0, <code>ubuntu-24.04</code>, <code>windows-2025</code>, <code>macos-15</code>) trong kho sân tập công khai <a href="https://github.com/cuonghoang1103/ga-san-tap/tree/ch12-tai-su-dung" target="_blank" rel="noopener">cuonghoang1103/ga-san-tap</a>, nhánh <code>ch12-tai-su-dung</code>. Có ba kết quả ngược với điều bạn có thể đã đọc ở chỗ khác — một trong số đó ngược với chính tài liệu của GitHub — và slide ghi rõ run nào chứng minh.</p>
 </div>
 ${gallery('ga-12', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Gọi một workflow = thêm một job'], [4, 'workflow_call và bốn tầng output'], [5, 'Bên được gọi thấy github.* của bên gọi'],
-  [6, 'Ma trận: output chỉ còn một'], [7, 'Secret: required và inherit'], [8, 'Ba giới hạn chỉ lộ khi chạy'],
-  [9, 'Composite nhìn từ trong log'], [10, 'if, continue-on-error, uses lồng nhau'], [11, 'Hai lỗi nạp composite'],
-  [12, 'Composite cục bộ hay từ xa'], [13, 'Composite hay reusable workflow'],
-  [14, 'Action JS: src → ncc → dist'], [15, 'Quên đóng gói, và job kiem-dist'], [16, 'node20 bị ép lên Node 24'],
-  [17, 'Docker action'], [18, 'Con trỏ di động vs ghim SHA'], [19, 'Test action trong kho của nó'],
-  [20, 'Năm cỡ tái sử dụng'], [21, 'YAML anchor và merge key'], [22, 'Workflow template của tổ chức'],
-  [23, 'api-backend: 24 lượt uses:, ghim SHA'], [24, 'Dependabot cho github-actions'],
-  [25, 'Sai lầm hay gặp'], [26, 'Bảng tra nhanh'], [27, 'Thực hành chương 12'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Calling a workflow adds a job that runs on its own runner', 'Gọi một workflow = thêm một job']], [4, ['workflow_call declares three things; outputs cross four layers', 'workflow_call và bốn tầng output']], [5, ['The called side sees the caller’s github context, not its env', 'Bên được gọi thấy github.* của bên gọi']],
+  [6, ['Matrix calls: three runs, one output — from the last to finish', 'Ma trận: output chỉ còn một']], [7, ['Secrets: required only checks the name is written; inherit passes everything', 'Secret: required và inherit']], [8, ['Three limits that only show up at run time — actionlint catches none', 'Ba giới hạn chỉ lộ khi chạy']],
+  [9, ['Composite: ONE step to GitHub, many steps in the log', 'Composite nhìn từ trong log']], [10, ['Composite steps now take if, continue-on-error, and nested uses', 'if, continue-on-error, uses lồng nhau']], [11, ['Two common composite load errors — the job has already checked out', 'Hai lỗi nạp composite']],
+  [12, ['Local or remote composite: when it is fetched, where it lives', 'Composite cục bộ hay từ xa']], [13, ['Composite or reusable workflow: choose by what you are grouping', 'Composite hay reusable workflow']],
+  [14, ['JavaScript action: src → ncc → ONE dist file committed to the repo', 'Action JS: src → ncc → dist']], [15, ['Forget to bundle and it fails at once; kiem-dist catches a stale dist/', 'Quên đóng gói, và job kiem-dist']], [16, ['Declaring node20 still runs — on Node 24, with a warning', 'node20 bị ép lên Node 24']],
+  [17, ['Docker action: build the image INSIDE the step — seconds, and Linux only', 'Docker action']], [18, ['Moving pointer: same file, two SHAs, two sets of outputs', 'Con trỏ di động vs ghim SHA']], [19, ['Test the action in its own repo, on every system it promises', 'Test action trong kho của nó']],
+  [20, ['Five sizes of reuse — choose the SMALLEST that works', 'Năm cỡ tái sử dụng']], [21, ['YAML anchors: & and * work, the merge key &lt;&lt; does not', 'YAML anchor và merge key']], [22, ['Workflow templates live in the ORGANISATION’s .github repository', 'Workflow template của tổ chức']],
+  [23, ['api-backend: 24 uses:, 0 pinned — resolving every SHA takes 4 seconds', 'api-backend: 24 lượt uses:, ghim SHA']], [24, ['Dependabot keeps SHAs fresh — but skips every uses: ./', 'Dependabot cho github-actions']],
+  [25, ['Common mistakes', 'Sai lầm hay gặp']], [26, ['Quick reference', 'Bảng tra nhanh']], [27, ['Chapter 12 practice', 'Thực hành chương 12']],
 ])}
 `,
     },

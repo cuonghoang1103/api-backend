@@ -40,16 +40,16 @@ export default {
 <p>Slide 3–9 thuộc Bài 15.1 (macOS là Unix có chứng nhận, zsh so với bash 3.2, bảng BSD–GNU đo thật và một script chạy được cả hai nơi), 10–16 thuộc 15.2 (Homebrew, Brewfile, launchd, một LaunchAgent thật, và những lệnh chỉ Mac có), 17–22 thuộc 15.3 (WSL2, để file ở đâu, <code>wsl.conf</code>, và lỗi CRLF từ đầu tới cuối), 23–28 thuộc 15.4 (PowerShell cho người đã biết bash). Bốn slide cuối là những sai lầm hay gặp, bảng tra nhanh hai trang và một buổi thực hành 40 phút. Mọi terminal Mac là output THẬT ghi ngày 28/09/2026 trên Mac M1 chạy macOS 27, chỉ bằng lệnh đọc; mọi terminal Linux lấy từ container Ubuntu 24.04; output PowerShell là PowerShell 7.6.6 chạy trong chính container đó. Khoá không có máy Windows, nên lệnh và thiết lập của Windows được trích từ tài liệu của Microsoft và ghi rõ như vậy — không bao giờ in output tự bịa.</p>
 </div>
 ${gallery('lx-15', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'macOS là Unix có chứng nhận, không phải Linux'], [4, 'zsh mặc định từ 2019, bash 3.2'], [5, 'zsh không phải bash: bốn chỗ vấp'],
-  [6, 'Bảng BSD vs GNU'], [7, 'Lỗi thật khi đem lệnh GNU sang Mac'], [8, 'Thứ đã giống, thứ khác im lặng'], [9, 'Script chạy cả hai nơi'],
-  [10, 'Homebrew'], [11, 'GNU trên Mac và Brewfile'], [12, 'launchd thay systemd và cron'], [13, 'Một LaunchAgent thật'],
-  [14, 'Tự viết plist, plutil -lint'], [15, 'Lệnh chỉ Mac có'], [16, 'Dịch lệnh chẩn đoán Linux → macOS'],
-  [17, 'Ba cách có bash trên Windows'], [18, 'WSL2 là máy ảo Linux thật'], [19, 'Để mã trong ~ của Linux'],
-  [20, 'wsl.conf và .wslconfig'], [21, 'CRLF làm vỡ script'], [22, '.gitattributes chặn CRLF'],
-  [23, 'PowerShell chuyền đối tượng'], [24, 'Bảng dịch bash → PowerShell'], [25, 'PowerShell 7 chạy thật'],
-  [26, '&& của PowerShell'], [27, 'Script .ps1 và execution policy'], [28, 'Khi nào dùng cái nào'],
-  [29, 'Sai lầm hay gặp'], [30, 'Bảng tra nhanh (1/2)'], [31, 'Bảng tra nhanh (2/2)'], [32, 'Thực hành chương 15'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['macOS is certified Unix, but it is not Linux', 'macOS là Unix có chứng nhận, không phải Linux']], [4, ['zsh by default since 2019, because new bash is GPLv3', 'zsh mặc định từ 2019, bash 3.2']], [5, ['zsh is not bash: arrays from 1, no word splitting, unmatched globs fail, # when typing', 'zsh không phải bash: bốn chỗ vấp']],
+  [6, ['BSD vs GNU: the same command names, different flags', 'Bảng BSD vs GNU']], [7, ['Real errors from taking GNU commands to a Mac, and reading the first error correctly', 'Lỗi thật khi đem lệnh GNU sang Mac']], [8, ['Some things are already the same, others differ SILENTLY (xargs with empty input)', 'Thứ đã giống, thứ khác im lặng']], [9, ['Scripts that run on both: detect the feature, not the machine\'s name', 'Script chạy cả hai nơi']],
+  [10, ['Homebrew: the package manager macOS does not come with', 'Homebrew']], [11, ['GNU on a Mac: call the g-prefixed name, or put gnubin first; Brewfile', 'GNU trên Mac và Brewfile']], [12, ['launchd replaces both systemd and cron on a Mac', 'launchd thay systemd và cron']], [13, ['A real LaunchAgent: brew services writes the plist for you, and launchd\'s default PATH', 'Một LaunchAgent thật']],
+  [14, ['Writing your own plist: plutil -lint before loading; bootstrap/bootout replace load/unload', 'Tự viết plist, plutil -lint']], [15, ['Commands only a Mac has: pbcopy, open, mdfind, caffeinate, defaults, security', 'Lệnh chỉ Mac có']], [16, ['Translating diagnosis commands Linux → macOS', 'Dịch lệnh chẩn đoán Linux → macOS']],
+  [17, ['Three ways to get bash on Windows, and only one is Linux', 'Ba cách có bash trên Windows']], [18, ['WSL2 is a real Linux virtual machine, just a very light one', 'WSL2 là máy ảo Linux thật']], [19, ['Keep source code in Linux\'s ~, not in /mnt/c', 'Để mã trong ~ của Linux']],
+  [20, ['wsl.conf for ONE distro, .wslconfig for the WHOLE VM, and the 8-second rule', 'wsl.conf và .wslconfig']], [21, ['CRLF: a Windows teammate\'s script breaks on Linux: $\'\\r\': command not found', 'CRLF làm vỡ script']], [22, ['Stop CRLF at the root: .gitattributes beats core.autocrlf', '.gitattributes chặn CRLF']],
+  [23, ['PowerShell passes OBJECTS through the pipe, not text', 'PowerShell chuyền đối tượng']], [24, ['The bash → PowerShell translation table', 'Bảng dịch bash → PowerShell']], [25, ['PowerShell 7 running for real on Linux: measured in a container', 'PowerShell 7 chạy thật']],
+  [26, ['PowerShell\'s && asks whether the COMMAND ran, not True/False', '&& của PowerShell']], [27, ['Running .ps1 scripts: parameters, exit codes, execution policy', 'Script .ps1 và execution policy']], [28, ['When to use which: bash, WSL2, Git Bash, PowerShell, zsh + Homebrew', 'Khi nào dùng cái nào']],
+  [29, ['Common mistakes', 'Sai lầm hay gặp']], [30, ['Quick reference: Chapter 15 (1/2): macOS', 'Bảng tra nhanh (1/2)']], [31, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']], [32, ['Chapter 15 practice', 'Thực hành chương 15']],
 ])}
 `,
     },

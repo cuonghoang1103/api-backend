@@ -33,12 +33,12 @@ export default {
 <p>Các dòng terminal và đồ thị trên slide lấy từ các lần chạy thật của lab (git 2.51.1); tên người và mật khẩu trong dự án mẫu là bịa. Lab là một script, <code>lab18/tao-nhom.sh</code>; bài 18.7 dán một bản khởi động hai mươi dòng đủ để tự làm mọi bài tập bằng tay, và giải thích vì sao không dán nguyên script đầy đủ.</p>
 </div>
 ${gallery('git-18', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Ba loại tệp trong dự án NetBeans'], [4, 'Đã theo dõi rồi thì .gitignore vô tác dụng'],
-  [5, 'Tệp đã xoá vẫn nằm trong lịch sử — xoay vòng mật khẩu'], [6, 'Hai người cùng chèn vào web.xml'], [7, 'Xoá dấu hiệu xung đột làm hỏng XML'],
-  [8, 'PR để lâu: main đi xa dần'], [9, 'git pull = fetch + merge, và ba chỗ nó vấp'], [10, 'Hai người cùng đẩy lên main: lịch sử rẽ đôi'],
-  [11, 'main ahead 2: dời việc sang nhánh rồi đưa main về origin/main'], [12, 'reset hay revert: hỏi một câu — commit đã rời máy chưa?'],
-  [13, 'Merge không qua PR và merge có rào chắn'], [14, 'Hoàn tác merge: ORIG_HEAD, revert -m 1, và revert cái revert'],
-  [15, 'Chẩn đoán năm lệnh, rồi sửa từng lớp'], [16, 'Bảng tra nhanh: triệu chứng → chẩn đoán → cách sửa → cách phòng'], [17, 'Thực hành cả chương'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['Three kinds of file in a NetBeans project', 'Ba loại tệp trong dự án NetBeans']], [4, ['Once a file is tracked, .gitignore has no effect', 'Đã theo dõi rồi thì .gitignore vô tác dụng']],
+  [5, ['A deleted file is still in the history', 'Tệp đã xoá vẫn nằm trong lịch sử — xoay vòng mật khẩu']], [6, ['Two people insert into web.xml at once', 'Hai người cùng chèn vào web.xml']], [7, ['Removing the conflict markers breaks the XML', 'Xoá dấu hiệu xung đột làm hỏng XML']],
+  [8, ['A PR left waiting: main drifts away', 'PR để lâu: main đi xa dần']], [9, ['git pull = fetch + merge, and three places it trips', 'git pull = fetch + merge, và ba chỗ nó vấp']], [10, ['Two people push to main: the history forks', 'Hai người cùng đẩy lên main: lịch sử rẽ đôi']],
+  [11, ['main ahead 2: move the work to a branch, then bring main back to origin/main', 'main ahead 2: dời việc sang nhánh rồi đưa main về origin/main']], [12, ['reset or revert: ask one question, has the commit left your machine?', 'reset hay revert: hỏi một câu — commit đã rời máy chưa?']],
+  [13, ['A merge without a PR, and a merge with guard rails', 'Merge không qua PR và merge có rào chắn']], [14, ['Undoing a merge: ORIG_HEAD, revert -m 1, and reverting the revert', 'Hoàn tác merge: ORIG_HEAD, revert -m 1, và revert cái revert']],
+  [15, ['A five-command diagnosis, then fix layer by layer', 'Chẩn đoán năm lệnh, rồi sửa từng lớp']], [16, ['Quick reference: symptom → diagnosis → fix → prevention', 'Bảng tra nhanh: triệu chứng → chẩn đoán → cách sửa → cách phòng']], [17, ['Practice for the whole chapter', 'Thực hành cả chương']],
 ])}
 `,
     },

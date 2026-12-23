@@ -39,17 +39,17 @@ export default {
 <p>Slide 3–7 thuộc Bài 11.1, 8–13 thuộc 11.2, 14–18 thuộc 11.3, 19–25 thuộc 11.4 và 26–29 thuộc 11.5. Ba slide cuối là những sai lầm hay gặp, bảng tra nhanh và một buổi thực hành 45 phút. Mọi terminal là output THẬT, ghi tháng 9/2026 trên Docker Engine 29.6 (Linux) và Docker Desktop 4.91 (Mac M1): độ trễ restart được bấm giờ bằng <code>docker events</code>, file log thật sự phình tới 33 MB, khoảng trống khi deploy được đo bằng một script gọi API mỗi 50 ms. Các sự cố ở slide 21–22 — lượt build bị giết với exit 137, đĩa đầy vì cache build, ảnh mang sai thư viện C — là chuyện thật của một dự án sinh viên. Riêng slide khởi động lại máy được vẽ theo tài liệu, vì reboot một cái máy đang chạy việc của người khác không phải thí nghiệm đáng làm. Con số trên máy bạn có thể khác; quy luật thì không.</p>
 </div>
 ${gallery('dk-11', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Bốn chính sách restart'], [4, 'Độ trễ restart nhân đôi'], [5, 'docker update và on-failure:3'],
-  [6, 'Reboot: dockerd dựng lại, không theo depends_on'], [7, 'Ba con số đọc vòng lặp sập'],
-  [8, 'Không hạn mức: một chỗ rò giết luôn Postgres'], [9, 'Exit 137, sự kiện oom, dòng dmesg'], [10, 'deploy.resources thành con số cgroup'],
-  [11, 'Hết CPU thì chậm, hết RAM thì chết'], [12, 'Swap gấp đôi và mem_swappiness bị bỏ qua'], [13, 'Heap của Node và trần cgroup'],
-  [14, 'Log đi đâu'], [15, '300.000 dòng = 33 MB'], [16, 'Không bảng nào đếm log'],
-  [17, 'rm file đang mở không trả chỗ'], [18, 'Xoay vòng ở hai nơi, restart chứ không reload'],
-  [19, 'Khoảng trống khi tráo container'], [20, 'Bắt SIGTERM và stop_grace_period'], [21, 'Dựng ở máy khác, VPS chỉ tráo'],
-  [22, 'Deploy là script người chạy'], [23, 'Tag theo commit và quay lui'], [24, 'up -d --wait bắt ảnh hỏng'], [25, 'Có migration thì quay lui khác'],
-  [26, 'Bốn thứ phình ra'], [27, 'Thang prune'], [28, 'Dọn tự động có nhịp tim'], [29, 'Năm phép kiểm giám sát'],
-  [30, 'Sai lầm hay gặp'], [31, 'Bảng tra nhanh'], [32, 'Thực hành chương 11'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Four restart policies; unless-stopped is the right default', 'Bốn chính sách restart']], [4, ['The restart delay doubles each time, measured with docker events', 'Độ trễ restart nhân đôi']], [5, ['docker update changes the policy in place; on-failure:3 gives up after 3 tries', 'docker update và on-failure:3']],
+  [6, ['Reboot: dockerd brings containers back by policy, not by depends_on', 'Reboot: dockerd dựng lại, không theo depends_on']], [7, ['Three numbers that explain a crash loop before you read the log', 'Ba con số đọc vòng lặp sập']],
+  [8, ['No limits: one leak takes Postgres down with it', 'Không hạn mức: một chỗ rò giết luôn Postgres']], [9, ['Exit 137, the oom event and the dmesg line: three proofs of an OOM kill', 'Exit 137, sự kiện oom, dòng dmesg']], [10, ['deploy.resources in compose = a few numbers written to the cgroup', 'deploy.resources thành con số cgroup']],
+  [11, ['Out of CPU it gets SLOW, out of RAM it DIES', 'Hết CPU thì chậm, hết RAM thì chết']], [12, ['Set only memory and swap may double it; mem_swappiness is ignored on cgroup v2', 'Swap gấp đôi và mem_swappiness bị bỏ qua']], [13, ['Node 20+ reads the cgroup limit by itself; Node 18 does not', 'Heap của Node và trần cgroup']],
+  [14, ['Where logs go: stdout → dockerd → a JSON file on the host', 'Log đi đâu']], [15, ['300,000 log lines = 33 MB; with max-size it stops at 2.6 MB', '300.000 dòng = 33 MB']], [16, ['docker ps -s says 4.1 kB — the log file is 33 MB: no table counts logs', 'Không bảng nào đếm log']],
+  [17, ['rm on an open file does NOT free the space; truncate frees it at once', 'rm file đang mở không trả chỗ']], [18, ['Set rotation in two places; daemon.json needs a RESTART, not a reload', 'Xoay vòng ở hai nơi, restart chứ không reload']],
+  [19, ['up -d swaps the container = a gap: 2.2 seconds of errors measured', 'Khoảng trống khi tráo container']], [20, ['Catch SIGTERM + stop_grace_period ⇒ stops in 0.2 seconds, no request dropped', 'Bắt SIGTERM và stop_grace_period']], [21, ['Build elsewhere, the VPS only pulls and swaps: three real incidents from building on the VPS', 'Dựng ở máy khác, VPS chỉ tráo']],
+  [22, ['A deploy is a script a PERSON runs, not a side effect of git push', 'Deploy là script người chạy']], [23, ['Tag by commit ⇒ you know what is running, and rolling back is one command', 'Tag theo commit và quay lui']], [24, ['up -d --wait catches a broken image DURING the deploy (exit 1)', 'up -d --wait bắt ảnh hỏng']], [25, ['With a migration, rolling back is NO longer one command', 'Có migration thì quay lui khác']],
+  [26, ['Four things that grow: docker system df on the author\'s Mac', 'Bốn thứ phình ra']], [27, ['The prune ladder: start on the safe step, stop before the red one', 'Thang prune']], [28, ['Clean up automatically, but report SUCCESS too', 'Dọn tự động có nhịp tim']], [29, ['Minimum monitoring: 5 checks that catch almost everything that takes a small site down', 'Năm phép kiểm giám sát']],
+  [30, ['Common mistakes', 'Sai lầm hay gặp']], [31, ['Quick reference', 'Bảng tra nhanh']], [32, ['Chapter 11 practice', 'Thực hành chương 11']],
 ])}
 `,
     },

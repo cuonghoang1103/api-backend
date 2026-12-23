@@ -43,15 +43,15 @@ export default {
 <p>Slide 3–9 thuộc Bài 8.1 (gồm PATH riêng của <code>sudo</code> và <code>path_helper</code> của macOS), 10–15 thuộc 8.2 (gồm <code>ssh host 'lệnh'</code>, zsh và một lần cron chạy thật), 16–20 thuộc 8.3 và 21–24 thuộc 8.4. Năm slide cuối là những sai lầm hay gặp, bảng so sánh Ubuntu/Fedora/macOS, bảng tra nhanh hai trang và một buổi thực hành 40 phút. Mọi terminal trên slide là output THẬT, ghi ngày 28/09/2026 trong container Ubuntu 24.04 (có <code>sshd</code> thật và <code>cron</code> thật), trên Mac M1 và trên máy Fedora 44; file khởi động được đo bằng các dòng dấu mốc trong bản sao vứt đi, không bao giờ trong thư mục nhà thật — con số trên máy bạn có thể khác, quy luật thì không.</p>
 </div>
 ${gallery('lx-08', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Shell tìm lệnh: bảng băm rồi PATH'], [4, 'Bí danh → hàm → dựng sẵn → PATH'], [5, 'Bảng băm và hash -r'],
-  [6, 'Thứ tự PATH chọn phiên bản'], [7, 'Dấu . trong PATH'], [8, 'PATH đến từ đâu, path_helper'], [9, 'sudo và secure_path'],
-  [10, 'Ba loại shell'], [11, 'bash đọc file nào'], [12, 'Đo bằng dấu mốc'], [13, "ssh host 'lệnh' và cái chốt"],
-  [14, 'zsh: bốn file khởi động'], [15, 'cron chỉ có 6 biến'],
-  [16, 'export: biến shell và biến môi trường'], [17, 'Con không sửa được cha'], [18, 'Biến cho một lệnh: env'],
-  [19, 'Nạp .env cho đúng'], [20, 'Bảy chỗ lộ bí mật'],
-  [21, 'Bí danh và hàm'], [22, 'Đọc PS1'], [23, 'Lịch sử và bí mật'], [24, 'Dotfile gọn gàng'],
-  [25, 'Sai lầm hay gặp'], [26, 'Ubuntu · Fedora · macOS'], [27, 'Bảng tra nhanh (1/2)'], [28, 'Bảng tra nhanh (2/2)'], [29, 'Thực hành chương 8'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['How the shell finds a command: hash table first, then PATH left → right', 'Shell tìm lệnh: bảng băm rồi PATH']], [4, ['Alias → function → builtin → hash table → PATH; type, command -v, which', 'Bí danh → hàm → dựng sẵn → PATH']], [5, ['The hash table remembers the old path; hash -r forces a new search', 'Bảng băm và hash -r']],
+  [6, ['The order in PATH picks the version; PATH=/x wipes the whole list', 'Thứ tự PATH chọn phiên bản']], [7, ['A dot or an empty entry in PATH = running a stranger\'s file', 'Dấu . trong PATH']], [8, ['Where PATH comes from, and how macOS reorders it with path_helper', 'PATH đến từ đâu, path_helper']], [9, ['sudo uses secure_path; even sudo -E does not save PATH', 'sudo và secure_path']],
+  [10, ['Three kinds of shell: ask directly with login_shell and $-', 'Ba loại shell']], [11, ['Which files bash reads depends on the kind of shell (measured)', 'bash đọc file nào']], [12, ['Measured with markers: each way of starting gives its own result', 'Đo bằng dấu mốc']], [13, ["ssh host 'command' reads .bashrc, then stops at the guard", "ssh host 'lệnh' và cái chốt"]],
+  [14, ['zsh: .zshenv → .zprofile → .zshrc → .zlogin, measured', 'zsh: bốn file khởi động']], [15, ['cron gives only 6 variables: PATH=/usr/bin:/bin, SHELL=/bin/sh', 'cron chỉ có 6 biến']],
+  [16, ['Only exported variables go along to a child process', 'export: biến shell và biến môi trường']], [17, ['A child cannot change its parent; the environment is frozen at exec', 'Con không sửa được cha']], [18, ['Setting a variable for exactly one command: the prefix, and env', 'Biến cho một lệnh: env']],
+  [19, ['.env does not enter any process by itself: load it the right way', 'Nạp .env cho đúng']], [20, ['A secret in the environment leaks in 7 places', 'Bảy chỗ lộ bí mật']],
+  [21, ['An alias is text replacement; if you need arguments, write a function', 'Bí danh và hàm']], [22, ['PS1: read each symbol; colour codes must be wrapped in \\[ \\]', 'Đọc PS1']], [23, ['History: write each command at once, and keep secrets out', 'Lịch sử và bí mật']], [24, ['Tidy dotfiles: one place for each thing', 'Dotfile gọn gàng']],
+  [25, ['Common mistakes', 'Sai lầm hay gặp']], [26, ['Ubuntu · Fedora · macOS', 'Ubuntu · Fedora · macOS']], [27, ['Quick reference: Chapter 8 (1/2): PATH & startup files', 'Bảng tra nhanh (1/2)']], [28, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']], [29, ['Chapter 8 practice', 'Thực hành chương 8']],
 ])}
 `,
     },

@@ -385,16 +385,16 @@ export default {
 <p>Slide 3–8 thuộc Bài 3.1 (ô kiểm soát và không kiểm soát, hai cảnh báo của React, <code>useRef</code>), 9–14 thuộc 3.2 (React Hook Form, Zod, <code>z.input</code> và <code>z.output</code>, các mode kiểm, <code>watch</code> và <code>useWatch</code>), 15–20 thuộc 3.3 (lỗi, bốn trạng thái của một lần gửi, gửi hai lần, lỗi từ máy chủ), 21–26 thuộc 3.4 (bộ gõ "soạn" chữ, Enter khi đang gõ dấu, NFC/NFD, regex tên, và những gì còn phải thử bằng bàn phím thật). Slide 27 là form hoàn chỉnh, rồi tới sai lầm hay gặp, bảng tra nhanh và danh sách "tự gõ tiếp dự án". Mọi con số và ảnh chụp là THẬT: đo ngày 25/09/2026 bằng React 19.3.0, React Hook Form 7.88.0, Zod 4.6.5, Vitest 5.0.1 và một Chromium 141 thật do Playwright điều khiển. Bộ gõ tiếng Việt ở 3.4 là <em>mô phỏng</em> qua API bộ gõ của chính Chromium; slide ghi rõ điều đó, và bài liệt kê những gì phải thử bằng tay.</p>
 </div>
 ${gallery('rx-03', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Ô input tự có bộ nhớ — ai là nguồn sự thật'], [4, 'Ô kiểm soát: một vòng render mỗi phím'], [5, 'Đo thật: 12 commit và 0 commit'],
-  [6, 'Hai cảnh báo kinh điển'], [7, 'Mỗi loại ô đọc giá trị ở một chỗ'], [8, 'useRef: hộp nhớ không gây render'],
-  [9, 'React Hook Form: register'], [10, 'Zod: một schema cho luật, kiểu và lỗi'], [11, 'z.input và z.output'],
-  [12, 'TypeScript bắt tên trường gõ sai'], [13, 'mode: lỗi hiện lúc nào'], [14, 'watch và useWatch'],
-  [15, 'Lỗi dưới ô, aria, focus'], [16, 'Bốn trạng thái của một lần gửi'], [17, 'Bấm đúp đo trong Chromium'],
-  [18, 'isSubmitting khoá sau, ref khoá ngay'], [19, 'Chốt ref đặt sai chỗ'], [20, 'Máy chủ vẫn phải kiểm'],
-  [21, 'Ba sự kiện composition'], [22, 'Enter khi đang soạn'], [23, 'Sửa value giữa lúc soạn'],
-  [24, 'NFC và NFD'], [25, 'Regex tên'], [26, 'Mô phỏng và thử tay'],
-  [27, 'Kết quả chương'], [28, 'Sai lầm hay gặp'], [29, 'Bảng tra nhanh'], [30, 'Tự gõ tiếp dự án'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['An input has its own memory; you choose who is the source of truth', 'Ô input tự có bộ nhớ — ai là nguồn sự thật']], [4, ['A controlled input: value + onChange, each key goes through a full render', 'Ô kiểm soát: một vòng render mỗi phím']], [5, ['Measured: controlled commits 12 times, uncontrolled 0 times', 'Đo thật: 12 commit và 0 commit']],
+  [6, ['React\'s two classic warnings about controlled inputs', 'Hai cảnh báo kinh điển']], [7, ['Each kind of input reads and writes its value in a different place', 'Mỗi loại ô đọc giá trị ở một chỗ']], [8, ['useRef: a memory box that causes no render, good for moving focus', 'useRef: hộp nhớ không gây render']],
+  [9, ['React Hook Form: register connects an input to the form through a ref', 'React Hook Form: register']], [10, ['Zod: ONE schema writes the rules, the TypeScript type and the error messages', 'Zod: một schema cho luật, kiểu và lỗi']], [11, ['z.input is not z.output: the user types messy data, the form sends clean data', 'z.input và z.output']],
+  [12, ['A mistyped field name: TypeScript catches it before you run anything', 'TypeScript bắt tên trường gõ sai']], [13, ['mode decides WHEN errors appear (measured)', 'mode: lỗi hiện lúc nào']], [14, ['watch() at the root redraws the whole form; useWatch() redraws only the child that needs it', 'watch và useWatch']],
+  [15, ['Errors under the input, readable by a screen reader', 'Lỗi dưới ô, aria, focus']], [16, ['Four states of one submit: real screenshots', 'Bốn trạng thái của một lần gửi']], [17, ['A real double click in Chromium: two versions submit twice', 'Bấm đúp đo trong Chromium']],
+  [18, ['isSubmitting locks the button AFTER a render; a ref locks it NOW', 'isSubmitting khoá sau, ref khoá ngay']], [19, ['The ref guard in the wrong place: the form says “sent” while the first request still hangs', 'Chốt ref đặt sai chỗ']], [20, ['The server still has to validate; its errors attach to the right input', 'Máy chủ vẫn phải kiểm']],
+  [21, ['An input method “composes” text before committing: three composition events', 'Ba sự kiện composition']], [22, ['Enter during composition belongs to the input method: check isComposing', 'Enter khi đang soạn']], [23, ['Editing value during composition: “nguyễn” becomes “Nnguyễn”', 'Sửa value giữa lúc soạn']],
+  [24, ['The same word “Nguyễn”, two strings: NFC 6 units, NFD 8 units', 'NFC và NFD']], [25, ['Name regexes: [a-zA-Z] rejects Vietnamese people, À-ỹ accepts Greek letters too', 'Regex tên']], [26, ['What can be simulated, and what must be tried with a REAL input method', 'Mô phỏng và thử tay']],
+  [27, ['The result of the chapter', 'Kết quả chương']], [28, ['Common mistakes', 'Sai lầm hay gặp']], [29, ['Quick reference', 'Bảng tra nhanh']], [30, ['Type the project further', 'Tự gõ tiếp dự án']],
 ])}
 `,
     },

@@ -39,17 +39,17 @@ export default {
 <p>Slide 3–7 thuộc Bài 4.1, 8–12 thuộc 4.2 (chmod, umask, chown, khoá SSH), 13–18 thuộc 4.3 (setuid, setgid, bit dính, ACL, rà soát), 19–24 thuộc 4.4 (tài khoản, nhóm, sudo, sudoers) và 25–28 thuộc 4.5 (quy trình chẩn đoán, mã lỗi, macOS và Fedora). Bốn slide cuối là những sai lầm hay gặp, bảng tra nhanh hai trang và một buổi thực hành 40 phút. Mọi terminal là output THẬT, ghi ngày 28/09/2026 trong container Ubuntu 24.04, trên máy Fedora 44 và trên Mac M1; những lệnh đổi người dùng hay file hệ thống chỉ được chạy bên trong container vứt đi. Hãy lướt bộ này trước khi vào bài, rồi quay lại sau bài kiểm tra như một tờ ôn tập.</p>
 </div>
 ${gallery('lx-04', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Mười ký tự và hệ tám'],
-  [4, 'Nhân chọn một lớp'], [5, 'rwx trên thư mục'], [6, 'Xoá file là sửa thư mục'],
-  [7, 'namei -l chỉ ra chỗ gãy'], [8, 'chmod ký hiệu và hệ tám'], [9, 'chmod -R 755 và chữ X hoa'],
-  [10, 'umask là mặt nạ'], [11, 'chown và chgrp'], [12, 'Quyền của khoá SSH'],
-  [13, 'setuid và passwd'], [14, 'setgid trên thư mục'], [15, 'Bit dính'],
-  [16, 's/S, t/T và chữ số thứ tư'], [17, 'ACL: setfacl/getfacl'], [18, 'Rà file setuid, capability'],
-  [19, '/etc/passwd 7 trường'], [20, 'Nhóm chính và nhóm phụ'], [21, 'usermod -aG'],
-  [22, 'Nhóm mới và shell cũ'], [23, 'sudo và su'], [24, 'sudoers và visudo'],
-  [25, 'Chẩn đoán 6 bước'], [26, 'Thử bằng đúng danh tính, đọc errno'], [27, 'Chỉ-đọc, bất biến, noexec'],
-  [28, 'macOS và Fedora'], [29, 'Sai lầm hay gặp'], [30, 'Bảng tra nhanh (1/2)'],
-  [31, 'Bảng tra nhanh (2/2)'], [32, 'Thực hành chương 4'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['Ten characters: 1 type + 3 rwx classes, one octal digit for each class', 'Mười ký tự và hệ tám']],
+  [4, ['The kernel picks only ONE class, the first that matches; they do not add up', 'Nhân chọn một lớp']], [5, ['On a directory, rwx means rights over the list of names', 'rwx trên thư mục']], [6, ['Deleting a file is editing the DIRECTORY', 'Xoá file là sửa thư mục']],
+  [7, ['Every directory on the path needs x; namei -l shows where it breaks', 'namei -l chỉ ra chỗ gãy']], [8, ['chmod: symbolic changes a few bits, octal resets all 9', 'chmod ký hiệu và hệ tám']], [9, ['chmod -R 755, and the capital X', 'chmod -R 755 và chữ X hoa']],
+  [10, ['umask is a mask that removes bits, not a subtraction', 'umask là mặt nạ']], [11, ['Changing the owner needs root; you can only change to a group you are in', 'chown và chgrp']], [12, ['SSH ignores a private key that other people can read', 'Quyền của khoá SSH']],
+  [13, ['setuid: passwd runs with the EUID of the file\'s owner', 'setuid và passwd']], [14, ['setgid on a directory: new files take the directory\'s group', 'setgid trên thư mục']], [15, ['The sticky bit: everyone writes, each deletes only their own files', 'Bit dính']],
+  [16, ['s/S, t/T, and chmod 775 does not remove setgid from a directory', 's/S, t/T và chữ số thứ tư']], [17, ['ACL: give rights to exactly one person without changing owner or group', 'ACL: setfacl/getfacl']], [18, ['Auditing setuid files; capabilities are the alternative', 'Rà file setuid, capability']],
+  [19, ['/etc/passwd has 7 fields, and the UID is the real identity', '/etc/passwd 7 trường']], [20, ['Primary group in passwd, extra groups in group; id shows both', 'Nhóm chính và nhóm phụ']], [21, ['A bare usermod -G replaces the whole group list; always use -aG', 'usermod -aG']],
+  [22, ['A new group does not reach a shell that is already running', 'Nhóm mới và shell cũ']], [23, ['sudo asks for your password; su asks for the target\'s password', 'sudo và su']], [24, ['sudoers: who · host = (run as) command; check it with visudo -c', 'sudoers và visudo']],
+  [25, ['A 6-step diagnosis: read out the cause, do not reach for sudo', 'Chẩn đoán 6 bước']], [26, ['Test as the right identity, then read the error message', 'Thử bằng đúng danh tính, đọc errno']], [27, ['Read-only, immutable, noexec: chmod is useless', 'Chỉ-đọc, bất biến, noexec']],
+  [28, ['How macOS and Fedora differ: ACLs, dscl, SELinux labels', 'macOS và Fedora']], [29, ['Common mistakes', 'Sai lầm hay gặp']], [30, ['Quick reference: Chapter 4 (1/2): reading and changing permissions', 'Bảng tra nhanh (1/2)']],
+  [31, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']], [32, ['Chapter 4 practice', 'Thực hành chương 4']],
 ])}
 `,
     },

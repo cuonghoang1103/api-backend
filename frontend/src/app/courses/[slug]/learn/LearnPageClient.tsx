@@ -19,6 +19,7 @@ import { useAuthStore } from '@/store/authStore';
 import { useSession } from 'next-auth/react';
 import { toast } from 'sonner';
 import { sanitizeHtml, stripInlineColors, pickLang } from '@/lib/utils';
+import { altAnhSlide } from '@/lib/altAnhSlide';
 import { useTranslation } from '@/context/LocaleContext';
 import { loadYouTubeAPI, isYouTubeUrl } from '@/lib/youtube-player';
 import { moTaTheoNgonNgu } from '@/lib/moTaBai';
@@ -1360,7 +1361,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                   </div>
                   {/* ref: để useToMauCode tô màu cú pháp + gắn nút Sao chép
                       cho mọi khối code sau khi HTML được đổ ra DOM. */}
-                  <div ref={khungNoiDungRef} data-ml={locale} className="rich-content text-text-secondary leading-relaxed prose prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: withLessonRef(sanitizeHtml(stripInlineColors(currentLesson.content || "")), currentLesson.id) }} />
+                  <div ref={khungNoiDungRef} data-ml={locale} className="rich-content text-text-secondary leading-relaxed prose prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: withLessonRef(altAnhSlide(sanitizeHtml(stripInlineColors(currentLesson.content || "")), locale), currentLesson.id) }} />
                 </div>
               )}
 
@@ -1411,7 +1412,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                   lessonTitle={pickLang(currentLesson.title, locale)}
                   /* Nội dung bài → danh sách slide → mục "hỏi theo slide" ở cả
                      mục cuối bài lẫn con robot. Xem `docSlide.ts`. */
-                  noiDungHtml={currentLesson.content ?? ''}
+                  noiDungHtml={altAnhSlide(currentLesson.content ?? '', locale)}
                 />
               )}
 

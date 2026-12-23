@@ -5,22 +5,22 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa'],
-  [2, 'Bản đồ chương'],
-  [3, 'Vòng lặp 10 bước — lần này chạy hết'],
-  [4, 'Mục tiêu 30 ngày — mức trần & mức nhẹ'],
-  [5, 'Lịch 30 ngày'],
-  [6, '/creator đi cùng suốt 30 ngày'],
-  [7, 'Dự án 1 — các chặng'],
-  [8, 'Checklist Dự án 1'],
-  [9, 'Dự án 2 — các chặng'],
-  [10, 'Một buổi quay dồn'],
-  [11, 'Đăng chéo đúng luật'],
-  [12, 'Trước / sau — clip 60 giây'],
-  [13, 'Rubric tự chấm 8 tiêu chí'],
-  [14, 'Học tiếp gì'],
-  [15, 'Con số khép lại 28 phần'],
-  [16, '🎬 Thực hành chương 27'],
+  [1, ['Cover', 'Bìa']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['The 10-step loop, this time run in full', 'Vòng lặp 10 bước — lần này chạy hết']],
+  [4, ['30-day goals: the ceiling & the light version', 'Mục tiêu 30 ngày — mức trần & mức nhẹ']],
+  [5, ['The 30-day calendar', 'Lịch 30 ngày']],
+  [6, ['/creator alongside you for all 30 days', '/creator đi cùng suốt 30 ngày']],
+  [7, ['Project 1: the stages', 'Dự án 1 — các chặng']],
+  [8, ['Project 1 checklist', 'Checklist Dự án 1']],
+  [9, ['Project 2: the stages', 'Dự án 2 — các chặng']],
+  [10, ['One batch filming session', 'Một buổi quay dồn']],
+  [11, ['Cross-posting by the rules', 'Đăng chéo đúng luật']],
+  [12, ['Before / after: the same 60-second exercise', 'Trước / sau — clip 60 giây']],
+  [13, ['An 8-criterion self-assessment rubric', 'Rubric tự chấm 8 tiêu chí']],
+  [14, ['What to learn next', 'Học tiếp gì']],
+  [15, ['The numbers that close the 28 parts', 'Con số khép lại 28 phần']],
+  [16, ['🎬 Chapter 27 practice', '🎬 Thực hành chương 27']],
 ];
 
 export default {

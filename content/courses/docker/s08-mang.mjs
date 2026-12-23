@@ -39,15 +39,15 @@ export default {
 <p>Slide 3–8 thuộc Bài 8.1, 9–15 thuộc 8.2, 16–20 thuộc 8.3, 21–24 thuộc 8.4 và 25–29 thuộc 8.5. Ba slide cuối là những sai lầm hay gặp của chương, bảng tra nhanh và một buổi thực hành 45 phút. Mọi terminal trên slide là output THẬT, ghi tháng 9/2026 trên Docker Engine 29.6 (Linux, firewalld đang bật) và Docker Desktop 4.91 (Mac M1) — máy Mac đóng vai "một máy khác trong mạng" gõ vào các cổng đã công bố của máy Linux. Luật tường lửa chỉ được ĐỌC, không sửa gì. Con số trên máy bạn có thể khác, quy luật thì không.</p>
 </div>
 ${gallery('dk-08', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Cả chương trong một hình'], [4, 'Một sợi dây veth, hai đầu'], [5, 'Năm driver'],
-  [6, 'Bridge mặc định không trả lời tên'], [7, 'Một container, hai mạng, hai card'], [8, 'Khác mạng không thấy nhau; --internal không ra ngoài'],
-  [9, 'EXPOSE là ghi chú, -p mới khoét lỗ'], [10, 'Giải phẫu cờ -p'], [11, 'Gói tới cổng -p đi đường FORWARD'],
-  [12, 'Đọc luật DNAT thật và bộ đếm'], [13, 'Sự cố: Postgres mở cho cả mạng'], [14, 'Ba cách vá và phép rà 2 giây'], [15, 'docker-proxy và hai lỗi cổng bận'],
-  [16, 'DNS nhúng 127.0.0.11'], [17, 'Một container, nhiều tên'], [18, 'Mạng hai tầng'], [19, 'Tên đúng mà vẫn refused'], [20, '--link đã chết'],
-  [21, 'Bốn chữ localhost'], [22, 'host.docker.internal: Mac và Linux'], [23, '--network host'], [24, '--network container:app'],
-  [25, 'Bốn câu hỏi chẩn đoán'], [26, 'Soi socket không cần sudo'], [27, 'Refused và timeout trên dây'], [28, 'dig → nc → curl → tcpdump'], [29, 'Kịch bản phân loại 10 giây'],
-  [30, 'Sai lầm hay gặp'], [31, 'Bảng tra nhanh'], [32, 'Thực hành chương 8'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['The whole chapter in one picture: namespaces, veth cables, the bridge, NAT', 'Cả chương trong một hình']], [4, ['One veth cable, two ends: eth0 ↔ veth on the host', 'Một sợi dây veth, hai đầu']], [5, ['Five drivers; 95% of the time a bridge you create is enough', 'Năm driver']],
+  [6, ['The default bridge does not answer to names; one you create does', 'Bridge mặc định không trả lời tên']], [7, ['One container in two networks = two network cards', 'Một container, hai mạng, hai card']], [8, ['Different networks cannot see each other; an --internal network cannot get out', 'Khác mạng không thấy nhau; --internal không ra ngoài']],
+  [9, ['EXPOSE is only a note; -p is what opens the hole', 'EXPOSE là ghi chú, -p mới khoét lỗ']], [10, ['Read -p as left = host, right = container', 'Giải phẫu cờ -p']], [11, ['A packet to a -p port turns into FORWARD; the INPUT rules are never asked', 'Gói tới cổng -p đi đường FORWARD']],
+  [12, ['Each -p is one DNAT line, and its connections can be counted', 'Đọc luật DNAT thật và bộ đếm']], [13, ['A real incident: ports "5432:5432" = Postgres open to the whole network', 'Sự cố: Postgres mở cho cả mạng']], [14, ['Three fixes, safest first, and a 2-second audit', 'Ba cách vá và phép rà 2 giây']], [15, ['docker-proxy, and two different “port in use” errors', 'docker-proxy và hai lỗi cổng bận']],
+  [16, ['The embedded DNS 127.0.0.11: ask for a NAME, get the CURRENT IP', 'DNS nhúng 127.0.0.11']], [17, ['One container, many names: name, alias, service name, and round robin', 'Một container, nhiều tên']], [18, ['A two-tier network: even a hijacked proxy cannot look up the database\'s name', 'Mạng hai tầng']], [19, ['The name resolves but the connection is refused: 4 causes', 'Tên đúng mà vẫn refused']], [20, ['--link is dead: Docker 29 warns, and refuses it on networks you create', '--link đã chết']],
+  [21, ['Four times the word localhost, four different places', 'Bốn chữ localhost']], [22, ['host.docker.internal: built in on a Mac; on Linux you add it yourself', 'host.docker.internal: Mac và Linux']], [23, ['--network host: drop the namespace, what you gain and what you lose', '--network host']], [24, ['--network container:app: borrow the app\'s own eyes', '--network container:app']],
+  [25, ['Four questions, asked in the right order', 'Bốn câu hỏi chẩn đoán']], [26, ['Inspecting the sockets of an image with no tools, without sudo', 'Soi socket không cần sudo']], [27, ['Refused and timeout as seen on the wire', 'Refused và timeout trên dây']], [28, ['dig → nc → curl -v → tcpdump: each tool answers for one layer', 'dig → nc → curl → tcpdump']], [29, ['The 10-second triage script', 'Kịch bản phân loại 10 giây']],
+  [30, ['Common mistakes', 'Sai lầm hay gặp']], [31, ['Quick reference', 'Bảng tra nhanh']], [32, ['Chapter 8 practice', 'Thực hành chương 8']],
 ])}
 `,
     },

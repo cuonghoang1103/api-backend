@@ -704,16 +704,16 @@ cf119fa Thêm kế hoạch học Git</div>
 <p>14 hình đầu bên dưới (slide 18–31) thuộc hai bài “Bắt đầu tại đây”: Git và GitHub là gì, dòng thời gian năm 2005, các con số, sự cố có thật và kế hoạch học. Tiếp theo là slide 1–17 cho bài 0.1–0.4. Mọi terminal trên slide là output thật của một lần chạy thật. Slide 16 và 17 là bảng tra nhanh và một buổi cài đặt 30 phút — làm xong buổi đó là bạn sẵn sàng vào Chương 1.</p>
 </div>
 ${gallery('git-00', [
-  [18, 'Git là gì? Nút “lưu game” cho cả thư mục'], [19, 'Git ≠ GitHub — máy bạn ⇄ GitHub ⇄ bạn cùng nhóm'], [20, 'Git và GitHub — so từng dòng'],
-  [21, 'Dòng thời gian: từ email vá lỗi tới 180 triệu lập trình viên'], [22, 'Vì sao Git ra đời: BitKeeper đổ vỡ → mục tiêu thiết kế'],
-  [23, 'Trước Git · Sau Git — một tuần đồ án nhóm'], [24, 'Git dùng để làm gì — tám việc, tám chương'], [25, 'Quan trọng tới mức nào? Con số có nguồn'],
-  [26, 'Git giúp gì cho bạn — từ năm nhất tới đi làm'], [27, 'Bốn chuyện có thật — đã kiểm nguồn'], [28, 'Tình huống minh hoạ — rất có thể là nhóm bạn'],
-  [29, 'Vì sao người mới hay bỏ Git — và cách chữa'], [30, 'Lộ trình: tối thiểu 1 tuần · đầy đủ vài tuần'], [31, 'Nhịp một buổi học và các mốc “mình làm được”'],
-  [1, 'Bìa'], [2, 'Bản đồ Mục 0'], [3, 'Khoá này viết cho ai'], [4, 'Lộ trình toàn khoá — 17 phần'],
-  [5, 'Ba chương mới 14–16'], [6, 'final_v2_THẬT.docx và git log'], [7, 'Bốn thứ thư mục không làm được'],
-  [8, 'Ba thế hệ quản lý phiên bản'], [9, 'Git ≠ GitHub'], [10, 'Cài Git trên ba hệ điều hành'], [11, 'git config tối thiểu'],
-  [12, 'Khoá SSH: một cặp, hai nửa'], [13, 'Khoá SSH — output thật'], [14, 'Sân tập thu-git'],
-  [15, 'Ba câu hỏi trước khi bấm Enter'], [16, 'Bảng tra nhanh'], [17, 'Thực hành Mục 0'],
+  [18, ['What is Git? A “save game” button for a whole folder', 'Git là gì? Nút “lưu game” cho cả thư mục']], [19, ['Git ≠ GitHub: your machine ⇄ GitHub ⇄ your teammates', 'Git ≠ GitHub — máy bạn ⇄ GitHub ⇄ bạn cùng nhóm']], [20, ['Git and GitHub compared line by line', 'Git và GitHub — so từng dòng']],
+  [21, ['Timeline: from emailed patches to 180 million developers', 'Dòng thời gian: từ email vá lỗi tới 180 triệu lập trình viên']], [22, ['Why Git was created: the BitKeeper break-up → the design goals', 'Vì sao Git ra đời: BitKeeper đổ vỡ → mục tiêu thiết kế']],
+  [23, ['Before Git · After Git: one week of a team project', 'Trước Git · Sau Git — một tuần đồ án nhóm']], [24, ['What Git is used for: eight jobs, eight chapters', 'Git dùng để làm gì — tám việc, tám chương']], [25, ['How important is it? Figures with sources', 'Quan trọng tới mức nào? Con số có nguồn']],
+  [26, ['What Git gives you, from first year to your job', 'Git giúp gì cho bạn — từ năm nhất tới đi làm']], [27, ['Four true stories, sources checked', 'Bốn chuyện có thật — đã kiểm nguồn']], [28, ['An illustrative situation: quite possibly your own team', 'Tình huống minh hoạ — rất có thể là nhóm bạn']],
+  [29, ['Why beginners give up on Git, and the cure', 'Vì sao người mới hay bỏ Git — và cách chữa']], [30, ['Road map: 1 week minimum · a few weeks in full', 'Lộ trình: tối thiểu 1 tuần · đầy đủ vài tuần']], [31, ['The rhythm of one session and the “I can do it” milestones', 'Nhịp một buổi học và các mốc “mình làm được”']],
+  [1, ['Cover', 'Bìa']], [2, ['Section 0 map', 'Bản đồ Mục 0']], [3, ['Who this course is for', 'Khoá này viết cho ai']], [4, ['The whole road map: 17 parts', 'Lộ trình toàn khoá — 17 phần']],
+  [5, ['Three new chapters, 14–16', 'Ba chương mới 14–16']], [6, ['final_v2_REAL.docx and git log', 'final_v2_THẬT.docx và git log']], [7, ['Four things a folder cannot do', 'Bốn thứ thư mục không làm được']],
+  [8, ['Three generations of version control', 'Ba thế hệ quản lý phiên bản']], [9, ['Git ≠ GitHub', 'Git ≠ GitHub']], [10, ['Installing Git on three operating systems', 'Cài Git trên ba hệ điều hành']], [11, ['The minimum git config and its three levels', 'git config tối thiểu']],
+  [12, ['An SSH key: one pair, two halves', 'Khoá SSH: một cặp, hai nửa']], [13, ['SSH keys: real output', 'Khoá SSH — output thật']], [14, ['The thu-git playground: break it freely, everything can be rescued', 'Sân tập thu-git']],
+  [15, ['Three questions before pressing Enter + the diagnosis trio', 'Ba câu hỏi trước khi bấm Enter']], [16, ['Quick reference', 'Bảng tra nhanh']], [17, ['Section 0 practice', 'Thực hành Mục 0']],
 ])}
 `,
     },

@@ -136,10 +136,10 @@ export default {
 <p>Hai slide cuối là bảng tra nhanh và một buổi thực hành 30 phút cho cả chương — làm xong buổi đó là bạn đã nắm chắc Chương 1.</p>
 </div>
 ${gallery('git-01', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Ba cái cây'], [4, 'git status là bản đồ ba cây'],
-  [5, 'Commit là một tấm ảnh trọn dự án'], [6, 'Đổi một byte là đổi cả tên'], [7, 'Lịch sử là chuỗi con trỏ cha'],
-  [8, 'Các cách gọi tên commit'], [9, 'Vòng lặp hằng ngày'], [10, 'Đọc một diff'], [11, 'git add -p'],
-  [12, 'Lời nhắn commit tốt'], [13, 'Conventional Commits'], [14, '.gitignore'], [15, 'Bảng tra nhanh'], [16, 'Thực hành chương 1'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['The three trees, and the commands that move between them', 'Ba cái cây']], [4, ['git status is the map of the three trees', 'git status là bản đồ ba cây']],
+  [5, ['A commit is a photo of the whole project', 'Commit là một tấm ảnh trọn dự án']], [6, ['Change one byte and the whole name changes', 'Đổi một byte là đổi cả tên']], [7, ['History is a chain of parent pointers', 'Lịch sử là chuỗi con trỏ cha']],
+  [8, ['Ways to name a commit', 'Các cách gọi tên commit']], [9, ['The daily loop and three kinds of git diff', 'Vòng lặp hằng ngày']], [10, ['Reading a diff in 10 seconds', 'Đọc một diff']], [11, ['add -p: one file, two tidy commits', 'git add -p']],
+  [12, ['Anatomy of a good commit message', 'Lời nhắn commit tốt']], [13, ['Conventional Commits', 'Conventional Commits']], [14, ['Four groups you never commit', '.gitignore']], [15, ['Quick reference', 'Bảng tra nhanh']], [16, ['Chapter 1 practice', 'Thực hành chương 1']],
 ])}
 `,
     },

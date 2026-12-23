@@ -5,22 +5,22 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa'],
-  [2, 'Bản đồ chương'],
-  [3, 'Bốn lượt dựng: assembly → rough → fine → lock'],
-  [4, 'Trước khi khoá — chốt đúng cách'],
-  [5, 'Tám kiểu cắt — bản đồ thuật ngữ'],
-  [6, 'Hard cut và jump cut'],
-  [7, 'J-cut và L-cut'],
-  [8, 'Cutaway che khoảng nhảy'],
-  [9, 'Match cut'],
-  [10, 'Hiệu ứng Kuleshov'],
-  [11, 'Rule of Six của Walter Murch'],
-  [12, 'Không phải khoảng dừng nào cũng nên cắt'],
-  [13, 'Đọc đồ thị giữ chân'],
-  [14, 'Nhạc, SFX và ducking'],
-  [15, 'Bảng tra nhanh kiểu cắt'],
-  [16, 'Thực hành chương 14'],
+  [1, ['Cover', 'Bìa']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Four editing passes: assembly → rough → fine → lock', 'Bốn lượt dựng: assembly → rough → fine → lock']],
+  [4, ['Before you lock: finalising properly', 'Trước khi khoá — chốt đúng cách']],
+  [5, ['Eight kinds of cut: a map of the terms', 'Tám kiểu cắt — bản đồ thuật ngữ']],
+  [6, ['Hard cut and jump cut', 'Hard cut và jump cut']],
+  [7, ['J-cut and L-cut', 'J-cut và L-cut']],
+  [8, ['A cutaway hides the jump', 'Cutaway che khoảng nhảy']],
+  [9, ['Match cut', 'Match cut']],
+  [10, ['The Kuleshov effect', 'Hiệu ứng Kuleshov']],
+  [11, ['Walter Murch\'s Rule of Six', 'Rule of Six của Walter Murch']],
+  [12, ['Not every pause should be cut', 'Không phải khoảng dừng nào cũng nên cắt']],
+  [13, ['Reading the retention graph', 'Đọc đồ thị giữ chân']],
+  [14, ['Music, sound effects and ducking together', 'Nhạc, SFX và ducking']],
+  [15, ['Quick reference: kinds of cut', 'Bảng tra nhanh kiểu cắt']],
+  [16, ['Chapter 14 practice', 'Thực hành chương 14']],
 ];
 
 export default {

@@ -40,17 +40,17 @@ export default {
 <p>Slide 3–7 thuộc Bài 6.1, 8–13 thuộc 6.2, 14–18 thuộc 6.3, 19–23 thuộc 6.4 và 24–28 thuộc 6.5. Ba slide cuối là những sai lầm hay gặp của chương, bảng tra nhanh và một buổi thực hành 45 phút. Mọi terminal trên slide là output THẬT, ghi ngày 23/09/2026 trên Docker Engine 29.6 (Linux, amd64) và Docker Desktop 4.91 (Mac M1); số lỗ hổng lấy từ Trivy 0.74.0 với CSDL của ngày đó và sẽ khác khi bạn quét — quy luật thì không.</p>
 </div>
 ${gallery('dk-06', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Stage sau bắt đầu trống'], [4, 'Đo thật: 1,88 GB → 467 MB'], [5, '--target: stage không cần thì bỏ qua'],
-  [6, 'COPY --from lấy từ stage, ảnh khác, ngữ cảnh có tên'], [7, 'Bí mật ở stage dựng và lệnh kiểm đúng Docker 29'],
-  [8, 'Ảnh nền: kích thước và khi nào dùng'], [9, 'musl ≠ glibc'], [10, 'File có thật mà báo no such file'],
-  [11, 'Sự cố 502 bảy phút'], [12, 'Dựng lại sự cố với Prisma'], [13, 'Chốt kiểm libc ↔ engine'],
-  [14, 'docker history chỉ ra byte ở đâu'], [15, 'Xoá ở RUN sau: 667 MB thay vì 243 MB'], [16, 'npm prune giữ 60 MB Prisma CLI'],
-  [17, 'Thang giảm cân 1,88 GB → 337 MB'], [18, 'Docker 29: .Size là bản nén'],
-  [19, 'Các lớp khoá quanh tiến trình'], [20, '--read-only và tmpfs cho nginx'], [21, 'Capability: 14 → 0'],
-  [22, 'Trọn bộ cờ an toàn và vòng lặp kiểm'], [23, '--privileged và docker.sock = root'],
-  [24, 'Chuỗi cung ứng'], [25, 'Quét thật: 12 → 1'], [26, '11/12 lỗi nằm trong npm'], [27, 'Cổng CI hợp lý'], [28, 'SBOM'],
-  [29, 'Sai lầm hay gặp'], [30, 'Bảng tra nhanh'], [31, 'Thực hành chương 6'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['The next stage starts empty; only what COPY --from brings gets in', 'Stage sau bắt đầu trống']], [4, ['Measured on the same app: 1.88 GB → 467 MB just by splitting stages', 'Đo thật: 1,88 GB → 467 MB']], [5, ['--target: stages that are not needed are skipped', '--target: stage không cần thì bỏ qua']],
+  [6, ['COPY --from takes files from a stage, another image, or a named context', 'COPY --from lấy từ stage, ảnh khác, ngữ cảnh có tên']], [7, ['A secret in the build stage does not reach the image, and the right check for Docker 29', 'Bí mật ở stage dựng và lệnh kiểm đúng Docker 29']],
+  [8, ['The base image decides most of the size, and when to use which', 'Ảnh nền: kích thước và khi nào dùng']], [9, ['musl ≠ glibc: the same C standard, different binaries', 'musl ≠ glibc']], [10, ['The file exists but you get no such file: the fingerprint of a libc mismatch', 'File có thật mà báo no such file']],
+  [11, ['A real incident: build green, push green, swap green, then the API gave 502 for seven minutes', 'Sự cố 502 bảy phút']], [12, ['Reproducing it exactly: a debian-openssl-3.0.x engine on a musl base', 'Dựng lại sự cố với Prisma']], [13, ['A libc ↔ engine check: 1 second, run before docker push', 'Chốt kiểm libc ↔ engine']],
+  [14, ['Measure before cutting: docker history shows where the bytes are', 'docker history chỉ ra byte ở đâu']], [15, ['Install in one RUN, delete in the next: a 667 MB image instead of 243 MB', 'Xoá ở RUN sau: 667 MB thay vì 243 MB']], [16, ['npm prune still keeps the 60 MB Prisma CLI, because it is devOptional', 'npm prune giữ 60 MB Prisma CLI']],
+  [17, ['The same app slimming down: 1.88 GB → 337 MB', 'Thang giảm cân 1,88 GB → 337 MB']], [18, ['Docker 29: .Size is the compressed size; a size gate must know what it measures', 'Docker 29: .Size là bản nén']],
+  [19, ['Five layers of locks around the process, each blocking one step of an attacker', 'Các lớp khoá quanh tiến trình']], [20, ['--read-only: nginx dies because it cannot write; tmpfs in the right places keeps it alive', '--read-only và tmpfs cho nginx']], [21, ['Capabilities: 14 by default, 0 with --cap-drop=ALL', 'Capability: 14 → 0']],
+  [22, ['The full set of security flags, and a loop that checks every container', 'Trọn bộ cờ an toàn và vòng lặp kiểm']], [23, ['--privileged or mounting docker.sock = handing over the host\'s root key', '--privileged và docker.sock = root']],
+  [24, ['The supply chain: most of what is in an image was not written by you', 'Chuỗi cung ứng']], [25, ['A real scan: the same app, 12 fixable HIGH/CRITICAL findings → 1 left', 'Quét thật: 12 → 1']], [26, ['11 of the 12 findings are in npm, which the app never runs', '11/12 lỗi nằm trong npm']], [27, ['A sensible CI gate: block only HIGH/CRITICAL findings that have a fix', 'Cổng CI hợp lý']], [28, ['SBOM: the ingredient list; “do we ship X?” answered in 1 second', 'SBOM']],
+  [29, ['Common mistakes', 'Sai lầm hay gặp']], [30, ['Quick reference', 'Bảng tra nhanh']], [31, ['Chapter 6 practice', 'Thực hành chương 6']],
 ])}
 `,
     },

@@ -37,17 +37,17 @@ export default {
 <p>Slide 3–10 thuộc Bài 1.1 (gồm cả phần mới về tự tra cứu: <code>type</code>, <code>help</code>, các mục của man, <code>less</code>, <code>apropos</code>), 11–15 thuộc 1.2, 16–21 thuộc 1.3 và 22–27 thuộc 1.4. Bốn slide cuối là những sai lầm hay gặp của chương, bảng tra nhanh hai trang và một buổi thực hành 40 phút. Mọi terminal trên slide là output THẬT, ghi ngày 28/09/2026 trong container Ubuntu 24.04, trên máy Fedora 44 và trên Mac M1 — con số trên máy bạn có thể khác, quy luật thì không.</p>
 </div>
 ${gallery('lx-01', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Dấu nhắc là thanh trạng thái'], [4, 'Mọi câu lệnh cùng một hình dạng'], [5, 'pwd, cd và cd -'],
-  [6, 'ls giấu file dấu chấm'], [7, 'Hỏi type trước khi tra cứu'], [8, 'Các mục của man: passwd(1) và passwd(5)'],
-  [9, 'Đọc man trong less'], [10, 'apropos và --help | grep'],
-  [11, 'Một cây, một gốc /'], [12, 'Tuyệt đối vs tương đối'], [13, 'Bốn lối tắt . .. ~ -'],
-  [14, 'Vì sao cần ./deploy.sh'], [15, 'Dấu cách, tên bắt đầu bằng -, realpath'],
-  [16, 'Cây FHS'], [17, 'Ai ghi vào, cài lại có mất không'], [18, '/bin là lối tắt, /usr/local/bin là của bạn'],
-  [19, '/proc, /sys, /dev không nằm trên đĩa'], [20, 'Ubuntu · Fedora · macOS'], [21, 'File mới đi đâu và du'],
-  [22, 'Bảy cột của ls -l'], [23, 'Loại file và lưới quyền'], [24, 'Sắp xếp: -S, -t, -r'],
-  [25, 'stat: ba dấu thời gian'], [26, 'file đọc nội dung'], [27, 'Xoá mà đĩa không trống'],
-  [28, 'Sai lầm hay gặp'], [29, 'Bảng tra nhanh (1/2)'], [30, 'Bảng tra nhanh (2/2)'], [31, 'Thực hành chương 1'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['The prompt is a status bar: read its 4 pieces before you type', 'Dấu nhắc là thanh trạng thái']], [4, ['Every command has the same shape, and the space is the knife that cuts it', 'Mọi câu lệnh cùng một hình dạng']], [5, ['pwd asks “where am I”, cd moves, cd - goes back', 'pwd, cd và cd -']],
+  [6, ['ls hides dotfiles; ls -A shows .env', 'ls giấu file dấu chấm']], [7, ['Before looking something up, ask type: what kind of command is this?', 'Hỏi type trước khi tra cứu']], [8, ['man has sections: passwd(1) is the command, passwd(5) is the file format', 'Các mục của man: passwd(1) và passwd(5)']],
+  [9, ['man opens in less: / searches, n goes on, q quits; how to read SYNOPSIS', 'Đọc man trong less']], [10, ['Forgot the command name? apropos. Know the name, forgot the flag? --help | grep', 'apropos và --help | grep']],
+  [11, ['Linux has ONE tree rooted at /; a second disk is just a folder', 'Một cây, một gốc /']], [12, ['Absolute starts from the root, relative starts from where you stand', 'Tuyệt đối vs tương đối']], [13, ['Four shortcuts . .. ~ - expanded by the shell', 'Bốn lối tắt . .. ~ -']],
+  [14, ['./deploy.sh needs ./ because the current folder is not in PATH', 'Vì sao cần ./deploy.sh']], [15, ['Names with spaces or starting with “-”: quotes, ./ and --', 'Dấu cách, tên bắt đầu bằng -, realpath']],
+  [16, ['The FHS tree: each top-level folder has one job', 'Cây FHS']], [17, ['The right place for a file = 2 questions: who writes to it, does a reinstall lose it?', 'Ai ghi vào, cài lại có mất không']], [18, ['/bin is just a shortcut to /usr/bin; your scripts belong in /usr/local/bin', '/bin là lối tắt, /usr/local/bin là của bạn']],
+  [19, ['/proc, /sys and /dev are not on disk', '/proc, /sys, /dev không nằm trên đĩa']], [20, ['Ubuntu · Fedora · macOS', 'Ubuntu · Fedora · macOS']], [21, ['Where does a new file go? 5 questions, and du shows what is eating the disk', 'File mới đi đâu và du']],
+  [22, ['ls -l prints 7 columns: read them one by one', 'Bảy cột của ls -l']], [23, ['The first character is the file TYPE, then the rwx permission grid', 'Loại file và lưới quyền']], [24, ['Sort to answer a question: -S, -t, -r', 'Sắp xếp: -S, -t, -r']],
+  [25, ['stat: three timestamps; chmod changes ctime, not mtime', 'stat: ba dấu thời gian']], [26, ['file reads the CONTENT; the extension is only a promise', 'file đọc nội dung']], [27, ['You deleted the file but the disk is not freer: something still holds the inode', 'Xoá mà đĩa không trống']],
+  [28, ['Common mistakes', 'Sai lầm hay gặp']], [29, ['Quick reference: Chapter 1 (1/2): moving around and looking things up', 'Bảng tra nhanh (1/2)']], [30, ['Quick reference (2/2)', 'Bảng tra nhanh (2/2)']], [31, ['Chapter 1 practice', 'Thực hành chương 1']],
 ])}
 `,
     },

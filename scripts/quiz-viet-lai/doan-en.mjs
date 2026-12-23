@@ -2,10 +2,11 @@
 const THE_MA = /^(pre|code|script|style|svg|kbd|samp|textarea|title)$/i;
 const LOP_MA = /\b(out|output|console|terminal|term|code|cli|log|tok-[\w]+|path|url|cmd|ket-qua|dau-ra)\b/;
 const THE_DON = /^(img|br|hr|input|meta|link|source|col|wbr|path|rect|line|circle|use)$/;
-export function doanEn(h) {
+// { ngoai: true }: lấy phần chữ đứng NGOÀI cả hai khối ml-en / ml-vi (người đọc thứ tiếng nào cũng thấy).
+export function doanEn(h, { ngoai = false } = {}) {
   const re = /<!--[\s\S]*?-->|<(\/?)([a-zA-Z][\w-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>/g;
   const chong = []; const ra = []; let en = 0; let vi = 0; let ma = 0; let cu = 0; let m;
-  const them = (a, b) => { if (en && !vi && !ma && b > a) ra.push([a, h.slice(a, b)]); };
+  const them = (a, b) => { if ((ngoai ? !en : en) && !vi && !ma && b > a) ra.push([a, h.slice(a, b)]); };
   while ((m = re.exec(h))) {
     them(cu, m.index); cu = re.lastIndex;
     if (m[0].startsWith('<!--')) continue;

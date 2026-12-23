@@ -255,16 +255,16 @@ export default {
 <p>Slide 3–8 thuộc Bài 1.1 (component là hàm), 9–14 thuộc 1.2 (props và kiểu TypeScript), 15–20 thuộc 1.3 (danh sách và key), 21–26 thuộc 1.4 (tư duy theo component, và test chúng). Ba slide cuối là những sai lầm hay gặp, bảng tra nhanh và đề "tự gõ tiếp dự án". Mọi terminal trên slide là output THẬT ghi ngày 25/09/2026 (React 19.3.0, Vite 8.3.1, TypeScript 6.0.3, Vitest 5.0.1); ba hình trình duyệt là ảnh chụp thật bằng Chromium từ dự án thực hành của khoá — trong đó có bug kinh điển <code>key={index}</code> bị bắt quả tang.</p>
 </div>
 ${gallery('rx-01', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Component là một hàm trả về JSX'], [4, 'Tên viết hoa là component, viết thường là thẻ HTML'], [5, 'Mỗi component một file'],
-  [6, 'React tự gọi hàm của bạn ở pha Render'], [7, 'Component phải thuần: #2, #4, #6'], [8, 'Định nghĩa component bên trong component'],
-  [9, 'Props là một object cha đưa xuống con'], [10, 'Kiểu props: interface, dấu ?, mặc định'], [11, 'tsc bắt lỗi props'],
-  [12, 'children'], [13, 'Bẫy số 0'], [14, 'Props chỉ đọc: .sort() đảo mảng của cha'],
-  [15, 'map: mảng dữ liệu thành mảng JSX'], [16, 'Quên key: cảnh báo trên console'], [17, 'Bug key={index} chụp thật'],
-  [18, 'React ghép cũ/mới theo key'], [19, 'Chọn nguồn key'], [20, 'key đặt ở đâu, key không phải prop'],
-  [21, 'Từ mock-up tới hộp'], [22, 'Cây component trang chủ'], [23, 'Tách khi nào, không tách khi nào'],
-  [24, 'Dữ liệu đi một chiều'], [25, 'Test component bằng Testing Library'], [26, 'Thiếu cleanup: 12 thay vì 6'],
-  [27, 'Sai lầm hay gặp'], [28, 'Bảng tra nhanh'], [29, 'Tự gõ tiếp dự án'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['A component is a JavaScript function that returns JSX', 'Component là một hàm trả về JSX']], [4, ['Capitalised names are components, lowercase names are HTML tags', 'Tên viết hoa là component, viết thường là thẻ HTML']], [5, ['One component per file, named exports, imports where used', 'Mỗi component một file']],
+  [6, ['React calls your function in the Render phase, maybe many times', 'React tự gọi hàm của bạn ở pha Render']], [7, ['A pure component: the impure version prints #2, #4, #6', 'Component phải thuần: #2, #4, #6']], [8, ['Defining a component inside a component wipes what the user typed', 'Định nghĩa component bên trong component']],
+  [9, ['Props are one object that the parent passes to the child', 'Props là một object cha đưa xuống con']], [10, ['Typing props: interface, the question mark and default values', 'Kiểu props: interface, dấu ?, mặc định']], [11, ['tsc catches prop mistakes before the browser runs', 'tsc bắt lỗi props']],
+  [12, ['children: what sits between the opening and closing tag', 'children']], [13, ['The number-on-the-left trap: a 0 appears on screen', 'Bẫy số 0']], [14, ['Props are read-only: .sort() reorders the parent’s array', 'Props chỉ đọc: .sort() đảo mảng của cha']],
+  [15, ['map turns an array of data into an array of JSX', 'map: mảng dữ liệu thành mảng JSX']], [16, ['Forget the key: all six rows render, React warns in the console', 'Quên key: cảnh báo trên console']], [17, ['key={index} plus an insert at the top: the note jumps to someone else', 'Bug key={index} chụp thật']],
+  [18, ['React matches old and new items by key, not by position', 'React ghép cũ/mới theo key']], [19, ['The best key is an id that already exists in the data', 'Chọn nguồn key']], [20, ['The key goes where map is called, and never reaches props', 'key đặt ở đâu, key không phải prop']],
+  [21, ['From the mock-up: draw boxes, name them, one component per box', 'Từ mock-up tới hộp']], [22, ['The home page component tree: data enters at the root', 'Cây component trang chủ']], [23, ['Split when a piece has its own job, not to have more files', 'Tách khi nào, không tách khi nào']],
+  [24, ['Data flows one way: the parent passes down, children only read', 'Dữ liệu đi một chiều']], [25, ['Test a component: render fake data, query like a user', 'Test component bằng Testing Library']], [26, ['Missing cleanup: the next test sees the previous test’s cards', 'Thiếu cleanup: 12 thay vì 6']],
+  [27, ['Common mistakes', 'Sai lầm hay gặp']], [28, ['Quick reference', 'Bảng tra nhanh']], [29, ['Type the project further', 'Tự gõ tiếp dự án']],
 ])}
 `,
     },

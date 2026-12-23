@@ -128,11 +128,11 @@ export default {
 <p>Mọi terminal trên slide là output thật từ một kho thử (git 2.51), nên mã băm khớp nhau từ slide này sang slide khác: đúng hai commit bạn làm mất bằng <code>reset --hard</code> ở slide 9 là hai commit reflog cứu về ở slide 13. Hai slide cuối là bảng tra nhanh và một buổi thực hành 30 phút — trong đó bạn cố tình làm mất hai commit rồi tự lấy lại.</p>
 </div>
 ${gallery('git-04', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Lệnh hoàn tác nào chạm cây nào'], [4, 'Cả chương trong một bảng'],
-  [5, 'Đã push chưa? — lằn ranh quyết định lệnh nào'], [6, 'reset dời nhánh trước'], [7, 'reset --soft'], [8, 'reset --mixed'],
-  [9, 'reset --hard'], [10, 'git revert: hoàn tác bằng cách đi tới'], [11, 'Nhánh chung: reset + force-push so với revert'],
-  [12, 'Revert một commit merge (-m 1)'], [13, 'reflog cứu hai commit sau reset --hard'], [14, 'reflog: nhánh đã xoá và giới hạn'],
-  [15, 'git stash — ngăn kéo cất việc dở'], [16, 'Bên trong stash, pop --index'], [17, 'Bảng tra nhanh'], [18, 'Thực hành chương 4'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['Which undo command touches which tree', 'Lệnh hoàn tác nào chạm cây nào']], [4, ['The whole chapter in one table', 'Cả chương trong một bảng']],
+  [5, ['Already pushed? The line that decides which command to use', 'Đã push chưa? — lằn ranh quyết định lệnh nào']], [6, ['reset moves the branch, and the abandoned commit becomes a dashed line', 'reset dời nhánh trước']], [7, ['reset --soft: the changes stay staged', 'reset --soft']], [8, ['reset --mixed: the changes go back to the files, unstaged', 'reset --mixed']],
+  [9, ['reset --hard: all three trees are overwritten', 'reset --hard']], [10, ['git revert: undo by moving forward', 'git revert: hoàn tác bằng cách đi tới']], [11, ['A shared branch: reset + force-push against revert', 'Nhánh chung: reset + force-push so với revert']],
+  [12, ['Reverting a merge commit with -m 1', 'Revert một commit merge (-m 1)']], [13, ['reflog rescues two commits after reset --hard', 'reflog cứu hai commit sau reset --hard']], [14, ['reflog: a deleted branch, a failed rebase, and its limits', 'reflog: nhánh đã xoá và giới hạn']],
+  [15, ['git stash: a drawer for unfinished work', 'git stash — ngăn kéo cất việc dở']], [16, ['Inside the stash, and why you need pop --index', 'Bên trong stash, pop --index']], [17, ['Quick reference', 'Bảng tra nhanh']], [18, ['Chapter 4 practice', 'Thực hành chương 4']],
 ])}
 `,
     },

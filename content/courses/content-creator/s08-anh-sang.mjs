@@ -28,22 +28,22 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa chương'],
-  [2, 'Bản đồ chương'],
-  [3, 'Ánh sáng cứng/mềm & ba hướng chiếu'],
-  [4, 'Luật bình phương nghịch đảo'],
-  [5, 'Kelvin, CRI & TLCI'],
-  [6, 'Cửa sổ 45°'],
-  [7, 'Ngược sáng sai vs cửa sổ đúng'],
-  [8, 'Nắng trưa Việt Nam — vấn đề & cách sửa'],
-  [9, 'Ba điểm: Key · Fill · Back'],
-  [10, 'Tỉ lệ key:fill theo stop'],
-  [11, 'Chỉ có một đèn? Thêm tấm hắt'],
-  [12, 'Bốn kiểu sáng mặt'],
-  [13, 'Setup bàn làm việc tại nhà'],
-  [14, 'Setup tại nhà — sai vs đúng'],
-  [15, 'Bảng tra nhanh cả chương'],
-  [16, 'Thực hành'],
+  [1, ['Chapter cover', 'Bìa chương']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Hard/soft light & three directions', 'Ánh sáng cứng/mềm & ba hướng chiếu']],
+  [4, ['The inverse-square law', 'Luật bình phương nghịch đảo']],
+  [5, ['Kelvin, CRI & TLCI', 'Kelvin, CRI & TLCI']],
+  [6, ['A window at 45°', 'Cửa sổ 45°']],
+  [7, ['Backlight done wrong vs a window used right', 'Ngược sáng sai vs cửa sổ đúng']],
+  [8, ['Midday sun in Vietnam: the problem & the fix', 'Nắng trưa Việt Nam — vấn đề & cách sửa']],
+  [9, ['Three points: Key · Fill · Back', 'Ba điểm: Key · Fill · Back']],
+  [10, ['The key:fill ratio in stops', 'Tỉ lệ key:fill theo stop']],
+  [11, ['Only one light? Add a reflector', 'Chỉ có một đèn? Thêm tấm hắt']],
+  [12, ['Four lighting patterns on a face', 'Bốn kiểu sáng mặt']],
+  [13, ['A desk setup at home', 'Setup bàn làm việc tại nhà']],
+  [14, ['A home setup: wrong vs right', 'Setup tại nhà — sai vs đúng']],
+  [15, ['Quick reference for the whole chapter', 'Bảng tra nhanh cả chương']],
+  [16, ['Practice', 'Thực hành']],
 ];
 
 export default {

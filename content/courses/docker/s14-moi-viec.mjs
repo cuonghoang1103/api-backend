@@ -38,16 +38,16 @@ export default {
 <p>Slide 3–8 thuộc Bài 14.1 (công cụ không cần cài), 9–14 thuộc 14.2 (CSDL và hạ tầng một lệnh), 15–20 thuộc 14.3 (tự host có HTTPS tự động) và 21–26 thuộc 14.4 (GPU và AI cục bộ). Ba slide cuối là những sai lầm hay gặp của chương, bảng tra nhanh và một buổi thực hành 45 phút. Mọi terminal trên slide là output THẬT, ghi ngày 24/09/2026 trên Docker Desktop 4.91 (Mac M1) và Docker Engine 29.6 (máy Linux có RTX 3060). Các slide về Ollama và Docker Model Runner mô tả theo tài liệu chính thức và ghi rõ điều đó ngay trên slide — chương này không tải model nào.</p>
 </div>
 ${gallery('dk-14', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Một lệnh thay cho một lần cài'], [4, 'Hai bản Node cạnh nhau'], [5, 'Hộp đồ nghề: mỗi việc một ảnh nhỏ'],
-  [6, 'Trên Linux, quên -u là file thuộc root'], [7, 'Hàm zsh và volume cache'], [8, 'Khi nào cài thật, khi nào dùng container'],
-  [9, 'Tám dịch vụ, tám lệnh, RAM từng cái'], [10, 'Postgres một lệnh: env + initdb.d'], [11, 'Script khởi tạo chỉ chạy khi thư mục rỗng'],
-  [12, 'Dump/restore qua docker exec'], [13, 'Mailpit bắt thư, MinIO giả S3'], [14, 'Chuyện MinIO rút ảnh 2025–2026'],
-  [15, 'Caddy thay nginx + certbot'], [16, 'tls internal và chuỗi chứng chỉ'], [17, 'Ba dịch vụ đáng tự host'],
-  [18, 'Sao lưu volume, cập nhật có chủ đích'], [19, 'Sửa Caddyfile bằng mv'], [20, 'Mở cổng ra Internet'],
-  [21, 'Đường đi của GPU vào container'], [22, 'Có GPU mà thiếu toolkit'], [23, 'Mac: GPU không vào container'],
-  [24, 'Ollama trong Docker'], [25, 'Docker Model Runner'], [26, 'Chọn đường nào cho AI cục bộ'],
-  [27, 'Sai lầm hay gặp'], [28, 'Bảng tra nhanh'], [29, 'Thực hành chương 14'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['One command instead of an installation', 'Một lệnh thay cho một lần cài']], [4, ['Two Node versions side by side, without touching the installed one', 'Hai bản Node cạnh nhau']], [5, ['The toolbox: one small image per job, versions pinned', 'Hộp đồ nghề: mỗi việc một ảnh nhỏ']],
+  [6, ['On Linux, forget -u and the files belong to root', 'Trên Linux, quên -u là file thuộc root']], [7, ['Wrap long commands in zsh functions, and keep the cache', 'Hàm zsh và volume cache']], [8, ['When to use a container, when to install for real', 'Khi nào cài thật, khi nào dùng container']],
+  [9, ['Eight services, eight commands, and how much RAM each one takes', 'Tám dịch vụ, tám lệnh, RAM từng cái']], [10, ['Postgres in one command: environment variables + the init folder', 'Postgres một lệnh: env + initdb.d']], [11, ['The init script runs only when the data folder is EMPTY', 'Script khởi tạo chỉ chạy khi thư mục rỗng']],
+  [12, ['Dump/restore through docker exec: use the CONTAINER\'s pg_dump', 'Dump/restore qua docker exec']], [13, ['Mailpit catches mail, MinIO pretends to be S3', 'Mailpit bắt thư, MinIO giả S3']], [14, ['Third-party images can disappear: the MinIO story', 'Chuyện MinIO rút ảnh 2025–2026']],
+  [15, ['Caddy: four lines replace the whole nginx + certbot block', 'Caddy thay nginx + certbot']], [16, ['tls internal: real HTTPS, but only for those who trust Caddy\'s CA', 'tls internal và chuỗi chứng chỉ']], [17, ['Three services worth self-hosting: official images, tested', 'Ba dịch vụ đáng tự host']],
+  [18, ['Backup = tar through a helper container; update = change the tag on purpose', 'Sao lưu volume, cập nhật có chủ đích']], [19, ['Editing a Caddyfile with mv: the container sees “No such file”', 'Sửa Caddyfile bằng mv']], [20, ['Opening a port to the Internet: -p goes around the firewall', 'Mở cổng ra Internet']],
+  [21, ['A container sees the GPU thanks to an adapter on the HOST', 'Đường đi của GPU vào container']], [22, ['A GPU but no toolkit: --gpus fails at once', 'Có GPU mà thiếu toolkit']], [23, ['On a Mac the GPU cannot enter a container; run AI outside it', 'Mac: GPU không vào container']],
+  [24, ['Ollama in Docker: an image of a few GB, models kept in a volume', 'Ollama trong Docker']], [25, ['Docker Model Runner: a model is an OCI artifact, with an OpenAI-style API', 'Docker Model Runner']], [26, ['Which road for local AI?', 'Chọn đường nào cho AI cục bộ']],
+  [27, ['Common mistakes', 'Sai lầm hay gặp']], [28, ['Quick reference', 'Bảng tra nhanh']], [29, ['Chapter 14 practice', 'Thực hành chương 14']],
 ])}
 `,
     },

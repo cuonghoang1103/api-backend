@@ -5,22 +5,22 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa'],
-  [2, 'Bản đồ chương'],
-  [3, '7 trang của DaVinci Resolve — đi từ trái sang phải'],
-  [4, 'Bắt đầu đúng: đặt Frame Rate TRƯỚC khi thêm media'],
-  [5, 'DaVinci Resolve miễn phí và Studio khác nhau ở đâu'],
-  [6, 'Trang Edit — 5 vùng làm việc chính'],
-  [7, 'Phím tắt cốt lõi trang Edit (bàn phím Mac)'],
-  [8, 'Tỉa cạnh: Ripple vs Roll'],
-  [9, 'Tỉa nội dung: Slip vs Slide'],
-  [10, 'Tỉa lệch hình/tiếng: J-cut và L-cut'],
-  [11, 'Công cụ dựng khác trong trang Edit'],
-  [12, 'Đồng bộ đa máy: Auto Sync Audio theo sóng âm'],
-  [13, 'Multicam Clip và bộ công cụ dựng nhanh của trang Cut'],
-  [14, 'Resolve trên ba máy của bạn'],
-  [15, 'Quy trình 10 bước — từ thẻ nhớ tới video YouTube'],
-  [16, 'Thực hành — dựng thô 3–5 phút đầu tiên'],
+  [1, ['Cover', 'Bìa']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['The 7 pages of DaVinci Resolve, from left to right', '7 trang của DaVinci Resolve — đi từ trái sang phải']],
+  [4, ['Start right: set the Frame Rate BEFORE adding media', 'Bắt đầu đúng: đặt Frame Rate TRƯỚC khi thêm media']],
+  [5, ['How free DaVinci Resolve and Studio differ', 'DaVinci Resolve miễn phí và Studio khác nhau ở đâu']],
+  [6, ['The Edit page: 5 main working areas', 'Trang Edit — 5 vùng làm việc chính']],
+  [7, ['Core shortcuts of the Edit page (Mac keyboard)', 'Phím tắt cốt lõi trang Edit (bàn phím Mac)']],
+  [8, ['Trimming edges: Ripple vs Roll', 'Tỉa cạnh: Ripple vs Roll']],
+  [9, ['Trimming content: Slip vs Slide', 'Tỉa nội dung: Slip vs Slide']],
+  [10, ['Offsetting picture and sound: J-cut and L-cut', 'Tỉa lệch hình/tiếng: J-cut và L-cut']],
+  [11, ['Other editing tools on the Edit page', 'Công cụ dựng khác trong trang Edit']],
+  [12, ['Multi-camera sync: Auto Sync Audio by waveform', 'Đồng bộ đa máy: Auto Sync Audio theo sóng âm']],
+  [13, ['Multicam Clips and the fast tools of the Cut page', 'Multicam Clip và bộ công cụ dựng nhanh của trang Cut']],
+  [14, ['Resolve on your three machines', 'Resolve trên ba máy của bạn']],
+  [15, ['A 10-step process, from memory card to YouTube video', 'Quy trình 10 bước — từ thẻ nhớ tới video YouTube']],
+  [16, ['Practice: rough-cut your first 3–5 minutes', 'Thực hành — dựng thô 3–5 phút đầu tiên']],
 ];
 
 export default {

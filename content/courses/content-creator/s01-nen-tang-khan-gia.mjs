@@ -6,20 +6,20 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa'],
-  [2, 'Bản đồ chương'],
-  [3, 'Bốn nền tảng, bốn luật chơi'],
-  [4, 'Định dạng & độ dài (tính đến 09/2026)'],
-  [5, 'Người Việt đang ở đâu'],
-  [6, 'YouTube đề xuất video dựa vào gì'],
-  [7, 'TikTok "Dành cho bạn" dựa vào gì'],
-  [8, 'Lời đồn và điều nền tảng thật sự nói'],
-  [9, 'Chọn ngách: giao của ba vòng tròn'],
-  [10, 'Viết cho MỘT người cụ thể'],
-  [11, 'Trụ cột nội dung — 3 đến 4 cột'],
-  [12, 'Nhận diện đồng nhất trên mọi nền tảng'],
-  [13, 'Website là trung tâm — mọi kênh dẫn về'],
-  [14, 'Thực hành chương 1'],
+  [1, ['Cover', 'Bìa']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Four platforms, four sets of rules', 'Bốn nền tảng, bốn luật chơi']],
+  [4, ['Format & length', 'Định dạng & độ dài (tính đến 09/2026)']],
+  [5, ['Where Vietnamese viewers are', 'Người Việt đang ở đâu']],
+  [6, ['What YouTube bases its recommendations on', 'YouTube đề xuất video dựa vào gì']],
+  [7, ['What TikTok\'s "For You" is based on', 'TikTok "Dành cho bạn" dựa vào gì']],
+  [8, ['The rumours, and what the platforms really say', 'Lời đồn và điều nền tảng thật sự nói']],
+  [9, ['Choosing a niche: where three circles meet', 'Chọn ngách: giao của ba vòng tròn']],
+  [10, ['Write for ONE specific person', 'Viết cho MỘT người cụ thể']],
+  [11, ['Content pillars: 3 to 4 of them', 'Trụ cột nội dung — 3 đến 4 cột']],
+  [12, ['One identity across every platform', 'Nhận diện đồng nhất trên mọi nền tảng']],
+  [13, ['The website is the centre; every channel leads to it', 'Website là trung tâm — mọi kênh dẫn về']],
+  [14, ['Chapter 1 practice', 'Thực hành chương 1']],
 ];
 
 export default {

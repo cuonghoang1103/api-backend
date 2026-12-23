@@ -38,12 +38,12 @@ export default {
 <p>Mọi terminal trên slide là output thật (git 2.51) của script "phòng thí nghiệm thảm hoạ" trong bài 13.1. Script đặt ngày giờ cố định, nên khi bạn tự chạy sẽ ra đúng những mã băm trên slide: mã <code>96c9e91</code> mà <code>git branch -D</code> in ra ở slide 7 chính là nhánh bạn sẽ khôi phục, còn <code>07d8f6f</code> mà <code>git fsck</code> tìm thấy ở slide 10 là cái stash bạn lỡ drop. Hai slide cuối là bảng tra nhanh và chính bài thực hành đó.</p>
 </div>
 ${gallery('git-13', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'Luật sống sót: Git chỉ cứu thứ nó đã thấy'], [4, 'Sơ đồ chọn lệnh cứu theo sự cố'],
-  [5, 'Công thức 1: commit nhầm lên main'], [6, 'Công thức 2: lỡ reset --hard'], [7, 'Công thức 3: xoá nhầm nhánh'],
-  [8, 'Công thức 4: merge nhầm'], [9, 'Công thức 5: HEAD lìa cành có commit'], [10, 'Công thức 6: lỡ drop stash — git fsck'],
-  [11, 'Khi sự cố đã lên GitHub'], [12, 'Danh sách kiểm lúc hoảng'], [13, 'Một ngày làm việc thật'],
-  [14, 'cuongthai.com: push không deploy'], [15, 'Tự review diff'], [16, 'Agent AI: mỗi phiên một worktree'],
-  [17, 'Bảng tra nhanh Chương 13'], [18, 'Thực hành: phòng thí nghiệm thảm hoạ'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['The survival rule: Git can rescue only what it has seen', 'Luật sống sót: Git chỉ cứu thứ nó đã thấy']], [4, ['A chart for choosing the rescue command', 'Sơ đồ chọn lệnh cứu theo sự cố']],
+  [5, ['Recipe 1: committed to main by mistake', 'Công thức 1: commit nhầm lên main']], [6, ['Recipe 2: reset --hard lost two commits', 'Công thức 2: lỡ reset --hard']], [7, ['Recipe 3: deleted a branch that was never pushed', 'Công thức 3: xoá nhầm nhánh']],
+  [8, ['Recipe 4: merged an unfinished branch into main', 'Công thức 4: merge nhầm']], [9, ['Recipe 5: detached HEAD, and I committed there', 'Công thức 5: HEAD lìa cành có commit']], [10, ['Recipe 6: dropped a stash; git fsck finds it', 'Công thức 6: lỡ drop stash — git fsck']],
+  [11, ['When the accident has reached GitHub, the rules change', 'Khi sự cố đã lên GitHub']], [12, ['A checklist for the moment of panic', 'Danh sách kiểm lúc hoảng']], [13, ['A real working day in a team project', 'Một ngày làm việc thật']],
+  [14, ['cuongthai.com: a push does not deploy, a script does', 'cuongthai.com: push không deploy']], [15, ['Reviewing your own diff: the best five minutes', 'Tự review diff']], [16, ['Working with an AI agent: one worktree per session', 'Agent AI: mỗi phiên một worktree']],
+  [17, ['Quick reference: Chapter 13', 'Bảng tra nhanh Chương 13']], [18, ['Practice: the disaster lab', 'Thực hành: phòng thí nghiệm thảm hoạ']],
 ])}
 `,
     },

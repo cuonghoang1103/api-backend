@@ -105,10 +105,10 @@ export default {
 <p>Mọi mã băm và mọi dòng output terminal trên slide đều lấy từ một lần chạy thật Git 2.51 trong kho thử. Hai slide cuối là bảng tra nhanh và một buổi thực hành 40 phút cho cả chương.</p>
 </div>
 ${gallery('git-07', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'], [3, 'GitHub flow'], [4, 'Trunk-based và cờ tính năng'], [5, 'git-flow'],
-  [6, 'Chọn chiến lược'], [7, 'Đặt tên nhánh'], [8, 'Tag nhẹ vs annotated'], [9, 'Semver'], [10, 'Sắp tag và bẫy bản -rc'],
-  [11, 'git describe'], [12, 'Tag không tự đi theo push'], [13, 'Changelog từ lịch sử'], [14, 'Cắt một bản phát hành'],
-  [15, 'Hotfix từ tag đang chạy'], [16, 'cherry-pick -x về main'], [17, 'Bảng tra nhanh'], [18, 'Thực hành chương 7'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']], [3, ['GitHub flow: main is the only long-lived branch', 'GitHub flow']], [4, ['Trunk-based: branches live for hours, unfinished work hides behind a flag', 'Trunk-based và cờ tính năng']], [5, ['git-flow: main, develop, release/*, hotfix/*', 'git-flow']],
+  [6, ['Choose a strategy by the way you release', 'Chọn chiến lược']], [7, ['Naming branches', 'Đặt tên nhánh']], [8, ['A lightweight tag is a file, an annotated tag is an object', 'Tag nhẹ vs annotated']], [9, ['Semver: MAJOR.MINOR.PATCH', 'Semver']], [10, ['Sorting tags by number, and the -rc trap', 'Sắp tag và bẫy bản -rc']],
+  [11, ['Anatomy of a git describe string', 'git describe']], [12, ['Tags do not travel with a push', 'Tag không tự đi theo push']], [13, ['The changelog: raw data from git log, rewritten for readers', 'Changelog từ lịch sử']], [14, ['Cutting a release in 5 steps', 'Cắt một bản phát hành']],
+  [15, ['A hotfix branches from the running tag, not from main', 'Hotfix từ tag đang chạy']], [16, ['cherry-pick -x: the same change, a new hash, a trace left behind', 'cherry-pick -x về main']], [17, ['Quick reference', 'Bảng tra nhanh']], [18, ['Chapter 7 practice', 'Thực hành chương 7']],
 ])}
 `,
     },

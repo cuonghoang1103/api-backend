@@ -40,17 +40,17 @@ export default {
 <p>Slide 3–8 thuộc Bài 2.1 (rsync), 9–13 thuộc 2.2 (git push, gồm những hook hỏng mà không ai biết và một hook bị kiểu xuống dòng của Windows làm hỏng), 14–18 thuộc 2.3 (ảnh và registry), 19–22 thuộc 2.4 (ba đường đo cạnh nhau, và dựng ở đâu), 23–27 thuộc 2.5 (hỏng nửa chừng, khoá, đi tiếp và giới hạn chờ). Bốn slide cuối là những sai lầm hay gặp, bảng tra nhanh hai trang và một buổi thực hành 45 phút. Mọi terminal trên slide là output THẬT, ghi ngày 29/09/2026 trong một phòng thí nghiệm: các container Ubuntu 24.04 đóng vai laptop và VPS, hai máy Docker-trong-Docker với một <code>registry:2</code> ở giữa, một chiếc Mac M1 và một máy Fedora 44. Vì hai đầu của phòng thí nghiệm nằm chung một máy tính, số mili giây nhỏ hơn trên VPS thật; số byte thì y như vậy.</p>
 </div>
 ${gallery('dv-02', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'rsync chỉ gửi những khối đã đổi'], [4, 'Đường rsync: thư mục mới rồi mới tráo'], [5, 'Dấu / cuối nguồn'],
-  [6, 'Bảng cờ rsync và phép đo -z'], [7, '--delete xoá cả ảnh người dùng'], [8, 'openrsync trên Mac, WSL trên Windows'],
-  [9, 'Kho trần và hook'], [10, 'Hook post-receive từng dòng'], [11, 'Chỉ thứ đã commit mới đi qua'],
-  [12, 'post-receive hỏng, push vẫn xanh'], [13, 'Hook mang CRLF'],
-  [14, 'Ảnh là danh sách lớp'], [15, 'Push v2: 27 KB thay vì 63 MB'], [16, 'COPY . . đặt sai chỗ'],
-  [17, 'Tag đổi được, digest thì không'], [18, 'Registry cục bộ và GHCR'],
-  [19, 'Ba đường trên cùng một thay đổi'], [20, 'Đừng so lần đầu với lần chênh lệch'], [21, 'Chọn đường theo tạo tác'], [22, 'Dựng ở đâu'],
-  [23, 'Đứt giữa chừng: mớ trộn hai bản'], [24, 'Hai lần deploy chồng nhau'], [25, 'flock -n và flock -w'],
-  [26, '--partial-dir và --timeout'], [27, 'Bước nào chạy lại được an toàn'],
-  [28, 'Sai lầm hay gặp'], [29, 'Bảng tra nhanh (1/2): rsync'], [30, 'Bảng tra nhanh (2/2): git, registry, khoá'], [31, 'Thực hành chương 2'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['rsync sends only the blocks that changed, even when every byte has moved', 'rsync chỉ gửi những khối đã đổi']], [4, ['The rsync road: copy into a new folder, then swap', 'Đường rsync: thư mục mới rồi mới tráo']], [5, ['The trailing / of the SOURCE changes the whole tree', 'Dấu / cuối nguồn']],
+  [6, ['The rsync flag table, and -z measured', 'Bảng cờ rsync và phép đo -z']], [7, ['--delete also removes user images; a dry run shows it first', '--delete xoá cả ảnh người dùng']], [8, ['The Mac has openrsync, Windows has no rsync', 'openrsync trên Mac, WSL trên Windows']],
+  [9, ['git push to a bare repository, and a hook does the rest', 'Kho trần và hook']], [10, ['The post-receive hook, line by line, with real output', 'Hook post-receive từng dòng']], [11, ['Only what is COMMITTED goes through git push', 'Chỉ thứ đã commit mới đi qua']],
+  [12, ['post-receive fails and git push stays green; only pre-receive can block', 'post-receive hỏng, push vẫn xanh']], [13, ['A hook with CRLF from Windows never runs', 'Hook mang CRLF']],
+  [14, ['An image is a list of layers; identical layers do not travel again', 'Ảnh là danh sách lớp']], [15, ['Pushing v2 to the registry: 27 KB instead of 63 MB', 'Push v2: 27 KB thay vì 63 MB']], [16, ['One COPY . . line in the wrong place, measured', 'COPY . . đặt sai chỗ']],
+  [17, ['A tag can move, a digest cannot', 'Tag đổi được, digest thì không']], [18, ['Practise with a local registry; GHCR only changes the address', 'Registry cục bộ và GHCR']],
+  [19, ['Three roads, measured on the same one-line change', 'Ba đường trên cùng một thay đổi']], [20, ['Do not compare a FIRST sync with an INCREMENTAL one', 'Đừng so lần đầu với lần chênh lệch']], [21, ['Choose the road by artifact, not by speed', 'Chọn đường theo tạo tác']], [22, ['Where to build is a separate question', 'Dựng ở đâu']],
+  [23, ['Cut off halfway: 325 new files mixed with 75 old ones', 'Đứt giữa chừng: mớ trộn hai bản']], [24, ['Two overlapping deploys: the OLD version wins', 'Hai lần deploy chồng nhau']], [25, ['flock -n gives up, flock -w waits its turn', 'flock -n và flock -w']],
+  [26, ['--partial resumes, --timeout turns a hang into an error', '--partial-dir và --timeout']], [27, ['Which steps are safe to run again', 'Bước nào chạy lại được an toàn']],
+  [28, ['Common mistakes', 'Sai lầm hay gặp']], [29, ['Quick reference: Chapter 2 (1/2): rsync', 'Bảng tra nhanh (1/2): rsync']], [30, ['Quick reference: Chapter 2 (2/2): git, registry, locks', 'Bảng tra nhanh (2/2): git, registry, khoá']], [31, ['Chapter 2 practice', 'Thực hành chương 2']],
 ])}
 `,
     },

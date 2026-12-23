@@ -6,22 +6,22 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa'],
-  [2, 'Bản đồ chương'],
-  [3, 'Người xem quyết định rất sớm'],
-  [4, 'Một hook có ba lớp — cùng lúc'],
-  [5, '8 kiểu hook — ví dụ cho kênh của bạn'],
-  [6, 'Mở đầu dở và mở đầu tốt'],
-  [7, 'Cấu trúc 3 hồi cho video 8 phút'],
-  [8, 'Luật "nhưng / vì vậy" thay cho "và rồi"'],
-  [9, 'Khung cho từng loại video'],
-  [10, 'Viết cho tai, không phải cho mắt'],
-  [11, 'Kịch bản 2 cột: HÌNH | LỜI'],
-  [12, 'Số chữ ↔ thời lượng'],
-  [13, 'Teleprompter trên iPad — phím tắt của /creator'],
-  [14, 'Lên hình tự nhiên — 4 thói quen'],
-  [15, 'Checklist kịch bản trước khi quay'],
-  [16, 'Thực hành chương 3'],
+  [1, ['Cover', 'Bìa']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Viewers decide very early', 'Người xem quyết định rất sớm']],
+  [4, ['A hook has three layers at the same time', 'Một hook có ba lớp — cùng lúc']],
+  [5, ['8 kinds of hook, with examples for your channel', '8 kiểu hook — ví dụ cho kênh của bạn']],
+  [6, ['A bad opening and a good one', 'Mở đầu dở và mở đầu tốt']],
+  [7, ['A 3-act structure for an 8-minute video', 'Cấu trúc 3 hồi cho video 8 phút']],
+  [8, ['The "but / therefore" rule instead of "and then"', 'Luật "nhưng / vì vậy" thay cho "và rồi"']],
+  [9, ['A frame for each type of video', 'Khung cho từng loại video']],
+  [10, ['Write for the ear, not for the eye', 'Viết cho tai, không phải cho mắt']],
+  [11, ['The 2-column script: PICTURE | WORDS', 'Kịch bản 2 cột: HÌNH | LỜI']],
+  [12, ['Word count ↔ running time', 'Số chữ ↔ thời lượng']],
+  [13, ['A teleprompter on iPad: /creator shortcuts', 'Teleprompter trên iPad — phím tắt của /creator']],
+  [14, ['Natural on camera: 4 habits', 'Lên hình tự nhiên — 4 thói quen']],
+  [15, ['Script checklist before filming', 'Checklist kịch bản trước khi quay']],
+  [16, ['Chapter 3 practice', 'Thực hành chương 3']],
 ];
 
 export default {

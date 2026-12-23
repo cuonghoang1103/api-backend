@@ -31,7 +31,7 @@ function nemCau(nut: Element) {
 export default function TroTrenNut({ duong }: { duong: string }) {
   const ban = useNutNoiStore((x) => x.ban); const choTrang = useNutNoiStore((x) => x.choTrang); const [nut, datNut] = useState<Element | null>(null);
   const [tro, datTro] = useState<TroNut | null>(null); const [i, datI] = useState(0);
-  useEffect(() => { const h = window.setTimeout(() => datNut(document.querySelector('.cmr-fab')), 60); return () => window.clearTimeout(h); }, [duong, choTrang]);
+  useEffect(() => { const h = window.setTimeout(() => datNut(document.querySelector(choTrang ? '.cm-cho-nut' : '.ai-robot-fab .cmr-fab')), 60); return () => window.clearTimeout(h); }, [duong, choTrang]);
   useEffect(() => {
     if (!nut || ban) { datTro(null); return undefined; }
     datTroNgoai({ ds: TRO_NUT, choi: (t) => { datI(0); datTro(t as TroNut); return daiTro(t as TroNut); }, thoi: () => datTro(null) });

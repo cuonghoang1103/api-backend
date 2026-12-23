@@ -5,6 +5,27 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — CuongMini — con ở góc màn hình trông như đứng hình, chỉ mở khung chat mới sống (ROBOTNGOAI2412)
+- **Triệu chứng:** chủ web để trang yên vẫn thấy robot "mắt to mãi, rất xấu", không ngủ, không làm gì.
+- **Nguyên nhân:** việc lúc rảnh cách nhau 18 tới 40 giây, trò tuyết 50 tới 90 giây, mỗi thứ một lịch riêng; bản vẽ lại hôm trước bỏ mất giấc ngủ; máy bật giảm chuyển động thì đứng hẳn. Kiểm trên web thật: 85 giây chỉ có 4 việc ngắn trên hình cao 46 px.
+- **Cách sửa:** một lịch chung trong `dieuKhienRobot.ts` (trò đầu sau 9 tới 13 giây, sau đó 10 tới 18 giây một trò), `giacQuan.ts` lo ngủ sau 75 giây và tỉnh khi rê chuột lại gần, mắt nhỏ lại, giảm chuyển động vẫn đổi nét mặt.
+- **Ảnh hưởng:** mọi trang có nút trợ lý.
+- **Bài học:** nghiệm thu linh vật phải ngồi nhìn trang thật một phút không đụng chuột, không chỉ xem bảng biểu cảm.
+
+### 24/12/2026 — CuongMini — bấm nhầm nút X cạnh robot là mất luôn trợ lý (ROBOTX2412)
+- **Triệu chứng:** đang dùng, lỡ bấm X, CuongMini biến mất khỏi mọi trang và không biết bật lại ở đâu.
+- **Nguyên nhân:** nút ẩn 24 px hiện ngay sát nút mở, lưu theo tài khoản, chỉ báo một dòng rồi thôi.
+- **Cách sửa:** bỏ X. Ẩn ở menu "⋯" của khung hoặc Cài đặt → Giao diện, có nút Hoàn tác và một vệt nhỏ ở mép phải để mở lại. Ai đang ẩn từ trước thì hiện lại một lần (`anHien.tsx`).
+- **Ảnh hưởng:** người dùng từng bấm nhầm.
+- **Bài học:** thao tác làm mất hẳn một thứ thì không đặt cạnh thao tác hay dùng nhất, và phải có đường quay lại ngay tại chỗ.
+
+### 24/12/2026 — Mùa đông — dây đèn tách khỏi thanh menu khi cuộn (DENMENU2412)
+- **Triệu chứng:** cuộn trang thì thanh menu trượt đi còn dây đèn ở lại; ở /chat đèn đè tên cuộc trò chuyện.
+- **Nguyên nhân:** đèn nằm ở lớp phủ riêng, đặt theo số đo mép dưới thanh menu lúc quét, nên luôn chậm một nhịp.
+- **Cách sửa:** `LopMuaV2.tsx › DayDen` vẽ thẳng vào trong thanh menu, sau chữ, bóng nằm ở 22 px cuối của thanh.
+- **Ảnh hưởng:** mọi trang ở chủ đề Noel.
+- **Bài học:** thứ phải đi cùng nhau thì đặt làm con của nhau, đừng đo toạ độ rồi đuổi theo.
+
 ### 24/12/2026 — Khoá học — mọi bài giáo trình khai địa chỉ chính là /courses (CANONICALGT2412)
 - **Triệu chứng:** thẻ canonical của `/courses/<khoá>/giao-trinh/<bài>` trỏ về `https://cuongthai.com/courses`, tức tự nhận là bản sao của trang danh sách.
 - **Nguyên nhân:** `app/courses/layout.tsx` khai canonical cho riêng trang danh sách nhưng layout truyền xuống mọi trang con; trang bài không khai lại. Trang cũng `noindex` cả khi backend lỗi tạm.

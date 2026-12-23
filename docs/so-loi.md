@@ -5171,3 +5171,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `an: true` trong tệp đề chuyển đúng dòng sang đề kho `AN-<id đề>` (`scripts/_exam-cau-an.mjs`), bỏ `an` thì về chỗ cũ; `deHien()`/`biAn()` luôn loại đề kho; lượt nạp sắp xoá câu thì in tên đề, số câu có dấu trang và bình luận. `ghepLuotCu.ts` tra chỗ theo vân tay khi đề có câu ẩn để lượt cũ không lệch sang câu kế.
 - **Ảnh hưởng:** chưa có câu nào bị xoá nhầm trong đợt này; các lần bỏ câu trước đây không có số liệu.
 - **Bài học:** thao tác xoá dữ liệu người dùng trong bộ nạp phải nói ra thành tiếng, và phải có đường "ẩn" trước khi có người cần nó.
+
+## 23/12/2026 — Khách hỏi "CCU là gì" thì CuongMini đáp trang này không có thông tin (CCU2312)
+- **Triệu chứng:** ở khung nổi trang chủ, khách hỏi "CCU là gì, web có khoá không" nhận "trong ngữ cảnh trang hiện tại mình chưa thấy thông tin về CCU"; Pro hỏi cùng câu thì được trả lời đúng.
+- **Nguyên nhân:** `src/services/troLy/nguCanhTrang.ts` luật 5 bảo "câu hỏi về thứ không có trong khối thì nói đang thiếu gì", viết cho mọi câu hỏi. Dựng lại đúng lượt đó: có khối trang thì 3/4 câu sai, bỏ khối trang thì 4/4 câu đúng, cùng một model. Kèm theo, hạn im lặng 8 giây tính cả lúc chờ chữ đầu, mà chữ đầu của model cũ tới sau 3–10 giây, nên một phần lượt bị cắt và rơi xuống model yếu.
+- **Cách sửa:** luật đó chỉ áp khi câu hỏi trỏ vào trang; `ai.service.ts › luatHaiLoaiCauHoi` tách kiến thức chung khỏi dữ kiện về web; `search/khoaTheoChuDe.ts` tự tìm khoá, bài, mô phỏng, đề, lộ trình theo chủ đề và đưa link thật; model 3.11 chọn lại theo số đo, hạn chờ chữ đầu 15 giây, hỏng thì sang model khác trong cùng lượt.
+- **Ảnh hưởng:** khách và tài khoản thường dùng khung nổi từ 21/12/2026. Khách chung một mạng (lớp học) còn bị chặn sau 500 câu/ngày cho cả mạng; nay đếm theo người.
+- **Bài học:** luật "không có thì nói không có" phải ghi rõ áp cho loại câu hỏi nào. Trước khi đổ cho model yếu, dựng lại đúng prompt rồi bỏ từng khối mà so.

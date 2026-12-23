@@ -45,7 +45,7 @@ Difference: ~62x cheaper for R2 in this scenario
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Cloudflare owns edge network</span><span class="lz-d">Egress bandwidth from Cloudflare-to-user is free (Cloudflare peers with ISPs directly). Passing that through to R2 users.</span></div>
 <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Competing with S3</span><span class="lz-d">R2 released 2021 as direct S3 alternative. Zero egress is the marketing hook.</span></div>
-<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Charge cho request instead</span><span class="lz-d">Class A operations (PUT, POST, LIST): $4.50/million. Class B (GET, HEAD): $0.36/million. So a busy app pays through requests, not egress.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Charges for requests instead</span><span class="lz-d">Class A operations (PUT, POST, LIST): $4.50/million. Class B (GET, HEAD): $0.36/million. So a busy app pays through requests, not egress.</span></div>
 </div>
 
 <h3>This repo — estimating the cost</h3>
@@ -153,8 +153,8 @@ ListObjectsV2    ×  1  ⇒ lớp A</div>
 <ul><li>R2 charges $0 egress + $0.015/GB storage; S3 charges $0.09/GB egress + $0.023/GB storage.</li><li>For a 10 TB/month-egress media app that is $923 vs $14.85 — ~62× cheaper, driven by egress (with no egress: ~2×).</li><li>Three valid reasons stay on S3: ecosystem lock-in, compliance/region, and advanced S3 features R2 lacks.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Cloudflare R2 pricing</span><span class="lc-sub">developers.cloudflare.com/r2/pricing — chính thức, cập nhật.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">AWS S3 pricing</span><span class="lc-sub">aws.amazon.com/s3/pricing — so sánh trực tiếp.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Cloudflare R2 pricing</span><span class="lc-sub">developers.cloudflare.com/r2/pricing — official and up to date.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">AWS S3 pricing</span><span class="lc-sub">aws.amazon.com/s3/pricing — for a direct comparison.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Bài 2.1</span>
@@ -444,7 +444,7 @@ $ cd ~/Downloads/api-backend &amp;&amp; grep -rnE "(StorageClass|RequestPayer|Ta
 <ul><li>R2 needs <code>region: &#39;auto&#39;</code> (ignored) and <code>forcePathStyle: false</code> (virtual-hosted API URLs; us-east-1 also aliases to auto).</li><li>Several S3 headers are unsupported on R2 (SSE-KMS, requester pays, tagging, object lock); STANDARD_IA and SSE-C are supported.</li><li>Check the R2 compatibility page before migrating S3-specific code — silent no-ops are the trap.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">R2 — S3 API compatibility</span><span class="lc-sub">developers.cloudflare.com/r2/api/s3/api — chi tiết cái R2 support, cái không.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">R2 — S3 API compatibility</span><span class="lc-sub">developers.cloudflare.com/r2/api/s3/api — exactly what R2 supports and what it does not.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Bài 2.2</span>
@@ -732,7 +732,7 @@ $ grep -nE "const loi = res.Errors|deleteObjects: \\$\\{loi.length\\}" src/confi
 <ul><li>R2 tokens are long-lived — no auto-rotation, so you own the rotation schedule.</li><li>One token per workload limits blast radius; rotate quarterly and after any incident with a 24h overlap.</li><li>Never commit a token to Git, ship it in a frontend bundle, bake it into an image, or log it.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">R2 — API tokens</span><span class="lc-sub">developers.cloudflare.com/r2/api/s3/tokens — tạo, permission, TTL.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">R2 — API tokens</span><span class="lc-sub">developers.cloudflare.com/r2/api/s3/tokens — creating tokens, permissions, TTL.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Bài 2.3</span>

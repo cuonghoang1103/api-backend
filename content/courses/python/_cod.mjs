@@ -10,7 +10,13 @@ version = "1.0.0"
 description = "Has yesterday's cash on delivery been paid in?"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = ["httpx>=0.28,<0.30", "openpyxl>=3.1", "pydantic>=2.12"]
+dependencies = [
+    "httpx>=0.28,<0.30",
+    "openpyxl>=3.1",
+    "pydantic>=2.12",
+    # ⟦Windows has no time zones of its own (Lesson 5.6)|||Windows không có sẵn múi giờ (Bài 5.6)⟧
+    "tzdata>=2025.2; sys_platform == 'win32'",
+]
 
 [project.scripts]
 codcheck = "codcheck.cli:run"
@@ -38,7 +44,13 @@ line-length = 84
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "DTZ", "S"]
-per-file-ignores = { "tests/*" = ["S101"], "practice_bank.py" = ["S603"] }
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+# ⟦these three start other programs on purpose|||ba tệp này cố ý khởi động chương trình khác⟧
+"practice_bank.py" = ["S603"]
+"run_limited.py" = ["S603"]
+"try_lock.py" = ["S603"]
 `;
 export const INIT = `
 """Has yesterday's cash on delivery been paid in?"""
@@ -138,6 +150,11 @@ CASES = {
         [("An", 100)],
         (100, 100, "ok"),
     ),
+    "cancelled brings no money": (
+        [o("1", "An", 100), o("2", "An", 70, "cancelled")],
+        [("An", 100)],
+        (100, 100, "ok"),
+    ),
     "the same order twice": (
         [o("1", "An", 100), o("1", "An", 100)],
         [("An", 100)],
@@ -175,7 +192,6 @@ def test_drivers_do_not_mix():
 export const STATE = `
 """⟦What the program remembers between two mornings (Lesson 10.5).|||Những gì chương trình nhớ từ sáng này sang sáng khác (Bài 10.5).⟧"""
 
-import hashlib
 import sqlite3
 from collections.abc import Iterable
 from datetime import date
@@ -185,23 +201,18 @@ from typing import Self
 from codcheck.check import Order
 
 TABLES = (
-    """CREATE TABLE IF NOT EXISTS files (digest TEXT PRIMARY KEY,
-        name TEXT NOT NULL, at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP) STRICT""",
+    """CREATE TABLE IF NOT EXISTS files (branch TEXT, day TEXT, name TEXT NOT NULL,
+        version INTEGER NOT NULL, PRIMARY KEY (branch, day)) STRICT""",
     """CREATE TABLE IF NOT EXISTS orders (branch TEXT, day TEXT, code TEXT,
         driver TEXT, cod INTEGER, state TEXT,
         PRIMARY KEY (branch, day, code)) STRICT""",
-    """CREATE TABLE IF NOT EXISTS sent (day TEXT, digest TEXT,
-        at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        PRIMARY KEY (day, digest)) STRICT""",
+    """CREATE TABLE IF NOT EXISTS open_days (day TEXT PRIMARY KEY) STRICT""",
+    """CREATE TABLE IF NOT EXISTS sent (day TEXT PRIMARY KEY, digest TEXT NOT NULL,
+        at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP) STRICT""",
     """CREATE TABLE IF NOT EXISTS runs (id INTEGER PRIMARY KEY,
         at TEXT NOT NULL, code INTEGER NOT NULL, detail TEXT NOT NULL) STRICT""",
 )
 type Batch = tuple[str, date, list[Order]]
-
-
-def mark(batch: Batch) -> str:
-    """⟦the same branch, day and rows give the same mark|||cùng chi nhánh, ngày và các dòng thì cùng một dấu⟧"""
-    return hashlib.sha256(repr(batch).encode()).hexdigest()
 
 
 class State:
@@ -215,54 +226,70 @@ class State:
         with self.db:
             return self.db.execute(sql, values).fetchall()
 
-    def knows(self, batch: Batch) -> bool:
-        found = self.ask("SELECT 1 FROM files WHERE digest = ?", (mark(batch),))
-        return found != []
-
     def take(self, name: str, batches: Iterable[Batch]) -> None:
-        """⟦all of them or none; new rows replace the old ones of this day|||tất cả hoặc không gì cả; dòng mới thay dòng cũ của ngày đó⟧"""
+        """⟦all of them or none; the newest arrival replaces the rows of its day|||tất cả hoặc không gì cả; tệp tới sau cùng thay các dòng của ngày đó⟧"""
         with self.db:
             for branch, day, orders in batches:
-                self.db.execute(
-                    "INSERT OR IGNORE INTO files (digest, name) VALUES (?, ?)",
-                    (mark((branch, day, orders)), name),
-                )
                 key = (branch, day.isoformat())
+                rows = {(*key, o.code, o.driver, o.cod, o.state) for o in orders}
+                old = self.db.execute(
+                    "SELECT * FROM orders WHERE branch = ? AND day = ?", key
+                )
+                if set(old) == rows:
+                    continue
                 self.db.execute(
                     "DELETE FROM orders WHERE branch = ? AND day = ?", key
                 )
                 self.db.executemany(
-                    "INSERT INTO orders VALUES (?, ?, ?, ?, ?, ?)",
-                    [(*key, o.code, o.driver, o.cod, o.state) for o in orders],
+                    "INSERT INTO orders VALUES (?, ?, ?, ?, ?, ?)", rows
+                )
+                self.db.execute(
+                    """INSERT INTO files VALUES (?, ?, ?, 1) ON CONFLICT DO UPDATE
+                    SET name = excluded.name, version = version + 1""",
+                    (*key, name),
+                )
+                self.db.execute(
+                    "INSERT OR IGNORE INTO open_days VALUES (?)", (key[1],)
                 )
 
-    def orders(self, day: date) -> tuple[set[str], list[Order]]:
-        """⟦the branches that have reported, and their orders|||các chi nhánh đã báo, và đơn của họ⟧"""
+    def versions(self, day: date) -> dict[str, int]:
+        """⟦the branches that have reported, and how often they have changed it|||các chi nhánh đã báo, và đã đổi mấy lần⟧"""
+        sql = "SELECT branch, version FROM files WHERE day = ? ORDER BY branch"
+        return dict(self.ask(sql, (day.isoformat(),)))
+
+    def orders(self, day: date) -> list[Order]:
         rows = self.ask(
-            """SELECT branch, code, driver, cod, state FROM orders
+            """SELECT code, driver, cod, state FROM orders
                WHERE day = ? ORDER BY branch, code""",
             (day.isoformat(),),
         )
-        return {row[0] for row in rows}, [Order(*row[1:]) for row in rows]
+        return [Order(*row) for row in rows]
 
-    def last_days(self, number: int) -> set[date]:
-        rows = self.ask(
-            "SELECT DISTINCT day FROM orders ORDER BY day DESC LIMIT ?", (number,)
+    def days(self, number: int) -> set[date]:
+        """⟦the last days, and older ones for which something new has arrived|||các ngày gần nhất, và ngày cũ hơn mà vừa có gì mới tới⟧"""
+        last = self.ask(
+            "SELECT DISTINCT day FROM files ORDER BY day DESC LIMIT ?", (number,)
         )
-        return {date.fromisoformat(day) for (day,) in rows}
+        todo = self.ask("SELECT day FROM open_days")
+        return {date.fromisoformat(day) for (day,) in last + todo}
 
-    def was_sent(self, day: date, digest: str) -> bool:
+    def last_sent(self, day: date) -> str | None:
         found = self.ask(
-            "SELECT 1 FROM sent WHERE day = ? AND digest = ?",
-            (day.isoformat(), digest),
+            "SELECT digest FROM sent WHERE day = ?", (day.isoformat(),)
         )
-        return found != []
+        return found[0][0] if found else None
 
-    def add_sent(self, day: date, digest: str) -> None:
+    def close_day(self, day: date, digest: str) -> None:
+        """⟦the last mail of this day said exactly this|||lá thư cuối của ngày này nói đúng điều này⟧"""
         with self.db:
             self.db.execute(
-                "INSERT INTO sent (day, digest) VALUES (?, ?)",
+                """INSERT INTO sent (day, digest) VALUES (?, ?)
+                ON CONFLICT DO UPDATE
+                SET digest = excluded.digest, at = CURRENT_TIMESTAMP""",
                 (day.isoformat(), digest),
+            )
+            self.db.execute(
+                "DELETE FROM open_days WHERE day = ?", (day.isoformat(),)
             )
 
     def add_run(self, at: str, code: int, detail: str) -> None:
@@ -290,6 +317,7 @@ export const INBOX = `
 import csv
 import email
 import io
+import logging
 import re
 import shutil
 import time
@@ -308,17 +336,20 @@ from codcheck.state import Batch, State
 NAME = re.compile(r"([A-Z]+)_(\\d{4}-\\d{2}-\\d{2})(?: \\(\\d+\\))?\\.csv")
 
 
+log = logging.getLogger(__name__)
+
+
 class Refused(Exception):
     pass
 
 
 def whole_dong(value: object) -> object:
-    """⟦“120.000” and “120,000” are both 120000, “12.5” is refused later|||“120.000” và “120,000” đều là 120000, “12.5” sẽ bị từ chối⟧"""
-    if isinstance(value, str) and re.fullmatch(
-        r"\\d{1,3}([.,]\\d{3})+", value.strip()
-    ):
-        return re.sub(r"[.,]", "", value)
-    return value
+    """⟦“120.000” and “120,000” are both 120000; “120.00” could be anything|||“120.000” và “120,000” đều là 120000; “120.00” thì có thể là bất cứ gì⟧"""
+    if not isinstance(value, str) or re.fullmatch("[0-9]+", value.strip()):
+        return value
+    if re.fullmatch("[1-9][0-9]{0,2}([.,][0-9]{3})+", value.strip()):
+        return re.sub("[.,]", "", value)
+    raise ValueError(f"{value!r} is not clearly a whole number")
 
 
 class Row(BaseModel):
@@ -342,29 +373,31 @@ def documents(name: str, data: bytes) -> Iterator[tuple[str, bytes]]:
             yield inside, content
 
 
-def parse(name: str, data: bytes, branches: set[str]) -> Batch:
+def parse(name: str, data: bytes, branches: set[str], latest: date) -> Batch:
     match = NAME.fullmatch(name)
     if not match or match[1] not in branches:
         raise Refused(f"{name!r} is not a name like HN_2026-12-22.csv")
+    orders: dict[str, Order] = {}
+    line = 1
     try:
         day = date.fromisoformat(match[2])
-        text = data.decode("utf-8-sig")
-    except ValueError as e:
-        raise Refused(f"{name}: {e}") from e
-    orders: dict[str, Order] = {}
-    for number, raw in enumerate(
-        csv.DictReader(io.StringIO(text), delimiter=";"), 2
-    ):
-        try:
+        if day > latest:
+            raise Refused(f"{name}: this day has not come yet")
+        # ⟦newline=None: also the line ends of an old Macintosh|||newline=None: đọc được cả kiểu xuống dòng của máy Macintosh cũ⟧
+        text = io.StringIO(data.decode("utf-8-sig"), newline=None)
+        reader = csv.DictReader(text, delimiter=";")
+        for raw in reader:
+            line = reader.line_num
             row = Row.model_validate(raw)
-        except ValidationError as e:
-            first = e.errors()[0]
-            raise Refused(
-                f"{name}, line {number}: {first['loc']} {first['msg']}"
-            ) from e
-        if row.code in orders:
-            raise Refused(f"{name}, line {number}: {row.code} stands there twice")
-        orders[row.code] = Order(row.code, row.driver, row.cod, row.state)
+            if row.code in orders:
+                raise Refused(f"{name}, line {line}: {row.code} stands there twice")
+            orders[row.code] = Order(row.code, row.driver, row.cod, row.state)
+    except ValidationError as e:
+        first = e.errors()[0]
+        reason = f"{first['loc']} {first['msg']}"
+        raise Refused(f"{name}, line {line}: {reason}") from e
+    except (ValueError, csv.Error) as e:
+        raise Refused(f"{name}: {e}") from e
     if not orders:
         raise Refused(f"{name}: no orders inside")
     return match[1], day, list(orders.values())
@@ -381,11 +414,16 @@ def move(path: Path, folder: Path) -> Path:
 
 
 def collect(
-    home: Path, state: State, branches: set[str], settle: float = 60
+    inbox: Path,
+    home: Path,
+    state: State,
+    branches: set[str],
+    latest: date,
+    settle: float = 60,
 ) -> list[str]:
-    """⟦takes in/ apart; returns the sentences about refused files|||xử lý in/; trả về các câu về tệp bị từ chối⟧"""
-    (home / "in").mkdir(exist_ok=True)
-    files = [p for p in (home / "in").iterdir() if p.is_file()]
+    """⟦takes the inbox apart; returns the sentences about refused files|||xử lý hộp thư đến; trả về các câu về tệp bị từ chối⟧"""
+    inbox.mkdir(parents=True, exist_ok=True)
+    files = [p for p in inbox.iterdir() if p.is_file()]
     refused: list[str] = []
     for path in sorted(files, key=lambda p: (p.stat().st_mtime, p.name)):
         young = time.time() - path.stat().st_mtime < settle
@@ -396,13 +434,15 @@ def collect(
             tables = list(documents(path.name, path.read_bytes()))
             if not tables:
                 raise Refused(f"{path.name}: no table inside")
-            found = [parse(name, data, branches) for name, data in tables]
+            found = [parse(name, data, branches, latest) for name, data in tables]
         except Refused as e:
+            # ⟦into the log at once: it must not get lost if we stop now|||ghi nhật ký ngay: có chết lúc này cũng không mất dấu⟧
+            log.error("%s", e)
             refused.append(str(e))
             put = move(path, home / "failed")
             put.with_name(put.name + ".txt").write_text(f"{e}\\n", encoding="utf-8")
             continue
-        state.take(path.name, [batch for batch in found if not state.knows(batch)])
+        state.take(path.name, found)
         # ⟦only after the commit|||chỉ sau khi đã commit⟧
         move(path, home / "done")
     return refused
@@ -614,18 +654,19 @@ def build(
     return mail
 
 
-def send(mail: EmailMessage, smtp: str, outbox: Path) -> None:
-    """⟦without a mail server the mail becomes a file: for practice and tests|||không có máy chủ thư thì thư thành một tệp: để tập và để test⟧"""
+def send(mail: EmailMessage, smtp: str, outbox: Path) -> list[str]:
+    """⟦returns the addresses that were refused; if all are refused, it raises|||trả về các địa chỉ bị từ chối; mọi địa chỉ đều bị từ chối thì ném lỗi⟧"""
     if not smtp:
+        # ⟦without a mail server the mail becomes a file: for practice and tests|||không có máy chủ thư thì thư thành một tệp: để tập và để test⟧
         outbox.mkdir(exist_ok=True)
         number = len(list(outbox.iterdir())) + 1
         (outbox / f"{number:03}.eml").write_bytes(mail.as_bytes())
-        return
+        return []
     with smtplib.SMTP(smtp, 587, timeout=30) as server:
         # ⟦without a context the certificate would not be checked|||không đưa context thì chứng chỉ không được kiểm⟧
         server.starttls(context=ssl.create_default_context())
         server.login(os.environ["COD_MAIL_USER"], os.environ["COD_MAIL_PASSWORD"])
-        server.send_message(mail)
+        return sorted(server.send_message(mail))
 `;
 export const CONFIG = `
 """⟦codcheck.toml: everything that may be different on another computer.|||codcheck.toml: mọi thứ có thể khác đi trên máy khác.⟧"""
@@ -639,6 +680,7 @@ from pydantic import BaseModel, ConfigDict
 class Config(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
     home: Path
+    inbox: Path = Path("in")
     branches: set[str]
     bank_url: str
     mail_from: str
@@ -701,15 +743,21 @@ def one_day(
     http: httpx.Client,
     day: date,
     sleep: Callable[[float], None],
-) -> bool:
-    """⟦True if there was something new to send|||True nếu có gì mới để gửi⟧"""
-    present, orders = state.orders(day)
-    lines, notes = reconcile(orders, bank.deposits(http, day, sleep))
-    missing = sorted(config.branches - present)
-    notes += [f"no file from {branch}" for branch in missing]
+) -> list[str]:
+    """⟦sends a report if it says something else than the last mail of this day|||gửi báo cáo nếu nó nói khác lá thư gần nhất của ngày đó⟧"""
+    lines, notes = reconcile(state.orders(day), bank.deposits(http, day, sleep))
+    versions = state.versions(day)
+    notes += [
+        f"no file from {b}" for b in sorted(config.branches - versions.keys())
+    ]
+    notes += [
+        f"{b} changed its file, version {n}" for b, n in versions.items() if n > 1
+    ]
     digest = hashlib.sha256(repr((lines, notes)).encode()).hexdigest()
-    if state.was_sent(day, digest):
-        return False
+    if state.last_sent(day) == digest:
+        log.info("%s nothing new", day)
+        state.close_day(day, digest)
+        return []
     folder = config.home / "reports"
     folder.mkdir(exist_ok=True)
     path = report.write(folder / f"COD_{day}.xlsx", day, lines, notes)
@@ -717,10 +765,11 @@ def one_day(
     text = f"{len(lines)} drivers, {wrong} to check, {len(notes)} notes.\\n"
     subject = f"COD {day}: {wrong + len(notes)} to check"
     message = mail.build(config.mail_from, config.report_to, subject, text, path)
-    mail.send(message, config.smtp, config.home / "outbox")
+    refused = mail.send(message, config.smtp, config.home / "outbox")
     # ⟦after sending: rather twice than never|||sau khi gửi: thà hai lần còn hơn không lần nào⟧
-    state.add_sent(day, digest)
-    return True
+    state.close_day(day, digest)
+    log.info("%s sent", day)
+    return [f"{day}: the mail to {name} was refused" for name in refused]
 
 
 def morning(
@@ -732,16 +781,21 @@ def morning(
     settle: float = 60,
 ) -> list[str]:
     """⟦returns what went wrong; an empty list is a good morning|||trả về những gì hỏng; danh sách rỗng là một buổi sáng tốt⟧"""
-    problems = inbox.collect(config.home, state, config.branches, settle)
+    problems = inbox.collect(
+        config.home / config.inbox,
+        config.home,
+        state,
+        config.branches,
+        today,
+        settle,
+    )
     # ⟦yesterday always, also if nobody has sent anything|||hôm qua thì luôn có, kể cả khi không ai gửi gì⟧
-    days = state.last_days(config.days) | {today - timedelta(days=1)}
-    for day in sorted(days):
+    for day in sorted(state.days(config.days) | {today - timedelta(days=1)}):
         try:
-            new = one_day(config, state, http, day, sleep)
+            problems += one_day(config, state, http, day, sleep)
         except bank.BankError as e:
+            log.error("%s bank: %s", day, e)
             problems.append(f"{day}: bank: {e}")
-        else:
-            log.info("%s %s", day, "sent" if new else "nothing new")
     return problems
 `;
 export const CLI = `
@@ -806,8 +860,6 @@ def do_run(config: Config, today: date, settle: float) -> int:
     except Exception as e:
         log.exception("stopped")
         problems, code = [f"{type(e).__name__}: {e}"], 2
-    for problem in problems:
-        log.error("%s", problem)
     try:
         if problems:
             text = "\\n".join(problems) + "\\n"
@@ -817,8 +869,9 @@ def do_run(config: Config, today: date, settle: float) -> int:
             mail.send(alarm, config.smtp, config.home / "outbox")
         elif config.heartbeat_url:
             httpx.get(config.heartbeat_url, timeout=10).raise_for_status()
-    except Exception:
-        log.exception("could not report")
+    except Exception as e:
+        # ⟦only the kind of error: the address of the heartbeat is a secret|||chỉ ghi loại lỗi: địa chỉ nhịp tim là bí mật⟧
+        log.error("could not report: %s", type(e).__name__)
     log.info("finished with code %d", code)
     return code
 
@@ -832,7 +885,7 @@ def do_status(config: Config) -> int:
         return 1
     age = datetime.now(UTC) - datetime.fromisoformat(last)
     hours = age.total_seconds() / 3600
-    waiting = len(list((config.home / "in").glob("*")))
+    waiting = len(list((config.home / config.inbox).glob("*")))
     refused = len(list((config.home / "failed").glob("*.txt")))
     print(f"last good run {hours:.0f} h ago, {waiting} waiting, {refused} refused")
     return 0 if age < timedelta(hours=26) else 1
@@ -920,7 +973,7 @@ def arrive(tmp_path, state):
         (tmp_path / "in").mkdir(exist_ok=True)
         data = data if isinstance(data, bytes) else data.encode()
         (tmp_path / "in" / name).write_bytes(data)
-        return collect(tmp_path, state, {"HN", "DN"}, settle)
+        return collect(tmp_path / "in", tmp_path, state, {"HN", "DN"}, DAY, settle)
 
     return arrive
 
@@ -932,9 +985,11 @@ def names(folder):
 def test_a_good_file(arrive, state, tmp_path):
     text = HEAD + "SM-1; An ;120.000;delivered\\nSM-2;An;0;returned\\n"
     assert arrive("HN_2026-12-22.csv", text) == []
-    present, orders = state.orders(DAY)
-    assert present == {"HN"}
-    assert [(o.driver, o.cod) for o in orders] == [("An", 120_000), ("An", 0)]
+    assert state.versions(DAY) == {"HN": 1}
+    assert [(o.driver, o.cod) for o in state.orders(DAY)] == [
+        ("An", 120_000),
+        ("An", 0),
+    ]
     assert (names(tmp_path / "in"), names(tmp_path / "done")) == (
         [],
         ["HN_2026-12-22.csv"],
@@ -945,19 +1000,41 @@ def test_a_correction_replaces_the_first_file(arrive, state):
     arrive("HN_2026-12-22.csv", HEAD + "SM-1;An;5;delivered\\nSM-2;An;6;delivered\\n")
     arrive("DN_2026-12-22.csv", HEAD + "SM-9;Chi;9;delivered\\n")
     arrive("HN_2026-12-22 (1).csv", HEAD + "SM-1;An;7;delivered\\n")
-    assert [(o.code, o.cod) for o in state.orders(DAY)[1]] == [
+    assert [(o.code, o.cod) for o in state.orders(DAY)] == [
         ("SM-9", 9),
         ("SM-1", 7),
     ]
 
 
-def test_the_old_file_again_changes_nothing(arrive, state, tmp_path):
-    old = HEAD + "SM-1;An;5;delivered\\n"
-    arrive("HN_2026-12-22.csv", old)
-    arrive("HN_2026-12-22 (1).csv", HEAD + "SM-1;An;7;delivered\\n")
-    assert arrive("HN_2026-12-22.csv", old) == []
-    assert state.orders(DAY)[1][0].cod == 7
-    assert "HN_2026-12-22-2.csv" in names(tmp_path / "done")
+def test_the_newest_arrival_always_counts(arrive, state, tmp_path):
+    first = HEAD + "SM-1;An;5;delivered\\n"
+    for text in (first, first, first.replace(";5;", ";7;"), first):
+        assert arrive("HN_2026-12-22.csv", text) == []
+    assert state.orders(DAY)[0].cod == 5
+    # ⟦the same content twice in a row is no new version|||hai lần liền cùng nội dung thì không phải phiên bản mới⟧
+    assert state.versions(DAY) == {"HN": 3}
+    assert "HN_2026-12-22-4.csv" in names(tmp_path / "done")
+
+
+def test_other_line_ends(arrive, state):
+    text = HEAD + "SM-1;An;5;delivered\\nSM-2;An;6;delivered\\n"
+    assert arrive("HN_2026-12-22.csv", text.replace("\\n", "\\r")) == []
+    assert [o.cod for o in state.orders(DAY)] == [5, 6]
+
+
+def test_the_reason_names_the_line(arrive):
+    [reason] = arrive(
+        "HN_2026-12-22.csv", HEAD + "SM-1;An;5;delivered\\n\\nx;An;5;open\\n"
+    )
+    assert reason.startswith("HN_2026-12-22.csv, line 4: ('code',)")
+
+
+@pytest.mark.parametrize(
+    "cod", ["120.00", "12.0", "1_000", "0.500", "1.00.000", "１２"]
+)
+def test_unclear_amounts_are_refused(cod, arrive):
+    [reason] = arrive("HN_2026-12-22.csv", HEAD + f"SM-1;An;{cod};delivered\\n")
+    assert "line 2: ('cod',)" in reason
 
 
 @pytest.mark.parametrize(
@@ -971,6 +1048,8 @@ def test_the_old_file_again_changes_nothing(arrive, state, tmp_path):
         ("HN_2026-12-22.csv", "SM-1;An;5;delivered;?\\n"),
         ("HN_2026-12-22.csv", ""),
         ("HN_2026-02-30.csv", "SM-1;An;5;delivered\\n"),
+        ("HN_2027-12-22.csv", "SM-1;An;5;delivered\\n"),
+        ("HN_2026-12-22.csv", 'SM-1;An;5;delivered\\n"' + "x" * 200_000),
         ("XX_2026-12-22.csv", "SM-1;An;5;delivered\\n"),
         ("orders.csv", "SM-1;An;5;delivered\\n"),
     ],
@@ -995,14 +1074,21 @@ def test_two_versions_in_one_morning(arrive, state, tmp_path):
     first = tmp_path / "in" / "HN_2026-12-22.csv"
     first.write_text("\\ufeff" + HEAD + "SM-1;An;5;delivered\\n", encoding="utf-8")
     os.utime(first, (time.time() - 100, time.time() - 100))
-    assert collect(tmp_path, state, {"HN"}, settle=0) == []
-    assert state.orders(DAY)[1][0].cod == 7
+    assert collect(tmp_path / "in", tmp_path, state, {"HN"}, DAY, settle=0) == []
+    assert state.orders(DAY)[0].cod == 7
 
 
-def test_the_last_days(arrive, state):
-    for day in ("21", "20", "22"):
+def test_which_days_to_look_at(arrive, state):
+    for day in ("20", "19", "21", "22"):
         arrive(f"HN_2026-12-{day}.csv", HEAD + "SM-1;An;5;delivered\\n")
-    assert state.last_days(2) == {DAY, date(2026, 12, 21)}
+    for day in state.days(9):
+        state.close_day(day, "x")
+    assert state.days(2) == {DAY, date(2026, 12, 21)}
+    # ⟦a correction for an older day brings this day back|||tệp sửa cho ngày cũ đưa ngày đó trở lại⟧
+    arrive("HN_2026-12-19.csv", HEAD + "SM-1;An;6;delivered\\n")
+    assert state.days(2) == {DAY, date(2026, 12, 21), date(2026, 12, 19)}
+    state.close_day(date(2026, 12, 19), "y")
+    assert state.days(1) == {DAY}
 
 
 def test_tables_out_of_a_mail(arrive, state):
@@ -1025,7 +1111,7 @@ def test_tables_out_of_a_mail(arrive, state):
         b"GIF", maintype="image", subtype="gif", filename="logo.gif"
     )
     assert arrive("mail.eml", mail.as_bytes()) == []
-    assert state.orders(DAY)[0] == {"HN", "DN"}
+    assert state.versions(DAY) == {"HN": 1, "DN": 1}
 
 
 def test_a_mail_without_a_table(arrive):
@@ -1130,6 +1216,7 @@ def book(tmp_path):
 def test_the_form_is_kept(book):
     sheet = book["COD"]
     assert (sheet["A1"].value, sheet["A1"].font.size) == ("Cash on delivery", 16)
+    assert sheet["B2"].value.date() == date(2026, 12, 22)
     assert sheet["B3"].value == "=SUM(C7:C500)"
     assert sheet["C8"].number_format == sheet["C7"].number_format == "#,##0"
 
@@ -1257,6 +1344,66 @@ def test_late_news_is_sent_once(world):
     ]
 
 
+def test_the_last_mail_is_always_right(world):
+    both(world)
+    for paid in (100, 60, 100, 100):
+        world.paid["An"] = paid
+        world.morning()
+    assert [subject[-10:] for subject in world.mails()] == [
+        "0 to check",
+        "1 to check",
+        "0 to check",
+    ]
+
+
+def test_a_correction_for_an_old_day_is_sent(world):
+    both(world)
+    world.morning()
+    for day in ("23", "24", "25"):
+        world.file(f"HN_2026-12-{day}.csv", "SM-5;An;0;delivered\\n")
+    world.morning(date(2026, 12, 26))
+    before = len(world.mails())
+    world.file("HN_2026-12-22 (1).csv", "SM-1;An;90;delivered\\n")
+    world.morning(date(2026, 12, 26))
+    # ⟦An has paid too much, and HN has changed its file|||An nộp dư, và HN đã đổi tệp⟧
+    assert world.mails()[before:] == ["COD 2026-12-22: 2 to check"]
+
+
+class Smtp:
+    """⟦a mail server that knows only Hoa|||máy chủ thư chỉ biết chị Hoa⟧"""
+
+    def __init__(self, *args, **options):
+        assert options["timeout"] > 0
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *error):
+        pass
+
+    def starttls(self, context):
+        assert context.check_hostname
+
+    def login(self, user, password):
+        assert (user, password) == ("robot", "secret")
+
+    def send_message(self, mail):
+        names = [name.strip() for name in mail["To"].split(",")]
+        return {name: (550, b"unknown") for name in names if "hoa" not in name}
+
+
+def test_one_refused_address_is_a_problem(world, monkeypatch):
+    both(world)
+    monkeypatch.setattr(app.mail.smtplib, "SMTP", Smtp)
+    monkeypatch.setenv("COD_MAIL_USER", "robot")
+    monkeypatch.setenv("COD_MAIL_PASSWORD", "secret")
+    to = ["hoa@saomai.example", "boss@saomai.example"]
+    change = {"smtp": "smtp.example", "report_to": to}
+    world.config = world.config.model_copy(update=change)
+    reason = "2026-12-22: the mail to boss@saomai.example was refused"
+    assert world.morning() == [reason]
+
+
 def test_silence_is_reported(world):
     world.paid = {}
     assert world.morning() == []
@@ -1329,6 +1476,32 @@ def test_a_good_run_long_ago_is_no_comfort(command, world):
     with State(world.home / "state.db") as state:
         state.add_run("2026-01-01T00:00:00+00:00", 0, "")
     assert command("status")[0] == 1
+
+
+def test_a_crash_reaches_the_admin(command, world, monkeypatch):
+    monkeypatch.setattr(app.report, "write", lambda *a: 1 / 0)
+    assert command("run")[0] == 2
+    assert world.mails() == ["codcheck needs help"]
+
+
+def test_the_heartbeat_beats_only_after_a_good_run(
+    command, world, monkeypatch, tmp_path
+):
+    called = []
+    request = httpx.Request("GET", "https://beat.example/secret")
+
+    def get(url, **options):
+        called.append(url)
+        return httpx.Response(404, request=request)
+
+    monkeypatch.setattr(cli.httpx, "get", get)
+    with (tmp_path / "c.toml").open("a", encoding="utf-8") as f:
+        f.write('heartbeat_url = "https://beat.example/secret"\\n')
+    world.status = 503
+    assert (command("run")[0], called) == (1, [])
+    world.status = 200
+    assert (command("run")[0], len(called)) == (0, 1)
+    assert "secret" not in (world.home / "codcheck.log").read_text(encoding="utf-8")
 
 
 def test_trouble_reaches_the_admin(command, world):
@@ -1456,6 +1629,7 @@ print(sorted(path.name for path in folder.iterdir()))
 `;
 export const CAU_HINH = `
 home = "data"
+# ⟦inbox = "//server/cod"   if the branches put their files on a network drive|||inbox = "//server/cod"   nếu các chi nhánh để tệp trên ổ mạng⟧
 branches = ["HN", "DN", "HUE"]
 bank_url = "http://127.0.0.1:8765"
 mail_from = "codcheck@saomai.example"
@@ -1479,9 +1653,18 @@ with \`data/reports/COD_<day>.xlsx\`. Runs at 06:30, 08:00 and 10:00.
 |-------------------------------------|----------------------------------------------|
 | no file from HUE                    | call Hue; drop the file into data/in; wait   |
 |                                     | for the next run or start it by hand         |
+| HUE changed its file, version 2     | nothing; ask if the numbers look strange     |
+| '...' is not a name like HN_...csv, | look into data/failed: wrong name or wrong   |
+| no table inside                     | file; rename it and put it back into data/in |
 | HN_...csv, line 7: ...              | send data/failed/*.txt back to the branch    |
+| this day has not come yet           | a typing mistake in the name; ask the branch |
 | bank: status 401                    | the key has expired; ask the bank, change .env |
-| bank: ..., four times               | wait for the next run, then call the bank    |
+| bank: ..., four times;              | wait for the next run, then call the bank    |
+| unexpected answer; 3 deposits       |                                              |
+| instead of 4                        |                                              |
+| the mail to ... was refused         | the address is wrong: codcheck.toml          |
+| finished with code 2                | a mistake of the program: send codcheck.log  |
+|                                     | to the developer                             |
 | another run is still going on       | normal once; three times: restart the computer |
 
 ## By hand
@@ -1495,4 +1678,6 @@ with \`data/reports/COD_<day>.xlsx\`. Runs at 06:30, 08:00 and 10:00.
 
 ## Known limits
 A driver is recognised by the exact name. Amounts are whole dong.
+data/ belongs on a disk of this computer: the lock does not work reliably on a
+network drive. Only the inbox may lie there: \`inbox = "//server/cod"\` in the toml.
 `;

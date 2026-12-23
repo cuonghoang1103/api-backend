@@ -65,6 +65,7 @@ export const BAO_CAO = `
 import argparse
 import csv
 import hashlib
+import io
 import re
 import sys
 from collections.abc import Iterable
@@ -112,10 +113,15 @@ def newest(folder: Path) -> tuple[dict[tuple[str, date], Path], list[str]]:
     files: dict[tuple[str, date], Path] = {}
     notes = []
     for path in sorted(folder.iterdir(), key=lambda p: (p.stat().st_mtime, p.name)):
-        match = NAME.fullmatch(path.name)
-        if match and match[1] in BRANCHES:
+        if path.name.startswith("."):
+            continue
+        try:
+            match = NAME.fullmatch(path.name)
+            if not match or match[1] not in BRANCHES:
+                raise ValueError(path.name)
             files[match[1], date.fromisoformat(match[2])] = path
-        else:
+        except ValueError:
+            # ⟦also for 30 February|||cả với ngày 30/2⟧
             notes.append(f"{path.name}: unknown name, not read")
     return files, notes
 
@@ -124,27 +130,34 @@ def read_rows(branch: str, day: date, path: Path) -> tuple[list[Row], list[str]]
     """⟦each line is a row or a note; an exact repetition counts once|||mỗi dòng thành Row hoặc ghi chú; dòng lặp y hệt chỉ tính một lần⟧"""
     rows: dict[str, Row] = {}
     notes = []
-    with path.open(encoding="utf-8-sig", newline="") as f:
-        reader = csv.DictReader(f, delimiter=";", restval="")
+    try:
+        text = path.read_bytes().decode("utf-8-sig")
+        reader = csv.DictReader(
+            io.StringIO(text, newline=None), delimiter=";", restval=""
+        )
         if reader.fieldnames != HEAD:
-            return [], [f"{path.name}: other columns than {';'.join(HEAD)}"]
-        for number, raw in enumerate(reader, start=2):
+            raise ValueError(f"other columns than {';'.join(HEAD)}")
+        for raw in reader:
             values = [str(raw[name]).strip() for name in HEAD]
             code, driver, state, minutes = values
             good = (
                 None not in raw
-                and re.fullmatch(r"SM-[0-9]+", code)
+                and re.fullmatch("SM-[0-9]+", code)
                 and state in STATES
                 and re.fullmatch("[0-9]*", minutes)
             )
+            place = f"{path.name}, line {reader.line_num}"
             if not good:
-                notes.append(f"{path.name}, line {number}: {';'.join(values)}")
+                notes.append(f"{place}: {';'.join(values)}")
                 continue
             row = Row(
                 branch, day, code, driver, state, int(minutes) if minutes else None
             )
             if rows.setdefault(code, row) != row:
-                notes.append(f"{path.name}, line {number}: {code} again, different")
+                notes.append(f"{place}: {code} again, different")
+    except (ValueError, csv.Error) as e:
+        # ⟦nothing of a file that breaks in the middle|||tệp hỏng giữa chừng thì không lấy gì⟧
+        return [], [f"{path.name}: {e}"]
     return list(rows.values()), notes
 
 
@@ -225,10 +238,10 @@ def write(target: Path, sheets: dict[str, Iterable[Iterable[str | int]]]) -> Non
 
 
 def send_once(outbox: Path, day: date, text: str, attached: Path) -> bool:
-    """⟦the name comes from the content: the same report exists only once|||tên lấy từ nội dung: cùng một báo cáo chỉ có một lần⟧"""
-    mark = hashlib.sha256(text.encode()).hexdigest()[:12]
-    target = outbox / f"morning_{day}_{mark}.eml"
-    if target.exists():
+    """⟦only if it differs from the last report that was sent for this day|||chỉ khi khác báo cáo gần nhất đã gửi cho ngày này⟧"""
+    mark = hashlib.sha256(text.encode()).hexdigest()
+    memory = outbox / f"morning_{day}.last"
+    if memory.exists() and memory.read_text(encoding="utf-8") == mark:
         return False
     mail = EmailMessage()
     mail["To"], mail["Subject"] = "director@saomai.example", f"Morning report {day}"
@@ -239,7 +252,10 @@ def send_once(outbox: Path, day: date, text: str, attached: Path) -> bool:
         subtype="octet-stream",
         filename=attached.name,
     )
-    target.write_bytes(mail.as_bytes())
+    number = len(list(outbox.glob(f"morning_{day}_*.eml"))) + 1
+    (outbox / f"morning_{day}_{number}.eml").write_bytes(mail.as_bytes())
+    # ⟦after sending: rather twice than never|||sau khi gửi: thà hai lần còn hơn không lần nào⟧
+    memory.write_text(mark, encoding="utf-8")
     return True
 
 
@@ -255,9 +271,12 @@ def main(argv: list[str] | None = None) -> int:
         return 3
     rows: list[Row] = []
     for (branch, day), path in files.items():
-        if args.day - timedelta(days=USUAL) <= day <= args.day:
-            found, bad = read_rows(branch, day, path)
-            rows += found
+        if day > args.day:
+            continue
+        # ⟦all older files, too: an order may be waiting for weeks|||cả các tệp cũ hơn: có đơn nằm chờ nhiều tuần⟧
+        found, bad = read_rows(branch, day, path)
+        rows += found
+        if day >= args.day - timedelta(days=USUAL):
             notes += bad
     missing = [name for name in BRANCHES if (name, args.day) not in files]
     notes = [f"no file from {name}" for name in missing] + notes
@@ -358,38 +377,80 @@ def test_the_newest_file_wins(tmp_path):
     assert notes == ["XX_2026-12-22.csv: unknown name, not read"]
 
 
+def test_names_that_only_look_right(tmp_path):
+    for name in ("HN_2026-02-30.csv", ".DS_Store"):
+        (tmp_path / name).write_text("")
+    assert newest(tmp_path) == ({}, ["HN_2026-02-30.csv: unknown name, not read"])
+
+
+@pytest.mark.parametrize("data", [b"\\xff\\xfeS", b'"' + b"x" * 200_000, b""])
+def test_a_broken_file_is_one_note(data, tmp_path):
+    path = tmp_path / "x.csv"
+    path.write_bytes(data)
+    rows, notes = read_rows("HN", DAY, path)
+    assert (rows, len(notes)) == ([], 1)
+
+
+def test_deliveries_without_minutes_are_counted():
+    rows = [row(22), row(22, minutes=None), row(22, state="open", minutes=None)]
+    [hanoi, *_] = summary(rows, DAY)
+    assert (hanoi.orders, hanoi.delivered, hanoi.unknown) == (3, 2, 1)
+
+
 def test_each_line_is_a_row_or_a_note(tmp_path):
     path = tmp_path / "x.csv"
     path.write_text(
         "code;driver;state;minutes\\n"
         "SM-1; An ;delivered;60\\nSM-1;An;delivered;60\\nSM-1;An;open;\\n"
-        "SM-2;An;lost;\\nSM-3;An;delivered;1.5\\nx;An;open;\\nSM-4;An;open;;?\\n",
+        "SM-2;An;lost;\\n\\nSM-3;An;delivered;1.5\\nx;An;open;\\nSM-4;An;open;;?\\n",
         encoding="utf-8",
     )
     rows, notes = read_rows("HN", DAY, path)
     assert rows == [row(22)]
     assert [note.split(":")[0] for note in notes] == [
-        f"x.csv, line {n}" for n in (4, 5, 6, 7, 8)
+        f"x.csv, line {n}" for n in (4, 5, 7, 8, 9)
     ]
     path.write_text("a;b\\n1;2\\n")
     assert "other columns" in read_rows("HN", DAY, path)[1][0]
 
 
-def test_the_whole_program(tmp_path, capsys):
+@pytest.fixture
+def report(tmp_path, capsys):
+    """⟦writes files, starts the program for a day, gives exit code and output|||ghi tệp, chạy chương trình cho một ngày, trả về mã thoát và phần in ra⟧"""
     folder = tmp_path / "in"
     folder.mkdir()
-    for n, branch in enumerate(("HN", "DN", "HUE"), start=1):
-        text = f"code;driver;state;minutes\\nSM-{n};=1+1;open;\\n"
-        (folder / f"{branch}_2026-12-20.csv").write_text(text)
-    call = [str(folder), "--day", "2026-12-20"]
-    assert morning.main(call) == 0
-    assert capsys.readouterr().out.endswith("sent\\n")
-    assert morning.main(call) == 0
-    assert capsys.readouterr().out.endswith("nothing new\\n")
-    assert morning.main([str(folder), "--day", "2026-12-22"]) == 1
-    assert "no file from HUE" in capsys.readouterr().out
+
+    def report(day, **files):
+        for name, rows in files.items():
+            path = folder / f"{name[:-2]}_2026-12-{name[-2:]}.csv"
+            path.write_text("code;driver;state;minutes\\n" + rows, encoding="utf-8")
+        code = morning.main([str(folder), "--day", f"2026-12-{day}"])
+        return code, capsys.readouterr().out
+
+    return report
+
+
+def test_the_whole_program(report, tmp_path):
+    assert report(12, HN12="SM-1;=1+1;open;\\nbad;;;\\n", DN12="", HUE12="")[0] == 0
+    code, out = report(22)
+    # ⟦ten days old, and still waiting|||đã mười ngày, và vẫn đang chờ⟧
+    assert (code, "2026-12-12 SM-1 HN =1+1" in out) == (1, True)
+    assert "no file from HUE" in out
+    # ⟦an old note is no news|||ghi chú cũ không phải là tin mới⟧
+    assert "HN_2026-12-12.csv" not in out
     sheet = load_workbook(tmp_path / "morning_2026-12-22.xlsx")["Waiting"]
-    assert [cell.value for cell in sheet[2]] == ["2026-12-20", "SM-1", "HN", "=1+1"]
+    assert [cell.value for cell in sheet[2]] == ["2026-12-12", "SM-1", "HN", "=1+1"]
     assert sheet["D2"].data_type == "s"
+
+
+def test_back_to_the_old_numbers_is_news(report):
+    last = [
+        report(22, HN22=f"SM-1;An;delivered;{minutes}\\n")[1].split("\\n")[-2]
+        for minutes in (5, 5, 200, 5)
+    ]
+    assert last == ["sent", "nothing new", "sent", "sent"]
+
+
+def test_no_folder(tmp_path):
     assert morning.main([str(tmp_path / "nowhere"), "--day", "2026-12-22"]) == 3
 `;

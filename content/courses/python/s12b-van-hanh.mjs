@@ -32,7 +32,7 @@ print("folder has where.py:", Path("where.py").exists(),
     h('3. One morning', '3. Một buổi sáng'),
     ma('python', C.APP, 'src/codcheck/app.py'),
     p('Read `morning` from the bottom up. It does not ask “have I run today?” but **calculates the last three days again and sends only what has changed**. This one idea answers nearly all questions of repeating:', 'Hãy đọc `morning` từ dưới lên. Nó không hỏi “hôm nay mình chạy chưa?” mà **tính lại ba ngày gần nhất và chỉ gửi thứ đã thay đổi**. Riêng ý này trả lời gần hết các câu hỏi về chuyện chạy lại:'),
-    ul(['Started twice: the second time every digest is known, nothing goes out.', 'Chạy hai lần: lần hai thì dấu nào cũng đã biết, không gửi gì.'], ['Hue is late: at 06:30 the report says “no file from HUE”, at 08:00 the numbers are different, a new mail goes out. So simply **schedule it three times**.', 'Huế gửi muộn: 06:30 báo cáo ghi “no file from HUE”, 08:00 số đã khác, một thư mới được gửi. Vậy cứ **đặt lịch ba lần**.'], ['The computer was off yesterday: today the day before is among the three days.', 'Hôm qua máy tắt: hôm nay ngày kia vẫn nằm trong ba ngày.'], ['Nobody has sent anything: `yesterday` is always in the list, so silence becomes a report.', 'Không ai gửi gì: `hôm qua` luôn có trong danh sách, nên sự im lặng cũng thành một báo cáo.']),
+    ul(['Started twice: the second time the report says the same as the last mail, nothing goes out.', 'Chạy hai lần: lần hai báo cáo nói y hệt lá thư gần nhất, không gửi gì.'], ['The numbers go 100, 60, 100: three mails. We compare with the **last** mail of this day, not with all of them; otherwise the third would be “already sent”, and the accounts would keep the wrong 60.', 'Số đi 100, 60, rồi 100: ba thư. Ta so với lá thư **gần nhất** của ngày đó, không so với mọi thư từng gửi; nếu không, lần ba sẽ thành “đã gửi rồi”, và kế toán giữ con số 60 sai.'], ['A correction for an old day: `open_days` brings this day back once.', 'Tệp sửa cho một ngày cũ: `open_days` đưa ngày đó trở lại một lần.'], ['Hue is late: at 06:30 the report says “no file from HUE”, at 08:00 the numbers are different, a new mail goes out. So simply **schedule it three times**.', 'Huế gửi muộn: 06:30 báo cáo ghi “no file from HUE”, 08:00 số đã khác, một thư mới được gửi. Vậy cứ **đặt lịch ba lần**.'], ['The computer was off yesterday: today the day before is among the three days.', 'Hôm qua máy tắt: hôm nay ngày kia vẫn nằm trong ba ngày.'], ['Nobody has sent anything: `yesterday` is always in the list, so silence becomes a report.', 'Không ai gửi gì: `hôm qua` luôn có trong danh sách, nên sự im lặng cũng thành một báo cáo.']),
     p('Between sending and remembering remains a gap: if the power fails exactly there, the mail goes out twice. The other order would lose it. You have to choose, and for a report twice is better than never. Why “exactly once” does not exist, and how the outbox pattern handles this for orders and payments, is explained in the course Background Jobs.', 'Giữa gửi và ghi nhớ vẫn còn một khe: mất điện đúng lúc đó thì thư đi hai lần. Làm theo thứ tự ngược lại thì mất thư. Bạn buộc phải chọn, và với báo cáo thì hai lần vẫn hơn không lần nào. Vì sao không có chuyện “đúng một lần”, và mẫu outbox xử lý việc này ra sao với đơn hàng và thanh toán, thì khoá Background Jobs giải thích.'),
     h('4. Only one at a time', '4. Mỗi lúc một lượt'),
     p('A lock file that you create and delete yourself has a famous weakness: the program dies, the file stays, and from then on **every** morning says “already running”. `only_one` borrows the lock of SQLite: it belongs to the process, and the operating system takes it back when the process ends, whatever the reason. Try it with the hardest one:', 'Tệp khoá mà bạn tự tạo rồi tự xoá có một điểm yếu nổi tiếng: chương trình chết, tệp ở lại, và từ đó **sáng nào** cũng “đang chạy rồi”. `only_one` mượn khoá của SQLite: khoá thuộc về tiến trình, và hệ điều hành thu lại khi tiến trình kết thúc, bất kể vì sao. Hãy thử bằng cách chết khó nhất:'),
@@ -73,7 +73,7 @@ other.stdout.close()
     h('5. The command line, and a dress rehearsal', '5. Dòng lệnh, và buổi tổng duyệt'),
     ma('python', C.CLI, 'src/codcheck/cli.py'),
     ma('python', C.BANK_GIA, 'practice_bank.py'),
-    p('`do_run` is the frame around the morning: lock, database and client in one `with`, an exit code, and an `except Exception` that is right for once, because here is the last place at which somebody can still be told. `practice_bank.py` plays the bank; `.env` contains `COD_BANK_KEY=practice`.', '`do_run` là cái khung quanh buổi sáng: khoá, cơ sở dữ liệu và client trong một `with`, một mã thoát, và một `except Exception` mà lần này là đúng chỗ, vì đây là nơi cuối cùng còn báo được cho ai đó. `practice_bank.py` đóng vai ngân hàng; `.env` có `COD_BANK_KEY=practice`.'),
+    p('The working folder `data` belongs on a disk of this computer: the lock of SQLite is not reliable on a network drive. Only the inbox may lie there (`inbox = "//server/cod"`). `do_run` is the frame around the morning: lock, database and client in one `with`, an exit code, and an `except Exception` that is right for once, because here is the last place at which somebody can still be told. `practice_bank.py` plays the bank; `.env` contains `COD_BANK_KEY=practice`.', 'Thư mục làm việc `data` phải nằm trên đĩa của máy này: khoá của SQLite không đáng tin trên ổ mạng. Chỉ hộp thư đến được để ở đó (`inbox = "//server/cod"`). `do_run` là cái khung quanh buổi sáng: khoá, cơ sở dữ liệu và client trong một `with`, một mã thoát, và một `except Exception` mà lần này là đúng chỗ, vì đây là nơi cuối cùng còn báo được cho ai đó. `practice_bank.py` đóng vai ngân hàng; `.env` có `COD_BANK_KEY=practice`.'),
     chay({ id: '12-4-tong-duyet', tep: { ...TAT_CA, 'late_file.py': `
 """⟦08:00: Hanoi has corrected its file.|||08:00: Hà Nội đã sửa tệp.⟧"""
 import os
@@ -89,7 +89,7 @@ SM-104;Binh;90000;returned
 """, encoding="utf-8")
 os.utime(path, (time.time() - 600, time.time() - 600))
 ` }, an: TEN, lenh: ['uv sync -q', 'uv run python make_template.py', 'python3 make_day.py', 'uv run --env-file .env python practice_bank.py codcheck run --today 2026-12-23; echo "exit code $?"', 'uv run --env-file .env python practice_bank.py codcheck run --today 2026-12-23; echo "exit code $?"', 'python3 late_file.py', 'uv run --env-file .env python practice_bank.py codcheck run --today 2026-12-23', 'grep -h "^Subject\\|^To" data/outbox/*.eml'], win: ['uv sync -q', 'uv run python make_template.py', 'python make_day.py', 'uv run --env-file .env python practice_bank.py codcheck run --today 2026-12-23; echo "exit code $LASTEXITCODE"', 'uv run --env-file .env python practice_bank.py codcheck run --today 2026-12-23; echo "exit code $LASTEXITCODE"', 'python late_file.py', 'uv run --env-file .env python practice_bank.py codcheck run --today 2026-12-23', 'Select-String "^Subject|^To" data/outbox/*.eml'] }),
-    p('First run: the report goes out, and because of the price list the exit code is 1 and the administrator gets a mail. Second run: nothing new. After the correction: a second report with one point less to check.', 'Lượt đầu: báo cáo được gửi, và vì tệp bảng giá nên mã thoát là 1, người quản trị nhận một lá thư. Lượt hai: không có gì mới. Sau khi có tệp sửa: báo cáo thứ hai, bớt một chỗ cần xem.'),
+    p('First run: the report goes out, and because of the price list the exit code is 1 and the administrator gets a mail. Second run: nothing new. After the correction: a second report. Binh is fine now, and instead there is the note that HN has changed its file.', 'Lượt đầu: báo cáo được gửi, và vì tệp bảng giá nên mã thoát là 1, người quản trị nhận một lá thư. Lượt hai: không có gì mới. Sau khi có tệp sửa: báo cáo thứ hai. Anh Bình giờ đã ổn, thay vào đó là ghi chú HN đã đổi tệp.'),
     h('6. One command that works from everywhere', '6. Một lệnh chạy được từ bất cứ đâu'),
     chay({ id: '12-4-tu-xa', tep: TAT_CA, an: TEN, lenh: ['uv sync -q', 'uv run python make_template.py', 'mkdir elsewhere', 'cd elsewhere', 'P=$(cd .. && pwd); env -i HOME="$P" "$(command -v uv)" run --project "$P" --env-file "$P/.env" --no-sync codcheck status --config "$P/codcheck.toml"; echo "exit code $?"'], win: ['uv sync -q', 'uv run python make_template.py', '$P = (Get-Location).Path', 'mkdir elsewhere; cd elsewhere', 'uv run --project $P --env-file $P\\.env --no-sync codcheck status --config $P\\codcheck.toml; echo "exit code $LASTEXITCODE"'] }),
     p('Empty environment, foreign folder, and the program finds everything (exit code 1 is right: there has been no good run yet). `--project` says where the project lies, `--no-sync` forbids `uv` to install anything at half past six. With `run` instead of `status` this is the line for the scheduler:', 'Môi trường trống, thư mục lạ, mà chương trình vẫn tìm thấy mọi thứ (mã thoát 1 là đúng: chưa có lượt chạy tốt nào). `--project` nói dự án nằm đâu, `--no-sync` cấm `uv` cài đặt gì lúc sáu rưỡi sáng. Thay `status` bằng `run` là có dòng lệnh cho trình đặt lịch:'),
@@ -116,28 +116,51 @@ Get-ScheduledTaskInfo -TaskName "codcheck"        # LastRunTime, LastTaskResult 
   ],
   lab: { phut: 75, viec: [
     ['Do the dress rehearsal in your project. Then schedule the program really, for a time in three minutes, on the system you have. Check the log, not the screen.', 'Làm buổi tổng duyệt trong dự án của bạn. Rồi đặt lịch chạy thật, vào giờ của ba phút nữa, trên hệ điều hành bạn đang có. Kiểm bằng nhật ký, không nhìn màn hình.'],
-    ['A run that hangs keeps the lock, and all following runs give up politely. Write `run_limited(command, seconds)`: starts the list `command`, waits at most `seconds`, and returns `(exit code, last line of the output)`. Output and errors count together (`stderr=subprocess.STDOUT`). If the time is over, the program is killed and the result is `(124, "stopped after 1 s")`.', 'Một lượt chạy bị treo thì vẫn giữ khoá, và mọi lượt sau lịch sự bỏ cuộc. Viết `run_limited(command, seconds)`: khởi động danh sách `command`, chờ nhiều nhất `seconds` giây, trả về `(mã thoát, dòng cuối của phần in ra)`. Phần in ra và phần báo lỗi tính chung (`stderr=subprocess.STDOUT`). Hết giờ thì chương trình bị dừng hẳn và kết quả là `(124, "stopped after 1 s")`.'],
+    ['A run that hangs keeps the lock, and all following runs give up politely. Write `run_limited(command, seconds)`: starts the list `command`, waits at most `seconds`, and returns `(exit code, last line of the output)`. Output and errors count together (`stderr=subprocess.STDOUT`). If the time is over, the program is killed **together with everything it has started**, and the result is `(124, "stopped after 1 s")`. This matters here: `uv run codcheck` consists of two programs, and if you kill only `uv`, Python goes on and keeps the lock. On macOS and Linux `Popen(…, start_new_session=True)` puts the whole family into one group, and `os.killpg(process.pid, signal.SIGKILL)` ends it; on Windows `taskkill /F /T /PID …` does this.', 'Một lượt chạy bị treo thì vẫn giữ khoá, và mọi lượt sau lịch sự bỏ cuộc. Viết `run_limited(command, seconds)`: khởi động danh sách `command`, chờ nhiều nhất `seconds` giây, trả về `(mã thoát, dòng cuối của phần in ra)`. Phần in ra và phần báo lỗi tính chung (`stderr=subprocess.STDOUT`). Hết giờ thì chương trình bị dừng **cùng mọi thứ nó đã khởi động**, và kết quả là `(124, "stopped after 1 s")`. Ở đây chuyện này rất quan trọng: `uv run codcheck` gồm hai chương trình, chỉ dừng `uv` thì Python vẫn chạy tiếp và giữ khoá. Trên macOS và Linux, `Popen(…, start_new_session=True)` gom cả nhà vào một nhóm, và `os.killpg(process.pid, signal.SIGKILL)` dừng cả nhóm; trên Windows thì `taskkill /F /T /PID …` làm việc đó.'],
   ], dat: ['the log contains a run that you did not start by hand, and `run_limited` gives the output below.', 'nhật ký có một lượt chạy mà bạn không tự bấm, và `run_limited` ra đúng kết quả bên dưới.'],
   giai: [chay({ id: '12-4-lab', tep: { 'run_limited.py': `
+import os
+import signal
 import subprocess
 import sys
 
 
+def stop_all(process: subprocess.Popen) -> None:
+    if sys.platform == "win32":
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(process.pid)],
+                       capture_output=True)
+    else:
+        os.killpg(process.pid, signal.SIGKILL)
+
+
 def run_limited(command: list[str], seconds: float) -> tuple[int, str]:
+    process = subprocess.Popen(command, stdout=subprocess.PIPE,
+                               stderr=subprocess.STDOUT, encoding="utf-8",
+                               start_new_session=True)
     try:
-        done = subprocess.run(command, timeout=seconds, stdout=subprocess.PIPE,
-                              stderr=subprocess.STDOUT, encoding="utf-8")
-    except subprocess.TimeoutExpired:             # ⟦run() has already killed it|||run() đã dừng nó rồi⟧
+        output, _ = process.communicate(timeout=seconds)
+    except subprocess.TimeoutExpired:
+        stop_all(process)
+        process.communicate()                     # ⟦collect the dead process|||dọn tiến trình đã chết⟧
         return 124, f"stopped after {seconds} s"
-    lines = done.stdout.splitlines()
-    return done.returncode, lines[-1] if lines else ""
+    lines = output.splitlines()
+    return process.returncode, lines[-1] if lines else ""
 
 
 #---
+import time
+from pathlib import Path
+
 for program in ("print('one'); print('two')", "raise SystemExit(3)",
-                "import sys; print('out', flush=True); sys.exit('no bank')",
-                "import time; time.sleep(30)"):
-    print(run_limited([sys.executable, "-c", program], seconds=1))
+                "import sys; print('out', flush=True); sys.exit('no bank')"):
+    print(run_limited([sys.executable, "-c", program], seconds=20))
+# ⟦like uv: starts another program and waits for it|||giống uv: khởi động chương trình khác rồi chờ⟧
+CHILD = "import time, pathlib; time.sleep(3); pathlib.Path('alive.txt').touch()"
+parent = ("import subprocess, sys; "
+          f"subprocess.run([sys.executable, '-c', {CHILD!r}])")
+print(run_limited([sys.executable, "-c", parent], seconds=1))
+time.sleep(3)
+print("the child went on:", Path("alive.txt").exists())
 ` }, lenh: 'python3 run_limited.py' }), p('124 is the number that the Linux command `timeout` uses for the same thing. The command is a **list**: no shell in between, so a file called `a; rm -rf x` is only a strange name.', '124 là con số mà lệnh `timeout` của Linux dùng cho cùng chuyện này. Lệnh là một **danh sách**: không có shell đứng giữa, nên một tệp tên `a; rm -rf x` cũng chỉ là cái tên lạ.')] },
   tu: [['scheduler', 'The program that starts others at fixed times.', 'Chương trình khởi động chương trình khác theo giờ.', 'trình đặt lịch'], ['idempotent', 'Doing it twice has the same effect as once.', 'Làm hai lần cũng như một lần.', 'làm lại không sao'], ['stale lock', 'A lock whose owner is dead.', 'Khoá mà chủ của nó đã chết.', 'khoá mồ côi']],
   chot: [['Test with an empty environment and from a foreign folder.', 'Thử với môi trường trống và từ thư mục lạ.'], ['Calculate again, send only what is new, then you may run as often as you like.', 'Tính lại, chỉ gửi thứ mới, khi đó chạy bao nhiêu lần cũng được.'], ['Let the operating system hold the lock.', 'Để hệ điều hành giữ khoá.'], ['Each run needs a time limit.', 'Lượt chạy nào cũng cần giới hạn thời gian.']],
@@ -171,7 +194,7 @@ const B5 = bai({
     bay(['the alarm that rings every day', 'chuông báo ngày nào cũng kêu'], 'Three weeks long the mail “codcheck needs help” comes each morning because of the same price list. In the fourth week it is filtered into a folder, and in the fifth the bank key expires. An alarm must mean: somebody has to do something **today**. Therefore a refused file is moved away and reported once, not every morning.', 'Ba tuần liền sáng nào cũng có thư “codcheck needs help” vì cùng một tệp bảng giá. Tuần thứ tư thư bị lọc vào một thư mục, tuần thứ năm khoá ngân hàng hết hạn. Báo động phải có nghĩa là: **hôm nay** ai đó phải làm gì. Vì vậy tệp bị từ chối được dời đi và báo một lần, không báo mỗi sáng.'),
     kexau('An alarm by mail is a list of your weak points: “bank: status 401, key …”. Whoever reads along in the mailbox knows when the check is blind and takes money on this day.\nDefence: no keys, no addresses with keys and no personal data in logs and alarms (Lesson 8.3); send alarms only to people who can act; and look at the days on which the check did **not** run especially carefully afterwards.', 'Thư báo động là danh sách điểm yếu của bạn: “bank: status 401, key …”. Ai đọc ké được hộp thư thì biết hôm nào phép kiểm bị mù, và lấy tiền đúng hôm đó.\nCách phòng: không để khoá, địa chỉ có khoá hay dữ liệu cá nhân trong nhật ký và báo động (Bài 8.3); chỉ gửi báo động cho người xử lý được; và những ngày phép kiểm **không** chạy thì về sau phải xem lại đặc biệt kỹ.'),
     h('Appendix: the tests', 'Phụ lục: bộ test'),
-    p('Fifty tests together with those of 12.1. They need neither network nor mail server and take about a second. Compare them with your own: which case had you not thought of?', 'Năm mươi test, tính cả test của 12.1. Chúng không cần mạng, không cần máy chủ thư, và chạy khoảng một giây. Hãy so với bộ test của bạn: ca nào bạn chưa nghĩ tới?'),
+    p('Sixty-six tests together with those of 12.1. They need neither network nor mail server and take about a second. Compare them with your own: which case had you not thought of?', 'Sáu mươi sáu test, tính cả test của 12.1. Chúng không cần mạng, không cần máy chủ thư, và chạy khoảng một giây. Hãy so với bộ test của bạn: ca nào bạn chưa nghĩ tới?'),
     ma('python', C.TEST_INBOX, 'tests/test_inbox.py'),
     ma('python', C.TEST_BANK, 'tests/test_bank.py'),
     ma('python', C.TEST_REPORT, 'tests/test_report.py'),

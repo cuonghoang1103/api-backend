@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Khoá Python Chương 12 — kế toán giữ con số sai sau 100, 70, 100; một tệp lạ chặn cả buổi sáng (PYTHONCH122312)
+- **Triệu chứng:** codcheck: chi nhánh gửi 100, sửa nhầm 70, gửi lại 100 thì báo cáo cuối vẫn là 70; tệp gõ nhầm năm 2027 chiếm chỗ "ba ngày gần nhất" mãi; tệp sửa cho ngày cũ bị cất im lặng; CSV hỏng nháy làm chương trình dừng sáng nào cũng vậy; `120.00` đọc thành 120; trên Windows thiếu múi giờ nên không khởi động. Lab 12.6: đơn chờ quá bảy ngày biến mất, ngày 30/2 và tệp không phải UTF-8 làm văng lỗi. `run_limited` chỉ dừng `uv`, Python con vẫn chạy và giữ khoá.
+- **Nguyên nhân:** `_cod.mjs`, `_bao-cao-sang.mjs`, `s12b-van-hanh.mjs`: so với "mọi lần từng thấy" thay vì lần gần nhất; lọc theo ba ngày lớn nhất; chỉ bắt `ValueError` mà quên `csv.Error`; tin Pydantic đọc số; quên `tzdata`; `subprocess.run(timeout=)` chỉ giết con trực tiếp.
+- **Cách sửa:** tệp tới sau cùng luôn được tính, báo cáo so với lá thư gần nhất; bảng `open_days` ghi cùng giao dịch; từ chối ngày tương lai; mọi lỗi của một tệp thành `Refused`; `whole_dong` từ chối số mập mờ; thêm `tzdata`; giết cả nhóm tiến trình. Thêm 16 test cho codcheck (66), 7 test cho lab (20). Đề Code Lab 12.4 đổi luật theo.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** "đã từng thấy" không bằng "lần gần nhất thấy"; hãy thử dãy A, B, A với mọi thứ có trí nhớ.
+
 ### 23/12/2026 — Khoá Python Chương 11 — kết luận về một công ty từ số liệu bịa, và câu "có khác biệt" khi chỉ là tình cờ (PYTHONCH112312)
 - **Triệu chứng:** bài 11.3 viết "Quản lý nói đúng" từ bảng tính trên số giao hàng bịa; lời giải `sentence` báo "trễ hơn vào ngày mưa" ở 42 tới 70% số thành phố dù mưa không ảnh hưởng gì (3 ngày mỗi bên, ngưỡng 2 điểm). Mã `rainlate` còn: tên tệp đệm thiếu toạ độ, câu trả lời nén hỏng làm sập cả lô, `1.000` đơn đọc thành 1, đơn ngoài khoảng ngày bị bỏ im lặng.
 - **Nguyên nhân:** `s11-du-an.mjs`, `_rainlate.mjs`: lời văn quên nguồn số liệu; ngưỡng tự chọn mà chưa thử trên dữ liệu không có ảnh hưởng; bắt `TransportError` trong khi `DecodingError` là nhánh khác của `RequestError`.

@@ -2142,17 +2142,17 @@
   ]
  },
  "12-1-do": {
-  "bam": "066a87dd0cd34b",
+  "bam": "3e0915e9048220",
   "ra": [
-   "$ uv sync -q\n$ uv run pytest -q\n…\nFAILED tests/test_check.py::test_one_driver[money without orders] - ValueErro...\nFAILED tests/test_check.py::test_one_driver[returned brings no money] - Value...\nFAILED tests/test_check.py::test_one_driver[the same order twice] - ValueErro...\nFAILED tests/test_check.py::test_twice_but_different_needs_a_person - ValueEr...\nFAILED tests/test_check.py::test_drivers_do_not_mix - AssertionError: assert ...\n10 failed in …s",
-   "$ uv sync -q\n$ uv run pytest -q\n…\nFAILED tests/test_check.py::test_one_driver[money without orders] - ValueErro...\nFAILED tests/test_check.py::test_one_driver[returned brings no money] - Value...\nFAILED tests/test_check.py::test_one_driver[the same order twice] - ValueErro...\nFAILED tests/test_check.py::test_twice_but_different_needs_a_person - ValueEr...\nFAILED tests/test_check.py::test_drivers_do_not_mix - AssertionError: assert ...\n10 failed in …s"
+   "$ uv sync -q\n$ uv run pytest -q\n…\nFAILED tests/test_check.py::test_one_driver[returned brings no money] - Value...\nFAILED tests/test_check.py::test_one_driver[cancelled brings no money] - Valu...\nFAILED tests/test_check.py::test_one_driver[the same order twice] - ValueErro...\nFAILED tests/test_check.py::test_twice_but_different_needs_a_person - ValueEr...\nFAILED tests/test_check.py::test_drivers_do_not_mix - AssertionError: assert ...\n11 failed in …s",
+   "$ uv sync -q\n$ uv run pytest -q\n…\nFAILED tests/test_check.py::test_one_driver[returned brings no money] - Value...\nFAILED tests/test_check.py::test_one_driver[cancelled brings no money] - Valu...\nFAILED tests/test_check.py::test_one_driver[the same order twice] - ValueErro...\nFAILED tests/test_check.py::test_twice_but_different_needs_a_person - ValueEr...\nFAILED tests/test_check.py::test_drivers_do_not_mix - AssertionError: assert ...\n11 failed in …s"
   ]
  },
  "12-1-xanh": {
-  "bam": "86dc835493e6a5",
+  "bam": "e68cea7d88f1f7",
   "ra": [
-   "$ uv sync -q\n$ uv run pytest -q\n..........                                                               [100%]\n10 passed in …s",
-   "$ uv sync -q\n$ uv run pytest -q\n..........                                                               [100%]\n10 passed in …s"
+   "$ uv sync -q\n$ uv run pytest -q\n...........                                                              [100%]\n11 passed in …s",
+   "$ uv sync -q\n$ uv run pytest -q\n...........                                                              [100%]\n11 passed in …s"
   ]
  },
  "12-1-lab": {
@@ -2163,10 +2163,10 @@
   ]
  },
  "12-2-gom": {
-  "bam": "388bf757ed7a72",
+  "bam": "9c5e8581e70c76",
   "ra": [
-   "$ uv sync -q\n$ python3 make_day.py\n['DN_2026-12-22.csv', 'HN_2026-12-22.csv', 'mail.eml', 'price list.csv']\n$ uv run python try_inbox.py\nrun 1 ['DN', 'HN', 'HUE'] 7 orders, refused: [\"'price list.csv' is not a name like HN_2026-12-22.csv\"]\nrun 2 ['DN', 'HN', 'HUE'] 7 orders, refused: []\nin/ []\ndone/ ['DN_2026-12-22.csv', 'HN_2026-12-22.csv', 'mail.eml']\nfailed/ ['price list.csv', 'price list.csv.txt']",
-   "$ uv sync -q\n$ python3 make_day.py\n['DN_2026-12-22.csv', 'HN_2026-12-22.csv', 'mail.eml', 'price list.csv']\n$ uv run python try_inbox.py\nrun 1 ['DN', 'HN', 'HUE'] 7 orders, refused: [\"'price list.csv' is not a name like HN_2026-12-22.csv\"]\nrun 2 ['DN', 'HN', 'HUE'] 7 orders, refused: []\nin/ []\ndone/ ['DN_2026-12-22.csv', 'HN_2026-12-22.csv', 'mail.eml']\nfailed/ ['price list.csv', 'price list.csv.txt']"
+   "$ uv sync -q\n$ python3 make_day.py\n['DN_2026-12-22.csv', 'HN_2026-12-22.csv', 'mail.eml', 'price list.csv']\n$ uv run python try_inbox.py\n'price list.csv' is not a name like HN_2026-12-22.csv\nrun 1 {'DN': 1, 'HN': 1, 'HUE': 1} 7 orders, refused: [\"'price list.csv' is not a name like HN_2026-12-22.csv\"]\nrun 2 {'DN': 1, 'HN': 1, 'HUE': 1} 7 orders, refused: []\nin/ []\ndone/ ['DN_2026-12-22.csv', 'HN_2026-12-22.csv', 'mail.eml']\nfailed/ ['price list.csv', 'price list.csv.txt']",
+   "$ uv sync -q\n$ python3 make_day.py\n['DN_2026-12-22.csv', 'HN_2026-12-22.csv', 'mail.eml', 'price list.csv']\n$ uv run python try_inbox.py\n'price list.csv' is not a name like HN_2026-12-22.csv\nrun 1 {'DN': 1, 'HN': 1, 'HUE': 1} 7 orders, refused: [\"'price list.csv' is not a name like HN_2026-12-22.csv\"]\nrun 2 {'DN': 1, 'HN': 1, 'HUE': 1} 7 orders, refused: []\nin/ []\ndone/ ['DN_2026-12-22.csv', 'HN_2026-12-22.csv', 'mail.eml']\nfailed/ ['price list.csv', 'price list.csv.txt']"
   ]
  },
  "12-2-lab": {
@@ -2177,14 +2177,14 @@
   ]
  },
  "12-3-bao-cao": {
-  "bam": "2ae509ba1386d8",
+  "bam": "d5c92b80d3ba6d",
   "ra": [
    "$ uv sync -q\n$ uv run python make_template.py\n$ uv run python try_report.py\n--- COD\n['Cash on delivery']\n['Day', datetime.datetime(2026, 12, 22, 0, 0)]\n['Expected', '=SUM(C7:C500)', 'computed:', 550000]\n['Paid', '=SUM(D7:D500)', 'computed:', 450000]\n['Driver', 'Orders', 'Expected', 'Paid', 'Difference', 'Result']\n['An', 2, 300000, 300000, 0, 'ok']\n['Binh', 1, 200000, 150000, -50000, 'short']\n['=1+1', 1, 50000, 0, -50000, 'nothing paid']\n--- To check\n['Please have a look']\n['no file from HUE']\n['Binh: short, -50,000']\n['=1+1: nothing paid, -50,000']\n#,##0 hair s",
    "$ uv sync -q\n$ uv run python make_template.py\n$ uv run python try_report.py\n--- COD\n['Cash on delivery']\n['Day', datetime.datetime(2026, 12, 22, 0, 0)]\n['Expected', '=SUM(C7:C500)', 'computed:', 550000]\n['Paid', '=SUM(D7:D500)', 'computed:', 450000]\n['Driver', 'Orders', 'Expected', 'Paid', 'Difference', 'Result']\n['An', 2, 300000, 300000, 0, 'ok']\n['Binh', 1, 200000, 150000, -50000, 'short']\n['=1+1', 1, 50000, 0, -50000, 'nothing paid']\n--- To check\n['Please have a look']\n['no file from HUE']\n['Binh: short, -50,000']\n['=1+1: nothing paid, -50,000']\n#,##0 hair s"
   ]
  },
  "12-3-lab": {
-  "bam": "2651ea8da5bef5",
+  "bam": "3de33c01ee09d5",
   "ra": [
    "$ uv sync -q\n$ uv run python problems.py\n[]\n['C9 is no number', 'the column gives 350,000 instead of 400,000']\n[]\n['rows down to 501, the formula ends at 500']\n[]",
    "$ uv sync -q\n$ uv run python problems.py\n[]\n['C9 is no number', 'the column gives 350,000 instead of 400,000']\n[]\n['rows down to 501, the formula ends at 500']\n[]"
@@ -2198,59 +2198,59 @@
   ]
  },
  "12-4-khoa": {
-  "bam": "71fab58ebf26c0",
+  "bam": "8e754dc7e1cbb8",
   "ra": [
    "$ uv sync -q\n$ uv run python try_lock.py\nwhile the other works: another run is still going on\nafter its sudden death: free",
    "$ uv sync -q\n$ uv run python try_lock.py\nwhile the other works: another run is still going on\nafter its sudden death: free"
   ]
  },
  "12-4-tong-duyet": {
-  "bam": "5011832dbba032",
+  "bam": "1f835dc7e77d00",
   "ra": [
-   "$ uv sync -q\n$ uv run python make_template.py\n$ python3 make_day.py\n['DN_2026-12-22.csv', 'HN_2026-12-22.csv', 'mail.eml', 'price list.csv']\n$ uv run --env-file .env python practice_bank.py codcheck run --today 2026-12-23; echo \"exit code $?\"\n2026-12-23 06:30:02,118 INFO 2026-12-22 sent\n2026-12-23 06:30:02,118 ERROR 'price list.csv' is not a name like HN_2026-12-22.csv\n2026-12-23 06:30:02,118 INFO finished with code 1\nexit code 1\n$ uv run --env-file .env python practice_bank.py codcheck run --today 2026-12-23; echo \"exit code $?\"\n2026-12-23 06:30:02,118 INFO 2026-12-22 nothing new\n2026-12-23 06:30:02,118 INFO finished with code 0\nexit code 0\n$ python3 late_file.py\n$ uv run --env-file .env python practice_bank.py codcheck run --today 2026-12-23\n2026-12-23 06:30:02,118 INFO 2026-12-22 sent\n2026-12-23 06:30:02,118 INFO finished with code 0\n$ grep -h \"^Subject\\|^To\" data/outbox/*.eml\nTo: hoa@saomai.example\nSubject: COD 2026-12-22: 2 to check\nTo: it@saomai.example\nSubject: codcheck needs help\nTo: hoa@saomai.example\nSubject: COD 2026-12-22: 1 to check",
-   "$ uv sync -q\n$ uv run python make_template.py\n$ python3 make_day.py\n['DN_2026-12-22.csv', 'HN_2026-12-22.csv', 'mail.eml', 'price list.csv']\n$ uv run --env-file .env python practice_bank.py codcheck run --today 2026-12-23; echo \"exit code $?\"\n2026-12-23 06:30:02,118 INFO 2026-12-22 sent\n2026-12-23 06:30:02,118 ERROR 'price list.csv' is not a name like HN_2026-12-22.csv\n2026-12-23 06:30:02,118 INFO finished with code 1\nexit code 1\n$ uv run --env-file .env python practice_bank.py codcheck run --today 2026-12-23; echo \"exit code $?\"\n2026-12-23 06:30:02,118 INFO 2026-12-22 nothing new\n2026-12-23 06:30:02,118 INFO finished with code 0\nexit code 0\n$ python3 late_file.py\n$ uv run --env-file .env python practice_bank.py codcheck run --today 2026-12-23\n2026-12-23 06:30:02,118 INFO 2026-12-22 sent\n2026-12-23 06:30:02,118 INFO finished with code 0\n$ grep -h \"^Subject\\|^To\" data/outbox/*.eml\nTo: hoa@saomai.example\nSubject: COD 2026-12-22: 2 to check\nTo: it@saomai.example\nSubject: codcheck needs help\nTo: hoa@saomai.example\nSubject: COD 2026-12-22: 1 to check"
+   "$ uv sync -q\n$ uv run python make_template.py\n$ python3 make_day.py\n['DN_2026-12-22.csv', 'HN_2026-12-22.csv', 'mail.eml', 'price list.csv']\n$ uv run --env-file .env python practice_bank.py codcheck run --today 2026-12-23; echo \"exit code $?\"\n2026-12-23 06:30:02,118 ERROR 'price list.csv' is not a name like HN_2026-12-22.csv\n2026-12-23 06:30:02,118 INFO 2026-12-22 sent\n2026-12-23 06:30:02,118 INFO finished with code 1\nexit code 1\n$ uv run --env-file .env python practice_bank.py codcheck run --today 2026-12-23; echo \"exit code $?\"\n2026-12-23 06:30:02,118 INFO 2026-12-22 nothing new\n2026-12-23 06:30:02,118 INFO finished with code 0\nexit code 0\n$ python3 late_file.py\n$ uv run --env-file .env python practice_bank.py codcheck run --today 2026-12-23\n2026-12-23 06:30:02,118 INFO 2026-12-22 sent\n2026-12-23 06:30:02,118 INFO finished with code 0\n$ grep -h \"^Subject\\|^To\" data/outbox/*.eml\nTo: hoa@saomai.example\nSubject: COD 2026-12-22: 2 to check\nTo: it@saomai.example\nSubject: codcheck needs help\nTo: hoa@saomai.example\nSubject: COD 2026-12-22: 2 to check",
+   "$ uv sync -q\n$ uv run python make_template.py\n$ python3 make_day.py\n['DN_2026-12-22.csv', 'HN_2026-12-22.csv', 'mail.eml', 'price list.csv']\n$ uv run --env-file .env python practice_bank.py codcheck run --today 2026-12-23; echo \"exit code $?\"\n2026-12-23 06:30:02,118 ERROR 'price list.csv' is not a name like HN_2026-12-22.csv\n2026-12-23 06:30:02,118 INFO 2026-12-22 sent\n2026-12-23 06:30:02,118 INFO finished with code 1\nexit code 1\n$ uv run --env-file .env python practice_bank.py codcheck run --today 2026-12-23; echo \"exit code $?\"\n2026-12-23 06:30:02,118 INFO 2026-12-22 nothing new\n2026-12-23 06:30:02,118 INFO finished with code 0\nexit code 0\n$ python3 late_file.py\n$ uv run --env-file .env python practice_bank.py codcheck run --today 2026-12-23\n2026-12-23 06:30:02,118 INFO 2026-12-22 sent\n2026-12-23 06:30:02,118 INFO finished with code 0\n$ grep -h \"^Subject\\|^To\" data/outbox/*.eml\nTo: hoa@saomai.example\nSubject: COD 2026-12-22: 2 to check\nTo: it@saomai.example\nSubject: codcheck needs help\nTo: hoa@saomai.example\nSubject: COD 2026-12-22: 2 to check"
   ]
  },
  "12-4-tu-xa": {
-  "bam": "efdfce8cd293f9",
+  "bam": "8f3585ba9d1e3f",
   "ra": [
    "$ uv sync -q\n$ uv run python make_template.py\n$ mkdir elsewhere\n$ cd elsewhere\n$ P=$(cd .. && pwd); env -i HOME=\"$P\" \"$(command -v uv)\" run --project \"$P\" --env-file \"$P/.env\" --no-sync codcheck status --config \"$P/codcheck.toml\"; echo \"exit code $?\"\nno good run yet\nexit code 1",
    "$ uv sync -q\n$ uv run python make_template.py\n$ mkdir elsewhere\n$ cd elsewhere\n$ P=$(cd .. && pwd); env -i HOME=\"$P\" \"$(command -v uv)\" run --project \"$P\" --env-file \"$P/.env\" --no-sync codcheck status --config \"$P/codcheck.toml\"; echo \"exit code $?\"\nno good run yet\nexit code 1"
   ]
  },
  "12-4-lab": {
-  "bam": "9c2fa62274a5ef",
+  "bam": "09318a621e9a4d",
   "ra": [
-   "$ python3 run_limited.py\n(0, 'two')\n(3, '')\n(1, 'no bank')\n(124, 'stopped after 1 s')",
-   "$ python3 run_limited.py\n(0, 'two')\n(3, '')\n(1, 'no bank')\n(124, 'stopped after 1 s')"
+   "$ python3 run_limited.py\n(0, 'two')\n(3, '')\n(1, 'no bank')\n(124, 'stopped after 1 s')\nthe child went on: False",
+   "$ python3 run_limited.py\n(0, 'two')\n(3, '')\n(1, 'no bank')\n(124, 'stopped after 1 s')\nthe child went on: False"
   ]
  },
  "12-5-tu-kiem": {
-  "bam": "03fc7467b07d08",
+  "bam": "f1b2bda9964a74",
   "ra": [
-   "$ uv sync -q\n$ uv run python make_template.py\n$ python3 make_day.py\n['DN_2026-12-22.csv', 'HN_2026-12-22.csv', 'mail.eml', 'price list.csv']\n$ uv run codcheck status; echo \"exit code $?\"\nno good run yet\nexit code 1\n$ uv run python practice_bank.py codcheck doctor; echo \"exit code $?\"\nMISSING variable COD_BANK_KEY\nok      can write to data/\nMISSING bank: status 401\nexit code 1\n$ uv run --env-file .env python practice_bank.py codcheck doctor; echo \"exit code $?\"\nok      variable COD_BANK_KEY\nok      can write to data/\nok      the bank answers\nexit code 0\n$ uv run --env-file .env python practice_bank.py codcheck run --today 2026-12-23 2> screen.txt\n$ uv run --env-file .env python practice_bank.py codcheck run --today 2026-12-23 2> screen.txt\n$ cat data/codcheck.log\n2026-12-23 06:30:02,118 INFO 2026-12-22 sent\n2026-12-23 06:30:02,118 ERROR 'price list.csv' is not a name like HN_2026-12-22.csv\n2026-12-23 06:30:02,118 INFO finished with code 1\n2026-12-23 06:30:02,118 INFO 2026-12-22 nothing new\n2026-12-23 06:30:02,118 INFO finished with code 0\n$ uv run codcheck status; echo \"exit code $?\"\nlast good run 0 h ago, 0 waiting, 1 refused\nexit code 0",
-   "$ uv sync -q\n$ uv run python make_template.py\n$ python3 make_day.py\n['DN_2026-12-22.csv', 'HN_2026-12-22.csv', 'mail.eml', 'price list.csv']\n$ uv run codcheck status; echo \"exit code $?\"\nno good run yet\nexit code 1\n$ uv run python practice_bank.py codcheck doctor; echo \"exit code $?\"\nMISSING variable COD_BANK_KEY\nok      can write to data/\nMISSING bank: status 401\nexit code 1\n$ uv run --env-file .env python practice_bank.py codcheck doctor; echo \"exit code $?\"\nok      variable COD_BANK_KEY\nok      can write to data/\nok      the bank answers\nexit code 0\n$ uv run --env-file .env python practice_bank.py codcheck run --today 2026-12-23 2> screen.txt\n$ uv run --env-file .env python practice_bank.py codcheck run --today 2026-12-23 2> screen.txt\n$ cat data/codcheck.log\n2026-12-23 06:30:02,118 INFO 2026-12-22 sent\n2026-12-23 06:30:02,118 ERROR 'price list.csv' is not a name like HN_2026-12-22.csv\n2026-12-23 06:30:02,118 INFO finished with code 1\n2026-12-23 06:30:02,118 INFO 2026-12-22 nothing new\n2026-12-23 06:30:02,118 INFO finished with code 0\n$ uv run codcheck status; echo \"exit code $?\"\nlast good run 0 h ago, 0 waiting, 1 refused\nexit code 0"
+   "$ uv sync -q\n$ uv run python make_template.py\n$ python3 make_day.py\n['DN_2026-12-22.csv', 'HN_2026-12-22.csv', 'mail.eml', 'price list.csv']\n$ uv run codcheck status; echo \"exit code $?\"\nno good run yet\nexit code 1\n$ uv run python practice_bank.py codcheck doctor; echo \"exit code $?\"\nMISSING variable COD_BANK_KEY\nok      can write to data/\nMISSING bank: status 401\nexit code 1\n$ uv run --env-file .env python practice_bank.py codcheck doctor; echo \"exit code $?\"\nok      variable COD_BANK_KEY\nok      can write to data/\nok      the bank answers\nexit code 0\n$ uv run --env-file .env python practice_bank.py codcheck run --today 2026-12-23 2> screen.txt\n$ uv run --env-file .env python practice_bank.py codcheck run --today 2026-12-23 2> screen.txt\n$ cat data/codcheck.log\n2026-12-23 06:30:02,118 ERROR 'price list.csv' is not a name like HN_2026-12-22.csv\n2026-12-23 06:30:02,118 INFO 2026-12-22 sent\n2026-12-23 06:30:02,118 INFO finished with code 1\n2026-12-23 06:30:02,118 INFO 2026-12-22 nothing new\n2026-12-23 06:30:02,118 INFO finished with code 0\n$ uv run codcheck status; echo \"exit code $?\"\nlast good run 0 h ago, 0 waiting, 1 refused\nexit code 0",
+   "$ uv sync -q\n$ uv run python make_template.py\n$ python3 make_day.py\n['DN_2026-12-22.csv', 'HN_2026-12-22.csv', 'mail.eml', 'price list.csv']\n$ uv run codcheck status; echo \"exit code $?\"\nno good run yet\nexit code 1\n$ uv run python practice_bank.py codcheck doctor; echo \"exit code $?\"\nMISSING variable COD_BANK_KEY\nok      can write to data/\nMISSING bank: status 401\nexit code 1\n$ uv run --env-file .env python practice_bank.py codcheck doctor; echo \"exit code $?\"\nok      variable COD_BANK_KEY\nok      can write to data/\nok      the bank answers\nexit code 0\n$ uv run --env-file .env python practice_bank.py codcheck run --today 2026-12-23 2> screen.txt\n$ uv run --env-file .env python practice_bank.py codcheck run --today 2026-12-23 2> screen.txt\n$ cat data/codcheck.log\n2026-12-23 06:30:02,118 ERROR 'price list.csv' is not a name like HN_2026-12-22.csv\n2026-12-23 06:30:02,118 INFO 2026-12-22 sent\n2026-12-23 06:30:02,118 INFO finished with code 1\n2026-12-23 06:30:02,118 INFO 2026-12-22 nothing new\n2026-12-23 06:30:02,118 INFO finished with code 0\n$ uv run codcheck status; echo \"exit code $?\"\nlast good run 0 h ago, 0 waiting, 1 refused\nexit code 0"
   ]
  },
  "12-5-test": {
-  "bam": "edfc9885fb17f7",
+  "bam": "29a0b9bc863dc5",
   "ra": [
-   "$ uv sync -q\n$ uv run python make_template.py\n$ uv run ruff check\nAll checks passed!\n$ uv run pyright\n0 errors, 0 warnings, 0 informations\n$ uv run pytest -q\n..................................................                       [100%]\n50 passed in …s",
-   "$ uv sync -q\n$ uv run python make_template.py\n$ uv run ruff check\nAll checks passed!\n$ uv run pyright\n0 errors, 0 warnings, 0 informations\n$ uv run pytest -q\n..................................................                       [100%]\n50 passed in …s"
+   "$ uv sync -q\n$ uv run python make_template.py\n$ uv run ruff check\nAll checks passed!\n$ uv run pyright\n0 errors, 0 warnings, 0 informations\n$ uv run pytest -q\n..................................................................       [100%]\n66 passed in …s",
+   "$ uv sync -q\n$ uv run python make_template.py\n$ uv run ruff check\nAll checks passed!\n$ uv run pyright\n0 errors, 0 warnings, 0 informations\n$ uv run pytest -q\n..................................................................       [100%]\n66 passed in …s"
   ]
  },
  "12-5-lab": {
-  "bam": "239fb11bcdf5b3",
+  "bam": "f846e4ac6bb936",
   "ra": [
    "$ uv sync -q\n$ uv run python differences.py\n[]\nCOD!B2: 200000 -> 150000\nCOD!C2: None -> short\nCOD!A3: None -> Chi\nCOD!B3: None -> 1\nsheet Notes is missing\nsheet Extra is new",
    "$ uv sync -q\n$ uv run python differences.py\n[]\nCOD!B2: 200000 -> 150000\nCOD!C2: None -> short\nCOD!A3: None -> Chi\nCOD!B3: None -> 1\nsheet Notes is missing\nsheet Extra is new"
   ]
  },
  "12-6-lab": {
-  "bam": "6a2c9786708256",
+  "bam": "6e219c41188726",
   "ra": [
-   "$ python3 make_week.py\n28 files\n$ python3 morning.py in --day 2026-12-22; echo \"exit code $?\"\nMorning report for 2026-12-22\n\n     branch     orders  delivered no minutes       late      usual\n         HN         19         19          0      47.4%       8.5%\n         DN         18         16          1       0.0%      10.5%\n        HUE          0          0          0          -       8.6%\n\nwaiting for 2 days or more: 2\n  2026-12-19 SM-502 HN Binh\n  2026-12-20 SM-503 DN Chi\nto check: 3\n  no file from HUE\n  price list.csv: unknown name, not read\n  DN_2026-12-20.csv, line 18: SM-504;Dung;delivered;two hours\n\nsent\nexit code 1\n$ python3 morning.py in --day 2026-12-22\n…\n\nnothing new\n$ python3 -m pytest -q\n.............                                                            [100%]\n13 passed in …s",
-   "$ python3 make_week.py\n28 files\n$ python3 morning.py in --day 2026-12-22; echo \"exit code $?\"\nMorning report for 2026-12-22\n\n     branch     orders  delivered no minutes       late      usual\n         HN         19         19          0      47.4%       8.5%\n         DN         18         16          1       0.0%      10.5%\n        HUE          0          0          0          -       8.6%\n\nwaiting for 2 days or more: 2\n  2026-12-19 SM-502 HN Binh\n  2026-12-20 SM-503 DN Chi\nto check: 3\n  no file from HUE\n  price list.csv: unknown name, not read\n  DN_2026-12-20.csv, line 18: SM-504;Dung;delivered;two hours\n\nsent\nexit code 1\n$ python3 morning.py in --day 2026-12-22\n…\n\nnothing new\n$ python3 -m pytest -q\n.............                                                            [100%]\n13 passed in …s"
+   "$ python3 make_week.py\n28 files\n$ python3 morning.py in --day 2026-12-22; echo \"exit code $?\"\nMorning report for 2026-12-22\n\n     branch     orders  delivered no minutes       late      usual\n         HN         19         19          0      47.4%       8.5%\n         DN         18         16          1       0.0%      10.5%\n        HUE          0          0          0          -       8.6%\n\nwaiting for 2 days or more: 2\n  2026-12-19 SM-502 HN Binh\n  2026-12-20 SM-503 DN Chi\nto check: 3\n  no file from HUE\n  price list.csv: unknown name, not read\n  DN_2026-12-20.csv, line 18: SM-504;Dung;delivered;two hours\n\nsent\nexit code 1\n$ python3 morning.py in --day 2026-12-22\n…\n\nnothing new\n$ python3 -m pytest -q\n....................                                                     [100%]\n20 passed in …s",
+   "$ python3 make_week.py\n28 files\n$ python3 morning.py in --day 2026-12-22; echo \"exit code $?\"\nMorning report for 2026-12-22\n\n     branch     orders  delivered no minutes       late      usual\n         HN         19         19          0      47.4%       8.5%\n         DN         18         16          1       0.0%      10.5%\n        HUE          0          0          0          -       8.6%\n\nwaiting for 2 days or more: 2\n  2026-12-19 SM-502 HN Binh\n  2026-12-20 SM-503 DN Chi\nto check: 3\n  no file from HUE\n  price list.csv: unknown name, not read\n  DN_2026-12-20.csv, line 18: SM-504;Dung;delivered;two hours\n\nsent\nexit code 1\n$ python3 morning.py in --day 2026-12-22\n…\n\nnothing new\n$ python3 -m pytest -q\n....................                                                     [100%]\n20 passed in …s"
   ]
  }
 }

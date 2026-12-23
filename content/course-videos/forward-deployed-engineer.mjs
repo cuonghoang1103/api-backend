@@ -16,5 +16,8 @@ export default {
     'fde-2-4-tieu-chi-thanh-cong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/02-phan-ra-chot-pham-vi/02-04-tieu-chi-thanh-cong-82e50f3b.mp4' }, defaultVideoTrack: 'VI' },
     'fde-2-5-ban-pham-vi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/02-phan-ra-chot-pham-vi/02-05-ban-pham-vi-61819b3c.mp4' }, defaultVideoTrack: 'VI' },
     'fde-0-3-doc-tin-tuyen': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/00-nghe-fde/00-05-doc-tin-tuyen-8065aa0a.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-0-6-ban-do-nang-luc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/00-nghe-fde/00-08-ban-do-nang-luc-c6f419d5.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-0-5-gap-khach': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/00-nghe-fde/00-07-gap-khach-ee391a34.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-1-3-ngoi-canh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/01-khao-sat/01-03-ngoi-canh-0f8b5233.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

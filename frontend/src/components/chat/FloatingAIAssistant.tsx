@@ -311,7 +311,6 @@ export default function FloatingAIAssistant() {
             aria-label={laTrangHoc ? chu.moHoc : chu.mo}
             title={laTrangHoc ? chu.hoiHoc : chu.troLy}
           >
-            <span className="cmr-fab-nen" aria-hidden />
             {/* Khung chat đang mở: đầu khung đã có CuongMini, con trên nút đứng yên. */}
             <CuongMiniRobot mood={isOpen ? 'thuong' : mood} tinh={isOpen && !vuaBam} size={66} hover={hover && !reduceAnim && !isOpen} chopMat={!reduceAnim} />
           </button>

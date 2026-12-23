@@ -4,10 +4,9 @@
 @keyframes hien { from { opacity: 0; } }
 .robot { position: absolute; left: 0; bottom: -2px; width: 52px; height: 51px; transform-origin: 26px 48px; transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0.1, 0.4, 1); }
 .lat { display: block; }
-.nguoi { position: absolute; left: 2px; bottom: 0; transition: opacity 0.6s ease; } .nguoi[data-an] { opacity: 0; }
-.nguoi svg, .bang svg, .luoi svg, .vun svg, .bong svg { display: block; }
+.nguoi { position: absolute; left: 0; bottom: 0; transform-origin: 50% 100%; transition: opacity 0.6s ease, transform 0.18s cubic-bezier(0.4, 0.1, 0.4, 1); } .nguoi[data-an] { opacity: 0; }
+.nguoi svg, .bang svg, .vun svg, .bong svg { display: block; }
 .bang { position: absolute; left: 0; bottom: -4px; }
-.luoi { position: absolute; left: 0; bottom: -1px; }
 .bong { position: absolute; left: 48px; top: -6px; animation: roiBong 2.2s cubic-bezier(0.4, 0, 0.7, 1) both; }
 @keyframes roiBong { 0% { opacity: 0; transform: translate(16px, -14px); } 15% { opacity: 1; } 35% { transform: translate(-6px, 0); } 65% { transform: translate(7px, 14px); } 92% { opacity: 1; transform: translate(0, 28px); } 100% { opacity: 0; transform: translate(0, 30px); } }
 .vun { position: absolute; left: 0; bottom: 2px; animation: bung 0.55s ease-out both; }

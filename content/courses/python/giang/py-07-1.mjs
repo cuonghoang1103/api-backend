@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/py-07-1.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('py-07-1', 'pytest basics', 'pytest căn bản', [
+  [1, 'pytest basics', 'pytest căn bản',
+    '<p>Why we test and which cases to choose is the subject of the Testing course. Here you meet the Python tool, so comfortable that you will use it even for small scripts.</p>',
+    '<p>Vì sao nên viết test và chọn ca nào là chuyện của khoá Testing. Ở đây bạn làm quen công cụ của Python, tiện tới mức script nhỏ bạn cũng sẽ muốn dùng.</p>'],
+  [2, 'Three tests, one of them wrong', 'Ba test, một cái sai',
+    '<p>⏸ Which of the three will be red? Look for ten seconds.</p>',
+    '<p>⏸ Cái nào trong ba cái sẽ đỏ? Nhìn mười giây.</p>'],
+  [3, 'Red, with an explanation', 'Đỏ, kèm lời giải thích',
+    '<p>Two points and an F: two tests passed, one failed. Then the lines with E, the explanation.</p>',
+    '<p>Hai dấu chấm và một chữ F: hai xanh, một đỏ. Rồi tới những dòng có chữ E, là phần giải thích.</p>'],
+  [4, 'Errors, broken numbers, output, files', 'Lỗi, số lẻ, chữ in ra, tệp',
+    '<p>If the preparation is inside the raises block too, a mistake in the preparation turns the test green.</p>',
+    '<p>Để cả phần chuẩn bị vào khối raises thì một lỗi ở phần chuẩn bị cũng làm test xanh.</p>'],
+  [5, 'You do not run everything every time', 'Không phải lần nào cũng chạy hết',
+    '<p>Coverage shows lines that no test touches. It does not say that touched lines are right.</p>',
+    '<p>Độ phủ chỉ ra dòng chưa test nào chạm tới. Nó không nói dòng đã chạm là đúng.</p>'],
+  [6, 'Settings that catch next year’s bug', 'Cấu hình bắt được lỗi của năm sau',
+    '<p>A warning is next year’s error, announced early. Red today means one line to change instead of forty at the next update.</p>',
+    '<p>Cảnh báo là lời báo trước lỗi của năm sau. Hôm nay cho nó đỏ thì sửa một dòng, thay vì sửa bốn mươi dòng ở lần nâng cấp tới.</p>'],
+  [7, 'Trap: green without a test', 'Bẫy: xanh mà không có test nào',
+    '<p>For tests that guard money or rights: break the code on purpose once and see the test turn red.</p>',
+    '<p>Test nào canh tiền hay canh quyền: cố ý làm hỏng mã một lần, và nhìn nó đỏ.</p>'],
+  [8, 'Practice: five laws, then break the code', 'Thực hành: năm luật, rồi làm hỏng mã',
+    '<p>Twenty-five minutes. Nothing red? Then a case is missing, and you have just found it.</p>',
+    '<p>Hai mươi lăm phút. Không cái nào đỏ? Vậy là còn thiếu một ca, và bạn vừa tìm ra nó.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next: a test says what it needs, and it is there.</p>',
+    '<p>Bài sau: test chỉ cần nói mình cần gì, thứ đó có sẵn.</p>'],
+]);

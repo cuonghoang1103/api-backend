@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/fde-07-5.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('fde-07-5', 'Three days to test, and the customer signs', 'Ba ngày để kiểm, rồi khách ký', [
+  [1, 'Three days to test, and the customer signs', 'Ba ngày để kiểm, rồi khách ký',
+    '<p>Wednesday, 6 January. The trial starts on Monday. All numbers were pretty, but nobody at Co Trang has written down: yes, this is what we need.</p>',
+    '<p>Thứ Tư, 6/1. Thứ Hai bắt đầu chạy thử. Con số đều đẹp, nhưng chưa ai ở Cò Trắng viết ra giấy “đúng, cái này là cái bọn anh cần”.</p>'],
+  [2, 'Buying a used motorbike', 'Mua xe máy cũ',
+    '<p>You have ten minutes with the seller. ⏸ What do you look at first in your own project?</p>',
+    '<p>Bạn có mười phút với người bán. ⏸ Trong dự án của bạn thì xem cái gì trước?</p>'],
+  [3, 'Day 1: sort by damage', 'Ngày 1: xếp theo mức hại',
+    '<p>Two questions for each thing: how bad, and how likely? Only what is high in at least one of them gets time.</p>',
+    '<p>Mỗi thứ hỏi hai câu: hỏng thì hại cỡ nào, và có dễ hỏng không? Chỉ thứ cao ở ít nhất một câu mới được dành thời gian.</p>'],
+  [4, 'Day 2: which thirty tickets?', 'Ngày 2: ba mươi phiếu nào?',
+    '<p>The right column says how often a random handful would miss this kind completely: 48, 69 and 83 per cent for the rare ones. Surprises live in the rare cases.</p>',
+    '<p>Cột phải: nếu bốc đại thì loại đó vắng mặt bao nhiêu phần. Loại hiếm vắng 48, 69, 83 phần trăm. Mà bất ngờ thì hay nằm ở ca hiếm.</p>'],
+  [5, 'Day 3: Linh sits at the keyboard', 'Ngày 3: Linh ngồi trước bàn phím',
+    '<p>If Hanh says “it would be nice if…”, it goes on the list for later. No new conditions today, from nobody.</p>',
+    '<p>Chị Hạnh nói “giá mà nó còn…” thì ghi vào danh sách để sau. Hôm nay không thêm điều kiện mới, từ bất kỳ ai.</p>'],
+  [6, 'The list of known mistakes', 'Danh sách lỗi đã biết',
+    '<p>The last lines of the paper: not tested are phones, messages in English, more than five users at once. Then the signature.</p>',
+    '<p>Mấy dòng cuối tờ giấy: chưa kiểm điện thoại, tin nhắn tiếng Anh, hơn năm người dùng cùng lúc. Rồi tới chữ ký.</p>'],
+  [7, 'Trap: "accepted, with small changes"', 'Bẫy: "nghiệm thu, còn vài sửa đổi nhỏ"',
+    '<p>The conditions come from lesson 2.4 and the scope paper, signed when nobody was tired.</p>',
+    '<p>Các điều kiện tới từ bài 2.4 và bản phạm vi, ký từ lúc chưa ai mệt.</p>'],
+  [8, 'Practice: one day instead of three', 'Thực hành: một ngày thay vì ba',
+    '<p>For the slow page: “with two users it is not slow; not measured with more”.</p>',
+    '<p>Với trang chậm: “hai người dùng thì không thấy chậm, chưa đo với nhiều người hơn”.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next, 7.6: the weekly report.</p>',
+    '<p>Bài 7.6: báo cáo tuần.</p>'],
+]);

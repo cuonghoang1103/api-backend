@@ -1,0 +1,9 @@
+/** _fde5-chung.mjs — phần dùng chung cho các deck FDE Chương 5 (LLM trong việc thật). Số lấy từ _so.mjs, không gõ tay. */
+import { SO } from '../../content/courses/forward-deployed-engineer/_so.mjs';
+export { c, C, D, doan, G, haiBen, T, V, X } from './_fde4-chung.mjs';
+export const CH5 = ['Chapter 5 — LLMs in real work', 'Chương 5 — LLM trong việc thật'];
+/** so(en)('gh_thang') ⇒ '7,929' | '7.929' */
+export const so = (en) => (k) => { if (SO[k] === undefined) throw new Error(`_so.mjs không có ${k}`); const [a, b] = String(SO[k]).split('.'); const n = a.replace(/\B(?=(\d{3})+$)/g, en ? ',' : '.'); return b ? `${n}${en ? '.' : ','}${b}` : n; };
+/** Sơ đồ ô + mũi tên: o = [[x, y, w, h, 'dòng 1', 'dòng 2', màu]], noi = [['M… H…', màu, nét đứt?, [x, y, 'nhãn']?]] */
+export const soDo = (w, h, o, noi, ten = 's5') => { const ms = [...new Set(noi.map((n) => n[1]))];
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="Arial"><defs>${ms.map((m, i) => `<marker id="${ten}${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${m}"/></marker>`).join('')}</defs>${noi.map(([d, m, dut, nh]) => `<path d="${d}" fill="none" stroke="${m}" stroke-width="3.2" ${dut ? 'stroke-dasharray="8 6"' : ''} marker-end="url(#${ten}${ms.indexOf(m)})"/>${nh ? `<text x="${nh[0]}" y="${nh[1]}" text-anchor="${nh[3] || 'middle'}" font-size="17" font-weight="700" fill="${m}">${nh[2]}</text>` : ''}`).join('')}${o.map(([x, y, bw, bh, a, b, m]) => `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="13" fill="${m}14" stroke="${m}" stroke-width="3"/><text x="${x + bw / 2}" y="${y + (b ? bh / 2 - 6 : bh / 2 + 7)}" text-anchor="middle" font-size="20" font-weight="800" fill="${m}">${a}</text>${b ? `<text x="${x + bw / 2}" y="${y + bh / 2 + 20}" text-anchor="middle" font-size="16.5" fill="#444">${b}</text>` : ''}`).join('')}</svg>`; };

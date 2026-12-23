@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/fde-06-6.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('fde-06-6', 'The decision log', 'Nhật ký quyết định', [
+  [1, 'The decision log', 'Nhật ký quyết định',
+    '<p>One week later Mr Dung calls you: “Why did the AI say that?” You have about ten minutes before somebody decides that it was the AI, or Linh.</p>',
+    '<p>Một tuần sau, anh Dũng gọi bạn: “Sao con AI nói vậy?” Bạn có chừng mười phút, trước khi có người kết luận là lỗi của AI, hoặc lỗi của Linh.</p>'],
+  [2, 'A captain’s log', 'Sổ hải trình',
+    '<p>⏸ Your last wrong decision at work: could you still say what you knew at that moment?</p>',
+    '<p>⏸ Quyết định sai gần nhất của bạn: giờ bạn còn nói được lúc đó mình biết những gì không?</p>'],
+  [3, 'Four things for every answer', 'Bốn điều cho mỗi câu trả lời',
+    '<p>You have been writing this log since lesson 6.3. Today you make it readable.</p>',
+    '<p>Bạn đã ghi nhật ký này từ bài 6.3 rồi. Hôm nay làm cho nó đọc được.</p>'],
+  [4, 'Ticket 6071, told by the log', 'Phiếu 6071, nhật ký kể lại',
+    '<p>In the log: what was known (delivered 18:07), what the machine suggested (no new scan), what Linh sent (the system says delivered yesterday, please ask the receiver), and why she rejected the draft: wrong facts.</p>',
+    '<p>Bốn dòng: lúc đó biết gì, máy gợi ý gì, đã gửi gì, và lý do bỏ câu nháp: sai sự thật.</p>'],
+  [5, 'Nobody rewrites it, not even you', 'Không ai viết lại nó, kể cả bạn',
+    '<p>Append-only means: only add lines, never change one.</p>',
+    '<p>Append-only nghĩa là: chỉ thêm dòng, không bao giờ sửa.</p>'],
+  [6, 'How long, and who may read it?', 'Lưu bao lâu, ai được đọc?',
+    '<p>The output: the phone number is masked as [SDT]; after 89 days nothing is deleted, after 91 days 2 log lines and 51 tickets. The numbers 90 and 60 are an example from a company that does not exist: ask your customer, and ask which law applies.</p>',
+    '<p>Số điện thoại bị che thành [SDT]; sau 89 ngày chưa xoá gì, sau 91 ngày xoá 2 dòng nhật ký và 51 phiếu. Con số 90 và 60 là ví dụ trong một công ty hư cấu: với khách thật thì phải hỏi, và hỏi luật nào áp dụng.</p>'],
+  [7, 'Trap: a log that punishes', 'Bẫy: nhật ký để trị người',
+    '<p>To the team: the log is for finding causes, not for finding culprits.</p>',
+    '<p>Nói với cả nhóm: nhật ký để tìm nguyên nhân, không để tìm thủ phạm.</p>'],
+  [8, 'Practice: ten minutes for Mr Dung', 'Thực hành: mười phút cho anh Dũng',
+    '<p>A good pattern: the fact, the suggestion, the decision. No adjectives.</p>',
+    '<p>Một khuôn tốt: sự thật, gợi ý, quyết định. Không có tính từ.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next, Lab 6: the assistant with approval.</p>',
+    '<p>Tiếp theo, Lab 6: trợ lý có người duyệt.</p>'],
+]);

@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/py-06-2.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('py-06-2', 'Type hints', 'Type hint', [
+  [1, 'Type hints', 'Type hint',
+    '<p>If you know TypeScript, you know most of this lesson. Watch the places where the two differ.</p>',
+    '<p>Đã biết TypeScript thì bạn biết gần hết bài này. Hãy để ý những chỗ hai bên khác nhau.</p>'],
+  [2, 'A hint is a note, not a guard', 'Hint là lời ghi chú, không phải người gác',
+    '<p>The last line puts a float where an int was promised, and nobody complains. ⏸ So who reads the hints? Your editor, pyright, and libraries such as Pydantic.</p>',
+    '<p>Dòng cuối đưa float vào chỗ đã hứa là int, mà không ai kêu. ⏸ Vậy ai đọc hint? Trình soạn thảo, pyright, và những thư viện như Pydantic.</p>'],
+  [3, 'Two walls, two enemies', 'Hai bức tường, hai đối thủ',
+    '<p>Ordinary classes are compared by name, not by shape as in TypeScript. For shapes there is <code>Protocol</code>.</p>',
+    '<p>Class thường được so theo tên, không theo hình dạng như TypeScript. Muốn so hình dạng thì có <code>Protocol</code>.</p>'],
+  [4, 'The most valuable hint: X | None', 'Hint đáng giá nhất: X | None',
+    '<p>“Perhaps nothing” stands in the type. After <code>if amount is None: return</code> the type is narrower. Without that check, the first unknown code takes down the nightly report.</p>',
+    '<p>“Có thể không có” nằm ngay trong kiểu. Sau <code>if amount is None: return</code> thì kiểu được thu hẹp. Thiếu phép kiểm đó, mã đơn lạ đầu tiên làm sập báo cáo giữa đêm.</p>'],
+  [5, 'Accept wide, return exact', 'Nhận rộng, trả hẹp',
+    '<p><code>Iterable</code> accepts lists, tuples, sets, generators, even files. The result stays exact: <code>list[Row]</code>.</p>',
+    '<p><code>Iterable</code> nhận list, tuple, set, generator và cả tệp. Kết quả thì chính xác: <code>list[Row]</code>.</p>'],
+  [6, 'One function for every type', 'Một hàm cho mọi kiểu',
+    '<p>Older code says <code>T = TypeVar("T")</code>. It means the same.</p>',
+    '<p>Mã cũ viết <code>T = TypeVar("T")</code>. Ý nghĩa như nhau.</p>'],
+  [7, 'Trap: Any spreads', 'Bẫy: Any lây lan',
+    '<p>In Python, <code>bool</code> is an <code>int</code>, too. Use Pydantic with <code>strict</code> and <code>gt=0</code>.</p>',
+    '<p>Trong Python, <code>bool</code> cũng là <code>int</code>. Dùng Pydantic với <code>strict</code> và <code>gt=0</code>.</p>'],
+  [8, 'Practice: type three functions', 'Thực hành: ghi kiểu cho ba hàm',
+    '<p>Twenty-five minutes. The messages are long; read the first line of each.</p>',
+    '<p>Hai mươi lăm phút. Lời báo khá dài; hãy đọc dòng đầu của mỗi lời.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next, Lesson 6.3: two reviewers that never get tired.</p>',
+    '<p>Tiếp theo, Bài 6.3: hai người soát mã không bao giờ mệt.</p>'],
+]);

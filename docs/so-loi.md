@@ -19,6 +19,13 @@
 - **Ảnh hưởng:** mọi trang ở chủ đề Noel.
 - **Bài học:** không treo đồ trang trí lên thanh điều hướng.
 
+### 24/12/2026 — Ngoại ngữ — ba tiếng cùng ghi "31 thẻ cần ôn" (THETHEOTIENG2412)
+- **Triệu chứng:** ở /language, tiệm Anh, Nhật, Trung hiện cùng một số thẻ, kể cả tiếng chưa học bài nào.
+- **Nguyên nhân:** `myLanguage.service.ts › getLanguages` đếm mọi thẻ của người dùng rồi gán cho từng tiếng. `getReviewQueue` thì lấy 100 thẻ cũ nhất của mọi tiếng rồi mới lọc, nên tiếng nhiều thẻ chiếm chỗ của tiếng ít thẻ.
+- **Cách sửa:** đếm theo tiếng bằng một câu nối sang bảng nội dung; hàng ôn lọc theo tiếng ngay trong câu hỏi. Có `myLanguage.theTheoTieng.db.test.ts`, chạy cả khi giờ của CSDL lệch 7 tiếng.
+- **Ảnh hưởng:** ai có thẻ cần ôn. Nút "Học tiếp" cũng có thể mời nhầm tiếng.
+- **Bài học:** ba con số giống hệt nhau cạnh nhau là dấu hiệu quên điều kiện lọc; lọc phải đứng trước `LIMIT`.
+
 ### 24/12/2026 — CuongMini — con ở góc màn hình trông như đứng hình, chỉ mở khung chat mới sống (ROBOTNGOAI2412)
 - **Triệu chứng:** chủ web để trang yên vẫn thấy robot "mắt to mãi, rất xấu", không ngủ, không làm gì.
 - **Nguyên nhân:** việc lúc rảnh cách nhau 18 tới 40 giây, trò tuyết 50 tới 90 giây, mỗi thứ một lịch riêng; bản vẽ lại hôm trước bỏ mất giấc ngủ; máy bật giảm chuyển động thì đứng hẳn. Kiểm trên web thật: 85 giây chỉ có 4 việc ngắn trên hình cao 46 px.

@@ -169,6 +169,13 @@
 - **Ảnh hưởng:** chỉ bản tiếng Anh và hai cỡ màn hình đó.
 - **Bài học:** thêm trường ở API thì mở trang thật có dữ liệu thật ở trường đó; trường chưa có dữ liệu thì chưa được coi là đã nối.
 
+### 23/12/2026 — Khoá Python Chương 11 — kết luận về một công ty từ số liệu bịa, và câu "có khác biệt" khi chỉ là tình cờ (PYTHONCH112312)
+- **Triệu chứng:** bài 11.3 viết "Quản lý nói đúng" từ bảng tính trên số giao hàng bịa; lời giải `sentence` báo "trễ hơn vào ngày mưa" ở 42 tới 70% số thành phố dù mưa không ảnh hưởng gì (3 ngày mỗi bên, ngưỡng 2 điểm). Mã `rainlate` còn: tên tệp đệm thiếu toạ độ, câu trả lời nén hỏng làm sập cả lô, `1.000` đơn đọc thành 1, đơn ngoài khoảng ngày bị bỏ im lặng.
+- **Nguyên nhân:** `s11-du-an.mjs`, `_rainlate.mjs`: lời văn quên nguồn số liệu; ngưỡng tự chọn mà chưa thử trên dữ liệu không có ảnh hưởng; bắt `TransportError` trong khi `DecodingError` là nhánh khác của `RequestError`.
+- **Cách sửa:** nhắc số liệu bịa ngay tại bảng và trong README, ghi rõ mưa là số mô hình; thêm mục "bao nhiêu phần là tình cờ" có mô phỏng chạy thật và phép thử hoán vị do người học viết (báo giả 9/200); vá mã, thêm 8 test (41 test).
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** luật nào đưa ra kết luận thì phải chạy thử trên dữ liệu bịa KHÔNG có gì để tìm, rồi đếm số lần nó vẫn kết luận.
+
 ### 23/12/2026 — Khoá Python Chương 10 — khoá ngoại không được kiểm, ngày hỏng vẫn vào doanh thu, pandas đoán ngược ngày tháng (PYTHONCH102312)
 - **Triệu chứng:** làm theo bài 10.5 (`autocommit=False` rồi `PRAGMA foreign_keys = ON`) thì đơn của khách không tồn tại vẫn được nhận; lab 10.6 cộng cả dòng có ngày không đọc được và báo lệch oan khi tỉ lệ rơi đúng .x5; `load_month` của 10.2 đọc `03/12/2026` thành 12 tháng 3; `Seen.has()` giữ khoá đọc làm chương trình khác không ghi được; `pg.py` tự thử nối PostgreSQL mặc định của máy.
 - **Nguyên nhân:** `s10b-sql.mjs`, `s10c-lab-quiz.mjs`, `s10-du-lieu.mjs`: SQLite lặng lẽ bỏ qua PRAGMA này bên trong giao dịch; `NULL <> '2026-12'` rơi xuống `ELSE`; so hai con số đã làm tròn; `pd.to_datetime` trơn; `SELECT` cũng mở giao dịch; `psycopg.connect()` không địa chỉ dùng mặc định cổng 5432.

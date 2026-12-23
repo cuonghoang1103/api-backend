@@ -120,11 +120,11 @@ HTTP 413 | client đã gửi 7.183.298 byte</div>
 
 <a class="link-card codelab" href="/code-lab/object-storage-s3${REF}#module-963" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 963 — Uploading &amp; Downloading Objects</span><span class="lc-sub">10 bài tập: đưa file vào storage bằng buffer và bằng stream.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 963 — Uploading &amp; Downloading Objects</span><span class="lc-sub">10 exercises: getting a file into storage with a buffer and with a stream.</span></span>
 </a>
 <a class="link-card codelab" href="/code-lab/nodejs-express${REF}#module-320" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 320 — Express.js Core Concepts</span><span class="lc-sub">10 bài tập: middleware, body parser, và vòng đời một request.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 320 — Express.js Core Concepts</span><span class="lc-sub">10 exercises: middleware, body parsers, and the life of a request.</span></span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-5-2-jwt-cors" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -437,11 +437,11 @@ sau 7 giây    → HTTP 403
 
 <a class="link-card codelab" href="/code-lab/object-storage-s3${REF}#module-964" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 964 — Presigned URLs</span><span class="lc-sub">10 bài tập: ký URL, đặt hạn, và giới hạn quyền cho đúng.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 964 — Presigned URLs</span><span class="lc-sub">10 exercises: signing URLs, setting expiry, and limiting permissions correctly.</span></span>
 </a>
 <a class="link-card codelab" href="/code-lab/object-storage-s3${REF}#module-966" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 966 — Cloudflare R2 Specifics</span><span class="lc-sub">10 bài tập: R2 khác S3 chỗ nào, custom domain, và chi phí egress.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 966 — Cloudflare R2 Specifics</span><span class="lc-sub">10 exercises: how R2 differs from S3, custom domains, and egress cost.</span></span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/java-web-application-development/learn?lessonSlug=prj301-upload" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -776,11 +776,11 @@ nếu gọi withMetadata()  : 12.136 byte | có EXIF: true</div>
 
 <a class="link-card codelab" href="/code-lab/object-storage-s3${REF}#module-968" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 968 — Access Control &amp; Security</span><span class="lc-sub">10 bài tập: quyền trên bucket, key không đoán được, và kiểm file.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 968 — Access Control &amp; Security</span><span class="lc-sub">10 exercises: bucket permissions, unguessable keys, and checking files.</span></span>
 </a>
 <a class="link-card codelab" href="/code-lab/media-processing${REF}#module-973" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 973 — Image Processing with Sharp</span><span class="lc-sub">10 bài tập: giải mã, đổi kích thước, đổi định dạng, và giới hạn tài nguyên.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 973 — Image Processing with Sharp</span><span class="lc-sub">10 exercises: decoding, resizing, converting formats, and limiting resources.</span></span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/media-processing/learn?lessonSlug=mp-2-1-svg" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -1063,11 +1063,11 @@ proxy stream thẳng (Body.pipe)   : 481ms cho 20 lần</div>
 
 <a class="link-card codelab" href="/code-lab/object-storage-s3${REF}#module-967" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 967 — Serving Files via CDN</span><span class="lc-sub">10 bài tập: cache header, tên miền media, và chi phí đường truyền.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 967 — Serving Files via CDN</span><span class="lc-sub">10 exercises: cache headers, the media domain, and bandwidth cost.</span></span>
 </a>
 <a class="link-card codelab" href="/code-lab/media-processing${REF}#module-978" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
-  <span class="lc-body"><span class="lc-title">Module 978 — Thumbnails &amp; Poster Frames</span><span class="lc-sub">10 bài tập: sinh nhiều cỡ ảnh và ảnh bìa cho video.</span></span>
+  <span class="lc-body"><span class="lc-title">Module 978 — Thumbnails &amp; Poster Frames</span><span class="lc-sub">10 exercises: generating several image sizes and video poster frames.</span></span>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/object-storage/learn?lessonSlug=os-3-2-cache" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>

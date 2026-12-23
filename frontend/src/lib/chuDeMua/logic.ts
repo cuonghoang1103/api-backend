@@ -111,7 +111,7 @@ export const MAN_TAT: readonly string[] = [
 
 /** Giữ MÀU mùa nhưng không hạt, không trang trí, không nền loang (giống `.nenMuaYen()` bên iOS). */
 export const MAN_YEN: readonly string[] = [
-  '/exam',                         // phòng thi, làm bài
+  '/exam/*',                       // trang môn, làm bài, xem lại; riêng /exam (chọn môn) có tuyết theo yêu cầu chủ web 23/12/2026
   '/books/*',                      // trình đọc sách
   '/courses/*/learn',              // bài học khoá
   '/courses/*/giao-trinh',         // giáo trình đọc

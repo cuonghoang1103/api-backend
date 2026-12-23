@@ -6,7 +6,7 @@ export const PHU_TU = 60; // giây không động tới trang thì bắt đầu
 export const PHU_KIN = 180; // giây thì kín
 export const PHU_TU_HOI_THOAI = 300; // đang mở một cuộc trò chuyện: câu trả lời dài cần thời gian đọc
 /** Đường dẫn được phủ, khớp CẢ đường (`*` = một đoạn). Danh sách và trang vào, không có trang đọc, trang làm bài, trang tiền. */
-export const MAN_PHU: readonly string[] = ['/', '/chat', '/courses', '/academy', '/roadmap', '/feed', '/kham-pha', '/friends', '/music', '/music/remix', '/profile', '/profile/*', '/profile/*/v2', '/language', '/games', '/hub', '/dashboard', '/my-courses', '/saved'];
+export const MAN_PHU: readonly string[] = ['/', '/chat', '/courses', '/academy', '/roadmap', '/feed', '/kham-pha', '/friends', '/music', '/music/remix', '/profile', '/profile/*', '/profile/*/v2', '/language', '/games', '/hub', '/dashboard', '/my-courses', '/saved', '/exam'];
 
 export const duocPhuTrang = (p: string): boolean => {
   const s = (p.replace(/\/+$/, '') || '/').split('/');

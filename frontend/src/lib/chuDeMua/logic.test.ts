@@ -37,6 +37,8 @@ describe('tháng → mùa (giống iOS)', () => {
 describe('màn tập trung / màn tắt', () => {
   it('khớp theo đoạn, * là một đoạn', () => {
     assert.ok(khopTienTo('/exam/attempt/12', MAN_YEN));
+    assert.ok(khopTienTo('/exam/MAE101', MAN_YEN));
+    assert.ok(!khopTienTo('/exam', MAN_YEN));
     assert.ok(khopTienTo('/courses/react/learn', MAN_YEN));
     assert.ok(khopTienTo('/courses/react/learn/5', MAN_YEN));
     assert.ok(!khopTienTo('/courses/react', MAN_YEN));

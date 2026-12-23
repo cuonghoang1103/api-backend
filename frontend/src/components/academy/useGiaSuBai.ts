@@ -349,7 +349,7 @@ export function useGiaSuBai({ lessonId, quizContext, autoAsk, phongVideo, phuDeG
         const status = (e as { response?: { status?: number } })?.response?.status;
         goLuot();
         datSoLoi((n) => n + 1);
-        toast.error(status === 403 ? 'Hỏi AI là tính năng Pro.' : 'AI chưa trả lời được. Thử lại nhé.');
+        toast.error(ngonNguWeb === 'en' ? (status === 403 ? 'Asking AI is a Pro feature.' : 'AI could not answer. Please try again.') : (status === 403 ? 'Hỏi AI là tính năng Pro.' : 'AI chưa trả lời được. Thử lại nhé.'));
       }
     } finally { if (DANG_HOI.get(khoa) === dung) DANG_HOI.delete(khoa); setAsking(false); }
   }, [asking, lessonId, inQuiz, quizContext, chayStream, patch, datCuoc, khoa, anhDan, thanVideo, datGhimKho, ngonNguWeb]);

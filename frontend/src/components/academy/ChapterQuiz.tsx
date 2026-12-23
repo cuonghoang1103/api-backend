@@ -49,6 +49,7 @@ import RobotAI from './RobotAI';
 import HoiAICauLuyen from './HoiAICauLuyen';
 import AnhDePhongTo from '@/components/exam/AnhDePhongTo';
 import { CHE_DO_HOI, useHoiCauLuyen } from './useHoiCauLuyen';
+import { useNoi } from '@/lib/noi';
 
 interface ExamQ {
   id: number;
@@ -107,6 +108,7 @@ function CauHoi({ q, so, tong, L, chon, daCham, moAI, onChon, onKiemTra, onBatAI
   /** Một cú bấm: mở khung AI và hỏi luôn "Câu này làm như nào?". */
   onHoiViSao: () => void;
 }) {
+  const noi = useNoi();
   const opts = normOpts(q.options);
   const multi = laNhieuDapAn(q);
   const dung = daCham && sameSet(chon, q.correctIndexes || []);
@@ -117,22 +119,22 @@ function CauHoi({ q, so, tong, L, chon, daCham, moAI, onChon, onKiemTra, onBatAI
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <span className="inline-flex h-7 items-center justify-center rounded-lg px-2 text-xs font-bold"
           style={{ background: 'var(--bg-surface)', color: 'var(--accent-color, #8b5cf6)' }}>
-          Câu {so}<span className="font-medium" style={{ color: 'var(--text-muted)' }}>/{tong}</span>
+          {noi('Câu', 'Question')} {so}<span className="font-medium" style={{ color: 'var(--text-muted)' }}>/{tong}</span>
         </span>
         {q.examKind && (
           <span className="rounded-full px-1.5 py-0.5 text-[10px] font-semibold uppercase" style={{ background: 'var(--bg-surface)', color: 'var(--text-muted)' }}>
-            đề {q.examKind}
+            {noi('đề', 'exam')} {q.examKind}
           </span>
         )}
-        {multi && <span className="text-[11px] font-medium" style={{ color: 'var(--text-secondary)' }}>(chọn {q.correctIndexes.length} đáp án)</span>}
+        {multi && <span className="text-[11px] font-medium" style={{ color: 'var(--text-secondary)' }}>{noi(`(chọn ${q.correctIndexes.length} đáp án)`, `(choose ${q.correctIndexes.length})`)}</span>}
 
         {/* Nút robot — lối vào AI của RIÊNG câu này. */}
         <button
           type="button"
           onClick={onBatAI}
           aria-pressed={moAI}
-          aria-label={moAI ? 'Đóng khung hỏi CuongMini' : `Hỏi CuongMini về câu ${so}`}
-          title="Bí câu này? Hỏi CuongMini — gợi ý, dịch đề, cách làm từng bước…"
+          aria-label={moAI ? noi('Đóng khung hỏi CuongMini', 'Close CuongMini') : noi(`Hỏi CuongMini về câu ${so}`, `Ask CuongMini about question ${so}`)}
+          title={noi('Bí câu này? Hỏi CuongMini — gợi ý, dịch đề, cách làm từng bước…', 'Stuck? Ask CuongMini for a hint, a translation or a step-by-step solution')}
           className="ml-auto inline-flex items-center gap-1.5 rounded-xl border py-1 pl-1 pr-2.5 text-xs font-semibold transition-colors"
           style={{
             borderColor: moAI ? 'var(--accent-color, #8b5cf6)' : 'var(--border-color)',
@@ -141,14 +143,14 @@ function CauHoi({ q, so, tong, L, chon, daCham, moAI, onChon, onKiemTra, onBatAI
           }}
         >
           <RobotAI size={24} />
-          Hỏi AI
+          {noi('Hỏi AI', 'Ask AI')}
         </button>
       </div>
 
       <ExamRichContent html={q.prompt} L={L} className="text-[15px] leading-relaxed" />
       {q.imageUrl && <AnhDePhongTo url={q.imageUrl} isVi={L === 'vi'} className="mt-2" />}
 
-      <div className="mt-4 space-y-2" role="group" aria-label={`Các đáp án của câu ${so}`}>
+      <div className="mt-4 space-y-2" role="group" aria-label={noi(`Các đáp án của câu ${so}`, `Answers for question ${so}`)}>
         {opts.map((o, i) => {
           const sel = chon.includes(i);
           const correct = (q.correctIndexes || []).includes(i);
@@ -184,7 +186,7 @@ function CauHoi({ q, so, tong, L, chon, daCham, moAI, onChon, onKiemTra, onBatAI
         <button type="button" onClick={onKiemTra} disabled={!chon.length}
           className="mt-3 inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-text-primary transition-opacity hover:opacity-90 disabled:opacity-40"
           style={{ background: 'var(--accent-color, #8b5cf6)' }}>
-          <CheckCircle2 size={15} /> Kiểm tra đáp án
+          <CheckCircle2 size={15} /> {noi('Kiểm tra đáp án', 'Check answer')}
         </button>
       )}
 
@@ -197,25 +199,25 @@ function CauHoi({ q, so, tong, L, chon, daCham, moAI, onChon, onKiemTra, onBatAI
               ? <CheckCircle2 size={18} style={{ color: 'var(--exam-ok, #22c55e)' }} />
               : <XCircle size={18} style={{ color: 'var(--exam-bad, #ef4444)' }} />}
             <span className="text-sm font-bold" style={{ color: dung ? 'var(--exam-ok, #22c55e)' : 'var(--exam-bad, #ef4444)' }}>
-              {dung ? 'Chính xác!' : 'Chưa đúng'}
+              {dung ? noi('Chính xác!', 'Correct!') : noi('Chưa đúng', 'Not quite')}
             </span>
             <span className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-              Đáp án đúng: <b style={{ color: 'var(--text-primary)' }}>{chuDung || '?'}</b>
+              {noi('Đáp án đúng', 'Correct answer')}: <b style={{ color: 'var(--text-primary)' }}>{chuDung || '?'}</b>
             </span>
             <button type="button" onClick={onHoiViSao}
               className="ml-auto inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-opacity hover:opacity-85"
               style={{ color: 'var(--accent-color, #8b5cf6)', background: 'var(--bg-card)' }}>
-              <RobotAI size={18} /> {dung ? 'Giảng kỹ hơn' : 'Vì sao? Hỏi CuongMini'}
+              <RobotAI size={18} /> {dung ? noi('Giảng kỹ hơn', 'Explain more') : noi('Vì sao? Hỏi CuongMini', 'Why? Ask CuongMini')}
             </button>
           </div>
           {q.explanation ? (
             <div className="border-t px-3.5 py-3 text-[13.5px]" style={{ borderColor: 'var(--border-color)', background: 'var(--bg-card)' }}>
-              <span className="mb-1 block text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--text-secondary)' }}>Giải thích</span>
+              <span className="mb-1 block text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--text-secondary)' }}>{noi('Giải thích', 'Explanation')}</span>
               <ExamRichContent html={q.explanation} L={L} className="exam-explain" />
             </div>
           ) : (
             <p className="border-t px-3.5 py-2.5 text-xs" style={{ borderColor: 'var(--border-color)', color: 'var(--text-muted)', background: 'var(--bg-card)' }}>
-              Đề gốc không kèm lời giải cho câu này — bấm &ldquo;{dung ? 'Giảng kỹ hơn' : 'Vì sao? Hỏi CuongMini'}&rdquo; để AI giảng.
+              {noi('Đề gốc không kèm lời giải cho câu này — bấm', 'The original paper has no explanation for this question. Press')} &ldquo;{dung ? noi('Giảng kỹ hơn', 'Explain more') : noi('Vì sao? Hỏi CuongMini', 'Why? Ask CuongMini')}&rdquo; {noi('để AI giảng.', 'and AI will explain it.')}
             </p>
           )}
         </div>
@@ -226,14 +228,15 @@ function CauHoi({ q, so, tong, L, chon, daCham, moAI, onChon, onKiemTra, onBatAI
 
 // ── Lưới số câu — nhảy câu, thấy ngay câu nào đúng/sai/chưa làm ──────────
 function LuoiCau({ ds, idx, onChon }: { ds: CauTomTat[]; idx: number; onChon: (i: number) => void }) {
+  const noi = useNoi();
   if (ds.length < 2) return null;
   return (
     <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border-color)', background: 'var(--bg-card)' }}>
       <div className="mb-2 flex flex-wrap items-center gap-3 text-[11px]" style={{ color: 'var(--text-muted)' }}>
-        <span className="font-semibold uppercase tracking-wide">Danh sách câu</span>
-        <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-sm" style={{ background: 'var(--exam-ok, #22c55e)' }} /> đúng</span>
-        <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-sm" style={{ background: 'var(--exam-bad, #ef4444)' }} /> sai</span>
-        <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-sm border" style={{ borderColor: 'var(--border-color)' }} /> chưa làm</span>
+        <span className="font-semibold uppercase tracking-wide">{noi('Danh sách câu', 'Questions')}</span>
+        <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-sm" style={{ background: 'var(--exam-ok, #22c55e)' }} /> {noi('đúng', 'correct')}</span>
+        <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-sm" style={{ background: 'var(--exam-bad, #ef4444)' }} /> {noi('sai', 'wrong')}</span>
+        <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-sm border" style={{ borderColor: 'var(--border-color)' }} /> {noi('chưa làm', 'not answered')}</span>
       </div>
       {/* `max-h` + cuộn: bộ "làm tất cả" tới 200 câu không được chiếm cả màn hình. */}
       <div className="flex max-h-32 flex-wrap gap-1.5 overflow-y-auto">
@@ -242,7 +245,7 @@ function LuoiCau({ ds, idx, onChon }: { ds: CauTomTat[]; idx: number; onChon: (i
           const nen = c.trangThai === 'dung' ? 'var(--exam-ok, #22c55e)' : c.trangThai === 'sai' ? 'var(--exam-bad, #ef4444)' : 'var(--bg-surface)';
           return (
             <button key={c.id} type="button" onClick={() => onChon(i)}
-              aria-label={`Câu ${c.soThuTu}${c.trangThai === 'dung' ? ' — đúng' : c.trangThai === 'sai' ? ' — sai' : ''}`}
+              aria-label={`${noi('Câu', 'Question')} ${c.soThuTu}${c.trangThai === 'dung' ? noi(' — đúng', ', correct') : c.trangThai === 'sai' ? noi(' — sai', ', wrong') : ''}`}
               aria-current={dangXem ? 'true' : undefined}
               title={c.tomTat}
               className="h-7 min-w-7 rounded-md px-1 text-[11px] font-bold transition-transform hover:scale-105"
@@ -273,13 +276,14 @@ function KetQua({ ds, onXemCau, onLamLaiSai, onLamLai, onDoi10, onLamTatCa, coun
   count: number;
   dangTai: boolean;
 }) {
+  const noi = useNoi();
   const dung = ds.filter((c) => c.trangThai === 'dung').length;
   const sai = ds.filter((c) => c.trangThai === 'sai').length;
   const chua = ds.length - dung - sai;
   const pct = ds.length ? Math.round((dung / ds.length) * 100) : 0;
-  const loiKhen = pct >= 80 ? 'Xuất sắc! Bạn nắm chắc chương này.'
-    : pct >= 50 ? 'Khá ổn — ôn lại các câu sai là vững.'
-      : 'Cần ôn thêm — làm lại câu sai và hỏi CuongMini những câu chưa hiểu.';
+  const loiKhen = pct >= 80 ? noi('Xuất sắc! Bạn nắm chắc chương này.', 'Excellent! You know this chapter well.')
+    : pct >= 50 ? noi('Khá ổn — ôn lại các câu sai là vững.', 'Good. Review the wrong answers and you will be solid.')
+      : noi('Cần ôn thêm — làm lại câu sai và hỏi CuongMini những câu chưa hiểu.', 'Keep reviewing: redo the wrong ones and ask CuongMini about anything unclear.');
   const dsSai = ds.map((c, i) => ({ c, i })).filter(({ c }) => c.trangThai === 'sai');
 
   return (
@@ -291,17 +295,17 @@ function KetQua({ ds, onXemCau, onLamLaiSai, onLamLai, onDoi10, onLamTatCa, coun
       </p>
       <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>{loiKhen}</p>
       <p className="mt-1 text-xs" style={{ color: 'var(--text-muted)' }}>
-        Đúng {dung} · Sai {sai}{chua ? ` · Chưa làm ${chua}` : ''}
+        {noi('Đúng', 'Correct')} {dung} · {noi('Sai', 'Wrong')} {sai}{chua ? ` · ${noi('Chưa làm', 'Not answered')} ${chua}` : ''}
       </p>
 
       {dsSai.length > 0 && (
         <div className="mt-4">
-          <p className="mb-1.5 text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>Xem lại câu sai:</p>
+          <p className="mb-1.5 text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>{noi('Xem lại câu sai:', 'Review wrong answers:')}</p>
           <div className="flex flex-wrap justify-center gap-1.5">
             {dsSai.map(({ c, i }) => (
               <button key={c.id} type="button" onClick={() => onXemCau(i)}
                 className="rounded-md px-2 py-1 text-[11px] font-bold text-text-primary" style={{ background: 'var(--exam-bad, #ef4444)' }}>
-                Câu {c.soThuTu}
+                {noi('Câu', 'Question')} {c.soThuTu}
               </button>
             ))}
           </div>
@@ -313,21 +317,21 @@ function KetQua({ ds, onXemCau, onLamLaiSai, onLamLai, onDoi10, onLamTatCa, coun
           <button type="button" onClick={onLamLaiSai}
             className="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold text-text-primary transition-opacity hover:opacity-90"
             style={{ background: 'var(--accent-color, #8b5cf6)' }}>
-            <RotateCcw size={14} /> Làm lại {sai} câu sai
+            <RotateCcw size={14} /> {noi(`Làm lại ${sai} câu sai`, `Redo ${sai} wrong ${sai === 1 ? 'question' : 'questions'}`)}
           </button>
         )}
         <button type="button" onClick={onLamLai}
           className="inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-sm font-medium" style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}>
-          <RotateCcw size={14} /> Làm lại từ đầu
+          <RotateCcw size={14} /> {noi('Làm lại từ đầu', 'Start over')}
         </button>
         <button type="button" onClick={onDoi10} disabled={dangTai}
           className="inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-sm font-medium disabled:opacity-50" style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}>
-          {dangTai ? <Loader2 size={14} className="animate-spin" /> : <Shuffle size={14} />} 10 câu khác
+          {dangTai ? <Loader2 size={14} className="animate-spin" /> : <Shuffle size={14} />} {noi('10 câu khác', '10 other questions')}
         </button>
         {count > ds.length && (
           <button type="button" onClick={onLamTatCa} disabled={dangTai}
             className="inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-sm font-medium disabled:opacity-50" style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}>
-            <ListChecks size={14} /> Làm tất cả {count} câu
+            <ListChecks size={14} /> {noi(`Làm tất cả ${count} câu`, `All ${count} questions`)}
           </button>
         )}
       </div>
@@ -345,9 +349,11 @@ function PracticeBlock({ sectionId, L, tuMo = false, coVien = true }: {
   tuMo?: boolean;
   coVien?: boolean;
 }) {
+  const noi = useNoi();
   const [items, setItems] = useState<PracticeQ[] | null>(null);
   const [loading, setLoading] = useState(false);
-  const [err, setErr] = useState<string | null>(null);
+  const [err, setErr] = useState<'trong' | 'hong' | null>(null);
+  const chuLoi = err === 'trong' ? noi('Chương này chưa có bài thực hành từ đề PE.', 'This chapter has no PE practice tasks yet.') : err ? noi('Không tải được bài thực hành. Thử lại nhé.', 'Could not load the practice tasks. Please try again.') : null;
 
   const load = useCallback(async () => {
     setLoading(true); setErr(null);
@@ -358,10 +364,10 @@ function PracticeBlock({ sectionId, L, tuMo = false, coVien = true }: {
         `/exams/practice/by-section/${sectionId}/practical`, { params: { limit: 50 } },
       );
       const data = r.data?.data ?? [];
-      if (!data.length) { setErr('Chương này chưa có bài thực hành từ đề PE.'); return; }
+      if (!data.length) { setErr('trong'); return; }
       setItems(data);
     } catch {
-      setErr('Không tải được bài thực hành. Thử lại nhé.');
+      setErr('hong');
     } finally { setLoading(false); }
   }, [sectionId]);
 
@@ -378,10 +384,10 @@ function PracticeBlock({ sectionId, L, tuMo = false, coVien = true }: {
     if (tuMo) {
       return (
         <div className={vien} style={{ borderColor: 'var(--border-color)' }}>
-          {loading && <p className="inline-flex items-center gap-1.5 text-xs" style={{ color: 'var(--text-muted)' }}><Loader2 className="h-3.5 w-3.5 animate-spin" /> Đang tải bài thực hành…</p>}
+          {loading && <p className="inline-flex items-center gap-1.5 text-xs" style={{ color: 'var(--text-muted)' }}><Loader2 className="h-3.5 w-3.5 animate-spin" /> {noi('Đang tải bài thực hành…', 'Loading practice tasks…')}</p>}
           {err && (
             <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-              {err} {!/chưa có/.test(err) && <button type="button" onClick={() => void load()} className="underline">Thử lại</button>}
+              {chuLoi} {err !== 'trong' && <button type="button" onClick={() => void load()} className="underline">{noi('Thử lại', 'Try again')}</button>}
             </p>
           )}
         </div>
@@ -393,9 +399,9 @@ function PracticeBlock({ sectionId, L, tuMo = false, coVien = true }: {
           className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold disabled:opacity-50"
           style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}>
           {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <PenLine className="h-3.5 w-3.5" />}
-          Bài thực hành (PE) của chương này
+          {noi('Bài thực hành (PE) của chương này', 'PE practice tasks for this chapter')}
         </button>
-        {err && <p className="mt-1.5 text-[11px]" style={{ color: 'var(--text-muted)' }}>{err}</p>}
+        {err && <p className="mt-1.5 text-[11px]" style={{ color: 'var(--text-muted)' }}>{chuLoi}</p>}
       </div>
     );
   }
@@ -403,35 +409,37 @@ function PracticeBlock({ sectionId, L, tuMo = false, coVien = true }: {
   return (
     <div className={`space-y-3 ${vien}`} style={{ borderColor: 'var(--border-color)' }}>
       <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-        <b>{items.length} bài thực hành</b> lấy từ đề PE thật đã gán về chương này. Không chấm tự động —
-        tự làm rồi mở lời giải mẫu để đối chiếu.
+        {noi(
+          <><b>{items.length} bài thực hành</b> lấy từ đề PE thật đã gán về chương này. Không chấm tự động — tự làm rồi mở lời giải mẫu để đối chiếu.</>,
+          <><b>{items.length} practice {items.length === 1 ? 'task' : 'tasks'}</b> from real PE papers for this chapter. Not graded automatically: do it yourself, then open the sample solution to compare.</>,
+        )}
       </p>
       {items.map((p, i) => (
         <div key={p.id} className="rounded-lg border p-3" style={{ borderColor: 'var(--border-color)', background: 'var(--bg-card)' }}>
           <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[11px]" style={{ color: 'var(--text-muted)' }}>
             <span className="rounded px-1.5 py-0.5 font-bold" style={{ background: 'rgba(139,92,246,.15)', color: 'var(--accent-color,#8b5cf6)' }}>
-              Bài {i + 1} · {p.kind}
+              {noi('Bài', 'Task')} {i + 1} · {p.kind}
             </span>
-            <span>{p.points} điểm</span>
-            {p.examCode && <span>· từ đề {p.examCode}</span>}
+            <span>{p.points} {noi('điểm', p.points === 1 ? 'point' : 'points')}</span>
+            {p.examCode && <span>· {noi('từ đề', 'from')} {p.examCode}</span>}
             {p.language && <span>· {p.language}</span>}
           </div>
           <ExamRichContent html={p.prompt} L={L} />
           {p.imageUrl && <AnhDePhongTo url={p.imageUrl} isVi={L === 'vi'} className="mt-2" />}
           {p.starterCode && (
             <details className="mt-2">
-              <summary className="cursor-pointer text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>Mã cho sẵn</summary>
+              <summary className="cursor-pointer text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>{noi('Mã cho sẵn', 'Starter code')}</summary>
               <pre className="mt-1.5 overflow-x-auto rounded-lg p-2.5 text-[11px]" style={{ background: 'var(--bg-surface)' }}><code>{p.starterCode}</code></pre>
             </details>
           )}
           <details className="mt-2">
-            <summary className="cursor-pointer text-xs font-semibold" style={{ color: 'var(--accent-color,#8b5cf6)' }}>Xem lời giải mẫu</summary>
+            <summary className="cursor-pointer text-xs font-semibold" style={{ color: 'var(--accent-color,#8b5cf6)' }}>{noi('Xem lời giải mẫu', 'Show sample solution')}</summary>
             {p.sampleSolution && (
               <pre className="mt-1.5 overflow-x-auto rounded-lg p-2.5 text-[11px]" style={{ background: 'var(--bg-surface)' }}><code>{p.sampleSolution}</code></pre>
             )}
             {p.expectedOutput && (
               <>
-                <p className="mt-2 text-[11px] font-semibold" style={{ color: 'var(--text-secondary)' }}>Kết quả mong đợi</p>
+                <p className="mt-2 text-[11px] font-semibold" style={{ color: 'var(--text-secondary)' }}>{noi('Kết quả mong đợi', 'Expected output')}</p>
                 <pre className="mt-1 overflow-x-auto rounded-lg p-2.5 text-[11px]" style={{ background: 'var(--bg-surface)' }}><code>{p.expectedOutput}</code></pre>
               </>
             )}
@@ -459,6 +467,7 @@ export function ChapterQuiz({ sectionId, sectionTitle, count, courseCode, varian
   /** 'top' = khối nổi bật đầu trang quiz; 'inline' = trong Lộ trình học / app desktop. */
   variant?: 'top' | 'inline';
 }) {
+  const noi = useNoi();
   const [qs, setQs] = useState<ExamQ[] | null>(null);
   const [idx, setIdx] = useState(0);
   const [chon, setChon] = useState<Record<number, number[]>>({});
@@ -496,15 +505,15 @@ export function ChapterQuiz({ sectionId, sectionTitle, count, courseCode, varian
       const params = mode === 'random' ? { random: 1, limit: 10 } : {};
       const r = await api.get<{ success: boolean; data: ExamQ[] }>(`/exams/practice/by-section/${sectionId}`, { params });
       const data = r.data?.data ?? [];
-      if (!data.length) { setErr('Chương này chưa có câu luyện.'); return; }
+      if (!data.length) { setErr(noi('Chương này chưa có câu luyện.', 'This chapter has no practice questions yet.')); return; }
       batDau(data);
     } catch (e: unknown) {
       const status = (e as { response?: { status?: number } })?.response?.status;
-      setErr(status === 401 ? 'Đăng nhập để làm đề luyện chương.' : 'Không tải được đề luyện. Thử lại nhé.');
+      setErr(status === 401 ? noi('Đăng nhập để làm đề luyện chương.', 'Sign in to practise this chapter.') : noi('Không tải được đề luyện. Thử lại nhé.', 'Could not load the questions. Please try again.'));
     } finally {
       setLoading(false);
     }
-  }, [sectionId, batDau]);
+  }, [sectionId, batDau, noi]);
 
   const laDung = useCallback((q: ExamQ) => sameSet(chon[q.id] || [], q.correctIndexes || []), [chon]);
   const trangThai = useCallback((q: ExamQ): TrangThaiCau => (!daCham[q.id] ? 'chua' : laDung(q) ? 'dung' : 'sai'), [daCham, laDung]);
@@ -589,12 +598,12 @@ export function ChapterQuiz({ sectionId, sectionTitle, count, courseCode, varian
     if (!qs || !dsCau.length) { boPhien(khoa); return; }
     datPhien({
       khoa,
-      tieuDe: sectionTitle ? `Luyện chương · ${sectionTitle}` : 'Luyện chương',
+      tieuDe: `${noi('Luyện chương', 'Chapter practice')}${sectionTitle ? ` · ${sectionTitle}` : ''}`,
       dsCau,
       idx,
       chonCau: chonCauOn,
     });
-  }, [qs, dsCau, idx, khoa, sectionTitle, datPhien, boPhien, chonCauOn]);
+  }, [qs, dsCau, idx, khoa, sectionTitle, datPhien, boPhien, chonCauOn, noi]);
   useEffect(() => () => boPhien(khoa), [boPhien, khoa]);
 
   /* Phím tắt: A–I hoặc 1–9 chọn đáp án, Enter = kiểm tra / câu tiếp, ←/→ đổi câu.
@@ -635,14 +644,14 @@ export function ChapterQuiz({ sectionId, sectionTitle, count, courseCode, varian
       <button type="button" disabled={loading} onClick={() => void start('random')}
         className={`inline-flex items-center gap-1.5 rounded-lg font-semibold text-text-primary transition-opacity hover:opacity-90 disabled:opacity-50 ${top ? 'px-4 py-2 text-sm' : 'px-3 py-1.5 text-xs'}`}
         style={{ background: 'var(--accent-color, #8b5cf6)' }}>
-        {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />} Vào thi ngay · {Math.min(10, count)} câu
+        {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />} {noi('Vào thi ngay', 'Start now')} · {Math.min(10, count)} {noi('câu', 'questions')}
       </button>
     );
     const nutTatCa = (
       <button type="button" disabled={loading} onClick={() => void start('all')}
         className={`inline-flex items-center gap-1.5 rounded-lg border font-medium transition-colors hover:opacity-90 disabled:opacity-50 ${top ? 'px-4 py-2 text-sm' : 'px-3 py-1.5 text-xs'}`}
         style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)', background: 'var(--bg-card)' }}>
-        <ListChecks className="h-4 w-4" /> Làm tất cả {count} câu
+        <ListChecks className="h-4 w-4" /> {noi(`Làm tất cả ${count} câu`, `All ${count} questions`)}
       </button>
     );
 
@@ -651,7 +660,7 @@ export function ChapterQuiz({ sectionId, sectionTitle, count, courseCode, varian
       const coPE = soPE == null || soPE > 0;
       return (
         <section
-          aria-label="Quiz chuyên sâu và bài thực hành của chương"
+          aria-label={noi('Quiz chuyên sâu và bài thực hành của chương', 'Quiz and practice tasks for this chapter')}
           className="mb-6 overflow-hidden rounded-2xl border"
           style={{
             borderColor: 'color-mix(in srgb, var(--accent-color, #8b5cf6) 45%, var(--border-color))',
@@ -662,21 +671,28 @@ export function ChapterQuiz({ sectionId, sectionTitle, count, courseCode, varian
             <RobotAI size={52} className="shrink-0" />
             <div className="min-w-0 flex-1">
               <p className="text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--accent-color, #8b5cf6)' }}>
-                Quiz &amp; thực hành chương · đề thật từ Phòng Thi
+                {noi('Quiz & thực hành chương · đề thật từ Phòng Thi', 'Chapter quiz & practice · real papers from the Exam Room')}
               </p>
               <h3 className="mt-0.5 text-lg font-bold leading-snug" style={{ color: 'var(--text-primary)' }}>
-                {sectionTitle ? `Luyện chuyên sâu — ${sectionTitle}` : 'Luyện chuyên sâu chương này'}
+                {sectionTitle ? `${noi('Luyện chuyên sâu —', 'In-depth practice:')} ${sectionTitle}` : noi('Luyện chuyên sâu chương này', 'In-depth practice for this chapter')}
               </h3>
               <p className="mt-1 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                {coQuiz ? (
+                {coQuiz ? noi(
                   <>
                     <b style={{ color: 'var(--text-primary)' }}>{count} câu trắc nghiệm thật</b> từ đề FE/PE/PT đã gán về chương này
                     {soPE ? <>, cùng <b style={{ color: 'var(--text-primary)' }}>{soPE} bài thực hành</b></> : null}.
                     Chọn đáp án là biết ngay đúng/sai kèm giải thích — không phải làm hết mới nộp.
                     Bí câu nào thì bấm con robot để <b style={{ color: 'var(--text-primary)' }}>CuongMini</b> gợi ý, dịch đề hoặc hướng dẫn từng bước.
-                  </>
-                ) : (
-                  <><b style={{ color: 'var(--text-primary)' }}>{soPE} bài thực hành</b> từ đề PE thật đã gán về chương này, kèm lời giải mẫu để tự đối chiếu.</>
+                  </>,
+                  <>
+                    <b style={{ color: 'var(--text-primary)' }}>{count} real multiple-choice questions</b> from FE/PE/PT papers for this chapter
+                    {soPE ? <>, plus <b style={{ color: 'var(--text-primary)' }}>{soPE} practice {soPE === 1 ? 'task' : 'tasks'}</b></> : null}.
+                    Pick an answer and see at once whether it is right, with an explanation. If you are stuck, press the robot and
+                    {' '}<b style={{ color: 'var(--text-primary)' }}>CuongMini</b> will give a hint, translate the question or walk you through it.
+                  </>,
+                ) : noi(
+                  <><b style={{ color: 'var(--text-primary)' }}>{soPE} bài thực hành</b> từ đề PE thật đã gán về chương này, kèm lời giải mẫu để tự đối chiếu.</>,
+                  <><b style={{ color: 'var(--text-primary)' }}>{soPE} practice {soPE === 1 ? 'task' : 'tasks'}</b> from real PE papers for this chapter, with sample solutions to compare.</>,
                 )}
               </p>
             </div>
@@ -686,29 +702,29 @@ export function ChapterQuiz({ sectionId, sectionTitle, count, courseCode, varian
             {coQuiz && (
               <div className="rounded-xl border p-4" style={{ borderColor: 'var(--border-color)', background: 'var(--bg-card)' }}>
                 <p className="flex items-center gap-1.5 text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
-                  <FileQuestion className="h-4 w-4" style={{ color: 'var(--accent-color, #8b5cf6)' }} /> Trắc nghiệm chuyên sâu · {count} câu
+                  <FileQuestion className="h-4 w-4" style={{ color: 'var(--accent-color, #8b5cf6)' }} /> {noi('Trắc nghiệm chuyên sâu', 'Multiple choice')} · {count} {noi('câu', 'questions')}
                 </p>
-                <p className="mt-0.5 text-xs" style={{ color: 'var(--text-muted)' }}>Chấm từng câu ngay · có giải thích · hỏi AI từng câu</p>
+                <p className="mt-0.5 text-xs" style={{ color: 'var(--text-muted)' }}>{noi('Chấm từng câu ngay · có giải thích · hỏi AI từng câu', 'Instant marking · explanations · ask AI about any question')}</p>
                 <div className="mt-3 flex flex-wrap gap-2">{nutVaoThi}{count > 10 && nutTatCa}</div>
               </div>
             )}
             {coPE && (
             <div className="rounded-xl border p-4" style={{ borderColor: 'var(--border-color)', background: 'var(--bg-card)' }}>
               <p className="flex items-center gap-1.5 text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
-                <PenLine className="h-4 w-4" style={{ color: 'var(--accent-color, #8b5cf6)' }} /> Bài thực hành (PE){soPE ? ` · ${soPE} bài` : ''}
+                <PenLine className="h-4 w-4" style={{ color: 'var(--accent-color, #8b5cf6)' }} /> {noi('Bài thực hành (PE)', 'Practice tasks (PE)')}{soPE ? ` · ${soPE}${noi(' bài', '')}` : ''}
               </p>
-              <p className="mt-0.5 text-xs" style={{ color: 'var(--text-muted)' }}>Đề tự luận / code thật của chương · có lời giải mẫu</p>
+              <p className="mt-0.5 text-xs" style={{ color: 'var(--text-muted)' }}>{noi('Đề tự luận / code thật của chương · có lời giải mẫu', 'Real written and coding tasks · with sample solutions')}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <button type="button" onClick={() => setMoPE((v) => !v)} aria-expanded={moPE}
                   className="inline-flex items-center gap-1.5 rounded-lg border px-4 py-2 text-sm font-medium transition-colors hover:opacity-90"
                   style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)', background: 'var(--bg-surface)' }}>
-                  <PenLine className="h-4 w-4" /> {moPE ? 'Ẩn bài thực hành' : 'Mở bài thực hành'}
+                  <PenLine className="h-4 w-4" /> {moPE ? noi('Ẩn bài thực hành', 'Hide practice tasks') : noi('Mở bài thực hành', 'Open practice tasks')}
                 </button>
                 {courseCode && (
                   <a href={`/exam?course=${encodeURIComponent(courseCode)}&section=${sectionId}`}
                     className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-opacity hover:opacity-80"
                     style={{ color: 'var(--accent-color, #8b5cf6)' }}>
-                    Mở trên Phòng Thi <ExternalLink className="h-3.5 w-3.5" />
+                    {noi('Mở trên Phòng Thi', 'Open in the Exam Room')} <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 )}
               </div>
@@ -728,10 +744,13 @@ export function ChapterQuiz({ sectionId, sectionTitle, count, courseCode, varian
     return (
       <div className="ml-2 mt-2 rounded-xl border p-3.5" style={{ borderColor: 'var(--border-color)', background: 'var(--bg-surface)' }}>
         <p className="flex items-center gap-1.5 text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
-          <FileQuestion className="h-4 w-4" style={{ color: 'var(--accent-color, #8b5cf6)' }} /> Đề luyện cuối chương — {count} câu
+          <FileQuestion className="h-4 w-4" style={{ color: 'var(--accent-color, #8b5cf6)' }} /> {noi('Đề luyện cuối chương', 'Chapter practice')} — {count} {noi('câu', 'questions')}
         </p>
         <p className="mt-0.5 text-xs" style={{ color: 'var(--text-muted)' }}>
-          Câu hỏi <b>thật</b> từ đề FE/PE/PT của kiến thức chương này. Chọn là chấm ngay từng câu, có giải thích + hỏi được CuongMini từng câu.
+          {noi(
+            <>Câu hỏi <b>thật</b> từ đề FE/PE/PT của kiến thức chương này. Chọn là chấm ngay từng câu, có giải thích + hỏi được CuongMini từng câu.</>,
+            <><b>Real</b> questions from FE/PE/PT papers on this chapter. Each answer is marked at once, with an explanation, and you can ask CuongMini about any question.</>,
+          )}
         </p>
         <div className="mt-2.5 flex flex-wrap gap-2">{nutVaoThi}{count > 10 && nutTatCa}</div>
         {err && <p className="mt-2 text-[11px]" style={{ color: 'var(--exam-bad, #ef4444)' }}>{err}</p>}
@@ -750,7 +769,7 @@ export function ChapterQuiz({ sectionId, sectionTitle, count, courseCode, varian
       ref={gocRef}
       tabIndex={-1}
       onKeyDown={onKeyDown}
-      aria-label="Quiz chuyên sâu của chương"
+      aria-label={noi('Quiz chuyên sâu của chương', 'Chapter quiz')}
       className={`scroll-mt-24 rounded-2xl border outline-none ${top ? 'mb-6' : 'ml-2 mt-2'}`}
       style={{
         borderColor: top ? 'color-mix(in srgb, var(--accent-color, #8b5cf6) 45%, var(--border-color))' : 'var(--border-color)',
@@ -762,32 +781,32 @@ export function ChapterQuiz({ sectionId, sectionTitle, count, courseCode, varian
         style={{ borderColor: 'var(--border-color)', background: 'var(--bg-card)' }}>
         <span className="flex min-w-0 items-center gap-1.5 text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
           <FileQuestion className="h-4 w-4 shrink-0" style={{ color: 'var(--accent-color, #8b5cf6)' }} />
-          <span className="truncate">Quiz chuyên sâu{sectionTitle ? ` · ${sectionTitle}` : ''}</span>
+          <span className="truncate">{noi('Quiz chuyên sâu', 'Chapter quiz')}{sectionTitle ? ` · ${sectionTitle}` : ''}</span>
         </span>
         <span className="inline-flex items-center gap-2 text-xs font-semibold">
           <span className="inline-flex items-center gap-1" style={{ color: 'var(--exam-ok, #22c55e)' }}><CheckCircle2 size={13} /> {soDung}</span>
           <span className="inline-flex items-center gap-1" style={{ color: 'var(--exam-bad, #ef4444)' }}><XCircle size={13} /> {soSai}</span>
-          <span style={{ color: 'var(--text-muted)' }}>· còn {tong - soDaLam}/{tong}</span>
+          <span style={{ color: 'var(--text-muted)' }}>· {noi('còn', 'left')} {tong - soDaLam}/{tong}</span>
         </span>
         <div className="ml-auto flex items-center gap-2">
           <button type="button" onClick={() => setL((v) => (v === 'vi' ? 'en' : 'vi'))}
-            title="Đổi ngôn ngữ đề (nếu đề có hai bản)"
+            title={noi('Đổi ngôn ngữ đề (nếu đề có hai bản)', 'Switch the question language (if both versions exist)')}
             className="inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold" style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}>
             <Languages size={12} /> {L === 'vi' ? 'EN' : 'VI'}
           </button>
           {!xemKetQua && soDaLam > 0 && (
             <button type="button" onClick={() => { setXemKetQua(true); cuonVeCau(); }}
               className="inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold" style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}>
-              <Flag size={12} /> Kết thúc
+              <Flag size={12} /> {noi('Kết thúc', 'Finish')}
             </button>
           )}
           <button type="button" onClick={() => { setQs(null); setMoAI(false); }} className="inline-flex items-center gap-1 text-xs" style={{ color: 'var(--text-muted)' }}>
-            <X className="h-3.5 w-3.5" /> Đóng
+            <X className="h-3.5 w-3.5" /> {noi('Đóng', 'Close')}
           </button>
         </div>
         {/* Thanh tiến độ hai màu: phần xanh = đúng, phần đỏ = sai. */}
         <div className="flex h-1.5 w-full overflow-hidden rounded-full" style={{ background: 'var(--bg-surface)' }}
-          role="progressbar" aria-valuemin={0} aria-valuemax={tong} aria-valuenow={soDaLam} aria-label="Tiến độ làm bài">
+          role="progressbar" aria-valuemin={0} aria-valuemax={tong} aria-valuenow={soDaLam} aria-label={noi('Tiến độ làm bài', 'Progress')}>
           <div className="h-full transition-all" style={{ width: `${(soDung / Math.max(1, tong)) * 100}%`, background: 'var(--exam-ok, #22c55e)' }} />
           <div className="h-full transition-all" style={{ width: `${(soSai / Math.max(1, tong)) * 100}%`, background: 'var(--exam-bad, #ef4444)' }} />
         </div>
@@ -831,10 +850,10 @@ export function ChapterQuiz({ sectionId, sectionTitle, count, courseCode, varian
               <button type="button" onClick={() => denCau(idx - 1)} disabled={idx === 0}
                 className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium disabled:opacity-40"
                 style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)', background: 'var(--bg-card)' }}>
-                <ArrowLeft size={15} /> Câu trước
+                <ArrowLeft size={15} /> {noi('Câu trước', 'Previous')}
               </button>
               <span className="hidden items-center gap-1 text-[11px] md:inline-flex" style={{ color: 'var(--text-muted)' }}>
-                <Keyboard size={12} /> Phím: A–D chọn · Enter câu tiếp · ←/→
+                <Keyboard size={12} /> {noi('Phím: A–D chọn · Enter câu tiếp · ←/→', 'Keys: A–D choose · Enter next · ←/→')}
               </span>
               <button type="button" onClick={tiep}
                 className="ml-auto inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold transition-opacity hover:opacity-90"
@@ -842,8 +861,8 @@ export function ChapterQuiz({ sectionId, sectionTitle, count, courseCode, varian
                   ? { background: 'var(--accent-color, #8b5cf6)', color: '#fff' }
                   : { border: '1px solid var(--border-color)', color: 'var(--text-secondary)', background: 'var(--bg-card)' }}>
                 {cauCuoi
-                  ? <>{lamXetHet ? 'Xem kết quả' : 'Kết thúc & xem kết quả'} <Trophy size={15} /></>
-                  : daChamCau ? <>Câu tiếp <ArrowRight size={15} /></> : <>Bỏ qua <ArrowRight size={15} /></>}
+                  ? <>{lamXetHet ? noi('Xem kết quả', 'See results') : noi('Kết thúc & xem kết quả', 'Finish & see results')} <Trophy size={15} /></>
+                  : daChamCau ? <>{noi('Câu tiếp', 'Next')} <ArrowRight size={15} /></> : <>{noi('Bỏ qua', 'Skip')} <ArrowRight size={15} /></>}
               </button>
             </div>
 
@@ -852,7 +871,7 @@ export function ChapterQuiz({ sectionId, sectionTitle, count, courseCode, varian
               <button type="button" onClick={() => { setXemKetQua(true); cuonVeCau(); }}
                 className="w-full rounded-lg px-4 py-2.5 text-sm font-semibold text-text-primary transition-opacity hover:opacity-90"
                 style={{ background: 'var(--exam-ok, #22c55e)' }}>
-                Đã làm hết {tong} câu — xem kết quả
+                {noi(`Đã làm hết ${tong} câu — xem kết quả`, `All ${tong} answered: see results`)}
               </button>
             )}
 

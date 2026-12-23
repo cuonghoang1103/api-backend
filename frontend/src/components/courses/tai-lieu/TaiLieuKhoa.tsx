@@ -17,8 +17,9 @@ import {
 } from 'lucide-react';
 import { CongCuTrongTaiLieu } from '@/components/bo-cong-cu/DaiCongCu';
 import {
-  docTaiLieuKhoa, dungLuong, kieuTep, linkTimKiem, NHAN_LOAI, type LoaiTaiLieu, type MucTaiLieu,
+  chuTaiLieu, docTaiLieuKhoa, dungLuong, kieuTep, linkTimKiem, NHAN_LOAI, NHAN_LOAI_EN, type LoaiTaiLieu, type MucTaiLieu,
 } from '@/lib/taiLieuKhoa';
+import { useNoi } from '@/lib/noi';
 
 export interface TepKhoa { id: number; title: string; fileUrl: string; fileType?: string | null; fileSizeBytes: number; createdAt?: string }
 
@@ -37,11 +38,12 @@ const KIEU: Record<LoaiTaiLieu, { icon: LucideIcon; mau: string }> = {
 const vien = 'var(--border-color)';
 
 function TheTaiLieu({ m, denTep }: { m: MucTaiLieu; denTep: () => void }) {
+  const noi = useNoi();
   const k = KIEU[m.loai] ?? KIEU['tham-khao'];
   const Icon = k.icon;
   const timWeb = !m.url && !m.laTepDiKem;
   const href = m.url ?? (timWeb ? linkTimKiem(m.ten) : undefined);
-  const nhanNut = m.laTepDiKem ? 'Xem tệp ↓' : timWeb ? 'Tìm trên web ↗' : m.noiBo ? 'Mở trên CuongThai ↗' : 'Mở ↗';
+  const nhanNut = m.laTepDiKem ? noi('Xem tệp ↓', 'See file ↓') : timWeb ? noi('Tìm trên web ↗', 'Search the web ↗') : m.noiBo ? noi('Mở trên CuongThai ↗', 'Open on CuongThai ↗') : noi('Mở ↗', 'Open ↗');
   const than = (
     <>
       <div className="flex items-start gap-3">
@@ -49,12 +51,12 @@ function TheTaiLieu({ m, denTep }: { m: MucTaiLieu; denTep: () => void }) {
           <Icon className="h-[18px] w-[18px]" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="line-clamp-2 break-words text-sm font-semibold leading-snug" style={{ color: 'var(--text-primary)' }}>{m.ten}</p>
-          {m.moTa && <p className="mt-1 line-clamp-2 text-xs leading-relaxed first-letter:uppercase" style={{ color: 'var(--text-secondary)' }}>{m.moTa}</p>}
+          <p className="line-clamp-2 break-words text-sm font-semibold leading-snug" style={{ color: 'var(--text-primary)' }}>{noi(m.ten, chuTaiLieu(m.ten, true))}</p>
+          {m.moTa && <p className="mt-1 line-clamp-2 text-xs leading-relaxed first-letter:uppercase" style={{ color: 'var(--text-secondary)' }}>{noi(m.moTa, chuTaiLieu(m.moTa, true))}</p>}
         </div>
       </div>
       <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-3">
-        <span className="rounded-full px-2 py-0.5 text-[10px] font-semibold" style={{ background: `${k.mau}1a`, color: k.mau }}>{NHAN_LOAI[m.loai]}</span>
+        <span className="rounded-full px-2 py-0.5 text-[10px] font-semibold" style={{ background: `${k.mau}1a`, color: k.mau }}>{noi(NHAN_LOAI[m.loai], NHAN_LOAI_EN[m.loai])}</span>
         {m.tenMien && <span className="truncate text-[11px]" style={{ color: 'var(--text-muted)' }}>{m.tenMien}</span>}
         {m.noiBo && m.url && <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>cuongthai.com</span>}
         <span className="ml-auto inline-flex items-center gap-1 text-xs font-semibold transition group-hover:translate-x-0.5" style={{ color: k.mau }}>{nhanNut}</span>
@@ -67,7 +69,7 @@ function TheTaiLieu({ m, denTep }: { m: MucTaiLieu; denTep: () => void }) {
     <div className="flex flex-col">
       {m.laTepDiKem
         ? <button type="button" onClick={denTep} className={lop} style={st}>{than}</button>
-        : <a href={href} target="_blank" rel="noopener noreferrer" className={lop} style={st} title={m.url ?? `Tìm "${m.ten}" trên web`}>{than}</a>}
+        : <a href={href} target="_blank" rel="noopener noreferrer" className={lop} style={st} title={m.url ?? noi(`Tìm "${m.ten}" trên web`, `Search the web for "${m.ten}"`)}>{than}</a>}
       {m.phu && m.phu.length > 0 && (
         <div className="mt-1.5 flex flex-wrap gap-1 px-1">
           {m.phu.map((p) => (
@@ -86,7 +88,9 @@ function TheTaiLieu({ m, denTep }: { m: MucTaiLieu; denTep: () => void }) {
 function TheTep({ d, coTheXem, dangXem, onXem, linkTai }: {
   d: TepKhoa; coTheXem: boolean; dangXem: boolean; onXem: () => void; linkTai: string;
 }) {
+  const noi = useNoi();
   const kt = kieuTep(d.title, d.fileType);
+  const nhanTep = noi(kt.nhan, kt.nhan === 'ẢNH' ? 'IMAGE' : kt.nhan === 'TỆP' ? 'FILE' : kt.nhan);
   const laLink = d.fileType === 'link';
   const ten = d.title.replace(/\.(pdf|docx?|pptx?|xlsx?|zip|rar|7z)$/i, '');
   return (
@@ -94,27 +98,27 @@ function TheTep({ d, coTheXem, dangXem, onXem, linkTai }: {
       <span className="flex h-12 w-10 shrink-0 flex-col items-center justify-end rounded-lg pb-1 text-[9px] font-extrabold tracking-wide text-white shadow-sm"
         style={{ background: `linear-gradient(160deg, ${kt.mau}, ${kt.mau}cc)` }} aria-hidden>
         <FileText className="mb-auto mt-1.5 h-4 w-4 opacity-80" />
-        {kt.nhan}
+        {nhanTep}
       </span>
       <div className="min-w-0 flex-1">
         <p className="line-clamp-2 break-words text-sm font-semibold leading-snug" style={{ color: 'var(--text-primary)' }} title={d.title}>{ten}</p>
         <p className="mt-0.5 text-[11px]" style={{ color: 'var(--text-muted)' }}>
-          {kt.nhan}{dungLuong(d.fileSizeBytes) ? ` · ${dungLuong(d.fileSizeBytes)}` : ''}
-          {d.createdAt ? ` · ${new Date(d.createdAt).toLocaleDateString('vi-VN')}` : ''}
+          {nhanTep}{dungLuong(d.fileSizeBytes) ? ` · ${dungLuong(d.fileSizeBytes)}` : ''}
+          {d.createdAt ? ` · ${new Date(d.createdAt).toLocaleDateString(noi('vi-VN', 'en-US'))}` : ''}
         </p>
       </div>
       <div className="flex shrink-0 flex-col gap-1.5 sm:flex-row">
         {coTheXem && (
           <button type="button" onClick={onXem} disabled={dangXem}
             className="inline-flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition hover:opacity-80 disabled:opacity-50"
-            style={{ borderColor: vien, color: 'var(--text-primary)' }} title="Xem ngay trong trình duyệt, không cần tải về">
-            {dangXem ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Eye className="h-3.5 w-3.5" />} Xem trước
+            style={{ borderColor: vien, color: 'var(--text-primary)' }} title={noi('Xem ngay trong trình duyệt, không cần tải về', 'View in the browser without downloading')}>
+            {dangXem ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Eye className="h-3.5 w-3.5" />} {noi('Xem trước', 'Preview')}
           </button>
         )}
         <a href={linkTai} target="_blank" rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-white transition hover:opacity-90"
           style={{ background: kt.mau }}>
-          {laLink ? <><ExternalLink className="h-3.5 w-3.5" /> Mở</> : <><Download className="h-3.5 w-3.5" /> Tải về</>}
+          {laLink ? <><ExternalLink className="h-3.5 w-3.5" /> {noi('Mở', 'Open')}</> : <><Download className="h-3.5 w-3.5" /> {noi('Tải về', 'Download')}</>}
         </a>
       </div>
     </div>
@@ -132,6 +136,7 @@ export function ThuVienTaiLieu({
   /** Có slug ⇒ đầu ngăn có khối "Bộ công cụ" của khoá (link tải + phiên bản). */
   slugKhoa?: string; locale?: 'vi' | 'en';
 }) {
+  const noi = useNoi();
   const kq = useMemo(() => docTaiLieuKhoa(ghiChu), [ghiChu]);
   const [tim, setTim] = useState('');
   const [loc, setLoc] = useState<LocLoai>('tat-ca');
@@ -164,8 +169,8 @@ export function ThuVienTaiLieu({
 
   if (!mo) return null;
   return (
-    <div className="fixed inset-0 z-[90] flex items-stretch justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label="Tài liệu khoá học">
-      <button type="button" aria-label="Đóng" onClick={dong} className="absolute inset-0 cursor-default bg-black/55 backdrop-blur-[2px]" />
+    <div className="fixed inset-0 z-[90] flex items-stretch justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={noi('Tài liệu khoá học', 'Course materials')}>
+      <button type="button" aria-label={noi('Đóng', 'Close')} onClick={dong} className="absolute inset-0 cursor-default bg-black/55 backdrop-blur-[2px]" />
       <div ref={hopRef} tabIndex={-1}
         className="relative flex h-full w-full flex-col overflow-hidden outline-none sm:h-[88vh] sm:max-w-5xl sm:rounded-3xl sm:border sm:shadow-2xl"
         style={{ background: 'var(--bg-primary)', borderColor: vien }}>
@@ -176,12 +181,12 @@ export function ThuVienTaiLieu({
               <FolderOpen className="h-5 w-5" />
             </span>
             <div className="min-w-0 flex-1">
-              <h2 className="text-lg font-bold leading-tight" style={{ color: 'var(--text-primary)' }}>Tài liệu khoá học</h2>
+              <h2 className="text-lg font-bold leading-tight" style={{ color: 'var(--text-primary)' }}>{noi('Tài liệu khoá học', 'Course materials')}</h2>
               <p className="truncate text-xs" style={{ color: 'var(--text-secondary)' }}>
-                {tenKhoa} · {tatCa.length} tài liệu tham chiếu · {tep.length} tệp tải về
+                {tenKhoa} · {tatCa.length} {noi('tài liệu tham chiếu', 'references')} · {tep.length} {noi('tệp tải về', 'downloads')}
               </p>
             </div>
-            <button type="button" onClick={dong} aria-label="Đóng" className="rounded-xl p-2 transition hover:opacity-70" style={{ color: 'var(--text-secondary)' }}>
+            <button type="button" onClick={dong} aria-label={noi('Đóng', 'Close')} className="rounded-xl p-2 transition hover:opacity-70" style={{ color: 'var(--text-secondary)' }}>
               <X className="h-5 w-5" />
             </button>
           </div>
@@ -189,7 +194,7 @@ export function ThuVienTaiLieu({
             <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
               <label className="flex flex-1 items-center gap-2 rounded-xl border px-3 py-2" style={{ borderColor: vien, background: 'var(--bg-surface)' }}>
                 <Search className="h-4 w-4 shrink-0" style={{ color: 'var(--text-muted)' }} />
-                <input value={tim} onChange={(e) => setTim(e.target.value)} placeholder="Tìm tài liệu, tên miền, tệp…"
+                <input value={tim} onChange={(e) => setTim(e.target.value)} placeholder={noi('Tìm tài liệu, tên miền, tệp…', 'Search materials, sites, files…')}
                   className="w-full bg-transparent text-sm outline-none" style={{ color: 'var(--text-primary)' }} />
               </label>
               {demLoai.length > 1 && (
@@ -201,7 +206,7 @@ export function ThuVienTaiLieu({
                       <button key={l} type="button" onClick={() => setLoc(l)} aria-pressed={on}
                         className="shrink-0 rounded-full border px-2.5 py-1 text-xs font-semibold transition"
                         style={{ borderColor: on ? mau : vien, background: on ? `${mau}1f` : 'transparent', color: on ? mau : 'var(--text-secondary)' }}>
-                        {l === 'tat-ca' ? 'Tất cả' : NHAN_LOAI[l as LoaiTaiLieu]} <span className="opacity-70">{n}</span>
+                        {l === 'tat-ca' ? noi('Tất cả', 'All') : noi(NHAN_LOAI[l as LoaiTaiLieu], NHAN_LOAI_EN[l as LoaiTaiLieu])} <span className="opacity-70">{n}</span>
                       </button>
                     );
                   })}
@@ -219,10 +224,10 @@ export function ThuVienTaiLieu({
               <span className="mb-4 flex h-16 w-16 items-center justify-center rounded-3xl" style={{ background: 'var(--bg-surface)', color: 'var(--text-muted)' }}>
                 <Inbox className="h-8 w-8" />
               </span>
-              <h3 className="text-base font-semibold" style={{ color: 'var(--text-primary)' }}>Chưa có tài liệu cho khoá này</h3>
+              <h3 className="text-base font-semibold" style={{ color: 'var(--text-primary)' }}>{noi('Chưa có tài liệu cho khoá này', 'No materials for this course yet')}</h3>
               <p className="mt-1.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
-                Slide, đề cương, bài tập và link tham chiếu sẽ xuất hiện ở đây khi giảng viên đăng lên.
-                {laAdmin ? ' Thêm ở trang quản trị khoá học → mục Tài liệu.' : ''}
+                {noi('Slide, đề cương, bài tập và link tham chiếu sẽ xuất hiện ở đây khi giảng viên đăng lên.', 'Slides, syllabus, exercises and reference links will appear here once the lecturer adds them.')}
+                {laAdmin ? noi(' Thêm ở trang quản trị khoá học → mục Tài liệu.', ' Add them in the course admin page, under Materials.') : ''}
               </p>
             </div>
           ) : (
@@ -230,7 +235,7 @@ export function ThuVienTaiLieu({
               {/* Tệp tải về — kiểu Classroom */}
               <section ref={tepRef} aria-labelledby="tl-tep" className="scroll-mt-4">
                 <div className="mb-3 flex items-baseline gap-2">
-                  <h3 id="tl-tep" className="text-sm font-bold uppercase tracking-wide" style={{ color: 'var(--text-primary)' }}>Tệp tải về</h3>
+                  <h3 id="tl-tep" className="text-sm font-bold uppercase tracking-wide" style={{ color: 'var(--text-primary)' }}>{noi('Tệp tải về', 'Downloads')}</h3>
                   <span className="text-xs" style={{ color: 'var(--text-muted)' }}>{tep.length}</span>
                 </div>
                 {tepLoc.length > 0 ? (
@@ -241,16 +246,16 @@ export function ThuVienTaiLieu({
                   </div>
                 ) : (
                   <div className="rounded-2xl border border-dashed px-4 py-6 text-center text-sm" style={{ borderColor: vien, color: 'var(--text-secondary)' }}>
-                    {tep.length ? 'Không có tệp nào khớp tìm kiếm.' : 'Chưa có tệp tải về — slide, đề cương, bài tập (PDF / DOCX / PPTX / ZIP) sẽ hiện ở đây, xem trước được rồi mới tải.'}
-                    {!tep.length && laAdmin ? <span className="mt-1 block text-xs" style={{ color: 'var(--text-muted)' }}>Admin: tải lên ở trang quản trị khoá học → Tài liệu.</span> : null}
+                    {tep.length ? noi('Không có tệp nào khớp tìm kiếm.', 'No files match your search.') : noi('Chưa có tệp tải về — slide, đề cương, bài tập (PDF / DOCX / PPTX / ZIP) sẽ hiện ở đây, xem trước được rồi mới tải.', 'No downloads yet. Slides, syllabus and exercises (PDF / DOCX / PPTX / ZIP) will appear here, with a preview before you download.')}
+                    {!tep.length && laAdmin ? <span className="mt-1 block text-xs" style={{ color: 'var(--text-muted)' }}>{noi('Admin: tải lên ở trang quản trị khoá học → Tài liệu.', 'Admin: upload them in the course admin page, under Materials.')}</span> : null}
                   </div>
                 )}
               </section>
 
               {nhom.map((g) => (
-                <section key={g.tieuDe} aria-label={g.tieuDe}>
+                <section key={g.tieuDe} aria-label={noi(g.tieuDe, chuTaiLieu(g.tieuDe, true))}>
                   <div className="mb-3 flex items-baseline gap-2">
-                    <h3 className="text-sm font-bold uppercase tracking-wide" style={{ color: 'var(--text-primary)' }}>{g.tieuDe}</h3>
+                    <h3 className="text-sm font-bold uppercase tracking-wide" style={{ color: 'var(--text-primary)' }}>{noi(g.tieuDe, chuTaiLieu(g.tieuDe, true))}</h3>
                     <span className="text-xs" style={{ color: 'var(--text-muted)' }}>{g.muc.length}</span>
                   </div>
                   <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
@@ -259,12 +264,12 @@ export function ThuVienTaiLieu({
                 </section>
               ))}
               {(q || loc !== 'tat-ca') && nhom.length === 0 && tatCa.length > 0 && (
-                <p className="text-center text-sm" style={{ color: 'var(--text-secondary)' }}>Không có tài liệu nào khớp bộ lọc.</p>
+                <p className="text-center text-sm" style={{ color: 'var(--text-secondary)' }}>{noi('Không có tài liệu nào khớp bộ lọc.', 'No materials match this filter.')}</p>
               )}
 
               {kq.ghiChu.length > 0 && (
                 <section className="rounded-2xl border p-4" style={{ borderColor: vien, background: 'var(--bg-surface)' }}>
-                  <h3 className="mb-1.5 text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>Ghi chú</h3>
+                  <h3 className="mb-1.5 text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>{noi('Ghi chú', 'Notes')}</h3>
                   {kq.ghiChu.map((c) => <p key={c} className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{c}</p>)}
                 </section>
               )}
@@ -278,6 +283,7 @@ export function ThuVienTaiLieu({
 
 /** Thẻ gọn ở thanh bên trang học — luôn hiện (kể cả khi trống, để người học biết tài liệu sẽ nằm ở đâu). */
 export function KhoiTaiLieuBen({ ghiChu, tep, onMo }: { ghiChu?: string | null; tep: TepKhoa[]; onMo: () => void }) {
+  const noi = useNoi();
   const kq = useMemo(() => docTaiLieuKhoa(ghiChu), [ghiChu]);
   const tatCa = kq.nhom.flatMap((g) => g.muc);
   const noiBat = [...tatCa.filter((m) => m.url && !m.noiBo), ...tatCa.filter((m) => m.noiBo && m.url)].slice(0, 3);
@@ -291,12 +297,12 @@ export function KhoiTaiLieuBen({ ghiChu, tep, onMo }: { ghiChu?: string | null; 
           <FolderOpen className="h-4 w-4" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-text-primary">Tài liệu khoá học</p>
+          <p className="text-sm font-semibold text-text-primary">{noi('Tài liệu khoá học', 'Course materials')}</p>
           <p className="text-[11px] text-text-muted">
-            {trong ? 'Chưa có tài liệu' : `${tatCa.length} tài liệu${tep.length ? ` · ${tep.length} tệp tải về` : ''}`}
+            {trong ? noi('Chưa có tài liệu', 'No materials yet') : `${tatCa.length} ${noi('tài liệu', 'materials')}${tep.length ? ` · ${tep.length} ${noi('tệp tải về', 'downloads')}` : ''}`}
           </p>
         </div>
-        <span className="text-xs font-semibold text-tone-violet opacity-80 transition group-hover:translate-x-0.5">Mở →</span>
+        <span className="text-xs font-semibold text-tone-violet opacity-80 transition group-hover:translate-x-0.5">{noi('Mở →', 'Open →')}</span>
       </div>
       {noiBat.length > 0 && (
         <div className="mt-2.5 flex flex-wrap gap-1">

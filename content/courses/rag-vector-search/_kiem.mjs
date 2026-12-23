@@ -82,6 +82,8 @@ for (const x of KHOI.filter((k) => !k.id.includes('codelab'))) {
   const bai = khoa.sections.flatMap((s) => s.lessons).find((l) => l.slug.startsWith(`rag-${x.id.split('-').slice(0, 2).join('-')}-`));
   for (const t of (x.an ?? []).filter((t) => t.endsWith('.py') && !t.endsWith('__init__.py'))) for (const [i, h] of ['en', 'vi'].map((x) => tachPhan(bai.content).at(-1)[x]).entries()) if (!h.includes(`<code>${t}</code>`)) bao(x.id, `dùng tệp ẩn ${t} mà bản ${i ? 'VI' : 'EN'} không nhắc`);
 }
+// không có khối nào trong khoá này được chết giữa chừng mà người soạn không hay
+for (const [id, v] of Object.entries(JSON.parse(fs.readFileSync(new URL('_ket-qua.json', thu), 'utf8')))) if (v.ra?.some((x) => /Traceback \(most recent call last\)/.test(x))) bao(id, 'chương trình dừng vì lỗi (Traceback)');
 console.log(`${KHOI.length} khối chạy · ${soan} bài đã soạn · ${cau} câu quiz · đúng là câu dài nhất ${dai} (${Math.round((100 * dai) / cau)}%) · vị trí ${vt} · ${links.size} liên kết`);
 if (process.argv.includes('--link')) for (const [u, bai] of links) {
   if (/^#/.test(u)) continue;   // neo trong mã ví dụ của bài 7.3

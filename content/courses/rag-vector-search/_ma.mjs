@@ -3258,12 +3258,17 @@ def has_contact(text: str) -> bool:
     )
 
 
+def shown(source: Source) -> str:
+    """⟦everything of a source that the page prints|||mọi thứ của một nguồn mà trang sẽ in ra⟧"""
+    return f"{source.source}\\n{source.title}\\n{source.text}"
+
+
 def without_contacts(answer: Answer, sources: Sequence[Source]) -> Answer:
     # ⟦the page under the answer opens the whole passage, so the passage counts|||trang bên dưới câu trả lời mở cả đoạn, nên phải xét cả đoạn⟧
     good = tuple(
         c
         for c in answer.claims
-        if not has_contact(f"{c.text}\\n{c.quote}\\n{sources[c.source - 1].text}")
+        if not has_contact(f"{c.text}\\n{c.quote}\\n{shown(sources[c.source - 1])}")
     )
     missing = answer.missing
     if len(good) < len(answer.claims) or has_contact(missing):
@@ -3287,6 +3292,8 @@ from sure import warned
 class Safe:
     def __init__(self, db: psycopg.Connection, **more) -> None:
         """⟦db comes from connect_to_ask, not from connect|||db lấy từ connect_to_ask, không phải connect⟧"""
+        if db.execute("SELECT session_user").fetchone() != ("saomai_web",):
+            raise RuntimeError("Safe needs the connection from connect_to_ask")
         self.db = db
         # ⟦what is read once at the beginning is read as nobody|||thứ đọc một lần lúc đầu thì đọc với vai trống⟧
         with asking_as(db, ""):
@@ -3297,6 +3304,93 @@ class Safe:
             reply = self.assistant.reply(question, day, role)
         answer = without_contacts(reply.answer, reply.sources)
         return warned(replace(reply, answer=answer), day)
+`;
+const STANDALONE_PY = `
+"""⟦The last question of a conversation, written so that it stands alone.|||Câu cuối của cuộc trò chuyện, viết lại để đứng một mình vẫn hiểu.⟧"""
+
+from ask import ask
+
+SYSTEM = """\\
+An employee is talking with the assistant of the company. Write his last question
+again so that it can be understood without the conversation: put in what words like
+"thế còn", "nó", "nếu vậy" refer to. If it can stand alone, or if he has changed
+the subject, repeat it unchanged. One line of Vietnamese. Do not answer it."""
+
+
+def standalone(before: str, last: str) -> str:
+    return ask(SYSTEM, f"Before: {before}\\nLast question: {last}").strip()
+`;
+const EVERYDAY_PY = `
+"""⟦Everyday words for each rule, by a model that sees no question.|||Từ ngày thường cho mỗi quy định, do mô hình không thấy câu hỏi viết.⟧"""
+
+from collections.abc import Iterator, Sequence
+from itertools import batched
+
+import psycopg
+
+from ask import ask
+from data import Passage
+from vector_cache import Cache
+
+SYSTEM = """\\
+Employees in Vietnam look for company rules and articles of law, but they use
+everyday words, and the rule uses official ones. For each numbered rule write how
+drivers, warehouse workers and office staff would talk about its subject: short
+Vietnamese phrases that they would type into a search box, other words than those in
+the rule. Six phrases at most, separated by commas. No numbers, no answers.
+Reply with one line for each rule and nothing else, like:
+1: xin nghỉ cưới, nghỉ lấy vợ, nghỉ lấy chồng
+2: bị trừ lương, công ty giữ tiền"""
+# ⟦a column of its own: the search reads it, an answer never quotes it|||một cột riêng: khâu tìm có đọc, câu trả lời không bao giờ trích⟧
+COLUMN = """
+ALTER TABLE pieces ADD COLUMN other text NOT NULL DEFAULT '';
+ALTER TABLE pieces DROP COLUMN words;
+ALTER TABLE pieces ADD COLUMN words tsvector
+    GENERATED ALWAYS AS (to_tsvector('simple', text || ' ' || other)) STORED;
+CREATE INDEX pieces_words ON pieces USING gin (words);
+"""
+IS_THERE = """
+SELECT count(*) FROM information_schema.columns
+WHERE table_name = 'pieces' AND column_name = 'other'
+"""
+SET = """
+UPDATE pieces SET other = %s, embedding = %s WHERE passage_id = %s AND part = %s
+"""
+
+
+def everyday(
+    rules: Sequence[Passage], at_once: int = 12
+) -> Iterator[tuple[str, str]]:
+    """⟦(id, words) for each rule|||(mã, các từ) cho từng quy định⟧"""
+    for part in batched(rules, at_once):
+        listed = "\\n\\n".join(
+            f"[{n}] {p.title}\\n{p.text[:600]}" for n, p in enumerate(part, start=1)
+        )
+        lines = [
+            x.split(":", 1) for x in ask(SYSTEM, listed).splitlines() if ":" in x
+        ]
+        said = {int(n): words.strip() for n, words in lines if n.strip().isdigit()}
+        if sorted(said) != list(range(1, len(part) + 1)):
+            raise ValueError(f"{len(said)} lines for {len(part)} rules")
+        yield from ((p.id, said[n]) for n, p in enumerate(part, start=1))
+
+
+def add_words(
+    db: psycopg.Connection, store: Cache, rules: Sequence[Passage]
+) -> int:
+    """⟦for rules without words; a rule that was saved anew has lost them|||cho quy định chưa có từ; quy định vừa lưu lại thì mất từ cũ⟧"""
+    if db.execute(IS_THERE).fetchone() == (0,):
+        db.execute(COLUMN)
+    query = "SELECT DISTINCT passage_id FROM pieces WHERE other = ''"
+    without = {id for (id,) in db.execute(query)}
+    # ⟦secret rules are not sent to the model for this|||đoạn kín thì không gửi cho mô hình⟧
+    new = [p for p in rules if p.id in without and p.access == "moi-nguoi"]
+    query = "SELECT part, text FROM pieces WHERE passage_id = %s"
+    for id, words in everyday(new):
+        for part, text in db.execute(query, [id]).fetchall():
+            vector = store.get([f"{text}\\n{words}"])[0]
+            db.execute(SET, [words, vector, id, part])
+    return len(new)
 `;
 export default {
   'data.py': { bai: '0.3', ma: DATA },
@@ -3370,4 +3464,6 @@ export default {
   'released.py': { bai: '11.2', ma: RELEASED_PY },
   'contacts.py': { bai: '11.2', ma: CONTACTS_PY },
   'safe.py': { bai: '11.4', ma: SAFE_PY },
+  'standalone.py': { bai: '12.1', ma: STANDALONE_PY },
+  'everyday.py': { bai: '12.3', ma: EVERYDAY_PY },
 };

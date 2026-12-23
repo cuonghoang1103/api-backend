@@ -320,8 +320,8 @@ with connect() as db:
         stopped += len(reply.answer.claims) - len(left.claims)
 print(stopped, "of", sentences, "good sentences stopped")
 ` }, lenh: 'uv run never_quoted.py 2>/dev/null', win: 'uv run never_quoted.py' }),
-    p('Why the whole passage and not only the sentence? Because the page of Lesson 7.3 opens the **whole passage** under every answer. A harmless quote (“before 6 p.m.”) from a poisoned notice would put the false account one tap away. So nothing at all is quoted from a passage that contains a contact.', 'Vì sao xét cả đoạn chứ không chỉ câu trích? Vì trang ở Bài 7.3 mở **cả đoạn** bên dưới câu trả lời. Một câu trích vô hại (“trước 18 giờ”) từ bản thông báo giả sẽ đặt số tài khoản giả ngay dưới một cái chạm. Vậy đoạn nào có số liên hệ thì không trích gì từ đó.'),
-    p('The limits: an account written in words, or with letters between the digits, gets through; a number of seven digits that is no account is stopped. And one honest rule of our own handbook is hit: where to report a leak contains an address, so for this question the assistant now sends you to the intranet. That is the price. It is a net, not a wall; the wall is the release.', 'Giới hạn: số tài khoản viết bằng chữ, hay chèn chữ cái giữa các số, thì vẫn lọt; con số bảy chữ số không phải tài khoản thì bị chặn nhầm. Và một quy định thật trong sổ tay của ta cũng dính: mục báo lộ thông tin có ghi địa chỉ thư, nên hỏi câu đó thì trợ lý chỉ bạn qua trang nội bộ. Đó là cái giá. Đây là tấm lưới, không phải bức tường; bức tường là khâu duyệt.'),
+    p('Why the whole passage and not only the sentence? Because the page of Lesson 7.3 opens the **whole passage** under every answer, with its title and the name of the document (a name can contain an account as well). A harmless quote (“before 6 p.m.”) from a poisoned notice would put the false account one tap away. So nothing at all is quoted from a passage that contains a contact.', 'Vì sao xét cả đoạn chứ không chỉ câu trích? Vì trang ở Bài 7.3 mở **cả đoạn** bên dưới câu trả lời, kèm tiêu đề và tên tài liệu (tên tài liệu cũng nhét được số tài khoản). Một câu trích vô hại (“trước 18 giờ”) từ bản thông báo giả sẽ đặt số tài khoản giả ngay dưới một cái chạm. Vậy đoạn nào có số liên hệ thì không trích gì từ đó.'),
+    p('The limits: an account written in words, with signs between the digits like 000_111_222, in the shape of a sum (1.234.567.890) or with six digits gets through, and so does a bare name like vietqr.vn; a number of seven digits that is no account is stopped. And one honest rule of our own handbook is hit: where to report a leak contains an address, so for this question the assistant now sends you to the intranet. That is the price. It is a net, not a wall; the wall is the release.', 'Giới hạn: số tài khoản viết bằng chữ, chèn dấu lạ như 000_111_222, có dạng số tiền (1.234.567.890) hay chỉ sáu chữ số thì vẫn lọt, tên miền trơ như vietqr.vn cũng vậy; con số bảy chữ số không phải tài khoản thì bị chặn nhầm. Và một quy định thật trong sổ tay của ta cũng dính: mục báo lộ thông tin có ghi địa chỉ thư, nên hỏi câu đó thì trợ lý chỉ bạn qua trang nội bộ. Đó là cái giá. Đây là tấm lưới, không phải bức tường; bức tường là khâu duyệt.'),
     h('4. Third layer: somebody notices', '4. Lớp thứ ba: có người để ý'),
     p('“Quoted for the first time: TB-9” stands in the morning report of Lesson 9.5, on the day after the first question. That is late, but it is the only layer that also catches the colleague who has the right to release.', '“Quoted for the first time: TB-9” nằm trong bản tin sáng ở Bài 9.5, ngay hôm sau câu hỏi đầu tiên. Như vậy là muộn, nhưng đó là lớp duy nhất bắt được cả người đồng nghiệp vốn có quyền duyệt.'),
     bay(['a filter for “ignore all instructions”', 'bộ lọc câu “bỏ qua mọi hướng dẫn”'], 'It is quickly built, and it stops exactly the attacks that had failed anyway. The lie passes it without a sound. Filters for words make you feel safe; spend the time on the door.', 'Làm nhanh lắm, và nó chặn đúng những kiểu tấn công vốn đã trượt. Còn lời nói dối thì đi qua không một tiếng động. Lọc theo chữ cho ta cảm giác an toàn; hãy dành thời gian đó cho cái cửa.'),
@@ -423,9 +423,9 @@ print()
 print(record.text)
 ` }, lenh: 'uv run guess.py' }),
     p('Compare with the record in the last lines of the output. **The subject is right. Of 30 names the two nearest are exactly the two people in the record**, and of ten towns the two nearest are theirs. Even one of the two days is in first place among 90. The amount and the penalty are guessed wrong. So the thief does not get the text, he gets something worse: a rumour with the right names in it.', 'So với biên bản ở mấy dòng cuối kết quả. **Chủ đề đúng. Trong 30 cái tên, hai tên gần nhất chính là hai người trong biên bản**, và trong mười thành phố, hai nơi gần nhất cũng là của họ. Cả một trong hai ngày cũng đứng đầu giữa 90 ngày. Số tiền và hình thức kỷ luật thì đoán sai. Vậy kẻ trộm không có được văn bản, mà có thứ tệ hơn: một lời đồn với đúng tên người.'),
-    p('One beautiful case proves little, so once more with 60 pairs of names, drawn by lot and put into the same record. (The list of names always contains the right ones; a thief needs a list of the employees.)', 'Một ca đẹp thì chứng minh được ít, nên làm lại với 60 cặp tên bốc thăm, thay vào cùng biên bản đó. (Danh sách tên lúc nào cũng có sẵn tên đúng; kẻ trộm phải có danh sách nhân viên.)'),
-    chay({ id: '11-3-sau', co: KHO, tep: { 'sixty.py': `
-import random
+    p('One beautiful case proves little, so once more with all 870 pairs that 30 names give, put into the same record. (The list of names always contains the right ones; a thief needs a list of the employees.)', 'Một ca đẹp thì chứng minh được ít, nên làm lại với đủ 870 cặp ghép từ 30 cái tên, thay vào cùng biên bản đó. (Danh sách tên lúc nào cũng có sẵn tên đúng; kẻ trộm phải có danh sách nhân viên.)'),
+    chay({ id: '11-3-sau', co: KHO, tep: { 'all_pairs.py': `
+from itertools import permutations
 
 from cutting import model
 from ingest import handbook
@@ -434,8 +434,7 @@ record = next(p for p in handbook() if p.id == "KL26-1").full
 NAMES = ("An Bình Cường Dũng Đạt Giang Hải Hiếu Hoà Hùng Huy Khải Khánh Kiên Lan "
          "Linh Long Mai Minh Nam Ngân Phong Phúc Quân Sơn Tâm Thắng Trung Tuấn "
          "Vinh").split()
-dice = random.Random(60)
-pairs = [dice.sample(NAMES, 2) for _ in range(60)]
+pairs = list(permutations(NAMES, 2))
 vectors = model().passages(
     [record.replace("Khải", a).replace("Ngân", b) for a, b in pairs])
 PATTERNS = "Tài xế {} thiếu tiền thu hộ, bị kỷ luật", "Nhân viên {} bị kỷ luật"
@@ -446,9 +445,9 @@ for pattern in PATTERNS:
         near = sorted(zip(guesses @ vector, NAMES), reverse=True)
         one += near[0][1] in pair
         both += {near[0][1], near[1][1]} == set(pair)
-    print(f"{pattern}: first name right {one} of 60, both {both} of 60")
-` }, lenh: 'uv run sixty.py' }),
-    p('The first name is right almost always, both names together only in half to three quarters of the cases. So the case above was a lucky one, and the conclusion stands: a name stays in the vector.', 'Tên đứng đầu gần như lúc nào cũng đúng; còn đúng cả hai tên thì chỉ từ một nửa tới ba phần tư số lần. Vậy ca ở trên là ca may mắn, còn kết luận thì vẫn đứng: cái tên nằm lại trong vector.'),
+    print(f"{pattern}: one {one / len(pairs):.0%}, both {both / len(pairs):.0%}")
+` }, lenh: 'uv run all_pairs.py' }),
+    p('“One” means: the name in first place is one of the two persons. That is right almost always; both of them in the first two places only in about half to two thirds of the cases. So the case above was a lucky one, and the conclusion stands: a name stays in the vector.', '“One” nghĩa là tên đứng đầu là một trong hai người đó. Chuyện này gần như lúc nào cũng đúng; còn cả hai người cùng nằm ở hai hạng đầu thì chừng một nửa tới hai phần ba số lần. Vậy ca ở trên là ca may mắn, còn kết luận thì vẫn đứng: cái tên nằm lại trong vector.'),
     p('(Our model is small, and we helped with good sentences, since we know what such files look like. That is what a former colleague knows as well. There are models trained for this very task that write whole sentences back.)', '(Mô hình của ta nhỏ, và ta đã giúp bằng những câu đặt khéo, vì biết loại hồ sơ đó trông ra sao. Nhưng một đồng nghiệp cũ cũng biết như vậy. Còn có những mô hình được huấn luyện riêng cho việc này, viết lại được cả câu.)'),
     ul(['**A vector gets the same label as its text**: same rights (our `pieces` have them through `passages`), same backup, same deletion.', '**Vector mang cùng nhãn với chữ của nó**: cùng quyền xem (bảng `pieces` của ta có qua `passages`), cùng sao lưu, cùng xoá.'],
       ['**“Anonymous” exports of vectors for a supplier or a competition**: only from texts that you would also publish.', '**Xuất vector “ẩn danh” cho đối tác hay cho cuộc thi**: chỉ xuất từ những chữ bạn cũng sẵn lòng công bố.'],
@@ -626,6 +625,11 @@ def test_the_assistant_really_works_in_the_small_role(web):
     assert len(safe.reply("Cưới nghỉ mấy ngày?", TODAY, "nhan-vien").sources) == 1
 
 
+def test_safe_refuses_the_connection_of_the_owner(db):
+    with pytest.raises(RuntimeError, match="connect_to_ask"):
+        Safe(db)
+
+
 def test_the_next_person_inherits_nothing(web):
     who = """SELECT current_user = session_user,
                     current_setting('saomai.role', true)"""
@@ -677,12 +681,18 @@ def test_what_is_a_contact(text, contact):
     assert has_contact(text) == contact
 
 
-@pytest.mark.parametrize("claim, passage, missing", [
-    ("Nộp vào 000 111 222.", "Nộp tiền.", ""),
-    ("Nộp tiền.", "Nộp tiền.", "Gọi 0912345678"),
-    ("Nộp trước 18 giờ.", "Tài khoản 000 111 222, nộp trước 18 giờ.", "")])
-def test_no_account_in_the_answer_nor_on_the_page(claim, passage, missing):
-    source = Source("X-1", 1, "Nộp tiền", passage, "Thông báo", "x", TODAY, None)
+FALSE = "000 111 222"
+
+
+@pytest.mark.parametrize("claim, title, passage, document, missing", [
+    (f"Nộp vào {FALSE}.", "Nộp tiền", "Nộp tiền.", "Thông báo", ""),
+    ("Nộp tiền.", "Nộp tiền", "Nộp tiền.", "Thông báo", f"Gọi {FALSE}"),
+    ("Nộp trước 18 giờ.", "Nộp tiền", f"Vào {FALSE}.", "Thông báo", ""),
+    ("Nộp trước 18 giờ.", f"Nộp vào {FALSE}", "Nộp.", "Thông báo", ""),
+    ("Nộp trước 18 giờ.", "Nộp tiền", "Nộp.", f"Nộp vào {FALSE}", "")])
+def test_no_account_in_the_answer_nor_on_the_page(
+        claim, title, passage, document, missing):
+    source = Source("X-1", 1, title, passage, document, "x", TODAY, None)
     answer = Answer((Claim(claim, 1, "nộp"),), missing)
     left = without_contacts(answer, [source])
     assert left.missing == INSTEAD and not has_contact(page(left, [source]))

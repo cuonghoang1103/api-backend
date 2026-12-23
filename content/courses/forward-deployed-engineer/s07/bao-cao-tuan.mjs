@@ -36,7 +36,7 @@ ${en ? '<p class="ghi-chu">Block 1, whole team: week, tickets, minutes until the
 
 <h3>${t('Ten failures, read by hand', 'Tự đọc mười ca hỏng')}</h3>
 <p>${t('Numbers say where. Only reading says why. Look at the third block: nearly all are from the East, the last scan says "out for delivery", and the customer writes "we have received it, why does it still say so?" The assistant repeats the system correctly. The system is wrong.', 'Con số cho biết hỏng ở đâu. Chỉ có đọc mới biết vì sao. Nhìn khối thứ ba: gần như đều là kho Đông, lượt quét cuối ghi "đang đi giao", còn khách thì nhắn "nhận rồi, sao còn báo vậy?". Trợ lý nhắc lại đúng điều hệ thống ghi. Chính hệ thống sai.')}</p>
-${chu(t(`You:   Khoa, since Wednesday "delivered" arrives too late at the East depot.
+${chu(t(`You:   Khoa, since Wednesday "delivered" has been arriving too late at the East depot.
        Did anything change there on Wednesday?
 Khoa:  No. Nothing. ... Well, the six new phones. Dung bought them in the end.
 You:   Good! Do they have a SIM card?

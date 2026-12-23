@@ -26,7 +26,7 @@ const CHUNG = [
   [/\b(?:Mon|Tue|Wed|Thu|Fri|Thứ (?:Hai|Ba|Tư|Năm|Sáu))[^0-9]{0,12}\d{1,2}:\d\d(?:–\d{1,2}:\d\d)?|\b\d{1,2}:\d\d(?:–\d{1,2}:\d\d)?/g, 'giờ hẹn, giờ trong ngày'],
   [/\b\d{1,2}(?:–\d{1,2})?\/\d{1,2}(?:\/\d{4})?|\b\d{1,2}(?:[–-]\d{1,2})? (?:November|December|January|February|March|July|October|Nov|Dec|Oct)(?: \d{4})?|\btháng \d{1,2}(?:\/\d{4})?|\b20[12]\d\b/g, 'ngày tháng'],
   [/\b\d{1,3}(?:[–-]\d{1,3})? ?(?:minutes?|phút|hours?|giờ|tiếng|days?|ngày|weeks?|tuần|years?|năm|min|s|seconds?|giây|characters|chữ|words|USD|token)/g, 'thời lượng làm bài, thời gian biểu, giá giả định ghi rõ trong câu'],
-  [/\b(?:lesson|bài|Lesson|Bài|Chapters?|Chương|Section|Mục|Lab|app|Ch\.|Python|Rule|Quy tắc|tệp|file|phần|part|version|bản) \d+(?:\.\d+)?(?:[,–]\s?\d+)*|\b\d\.\d(?= (?:the|bản|hôm|where|FDE|vẽ|đo|dữ|cách|ngồi|draw|meas|is|ques|sit|có|chọn|tiêu|những|luật|a |phân|installing|cài|secrets|bí|CI|rolling|đưa|knowing|biết))/g, 'số bài, số chương, phiên bản'],
+  [/\b(?:lesson|bài|Lesson|Bài|Chapters?|Chương|Section|Mục|Lab|app|Ch\.|Python|Rule|Quy tắc|tệp|file|phần|part|version|bản) \d+(?:\.\d+)?(?:[,–]\s?\d+)*|\b\d\.\d(?= (?:the|bản|hôm|where|FDE|vẽ|đo|dữ|cách|ngồi|draw|meas|is|ques|sit|có|chọn|tiêu|những|luật|a |phân|installing|cài|secrets|bí|CI|rolling|đưa|knowing|biết|updates|cập|two|hai|English|nói|three|ba|people|người))/g, 'số bài, số chương, phiên bản'],
 ];
 const RIENG = {
   's00/bat-dau-1.mjs': 'thị trường, có link nguồn', 's00/doc-tin.mjs': 'tin tuyển, có link nguồn, và ví dụ của Minh', 's00/tu-cham.mjs': 'thang tự chấm và nhân vật Minh, bịa có ghi rõ',
@@ -68,6 +68,9 @@ const TUNG_SO = {
   's08/bi-mat.mjs': { 644: 'quyền tệp', 600: 'quyền tệp', 40: 'số lần hỏi trong doi_khoa.py' }, 's08/cai-khong-mang.mjs': { 33: 'từ kết quả kiem-lai', 8.3: 'số bài' }, 's08/chay-o-dau.mjs': { 8098: 'cổng' }, 's08/cicd.mjs': { 32: 'từ phiếu thay đổi', 40: 'bài tập phòng khám' },
   's08/giam-sat.mjs': { 20: 'ngưỡng trong giam_sat.py', 19: 'giờ trong cron', 12: 'từ giam_sat.py; giờ trong cron', 17: 'giờ trong cron', '12,18': 'giờ trong cron', 11: 'số bài', 120: 'ngưỡng trong giam_sat.py', 26: 'ngày' }, 's08/tung-buoc.mjs': { 22: 'từ bac_thang.py', 57: 'từ bac_thang.py', 60: 'từ bac_thang.py', 31: 'từ bac_thang.py', 10: 'từ bac_thang.py', 20: 'từ bac_thang.py', 50: 'ngưỡng trong bac_thang.py', 15: 'mức trần', 100: 'mẫu số', 25: 'ngày', 11: 'ngày' },
   's08/runbook.mjs': { 10: 'từ kết quả nap', 400: 'từ thu_mat_dien.py', 90: 'ngày giữ nhật ký', 154: 'từ kết quả trang-thai', 22: 'từ kết quả sao-luu', 20: 'số dòng log', 6000: 'số byte ghi đè, khớp sinh_8.py', 40: 'giây, câu chuyện', 11: 'số bài' }, 's08/su-co.mjs': { 35: 'phút, câu chuyện', 17: 'giờ trong cron', 60: 'bài tập phòng khám' },
+  's09/demo.mjs': { 25: 'ngày', 11: 'giờ', 15: 'mức trần, có trong kịch bản', 100: 'mẫu số', 6046: 'số phiếu, từ chuan_bi_demo.py', 6044: 'số phiếu', 6037: 'số phiếu' }, 's09/cap-nhat.mjs': { 15: 'mục tiêu, từ ba_nguoi_doc.py', 100: 'mẫu số', 27: 'ngày', 12: 'bài tập phòng khám', 80: 'bài tập phòng khám', 9: 'bài tập phòng khám', 10: 'bài tập phòng khám' },
+  's09/hai-phong.mjs': { 154: 'từ hai_phong.py', 100: 'mẫu số', 12: 'phút trong lịch họp', 22: 'phút trong lịch họp; ngày', 27: 'phút trong lịch họp', 30: 'phút trong lịch họp', 20: 'ngày', 29: 'ngày' }, 's09/tieng-anh.mjs': { 10: 'số câu một nhóm, ngày tập', 9: 'ngày tập', 4471: 'mã khách đặt ra trong cuộc gọi mẫu' },
+  's09/ba-ngay.mjs': { '1,700': 'quãng đường, câu chuyện', '1.700': 'quãng đường, câu chuyện', 11: 'giờ' }, 's09/khong-muon.mjs': { 10: 'từ sua_gi.py', 9: 'từ sua_gi.py' }, 's09/lab.mjs': { 11: 'bản Windows', 6072: 'số phiếu', 6071: 'số phiếu', 6068: 'số phiếu', 24: 'ngày', 10: 'thang điểm' }, 's09/quiz.mjs': { 12: 'số câu', 100: 'mẫu số' },
   's08/lab.mjs': { 11: 'ngày', 24: 'ngày', 9: 'tín hiệu kill', 6000: 'số byte ghi đè', 100: 'vị trí ghi đè', 10: 'thang điểm', 22: 'từ kết quả khoi-phuc' }, 's08/quiz.mjs': { 12: 'số câu', 22: 'từ bac_thang.py', 14: 'ba chia cho 22', 50: 'ngưỡng trong bac_thang.py' },
   's02/quiz.mjs': { 14: 'số câu', 20000: 'phí giả định', 50: 'cỡ mẫu', 100: 'cỡ mẫu tuần', 300: 'phương án sai', 15: 'mục tiêu', 11: 'phòng khám', 20: 'phòng khám; giả định', 40: 'lời anh Dũng', 45: '' },
 };
@@ -94,6 +97,11 @@ describe('khoá FDE: con số đi theo dữ liệu', () => {
     for (const f of ['he_thong_gia.py', 'tai-lieu-api-2016.md']) assert.equal(fs.readFileSync(`${T}/zip/khach-co-trang/ke-toan/${f}`, 'utf8'), fs.readFileSync(`${K}/_khach/phat/ke-toan/${f}`, 'utf8'), `zip cũ: ${f}`);
     for (const f of fs.readdirSync(`${K}/_khach/phat/phong-van`)) assert.equal(fs.readFileSync(`${T}/zip/khach-co-trang/phong-van/${f}`, 'utf8'), fs.readFileSync(`${K}/_khach/phat/phong-van/${f}`, 'utf8'), `zip cũ: ${f}`);
     fs.rmSync(T, { recursive: true, force: true });
+  });
+
+  it('trang luyện nói sáu mươi câu khớp từng chữ với các bài', async () => {
+    const { layCau, trang, RA } = await import(pathToFileURL(`${K}/_khach/lam_cau.mjs`).href); const n = await layCau();
+    assert.equal(new Set(n.flatMap((x) => x.cau.map((c) => c.en))).size, 60); assert.equal(fs.readFileSync(RA, 'utf8'), trang(n), 'chạy lại node content/courses/forward-deployed-engineer/_khach/lam_cau.mjs');
   });
 
   it('không gõ tay con số của Cò Trắng', () => {

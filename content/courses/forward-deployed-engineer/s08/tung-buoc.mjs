@@ -64,7 +64,7 @@ Bánh kem: ở bậc 3.`))}
 
 <h3>${t('Down without shame', 'Lùi mà không ngại')}</h3>
 <p>${t('On Wednesday 7 of 31 drafts are wrong, and it is step 2. What do you write to Dung? If you begin with "unfortunately", he learns that going back is a defeat, and next time somebody will hide it. Write it as what it is, the plan doing its job:', 'Thứ Tư, 7 trong 31 câu nháp sai, và đang ở bậc 2. Bạn viết gì cho anh Dũng? Nếu bạn mở đầu bằng "rất tiếc", anh sẽ học được rằng lùi là thua, và lần sau sẽ có người giấu. Hãy viết đúng như nó là, kế hoạch đang làm việc của nó:')}</p>
-${chu(t(`We are back at step 1 since 10:40, as planned for more than 15 wrong in 100.
+${chu(t(`We went back to step 1 at 10:40, as planned for more than 15 wrong in 100.
 Phuc answers without drafts, nothing else has changed for him or for the shops.
 All 7 wrong drafts were stopped by a person. Six come from the East depot.
 Tomorrow at 10:00 I know why. Then Hanh decides about step 2.`, `Từ 10:40 bên em về lại bậc 1, đúng như đã hẹn khi quá 15 câu sai trên 100.

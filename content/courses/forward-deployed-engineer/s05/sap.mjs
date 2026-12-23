@@ -70,7 +70,7 @@ ${cl('info', `<p>${t(`Which errors of a provider may be repeated, and how long t
 ${cauAnh([
     ['If it fails, you work exactly as you do today. Nothing gets worse.', 'Nó hỏng thì mọi người làm y như hôm nay. Không có gì tệ đi.', 'Linh asks "and if it breaks?"', 'Khi Linh hỏi "lỡ nó hỏng thì sao?"'],
     ['The new model may be better on average. We test it on your tickets first.', 'Mô hình mới có thể giỏi hơn nói chung. Bên em thử trên phiếu của mình trước.', 'Somebody has read an announcement', 'Khi có người vừa đọc thông báo'],
-    ['We are using the fallback since 10:42. I will write again when it is over.', 'Từ 10:42 đang dùng phương án lùi. Xong em nhắn lại ạ.', 'The first minute of an outage', 'Phút đầu tiên của một lần sập'],
+    ['We have been using the fallback since 10:42. I will write again when it is over.', 'Từ 10:42 đang dùng phương án lùi. Xong em nhắn lại ạ.', 'The first minute of an outage', 'Phút đầu tiên của một lần sập'],
   ], en)}
 ${tap(en, t('switch it off on purpose', 'cố ý tắt nó'), 15, `<p>${t('With <code>han-muc.json</code> from lesson 5.5 in the folder, run <code>FDE_MO_HINH=that LLM_URL=http://127.0.0.1:9 LLM_KHOA=x python3 soan_nhap.py</code>. Nothing listens at that address. What does the user of your program see, and what should she see?', 'Có <code>han-muc.json</code> của bài 5.5 trong thư mục rồi, chạy <code>FDE_MO_HINH=that LLM_URL=http://127.0.0.1:9 LLM_KHOA=x python3 soan_nhap.py</code>. Địa chỉ đó không có ai nghe. Người dùng chương trình của bạn thấy gì, và đáng lẽ nên thấy gì?')}</p>`,
     t('you have seen the ugly version once, on your own machine.', 'bạn đã một lần thấy bản xấu xí đó, trên máy của mình.'),

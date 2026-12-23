@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sáu mươi câu ở chỗ khách</title>
+<style>
+:root{--nen:#f6f7fb;--the:#fff;--chu:#1b2130;--mo:#5b6475;--vien:#d9dde8;--nhan:#5b3fd6;--dat:#1a7f4b}
+@media (prefers-color-scheme:dark){:root{--nen:#0f1218;--the:#181d27;--chu:#eceff6;--mo:#a3adbf;--vien:#2c3444;--nhan:#a893ff;--dat:#5fd39a}}
+*{box-sizing:border-box}body{margin:0;background:var(--nen);color:var(--chu);font:17px/1.55 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 80px}h1{font-size:1.5rem;margin:0 0 4px}p{margin:6px 0}
+.mo{color:var(--mo);font-size:.92rem}.tab{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+button{font:inherit;font-size:.95rem;padding:8px 14px;border-radius:10px;border:1px solid var(--vien);background:var(--the);color:var(--chu);cursor:pointer;min-height:44px}
+button[aria-pressed=true]{border-color:var(--nhan);color:var(--nhan);font-weight:600}button:focus-visible{outline:3px solid var(--nhan);outline-offset:2px}button:disabled{opacity:.5;cursor:default}
+.cau{background:var(--the);border:1px solid var(--vien);border-radius:14px;padding:14px 16px;margin:12px 0}.cau.xong{border-color:var(--dat)}
+.en{font-size:1.15rem;font-weight:600}.an .en{filter:blur(7px);user-select:none}.nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.dang{border-color:#d33;color:#d33}audio{width:100%;margin-top:10px}#bao{color:#c33;min-height:1.4em}
+</style>
+<main>
+<h1>Sáu mươi câu ở chỗ khách</h1>
+<p class="mo">Sixty sentences at the customer. Nghe, nói theo, ghi âm, rồi nghe lại chính mình. Giọng đọc là giọng có sẵn trong máy bạn. Bản ghi âm chỉ nằm trong trang này, đóng trang là mất, không gửi đi đâu.</p>
+<p id="bao" role="status"></p>
+<div class="tab" id="tab"></div>
+<div class="tab"><button id="lat" aria-pressed="false">Che tiếng Anh</button><button id="bat">Bốc 10 câu bất kỳ</button><span class="mo" id="dem" style="align-self:center"></span></div>
+<div id="ds"></div>
+</main>
+<script>
+const NHOM = /*DU_LIEU*/[];
+const $ = (i) => document.getElementById(i), the = (t, c, chu) => { const e = document.createElement(t); if (c) e.className = c; if (chu != null) e.textContent = chu; return e; };
+let xong = new Set(), dangXem = NHOM[0].cau, che = false, mayGhi = null;
+try { xong = new Set(JSON.parse(localStorage.getItem('fde-luyen-noi') || '[]')); } catch { /* trình duyệt chặn lưu: vẫn dùng được */ }
+const luu = () => { try { localStorage.setItem('fde-luyen-noi', JSON.stringify([...xong])); } catch { /* bỏ qua */ } };
+const giong = () => speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith('en')).sort((a, b) => b.localService - a.localService)[0];
+function doc(chu, nhip) {
+  if (!('speechSynthesis' in window)) { $('bao').textContent = 'Trình duyệt này không đọc được thành tiếng. Hãy mở bằng Chrome, Edge hoặc Safari.'; return; }
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(chu); u.lang = 'en-US'; u.rate = nhip; const g = giong(); if (g) u.voice = g;
+  u.onerror = (e) => { if (e.error !== 'canceled' && e.error !== 'interrupted') $('bao').textContent = 'Máy chưa có giọng tiếng Anh. Cài thêm trong phần cài đặt giọng nói của hệ điều hành.'; };
+  u.onstart = () => { $('bao').textContent = ''; }; speechSynthesis.speak(u);
+}
+async function ghi(nut, cho) {
+  if (mayGhi) { mayGhi.stop(); return; }
+  let dong; try { dong = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { $('bao').textContent = 'Chưa được dùng micro. Bấm vào biểu tượng ổ khoá cạnh địa chỉ trang để cho phép.'; return; }
+  const manh = []; mayGhi = new MediaRecorder(dong); mayGhi.ondataavailable = (e) => manh.push(e.data);
+  mayGhi.onstop = () => { dong.getTracks().forEach((t) => t.stop()); const kieu = mayGhi.mimeType; mayGhi = null; nut.textContent = 'Ghi lại'; nut.classList.remove('dang'); const cu = cho.querySelector('audio'); if (cu) { URL.revokeObjectURL(cu.src); cu.remove(); } const a = the('audio'); a.controls = true; a.src = URL.createObjectURL(new Blob(manh, { type: kieu })); cho.append(a); };
+  mayGhi.start(); nut.textContent = 'Dừng ghi'; nut.classList.add('dang');
+}
+function ve() {
+  $('ds').replaceChildren(...dangXem.map((c) => {
+    const o = the('div', 'cau' + (xong.has(c.en) ? ' xong' : '') + (che ? ' an' : '')); const en = the('p', 'en', c.en); en.lang = 'en';
+    const nut = the('div', 'nut'), nghe = the('button', '', 'Nghe'), cham = the('button', '', 'Nghe chậm'), gh = the('button', '', 'Ghi âm'), ok = the('button', '', xong.has(c.en) ? 'Đã nói trôi' : 'Mình nói trôi rồi');
+    nghe.onclick = () => doc(c.en, 1); cham.onclick = () => doc(c.en, .7); gh.onclick = () => ghi(gh, o); if (!window.MediaRecorder) gh.disabled = true;
+    ok.setAttribute('aria-pressed', xong.has(c.en)); ok.onclick = () => { xong.has(c.en) ? xong.delete(c.en) : xong.add(c.en); luu(); ok.textContent = xong.has(c.en) ? 'Đã nói trôi' : 'Mình nói trôi rồi'; ok.setAttribute('aria-pressed', xong.has(c.en)); o.classList.toggle('xong', xong.has(c.en)); dem(); };
+    if (che) { en.title = 'Bấm để lật'; en.style.cursor = 'pointer'; en.onclick = () => o.classList.toggle('an'); }
+    nut.append(nghe, cham, gh, ok); o.append(en, the('p', '', c.vi), the('p', 'mo', c.khi + ' (bài ' + c.bai + ')'), nut); return o;
+  }));
+  dem();
+}
+const dem = () => { $('dem').textContent = `${NHOM.flatMap((n) => n.cau).filter((c) => xong.has(c.en)).length} trên ${NHOM.reduce((t, n) => t + n.cau.length, 0)} câu đã nói trôi`; };
+const chon = (k) => { [...$('tab').children].forEach((b, i) => b.setAttribute('aria-pressed', i === k)); };
+NHOM.forEach((n, i) => { const b = the('button', '', n.vi); b.title = n.en; b.onclick = () => { dangXem = n.cau; chon(i); ve(); }; $('tab').append(b); });
+$('lat').onclick = () => { che = !che; $('lat').setAttribute('aria-pressed', che); $('lat').textContent = che ? 'Hiện tiếng Anh' : 'Che tiếng Anh'; ve(); };
+$('bat').onclick = () => { const t = NHOM.flatMap((n) => n.cau); for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } dangXem = t.slice(0, 10); chon(-1); ve(); };
+chon(0); ve();
+</script>
+</html>

@@ -22,13 +22,13 @@ ${bang([t('Time', 'Giờ'), t('What you do', 'Bạn làm gì'), t('What you do n
   ])}
 <p>${t('This works only because the old way still exists. In lesson 6.5 the stop left the list and the facts alive, here even the list is wrong. So the runbook has number 6: use the mailbox. Whoever switches off the old way on the first day has no valve.', 'Làm được vậy chỉ vì cách cũ vẫn còn đó. Ở bài 6.5, nút dừng để lại danh sách và sự thật, còn ở đây tới danh sách cũng sai. Vì vậy sổ tay mới có mục 6: dùng hộp thư. Ai bỏ cách cũ ngay ngày đầu thì không còn cái van nào.')}</p>
 ${chu(t(`9:45  to Dung, Hanh, Khoa
-The assistant shows an empty list since this morning. {{v_den}} shops wrote, the oldest
-at 8:02. The team is answering from the mailbox since 9:41, oldest first.
+The assistant has shown an empty list since this morning. {{v_den}} shops wrote, the oldest
+at 8:02. The team has been answering from the mailbox since 9:41, oldest first.
 We do not know the cause yet. Next message at 10:15, also if there is no news.
 
 10:15
-All {{v_den}} are answered. Cause found: since last night the clock of the server is
-7 hours behind. The page stays off until that is repaired and tested.
+All {{v_den}} are answered. Cause found: since last night the clock of the server has
+been 7 hours behind. The page stays off until that is repaired and tested.
 Next message at 11:30.
 
 11:30

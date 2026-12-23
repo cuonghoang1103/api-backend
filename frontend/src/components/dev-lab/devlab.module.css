@@ -112,6 +112,18 @@
 .w .muiBat path { stroke: var(--ol-accent); stroke-width: 2.4; } .w .muiBat polygon { fill: var(--ol-accent); }
 .w .pyRa { flex: 1 1 auto; min-height: 84px; } .w .pyDong { display: grid; font-size: 13px; line-height: 1.6; }
 
+/* ── agent ── */
+.w .agSo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.w .agSo > div { padding: 7px 11px; } .w .agSo small { display: block; font-size: 12px; color: var(--ol-muted); } .w .agSo b { font: 700 16px/1.4 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; color: var(--ol-text); }
+.w .agTin { flex: 1 1 auto; } .w .agTin ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; max-height: 252px; overflow-y: auto; }
+.w .agTin li { margin: 0; padding: 5px 9px; border: 1px solid var(--ol-border); border-radius: 6px; background: var(--ol-bg); font-size: 13px; line-height: 1.5; color: var(--ol-text); list-style: none; overflow-wrap: anywhere; } .w .agTin li::before { content: none; }
+.w .agTin li > small { display: block; font-size: 12px; font-weight: 600; color: var(--ol-muted); } .w .agTin li > span { font-size: 13px; }
+.w .agTin .agModel { background: var(--ol-accent-bg); border-color: var(--ol-accent); } .w .agTin .agTool { background: var(--ol-panel); } .w .agTin .agXau { border-color: var(--ol-bad); background: var(--ol-bad-bg); }
+.w .agDuyet { min-height: 74px; } .w .agDuyet p { margin: 0 0 8px; font-size: 13px; line-height: 1.6; color: var(--ol-text); } .w .agDuyet code { background: none; border: 0; padding: 0; color: var(--ol-text); font: 700 13px/1.5 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.w .agDuyet .the { font-family: Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 13px; min-height: 34px; padding: 5px 16px; }
+.w .chiHep { display: none; }
+.w .agCho { border-color: var(--ol-warn); background: var(--ol-warn-bg); box-shadow: inset 0 0 0 1px var(--ol-warn); }
+
 /* ── bảng dữ liệu ── */
 .w .bang { width: 100%; border-collapse: collapse; margin: 0; font: 12.5px/1.45 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; }
 .w .bang th, .w .bang td { border: 1px solid var(--ol-border); padding: 5px 8px; text-align: left; background: transparent; color: var(--ol-text); font-size: 12.5px; }
@@ -197,6 +209,7 @@
   .w .nhom > .khoi { display: grid; grid-template-columns: 48px minmax(0, 1fr) 128px; align-items: center; gap: 6px; padding: 6px 10px; } .w .nhom dl { margin: 0; }
   .w .vong6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .w .vong6 > div:nth-child(3) { border-right: 0; } .w .vong6 > div:nth-child(-n+3) { border-bottom: 1px solid var(--ol-border); } .w .rxMa { min-height: 0; }
   .w .vong4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .w .vong4 > div:nth-child(2) { border-right: 0; } .w .vong4 > div:nth-child(-n+2) { border-bottom: 1px solid var(--ol-border); }
+  .w .chiHep { display: inline-flex; gap: 6px; min-height: 0; } .w .chiHep .the { padding: 5px 10px; border-color: var(--ol-warn); }
   .w .hangDoi, .w .efO, .w .efCon { min-height: 0; }
   .w .efRa { grid-template-columns: repeat(2, minmax(0, 1fr)); } .w .pha5 > li { font-size: 12px; }
   .w .dkPhai > .hai { grid-template-columns: repeat(2, minmax(0, 1fr)); }

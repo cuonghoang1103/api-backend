@@ -41,6 +41,13 @@ export const DEV_LABS: Record<string, LabDef> = {
     presets: ['alias', 'rebind', 'function', 'copy'],
     load: () => import('./PyRefSim'),
   },
+  agent: {
+    en: 'The agent loop, with a person in it', vi: 'Vòng lặp agent, có người duyệt', chapterEn: 'AI', chapterVi: 'AI',
+    descEn: 'A model asks for tools, your program decides what may run, and you approve the refund. Includes an order hidden in the data and a loop that never stops.',
+    descVi: 'Model xin dùng công cụ, chương trình quyết cái gì được chạy, còn bạn duyệt lệnh hoàn tiền. Có cả mệnh lệnh giấu trong dữ liệu và vòng lặp không chịu dừng.',
+    presets: ['answer', 'approve', 'inject', 'limit'],
+    load: () => import('./AgentSim'),
+  },
   join: {
     en: 'JOIN and GROUP BY, row by row', vi: 'JOIN và GROUP BY, từng dòng một', chapterEn: 'SQL', chapterVi: 'SQL',
     descEn: 'Compare one pair of rows at a time: matches, rows without a match, NULL keys, rows multiplied by duplicate keys, then the groups filling up.',

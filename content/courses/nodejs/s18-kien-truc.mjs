@@ -250,7 +250,7 @@ src/utils         5 file      336 dòng
     },
     /* ─────────────────────────── 18.2 ─────────────────────────── */
     {
-      title: '18.2 — Organising by feature, and the 3.607-line file|||18.2 — Tổ chức theo tính năng, và cái file 3.607 dòng',
+      title: '18.2 — Organising by feature, and the 3,607-line file|||18.2 — Tổ chức theo tính năng, và cái file 3.607 dòng',
       slug: 'nodejs-18-2-to-chuc-ma-nguon',
       type: 'VIDEO',
       description: 'Chia thư mục theo loại hay theo tính năng, đo trên phân bố cỡ file thật của 62 route, và cái ngưỡng cho biết khi nào một file đã quá to.',

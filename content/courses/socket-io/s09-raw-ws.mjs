@@ -18,7 +18,7 @@ export default {
   lessons: [
 
     {
-      title: '9.1 — Why device.gateway.ts is 1.113 lines|||9.1 — Vì sao device.gateway.ts là 1.113 dòng',
+      title: '9.1 — Why device.gateway.ts is 1,113 lines|||9.1 — Vì sao device.gateway.ts là 1.113 dòng',
       slug: 'io-9-1-vi-sao',
       type: 'VIDEO',
       description: 'ESP32 firmware có ws.h (Arduino WebSocket) — không có socket.io-client. Phải tự viết reconnect, heartbeat, room fanout, auth. Đó là 1.113 dòng vs 668 của messaging (đo 14/11/2026) — nhưng chỉ ~8% là phần socket.io làm hộ được.',

@@ -19,7 +19,7 @@ export default {
   lessons: [
     /* ─────────────────────────── 17.1 ─────────────────────────── */
     {
-      title: '17.1 — The image: 440MB down to 58,8MB|||17.1 — Ảnh Docker: từ 440MB xuống 58,8MB',
+      title: '17.1 — The image: 440MB down to 58.8MB|||17.1 — Ảnh Docker: từ 440MB xuống 58,8MB',
       slug: 'nodejs-17-1-anh-docker',
       simulation: {
         url: 'https://media.cuongthai.com/videos/courses/nodejs/nodejs-17-1-anh-docker.mp4',
@@ -289,7 +289,7 @@ CMD ["node", "dist/index.js"]</code></pre>
     },
     /* ─────────────────────────── 17.2 ─────────────────────────── */
     {
-      title: '17.2 — Layer cache: the line order that makes builds 5,6× slower|||17.2 — Cache tầng: thứ tự dòng làm build chậm gấp 5,6 lần',
+      title: '17.2 — Layer cache: the line order that makes builds 5.6× slower|||17.2 — Cache tầng: thứ tự dòng làm build chậm gấp 5,6 lần',
       slug: 'nodejs-17-2-cache-tang',
       simulations: [
         {
@@ -1089,7 +1089,7 @@ if (missing.length) {
     },
     /* ─────────────────────────── 17.5 ─────────────────────────── */
     {
-      title: '17.5 — Zero downtime: 1,5% lost, or 0%|||17.5 — Deploy không gián đoạn: mất 1,5%, hay mất 0%',
+      title: '17.5 — Zero downtime: 1.5% lost, or 0%|||17.5 — Deploy không gián đoạn: mất 1,5%, hay mất 0%',
       slug: 'nodejs-17-5-deploy-khong-gian-doan',
       simulations: [
         {

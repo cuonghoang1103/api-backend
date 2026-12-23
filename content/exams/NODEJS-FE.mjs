@@ -250,7 +250,7 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Ten users uploading that file at once needs ~3,5GB buffered and an OOM kill, versus flat memory streamed — and a single Buffer cannot exceed roughly 2GB anyway. Always use <code>pipeline</code>, never <code>a.pipe(b).pipe(c)</code>: <code>pipe</code> forwards no errors and leaks a file descriptor per failure.' +
+            'Ten users uploading that file at once needs ~3.5GB buffered and an OOM kill, versus flat memory streamed — and a single Buffer cannot exceed roughly 2GB anyway. Always use <code>pipeline</code>, never <code>a.pipe(b).pipe(c)</code>: <code>pipe</code> forwards no errors and leaks a file descriptor per failure.' +
               sim('nodejs-stream', 'nodejs-3-3-stream', 'Watch buffering vs streaming'),
             'Mười người cùng tải file đó lên thì cần ~3,5GB nếu đệm hết vào RAM và bị OOM giết, còn streaming thì bộ nhớ phẳng lì — mà dù sao một Buffer đơn cũng không vượt quá khoảng 2GB. Luôn dùng <code>pipeline</code>, đừng dùng <code>a.pipe(b).pipe(c)</code>: <code>pipe</code> không chuyển tiếp lỗi và mỗi lần hỏng là rò một file descriptor.' +
               sim('nodejs-stream', 'nodejs-3-3-stream', 'Xem mô phỏng nạp hết vs streaming'),
@@ -278,7 +278,7 @@ export default {
 
         mcq({
           prompt: B(
-            'Installing <code>express@4</code> alone put 67 packages and 3,9MB into <code>node_modules</code>, and <code>npm audit</code> reported 7 vulnerabilities including 3 high — none of them in code you wrote. What follows?',
+            'Installing <code>express@4</code> alone put 67 packages and 3.9MB into <code>node_modules</code>, and <code>npm audit</code> reported 7 vulnerabilities including 3 high — none of them in code you wrote. What follows?',
             'Chỉ cài mỗi <code>express@4</code> đã kéo 67 gói và 3,9MB vào <code>node_modules</code>, và <code>npm audit</code> báo 7 lỗ hổng trong đó 3 mức cao — không lỗ nào nằm ở mã bạn viết. Suy ra điều gì?',
           ),
           options: [
@@ -308,7 +308,7 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Measured in chapter 9: an 11,3MB JSON body cost the server +139MB of RSS — roughly 12× the body, because the raw buffer, the decoded string and the parsed object tree all exist at once. Mount a small global limit and a larger parser only on the route that needs it.',
+            'Measured in chapter 9: an 11.3MB JSON body cost the server +139MB of RSS — roughly 12× the body, because the raw buffer, the decoded string and the parsed object tree all exist at once. Mount a small global limit and a larger parser only on the route that needs it.',
             'Chương 9 đã đo: một thân JSON 11,3MB làm máy chủ tốn thêm 139MB RSS — khoảng 12 lần kích thước thân, vì buffer thô, chuỗi đã giải mã và cây object đã phân tích cùng tồn tại một lúc. Hãy đặt giới hạn nhỏ ở phạm vi toàn cục và chỉ gắn parser lớn cho đúng route cần tới nó.',
           ),
         }),
@@ -422,7 +422,7 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'That <code>IN</code> is the whole trick — two round trips instead of fifty-one. It is also a deliberate trade: a JOIN duplicates the parent row once per child (a user with 20 notes comes back 20 times over the wire) while two queries send each row once. On list endpoints reach for <code>select</code> or <code>omit</code>: the same 50 users and 1000 notes were 322,1KB with every column and 50,1KB with four.',
+            'That <code>IN</code> is the whole trick — two round trips instead of fifty-one. It is also a deliberate trade: a JOIN duplicates the parent row once per child (a user with 20 notes comes back 20 times over the wire) while two queries send each row once. On list endpoints reach for <code>select</code> or <code>omit</code>: the same 50 users and 1000 notes were 322.1KB with every column and 50.1KB with four.',
             'Chữ <code>IN</code> đó chính là toàn bộ mẹo — hai vòng đi-về thay vì năm mươi mốt. Đó cũng là một đánh đổi có chủ ý: JOIN nhân bản dòng cha theo số dòng con (một người dùng có 20 ghi chú sẽ về 20 lần trên đường truyền), còn hai câu truy vấn thì mỗi dòng chỉ gửi một lần. Với endpoint danh sách hãy dùng <code>select</code> hoặc <code>omit</code>: cũng 50 người dùng và 1000 ghi chú ấy, lấy đủ cột là 322,1KB, lấy bốn cột là 50,1KB.',
           ),
         }),
@@ -447,7 +447,7 @@ export default {
 
         mcq({
           prompt: B(
-            'With <code>evil = "bulk-1&#x27; OR &#x27;1&#x27;=&#x27;1"</code>, one of these returned all 751.002 rows and the other two returned 0. Which one leaked, and why?' + code(
+            'With <code>evil = "bulk-1&#x27; OR &#x27;1&#x27;=&#x27;1"</code>, one of these returned all 751,002 rows and the other two returned 0. Which one leaked, and why?' + code(
               'A: prisma.$queryRawUnsafe(`SELECT count(*) FROM "Note" WHERE slug = \'${evil}\'`)\n' +
               'B: prisma.$queryRaw`SELECT count(*) FROM "Note" WHERE slug = ${evil}`\n' +
               'C: prisma.note.count({ where: { slug: evil } })',
@@ -586,13 +586,13 @@ export default {
         // ── Chương 10 ───────────────────────────────────────────────────
         mcq({
           prompt: B(
-            'A client sends a 6,85MB photo as base64 inside a JSON body. What does that cost compared with multipart?',
+            'A client sends a 6.85MB photo as base64 inside a JSON body. What does that cost compared with multipart?',
             'Client gửi một tấm ảnh 6,85MB dưới dạng base64 trong thân JSON. So với multipart thì tốn thêm bao nhiêu?',
           ),
           options: [
             B('+33% on the wire but LESS memory, since there is no multipart parser', 'Tăng 33% trên đường truyền nhưng TỐN ÍT bộ nhớ hơn, vì không phải chạy bộ phân tích multipart'),
             B('It is cheaper for files under 10MB', 'Với file dưới 10MB thì cách này rẻ hơn'),
-            B('+33% on the wire (arithmetic, not implementation) and ~6,9× the file in server RAM', 'Tăng 33% trên đường truyền (do số học chứ không phải do cài đặt) và ngốn RAM máy chủ khoảng 6,9 lần kích thước file'),
+            B('+33% on the wire (arithmetic, not implementation) and ~6.9× the file in server RAM', 'Tăng 33% trên đường truyền (do số học chứ không phải do cài đặt) và ngốn RAM máy chủ khoảng 6,9 lần kích thước file'),
             B('The same bytes; base64 only changes the encoding', 'Vẫn từng ấy byte; base64 chỉ đổi cách mã hoá'),
           ],
           correct: 2,
@@ -633,7 +633,7 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Re-encoding OPENS a resource problem rather than closing one: a 758KB PNG describing 16000×16000 pixels cost 99MB of RSS, and eight of them — 5,9MB of upload — cost 445MB. The bound is a pixel budget (<code>limitInputPixels</code>) plus a queue capping how many images decode at once. sharp\'s default limit (268 million pixels) let that bomb through.',
+            'Re-encoding OPENS a resource problem rather than closing one: a 758KB PNG describing 16000×16000 pixels cost 99MB of RSS, and eight of them — 5.9MB of upload — cost 445MB. The bound is a pixel budget (<code>limitInputPixels</code>) plus a queue capping how many images decode at once. sharp\'s default limit (268 million pixels) let that bomb through.',
             'Mã hoá lại MỞ RA một vấn đề tài nguyên chứ không đóng nó lại: một file PNG 758KB mô tả ảnh 16000×16000 điểm ảnh ngốn 99MB RSS, và tám file như thế — vỏn vẹn 5,9MB tải lên — ngốn 445MB. Lá chắn là một hạn mức điểm ảnh (<code>limitInputPixels</code>) cộng với một hàng đợi giới hạn số ảnh giải mã cùng lúc. Giới hạn mặc định của sharp (268 triệu điểm ảnh) đã để quả bom đó lọt qua.',
           ),
         }),
@@ -678,7 +678,7 @@ export default {
         // ── Chương 12 ───────────────────────────────────────────────────
         mcq({
           prompt: B(
-            'Caching a 1,2MB result: Redis GET + JSON.parse took 6,39ms while asking PostgreSQL directly took 5,38ms. What rule does that produce?',
+            'Caching a 1.2MB result: Redis GET + JSON.parse took 6.39ms while asking PostgreSQL directly took 5.38ms. What rule does that produce?',
             'Cache một kết quả 1,2MB: Redis GET + JSON.parse mất 6,39ms trong khi hỏi thẳng PostgreSQL chỉ 5,38ms. Rút ra quy tắc gì?',
           ),
           options: [
@@ -689,7 +689,7 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'A 1KB leaderboard that takes 48ms to build is a perfect cache entry (120× faster from Redis); a 1,2MB list that takes 5ms to fetch is a second network hop with extra steps. PostgreSQL is not slow at streaming rows — it is slow at aggregating them.' +
+            'A 1KB leaderboard that takes 48ms to build is a perfect cache entry (120× faster from Redis); a 1.2MB list that takes 5ms to fetch is a second network hop with extra steps. PostgreSQL is not slow at streaming rows — it is slow at aggregating them.' +
               sim('nodejs-cache-aside', 'nodejs-12-2-cache-aside', 'Watch cache-aside'),
             'Một bảng xếp hạng 1KB tốn 48ms để dựng là một mục cache hoàn hảo (đọc từ Redis nhanh gấp 120 lần); một danh sách 1,2MB chỉ tốn 5ms để lấy thì cache chỉ là thêm một chặng mạng kèm vài bước thừa. PostgreSQL không hề chậm khi trả dòng — nó chỉ chậm khi phải tổng hợp.' +
               sim('nodejs-cache-aside', 'nodejs-12-2-cache-aside', 'Xem mô phỏng cache-aside'),
@@ -698,7 +698,7 @@ export default {
 
         mcq({
           prompt: B(
-            'At a 90% cache hit rate 300 requests averaged 5,19ms; at 99% they averaged 0,43ms. What should you alert on?',
+            'At a 90% cache hit rate 300 requests averaged 5.19ms; at 99% they averaged 0.43ms. What should you alert on?',
             'Với tỉ lệ trúng cache 90% thì 300 request trung bình 5,19ms; với 99% thì trung bình 0,43ms. Nên cảnh báo theo chỉ số nào?',
           ),
           options: [
@@ -716,7 +716,7 @@ export default {
 
         mcq({
           prompt: B(
-            'Counting 100.000 unique daily users: a Set costs 3,53MB and counts exactly; a HyperLogLog costs 0,04MB and estimates 100.165 (0,17% off). When must you still use the Set?',
+            'Counting 100,000 unique daily users: a Set costs 3.53MB and counts exactly; a HyperLogLog costs 0.04MB and estimates 100,165 (0.17% off). When must you still use the Set?',
             'Đếm 100.000 người dùng duy nhất trong ngày: một Set tốn 3,53MB và đếm chính xác; một HyperLogLog tốn 0,04MB và ước lượng 100.165 (lệch 0,17%). Khi nào vẫn buộc phải dùng Set?',
           ),
           options: [
@@ -764,7 +764,7 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'Three thousand trivial completed jobs cost 3,94MB against 0,49MB with <code>removeOnComplete: 100</code> — at production volume that is how a queue quietly consumes a 256MB Redis and starts refusing writes. A completed job is a receipt nobody reads; a failed job keeps its <code>data</code> and <code>failedReason</code>, so once the real cause is fixed one loop replays them all. And no, Redis must NOT evict here: a queue needs <code>noeviction</code>.',
+            'Three thousand trivial completed jobs cost 3.94MB against 0.49MB with <code>removeOnComplete: 100</code> — at production volume that is how a queue quietly consumes a 256MB Redis and starts refusing writes. A completed job is a receipt nobody reads; a failed job keeps its <code>data</code> and <code>failedReason</code>, so once the real cause is fixed one loop replays them all. And no, Redis must NOT evict here: a queue needs <code>noeviction</code>.',
             'Ba nghìn job tầm thường đã hoàn thành tốn 3,94MB, so với 0,49MB khi đặt <code>removeOnComplete: 100</code> — ở khối lượng production thì đó là cách một hàng đợi âm thầm ngốn hết một Redis 256MB rồi bắt đầu từ chối ghi. Job đã xong là cái hoá đơn chẳng ai đọc; job hỏng thì giữ nguyên <code>data</code> và <code>failedReason</code>, nên khi sửa được nguyên nhân thật thì một vòng lặp phát lại hết. Và không, Redis TUYỆT ĐỐI không được loại bỏ khoá ở đây: hàng đợi cần <code>noeviction</code>.',
           ),
         }),
@@ -838,14 +838,14 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'They sound like the same question and have wildly different prices: metrics are cheap because their cost does not grow with traffic, but only if label values come from a small fixed set — one <code>user_id</code> label turned 9,7KB of metrics into 74,52MB and 939MB of RSS. Unbounded values belong in logs and traces, never in labels.',
+            'They sound like the same question and have wildly different prices: metrics are cheap because their cost does not grow with traffic, but only if label values come from a small fixed set — one <code>user_id</code> label turned 9.7KB of metrics into 74.52MB and 939MB of RSS. Unbounded values belong in logs and traces, never in labels.',
             'Nghe thì như cùng một câu hỏi mà giá cả khác nhau một trời một vực: metric rẻ vì chi phí của nó không tăng theo lưu lượng, nhưng chỉ đúng khi giá trị nhãn đến từ một tập nhỏ và cố định — chỉ một nhãn <code>user_id</code> đã biến 9,7KB metric thành 74,52MB và 939MB RSS. Những giá trị vô hạn thuộc về log và trace, tuyệt đối không thuộc về nhãn.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'A route\'s p95 is 113,9ms — identical to every other route — while its max is 8241ms. What does that tell you?',
+            'A route\'s p95 is 113.9ms — identical to every other route — while its max is 8241ms. What does that tell you?',
             'Một route có p95 là 113,9ms — y hệt mọi route khác — trong khi giá trị lớn nhất là 8241ms. Điều đó nói lên gì?',
           ),
           options: [
@@ -856,14 +856,14 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'One bad request in 250.000 is the 99,9996th percentile — the p95 cannot see it, and that stability is exactly what makes percentiles useful and blind at the same time. Never conclude "everything is fine" from a healthy p95 alone.',
+            'One bad request in 250,000 is the 99.9996th percentile — the p95 cannot see it, and that stability is exactly what makes percentiles useful and blind at the same time. Never conclude "everything is fine" from a healthy p95 alone.',
             'Một request tồi trong 250.000 nằm ở phân vị thứ 99,9996 — p95 không thể thấy nó, và chính sự ổn định ấy vừa làm cho phân vị hữu ích vừa làm cho nó mù. Đừng bao giờ kết luận "mọi thứ đều ổn" chỉ dựa vào một con số p95 khoẻ mạnh.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'At 24,6GB of logs per day a 100GB disk fills in four days — and a full disk kills PostgreSQL and stops Docker. Whose job is rotation?',
+            'At 24.6GB of logs per day a 100GB disk fills in four days — and a full disk kills PostgreSQL and stops Docker. Whose job is rotation?',
             'Với 24,6GB log mỗi ngày thì một đĩa 100GB đầy trong bốn ngày — mà đĩa đầy thì PostgreSQL chết và Docker không chạy được. Việc xoay vòng log là của ai?',
           ),
           options: [
@@ -893,14 +893,14 @@ export default {
           ],
           correct: 3,
           explanation: EX(
-            'Every new connection costs a TCP handshake, and over TLS a certificate exchange on top — 100–300ms on a real network rather than the 1,29ms measured on loopback. Node 22 already does the right thing (<code>globalAgent.keepAlive</code> is true, <code>fetch()</code> pools), so today\'s mistake is code that explicitly sets <code>agent: false</code>. And a humbling detail from the same lesson: a pool of 2 sockets beat a pool of 20 on loopback — benchmarks on 127.0.0.1 answer a different question than production does.',
+            'Every new connection costs a TCP handshake, and over TLS a certificate exchange on top — 100–300ms on a real network rather than the 1.29ms measured on loopback. Node 22 already does the right thing (<code>globalAgent.keepAlive</code> is true, <code>fetch()</code> pools), so today\'s mistake is code that explicitly sets <code>agent: false</code>. And a humbling detail from the same lesson: a pool of 2 sockets beat a pool of 20 on loopback — benchmarks on 127.0.0.1 answer a different question than production does.',
             'Mỗi kết nối mới đều tốn một cái bắt tay TCP, và nếu chạy TLS thì cộng thêm một lượt trao đổi chứng chỉ — trên mạng thật là 100–300ms chứ không phải 1,29ms như đo trên loopback. Node 22 vốn đã làm đúng (<code>globalAgent.keepAlive</code> là true, <code>fetch()</code> có gom kết nối), nên lỗi thời nay là đoạn mã nào đó cố tình đặt <code>agent: false</code>. Và một chi tiết khiêm tốn từ cùng bài học: pool 2 socket thắng pool 20 socket khi chạy trên loopback — đo trên 127.0.0.1 là đang trả lời một câu hỏi khác với câu hỏi của production.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'On a ten-core machine, CPU-route throughput went 8.708 → 18.303 → 29.542 → 27.189 → 25.112 req/s at 1, 2, 4, 8 and 10 workers. What does the shape say?',
+            'On a ten-core machine, CPU-route throughput went 8,708 → 18,303 → 29,542 → 27,189 → 25,112 req/s at 1, 2, 4, 8 and 10 workers. What does the shape say?',
             'Trên máy mười nhân, thông lượng của route nặng CPU đi 8.708 → 18.303 → 29.542 → 27.189 → 25.112 req/giây với 1, 2, 4, 8 và 10 worker. Hình dạng đó nói gì?',
           ),
           options: [
@@ -911,7 +911,7 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'The load generator wants cores too — in production that is nginx, the log shipper and the monitoring agent — plus context switching and one V8 heap per worker. Copying <code>os.cpus().length</code> from a tutorial is how you end up on the falling side of the curve. For an I/O-bound app the whole exercise buys 5,7% and breaks cron, in-memory rate limits and Socket.IO rooms.',
+            'The load generator wants cores too — in production that is nginx, the log shipper and the monitoring agent — plus context switching and one V8 heap per worker. Copying <code>os.cpus().length</code> from a tutorial is how you end up on the falling side of the curve. For an I/O-bound app the whole exercise buys 5.7% and breaks cron, in-memory rate limits and Socket.IO rooms.',
             'Bộ tạo tải cũng cần nhân — trên production đó là nginx, bộ chuyển log và agent giám sát — cộng thêm chi phí chuyển ngữ cảnh và một vùng nhớ V8 riêng cho mỗi worker. Chép <code>os.cpus().length</code> từ một bài hướng dẫn chính là cách bạn rơi xuống nhánh đi xuống của đường cong. Với ứng dụng nghẽn I/O thì cả việc này chỉ lời 5,7% và làm hỏng cron, giới hạn tần suất đếm trong RAM lẫn các phòng Socket.IO.',
           ),
         }),
@@ -923,13 +923,13 @@ export default {
           ),
           options: [
             B('a → b → c → d', 'a → b → c → d'),
-            B('c (3,4×) → b (222×) → a (1,39×) → d (1,9×)', 'c (3,4×) → b (222×) → a (1,39×) → d (1,9×)'),
+            B('c (3.4×) → b (222×) → a (1.39×) → d (1.9×)', 'c (3,4×) → b (222×) → a (1,39×) → d (1,9×)'),
             B('d → a → b → c', 'd → a → b → c'),
-            B('b (222×) → c (3,4×) → d (1,9×) → a (1,39×)', 'b (222×) → c (3,4×) → d (1,9×) → a (1,39×)'),
+            B('b (222×) → c (3.4×) → d (1.9×) → a (1.39×)', 'b (222×) → c (3,4×) → d (1,9×) → a (1,39×)'),
           ],
           correct: 3,
           explanation: EX(
-            'The pattern is not subtle: every large win REMOVES work (index 222×, cache 120×, fewer fields 2,8×, keep-alive 9,4×) or does it once; every small win makes the same work faster. "Make it faster" is the category people reach for first because it feels like engineering, and it has the worst returns — the 1,39× serialiser improved a real endpoint by 0,23%.',
+            'The pattern is not subtle: every large win REMOVES work (index 222×, cache 120×, fewer fields 2.8×, keep-alive 9.4×) or does it once; every small win makes the same work faster. "Make it faster" is the category people reach for first because it feels like engineering, and it has the worst returns — the 1.39× serialiser improved a real endpoint by 0.23%.',
             'Quy luật không hề tinh vi: mọi thắng lợi lớn đều đến từ việc BỎ BỚT việc (chỉ mục 222×, cache 120×, ít trường hơn 2,8×, keep-alive 9,4×) hoặc chỉ làm một lần; mọi thắng lợi nhỏ đều đến từ việc làm cùng công việc ấy nhanh hơn. "Làm cho nhanh hơn" là hạng mục người ta với tay tới đầu tiên vì nó có cảm giác giống làm kỹ thuật, và nó cho lợi tức tệ nhất — bộ tuần tự hoá nhanh 1,39 lần cải thiện một endpoint thật đúng 0,23%.',
           ),
         }),
@@ -937,7 +937,7 @@ export default {
         // ── Chương 17 ───────────────────────────────────────────────────
         mcq({
           prompt: B(
-            'Adding a four-line <code>.dockerignore</code> took the build context from 64,27MB to 235 bytes and the image from 97,2MB to 79,6MB. What was that 17,6MB?',
+            'Adding a four-line <code>.dockerignore</code> took the build context from 64.27MB to 235 bytes and the image from 97.2MB to 79.6MB. What was that 17.6MB?',
             'Thêm một file <code>.dockerignore</code> bốn dòng đã đưa ngữ cảnh build từ 64,27MB xuống 235 byte và ảnh từ 97,2MB xuống 79,6MB. 17,6MB đó là gì?',
           ),
           options: [
@@ -955,7 +955,7 @@ export default {
 
         mcq({
           prompt: B(
-            'A deploy that starts the new container, health-checks it, then removes the old one and binds the real port still lost 1,6% of requests. Why, and what actually fixes it?',
+            'A deploy that starts the new container, health-checks it, then removes the old one and binds the real port still lost 1.6% of requests. Why, and what actually fixes it?',
             'Một quy trình deploy dựng container mới, kiểm khoẻ nó, rồi mới bỏ cái cũ và gắn cổng thật — vẫn mất 1,6% số request. Vì sao, và cái gì mới thật sự sửa được?',
           ),
           options: [
@@ -1010,7 +1010,7 @@ export default {
 
         mcq({
           prompt: B(
-            'The largest file in the repository is a 3.607-line seed data file, and it is fine. A 2.262-line service file is not. What is the real signal?',
+            'The largest file in the repository is a 3,607-line seed data file, and it is fine. A 2,262-line service file is not. What is the real signal?',
             'File lớn nhất trong repo là một file dữ liệu seed 3.607 dòng, và nó hoàn toàn ổn. Một file service 2.262 dòng thì không. Dấu hiệu thật sự là gì?',
           ),
           options: [

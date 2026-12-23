@@ -122,7 +122,7 @@ export default {
           ),
           options: [
             B(
-              'Tier C does not ride a CDN at all — media flows between endpoints as packets, never as cacheable files, so the cost scales PER PARTICIPANT and a 50-person room is 50 inbound streams and up to 2.450 outbound forwards. That is the cell that turns an easy scaling story into a hard one, and it is the one people carry over from the tier above by habit',
+              'Tier C does not ride a CDN at all — media flows between endpoints as packets, never as cacheable files, so the cost scales PER PARTICIPANT and a 50-person room is 50 inbound streams and up to 2,450 outbound forwards. That is the cell that turns an easy scaling story into a hard one, and it is the one people carry over from the tier above by habit',
               'Tầng C hoàn toàn không đi trên CDN — media chảy giữa các đầu cuối dưới dạng gói tin, không bao giờ dưới dạng file cache được, nên chi phí co giãn THEO TỪNG NGƯỜI THAM GIA và một phòng 50 người là 50 luồng vào cùng tới 2.450 lượt chuyển tiếp ra. Đó là cái ô biến một câu chuyện co giãn dễ thành một câu chuyện khó, và cũng là cái ô người ta hay mang theo từ tầng trên xuống theo thói quen',
             ),
             B(
@@ -148,10 +148,10 @@ export default {
         mcq({
           prompt: B(
             'A Tier-1 HLS pipeline is budgeted with these numbers (the segment length and the player buffer are configuration; the rest are stated as the design assumes them):' + code(
-              'capture + encode                    0,5 s\n' +
+              'capture + encode                    0.5 s\n' +
               'fill one segment                    hls_time\n' +
-              'upload the segment to the origin    0,5 s\n' +
-              'CDN pull on first request           0,3 s\n' +
+              'upload the segment to the origin    0.5 s\n' +
+              'CDN pull on first request           0.3 s\n' +
               "player buffers N segments           N × hls_time",
             ) + 'Which term dominates, and what is the only way to reduce it without a protocol change?',
             'Một đường ống HLS tầng 1 được dự trù bằng những con số này (độ dài segment và độ sâu bộ đệm của player là cấu hình; phần còn lại là giả thiết thiết kế):' + code(
@@ -182,7 +182,7 @@ export default {
           ],
           correct: 3,
           explanation: EX(
-            'Put numbers in: at <code>hls_time</code> 6 and N = 3, the buffer alone is 18 s against 1,3 s for everything except the fill. At <code>hls_time</code> 2 the same pipeline is 6 s of buffer plus 2 s of fill. The segment length appears twice in the sum, which is why it is the lever — and the cost is that a 2-second target triples the object count and the Class A charges, and makes every player refresh the manifest three times as often. Not all players let you go below three buffered segments, which is why the protocol change (LL-HLS with partial segments) exists at all.',
+            'Put numbers in: at <code>hls_time</code> 6 and N = 3, the buffer alone is 18 s against 1.3 s for everything except the fill. At <code>hls_time</code> 2 the same pipeline is 6 s of buffer plus 2 s of fill. The segment length appears twice in the sum, which is why it is the lever — and the cost is that a 2-second target triples the object count and the Class A charges, and makes every player refresh the manifest three times as often. Not all players let you go below three buffered segments, which is why the protocol change (LL-HLS with partial segments) exists at all.',
             'Hãy thay số vào: với <code>hls_time</code> bằng 6 và N bằng 3 thì riêng bộ đệm đã là 18 s so với 1,3 s của mọi thứ trừ phần lấp đầy. Với <code>hls_time</code> bằng 2 thì cũng đường ống ấy là 6 s đệm cộng 2 s lấp đầy. Độ dài segment xuất hiện HAI lần trong tổng, và đó là lý do nó là đòn bẩy — còn cái giá là mục tiêu 2 giây làm gấp ba số object và gấp ba khoản Class A, đồng thời khiến mọi player làm mới manifest nhiều gấp ba. Không phải player nào cũng cho hạ xuống dưới ba segment đệm, và đó chính là lý do việc đổi giao thức (LL-HLS với segment từng phần) tồn tại.',
           ),
         }),
@@ -278,7 +278,7 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Option D is the interesting near-miss: an SFU transcoding out to LL-HLS is exactly the hybrid the chapter recommends for live commerce — host on Tier 3, audience on Tier 2 — but that is a system you BUILD alongside, not a migration path that carries your Tier 2 stack forward. The asymmetry is worth internalising before you choose a tier: within the HTTP tiers you are changing configuration and one component; crossing into WebRTC you are giving up files, and with them the CDN, the flat cost, and the ability to be surprised by 100.000 viewers.',
+            'Option D is the interesting near-miss: an SFU transcoding out to LL-HLS is exactly the hybrid the chapter recommends for live commerce — host on Tier 3, audience on Tier 2 — but that is a system you BUILD alongside, not a migration path that carries your Tier 2 stack forward. The asymmetry is worth internalising before you choose a tier: within the HTTP tiers you are changing configuration and one component; crossing into WebRTC you are giving up files, and with them the CDN, the flat cost, and the ability to be surprised by 100,000 viewers.',
             'Lựa chọn D là cái suýt đúng thú vị: một SFU transcode ra LL-HLS đúng là kiến trúc lai mà chương này khuyến nghị cho bán hàng trực tiếp — người dẫn ở tầng 3, khán giả ở tầng 2 — nhưng đó là một hệ thống bạn DỰNG THÊM bên cạnh, không phải một đường di trú mang được ngăn xếp tầng 2 của bạn đi tiếp. Tính bất đối xứng ấy đáng ghi nhớ TRƯỚC khi chọn tầng: trong phạm vi các tầng HTTP thì bạn đang đổi cấu hình và một thành phần; bước sang WebRTC là bạn từ bỏ file, và cùng với file là CDN, là chi phí phẳng, và là khả năng bị bất ngờ bởi 100.000 người xem.',
           ),
         }),
@@ -842,10 +842,10 @@ export default {
         mcq({
           prompt: B(
             'One of the four things the course says to carry away is "the format decides more than the settings". The same 1200-px output on this machine:' + code(
-              'jpeg q=80 (default encoder)   74.164 B\n' +
-              'jpeg q=80 mozjpeg: true       63.613 B\n' +
-              'webp q=80 effort: 4           49.246 B\n' +
-              'webp q=80 effort: 6           48.194 B',
+              'jpeg q=80 (default encoder)   74,164 B\n' +
+              'jpeg q=80 mozjpeg: true       63,613 B\n' +
+              'webp q=80 effort: 4           49,246 B\n' +
+              'webp q=80 effort: 6           48,194 B',
             ) + 'Which reading of that claim do these four rows support?',
             'Một trong bốn điều mà giáo trình dặn mang theo là "format quyết định nhiều hơn các cài đặt". Cùng một bản ra rộng 1200 px trên máy này:' + code(
               'jpeg q=80 (encoder mặc định)  74.164 B\n' +
@@ -860,7 +860,7 @@ export default {
               'Rằng việc tinh chỉnh là vô nghĩa một khi đã chọn format, vì dòng ba và dòng bốn chỉ chênh 2% — cài đặt của encoder chỉ là nhiễu và quyết định duy nhất có ý nghĩa là JPEG hay WebP',
             ),
             B(
-              'That the best result available INSIDE JPEG (63.613 B, and that already costs a different encoder) is still 29% worse than an untuned WebP at the same quality number — so choose the container first, then tune inside it, because tuning cannot cross the gap the format creates',
+              'That the best result available INSIDE JPEG (63,613 B, and that already costs a different encoder) is still 29% worse than an untuned WebP at the same quality number — so choose the container first, then tune inside it, because tuning cannot cross the gap the format creates',
               'Rằng kết quả tốt nhất có thể đạt được BÊN TRONG JPEG (63.613 B, và con số ấy đã phải đổi hẳn encoder mới có) vẫn tệ hơn 29% so với một file WebP chưa tinh chỉnh ở cùng con số quality — nên hãy chọn container trước rồi mới tinh chỉnh bên trong nó, vì việc tinh chỉnh không vượt qua nổi khoảng cách mà format tạo ra',
             ),
             B(

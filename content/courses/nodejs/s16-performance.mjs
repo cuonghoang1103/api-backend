@@ -20,7 +20,7 @@ export default {
   lessons: [
     /* ─────────────────────────── 16.1 ─────────────────────────── */
     {
-      title: '16.1 — Profile first: 285 to 3.550 req/s on one route|||16.1 — Đo trước đã: từ 285 lên 3.550 req/giây trên một route',
+      title: '16.1 — Profile first: 285 to 3,550 req/s on one route|||16.1 — Đo trước đã: từ 285 lên 3.550 req/giây trên một route',
       slug: 'nodejs-16-1-do-truoc-khi-doan',
       type: 'VIDEO',
       description: 'Bật --cpu-prof trên một route chậm thật, đọc bảng hàm tốn CPU, rồi sửa bốn bước — mỗi bước đo lại — để thấy tăng gấp 11,6 lần mà không thay một thư viện nào.',
@@ -329,7 +329,7 @@ app.get('/notes', (req, res) =&gt; { res.type('json'); res.send(BODY); });</code
     },
     /* ─────────────────────────── 16.2 ─────────────────────────── */
     {
-      title: '16.2 — Where the time really goes: 97,8% in one line|||16.2 — Thời gian thật sự nằm ở đâu: 97,8% trong một dòng',
+      title: '16.2 — Where the time really goes: 97.8% in one line|||16.2 — Thời gian thật sự nằm ở đâu: 97,8% trong một dòng',
       slug: 'nodejs-16-2-nut-that-that-su',
       type: 'VIDEO',
       description: 'Bấm giờ từng đoạn của một route thật rồi phát hiện 97,8% nằm ở truy vấn DB — trong khi chính PostgreSQL chỉ mất 0,03ms. Phần còn lại là hàng đợi, và đó là một luật chứ không phải một lỗi.',
@@ -853,7 +853,7 @@ keepAlive maxSockets:2 (quá chật)          46ms   10.814/giây</div>
     },
     /* ─────────────────────────── 16.4 ─────────────────────────── */
     {
-      title: '16.4 — Scaling out: 3,4× for CPU work, 1,06× for I/O|||16.4 — Mở rộng theo chiều ngang: 3,4× với việc CPU, 1,06× với việc I/O',
+      title: '16.4 — Scaling out: 3.4× for CPU work, 1.06× for I/O|||16.4 — Mở rộng theo chiều ngang: 3,4× với việc CPU, 1,06× với việc I/O',
       slug: 'nodejs-16-4-cluster-mo-rong',
       simulation: {
         url: 'https://media.cuongthai.com/videos/courses/nodejs/nodejs-16-4-cluster-mo-rong.mp4',
@@ -1379,7 +1379,7 @@ app.get('/__heap', (req, res) =&gt; {
     },
     /* ─────────────────────────── 16.6 ─────────────────────────── */
     {
-      title: '16.6 — Optimisations that are not: the 1,39× that bought 0,3%|||16.6 — Những phép tối ưu không phải là tối ưu: 1,39 lần mua được 0,3%',
+      title: '16.6 — Optimisations that are not: the 1.39× that bought 0.3%|||16.6 — Những phép tối ưu không phải là tối ưu: 1,39 lần mua được 0,3%',
       slug: 'nodejs-16-6-toi-uu-vo-ich',
       type: 'VIDEO',
       description: 'Đo một thư viện nổi tiếng nhanh gấp 1,39 lần rồi tính ra nó đóng góp 0,3% cho ứng dụng thật — kèm danh sách những phép tối ưu quen thuộc mà số đo trong chương này đã bác bỏ, và thứ tự đúng để tối ưu.',

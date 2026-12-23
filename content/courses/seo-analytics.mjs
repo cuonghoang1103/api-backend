@@ -44,7 +44,7 @@ export default {
     ['Chapter 2 — Canonicals, duplicates and internationalisation', 'Chương 2 — Canonical, trùng lặp và đa ngôn ngữ', 'Một nội dung, một URL chính.', [
       ['canonical', 'Canonical URLs and duplicate content', 'URL chuẩn và nội dung trùng lặp', 'rel=canonical · http/https, www/không www, dấu gạch chéo cuối · Bài học thật: cùng slug sống ở /blog và /tech-trends sau khi gộp bảng'],
       ['url-dep', 'URL design and slugs for Vietnamese', 'Thiết kế URL và slug cho tiếng Việt', 'Slug không dấu vs có dấu (mã hoá phần trăm) · Ngắn, ổn định, không đổi khi sửa tiêu đề · Đổi URL thì redirect 301'],
-      ['hreflang', 'Bilingual sites: hreflang and language switching', 'Website song ngữ: hreflang và chuyển ngôn ngữ', 'hreflang vi/en/x-default · Hai ngôn ngữ trên cùng URL (kiểu EN|||VI) và hệ quả với SEO · Đừng tự chuyển ngôn ngữ theo IP'],
+      ['hreflang', 'Bilingual sites: hreflang and language switching', 'Website song ngữ: hreflang và chuyển ngôn ngữ', 'hreflang vi/en/x-default · Hai ngôn ngữ trên cùng URL (kiểu EN và VI) và hệ quả với SEO · Đừng tự chuyển ngôn ngữ theo IP'],
       ['phan-trang', 'Pagination, filters and thin pages', 'Phân trang, bộ lọc và trang mỏng', 'Trang 2, 3… vẫn nên được crawl · Trang bộ lọc nào đáng index · Trang "Đang soạn" mỏng nội dung: noindex hay không'],
     ]],
     ['Chapter 3 — Metadata, structured data and social previews', 'Chương 3 — Metadata, structured data và ảnh xem trước khi chia sẻ', 'Nói cho máy tìm kiếm và mạng xã hội biết trang là gì.', [

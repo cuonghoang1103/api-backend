@@ -4547,3 +4547,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `scripts/quiz-viet-lai/loi-may.mjs` đổi `<code>` thành dấu `, giải mã thực thể, đổi dấu số ở nửa tiếng Anh; `ChuCoMa` nhận thêm cặp `` `` `` cho mã có sẵn dấu `.
 - **Ảnh hưởng:** 491 câu, 781 chuỗi ở 52 khoá; so lại 671 khoá với bản cũ, không chuỗi nào khác bị đổi, đáp án giữ nguyên. Lên web phải seed lại các khoá này.
 - **Bài học:** cùng một kiểu dữ liệu mà hai nơi hiển thị khác luật (HTML và chữ thuần) thì phải có phép quét; chạy lại script trên, kho sạch in "TỔNG câu 0".
+
+## 23/12/2026 — Quiz và tên chương Academy hiện ngược ngôn ngữ: chọn tiếng Việt ra tiếng Anh (DAONGU2312)
+- **Triệu chứng:** 1.300 câu quiz ở 57 khoá và hơn 4.300 tên chương, tên bài ở 451 môn Academy hiện tiếng Anh khi chọn VI và ngược lại.
+- **Nguyên nhân:** quy ước là `EN|||VI` (`frontend/src/lib/utils.ts › pickLang`), đợt soạn cũ viết `VI|||EN`. Không có phép kiểm nào soi chiều.
+- **Cách sửa:** đảo lại 8.999 chuỗi, so từng chuỗi với bản cũ. `scripts/quiz-song-ngu.test.mjs` (trong `npm test`) chặn đảo vế, số kiểu Việt ở vế tiếng Anh và mã HTML trong quiz. Đổi luôn số ở 101 câu của 16 đề tự soạn.
+- **Ảnh hưởng:** đảo tên làm 12 môn (DMD301, EAI201…) có chương cũ trùng tên chương tự soạn, `scripts/lib/academy-muc0-flm.mjs` lọc trùng theo tên nên bỏ mất cả chương; nay lọc theo tên và bài chung. Danh sách chương sau ghép giống hệt trước.
+- **Bài học:** đổi một chuỗi hiển thị thì tìm xem có mã nào dùng nó làm khoá không; so cấu trúc sau bước ghép, không chỉ so chuỗi.

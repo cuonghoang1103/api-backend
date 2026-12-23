@@ -109,11 +109,11 @@ export default {
         mcq({
           prompt: B(
             'The same 4032×3024 source, reduced to 1200 px wide, encoded five ways on this machine:' + code(
-              'webp     q=80 effort=4        49.246 B\n' +
-              'avif     q=50 effort=4        35.028 B\n' +
-              'jpeg     q=80 (plain)         74.164 B\n' +
-              'jpeg     q=80 mozjpeg:true    63.613 B\n' +
-              'png      compressionLevel=9   1.058.526 B',
+              'webp     q=80 effort=4        49,246 B\n' +
+              'avif     q=50 effort=4        35,028 B\n' +
+              'jpeg     q=80 (plain)         74,164 B\n' +
+              'jpeg     q=80 mozjpeg:true    63,613 B\n' +
+              'png      compressionLevel=9   1,058,526 B',
             ) + 'Which reading of the PNG row is correct?',
             'Cùng một nguồn 4032×3024, thu về rộng 1200 px, encode năm kiểu trên máy này:' + code(
               'webp     q=80 effort=4        49.246 B\n' +
@@ -143,7 +143,7 @@ export default {
           ],
           correct: 3,
           explanation: EX(
-            'Measured, not guessed. Lossy encoders are allowed to throw information away and they throw away exactly the information a photograph is full of — tiny gradations nobody can name. Lossless PNG may not, so a 1200×900 photo costs 1.058.526 B while the same pixels as WebP q80 cost 49.246 B. Note the mozjpeg row too: <code>jpeg({ mozjpeg: true })</code> at the same quality measured 63.613 B against plain JPEG\'s 74.164 B — 14% smaller for one boolean.',
+            'Measured, not guessed. Lossy encoders are allowed to throw information away and they throw away exactly the information a photograph is full of — tiny gradations nobody can name. Lossless PNG may not, so a 1200×900 photo costs 1,058,526 B while the same pixels as WebP q80 cost 49,246 B. Note the mozjpeg row too: <code>jpeg({ mozjpeg: true })</code> at the same quality measured 63,613 B against plain JPEG\'s 74,164 B — 14% smaller for one boolean.',
             'Đo thật, không đoán. Encoder có mất dữ liệu được phép vứt bớt thông tin, và thứ nó vứt đúng là thứ một tấm ảnh chụp có đầy — những chuyển sắc nhỏ không ai gọi tên được. PNG không mất dữ liệu thì không được phép vứt, nên một tấm 1200×900 tốn 1.058.526 B trong khi cùng đám pixel đó ở WebP q80 chỉ tốn 49.246 B. Để ý cả dòng mozjpeg: <code>jpeg({ mozjpeg: true })</code> ở cùng quality đo được 63.613 B so với 74.164 B của JPEG thường — nhỏ hơn 14% chỉ nhờ một giá trị boolean.',
           ),
         }),
@@ -216,9 +216,9 @@ export default {
 
         mcq({
           prompt: B(
-            'Chapter 0 costs one workload two ways: 100.000 photos a month, 5 variants each, of which only 30% of the photos are ever viewed, at an average of 2 variants when they are.' + code(
-              'Upload-time / background   500.000 variants generated\n' +
-              'On-demand + cache           60.000 variants generated',
+            'Chapter 0 costs one workload two ways: 100,000 photos a month, 5 variants each, of which only 30% of the photos are ever viewed, at an average of 2 variants when they are.' + code(
+              'Upload-time / background   500,000 variants generated\n' +
+              'On-demand + cache           60,000 variants generated',
             ) + 'Choose <b>TWO</b> statements that the comparison actually supports.',
             'Chương 0 tính chi phí một workload theo hai cách: 100.000 ảnh mỗi tháng, 5 variant mỗi ảnh, mà chỉ 30% số ảnh có người xem, và khi có người xem thì trung bình chỉ 2 variant được dùng.' + code(
               'Xử lý lúc upload / job nền   sinh ra 500.000 variant\n' +
@@ -235,17 +235,17 @@ export default {
               'Xử lý lúc upload và job nền sinh ra đúng cùng một tập variant; chuyển sang hàng đợi chỉ đổi AI phải chờ, không đổi KHỐI LƯỢNG việc phải làm',
             ),
             B(
-              'The 440.000 variants nobody asks for cost storage every month forever, whereas the CPU that produced them was spent once — so skipping a variant is worth more over time than encoding it faster',
+              'The 440,000 variants nobody asks for cost storage every month forever, whereas the CPU that produced them was spent once — so skipping a variant is worth more over time than encoding it faster',
               '440.000 variant không ai xin tốn dung lượng lưu trữ mỗi tháng, vĩnh viễn, trong khi CPU sinh ra chúng chỉ tốn một lần — nên bỏ hẳn một variant có giá trị theo thời gian lớn hơn là encode nó nhanh hơn',
             ),
             B(
-              'On-demand is therefore the correct architecture for this workload regardless of the traffic shape, since 60.000 is smaller than 500.000 under every possible viewing pattern',
+              'On-demand is therefore the correct architecture for this workload regardless of the traffic shape, since 60,000 is smaller than 500,000 under every possible viewing pattern',
               'Vậy on-demand là kiến trúc đúng cho workload này bất kể hình dạng lưu lượng, vì 60.000 nhỏ hơn 500.000 với mọi kiểu xem có thể có',
             ),
           ],
           correct: [1, 2],
           explanation: EX(
-            'The queue moves the wait off the request; it does not make the work smaller — both rows still generate 500.000 variants, and a worker cannot know in advance which will be requested. What the numbers really argue is the asymmetry from Chapter 6: CPU is spent once, storage is charged every month, so the variant you never generate keeps paying you back. And the last option overreaches — the 30%-viewed figure is an input, and the previous question is the case where it is 100%.',
+            'The queue moves the wait off the request; it does not make the work smaller — both rows still generate 500,000 variants, and a worker cannot know in advance which will be requested. What the numbers really argue is the asymmetry from Chapter 6: CPU is spent once, storage is charged every month, so the variant you never generate keeps paying you back. And the last option overreaches — the 30%-viewed figure is an input, and the previous question is the case where it is 100%.',
             'Hàng đợi đẩy phần chờ ra khỏi request; nó không làm việc nhỏ đi — cả hai dòng vẫn sinh 500.000 variant, và worker thì không thể biết trước cái nào sẽ có người xin. Thứ mà những con số này thật sự nói là tính bất đối xứng của chương 6: CPU tiêu một lần, dung lượng tính tiền mỗi tháng, nên cái variant bạn không bao giờ sinh ra cứ trả lại tiền mãi. Còn lựa chọn cuối thì nói quá — con số 30% là một GIẢ THIẾT đầu vào, và câu ngay trước đó chính là trường hợp nó bằng 100%.',
           ),
         }),
@@ -261,7 +261,7 @@ export default {
               'PCM ở 16 kHz trung thực hơn cái MP3 mà nó được giải ra, nên số byte dôi thêm mua được chất lượng nghe thấy được trên loa robot',
             ),
             B(
-              'The 120 KB is about 0,1 s over WiFi, while an MP3 decoder on the microcontroller means a library, a ring buffer in PSRAM, and a class of timing bug — the metric that mattered was engineering time on the device, not bandwidth',
+              'The 120 KB is about 0.1 s over WiFi, while an MP3 decoder on the microcontroller means a library, a ring buffer in PSRAM, and a class of timing bug — the metric that mattered was engineering time on the device, not bandwidth',
               '120 KB tương đương chừng 0,1 s qua WiFi, trong khi một bộ giải mã MP3 trên vi điều khiển nghĩa là thêm một thư viện, một ring buffer trong PSRAM, và cả một họ lỗi định thời — chỉ số thật sự quyết định là thời gian kỹ thuật trên thiết bị, không phải băng thông',
             ),
             B(
@@ -474,7 +474,7 @@ export default {
           ],
           correct: 3,
           explanation: EX(
-            'Check it against the numbers: for 1600×900 the two candidate scales are 500/1600 = 0,3125 and 500/900 = 0,5556. <code>inside</code> takes the smaller (0,3125) → 500 × 281 (900 × 0,3125 = 281,25, rounded). <code>outside</code> takes the larger (0,5556) → 889 × 500 (1600 × 0,5556 = 888,9, rounded). One scale, both axes, <code>Math.round</code>. Question 31 asks you to implement exactly this and checks it against sharp.',
+            'Check it against the numbers: for 1600×900 the two candidate scales are 500/1600 = 0.3125 and 500/900 = 0.5556. <code>inside</code> takes the smaller (0.3125) → 500 × 281 (900 × 0.3125 = 281.25, rounded). <code>outside</code> takes the larger (0.5556) → 889 × 500 (1600 × 0.5556 = 888.9, rounded). One scale, both axes, <code>Math.round</code>. Question 31 asks you to implement exactly this and checks it against sharp.',
             'Thử lại với chính những con số ấy: với 1600×900 thì hai hệ số ứng viên là 500/1600 = 0,3125 và 500/900 = 0,5556. <code>inside</code> lấy cái nhỏ hơn (0,3125) → 500 × 281 (900 × 0,3125 = 281,25, làm tròn). <code>outside</code> lấy cái lớn hơn (0,5556) → 889 × 500 (1600 × 0,5556 = 888,9, làm tròn). Một hệ số, hai trục, <code>Math.round</code>. Câu 31 bắt bạn cài đặt đúng điều này và đối chiếu với sharp thật.',
           ),
         }),
@@ -595,7 +595,7 @@ export default {
 
         mcq({
           prompt: B(
-            'A 776.180-byte PNG describing 16000×16000 pixels is read three ways with an explicit budget:' + code(
+            'A 776,180-byte PNG describing 16000×16000 pixels is read three ways with an explicit budget:' + code(
               "sharp(buf, { limitInputPixels: 100_000_000 }).metadata()\n" +
               '  → Error: Input image exceeds pixel limit\n' +
               "sharp(buf, { limitInputPixels: 100_000_000 }).resize(200).toBuffer()\n" +
@@ -632,7 +632,7 @@ export default {
           ],
           correct: [0, 1],
           explanation: EX(
-            'Row three is the interesting non-answer: Sharp DOES ship a default of 268.402.689 px (0x3FFF²), which is comfortably above 256 MP — so the bomb sails through the default and row three tells you nothing about the option being unset, only that the default is far too generous for a web upload path. Rows one and two are the useful ones: the limit lands at the header read, and it is an INPUT budget, so no output size can talk you out of it. The repo keeps the option AND a separate header check because they fail differently — the option gives a generic message, and the explicit check gives the route layer a clear 400 while costing nothing.',
+            'Row three is the interesting non-answer: Sharp DOES ship a default of 268,402,689 px (0x3FFF²), which is comfortably above 256 MP — so the bomb sails through the default and row three tells you nothing about the option being unset, only that the default is far too generous for a web upload path. Rows one and two are the useful ones: the limit lands at the header read, and it is an INPUT budget, so no output size can talk you out of it. The repo keeps the option AND a separate header check because they fail differently — the option gives a generic message, and the explicit check gives the route layer a clear 400 while costing nothing.',
             'Dòng ba là cái "không phải đáp án" thú vị: Sharp CÓ một giá trị mặc định là 268.402.689 px (0x3FFF²), cao hơn 256 MP khá nhiều — nên quả bom lọt qua mặc định, và dòng ba chẳng nói gì về việc tuỳ chọn có bị tắt hay không, nó chỉ nói rằng mặc định ấy rộng rãi quá mức đối với một đường upload web. Dòng một và dòng hai mới là hai dòng hữu ích: giới hạn ập xuống ngay lúc đọc header, và nó là ngân sách ĐẦU VÀO, nên không kích thước đầu ra nào nói đỡ được cho bạn. Kho này giữ CẢ tuỳ chọn LẪN một phép kiểm header riêng vì hai thứ hỏng theo hai kiểu — tuỳ chọn cho thông báo chung chung, còn phép kiểm tường minh cho tầng route một mã 400 rõ ràng mà chẳng tốn gì.',
           ),
         }),
@@ -667,7 +667,7 @@ export default {
               'Nó chẳng chứng minh gì về an toàn, vì Sharp raster hoá thông qua librsvg, mà chạy librsvg trên XML không đáng tin CHÍNH LÀ rủi ro — bung entity, XXE, và tham chiếu từ xa',
             ),
             B(
-              'The 1.124-byte PNG genuinely is safe — the script is gone from those pixels — but that only helps if the original <code>.svg</code> is DESTROYED; keeping it on the CDN "just in case" leaves the attack surface exactly as it was',
+              'The 1,124-byte PNG genuinely is safe — the script is gone from those pixels — but that only helps if the original <code>.svg</code> is DESTROYED; keeping it on the CDN "just in case" leaves the attack surface exactly as it was',
               'Cái PNG 1.124 byte đúng là an toàn — script đã biến mất khỏi đám pixel đó — nhưng điều ấy chỉ có ích nếu bản <code>.svg</code> gốc bị XOÁ HẲN; giữ nó trên CDN "phòng khi cần" thì bề mặt tấn công vẫn nguyên như cũ',
             ),
             B(
@@ -786,10 +786,10 @@ export default {
 
         mcq({
           prompt: B(
-            'A 48-frame, 480×270 animated GIF (345.659 B) is put through three pipelines and each output is read back:' + code(
-              "sharp(gif).webp({ quality: 75 })                        → pages=1   5.214 B\n" +
-              "sharp(gif).webp({ quality: 75, animated: true })        → pages=1   5.214 B\n" +
-              "sharp(gif, { animated: true }).webp({ quality: 75 })    → pages=48  207.060 B",
+            'A 48-frame, 480×270 animated GIF (345,659 B) is put through three pipelines and each output is read back:' + code(
+              "sharp(gif).webp({ quality: 75 })                        → pages=1   5,214 B\n" +
+              "sharp(gif).webp({ quality: 75, animated: true })        → pages=1   5,214 B\n" +
+              "sharp(gif, { animated: true }).webp({ quality: 75 })    → pages=48  207,060 B",
             ) + 'What do the first two rows have in common, and what is the practical danger?',
             'Một file GIF động 48 frame, 480×270 (345.659 B) được đưa qua ba pipeline và mỗi kết quả được đọc lại:' + code(
               "sharp(gif).webp({ quality: 75 })                        → pages=1   5.214 B\n" +
@@ -817,7 +817,7 @@ export default {
           ],
           correct: 3,
           explanation: EX(
-            'Byte-identical, measured: 5.214 B both times. This is the shape that makes the bug survive a review — a developer who has read that <code>animated: true</code> is the fix, applies it to the encoder, sees no error, and ships. The check that actually catches it is on the output: <code>metadata(out).pages</code> must equal <code>metadata(in).pages</code>. That is the Chapter 9 rule in miniature — assert a property of the artifact, not that the call returned.',
+            'Byte-identical, measured: 5,214 B both times. This is the shape that makes the bug survive a review — a developer who has read that <code>animated: true</code> is the fix, applies it to the encoder, sees no error, and ships. The check that actually catches it is on the output: <code>metadata(out).pages</code> must equal <code>metadata(in).pages</code>. That is the Chapter 9 rule in miniature — assert a property of the artifact, not that the call returned.',
             'Giống hệt nhau từng byte, đo thật: 5.214 B cả hai lần. Đây chính là hình dạng khiến con bug sống sót qua review — một lập trình viên đã đọc rằng <code>animated: true</code> là cách sửa, áp nó vào encoder, không thấy lỗi nào, và ship. Phép kiểm thật sự bắt được nó nằm ở đầu ra: <code>metadata(bảnRa).pages</code> phải bằng <code>metadata(bảnVào).pages</code>. Đó là quy tắc của chương 9 thu nhỏ — hãy khẳng định một thuộc tính của hiện vật, đừng khẳng định rằng lời gọi đã trả về.',
           ),
         }),
@@ -867,11 +867,11 @@ export default {
         mcq({
           prompt: B(
             'The WebP quality dial swept on one 1200-px-wide photo, effort fixed at 4:' + code(
-              'q=50   32.700 B      q=85   58.586 B\n' +
-              'q=60   36.664 B      q=90   74.880 B\n' +
-              'q=70   40.002 B      q=95   98.686 B\n' +
-              'q=75   41.928 B      q=100  157.712 B\n' +
-              'q=80   49.246 B',
+              'q=50   32,700 B      q=85   58,586 B\n' +
+              'q=60   36,664 B      q=90   74,880 B\n' +
+              'q=70   40,002 B      q=95   98,686 B\n' +
+              'q=75   41,928 B      q=100  157,712 B\n' +
+              'q=80   49,246 B',
             ) + 'A team currently ships q=95 and is asked to justify it. What does the curve say?',
             'Núm quality của WebP được quét trên một tấm ảnh rộng 1200 px, effort cố định bằng 4:' + code(
               'q=50   32.700 B      q=85   58.586 B\n' +
@@ -901,7 +901,7 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Read the differences rather than the levels: 50 → 80 costs 16.546 B for thirty points of quality, while 80 → 95 costs 49.440 B for fifteen. Same content, same encoder, same size — the second half of the dial is three times the price per point and buys differences that are hard to see on the device most people are using. That shape is why 80 is the repo\'s <code>WEBP_QUALITY</code> and why it is the default in most published pipelines. Option D has half a point — the absolute numbers do move with content, which is why Chapter 6 hands you the harness to re-run this on your own corpus — but the SHAPE is the finding, and it is visible here.',
+            'Read the differences rather than the levels: 50 → 80 costs 16,546 B for thirty points of quality, while 80 → 95 costs 49,440 B for fifteen. Same content, same encoder, same size — the second half of the dial is three times the price per point and buys differences that are hard to see on the device most people are using. That shape is why 80 is the repo\'s <code>WEBP_QUALITY</code> and why it is the default in most published pipelines. Option D has half a point — the absolute numbers do move with content, which is why Chapter 6 hands you the harness to re-run this on your own corpus — but the SHAPE is the finding, and it is visible here.',
             'Hãy đọc HIỆU, đừng đọc mức: từ 50 lên 80 tốn 16.546 B cho ba mươi điểm quality, còn từ 80 lên 95 tốn 49.440 B cho mười lăm điểm. Cùng nội dung, cùng encoder, cùng kích thước — nửa sau của núm vặn đắt gấp ba lần trên mỗi điểm và mua về những khác biệt khó thấy trên đúng thiết bị mà phần lớn người dùng đang cầm. Chính hình dạng ấy là lý do 80 là <code>WEBP_QUALITY</code> của kho này và là mặc định trong hầu hết pipeline được công bố. Lựa chọn D đúng một nửa — các con số tuyệt đối có thay đổi theo nội dung, và đó là lý do chương 6 đưa cho bạn bộ đo để chạy lại trên chính kho ảnh của mình — nhưng HÌNH DẠNG mới là phát hiện, và nó hiện rõ ở đây.',
           ),
         }),
@@ -909,10 +909,10 @@ export default {
         mcq({
           prompt: B(
             'The same 1200-px-wide output encoded as JPEG four ways on this machine:' + code(
-              'jpeg q=80  (default encoder)   74.164 B\n' +
-              'jpeg q=80  mozjpeg: true       63.613 B\n' +
-              'jpeg q=85  mozjpeg: true       74.166 B\n' +
-              'webp q=80  effort: 4           49.246 B',
+              'jpeg q=80  (default encoder)   74,164 B\n' +
+              'jpeg q=80  mozjpeg: true       63,613 B\n' +
+              'jpeg q=85  mozjpeg: true       74,166 B\n' +
+              'webp q=80  effort: 4           49,246 B',
             ) + 'What do the first three rows argue for, and what does the fourth add?',
             'Cùng một bản ra rộng 1200 px được encode thành JPEG theo bốn cách trên máy này:' + code(
               'jpeg q=80  (encoder mặc định)  74.164 B\n' +
@@ -941,7 +941,7 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'mozjpeg is Mozilla\'s JPEG encoder wired in behind one boolean; it produces a file any JPEG decoder reads, and the course puts the saving at 5–10% while this measurement came out at 14,2% — a reminder that published ratios are content-dependent in both directions. Row three is the reframing worth remembering: 63.613 B at q80 and 74.166 B at q85 means the option can be spent as bytes OR as quality. Option D misreads the two-byte coincidence: a lossy encoder is deterministic, so re-running row one gives 74.164 B every time — row three is not noise, it is a different quality setting that happens to land two bytes away.',
+            'mozjpeg is Mozilla\'s JPEG encoder wired in behind one boolean; it produces a file any JPEG decoder reads, and the course puts the saving at 5–10% while this measurement came out at 14.2% — a reminder that published ratios are content-dependent in both directions. Row three is the reframing worth remembering: 63,613 B at q80 and 74,166 B at q85 means the option can be spent as bytes OR as quality. Option D misreads the two-byte coincidence: a lossy encoder is deterministic, so re-running row one gives 74,164 B every time — row three is not noise, it is a different quality setting that happens to land two bytes away.',
             'mozjpeg là bộ encode JPEG của Mozilla được đấu vào sau đúng một giá trị boolean; nó cho ra một file mà mọi bộ giải mã JPEG đều đọc được, và giáo trình đặt phần tiết kiệm ở mức 5–10% trong khi phép đo này ra 14,2% — một lời nhắc rằng tỉ lệ được công bố phụ thuộc nội dung theo cả hai chiều. Dòng ba là cách nhìn lại đáng nhớ: 63.613 B ở q80 và 74.166 B ở q85 nghĩa là tuỳ chọn ấy tiêu được thành BYTE HOẶC thành CHẤT LƯỢNG. Lựa chọn D đọc sai sự trùng hợp hai byte: một encoder có mất dữ liệu là tất định, nên chạy lại dòng một lần nào cũng ra 74.164 B — dòng ba không phải nhiễu, nó là một mức quality khác mà tình cờ rơi cách đó hai byte.',
           ),
         }),
@@ -1116,11 +1116,11 @@ export default {
         mcq({
           prompt: B(
             'One frame extracted from the same clip at five values of <code>-q:v</code>:' + code(
-              '-q:v 2    62.806 B\n' +
-              '-q:v 5    41.811 B\n' +
-              '-q:v 10   28.530 B\n' +
-              '-q:v 20   19.103 B\n' +
-              '-q:v 31   15.238 B',
+              '-q:v 2    62,806 B\n' +
+              '-q:v 5    41,811 B\n' +
+              '-q:v 10   28,530 B\n' +
+              '-q:v 20   19,103 B\n' +
+              '-q:v 31   15,238 B',
             ) + 'A reviewer says "the thumbnail is huge, raise <code>-q:v</code> to 2 to compress it more". What is wrong?',
             'Một frame được trích từ cùng một clip với năm giá trị <code>-q:v</code>:' + code(
               '-q:v 2    62.806 B\n' +
@@ -1150,7 +1150,7 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'The measurement settles the direction with no ambiguity: 2 → 62.806 B, 31 → 15.238 B. Lower is better quality and bigger, exactly like <code>-crf</code> for libx264 and exactly UNLIKE Sharp\'s <code>quality</code>, where higher is better. Three scales in one course, two of them inverted relative to intuition — which is why the habit worth keeping is to encode both ends of any scale you are unsure of and look at the bytes.',
+            'The measurement settles the direction with no ambiguity: 2 → 62,806 B, 31 → 15,238 B. Lower is better quality and bigger, exactly like <code>-crf</code> for libx264 and exactly UNLIKE Sharp\'s <code>quality</code>, where higher is better. Three scales in one course, two of them inverted relative to intuition — which is why the habit worth keeping is to encode both ends of any scale you are unsure of and look at the bytes.',
             'Phép đo chốt lại chiều của thang, không còn chỗ mơ hồ: 2 → 62.806 B, 31 → 15.238 B. Số nhỏ hơn nghĩa là chất lượng cao hơn và file to hơn, y hệt <code>-crf</code> của libx264 và NGƯỢC hẳn với <code>quality</code> của Sharp, nơi số lớn hơn là tốt hơn. Ba cái thang trong cùng một khoá, hai trong số đó ngược với trực giác — và đó là lý do thói quen đáng giữ là encode cả hai đầu của bất kỳ thang nào bạn chưa chắc, rồi nhìn số byte.',
           ),
         }),
@@ -1158,10 +1158,10 @@ export default {
         mcq({
           prompt: B(
             'The same 10-second 720p clip re-encoded at four CRF values, preset held at <code>veryfast</code>:' + code(
-              'crf=18   4.489.351 B\n' +
-              'crf=23   3.045.931 B\n' +
-              'crf=28   1.471.730 B\n' +
-              'crf=32     979.816 B',
+              'crf=18   4,489,351 B\n' +
+              'crf=23   3,045,931 B\n' +
+              'crf=28   1,471,730 B\n' +
+              'crf=32     979,816 B',
             ) + 'Why does the course recommend <code>-crf</code> over <code>-b:v</code> for web video?',
             'Cùng một clip 720p dài 10 giây được encode lại ở bốn giá trị CRF, preset giữ ở <code>veryfast</code>:' + code(
               'crf=18   4.489.351 B\n' +
@@ -1172,7 +1172,7 @@ export default {
           ),
           options: [
             B(
-              'Because CRF produces a smaller file at every quality level, as the table shows — constant bitrate cannot reach 979.816 B on a 10-second clip at all',
+              'Because CRF produces a smaller file at every quality level, as the table shows — constant bitrate cannot reach 979,816 B on a 10-second clip at all',
               'Vì CRF cho ra file nhỏ hơn ở mọi mức chất lượng, như bảng cho thấy — bitrate cố định thì không thể chạm tới 979.816 B trên một clip 10 giây',
             ),
             B(
@@ -1190,7 +1190,7 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'CRF says "hold this quality, spend whatever bitrate it takes", which is almost always what a web pipeline wants. The trade is stated honestly in option D, inverted: CRF gives you no size guarantee at all — the same setting on a different source produces a different file, which is why a storage projection needs a measurement rather than a formula. Note the asymmetry in the table too: 23 → 18 costs 1,47× the bytes for a difference most viewers cannot name, while 23 → 28 more than halves the file for one they can.',
+            'CRF says "hold this quality, spend whatever bitrate it takes", which is almost always what a web pipeline wants. The trade is stated honestly in option D, inverted: CRF gives you no size guarantee at all — the same setting on a different source produces a different file, which is why a storage projection needs a measurement rather than a formula. Note the asymmetry in the table too: 23 → 18 costs 1.47× the bytes for a difference most viewers cannot name, while 23 → 28 more than halves the file for one they can.',
             'CRF nói "giữ nguyên chất lượng này, tốn bao nhiêu bitrate cũng được", và đó gần như luôn là thứ một pipeline web muốn. Cái giá được nói thật trong lựa chọn D, chỉ là bị lật ngược: CRF không hề bảo đảm kích thước — cùng một cấu hình trên một nguồn khác cho ra một file khác, và đó là lý do một dự báo dung lượng cần một phép ĐO chứ không phải một công thức. Cũng để ý sự bất đối xứng trong bảng: từ 23 xuống 18 tốn 1,47 lần số byte để đổi lấy khác biệt phần lớn người xem không gọi tên được, còn từ 23 lên 28 thì giảm hơn một nửa file để đổi lấy khác biệt họ gọi tên được.',
           ),
         }),
@@ -1228,7 +1228,7 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'CRF is a perceptual target, and perception depends on how large an artifact is on the retina. The same blocking that is obvious across a 1080p frame is a few pixels across at 360p and vanishes. Option C sounds plausible and is false — CRF is not normalised by resolution; the gradient is a human decision, not an encoder behaviour. Option D is false too: HLS has no such requirement, though 1,5–2× spacing between rungs is a common authoring guideline for a different reason (so the adaptation algorithm has a meaningful step to take).',
+            'CRF is a perceptual target, and perception depends on how large an artifact is on the retina. The same blocking that is obvious across a 1080p frame is a few pixels across at 360p and vanishes. Option C sounds plausible and is false — CRF is not normalised by resolution; the gradient is a human decision, not an encoder behaviour. Option D is false too: HLS has no such requirement, though 1.5–2× spacing between rungs is a common authoring guideline for a different reason (so the adaptation algorithm has a meaningful step to take).',
             'CRF là một mục tiêu cảm nhận, và cảm nhận phụ thuộc vào việc một vết nén to bao nhiêu trên võng mạc. Cùng một vết vỡ khối rõ mồn một trên khung 1080p thì ở 360p chỉ rộng vài pixel và biến mất. Lựa chọn C nghe hợp lý và sai — CRF KHÔNG được chuẩn hoá theo độ phân giải; độ dốc kia là một quyết định của con người, không phải hành vi của encoder. Lựa chọn D cũng sai: HLS không có yêu cầu đó, dù khoảng cách 1,5–2 lần giữa các bậc là một hướng dẫn soạn thảo phổ biến vì một lý do khác (để thuật toán thích ứng có một bước nhảy đủ nghĩa).',
           ),
         }),

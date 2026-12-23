@@ -3,7 +3,7 @@
 import fs from 'fs';import path from 'path';import {pathToFileURL} from 'url';import * as acorn from 'acorn';
 const W=path.resolve(import.meta.dirname,'../..')+'/';const GHI=process.argv[2]==='ghi';
 const SO=new Set(['courses/tailwind-css','courses/socket-io']);const DINHDANG=new Set(['courses/du-an-mot-minh-5-vai','courses/operating-systems-for-developers','courses/tailwind-css','academy/OSG202']);
-const BO=new Set(['courses/nodejs']);
+const BO=new Set();
 const giu=(s)=>/HTML-encodes every string in req\.body|turning "'" into|L&#7853;p/.test(s)||/&(#39|lt);.{0,40}(entity|entities|thực thể)|(entity|entities|thực thể).{0,60}&(#39|lt|amp);/.test(s);
 const TT={lt:'<',gt:'>',amp:'&',quot:'"',apos:"'",nbsp:'\u00a0'};
 const giai=(s)=>s.replace(/&(?:(lt|gt|amp|quot|apos|nbsp)|#(\d+)|#x([0-9a-fA-F]+));/g,(m,a,d,h)=>a?TT[a]:String.fromCodePoint(d?+d:parseInt(h,16)));
@@ -20,11 +20,12 @@ export function T(s,k){let r=s;
  if(s.includes('&#96;throw new Error(&#96;'))r=r.replace(/`(throw new Error\(`[^`]*`\))`/g,'`` $1 ``');
  return r}
 const laCau=(x)=>x&&typeof x==='object'&&typeof x.question==='string'&&Array.isArray(x.options)&&x.options.length>1;
-function chuoiQuiz(m){const ds=[];const thay=new Set();const di=(x)=>{if(!x||typeof x!=='object'||thay.has(x))return;thay.add(x);if(laCau(x))ds.push(x);for(const k in x)di(x[k])};di({...m});return ds}
+export function chuoiQuiz(m){const ds=[];const thay=new Set();const di=(x)=>{if(!x||typeof x!=='object'||thay.has(x))return;thay.add(x);if(laCau(x))ds.push(x);for(const k in x)di(x[k])};di({...m});return ds}
 const tinh=(n)=>!n?null:n.type==='Literal'&&typeof n.value==='string'?n.value:n.type==='TemplateLiteral'&&!n.expressions.length?n.quasis[0].value.cooked:null;
 function duyet(n,f){if(!n||typeof n.type!=='string')return;f(n);for(const k in n){if(k==='type')continue;const v=n[k];if(Array.isArray(v))v.forEach(x=>duyet(x,f));else if(v&&typeof v.type==='string')duyet(v,f)}}
 const viet=(s,nh)=>{let t=s.replace(/\\/g,'\\\\').replace(/\r/g,'\\r').replace(/\n/g,nh==='`'?'\n':'\\n');t=nh==='`'?t.replace(/`/g,'\\`').replace(/\$\{/g,'\\${'):t.replaceAll(nh,'\\'+nh);return nh+t+nh};
 function cay(k){const thay=new Map();const h=[W+'content/'+k+'.mjs'];while(h.length){const t=h.pop();if(thay.has(t)||!fs.existsSync(t)||!t.endsWith('.mjs'))continue;const chu=fs.readFileSync(t,'utf8');const ast=acorn.parse(chu,{ecmaVersion:'latest',sourceType:'module',allowHashBang:true});const lit=[];duyet(ast,n=>{if(/^(Import|Export(Named|All))Declaration$/.test(n.type)&&typeof n.source?.value==='string'&&n.source.value.startsWith('.'))h.push(path.resolve(path.dirname(t),n.source.value));const v=tinh(n);if(v!=null&&v.length)lit.push({n,v})});thay.set(t,{chu,lit})}return thay}
+if(path.resolve(process.argv[1]||'')===import.meta.filename){
 const DS=['courses','academy'].flatMap(a=>fs.readdirSync(W+'content/'+a).filter(f=>f.endsWith('.mjs')).map(f=>a+'/'+f.slice(0,-4))).filter(k=>!BO.has(k));
 const nhat=[];const tepSua=new Set();let tongCau=0,tongChuoi=0;
 for(const k of DS){
@@ -43,3 +44,4 @@ for(const k of DS){
  ghi.forEach((_,t)=>tepSua.add(t));
 }
 if(process.env.NHAT)fs.writeFileSync(process.env.NHAT,JSON.stringify(nhat,null,1));console.log('TỔNG câu',tongCau,'chuỗi',tongChuoi,'tệp',tepSua.size);
+}

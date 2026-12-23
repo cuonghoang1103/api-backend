@@ -969,7 +969,7 @@ export default {
         // q20 · đáp án 0
         mcq({
           prompt: B(
-            'An upload endpoint behind <code>client_max_body_size 1k;</code>, measured on nginx/1.27.5 with a 5.000-byte body.' + code(
+            'An upload endpoint behind <code>client_max_body_size 1k;</code>, measured on nginx/1.27.5 with a 5,000-byte body.' + code(
               'POST /up/big\n' +
               '  status=413\n' +
               '  body_bytes_sent=183   bytes_sent=348\n' +
@@ -1092,7 +1092,7 @@ export default {
           ],
           correct: 3,
           explanation: EX(
-            'A health check every second is 86.400 lines a day that describe nothing, and turning them off is a real and common win — the same reason favicons and static assets are often silenced on a busy edge. The cost only shows up on the day it matters: when the health check starts failing, that is precisely the location with no record of it, and you are left correlating a graph with an empty file. The conditional form keeps both properties: a <code>map $status $ghi { ~^[23] 0; default 1; }</code> at the <code>http</code> level plus <code>access_log /var/log/nginx/access.log js if=$ghi;</code> writes nothing while everything is fine and everything once it is not. Note also from the transcript that a location declaring its own <code>access_log</code> replaces the inherited one rather than adding to it — the same replacement rule as <code>add_header</code>.',
+            'A health check every second is 86,400 lines a day that describe nothing, and turning them off is a real and common win — the same reason favicons and static assets are often silenced on a busy edge. The cost only shows up on the day it matters: when the health check starts failing, that is precisely the location with no record of it, and you are left correlating a graph with an empty file. The conditional form keeps both properties: a <code>map $status $ghi { ~^[23] 0; default 1; }</code> at the <code>http</code> level plus <code>access_log /var/log/nginx/access.log js if=$ghi;</code> writes nothing while everything is fine and everything once it is not. Note also from the transcript that a location declaring its own <code>access_log</code> replaces the inherited one rather than adding to it — the same replacement rule as <code>add_header</code>.',
             'Một cú kiểm tra sức khoẻ mỗi giây là 86.400 dòng mỗi ngày chẳng mô tả điều gì, và tắt chúng đi là một cái lợi có thật và phổ biến — cũng chính lý do đó khiến favicon và tài nguyên tĩnh hay bị làm câm trên một máy biên bận rộn. Cái giá chỉ lộ ra vào đúng cái ngày nó quan trọng: khi phép kiểm sức khoẻ bắt đầu hỏng thì đó lại đúng là cái location không có lấy một dòng ghi nhận, và bạn còn lại mỗi việc đem một cái đồ thị đi đối chiếu với một tệp rỗng. Dạng có điều kiện giữ được cả hai: một <code>map $status $ghi { ~^[23] 0; default 1; }</code> ở tầng <code>http</code> cộng với <code>access_log /var/log/nginx/access.log js if=$ghi;</code> thì không ghi gì khi mọi thứ ổn và ghi tất cả ngay khi hết ổn. Cũng để ý từ transcript rằng một location khai <code>access_log</code> của riêng nó thì THAY THẾ cái thừa hưởng chứ không cộng thêm vào — đúng cái luật thay thế của <code>add_header</code>.',
           ),
         }),

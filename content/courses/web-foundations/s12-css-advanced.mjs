@@ -32,18 +32,18 @@ export default {
 <p>Slide 4 giải thích vì sao z-index: 9999 vẫn có thể thua. Đó là hành vi khó hiểu nhất của cả CSS.</p>
 <p>Lướt trước khi học chương để biết sắp học gì, rồi quay lại ôn sau. Slide nào còn chưa hiểu thì bài dạy nó nằm ngay bên dưới.</p></div>
 ${galleryGiang('wf-css2', [
-  [1, "Bìa"],
-  [2, "Nội dung chương"],
-  [3, "Năm giá trị của position"],
-  [4, "Vì sao z-index: 9999 vẫn thua"],
-  [5, "Thang z-index có tên"],
+  [1, ["Cover", "Bìa"]],
+  [2, ["Chapter contents", "Nội dung chương"]],
+  [3, ["The five values of position", "Năm giá trị của position"]],
+  [4, ["Why z-index: 9999 still loses", "Vì sao z-index: 9999 vẫn thua"]],
+  [5, ["A named z-index scale", "Thang z-index có tên"]],
   [6, "Transition"],
-  [7, "Chỉ HAI thuộc tính rẻ để làm động ⭐"],
+  [7, ["Only TWO properties are cheap to animate ⭐", "Chỉ HAI thuộc tính rẻ để làm động ⭐"]],
   [8, "BEM — Block, Element, Modifier"],
-  [9, "Ba cách cô lập CSS"],
-  [10, "Token thiết kế — hai tầng"],
-  [11, "Chế độ tối làm cho tử tế"],
-  [12, "Tự luyện"],
+  [9, ["Three ways to isolate CSS", "Ba cách cô lập CSS"]],
+  [10, ["Design tokens: two layers", "Token thiết kế — hai tầng"]],
+  [11, ["Dark mode done properly", "Chế độ tối làm cho tử tế"]],
+  [12, ["Practice", "Tự luyện"]],
 ])}
 `,
     },

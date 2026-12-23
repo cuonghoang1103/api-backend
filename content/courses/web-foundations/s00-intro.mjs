@@ -30,17 +30,17 @@ export default {
 <p>Lướt bộ này trước tiên. Nó là bản đồ của cả khoá: sắp học gì và theo thứ tự nào.</p>
 <p>Hai cách dùng: lướt trước khi học chương để biết sắp học gì, rồi quay lại ôn sau. Slide nào còn chưa hiểu thì bài dạy nó nằm ngay bên dưới.</p></div>
 ${galleryGiang('wf-web0', [
-  [1, "Bìa"],
-  [2, "Nội dung mục 0"],
-  [3, "Khoá này dành cho ai"],
-  [4, "Gõ địa chỉ rồi chuyện gì xảy ra"],
-  [5, "Client và Server"],
+  [1, ["Cover", "Bìa"]],
+  [2, ["Contents of Section 0", "Nội dung mục 0"]],
+  [3, ["Who this course is for", "Khoá này dành cho ai"]],
+  [4, ["Type an address, and then what happens?", "Gõ địa chỉ rồi chuyện gì xảy ra"]],
+  [5, ["Client and Server", "Client và Server"]],
   [6, "Frontend · Backend · Full-stack"],
-  [7, "Bốn phần mềm cần cài"],
-  [8, "Kiểm đã cài xong chưa"],
-  [9, "DevTools — công cụ dùng mỗi ngày"],
-  [10, "Cách học để không bỏ cuộc"],
-  [11, "Bản đồ cả khoá"],
+  [7, ["Four programs to install", "Bốn phần mềm cần cài"]],
+  [8, ["Check that everything is installed", "Kiểm đã cài xong chưa"]],
+  [9, ["DevTools: a tool you use every day", "DevTools — công cụ dùng mỗi ngày"]],
+  [10, ["How to study without giving up", "Cách học để không bỏ cuộc"]],
+  [11, ["The map of the whole course", "Bản đồ cả khoá"]],
 ])}
 `,
     },

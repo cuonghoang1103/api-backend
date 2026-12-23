@@ -24,7 +24,7 @@ const taiLieu = doc('lei201-0-0-tai-lieu', '📚 Course materials & references||
 </ul>
 <h3>🌐 Official / free legal texts</h3>
 <ul>
-<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Luật Doanh nghiệp 2020, Luật Đầu tư 2020, Luật Chứng khoán 2019 — Cổng thông tin Chính phủ</a></li>
+<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Law on Enterprises 2020, Law on Investment 2020, Law on Securities 2019 — Government portal</a></li>
 <li><a href="https://thuvienphapluat.vn/" target="_blank" rel="noopener">Thư Viện Pháp Luật — searchable Vietnamese legal database</a></li>
 </ul>
 <h3>▶️ YouTube channels</h3>
@@ -34,8 +34,8 @@ const taiLieu = doc('lei201-0-0-tai-lieu', '📚 Course materials & references||
 </ul>
 <h3>🛠️ Tools</h3>
 <ul>
-<li><a href="https://dangkykinhdoanh.gov.vn/" target="_blank" rel="noopener">Cổng thông tin quốc gia về đăng ký doanh nghiệp</a> — look up real company filings</li>
-<li><a href="https://www.ssc.gov.vn/" target="_blank" rel="noopener">Uỷ ban Chứng khoán Nhà nước (SSC)</a> — securities regulator, enforcement bulletins</li>
+<li><a href="https://dangkykinhdoanh.gov.vn/" target="_blank" rel="noopener">National Business Registration Portal</a> — look up real company filings</li>
+<li><a href="https://www.ssc.gov.vn/" target="_blank" rel="noopener">State Securities Commission (SSC)</a> — securities regulator, enforcement bulletins</li>
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>
 <ol>
@@ -155,14 +155,14 @@ const c2 = doc('lei201-2-1-khung-phap-ly', '2.1 — Vietnam\'s corporate & inves
   [[
     `<span class="eyebrow">LEI201 · Chapter 2 · Lesson 2.1</span>
 <h2>Vietnam's corporate &amp; investment law framework</h2>
-<h3>Business entity types — Luật Doanh nghiệp 2020</h3>
+<h3>Business entity types — Law on Enterprises 2020</h3>
 <ul>
 <li><strong>Limited liability company (Công ty TNHH)</strong> — 1–50 members, liability capped at capital contributed; no public share issuance.</li>
 <li><strong>Joint-stock company (Công ty cổ phần)</strong> — at least 3 shareholders, capital divided into shares, the only form allowed to issue shares publicly / list on an exchange.</li>
 <li><strong>Partnership (Công ty hợp danh)</strong> — at least 2 general partners with unlimited personal liability.</li>
 <li><strong>Private/sole enterprise (Doanh nghiệp tư nhân)</strong> — one owner, unlimited personal liability, no separate legal personality from the owner.</li>
 </ul>
-<h3>Investment procedures — Luật Đầu tư 2020</h3>
+<h3>Investment procedures — Law on Investment 2020</h3>
 <ul>
 <li><strong>Conditional business lines (ngành nghề kinh doanh có điều kiện)</strong> — sectors requiring a license/permit beyond registration (banking, education, healthcare...).</li>
 <li><strong>Investment registration certificate (Giấy chứng nhận đăng ký đầu tư)</strong> — required for foreign-invested projects and some domestic projects above a scale threshold, on top of the business registration certificate.</li>
@@ -455,7 +455,7 @@ const c8 = doc('lei201-8-1-tuan-thu-chong-tham-nhung', '8.1 — Compliance, anti
 <li><strong>Detect</strong> — internal audit, whistleblower hotlines, transaction monitoring.</li>
 <li><strong>Respond</strong> — investigation procedures, disciplinary action, self-reporting to regulators when required.</li>
 </ul>
-<h3>Anti-corruption — Luật Phòng, chống tham nhũng</h3>
+<h3>Anti-corruption — Law on Anti-Corruption (Luật Phòng, chống tham nhũng)</h3>
 <p>Corruption risk isn't limited to bribing a government official (public-sector bribery) — <strong>private-sector (commercial) bribery</strong>, such as kickbacks to a purchasing manager at another company, is increasingly covered by Vietnamese law and by most multinational compliance policies, because it distorts fair competition the same way public bribery does.</p>
 <h3>A framework for analyzing any business-ethics case</h3>
 <pre><code>1. ISSUE        - what actually happened, in one sentence, no spin

@@ -3148,7 +3148,7 @@
         {"t":1602.5,"vi":"Xong lý thuyết rồi, bạn hãy làm phần thực hành và bốn tác vụ CKA ngay dưới bài học, hẹn gặp ở bài 10.6, Lab chương mười nhé."}
       ]
     },
-    "cka-10-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/10-go-loi-cum/10-06-lab-so-tay-go-loi-moc-10-9bed6e44.mp4","durationSec":1473.53,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b79049dcceb196c4","etag":"044681e3971a925043da0353b68c54af","kichThuoc":104548796,"giay":1479,"goc":1797919637000,"noiDung":"12fdd9160f4d92f6"},
+    "cka-10-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/10-go-loi-cum/10-06-lab-so-tay-go-loi-moc-10-8efd4a7c.mp4","durationSec":1473.53,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b79049dcceb196c4","etag":"fd8919def0f3caa152c2ce80262f355d","kichThuoc":99210988,"giay":1479,"goc":1798051556000,"noiDung":"be4023576c13a66f"},
       "parts": [
         {"t":0,"den":97.62,"ten":"Ôn chương 10 · hôm nay · Đề bài & khung sổ tay YAML"},
         {"t":97.62,"den":238.91,"ten":"Sáu bước diễn tập & cây năm ca"},
@@ -3743,7 +3743,7 @@
         {"t":1422.5,"vi":"Bài sau, bài 11.3: Admission, tìm hiểu webhook của operator chết ảnh hưởng cụm ra sao và cách bảo vệ bằng ValidatingAdmissionPolicy."}
       ]
     },
-    "cka-11-3-admission": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/11-mo-rong-cum/11-03-admission-1b44518c.mp4","durationSec":1531.59,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"19c634304fe8ba0f","etag":"b2e26996fdb8f11095ab2c08e9ab8fe6","kichThuoc":145037477,"giay":1537,"goc":1797979118000,"noiDung":"77888a913282102b"},
+    "cka-11-3-admission": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/11-mo-rong-cum/11-03-admission-74f78040.mp4","durationSec":1531.59,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"19c634304fe8ba0f","etag":"85078eec96694cbb3a1bfd1f6608c27b","kichThuoc":145297296,"giay":1537,"goc":1798052026812,"noiDung":"132cf1cc0a5abbdc"},
       "parts": [
         {"t":0,"den":138.09,"ten":"Ôn bài trước · hôm nay · Liên tưởng đời thường"},
         {"t":138.09,"den":235.2,"ten":"4 điểm mở rộng và plugin có sẵn"},
@@ -4347,7 +4347,7 @@
         {"t":1206.35,"vi":"Bài sau, bài 12.2: mẹo thi thực hành CKA, cách tra tài liệu nhanh, đổi ngữ cảnh và dùng lệnh viết tắt."}
       ]
     },
-    "cka-12-2-meo-thi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/12-thi-cka-va-phong-van/12-02-meo-thi-2d3ef3e3.mp4","durationSec":1330.15,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"61d92b371a847074","etag":"9be65f687b2ab1864556d89da47d7ebf","kichThuoc":89870639,"giay":1335,"goc":1797984536000,"noiDung":"b809157b2950fb57"},
+    "cka-12-2-meo-thi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/12-thi-cka-va-phong-van/12-02-meo-thi-a7f288af.mp4","durationSec":1330.15,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"61d92b371a847074","etag":"28a61ff79c03fa48ae4a3a52b09eee68","kichThuoc":89864111,"giay":1335,"goc":1798051684953,"noiDung":"4e6b18621d6d4cc9"},
       "parts": [
         {"t":0,"den":100.64,"ten":"Ôn bài trước · hôm nay · Vì sao tay nghề quyết định điểm"},
         {"t":100.64,"den":225.95,"ten":"Sinh khung YAML bằng lệnh imperative"},

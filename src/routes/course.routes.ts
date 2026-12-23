@@ -30,7 +30,7 @@ import { damBaoMfaAdmin } from '../services/mfa/adminMfa.js';
 import { kyHopLe, nhomSapRaMat, xepChuongTrinh } from '../config/chuongTrinhKhoaHoc.js';
 import { SAP_RA_MAT, chanSapRaMat, laSapRaMat } from '../services/khoaSapRaMat.js';
 import {
-  RIENG_ADMIN, assertCanAccessCourseContent, chanBaiKhongQuyen, chanTaiLieu, coQuyenHocKhoa, laAdminNguoiDung, laRiengAdmin, loiBaiKhoa, quyenXemBai,
+  GHI_DANH_CON_HIEU_LUC, RIENG_ADMIN, assertCanAccessCourseContent, chanBaiKhongQuyen, chanTaiLieu, coQuyenHocKhoa, laAdminNguoiDung, laRiengAdmin, loiBaiKhoa, quyenXemBai,
 } from '../services/course/quyenNoiDung.js';
 import { baiHocThuCuaKhoa } from '../services/course/hocThu.js';
 import { toMauBai } from '../services/course/toMau/index.js';
@@ -38,7 +38,7 @@ import { dongBoTheoBai } from '../services/course/xemTruoc/index.js';
 import { cauHinhQuyen, hieuLuc, hieuLucKhoa, quyenHocCongKhai, truongQuyen, type CauHinhQuyen } from '../services/course/cheDoQuyen.js';
 import { isProEffective } from '../services/pro.service.js';
 import { demBaiDaSoan, laDangSoan, tinhBaoGom } from '../services/khoaDaSoan.js';
-import { BAI_TINH_TIEN_DO, laBaiKhongTinh } from '../services/course/baiKhongTinh.js';
+import { baiTinhCuaKhoa, BAI_TINH_TIEN_DO, laBaiKhongTinh } from '../services/course/baiKhongTinh.js';
 import { chiThamKhao, chotThoiLuong, coVideo, giayTiengAnh, giayTin, tongThoiLuong, tongThoiLuongTheoKhoa, type BaiVideo, type TongThoiLuong } from '../services/course/thoiLuongVideo.js';
 import { tinHieuKhachDong } from '../utils/khachDong.js';
 import { laAppIos } from '../utils/appIos.js';
@@ -773,7 +773,7 @@ async function khoaVaoHocDuoc(userId: number | undefined, ds: HangTheKhoa[], chi
     const h = hieuLuc(c, cfg);
     const g = theoKhoa.get(c.id);
     const hetHan = Boolean(g?.expiresAt && g.expiresAt.getTime() < Date.now());
-    const conQuyen = g?.status === 'ACTIVE' && (g.source === 'CODE' || daTra.has(c.id) || Boolean(h.giuTu && g.enrolledAt < h.giuTu));
+    const conQuyen = g !== undefined && GHI_DANH_CON_HIEU_LUC.includes(g.status) && (g.source === 'CODE' || daTra.has(c.id) || Boolean(h.giuTu && g.enrolledAt < h.giuTu));
     if (h.kieu === 'FREE' || pro || c.instructorId === userId || hetHan || conQuyen) ra.add(c.id);
   }
   return ra;
@@ -1038,7 +1038,7 @@ router.get('/featured', async (req, res: Response<ApiResponse>, next) => {
 router.get('/my', authenticate, async (req, res: Response<ApiResponse>, next) => {
   try {
     const enrollments = await prisma.enrollment.findMany({
-      where: { userId: req.userId, status: 'ACTIVE' },
+      where: { userId: req.userId, status: { in: GHI_DANH_CON_HIEU_LUC } }, // khoá học xong vẫn nằm trong "Khoá của tôi"
       // CHỈ lấy cột cần dùng (21/12/2026): trước đây `include` kéo NGUYÊN hàng mọi bài học (cả nội dung bài) của
       // mọi khoá đã ghi danh ⇒ tài khoản ghi danh nhiều khoá chờ ~26 s, nút chính ở trang chủ kẹt ô giữ chỗ.
       select: {
@@ -2360,13 +2360,14 @@ router.post('/:id/progress', authenticate, async (req, res: Response<ApiResponse
     });
 
     const courseLessons = await prisma.lesson.count({
-      where: { section: { courseId }, ...BAI_TINH_TIEN_DO },
+      where: baiTinhCuaKhoa(courseId),
     });
+    // Cùng một tập bài ở tử số và mẫu số: bài nháp không chặn ai ở 99 %, tích bài của khoá khác không cộng vào khoá này.
     const completedCount = await prisma.lessonProgress.count({
       where: {
         enrollmentId: enrollment.id,
         isCompleted: true,
-        lesson: BAI_TINH_TIEN_DO,
+        lesson: baiTinhCuaKhoa(courseId),
       },
     });
 

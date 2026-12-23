@@ -173,7 +173,7 @@ export const metadata: Metadata = {
     template: '%s | CuongThai',
   },
   description:
-    'Trang cá nhân của Cuong Hoang: ghi chép mình tự soạn, Code Lab để luyện tay, và những sản phẩm mình đang dựng — CT Work, CT Language.',
+    'CuongThai, trang cá nhân của Cuong Hoang: ghi chép lập trình mình soạn cùng AI, Code Lab để luyện tay, phòng thi cho sinh viên FPTU, và những sản phẩm mình đang dựng: CT Work, CT Language.',
   keywords: [
     'CuongThai',
     'Cuong Hoang',
@@ -232,7 +232,7 @@ export const metadata: Metadata = {
     siteName: 'CuongThai',
     title: 'CuongThai — Cuong Hoang, Software Engineer',
     description:
-      'Trang cá nhân của Cuong Hoang: ghi chép mình tự soạn, Code Lab để luyện tay, và những sản phẩm mình đang dựng — CT Work, CT Language.',
+      'CuongThai, trang cá nhân của Cuong Hoang: ghi chép lập trình mình soạn cùng AI, Code Lab để luyện tay, phòng thi cho sinh viên FPTU, và những sản phẩm mình đang dựng: CT Work, CT Language.',
     images: [
       {
         url: '/opengraph-image',
@@ -250,7 +250,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'CuongThai — Cuong Hoang, Software Engineer',
     description:
-      'Trang cá nhân của Cuong Hoang: ghi chép mình tự soạn, Code Lab để luyện tay, và những sản phẩm mình đang dựng — CT Work, CT Language.',
+      'CuongThai, trang cá nhân của Cuong Hoang: ghi chép lập trình mình soạn cùng AI, Code Lab để luyện tay, phòng thi cho sinh viên FPTU, và những sản phẩm mình đang dựng: CT Work, CT Language.',
     creator: '@cuonghoang1103',
     images: ['/twitter-image'],
   },
@@ -327,7 +327,7 @@ export default function RootLayout({
         // maps to this site.
         alternateName: ['cuongthai', 'Cuong Thai', 'cuongthai.com'],
         description:
-          'Trang cá nhân của Cuong Hoang: ghi chép mình tự soạn, Code Lab để luyện tay, và những sản phẩm mình đang dựng — CT Work, CT Language.',
+          'CuongThai, trang cá nhân của Cuong Hoang: ghi chép lập trình mình soạn cùng AI, Code Lab để luyện tay, phòng thi cho sinh viên FPTU, và những sản phẩm mình đang dựng: CT Work, CT Language.',
         inLanguage: 'vi-VN',
         publisher: { '@id': 'https://cuongthai.com/#person' },
       },

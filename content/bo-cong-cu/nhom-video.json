@@ -9,6 +9,7 @@
   "nhom": [
     {
       "id": "tool-1-1",
+      "day": ["postgresql", "dbeaver"],
       "ma": "co-so-du-lieu-quan-he",
       "ten": {
         "vi": "Cơ sở dữ liệu quan hệ: DBeaver, pgAdmin, SSMS và dòng lệnh",
@@ -62,6 +63,7 @@
     },
     {
       "id": "tool-2-1",
+      "day": ["mongodb", "compass"],
       "ma": "mongodb",
       "ten": {
         "vi": "MongoDB: Compass, Atlas và mongosh",
@@ -203,6 +205,7 @@
     },
     {
       "id": "tool-5-1",
+      "day": ["vscode", "nodejs"],
       "ma": "web-node",
       "ten": {
         "vi": "VS Code cho web, Node.js và React",
@@ -250,6 +253,7 @@
     },
     {
       "id": "tool-6-1",
+      "day": ["jdk", "intellij"],
       "ma": "java",
       "ten": {
         "vi": "IntelliJ, JDK và Maven cho Java, Spring Boot",
@@ -302,6 +306,7 @@
     },
     {
       "id": "tool-7-1",
+      "day": ["docker-desktop"],
       "ma": "container",
       "ten": {
         "vi": "Docker Desktop, OrbStack, Podman và lệnh docker",

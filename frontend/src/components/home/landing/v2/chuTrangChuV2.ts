@@ -9,7 +9,7 @@ const VI = {
   hero: {
     nhan: 'CuongThai · Software developer',
     tieuDe: ['Mình làm phần mềm,', 'và ghi lại đường đi.'] as [string, string],
-    phu: 'Đây là trang cá nhân của mình — nơi mình chia sẻ kinh nghiệm làm nghề, những dự án đã dựng và cả những lỗi đã vấp. Các khoá học ở đây là ghi chép mình tự soạn trong lúc học và làm; bạn cứ vào đọc, làm thử và cùng luyện.',
+    phu: 'Đây là trang cá nhân của mình — nơi mình chia sẻ kinh nghiệm làm nghề, những dự án đã dựng và cả những lỗi đã vấp. Các khoá học ở đây là ghi chép mình soạn cùng AI trong lúc học và làm; bạn cứ vào đọc, làm thử và cùng luyện.',
     batDau: 'Vào học thử',
     xemKhoa: 'Các khoá mình soạn',
     daCoTaiKhoan: 'Đã có tài khoản?',
@@ -182,7 +182,7 @@ const EN: BoChuTC = {
   hero: {
     nhan: 'CuongThai · Software developer',
     tieuDe: ['I build software.', 'These are my notes.'] as [string, string],
-    phu: 'This is my personal site — where I share what I learn on the job, the projects I have built and the bugs I tripped over. The courses here are notes I wrote while learning and working; read them, try them and practise along.',
+    phu: 'This is my personal site — where I share what I learn on the job, the projects I have built and the bugs I tripped over. The courses here are notes I put together with AI while learning and working; read them, try them and practise along.',
     batDau: 'Try it out',
     xemKhoa: 'Courses I wrote',
     daCoTaiKhoan: 'Already have an account?',

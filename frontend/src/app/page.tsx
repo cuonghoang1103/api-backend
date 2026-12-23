@@ -16,12 +16,12 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: 'CuongThai — Cuong Hoang, Software Engineer',
   description:
-    'Trang cá nhân của Cuong Hoang: ghi chép mình tự soạn, Code Lab để luyện tay, và những sản phẩm mình đang dựng — CT Work, CT Language.',
+    'CuongThai, trang cá nhân của Cuong Hoang: ghi chép lập trình mình soạn cùng AI, Code Lab để luyện tay, phòng thi cho sinh viên FPTU, và những sản phẩm mình đang dựng: CT Work, CT Language.',
   alternates: { canonical: 'https://cuongthai.com/' }, // UX-D: trang chủ tự canonical
   openGraph: {
     title: 'CuongThai — Cuong Hoang, Software Engineer',
     description:
-      'Trang cá nhân của Cuong Hoang: ghi chép mình tự soạn, Code Lab để luyện tay, và những sản phẩm mình đang dựng — CT Work, CT Language.',
+      'CuongThai, trang cá nhân của Cuong Hoang: ghi chép lập trình mình soạn cùng AI, Code Lab để luyện tay, phòng thi cho sinh viên FPTU, và những sản phẩm mình đang dựng: CT Work, CT Language.',
     type: 'website',
     // UX-D: openGraph của trang đè cả khối của layout gốc ⇒ phải khai lại site_name/locale/url (ảnh vẫn là ảnh gốc).
     siteName: 'CuongThai',

@@ -214,7 +214,7 @@ async function tinhAnhHuong(cu: CauHinhQuyen, moi: CauHinhQuyen): Promise<AnhHuo
   if (siet.size) {
     const thuong = { OR: [{ isPro: false }, { proExpiresAt: { lt: new Date() } }], roles: { none: { role: LA_VAI_QUAN_TRI } } };
     const gd = await prisma.enrollment.findMany({
-      where: { courseId: { in: [...siet.keys()] }, status: 'ACTIVE', source: { notIn: ['PAID', 'CODE'] }, user: thuong }, select: { userId: true, courseId: true, enrolledAt: true },
+      where: { courseId: { in: [...siet.keys()] }, status: { in: ['ACTIVE', 'COMPLETED'] }, source: { notIn: ['PAID', 'CODE'] }, user: thuong }, select: { userId: true, courseId: true, enrolledAt: true },
     });
     const giu = new Set<number>(); const mat = new Set<number>();
     for (const e of gd) { const t = siet.get(e.courseId); (t && e.enrolledAt < t ? giu : mat).add(e.userId); }

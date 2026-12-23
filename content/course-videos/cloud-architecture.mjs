@@ -37,5 +37,7 @@ export default {
     'cloudarch-14-4-dr-chi-phi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/cloud-architecture/14-du-an-cuoi-khoa-van-hanh/14-04-dr-chi-phi-841a6799.mp4' }, defaultVideoTrack: 'VI'},
     'cloudarch-14-2-landing-zone': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/cloud-architecture/14-du-an-landing-zone/14-02-landing-zone-terraform-48e1039c.mp4' }, defaultVideoTrack: 'VI'},
     'cloudarch-3-5-egress-kiem-soat': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/cloud-architecture/03-mang-va-ket-noi/03-05-egress-kiem-soat-41e7291e.mp4' }, defaultVideoTrack: 'VI' },
+    'cloudarch-3-3-privatelink': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/cloud-architecture/03-ket-noi-nhieu-vpc/03-03-privatelink-6b7fa1e8.mp4' }, defaultVideoTrack: 'VI' },
+    'cloudarch-3-4-hybrid': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/cloud-architecture/03-mang-va-ket-noi/03-04-ket-noi-hybrid-471218cf.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

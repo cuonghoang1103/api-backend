@@ -24,7 +24,7 @@ export default function RoiBay({ hinh, co, it, cham, len = false }: { hinh: read
     const dung = () => {
       huy.forEach((f) => f()); henVe.forEach(clearTimeout); henVe.clear(); mat.clear(); vang.clear(); e.replaceChildren(); w = window.innerWidth; h = window.innerHeight; xa = document.createElement('canvas'); e.append(xa);
       veLopRoi(xa, w, h, lop, false, (c, x, y, i) => { mat.set(i, [...(mat.get(i) ?? []), [x, y]]); ve1(c, x, y, i); }, it ? 1 : Math.min(1.5, window.devicePixelRatio || 1)); huy = [chayLopRoi(xa, h, lop, cham, len)];
-      for (let i = 0; i < 1; i++) {
+      for (let i = 0; i < 1 && cham === 1; i++) { // máy đặt giảm chuyển động: chỉ còn lớp trôi chậm
         const cs = co * (0.95 + 0.35 * ngau(i, 72)), giay = Math.round((15 + 11 * ngau(i, 73)) * cham), bien = 26 + 40 * ngau(i, 74), vong = 3, chieu = 1, v = roiRa(i, cs); v.style.left = `${w * 0.9 - cs / 2}px`; v.style.top = `${-cs}px`; e.append(v);
         const k = Array.from({ length: vong * 4 + 1 }, (_, j) => { const p = j / (vong * 4), q = (j * Math.PI) / 2; return { transform: `translate3d(${(Math.sin(q) * bien + chieu * p * 60).toFixed(1)}px, ${((h + cs * 2) * ((len ? 1 - p : p) + 0.018 * Math.cos(q * 2) * (j && p < 1 ? 1 : 0))).toFixed(1)}px, 0) rotate(${len ? 0 : (chieu * p * 300 + Math.sin(q) * 46).toFixed(0)}deg) scaleX(${len ? 1 : (0.45 + 0.55 * Math.abs(Math.cos(q * 0.5 + i))).toFixed(2)})` }; });
         const an = v.animate(k, { duration: giay * 1000, delay: -ngau(i, 77) * giay * 1000, iterations: Infinity, easing: `steps(${giay * NHIP})` }); huy.push(() => an.cancel());

@@ -5,7 +5,7 @@
 export type Tro = 'tuyet' | 'truot' | 'cacao' | 'hung'
   | 'cayDao' | 'buom' | 'hungHoa' | 'dieu' | 'liXi' | 'muaLan' | 'banhChung' | 'cayMai' | 'cauDoi'
   | 'dongLa' | 'nhayLa' | 'hungLa' | 'hatDe' | 'tra' | 'khacBi' | 'ma' | 'trumKhan' | 'xinKeo' | 'cuoiChoi'
-  | 'kem' | 'luotVan' | 'thoiBong' | 'quatMat' | 'veKeu' | 'ruocDen' | 'ngamTrang' | 'banhTrung' | 'choiTho' | 'phaoBong' | 'banPhao' | 'demNguoc' | 'bongBay' | 'banhKem' | 'thoiNen' | 'guiTim' | 'bongTim' | 'boHoa' | 'hungTim' | 'tuoiHoa' | 'thiep' | 'hungHong' | 'chaoCo';
+  | 'kem' | 'luotVan' | 'thoiBong' | 'quatMat' | 'veKeu' | 'ruocDen' | 'ngamTrang' | 'banhTrung' | 'choiTho' | 'phaoBong' | 'banPhao' | 'demNguoc' | 'bongBay' | 'banhKem' | 'thoiNen' | 'guiTim' | 'bongTim' | 'boHoa' | 'hungTim' | 'tuoiHoa' | 'thiep' | 'hungHong' | 'chaoCo' | 'camCo';
 /** Bốn trò tuyết, dùng cho mùa đông và Noel. */
 export const DS_TRO: readonly Tro[] = ['tuyet', 'truot', 'cacao', 'hung'];
 /** Thứ thoáng qua trong một bước: rơi vào tay, hoặc văng ra. */
@@ -63,6 +63,7 @@ export const BUOC: Record<Tro, readonly Buoc[]> = {
   tuoiHoa: [0, 1, 2, 3, 4, 5].flatMap((m) => [{ dang: 'cam' as const, khung: 1, ms: 700, x: 48, nghieng: -9, truot: 400, muc: m }, { dang: 'cam' as const, khung: 1, ms: 700, x: 48, nghieng: 0, truot: 400, muc: m }] as Buoc[]).concat([{ ...d(3, 1900, 5), x: 48 }, { ...d(0, 700, undefined), x: 48 }]),
   thiep: lam(2200), hungHong: hung('hongRoi', 'vunHong'),
   // Quốc lễ: đứng nghiêm cạnh cờ, không trò nào khác
+  camCo: [{ dang: 'cam', khung: 0, ms: 14_000, x: 28, muc: 0 }],
   chaoCo: [{ dang: 'dapTuyet', khung: 0, ms: 60_000, x: 50, muc: 0 }],
 };
 /** Sang một trò khác, không lặp trò vừa chơi. */

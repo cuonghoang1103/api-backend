@@ -15,10 +15,10 @@ export function timGoc(w: number, h: number): { mau: string; the: HTMLElement[] 
   let nen: string | null = null; const the = new Set<HTMLElement>();
   for (const [x, y] of [[0.55, 0.5], [0.5, 0.93]]) for (const n of tuDiem(w * x, h * y)) {
     const b = n.getBoundingClientRect(); if (b.width < w * 0.55 || b.height < h * 0.8) continue; const g = getComputedStyle(n); if (g.position === 'fixed' || g.backgroundImage !== 'none') return null;
-    const m = mau(g); if (!m) continue; if (!the.size) nen = m; else if (m !== nen && !the.has(n) && b.width >= w * 0.9 && the.size === 1 && [...the][0].getBoundingClientRect().width >= w * 0.9) return null; the.add(n);
+    const m = mau(g); if (!m) continue; nen ??= m; the.add(n);
   }
   const goc = getComputedStyle(document.body).backgroundColor; if (!nen) return { mau: goc, the: [] };
-  // hai mép màn: chỗ không có khung riêng che thì phải cùng màu, không thì bỏ, kẻo mép đổi màu
+  // `nen` là màu của lớp trong cùng, thứ mắt đang thấy. Hai mép màn: chỗ không có khung riêng che thì cũng phải đúng màu đó, không thì bỏ, kẻo mép đổi màu
   for (const x of [0.02, 0.98]) for (const n of tuDiem(w * x, h * 0.7)) { const m = mau(getComputedStyle(n)); if (!m) continue; if (the.has(n) && m !== nen) return null; break; }
   return { mau: nen, the: [...the] };
 }

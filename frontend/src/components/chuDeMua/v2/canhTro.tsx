@@ -6,7 +6,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import type { Buoc, Tro, Vat } from './lichTro';
 import { BongTuyet, LuoiTruot, MatBang, NguoiTuyet, Vun } from './doVat';
 import { BanhChung, BiNgoTo, Buom, ButLong, CanhHoa, CauDoi, CayHoa, Choi, DauLan, DayDieu, Dieu, DongLa, GioKeo, HatDe, Keo, KhanMa, LaRoi, LiXi, Ma, RoHatDe, VunVat } from './doVatLe';
-import { BangSo, BanhKem, BanhTrung, BinhTuoi, BoHoa, Bong, BongBay, Can, CayVe, ChauHong, DenOngSao, Kem, LaThu, OngPhao, QuatCanh, QuatThan, QueSang, QuocKy, Song, Thiep, Tho, TimNho, Trang, VanLuot, VongBong } from './doVatLe2';
+import { BangSo, BanhKem, BanhTrung, BinhTuoi, BoHoa, Bong, BongBay, Can, CayVe, CoTay, ChauHong, DenOngSao, Kem, LaThu, OngPhao, QuatCanh, QuatThan, QueSang, QuocKy, Song, Thiep, Tho, TimNho, Trang, VanLuot, VongBong } from './doVatLe2';
 import s from './cuongMini.module.css';
 
 const O = ({ x, y = 0, an, hien, z, children }: { x: number; y?: number; an?: boolean; /** hiện dần từ dưới lên */ hien?: boolean; z?: number; children: ReactNode }) => <span className={s.do} data-an={an || undefined} data-hien={hien || undefined} style={{ transform: `translate(${x}px, ${y}px)`, zIndex: z } as CSSProperties}>{children}</span>;
@@ -43,6 +43,7 @@ export const CANH: Record<Tro, Canh> = {
   banhKem: dung((m) => <BanhKem muc={m} />), thoiNen: dung((m) => <BanhKem muc={5} tat={m === 1} />),
   guiTim: dung((m) => <LaThu mo={m === 1} />, 2), boHoa: dung((m) => <BoHoa muc={m} />), hungTim: {}, hungHong: {}, thiep: dung((m) => <Thiep muc={m} />, 2),
   tuoiHoa: { sau: (b) => <O x={-6} an={b.muc === undefined}><ChauHong muc={b.muc ?? 5} /></O>, mac: (b) => (b.khung === 1 && b.dang === 'cam' ? <span className={s.binh}><BinhTuoi /></span> : null) },
+  camCo: { mac: () => <span className={s.coTay}><CoTay /></span> },
   chaoCo: { sau: () => <O x={-4}><QuocKy /></O> },
 };
 const ROI: Partial<Record<Vat, ReactNode>> = { bong: <BongTuyet />, canhHoa: <CanhHoa />, la: <LaRoi />, keo: <Keo />, liXi: <LiXi />, hatDe: <HatDe />, timRoi: <TimNho />, hongRoi: <TimNho mau="#ffa9bc" /> };

@@ -15,7 +15,7 @@
 .but { position: absolute; left: -4px; top: 15px; transition: transform 0.25s ease; } .but[data-xuong] { transform: translate(6px, 9px); }
 /* Đồ cầm tay: tay phải ngang ngực, tay phải giơ cao */
 .tayPhai { position: absolute; left: 30px; top: 8px; } .van { position: absolute; left: -7px; bottom: -7px; } .can { position: absolute; left: 40px; top: 18px; transform: rotate(-28deg); transform-origin: 0 100%; } .denTreo { position: absolute; left: 54px; top: 1px; transform: scale(0.72); transform-origin: 50% 0; }
-.que { position: absolute; left: 43px; top: 8px; width: 2px; height: 19px; border-radius: 1px; background: #8a97bd; transform: rotate(14deg); } .sang { position: absolute; left: 34px; top: -8px; } .bongTay { position: absolute; left: 30px; top: -19px; } .binh { position: absolute; left: -11px; top: 20px; }
+.que { position: absolute; left: 43px; top: 8px; width: 2px; height: 19px; border-radius: 1px; background: #8a97bd; transform: rotate(14deg); } .sang { position: absolute; left: 34px; top: -8px; } .bongTay { position: absolute; left: 30px; top: -19px; } .binh { position: absolute; left: -11px; top: 20px; } .coTay { position: absolute; left: 42px; top: -4px; }
 .loe { display: block; animation: loe 0.42s steps(3) 40 alternate; } @keyframes loe { from { transform: scale(0.7) rotate(0deg); } to { transform: scale(1.15) rotate(26deg); } }
 .quat { position: relative; display: block; } .canhQuat { position: absolute; left: 5px; top: 3px; animation: quay 0.5s linear 60; } @keyframes quay { to { transform: rotate(360deg); } }
 /* Bay lên rồi tan: bong bóng, trái tim */

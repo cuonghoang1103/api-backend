@@ -44,7 +44,7 @@ export default function TroTrenNut({ duong, bo }: { duong: string; bo: Bo }) {
   useEffect(() => { const h = window.setTimeout(() => datNut(document.querySelector(choTrang ? '.cm-cho-nut' : '.ai-robot-fab .cmr-fab')), 60); return () => window.clearTimeout(h); }, [duong, choTrang]);
   useEffect(() => {
     if (!nut || ban) { datTro(null); return undefined; }
-    datTroNgoai({ ds: vl ? ['nem', ...bo.troNut] : TRO_NUT, choi: (t) => { datI(0); datTro(t as TroNut); return daiTro(t as TroNut); }, thoi: () => datTro(null) });
+    datTroNgoai({ ds: bo.dong === 'tuyet' ? TRO_NUT : vl ? ['nem', ...bo.troNut] : bo.troNut, choi: (t) => { datI(0); datTro(t as TroNut); return daiTro(t as TroNut); }, thoi: () => datTro(null) });
     return () => { datTroNgoai(null); datTro(null); };
   }, [nut, ban, vl, bo]);
   useEffect(() => {
@@ -55,7 +55,7 @@ export default function TroTrenNut({ duong, bo }: { duong: string; bo: Bo }) {
   useEffect(() => { if (!nut || !dien) return undefined; nut.setAttribute('data-dang-tro', ''); return () => nut.removeAttribute('data-dang-tro'); }, [nut, dien]);
   if (!nut || !tro) return null;
   const b = buocNut(tro)[i];
-  if (vl && tro !== 'nem') return createPortal(<span className={s.canh} data-tro-nut={tro} aria-hidden="true"><span className={s.rong} style={{ left: lechCanh(tro) }}><CanhDien tro={tro} b={BUOC[tro][i]} i={i} /></span></span>, nut);
+  if (bo.dong !== 'tuyet' && tro !== 'nem') return createPortal(<span className={s.canh} data-tro-nut={tro} aria-hidden="true"><span className={s.rong} style={{ left: lechCanh(tro) }}><CanhDien tro={tro} b={BUOC[tro][i]} i={i} /></span></span>, nut);
   return createPortal(
     <span className={s.canh} data-tro-nut={tro} aria-hidden="true">
       {tro === 'truot' && <span className={s.bang}><MatBang /></span>}

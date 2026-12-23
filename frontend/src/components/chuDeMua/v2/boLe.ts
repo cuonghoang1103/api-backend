@@ -26,7 +26,7 @@ export const BO_LE: Partial<Record<Le, Bo>> = {
   phuNu: { roi: BANG.hong, coRoi: 16, dong: VAT_LIEU.hong, bay: null, tro: ['tuoiHoa', 'boHoa', 'thiep', 'hungHong'], troNut: ['tuoiHoa', 'boHoa', 'thiep', 'hungHong'], canvas: null, phong: 'phuNu', day: 'hong' },
   sinhNhat: { roi: BANG.giay, coRoi: 14, dong: VAT_LIEU.giaySinhNhat, bay: null, tro: ['banhKem', 'thoiNen', 'bongBay', 'banPhao'], troNut: ['banhKem', 'thoiNen', 'bongBay', 'banPhao'], canvas: null, phong: 'sinhNhat', day: 'coNho' },
   // Quốc lễ: không có gì rơi, đọng hay bị quét; CuongMini đứng nghiêm cạnh cờ
-  quocLe: { roi: null, coRoi: 0, dong: null, bay: null, tro: ['chaoCo'], troNut: [], canvas: null, phong: 'quocLe', day: null },
+  quocLe: { roi: null, coRoi: 0, dong: null, bay: null, tro: ['chaoCo'], troNut: ['camCo'], canvas: null, phong: 'quocLe', day: null },
   tet: { roi: BANG.tet, coRoi: 15, dong: VAT_LIEU.tet, bay: null, tro: ['liXi', 'muaLan', 'banhChung', 'cauDoi', 'cayMai'], troNut: ['liXi', 'muaLan', 'banhChung', 'cauDoi', 'cayMai'], canvas: null, phong: 'tet', day: 'longDen' },
   halloween: { roi: BANG.maQuai, coRoi: 18, dong: VAT_LIEU.maQuai, bay: 'doi', tro: ['ma', 'khacBi', 'trumKhan', 'xinKeo', 'cuoiChoi'], troNut: ['ma', 'khacBi', 'xinKeo'], canvas: null, phong: 'halloween', day: 'biNgo' },
 };

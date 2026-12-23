@@ -128,7 +128,7 @@ export default function LopMuaV2({ mua, le, toi, giam, dungYen }: { mua: Mua; le
   useEffect(() => { if (!dong) return undefined; datTieng({ bat: am, doi: () => doiAmRef.current() }); return () => datTieng(null); }, [dong, am, datTieng]);
 
   const cheDo = dungYen ? 'yen' : giam || bac >= 2 ? 'cham' : 'chay', roi = !dungYen && bac < 2;
-  return <>{dong && coNut && !tinh && bac < 2 && mucMay === 'du' && <TroTrenNut duong={duong} bo={bo} />}{bo.day && <DayTreo loai={bo.day} toi={toi} yen={cheDo !== 'chay'} />}
+  return <>{(dong || bo.troNut.length > 0) && coNut && !tinh && bac < 2 && mucMay === 'du' && <TroTrenNut duong={duong} bo={bo} />}{bo.day && <DayTreo loai={bo.day} toi={toi} yen={cheDo !== 'chay'} />}
     {!coNut && !anRobot && <CuongMiniDong key={le ?? mua} cho={cho} en={en} yen={tinh || bac >= 2} dsTro={bo.tro} cau={CAU_CHUC[le ?? mua] ?? []} />}
     {bo.phong && createPortal(<PhongCanh loai={bo.phong} toi={toi} duong={duong} />, document.body)}{createPortal(
     <div className={s.goc} data-lop-mua={muaVe} data-le={le ?? ''} data-che-do={cheDo} style={{ '--thanh': `${thanh}px` } as React.CSSProperties}>

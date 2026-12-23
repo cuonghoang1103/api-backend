@@ -50,5 +50,7 @@ export const BinhTuoi = () => <Khung w={26} h={20}><path d="M10 5 H22 L23 17.6 H
 export const Thiep = ({ muc }: { muc: number }) => <Khung w={40} h={46}><path d="M5 6 L20 3 L35 6 V43 L20 40 L5 43Z" fill="#fff8f2" stroke="#b85a7c" strokeWidth="1.3" {...J} /><path d="M20 3 V40" stroke="#e3b6c4" strokeWidth="1" />{muc >= 1 && <Hong x={12.4} y={15} k={0.8} />}{[15, 21, 27, 33].slice(0, Math.max(0, muc - 1)).map((y) => <path key={y} d={`M23.4 ${y} l${y === 33 ? 5 : 8.6} 1.4`} stroke="#7a5a80" strokeWidth="1.5" {...J} />)}{muc >= 5 && <g transform="translate(12.4 29) scale(.8)"><path d={TIM} fill="#ff5d82" stroke="#b02a55" strokeWidth="1" /></g>}</Khung>;
 
 // ── Ngày lễ lớn
+/** Lá cờ nhỏ cầm tay, cùng tỉ lệ. */
+export const CoTay = () => <Khung w={24} h={34}><path d="M1.6 1 V33" stroke="#c9a24a" strokeWidth="1.8" {...J} /><rect x="2.4" y="2" width="21" height="14" fill="#da251d" /><path d="M12.9 4.9 L13.84 7.8 L16.89 7.8 L14.42 9.6 L15.37 12.5 L12.9 10.7 L10.43 12.5 L11.38 9.6 L8.91 7.8 L11.96 7.8Z" fill="#ffff00" /></Khung>;
 /** Quốc kỳ trên cột, tỉ lệ 2:3, sao năm cánh đúng hướng. Đứng yên. */
 export const QuocKy = () => <Khung w={56} h={66}><path d="M5 3 V65" stroke="#c9a24a" strokeWidth="2.4" {...J} /><circle cx="5" cy="2.6" r="2.2" fill="#f2cf6a" stroke="#a8812a" strokeWidth=".8" /><rect x="6.2" y="5.6" width="45" height="30" fill="#da251d" /><path d="M28.7 11.8 L30.72 18.02 L37.26 18.02 L31.97 21.86 L33.99 28.08 L28.7 24.24 L23.41 28.08 L25.43 21.86 L20.14 18.02 L26.68 18.02Z" fill="#ffff00" /></Khung>;

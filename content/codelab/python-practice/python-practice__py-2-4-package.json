@@ -1,0 +1,308 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-2-4-package",
+  "lesson": {
+    "course": "python",
+    "slug": "py-2-4-package"
+  },
+  "exercises": [
+    {
+      "title": "Make the package start",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 12,
+      "points": 10,
+      "concepts": [
+        "package",
+        "__main__.py",
+        "python -m"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Somebody moved three files into a folder <code>saomai</code>, and now nothing works: <code>python -m saomai</code> says that there is no <code>__main__</code>, and the import in <code>report.py</code> fails.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>python -m saomai 5.000 abc</code> prints <code>1 of 2 lines, 5,000 VND</code>.</li>\n  <li>Without values it writes <code>usage: python -m saomai AMOUNT ...</code> to standard error and ends with exit code 1.</li>\n  <li><code>import saomai.report</code> works from another program and prints nothing.</li>\n  <li>The files stay where they are.</li>\n</ul>",
+      "problemHtmlVi": "<p>Có người dời ba tệp vào thư mục <code>saomai</code>, và giờ không gì chạy nữa: <code>python -m saomai</code> báo không có <code>__main__</code>, còn dòng import trong <code>report.py</code> thì lỗi.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>python -m saomai 5.000 abc</code> in <code>1 of 2 lines, 5,000 VND</code>.</li>\n  <li>Không có giá trị nào thì ghi <code>usage: python -m saomai AMOUNT ...</code> ra đầu ra lỗi và kết thúc với mã thoát 1.</li>\n  <li><code>import saomai.report</code> dùng được từ chương trình khác và không in gì.</li>\n  <li>Các tệp vẫn nằm nguyên chỗ.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "python3 saomai/__main__.py 5.000 abc",
+          "output": "1 of 2 lines, 5,000 VND"
+        },
+        {
+          "input": "python3 saomai/__main__.py",
+          "output": ""
+        }
+      ],
+      "hintsJson": [
+        "Inside a package the full name is needed: <code>from saomai.parsing import amount_of</code>, or with a dot: <code>from .parsing import amount_of</code>.|||Bên trong package phải dùng tên đầy đủ: <code>from saomai.parsing import amount_of</code>, hoặc dùng dấu chấm: <code>from .parsing import amount_of</code>.",
+        "<code>__main__.py</code> needs three things: the import, a function <code>main()</code>, and the line that calls it.|||<code>__main__.py</code> cần ba thứ: dòng import, một hàm <code>main()</code>, và dòng gọi nó."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "saomai/__main__.py",
+          "language": "python",
+          "code": "# start here\n"
+        },
+        {
+          "name": "saomai/report.py",
+          "language": "python",
+          "code": "from parsing import amount_of\n\n\ndef total_line(texts):\n    good = [amount_of(t) for t in texts if amount_of(t) is not None]\n    return f\"{len(good)} of {len(texts)} lines, {sum(good):,} VND\"\n"
+        },
+        {
+          "name": "saomai/parsing.py",
+          "language": "python",
+          "code": "def amount_of(text):\n    digits = text.replace(\".\", \"\")\n    return int(digits) if digits.isdecimal() else None\n"
+        },
+        {
+          "name": "saomai/__init__.py",
+          "language": "python",
+          "code": "# marks the package\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "saomai/__main__.py",
+          "language": "python",
+          "code": "import sys\n\nfrom saomai.report import total_line\n\n\ndef main():\n    if len(sys.argv) < 2:\n        sys.exit(\"usage: python -m saomai AMOUNT ...\")\n    print(total_line(sys.argv[1:]))\n\n\nif __name__ == \"__main__\":\n    main()\n"
+        },
+        {
+          "name": "saomai/report.py",
+          "language": "python",
+          "code": "from saomai.parsing import amount_of\n\n\ndef total_line(texts):\n    good = [amount_of(t) for t in texts if amount_of(t) is not None]\n    return f\"{len(good)} of {len(texts)} lines, {sum(good):,} VND\"\n"
+        },
+        {
+          "name": "saomai/parsing.py",
+          "language": "python",
+          "code": "def amount_of(text):\n    digits = text.replace(\".\", \"\")\n    return int(digits) if digits.isdecimal() else None\n"
+        },
+        {
+          "name": "saomai/__init__.py",
+          "language": "python",
+          "code": "# marks the package\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>With <code>python -m saomai</code> Python finds the package by name and knows that the files belong together. That is why the import must use the name of the package.</p>",
+      "solutionExplanationHtmlVi": "<p>Với <code>python -m saomai</code>, Python tìm package theo tên và biết các tệp thuộc về nhau. Vì vậy dòng import phải dùng tên package.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "saomai/__main__.py",
+        "kiem": [
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "python -m saomai 5.000 abc",
+              "vi": "python -m saomai 5.000 abc"
+            },
+            "module": "saomai",
+            "doiSo": [
+              "5.000",
+              "abc"
+            ],
+            "mongDoi": "1 of 2 lines, 5,000 VND"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "python -m saomai",
+              "vi": "python -m saomai"
+            },
+            "module": "saomai",
+            "maThoat": 1,
+            "loiChua": "^usage: python -m saomai",
+            "mongDoi": ""
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "used by another program",
+              "vi": "được chương trình khác dùng"
+            },
+            "tep": "other.py",
+            "tepThem": {
+              "other.py": "import saomai.report\nprint(saomai.report.total_line([\"1\", \"2\"]))\n"
+            },
+            "mongDoi": "2 of 2 lines, 3 VND",
+            "an": true
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "an import starts nothing",
+              "vi": "import thì không khởi động gì"
+            },
+            "tep": "other.py",
+            "tepThem": {
+              "other.py": "import saomai.__main__\nprint(\"nothing else\")\n"
+            },
+            "mongDoi": "nothing else",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Calling <code>main()</code> without <code>if __name__ == \"__main__\":</code>, so that every import starts the program.|||Gọi <code>main()</code> mà thiếu <code>if __name__ == \"__main__\":</code>, nên cứ import là chương trình chạy."
+        },
+        {
+          "loi": "Repairing the import with <code>sys.path.append</code>: it works on one computer and breaks on the next.|||Chữa import bằng <code>sys.path.append</code>: chạy được ở máy này rồi hỏng ở máy khác."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Pull the core out of a script",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "pure function",
+        "core and edge"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The script reads a file, decides, and prints, all in one loop. Nobody can test the decision without a file. Split it: <code>core.py</code> decides, <code>main.py</code> talks to the world.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>late_report(text, limit)</code> in <code>core.py</code> receives the text of the file and <strong>returns</strong> the report: one line <code>SM-2 20 min late</code> for each order above the limit, or <code>all on time</code>.</li>\n  <li><code>core.py</code> contains no <code>open</code>, <code>print</code> or <code>input</code>.</li>\n  <li><code>python3 main.py day.txt</code> prints the same as before, with the limit 60. Empty lines in the file do not matter.</li>\n</ul>",
+      "problemHtmlVi": "<p>Script này đọc tệp, quyết định rồi in, tất cả trong một vòng lặp. Không có tệp thì không thử được phần quyết định. Hãy tách ra: <code>core.py</code> quyết định, <code>main.py</code> nói chuyện với bên ngoài.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>late_report(text, limit)</code> trong <code>core.py</code> nhận nội dung tệp và <strong>trả về</strong> báo cáo: mỗi đơn vượt hạn một dòng <code>SM-2 20 min late</code>, hoặc <code>all on time</code>.</li>\n  <li><code>core.py</code> không có <code>open</code>, <code>print</code> hay <code>input</code>.</li>\n  <li><code>python3 main.py day.txt</code> in ra y như trước, với hạn 60. Dòng trống trong tệp không gây lỗi.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "python3 main.py day.txt",
+          "output": "SM-2 20 min late\nSM-3 1 min late"
+        },
+        {
+          "input": "python3 t.py",
+          "output": "'B 1 min late'"
+        }
+      ],
+      "hintsJson": [
+        "Collect the lines in a list and join them with <code>\"\\n\".join(...)</code> at the end.|||Gom các dòng vào một list rồi cuối cùng nối bằng <code>\"\\n\".join(...)</code>.",
+        "<code>main.py</code> then has three jobs: file name, reading, printing.|||Khi đó <code>main.py</code> chỉ còn ba việc: tên tệp, đọc, in."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import sys\n\nfound = False\nwith open(sys.argv[1], encoding=\"utf-8\") as f:\n    for line in f.read().splitlines():\n        code, minutes = line.split(\";\")\n        if int(minutes) > 60:\n            print(code.strip(), int(minutes) - 60, \"min late\")\n            found = True\nif not found:\n    print(\"all on time\")\n"
+        },
+        {
+          "name": "core.py",
+          "language": "python",
+          "code": "def late_report(text, limit):\n    return \"\"\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import sys\n\nfrom core import late_report\n\nwith open(sys.argv[1], encoding=\"utf-8\") as f:\n    text = f.read()\nprint(late_report(text, limit=60))\n"
+        },
+        {
+          "name": "core.py",
+          "language": "python",
+          "code": "def late_report(text, limit):\n    \"\"\"text in, text out: no file, no print, no input\"\"\"\n    late = []\n    for line in text.splitlines():\n        if not line.strip():\n            continue\n        code, minutes = line.split(\";\")\n        if int(minutes) > limit:\n            late.append(f\"{code.strip()} {int(minutes) - limit} min late\")\n    return \"\\n\".join(late) if late else \"all on time\"\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The core can now be tested with a line of text. When the orders come from an API next year, only <code>main.py</code> changes.</p>",
+      "solutionExplanationHtmlVi": "<p>Giờ chỉ cần một dòng chữ là thử được phần lõi. Sang năm đơn hàng tới từ API thì chỉ <code>main.py</code> thay đổi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "the program",
+              "vi": "cả chương trình"
+            },
+            "doiSo": [
+              "day.txt"
+            ],
+            "tepThem": {
+              "day.txt": "SM-1; 35\nSM-2; 80\nSM-3; 61\n"
+            },
+            "mongDoi": "SM-2 20 min late\nSM-3 1 min late"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "the core with another limit",
+              "vi": "phần lõi với hạn khác"
+            },
+            "tep": "t.py",
+            "tepThem": {
+              "t.py": "from core import late_report\nprint(repr(late_report(\"A;10\\nB;31\", 30)))\n"
+            },
+            "mongDoi": "'B 1 min late'"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "exactly the limit, and no orders",
+              "vi": "đúng bằng hạn, và không có đơn nào"
+            },
+            "tep": "t.py",
+            "tepThem": {
+              "t.py": "from core import late_report\nprint(repr(late_report(\"A;60\", 60)), repr(late_report(\"\", 5)))\n"
+            },
+            "mongDoi": "'all on time' 'all on time'",
+            "an": true
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "empty lines, another file name",
+              "vi": "dòng trống, tên tệp khác"
+            },
+            "doiSo": [
+              "x.txt"
+            ],
+            "tepThem": {
+              "x.txt": "\nSM-1; 200\n\n"
+            },
+            "an": true,
+            "mongDoi": "SM-1 140 min late"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "core.py only decides",
+              "vi": "core.py chỉ quyết định"
+            },
+            "tep": "t.py",
+            "tepThem": {
+              "t.py": "import ast\nseen = {getattr(n.func, \"id\", \"\") for n in ast.walk(ast.parse(open(\"core.py\", encoding=\"utf-8\").read())) if isinstance(n, ast.Call)}\nprint(sorted(seen & {\"open\", \"print\", \"input\"}))\n"
+            },
+            "mongDoi": "[]",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Leaving the 60 in <code>core.py</code>: the limit is a parameter.|||Để lại số 60 trong <code>core.py</code>: hạn là tham số."
+        },
+        {
+          "loi": "Returning an empty text when nothing is late.|||Trả về chuỗi rỗng khi không có đơn nào trễ."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

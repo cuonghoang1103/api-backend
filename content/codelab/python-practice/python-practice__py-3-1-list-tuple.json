@@ -1,0 +1,402 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-3-1-list-tuple",
+  "lesson": {
+    "course": "python",
+    "slug": "py-3-1-list-tuple"
+  },
+  "exercises": [
+    {
+      "title": "Lists that change, tuples that do not",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "sort/sorted",
+        "shallow copy",
+        "tuple"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Ask at each line: a new list, or the same one changed?</p>\n<pre><code class=\"language-python\">xs = [40, 5, 12]\nweek = [[\"HN\", 3], [\"DN\", 5]]\npart = week[:]\npart[0][1] = 9\npart.append(\"new\")</code></pre>\n<p>Type exactly what the Python prompt shows for each line. If the line fails, type only the name of the error, for example <code>ValueError</code>. The lines run one after the other in the same session.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Fill all 7 cells in the panel on the right, first in your head, then press Submit.</li>\n  <li>Texts carry their quotes, as in the real prompt: <code>'ab'</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mỗi dòng hãy tự hỏi: list mới, hay chính list cũ bị sửa?</p>\n<pre><code class=\"language-python\">xs = [40, 5, 12]\nweek = [[\"HN\", 3], [\"DN\", 5]]\npart = week[:]\npart[0][1] = 9\npart.append(\"new\")</code></pre>\n<p>Gõ đúng thứ mà dấu nhắc Python hiện ra cho từng dòng. Dòng nào lỗi thì chỉ gõ tên lỗi, ví dụ <code>ValueError</code>. Các dòng chạy lần lượt trong cùng một phiên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Điền đủ 7 ô ở khung bên phải, nghĩ trong đầu trước rồi mới bấm Nộp.</li>\n  <li>Chuỗi có kèm dấu nháy như dấu nhắc thật: <code>'ab'</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1",
+          "output": "2",
+          "explanation": "The prompt shows the value of the expression.|||Dấu nhắc hiện giá trị của biểu thức."
+        }
+      ],
+      "hintsJson": [
+        "<code>week[:]</code> copies one level.|||<code>week[:]</code> chỉ chép một tầng.",
+        "A method that changes a list returns None.|||Phương thức sửa list thì trả về None."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Lists that change, tuples that do not\n\nAnswer in the panel on the right.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Lists that change, tuples that do not: answers\n\n1. sorted(xs)  ->  [5, 12, 40]\n2. xs.sort() is None  ->  True\n3. xs  ->  [5, 12, 40]\n4. week  ->  [['HN', 9], ['DN', 5]]\n5. (1, \"b\") < (1, \"c\")  ->  True\n6. len((7,)), len(\"ab\")  ->  (1, 2)\n7. [[0] * 2] * 2 == [[0, 0], [0, 0]]  ->  True\n\n(Python ran every line; the explanations are below.)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<ol><li><code>sorted(xs)</code> → <code>[5, 12, 40]</code>: A new list; <code>xs</code> is not touched.</li><li><code>xs.sort() is None</code> → <code>True</code>: <code>sort</code> changes the list itself and returns None.</li><li><code>xs</code> → <code>[5, 12, 40]</code>: Now it is sorted, because the line before changed it.</li><li><code>week</code> → <code>[['HN', 9], ['DN', 5]]</code>: The outer list was copied, the inner ones are shared: 9 is visible, \"new\" is not.</li><li><code>(1, \"b\") &lt; (1, \"c\")</code> → <code>True</code>: Tuples compare part by part.</li><li><code>len((7,)), len(\"ab\")</code> → <code>(1, 2)</code>: The comma makes a tuple with one part.</li><li><code>[[0] * 2] * 2 == [[0, 0], [0, 0]]</code> → <code>True</code>: Equal in content. The trap shows only when you change one row.</li></ol>",
+      "solutionExplanationHtmlVi": "<ol><li><code>sorted(xs)</code> → <code>[5, 12, 40]</code>: Một list mới; <code>xs</code> không bị đụng tới.</li><li><code>xs.sort() is None</code> → <code>True</code>: <code>sort</code> sửa chính list và trả về None.</li><li><code>xs</code> → <code>[5, 12, 40]</code>: Giờ nó đã được sắp, vì dòng trước đã sửa nó.</li><li><code>week</code> → <code>[['HN', 9], ['DN', 5]]</code>: List ngoài được chép, list trong dùng chung: thấy số 9 mà không thấy \"new\".</li><li><code>(1, \"b\") &lt; (1, \"c\")</code> → <code>True</code>: Tuple so từng phần một.</li><li><code>len((7,)), len(\"ab\")</code> → <code>(1, 2)</code>: Dấu phẩy tạo ra tuple có một phần tử.</li><li><code>[[0] * 2] * 2 == [[0, 0], [0, 0]]</code> → <code>True</code>: Nội dung thì bằng nhau. Bẫy chỉ lộ ra khi bạn sửa một hàng.</li></ol>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<pre><code class=\"language-python\">xs = [40, 5, 12]\nweek = [[\"HN\", 3], [\"DN\", 5]]\npart = week[:]\npart[0][1] = 9\npart.append(\"new\")</code></pre>",
+            "cot": [
+              {
+                "ma": "g",
+                "ten": ">>>"
+              },
+              {
+                "ma": "r",
+                "ten": "Python",
+                "phanBietHoa": true
+              }
+            ],
+            "hang": [
+              {
+                "ma": "d1",
+                "o": {
+                  "g": "sorted(xs)"
+                }
+              },
+              {
+                "ma": "d2",
+                "o": {
+                  "g": "xs.sort() is None"
+                }
+              },
+              {
+                "ma": "d3",
+                "o": {
+                  "g": "xs"
+                }
+              },
+              {
+                "ma": "d4",
+                "o": {
+                  "g": "week"
+                }
+              },
+              {
+                "ma": "d5",
+                "o": {
+                  "g": "(1, \"b\") < (1, \"c\")"
+                }
+              },
+              {
+                "ma": "d6",
+                "o": {
+                  "g": "len((7,)), len(\"ab\")"
+                }
+              },
+              {
+                "ma": "d7",
+                "o": {
+                  "g": "[[0] * 2] * 2 == [[0, 0], [0, 0]]"
+                }
+              }
+            ],
+            "dapAn": {
+              "d1.r": [
+                "[5, 12, 40]",
+                "[5,12,40]"
+              ],
+              "d2.r": [
+                "True"
+              ],
+              "d3.r": [
+                "[5, 12, 40]",
+                "[5,12,40]"
+              ],
+              "d4.r": [
+                "[['HN', 9], ['DN', 5]]",
+                "[[\"HN\", 9], [\"DN\", 5]]",
+                "[['HN',9],['DN',5]]",
+                "[[\"HN\",9],[\"DN\",5]]"
+              ],
+              "d5.r": [
+                "True"
+              ],
+              "d6.r": [
+                "(1, 2)",
+                "(1,2)"
+              ],
+              "d7.r": [
+                "True"
+              ]
+            },
+            "giaiThich": "<div><ol><li><code>sorted(xs)</code> → <code>[5, 12, 40]</code>: A new list; <code>xs</code> is not touched.</li><li><code>xs.sort() is None</code> → <code>True</code>: <code>sort</code> changes the list itself and returns None.</li><li><code>xs</code> → <code>[5, 12, 40]</code>: Now it is sorted, because the line before changed it.</li><li><code>week</code> → <code>[['HN', 9], ['DN', 5]]</code>: The outer list was copied, the inner ones are shared: 9 is visible, \"new\" is not.</li><li><code>(1, \"b\") &lt; (1, \"c\")</code> → <code>True</code>: Tuples compare part by part.</li><li><code>len((7,)), len(\"ab\")</code> → <code>(1, 2)</code>: The comma makes a tuple with one part.</li><li><code>[[0] * 2] * 2 == [[0, 0], [0, 0]]</code> → <code>True</code>: Equal in content. The trap shows only when you change one row.</li></ol><p><i>VI</i></p><ol><li><code>sorted(xs)</code> → <code>[5, 12, 40]</code>: Một list mới; <code>xs</code> không bị đụng tới.</li><li><code>xs.sort() is None</code> → <code>True</code>: <code>sort</code> sửa chính list và trả về None.</li><li><code>xs</code> → <code>[5, 12, 40]</code>: Giờ nó đã được sắp, vì dòng trước đã sửa nó.</li><li><code>week</code> → <code>[['HN', 9], ['DN', 5]]</code>: List ngoài được chép, list trong dùng chung: thấy số 9 mà không thấy \"new\".</li><li><code>(1, \"b\") &lt; (1, \"c\")</code> → <code>True</code>: Tuple so từng phần một.</li><li><code>len((7,)), len(\"ab\")</code> → <code>(1, 2)</code>: Dấu phẩy tạo ra tuple có một phần tử.</li><li><code>[[0] * 2] * 2 == [[0, 0], [0, 0]]</code> → <code>True</code>: Nội dung thì bằng nhau. Bẫy chỉ lộ ra khi bạn sửa một hàng.</li></ol></div>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Writing <code>xs = xs.sort()</code>.|||Viết <code>xs = xs.sort()</code>."
+        },
+        {
+          "loi": "Expecting that a slice copies the inner lists.|||Tưởng lát cắt chép luôn list bên trong."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Places on the podium",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "sort key",
+        "tuple",
+        "enumerate"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The best drivers of the month get a prize. Equal numbers share a place, and the next place is skipped: 1, 2, 2, 4.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>podium(results)</code> receives a list of <code>(name, deliveries)</code> and returns a list of <code>(place, name, deliveries)</code>.</li>\n  <li>Most deliveries first; with equal numbers the names in alphabetical order.</li>\n  <li>Equal numbers get the same place, and the places after it are skipped.</li>\n  <li>The list that was passed is not changed.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tài xế giỏi nhất tháng được thưởng. Bằng điểm thì đồng hạng, và hạng kế tiếp bị bỏ qua: 1, 2, 2, 4.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>podium(results)</code> nhận list các <code>(tên, số đơn)</code> và trả về list các <code>(hạng, tên, số đơn)</code>.</li>\n  <li>Nhiều đơn đứng trước; bằng nhau thì xếp theo tên.</li>\n  <li>Bằng số đơn thì cùng hạng, và các hạng sau đó bị bỏ qua.</li>\n  <li>Không sửa list được đưa vào.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "podium([(\"Lan\", 30), (\"Minh\", 45), (\"Hoa\", 12)])",
+          "output": "[(1, 'Minh', 45), (2, 'Lan', 30), (3, 'Hoa', 12)]"
+        },
+        {
+          "input": "podium([(\"Lan\", 30), (\"An\", 30), (\"Minh\", 45), (\"Hoa\", 12)])",
+          "output": "[(1, 'Minh', 45), (2, 'An', 30), (2, 'Lan', 30), (4, 'Hoa', 12)]"
+        }
+      ],
+      "hintsJson": [
+        "A tuple as sort key: <code>(-count, name)</code>.|||Lấy tuple làm khoá sắp xếp: <code>(-số_đơn, tên)</code>.",
+        "The place is the running number, except when the count equals that of the person before.|||Hạng là số thứ tự, trừ khi số đơn bằng người ngay trước."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def podium(results):\n    results.sort()\n    return results\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def podium(results):\n    # most first, then by name\n    ordered = sorted(results, key=lambda r: (-r[1], r[0]))\n    places = []\n    for number, (name, count) in enumerate(ordered, start=1):\n        if places and places[-1][2] == count:\n            # the same place as the one before\n            place = places[-1][0]\n        else:\n            place = number\n        places.append((place, name, count))\n    return places\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The minus sign turns only the numbers round and leaves the names alone. <code>places[-1]</code> is the person before; there is no second list and no index arithmetic.</p>",
+      "solutionExplanationHtmlVi": "<p>Dấu trừ chỉ đảo chiều con số, còn tên thì giữ nguyên. <code>places[-1]</code> chính là người ngay trước; không cần list thứ hai, không tính toán chỉ số.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "podium([(\"Lan\", 30), (\"Minh\", 45), (\"Hoa\", 12)])",
+            "goi": "podium([(\"Lan\", 30), (\"Minh\", 45), (\"Hoa\", 12)])",
+            "mongDoi": "[(1, 'Minh', 45), (2, 'Lan', 30), (3, 'Hoa', 12)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a tie in the middle",
+              "vi": "đồng hạng ở giữa"
+            },
+            "goi": "podium([(\"Lan\", 30), (\"An\", 30), (\"Minh\", 45), (\"Hoa\", 12)])",
+            "mongDoi": "[(1, 'Minh', 45), (2, 'An', 30), (2, 'Lan', 30), (4, 'Hoa', 12)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "three share the first place",
+              "vi": "ba người cùng hạng nhất"
+            },
+            "goi": "podium([(\"C\", 5), (\"B\", 5), (\"A\", 5), (\"D\", 1)])",
+            "an": true,
+            "mongDoi": "[(1, 'A', 5), (1, 'B', 5), (1, 'C', 5), (4, 'D', 1)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nobody",
+              "vi": "không có ai"
+            },
+            "goi": "podium([])",
+            "an": true,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the argument stays as it was",
+              "vi": "đối số giữ nguyên"
+            },
+            "goi": "(podium(r), r)",
+            "truoc": "r = [(\"Hoa\", 1), (\"An\", 2)]",
+            "an": true,
+            "mongDoi": "([(1, 'An', 2), (2, 'Hoa', 1)], [('Hoa', 1), ('An', 2)])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting the place up by 1 after a tie: 1, 2, 2, 3.|||Sau đồng hạng chỉ tăng thêm 1: 1, 2, 2, 3."
+        },
+        {
+          "loi": "Sorting with <code>reverse=True</code>: then the names run backwards, too.|||Sắp bằng <code>reverse=True</code>: khi đó tên cũng chạy ngược."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Tomorrow’s table without touching today’s",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "shallow copy",
+        "nested lists"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The plan is a list of rows <code>[driver, [stops]]</code>. The function below makes the plan for tomorrow, and each time the plan of today changes as well.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>tomorrow(plan, driver, stop)</code> returns a new plan in which <code>stop</code> is added at the end of the stops of <code>driver</code>.</li>\n  <li>A driver who is not in the plan gets a new row at the end.</li>\n  <li>Neither the old plan nor any of its inner lists may change, and later changes to the result must not reach the old plan.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bảng phân công là list các dòng <code>[tài xế, [điểm dừng]]</code>. Hàm dưới đây lập bảng cho ngày mai, và lần nào bảng hôm nay cũng bị đổi theo.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>tomorrow(plan, driver, stop)</code> trả về bảng mới, trong đó <code>stop</code> được thêm vào cuối danh sách điểm dừng của <code>driver</code>.</li>\n  <li>Tài xế chưa có trong bảng thì thêm một dòng mới ở cuối.</li>\n  <li>Bảng cũ và mọi list bên trong nó không được thay đổi, và sửa kết quả về sau cũng không được lan sang bảng cũ.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "tomorrow([[\"Lan\", [\"HN\"]], [\"Minh\", [\"DN\"]]], \"Minh\", \"HUE\")",
+          "output": "[['Lan', ['HN']], ['Minh', ['DN', 'HUE']]]"
+        },
+        {
+          "input": "p = [[\"Lan\", [\"HN\"]]]\n(tomorrow(p, \"Lan\", \"HP\"), p)",
+          "output": "([['Lan', ['HN', 'HP']]], [['Lan', ['HN']]])"
+        },
+        {
+          "input": "tomorrow([[\"Lan\", []]], \"An\", \"CT\")",
+          "output": "[['Lan', []], ['An', ['CT']]]"
+        }
+      ],
+      "hintsJson": [
+        "There are two levels of lists here, and <code>plan[:]</code> copies one.|||Ở đây có hai tầng list, mà <code>plan[:]</code> chỉ chép một.",
+        "Build new rows: <code>[name, stops[:]]</code>, or put <code>import copy</code> at the top and use <code>copy.deepcopy(plan)</code>.|||Tạo dòng mới: <code>[name, stops[:]]</code>, hoặc thêm <code>import copy</code> ở đầu tệp rồi dùng <code>copy.deepcopy(plan)</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def tomorrow(plan, driver, stop):\n    result = plan[:]\n    for row in result:\n        if row[0] == driver:\n            row[1].append(stop)\n    return result\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def tomorrow(plan, driver, stop):\n    result = [[name, stops[:]] for name, stops in plan]     # copy both levels\n    for name, stops in result:\n        if name == driver:\n            stops.append(stop)\n            return result\n    result.append([driver, [stop]])\n    return result\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Count the brackets: every pair that somebody may change needs a copy of its own. <code>deepcopy</code> does that for any depth, the comprehension shows exactly what is copied.</p>",
+      "solutionExplanationHtmlVi": "<p>Hãy đếm số cặp ngoặc: cặp nào có thể bị sửa thì cần bản chép riêng. <code>deepcopy</code> làm việc đó cho mọi độ sâu, còn comprehension cho thấy chính xác thứ gì được chép.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "tomorrow([[\"Lan\", [\"HN\"]], [\"Minh\", [\"DN\"]]], \"Minh\", \"HUE\")",
+            "goi": "tomorrow([[\"Lan\", [\"HN\"]], [\"Minh\", [\"DN\"]]], \"Minh\", \"HUE\")",
+            "mongDoi": "[['Lan', ['HN']], ['Minh', ['DN', 'HUE']]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the old plan",
+              "vi": "bảng cũ"
+            },
+            "goi": "(tomorrow(p, \"Lan\", \"HP\"), p)",
+            "truoc": "p = [[\"Lan\", [\"HN\"]]]",
+            "mongDoi": "([['Lan', ['HN', 'HP']]], [['Lan', ['HN']]])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a new driver",
+              "vi": "tài xế mới"
+            },
+            "goi": "tomorrow([[\"Lan\", []]], \"An\", \"CT\")",
+            "mongDoi": "[['Lan', []], ['An', ['CT']]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a later change of the result",
+              "vi": "sửa kết quả về sau"
+            },
+            "goi": "p",
+            "truoc": "p = [[\"Lan\", [\"HN\"]], [\"Minh\", [\"DN\"]]]\nq = tomorrow(p, \"Lan\", \"HP\")\nq[1][1].append(\"X\")\nq[1][0] = \"Y\"",
+            "an": true,
+            "mongDoi": "[['Lan', ['HN']], ['Minh', ['DN']]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an empty plan",
+              "vi": "bảng trống"
+            },
+            "goi": "tomorrow([], \"An\", \"CT\")",
+            "an": true,
+            "mongDoi": "[['An', ['CT']]]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Copying the rows with <code>row[:]</code>: the list of stops is still shared.|||Chép dòng bằng <code>row[:]</code>: list điểm dừng vẫn dùng chung."
+        },
+        {
+          "loi": "Copying only the row that changes: the others are shared and get hurt later.|||Chỉ chép dòng bị sửa: các dòng khác vẫn dùng chung và sẽ hỏng về sau."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

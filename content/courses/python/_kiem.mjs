@@ -57,6 +57,12 @@ for (const s of khoa.sections) for (const l of s.lessons) {
 }
 // ─── khối mã + phần thực hành ───
 const { KHOI, KHOI_MA, BAI } = await import('./_chung.mjs');
+// Code Lab của khoá (content/codelab/python-practice): mã khởi đầu + lời giải cũng chỉ được dùng thứ đã dạy tới bài đó
+const LAB = new URL('../../codelab/python-practice/', thu);
+if (fs.existsSync(LAB)) for (const f of fs.readdirSync(LAB).filter((x) => /^python-practice__.*\.json$/.test(x))) {
+  const m = JSON.parse(fs.readFileSync(new URL(f, LAB), 'utf8'));
+  for (const [i, e] of m.exercises.entries()) for (const [loai, ds] of [['khởi đầu', e.starterCodeJson], ['lời giải', e.solutionCodeJson]]) KHOI.push({ id: `${m.moduleSlug.slice(3).split('-').slice(0, 2).join('-')}-codelab đề ${i + 1} ${loai}`, tep: Object.fromEntries(ds.map((b) => [b.name, b.code])), lenh: [] });
+}
 const PY = process.argv.includes('--py') ? process.argv[process.argv.indexOf('--py') + 1] : 'python3';
 const r = spawnSync(PY, ['-I', fileURLToPath(new URL('_kiem.py', thu))], { input: JSON.stringify({ khoi: KHOI, ma: KHOI_MA }), encoding: 'utf8' });
 if (r.status !== 0) bao('không chạy được _kiem.py', String(r.stderr).slice(-300)); else JSON.parse(r.stdout).loi.forEach((x) => bao(x));
@@ -68,7 +74,7 @@ for (const b of BAI) {
   if (b.lab && /lời giải/.test(b.lab.dat[1])) bao(b.slug, 'câu "đạt khi" bắt mở lời giải');
 }
 // khối nạp một tệp bị ẩn ⇒ bài phải nói cho người học biết tệp đó (cả hai thứ tiếng), không thì gõ theo là ModuleNotFoundError
-for (const x of KHOI) {
+for (const x of KHOI.filter((k) => !k.id.includes('codelab'))) {
   const bai = khoa.sections.flatMap((s) => s.lessons).find((l) => l.slug.startsWith(`py-${x.id.split('-').slice(0, 2).join('-')}-`));
   for (const t of (x.an ?? []).filter((t) => t.endsWith('.py') && !t.endsWith('__init__.py'))) for (const [i, h] of bai.content.split('<div class="ml-vi">').entries()) if (!h.includes(`<code>${t}</code>`)) bao(x.id, `dùng tệp ẩn ${t} mà bản ${i ? 'VI' : 'EN'} không nhắc`);
 }

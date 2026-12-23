@@ -7,14 +7,15 @@
 @icon Rocket
 @color #0f766e
 @gio_tuan 10
-@mota Kỹ sư ngồi cùng khách hàng: tìm đúng việc cần làm, dựng phần mềm có AI chạy trên dữ liệu thật, đưa vào vận hành rồi bàn giao. Bốn chặng cho sinh viên năm cuối, mỗi chặng có một sản phẩm nộp được, kèm đường ngắn nhất tới tin tuyển junior ở Việt Nam.
+@mota Kỹ sư ngồi cùng khách hàng: tìm đúng việc cần làm, dựng phần mềm có AI chạy trên dữ liệu thật, đưa vào vận hành rồi bàn giao. Có đủ kiểm thử, DevOps, yêu cầu, bảo mật và vận hành. Bốn chặng cho sinh viên năm cuối, mỗi chặng có một sản phẩm nộp được, kèm đường ngắn nhất tới tin tuyển junior ở Việt Nam.
 # 1 · Nền: xây được sản phẩm | Nền: xây được sản phẩm
 ## Đọc tin tuyển FDE thật và chọn đường đi | Read real FDE job ads and pick a route | hoc | 90
 ngan: 90 | Làm trọn bước này.
 vi: FDE là tên việc mới, mỗi công ty dùng một nghĩa. Đọc tin thật trước thì bạn học đúng thứ người ta trả tiền, không học theo tin đồn.
 y: FDE giải một bài toán của khách từ đầu tới cuối: khảo sát, chốt phạm vi, xây, đưa vào chạy, sửa khi hỏng, bàn giao ;; Khác lập trình viên sản phẩm: khách ở ngay cạnh, yêu cầu chưa rõ, dữ liệu là dữ liệu thật ;; Khác tư vấn: bạn viết code và chịu trách nhiệm khi nó chạy sai ;; Tin của Vietmap (TP.HCM, đăng 20/11/2026, 15–20 triệu) cần: Python, JavaScript cơ bản, SQL có JOIN và gộp nhóm, một hệ thống trên API Claude hoặc OpenAI, một dự án có người dùng thật và số đo ;; Tin của OpenAI ở San Francisco cần từ 5 năm kinh nghiệm. Đó là đích xa, không phải tin nộp ngay khi ra trường
+bando: **Xây phần mềm:** Python, JavaScript, TypeScript, SQL, API, Git (chặng 1) ;; **Chất lượng:** kiểm thử unit, tích hợp, end-to-end, dữ liệu (chặng 1); evals cho AI (chặng 2) ;; **DevOps:** Docker, CI/CD, môi trường thử và thật, quay lui (chặng 1, 3) ;; **AI ứng dụng:** đầu ra có cấu trúc, tool calling, RAG, agent (chặng 2) ;; **Bảo mật và pháp lý:** đăng nhập, phân quyền (chặng 1); rào chắn, prompt injection (chặng 2); dữ liệu cá nhân, hợp đồng (chặng 3) ;; **Phân tích và thiết kế:** khảo sát, phạm vi, yêu cầu, thiết kế hệ thống (chặng 3) ;; **Tích hợp:** webhook, chống trùng, n8n, ERP (chặng 3) ;; **Vận hành:** log, giám sát, runbook, sự cố (chặng 3) ;; **Làm việc với người:** demo, báo tin xấu, bàn giao (chặng 3); case, tiếng Anh, phỏng vấn (chặng 4) ;; **Hay bị quên:** đối soát số liệu, ghi lại thay đổi yêu cầu, chi phí mỗi phiếu, chỗ cất bí mật, tài liệu cho người vận hành
 loi: Tin số liệu "tăng mấy trăm phần trăm" mà không hỏi ai đếm và đếm ở đâu ;; Học hết mọi framework AI trước khi đọc một tin tuyển nào
-lam: Mở ba tin tuyển ở phần nguồn. Lập bảng ba cột: yêu cầu, bằng chứng mình đang có, việc cần làm. Rồi chọn một trong hai đường dưới đây. Số giờ là ước tính để xếp lịch. {BANG_CHANG} **Đường ngắn nhất tới tin junior** bám đúng yêu cầu của Vietmap. Nó giả định bạn đã biết một ngôn ngữ lập trình và HTML, CSS cơ bản: {DUONG_NGAN} Đi đường ngắn thì sau khi nộp đơn, quay lại học phần đã bỏ qua: TypeScript, triển khai ở môi trường khách và tiếng Anh.
+lam: Mở ba tin tuyển ở phần nguồn. Lập bảng ba cột: yêu cầu, bằng chứng mình đang có, việc cần làm. Rồi chọn một trong hai đường dưới đây. Số giờ là ước tính để xếp lịch. {BANG_CHANG} **Đường ngắn nhất tới tin junior** bám yêu cầu của Vietmap, cộng phần tối thiểu về kiểm thử, CI/CD, bảo mật và vận hành để dự án có người dùng thật đứng vững. Nó giả định bạn đã biết một ngôn ngữ lập trình và HTML, CSS cơ bản: {DUONG_NGAN} Đi đường ngắn thì sau khi nộp đơn, quay lại học phần đã bỏ qua: TypeScript, triển khai ở môi trường khách và tiếng Anh.
 dat: Bảng có ít nhất 12 yêu cầu lấy từ tin thật, mỗi yêu cầu ghi rõ đã có bằng chứng hay chưa, và bạn đã chọn một đường.
 hoi: Yêu cầu nào xuất hiện ở cả ba tin? ;; Trong bảng của bạn, dòng nào là "biết" nhưng chưa có gì để cho người khác xem?
 hoc: pv:0.1 pv:0.2 pv:pv-0-3-lab-bang-ung-tuyen
@@ -115,6 +116,18 @@ hoi: Khoá API đã lên Git thì việc đầu tiên là gì? ;; Khi nào dùng
 hoc: git:6.1 git:7.1 wf:1.3 wf:10.3 ws:7.2
 duoc: Làm việc theo nhánh và pull request để người khác đọc tiếp được.
 nguon: *GitHub — GitHub flow => https://docs.github.com/en/get-started/using-github/github-flow
+## Kiểm thử phần mềm: unit, tích hợp, end-to-end, dữ liệu | Software testing: unit, integration, end-to-end, data | hoc | 720
+ngan: 300 | Unit test cho luật tính toán, test dữ liệu đầu vào và một luồng end-to-end.
+vi: Ở chỗ khách bạn sửa code giữa ngày làm việc của họ. Test cho bạn biết mình vừa làm hỏng gì, trước khi họ biết.
+y: Unit test cho luật nghiệp vụ, chọn ca biên bằng bảng quyết định ;; Test tích hợp chạy với PostgreSQL thật, vì cơ sở dữ liệu giả che mất lỗi ;; End-to-end chỉ cho hai, ba luồng khách dùng mỗi ngày ;; Test dữ liệu: số dòng, trường trống, khoá trùng, tổng tiền, chạy mỗi lần nạp ;; Khác với evals: test trả lời đúng hay sai và phải luôn xanh, evals đo tỉ lệ đúng của AI và có ngưỡng
+loi: Độ phủ 90% mà không test luật tính tiền ;; Test phụ thuộc giờ hiện tại nên lúc xanh lúc đỏ ;; Bỏ qua test đỏ vì "chạy lại là được"
+lam: Viết cho công cụ của bạn: 10 unit test, 3 test tích hợp với PostgreSQL, 1 luồng end-to-end và 5 phép kiểm dữ liệu. Sau đó cố ý cài bốn lỗi.
+dat: Cả bốn lỗi đều bị một test bắt được, và cả bộ chạy dưới 2 phút.
+hoi: Lỗi nào của bạn chỉ test tích hợp mới bắt được? ;; Vì sao không dùng test đúng, sai để chấm câu trả lời của AI?
+hoc: tst:0.2 tst:1.4 tst:4.1 tst:5.1 tst:7.1 tst:tst-4-5-lab-tich-hop
+truoc: API: gọi, dựng và đọc tài liệu người khác
+duoc: Có bộ test bắt được lỗi ở luật, dữ liệu, API và luồng chính.
+nguon: *Playwright — Writing tests => https://playwright.dev/docs/writing-tests ;; *pytest — Get started => https://docs.pytest.org/en/stable/getting-started.html
 ## Đưa một dịch vụ nhỏ lên mạng | Put a small service online | thuc-hanh | 480
 ngan: 300 | Một dịch vụ, một cơ sở dữ liệu, có HTTPS, chạy bằng Compose hoặc một nền tảng có sẵn.
 vi: Sản phẩm chưa có địa chỉ để người khác mở thì chưa có người dùng thật.
@@ -127,6 +140,30 @@ hoc: doc:4.1 doc:9.1 dep:0.1 dep:4.1 dep:12.2 dep:6.1
 truoc: API: gọi, dựng và đọc tài liệu người khác
 duoc: Đưa được một dịch vụ lên mạng và quay lui được.
 nguon: *Docker — Use Compose in production => https://docs.docker.com/compose/how-tos/production/ ;; The Twelve-Factor App — Config => https://12factor.net/config
+## CI/CD, môi trường thử và môi trường thật | CI/CD, test and live environments | thuc-hanh | 480
+ngan: 120 | Một workflow chạy test cho mỗi pull request, và cách quay về bản cũ.
+vi: Khách không cho bạn thử nghiệm trên dữ liệu đang chạy. Bạn cần một chỗ thử giống thật và một đường phát hành lần nào cũng như lần nào.
+y: Mỗi pull request tự chạy test và dựng ảnh Docker ;; Một ảnh đi qua mọi môi trường, chỉ đổi cấu hình ;; Môi trường thử có dữ liệu giả hoặc đã che ;; Đổi cơ sở dữ liệu theo bước, bản cũ vẫn chạy được ;; Người bấm duyệt trước khi lên bản thật ;; Quay lui là việc đã tập, không phải kế hoạch
+loi: Dựng lại ảnh khác cho bản thật ;; Chép nguyên dữ liệu khách sang môi trường thử ;; Để khoá trong tệp workflow
+lam: Viết workflow: test, dựng ảnh, đưa lên môi trường thử, chờ bạn duyệt rồi đưa lên bản thật. Phát hành một bản hỏng rồi quay lui.
+dat: Pull request có test đỏ thì không gộp được, và quay lui xong dưới 5 phút.
+hoi: Nếu GitHub ngừng hoạt động thì bạn phát hành bằng cách nào? ;; Bản đang chạy là commit nào, bạn xem ở đâu?
+hoc: ga:0.2 ga:9.2 ga:9.4 tst:9.1 doc:16.3 dep:14.1 dep:5.2
+truoc: Đưa một dịch vụ nhỏ lên mạng;;Kiểm thử phần mềm: unit, tích hợp, end-to-end, dữ liệu
+duoc: Phát hành được qua môi trường thử, có người duyệt và quay lui.
+nguon: *GitHub — Deployments and environments => https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments
+## Đăng nhập, phân quyền và bảo mật ứng dụng | Login, permissions and application security | hoc | 600
+ngan: 180 | Đăng nhập bằng dịch vụ có sẵn, kiểm quyền ở máy chủ, chống SQL injection và đọc nhầm dữ liệu người khác.
+vi: Công cụ của bạn mở vào dữ liệu thật. Một đường dẫn đổi số ở cuối mà xem được hồ sơ người khác là đủ để mất khách.
+y: Xác thực là bạn là ai, phân quyền là bạn được làm gì ;; Dùng đăng nhập có sẵn của tổ chức khi được, đừng tự viết ;; Kiểm quyền ở máy chủ cho từng bản ghi, không chỉ ẩn nút ;; Truy vấn có tham số, làm sạch chữ trước khi hiện ;; Bí mật nằm ngoài code và xoay được ;; Vẽ mối đe doạ trong 20 phút trước khi mở cho người dùng
+loi: Ẩn nút Xoá rồi coi là đã phân quyền ;; Một tài khoản dùng chung cho cả phòng
+lam: Thêm đăng nhập và ba vai (xem, duyệt, quản trị) cho công cụ. Rồi đóng vai người xem, thử sửa, thử đổi số trên đường dẫn, thử gọi thẳng API.
+dat: Có bảng vai và quyền, mỗi ô có một test, và cả ba kiểu thử đều bị chặn ở máy chủ.
+hoi: 401 hay 403 cho người đã đăng nhập mà không đủ quyền? ;; Nhân viên nghỉ việc hôm nay thì mất quyền sau bao lâu?
+hoc: auth:0.2 auth:9.2 ws:3.1 ws:1.1 ws:0.2 ws:3.4 tst:5.2
+truoc: API: gọi, dựng và đọc tài liệu người khác
+duoc: Chặn được người dùng xem hoặc sửa thứ không thuộc quyền của họ.
+nguon: *OWASP — Authorization Cheat Sheet => https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
 ## Kiểm tra chặng: Nền xây sản phẩm | Stage check: building foundations | kiem-tra | 90
 ngan: 60 | Làm câu 1, 2 và 4.
 vi: Chặng sau dựa thẳng vào chặng này. Thiếu SQL hay Python thì phần AI chỉ là bản trình diễn.
@@ -147,7 +184,7 @@ nop: Công cụ nội bộ đang chạy, kho GitHub và một trang ghi số ph�
 xong: Tự dựng một công cụ từ bảng tính tới địa chỉ web cho người khác dùng ;; Tự kiểm số liệu và nói được chỗ lệch ;; Tự nối một API lạ vào sản phẩm của mình
 hoi: Người dùng bỏ qua phần nào bạn từng nghĩ là quan trọng? ;; Bỏ công cụ này đi thì họ có đòi lại không?
 hoc: wf:wf-moc-6 pg:postgresql-moc-14 dm5:2.1
-truoc: SQL kiểm số: NULL, trùng dòng, lệch tổng;;Đưa một dịch vụ nhỏ lên mạng;;JavaScript cho màn hình người dùng
+truoc: SQL kiểm số: NULL, trùng dòng, lệch tổng;;CI/CD, môi trường thử và môi trường thật;;Đăng nhập, phân quyền và bảo mật ứng dụng;;JavaScript cho màn hình người dùng
 duoc: Có một công cụ nội bộ đang được một người dùng thật.
 nguon: The Mom Test — asking about real behaviour => https://www.momtestbook.com/
 du: Bạn đưa công cụ cho người thứ hai mà không phải ngồi cạnh giải thích.
@@ -352,6 +389,19 @@ soan: Forward Deployed Engineer
 truoc: Vẽ quy trình và đo mức hiện tại
 duoc: Biến đề mơ hồ thành phạm vi một trang có tiêu chí xong và phần không làm.
 nguon: Shape Up — Set boundaries => https://basecamp.com/shapeup/1.2-chapter-03
+## Viết và quản lý yêu cầu | Write and manage requirements | thuc-hanh | 360
+ngan: 120 | Năm user story có tiêu chí chấp nhận và một mẫu ghi thay đổi.
+vi: Khách đổi ý là chuyện bình thường. Khách đổi ý mà không ai ghi lại thì tới ngày nghiệm thu bạn là người sai.
+y: User story nói ai cần gì để làm gì ;; Tiêu chí chấp nhận viết theo Given, When, Then, chuyển thẳng thành test ;; Yêu cầu phi chức năng có số: bao nhiêu người, bao nhiêu giây, giữ dữ liệu bao lâu ;; Xếp ưu tiên cùng khách, việc nào bỏ được thì ghi ra ;; Mỗi thay đổi có ngày, người yêu cầu, ảnh hưởng tới giờ và người đồng ý ;; Nối yêu cầu với test và với màn hình
+loi: Tiêu chí "chạy nhanh, dễ dùng" ;; Nhận thay đổi qua tin nhắn rồi làm luôn
+lam: Viết 5 user story cho quy trình đã khảo sát, mỗi cái ít nhất 3 tiêu chí, trong đó có ca lỗi. Nhờ bạn đóng vai khách đổi một yêu cầu và ghi lại theo mẫu.
+dat: Từ mỗi tiêu chí viết được một test, và phiếu thay đổi nói rõ mất thêm bao nhiêu giờ, bỏ bớt việc gì.
+hoi: Yêu cầu nào của bạn hai người đọc hiểu hai kiểu? ;; Thay đổi này do ai trả bằng thời gian?
+hoc: dm5:4.5 swr:4.1 swr:7.1 swr:7.2 agl:9.5 tak:1.3
+soan: Phân tích và thiết kế phần mềm
+truoc: Phân rã bài toán, chốt phạm vi, nói không
+duoc: Viết được yêu cầu kiểm được và giữ được dấu vết khi khách đổi ý.
+nguon: *Cucumber — Writing better Gherkin => https://cucumber.io/docs/bdd/better-gherkin/
 ## Kiểm dữ liệu có thật trong hệ thống nguồn | Check the data really exists | thuc-hanh | 240
 ngan: 180 | Kiểm đủ, đúng và mới cho các trường cần dùng.
 vi: Dự án AI hay chết vì trường "lý do trả hàng" trống tới 70%, và người ta phát hiện vào tuần thứ sáu.
@@ -364,6 +414,19 @@ hoc: pg:6.1 pg:postgresql-lab-8-sao-luu-nhan-ban-ct-shop agl:10.3 dbg:10.1
 truoc: Phân rã bài toán, chốt phạm vi, nói không
 duoc: Biết trong một ngày là dữ liệu có đủ cho bài toán hay không.
 nguon: *PostgreSQL — Predefined roles => https://www.postgresql.org/docs/current/predefined-roles.html
+## Thiết kế hệ thống vừa đủ | Just enough system design | hoc | 480
+ngan: 120 | Một sơ đồ, một bảng ước lượng và một trang quyết định.
+vi: Khách có 40 người dùng thì không cần kiến trúc cho 40 triệu. Nhưng bạn phải nói được vì sao, và chỗ nào sẽ gãy trước.
+y: Ước lượng từ số thật: phiếu mỗi ngày, giờ cao điểm, dung lượng một năm ;; Bắt đầu bằng một dịch vụ và một cơ sở dữ liệu ;; Việc lâu, như gọi LLM, đưa vào hàng đợi ;; Vẽ sơ đồ ngữ cảnh: hệ thống nào nói chuyện với hệ thống nào, ai giữ dữ liệu gốc ;; Với mỗi thành phần, hỏi: nó chết thì sao ;; Ghi quyết định kèm phương án đã bỏ
+loi: Microservices cho hai người bảo trì ;; Vẽ sơ đồ đẹp mà không có con số nào
+lam: Vẽ sơ đồ ngữ cảnh và sơ đồ thành phần cho trợ lý phiếu ở khách giả lập, kèm bảng ước lượng và ba quyết định, mỗi quyết định có một phương án bị loại.
+dat: Người khác chỉ vào bất kỳ ô nào hỏi "nó chết thì sao", bạn trả lời được trong hai câu.
+hoi: Khối lượng tăng 10 lần thì chỗ nào gãy trước? ;; Thành phần nào bỏ đi được mà khách không nhận ra?
+hoc: sysd:1.1 sysd:2.1 sysd:3.3 sysd:1.4 sa:2.1 sa:2.3
+soan: Phân tích và thiết kế phần mềm
+truoc: Viết và quản lý yêu cầu;;Kiểm dữ liệu có thật trong hệ thống nguồn
+duoc: Chọn được kiến trúc vừa cỡ khách và giải thích được chỗ sẽ gãy trước.
+nguon: C4 model — Diagrams => https://c4model.com/diagrams
 ## Tích hợp hệ thống cũ: webhook, chống trùng, thử lại | Legacy integration: webhooks, dedupe, retries | hoc | 720
 ngan: 360 | Webhook, khoá chống trùng, thử lại, hàng đợi đơn giản.
 vi: Mạng đứt, hệ thống kia gửi hai lần, và máy chủ của họ bảo trì lúc trưa. Tích hợp tốt là chịu được những ngày đó.
@@ -411,6 +474,18 @@ soan: Forward Deployed Engineer
 truoc: Tích hợp hệ thống cũ: webhook, chống trùng, thử lại
 duoc: Triển khai được trong mạng hạn chế, có danh sách xin quyền và quay lui.
 nguon: *Docker — Use Compose in production => https://docs.docker.com/compose/how-tos/production/
+## Giám sát, log và runbook | Monitoring, logs and runbooks | thuc-hanh | 420
+ngan: 120 | Log có mã yêu cầu, một phép kiểm từ bên ngoài và runbook một trang.
+vi: Khách gọi: "sáng nay nó không chạy". Có log và số đo thì bạn trả lời trong năm phút. Không có thì bạn ngồi đoán cả buổi.
+y: Log dạng JSON, mỗi yêu cầu một mã đi xuyên mọi dịch vụ ;; Không ghi mật khẩu và dữ liệu cá nhân ;; Bốn số nền: lượt gọi, tỉ lệ lỗi, độ trễ, độ đầy của tài nguyên ;; Kiểm từ bên ngoài, chỗ người dùng đứng ;; Runbook: dấu hiệu, lệnh kiểm, cách xử lý, gọi ai ;; Bước này theo dõi máy và dịch vụ; bước sau đo độ đúng của AI
+loi: Log đầy đĩa vì không xoay ;; Runbook viết xong chưa ai chạy thử
+lam: Thêm log có mã yêu cầu, trang sức khoẻ và một phép kiểm mỗi phút từ bên ngoài. Viết runbook cho ba ca: dịch vụ chết, đĩa đầy, LLM không trả lời.
+dat: Một người chưa biết hệ thống theo runbook xử lý được cả ba ca trong 15 phút.
+hoi: Từ một phiếu bị lỗi, bạn tìm ra dòng log của nó trong bao lâu? ;; Cảnh báo nào của bạn không kèm việc phải làm?
+hoc: obs:1.2 obs:3.1 obs:8.5 obs:9.1 dep:9.3 auth:11.5
+truoc: Tích hợp hệ thống cũ: webhook, chống trùng, thử lại
+duoc: Tìm được nguyên nhân từ log và có runbook người khác làm theo được.
+nguon: *Google SRE — Monitoring distributed systems => https://sre.google/sre-book/monitoring-distributed-systems/
 ## Đo hằng tuần và cảnh báo đúng chỗ | Weekly measurement and useful alerts | thuc-hanh | 360
 ngan: 240 | Bảng số hằng tuần và ba cảnh báo.
 vi: Dữ liệu của khách đổi theo mùa, nên hệ AI tốt hôm nay có thể sai dần mà không ai thấy lỗi nào.

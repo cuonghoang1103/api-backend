@@ -4871,7 +4871,7 @@ export const DINH_HUONG: SeedRoadmap[] = [
   "type": "role",
   "icon": "Rocket",
   "color": "#0f766e",
-  "description": "Kỹ sư ngồi cùng khách hàng: tìm đúng việc cần làm, dựng phần mềm có AI chạy trên dữ liệu thật, đưa vào vận hành rồi bàn giao. Bốn chặng cho sinh viên năm cuối, mỗi chặng có một sản phẩm nộp được, kèm đường ngắn nhất tới tin tuyển junior ở Việt Nam.",
+  "description": "Kỹ sư ngồi cùng khách hàng: tìm đúng việc cần làm, dựng phần mềm có AI chạy trên dữ liệu thật, đưa vào vận hành rồi bàn giao. Có đủ kiểm thử, DevOps, yêu cầu, bảo mật và vận hành. Bốn chặng cho sinh viên năm cuối, mỗi chặng có một sản phẩm nộp được, kèm đường ngắn nhất tới tin tuyển junior ở Việt Nam.",
   "stages": [
    {
     "label": "1 · Nền: xây được sản phẩm",
@@ -5048,6 +5048,25 @@ export const DINH_HUONG: SeedRoadmap[] = [
       "side": "left"
      },
      {
+      "title": "Kiểm thử phần mềm: unit, tích hợp, end-to-end, dữ liệu",
+      "subtitle": "Software testing: unit, integration, end-to-end, data",
+      "kind": "primary",
+      "description": "Có bộ test bắt được lỗi ở luật, dữ liệu, API và luồng chính.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Playwright — Writing tests",
+        "url": "https://playwright.dev/docs/writing-tests"
+       },
+       {
+        "type": "official",
+        "title": "pytest — Get started",
+        "url": "https://docs.pytest.org/en/stable/getting-started.html"
+       }
+      ],
+      "side": "left"
+     },
+     {
       "title": "Đưa một dịch vụ nhỏ lên mạng",
       "subtitle": "Put a small service online",
       "kind": "primary",
@@ -5065,6 +5084,34 @@ export const DINH_HUONG: SeedRoadmap[] = [
        }
       ],
       "side": "right"
+     },
+     {
+      "title": "CI/CD, môi trường thử và môi trường thật",
+      "subtitle": "CI/CD, test and live environments",
+      "kind": "primary",
+      "description": "Phát hành được qua môi trường thử, có người duyệt và quay lui.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "GitHub — Deployments and environments",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Đăng nhập, phân quyền và bảo mật ứng dụng",
+      "subtitle": "Login, permissions and application security",
+      "kind": "primary",
+      "description": "Chặn được người dùng xem hoặc sửa thứ không thuộc quyền của họ.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "OWASP — Authorization Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+       }
+      ],
+      "side": "left"
      },
      {
       "title": "Kiểm tra chặng: Nền xây sản phẩm",
@@ -5367,6 +5414,20 @@ export const DINH_HUONG: SeedRoadmap[] = [
       "side": "left"
      },
      {
+      "title": "Viết và quản lý yêu cầu",
+      "subtitle": "Write and manage requirements",
+      "kind": "primary",
+      "description": "Viết được yêu cầu kiểm được và giữ được dấu vết khi khách đổi ý.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Cucumber — Writing better Gherkin",
+        "url": "https://cucumber.io/docs/bdd/better-gherkin/"
+       }
+      ],
+      "side": "right"
+     },
+     {
       "title": "Kiểm dữ liệu có thật trong hệ thống nguồn",
       "subtitle": "Check the data really exists",
       "kind": "primary",
@@ -5379,6 +5440,20 @@ export const DINH_HUONG: SeedRoadmap[] = [
        }
       ],
       "side": "right"
+     },
+     {
+      "title": "Thiết kế hệ thống vừa đủ",
+      "subtitle": "Just enough system design",
+      "kind": "primary",
+      "description": "Chọn được kiến trúc vừa cỡ khách và giải thích được chỗ sẽ gãy trước.",
+      "resources": [
+       {
+        "type": "article",
+        "title": "C4 model — Diagrams",
+        "url": "https://c4model.com/diagrams"
+       }
+      ],
+      "side": "left"
      },
      {
       "title": "Tích hợp hệ thống cũ: webhook, chống trùng, thử lại",
@@ -5437,6 +5512,20 @@ export const DINH_HUONG: SeedRoadmap[] = [
         "type": "official",
         "title": "Docker — Use Compose in production",
         "url": "https://docs.docker.com/compose/how-tos/production/"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Giám sát, log và runbook",
+      "subtitle": "Monitoring, logs and runbooks",
+      "kind": "primary",
+      "description": "Tìm được nguyên nhân từ log và có runbook người khác làm theo được.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Google SRE — Monitoring distributed systems",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
        }
       ],
       "side": "right"

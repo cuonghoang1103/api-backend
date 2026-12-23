@@ -1,12 +1,13 @@
 @title Forward Deployed Engineer (FDE)
-@mota The engineer who sits with the customer: finds the right problem, builds software with AI on real data, puts it into operation and hands it over. Four stages for final-year students, each with one thing to hand in, plus the shortest route to a junior job ad in Vietnam.
+@mota The engineer who sits with the customer: finds the right problem, builds software with AI on real data, puts it into operation and hands it over. It covers testing, DevOps, requirements, security and operations. Four stages for final-year students, each with one thing to hand in, plus the shortest route to a junior job ad in Vietnam.
 # 1 · Foundations: build a product | Foundations: build it
 ## Read real FDE job ads and pick a route
 ngan: Do all of this step.
 vi: FDE is a new job title and every company uses it a little differently. Read real ads first, so you learn what people pay for and not what is rumoured.
 y: An FDE takes one customer problem from start to finish: discovery, scope, build, go live, fix when it breaks, hand over ;; Unlike a product developer, you have the customer next to you, unclear requirements and real data ;; Unlike a consultant, you write the code and answer for it when it goes wrong ;; The Vietmap ad (Ho Chi Minh City, posted 20 Nov 2026, 15–20 million VND a month) asks for Python, basic JavaScript, SQL with joins and grouping, one system built on the Claude or OpenAI API, and one project with real users and measured results ;; The OpenAI ad in San Francisco asks for 5 or more years of experience. That is a distant goal, not a job to apply for at graduation
+bando: **Building software:** Python, JavaScript, TypeScript, SQL, APIs, Git (stage 1) ;; **Quality:** unit, integration, end-to-end and data tests (stage 1); evals for AI (stage 2) ;; **DevOps:** Docker, CI/CD, test and live environments, rollback (stages 1, 3) ;; **Applied AI:** structured output, tool calling, RAG, agents (stage 2) ;; **Security and legal:** login and permissions (stage 1); guardrails and prompt injection (stage 2); personal data and contracts (stage 3) ;; **Analysis and design:** discovery, scope, requirements, system design (stage 3) ;; **Integration:** webhooks, deduplication, n8n, ERP (stage 3) ;; **Operations:** logs, monitoring, runbooks, incidents (stage 3) ;; **Working with people:** demos, bad news, handover (stage 3); cases, English, interviews (stage 4) ;; **Often forgotten:** reconciling numbers, recording requirement changes, cost per ticket, where secrets live, documents for the operator
 loi: Believing "up several hundred percent" without asking who counted and where ;; Learning every AI framework before reading a single job ad
-lam: Open three job ads from the sources. Make a table with three columns: requirement, evidence I already have, work to do. Then choose one of the two routes below. The hours are estimates for planning. {BANG_CHANG} **The shortest route to a junior ad** follows the Vietmap requirements. It assumes you already know one programming language and basic HTML and CSS: {DUONG_NGAN} If you take the short route, come back after applying for the parts you skipped: TypeScript, deploying inside the customer's environment, and English.
+lam: Open three job ads from the sources. Make a table with three columns: requirement, evidence I already have, work to do. Then choose one of the two routes below. The hours are estimates for planning. {BANG_CHANG} **The shortest route to a junior ad** follows the Vietmap requirements, plus the minimum of testing, CI/CD, security and operations that a project with real users needs. It assumes you already know one programming language and basic HTML and CSS: {DUONG_NGAN} If you take the short route, come back after applying for the parts you skipped: TypeScript, deploying inside the customer's environment, and English.
 dat: The table has at least 12 requirements taken from real ads, each marked with or without evidence, and you have chosen a route.
 hoi: Which requirement appears in all three ads? ;; Which line in your table is something you "know" but cannot show anyone yet?
 soan: Forward Deployed Engineer
@@ -85,6 +86,15 @@ lam: Put the code from the last three steps on GitHub as three pull requests, ea
 dat: The description alone tells the reader what changed, why, and which command checks it.
 hoi: A key is already on Git. What is the first thing you do? ;; When do you use `revert`, and when `reset`?
 duoc: You can work in branches and pull requests that others can pick up.
+## Software testing: unit, integration, end-to-end, data
+ngan: Unit tests for the calculation rules, checks on incoming data and one end-to-end flow.
+vi: At a customer you change code in the middle of their working day. Tests tell you what you just broke before they do.
+y: Unit tests for business rules, with boundary cases picked from a decision table ;; Integration tests against real PostgreSQL, because a fake database hides bugs ;; End-to-end tests only for the two or three flows people use every day ;; Data tests: row counts, blanks, duplicate keys, totals, run on every load ;; Different from evals: a test is right or wrong and must stay green, while evals measure how often the AI is right against a threshold
+loi: 90% coverage with no test for the money rules ;; Tests that depend on the current time, so they pass and fail at random ;; Ignoring a red test because "it passes on retry"
+lam: For your tool, write 10 unit tests, 3 integration tests with PostgreSQL, 1 end-to-end flow and 5 data checks. Then plant four bugs on purpose.
+dat: A test catches each of the four bugs, and the whole suite runs in under 2 minutes.
+hoi: Which of your bugs could only an integration test catch? ;; Why not use right-or-wrong tests to grade AI answers?
+duoc: You have a test suite that catches faults in rules, data, the API and the main flow.
 ## Put a small service online
 ngan: One service, one database, HTTPS, run with Compose or a hosted platform.
 vi: A product with no address to open has no real users.
@@ -94,6 +104,24 @@ lam: Put your API and screen on an HTTPS address. Release version two, then go b
 dat: Someone else can open it on a phone, and you can roll back in under 5 minutes.
 hoi: Does the service come back by itself after a server restart? ;; Where are your secrets right now?
 duoc: You can put a service online and roll it back.
+## CI/CD, test and live environments
+ngan: One workflow that runs tests on every pull request, and a way back to the old version.
+vi: A customer will not let you experiment on live data. You need a test place that resembles the real one and a release path that works the same way every time.
+y: Every pull request runs the tests and builds the Docker image ;; One image travels through every environment; only the configuration changes ;; The test environment holds fake or masked data ;; Change the database in steps so the old version keeps working ;; A person approves before it goes live ;; Rollback is something you have practised, not a plan
+loi: Building a different image for the live system ;; Copying customer data straight into the test environment ;; Keeping keys in the workflow file
+lam: Write a workflow: test, build the image, deploy to the test environment, wait for your approval, then go live. Release a broken version and roll it back.
+dat: A pull request with a red test cannot be merged, and rollback takes under 5 minutes.
+hoi: How would you release if GitHub were down? ;; Which commit is live right now, and where do you look?
+duoc: You can release through a test environment, with approval and rollback.
+## Login, permissions and application security
+ngan: Sign-in through an existing service, permission checks on the server, no SQL injection and no reading of other people's data.
+vi: Your tool opens onto real data. One link where changing the last number shows someone else's record is enough to lose the customer.
+y: Authentication is who you are; authorization is what you may do ;; Use the organization's own sign-in when you can, and do not write your own ;; Check permission on the server for each record, not just by hiding a button ;; Parameterized queries, and clean text before you display it ;; Secrets live outside the code and can be rotated ;; Sketch the threats for 20 minutes before you open it to users
+loi: Hiding the Delete button and calling it authorization ;; One shared account for a whole department
+lam: Add sign-in and three roles (viewer, approver, admin) to your tool. Then act as a viewer: try to edit, change the number in the link, and call the API directly.
+dat: You have a table of roles and permissions with a test for every cell, and the server blocks all three attempts.
+hoi: 401 or 403 for someone who is signed in but lacks permission? ;; If someone leaves the company today, how long until they lose access?
+duoc: You can stop users from seeing or changing what is not theirs.
 ## Stage check: building foundations
 ngan: Do questions 1, 2 and 4.
 vi: The next stage stands directly on this one. Without SQL or Python, the AI part is only a demo.
@@ -269,6 +297,16 @@ dat: Someone else reads the page and correctly repeats the plan for the next two
 hoi: With only one week left, what would you drop? ;; Where would one `if` do better than AI here?
 soan: Forward Deployed Engineer
 duoc: You can turn a vague brief into a one-page scope with done criteria and exclusions.
+## Write and manage requirements
+ngan: Five user stories with acceptance criteria and one change record.
+vi: Customers change their minds, and that is normal. If nobody writes it down, you are the one in the wrong on acceptance day.
+y: A user story says who needs what, and why ;; Acceptance criteria in Given, When, Then turn straight into tests ;; Non-functional requirements have numbers: how many people, how many seconds, how long data is kept ;; Rank them with the customer and write down what can be dropped ;; Every change has a date, who asked, the effect on hours and who agreed ;; Link each requirement to a test and a screen
+loi: Criteria such as "fast and easy to use" ;; Taking a change by chat message and building it straight away
+lam: Write 5 user stories for the process you studied, each with at least 3 criteria including a failure case. Ask a friend to play the customer and change one requirement, then record it with the template.
+dat: Every criterion can become a test, and the change record says how many hours it adds and what gets dropped.
+hoi: Which of your requirements would two readers understand differently? ;; Who pays for this change in time?
+soan: Software Analysis and Design
+duoc: You can write testable requirements and keep a trail when the customer changes their mind.
 ## Check that the data really exists
 ngan: Check that the fields you need are complete, correct and recent.
 vi: AI projects often die because the "return reason" field is 70% empty, and someone finds out in week six.
@@ -278,6 +316,16 @@ lam: Write a script that grades every field in three tables: share of blanks, di
 dat: You have a one-page data scorecard, and each bad field comes with a question for the right person.
 hoi: Which field has values whose meaning changed over the years? ;; How does the scope change without this field?
 duoc: You can tell within a day whether the data is enough for the problem.
+## Just enough system design
+ngan: One diagram, one table of estimates and one page of decisions.
+vi: A customer with 40 users does not need an architecture for 40 million. You still have to explain why, and what will break first.
+y: Estimate from real numbers: tickets per day, the busiest hour, storage for a year ;; Start with one service and one database ;; Slow work, such as LLM calls, goes into a queue ;; Draw a context diagram: which system talks to which, and who holds the original data ;; For each part, ask what happens when it dies ;; Record decisions together with the option you rejected
+loi: Microservices for a team of two ;; A pretty diagram with no numbers on it
+lam: Draw a context diagram and a component diagram for the ticket assistant at the mock customer, with a table of estimates and three decisions, each with a rejected option.
+dat: Someone points at any box and asks "what if it dies?", and you answer in two sentences.
+hoi: If volume grows tenfold, what breaks first? ;; Which part could you remove without the customer noticing?
+soan: Software Analysis and Design
+duoc: You can choose an architecture that fits the customer and say what will break first.
 ## Legacy integration: webhooks, deduplication, retries
 ngan: Webhooks, a deduplication key, retries, a simple queue.
 vi: The network drops, the other system sends things twice, and their server goes down for maintenance at noon. Good integration survives those days.
@@ -313,6 +361,15 @@ dat: Someone else can reinstall it from your document within an hour, and the ro
 hoi: How does the design change if data may not leave the internal network? ;; Who finds out first when a key is about to expire?
 soan: Forward Deployed Engineer
 duoc: You can deploy into a restricted network with an access list and a rollback.
+## Monitoring, logs and runbooks
+ngan: Logs with a request ID, one check from outside and a one-page runbook.
+vi: The customer calls: "it did not work this morning". With logs and numbers you answer in five minutes. Without them you spend the morning guessing.
+y: JSON logs, with one ID per request that travels through every service ;; No passwords and no personal data ;; Four basic numbers: requests, error rate, latency, how full the resources are ;; Check from outside, where the user stands ;; Runbook: symptom, command to check, fix, who to call ;; This step watches machines and services; the next one measures whether the AI is right
+loi: Logs that fill the disk because nobody rotates them ;; A runbook nobody has ever tried
+lam: Add logs with a request ID, a health page and an outside check every minute. Write a runbook for three cases: the service is down, the disk is full, the LLM does not answer.
+dat: Someone who does not know the system handles all three cases from the runbook in 15 minutes.
+hoi: Starting from one failed ticket, how long until you find its log line? ;; Which of your alerts has no action attached?
+duoc: You can find a cause from the logs and have a runbook others can follow.
 ## Weekly measurement and useful alerts
 ngan: A weekly numbers page and three alerts.
 vi: Customer data changes with the season, so a good AI system can slowly go wrong without a single error message.

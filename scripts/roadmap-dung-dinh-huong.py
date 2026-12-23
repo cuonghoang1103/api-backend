@@ -12,6 +12,7 @@ Khuôn tệp nguồn:
   --chi <slug>: chỉ dựng một lộ trình, chèn vào tệp seed đang có, không đụng lộ trình khác.
   Có `@gio_tuan 10` ⇒ thêm dòng thời lượng: phút tổng (học + làm), `ngan: phút | phần cần học` cho "đường ngắn" (thiếu ⇒ bước nằm ngoài đường ngắn).
   soan: khoá trên web còn là khung ;; … (chỉ ghi chữ, không link) · nop: sản phẩm nộp · xong: xong chặng tự làm được gì ;; …
+  bando: nhóm năng lực ;; … (dùng ở bước đầu lộ trình)
   {BANG_CHANG} và {DUONG_NGAN} trong `vi:` được thay bằng bảng tính từ số phút.
   Bản tiếng Anh: _nguon/_en/<slug>.txt cùng khuôn, cùng thứ tự bước (`# nhãn | tên ngắn`, `## tên`) ⇒ _en/<slug>.json + _en/_bai-doc/<slug>.json.
   hoc: ref ref … · nguon: Tên => url ;; … · duoc: học xong làm được gì · truoc: tiêu đề bước ;; … · du: biết khi nào là đủ (bước cuối chặng)
@@ -89,8 +90,8 @@ def gio(p, en=False):
     h = f'{p / 60:.1f}'.removesuffix('.0'); return f'{h} hour' + ('' if h == '1' else 's') if en else h.replace('.', ',') + ' giờ'
 def tuan(p, g, en=False):
     w = f'{p / 60 / g:.1f}'.removesuffix('.0'); return (f'{w} week' + ('' if w == '1' else 's')) if en else w.replace('.', ',') + ' tuần'
-CHU = {'vi': dict(vi='Vì sao cần', y='Ý chính', loi='Lỗi hay gặp', lam='Làm ngay', dat='Đạt khi', hoi='Tự kiểm tra', nop='Sản phẩm nộp', xong='Xong chặng này bạn tự làm được', du='Biết khi nào là đủ', tl='Thời lượng', dn='Đường ngắn', soan='Đang soạn trên web'),
-       'en': dict(vi='Why it matters', y='Key points', loi='Common mistakes', lam='Do it now', dat='Done when', hoi='Check yourself', nop='What you hand in', xong='After this stage you can', du='When it is enough', tl='Time', dn='Short route', soan='Still being written on this site')}
+CHU = {'vi': dict(vi='Vì sao cần', y='Ý chính', loi='Lỗi hay gặp', bando='Bản đồ năng lực', lam='Làm ngay', dat='Đạt khi', hoi='Tự kiểm tra', nop='Sản phẩm nộp', xong='Xong chặng này bạn tự làm được', du='Biết khi nào là đủ', tl='Thời lượng', dn='Đường ngắn', soan='Đang soạn trên web'),
+       'en': dict(vi='Why it matters', y='Key points', loi='Common mistakes', bando='Skills map', lam='Do it now', dat='Done when', hoi='Check yourself', nop='What you hand in', xong='After this stage you can', du='When it is enough', tl='Time', dn='Short route', soan='Still being written on this site')}
 def than(b, g, nn):
     """Bài đọc của bước ở lộ trình có @gio_tuan (hai thứ tiếng cùng khuôn)."""
     c, en = CHU[nn], nn == 'en'
@@ -98,7 +99,7 @@ def than(b, g, nn):
     md = [f"**{c['tl']}:** " + ((f"about {gio(b['phut'], en)} including practice" + (f", or {tuan(b['phut'], g, en)} at {g} hours a week" if b['phut'] >= 30 * g else '')) if en else (f"khoảng {gio(b['phut'])} kể cả thực hành" + (f", tức {tuan(b['phut'], g)} nếu học {g} giờ mỗi tuần" if b['phut'] >= 30 * g else ''))) + '. '
           + f"**{c['dn']}:** " + ((f"{gio(int(np), en)}. {nt.strip()}" if ng else ('skip it for now and come back after you apply.' if en else 'bỏ qua lúc này, quay lại sau khi đã nộp đơn.')))]
     if b.get('vi'): md.append(f"**{c['vi']}:** {b['vi']}")
-    for k in ('y', 'loi'):
+    for k in ('y', 'bando', 'loi'):
         if b.get(k): md.append(f'### {c[k]}\n\n' + '\n'.join('- ' + x for x in tach(b[k])))
     md.append(f"### {c['lam']}\n\n{b['lam']}\n\n**{c['dat']}:** {b['dat']}")
     if b.get('nop'): md.append(f"### {c['nop']}\n\n" + '\n'.join('- ' + x for x in tach(b['nop'])))
@@ -137,7 +138,7 @@ for f in sorted(os.listdir(D)) + sorted('mo-rong/' + x for x in os.listdir(os.pa
             p = [x.strip() for x in ln[2:].split('|')]; chang = {'label': p[0], 'ngan': p[1], 'b': []}; rm['stages'].append(chang)
         else:
             k, _, v = ln.partition(':')
-            if k not in ('vi', 'y', 'loi', 'lam', 'dat', 'hoi', 'hoc', 'nguon', 'duoc', 'truoc', 'du', 'luuy', 'ngan', 'soan', 'nop', 'xong'): raise SystemExit(f'{f}: dòng lạ: {ln[:80]}')
+            if k not in ('vi', 'y', 'loi', 'lam', 'dat', 'hoi', 'hoc', 'nguon', 'duoc', 'truoc', 'du', 'luuy', 'ngan', 'soan', 'nop', 'xong', 'bando'): raise SystemExit(f'{f}: dòng lạ: {ln[:80]}')
             b[k] = v.strip()
     g = int(rm['gio_tuan']) if rm.get('gio_tuan') else 0
     if g:
@@ -155,9 +156,9 @@ for f in sorted(os.listdir(D)) + sorted('mo-rong/' + x for x in os.listdir(os.pa
             if len(ce['ngan']) > 28: loi.append(f"{f} EN: tên ngắn dài quá: {ce['ngan']}")
             for x, y in zip(cv['b'], ce['b']):
                 y.update(phut=x['phut'], tuy=x['tuy'])
-                for k in ('vi', 'y', 'loi', 'lam', 'dat', 'hoi', 'duoc', 'du', 'luuy', 'ngan', 'soan', 'nop', 'xong'):
+                for k in ('vi', 'y', 'loi', 'lam', 'dat', 'hoi', 'duoc', 'du', 'luuy', 'ngan', 'soan', 'nop', 'xong', 'bando'):
                     if bool(x.get(k)) != bool(y.get(k)): loi.append(f"{f} EN › {y['t']}: lệch trường {k}")
-                    elif k in ('y', 'loi', 'hoi', 'nop', 'xong') and len(tach(x.get(k))) != len(tach(y.get(k))): loi.append(f"{f} EN › {y['t']}: {k} {len(tach(x.get(k)))} ý / {len(tach(y.get(k)))} ý")
+                    elif k in ('y', 'loi', 'hoi', 'nop', 'xong', 'bando') and len(tach(x.get(k))) != len(tach(y.get(k))): loi.append(f"{f} EN › {y['t']}: {k} {len(tach(x.get(k)))} ý / {len(tach(y.get(k)))} ý")
                 if x.get('ngan') and not re.match(r'^\d+ \|', y.get('ngan', '')): y['ngan'] = x['ngan'].partition('|')[0] + '| ' + y.get('ngan', '')
         for r0, nn in ((rm, 'vi'), (eng, 'en')):
             b1, b2 = bang(r0, g, nn)

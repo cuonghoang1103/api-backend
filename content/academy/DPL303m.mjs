@@ -21,7 +21,7 @@ const intro = doc('dpl303m-0-1-overview', 'Course overview: Deep Learning|||Tổ
 <li><strong>CLO3</strong> — diagnose errors, prioritize fixes; end-to-end, transfer &amp; multi-task learning</li>
 <li><strong>CLO4</strong> — a practical project with TensorFlow</li>
 </ul>
-<div class="callout"><span class="badge">★ Nền</span> Ôn lại AIL304m: gradient descent, forward/backprop, activation, train/dev/test, bias/variance, Adam. DPL303m dùng lại toàn bộ, thêm kiến trúc chuyên cho ảnh và chuỗi.</div>`,
+<div class="callout"><span class="badge">★ Background</span> Review AIL304m: gradient descent, forward/backprop, activations, train/dev/test, bias/variance, Adam. DPL303m reuses all of it and adds architectures made for images and sequences.</div>`,
     `<span class="eyebrow">DPL303m · Bài 0.1 · Tổng quan</span>
 <h2>Học sâu (Deep Learning)</h2>
 <p class="lead">Học sâu nối tiếp AIL304m: từ mạng fully-connected tới hai kiến trúc làm nên AI hiện đại — <strong>Convolutional Neural Networks (CNN)</strong> cho ảnh và <strong>mô hình chuỗi</strong> (RNN → attention → <strong>Transformer</strong>) cho văn bản. Bạn cũng dùng <strong>HuggingFace</strong> và kết bằng một đồ án TensorFlow.</p>
@@ -259,7 +259,7 @@ const m3 = doc('dpl303m-3-1-strategy-project', 'M3.1 — ML strategy & the Tenso
 <li><strong>Diagnose</strong> — bias vs variance; iterate.</li>
 <li><strong>Evaluate</strong> once on the held-out test set; <strong>deploy</strong> (save the model, wrap in an API/app).</li>
 </ol>
-<div class="callout"><span class="badge">★ Thực tế</span> Đừng bắt đầu bằng mô hình phức tạp. <b>Baseline đơn giản → đo → cải thiện theo chẩn đoán</b> tiết kiệm hàng tuần so với "thử mọi kiến trúc" mù.</div>`,
+<div class="callout"><span class="badge">★ In practice</span> Do not start with a complex model. <b>A simple baseline → measure → improve by diagnosis</b> saves weeks compared with blindly "trying every architecture".</div>`,
     `<span class="eyebrow">DPL303m · Module 3 · Bài 3.1</span>
 <h2>ML strategy &amp; đồ án của bạn</h2>
 <h3>Strategy cho hệ deep learning</h3>

@@ -1,5 +1,15 @@
 {
+"25a798173c705f5c": "From commit to production.",
+"42b2408369ab6357": "Thousands of files: where to start reading.",
+"4fe1f8fe1e46580a": "How a real schema evolves over time.",
 "54ac90d50c9f0c6a": "You have the basics: Git, TypeScript/Node.js or Java, basic SQL, HTTP/REST, basic Docker. Taking the Agile & Teamwork and AI Coding courses alongside is recommended.",
+"79f0377aef7639a2": "Where images, videos, and documents go and how they come back.",
 "8f850fd6cbbe9e92": "Students often lack exactly one thing in interviews: they have never seen how a real system runs. This course uses cuongthai.com itself (Next.js + Express/TypeScript + PostgreSQL/Prisma + Redis + Cloudflare R2 + Docker on a VPS + AI agents) as its textbook: reading the overall architecture, touring a large codebase, tracing a request from the browser to the DB, reading the data model, how files are stored, how zero-downtime deployment works, how monitoring works, how to work alongside AI agents, and the real incidents that happened along with the lessons learned. Each chapter has a \"do it yourself on a local copy\" exercise to turn understanding into experience you can talk about in an interview.",
+"951bcaf56e4571b1": "What students miss most when starting a job, and how this course fills the gap.",
+"9c8bfc70b30d1028": "3 parts human, 7 parts AI — and humans have to keep their 3.",
+"a2a15ad60553e407": "Monitoring, alerting, and a full disk at 3 AM.",
+"b841f7e0e3931391": "Learning from the times the system actually broke.",
+"b8ca6e91deaf2cf2": "Be able to explain it, and prove it.",
+"e6dffb24567311f3": "What components make up the system and how they talk to each other.",
 "ee7d28d0bfd8e610": "Read a large codebase without being overwhelmed; draw the architecture diagram of a real system; trace a request end to end; read the schema and migrations; understand the deploy and rollback pipeline; read logs and the error log to find causes; explain engineering trade-offs; and describe this experience on your CV and in interviews."
 }

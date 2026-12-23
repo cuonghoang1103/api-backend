@@ -1,5 +1,20 @@
 {
+"002c60c1a845ef1d": "Once traffic reaches the host: kernel, nftables, and nginx.",
+"019f0280de1181e5": "Requests that look legitimate but target the most expensive parts.",
+"0217fa8776ae4826": "What DDoS is, its history and named attacks, what you'll be able to do after finishing, and setting up a safe load-testing lab.",
+"0d3998bad6a5b73b": "Packet floods, SYN floods, and why a small VPS can't absorb them on its own.",
 "13175b129993ee51": "Recognize which kind of DDoS is happening from logs and metrics; configure Cloudflare (managed/custom WAF rules, Rate Limiting, Bot Fight, Turnstile, cache rules) for a real website; lock a VPS so it only accepts traffic from Cloudflare and enable Authenticated Origin Pulls; build layered limits (nftables, nginx, a Redis sliding window); estimate cost and breaking points with k6 on your own system; write and rehearse a playbook for when you are under attack.",
+"3f7132e1e2200efb": "Explain what you built and give evidence-backed answers.",
+"43236bbc6b8a399f": "Cloudflare + nginx + VPS + Docker + PostgreSQL, hardened and drilled end to end.",
+"43ab874579530378": "DDoS defense is an infrastructure problem before it's a code problem.",
 "59aeacf6099030b2": "A DDoS course for people who run their own web stack (Cloudflare + nginx + Ubuntu VPS + Docker). What a denial-of-service attack is and why you cannot \"patch\" it like a bug; the history from the SYN flood in 1996, Mafiaboy in 2000, Spamhaus in 2013, Mirai in 2016, the GitHub memcached attack in 2018, to HTTP/2 Rapid Reset in 2023; classification by network layer (L3/L4) and application layer (L7); botnets and reflection amplification; anycast and scrubbing centers; Cloudflare from A to Z (proxy, WAF, Rate Limiting, Bot Fight, Turnstile, Under Attack, cache); hiding and locking down the origin IP; layered defense on a VPS (nftables, sysctl, nginx, in-app rate limiting with Redis); cost and autoscaling; legitimate load testing on your own lab; a playbook and a drill for the day you are attacked; capstone project: hardening a web app like cuongthai.com.",
-"607f3999abf58508": "Basic Linux and command line, and you have put a website on a VPS before. Recommended first: /courses/nginx (Ch7 limits), /courses/deploy-vps, /courses/linux-bash; /courses/redis and /courses/api-design (5.3 rate limit) are also useful. No security experience needed."
+"5b8188a6d3e90499": "Custom rules, edge rate limiting, and telling humans apart from bots.",
+"607f3999abf58508": "Basic Linux and command line, and you have put a website on a VPS before. Recommended first: /courses/nginx (Ch7 limits), /courses/deploy-vps, /courses/linux-bash; /courses/redis and /courses/api-design (5.3 rate limit) are also useful. No security experience needed.",
+"96eb7c75644aaa77": "Foundations: which resource runs out first, and how to measure the breaking point.",
+"a7f2eaf9fc1ea9cc": "Where attackers get massive bandwidth.",
+"cef14c49bb3da67c": "When to scale, who pays, and architectures that take a hit.",
+"d3f2029950f2770c": "Your worst day, prepared for in advance.",
+"d605995416e5beaa": "Every edge defense is useless if an attacker knows your real IP.",
+"d6bb491ee5b02b2f": "Per-user, cost-based, and multi-instance rate limiting.",
+"f7a59ec829e60785": "Put your site behind Cloudflare properly, and use caching as a shield."
 }

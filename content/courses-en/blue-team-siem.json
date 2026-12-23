@@ -1,5 +1,19 @@
 {
+"16c231d59a760075": "Which logs answer investigative questions, and why they must be enabled before you need them.",
+"198883682eca07ac": "Choosing, deploying, and keeping a SIEM running.",
+"2928d87bafc0daee": "Too many alerts means nobody reads them — the exact lesson from Target.",
 "2e1b76121d856f6b": "Know which logs must be turned on before an incident; collect logs from Linux, nginx, Docker, PostgreSQL and Cloudflare into one place; set up Wazuh/OpenSearch on Docker Compose; write and test Sigma rules; map detections to MITRE ATT&CK and measure coverage; catch SSH brute force, anomalous logins, web shells and privilege escalation; hunt threats with a hypothesis; collect and analyze disk and memory images in the lab; build an event timeline; understand SOC tier 1–3 work and prepare for Security+/CySA+ or look toward GCFA.",
+"50dfe5b6bf60030e": "Write rules like code: tested and versioned.",
+"53c91e1eb91c2794": "You can't detect what you can't see, and you can't respond to what you can't detect.",
 "76a0102ff71b1b82": "An advanced course on the defensive side. It starts from cases where the alert existed but nobody looked (Target 2013) or the monitoring tool was blind (Equifax 2017), to show that detection is about people + process + data, not buying a product. You learn which logs you need for an investigation (auth.log, journald, nginx, auditd, Sysmon, PostgreSQL, Cloudflare, CloudTrail), normalizing them to the Elastic Common Schema, building a SIEM (Wazuh + OpenSearch, ELK, Graylog), writing detection rules in Sigma and mapping them to MITRE ATT&CK, detecting anomalous logins and privilege escalation, reducing false alarms, hypothesis-driven threat hunting, threat intelligence (IOC, STIX/TAXII, MISP), introductory digital forensics (collecting evidence, chain of custody, disk images, memory with Volatility, timelines with Plaso), and how a SOC is organized into tiers 1–3. Capstone project: build a mini SOC that monitors a VPS like cuongthai.com and LabFlow, then investigate an attack scenario injected into the lab.",
-"85ef39c6307085de": "Solid Linux command line, basic networking (TCP/IP, DNS, HTTP), Docker Compose, and the ability to read logs. Recommended first: Linux & Bash, Web Security, Observability & Monitoring."
+"7f403f3fbdf5711c": "A shared map for talking about attacker behavior.",
+"85ef39c6307085de": "Solid Linux command line, basic networking (TCP/IP, DNS, HTTP), Docker Compose, and the ability to read logs. Recommended first: Linux & Bash, Web Security, Observability & Monitoring.",
+"9b3badf5def9c56c": "Common scenarios on Linux + web + cloud infrastructure.",
+"a7f9fa6ce08c8885": "People, shifts, and metrics.",
+"b7af2a45c7386d1c": "Proactively hunting for what rules haven't caught yet.",
+"cc363e053798b9ea": "Bring logs from everywhere into one place, in one common language.",
+"d474e5364b068027": "Piecing fragments of evidence into a provable account.",
+"d7bab8eca1716c4d": "Collecting evidence so it remains usable.",
+"d90bc6ddcfcff675": "Preparing for SOC/Detection/DFIR roles.",
+"f79a7618158478f0": "Monitor cuongthai.com- and LabFlow-style infrastructure, then investigate an attack injected in the lab."
 }

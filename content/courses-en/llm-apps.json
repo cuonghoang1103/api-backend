@@ -1,5 +1,16 @@
 {
+"01a67f52907203e9": "Forcing the model to return schema-valid JSON your code can process.",
 "037e2e148819a9a9": "Call an LLM API with the correct message format, system prompt vs user prompt; write clear prompts with examples (few-shot) and avoid ambiguity; stream responses to the UI in real time with SSE; force the model to return JSON matching a schema so code can parse it safely; let the model call tools/functions and handle the results; count and estimate token cost before a feature goes to production; handle rate limits with retry and backoff; recognize and reduce prompt injection risk; and wire a complete AI feature into both a Node/React stack and a Python/FastAPI one.",
+"11cfaf4dcd5db297": "Wire streaming, tool calling, structured output, and a cost cap into a real feature.",
+"1f60c5d3033cae49": "The same feature on the Python side — because these two stacks are both popular for AI backends.",
+"2edbf684b6e0fc3c": "A real streaming chat UI inside a web app.",
+"3001cc6b0cc75143": "Request structure, messages, and key parameters.",
 "579738c30e82302c": "You know Node.js/TypeScript or Python well enough to call a REST API (CuongThai's Node.js or Python course is enough). Knowing React helps for the streaming UI in Chapter 8. You need an API key from an LLM provider compatible with Claude or OpenAI to practice real calls (most providers have a free or trial tier).",
-"ba9443a9c99997f6": "A course on building real AI features into a product, not \"asking ChatGPT\". Contents: calling LLM APIs (the Claude Messages API and APIs compatible with OpenAI Chat Completions), writing controlled system prompts, streaming responses in real time, forcing output into schema-conforming JSON so code can process it, tool calling (function calling) so the model can call your functions, managing tokens and estimating cost, handling rate limits and retries, defending against prompt injection and filtering output, then wiring everything into a Node/Express backend + React frontend (a real streaming chat UI) and a Python/FastAPI backend. When you finish, you can add an \"ask AI\" feature to any application safely and with controlled cost."
+"66a6f50eacee5b0f": "Letting the model call your functions to fetch real data or take action.",
+"760d78ed5e311923": "User input isn't always an honest question.",
+"90091be72b22368f": "How a real AI app differs from a demo chat box.",
+"b90046aa9c7abe04": "System prompts, few-shot examples, and writing clear instructions.",
+"ba9443a9c99997f6": "A course on building real AI features into a product, not \"asking ChatGPT\". Contents: calling LLM APIs (the Claude Messages API and APIs compatible with OpenAI Chat Completions), writing controlled system prompts, streaming responses in real time, forcing output into schema-conforming JSON so code can process it, tool calling (function calling) so the model can call your functions, managing tokens and estimating cost, handling rate limits and retries, defending against prompt injection and filtering output, then wiring everything into a Node/Express backend + React frontend (a real streaming chat UI) and a Python/FastAPI backend. When you finish, you can add an \"ask AI\" feature to any application safely and with controlled cost.",
+"e76d660a1d8af950": "Knowing what it will cost before the feature hits production.",
+"e91ed3c1f19e24b7": "Streaming partial responses in real time, the way users expect."
 }

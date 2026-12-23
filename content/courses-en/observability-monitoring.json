@@ -1,3 +1,16 @@
 {
-"f86518e31b161585": "An Observability & Monitoring course for Node.js backends that you run yourself on a VPS. Its 13 sections cover structured logging and its real cost, log pipelines that end somewhere you can read them, correlation with AsyncLocalStorage, metrics and cardinality explosions, Node-specific metrics (event loop lag, heap, GC), distributed tracing and sampling, error tracking with Sentry, health checks and probes, SLO-based alerting, dashboards, and incident diagnosis. The numbers are measured on this repository: 945 route declarations but only 16 of 73 route files import the logger, 370 logger calls against 41 console calls, and four health endpoints, one of which lies."
+"32abb1be2bc1f8aa": "Who a dashboard is for, why three dashboards are enough, charts that lie, and going from dashboard to root cause in three clicks.",
+"335e044118be0b35": "Request IDs, AsyncLocalStorage, crossing service boundaries, and W3C Trace Context.",
+"359d80287e82002d": "Why this course exists, the three pillars plus the fourth one people forget, setting up the measurement environment, and how to study.",
+"4a86b7af348c3983": "The four metric types, how averages hide the tail, histograms, label cardinality, and the golden signals.",
+"77e83809d48ef30a": "The first five minutes, seven failure modes, reading a real incident from this repo, and blameless postmortems.",
+"7c70cdeb5460cea9": "Four probe types, lying liveness checks, readiness and deploy windows, and dependency checks.",
+"828886d1b8f62e76": "Errors vs. logs vs. metrics, grouping, PII, this repo's sentry.service.ts, releases, and source maps.",
+"87b6e793945970bb": "How Docker captures logs, log rotation vs. a full disk, log collectors, LogQL, and the storage problem.",
+"94edc2898bc80e08": "A summary of every measured number, what to build first, and the final course exam.",
+"a3f3f2c8f06a02dc": "Five lessons: from console.log to a JSON line, what belongs in a log line, log levels, real measured overhead, and stdout as a pipe that can fill up.",
+"c5360218ecbf8c29": "Event loop lag, heap and RSS, GC, resource pools, and exposing /metrics.",
+"ea94ebead6922151": "Data-derived thresholds, SLOs and error budgets, burn rates, and alert fatigue.",
+"f86518e31b161585": "An Observability & Monitoring course for Node.js backends that you run yourself on a VPS. Its 13 sections cover structured logging and its real cost, log pipelines that end somewhere you can read them, correlation with AsyncLocalStorage, metrics and cardinality explosions, Node-specific metrics (event loop lag, heap, GC), distributed tracing and sampling, error tracking with Sentry, health checks and probes, SLO-based alerting, dashboards, and incident diagnosis. The numbers are measured on this repository: 945 route declarations but only 16 of 73 route files import the logger, 370 logger calls against 41 console calls, and four health endpoints, one of which lies.",
+"fa253a6345b4bd7e": "Spans, OpenTelemetry in Node, head and tail sampling, and reading a waterfall chart."
 }

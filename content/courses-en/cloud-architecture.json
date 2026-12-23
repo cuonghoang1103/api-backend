@@ -1,5 +1,20 @@
 {
 "01e7a3d05f589f2e": "A course for people who can already use AWS at the service level (the Cloud AWS course) and can write Terraform, and want to step up to Cloud Architect: turning non-functional requirements into architecture decisions with reasons behind them. The six Well-Architected pillars and how to run a review session; multi-account landing zones (Organizations, SCPs, Control Tower, IAM Identity Center); hub-and-spoke networking, PrivateLink, hybrid connectivity; choosing compute platforms and data stores at the architecture level; HA by failure domain, cell-based architecture, static stability; DR with RPO/RTO and the four strategies; organization-level security (data perimeter, centralized detective controls); FinOps and unit economics; platform operations; comparison with Azure/GCP and Vietnamese cloud providers; migration using the 7 Rs; interviews and certifications; capstone project: putting LabFlow AI on the cloud with a landing zone, DR and a cost report.",
+"1d7ce3dc2d007b4b": "Placing controls at the right layers so the entire organization is secure by default.",
+"29b09601f401f35a": "Organizational foundation before placing the first workload.",
+"2d62c364a78dc978": "EC2, containers, Kubernetes, or serverless — choosing at the architectural level, with clear rationale.",
+"2e036d5b9519e788": "Choosing where data lives, replicating it, and maintaining data sovereignty.",
+"39f6918bec089b4a": "Turning requirements into reasoned decisions across the six pillars.",
+"4976b2e7706e75a8": "Multiple VPCs, multiple accounts, connected back to offices and on-premises machines.",
+"6d2174a8311db99b": "Observability, change management, platform engineering, and governance that doesn't slow teams down.",
+"7b69d290d6ece429": "Translating an architecture to another provider, and knowing when multi-cloud is the wrong call.",
+"99e7b9fdcea9d690": "Landing zone, networking, compute platform, DR, and cost for LabFlow — built with Terraform, with a drill and report.",
 "a1757a15dca7f16f": "Run a Well-Architected Review session and write a remediation plan; design a multi-account landing zone with guardrails; plan CIDR ranges and hub-and-spoke networks; choose compute platforms and databases with reasoning; set RPO/RTO, choose a DR strategy, and rehearse it; build an architecture that survives losing an AZ; read the bill, apply cost allocation tags and calculate cost per user; translate an AWS architecture to Azure/GCP; plan a migration using the 7 Rs; prepare for SAA-C03/SAP-C02 with guidance.",
+"b890dbc63ca537e4": "Moving from a running system to the cloud without disrupting the business.",
+"c629dac95ddf6b30": "What cloud architecture is, where it came from, headline cloud outages, and where this course fits in the roadmap.",
+"cb4384091e35106f": "Designing so a component can fail without users noticing.",
+"d5d4da8938c5e151": "RPO, RTO, and four DR strategies — then a real drill.",
+"e4b87d6839f89b00": "Cost is an architectural attribute, measurable and optimizable.",
+"ef33b348feaf0529": "Real certifications, official exam guides, and architecture interview rounds.",
 "f2d135a020b975b7": "You have taken the Cloud AWS course (IAM, VPC, EC2/ECS, S3, RDS) and Infrastructure as Code (Terraform). You should know Docker, Linux & Bash, and basic computer networking. Recommended before or alongside: Kubernetes, System Design, Distributed Systems. To continue after this course: Cloud, Container & Kubernetes Security."
 }

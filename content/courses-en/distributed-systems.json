@@ -1,5 +1,18 @@
 {
+"2678f59f49c4742f": "What can fail, and how to tell that it has.",
+"2940598c9ca3b41a": "Keeping multiple copies of data without letting them disagree.",
 "2c244436c1192662": "Spot distributed failures in your own system before users do; reason about event ordering with logical clocks; choose a replication strategy and consistency level with reasons; explain and implement Raft; use distributed locks safely (fencing); design sagas/outbox and idempotent consumers; understand what exactly-once really means; read a Jepsen report; answer distributed systems questions at a senior level.",
+"31b8bb3d0200d659": "What distributed systems are, their history, and a lab for simulating network faults.",
+"32b7a7962948843e": "What consistency means — precisely.",
+"363a6680e85c66c8": "Doing something exactly once in a world of retries.",
+"3742196542bc3b5f": "There is no shared \"now\" across machines.",
+"39992a6702ceaa1f": "Writing to multiple places without letting them drift out of sync.",
+"4fea4c7f9601310e": "Senior-level questions and how to answer them in terms of trade-offs.",
+"54165f091b0cb7db": "Splitting data across multiple machines.",
 "6a7852e40dae3805": "A distributed systems course for developers who have done backend work and want to understand why \"many machines\" is so much harder than \"one machine\". The eight fallacies of networking; failure models (crash, omission, Byzantine); time and clocks (NTP, Lamport, vector clocks, HLC); leader/follower, multi-leader and leaderless replication; partitioning and consistent hashing; CAP, PACELC and consistency models (linearizable, sequential, causal, eventual, read-your-writes); consensus with Raft (which you implement) and Paxos; distributed locks and fencing tokens; distributed transactions (2PC, saga, outbox); idempotency and exactly-once; CRDTs; real incidents (split-brain, network partitions) and Jepsen-style testing. Capstone project: implement a replicated key-value store with Raft and make it survive a network partition.",
-"bc2df0a877cb300c": "You have written a backend (Node.js or Java/Spring Boot) with a database, and you know Docker. Recommended first: Operating Systems for Developers, Networking for Developers, PostgreSQL, and Queues & Background Jobs. Labs use Go or Java (guidance for both)."
+"6dd73c690ccec2ef": "Only one machine gets to do this — truly only one.",
+"906a11a509849fe4": "Implement it yourself, deploy it with Docker on a VPS, and make it survive a network partition.",
+"a332e44de0a3ccdc": "Getting multiple machines to agree on a value even when some die.",
+"bc2df0a877cb300c": "You have written a backend (Node.js or Java/Spring Boot) with a database, and you know Docker. Recommended first: Operating Systems for Developers, Networking for Developers, PostgreSQL, and Queues & Background Jobs. Labs use Go or Java (guidance for both).",
+"cbc870753bbe291a": "Learn from what broke, and break it yourself first."
 }

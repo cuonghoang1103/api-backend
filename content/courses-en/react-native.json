@@ -1,5 +1,17 @@
 {
 "045b21230fbe96fb": "You have taken CuongThai's React course (components, props, state, effects, custom hooks); this is required, and this course does NOT reteach React from the beginning. You know basic TypeScript. You have a phone (iOS or Android) that can install the Expo Go app for running things directly; thanks to the Expo managed workflow, you do not need a Mac or Android Studio.",
+"0593de4eb6d658f9": "From code on your machine to a real app on the App Store and Play Store.",
 "15505c210a754898": "Shift your thinking from HTML components to native components (View, Text, ScrollView…); build multi-screen navigation with Expo Router; style the app with Flexbox and handle differences between platforms; call APIs and manage state on mobile the way you learned in React; store data locally in the right place (AsyncStorage for ordinary data, SecureStore for tokens); ask for permissions and use the camera/photo library properly; send push notifications; and build and submit the app to the App Store/Play Store with EAS, without needing a Mac for the Android part.",
-"80872a819ff4b046": "A React Native course for people who already know web React and want to build real mobile apps: installed on a phone, using the camera, receiving push notifications, and published to the stores. It covers the differences between web React and React Native (no DOM, native components instead of HTML tags), Expo (managed workflow, Expo Go for trying things on a phone right away), navigation with Expo Router (file-based routing like Next.js), styling with StyleSheet and Flexbox, calling APIs and managing state, local storage (AsyncStorage, and SecureStore for sensitive data), push notifications, the camera and asking the user for permissions, a little about native modules and iOS/Android differences, and building and releasing with EAS Build/Submit. It ends with a small, complete mobile app."
+"21d6da14ca5dd6ce": "File-based routing, like Next.js but for mobile.",
+"2247543cac278e2d": "Knowing the limits of the managed workflow and how to work around them when needed.",
+"80872a819ff4b046": "A React Native course for people who already know web React and want to build real mobile apps: installed on a phone, using the camera, receiving push notifications, and published to the stores. It covers the differences between web React and React Native (no DOM, native components instead of HTML tags), Expo (managed workflow, Expo Go for trying things on a phone right away), navigation with Expo Router (file-based routing like Next.js), styling with StyleSheet and Flexbox, calling APIs and managing state, local storage (AsyncStorage, and SecureStore for sensitive data), push notifications, the camera and asking the user for permissions, a little about native modules and iOS/Android differences, and building and releasing with EAS Build/Submit. It ends with a small, complete mobile app.",
+"95c4b84290d10477": "Managed workflow, configuration, and the built-in Expo SDK.",
+"961c6d7b2113d179": "Taking photos, picking images, and requesting permissions properly.",
+"9d2ea4f2b6ebdb47": "Smooth apps on real devices, not just fast simulators.",
+"a96a8871de2d7fd1": "AsyncStorage for regular data, SecureStore for sensitive data.",
+"a9cfc7c1cd0ffb2e": "Like React on the web, with a few differences in networking and screen lifecycles.",
+"c6512ed5134a4a92": "Combining navigation, APIs, storage, camera, and builds into a real app.",
+"cbd155087d1d200d": "Same React, different platform — and how Expo solves the hardest parts.",
+"dfec9bfa1ced946b": "No more div/span — get comfortable with View, Text, and Flexbox by default.",
+"e6c2a94e414adbd7": "Registering devices, sending notifications, and handling taps."
 }

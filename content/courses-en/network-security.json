@@ -1,5 +1,20 @@
 {
+"2b3ccdda182fe19b": "What you cannot block, you have to be able to see.",
+"3a3e6345cd64debd": "When one host is compromised, how far an attacker can reach.",
+"3f7132e1e2200efb": "Walk through what you did and give grounded answers.",
 "4e53da323dac8113": "A network security course for people who run their own systems (a Linux home machine + Ubuntu VPS + Docker + Cloudflare). The network seen from the defender's side: the attack surface, defense in depth, from \"castle walls\" to Zero Trust; history from the Morris worm in 1988, the first firewalls in the early 1990s, Target 2013 (entry through an air-conditioning contractor's network), Colonial Pipeline 2021 (a VPN account without MFA) to the xz/sshd backdoor in 2024; stateful firewalls (iptables → nftables, ufw, security groups) and the trap of Docker bypassing ufw; network segmentation, DMZs and internal Docker networks; SSH hardening and verifying it with `sshd -T` (a real incident: a drop-in file in the wrong order had no effect); VPNs (WireGuard, Tailscale, compared with IPsec/OpenVPN); Zero Trust (BeyondCorp, NIST SP 800-207, Cloudflare Access); secure DNS; TLS and mTLS between services; IDS/IPS with Suricata; reading packets to spot anomalies; Wi‑Fi and home networks with IoT devices; periodic reviews; capstone project: hardening a whole home machine + VPS infrastructure.",
+"8b7c74d5cf3f3b14": "Linux home machine + Ubuntu VPS + Docker + Cloudflare, hardened and verified end to end.",
+"8e5e65e78a8860fe": "DNS is the Internet's phone book, and whoever can edit the phone book can redirect everything.",
 "941413d19bb5803f": "Draw the network attack surface diagram of your own system and inventory every open port; write a default-deny stateful nftables ruleset (both inbound and outbound) and prove Docker does not bypass it; segment the home machine, VPS, IoT devices and containers; harden SSH (keys, passwords off, drop-ins in the right order) and verify it by the value actually in effect; connect the home machine to the VPS with WireGuard/Tailscale; put an admin page behind Cloudflare Access; enable mTLS between internal services; set up Suricata and read its alerts; use Wireshark/tcpdump to find anomalies; schedule reviews and a hardening checklist.",
-"be8e49b5d38867fd": "Basic Linux and command line, and you have SSHed into a VPS before. Recommended first: /courses/networking-for-developers (protocols), /courses/linux-bash (Ch9), /courses/self-hosting (Ch6, Ch7, Ch11); /courses/nginx (Ch6) and /courses/docker are also useful. No security experience needed."
+"9fc312fd6a86e5f0": "Deny by default, open things one by one with a reason, and prove it actually blocks.",
+"a316395715c8dad2": "Connect your machines over the Internet without exposing admin ports to the public.",
+"af936066e0e95a66": "Read network traffic like a scene log.",
+"b04910d06b612b1b": "SSH is the front door to every server; lock it down and prove it is locked.",
+"be8e49b5d38867fd": "Basic Linux and command line, and you have SSHed into a VPS before. Recommended first: /courses/networking-for-developers (protocols), /courses/linux-bash (Ch9), /courses/self-hosting (Ch6, Ch7, Ch11); /courses/nginx (Ch6) and /courses/docker are also useful. No security experience needed.",
+"cbef9b358188847e": "Know what you are exposing before blocking anything.",
+"ce51c33185996f01": "Network security is not a one-time configuration.",
+"ce5590230e508732": "Access based on identity and device, not on \"being inside the network.\"",
+"e0b6c56ef69333b5": "If your home machine builds production, your home network is production too.",
+"f9ee32d3e02602dd": "What network security is, named incidents, what you will be able to do by the end, how this connects to earlier courses, and setting up the lab.",
+"fd11fd0c84d2472d": "Encryption is not just for the front door: do not trust the network on the inside either."
 }

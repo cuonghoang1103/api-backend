@@ -1,5 +1,17 @@
 {
+"1e1ef8c03e0bd7d5": "The cheapest way to accept payments in Vietnam — and what makes it hard.",
+"44135e5308145563": "The payment API model treated as the standard.",
 "49c34e948769aa74": "You have written a backend API (Node.js/Express or Java/Spring Boot) with PostgreSQL and understand HTTP and JSON. Take API Design (especially Ch5 and Ch10), PostgreSQL (transactions) and Queues & Background Jobs first.",
+"54c2d30d7a3e5e64": "Online payments in plain language, history, real incidents, and a sandbox lab.",
 "640f3dd7dfbcdc29": "A payment integration course for backend developers. It starts with the parties in a transaction (buyer, seller, gateway, issuing bank, acquiring bank, card network) and the authorize → capture → settle → payout lifecycle. You then do real integrations on sandboxes: VietQR bank transfers with reconciliation by transfer content, VNPay, MoMo, ZaloPay, and Stripe (Checkout, Payment Intents, 3-D Secure). The focus is on the parts that break: signature verification, webhooks that arrive late, duplicated or out of order, idempotency, order state machines, daily reconciliation, refunds and disputes, recurring subscription plans, currencies and rounding. It also adds an introduction to PCI DSS (never store card numbers), fraud prevention, and the legal picture in Vietnam (e-invoices, taxes, e-commerce websites), written neutrally with official sources so you can verify. Final project: Pro plan payments for a website like cuongthai.com.",
-"c88b8d1304014f60": "Draw and explain the flow of money in a card or e-wallet transaction; integrate VietQR, VNPay, MoMo, ZaloPay and Stripe on sandboxes; verify signatures and handle webhooks idempotently; design a payment state machine and a ledger; reconcile automatically against bank statements; implement refunds, recurring plans, renewals and renewal reminders; keep PCI DSS scope as small as possible; recognize common fraud patterns; know which regulations to check before selling online in Vietnam."
+"87a50c68895b0b67": "Bad actors click the pay button too.",
+"946deef1162e44e1": "Where most payment bugs happen.",
+"bbd2f1a81f7f856a": "Numbers in your system must match numbers in the bank.",
+"c692c21b5909a8a8": "The states an order moves through.",
+"c760b7c0d3a2bfa3": "Integrating against sandboxes and reading official documentation.",
+"c88b8d1304014f60": "Draw and explain the flow of money in a card or e-wallet transaction; integrate VietQR, VNPay, MoMo, ZaloPay and Stripe on sandboxes; verify signatures and handle webhooks idempotently; design a payment state machine and a ledger; reconcile automatically against bank statements; implement refunds, recurring plans, renewals and renewal reminders; keep PCI DSS scope as small as possible; recognize common fraud patterns; know which regulations to check before selling online in Vietnam.",
+"ce409e8c5402cde4": "The big picture for Vietnam so you know what to ask and where to check — not a substitute for legal or accounting advice.",
+"d6b7db3ee50bbef7": "When money has to go back.",
+"f3b2ec230bc11023": "Charging monthly without annoying users.",
+"f44b1bddf3aacd90": "Don't store cards, and keep audit scope to a minimum."
 }

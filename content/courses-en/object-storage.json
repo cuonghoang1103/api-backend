@@ -1,5 +1,16 @@
 {
+"25687dee2df51fdd": "Four lessons on how R2 differs from S3 — zero egress, ~90% S3 API compatibility, single global bucket, and custom domains through a CDN.",
+"3381a1a2ee60d52b": "Three lessons on presigned PUTs — including a real SigV4 signableHeaders XSS bug caught in this repo (commented in r2.ts) and how to patch it.",
+"341009f1cf6af6bb": "Three lessons on bucket CORS configuration, preflight requests, and common bugs when browser uploads fail.",
+"6e2bc865a718d85e": "Four diagnostic lessons: a 403 flowchart, checksum mismatches, latency spikes, and signature debugging.",
+"6e2cbcd1fd85189e": "Three lessons on the core concepts: object storage ≠ file system, the bucket/key/object model, the S3 API as the de facto standard, and R2 vs. S3 vs. GCS vs. Azure Blob.",
 "900a85df8f768e8f": "Understand how object storage differs from a file system; read and generate presigned URLs correctly (including the SigV4 signableHeaders bug); configure CORS for browser uploads; manage cost (R2 zero egress vs S3 $0.09/GB); tune Cache-Control per content type; migrate from S3 to R2 without losing messages.",
+"94f7814d9e935d5b": "Four lessons on lifecycle management: aborting multipart uploads, expiry policies, orphan detection, and backup rotation patterns.",
+"9abd87e7e92c629b": "Four lessons on the three URL types (API endpoint, custom CDN domain, signed URL), per-content-type Cache-Control, and when to use private vs. public access.",
+"a2489e9293a69507": "Four lessons on cost: where the bill actually comes from, R2 vs. S3 with real numbers, thumbnail traps, and optimization patterns.",
 "a3f6351118e9c496": "You know TypeScript/JavaScript and have used a REST API. You know HTTP methods and headers. Prior experience with the AWS SDK or an S3-compatible client is preferred but not required; Section 0 builds it from scratch.",
-"e915fdc298d1a65a": "An Object Storage course for Node.js backends, using Cloudflare R2 and AWS SDK v3. Its 11 sections go from concepts (bucket, key, object) to the S3 API, R2 specifics, presigned URL security, CORS, lifecycle, cost math and migration. All measurements come from src/config/r2.ts (433 lines) and upload.service.ts (291 lines) in this repository, along with a real security bug (SigV4 signableHeaders XSS) that the repository caught and fixed."
+"c4174a1b8e09a8c1": "Four lessons on migrating from S3 to R2: managed Super Slurper, the sipper strategy, DNS cutover, and post-copy checksum verification.",
+"e87dd37c89a85e34": "Two lessons. Lesson 10.1 sorts findings into three columns (always true, true only when measured, intuition beaten by measurement). Lesson 10.2 is a 10-question exam.",
+"e915fdc298d1a65a": "An Object Storage course for Node.js backends, using Cloudflare R2 and AWS SDK v3. Its 11 sections go from concepts (bucket, key, object) to the S3 API, R2 specifics, presigned URL security, CORS, lifecycle, cost math and migration. All measurements come from src/config/r2.ts (433 lines) and upload.service.ts (291 lines) in this repository, along with a real security bug (SigV4 signableHeaders XSS) that the repository caught and fixed.",
+"fef7f431e671cb70": "Four lessons on AWS SDK v3, the basic operations (PutObject, GetObject, HeadObject, DeleteObject), and client initialization."
 }

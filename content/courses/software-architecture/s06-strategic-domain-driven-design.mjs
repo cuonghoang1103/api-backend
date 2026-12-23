@@ -150,42 +150,42 @@ export default {
   <tbody>
     <tr>
       <td><code>LoanableAsset</code></td>
-      <td>Tài sản cho mượn</td>
+      <td>Loanable asset</td>
       <td><code>LoanableAsset</code>, <code>AssetAvailability</code></td>
       <td><code>GodEquipment</code>, <code>DeviceManager</code>, <code>ItemData</code>, <code>HardwareRow</code></td>
       <td>Unique <code>assetTag</code>; only lent when <code>AVAILABLE</code> or <code>RESERVED</code> for that borrower.</td>
     </tr>
     <tr>
       <td><code>AssetReservation</code></td>
-      <td>Đặt giữ tài sản</td>
+      <td>Reserving an asset</td>
       <td><code>reserveFor</code></td>
       <td><code>bookItem</code>, <code>holdFlag</code>, <code>setPending</code></td>
       <td>Only allowed when asset is currently <code>AVAILABLE</code>.</td>
     </tr>
     <tr>
       <td><code>AssetCheckout</code></td>
-      <td>Bàn giao cho mượn</td>
+      <td>Handing over a loan</td>
       <td><code>checkOutTo</code></td>
       <td><code>updateStatus</code>, <code>setBorrowedFlag</code>, <code>assignDevice</code></td>
       <td>Never checks out a <code>QUARANTINED</code> asset; honors existing reservation holder.</td>
     </tr>
     <tr>
       <td><code>CleanReturn</code></td>
-      <td>Tiếp nhận trả máy đạt chuẩn</td>
+      <td>Accepting a return in good condition</td>
       <td><code>acceptCleanReturn</code></td>
       <td><code>closeLoan</code>, <code>resetDevice</code>, <code>markDone</code></td>
       <td>Valid only from <code>CHECKED_OUT</code>; returns asset to <code>AVAILABLE</code>.</td>
     </tr>
     <tr>
       <td><code>DamageQuarantine</code></td>
-      <td>Cách ly kiểm định hư hỏng</td>
+      <td>Quarantine for damage inspection</td>
       <td><code>quarantineForDamage</code>, <code>clearQuarantineAfterRepair</code></td>
       <td><code>setBrokenFlag</code>, <code>disableDevice</code>, <code>forceAvailable</code></td>
       <td>Requires <code>inspectorId</code> + non-empty <code>damageNote</code>; cannot skip repair sign-off.</td>
     </tr>
     <tr>
       <td><code>InvalidAssetTransitionError</code></td>
-      <td>Lỗi chuyển trạng thái trái nghiệp vụ</td>
+      <td>Error: a state transition that breaks a business rule</td>
       <td><code>InvalidAssetTransitionError</code></td>
       <td><code>BadRequestError</code>, <code>GenericStatusError</code></td>
       <td>Carries explicit <code>assetTag</code>, <code>currentState</code>, and <code>attemptedAction</code>.</td>

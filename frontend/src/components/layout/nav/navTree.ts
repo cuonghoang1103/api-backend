@@ -392,7 +392,7 @@ export const NAV_TREE: NavMenu[] = [
         items: [
           { href: '/pro', icon: Crown,
             title: { en: 'CuongThai Pro', vi: 'CuongThai Pro' },
-            desc: { en: 'Every Academy course, AI tutors and higher AI limits.', vi: 'Mở mọi khoá Academy, gia sư AI và hạn mức AI cao hơn.' },
+            desc: { en: 'Unlimited CuongMini Pro and Max, AI for code, CV and interviews.', vi: 'CuongMini Pro và Max không giới hạn, AI cho code, CV và phỏng vấn.' },
             keywords: 'update pro nang cap' },
           { href: '/shop', icon: ShoppingBag, gate: 'shop',
             title: { en: 'Shop', vi: 'Cửa hàng' },

@@ -43,16 +43,17 @@ import {
   cosineSimilarity,
   modelGroqConSong,
 } from './aiProviders.js';
-import { streamClaudeChat, type ClaudeMessage, type ClaudeContentBlock, type ChatStreamPart } from './claudeChat.js';
+import { type ClaudeMessage, type ClaudeContentBlock, type ChatStreamPart } from './claudeChat.js';
 import { kienThucChoChat } from './kienThucCuongThai/chatWeb.js';
 import type { NguonDong } from './kienThucCuongThai/index.js';
 import { khoiKhoaLienQuan, type NguonTim } from './search/khoaTheoChuDe.js';
 import { ngonNguCauHoi } from '../utils/ngonNguCauHoi.js';
 import { chatChinhHangSanSang, modelChinhHangCuaBac, maxTokensCuaBac, streamChatChinhHang, type MaBacClaude } from './aiChatChinhHang.js';
 import { chayChatFree, ghiSoKhach } from './chatFree.js';
-import { congAgent, ramboDangNghi, baoRamboHong, baoRamboOk } from './llm/gateway.js';
+import { chayChuoi, type DungThat } from './cuongMini/chayCong.js';
+import { diemCuaBac } from './cuongMini/chuoiBac.js';
+import { xinLuot, type ChoLuot, type MaBac, type TuChoi } from './cuongMini/luotModel.js';
 import { goKhoiCheck, kiemHinh, tachHinh, thayHinh, type HinhTrongCauTraLoi } from './figureCheck.js';
-import { isProEffective } from './pro.service.js';
 import { laTieuDeTam, tieuDeLui } from './chatTieuDe.js';
 import { khoiNguCanhKho, layKhoMa, luatDoKy, type DoKy } from './chatKhoMa.js';
 import { canTimWeb } from './search/canTim.js';
@@ -147,6 +148,16 @@ export function chonBacChoTep(
   return laPro ? { bac: BAC_DOC_TEP, lyDo: 'nang_bac_tep' } : { bac: chon.id, lyDo: 'pro_required' };
 }
 
+/** Lượt chat đã xét quyền: bậc sẽ chạy, chỗ đã giữ (bậc trả phí), hoặc lý do không được dùng bậc đã chọn (khi đó `bac` là 3.11). */
+export interface LuotChat { bac: string; cho?: ChoLuot; nang?: boolean; tuChoi?: TuChoi }
+/** Xét model người dùng chọn + ảnh/tệp, rồi XIN LƯỢT (`cuongMini/luotModel.ts`). Nơi gọi phải để `streamChat` chạy tiếp, hoặc tự `cho.tra()`. */
+export async function moLuotChat(userId: number | undefined, modelId: string | undefined, coTep: boolean): Promise<LuotChat> {
+  const { bac: muon, lyDo } = chonBacChoTep(modelId, coTep, true);
+  if (resolveChatModel(muon).tier === 'default') return { bac: muon };
+  const kq = await xinLuot(userId, muon as MaBac);
+  return kq.cho ? { bac: muon, cho: kq.cho, nang: lyDo === 'nang_bac_tep' } : { bac: DEFAULT_CHAT_MODEL_ID, tuChoi: kq.tuChoi };
+}
+
 /**
  * Dặn model của bậc mặc định khi lượt có ảnh/tệp mà nó KHÔNG nhận được (người dùng chưa Pro, hoặc cả hai lớp Claude
  * đều hỏng rồi lùi xuống đây). Không dặn thì model trả lời "chưa thấy ảnh được đính kèm" — người dùng tưởng app lỗi
@@ -222,6 +233,8 @@ export interface ChatModelMeta {
   reason?: string;
   /** DB id of the saved assistant message (so the client can attach feedback). */
   savedMessageId?: number;
+  /** Chỗ đã giữ của bậc trả phí — route đọc `con` để báo số câu còn lại. */
+  luot?: ChoLuot;
 }
 
 /** Rough token estimate (~4 chars/token) — used when the gateway doesn't return usage. */
@@ -618,6 +631,8 @@ async function timNeuCan(context: ChatContext): Promise<string> {
 // ─── ChatContext interface ────────────────────────────────────
 export interface ChatContext {
   userId?: number;
+  /** Route đã xin lượt trước khi mở SSE (`moLuotChat`). Bỏ trống ⇒ `streamChat` tự xin. */
+  luot?: LuotChat;
   sessionId?: string;
   message: string;
   documentType?: string;
@@ -1357,8 +1372,10 @@ export class AIService {
     }
 
     try {
-      // Use provider factory with auto-fallback (Groq → OpenRouter → OpenAI)
-      const result = await chatWithFallback({
+      // Cùng chuỗi model với bản chảy chữ; hỏng hết mới tới nhà cung cấp dự phòng (Groq → OpenRouter → OpenAI)
+      let chu = '';
+      for await (const t of chayChatFree(systemPrompt, [{ role: 'user', content: message }], { khiXong: (d) => { if (!context.userId) ghiSoKhach(d); } })) chu += t;
+      const result = chu ? { text: chu } : await chatWithFallback({
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: message },
@@ -1408,11 +1425,9 @@ export class AIService {
     const soAnh = context.images?.length ?? 0;
     const soTep = context.documents?.length ?? 0;
     const coTep = soAnh + soTep > 0;
-    const chonTep = chonBacChoTep(
-      context.model,
-      coTep,
-      coTep && resolveChatModel(context.model).tier === 'default' ? await isProEffective(context.userId) : false,
-    );
+    const luot = context.luot ?? await moLuotChat(context.userId, context.model, coTep);
+    const chonTep = { bac: luot.bac, lyDo: luot.nang ? 'nang_bac_tep' as const : luot.tuChoi ? 'pro_required' as const : undefined };
+    const cho = luot.cho;
     const selected = resolveChatModel(chonTep.bac);
 
     /*
@@ -1433,66 +1448,41 @@ export class AIService {
     if (meta) { meta.requested = selected.id; meta.effective = selected.id; meta.fellBack = false; }
     if (meta && chonTep.lyDo === 'nang_bac_tep') meta.reason = 'nang_bac_tep';
     if (meta && chonTep.lyDo === 'pro_required') {
-      // Báo như một lượt Pro 2 bị hạ bậc: client đã có sẵn câu "… cần tài khoản Pro — lượt này dùng CuongMini 3.11".
-      meta.requested = BAC_DOC_TEP; meta.effective = DEFAULT_CHAT_MODEL_ID; meta.fellBack = true; meta.reason = 'pro_required';
+      // App cũ không có màn hết lượt: báo như một lượt bị hạ bậc, client đã có sẵn câu "… cần tài khoản Pro — lượt này dùng CuongMini 3.11".
+      meta.requested = luot.tuChoi!.model; meta.effective = DEFAULT_CHAT_MODEL_ID; meta.fellBack = true; meta.reason = 'pro_required';
     }
 
-    if (selected.tier === 'claude') {
-      // Pro/Pro 2/Max are a Pro perk. Non-Pro (incl. guests) silently get the
-      // default model back + a 'pro_required' signal so the UI reverts the
-      // picker and can nudge them to upgrade.
-      const allowPro = await isProEffective(context.userId);
-      if (!allowPro) {
-        if (meta) { meta.fellBack = true; meta.effective = DEFAULT_CHAT_MODEL_ID; meta.reason = 'pro_required'; }
-      } else {
+    if (meta && cho) meta.luot = cho;
+    if (selected.tier === 'claude' && cho) {
+      let daNhaChu = false;
+      try {
         /*
-         * 10/11/2026 — bậc Claude đi THEO THỨ TỰ: gwai (Claude RẺ ~16×) → cổng chính hãng (LỚP LÙI, trần 30$/ngày)
-         *   → Groq (CuongMini 3.11). gwai dùng cùng model của bậc (haiku/sonnet/opus-5-5) qua tuyến /v1/messages
-         *   (`streamClaudeChat` tự trỏ gwai qua `congAnthropic`). Ảnh + PDF gửi dạng khối gốc; kiểm hình + vẽ lại
-         *   (`kiemVaSuaHinh`) sau khi chữ chảy hết. Lỗi TRƯỚC chữ đầu ⇒ lùi lớp kế; đã chảy chữ rồi mới gãy ⇒ giữ
-         *   phần đã có (không lặp lại qua lớp sau).
+         * Bậc Pro / Pro 2 / Max (23/12/2026): gwai → modelapi → chính hãng nếu còn tiền → CuongMini 3.11. Lỗi TRƯỚC chữ đầu ⇒ lùi lớp kế; đã chảy
+         * chữ rồi mới gãy ⇒ giữ phần đã có. gwai nhận ảnh + PDF dạng khối gốc; modelapi nhận ảnh, còn PDF thì rút chữ ở máy chủ.
          */
-        const userContent = await buildUserContent(message, context.images, context.documents, true, docCharBudget(selected.id));
-        const claudeMessages: ClaudeMessage[] = [...history, { role: 'user', content: userContent }];
-        const bacModel = modelChinhHangCuaBac(selected.id as MaBacClaude);
-
-        // ── Lớp 1: gwai (Claude rẻ). Bỏ qua nếu gwai chưa cấu hình hoặc cầu dao đang mở. ──
-        const gwaiBat = !ramboDangNghi() && !!congAgent();
-        if (gwaiBat) {
-          let streamed = '';
-          const loc = taoBoLocCheck();
-          try {
-            for await (const phan of streamClaudeChat({ model: bacModel, system: systemPrompt, messages: claudeMessages, signal: context.signal })) {
-              streamed += phan;
-              const hien = loc.day(phan);
-              if (hien) yield hien;
-            }
-            const conLai = loc.xong();
-            if (conLai) yield conLai;
-            if (!streamed.trim()) throw new Error('empty gwai claude stream');
-            baoRamboOk();
-            let ketQua = goKhoiCheck(streamed);
-            for await (const p of this.kiemVaSuaHinh(streamed, bacModel, systemPrompt, context.userId!)) {
-              if (p.loai === 'xong') ketQua = p.text;
-              else yield p.phan;
-            }
-            if (sessionId) { await this.saveAssistantAndTrack(sessionId, ketQua, meta); this.ghiChiPhiChat(context, meta, message, ketQua); }
-            return;
-          } catch (err) {
-            if (streamed) {
-              const ketQua = goKhoiCheck(streamed);
-              if (sessionId) { await this.saveAssistantAndTrack(sessionId, ketQua, meta); this.ghiChiPhiChat(context, meta, message, ketQua); }
-              logger.warn('[web-chat] gwai gãy giữa chừng — giữ phần đã có', { model: selected.id, error: err instanceof Error ? err.message : String(err) });
-              return;
-            }
-            if (context.signal?.aborted) return; // khách đã đi — không phải gwai hỏng, không lùi
-            baoRamboHong();
-            logger.warn('[web-chat] gwai lỗi trước chữ đầu — lùi cổng chính hãng', { model: selected.id, error: err instanceof Error ? err.message : String(err) });
-            // rơi xuống cổng chính hãng bên dưới
-          }
+        const bac = selected.id as MaBacClaude;
+        const tinCho = async (goc: boolean): Promise<ClaudeMessage[]> => [...history, { role: 'user', content: await buildUserContent(message, context.images, context.documents, goc, docCharBudget(bac)) }];
+        const claudeMessages = await tinCho(true);
+        const giu: { tinChu?: Promise<ClaudeMessage[]>; dung?: DungThat } = {};
+        let streamed = '';
+        const loc1 = taoBoLocCheck();
+        const g1 = chayChuoi(diemCuaBac(bac), {
+          system: systemPrompt, messages: (d) => (d.cong === 'gwai' || !soTep ? claudeMessages : (giu.tinChu ??= tinCho(false))),
+          maxTokens: maxTokensCuaBac(bac), choChuDauMs: 60_000, signal: context.signal, khiXong: (d) => { giu.dung = d; },
+        }, (d, e, n) => logger.warn('[web-chat] cổng lỗi, lùi lớp kế', { bac, cong: d.cong, model: d.model, daChay: n, error: e instanceof Error ? e.message : String(e) }));
+        let r1 = await g1.next();
+        while (!r1.done) { streamed += r1.value; daNhaChu = true; const hien = loc1.day(r1.value); if (hien) yield hien; r1 = await g1.next(); }
+        const con1 = loc1.xong(); if (con1) yield con1;
+        if (streamed) {
+          let ketQua = goKhoiCheck(streamed); let usd = giu.dung?.usd ?? 0;
+          if (!context.signal?.aborted) for await (const p of this.kiemVaSuaHinh(streamed, bac, systemPrompt, context.userId!, (u) => { usd += u; })) { if (p.loai === 'xong') ketQua = p.text; else yield p.phan; }
+          cho.chot(usd);
+          if (sessionId) { await this.saveAssistantAndTrack(sessionId, ketQua, meta); this.ghiChiPhiChat(context, meta, message, ketQua, usd); }
+          return;
         }
+        if (context.signal?.aborted) return; // khách đã đi trước chữ đầu: không lùi, không trừ lượt (xem `finally`)
 
-        // ── Lớp 2: cổng chính hãng (reserve, trần 30$/ngày). Trần hết / lỗi ⇒ Groq. ──
+        // ── Lớp cuối của bậc: cổng chính hãng. Key hết tiền đã bị kho key đánh dấu ⇒ bỏ qua ngay, không chờ lỗi. ──
         const lyDo = await chatChinhHangSanSang(context.userId);
         if (lyDo) {
           logger.warn('[web-chat] cổng chính hãng không dùng được — lùi CuongMini 3.11', { lyDo, model: selected.id });
@@ -1510,7 +1500,7 @@ export class AIService {
             });
             let r = await g.next();
             while (!r.done) {
-              streamed += r.value;
+              streamed += r.value; daNhaChu = true;
               const hien = loc.day(r.value);
               if (hien) yield hien;
               r = await g.next();
@@ -1521,14 +1511,16 @@ export class AIService {
             const usd = r.value.usd;
             // Kiểm hình bằng SỐ sau khi chữ đã chảy hết; sai thì vẽ lại (cùng cổng chính hãng).
             let ketQua = goKhoiCheck(streamed);
-            for await (const p of this.kiemVaSuaHinh(streamed, r.value.model, systemPrompt, context.userId!)) {
+            for await (const p of this.kiemVaSuaHinh(streamed, bac, systemPrompt, context.userId!)) {
               if (p.loai === 'xong') ketQua = p.text;
               else yield p.phan;
             }
+            cho.chot(usd);
             if (sessionId) { await this.saveAssistantAndTrack(sessionId, ketQua, meta); this.ghiChiPhiChat(context, meta, message, ketQua, usd); }
             return;
           } catch (err) {
             if (streamed) {
+              cho.chot();
               const ketQua = goKhoiCheck(streamed);
               if (sessionId) { await this.saveAssistantAndTrack(sessionId, ketQua, meta); this.ghiChiPhiChat(context, meta, message, ketQua); }
               logger.warn('[web-chat] luồng chính hãng gãy giữa chừng — giữ phần đã có', { model: selected.id, error: err instanceof Error ? err.message : String(err) });
@@ -1540,6 +1532,9 @@ export class AIService {
             // fall through to Groq default
           }
         }
+      } finally {
+        // Đã `chot` ở trên thì hai lời gọi này không làm gì. Bấm Dừng khi chữ đã ra ⇒ vẫn tính một câu; lỗi, huỷ trước chữ đầu, lùi về 3.11 ⇒ trả lượt.
+        if (daNhaChu) cho.chot(); else cho.tra();
       }
     }
 
@@ -1703,9 +1698,10 @@ export class AIService {
    */
   private async *kiemVaSuaHinh(
     thoText: string,
-    model: string,
+    bac: MaBacClaude,
     systemPrompt: string,
     userId: number,
+    themUsd?: (usd: number) => void,
   ): AsyncGenerator<{ loai: 'phan'; phan: ChatStreamPart } | { loai: 'xong'; text: string }, void, unknown> {
     const TOI_DA_SUA = 3;
     let text = thoText;
@@ -1740,7 +1736,7 @@ export class AIService {
       };
 
       try {
-        const svgMoi = await this.veLaiHinh(h.svg, loi, model, systemPrompt, userId);
+        const svgMoi = await this.veLaiHinh(h.svg, loi, bac, systemPrompt, themUsd);
         if (!svgMoi) continue;
         const conLai = kiemHinh(svgMoi, h.diemTrongLoiGiai, h.rangBuoc).loi;
         if (conLai.length >= loi.length) {
@@ -1763,9 +1759,9 @@ export class AIService {
   private async veLaiHinh(
     svgCu: string,
     loi: string[],
-    model: string,
+    bac: MaBacClaude,
     systemPrompt: string,
-    userId: number,
+    themUsd?: (usd: number) => void,
   ): Promise<string | null> {
     const yeuCau =
       'Hình SVG dưới đây đã được kiểm lại bằng toạ độ và SAI. Các lỗi đo được:\n\n'
@@ -1776,17 +1772,11 @@ export class AIService {
       + '- Nhớ: viewBox phải chứa TRỌN hình kể cả vành đường tròn; nhãn cách nhau ≥ 14 đơn vị.\n\n'
       + '```svg\n' + svgCu + '\n```';
 
-    // 09/11/2026: vẽ lại cũng đi cổng Anthropic chính hãng (cùng model của bậc, sổ `web_chat`) — không modelapi.
-    const { goiVanBanChinhHang } = await import('./agent/anthropicChinhHang/dinhTuyen.js');
-    const traVe = (await goiVanBanChinhHang({
-      model,
-      hang: 'free',
-      system: systemPrompt,
-      messages: [{ role: 'user', content: yeuCau }],
-      maxTokens: 4000,
-      userId,
-      viec: 'web_chat',
-    })).text;
+    // Vẽ lại đi đúng chuỗi cổng của bậc (23/12/2026; trước đó chỉ gọi cổng chính hãng, hết tiền là hình sai nằm nguyên).
+    let traVe = '';
+    for await (const t of chayChuoi(diemCuaBac(bac), {
+      system: systemPrompt, messages: [{ role: 'user', content: yeuCau }], maxTokens: 6000, choChuDauMs: 60_000, khiXong: (d) => themUsd?.(d.usd),
+    })) traVe += t;
 
     const m = /<svg[\s\S]*<\/svg>/.exec(traVe);
     return m ? m[0] : null;

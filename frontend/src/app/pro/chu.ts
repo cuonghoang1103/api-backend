@@ -45,14 +45,14 @@ const VI = {
       // ⚠️ Phải nói rõ hai giới hạn thật của key, bỏ đi là quảng cáo sai: web được ưu tiên (`canh` đóng key con khi key chính
       // chạm 70% cửa sổ 5 giờ) và mỗi key có hạn mức riêng mỗi cửa sổ (canh/han-muc.json).
       { title: 'CuongMini trên Terminal — CuongMini CLI', desc: 'Cài CuongMini CLI bằng một dòng lệnh, gõ cuongmini trong thư mục dự án — AI đọc, sửa code và chạy lệnh ngay trong terminal, không cần mở trình duyệt. Pro dùng được luôn, hạn mức chung một ví với app. Key OpenCode cũ vẫn chạy tới hết hạn; key cá nhân có hạn mức riêng theo chu kỳ và tạm nhường lượt cho web khi web tải nặng.', badge: 'Chỉ Pro' },
-      { title: 'Chọn model theo việc', desc: 'Sonnet 5 (mặc định, rẻ nhất), CuongMini Max 5 (Opus 5) cho việc khó, hoặc GPT khi cần ý kiến thứ hai. Nhãn ghi rõ giá đo thật của từng model.' },
+      { title: 'Chọn model theo việc', desc: 'Model nhẹ cho việc hằng ngày, model mạnh cho việc khó, đổi ngay giữa cuộc. Nhãn ghi rõ mức tốn của từng model.' },
     ] },
     { ten: 'Ứng dụng di động', mo: 'iOS · Android — cùng một tài khoản Pro', items: [
       { title: 'Mọi tính năng Pro trên điện thoại', desc: 'Đăng nhập cùng tài khoản là có đủ quyền Pro trên app — không phải mua riêng, không giới hạn số thiết bị.' },
     ] },
     { ten: 'Học tập', mo: 'Academy · Code Lab · phòng thi', items: [
       { title: 'Toàn bộ khoá học', desc: 'Mở mọi khoá, không cần nhập mã kích hoạt.', can: 'proMoThemKhoa' },
-      { title: 'Gia sư AI trong bài học', desc: 'Hỏi ngay giữa bài: giải thích đoạn đang đọc, cho ví dụ khác, chữa chỗ chưa hiểu.' },
+      { title: 'CuongMini Pro, Pro 2 và Max không giới hạn câu', desc: 'Dùng ở khung chat và ngay trong bài học: giải thích đoạn đang đọc, cho ví dụ khác, đọc ảnh và tệp. Tài khoản thường có 20 câu Pro, 20 câu Pro 2 và 10 câu Max mỗi ngày; CuongMini 3.11 ai cũng dùng được.' },
       { title: 'Hỏi CuongMini khi thi', desc: 'Trong phòng thi /exam, hỏi AI về đúng câu đang làm — giải thích vì sao sai, không chỉ đáp án.', badge: 'Ít người biết' },
       { title: 'Code Lab: AI kèm + AI giải thích', desc: 'AI kèm từng bước khi bí, và giải thích vì sao mã của bạn chạy sai thay vì chỉ báo lỗi.', badge: 'Ít người biết' },
     ] },
@@ -113,14 +113,14 @@ const EN: typeof VI = {
       { title: 'Coding mode', desc: 'An agent that reads and edits code on your machine: read/write files, grep, glob, git diff, commit, open pull requests.', badge: 'Pro only' },
       { title: 'Commands & background jobs', desc: 'The agent runs commands, watches background processes and hands big jobs to sub-agents.' },
       { title: 'CuongMini in the terminal — CuongMini CLI', desc: 'Install CuongMini CLI with one command and type cuongmini in your project folder — the AI reads and edits code and runs commands right in the terminal. Included with Pro, sharing one allowance with the app. Older OpenCode keys keep working until they expire; personal keys have their own allowance per cycle and step aside while the site is under heavy load.', badge: 'Pro only' },
-      { title: 'Pick a model for the job', desc: 'Sonnet 5 (default, cheapest), CuongMini Max 5 (Opus 5) for hard problems, or GPT for a second opinion. Labels show the measured price of each model.' },
+      { title: 'Pick a model for the job', desc: 'A light model for everyday work, a stronger one for hard problems, switched mid-conversation. Labels show how much each one uses.' },
     ] },
     { ten: 'Mobile apps', mo: 'iOS · Android — the same Pro account', items: [
       { title: 'Every Pro feature on your phone', desc: 'Log in with the same account and the app has your Pro benefits — nothing extra to buy, no device limit.' },
     ] },
     { ten: 'Learning', mo: 'Academy · Code Lab · exam room', items: [
       { title: 'Every course', desc: 'All courses open, no activation code.', can: 'proMoThemKhoa' },
-      { title: 'AI tutor inside lessons', desc: 'Ask in the middle of a lesson: explain this passage, give another example, clear up what is confusing.' },
+      { title: 'Unlimited CuongMini Pro, Pro 2 and Max', desc: 'In the chat and right inside lessons: explain this passage, give another example, read images and files. Free accounts get 20 Pro, 20 Pro 2 and 10 Max questions a day; CuongMini 3.11 is open to everyone.' },
       { title: 'Ask CuongMini during exams', desc: 'In /exam, ask about the exact question you are on — why an answer is wrong, not just which one is right.', badge: 'Easy to miss' },
       { title: 'Code Lab: AI coach + AI explanations', desc: 'Step-by-step coaching when you are stuck, and an explanation of why your code fails rather than just the error.', badge: 'Easy to miss' },
     ] },

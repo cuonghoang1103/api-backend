@@ -114,7 +114,7 @@ function parse(raw: string, want: CharFacts[]): Map<string, HanziEnrichment> {
 export async function enrichChars(userId: number, items: CharFacts[]): Promise<Map<string, HanziEnrichment>> {
   if (!items.length) return new Map();
   if (!isAiAvailable('bulk_gen')) throw new BadRequestError('AI đang tắt — không sinh được lúc này.');
-  if (!(await checkTokenQuota(userId))) throw new BadRequestError('Đã hết hạn mức token hôm nay.');
+  if (!(await checkTokenQuota(userId))) throw new BadRequestError('Hôm nay bạn đã dùng hết hạn mức AI, sáng mai có lại.');
 
   const { system, user } = buildPrompt(items);
   let raw = '';

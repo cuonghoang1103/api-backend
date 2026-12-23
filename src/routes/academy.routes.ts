@@ -565,7 +565,7 @@ router.post('/advisor', authenticate, async (req: any, res: Response<ApiResponse
     const question = String(req.body?.question || '').trim();
     if (!question) throw new AppError('Thiếu câu hỏi.', 400);
     if (question.length > 2000) throw new AppError('Câu hỏi quá dài (tối đa 2000 ký tự).', 400);
-    if (!(await checkTokenQuota(req.userId))) throw new AppError('Bạn đã dùng hết hạn mức AI hôm nay.', 429, 'AI_HET_HAN_MUC');
+    if (!(await checkTokenQuota(req.userId))) throw new AppError('Hôm nay bạn đã dùng hết hạn mức AI, sáng mai có lại.', 429, 'AI_HET_HAN_MUC');
 
     const facultyId = String(req.body?.facultyId || '').trim();
     const majorId = String(req.body?.majorId || '').trim();

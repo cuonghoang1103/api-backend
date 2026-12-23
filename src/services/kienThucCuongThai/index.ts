@@ -108,8 +108,8 @@ function dungCotLoi(boGia: boolean): string {
     `Trang của một developer, chia sẻ và cùng luyện: khoá học tự soạn (lập trình, DevOps, AI) từ số 0 tới chuyên sâu, có video, lab, dự án (${L.khoaHoc}); Academy theo các môn ngành Kỹ thuật phần mềm Đại học FPT (${L.academy}); Code Lab chấm bài tự động (${L.codeLab}); phòng thi đề FE/PE các kỳ trước (${L.phongThi}); lộ trình (${L.lotrinh}); ngoại ngữ, luyện phỏng vấn, CV; trợ lý AI CuongMini (${L.chatAi}, VS Code/Cursor, CLI). Một tài khoản dùng chung cho web, app máy tính, CT Work, CT Language.`,
     // [pro]
     boGia
-      ? 'Một số tính năng (gia sư AI trong bài, AI trong phòng thi/Code Lab, AI cho CV/phỏng vấn, hạn mức AI cao hơn, mọi khoá Academy) dành cho tài khoản Pro; Pro dùng chung web và app.'
-      : `Gói Pro (${L.pro}): mở mọi khoá Academy, gia sư AI trong bài, AI trong phòng thi và Code Lab, AI cho CV/phỏng vấn/ngoại ngữ, hạn mức AI cao hơn; dùng chung web và app. Mua trên web bằng PayOS, chuyển khoản QR hoặc ví điểm; KHÔNG tự động gia hạn.`,
+      ? 'Một số tính năng (AI trong phòng thi/Code Lab, AI cho CV/phỏng vấn, CuongMini Pro/Max không giới hạn câu, mọi khoá Academy) dành cho tài khoản Pro; Pro dùng chung web và app.'
+      : `Gói Pro (${L.pro}): mở mọi khoá Academy, CuongMini Pro/Max không giới hạn câu, AI trong phòng thi và Code Lab, AI cho CV/phỏng vấn/ngoại ngữ; dùng chung web và app. Mua trên web bằng PayOS, chuyển khoản QR hoặc ví điểm; KHÔNG tự động gia hạn.`,
     '',
     '## Ứng dụng',
     // [about] [ctl] [ctc]
@@ -159,7 +159,7 @@ function dungChiTiet(boGia: boolean): string {
     '## CuongMini — trợ lý AI của trang',
     // [about] [aicode] · bậc chat: src/services/ai.service.ts › CHAT_MODELS + isProEffective — KHÔNG ghi tên model thật.
     '- Một trợ lý ở nhiều nơi: AI Chat trên web (/chat), agent lập trình trong VS Code/Cursor (/ai-code), CLI trong terminal (/cli), khung Ask AI trong CT Work, gia sư trong CT Language. Với code: đọc, sửa, chạy lệnh và hỏi trước khi làm.',
-    '- AI Chat: bậc CuongMini 3.11 miễn phí; các bậc CuongMini Pro / Pro 2 / Max và gửi kèm ảnh, PDF dành cho tài khoản Pro.',
+    '- Chọn model CuongMini (khung chat và khung hỏi trong bài học): 3.11 ai cũng dùng được, khách chưa đăng nhập hỏi ở khung chat. Đăng nhập, xác thực email: mỗi ngày 20 câu CuongMini Pro, 20 câu Pro 2, 10 câu Max, tính lại lúc 0 giờ. Tài khoản Pro: không giới hạn câu. Gửi ảnh, PDF thì dùng Pro 2 trở lên.',
     boGia
       ? '- Cài extension và CLI miễn phí; phần AI Code dùng hạn mức của tài khoản (tài khoản Pro hoặc key terminal).'
       : '- Cài extension và CLI miễn phí; phần AI Code dùng hạn mức của tài khoản — gói Pro hoặc key terminal (xin ở /llm-key, mua ở /shop).',

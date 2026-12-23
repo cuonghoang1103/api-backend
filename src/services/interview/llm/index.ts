@@ -1099,12 +1099,13 @@ async function chayLlm(opts: LlmCompleteOpts): Promise<LLMResult> {
  * thuộc vào việc có ai đó nhớ đặt một biến môi trường hay không. Giờ thì
  * KHÔNG: không đặt gì cũng có trần.
  *
- * Người dùng Pro được trần rộng gấp hơn ba lần — họ trả tiền, và một buổi học
- * hay một buổi phỏng vấn thử dài hơi không được phép chạm trần. Muốn tắt hẳn
- * thì đặt `INTERVIEW_DAILY_TOKEN_CAP=0`.
+ * 23/12/2026: 300 nghìn / 1 triệu → 1,5 triệu / 5 triệu. Một câu hỏi về bài học nay đọc 5–10 nghìn token, nên trần cũ chỉ đủ 30–50 câu một ngày;
+ * chủ web chốt trần chỉ để chặn phá, người học bình thường không được chạm. Muốn tắt hẳn thì đặt `INTERVIEW_DAILY_TOKEN_CAP=0`.
  */
-const DEFAULT_DAILY_TOKEN_CAP = 300_000;
-const DEFAULT_DAILY_TOKEN_CAP_PRO = 1_000_000;
+const DEFAULT_DAILY_TOKEN_CAP = 1_500_000;
+const DEFAULT_DAILY_TOKEN_CAP_PRO = 5_000_000;
+/** Câu báo khi chạm trần, một chỗ cho mọi tính năng dùng `checkTokenQuota`. */
+export const CAU_HET_HAN_MUC_AI = 'Hôm nay tài khoản này đã dùng AI rất nhiều nên hạn mức trong ngày đã hết, sáng mai có lại. Bạn vẫn hỏi được CuongMini 3.11 ở khung chat.';
 
 const tranDatTay = (): number => { const v = process.env.INTERVIEW_DAILY_TOKEN_CAP; return v !== undefined && v !== '' ? Number(v) : NaN; };
 /** Chủ web đặt trần = 0: không trần token, và cũng không xếp hàng. */

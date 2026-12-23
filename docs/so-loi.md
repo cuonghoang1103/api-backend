@@ -5164,3 +5164,17 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** luật đó chỉ áp khi câu hỏi trỏ vào trang; `ai.service.ts › luatHaiLoaiCauHoi` tách kiến thức chung khỏi dữ kiện về web; `search/khoaTheoChuDe.ts` tự tìm khoá, bài, mô phỏng, đề, lộ trình theo chủ đề và đưa link thật; model 3.11 chọn lại theo số đo, hạn chờ chữ đầu 15 giây, hỏng thì sang model khác trong cùng lượt.
 - **Ảnh hưởng:** khách và tài khoản thường dùng khung nổi từ 21/12/2026. Khách chung một mạng (lớp học) còn bị chặn sau 500 câu/ngày cho cả mạng; nay đếm theo người.
 - **Bài học:** luật "không có thì nói không có" phải ghi rõ áp cho loại câu hỏi nào. Trước khi đổ cho model yếu, dựng lại đúng prompt rồi bỏ từng khối mà so.
+
+## 24/12/2026 — Cổng Claude thứ nhất lỗi một cái là người dùng Pro rơi xuống CuongMini 3.11 (LUIBAC2412)
+- **Triệu chứng:** chọn CuongMini Pro, Pro 2 hay Max mà nhận câu trả lời của 3.11; hình vẽ sai trong câu trả lời không được vẽ lại.
+- **Nguyên nhân:** `ai.service.ts` chỉ có hai lớp cho ba bậc đó: gwai rồi cổng Anthropic chính hãng. Key chính hãng đã hết tiền nên lớp hai không còn, mà không có gì báo. `veLaiHinh` chỉ gọi cổng chính hãng.
+- **Cách sửa:** `src/services/cuongMini/chuoiBac.ts`: gwai → modelapi (model chọn theo số đo) → chính hãng nếu còn key có tiền → 3.11, dùng chung cho khung chat, gia sư bài học và vẽ lại hình. Cổng báo quá nhanh (429) thì nhóm model đó nghỉ ngắn, có ghi log để đếm.
+- **Ảnh hưởng:** mọi lượt của Pro trong lúc gwai lỗi hoặc báo 429 từ khi key chính hãng hết tiền; không có số liệu vì log cũ không đếm.
+- **Bài học:** lớp dự phòng phải được thử định kỳ như lớp chính. Hai cổng Claude đều có trần theo phút (đo: khoảng 10 câu dồn dập là 429), nên luôn cần một lớp thuộc nhóm model khác.
+
+## 24/12/2026 — Redis tắt thì khung chat treo thay vì bỏ qua bước đếm (REDISTREO2412)
+- **Triệu chứng:** chưa gặp trên web thật; lộ ra khi chạy test không có Redis: câu hỏi thứ hai trở đi không bao giờ có trả lời.
+- **Nguyên nhân:** `src/services/quota.service.ts › getRedis` coi client "đang mở" là dùng được. Lúc Redis tắt, node-redis vẫn ở trạng thái mở trong khi nối lại, lệnh nằm trong hàng đợi mãi; đoạn "Redis hỏng thì cho qua" không bao giờ chạy tới.
+- **Cách sửa:** chỉ trả client khi đã sẵn sàng, chờ tối đa 1,5 giây, sau đó 5 giây báo hỏng ngay.
+- **Ảnh hưởng:** nếu Redis chết thì mọi câu hỏi ở khung chat sẽ treo tới khi nó sống lại.
+- **Bài học:** đường "hỏng thì cho qua" phải có test với dịch vụ thật sự tắt.

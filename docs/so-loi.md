@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Khoá RAG Chương 6 — tệp câu trả lời ghi sẵn để lộ 57 câu của phần khoá, và giám khảo trả lời bậy bị hiểu là "không có" (RAGCH62412)
+- **Triệu chứng:** `data/answers.json` trong gói tải về chứa nguyên văn 57 câu hỏi khoá; thêm ba câu khoá nằm làm ví dụ trong bài 0.2 và 2.3. `judge()` nhận "12", "[]", "2026" thì trả danh sách trống như khi mô hình nói "0". Nhật ký ghi 80 ký tự đầu câu trả lời của mô hình, có thể chứa chuyện riêng của người hỏi. Bài 6.1 và 6.5 kết luận khác bảng số ngay phía trên.
+- **Nguyên nhân:** `content/courses/rag-vector-search/_du-lieu/ghi_cau.py` luôn ghi kèm câu hỏi; `_ma.mjs` (JUDGE, RETRIEVE) lọc số ngoài danh sách rồi quên hỏi "còn lại gì không", và ghi cả lời báo lỗi vào nhật ký.
+- **Cách sửa:** chỉ ghi câu hỏi của phần tập; `_kiem.mjs` so từng câu khoá với mọi tệp của khoá và chỉ báo số lượng; chỉ số `0` thật mới là "không có", câu nêu số điều thì không tin "không có"; nhật ký chỉ ghi loại lỗi; `judge` chờ 3 giây; thêm phép tính giá thật và mục "khi nào đừng dùng". 17 test, 16 kiểu phá đều đỏ.
+- **Ảnh hưởng:** Chương 6 chưa lên production. Ba câu khoá trong bài 0.2 và 2.3 có thể đã lên theo các lượt gộp trước.
+- **Bài học:** tệp đệm hay tệp ghi sẵn cũng là nơi lộ dữ liệu; phép kiểm phải so chính dữ liệu cần giấu, đừng tin là mình đã để riêng.
+
 ### 24/12/2026 — Khoá RAG Chương 5 — bộ thêm dấu biến câu tiếng Anh thành "what is thể", và hàm tìm kiếm chạy ALTER TABLE (RAGCH52412)
 - **Triệu chứng:** mười câu tiếng Anh: chỉ dùng vector tìm được 6, cách tìm mới còn 3. `Search(db)` với người dùng chỉ có quyền SELECT báo `must be owner of table pieces`. Bài 5.3 viết "không thêm được câu nào" trong khi bảng cho thấy RRF mất một câu. Test không đỏ khi bỏ việc thêm dấu, hay khi học cả từ tài liệu kín.
 - **Nguyên nhân:** `content/courses/rag-vector-search/_ma.mjs` (RESTORE, FIND, FULLTEXT): coi mọi câu không dấu là tiếng Việt gõ ẩu; `prepare_words` (ALTER TABLE, CREATE INDEX) gọi trong hàm khởi tạo của cách tìm.

@@ -280,9 +280,9 @@ print(as_rows[1])
 rest, single = store.get(others), store.get(as_rows)
 whole = store.get([p.full for p in tables])
 for text, table, row in (
-    ("Tài xế xe tải chạy đêm được phụ cấp bao nhiêu một đêm?", 0, 1),
+    ("Nhân viên kho có được phụ cấp điện thoại không?", 0, 2),
     ("Tổng đài được phụ cấp điện thoại bao nhiêu?", 0, 3),
-    ("Nhân viên đi công tác Đà Nẵng được bao nhiêu tiền ăn một ngày?", 1, 6),
+    ("Trưởng bộ phận đi Cần Thơ được ở khách sạn bao nhiêu tiền?", 1, 6),
     ("Trưởng bộ phận đi Hà Nội được ở khách sạn bao nhiêu tiền?", 1, 5),
 ):
     q = model().questions([text])[0]

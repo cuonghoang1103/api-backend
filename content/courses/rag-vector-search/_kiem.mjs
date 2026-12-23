@@ -54,6 +54,17 @@ for (const s of khoa.sections) for (const l of s.lessons) {
     if (/\b(answer|option|đáp án|phương án)\s+[A-D]\b/i.test(q.explanation)) bao(l.slug, 'lời giải gọi chữ cái', q.question.slice(0, 60));
   }
 }
+// ─── phần khoá không được lộ ra ngoài locked.csv (chỉ báo số lượng, không in câu nào) ───
+{
+  const zip = fileURLToPath(new URL('../../../frontend/public/tai-lieu/rag-hoi-sao-mai-v1.zip', thu));
+  const doc = (ten) => { const x = spawnSync('unzip', ['-p', zip, `hoi-sao-mai/data/${ten}`], { encoding: 'utf8', maxBuffer: 1 << 26 }); if (x.status !== 0) { bao('không đọc được', ten); return ''; } return x.stdout; };
+  const chuan = (s) => s.normalize('NFC').toLowerCase().replace(/\s+/g, ' ');
+  const cot = (csv) => csv.trim().split('\n').slice(1).map((d) => chuan(d.split(';').at(-1).replace(/^"|"\r?$|\r$/g, ''))).filter((x) => x.length > 12);
+  const tap = new Set(cot(doc('questions.csv'))); const khoaCau = cot(doc('locked.csv')).filter((x) => !tap.has(x));
+  if (khoaCau.length < 40) bao('phần khoá', 'chỉ đọc được', khoaCau.length, 'câu, phép kiểm này không đáng tin');
+  const noi = { 'answers.json trong zip': doc('answers.json'), ...Object.fromEntries(['_du-lieu/answers.json', '_ket-qua.json', '_ma.mjs', '_KE-HOACH.md', '../rag-vector-search.mjs', ...fs.readdirSync(thu).filter((x) => /^s\d\d.*\.mjs$/.test(x))].map((f) => [f, fs.readFileSync(new URL(f, thu), 'utf8')])) };
+  for (const [f, nd] of Object.entries(noi)) { const s = chuan(nd); const n = khoaCau.filter((c) => s.includes(c)).length; if (n) bao('phần khoá bị lộ', f, `${n} câu`); }
+}
 // ─── khối mã + phần thực hành ───
 const { KHOI, KHOI_MA, BAI } = await import('./_chung.mjs');
 const PY = process.argv.includes('--py') ? process.argv[process.argv.indexOf('--py') + 1] : 'python3';

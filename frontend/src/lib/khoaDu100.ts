@@ -16,6 +16,7 @@
  * discrete-mathematics (31 bài chương 1–8 chưa video), multiplatform-mobile-app-development (10), programming-fundamentals (9.0a).
  * 23/12/2026 soát lại, tính cả bài CHỮ chưa có video: thêm java-core-chuyen-sau, linux-bash, operating-systems, prisma-orm, programming-fundamentals, software-testing.
  * 23/12/2026 lên XANH 13 khoá (đếm trên web thật: video giọng mới đủ, mọi chương nội dung có quiz và Code Lab, có đề thi). Cùng ngày thêm object-oriented-programming, testing, api-design (bổ sung Code Lab và đề thi, soát độc lập hai lượt).
+ * Lượt mười hai: thêm aws-devops-pro; GỠ software-development-project (bài 3.11 sơ đồ trạng thái mới soạn, chưa video), có video thì gắn lại.
  * GỠ prn212 (bài 8.1 EF Core chưa video). Chưa gắn: discrete-mathematics (còn 29 bài), multiplatform-mobile-app-development (3), web-development-project (2).
  */
 export type MauDone = 'xanh' | 'do';
@@ -52,6 +53,7 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   // ── 🔴 Đủ video giọng mới + slide, còn bổ sung bài tập / đề (soát lại toàn bộ 23/12/2026 bằng kiem-done-khoa.mjs + kiểm bài chữ) ──
   'academic-skills-for-university-success': { mau: 'do', ngay: '23/12/2026', ghiChu: '30/30 bài giảng có video giọng mới' },
   'agile-teamwork': { mau: 'do', ngay: '23/12/2026', ghiChu: '71/71 bài giảng có video giọng mới (đề thi có giờ để sau)' },
+  'aws-devops-pro': { mau: 'do', ngay: '23/12/2026', ghiChu: '56/56 bài giảng có video giọng mới' },
   'cloud-aws': { mau: 'do', ngay: '23/12/2026', ghiChu: '88/88 bài giảng có video giọng mới' },
   'communication-and-in-group-working-skills': { mau: 'do', ngay: '23/12/2026', ghiChu: '31/31 bài giảng có video giọng mới' },
   'computer-organization-and-architecture': { mau: 'do', ngay: '23/12/2026', ghiChu: '65/65 bài giảng có video giọng mới' },
@@ -82,7 +84,6 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'redis': { mau: 'do', ngay: '23/12/2026', ghiChu: '65/65 bài giảng có video giọng mới' },
   'socket-io': { mau: 'do', ngay: '23/12/2026', ghiChu: '55/55 bài giảng có video giọng mới' },
   'software-architecture-and-design': { mau: 'do', ngay: '23/12/2026', ghiChu: '96/96 bài giảng có video giọng mới' },
-  'software-development-project': { mau: 'do', ngay: '23/12/2026', ghiChu: '66/66 bài giảng có video giọng mới' },
   'spring-boot': { mau: 'do', ngay: '23/12/2026', ghiChu: '122/122 bài giảng có video giọng mới' },
   'tailwind-css': { mau: 'do', ngay: '23/12/2026', ghiChu: '55/55 bài giảng có video giọng mới' },
   'tieng-anh-ky-thuat-di-lam': { mau: 'do', ngay: '23/12/2026', ghiChu: '38/38 bài giảng có video giọng mới' },

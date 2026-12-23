@@ -9,7 +9,7 @@ export default walk('py-05-8', 'Dirty data: a checklist', 'Dữ liệu bừa b�
     '<p>Three, and one more after a phone call. Everything else is decoration, a total, or a question for a human.</p>',
     '<p>Ba, và thêm một sau một cuộc điện thoại. Còn lại là trang trí, là dòng tổng, hoặc là câu hỏi cho người thật.</p>'],
   [3, '1. Letters you cannot see', '1. Ký tự không nhìn thấy',
-    '<p>The third line is the word Huế, written with a letter and two separate marks. NFC joins them into one letter.</p>',
+    '<p>The third line is the word "Huế", written with a letter and two separate marks. NFC joins them into one letter.</p>',
     '<p>Dòng thứ ba là chữ Huế, viết bằng một chữ cái và hai dấu rời. NFC ghép chúng thành một chữ.</p>'],
   [4, '2. Numbers: agree first', '2. Con số: thống nhất trước',
     '<p>For Vietnamese money the function <code>amount_of</code> from Lesson 1.4 is enough, because there are no decimals.</p>',

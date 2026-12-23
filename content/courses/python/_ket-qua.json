@@ -1146,5 +1146,12 @@
    "$ python3 per_day.py\n4 (datetime.datetime(2026, 12, 23, 17, 30, tzinfo=datetime.timezone.utc), 'SM-7', 'delivered')\n{'2026-12-23': 1, '2026-12-24': 2}\n2026-12-01 2027-01-01 2028-02-01 2028-03-01",
    "$ python3 per_day.py\n4 (datetime.datetime(2026, 12, 23, 17, 30, tzinfo=datetime.timezone.utc), 'SM-7', 'delivered')\n{'2026-12-23': 1, '2026-12-24': 2}\n2026-12-01 2027-01-01 2028-02-01 2028-03-01"
   ]
+ },
+ "5-9-lab": {
+  "bam": "1cdc397849565f",
+  "ra": [
+   "$ python3 make_inbox.py\n6 files\n$ python3 merge.py\nINFO danang.csv: 3 rows, 1 skipped\nINFO hanoi.xlsx: 3 rows, 1 skipped\nERROR south/broken.xlsx: not an Excel file\nERROR south/cantho.csv: no header with code, day, amount\nINFO south/hcm.csv: 3 rows, 0 skipped\n4 good, 7 rejected, sum 2,430,000\n$ python3 show.py\n--- orders.csv\nfile,code,day,amount\ndanang.csv,SM-201,2026-12-03,1250000\nhanoi.xlsx,SM-101,2026-12-01,135000\nhanoi.xlsx,SM-102,2026-12-02,45000\nsouth/hcm.csv,SM-301,2026-12-05,1000000\n--- rejected.csv\nfile,row,reason,original\ndanang.csv,3,amount,SM-202 | 4/12/2026 | 12.5\ndanang.csv,5,day,SM-203 | 31/11/2026 | 20.000\nhanoi.xlsx,6,amount,SM-103 | 2026-12-02 | see mail\nsouth/broken.xlsx,,not an Excel file,\nsouth/cantho.csv,,\"no header with code, day, amount\",\nsouth/hcm.csv,3,duplicate of hanoi.xlsx,SM-101 | 2026-12-05 | 5000\nsouth/hcm.csv,4,other month,SM-302 | 2026-11-30 | 7000",
+   "$ python3 make_inbox.py\n6 files\n$ python3 merge.py\nINFO danang.csv: 3 rows, 1 skipped\nINFO hanoi.xlsx: 3 rows, 1 skipped\nERROR south/broken.xlsx: not an Excel file\nERROR south/cantho.csv: no header with code, day, amount\nINFO south/hcm.csv: 3 rows, 0 skipped\n4 good, 7 rejected, sum 2,430,000\n$ python3 show.py\n--- orders.csv\nfile,code,day,amount\ndanang.csv,SM-201,2026-12-03,1250000\nhanoi.xlsx,SM-101,2026-12-01,135000\nhanoi.xlsx,SM-102,2026-12-02,45000\nsouth/hcm.csv,SM-301,2026-12-05,1000000\n--- rejected.csv\nfile,row,reason,original\ndanang.csv,3,amount,SM-202 | 4/12/2026 | 12.5\ndanang.csv,5,day,SM-203 | 31/11/2026 | 20.000\nhanoi.xlsx,6,amount,SM-103 | 2026-12-02 | see mail\nsouth/broken.xlsx,,not an Excel file,\nsouth/cantho.csv,,\"no header with code, day, amount\",\nsouth/hcm.csv,3,duplicate of hanoi.xlsx,SM-101 | 2026-12-05 | 5000\nsouth/hcm.csv,4,other month,SM-302 | 2026-11-30 | 7000"
+  ]
  }
 }

@@ -82,7 +82,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Direct mapping maps each main-memory block to exactly one cache line — the simplest technique. NOTE: the source image marks D (None of the above), which is incorrect.</p></div><div class=\"ml-vi\"><p>Ánh xạ trực tiếp ánh xạ mỗi khối bộ nhớ chính vào đúng một dòng cache — kỹ thuật đơn giản nhất. LƯU Ý: ảnh gốc đánh dấu D (None of the above), điều này SAI.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Direct mapping maps each main-memory block to exactly one cache line — the simplest technique. </p></div><div class=\"ml-vi\"><p>Ánh xạ trực tiếp ánh xạ mỗi khối bộ nhớ chính vào đúng một dòng cache — kỹ thuật đơn giản nhất. </p></div>"
         },
         {
           "kind": "MCQ",

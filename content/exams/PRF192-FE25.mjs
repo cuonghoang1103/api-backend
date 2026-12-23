@@ -400,7 +400,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>C provides the standard library function strcpy(dest, src) specifically to copy string content, since character arrays cannot be assigned with &#39;=&#39;. Note: the source image for this question was clipped on the left margin (question stem and option text were cut off), so the exact wording is reconstructed from the visible fragments (&#39;...cpy function&#39;, &#39;...cmp function&#39;); strcpy is the standard, well-known correct answer to this classic question.</p></div><div class=\"ml-vi\"><p>Thư viện chuẩn C cung cấp hàm strcpy(dest, src) để sao chép nội dung chuỗi, vì mảng ký tự không thể gán bằng &#39;=&#39;. Lưu ý: ảnh gốc của câu này bị cắt mất lề trái (cả phần đề bài lẫn đáp án đều bị cắt chữ), nên nội dung chính xác được suy luận lại từ các đoạn chữ còn thấy được (&#39;...cpy function&#39;, &#39;...cmp function&#39;); strcpy là đáp án chuẩn, quen thuộc cho câu hỏi kinh điển này.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>C provides the standard library function strcpy(dest, src) specifically to copy string content, since character arrays cannot be assigned with &#39;=&#39;. </p></div><div class=\"ml-vi\"><p>Thư viện chuẩn C cung cấp hàm strcpy(dest, src) để sao chép nội dung chuỗi, vì mảng ký tự không thể gán bằng &#39;=&#39;. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1075,7 +1075,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>b = --a: a is pre-decremented to 3, then b=3 (a is now 3). c = a--: c takes the current value of a (3), then a is post-decremented to 2. Final: a=2, b=3, c=3, concatenated by the format string &quot;%d%d%d&quot; (no separators) as &quot;233&quot;. Note: the source image renders the -- operators with unusual spacing (&#39;- -a&#39; / &#39;a- -&#39;); this reading of pre/post-decrement is the one consistent with one of the given numeric answer choices.</p></div><div class=\"ml-vi\"><p>b = --a: a được giảm trước xuống 3, sau đó b=3 (a hiện là 3). c = a--: c nhận giá trị hiện tại của a (3), sau đó a giảm sau xuống 2. Kết quả: a=2, b=3, c=3, nối liền theo chuỗi định dạng &quot;%d%d%d&quot; (không có ký tự phân cách) thành &quot;233&quot;. Lưu ý: ảnh gốc hiển thị toán tử -- với khoảng cách bất thường (&#39;- -a&#39; / &#39;a- -&#39;); cách đọc là toán tử tăng/giảm trước/sau này là cách khớp với một trong các đáp án số cho sẵn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>b = --a: a is pre-decremented to 3, then b=3 (a is now 3). c = a--: c takes the current value of a (3), then a is post-decremented to 2. Final: a=2, b=3, c=3, concatenated by the format string &quot;%d%d%d&quot; (no separators) as &quot;233&quot;. </p></div><div class=\"ml-vi\"><p>b = --a: a được giảm trước xuống 3, sau đó b=3 (a hiện là 3). c = a--: c nhận giá trị hiện tại của a (3), sau đó a giảm sau xuống 2. Kết quả: a=2, b=3, c=3, nối liền theo chuỗi định dạng &quot;%d%d%d&quot; (không có ký tự phân cách) thành &quot;233&quot;. </p></div>"
         },
         {
           "kind": "MCQ",

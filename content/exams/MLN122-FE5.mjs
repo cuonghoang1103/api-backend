@@ -328,7 +328,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>In theory, stock has two types: common stock and preferred stock. NOTE: the source image itself has a formatting glitch where options A and B are verbatim identical (&#39;common stock and preferred stock&#39;) — this is a defect in the original exam, not a transcription error. Since A and B are both correct and identical, A is chosen as the representative answer.</p></div><div class=\"ml-vi\"><p>Về mặt lý thuyết, cổ phiếu gồm hai loại: cổ phiếu thường (phổ thông) và cổ phiếu ưu đãi. LƯU Ý: ảnh gốc bị lỗi trình bày khiến phương án A và B có nội dung giống hệt nhau (&#39;Cổ phiếu thường và cổ phiếu ưu đãi&#39;) — đây là lỗi của đề gốc, không phải lỗi phiên âm. Vì cả A và B đều đúng và giống nhau, chọn A làm đáp án đại diện.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In theory, stock has two types: common stock and preferred stock. Since A and B are both correct and identical, A is chosen as the representative answer.</p></div><div class=\"ml-vi\"><p>Về mặt lý thuyết, cổ phiếu gồm hai loại: cổ phiếu thường (phổ thông) và cổ phiếu ưu đãi. Vì cả A và B đều đúng và giống nhau, chọn A làm đáp án đại diện.</p></div>"
         },
         {
           "kind": "MCQ",

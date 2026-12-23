@@ -188,7 +188,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Stem is truncated/garbled. From the options, four (B-E) are capabilities of a performance-testing tool; Recovery testing is the odd one out, so it is the likely intended answer. Marked low confidence.</p></div><div class=\"ml-vi\"><p>Thân câu hỏi bị cắt/không rõ. Theo các phương án, bốn lựa chọn (B-E) là khả năng của công cụ kiểm thử hiệu năng; Kiểm thử phục hồi là lựa chọn khác biệt nên có thể là đáp án dự kiến. Đánh dấu độ tin cậy thấp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Stem is truncated/garbled. From the options, four (B-E) are capabilities of a performance-testing tool; Recovery testing is the odd one out, so it is the likely intended answer. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Thân câu hỏi bị cắt/không rõ. Theo các phương án, bốn lựa chọn (B-E) là khả năng của công cụ kiểm thử hiệu năng; Kiểm thử phục hồi là lựa chọn khác biệt nên có thể là đáp án dự kiến. Đánh dấu độ tin cậy thấp.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

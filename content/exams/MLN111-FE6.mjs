@@ -496,7 +496,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The curriculum states that dialectical materialism (chủ nghĩa duy vật biện chứng) serves as the theoretical core (hạt nhân lý luận) of the scientific worldview. The source image had &quot;B. Mác&quot; pre-ticked, which is wrong per the textbook&#39;s precise wording.</p></div><div class=\"ml-vi\"><p>Giáo trình khẳng định chủ nghĩa duy vật biện chứng đóng vai trò là hạt nhân lý luận của thế giới quan khoa học. Đáp án bị tô sẵn trong ảnh gốc (B. Mác) là SAI theo cách diễn đạt chính xác của giáo trình.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The curriculum states that dialectical materialism (chủ nghĩa duy vật biện chứng) serves as the theoretical core (hạt nhân lý luận) of the scientific worldview. Mác&quot; pre-ticked, which is wrong per the textbook&#39;s precise wording.</p></div><div class=\"ml-vi\"><p>Giáo trình khẳng định chủ nghĩa duy vật biện chứng đóng vai trò là hạt nhân lý luận của thế giới quan khoa học. Đáp án bị tô sẵn trong ảnh gốc (B. Mác) là SAI theo cách diễn đạt chính xác của giáo trình.</p></div>"
         },
         {
           "kind": "MCQ",

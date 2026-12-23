@@ -352,7 +352,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>This question repeats question 1 verbatim in the original paper. A state-dependent control object encapsulates a statechart and executes it: events come in, the statechart determines the next state, and the actions attached to the transition are fired.</p></div><div class=\"ml-vi\"><p>Câu này lặp lại nguyên văn câu 1 trong đề gốc. Đối tượng điều khiển phụ thuộc trạng thái đóng gói một statechart và THỰC THI nó: sự kiện đi vào, statechart xác định trạng thái kế tiếp, rồi các hành động gắn với chuyển tiếp được kích hoạt.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>This question repeats question 1 verbatim in the original paper. A state-dependent control object encapsulates a statechart and executes it: events come in, the statechart determines the next state, and the actions attached to the transition are fired.</p></div><div class=\"ml-vi\"><p>Đối tượng điều khiển phụ thuộc trạng thái đóng gói một statechart và THỰC THI nó: sự kiện đi vào, statechart xác định trạng thái kế tiếp, rồi các hành động gắn với chuyển tiếp được kích hoạt.</p></div>"
         },
         {
           "kind": "MCQ",

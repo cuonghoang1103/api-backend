@@ -804,7 +804,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>LAN (Local Area Network) covers one building or site. MAN spans a metropolitan area (and is duplicated as options B and D in the source paper), while DSL is an access technology, not a network scope.</p></div><div class=\"ml-vi\"><p>LAN (Local Area Network) bao phủ một toà nhà hoặc một địa điểm. MAN trải trên phạm vi đô thị (và bị lặp lại ở cả phương án B lẫn D trong đề gốc), còn DSL là công nghệ truy nhập chứ không phải phạm vi mạng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>LAN (Local Area Network) covers one building or site. MAN spans a metropolitan area (and is duplicated as options B and D in the source paper), while DSL is an access technology, not a network scope.</p></div><div class=\"ml-vi\"><p>LAN (Local Area Network) bao phủ một toà nhà hoặc một địa điểm. MAN trải trên phạm vi đô thị, còn DSL là công nghệ truy nhập chứ không phải phạm vi mạng.</p></div>"
         },
         {
           "kind": "MCQ",

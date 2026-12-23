@@ -106,7 +106,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Servo motors are controlled via PWM signals, so the microcontroller must have a PWM pin. The source image shows a checkmark on &#39;Digital to Analogue converter&#39; but that is incorrect — servos do not use DAC, they use PWM, established consistently across many prior decks (e.g. Đề 22-23).</p></div><div class=\"ml-vi\"><p>Động cơ servo được điều khiển bằng tín hiệu PWM, nên vi điều khiển cần có chân PWM. Ảnh nguồn đánh dấu &#39;Digital to Analogue converter&#39; nhưng đây là SAI — servo không dùng DAC mà dùng PWM, đã xác lập nhất quán qua nhiều đề trước (VD Đề 22-23).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Servo motors are controlled via PWM signals, so the microcontroller must have a PWM pin. </p></div><div class=\"ml-vi\"><p>Động cơ servo được điều khiển bằng tín hiệu PWM, nên vi điều khiển cần có chân PWM. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -154,7 +154,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>By definition, a system consists of an input, an output and a process. The source image shows a checkmark on &#39;a microprocessor&#39; but that is incorrect — established in Đề 22/23 that the correct answer is input+output+process.</p></div><div class=\"ml-vi\"><p>Theo định nghĩa, hệ thống gồm đầu vào, đầu ra và quá trình xử lý. Ảnh nguồn đánh dấu &#39;a microprocessor&#39; nhưng SAI — đã xác lập ở Đề 22/23 rằng đáp án đúng là đầu vào+đầu ra+quá trình.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>By definition, a system consists of an input, an output and a process. </p></div><div class=\"ml-vi\"><p>Theo định nghĩa, hệ thống gồm đầu vào, đầu ra và quá trình xử lý. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -178,7 +178,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Connectivity is what empowers IoT by bringing everyday objects together into a network, established in Đề 23 q41 and elsewhere. The source image shows a checkmark on &#39;Intelligence&#39; but that is incorrect.</p></div><div class=\"ml-vi\"><p>Connectivity (kết nối) là yếu tố tạo sức mạnh cho IoT bằng cách gắn kết các vật thể hàng ngày, đã xác lập ở Đề 23 q41 và các đề khác. Ảnh nguồn đánh dấu &#39;Intelligence&#39; nhưng SAI.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Connectivity is what empowers IoT by bringing everyday objects together into a network, established in Đề 23 q41 and elsewhere. </p></div><div class=\"ml-vi\"><p>Connectivity (kết nối) là yếu tố tạo sức mạnh cho IoT bằng cách gắn kết các vật thể hàng ngày, đã xác lập ở Đề 23 q41 và các đề khác. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -202,7 +202,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Resource management in IoT is primarily about energy management (battery/power constraints), established in prior decks. The source image shows a checkmark on &#39;Network management&#39; but that is incorrect.</p></div><div class=\"ml-vi\"><p>Quản lý tài nguyên trong IoT chủ yếu là quản lý năng lượng (pin/nguồn điện hạn chế), đã xác lập ở các đề trước. Ảnh nguồn đánh dấu &#39;Network management&#39; nhưng SAI.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Resource management in IoT is primarily about energy management (battery/power constraints), established in prior decks. </p></div><div class=\"ml-vi\"><p>Quản lý tài nguyên trong IoT chủ yếu là quản lý năng lượng (pin/nguồn điện hạn chế), đã xác lập ở các đề trước. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -529,7 +529,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Not verified against a marked source answer; &#39;Role of green IoT system&#39; is the most distinct named future-application concept among the options, chosen as the best-supported guess. Needs review.</p></div><div class=\"ml-vi\"><p>Không có đáp án đánh dấu trong ảnh nguồn để đối chiếu; &#39;Vai trò của hệ thống IoT xanh&#39; là khái niệm ứng dụng tương lai riêng biệt nhất trong các lựa chọn, chọn làm phỏng đoán có cơ sở tốt nhất. Cần xem lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&#39;Role of green IoT system&#39; is the most distinct named future-application concept among the options, chosen as the best-supported guess.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>&#39;Vai trò của hệ thống IoT xanh&#39; là khái niệm ứng dụng tương lai riêng biệt nhất trong các lựa chọn, chọn làm phỏng đoán có cơ sở tốt nhất.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -550,7 +550,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Not verified against a marked source answer; option B (resource-constrained devices can&#39;t carry adequate security software) is the classic textbook explanation for IoT data security concerns. Needs review.</p></div><div class=\"ml-vi\"><p>Không có đáp án đánh dấu trong ảnh nguồn để đối chiếu; phương án B (thiết bị hạn chế tài nguyên không mang đủ phần mềm bảo mật) là lời giải thích kinh điển trong giáo trình về lo ngại bảo mật dữ liệu IoT. Cần xem lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Option B (resource-constrained devices can&#39;t carry adequate security software) is the classic textbook explanation for IoT data security concerns.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Phương án B (thiết bị hạn chế tài nguyên không mang đủ phần mềm bảo mật) là lời giải thích kinh điển trong giáo trình về lo ngại bảo mật dữ liệu IoT.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

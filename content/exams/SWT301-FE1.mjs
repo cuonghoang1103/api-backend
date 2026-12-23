@@ -1292,7 +1292,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Note: the source paper's question text does not match its options — these five options belong to the ISTQB item 'performance testing tools are used for all of the following EXCEPT'. Measuring response time, transaction rates, simulating many users and generating many transactions are all performance-tool uses; Recovery testing is not. Answer C (8 other SWT301 papers key C).</p></div><div class=\"ml-vi\"><p>Lưu ý: lời câu hỏi trong đề gốc bị chép lệch với các phương án — 5 phương án này thuộc câu ISTQB 'công cụ kiểm thử hiệu năng dùng cho mọi việc sau TRỪ'. Đo thời gian phản hồi, tốc độ giao dịch, mô phỏng nhiều người dùng, sinh nhiều giao dịch đều là việc của công cụ hiệu năng; Recovery testing thì không. Đáp án C (8 đề SWT301 khác chấm C).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Note: the source paper's question text does not match its options — these five options belong to the ISTQB item 'performance testing tools are used for all of the following EXCEPT'. Measuring response time, transaction rates, simulating many users and generating many transactions are all performance-tool uses; Recovery testing is not. Answer C (8 other SWT301 papers key C).</p></div><div class=\"ml-vi\"><p>Đo thời gian phản hồi, tốc độ giao dịch, mô phỏng nhiều người dùng, sinh nhiều giao dịch đều là việc của công cụ hiệu năng; Recovery testing thì không. Đáp án C (8 đề SWT301 khác chấm C).</p></div>"
         },
         {
           "kind": "MCQ",

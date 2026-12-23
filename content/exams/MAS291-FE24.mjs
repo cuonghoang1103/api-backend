@@ -529,7 +529,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>By the multiplication rule, $P(\\text{first is a two and second is a ten}) = P(\\text{two first}) \\cdot P(\\text{ten second} \\mid \\text{two first}) = \\dfrac{4}{52}\\cdot\\dfrac{4}{51} = \\dfrac{16}{2652} \\approx 0.0060 \\approx 0.006$. (The second factor keeps 4 tens because removing a two does not remove any ten, but the deck now has 51 cards.)</p></div><div class=\"ml-vi\"><p>Theo quy tắc nhân, $P(\\text{lá đầu là 2 và lá sau là 10}) = P(\\text{lá đầu là 2}) \\cdot P(\\text{lá sau là 10} \\mid \\text{lá đầu là 2}) = \\dfrac{4}{52}\\cdot\\dfrac{4}{51} = \\dfrac{16}{2652} \\approx 0,0060 \\approx 0,006$. (Thừa số thứ hai vẫn có 4 quân 10 vì bỏ đi một quân 2 không làm mất quân 10 nào, nhưng bộ bài chỉ còn 51 lá.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>By the multiplication rule, $P(\\text{first is a two and second is a ten}) = P(\\text{two first}) \\cdot P(\\text{ten second} \\mid \\text{two first}) = \\dfrac{4}{52}\\cdot\\dfrac{4}{51} = \\dfrac{16}{2652} \\approx 0.0060 \\approx 0.006$. </p></div><div class=\"ml-vi\"><p>Theo quy tắc nhân, $P(\\text{lá đầu là 2 và lá sau là 10}) = P(\\text{lá đầu là 2}) \\cdot P(\\text{lá sau là 10} \\mid \\text{lá đầu là 2}) = \\dfrac{4}{52}\\cdot\\dfrac{4}{51} = \\dfrac{16}{2652} \\approx 0,0060 \\approx 0,006$. (Thừa số thứ hai vẫn có 4 quân 10 vì bỏ đi một quân 2 không làm mất quân 10 nào, nhưng bộ bài chỉ còn 51 lá.)</p></div>"
         },
         {
           "kind": "MCQ",

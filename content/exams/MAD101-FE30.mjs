@@ -349,7 +349,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The source screenshot is cropped exactly at the point where the message string/frequency data begins (only the opening quote and the letter &quot;A&quot; are visible), so the problem cannot be solved with certainty. This is a best-effort guess (12) based on the plausible scale of the answer choices; treat with low confidence.</p></div><div class=\"ml-vi\"><p>Ảnh nguồn bị cắt đúng ngay chỗ bắt đầu chuỗi thông điệp/dữ liệu tần suất (chỉ thấy dấu ngoặc kép mở và chữ &quot;A&quot;), nên không thể giải chắc chắn. Đây là phỏng đoán tốt nhất (12) dựa trên thang các phương án; độ tin cậy thấp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>This is a best-effort guess (12) based on the plausible scale of the answer choices; treat with low confidence.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Đây là phỏng đoán tốt nhất (12) dựa trên thang các phương án; độ tin cậy thấp.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

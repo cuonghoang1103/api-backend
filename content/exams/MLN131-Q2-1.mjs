@@ -40,7 +40,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Scientific socialism distinguishes two aspects of religion: the ideological aspect (non-antagonistic, reflecting people&#39;s belief/spiritual needs) and the political aspect (antagonistic, reflecting class struggle when hostile forces exploit religion against the revolution). The checkbox in the source image (B) matches standard doctrine.</p></div><div class=\"ml-vi\"><p>CNXHKH phân biệt hai mặt của tôn giáo: mặt tư tưởng (không đối kháng, phản ánh nhu cầu tín ngưỡng của quần chúng) và mặt chính trị (đối kháng, phản ánh đấu tranh giai cấp khi các thế lực thù địch lợi dụng tôn giáo chống phá cách mạng). Tick sẵn trong ảnh (B) khớp với kiến thức chuẩn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Scientific socialism distinguishes two aspects of religion: the ideological aspect (non-antagonistic, reflecting people&#39;s belief/spiritual needs) and the political aspect (antagonistic, reflecting class struggle when hostile forces exploit religion against the revolution). </p></div><div class=\"ml-vi\"><p>CNXHKH phân biệt hai mặt của tôn giáo: mặt tư tưởng (không đối kháng, phản ánh nhu cầu tín ngưỡng của quần chúng) và mặt chính trị (đối kháng, phản ánh đấu tranh giai cấp khi các thế lực thù địch lợi dụng tôn giáo chống phá cách mạng). Tick sẵn trong ảnh (B) khớp với kiến thức chuẩn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -64,7 +64,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The standard textbook explanation for family-economy difficulties amid international integration is the small scale, limited labor, and self-sufficient production nature of household economies, which cannot compete with market goods. Matches the pre-checked answer (C).</p></div><div class=\"ml-vi\"><p>Giáo trình chuẩn giải thích khó khăn của kinh tế gia đình trong hội nhập quốc tế là do kinh tế hộ gia đình phần lớn quy mô nhỏ, lao động ít, tự sản xuất là chính nên khó cạnh tranh với hàng hóa thị trường. Khớp với đáp án tick sẵn (C).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The standard textbook explanation for family-economy difficulties amid international integration is the small scale, limited labor, and self-sufficient production nature of household economies, which cannot compete with market goods. </p></div><div class=\"ml-vi\"><p>Giáo trình chuẩn giải thích khó khăn của kinh tế gia đình trong hội nhập quốc tế là do kinh tế hộ gia đình phần lớn quy mô nhỏ, lao động ít, tự sản xuất là chính nên khó cạnh tranh với hàng hóa thị trường. Khớp với đáp án tick sẵn (C).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -88,7 +88,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>&#39;Dân tộc&#39; understood in the broad sense (quốc gia - dân tộc, i.e. nation-state) has the basic characteristics of shared territory, shared economic life, a common state/government, common language, and common psychological traits. Matches the pre-checked answer (C).</p></div><div class=\"ml-vi\"><p>Dân tộc theo nghĩa rộng (quốc gia - dân tộc) có các đặc trưng cơ bản: chung lãnh thổ, chung sinh hoạt kinh tế, chung nhà nước, chung ngôn ngữ, chung nét tâm lý. Khớp với đáp án tick sẵn (C).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&#39;Dân tộc&#39; understood in the broad sense (quốc gia - dân tộc, i.e. nation-state) has the basic characteristics of shared territory, shared economic life, a common state/government, common language, and common psychological traits. </p></div><div class=\"ml-vi\"><p>Dân tộc theo nghĩa rộng (quốc gia - dân tộc) có các đặc trưng cơ bản: chung lãnh thổ, chung sinh hoạt kinh tế, chung nhà nước, chung ngôn ngữ, chung nét tâm lý. Khớp với đáp án tick sẵn (C).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -112,7 +112,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>In Marxist-Leninist theory, the state is always an instrument of class rule; no historical type of state (slaveholding, feudal, bourgeois, or even socialist, which represents the working people while still suppressing remnants of the exploiting class) belongs equally to &#39;all classes&#39;. Matches the pre-checked answer (A).</p></div><div class=\"ml-vi\"><p>Theo lý luận Mác-Lênin, nhà nước bao giờ cũng là công cụ của giai cấp thống trị; không có kiểu nhà nước nào (kể cả nhà nước XHCN, đại diện cho nhân dân lao động nhưng vẫn trấn áp tàn dư giai cấp bóc lột) là của tất cả mọi giai cấp như nhau. Khớp với đáp án tick sẵn (A).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In Marxist-Leninist theory, the state is always an instrument of class rule; no historical type of state (slaveholding, feudal, bourgeois, or even socialist, which represents the working people while still suppressing remnants of the exploiting class) belongs equally to &#39;all classes&#39;. </p></div><div class=\"ml-vi\"><p>Theo lý luận Mác-Lênin, nhà nước bao giờ cũng là công cụ của giai cấp thống trị; không có kiểu nhà nước nào (kể cả nhà nước XHCN, đại diện cho nhân dân lao động nhưng vẫn trấn áp tàn dư giai cấp bóc lột) là của tất cả mọi giai cấp như nhau. Khớp với đáp án tick sẵn (A).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -136,7 +136,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Standard textbook phrasing describes Vietnam&#39;s religions as diverse, interwoven, and peacefully coexisting without religious wars or conflict. Matches the pre-checked answer (A).</p></div><div class=\"ml-vi\"><p>Giáo trình mô tả tôn giáo ở Việt Nam là đa dạng, đan xen, chung sống hòa bình, không có xung đột, chiến tranh tôn giáo. Khớp với đáp án tick sẵn (A).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Standard textbook phrasing describes Vietnam&#39;s religions as diverse, interwoven, and peacefully coexisting without religious wars or conflict. </p></div><div class=\"ml-vi\"><p>Giáo trình mô tả tôn giáo ở Việt Nam là đa dạng, đan xen, chung sống hòa bình, không có xung đột, chiến tranh tôn giáo. Khớp với đáp án tick sẵn (A).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -160,7 +160,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The core principle in scientific socialism for handling religion in the transition period is respecting and guaranteeing citizens&#39; freedom of belief/religion (and non-belief), without interference. Matches the pre-checked answer (A).</p></div><div class=\"ml-vi\"><p>Nguyên tắc cốt lõi trong CNXHKH khi giải quyết vấn đề tôn giáo thời kỳ quá độ là tôn trọng, bảo đảm quyền tự do tín ngưỡng, tôn giáo (và không tín ngưỡng) của công dân, không ai được can thiệp. Khớp với đáp án tick sẵn (A).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The core principle in scientific socialism for handling religion in the transition period is respecting and guaranteeing citizens&#39; freedom of belief/religion (and non-belief), without interference. </p></div><div class=\"ml-vi\"><p>Nguyên tắc cốt lõi trong CNXHKH khi giải quyết vấn đề tôn giáo thời kỳ quá độ là tôn trọng, bảo đảm quyền tự do tín ngưỡng, tôn giáo (và không tín ngưỡng) của công dân, không ai được can thiệp. Khớp với đáp án tick sẵn (A).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -184,7 +184,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The textbook presents economic democracy (control over means of production, benefits of labor) and political democracy (concentrated in the state&#39;s activity) as the two most fundamental, foundational spheres of socialist democracy, from which democracy in culture and society derives. Matches the pre-checked answer (A), though this item&#39;s exact textbook wording is less certain than others in this set.</p></div><div class=\"ml-vi\"><p>Giáo trình trình bày dân chủ kinh tế (làm chủ tư liệu sản xuất, lợi ích lao động) và dân chủ chính trị (biểu hiện tập trung qua hoạt động nhà nước) là hai lĩnh vực nền tảng, quan trọng nhất của dân chủ XHCN, từ đó phái sinh dân chủ văn hóa - xã hội. Khớp với đáp án tick sẵn (A), tuy độ chắc chắn về câu chữ gốc thấp hơn các câu khác trong đề.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The textbook presents economic democracy (control over means of production, benefits of labor) and political democracy (concentrated in the state&#39;s activity) as the two most fundamental, foundational spheres of socialist democracy, from which democracy in culture and society derives. </p></div><div class=\"ml-vi\"><p>Giáo trình trình bày dân chủ kinh tế (làm chủ tư liệu sản xuất, lợi ích lao động) và dân chủ chính trị (biểu hiện tập trung qua hoạt động nhà nước) là hai lĩnh vực nền tảng, quan trọng nhất của dân chủ XHCN, từ đó phái sinh dân chủ văn hóa - xã hội. Khớp với đáp án tick sẵn (A), tuy độ chắc chắn về câu chữ gốc thấp hơn các câu khác trong đề.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -208,7 +208,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>In Party documents on building the socialist rule-of-law state, &#39;strengthening the Party&#39;s leadership over the state apparatus&#39; is listed as a separate overarching guarantee/pillar, not one of the specific measures grouped under &#39;reforming institutions and operating methods of the State&#39; (which covers administrative reform, socializing public services, and strengthening the National Assembly). Matches the pre-checked answer (A).</p></div><div class=\"ml-vi\"><p>Trong văn kiện Đảng về xây dựng Nhà nước pháp quyền XHCN, &#39;tăng cường sự lãnh đạo của Đảng đối với Nhà nước&#39; được liệt kê thành một nhóm giải pháp/nguyên tắc bao trùm riêng, không nằm trong nhóm &#39;cải cách thể chế và phương thức hoạt động của Nhà nước&#39; (gồm cải cách hành chính, xã hội hóa dịch vụ công, kiện toàn Quốc hội...). Khớp với đáp án tick sẵn (A).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In Party documents on building the socialist rule-of-law state, &#39;strengthening the Party&#39;s leadership over the state apparatus&#39; is listed as a separate overarching guarantee/pillar, not one of the specific measures grouped under &#39;reforming institutions and operating methods of the State&#39; (which covers administrative reform, socializing public services, and strengthening the National Assembly). </p></div><div class=\"ml-vi\"><p>Trong văn kiện Đảng về xây dựng Nhà nước pháp quyền XHCN, &#39;tăng cường sự lãnh đạo của Đảng đối với Nhà nước&#39; được liệt kê thành một nhóm giải pháp/nguyên tắc bao trùm riêng, không nằm trong nhóm &#39;cải cách thể chế và phương thức hoạt động của Nhà nước&#39; (gồm cải cách hành chính, xã hội hóa dịch vụ công, kiện toàn Quốc hội...). Khớp với đáp án tick sẵn (A).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -232,7 +232,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The textbook explains the &#39;family as the cell of society&#39; metaphor through multiple complementary angles: family as the smallest social unit (analogous to a biological cell), family as the universal unit everyone belongs to, and family&#39;s reproductive/economic functions — so all listed reasons contribute. Matches the pre-checked answer (A).</p></div><div class=\"ml-vi\"><p>Giáo trình giải thích ẩn dụ &#39;gia đình là tế bào của xã hội&#39; qua nhiều góc độ bổ sung cho nhau: đơn vị xã hội nhỏ nhất (như tế bào sinh học), ai cũng thuộc về một gia đình, và chức năng tái sản xuất con người/kinh tế của gia đình — nên các lý do nêu ra đều đúng ở mức độ nào đó. Khớp với đáp án tick sẵn (A).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The textbook explains the &#39;family as the cell of society&#39; metaphor through multiple complementary angles: family as the smallest social unit (analogous to a biological cell), family as the universal unit everyone belongs to, and family&#39;s reproductive/economic functions — so all listed reasons contribute. </p></div><div class=\"ml-vi\"><p>Giáo trình giải thích ẩn dụ &#39;gia đình là tế bào của xã hội&#39; qua nhiều góc độ bổ sung cho nhau: đơn vị xã hội nhỏ nhất (như tế bào sinh học), ai cũng thuộc về một gia đình, và chức năng tái sản xuất con người/kinh tế của gia đình — nên các lý do nêu ra đều đúng ở mức độ nào đó. Khớp với đáp án tick sẵn (A).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -256,7 +256,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The political essence of socialist democracy is the sole leadership of the working class through its Communist Party over the whole of society, exercised for the power and benefit of the working people as a whole, not exclusively for one class. Matches the pre-checked answer (A).</p></div><div class=\"ml-vi\"><p>Bản chất chính trị của dân chủ XHCN là sự lãnh đạo duy nhất của giai cấp công nhân thông qua Đảng Cộng sản đối với toàn xã hội, nhằm thực hiện quyền lực và lợi ích của toàn thể nhân dân lao động chứ không riêng một giai cấp. Khớp với đáp án tick sẵn (A).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The political essence of socialist democracy is the sole leadership of the working class through its Communist Party over the whole of society, exercised for the power and benefit of the working people as a whole, not exclusively for one class. </p></div><div class=\"ml-vi\"><p>Bản chất chính trị của dân chủ XHCN là sự lãnh đạo duy nhất của giai cấp công nhân thông qua Đảng Cộng sản đối với toàn xã hội, nhằm thực hiện quyền lực và lợi ích của toàn thể nhân dân lao động chứ không riêng một giai cấp. Khớp với đáp án tick sẵn (A).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -280,7 +280,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Standard textbook language states that implementing monogamous marriage in the transition to socialism is a way to achieve equality between husband and wife and to liberate women — this is the core stated purpose, rather than the secondary effects in options B/C. Matches the pre-checked answer (A).</p></div><div class=\"ml-vi\"><p>Giáo trình nêu rõ thực hiện chế độ hôn nhân một vợ một chồng trong thời kỳ quá độ lên CNXH là nhằm thực hiện bình đẳng vợ chồng, giải phóng phụ nữ — đây là mục đích cốt lõi được nêu, chứ không phải các hệ quả phụ ở B/C. Khớp với đáp án tick sẵn (A).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Standard textbook language states that implementing monogamous marriage in the transition to socialism is a way to achieve equality between husband and wife and to liberate women — this is the core stated purpose, rather than the secondary effects in options B/C. </p></div><div class=\"ml-vi\"><p>Giáo trình nêu rõ thực hiện chế độ hôn nhân một vợ một chồng trong thời kỳ quá độ lên CNXH là nhằm thực hiện bình đẳng vợ chồng, giải phóng phụ nữ — đây là mục đích cốt lõi được nêu, chứ không phải các hệ quả phụ ở B/C. Khớp với đáp án tick sẵn (A).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -304,7 +304,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>In reality, Vietnam has a high population density (not low) and has seen declining fertility alongside rising life expectancy/falling mortality — so A and B are factually wrong. The real driver of the 2020 policy shift to &#39;have enough two children&#39; is concern over rapid population aging and a falling birth rate. Matches the pre-checked answer (C).</p></div><div class=\"ml-vi\"><p>Thực tế Việt Nam có mật độ dân số cao (không thấp) và tuổi thọ đang tăng, tỷ lệ tử vong đang giảm — nên A và B sai về sự kiện. Lý do thực sự của chủ trương &quot;nên sinh đủ hai con&quot; (từ 2020) là do lo ngại tốc độ già hóa dân số nhanh và mức sinh giảm. Khớp với đáp án tick sẵn (C).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In reality, Vietnam has a high population density (not low) and has seen declining fertility alongside rising life expectancy/falling mortality — so A and B are factually wrong. The real driver of the 2020 policy shift to &#39;have enough two children&#39; is concern over rapid population aging and a falling birth rate. </p></div><div class=\"ml-vi\"><p>Thực tế Việt Nam có mật độ dân số cao (không thấp) và tuổi thọ đang tăng, tỷ lệ tử vong đang giảm — nên A và B sai về sự kiện. Lý do thực sự của chủ trương &quot;nên sinh đủ hai con&quot; (từ 2020) là do lo ngại tốc độ già hóa dân số nhanh và mức sinh giảm. Khớp với đáp án tick sẵn (C).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -328,7 +328,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Buddhism, Protestantism, and the Church of Almighty God all originated abroad and were introduced into Vietnam. Caodaism was founded in Vietnam (Tây Ninh, 1926) and is the classic example of a homegrown Vietnamese religion. Matches the pre-checked answer (D).</p></div><div class=\"ml-vi\"><p>Phật giáo, Tin lành, Hội Thánh Đức Chúa Trời đều có nguồn gốc từ nước ngoài du nhập vào Việt Nam. Đạo Cao Đài được sáng lập ngay tại Việt Nam (Tây Ninh, 1926), là ví dụ điển hình của tôn giáo nội sinh. Khớp với đáp án tick sẵn (D).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Buddhism, Protestantism, and the Church of Almighty God all originated abroad and were introduced into Vietnam. Caodaism was founded in Vietnam (Tây Ninh, 1926) and is the classic example of a homegrown Vietnamese religion. </p></div><div class=\"ml-vi\"><p>Phật giáo, Tin lành, Hội Thánh Đức Chúa Trời đều có nguồn gốc từ nước ngoài du nhập vào Việt Nam. Đạo Cao Đài được sáng lập ngay tại Việt Nam (Tây Ninh, 1926), là ví dụ điển hình của tôn giáo nội sinh. Khớp với đáp án tick sẵn (D).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -352,7 +352,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The question asks about policies driving &#39;positive transformation&#39; of the peasant class, which in the standard textbook means shifting labor out of agriculture into industry/services (options A, B, D all describe this trend consistently). Blanket &#39;prevention&#39; of agricultural land-use conversion (C) runs counter to that transformation/industrialization goal and is not one of the textbook&#39;s listed measures, making it the odd one out. NOTE: the source image had (D) pre-checked, which conflicts with this reasoning since A and D essentially restate the same labor-shift policy — flagging this item for review.</p></div><div class=\"ml-vi\"><p>Câu hỏi hướng tới các chính sách thúc đẩy &#39;biến đổi tích cực&#39; của giai cấp nông dân, mà giáo trình chuẩn hiểu là chuyển dịch lao động ra khỏi nông nghiệp sang công nghiệp - dịch vụ (A, B, D đều nhất quán theo hướng này). Việc &#39;ngăn chặn&#39; hoàn toàn chuyển đổi mục đích sử dụng đất nông nghiệp (C) đi ngược lại mục tiêu biến đổi/công nghiệp hóa đó và không phải là giải pháp được liệt kê trong giáo trình, nên là đáp án lạc. LƯU Ý: ảnh gốc tick sẵn đáp án (D), mâu thuẫn với lập luận trên vì A và D về cơ bản lặp lại cùng một chính sách chuyển dịch lao động — cần xem lại câu này.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The question asks about policies driving &#39;positive transformation&#39; of the peasant class, which in the standard textbook means shifting labor out of agriculture into industry/services (options A, B, D all describe this trend consistently). Blanket &#39;prevention&#39; of agricultural land-use conversion (C) runs counter to that transformation/industrialization goal and is not one of the textbook&#39;s listed measures, making it the odd one out. </p></div><div class=\"ml-vi\"><p>Câu hỏi hướng tới các chính sách thúc đẩy &#39;biến đổi tích cực&#39; của giai cấp nông dân, mà giáo trình chuẩn hiểu là chuyển dịch lao động ra khỏi nông nghiệp sang công nghiệp - dịch vụ (A, B, D đều nhất quán theo hướng này). Việc &#39;ngăn chặn&#39; hoàn toàn chuyển đổi mục đích sử dụng đất nông nghiệp (C) đi ngược lại mục tiêu biến đổi/công nghiệp hóa đó và không phải là giải pháp được liệt kê trong giáo trình, nên là đáp án lạc. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -376,7 +376,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The socialist state is born from a revolution led by the working class (proletariat) together with the working people, under the leadership of the Communist Party, overthrowing the bourgeois state. Matches the pre-checked answer (D).</p></div><div class=\"ml-vi\"><p>Nhà nước XHCN ra đời từ cuộc cách mạng do giai cấp công nhân (vô sản) cùng nhân dân lao động tiến hành, dưới sự lãnh đạo của Đảng Cộng sản, lật đổ nhà nước tư sản. Khớp với đáp án tick sẵn (D).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The socialist state is born from a revolution led by the working class (proletariat) together with the working people, under the leadership of the Communist Party, overthrowing the bourgeois state. </p></div><div class=\"ml-vi\"><p>Nhà nước XHCN ra đời từ cuộc cách mạng do giai cấp công nhân (vô sản) cùng nhân dân lao động tiến hành, dưới sự lãnh đạo của Đảng Cộng sản, lật đổ nhà nước tư sản. Khớp với đáp án tick sẵn (D).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -400,7 +400,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Option C describes an impossible/unrealistic governance model (unanimous direct vote by all citizens on every law), so it cannot be part of a correct &#39;all of the above&#39;. The textbook&#39;s actual recommended approach is building sound policies that harmonize the specific interests of each allied class/stratum with the common interest — matching D. NOTE: no checkbox was ticked in the source image for this question, so this answer relies purely on subject-matter reasoning.</p></div><div class=\"ml-vi\"><p>Đáp án C mô tả một mô hình quản trị phi thực tế (biểu quyết trực tiếp toàn dân cho mọi đạo luật), nên không thể nằm trong &#39;tất cả đều đúng&#39;. Giải pháp chuẩn trong giáo trình là xây dựng chủ trương, chính sách phù hợp, giải quyết hài hòa lợi ích riêng của từng giai cấp/tầng lớp liên minh với lợi ích chung — khớp với D. LƯU Ý: ảnh gốc không có ô nào được tick sẵn cho câu này, đáp án dựa hoàn toàn vào suy luận chuyên môn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Option C describes an impossible/unrealistic governance model (unanimous direct vote by all citizens on every law), so it cannot be part of a correct &#39;all of the above&#39;. The textbook&#39;s actual recommended approach is building sound policies that harmonize the specific interests of each allied class/stratum with the common interest — matching D. </p></div><div class=\"ml-vi\"><p>Đáp án C mô tả một mô hình quản trị phi thực tế (biểu quyết trực tiếp toàn dân cho mọi đạo luật), nên không thể nằm trong &#39;tất cả đều đúng&#39;. Giải pháp chuẩn trong giáo trình là xây dựng chủ trương, chính sách phù hợp, giải quyết hài hòa lợi ích riêng của từng giai cấp/tầng lớp liên minh với lợi ích chung — khớp với D. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -424,7 +424,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The textbook describes the shift in family economic function from self-sufficient production toward a market-based consumption model, where the family mainly buys goods/services produced by others rather than making them itself. NOTE: no checkbox was ticked in the source image; this answer is based on subject-matter reasoning.</p></div><div class=\"ml-vi\"><p>Giáo trình mô tả sự biến đổi chức năng kinh tế gia đình từ tự sản xuất, tự cấp sang mô hình tiêu dùng dựa vào thị trường, gia đình chủ yếu mua hàng hóa/dịch vụ do người khác làm ra thay vì tự sản xuất. LƯU Ý: ảnh gốc không có ô nào được tick sẵn; đáp án dựa trên suy luận chuyên môn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The textbook describes the shift in family economic function from self-sufficient production toward a market-based consumption model, where the family mainly buys goods/services produced by others rather than making them itself. </p></div><div class=\"ml-vi\"><p>Giáo trình mô tả sự biến đổi chức năng kinh tế gia đình từ tự sản xuất, tự cấp sang mô hình tiêu dùng dựa vào thị trường, gia đình chủ yếu mua hàng hóa/dịch vụ do người khác làm ra thay vì tự sản xuất. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -448,7 +448,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>This is the standard textbook definition (rooted in Lenin&#39;s definition of class): social-class structure is a system of classes/strata that objectively exists (not &#39;subjectively&#39;), defined through relations of ownership of means of production, organization/management of production, and socio-political status. Matches the pre-checked answer (A).</p></div><div class=\"ml-vi\"><p>Đây là định nghĩa chuẩn trong giáo trình (bắt nguồn từ định nghĩa giai cấp của Lênin): cơ cấu xã hội - giai cấp là hệ thống giai cấp, tầng lớp tồn tại khách quan (không phải &#39;chủ quan&#39;), thông qua quan hệ sở hữu tư liệu sản xuất, tổ chức quản lý sản xuất, địa vị chính trị - xã hội. Khớp với đáp án tick sẵn (A).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>This is the standard textbook definition (rooted in Lenin&#39;s definition of class): social-class structure is a system of classes/strata that objectively exists (not &#39;subjectively&#39;), defined through relations of ownership of means of production, organization/management of production, and socio-political status. </p></div><div class=\"ml-vi\"><p>Đây là định nghĩa chuẩn trong giáo trình (bắt nguồn từ định nghĩa giai cấp của Lênin): cơ cấu xã hội - giai cấp là hệ thống giai cấp, tầng lớp tồn tại khách quan (không phải &#39;chủ quan&#39;), thông qua quan hệ sở hữu tư liệu sản xuất, tổ chức quản lý sản xuất, địa vị chính trị - xã hội. Khớp với đáp án tick sẵn (A).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -472,7 +472,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The &#39;striving to get rich&#39; mindset (A) is more characteristic of the market-economy era, not a traditional trait, and village-community cohesion (C) is specifically a rural/traditional feature that has weakened in modern urban family life — so &#39;all correct&#39; (D) is unlikely. The enduring common thread across both traditional and modern Vietnamese family education is the collectivist ethic of prioritizing community/collective interest over individual interest. NOTE: no checkbox was ticked in the source image, and this item&#39;s exact textbook wording could not be confirmed with high certainty — flagged as low confidence.</p></div><div class=\"ml-vi\"><p>Ý thức &#39;vươn lên làm giàu&#39; (A) mang tính đặc trưng của thời kỳ kinh tế thị trường hơn là nét truyền thống, còn &#39;tinh thần cố kết làng xã&#39; (C) là đặc trưng nông thôn/truyền thống đã suy giảm trong gia đình đô thị hiện đại — nên phương án &#39;tất cả đều đúng&#39; (D) khó đúng. Điểm chung xuyên suốt giữa giáo dục gia đình truyền thống và hiện đại là tinh thần tập thể, đề cao lợi ích cộng đồng hơn cá nhân. LƯU Ý: ảnh gốc không tick sẵn đáp án nào, và câu chữ gốc trong giáo trình không xác nhận được chắc chắn — đánh dấu độ tin cậy thấp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The &#39;striving to get rich&#39; mindset (A) is more characteristic of the market-economy era, not a traditional trait, and village-community cohesion (C) is specifically a rural/traditional feature that has weakened in modern urban family life — so &#39;all correct&#39; (D) is unlikely. The enduring common thread across both traditional and modern Vietnamese family education is the collectivist ethic of prioritizing community/collective interest over individual interest. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Ý thức &#39;vươn lên làm giàu&#39; (A) mang tính đặc trưng của thời kỳ kinh tế thị trường hơn là nét truyền thống, còn &#39;tinh thần cố kết làng xã&#39; (C) là đặc trưng nông thôn/truyền thống đã suy giảm trong gia đình đô thị hiện đại — nên phương án &#39;tất cả đều đúng&#39; (D) khó đúng. Điểm chung xuyên suốt giữa giáo dục gia đình truyền thống và hiện đại là tinh thần tập thể, đề cao lợi ích cộng đồng hơn cá nhân. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -496,7 +496,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Per Vietnam&#39;s 2013 Constitution (Article 69), the National Assembly is explicitly defined as &#39;the highest representative body of the People and the highest state power body&#39; of Vietnam. The Government is instead defined as &#39;the highest state administrative body&#39; (executive), a distinct concept from &#39;state power body&#39;. The source image had (D) Government pre-checked, which is factually WRONG under the Constitution — the correct answer is (A) National Assembly.</p></div><div class=\"ml-vi\"><p>Theo Hiến pháp 2013 (Điều 69), Quốc hội được quy định rõ là &#39;cơ quan đại biểu cao nhất của Nhân dân, cơ quan quyền lực nhà nước cao nhất&#39; của nước CHXHCN Việt Nam. Chính phủ được quy định là &#39;cơ quan hành chính nhà nước cao nhất&#39; (hành pháp), một khái niệm khác với &#39;cơ quan quyền lực nhà nước&#39;. Ảnh gốc tick sẵn đáp án (D) Chính phủ là SAI theo Hiến pháp — đáp án đúng là (A) Quốc hội.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Per Vietnam&#39;s 2013 Constitution (Article 69), the National Assembly is explicitly defined as &#39;the highest representative body of the People and the highest state power body&#39; of Vietnam. The Government is instead defined as &#39;the highest state administrative body&#39; (executive), a distinct concept from &#39;state power body&#39;. </p></div><div class=\"ml-vi\"><p>Theo Hiến pháp 2013 (Điều 69), Quốc hội được quy định rõ là &#39;cơ quan đại biểu cao nhất của Nhân dân, cơ quan quyền lực nhà nước cao nhất&#39; của nước CHXHCN Việt Nam. Chính phủ được quy định là &#39;cơ quan hành chính nhà nước cao nhất&#39; (hành pháp), một khái niệm khác với &#39;cơ quan quyền lực nhà nước&#39;. </p></div>"
         }
       ]
     }

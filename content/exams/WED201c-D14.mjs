@@ -250,7 +250,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The background-image property specifies one or more background images for an element. (This question duplicates Q1 in the source deck.)</p></div><div class=\"ml-vi\"><p>Thuộc tính background-image dùng để đặt một hoặc nhiều ảnh nền cho một phần tử. (Câu này trùng với câu 1 trong đề gốc.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The background-image property specifies one or more background images for an element. </p></div><div class=\"ml-vi\"><p>Thuộc tính background-image dùng để đặt một hoặc nhiều ảnh nền cho một phần tử. </p></div>"
         },
         {
           "kind": "MCQ",

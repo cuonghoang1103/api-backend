@@ -351,7 +351,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>&quot;Possibility&quot; is defined as something that has not yet appeared or does not yet exist in reality, but will exist once the right conditions arise; therefore, in practical activity we must base ourselves on reality (what actually exists), not on possibility (what does not yet actually exist). Note: some course materials instead pair this with anticipating possibilities — flagged as medium confidence.</p></div><div class=\"ml-vi\"><p>&quot;Khả năng&quot; được định nghĩa là cái chưa xuất hiện, chưa tồn tại trong thực tế, nhưng sẽ tồn tại khi có đủ điều kiện; do đó trong hoạt động thực tiễn phải lấy hiện thực (cái đang tồn tại thật) làm căn cứ, không thể lấy khả năng (cái chưa có thật) làm chỗ dựa.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&quot;Possibility&quot; is defined as something that has not yet appeared or does not yet exist in reality, but will exist once the right conditions arise; therefore, in practical activity we must base ourselves on reality (what actually exists), not on possibility (what does not yet actually exist). </p></div><div class=\"ml-vi\"><p>&quot;Khả năng&quot; được định nghĩa là cái chưa xuất hiện, chưa tồn tại trong thực tế, nhưng sẽ tồn tại khi có đủ điều kiện; do đó trong hoạt động thực tiễn phải lấy hiện thực (cái đang tồn tại thật) làm căn cứ, không thể lấy khả năng (cái chưa có thật) làm chỗ dựa.</p></div>"
         },
         {
           "kind": "MCQ",

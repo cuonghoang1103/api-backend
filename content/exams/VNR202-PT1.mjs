@@ -160,7 +160,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The French colonialists&#39; characteristic socio-cultural policy was the &#39;obscurantist&#39; (ngu dân) policy: restricting education and encouraging social vices (alcohol, opium) so the population would be less able to become politically conscious. Note: a duplicate image of this exact question in the source set highlighted &#39;Divide and rule&#39; (Chia để trị) as pre-marked, but that is a political-administrative policy, not a socio-cultural one, so it does not fit the question; the correct answer remains &#39;Ngu dân&#39;.</p></div><div class=\"ml-vi\"><p>Chính sách văn hoá - xã hội đặc trưng của thực dân Pháp là chính sách &quot;ngu dân&quot;: hạn chế giáo dục, khuyến khích tệ nạn xã hội (rượu, thuốc phiện) để dân chúng khó giác ngộ cách mạng. Lưu ý: một bản sao của câu hỏi này trong bộ ảnh nguồn tô đậm sẵn phương án &quot;Chia để trị&quot;, nhưng đó là chính sách chính trị - hành chính chứ không phải chính sách văn hoá - xã hội, nên không khớp với câu hỏi; đáp án đúng vẫn là &quot;Ngu dân&quot;.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The French colonialists&#39; characteristic socio-cultural policy was the &#39;obscurantist&#39; (ngu dân) policy: restricting education and encouraging social vices (alcohol, opium) so the population would be less able to become politically conscious. </p></div><div class=\"ml-vi\"><p>Chính sách văn hoá - xã hội đặc trưng của thực dân Pháp là chính sách &quot;ngu dân&quot;: hạn chế giáo dục, khuyến khích tệ nạn xã hội (rượu, thuốc phiện) để dân chúng khó giác ngộ cách mạng. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -376,7 +376,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>In 1936, the Popular Front came to power in France and enacted some progressive colonial policies, creating conditions for open, legal struggle in Indochina during 1936-1939. Note: the option as transcribed says the Front came to power &#39;in Indochina&#39; rather than the more accurate &#39;in France&#39;, but this remains the only sound answer among the four — the other three are factually or chronologically wrong.</p></div><div class=\"ml-vi\"><p>Năm 1936, Mặt trận Nhân dân Pháp lên cầm quyền ở Pháp, thi hành một số chính sách tiến bộ ở thuộc địa, tạo điều kiện cho phong trào đấu tranh công khai, hợp pháp ở Đông Dương giai đoạn 1936-1939. Lưu ý: phương án trong ảnh ghi &quot;ở Đông Dương&quot; thay vì chính xác hơn là &quot;ở Pháp&quot;, nhưng đây vẫn là đáp án đúng duy nhất hợp lý trong 4 lựa chọn — ba phương án còn lại sai về bản chất hoặc mốc thời gian.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In 1936, the Popular Front came to power in France and enacted some progressive colonial policies, creating conditions for open, legal struggle in Indochina during 1936-1939. </p></div><div class=\"ml-vi\"><p>Năm 1936, Mặt trận Nhân dân Pháp lên cầm quyền ở Pháp, thi hành một số chính sách tiến bộ ở thuộc địa, tạo điều kiện cho phong trào đấu tranh công khai, hợp pháp ở Đông Dương giai đoạn 1936-1939. Lưu ý: phương án trong ảnh ghi &quot;ở Đông Dương&quot; thay vì chính xác hơn là &quot;ở Pháp&quot;, nhưng đây vẫn là đáp án đúng duy nhất hợp lý trong 4 lựa chọn — ba phương án còn lại sai về bản chất hoặc mốc thời gian.</p></div>"
         },
         {
           "kind": "MCQ",

@@ -88,7 +88,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of an earlier question in this deck. A primary key can never contain NULL (entity integrity), while a UNIQUE constraint does allow NULL(s). Foreign keys and super-keys are not restricted from being null by these rules.</p></div><div class=\"ml-vi\"><p>Câu này trùng với một câu trước đó trong đề. Khóa chính không bao giờ được chứa NULL (toàn vẹn thực thể), trong khi ràng buộc UNIQUE vẫn cho phép NULL. Khóa ngoại và siêu khóa không bị các quy tắc này cấm chứa null.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A primary key can never contain NULL (entity integrity), while a UNIQUE constraint does allow NULL(s). Foreign keys and super-keys are not restricted from being null by these rules.</p></div><div class=\"ml-vi\"><p>Câu này trùng với một câu trước đó trong đề. Khóa chính không bao giờ được chứa NULL (toàn vẹn thực thể), trong khi ràng buộc UNIQUE vẫn cho phép NULL. Khóa ngoại và siêu khóa không bị các quy tắc này cấm chứa null.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -455,7 +455,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of an earlier question in this deck. GROUP BY DepartmentNo is required to count per department.</p></div><div class=\"ml-vi\"><p>Câu này trùng với một câu trước đó trong đề. Cần GROUP BY DepartmentNo để đếm theo từng phòng ban.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>GROUP BY DepartmentNo is required to count per department.</p></div><div class=\"ml-vi\"><p>Câu này trùng với một câu trước đó trong đề. Cần GROUP BY DepartmentNo để đếm theo từng phòng ban.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -479,7 +479,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of an earlier question in this deck. GROUP BY DepartmentNo is required to count per department.</p></div><div class=\"ml-vi\"><p>Câu này trùng với một câu trước đó trong đề. Cần GROUP BY DepartmentNo để đếm theo từng phòng ban.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>GROUP BY DepartmentNo is required to count per department.</p></div><div class=\"ml-vi\"><p>Câu này trùng với một câu trước đó trong đề. Cần GROUP BY DepartmentNo để đếm theo từng phòng ban.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1128,7 +1128,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of an earlier question in this deck. 3NF decomposition can always preserve dependencies (a true), but BCNF decomposition cannot always do so (d true).</p></div><div class=\"ml-vi\"><p>Câu này trùng với một câu trước đó trong đề. Phân rã về 3NF luôn có thể bảo toàn phụ thuộc hàm ((a) đúng), nhưng phân rã về BCNF thì không phải lúc nào cũng làm được điều đó ((d) đúng).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>3NF decomposition can always preserve dependencies (a true), but BCNF decomposition cannot always do so (d true).</p></div><div class=\"ml-vi\"><p>Câu này trùng với một câu trước đó trong đề. Phân rã về 3NF luôn có thể bảo toàn phụ thuộc hàm ((a) đúng), nhưng phân rã về BCNF thì không phải lúc nào cũng làm được điều đó ((d) đúng).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1152,7 +1152,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of an earlier question in this deck. 3NF decomposition can always preserve dependencies (a true), but BCNF decomposition cannot always do so (d true).</p></div><div class=\"ml-vi\"><p>Câu này trùng với một câu trước đó trong đề. Phân rã về 3NF luôn có thể bảo toàn phụ thuộc hàm ((a) đúng), nhưng phân rã về BCNF thì không phải lúc nào cũng làm được điều đó ((d) đúng).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>3NF decomposition can always preserve dependencies (a true), but BCNF decomposition cannot always do so (d true).</p></div><div class=\"ml-vi\"><p>Câu này trùng với một câu trước đó trong đề. Phân rã về 3NF luôn có thể bảo toàn phụ thuộc hàm ((a) đúng), nhưng phân rã về BCNF thì không phải lúc nào cũng làm được điều đó ((d) đúng).</p></div>"
         },
         {
           "kind": "MCQ",

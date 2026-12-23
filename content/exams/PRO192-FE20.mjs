@@ -200,7 +200,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Everything is legal: ElectricCooker implements cook(); the two abstract subclasses need not add anything (cook(double) is just an overload); ElectricRiceCooker3 re-declaring &#39;implements Appliance&#39; is redundant but allowed since it inherits cook(); a package-private interface may sit in the same file as the public class. NOTE: the source panel cut off the answer list, so the options here were reconstructed - only the traced conclusion (compiles cleanly) is reliable.</p></div><div class=\"ml-vi\"><p>Mọi thứ đều hợp lệ: ElectricCooker cài đặt cook(); hai lớp abstract con không cần thêm gì (cook(double) chỉ là overload); ElectricRiceCooker3 khai báo lại &#39;implements Appliance&#39; là thừa nhưng được phép vì đã kế thừa cook(); interface không public được đặt cùng file với lớp public. LƯU Ý: ảnh gốc bị cắt mất danh sách đáp án nên các lựa chọn ở đây là dựng lại - chỉ kết luận (biên dịch sạch) là chắc chắn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Everything is legal: ElectricCooker implements cook(); the two abstract subclasses need not add anything (cook(double) is just an overload); ElectricRiceCooker3 re-declaring &#39;implements Appliance&#39; is redundant but allowed since it inherits cook(); a package-private interface may sit in the same file as the public class. NOTE: the source panel cut off the answer list, so the options here were reconstructed - only the traced conclusion (compiles cleanly) is reliable.</p></div><div class=\"ml-vi\"><p>Mọi thứ đều hợp lệ: ElectricCooker cài đặt cook(); hai lớp abstract con không cần thêm gì (cook(double) chỉ là overload); ElectricRiceCooker3 khai báo lại &#39;implements Appliance&#39; là thừa nhưng được phép vì đã kế thừa cook(); interface không public được đặt cùng file với lớp public. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -248,7 +248,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>new B() runs an implicit super() first, so A&#39;s constructor prints &#39;Father&#39;, then B&#39;s constructor prints &#39;Son&#39;. b.out() dispatches to B.out() printing &#39;Father loves son!&#39;. NOTE: only option A was visible before the source panel cut off; the remaining options were reconstructed around the traced output.</p></div><div class=\"ml-vi\"><p>new B() gọi ngầm super() trước nên hàm dựng của A in &#39;Father&#39;, rồi hàm dựng B in &#39;Son&#39;. b.out() gọi B.out() in &#39;Father loves son!&#39;. LƯU Ý: ảnh gốc chỉ hiện đáp án A rồi bị cắt; các lựa chọn còn lại được dựng lại quanh kết quả đã suy ra.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>new B() runs an implicit super() first, so A&#39;s constructor prints &#39;Father&#39;, then B&#39;s constructor prints &#39;Son&#39;. b.out() dispatches to B.out() printing &#39;Father loves son!&#39;. NOTE: only option A was visible before the source panel cut off; the remaining options were reconstructed around the traced output.</p></div><div class=\"ml-vi\"><p>new B() gọi ngầm super() trước nên hàm dựng của A in &#39;Father&#39;, rồi hàm dựng B in &#39;Son&#39;. b.out() gọi B.out() in &#39;Father loves son!&#39;. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -513,7 +513,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The classes themselves compile: SpecVan() {} implicitly calls the no-arg Van() which sets driver=&quot;unknown&quot;, rate=5, and int type defaults to 0; display() then prints &quot;(unknown,5,0) &quot;. NOTE: the main() method and the real option list were cut off by the source panel, so this assumes the common &#39;new SpecVan().display()&#39; case - treat with caution.</p></div><div class=\"ml-vi\"><p>Bản thân các lớp biên dịch được: SpecVan() {} gọi ngầm Van() không tham số, đặt driver=&quot;unknown&quot;, rate=5, còn int type mặc định 0; display() in ra &quot;(unknown,5,0) &quot;. LƯU Ý: main() và danh sách đáp án thật bị cắt mất trong ảnh gốc nên đây là giả định trường hợp phổ biến &#39;new SpecVan().display()&#39; - cần kiểm lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The classes themselves compile: SpecVan() {} implicitly calls the no-arg Van() which sets driver=&quot;unknown&quot;, rate=5, and int type defaults to 0; display() then prints &quot;(unknown,5,0) &quot;. NOTE: the main() method and the real option list were cut off by the source panel, so this assumes the common &#39;new SpecVan().display()&#39; case - treat with caution.</p></div><div class=\"ml-vi\"><p>Bản thân các lớp biên dịch được: SpecVan() {} gọi ngầm Van() không tham số, đặt driver=&quot;unknown&quot;, rate=5, còn int type mặc định 0; display() in ra &quot;(unknown,5,0) &quot;. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -537,7 +537,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Static methods are HIDDEN, not overridden, and are bound at compile time by the reference type. student.display() uses type Student -&gt; &#39;I am a student&#39;; ((Person) student).display() uses type Person -&gt; &#39;I am a person&#39;. NOTE: the source panel cut off the answer list; options were reconstructed around the traced output.</p></div><div class=\"ml-vi\"><p>Phương thức static bị CHE (hide) chứ không phải ghi đè, và được ràng buộc lúc biên dịch theo kiểu của biến tham chiếu. student.display() dùng kiểu Student -&gt; &#39;I am a student&#39;; ((Person) student).display() dùng kiểu Person -&gt; &#39;I am a person&#39;. LƯU Ý: ảnh gốc bị cắt mất danh sách đáp án; các lựa chọn được dựng lại quanh kết quả đã suy ra.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Static methods are HIDDEN, not overridden, and are bound at compile time by the reference type. student.display() uses type Student -&gt; &#39;I am a student&#39;; ((Person) student).display() uses type Person -&gt; &#39;I am a person&#39;. NOTE: the source panel cut off the answer list; options were reconstructed around the traced output.</p></div><div class=\"ml-vi\"><p>Phương thức static bị CHE (hide) chứ không phải ghi đè, và được ràng buộc lúc biên dịch theo kiểu của biến tham chiếu. student.display() dùng kiểu Student -&gt; &#39;I am a student&#39;; ((Person) student).display() dùng kiểu Person -&gt; &#39;I am a person&#39;. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -681,7 +681,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>toString() is declared to return String but &#39;return id;&#39; returns an int - int cannot be converted to String implicitly, so the class does not compile at all. NOTE: the option list was cut off by the source panel; options were reconstructed around the traced conclusion.</p></div><div class=\"ml-vi\"><p>toString() khai báo trả về String nhưng &#39;return id;&#39; trả về int - int không tự chuyển thành String nên lớp này không biên dịch được. LƯU Ý: danh sách đáp án bị cắt trong ảnh gốc; các lựa chọn được dựng lại quanh kết luận đã suy ra.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>toString() is declared to return String but &#39;return id;&#39; returns an int - int cannot be converted to String implicitly, so the class does not compile at all. NOTE: the option list was cut off by the source panel; options were reconstructed around the traced conclusion.</p></div><div class=\"ml-vi\"><p>toString() khai báo trả về String nhưng &#39;return id;&#39; trả về int - int không tự chuyển thành String nên lớp này không biên dịch được. </p></div>"
         },
         {
           "kind": "MCQ",

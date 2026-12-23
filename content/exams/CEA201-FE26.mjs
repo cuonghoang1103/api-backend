@@ -340,7 +340,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>How much control/state information is kept in registers versus memory IS a design decision, so the negated statement is False. (Stem right edge was truncated in the scan.)</p></div><div class=\"ml-vi\"><p>Việc giữ bao nhiêu thông tin điều khiển/trạng thái ở thanh ghi so với bộ nhớ LÀ một quyết định thiết kế, nên câu phủ định này Sai. (Mép phải đề bị cắt trong ảnh scan.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>How much control/state information is kept in registers versus memory IS a design decision, so the negated statement is False. (Stem right edge was truncated in the scan.)</p></div><div class=\"ml-vi\"><p>Việc giữ bao nhiêu thông tin điều khiển/trạng thái ở thanh ghi so với bộ nhớ LÀ một quyết định thiết kế, nên câu phủ định này Sai. </p></div>"
         },
         {
           "kind": "MCQ",

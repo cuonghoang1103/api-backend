@@ -688,7 +688,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>This question does not map cleanly onto a specific textbook passage I can verify with confidence; D is chosen by inference only, with low confidence — cross-check the original textbook.</p></div><div class=\"ml-vi\"><p>Câu hỏi không khớp rõ với một đoạn văn cụ thể trong giáo trình mà tôi có thể xác nhận chắc chắn; chọn D theo suy luận nhưng độ tin cậy thấp, cần đối chiếu thêm giáo trình gốc.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>This question does not map cleanly onto a specific textbook passage I can verify with confidence; D is chosen by inference only, with low confidence — cross-check the original textbook.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Câu hỏi không khớp rõ với một đoạn văn cụ thể trong giáo trình mà tôi có thể xác nhận chắc chắn; chọn D theo suy luận nhưng độ tin cậy thấp, cần đối chiếu thêm giáo trình gốc.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

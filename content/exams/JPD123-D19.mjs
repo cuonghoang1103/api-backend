@@ -304,7 +304,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>あまり + negative is the pattern (&quot;not very...&quot;). きれい is a na-adjective, so its negative is きれいじゃありません. きれいなです and きれくないです are ungrammatical forms. NOTE: options A and C are transcribed identically in the source image (both read &quot;きれいじゃありません&quot;) — this appears to be a duplication error in the original exam; the marked correct answer is A, and the grammar is unambiguous regardless of which lettered option carries the text.</p></div><div class=\"ml-vi\"><p>Mẫu あまり + phủ định (&quot;không...lắm&quot;). きれい là tính từ đuôi な nên dạng phủ định là きれいじゃありません. きれいなです và きれくないです là dạng sai ngữ pháp. LƯU Ý: đáp án A và C trong ảnh gốc được ghi giống hệt nhau (đều là &quot;きれいじゃありません&quot;) — có vẻ là lỗi trùng lặp của đề gốc; đáp án được đánh dấu đúng là A, và về ngữ pháp thì đáp án đúng không đổi dù nằm ở chữ cái nào.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>あまり + negative is the pattern (&quot;not very...&quot;). きれい is a na-adjective, so its negative is きれいじゃありません. きれいなです and きれくないです are ungrammatical forms. </p></div><div class=\"ml-vi\"><p>Mẫu あまり + phủ định (&quot;không...lắm&quot;). きれい là tính từ đuôi な nên dạng phủ định là きれいじゃありません. きれいなです và きれくないです là dạng sai ngữ pháp. </p></div>"
         },
         {
           "kind": "MCQ",

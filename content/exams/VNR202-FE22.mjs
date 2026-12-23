@@ -1096,7 +1096,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The 12th Congress (2016) documents named &quot;focusing on solutions to improve growth quality, labor productivity, and economic competitiveness&quot; as one of the central tasks (the date range given in the question appears to be a labeling artifact from the source material).</p></div><div class=\"ml-vi\"><p>Văn kiện Đại hội XII (2016) nêu &#39;tập trung thực hiện các giải pháp nâng cao chất lượng tăng trưởng, năng suất lao động và sức cạnh tranh của nền kinh tế&#39; là một trong các nhiệm vụ trọng tâm (mốc năm &#39;2011-2016&#39; ghi trong đề gốc có thể là sai lệch từ nguồn tài liệu).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The 12th Congress (2016) documents named &quot;focusing on solutions to improve growth quality, labor productivity, and economic competitiveness&quot; as one of the central tasks (the date range given in the question appears to be a labeling artifact from the source material).</p></div><div class=\"ml-vi\"><p>Văn kiện Đại hội XII (2016) nêu &#39;tập trung thực hiện các giải pháp nâng cao chất lượng tăng trưởng, năng suất lao động và sức cạnh tranh của nền kinh tế&#39; là một trong các nhiệm vụ trọng tâm.</p></div>"
         },
         {
           "kind": "MCQ",

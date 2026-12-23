@@ -40,7 +40,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>&quot;Trứng&quot; is Vietnamese for &quot;egg&quot;, which is たまご in Japanese. とりにく=chicken meat, ぎゅうにく=beef, たばこ=cigarette. NOTE: the source image had checkbox A pre-marked, which is wrong — derived independently from vocabulary, the correct answer is B (たまご).</p></div><div class=\"ml-vi\"><p>&quot;Trứng&quot; nghĩa là quả trứng, tiếng Nhật là たまご. とりにく=thịt gà, ぎゅうにく=thịt bò, たばこ=thuốc lá. LƯU Ý: ảnh gốc đã tích sẵn đáp án A, nhưng điều đó sai — tự suy luận lại theo từ vựng, đáp án đúng là B (たまご).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&quot;Trứng&quot; is Vietnamese for &quot;egg&quot;, which is たまご in Japanese. とりにく=chicken meat, ぎゅうにく=beef, たばこ=cigarette. </p></div><div class=\"ml-vi\"><p>&quot;Trứng&quot; nghĩa là quả trứng, tiếng Nhật là たまご. とりにく=thịt gà, ぎゅうにく=thịt bò, たばこ=thuốc lá. </p></div>"
         },
         {
           "kind": "MCQ",

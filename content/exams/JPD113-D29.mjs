@@ -40,7 +40,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>&quot;Trứng&quot; means egg, which in Japanese is たまご (option B). とりにく = chicken meat, ぎゅうにく = beef, たばこ = cigarette. Note: the source screenshot had checkbox A (とりにく) pre-marked, but that is incorrect — the correct answer is B (たまご).</p></div><div class=\"ml-vi\"><p>&quot;Trứng&quot; nghĩa là たまご (trứng) trong tiếng Nhật, đáp án B. とりにく = thịt gà, ぎゅうにく = thịt bò, たばこ = thuốc lá. Lưu ý: ảnh nguồn đã tích sẵn đáp án A (とりにく) nhưng đó là SAI — đáp án đúng là B (たまご).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&quot;Trứng&quot; means egg, which in Japanese is たまご (option B). とりにく = chicken meat, ぎゅうにく = beef, たばこ = cigarette. </p></div><div class=\"ml-vi\"><p>&quot;Trứng&quot; nghĩa là たまご (trứng) trong tiếng Nhật, đáp án B. とりにく = thịt gà, ぎゅうにく = thịt bò, たばこ = thuốc lá. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1096,7 +1096,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>This is a reading passage with two sub-questions sharing one source image. Sub-question ①: &quot;おやこどんは____のりょうりですか&quot; — B answers with the ingredients (chicken and egg), so ① asks &quot;what kind of&quot; dish — なん (何の料理ですか). Answer for ①: なん.</p><p>Additional sub-question (② — documented here, not a separate numbered item since no separate source image exists): &quot;「たまご」は____②____で　なんですか。&quot; B replies 「egg」, an English word, so ② asks &quot;in what language&quot; — choices were A. ベトナム語 (Vietnamese), B. 日本語 (Japanese), C. えい語 (English), D. フランス語 (French). Answer for ②: えい語 (English) — option C.</p></div><div class=\"ml-vi\"><p>Đây là một đoạn hội thoại đọc hiểu có 2 câu hỏi phụ dùng chung một ảnh nguồn. Câu hỏi phụ ①: &quot;おやこどんは____のりょうりですか&quot; — B trả lời bằng nguyên liệu (thịt gà và trứng), nên ① hỏi &quot;món ăn loại gì&quot; — なん (何の料理ですか). Đáp án cho ①: なん.</p><p>Câu hỏi phụ bổ sung (② — ghi chú ở đây, không tách thành mục riêng vì không có ảnh nguồn riêng): &quot;「たまご」は____②____で　なんですか。&quot; B đáp 「egg」, một từ tiếng Anh, nên ② hỏi &quot;bằng ngôn ngữ nào&quot; — các lựa chọn là A. ベトナム語 (tiếng Việt), B. 日本語 (tiếng Nhật), C. えい語 (tiếng Anh), D. フランス語 (tiếng Pháp). Đáp án cho ②: えい語 (tiếng Anh) — đáp án C.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>This is a reading passage with two sub-questions sharing one source image. Sub-question ①: &quot;おやこどんは____のりょうりですか&quot; — B answers with the ingredients (chicken and egg), so ① asks &quot;what kind of&quot; dish — なん (何の料理ですか). Answer for ①: なん.</p><p>Additional sub-question: &quot;「たまご」は____②____で　なんですか。&quot; B replies 「egg」, an English word, so ② asks &quot;in what language&quot; — choices were A. ベトナム語 (Vietnamese), B. 日本語 (Japanese), C. えい語 (English), D. フランス語 (French). Answer for ②: えい語 (English) — option C.</p></div><div class=\"ml-vi\"><p>Đây là một đoạn hội thoại đọc hiểu có 2 câu hỏi phụ dùng chung một ảnh nguồn. Câu hỏi phụ ①: &quot;おやこどんは____のりょうりですか&quot; — B trả lời bằng nguyên liệu (thịt gà và trứng), nên ① hỏi &quot;món ăn loại gì&quot; — なん (何の料理ですか). Đáp án cho ①: なん.</p><p>Câu hỏi phụ bổ sung: &quot;「たまご」は____②____で　なんですか。&quot; B đáp 「egg」, một từ tiếng Anh, nên ② hỏi &quot;bằng ngôn ngữ nào&quot; — các lựa chọn là A. ベトナム語 (tiếng Việt), B. 日本語 (tiếng Nhật), C. えい語 (tiếng Anh), D. フランス語 (tiếng Pháp). Đáp án cho ②: えい語 (tiếng Anh) — đáp án C.</p></div>"
         }
       ]
     }

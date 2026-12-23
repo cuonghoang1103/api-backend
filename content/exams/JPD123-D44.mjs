@@ -208,7 +208,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>やすい is an い-adjective, while the others are な-adjectives, so やすい is the odd one out. Note: the numbered list shows ① as しずか, but lettered option A shows たいへん instead — a wording mismatch between the two representations in the source image; both しずか and たいへん are な-adjectives, so it does not change which lettered option is correct (D).</p></div><div class=\"ml-vi\"><p>やすい là tính từ đuôi い, còn các từ khác là tính từ đuôi な, nên やすい là từ khác loại. Lưu ý: danh sách đánh số ① ghi しずか, nhưng đáp án chữ cái A lại ghi たいへん — có sự lệch giữa hai cách liệt kê trong ảnh nguồn; cả しずか lẫん たいへん đều là tính từ đuôi な nên không ảnh hưởng đến đáp án đúng là D.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>やすい is an い-adjective, while the others are な-adjectives, so やすい is the odd one out. </p></div><div class=\"ml-vi\"><p>やすい là tính từ đuôi い, còn các từ khác là tính từ đuôi な, nên やすい là từ khác loại. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1024,7 +1024,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Disliking meat logically leads to &quot;[so] I don&#39;t eat [it]&quot; — 食べません; the other options are unrelated to disliking meat. Note: this reuses the same option set as Q31, but with a different stem and a different correct answer (A here vs. B there) — both are transcribed as their own distinct question per the source.</p></div><div class=\"ml-vi\"><p>Ghét thịt dẫn tới kết quả hợp lý &quot;[nên] không ăn [thịt]&quot; — 食べません; các đáp án khác không liên quan đến việc ghét thịt. Lưu ý: câu này dùng lại đúng bộ đáp án của câu 31, nhưng với đề bài khác và đáp án đúng khác (A ở đây, B ở câu 31) — cả hai được ghi lại như hai câu hỏi riêng biệt theo đúng nguồn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Disliking meat logically leads to &quot;[so] I don&#39;t eat [it]&quot; — 食べません; the other options are unrelated to disliking meat. </p></div><div class=\"ml-vi\"><p>Ghét thịt dẫn tới kết quả hợp lý &quot;[nên] không ăn [thịt]&quot; — 食べません; các đáp án khác không liên quan đến việc ghét thịt. Lưu ý: câu này dùng lại đúng bộ đáp án của câu 31, nhưng với đề bài khác và đáp án đúng khác (A ở đây, B ở câu 31) — cả hai được ghi lại như hai câu hỏi riêng biệt theo đúng nguồn.</p></div>"
         },
         {
           "kind": "MCQ",

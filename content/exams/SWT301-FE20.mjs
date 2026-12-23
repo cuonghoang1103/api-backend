@@ -164,7 +164,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Test conditions are derived from the test basis (specifications/requirements); test cases are then derived from test conditions.</p></div><div class=\"ml-vi\"><p>Điều kiện kiểm thử được suy ra từ cơ sở kiểm thử (đặc tả/yêu cầu); sau đó ca kiểm thử được suy ra từ điều kiện kiểm thử. (Bản scan tô chọn D, nhưng đáp án ISTQB chuẩn là A.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Test conditions are derived from the test basis (specifications/requirements); test cases are then derived from test conditions.</p></div><div class=\"ml-vi\"><p>Điều kiện kiểm thử được suy ra từ cơ sở kiểm thử (đặc tả/yêu cầu); sau đó ca kiểm thử được suy ra từ điều kiện kiểm thử. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -263,7 +263,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>A new tool should first be piloted by a small team to learn the best way to use it before wider rollout.</p></div><div class=\"ml-vi\"><p>Công cụ mới nên được thử nghiệm trước bởi một nhóm nhỏ để tìm cách dùng tốt nhất trước khi triển khai rộng. (Bản scan tô chọn B, nhưng đáp án chuẩn là A.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A new tool should first be piloted by a small team to learn the best way to use it before wider rollout.</p></div><div class=\"ml-vi\"><p>Công cụ mới nên được thử nghiệm trước bởi một nhóm nhỏ để tìm cách dùng tốt nhất trước khi triển khai rộng. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -386,7 +386,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>An integration strategy specifies which modules are combined, when, and how many at a time (e.g. big-bang vs incremental).</p></div><div class=\"ml-vi\"><p>Chiến lược tích hợp xác định module nào được kết hợp, khi nào và bao nhiêu cái một lần (vd big-bang hay tăng dần). (Bản scan tô chọn A, đáp án chuẩn là C.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>An integration strategy specifies which modules are combined, when, and how many at a time (e.g. big-bang vs incremental).</p></div><div class=\"ml-vi\"><p>Chiến lược tích hợp xác định module nào được kết hợp, khi nào và bao nhiêu cái một lần (vd big-bang hay tăng dần). </p></div>"
         },
         {
           "kind": "MCQ",
@@ -602,7 +602,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Estimation = effort required (b); control = reallocation of resources / corrective action (c); monitoring = tracking measures (a).</p></div><div class=\"ml-vi\"><p>Ước lượng = công sức cần (b); kiểm soát = tái phân bổ nguồn lực / hành động khắc phục (c); giám sát = đo lường theo dõi (a). (Bản scan tô chọn B, đáp án chuẩn là A.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Estimation = effort required (b); control = reallocation of resources / corrective action (c); monitoring = tracking measures (a).</p></div><div class=\"ml-vi\"><p>Ước lượng = công sức cần (b); kiểm soát = tái phân bổ nguồn lực / hành động khắc phục (c); giám sát = đo lường theo dõi (a). </p></div>"
         },
         {
           "kind": "MCQ",
@@ -770,7 +770,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Configuration management identifies versions (i), controls versions (ii) and tracks changes (iv). Developing/analysing testware are not CM purposes.</p></div><div class=\"ml-vi\"><p>Quản lý cấu hình định danh phiên bản (i), kiểm soát phiên bản (ii) và theo dõi thay đổi (iv). Phát triển/phân tích testware không phải mục đích của CM. (Bản scan tô chọn B, đáp án chuẩn là C.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Configuration management identifies versions (i), controls versions (ii) and tracks changes (iv). Developing/analysing testware are not CM purposes.</p></div><div class=\"ml-vi\"><p>Quản lý cấu hình định danh phiên bản (i), kiểm soát phiên bản (ii) và theo dõi thay đổi (iv). Phát triển/phân tích testware không phải mục đích của CM. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -818,7 +818,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>IEEE 829 (test documentation), BS7925-1 (testing vocabulary) and BS7925-2 (component testing) are testing standards; IEEE 610 is a general software engineering glossary.</p></div><div class=\"ml-vi\"><p>IEEE 829 (tài liệu kiểm thử), BS7925-1 (từ vựng kiểm thử) và BS7925-2 (kiểm thử thành phần) là tiêu chuẩn kiểm thử; IEEE 610 là bảng thuật ngữ kỹ nghệ phần mềm chung. (Bản scan tô chọn C, đáp án chuẩn là B.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>IEEE 829 (test documentation), BS7925-1 (testing vocabulary) and BS7925-2 (component testing) are testing standards; IEEE 610 is a general software engineering glossary.</p></div><div class=\"ml-vi\"><p>IEEE 829 (tài liệu kiểm thử), BS7925-1 (từ vựng kiểm thử) và BS7925-2 (kiểm thử thành phần) là tiêu chuẩn kiểm thử; IEEE 610 là bảng thuật ngữ kỹ nghệ phần mềm chung. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -890,7 +890,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Planning &amp; control, analysis &amp; design and test closure are all part of the fundamental test process, so &#39;none of the others&#39; is correct.</p></div><div class=\"ml-vi\"><p>Lập kế hoạch &amp; kiểm soát, phân tích &amp; thiết kế và kết thúc kiểm thử đều thuộc quy trình kiểm thử cơ bản, nên &#39;không phương án nào&#39; là đúng. (Bản scan tô chọn C, đáp án chuẩn là D.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Planning &amp; control, analysis &amp; design and test closure are all part of the fundamental test process, so &#39;none of the others&#39; is correct.</p></div><div class=\"ml-vi\"><p>Lập kế hoạch &amp; kiểm soát, phân tích &amp; thiết kế và kết thúc kiểm thử đều thuộc quy trình kiểm thử cơ bản, nên &#39;không phương án nào&#39; là đúng. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -914,7 +914,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Investigate the process (i), do a proof of concept (ii) and identify coaching needs (iv) are good practice. Never introduce a tool on a project already behind schedule (iii).</p></div><div class=\"ml-vi\"><p>Khảo sát quy trình (i), làm proof of concept (ii) và xác định nhu cầu huấn luyện (iv) là thực hành tốt. Không bao giờ đưa công cụ vào một dự án đã trễ tiến độ (iii). (Bản scan tô chọn B, đáp án chuẩn là D.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Investigate the process (i), do a proof of concept (ii) and identify coaching needs (iv) are good practice. Never introduce a tool on a project already behind schedule (iii).</p></div><div class=\"ml-vi\"><p>Khảo sát quy trình (i), làm proof of concept (ii) và xác định nhu cầu huấn luyện (iv) là thực hành tốt. Không bao giờ đưa công cụ vào một dự án đã trễ tiến độ (iii). </p></div>"
         },
         {
           "kind": "MCQ",
@@ -962,7 +962,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Test tools give easy access to test information (i) and greater consistency (iv). Tools are not cheap/easy to implement and do not necessarily reduce testware maintenance.</p></div><div class=\"ml-vi\"><p>Công cụ kiểm thử giúp dễ truy cập thông tin (i) và nhất quán hơn (iv). Công cụ không rẻ/dễ triển khai và không nhất thiết giảm bảo trì testware. (Bản scan tô chọn A, đáp án chuẩn là C.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Test tools give easy access to test information (i) and greater consistency (iv). Tools are not cheap/easy to implement and do not necessarily reduce testware maintenance.</p></div><div class=\"ml-vi\"><p>Công cụ kiểm thử giúp dễ truy cập thông tin (i) và nhất quán hơn (iv). Công cụ không rẻ/dễ triển khai và không nhất thiết giảm bảo trì testware. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1106,7 +1106,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Planning includes selecting personnel and allocating roles. Explaining objectives is kick-off; preparation and follow-up are separate phases.</p></div><div class=\"ml-vi\"><p>Lập kế hoạch gồm chọn nhân sự và phân bổ vai trò. Giải thích mục tiêu là khởi động; chuẩn bị và theo dõi là các giai đoạn riêng. (Bản scan tô chọn C, đáp án chuẩn là B.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Planning includes selecting personnel and allocating roles. Explaining objectives is kick-off; preparation and follow-up are separate phases.</p></div><div class=\"ml-vi\"><p>Lập kế hoạch gồm chọn nhân sự và phân bổ vai trò. Giải thích mục tiêu là khởi động; chuẩn bị và theo dõi là các giai đoạn riêng. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1277,7 +1277,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>ISO 9126 quality characteristics are functionality, reliability, usability, efficiency, maintainability, portability. Development cost is not one.</p></div><div class=\"ml-vi\"><p>Các đặc trưng chất lượng ISO 9126 gồm functionality, reliability, usability, efficiency, maintainability, portability. Chi phí phát triển không nằm trong đó. (Bản scan tô chọn B, đáp án chuẩn là C.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>ISO 9126 quality characteristics are functionality, reliability, usability, efficiency, maintainability, portability. Development cost is not one.</p></div><div class=\"ml-vi\"><p>Các đặc trưng chất lượng ISO 9126 gồm functionality, reliability, usability, efficiency, maintainability, portability. Chi phí phát triển không nằm trong đó. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1424,7 +1424,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>A test plan (IEEE 829) includes features to be tested, environmental needs and suspension criteria. Expected results belong to test cases, not the plan.</p></div><div class=\"ml-vi\"><p>Kế hoạch kiểm thử (IEEE 829) gồm tính năng cần kiểm thử, nhu cầu môi trường và tiêu chí tạm dừng. Kết quả kỳ vọng thuộc ca kiểm thử, không thuộc kế hoạch. (Bản scan tô chọn B, đáp án chuẩn là D.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A test plan (IEEE 829) includes features to be tested, environmental needs and suspension criteria. Expected results belong to test cases, not the plan.</p></div><div class=\"ml-vi\"><p>Kế hoạch kiểm thử (IEEE 829) gồm tính năng cần kiểm thử, nhu cầu môi trường và tiêu chí tạm dừng. Kết quả kỳ vọng thuộc ca kiểm thử, không thuộc kế hoạch. </p></div>"
         },
         {
           "kind": "MCQ",

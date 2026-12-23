@@ -40,7 +40,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The forces of production consist of the laborer (with physical/mental capacity and skill) and the means of production (the object of labor and means of labor, including tools, workshops, etc.). &quot;Superstructure&quot; belongs to the superstructure of society, an entirely different concept, not to the forces of production. The pre-ticked answer (D) is CORRECT.</p></div><div class=\"ml-vi\"><p>Lực lượng sản xuất gồm người lao động (với thể lực, trí lực, kỹ năng) và tư liệu sản xuất (gồm đối tượng lao động và tư liệu lao động, trong đó có công cụ lao động, nhà xưởng...). &quot;Kinh tế thượng tầng&quot; thực chất thuộc kiến trúc thượng tầng của xã hội — một khái niệm hoàn toàn khác — không thuộc lực lượng sản xuất. Đáp án tô sẵn trong ảnh (D) là ĐÚNG.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The forces of production consist of the laborer (with physical/mental capacity and skill) and the means of production (the object of labor and means of labor, including tools, workshops, etc.). &quot;Superstructure&quot; belongs to the superstructure of society, an entirely different concept, not to the forces of production. </p></div><div class=\"ml-vi\"><p>Lực lượng sản xuất gồm người lao động (với thể lực, trí lực, kỹ năng) và tư liệu sản xuất (gồm đối tượng lao động và tư liệu lao động, trong đó có công cụ lao động, nhà xưởng...). &quot;Kinh tế thượng tầng&quot; thực chất thuộc kiến trúc thượng tầng của xã hội — một khái niệm hoàn toàn khác — không thuộc lực lượng sản xuất. Đáp án tô sẵn trong ảnh (D) là ĐÚNG.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -64,7 +64,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Marxism was not founded by Marx alone but was the joint creative work of both Marx and Engels. Saying it was founded &quot;by Marx&quot; is imprecise, omitting Engels&#39;s role. The pre-ticked answer (A) correctly answers what the question asks (find the inaccurate statement).</p></div><div class=\"ml-vi\"><p>Chủ nghĩa Mác không phải do một mình C.Mác sáng lập mà là công trình sáng tạo chung của cả C.Mác và Ph.Ăngghen. Nói &quot;do C.Mác sáng lập&quot; là diễn đạt chưa chuẩn xác, bỏ sót vai trò của Ăngghen. Đáp án tô sẵn (A) là ĐÚNG với yêu cầu đề bài (tìm câu chưa chuẩn xác).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Marxism was not founded by Marx alone but was the joint creative work of both Marx and Engels. Saying it was founded &quot;by Marx&quot; is imprecise, omitting Engels&#39;s role. </p></div><div class=\"ml-vi\"><p>Chủ nghĩa Mác không phải do một mình C.Mác sáng lập mà là công trình sáng tạo chung của cả C.Mác và Ph.Ăngghen. Nói &quot;do C.Mác sáng lập&quot; là diễn đạt chưa chuẩn xác, bỏ sót vai trò của Ăngghen. Đáp án tô sẵn (A) là ĐÚNG với yêu cầu đề bài (tìm câu chưa chuẩn xác).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -112,7 +112,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>This is the thesis of the material unity of the world (Engels): there is only one world, and it is the material world; however diverse things and phenomena may be, they are all concrete forms of matter and are unified in their material nature. The pre-ticked answer in the source image (A. Diversity) is WRONG per the standard textbook.</p></div><div class=\"ml-vi\"><p>Đây chính là luận điểm về tính thống nhất vật chất của thế giới (Ph.Ăngghen): thế giới chỉ có một, và đó là thế giới vật chất; mọi sự vật, hiện tượng dù đa dạng đến đâu đều là những dạng cụ thể của vật chất, đều thống nhất ở tính vật chất của chúng. Đáp án tô sẵn trong ảnh gốc (A. Đa dạng) là SAI theo giáo trình.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>This is the thesis of the material unity of the world (Engels): there is only one world, and it is the material world; however diverse things and phenomena may be, they are all concrete forms of matter and are unified in their material nature. </p></div><div class=\"ml-vi\"><p>Đây chính là luận điểm về tính thống nhất vật chất của thế giới (Ph.Ăngghen): thế giới chỉ có một, và đó là thế giới vật chất; mọi sự vật, hiện tượng dù đa dạng đến đâu đều là những dạng cụ thể của vật chất, đều thống nhất ở tính vật chất của chúng. Đáp án tô sẵn trong ảnh gốc (A. Đa dạng) là SAI theo giáo trình.</p></div>"
         },
         {
           "kind": "MCQ",

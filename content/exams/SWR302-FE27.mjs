@@ -1403,7 +1403,7 @@ export default {
             1,
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Wiegers ch.9 &#39;Discovering business rules&#39; lists common knowledge, legacy systems, business process modeling, analysis of existing documentation, data analysis and compliance departments. &#39;Business laws&#39; is not one of the listed sources (laws/regulations are covered by the documentation analysis in C). Note: questions 56 and 57 are the same question repeated in the source paper.</p></div><div class=\"ml-vi\"><p>Wiegers chương 9 &#39;Tìm quy tắc nghiệp vụ&#39; liệt kê: hiểu biết chung, hệ thống cũ, mô hình hoá quy trình, phân tích tài liệu sẵn có, phân tích dữ liệu, bộ phận tuân thủ. &#39;Luật kinh doanh&#39; không phải một mục riêng (luật/quy định đã nằm trong phân tích tài liệu ở C). Lưu ý: câu 56 và 57 trong đề gốc là cùng một câu lặp lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Wiegers ch.9 &#39;Discovering business rules&#39; lists common knowledge, legacy systems, business process modeling, analysis of existing documentation, data analysis and compliance departments. &#39;Business laws&#39; is not one of the listed sources (laws/regulations are covered by the documentation analysis in C). Note: questions 56 and 57 are the same question repeated in the source paper.</p></div><div class=\"ml-vi\"><p>Wiegers chương 9 &#39;Tìm quy tắc nghiệp vụ&#39; liệt kê: hiểu biết chung, hệ thống cũ, mô hình hoá quy trình, phân tích tài liệu sẵn có, phân tích dữ liệu, bộ phận tuân thủ. &#39;Luật kinh doanh&#39; không phải một mục riêng (luật/quy định đã nằm trong phân tích tài liệu ở C). </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1429,7 +1429,7 @@ export default {
             1,
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Wiegers ch.9 &#39;Discovering business rules&#39; lists common knowledge, legacy systems, business process modeling, analysis of existing documentation, data analysis and compliance departments. &#39;Business laws&#39; is not one of the listed sources (laws/regulations are covered by the documentation analysis in C). Note: questions 56 and 57 are the same question repeated in the source paper.</p></div><div class=\"ml-vi\"><p>Wiegers chương 9 &#39;Tìm quy tắc nghiệp vụ&#39; liệt kê: hiểu biết chung, hệ thống cũ, mô hình hoá quy trình, phân tích tài liệu sẵn có, phân tích dữ liệu, bộ phận tuân thủ. &#39;Luật kinh doanh&#39; không phải một mục riêng (luật/quy định đã nằm trong phân tích tài liệu ở C). Lưu ý: câu 56 và 57 trong đề gốc là cùng một câu lặp lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Wiegers ch.9 &#39;Discovering business rules&#39; lists common knowledge, legacy systems, business process modeling, analysis of existing documentation, data analysis and compliance departments. &#39;Business laws&#39; is not one of the listed sources (laws/regulations are covered by the documentation analysis in C). Note: questions 56 and 57 are the same question repeated in the source paper.</p></div><div class=\"ml-vi\"><p>Wiegers chương 9 &#39;Tìm quy tắc nghiệp vụ&#39; liệt kê: hiểu biết chung, hệ thống cũ, mô hình hoá quy trình, phân tích tài liệu sẵn có, phân tích dữ liệu, bộ phận tuân thủ. &#39;Luật kinh doanh&#39; không phải một mục riêng (luật/quy định đã nằm trong phân tích tài liệu ở C). </p></div>"
         },
         {
           "kind": "MCQ",

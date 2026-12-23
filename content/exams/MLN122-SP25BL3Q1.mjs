@@ -358,7 +358,7 @@ export default {
             0,
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Two commodities can be exchanged because both are products of labor (they possess value) and embody equal amounts of socially necessary labor time (equal value). File q4.png is a duplicate capture of this same question/options (kept q5.png, which shows the full bookmark button); q4 badge was entirely unreadable.</p></div><div class=\"ml-vi\"><p>Cơ sở để hai hàng hóa trao đổi được là chúng đều là sản phẩm của lao động (có giá trị) và có lượng hao phí lao động xã hội cần thiết bằng nhau (giá trị bằng nhau). File q4.png là bản chụp trùng của đúng câu hỏi/đáp án này (giữ lại q5.png vì thấy đầy đủ nút Đánh dấu); badge của q4 hoàn toàn không đọc được.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Two commodities can be exchanged because both are products of labor (they possess value) and embody equal amounts of socially necessary labor time (equal value). </p></div><div class=\"ml-vi\"><p>Cơ sở để hai hàng hóa trao đổi được là chúng đều là sản phẩm của lao động (có giá trị) và có lượng hao phí lao động xã hội cần thiết bằng nhau (giá trị bằng nhau). </p></div>"
         },
         {
           "kind": "MCQ",

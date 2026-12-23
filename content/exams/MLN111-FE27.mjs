@@ -229,7 +229,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The source image literally reads &quot;Đúng im được hiểu là:&quot;, most likely a typo for &quot;Chân lý được hiểu là&quot; (&quot;Truth is understood as&quot;). In Marxist-Leninist epistemology, truth possesses both absolute and relative character - flagged for user review due to the odd source wording.</p></div><div class=\"ml-vi\"><p>Văn bản gốc trong ảnh in nguyên văn &quot;Đúng im được hiểu là:&quot; - nhiều khả năng là lỗi chính tả/lỗi nguồn của &quot;Chân lý được hiểu là:&quot;. Theo triết học Mác-Lênin, chân lý vừa có tính tuyệt đối vừa có tính tương đối. Đã giữ nguyên văn gốc và gắn cờ để người dùng tự kiểm tra.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In Marxist-Leninist epistemology, truth possesses both absolute and relative character - flagged for user review due to the odd source wording.</p></div><div class=\"ml-vi\"><p>Văn bản gốc trong ảnh in nguyên văn &quot;Đúng im được hiểu là:&quot; - nhiều khả năng là lỗi chính tả/lỗi nguồn của &quot;Chân lý được hiểu là:&quot;. Theo triết học Mác-Lênin, chân lý vừa có tính tuyệt đối vừa có tính tương đối. Đã giữ nguyên văn gốc và gắn cờ để người dùng tự kiểm tra.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -799,7 +799,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The first aspect of the fundamental question of philosophy is the relationship between matter and consciousness (which is primary, which determines which). Note: this question was captured identically in two source files (a duplicate screenshot); only counted once here.</p></div><div class=\"ml-vi\"><p>Mặt thứ nhất của vấn đề cơ bản triết học là quan hệ giữa vật chất và ý thức (cái nào có trước, cái nào quyết định cái nào). Ghi chú: câu này bị chụp trùng lặp ở hai file ảnh gốc (q28.png và q29.png), chỉ tính một lần.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The first aspect of the fundamental question of philosophy is the relationship between matter and consciousness (which is primary, which determines which). Note: this question was captured identically in two source files (a duplicate screenshot); only counted once here.</p></div><div class=\"ml-vi\"><p>Mặt thứ nhất của vấn đề cơ bản triết học là quan hệ giữa vật chất và ý thức (cái nào có trước, cái nào quyết định cái nào). </p></div>"
         },
         {
           "kind": "MCQ",

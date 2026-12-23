@@ -1054,7 +1054,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Taking the recorder away mid-burn ruins the operation, which is the definition of a nonpreemptable resource. (Note: options A and D are essentially synonymous wording of the same concept - a likely duplication in the source exam.)</p></div><div class=\"ml-vi\"><p>Lấy ổ ghi đi giữa chừng làm hỏng thao tác đang thực hiện, đúng theo định nghĩa của tài nguyên nonpreemptable. (Lưu ý: đáp án A và D gần như đồng nghĩa - có thể là lỗi trùng lặp trong đề gốc.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Taking the recorder away mid-burn ruins the operation, which is the definition of a nonpreemptable resource. (Note: options A and D are essentially synonymous wording of the same concept - a likely duplication in the source exam.)</p></div><div class=\"ml-vi\"><p>Lấy ổ ghi đi giữa chừng làm hỏng thao tác đang thực hiện, đúng theo định nghĩa của tài nguyên nonpreemptable. </p></div>"
         },
         {
           "kind": "MCQ",

@@ -160,7 +160,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The 6th Congress (Dec 1986) launched the comprehensive Doi Moi renovation. (Note: the scan shows option B checked, but that was a prior test-taker&#39;s wrong pick, not the correct answer.)</p></div><div class=\"ml-vi\"><p>Đại hội VI (12/1986) khởi xướng công cuộc Đổi mới toàn diện đất nước. (Lưu ý: ảnh gốc tick chọn phương án B nhưng đó là lựa chọn sai của người làm bài trước, không phải đáp án đúng.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The 6th Congress (Dec 1986) launched the comprehensive Doi Moi renovation. (Note: the scan shows option B checked, but that was a prior test-taker&#39;s wrong pick, not the correct answer.)</p></div><div class=\"ml-vi\"><p>Đại hội VI (12/1986) khởi xướng công cuộc Đổi mới toàn diện đất nước. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1024,7 +1024,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Nguyen Ai Quoc assessed the founding of the Communist Party of Vietnam (Feb 1930) as an extremely important turning point. (Note: the scan shows option B checked, which was a prior test-taker&#39;s wrong pick.)</p></div><div class=\"ml-vi\"><p>Nguyễn Ái Quốc đánh giá sự ra đời của Đảng Cộng sản Việt Nam (2/1930) là bước ngoặt vô cùng quan trọng. (Lưu ý: ảnh gốc tick chọn B, đây là lựa chọn sai của người làm bài trước.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Nguyen Ai Quoc assessed the founding of the Communist Party of Vietnam (Feb 1930) as an extremely important turning point. (Note: the scan shows option B checked, which was a prior test-taker&#39;s wrong pick.)</p></div><div class=\"ml-vi\"><p>Nguyễn Ái Quốc đánh giá sự ra đời của Đảng Cộng sản Việt Nam (2/1930) là bước ngoặt vô cùng quan trọng. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1093,7 +1093,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>FORMAT NOTE: the scan shows only 3 checkboxes (A, B, C), no D - option C spans two lines in the image and was transcribed verbatim as one answer. Standard textbook answer: the foremost factor was the Party having an independent, self-reliant, correct and creative revolutionary/political/military line.</p></div><div class=\"ml-vi\"><p>LƯU Ý ĐỊNH DẠNG: ảnh gốc chỉ hiện 3 ô chọn (A, B, C), không có ô D - phương án C trong ảnh gồm 2 dòng, được chép nguyên văn làm một đáp án. Đáp án chuẩn theo giáo trình: nhân tố hàng đầu là Đảng có đường lối cách mạng, chính trị, quân sự độc lập, tự chủ, đúng đắn, sáng tạo.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>FORMAT NOTE: the scan shows only 3 checkboxes (A, B, C), no D - option C spans two lines in the image and was transcribed verbatim as one answer. Standard textbook answer: the foremost factor was the Party having an independent, self-reliant, correct and creative revolutionary/political/military line.</p></div><div class=\"ml-vi\"><p>Đáp án chuẩn theo giáo trình: nhân tố hàng đầu là Đảng có đường lối cách mạng, chính trị, quân sự độc lập, tự chủ, đúng đắn, sáng tạo.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1333,7 +1333,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The Political Program of the Vietnam Workers&#39; Party (2nd Congress, 1951) defined the path of the national-democratic revolution advancing to socialism in Vietnam as a long process, broadly through three stages. (Note: the scan shows option B checked, which was a prior test-taker&#39;s wrong pick.)</p></div><div class=\"ml-vi\"><p>Chính cương Đảng Lao động Việt Nam (Đại hội II, 1951) xác định cách mạng dân tộc dân chủ nhân dân tiến lên CNXH ở Việt Nam là một quá trình lâu dài, đại thể trải qua ba giai đoạn. (Lưu ý: ảnh gốc tick chọn B nhưng đó là lựa chọn sai của người làm bài trước.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The Political Program of the Vietnam Workers&#39; Party (2nd Congress, 1951) defined the path of the national-democratic revolution advancing to socialism in Vietnam as a long process, broadly through three stages. (Note: the scan shows option B checked, which was a prior test-taker&#39;s wrong pick.)</p></div><div class=\"ml-vi\"><p>Chính cương Đảng Lao động Việt Nam (Đại hội II, 1951) xác định cách mạng dân tộc dân chủ nhân dân tiến lên CNXH ở Việt Nam là một quá trình lâu dài, đại thể trải qua ba giai đoạn. </p></div>"
         },
         {
           "kind": "MCQ",

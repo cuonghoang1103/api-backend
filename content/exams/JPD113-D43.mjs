@@ -568,7 +568,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of question 22 in the source exam. &quot;Kakkō&quot; starts with an unvoiced K sound, matching かっこう (格好, appearance/shape), not がっこう (school).</p></div><div class=\"ml-vi\"><p>Câu trùng với câu 22 trong đề gốc. &quot;Kakkō&quot; bắt đầu bằng âm K không có dấu nhược, khớp với かっこう (格好, hình dáng/vẻ ngoài), không phải がっこう (trường học).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Duplicate of question 22 in the source exam. &quot;Kakkō&quot; starts with an unvoiced K sound, matching かっこう (格好, appearance/shape), not がっこう (school).</p></div><div class=\"ml-vi\"><p>&quot;Kakkō&quot; bắt đầu bằng âm K không có dấu nhược, khớp với かっこう (格好, hình dáng/vẻ ngoài), không phải がっこう (trường học).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -640,7 +640,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of question 25 in the source exam. 10才/10歳 (10 years old) is standardly read じゅっさい.</p></div><div class=\"ml-vi\"><p>Câu trùng với câu 25 trong đề gốc. 10才/10歳 (10 tuổi) đọc chuẩn là じゅっさい.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Duplicate of question 25 in the source exam. 10才/10歳 (10 years old) is standardly read じゅっさい.</p></div><div class=\"ml-vi\"><p>10才/10歳 (10 tuổi) đọc chuẩn là じゅっさい.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -856,7 +856,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of question 34 in the source exam. 午前 (morning/AM) is read ごぜん.</p></div><div class=\"ml-vi\"><p>Câu trùng với câu 34 trong đề gốc. 午前 (buổi sáng/AM) đọc là ごぜん.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Duplicate of question 34 in the source exam. 午前 (morning/AM) is read ごぜん.</p></div><div class=\"ml-vi\"><p>午前 (buổi sáng/AM) đọc là ごぜん.</p></div>"
         },
         {
           "kind": "MCQ",

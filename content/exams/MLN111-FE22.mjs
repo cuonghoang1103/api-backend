@@ -1301,7 +1301,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The standard curriculum answer treats slave-holding society as the first class-based socio-economic formation (following the classless primitive communal society) — matching 2 sibling decks (FE5, FE12). Note: one other sibling deck (FE14) instead answers &quot;primitive communal&quot;, reflecting a genuinely debated point since class differentiation began emerging in the late stage of primitive society before crystallizing into slave-holding society.</p></div><div class=\"ml-vi\"><p>Đáp án chuẩn theo giáo trình coi chiếm hữu nô lệ là hình thái kinh tế - xã hội có giai cấp đầu tiên (sau xã hội cộng sản nguyên thủy không có giai cấp) — khớp với 2 đề chị em (FE5, FE12). Lưu ý: một đề chị em khác (FE14) lại chọn &quot;cộng sản nguyên thủy&quot;, phản ánh một điểm còn tranh cãi trong giáo trình vì sự phân hóa giai cấp manh nha từ cuối thời cộng sản nguyên thủy trước khi kết tinh thành chế độ chiếm hữu nô lệ.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The standard curriculum answer treats slave-holding society as the first class-based socio-economic formation (following the classless primitive communal society) — matching 2 sibling decks (FE5, FE12). </p></div><div class=\"ml-vi\"><p>Đáp án chuẩn theo giáo trình coi chiếm hữu nô lệ là hình thái kinh tế - xã hội có giai cấp đầu tiên (sau xã hội cộng sản nguyên thủy không có giai cấp) — khớp với 2 đề chị em (FE5, FE12). </p></div>"
         },
         {
           "kind": "MCQ",

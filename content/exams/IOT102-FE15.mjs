@@ -55,7 +55,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Bluetooth operates in the 2.4-2.485 GHz ISM band. Note: this deck&#39;s source image showed answer C (MHz) pre-checked, but that is physically incorrect (2.4 MHz is far too low for Bluetooth) — trusting the correct physics over an apparently mismarked student selection.</p></div><div class=\"ml-vi\"><p>Bluetooth hoạt động trong dải tần ISM 2.4-2.485 GHz. Lưu ý: ảnh nguồn của đề này đánh dấu sẵn đáp án C (MHz), nhưng điều đó sai về mặt vật lý (2.4 MHz quá thấp cho Bluetooth) — tin vào vật lý đúng thay vì một lựa chọn có vẻ bị đánh dấu nhầm.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Bluetooth operates in the 2.4-2.485 GHz ISM band. </p></div><div class=\"ml-vi\"><p>Bluetooth hoạt động trong dải tần ISM 2.4-2.485 GHz. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -505,7 +505,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Heterogeneity is the IoT characteristic describing devices with different hardware platforms and networks. Note: this deck&#39;s source image had option A (Sensors) pre-checked, but that does not match the description — trusting the factually correct answer over an apparently mismarked selection.</p></div><div class=\"ml-vi\"><p>Heterogeneity (tính không đồng nhất) là đặc điểm IoT mô tả thiết bị có nền tảng phần cứng và mạng khác nhau. Lưu ý: ảnh nguồn đề này đánh dấu sẵn đáp án A (Sensors), nhưng không khớp với mô tả — tin vào đáp án đúng thực tế thay vì lựa chọn có vẻ bị đánh dấu nhầm.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Heterogeneity is the IoT characteristic describing devices with different hardware platforms and networks. </p></div><div class=\"ml-vi\"><p>Heterogeneity (tính không đồng nhất) là đặc điểm IoT mô tả thiết bị có nền tảng phần cứng và mạng khác nhau. </p></div>"
         },
         {
           "kind": "MCQ",

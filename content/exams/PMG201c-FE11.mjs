@@ -709,7 +709,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>This exact wording appears elsewhere in the same PMG201c question pool (bank-PMG201c-FE7) with the answer confirmed as True, describing the project manager&#39;s overall responsibility to execute the quality management plan with proper tools/techniques so work meets required standards.</p></div><div class=\"ml-vi\"><p>Câu hỏi với đúng cách diễn đạt này xuất hiện ở nơi khác trong cùng ngân hàng câu hỏi PMG201c (bank-PMG201c-FE7) với đáp án được xác nhận là Đúng, mô tả trách nhiệm chung của project manager trong việc thực thi kế hoạch quản lý chất lượng bằng công cụ/kỹ thuật phù hợp để công việc đạt tiêu chuẩn yêu cầu.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>This exact wording appears elsewhere in the same PMG201c question pool with the answer confirmed as True, describing the project manager&#39;s overall responsibility to execute the quality management plan with proper tools/techniques so work meets required standards.</p></div><div class=\"ml-vi\"><p>Câu hỏi với đúng cách diễn đạt này xuất hiện ở nơi khác trong cùng ngân hàng câu hỏi PMG201c (bank-PMG201c-FE7) với đáp án được xác nhận là Đúng, mô tả trách nhiệm chung của project manager trong việc thực thi kế hoạch quản lý chất lượng bằng công cụ/kỹ thuật phù hợp để công việc đạt tiêu chuẩn yêu cầu.</p></div>"
         },
         {
           "kind": "MCQ",

@@ -253,7 +253,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>&#39;Dynamic equilibrium&#39; means the correspondence between relations and forces of production is not a static, permanent state but an ever-moving process: any specific state of correspondence is inevitably broken as the forces of production develop, replaced by a new, higher-level correspondence. (Matches sibling deck FE8.)</p></div><div class=\"ml-vi\"><p>&#39;Cân bằng động&#39; nghĩa là sự phù hợp giữa QHSX và LLSX không phải là trạng thái tĩnh, vĩnh viễn mà là một quá trình luôn vận động: một trạng thái phù hợp cụ thể tất yếu sẽ bị phá vỡ khi LLSX phát triển, để được thay thế bằng một trạng thái phù hợp mới ở trình độ cao hơn. (Khớp với đề song sinh FE8.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&#39;Dynamic equilibrium&#39; means the correspondence between relations and forces of production is not a static, permanent state but an ever-moving process: any specific state of correspondence is inevitably broken as the forces of production develop, replaced by a new, higher-level correspondence. </p></div><div class=\"ml-vi\"><p>&#39;Cân bằng động&#39; nghĩa là sự phù hợp giữa QHSX và LLSX không phải là trạng thái tĩnh, vĩnh viễn mà là một quá trình luôn vận động: một trạng thái phù hợp cụ thể tất yếu sẽ bị phá vỡ khi LLSX phát triển, để được thay thế bằng một trạng thái phù hợp mới ở trình độ cao hơn. (Khớp với đề song sinh FE8.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -301,7 +301,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The company basing its appointment decision on competence gradually built up through the work process (an ongoing process of motion, change, and advancement) is an application of the principle of development. (Note: this question variant does NOT offer the quantity-quality law as an option, unlike sibling deck FE11 — among the available choices, the principle of development best fits the described gradual accumulation over time.)</p></div><div class=\"ml-vi\"><p>Việc công ty căn cứ vào năng lực được tích lũy dần qua quá trình làm việc (một quá trình vận động, biến đổi, đi lên không ngừng) để bổ nhiệm nhân sự là sự vận dụng nguyên lý về sự phát triển. (Lưu ý: biến thể câu hỏi này KHÔNG có phương án quy luật lượng-chất như ở đề song sinh FE11 — trong số các phương án hiện có, nguyên lý về sự phát triển là phù hợp nhất vì nó bao hàm quá trình tích lũy, biến đổi liên tục theo thời gian.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The company basing its appointment decision on competence gradually built up through the work process (an ongoing process of motion, change, and advancement) is an application of the principle of development. </p></div><div class=\"ml-vi\"><p>Việc công ty căn cứ vào năng lực được tích lũy dần qua quá trình làm việc (một quá trình vận động, biến đổi, đi lên không ngừng) để bổ nhiệm nhân sự là sự vận dụng nguyên lý về sự phát triển. (Lưu ý: biến thể câu hỏi này KHÔNG có phương án quy luật lượng-chất như ở đề song sinh FE11 — trong số các phương án hiện có, nguyên lý về sự phát triển là phù hợp nhất vì nó bao hàm quá trình tích lũy, biến đổi liên tục theo thời gian.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -373,7 +373,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Per the common textbook phrasing (and the majority of sibling decks FE6, FE9), the basic content of class struggle in Vietnam today is continuing the struggle for class liberation, national liberation, and advancing toward socialism. (One sibling deck, FE2, picked answer A with low confidence; here the majority and the more comprehensive phrasing are preferred.)</p></div><div class=\"ml-vi\"><p>Theo cách diễn đạt phổ biến trong giáo trình (và đa số đề song sinh FE6, FE9), nội dung cơ bản của đấu tranh giai cấp ở nước ta hiện nay là tiếp tục thực hiện đấu tranh giải phóng giai cấp, giải phóng dân tộc và tiến lên chủ nghĩa xã hội. (Một đề song sinh khác — FE2 — chọn đáp án A với độ tin cậy thấp; ở đây ưu tiên đa số và cách diễn đạt khái quát hơn.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Per the common textbook phrasing, the basic content of class struggle in Vietnam today is continuing the struggle for class liberation, national liberation, and advancing toward socialism. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Theo cách diễn đạt phổ biến trong giáo trình (và đa số đề song sinh FE6, FE9), nội dung cơ bản của đấu tranh giai cấp ở nước ta hiện nay là tiếp tục thực hiện đấu tranh giải phóng giai cấp, giải phóng dân tộc và tiến lên chủ nghĩa xã hội. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -541,7 +541,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The philosophical category &#39;matter&#39; is an abstraction denoting the whole of objective reality — infinite, eternal, uncreated, and indestructible. A table or chair, being a finite, concrete, perishable object, is only one specific manifestation (a concrete form) of matter, not identical with the philosophical category of matter itself. (Matches sibling deck FE11&#39;s identically worded question and options.)</p></div><div class=\"ml-vi\"><p>Phạm trù triết học &#39;vật chất&#39; là khái niệm khái quát chỉ toàn bộ thực tại khách quan — vô hạn, vĩnh viễn, không do ai sáng tạo và không bị tiêu diệt. Cái bàn, cái ghế là những vật thể hữu hạn, cụ thể, có sinh có diệt, nên chỉ là MỘT DẠNG CỤ THỂ của vật chất, không đồng nhất với phạm trù triết học &#39;vật chất&#39; nói chung. (Khớp với đề song sinh FE11 có cùng nguyên văn câu hỏi và phương án.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The philosophical category &#39;matter&#39; is an abstraction denoting the whole of objective reality — infinite, eternal, uncreated, and indestructible. A table or chair, being a finite, concrete, perishable object, is only one specific manifestation (a concrete form) of matter, not identical with the philosophical category of matter itself. </p></div><div class=\"ml-vi\"><p>Phạm trù triết học &#39;vật chất&#39; là khái niệm khái quát chỉ toàn bộ thực tại khách quan — vô hạn, vĩnh viễn, không do ai sáng tạo và không bị tiêu diệt. Cái bàn, cái ghế là những vật thể hữu hạn, cụ thể, có sinh có diệt, nên chỉ là MỘT DẠNG CỤ THỂ của vật chất, không đồng nhất với phạm trù triết học &#39;vật chất&#39; nói chung. (Khớp với đề song sinh FE11 có cùng nguyên văn câu hỏi và phương án.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -637,7 +637,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>In the process of material production, people relate not only to nature but necessarily also to one another — this is the relations of production, an economic-material relationship among people that exists objectively, independent of subjective will. (Matches sibling deck FE2.)</p></div><div class=\"ml-vi\"><p>Trong quá trình sản xuất vật chất, con người không chỉ quan hệ với tự nhiên mà tất yếu phải quan hệ với nhau — đó là quan hệ sản xuất, một quan hệ kinh tế - vật chất giữa người với người, tồn tại khách quan không phụ thuộc ý muốn chủ quan. (Khớp với đề song sinh FE2.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In the process of material production, people relate not only to nature but necessarily also to one another — this is the relations of production, an economic-material relationship among people that exists objectively, independent of subjective will. </p></div><div class=\"ml-vi\"><p>Trong quá trình sản xuất vật chất, con người không chỉ quan hệ với tự nhiên mà tất yếu phải quan hệ với nhau — đó là quan hệ sản xuất, một quan hệ kinh tế - vật chất giữa người với người, tồn tại khách quan không phụ thuộc ý muốn chủ quan. (Khớp với đề song sinh FE2.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -663,7 +663,7 @@ export default {
             2,
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>From the historical-materialist viewpoint, human character is a product of concrete socio-economic-historical conditions, not an innate &#39;inherent nature&#39; (an idealist notion). Vietnamese small-peasant psychology is explained by: the long-persisting, backward small-scale agricultural mode of production; closed, isolated village organization; and centuries of feudal/imperialist oppression. (Matches sibling decks FE3, FE8.)</p></div><div class=\"ml-vi\"><p>Theo quan điểm duy vật lịch sử, tính cách con người là sản phẩm của điều kiện kinh tế - xã hội - lịch sử cụ thể, không phải &#39;bản tính cố hữu&#39; bẩm sinh (mang tính duy tâm). Tâm lý tiểu nông Việt Nam được lý giải bởi: phương thức sản xuất nông nghiệp nhỏ lẻ, lạc hậu kéo dài; tổ chức làng xã khép kín, biệt lập; và ách áp bức thống trị của phong kiến, đế quốc. (Khớp với các đề song sinh FE3, FE8.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>From the historical-materialist viewpoint, human character is a product of concrete socio-economic-historical conditions, not an innate &#39;inherent nature&#39; (an idealist notion). Vietnamese small-peasant psychology is explained by: the long-persisting, backward small-scale agricultural mode of production; closed, isolated village organization; and centuries of feudal/imperialist oppression. </p></div><div class=\"ml-vi\"><p>Theo quan điểm duy vật lịch sử, tính cách con người là sản phẩm của điều kiện kinh tế - xã hội - lịch sử cụ thể, không phải &#39;bản tính cố hữu&#39; bẩm sinh (mang tính duy tâm). Tâm lý tiểu nông Việt Nam được lý giải bởi: phương thức sản xuất nông nghiệp nhỏ lẻ, lạc hậu kéo dài; tổ chức làng xã khép kín, biệt lập; và ách áp bức thống trị của phong kiến, đế quốc. (Khớp với các đề song sinh FE3, FE8.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -855,7 +855,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The superstructure is the whole system of the structure of social forms of consciousness (political, legal, moral, religious, artistic, philosophical, etc.) together with the corresponding political-social institutions, formed on a given economic base. (Matches sibling deck FE12&#39;s identically worded question and options.)</p></div><div class=\"ml-vi\"><p>Kiến trúc thượng tầng là toàn bộ hệ thống kết cấu các hình thái ý thức xã hội (chính trị, pháp quyền, đạo đức, tôn giáo, nghệ thuật, triết học...) cùng với các thiết chế chính trị - xã hội tương ứng, được hình thành trên một cơ sở hạ tầng nhất định. (Khớp với đề song sinh FE12 — cùng nguyên văn câu hỏi và phương án.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The superstructure is the whole system of the structure of social forms of consciousness (political, legal, moral, religious, artistic, philosophical, etc.) together with the corresponding political-social institutions, formed on a given economic base. </p></div><div class=\"ml-vi\"><p>Kiến trúc thượng tầng là toàn bộ hệ thống kết cấu các hình thái ý thức xã hội (chính trị, pháp quyền, đạo đức, tôn giáo, nghệ thuật, triết học...) cùng với các thiết chế chính trị - xã hội tương ứng, được hình thành trên một cơ sở hạ tầng nhất định. (Khớp với đề song sinh FE12 — cùng nguyên văn câu hỏi và phương án.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1188,7 +1188,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Subjective idealism attributes history to the will and thought of outstanding individuals/great men (&#39;heroes make the times&#39;), unlike objective idealism, which attributes it to a supernatural force existing objectively outside of humans, such as deities or God. (Matches sibling deck FE9.)</p></div><div class=\"ml-vi\"><p>Chủ nghĩa duy tâm chủ quan quy lịch sử về ý chí, tư tưởng của những cá nhân kiệt xuất/vĩ nhân (&#39;anh hùng tạo thời thế&#39;), khác với chủ nghĩa duy tâm khách quan quy về một lực lượng siêu nhiên tồn tại khách quan bên ngoài con người như thần linh, thượng đế. (Khớp với đề song sinh FE9.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Subjective idealism attributes history to the will and thought of outstanding individuals/great men (&#39;heroes make the times&#39;), unlike objective idealism, which attributes it to a supernatural force existing objectively outside of humans, such as deities or God. </p></div><div class=\"ml-vi\"><p>Chủ nghĩa duy tâm chủ quan quy lịch sử về ý chí, tư tưởng của những cá nhân kiệt xuất/vĩ nhân (&#39;anh hùng tạo thời thế&#39;), khác với chủ nghĩa duy tâm khách quan quy về một lực lượng siêu nhiên tồn tại khách quan bên ngoài con người như thần linh, thượng đế. (Khớp với đề song sinh FE9.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1305,7 +1305,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The social origin of philosophy is bound up with the social division of labor into mental and manual labor, which gave rise to an intellectual stratum capable of generalizing knowledge into philosophical doctrines. (Matches sibling deck FE8.)</p></div><div class=\"ml-vi\"><p>Nguồn gốc xã hội của triết học gắn liền với sự phân công lao động xã hội thành lao động trí óc và lao động chân tay, dẫn đến sự xuất hiện của tầng lớp trí thức có khả năng khái quát hoá tri thức thành các học thuyết triết học. (Khớp với đề song sinh FE8.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The social origin of philosophy is bound up with the social division of labor into mental and manual labor, which gave rise to an intellectual stratum capable of generalizing knowledge into philosophical doctrines. </p></div><div class=\"ml-vi\"><p>Nguồn gốc xã hội của triết học gắn liền với sự phân công lao động xã hội thành lao động trí óc và lao động chân tay, dẫn đến sự xuất hiện của tầng lớp trí thức có khả năng khái quát hoá tri thức thành các học thuyết triết học. (Khớp với đề song sinh FE8.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1377,7 +1377,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>A&#39;s gradual accumulation of knowledge (a quantitative change) over time leading to a qualitative leap — from a poor student to an excellent, scholarship-winning one — is a textbook example of the law of quantity-to-quality transformation. (Matches sibling deck FE8&#39;s identical scenario.)</p></div><div class=\"ml-vi\"><p>Việc A tích lũy dần kiến thức (thay đổi về lượng) qua thời gian dẫn tới bước nhảy vọt về chất — từ học sinh kém thành học sinh giỏi có học bổng — là ví dụ điển hình của quy luật lượng đổi dẫn đến chất đổi. (Khớp với đề song sinh FE8, cùng tình huống.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A&#39;s gradual accumulation of knowledge (a quantitative change) over time leading to a qualitative leap — from a poor student to an excellent, scholarship-winning one — is a textbook example of the law of quantity-to-quality transformation. </p></div><div class=\"ml-vi\"><p>Việc A tích lũy dần kiến thức (thay đổi về lượng) qua thời gian dẫn tới bước nhảy vọt về chất — từ học sinh kém thành học sinh giỏi có học bổng — là ví dụ điển hình của quy luật lượng đổi dẫn đến chất đổi. (Khớp với đề song sinh FE8, cùng tình huống.)</p></div>"
         },
         {
           "kind": "MCQ",

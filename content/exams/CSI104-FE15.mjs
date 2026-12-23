@@ -313,7 +313,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>In CISC a machine instruction is carried out as a series of simple microoperations. (Stem is truncated in the scan.)</p></div><div class=\"ml-vi\"><p>Trong CISC, một lệnh máy được thực hiện qua một chuỗi các vi thao tác (microoperations) đơn giản. (Đề bị cắt trong ảnh scan.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In CISC a machine instruction is carried out as a series of simple microoperations. (Stem is truncated in the scan.)</p></div><div class=\"ml-vi\"><p>Trong CISC, một lệnh máy được thực hiện qua một chuỗi các vi thao tác (microoperations) đơn giản. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -538,7 +538,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>4-bit sign-and-magnitude range is -7..+7. -6 - 7 = -13 overflows the representable range, so the true value cannot be stored and the result is erroneous (bounded at -7). Stem truncated + overflow =&gt; low confidence.</p></div><div class=\"ml-vi\"><p>Dấu-và-độ lớn 4 bit có tầm -7..+7. -6 - 7 = -13 vượt tầm biểu diễn nên bị tràn, kết quả sai (giới hạn ở -7). Đề bị cắt + tràn số =&gt; độ tin cậy thấp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>4-bit sign-and-magnitude range is -7..+7. -6 - 7 = -13 overflows the representable range, so the true value cannot be stored and the result is erroneous (bounded at -7). </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Dấu-và-độ lớn 4 bit có tầm -7..+7. -6 - 7 = -13 vượt tầm biểu diễn nên bị tràn, kết quả sai (giới hạn ở -7). </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -710,7 +710,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Moving software across platforms is &#39;portability&#39; in Forouzan&#39;s transition qualities, but portability is NOT among the options; the closest listed transition quality is chosen with low confidence.</p></div><div class=\"ml-vi\"><p>Chuyển phần mềm giữa các nền tảng là &#39;portability&#39; (khả năng khả chuyển) theo Forouzan, nhưng portability KHÔNG có trong các lựa chọn; chọn đặc tính chuyển tiếp gần nhất với độ tin cậy thấp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Moving software across platforms is &#39;portability&#39; in Forouzan&#39;s transition qualities, but portability is NOT among the options; the closest listed transition quality is chosen with low confidence.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Chuyển phần mềm giữa các nền tảng là &#39;portability&#39; (khả năng khả chuyển) theo Forouzan, nhưng portability KHÔNG có trong các lựa chọn; chọn đặc tính chuyển tiếp gần nhất với độ tin cậy thấp.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

@@ -304,7 +304,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>&quot;Hàng ngày&quot; = まいにち (every day, not まいばん &quot;every evening&quot; or まいあさ &quot;every morning&quot;), and &quot;ăn tối&quot; = ばんごはん (dinner, not あさごはん breakfast) — this rules out A, B, D. C is the only option with both correct words, though the source text is missing the object particle を before たべません (likely a typo in the original bank).</p></div><div class=\"ml-vi\"><p>&quot;Hàng ngày&quot; = まいにち (không phải まいばん &quot;mỗi tối&quot; hay まいあさ &quot;mỗi sáng&quot;), và &quot;ăn tối&quot; = ばんごはん (không phải あさごはん bữa sáng) — loại A, B, D. C là đáp án duy nhất có đủ hai từ đúng, dù văn bản gốc thiếu trợ từ を trước たべません (có thể là lỗi đánh máy trong ngân hàng đề gốc).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&quot;Hàng ngày&quot; = まいにち (every day, not まいばん &quot;every evening&quot; or まいあさ &quot;every morning&quot;), and &quot;ăn tối&quot; = ばんごはん (dinner, not あさごはん breakfast) — this rules out A, B, D. C is the only option with both correct words, though the source text is missing the object particle を before たべません (likely a typo in the original bank).</p></div><div class=\"ml-vi\"><p>&quot;Hàng ngày&quot; = まいにち (không phải まいばん &quot;mỗi tối&quot; hay まいあさ &quot;mỗi sáng&quot;), và &quot;ăn tối&quot; = ばんごはん (không phải あさごはん bữa sáng) — loại A, B, D. C là đáp án duy nhất có đủ hai từ đúng, dù văn bản gốc thiếu trợ từ を trước たべません.</p></div>"
         },
         {
           "kind": "MCQ",

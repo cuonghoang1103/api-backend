@@ -64,7 +64,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>そうですか (&#39;Oh, I see&#39;) is the natural reaction when receiving new information from someone else. そうです (&#39;That&#39;s right&#39;) is used to confirm a statement about oneself, not to react to someone else&#39;s news. The source material had checkbox C pre-marked, but that is incorrect — the correct response to B&#39;s statement is B) そうですか.</p></div><div class=\"ml-vi\"><p>そうですか (&#39;à, vậy à&#39;) là phản ứng tự nhiên khi nhận thông tin mới từ người khác. そうです (&#39;đúng vậy&#39;) dùng để xác nhận một phát biểu về bản thân, không phải để phản ứng lại tin tức của người khác. Đáp án được đánh dấu sẵn trong tài liệu nguồn là C, nhưng đó là SAI — đáp án đúng là B) そうですか.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>そうですか (&#39;Oh, I see&#39;) is the natural reaction when receiving new information from someone else. そうです (&#39;That&#39;s right&#39;) is used to confirm a statement about oneself, not to react to someone else&#39;s news. </p></div><div class=\"ml-vi\"><p>そうですか (&#39;à, vậy à&#39;) là phản ứng tự nhiên khi nhận thông tin mới từ người khác. そうです (&#39;đúng vậy&#39;) dùng để xác nhận một phát biểu về bản thân, không phải để phản ứng lại tin tức của người khác. Đáp án được đánh dấu sẵn trong tài liệu nguồn là C, nhưng đó là SAI — đáp án đúng là B) そうですか.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -88,7 +88,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>国 in 私の国 (my country) is read with its kun&#39;yomi くに. こく/ごく are on&#39;yomi readings used in compounds like 中国(ちゅうごく), not standalone here. The source material had checkbox A pre-marked, but that is incorrect — the correct answer is C くに.</p></div><div class=\"ml-vi\"><p>国 trong 私の国 (đất nước của tôi) được đọc theo âm kun くに. こく/ごく là âm on dùng trong từ ghép như 中国(ちゅうごく), không dùng đứng riêng ở đây. Tài liệu nguồn đánh dấu sẵn đáp án A, nhưng đó là SAI — đáp án đúng là C くに.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>国 in 私の国 (my country) is read with its kun&#39;yomi くに. こく/ごく are on&#39;yomi readings used in compounds like 中国(ちゅうごく), not standalone here. </p></div><div class=\"ml-vi\"><p>国 trong 私の国 (đất nước của tôi) được đọc theo âm kun くに. こく/ごく là âm on dùng trong từ ghép như 中国(ちゅうごく), không dùng đứng riêng ở đây. Tài liệu nguồn đánh dấu sẵn đáp án A, nhưng đó là SAI — đáp án đúng là C くに.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -112,7 +112,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The blank follows の, which requires a noun. べんきょう (study) is the noun form; 日本語の勉強に行きます means &#39;go to study Japanese&#39;. The other options are conjugated verb forms and cannot follow の. No answer was pre-marked in the source; derived from grammar.</p></div><div class=\"ml-vi\"><p>Chỗ trống nằm sau の, nên cần một danh từ. べんきょう (việc học) là dạng danh từ; 日本語の勉強に行きます nghĩa là &#39;đi học tiếng Nhật&#39;. Các đáp án khác là dạng chia động từ, không thể đứng sau の. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ ngữ pháp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The blank follows の, which requires a noun. べんきょう (study) is the noun form; 日本語の勉強に行きます means &#39;go to study Japanese&#39;. The other options are conjugated verb forms and cannot follow の. </p></div><div class=\"ml-vi\"><p>Chỗ trống nằm sau の, nên cần một danh từ. べんきょう (việc học) là dạng danh từ; 日本語の勉強に行きます nghĩa là &#39;đi học tiếng Nhật&#39;. Các đáp án khác là dạng chia động từ, không thể đứng sau の. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ ngữ pháp.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -136,7 +136,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>きもちがいい (&#39;feels good&#39;) is the natural, idiomatic description for a hot spring (onsen); the other options (tough, easy, difficult) don&#39;t fit describing the sensation of bathing in an onsen. No answer was pre-marked in the source; derived from context.</p></div><div class=\"ml-vi\"><p>きもちがいい (&#39;cảm giác dễ chịu&#39;) là cách diễn tả tự nhiên, quen thuộc dành cho suối nước nóng (onsen); các đáp án khác (vất vả, đơn giản, khó) không hợp với cảm giác tắm onsen. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ ngữ cảnh.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>きもちがいい (&#39;feels good&#39;) is the natural, idiomatic description for a hot spring (onsen); the other options (tough, easy, difficult) don&#39;t fit describing the sensation of bathing in an onsen. </p></div><div class=\"ml-vi\"><p>きもちがいい (&#39;cảm giác dễ chịu&#39;) là cách diễn tả tự nhiên, quen thuộc dành cho suối nước nóng (onsen); các đáp án khác (vất vả, đơn giản, khó) không hợp với cảm giác tắm onsen. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ ngữ cảnh.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -160,7 +160,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>やすみ (day off/rest) is written 休み. 体, 本, 木 are different kanji that resemble 休 visually but are incorrect. No answer was pre-marked in the source; derived from vocabulary knowledge.</p></div><div class=\"ml-vi\"><p>やすみ (ngày nghỉ) được viết là 休み. 体, 本, 木 là các chữ Hán khác trông giống 休 nhưng sai. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ kiến thức từ vựng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>やすみ (day off/rest) is written 休み. 体, 本, 木 are different kanji that resemble 休 visually but are incorrect. </p></div><div class=\"ml-vi\"><p>やすみ (ngày nghỉ) được viết là 休み. 体, 本, 木 là các chữ Hán khác trông giống 休 nhưng sai. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ kiến thức từ vựng.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -184,7 +184,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>山に登ります (climb a mountain) uses のぼります (登る, to climb/ascend), matching the context of going to a mountain with a friend. No answer was pre-marked in the source; derived from vocabulary/context.</p></div><div class=\"ml-vi\"><p>山に登ります (leo núi) dùng のぼります (登る, trèo/leo lên), phù hợp với ngữ cảnh đi núi cùng bạn. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ từ vựng/ngữ cảnh.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>山に登ります (climb a mountain) uses のぼります (登る, to climb/ascend), matching the context of going to a mountain with a friend. </p></div><div class=\"ml-vi\"><p>山に登ります (leo núi) dùng のぼります (登る, trèo/leo lên), phù hợp với ngữ cảnh đi núi cùng bạn. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ từ vựng/ngữ cảnh.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -208,7 +208,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The sentence is past tense throughout (&#39;yesterday... didn&#39;t go&#39;), so 行きませんでした (past negative polite) is required, matching かぜでした (past tense of です). Options A/C use present-tense negative or an ungrammatical construction, and B is affirmative. No answer was pre-marked in the source; derived from grammar.</p></div><div class=\"ml-vi\"><p>Câu này ở thì quá khứ xuyên suốt (&#39;hôm qua... đã không đi&#39;), nên cần dùng 行きませんでした (phủ định quá khứ lịch sự), khớp với かぜでした (thì quá khứ của です). Đáp án A/C dùng phủ định hiện tại hoặc cấu trúc sai ngữ pháp, còn B là câu khẳng định. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ ngữ pháp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The sentence is past tense throughout (&#39;yesterday... didn&#39;t go&#39;), so 行きませんでした (past negative polite) is required, matching かぜでした (past tense of です). Options A/C use present-tense negative or an ungrammatical construction, and B is affirmative. </p></div><div class=\"ml-vi\"><p>Câu này ở thì quá khứ xuyên suốt (&#39;hôm qua... đã không đi&#39;), nên cần dùng 行きませんでした (phủ định quá khứ lịch sự), khớp với かぜでした (thì quá khứ của です). Đáp án A/C dùng phủ định hiện tại hoặc cấu trúc sai ngữ pháp, còn B là câu khẳng định. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ ngữ pháp.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -232,7 +232,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>どう asks about the quality/state of something (&#39;how is it&#39;), matching the single-adjective answer おもしろいです (&#39;it&#39;s interesting&#39;). どんな typically precedes a noun, なに means &#39;what&#39;, どうして means &#39;why&#39; — none of these fit as well. No answer was pre-marked in the source; derived from grammar.</p></div><div class=\"ml-vi\"><p>どう hỏi về tính chất/trạng thái của sự vật (&#39;nó thế nào&#39;), khớp với câu trả lời là một tính từ đơn おもしろいです (&#39;thú vị&#39;). どんな thường đứng trước danh từ, なに nghĩa là &#39;cái gì&#39;, どうして nghĩa là &#39;tại sao&#39; — không hợp bằng. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ ngữ pháp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>どう asks about the quality/state of something (&#39;how is it&#39;), matching the single-adjective answer おもしろいです (&#39;it&#39;s interesting&#39;). どんな typically precedes a noun, なに means &#39;what&#39;, どうして means &#39;why&#39; — none of these fit as well. </p></div><div class=\"ml-vi\"><p>どう hỏi về tính chất/trạng thái của sự vật (&#39;nó thế nào&#39;), khớp với câu trả lời là một tính từ đơn おもしろいです (&#39;thú vị&#39;). どんな thường đứng trước danh từ, なに nghĩa là &#39;cái gì&#39;, どうして nghĩa là &#39;tại sao&#39; — không hợp bằng. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ ngữ pháp.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -256,7 +256,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>さむい (cold) describes weather/climate; つめたい (cold) is used for the coldness of touchable objects/drinks, not weather. The source material had checkbox D (ちいさい, &#39;small&#39;) pre-marked, but that is incorrect — the correct answer is C さむい.</p></div><div class=\"ml-vi\"><p>さむい (lạnh) mô tả thời tiết/khí hậu; つめたい (lạnh) dùng cho độ lạnh của vật thể/đồ uống có thể chạm vào, không dùng cho thời tiết. Tài liệu nguồn đánh dấu sẵn đáp án D (ちいさい, &#39;nhỏ&#39;), nhưng đó là SAI — đáp án đúng là C さむい.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>さむい (cold) describes weather/climate; つめたい (cold) is used for the coldness of touchable objects/drinks, not weather. </p></div><div class=\"ml-vi\"><p>さむい (lạnh) mô tả thời tiết/khí hậu; つめたい (lạnh) dùng cho độ lạnh của vật thể/đồ uống có thể chạm vào, không dùng cho thời tiết. Tài liệu nguồn đánh dấu sẵn đáp án D (ちいさい, &#39;nhỏ&#39;), nhưng đó là SAI — đáp án đúng là C さむい.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -280,7 +280,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>[Verb stem]たいです expresses desire (&#39;want to&#39;); りょこうしたい means &#39;want to travel&#39;, matching the context of undecided weekend plans. This matches the pre-marked answer B.</p></div><div class=\"ml-vi\"><p>[Thân động từ]たいです diễn tả mong muốn (&#39;muốn làm&#39;); りょこうしたい nghĩa là &#39;muốn đi du lịch&#39;, phù hợp với ngữ cảnh chưa quyết định kế hoạch cuối tuần. Khớp với đáp án B đã được đánh dấu sẵn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>[Verb stem]たいです expresses desire (&#39;want to&#39;); りょこうしたい means &#39;want to travel&#39;, matching the context of undecided weekend plans. </p></div><div class=\"ml-vi\"><p>[Thân động từ]たいです diễn tả mong muốn (&#39;muốn làm&#39;); りょこうしたい nghĩa là &#39;muốn đi du lịch&#39;, phù hợp với ngữ cảnh chưa quyết định kế hoạch cuối tuần. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -304,7 +304,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>あまり~ません/ありません is the fixed pattern meaning &#39;not very ~&#39;. あまりおいしくありません means &#39;not very delicious&#39;. No answer was pre-marked in the source; derived from grammar.</p></div><div class=\"ml-vi\"><p>あまり~ません/ありません là mẫu cố định nghĩa &#39;không ~ lắm&#39;. あまりおいしくありません nghĩa là &#39;không ngon lắm&#39;. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ ngữ pháp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>あまり~ません/ありません is the fixed pattern meaning &#39;not very ~&#39;. あまりおいしくありません means &#39;not very delicious&#39;. </p></div><div class=\"ml-vi\"><p>あまり~ません/ありません là mẫu cố định nghĩa &#39;không ~ lắm&#39;. あまりおいしくありません nghĩa là &#39;không ngon lắm&#39;. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ ngữ pháp.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -328,7 +328,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Nに入ります means &#39;to enter/get into N&#39;; おんせんに入ります means &#39;to get into the hot spring&#39;. No answer was pre-marked in the source; derived from grammar.</p></div><div class=\"ml-vi\"><p>Nに入ります nghĩa là &#39;vào/ngâm mình vào N&#39;; おんせんに入ります nghĩa là &#39;ngâm mình vào suối nước nóng&#39;. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ ngữ pháp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Nに入ります means &#39;to enter/get into N&#39;; おんせんに入ります means &#39;to get into the hot spring&#39;. </p></div><div class=\"ml-vi\"><p>Nに入ります nghĩa là &#39;vào/ngâm mình vào N&#39;; おんせんに入ります nghĩa là &#39;ngâm mình vào suối nước nóng&#39;. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ ngữ pháp.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -352,7 +352,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>食べに行きました uses the pattern [verb stem]+に行く (&#39;went to do X&#39;). 人が多い is the standard pattern for &#39;crowded/many people&#39; (people-ga-many). So the first blank is に and the second is が, i.e. option D. No answer was clearly pre-marked in the source; derived from grammar.</p></div><div class=\"ml-vi\"><p>食べに行きました dùng mẫu [thân động từ]+に行く (&#39;đi để làm X&#39;). 人が多い là mẫu chuẩn diễn tả &#39;đông người&#39; (người-ga-nhiều). Vậy chỗ trống đầu là に, chỗ trống sau là が, tức đáp án D. Tài liệu nguồn không rõ ràng đánh dấu sẵn đáp án nào; suy ra từ ngữ pháp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>食べに行きました uses the pattern [verb stem]+に行く (&#39;went to do X&#39;). 人が多い is the standard pattern for &#39;crowded/many people&#39; (people-ga-many). So the first blank is に and the second is が, i.e. option D. </p></div><div class=\"ml-vi\"><p>食べに行きました dùng mẫu [thân động từ]+に行く (&#39;đi để làm X&#39;). 人が多い là mẫu chuẩn diễn tả &#39;đông người&#39; (người-ga-nhiều). Vậy chỗ trống đầu là に, chỗ trống sau là が, tức đáp án D. Tài liệu nguồn không rõ ràng đánh dấu sẵn đáp án nào; suy ra từ ngữ pháp.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -376,7 +376,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>&#39;Ngày kia&#39; (the day after tomorrow) = あさって, not あした (tomorrow), eliminating A/B. &#39;Sẽ đi&#39; (will go) requires the non-past/future tense 行きます, not the past 行きました, eliminating C. D (あさってのあさ、スーパーへ買い物に行きます) is correct. No answer was clearly pre-marked in the source; derived from grammar.</p></div><div class=\"ml-vi\"><p>&#39;Ngày kia&#39; = あさって, không phải あした (ngày mai), loại A/B. &#39;Sẽ đi&#39; cần thì tương lai/phi quá khứ 行きます, không phải quá khứ 行きました, loại C. D (あさってのあさ、スーパーへ買い物に行きます) là đáp án đúng. Tài liệu nguồn không rõ ràng đánh dấu sẵn đáp án nào; suy ra từ ngữ pháp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&#39;Ngày kia&#39; (the day after tomorrow) = あさって, not あした (tomorrow), eliminating A/B. &#39;Sẽ đi&#39; (will go) requires the non-past/future tense 行きます, not the past 行きました, eliminating C. D (あさってのあさ、スーパーへ買い物に行きます) is correct. </p></div><div class=\"ml-vi\"><p>&#39;Ngày kia&#39; = あさって, không phải あした (ngày mai), loại A/B. &#39;Sẽ đi&#39; cần thì tương lai/phi quá khứ 行きます, không phải quá khứ 行きました, loại C. D (あさってのあさ、スーパーへ買い物に行きます) là đáp án đúng. Tài liệu nguồn không rõ ràng đánh dấu sẵn đáp án nào; suy ra từ ngữ pháp.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -400,7 +400,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>かいもの (shopping) is written 買い物. The source material had checkbox B (飲い物) pre-marked, but that is not even a valid word (飲み物 &#39;drink&#39; uses み, not い) — the correct answer is D 買い物.</p></div><div class=\"ml-vi\"><p>かいもの (mua sắm) được viết là 買い物. Tài liệu nguồn đánh dấu sẵn đáp án B (飲い物), nhưng đó thậm chí không phải từ hợp lệ (飲み物 &#39;đồ uống&#39; dùng み, không phải い) — đáp án đúng là D 買い物.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>かいもの (shopping) is written 買い物. </p></div><div class=\"ml-vi\"><p>かいもの (mua sắm) được viết là 買い物. Tài liệu nguồn đánh dấu sẵn đáp án B (飲い物), nhưng đó thậm chí không phải từ hợp lệ (飲み物 &#39;đồ uống&#39; dùng み, không phải い) — đáp án đúng là D 買い物.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -424,7 +424,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>きょうかい (教会, church) fits &#39;there is an old church in my town&#39;. きょうだい=siblings, きょうし=teacher, きょうと=Kyoto (a place name, doesn&#39;t fit generically here). No answer was pre-marked in the source; derived from vocabulary/context.</p></div><div class=\"ml-vi\"><p>きょうかい (教会, nhà thờ) phù hợp với &#39;trong thị trấn của tôi có một nhà thờ cổ&#39;. きょうだい=anh chị em, きょうし=giáo viên, きょうと=Kyoto (tên địa danh, không hợp ở đây). Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ từ vựng/ngữ cảnh.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>きょうかい (教会, church) fits &#39;there is an old church in my town&#39;. きょうだい=siblings, きょうし=teacher, きょうと=Kyoto (a place name, doesn&#39;t fit generically here). </p></div><div class=\"ml-vi\"><p>きょうかい (教会, nhà thờ) phù hợp với &#39;trong thị trấn của tôi có một nhà thờ cổ&#39;. きょうだい=anh chị em, きょうし=giáo viên, きょうと=Kyoto (tên địa danh, không hợp ở đây). Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ từ vựng/ngữ cảnh.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -448,7 +448,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Working until 9pm every day is described as tough; それはたいへんですね (&#39;That&#39;s rough, isn&#39;t it&#39;) is the natural sympathetic response. No answer was pre-marked in the source; derived from context.</p></div><div class=\"ml-vi\"><p>Làm việc đến 9 giờ tối mỗi ngày được xem là vất vả; それはたいへんですね (&#39;Vất vả quá nhỉ&#39;) là phản hồi thông cảm tự nhiên. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ ngữ cảnh.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Working until 9pm every day is described as tough; それはたいへんですね (&#39;That&#39;s rough, isn&#39;t it&#39;) is the natural sympathetic response. </p></div><div class=\"ml-vi\"><p>Làm việc đến 9 giờ tối mỗi ngày được xem là vất vả; それはたいへんですね (&#39;Vất vả quá nhỉ&#39;) là phản hồi thông cảm tự nhiên. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ ngữ cảnh.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -472,7 +472,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>行きません is read いきません, from 行く (to go). The source material had checkbox C (ききません, from 聞く &#39;to hear&#39;) pre-marked, but that is incorrect — the correct answer is D いきません.</p></div><div class=\"ml-vi\"><p>行きません được đọc là いきません, từ 行く (đi). Tài liệu nguồn đánh dấu sẵn đáp án C (ききません, từ 聞く &#39;nghe&#39;), nhưng đó là SAI — đáp án đúng là D いきません.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>行きません is read いきません, from 行く (to go). </p></div><div class=\"ml-vi\"><p>行きません được đọc là いきません, từ 行く (đi). Tài liệu nguồn đánh dấu sẵn đáp án C (ききません, từ 聞く &#39;nghe&#39;), nhưng đó là SAI — đáp án đúng là D いきません.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -496,7 +496,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>デパート (department store) is a shopping destination that fits へ...買い物に行きました (&#39;went shopping to ~&#39;). パーティー is an event, ゴールデンウィーク is a time period, ルームメイト is a person — none are places to shop. No answer was pre-marked in the source; derived from vocabulary/context.</p></div><div class=\"ml-vi\"><p>デパート (trung tâm thương mại) là địa điểm mua sắm phù hợp với へ...買い物に行きました (&#39;đi mua sắm tới ~&#39;). パーティー là sự kiện, ゴールデンウィーク là khoảng thời gian, ルームメイト là một người — không phải nơi để mua sắm. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ từ vựng/ngữ cảnh.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>デパート (department store) is a shopping destination that fits へ...買い物に行きました (&#39;went shopping to ~&#39;). パーティー is an event, ゴールデンウィーク is a time period, ルームメイト is a person — none are places to shop. </p></div><div class=\"ml-vi\"><p>デパート (trung tâm thương mại) là địa điểm mua sắm phù hợp với へ...買い物に行きました (&#39;đi mua sắm tới ~&#39;). パーティー là sự kiện, ゴールデンウィーク là khoảng thời gian, ルームメイト là một người — không phải nơi để mua sắm. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ từ vựng/ngữ cảnh.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -520,7 +520,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>きれい is a na-adjective; when directly modifying a following noun (やま) it must take the form きれいな. This matches the pre-marked answer B.</p></div><div class=\"ml-vi\"><p>きれい là tính từ đuôi na; khi bổ nghĩa trực tiếp cho danh từ đứng sau (やま) phải chia thành きれいな. Khớp với đáp án B đã được đánh dấu sẵn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>きれい is a na-adjective; when directly modifying a following noun (やま) it must take the form きれいな. </p></div><div class=\"ml-vi\"><p>きれい là tính từ đuôi na; khi bổ nghĩa trực tiếp cho danh từ đứng sau (やま) phải chia thành きれいな. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -568,7 +568,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>なまえ (name) is written 名前. The other options are not real words. No answer was pre-marked in the source; derived from vocabulary knowledge.</p></div><div class=\"ml-vi\"><p>なまえ (tên) được viết là 名前. Các đáp án khác không phải từ hợp lệ. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ kiến thức từ vựng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>なまえ (name) is written 名前. The other options are not real words. </p></div><div class=\"ml-vi\"><p>なまえ (tên) được viết là 名前. Các đáp án khác không phải từ hợp lệ. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ kiến thức từ vựng.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -592,7 +592,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>今年 (this year) is read ことし in everyday usage. こんとし and こどし are not valid readings; こんねん is a formal reading not typically used in this everyday sentence. No answer was pre-marked in the source; derived from vocabulary knowledge.</p></div><div class=\"ml-vi\"><p>今年 (năm nay) trong văn nói/viết thường ngày được đọc là ことし. こんとし và こどし không phải cách đọc hợp lệ; こんねん là cách đọc trang trọng, ít dùng trong câu đời thường này. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ kiến thức từ vựng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>今年 (this year) is read ことし in everyday usage. こんとし and こどし are not valid readings; こんねん is a formal reading not typically used in this everyday sentence. </p></div><div class=\"ml-vi\"><p>今年 (năm nay) trong văn nói/viết thường ngày được đọc là ことし. こんとし và こどし không phải cách đọc hợp lệ; こんねん là cách đọc trang trọng, ít dùng trong câu đời thường này. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ kiến thức từ vựng.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -616,7 +616,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>とうきょう (Tokyo) is written 東京. 京都 is a different city, read きょうと (Kyoto), not とうきょう. No answer was pre-marked in the source; derived from vocabulary knowledge.</p></div><div class=\"ml-vi\"><p>とうきょう (Tokyo) được viết là 東京. 京都 là thành phố khác, đọc là きょうと (Kyoto), không phải とうきょう. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ kiến thức từ vựng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>とうきょう (Tokyo) is written 東京. 京都 is a different city, read きょうと (Kyoto), not とうきょう. </p></div><div class=\"ml-vi\"><p>とうきょう (Tokyo) được viết là 東京. 京都 là thành phố khác, đọc là きょうと (Kyoto), không phải とうきょう. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ kiến thức từ vựng.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -640,7 +640,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>を is the direct object particle for 食べる; 何を食べましたか means &#39;what did you eat&#39;. This matches the pre-marked answer C.</p></div><div class=\"ml-vi\"><p>を là trợ từ tân ngữ trực tiếp cho 食べる; 何を食べましたか nghĩa là &#39;bạn đã ăn gì&#39;. Khớp với đáp án C đã được đánh dấu sẵn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>を is the direct object particle for 食べる; 何を食べましたか means &#39;what did you eat&#39;. </p></div><div class=\"ml-vi\"><p>を là trợ từ tân ngữ trực tiếp cho 食べる; 何を食べましたか nghĩa là &#39;bạn đã ăn gì&#39;. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -664,7 +664,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The te-form あるいて (from 歩く, to walk) expresses the manner of going: &#39;go to school on foot/by walking&#39; every day. No answer was pre-marked in the source; derived from grammar.</p></div><div class=\"ml-vi\"><p>Thể て あるいて (từ 歩く, đi bộ) diễn tả cách thức di chuyển: &#39;đi bộ đến trường&#39; mỗi ngày. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ ngữ pháp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The te-form あるいて (from 歩く, to walk) expresses the manner of going: &#39;go to school on foot/by walking&#39; every day. </p></div><div class=\"ml-vi\"><p>Thể て あるいて (từ 歩く, đi bộ) diễn tả cách thức di chuyển: &#39;đi bộ đến trường&#39; mỗi ngày. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ ngữ pháp.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -688,7 +688,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The desire adjective ほしい takes が to mark the desired object: [object]がほしい, &#39;want [object]&#39;. No answer was pre-marked in the source; derived from grammar.</p></div><div class=\"ml-vi\"><p>Tính từ chỉ mong muốn ほしい đi với が để đánh dấu đối tượng mong muốn: [đối tượng]がほしい, &#39;muốn [đối tượng]&#39;. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ ngữ pháp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The desire adjective ほしい takes が to mark the desired object: [object]がほしい, &#39;want [object]&#39;. </p></div><div class=\"ml-vi\"><p>Tính từ chỉ mong muốn ほしい đi với が để đánh dấu đối tượng mong muốn: [đối tượng]がほしい, &#39;muốn [đối tượng]&#39;. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ ngữ pháp.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -712,7 +712,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>どうして (why) matches B&#39;s reply giving a reason (&#39;because it was expensive&#39;). No answer was pre-marked in the source; derived from grammar/context.</p></div><div class=\"ml-vi\"><p>どうして (tại sao) khớp với câu trả lời của B đưa ra lý do (&#39;vì nó đắt&#39;). Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ ngữ pháp/ngữ cảnh.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>どうして (why) matches B&#39;s reply giving a reason (&#39;because it was expensive&#39;). </p></div><div class=\"ml-vi\"><p>どうして (tại sao) khớp với câu trả lời của B đưa ra lý do (&#39;vì nó đắt&#39;). Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ ngữ pháp/ngữ cảnh.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -736,7 +736,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The reply is in past tense (たのしかったです), so the question must also be past tense: どうでしたか (&#39;how was it&#39;). No answer was pre-marked in the source; derived from grammar.</p></div><div class=\"ml-vi\"><p>Câu trả lời ở thì quá khứ (たのしかったです), nên câu hỏi cũng phải ở thì quá khứ: どうでしたか (&#39;nó thế nào&#39;). Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ ngữ pháp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The reply is in past tense (たのしかったです), so the question must also be past tense: どうでしたか (&#39;how was it&#39;). </p></div><div class=\"ml-vi\"><p>Câu trả lời ở thì quá khứ (たのしかったです), nên câu hỏi cũng phải ở thì quá khứ: どうでしたか (&#39;nó thế nào&#39;). Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ ngữ pháp.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -760,7 +760,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>つめたい (cold, for touchable objects/drinks) is used for a cold drink taken from the fridge; さむい is only for weather/air temperature and cannot describe a beverage. No answer was pre-marked in the source; derived from grammar.</p></div><div class=\"ml-vi\"><p>つめたい (lạnh, dùng cho vật thể/đồ uống có thể chạm vào) dùng cho đồ uống lạnh lấy từ tủ lạnh; さむい chỉ dùng cho thời tiết/nhiệt độ không khí, không thể mô tả đồ uống. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ ngữ pháp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>つめたい (cold, for touchable objects/drinks) is used for a cold drink taken from the fridge; さむい is only for weather/air temperature and cannot describe a beverage. </p></div><div class=\"ml-vi\"><p>つめたい (lạnh, dùng cho vật thể/đồ uống có thể chạm vào) dùng cho đồ uống lạnh lấy từ tủ lạnh; さむい chỉ dùng cho thời tiết/nhiệt độ không khí, không thể mô tả đồ uống. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ ngữ pháp.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -784,7 +784,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>いい/よい is an irregular adjective: its past tense is よかった and its past negative is よくなかった — いかった/いくなかった (option B) are not valid conjugations, ruling out B. The connector が sets up a contrast: the weather was not good (よくなかった) but the feeling/mood was good (よかった), matching option D. No answer was pre-marked in the source; derived from grammar and the standard contrastive reading of が, though this reading involves some interpretive judgment.</p></div><div class=\"ml-vi\"><p>いい/よい là tính từ bất quy tắc: thì quá khứ là よかった và phủ định quá khứ là よくなかった — いかった/いくなかった (đáp án B) không phải cách chia hợp lệ, loại B. Trợ từ nối が tạo sự tương phản: thời tiết không tốt (よくなかった) nhưng cảm giác lại tốt (よかった), khớp đáp án D. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ ngữ pháp và cách hiểu tương phản chuẩn của が, dù cách hiểu này có phần mang tính diễn giải.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>いい/よい is an irregular adjective: its past tense is よかった and its past negative is よくなかった — いかった/いくなかった (option B) are not valid conjugations, ruling out B. The connector が sets up a contrast: the weather was not good (よくなかった) but the feeling/mood was good (よかった), matching option D. </p></div><div class=\"ml-vi\"><p>いい/よい là tính từ bất quy tắc: thì quá khứ là よかった và phủ định quá khứ là よくなかった — いかった/いくなかった (đáp án B) không phải cách chia hợp lệ, loại B. Trợ từ nối が tạo sự tương phản: thời tiết không tốt (よくなかった) nhưng cảm giác lại tốt (よかった), khớp đáp án D. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ ngữ pháp và cách hiểu tương phản chuẩn của が, dù cách hiểu này có phần mang tính diễn giải.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -808,7 +808,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>あまり requires a negative form, and the topic (きのう, yesterday) requires past tense. The correct past-negative polite form of むずかしい is むずかしくなかったです. The source material had checkbox C (present tense, non-negative) pre-marked, but that is incorrect — the correct answer is D.</p></div><div class=\"ml-vi\"><p>あまり cần đi với dạng phủ định, và chủ đề (きのう, hôm qua) cần thì quá khứ. Dạng phủ định quá khứ lịch sự đúng của むずかしい là むずかしくなかったです. Tài liệu nguồn đánh dấu sẵn đáp án C (thì hiện tại, không phủ định), nhưng đó là SAI — đáp án đúng là D.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>あまり requires a negative form, and the topic (きのう, yesterday) requires past tense. The correct past-negative polite form of むずかしい is むずかしくなかったです. </p></div><div class=\"ml-vi\"><p>あまり cần đi với dạng phủ định, và chủ đề (きのう, hôm qua) cần thì quá khứ. Dạng phủ định quá khứ lịch sự đúng của むずかしい là むずかしくなかったです. Tài liệu nguồn đánh dấu sẵn đáp án C (thì hiện tại, không phủ định), nhưng đó là SAI — đáp án đúng là D.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -832,7 +832,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>きらいですが (&#39;I dislike it, but...&#39;) sets up a logical contrast with &#39;yet I drink it every day&#39; (e.g., for health reasons). きらいですから (&#39;because I dislike it&#39;) would be illogical as a reason for drinking daily, and きらくないです is not a valid word (きらい negated would be きらいじゃないです, not きらくないです). This matches the pre-marked answer B.</p></div><div class=\"ml-vi\"><p>きらいですが (&#39;tôi ghét nó, nhưng...&#39;) tạo sự tương phản hợp lý với &#39;vẫn uống mỗi ngày&#39; (ví dụ vì lý do sức khỏe). きらいですから (&#39;vì tôi ghét nó&#39;) sẽ vô lý khi làm lý do uống hàng ngày, và きらくないです không phải từ hợp lệ (phủ định của きらい phải là きらいじゃないです, không phải きらくないです). Khớp với đáp án B đã được đánh dấu sẵn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>きらいですが (&#39;I dislike it, but...&#39;) sets up a logical contrast with &#39;yet I drink it every day&#39; (e.g., for health reasons). きらいですから (&#39;because I dislike it&#39;) would be illogical as a reason for drinking daily, and きらくないです is not a valid word (きらい negated would be きらいじゃないです, not きらくないです). </p></div><div class=\"ml-vi\"><p>きらいですが (&#39;tôi ghét nó, nhưng...&#39;) tạo sự tương phản hợp lý với &#39;vẫn uống mỗi ngày&#39; (ví dụ vì lý do sức khỏe). きらいですから (&#39;vì tôi ghét nó&#39;) sẽ vô lý khi làm lý do uống hàng ngày, và きらくないです không phải từ hợp lệ (phủ định của きらい phải là きらいじゃないです, không phải きらくないです). </p></div>"
         },
         {
           "kind": "MCQ",
@@ -856,7 +856,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>午前 (morning/a.m.) is read ごぜん. This matches the pre-marked answer A. NOTE: this question is an exact duplicate of Q36 — identical Japanese sentence, identical options, identical source image content — transcribed here as its own line per instructions.</p></div><div class=\"ml-vi\"><p>午前 (buổi sáng) được đọc là ごぜん. Khớp với đáp án A đã được đánh dấu sẵn. LƯU Ý: câu hỏi này trùng lặp hoàn toàn với câu 36 — cùng câu tiếng Nhật, cùng đáp án, cùng nội dung ảnh nguồn — được chép lại thành dòng riêng theo yêu cầu.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>午前 (morning/a.m.) is read ごぜん. </p></div><div class=\"ml-vi\"><p>午前 (buổi sáng) được đọc là ごぜん. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -880,7 +880,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>午前 (morning/a.m.) is read ごぜん. This matches the pre-marked answer A. NOTE: this question is an exact duplicate of Q35 — identical Japanese sentence, identical options, identical source image content — transcribed here as its own line per instructions.</p></div><div class=\"ml-vi\"><p>午前 (buổi sáng) được đọc là ごぜん. Khớp với đáp án A đã được đánh dấu sẵn. LƯU Ý: câu hỏi này trùng lặp hoàn toàn với câu 35 — cùng câu tiếng Nhật, cùng đáp án, cùng nội dung ảnh nguồn — được chép lại thành dòng riêng theo yêu cầu.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>午前 (morning/a.m.) is read ごぜん. </p></div><div class=\"ml-vi\"><p>午前 (buổi sáng) được đọc là ごぜん. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -904,7 +904,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>東 (east) is read ひがし. This matches the pre-marked answer C. Other readings correspond to south (みなみ), west (にし), north (きた).</p></div><div class=\"ml-vi\"><p>東 (đông) được đọc là ひがし. Khớp với đáp án C đã được đánh dấu sẵn. Các cách đọc khác tương ứng với nam (みなみ), tây (にし), bắc (きた).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>東 (east) is read ひがし. Other readings correspond to south (みなみ), west (にし), north (きた).</p></div><div class=\"ml-vi\"><p>東 (đông) được đọc là ひがし. Các cách đọc khác tương ứng với nam (みなみ), tây (にし), bắc (きた).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -928,7 +928,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The sentence refers to yesterday (きのう), so the past tense of the desiderative たい is needed: いきたかった (&#39;wanted to go&#39;). The source material had checkbox C (いきなかった) pre-marked, but that is not a valid conjugation — the correct negative past of 行く is 行かなかった (いかなかった), not いきなかった. The correct answer is A.</p></div><div class=\"ml-vi\"><p>Câu này nói về hôm qua (きのう), nên cần thì quá khứ của たい (mong muốn): いきたかった (&#39;đã muốn đi&#39;). Tài liệu nguồn đánh dấu sẵn đáp án C (いきなかった), nhưng đó không phải cách chia hợp lệ — phủ định quá khứ đúng của 行く là 行かなかった (いかなかった), không phải いきなかった. Đáp án đúng là A.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The sentence refers to yesterday (きのう), so the past tense of the desiderative たい is needed: いきたかった (&#39;wanted to go&#39;). The correct answer is A.</p></div><div class=\"ml-vi\"><p>Câu này nói về hôm qua (きのう), nên cần thì quá khứ của たい (mong muốn): いきたかった (&#39;đã muốn đi&#39;). Tài liệu nguồn đánh dấu sẵn đáp án C (いきなかった), nhưng đó không phải cách chia hợp lệ — phủ định quá khứ đúng của 行く là 行かなかった (いかなかった), không phải いきなかった. Đáp án đúng là A.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -952,7 +952,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The sentence refers to yesterday (きのう), so the past tense of the desiderative たい is needed: いきたかった (&#39;wanted to go&#39;). The source material had checkbox C (いきなかった) pre-marked, but that is not a valid conjugation — the correct negative past of 行く is 行かなかった (いかなかった), not いきなかった. The correct answer is A. NOTE: this question is an exact duplicate of Q38 — identical Japanese sentence, identical options, identical source image content — transcribed here as its own line per instructions.</p></div><div class=\"ml-vi\"><p>Câu này nói về hôm qua (きのう), nên cần thì quá khứ của たい (mong muốn): いきたかった (&#39;đã muốn đi&#39;). Tài liệu nguồn đánh dấu sẵn đáp án C (いきなかった), nhưng đó không phải cách chia hợp lệ — phủ định quá khứ đúng của 行く là 行かなかった (いかなかった), không phải いきなかった. Đáp án đúng là A. LƯU Ý: câu hỏi này trùng lặp hoàn toàn với câu 38 — cùng câu tiếng Nhật, cùng đáp án, cùng nội dung ảnh nguồn — được chép lại thành dòng riêng theo yêu cầu.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The sentence refers to yesterday (きのう), so the past tense of the desiderative たい is needed: いきたかった (&#39;wanted to go&#39;). The correct answer is A. </p></div><div class=\"ml-vi\"><p>Câu này nói về hôm qua (きのう), nên cần thì quá khứ của たい (mong muốn): いきたかった (&#39;đã muốn đi&#39;). Tài liệu nguồn đánh dấu sẵn đáp án C (いきなかった), nhưng đó không phải cách chia hợp lệ — phủ định quá khứ đúng của 行く là 行かなかった (いかなかった), không phải いきなかった. Đáp án đúng là A. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1000,7 +1000,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>みました (saw/watched) is written 見ました, from 見る &#39;to see/watch&#39;. This matches the pre-marked answer D. The other kanji (兄=older brother, 貝=shellfish, 会=meet) resemble 見 visually but are wrong.</p></div><div class=\"ml-vi\"><p>みました (đã xem) được viết là 見ました, từ 見る &#39;nhìn/xem&#39;. Khớp với đáp án D đã được đánh dấu sẵn. Các chữ Hán khác (兄=anh trai, 貝=vỏ sò, 会=gặp) trông giống 見 nhưng sai.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>みました (saw/watched) is written 見ました, from 見る &#39;to see/watch&#39;. The other kanji (兄=older brother, 貝=shellfish, 会=meet) resemble 見 visually but are wrong.</p></div><div class=\"ml-vi\"><p>みました (đã xem) được viết là 見ました, từ 見る &#39;nhìn/xem&#39;. Các chữ Hán khác (兄=anh trai, 貝=vỏ sò, 会=gặp) trông giống 見 nhưng sai.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1024,7 +1024,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>&#39;Don&#39;t want anything at all&#39; corresponds to the 何も + negative predicate pattern: 何もほしくないです. B is a question (&#39;what do you want?&#39;), C pairs 何が with a blanket negative (unnatural), and D is ungrammatical since ほしい (i-adjective) cannot take じゃありません negation. The source material had checkbox C pre-marked, but that is incorrect — the correct answer is A.</p></div><div class=\"ml-vi\"><p>&#39;Chẳng muốn thứ gì cả&#39; tương ứng với mẫu 何も + vị ngữ phủ định: 何もほしくないです. B là câu hỏi (&#39;bạn muốn gì?&#39;), C ghép 何が với phủ định toàn bộ (không tự nhiên), và D sai ngữ pháp vì ほしい (tính từ đuôi i) không thể chia phủ định bằng じゃありません. Tài liệu nguồn đánh dấu sẵn đáp án C, nhưng đó là SAI — đáp án đúng là A.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&#39;Don&#39;t want anything at all&#39; corresponds to the 何も + negative predicate pattern: 何もほしくないです. B is a question (&#39;what do you want?&#39;), C pairs 何が with a blanket negative (unnatural), and D is ungrammatical since ほしい (i-adjective) cannot take じゃありません negation. </p></div><div class=\"ml-vi\"><p>&#39;Chẳng muốn thứ gì cả&#39; tương ứng với mẫu 何も + vị ngữ phủ định: 何もほしくないです. B là câu hỏi (&#39;bạn muốn gì?&#39;), C ghép 何が với phủ định toàn bộ (không tự nhiên), và D sai ngữ pháp vì ほしい (tính từ đuôi i) không thể chia phủ định bằng じゃありません. Tài liệu nguồn đánh dấu sẵn đáp án C, nhưng đó là SAI — đáp án đúng là A.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1048,7 +1048,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>雨が多い (ame ga ooi) means &#39;it rains a lot/frequently&#39;; おおい (many/much) is the only option that logically pairs with 雨 (rain). にがい=bitter, あまい=sweet, からい=spicy — all taste adjectives that don&#39;t fit rain. No answer was pre-marked in the source; derived from vocabulary/context.</p></div><div class=\"ml-vi\"><p>雨が多い (ame ga ooi) nghĩa là &#39;mưa nhiều/thường xuyên&#39;; おおい (nhiều) là đáp án duy nhất hợp lý đi với 雨 (mưa). にがい=đắng, あまい=ngọt, からい=cay — đều là tính từ chỉ vị, không hợp với mưa. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ từ vựng/ngữ cảnh.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>雨が多い (ame ga ooi) means &#39;it rains a lot/frequently&#39;; おおい (many/much) is the only option that logically pairs with 雨 (rain). にがい=bitter, あまい=sweet, からい=spicy — all taste adjectives that don&#39;t fit rain. </p></div><div class=\"ml-vi\"><p>雨が多い (ame ga ooi) nghĩa là &#39;mưa nhiều/thường xuyên&#39;; おおい (nhiều) là đáp án duy nhất hợp lý đi với 雨 (mưa). にがい=đắng, あまい=ngọt, からい=cay — đều là tính từ chỉ vị, không hợp với mưa. Tài liệu nguồn không đánh dấu sẵn đáp án nào; suy ra từ từ vựng/ngữ cảnh.</p></div>"
         }
       ]
     }

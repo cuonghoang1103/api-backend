@@ -760,7 +760,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Same item as Q21 (repeated in this bank). や...など is the fixed N5 pattern for a non-exhaustive list, matching など later in the sentence.</p></div><div class=\"ml-vi\"><p>Câu giống câu 21 (lặp lại trong đề này). や...など là mẫu ngữ pháp N5 cố định để liệt kê không đầy đủ, khớp với など phía sau trong câu.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Same item as Q21. や...など is the fixed N5 pattern for a non-exhaustive list, matching など later in the sentence.</p></div><div class=\"ml-vi\"><p>Câu giống câu 21 (lặp lại trong đề này). や...など là mẫu ngữ pháp N5 cố định để liệt kê không đầy đủ, khớp với など phía sau trong câu.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -784,7 +784,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Same item as Q22 (repeated in this bank). ここは requires a place noun; きっさてん (&quot;coffee shop&quot;) is the only place among the options.</p></div><div class=\"ml-vi\"><p>Câu giống câu 22 (lặp lại trong đề này). ここは cần danh từ chỉ địa điểm; きっさてん (&quot;quán cà phê&quot;) là địa điểm duy nhất trong các đáp án.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Same item as Q22. ここは requires a place noun; きっさてん (&quot;coffee shop&quot;) is the only place among the options.</p></div><div class=\"ml-vi\"><p>Câu giống câu 22 (lặp lại trong đề này). ここは cần danh từ chỉ địa điểm; きっさてん (&quot;quán cà phê&quot;) là địa điểm duy nhất trong các đáp án.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -808,7 +808,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Same item as Q26 (repeated in this bank). から...まで is the fixed pattern for &quot;from...to&quot; a time range.</p></div><div class=\"ml-vi\"><p>Câu giống câu 26 (lặp lại trong đề này). から...まで là mẫu cố định nghĩa &quot;từ...đến&quot; một khoảng thời gian.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Same item as Q26. から...まで is the fixed pattern for &quot;from...to&quot; a time range.</p></div><div class=\"ml-vi\"><p>Câu giống câu 26 (lặp lại trong đề này). から...まで là mẫu cố định nghĩa &quot;từ...đến&quot; một khoảng thời gian.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -832,7 +832,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Same item as Q27 (repeated in this bank). とんかつ is a pork cutlet, made from ぶたにく (pork).</p></div><div class=\"ml-vi\"><p>Câu giống câu 27 (lặp lại trong đề này). とんかつ là món thịt lợn chiên xù, làm từ ぶたにく (thịt lợn).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Same item as Q27. とんかつ is a pork cutlet, made from ぶたにく (pork).</p></div><div class=\"ml-vi\"><p>Câu giống câu 27 (lặp lại trong đề này). とんかつ là món thịt lợn chiên xù, làm từ ぶたにく (thịt lợn).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -856,7 +856,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Same item as Q28 (repeated in this bank). ひとつ is the general-purpose counter for &quot;one&quot; item, used when ordering food.</p></div><div class=\"ml-vi\"><p>Câu giống câu 28 (lặp lại trong đề này). ひとつ là lượng từ chung cho &quot;một&quot; đồ vật, dùng khi gọi món.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Same item as Q28. ひとつ is the general-purpose counter for &quot;one&quot; item, used when ordering food.</p></div><div class=\"ml-vi\"><p>Câu giống câu 28 (lặp lại trong đề này). ひとつ là lượng từ chung cho &quot;một&quot; đồ vật, dùng khi gọi món.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -880,7 +880,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Same item as Q29 (repeated in this bank). なに is used directly before を: なにをたべますか.</p></div><div class=\"ml-vi\"><p>Câu giống câu 29 (lặp lại trong đề này). なに dùng trực tiếp trước を: なにをたべますか.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Same item as Q29. なに is used directly before を: なにをたべますか.</p></div><div class=\"ml-vi\"><p>Câu giống câu 29 (lặp lại trong đề này). なに dùng trực tiếp trước を: なにをたべますか.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -904,7 +904,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Same item as Q30 (repeated in this bank). くに here means the listener&#39;s own home country, so かえります (&quot;go back&quot;) is the natural verb.</p></div><div class=\"ml-vi\"><p>Câu giống câu 30 (lặp lại trong đề này). くに ở đây là quê hương của người nghe, nên かえります (&quot;trở về&quot;) là động từ tự nhiên.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Same item as Q30. くに here means the listener&#39;s own home country, so かえります (&quot;go back&quot;) is the natural verb.</p></div><div class=\"ml-vi\"><p>Câu giống câu 30 (lặp lại trong đề này). くに ở đây là quê hương của người nghe, nên かえります (&quot;trở về&quot;) là động từ tự nhiên.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -928,7 +928,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Same item as Q1 (repeated in this bank). へ marks direction of movement, で marks the place where an action happens.</p></div><div class=\"ml-vi\"><p>Câu giống câu 1 (lặp lại trong đề này). へ chỉ hướng di chuyển, で chỉ nơi diễn ra hành động.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Same item as Q1. へ marks direction of movement, で marks the place where an action happens.</p></div><div class=\"ml-vi\"><p>Câu giống câu 1 (lặp lại trong đề này). へ chỉ hướng di chuyển, で chỉ nơi diễn ra hành động.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -952,7 +952,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Same item as Q5 (repeated in this bank). どこも + negative verb means &quot;(not go) anywhere.&quot;</p></div><div class=\"ml-vi\"><p>Câu giống câu 5 (lặp lại trong đề này). どこも + động từ phủ định nghĩa là &quot;không đi đâu cả.&quot;</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Same item as Q5. どこも + negative verb means &quot;(not go) anywhere.&quot;</p></div><div class=\"ml-vi\"><p>Câu giống câu 5 (lặp lại trong đề này). どこも + động từ phủ định nghĩa là &quot;không đi đâu cả.&quot;</p></div>"
         },
         {
           "kind": "MCQ",
@@ -976,7 +976,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Same item as Q14 (repeated in this bank). 学校へ pairs with the motion verb きます (&quot;come&quot;).</p></div><div class=\"ml-vi\"><p>Câu giống câu 14 (lặp lại trong đề này). 学校へ đi cùng động từ di chuyển きます (&quot;đến&quot;).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Same item as Q14. 学校へ pairs with the motion verb きます (&quot;come&quot;).</p></div><div class=\"ml-vi\"><p>Câu giống câu 14 (lặp lại trong đề này). 学校へ đi cùng động từ di chuyển きます (&quot;đến&quot;).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1000,7 +1000,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Same item as Q18 (repeated in this bank). パンと　たまご are food, so たべます (&quot;eat&quot;) is correct.</p></div><div class=\"ml-vi\"><p>Câu giống câu 18 (lặp lại trong đề này). パンと　たまご là đồ ăn, nên たべます (&quot;ăn&quot;) là đúng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Same item as Q18. パンと　たまご are food, so たべます (&quot;eat&quot;) is correct.</p></div><div class=\"ml-vi\"><p>Câu giống câu 18 (lặp lại trong đề này). パンと　たまご là đồ ăn, nên たべます (&quot;ăn&quot;) là đúng.</p></div>"
         }
       ]
     }

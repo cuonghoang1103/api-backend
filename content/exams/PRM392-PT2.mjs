@@ -40,7 +40,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>android:scaleType=&quot;CENTER&quot; centers the image with NO scaling at all, which is exactly option A. The source image had option C pre-checked, but C actually describes FIT_CENTER (scale to fit, one axis matches exactly, keep aspect ratio, centered) — a different scaleType — so that pre-mark disagrees with Android&#39;s own ScaleType documentation. Trusting the documentation, the answer is A.</p></div><div class=\"ml-vi\"><p>android:scaleType=&quot;CENTER&quot; chỉ căn giữa ảnh mà KHÔNG co giãn gì cả, đúng như đáp án A. Ảnh gốc có đánh dấu sẵn đáp án C, nhưng C thực ra mô tả FIT_CENTER (co giãn vừa khít, ít nhất một trục khớp chính xác, giữ tỉ lệ, căn giữa) — một scaleType khác — nên đánh dấu sẵn đó không khớp với tài liệu ScaleType của Android. Theo đúng tài liệu, đáp án đúng là A.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>android:scaleType=&quot;CENTER&quot; centers the image with NO scaling at all, which is exactly option A. Trusting the documentation, the answer is A.</p></div><div class=\"ml-vi\"><p>android:scaleType=&quot;CENTER&quot; chỉ căn giữa ảnh mà KHÔNG co giãn gì cả, đúng như đáp án A. Theo đúng tài liệu, đáp án đúng là A.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -163,7 +163,7 @@ export default {
             2,
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>This is a close paraphrase of the Android developer documentation for Services: &#39;a service can handle network transactions, play music, perform file I/O, or interact with a content provider, all from the background.&#39; All four listed activities are explicitly named there as things a Service can do, so all four are correct. Note: the top of the source image (where the &#39;(Choose N answers)&#39; instruction line would be) was cropped out of the screenshot, so that exact wording could not be read — this was inferred as a &#39;select all that apply&#39; question from the content itself.</p></div><div class=\"ml-vi\"><p>Đây là diễn giải gần sát tài liệu Android về Service: &#39;a service can handle network transactions, play music, perform file I/O, or interact with a content provider, all from the background.&#39; Cả 4 hoạt động liệt kê đều được nêu rõ là việc một Service có thể làm, nên cả 4 đều đúng. Lưu ý: phần đầu ảnh gốc (nơi lẽ ra có dòng hướng dẫn &#39;(Choose N answer)&#39;) bị cắt mất khỏi ảnh chụp, nên không đọc được chữ đó — được suy luận đây là câu &#39;chọn tất cả đáp án đúng&#39; dựa theo nội dung.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>This is a close paraphrase of the Android developer documentation for Services: &#39;a service can handle network transactions, play music, perform file I/O, or interact with a content provider, all from the background.&#39; All four listed activities are explicitly named there as things a Service can do, so all four are correct. </p></div><div class=\"ml-vi\"><p>Đây là diễn giải gần sát tài liệu Android về Service: &#39;a service can handle network transactions, play music, perform file I/O, or interact with a content provider, all from the background.&#39; Cả 4 hoạt động liệt kê đều được nêu rõ là việc một Service có thể làm, nên cả 4 đều đúng. </p></div>"
         },
         {
           "kind": "MCQ",

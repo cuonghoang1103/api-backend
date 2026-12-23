@@ -1369,7 +1369,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Holding ethical risk reviews at the very conception of a project catches issues before any resources are committed to design or development. (Verified against a reference-answer copy of this deck.)</p></div><div class=\"ml-vi\"><p>Tổ chức đánh giá rủi ro đạo đức ngay từ khi hình thành ý tưởng dự án giúp phát hiện vấn đề trước khi bất kỳ nguồn lực nào được đầu tư vào thiết kế hay phát triển. (Đã đối chiếu với bản đề có đáp án tham khảo.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Holding ethical risk reviews at the very conception of a project catches issues before any resources are committed to design or development. </p></div><div class=\"ml-vi\"><p>Tổ chức đánh giá rủi ro đạo đức ngay từ khi hình thành ý tưởng dự án giúp phát hiện vấn đề trước khi bất kỳ nguồn lực nào được đầu tư vào thiết kế hay phát triển. </p></div>"
         },
         {
           "kind": "MCQ",

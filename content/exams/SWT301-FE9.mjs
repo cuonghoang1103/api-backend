@@ -1229,7 +1229,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Performance testing tools measure response time and transaction rates, simulate many users and generate many transactions. Recovery testing is not a function of a performance tool. (Stem partially unreadable on scan.)</p></div><div class=\"ml-vi\"><p>Công cụ kiểm thử hiệu năng đo thời gian phản hồi, tốc độ giao dịch, mô phỏng nhiều người dùng và sinh nhiều giao dịch. Kiểm thử phục hồi không phải chức năng của công cụ hiệu năng. (Đề bài trên ảnh scan không đọc rõ.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Performance testing tools measure response time and transaction rates, simulate many users and generate many transactions. Recovery testing is not a function of a performance tool. (Stem partially unreadable on scan.)</p></div><div class=\"ml-vi\"><p>Công cụ kiểm thử hiệu năng đo thời gian phản hồi, tốc độ giao dịch, mô phỏng nhiều người dùng và sinh nhiều giao dịch. Kiểm thử phục hồi không phải chức năng của công cụ hiệu năng. </p></div>"
         },
         {
           "kind": "MCQ",

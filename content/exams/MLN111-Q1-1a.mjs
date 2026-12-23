@@ -388,7 +388,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>This is Marx&#39;s famous statement in Capital: &quot;The ideal is nothing else than the material world reflected by the human mind, and translated into forms of thought&quot; — the blank is &quot;matter&quot; (vật chất). Note: a checkbox pre-marked on the source image is not evidence of the correct answer.</p></div><div class=\"ml-vi\"><p>Đây là câu nói nổi tiếng của Mác trong bộ Tư bản: &#39;Ý niệm chẳng qua là vật chất được đem chuyển vào trong đầu óc con người và được cải biến đi trong đó&#39; — từ cần điền là &#39;vật chất&#39;. Lưu ý: ô tích sẵn trên ảnh gốc không phải là căn cứ xác định đáp án đúng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>This is Marx&#39;s famous statement in Capital: &quot;The ideal is nothing else than the material world reflected by the human mind, and translated into forms of thought&quot; — the blank is &quot;matter&quot; (vật chất). </p></div><div class=\"ml-vi\"><p>Đây là câu nói nổi tiếng của Mác trong bộ Tư bản: &#39;Ý niệm chẳng qua là vật chất được đem chuyển vào trong đầu óc con người và được cải biến đi trong đó&#39; — từ cần điền là &#39;vật chất&#39;. </p></div>"
         },
         {
           "kind": "MCQ",

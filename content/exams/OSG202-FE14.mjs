@@ -1023,7 +1023,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>While the page holding the user buffer is being paged in from disk, that buffer is not accessible in memory, so there is effectively no place to store the newly arriving characters until the page fault is resolved. (Only 3 options were visible/legible in the source image.)</p></div><div class=\"ml-vi\"><p>Trong lúc trang chứa bộ đệm người dùng đang được nạp từ đĩa, bộ đệm đó chưa thể truy cập trong bộ nhớ, nên thực chất không có chỗ để lưu các ký tự vừa đến cho đến khi lỗi trang được xử lý xong. (Ảnh gốc chỉ hiển thị được 3 lựa chọn.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>While the page holding the user buffer is being paged in from disk, that buffer is not accessible in memory, so there is effectively no place to store the newly arriving characters until the page fault is resolved. </p></div><div class=\"ml-vi\"><p>Trong lúc trang chứa bộ đệm người dùng đang được nạp từ đĩa, bộ đệm đó chưa thể truy cập trong bộ nhớ, nên thực chất không có chỗ để lưu các ký tự vừa đến cho đến khi lỗi trang được xử lý xong. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1095,7 +1095,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>In a thin client model, the client device does minimal local processing; nearly all software execution and data processing happens on a central server (or cloud infrastructure — &#39;ud&#39; appears to be a typo for &#39;cloud&#39; in the source).</p></div><div class=\"ml-vi\"><p>Trong mô hình thin client, thiết bị client xử lý cục bộ rất ít; hầu hết việc thực thi phần mềm và xử lý dữ liệu diễn ra trên máy chủ trung tâm (hoặc hạ tầng đám mây — &#39;ud&#39; trong ảnh gốc có vẻ là lỗi đánh máy của &#39;cloud&#39;).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In a thin client model, the client device does minimal local processing; nearly all software execution and data processing happens on a central server (or cloud infrastructure — &#39;ud&#39; appears to be a typo for &#39;cloud&#39; in the source).</p></div><div class=\"ml-vi\"><p>Trong mô hình thin client, thiết bị client xử lý cục bộ rất ít; hầu hết việc thực thi phần mềm và xử lý dữ liệu diễn ra trên máy chủ trung tâm.</p></div>"
         },
         {
           "kind": "MCQ",

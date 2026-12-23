@@ -328,7 +328,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The visible text explicitly confirms two actions: うみのしゃしんをとりました (took photos at the sea) and やまにのぼりました (climbed the mountain) — matching option A exactly. LOW CONFIDENCE: the source screenshot is cut off right after &quot;それから、お...&quot;, so the sentence continuation (possibly mentioning a hot spring/temple, as in options C/D) cannot be verified.</p></div><div class=\"ml-vi\"><p>Phần văn bản nhìn thấy được xác nhận rõ hai việc: うみのしゃしんをとりました (chụp ảnh ở biển) và やまにのぼりました (leo núi) — khớp đúng với đáp án A. ĐỘ TIN CẬY THẤP: ảnh nguồn bị cắt cụt ngay sau &quot;それから、お...&quot;, nên phần câu tiếp theo (có thể nhắc đến suối nước nóng/chùa như ở đáp án C/D) không thể xác minh được.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The visible text explicitly confirms two actions: うみのしゃしんをとりました (took photos at the sea) and やまにのぼりました (climbed the mountain) — matching option A exactly. LOW CONFIDENCE: the source screenshot is cut off right after &quot;それから、お...&quot;, so the sentence continuation (possibly mentioning a hot spring/temple, as in options C/D) cannot be verified.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Phần văn bản nhìn thấy được xác nhận rõ hai việc: うみのしゃしんをとりました (chụp ảnh ở biển) và やまにのぼりました (leo núi) — khớp đúng với đáp án A. ĐỘ TIN CẬY THẤP: ảnh nguồn bị cắt cụt ngay sau &quot;それから、お...&quot;, nên phần câu tiếp theo (có thể nhắc đến suối nước nóng/chùa như ở đáp án C/D) không thể xác minh được.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

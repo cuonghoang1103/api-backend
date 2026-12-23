@@ -322,7 +322,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Defect clustering/pesticide reasoning: finding many bugs indicates lower confidence in software quality (more defects likely remain).</p></div><div class=\"ml-vi\"><p>Theo lập luận về cụm lỗi: tìm thấy nhiều lỗi cho thấy độ tin cậy về chất lượng thấp hơn (khả năng còn nhiều lỗi tồn tại).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Defect clustering/pesticide reasoning: finding many bugs indicates lower confidence in software quality (more defects likely remain).</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Theo lập luận về cụm lỗi: tìm thấy nhiều lỗi cho thấy độ tin cậy về chất lượng thấp hơn (khả năng còn nhiều lỗi tồn tại).</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

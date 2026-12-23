@@ -712,7 +712,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The source image cuts off the exact cent amount before ‘cents’ (the line breaks from ‘...to make’ directly to ‘cents using quarters...’ with no number visible). Best guess, assuming the amount was effectively 0 (blank/omitted), 0 coins are needed. This answer is unverified due to missing source text.</p></div><div class=\"ml-vi\"><p>Ảnh nguồn bị cắt mất số xu cụ thể trước chữ ‘cents’ (dòng chữ chuyển từ ‘...to make’ thẳng sang ‘cents using quarters...’ không thấy số nào). Đoán tốt nhất, giả sử số tiền coi như bằng 0 (bị bỏ trống), cần 0 đồng xu. Đáp án này chưa thể xác minh do thiếu văn bản nguồn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Best guess, assuming the amount was effectively 0 (blank/omitted), 0 coins are needed. This answer is unverified due to missing source text.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Đoán tốt nhất, giả sử số tiền coi như bằng 0 (bị bỏ trống), cần 0 đồng xu. Đáp án này chưa thể xác minh do thiếu văn bản nguồn.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -922,7 +922,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The source image cuts off P&#39;s full 10-bit string and the second set&#39;s name after ‘and’. The known bit string 0100110111 (positions a..j) gives the second set = {b,e,f,h,i,j}. Options C and D contain c and g, which are not in that set, so they are impossible; the intersection must be a subset of {b,e,f,h,i,j}, narrowing to option A or B. Best guess A, but this cannot be verified without the missing bit string for P.</p></div><div class=\"ml-vi\"><p>Ảnh nguồn bị cắt mất chuỗi bit đầy đủ (10 bit) của P và tên của tập thứ hai sau chữ ‘and’. Chuỗi bit đã biết 0100110111 (ứng với vị trí a..j) cho tập thứ hai = {b,e,f,h,i,j}. Đáp án C và D chứa c và g, không thuộc tập này nên không thể đúng; giao phải là tập con của {b,e,f,h,i,j}, thu hẹp về đáp án A hoặc B. Đoán tốt nhất là A, nhưng không thể xác minh chắc chắn do thiếu chuỗi bit của P.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The known bit string 0100110111 (positions a..j) gives the second set = {b,e,f,h,i,j}. Options C and D contain c and g, which are not in that set, so they are impossible; the intersection must be a subset of {b,e,f,h,i,j}, narrowing to option A or B. Best guess A, but this cannot be verified without the missing bit string for P.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Chuỗi bit đã biết 0100110111 (ứng với vị trí a..j) cho tập thứ hai = {b,e,f,h,i,j}. Đáp án C và D chứa c và g, không thuộc tập này nên không thể đúng; giao phải là tập con của {b,e,f,h,i,j}, thu hẹp về đáp án A hoặc B. Đoán tốt nhất là A, nhưng không thể xác minh chắc chắn do thiếu chuỗi bit của P.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1204,7 +1204,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The actual argument text is cut off at the bottom of the source screenshot (only the rule-reference table and the header ‘Determine the rule used in the argument:’ are visible), so which specific argument was given cannot be recovered. Best guess is Modus ponens, the most commonly tested rule, but this is unverified.</p></div><div class=\"ml-vi\"><p>Nội dung lập luận thực tế bị cắt mất ở cuối ảnh chụp màn hình nguồn (chỉ thấy bảng quy tắc suy luận và dòng tiêu đề ‘Determine the rule used in the argument:’), nên không thể khôi phục lập luận cụ thể. Đoán tốt nhất là Modus ponens, quy tắc thường gặp nhất, nhưng chưa thể xác minh.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The actual argument text is cut off at the bottom of the source screenshot (only the rule-reference table and the header ‘Determine the rule used in the argument:’ are visible), so which specific argument was given cannot be recovered. Best guess is Modus ponens, the most commonly tested rule, but this is unverified.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Nội dung lập luận thực tế bị cắt mất ở cuối ảnh chụp màn hình nguồn (chỉ thấy bảng quy tắc suy luận và dòng tiêu đề ‘Determine the rule used in the argument:’), nên không thể khôi phục lập luận cụ thể. Đoán tốt nhất là Modus ponens, quy tắc thường gặp nhất, nhưng chưa thể xác minh.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

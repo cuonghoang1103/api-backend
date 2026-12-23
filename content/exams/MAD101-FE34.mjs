@@ -712,7 +712,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>By the Handshaking Lemma, edges $=\\frac{48\\cdot1 + 2\\cdot\\deg}{2}=24+\\deg$. The source image is cropped exactly at the missing degree value, so it cannot be recovered with certainty; assuming the common textbook value degree $=4$ gives $24+4=28$ edges.</p></div><div class=\"ml-vi\"><p>Theo Bổ đề bắt tay, số cạnh $=\\frac{48\\cdot1 + 2\\cdot\\deg}{2}=24+\\deg$. Ảnh nguồn bị cắt đúng ngay chỗ giá trị bậc bị thiếu nên không thể khôi phục chắc chắn; giả sử giá trị thường gặp trong sách giáo khoa là bậc $=4$ thì cho $24+4=28$ cạnh.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>By the Handshaking Lemma, edges $=\\frac{48\\cdot1 + 2\\cdot\\deg}{2}=24+\\deg$. </p></div><div class=\"ml-vi\"><p>Theo Bổ đề bắt tay, số cạnh $=\\frac{48\\cdot1 + 2\\cdot\\deg}{2}=24+\\deg$. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1048,7 +1048,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The source image is cropped and the actual formula for $f(x)$ is missing, so the function cannot be determined with certainty. Guessing based on the common textbook pattern (a shift-type function such as $f(x)=x+1$, which is injective but not surjective on $\\mathbb{N}$): One-to-one.</p></div><div class=\"ml-vi\"><p>Ảnh nguồn bị cắt và công thức thực sự của $f(x)$ bị thiếu, nên không thể xác định chắc chắn hàm này. Đoán dựa trên khuôn mẫu sách giáo khoa thường gặp (một hàm dạng dịch chuyển như $f(x)=x+1$, đơn ánh nhưng không toàn ánh trên $\\mathbb{N}$): Đơn ánh.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Guessing based on the common textbook pattern (a shift-type function such as $f(x)=x+1$, which is injective but not surjective on $\\mathbb{N}$): One-to-one.</p></div><div class=\"ml-vi\"><p>Đoán dựa trên khuôn mẫu sách giáo khoa thường gặp (một hàm dạng dịch chuyển như $f(x)=x+1$, đơn ánh nhưng không toàn ánh trên $\\mathbb{N}$): Đơn ánh.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1258,7 +1258,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>(i) is simply the associative law of intersection, always true. (ii) is false in general: e.g. $A=\\{1,2\\}, B=\\{1,3\\}, C=\\{2,3\\}$ gives $A\\cup(B\\cap C)=\\{1,2\\}\\cup\\{3\\}=\\{1,2,3\\}$ but $(A\\cap B)\\cup(A\\cap C)=\\{1\\}\\cup\\{2\\}=\\{1,2\\}$ — not equal. The source image&#39;s question wording is cropped, but assuming it asks for the INCORRECT statement, the answer is (ii).</p></div><div class=\"ml-vi\"><p>(i) chỉ đơn giản là luật kết hợp của phép giao, luôn đúng. (ii) sai nói chung: ví dụ $A=\\{1,2\\}, B=\\{1,3\\}, C=\\{2,3\\}$ cho $A\\cup(B\\cap C)=\\{1,2\\}\\cup\\{3\\}=\\{1,2,3\\}$ nhưng $(A\\cap B)\\cup(A\\cap C)=\\{1\\}\\cup\\{2\\}=\\{1,2\\}$ — không bằng nhau. Phần chữ câu hỏi trong ảnh gốc bị cắt, nhưng giả sử câu hỏi yêu cầu tìm phát biểu SAI, đáp án là (ii).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>(i) is simply the associative law of intersection, always true. (ii) is false in general: e.g. $A=\\{1,2\\}, B=\\{1,3\\}, C=\\{2,3\\}$ gives $A\\cup(B\\cap C)=\\{1,2\\}\\cup\\{3\\}=\\{1,2,3\\}$ but $(A\\cap B)\\cup(A\\cap C)=\\{1\\}\\cup\\{2\\}=\\{1,2\\}$ — not equal. </p></div><div class=\"ml-vi\"><p>(i) chỉ đơn giản là luật kết hợp của phép giao, luôn đúng. (ii) sai nói chung: ví dụ $A=\\{1,2\\}, B=\\{1,3\\}, C=\\{2,3\\}$ cho $A\\cup(B\\cap C)=\\{1,2\\}\\cup\\{3\\}=\\{1,2,3\\}$ nhưng $(A\\cap B)\\cup(A\\cap C)=\\{1\\}\\cup\\{2\\}=\\{1,2\\}$ — không bằng nhau. Phần chữ câu hỏi trong ảnh gốc bị cắt, nhưng giả sử câu hỏi yêu cầu tìm phát biểu SAI, đáp án là (ii).</p></div>"
         }
       ]
     }

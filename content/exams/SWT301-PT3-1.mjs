@@ -328,7 +328,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Divide-and-conquer: break the large system into smaller modules and test their functionality, then integrate. (Low confidence: stem is partly cut off and the answer is not marked.)</p></div><div class=\"ml-vi\"><p>Chia để trị: tách hệ thống lớn thành các mô-đun nhỏ và kiểm thử chức năng của chúng, rồi tích hợp. (Độ tin cậy thấp: đề bị cắt một phần và không có đáp án đánh dấu.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Divide-and-conquer: break the large system into smaller modules and test their functionality, then integrate. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Chia để trị: tách hệ thống lớn thành các mô-đun nhỏ và kiểm thử chức năng của chúng, rồi tích hợp. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -352,7 +352,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Option A follows the valid forward flow select item -&gt; shopping cart -&gt; shipping -&gt; payment and then loops back to selecting items for a new order. (Low confidence: the diagram&#39;s back-transitions are hard to read.)</p></div><div class=\"ml-vi\"><p>Phương án A đi theo luồng hợp lệ select item -&gt; shopping cart -&gt; shipping -&gt; payment rồi vòng lại chọn món cho đơn hàng mới. (Độ tin cậy thấp: các chuyển tiếp quay lui trong sơ đồ khó đọc.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Option A follows the valid forward flow select item -&gt; shopping cart -&gt; shipping -&gt; payment and then loops back to selecting items for a new order. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Phương án A đi theo luồng hợp lệ select item -&gt; shopping cart -&gt; shipping -&gt; payment rồi vòng lại chọn món cho đơn hàng mới. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -424,7 +424,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>A test manager provides information and recommendations, but the release/sign-off decision belongs to the business/project stakeholders, not the test manager. (Low confidence: no marked answer.)</p></div><div class=\"ml-vi\"><p>Quản lý kiểm thử cung cấp thông tin và khuyến nghị, nhưng quyết định ký duyệt/phát hành thuộc về các bên liên quan nghiệp vụ/dự án, không phải test manager. (Độ tin cậy thấp: không có đáp án đánh dấu.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A test manager provides information and recommendations, but the release/sign-off decision belongs to the business/project stakeholders, not the test manager. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Quản lý kiểm thử cung cấp thông tin và khuyến nghị, nhưng quyết định ký duyệt/phát hành thuộc về các bên liên quan nghiệp vụ/dự án, không phải test manager. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -547,7 +547,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Automation tools are limited in their ability to recognize/verify all outputs (e.g. visual or complex outputs), which makes robust automation hard. (Low confidence: no marked answer; maintenance is also a common cause.)</p></div><div class=\"ml-vi\"><p>Công cụ tự động bị hạn chế trong khả năng nhận diện/kiểm chứng mọi đầu ra (ví dụ đầu ra hình ảnh hoặc phức tạp), khiến tự động hóa bền vững trở nên khó. (Độ tin cậy thấp: không có đáp án đánh dấu; bảo trì cũng là nguyên nhân phổ biến.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Automation tools are limited in their ability to recognize/verify all outputs (e.g. visual or complex outputs), which makes robust automation hard. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Công cụ tự động bị hạn chế trong khả năng nhận diện/kiểm chứng mọi đầu ra (ví dụ đầu ra hình ảnh hoặc phức tạp), khiến tự động hóa bền vững trở nên khó. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -691,7 +691,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The statement describes the specific anomaly that occurred, which belongs in the incident description section. (Low confidence: no marked answer; Evaluation is a plausible alternative given the &#39;must-work&#39; impact framing.)</p></div><div class=\"ml-vi\"><p>Câu này mô tả điều bất thường cụ thể đã xảy ra, thuộc mục mô tả sự cố. (Độ tin cậy thấp: không có đáp án đánh dấu; Evaluation là lựa chọn hợp lý khác do nhấn mạnh &#39;must-work&#39;.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The statement describes the specific anomaly that occurred, which belongs in the incident description section. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Câu này mô tả điều bất thường cụ thể đã xảy ra, thuộc mục mô tả sự cố. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -715,7 +715,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>A test strategy is needed because there are many ways to test; one must decide the most effective approach for the project at hand. (Low confidence: no marked answer.)</p></div><div class=\"ml-vi\"><p>Cần chiến lược kiểm thử vì có nhiều cách kiểm thử; phải quyết định cách hiệu quả nhất cho dự án hiện tại. (Độ tin cậy thấp: không có đáp án đánh dấu.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A test strategy is needed because there are many ways to test; one must decide the most effective approach for the project at hand. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Cần chiến lược kiểm thử vì có nhiều cách kiểm thử; phải quyết định cách hiệu quả nhất cho dự án hiện tại. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

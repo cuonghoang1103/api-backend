@@ -592,7 +592,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Direction of $M$ is $C-B=(6,-3,7)$; direction of $N$ is $F-E=(9,0,3)$. These are not proportional (M has a nonzero $y$-component, N has zero), so not parallel; dot product $6(9)+(-3)(0)+7(3)=75\\ne0$, so not orthogonal either. Hence none of the other choices is correct. (Note: the source image cropped C&#39;s coordinates; $C=(4,-1,7)$ recovered from an identical duplicate question elsewhere in this question pool.)</p></div><div class=\"ml-vi\"><p>Chỉ phương của $M$ là $C-B=(6,-3,7)$; chỉ phương của $N$ là $F-E=(9,0,3)$. Hai vector này không tỉ lệ (M có thành phần $y$ khác 0, N bằng 0) nên không song song; tích vô hướng $6(9)+(-3)(0)+7(3)=75\\ne0$ nên cũng không vuông góc. Vậy không có đáp án nào đúng. (Ảnh gốc bị cắt toạ độ của C; $C=(4,-1,7)$ được khôi phục từ một câu hỏi giống hệt khác trong cùng bộ đề.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Direction of $M$ is $C-B=(6,-3,7)$; direction of $N$ is $F-E=(9,0,3)$. These are not proportional (M has a nonzero $y$-component, N has zero), so not parallel; dot product $6(9)+(-3)(0)+7(3)=75\\ne0$, so not orthogonal either. Hence none of the other choices is correct. </p></div><div class=\"ml-vi\"><p>Chỉ phương của $M$ là $C-B=(6,-3,7)$; chỉ phương của $N$ là $F-E=(9,0,3)$. Hai vector này không tỉ lệ (M có thành phần $y$ khác 0, N bằng 0) nên không song song; tích vô hướng $6(9)+(-3)(0)+7(3)=75\\ne0$ nên cũng không vuông góc. Vậy không có đáp án nào đúng. </p></div>"
         },
         {
           "kind": "MCQ",

@@ -898,7 +898,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Synchronous message communication requires the sender to block/wait until the receiver processes the message, resulting in a strict sequential order of execution between sender and receiver; the other options do not match this blocking, ordered behavior. (Options are imprecisely worded in the source; this is the closest match.)</p></div><div class=\"ml-vi\"><p>Giao tiếp thông điệp đồng bộ yêu cầu bên gửi phải chờ (block) cho đến khi bên nhận xử lý xong thông điệp, dẫn đến một trình tự thực thi chặt chẽ giữa bên gửi và bên nhận; các phương án khác không khớp với hành vi chặn và có thứ tự này. (Các phương án trong đề gốc diễn đạt chưa thật chính xác, đây là lựa chọn gần đúng nhất.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Synchronous message communication requires the sender to block/wait until the receiver processes the message, resulting in a strict sequential order of execution between sender and receiver; the other options do not match this blocking, ordered behavior. (Options are imprecisely worded in the source; this is the closest match.)</p></div><div class=\"ml-vi\"><p>Giao tiếp thông điệp đồng bộ yêu cầu bên gửi phải chờ (block) cho đến khi bên nhận xử lý xong thông điệp, dẫn đến một trình tự thực thi chặt chẽ giữa bên gửi và bên nhận; các phương án khác không khớp với hành vi chặn và có thứ tự này. </p></div>"
         },
         {
           "kind": "MCQ",

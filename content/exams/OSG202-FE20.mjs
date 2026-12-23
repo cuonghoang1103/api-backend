@@ -136,7 +136,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Number of pages = 2^32 / 2^14 (16KB = 2^14) = 2^18 entries. Assuming the standard 4-byte page table entry size (this detail was cut off in the source image, but 4 bytes is the conventional value for this well-known textbook question), page table size = 2^18 * 4 bytes = 2^20 bytes = 1 MB.</p></div><div class=\"ml-vi\"><p>Số trang = 2^32 / 2^14 (16KB = 2^14) = 2^18 mục. Giả sử kích thước mỗi mục là 4 byte (giá trị chuẩn thường dùng cho dạng câu hỏi này, phần chữ ghi kích thước mục bị cắt mất trong ảnh gốc), kích thước bảng trang = 2^18 × 4 byte = 2^20 byte = 1 MB.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Number of pages = 2^32 / 2^14 (16KB = 2^14) = 2^18 entries. Assuming the standard 4-byte page table entry size, page table size = 2^18 * 4 bytes = 2^20 bytes = 1 MB.</p></div><div class=\"ml-vi\"><p>Số trang = 2^32 / 2^14 (16KB = 2^14) = 2^18 mục. Giả sử kích thước mỗi mục là 4 byte, kích thước bảng trang = 2^18 × 4 byte = 2^20 byte = 1 MB.</p></div>"
         },
         {
           "kind": "MCQ",

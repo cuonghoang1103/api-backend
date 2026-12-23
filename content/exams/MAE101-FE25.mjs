@@ -556,7 +556,7 @@ export default {
           "correctIndexes": [
             4
           ],
-          "explanation": "<div class=\"ml-en\"><p>$(t+\\sqrt3)(t-\\sqrt3)=t^2-3$. $\\int_3^4(t^2-3)\\,dt = \\left[\\dfrac{t^3}{3}-3t\\right]_3^4 = \\left(\\dfrac{64}{3}-12\\right)-(9-9)=\\dfrac{64-36}{3}=\\dfrac{28}{3}$. Matches choice E. (Note: the crop bug had also mis-transcribed the upper limit as the variable $x$ instead of the numeral $4$; the corrected image shows a definite numeric integral from 3 to 4.)</p></div><div class=\"ml-vi\"><p>$(t+\\sqrt3)(t-\\sqrt3)=t^2-3$. $\\int_3^4(t^2-3)\\,dt = \\left[\\dfrac{t^3}{3}-3t\\right]_3^4 = \\left(\\dfrac{64}{3}-12\\right)-(9-9)=\\dfrac{64-36}{3}=\\dfrac{28}{3}$. Khớp đáp án E. (Ghi chú: lỗi crop trước đây đã chép nhầm cận trên thành biến $x$ thay vì số $4$; ảnh đã sửa cho thấy đây là tích phân xác định bằng số từ 3 đến 4.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>$(t+\\sqrt3)(t-\\sqrt3)=t^2-3$. $\\int_3^4(t^2-3)\\,dt = \\left[\\dfrac{t^3}{3}-3t\\right]_3^4 = \\left(\\dfrac{64}{3}-12\\right)-(9-9)=\\dfrac{64-36}{3}=\\dfrac{28}{3}$. Matches choice E. </p></div><div class=\"ml-vi\"><p>$(t+\\sqrt3)(t-\\sqrt3)=t^2-3$. $\\int_3^4(t^2-3)\\,dt = \\left[\\dfrac{t^3}{3}-3t\\right]_3^4 = \\left(\\dfrac{64}{3}-12\\right)-(9-9)=\\dfrac{64-36}{3}=\\dfrac{28}{3}$. Khớp đáp án E. (Ghi chú: lỗi crop trước đây đã chép nhầm cận trên thành biến $x$ thay vì số $4$; ảnh đã sửa cho thấy đây là tích phân xác định bằng số từ 3 đến 4.)</p></div>"
         },
         {
           "kind": "MCQ",

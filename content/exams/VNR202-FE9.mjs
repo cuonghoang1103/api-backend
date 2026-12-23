@@ -472,7 +472,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The exact year-specific figure cannot be confirmed with certainty from general knowledge; this is a best estimate with low confidence.</p></div><div class=\"ml-vi\"><p>Số liệu cụ thể theo năm không thể xác minh chắc chắn bằng kiến thức chung; đây là lựa chọn ước tính, độ tin cậy thấp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Số liệu cụ thể theo năm không thể xác minh chắc chắn bằng kiến thức chung; đây là lựa chọn ước tính, độ tin cậy thấp.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

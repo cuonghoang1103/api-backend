@@ -64,7 +64,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>&quot;Put sugar into coffee&quot; uses いれます (to put in). だします means &quot;take out&quot;, かけます means &quot;pour over/hang&quot;, とります means &quot;take/pick up&quot; — none fit putting sugar into coffee. The pre-marked B is incorrect.</p></div><div class=\"ml-vi\"><p>&quot;Cho đường vào cà phê&quot; dùng いれます (cho vào). だします nghĩa &quot;lấy ra&quot;, かけます nghĩa &quot;rưới lên/treo&quot;, とります nghĩa &quot;lấy/cầm&quot; — đều không hợp. Đáp án B đã tô sẵn trong ảnh là sai.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&quot;Put sugar into coffee&quot; uses いれます (to put in). だします means &quot;take out&quot;, かけます means &quot;pour over/hang&quot;, とります means &quot;take/pick up&quot; — none fit putting sugar into coffee. </p></div><div class=\"ml-vi\"><p>&quot;Cho đường vào cà phê&quot; dùng いれます (cho vào). だします nghĩa &quot;lấy ra&quot;, かけます nghĩa &quot;rưới lên/treo&quot;, とります nghĩa &quot;lấy/cầm&quot; — đều không hợp. Đáp án B đã tô sẵn trong ảnh là sai.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -88,7 +88,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>おとこ (&quot;man&quot;) is written 男. 女 is おんな (woman), 田 is た (rice field), 力 is ちから (strength) — none read おとこ. The pre-marked D (力) is incorrect.</p></div><div class=\"ml-vi\"><p>おとこ (đàn ông) viết là 男. 女 là おんな (phụ nữ), 田 là た (ruộng), 力 là ちから (sức mạnh) — không phải おとこ. Đáp án D (力) đã tô sẵn trong ảnh là sai.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>おとこ (&quot;man&quot;) is written 男. 女 is おんな (woman), 田 is た (rice field), 力 is ちから (strength) — none read おとこ. </p></div><div class=\"ml-vi\"><p>おとこ (đàn ông) viết là 男. 女 là おんな (phụ nữ), 田 là た (ruộng), 力 là ちから (sức mạnh) — không phải おとこ. Đáp án D (力) đã tô sẵn trong ảnh là sai.</p></div>"
         },
         {
           "kind": "MCQ",

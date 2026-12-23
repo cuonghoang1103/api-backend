@@ -40,7 +40,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>なのか (nanoka) means &quot;the 7th day&quot;, written as 七日. No checkbox was pre-marked in the source image; this answer was derived independently from vocabulary knowledge.</p></div><div class=\"ml-vi\"><p>なのか nghĩa là &quot;ngày mùng 7&quot;, viết bằng chữ Hán 七日. Ảnh gốc không đánh dấu sẵn đáp án nào; đáp án này được suy ra độc lập từ kiến thức từ vựng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>なのか (nanoka) means &quot;the 7th day&quot;, written as 七日. </p></div><div class=\"ml-vi\"><p>なのか nghĩa là &quot;ngày mùng 7&quot;, viết bằng chữ Hán 七日. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -112,7 +112,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The source image had D (かいます, &quot;to buy&quot;) pre-checked, but 買います is a punctual action and does not fit the durative &quot;…まで&quot; (&quot;until…&quot;) construction — &quot;buys until 11pm&quot; is not a coherent sentence. はたらきます (&quot;to work&quot;) is a durative activity that naturally completes &quot;works until 11 o&#39;clock&quot;, matching the standard textbook pattern. Overriding the source checkmark to B.</p></div><div class=\"ml-vi\"><p>Ảnh gốc đánh dấu sẵn đáp án D (かいます, &quot;mua&quot;), nhưng 買います là hành động tức thời, không phù hợp với cấu trúc kéo dài &quot;…まで&quot; (&quot;đến…&quot;) — &quot;mua đến 11 giờ&quot; không phải câu có nghĩa. はたらきます (&quot;làm việc&quot;) là hoạt động kéo dài, khớp tự nhiên với &quot;làm việc đến 11 giờ&quot;, đúng theo mẫu câu giáo trình chuẩn. Đổi đáp án đã đánh dấu sẵn sang B.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>はたらきます (&quot;to work&quot;) is a durative activity that naturally completes &quot;works until 11 o&#39;clock&quot;, matching the standard textbook pattern. Overriding the source checkmark to B.</p></div><div class=\"ml-vi\"><p>はたらきます (&quot;làm việc&quot;) là hoạt động kéo dài, khớp tự nhiên với &quot;làm việc đến 11 giờ&quot;, đúng theo mẫu câu giáo trình chuẩn. Đổi đáp án đã đánh dấu sẵn sang B.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -136,7 +136,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>学校 is correctly read がっこう (small っ, and voiced が). The source image had C (がくこう) pre-checked, which is phonetically wrong — it substitutes く for the required small っ. Overriding to D.</p></div><div class=\"ml-vi\"><p>学校 đọc đúng là がっこう (có chữ っ nhỏ, và âm が hữu thanh). Ảnh gốc đánh dấu sẵn đáp án C (がくこう), phát âm sai — thay く vào chỗ lẽ ra phải là っ nhỏ. Đổi đáp án sang D.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>学校 is correctly read がっこう (small っ, and voiced が). Overriding to D.</p></div><div class=\"ml-vi\"><p>学校 đọc đúng là がっこう (có chữ っ nhỏ, và âm が hữu thanh). Đổi đáp án sang D.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -208,7 +208,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>スケジュール (sukejūru) is a loanword from English &quot;schedule&quot; and means &quot;Kế hoạch&quot; (plan/schedule). Matches the source&#39;s pre-marked checkbox.</p></div><div class=\"ml-vi\"><p>スケジュール (sukejūru) là từ mượn từ tiếng Anh &quot;schedule&quot;, nghĩa là &quot;Kế hoạch&quot;. Khớp với đáp án đã đánh dấu sẵn trong ảnh gốc.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>スケジュール (sukejūru) is a loanword from English &quot;schedule&quot; and means &quot;Kế hoạch&quot; (plan/schedule). </p></div><div class=\"ml-vi\"><p>スケジュール (sukejūru) là từ mượn từ tiếng Anh &quot;schedule&quot;, nghĩa là &quot;Kế hoạch&quot;. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -256,7 +256,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The source image had A (どこ) pre-checked. Both どこ and どちら are grammatically possible for &quot;where&quot;, but since the sentence uses the honorific prefix お (お国 = &quot;your [honorable] country&quot;), the register-matched, textbook-canonical pairing for polite self-introductions is 「お国はどちらですか」 (&quot;Where are you from?&quot;, polite) — a fixture of beginner Japanese coursebooks (e.g. Minna no Nihongo Lesson 1). Overriding the source checkmark to どちら, flagged for review since どこ is also defensible.</p></div><div class=\"ml-vi\"><p>Ảnh gốc đánh dấu sẵn đáp án A (どこ). Cả どこ và どちら đều đúng ngữ pháp cho &quot;ở đâu&quot;, nhưng vì câu dùng tiền tố kính ngữ お (お国 = &quot;quý quốc&quot;), cách ghép chuẩn mực trong giáo trình khi giới thiệu bản thân lịch sự là 「お国はどちらですか」 (&quot;Bạn đến từ đâu?&quot;, thể lịch sự) — câu kinh điển trong các giáo trình sơ cấp (vd. Minna no Nihongo bài 1). Đổi đáp án đã đánh dấu sẵn sang どちら, đánh dấu cần xem lại vì どこ cũng có thể chấp nhận được.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Both どこ and どちら are grammatically possible for &quot;where&quot;, but since the sentence uses the honorific prefix お (お国 = &quot;your [honorable] country&quot;), the register-matched, textbook-canonical pairing for polite self-introductions is 「お国はどちらですか」 (&quot;Where are you from?&quot;, polite) — a fixture of beginner Japanese coursebooks (e.g. Minna no Nihongo Lesson 1). Overriding the source checkmark to どちら, flagged for review since どこ is also defensible.</p></div><div class=\"ml-vi\"><p>Cả どこ và どちら đều đúng ngữ pháp cho &quot;ở đâu&quot;, nhưng vì câu dùng tiền tố kính ngữ お (お国 = &quot;quý quốc&quot;), cách ghép chuẩn mực trong giáo trình khi giới thiệu bản thân lịch sự là 「お国はどちらですか」 (&quot;Bạn đến từ đâu?&quot;, thể lịch sự) — câu kinh điển trong các giáo trình sơ cấp (vd. Minna no Nihongo bài 1). Đổi đáp án đã đánh dấu sẵn sang どちら, đánh dấu cần xem lại vì どこ cũng có thể chấp nhận được.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -304,7 +304,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>800 is read はっぴゃく (small っ + semi-voiced ぴゃ). Verified by zooming into the source image: A=はっびゃく (voiced び, wrong), B=はっぴゃく (correct), C=はちひゃく (missing the small っ, wrong), D=はっひゃく (unvoiced ひ, missing the required semi-voicing, wrong). No checkbox was pre-marked.</p></div><div class=\"ml-vi\"><p>800 đọc là はっぴゃく (có っ nhỏ + âm bán trọc ぴゃ). Đã phóng to ảnh gốc để xác nhận: A=はっびゃく (び hữu thanh, sai), B=はっぴゃく (đúng), C=はちひゃく (thiếu っ nhỏ, sai), D=はっひゃく (ひ vô thanh, thiếu bán trọc hoá cần thiết, sai). Ảnh gốc không đánh dấu sẵn đáp án nào.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>800 is read はっぴゃく (small っ + semi-voiced ぴゃ). </p></div><div class=\"ml-vi\"><p>800 đọc là はっぴゃく (có っ nhỏ + âm bán trọc ぴゃ). Đã phóng to ảnh gốc để xác nhận: A=はっびゃく (び hữu thanh, sai), B=はっぴゃく (đúng), C=はちひゃく (thiếu っ nhỏ, sai), D=はっひゃく (ひ vô thanh, thiếu bán trọc hoá cần thiết, sai). </p></div>"
         },
         {
           "kind": "MCQ",
@@ -328,7 +328,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>なんさい (&quot;how old&quot;) is written 何才 (何 &quot;what/how many&quot; + 才 age counter). Matches the source&#39;s pre-marked checkbox.</p></div><div class=\"ml-vi\"><p>なんさい (&quot;bao nhiêu tuổi&quot;) viết là 何才 (何 &quot;gì/bao nhiêu&quot; + 才 lượng từ tuổi). Khớp với đáp án đã đánh dấu sẵn trong ảnh gốc.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>なんさい (&quot;how old&quot;) is written 何才 (何 &quot;what/how many&quot; + 才 age counter). </p></div><div class=\"ml-vi\"><p>なんさい (&quot;bao nhiêu tuổi&quot;) viết là 何才 (何 &quot;gì/bao nhiêu&quot; + 才 lượng từ tuổi). </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1048,7 +1048,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Passage: &quot;I am Tanaka. I am Japanese. I am a company employee. I go to the company Monday through Friday. In the morning, from 9am to 5:30pm I ___① at the company. Saturday morning I ___② the newspaper. In the afternoon I watch DVDs at home. Sunday I play tennis at the park.&quot; Blank ① (9am-5:30pm at the company) is はたらきます (&quot;work&quot;) = B. NOTE ON DECK STRUCTURE: this source image bundles THREE sub-questions sharing one reading passage (labelled PN=1, sub-items 1/2/3, with sub-item 3 highlighted/selected in the UI) — only ONE numbered slot (q43) exists in this bank, so sub-item 3 (blank ①) was transcribed as the primary question here, and the other two sub-questions are documented (not fabricated as extra numbered lines) as follows: (1) &quot;Choose the appropriate word to fill in the blank ②&quot; — options: A.いきます B.きます C.よみます D.べんきょうします — correct answer is C (よみます, &quot;read&quot; — &quot;しんぶんをよみます&quot; = read the newspaper). (2) &quot;Choose the sentence whose content is INCORRECT&quot; — options: A. たなかさんは日曜日、テニスをします。(TRUE, matches passage) B. たなかさんは日本人です。(TRUE, matches passage) C. たなかさんは土曜日のごご、しんぶんをよみます。(FALSE — passage says 土曜日のごぜん = Saturday MORNING, not ごご = afternoon) D. たなかさんは月曜日から金曜日までかいしゃではたらきます。(TRUE, matches passage) — correct answer is C.</p></div><div class=\"ml-vi\"><p>Đoạn văn: &quot;Tôi là Tanaka. Tôi là người Nhật. Tôi là nhân viên công ty. Từ thứ Hai đến thứ Sáu tôi đến công ty. Buổi sáng, từ 9 giờ sáng đến 5 giờ rưỡi chiều tôi ___① ở công ty. Sáng thứ Bảy tôi ___② báo. Buổi chiều tôi xem DVD ở nhà. Chủ nhật tôi chơi tennis ở công viên.&quot; Chỗ trống ① (9h sáng - 5h30 chiều tại công ty) là はたらきます (&quot;làm việc&quot;) = B. GHI CHÚ VỀ CẤU TRÚC ĐỀ: ảnh gốc này gộp CHUNG BA câu hỏi con dùng chung một đoạn văn (đánh dấu PN=1, các mục con 1/2/3, mục con 3 đang được tô sáng/chọn trên giao diện) — ngân hàng câu hỏi chỉ có MỘT vị trí số thứ tự (q43), nên mục con 3 (chỗ trống ①) được ghi lại làm câu hỏi chính ở đây, còn hai câu hỏi con còn lại được ghi chú lại (không bịa thêm dòng câu hỏi mới không có ảnh riêng) như sau: (1) &quot;Chọn từ thích hợp điền vào chỗ trống ②&quot; — lựa chọn: A.いきます B.きます C.よみます D.べんきょうします — đáp án đúng là C (よみます, &quot;đọc&quot; — &quot;しんぶんをよみます&quot; = đọc báo). (2) &quot;Chọn câu có nội dung KHÔNG ĐÚNG&quot; — lựa chọn: A. たなかさんは日曜日、テニスをします。(ĐÚNG, khớp đoạn văn) B. たなかさんは日本人です。(ĐÚNG, khớp đoạn văn) C. たなかさんは土曜日のごご、しんぶんをよみます。(SAI — đoạn văn nói 土曜日のごぜん = sáng thứ Bảy, không phải ごご = chiều) D. たなかさんは月曜日から金曜日までかいしゃではたらきます。(ĐÚNG, khớp đoạn văn) — đáp án đúng là C.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Passage: &quot;I am Tanaka. I am Japanese. I am a company employee. I go to the company Monday through Friday. In the morning, from 9am to 5:30pm I ___① at the company. Saturday morning I ___② the newspaper. In the afternoon I watch DVDs at home. Sunday I play tennis at the park.&quot; Blank ① (9am-5:30pm at the company) is はたらきます (&quot;work&quot;) = B. (2) &quot;Choose the sentence whose content is INCORRECT&quot; — options: A. たなかさんは日曜日、テニスをします。(TRUE, matches passage) B. たなかさんは日本人です。(TRUE, matches passage) C. たなかさんは土曜日のごご、しんぶんをよみます。(FALSE — passage says 土曜日のごぜん = Saturday MORNING, not ごご = afternoon) D. たなかさんは月曜日から金曜日までかいしゃではたらきます。(TRUE, matches passage) — correct answer is C.</p></div><div class=\"ml-vi\"><p>Đoạn văn: &quot;Tôi là Tanaka. Tôi là người Nhật. Tôi là nhân viên công ty. Từ thứ Hai đến thứ Sáu tôi đến công ty. Buổi sáng, từ 9 giờ sáng đến 5 giờ rưỡi chiều tôi ___① ở công ty. Sáng thứ Bảy tôi ___② báo. Buổi chiều tôi xem DVD ở nhà. Chủ nhật tôi chơi tennis ở công viên.&quot; Chỗ trống ① (9h sáng - 5h30 chiều tại công ty) là はたらきます (&quot;làm việc&quot;) = B. (2) &quot;Chọn câu có nội dung KHÔNG ĐÚNG&quot; — lựa chọn: A. たなかさんは日曜日、テニスをします。(ĐÚNG, khớp đoạn văn) B. たなかさんは日本人です。(ĐÚNG, khớp đoạn văn) C. たなかさんは土曜日のごご、しんぶんをよみます。(SAI — đoạn văn nói 土曜日のごぜん = sáng thứ Bảy, không phải ごご = chiều) D. たなかさんは月曜日から金曜日までかいしゃではたらきます。(ĐÚNG, khớp đoạn văn) — đáp án đúng là C.</p></div>"
         }
       ]
     }

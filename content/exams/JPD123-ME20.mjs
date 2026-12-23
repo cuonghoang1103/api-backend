@@ -40,7 +40,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>のみもの (nomimono, &quot;drink/beverage&quot;) is written 飲み物. The other options combine mismatched kanji (食, 牧) that do not form this word. Note: the source UI had checkbox D pre-marked, but that is a false highlight — verified by grammar/vocabulary.</p></div><div class=\"ml-vi\"><p>のみもの (đồ uống) viết là 飲み物. Các phương án khác ghép sai chữ Hán (食, 牧), không tạo thành từ này. Lưu ý: giao diện gốc tô sẵn đáp án D, nhưng đó là tô sai — đã tự kiểm lại theo ngữ pháp/từ vựng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>のみもの (nomimono, &quot;drink/beverage&quot;) is written 飲み物. The other options combine mismatched kanji (食, 牧) that do not form this word. </p></div><div class=\"ml-vi\"><p>のみもの (đồ uống) viết là 飲み物. Các phương án khác ghép sai chữ Hán (食, 牧), không tạo thành từ này. Lưu ý: giao diện gốc tô sẵn đáp án D, nhưng đó là tô sai — đã tự kiểm lại theo ngữ pháp/từ vựng.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -712,7 +712,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Existence construction [place]に [thing]が あります: 私の まちに ふるい おてらが あります (&quot;there is an old temple in my city&quot;). B changes meaning (&quot;my city IS an old temple&quot;), C wrongly uses で instead of に for existence, D uses じんじゃ (shrine) instead of おてら (Buddhist temple, matching &quot;chùa&quot;). DUPLICATE NOTE: this exact question/content also appears at n=13 (source files q29.png and q30.png, true positions 13 and 12, are identical in content) — transcribed here as its own bank line per instructions.</p></div><div class=\"ml-vi\"><p>Cấu trúc tồn tại [địa điểm]に [vật]が あります: 私の まちに ふるい おてらが あります (&quot;thành phố tôi có ngôi chùa cổ&quot;). B đổi nghĩa (&quot;thành phố tôi LÀ một ngôi chùa cổ&quot;), C dùng sai で thay vì に cho câu tồn tại, D dùng じんじゃ (đền thần đạo) thay vì おてら (chùa Phật giáo, khớp với &quot;chùa&quot;). GHI CHÚ TRÙNG LẶP: câu hỏi/nội dung này giống hệt câu ở n=13 (file gốc q29.png và q30.png, ứng với vị trí thật 13 và 12, có nội dung giống hệt nhau) — vẫn được chép thành dòng riêng theo đúng yêu cầu.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Existence construction [place]に [thing]が あります: 私の まちに ふるい おてらが あります (&quot;there is an old temple in my city&quot;). B changes meaning (&quot;my city IS an old temple&quot;), C wrongly uses で instead of に for existence, D uses じんじゃ (shrine) instead of おてら (Buddhist temple, matching &quot;chùa&quot;). </p></div><div class=\"ml-vi\"><p>Cấu trúc tồn tại [địa điểm]に [vật]が あります: 私の まちに ふるい おてらが あります (&quot;thành phố tôi có ngôi chùa cổ&quot;). B đổi nghĩa (&quot;thành phố tôi LÀ một ngôi chùa cổ&quot;), C dùng sai で thay vì に cho câu tồn tại, D dùng じんじゃ (đền thần đạo) thay vì おてら (chùa Phật giáo, khớp với &quot;chùa&quot;). </p></div>"
         },
         {
           "kind": "MCQ",
@@ -736,7 +736,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Existence construction [place]に [thing]が あります: 私の まちに ふるい おてらが あります (&quot;there is an old temple in my city&quot;). B changes meaning, C wrongly uses で instead of に for existence, D uses じんじゃ (shrine) instead of おてら (temple). DUPLICATE NOTE: this exact question/content also appears at n=29 (source files q29.png and q30.png, true positions 13 and 12, are identical in content) — transcribed here as its own bank line per instructions.</p></div><div class=\"ml-vi\"><p>Cấu trúc tồn tại [địa điểm]に [vật]が あります: 私の まちに ふるい おてらが あります (&quot;thành phố tôi có ngôi chùa cổ&quot;). B đổi nghĩa, C dùng sai で thay vì に, D dùng じんじゃ (đền thần đạo) thay vì おてら (chùa). GHI CHÚ TRÙNG LẶP: câu hỏi/nội dung này giống hệt câu ở n=29 (file gốc q29.png và q30.png, ứng với vị trí thật 13 và 12, có nội dung giống hệt nhau) — vẫn được chép thành dòng riêng theo đúng yêu cầu.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Existence construction [place]に [thing]が あります: 私の まちに ふるい おてらが あります (&quot;there is an old temple in my city&quot;). B changes meaning, C wrongly uses で instead of に for existence, D uses じんじゃ (shrine) instead of おてら (temple). </p></div><div class=\"ml-vi\"><p>Cấu trúc tồn tại [địa điểm]に [vật]が あります: 私の まちに ふるい おてらが あります (&quot;thành phố tôi có ngôi chùa cổ&quot;). B đổi nghĩa, C dùng sai で thay vì に, D dùng じんじゃ (đền thần đạo) thay vì おてら (chùa). </p></div>"
         },
         {
           "kind": "MCQ",

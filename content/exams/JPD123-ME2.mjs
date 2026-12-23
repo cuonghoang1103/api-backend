@@ -232,7 +232,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>All four options are grammatically valid noun-modifiers before くるま (car). Without further context, きれいな (nice/pretty) is the most common textbook adjective paired with くるま. Flagging as medium confidence — the image gives no extra context to disambiguate from しずかな (quiet) or たのしい (fun).</p></div><div class=\"ml-vi\"><p>Cả bốn đáp án đều đúng ngữ pháp khi bổ nghĩa cho くるま (xe hơi). Không có thêm ngữ cảnh, きれいな (đẹp/sạch) là tính từ thường gặp nhất đi với くるま trong giáo trình. Đánh dấu độ tin cậy trung bình — ảnh đề không có thêm ngữ cảnh để phân biệt chắc chắn với しずかな (yên tĩnh) hay たのしい (vui).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>All four options are grammatically valid noun-modifiers before くるま (car). Without further context, きれいな (nice/pretty) is the most common textbook adjective paired with くるま. </p></div><div class=\"ml-vi\"><p>Cả bốn đáp án đều đúng ngữ pháp khi bổ nghĩa cho くるま (xe hơi). Không có thêm ngữ cảnh, きれいな (đẹp/sạch) là tính từ thường gặp nhất đi với くるま trong giáo trình. Đánh dấu độ tin cậy trung bình — ảnh đề không có thêm ngữ cảnh để phân biệt chắc chắn với しずかな (yên tĩnh) hay たのしい (vui).</p></div>"
         },
         {
           "kind": "MCQ",

@@ -400,7 +400,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>This item repeats question 15 verbatim (the source deck recycles a smaller item pool past question 30, and this pair of duplicate slots appears at 15/16). もう朝ごはんを食べました (I already ate breakfast) is correct; まだ needs a negative predicate.</p></div><div class=\"ml-vi\"><p>Câu này lặp lại y hệt câu 15 (đề gốc dùng lại một ngân hàng câu hỏi nhỏ hơn, và cặp trùng lặp này xuất hiện ở vị trí 15/16). もう朝ごはんを食べました (Tôi đã ăn sáng rồi) là đáp án đúng; まだ cần đi với thể phủ định.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>This item repeats question 15 verbatim. もう朝ごはんを食べました (I already ate breakfast) is correct; まだ needs a negative predicate.</p></div><div class=\"ml-vi\"><p>Câu này lặp lại y hệt câu 15. もう朝ごはんを食べました (Tôi đã ăn sáng rồi) là đáp án đúng; まだ cần đi với thể phủ định.</p></div>"
         },
         {
           "kind": "MCQ",

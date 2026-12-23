@@ -1360,7 +1360,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The documented limitation of the 1968 Tet Offensive&#39;s leadership was subjectivism/over-optimism in assessing the balance of forces, setting a &quot;general offensive - general uprising&quot; requirement not fully matched by reality, causing heavy losses. (Options A, C, D describe things that were in fact NOT true of Tet Mau Than — it WAS creative/surprising, WAS strategically significant, and DID force the US to de-escalate/negotiate — so the checked answer D in the source image is incorrect.)</p></div><div class=\"ml-vi\"><p>Hạn chế được ghi nhận trong lãnh đạo Tết Mậu Thân 1968 là biểu hiện chủ quan, đánh giá lạc quan về so sánh lực lượng, đề ra yêu cầu &quot;tổng công kích - tổng khởi nghĩa&quot; chưa sát thực tế, dẫn đến tổn thất lớn. (Các phương án A, C, D thực ra mô tả điều KHÔNG đúng: Mậu Thân có tính sáng tạo/bất ngờ, có ý nghĩa chiến lược, và có buộc Mỹ xuống thang/ngồi vào bàn đàm phán — nên ô được tích sẵn trong ảnh gốc là D không chính xác.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The documented limitation of the 1968 Tet Offensive&#39;s leadership was subjectivism/over-optimism in assessing the balance of forces, setting a &quot;general offensive - general uprising&quot; requirement not fully matched by reality, causing heavy losses. </p></div><div class=\"ml-vi\"><p>Hạn chế được ghi nhận trong lãnh đạo Tết Mậu Thân 1968 là biểu hiện chủ quan, đánh giá lạc quan về so sánh lực lượng, đề ra yêu cầu &quot;tổng công kích - tổng khởi nghĩa&quot; chưa sát thực tế, dẫn đến tổn thất lớn. </p></div>"
         },
         {
           "kind": "MCQ",

@@ -607,7 +607,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>This is the standard textbook figure contrasting an irregular tree (i, not full m-ary for any m) against a genuine full 3-ary tree (ii, every internal vertex has exactly 3 children). Best guess given the source image for tree (iii) was cut off at the bottom, preventing full verification.</p></div><div class=\"ml-vi\"><p>Đây là hình minh hoạ kinh điển đối chiếu một cây không đều (i, không phải cây m-phân đầy đủ với bất kỳ m nào) với một cây 3-phân đầy đủ thực sự (ii, mọi đỉnh trong đều có đúng 3 con). Đây là suy đoán tốt nhất vì ảnh nguồn của cây (iii) bị cắt ở phần dưới, không thể kiểm chứng đầy đủ.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>This is the standard textbook figure contrasting an irregular tree (i, not full m-ary for any m) against a genuine full 3-ary tree (ii, every internal vertex has exactly 3 children). Best guess given the source image for tree (iii) was cut off at the bottom, preventing full verification.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Đây là hình minh hoạ kinh điển đối chiếu một cây không đều (i, không phải cây m-phân đầy đủ với bất kỳ m nào) với một cây 3-phân đầy đủ thực sự (ii, mọi đỉnh trong đều có đúng 3 con). Đây là suy đoán tốt nhất vì ảnh nguồn của cây (iii) bị cắt ở phần dưới, không thể kiểm chứng đầy đủ.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -685,7 +685,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The loop multiplies $i$ by $k$ each iteration starting from 1, so it runs about $\\log_k n$ times to reach $n$. This is a classic textbook example whose answer is $O(\\log_k n)$; best guess is that this text is option (iii), but its exact wording was cut off in the source image.</p></div><div class=\"ml-vi\"><p>Vòng lặp nhân $i$ với $k$ mỗi lần lặp bắt đầu từ 1, nên chạy khoảng $\\log_k n$ lần để đạt tới $n$. Đây là ví dụ kinh điển với đáp án $O(\\log_k n)$; suy đoán tốt nhất là đây là phương án (iii), nhưng nội dung chính xác đã bị cắt trong ảnh nguồn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The loop multiplies $i$ by $k$ each iteration starting from 1, so it runs about $\\log_k n$ times to reach $n$. This is a classic textbook example whose answer is $O(\\log_k n)$; best guess is that this text is option (iii), but its exact wording was cut off in the source image.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Vòng lặp nhân $i$ với $k$ mỗi lần lặp bắt đầu từ 1, nên chạy khoảng $\\log_k n$ lần để đạt tới $n$. Đây là ví dụ kinh điển với đáp án $O(\\log_k n)$; suy đoán tốt nhất là đây là phương án (iii), nhưng nội dung chính xác đã bị cắt trong ảnh nguồn.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -739,7 +739,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Assuming the equation is $x^2-5x+6=0$, its roots are $x=2,3$, so $B=\\{2,3\\}$. Since both 2 and 3 are already in $A$, $B-A=\\emptyset$. Note: the exact polynomial was cut off in the source image, so this answer is inferred from the given options.</p></div><div class=\"ml-vi\"><p>Giả sử phương trình là $x^2-5x+6=0$, nghiệm là $x=2,3$, nên $B=\\{2,3\\}$. Vì cả 2 và 3 đều thuộc $A$, nên $B-A=\\emptyset$. Lưu ý: đa thức chính xác bị cắt trong ảnh nguồn nên câu trả lời được suy luận từ các phương án cho sẵn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Assuming the equation is $x^2-5x+6=0$, its roots are $x=2,3$, so $B=\\{2,3\\}$. Since both 2 and 3 are already in $A$, $B-A=\\emptyset$. </p></div><div class=\"ml-vi\"><p>Giả sử phương trình là $x^2-5x+6=0$, nghiệm là $x=2,3$, nên $B=\\{2,3\\}$. Vì cả 2 và 3 đều thuộc $A$, nên $B-A=\\emptyset$. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -847,7 +847,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Assuming the recurrence is $T(n)=2T(\\sqrt n)+2\\sqrt n$ (a classic Master-theorem-with-substitution example): with $n=2^m$, $S(m)=T(2^m)$ satisfies $S(m)=2S(m/2)+2\\cdot2^{m/2}$, which by case 3 of the Master theorem gives $S(m)=\\Theta(2^{m/2})=\\Theta(\\sqrt n)$, i.e. $T(n)=O(\\sqrt n)$. Option (iv) is an unsimplified/loose distractor. Note: the exact recurrence was cut off in the source image, so this is inferred from the answer-choice pattern.</p></div><div class=\"ml-vi\"><p>Giả sử công thức truy hồi là $T(n)=2T(\\sqrt n)+2\\sqrt n$ (một ví dụ kinh điển dùng định lý Master với phép đổi biến): đặt $n=2^m$, $S(m)=T(2^m)$ thoả $S(m)=2S(m/2)+2\\cdot2^{m/2}$, theo trường hợp 3 của định lý Master ta có $S(m)=\\Theta(2^{m/2})=\\Theta(\\sqrt n)$, tức $T(n)=O(\\sqrt n)$. Phương án (iv) là một biểu thức chưa rút gọn/lỏng lẻo gây nhiễu. Lưu ý: công thức truy hồi chính xác bị cắt trong ảnh nguồn nên đây là suy luận từ mẫu các phương án.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Assuming the recurrence is $T(n)=2T(\\sqrt n)+2\\sqrt n$ (a classic Master-theorem-with-substitution example): with $n=2^m$, $S(m)=T(2^m)$ satisfies $S(m)=2S(m/2)+2\\cdot2^{m/2}$, which by case 3 of the Master theorem gives $S(m)=\\Theta(2^{m/2})=\\Theta(\\sqrt n)$, i.e. $T(n)=O(\\sqrt n)$. Option (iv) is an unsimplified/loose distractor. </p></div><div class=\"ml-vi\"><p>Giả sử công thức truy hồi là $T(n)=2T(\\sqrt n)+2\\sqrt n$ (một ví dụ kinh điển dùng định lý Master với phép đổi biến): đặt $n=2^m$, $S(m)=T(2^m)$ thoả $S(m)=2S(m/2)+2\\cdot2^{m/2}$, theo trường hợp 3 của định lý Master ta có $S(m)=\\Theta(2^{m/2})=\\Theta(\\sqrt n)$, tức $T(n)=O(\\sqrt n)$. Phương án (iv) là một biểu thức chưa rút gọn/lỏng lẻo gây nhiễu. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -973,7 +973,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>&quot;Some student&quot; requires $\\exists x$, and &quot;either...or&quot; requires $\\vee$ inside, with $F(x)$ conjoined (not implied). Options (i) and (ii) use $\\forall$/$\\to$ so are wrong. Best guess, following the natural i/ii vs iii/iv pairing pattern, is that (iii) is $\\exists x(F(x)\\wedge(\\neg J(x)\\vee\\neg R(x)))$, the correct translation — but its exact wording was cut off in the source image.</p></div><div class=\"ml-vi\"><p>&quot;Có sinh viên&quot; đòi hỏi $\\exists x$, và &quot;hoặc...hoặc&quot; đòi hỏi $\\vee$ bên trong, với $F(x)$ được nối bằng $\\wedge$ (không phải $\\to$). Phương án (i) và (ii) dùng $\\forall$/$\\to$ nên sai. Suy đoán tốt nhất, theo mẫu ghép cặp i/ii với iii/iv, là (iii) chính là $\\exists x(F(x)\\wedge(\\neg J(x)\\vee\\neg R(x)))$, bản dịch đúng — nhưng nội dung chính xác bị cắt trong ảnh nguồn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&quot;Some student&quot; requires $\\exists x$, and &quot;either...or&quot; requires $\\vee$ inside, with $F(x)$ conjoined (not implied). Options (i) and (ii) use $\\forall$/$\\to$ so are wrong. Best guess, following the natural i/ii vs iii/iv pairing pattern, is that (iii) is $\\exists x(F(x)\\wedge(\\neg J(x)\\vee\\neg R(x)))$, the correct translation — but its exact wording was cut off in the source image.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>&quot;Có sinh viên&quot; đòi hỏi $\\exists x$, và &quot;hoặc...hoặc&quot; đòi hỏi $\\vee$ bên trong, với $F(x)$ được nối bằng $\\wedge$ (không phải $\\to$). Phương án (i) và (ii) dùng $\\forall$/$\\to$ nên sai. Suy đoán tốt nhất, theo mẫu ghép cặp i/ii với iii/iv, là (iii) chính là $\\exists x(F(x)\\wedge(\\neg J(x)\\vee\\neg R(x)))$, bản dịch đúng — nhưng nội dung chính xác bị cắt trong ảnh nguồn.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1129,7 +1129,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The message text and letter frequencies were cut off at the very start of the source image (&quot;...encode the message &quot;A&quot; is where the crop ends), so the exact Huffman tree cannot be reconstructed. This is a low-confidence guess among the given options.</p></div><div class=\"ml-vi\"><p>Nội dung thông điệp và bảng tần suất chữ cái bị cắt ngay từ đầu trong ảnh nguồn (&quot;...encode the message &quot;A&quot; là chỗ ảnh bị cắt), nên không thể dựng lại chính xác cây Huffman. Đây là suy đoán độ tin cậy thấp trong số các phương án cho sẵn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The message text and letter frequencies were cut off at the very start of the source image (&quot;...encode the message &quot;A&quot; is where the crop ends), so the exact Huffman tree cannot be reconstructed. This is a low-confidence guess among the given options.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Nội dung thông điệp và bảng tần suất chữ cái bị cắt ngay từ đầu trong ảnh nguồn (&quot;...encode the message &quot;A&quot; là chỗ ảnh bị cắt), nên không thể dựng lại chính xác cây Huffman. Đây là suy đoán độ tin cậy thấp trong số các phương án cho sẵn.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

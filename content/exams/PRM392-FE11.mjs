@@ -288,7 +288,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>AndroidManifest.xml declares required permissions, app components, and other essential app metadata — not strings, source code, or layouts (those live in res/values, source folders, and res/layout respectively).</p></div><div class=\"ml-vi\"><p>AndroidManifest.xml khai báo các quyền yêu cầu, các component ứng dụng và các metadata thiết yếu khác — không chứa chuỗi, mã nguồn hay layout (những thứ đó nằm ở res/values, thư mục mã nguồn và res/layout tương ứng).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>AndroidManifest.xml declares required permissions, app components, and other essential app metadata — not strings, source code, or layouts.</p></div><div class=\"ml-vi\"><p>AndroidManifest.xml khai báo các quyền yêu cầu, các component ứng dụng và các metadata thiết yếu khác — không chứa chuỗi, mã nguồn hay layout (những thứ đó nằm ở res/values, thư mục mã nguồn và res/layout tương ứng).</p></div>"
         },
         {
           "kind": "MCQ",

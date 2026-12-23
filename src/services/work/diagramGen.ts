@@ -13,6 +13,7 @@
  * điểm, ≤ 9 nút mỗi sơ đồ (quá thì tách theo feature), nhãn ngắn, không trang trí thừa.
  */
 
+import { docMa } from '../../utils/docMa.js';
 import {
   diagramKey, mmId, mmLabel, mmText, type DiagramType,
 } from './diagram.js';
@@ -416,20 +417,21 @@ export interface DataModel { tables: Table[]; relations: Relation[]; enums: Arra
 const erType = (t: string) => { const v = mmId(t.replace(/\(.*$/, '').replace(/\[\]$/, '_list').toLowerCase(), 't').slice(0, 24) || 'string'; return /^(pk|fk|uk)$/.test(v) ? 'ref' : v; };
 
 /** prisma/schema.prisma ⇒ bảng/cột/quan hệ (model + @relation; danh sách ngược bỏ qua). */
-export function parsePrismaSchema(text: string, file = 'prisma/schema.prisma'): DataModel {
+export function parsePrismaSchema(text: string, file = 'prisma/schema.prisma'): DataModel { return docMa(() => parsePrismaSchemaGoc(text, file)); }
+function parsePrismaSchemaGoc(text: string, file: string): DataModel {
   const tables: Table[] = [];
   const relations: Relation[] = [];
   const enums: DataModel['enums'] = [];
   const src = String(text ?? '').replace(/\/\/[^\n]*/g, '');
-  const modelNames = new Set([...src.matchAll(/^\s*model\s+(\w+)\s*\{/gm)].map((m) => m[1]));
+  const modelNames = new Set([...src.matchAll(/^[^\S\n]*model\s+(\w+)\s*\{/gm)].map((m) => m[1]));
   for (const m of src.matchAll(/^\s*enum\s+(\w+)\s*\{([^}]*)\}/gm)) enums.push({ name: m[1], values: m[2].split(/\s+/).map((x) => x.trim()).filter((x) => /^\w+$/.test(x)), file });
-  for (const m of src.matchAll(/^\s*model\s+(\w+)\s*\{([\s\S]*?)^\s*\}/gm)) {
+  for (const m of src.matchAll(/^[^\S\n]*model\s+(\w+)\s*\{([\s\S]*?)^[^\S\n]*\}/gm)) {
     const name = m[1];
     const cols: Column[] = [];
     const uniqueCols = new Set<string>();
-    for (const u of m[2].matchAll(/@@unique\(\s*\[([^\]]+)\]/g)) { const f = u[1].split(',').map((x) => x.trim()); if (f.length === 1) uniqueCols.add(f[0]); }
+    for (const u of m[2].matchAll(/@@unique\(\s*\[([^[\]]+)\]/g)) { const f = u[1].split(',').map((x) => x.trim()); if (f.length === 1) uniqueCols.add(f[0]); }
     const pkCols = new Set<string>();
-    for (const u of m[2].matchAll(/@@id\(\s*\[([^\]]+)\]/g)) u[1].split(',').map((x) => x.trim()).forEach((x) => pkCols.add(x));
+    for (const u of m[2].matchAll(/@@id\(\s*\[([^[\]]+)\]/g)) u[1].split(',').map((x) => x.trim()).forEach((x) => pkCols.add(x));
     const lines = m[2].split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('@@'));
     const relFields: Array<{ field: string; target: string; fields: string[]; optional: boolean }> = [];
     for (const l of lines) {
@@ -438,7 +440,7 @@ export function parsePrismaSchema(text: string, file = 'prisma/schema.prisma'): 
       const [, fname, ftype, list, opt, rest] = f;
       if (modelNames.has(ftype)) {
         if (!list) {
-          const rf = /@relation\([^)]*fields:\s*\[([^\]]+)\]/.exec(rest);
+          const rf = /@relation\([^()]*fields:\s*\[([^[\]]+)\]/.exec(rest);
           if (rf) relFields.push({ field: fname, target: ftype, fields: rf[1].split(',').map((x) => x.trim()), optional: !!opt });
         }
         continue;
@@ -457,7 +459,8 @@ export function parsePrismaSchema(text: string, file = 'prisma/schema.prisma'): 
 }
 
 /** Flyway/SQL: CREATE TABLE … (cột, PRIMARY KEY, REFERENCES, FOREIGN KEY) + ALTER TABLE ADD COLUMN/CONSTRAINT FK, theo thứ tự tệp. */
-export function parseSqlDdl(files: Array<{ path: string; text: string }>): DataModel {
+export function parseSqlDdl(files: Array<{ path: string; text: string }>): DataModel { return docMa(() => parseSqlDdlGoc(files)); }
+function parseSqlDdlGoc(files: Array<{ path: string; text: string }>): DataModel {
   const tables = new Map<string, Table>();
   const relations: Relation[] = [];
   const unq = (s: string) => s.replace(/[`"[\]]/g, '').replace(/^\w+\./, '').trim();
@@ -508,7 +511,7 @@ export function parseSqlDdl(files: Array<{ path: string; text: string }>): DataM
       if (alt) {
         const name = unq(alt[1]);
         const t = tables.get(name.toLowerCase());
-        for (const fk of alt[2].matchAll(/foreign\s+key\s*\(([^)]+)\)\s*references\s+([\w."`[\]]+)/gi)) addFk(name, unq(fk[1].split(',')[0]), unq(fk[2]));
+        for (const fk of alt[2].matchAll(/foreign\s+key\s*\(([^()]+)\)\s*references\s+([\w."`[\]]+)/gi)) addFk(name, unq(fk[1].split(',')[0]), unq(fk[2]));
         if (t) for (const ac of alt[2].matchAll(/add\s+(?:column\s+)?(?:if\s+not\s+exists\s+)?([\w"`]+)\s+([\w]+(?:\s*\([^)]*\))?)([^,]*)/gi)) {
           if (/^(constraint|primary|foreign|unique|check|index)$/i.test(ac[1])) continue;
           t.columns.push({ name: unq(ac[1]), type: ac[2], nullable: !/not\s+null/i.test(ac[3]) });
@@ -526,14 +529,15 @@ export function parseSqlDdl(files: Array<{ path: string; text: string }>): DataM
 }
 
 /** Java/Kotlin JPA: lớp có @Entity ⇒ bảng; @Id, @Column, @ManyToOne/@OneToOne(+@JoinColumn) ⇒ FK; @ManyToMany ⇒ n–n; enum *Status ⇒ enums. */
-export function parseJpaEntities(files: Array<{ path: string; text: string }>): DataModel {
+export function parseJpaEntities(files: Array<{ path: string; text: string }>): DataModel { return docMa(() => parseJpaEntitiesGoc(files)); }
+function parseJpaEntitiesGoc(files: Array<{ path: string; text: string }>): DataModel {
   const tables: Table[] = [];
   const relations: Relation[] = [];
   const enums: DataModel['enums'] = [];
   const entityNames = new Set<string>();
   for (const f of files) for (const m of f.text.matchAll(/@Entity[\s\S]{0,400}?(?:class|data class)\s+(\w+)/g)) entityNames.add(m[1]);
   for (const f of files) {
-    for (const e of f.text.matchAll(/enum\s+(?:class\s+)?(\w+)\s*\{([^}]*)\}/g)) {
+    for (const e of f.text.matchAll(/enum\s+(?:class\s+)?(\w+)\s*\{([^{}]*)\}/g)) {
       const values = e[2].split(/[;]/)[0].split(',').map((x) => x.trim().replace(/\(.*$/, '')).filter((x) => /^[A-Z][A-Z0-9_]*$/.test(x));
       if (values.length) enums.push({ name: e[1], values, file: f.path });
     }
@@ -551,7 +555,7 @@ export function parseJpaEntities(files: Array<{ path: string; text: string }>): 
       if (/\bstatic\b/.test(type) || /@Transient/.test(ann) || /\(/.test(type)) continue;
       const inner = /<\s*(\w+)\s*>/.exec(type)?.[1];
       if (/@(ManyToOne|OneToOne)/.test(ann) && entityNames.has(type)) {
-        const jc = /@JoinColumn\s*\([^)]*name\s*=\s*"([^"]+)"/.exec(ann)?.[1] ?? `${fname}_id`;
+        const jc = /@JoinColumn\s*\([^()]*name\s*=\s*"([^"]+)"/.exec(ann)?.[1] ?? `${fname}_id`;
         cols.push({ name: jc, type: 'fk', fk: true, nullable: !/nullable\s*=\s*false|optional\s*=\s*false/.test(ann) });
         if (!/mappedBy/.test(ann)) relations.push({ from: name, to: type, fromMany: /ManyToOne/.test(ann), toMany: false, optional: !/nullable\s*=\s*false|optional\s*=\s*false/.test(ann), label: fname });
         continue;
@@ -561,7 +565,7 @@ export function parseJpaEntities(files: Array<{ path: string; text: string }>): 
         continue;
       }
       if (/@OneToMany/.test(ann) || (inner && entityNames.has(inner))) continue;
-      const colName = /@Column\s*\([^)]*name\s*=\s*"([^"]+)"/.exec(ann)?.[1] ?? fname;
+      const colName = /@Column\s*\([^()]*name\s*=\s*"([^"]+)"/.exec(ann)?.[1] ?? fname;
       cols.push({ name: colName, type: type.replace(/<.*$/, ''), pk: /@Id\b/.test(ann), uk: /unique\s*=\s*true/.test(ann), nullable: !/nullable\s*=\s*false/.test(ann) && !/@Id\b/.test(ann) });
     }
     tables.push({ name, columns: cols, file: table ? `${f.path} (${table})` : f.path });
@@ -624,7 +628,8 @@ export interface ClassInfo { name: string; kind: 'class' | 'interface' | 'enum' 
 
 const VIS: Record<string, string> = { public: '+', private: '-', protected: '#', '': '~' };
 
-export function parseClasses(files: Array<{ path: string; text: string }>): ClassInfo[] {
+export function parseClasses(files: Array<{ path: string; text: string }>): ClassInfo[] { return docMa(() => parseClassesGoc(files)); }
+function parseClassesGoc(files: Array<{ path: string; text: string }>): ClassInfo[] {
   const out: ClassInfo[] = [];
   for (const f of files) {
     const isTs = /\.(ts|tsx)$/.test(f.path);
@@ -709,7 +714,8 @@ export function classDiagram(classes: ClassInfo[], opts: { title: string; source
 export interface ComposeService { name: string; image: string | null; build: boolean; ports: string[]; dependsOn: string[] }
 
 /** docker-compose.yml tối giản: khoá dịch vụ dưới `services:`, image/build/ports/depends_on. Không chạy YAML đầy đủ. */
-export function parseCompose(text: string): ComposeService[] {
+export function parseCompose(text: string): ComposeService[] { return docMa(() => parseComposeGoc(text)); }
+function parseComposeGoc(text: string): ComposeService[] {
   const lines = String(text ?? '').replace(/\r\n?/g, '\n').split('\n');
   const out: ComposeService[] = [];
   let inServices = false;

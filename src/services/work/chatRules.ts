@@ -79,11 +79,11 @@ export function canPin(a: ChatActor, ch: { kind: string; archivedAt?: Date | str
 
 /** "Front-end Team!" ⇒ "front-end-team" (chữ thường không dấu, số, gạch nối; 2–40 ký tự). null = không hợp lệ. */
 export function channelSlug(raw: string): string | null {
-  const s = raw
+  const s = raw.slice(0, 500)
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D')
     .toLowerCase().replace(/^#+/, '')
     .replace(/[^a-z0-9_-]+/g, '-').replace(/-{2,}/g, '-').replace(/^-+|-+$/g, '')
-    .slice(0, 40).replace(/-+$/, '');
+    .slice(0, 40).replace(/(?<!-)-+$/, '');
   return s.length >= 2 ? s : null;
 }
 
@@ -109,11 +109,11 @@ export function plainText(md: string, max = 160): string {
   const s = md
     .replace(/```[\s\S]*?```/g, ' [code] ')
     .replace(/`([^`]+)`/g, '$1')
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, '[image]')
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/!\[[^[\]]*\]\([^()]*\)/g, '[image]')
+    .replace(/\[([^[\]]+)\]\([^()]*\)/g, '$1')
     .replace(/^#{1,6}\s+/gm, '')
     .replace(/(\*\*|__|~~|\*|_)(\S[\s\S]*?\S|\S)\1/g, '$2')
-    .replace(/^\s*>\s?/gm, '')
+    .replace(/^[^\S\n]*>\s?/gm, '')
     .replace(/\s+/g, ' ')
     .trim();
   return s.length > max ? `${s.slice(0, max - 1)}…` : s;
@@ -134,7 +134,7 @@ export function mentionNames(md: string): string[] {
   let m: RegExpExecArray | null;
   const src = withoutCode(md);
   while ((m = re.exec(src))) {
-    const name = m[2].replace(/[.-]+$/, '').toLowerCase();
+    const name = m[2].replace(/(?<![.-])[.-]+$/, '').toLowerCase();
     if (name && name !== 'channel' && name !== 'here' && name !== 'everyone') out.add(name);
     if (out.size >= 30) break;
   }
@@ -199,7 +199,7 @@ export function extractRefs(md: string, opts: { projectKey?: string; ownHosts?: 
   let m: RegExpExecArray | null;
   while ((m = re.exec(src))) {
     const title = m[1] ?? null;
-    const raw = (m[2] ?? m[3] ?? '').replace(/[.,;:!?'"]+$/, '');
+    const raw = (m[2] ?? m[3] ?? '').replace(/(?<![.,;:!?'"])[.,;:!?'"]+$/, '');
     if (!raw) continue;
     if (raw.startsWith('/work/')) {
       const r = internalRef(raw);

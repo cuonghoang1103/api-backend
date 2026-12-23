@@ -461,8 +461,8 @@ export function cauMoDauBai(phamVi: PhamVi, cheDo: CheDoBai, ds: DiemPhu[], dang
     const m = dang.mau?.[0];
     const vd = (dang.mau ?? []).flatMap((x) => x.vd.map((v) => v.jp));
     const hoi = cauHoiTrongVd(vd);
-    if (m && hoi) return `${mo} Mẫu đầu: ${m.vi.replace(/[.。]+$/, "")}. [en]${hoi}[/en]`;
-    if (m?.vd[0]) return `${mo} Mẫu đầu: ${m.vi.replace(/[.。]+$/, "")}. Câu mẫu: [en]${m.vd[0].jp}[/en] Bạn đặt một câu như vậy về chính bạn nhé.`;
+    if (m && hoi) return `${mo} Mẫu đầu: ${m.vi.replace(/(?<![.。])[.。]+$/, "")}. [en]${hoi}[/en]`;
+    if (m?.vd[0]) return `${mo} Mẫu đầu: ${m.vi.replace(/(?<![.。])[.。]+$/, "")}. Câu mẫu: [en]${m.vd[0].jp}[/en] Bạn đặt một câu như vậy về chính bạn nhé.`;
     return `${mo} Điểm đầu: ${dang.ten}. Bạn nói một câu dùng điểm này nhé.`;
   }
   const t = dang.tu?.find((x) => x.ex && /(か|？)[。]?$/.test(x.ex.split(/——|—/)[0]!.trim()));

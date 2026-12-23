@@ -3,15 +3,20 @@
  *
  * Trước đây AI Chat chỉ đọc PDF/Word/TXT/MD/CSV; người dùng gửi bảng tính hay
  * bài thuyết trình thì bị từ chối ngay ở bước chọn file. Cả hai định dạng đều
- * là ZIP chứa XML ⇒ đọc bằng `jszip` (đã có sẵn), không kéo thêm thư viện
- * Excel nặng nề nào.
+ * là ZIP chứa XML ⇒ đọc bằng bộ zip nhỏ của AI Code (có trần giải nén: tệp vài
+ * KB có thể nở ra hàng trăm MB), không kéo thêm thư viện Excel nặng nề nào.
  *
  * Mục tiêu là cho MODEL ĐỌC, không phải dựng lại file y hệt: Excel ra dạng
  * CSV từng trang (kèm tên trang), PowerPoint ra chữ từng slide theo thứ tự.
  * Công thức Excel lấy GIÁ TRỊ đã tính lưu trong file (thẻ `<v>`), vì đó là thứ
  * người dùng nhìn thấy.
  */
-import JSZip from 'jszip';
+import { Zip } from './agent/docOffice.js';
+import { coHan } from '../utils/coHan.js';
+import { khoiXml, thuocTinh, trongThe } from '../utils/xmlTuyenTinh.js';
+
+/** Hạn đọc một tệp: bảng thật xong trong vài chục mili giây. */
+const HAN_DOC_MS = 5_000;
 
 /** Trần mỗi trang tính — bảng 50.000 dòng không có ích gì trong một prompt. */
 const TRAN_DONG = 400;
@@ -27,9 +32,8 @@ function giaiMaXml(s: string): string {
 
 /** Toàn bộ chữ trong các thẻ `<t>`/`<a:t>` của một đoạn XML, nối lại. */
 function chuTrong(xml: string, the: 't' | 'a:t'): string {
-  const re = the === 't' ? /<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g : /<a:t(?:\s[^>]*)?>([\s\S]*?)<\/a:t>/g;
   let ra = '';
-  for (const m of xml.matchAll(re)) ra += giaiMaXml(m[1]!);
+  for (const k of khoiXml(xml, the)) if (k.trong) ra += giaiMaXml(k.trong);
   return ra;
 }
 
@@ -45,37 +49,37 @@ function oCsv(s: string): string {
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-export async function extractXlsx(buf: Buffer): Promise<{ text: string; pages: number }> {
-  const zip = await JSZip.loadAsync(buf);
-  const sharedXml = await zip.file('xl/sharedStrings.xml')?.async('string');
-  const shared = sharedXml ? [...sharedXml.matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => chuTrong(m[1]!, 't')) : [];
+export async function extractXlsx(buf: Buffer): Promise<{ text: string; pages: number }> { return coHan(HAN_DOC_MS, () => docXlsx(buf)); }
+export async function extractPptx(buf: Buffer): Promise<{ text: string; pages: number }> { return coHan(HAN_DOC_MS, () => docPptx(buf)); }
+
+function docXlsx(buf: Buffer): { text: string; pages: number } {
+  const zip = new Zip(buf);
+  const shared = [...khoiXml(zip.doc('xl/sharedStrings.xml') ?? '', 'si')].map((k) => chuTrong(k.trong ?? '', 't'));
 
   // Tên trang theo thứ tự trong workbook ↔ file sheetN qua quan hệ rId.
-  const wb = (await zip.file('xl/workbook.xml')?.async('string')) ?? '';
-  const rels = (await zip.file('xl/_rels/workbook.xml.rels')?.async('string')) ?? '';
+  const wb = zip.doc('xl/workbook.xml') ?? '';
+  const rels = zip.doc('xl/_rels/workbook.xml.rels') ?? '';
   const dich = new Map<string, string>();
-  for (const m of rels.matchAll(/<Relationship\b[^>]*\bId="([^"]+)"[^>]*\bTarget="([^"]+)"/g)) dich.set(m[1]!, m[2]!);
-  for (const m of rels.matchAll(/<Relationship\b[^>]*\bTarget="([^"]+)"[^>]*\bId="([^"]+)"/g)) dich.set(m[2]!, m[1]!);
-  const trang = [...wb.matchAll(/<sheet\b[^>]*\bname="([^"]+)"[^>]*\br:id="([^"]+)"/g)]
-    .map((m) => ({ ten: giaiMaXml(m[1]!), file: `xl/${(dich.get(m[2]!) ?? '').replace(/^\/?xl\//, '')}` }));
+  for (const k of khoiXml(rels, 'Relationship')) { const id = thuocTinh(k.thuoc, 'Id'); const t = thuocTinh(k.thuoc, 'Target'); if (id && t) dich.set(id, t); }
+  const trang = [...khoiXml(wb, 'sheet')].map((k) => ({ ten: thuocTinh(k.thuoc, 'name'), rid: thuocTinh(k.thuoc, 'r:id') })).filter((x) => x.ten && x.rid)
+    .map((x) => ({ ten: giaiMaXml(x.ten!), file: `xl/${(dich.get(x.rid!) ?? '').replace(/^\/?xl\//, '')}` }));
 
   const phan: string[] = [];
   for (const { ten, file } of trang) {
-    const xml = await zip.file(file)?.async('string');
+    const xml = zip.doc(file);
     if (!xml) continue;
     const dong: string[] = [];
     let soDong = 0;
     let bi_cat = false;
-    for (const r of xml.matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)) {
+    for (const r of khoiXml(xml, 'row')) {
       if (soDong >= TRAN_DONG) { bi_cat = true; break; }
       const o: string[] = [];
-      for (const c of r[1]!.matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
-        const thuoc = c[1] ?? '';
-        const than = c[2] ?? '';
-        const ref = /\br="([A-Z]+\d+)"/.exec(thuoc)?.[1] ?? '';
-        const kieu = /\bt="([^"]+)"/.exec(thuoc)?.[1] ?? '';
+      for (const c of khoiXml(r.trong ?? '', 'c')) {
+        const than = c.trong ?? '';
+        const ref = /^[A-Z]{1,3}\d{1,7}$/.exec(thuocTinh(c.thuoc, 'r') ?? '')?.[0] ?? '';
+        const kieu = thuocTinh(c.thuoc, 't') ?? '';
         // `<v></v>` rỗng (openpyxl ghi thế cho ô công thức chưa tính) = chưa có giá trị.
-        const v = /<v>([\s\S]*?)<\/v>/.exec(than)?.[1] || undefined;
+        const v = trongThe(than, 'v') || undefined;
         let gt = '';
         if (kieu === 's' && v !== undefined) gt = shared[Number(v)] ?? '';
         else if (kieu === 'inlineStr') gt = chuTrong(than, 't');
@@ -83,7 +87,7 @@ export async function extractXlsx(buf: Buffer): Promise<{ text: string; pages: n
         // Ô công thức CHƯA có giá trị đã tính (file do thư viện ghi, chưa mở
         // bằng Excel) ⇒ đưa chính công thức, đừng để ô rỗng như không có gì.
         else {
-          const f = /<f>([\s\S]*?)<\/f>/.exec(than)?.[1];
+          const f = trongThe(than, 'f');
           if (f) gt = `=${giaiMaXml(f)}`;
         }
         const cot = ref ? cotCua(ref) : o.length;
@@ -99,24 +103,25 @@ export async function extractXlsx(buf: Buffer): Promise<{ text: string; pages: n
   return { text: phan.join('\n\n'), pages: trang.length };
 }
 
-export async function extractPptx(buf: Buffer): Promise<{ text: string; pages: number }> {
-  const zip = await JSZip.loadAsync(buf);
-  const slide = Object.keys(zip.files)
+function docPptx(buf: Buffer): { text: string; pages: number } {
+  const zip = new Zip(buf);
+  const doanCua = (xml: string) => [...khoiXml(xml, 'a:p')].map((k) => chuTrong(k.trong ?? '', 'a:t').trim()).filter(Boolean);
+  const slide = zip.ten()
     .map((f) => /^ppt\/slides\/slide(\d+)\.xml$/.exec(f))
     .filter((m): m is RegExpExecArray => !!m)
     .map((m) => ({ so: Number(m[1]), file: m[0] }))
     .sort((a, b) => a.so - b.so);
   const phan: string[] = [];
   for (const { so, file } of slide) {
-    const xml = (await zip.file(file)?.async('string')) ?? '';
+    const xml = zip.doc(file) ?? '';
     // Mỗi đoạn `<a:p>` là một dòng chữ trên slide.
-    const doan = [...xml.matchAll(/<a:p\b[^>]*>([\s\S]*?)<\/a:p>/g)].map((m) => chuTrong(m[1]!, 'a:t').trim()).filter(Boolean);
+    const doan = doanCua(xml);
     // Ghi chú của người trình bày — lần theo QUAN HỆ của slide, không theo số:
     // `notesSlide1.xml` là ghi chú của slide ĐẦU TIÊN CÓ ghi chú, chưa chắc slide 1.
-    const relXml = (await zip.file(`ppt/slides/_rels/slide${so}.xml.rels`)?.async('string')) ?? '';
+    const relXml = zip.doc(`ppt/slides/_rels/slide${so}.xml.rels`) ?? '';
     const fileGhi = /Target="\.\.\/notesSlides\/(notesSlide\d+\.xml)"/.exec(relXml)?.[1];
-    const ghi = fileGhi ? await zip.file(`ppt/notesSlides/${fileGhi}`)?.async('string') : undefined;
-    const ghiChu = ghi ? [...ghi.matchAll(/<a:p\b[^>]*>([\s\S]*?)<\/a:p>/g)].map((m) => chuTrong(m[1]!, 'a:t').trim()).filter(Boolean) : [];
+    const ghi = fileGhi ? zip.doc(`ppt/notesSlides/${fileGhi}`) : undefined;
+    const ghiChu = ghi ? doanCua(ghi) : [];
     phan.push(`## Slide ${so}\n${doan.join('\n') || '[slide không có chữ — có thể chỉ có hình]'}${ghiChu.length ? `\n(Ghi chú: ${ghiChu.join(' ')})` : ''}`);
   }
   return { text: phan.join('\n\n'), pages: slide.length };

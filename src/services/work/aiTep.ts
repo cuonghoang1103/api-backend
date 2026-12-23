@@ -81,7 +81,7 @@ export async function urlTepAi(userId: number, projectId: number, key: string): 
 
 // ─── Dấu tệp trong câu hỏi đã lưu ─────────────────────────────────
 
-const DAU = /\n*<ctw-tep>(\[[\s\S]*?\])<\/ctw-tep>\s*$/;
+const DAU = /(?<!\n)\n*<ctw-tep>(\[[\s\S]*?\])<\/ctw-tep>\s*$/;
 
 /** Câu hỏi + dấu tệp (lưu vào work_ai_messages.content). */
 export function ganDauTep(text: string, files: TepRef[]): string {

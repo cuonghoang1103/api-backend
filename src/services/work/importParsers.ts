@@ -14,6 +14,7 @@
  * băm (tiêu đề + mô tả) — cùng tệp nhập hai lần vẫn ra cùng mã.
  */
 
+import { laEmail } from '../../utils/chuTuyenTinh.js';
 import crypto from 'node:crypto';
 import { parseCsv, parseDay } from './exchange.service.js';
 
@@ -80,7 +81,7 @@ export function personKey(p: { name?: string | null; email?: string | null; id?:
 }
 function person(name: unknown, email?: unknown, id?: string | null): ImportPerson | null {
   const n = clip(name, 160) || null;
-  const e = typeof email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ? email.trim().toLowerCase().slice(0, 200) : null;
+  const e = typeof email === 'string' && laEmail(email.trim()) ? email.trim().toLowerCase().slice(0, 200) : null;
   if (!n && !e) return null;
   return { key: personKey({ name: n, email: e, id }), name: n, email: e };
 }

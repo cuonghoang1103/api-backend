@@ -97,5 +97,5 @@ export function tachCongThuc(dong: string): Manh[] {
 /** Gộp khối `$$...$$` trải nhiều dòng về MỘT dòng — nếu không, bước tách theo
  *  dòng ở dưới sẽ xé đôi công thức. Đã dính đúng lỗi này khi dựng thử. */
 export function gopKhoiToan(vanBan: string): string {
-  return vanBan.replace(/\$\$([\s\S]*?)\$\$/g, (_, trong: string) => `$$${trong.replace(/\s*\n\s*/g, ' ').trim()}$$`);
+  return vanBan.replace(/\$\$([\s\S]*?)\$\$/g, (_, trong: string) => `$$${trong.replace(/(?<!\s)\s*\n\s*/g, ' ').trim()}$$`);
 }

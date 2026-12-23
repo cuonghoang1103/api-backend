@@ -11,6 +11,7 @@
  *   - Biên bản AI: mọi quyết định/việc phải dẫn được dòng transcript có thật — id sai/thiếu ⇒ `unsupported`.
  */
 
+import { maNgan } from '../../utils/chuTuyenTinh.js';
 import { z } from 'zod';
 
 // ─── RSVP + điểm danh ────────────────────────────────────────────
@@ -331,7 +332,7 @@ export interface MinutesContent {
 
 /** "L12" / "12" / 12 ⇒ 12. */
 function lineNo(ref: string | number): number | null {
-  const n = typeof ref === 'number' ? ref : Number(/^\s*L?\s*(\d+)\s*$/i.exec(String(ref))?.[1] ?? NaN);
+  const n = typeof ref === 'number' ? ref : Number(/^\s*L?\s*(\d+)\s*$/i.exec(maNgan(ref))?.[1] ?? NaN);
   return Number.isInteger(n) && n > 0 ? n : null;
 }
 
@@ -447,7 +448,7 @@ const L = {
   },
 };
 
-const cell = (s: string | null | undefined) => (s ?? '').replace(/\|/g, '/').replace(/\s*\n\s*/g, ' ').trim() || ' ';
+const cell = (s: string | null | undefined) => (s ?? '').replace(/\|/g, '/').replace(/(?<!\s)\s*\n\s*/g, ' ').trim() || ' ';
 
 export interface MinutesDocInput {
   language: 'vi' | 'en';

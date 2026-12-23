@@ -12,6 +12,7 @@
  *   - Nhập câu hỏi: bảng (CSV/xlsx theo mẫu), Aiken, GIFT (tập con thông dụng) — trả lỗi theo từng dòng/khối để xem trước.
  */
 
+import { boCuoi } from '../../utils/chuTuyenTinh.js';
 import { nhacChuPhuongAn } from '../../utils/nhacChuPhuongAn.js';
 
 export const QUESTION_TYPES = ['SINGLE', 'MULTI', 'TRUE_FALSE', 'SHORT', 'MATCH'] as const;
@@ -144,7 +145,7 @@ export function validateQuestion(raw: unknown): { q: QuestionData; errors: strin
 // ─── Chuẩn hoá điền ngắn ─────────────────────────────────────────
 
 export function normalizeShort(text: string, opts: { caseSensitive?: boolean; accentSensitive?: boolean } = {}): string {
-  let t = String(text ?? '').normalize('NFC').trim().replace(/\s+/g, ' ').replace(/[.!?。]+$/u, '').trim();
+  let t = boCuoi(String(text ?? '').slice(0, 5000).normalize('NFC').trim().replace(/\s+/g, ' '), '.!?。').trim();
   if (!opts.accentSensitive) t = t.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').normalize('NFC');
   if (!opts.caseSensitive) t = t.toLowerCase();
   return t;
@@ -560,7 +561,7 @@ function fillAnswer(raw: Record<string, unknown>, type: QuestionType, opts: stri
     raw.answer = { accepted: ans.split('|').map((s) => s.trim()).filter(Boolean) };
   } else {
     raw.options = opts.map((cell, i) => {
-      const m = /^(.*?)\s*(?:=>|->|→|\|)\s*(.*)$/.exec(cell);
+      const n = /=>|->|→|\|/.exec(cell); const m = n && !cell.includes('\n') ? [cell, cell.slice(0, n.index).trimEnd(), cell.slice(n.index + n[0].length).trimStart()] : null;
       if (!m) errors.push(`Pair ${LETTERS[i]} must look like "left => right"`);
       return { id: `p${i + 1}`, left: m?.[1] ?? cell, right: m?.[2] ?? '' };
     });
@@ -603,6 +604,17 @@ export function parseAiken(text: string, topic = ''): ImportRow[] {
   return out.slice(0, LIMITS.importRows);
 }
 
+/** `::tiêu đề:: trước { trong } sau`: khối trong tính từ "{" đầu tiên tới "}" cuối cùng. Trả [cả, tiêu đề, trước, trong, sau]. */
+export function tachGift(t: string): [string, string | undefined, string, string, string] | null {
+  const chia = (s: string, ten?: string): [string, string | undefined, string, string, string] | null => {
+    const i = s.indexOf('{'); const j = s.lastIndexOf('}');
+    return i >= 0 && j > i ? [t, ten, s.slice(0, i), s.slice(i + 1, j), s.slice(j + 1)] : null;
+  };
+  const c = t.startsWith('::') ? t.indexOf('::', 2) : -1;
+  const ten = c >= 0 ? t.slice(2, c) : '';
+  return (c >= 0 && !ten.includes('\n') ? chia(t.slice(c + 2), ten) : null) ?? chia(t);
+}
+
 /**
  * GIFT (tập con thông dụng của Moodle):
  *   // chú thích     ::Tiêu đề:: Câu hỏi { =đúng ~sai ~sai #phản hồi ####giải thích chung }
@@ -635,7 +647,7 @@ export function parseGift(text: string, defaultTopic = ''): ImportRow[] {
     const cat = /^\$CATEGORY:\s*(.+)$/im.exec(b.text);
     if (cat && !b.text.includes('{')) { topic = cat[1].trim().split('/').pop() ?? topic; continue; }
     const t = b.text.replace(/\\([=~#{}:])/g, (_, c: string) => ESC[c]);
-    const m = /^(?:::(.*?)::)?([\s\S]*?)\{([\s\S]*)\}([\s\S]*)$/.exec(t.trim());
+    const m = tachGift(t.trim());
     if (!m) { out.push({ line: b.line, question: null, errors: ['No answer block { … }'], source: unesc(t).slice(0, 120) }); continue; }
     const prompt = unesc(`${m[2]} ${m[4].trim() ? '_____ ' + m[4] : ''}`.replace(/\[(?:html|moodle|markdown|plain)\]/gi, ''));
     let body = m[3];

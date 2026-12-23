@@ -8,6 +8,7 @@
  *   - AI agent: không gì cả (bảng tin là chỗ của người).
  */
 
+import { boTrangCuoiDong } from '../../utils/chuTuyenTinh.js';
 import { extractRefs, mentionNames, type ChatRef } from './chatRules.js';
 import type { ProjectRole, WorkspaceRole } from './constants.js';
 import type { Principal } from './permissions.js';
@@ -135,7 +136,7 @@ export function hashtagsIn(md: string): string[] {
   const src = md
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/`[^`\n]*`/g, ' ')
-    .replace(/\]\([^)]*\)/g, '] ')
+    .replace(/\]\([^()]*\)/g, '] ')
     .replace(/https?:\/\/\S+/g, ' ');
   const out = new Set<string>();
   const re = /(^|[^\p{L}\p{N}_&/#])#([\p{L}\p{N}_]{2,40})(?![\p{L}\p{N}_])/gu;
@@ -162,15 +163,15 @@ export function firstWebLink(refs: ChatRef[]): string | null {
 
 /** Cắt khoảng trắng thừa; giữ xuống dòng (Markdown). */
 export function cleanBody(raw: string | null | undefined): string {
-  return String(raw ?? '').replace(/\r\n?/g, '\n').replace(/[ \t]+\n/g, '\n').replace(/\n{4,}/g, '\n\n\n').trim();
+  return boTrangCuoiDong(String(raw ?? '').slice(0, 500_000).replace(/\r\n?/g, '\n')).replace(/\n{4,}/g, '\n\n\n').trim();
 }
 
 /** Đoạn trích cho thông báo: bỏ cú pháp Markdown nặng, gộp dòng, ≤ max ký tự. */
 export function excerptOf(md: string, max = 140): string {
   const t = md
     .replace(/```[\s\S]*?```/g, ' [code] ')
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/!\[[^[\]]*\]\([^()]*\)/g, ' ')
+    .replace(/\[([^[\]]+)\]\([^()]*\)/g, '$1')
     .replace(/[*_~`>#]+/g, '')
     .replace(/\s+/g, ' ')
     .trim();

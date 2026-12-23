@@ -15,6 +15,7 @@
  * has to distinguish SQL NULL from JSON null from missing.
  */
 
+import { laEmail } from '../utils/chuTuyenTinh.js';
 import { Prisma } from '@prisma/client';
 import { prisma } from '../config/database.js';
 import { AppError } from '../middleware/errorHandler.js';
@@ -259,7 +260,7 @@ export function normalizeCellValue(
        * chối nhầm địa chỉ thật, mà từ chối nhầm ở đây thì người dùng không
        * lưu nổi dữ liệu của chính họ. Ở đây chỉ chặn thứ rõ ràng không phải
        * email; muốn biết địa chỉ có thật hay không thì phải gửi thư. */
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (!laEmail(email)) {
         throw new AppError('Địa chỉ email không hợp lệ', 400, 'INVALID_EMAIL');
       }
       return email;

@@ -1614,7 +1614,7 @@ async function handleYouTubeSearch(
         data: muc.map((it) => {
           const vid = it.contentDetails!.videoId!;
           // Kênh "Ca sĩ - Topic" của YouTube Music: bỏ đuôi " - Topic" cho tên ca sĩ gọn.
-          const kenh = (it.snippet!.videoOwnerChannelTitle || '').replace(/\s+-\s+Topic$/i, '');
+          const kenh = (it.snippet!.videoOwnerChannelTitle || '').replace(/(?<!\s)\s+-\s+Topic$/i, '');
           return ketQuaYouTube(vid, it.snippet!.title || '', kenh, thoiLuong[vid] ?? 0);
         }),
       });
@@ -1711,7 +1711,7 @@ export { layIdVideoYouTube };
 /** Một dòng kết quả YouTube — tách "Ca sĩ - Tên bài" và bỏ đuôi "(Official Video)"… */
 function ketQuaYouTube(videoId: string, rawTitle: string, channelTitle: string | undefined, durationSeconds: number) {
   rawTitle = sachChu(rawTitle, 500); // API tìm của YouTube trả tên đã mã HTML (`&#39;`)
-  let artistName = sachChu(channelTitle).replace(/\s+-\s+Topic$/i, '') || 'Không rõ';
+  let artistName = sachChu(channelTitle).replace(/(?<!\s)\s+-\s+Topic$/i, '') || 'Không rõ';
   let trackTitle = rawTitle;
   // Common separators: " - ", " — ", " | " — usually artist first, title second.
   for (const sep of [' - ', ' — ', ' | ', ' – ', ' // ']) {

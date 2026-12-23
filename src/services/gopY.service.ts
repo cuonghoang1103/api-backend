@@ -67,7 +67,7 @@ async function emailAdmin(id: number, g: GopYMoi, nguoi: string): Promise<void> 
     where: { enabled: true, ...CO_VAI_QUAN_TRI },
     select: { email: true },
   });
-  const web = (process.env.PUBLIC_WEB_URL || 'https://cuongthai.com').replace(/\/+$/, '');
+  const web = (process.env.PUBLIC_WEB_URL || 'https://cuongthai.com').replace(/(?<!\/)\/+$/, '');
   const sao = g.soSao ? `${'★'.repeat(g.soSao)}${'☆'.repeat(5 - g.soSao)} (${g.soSao}/5)` : '—';
   const dong = (k: string, v: string | null | undefined) =>
     v ? `<tr><td style="padding:4px 12px 4px 0;color:#64748b;white-space:nowrap;vertical-align:top">${k}</td><td style="padding:4px 0">${v}</td></tr>` : '';

@@ -192,7 +192,7 @@ export function docPath(d: string): Diem[][] {
 /** Cả thẻ <svg> → các nét, theo thứ tự model đã vẽ (thứ tự đó là thứ tự "vẽ ra"). */
 export function docSvg(svg: string): Diem[][] {
   const kq: Diem[][] = [];
-  for (const m of svg.matchAll(/<(path|circle|ellipse|line|polyline|polygon|rect)\b[^>]*>/gi)) {
+  for (const m of svg.matchAll(/<(path|circle|ellipse|line|polyline|polygon|rect)\b[^<>]*>/gi)) {
     const the = m[0], loai = m[1].toLowerCase();
     if (loai === 'path') kq.push(...docPath(thuocTinh(the, 'd') ?? ''));
     else if (loai === 'circle') { const r = so(the, 'r'); if (r > 0) kq.push(elip(so(the, 'cx'), so(the, 'cy'), r, r)); }

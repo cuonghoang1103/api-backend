@@ -174,7 +174,7 @@ export async function loadIssueInfo(issueId: number): Promise<IssueInfo | null> 
       },
     });
     if (!i || i.deletedAt) return null;
-    const desc = (i.descriptionText ?? '').replace(/\s+\n/g, '\n').trim();
+    const desc = (i.descriptionText ?? '').replace(/(?<!\s)\s+\n/g, '\n').trim();
     return {
       key: `${i.project.key}-${i.number}`, title: i.title, projectName: i.project.name, projectColor: i.project.color,
       type: i.type?.name ?? null, status: i.status?.name ?? null, priority: i.priority, dueDate: i.dueDate,

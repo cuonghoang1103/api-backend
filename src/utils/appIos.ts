@@ -27,13 +27,13 @@ export function laAppIos(req: Request): boolean {
 export function boLoiMoiMua(cau: string): string {
   return cau
     // "… Pro. Nâng cấp tại /pro để dùng X."  |  "… Pro. Nâng cấp để X."
-    .replace(/\s*Nâng cấp(?: tại \/pro)?(?: để [^.—]*)?\.\s*/g, ' ')
+    .replace(/(?<!\s)\s*Nâng cấp(?: tại \/pro)?(?: để [^.—]*)?\.\s*/g, ' ')
     // "… Pro. Nâng cấp tại /pro — phần còn lại"
-    .replace(/\s*Nâng cấp tại \/pro\s*—\s*/g, ' — ')
+    .replace(/(?<!\s)\s*Nâng cấp tại \/pro\s*—\s*/g, ' — ')
     // "Gói Pro … đã hết hạn ngày X. Vui lòng gia hạn hoặc nhắn tin cho admin …"
-    .replace(/\s*Vui lòng gia hạn[^.]*\./g, '')
+    .replace(/(?<!\s)\s*Vui lòng gia hạn[^.]*\./g, '')
     // Ghi danh khoá trả phí (course.routes.ts, 402): "… Vui long mua hoac nhap ma kich hoat."
-    .replace(/\s*Vui long mua hoac nhap ma kich hoat\./g, '')
+    .replace(/(?<!\s)\s*Vui long mua hoac nhap ma kich hoat\./g, '')
     .replace(/\s{2,}/g, ' ')
     .trim();
 }

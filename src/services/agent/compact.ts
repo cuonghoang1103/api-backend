@@ -137,7 +137,7 @@ export function laKetQuaLoi(ten: string, noiDung: string): boolean {
   if (/^(LỖI|Lỗi:|Lệnh HỎNG|Error|ERROR|Traceback|fatal:|FAIL)/.test(dau)) return true;
   if (/mã thoát\s+(-?[1-9]\d*|bị giết)/.test(dau.slice(0, 300))) return true;
   if (ten === 'read_file' || TOOL_TIM.has(ten)) return false;
-  return /\bERR!|^\s*\w*Error:/m.test(noiDung);
+  return /\bERR!|^[^\S\n]*\w*Error:/m.test(noiDung);
 }
 
 /** Cắt một dòng về trần, không để một dòng log dài nuốt cả mẩu lược. */

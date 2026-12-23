@@ -77,7 +77,7 @@ export function huyHieu(d: { soBai: number; soTraLoi: number; soHayNhat: number;
 export function timNhac(noiDung: string): string[] {
   const ra: string[] = [];
   for (const m of noiDung.matchAll(/(^|[^\p{L}\p{N}_.@])@([A-Za-z0-9_.]{3,40})/gu)) {
-    const u = m[2].replace(/\.+$/, '').toLowerCase();
+    const u = m[2].replace(/(?<!\.)\.+$/, '').toLowerCase();
     if (u.length >= 3 && !ra.includes(u)) ra.push(u);
     if (ra.length >= 5) break;
   }

@@ -139,7 +139,7 @@ export function cauSoanSan(loai: LoaiCau, nn: NgonNgu): string {
 /** Messenger không hiển thị Markdown ⇒ gỡ ký hiệu, giữ link dạng chữ thường. */
 export function boMarkdown(s: string): string {
   return s
-    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (_m, t: string, u: string) => (t.trim() === u ? u : `${t} (${u})`))
+    .replace(/\[([^[\]]+)\]\((https?:\/\/[^()\s]+)\)/g, (_m, t: string, u: string) => (t.trim() === u ? u : `${t} (${u})`))
     .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/__([^_]+)__/g, '$1')
     .replace(/(^|\s)\*([^*\n]+)\*(?=\s|$|[.,!?])/g, '$1$2')

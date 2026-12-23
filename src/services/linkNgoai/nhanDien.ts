@@ -115,7 +115,7 @@ export function timLinkNgoai(chu: string, toiDa = 8): LinkNhanDien[] {
   const ra: LinkNhanDien[] = [];
   const da = new Set<string>();
   for (const m of chu.matchAll(/https?:\/\/[^\s<>()"'`\]]+/g)) {
-    const tho = m[0].replace(/[.,;:!?]+$/, '');
+    const tho = m[0].replace(/(?<![.,;:!?])[.,;:!?]+$/, '');
     const l = nhanDienLink(tho);
     if (!l) continue;
     const khoa = `${l.loai}:${l.id}:${l.gid ?? ''}:${l.nodeId ?? ''}:${l.github?.so ?? l.github?.duong ?? ''}`;

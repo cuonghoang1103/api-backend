@@ -90,7 +90,7 @@ export interface NguCanhTrang {
 function lamSach(s: string, giuXuongDong: boolean): string {
   // eslint-disable-next-line no-control-regex
   let t = s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '');
-  t = giuXuongDong ? t.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n') : t.replace(/\s+/g, ' ');
+  t = giuXuongDong ? t.replace(/(?<![ \t])[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n') : t.replace(/\s+/g, ' ');
   return t.trim();
 }
 
@@ -141,7 +141,7 @@ export function docNguCanhTrang(raw: unknown): KetQuaDoc {
   if (d.code) {
     // Code giữ nguyên thụt lề — chỉ bỏ ký tự điều khiển.
     // eslint-disable-next-line no-control-regex
-    const ma = catChu(d.code.ma.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').replace(/\s+$/, ''), TRAN.code);
+    const ma = catChu(d.code.ma.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').replace(/(?<!\s)\s+$/, ''), TRAN.code);
     if (ma) {
       nc.code = { ma };
       const ng = catChu(lamSach(d.code.ngonNgu ?? '', false), TRAN.ngonNguCode);

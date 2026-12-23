@@ -19,6 +19,7 @@
  * thực thể ngoài hình chữ nhật, kho dữ liệu hình trụ (ký hiệu Yourdon/DeMarco gần nhất Mermaid vẽ được).
  */
 
+import { boCuoi } from '../../utils/chuTuyenTinh.js';
 import { mmId, mmLabel } from './diagram.js';
 import type { BuiltDiagram } from './diagramGen.js';
 import { parseNormalFlow } from './diagramGen.js';
@@ -151,8 +152,9 @@ export function dfdLevel1(d: { systemName: string; actors: ActorLite[]; useCases
 
 /** "Pending, Approved | Rejected; Fulfilled" ⇒ ['Pending','Approved','Rejected','Fulfilled'] (bỏ trùng, giữ thứ tự). */
 export function parseStateValues(values: string | null | undefined): string[] {
-  const raw = String(values ?? '').replace(/^\s*(?:one of|values?|trạng thái)\s*:?\s*/i, '');
-  const parts = raw.split(/\s*(?:[,;|/\n]|\s+or\s+|\s+hoặc\s+|→|->)\s*/i).map((x) => x.replace(/^["'“”]+|["'“”.]+$/g, '').trim()).filter((x) => x && x.length <= 60);
+  // Xuống dòng cũng là dấu ngăn ⇒ đổi thành ";" trước khi gộp khoảng trắng.
+  const raw = String(values ?? '').slice(0, 20_000).trim().replace(/\n/g, ';').replace(/\s+/g, ' ').replace(/^(?:one of|values?|trạng thái) ?:? ?/i, '');
+  const parts = raw.split(/[,;|/]| or | hoặc |→|->/i).map((x) => boCuoi(x.trim().replace(/^["'“”]+/, ''), '"\'“”.').trim()).filter((x) => x && x.length <= 60);
   return [...new Map(parts.map((p) => [p.toLowerCase(), p])).values()];
 }
 
@@ -181,7 +183,7 @@ export function entityStateDiagram(d: { element: string; elements: DataElementLi
     // Không có tiền điều kiện mang trạng thái nhưng hậu điều kiện có ⇒ UC TẠO thực thể ở trạng thái đó (từ [*]).
     if (!pre.length && post.length === 1 && !transitions.some((t) => t.to.toLowerCase() === post[0].toLowerCase())) transitions.push({ from: '[*]', to: post[0], label: `${ucKey(u.number)} ${u.name}` });
   }
-  const entity = pick.name.replace(/\s*(status|state|trạng thái|tình trạng)\s*$/i, '').trim() || pick.name;
+  const entity = pick.name.slice(0, 300).replace(/\s+/g, ' ').trim().replace(/ ?(status|state|trạng thái|tình trạng)$/i, '').trim() || pick.name;
   const lines = [fm(`${entity} — state diagram (states from Data Dictionary "${pick.name}")`), 'stateDiagram-v2', '  direction LR'];
   for (const s of states) lines.push(`  state "${mmLabel(s, 40)}" as ${ids.get(s.toLowerCase())}`);
   const notes: string[] = [];
@@ -266,7 +268,7 @@ export function eventResponseTable(d: { actors: ActorLite[]; useCases: UseCaseLi
     const trig = (u.trigger ?? '').trim();
     const type: EventType = TEMPORAL.test(`${trig} ${u.description ?? ''}`) ? 'TEMPORAL' : actor?.kind === 'SYSTEM' ? 'SIGNAL' : 'BUSINESS';
     const steps = parseNormalFlow(u.normalFlow);
-    const response = (u.postconditions ?? '').trim() ? (u.postconditions ?? '').trim().replace(/\s*\n\s*/g, '; ') : steps.length ? steps[steps.length - 1].text : '';
+    const response = (u.postconditions ?? '').trim() ? (u.postconditions ?? '').trim().replace(/(?<!\s)\s*\n\s*/g, '; ') : steps.length ? steps[steps.length - 1].text : '';
     return {
       ref: ucKey(u.number),
       event: trig || `${actor?.name ?? 'User'} requests to ${u.name.charAt(0).toLowerCase()}${u.name.slice(1)}`,

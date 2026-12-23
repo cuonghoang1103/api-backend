@@ -4,6 +4,7 @@
  *
  * Mã việc: `H<id>` = việc HỌC (chấm bằng bằng chứng — không tự tích), `C<id>` = việc CÁ NHÂN (tự đánh dấu xong).
  */
+import { maNgan } from '../../utils/chuTuyenTinh.js';
 
 const VN = 7 * 3_600_000;
 const TEN_THU = ['', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
@@ -89,7 +90,7 @@ export function veTuan(d: {
 /** "H12" | "C5" | "12" ⇒ { loai, id }. `macDinh` khi không có tiền tố. Sai ⇒ null. */
 export function docMaViec(s: string | number | undefined | null, macDinh: 'H' | 'C'): { loai: 'H' | 'C'; id: number } | null {
   if (s === undefined || s === null) return null;
-  const m = /^\s*([HhCc])?\s*(\d{1,10})\s*$/.exec(String(s));
+  const m = /^\s*([HhCc])?\s*(\d{1,10})\s*$/.exec(maNgan(s));
   if (!m) return null;
   const id = Number(m[2]);
   if (!Number.isSafeInteger(id) || id <= 0) return null;

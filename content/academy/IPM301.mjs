@@ -31,9 +31,9 @@ const taiLieu = doc('ipm301-0-0-tai-lieu', '📚 Course materials & references||
 <ul>
 <li><a href="https://www.investopedia.com/" target="_blank" rel="noopener">Investopedia</a> — definitions and worked examples for every term in this course.</li>
 <li><a href="https://www.cfainstitute.org/" target="_blank" rel="noopener">CFA Institute</a> — official curriculum topic outlines.</li>
-<li><a href="https://www.hsx.vn/" target="_blank" rel="noopener">HOSE — Sở Giao dịch Chứng khoán TP.HCM</a> — dữ liệu &amp; quy chế thị trường Việt Nam.</li>
-<li><a href="https://hnx.vn/" target="_blank" rel="noopener">HNX — Sở Giao dịch Chứng khoán Hà Nội</a>.</li>
-<li><a href="https://www.ssc.gov.vn/" target="_blank" rel="noopener">UBCKNN (SSC)</a> — cơ quan quản lý thị trường chứng khoán Việt Nam.</li>
+<li><a href="https://www.hsx.vn/" target="_blank" rel="noopener">HOSE — Ho Chi Minh City Stock Exchange</a> — Vietnamese market data &amp; rules.</li>
+<li><a href="https://hnx.vn/" target="_blank" rel="noopener">HNX — Hanoi Stock Exchange</a>.</li>
+<li><a href="https://www.ssc.gov.vn/" target="_blank" rel="noopener">State Securities Commission (SSC)</a> — the regulator of the Vietnamese securities market.</li>
 </ul>
 <h3>▶️ YouTube channels</h3>
 <ul>
@@ -43,7 +43,7 @@ const taiLieu = doc('ipm301-0-0-tai-lieu', '📚 Course materials & references||
 <h3>🛠️ Tools</h3>
 <ul>
 <li><a href="https://finance.yahoo.com/" target="_blank" rel="noopener">Yahoo Finance</a> — free stock/bond quotes, historical prices, financial statements.</li>
-<li><a href="https://cafef.vn/" target="_blank" rel="noopener">CafeF</a>, <a href="https://vietstock.vn/" target="_blank" rel="noopener">Vietstock</a> — dữ liệu &amp; tin tức thị trường Việt Nam.</li>
+<li><a href="https://cafef.vn/" target="_blank" rel="noopener">CafeF</a>, <a href="https://vietstock.vn/" target="_blank" rel="noopener">Vietstock</a> — data &amp; news on the Vietnamese market.</li>
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>
 <ol>

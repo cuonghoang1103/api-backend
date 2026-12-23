@@ -66,5 +66,6 @@ export default {
     'adp-8-1-organizations': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/08-da-tai-khoan-va-quan-tri/08-01-organizations-7773d43d.mp4' }, defaultVideoTrack: 'VI' },
     'adp-8-4-pipeline-cheo-tai-khoan': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/08-nhieu-tai-khoan-va-quan-tri/08-04-pipeline-cheo-tai-khoan-cd7de2fa.mp4' }, defaultVideoTrack: 'VI' },
     'adp-9-3-route53-failover': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/09-phuc-hoi-da-vung/09-03-route53-failover-564907b7.mp4' }, defaultVideoTrack: 'VI' },
+    'adp-8-3-identity-center': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/08-nhieu-tai-khoan-va-quan-tri/08-03-iam-identity-center-5ec84bea.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

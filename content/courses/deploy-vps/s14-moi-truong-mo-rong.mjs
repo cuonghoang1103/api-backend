@@ -593,7 +593,7 @@ ${slide('dv-14', 9, 'One load balancer in front of two app machines; Redis and P
 
 <h3>nginx as a load balancer, and the <code>zone</code> it needs</h3>
 ${slide('dv-14', 10, 'nginx upstream: without a zone ten workers count separately, and ten new requests all go to vps1')}
-<p>An <code>upstream</code> block lists the servers; <code>proxy_pass</code> sends requests to the group (cú pháp đầy đủ: <code>/courses/nginx</code>):</p>
+<p>An <code>upstream</code> block lists the servers; <code>proxy_pass</code> sends requests to the group (full syntax: <code>/courses/nginx</code>):</p>
 <pre><code class="language-nginx">upstream app {
     zone app 64k;                                             <span class="tok-comment"># trạng thái CHUNG cho mọi worker</span>
     server 172.30.14.101:8000 max_fails=1 fail_timeout=10s;   <span class="tok-comment"># dv14-vps1</span>

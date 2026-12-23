@@ -3,10 +3,11 @@
     python3 ghi_cau.py <thư mục dự án dựng sẵn> <answers.json> [--toi-da 150] -- <script.py> [tham số…]
 Chạy script với cửa `ask` được thay: câu nào chưa có thì hỏi `claude -p` (hạn mức gói của máy này, không khoá trả tiền) rồi ghi lại.
 Câu đã ghi thì không bao giờ hỏi lần hai."""
-import json, os, runpy, subprocess, sys, time
+import csv, json, os, runpy, subprocess, sys, time
 a = sys.argv[1:]; duan, kho_tep = a[0], os.path.abspath(a[1]); cat = a.index('--'); tran = int(a[a.index('--toi-da') + 1]) if '--toi-da' in a[:cat] else 150
 os.chdir(duan); sys.path.insert(0, '.'); import ask
 kho = json.load(open(kho_tep, encoding='utf-8')); moi = 0
+TAP = {r['question'] for r in csv.DictReader(open('data/questions.csv', encoding='utf-8'), delimiter=';')}   # chỉ ghi kèm câu hỏi của phần tập: tệp này công khai, ghi cả câu khoá là lộ ngăn kéo
 
 def claude(he, loi, model):
     for lan in range(3):
@@ -23,7 +24,8 @@ def recorded(he, loi, model):
     if k not in kho:
         if moi >= tran: raise SystemExit(f'chạm trần {tran} câu mới')
         o = claude(he, loi, model); moi += 1
-        kho[k] = {'text': o['result'], 'model': model, 'asked': time.strftime('%Y-%m-%d'), 'question': loi.rsplit('Question: ', 1)[-1][:120]}
+        kho[k] = {'text': o['result'], 'model': model, 'asked': time.strftime('%Y-%m-%d')}; cau = loi.rsplit('Question: ', 1)[-1]
+        if cau in TAP: kho[k]['question'] = cau[:120]
         json.dump(dict(sorted(kho.items())), open(kho_tep, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     return kho[k]['text']
 ask.recorded = recorded; os.environ.pop('LLM_URL', None)

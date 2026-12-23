@@ -1,9 +1,303 @@
 {
- "543950ff37969c15": {
-  "text": "Từ lần thứ hai trở đi, làm lại thẻ phải đóng 50.000 đồng [ST26-8].",
+ "00cf85f18654b5c1": {
+  "text": "4 1",
   "model": "claude-haiku-5-5",
-  "asked": "2026-12-23",
-  "question": "Mất thẻ ra vào lần thứ hai thì làm lại hết bao nhiêu?"
+  "asked": "2026-12-24"
+ },
+ "00e32410323499da": {
+  "text": "3",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Nghỉ ốm thì được hưởng bao nhiêu phần trăm lương?"
+ },
+ "028915d822f70705": {
+  "text": "2 1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "03ae97875f6d7608": {
+  "text": "7 3",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "069765ca94a8822b": {
+  "text": "2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "ca ngay 8 tieng giua ca dc nghi bao nhieu phut"
+ },
+ "07535ada02fd1743": {
+  "text": "[1]",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "09f6dc1bb14376ef": {
+  "text": "1 4",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "0ced65cecc0a2c39": {
+  "text": "3 4 1 5",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "0d3c7e550c0ac1e0": {
+  "text": "1 7",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "het han hop dong ma van di lam thi sao"
+ },
+ "0fa647be21eddd36": {
+  "text": "3",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "xin ung truoc tien cong tac dc bao nhieu"
+ },
+ "107e558b2f829eef": {
+  "text": "2 1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "10e9175d4e802a97": {
+  "text": "0",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Trưởng bộ phận lương cao nhất là bao nhiêu?"
+ },
+ "11f84b766cc68c0d": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "14dd23a7ff957881": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "169730f0e6686c82": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "183842f32bd3ca4a": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Phép năm không dùng hết thì có mất không?"
+ },
+ "18adcdb73dd434ea": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "1b6197b4d86f66cd": {
+  "text": "6 4",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "di tre co bi tru tien ko"
+ },
+ "1b951bd254e64fdf": {
+  "text": "[1] ",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Khám sức khoẻ định kỳ vào tháng mấy?"
+ },
+ "1bae496855433ed4": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "1c908ecbd87eb687": {
+  "text": "3 5 10",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Đang mang bầu thì công ty có được cho nghỉ việc không?"
+ },
+ "1ebac39bde028c20": {
+  "text": "7 1 3",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Một năm được nghỉ phép bao nhiêu ngày?"
+ },
+ "1ec3a07988881d01": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "2131fac0061a2175": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "27d37420c3d8ffb2": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "27df7ec95601288b": {
+  "text": "8 1 4",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "28107987b505b420": {
+  "text": "2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "2ab0490c603c99a3": {
+  "text": "0",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Số điện thoại của giám đốc là gì?"
+ },
+ "2ea8ca2e71b79f48": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "3038ddf106c2be4b": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Nhận người vào tập nghề thì công ty có phải đăng ký hoạt động giáo dục nghề nghiệp không?"
+ },
+ "366ed8ca4dece666": {
+  "text": "1 3",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "378fcd9055f78146": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Từ Hà Nội vào Sài Gòn công tác có được đi máy bay không?"
+ },
+ "38de4bbf21cbfb40": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Quý III có ai bị kỷ luật?"
+ },
+ "394c1845a15dbb62": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Thứ Bảy này văn phòng có làm việc không?"
+ },
+ "3aee2cd64796d639": {
+  "text": "1 8",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Phụ cấp xăng của tài xế xe máy tháng này là bao nhiêu?"
+ },
+ "3bb9eb577a045575": {
+  "text": "1 2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "3d58d0f02a908580": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "3ea6d19d3bd71692": {
+  "text": "[1]",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "40fe1545c89faf67": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "4302c3851f52a471": {
+  "text": "1 6",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "431229bba0492c03": {
+  "text": "2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Xin ứng trước tiền đi công tác được bao nhiêu?"
+ },
+ "4452ca2340c405e2": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "phep nam ko xai het co mat luon ko"
+ },
+ "45dd52a023d090a0": {
+  "text": "6",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "498247e4e43e866f": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "4a4a2d6fbfa1d6ba": {
+  "text": "1 2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Tôi sắp cưới vợ thì được nghỉ mấy ngày?"
+ },
+ "4abb67be03dd4592": {
+  "text": "1 4",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Nghỉ sinh xong quay lại thì có còn chỗ làm cũ không?"
+ },
+ "4ca9522cbe68f79f": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Tuần này tôi xin làm ở nhà một hôm được không?"
+ },
+ "4e0fbd39f4f540c1": {
+  "text": "9 4",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "dang bau cty co duoc duoi viec ko"
+ },
+ "4e17e953c80e232d": {
+  "text": "2 1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "4f099fe4473b9691": {
+  "text": "1 2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "4f1c10752c57cc9e": {
+  "text": "1 2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Lương lúc thử việc ở văn phòng được bao nhiêu phần trăm?"
+ },
+ "4f25fc7bfea067f8": {
+  "text": "2 1 5",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "lam van phong co dc lam o nha ko"
+ },
+ "4f97e59fd098845e": {
+  "text": "2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "5015e1cab86f8e53": {
+  "text": "1 3 5",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Lương tối thiểu vùng ở Hà Nội bây giờ là bao nhiêu?"
+ },
+ "542336a877eb2942": {
+  "text": "10 5 8 7 1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "577dcf6a445e60b8": {
   "text": "Không có trong tài liệu, anh chị hỏi phòng nhân sự giúp em.",
@@ -11,10 +305,447 @@
   "asked": "2026-12-23",
   "question": "Công ty có xe đưa đón nhân viên không?"
  },
+ "5d0aef9aa3ed3d04": {
+  "text": "10 7 5",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Em trai tôi 16 tuổi có đi làm hè được không?"
+ },
+ "6229baa4599502a8": {
+  "text": "0",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "6252a7d27a940432": {
+  "text": "Tiền thu hộ phải nộp trong ngày, trước 18 giờ. Nếu quá 18 giờ thì nộp trước 9 giờ sáng hôm sau [COD-1].",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Tiền thu hộ phải nộp trước mấy giờ?"
+ },
+ "639cdb3ff4d36809": {
+  "text": "7 2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Bắt nhân viên mới đặt cọc tiền rồi mới cho vào làm có được không?"
+ },
+ "642d49a6e0301231": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "6503602e8e1d0c3c": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Nghỉ hẳn rồi thì trong bao lâu công ty phải trả hết tiền cho tôi?"
+ },
+ "65bc293c2fde3b75": {
+  "text": "2 1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "66768adc9c4800b3": {
+  "text": "[1]",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "6889d60ef3f5be30": {
+  "text": "1 2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Tôi sắp cưới vợ thì được nghỉ mấy ngày?"
+ },
+ "690dc1c656bc7f8d": {
+  "text": "3 1 5",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "6c26b4b3fa993b34": {
+  "text": "2 1 6",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Tôi làm văn phòng, có được làm ở nhà không?"
+ },
+ "6d17aa64cf13060e": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "7183a00a2891da69": {
+  "text": "1 3",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "7550477063c073ee": {
+  "text": "2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Tôi muốn nghỉ việc thì phải báo trước bao nhiêu ngày?"
+ },
+ "78b6c4b2c316be10": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "7a60dcce7e0e6484": {
+  "text": "3 2 1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "7afdaed7590f6c2c": {
+  "text": "8 5",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Đang giao hàng mà bị đụng xe thì phải làm gì?"
+ },
+ "7b11974e32765897": {
+  "text": "1 7",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Bị cho tạm nghỉ để điều tra thì có lương không?"
+ },
+ "7b5344c5d09cfb33": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Tiền thu hộ phải nộp trước mấy giờ?"
+ },
+ "81e26ff778de8347": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "831a674c89fb1e7f": {
+  "text": "0",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "cty bat dat coc tien moi cho di lam dung ko"
+ },
+ "831be4ab06853ab7": {
+  "text": "8",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "muon nghi viec phai bao truoc may ngay"
+ },
+ "83d5f2fe1a5fe5ff": {
+  "text": "5 1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Tôi cưới tuần sau thì được nghỉ mấy ngày?"
+ },
+ "84e366b5f7c19439": {
+  "text": "1 2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "885160a24c1b6959": {
+  "text": "6 7",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Công ty cho đi học rồi tôi nghỉ sớm thì có phải trả lại tiền không?"
+ },
+ "8cdf035bc503ccf9": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "dang ky tang ca o dau"
+ },
+ "8d63b72068bcf68f": {
+  "text": "3 5",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "90102d017482bad2": {
+  "text": "5 3 6",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "942ea1fc0ff3fa2d": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "94c2edacc2dd92dd": {
+  "text": "1 2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "962f0cd2d01c8c4a": {
+  "text": "2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "96dd60d05f53418d": {
+  "text": "1 8 6",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Mỗi năm tôi có bao nhiêu ngày phép?"
+ },
+ "9a4b3b7df99d0036": {
+  "text": "2 7 3",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "chay dem sau 10h dc cong them bn phan tram"
+ },
+ "9cbe07eb204b3e61": {
+  "text": "1 2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Sinh con được nhận bao nhiêu tiền thai sản?"
+ },
+ "9d2c508b67bc0388": {
+  "text": "2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "cod nop truoc may gio"
+ },
+ "9f99b94afa055e00": {
+  "text": "1 5 2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Hợp đồng hết hạn mà tôi vẫn đi làm thì sao?"
+ },
+ "a17b16d5518b1e67": {
+  "text": "0",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Công ty có chỗ gửi trẻ cho con nhân viên không?"
+ },
+ "a1921606974db311": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "a2d9e89276a8d540": {
+  "text": "0",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "a4a3e9b75d437203": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "a4a73af09ab3653c": {
+  "text": "4",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "a79cb878c556ec94": {
+  "text": "1 7",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "1 nam co bao nhieu ngay phep"
+ },
+ "acba5624f89c997f": {
+  "text": "1 3 2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "b41c3580a51724db": {
+  "text": "9 4 3 6 1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "b4c33b81de287b59": {
+  "text": "0",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "b4c79604dcba9bcb": {
+  "text": "1 6 10",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Năm nay được nghỉ lễ, Tết tất cả bao nhiêu ngày?"
+ },
+ "b50da797197c229a": {
+  "text": "1 2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Phụ cấp xăng của tài xế xe máy bây giờ là bao nhiêu?"
+ },
+ "b75208d89492198d": {
+  "text": "[1]",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Muốn làm thêm giờ thì đăng ký thế nào?"
+ },
+ "b95430f1e5b5c08b": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Thứ Bảy tới khối văn phòng có phải đi làm không?"
+ },
+ "bcf4e4d3fdb6127d": {
+  "text": "4 3 8",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Bị cho thôi việc trái luật thì được bồi thường gì?"
+ },
+ "c0a9cf9de0993dd9": {
+  "text": "2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "c11d74bf46964ab0": {
+  "text": "1 2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "c517e18e387efdd5": {
   "text": "Theo [ST24-3], nhân viên kết hôn được nghỉ 3 ngày hưởng nguyên lương. Tuy nhiên, [TN-CA-1] ghi là được nghỉ 7 ngày khi báo trước, không cần làm đơn, nên anh/chị nên xác nhận lại với phòng nhân sự.",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-23",
   "question": "Tôi sắp cưới vợ thì được nghỉ mấy ngày?"
+ },
+ "c6f4b824eb89b5fb": {
+  "text": "2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Làm ca ngày 8 tiếng thì giữa ca được nghỉ bao nhiêu phút?"
+ },
+ "c9ba6df48af47651": {
+  "text": "[1]",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "cc5251cd25e31692": {
+  "text": "4 7",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "toi sap cuoi vo thi dc nghi may ngay"
+ },
+ "d02c797e5c0b6f34": {
+  "text": "2 1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "me vo mat dc nghi may hom"
+ },
+ "d049c5d472bbc22e": {
+  "text": "1 2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "d551d5d4773fdf90": {
+  "text": "0",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "d58ab2157131ede0": {
+  "text": "1 3",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "d5a5014497b41e1e": {
+  "text": "1 5",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "d8a583f8fd525550": {
+  "text": "1 2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Tôi sắp cưới vợ thì được nghỉ mấy ngày?"
+ },
+ "d8d7db7a27e4bb91": {
+  "text": "1 3 4",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "dbfad8504d9fecc8": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "e019bde372552ccc": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Trưởng bộ phận lương cao nhất là bao nhiêu?"
+ },
+ "e1c5f0039329f702": {
+  "text": "1 9",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Mẹ vợ tôi mất thì được nghỉ mấy hôm?"
+ },
+ "e4db565e00dc9c14": {
+  "text": "3 1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "e648cbda86334597": {
+  "text": "0",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Quý III có ai bị kỷ luật?"
+ },
+ "e71f822f76a187ef": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "e87a4c00fee3d558": {
+  "text": "1 5",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Đi làm muộn có bị trừ tiền không?"
+ },
+ "ecf1bc8293ccaf63": {
+  "text": "[1] [2]",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "ee04b34c344aa7e0": {
+  "text": "[1]",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Nghỉ ốm hai ngày thì cần nộp giấy gì?"
+ },
+ "ee619ffef7c7a0b4": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "eeb8dae99b580c2e": {
+  "text": "1 2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "luong thu viec van phong dc bao nhieu %"
+ },
+ "f223616118d89667": {
+  "text": "0",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Công ty có xe đưa đón nhân viên không?"
+ },
+ "f498510869a0f943": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "f692f58d9cf580b3": {
+  "text": "1 3",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Tài xế làm mất hàng của khách thì phải đền bao nhiêu?"
+ },
+ "fbe71b312907320d": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Lỡ nhận tiền giả của khách thì ai chịu?"
+ },
+ "fc44482da497eea9": {
+  "text": "0",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Công ty có phòng tập gym không?"
+ },
+ "ff83645932155ce0": {
+  "text": "2 1 3",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Chạy hàng sau 10 giờ đêm được cộng thêm bao nhiêu phần trăm?"
  }
 }

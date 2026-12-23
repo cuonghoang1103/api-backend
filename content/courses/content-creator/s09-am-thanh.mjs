@@ -87,11 +87,11 @@ ${slide('cr-09', 5, '48kHz · 24-bit · 32-bit float')}
 
 <h3>🗂 Terms in this lesson</h3>
 <div class="kv-grid">
-<div class="kv"><span class="k">dB / decibel</span><span class="v">Không đo một lượng cố định — đo TỈ LỆ giữa hai mức, theo thang logarit.</span></div>
-<div class="kv"><span class="k">dBFS</span><span class="v">Decibel Full Scale — mức so với "đầy" của hệ số digital; 0dBFS là trần cứng, mọi giá trị khác là số âm.</span></div>
-<div class="kv"><span class="k">Clipping</span><span class="v">Vỡ tiếng — sóng âm bị "cắt phẳng" khi vượt 0dBFS, nghe rè/gắt, không phục hồi được bằng phần mềm.</span></div>
-<div class="kv"><span class="k">Dynamic range</span><span class="v">Dải động — khoảng cách giữa âm nhỏ nhất và lớn nhất một hệ thống ghi lại được.</span></div>
-<div class="kv"><span class="k">32-bit float</span><span class="v">Định dạng dấu phẩy động — cứu được lỗi chỉnh gain SAU khi quay, không cứu được quá tải analog TRƯỚC khi số hoá.</span></div>
+<div class="kv"><span class="k">dB / decibel</span><span class="v">Does not measure a fixed amount — it measures the RATIO between two levels, on a logarithmic scale.</span></div>
+<div class="kv"><span class="k">dBFS</span><span class="v">Decibel Full Scale — the level relative to "full" in a digital system; 0dBFS is the hard ceiling, every other value is negative.</span></div>
+<div class="kv"><span class="k">Clipping</span><span class="v">The sound wave is "cut flat" when it goes past 0dBFS; it sounds harsh and crackly and no software can bring it back.</span></div>
+<div class="kv"><span class="k">Dynamic range</span><span class="v">The distance between the quietest and the loudest sound a system can record.</span></div>
+<div class="kv"><span class="k">32-bit float</span><span class="v">A floating-point format — it can rescue a gain mistake AFTER recording, but not an analog overload that happened BEFORE digitising.</span></div>
 </div>
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — trusting 32-bit float to replace gain-staging:</strong> a beginner who owns a DJI Mic 2 often stops watching input levels entirely because "32-bit float can't clip." True for the file — but the microphone capsule and its analog preamp can still overload before the signal ever reaches that 32-bit number. You will not notice until you play back a scene where someone got excited and leaned in close, and the audio is distorted in a way no editor can fix. Keep an eye on the meter even on a 32-bit float device; treat it as insurance, not a license to ignore levels.</p></div>
@@ -219,11 +219,11 @@ ${slide('cr-09', 10, 'iPhone 16 Pro Max — Audio Mix')}
 
 <h3>🗂 Terms in this lesson</h3>
 <div class="kv-grid">
-<div class="kv"><span class="k">Lavalier (lav)</span><span class="v">Mic cài áo — micro nhỏ kẹp lên quần áo, gần miệng người nói.</span></div>
-<div class="kv"><span class="k">Shotgun mic</span><span class="v">Mic thu hướng — thu mạnh phía trước, yếu hai bên, dùng khi không muốn thấy mic trong khung hình.</span></div>
-<div class="kv"><span class="k">OsmoAudio</span><span class="v">Hệ sinh thái kết nối không dây của DJI — cho phép Mic 2/3 link thẳng Bluetooth vào Pocket 3, không cần receiver.</span></div>
-<div class="kv"><span class="k">Safety Track</span><span class="v">Track dự phòng của DJI Mic 2, ghi thấp hơn track chính 6dB để không vỡ cùng lúc.</span></div>
-<div class="kv"><span class="k">Spatial Audio</span><span class="v">Chế độ thu âm không gian của iPhone 16+ — điều kiện bắt buộc để dùng Audio Mix sau khi quay.</span></div>
+<div class="kv"><span class="k">Lavalier (lav)</span><span class="v">A small microphone clipped to clothing, close to the speaker's mouth.</span></div>
+<div class="kv"><span class="k">Shotgun mic</span><span class="v">A directional microphone — picks up strongly from the front and weakly from the sides; used when you do not want a mic in the frame.</span></div>
+<div class="kv"><span class="k">OsmoAudio</span><span class="v">DJI's wireless ecosystem — lets a Mic 2/3 link straight to the Pocket 3 over Bluetooth, with no receiver.</span></div>
+<div class="kv"><span class="k">Safety Track</span><span class="v">The backup track of the DJI Mic 2, recorded 6dB lower than the main track so that both do not clip at once.</span></div>
+<div class="kv"><span class="k">Spatial Audio</span><span class="v">The spatial recording mode of iPhone 16+ — required if you want to use Audio Mix after filming.</span></div>
 </div>
 
 <h3>📌 Summary</h3>
@@ -362,10 +362,10 @@ ${slide('cr-09', 13, 'Wind protection & 30 seconds of room tone')}
 
 <h3>🗂 Terms in this lesson</h3>
 <div class="kv-grid">
-<div class="kv"><span class="k">volumedetect</span><span class="v">Bộ lọc ffmpeg đọc mức đỉnh (max_volume) và mức trung bình (mean_volume) của một file âm thanh, tính bằng dBFS.</span></div>
-<div class="kv"><span class="k">LUFS</span><span class="v">Thang đo độ lớn CẢM NHẬN theo chuẩn phát sóng (EBU R128) — khác dBFS, sẽ dùng kỹ ở Chương 16.</span></div>
-<div class="kv"><span class="k">Room tone</span><span class="v">30 giây "im lặng" đặc trưng của đúng căn phòng, thu ngay sau cảnh, dùng lấp chỗ cắt.</span></div>
-<div class="kv"><span class="k">Deadcat</span><span class="v">Lồng chống gió bằng lông dày, chắn gió mạnh tốt hơn lồng mút đi kèm máy.</span></div>
+<div class="kv"><span class="k">volumedetect</span><span class="v">An ffmpeg filter that reads the peak level (max_volume) and the average level (mean_volume) of an audio file, in dBFS.</span></div>
+<div class="kv"><span class="k">LUFS</span><span class="v">A scale of PERCEIVED loudness from the broadcast standard (EBU R128) — different from dBFS; Chapter 16 uses it in depth.</span></div>
+<div class="kv"><span class="k">Room tone</span><span class="v">30 seconds of the "silence" that belongs to that exact room, recorded right after the scene and used to fill the cuts.</span></div>
+<div class="kv"><span class="k">Deadcat</span><span class="v">A furry windshield that stops strong wind better than the foam cover that comes with the camera.</span></div>
 </div>
 
 <h3>📌 Summary</h3>
@@ -505,9 +505,9 @@ ${slide('cr-09', 15, 'Quick reference before you film')}
 
 <h3>🗂 Terms in this lesson</h3>
 <div class="kv-grid">
-<div class="kv"><span class="k">Backup recording</span><span class="v">Ghi dự phòng — một bản ghi âm độc lập thứ hai, phòng khi bản ghi chính hỏng hoặc mất kết nối.</span></div>
-<div class="kv"><span class="k">Slate / clap</span><span class="v">Mốc vỗ tay đầu mỗi take — tạo một đỉnh nhọn chung trên mọi track âm thanh để đồng bộ theo.</span></div>
-<div class="kv"><span class="k">Auto Sync Audio</span><span class="v">Công cụ của DaVinci Resolve tự khớp clip hình và clip âm theo sóng âm hoặc theo timecode.</span></div>
+<div class="kv"><span class="k">Backup recording</span><span class="v">A second, independent audio recording, in case the main one fails or loses its connection.</span></div>
+<div class="kv"><span class="k">Slate / clap</span><span class="v">A clap at the start of each take — it puts one shared sharp peak on every audio track to sync against.</span></div>
+<div class="kv"><span class="k">Auto Sync Audio</span><span class="v">A DaVinci Resolve tool that matches picture clips to sound clips by waveform or by timecode.</span></div>
 </div>
 
 <h3>📌 Summary</h3>

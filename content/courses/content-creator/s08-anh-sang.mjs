@@ -267,7 +267,7 @@ ${slide('cr-08', 8, 'Midday sun in Vietnam: the problem & the fix')}
 
 <h3>🗂 Terms in this lesson</h3>
 <div class="kv-grid">
-<div class="kv"><span class="k">Window light</span><span class="v">Ánh sáng cửa sổ — naturally soft, free, available daily; direction still matters.</span></div>
+<div class="kv"><span class="k">Window light</span><span class="v">Naturally soft, free, available daily; direction still matters.</span></div>
 <div class="kv"><span class="k">Backlit / silhouette</span><span class="v">Ngược sáng — light source behind the subject with no fill in front turns them into a dark shape.</span></div>
 <div class="kv"><span class="k">Golden hour</span><span class="v">Giờ vàng — roughly the hour after sunrise / before sunset; warm, soft, low-angle light.</span></div>
 <div class="kv"><span class="k">Blue hour</span><span class="v">Giờ xanh — the short window around sunrise/sunset when the sky glows deep blue.</span></div>

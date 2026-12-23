@@ -528,7 +528,7 @@ ${slide('cr-14', 14, 'Music, sound effects and ducking together')}
 <li>Cut to the song's structure, not just individual beats; duck music under voice by ear, refined later with LUFS (Ch.16).</li>
 <li>SFX belong at deliberate cut/emphasis points; silence and room tone are tools too, not gaps to fill by accident.</li>
 </ul>
-<div class="link-card"><a href="https://www.youtube.com/audiolibrary" target="_blank" rel="noopener">YouTube Audio Library — nhạc và SFX miễn phí, lọc theo cảm xúc/thể loại</a></div>
+<div class="link-card"><a href="https://www.youtube.com/audiolibrary" target="_blank" rel="noopener">YouTube Audio Library — free music and SFX, filtered by mood or genre</a></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 14 · Bài 14.4</span>

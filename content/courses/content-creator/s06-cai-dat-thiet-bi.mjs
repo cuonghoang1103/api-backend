@@ -103,7 +103,7 @@ ${slide('cr-06', 7, 'The Pocket 3\'s built-in mic and external mics')}
 <div class="kv-grid">
 <div class="kv"><span class="k">Shutter speed</span><span class="v">Tốc độ màn trập — how long each frame collects light. Shorter = darker, sharper motion; longer = brighter, more motion blur.</span></div>
 <div class="kv"><span class="k">D-Log M</span><span class="v">Pocket 3's flat, 10-bit color profile for grading later. Looks grey unloaded; do not publish it un-graded.</span></div>
-<div class="kv"><span class="k">Gimbal</span><span class="v">Bộ ổn định cơ 3 trục — the motorized rig that keeps the camera level while you walk.</span></div>
+<div class="kv"><span class="k">Gimbal</span><span class="v">A 3-axis mechanical stabiliser — the motorized rig that keeps the camera level while you walk.</span></div>
 <div class="kv"><span class="k">Anti-flicker</span><span class="v">Chống nhấp nháy — a setting that times the shutter to your local mains frequency (50 Hz in Vietnam) to kill banding under artificial light.</span></div>
 </div>
 
@@ -346,7 +346,7 @@ ${slide('cr-06', 12, 'Editing software for each machine')}
 <h3>🗂 Terms in this lesson</h3>
 <div class="kv-grid">
 <div class="kv"><span class="k">Media Engine</span><span class="v">Apple silicon's dedicated hardware block for video decode/encode — why an M1 Max plays heavy ProRes footage without the CPU fans spinning up.</span></div>
-<div class="kv"><span class="k">Proxy</span><span class="v">Bản thay thế nhẹ/tương thích hơn của một clip nặng, dùng để dựng mượt hoặc để mở được trên máy không đọc nổi codec gốc.</span></div>
+<div class="kv"><span class="k">Proxy</span><span class="v">A lighter or more compatible stand-in for a heavy clip, used to edit smoothly or to open footage on a machine that cannot read the original codec.</span></div>
 <div class="kv"><span class="k">DNxHR</span><span class="v">Avid's editing codec family — one of the formats DaVinci Resolve on Linux reads natively, used here as the transcode target.</span></div>
 <div class="kv"><span class="k">Decode / encode</span><span class="v">Giải mã / mã hoá — reading a compressed file back into video, versus compressing video into a file. A codec gap means the software cannot do one or both.</span></div>
 </div>
@@ -359,7 +359,7 @@ ${slide('cr-06', 12, 'Editing software for each machine')}
 <li>A 5-second, 11.4 MB H.264+AAC test clip became a 115 MB DNxHR+PCM file — budget disk space accordingly.</li>
 </ul>
 
-<div class="link-card"><a href="https://www.apple.com/newsroom/2021/10/introducing-m1-pro-and-m1-max-the-most-powerful-chips-apple-has-ever-built/" target="_blank" rel="noopener">Apple Newsroom — giới thiệu M1 Pro và M1 Max, chi tiết media engine</a></div>
+<div class="link-card"><a href="https://www.apple.com/newsroom/2021/10/introducing-m1-pro-and-m1-max-the-most-powerful-chips-apple-has-ever-built/" target="_blank" rel="noopener">Apple Newsroom — introducing M1 Pro and M1 Max, with details of the media engine</a></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 6 · Bài 6.3</span>

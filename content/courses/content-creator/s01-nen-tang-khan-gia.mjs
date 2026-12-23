@@ -217,7 +217,7 @@ ${slide('cr-01', 6, 'What YouTube bases its recommendations on')}
   <div class="kv"><span class="k">Sharing</span><span class="v">People tend to be satisfied by videos they share.</span></div>
   <div class="kv"><span class="k">Likes and dislikes</span><span class="v">Direct signals of whether the viewer enjoyed it.</span></div>
 </div>
-<p>Put together, the logic is a loop. Your video is shown (an <strong>impression</strong> — lượt hiển thị), some people click (<strong>click-through rate, CTR</strong> — tỉ lệ nhấp), they watch for a while (<strong>watch time</strong> and <strong>retention</strong>), and they signal whether they were satisfied. Good answers at each step lead to the video being shown to more people who look like them. The system follows viewers' behaviour; it does not have opinions about you.</p>
+<p>Put together, the logic is a loop. Your video is shown (an <strong>impression</strong>), some people click (<strong>click-through rate, CTR</strong>), they watch for a while (<strong>watch time</strong> and <strong>retention</strong>), and they signal whether they were satisfied. Good answers at each step lead to the video being shown to more people who look like them. The system follows viewers' behaviour; it does not have opinions about you.</p>
 <p class="note-ct"><strong>Why this matters for the rest of the course:</strong> the title and thumbnail win the click (Chapter 25), the hook and editing earn the watch time (Chapters 3 and 14), and keeping the promise earns satisfaction. Every chapter of this course pushes one of these levers.</p>
 
 <h3>What TikTok says about its For You feed</h3>

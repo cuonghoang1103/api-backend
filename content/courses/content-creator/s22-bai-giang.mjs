@@ -88,7 +88,7 @@ ${slide('cr-22', 5, 'The structure of a lecture: splitting it into segments')}
 <div class="lz-step"><span class="lz-k">5</span><span class="lz-t">Practice</span><span class="lz-d">A small task the viewer can attempt alone, sized to fit in a few minutes.</span></div>
 <div class="lz-step"><span class="lz-k">6</span><span class="lz-t">Recap</span><span class="lz-d">Three bullet points, then a sentence bridging to the next segment.</span></div>
 </div>
-<p>This is the same shape you already use without naming it: it is "why before how" from this course's own <em>Giọng văn</em> guideline, applied to a single ten-minute chunk instead of a whole chapter. Write the script for one segment on this shape before you touch OBS — Lesson 3.3's two-column script format works here too, with the six steps as your left-hand column headings.</p>
+<p>This is the same shape you already use without naming it: it is "why before how" from this course's own <em>writing voice (Giọng văn)</em> guideline, applied to a single ten-minute chunk instead of a whole chapter. Write the script for one segment on this shape before you touch OBS — Lesson 3.3's two-column script format works here too, with the six steps as your left-hand column headings.</p>
 
 <h3>Five rules for what belongs on screen, from research on multimedia learning</h3>
 <p>Richard E. Mayer, a professor at UC Santa Barbara, has spent decades running controlled experiments on exactly this question: given the same information, which arrangement of pictures, text and narration actually produces better test scores afterward? Five of his findings apply directly to a screen-recorded lecture.</p>

@@ -9,7 +9,7 @@ import { coMayChamTrinhDuyet } from '../codeLab.cham.js';
 import { kieuDe, tinhDapAn, trangDeAnh, type DapAn } from './deAnh.js';
 import { deHien } from './deAn.js';
 import { lichSuThi } from './lichSu.js';
-import { diemDat, hocKyDe, loaiDe, nhanDe, type LoaiDe } from './loaiDe.js';
+import { diemDat, hocKyDe, loaiDe, ngonMon, nhanDe, type LoaiDe } from './loaiDe.js';
 import { timMon } from './moPhong.service.js';
 import { MO_PHONG_MON } from './moPhongConfig.js';
 import { thongTinMon, type NhomMon } from './monThi.js';
@@ -70,7 +70,7 @@ export interface DeCuaMon {
   kind: 'FE' | 'PE'; peType: string | null; coDapAn: DapAn; /** Đáp án đọc tự động, chưa có người soát. */ thamKhao: boolean; coGiven: boolean; coMayCham: boolean; that: boolean; luu: boolean;
   /** PE làm ở phòng nộp .zip (tự chấm theo tiêu chí) thay vì gõ bài trên trang. */
   peZip: boolean;
-  my: { diem: number | null; thang: number; dat: boolean | null; luot: number | null; dangDo: { duong: string; daLam: number; soCau: number } | null } | null;
+  my: { diem: number | null; thang: number; dat: boolean | null; luot: number | null; dangDo: { duong: string; daLam: number; soCau: number; cheDo: string } | null } | null;
 }
 
 export async function deCuaMon(ma: string, userId?: number) {
@@ -92,7 +92,8 @@ export async function deCuaMon(ma: string, userId?: number) {
     where: { kind: 'pe', status: 'PUBLISHED', track: { slug: `${mon.ma.toLowerCase()}-practice`, status: 'PUBLISHED' } },
     select: { id: true, title: true, estimatedMinutes: true, gradeKind: true, testsJson: true }, orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }],
   });
-  const luot = userId ? (await lichSuThi(userId, 500)).filter((l) => l.ma === mon.ma && l.cheDo !== 'cuongmini') : [];
+  const moi = userId ? (await lichSuThi(userId, 500)).filter((l) => l.ma === mon.ma) : [];
+  const luot = moi.filter((l) => l.cheDo !== 'cuongmini');
   const luu = new Set(userId && ids.length ? (await prisma.examBookmark.findMany({ where: { userId, examId: { in: ids } }, select: { examId: true } })).map((b) => b.examId) : []);
   const rieng = !!MO_PHONG_MON[mon.ma.toUpperCase()]?.rieng;
 
@@ -104,15 +105,16 @@ export async function deCuaMon(ma: string, userId?: number) {
     const cua = luot.filter((l) => l.examId === e.id);
     const xong = cua.find((l) => l.diem != null && l.cheDo === 'thi') ?? cua.find((l) => l.diem != null);
     const nop = xong ?? cua.find((l) => l.lyDo !== 'DANG_LAM' && l.lyDo !== 'HET_GIO');
-    const doDang = cua.find((l) => l.lyDo === 'DANG_LAM');
+    // Đang thi dở được ưu tiên; không có thì phòng ôn đang mở.
+    const doDang = cua.find((l) => l.lyDo === 'DANG_LAM') ?? moi.find((l) => l.examId === e.id && l.lyDo === 'DANG_LAM');
     return {
       id: e.id, nguon: 'EXAM', loai: loaiDe(e), ma: e.code, ky: ky?.ky ?? null, nam: ky?.nam ?? null, nhan: nhanDe(e), soCau: e._count.questions, phut: e.durationMinutes,
       dang: chiAnh ? 'ANH' : a?.co_anh ? 'CHU_ANH' : 'CHU', kind: k.kind, peType: k.peType,
       coDapAn: k.kind === 'PE' ? 'DU' : chiAnh ? tinhDapAn(t && t.pa.length === e._count.questions ? t.dap.filter(Boolean).length : 0, e._count.questions) : tinhDapAn(a?.mcq_dap ?? 0, a?.mcq ?? 0) === 'KHONG' && a?.mcq ? 'KHONG' : 'DU',
       thamKhao: !!t && t.pa.length === e._count.questions && t.dap.some(Boolean),
       coGiven: !!e.attachmentUrl, coMayCham: false, that: e.source !== 'SAMPLE', luu: luu.has(e.id),
-      peZip: k.kind === 'PE' && loaiDe(e) === 'PE' && (k.peType === 'CODE' || rieng),
-      my: nop || doDang ? { diem: xong?.diem ?? null, thang: xong?.thang ?? 10, dat: xong?.dat ?? null, luot: nop?.id ?? null, dangDo: doDang ? { duong: doDang.duong, daLam: doDang.daLam, soCau: doDang.soCau } : null } : null,
+      peZip: k.kind === 'PE' && loaiDe(e) === 'PE' && (k.peType === 'CODE' || rieng || !!ngonMon(mon.ma)),
+      my: nop || doDang ? { diem: xong?.diem ?? null, thang: xong?.thang ?? 10, dat: xong?.dat ?? null, luot: nop?.id ?? null, dangDo: doDang ? { duong: doDang.duong, daLam: doDang.daLam, soCau: doDang.soCau, cheDo: doDang.cheDo } : null } : null,
     };
   });
   // Hai đề khác nhau mà nhãn giống hệt (cùng kỳ, cùng đợt): thêm mã đề để phân biệt.

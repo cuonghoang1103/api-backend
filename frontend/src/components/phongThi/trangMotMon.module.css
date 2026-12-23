@@ -49,6 +49,12 @@
 .cds button b { display: block; font-weight: 600; }
 .cds button > span { font-size: 14px; color: var(--n2); display: block; line-height: 1.4; }
 .cds button[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--c) inset; background: var(--m2); }
+.doi { grid-template-columns: 1fr 1fr; }
+.doi button b { font-size: 17px; margin-bottom: 4px; }
+@media (max-width: 420px) { .doi { grid-template-columns: 1fr; } }
+.haiLoi { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; color: var(--n2); font-size: 14.5px; line-height: 1.45; }
+.haiLoi b { color: var(--c); display: block; font-size: 15.5px; }
+.nuts2 { display: flex; gap: 8px; }
 .sl { display: flex; gap: 6px; }
 .bao .sl button { flex: 1; text-align: center; background: var(--m2); }
 .bao .to { min-height: 52px; border-radius: 12px; font-size: 17px; width: 100%; }
@@ -83,6 +89,9 @@
   .de > b { font-size: 17px; }
   .de > span { display: none; }
   .de .nutDe { min-width: 72px; }
+  .de .nuts2 { grid-column: 1 / -1; margin-top: 6px; }
+  .de .nuts2 > * { flex: 1; }
+  .haiLoi { font-size: 14px; }
   .bao .ch { grid-template-columns: 24px minmax(0, 1fr) 44px; gap: 4px 12px; padding: 9px 0; }
   .ch i { grid-column: 2 / 4; height: 9px; }
   .ch em { grid-row: 1; grid-column: 3; }

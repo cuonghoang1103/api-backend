@@ -12,18 +12,32 @@ import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
 import ExamRichContent from '@/app/exam/ExamRichContent';
 import { useAnKhungWeb } from '@/lib/phongThi/anKhungWeb';
-import type { CauPhong, KetQuaCau, LuotPhong } from '@/lib/phongThi/api';
+import type { BanChu, CauPhong, KetQuaCau, LuotPhong } from '@/lib/phongThi/api';
 import { loiCua } from '@/lib/phongThi/api';
 import { bangGio, docTraLoi } from '@/lib/phongThi/luot';
+import { tachNgu } from '@/lib/phongThi/haiNgu';
 import CongCuPhong, { NutThoat, TenDe, type TenGon, useCoChu } from './CongCuPhong';
+import HaiNgu, { ThanhNgu, useHaiNgu } from './HaiNgu';
+import TraTu, { type TuMo } from './TraTu';
 import TrangDeAnh from './TrangDeAnh';
+import SoanMa, { TEN_TEP } from './soanMa/SoanMa';
 import { chiChuCai, chu, dem, Hop, type L } from './dungChung';
 import g from './goc.module.css';
 import s from './phong.module.css';
+import o from './on.module.css';
 
 const CHU = 'ABCDEFGH';
 
 export interface BaiLam { traLoi: Record<string, number[]>; maCode: Record<string, string>; co: number[]; viTri: number }
+/** Phòng ôn: đề hai thứ tiếng, hiện đáp án, làm lại, tra từ, dịch câu ảnh, hỏi CuongMini. Không truyền khi đang thi. */
+export interface PhongOn {
+  /** Gửi một câu hỏi tự gõ sang CuongMini. */
+  hoi?: (cau: string) => void;
+  /** Các câu đã hỏi CuongMini, đánh dấu nhỏ trên bảng số câu. */
+  daHoi?: ReadonlySet<number>;
+  dich?: (cauId: number) => Promise<BanChu>;
+  lamLai?: (cauIds: number[]) => Promise<unknown>;
+}
 export interface KhungThiProps {
   L: L;
   /** Tên hiện trên đầu phòng, đã theo ngôn ngữ. */
@@ -39,12 +53,17 @@ export interface KhungThiProps {
   nop: (b: BaiLam & { tinHieu: { blurCount: number; auto: boolean } }) => Promise<string>;
   /** Có hàm này thì mỗi câu có nút "Kiểm tra" (chế độ luyện). Không truyền khi đang thi. */
   kiem?: (cauId: number, chon: number[]) => Promise<KetQuaCau>;
+  on?: PhongOn;
+  /** Cột phải của phòng ôn (bình luận, CuongMini). `rong` tính bằng px; đóng thì bảng số câu rộng lại như thường. */
+  phai?: { mo: boolean; rong: number; noiDung: ReactNode };
   /** Mỗi lần người thi rời cửa sổ (tổng số lần từ đầu lượt). */
   khiRoi?: (lan: number) => void;
   /** Dòng nhắc trên đầu cột câu hỏi (vd "Đề chưa có đáp án"). */
   loiNhac?: string | null;
   /** Khối dưới câu (bình luận…); nhận câu đang mở và đã xem đáp án chưa. */
   duoiCau?: (c: CauPhong, viTri: number, daXem: boolean) => ReactNode;
+  /** Nút mở cột phải, nằm ở thanh dưới trên điện thoại. */
+  nutDuoi?: ReactNode;
   /** Nút thêm cạnh "Xem lại sau" (vd Hỏi CuongMini). */
   nutCau?: (c: CauPhong, viTri: number) => ReactNode;
   /** Báo câu đang mở ra ngoài (ngữ cảnh CuongMini). */
@@ -56,7 +75,7 @@ export default function KhungThi(p: KhungThiProps) {
   const t = chu(L);
   const router = useRouter();
   const tinhGio = !!luot.hetHan;
-  useAnKhungWeb(true, luot.cheDo === 'thi');
+  useAnKhungWeb(true, luot.cheDo === 'thi' || !!p.on);
   const [co, datCo] = useCoChu();
 
   const khoaMay = `pt-luot-${luot.id}`;
@@ -72,7 +91,7 @@ export default function KhungThi(p: KhungThiProps) {
   const [dg, setDg] = useState<Set<number>>(() => new Set(bd.co));
   const [kq, setKq] = useState<Record<number, KetQuaCau>>(() => Object.fromEntries(cau.filter((c) => c.daKiem && c.correctIndexes).map((c) => {
     const s0 = bd.chon[String(c.id)] ?? []; const d = c.correctIndexes!;
-    return [c.id, { dung: d.length ? [...s0].sort().join() === [...d].sort().join() : null, dapAn: d, giaiThich: c.explanation ?? null, chon: s0 }];
+    return [c.id, { dung: d.length && s0.length ? [...s0].sort().join() === [...d].sort().join() : null, dapAn: d, giaiThich: c.explanation ?? null, chon: s0, baiMau: c.baiMau }];
   })));
   const [xemAnh, setXemAnh] = useState(false);
   const [moDs, setMoDs] = useState(false);
@@ -81,8 +100,15 @@ export default function KhungThi(p: KhungThiProps) {
   const [dangKiem, setDangKiem] = useState(false);
   const [luuTt, setLuuTt] = useState<{ loi: boolean; luc: Date | null }>({ loi: false, luc: null });
 
-  const cotRef = useRef<HTMLDivElement>(null);
-  const ban = useRef(bd.tuMay); // có thay đổi chưa lưu
+  // ── Phòng ôn ──
+  const on = p.on;
+  const [ngu, datNgu] = useHaiNgu();
+  const [hienVi, setHienVi] = useState<Record<number, true>>({});
+  const [ban, setBan] = useState<Record<number, BanChu>>(() => Object.fromEntries(cau.filter((c) => c.banChu).map((c) => [c.id, c.banChu!])));
+  const [dangDich, setDangDich] = useState<number | null>(null);
+  const [traTu, setTraTu] = useState(false); const [tuMo, setTuMo] = useState<TuMo | null>(null);
+  const cotRef = useRef<HTMLElement>(null);
+  const chuaLuu = useRef(bd.tuMay); // có thay đổi chưa lưu
   const daNop = useRef(false);
   const tuNopRoi = useRef(false);
   const roi = useRef(0);
@@ -99,14 +125,14 @@ export default function KhungThi(p: KhungThiProps) {
 
   // ── Lưu ──
   const luuNgay = useCallback(async () => {
-    if (!ban.current || daNop.current) return;
-    ban.current = false;
+    if (!chuaLuu.current || daNop.current) return;
+    chuaLuu.current = false;
     try {
       await pRef.current.luu(baiRef.current);
       setLuuTt({ loi: false, luc: new Date() });
       try { localStorage.removeItem(khoaMay); } catch { /* bỏ qua */ }
     } catch {
-      ban.current = true;
+      chuaLuu.current = true;
       setLuuTt((x) => ({ ...x, loi: true }));
       try { localStorage.setItem(khoaMay, JSON.stringify(baiRef.current)); } catch { /* bộ nhớ đầy: vẫn còn trong trang */ }
     }
@@ -159,25 +185,43 @@ export default function KhungThi(p: KhungThiProps) {
   // ── Thao tác ──
   const di = useCallback((k: number) => {
     if (k < 0 || k >= cau.length) return;
-    ban.current = true; setI(k); setMoDs(false); cotRef.current?.scrollTo({ top: 0 });
+    chuaLuu.current = true; setI(k); setMoDs(false); cotRef.current?.scrollTo({ top: 0 });
   }, [cau.length]);
   const bam = useCallback((k: number) => {
     if (!c || c.kind !== 'MCQ' || kq[c.id] || daNop.current) return;
-    ban.current = true;
+    chuaLuu.current = true;
     setChon((x) => {
       const cu = x[String(c.id)] ?? [];
       const moi = cu.includes(k) ? cu.filter((y) => y !== k) : c.multiSelect ? [...cu, k].sort((a, b) => a - b) : [k];
       return { ...x, [String(c.id)]: moi };
     });
   }, [c, kq]);
-  const danhDau = useCallback(() => { if (!c) return; ban.current = true; setDg((x) => { const y = new Set(x); if (y.has(c.id)) y.delete(c.id); else y.add(c.id); return y; }); }, [c]);
+  const danhDau = useCallback(() => { if (!c) return; chuaLuu.current = true; setDg((x) => { const y = new Set(x); if (y.has(c.id)) y.delete(c.id); else y.add(c.id); return y; }); }, [c]);
   const kiem = useCallback(async () => {
     if (!c || !pRef.current.kiem || kq[c.id]) return;
     setDangKiem(true);
     try { await luuNgay(); const r = await pRef.current.kiem(c.id, chon[String(c.id)] ?? []); setKq((x) => ({ ...x, [c.id]: r })); }
-    catch (e) { toast.error(loiCua(e, t('Chưa kiểm tra được câu này. Thử lại nhé.', 'Could not check this one. Please try again.'))); }
+    catch (e) { toast.error(loiCua(e, t('Chưa kiểm tra được câu này. Thử lại nhé.', 'Could not check this one. Please try again.'), L)); }
     finally { setDangKiem(false); }
   }, [c, kq, chon, luuNgay, t]);
+
+  const dich = useCallback(async () => {
+    const f = pRef.current.on?.dich; if (!c || !f) return;
+    setDangDich(c.id);
+    try { const b = await f(c.id); setBan((x) => ({ ...x, [c.id]: b })); }
+    catch (e) { toast.error((e as { response?: { status?: number } })?.response?.status === 403 ? chu(pRef.current.L)('Dịch đề bằng CuongMini cần tài khoản Pro.', 'Translating with CuongMini needs a Pro account.') : loiCua(e, chu(pRef.current.L)('CuongMini chưa dịch được câu này. Thử lại nhé.', 'CuongMini could not translate this one. Please try again.'), pRef.current.L)); }
+    finally { setDangDich(null); }
+  }, [c]);
+  const lamLai = useCallback(async (ids: number[]) => {
+    const f = pRef.current.on?.lamLai; if (!f || !ids.length) return;
+    try {
+      await luuNgay(); await f(ids);
+      const bo = new Set(ids);
+      setKq((x) => Object.fromEntries(Object.entries(x).filter(([k]) => !bo.has(Number(k)))));
+      setChon((x) => Object.fromEntries(Object.entries(x).filter(([k]) => !bo.has(Number(k)))));
+      if (ids.length > 1) di(cau.findIndex((x) => bo.has(x.id)));
+    } catch (e) { toast.error(loiCua(e, chu(pRef.current.L)('Chưa đặt lại được câu. Thử lại nhé.', 'Could not reset it. Please try again.'), pRef.current.L)); }
+  }, [luuNgay, di, cau]);
 
   useEffect(() => {
     const phim = (e: KeyboardEvent) => {
@@ -200,9 +244,17 @@ export default function KhungThi(p: KhungThiProps) {
   if (!c) return null;
 
   const k = kq[c.id];
-  const coHai = !!c.imageUrl && !c.chiAnh && c.kind === 'MCQ';
-  const laAnh = !!c.imageUrl && (c.chiAnh || (coHai && xemAnh));
-  const chiChu = laAnh && (!c.chiAnh || chiChuCai(c));
+  const bc = on ? ban[c.id] : undefined;
+  // Câu ảnh đã có bản chữ: phương án hiện bằng chữ Anh Việt, miễn là đủ số.
+  const pa = (c.options ?? []).map((x, y) => (bc && bc.options.length === c.options!.length ? { text: bc.options[y] } : x));
+  const coVi = !!on && (!!bc || tachNgu(c.prompt).vi != null || pa.some((x) => tachNgu(x.text).vi != null));
+  const anVi = ngu.doan && ngu.muc === 'hai' && !hienVi[c.id] && !kq[c.id];
+  const cauSai = on?.lamLai ? cau.filter((x) => kq[x.id]?.dung === false).map((x) => x.id) : [];
+  const Chu = ({ html, inline, loiGiai }: { html: string; inline?: boolean; loiGiai?: boolean }) => (on ? <HaiNgu html={html} muc={ngu.muc} anVi={anVi && !loiGiai} inline={inline} loiGiai={loiGiai} /> : <ExamRichContent html={html} L={L} inline={inline} loiGiai={loiGiai} />);
+  // Câu ảnh mà kho đã có đúng câu đó bằng chữ: hiện như câu chữ, trang gốc xem khi cần.
+  const coHai = !!c.imageUrl && (!c.chiAnh || !!bc?.coSan) && c.kind === 'MCQ';
+  const laAnh = !!c.imageUrl && (coHai ? xemAnh : !!c.chiAnh);
+  const chiChu = laAnh && (!c.chiAnh || chiChuCai({ chiAnh: true, options: pa }));
   const trong = cau.findIndex((x) => !daLam(x)); const soTrong = cau.length - soLam;
   const phimMax = Math.max(...cau.map((x) => x.options?.length ?? 0), 0);
   const tt = (idx: number) => (k ? (k.dapAn.includes(idx) ? 'dung' : chonNay.includes(idx) && k.dung !== null ? 'sai' : undefined) : chonNay.includes(idx) ? 'chon' : undefined);
@@ -221,8 +273,8 @@ export default function KhungThi(p: KhungThiProps) {
       {tinhGio && <span className="sr-only" aria-live="assertive">{con <= 60_000 && con > 58_000 ? t('Còn một phút.', 'One minute left.') : con <= 300_000 && con > 298_000 ? t('Còn năm phút.', 'Five minutes left.') : ''}</span>}
       <div className={s.vach} role="progressbar" aria-valuemin={0} aria-valuemax={cau.length} aria-valuenow={soLam} aria-label={t('Số câu đã làm', 'Questions done')}><i style={{ width: `${(soLam / cau.length) * 100}%` }} /></div>
 
-      <div className={s.than}>
-        <main className={s.cau} ref={cotRef}>
+      <div className={s.than} data-phai={p.phai ? (p.phai.mo ? 'mo' : 'dong') : undefined} style={p.phai ? { ['--rp' as string]: `${p.phai.rong}px` } : undefined}>
+        <main className={`${s.cau} ${traTu ? o.tra : ''}`} ref={cotRef}>
           <div className={s.cot}>
             {p.loiNhac && i === 0 && <p className={s.nhan} style={{ marginBottom: 14 }} role="note">{p.loiNhac}</p>}
             <div className={s.hq}>
@@ -237,35 +289,51 @@ export default function KhungThi(p: KhungThiProps) {
               <button type="button" className={g.phu} data-bat={dg.has(c.id)} aria-pressed={dg.has(c.id)} onClick={danhDau}>{t('Xem lại sau', 'Review later')}</button>
             </div>
 
+            {on && <ThanhNgu L={L} v={ngu} dat={datNgu} coVi={coVi} traTu={traTu} datTraTu={(x) => { setTraTu(x); if (!x) setTuMo(null); }} />}
+            {traTu && <p className={s.nhan} style={{ margin: '-8px 0 14px' }} role="status">{t('Bấm vào một từ tiếng Anh để xem nghĩa. Tắt Tra từ để chọn đáp án.', 'Click an English word for its meaning. Turn it off to pick an answer.')}</p>}
+            {bc && c.chiAnh && laAnh && <div className={s.hoi} style={{ marginBottom: 16 }}>{Chu({ html: bc.prompt })}</div>}
             {laAnh
               ? <TrangDeAnh key={c.id} url={c.imageUrl!} so={i + 1} L={L} />
-              : <div className={s.hoi}><ExamRichContent key={c.id} html={c.prompt} L={L} /></div>}
+              : <div className={s.hoi} key={c.id}>{Chu({ html: c.chiAnh && bc ? bc.prompt : c.prompt })}</div>}
+            {on && c.chiAnh && !bc && (
+              <div className={o.banChu}>
+                <h3>{c.docMay ? t('Chữ máy đọc từ ảnh, có thể sai vài ký tự', 'Read from the image by software, may contain small errors') : t('Câu này chưa có bản chữ', 'No text version of this one yet')}</h3>
+                {c.docMay && <p className={o.may} lang="en">{c.docMay}</p>}
+                {on.dich && <p style={{ marginTop: 12 }}><button type="button" className={g.chinh} disabled={dangDich === c.id} onClick={() => void dich()}>{dangDich === c.id ? t('CuongMini đang chép và dịch', 'CuongMini is translating') : t('Dịch đề sang tiếng Việt', 'Translate into Vietnamese')}</button></p>}
+              </div>)}
+            {on && anVi && coVi && <button type="button" className={`${g.phu} ${o.hienVi}`} data-khong-tra onClick={() => setHienVi((x) => ({ ...x, [c.id]: true }))}>{t('Hiện tiếng Việt câu này', 'Show the Vietnamese')}</button>}
             {c.kind === 'MCQ' && c.multiSelect && <p className={s.nhan}>{c.selectCount > 1 ? t(`Chọn ${c.selectCount} đáp án`, `Choose ${c.selectCount} answers`) : t('Chọn một hoặc nhiều đáp án', 'Choose one or more answers')}</p>}
 
             {c.kind === 'MCQ' && (
               <div className={`${s.pa} ${chiChu ? s.ngang : ''}`} role="group" aria-label={t('Phương án', 'Options')}>
-                {(c.options ?? []).map((o, x) => (
-                  <button key={x} type="button" data-tt={tt(x)} aria-pressed={chonNay.includes(x)} disabled={!!k} onClick={() => bam(x)}
+                {pa.map((x0, x) => (
+                  <button key={x} type="button" data-tt={tt(x)} aria-pressed={chonNay.includes(x)} aria-disabled={!!k} onClick={() => bam(x)}
                     aria-label={chiChu ? `${CHU[x]}${k?.dapAn.includes(x) ? t(', đáp án đúng', ', correct answer') : ''}` : undefined}>
-                    <kbd>{CHU[x]}</kbd>{!chiChu && <span className={s.chu}><ExamRichContent html={o.text} L={L} inline /></span>}
+                    <kbd>{CHU[x]}</kbd>{!chiChu && <span className={s.chu}>{Chu({ html: x0.text, inline: true })}</span>}
                   </button>
                 ))}
               </div>
             )}
             {c.kind === 'CODE' && (<>
               {c.expectedOutput && <div className={s.cho}><b>{t('Kết quả mong đợi', 'Expected output')}</b><pre>{c.expectedOutput}</pre></div>}
-              <textarea className={s.go} data-ma="true" spellCheck={false} aria-label={t(`Mã nguồn câu ${i + 1}`, `Code for question ${i + 1}`)} value={code[c.id] ?? c.starterCode ?? ''}
-                onChange={(e) => { ban.current = true; setCode((x) => ({ ...x, [c.id]: e.target.value })); }} />
+              <SoanMa key={c.id} L={L} motTep ngon={c.language} nhan={t(`Mã nguồn câu ${i + 1}`, `Code for question ${i + 1}`)} tep={[{ ten: TEN_TEP[c.language ?? ''] ?? 'answer.txt', ma: code[c.id] ?? c.starterCode ?? '' }]}
+                doi={(d) => { chuaLuu.current = true; setCode((x) => ({ ...x, [c.id]: d[0].ma })); }} />
               <p className={s.nhan}>{t('Câu này do AI chấm theo tiêu chí khi bạn nộp bài.', 'AI marks this one against the rubric when you submit.')}</p>
             </>)}
 
-            {p.kiem && !k && c.kind === 'MCQ' && <div className={s.kiem}><button type="button" className={g.chinh} disabled={dangKiem || !chonNay.length} onClick={() => void kiem()}>{dangKiem ? t('Đang kiểm tra', 'Checking') : t('Kiểm tra', 'Check answer')}</button></div>}
+            {p.kiem && !k && (c.kind === 'MCQ' || on) && <div className={s.kiem}>
+              {c.kind === 'MCQ' && <button type="button" className={g.chinh} disabled={dangKiem || !chonNay.length} onClick={() => void kiem()}>{dangKiem ? t('Đang kiểm tra', 'Checking') : t('Kiểm tra', 'Check answer')}</button>}
+              {on && !chonNay.length && <button type="button" className={g.phu} disabled={dangKiem} onClick={() => void kiem()}>{c.kind === 'MCQ' ? t('Hiện đáp án', 'Show the answer') : t('Xem bài mẫu', 'Show the model answer')}</button>}
+            </div>}
             {k && (
               <div className={s.gt} role="status">
-                <h3 data-dung={k.dung === null ? undefined : k.dung}>{!k.dapAn.length ? t('Câu này chưa có đáp án', 'No answer key for this question yet') : k.dung ? t('Đúng rồi', 'Correct') : t(`Đáp án đúng là ${chuDung(k.dapAn)}`, `The correct answer is ${chuDung(k.dapAn)}`)}</h3>
-                {k.giaiThich ? <ExamRichContent html={k.giaiThich} L={L} loiGiai /> : k.dapAn.length > 0 && c.chiAnh && <p className={g.mo}>{t('Đáp án tham khảo, chưa có người soát.', 'Reference answer, not yet reviewed.')}</p>}
+                <h3 data-dung={k.dung === null ? undefined : k.dung}>{c.kind !== 'MCQ' ? t('Bài mẫu', 'Model answer') : !k.dapAn.length ? t('Câu này chưa có đáp án', 'No answer key for this question yet') : k.dung ? t('Đúng rồi', 'Correct') : t(`Đáp án đúng là ${chuDung(k.dapAn)}`, `The correct answer is ${chuDung(k.dapAn)}`)}</h3>
+                {k.baiMau && <pre className={s.mau}>{k.baiMau}</pre>}
+                {k.giaiThich ? Chu({ html: k.giaiThich, loiGiai: true }) : k.dapAn.length > 0 && c.chiAnh && <p className={g.mo}>{t('Đáp án tham khảo, chưa có người soát.', 'Reference answer, not yet reviewed.')}</p>}
               </div>
             )}
+            {k && on?.lamLai && c.kind === 'MCQ' && <div className={s.kiem}><button type="button" className={g.phu} onClick={() => void lamLai([c.id])}>{t('Làm lại câu này', 'Try this one again')}</button></div>}
+            {on && !!bc?.tu.length && <div className={o.hoiNhanh} data-khong-tra><h3>{t('Từ khoá trong đề, bấm để lưu vào sổ từ', 'Key words, tap to save')}</h3><div className={o.tuKhoa} style={{ marginTop: 0 }}>{bc.tu.map((x) => <button key={x.en} type="button" onClick={() => setTuMo({ tu: x.en, nghia: x.vi })}><b lang="en">{x.en}</b> <span lang="vi">{anVi ? '' : x.vi}</span></button>)}</div></div>}
             {p.duoiCau?.(c, i, !!k)}
           </div>
         </main>
@@ -276,8 +344,8 @@ export default function KhungThi(p: KhungThiProps) {
           <div className={s.o10}>
             {cau.map((x, y) => (
               <button key={x.id} type="button" data-tt={ttO(x)} aria-current={y === i ? 'true' : undefined} onClick={() => di(y)}
-                aria-label={`${t('Câu', 'Question')} ${y + 1}, ${kq[x.id]?.dung === false ? t('sai', 'wrong') : kq[x.id]?.dung ? t('đúng', 'correct') : daLam(x) ? t('đã làm', 'done') : t('chưa làm', 'not done')}${dg.has(x.id) ? t(', xem lại sau', ', review later') : ''}`}>
-                {y + 1}{dg.has(x.id) && <u />}
+                aria-label={`${t('Câu', 'Question')} ${y + 1}, ${kq[x.id]?.dung === false ? t('sai', 'wrong') : kq[x.id]?.dung ? t('đúng', 'correct') : daLam(x) ? t('đã làm', 'done') : t('chưa làm', 'not done')}${dg.has(x.id) ? t(', xem lại sau', ', review later') : ''}${on?.daHoi?.has(x.id) ? t(', đã hỏi CuongMini', ', asked CuongMini') : ''}`}>
+                {y + 1}{dg.has(x.id) && <u />}{on?.daHoi?.has(x.id) && <s />}
               </button>
             ))}
           </div>
@@ -285,17 +353,23 @@ export default function KhungThi(p: KhungThiProps) {
             <span>{p.kiem ? t('Ô xanh: đúng hoặc đã làm', 'Green: correct or done') : t('Ô xanh: đã làm', 'Green: done')}</span>
             {p.kiem && <span>{t('Ô cam: sai', 'Orange: wrong')}</span>}
             <span>{t('Chấm cam: xem lại sau', 'Orange dot: review later')}</span>
+            {!!on?.daHoi?.size && <span>{t('Gạch dưới: đã hỏi CuongMini', 'Underlined: asked CuongMini')}</span>}
           </div>
+          {cauSai.length > 0 && <button type="button" className={g.phu} onClick={() => { setMoDs(false); void lamLai(cauSai); }}>{t(`Làm lại ${cauSai.length} câu sai`, `Redo ${dem(cauSai.length, 'wrong answer')}`)}</button>}
           <p className={s.cg} style={{ marginTop: 'auto' }}>{phimMax > 0 ? t(`Phím 1 đến ${phimMax} chọn đáp án. Mũi tên đổi câu. F đánh dấu.`, `Keys 1 to ${phimMax} pick an answer. Arrows change question. F marks it.`) : ''}</p>
         </aside>
+        {p.phai?.mo && p.phai.noiDung}
       </div>
 
       <footer className={s.duoi}>
-        <button type="button" className={g.phu} disabled={i === 0} onClick={() => di(i - 1)}>{t('Câu trước', 'Previous')}</button>
-        <button type="button" className={`${g.phu} ${s.mods}`} aria-expanded={moDs} onClick={() => setMoDs((x) => !x)}>{t(`Câu ${i + 1}/${cau.length}`, `${i + 1} of ${cau.length}`)}</button>
+        <button type="button" className={g.phu} disabled={i === 0} onClick={() => di(i - 1)} aria-label={t('Câu trước', 'Previous')}><span className={s.rong}>{t('Câu trước', 'Previous')}</span><span className={s.hep} aria-hidden="true">←</span></button>
+        <button type="button" className={`${g.phu} ${s.mods}`} aria-expanded={moDs} onClick={() => setMoDs((x) => !x)} aria-label={t(`Danh sách câu, đang ở câu ${i + 1} trên ${cau.length}`, `Question list, ${i + 1} of ${cau.length}`)}><span className={s.rong}>{t(`Câu ${i + 1}/${cau.length}`, `${i + 1} of ${cau.length}`)}</span><span className={s.hep}>{i + 1}/{cau.length}</span></button>
+        {p.nutDuoi}
         <span data-loi={luuTt.loi} role={luuTt.loi ? 'alert' : undefined}>{luuTt.loi ? t('Mất kết nối. Bài đang giữ trên máy bạn và sẽ tự lưu lại.', 'You are offline. Your answers are kept on this device and will be saved.') : luuTt.luc ? t(`Đã lưu lúc ${luuTt.luc.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}`, `Saved at ${luuTt.luc.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`) : t('Bài tự lưu sau mỗi lần chọn', 'Saved after every answer')}</span>
-        <button type="button" className={g.phu} disabled={i === cau.length - 1} onClick={() => di(i + 1)}>{t('Câu sau', 'Next')}</button>
+        <button type="button" className={g.phu} disabled={i === cau.length - 1} onClick={() => di(i + 1)} aria-label={t('Câu sau', 'Next')}><span className={s.rong}>{t('Câu sau', 'Next')}</span><span className={s.hep} aria-hidden="true">→</span></button>
       </footer>
+
+      {on && <TraTu L={L} bat={traTu} khung={cotRef} mo={tuMo} datMo={setTuMo} hoi={on.hoi} />}
 
       {hoi === 'nop' && (
         <Hop nhan={t('Nộp bài', 'Submit')} dong={() => setHoi(null)} nhanDong={t('Đóng', 'Close')}>

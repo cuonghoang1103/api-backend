@@ -24,15 +24,17 @@ import { tinHieuKhachDong } from '../utils/khachDong.js';
 import { askExamTutor, askExamTutorStream, revealAnswer, getRelatedLesson, docTutorMode, type TutorProvider } from '../services/examTutor.service.js';
 import { isProEffective, laAdmin } from '../services/pro.service.js';
 import { docBinhLuan, createComment, updateComment, deleteComment } from '../services/examComment.service.js';
-import { luuTienDo } from '../services/exam/moPhong.service.js';
+import { lamLaiCau, luuTienDo } from '../services/exam/moPhong.service.js';
 import { chupDe } from '../services/exam/ghepLuotCu.js';
 import { thoiGianLamGiay } from '../services/exam/thoiGianLam.js';
 import { deHien, docDeAn, doiAn } from '../services/exam/deAn.js';
+import { deDangThi } from '../services/exam/khoaDeDangThi.js';
+import { hoiCuaLuot, lichSuHoi, xoaLuotHoi } from '../services/exam/lichSuHoi.js';
 import { kieuDe } from '../services/exam/deAnh.js';
 import { datNgayThi, deCuaMon, dsMon, monCuaToi, quenDsMon } from '../services/exam/dsMon.service.js';
 import { lichSuThi } from '../services/exam/lichSu.js';
 import { anhDangThi } from '../services/exam/anhDe.js';
-import { kiemPhong, layPhong, nopPhong } from '../services/exam/phong.service.js';
+import { dichPhong, kiemPhong, layPhong, nopPhong, themBanChu } from '../services/exam/phong.service.js';
 import { diemDat, hocKyDe, loaiDe, nhanDe } from '../services/exam/loaiDe.js';
 
 const router = Router();
@@ -132,7 +134,7 @@ router.get('/practice/section-counts/:courseId', async (req, res: Response<ApiRe
     if (!Number.isInteger(courseId)) return next(new AppError('courseId không hợp lệ', 400));
     const rows = await prisma.examQuestion.groupBy({
       by: ['sectionId'],
-      where: { sectionId: { not: null }, exam: { courseId, isPublished: true } },
+      where: { sectionId: { not: null }, exam: { courseId, ...(await deHien()) } },
       _count: { _all: true },
     });
     const data: Record<number, number> = {};
@@ -156,7 +158,7 @@ router.get('/practice/by-section/:sectionId(\\d+)/summary', async (req, res: Res
   try {
     const sectionId = Number(req.params.sectionId);
     const qs = await prisma.examQuestion.findMany({
-      where: { sectionId, exam: { isPublished: true } },
+      where: { sectionId, exam: await deHien() },
       select: { kind: true, prompt: true },
     });
     const mcq = new Set<string>();
@@ -186,9 +188,9 @@ router.get('/practice/by-section/:sectionId/practical', authenticate, async (req
     const limit = Math.min(Math.max(Number(req.query.limit) || 20, 1), 50);
 
     const qs = await prisma.examQuestion.findMany({
-      where: { sectionId, kind: { not: 'MCQ' }, exam: { isPublished: true } },
+      where: { sectionId, kind: { not: 'MCQ' }, exam: await deHien() },
       select: {
-        id: true, kind: true, points: true, prompt: true, imageUrl: true,
+        id: true, examId: true, kind: true, points: true, prompt: true, imageUrl: true,
         language: true, starterCode: true, sampleSolution: true, expectedOutput: true,
         rubric: true, explanation: true,
         exam: { select: { kind: true, code: true, title: true } },
@@ -198,11 +200,13 @@ router.get('/practice/by-section/:sectionId/practical', authenticate, async (req
 
     // Khử trùng theo đề bài chuẩn hoá — nhiều đề PE dùng lại cùng một câu.
     const seen = new Set<string>();
+    const dangThi = await deDangThi(req.userId!); let biKhoa = 0;
     const data = [] as Array<Record<string, unknown>>;
     for (const q of qs) {
       const k = normPrompt(q.prompt);
       if (!k || seen.has(k)) continue;
       seen.add(k);
+      if (dangThi?.coCau(q)) { biKhoa += 1; continue; }
       data.push({
         id: q.id, kind: q.kind, points: Number(q.points), prompt: q.prompt, imageUrl: q.imageUrl,
         language: q.language, starterCode: q.starterCode, sampleSolution: q.sampleSolution,
@@ -212,7 +216,7 @@ router.get('/practice/by-section/:sectionId/practical', authenticate, async (req
       if (data.length >= limit) break;
     }
 
-    res.json({ success: true, data });
+    res.json({ success: true, data, ...(biKhoa && dangThi ? { dangThi: { soCau: biKhoa, duong: `/exam/phong/${dangThi.attemptId}` } } : {}) } as ApiResponse);
   } catch (e) { next(e); }
 });
 
@@ -228,9 +232,9 @@ router.get('/practice/by-section/:sectionId', authenticate, async (req, res: Res
     const limit = Math.min(Math.max(Number(req.query.limit) || 0, 0), 200); // 0 = tất cả
 
     const qs = await prisma.examQuestion.findMany({
-      where: { sectionId, kind: 'MCQ', exam: { isPublished: true } },
+      where: { sectionId, kind: 'MCQ', exam: await deHien() },
       select: {
-        id: true, points: true, prompt: true, imageUrl: true,
+        id: true, examId: true, points: true, prompt: true, imageUrl: true,
         options: true, correctIndexes: true, explanation: true,
         exam: { select: { kind: true } },
       },
@@ -243,10 +247,13 @@ router.get('/practice/by-section/:sectionId', authenticate, async (req, res: Res
       id: number; points: number; prompt: string; imageUrl: string | null;
       options: unknown; correctIndexes: number[]; explanation: string | null; examKind: string | null;
     }> = [];
+    // Câu của đề đang thi tính giờ chưa nộp: để lại ngoài bộ luyện, vì ở đây trả kèm đáp án.
+    const dangThi = await deDangThi(req.userId!); let biKhoa = 0;
     for (const q of qs) {
       const k = normPrompt(q.prompt);
       if (!k || seen.has(k)) continue;
       seen.add(k);
+      if (dangThi?.coCau(q)) { biKhoa += 1; continue; }
       data.push({
         id: q.id, points: Number(q.points), prompt: q.prompt, imageUrl: q.imageUrl,
         options: q.options, correctIndexes: q.correctIndexes, explanation: q.explanation,
@@ -259,7 +266,7 @@ router.get('/practice/by-section/:sectionId', authenticate, async (req, res: Res
     }
     if (limit > 0) data = data.slice(0, limit);
 
-    res.json({ success: true, data });
+    res.json({ success: true, data, ...(biKhoa && dangThi ? { dangThi: { soCau: biKhoa, duong: `/exam/phong/${dangThi.attemptId}` } } : {}) } as ApiResponse);
   } catch (e) { next(e); }
 });
 
@@ -328,7 +335,7 @@ router.post('/attempts/:attemptId/ai/ask', authenticate, async (req, res: Respon
       userId: req.userId!,
       attemptId: Number(req.params.attemptId),
       questionId: Number(req.body?.questionId),
-      mode: docTutorMode(req.body?.mode),
+      mode: docTutorMode(req.body?.mode), lang: req.body?.lang === 'en' ? 'en' : 'vi',
       question: docCauHoi(req.body?.question),
       history: docLichSu(req.body?.history),
       provider: (req.body?.provider === 'opus' || req.body?.provider === 'sol') ? (req.body.provider as TutorProvider) : undefined, congAnthropicVe: req.body?.congAnthropicVe, signal: tinHieuKhachDong(res),
@@ -357,7 +364,7 @@ router.post('/attempts/:attemptId/ai/ask-stream', authenticate, async (req, res)
         userId: req.userId!,
         attemptId: Number(req.params.attemptId),
         questionId: Number(req.body?.questionId),
-        mode: docTutorMode(req.body?.mode),
+        mode: docTutorMode(req.body?.mode), lang: req.body?.lang === 'en' ? 'en' : 'vi',
         question: docCauHoi(req.body?.question),
         history: docLichSu(req.body?.history),
         provider: (req.body?.provider === 'opus' || req.body?.provider === 'sol') ? (req.body.provider as TutorProvider) : undefined, congAnthropicVe: req.body?.congAnthropicVe, signal: tinHieuKhachDong(res),
@@ -386,7 +393,7 @@ router.post('/practice/questions/:questionId(\\d+)/ai/ask', authenticate, async 
     const out = await askExamTutor({
       userId: req.userId!,
       questionId: Number(req.params.questionId),
-      mode: docTutorMode(req.body?.mode),
+      mode: docTutorMode(req.body?.mode), lang: req.body?.lang === 'en' ? 'en' : 'vi',
       question: docCauHoi(req.body?.question),
       history: docLichSu(req.body?.history),
       provider: (req.body?.provider === 'opus' || req.body?.provider === 'sol') ? (req.body.provider as TutorProvider) : undefined, congAnthropicVe: req.body?.congAnthropicVe, signal: tinHieuKhachDong(res),
@@ -412,7 +419,7 @@ router.post('/practice/questions/:questionId(\\d+)/ai/ask-stream', authenticate,
       {
         userId: req.userId!,
         questionId: Number(req.params.questionId),
-        mode: docTutorMode(req.body?.mode),
+        mode: docTutorMode(req.body?.mode), lang: req.body?.lang === 'en' ? 'en' : 'vi',
         question: docCauHoi(req.body?.question),
         history: docLichSu(req.body?.history),
         provider: (req.body?.provider === 'opus' || req.body?.provider === 'sol') ? (req.body.provider as TutorProvider) : undefined, congAnthropicVe: req.body?.congAnthropicVe, signal: tinHieuKhachDong(res),
@@ -427,6 +434,20 @@ router.post('/practice/questions/:questionId(\\d+)/ai/ask-stream', authenticate,
     clearInterval(keepalive);
     if (!res.writableEnded) res.end();
   }
+});
+
+// ── Lịch sử hỏi CuongMini, riêng của người đang đăng nhập ───────────────
+router.get('/hoi-ai', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try { res.set('Cache-Control', 'private, no-store').json({ success: true, data: await lichSuHoi(req.userId!, { ma: String(req.query.ma ?? '') || undefined, truoc: Number(req.query.truoc) || undefined }) }); } catch (e) { next(e); }
+});
+router.get('/attempts/:attemptId/hoi-ai', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try { res.set('Cache-Control', 'private, no-store').json({ success: true, data: await hoiCuaLuot(Number(req.params.attemptId), req.userId!) }); } catch (e) { next(e); }
+});
+router.delete('/hoi-ai/:id(\\d+)', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await xoaLuotHoi(req.userId!, { id: Number(req.params.id) }) }); } catch (e) { next(e); }
+});
+router.delete('/hoi-ai/cau/:khoa([0-9a-f]{32})', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await xoaLuotHoi(req.userId!, { khoa: req.params.khoa }) }); } catch (e) { next(e); }
 });
 
 // ── Bình luận theo câu hỏi — mở cho mọi tài khoản, không cần Pro ────────
@@ -496,6 +517,13 @@ router.get('/attempts/:attemptId/phong', authenticate, async (req, res: Response
 router.post('/attempts/:attemptId/phong/kiem', authenticate, async (req, res: Response<ApiResponse>, next) => {
   try { res.json({ success: true, data: await kiemPhong(Number(req.params.attemptId), req.userId!, Number(req.body?.cauId), req.body?.chon) }); } catch (e) { next(e); }
 });
+// Phòng ôn cùng CuongMini: chép và dịch một câu ảnh (kết quả dùng chung), làm lại câu đã xem đáp án.
+router.post('/attempts/:attemptId/phong/dich', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await dichPhong(Number(req.params.attemptId), req.userId!, Number(req.body?.cauId)) }); } catch (e) { next(e); }
+});
+router.post('/attempts/:attemptId/phong/lai', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await lamLaiCau(Number(req.params.attemptId), req.userId!, req.body?.cauIds) }); } catch (e) { next(e); }
+});
 router.post('/attempts/:attemptId/phong/nop', authenticate, async (req, res: Response<ApiResponse>, next) => {
   try { res.json({ success: true, data: await nopPhong(Number(req.params.attemptId), req.userId!, req.body ?? {}) }); } catch (e) { next(e); }
 });
@@ -508,6 +536,11 @@ router.post('/attempts/:attemptId/luu-cau-sai', authenticate, async (req, res: R
 router.get('/attempts/:attemptId', authenticate, async (req, res: Response<ApiResponse>, next) => {
   try {
     const data = await examSvc.buildReview(Number(req.params.attemptId), req.userId!);
+    if (data.attempt.status !== 'IN_PROGRESS') {
+      const d = data as unknown as { questions: Array<{ id: number; chiAnh?: boolean; banChu?: unknown }>; mock?: { courseCode?: string } | null; course?: { courseCode?: string | null } | null };
+      const chu = await themBanChu(d.questions.map((q) => ({ q, ma: d.mock?.courseCode ?? d.course?.courseCode })));
+      for (const q of d.questions) if (chu.has(q.id)) q.banChu = chu.get(q.id);
+    }
     res.json({ success: true, data });
   } catch (e) { next(e); }
 });
@@ -725,7 +758,10 @@ router.put('/questions/:questionId/bookmark-note', authenticate, async (req, res
 
 // My saved questions (notebook — grouped by semester → subject on the client).
 router.get('/bookmarks/questions', authenticate, async (req, res: Response<ApiResponse>, next) => {
-  try { res.json({ success: true, data: await examSvc.listMyQuestionBookmarks(req.userId!) }); }
+  try {
+    const ds = await examSvc.listMyQuestionBookmarks(req.userId!); const chu = await themBanChu(ds.map((b) => ({ q: b.question, ma: b.course?.courseCode })));
+    res.json({ success: true, data: ds.map((b) => (chu.has(b.question.id) ? { ...b, question: { ...b.question, banChu: chu.get(b.question.id) } } : b)) });
+  }
   catch (e) { next(e); }
 });
 

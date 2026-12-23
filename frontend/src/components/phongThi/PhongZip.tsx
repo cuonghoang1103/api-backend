@@ -17,6 +17,9 @@ import { bangGio } from '@/lib/phongThi/luot';
 import { giaiMaThucThe, pickLang, sanitizeHtml } from '@/lib/utils';
 import { useNguCanhTrang } from '@/store/nguCanhTrangStore';
 import CongCuPhong, { NutThoat, TenDe, type TenGon, useCoChu } from './CongCuPhong';
+import HaiNgu, { ThanhNgu, useHaiNgu } from './HaiNgu';
+import SoanMa, { TEN_TEP, type TepMa } from './soanMa/SoanMa';
+import { taoZip } from '@/components/code-lab/zipNho';
 import TrangDeAnh from './TrangDeAnh';
 import { chu, dem, diem1, Hop, ten, type L } from './dungChung';
 import g from './goc.module.css';
@@ -37,6 +40,25 @@ export default function PhongZip({ luot, L, duongThoat, tieuDe, tenGon }: { luot
   const [keo, setKeo] = useState(false); const [dangNop, setDangNop] = useState(false); const [tienDo, setTienDo] = useState(0);
   const [chon, setChon] = useState<Chon>({}); const [dangLuu, setDangLuu] = useState(false); const [dangCham, setDangCham] = useState<string | null>(null); const [dangAi, setDangAi] = useState(false);
   const [hoi, setHoi] = useState<'nop' | 'thoat' | null>(null);
+  const [ngu, datNgu] = useHaiNgu();
+  // Đề có sẵn tệp khởi đầu dạng chữ: gõ ngay trong phòng được, lúc nộp máy tự gói thành .zip rồi đi đúng đường nộp cũ.
+  const [tep, setTep] = useState<TepMa[] | null>(null); const khoaMa = `pt-zip-${luot}`;
+  useEffect(() => { if (!tep) return; const h = setTimeout(() => { try { localStorage.setItem(khoaMa, JSON.stringify(tep)); } catch { /* đầy: vẫn còn trong trang */ } }, 500); return () => clearTimeout(h); }, [tep, khoaMa]);
+  const coSoan = !!d && (!!d.paper.given?.files.length || !!d.ngon);
+  const moSoan = (b: boolean) => {
+    if (!b) { setTep(null); try { localStorage.removeItem(`${khoaMa}-mo`); } catch { /* bỏ qua */ } return; }
+    let cu: TepMa[] | null = null; try { cu = JSON.parse(localStorage.getItem(khoaMa) || 'null') as TepMa[] | null; localStorage.setItem(`${khoaMa}-mo`, '1'); } catch { /* bỏ qua */ }
+    const given = (d?.paper.given?.files ?? []).map((f) => ({ ten: f.name.replace(/^\/+/, ''), ma: f.code }));
+    setTep(cu?.length ? cu : given.length ? given : [{ ten: d?.loaiPe === 'chung' ? TEN_TEP[d?.ngon ?? ''] ?? 'main.txt' : 'src/App.js', ma: '' }]);
+  };
+  useEffect(() => { if (d && coSoan && d.attempt.status === 'IN_PROGRESS') try { if (localStorage.getItem(`${khoaMa}-mo`)) moSoan(true); } catch { /* bỏ qua */ } }, [d?.attempt.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const goiMa = async () => {
+    if (!tep || !d) return;
+    if (!tep.some((x) => x.ma.trim())) { toast.error(t('Bạn chưa gõ mã nào.', 'You have not written any code yet.')); return; }
+    const ds = tep.map((x) => ({ name: x.ten, code: x.ma }));
+    if (d.loaiPe !== 'chung' && !tep.some((x) => x.ten === 'package.json')) ds.push({ name: 'package.json', code: '{\n  "name": "pe",\n  "private": true\n}\n' });
+    await chonFile(new File([taoZip(ds)], 'bai-lam.zip', { type: 'application/zip' })); setHoi('nop');
+  };
   const lech = useRef(0); const baoHet = useRef(false); const [con, setCon] = useState(0);
   useNguCanhTrang({ loai: 'thi-that', tieuDe: tieuDe || 'PE', chan: d?.attempt.mode === 'MOCK_EXAM' && d?.attempt.status === 'IN_PROGRESS' });
 
@@ -60,14 +82,14 @@ export default function PhongZip({ luot, L, duongThoat, tieuDe, tenGon }: { luot
     if (!d || !file || !kiem || kiem.loi.length) return;
     setHoi(null); setDangNop(true); setTienDo(0);
     try { await examMockApi.submitPe(luot, file, Math.max(0, Math.floor((Date.now() + lech.current - new Date(d.attempt.startedAt).getTime()) / 1000)), setTienDo); toast.success(t('Đã nộp bài', 'Submitted')); await nap(); }
-    catch (e) { toast.error(loiCua(e, t('Nộp bài chưa được. Thử lại nhé.', 'Could not submit. Please try again.'))); } finally { setDangNop(false); }
+    catch (e) { toast.error(loiCua(e, t('Nộp bài chưa được. Thử lại nhé.', 'Could not submit. Please try again.'), L)); } finally { setDangNop(false); }
   };
   const taiGiven = () => {
     if (!d?.paper.given) return;
     const u = URL.createObjectURL(dungGivenZip(d.paper.given, d.paper.attachmentName || 'given.zip')); const a = document.createElement('a');
     a.href = u; a.download = d.paper.attachmentName || 'given.zip'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 4000);
   };
-  const luuTuCham = async () => { setDangLuu(true); try { await examMockApi.selfCheck(luot, chon); toast.success(t('Đã lưu điểm tự chấm', 'Self-check saved')); await nap(); } catch (e) { toast.error(loiCua(e, t('Chưa lưu được điểm', 'Could not save the marks'))); } finally { setDangLuu(false); } };
+  const luuTuCham = async () => { setDangLuu(true); try { await examMockApi.selfCheck(luot, chon); toast.success(t('Đã lưu điểm tự chấm', 'Self-check saved')); await nap(); } catch (e) { toast.error(loiCua(e, t('Chưa lưu được điểm', 'Could not save the marks'), L)); } finally { setDangLuu(false); } };
   const chamMay = async () => {
     if (!d?.paper.exerciseId || !file || !kiem || kiem.goc == null) return;
     setDangCham(t('Đang đọc file .zip', 'Reading the .zip'));
@@ -80,7 +102,7 @@ export default function PhongZip({ luot, L, duongThoat, tieuDe, tenGon }: { luot
       toast.success(t(`Máy chấm: đạt ${kq.dat} trên ${kq.tong} phép kiểm`, `Grader: ${kq.dat} of ${kq.tong} checks passed`)); await nap();
     } catch (e) { toast.error(loiCua(e, (e as Error)?.message || t('Máy chấm chưa chạy được', 'The grader could not run'))); } finally { setDangCham(null); }
   };
-  const goiAi = async () => { setDangAi(true); try { await examMockApi.aiReview(luot); await nap(); } catch (e) { toast.error(loiCua(e, t('AI chưa nhận xét được. Thử lại nhé.', 'AI review failed. Please try again.'))); } finally { setDangAi(false); } };
+  const goiAi = async () => { setDangAi(true); try { await examMockApi.aiReview(luot); await nap(); } catch (e) { toast.error(loiCua(e, t('AI chưa nhận xét được. Thử lại nhé.', 'AI review failed. Please try again.'), L)); } finally { setDangAi(false); } };
 
   const tam = useMemo(() => {
     if (!d) return 0; let raw = 0; let max = 0;
@@ -100,18 +122,25 @@ export default function PhongZip({ luot, L, duongThoat, tieuDe, tenGon }: { luot
         <TenDe dai={tieuDe} gon={tenGon} tienDo={dangThi ? t(`Đạt từ ${diem1(p.diemDat, L)} trên ${p.thangDiem}`, `Pass mark ${diem1(p.diemDat, L)} of ${p.thangDiem}`) : t('Đã nộp', 'Submitted')} tienDoGon={!dangThi ? t('đã nộp', 'handed in') : tenGon?.ky ? '' : t(`Đạt từ ${diem1(p.diemDat, L)}`, `Pass ${diem1(p.diemDat, L)}`)} />
         {hetHan && <div className={s.gio} role="timer" data-gap={con < 300_000}>{bangGio(con)}</div>}
         <CongCuPhong L={L} co={co} datCo={datCo} />
-        {dangThi && the !== 'nop' && <button type="button" className={g.chinh} onClick={() => setThe('nop')}>{t('Nộp bài', 'Submit')}</button>}
+        {dangThi && (the !== 'nop' || tep) && <button type="button" className={g.chinh} disabled={dangNop} onClick={() => (tep ? void goiMa() : setThe('nop'))}>{t('Nộp bài', 'Submit')}</button>}
       </header>
       <div className={s.vach} />
-      <div className={s.than} style={{ gridTemplateColumns: 'minmax(0,1fr)' }}><main className={s.cau}><div className={s.cot}>
+      <div className={s.than} data-doi={dangThi && !!tep} style={dangThi && tep ? undefined : { gridTemplateColumns: 'minmax(0,1fr)' }}><main className={s.cau}><div className={s.cot}>
         {dangThi ? (<>
+          {d.attempt.mode === 'MOCK_PRACTICE' && <ThanhNgu L={L} v={ngu} dat={datNgu} coVi={false} />}
+          {coSoan && (
+            <div className={s.xem} role="group" aria-label={t('Nơi làm bài', 'Where to work')} style={{ width: 'fit-content', marginBottom: 18 }}>
+              <button type="button" aria-pressed={!tep} onClick={() => moSoan(false)}>{t('Làm trên máy, nộp .zip', 'On my computer')}</button>
+              <button type="button" aria-pressed={!!tep} onClick={() => moSoan(true)}>{t('Gõ mã tại đây', 'Code here')}</button>
+            </div>
+          )}
           <div className={z.the} role="tablist" aria-label={t('Phần của đề', 'Paper sections')}>{cacThe.map(([k, n]) => <button key={k} type="button" role="tab" aria-selected={the === k} onClick={() => setThe(k)}>{n}</button>)}</div>
           {the === 'de' && (<>
             <div className={s.chinhCau}>
               {p.cau.length > 1 && p.cau.map((c, k) => <button key={c.id} type="button" className={g.phu} data-bat={k === cauI} aria-pressed={k === cauI} onClick={() => setCauI(k)}>{t(`Câu ${k + 1}, ${c.points} điểm`, `Task ${k + 1}, ${dem(c.points, 'mark')}`)}</button>)}
               {nutGiven}
             </div>
-            <div className={s.chu} style={{ fontSize: 'calc(16.5px * var(--co, 1))' }}><ExamRichContent key={cau.id} html={gapMayCham(cau.prompt, L === 'vi')} L={L} /></div>
+            <div className={s.chu} style={{ fontSize: 'calc(16.5px * var(--co, 1))' }}>{d.attempt.mode === 'MOCK_PRACTICE' ? <HaiNgu key={cau.id} html={gapMayCham(cau.prompt, L === 'vi')} muc={ngu.muc} /> : <ExamRichContent key={cau.id} html={gapMayCham(cau.prompt, L === 'vi')} L={L} />}</div>
             {cau.imageUrl && <div style={{ marginTop: 16 }}><TrangDeAnh key={cau.id} url={cau.imageUrl} so={cauI + 1} L={L} /></div>}
           </>)}
           {the === 'chuan-bi' && <section className={z.o}><h2>{t('Chuẩn bị môi trường', 'Set up your machine')}</h2>{nutGiven}<ol>{d.huongDanMoiTruong.map((b, k) => <li key={k} dangerouslySetInnerHTML={{ __html: sanitizeHtml(pickLang(b, L)) }} />)}</ol></section>}
@@ -132,7 +161,14 @@ export default function PhongZip({ luot, L, duongThoat, tieuDe, tenGon }: { luot
             </section>
           )}
         </>) : <SauNop d={d} L={L} chon={chon} setChon={setChon} tam={tam} luuTuCham={() => void luuTuCham()} dangLuu={dangLuu} chamMay={() => void chamMay()} dangCham={dangCham} file={file} kiem={kiem} chonFile={(f) => void chonFile(f)} goiAi={() => void goiAi()} dangAi={dangAi} luot={luot} duongThoat={duongThoat} />}
-      </div></main></div>
+      </div></main>
+        {dangThi && tep && (
+          <section className={s.soan} aria-label={t('Bài làm', 'Your code')}>
+            <SoanMa L={L} tep={tep} doi={setTep} ngon={d.ngon ?? 'javascript'} nhan={t('Mã nguồn bài làm', 'Your source code')} cao={Math.max(360, window.innerHeight - 300)} />
+            <p className={s.nhan}>{d.paper.coMayCham ? t('Mã tự giữ trên máy này. Nộp xong, máy chấm chạy được ngay trong trình duyệt.', 'Your code is kept on this device. After you submit, the grader runs in your browser.') : t('Mã tự giữ trên máy này. Khi nộp, mọi tệp được gói thành một file .zip.', 'Your code is kept on this device. Submitting packs every file into one .zip.')}</p>
+          </section>
+        )}
+      </div>
       {hoi && (
         <Hop nhan={hoi === 'nop' ? t('Nộp bài', 'Submit') : t('Thoát phòng thi', 'Leave the room')} dong={() => setHoi(null)} nhanDong={t('Đóng', 'Close')}>
           <h2>{hoi === 'nop' ? t('Nộp bài?', 'Submit your work?') : t('Thoát phòng thi?', 'Leave the room?')}</h2>

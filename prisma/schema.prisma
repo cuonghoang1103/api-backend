@@ -556,6 +556,8 @@ model User {
   longTiengMaKetNoi        LongTiengMaKetNoi[]       @relation("LongTiengMaKetNoiNguoi")
   lessonSoTay              LessonSoTay[]
 
+  examAiTurns ExamAiTurn[]
+
   @@index([email], name: "idx_users_email")
   @@map("users")
 }
@@ -1203,6 +1205,8 @@ model Course {
   duAnLuaChon  CourseProjectChoice[]
   duAnMoc      CourseProjectMilestone[]
   duAnBaoVe    CourseProjectDefence[]
+
+  examAiTurns ExamAiTurn[]
 
   @@index([categoryId], name: "idx_courses_category")
   @@index([instructorId], name: "idx_courses_instructor")
@@ -1875,6 +1879,8 @@ model Exam {
   questionBookmarks ExamQuestionBookmark[]
   comments          ExamQuestionComment[]
 
+  aiTurns ExamAiTurn[]
+
   @@index([courseId], name: "idx_exams_course")
   @@index([courseId, kind], name: "idx_exams_course_kind")
   @@index([isPublished], name: "idx_exams_published")
@@ -2021,6 +2027,35 @@ model ExamBookmark {
 // A student saving a single question they found hard/interesting, with an
 // optional personal note. Auto-foldered by semester → subject on the client
 // via the denormalized examId → course. ("Sổ tay ôn tập" — câu đã lưu.)
+/// Lịch sử hỏi CuongMini theo từng câu, riêng của từng người (23/12/2026). Khác bình luận của bot `cuongmini` (dùng chung):
+/// bảng này không bao giờ trả cho người khác. `questionKey` băm từ nội dung câu, vì seed lại đề thì câu đổi id; câu quiz Academy
+/// trong đề trộn có `questionId` âm nên không có khoá ngoại.
+model ExamAiTurn {
+  id           Int      @id @default(autoincrement())
+  userId       Int      @map("user_id")
+  courseId     Int?     @map("course_id")
+  examId       Int?     @map("exam_id")
+  questionId   Int      @map("question_id")
+  questionKey  String   @map("question_key") @db.VarChar(32)
+  questionText String   @map("question_text") @db.Text
+  imageUrl     String?  @map("image_url") @db.VarChar(1000)
+  mode         String   @db.VarChar(24)
+  ask          String?  @db.Text
+  answer       String   @db.Text
+  lang         String   @default("vi") @db.VarChar(2)
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course? @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  exam   Exam?   @relation(fields: [examId], references: [id], onDelete: SetNull)
+
+  @@index([userId, questionKey], map: "idx_exam_ai_turns_user_key")
+  @@index([userId, courseId, id], map: "idx_exam_ai_turns_user_course")
+  @@index([courseId], map: "idx_exam_ai_turns_course")
+  @@index([examId], map: "idx_exam_ai_turns_exam")
+  @@map("exam_ai_turns")
+}
+
 model ExamQuestionBookmark {
   id         Int      @id @default(autoincrement())
   userId     Int      @map("user_id")

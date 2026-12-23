@@ -22,7 +22,8 @@ import { chupDe, dungAnhChup, ghepLuotCu, lichSuDe, type KetQuaCau } from './exa
 import './exam/anhDe.js';
 import { chuanCauAnh, chuanDeAnh, duDeCham, kieuDe, laCauAnh, soPhaiChon, tinhDapAn } from './exam/deAnh.js';
 import { biAn, deHien } from './exam/deAn.js';
-import { diemDat, diemDatCuaLuot, hocKyDe, loaiDe, nhanDe } from './exam/loaiDe.js';
+import { chanDeDangThi, deDangThi } from './exam/khoaDeDangThi.js';
+import { diemDat, diemDatCuaLuot, hocKyDe, loaiDe, ngonMon, nhanDe } from './exam/loaiDe.js';
 
 // ── Shapes ────────────────────────────────────────────────────────────
 export type ExamKind = 'FE' | 'PE';
@@ -183,6 +184,8 @@ export async function getExamForTaking(examId: number, userId?: number) {
     course: exam.course ? { courseCode: exam.course.courseCode, title: exam.course.title, slug: exam.course.slug } : null,
     my,
     peTaiPea,
+    // Làm trên máy (hoặc gõ mã tại phòng) rồi nộp .zip, thay vì gõ bài viết.
+    peZip: exam.kind === 'PE' && loaiDe(tho) === 'PE' && (exam.peType === 'CODE' || !!peTaiPea || !!ngonMon(exam.course?.courseCode)),
     ...dapAnDe(exam),
     questions: traDeChoNguoiLam(exam, exam.course?.courseCode),
   };
@@ -243,6 +246,8 @@ export async function startAttempt(examId: number, userId: number, aiAssisted = 
   const exam = chuanDeAnh(tho, tho.course?.courseCode);
   if (!exam.questions.length) throw new AppError('Đề này chưa có câu hỏi.', 400);
   const { chiLuyen } = dapAnDe(exam);
+  // Phòng CuongMini cho xem đáp án ngay ⇒ không mở được khi đang thi tính giờ chính đề này.
+  if (aiAssisted) await chanDeDangThi(userId, examId);
 
   // "Start Exam with CuongMini" is open to every account (20/09/2026 —
   // người dùng đổi ý: mọi tài khoản vào phòng CuongMini được, chỉ CHAT/hỏi
@@ -672,16 +677,19 @@ export async function listMyQuestionBookmarks(userId: number) {
       },
     },
   });
-  return rows.map((b0) => ({ ...b0, question: chuanCauAnh(b0.question, b0.exam, b0.exam.course?.courseCode) })).map((b) => ({
+  // Câu của đề đang thi tính giờ chưa nộp: vẫn thấy đề, chưa thấy đáp án.
+  const dangThi = rows.length ? await deDangThi(userId) : null;
+  return rows.map((b0) => ({ ...b0, khoa: !!dangThi?.coCau({ ...b0.question, examId: b0.examId }), question: chuanCauAnh(b0.question, b0.exam, b0.exam.course?.courseCode) })).map((b) => ({
+    khoa: b.khoa,
     id: b.id, note: b.note, createdAt: b.createdAt, questionId: b.questionId, examId: b.examId,
     question: {
       chiAnh: b.question.chiAnh, so: b.question.sortOrder + 1,
       id: b.question.id, kind: b.question.kind, points: num(b.question.points),
       prompt: b.question.prompt, imageUrl: b.question.imageUrl,
       options: Array.isArray(b.question.options) ? b.question.options : null,
-      correctIndexes: Array.isArray(b.question.correctIndexes) ? b.question.correctIndexes : [],
-      explanation: b.question.explanation, language: b.question.language,
-      sampleSolution: b.question.sampleSolution, expectedOutput: b.question.expectedOutput,
+      correctIndexes: !b.khoa && Array.isArray(b.question.correctIndexes) ? b.question.correctIndexes : [],
+      explanation: b.khoa ? null : b.question.explanation, language: b.question.language,
+      sampleSolution: b.khoa ? null : b.question.sampleSolution, expectedOutput: b.question.expectedOutput,
     },
     exam: { id: b.exam.id, kind: b.exam.kind, peType: b.exam.peType, title: b.exam.title, code: b.exam.code, courseId: b.exam.courseId, loai: loaiDe(b.exam), ky: hocKyDe(b.exam)?.ky ?? null, nhan: nhanDe(b.exam) },
     course: b.exam.course ? { title: b.exam.course.title, slug: b.exam.course.slug, courseCode: b.exam.course.courseCode } : null,

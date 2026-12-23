@@ -16,11 +16,12 @@ import { useAuthStore } from '@/store/authStore';
 import { anhMon, chu, dem, diem1, ghiDiaChi, Hop, MAU_NHOM, ten, TEN_NHOM, useNhoCuon, type L } from './dungChung';
 import LichSuThi from './LichSuThi';
 import SoTayThi from './SoTayThi';
+import DaHoiThi from './DaHoiThi';
 import SapThi, { type CuaToi } from './SapThi';
 import g from './goc.module.css';
 import s from './trangMonThi.module.css';
 
-type Muc = 'mon' | 'lich-su' | 'so-tay';
+type Muc = 'mon' | 'lich-su' | 'so-tay' | 'da-hoi';
 type Ct = 'nganh' | 'fptu' | 'web';
 type Co = '' | 'fe' | 'pe' | 'pt';
 const NHOM = Object.keys(TEN_NHOM) as NhomMon[];
@@ -36,7 +37,7 @@ export default function TrangMonThi() {
   const t = chu(L);
   const dangNhap = useAuthStore((x) => x.isAuthenticated);
 
-  const [muc, setMuc] = useState<Muc>(() => { const m = sp.get('muc'); return m === 'lich-su' || m === 'so-tay' ? m : 'mon'; });
+  const [muc, setMuc] = useState<Muc>(() => { const m = sp.get('muc'); return m === 'lich-su' || m === 'so-tay' || m === 'da-hoi' ? m : 'mon'; });
   const [q, setQ] = useState(sp.get('q') ?? '');
   const [ky, setKy] = useState(Number(sp.get('ky')) || 0);
   const [nhom, setNhom] = useState<NhomMon | ''>(() => (NHOM.includes(sp.get('nhom') as NhomMon) ? sp.get('nhom') as NhomMon : ''));
@@ -137,7 +138,7 @@ export default function TrangMonThi() {
     if (!m.coTron) { router.push(`/exam/${m.ma}`); return; }
     setDangMo(true);
     try { const r = await examMockApi.startFe(m.ma, { cheDo: 'thi' }); router.push(`/exam/phong/${r.data.data.attemptId}`); }
-    catch (e) { setDangMo(false); toast.error(loiCua(e, t('Chưa mở được đề. Thử lại nhé.', 'Could not open a paper. Please try again.'))); }
+    catch (e) { setDangMo(false); toast.error(loiCua(e, t('Chưa mở được đề. Thử lại nhé.', 'Could not open a paper. Please try again.'), L)); }
   };
 
   const the = (m: (typeof chuan)[number]) => ({
@@ -151,7 +152,7 @@ export default function TrangMonThi() {
         <header className={s.dau}>
           <h1>{t('Phòng thi', 'Exam Room')}</h1>
           <nav className={s.the} aria-label={t('Phần của phòng thi', 'Exam Room sections')}>
-            {([['mon', t('Môn thi', 'Courses')], ['lich-su', t('Lịch sử', 'History')], ['so-tay', t('Sổ tay', 'Notebook')]] as Array<[Muc, string]>).map(([k, n]) => (
+            {([['mon', t('Môn thi', 'Courses')], ['lich-su', t('Lịch sử', 'History')], ['so-tay', t('Sổ tay', 'Notebook')], ['da-hoi', t('Đã hỏi', 'Asked')]] as Array<[Muc, string]>).map(([k, n]) => (
               <button key={k} type="button" aria-current={muc === k ? 'page' : undefined} onClick={() => setMuc(k)}>{n}</button>
             ))}
           </nav>
@@ -159,6 +160,7 @@ export default function TrangMonThi() {
 
         {muc === 'lich-su' && <LichSuThi L={L} mon={chuan} />}
         {muc === 'so-tay' && <SoTayThi L={L} />}
+        {muc === 'da-hoi' && <DaHoiThi L={L} />}
         {muc === 'mon' && (<>
           <div className={s.timk}>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>

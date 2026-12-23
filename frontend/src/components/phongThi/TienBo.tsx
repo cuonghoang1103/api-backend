@@ -41,7 +41,7 @@ export default function TienBo({ L, hist, cloTen, dangNhap, ma, luyen, dangTao, 
         {yeu.map((c) => (
           <div key={c.khoa} className={s.de} style={{ gridTemplateColumns: 'minmax(0,1fr) auto' }}>
             <div><h3>{tenChuong(c.ten, L)}</h3><p>{t(`Đúng ${c.dung} trên ${c.tong} câu`, `${c.dung} of ${c.tong} right`)}</p></div>
-            {coNhom.has(c.khoa) && <button type="button" className={g.phu} disabled={dangTao} onClick={() => luyen(c.khoa)}>{t('Luyện 10 câu', 'Practise 10')}</button>}
+            {coNhom.has(c.khoa) && <button type="button" className={g.phu} disabled={dangTao} onClick={() => luyen(c.khoa)}>{t('Ôn 10 câu', 'Study 10')}</button>}
           </div>
         ))}
       </>)}
@@ -54,7 +54,7 @@ export default function TienBo({ L, hist, cloTen, dangNhap, ma, luyen, dangTao, 
       <h3 className={s.muc}>{t(`${hist.luot.length} lượt đã làm`, dem(hist.luot.length, 'attempt'))}</h3>
       {[...hist.luot].reverse().map((l) => (
         <div key={l.id} className={s.de} style={{ gridTemplateColumns: 'minmax(0,1fr) auto auto' }}>
-          <div><h3>{ten(l.tieuDe, L)}</h3><p>{[l.mode === 'MOCK_PRACTICE' ? t('Luyện', 'Practice') : t('Thi', 'Exam'), l.at ? ngayNgan(l.at, L) : ''].filter(Boolean).join(', ')}</p></div>
+          <div><h3>{ten(l.tieuDe, L)}</h3><p>{[l.mode === 'MOCK_PRACTICE' ? t('Ôn', 'Study') : t('Thi', 'Exam'), l.at ? ngayNgan(l.at, L) : ''].filter(Boolean).join(', ')}</p></div>
           <span className={s.dm} style={{ display: 'inline-flex' }} data-dat={l.score == null ? undefined : l.passed === true}>{l.score != null ? `${diem1(l.score, L)}${l.maxScore && l.maxScore !== 10 ? `/${l.maxScore}` : ''}` : ''}</span>
           <Link className={g.phu} href={`/exam/attempt/${l.id}`}>{t('Xem lại', 'Review')}</Link>
         </div>

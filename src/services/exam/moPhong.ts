@@ -60,6 +60,8 @@ export interface PaperFe {
   thangDiem: number;
   diemDat: number;
   cau: CauPaper[];
+  /** Lượt ôn lại các câu đã chọn (câu sai, câu trong sổ tay). */
+  onLai?: boolean;
 }
 
 export interface TieuChiPe { id: string; criterion: string; maxScore: number }

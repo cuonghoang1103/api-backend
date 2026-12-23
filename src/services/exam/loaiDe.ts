@@ -130,3 +130,11 @@ export function diemDatCuaLuot(tongDiem: number, diem: number | null, dat: boole
   if (dat === true && diem != null && diem < chuan) return Math.round((Number(tongDiem) || 10) * 40) / 100;
   return chuan;
 }
+
+/** Môn có đề thực hành là viết mã ⇒ ngôn ngữ mặc định. Đề ảnh của các môn này làm trên máy rồi nộp .zip, hoặc gõ mã tại phòng, không phải gõ bài luận. */
+const NGON_MON: Record<string, string> = {
+  PRF192: 'c', PRF193: 'c', PCP291: 'cpp', CSD201: 'java', CSD202: 'cpp', CSD203: 'python', PRO192: 'java', PFP191: 'python', PRP201C: 'python', APO201C: 'python',
+  PRJ301: 'java', PRJ302: 'java', HSF302: 'java', SBA301: 'java', PRN212: 'csharp', PRN222: 'csharp', PRN232: 'csharp', PRU213: 'csharp', DBI202: 'sql',
+  SDN302: 'javascript', MMA301: 'javascript', FER202: 'javascript', WED201C: 'html',
+};
+export const ngonMon = (ma: string | null | undefined): string | null => NGON_MON[String(ma ?? '').toUpperCase()] ?? null;

@@ -8,9 +8,12 @@ import toast from 'react-hot-toast';
 import ExamQuestionComments from '@/app/exam/ExamQuestionComments';
 import ExamRichContent from '@/app/exam/ExamRichContent';
 import { useNgonNguDe } from '@/app/exam/useNgonNguDe';
-import { examApi } from '@/lib/api';
-import { loiCua, phongThiApi } from '@/lib/phongThi/api';
+import { examApi, examMockApi } from '@/lib/api';
+import { loiCua, phongThiApi, type BanChu, type LuotHoi } from '@/lib/phongThi/api';
+import DaHoiCau from './DaHoiCau';
 import { giaiMaThucThe, pickLang } from '@/lib/utils';
+import type { MucNgu } from '@/lib/phongThi/haiNgu';
+import HaiNgu, { ThanhNgu, useHaiNgu } from './HaiNgu';
 import TrangDeAnh from './TrangDeAnh';
 import { chiChuCai, chu, dem, diem1, ngayGio, ten, thoiLuong, type L } from './dungChung';
 import { BaoSai, loiVeDapAn } from './ThamKhao';
@@ -20,7 +23,7 @@ import s from './ketQua.module.css';
 
 interface Cau {
   id: number; kind: string; points: number; prompt: string; imageUrl: string | null; options: { text: string }[] | null; correctIndexes: number[]; explanation: string | null;
-  sampleSolution: string | null; expectedOutput: string | null; myAnswer: unknown; bookmarked?: boolean; bookmarkNote?: string | null; canSave?: boolean; chiAnh?: boolean;
+  sampleSolution: string | null; expectedOutput: string | null; myAnswer: unknown; bookmarked?: boolean; bookmarkNote?: string | null; canSave?: boolean; chiAnh?: boolean; banChu?: BanChu | null;
   khongKhoiPhuc?: boolean; banCu?: boolean; suaDapAn?: boolean; chapter?: { title: string; clo: string[] };
 }
 interface Muc { khoa: string; ten: string; dung: number; tong: number; tiLe: number }
@@ -41,7 +44,8 @@ export default function KetQuaThi({ luot }: { luot: number }) {
   const [d, setD] = useState<KetQua | null>(null); const [loi, setLoi] = useState(false);
   const [loc, setLoc] = useState<Loc>('tat-ca');
   const [luuDe, setLuuDe] = useState(false); const [luu, setLuu] = useState<Record<number, { on: boolean; ghi: string }>>({});
-  const [dangLuu, setDangLuu] = useState(false);
+  const [dangLuu, setDangLuu] = useState(false); const [daHoi, setDaHoi] = useState<Record<string, LuotHoi[]>>({}); useEffect(() => { phongThiApi.hoiCuaLuot(luot).then((r) => setDaHoi(r.data.data)).catch(() => {}); }, [luot]);
+  const [dangMoOn, setDangMoOn] = useState(false); const [ngu, datNgu] = useHaiNgu();
 
   useEffect(() => {
     let song = true;
@@ -74,12 +78,18 @@ export default function KetQuaThi({ luot }: { luot: number }) {
   const hien = tt.map((x, i) => ({ ...x, i })).filter((x) => loc === 'tat-ca' || (loc === 'sai' ? x.dung === false : loc === 'bo-trong' ? x.trong : luu[x.q.id]?.on));
   const deGoc = d.mock ? exam.deThatId : exam.id; const lai = deGoc ? `/exam/${deGoc}` : `/exam/${ma}`;
 
-  const doiLuuDe = async () => { try { const r = await examApi.toggleExamBookmark(exam.id); setLuuDe(r.data.data.bookmarked); toast.success(r.data.data.bookmarked ? t('Đã lưu đề vào sổ tay', 'Paper saved to your notebook') : t('Đã bỏ lưu đề', 'Paper removed')); } catch (e) { toast.error(loiCua(e, t('Chưa lưu được đề', 'Could not save the paper'))); } };
-  const doiLuuCau = async (id: number) => { try { const r = await examApi.toggleQuestionBookmark(id, luu[id]?.ghi || undefined); setLuu((x) => ({ ...x, [id]: { on: r.data.data.bookmarked, ghi: x[id]?.ghi ?? '' } })); toast.success(r.data.data.bookmarked ? t('Đã lưu câu vào sổ tay', 'Question saved') : t('Đã bỏ câu khỏi sổ tay', 'Question removed')); } catch (e) { toast.error(loiCua(e, t('Chưa lưu được câu', 'Could not save the question'))); } };
+  const doiLuuDe = async () => { try { const r = await examApi.toggleExamBookmark(exam.id); setLuuDe(r.data.data.bookmarked); toast.success(r.data.data.bookmarked ? t('Đã lưu đề vào sổ tay', 'Paper saved to your notebook') : t('Đã bỏ lưu đề', 'Paper removed')); } catch (e) { toast.error(loiCua(e, t('Chưa lưu được đề', 'Could not save the paper'), L)); } };
+  const doiLuuCau = async (id: number) => { try { const r = await examApi.toggleQuestionBookmark(id, luu[id]?.ghi || undefined); setLuu((x) => ({ ...x, [id]: { on: r.data.data.bookmarked, ghi: x[id]?.ghi ?? '' } })); toast.success(r.data.data.bookmarked ? t('Đã lưu câu vào sổ tay', 'Question saved') : t('Đã bỏ câu khỏi sổ tay', 'Question removed')); } catch (e) { toast.error(loiCua(e, t('Chưa lưu được câu', 'Could not save the question'), L)); } };
+  const cauOn = tt.filter((x) => x.dung === false && x.q.kind === 'MCQ' && !x.q.banCu && !x.q.khongKhoiPhuc).map((x) => x.q.id).slice(0, 100);
+  const onLai = async () => {
+    setDangMoOn(true);
+    try { router.push(`/exam/phong/${(await examMockApi.startFe(ma, { cheDo: 'cuongmini', cauIds: cauOn })).data.data.attemptId}`); }
+    catch (e) { setDangMoOn(false); toast.error(loiCua(e, t('Chưa mở được phòng ôn. Thử lại nhé.', 'Could not open the study room. Please try again.'), L)); }
+  };
   const luuHet = async () => {
     setDangLuu(true);
     try { const r = (await phongThiApi.luuCauSai(luot)).data.data; setLuu((x) => ({ ...x, ...Object.fromEntries(r.cauIds.map((id) => [id, { on: true, ghi: x[id]?.ghi ?? '' }])) })); toast.success(r.them ? t(`Đã đưa ${r.them} câu vào sổ tay`, `${dem(r.them, 'question')} added to your notebook`) : t('Các câu này đã có trong sổ tay', 'These are already in your notebook')); }
-    catch (e) { toast.error(loiCua(e, t('Chưa lưu được. Thử lại nhé.', 'Could not save. Please try again.'))); } finally { setDangLuu(false); }
+    catch (e) { toast.error(loiCua(e, t('Chưa lưu được. Thử lại nhé.', 'Could not save. Please try again.'), L)); } finally { setDangLuu(false); }
   };
 
   return (
@@ -98,6 +108,7 @@ export default function KetQuaThi({ luot }: { luot: number }) {
         <div className={s.nut}>
           <Link className={g.chinh} href={lai}>{deGoc ? t('Làm lại đề này', 'Retake this paper') : t('Tạo đề mới', 'Create a new paper')}</Link>
           {soLuuDuoc > 0 && <button type="button" className={g.phu} disabled={dangLuu} onClick={() => void luuHet()}>{dangLuu ? t('Đang lưu', 'Saving') : t(`Đưa ${soLuuDuoc} câu sai vào sổ tay`, `Save ${dem(soLuuDuoc, 'wrong answer')} to notebook`)}</button>}
+          {cauOn.length > 0 && <button type="button" className={g.phu} disabled={dangMoOn} onClick={() => void onLai()}>{dangMoOn ? t('Đang mở phòng ôn', 'Opening') : t(`Ôn lại ${cauOn.length} câu sai cùng CuongMini`, `Study ${dem(cauOn.length, 'wrong answer')} with CuongMini`)}</button>}
           {!d.mock && <button type="button" className={g.phu} data-bat={luuDe} aria-pressed={luuDe} onClick={() => void doiLuuDe()}>{luuDe ? t('Đã lưu đề', 'Paper saved') : t('Lưu đề', 'Save paper')}</button>}
         </div>
 
@@ -111,6 +122,7 @@ export default function KetQuaThi({ luot }: { luot: number }) {
           {d.chapterStats.theoClo.map((m) => { const c = (d.mock?.cloTen ?? d.cloTen ?? {})[m.khoa]; return <HangMuc key={m.khoa} m={m} ten={`${m.khoa}${c ? `: ${ten(c, L)}` : ''}`} />; })}
         </>)}
 
+        <div style={{ marginTop: 26 }}><ThanhNgu L={L} v={ngu} dat={datNgu} coVi={false} /></div>
         <div className={s.loc} role="group" aria-label={t('Lọc câu', 'Filter questions')}>
           {([['tat-ca', t(`Tất cả ${tt.length} câu`, `All ${tt.length}`)], soSai + soTrong ? ['sai', t(`Chỉ câu sai (${tt.filter((x) => x.dung === false).length})`, `Wrong only (${tt.filter((x) => x.dung === false).length})`)] : null, soTrong ? ['bo-trong', t(`Bỏ trống (${soTrong})`, `Blank (${soTrong})`)] : null, tt.some((x) => luu[x.q.id]?.on) ? ['luu', t('Trong sổ tay', 'In notebook')] : null].filter(Boolean) as Array<[Loc, string]>)
             .map(([k, n]) => <button key={k} type="button" aria-pressed={loc === k} onClick={() => setLoc(k)}>{n}</button>)}
@@ -123,10 +135,11 @@ export default function KetQuaThi({ luot }: { luot: number }) {
               {q.canSave !== false && <button type="button" className={g.phu} data-bat={!!luu[q.id]?.on} aria-pressed={!!luu[q.id]?.on} onClick={() => void doiLuuCau(q.id)}>{luu[q.id]?.on ? t('Đã lưu', 'Saved') : t('Lưu câu', 'Save')}</button>}
             </header>
             {q.chapter && <p className={g.mo} style={{ marginBottom: 8 }}>{tenChuong(q.chapter.title, L)}{q.chapter.clo.length ? `, ${q.chapter.clo.join(', ')}` : ''}</p>}
-            <DeCau q={q} so={i + 1} L={L} />
-            {q.kind === 'MCQ' && <PhuongAn q={q} chon={chon} L={L} />}
+            <DeCau q={q} so={i + 1} L={L} muc={ngu.muc} />
+            {q.kind === 'MCQ' && <PhuongAn q={q} chon={chon} L={L} muc={ngu.muc} />}
             {q.kind !== 'MCQ' && <BaiCham q={q} g0={x?.grade} boCham={!!x?.ungraded} L={L} />}
-            {q.kind === 'MCQ' && q.explanation && <div className={s.gt}><h3>{t('Giải thích', 'Explanation')}</h3><ExamRichContent html={q.explanation} L={L} loiGiai /></div>}
+            {q.kind === 'MCQ' && q.explanation && <div className={s.gt}><h3>{t('Giải thích', 'Explanation')}</h3><HaiNgu html={q.explanation} muc={ngu.muc} loiGiai /></div>}
+            {!!daHoi[q.id]?.length && <DaHoiCau L={L} ds={daHoi[q.id]} doi={(ds) => setDaHoi((y) => ({ ...y, [q.id]: ds }))} />}
             {luu[q.id]?.on && <GhiChu id={q.id} dau={luu[q.id].ghi} L={L} xong={(v) => setLuu((y) => ({ ...y, [q.id]: { on: true, ghi: v } }))} />}
             {q.canSave !== false && <div style={{ marginTop: 14 }}><BaoSai cauId={q.id} so={i + 1} tenDe={`${ma} ${tenDe}`} L={L} /><ExamQuestionComments questionId={q.id} vi={L === 'vi'} /></div>}
           </article>
@@ -140,17 +153,17 @@ function HangMuc({ m, ten: n }: { m: Muc; ten: string }) {
   return <div className={s.hang}><span>{n}</span><i aria-hidden="true"><u data-yeu={m.tiLe < 50} style={{ width: `${m.tiLe}%` }} /></i><b>{m.dung}/{m.tong}</b></div>;
 }
 
-function DeCau({ q, so, L }: { q: Cau; so: number; L: L }) {
+function DeCau({ q, so, L, muc }: { q: Cau; so: number; L: L; muc: MucNgu }) {
   const t = chu(L); const [anh, setAnh] = useState(false);
-  if (q.chiAnh && q.imageUrl) return <TrangDeAnh url={q.imageUrl} so={so} L={L} />;
+  if (q.chiAnh && q.imageUrl && !q.banChu) return <TrangDeAnh url={q.imageUrl} so={so} L={L} />;
   return (<>
-    <div className={s.hoi}><ExamRichContent html={q.prompt} L={L} /></div>
+    <div className={s.hoi}><HaiNgu html={q.banChu?.prompt ?? q.prompt} muc={muc} /></div>
     {q.imageUrl && <p style={{ marginTop: 10 }}><button type="button" className={g.phu} aria-expanded={anh} onClick={() => setAnh((x) => !x)}>{anh ? t('Ẩn trang đề gốc', 'Hide original page') : t('Trang đề gốc', 'Original page')}</button></p>}
     {anh && q.imageUrl && <div style={{ marginTop: 10 }}><TrangDeAnh url={q.imageUrl} so={so} L={L} /></div>}
   </>);
 }
 
-function PhuongAn({ q, chon, L }: { q: Cau; chon: number[]; L: L }) {
+function PhuongAn({ q, chon, L, muc }: { q: Cau; chon: number[]; L: L; muc: MucNgu }) {
   const t = chu(L);
   const nhac = q.khongKhoiPhuc ? t('Đề đã được cập nhật sau lượt thi này, không khôi phục được lựa chọn của bạn ở câu này.', 'This question was updated after your attempt, so your choice cannot be restored.')
     : q.banCu ? t('Câu này đã được sửa sau lượt thi. Đây là bản bạn đã làm.', 'This question has been edited since. This is the version you answered.')
@@ -159,7 +172,7 @@ function PhuongAn({ q, chon, L }: { q: Cau; chon: number[]; L: L }) {
     {nhac && <p className={g.mo} style={{ marginTop: 12 }}>{nhac}</p>}
     <div className={`${s.pa} ${chiChuCai(q) ? s.chuCai : ''}`}>
       {(q.options ?? []).map((o, i) => { const dung = q.correctIndexes.includes(i); const cua = chon.includes(i); return (
-        <div key={i} data-tt={dung ? 'dung' : cua && q.correctIndexes.length ? 'sai' : undefined}><kbd>{'ABCDEFGH'[i]}</kbd>{chiChuCai(q) ? <span /> : <ExamRichContent html={o.text} L={L} inline />}<em>{[cua ? t('Bạn chọn', 'Your choice') : '', dung ? t('Đáp án đúng', 'Correct answer') : ''].filter(Boolean).join(', ')}</em></div>
+        <div key={i} data-tt={dung ? 'dung' : cua && q.correctIndexes.length ? 'sai' : undefined}><kbd>{'ABCDEFGH'[i]}</kbd>{q.banChu?.options.length === q.options?.length ? <HaiNgu html={q.banChu!.options[i]} muc={muc} inline /> : chiChuCai(q) ? <span /> : <HaiNgu html={o.text} muc={muc} inline />}<em>{[cua ? t('Bạn chọn', 'Your choice') : '', dung ? t('Đáp án đúng', 'Correct answer') : ''].filter(Boolean).join(', ')}</em></div>
       ); })}
     </div>
   </>);
@@ -183,5 +196,5 @@ function BaiCham({ q, g0, boCham, L }: { q: Cau; g0?: Cham; boCham: boolean; L: 
 function GhiChu({ id, dau, L, xong }: { id: number; dau: string; L: L; xong: (v: string) => void }) {
   const t = chu(L); const [v, setV] = useState(dau);
   return (<div><textarea className={s.ghiChu} rows={1} value={v} onChange={(e) => setV(e.target.value)} aria-label={t('Ghi chú của bạn', 'Your note')} placeholder={t('Ghi chú: vì sao câu này khó nhớ', 'Note: why is this one tricky?')} />
-    {v.trim() !== dau.trim() && <button type="button" className={g.phu} style={{ marginTop: 8 }} onClick={async () => { try { await examApi.updateQuestionBookmarkNote(id, v); xong(v); toast.success(t('Đã lưu ghi chú', 'Note saved')); } catch (e) { toast.error(loiCua(e, t('Chưa lưu được ghi chú', 'Could not save the note'))); } }}>{t('Lưu ghi chú', 'Save note')}</button>}</div>);
+    {v.trim() !== dau.trim() && <button type="button" className={g.phu} style={{ marginTop: 8 }} onClick={async () => { try { await examApi.updateQuestionBookmarkNote(id, v); xong(v); toast.success(t('Đã lưu ghi chú', 'Note saved')); } catch (e) { toast.error(loiCua(e, t('Chưa lưu được ghi chú', 'Could not save the note'), L)); } }}>{t('Lưu ghi chú', 'Save note')}</button>}</div>);
 }

@@ -9,7 +9,7 @@ import { useNgonNguDe } from '@/app/exam/useNgonNguDe';
 import { examMockApi, type MockHistory, type MockOverview } from '@/lib/api';
 import { loiCua, phongThiApi, type DeCuaMon, type LoaiDe, type TrangMon, type MonDau } from '@/lib/phongThi/api';
 import { useAuthStore } from '@/store/authStore';
-import ChonCach from './ChonCach';
+import ChonCach, { type Cach as CachDe } from './ChonCach';
 import { HopNgayThi, type CuaToi } from './SapThi';
 import TienBo from './TienBo';
 import { anhMon, chu, dem, diem1, ghiDiaChi, Hop, MAU_NHOM, ten, TEN_LOAI, useNhoCuon, type L } from './dungChung';
@@ -17,7 +17,7 @@ import g from './goc.module.css';
 import s from './trangMotMon.module.css';
 
 type The = 'fe' | 'pe' | 'pt' | 'chuong' | 'tien-bo';
-type Cach = 'thi' | 'luyen' | 'cuongmini';
+type Cach = 'thi' | 'cuongmini';
 const nho = new Map<string, TrangMon>();
 
 /** `dau`: thông tin bìa máy chủ gửi sẵn, để hình và tên môn có ngay lúc vẽ lần đầu, không chờ danh sách đề. */
@@ -33,7 +33,7 @@ export default function TrangMotMon({ ma, dau }: { ma: string; dau?: MonDau | nu
   const [theChon, setThe] = useState<The | null>(() => { const x = sp.get('the'); return ['fe', 'pe', 'pt', 'chuong', 'tien-bo'].includes(x ?? '') ? x as The : null; });
   const [nam, setNam] = useState(Number(sp.get('nam')) || 0);
   const [n, setN] = useState(() => Math.max(30, Number(sp.get('xem')) || 0));
-  const [moDe, setMoDe] = useState<DeCuaMon | null>(null);
+  const [moDe, setMoDe] = useState<{ x: DeCuaMon; cach?: CachDe } | null>(null);
   const [ov, setOv] = useState<MockOverview | null>(null);
   const [hist, setHist] = useState<MockHistory | null>(null);
   const [toi, setToi] = useState<CuaToi | null>(null);
@@ -85,7 +85,7 @@ export default function TrangMotMon({ ma, dau }: { ma: string; dau?: MonDau | nu
   const soThat = Math.min(soCau || 50, Math.max(sucChua, 0) || soCau || 50);
   const phutThat = phut ?? (ov ? Math.max(5, Math.round((ov.fe.phut * (soCau || 50)) / ov.fe.soCau)) : 60);
   const khongTron = !!ov && sucChua < 3;
-  const nutChinh = dangTao ? t('Đang tạo đề', 'Creating your paper') : cach === 'thi' ? t(`Thi ${soThat} câu, ${phutThat} phút`, `Start ${dem(soThat, 'question')}, ${phutThat} min`) : cach === 'luyen' ? t(`Luyện ${soThat} câu`, `Practise ${dem(soThat, 'question')}`) : t(`Học ${soThat} câu cùng CuongMini`, `Study ${dem(soThat, 'question')} with CuongMini`);
+  const nutChinh = dangTao ? t('Đang tạo đề', 'Creating your paper') : cach === 'thi' ? t(`Thi ${soThat} câu, ${phutThat} phút`, `Start ${dem(soThat, 'question')}, ${phutThat} min`) : t(`Ôn ${soThat} câu cùng CuongMini`, `Study ${dem(soThat, 'question')} with CuongMini`);
 
   const taoDe = useCallback(async (o?: { nhom: string[]; soCau: number; cach: Cach }) => {
     if (!dangNhap) { router.push(`/login?callbackUrl=${encodeURIComponent(`/exam/${ma}`)}`); return; }
@@ -94,7 +94,7 @@ export default function TrangMotMon({ ma, dau }: { ma: string; dau?: MonDau | nu
     try {
       const r = await examMockApi.startFe(ma, { soCau: o?.soCau ?? soCau, phut: phutThat, cheDo: o?.cach ?? cach, nguon, nhom: nh.length ? nh : undefined });
       router.push(`/exam/phong/${r.data.data.attemptId}`);
-    } catch (e) { setDangTao(false); toast.error(loiCua(e, t('Chưa tạo được đề. Thử lại nhé.', 'Could not create the paper. Please try again.'))); }
+    } catch (e) { setDangTao(false); toast.error(loiCua(e, t('Chưa tạo được đề. Thử lại nhé.', 'Could not create the paper. Please try again.'), L)); }
   }, [dangNhap, router, ma, chuong, soCau, phutThat, cach, nguon, t]);
 
   if (loi) {
@@ -153,7 +153,13 @@ export default function TrangMotMon({ ma, dau }: { ma: string; dau?: MonDau | nu
                   </div>
                 )}
                 {!hien.length && <div className={s.trong}>{t('Môn này chưa có đề loại này.', 'No papers of this type yet.')}</div>}
-                {hien.slice(0, n).map((x) => <HangDe key={`${x.nguon}${x.id}`} x={x} L={L} mo={() => setMoDe(x)} />)}
+                {hien.some((x) => x.kind === 'FE') && (
+                  <div className={s.haiLoi}>
+                    <p><b>{t('Thi', 'Exam')}</b>{t('Như thi thật: có đồng hồ, chỉ đề và ô A, B, C, D.', 'Like the real thing: timed, just the paper and A, B, C, D.')}</p>
+                    <p><b>{t('Ôn cùng CuongMini', 'Study with CuongMini')}</b>{t('Tiếng Anh kèm tiếng Việt, hỏi AI, xem đáp án từng câu.', 'English with Vietnamese, ask AI, see each answer.')}</p>
+                  </div>
+                )}
+                {hien.slice(0, n).map((x) => <HangDe key={`${x.nguon}${x.id}`} x={x} L={L} mo={(cach) => setMoDe({ x, cach })} />)}
                 {hien.length > n && <div style={{ display: 'flex', justifyContent: 'center', marginTop: 20 }}><button type="button" className={g.phu} onClick={() => setN(n + 40)}>{t(`Xem thêm ${hien.length - n} đề`, `Show ${hien.length - n} more`)}</button></div>}
               </>)}
               {d && the === 'chuong' && (
@@ -178,7 +184,7 @@ export default function TrangMotMon({ ma, dau }: { ma: string; dau?: MonDau | nu
                   </>);
                 })()
               )}
-              {d && the === 'tien-bo' && <TienBo L={L} hist={hist} cloTen={ov?.cloTen ?? {}} dangNhap={dangNhap} ma={ma} luyen={(k) => void taoDe({ nhom: [k], soCau: 10, cach: 'luyen' })} dangTao={dangTao} coNhom={new Set(nhom.map((x) => x.nhom))} />}
+              {d && the === 'tien-bo' && <TienBo L={L} hist={hist} cloTen={ov?.cloTen ?? {}} dangNhap={dangNhap} ma={ma} luyen={(k) => void taoDe({ nhom: [k], soCau: 10, cach: 'cuongmini' })} dangTao={dangTao} coNhom={new Set(nhom.map((x) => x.nhom))} />}
             </div>
           </section>
 
@@ -189,7 +195,7 @@ export default function TrangMotMon({ ma, dau }: { ma: string; dau?: MonDau | nu
             ) : (<>
               <div><h3 id="cach-lam">{t('Cách làm', 'Mode')}</h3>
                 <div className={s.cds} role="group" aria-labelledby="cach-lam">
-                  {([['thi', t('Thi như thật', 'Real exam'), t('Có đồng hồ, xem đáp án sau khi nộp', 'Timed, answers after you submit')], ['luyen', t('Luyện từng câu', 'Question by question'), t('Không tính giờ, xem giải thích ngay', 'Untimed, explanation right away')], ['cuongmini', t('Học cùng CuongMini', 'Study with CuongMini'), t('Hỏi AI về từng câu', 'Ask AI about any question')]] as Array<[Cach, string, string]>).map(([k, a, b]) => (
+                  {([['thi', t('Thi như thật', 'Real exam'), t('Có đồng hồ, chỉ đề và ô A, B, C, D', 'Timed, just the paper and A, B, C, D')], ['cuongmini', t('Ôn cùng CuongMini', 'Study with CuongMini'), t('Anh kèm Việt, hỏi AI, xem đáp án từng câu', 'English with Vietnamese, ask AI, see each answer')]] as Array<[Cach, string, string]>).map(([k, a, b]) => (
                     <button key={k} type="button" aria-pressed={cach === k} onClick={() => setCach(k)} style={{ padding: '11px 14px' }}><b>{a}</b><span>{b}</span></button>
                   ))}
                 </div>
@@ -217,9 +223,9 @@ export default function TrangMotMon({ ma, dau }: { ma: string; dau?: MonDau | nu
       </div>
       {ov && !khongTron && <div className={s.duoi}><button type="button" className={`${g.chinh} ${s.to}`} disabled={dangTao} onClick={() => void taoDe()}>{nutChinh}</button></div>}
       {moDe && mon && (
-        <Hop nhan={ten(moDe.nhan, L)} dong={() => setMoDe(null)} nhanDong={t('Đóng', 'Close')}>
-          <div><h2>{[ten(moDe.nhan, L), moDe.ky].filter(Boolean).join(', ')}</h2><p className={g.mo}>{phuDe(moDe, L)}</p></div>
-          <ChonCach de={moDe} ma={mon.ma} L={L} nutPhu={moDe.nguon === 'EXAM' ? <Link className={g.phu} href={`/exam/${moDe.id}`}>{t('Xem trang đề', 'Paper details')}</Link> : <button type="button" className={g.phu} onClick={() => setMoDe(null)}>{t('Để sau', 'Not now')}</button>} />
+        <Hop nhan={ten(moDe.x.nhan, L)} dong={() => setMoDe(null)} nhanDong={t('Đóng', 'Close')}>
+          <div><h2>{[ten(moDe.x.nhan, L), moDe.x.ky].filter(Boolean).join(', ')}</h2><p className={g.mo}>{phuDe(moDe.x, L)}</p></div>
+          <ChonCach de={moDe.x} dau={moDe.cach} ma={mon.ma} L={L} nutPhu={moDe.x.nguon === 'EXAM' ? <Link className={g.phu} href={`/exam/${moDe.x.id}`}>{t('Xem trang đề', 'Paper details')}</Link> : <button type="button" className={g.phu} onClick={() => setMoDe(null)}>{t('Để sau', 'Not now')}</button>} />
         </Hop>
       )}
       {datNgay && mon && toi && <HopNgayThi L={L} ma={mon.ma} mon={[mon]} dangCo={toi.ngayThi} dong={() => setDatNgay(false)} xong={(x) => { setToi({ ...toi, ngayThi: x }); setDatNgay(false); }} />}
@@ -238,12 +244,12 @@ function phuDe(x: DeCuaMon, L: L): string {
   ].filter(Boolean).join(', ');
 }
 
-function HangDe({ x, L, mo }: { x: DeCuaMon; L: L; mo: () => void }) {
+function HangDe({ x, L, mo }: { x: DeCuaMon; L: L; mo: (cach?: CachDe) => void }) {
   const t = chu(L);
   const dang = x.kind === 'PE'
     ? (x.peZip ? (x.coMayCham ? t('Nộp .zip, có máy chấm', '.zip, auto-graded') : t('Nộp file .zip', 'Hand in a .zip')) : x.peType === 'SPEAK' ? t('Thu âm trả lời', 'Record answers') : t('Viết bài, AI chấm', 'Written, AI marked'))
     : x.coDapAn === 'KHONG' ? t('Chưa đủ đáp án', 'Not enough answers yet') : x.thamKhao ? t('Ảnh gốc, đáp án tham khảo', 'Page images, reference answers') : x.dang === 'ANH' ? t('Chỉ có ảnh gốc', 'Page images only') : x.dang === 'CHU_ANH' ? t('Chữ và ảnh gốc', 'Text and images') : t('Bản chữ', 'Text');
-  const my = x.my; const doDang = my?.dangDo;
+  const my = x.my; const doDang = my?.dangDo; const tenDay = `${ten(x.nhan, L)} ${x.ky ?? ''}`.trim();
   return (
     <div className={s.de}>
       <b>{x.ky ?? ''}</b>
@@ -252,9 +258,14 @@ function HangDe({ x, L, mo }: { x: DeCuaMon; L: L; mo: () => void }) {
       {doDang && x.kind === 'FE' ? <span className={s.dm}>{doDang.daLam}/{doDang.soCau}</span>
         : my?.diem != null ? <Link className={s.dm} data-dat={my.dat === true} href={`/exam/attempt/${my.luot}`} title={t('Xem lại lần gần nhất', 'Review your last attempt')}>{diem1(my.diem, L)}{my.thang !== 10 ? `/${my.thang}` : ''}</Link>
           : <span className={s.dm} />}
-      {doDang ? <Link className={`${g.phu} ${s.nutDe}`} href={doDang.duong}>{t('Làm tiếp', 'Resume')}</Link>
-        : <button type="button" className={`${g.phu} ${s.nutDe}`} onClick={mo} aria-label={`${x.kind === 'PE' ? t('Làm đề', 'Open') : my ? t('Thi lại', 'Retake') : x.coDapAn === 'KHONG' ? t('Luyện', 'Practise') : t('Thi', 'Start')}: ${ten(x.nhan, L)} ${x.ky ?? ''}`}>
-          {x.kind === 'PE' ? t('Làm đề', 'Open') : my?.luot ? t('Thi lại', 'Retake') : x.coDapAn === 'KHONG' ? t('Luyện', 'Practise') : t('Thi', 'Start')}</button>}
+      {x.kind === 'PE' ? (doDang ? <Link className={`${g.phu} ${s.nutDe}`} href={doDang.duong}>{t('Làm tiếp', 'Resume')}</Link>
+        : <button type="button" className={`${g.phu} ${s.nutDe}`} onClick={() => mo()} aria-label={`${t('Làm đề', 'Open')}: ${tenDay}`}>{t('Làm đề', 'Open')}</button>) : (
+        <div className={s.nuts2}>
+          {doDang?.cheDo === 'thi' ? <Link className={`${g.chinh} ${s.nutDe}`} href={doDang.duong} aria-label={`${t('Thi tiếp', 'Resume exam')}: ${tenDay}`}>{t('Thi tiếp', 'Resume')}</Link>
+            : x.coDapAn !== 'KHONG' && <button type="button" className={`${g.phu} ${s.nutDe}`} onClick={() => mo('thi')} aria-label={`${t('Thi như thật', 'Real exam')}: ${tenDay}`}>{my?.luot ? t('Thi lại', 'Retake') : t('Thi', 'Exam')}</button>}
+          {doDang && doDang.cheDo !== 'thi' ? <Link className={`${g.chinh} ${s.nutDe}`} href={doDang.duong} aria-label={`${t('Ôn tiếp', 'Resume study')}: ${tenDay}`}>{t('Ôn tiếp', 'Resume')}</Link>
+            : doDang?.cheDo !== 'thi' && <button type="button" className={`${g.phu} ${s.nutDe}`} onClick={() => mo('cuongmini')} aria-label={`${t('Ôn cùng CuongMini', 'Study with CuongMini')}: ${tenDay}`}>{t('Ôn', 'Study')}</button>}
+        </div>)}
     </div>
   );
 }

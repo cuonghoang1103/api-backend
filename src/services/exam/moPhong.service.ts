@@ -18,9 +18,10 @@ import { AppError } from '../../middleware/errorHandler.js';
 import { chuanHoaKetQuaClient, coMayChamTrinhDuyet, testsDayDu, tinhDiem } from '../codeLab.cham.js';
 import { nhanXetTinhPe, NHAN_XET_TINH_TRAN_MA } from '../exam.grading.service.js';
 import { deHien } from './deAn.js';
+import { chanCauDangThi, chanDeDangThi, deDangThi, loiDangThi } from './khoaDeDangThi.js';
 import './anhDe.js';
 import { chuanDeAnh, kieuDe, laCauAnh, soPhaiChon } from './deAnh.js';
-import { diemDat, diemDatCuaLuot, hocKyDe, loaiDe, nhanDe } from './loaiDe.js';
+import { diemDat, diemDatCuaLuot, hocKyDe, loaiDe, ngonMon, nhanDe } from './loaiDe.js';
 import { cauHinhMon, MO_PHONG_MON } from './moPhongConfig.js';
 import { thoiGianLamGiay } from './thoiGianLam.js';
 import {
@@ -245,7 +246,7 @@ export async function tongQuan(courseCode: string, userId?: number) {
 }
 
 // ── FE: tạo đề trộn ───────────────────────────────────────────────────
-export interface TuyChonFe { soCau?: number; phut?: number; cheDo?: 'thi' | 'luyen' | 'cuongmini'; nguon?: NguonNganHang; nhom?: string[]; deId?: number }
+export interface TuyChonFe { soCau?: number; phut?: number; cheDo?: 'thi' | 'luyen' | 'cuongmini'; nguon?: NguonNganHang; nhom?: string[]; deId?: number; /** Ôn lại đúng các câu này (câu sai của một lượt, câu trong sổ tay). */ cauIds?: number[] }
 
 export async function batDauFe(userId: number, courseCode: string, o: TuyChonFe, rand: () => number = Math.random) {
   const { cfg, course } = await layMon(courseCode);
@@ -257,10 +258,24 @@ export async function batDauFe(userId: number, courseCode: string, o: TuyChonFe,
   const nhomChon = Array.isArray(o.nhom) ? o.nhom.map(String).filter((x) => /^(s\d+|khac)$/.test(x)).slice(0, 40) : undefined;
 
   const nh = await layNganHang(course.id);
+  // Luyện cho xem đáp án ngay ⇒ bỏ câu của đề đang thi tính giờ chưa nộp.
+  const dangThi = cheDo === 'luyen' ? await deDangThi(userId) : null;
   let paper: PaperFe;
   let phutDe = phut;
   const deId = Number(o.deId);
-  if (Number.isInteger(deId) && deId > 0) {
+  const cauIds = cheDo === 'luyen' && Array.isArray(o.cauIds) ? [...new Set(o.cauIds.map(Number).filter((x) => Number.isInteger(x) && x !== 0))].slice(0, 100) : [];
+  if (cauIds.length) {
+    const ds = await cauTheoMa(cauIds, course.id, cfg.courseCode, nh);
+    const duoc = dangThi ? ds.filter((c) => !dangThi.coCau({ ...c, examId: c.deId })) : ds;
+    if (dangThi && ds.length && !duoc.length) throw loiDangThi(dangThi);
+    if (!duoc.length) throw new AppError('Các câu này không còn trong kho đề.', 404);
+    const dem = new Map<string, { nhom: string; ten: string; soCau: number }>();
+    for (const c of duoc) { const x = dem.get(c.nhom) ?? { nhom: c.nhom, ten: c.nhomTen, soCau: 0 }; x.soCau += 1; dem.set(c.nhom, x); }
+    paper = {
+      loai: 'FE', courseCode: cfg.courseCode, nguonNganHang: 'mix', nguonPhanBo: nh.nguonPhanBo, phanBo: [...dem.values()], thangDiem: cfg.fe.thangDiem, diemDat: cfg.fe.diemDat, onLai: true,
+      cau: duoc.map((c): CauPaper => ({ ...c, clo: c.chuong != null ? (cfg.cloTheoChuong[c.chuong] ?? []) : [], points: 1 })),
+    };
+  } else if (Number.isInteger(deId) && deId > 0) {
     // Nguyên MỘT đề FE thật, đúng thứ tự câu (không trộn) — kể cả đề chỉ có ảnh trang đề gốc (EX-02).
     const tho = await prisma.exam.findFirst({
       where: { id: deId, courseId: course.id, ...(await deHien()) },
@@ -268,15 +283,12 @@ export async function batDauFe(userId: number, courseCode: string, o: TuyChonFe,
     });
     const de = tho && chuanDeAnh(tho, cfg.courseCode);
     if (!de || de.kind !== 'FE') throw new AppError('Không tìm thấy đề FE', 404);
+    if (dangThi?.coDe(de.id)) throw loiDangThi(dangThi);
     const theoId = new Map(nh.cauThat.map((c) => [c.id, c]));
     const cauDe: Array<CauNganHang & Pick<CauPaper, 'chiAnh' | 'phaiChon' | 'anhChe'>> = de.questions.flatMap((q, i) => {
       if (q.kind !== 'MCQ') return [];
       if (!laCauAnh(q)) { const c = theoId.get(q.id); return c ? [c] : []; }
-      return [{
-        id: q.id, nguon: 'DE_THAT' as const, prompt: q.prompt, imageUrl: q.imageUrl, options: q.options as Array<{ text: string }>, correctIndexes: q.correctIndexes,
-        explanation: q.explanation, nhom: NHOM_KHAC, nhomTen: 'Not sorted into a chapter yet|||Chưa phân chương', chuong: null, thuTu: 9999, deId: de.id,
-        chiAnh: true, anhChe: (q as { anhChe?: string | null }).anhChe ?? null, phaiChon: soPhaiChon(cfg.courseCode, de.code, i, de.questions.length),
-      }];
+      return [cauAnhSangPaper(q, cfg.courseCode, de, i)];
     });
     if (!cauDe.length) throw new AppError('Đề này chưa có câu trắc nghiệm', 400);
     const dem = new Map<string, { nhom: string; ten: string; thuTu: number; soCau: number }>();
@@ -290,7 +302,9 @@ export async function batDauFe(userId: number, courseCode: string, o: TuyChonFe,
       cau: cauDe.map((c): CauPaper => ({ ...c, clo: c.chuong != null ? (cfg.cloTheoChuong[c.chuong] ?? []) : [], points: 1 })),
     };
   } else {
-    const { cau, trongSo } = chonNganHang(nh, nguon, nhomChon);
+    const { cau: caKho, trongSo } = chonNganHang(nh, nguon, nhomChon);
+    const cau = dangThi ? caKho.filter((c) => !dangThi.coCau({ ...c, examId: c.deId })) : caKho;
+    if (dangThi && cau.length < 3 && caKho.length >= 3) throw loiDangThi(dangThi);
     if (cau.length < 3) throw new AppError('Ngân hàng chưa đủ câu cho lựa chọn này (cần ít nhất 3 câu).', 400);
     const boc = bocDe(cau, trongSo, soCau, rand);
     paper = {
@@ -315,6 +329,23 @@ export async function batDauFe(userId: number, courseCode: string, o: TuyChonFe,
   });
   return { attemptId: a.id, soCau: paper.cau.length, phanBo: paper.phanBo, nguonPhanBo: paper.nguonPhanBo };
 }
+
+/** Câu theo mã, giữ thứ tự gửi lên. Câu ảnh phải lấy qua cả đề vì phương án và đáp án đọc theo vị trí trang. */
+async function cauTheoMa(ids: number[], courseId: number, courseCode: string, nh: Awaited<ReturnType<typeof layNganHang>>): Promise<Array<CauNganHang & Pick<CauPaper, 'chiAnh' | 'phaiChon' | 'anhChe'>>> {
+  const co = new Map<number, CauNganHang & Pick<CauPaper, 'chiAnh' | 'phaiChon' | 'anhChe'>>([...nh.cauThat, ...nh.cauQuiz].map((c) => [c.id, c]));
+  const thieu = ids.filter((x) => x > 0 && !co.has(x));
+  const des = thieu.length ? await prisma.exam.findMany({ where: { courseId, ...(await deHien()), questions: { some: { id: { in: thieu } } } }, include: { questions: { orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }] } } }) : [];
+  for (const tho of des) {
+    const de = chuanDeAnh(tho, courseCode);
+    de.questions.forEach((q, i) => { if (q.kind === 'MCQ' && laCauAnh(q)) co.set(q.id, cauAnhSangPaper(q, courseCode, de, i)); });
+  }
+  return ids.flatMap((x) => { const c = co.get(x); return c ? [c] : []; });
+}
+const cauAnhSangPaper = (q: { id: number; prompt: string; imageUrl: string | null; options: unknown; correctIndexes: number[]; explanation: string | null }, courseCode: string, de: { id: number; code: string | null; questions: unknown[] }, i: number) => ({
+  id: q.id, nguon: 'DE_THAT' as const, prompt: q.prompt, imageUrl: q.imageUrl, options: q.options as Array<{ text: string }>, correctIndexes: q.correctIndexes,
+  explanation: q.explanation, nhom: NHOM_KHAC, nhomTen: 'Not sorted into a chapter yet|||Chưa phân chương', chuong: null, thuTu: 9999, deId: de.id,
+  chiAnh: true, anhChe: (q as { anhChe?: string | null }).anhChe ?? null, phaiChon: soPhaiChon(courseCode, de.code, i, de.questions.length),
+});
 
 async function layLuotMoPhong(attemptId: number, userId: number) {
   const a = await prisma.examAttempt.findUnique({ where: { id: attemptId } });
@@ -404,6 +435,21 @@ export async function baiDaLuu(attemptId: number) {
   return { answers: (a?.answers ?? {}) as Record<string, unknown>, flags: (p.flags ?? []).map(Number), idx: Number(p.idx) || 0, thuTuCau };
 }
 
+/** Làm lại: bỏ dấu đã kiểm và lựa chọn cũ của các câu (phòng ôn, không tính giờ). */
+export async function lamLaiCau(attemptId: number, userId: number, ids: unknown) {
+  const a = await prisma.examAttempt.findUnique({ where: { id: attemptId }, select: { userId: true, status: true, expiresAt: true, answers: true, progress: true } });
+  if (!a || a.userId !== userId) throw new AppError('Không tìm thấy bài thi', 404);
+  if (a.status !== 'IN_PROGRESS') throw new AppError('Bài đã nộp', 409);
+  if (a.expiresAt) throw new AppError('Chỉ làm lại được ở phòng ôn không tính giờ', 403);
+  const bo = new Set((Array.isArray(ids) ? ids : []).map(Number).filter(Number.isInteger));
+  const p = (a.progress ?? {}) as Progress;
+  await prisma.examAttempt.update({ where: { id: attemptId }, data: {
+    answers: Object.fromEntries(Object.entries((a.answers ?? {}) as Record<string, unknown>).filter(([k]) => !bo.has(Number(k)))) as object,
+    progress: { ...p, daKiem: (p.daKiem ?? []).map(Number).filter((x) => !bo.has(x)) } as object,
+  } });
+  return { soCau: bo.size };
+}
+
 /** Chế độ luyện: kiểm MỘT câu ngay (khoá đáp án câu đó, trả đáp án + giải thích). */
 export async function kiemCauLuyen(attemptId: number, userId: number, questionId: number, selectedRaw: unknown) {
   const a = await layLuotMoPhong(attemptId, userId);
@@ -412,20 +458,21 @@ export async function kiemCauLuyen(attemptId: number, userId: number, questionId
   const paper = a.paper as unknown as PaperFe;
   const c = paper.cau.find((x) => x.id === questionId);
   if (!c) throw new AppError('Không có câu này trong đề', 404);
+  await chanCauDangThi(userId, { ...c, examId: c.deId });
   const answers = (a.answers ?? {}) as Record<string, number[]>;
   const progress = (a.progress ?? {}) as Progress;
   const daKiem = new Set((progress.daKiem ?? []).map(Number));
   let selected = answers[String(questionId)] ?? [];
   if (!daKiem.has(questionId)) {
     selected = locTraLoi([{ id: c.id, options: c.options }], { [String(c.id)]: selectedRaw })[String(c.id)] ?? [];
-    if (!selected.length) throw new AppError('Chọn đáp án trước khi kiểm tra', 400);
+    if (!selected.length && !a.aiAssisted) throw new AppError('Chọn đáp án trước khi kiểm tra', 400); // phòng CuongMini có nút Hiện đáp án
     daKiem.add(questionId);
     await prisma.examAttempt.update({
       where: { id: a.id },
       data: { answers: { ...answers, [String(questionId)]: selected } as object, progress: { ...progress, daKiem: [...daKiem] } as object },
     });
   }
-  const correct = c.correctIndexes.length ? chamPaperFe({ ...paper, cau: [c] }, { [String(c.id)]: selected }).correctCount === 1 : null;
+  const correct = c.correctIndexes.length && selected.length ? chamPaperFe({ ...paper, cau: [c] }, { [String(c.id)]: selected }).correctCount === 1 : null;
   return { questionId, selected, correct, coDapAn: c.correctIndexes.length > 0, correctIndexes: c.correctIndexes, explanation: c.explanation };
 }
 
@@ -625,6 +672,7 @@ export async function batDauPe(userId: number, courseCode: string, o: { examId?:
     if (!ex) throw new AppError('Không tìm thấy đề PE', 404);
     if (kieuDe(ex, cfg.courseCode, ex.questions.length).kind === 'FE') throw new AppError('Đề này là đề trắc nghiệm, mở ở phòng thi FE.', 400);
     if (!ex.questions.length) throw new AppError('Đề này chưa có câu hỏi.', 400);
+    if (cheDo === 'luyen') await chanDeDangThi(userId, ex.id); // nộp bài luyện là thấy lời giải mẫu
     paper = {
       loai: 'PE', courseCode: cfg.courseCode, nguon: 'EXAM', examId: ex.id, exerciseId: null, exerciseSlug: null,
       title: ex.title, code: ex.code, durationMinutes: ex.durationMinutes || cfg.pe.phut,
@@ -671,6 +719,7 @@ export async function layDePe(attemptId: number, userId: number) {
     },
     huongDanMoiTruong: cfg?.huongDanMoiTruong ?? [],
     loaiPe: cfg?.loaiPe ?? 'node',
+    ngon: ngonMon(paper.courseCode),
     nop: daNop ? (a.answers as Record<string, unknown>)?.nop ?? null : null,
     tuCham: fb.tuCham ?? null,
     chamTuDong: fb.chamTuDong ?? null,

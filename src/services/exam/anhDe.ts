@@ -165,7 +165,10 @@ const TRAN = 150; // ~60 KB một ảnh
 export async function anhDangThi(ma: string): Promise<Buffer> {
   const m = /^(\d{1,10})-([0-9a-f]{24})\.webp$/.exec(ma);
   if (!m || !timingSafeEqual(Buffer.from(m[2]), Buffer.from(ky(Number(m[1]))))) throw new AppError('Không tìm thấy ảnh', 404);
-  const id = Number(m[1]);
+  return anhDaXoaDapAn(Number(m[1]));
+}
+/** Ảnh trang đề đã xoá đáp án in sẵn, theo mã câu. */
+export async function anhDaXoaDapAn(id: number): Promise<Buffer> {
   const co = dem.get(id);
   if (co) { dem.delete(id); dem.set(id, co); return co; }
   let p = dangDung.get(id);

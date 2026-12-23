@@ -15,9 +15,9 @@ export interface DeChon {
   id: number; nguon: 'EXAM' | 'CODELAB'; kind: 'FE' | 'PE'; peType: string | null; phut: number; soCau: number | null;
   coDapAn: 'DU' | 'MOT_PHAN' | 'KHONG'; thamKhao?: boolean; peZip: boolean; coMayCham?: boolean;
 }
-type Cach = 'thi' | 'luyen' | 'cuongmini' | 'ai';
+export type Cach = 'thi' | 'luyen' | 'cuongmini' | 'ai';
 
-export default function ChonCach({ de, ma, L, nutPhu }: { de: DeChon; ma: string; L: L; nutPhu?: React.ReactNode }) {
+export default function ChonCach({ de, ma, L, nutPhu, dau }: { de: DeChon; ma: string; L: L; nutPhu?: React.ReactNode; /** Lối đã bấm ở danh sách đề. */ dau?: Cach }) {
   const t = chu(L);
   const router = useRouter();
   const dangNhap = useAuthStore((x) => x.isAuthenticated);
@@ -28,9 +28,8 @@ export default function ChonCach({ de, ma, L, nutPhu }: { de: DeChon; ma: string
   const dsCach: Array<[Cach, string, string]> = [];
   const phut = t(`${de.phut} phút`, `${de.phut} min`);
   if (de.kind === 'FE') {
-    if (de.coDapAn !== 'KHONG') dsCach.push(['thi', t(`Thi như thật, ${phut}`, `Real exam, ${phut}`), t('Có đồng hồ, xem đáp án sau khi nộp', 'Timed, answers after you submit')]);
-    dsCach.push(['luyen', t('Luyện từng câu', 'Practise question by question'), de.coDapAn === 'KHONG' ? t('Không tính giờ, chưa đủ đáp án để cho điểm', 'Untimed, not enough answers for a score yet') : de.thamKhao ? t('Không tính giờ, xem đáp án tham khảo ngay', 'Untimed, reference answer right away') : t('Không tính giờ, xem giải thích ngay', 'Untimed, explanation right away')]);
-    dsCach.push(['cuongmini', t('Học cùng CuongMini', 'Study with CuongMini'), t('Không tính giờ, hỏi AI về từng câu', 'Untimed, ask AI about any question')]);
+    if (de.coDapAn !== 'KHONG') dsCach.push(['thi', t('Thi như thật', 'Real exam'), t(`${phut}, chỉ đề và ô A, B, C, D. Xem đáp án sau khi nộp.`, `${phut}, just the paper and A, B, C, D. Answers after you submit.`)]);
+    dsCach.push(['cuongmini', t('Ôn cùng CuongMini', 'Study with CuongMini'), t(`Đề tiếng Anh kèm tiếng Việt, hỏi AI từng câu, xem đáp án${de.thamKhao ? ' tham khảo' : ''} ngay.${de.coDapAn === 'KHONG' ? ' Đề chưa đủ đáp án nên chưa thi lấy điểm được.' : ' Không tính giờ.'}`, `English with Vietnamese, ask AI about any question, see the ${de.thamKhao ? 'reference ' : ''}answer at once.${de.coDapAn === 'KHONG' ? ' Not enough answers yet for a scored exam.' : ' Untimed.'}`)]);
   } else if (de.peZip || de.nguon === 'CODELAB') {
     dsCach.push(['thi', t(`Thi như thật, ${phut}`, `Real exam, ${phut}`), t('Làm trên máy, nộp một file .zip, tự chấm theo tiêu chí', 'Work on your machine, hand in one .zip, mark it with the rubric')]);
     dsCach.push(['luyen', t('Luyện, không tính giờ', 'Practise, untimed'), de.coMayCham ? t('Có máy chấm chạy trong trình duyệt', 'With a grader that runs in your browser') : t('Vẫn nộp .zip và tự chấm theo tiêu chí', 'Same .zip hand-in and rubric')]);
@@ -41,7 +40,7 @@ export default function ChonCach({ de, ma, L, nutPhu }: { de: DeChon; ma: string
     dsCach.push(['thi', t(`Thi như thật, ${phut}`, `Real exam, ${phut}`), noi ? t('Thu âm từng câu, AI chấm nội dung và phát âm', 'Record each answer, AI marks content and pronunciation') : t('Viết bài trên trang, AI chấm theo tiêu chí', 'Write on the page, marked by AI with the rubric')]);
     dsCach.push(['cuongmini', t('Luyện, không tính giờ', 'Practise, untimed'), t('Vẫn được AI chấm khi nộp', 'Still marked by AI when you submit')]);
   }
-  const [cach, setCach] = useState<Cach>(dsCach[0][0]);
+  const [cach, setCach] = useState<Cach>(dsCach.some(([k]) => k === dau) ? dau! : dsCach[0][0]);
   const coDao = de.kind === 'FE' && cach !== 'luyen' && (de.soCau ?? 0) > 1;
 
   const vao = async () => {
@@ -56,12 +55,12 @@ export default function ChonCach({ de, ma, L, nutPhu }: { de: DeChon; ma: string
         luot = (await examApi.start(de.id, { ...(cach === 'cuongmini' ? { aiAssisted: true } : {}), ...(coDao && dao ? { daoThuTu: true } : {}) })).data.data.attemptId;
       }
       router.push(`/exam/phong/${luot}`);
-    } catch (e) { setDangMo(false); toast.error(loiCua(e, t('Chưa mở được đề. Thử lại nhé.', 'Could not open the paper. Please try again.'))); }
+    } catch (e) { setDangMo(false); toast.error(loiCua(e, t('Chưa mở được đề. Thử lại nhé.', 'Could not open the paper. Please try again.'), L)); }
   };
 
   return (
     <>
-      <div className={s.cds} role="group" aria-label={t('Cách làm', 'Mode')}>
+      <div className={`${s.cds} ${de.kind === 'FE' && dsCach.length === 2 ? s.doi : ''}`} role="group" aria-label={t('Cách làm', 'Mode')}>
         {dsCach.map(([k, a, b], i) => <button key={k} type="button" data-dau={i === 0 ? true : undefined} aria-pressed={cach === k} onClick={() => setCach(k)} style={{ padding: '11px 14px' }}><b>{a}</b><span>{b}</span></button>)}
       </div>
       {coDao && (
@@ -70,7 +69,7 @@ export default function ChonCach({ de, ma, L, nutPhu }: { de: DeChon; ma: string
           <span>{t('Đảo thứ tự câu', 'Shuffle the questions')}<span className={g.mo} style={{ display: 'block', fontSize: 14 }}>{t('Phương án A, B, C, D giữ nguyên', 'Options A, B, C, D stay in place')}</span></span>
         </label>
       )}
-      <div className={g.nut}>{nutPhu}<button type="button" className={g.chinh} disabled={dangMo} onClick={() => void vao()}>{dangMo ? t('Đang mở đề', 'Opening') : cach === 'thi' || cach === 'ai' ? t('Vào thi', 'Start exam') : t('Bắt đầu luyện', 'Start practice')}</button></div>
+      <div className={g.nut}>{nutPhu}<button type="button" className={g.chinh} disabled={dangMo} onClick={() => void vao()}>{dangMo ? t('Đang mở đề', 'Opening') : cach === 'thi' || cach === 'ai' ? t('Vào thi', 'Start exam') : de.kind === 'FE' && cach === 'cuongmini' ? t('Vào phòng ôn', 'Open the study room') : t('Bắt đầu luyện', 'Start practice')}</button></div>
     </>
   );
 }

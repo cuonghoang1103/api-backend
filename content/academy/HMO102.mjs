@@ -25,7 +25,7 @@ const taiLieu = doc('hmo102-0-0-tai-lieu', '📚 Course materials & references||
 <h3>🌐 Official / free documentation</h3>
 <ul>
 <li><a href="https://www.unwto.org/" target="_blank" rel="noopener">UNWTO — UN World Tourism Organization</a> — definitions, data &amp; global tourism statistics</li>
-<li><a href="https://vietnamtourism.gov.vn/" target="_blank" rel="noopener">Cục Du lịch Quốc gia Việt Nam (vietnamtourism.gov.vn)</a></li>
+<li><a href="https://vietnamtourism.gov.vn/" target="_blank" rel="noopener">Vietnam National Authority of Tourism (vietnamtourism.gov.vn)</a></li>
 <li><a href="https://vietnam.travel/" target="_blank" rel="noopener">Vietnam.travel</a> — official Vietnam tourism promotion site</li>
 </ul>
 <h3>▶️ YouTube channels</h3>

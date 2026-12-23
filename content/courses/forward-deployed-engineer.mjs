@@ -1,6 +1,6 @@
 /**
  * Forward Deployed Engineer — khoá CuongThai (Courses, GENERAL), 23/12/2026. Hợp đồng soạn bài: ./forward-deployed-engineer/_HOP-DONG.md.
- * Mục 0, Chương 1 tới 6 là bài thật; Chương 7–12 còn là khung (_khung.mjs). Soạn xong chương nào thì import tệp chương đó và tăng số ở khungChuong().
+ * Mục 0, Chương 1 tới 7 là bài thật; Chương 8–12 còn là khung (_khung.mjs). Soạn xong chương nào thì import tệp chương đó và tăng số ở khungChuong().
  */
 import s00 from './forward-deployed-engineer/s00-nghe-fde.mjs';
 import s01 from './forward-deployed-engineer/s01-khao-sat.mjs';
@@ -9,6 +9,7 @@ import s03 from './forward-deployed-engineer/s03-du-lieu.mjs';
 import s04 from './forward-deployed-engineer/s04-tich-hop.mjs';
 import s05 from './forward-deployed-engineer/s05-mo-hinh.mjs';
 import s06 from './forward-deployed-engineer/s06-kiem-soat.mjs';
+import s07 from './forward-deployed-engineer/s07-do-chat-luong.mjs';
 import { khungChuong } from './forward-deployed-engineer/_khung.mjs';
 
 /** Bản gốc song ngữ 'EN|||VI'. Trường mô tả lên web chỉ giữ tiếng Việt; bản Anh đi qua content/courses-en (chạy forward-deployed-engineer/_xuat-en.mjs). */
@@ -24,7 +25,7 @@ export const GOC = {
     syncOrder: true,
     thumbnailUrl: 'https://media.cuongthai.com/images/course-covers/v3-2312/forward-deployed-engineer.png',
     shortDescription: 'Go to a customer, find the real problem, build a small AI system that people use, prove it with numbers and hand it over. One messy delivery company from the first meeting to the last.|||Tới chỗ khách, tìm đúng vấn đề, dựng một hệ thống AI nhỏ mà người ta dùng thật, chứng minh bằng con số rồi bàn giao. Một công ty giao hàng bừa bộn, đi từ buổi gặp đầu tới buổi cuối.',
-    description: 'A forward deployed engineer works at the customer: asks, measures, builds, deploys and stays until people use the result. You learn the job by doing it for one invented company, Co Trang Delivery, with a messy database, spreadsheets, 1,296 support tickets and six people who do not agree with each other. Each chapter adds a real piece of work to your project folder: discovery, scope, data, integration, language models, an assistant with human approval, evals, deployment, communication, handover, security, interviews. Section 0 and Chapters 1 to 6 are complete; the other chapters are being written.|||Forward deployed engineer làm việc ngay tại chỗ khách: hỏi, đo, dựng, triển khai, và ở lại tới khi có người dùng. Bạn học nghề bằng cách làm thật cho một công ty hư cấu, Chuyển phát Cò Trắng, có CSDL bừa bộn, bảng tính, 1.296 phiếu hỗ trợ và sáu người không đồng ý với nhau. Mỗi chương thêm một phần việc thật vào thư mục dự án: khảo sát, phạm vi, dữ liệu, tích hợp, mô hình ngôn ngữ, trợ lý có người duyệt, evals, triển khai, giao tiếp, bàn giao, bảo mật, phỏng vấn. Mục 0 và Chương 1 tới 6 đã đủ bài; các chương sau đang được soạn.',
+    description: 'A forward deployed engineer works at the customer: asks, measures, builds, deploys and stays until people use the result. You learn the job by doing it for one invented company, Co Trang Delivery, with a messy database, spreadsheets, 1,296 support tickets and six people who do not agree with each other. Each chapter adds a real piece of work to your project folder: discovery, scope, data, integration, language models, an assistant with human approval, evals, deployment, communication, handover, security, interviews. Section 0 and Chapters 1 to 7 are complete; the other chapters are being written.|||Forward deployed engineer làm việc ngay tại chỗ khách: hỏi, đo, dựng, triển khai, và ở lại tới khi có người dùng. Bạn học nghề bằng cách làm thật cho một công ty hư cấu, Chuyển phát Cò Trắng, có CSDL bừa bộn, bảng tính, 1.296 phiếu hỗ trợ và sáu người không đồng ý với nhau. Mỗi chương thêm một phần việc thật vào thư mục dự án: khảo sát, phạm vi, dữ liệu, tích hợp, mô hình ngôn ngữ, trợ lý có người duyệt, evals, triển khai, giao tiếp, bàn giao, bảo mật, phỏng vấn. Mục 0 và Chương 1 tới 7 đã đủ bài; các chương sau đang được soạn.',
     whatYouLearn: [
       ['Find facts instead of opinions: interview people, then watch them work', 'Lấy được sự thật thay vì ý kiến: phỏng vấn, rồi ngồi xem người ta làm'],
       ['Measure today before you change anything, and check whether the data really exists', 'Đo mức hôm nay trước khi đổi bất cứ gì, và kiểm xem dữ liệu có thật không'],
@@ -36,7 +37,8 @@ export const GOC = {
       ['Connect to an old system that is slow, fails and accepts duplicates, and prove that no money is counted twice', 'Nối vào hệ thống cũ vừa chậm, vừa lỗi, vừa nhận trùng, và chứng minh không đồng nào bị tính hai lần'],
       ['Use a language model on a customer’s text safely: what may leave, which facts it gets, what it costs, and what it still gets wrong', 'Dùng mô hình ngôn ngữ trên lời nhắn của khách cho an toàn: gì được gửi đi, đưa sự thật nào, tốn bao nhiêu, và nó còn sai chỗ nào'],
       ['Build a page on which people approve every answer, with limits, an emergency stop and a log that explains each decision', 'Dựng một trang để con người duyệt từng câu trả lời, có giới hạn, nút dừng khẩn cấp và nhật ký giải thích được mọi quyết định'],
-      ['Later chapters: evals, deployment, handover, interviews', 'Các chương sau: evals, triển khai, bàn giao, phỏng vấn'],
+      ['Prove that it works: labelled tickets, two kinds of mistakes with two prices, a judge that was judged itself, and a gate that stops a bad change', 'Chứng minh là nó chạy tốt: bộ phiếu có nhãn, hai loại lỗi với hai cái giá, người chấm máy cũng bị chấm, và một cái cửa chặn được lần sửa tệ'],
+      ['Later chapters: deployment, handover, security, interviews', 'Các chương sau: triển khai, bàn giao, bảo mật, phỏng vấn'],
     ].reduce(([a, b], [en, vi]) => [[...a, en], [...b, vi]], [[], []]).map((x) => x.join('\n')).join('|||'),
     requirements: 'Basic programming in any language\nYou can open a terminal, enter a folder and run a file\nPython 3.9 or newer for the labs; the customer’s files are a 1.2 MB download|||Biết lập trình cơ bản bằng một ngôn ngữ bất kỳ\nBiết mở terminal, vào một thư mục và chạy một tệp\nPython 3.9 trở lên để làm lab; bộ hồ sơ khách là một tệp tải 1,2 MB',
     documentsNote: JSON.stringify([
@@ -45,7 +47,7 @@ export const GOC = {
       { title: 'Python: mô-đun sqlite3', url: 'https://docs.python.org/3/library/sqlite3.html', loai: 'chinh-thuc', mo_ta: 'Cách Python mở và đọc tệp CSDL.' },
     ]),
   },
-  sections: [s00, s01, s02, s03, s04, s05, s06, ...khungChuong(7)],
+  sections: [s00, s01, s02, s03, s04, s05, s06, s07, ...khungChuong(8)],
 };
 
 const vi = (s) => (typeof s === 'string' && s.includes('|||') ? s.split('|||')[1] : s);

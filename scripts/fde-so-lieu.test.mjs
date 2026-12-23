@@ -62,6 +62,10 @@ const TUNG_SO = {
   's06/muc.mjs': { 12: 'từ kết quả muc_tu_chu.py', 100: 'mẫu số', 300: 'từ kết quả muc_tu_chu.py', 30: 'ba chia cho mười', 200: 'ví dụ chung' }, 's06/giay.mjs': { 23: 'số phiếu chờ lúc 10:36, bản vẽ', 400: 'ví dụ chung' }, 's06/dung.mjs': { 19: 'từ hai_nguoi.py', 6044: 'số phiếu có thật', 415: 'mã HTTP' },
   's06/rao.mjs': { 409: 'mã HTTP', 118: 'dạng viết mã đơn', 118007: 'dạng viết mã đơn', 763: 'số điện thoại giả', 900: 'số điện thoại giả', '0900': 'số điện thoại giả' }, 's06/dung-khan.mjs': { 12: 'từ tu_dung.py', 100: 'mục tiêu trong bản phạm vi' }, 's06/nhat-ky.mjs': { 6071: 'số phiếu có thật', 41: 'từ dien_tap.py', 60: 'ví dụ, bài ghi rõ', 90: 'hạn lưu trong mã', 25: 'số luật 91/2025', 91: 'số luật; phép thử', 356: 'số nghị định', 89: 'phép thử' },
   's06/lab.mjs': { 10: 'thang điểm' }, 's06/quiz.mjs': { 12: 'số câu', 10: 'mốc phần trăm', 14: 'ba chia cho 22', 100: 'mẫu số', 300: 'từ muc_tu_chu.py', 400: 'ví dụ chung', 409: 'mã HTTP' },
+  's07/bo-mau.mjs': { 100: 'cỡ bộ phiếu', 50: 'cỡ bộ phiếu Chương 1', 99: 'ví dụ chung' }, 's07/do-dung.mjs': { 100: 'mẫu số', 50: 'cỡ mẫu trong loi_dat.py', 1000: 'cỡ mẫu trong loi_dat.py', 82: 'ví dụ so 82 với 85', 85: 'ví dụ so 82 với 85', 200: 'bài tập phòng khám', 10: 'bài tập phòng khám', 25: 'bài tập phòng khám', 9: 'bài tập phòng khám', 36: 'bài tập phòng khám' },
+  's07/llm-cham.mjs': { 10: 'thang điểm 1 tới 10', 35: 'kết quả của bản đầu, trước khi gỡ hai mẫu rò', 6002: 'số phiếu có thật', 20: 'số câu tự chấm' }, 's07/chong-tut.mjs': { 20: 'ví dụ chung', 12: 'ví dụ chung', 50: 'ví dụ chung; bài tập', 30: 'ví dụ chung', 41: 'bài tập phòng khám', 46: 'bài tập phòng khám', 5207: 'số phiếu có thật' }, 's07/nghiem-thu.mjs': { 30: 'cỡ mẫu trong chon_30.py', 10: 'số phiếu bấm giờ' },
+  's07/bao-cao-tuan.mjs': { 15: 'mục tiêu trong bản phạm vi', 70: 'mục tiêu trong bản phạm vi', 100: 'mẫu số', 11: 'ngày', 18: 'ngày', 10: 'bài tập phòng khám', '6.1.0': 'phiên bản Superset', 8088: 'cổng', '100.0': 'số trong câu SQL', 100.0: 'số trong câu SQL' },
+  's07/lab.mjs': { 100: 'câu nên tránh', 15: 'số câu tự chấm', 10: 'thang điểm', 5368: 'số phiếu có thật', 6002: 'số phiếu có thật', 5977: 'số phiếu có thật' }, 's07/quiz.mjs': { 12: 'số câu', 82: 'ví dụ so 82 với 85', 85: 'ví dụ so 82 với 85', 100: 'mẫu số', 30: 'cỡ mẫu trong chon_30.py' },
   's02/quiz.mjs': { 14: 'số câu', 20000: 'phí giả định', 50: 'cỡ mẫu', 100: 'cỡ mẫu tuần', 300: 'phương án sai', 15: 'mục tiêu', 11: 'phòng khám', 20: 'phòng khám; giả định', 40: 'lời anh Dũng', 45: '' },
 };
 /** Chữ của bài sau khi bỏ mã, token, thuộc tính, chú thích. */
@@ -83,7 +87,7 @@ describe('khoá FDE: con số đi theo dữ liệu', () => {
     execFileSync('python3', [`${K}/_khach/thu_goi_that.py`, D], { env, stdio: ['ignore', 'ignore', 'inherit'] });      // Chương 5: nhà cung cấp trả lời kiểu xấu
     execFileSync('python3', ['-c', 'import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])', 'frontend/public/tai-lieu/fde-co-trang-v1.zip', `${T}/zip`]);
     // tệp .db không so từng byte: SQLite khác phiên bản ghi khác nhau. Bản .sql chứa đủ cùng dữ liệu.
-    for (const f of ['cotrang-postgres.sql', 'quan-sat-linh.csv', 'dap-an-nhan-50-phieu.csv']) assert.equal(fs.readFileSync(`${T}/zip/khach-co-trang/${f}`, 'utf8'), fs.readFileSync(`${D}/${f}`, 'utf8'), `zip cũ: ${f}`);
+    for (const f of ['cotrang-postgres.sql', 'quan-sat-linh.csv', 'dap-an-nhan-50-phieu.csv', 'bo-mau.csv', 'nhan-mai.csv']) assert.equal(fs.readFileSync(`${T}/zip/khach-co-trang/${f}`, 'utf8'), fs.readFileSync(`${D}/${f}`, 'utf8'), `zip cũ: ${f}`);
     for (const f of ['he_thong_gia.py', 'tai-lieu-api-2016.md']) assert.equal(fs.readFileSync(`${T}/zip/khach-co-trang/ke-toan/${f}`, 'utf8'), fs.readFileSync(`${K}/_khach/phat/ke-toan/${f}`, 'utf8'), `zip cũ: ${f}`);
     for (const f of fs.readdirSync(`${K}/_khach/phat/phong-van`)) assert.equal(fs.readFileSync(`${T}/zip/khach-co-trang/phong-van/${f}`, 'utf8'), fs.readFileSync(`${K}/_khach/phat/phong-van/${f}`, 'utf8'), `zip cũ: ${f}`);
     fs.rmSync(T, { recursive: true, force: true });
@@ -105,7 +109,7 @@ describe('khoá FDE: con số đi theo dữ liệu', () => {
 
   it('mã đơn trong bài có thật, link sang bài khác mở được', async () => {
     const sql = fs.existsSync('frontend/public/tai-lieu/fde-co-trang-v1.zip'); assert.ok(sql);
-    const that = new Set(Object.entries(SO).filter(([k]) => /^(don_(?:vy|mau|ting|dian)|do_[123])$/.test(k)).map(([, v]) => v)); that.add('CT129999'); that.add('CT120014'); that.add('CT118007'); /* phiếu 0 đồng đặt ra trong hang_doi.py */ const cache = new Map(); const loi = [];
+    const that = new Set(Object.entries(SO).filter(([k]) => /^(don_(?:vy|mau|ting|dian)|do_[123])$/.test(k)).map(([, v]) => v)); that.add('CT129999'); that.add('CT120014'); that.add('CT118007'); that.add('CT112038'); that.add('CT110926'); /* phiếu 0 đồng đặt ra trong hang_doi.py */ const cache = new Map(); const loi = [];
     const bai = async (k) => { if (!cache.has(k)) { const f = path.resolve(`content/courses/${k}.mjs`); cache.set(k, fs.existsSync(f) ? new Set((await import(pathToFileURL(f).href)).default.sections.flatMap((x) => x.lessons.map((l) => l.slug))) : null); } return cache.get(k); };
     for (const s of khoa.sections) for (const l of s.lessons) {
       const van = l.content.replace(/<pre[\s\S]*?<\/pre>/g, ' '); for (const [m] of van.matchAll(/CT1\d{5}/g)) if (!that.has(m)) loi.push(`${l.slug}: mã ${m} gõ tay`);

@@ -21,6 +21,10 @@
     { "slug": "fde-5-6-doi-nha-cung-cap", "name": "5.6 A switch that looks after itself", "level": "INTERMEDIATE", "description": "Luyện: cầu dao mở sau vài lần hỏng liền nhau" },
     { "slug": "fde-6-1-muc-tu-chu", "name": "6.1 How much may it do alone?", "level": "INTERMEDIATE", "description": "Luyện: bao nhiêu câu không sai thì đủ bằng chứng để lên một mức tự chủ" },
     { "slug": "fde-6-3-dung-trang-duyet", "name": "6.3 Two people, one ticket", "level": "INTERMEDIATE", "description": "Luyện: giữ phiếu có hạn bằng một câu lệnh · tìm câu nháp đã cũ" },
-    { "slug": "fde-6-5-dung-khan", "name": "6.5 Stopping by itself", "level": "INTERMEDIATE", "description": "Luyện: tự dừng khi trong cửa sổ gần nhất có quá nhiều câu sai sự thật" }
+    { "slug": "fde-6-5-dung-khan", "name": "6.5 Stopping by itself", "level": "INTERMEDIATE", "description": "Luyện: tự dừng khi trong cửa sổ gần nhất có quá nhiều câu sai sự thật" },
+    { "slug": "fde-7-1-bo-mau", "name": "7.1 Two people, the same tickets", "level": "INTERMEDIATE", "description": "Luyện: tìm chỗ hai người gán nhãn lệch nhau nhiều nhất để bàn trước" },
+    { "slug": "fde-7-2-do-dung", "name": "7.2 Two kinds of mistakes", "level": "INTERMEDIATE", "description": "Luyện: tính precision và recall cho một nhãn, không chia cho 0" },
+    { "slug": "fde-7-4-chong-tut", "name": "7.4 The gate", "level": "INTERMEDIATE", "description": "Luyện: cho lên hay chặn lại, dựa trên ca từng sai, so ghép cặp và mức trần" },
+    { "slug": "fde-7-6-bao-cao-tuan", "name": "7.6 The Friday report", "level": "INTERMEDIATE", "description": "Luyện: chia tỷ lệ sai theo kho và theo tuần để thấy chỗ đang hỏng" }
   ]
 }

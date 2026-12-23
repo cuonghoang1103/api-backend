@@ -127,6 +127,20 @@
 - **Ảnh hưởng:** công tắc trong admin vô tác dụng từ 06/12 tới 23/12.
 - **Bài học:** tắt một tính năng ở giao diện mới thì tắt luôn công tắc của nó, hoặc ghi rõ ở màn quản trị là đang không chạy.
 
+### 23/12/2026 — Khoá FDE Chương 7 — phần khoá rò vào bộ luật, và kết tội người chấm máy quá sớm (FDERO2312)
+- **Triệu chứng:** luật chấm không để lọt câu hỏng nào ở phần khoá; bài kết luận AI chấm "vô dụng" vì kappa 0,00.
+- **Nguyên nhân:** hai mẫu "chậm", "hẹn giao nhiều" trong `cham_luat.py` được viết sau khi đọc phiếu 6002 của phần khoá; bản hướng dẫn chấm không ghi tiêu chí mà người soạn dùng trong đầu.
+- **Cách sửa:** gỡ hai mẫu, đo lại (36/37, luật lọt 1/7); thêm một dòng vào hướng dẫn chấm, câu "khách có hiểu không" từ 0/5 lên 5/5; công bố số đồng thuận của hai người chấm (0,89 và 0,13), khoảng tin cậy, và 79/100 phiếu khoá trùng câu gốc.
+- **Ảnh hưởng:** chưa lên web, người soát bắt được bằng chấm mù 77 câu.
+- **Bài học:** cạnh mỗi luật ghi số phiếu đã sinh ra nó; trước khi chê người chấm thì đo hai người chấm với nhau đã.
+
+### 23/12/2026 — Khoá FDE Chương 5 và 7 — phép kiểm câu nháp chê oan "đã được giao" (FDECHAM2312)
+- **Triệu chứng:** câu nháp ghi đúng "đơn CT111069 đã được giao lúc 10:05" vẫn bị chấm là không nói đơn đã giao.
+- **Nguyên nhân:** `_khach/bai/kiem_them.py` tìm nguyên chuỗi "đã giao", thiếu cách viết "đã được giao"; mười mấy câu ở Chương 5 không có câu nào viết kiểu đó nên không lộ.
+- **Cách sửa:** đổi thành mẫu `đã (được )?giao`, chạy lại toàn bộ kết quả và Lab 7 từ tệp zip.
+- **Ảnh hưởng:** chưa lên web; nếu lên thì trang duyệt chặn oan câu đúng.
+- **Bài học:** đọc bằng mắt những câu bị luật chê, không chỉ những câu luật cho qua.
+
 ### 23/12/2026 — Khoá FDE Chương 6 — trang duyệt mất chữ đang gõ, nhật ký "không sửa được" vẫn viết đè được, lời hứa xoá không có mã (FDEDUYET2312)
 - **Triệu chứng:** gõ dở quá ba phút thì người khác lấy được phiếu và ô trả lời trống trơn; `INSERT OR REPLACE` đổi tên người trong nhật ký mà trigger không kêu; quy định ghi "mỗi đêm tự xoá" nhưng không có gì xoá; ba chỗ nói ba kiểu về ai được tắt trợ lý; trang không nói bấm Gửi là giả.
 - **Nguyên nhân:** hạn giữ tính từ lúc mở; SQLite không gọi trigger xoá khi REPLACE nếu chưa bật `recursive_triggers`; bài viết quy định trước mã.
